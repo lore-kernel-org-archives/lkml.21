@@ -1,77 +1,190 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646124;
-	b=0kx2Bv287A8wNVqntmvcWkXm5nCyleorLO+lderMMb1UP6OK+22iIbANEv5zZj7qDrh5
-	 Cs7pBjpTvHJrMbZwnFl/50mmXUGeIBiZTt7Kv/W8YDQc/9ntII7hNOrPpfWGdcQBRBRx+
-	 Gd7Rffwa0Pk8jensxVMKCFAf02x071MNkh7pzEMX++1yxGRoXfq5ni5Fl8fGjMvsibpM6
-	 aM7qEeMYcnWkPy6D+yZ/NrE4KJLiOgeUAT9Cf8t3BM+NWVLWuaEQ/NxeFkQ+4iTV4vfaz
-	 4I/lj/7LsVNL4Pp7VYMzNrKNgRigAHHgpZExfuM1PN6KUOVMiChA/YRmQkGtt5Syajg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646124;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=f1F/ISfCIxVkGiNK2bGLCAY8yjvXGdERROWBLoRRn/Q=;
-	b=3ZvqC04MykDVnH0YVAQgO7VKhe/0jmNuqqeigjigoTtUuVcn4xH5qlogJqTKElRvShwK
-	 3BWxpF3h37yFUXwLIpnDmLhOsIaTifbGCOKrlWDn+7WqBoTWeQ7mQ4qbuI7I7r+PZ1ucp
-	 Z6dPV1+zBV0GCCOVpjn5L2FNDk1Z5kltxunE1zqwD+iaDAMsGBAue/7Qoi/GPiHLmz8oB
-	 UNI7E+QGMR9pwK66t49VRVBC2WUEWQXRhzthevZVxob5l+55+DE1lx3iV04VlFrmJrlhq
-	 50tmd62jbwEe7orEAQD3dRhXecqI9JLLJ9ElCPwDoHQFW7yYrW1tMHTVXPiACbg9Tgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=176tS6w7;
-	arc=none smtp.remote-ip=212.227.17.10
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796646143;
+	b=TyIT2eAVUkFn15w5JE9idvvFbvzAXuwcjCBxXC0Wimjq+HlVF75sLD+zKzKpQIeBrXyF
+	 klDbtlkQl5I4Non19heIezBcmLy1hYo6nwFVEJXVFDy0I1FkaK3Ga7i8G38fEmC0WiuJw
+	 DeM8lfH4jVq6anSv4ygopzABMcHB3eEaIB4/4pYXr3PDNpLAxrfWO9+B7UhPSaEk9RJPb
+	 gZJvdomahbJTu93nx76cm3pfpPe3nwxZBdOiG33yNWJFUibUHGQwme++xOy5Z4tMY4dZU
+	 2sxilBbCkv3cUnZou6DEhbmbLeOOmWUVZGzMUfrePoIhL82Z6Qq08w8WpwA1447SaAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646143;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=VeQS8PsnAvntvmPBtQpz5Rmau0yU+pWDTzHnfA8YOQw=;
+	b=3r0zCPNwf7eyuMgJZfxVm8Yyw257ZOWIz9h86AXzqIDSKgcA0h29t/oZV11moIh5masR
+	 Rt/izJjdJfnHKiFTK2WRxKxPduPXGBGfBlcZ7trllhy4o0Z5jBw1CVPrZq5bZLrgVVfQf
+	 mH2JNGud9s/TUaf88XqyTrMirm5gsAR8b+a57g9oZovnvuNpD81FISicLchMGqEuie6qC
+	 LyMjtu8rshC2Y9fZsI455zDFTPIWxvsPWuOo7p8BvALYVKgUhne1pMW6Xz5d5SFbse7cj
+	 bEPnnSrnZhyCQSxcJcZgJUZTESTxE0UnCUHMtkqK+8/nam5PZ50L875gvP9x7RVX20Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=cODw6cwz;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SRH+d4DG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0C9606A335
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0C9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5612606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:22:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5612606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=176tS6w7
-DKIM2-Signature:  i=1; m=1; t=1796646120;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:HBH1WGh0YBnYv+YCQ5daMF//gQe7
-   DnQdk7WlTKqSjtE/GVJ4sGN9nfAxtccLFRqD5GNwkZ1EuMQGX2C/WKgmzBMQum6TZQdQcnfboUa
-   utzwmLHV+RpEuauMoTJKRwZ41q77lXjHomM5tH3dFBh58Awz9/ILnaInpPc7QveW49AtiEMBM2l
-   ++hTnXp9viPqb0Uos9MlveMnYCdtYwHPDyty6i4u5Gc6TNgoK2/qx0DHOKDHfksVnlYJCYFe8Cl
-   Nb8wAkE6Gf+VNjofZeMZ+bcD4PpgUCPKwdedDrsCNDlAaXAcXvHLbZ3wJU+GcNFLOY6Dyp/ADqM
-   oJP///Ew+9nweg==;
-Message-Instance:  m=1;
- h=sha256:
-   8OvYiBNxYIzJY1NPgoiaAx2je0aW0tWK2KiGDdGMIqc=:
-   9LQsfnmP4Eu7/219ceEJFBScOQBppkt8uC4v7c+J3HI=,
-  sha512:
-   nynKBki85ZFuXyabNbTKhY0twGk38xOM7/LambNYX+YKuNxbAabeNTcJ+hGNR+DJxG/340MAPiU+mLapu0ogDA==:
-   vRgTIkxHCyWovZERGU8pB+rJjK3l4+RodmdMwjReZO4jS5LvijuIc/+63DcD8ew2c1QJbpQiVsWA58cyOuzAPw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1796646120; x=1797250920; i=jonas@jonasjelonek.de;
-	bh=f1F/ISfCIxVkGiNK2bGLCAY8yjvXGdERROWBLoRRn/Q=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=176tS6w7fVgWE1/wxxTSlWjr41jK1tjfSftOuErgogY9ebsqnoKyHHccpS9rAEcm
-	 VBDc6Dnba7npAeZXWKmIS4+2S+Ihd081xawecv6W10SMljfQ1k45yd+TXANx7PkYz
-	 fqMypBqJMz2wckEC7uB1mHqQOJsV+t9QfpnT0hbVYm9n56NVUlZf79uAoJfv9rAL8
-	 PF6r4Gprg9gAD55HnNFJdKbSV1rbEix+2jTM8JJZJ9pYlrJxsCxyOx8ftXfLi9Sfz
-	 M35JRAAbuE9BbSxGK++tohcSRY3DcWicvtQ1Rs7CFw/+635Fbe+Kr4HfQ92kAD8lR
-	 0cXtJRCAh6rzicDJyg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue109
- [213.165.67.113]) with ESMTPSA (Nemesis) id 1M3DBb-1xbvIz200T-00FtIB; Mon, 07
- Dec 2026 13:22:00 +0100
-Message-ID: <5d88d2d9-e642-4178-ac0c-43827160c1d4@jonasjelonek.de>
-Date: Mon, 7 Dec 2026 13:21:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=cODw6cwz;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=SRH+d4DG
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AQVfn101183;
+	Mon, 7 Dec 2026 06:21:51 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-id:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=VeQS8PsnAvntvmPBtQpz5Rmau0yU+pWDTzHnfA8YO
+	Qw=; b=cODw6cwz64ub/G7uh+KVtwWgO1WBoA82hhBK6oNLwMwVVsDbo0P2cnZy1
+	Nwsmo5s0Z0CDYrAutxa/Vj4qo+bLf8TeA0+X1SjCdfdK2G48JBah+X0TRHxFDRMK
+	3T0YXxZr9JRo2PRw9XHMCTiAF4Jq/NHbrQDov+5jnCqchHFGYMpGUeCULAFx2JCd
+	d61ly/u6khmKGzlUDMNnRvJBTk3jzfzA97N+00l8MXIGMQ9iSKIsx2mXf5im0Dsj
+	SjskrEp7fHwGMfWkia8rJ1xS/yWXJ86MviBvXneUHkYRjprx1GEwaQJ/YfBu6Gua
+	IlnBXdzvlzXY+hRCvxVnm4bOp6soA==
+Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012012.outbound.protection.outlook.com [40.107.200.12])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jd2v9dame-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 06:21:51 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=t3WVgMdxG9FvekivtepLwybK26UMIKNPrrJlwA+Nyvc/atL0Yez0DboITW8cszMsGh0sFshf+0zTCjkKyabvRBa2yAOwpbEmwAS1CXwnVdZ2no66kyNYhSg0m9g40LxdWPBd9TfqCoAXSJXoNDxKyHy3AxHy/W5G5/aEShv+8sr7PE2WnOvGb2lxAyj0CCrTGBzKw6BKoZnP/kVgtY/hp23ELryxBKTzX77CLF9si9RcGMFKy7Q0X02NbgyTE+XuHnYeN4C4n3Ol6dFH+wQ7orPz4K29S4dYRS5yPfoajmGZALcgmc59+5Jt6kH+UXlpcB+UQVczX+ExQAt4WeGedQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VeQS8PsnAvntvmPBtQpz5Rmau0yU+pWDTzHnfA8YOQw=;
+ b=UVZepVECgwHTwqdTDtGtkN3e+6b/Hd+ts02ab5hkAQ1KPss/5XzQLnjBNbIS4pgEMpsmmVCI3x+s1ImK0N6MkT0qRP7ND5VaZtfePGi9yjb/CnDq5QP6YmBX2RzwM0WIrFojzRGEHe0NUQaZx5iNd76xiD0wOyEZxxkL2dAb6Sa2zDerMlW9AqzigUuZER71xxorfa3dT99hEdD3XpK5beubWSbzlET4lNHsDkMAvQWcM3mWk8/co+MlhBD5aavinTs4e7of5mepsVuxQj9fNLhcXUoeqRoKK7osKojRzPZEAutaW9q0dwuHN7wP7x5ci9HDjaKbYvs32Y93Bq0GXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ti.com; dmarc=pass action=none header.from=ti.com; dkim=pass
+ header.d=ti.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VeQS8PsnAvntvmPBtQpz5Rmau0yU+pWDTzHnfA8YOQw=;
+ b=SRH+d4DGBqnOMbQ6H7tdwguVwXf0ps6XFkHvPgZRw79ny50SMzJy2gaAqVf176H1tpIPb5Ur61Hvtsl/9JFzAnQZOrA4hLG+UBd5Uyy6I/QjmJVsICSAaEbC/W4gHyD901qI0JHMyNOYNsZvA27dlyzTyK07pzC5/CoeNwy4q8M=
+Received: from BN0PR10MB5285.namprd10.prod.outlook.com (2603:10b6:408:12e::15)
+ by CH3PR10MB6739.namprd10.prod.outlook.com (2603:10b6:610:147::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Mon, 7 Dec
+ 2026 12:21:49 +0000
+Received: from BN0PR10MB5285.namprd10.prod.outlook.com
+ ([fe80::917d:ff20:de59:442a]) by BN0PR10MB5285.namprd10.prod.outlook.com
+ ([fe80::917d:ff20:de59:442a%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 12:21:49 +0000
+From: "Thakkar, Devarsh" <devarsht@ti.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+        Andrzej Hajda
+	<andrzej.hajda@intel.com>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Robert
+ Foss <rfoss@kernel.org>,
+        Laurent Pinchart
+	<Laurent.pinchart@ideasonboard.com>,
+        Jonas Karlman <jonas@kwiboo.se>,
+        Jernej
+ Skrabec <jernej.skrabec@gmail.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 2/3] drm/bridge: cdns-dsi: Fix stop-state at enable
+ time
+Thread-Topic: [PATCH v2 2/3] drm/bridge: cdns-dsi: Fix stop-state at enable
+ time
+Thread-Index: AQHdProAhUogB5gskUKdooKvMDYRWbdSDZsA
+Date: Mon, 7 Dec 2026 12:21:49 +0000
+Message-ID: <28fcf066-1918-4b96-96bd-89123cd76be9@ti.com>
+References: <20260907-cdns-dsi-fixes-v2-0-96d9b116e9bc@ideasonboard.com>
+ <20260907-cdns-dsi-fixes-v2-2-96d9b116e9bc@ideasonboard.com>
+In-Reply-To: <20260907-cdns-dsi-fixes-v2-2-96d9b116e9bc@ideasonboard.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ti.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BN0PR10MB5285:EE_|CH3PR10MB6739:EE_
+x-ms-office365-filtering-correlation-id: 332c2025-4a87-4a5b-480f-08df545cab5a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|921020|261026121527099003|38070700021|261009220027099003|10067099003|56012099006|261022075727099003|261021121427099003|261009223327099003|261102123227099003|261009221727099003|261009223027099003|261009221227099003|261028144727099003|261022105027099003|261026140227099003|18002099003|22082099003|4143699003|3023799007;
+x-microsoft-antispam-message-info:
+ P8yAJopUKJDFJR8rOIEKIHC0laCuAGlIUsB/ZonrcmFXtTZI2pm9jdkrxGXDs4NhBojTaICFS0AWqx3XAR3n4pYdUe9y5PP1mIR28OUAuMvYuIQQOdp+HiGK9Dcs+no593auOi41lNw3zky/qpSL2v9K+jX5KysEZGhzASq3FHV1hbnzVPAeDrfQyK9A01cveRaOkDjEPBQsngw3fxwmcBc7UwDdShPFx+PXZrTcUUmqepguSnb54RGhjJf5y7faIiCsiHFeBlC8Ejlf4VdyvQIl9iDtYjCAOJRSSL+SWFj7lzWO6XiJK9WR6ij35IgN/W1+iisGdNeqEyx9HzjKUOGejd/JcOr/T+XUaec7Sq+MHLHflYUXXjkqBcRrETU+c9YP9uszGY566Gl60RCnOq800VQ0HfT1GFN7fVlEo5HpMEwFyaUSAoggjMEHMQ+qsP3SEKD7/pb5lYSY7k+kVE54uk+q498tzz++OFoVedOI775+ihVjyjcGzQBUmFeAmR+QFDqHU9GgmVABi7SLBSQ7wV9/V7NPjK8HxdVMFlRmbK4yTMbgzTfwd+xfRZGC9mIqlqq/A0FyfJh+TN8scoK08Jp9xw/JWbE5P0TWHb76GrV32qn07Wly7Dnm+UYdEMBrxwaDZUMYWclKXGVYU9r1ErkFAvu7ZAbpbM3YStZn7bFZhvxtXKcyK5WaQwKwLL6N8iX2lymmBD81cbT8UVXmql+Dr49Npi1UqfzrYp/KwkBqoWenvszOW473Smkp
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR10MB5285.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(921020)(261026121527099003)(38070700021)(261009220027099003)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261009223327099003)(261102123227099003)(261009221727099003)(261009223027099003)(261009221227099003)(261028144727099003)(261022105027099003)(261026140227099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?Wi9uWDN6Zk5GaDF3UERuUm1CS1krYTFmTGFRcDdQOTlKRzJmSjFvTUlLNjIz?=
+ =?utf-8?B?Unp0TkZuMEJ3Z0NYZ2NpWFl1K2w0OTRodkpTeDBxSFFwb2VYT1VWbk1zYzVV?=
+ =?utf-8?B?SVpETjdZemJTdnErY005aDhoWGI5dTVUVnJmQ1FFZzhYQm9Jc1hocDJ3TThF?=
+ =?utf-8?B?QTBNaUd2cnhERnltTzhQS0lsRmY0cGkrdzU0TERUc0ZOOXB2anEwVmJRR0d6?=
+ =?utf-8?B?Tk1tdGhtVDNjNUxSQWd0SVZndmh3Q1pkMWo0V21NUGRpanRPTjhLeGZ4bnRT?=
+ =?utf-8?B?RC9uRk90REV5ZVo1SE43bFRTSHJlWXpIQkhtZ2lrbjE0WEQxVllpNWRCZFUy?=
+ =?utf-8?B?WHdpSnkzOWJKRStlRWFJeEZ0bDRZRGZXSzVRT0N3N283SzBZRFdQbWhKQ0ZG?=
+ =?utf-8?B?cVpLN0lkclpEeWJVM1dhZmdNMGVBekRpcU5KT0M3NmNja3FuYW5vdWF3Z0Vk?=
+ =?utf-8?B?anFSOTdjamk2a3J5KzhNTDlhNGVuWW9VODhoaXI3UUM3UmI0YlRoSEkrbkVn?=
+ =?utf-8?B?bUlYcDMzOUkwNm1qTHI1Qmp4NmJGcStBNk85bzRNTG1qeklraGVabkVRc3ZO?=
+ =?utf-8?B?MnRQelF0NXlBRGJNUHVnZFVjN1JPcCs5L245cUNEM1VDUkhzYkFtelRYSSsy?=
+ =?utf-8?B?NGJvSVc0TzA1VXF5ODA1dnlBSG5vSHBmazkwWFU5OXg2bUIrZDJ0ckplTHZP?=
+ =?utf-8?B?Z25yOGdNaHAxWHNzQU1HQkdVQ0NsdndHL2J5dHZyT3ZVdTdsM3lmb1JUSnhs?=
+ =?utf-8?B?Mmw4dS9ydkpObC8vMEt6UFBVR21TZkpldDF0VWQ0RXdHMjA2bDJzL3JyQVpz?=
+ =?utf-8?B?d0YzVnVCWS9SWXlJaXRNNzArMmpUZFpzWTZiVFcrLzJzZFdscXBWTm8xOVRm?=
+ =?utf-8?B?aDNKVlVEL1BYU2k2OW1RRS82TFhVRkE3bkFuZ1ZOeSt4dTNCK0xSZUZGREY0?=
+ =?utf-8?B?VzNJeUlLYStXNkdmV2pibmVCNlp0MU14NFJtUHJqaDB6V2NhRWhidnRPRjFp?=
+ =?utf-8?B?dTNMSGlVYzlKNDRyb1RUNVNhTkZlT2NCdThHT2pvY2F3L2poMU15Y0dZY3ox?=
+ =?utf-8?B?MDFYeG1WdWlQVHlkL1ZGRHZ6QndWMjM2SFgrL0FoY1g0NkpDSUo4YWQvS1FR?=
+ =?utf-8?B?U2UxZm9adnJvNTRLVG5nRkRoa3BTOUQzZWR4ajArM2hac0tuem1VZjRDenk1?=
+ =?utf-8?B?TVJhamp1VWM1N1VnRzMvcHJ1SCtEeTJ1V09JUm5ocEZ4OE0rc0poNTVPWmJt?=
+ =?utf-8?B?YlpXMXZjNW1WcXRFaGdHZTBxOUwxT0twdjRlQkl0aTNSa1FZUUZuSmhVeCtF?=
+ =?utf-8?B?SStBZVd5V0N1NnYwdnVMMVVDTzFxZnpCUCtlY0JxbXJoeHMxRTkxRVN4azg1?=
+ =?utf-8?B?cU1lS0R2SEtiRDVNM01UVHMvN1FXTjN0MkIxQ2YzSjJpNkdSMmVUdFBqR2sx?=
+ =?utf-8?B?VjAzenZHSXYyaE5TRDBycGljbEFJc0dvK2VqR1FTNURJWllrS2lvNUlpYmVD?=
+ =?utf-8?B?elJFNDhmNm1QV25VNDRWTytyMlRaNG5qYldLbXVMMTM2d1cyb09QdXBoTXlH?=
+ =?utf-8?B?aUorZWFicUdNblZJZzlGb1l2WVZHMFU2NFBDMHVUZUZqanBJQWpDcVkzU1Fv?=
+ =?utf-8?B?cHBRRkpnSHZMd1ZJcDAzTkhVZHFlbXZLNUpyclBtL21RU0s5SE5Lc1B1MlJh?=
+ =?utf-8?B?d1RJWXhWaGZNS2ZiYlBUY0FjQXFUTkpObkc1eGluOXRmcytYUkhWZmFYdDJk?=
+ =?utf-8?B?TW8ySmdqQjJUY2k0NEk4Q29ROGplQUprVER5ZmJ6ODMzM2pXRVBlZVJ4ZVl3?=
+ =?utf-8?B?YitYY1pIa2RhL055ZlVVV1lqcVp5UDZydnJCMmZPdmtiM01HV2RiWUw3WDFQ?=
+ =?utf-8?B?Qm4veWk4OUtqcXFCQ0xkV2pPMEJKOHA2ZlRqYkZYZHg3VkUrSkVCYkIyR21N?=
+ =?utf-8?B?U05sREhraVdvVWlMMkpublBuejJFRnMxZktGUHFyYWc2UklvOGpnTkxrbmJu?=
+ =?utf-8?B?ajJ5dWtRL3ZtNWMwenlISXhRcWNYQklNa1BjalhNUnZ6RUdSWG4yTUdwMlRH?=
+ =?utf-8?B?Tno1cnA1NlB6dGZla29wVFE0R01ZR0pNaTlNYVBsUEhiWFpVdnZBU08yRkx4?=
+ =?utf-8?B?UWduK1hnbFA5SSsyM1BRZFVmVFRxRzVhK04vcHBleHNNOG1UWW9STk51Qkw4?=
+ =?utf-8?B?UFBsRjBiRmdMRHdxaUtySkRXRTUzaktGeTZucHJVRFZzMFhKR0NrK1R6MUk2?=
+ =?utf-8?B?Qk5aZ1hKNXBFM3VoajY2WmdQRGxXUEt4QXNXSlg0WnNLUk5BZ2sxM0x0Ym9P?=
+ =?utf-8?Q?4bZtTbHjym9qRvT/PF?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <A6C24BF1C03E1B469B991B438500BD1E@namprd10.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,160 +194,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
- power management
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- russell@personaltelco.net
-References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
- <20261207121314.51890-1-pabeni@redhat.com>
-Content-Language: en-US
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-In-Reply-To: <20261207121314.51890-1-pabeni@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:IcYwgv6E/o5E//02g2T0GbB/eBM+KFMBxb98WPCQe7a6/296kTv
- AR3IZo6S2I/F7UmGzqaqqcUm60ZnaCUV/FCVwxIxvZpbeGSxK+o+nbxuebKzyhYH+MR1nx3
- lXO8Gv34amx7iQBY+EkuTlkWcsYumCNPi2y/m6iK299pnzCqN+fuYa4oBcFiFv7WS0rFqcg
- ADV3g6Cu4eeoF5tsh0oLA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:I/ehhz8VYLY=;MmqfKDEP3jZ/tUoLdJJ1NdPFMIh
- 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
- QDkMc+vLvM4yJJjROQA==
+X-Exchange-RoutingPolicyChecked:
+	XZwtO3lF8ohLRoFkxhDUsiS7ejxqXGjsBnrCS97IxF0oKV0dpZ0061+Se3WhehA296sa9HR+PqoEhPUQ/j0C3nUpIgk+KC8ljRcCvVnyPCGMpwcRsb5fOcqXJhYH1ovLNIGnfAxyghOplT9WesOL+A1MRDfQb6xuM/ois0eiPNRTraDYvBmOVEDcpOA1VDTR+EMp/L07KAsTUiU81e8sCi231EP3eWpHZJ3mMV3iI5zJrQPtOYxsd3WjBrvEQGPSb+rXkF+sxkaFQC403L5fxqhXBAkBSLLRnL5/j/DpCvP9iLGs+RYiMPE3bg+GjGF/WjCLdwBC0JOTPFqhC6OhTA==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR10MB5285.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 332c2025-4a87-4a5b-480f-08df545cab5a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 12:21:49.8036
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Hb/mJMw0TLTYxW6lQ+jQroWUqnW2LIW8IlBzSUgLxiRgYh3M1/wZVW3WdPydLIcx
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR10MB6739
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfX75ZcBy3x939e
+ dCwHpYOyMwEjVDcugTxK4nxhZG6A4KnJNSCD9Op6VWuAMV0ip+Q43TU6sz3JsmRvdzJUbaMeIox
+ QmEkLTx21b7Nb/avWt0LCCaiXQswuns=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfX1v2Fv2APbnf7
+ cTUEuTSQsE8KMmk+RK4z+CDL9YRGZmBkRD6oUAvmbpo0ic7xYAOKK5vreQYSmTJ53jEbYbRg3K5
+ pu8Wy3SglSX+GmUMXnFdfWJ70VXS2z7WYiWrFfHKqoMHQnooDysE5bqls4CjwndIRCjuTrG1qkd
+ K3JwMimNUtIRT7kpQKHWaLvSWTiFj3eA/mlDMs+BQByeHTi0TEZuaDE9UEC9uMvP1RKp4A59BA2
+ Rt05CcO3sruakjt7LqvEJrGEtT/FLWdBUAgpeHZdtfGG2cCP8Xt/am/OpmdnJh0rYUbmS38mkeH
+ ThVbcwO6PqMCzloVT5qt/gs/I/kf6nMUmEjrXRTCcTa+LEwQTCZqEOyM/qX9hrwuI6Z1lLy6AXZ
+ f07vWuJWbPH9/3w6xgOCT+IEkd9Gni42n1vTOzAuSUOMW3Ah8OhDggLIXlN3MO0QDIkcDEiR4FL
+ yxwgQ5tpndJ2/W2rC+w==
+X-Authority-Analysis: v=2.4 cv=dsxOmFg4 c=1 sm=1 tr=0 ts=6b16a4df cx=c_pps
+ a=dctP2Ni10a9Sh7weZd+SyQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=P1BnusSwAAAA:8
+ a=xhermxRYD6vOvnDvQdQA:9 a=QEXdDO2ut3YA:10 a=D0XLA9XvdZm18NrgonBM:22
+X-Proofpoint-ORIG-GUID: ManawKEC4Kzs93lTYWIuK2kpMrc0zFmA
+X-Proofpoint-GUID: ManawKEC4Kzs93lTYWIuK2kpMrc0zFmA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ malwarescore=0 spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070039
 
-Hi Paolo,
-
-On 07.12.26 13:13, Paolo Abeni wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
-> Full review at: https://netdev-ai.bots.linux.dev/sashiko/
-> ---
-> --- Patch [1]: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does=
- dynamic power management ---
-> commit 7275aa2ad476a8b502987cb485c3135f0a78be13
-> Author: Russell Senior <russell@personaltelco.net>
->
-> net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
->
-> This commit adds a SET_POWER_MGMT_MODE command to both dialects: 0x17
-> for Gen1 and 0x10 for Gen2. rtpse_mcu_register() issues it to put the
-> MCU into dynamic power management with port priority (mode 0x02). Probe
-> fails if the command fails, and the mode is selected before the
-> disable-ports GPIO is deasserted.
->
->> diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/ps=
-e-pd/realtek-pse-mcu-core.c
->> index c70b09ca20122..e382045932e9e 100644
->> --- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
->> +++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
-> [ ... ]
->
->> @@ -369,6 +373,26 @@ static int rtpse_mcu_set_global_state(struct rtpse=
-_mcu_ctrl *pse, bool enable)
->>  	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
->>  }
->> =20
->> +static int rtpse_mcu_set_power_mgmt_mode(struct rtpse_mcu_ctrl *pse)
->> +{
->> +	struct rtpse_mcu_msg req, resp;
->> +	const struct rtpse_mcu_opcode *opc;
->> +	int ret;
->> +
->> +	opc =3D &pse->dialect->opcode[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE];
->> +	if (!opc->valid)
->> +		return -EOPNOTSUPP;
->> +
->> +	rtpse_mcu_msg_init(&req, opc->op);
->> +	req.payload[0] =3D RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO;
-> [Severity: Medium]
-> [Finding: main-7-1]
-> [Sources: opus-5-5]
-> Is the global power budget that this mode checks against ever set?
->
-> This function writes only the mode byte. enum rtpse_mcu_cmd has no
-> budget command, and neither the Gen1 nor the Gen2 opcode table maps
-> one. In the Gen1 command family, 0x18 (next to 0x17) is the set global
-> power budget command.
->
-> The only budget reference in the driver is in rtpse_mcu_register():
->
->     pse->pcdev.supp_budget_eval_strategies =3D PSE_BUDGET_EVAL_STRAT_DYN=
-AMIC;
->
-> pse.h says PSE_BUDGET_EVAL_STRAT_DYNAMIC compares "the current
-> consumption per ports compared to the total power budget". It also
-> says this mode "is managed by the PSE controller". pse_core does not do
-> its own budget accounting for this strategy.
->
-> If a board's firmware defaults to a non-managed mode, the MCU used to
-> ignore its stored budget. With this patch, every probe makes the MCU
-> enforce whatever budget the firmware holds.
->
-> If that budget is below the real supply, or zero, could PDs be refused
-> or shed? If it is above what the PSU can deliver, could the PSU be
-> over-committed?
->
-> The commit message says the driver should "ensure that the MCU performs
-> dynamic power management with priorities as advertised". Should the
-> budget also be programmed here, or at least read back and logged, so
-> that the policy is actually established?
->
->> +
->> +	ret =3D rtpse_mcu_do_xfer(pse, &req, &resp);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
->> +}
-> [ ... ]
-
-See my response to that in [1]. If you'd like this to be handled in
-a specific way, please suggest so.
-
-[1] https://lore.kernel.org/all/502140fa-a266-432d-ab32-56c8ce898f49@jonas=
-jelonek.de/
-
-Best,
-Jonas
+SGkgVG9taSwNCg0KVGhhbmtzIGZvciB0aGUgcGF0Y2guDQoNCk9uIDA3LzA5LzI2IDE2OjQzLCBU
+b21pIFZhbGtlaW5lbiB3cm90ZToNCj4gV2hlbiB1c2luZyBjb250aW51b3VzIGNsb2NrLCB0aGUg
+Y2RucyBkc2kgZG9lc24ndCBrZWVwIHRoZSBjbG9jayBsYW5lcyBpbg0KPiBMUC0xMSBsb25nIGVu
+b3VnaCB0byBzaWduYWwgYSBzdG9wIHN0YXRlLCBhbHRob3VnaCB0aGUgZGF0YSBsYW5lcyBhcmUN
+Cj4ga2VwdCBoaWdoIGxvbmcgZW5vdWdoLiBUaGUgZGF0YSBsYW5lcyBtb3N0IGxpa2VseSBzdGF5
+IGluIExQLTExIHVudGlsDQo+IHRoZXJlIGlzIGRhdGEgdG8gc2VuZCwgc28gdGhlIExQLTExIGR1
+cmF0aW9uIGlzIG5vdCBkZWZpbmVkLg0KPiANCj4gV2hpbGUgc29tZSBEU0kgcGVyaXBoZXJhbHMg
+c2VlbSB0byB3b3JrIGZpbmUgd2l0aG91dCBjb3JyZWN0IHN0b3Atc3RhdGUNCj4gb24gdGhlIGNs
+b2NrIGxhbmUsIGF0IGxlYXN0IFhpbGlueCBELVBIWSBSWCBmYWlscyB0byBpbml0aWFsaXplIGlm
+IGl0DQo+IGRvZXMgbm90IG9ic2VydmUgY29ycmVjdCBzdG9wLXN0YXRlLg0KPiANCj4gQWRkIGV4
+cGxpY2l0IHN0b3Atc3RhdGUgaGFuZGxpbmcgdG8gdGhlIGRyaXZlci4gVGhpcyBpcyBub3QgZGVz
+Y3JpYmVkIGluDQo+IHRoZSBkb2N1bWVudGF0aW9uLCBidXQgb2JzZXJ2aW5nIHRoZSBjbGsgYW5k
+IGRhdGEgbGFuZXMgd2l0aCBhbg0KPiBvc2NpbGxvc2NvcGUsIHRoZSBzb2x1dGlvbiBpbiB0aGlz
+IHBhdGNoIHNlZW1zIHRvIHdvcms6DQo+IA0KPiBTZXQgdGhlIEZPUkNFX1NUT1AgZmxhZ3MgZm9y
+IGNsb2NrIGFuZCBkYXRhIGxhbmVzIGJlZm9yZSBzdGFydGluZyB0aGUNCj4gRC1QSFkgcG93ZXIg
+dXAgYW5kIGluaXQgc2VxdWVuY2UsIGFuZCBkcm9wIHRoZSBGT1JDRV9TVE9QIGZsYWdzIGFmdGVy
+DQo+IHRoZSBpbml0IGhhcyBiZWVuIGRvbmUsIGFuZCAxMDAgdXMgaGFzIHBhc3NlZC4NCj4gDQo+
+IEZpeGVzOiBlMTkyMzM5NTVkOWUgKCJkcm0vYnJpZGdlOiBBZGQgQ2FkZW5jZSBEU0kgZHJpdmVy
+IikNCj4gU2lnbmVkLW9mZi1ieTogVG9taSBWYWxrZWluZW4gPHRvbWkudmFsa2VpbmVuQGlkZWFz
+b25ib2FyZC5jb20+DQo+IC0tLQ0KPiAgZHJpdmVycy9ncHUvZHJtL2JyaWRnZS9jYWRlbmNlL2Nk
+bnMtZHNpLWNvcmUuYyB8IDE0ICsrKysrKysrKysrKysrDQo+ICAxIGZpbGUgY2hhbmdlZCwgMTQg
+aW5zZXJ0aW9ucygrKQ0KPiANCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS9icmlkZ2Uv
+Y2FkZW5jZS9jZG5zLWRzaS1jb3JlLmMgYi9kcml2ZXJzL2dwdS9kcm0vYnJpZGdlL2NhZGVuY2Uv
+Y2Rucy1kc2ktY29yZS5jDQo+IGluZGV4IDRiN2EzYmY1ODI1NS4uYjljODdmMTMxNzdhIDEwMDY0
+NA0KPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vYnJpZGdlL2NhZGVuY2UvY2Rucy1kc2ktY29yZS5j
+DQo+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9icmlkZ2UvY2FkZW5jZS9jZG5zLWRzaS1jb3JlLmMN
+Cj4gQEAgLTYzNSw5ICs2MzUsMTYgQEAgc3RhdGljIHZvaWQgY2Ruc19kc2lfaHNfaW5pdChzdHJ1
+Y3QgY2Ruc19kc2kgKmRzaSkNCj4gIHsNCj4gIAlzdHJ1Y3QgY2Ruc19kc2lfb3V0cHV0ICpvdXRw
+dXQgPSAmZHNpLT5vdXRwdXQ7DQo+ICAJdTMyIHN0YXR1czsNCj4gKwl1MzIgdmFsOw0KPiAgDQo+
+ICAJaWYgKGRzaS0+cGh5X2luaXRpYWxpemVkKQ0KPiAgCQlyZXR1cm47DQo+ICsNCj4gKwkvKiBT
+ZXQgZm9yY2Ugc3RvcCBzdGF0ZSBvbiBhbGwgbGFuZXMgKi8NCj4gKwl2YWwgPSByZWFkbChkc2kt
+PnJlZ3MgKyBNQ1RMX01BSU5fRU4pOw0KPiArCXZhbCB8PSBEQVRBX0ZPUkNFX1NUT1AgfCBDTEtf
+Rk9SQ0VfU1RPUDsNCj4gKwl3cml0ZWwodmFsLCBkc2ktPnJlZ3MgKyBNQ1RMX01BSU5fRU4pOw0K
+PiArDQo+ICAJLyoNCj4gIAkgKiBQb3dlciBhbGwgaW50ZXJuYWwgRFBIWSBibG9ja3MgZG93biBh
+bmQgbWFpbnRhaW4gdGhlaXIgcmVzZXQgbGluZQ0KPiAgCSAqIGFzc2VydGVkIGJlZm9yZSBjaGFu
+Z2luZyB0aGUgRFBIWSBjb25maWcuDQo+IEBAIC02NjEsNiArNjY4LDEzIEBAIHN0YXRpYyB2b2lk
+IGNkbnNfZHNpX2hzX2luaXQoc3RydWN0IGNkbnNfZHNpICpkc2kpDQo+ICAJd3JpdGVsKERQSFlf
+Q01OX1BTTyB8IERQSFlfQUxMX0RfUEROIHwgRFBIWV9DX1BETiB8IERQSFlfQ01OX1BETiB8DQo+
+ICAJICAgICAgIERQSFlfRF9SU1RCKG91dHB1dC0+ZGV2LT5sYW5lcykgfCBEUEhZX0NfUlNUQiwN
+Cj4gIAkgICAgICAgZHNpLT5yZWdzICsgTUNUTF9EUEhZX0NGRzApOw0KPiArDQo+ICsJLyogS2Vl
+cCBzdG9wIHN0YXRlIGZvciBhdCBsZWFzdCAxMDAgdXMgKi8NCj4gKwl1c2xlZXBfcmFuZ2UoMTAw
+LCAyMDApOw0KDQpDYW4gd2UgdXNlIGZzbGVlcChvdXRwdXQtPnBoeV9vcHRzLm1pcGlfZHBoeS5p
+bml0KSBoZXJlID8NCg0KUmVnYXJkcw0KRGV2YXJzaA0KPiArDQo+ICsJdmFsICY9IH4oREFUQV9G
+T1JDRV9TVE9QIHwgQ0xLX0ZPUkNFX1NUT1ApOw0KPiArCXdyaXRlbCh2YWwsIGRzaS0+cmVncyAr
+IE1DVExfTUFJTl9FTik7DQo+ICsNCj4gIAlkc2ktPnBoeV9pbml0aWFsaXplZCA9IHRydWU7DQo+
+ICB9DQo+ICANCj4gDQoNCg==
