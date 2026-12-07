@@ -1,90 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638190;
-	b=MB77Qb3rMV6CEAu3715DlaS5D0WUO12iJMwdfEAoF/WtsrG3XTFNiPM51S5IBawiu+Le
-	 +mE4queWchMkUt/rkGldnl8u9o1V7Q3kFtrTTIysudHm61ezeXOLb9w18iFPZIbLUj0g0
-	 q4O+B/+5v8XhGEV0nBICaL7Qu9X/f74VwvKc2xwbNWL0liO5OEugkEVbqcJZ3K5eMzTIL
-	 vtvHk36itImcbyLLOG9H2b5TgWgpJu1+JJuVQME08dsu9V1yb62QbJczHQAj6Dyw9xMLi
-	 rD2nElCU8+VysPpVsQyD33O3nSXXXa2i1SDm4snyp5Gn2+PlmkaBvQ8bGzCluALAk0Q==
+	t=1796638196;
+	b=Vsr13rHcy+SbKx4o1TF3er6y7lQxRM/XpUJUhtuAuFF1cB/v53wmrcKpGtTle6IwyQr7
+	 0QtFyY2Nf6IJsFl5Ww4uMTSlI8r5Sp1OgvS+gQM81UWY3bS72snzG1+EZCHsfHJ5CKuA2
+	 PymINRPZrwI4lmijq4H0C0ahUwaFNrBESMY1cNnhChudFYXKqNdk/IoZp6gRBmelYinVK
+	 TMGAat0md4Xtrc8fDmPWLVRguHJWmhhDeKozR5k8ectzqw0dfP1f0hiZMDXIYs64N2jOM
+	 9egQYpDRRK7M6DDTdd3Uu5t2I7X0a9FH5eNSgAVa5LxTk94bxj0SrZlMkKRlfBzLzIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638190;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=JUfWuGk81yrNTb5HKpQR+Htl66pnlG8DxdjlHV8xJPA=;
-	b=iIpO0r3ZL1HHyoat/olxYGw2kB3WF0TUrYkU7QywS22gvi8epbETz3GXjifbbiOMmxta
-	 XgrS75+1dCtCNMJe9Qh0PD5YOPXoW6ce/hnUMRCoS0QzbUTA4E0W9y4QirUclQ6HAu+OT
-	 RWzc2a7l7GnO5fb7RyLbv3bEBC97A2E4KHxPTco3p9LD7FDV+Ifdvff6qiLhksbSFLncZ
-	 uVBVPqRjs94APluSyReYeSuHRGvbHOpNPQKF08dgiDnchnj4Uc+OFbLDwrr79HhhVFmw0
-	 xVs8+fjA2qGY/hUY+c7EMRMtcE6V2Jds/TcBemGT8EuWPgWFXHqW+CPZmEme6g6IX6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638196;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=z8FZzWTlNMmAbLcj/Id1IEv4xZYJtyugtKFne+1Z+eg=;
+	b=KQ2Ps9KVJ5bk5KfBA+Ynih3iEVK5BggtXVVLjtMHVzsJVIUrX2/+8j+evwE7QnO2APij
+	 WTv3PNOew0lA5buxJJp9XGn+7/j88k0AEoElXGetSR3401R9za44CbQXm6td1Y/RxvPxn
+	 bruR8PG9jNV9ZsT9FXJ4pbOi+Ei3ShdECCQ78Szy5RPCauju0II02KDAGew3XojlsD8Om
+	 e1NwTzjk7VjlNglZVGOfZmH0gX7+2y6HSKkvfTwYafHWGj1oemojTWzY2GqvAEM9wJNjX
+	 owUWCd7f7pwvUdSN2fI7R2zuxvSvMVB/1/UIFQjOS4jfc1/jq+CxqnDYKWIF2xdGAaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X26yikF4;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wFJyt6xP;
+	arc=none smtp.remote-ip=91.218.175.128
+Received: from mta0.migadu.com (out-128.mta0.migadu.com [91.218.175.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A960606A31F;
-	Mon,  7 Dec 2026 10:09:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A960606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B36A606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:09:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B36A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X26yikF4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796638190; x=1828174190;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=JUfWuGk81yrNTb5HKpQR+Htl66pnlG8DxdjlHV8xJPA=;
-  b=X26yikF4dhjlb3SJHHCCOh1d7TivvxgYEDq8aAZcOX0owXa/Kb9jx3+n
-   xcy9aZD6xIzvPqx88OARPpenqmgVvpPVfqFZp1Vy17k5X7diLwgxpvoE/
-   8oL7nodkA86x33n+1+ap6VfXI89kir9aFdIo/QKkkW3ELYg6hhti7TSE8
-   /4CuW1sSJMXrZfubof/I06AL5htFZat4BxZrUQRpnN0vkKnEVX0qY52aT
-   qgltvAYec2VNIomRFpciXmtYd+4CsIf1aBEjNwGVzWSWicssf0h0a+VBL
-   FzuC/aZDe8USYElq0RDfjBBu1btmXbUQPyc1QDkm8pMqqq4Bme7ZShArG
-   A==;
-X-CSE-ConnectionGUID: zimvQlHpRAKUAMl1SfUniQ==
-X-CSE-MsgGUID: TegeklXFRA2ZRginthea8Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5553490"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5553490"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:09:49 -0800
-X-CSE-ConnectionGUID: cZfxVjAvToW9l6jc1JR2+A==
-X-CSE-MsgGUID: bHs7jvzlRvmeJN5GvvJ9bA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14562012"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:09:44 -0800
-Date: Mon, 7 Dec 2026 12:09:42 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: matemolnar88@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-input@vger.kernel.org,
-	mfd@lists.linux.dev, Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Alex Bee <knaerzche@gmail.com>
-Subject: Re: [PATCH v7 5/9] power: axp20x_battery: Support battery status
- without fuel gauge
-Message-ID: <axaF5ihuR6nVOJoc@ashevche-desk.local>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
- <20261206-axp192-v7-5-0200fc77da53@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wFJyt6xP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=scSQrnSvczJspKeIn9Esj3gaHH5XiasndUH7qusqxA8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796638193; v=1; x=1797242993;
+ b=wFJyt6xPRqMyFsdy5PNNofGSoh2KV7aKcrIo7X463nMjwyEtxfP2XGBfsZICYt+4Ydqm6/5r
+ wzOP3jeuzgjQSjNHmeZJ3MbxunRzVZRmUQKWHld71dfQFQTjEVa2dIwGo4rg2E61zrCrtcS/LIK
+ jMUM9CA1k7mVPG+gfsvTqOVQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 27a7b5218a4db3ce;
+	Mon, 07 Dec 2026 10:09:53 +0000
+X-Mizu-Trace-ID: 27a7b5218a4db3ce
+X-Migadu-Flow: FLOW_OUT
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Tao Ma <boyu.mt@taobao.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lingxing Guo <lingxing.guo@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: fix fdatasync(2) after in-place overwrite of inline data
+Date: Mon,  7 Dec 2026 10:09:02 +0000
+Message-Id: <20261207100902.702076-1-lingxing.guo@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,70 +72,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261206-axp192-v7-5-0200fc77da53@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 06, 2026 at 04:08:57AM +0100, Molnár Máté via B4 Relay wrote:
-> From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-> 
-> Add a "has_fg" flag to indicate that the chip has a fuel gauge.
-> Report battery full status on chips with no fuel gauge using the
-> battery voltage.
+For a file with inline data, a buffered write stores the new contents
+in the inode's raw buffer, which is journaled metadata;
+ext4_write_inline_data_end() clears the folio dirty flag and relies on
+mark_inode_dirty() to get the new contents into the running
+transaction.
 
-...
+However, when the write only overwrites existing bytes and does not
+change i_size, ext4_do_update_inode() computes need_datasync = 0 and
+only advances i_sync_tid, leaving i_datasync_tid pointing at an older
+transaction that has already been committed.  fdatasync(2) then picks
+that stale tid as its commit target, jbd2_complete_transaction()
+considers the tid already committed and returns success immediately,
+while the transaction carrying the new inline data is still running.
+A crash in that window can revert the file to its old contents even
+though fdatasync(2) reported success.
 
->  	struct axp20x_batt_ps *axp20x_batt = power_supply_get_drvdata(psy);
-> -	int ret = 0, reg, val1;
-> +	int ret = 0, reg, val1, val2;
+Fix it by recording the transaction that carries the inline data in
+i_datasync_tid, mirroring what ext4_journalled_write_end() has always
+done for data=journal writes, where file contents equally live in
+journaled metadata.
 
-It's better not to mix up semantically different values, I would split
+The issue was reproduced on ext4 with inline_data enabled and
+fast_commit disabled. After an in-place overwrite, fdatasync(2)
+returned success, but the original contents were restored after
+a simulated crash and journal replay.
 
-	int reg, val1, val2;
+The failure reproduced in all three trials. In comparison,
+fsync(2) preserved the new contents, and fdatasync(2) did so
+after applying this fix.
 
-(also, why the above are signed?)
+Fixes: f19d5870cbf7 ("ext4: add normal write support for inline data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
+---
+ fs/ext4/inline.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-	int ret = 0;
-
-...
-
-> +		/*
-> +		 * If the chip does not have a fuel gauge, we check battery full status
-> +		 * using voltage instead.
-> +		 */
-> +		if (!axp20x_batt->data->has_fg) {
-> +			ret = axp20x_batt->data->get_max_voltage(axp20x_batt, &val1);
-> +			if (ret)
-> +				return ret;
-> +
-> +			ret = iio_read_channel_processed(axp20x_batt->batt_v, &val2);
-> +			if (ret)
-> +				return ret;
-> +
-> +			/* IIO subsystem reports voltage in mV but we need uV */
-> +			val2 *= 1000;
-
-In IIO we use (MICRO / MILLI), but better to introduce MICROVOLT_PER_MILLIVOLT
-in units.h and use it.
-
-> +
-> +			/*
-> +			 * According to the AXP192 datasheet, charging will restart if
-> +			 * the battery voltage drops below V_rch = V_tgt - 0.1 V, so we
-> +			 * report the battery is full if its voltage is at least V_rch.
-> +			 */
-> +			if (val2 >= val1 - 100000)
-> +				val->intval = POWER_SUPPLY_STATUS_FULL;
-> +			else
-> +				val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +			break;
-> +		}
-
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce47960..bc7825f454eae 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -875,8 +875,16 @@ int ext4_write_inline_data_end(struct inode *inode, loff_t pos, unsigned len,
+ 	 * ordering of folio lock and transaction start for journaling
+ 	 * filesystems.
+ 	 */
+-	if (likely(copied))
++	if (likely(copied)) {
++		/*
++		 * Inline data lives in the journaled inode buffer, so
++		 * fdatasync(2) has to wait for the transaction carrying
++		 * it, in the same way as for data=journal writes (see
++		 * ext4_journalled_write_end()).
++		 */
++		ext4_update_inode_fsync_trans(handle, inode, 1);
+ 		mark_inode_dirty(inode);
++	}
+ out:
+ 	/*
+ 	 * If we didn't copy as much data as expected, we need to trim back
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.34.1
 
