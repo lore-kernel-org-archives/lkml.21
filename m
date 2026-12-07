@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796672179;
-	b=3/RlFgi4aSv781BSgF2gJS0IELGTAvq4tcpXgYsgE6wcEem9hM8hfTTk8FTu8unkDvGJ
-	 kfFmunBJea7EW8lXbvHNx6C250Awc3VVDxG9QoUtOkgyUHJuSZEHM1Ix9FLrE13dWwmhA
-	 8jqR5Zw15Nn8PMD7u1AS3u3eczPCgkzTFSgo6c+Qz8VdZEl8+9g8rjWPhxvOS4wqsJg65
-	 3RZqb9r12xnJlrH2835Q8Vb36Y8tQu2GkUM/GQIMILeLXH2B+bpFbQaDFvs99kShy09Y4
-	 c+yySLA62Yi3vRZ3P/Rn9pSAtLN1mRONj2DnUzXMNrv/fveXsYHglAYf4KClQExnXUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672179;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c/bUwDn+pucLgnpSqxMIouWjqVbrl5quzBBIfm+QBEE=;
-	b=VF5iXSLmnnnLsQZBjkmf9T4eA7mQYrVnM3DiltD2Cmf+/Puj+Qh0pwi86Yj1VcGKZgIw
-	 ROtbwjckoW1z9i6ngzKgZqjH1GIfjDCtlIRQL1wBkebb3qDF/klbholh+gBSumczWbq0p
-	 9zTv3qChZ5A0TdcOPK+VXXF/PqkXofPS2UbGre3iF+rbu7ATo+wZtDgJpw5IEsvs0xRor
-	 ZMcTwVUqBCblvuRfm1D10WAExjzc4AiBrbh5DyrL+xw8E0l6K0tZso171PhSMdhFzz82S
-	 TuTm0Y+cUEAb3Jj0t8W5pl1WW4MKbIhglcgnAPhUId+SC74XXjLQG2Q57lqseyckvEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLo+e0Gm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796672195;
+	b=NvBfzqZiQ/dbx9hYUFiFiILcSyeF7/F2I/xica+o62tLPPVk7uFJwES6jo6FHHUgJo8/
+	 lvJ2/iYsJOKeqzUtx2sVdpfXJ9aHwWKU8IUCxKju2YX7dZCCcb1Ltmml0LOvspaKu41pA
+	 LTcp2efx4zl+AirCLowDRrgx+WMP2p2iXVQIelJW6Pzffmu72IxUzJqOmBlilIczDS379
+	 if/qLFwJ2npGhkpMIgNmFltPV/v5S40jZDB6A6GlgmTinsNwKf7Lx4XrQ/zurp708nFNy
+	 zxcc2KKJmhjP5KNzUtO6rIWwEuoVwyKyLijzuLZplGai9dxjZ1h/+fxIPD8dBlT0NaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672195;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=i8uC7VCxff+IT2CDrT+43pViDwHED/AkSSd3aDT4fYc=;
+	b=NZcNhI/og44vMWMZ9db+V/JiRdvLLPRB1ziKW5b5BB6rHkbD15MA6DkK6ijNw1bSsRCn
+	 S3keudYhFWzagxnOnf2o5M7MvHWNTQEkLAXY+ITC9oZFh3g8kJdmea9JmOMhxAoP6ikg5
+	 AMG6kHTAVqtbtqkZdEupOWJAL0CjsgDu08Y2qBg3WEN/unRJjO2McX7fODh2gnMluY3be
+	 HsyABPRYzI94vL2/QckzqN6UIWyhFTKVwcw5NqPQ8ZWvCyIETPQ4ThPX1spXCTMYbFFSF
+	 yFLgHCljsBqwVKNm681B8oFpSTPMC6BCooPNaFWzN8sG13lwmsyySw1HjoM1iP91t0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaLws4s1;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A05606A330;
-	Mon,  7 Dec 2026 19:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51416606A32D;
+	Mon,  7 Dec 2026 19:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLo+e0Gm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796672178;
-	b=z2pcOCMloC/jUACTabMEkV60nUF8PJNmE3z4ZYKV86qCwxuRE9Ew3OaX8snym1l/ybuu
-	 lFM5kLVQNeMpLJXCtdWlVF5keiuiuDBA1lxM4nOF983Cx+KLzZSXYkUoXfe2eViFoFqfe
-	 cM6t7uvgWXl9eaLjW+RfQAcIABy6ICjwezA4SIH8u0IuF9EwQXM62SM/L53PZW/LmARUS
-	 XVYVbcuMCW34+FCfKly5HyU010u3i6W20VRvER9Pp0uwh+8d0JKBdodoz4iWRXKfvNv32
-	 zpz3RF3Z8klKK/2ZfILQ6AzYUzWYE/D++dh+NgDvkTDX3Ck0+CycT7q+tqxv1jneQKA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796672178;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c/bUwDn+pucLgnpSqxMIouWjqVbrl5quzBBIfm+QBEE=;
-	b=NAUSZe54jf2Ncwzfflv6uMtu26aPw+LQ3Mn8BWD+p3sYnQ4cepFSplkWk14eRbO3Qrug
-	 1BFf6DrpOv4TXgGZw90vbU56pc166UfIsTWljaQdAn4pxXxxCNCP7uJffpVnVndDdHOUN
-	 2gd1kX/g44MZEUFYV3Yb5yImup3k1uGNF6gQBgOihNOy66Bcgs4apqWgAjo96bLW8zv8Z
-	 nXD5IFsA5doBMKasqAKltHMhgWuZho+dzvB3gBgjRuKj6M73e+A1XRc3Bocj4Gk0hzL/O
-	 XF/3gfSy4bYK06p/EohRlszQorBDGoGBh/wdSEtw+TycSzqQ9geL59O6XV5CTEpYemw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 032B41F00A14;
-	Mon,  7 Dec 2026 19:36:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaLws4s1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E4D1F00936;
+	Mon,  7 Dec 2026 19:36:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672178;
-	bh=c/bUwDn+pucLgnpSqxMIouWjqVbrl5quzBBIfm+QBEE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KLo+e0Gmw+lJ9BwoGQKXet2qf+dqJs+1h85nG5wn9KsUPxTR/znId0VQYgU3KAYHi
-	 8ES7LK2YTECoC6tyN3+aqwFasCy+mlYib60c1SpixVPMEG7PYK5if13UBnmvoaYbfd
-	 olZGvhPbGWtuHReXVjBZSXBwGYk9uj5FiT+YOxyqM3OnrZXBWXPSiq/6y0stP/B/Xb
-	 O2ZxuoO7EG4Q2p6OWflZiAux4IZePVZTavSmpdl53D6byyL+eIIR2HI1GJFEkhfXmy
-	 6grC+H36Wi3jnDbzEU1T5sbfQ/cnADroD4FJQxH2RhTGKf6qvhdeAD1YttCMZw2Iwj
-	 5SomHbxtQqPGA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 85D1550EB9;
-	Mon,  7 Dec 2026 19:36:17 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 22:36:15 +0300
-Subject: [PATCH v11 2/4] dt-bindings: mtd: Describe the Cortina CS7542
- flash controller
+	s=k20260515; t=1796672195;
+	bh=i8uC7VCxff+IT2CDrT+43pViDwHED/AkSSd3aDT4fYc=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=AaLws4s1tHVDeC6y71WddpTUhAsAaJn+UGCKMSY/pEFfdu3FGRU7t4tOkx2kN95S/
+	 EHoMoXNBGv6khPo0zM8yjbpi1mRJy/mgQX8q0SsC4x1we7IZblGrvdPvNHePuti918
+	 3HvYiDnDxJIBLo9cqGFGqntNSWHreOTkrldOdPeebF0BLMxYAqld73zkMHizqfIFWY
+	 d0NA9jMk9RizwPMuYhoaOaId+0PBbSr2rkDhMnk3lLZgCSdqMQKJW2BAgQQWlV+uU5
+	 ysrdnkP0dvP1qBLirwW0dM+Va36dm36PxrtSgnU69xC31MNjz4q0onPiX1Wlz2KTmH
+	 aMLykxY0ON1zQ==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id A4AF8CE08D3; Mon,  7 Dec 2026 11:36:34 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:36:34 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+	urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcuscale: Drain kfree_call_rcu() callbacks before module
+ unload
+Message-ID: <f45a6ab0-ae1f-4620-bd10-7616456e7cda@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202092056.18334-1-qiang.zhang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,167 +62,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-cs7542-nand-v11-2-758666f732ca@gmail.com>
-References: <20261207-b4-cs7542-nand-v11-0-758666f732ca@gmail.com>
-In-Reply-To: <20261207-b4-cs7542-nand-v11-0-758666f732ca@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796672174; l=3779;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=r8xnjm1iUs/I1dIUh7mhK2zuWO1eYaojuWku0fdVzxI=;
- b=/VqXbEVaxei4RuqbLmE9B028SfVHURbfD9ztNZUtMEuKoQQ7bZ0M7WMdl/ja8I1Kcim9H6Vfu
- tVnFMkztRD7DIKxfd7CRamk77N0Co3mUtvkE3GQrwDqfKygijPRcwyA
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202092056.18334-1-qiang.zhang@linux.dev>
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On Wed, Dec 02, 2026 at 05:20:56PM +0800, Zqiang wrote:
+> With kfree_rcu_test=1 and kfree_by_call_rcu=1, the kfree-scale threads
+> queue kfree_call_rcu() callbacks via call_rcu(), and kfree_call_rcu()
+> lives in module text, kfree_scale_cleanup() stops the threads but not
+> wait already-queued callbacks, so module unload can free the text while
+> RCU core still holds references to it. this commit therefore invoke
+> rcu_barrier() after stopping the threads.
+> 
+> Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 
-Describe the register bank, banked data aperture, clock, interrupt and
-reset under a single flash controller node. Its NAND interface has two
-chip selects and can use the receive and transmit sides of SSP DMA
-queue 5.
+Good catch!
 
-Use the common NAND chip properties. The example uses the 256-byte
-Hamming layout used on Almond+.
+It would be good to move the kfree_by_call_rcu functionality to mm,
+but that is not urgent and in the meantime:
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- .../bindings/mtd/cortina,cs7542-flash.yaml         | 114 +++++++++++++++++++++
- 1 file changed, 114 insertions(+)
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
-new file mode 100644
-index 000000000..6015b5a26
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
-@@ -0,0 +1,114 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mtd/cortina,cs7542-flash.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 flash controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The CS7542 flash controller on the AXI peripheral bus has register space,
-+  a banked data aperture, an interrupt and a reset shared by the NAND,
-+  parallel NOR and serial flash interfaces. The controller registers select
-+  the bank exposed in the aperture. The NAND interface has two chip selects
-+  and supports 8-bit and 16-bit devices, programmed I/O, hardware Hamming
-+  ECC with 256-byte or 512-byte steps, and hardware BCH ECC.
-+
-+properties:
-+  $nodename:
-+    pattern: "^flash-controller@[0-9a-f]+$"
-+
-+  compatible:
-+    const: cortina,cs7542-flash
-+
-+  reg:
-+    items:
-+      - description: Flash controller registers
-+      - description: Banked flash data aperture
-+
-+  reg-names:
-+    items:
-+      - const: regs
-+      - const: data
-+
-+  clocks:
-+    maxItems: 1
-+    description: AXI bus clock
-+
-+  interrupts:
-+    maxItems: 1
-+    description: Flash controller interrupt
-+
-+  resets:
-+    maxItems: 1
-+    description: Reset shared by the NAND, parallel NOR and serial flash
-+      interfaces in the flash controller
-+
-+  nand-controller:
-+    type: object
-+    $ref: nand-controller.yaml#
-+
-+    properties:
-+      dmas:
-+        items:
-+          - description: Receive channel of SSP DMA queue 5
-+          - description: Transmit channel of SSP DMA queue 5
-+
-+      dma-names:
-+        items:
-+          - const: rx
-+          - const: tx
-+
-+    dependencies:
-+      dmas: [dma-names]
-+      dma-names: [dmas]
-+
-+    patternProperties:
-+      "^nand@[2-9a-f]$": false
-+      "^nand@[01]$":
-+        type: object
-+        $ref: raw-nand-chip.yaml#
-+        properties:
-+          reg:
-+            minimum: 0
-+            maximum: 1
-+        unevaluatedProperties: false
-+
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - interrupts
-+  - nand-controller
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    flash-controller@f0050000 {
-+        compatible = "cortina,cs7542-flash";
-+        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-+        reg-names = "regs", "data";
-+        clocks = <&axi_clk>;
-+        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-+
-+        nand-controller {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            nand@0 {
-+                reg = <0>;
-+                nand-ecc-algo = "hamming";
-+                nand-ecc-step-size = <256>;
-+                nand-ecc-strength = <1>;
-+            };
-+        };
-+    };
+Over to Joel and Boqun.
 
--- 
-2.53.0
+							Thanx, Paul
 
-
+> ---
+>  kernel/rcu/rcuscale.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/kernel/rcu/rcuscale.c b/kernel/rcu/rcuscale.c
+> index 681f08e644cc..2cf0bc071aa1 100644
+> --- a/kernel/rcu/rcuscale.c
+> +++ b/kernel/rcu/rcuscale.c
+> @@ -906,6 +906,8 @@ kfree_scale_cleanup(void)
+>  		kfree_reader_tasks = NULL;
+>  	}
+>  
+> +	if (kfree_by_call_rcu)
+> +		rcu_barrier();
+>  	torture_cleanup_end();
+>  }
+>  
+> @@ -955,12 +957,14 @@ kfree_scale_init(void)
+>  
+>  		if (WARN_ON_ONCE(jiffies_at_lazy_cb - jif_start < 2 * HZ)) {
+>  			pr_alert("ERROR: call_rcu() CBs are not being lazy as expected!\n");
+> +			kfree_by_call_rcu = 0;
+>  			firsterr = -1;
+>  			goto unwind;
+>  		}
+>  
+>  		if (WARN_ON_ONCE(jiffies_at_lazy_cb - jif_start > 3 * HZ)) {
+>  			pr_alert("ERROR: call_rcu() CBs are being too lazy!\n");
+> +			kfree_by_call_rcu = 0;
+>  			firsterr = -1;
+>  			goto unwind;
+>  		}
+> -- 
+> 2.17.1
+> 
+> 
