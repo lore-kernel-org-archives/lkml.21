@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618124;
-	b=tJjOgJkRe0ZLqOblHNnNyIfp6xz2FjXagh60N/Fj8TM4rZCtBIbpmSsFAqcGEn0yuJol
-	 f1yZliUjUNnHzOjGmjK6LRwSGSh9GbKg5TSt2g/ad4ia2vw5uTN5F/VXqdPOgCff2qIM9
-	 SDElRGgcRaVmkKlr1MKlCQxAwEXQ3itL3DUmf8tppeYXqFEbgixdHjNJcJWwLk1DtTdEl
-	 dg7KVVjzXekmzkG8avCkeQtxmocx3i2kiDnG3WKVqaSbh9XpytHWGObQ7XVytnnnI5yPF
-	 NXy8TYsFzU44LQ4WRHmEKwgfTXYSZeZFIqXhy2GcmBYmnfTTcVubavZqxmo4Dkx3Pow==
+	t=1796618131;
+	b=LJUWddWBESdpOrJHqXpmzSxeTfGBMplA5JdopwD5PzJ8n0ABvRxK/0x9Dv4gxq4TXHCT
+	 m9hTsJrwKF95XO08DhaGFcGXNVXaoqQPPTFakdCjI2OgypJrNGy7v5PLzLMcwgwjmkJ6P
+	 gjjvm+KXho9vsZAiS817iJsduSZyiQ86ftihDT33EznEjhcEQE/9yFMh0DNr0YFIr68Sf
+	 oPDKV83JXLKPKbIpE0fr7SwNTQR26o7wNNTgAZOxnbDojm4n9RkTyKe3SP3r4ISWQluxt
+	 zJIAXnnAaKn3UwfTdo2NRee9FU/QCtqQHOyeKx50Laqc6Ybo8e8QueAodljIexwuuAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=UCyz6JzB3ZQpDYxye6acSCj9ola+36YSzc2OdGaAh64=;
-	b=yb8tSxYhexbwgurEOZd0nm3VJ2fCjqNZkfWAMlHgkppE2kLyVjh0Swc1P8kgi7LoAh3c
-	 +eQywdiuj96vrf32lMMuJrrh2IDcUbh6FYOBYGGnPKquI/skTLVHSAVsgyP34hIrGZbyp
-	 ujSf328w83bcuRWI89Vz+uOsaAjYMcrviJeDqXag12atZdIXBKo0fE9OIeXwQauFuIABs
-	 TVyxhN8ENNSY00AV7ry7dfwZrmq8iWBraJABaDlyMAL13UWKqhz0ykjHiKweAK04y9ANi
-	 CLH7/fvhpeuTnDdUM2iOxio8QbMruUxsxOKCsVyTeGSQKBqA2TbCaIsbi/E9DXCAQQA==
+	bh=JYv6v1uAZYzIhca/pYE52lNBkIBXC179W2klS66T3cc=;
+	b=00UjoPKvrcXu2jX84v/BIdxaod2zOVVRD+iXYDUjzCciB97bHhVICa4QRHWFjqT0cUCa
+	 ed4P4zkNGdsHgGf4cIbSvD7y6VCFLZ+VPuaFv7qPED+RjhDMcaILu+eLvnzSkZEJjYGVi
+	 abL1XrhHmXchGSLrvDd77pndvx2fa98AIG7jWxSeHkgD7e6GJonWmFrjvgXFIo6/zOMlo
+	 BLuBjGWRvQ6Qu+Il7xQwFjQfsQOXPJ/AILQ4GZUQirx/8Sp5/LH0rqlCrTQ6jXP8nnk1f
+	 nCZnrW2rDXsmrUP+sxlJ9kh0xTFJGvdDXwSrfFSe7Ti+57XClYTs+hty+20IfGCFCKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E4QIp1gO;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="n6+1la/x";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17BF1606A685
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17BF1606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E93606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:35:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E93606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E4QIp1gO
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3846d5f54c1so3245116eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:35:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n6+1la/x
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3875029077eso9318879eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:35:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618123; x=1797222923; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618130; x=1797222930; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UCyz6JzB3ZQpDYxye6acSCj9ola+36YSzc2OdGaAh64=;
-        b=E4QIp1gOKM5n5uO6v7bSQcDCvPbMJX4UF4vPzna0cHMhmZad2sfebVHitq9HaLPHub
-         g4/Whdr/hvjeWqpWcb2chLxCIaoQVbNrbVYHNfCjORq8fiOhzCGTASPahNQIzdDIsomJ
-         zj5afBcQHW61HrLermyoA+vnf99LbppdQ9RfNGawSNsqH5WCq98URwzrbRe2r538cUab
-         Ug/O5WXnHZWDpepY9CVPfmDJSVSayGp+9jDBXr4PCSRophs2RySPWyzgiKfoGZBjFoUi
-         lmn1BaUMxeXg0aDyzHIlTQbYwrAkuYpjsyGLSuExmAxsUQPKoYcWlSD8C8zL7IXHJ6pK
-         TxMg==
+        bh=JYv6v1uAZYzIhca/pYE52lNBkIBXC179W2klS66T3cc=;
+        b=n6+1la/xPH/jfLKtGF73XtkeT4hYGeG4N5eGo5nItz9mcEQR1x8v+zWt5S+bdAZDiT
+         UfcQzBfYfDtttDm24U1Zi+q4MfKCpx1O8ijh5BVMmg2oC3vDh5+He9e918dbvyH6wdnT
+         y0sUZYDNYqhqU4Jjln+6UjLcVBACorhuGHJwkUf5Wc5jWFr/8HCb46FNhfTrEXfV1cSk
+         mAL13KKCu9cuklE2CCbRFzimPrhYDSQTmNy48J+1j2tgZ4cI0Jn15ZmQFh7TRyWb+6LP
+         PVb0DRJ1DH736UBN3nzyPJdRzITOwn+PWwJND/Rjorvw7X4gSO8nNodViibDFlnxKXMe
+         cB7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618123; x=1797222923;
+        d=1e100.net; s=20260707; t=1796618130; x=1797222930;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UCyz6JzB3ZQpDYxye6acSCj9ola+36YSzc2OdGaAh64=;
-        b=IWjz6ghdkiJxILkqN4oQBuI8x6yj+hShTkmI5R8wBW4dpYm7yDQ0i+n/tBLBn9Gmcb
-         a/OM/aMr6IxnfzzdWm3HeQz1iKwsRacLM8Lsr6XJy75uXnWQxy/aKCDZdUo5fc1pVzWk
-         pp//0hQsI+4ycW1Yk5GnKlhk3IwLWXWFgrVNknMzc11uw0Eh7JMTfRmCylgg157M0nv3
-         s9LRmXViHWcKQA8rnzTLcf8rQPtKlUmDnIs8EN/C2E9wGtPCKq1P+Nf9kO2NJ3NR3eOB
-         KEc8vNIiJAX9VsjF96hQvkla7fhHG0Ydx2ab1JYN4/oahwrQTR3Y36Q+M/fluohEM44F
-         2ezg==
-X-Forwarded-Encrypted: i=1; AL+hErH3MGa3ZA//kcHD6myuNzFVMGjYh+vDsKswybSvv3G7qqFFGwx+5aLXN43JM9dHT+pSRgeQp8ouTA2X/V4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaZGSueHpkFN4EWgE+dNIHK3mwmwh2LEsv+sY/Ab1MktgQ9Kw2
-	9i93Wr+J6zaJozRVPoTNYpPav7tGZ7B4kw3YZbmFe+Qyc1T2HvCAJijGCvNhklXcOLn3NCgq4tx
-	nSIiFoBB9Fw==
-X-Received: from dycuf14.prod.google.com ([2002:a05:7300:10e:b0:37b:806f:5de2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:dc14:b0:386:d917:8d8a
- with SMTP id 5a478bee46e88-3875219719emr13274233eec.27.1796618122933; Sun, 06
- Dec 2026 20:35:22 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:33:14 -0800
+        bh=JYv6v1uAZYzIhca/pYE52lNBkIBXC179W2klS66T3cc=;
+        b=pTyO9Jejj2h0JLsZOzHe6CiQatJrSQM7H1tKuC9m/dz4J9FnXuu2aZIU8blTdBGEkc
+         DPA+1CMxblUtBsNnellEPJjgjXcfNoHrrn1Kmk+geuRxq6GDZCiDSZpPg3BbFRQaxghC
+         NX0cqz1h4j0BKEVBwOHfVoXcUbG4ujl02xwvrWn32QU5QBAXSJcudBWSOzc0Ja6Pe1al
+         Ij+Xgd4xCFuJ/apVEEt+lTd6PM049M3DNLdgs/U2s52MrI0d6jiVIRHUHiD5YWzRLYd6
+         mS/AoavZ6vjolX1JNiKYw7mhb9wTYh9SKmjH+iiHHvv5/8RMLGXIYglJwx3yRO0u79Tf
+         pdGw==
+X-Forwarded-Encrypted: i=1; AL+hErEyTHGO1o1gV6oeKeLqklIpnDb+vfeabLBj2+l41F7HNM4TwWc7CWpDhj6U0WQLurkjO5meaz/BpLwTjW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpLVcZa03gHX3Q/QMgs+N5RmJ+HVnE9dX2R1E1hvJIiDPA/ck7
+	Sqi4PqWug7lIrHSqS7E3bcxdKXBBDRTM+9340c13f8ouEVjJ8SQ3zDMCoHvmSlhFYJF527NGPvN
+	kUboVMU8cTw==
+X-Received: from dyxx27-n1.prod.google.com ([2002:a05:693c:829b:10b0:387:16a9:be02])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:d806:b0:386:a0cc:b97d
+ with SMTP id 5a478bee46e88-38751fc5a8amr9545858eec.4.1796618130175; Sun, 06
+ Dec 2026 20:35:30 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:33:15 -0800
 In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043316.1158103-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-32-irogers@google.com>
-Subject: [PATCH v4 31/32] perf script: Display metrics for perf stat record data
+Message-ID: <20261207043316.1158103-33-irogers@google.com>
+Subject: [PATCH v4 32/32] perf test: Add stat record metrics test
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -91,225 +91,648 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-perf script displays the counts of each stat round read from a perf stat
-record perf.data file. Also display, after each round, the metrics
-requested on the perf stat record command line (or all matching metrics
-when --all-metrics or stat.all-metrics=true is used), computed from the
-counts aggregated across CPUs and threads, for example:
+Test that metrics measured by perf stat record are displayed by perf
+stat report and perf script, that HEADER_PMU_FORMATS is recorded in the
+perf.data header, and that events recorded with -e only display matching
+JSON metrics in perf stat report and perf script when --all-metrics,
+stat.all-metrics=true, or -M is used.
 
-  $ perf stat record -M insn_per_cycle -a sleep 1
-  $ perf script
-  CPU THREAD         VAL         ENA         RUN        TIME EVENT
-  ...
-  cpu_atom/cpu-cycles/  metric:      0.7 instructions  insn_per_cycle
-  cpu_core/cpu-cycles/  metric:      1.3 instructions  insn_per_cycle
+Also add cross-architecture recorded metric unit tests in
+tests/parse-metric.c verifying:
+ - arm64 Neoverse-N2 frontend_bound and ipc matching and evaluation on
+   any host using HEADER_PMU_FORMATS, #slots from PMU caps, and
+   strcmp_cpuid_str() against raw-named recorded events, as well as
+   legacy-to-raw name inference for insn_per_cycle;
+ - backward-compatible name matching for older perf.data files lacking
+   HEADER_PMU_FORMATS;
+ - perf_env topology and CPU literal evaluation in expr__parse().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/Documentation/perf-script.txt |   6 ++
- tools/perf/builtin-script.c              | 125 ++++++++++++++++++++++-
- 2 files changed, 128 insertions(+), 3 deletions(-)
+ tools/perf/tests/parse-metric.c | 407 ++++++++++++++++++++++++++++++++
+ tools/perf/tests/shell/stat.sh  | 153 ++++++++++++
+ 2 files changed, 560 insertions(+)
 
-diff --git a/tools/perf/Documentation/perf-script.txt b/tools/perf/Documentation/perf-script.txt
-index 844167017521..ff7a759509af 100644
---- a/tools/perf/Documentation/perf-script.txt
-+++ b/tools/perf/Documentation/perf-script.txt
-@@ -477,6 +477,12 @@ include::itrace.txt[]
- 	default behavior.  If you want to see separate CALLCHAIN_DEFERRED
- 	records for some reason, use --no-merge-callchains explicitly.
- 
-+--all-metrics::
-+	Display all metrics that match the recorded stat events in the perf data
-+	file, rather than only the metrics requested on the 'perf stat record'
-+	command line. Default setting can be changed with
-+	"perf config stat.all-metrics=true".
-+
- :GMEXAMPLECMD: script
- :GMEXAMPLESUBCMD:
- include::guest-files.txt[]
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 00f5bf9077d8..f3b5af488dad 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -2334,8 +2334,13 @@ static void script_print_metric(struct perf_stat_config *config __maybe_unused,
- 
- 	if (!fmt)
- 		return;
--	perf_sample__fprintf_start(NULL, mctx->sample, mctx->thread, mctx->evsel,
--				   PERF_RECORD_SAMPLE, mctx->fp);
-+	if (mctx->sample) {
-+		perf_sample__fprintf_start(NULL, mctx->sample, mctx->thread, mctx->evsel,
-+					   PERF_RECORD_SAMPLE, mctx->fp);
-+	} else {
-+		/* Metric computed from the counts of a perf stat record round. */
-+		fputs(evsel__name(mctx->evsel), mctx->fp);
-+	}
- 	fputs("\tmetric: ", mctx->fp);
- 	if (color)
- 		color_fprintf(mctx->fp, color, fmt, val);
-@@ -3788,26 +3793,130 @@ static void script__setup_sample_type(struct perf_script *script)
- 	}
+diff --git a/tools/perf/tests/parse-metric.c b/tools/perf/tests/parse-metric.c
+index 6f91e64a4123..3f66bea23c39 100644
+--- a/tools/perf/tests/parse-metric.c
++++ b/tools/perf/tests/parse-metric.c
+@@ -2,13 +2,17 @@
+ #include <linux/compiler.h>
+ #include <elf.h>
+ #include <errno.h>
++#include <math.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <perf/cpumap.h>
+ #include <perf/evlist.h>
+ #include "metricgroup.h"
+ #include "tests.h"
+ #include "pmu-events/pmu-events.h"
++#include "env.h"
+ #include "evlist.h"
++#include "evsel.h"
+ #include "rblist.h"
+ #include "debug.h"
+ #include "expr.h"
+@@ -292,6 +296,404 @@ static int test_metric_group(void)
+ 	return 0;
  }
  
-+/*
-+ * Set up the computation of metrics whose events were all recorded by perf stat
-+ * record. Counts are aggregated globally for the metrics.
-+ */
-+static bool script_stat_metrics_init(struct evlist *evlist)
++static struct evsel *add_recorded_evsel(struct evlist *evlist, __u32 type,
++					__u64 config, const char *name,
++					struct perf_cpu_map *cpus)
 +{
-+	struct perf_thread_map *threads = evlist__core(evlist)->threads;
-+	struct evsel *counter;
-+	bool need_aggr = false;
++	struct perf_event_attr attr = {
++		.type = type,
++		.size = sizeof(attr),
++		.config = config,
++		.exclude_guest = 1,
++	};
++	struct evsel *evsel = evsel__new(&attr);
 +
-+	evlist__for_each_entry(evlist, counter) {
-+		if (!counter->stats)
-+			return false;
++	if (!evsel)
++		return NULL;
++
++	evsel->name = strdup(name);
++	if (!evsel->name) {
++		evsel__put(evsel);
++		return NULL;
 +	}
-+	/* Metrics may use system_wide, such as for #target_cpu. */
-+	stat_config.system_wide = !threads || perf_thread_map__nr(threads) < 1 ||
-+				  perf_thread_map__pid(threads, /*idx=*/0) == -1;
-+	metricgroup__add_recorded_metrics(evlist, /*metrics=*/NULL,
++	evsel->core.cpus = perf_cpu_map__get(cpus);
++	evsel->core.pmu_cpus = perf_cpu_map__get(cpus);
++	evsel->supported = true;
++	evlist__add(evlist, evsel);
++	return evsel;
++}
++
++static bool has_metric(struct evlist *evlist, const char *name)
++{
++	struct metric_expr *mexp;
++	struct metric_event *me;
++	struct evsel *evsel;
++
++	evlist__for_each_entry(evlist, evsel) {
++		me = metricgroup__lookup(evlist__metric_events(evlist), evsel, false);
++		if (!me)
++			continue;
++		list_for_each_entry(mexp, &me->head, nd) {
++			if (!strcmp(mexp->metric_name, name))
++				return true;
++		}
++	}
++	return false;
++}
++
++static int init_arm64_n2_env(struct perf_env *env, bool with_formats)
++{
++	static const char arm64_mappings[] = "8:armv8_pmuv3_0";
++
++	perf_env__init(env);
++	env->arch = strdup("aarch64");
++	env->cpuid = strdup("0x00000000410fd490");
++	env->nr_cpus_avail = 4;
++	env->nr_cpus_online = 4;
++	env->pmu_mappings = malloc(sizeof(arm64_mappings));
++	env->pmu_caps = calloc(1, sizeof(*env->pmu_caps));
++	if (!env->arch || !env->cpuid || !env->pmu_mappings || !env->pmu_caps)
++		return -ENOMEM;
++
++	env->nr_pmu_mappings = 1;
++	memcpy(env->pmu_mappings, arm64_mappings, sizeof(arm64_mappings));
++
++	env->nr_pmus_with_caps = 1;
++	env->pmu_caps[0].pmu_name = strdup("armv8_pmuv3_0");
++	env->pmu_caps[0].caps = calloc(1, sizeof(char *));
++	if (!env->pmu_caps[0].pmu_name || !env->pmu_caps[0].caps)
++		return -ENOMEM;
++	env->pmu_caps[0].nr_caps = 1;
++	env->pmu_caps[0].caps[0] = strdup("slots=5");
++	if (!env->pmu_caps[0].caps[0])
++		return -ENOMEM;
++
++	if (with_formats) {
++		env->pmu_formats = calloc(1, sizeof(*env->pmu_formats));
++		if (!env->pmu_formats)
++			return -ENOMEM;
++		env->nr_pmus_with_formats = 1;
++		env->pmu_formats[0].pmu_name = strdup("armv8_pmuv3_0");
++		env->pmu_formats[0].formats = calloc(1, sizeof(char *));
++		if (!env->pmu_formats[0].pmu_name || !env->pmu_formats[0].formats)
++			return -ENOMEM;
++		env->pmu_formats[0].nr_formats = 1;
++		env->pmu_formats[0].formats[0] = strdup("event=config:0-15");
++		if (!env->pmu_formats[0].formats[0])
++			return -ENOMEM;
++	}
++	return 0;
++}
++
++/*
++ * Verify cross-architecture recorded metric lookup and evaluation using arm64
++ * Neoverse-N2's frontend_bound (which exercises perf_env__metrics_table(),
++ * HEADER_PMU_FORMATS, #slots from PMU caps, and strcmp_cpuid_str()) and ipc
++ * against raw-named recorded events.
++ */
++static int test_cross_arch_arm64_with_formats(void)
++{
++	struct perf_env env;
++	struct perf_cpu_map *cpus = NULL;
++	struct evlist *evlist = NULL;
++	struct value vals[] = {
++		{ .event = "r08", .val = 2500 }, /* INST_RETIRED */
++		{ .event = "r10", .val = 50 },   /* BR_MIS_PRED */
++		{ .event = "r11", .val = 1000 }, /* CPU_CYCLES */
++		{ .event = "r3e", .val = 2000 }, /* STALL_SLOT_FRONTEND */
++		{ .event = NULL, },
++	};
++	double ipc, frontend;
++	int ret = -1;
++
++	if (!find_core_metrics_table(EM_AARCH64, "0x00000000410fd490"))
++		return 0;
++
++	if (init_arm64_n2_env(&env, /*with_formats=*/true))
++		goto out;
++
++	cpus = perf_cpu_map__new("0-3");
++	evlist = evlist__new();
++	if (!cpus || !evlist)
++		goto out;
++
++	evlist__set_env(evlist, &env);
++	perf_evlist__set_maps(evlist__core(evlist), cpus, NULL);
++
++	if (!add_recorded_evsel(evlist, 8, 0x08, "r08", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x10, "r10", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x11, "r11", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x3e, "r3e", cpus))
++		goto out;
++
++	if (evlist__alloc_stats(/*config=*/NULL, evlist, /*alloc_raw=*/false))
++		goto out;
++	load_runtime_stat(evlist, vals);
++
++	metricgroup__add_recorded_metrics(evlist, "frontend_bound,ipc",
 +					  /*pmu_filter=*/NULL,
 +					  /*cputype_filter=*/false,
-+					  stat_config.metric_no_group,
-+					  stat_config.metric_no_merge,
-+					  stat_config.metric_no_threshold,
-+					  stat_config.all_metrics,
-+					  stat_config.system_wide,
++					  /*metric_no_group=*/false,
++					  /*metric_no_merge=*/false,
++					  /*metric_no_threshold=*/true,
++					  /*all_metrics=*/false,
++					  /*system_wide=*/false,
 +					  /*default_metricgroup=*/false,
 +					  /*metric_only=*/NULL);
 +
-+	if (rblist__empty(evlist__metric_events(evlist)))
-+		return false;
-+
-+	if (!stat_config.aggr_map) {
-+		stat_config.aggr_get_id = script_aggr_cpu_id_get;
-+		stat_config.aggr_map =
-+			cpu_aggr_map__new(evlist__core(evlist)->user_requested_cpus,
-+					  aggr_cpu_id__global, /*data=*/NULL,
-+					  /*needs_sort=*/false);
-+		if (!stat_config.aggr_map)
-+			return false;
++	if (!has_metric(evlist, "ipc") || !has_metric(evlist, "frontend_bound")) {
++		pr_err("Cross-arch arm64 metrics not matched with HEADER_PMU_FORMATS\n");
++		goto out;
 +	}
++
++	ipc = compute_single(evlist, "ipc");
++	if (!(fabs(ipc - 2.5) <= 1e-6)) {
++		pr_err("Cross-arch arm64 ipc wrong: got %f expected 2.5\n", ipc);
++		goto out;
++	}
++
 +	/*
-+	 * The aggregated stats may already have been allocated, with the
-+	 * aggr_map, for metrics computed from samples. Check every evsel in
-+	 * case an earlier partial allocation failed partway through.
++	 * For Neoverse-N2 r0p0 (0x410fd490), strcmp_cpuid_str(0x410fd490) == 1
++	 * selects the (STALL_SLOT_FRONTEND - CPU_CYCLES) branch:
++	 * 100 * (((2000 - 1000) / (1000 * 5)) - (50 / 1000)) = 15.0.
 +	 */
-+	evlist__for_each_entry(evlist, counter) {
-+		if (!counter->stats->aggr) {
-+			need_aggr = true;
-+			break;
-+		}
-+	}
-+	if (need_aggr) {
-+		evlist__for_each_entry(evlist, counter) {
-+			zfree(&counter->stats->aggr);
-+			counter->stats->nr_aggr = 0;
-+		}
-+		if (evlist__alloc_aggr_stats(evlist, stat_config.aggr_map->nr)) {
-+			evlist__for_each_entry(evlist, counter) {
-+				zfree(&counter->stats->aggr);
-+				counter->stats->nr_aggr = 0;
-+			}
-+			return false;
-+		}
++	frontend = compute_single(evlist, "frontend_bound");
++	if (!(fabs(frontend - 15.0) <= 1e-6)) {
++		pr_err("Cross-arch arm64 frontend_bound wrong: got %f expected 15.0\n",
++		       frontend);
++		goto out;
 +	}
 +
-+	if (!stat_config.output)
-+		stat_config.output = stdout;
-+	stat_config.aggr_mode = AGGR_GLOBAL;
-+	return true;
-+}
++	/* Also verify --all-metrics / perf script discovery path. */
++	evlist__free_stats(evlist);
++	evlist__put(evlist);
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++	evlist__set_env(evlist, &env);
++	perf_evlist__set_maps(evlist__core(evlist), cpus, NULL);
++	if (!add_recorded_evsel(evlist, 8, 0x08, "r08", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x10, "r10", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x11, "r11", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x3e, "r3e", cpus))
++		goto out;
++	if (evlist__alloc_stats(/*config=*/NULL, evlist, /*alloc_raw=*/false))
++		goto out;
++	load_runtime_stat(evlist, vals);
 +
-+static void script_print_stat_metrics(struct evlist *evlist)
-+{
-+	struct evsel *counter;
-+	int aggr_idx;
++	if (metricgroup__add_matching_metrics(evlist, /*system_wide=*/false) ||
++	    !has_metric(evlist, "ipc") || !has_metric(evlist, "frontend_bound")) {
++		pr_err("Cross-arch arm64 add_matching_metrics failed\n");
++		goto out;
++	}
 +
-+	evlist__for_each_entry(evlist, counter) {
-+		struct perf_stat_output_ctx ctx = {
-+			.print_metric = script_print_metric,
-+			.new_line = script_new_line,
-+			.ctx = &(struct metric_ctx) {
-+				.evsel = counter,
-+				.fp = stdout,
-+			},
-+			.force_header = false,
++	/*
++	 * Verify legacy-to-raw name inference across architectures (e.g. a
++	 * common metric referencing cpu-cycles/instructions matched against
++	 * recorded sysfs-encoded PMU events when the host lacks that PMU).
++	 */
++	evlist__free_stats(evlist);
++	evlist__put(evlist);
++	evlist = evlist__new();
++	if (!evlist)
++		goto out;
++	evlist__set_env(evlist, &env);
++	perf_evlist__set_maps(evlist__core(evlist), cpus, NULL);
++	if (!add_recorded_evsel(evlist, 8, 0x08, "armv8_pmuv3_0/instructions/u", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x11, "armv8_pmuv3_0/cpu-cycles/u", cpus))
++		goto out;
++	if (evlist__alloc_stats(/*config=*/NULL, evlist, /*alloc_raw=*/false))
++		goto out;
++	{
++		struct value legacy_vals[] = {
++			{ .event = "armv8_pmuv3_0/instructions/u", .val = 2000 },
++			{ .event = "armv8_pmuv3_0/cpu-cycles/u",   .val = 1000 },
++			{ .event = NULL, },
 +		};
 +
-+		cpu_aggr_map__for_each_idx(aggr_idx, stat_config.aggr_map)
-+			perf_stat__print_shadow_stats(&stat_config, counter, aggr_idx, &ctx);
++		load_runtime_stat(evlist, legacy_vals);
 +	}
++	metricgroup__add_recorded_metrics(evlist, "insn_per_cycle",
++					  /*pmu_filter=*/NULL,
++					  /*cputype_filter=*/false,
++					  /*metric_no_group=*/false,
++					  /*metric_no_merge=*/false,
++					  /*metric_no_threshold=*/true,
++					  /*all_metrics=*/false,
++					  /*system_wide=*/false,
++					  /*default_metricgroup=*/false,
++					  /*metric_only=*/NULL);
++	if (!has_metric(evlist, "insn_per_cycle") ||
++	    !(fabs(compute_single(evlist, "insn_per_cycle") - 2.0) <= 1e-6)) {
++		pr_err("Cross-arch legacy-to-raw insn_per_cycle matching failed\n");
++		goto out;
++	}
++
++	ret = 0;
++out:
++	if (evlist) {
++		evlist__free_stats(evlist);
++		evlist__put(evlist);
++	}
++	perf_cpu_map__put(cpus);
++	perf_env__exit(&env);
++	return ret;
 +}
 +
- static int process_stat_round_event(const struct perf_tool *tool __maybe_unused,
- 				    struct perf_session *session,
- 				    union perf_event *event)
- {
- 	struct perf_record_stat_round *round = &event->stat_round;
- 	struct evsel *counter;
-+	static int show_metrics = -1;
++/*
++ * Verify backward-compatible name matching for older perf.data files that lack
++ * HEADER_PMU_FORMATS.
++ */
++static int test_cross_arch_arm64_formatless(void)
++{
++	struct perf_env env;
++	struct perf_cpu_map *cpus = NULL;
++	struct evlist *evlist = NULL;
++	struct value vals[] = {
++		{ .event = "armv8_pmuv3_0/inst_retired/u", .val = 3000 },
++		{ .event = "armv8_pmuv3_0/cpu_cycles/u",   .val = 1000 },
++		{ .event = "armv8_pmuv3_0/br_mis_pred/u",  .val = 500 },
++		{ .event = NULL, },
++	};
++	double ipc;
++	int ret = -1;
 +
-+	if (show_metrics < 0)
-+		show_metrics = script_stat_metrics_init(session->evlist) ? 1 : 0;
++	if (!find_core_metrics_table(EM_AARCH64, "0x00000000410fd490"))
++		return 0;
 +
-+	if (show_metrics)
-+		evlist__reset_aggr_stats(session->evlist);
- 
- 	evlist__for_each_entry(session->evlist, counter) {
- 		perf_stat_process_counter(&stat_config, counter);
- 		process_stat(counter, round->time);
- 	}
- 
-+	if (show_metrics)
-+		script_print_stat_metrics(session->evlist);
++	if (init_arm64_n2_env(&env, /*with_formats=*/false))
++		goto out;
 +
- 	process_stat_interval(round->time);
- 	return 0;
- }
- 
- static int process_stat_config_event(const struct perf_tool *tool __maybe_unused,
--				     struct perf_session *session __maybe_unused,
-+				     struct perf_session *session,
- 				     union perf_event *event)
- {
-+	struct evsel *counter;
++	cpus = perf_cpu_map__new("0-3");
++	evlist = evlist__new();
++	if (!cpus || !evlist)
++		goto out;
 +
- 	perf_event__read_stat_config(&stat_config, &event->stat_config);
- 
- 	/*
-@@ -3816,6 +3925,13 @@ static int process_stat_config_event(const struct perf_tool *tool __maybe_unused
- 	 */
- 	stat_config.aggr_mode = AGGR_NONE;
- 
++	evlist__set_env(evlist, &env);
++	perf_evlist__set_maps(evlist__core(evlist), cpus, NULL);
++
++	if (!add_recorded_evsel(evlist, 8, 0x08, "armv8_pmuv3_0/inst_retired/u", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x11, "armv8_pmuv3_0/cpu_cycles/u", cpus) ||
++	    !add_recorded_evsel(evlist, 8, 0x10, "armv8_pmuv3_0/br_mis_pred/u", cpus))
++		goto out;
++
++	if (evlist__alloc_stats(/*config=*/NULL, evlist, /*alloc_raw=*/false))
++		goto out;
++	load_runtime_stat(evlist, vals);
++
++	metricgroup__add_recorded_metrics(evlist, "ipc,frontend_bound",
++					  /*pmu_filter=*/NULL,
++					  /*cputype_filter=*/false,
++					  /*metric_no_group=*/false,
++					  /*metric_no_merge=*/false,
++					  /*metric_no_threshold=*/true,
++					  /*all_metrics=*/false,
++					  /*system_wide=*/false,
++					  /*default_metricgroup=*/false,
++					  /*metric_only=*/NULL);
++
++	if (!has_metric(evlist, "ipc")) {
++		pr_err("Formatless cross-arch arm64 ipc not matched\n");
++		goto out;
++	}
++	if (has_metric(evlist, "frontend_bound")) {
++		pr_err("Formatless cross-arch arm64 frontend_bound falsely matched\n");
++		goto out;
++	}
++
++	ipc = compute_single(evlist, "ipc");
++	if (!(fabs(ipc - 3.0) <= 1e-6)) {
++		pr_err("Formatless cross-arch arm64 ipc wrong: got %f expected 3.0\n", ipc);
++		goto out;
++	}
++
++	ret = 0;
++out:
++	if (evlist) {
++		evlist__free_stats(evlist);
++		evlist__put(evlist);
++	}
++	perf_cpu_map__put(cpus);
++	perf_env__exit(&env);
++	return ret;
++}
++
++static int test_env_expr_literals(void)
++{
++	static const char pkgs[] = "0-3\0004-7";
++	static const char cores[] = "0,4\0001,5\0002,6\0003,7";
++	struct perf_env env, minimal_offline;
++	struct expr_parse_ctx *ctx = NULL;
++	double val;
++	int ret = -1;
++
++	perf_env__init(&env);
++	perf_env__init(&minimal_offline);
++	minimal_offline.offline = true;
++	env.arch = strdup("x86_64");
++	env.nr_cpus_avail = 8;
++	env.nr_cpus_online = 6;
++	env.sibling_cores = malloc(sizeof(pkgs));
++	env.sibling_threads = malloc(sizeof(cores));
++	if (!env.arch || !env.sibling_cores || !env.sibling_threads)
++		goto out;
++	env.nr_sibling_cores = 2;
++	memcpy(env.sibling_cores, pkgs, sizeof(pkgs));
++	env.nr_sibling_threads = 4;
++	memcpy(env.sibling_threads, cores, sizeof(cores));
++	env.nr_sibling_dies = 2;
++
++	ctx = expr__ctx_new();
++	if (!ctx)
++		goto out;
++	ctx->sctx.env = &env;
++	ctx->sctx.system_wide = true;
++
++	if (expr__parse(&val, ctx, "#num_packages") || val != 2.0 ||
++	    expr__parse(&val, ctx, "#num_dies") || val != 2.0 ||
++	    expr__parse(&val, ctx, "#num_cores") || val != 4.0 ||
++	    expr__parse(&val, ctx, "#num_cpus") || val != 8.0 ||
++	    expr__parse(&val, ctx, "#num_cpus_online") || val != 6.0 ||
++	    expr__parse(&val, ctx, "#smt_on") || val != 1.0 ||
++	    expr__parse(&val, ctx, "#has_pmem") || val != 0.0 ||
++	    expr__parse(&val, ctx, "#system_tsc_freq") || val != 0.0) {
++		pr_err("perf_env expr literal evaluation failed\n");
++		goto out;
++	}
++
++	ctx->sctx.user_requested_cpu_list = strdup("0,4");
++	if (!ctx->sctx.user_requested_cpu_list ||
++	    expr__parse(&val, ctx, "#core_wide") || val != 1.0) {
++		pr_err("perf_env #core_wide full core failed\n");
++		goto out;
++	}
++	free(ctx->sctx.user_requested_cpu_list);
++	ctx->sctx.user_requested_cpu_list = strdup("0");
++	if (!ctx->sctx.user_requested_cpu_list ||
++	    expr__parse(&val, ctx, "#core_wide") || val != 0.0) {
++		pr_err("perf_env #core_wide half core failed\n");
++		goto out;
++	}
++
 +	/*
-+	 * Mark counters unsupported until a PERF_RECORD_STAT event is
-+	 * processed for them by perf_event__process_stat_event().
++	 * An offline env with no headers must not fall back to the live host
++	 * for topology literals or strcmp_cpuid_str().
 +	 */
-+	evlist__for_each_entry(session->evlist, counter)
-+		counter->supported = false;
++	ctx->sctx.env = &minimal_offline;
++	if (!expr__parse(&val, ctx, "#num_cpus") ||
++	    expr__parse(&val, ctx, "strcmp_cpuid_str(0x410fd490)") || !isnan(val)) {
++		pr_err("minimal offline perf_env fell back to live host\n");
++		goto out;
++	}
 +
++	ret = 0;
++out:
++	expr__ctx_free(ctx);
++	perf_env__exit(&minimal_offline);
++	perf_env__exit(&env);
++	return ret;
++}
++
+ static int test__parse_metric(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
+ {
+ 	TEST_ASSERT_VAL("IPC failed", test_ipc() == 0);
+@@ -301,6 +703,11 @@ static int test__parse_metric(struct test_suite *test __maybe_unused, int subtes
+ 	TEST_ASSERT_VAL("Memory bandwidth", test_memory_bandwidth() == 0);
+ 	TEST_ASSERT_VAL("cache_miss_cycles failed", test_cache_miss_cycles() == 0);
+ 	TEST_ASSERT_VAL("test metric group", test_metric_group() == 0);
++	TEST_ASSERT_VAL("cross-arch arm64 with formats",
++			test_cross_arch_arm64_with_formats() == 0);
++	TEST_ASSERT_VAL("cross-arch arm64 formatless",
++			test_cross_arch_arm64_formatless() == 0);
++	TEST_ASSERT_VAL("perf_env expr literals", test_env_expr_literals() == 0);
  	return 0;
  }
  
-@@ -4201,6 +4317,8 @@ int cmd_script(int argc, const char **argv)
- 		    "Enable LBR callgraph stitching approach"),
- 	OPT_BOOLEAN('\0', "merge-callchains", &merge_deferred_callchains,
- 		    "Enable merge deferred user callchains"),
-+	OPT_BOOLEAN(0, "all-metrics", &stat_config.all_metrics,
-+		    "Display all metrics matching recorded stat events"),
- 	OPTS_EVSWITCH(&script.evswitch),
- 	OPT_END()
- 	};
-@@ -4572,6 +4690,7 @@ int cmd_script(int argc, const char **argv)
+diff --git a/tools/perf/tests/shell/stat.sh b/tools/perf/tests/shell/stat.sh
+index 7cd9999fd526..5a7ce3bc0cc5 100755
+--- a/tools/perf/tests/shell/stat.sh
++++ b/tools/perf/tests/shell/stat.sh
+@@ -6,9 +6,25 @@ set -e
  
- 	zstd_fini(&(session->zstd_data));
- 	evlist__free_stats(session->evlist);
-+	zfree(&stat_config.aggr_map);
- 	perf_session__delete(session);
- 	perf_script__exit(&script);
+ err=0
+ stat_output=$(mktemp /tmp/perf-stat-test-output.XXXXX)
++stat_data=""
++stat_config=""
++
++stat_record_metrics_cleanup() {
++  if [ -n "${stat_data}" ]
++  then
++    rm -f "${stat_data}" "${stat_data}.old"
++    stat_data=""
++  fi
++  if [ -n "${stat_config}" ]
++  then
++    rm -f "${stat_config}"
++    stat_config=""
++  fi
++}
  
+ cleanup() {
+   rm -f "${stat_output}"
++  stat_record_metrics_cleanup
+   trap - EXIT TERM INT
+ }
+ 
+@@ -99,6 +115,142 @@ test_stat_record_script() {
+   echo "stat record and script test [Success]"
+ }
+ 
++test_stat_record_metrics() {
++  echo "stat record metrics test"
++  if ! PERF_CONFIG=/dev/null perf stat -M insn_per_cycle true 2>&1 | \
++    grep -E -q "[0-9]+.*[[:space:]]+insn_per_cycle"
++  then
++    echo "stat record metrics test [Skipped insn_per_cycle metric unsupported]"
++    return
++  fi
++  stat_data=$(mktemp /tmp/perf-stat-test-data.XXXXX)
++  if ! PERF_CONFIG=/dev/null perf stat record -o "${stat_data}" \
++    -M insn_per_cycle true > /dev/null 2>&1
++  then
++    echo "stat record metrics test [Failed record]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf report -i "${stat_data}" --header-only -I 2>&1 | \
++    grep -q "pmu formats:"
++  then
++    echo "stat record metrics test [Failed missing HEADER_PMU_FORMATS]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf stat report -i "${stat_data}" 2>&1 | \
++    grep -E -q "#.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing metric in perf stat report]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf script -i "${stat_data}" 2>&1 | \
++    grep -E -q "metric:.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing metric in perf script]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf stat record -o "${stat_data}" \
++    -e instructions,cycles true > /dev/null 2>&1
++  then
++    echo "stat record metrics test [Failed record with events]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if PERF_CONFIG=/dev/null perf stat report -i "${stat_data}" 2>&1 | \
++    grep -E -q "#.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed unexpected metric in perf stat report]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf stat report --all-metrics -i "${stat_data}" 2>&1 | \
++    grep -E -q "#.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing metric in perf stat report --all-metrics]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if PERF_CONFIG=/dev/null perf script -i "${stat_data}" 2>&1 | \
++    grep -E -q "metric:.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed unexpected metric in perf script]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf script --all-metrics -i "${stat_data}" 2>&1 | \
++    grep -E -q "metric:.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing metric in perf script --all-metrics]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  stat_config=$(mktemp /tmp/perf-stat-test-config.XXXXX)
++  printf "[stat]\nall-metrics = true\n" > "${stat_config}"
++  if ! PERF_CONFIG="${stat_config}" perf stat report -i "${stat_data}" 2>&1 | \
++    grep -E -q "#.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed stat report stat.all-metrics=true]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG="${stat_config}" perf script -i "${stat_data}" 2>&1 | \
++    grep -E -q "metric:.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed perf script stat.all-metrics=true]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  rm -f "${stat_config}"
++  stat_config=""
++  if ! PERF_CONFIG=/dev/null perf stat report -M insn_per_cycle -i "${stat_data}" 2>&1 | \
++    grep -E -q "#.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing metric in perf stat report -M insn_per_cycle]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf stat record -o "${stat_data}" true > /dev/null 2>&1
++  then
++    echo "stat record metrics test [Failed default record]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf stat report -i "${stat_data}" 2>&1 | \
++    grep -E -q "#.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing default metric in perf stat report]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  if ! PERF_CONFIG=/dev/null perf script -i "${stat_data}" 2>&1 | \
++    grep -E -q "metric:.*insn_per_cycle"
++  then
++    echo "stat record metrics test [Failed missing default metric in perf script]"
++    stat_record_metrics_cleanup
++    err=1
++    return
++  fi
++  stat_record_metrics_cleanup
++  echo "stat record metrics test [Success]"
++}
++
+ test_stat_repeat_weak_groups() {
+   echo "stat repeat weak groups test"
+   if ! perf stat -e '{cycles,cycles,cycles,cycles,cycles,cycles,cycles,cycles,cycles,cycles}' \
+@@ -608,6 +760,7 @@ test_null_stat
+ test_offline_cpu_stat
+ test_stat_record_report
+ test_stat_record_script
++test_stat_record_metrics
+ test_stat_repeat_weak_groups
+ test_topdown_groups
+ test_topdown_weak_groups
 -- 
 2.56.1.915.g69d5ec7298-goog
 
