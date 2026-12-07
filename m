@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664273;
-	b=X1RiUhMi0Q+LDaOUK5vS2KfzvRHtpIvir/u8BADcPUN0+3FzBU7lueGlnDOqYP64Dr4W
-	 XvGrge23pEoLcxZ3MOK/xJLNQhqlVWb9VC/3+WmimbmZ5AkXujwPkPvQrWkPFEOBWMcLw
-	 ALnCDe32YZfIDOvZIvAFoq6ES4NMfayLwdOrRClniWqDZVh+5xCcYfcGVxeY8WfRdhj8R
-	 yvxUQIcUGrcNzWgxqRzKTLx7Sz4bTsFZEOFQBg9lyWdOhH5cslaNP2uhqUvO4iCJnTcPV
-	 44DTKsnnqZj5KVOVtNVof5dBdYPFbagxDDHtPqAtS5f2Zpr6qoXAZOUvY4K8EUQ61fA==
+	t=1796664299;
+	b=sYW+O2e5x8IyD9IjroDamAcAExwieWJNxYdddi+j2OsZZtB+K0Cy+KIKVBSL8PF76prl
+	 CP5APvus3ETqoMGiCifR9ev0t49xA/f8hLZkSulqXFMojWLVS4b/1SZgA9vnHAfno+vew
+	 oSUuz8t0UnaKZZptp6WBchHpowksdSs2GOQo9fsECl25AMtOO6Ztzshqe84GsOEqLKUnV
+	 UdycZfMnKwTYFUSZEoGKV95JatrvluG3UUClnrQXIarChPrDBF9imHN7GzUPqjRBrbRwI
+	 ZGxh6ip+PR0Dw7dWZWRrs2JzcxCjQ9zlioPinmNidqsYa6jptMRBLY9G9An4UMnBrFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664273;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=8VIkNKFdSrgvptKbaTJoGeQyeKZIcplHgeJj/ckQvO0=;
-	b=b82k9YQZIIh4z4+Gm2FJuYMnOtSESa1FYYxSeZr8MZZMnbhNXWxRoDJE1533mgANsRte
-	 CIywnM5dldPvIgFIOqVRlD5Pk6g4/ua00IJNLf2BqtBoTx4/6fcd9mbotKxBVosvqkFw7
-	 32aZgwMDfzvhL3E4pQAESPHbRcZI+z8Jckci3+g+4p8rwHcTtdnKujrgNFprNVkOpxMgu
-	 SigneQ8fO5rbSVrJqg8d2/jPUWa4JVVk0yFIDlhLhzvjzhuKJLslM4zcB3WVe68MkAu25
-	 zFH+Yg1O6LPActR9gIPqnOD7aKIGH4wJCj13HOMworUvk4tWGFms8DLEUHQt7pdg1qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664299;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EBBqZCaGCWzMQDqlNyCpL00lqN3nN4WCHKcjjO2Uydw=;
+	b=W9GwJJOuxRtgvhh/s/JPXsbYSa3PINZAI1pv1DYjlrseJRnGTlC89ufRjCNKcDSdIHql
+	 R777qn4tJhgWunVjQUN40+fEOGc75ai77pcm+71gvkLg/x9LklMh3iSXO0GrmB8a66Ewx
+	 dzR8y5QemVyehIK5jYgZSObbQaqpP8yXwEBGID3XEeg6dH6WZ7kBJFaVO3lG/Mx35PLfZ
+	 E4BKqDeItg5k3vGVQikFC9yBi7j6QsWhP5IQvLMg3Ro3C1XhV1LkSz8EbIyiIm+wiUiUg
+	 VMCisauQrWeZ5w8mcEXyvIiw9YS80vkK3ANifrphnsW7ZXyEmeHlC1BAjEB/SlHz5dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uwKEx7Z+;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbvEElKK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C7A606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C7A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE46A606A326;
+	Mon,  7 Dec 2026 17:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uwKEx7Z+
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55b8cd4e2abso35401111cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:24:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796664272; x=1797269072; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8VIkNKFdSrgvptKbaTJoGeQyeKZIcplHgeJj/ckQvO0=;
-        b=uwKEx7Z+o29TuGVSSWd7irQZ9sg8M6q3vQBtVc55JjtIJRG+TRNo/SC0K33GHEFG+3
-         uEtgjS8r6eWr1Pj9aY1spWkz+IafbJlMYYfb85+MpOvwittJ4u1s9gNQUSUcp+kCAmTe
-         qIG+dSbku0+XawEZgYjbVO6Tt5dA+heBiAXl0VZnfJFgBK+5YemUa+kyBVBL/9KWfkpf
-         RUxfOc4N9fVSn7aRv9s9a2poYud7BCue2lmU1uTKYZt8ipm3NLJdP0q+ysCU+8yKQfOb
-         cGW5VNjaT2Cpz9EQx8AvzQNiNx/zV+mUQYcViRsTUxqUDrj/aNSfSXKLASmW3rdCQXrk
-         RYeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796664272; x=1797269072;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8VIkNKFdSrgvptKbaTJoGeQyeKZIcplHgeJj/ckQvO0=;
-        b=pBP/3+q4Tvi7WufDJOFTMJpX1YyHEVcDLwe/jNj4IAg7lVziRckjIJIec43kiTPtn8
-         OrcIoUA/hFAOgPRAxzfvBFz3qJH6BWApOsEgaCcsvfoTmcwO7kmy8CnseLd7ZaI79Mjn
-         DGNFzvY875lErB9oOl7QDXugIF+9uQ84MwZCZLafqPwBWXDttJzC5R6Wg8bHfZUKgVZl
-         tTIbRLzfel6njFadeGRQ7AyNQVZgXMi78mzXJtd+oqo++i71TdM1Apgk5dNyjYnYV84U
-         gQdACLGXEmyKkfRUnL1oS1xgTf4eoRJEUq5V4TlI2jQmg3pKMrrkeaUXUlY9P14AP8Fn
-         wKfg==
-X-Forwarded-Encrypted: i=1; AL+hErGxuQfymbuqfvbTjfFfBPu+/3HPOwzVjkGfSUF274VPGnS4x9f5sPLB9bYkPTvmkaM1sfyRwz1KJ7J4pkY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NMLH8peEu8AGirw0zR/3QwOoV84otAAkrRHyxeFLOPrhEIpCU
-	WjxNH0NWaEs5E6tawwvDL1bwlot45PwmaAOzcValjJMYlo4a3FS9VpbCbafzS9xDrXM=
-X-Gm-Gg: AZFdTZcNRFFaejcNrJBDf7dJ6AGjmumGI26hnC2QjnFILrJxYXJc7DEssXVwy5Oivgu
-	ZZeUI96b+u4K5ZAWH9E6eAH0KGISu2w2mNHwq1IkchzntiCHw11UfDuHRjWVpBjVhYVekRYZg3q
-	eoRjJMMVRgxkvvKlfXs/5eqbik5BlhQ/qzyZ1BtFuBtoegaTkujzXEvNddxG6GhjesHUINebVLt
-	4LsULsRuDhp/rLuQiROoh1mH2foOcvpcX4vEDUHnQnO5Xiff3ziKclwMcwGfOuDkC0jJ6brEUW8
-	bfkWcXQqDd7w+yEKGecmpwq8973QqVpy8AzluCFz6MHrR57CHWS+eOLZQiXtIRpwWQfwwORnT8x
-	TGNm8xz4s+Y5jwdby3CuJHSM8x6ABiKNPconch6Ve9jIEixxkxhDhzeCCxFtOff3lyiI/x0g7Ye
-	R3gi2loPWTwCzhUAcxRoBTqrut0sT1QYle96mpLK583WoTavQnmwHj3Vv/W38rdyRJu5yzBtlMV
-	7FhT++6ETZSyjSlg9yKJlLe1aLxhT5vECF2C4rGWZ/u16svveG9f4xpd0p/LPwZ2Cn74HVk6GKc
-	bFLIodm4RZIk7gJYhIknBcg+KvLPh1sVeXQRHb0DYKxDezpskvJOi7d4waYXlvyl8p6ak5nQhnO
-	+gFf3LNKN
-X-Received: by 2002:a05:622a:4017:b0:536:5696:165e with SMTP id d75a77b69052e-55e384a3896mr169053781cf.2.1796664271440;
-        Mon, 07 Dec 2026 09:24:31 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3662391dsm96458761cf.4.2026.12.07.09.24.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:24:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbvEElKK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E08E1F00936;
+	Mon,  7 Dec 2026 17:24:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664299;
+	bh=EBBqZCaGCWzMQDqlNyCpL00lqN3nN4WCHKcjjO2Uydw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KbvEElKKsHCp9QE/1+u0+lxReO7cjnlVQbz2OZhCtcvSMrSlk7ZD4TOL9iYgIj/9p
+	 p+Hic/t+CIDjCykp+aB7FodDC1H7K6dUHVYkUz2enQFiNp0w8iwm8UQAY6z1V3MadO
+	 +eiOaJL/qbbMdbkh+RI9vketBCbtG7ZP3bunhbU34EvuTeRm+BZbSLfF3jcAL0iSzi
+	 tT6yRFvNFNsiZY3/ijcDj23qj2SYdXj+Djlwsr2hngdTVVUI3YX3pyNscynEodv+0r
+	 DTPylQZI0Bac4UYS1v4L5GibBRsAG2jK6F2bRALiFhqqAzgmonfLWqNSm2lOa+Wx5B
+	 Ur2xGkRjpTaLA==
+Date: Mon, 7 Dec 2026 11:24:56 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Han Gao <rabenda.cn@gmail.com>, linux-kernel@vger.kernel.org,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Anand Moon <linux.amoon@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2] dt-bindings: usb: vialab,vl817: derive subnodes from
+ usb-hub.yaml
+Message-ID: <179666429642.1248195.5530930746130036652.robh@kernel.org>
+References: <20261126-vl817-uneval-prop-v2-1-9640b58d37db@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,97 +62,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <axbL5UqJuopSuMZ1@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
- <awuVms9ASXmn3Get@yury>
- <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
- <awyhjqBjtnHdsNby@yury> <aw8XThqaTZg_yJWR@yury>
- <179640678376.2841792.12783333256826172134.b4-reply@b4>
- <axbL5UqJuopSuMZ1@yury>
-Date: Mon, 07 Dec 2026 12:24:29 -0500
-Message-Id: <179666426957.2841792.12489590114591138616.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-vl817-uneval-prop-v2-1-9640b58d37db@iscas.ac.cn>
 
-On 2026-12-07 11:12 -0500, Yury Norov wrote:
-> On Fri, Dec 04, 2026 at 12:53:03PM -0500, Gregory Price (Meta) wrote:
+
+On Thu, 26 Nov 2026 16:26:58 +0800, Icenowy Zheng wrote:
+> Currently the binding for VL817, a USB hub chip, doesn't allow either
+> OF graph ports or attached devices to exist as subnodes.
 > 
-> > if so, calling set_mempolicy() is not particularly hot-path behavior so
-> > this isn't really useful data.
+> Change the parent schema to usb-hub.yaml and set unevaluatedProperties
+> to false (instead of additionalProperties) to allow subnodes defined in
+> the hub schema, including OF graph ports and pattern-matched downstream
+> devices.
 > 
-> Lorenzo asked if this change has visible userspace effect, so I
-> demonstrated that with the most obvious syscall. I'm sorry it's
-> not a hot path in your workload.
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+> Changes in v2:
+> - Stop to deduplicate properties from usb-*.yaml.
+> - Squash the remaining 2 patches into one.
+> - Link to v1: https://patch.msgid.link/20261124-vl817-uneval-prop-v1-0-137c093fb300@iscas.ac.cn
+> ---
+>  Documentation/devicetree/bindings/usb/vialab,vl817.yaml | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
-set_mempolicy and mbind are not hotpath in any reasonable workload.
-
-generally people aren't changing mempolicies at incredible speed,
-and if they are they're likely migrating memory around and that's
-the primary overhead.
-
-Patch 5 has a lot of runtime hotpath changes but they were using
-MAX_NUMNODES as a terminator which was likely being returned by
-helper functions when nr_node_ids was already reached anyway.
-
-the answer can be "mostly there's no real observable change", and
-that's fine.  However:
-
-> Nodemask_and() measures like this:
-> 
->  Configuration  Unpatched        Patched 
->  1 CPU, 1 node  0.2567 ± 0.0043  0.2580 ± 0.0046
->  MAXSMP         3.4804 ± 0.0408  1.0016 ± 0.0073
-> 
-> Now you see, the patched kernel uses runtime nr_node_ids, which is 1
-> vs MAX_NUMNODES, which is 1024, and it makes nodemask_and() 3.5x faster.
-
-Seems great.  I imagine there are some hotpath uses of the ops that
-will benefit.
-
-Don't see a reason not to go take this as long as the uapi pieces
-are dealt with.
-
-> In the HTML attached, you'll find more data points for different
-> NR_CPUS and MAX_NUMNODES combinations. The overall conclusion is:
-> switching to runtime number of nodes would accelerate most nodemask
-> ops 3-4 times with this series, and switching to the sane configs
-> would save another 4x.
-
-There is no HTML attached and I don't open attachments from the list.
-
--- 
-~Gregory
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
