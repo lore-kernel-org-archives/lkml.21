@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655387;
-	b=Ia080olz8c4UvJanMpOK/RNmcj2QLAyqIM4V5iV4qLtE5C2rVn8nu1t/QXZ4SxGZPChc
-	 w6Sl44Y5HkzNUZJqAtqdlI1wfZEeKbKyzoI8STvoDcWs6wHSoHYcUmu64uD6vXYQZYYkF
-	 oR3gHc7XCkIj3MwInDWrTwcpzItl6bzPdhyXL4cZ1UrSUeR6hOgx+6aHP4WSgz0z/g0SY
-	 pUPAwJfWUr1WKjNBQtdORhnZToFCVdx7ycQSuqe7WZaCXqvzc4IvqJl51QxIj6+ipf+qA
-	 3Q9CzBGoZ429RHQlzL1RajnvelNkDXONSJ3Goxfx8RXU7+VY079WIeOpTxVou/qxmDA==
+	t=1796655390;
+	b=3SxvD7tqBREGoqD+XFsmC9+y3s8ktVQIrTZ1+zfu2UGsOfGgxCwGaik3UJh/kUSAjw8u
+	 thDgzAnVttqJEUPQwxi7KX66zgPac92/7qPwN+zJKBIUVS3XK0OAUQ7J3O7LKS+1yS53N
+	 dMGKr1iyGZLreiXqF7B9t4eXRKlIjj8oLJ6X+tQLmhH4fPYpFoprTg+YNCm1UWBPvMkPQ
+	 4GE0fJFrEH9f9Wq3JjQJb+lkIzVKcEL+ZB5rckXEsP45PsaJZVTCHMZUYXjzz0NRUjxAM
+	 6799rVcz5vwz3RNcRsqVB4GwisuadCCyKQGeWdb/EOrTdLxSakCvX5QeL8hoSh716MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655387;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=lVoyJhD7IFPLH3yXU2b3ctGm7R+R/Di/xKz69Qf/Ci4=;
-	b=bLuhSkRbNrfFlHSfuifK6x4kEP1+DFG4kuVzWw8+pQFIN/EV/g4mPVMIjaxD4zSVJU8l
-	 yyZNL14UFloWZSzBX7pQGPrO9T50a81pyIYOI+zHey+jrZz6lZAZrb4jKCLKhNCmxTaeg
-	 vpnUyrp5M0kAsJdoBr2a+8lnCjWPhkZLXRgMk2ivDbrlfVYtZnpDxjNEjUngHlx5oA1h5
-	 FJr70cZ63uuUJDR5gtOuQsuvkKLsQJ7QvDMjG9yGU96NQTty/Y7o0d9DgjEl4p1XrqR/e
-	 vVfDOEB/F1qR4CPQWGRHDwHJS87grj92RfcdzaHiyuv4cfX50zSI+ZVxyTNqPfCwvhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655390;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=9MMC1LQmsFJRsBK6yqIabgqG+G6UnpNV7YVkkXSZ+aQ=;
+	b=Wkemjw4rrcmlNH1lPJSkN1bb45mGT7yvTPvzsSJLclp+CT6YUYqWSAwOrCObMLyruxOA
+	 LvxbFMGwX981BUvDgf1VaBzLu6dECCt5FDPppXcmd+fr1mWphXPo3XlWWPx4if3NLbROh
+	 WYRKICovUsPrBwVEEJKvLGIS130Rt0FFOdt/XQTQr9/OYHnlC/U3LYJPRe74btqlJMcnA
+	 ViCeqLxntCx8Sk3o8wqYNpL5vZvzHuSsr0+LjCpk4towXX+EDzyW9C/YOSVF+/vw+FqWj
+	 Q9/J0k/uWcCQ4Qob2dH/ZUyexObTg/Sw0wAFXcfvlDmF/w56QN3Tnlo9GXEXJSTcVMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cHJ61inV;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.46
+Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5E8606A69E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC5E8606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cHJ61inV
-DKIM2-Signature:  i=1; m=1; t=1796655383;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:O1XZx5ZG0IFbnJ1XImiiQdKiQQ/Z
-   jgD9iJPuZJqjHRJqnbMao5hoY1brllekX325Grlq92ZIUVIgJ2BqzHO3jKQlBQXvZ6nYYw1Fo11
-   a5rSYXzaibceqVNiyCEu3piIumZ3x9hHB2pCM9ctva41qUB8zbYUt6+tH5V9BnpnsD7m7cgDObB
-   67qTyM+NZxJK7sb9swGWzWin7CSLtm6dihdbZSAB3sH0u12DiQDc65zG2C1swrHaHe/WGgS/czo
-   Rtqj0CBcCETRiT/jrmKe5MFtiG24un52pcng29vn/aaW2wFpWb9EPfjRNw5FZE7pNq3ZTsOAMFm
-   GHUpwuzyzY8STg==;
-Message-Instance:  m=1;
- h=sha256:
-   rveL8ENvd59zCxL6XCXLCBTAlUZIuhRYXFVqab9RvbM=:
-   m5CELi8R0/8z0ZJnKS7BTA60FA6Bw1yoikFahRQ41TI=,
-  sha512:
-   xOLIcoZcpHgguTWxZyt24cW9t4S1pDTjEQ1lORo12QBwXtPdUIHo6suvgGrEuBGDyqnvkxKOo7Jxw9Q9fk224Q==:
-   thnixaGcMY4BabjCVbgIQGiBWVt7tJr0SgYARYX4NukRlt2lXrGSc8FlIwPwrXhso7fpCgA/C4qvgKtcDhMVmQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796655369; x=1797260169; i=deller@gmx.de;
-	bh=lVoyJhD7IFPLH3yXU2b3ctGm7R+R/Di/xKz69Qf/Ci4=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=cHJ61inVlDIhKUdtw8SfH53iDmjyh2MIS8tVj/rYK37nOSbt+XfAYkKNuVlbMh9y
-	 GPESw8DQ19Ne3wREVi9OgnYcAPjCcNa7J6eTRw0VFjuwXTbS9s06hr9nR8EWEwFXJ
-	 2ytHIVXI212tpxR+a5rozz+FE0y5eB1DzKZSJJytIgZt+zOlBYhL5g7DTdmtJ1SX+
-	 eP8RgsSJlbdlLIdaXy26i8lPQtSm9b8becqgqrQ2UBvu+CuWLhqTtzFvHJDQqia0n
-	 caUnrp0kyzo3cV3AazrvilYHVYB4IMsYLhRSqfaVu3yHVqohL2u+VtP67H7fYf4q1
-	 gasZ7d79Hku3HzeCWg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N3se2-1ya0Ua3kDQ-00uJwV; Mon, 07
- Dec 2026 15:56:09 +0100
-Message-ID: <b5dc32d2-a365-467f-b374-7c8ac5b4374e@gmx.de>
-Date: Mon, 7 Dec 2026 15:56:07 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC70606A6AE;
+	Mon,  7 Dec 2026 14:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC70606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jjlWf30sdzpTtx;
+	Mon,  7 Dec 2026 22:55:10 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 50F2C4055C;
+	Mon,  7 Dec 2026 22:56:10 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.204.63.22])
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0BmE9_cyBZrF9sCAA--.4487S3;
+	Mon, 07 Dec 2026 15:56:09 +0100 (CET)
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	mcgrof@kernel.org,
+	petr.pavlu@suse.com,
+	da.gomez@kernel.org,
+	samitolvanen@google.com,
+	atomlin@atomlin.com,
+	akpm@linux-foundation.org,
+	wufan@kernel.org,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	zohar@linux.ibm.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com,
+	zbyszek@in.waw.pl,
+	hch@lst.de,
+	mjg59@srcf.ucam.org,
+	pmatilai@redhat.com,
+	jannh@google.com,
+	dhowells@redhat.com,
+	jikos@kernel.org,
+	mkoutny@suse.com,
+	petr.vorel@gmail.com,
+	lennart@poettering.net,
+	kgold@linux.ibm.com,
+	linux@weissschuh.net,
+	Roberto Sassu <roberto.sassu@huawei.com>
+Subject: [PATCH v7 06/20] digest_cache: Initialize digest caches
+Date: Mon,  7 Dec 2026 15:53:08 +0100
+Message-ID: <20261207145329.405000-4-roberto.sassu@huaweicloud.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,330 +104,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/08] viafb: fix and expand list of display modes
-To: Johann Klammer <klammerj@a1.net>, FlorianSchandinat@gmx.de,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
-References: <ad6f0df9-2f29-45ca-a6ce-106f6d580d10@a1.net>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <ad6f0df9-2f29-45ca-a6ce-106f6d580d10@a1.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:w/TT8soubj3mYq5Ny1kdxq02SdXlVakj9nZNAk/zXIbb1DiTiEl
- BG595sQAPbX90fvPhosqEeJVwZjlvA6mLl3pAYj8EsSoXZ4ZycelfnBPIGm3KGUdtVmb8KG
- tfet0aOFWM8djUNUPPHQSLONEcOfh3+XYbsnLy4Tos/upXOEw5Q+VIkjo9rICVLSd3OyN0U
- C1pUnqHh6Y5RjzCBvBwfQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:4BQDwEbgIQ8=;py1G/X6twzU4XnPAlG1o+DwadiZ
- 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
- TBHLkKUCEMPpP/U8MOCxPmzO
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:nRC2B0BmE9_cyBZrF9sCAA--.4487S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gr4DAr1rAw17tryxurWDXFb_yoW3Aw1Dp3
+	9Fkw1UtrsYvr1fCw17Aa1Iyr4Fvr93tF47Jw4DX34ayr4rZr1Fv3W0kw15ZryUJr48ua17
+	tr4UKw1UuryUXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPSb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUGw
+	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ew
+	Av7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY
+	6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14
+	v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+	rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8Jr
+	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI
+	0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_GcCE3sUvcSsGvfC2KfnxnUUI43ZEXa7I
+	UnwL05UUUUU==
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAGDWsWKetchQAAsv
 
-On 12/5/26 23:24, Johann Klammer wrote:
-> this adds several lo-resolution modes.
+From: Roberto Sassu <roberto.sassu@huawei.com>
 
-maybe you should explain why you need those?
+Introduce digest_cache_init_wait_check() to initialize a digest cache in
+digest_cache_create(). It takes as parameters the file descriptor of the
+file for which the digest cache will be used, the digest list path
+structure, the digest cache to initialize and whether or not the function
+should initialize the digest cache or wait for its initialization. The last
+parameter is true if the caller was the one which allocated dig_owner.
 
-> the lo-re modes only work on IGA1. IGA2 lacks the necessary. clock
-> divider and doublescan. also fixes some modes that failed to modeset
-> because dimensions weren't multiples of eight (1366x768), one that was
-> mismatched between fb.modes and the table(1440x1050) and thus failed to
-> set. 1024x600 had excessive line jitter. GPT6 changed the margins to.
-> center it on the display and modified the clock. The chatbot's suspicion
-> was that the pll running with rdiv=3D=3D0  {99, 99, 29, 0} (48.88 MHz) h=
-as a
-> bad duty cycle or oscillates, or that the hblank calculation was off by
-> one. What originally fixed it was flipping the hsync bit via
-> ''
-> python3 -c 'f=3Dopen("/dev/port","wb",buffering=3D0); f.seek(0x3c2); f.w=
-rite(b"\x0f")'
-> ''
-> chatbot says that's not valid by the VESA standard, so dropped.
-> Anyway, there was a bug. now it's gone. The fudged timing seems to have
-> fixed it. After I got X working, I get snow at 1920x1080 60 Hz@32bpp on
-> ME6000.=20
+If the init parameter is true, digest_cache_init_wait_check() clears the
+INIT_IN_PROGRESS bit in the digest cache flags and wakes up the waiters. In
+a subsequent patch, it also calls digest_cache_init() to effectively
+initialize the digest cache.
 
-what is ME6000?
+If the init parameter is false, the function waits until the process doing
+the initialization clears the INIT_IN_PROGRESS bit in the digest cache
+flags.
 
-maybe split patch in to patches.
-One which adds new modes, the other one fixes modeline bugs (which could t=
-hen
-be added a "stable" tag for backporting.
+Finally, digest_cache_init_wait_check() checks if the INVALID_KEEP or
+INVALID_CLEAR flags are set. The first causes dig_owner to be kept in the
+inode mark (e.g. due to parsing error, because another attempt would not
+change the situation). The second causes dig_owner to be replaced because
+the error was transient (e.g. inaccessible digest list, out of memory).
 
-> Likely a bandwidth problem as the clock is over 133MHz. Reducing
-> the frequency helped, so there's a 1920x1080 50Hz mode in there now. I h=
-ad
-> tried a reduced blanking too, but those. seem not to work ok on a vga
-> output. Reducing bpp helps, too.
->=20
-> Co-developed-by: [GPT-6]
-> Signed-off-by: Johann Klammer <klammerj@a1.net>
-> ---
-> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
-*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
-too.orig/drivers/video/fbdev/via/viamode.c linux-7.3.0-gentoo.work/drivers=
-/video/fbdev/via/viamode.c
-> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viamode.c	2026-11-04=
- 08:38:55.000000000 +0100
-> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viamode.c	2026-12-05=
- 21:33:03.392382585 +0100
-> @@ -255,6 +255,33 @@ struct VPITTable VPIT =3D {
->   /********************/
->  =20
->   static const struct fb_videomode viafb_modes[] =3D {
-> +        /* 320x200 @ 70 Hz, 31.5 kHz hsync, 8:5 aspect ratio */
-> +        { NULL, 70, 320, 200, 79440, 24, 8, 20, 4, 48, 1, 0,FB_VMODE_DO=
-UBLE,0 },
-> +        /* 320x240 @ 60 Hz, 31.5 kHz hsync, 4:3 aspect ratio */
-> +        { NULL, 60, 320, 240, 79440, 24, 8, 16, 5, 48, 1, 0, FB_VMODE_D=
-OUBLE,0 },
-> +        /* 320x240 @ 72 Hz, 36.5 kHz hsync */
-> +        { NULL, 72, 320, 240, 63492, 24, 8, 16, 4, 48, 2, 0, FB_VMODE_D=
-OUBLE,0 },
-> +        /* 400x300 @ 56 Hz, 35.2 kHz hsync, 4:3 aspect ratio */
-> +        { NULL, 56, 400, 300, 55555, 64, 16, 10, 1, 32, 1, 0,FB_VMODE_D=
-OUBLE,0 },
-> +        /* 400x300 @ 60 Hz, 37.8 kHz hsync */
-> +        { NULL, 60, 400, 300, 50000, 48, 16, 11, 1, 64, 2, 0, FB_VMODE_=
-DOUBLE,0 },
-> +        /* 400x300 @ 72 Hz, 48.0 kHz hsync */
-> +        { NULL, 72, 400, 300, 40000, 32, 24, 11, 19, 64, 3,     0, FB_V=
-MODE_DOUBLE,0 },
-> +        /* 480x300 @ 56 Hz, 35.2 kHz hsync, 8:5 aspect ratio */
-> +        {NULL, 56, 480, 300, 46176, 80, 16, 10, 1, 40, 1, 0,      FB_VM=
-ODE_DOUBLE,0 },
-> +        /* 480x300 @ 60 Hz, 37.8 kHz hsync */
-> +        {NULL, 60, 480, 300, 41858, 56, 16, 11, 1, 80, 2, 0, FB_VMODE_D=
-OUBLE,0 },
-> +        /* 480x300 @ 63 Hz, 39.6 kHz hsync */
-> +        {NULL, 63, 480, 300, 40000, 56, 16, 11, 1, 80, 2, 0,FB_VMODE_DO=
-UBLE,0 },
-> +        /* 480x300 @ 72 Hz, 48.0 kHz hsync */
-> +        {NULL, 72, 480, 300, 33386, 40, 24, 11, 19, 80, 3, 0,FB_VMODE_D=
-OUBLE, 0 },
-> +	/* 512x384 @ 60 Hz, 48.4 kHz hsync, 4:3 aspect ratio */
-> +	{ NULL, 60, 512, 384, 30769, 80, 16, 15, 1, 64, 3, 0, FB_VMODE_DOUBLE,=
- 0 },
-> +        /* 512x384 @ 78 Hz, 31.50 kHz hsync */
-> +        { NULL, 78, 512, 384, 49603, 48, 16, 16, 1, 64, 3, 0, FB_VMODE_=
-NONINTERLACED,0 },
-> +        /* 512x384 @ 85 Hz, 34.38 kHz hsync */
-> +        { NULL, 85, 512, 384, 45454, 48, 16, 16, 1, 64, 3, 0,FB_VMODE_N=
-ONINTERLACED,0 },
+If those flags are set, digest_cache_init_wait_check() releases the digest
+cache reference and returns NULL to the caller. Otherwise, it returns the
+passed digest cache pointer. If INVALID_CLEAR is set, dig_owner is also
+replaced at the next digest_cache_create() call.
 
-the coding style of your added lines (above) do not match the lines below.
-Please keep the same coding style.
+Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+---
+ fs/digest_cache/internal.h |  7 ++++
+ fs/digest_cache/main.c     | 68 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 74 insertions(+), 1 deletion(-)
 
-> +	{NULL, 60, 640, 240, 39682, 48, 16, 16, 5, 96, 1, 0, FB_VMODE_DOUBLE, =
-0},
->   	{NULL, 60, 480, 640, 40285, 72, 24, 19, 1, 48, 3, FB_SYNC_VERT_HIGH_A=
-CT, 0, 0},
->   	{NULL, 60, 640, 480, 39682, 48, 16, 33, 10, 96, 2, 0, 0, 0},
->   	{NULL, 75, 640, 480, 31746, 120, 16, 16, 1, 64, 3, 0, 0, 0},
-> @@ -272,7 +299,7 @@ static const struct fb_videomode viafb_m
->   	{NULL, 60, 848, 480, 31565, 104, 24, 12, 3, 80, 5, FB_SYNC_VERT_HIGH_=
-ACT, 0, 0},
->   	{NULL, 60, 856, 480, 31517, 104, 16, 13, 1, 88, 3, FB_SYNC_VERT_HIGH_=
-ACT, 0, 0},
->   	{NULL, 60, 1024, 512, 24218, 136, 32, 15, 1, 104, 3, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
-
-I don't know if the changed lines below are correct.
-Maybe some graphics expert can judge, but since you tested it, I will trus=
-t you...
-
-> -	{NULL, 60, 1024, 600, 20423, 144, 40, 18, 1, 104, 3, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
-> +	{NULL, 60, 1024, 600, 20202, 112, 88, 10, 1, 120, 3, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
->   	{NULL, 60, 1024, 768, 15385, 160, 24, 29, 3, 136, 6, 0, 0, 0},
->   	{NULL, 75, 1024, 768, 12703, 176, 16, 28, 1, 96, 3, FB_SYNC_HOR_HIGH_=
-ACT | FB_SYNC_VERT_HIGH_ACT, 0, 0},
->   	{NULL, 85, 1024, 768, 10581, 208, 48, 36, 1, 96, 3, FB_SYNC_HOR_HIGH_=
-ACT | FB_SYNC_VERT_HIGH_ACT, 0, 0},
-> @@ -294,12 +321,11 @@ static const struct fb_videomode viafb_m
->   	{NULL, 75, 1280, 1024, 7409, 248, 16, 38, 1, 144, 3, FB_SYNC_HOR_HIGH=
-_ACT | FB_SYNC_VERT_HIGH_ACT, 0, 0},
->   	{NULL, 85, 1280, 1024, 6351, 224, 64, 44, 1, 160, 3, FB_SYNC_HOR_HIGH=
-_ACT | FB_SYNC_VERT_HIGH_ACT, 0, 0},
->   	{NULL, 60, 1360, 768, 11759, 208, 72, 22, 3, 136, 5, FB_SYNC_HOR_HIGH=
-_ACT | FB_SYNC_VERT_HIGH_ACT, 0, 0},
-> -	{NULL, 60, 1368, 768, 11646, 216, 72, 23, 1, 144, 3, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
->   	{NULL, 50, 1368, 768, 14301, 200, 56, 19, 1, 144, 3, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
->   	{NULL, 60, 1368, 768, 11646, 216, 72, 23, 1, 144, 3, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
->   	{NULL, 60, 1440, 900, 9372, 232, 80, 25, 3, 152, 6, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
->   	{NULL, 75, 1440, 900, 7311, 248, 96, 33, 3, 152, 6, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
-> -	{NULL, 60, 1440, 1040, 7993, 248, 96, 33, 1, 152, 3, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
-> +	{NULL, 60, 1440, 1050, 7993, 248, 96, 33, 1, 152, 3, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
->   	{NULL, 60, 1600, 900, 8449, 256, 88, 26, 3, 168, 5, FB_SYNC_VERT_HIGH=
-_ACT, 0, 0},
->   	{NULL, 60, 1600, 1024, 7333, 272, 104, 32, 1, 168, 3, FB_SYNC_VERT_HI=
-GH_ACT, 0, 0},
->   	{NULL, 60, 1600, 1200, 6172, 304, 64, 46, 1, 192, 3, FB_SYNC_HOR_HIGH=
-_ACT | FB_SYNC_VERT_HIGH_ACT, 0, 0},
-> @@ -314,6 +340,7 @@ static const struct fb_videomode viafb_m
->   	{NULL, 60, 1280, 720, 13484, 216, 112, 20, 5, 40, 5, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
->   	{NULL, 50, 1280, 720, 16538, 176, 48, 17, 1, 128, 3, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
->   	{NULL, 60, 1920, 1080, 5776, 328, 128, 32, 3, 200, 5, FB_SYNC_VERT_HI=
-GH_ACT, 0, 0},
-> +	{NULL, 50, 1920, 1080, 7067, 312, 112, 26, 3, 200, 5, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
->   	{NULL, 60, 1920, 1200, 5164, 336, 136, 36, 3, 200, 6, FB_SYNC_VERT_HI=
-GH_ACT, 0, 0},
->   	{NULL, 60, 1400, 1050, 8210, 232, 88, 32, 3, 144, 4, FB_SYNC_VERT_HIG=
-H_ACT, 0, 0},
->   	{NULL, 75, 1400, 1050, 6398, 248, 104, 42, 3, 144, 4, FB_SYNC_VERT_HI=
-GH_ACT, 0, 0} };
+diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
+index 90761c329584..68616dafecaa 100644
+--- a/fs/digest_cache/internal.h
++++ b/fs/digest_cache/internal.h
+@@ -13,6 +13,11 @@
+ #include <linux/fsnotify_backend.h>
+ #include <linux/digest_cache.h>
+ 
++/* Digest cache bits in flags. */
++#define INIT_IN_PROGRESS	0 /* Digest cache being initialized. */
++#define INVALID_KEEP		1 /* Digest cache invalid (keep dig_owner). */
++#define INVALID_CLEAR		2 /* Digest cache invalid (clear dig_owner). */
++
+ /**
+  * struct digest_cache - Digest cache
+  * @rcu: RCU head for freeing the digest cache after the grace period
+@@ -20,6 +25,7 @@
+  * @path_str: Path of the digest list the digest cache was created from
+  * @serial: Serial number
+  * @seq_num: Sequence number for global changes
++ * @flags: Control flags
+  *
+  * This structure represents a cache of digests extracted from a digest list.
+  */
+@@ -29,6 +35,7 @@ struct digest_cache {
+ 	char *path_str;
+ 	u64 serial;
+ 	u64 seq_num;
++	unsigned long flags;
+ };
+ 
+ /**
+diff --git a/fs/digest_cache/main.c b/fs/digest_cache/main.c
+index 73e2762fb677..5820019de641 100644
+--- a/fs/digest_cache/main.c
++++ b/fs/digest_cache/main.c
+@@ -147,6 +147,7 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
+ 	refcount_set(&digest_cache->ref_count, 1);
+ 	digest_cache->serial = atomic64_inc_return(&digest_cache_next_serial);
+ 	digest_cache->seq_num = seq_num;
++	digest_cache->flags = BIT(INIT_IN_PROGRESS);
+ 
+ 	ret = xa_insert(&digest_cache_serials,
+ 			(unsigned long)digest_cache->serial, digest_cache,
+@@ -164,6 +165,57 @@ static struct digest_cache *digest_cache_alloc_init(const char *path_str,
+ 	return digest_cache;
+ }
+ 
++/**
++ * digest_cache_init_wait_check - Init or wait for digest cache initialization
++ * @file_user: File descriptor of the inode the digest cache will be used for
++ * @digest_list_path: Path structure of the digest list
++ * @digest_cache: Digest cache being created
++ * @init: Whether the digest cache should be initialized
++ *
++ * If the @init parameter is true, this function clears the INIT_IN_PROGRESS bit
++ * in the digest cache flags and wakes up the waiters. Otherwise, it waits for
++ * the INIT_IN_PROGRESS bit to be cleared. Finally, it checks if the initialized
++ * digest cache has the INVALID_KEEP or INVALID_CLEAR bits set, and releases the
++ * digest cache and returns NULL to the caller if they were.
++ *
++ * Return: The passed digest cache if valid, NULL otherwise.
++ */
++static struct digest_cache *
++digest_cache_init_wait_check(struct file *file_user,
++			     struct path *digest_list_path,
++			     struct digest_cache *digest_cache, bool init)
++{
++	if (!digest_cache)
++		return NULL;
++
++	if (!init) {
++		pr_debug("Digest cache %s:%llu, waiting for initialization\n",
++			 digest_cache->path_str, digest_cache->serial);
++		/* Pairs with clear_and_wake_up_bit() in the initializer. */
++		if (wait_on_bit(&digest_cache->flags, INIT_IN_PROGRESS,
++				TASK_KILLABLE)) {
++			digest_cache_put(digest_cache);
++			return NULL;
++		}
++		goto out;
++	}
++
++	/* Notify initialization complete. */
++	clear_and_wake_up_bit(INIT_IN_PROGRESS, &digest_cache->flags);
++	pr_debug("Digest cache %s:%llu, initialization completed\n",
++		 digest_cache->path_str, digest_cache->serial);
++out:
++	if (test_bit(INVALID_KEEP, &digest_cache->flags) ||
++	    test_bit(INVALID_CLEAR, &digest_cache->flags)) {
++		pr_debug("Digest cache %s:%llu is invalid, don't return it\n",
++			 digest_cache->path_str, digest_cache->serial);
++		digest_cache_put(digest_cache);
++		return NULL;
++	}
++
++	return digest_cache;
++}
++
+ /**
+  * digest_cache_get_path - Retrieve the digest list path
+  * @file_user: File descriptor of the inode the digest cache will be used for
+@@ -309,7 +361,8 @@ static void digest_cache_end_query(struct digest_cache_mark *dig_mark_user)
+  * than zero. If either the request inode or the digest list inode check fails,
+  * this function returns NULL.
+  *
+- * If the previous checks succeeded and dig_owner is NULL in the inode mark,
++ * After the checks, if dig_owner exists and has the INVALID_CLEAR flag set,
++ * this function releases and clears it. If dig_owner is NULL in the inode mark,
+  * this function creates a new digest cache with reference count set to 1, sets
+  * it to dig_owner (consumes the reference) and consequently increments again
+  * the digest cache reference count for the reference returned to the caller.
+@@ -331,6 +384,7 @@ struct digest_cache *digest_cache_create(struct file *file_user,
+ 	struct digest_cache_mark *dig_mark_user = NULL, *dig_mark;
+ 	struct path digest_list_path;
+ 	struct inode *inode;
++	bool init = false;
+ 	int ret;
+ 
+ 	ret = digest_cache_get_path(file_user, base_path, base_path_str,
+@@ -353,6 +407,12 @@ struct digest_cache *digest_cache_create(struct file *file_user,
+ 	if (dig_mark->num_requests)
+ 		goto out_unlock;
+ 
++	if (dig_mark->dig_owner &&
++	    test_bit(INVALID_CLEAR, &dig_mark->dig_owner->flags)) {
++		digest_cache_put(dig_mark->dig_owner);
++		WRITE_ONCE(dig_mark->dig_owner, NULL);
++	}
++
+ 	if (!dig_mark->dig_owner) {
+ 		/* Ref. count is already 1 for dig_owner. */
+ 		new_cache = digest_cache_alloc_init(base_path_str, filename,
+@@ -362,6 +422,7 @@ struct digest_cache *digest_cache_create(struct file *file_user,
+ 
+ 		/* For quick check of the pointer, without taking dig_mutex. */
+ 		WRITE_ONCE(dig_mark->dig_owner, new_cache);
++		init = true;
+ 	}
+ 
+ 	/* Increment ref. count for reference returned to the caller. */
+@@ -370,6 +431,11 @@ struct digest_cache *digest_cache_create(struct file *file_user,
+ 	mutex_unlock(&dig_mark->dig_mutex);
+ out_mark:
+ 	digest_cache_put_mark(dig_mark);
++
++	/* Release the path after digest cache initialization is complete. */
++	digest_cache = digest_cache_init_wait_check(file_user,
++						    &digest_list_path,
++						    digest_cache, init);
+ out:
+ 	digest_cache_end_query(dig_mark_user);
+ 	path_put(&digest_list_path);
+-- 
+2.43.0
 
