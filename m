@@ -1,77 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649680;
-	b=Owqc8RqyCDbDUlXJA6ygMZ0Q2zyGSPL6dGKSQfyewZiqI4wDgkGJAePCo6//j5y2jS3T
-	 6G8sk70wNMvpWGedzM+q+hZ9rBAi4/KoyIUSgZU1lZZV/P5JoxUQveYXizD+728FI0YD0
-	 /tg434d7zIN1Wnb72MrHAclnnNdzY4sqgjThJ6Us94byQxqrjxhZr1/pOeeB6jd/PETuc
-	 xVWdoRqFWsyn51+T6A1Fx+mL0Zkt1GmeW9vCKWTESPZLV5U8B6qV83S9seOAmWssKyRMh
-	 PAcj8v7w6L5qp4431/a7SCJvuVGIVcMLJYEBGDwdaEBKCbGjGM1Yk64mNyLcgRw8vPw==
+	t=1796649698;
+	b=j3B4GwHayMviSYMAblBaZUkQZkOig9Vh5a/A2RVF4qIhGcGA4mgTHrFJ7QSDk4F6pj2D
+	 TTeoWy8iZj616mosTaaEEQ5qOw1Za9RhiQRtdXfBwz2N2XKNHIyO37uPJ+zq6OTDSx9nU
+	 RfKvFvAPtgyan7xAsauJwSDIEyR/ueaeU1ta/s8lY3vZaiN95JtbVXQujchwUoQ7wtdXt
+	 BlMcdklzPZRPY8wvd5udIgImrhwRj3zfd9l/UYE/idVQwsxMshm+KpVDViCe85v/30Gk4
+	 lLpR2cpLE8p/9NsAzdK3Qilx8+Eni/+EZVDfi6UpQGldiLaqDzUtBu+iCUWtWRfJZKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649680;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=x2McYR/LuRp54zJqKFO3vTfDubEqr6oJl9SLVUOAgpk=;
-	b=w/DUoSGWaih9w5pQ50azWtzUKoQWT03pREq3/vgt4a5vZrVcb+O6pptRtYPEc6WJfHom
-	 JX0XKmlJdfNnUAjoL6Q7lqoiXAEhJHA7wh2sDG4XxUunEwViCwtz8X+HEP3YuV1gx6I01
-	 1RMqwCTgctSqfaLjTXQyITYawt1RX8ELlaqZXO4D/0JI0h5ui6vgRfxnP07njpCUPYVSf
-	 eyO2z7NbNZPAiwJk5ABZPblX2i2DVMObLc2oHdHskQjwyLhdyto24rxFXjhqDFW3SXABJ
-	 7FhpwFQu03IrGJLbzDoztT3qOSojmr9XJwubzwoKTsoufwNIMQdvsweBe+aIF8VTk+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649698;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
+	 X-purgate-ID:X-purgate-type:X-purgate-size:X-purgate:X-purgate:
+	 X-pfmilter;
+	bh=I7HF0GEnr5CgLs4qyzhj3kmzxvNbAkdlwELwc/ZyrWA=;
+	b=hMyQ0S8olIPZ9Cd+UZoc6nCRvydFgTfonyl5KnFFjnSvJGdJEj1KRM2innBKeFwRpv+T
+	 n/rvo1ulq08KPnMZPos9xVWhjrpe2nPve9N2YwF+iLaKaelc+GJeqDS0LXMNJSLCSL5Ja
+	 qPiUY0iTzu3oIU1ZS1LS0Pp3ikxE90TR4wdzDOEml72dLQteu6wEExYGHqBr8rfQyw1HV
+	 e+7UMQ+H048idfO9mPVs27rgCVMFoJ99nEcfB0tjCx+gmyGvOoSIBA+6OtQQFaw7h4nX9
+	 3ZOJm7n/IGjCa61Yrt38K1x3nrT69vDlpN5nuRkevZJ271CRq6T3RTivVErBJquGc9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P45DRAUM;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3;
+	arc=none smtp.remote-ip=212.42.244.119
+Received: from mail.avm.de (mail.avm.de [212.42.244.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5144B606A332;
-	Mon,  7 Dec 2026 13:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5144B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C0A606A31F;
+	Mon,  7 Dec 2026 13:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P45DRAUM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796649679; x=1828185679;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=x2McYR/LuRp54zJqKFO3vTfDubEqr6oJl9SLVUOAgpk=;
-  b=P45DRAUMNhTpht8j5+I/eSiZewDYeR9t89UH31WPmKabAwj2u0RFQDNB
-   UhdbnXezUux1nC8Z+uhXZhEG83AktkBcUe1C+BHeJaqpE8bDLxjtnQj0v
-   cyDcxYwCdTt7UjD6aqcGUeWN3jw7DZVDkLfxP5mHegGCkGg/ry9bcOkXr
-   ns8OXu8KfX5LsjZm72lcnRUBVoq1vaiTJZDb++tHJHLVGgwF0jtrtA+Qb
-   LcnHJvarkQzdxMwvfPVtsosmI7KK1hiwqCNoYET4eh80BSNC5Tcjs6+N4
-   7oYF9byd1dOwtG36Jga3Zwvsb4fa0yLDPJ+V+LTPKtrEh6xT0q1FgZuPa
-   g==;
-X-CSE-ConnectionGUID: O/F1oAstTTyiIzjWLYoUHg==
-X-CSE-MsgGUID: Yzt41db8TgaMQFFfsyfM9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5537342"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5537342"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:21:18 -0800
-X-CSE-ConnectionGUID: bjYxDgs1Rz2lI2wUO5amCQ==
-X-CSE-MsgGUID: aoMG2U+lQ6ia42dvLu5xHQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14967181"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:21:15 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 7 Dec 2026 15:21:10 +0200 (EET)
-To: Yang Siyuan <hsyysy@163.com>
-cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
-    x86@kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-    Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-    Dave Hansen <dave.hansen@linux.intel.com>, 
-    "H . Peter Anvin" <hpa@zytor.com>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 5/8] x86/PCI: Warn when BARs overlap ECAM
-In-Reply-To: <20261207115504.1682865-6-hsyysy@163.com>
-Message-ID: <b0d7981e-7a57-b562-291d-7ed636ff57d0@linux.intel.com>
-References: <20261207115504.1682865-1-hsyysy@163.com> <20261207115504.1682865-6-hsyysy@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=ilDPiTk3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796649687; bh=nQMDah5T0LU3DfuHkkJeYlQ/pOXC4ahw3KNXP7vglts=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ilDPiTk3a2GpigVVovQsZNNegBXgIixzgtmJiJAzRTtWubeQBNoripzw7ovqNZmzQ
+	 aMU8/0iVPgZ07+OM3D0eroYI12lO9jLXGF8gGh7zny26G3OPwtdB2crMIFRNXlTrp7
+	 98/ET36nVU1EaSfAsI/gr5lT8Jw0kcPMOVnIdX/+ovSUY8bp1yLZiE9mS7N9+I1hrD
+	 6NKCUqtwpOALmLK3UP9/mpsPRTDE7FrhPev89h4WVpbS8cZtfeCo+5B/6hxb4rLI6C
+	 tMELk7ktPyVqPFFOsWzhgj9arBcngLeDJX2AX3KR7yq657Z6Jt9bldBm+UM9XLpJW2
+	 DWf1moMRDfTHw==
+Received: from [2001:bf0:244:244::78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b16b2d7-9684-7f0000032729-7f000001c9c6-1
+	for <multiple-recipients>; Mon, 07 Dec 2026 14:21:27 +0100
+Received: from mail-auth.fritz.com (unknown [IPv6:2001:bf0:244:244::78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 14:21:27 +0100 (CET)
+Date: Mon, 7 Dec 2026 14:21:26 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: HONG Yifan <elsk@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-kbuild@vger.kernel.org, linux-um@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH is
+ set
+Message-ID: <20261207-sophisticated-fine-starling-1818ae@l-nschier-aarch64>
+References: <20261204232102.1380500-1-elsk@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,159 +76,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796649687-DBDB4B72-06A7E1B2/0/0
+X-purgate-type: clean
+X-purgate-size: 1714
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-02  mail-id: 85772A0536  external: no
 
-On Mon, 7 Dec 2026, Yang Siyuan wrote:
-
-> insert_resource() nests a resource that is completely contained in ECAM
-> under cfg->res and returns success, so checking the result of
-> insert_resource_conflict() misses the most interesting case: a BAR that
-> firmware programmed inside ECAM.  It also reports empty bridge windows
-> that merely contain ECAM.
+On Fri, Dec 04, 2026 at 11:21:02PM +0000, HONG Yifan wrote:
+> When HEADER_ARCH is set (ARCH=um), the headers target spawns a recursive
+> $(MAKE) -f $(srctree)/Makefile HEADER_ARCH= SRCARCH=$(HEADER_ARCH) headers.
+> This re-runs $(version_h), scripts_unifdef, uapi-asm-generic, and
+> archheaders a second time.
 > 
-> Walk the PCI device list at late_initcall and report standard, ROM and
-> SR-IOV VF BARs whose ranges overlap an ECAM region.  A single device
-> walk compares each BAR against all snapshotted ECAM ranges.
->
-> Treat a BAR that is already linked as valid even if PCI core has not
-> cleared IORESOURCE_UNSET yet, and keep an unlinked fixed BAR that
-> pci_claim_resource() failed to claim.  Skip unlinked zero-based, unset,
-> or disabled resources.  Read dev->resource[] under
-> pci_rescan_remove_lock() and device_lock(), so PCIe hotplug reallocation
-> and sysfs BAR resize cannot expose a transient range.
+> Because headers is in no-dot-config-targets, the recursive sub-make skips
+> include/config/auto.conf and drops CONFIG_WERROR flags (-Werror and
+> -Wl,--fatal-warnings) from KBUILD_HOSTCFLAGS and KBUILD_HOSTLDFLAGS,
+> causing scripts/unifdef to be recompiled on every prepare build with
+> CONFIG_HEADERS_INSTALL=y and CONFIG_WERROR=y. During parallel builds, the
+> recursive $(build)=scripts scripts/unifdef also races with the scripts
+> target even when scripts depends on the outer scripts_unifdef.
 > 
-> Snapshot the ECAM ranges under pci_mmcfg_lock, so a concurrent host
-> bridge hot-add cannot push an existing region out of the array.  Derive
-> the range from address, start_bus and end_bus like the allocator does,
-> so a stale cfg->res.end or a cfg->res reset by
-> release_child_resources() does not change what is reported.
+> arch/um/Makefile's archheaders target already invokes
+> ARCH=$(HEADER_ARCH) asm-generic archheaders, generating the required
+> arch/$(HEADER_ARCH)/include/generated/uapi/ headers. Invoke $(hdr-inst)
+> directly for include/uapi (passing SRCARCH for include/uapi/Kbuild) and
+> arch/$(or $(HEADER_ARCH),$(SRCARCH))/include/uapi instead of recursing
+> into top-level headers.
 > 
-> Signed-off-by: Yang Siyuan <hsyysy@163.com>
+> Investigation, verification, and patch drafting were assisted by Gemini.
+> 
+> Fixes: 268d191abc57 ("kbuild: implement CONFIG_HEADERS_INSTALL for Usermode Linux")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/r/CAABy=s2iGODbNUdjYFd3MHLsTWsoN3_L5=v4aTX_wW4C3n1_Rg@mail.gmail.com
+> Signed-off-by: HONG Yifan <elsk@google.com>
 > ---
->  arch/x86/pci/mmconfig-shared.c | 93 ++++++++++++++++++++++++++++++++++
->  1 file changed, 93 insertions(+)
-> 
-> diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-> index 115a1e5ca..c693ccb9b 100644
-> --- a/arch/x86/pci/mmconfig-shared.c
-> +++ b/arch/x86/pci/mmconfig-shared.c
-> @@ -1028,6 +1028,99 @@ static bool pcibios_bar_overlaps(const struct resource *ecam)
->  	return false;
->  }
->  
-> +static void __init pcibios_check_bar_overlaps(const struct resource *ecam,
-> +					      int n)
-> +{
-> +	struct pci_dev *dev = NULL;
-> +	int i, j;
-> +
-> +	/*
-> +	 * PCIe hotplug reallocates resources under pci_rescan_remove_lock
-> +	 * without taking device_lock() for every BAR write.
-> +	 */
-> +	pci_lock_rescan_remove();
-> +	for_each_pci_dev(dev) {
-> +		device_lock(&dev->dev);
-> +		/*
-> +		 * Check the standard BARs, the ROM BAR and the SR-IOV VF
-> +		 * BAR resources.  Bridge windows are not reported: they
-> +		 * legitimately cover ECAM, and a BAR is what aliases
-> +		 * configuration space accesses.
-> +		 */
-> +		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
-> +			const struct resource *res = &dev->resource[i];
-
-pci_resource_n()
-
-> +
-> +			if (!pcibios_bar_valid(res))
-> +				continue;
-> +
-> +			for (j = 0; j < n; j++) {
-> +				if (!resource_overlaps(res, &ecam[j]))
-> +					continue;
-> +
-> +				pci_warn(dev, "resource %d %pR overlaps ECAM %pR; configuration space access may be corrupted\n",
-> +					 i, res, &ecam[j]);
-
-It would probably be more helpful if pci_resource_name() would be moved to 
-linux/pci.h and then you use start with "%s %pR: ..." like the resource 
-prints normally on PCI side do.
-
-> +			}
-> +		}
-> +		device_unlock(&dev->dev);
-> +	}
-> +	pci_unlock_rescan_remove();
-> +}
-> +
-> +/*
-> + * Report BARs that ended up inside ECAM.  insert_resource() nests a
-> + * resource that is completely contained in ECAM under cfg->res and
-> + * returns success, so looking at the insertion result alone misses the
-> + * most interesting case.  Walk the device list instead and report the
-> + * actual BARs; this also avoids reporting empty bridge windows that
-> + * merely contain ECAM.
-> + *
-> + * Snapshot the ECAM ranges while holding pci_mmcfg_lock, then walk the
-> + * devices under device_lock.  Use the same address/start_bus/end_bus
-> + * range as the allocator: cfg->res can be stale or reset by a hotplug
-> + * reallocation round.
-> + */
-> +static int __init pcibios_check_ecam_overlaps(void)
-> +{
-> +	struct pci_mmcfg_region *cfg;
-> +	struct resource *ecam;
-> +	int n = 0, i = 0;
-> +	u64 start, end;
-> +
-> +	mutex_lock(&pci_mmcfg_lock);
-> +	list_for_each_entry(cfg, &pci_mmcfg_list, list)
-> +		n++;
-> +	if (!n) {
-> +		mutex_unlock(&pci_mmcfg_lock);
-> +		return 0;
-> +	}
-> +
-> +	ecam = kcalloc(n, sizeof(*ecam), GFP_KERNEL);
-> +	if (!ecam) {
-> +		mutex_unlock(&pci_mmcfg_lock);
-> +		return 0;
-> +	}
-> +
-> +	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
-> +		if (!pcibios_ecam_range(cfg, &start, &end))
-> +			continue;
-> +		if ((u64)(resource_size_t)start != start ||
-> +		    (u64)(resource_size_t)end != end)
-
-What is the purpose of that double cast? Is this a non-obvious way to do 
->= 4GB check?
-
-> +			continue;
-> +		ecam[i].start = (resource_size_t)start;
-> +		ecam[i].end = (resource_size_t)end;
-
-After the check above, these casts make even less sense.
-
-> +		ecam[i].flags = IORESOURCE_MEM;
-> +		i++;
-> +	}
-> +	mutex_unlock(&pci_mmcfg_lock);
-> +
-> +	if (i)
-> +		pcibios_check_bar_overlaps(ecam, i);
-> +
-> +	kfree(ecam);
-> +	return 0;
-> +}
-> +late_initcall(pcibios_check_ecam_overlaps);
-> +
->  /* Add ECAM information for host bridges */
->  int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
->  			phys_addr_t addr)
+>  Makefile | 8 ++------
+>  1 file changed, 2 insertions(+), 6 deletions(-)
 > 
 
--- 
- i.
+Thanks!
 
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
