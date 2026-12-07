@@ -1,149 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665739;
-	b=2ro0yivRaajiVXzh6qQpxNy9WtLlLAi0OyXxxM9rDTnfb4FSQrq4ze8124Abt6gUiuEz
-	 8JmAF9ancd3Lw338P8HeKANUTZ9O7bQfvouWBwY4QOZRj9ZXlvsZyIWrJr2Qn3ZGMhFKK
-	 3Tex23UlfdMa5yyQaWhxrvfxiut/avJhmxg1QOJd0qcM5Zlw2lJI0aveMaxCwoO5y4mYK
-	 O8cLcdQSoXWqe5PG7/B1XQevohYM2Hwi+/xe3RVIFc1uudcVcwQJjkWGKaJ3yMhKB3TFe
-	 ZdUI5FzDGOvCBBCpqQ7B5/S9xztaINCzfBjUlmVJyBFwmzUOK+a2XYIc2eQnXFSF2Zg==
+	t=1796665767;
+	b=uLpmPcVuuk4yFrnY2tp+jluX4k8XhILay3ZL6LFaaRsfmGJgfYFUdWb2AAhsHLdBO/XS
+	 jf1GaEPyYCiulS6uX+V/EH0YVcUV8ztB0xByaRjaXxlb1lK3ObyBadLlZxChEVux5Gmn/
+	 7X7RUUcVZfz+0VAaOJQWiiZAaHdhh+p2tc9MYk9Gqk3i3vMUdKu6aQXvSbiZPYxAX48Pj
+	 FLf44o7VbP/lQ3Ya7wFYnuB45N96pnHQ0pRngIRaE/X+A7p9l9phDNHXBGVf2/R4Ub8Sm
+	 ANq+8xgmEFe7F/jadaEGOpNi/wRNlZcju4gXvCamsTXDlxRXQcxPqWdJP2/knxYWLig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665739;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
-	b=y/tylnVigD2W8OBk5Pt17nvB32us5RbW3C6hqkRRYGm/oe74++LFWIEfzQqcV+9PXsud
-	 FZ+i58cOuuOvQex+1e+xZ5DTuWtbRddZ7QWIfZaGmGjZ3e8J8RjnLaK7Jv8l6fhQQ/YI+
-	 UFA5JVUh+ZC6itj9UdBCcFq7zmfUr7GG2NiPhZ9q+vrrkqx5F0NP2HaajAbFRsLsURilq
-	 KZqvACGGWG3J3ZNEKOvQghBU1kTLEfhtQ96U9q06PYvxodmwu8AKY3kmpON0oV0toFEIb
-	 Xiqfogh3HiN2L0mHpEHIiTQ0kmcy+/SZ3ANYuugip0nbp3Q59r204QCRklfvXBDtgKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665767;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=w2eIdSrCycVDWsniDUAgfCnZ90MMQG8HV77/1Bf2Lgw=;
+	b=bQA7OOCm3O7AfiUsXvb5PjWErKQR2F5x8YIWjtY+lXvTaGFAcZ0nUQyBjSp4i2U1Mw7N
+	 l5swdhAWO4TLwZiMANLrFXbkIZcjUbduqpVkUV62MOa8PkC+IPeJC1Cqzl8G+PYUzqbwM
+	 zjbga95Hif4SZg8+479rQjzD+En8SC8Jc2x+30pkmCuJnLIy0aNUndpBLJbVsu+wnuMVP
+	 rCOLx6+Grp5q15SfrlrpEQBicnipwRhCFB1QFdR8omvnYI2fhQRWsXVqWpNuRHJ31qNok
+	 pg82lJ04zWZjKpN1trLyCJaeeuTypy+1Hjg756H5JszdADfgVURQXkCyw/8BfuD715A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3zHSQPw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="W3nEz/FH";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h78FwWD5;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1F1606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1F1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCF0606A31D;
+	Mon,  7 Dec 2026 17:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCF0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E3zHSQPw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3nEz/FH
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVLFu3865022
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 17:48:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=; b=E3zHSQPw7R27L1VG
-	x+++mTvNuONo012TCIMsH0OvTkh+MjSTQmFjn9qbYKcNRmDNkiSBMIHPv+qfZn6n
-	dyl+krukd7yHCaXGguWyULCzVhrOqhqKH2J6nBZM3HX7p2YjU4ocfIgIAHUBeqbu
-	0/gvAKaXgQj50Y9wpiwa2GpmiZ4O9kZO7qAaN3Gk0Jn3yMJJfD979EOwEZ8bpdV7
-	W1gbbo89FltX0OOdnqE0JChBZoG2WZqO9ICcELiQVzm/z7/SZZTJSZyv308HkxIG
-	hzBxM3NNW3TldX2bfdgB37vfRgv2wuJ8Aj57r4GwBynDwn/De5Vz9tZbInfgy0sv
-	0unScg==
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayhva6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:48:58 +0000 (GMT)
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8633b750a18so3588a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:48:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796665737; x=1797270537; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
-        b=W3nEz/FH57Nw7JzRB1qZvzlxG8NMNCa6JpUzwa/ngx5d9pVVYi7KiASnGNbQW6KAul
-         MZmnHJe4p9T7ZSpwDnPA5ctdNcIK6qKP74WBNmqLoyB7c+tDFN7vaPIl4C6YO8LPZW5U
-         rOStz2gxsyGGhU9xjEltwBegVdAIM2oCsoZyGnFxzcpwpnpcgIX+8j1h4XidR/0EnfG8
-         GlSIin2O8soiBxe6YMy9R7FT+rYuvgo6xjvSeIa7Q8elw2pbLE8F3A06L4yzXWjs6TWr
-         J4am9NNKtgL/iGacw70dFGTCEROahKQDZO+LiTA93m4JHKjXbyb2Ac+9lj/GOA9jJFlP
-         HZmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796665737; x=1797270537;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8vkKxS8/Z/m6RWwc6XRBmOi4flkG8sHiFxl02EG2+VM=;
-        b=WENcIH1kXsEbTvatWK4E3H6j1fknEKPq2hhVdkYNXiSo8KJfonUihaeEZ52ovMIbK+
-         kquDQTnKW2KmBcvypGnvnM6/WzPO39y3YIwvyfpn8fpC3GT1yp1l1tFMEc6pJiMvj5e6
-         Xh5q4b5MlXRojbHSeTEMMrvcVVR/tvjRcqh/IO1ozBTqpmDxUxtHA+aqLPQCKcBJnTuS
-         GOEnHvciK80uHKBvDYJce3fwo3H/UoCUNUzWyCQkfAxIaYghv8Ox+WcWFkIvcYfKY4vR
-         IiRnqmxktEETSgHn490JvO2sb0x8Cti468mfjphAXh0wKAeV3for3b3j2d9B0TkbNnZZ
-         pSpg==
-X-Forwarded-Encrypted: i=1; AL+hErFLE3g4eb4M0vnE/Jd+gaU8iY1TetfdQytxxFId0nfrcr5K8kxw7pL4YnhSE+7mZT7i+wBafH4SuOC0Xvs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OFCfQUNLYQ9nXpo7WRUNUDgRW9NXCgWdQ3QvmCR+GEDpQRIjE
-	5o3LsqxGqKX8HqKPUfvJ69ctTLjDywOruWw9ZAvuqWi7miT/VeY/GVWMTAdWpHxESkCLoRZZpgy
-	8ahBdNEOVwUPnDV5eLEuQtEksyxnWOiQs3hg+uxzsZ//u06ftE9MiPqgSyVQmt3UTeRU=
-X-Gm-Gg: AZFdTZdYLXx9ImiYEI6W4L9E/aJdmwhY2Ml4Fq3qw4sOYVOV9y54mRkhjGGo3esT/Jm
-	kkolEX1Zmj2Duh3KIroAC8Mm1aZKrbzfXnJG4OzPck86BWVOOmctZlHWm/w9va2pjzkfy2pq8yW
-	mkDk5IlFAv5u2jqqh36DfuSPP7nz0SJxs9A8ZcXdLgX96LjCs+w9vp/pXqshOdOA0A1qiag8Qag
-	TvflEbsYidDLe7dAChmBr7S5bKPGVa7QKIVEDmOROrdN9/cB1fYkcuhdpzeqYWOdJKwDwvgcWWa
-	QY1z64SH61Hb4remt7AqP6eHwJ/3PWUjE3UglzZ++LXcaYWHxhg9Efd+WMEC4JC7sW04TnH1Ox8
-	/0MebcpxaIMfMgqsBKbgOhXkvm52HTGToRRa17Dih3pjtFrSxH0ykZVTWFyMoXagL972R0rh0
-X-Received: by 2002:a05:6820:a297:10b0:71b:e304:1cd5 with SMTP id 006d021491bc7-71bf22e9beamr5661975eaf.88.1796665737447;
-        Mon, 07 Dec 2026 09:48:57 -0800 (PST)
-X-Received: by 2002:a05:6820:a297:10b0:71b:e304:1cd5 with SMTP id 006d021491bc7-71bf22e9beamr5661926eaf.88.1796665736869;
-        Mon, 07 Dec 2026 09:48:56 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0ccbd5sm10580814eaf.5.2026.12.07.09.48.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:48:56 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:48:52 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-        Catalin Marinas
- <catalin.marinas@arm.com>,
-        Marc Zyngier <maz@kernel.org>, Will Deacon
- <will@kernel.org>,
-        James Morse <james.morse@arm.com>,
-        Oliver Upton
- <oliver.upton@linux.dev>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey Gouly <joey.gouly@arm.com>,
-        Alexandru
- Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall
- <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni
- <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun
- <alpergun@google.com>,
-        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-        Emi
- Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju
- <enju.kohei@fujitsu.com>,
-        Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v6 03/11] KVM: arm64: Dispatch stage-2 destruction by VM
- flavor
-Message-ID: <20261207094852.00004788@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-4-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-4-steven.price@arm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h78FwWD5
+Received: from smtpclient.apple (unknown [219.143.180.254])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7008ffa5f;
+	Tue, 8 Dec 2026 01:49:20 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,48 +48,138 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXxQpw8FUuYBS4
- c7tHYB9g8QtKcEfV73NIJ53GDMFDVWrpChdtYSIcHG/EGAy2RIdFzsFokoJ1mktc3wcmPNNIQ8Z
- Gy6MirHisgLxfFwLzhZVGE54dP7dQZfA/HEP334qniq7raXyjSHpWcs9GvySAHCyGiOqZEXtTHg
- sWGNIxOCptSn1d8+MpIiTmmUQ0wWPCbeo4pjfTlimR3RDSgYWjdN0sK5cjVJaurPloc4FCaQc3r
- u1w2F8ebPBXTUetgyA+uiOxwoI17Q3Kb/eTV6IXoCL87uRXbBQ6G//+HfqOz6vqhyppbtZgBo3m
- TxwOnMfxrY5PLHV+6wbZkWWHM6iv4XInMVRG7M6QqT+jlHtta7jY7qLRcN+sdNVrITUqW4RCulq
- ARPhZ52ps32VBEltcRqTvR6aIewdgU0ULp8KJQKnvizuzluRoufXmu0gC6+t0TRMR88Z+qNkgjw
- 46NVd36bEPNVn0GMImQ==
-X-Proofpoint-GUID: Rh3QMpHD-owiFjDTTOAy_cfu4QQ7Tzc2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MCBTYWx0ZWRfXzFpjwZGeF50G
- 2e2lY2gzuXvt9bxPaY14hE7s+X6g5d7/3QvNRQ3XByZ1yY6ONbSZNEMrrXXrI/7qqAWKNZJcQRF
- 7Lv+dcMS6FsumqpJgDLTkj4a5Th8VjE=
-X-Proofpoint-ORIG-GUID: Rh3QMpHD-owiFjDTTOAy_cfu4QQ7Tzc2
-X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b16f18a cx=c_pps
- a=7uPEO8VhqeOX8vTJ3z8K6Q==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=6sauSU7HKS4tPATi3bIA:9 a=CjuIK1q_8ugA:10
- a=EXS-LbY8YePsIyqnH6vw:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
- phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070060
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] power: supply: ds2760_battery: init monitor work before 
+ registering
+Message-Id: <5384F193-5A90-4F10-AAD2-D119D3E80C9A@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 01:49:10 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: linux-pm@vger.kernel.org,
+ Sebastian Reichel <sre@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa2519fdbe203a1kunm44fc6887123b78
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUsYVh5DQkhCT0pOS0xOTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=h78FwWD5rmtyV8CybWt5O6ogUZuA0pNVDP3kJ3cHmFzlRScrdm1kma93C8Wx2E4iiMH5rvcM2pjwh2p4CblXXWnevjtxiLycPTVPZIKumBe4Ej8GguHLBgiLzv0d8waRl52yAxvCzFiBA2+8YWZwqS/UKvoVJRq9VS4MTXOYyCI=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=w2eIdSrCycVDWsniDUAgfCnZ90MMQG8HV77/1Bf2Lgw=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri,  4 Dec 2026 11:57:10 +0000
-Steven Price <steven.price@arm.com> wrote:
+w1_ds2760_add_slave() registers the battery with
+devm_power_supply_register() before it calls INIT_DELAYED_WORK() on
+di->monitor_work and assigns di->monitor_wqueue.  Once
+__power_supply_register() has incremented use_cnt,
+ds2760_battery_external_power_changed() is reachable: a
+power_supply_changed() on a supply that the battery is declared to be
+supplied by runs it on the system workqueue, and it calls
+mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10).
 
-> Select the stage-2 destruction functions through the VM's stage-2
-> operations. This keeps the native and pKVM paths explicit and lets a
-> Realm provide its own destruction callback when Realm stage-2
-> operations are registered.
-> 
-> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-Seems like a reasonable refactor to me.
+If that happens before INIT_DELAYED_WORK(), __queue_delayed_work()
+warns twice and the timer is dropped because it has no function yet,
+so the notification is lost.  If it happens after INIT_DELAYED_WORK()
+but before di->monitor_wqueue is assigned, the timer is armed with
+dwork->wq =3D=3D NULL and, HZ/10 later, expires into __queue_work(),
+which dereferences it:
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+ BUG: kernel NULL pointer dereference, address: 00000000000001c0
+ RIP: 0010:__queue_work+0x96/0x970
+ Call Trace:
+  <IRQ>
+  call_timer_fn+0x125/0x3b0
+  __run_timers+0x30f/0x560
+  run_timer_softirq+0xa7/0x120
+  handle_softirqs+0xf8/0x570
+  </IRQ>
+ Kernel panic - not syncing: Fatal exception in interrupt
+
+The window is short, but it is open on every attach of the battery:
+whenever a w1 bus search finds it and whenever this module is loaded
+for an already attached battery.
+
+Set up the delayed work and allocate the workqueue before registering
+the power supply, so that the callback always finds both in place.
+The error paths are unchanged.  If the registration fails, the
+workqueue is released by w1_ds2760_remove_slave(), which the w1 core
+calls when the slave is detached, whatever add_slave() returned.
+
+Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on v7.3 in QEMU (2 CPUs, KASAN, lockdep, DEBUG_OBJECTS_TIMERS)
+with an out-of-tree w1 bus master stub that presents one DS2760 and a
+charger power supply whose supplied_to names the battery.  The probe
+thread was held with a kretprobe while power_supply_changed() was
+called on the charger from the other CPU:
+
+ held after devm_power_supply_register():  WARNING at
+   kernel/workqueue.c:2606 and :2608 before the patch (4/4 with an
+   8 s hold, 2/2 with 80 ms); none after (4/4, 80 ms hold)
+ held after alloc_workqueue_noprof():  NULL deref and panic before
+   the patch (4/4); none after (4/4)
+
+With an 8 s hold after devm_power_supply_register() the patched
+driver oopses in ds2760_battery_work() instead: the hold also stops
+the probe thread before the store to di->bat, and the monitor work,
+which runs HZ/10 later, then finds di->bat =3D=3D NULL.  A notification
+after the probe has finished is harmless with or without the patch.
+On master the patch was only applied and checked with checkpatch.
+
+A reproducer is available privately on request.
+
+The conversion to devm-managed resources posted in August
+(Message-ID: 20260813004113.29943-1-skunkolee@gmail.com) keeps the
+registration ahead of the delayed work and workqueue setup, so this
+ordering is not changed there; the two patches touch the same lines.
+
+On the unmodified driver at v7.4-rc6 (292ac9b693fa) the bug still
+reproduces: 6 of 9 QEMU runs hit the target signature (WARNING at
+kernel/workqueue.c:2715 in __queue_delayed_work), using the in-tree
+ds2760_battery.ko from that master tree unchanged.
+---
+ drivers/power/supply/ds2760_battery.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/power/supply/ds2760_battery.c =
+b/drivers/power/supply/ds2760_battery.c
+index 49184fce26ea..1c5a2bba4846 100644
+--- a/drivers/power/supply/ds2760_battery.c
++++ b/drivers/power/supply/ds2760_battery.c
+@@ -692,6 +692,13 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
+ 	if (current_accum)
+ 		ds2760_battery_set_current_accum(di, current_accum);
+=20
++	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
++	di->monitor_wqueue =3D alloc_ordered_workqueue(name, =
+WQ_MEM_RECLAIM);
++	if (!di->monitor_wqueue) {
++		retval =3D -ESRCH;
++		goto workqueue_failed;
++	}
++
+ 	di->bat =3D devm_power_supply_register(dev, &di->bat_desc, =
+&psy_cfg);
+ 	if (IS_ERR(di->bat)) {
+ 		dev_err(di->dev, "failed to register battery\n");
+@@ -699,12 +706,6 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
+ 		goto batt_failed;
+ 	}
+=20
+-	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
+-	di->monitor_wqueue =3D alloc_ordered_workqueue(name, =
+WQ_MEM_RECLAIM);
+-	if (!di->monitor_wqueue) {
+-		retval =3D -ESRCH;
+-		goto workqueue_failed;
+-	}
+ 	queue_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ * =
+1);
+=20
+ 	di->pm_notifier.notifier_call =3D ds2760_pm_notifier;
+--=20
+2.43.0
+
