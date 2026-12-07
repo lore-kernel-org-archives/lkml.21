@@ -1,72 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680375;
-	b=ggLZc6a9OG1cMxGl+IDynBy3aLJArO0Rgct/lYMtQCmE8hcbG23ezzc5sc1yYQ62tAkc
-	 cIY9wslRGv7HWDbxEJLk3QV4ac7qugkkzRBwrkzwVTHRfy4/YprtZXK4qIQiItvdzdi+W
-	 93p+LQ6z/fk5RniKtyHOAt+9N2iR0kZDB1r/VwnCbqHUhMRM3apikeZhg34MqKM0M5oEe
-	 Jo25QuNu5OiGT5nNun7kaNA4BInOTS88kalN9OV7pGw2DgV0HRwh5Z4ENxPC8y1t7SjtH
-	 eUIAC/pSchcOp4qHDxUhLm4ck0yGKOWvcL4W1q+CJYPl+6hLCbYvoAvjx5mqMR6WBGw==
+	t=1796680374;
+	b=joerj/fqUUCgmUUuU70ccTYgU0fezO103DnL1sRrENJYkeheopD9xFP6wgObqyIH0jl/
+	 zwQ35VT1p1tU87dWCMvMFg6C77fZEvg8zR/dNurjkYYaYxY4VX4YXIiOWrsYKtxcPG1k8
+	 npgSzKCOyRR3Hrjv/nEa0UixaDuocZr1ZeWwz3WSIKR8F7DXYq1OVV8brosBCymZ8T2cR
+	 cBSQ0t2Thtr3IVfel5InP3sYF5BFaXXjm+vcC6FOPPb758nL3/BqIYGdWcHtz8zfs5EVu
+	 JpJ7yiL15X/WJN0umGotlTdHPPqC+gu2/0WBIj1hT91Ij2YES5soSRZX98nRkjASb8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680374;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=tyq9QXW0zK4VFGqBBHmP4AWal+mqfT+J18uBnUA2wvc=;
-	b=Q/AAux1SPNkGk2nk2xS+nsvprP3OqgM1QXpOzMB0/InuMkcmhCxmKHRk+IPtD6WhrSby
-	 CBkOT2vFMrQB3p+QKKG5SDtGJuQlvwcjhVZNmb+qrJM2b/sozr6aTGtXxnEqks25dyWdZ
-	 lR4e5RcjNuojobE4vRmhpvvt9UWOj6DeSaIx7Lhe0vQPaq0tlOxya/dgfeWzVLxYMYbgs
-	 4hP1ha/z0dL4secOcE2LBzPAYm2jpwHk+Yu0rU9hmSJRNqL3y61tcPbzh5h16XCCYbDfe
-	 wmIbJi0dKOqPA3+bE/v1lIv3xck09gOnj11plMSAhxqDJQR5fLbcBbiMYdsWURU+xyA==
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version;
+	bh=IBCXmxc/NxjyZuHG1vKUfKc1gpt3F1+KMhXHhFjeJzM=;
+	b=zPk3XV9wKmTbwsna61w5sgXUHdYAkZSjT1n7xRINf3opFPWlvePBVjWxf/zJf/5BH1Qv
+	 D0Kq26p7o6EIpYaCxBQZ/AXAD3LSUzj/OEImBGwKphUkxWoz0X9AsGfkY4YxBIg+fHMia
+	 304cagZWcyjuhqeTcjFm9d7JS7OoIe9Wn7Y91i8HQRWCT29tHujK29kXqKNo26Knt0xZu
+	 APK+kXk7ITb3qM4QPhzW1Y67/j+JHvqo3eZSe9WxzIffnuYymV8hPEJPzFDh3QHmyW0NY
+	 /d2urI5CpYFr6SV047jg7EFkP8qvBUedncqzOGc6pJXx8WgIDvBgja+le+dx8tFlHDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MrXt2JKj;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Tq3katfp;
 	arc=none smtp.remote-ip=67.231.145.42
 Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81721606A693
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81721606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7626F606A31C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7626F606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MrXt2JKj
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JW6DH1296184
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 13:52:54 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Tq3katfp
+Received: from pps.filterd (m0528009.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWF6w847448
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 13:52:52 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=tyq9QXW0z
-	K4VFGqBBHmP4AWal+mqfT+J18uBnUA2wvc=; b=MrXt2JKjAQEXt1sBeZ9E+2ZWw
-	53zRpOO5G3xK1+EgxWDOOcAi1C/5DDP/oQCu44THzSTY62VnIO6mTIDnIcdILR1H
-	j72Wi/pL7fZ+aL/PT2RVEufW9qqs/zOharhJWwTSKYSlsMN1KkfVN5MCxs94QzWZ
-	UnHvXD68s2LSrYFgIpitr0ytwKCWPcImkuHmKiU50cP8jbr8rcDuCJZZu1NP9k5I
-	b8spqGDxnHky4KqUcBkCLBnW974O7jkgMisvGAgAoe+fQh/YXMkH93UlOQMrX/ee
-	xuGOm6Je9G0pzRedbUkRh8sJwvpCBQMdkxVUt3SReaHhQsx2g5Ksq6KvpVzug==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jdt2uw49h-5
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=IBCXmxc/NxjyZuHG1vKUfKc1gpt3F1+KMhXHh
+	FjeJzM=; b=Tq3katfpUFVRfW3XpRHIanVFVrUkUdPMIS5v8rECMoJKcfzkXm65y
+	RTXEdSenQSE2Jp15KaCwdvB+bolHHZ4lNJZ/mBFjX5gLBrNZ9j0etJQcT3xZZvO7
+	yrVw/A45sGyj7/SQ4zsoU2Te7dzj5O/Rl600jkmNYBVQaI0OuNKsYXawXflUbJdZ
+	ijlcCkmkPKtwDBYnJMWsk8Cmw7yplnlbeqFHxZCc0K0qFza0tBei4sleiCQ+mZ7c
+	Hz/YeX/tgwBIVnkBfSatd36rN4FvhNQHy3yVuMe+4jv5XQKC2e41L/BfMOSkJ3ma
+	GDdz9MIcm+SltlJisdTtLDkS2KNtfzmKQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd58a8xp1-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:52:54 -0800 (PST)
-Received: from twshared25717.02.snb2.facebook.com (2620:10d:c0a8:1b::8e35) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:52:52 -0800 (PST)
+Received: from twshared98787.15.frc2.facebook.com (2620:10d:c085:208::7cb7) by
+ mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
  15.2.2562.57; Mon, 7 Dec 2026 21:52:51 +0000
 X-ThriftRelayHost: devbig197.nha3.facebook.com
 Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id 4B96D304BC5A0; Mon,  7 Dec 2026 13:52:31 -0800 (PST)
+	id D06F0304BC5B0; Mon,  7 Dec 2026 13:52:34 -0800 (PST)
 From: Keith Busch <kbusch@meta.com>
 To: <linux-nvme@lists.infradead.org>
 CC: <linux-kernel@vger.kernel.org>, <hch@lst.de>, <tglx@kernel.org>,
         <changfengnan@bytedance.com>, Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 0/4] timer driven interrupt polling
-Date: Mon, 7 Dec 2026 13:52:16 -0800
-Message-ID: <20261207215220.2842115-1-kbusch@meta.com>
+Subject: [PATCH 2/4] lib/irq_poll: add timer driven interrupt polling
+Date: Mon, 7 Dec 2026 13:52:18 -0800
+Message-ID: <20261207215220.2842115-3-kbusch@meta.com>
 X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261207215220.2842115-1-kbusch@meta.com>
+References: <20261207215220.2842115-1-kbusch@meta.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,124 +81,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=LoUHWXdc c=1 sm=1 tr=0 ts=6b172ab6 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NiBTYWx0ZWRfX6zHdmd35Yo/h
+ j6cSbaSrdLzoUW6vHV2mXDpGlK/czKiT/6FSh4SyM7JUPdw3rs2SkwabrmEv+OPRsnSrXxqOhrn
+ uJN43SH+bRMgApdb8IUfoNgObZg81aPsKxRMij15YsXZ+lLmNoP7VJ2O34pqcM05lsnrlb7XnWm
+ XheQrtKdsYPtVg4x3JBdApVyeG5wGn42jJFd3K0mjBzeKGzAPZKmqsMPjnxmWJsRBFTlZj2545h
+ zmS+h0onslZXWuXypEPP8+verF8JSYn/ZktGcQmqrCI6dvJGXEF3YfHjdR9PgxxVQzTfFdCnXSH
+ k23E7xPDDE2vb6gA1AGnO7ZxZuhbUPY0WxVCXgMa8yRUOZCLT3GBrZS4EFlJxF7WIGtkCg7maL0
+ xCQUY69h4n4+DUxUT9AeIkVwx8rGsX+10N7+ak7fYNVe7ZARZAf2h/bTeolGojiymeQMSZD4pjk
+ 1u1kDO5ZE1UFNQ0u/xg==
+X-Proofpoint-ORIG-GUID: SjUq5gDMNUKmcfLEMXfKm61-TNoOCXgr
+X-Proofpoint-GUID: SjUq5gDMNUKmcfLEMXfKm61-TNoOCXgr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NiBTYWx0ZWRfX4Bl5SdAovITC
+ M+LpVHa2y+LCg/Pz2Rkbx0KKr9JwBcB5jv0ibG0XypF3k6me+2E5ioytBI4ijYhIVtKet14th0L
+ h67ub9avvQhyFk2/fffStJbQdmBxI78=
+X-Authority-Analysis: v=2.4 cv=A5f5rKWG c=1 sm=1 tr=0 ts=6b172ab4 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=tpM8CJlwf7uhpglF1g9U:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8 a=968KyxNXAAAA:8
- a=1XWaLZrsAAAA:8 a=rtts4AfNkSH0RHNqEmgA:9 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX96QBs7hrnbqR
- 7YsbkQJzeylIsHqOR3Ewx80uqGim/BtVj8CrJIAZIH7KnMhyrk4HhB3JwF0SSnBOpHTh941riMu
- TN2afh6eKDC747qRoaIkeY9+cX3gTj6chIriIuTJY+tuq13mkmrlAOsZmSJuOXmw1JMshUYT+cl
- uw77I6SNm6whKXZ8+fxrfqr/tNQY+eDS+pj/O/CPV5qNsD9NHWkJ/3hr0QMQH+9ZRmnMI3vO74V
- Doxm00caUy6Qpd/qrsOHzRSfx56Cn553v5y4VwwUbGuyFsv8wnAJrS0U4VcW1emaJiZWVImVuNW
- /zxedCJFMBLFpRODBt4/gH52PGNJz+e5KgSAR7fxjBjOo1VXvGH6RHKyLJ7Ne6DXH77vR8Bqvvm
- YIXEUbv75F6+aHLtraSVTEI4S3FJiGpl60BpQG/5glvZ3IYMHNj/q+p6Vi6dFKPy2ZAjoayfkaC
- DCp205V9x8zIQUA4nxg==
-X-Proofpoint-ORIG-GUID: SRpI1jhTNcr4CGleWkEZMiq1AGWtUOfF
-X-Proofpoint-GUID: SRpI1jhTNcr4CGleWkEZMiq1AGWtUOfF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX2nWWlXJHT9Zq
- 0ds858zq3D0Y334eAn6/GFzmWOdN5LORa1aRxAYmqwJjECgYMJChLF9b7gbVQwN+jxZEnetC89g
- 5KBLqUuZxVyfVAY94vDG5jD9oQ7sGzI=
+ a=U_y8lYiYyhHBU5rMqhb2:22 a=VwQbUJbxAAAA:8 a=CJDXbXiJGSXbp4RTwtQA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
 From: Keith Busch <kbusch@kernel.org>
 
-High rate devices can spend more CPU time taking interrupts than
-handling the completions those interrupts report. Networking has NAPI
-for this, but other devices are left to open code their own interrupt
-mitigation or go without. irq_poll already covers part of it: it moves
-completion processing out of hard irq context, but the device keeps
-interrupting while that happens.
+Add irq_poll_timer, which lets an interrupt handler switch its source to
+polling: the interrupt is masked without flushing, an hrtimer schedules
+the poll function, and the interrupt is re-enabled when the poll
+function reports it is done. Drivers keep only the policy of when to
+poll.
 
-Patch 2 adds irq_poll_timer to lib/irq_poll. A driver's interrupt
-handler masks its vector without flusing the write, and an hrtimer
-schedules irq_poll to run the driver's poll function every period. Once
-the poll function reports the device drained, the vector is unmasked
-again. The driver chooses the period each time it starts polling, so it
-can switch between interrupts and polling at runtime based on whatever
-it measures. The handoff is adapted from Fengnan's nvme proposal and
-moved out of the driver so other drivers can use it.
+Based on work by Fengnan Chang.
 
-The masking relies on the noflush series, now in tip irq/msi:
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+---
+ include/linux/irq_poll.h |  25 +++++++++
+ lib/irq_poll.c           | 114 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 139 insertions(+)
 
-  https://lore.kernel.org/all/20261202211611.1523977-1-kbusch@meta.com/
-
-The series is based on Linus' tree with those three commits applied.
-
-Patches 3-4 make nvme-pci the first user, continuing Fengnan's adaptive
-polling series. A queue's poll period comes from its interrupt mode time
-per completion and its outstanding commands, so a poll waits for about
-two thirds of what is in flight. The period is set at the handoff and
-held for that polling session. A queue gets a polling trial only when
-the period is long enough to be worth a timer, keeps polling only while
-it beats interrupt mode, and backs off exponentially after failed
-trials. The clock is read only at sample boundaries. It is off by
-default and enabled per controller through sysfs.
-
-Results, t/io_uring 4k randread, one CPU and one queue, off -> on:
-
-  qd1                62.5K -> 63.0K
-  qd8               261.7K -> 257.5K
-  qd16              348.9K -> 348.0K
-  qd32              419.1K -> 418.6K
-  qd64              509.5K -> 510.5K
-  qd128 32/32       510.9K -> 607.8K   (+19.0%)
-  qd128 8/8         483.1K -> 526.5K   (+9.0%)
-  qd128 128/128     480.0K -> 520.9K   (+8.5%)
-  qd256 32/32       510.9K -> 605.6K   (+18.5%)
-
-(batch sizes are t/io_uring submit/complete; default 32/32)
-
-Lower depths stay within about 2%; they pay only for occasional failed
-trials.
-
-Thomas asked on the RFC whether Luigi's GSIM could cover this. I think
-they're complementary: GSIM delays interrupt delivery in genirq to keep
-the platform wide interrupt rate and hardirq time under targets the
-admin sets, while this switches one CPU bound queue to polling when that
-queue measures a gain, with nothing to tune. I haven't measured the two
-together.
-
-Known limits: this was tuned on one device. The 10us minimum period
-means faster devices need more outstanding commands before polling
-starts; qd64 above is CPU bound yet doesn't poll. The decision is
-throughput based, so a device bound queue won't poll even where it would
-save CPU. Repeated failed trials back off to one trial per ~33M
-completions, which is minutes at low rates until the queue goes idle,
-and idle is measured in jiffies, so it depends on HZ. Results from other
-hardware, especially low latency drives and guests, are welcome.
-
-Previous RFC (DIM based):
-  https://lore.kernel.org/all/20261013223543.395054-1-kbusch@meta.com/
-Fengnan's series:
-  https://lore.kernel.org/linux-nvme/8d42a690-79f7-4431-bffb-73decfc97dad=
-@bytedance.com/
-GSIM:
-  https://lore.kernel.org/all/20260819124341.4185621-1-lrizzo@google.com/
-
-Fengnan Chang (1):
-  nvme-pci: return completion count from nvme_poll_cq
-
-Keith Busch (3):
-  lib/irq_poll: make IRQ_POLL a hidden symbol
-  lib/irq_poll: add timer driven interrupt polling
-  nvme-pci: add adaptive interrupt polling
-
- Documentation/ABI/stable/sysfs-nvme |  12 ++
- drivers/nvme/host/Kconfig           |   1 +
- drivers/nvme/host/pci.c             | 302 +++++++++++++++++++++++++++-
- include/linux/irq_poll.h            |  25 +++
- lib/Kconfig                         |   4 +-
- lib/irq_poll.c                      | 114 +++++++++++
- 6 files changed, 445 insertions(+), 13 deletions(-)
-
-
-base-commit: 3f963696da4447986959d4a25c2ed69433ca3665
-prerequisite-patch-id: 83d75d9bab2394f2e9163133ea1546f72e4bc0d9
-prerequisite-patch-id: 7b1f19758c1c2ab255a2e3411ddc156b37ccaba0
-prerequisite-patch-id: 3ba8d37165eb720aa2f63d12564370b0fe4207a5
+diff --git a/include/linux/irq_poll.h b/include/linux/irq_poll.h
+index 16aaeccb65cbd..db9828d090f83 100644
+--- a/include/linux/irq_poll.h
++++ b/include/linux/irq_poll.h
+@@ -2,6 +2,8 @@
+ #ifndef IRQ_POLL_H
+ #define IRQ_POLL_H
+=20
++#include <linux/hrtimer.h>
++
+ struct irq_poll;
+ typedef int (irq_poll_fn)(struct irq_poll *, int);
+=20
+@@ -23,4 +25,27 @@ extern void irq_poll_complete(struct irq_poll *);
+ extern void irq_poll_enable(struct irq_poll *);
+ extern void irq_poll_disable(struct irq_poll *);
+=20
++struct irq_poll_timer;
++typedef int (irq_poll_timer_fn)(struct irq_poll_timer *, int budget,
++				bool *done);
++
++/*
++ * Timer driven polling of an interrupt source: the interrupt is masked =
+and
++ * the poll function runs every period, or again right away when it used=
+ its
++ * full budget, until it reports @done.
++ */
++struct irq_poll_timer {
++	struct irq_poll		iop;
++	struct hrtimer		timer;
++	irq_poll_timer_fn	*poll;
++	unsigned long		flags;
++	unsigned int		irq;
++	u32			period_ns;
++};
++
++extern void irq_poll_timer_init(struct irq_poll_timer *ipt, unsigned int=
+ irq,
++				int weight, irq_poll_timer_fn *poll_fn);
++extern void irq_poll_timer_start(struct irq_poll_timer *ipt, u32 period_=
+ns);
++extern void irq_poll_timer_stop(struct irq_poll_timer *ipt);
++
+ #endif
+diff --git a/lib/irq_poll.c b/lib/irq_poll.c
+index 08b242bbdbdf2..fd54b1fb3061f 100644
+--- a/lib/irq_poll.c
++++ b/lib/irq_poll.c
+@@ -185,6 +185,120 @@ void irq_poll_init(struct irq_poll *iop, int weight=
+, irq_poll_fn *poll_fn)
+ }
+ EXPORT_SYMBOL(irq_poll_init);
+=20
++enum {
++	IRQ_POLL_TIMER_POLLING	=3D 0,
++};
++
++static enum hrtimer_restart irq_poll_timer_expire(struct hrtimer *timer)
++{
++	struct irq_poll_timer *ipt =3D
++		container_of(timer, struct irq_poll_timer, timer);
++
++	/*
++	 * Only the poller's exit and irq_poll_timer_stop() cancel the timer,
++	 * so a restart can never race with the next irq_poll_timer_start().
++	 */
++	irq_poll_sched(&ipt->iop);
++	hrtimer_forward_now(timer, ns_to_ktime(ipt->period_ns));
++	return HRTIMER_RESTART;
++}
++
++static int irq_poll_timer_run(struct irq_poll *iop, int budget)
++{
++	struct irq_poll_timer *ipt =3D
++		container_of(iop, struct irq_poll_timer, iop);
++	bool done =3D false;
++	int work =3D 0;
++
++	if (!test_bit(IRQ_POLL_TIMER_POLLING, &ipt->flags))
++		goto complete;
++
++	work =3D ipt->poll(ipt, budget, &done);
++	/* irq_poll still owns @iop and runs it again */
++	if (work >=3D budget)
++		return work;
++
++	if (done) {
++		/* the poll function's accesses must precede the handoff */
++		smp_mb__before_atomic();
++		clear_bit(IRQ_POLL_TIMER_POLLING, &ipt->flags);
++		hrtimer_cancel(&ipt->timer);
++		enable_irq(ipt->irq);
++	}
++complete:
++	/* release SCHED last so irq_poll_timer_stop() can wait on it */
++	irq_poll_complete(iop);
++	return work;
++}
++
++/**
++ * irq_poll_timer_init - Initialize a timer driven interrupt poller
++ * @ipt:       The irq_poll_timer to initialize
++ * @irq:       The interrupt that @poll_fn services
++ * @weight:    The completion budget per poll
++ * @poll_fn:   The poll function
++ *
++ * Description:
++ *     @poll_fn returns the work it did, and sets @done to switch back t=
+o
++ *     interrupts. @done is only honored when less than the budget was u=
+sed.
++ *     Polling masks the whole interrupt, so it must not be shared, and =
+its
++ *     irqchip must mask and unmask from atomic context without a bus lo=
+ck.
++ **/
++void irq_poll_timer_init(struct irq_poll_timer *ipt, unsigned int irq,
++			 int weight, irq_poll_timer_fn *poll_fn)
++{
++	irq_poll_init(&ipt->iop, weight, irq_poll_timer_run);
++	hrtimer_setup(&ipt->timer, irq_poll_timer_expire, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_REL_PINNED_HARD);
++	ipt->poll =3D poll_fn;
++	ipt->flags =3D 0;
++	ipt->irq =3D irq;
++}
++EXPORT_SYMBOL_GPL(irq_poll_timer_init);
++
++/**
++ * irq_poll_timer_start - Switch an interrupt to timer driven polling
++ * @ipt:       The irq_poll_timer
++ * @period_ns: Time between polls until the poll function reports done
++ *
++ * Description:
++ *     Must be called from the handler of the interrupt @ipt services. T=
+he
++ *     interrupt stays disabled until the poll function reports done.
++ *     @period_ns must not be zero. Does nothing if @ipt is already poll=
+ing.
++ **/
++void irq_poll_timer_start(struct irq_poll_timer *ipt, u32 period_ns)
++{
++	if (test_and_set_bit(IRQ_POLL_TIMER_POLLING, &ipt->flags))
++		return;
++	ipt->period_ns =3D period_ns;
++	disable_irq_noflush(ipt->irq);
++	hrtimer_start(&ipt->timer, ns_to_ktime(ipt->period_ns),
++		      HRTIMER_MODE_REL_PINNED_HARD);
++}
++EXPORT_SYMBOL_GPL(irq_poll_timer_start);
++
++/**
++ * irq_poll_timer_stop - Return an interrupt to interrupt driven mode
++ * @ipt:      The irq_poll_timer
++ *
++ * Description:
++ *     Waits for the handler and any running poll function, and leaves t=
+he
++ *     interrupt enabled unless the caller has disabled it. The handler =
+may
++ *     start polling again afterwards unless the caller prevents it. May=
+ sleep.
++ **/
++void irq_poll_timer_stop(struct irq_poll_timer *ipt)
++{
++	disable_irq(ipt->irq);
++	irq_poll_disable(&ipt->iop);
++	hrtimer_cancel(&ipt->timer);
++	/* a poller that used its full budget may still hold the disable */
++	if (test_and_clear_bit(IRQ_POLL_TIMER_POLLING, &ipt->flags))
++		enable_irq(ipt->irq);
++	irq_poll_enable(&ipt->iop);
++	enable_irq(ipt->irq);
++}
++EXPORT_SYMBOL_GPL(irq_poll_timer_stop);
++
+ static int irq_poll_cpu_dead(unsigned int cpu)
+ {
+ 	/*
 --=20
 2.52.1
 
