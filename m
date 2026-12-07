@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654218;
-	b=cojeT5dlcAheNz3U6IwIlHy8UA6NgyHVk+s215/W8qJiMWNdqOiVvgfOMd3ZutFrFDEM
-	 vRvxO5GEOfZ5PVatOSC5sBCYS7abrcvNEnMFgHXOK2ek26KVUaaiVaNpXxdLATyA0l/Lq
-	 /pKTstGi+utZ8/BraUBhAMAYp89N+7al5/slGmD0rmQSLOTXEZwhbDMyfXlYavVuLhT0w
-	 Q1R7pJH2zqa1PGBckyeSrw/LquMjzN0wo/cBwv7x8qW9chRX1ZfaTQnsGyJtTgFSF6M+9
-	 xL57T4UqgX52UrcZwUNGTMB53f6cB11gKD681zdg9IvZcdKi/jsL2CiZV3YpffDQj1w==
+	t=1796654219;
+	b=Aq/CyWPYqs/J1VB09CIyWGQogeKzZi/n8n3/kCV4KP4F0cY4wxrLUfGnyumbNaTfbmOC
+	 8LT9rTJkD+qEU/hkR1zQ1ERncetXBqdr3GM/HWsH+PVTwOS9gz2B7G+z8H0CBr+BdmSIy
+	 XsX9P07bUJVyRpzCbkoJ23FMU1db+1iTGBHspzYqvBWhCIP/8BwAhF1tpjzPFz7hbiH63
+	 2KWqHJk7b+S/plmBkt9s0POb8vdhmRcP3oNejU3+zHkxAoofTx72R5RBLaeT+wl4C6OK6
+	 kojF/52kp9m0TdHgpqYTs/mwGsV+jXrCS5lNDmG45pBj+7ej/Nr/3p+pTUpTGhzUv4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654218;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fcL4rdkt0Cbxhuo5iABgcszSHedBwl7F2jlNJcWvlIA=;
-	b=uIOj9DulOdp0oeCSgi16enP/ocaFHpm3BgBHKWzqMxF97x1SuPxenm3dY9SdsxlFb56y
-	 w/2cCjtADXfE8ZksKJvwM1tKwvHKE8LYKh15RE75iTjf0NxO0P5W18v95HGOYj4X3aEVD
-	 rICwMY+2a3MjzKthOBHMvGcOSUf44jw96lv4ND9QSoKNjAZpHJT+u06a95BlWi0S47tLA
-	 CGCXXQ62xdpR383wpFy9T+HZk3ppnvqKrNs9+pEvdoDw17YWeqGlpkpS9OJZf9WAfgXbT
-	 Z/b9RCdcq8+oOvjcnvsG8b7QhFM+JiN3H1kTsltLCmpFd5CviEQMHr5uBM/0yMuTBpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=c5SwQKihcUE3TqUDY95WQ6CC1uBb79aKa1sm6jeJDhE=;
+	b=BX69SB5pQglxgWYBL4TVOgNhBLZWJsSGzvWZBjXdmKi9JeZh270BXqrlRBOSVKoMwLAp
+	 d7HB94EPr4YD/RSUE+cZ543TLJFvpUJU+koculGl3oAVySG9XVW5kPCFTI3Ui9FP5w4HL
+	 Jhf7eTJeJv35a4SmBgxXcalghY4NrN/dqvvC+vr/TAprot/XsPUXoLwfBhUJiKU+qH2mp
+	 LSlsYmhCxp3ClCnF5Z0AgWBC1r99iCula+tENPYyWPPMpMq820hYYKvuJIZJlvdedvEuB
+	 osIw/tPYGiREclgC+59W8BQ22cA3nig9aRuIO+EXF/1YTEDxjiHNPKKzPHsKK+KG1Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tV+WzaDn;
-	arc=none smtp.remote-ip=91.218.175.198
-Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AQFFyAPq;
+	arc=none smtp.remote-ip=209.85.208.71
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E91E606A68B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E91E606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9A4606A337
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9A4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tV+WzaDn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tU/sU0BSiXDoV/4utsrifERUntpSOJUzFmhcZO+ziKY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796654215; v=1; x=1797259015;
- b=tV+WzaDnab17ISpNSxchD33JDVPWkspwlWLw1L8zi9Ng9SfuemPKiT+e+WlW/NEH9UfA6fcL
- 9axE3Bwj60xbbuJhVwhgbSx365P3aZ2N7w2ucko9Bn2F4kRfrrgDPl3IrF3ZzEfzDhcoIc75eCo
- 5e1o0DRBSMUooCELNXBO7IDY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a5df9f425b3a60e7;
-	Mon, 07 Dec 2026 14:36:54 +0000
-X-Mizu-Trace-ID: a5df9f425b3a60e7
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v2 0/4] bpf: Add log support for perf link_create
-Date: Mon,  7 Dec 2026 22:36:30 +0800
-Message-ID: <20261207143634.40150-1-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AQFFyAPq
+Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b3f6d9827eso2623343a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:36:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796654218; x=1797259018; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c5SwQKihcUE3TqUDY95WQ6CC1uBb79aKa1sm6jeJDhE=;
+        b=AQFFyAPqIu9kbgjwdfiV+LEqxtgmRqMRbSGpWUSyjOsfIOykb9owChxtOWth1Nm48o
+         rZ6WiFwBjC523cDC74P50+Y9G8v+UWFK+bRHlv84+iEtQvZ3uk6/WrqZOnb/3Qgxg2lL
+         iwkytVYZnLe3G9/GrMtRlRv7K32R4YVWIoyR2kw/p9Htqo/S6NF++/GUPaNrH+OYIdOA
+         JEkK3KtJ/hDAjdg/hMIAhKA1M9CaS54zRRZNOFIe3BD4kVGfpTslQVluFYFoYHF+MDIX
+         Y5YLx5URunZb/qM72rsJ4oUxo5Nqh+QuUAjcokIrzpeieb+5wgfzeA0wPRTl8l0gJcUi
+         euPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654218; x=1797259018;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c5SwQKihcUE3TqUDY95WQ6CC1uBb79aKa1sm6jeJDhE=;
+        b=T+gfg+Q+NOj4f+bMe9kg65FA7l8KNVHQHDzJbz5rlE+sj6UTTvfdAtc7I0t8bB8wt2
+         AuDDTYgzeHGKBqP3ahUv2WQZTHJvGepwNCts6AmDyt3ecdLZYuysi9rq8eeXsu7J56fi
+         6YfJOvmyJI4TPc7DZYx2w59c8rQH5v8+PwGmjPgZYl9NdMZMdsAjUUwnV8D7hqXLH3tR
+         yMp0AZ/5sPfesg8d7H6A23b6ZJrLHWDkvtPmjqMaxe+wfCHs6Zv01aZ0kWa8Xk0Otths
+         +b2vTcDQrOfZ49dPsA99FXF1/G62GOL6dL4E9pZrTypN4HKZcCZY54ksGkaGrYMX3tzK
+         yPew==
+X-Forwarded-Encrypted: i=1; AL+hErGtS1u0SDTw4tRGpsNveWf9j2vIW0gnijWdfNplhV8iBTk9JwyKdViKhgJ1EPovSOy+dUC1mLUOodtZMQQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGt1f9JjkGGRJOLK6yL2KCHk/thUvpQQakVbhO9uQUgXNHYeK+d
+	4HIfq+7fn4rwLyuvd9KhpP23+8QhYyxstYg5yJWZdvFzIsokwFwmJaZlU99Da/A+ZC1OxQRR8oV
+	yDE4RF4yQv9wNQAhrlStbxAzzkiwKUw==
+X-Received: from edcno13.prod.google.com ([2002:a05:6402:c74d:b0:6bb:cbbf:2c7e])
+ (user=jprusakowski job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:4596:b0:6bb:64cc:b969 with SMTP id 4fb4d7f45d1cf-6bcc16437dfmr5928078a12.10.1796654217494;
+ Mon, 07 Dec 2026 06:36:57 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:34:57 +0000
+In-Reply-To: <20261207143458.4107398-1-jprusakowski@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,31 +78,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261207143458.4107398-1-jprusakowski@google.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207143458.4107398-5-jprusakowski@google.com>
+Subject: [PATCH 4/5] f2fs: update block addresses of buffered writes at I/O completion
+From: Jan Prusakowski <jprusakowski@google.com>
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Christoph Hellwig <hch@infradead.org>, Eric Biggers <ebiggers@google.com>, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-I'm planning to add syscall common attrs support for BPF_LINK_CREATE cmd.
+A buffered write that is written out of place makes the node block refer
+to the new block, and invalidates the old block, when the block is
+submitted. If the write then fails, or if a checkpoint is written and the
+system goes down before the data reached the device, the file refers to a
+block that was never written, and exposes its stale content.
 
-This is the third series for the plan, that adds syscall common attrs
-support for BPF_LINK_CREATE of perf_event, tracepoint, and kprobe progs.
+Write such blocks to in-flight blocks instead, and update the node block
+when the write has completed, like the direct writes do.
 
-Changes:
-v1 -> v2:
-* Update the selftest of perf_event link_create in patch 4.
-* Drop the change in kernel/events/core.c in patch 1. (Alexei)
-* v1: https://lore.kernel.org/bpf/20261202153739.57959-1-leon.hwang@linux.dev/
+This is done for the writes of regular files, except for the data that
+a checkpoint waits for anyway, like quota files and the blocks that GC
+migrates, and except for the writes that expect the block addresses to
+be up to date when they return: atomic writes, and the block migration
+of a swap file. swapon waits for the writeback before it maps the blocks
+of the swap file.
 
-Leon Hwang (4):
-  bpf: Log invalid flags and target fds for perf link_create
-  bpf: Add log support for kprobe_multi link_create
-  bpf: Add log support for uprobe_multi link_create
-  selftests/bpf: Test perf event and multi-probe link creation logs
+Compressed files are left out for now: a compressed cluster has to be
+replaced as a whole, which the next patch takes care of.
 
- include/linux/trace_events.h                  |  12 +-
- kernel/bpf/syscall.c                          |  22 ++-
- kernel/trace/bpf_trace.c                      | 143 +++++++++++++-----
- .../selftests/bpf/prog_tests/link_log.c       |  33 +++-
- 4 files changed, 157 insertions(+), 53 deletions(-)
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Assisted-by: LLM
+Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
+---
+ fs/f2fs/data.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
---
-2.55.0
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 9c82367ac470..bc5156885a58 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -4282,6 +4282,29 @@ static inline bool need_inplace_update(struct f2fs_io_info *fio)
+ 	return f2fs_should_update_inplace(inode, fio);
+ }
+ 
++/*
++ * Should the node block only refer to the new block of an out-of-place write
++ * once the data was written to it? Then neither an I/O error nor a sudden
++ * power-off can make the file refer to a block that was not written.
++ *
++ * This is not done for the data that a checkpoint waits for, and for the
++ * writes that expect the block addresses to be updated when they return.
++ */
++static bool f2fs_defer_blkaddr_update(struct inode *inode, struct folio *folio)
++{
++	if (!S_ISREG(inode->i_mode) || f2fs_is_cp_guaranteed(folio))
++		return false;
++	if (f2fs_used_in_atomic_write(inode))
++		return false;
++	/* the swap file is mapped right after its blocks were migrated */
++	if (is_inode_flag_set(inode, FI_ALIGNED_WRITE))
++		return false;
++	/* a compressed cluster has to be replaced as a whole */
++	if (f2fs_compressed_file(inode))
++		return false;
++	return true;
++}
++
+ int f2fs_do_write_data_page(struct f2fs_io_info *fio)
+ {
+ 	struct folio *folio = fio->folio;
+@@ -4393,6 +4416,7 @@ int f2fs_do_write_data_page(struct f2fs_io_info *fio)
+ 	}
+ 
+ 	/* LFS mode write path */
++	fio->defer = f2fs_defer_blkaddr_update(inode, folio);
+ 	f2fs_outplace_write_data(&dn, fio);
+ 	if (fio->compr_blocks && fio->old_blkaddr == COMPRESS_ADDR &&
+ 	    likely(fio->submitted))
+@@ -4552,6 +4576,7 @@ static int f2fs_write_folio_dirty_range(struct folio *folio, int *submitted,
+ 
+ 		fio.version = ni.version;
+ 
++		fio.defer = f2fs_defer_blkaddr_update(inode, folio);
+ 		f2fs_outplace_write_data(&dn, &fio);
+ 		f2fs_put_dnode(&dn);
+ 		/* The outplace write path failed to submit this block. */
+@@ -6699,7 +6724,8 @@ static int f2fs_swap_activate(struct swap_info_struct *sis, struct file *file,
+ 	if (!f2fs_disable_compressed_file(inode))
+ 		return -EINVAL;
+ 
+-	ret = filemap_fdatawrite(inode->i_mapping);
++	/* the blocks are mapped below: the node blocks must refer to them */
++	ret = filemap_write_and_wait(inode->i_mapping);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-- 
+2.56.1.915.g69d5ec7298-goog
+
