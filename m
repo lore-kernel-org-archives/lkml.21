@@ -1,85 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676702;
-	b=eFdOGogblETytSTK1Rtk2QE+5ZNMBuFQ60pbJqVsFvuwBZIQQYu+lXj2N2Dr729gW2cO
-	 U9LAR6xGnUtuFNuTlZLJfxelpHf9SVjE9OuP3xZrJx/UNe7CB4X6vV6v0BF+DA16HBHUG
-	 vWSZNH81S/pIOzVqkjTnfnKVq8jnjxiZvU6bjpwaw/aiyGWvsx3UiEf2KQ/24zndV45yc
-	 tG+5quOdnng4CeJNN3iS+iwGTexp/ySRcMSTocXErPvm+dBPTT8URsSxwH8BN2DxOQggI
-	 pRdXX+/lAvcF/qI4ty4MqtFJF3J5oXQeEkntz7Ela34zVMhVWDsFnuPgvyOA/dHjsew==
+	t=1796676834;
+	b=HXm0ZSosv3EsPG1jn7TsaTsDATltfqiwjycrHlR1pyTRZdApBS+l29Mil/G6sdc9oU9S
+	 C6kl0R9z89yJg1eD67qZGDTBnB5msnc/wGsHZHFsf9MYUusDYqkgoNvSp8cQUSzGVxnZt
+	 cq8ayCtqFnUgMkE8B26B7uK3eyy//uHFzGxCBDVyppiIqFufNBt6AOCjqF5Nl2OeUuIXb
+	 0oUIHjqRpk4qNtDTKlG+75qh28e6rAttCd36JatLenJcZp3PShTSfEaBhMJ9cadYXfp5i
+	 hnxBlTrJAkVQlbyP+WJMBIqUZjllykWsk2teC97ccaDO3p62IoJPgifonVO/eBA1y5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676702;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
-	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fqb5POeDEkQuxNolGdBKdojo8IeNdCkbCtGAgYrjb4c=;
-	b=HIn8JRISSBrbW1kxd2M4s2nVPkxwglLqrDiu1lY+3hqFgcWFJzcvEsyslxZnJYpCb0+F
-	 2KRAMunwtd8oaGA56+2fWtwEeQiOiRCHaSyZXoTPA6gCSqb+4NkNfRdi/9UrkLSDq2AMy
-	 GVQghEi5QVeUVAoKpmnB6rjXkcths6uSPNkESKjBZ23z3WDwaAQJY/5ddw1fjEzCKoUjj
-	 kZDq3UuhJx48JyUDsjIW/zaDuuS4aovthGBQv9tGxoMexLxjqwlccN5uCTkdBwJaQuwVf
-	 oOYL3P6AvJlD552BuaERMIySc315tbOUj2YdMsvThQoA47uMAu3Z1m76Qz8TFhXL0xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676834;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hXq0vxCeIN9pL1S0v6CADzbWioBeM1NWRdO4T6/hyuo=;
+	b=jN+424BSICHyi43+iN+r9oPUwVG4gdFKVWTml0g5TWDkqeLAVVpzIXcnVz+OOAhcKSYN
+	 cYpNvLRFObUTuZwhUionCRrGkpptT7rL55vzCQaNvo47ipfyBRpY+snERY9AuxC/4JgB1
+	 jmhd/ScP77p4W0UEzdBahbeVqodo8K9uBQTbCCL8kqTKBflOXNEBbaI3piVNLh9UzhoOw
+	 5dgJY6uXlhEB6/zm7PRz/973RkUHwZ3eZYfUeUHvrlsYg9/L+sVw3Njv+S0yt2weUX5KG
+	 n5ePNZVzonEq0mnRL6XB3HCv69UqGnLFeIgsKgDiEvxFaa8+bhTRSYCBd3mhnUTAhZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=UF8ZGcjm;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=SJNWjidp;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlbLcMOM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FC4606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FC4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FF1606A31C;
+	Mon,  7 Dec 2026 20:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=UF8ZGcjm;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=SJNWjidp
-DKIM2-Signature: i=1; m=1; t=1796676701; d=talkjune.com; mf=PGIxYXVqMnhq
-	bHh1aHp5YWNlNHFreXNlejRuaXlqa3Jtb2J5eG51Yzd2YmkzNDJqYXl6c3FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:ItjrkwYSHPmnQ+XBJVZVULfX+M1bdSUv3TiJwAr51O5/T2kFKDwx
-	Roohch4jmsOYj8ET7atcU0JiT0O8XChwfUwyq/sZDxb3SA9D9MX6Q3zc5zj3CqiaUEFQiTn7
-	sWzVphZx4FE0+ST8k7/aC/pOI9AIYZARR9Ei/tso8h4POVAegPDkLKM5sj8KsxvLSPiGjTXL
-	U1lppBoCT6DEvYHitFGR3yPaOqSCkFfgcau0I7qRChnPFT3ko++O1i/v+9Sh85uTmyRI79NL
-	VDvPnDFCmntJ8wttQiqXuZA/BV62oQIJfzObBto5kSw4IpIGXZnbR0lpWiEbROOijccAxpD5
-	jw==;
-Message-Instance: m=1; h=sha256:t82wpcnAlfJbM7exQcA3FxJ4n+nlEqlp3IK2YsJB
-	9+A=:fqb5POeDEkQuxNolGdBKdojo8IeNdCkbCtGAgYrjb4c=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796676701; x=1797281501; bh=
-	fqb5POeDEkQuxNolGdBKdojo8IeNdCkbCtGAgYrjb4c=; b=UF8ZGcjmiDJvvdp4EEClUn70WjJ
-	v8yf/YMnowPasN4hrS0ZsmzEP/PTKl0pkqnIR0+G+l3Zi5+iMOjag5pov+UDM+gz7is3BFf+EaN
-	EMDls6n52VBvZoZqORC9bG3MqdUivRh+FzNYC7U8z5n/c2KIfQKTR5a4mc/UJTemz7jtRcm1Na/
-	dXdWgBx7rQ3JrZb3ECI44rkE2z9n102tUoq3N0PDM0/ZHYUfq4FLyrjcnJj0TzvwLvoMNKx0Jhl
-	rFPNYJIO6YdGiiMi72j95UUYva3Wp4HOI7e4UnqyknivBXWj/nxjsdnA915qJKnOaF2bePrwDnh
-	IaepvnqSGcdZdDQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796676701; x=1797281501; bh=
-	fqb5POeDEkQuxNolGdBKdojo8IeNdCkbCtGAgYrjb4c=; b=SJNWjidpGRnQlVxNlRqTTgvjINg
-	4EM0aIOZuzcVwB/PFxKrqCMl2CLNh6ZlX755r6DuZfG4XYVv25+bMT+dma9CTOx3KhMYiWNCRME
-	ilmvm3i2j4eGFW8oXjjQcOqdBtd/whIPqx4X+umPQyt59y6QPK+j17xaf7oSEIOHPBRuBi+EpEy
-	PWRQvukROKSDjr168caDkrzyILJi2Bv1bRdMAmhOL1NiTzX+0aQt7sUFRRoZ6bnEy2MZRmuZ350
-	y0J24estBrN2kqVRIQHlSMPaetoxxdXVLMarGfljqJcDzPeB+hSJDQXoPm0GRY8zEeJsjrKCM4K
-	qmNYgrkmEeKKjBA==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <IDPGGBvy3PcrAMkK2XCMWRL0XVkpVzy3fSOa@talkjune.com>
-Date: Mon, 07 Dec 2026 20:51:39 +0000
-Subject: Re: [PATCH 0/3] hfs: fix writes to b-tree nodes larger than a page
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
- <e2914a3111777fbc7cabd6e4aa9ddb68f0418017.camel@dubeyko.com>
- <13C30uJftWBGcsLXeedCzRVIfMjV8yaRbGM4@talkjune.com>
- <e8e2a29dbdfd93c7ad01f0ea1fe262567c97a0cd.camel@dubeyko.com>
-In-Reply-To: <e8e2a29dbdfd93c7ad01f0ea1fe262567c97a0cd.camel@dubeyko.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlbLcMOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3D31F0093B;
+	Mon,  7 Dec 2026 20:53:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796676834;
+	bh=hXq0vxCeIN9pL1S0v6CADzbWioBeM1NWRdO4T6/hyuo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OlbLcMOMDfIYoW6lx7hUFGewI1wTSusLXfHVW0XbtjCsUrCxnJWNfJ1vUOy0hFSZW
+	 l41T+cy3/OTX6jRC3otZyAOdn2x1TrFsGldwchP8rjQEWydkoDJgFi20HHlBDwK+qS
+	 xDGIFI1yuRzuClIeIefmulN2OeL7UmREaEnYBlbdhCoaaAIBLVPX+o54ZSWGxGKJfb
+	 WiqnesrEI5k6tWHexnDvlzqvdiKaJXecjIawnOWDEO44fNg1Ca2Pqy+Qf9zAlHCC13
+	 vgiWqjWFQWycVBO8IyUmpJB08VPUB7kylDI3gOtPnao0OgP3fBv7/0nJEXBFmYCQAA
+	 vAB1NUQ9QMJ3w==
+From: Sasha Levin <sashal@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robdclark@gmail.com>,
+	Sean Paul <seanpaul@chromium.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the drm-msm tree
+Date: Mon,  7 Dec 2026 15:53:51 -0500
+Message-ID: <20261207205351.925398-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axbbCNgsoaf8zFof@sirena.org.uk>
+References: <axbbCNgsoaf8zFof@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,18 +68,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-12-07 at 20:35 +0000, Viacheslav Dubeyko wrote:
-> I'd like to have the KUnit tests. So, please send the patch.
+On Mon, Dec 07, 2026 at 04:12:56PM +0000, Mark Brown wrote:
+>  	ret = drm_mode_config_create_initial_state(ddev);
+>  	if (ret)
+> -		goto err_msm_uninit;
+> +		goto err_destroy_event_threads;
 
-Sent as a standalone patch on hfs/for-next (also applies cleanly on top of
-the v2 node-size patch):
+This leaves the irq installed. We're past msm_irq_install() here, and
+since cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure")
+msm_drm_init() no longer calls msm_drm_kms_uninit() when this fails.
 
-https://lore.kernel.org/linux-fsdevel/tRHvNuoAiBLt3aKUarIP1sTwJoGpSBPJHRtP@=
-talkjune.com/
+I think it needs this on top (compile tested only), and the same when
+drm-msm gets merged into drm:
 
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+
+diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
+index 9fa770db7a480..d2e6b97e423df 100644
+--- a/drivers/gpu/drm/msm/msm_kms.c
++++ b/drivers/gpu/drm/msm/msm_kms.c
+@@ -329,12 +329,16 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
+ 
+ 	ret = drm_mode_config_create_initial_state(ddev);
+ 	if (ret)
+-		goto err_destroy_event_threads;
++		goto err_uninstall_irq;
+ 
+ 	msm_mmu_set_fault_handler(to_msm_vm(kms->vm)->mmu, kms, msm_kms_fault_handler);
+ 
+ 	return 0;
+ 
++err_uninstall_irq:
++	pm_runtime_get_sync(dev);
++	msm_irq_uninstall(ddev);
++	pm_runtime_put_sync(dev);
+ err_destroy_event_threads:
+ 	msm_drm_kms_destroy_event_threads(kms);
+ 	msm_disp_snapshot_destroy(ddev);
+
+-- 
 Thanks,
-Mar
-
+Sasha
