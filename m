@@ -1,102 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640915;
-	b=qs9rhpikQB9p6YsZe/z43UPbpPUGwjBCaxnCMqMUK8qC/LIXe9sjOH4V50ThrpUOZd4t
-	 5EAXL6TPt+wDfvecAYxDmStq6aRNe7C3zduwO/o03kF2xSo4m/A4dtVcBvLs1mxmNWtlf
-	 wEh3X+0Gy4fV8DuuLikZfKL0NOKQLl6IUD1x6+djn9m27xSxsF0GeKeBujqIPnNkQC5RN
-	 bgvF2yQCAVMm8FSdtvPsg8jXjIzzoFsgXmppniXD/giAV/yRvRh4OLPfjs/nlAYRVlcRG
-	 zHMHIUxJt3Y2D65ihFI2Cxri5taed8A3P9SnsIJBMzHQ4iCxrUhC+jXTyIbfV5/sznA==
+	t=1796640949;
+	b=vPPKw45yIFNspE+UZfJKa7PyDtI3/XurSmq2e3tktD1VVB5V9LAD6NigBaoE/HzLoe1J
+	 WlrD72V67ROEMy5SJPRuwG8NplIKqkYzDE4cndhh0aCMDkOmexokDeLuBdw1oKrDEsI29
+	 zVfvnQJ0hj/k92+L1gkur1ON/Zz4clJ0v5euAeOaDmvYyEg344auiVWc/W9tiy9iBGUly
+	 F9nTFagXShc7wVolOYf85XnE1bWgxTI2gEPUb5h5TwgN23cgjOJC7lKaPs31BpfrTjP2L
+	 DipQhTuZQzOI/LYbA2CUBvjpDeNsPZE+thFFAwl3rx9I/NsE5HVDkD82aOKidjhIa4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640915;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3RS+P287uKlEMk2hy7Gau6s+Ylv6wrMtUodfaz3Dn3M=;
-	b=SzT/gH4ZKTazDK83czaVQIw1YC9J6/Y4S2t+HJol6YUXWYd9/TWymaycjxYW7fPAKH7l
-	 F1t4j2/i76sPswaOngnRTvVosFhwNU49ikTPXKVdRJtQWYx+2UG1CFPuMeg2jwCqN4+BS
-	 3s+BBC3orKLXHPUNOLPh/sulo5A/f0HfxhzODkC2/9kOe19bF7Z4ewAFxQraB2Fcsy97k
-	 uSJatI8c6x6lArytK45eUNQwTMbfqft8tvrejMuq+n21Gu32VCuonU/mMPTgG3pb6Fb2v
-	 JTB28P0MIPMKaueF77F/EcyalPN9kRGb2ITHcY9PR0q+IkXY6XRpzjCdqsj9ATYMtmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640949;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
+	b=Mv3wA5pOQkn8dpQAuwSHhDKE9lXjrsnWso98NQwvP2FizZOgzdKljae5cV15Kkmhkfm8
+	 zhq8IBBYUHtxxelchqTdDY6/z3+zf1rKPTv9kFdTmua5u1U2D43wEisddYoAe7j5aqhiu
+	 O7Eq9HlBA5gqtdPfTZtXv6kUOLNHaeVndkVhqDykisT6S5FU1K/rWem/B/Tw6WPamVXce
+	 I+7+TwKVWxPUOED1EjqNlrbmCzp5hsNHd+lYa8NbOHJZNIm64FlTihd9RMo5L3cHEmurc
+	 jPB5rY6PXls4nzZB21Ikt+FgagjHdJRvqN3ojZ1a1QRWk8XRm6zfcyBlf46YR5HyU6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3lalb6w;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B260606A326
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B260606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C212606A31D;
+	Mon,  7 Dec 2026 10:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3lalb6w
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-89d6bd67045so1682995b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:55:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796640914; x=1797245714; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3RS+P287uKlEMk2hy7Gau6s+Ylv6wrMtUodfaz3Dn3M=;
-        b=Q3lalb6wE4UQXllhZdka1yhwrSEElxMV1WEbgXP1HNIUCrPCS8DsSWTMXL2sEbvIob
-         ZFzL5e2oLssJ/3glrKPZ3p52jgD7Wuqn6m88ZV9GkViwBSNPM8JHg8/wdSHYwhk96dcz
-         vvRm5AZCEFnK+MW/tDD8qA9dw4MFmSqNFBHAqaS0kf3G1zyAIdsi2hMS/ew9FwFYPJZv
-         cYRaqqiz4IWJAwvrjQh3hEiBTcM00qO8vfrlm6O5LvrB4XD9fxDUkEWKjTK/MbxToyLH
-         NedQm/mMu9PqOnFQrT8Z4pyPk587Mp4Kn+ERaDZJsph5hHTBdH3+zLfmav8Brw3JZrTw
-         PaZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640914; x=1797245714;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3RS+P287uKlEMk2hy7Gau6s+Ylv6wrMtUodfaz3Dn3M=;
-        b=Y1apLxe8fF2AWtB/Qz2yMq0MRKSIxg10SJpVirMKbmjVcs+FVxtM4+XUhp2lBd9fg6
-         4Z7LBPulN1djV8jDwv/wrs7SQ+5Ln3aUTDm6g2Jr9Bc2I5LJTOmbeQzewXnTfQLa8xQ7
-         Ns0nz81Vidwbjn1IZbbk/z+PFXLa0V4UZY1kMO+XoOj/1L2mP8KFJMfNOVXF8wYguGAz
-         Fx9ScLh2LIHLmehmHMzB7msuq0jPAms+g/9oRchckLw2cmVhrIFHiza1oTpQW2MT7LbD
-         w8zh5sAfanLOraNiu+hqred/b2/Ln8NPHiuFzyVFePDGqqwuCUijT2JYV0BNE+5/Po9I
-         sQQg==
-X-Forwarded-Encrypted: i=1; AL+hErHPFb8vrt2uo0G8Ormt3GbTH+M/GVT6LxMU4oEPDkMTbBRGkVpBXfXSjEdNYAmt5DuJ/UjB5U+u5BMtQLk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pNK8NSz5F1F+9ANviaLBIKTvNqYlY331f9PFaOIAbJ2cqhhMp
-	K+blAvfYwgCNV76pWdDdjtAYz60gkb5n4V6KqlmvrqRZEMkkdOeRftRJvp66HxIe9dhGXg==
-X-Gm-Gg: AZFdTZfyzI7SB2Mp9MAUf5+Tf55L3qOSQoyVmVgkyQuxtsweljYdjdnOj7akcf6Ng7y
-	YaFfYXzQ2iYPLzudtRWb7XawxKx20dWNSXIFuqUJ7LrIBJh4X42GNmkDdnXkK3/BuwvrGYWhMnu
-	PehW7AXHqNjDpXS6Ke0K7IJHPtxFDGE9k2czpId17VnyIBUCiDX52hc0DTG2a8eJS517dhB1JIc
-	6s/0KoCE/5bbnt5dL943DOlohxwh+gq8avxt/7uAqGUP87JhthPdCg9avQhWoJ9RQmx+3JMRH5/
-	i+OLOpU/zNMx+BZJaXwMKwVxsGZpajeEG8flFFN57CI4WL2QQ1S89zqmMFtEVyRQqCBYYqziOym
-	C4zdJd7YheiGyG0/YBlUyNwfi35j35ZvVPAEQNSrkDg/hYwX2VzCVGdjf5B5r8bOMa33b5TQSvc
-	YPWy9HWAyyuEQDdj4yMWnr/J0//V7ZTTMOkGIM1U/3J1gAdElj6iRSsKbjFaa67L1EoUXe0yl6i
-	Ri8zPKMwq2TaiofGirlzQFt4gbUbpBUKxAMnXj/KyCuXedKQQ8vAp27fy2/67x6cIqT+fVFnmho
-	7+MRKRLxFWDmZ5UEM8t+1MC+jsyo56vZk5pjuQmeFBg0SBwGsYCup4/vEVy1lNZINDwD4SZxC+n
-	W5ANomkbN+aF4D5wPP8Z/EmdU
-X-Received: by 2002:a05:6a00:1f13:b0:8e0:7478:9a49 with SMTP id d2e1a72fcca58-8e074789eb9mr3167366b3a.13.1796640914042;
-        Mon, 07 Dec 2026 02:55:14 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0f87fa18csm2122526b3a.37.2026.12.07.02.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:55:13 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Markus Elfring <Markus.Elfring@web.de>,
- Nas Chung <nas.chung@chipsnmedia.com>,
- Jackson Lee <jackson.lee@chipsnmedia.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: chips-media: wave5: protect instances insertion
- with irq locks
-Date: Mon, 07 Dec 2026 18:55:08 +0800
-Message-ID: <179664090842.2827242.4898707451731770953@gmail.com>
-In-Reply-To: <d3915228-c9b5-4fc5-9a8f-0424c90b1020@web.de>
-References: <20261207070100.2593211-1-shunsheng1218@gmail.com>
- <d3915228-c9b5-4fc5-9a8f-0424c90b1020@web.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8381F0093B;
+	Mon,  7 Dec 2026 10:55:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796640948;
+	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=LTmDulwXzMSEC4ZPBUPK8aioFmIaqRSYYXt4B8mYNxdnst5FBL2zJcG9p/7ly+vOU
+	 daWW6SXaBbAETlzEJ2GaD5ReW3GN0LCa4n9oJ1JusTvLUtSdDUhjOFULkFXuRnqXic
+	 3WSksTbR8eJXAzcvrEdOAbcO2zTw41lnf2hjVZRoTyWhnmX/axiloLQUwcbs0G7KWU
+	 t6uhJlMoIUwoKIivBprOjdcNkuq8N+CuYA9QdSJtNYT/5OFxHsMe3eqSQWySzDjYiY
+	 1VsiL+pR6XUPfMs0JMHvn6Fk6dbGhaaor/p5jE9ir3Yw4DLYt9oo9Gjhl/4Bj9NyS8
+	 b6bLMHbIJbEKA==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Wilcox <willy@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
+ Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
+ <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
+ <arve@android.com>, Todd Kjos
+ <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
+ <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
+ <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Jens Axboe
+ <axboe@kernel.dk>
+Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
+In-Reply-To: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
+References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
+ <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
+ <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
+ <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
+ <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
+ <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
+ <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
+ <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+ <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
+ <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
+ <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
+ <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
+Date: Mon, 07 Dec 2026 11:55:31 +0100
+Message-ID: <87cxrd5pi4.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,17 +90,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Markus,
+"David Hildenbrand (Arm)" <david@kernel.org> writes:
 
-Thanks for the suggestion.
+> On 12/4/26 14:24, Andreas Hindborg wrote:
+>> Zi Yan <ziy@nvidia.com> writes:
+>>=20
+>> <cut>
+>>=20
+>>>>
+>>>> If this is the wrong approach, I can just as well use the refcounted
+>>>> page underneath. I picked the frozen one because of Willy's suggestion
+>>>> on an earlier version of this series.
+>>>>
+>>>
+>>> I talked to willy and David in today=E2=80=99s THP cabal meeting about =
+this.
+>>> The consensus is that in the memdesc world, refcount should be only
+>>> used by userspace memory like anon folio and pagecache folio and
+>>> other kernel and driver allocations do not need it, unless there
+>>> is something special. But we are not there yet.
+>>>
+>>> To get to the memdesc world, we need to understand why drivers want
+>>> to use alloc_pages() instead of kmalloc(). kmalloc() can return
+>>> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
+>>> Rust chooses Page as a data access abstraction? Maybe we should
+>>> discuss this in LSFMM.
+>>=20
+>> The concrete reason for rnull to use page allocation rather than kmalloc
+>> and friends, is that this is what C null_blk does. rnull is a reference
+>> Rust implementation of null_blk, meant to facilitate an apples to apples
+>> comparison between the same functionality implemented in two different
+>> languages. If we use backing memory allocated via a different allocator,
+>> the comparison becomes less useful.
+>
+> We don't want people to work on raw pages, especially not in new driver c=
+ode.
+>
+> At some point pages will stop having a refcount and other fields. Anybody=
+ that
+> needs metadata assigned to a page frame then needs to use a proper memdesc
+> (folio, ptdesc etc).
+>
+> We'll have plenty of stuff to do to clean up all the C side of things alr=
+eady,
+> we certainly don't want to clean up the rust side as well "just because C=
+ also
+> did it".
 
-The spinlock only protects a single list_add_tail() call, with no branches
-or early exits. I prefer to keep the explicit lock/unlock pair for
-consistency with the surrounding Wave5 code and to minimize the change.
+I understand. It's not "just because" though. It is there to facilitate
+a comparison. If I deviate from the C driver and the rust driver ends up
+being slower (or faster), I'm never going to hear the end of it. Thus, I
+want to keep the two implementations as close to each other as possible.
 
-If the maintainers prefer scoped_guard(), I can adjust it.
+But looking at this from a different angle, given what you wrote, would
+you say that changing the C null_blk from using direct page allocation
+to using kmalloc or vmalloc is due?
 
-Thanks,
-Yaohan
+Best regards,
+Andreas Hindborg
+
 
