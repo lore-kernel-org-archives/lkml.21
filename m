@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618032;
-	b=tRIgYmhsFMPPJv9JCMLFYGe2B9Qp+JANhcrdoRD2eY+dVNmIwagclgwaQS/sg31NCx5H
-	 bZE1/al+Kih8tI5O9Vx9O5NMj/aEK5JrOxLAKxItxvhg+Zl4vsi71GB8l1tuMho8dsy5j
-	 XIZ3BWtGWW0rVwZL21VYFV3OEgb+9irFxjtb+H6z+/sBz/S5ISwzrUAueYmbTV4Lffvx0
-	 L6b9sfFb7FuCOiGYTSGcL7SbC3Gxg5l4JUzQZz1mC5c/3PvV2GvHiYBQxaO1FH7ztHWE5
-	 eVV+0BWwWNsL1ZuBYVBCVHxXGtRGc1x3R/pwxqlFb2NE/B3+pFFucgB0VvzQK/LFkSw==
+	t=1796618028;
+	b=wupV/32onhapMKwqBlzK7khF36vt9pU1VxklBZbo2thdiCQoIFranh0bbXH9xJEVJbhe
+	 0apz0X4iED27iKOBtVd/lS52a49u7SyBT42Cmgc9Is9LXqXj3f179SEL5pEpdpBClFFuU
+	 01H1aeFfhpIe5/gikDWrM1OcTSXuJ66LR9LyGODd26vKKuW6UOw6FeKKsrb7wz5QY65fN
+	 yR9iefq6sszMNRHjjHc47H2wEWIoXRmMmavwj62CkLdTZhV/i/d7MbPZzIhGvaWYrPt4Q
+	 DUmsKvt+V6+OkFbCF03uqeqJZJabO8nseRt3fjEjxlgyyevzJtu0CdBZX+bRNv8vKWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618032;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=BMaIhSoHTUO4ThIbc+XALZPL1gJbm9cD0yHuirkPuvE=;
-	b=Ily6cNxcTo4BSsgKe1JJ8OsTX8LATVrkfFbUd2fBBZ9H7oe4247A8K1XMu/iGY0EMWUr
-	 s90wx6bbgAxDCSddyB55+PaU5/+8hsmdFYs8JuSo4eP/yMibZhAl1FUR21N9O02O/BD95
-	 0PIO+gIS3Sn1gMISlBlIFYczxqFcscbpNK4U/tMV0b5xZ4KHUqYJY/esp/NtQgqC6X3++
-	 cHvz9NpHyANzyxtlu1dnDHta0sc5P7wM/6LrGqhZz8yOgGGISt+QSF47g1YOAn7HjENdh
-	 P56LeWMlSFo5wlvu6spaYpbS+rC83VccTMxVg7egaTlCNx4bUqYSWz9QQakGXOOtLvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618028;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=dzWokFMo2ViAIz6jh6xDftp3kY2E4c7/qZi65X0N0RU=;
+	b=S6LRnZOu4l908ICYtTkHQVqRhzaVc4rVL++olYqnjEQ7q2h9Gl7fCrJ/tzqvlr3heBGW
+	 2kn2J2V3L0RABKksjCDmEPkVlDtR8K/YYrUUdm8Vje54xHunc4jCuDzby4HhwsFZW+9L9
+	 Xsp679O3e7iPIb0YzVnGRPTVC0n6M/ir3eqakBMRUhqOI2vuYDamagb+b2WWelbkBuBL0
+	 XwEIyCItAfB/CqDkHA9xP42d+CcIq+ry6eCvZcgPNDftQoZ/p8cSGM0hP6l/Z2sYefnV0
+	 OkX3lekuiKH2et1aRV1isVmLLZYaabrxqc9zLEawa2g8nvuONu73yrthtgJZ/EarbDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y2QTd806;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDABF606A338
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:33:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDABF606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y2QTd806
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so5739509c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:33:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618031; x=1797222831; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BMaIhSoHTUO4ThIbc+XALZPL1gJbm9cD0yHuirkPuvE=;
-        b=Y2QTd8063KGgedybsnPBK2PfMsJckBR6gW2rk+xsK8eM+C0RVJmrd8kbQDrnTUsWkN
-         eR5Ytso3nPXqmesFYLXSWAToJG/Fnvpt7Z9Pteo9rzX7mgaXbKAP8MUOXuFxjttqPUAa
-         7ZLa3Poe8QN1D2NmUUO7trFLFmmQs8hKUPl762WFPmvRSVg4CUBr762LRoG/TFf3LH1T
-         En0UEfuzdVw+KFbUorWl/okJP7qL/SuNP1+W3x+1V1eq0wh4MeTzRDnjKJDmgf4RNobD
-         HUhOTGnyrH3og9CDhY0O5A/47L8x9ID+gtU6DyAPRP6haaeEcxOqpifaduEYTLGHd/zW
-         BqVQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E0B606A68D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E0B606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4dc57e2a3f2so3684974b6e.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:33:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618031; x=1797222831;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BMaIhSoHTUO4ThIbc+XALZPL1gJbm9cD0yHuirkPuvE=;
-        b=wO7GB/JDjtXpt7CvliIeA6EDw7JtRCujp+YUJnzYWMMJ1w0Q85i+InLwNPgTu+UaTb
-         9RYcKmnLpODqqszhFRKQCipVCENcshTPXwYYwpLKKwyVfiGqmJeqbjZ9Q7NaHj/pzBTY
-         VkC6/b4r1zNBHKPuWnKYGZI7XvIzHxqCAu9HcxJ/JwpudQ2PkcmJZhiaqq8VKWqsi3TL
-         wFCXfgazkywtc7l95i4sON6iCPxqXoEMedvWvtbWtFUp7FliCTF/8yql373W8Q3etARB
-         bxu2lXEMmoaw1EjjPr5PTnnHQfZVK8gCioPJ70L0xy45/zXCI6uAJdv1zFIx2z+z2rMU
-         fe4A==
-X-Forwarded-Encrypted: i=1; AL+hErFDYWmb6G1dTikSYEWTEw6benbzsjDuCTc0ZyjPYTKFmJ5AYhU3nEA01qzk1Cc8uC7i9vUMwFUW08lJQeI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sNPZNs2iQMImQvJ9LqZcT6EneMPRNjhAxWnchF49VzcfDTPlq
-	aoUFt8xon9AE6WqVtR5RCBMxrZuV8L7S4KDc0kr7WHPCICwCF4XpFpDhk2KvcbGlwX3YijTKoht
-	A0SiSOSG/bQ==
-X-Received: from dlbur8-n1.prod.google.com ([2002:a05:7022:ea48:10b0:1b5:25e:958b])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:a4b:20b0:1b3:ac53:da84
- with SMTP id a92af1059eb24-1b5d7108c04mr9137473c88.32.1796618030577; Sun, 06
- Dec 2026 20:33:50 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:32:54 -0800
-In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796618027; x=1797222827;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dzWokFMo2ViAIz6jh6xDftp3kY2E4c7/qZi65X0N0RU=;
+        b=CcUQ7tylDYLT+BowvPu9fAo3BED+F56liSdj30YctY6fkcVfTZG0H16EPX9xnXloEF
+         CtXLL7ihefcDs1crAIV+/vWXlL5iWEpJcCrwUO0hAAtjRM5fNBKbG1LsW73gVLfhqiTc
+         Ei8v4MHIi2fxhLjqmZ2t6fCeBY8CMYy3V9YvAHd3NmEtw6cqVOhZSXiYJF3UtHDTd1i6
+         6IjK6H+4sUjtthit5Y1kw7p9SHf6i3/21HIUVZGp2kH7z34crMg3fUmYrnWRXAZSwLHV
+         l19GXmJ8w1dQbXdhNbv4OuOHC1hzZFMGqstscR+jUwPEXOgNjVX2uin6rL01/AK+DWDA
+         lO3w==
+X-Forwarded-Encrypted: i=1; AL+hErE1WBBxOYI6+QzNsDljLX9zC3L6XOLvtEKTqCMUehAlSLBYwhnx9n/D7QPg3zHy/5jTUSurd4I/1bCx9iA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AAvUvHRlbYpyvgkPClunB+t2Bt5z5DI9ScxQkLcQB0kQOuk8M
+	0sJfSeGG8aodrWJur1GPBmgACU1R98DqgmgHp/4fOB282IXhYuZqGrhFImNGp7wQhLOCv21wwIX
+	f+hwsp/6szP0HgCT+I6VXonwPxRjGQJ9p7A2ijR8tnYzHAqkhuwE/oKaSJ6o=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,223 +57,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207043316.1158103-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-12-irogers@google.com>
-Subject: [PATCH v4 11/32] perf pmu-events: Add e_machine to struct pmu_events_map
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+X-Received: by 2002:a05:6808:508f:b0:4e7:851c:23f5 with SMTP id
+ 5614622812f47-57f208d7d64mr8829471b6e.59.1796618027009; Sun, 06 Dec 2026
+ 20:33:47 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:33:46 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b16372a.7375a9b9.1d867b.1107.GAE@google.com>
+Subject: [syzbot] Monthly greybus report (Dec 2026)
+From: syzbot <syzbot+list049162e410caaf3e0f97@syzkaller.appspotmail.com>
+To: greybus-dev@lists.linaro.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-The CPUID strings in the pmu-events mapfile.csv files have an
-architecture specific format, such as "GenuineIntel-6-55-[56789ABCDEF]"
-on x86 or a MIDR value like "0x00000000410fd0c0" on arm64. When perf is
-built with JEVENTS_ARCH=all the tables of every architecture are
-present and map_for_cpu() compared the host's CPUID against all of
-them, even though only the host architecture's tables can match.
+Hello greybus maintainers/developers,
 
-Record the ELF machine of each architecture's CPUIDs in struct
-pmu_events_map, EM_NONE for the test and common tables, and have
-map_for_cpu() only consider tables for the host's ELF machine. The 32
-and 64-bit variants of x86 and PowerPC share tables.
+This is a 31-day syzbot report for the greybus subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/greybus
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 5 issues are still open.
+
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 403     Yes   KASAN: slab-out-of-bounds Write in gb_operation_message_alloc
+                  https://syzkaller.appspot.com/bug?extid=2fd6aefc361af86911d5
+<2> 7       Yes   KASAN: slab-out-of-bounds Read in gb_operation_work
+                  https://syzkaller.appspot.com/bug?extid=0b456664585fa81a47f6
+<3> 5       Yes   KASAN: slab-out-of-bounds Read in gb_svc_request_handler
+                  https://syzkaller.appspot.com/bug?extid=693652ded53d3eb9cb91
+
 ---
- tools/perf/pmu-events/empty-pmu-events.c | 24 +++++++++++++++-
- tools/perf/pmu-events/jevents.py         | 35 +++++++++++++++++++++++-
- 2 files changed, 57 insertions(+), 2 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
-index 5a4f4dede1f9..71a8002ac206 100644
---- a/tools/perf/pmu-events/empty-pmu-events.c
-+++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -4,6 +4,8 @@
- #include <pmu-events/pmu-events.h>
- #include "util/header.h"
- #include "util/pmu.h"
-+#include <dwarf-regs.h>
-+#include <elf.h>
- #include <stdbool.h>
- #include <stddef.h>
- #include <stdint.h>
-@@ -5431,6 +5433,8 @@ struct pmu_metrics_table {
- struct pmu_events_map {
- 	const char *arch;
- 	const char *cpuid;
-+	/* The ELF machine of the architecture's CPUIDs, EM_NONE for test and common. */
-+	uint16_t e_machine;
- 	struct pmu_events_table event_table;
- 	struct pmu_metrics_table metric_table;
- };
-@@ -5443,6 +5447,7 @@ static const struct pmu_events_map pmu_events_map[] = {
- {
- 	.arch = "common",
- 	.cpuid = "common",
-+	.e_machine = EM_NONE,
- 	.event_table = {
- 		.pmus = pmu_events__common,
- 		.num_pmus = ARRAY_SIZE(pmu_events__common),
-@@ -5458,6 +5463,7 @@ static const struct pmu_events_map pmu_events_map[] = {
- {
- 	.arch = "testarch",
- 	.cpuid = "testcpu",
-+	.e_machine = EM_NONE,
- 	.event_table = {
- 		.pmus = pmu_events__test_soc_cpu,
- 		.num_pmus = ARRAY_SIZE(pmu_events__test_soc_cpu),
-@@ -5473,6 +5479,7 @@ static const struct pmu_events_map pmu_events_map[] = {
- {
- 	.arch = 0,
- 	.cpuid = 0,
-+	.e_machine = EM_NONE,
- 	.event_table = { 0, 0 },
- 	.metric_table = { 0 },
- }
-@@ -5797,6 +5804,20 @@ int pmu_metrics_table__find_metric(const struct pmu_metrics_table *table,
- 	return PMU_METRICS__NOT_FOUND;
- }
- 
-+/*
-+ * Is the map for the architecture of @e_machine? The 32 and 64-bit variants of
-+ * an architecture share tables.
-+ */
-+static bool pmu_events_map__e_machine_matches(const struct pmu_events_map *map,
-+					      uint16_t e_machine)
-+{
-+	if (e_machine == EM_386)
-+		e_machine = EM_X86_64;
-+	else if (e_machine == EM_PPC)
-+		e_machine = EM_PPC64;
-+	return map->e_machine == e_machine;
-+}
-+
- static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- {
- 	static struct {
-@@ -5837,7 +5858,8 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- 				break;
- 			}
- 
--			if (!strcmp_cpuid_str(map->cpuid, cpuid))
-+			if (pmu_events_map__e_machine_matches(map, EM_HOST) &&
-+			    !strcmp_cpuid_str(map->cpuid, cpuid))
- 				break;
- 		}
- 		free(last_map_search.cpuid);
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 50bfce7d07d4..bb94a93c7537 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -28,6 +28,15 @@ _sys_event_table_to_metric_table_mapping: Dict[str, str] = {}
- # JsonEvent. Architecture standard events are in json files in the top
- # f'{_args.starting_dir}/{_args.arch}' directory.
- _arch_std_events: Dict[str, "JsonEvent"] = {}
-+# The ELF machine of the CPUIDs in each architecture's mapfile.csv.
-+_arch_e_machine: Dict[str, str] = {
-+    'arm64': 'EM_AARCH64',
-+    'nds32': 'EM_NDS32',
-+    'powerpc': 'EM_PPC64',
-+    'riscv': 'EM_RISCV',
-+    's390': 'EM_S390',
-+    'x86': 'EM_X86_64',
-+}
- # Events to write out when the table is closed
- _pending_events: list["JsonEvent"] = []
- # Name of events table to be written out
-@@ -1423,6 +1432,8 @@ struct pmu_metrics_table {
- struct pmu_events_map {
- \tconst char *arch;
- \tconst char *cpuid;
-+\t/* The ELF machine of the architecture's CPUIDs, EM_NONE for test and common. */
-+\tuint16_t e_machine;
- \tstruct pmu_events_table event_table;
- \tstruct pmu_metrics_table metric_table;
- };
-@@ -1439,6 +1450,7 @@ static const struct pmu_events_map pmu_events_map[] = {
-       _args.output_file.write(f"""{{
- \t.arch = "testarch",
- \t.cpuid = "testcpu",
-+\t.e_machine = EM_NONE,
- \t.event_table = {{
- \t\t.pmus = pmu_events__test_soc_cpu,
- \t\t.num_pmus = ARRAY_SIZE(pmu_events__test_soc_cpu),
-@@ -1457,6 +1469,7 @@ static const struct pmu_events_map pmu_events_map[] = {
-       _args.output_file.write(f"""{{
- \t.arch = "common",
- \t.cpuid = "common",
-+\t.e_machine = EM_NONE,
- \t.event_table = {{
- \t\t.pmus = pmu_events__common,
- \t\t.num_pmus = ARRAY_SIZE(pmu_events__common),
-@@ -1471,6 +1484,7 @@ static const struct pmu_events_map pmu_events_map[] = {
- }},
- """)
-     else:
-+      e_machine = _arch_e_machine[arch]
-       with open(f'{_args.starting_dir}/{arch}/mapfile.csv', encoding='utf-8') as csvfile:
-         table = csv.reader(csvfile)
-         first = True
-@@ -1499,6 +1513,7 @@ static const struct pmu_events_map pmu_events_map[] = {
-             _args.output_file.write(f"""{{
- \t.arch = "{arch}",
- \t.cpuid = "{cpuid}",
-+\t.e_machine = {e_machine},
- \t.event_table = {{
- \t\t.pmus = {event_tblname},
- \t\t.num_pmus = {event_size}
-@@ -1517,6 +1532,7 @@ static const struct pmu_events_map pmu_events_map[] = {
-   _args.output_file.write("""{
- \t.arch = 0,
- \t.cpuid = 0,
-+\t.e_machine = EM_NONE,
- \t.event_table = { 0, 0 },
- \t.metric_table = { 0 },
- }
-@@ -1899,6 +1915,20 @@ int pmu_metrics_table__find_metric(const struct pmu_metrics_table *table,
- \treturn PMU_METRICS__NOT_FOUND;
- }
- 
-+/*
-+ * Is the map for the architecture of @e_machine? The 32 and 64-bit variants of
-+ * an architecture share tables.
-+ */
-+static bool pmu_events_map__e_machine_matches(const struct pmu_events_map *map,
-+\t\t\t\t\t      uint16_t e_machine)
-+{
-+\tif (e_machine == EM_386)
-+\t\te_machine = EM_X86_64;
-+\telse if (e_machine == EM_PPC)
-+\t\te_machine = EM_PPC64;
-+\treturn map->e_machine == e_machine;
-+}
-+
- static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- {
- \tstatic struct {
-@@ -1939,7 +1969,8 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
- \t\t\t\tbreak;
- \t\t\t}
- 
--\t\t\tif (!strcmp_cpuid_str(map->cpuid, cpuid))
-+\t\t\tif (pmu_events_map__e_machine_matches(map, EM_HOST) &&
-+\t\t\t    !strcmp_cpuid_str(map->cpuid, cpuid))
- \t\t\t\tbreak;
- \t\t}
- \t\tfree(last_map_search.cpuid);
-@@ -2246,6 +2277,8 @@ such as "arm/cortex-a34".''',
- #include <pmu-events/pmu-events.h>
- #include "util/header.h"
- #include "util/pmu.h"
-+#include <dwarf-regs.h>
-+#include <elf.h>
- #include <stdbool.h>
- #include <stddef.h>
- #include <stdint.h>
--- 
-2.56.1.915.g69d5ec7298-goog
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
