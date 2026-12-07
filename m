@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638702;
-	b=VJVQuOASNd412Bh+s7ai2/2jz9MnM3IM4HWLtl7O+WR7+q/unY95Xg3tJbNGehjNorHP
-	 ek4Nhfo5l+HLiVWOIn9VcDU2uyNj0gRBG1r9PQEBreYM1eB4oHGeA6BozVs+BD6wb/muw
-	 9dObtRAFbSal/V9/tBqRRm4lX8kqIef65L9shsNoFm5uUoTd+qEYfMrWHpT7S8ugOk9C+
-	 hFuAJK06WxD5guU5jlRj/P2ikwb8BsAqUKo3XzMWCFd54pfIF9k46V6gJ4ZiOtDsuPA+D
-	 3aXkO1rq8kdzVHu/IwhDggRAPM+5oktGFmWOgCNad8QVqCsRxDgsKJjDh4OXRMmPozA==
+	t=1796638724;
+	b=bkWFDwmivyK4Utrd7Op3gRQ5eqkVHVhHDxbP6uGpjUBsGcdnvxzNvgYGqkHxxT159cpU
+	 QK4btemKA70v6R4rrORvGTF8b3HNJAPo66muSq7kKvBQFB/mFtz3Z4SujmSrpPOSbOCUG
+	 PEYGBteJnQFBijXFh+h8Vbx/bekfLFV9KyijoPdL4jXsVZKkRkzPaXm+FuWjctaYH9C1n
+	 WFSOVOfvW8FsTLFzl08pgN6S2TJwNesAzwAFxkx9KBIAOF/Yp0PjnAZNAjoEPW+PQ3ANz
+	 zUSlZ1DC04QbI2N9p+jTJhm1fT38K/SNZjCVqBC3l6Mu9pp2+jIZw/ute8yUUGlRvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638702;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=xyu4c8Gpo6/J4E5COmxHBBv+nqZrpmoMl5dMQKcqh5c=;
-	b=x4pLbm+7+ToXJaCMUjwtEB5lZplKqfSk+FD5GtyWYTCiFoZ1cXB87mKqy0LmH94Z0XrP
-	 Gn6llpTz9u1DsuXDO5QQNTN86jvRAaL7vv+a946zGimRLKFHBUCHci6SNptMGQhO0VeOa
-	 Wjl7QimQdX8Kng2GIa1pYPF9KFvLdhsaAP0xQ/cn3T5nRdkDs3q1XBSFY76GBaCmWcLke
-	 RXBxLe9ASCpo/r3ugk+z8nxJ8GX/IGMRNQvZFEAZ1RKcV5ca0MRage2qtGb3dmig9FkAS
-	 sZSzO73Zn/Hfz7+HUYtOzatdG8ip2rl/AUTdUCulD7p+UWPReCsJTJru6CnQQf7VCUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638724;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=WIIw1WvsQFccpxY3T3Hs9P50/pvSsoyQtMw8CBJlxOo=;
+	b=W3DnBcZdWQJfWmNhqloqAXqK5nx6Agg0pOYbwuGVCoztU+Ftyfd11seJYp6G6XEQeKCL
+	 9EYqlZVZK7elTIR1v6nU009nYBO/1EIcwnpv7HrMw+DPftclRC+4mu1F5N32Zqrk/uXTi
+	 uRyRq9Os7ZwklR32wPxQS0Sxov7Ipv3FhU4Inz7Cm/dJtd0aUcxDcM9eV/E3R+IbrlasS
+	 DGO1t1SOU06QkRVQ5/f5ck13rryyKvBeCLsvfu/AeHgW6uBLCtVAhrMJ0y+TwmNi0mS6x
+	 alCZzT2heBYGgK+b8BhNXkWGZO26ik1ppqsnkwEZOOaGwZSuRb7lrngi0PsfNmVrQYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=thorsis.com;
-	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=qX1yG0ua;
-	arc=none smtp.remote-ip=217.92.40.78
-Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Otamo69H;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E64606A680;
-	Mon,  7 Dec 2026 10:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E64606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E61F606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E61F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=qX1yG0ua
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1BE0A1497B7F;
-	Mon, 07 Dec 2026 11:18:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796638707; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=xyu4c8Gpo6/J4E5COmxHBBv+nqZrpmoMl5dMQKcqh5c=;
-	b=qX1yG0uaODC6hRIej2W2wt+J8e3GM1RQeN0iWkSK7fEmo/tDsmx+2/exWyJl9QkbniR0+p
-	6VLPo3/PwHCPcZwfrB9nc+4MscJiiGTKgnjM9ubUfHGBjDfOU9V0qPoRus7Kmg22hC+6TO
-	chi7ZS/drtr6UYfwR9DW0o1sfZk3lmZurm15ZWBDpz0wIJx351Ka7NiOAry+X+uD8INZYR
-	jrtmjvpddMBG04zXyRsKMq6Y3ae7FbDX9m7DW2KOUOUfEGHpbpfUdjJ/IvnaJ3LtSQ4KNb
-	jjC5M1kAFyNoR/+g3XnBEuJ3gExXEBhZQjsZBwKF0bOFpaNsyOFeFccd9rspJA==
-From: Alexander Dahl <ada@thorsis.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Ryan Wanner <ryan.wanner@microchip.com>,
-	stable@vger.kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org (moderated list:MICROCHIP OTPC DRIVER),
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 09/16] nvmem: microchip-otpc: Fix swapped 'sleep' and 'timeout' parameters
-Date: Mon,  7 Dec 2026 10:15:35 +0100
-Message-ID: <20261207091603.37152-10-ada@thorsis.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
-References: <20261207091603.37152-1-ada@thorsis.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Otamo69H
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0ABAE1A19B6;
+	Mon,  7 Dec 2026 10:18:42 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C9A4F602E2;
+	Mon,  7 Dec 2026 10:18:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4DC9011EA1C8E;
+	Mon, 07 Dec 2026 11:18:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796638721; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=WIIw1WvsQFccpxY3T3Hs9P50/pvSsoyQtMw8CBJlxOo=;
+	b=Otamo69Hw1370Gj7ajduC1aNa5XfVu6E/o+0JNfTVk7hcb7Q0zSVDtJgNuKKf7UpSU8mKn
+	a+C1LOQjA75xm6Ue+u3t5tZtRDGYQu5zv8fMQNNZkbcZ9lyRcdPO/temhpd+4EDyPdynSr
+	PWVRJ5pYtlOYfj3pjcXHUB1XHmO1UC6iHXVSoMAd3SH7E3/45OhKhc8+AUNC/y6pXvYIoS
+	4s26HTvi9FlKFKCUf8g7RcAFWzphRQTKxSn8CYDpo430G8bEUhwjC9lGtYVmlw7rVWIIxx
+	Ot/cw2TytvokNgcBAi+ojzJeTt6NGLXK3RP8JEjB7UQvB16Zk7bfEkDnhWZYKw==
+Message-ID: <036b8e24-8183-4830-87f4-45ba1c54e194@bootlin.com>
+Date: Mon, 7 Dec 2026 11:18:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,52 +62,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v2] net: pse-pd: pd692x0: Return
+ FW_UPLOAD_ERR_RW_ERROR on I2C send failure
+To: Ian Rogers <irogers@google.com>, Oleksij Rempel
+ <o.rempel@pengutronix.de>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
+References: <20261204211837.4039719-1-irogers@google.com>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261204211837.4039719-1-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Makes no sense to have a timeout shorter than the sleep time, it would
-run into timeout right after the first sleep already.
-While at it, use a more specific macro instead of the generic one, which
-does exactly the same, but needs less parameters.
 
-Fixes: 98830350d3fc ("nvmem: microchip-otpc: add support")
-Cc: stable@vger.kernel.org
-Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Signed-off-by: Alexander Dahl <ada@thorsis.com>
----
 
-Notes:
-    v5:
-    - no changes
-    
-    v4:
-    - Add Reviewed-by tag (thanks Claudiu)
-    
-    v3:
-    - Reorder tags
-    - Add stable tag
-    
-    v2:
-    - Add Fixes tag
+On 12/4/26 22:18, Ian Rogers wrote:
+> pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
+> but return the raw negative errno from i2c_master_send() on two error
+> paths (sending "RST" and sending 'P'), unlike the other I2C error paths
+> in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
+> 
+> Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
+> receives a valid enum fw_upload_err and reports "read-write-error"
+> instead of logging an invalid error code and reporting "unknown-error".
+> 
+> Found with Clang's -Wimplicit-int-enum-cast on an x86_64 allyesconfig
+> build and confirmed by reading both functions; Gemini helped audit the
+> warning and draft the patch. The issue was not triggered at runtime and
+> the patch is compile-tested only (LLVM=1 W=1 -Werror) because PD692x0
+> hardware is not available.
 
- drivers/nvmem/microchip-otpc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
 
-diff --git a/drivers/nvmem/microchip-otpc.c b/drivers/nvmem/microchip-otpc.c
-index e2851c63cc0b4..bf7e5167152cb 100644
---- a/drivers/nvmem/microchip-otpc.c
-+++ b/drivers/nvmem/microchip-otpc.c
-@@ -85,8 +85,8 @@ static int mchp_otpc_prepare_read(struct mchp_otpc *otpc,
- 	writel_relaxed(MCHP_OTPC_CR_READ, otpc->base + MCHP_OTPC_CR);
- 
- 	/* Wait for packet to be transferred into temporary buffers. */
--	return read_poll_timeout(readl_relaxed, tmp, !(tmp & MCHP_OTPC_SR_READ),
--				 10000, 2000, false, otpc->base + MCHP_OTPC_SR);
-+	return readl_relaxed_poll_timeout(otpc->base + MCHP_OTPC_SR, tmp,
-+					  !(tmp & MCHP_OTPC_SR_READ), 2000, 10000);
- }
- 
- /*
+Thank you!
 -- 
-2.47.3
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
