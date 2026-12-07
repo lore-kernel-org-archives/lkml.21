@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633677;
-	b=CaLOaXZVH+qQvjGHObAWFfayq7HI5Kp/nCumonNewPfepZL0Ycb/BIwzloLqwsu6oeBy
-	 aNmaTL1/2Izi+ji1g2RQto19FFHOd0ltjA6aGwksCia6JcQNRiO5F+h24vJZy8jJdBs8+
-	 pDJKTyS/j3pAAQwmeoaATZ8JZAKBAeKMNZli7460iNeJwdKgLdbiV0uVwahSJVVOxjZD/
-	 Ha5shDgliuGorYT+3iGEpkXveVtVxTceyBaoc+JR4DKAXlEWEsR3raaBij0X5uPmgVoPt
-	 6oEX7l+I2tio4ZRDY0tUznCRhUc250iNvrvlGzcwKgchK3QRgsljl4AU/kSNI3Aj/2Q==
+	t=1796633678;
+	b=dlmnk0FkrUPvZNxS/R9A6+stl3770MOoMwrmAV48GJVzGBvQiDtMo18zd8UfMY+J9au0
+	 3oaeL898DiRzEPOIWnV8f6UX9M00Wa6Dx5V1a9qVYxKOObsPLa6P9RSDRFazjyk5adDVe
+	 KZeBGUfpJKAc9NNDpJgQj48ErfOP72PSU+IJnCMYALju1hW9UhYHWopFtUkxgmTTFiDZk
+	 K9x7jIhYjnokkWFFrzJhvBLqq6WpTcZdawZsjMCd3up1yU4pFiu+TTWovS1m0yFruilOv
+	 5CUlJpMewPkhfDerJR8iKqjxO+ihyxUBxeuCrqU2PUte8ZyEb3lr+5pWEvEBzDICEyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633677;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=Rz5y0F8nBEeDknY4+w5i1R8ukxUr6fiK+iWjbCFiWIeRnvhd4x87l1Cxm3+YVophN2IM
-	 rNMX7vIU01X4XZFdUbHPrKbOtk1F2W50tXJpdZm9T18Az1jjTnla507Vx6i86vfvHA+uK
-	 prVGKovWqFFoZPPeQMDHOqKYPRk/5uq6oV44zGax9HHlijxRWAp234WsSPR4KlbFgVfcV
-	 Jdhs+n/c6tYEbzh6AaVmbD+qi6yGz9THSBMyJZzDA/OSw/xe84GnnqlmcD5hN4J+S/U70
-	 YTfExHFR4OgVpYF8ImOA2ijuLJU3NIkZn/3JkMimispOgiYC1oKNW9hf0Tr7nWnz77w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633678;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5KTh4PFUFhvEMVuAhZrfGhWokg8/TDNJryfJH0Jbo8I=;
+	b=heeot+ts6+F213YuIVANd9EfzkjEBu4TROmjgRkj5o1zzn/OfZWwJxMVocYr/vqlFPpn
+	 S9j0HjhM2nlXHHY65MR88O0rgmYZluPIAJpMAXx811hY7V27ng8uDw0ZFbkE3/ZZFKNIB
+	 gnNWRNtY3DiXY/a83efO4ydIq78MatWMQS2+IdMrChCqJZfcPNydAiTivVXo+NHLay+NH
+	 Tk++1gY/+2A1v4BouNhKEmaIkmsDd2MA8SJ97aNyL+MPMwHq8CxusA99DeiJNFN4FHxnh
+	 RydpT5bhlFA8kZH4vWvEH4PsVdfIEt4g3cwQa9+/cQzwVVI/ZPvfxcT3j1GTvpgMpqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uz61KBau;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wQZy3goU;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Nn2yEyeH;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4B3606A337;
-	Mon,  7 Dec 2026 08:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4B3606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 249E0606A33F;
+	Mon,  7 Dec 2026 08:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 249E0606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uz61KBau;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wQZy3goU
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=Uz61KBaufsk4oRs26mouS4ZltthFYYr5I3SE1di7NGm5CBhhHuIs9HvXTyZlZmhds+g7DI
-	ocSEksiqpIBXnr2UshJ1GSGSV2lz9TBINYiB8PU5nlGX0i430whOBQf7kn2z15fdNMfxmf
-	Y+m06OHJTT8nZyicoKnINkhB3FQwy4cxSuIsFZza9Xz1qxHu8j1wN482NQCa3HkMkR85Wu
-	i4QIAi6SwCzqz/V50zqB1qghlvRcuo+2ZapvADL3pQ44ojDueDSzbOF4aVBvWzWefRi6xC
-	5rhUxoSi4aTFgsFQIU8YCLgf3oPslr2EGIt7vROHhM4NLiMdtZQU9jusvsloog==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796633675;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GBUYJBJbyRiYOH1qu67KicYg/y43WuVtU0QOCPwfi8E=;
-	b=wQZy3goU/oxPofAUgpoCGk+Dak1ugNuNpa2tuMuyoFZnFpD986eEukNeDBB71YRDhBZnbh
-	Y/8JWlOd/hkT0NAQ==
-Date: Mon, 07 Dec 2026 09:54:23 +0100
-Subject: [PATCH v2 4/4] clocksource: Drop the inclusion of
- asm/clocksource.h
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Nn2yEyeH
+Received: from ideasonboard.com (mob-5-92-20-47.net.vodafone.it [5.92.20.47])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B7AE5B1A;
+	Mon,  7 Dec 2026 09:51:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796633506;
+	bh=WjFPl1e/qmjqd6BPAZ7pa/6XWESi1EJGaJP/X0jGLDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Nn2yEyeHziN+3kuBCe1wijCCJ5/m1SUWmLfGM9MHMtdThjlkjnYrA25+6JTno7tN9
+	 iAHTptZnowVTzFtLp7nBPWtmRaPfmmoS5QyL90gfm2rwSgo5gL2cp2VM3UgikYNAQ9
+	 Q/KrchIH6mv6uhFNEXl0GRfRUw0sK6QLO3grhInc=
+Date: Mon, 7 Dec 2026 09:54:25 +0100
+From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	Philippe Baetens <philippebaetens@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans Verkuil <hans@jjverkuil.nl>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: mira016: Update the gain model
+Message-ID: <axZzVJ4fklD65d5P@zed>
+References: <20261124-mira016-fixes-v1-0-20a7be606268@ideasonboard.com>
+ <20261124-mira016-fixes-v1-1-20a7be606268@ideasonboard.com>
+ <20261206055428.GA1039490@killaraus.ideasonboard.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,201 +64,308 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-vdso-asm-clocksource-v2-4-b18f58d1758b@linutronix.de>
-References: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-In-Reply-To: <20261207-vdso-asm-clocksource-v2-0-b18f58d1758b@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633668; l=5643;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=z4H3rfYSOyit4WjzliLyGCACoCpx5g15lw+vaZeIM5Y=;
- b=CeyFwj592nM81ly0ao3De9VuSJ602ub1wfKSsuCsDt0ZljcI1rfL3jnsIU45MpcJzyIhFaNnn
- XeGsX6ruivTCMp5ueU4LLUMS2mXQDVZQLyuZ3PyUn+QeoRC+kydS4yy
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+In-Reply-To: <20261206055428.GA1039490@killaraus.ideasonboard.com>
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
+On Sun, Dec 06, 2026 at 02:54:28PM +0900, Laurent Pinchart wrote:
+> Hi Jacopo, Philippe,
+>
+> On Tue, Nov 24, 2026 at 05:51:11PM +0100, Jacopo Mondi wrote:
+> > From: Philippe Baetens <philippebaetens@gmail.com>
+> >
+> > The analogue gain handling is currently modeled using tables that
+> > contains the values of the three registers that control the gain
+> > (ADC_GAIN, RG_MULT and GDIG_PREAMP).
+> >
+> > The underlying gain model has been characterized as
+> >
+> >     analogue_gain =  57 * 2^(2 - RG_MULT) / (ADC_GAIN + 21)
+> >
+> > In 8-bits mode the output of the 10-bit ADC is scaled to 8-bit allowing
+> > an additional 4x digital gain, for a total achievable 16x gain, compared
+> > to the 4x available in 10-bits mode.
+>
+> Why does scaling to 8 bits allow an additional digital gain ?
 
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
+The only information I got is
 
-Also remove all the now unused architecture-specific files.
+The digital gain GDIG_PREAMP, 8-bit mode only. The ADC runs with the
+10-bit ramp. GDIG_PREAMP takes the 10-bit result to 8 bit and gives
+another 4x, so the total goes up to 16x. It has three values: ×0.25,
+×0.5 and ×1. The register is digital gain · 16 − 1: 3, 7 or 15.
+GDIG_PREAMP comes before the black level correction, so the black
+pedestal does not change with the gain. In 10-bit mode the digital
+gain stays ×1 (15).
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+>
+> Given that the gain is exposed through the V4L2_CID_ANALOGUE_GAIN
+> control, I would have kept the digital part out, possibly exposed it
+> through V4L2_CID_DIGITAL_GAIN. Is there a reason why it has to be
+> combined with the analogue gain ?
 
----
-An alternative would be to have an empty asm-generic/clocksource.h.
-But given that the header only exsits on x86 and all users are
-architecture-specific, I went with this aproach.
----
- arch/arm/include/asm/clocksource.h       |  7 -------
- arch/arm64/include/asm/clocksource.h     |  7 -------
- arch/csky/include/asm/clocksource.h      |  8 --------
- arch/loongarch/include/asm/clocksource.h | 12 ------------
- arch/mips/include/asm/clocksource.h      | 11 -----------
- arch/powerpc/include/asm/clocksource.h   |  7 -------
- arch/riscv/include/asm/clocksource.h     |  7 -------
- arch/s390/include/asm/clocksource.h      |  7 -------
- arch/sparc/include/asm/clocksource.h     |  8 --------
- include/linux/clocksource.h              |  4 ----
- 10 files changed, 78 deletions(-)
+Considering that
 
-diff --git a/arch/arm/include/asm/clocksource.h b/arch/arm/include/asm/clocksource.h
-deleted file mode 100644
-index 13651c731a81..000000000000
---- a/arch/arm/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_CLOCKSOURCE_H */
-diff --git a/arch/arm64/include/asm/clocksource.h b/arch/arm64/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/arm64/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/csky/include/asm/clocksource.h b/arch/csky/include/asm/clocksource.h
-deleted file mode 100644
-index 54da0e49efa1..000000000000
---- a/arch/csky/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--
--#ifndef __ASM_VDSO_CSKY_CLOCKSOURCE_H
--#define __ASM_VDSO_CSKY_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/loongarch/include/asm/clocksource.h b/arch/loongarch/include/asm/clocksource.h
-deleted file mode 100644
-index 58e64aa05d26..000000000000
---- a/arch/loongarch/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * Author: Huacai Chen <chenhuacai@loongson.cn>
-- * Copyright (C) 2020-2022 Loongson Technology Corporation Limited
-- */
--
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/mips/include/asm/clocksource.h b/arch/mips/include/asm/clocksource.h
-deleted file mode 100644
-index 2f1ebbea3d72..000000000000
---- a/arch/mips/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,11 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-or-later */
--/*
-- * Copyright (C) 2015 Imagination Technologies
-- * Author: Alex Smith <alex.smith@imgtec.com>
-- */
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/powerpc/include/asm/clocksource.h b/arch/powerpc/include/asm/clocksource.h
-deleted file mode 100644
-index 0a26ef13a34a..000000000000
---- a/arch/powerpc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_POWERPC_CLOCKSOURCE_H
--#define _ASM_POWERPC_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_POWERPC_CLOCKSOURCE_H */
-diff --git a/arch/riscv/include/asm/clocksource.h b/arch/riscv/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/riscv/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/s390/include/asm/clocksource.h b/arch/s390/include/asm/clocksource.h
-deleted file mode 100644
-index 03434369fce4..000000000000
---- a/arch/s390/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/* s390-specific clocksource additions */
--
--#ifndef _ASM_S390_CLOCKSOURCE_H
--#define _ASM_S390_CLOCKSOURCE_H
--
--#endif /* _ASM_S390_CLOCKSOURCE_H */
-diff --git a/arch/sparc/include/asm/clocksource.h b/arch/sparc/include/asm/clocksource.h
-deleted file mode 100644
-index 68303ad26eb2..000000000000
---- a/arch/sparc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/*
-- * Copyright (c) 2017 Oracle and/or its affiliates. All rights reserved.
-- */
--
--#ifndef _ASM_SPARC_CLOCKSOURCE_H
--#define _ASM_SPARC_CLOCKSOURCE_H
--
--#endif /* _ASM_SPARC_CLOCKSOURCE_H */
-diff --git a/include/linux/clocksource.h b/include/linux/clocksource.h
-index 283d7297aa79..f5939229697c 100644
---- a/include/linux/clocksource.h
-+++ b/include/linux/clocksource.h
-@@ -25,10 +25,6 @@ struct clocksource_base;
- struct clocksource;
- struct module;
- 
--#if defined(CONFIG_GENERIC_GETTIMEOFDAY)
--#include <asm/clocksource.h>
--#endif
--
- #include <vdso/clocksource.h>
- 
- /**
+1) You can't set digital gain alone
+2) The datasheet names these three registers "Analogue gain"
+3) libcamera doesn't have an helper to split the on-sensor gain
+between analogue and digital
 
--- 
-2.56.1
+splitting this control in 2 gives us nothing but troubles
 
+>
+> > Implement the calculation of the [ADC_GAIN, RG_MULT, GDIG_PREAMP]
+> > registers values in mira016_fine_gain() and remove the tables.
+> >
+> > The expected gain code is the desired gain value multiplied by 1000 to
+> > perform all calculations with integers arithmetic.
+> >
+> > Signed-off-by: Philippe Baetens <philippebaetens@gmail.com>
+> > Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+> > ---
+> >  drivers/media/i2c/mira016.c | 143 ++++++++++++++++++++++++--------------------
+> >  1 file changed, 79 insertions(+), 64 deletions(-)
+> >
+> > diff --git a/drivers/media/i2c/mira016.c b/drivers/media/i2c/mira016.c
+> > index 082442ffad28..cecef53d8af0 100644
+> > --- a/drivers/media/i2c/mira016.c
+> > +++ b/drivers/media/i2c/mira016.c
+> > @@ -127,8 +127,15 @@
+> >  /* Fine analogue gain */
+> >  #define MIRA016_GDIG_PREAMP		CCI_REG8(0x0195)
+> >  #define MIRA016_BIAS_RG_ADCGAIN		CCI_REG8(0x01f0)
+> > +#define MIRA016_BIAS_RG_ADCGAIN_MAX	63
+> >  #define MIRA016_BIAS_RG_MULT		CCI_REG8(0x01f3)
+> >
+> > +#define MIRA016_GAIN_UNIT		1000
+> > +#define MIRA016_GAIN_MAX_8B		(16 * MIRA016_GAIN_UNIT)
+> > +#define MIRA016_GAIN_MAX_10B		(4 * MIRA016_GAIN_UNIT)
+> > +#define MIRA016_ADC_GAIN_VAL(n)		(57000 << (n))
+> > +#define MIRA016_FINE_GAIN_REF_MULT	2
+> > +
+> >  /* MIPI CSI-2 link frequency for 1.5Mbps per lane */
+> >  #define MIRA016_LINK_FREQ_750M		750000000
+> >
+> > @@ -956,55 +963,71 @@ static const struct cci_reg_sequence mira016_soft_reset_assert[] = {
+> >  	{ CCI_REG8(0xe009), 0x0 },
+> >  };
+> >
+> > -struct mira016_gain_lut {
+> > +struct mira016_fine_gain {
+> >  	u8 gdig_preamp;
+> >  	u8 rg_adcgain;
+> >  	u8 rg_mult;
+> >  };
+> >
+> > -/* Table 29: Lookup table for fine analog gain in 10-bit mode */
+> > -static const struct mira016_gain_lut mira016_gain_lut_10bit[] = {
+> > -	{ 15, 36, 2 }, { 15, 35, 2 }, { 15, 33, 2 }, { 15, 32, 2 },
+> > -	{ 15, 30, 2 }, { 15, 29, 2 }, { 15, 27, 2 }, { 15, 26, 2 },
+> > -	{ 15, 24, 2 }, { 15, 23, 2 }, { 15, 22, 2 }, { 15, 62, 1 },
+> > -	{ 15, 59, 1 }, { 15, 57, 1 }, { 15, 55, 1 }, { 15, 53, 1 },
+> > -	{ 15, 51, 1 }, { 15, 48, 1 }, { 15, 46, 1 }, { 15, 45, 1 },
+> > -	{ 15, 43, 1 }, { 15, 41, 1 }, { 15, 39, 1 }, { 15, 37, 1 },
+> > -	{ 15, 36, 1 }, { 15, 34, 1 }, { 15, 32, 1 }, { 15, 31, 1 },
+> > -	{ 15, 29, 1 }, { 15, 28, 1 }, { 15, 26, 1 }, { 15, 25, 1 },
+> > -	{ 15, 24, 1 }, { 15, 22, 1 }, { 15, 63, 0 }, { 15, 61, 0 },
+> > -	{ 15, 58, 0 }, { 15, 56, 0 }, { 15, 54, 0 }, { 15, 51, 0 },
+> > -	{ 15, 49, 0 }, { 15, 47, 0 }, { 15, 45, 0 }, { 15, 42, 0 },
+> > -	{ 15, 41, 0 }, { 15, 39, 0 }, { 15, 37, 0 }, { 15, 35, 0 },
+> > -};
+> > +/*
+> > + * Fine analogue gain of the Mira016, from the formula:
+> > + *
+> > + * analogue_gain = 57 * 2^(MIRA016_RG_REF - RG_MULT) / (ADC_GAIN + 21)
+> > + *
+> > + * with ADC_GAIN in the [0, 63] range and MIRA016_RG_REF fixed at 2 for Mira016.
+> > + *
+> > + * The analogue gain is realized by controlling the ADC ramp current which gives
+> > + * a gain multiplier up to 4x. In 8-bit mode the digital gain GDIG_PREAMP takes
+> > + * the 10-bit ADC result to 8 bit and gives an additional 4x.
+> > + */
+> > +static void mira016_fine_gain(u32 code, u32 gain, struct mira016_fine_gain *fg)
+> > +{
+> > +	unsigned int bit_shift;
+> > +	unsigned int n, k, j;
+> > +	int adc;
+> >
+> > -/* Table 26: Lookup table for fine analog gain in 8-bit mode */
+> > -static const struct mira016_gain_lut mira016_gain_lut_8bit[] = {
+> > -	{ 3, 36, 2 }, { 3, 35, 2 }, { 3, 33, 2 }, { 3, 32, 2 },
+> > -	{ 3, 30, 2 }, { 3, 29, 2 }, { 3, 28, 2 }, { 3, 26, 2 },
+> > -	{ 3, 27, 2 }, { 3, 25, 2 }, { 3, 23, 2 }, { 3, 22, 2 },
+> > -	{ 3, 22, 2 }, { 3, 22, 2 }, { 3, 55, 1 }, { 3, 54, 1 },
+> > -	{ 3, 52, 1 }, { 3, 51, 1 }, { 3, 49, 1 }, { 3, 47, 1 },
+> > -	{ 3, 44, 1 }, { 3, 43, 1 }, { 3, 42, 1 }, { 3, 40, 1 },
+> > -	{ 3, 39, 1 }, { 3, 37, 1 }, { 3, 35, 1 }, { 3, 32, 1 },
+> > -	{ 3, 31, 1 }, { 3, 29, 1 }, { 3, 28, 1 }, { 3, 27, 1 },
+> > -	{ 3, 26, 1 }, { 3, 24, 1 }, { 3, 23, 1 }, { 3, 22, 1 },
+> > -	{ 3, 61, 0 }, { 3, 58, 0 }, { 3, 57, 0 }, { 3, 55, 0 },
+> > -	{ 3, 53, 0 }, { 3, 49, 0 }, { 3, 47, 0 }, { 3, 45, 0 },
+> > -	{ 3, 42, 0 }, { 3, 40, 0 }, { 7, 39, 1 }, { 7, 36, 1 },
+> > -	{ 7, 35, 1 }, { 7, 33, 1 }, { 7, 32, 1 }, { 7, 30, 1 },
+> > -	{ 7, 28, 1 }, { 7, 27, 1 }, { 7, 25, 1 }, { 7, 24, 1 },
+> > -	{ 7, 22, 1 }, { 7, 60, 0 }, { 7, 58, 0 }, { 7, 55, 0 },
+> > -	{ 7, 52, 0 }, { 7, 51, 0 }, { 7, 48, 0 }, { 7, 47, 0 },
+> > -	{ 7, 45, 0 }, { 7, 43, 0 }, { 7, 41, 0 }, { 7, 40, 0 },
+> > -	{ 15, 38, 1 }, { 15, 36, 1 }, { 15, 35, 1 }, { 15, 34, 1 },
+> > -	{ 15, 32, 1 }, { 15, 31, 1 }, { 15, 30, 1 }, { 15, 29, 1 },
+> > -	{ 15, 27, 1 }, { 15, 26, 1 }, { 15, 25, 1 }, { 15, 23, 1 },
+> > -	{ 15, 21, 1 }, { 15, 61, 0 }, { 15, 59, 0 }, { 15, 57, 0 },
+> > -	{ 15, 56, 0 }, { 15, 53, 0 }, { 15, 51, 0 }, { 15, 49, 0 },
+> > -	{ 15, 47, 0 }, { 15, 45, 0 }, { 15, 44, 0 }, { 15, 42, 0 },
+> > -	{ 15, 41, 0 }, { 15, 39, 0 }, { 15, 37, 0 },
+> > -};
+> > +	/*
+> > +	 * In 8-bit mode the digital gain takes the 10-bit ADC result to 8 bit
+> > +	 * and gives another 4x.
+> > +	 */
+> > +	switch (code) {
+> > +	case MEDIA_BUS_FMT_Y8_1X8:
+> > +		bit_shift = 2;
+> > +		break;
+> > +	case MEDIA_BUS_FMT_Y10_1X10:
+> > +		bit_shift = 0;
+> > +		break;
+> > +	default:
+> > +		/* 12 bit gain is fixed, we shouldn't be getting here. */
+> > +		return;
+> > +	}
+> > +
+> > +	gain = clamp_t(u32, gain, MIRA016_GAIN_UNIT,
+> > +		       (4U * MIRA016_GAIN_UNIT) << bit_shift);
+> > +
+> > +	/*
+> > +	 * Analogue octave: largest n with 57 * 2^n <= 84 * gain, or
+>
+> This doesn't seem to match the code below.
+
+Why not ?
+
+	for (n = 0; n < 2 + bit_shift; n++) {
+		if (MIRA016_ADC_GAIN_VAL(n + 1) > 84U * gain)
+			break;
+	}
+
+With
+        MIRA016_ADC_GAIN_VAL(n) = 57 * 2^n
+
+gives the largst n for which 57*2^n <= 84*gain
+
+
+>
+> > +	 * floor(log2(84 * gain / 57)).
+
+This corresponds in facts to log2(84*gain/57)
+
+> > +	 *
+> > +	 * 84 is the max adc_gain value of 63 + 21 from the formula.
+> > +	 *
+> > +	 * Limited to 2 for 10 bits, goes up to 4 for 8 bits. The remainder of
+> > +	 * the gain that cannot be obtained through the ADC ramp current goes to
+> > +	 * the digital part for the 8-bits mode.
+> > +	 */
+> > +	for (n = 0; n < 2 + bit_shift; n++) {
+> > +		if (MIRA016_ADC_GAIN_VAL(n + 1) > 84U * gain)
+> > +			break;
+> > +	}
+> > +
+> > +	k = min(n, 2U);
+> > +	j = n - k;
+> > +	adc = (int)DIV_ROUND_CLOSEST(MIRA016_ADC_GAIN_VAL(n), gain) - 21;
+> > +
+> > +	fg->rg_adcgain = clamp(adc, 0, MIRA016_BIAS_RG_ADCGAIN_MAX);
+> > +	fg->rg_mult = MIRA016_FINE_GAIN_REF_MULT - k;
+> > +	fg->gdig_preamp = (16U << j) / BIT(bit_shift) - 1;
+> > +}
+> >
+> >  static const u32 mira016_mbus_formats[] = {
+> >  	MEDIA_BUS_FMT_Y12_1X12,
+> > @@ -1140,10 +1163,10 @@ static int mira016_set_pad_format(struct v4l2_subdev *sd,
+> >
+> >  	switch (fmt->format.code) {
+> >  	case MEDIA_BUS_FMT_Y8_1X8:
+> > -		gain_max = ARRAY_SIZE(mira016_gain_lut_8bit);
+> > +		gain_max = MIRA016_GAIN_MAX_8B;
+> >  		break;
+> >  	case MEDIA_BUS_FMT_Y10_1X10:
+> > -		gain_max = ARRAY_SIZE(mira016_gain_lut_10bit);
+> > +		gain_max = MIRA016_GAIN_MAX_10B;
+> >  		break;
+> >  	case MEDIA_BUS_FMT_Y12_1X12:
+> >  	default:
+> > @@ -1152,11 +1175,12 @@ static int mira016_set_pad_format(struct v4l2_subdev *sd,
+> >  		 * changes the line timings while streaming. Only allow 1x
+> >  		 * for the time being.
+> >  		 */
+> > -		gain_max = 1;
+> > +		gain_max = MIRA016_GAIN_UNIT;
+> >  		break;
+> >  	}
+> >
+> > -	ret = __v4l2_ctrl_modify_range(mira016->gain, 1, gain_max, 1, 1);
+> > +	ret = __v4l2_ctrl_modify_range(mira016->gain, MIRA016_GAIN_UNIT,
+> > +				       gain_max, 1, MIRA016_GAIN_UNIT);
+> >  	if (ret)
+> >  		return ret;
+> >
+> > @@ -1692,23 +1716,17 @@ static int mira016_write_analogue_gain(struct mira016 *mira016,
+> >  				       struct v4l2_subdev_state *state,
+> >  				       u32 gain)
+> >  {
+> > -	const struct mira016_gain_lut *lut;
+> >  	struct v4l2_mbus_framefmt *format;
+> > +	struct mira016_fine_gain fg = {};
+> >  	int ret = 0;
+> >
+> > -	/*
+> > -	 * Use 'gain - 1' as the gain control values are indexed from 1
+> > -	 * while the gain luts are 0-indexed.
+> > -	 */
+> >  	format = v4l2_subdev_state_get_format(state, 0);
+> >  	switch (format->code) {
+> >  	case MEDIA_BUS_FMT_Y8_1X8:
+> > -		lut = &mira016_gain_lut_8bit[gain - 1];
+> > -		break;
+> > +		fallthrough;
+> >  	case MEDIA_BUS_FMT_Y10_1X10:
+> > -		lut = &mira016_gain_lut_10bit[gain - 1];
+> > +		mira016_fine_gain(format->code, gain, &fg);
+> >  		break;
+> > -	case MEDIA_BUS_FMT_Y12_1X12:
+> >  	default:
+> >  		/* 12 bit gain is fixed, nothing to do here. */
+> >  		return 0;
+> > @@ -1716,13 +1734,9 @@ static int mira016_write_analogue_gain(struct mira016 *mira016,
+> >
+> >  	cci_write(mira016->regmap, MIRA016_BANK_SEL_REG, 0, &ret);
+> >
+> > -	cci_write(mira016->regmap, MIRA016_BIAS_RG_ADCGAIN,
+> > -		  lut->rg_adcgain, &ret);
+> > -	cci_write(mira016->regmap, MIRA016_BIAS_RG_MULT,
+> > -		  lut->rg_mult, &ret);
+> > -	if (format->code == MEDIA_BUS_FMT_Y8_1X8)
+> > -		cci_write(mira016->regmap, MIRA016_GDIG_PREAMP,
+> > -			  lut->gdig_preamp, &ret);
+> > +	cci_write(mira016->regmap, MIRA016_BIAS_RG_ADCGAIN, fg.rg_adcgain, &ret);
+> > +	cci_write(mira016->regmap, MIRA016_BIAS_RG_MULT, fg.rg_mult, &ret);
+> > +	cci_write(mira016->regmap, MIRA016_GDIG_PREAMP, fg.gdig_preamp, &ret);
+> >
+> >  	return ret;
+> >  }
+> > @@ -1919,7 +1933,8 @@ static int mira016_init_controls(struct mira016 *mira016)
+> >
+> >  	mira016->gain = v4l2_ctrl_new_std(ctrl_hdlr, &mira016_ctrl_ops,
+> >  					  V4L2_CID_ANALOGUE_GAIN,
+> > -					  1, 1, 1, 1);
+> > +					  MIRA016_GAIN_UNIT, MIRA016_GAIN_UNIT,
+> > +					  1, MIRA016_GAIN_UNIT);
+> >
+> >  	/*
+> >  	 * Changing VFLIP requires re-programming the top point, hence we
+>
+> --
+> Regards,
+>
+> Laurent Pinchart
