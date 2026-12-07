@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642234;
-	b=ulRvaThiLpchBWVAv7kvFj3LFHC6Y/zZG5aoM8R1Rh3g2dkNjuapD1iBbC8lKaKmHF5+
-	 XM2hC1JIZQBDi/ysZ/PYS4MHxAEYOjsVLOv0YWnLsvpl37jTBWxhYIw0TBlnyqcHrXM4r
-	 wz5nqTJCrfq1k+OJt2DrOLFjkfv+BjMzHLly7Ho9HKu5bxXQm3fAnkWMsohzcDXER0nld
-	 JjVHj1gZ3X5CQ6r0LncGNm5gPMFmxvGhReGcXhzg+ErJ6xyB5B1fQtmpSWr6i4zPLbezD
-	 Ghd8tdbZWHT/6Xol36Nc/rDVMD8CGgQHc1aB+2nKpZ0AC4zH1u9PANXjoN4xPuiq9Bw==
+	t=1796642236;
+	b=HSDfwphPifw5gVecx3BOHN+HknWb6uyNCGR6dDcabH2g1P8df02OpEKAKpUJomdEi3Az
+	 Ns4hGcMrWUxJvCBf40NJkprEe2MGwqNfqfOlE+fJXKgO7IMkaZ7Hp/C6r0pBwK4EnJSf3
+	 XoGwS4nYjD+0taPHbSV2fq35ghBFe5xGkxeaBtOcwnz7dwLNwuyWxuTJ2F/UI1M1ChBxj
+	 Zf6fB1n6gm24KoknLJs+DmOO/dDYP3l2rmS0oOR1Gzu0MKQn9R1KWCkNvqKr4DK0zmkBA
+	 advxSI+FRZLCHa5IHR218+G9yGpSjszBqBsnCP0+C52XrK06QgNVbmlVSXJjVM/9kiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642234;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tJWVYsRMLMwEGNYcGdna5bUzJuXik6dfO5THz9/WpEM=;
-	b=pVcWjoUoLXLawWqab7AWmBCIz3jkuGCS0VvUb1+qcFqD32UWd1mnLNHstTmd0WmttDF1
-	 bcZST0nbpdu3gNBLsE3CgGv1YjyFl2LT8E0lV0XXnXx1QynlDcklVgOr/DizrZv2MdzAv
-	 3BXeAxIqJRTFSZ+9aAbPC66Oeo70nRfyAvqPvP3CtWcRytQQYdTe0XvefO52qdE6lnN5H
-	 h2PA1KfansaLjxvCAf0L6Nx8ekR3pNlxgxrCRVIzqja1SgABMxIWsdX0Hia3pjsvnQFJy
-	 mXJIKDGk6dMRZbNTDOjhBApwc6LlEcs946Bp0yyVJvUzsrcQH7oktyImO9hhXV+Sz8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642236;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=LO1JqgUl+gbB1/RLIMUwp1oczmy94L9j4J7bkZr4XTM=;
+	b=Em2kJzem7TvZX+W012GDBiren6BjEcjlrmVg9C5m20NQxFEIVKrNcqHBuCp7v4WOSpxr
+	 X8+sqwUonHYqemSDfVe788exmSXP2RUe3LeAvgNW1+CubnUbvW4rRj5y5t6/wQNpUhTvJ
+	 aVz2vpc8zY7LYbhD9lL1wrGS8LkrIvyhdkc2GbujSeWdpyyFbICHxcOBfQ0cLSB5kUklw
+	 OffkxYO7+2zY4nWMzkLnTKsRXAhuAso5/1wG/2ZyH6NMkbpa8Meu8Xe82zjWkp7zi0Jjs
+	 R07aMoxQcV2KxW7UsFPtOIEs/cGnuxFs/VezR1EixfzHAjwXEyY6zNbKWGZ9IneSIBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ibq9rPvA;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IGKyZPhv;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E468F606A31D;
-	Mon,  7 Dec 2026 11:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E468F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51E9606A337
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51E9606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ibq9rPvA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796642234; x=1828178234;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tJWVYsRMLMwEGNYcGdna5bUzJuXik6dfO5THz9/WpEM=;
-  b=ibq9rPvAdD4UArBVL3aHJxMxJ7KRjk+G60M6788ewLfi4g7Kz2FPiyag
-   xaVYdb7W6Q9lgXMr5cpa10CJC1b7nSOc5+0izyrRQa6hTF7gfcwKE+9y2
-   z9x8NOM61Ee7NTY9lPza1h6F+m0YFEyMuWKS/apU5LyQl45aOfI6P2ct8
-   iuvq3Entpsw2qC8ai/Qj2CyG/B+eQPTceZw6kIMnHZS4UVllt+mAQ5kug
-   r2iINo9P+QNyP1Sw1CZWdfR7O8IGc0ssU6yAkBvdOFk2JALpU/o6/uu7u
-   u/ehu8RGvI2nwnIJGWOmGE2YDJBIQQsYBc0ryHkcOQgekTDLvU7NOLpvB
-   w==;
-X-CSE-ConnectionGUID: q/q1wH58TcOEFoYa4TTu6g==
-X-CSE-MsgGUID: I9nFBYR2R22MNU0RIsSEIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5437483"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5437483"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:17:14 -0800
-X-CSE-ConnectionGUID: 1gM8mi/mSkO0eFLam/TeLQ==
-X-CSE-MsgGUID: MjlWacHlQ8a5bW7V4R+m9A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14822886"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:17:11 -0800
-Date: Mon, 7 Dec 2026 13:17:09 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] platform/x86: Set missing .owner = THIS_MODULE in
- char device fops
-Message-ID: <axaVtU_B8tay3fMC@ashevche-desk.local>
-References: <20261206172031.3905475-1-irogers@google.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IGKyZPhv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796642235;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LO1JqgUl+gbB1/RLIMUwp1oczmy94L9j4J7bkZr4XTM=;
+	b=IGKyZPhvMWOYwJ1gjsfZyG0abpGWVXZ2rKLkpQ56HoEe/riFg3RNINQT36E6iIniJD1nSf
+	c5cJ5r4rvkYTz3oXCArkDtvKMbF1BKw3TFHQFPPBk0nUQfC94XIFXMfa+XJJ5khRrIbmm3
+	Z8TJS8AtjiUY17qtXBxrBIppiIfhNgw=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-106-RzAHAGt6OvG8mNgFhNQyqg-1; Mon,
+ 7 Dec 2026 11:17:11 +0000
+X-MC-Unique: RzAHAGt6OvG8mNgFhNQyqg-1
+X-Mimecast-MFC-AGG-ID: RzAHAGt6OvG8mNgFhNQyqg_1796642229
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DA961195FCEE;
+	Mon,  7 Dec 2026 11:17:07 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4F1D818011F5;
+	Mon,  7 Dec 2026 11:17:03 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: David Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Dongwon Kim <dongwon.kim@intel.com>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Gurchetan Singh <gurchetansingh@chromium.org>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev
+Subject: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not only hibernation
+Date: Mon,  7 Dec 2026 12:16:53 +0100
+Message-ID: <20261207111654.524381-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,63 +85,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206172031.3905475-1-irogers@google.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Sun, Dec 06, 2026 at 09:20:29AM -0800, Ian Rogers wrote:
-> Two modular platform/x86 drivers register character devices without
-> setting .owner = THIS_MODULE on their struct file_operations:
-> 
->   1. isst_if_common (CONFIG_INTEL_SPEED_SELECT_INTERFACE=m) registers
->      /dev/isst_interface via misc_register(). misc_open() relies on
->      fops_get(iter->fops) to pin isst_if_common.ko; while isst_if_open()
->      pins registered sub-driver callbacks, nothing pins isst_if_common.ko
->      itself when no sub-drivers are registered (e.g. ISST_IF_MSR_COMMAND).
->   2. intel_scu_ipcutil (CONFIG_INTEL_SCU_IPC_UTIL=m) registers its char
->      device via register_chrdev(), which copies fops->owner into
->      cdev->owner. While scu_ipc_open() pins the SCU IPC provider, nothing
->      pins intel_scu_ipcutil.ko itself while the char device is open.
-> 
-> Background: Following the Linux Plumbers Conference discussion [1], the
-> __must_init macro (wrapping Clang's require_explicit_initialization
-> attribute) has been queued in driver-core-next for v7.5-rc1 (commit
-> b8a53320a885 ("Compiler Attributes: Add __must_init macro"), alongside
-> its initial user on struct kobj_type::release). These standalone fixes
-> were found while auditing .owner fields across kernel registration
-> structures and miscdevice/chrdev file_operations ahead of follow-up
-> __must_init work after v7.5-rc1.
-> 
-> [1] https://lpc.events/event/20/contributions/2392/
-> 
-> Tooling note: An AI coding assistant helped scan call sites, verify
-> Kconfig tristate eligibility and Fixes commits, and draft the
-> changelogs. Both drivers were build-tested as modules with LLVM=1
-> (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
-> not runtime-tested on hardware.
-> 
-> Ian Rogers (2):
->   platform/x86: ISST: Set .owner = THIS_MODULE in
->     isst_if_char_driver_ops
->   platform/x86: intel_scu_ipcutil: Set .owner = THIS_MODULE in
->     scu_ipc_fops
-> 
->  drivers/platform/x86/intel/speed_select_if/isst_if_common.c | 1 +
->  drivers/platform/x86/intel_scu_ipcutil.c                    | 1 +
->  2 files changed, 2 insertions(+)
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
-> prerequisite-patch-id: 4ee682f4a68b627e44d1974ad553f2575020cb9d
+This patch fixes a problem that occurs when doing a S3 suspend of a
+VM that has a virtio-gpu device:
 
-If there are dependencies, this series may not be applied without the other
-party to provide an immutable tag/branch (and this all has to be mentioned in
-the cover letter), otherwise, make your baseline clean first.
+The virtio-gpu device does not advertise PCI_PM_CTRL_NO_SOFT_RESET,
+virtio_pci_suspend() handles suspend-to-RAM through the same
+virtio_pci_freeze()/virtio_pci_restore() path as hibernation. That path
+calls virtgpu_freeze(), which resets the device, and
+virtio_device_restore() resets it again on resume. Such a reset destroys
+all resources on the host side.
 
+However, the objects on obj_restore_list are only unreferenced and
+recreated when vgdev->hibernated is set, and that flag is only set from
+the PM_HIBERNATION_PREPARE notifier. After an S3 cycle the guest keeps
+using resource IDs the host no longer knows about, and the first use
+after resume fails with VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID for
+SET_SCANOUT, RESOURCE_FLUSH and TRANSFER_TO_HOST_2D:
+
+ [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203 (command 0x103)
+ [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203 (command 0x104)
+ [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203 (command 0x105)
+
+Whether the objects have to be recreated depends on whether the device
+is reset, not on the kind of system sleep. virtgpu_freeze() always
+resets it, so always unreference the objects before the reset and
+recreate them in virtgpu_restore() and on the freeze error path.
+
+This leaves vgdev->hibernated without users, so remove it and reduce
+the PM notifier to the check that refuses hibernation with virgl 3D.
+
+Fixes: 78e434bdc0ab ("drm/virtio: Add PM notifier to restore objects after hibernation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ drivers/gpu/drm/virtio/virtgpu_drv.c | 15 +++------------
+ drivers/gpu/drm/virtio/virtgpu_drv.h |  1 -
+ drivers/gpu/drm/virtio/virtgpu_kms.c | 16 +++-------------
+ 3 files changed, 6 insertions(+), 26 deletions(-)
+
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff7f..32d82da93bc1e 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -185,14 +185,6 @@ static unsigned int features[] = {
+ };
+ 
+ #ifdef CONFIG_PM_SLEEP
+-static void virtgpu_hibernation_restore(struct virtio_gpu_device *vgdev)
+-{
+-	if (vgdev->hibernated) {
+-		vgdev->hibernated = false;
+-		virtio_gpu_object_restore_all(vgdev);
+-	}
+-}
+-
+ static int virtgpu_freeze(struct virtio_device *vdev)
+ {
+ 	struct drm_device *dev = vdev->priv;
+@@ -205,8 +197,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 		return error;
+ 	}
+ 
+-	if (vgdev->hibernated)
+-		virtio_gpu_object_unref_all(vgdev);
++	virtio_gpu_object_unref_all(vgdev);
+ 
+ 	flush_work(&vgdev->obj_free_work);
+ 	flush_work(&vgdev->ctrlq.dequeue_work);
+@@ -231,7 +222,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	return 0;
+ 
+ err_resume:
+-	virtgpu_hibernation_restore(vgdev);
++	virtio_gpu_object_restore_all(vgdev);
+ 
+ 	drm_mode_config_helper_resume(dev);
+ 
+@@ -252,7 +243,7 @@ static int virtgpu_restore(struct virtio_device *vdev)
+ 
+ 	virtio_device_ready(vdev);
+ 
+-	virtgpu_hibernation_restore(vgdev);
++	virtio_gpu_object_restore_all(vgdev);
+ 
+ 	error = drm_mode_config_helper_resume(dev);
+ 	if (error) {
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h b/drivers/gpu/drm/virtio/virtgpu_drv.h
+index f3bbbe4468bf1..98c05ea49f389 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.h
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
+@@ -289,7 +289,6 @@ struct virtio_gpu_device {
+ 	bool has_host_visible;
+ 	bool has_context_init;
+ 	bool has_blob_alignment;
+-	bool hibernated;
+ 	struct virtio_shm_region host_visible_region;
+ 	struct drm_mm host_visible_mm;
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
+index 1d4d3bf46a202..b113c7a0f524c 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_kms.c
++++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+@@ -145,19 +145,9 @@ static int virtio_gpu_pm_notifier(struct notifier_block *nb, unsigned long mode,
+ 						struct virtio_gpu_device,
+ 						pm_nb);
+ 
+-	switch (mode) {
+-	case PM_HIBERNATION_PREPARE:
+-		if (vgdev->has_virgl_3d) {
+-			DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
+-			return notifier_from_errno(-EPERM);
+-		}
+-
+-		vgdev->hibernated = true;
+-		break;
+-
+-	case PM_POST_HIBERNATION:
+-		vgdev->hibernated = false;
+-		break;
++	if (mode == PM_HIBERNATION_PREPARE && vgdev->has_virgl_3d) {
++		DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
++		return notifier_from_errno(-EPERM);
+ 	}
+ 
+ 	return NOTIFY_DONE;
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
