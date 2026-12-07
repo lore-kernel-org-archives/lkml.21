@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614523;
-	b=3wIS2KUu9NkxxZaEw5fq6NaSR2f8JLFTspQqKAmag/YABM5LXYGDpvcptNDaGxSLdM4F
-	 Ay+4OuTsN1RVSIPx3rryfqSMlRjzYCfyedmLowtY+yOyrddD+NgXfwlJLN7Qlat1AIIzA
-	 D3fRDwR73ugzDGq3fE8b13xmjz3NQJ6ato0YQZqpv6ZPfqDs2KDyfTErnURBfX8aI943F
-	 +A0CgE8+gJMd3gntMn4C4rblnpzu9MpeYLEAD7MKxezt7zBrWmSDQMCZegAYgZjL46g6N
-	 uNGYdg8E/zZld9/R3Gh1kzpioWQLUEgMH4/QTtzyJgn1CSWs7aNcyPweB35pKXj3dDA==
+	t=1796614599;
+	b=Gijgsc/qgp7LtgtmDtlSQznCakgOHjWKLZJu8Wl7Sc4udqVPMOd6JQWi7pjGgmjCghdI
+	 MF9ST3iQ3IT8ggrP4d7AU0ntHlhDQHSBB7HttD6r+tMEQZy8ztmFSvAguOFxdQUOqobD2
+	 y1nLAVrnEvh7UqTw4WTl0e2aLaqaXtF+iJPu0iFDiybozWf979T4quuI8QKQnHl90OqKd
+	 f2+HKE0QPBqVQA8Ob0N93r9+P08CrcFukNaPqAP5U474ASFUFZ/NYQCY2tUtvFPcUJUUk
+	 wzsapf+HPt+KV6B22LoPfIIuxygbQB/6oSDnM88R7t01gmm8AFhYfz7We7MxT34DeUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
-	b=ZKZDUXKmpmAouuqkGuMxZqxivms45gsjQK/RSpNVNnNQUyP6HOIBWJGkzPfZ7ithNCin
-	 szrHX23FgfGANT2iKKzDpM6TedJQrohYnhjdQj0peDVS9k1BJ4XC9UVzcoPCdUV43K4qG
-	 +8B65gH0ETvrgV845GOqie7Fa0RUJ8QGv3JNqdxVu0FG0pHw1pTxakZR2zTG3vkyZtyUS
-	 J5QhyXoU2QsM5vKavLG5M2WMqCtI2SyTpIlC9pswRbxYRXuMcrkerco1VjNywvqHV5mTc
-	 Uu5zxWchydQnSz34oDVl18XEwlKOMSY9av0FhBSyTDPT11/G7gcoVeN9XylTdIQ44Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614599;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=atxaFgnMvcP3UnzfpLJn/5OTKf85DuEQ6gB0hWLvhZU=;
+	b=o078FJl/926e/AQuU4PD/i0e57VLxkVfTHTax1tVy1n7c4gworIfR54t3/f4QSGutlCC
+	 gPTMX5hZbfQitdcSYHfcjAbCCgNu+7roDWVmY8UdwD3+o+NIH/PA4sAo6S/BdL2cWEI16
+	 NePKxKenOzRRie/TBmlQLMbA9mXMW5STPuGlMINGcBCRneczeKDXGsDkTPGHAWxZcxNrB
+	 ZVb9niGkzUFQzOiauFugw9JPDx2lloDUbA/SwW3c6odYBnOfE0hI0LAcLtqLkwIofhwPC
+	 Wh0U302zXXS8TGgM6h5TfwA4oag439bZAEGO1EGA9t2cnMEH0EQ7XEIq+0ekTk71cWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hsOI8y7x;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FP9BoI13;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A83606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A83606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87DF606A31D;
+	Mon,  7 Dec 2026 03:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hsOI8y7x
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2994404c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:35:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796614523; x=1797219323; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
-        b=hsOI8y7x3wJ+PVuW791KilruIyOPQdsDuxQBalLGFtdHaFaCHKuYhcumMXpX+S5ct2
-         s3Id9xW/4g4LQ7yBxPKe3y7XTS26NsDtnNZ+Sm26BkYbwDOwBGWEqB22YYzt+OVGSpqd
-         gJBx6ISy3GDYj9bbdjanoLCsBnr87D5/9bv1SoeJlX7Jej3CRw/+K0vodyHGNEixDs+a
-         P4Uh8H61kbL21aFyc5EEUfND+6vJWABNmpFZYU2XG4Y00nhzDqZSuuk1+69BF0wxH6eF
-         Ve9cntN4Hx0oDRkx2hj79RydDsjYmZnGtnnZx8I5vw+ICrqcyJ/VdvJANNntL3KJvBnY
-         oyrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796614523; x=1797219323;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
-        b=0JWYJRKiK3xCs9hdWSnf5iUioUgUMH/jJSz+9EtWzr3/LfmaLtoP5+CzAzAIsCNkdo
-         jXFMz1ftLHPTuUjF1m4ZBYvYI0vYNXAx9TX5LC0ks4Zf1M1Qi2WJLShrfPKbtaIDEOj9
-         elJUdYjUeOr3QBKSAr1shHw52eV8OOH4pGXjOOt4M10Ahfst1q6X9nMlnjY83qjwwks/
-         3S5l6zGzu7bVZRnbix9zHmH3GXyD7zJvGtpR06aIdKWvmnhyelWgh5faqlCF7Ohc68u8
-         m6frM24k45B2ChE4rXS796ktPUYGMgiTUT1wda6Hvcu1F86BL0kdL4tU4Yqik+PqySxH
-         3XjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUcNxnnGZYywaxL3mZUftHvsA4EneGhpMIE+GcvlUXygFjiUIz7SKQC2x/xy6s24GYtcc5CsSp0/OiIcY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9uSeKHmndOOuoVZOwgwZMfLdaAOA7h7h1nJmEBId2PY1oxN9S
-	bz6jVrgkir0PhWPTd87To3thCPryMLDxv5Sqz/9vn21bGJKbILHhd/w11N2EI/iVm2ZO26JjXLG
-	avJM3UZQ=
-X-Gm-Gg: AZFdTZfvjCVK0sz464R6zN+ARMS+KWwnqgKjVF7Uae7+PNhRWAzARKBs0Bud2kwEOyn
-	1brvs065lQn22PrRH4XGY6A7p4qxPknQDd7lBAJVMvUUV0AoNauEE2ZMQ8aiaQTOSHHrRNiQn96
-	zDy87EexkoFoc7Afl7rjxxaW9jYg5tVOgf4aNZx53qoD/0lbrQa+hmpHspem78FIGc7SDd09VuJ
-	DetgW9hyq0WkRHUctTO7cz65chYhOasyR3CPaxHPrLA/BV0j7TiHk3jtFjhKqVdQ3QKjGrN1eBR
-	ERnDqXR076RTOBV26tnl8lRVMjwUm0+97M3ZWnsyKopVlUlfDlNz+tSYYlFN1d7VYxZYTXJm7oh
-	g/oJuuMGSQmaMn8UHK82cbnrs1rVz36DFlR/pMvLSoiCn9iviKmc44/WAcejX5w6E3tGpGHtWWE
-	mmP2KfG8ceMR+bfNEP5lFkpzdidPFavyFRjGTkPuqS8XdUtsmO5WH1x1X6kT2c3r3SOrjyfsK0B
-	D3JCyHozgFsZpL8wnUF7aNfDBUkN5B8WntAQrWL3nF9ADo4hXve3pwwPevL5tCDA7RKjJgmPNQB
-	atkVFON1R7PeDhehL3dm0LOBOYa1YeX26UEsn7euVlGJ8o3gCnNW215tyig0ffIG2c5BbZfYkPa
-	WC0Wf+3e2MKJZ7NIEwL4wyitIQIGTh/jpXf/luj2FigQdbTAx
-X-Received: by 2002:a05:7301:1a83:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38752153968mr9911648eec.31.1796614522694;
-        Sun, 06 Dec 2026 19:35:22 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm38829966eec.28.2026.12.06.19.35.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:35:22 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Andres Berbescu <aberbescu@gmail.com>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261206093502.2059824-1-hang.zhengyang1010@gmail.com>
-References: <20261206093502.2059824-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH] io_uring/kbuf: keep ring buffer selection length
- within MAX_RW_COUNT
-Message-Id: <179661452197.271878.6862471997266687604.b4-ty@b4>
-Date: Sun, 06 Dec 2026 20:35:21 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FP9BoI13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543851F00A07;
+	Mon,  7 Dec 2026 03:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796614599;
+	bh=atxaFgnMvcP3UnzfpLJn/5OTKf85DuEQ6gB0hWLvhZU=;
+	h=From:To:Cc:Subject:Date;
+	b=FP9BoI13NpI6PitnurvgSQUh8tYjN7ym5pUHsfD0K9czUWqtJUQrTZH8lZPaBlAR/
+	 cJOpduGDTAPs0fZUeU7UZQrYLfUrF7yBlClInt1HNHTAxO1wzKgSd9gMKr2LgfDZbs
+	 /tgFFEruQU4Aj2gc08CQtFcX8LCUj5MODzbFhuFNfNUn6cXHjn0c9bX4TeiYdT26UZ
+	 mswVpqtLvphTcff6rj6iWlSMCZsDlINT6HvcZn4EfY8kUzYDGPmsFjIKtSvtZokJAd
+	 JX/5BDuOTfbeckZHRcGkEsI7oGcNDU3lu8aIjc/wecCSLWfqB2xDjIQeqVMjb9NvDz
+	 l5Yzqew4k1cAA==
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	tzungbi@kernel.org
+Subject: [PATCH v17 0/4] drivers/base: Introduce revocable
+Date: Mon,  7 Dec 2026 11:36:08 +0800
+Message-ID: <20261207033612.161242-1-tzungbi@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,31 +67,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
+This series introduces the "revocable" mechanism, a synchronization
+primitive designed to prevent Use-After-Free errors.
 
-On Sun, 06 Dec 2026 09:35:02 +0000, Hang Zhengyang wrote:
-> io_ring_buffer_select() can select a length of 2G or more: ring entries
-> have a 32-bit length, and a request length of 0 takes the whole entry.
-> When the buffer is committed right away, for a file that can't be polled
-> or from io-wq, io_kbuf_commit() takes that length as a negative int. It
-> then clears REQ_F_BUFFERS_COMMIT without moving the ring head, and the
-> next selection hands out the same buffer again. With one 0x80000000-byte
-> buffer in the ring, two reads of a tmpfs file with a length of 0 both
-> get the same buffer ID.
-> 
-> [...]
+- Patch 1 introduces the revocable which is an implementation of ideas
+  from the talk [1][2].
 
-Applied, thanks!
+- Patch 2 adds KUnit test cases.
 
-[1/1] io_uring/kbuf: keep ring buffer selection length within MAX_RW_COUNT
-      commit: fcbb9cc2a2a69b28f2769618e633c949348be563
+- Patch 3 transitions the UAF prevention logic within the GPIO core
+  (gpiolib) to use the "revocable" mechanism.
 
-Best regards,
+  The existing code aims to prevent UAF issues when the underlying GPIO
+  chip is removed.  The patch replaces that custom logic with the
+  generic "revocable" API, which is designed to handle such lifecycle
+  dependencies.  There should be no changes in behavior.
+
+- Patch 4 transitions the reset controller framework to use the
+  "revocable" mechanism.
+
+Since v9, there are two ways to manage the resource provider handle.
+- Embedded allocation: patch 3 is the user.
+- Dynamic allocation: patch 4 is the user.
+
+[1] https://lpc.events/event/17/contributions/1627/
+[2] https://lpc.events/event/19/contributions/2262/
+---
+v17:
+- Rebase onto next-20261204.
+- Address Sashiko review for patches 1 and 4.
+
+v16: https://lore.kernel.org/all/20261201130303.14530-1-tzungbi@kernel.org
+- Rebase onto next-20261130.
+
+v15: https://lore.kernel.org/all/20261102161710.24076-1-tzungbi@kernel.org
+- Rebase onto v7.4-rc1.
+- Fix resource and kthread cleanup on error paths in KUnit tests.
+- Rename revocable struct members in GPIO and reset subsystems.
+- Separate patch 4 (KUnit tests for reset controller) out.
+
+v14: https://lore.kernel.org/all/20261011121246.162759-1-tzungbi@kernel.org
+- Rebase onto next-20261009.
+- See changelogs in [PATCH v14 1/5] and [PATCH v14 2/5] for revocable
+  API and KUnit test updates.
+- Add patches 4 and 5 for the reset controller framework.
+
+v13: https://lore.kernel.org/all/20260912123529.7951-1-tzungbi@kernel.org
+- Rebase onto next-20260911.
+
+v12: https://lore.kernel.org/all/20260908134223.13638-1-tzungbi@kernel.org
+- Rebase onto next-20260907.
+- Drop patch 4 and 5.
+
+v11: https://lore.kernel.org/all/20260513091043.6766-1-tzungbi@kernel.org
+- Rebase onto v7.1-rc3.
+- Squash patches 4 to 7 into patch 3.  A single patch for GPIO.
+
+v10: https://lore.kernel.org/all/20260508105448.31799-1-tzungbi@kernel.org
+- Unify handling of embedded and dynamic allocation.
+
+v9: https://lore.kernel.org/all/20260427135841.96266-1-tzungbi@kernel.org
+- Rebase onto v7.1-rc1.
+- Remove the selftests patch as it makes less sense to test revocable
+  APIs via kselftests.
+- Merge patches 7 to 11 from
+  https://lore.kernel.org/all/20260213092958.864411-1-tzungbi@kernel.org
+  into the series.
+- Merge patch from
+  https://lore.kernel.org/all/20250923075302.591026-5-tzungbi@kernel.org
+- Merge patch from
+  https://lore.kernel.org/all/20250912081718.3827390-6-tzungbi@kernel.org
+
+v8: https://lore.kernel.org/all/20260213092307.858908-1-tzungbi@kernel.org
+- Rework on the revocable APIs.  See changelog in [PATCH v8 1/3] for details.
+
+v7: https://lore.kernel.org/all/20260116080235.350305-1-tzungbi@kernel.org
+- Rebase onto next-20260115.
+
+v6: https://lore.kernel.org/all/20251106152330.11733-1-tzungbi@kernel.org
+- Rebase onto next-20251106.
+- Separate revocable core and use cases.
+
+v5: https://lore.kernel.org/all/20251016054204.1523139-1-tzungbi@kernel.org
+- Rebase onto next-20251015.
+- Add more context about the PoC.
+- Support multiple revocable providers in the PoC.
+
+v4: https://lore.kernel.org/all/20250923075302.591026-1-tzungbi@kernel.org
+- Rebase onto next-20250922.
+- Remove the 5th patch from v3.
+- Add fops replacement PoC in 5th - 7th patches.
+
+v3: https://lore.kernel.org/all/20250912081718.3827390-1-tzungbi@kernel.org
+- Rebase onto https://lore.kernel.org/all/20250828083601.856083-1-tzungbi@kernel.org
+  and next-20250912.
+- The 4th patch changed accordingly.
+
+v2: https://lore.kernel.org/all/20250820081645.847919-1-tzungbi@kernel.org
+- Rename "ref_proxy" -> "revocable".
+- Add test cases in Kunit and selftest.
+
+v1: https://lore.kernel.org/all/20250814091020.1302888-1-tzungbi@kernel.org
+
+Tzung-Bi Shih (4):
+  revocable: Revocable resource management
+  revocable: Add KUnit test cases
+  gpio: Leverage revocable for accessing struct gpio_chip
+  reset: Leverage revocable for accessing struct reset_controller_dev
+
+ .../driver-api/driver-model/index.rst         |   1 +
+ .../driver-api/driver-model/revocable.rst     | 440 +++++++++++++
+ MAINTAINERS                                   |  11 +
+ drivers/base/Makefile                         |   2 +-
+ drivers/base/revocable.c                      | 307 +++++++++
+ drivers/base/test/Kconfig                     |   5 +
+ drivers/base/test/Makefile                    |   2 +
+ drivers/base/test/revocable-test.c            | 607 ++++++++++++++++++
+ drivers/gpio/gpiolib-cdev.c                   |  70 +-
+ drivers/gpio/gpiolib-sysfs.c                  |  32 +-
+ drivers/gpio/gpiolib.c                        | 268 ++++----
+ drivers/gpio/gpiolib.h                        |  29 +-
+ drivers/reset/core.c                          | 126 ++--
+ include/linux/reset-controller.h              |   3 +
+ include/linux/revocable.h                     | 222 +++++++
+ 15 files changed, 1795 insertions(+), 330 deletions(-)
+ create mode 100644 Documentation/driver-api/driver-model/revocable.rst
+ create mode 100644 drivers/base/revocable.c
+ create mode 100644 drivers/base/test/revocable-test.c
+ create mode 100644 include/linux/revocable.h
+
 -- 
-Jens Axboe
-
-
+2.53.0
 
