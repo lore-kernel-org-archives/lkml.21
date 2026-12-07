@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663947;
-	b=1iksdTxUoJF0OskrOuvU4+THct+22seqHBDkSiN8nSw6WL9QVxn7drviu8md21HcKoqF
-	 zgy/CP2SIwDwHrblLv9fo866loGShgoDBd+9uy7El4JSxDI13ixrpfbpH3w2kxHms33r8
-	 PQHur+BpfdwxlOl9lWv/ibFT56/AyI8frsV2RJv1QOq9U1cg3CNzevyB5sVPtaomXDoSF
-	 tAkbYuHNWU12n3FCyZzas7bzUSy6wiRbBe3/t6weHpNnxinZYIVuG+R4iBNF6l30mFGKq
-	 XxVk8eIYJhFX6VfFA3o0x9r1jIKHDBl2pVqxg7DVcdmpUx22++g0iJWdOLwvV4DdV3w==
+	t=1796664007;
+	b=WaTeVFLmWxbV3lPCfTeuCnEGNOSto5MSJrMCs1B7LwzgSDoZfZJJg9ih54jIVp1kVfW2
+	 UI9U+t7jHbXGcyRuD3k12xBg6SiV0oZA2S9D2b2ELsEvkG4ub6gfORSmJx2sEuuj577l3
+	 s9dK8nI979Z08ytDzzL0Kajn4iE/cORT4wxlChIhCPpSLfDIXd8RmM3uCRrBtMVjKIDLu
+	 7+ayMM2MXLAVtHimOtqIVecIWhaAatOq4XbDovrw5o1C0ylOHDDISTYU8xzzp9UqF9+RK
+	 jTpld7JhXXLwfehG4QuDlleV9qJqDnCJwhO9FR5yoDs+u2owBCDXZxmExk9OtczjatA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663947;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Infomaniak-Routing;
-	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
-	b=VDnxWQz6ml2BQmUFqTmjZeYTNs8rtvI5/UUzDXSIxWf3VWpRZFeX+wbcZ/IYvOWJ9oik
-	 sR2bDkRCA9A0iAo4psxV6CnV1A6iQtbV376M3/RT3kVyemEGW5ceTHf4kVCdK918IWgF1
-	 9dRfnYlC3QINsd6CT/ANhvnvIWUwTk+Wuo8iMWLQjJfV9Ep6Je2TdOYAPKtM80612oj/5
-	 L/vpW6INSGhIt/2Zs+jyY5jKhQ+nrhP8A1ild0IVEfSc3n2lEO2P3FV9tde0k0sCvDZM7
-	 d1ov0VFRmia1ddvV8WR/P0zFXqAX7ViYn+yZJ7oShtDmem6L8fCvRb45t1Jx6bTPmSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
+	 Mime-Version:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FS4lZaDhsj9snV6izXayBFt39k52D76zDB7CLIsg7eo=;
+	b=OnCectv22IkFvz9A4nxdGzyqHcvN0QJIY2ZUq19vIKm72vHf1EpmeBiD8TZg9C+jnCKe
+	 zPZf1Rssj/Sww340U0oiz11NuGLA1TVV0Bz3CK7dUzW7oiBxzTODCK/kK0xtneCymwGjh
+	 0xbK8ms5i1QOfPBe8PInhEH421IRU6Z3+sOHKaaasv7rjB5cDL0jU7tyc62ULY/e/SW3N
+	 g4lBBQWAIVtCtw8JF3vJLRVSprVVn7RSSvbZaVGKAYHdxC7U+iMSLkOIK2JfnqAW7YLhu
+	 C6UVdPbxqUtDhesN9sOTY0XcuSA7xGxM6BdFrJx386QfogE6ix/o/bRYKTyvTeizUIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+;
-	arc=none smtp.remote-ip=45.157.188.13
-Received: from smtp-bc0d.mail.infomaniak.ch (smtp-bc0d.mail.infomaniak.ch [45.157.188.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CBhss8EU;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3C0606A332
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3C0606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A49606A682
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:20:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A49606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjpjb2YYzz2g6y;
-	Mon,  7 Dec 2026 18:18:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796663939;
-	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ljupt9A+44VwH5+V+rfJK+8akJwlkteLu49qspNEU0Qu0MuO1dWNwtH2tPiIDPV9U
-	 Ac5O4oFIdVHAp4qkwrSLz1u4Nj1YwCNdU8Rs8BFUHqzfnSVw3d2Tai6qrzuaoaiVp8
-	 9AJEoEWaHDgJIEbncgdW5+yKuFkwV+QTKhddgSyk=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjpjY5jryz159;
-	Mon,  7 Dec 2026 18:18:57 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jann Horn <jannh@google.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Justin Suess <utilityemal77@gmail.com>,
-	Kees Cook <kees@kernel.org>,
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tingmao Wang <m@maowtm.org>,
-	Ubisectech Sirius <bugreport@ubisectech.com>,
-	Willy Tarreau <w@1wt.eu>,
-	landlock@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH v2 1/2] landlock: Document delegation through io_uring personalities
-Date: Mon,  7 Dec 2026 18:18:47 +0100
-Message-ID: <20261207171850.2666336-2-mic@digikod.net>
-In-Reply-To: <20261207171850.2666336-1-mic@digikod.net>
-References: <20261207171850.2666336-1-mic@digikod.net>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CBhss8EU
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f17b9759d2so47438555ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:20:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796664006; x=1797268806; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FS4lZaDhsj9snV6izXayBFt39k52D76zDB7CLIsg7eo=;
+        b=CBhss8EUPP44yD1/kn4Ac0BzomC/SRaaut/XPfch0tJlnnratqkOEzH8f/sznb9pE0
+         bEcgAOMRhz1cSHo5aQgBHye973XAxifXaikqKf8YKlvL1DdnJd7rW8j5BNQ8ajp8U4oo
+         FCbCxVP/0ALAHaLkUh5yr/qs3FqdH9L3NpuBGyCYjp4QSYdnppullRPM9LHEYTkiwPXZ
+         dypbHvgkL7IUx2GncTSl8K/DRoWfYtdIN5TloT/4cJw+W+TO9klVjcPT8aCBCe/2MKDn
+         4aCUQM6g6coI8jwQ6y0ct0VynRE00a5MO1sG/rvKIKPNkkqqbzRa4QvZNWoty3BfBf6/
+         RSig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796664006; x=1797268806;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FS4lZaDhsj9snV6izXayBFt39k52D76zDB7CLIsg7eo=;
+        b=aJjJBFLSazRpBZOJVdsfusFHW1mu72oPF4GaIlylb8c7M2u+TVRWNB3ne24+3gqE7e
+         OnD4fO/tBRES0sOx74DVDfSGlTnKgiORyfPN30n0MwnYpcrUhkloOj796xnd0xbrbc2T
+         WTZgrrgWqnuJAjiyLOku9Fv2fghxbTd3YklmWLtjCtSZwq3Dsr7vOXyJIyo+G0ci9swX
+         3jV1Ace1+MXSEXBEvhcf/cqbOvUlmQ28YpadrH54U2VhcozIhsUr+wJgfz32Cn7leFP+
+         zZMRaZPB5kcL38LLehMh89SN/0njqerV2JJDdOMnGcosX0ImRYXBLVOlbmz+lpZF81Dj
+         Pgqg==
+X-Forwarded-Encrypted: i=1; AL+hErH/vt94HpCOcRdrSlHdioGgd5qK40I427jXkOnKKCRFw2ELUR6lE5KFeuMf2uhMCCsAaGy1ttqqqq2QnA4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/X0t6YQW0TK8dqQDnvN4/41RxQIKZ8wUrN3Pb2KQGN2hqjFX8
+	sJnLM64rdbLf+aP0+sNuZ13vRaXpf03wsAX+LjSJCvk5FRYEanlPLAquBqYJaujruBEfqHHumAA
+	zCmJtig==
+X-Received: from plha14.prod.google.com ([2002:a17:902:ecce:b0:2e9:84f0:65ba])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:dacf:b0:2d7:107c:917b
+ with SMTP id d9443c01a7336-2f1b9bec464mr112179905ad.0.1796664005728; Mon, 07
+ Dec 2026 09:20:05 -0800 (PST)
+Reply-To: Sean Christopherson <seanjc@google.com>
+Date: Mon,  7 Dec 2026 09:20:04 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,72 +76,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207172004.23429-1-seanjc@google.com>
+Subject: [PATCH] KVM: x86/mmu: Document that skipping roots when zapping
+ children is functionally necessary
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-A thread can select an io_uring personality to open a file on behalf of
-a sandboxed thread.  Applicable Landlock checks use the domain saved at
-registration without changing the submitting thread's own domain.
+Expand mmu_page_zap_pte()'s comment about recursive zapping to explain that
+skipping roots isn't just a performance optimization, it's functionally
+necessary since roots aren't accounted for in the return value.  Update the
+comment about said return value to more explicitly describe what it tracks.
 
-Document this delegation next to file descriptor rights to distinguish
-it from passing an already-open file.  A personality retains its saved
-credentials, so enforcing a policy later does not update the domain used
-for delegated opens.
+No functional change intended.
 
-This follows up on the standalone documentation patch by Noack [1] and
-the discussion of delegation [2].
-
-Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
-Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
 ---
+ arch/x86/kvm/mmu/mmu.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Changes since the standalone io_uring patch:
-- Narrow the credential discussion to explicit personality selection for
-  a delegated file open and explain why registration order matters.
-- Place the subsection after "Rights associated with file descriptors"
-  rather than under "Current limitations".
----
- Documentation/userspace-api/landlock.rst | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..3a8506e49286 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -2719,7 +2719,7 @@ static void validate_direct_spte(struct kvm_vcpu *vcpu, u64 *sptep,
+ 	}
+ }
+ 
+-/* Returns the number of zapped non-leaf child shadow pages. */
++/* Returns the number of child shadow pages that were added to invalid_list. */
+ static int mmu_page_zap_pte(struct kvm *kvm, struct kvm_mmu_page *sp,
+ 			    u64 *spte, struct list_head *invalid_list)
+ {
+@@ -2738,6 +2738,12 @@ static int mmu_page_zap_pte(struct kvm *kvm, struct kvm_mmu_page *sp,
+ 			 * Recursively zap nested TDP SPs, parentless SPs are
+ 			 * unlikely to be used again in the near future.  This
+ 			 * avoids retaining a large number of stale nested SPs.
++			 *
++			 * Don't zap active roots as they are obviously in use,
++			 * and doing so would create an unstable list without
++			 * communicating that to the caller (the root would be
++			 * deleted from the list of active pages, but not added
++			 * to invalid_list).
+ 			 */
+ 			if (tdp_enabled && invalid_list &&
+ 			    child->role.guest_mode &&
 
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 7cc5fde48262..5a1b99e89e31 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -8,7 +8,7 @@ Landlock: unprivileged access control
- =====================================
- 
- :Author: Mickaël Salaün
--:Date: November 2026
-+:Date: December 2026
- 
- The goal of Landlock is to enable restriction of ambient rights (e.g. global
- filesystem or network access) for a set of processes.  Because Landlock
-@@ -688,6 +688,21 @@ both before and after the enforcement.  It is also possible to pass such file
- descriptors between processes, keeping their Landlock properties, even when some
- of the involved processes do not have an enforced Landlock ruleset.
- 
-+Delegating io_uring requests
-+----------------------------
-+
-+A sandboxed thread can register an :manpage:`io_uring(7)` personality
-+with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
-+on its behalf.  The submitting thread selects the personality in the
-+submission queue entry.  Any applicable Landlock checks on the open
-+use the domain saved at registration.  Sharing the ring FD does not
-+select a personality or change the submitting thread's domain.
-+
-+Register the personality after enforcing the intended policy.  A
-+personality registered earlier retains its original credentials;
-+selecting it does not apply Landlock restrictions added since
-+registration.
-+
- Compatibility
- =============
- 
+base-commit: 73babb8397f9ace7df58c591966e11d176edb5d3
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
