@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796603468;
-	b=4/eWufwfhOcxgUxvJEMn0uSMboD3nXsAjiS777dwjDWBaG7DmlqTILgsbjCPnh88J2gS
-	 mlTzhdF4bx53tfq26YDNAa84MZaB3jCdFXHV3MMZwJWEw0mrpfp2b8CslRLzGpHqvUq0L
-	 gC2+OtfexJ1tedJxcjtlDXflaffDaM2aIYyruALRPzk7Z0xY8nGcN2Jjh3wHM9oIUaN+2
-	 f6byOBX54SPmoGfcFmOu6sFdFHbPl6hOtzScbhSa0gG2bLyjMRFLRXY1pmvCmqV4kSn+j
-	 JRoiyssJ9g7Z7EaLpeREVtgoaRPGdv/WxrZ1ZD5tKJrsT78CyUA/pDL2U9egVZzPEBw==
+	b=5W0uHpmjfF1XSVgPfD9IGIU8ziseLIXMb1V/oIzK5l2P7wSQD4ksJZ4BfZqsJ5tbZm9h
+	 yOxI7ekfGYgZc420pq2HpIUiutPKuK/w1DaVCCLKR6+GmZ9JnPiSxPusv8k3mPDacXtKx
+	 EHPZYwo7CtAjPdHjNU8elj27OYn7caBgbCxD2o8KaIsLw9sdg/Vmv4euzg8wpxG8CfRRT
+	 na1xlS9S50q3w7xS0YkJLP8/Rm23l26fbJ/1R0jlgvfFkFHb/H5assLdXcLE62V7djEaX
+	 gE1aAXQH6NNZmlhN9g6N8do7fR/fo3ewqiPkQ1CgwY6j5enH3rqBl1c0DPmk05pJkdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796603468;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2zH5F14XA7sfjXvXirnO1iwrvqi7lv3xnyjaD0YPAvM=;
-	b=Hq4BXJSou9PQCxX7AzILIneZX1goJJSxS8EaM+kaMKiCeGcjXZeQqZznLykbhqQPc2Ah
-	 GgO5oSP/4TVQGC30TcNMMopScwd8O6Ps9B/58dxGsxd3itjDSyyHWyUaIp+RvQckRoqJl
-	 PDYgvmKfKoUyvnwIieT4BI4I7h97Qqy7zRWlRpYGR99ywYWz3hEO2NWw1Q9o+5ocBx8Jl
-	 8rOfL0OaCA3zZOLulq3UmKCvgk50fbDosCw9QSY2tOs5QpYP2c6XsZQJSjT7iSbiPAc5J
-	 8310WriKYCnqRIqM8BMwYKjfNRVuEcRxuz9MTODlb8+/LnDToDknfvXX96UIQBKjQNg==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w5IxsfU2M0dJ3udg64RGvrg6lpQgANQ2r5boU6rhtN8=;
+	b=tPXzabBaqI3gR5DR4hu3ulUsuUl/kCC5t2ztM3JSOkNs1ziYqUVVFwG3TDEy8wk2IyDI
+	 5CZpZikKz9SFcaZJbiy0dBwwXFu0V1mtLSyP1SUCpXsbCSUrsKIaUTSXg41Be1waJLbeM
+	 ckcWkEoH4HAv74K1Z9EPRNqrHuhwIZfrcYn+G339PA46c71wy/DUEfE7gdbqEvuY9mVFj
+	 kbwr9oPkshnQCwdoP4A6wC0UBvvLxQsKSjrU4BHj8XyW/2A20H0WuBMJ4GtnGxQcp+ZlM
+	 SW7/H4ub+vM/upjdI4ol10BEPQSmP5a7FGELuEDkxFAJ4ecCfn0p3CN8vcBd9+W1rSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jjdev.com;
-	spf=none smtp.mailfrom=jjdev.com;
-	dkim=pass header.d=jjdev-com.20260707.gappssmtp.com header.i=@jjdev-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KjA3ayxG;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBujsSYx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07389606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07389606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jjdev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=jjdev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B4A606A33D;
+	Mon,  7 Dec 2026 00:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jjdev-com.20260707.gappssmtp.com header.i=@jjdev-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KjA3ayxG
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386d1859e1cso2698999eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 16:31:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jjdev-com.20260707.gappssmtp.com; s=20260707; t=1796603466; x=1797208266; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2zH5F14XA7sfjXvXirnO1iwrvqi7lv3xnyjaD0YPAvM=;
-        b=KjA3ayxGIxN8yoOqDpGnjyEgElYYRKO3CeRU3W5C8QCxULgSqNS3S2IuflSMveFY8r
-         IijQM54Asn5RCjtcSS/pPiH8UWe17qtM9wx58oGcaIsp1PLH28rHHTSb8PYRcraaNPk9
-         3enjtiANzr+Zhrp8CXJcONzisUIanPYN7d26ExS+lde2IOIxNesRNfFIxS/+XBIo6uqJ
-         nn0e6CFDcT+QG5+H0Bam8juvkpSdWYukAEspMwfVBoA3Pkq9B/JPAPqU8qs0YpRq5Ynm
-         J5IY5gfP1mSPDA5oDH2LbXToel0T1rAmUrO3P6L66ojUJyKJLn3h6X6QB8LVEJ05kRMy
-         7AUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603466; x=1797208266;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2zH5F14XA7sfjXvXirnO1iwrvqi7lv3xnyjaD0YPAvM=;
-        b=ECIuM1gc8GxG4u0hVc54eHR5m1k4sROXLNC+gXUfR6ICcfQG/DXGRjIlfZjWpCUZoI
-         cHEquhDGL7DuJUldD7T6e4HmsYG8+8GfBJnHyZQvXo4Q8KX5V21+VZJBroqg3MaKfz08
-         EquFMk696n6bPWDdYfRDt1NFvChxm1MCbv74ofDkGhlopkZ4ZaAJ81h/0WkqjhdQF1Ms
-         RetP1U0EAOCK8RmfnltPUiU+UF4BD/6ICgEvu8cG4uzmxHMlMUVvAVv7qSK/MeK2rsXF
-         pokt4oWSb+z7Fj0pBpd0Yz+FWzErRDGeFPUUUXYADFTQ8QEQmVVqVjX6d0974sifhOlU
-         886Q==
-X-Forwarded-Encrypted: i=1; AL+hErEkho8jlpsU8VVHycYI3BCBF28EKcGNeGEqDr0QxXyqwIDyUkeimuTzkD0smi4Ok+shwM6OIjSCmsIdLC8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENkrKwIRouq/YtYV2XC85KIZT9qefR7NLlbk+erVWq+Em8Vmoc
-	PM8WlkFjoIulB/7OHpQA/A290mN5B9iSeS08JF7UpQZe4BMzh9VuAcZDnM4lU2ff8hN/yzwJ0dd
-	w17+T1N4jA5k=
-X-Gm-Gg: AZFdTZdD2pIUPTxrzfyk9vUmmGOEW8Xp+CUopBPKi9SRIix4TPqigKuWPUAkOhVqhYm
-	gGNStRjzAj92lQdwHpDuMnqJ1jn6w1xklOmI4M2iiE9jl67b3gSgjDr8aAfpORLFMbN3QhLrXMg
-	satjZJa/BfTCaAbGKhPuXjBpyD///A9vd5axaGwjjtZOznIzUyJ/VazrSbB7L4Q3cZVxXLMMueA
-	KI1jNqXZZJTYvvoKnoVMScEPsoXYs9MPKWQxdVNbpVvzVVE8yPPMKDoRmyulBhU3NF0Q/YQXa0H
-	9FSwz3EGr/UtADoocUZoZ/OgGNMtwyDNnCzsUInBT+TzalTzyH5qchvk88d7oWERXubfcMKmK/o
-	kphE6PLkaKpKN3X3q4WwKJCbWWBweJpaFq1mxm+aIUtmSxT1GO7GcDnp1dEwoInevl1Pik7d0Pu
-	dZMujxSPatUjl0PeX0Cz6I7A/pgFis1hUt+JXIsBPulUZ68hYU89T1pdMoUYo2is9xarlCqYJa7
-	vQkhHZCUdkV0zH6kqp0zPCpGvHI62+IF9YcRxtu+K3VqLE5HUjeu3AJfEGb+j4ycU6IgKRTflhL
-	SrTbxkRDOqWksm+UO3i4J/ytOu1Fj6GjfdGvaK+4MU3dBGSpaHbeX591AyfX7Dmly/T5+ZreJfD
-	mmdO0TojWUlAVADKgCX8bZeM8vYulrZshXc1uUf7JJAv4TQ==
-X-Received: by 2002:a05:693c:811a:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38751fc26femr8963523eec.1.1796603466054;
-        Sun, 06 Dec 2026 16:31:06 -0800 (PST)
-Received: from jjbox.local.ftr ([47.154.8.102])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm36238065eec.26.2026.12.06.16.31.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:31:05 -0800 (PST)
-From: John de la Garza <john@jjdev.com>
-To: lkundrak@v3.sk
-Cc: johannes@sipsolutions.net,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	John de la Garza <john@jjdev.com>
-Subject: Re: [PATCH] zd1211rw/mac: Fix out-of-bounds upon RX when unassociated
-Date: Sun,  6 Dec 2026 16:28:26 -0800
-Message-ID: <20261207002826.54290-1-john@jjdev.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260415170810.1809398-1-lkundrak@v3.sk>
-References: <20260415170810.1809398-1-lkundrak@v3.sk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBujsSYx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613861F00A12;
+	Mon,  7 Dec 2026 00:31:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796603468;
+	bh=w5IxsfU2M0dJ3udg64RGvrg6lpQgANQ2r5boU6rhtN8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UBujsSYxoXeHH/bELXaR6d3QjyV9iAtXyZw7VB0Nq42ZW/DUv4xh8kMuKrbJH0I4G
+	 dQphXfMaPaIgPJLRBeM3loXd6YSSuEyy2oDEScgqbsE1YR93Dj0J9LWXmLWpv5qrry
+	 qdLX4nhk0Fndhp7jHNrkWCmvuSsTPQdPc21GqVyDSKe0MdmZ3DljIMfVWGmCAXtNiC
+	 5YbzPApgu6iTu9Js9PUvHHo2TxYY1Z6GBTrAckpeq4RT302sjOp0kFkrQjx5xiZecz
+	 ARIq3oDsrUsfWHHyJJCpv40A51ziyNuuYvpet55wPhdFezOo3XbP+cGrqSQ8yKgw1z
+	 gOy13LMUFZezw==
+Date: Mon, 7 Dec 2026 00:31:01 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Wenqiang Zhao <berringtoni36@gmail.com>
+Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Lothar Rubusch <l.rubusch@gmail.com>,
+ linux@analog.com, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: accel: adxl345: check ACT_INACT_CTRL for activity
+ axes in IRQ
+Message-ID: <20261207003101.09afa35a@jic23-hlaptop>
+In-Reply-To: <20261206100513.89195-1-berringtoni36@gmail.com>
+References: <20261206100513.89195-1-berringtoni36@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,12 +62,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Apr 15, 2026 at 07:08:10PM +0200, Lubomir Rintel wrote:
-> Upon plugging the adapter, UBSAN complains about an out of bounds read:
+On Sun,  6 Dec 2026 18:05:13 +0800
+Wenqiang Zhao <berringtoni36@gmail.com> wrote:
 
-Tested on a ZD1211B (0ace:1215), arm64. Without the patch UBSAN reports
-index -1 at zd_mac.c:1058 on plug-in. Patch fixes it.
+> In adxl345_irq_handler(), checking whether to read the volatile
+> ADXL345_REG_ACT_TAP_STATUS (0x2B) register before ADXL345_REG_INT_SOURCE
+> clears the interrupt mistakenly tests ADXL345_ACT_XYZ_EN against
+> axis_ctrl, which was read from ADXL345_REG_TAP_AXIS (0x2A).
+> 
+> In the ADXL345 register map, ADXL345_REG_TAP_AXIS only contains tap axis
+> enable bits in bits 2:0 and TAP_SUPPRESS in bit 3, while bits 7:4 are
+> reserved and read as 0. The activity axis enable bits
+> (ADXL345_ACT_XYZ_EN, bits 6:4) reside in ADXL345_REG_ACT_INACT_CTRL
+> (0x27). As a result, FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl) always
+> evaluates to 0, so whenever activity detection is enabled without tap
+> detection, ADXL345_REG_ACT_TAP_STATUS is never read and pushed activity
+> events always carry IIO_NO_MOD instead of the triggering X/Y/Z axis.
+> 
+> Read ADXL345_REG_ACT_INACT_CTRL into a separate variable and check
+> ADXL345_ACT_XYZ_EN against it. ADXL345_REG_ACT_INACT_CTRL is non-volatile
+> and initialized during adxl345_core_probe(), so reading it in the IRQ
+> handler is served from regcache without extra bus transactions.
+> 
+> Fixes: 66a1af6d8a63 ("iio: accel: adxl345: add activity event feature")
+> Signed-off-by: Wenqiang Zhao <berringtoni36@gmail.com>
 
-Tested-by: John de la Garza <john@jjdev.com>
+Excellent example of why in remotely modern drivers I tend to insist
+that field names should always be named such that we can tell which
+register they are in!  Avoid this sort of confusion.
+
+Looks correct to me.  Lothar, can you take a look and confirm?
+
+Thanks,
+
+Jonathan
+
+> ---
+> Testing and limitations:
+> - Linux kernel Kbuild compile-tested on x86_64 (Linux v7.4-rc5, GCC 11.4.0,
+>   CONFIG_ADXL345=m, CONFIG_ADXL345_I2C=m, CONFIG_ADXL345_SPI=m) with
+>   `make W=1` and objtool:
+>   * drivers/iio/accel/adxl345_core.o, adxl345_i2c.o, adxl345_spi.o built
+>     with 0 warnings and 0 errors.
+> - Host reproducer extracting production adxl345_push_event() and
+>   adxl345_irq_handler() compiled with clang -std=gnu11 -Wall -Wextra
+>   -Wno-unused-parameter -Werror -fsanitize=undefined:
+>   * Unpatched fixes-togreg (23c47e17ad8c): 6/14 passed, 8/14 failed (all
+>     6 DC/AC activity-only X/Y/Z cases lost axis modifier, reserved
+>     TAP_AXIS upper bits triggered spurious status read, and
+>     ACT_INACT_CTRL read error was not checked).
+>   * Patched: 14/14 passed with no UBSan diagnostics.
+> - Verified clean apply on jic23/iio.git fixes-togreg (23c47e17ad8c),
+>   testing (27bae9cc834c), and Linux v7.4-rc5 (fe6ff8d5d675); full-tree
+>   checkpatch.pl --strict reported 0 errors, 0 warnings, 0 checks.
+> - Not tested on physical ADXL345 hardware.
+> 
+>  drivers/iio/accel/adxl345_core.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
+> index 6c9080d88..66d96c230 100644
+> --- a/drivers/iio/accel/adxl345_core.c
+> +++ b/drivers/iio/accel/adxl345_core.c
+> @@ -1789,6 +1789,7 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
+>  {
+>  	struct iio_dev *indio_dev = p;
+>  	struct adxl345_state *st = iio_priv(indio_dev);
+> +	unsigned int act_ctrl;
+>  	unsigned int regval;
+>  	enum iio_modifier tap_dir = IIO_NO_MOD;
+>  	enum iio_modifier act_dir = IIO_NO_MOD;
+> @@ -1800,8 +1801,12 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
+>  	if (ret)
+>  		return IRQ_NONE;
+>  
+> +	ret = regmap_read(st->regmap, ADXL345_REG_ACT_INACT_CTRL, &act_ctrl);
+> +	if (ret)
+> +		return IRQ_NONE;
+> +
+>  	if (FIELD_GET(ADXL345_REG_TAP_AXIS_MSK, axis_ctrl) ||
+> -	    FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl)) {
+> +	    FIELD_GET(ADXL345_ACT_XYZ_EN, act_ctrl)) {
+>  		ret = regmap_read(st->regmap, ADXL345_REG_ACT_TAP_STATUS, &regval);
+>  		if (ret)
+>  			return IRQ_NONE;
+
