@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681972;
-	b=GStIGPAkZAT5yqt4X5rNkDiGq8RVD4l/XFhAk5sm5JkYsxsfPghDC/MD5qjhDOA8+2rV
-	 H/VHgws/yRxuBbzxXgn15jkjyPP8ur6QBrSs0XFbnTfxrEesb2szZj1G+EGiWIpB5DWVx
-	 UfaRC0KgcnL62IO0nosxzTqBM05zUkYavjcWiCHbQpdxba1QzNLzV1HUPNYukOLKRHAn/
-	 RczRVZg+VqwuvJxAuVNitADWbM+PSNw84mLgCNHdpjzQ8rd7SQS53ft1Aog9vRfXuVAR4
-	 LKo6IyRze3qHMBZddFsZGpgx5KuP/0w/P71O+HWHbJuFXk4WIBOQj9Io+U9slvrTAkw==
+	t=1796681974;
+	b=jpYrUr2LYm14fSAtFDdldCPsVebJ99bhVTtdkgV/NoQyHDqPDU5KD1YuUpX628sRXryu
+	 EEJjaX76msoCmzCdNPm9QlVlsLi7keoKOEnI+FCw/XaZeVUFhseK1C1WTSRiQS6rEaqSP
+	 DIiWdbhCx3yTx5/ZaKlEffSyEJ3o0V/u+uyI+wyXErzms1+6rmwuUVwQRKEngialD+kjz
+	 zo2BBl1QZN2Lnpyxe6W6nQqUpGxcue4+MLvIhRYsm/n4rN3ufJX6/O9+STK4FGsJJAXww
+	 shaROTJQRLiVayUAW8BLPsIPHpJqjzajupQOP+5fLr1bpuFJa83G7i+yr9iVhRVxRNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ez5h245Yep324xwCkXSn6s1UyYkPdSEwz7NgI0zXoqc=;
-	b=bF5wlPwKYCmtIqCT+4LPDxZ6Y8WocR5+KAdjuwl5eoSerELd5PP4WqYBvu3KK1VbP6iZ
-	 JGt0OdS3BryCbRBNDm1LRE50tmbYk1GH9P0vrGuxJ/pKu1//coBJDex/qhsiSE8F8vjou
-	 hPf6S+1GXFYecbHzV6hGuiG+sicWDuJyk3qTpkdEcIJ6bGri1ofvxXgmEoBR3TeoDGyqO
-	 /va9mRsyepeqIRE00vfL7kZV1sMhxtsHsFn01QFjDY2VsdO+nUxXc9ciDYlzAAiPyjmLn
-	 vFXe4Vu0ZqaNSd36qynsL1pl160jFsjPieS/qltkMmKsU+eOryOTSX/ZG0IUq6CIb2Q==
+	bh=6pq9M0+zirEj7VpQf9dEg9ejFkZJZpBBcDsS3vRyUeY=;
+	b=U0I1NZthItdWVwdkkM3yNpH1x8wav5AfIFxZmUtOThNQfRznCA1XFBoZuOem4WWp/Pju
+	 7GfRf+IqBxa414JdNpkmTBy5m/FakDG/caVvCkGTQSPh5YhZ9+ibK2klZWDG9hc/n448X
+	 4x2/6A42ISGlhCUBu/xHFbcXfx2s4xhdhM7w1CgNOPYzzMCSxNSmMXPU7vcMzDKs1Sesl
+	 GP8/2Y+uk0QEycVTQKrzh+8PI/23f6EuC1azF7blSG4qvKwiWwyYIjhWpDUOjmPYXs75o
+	 jGYypizpSgMM+dmcUOD7ghhPlIW6BiNJQAG7qtk5KMLgRdK/J0fUaXS7GtojnBHal+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=FGu+d2+f;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ccsnOvFN;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4362606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4362606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE51606A685
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:19:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE51606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=FGu+d2+f
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-389abda70cbso413300eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:19:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ccsnOvFN
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b546061d58so479840c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:19:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796681971; x=1797286771; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796681973; x=1797286773; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ez5h245Yep324xwCkXSn6s1UyYkPdSEwz7NgI0zXoqc=;
-        b=FGu+d2+f+Z2i2KQnmN/ZN6/VXI0kfUuYVUJ5hGGVlo5Sf/g8Sc6C+DURqvCzBGZkRw
-         xwD2Db0A29glzgkt6n+SN4bqBCdM3UeBx1LW6GpxyW+Ec55nrzQa5v0NyjW6O5uM5SBs
-         vQvzCByujXuUJITfWiDmkY3p1ZbaTxJFOxKQY=
+        bh=6pq9M0+zirEj7VpQf9dEg9ejFkZJZpBBcDsS3vRyUeY=;
+        b=ccsnOvFNNlP1EIMK2mF9P5PyOYhMw/azhOVgzH2xCAtckC9ff9xbq2TYgk7wE6Mlr3
+         iDnJEUESTqOKs0R9CVrvHYM5FEOLjq9ZZG/VjKCl1zgD8ESa7uK1XhqZTf/AhWLzZjfP
+         fREz75WpIkQ0aVY9qKKibo0kT6/08Pdv7YRgQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681971; x=1797286771;
+        d=1e100.net; s=20260707; t=1796681973; x=1797286773;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ez5h245Yep324xwCkXSn6s1UyYkPdSEwz7NgI0zXoqc=;
-        b=pEBT5hmlhL+TF4rcXE7l2CAxCnF5Fh8omQz8adLoEgWMUxAA4VfwFqHjUf/pmdsHaR
-         wfTrOheT1JhASJwmtUURP3JYx8fXHocRi2oFNig//jlYgdFvnkNNhWezRuXt9lM5+pJe
-         p4QBVcKdh9+oZhAmMkDqi6SnmtogdfTsJGzny7LtNWn3kP/sVFig83sLLB8YmU0e0iZV
-         2pkjN1eqdkJ1ID8FW60+MmL9WE+R0WcVpFE6y/GNEdqXqciIscf5dzUH/VrOMY7/wGB5
-         lxUiBiFTQ96orJNZjLBWVvuaC4L183yeq46rI/mQG5BxtXhJb2wIvievZR/4IXdcMVmS
-         foHw==
-X-Forwarded-Encrypted: i=1; AL+hErFZ66rtnCtRAe3zakZgRtwJMgd+Xi3tUkarK574qNXwot5sVnHMHZ3CTwc/pG4SOgt7l870vcFcJjwQ8ZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6SVPF9Xgh3mhTBe8krL6i6xKG2bCEXZjrnZ0udZVt248TLLsa
-	t2QfVjGtKi/H5rBzzIdUDO0PHdlNTBs48HfddohO6jy4mmcQmFbCr2PMMd0wfAaGug==
-X-Gm-Gg: AZFdTZc/anrvdMs68j9zeAt5jzmhx2VGMnpUa0QBptUC5uRtRyi7hxf62Dju9ErqtSG
-	hneiX4gRvvzomSs8qgmgVYsjICZrHeaSeuAe3dVLQLJXdkHzJTpnuvCAiCRyRp2t96pZsTCu/f7
-	AKwg6A1KhScbTLq2iBXwAuFVWjVGVpZ9JQsXEc8FeHP06/XNSEpA7AHX/zeP2U9NsyYvvvh11TF
-	WBFLzp1dRR66QDXfGYtfu1Xoc9L+s1D+cZwmz4U2exzX2lnAtZjiCnYHFgoXNdpfWuSjcujpN+s
-	nRWODgig0asSLZi8ay0iIUW7JH2cgNfBewTYwHY7Wm2u2ECG6ZUqRrOmz5qckOcLfGmDag6iTKY
-	gN3ipJq8lVCIADMDQvMthakjce3LY2Kc+JO6CfyBx/y2fcjF2Ui79Z4TGcYVW0m4YklfuoSY1zj
-	nHC7fe03rVenhkwAuP6xe1T0aoKm6FsBfiGDb/y40JMKb3Pp0y59okTO924k6ujq1ltp/CwXv2l
-	mitbE1Nbzm88FVn7IQSYuR06AZDltDWZiq2//wepdxNUKGXZPuaow5s96K9LR2QG8DCgCYZKPDx
-	9pjblT+Pw3GHzYfZrYJ5x646wiMVuCsE2kM0Y38LOYGmJmqu14S33jBwkJBpr1OAqQd2p6yL6pI
-	l+YwYLn9pvaDAw/WezoE9/FzfnPIrXojZmlg=
-X-Received: by 2002:a05:693c:831a:b0:383:b90a:3535 with SMTP id 5a478bee46e88-387521b3227mr12350699eec.24.1796681970881;
-        Mon, 07 Dec 2026 14:19:30 -0800 (PST)
+        bh=6pq9M0+zirEj7VpQf9dEg9ejFkZJZpBBcDsS3vRyUeY=;
+        b=qW6yvjtG0E0smmgRfDHvTmiF+kBWlAnmesJiWlg02HaE8SKEjkly3bLRXgKkijof6F
+         3I19TODYA6NI7p6luInz0KFM4lg4ANNgwRIoaBCWek4LdGSdEGt4EAd0SeYL5N+5O5Gm
+         fsusIAgxq/PJuhh/ok+D3a8Ot5aApoYPunTLFjuxhYvXBDsJJAQwNO+FELrzUjsIHLdd
+         9ArBrcIB127QKZ1lT09U4Ls0nlfa3Ntom0XhAEGOWLEn05+WWi5zoV003et4h0LGJetS
+         7g1Uzp7GudXfsMsIfceJbVaMgoDoEXQpyMDdLT5WjWLH/tSPQyy2qyzBcqfVcoxryiVI
+         ecrg==
+X-Forwarded-Encrypted: i=1; AL+hErF9ELlXADm1pNXPfgvnKAzXpdsjp5j39kfNcZ4HtvC5rwN9ljtjZh5jZhjLvZUkzC+x55IFuPV1rTWDVtQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z836vFIguE9H4WzaWlMJ4cSw/yFrqWWNnKc2EhZAAnFq8vArhkN
+	gs3w+HssY5Tj33JKnFtBi+fpkggcViDVkoU7dH5Ff4ROYwV+mqnagr2riCEkJac6+A==
+X-Gm-Gg: AZFdTZdHQmcN/ZsnzxTse/OD7TRqawoiXE8QdnYJDzOzRQ7y/gVlecdnv5pF16r5tae
+	weiNlWJyI8iqWcYWoztotPwma5gq8b60vJINHENnG3Lm6TsAUopAk8qZ2ln9lTeoUJD6Y4UDoYE
+	ET1BpOo4KNildxwfHAdc3yUww9lytUzSEEj37/G07XbWg/QtOtxKVH+LWkm/h5Hk3yzDla1qmXN
+	CWyRoS7LYsJCYslaxUUhOjs48WOR56CeeLDRL9NeD/SjSpsO7++DcAVOKCw6mcbPPgObLH9lxsJ
+	f0AjUDKYL41n3CuZ4hMw8eoPTgiUieYyfyym1aAxB0o/QsL9bvO+SlKU6n5Py/vaYt9bIv1By+k
+	rRgAHNEJTllTfkqcVcZ0zkvxYTFoUPQioCkXNs3d39ACanOtIQ0JdiJ+x2t5UpCW3bSfDOFp6jP
+	wk++WSrLP2n5YLcbL08AR9Y6L+TscVKtpTtaEXlnOXJYefSvRhLj9Ijg2OeRCdH+E7ny9g+Ibcs
+	2KGRXlL90d7rbt+yx/4iP4gvm9PdxsdP/XcLLRJvUtXFvh05GF8LY6naIC3cLHTU9GqVzoK516A
+	JM6GeKyNJWzYaoTPVcv2TluhbV+EBl3n6Wxgt/MF+YfuOQ36oWaKOGvsrUA6uCz0Q2ESmekmGnC
+	7txp2192Y8mxVSg==
+X-Received: by 2002:a05:7022:1113:b0:1b3:af3a:e784 with SMTP id a92af1059eb24-1b5d711236dmr11703903c88.32.1796681972991;
+        Mon, 07 Dec 2026 14:19:32 -0800 (PST)
 Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:f608:afbc:4202:95da])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm49736897eec.3.2026.12.07.14.19.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm49736897eec.3.2026.12.07.14.19.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:19:28 -0800 (PST)
+        Mon, 07 Dec 2026 14:19:31 -0800 (PST)
 From: Douglas Anderson <dianders@chromium.org>
 To: Jassi Brar <jassisinghbrar@gmail.com>
 Cc: Lucas Wei <lucaswei@google.com>,
@@ -88,9 +88,9 @@ Cc: Lucas Wei <lucaswei@google.com>,
 	Brian Norris <briannorris@chromium.org>,
 	Douglas Anderson <dianders@chromium.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/4] mailbox: Allow #mbox-cells = <0> without specifying a custom xlate
-Date: Mon,  7 Dec 2026 14:17:56 -0800
-Message-ID: <20261207141749.v3.1.If447263dcf15e73068905eb9c21a9e630f749615@changeid>
+Subject: [PATCH v3 2/4] mailbox: Find a matching mailbox by fwnode rather than device
+Date: Mon,  7 Dec 2026 14:17:57 -0800
+Message-ID: <20261207141749.v3.2.I23f9ba38d31789f37c02843132172236b96caa6c@changeid>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207221902.1761867-1-dianders@chromium.org>
 References: <20261207221902.1761867-1-dianders@chromium.org>
@@ -105,54 +105,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A mailbox controller that exposes exactly one channel does not need a
-channel index in its specifier.  Allow such controllers to use
-"#mbox-cells = <0>" instead of requiring a custom xlate callback just to
-ignore the unused index.
+Sometimes, instead of registering one mailbox with a number of
+channels, it makes for a cleaner design to register more than one
+mailbox. To make it concrete, you might want a device to look like
+this when represented in device tree:
 
-The default index xlate now maps an empty specifier to channel 0 when
-num_chans is 1.  Multi-channel controllers still reject an empty
-specifier with -EINVAL, so this does not reintroduce the out-of-bounds
-access that commit fcd7f96c7836 ("mailbox: Prevent out-of-bounds access
-in fw_mbox_index_xlate()") fixed.
+  mailbox@abc {
+    compatible = "my,mailbox";
+    reg = <abc ...>;
 
-This also affects firmware nodes that parse a plain reference without
-arguments, such as ACPI references, but only for single-channel
-controllers.
+    north_mailbox: mailbox-north {
+      #mbox-cells = <0>;
+    };
+    south_mailbox: mailbox-south {
+      #mbox-cells = <0>;
+    };
+  }
+
+  mailbox-client@xyz {
+    compatible = "my,mailbox-client";
+    reg = <xyz ...>;
+    mboxes = <&north_mailbox>;
+  };
+
+You might want a design like the above for a few reasons, including
+(but not limited to):
+* There may not be an obvious numbering of mailboxes. In the above
+  example, it's not clear which of the "north" or "south" mailbox
+  should be ID 0 vs ID 1. While an arbitrary mapping could be created,
+  it's cleaner not to introduce an arbitrary mapping.
+* A single device could have mailboxes with very different properties
+  from each other. A mailbox with "channels" implies that all the
+  channels are fairly homogeneous. A design with sub-nodes and no
+  "channels" allows each sub-node to be independent.
+
+At the moment a device tree design like the above doesn't work
+because, when searching the mailbox list in mbox_request_channel() we
+check against the main `fwnode` of a device.
+
+Extend the mailbox interface to allow a `mbox_controller` to specify a
+`fwnode` to use. If this `fwnode` is NULL then keep using the `fwnode`
+from the `mbox_controller`'s `struct device` so that existing code
+will keep working with no changes.
 
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 ---
 
-Changes in v3:
-- Update #mbox-cells = <0> patch desc (Jassi)
-- Add comment to fw_mbox_index_xlate (Jassi)
+(no changes since v1)
 
- drivers/mailbox/mailbox.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/mailbox/mailbox.c          | 8 +++++++-
+ include/linux/mailbox_controller.h | 4 ++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mailbox/mailbox.c b/drivers/mailbox/mailbox.c
-index efacd24a085d..ee8f5d9d43b4 100644
+index ee8f5d9d43b4..81e48d989d89 100644
 --- a/drivers/mailbox/mailbox.c
 +++ b/drivers/mailbox/mailbox.c
-@@ -524,7 +524,17 @@ EXPORT_SYMBOL_GPL(mbox_free_channel);
- static struct mbox_chan *fw_mbox_index_xlate(struct mbox_controller *mbox,
- 					     const struct fwnode_reference_args *sp)
- {
--	if (sp->nargs < 1 || sp->args[0] >= mbox->num_chans)
-+	/*
-+	 * A provider with #mbox-cells = <0> does not pass a channel index.
-+	 * That is only unambiguous when the controller has a single channel.
-+	 */
-+	if (!sp->nargs) {
-+		if (mbox->num_chans == 1)
-+			return &mbox->chans[0];
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	if (sp->args[0] >= mbox->num_chans)
- 		return ERR_PTR(-EINVAL);
+@@ -463,7 +463,7 @@ struct mbox_chan *mbox_request_channel(struct mbox_client *cl, int index)
+ 	scoped_guard(mutex, &con_mutex) {
+ 		chan = ERR_PTR(-EPROBE_DEFER);
+ 		list_for_each_entry(mbox, &mbox_cons, node) {
+-			if (device_match_fwnode(mbox->dev, fwspec.fwnode)) {
++			if (mbox->fwnode == fwspec.fwnode) {
+ 				if (mbox->fw_xlate) {
+ 					chan = mbox->fw_xlate(mbox, &fwspec);
+ 					if (!IS_ERR(chan))
+@@ -584,6 +584,10 @@ int mbox_controller_register(struct mbox_controller *mbox)
+ 	if (!mbox->fw_xlate && !mbox->of_xlate)
+ 		mbox->fw_xlate = fw_mbox_index_xlate;
  
- 	return &mbox->chans[sp->args[0]];
++	if (!mbox->fwnode)
++		mbox->fwnode = dev_fwnode(mbox->dev);
++	mbox->fwnode = fwnode_handle_get(mbox->fwnode);
++
+ 	scoped_guard(mutex, &con_mutex)
+ 		list_add_tail(&mbox->node, &mbox_cons);
+ 
+@@ -611,6 +615,8 @@ void mbox_controller_unregister(struct mbox_controller *mbox)
+ 		if (mbox->txdone_poll)
+ 			hrtimer_cancel(&mbox->poll_hrt);
+ 	}
++
++	fwnode_handle_put(mbox->fwnode);
+ }
+ EXPORT_SYMBOL_GPL(mbox_controller_unregister);
+ 
+diff --git a/include/linux/mailbox_controller.h b/include/linux/mailbox_controller.h
+index 26a238a6f941..591ccce3de3a 100644
+--- a/include/linux/mailbox_controller.h
++++ b/include/linux/mailbox_controller.h
+@@ -63,6 +63,9 @@ struct mbox_chan_ops {
+ /**
+  * struct mbox_controller - Controller of a class of communication channels
+  * @dev:		Device backing this controller. Required.
++ * @fwnode:		Firmware node related to this controller. If NULL
++ *			the firmware node of `dev` will be used. Register
++ *			will grab a refcount and unregister will drop it.
+  * @ops:		Operators that work on each communication chan. Required.
+  * @chans:		Array of channels. Required.
+  * @num_chans:		Number of channels in the 'chans' array. Required.
+@@ -83,6 +86,7 @@ struct mbox_chan_ops {
+  */
+ struct mbox_controller {
+ 	struct device *dev;
++	struct fwnode_handle *fwnode;
+ 	const struct mbox_chan_ops *ops;
+ 	struct mbox_chan *chans;
+ 	int num_chans;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
