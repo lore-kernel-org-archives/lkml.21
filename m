@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681767;
-	b=N3TYPLkiMZ8qRg1cTuDPZ3gLp09d5xfh/EyFibbhnshreG7Kr1EHfxkpNvEPMPArlS08
-	 Roy3BP4r86i/ZYmaqqYVrMJz6MUKlOJ+LDH31c8XNRFusyGQNMWq0mFSghN8UP1Pa00Xe
-	 drXNUh0+h+sSiVY+zR8fLSHTmPQPLMNjvaESbQJ8nIE04qRnzzpV427X8ZF92oOAkSoRH
-	 V3eyJLChgdtxLFfzf8Nmb9a97Lifw+jh9w/QoIvB/Y8dZVfN92i8PbhvhTGfG+Mw3L0gw
-	 f1XL4F9MaGERBr9iJNTez/rYk0XhdjrRZp3wRID6z7PCYrceY/92vUOBj+AfuEJAiKg==
+	t=1796681816;
+	b=BWwd2AvnuKjMquZoxVZHE/Uhss0Ng+bEN+aTzKpzlYzW1eQYuze+Xrn1KZssA8qD5pNS
+	 C9siQLGGid/RWfmM6tk6nqjJ1Hipv8Hsyt3r1drIavqw8837WNapMG81g1nzzj9hW2q2H
+	 MjH3Lq9dqD2+kFqbv9wNoAZZEQx1B3v1gD6EpjlfV61VUI3vO75NBCmucVG2WCgmESn9i
+	 z7R6BAPiwsuP65bQPakb8bTof5+S7tpzlN74OLtqFeMsVXB4R99OcHIjOTfDZG1m57Zp8
+	 RvDwun6k0HtRnHQAo6KCgtz8v4V2H44j+0NIsSILeBkT+xjEDO/d+0OFdzHoySelQiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681767;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/VHi22aipAeJWSoVDc8+iQ6Z5cuFG9LIaJMzU9lEOVg=;
-	b=AfCUHFOJcIcX30U/lEiTD7Sj+JP5XgaIlFcmL1bJI8upkO2RdtrlmiBgsp9U89VegzqL
-	 5U25rZJ8G2JovJaPpCwOAidaZLJqbjmf2Ma1R2mRT1AtAVW+aRYRnb4pqPRAWe6gMKcjP
-	 diI2XesoZmo6Wnacant4giU2JbyB4xaqaWsGVq1l2+77BNqMOq21+Bi6GEP0rh7oszMz5
-	 HkGE4al/E3LDsT0HCLLefE3y8u1hXDH/sK+tw5n7tKjuQ5guNP4vqjca5MqLbU3rbogPz
-	 1GbI7kOuU/qoEjHYS10B8IL5+ZL/C9js5ZPVjNQ026a/lk4hJofYk96bpg5e6Q+89Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
+	b=ezJR6jhv5f1MSZdYsuKu+YEsxQLBoWzajinCgivyzeM4cFkZvYKoi2lUeVXA2q4ybUgL
+	 h8ex8ZPkqVvk58cDaNJD8SazfEiyfLEEIK2q9RVsieoPU3IO4EMGGj8S54PNArIESeghD
+	 AhA2aoSyuFeXqezDLWyECyWBs+002HaTTgxQyis5SyeVoMx9Z7m65ejI4LBEtsVeelLYe
+	 YLVoeLEDiiILHOprPO1sPJKaoJ9YCluAyd4vIahDChnrlRXW0k6zFx+gepb4E3H94tmgY
+	 zusdnvUv211VPjNJtWfbo1mwFf+b+seRg/0M/hzDAY/NVzFIGYGe0b7i6Fkqt2H4CSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqFqvqnr;
-	arc=none smtp.remote-ip=91.218.175.148
-Received: from mta0.migadu.com (out-148.mta0.migadu.com [91.218.175.148])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fxRbx8r7;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3A4606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:16:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3A4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DD1606A33B
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1DD1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FqFqvqnr
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lkVfoKpOsk2ULi2WMjkRAoYOh5l6tL+0QwiXbiW/LWA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796681763; v=1; x=1797286563;
- b=FqFqvqnrR83ADJavxDrWbz9/H5s2tBjvfKo/i1ql18xuXhsC5TNh8995oONbEmVMPDynzMGb
- /wYVldViPwxUj/9SL0RE1lNoxyEQMvlz/7OIpSCDRCD3sNsiSTC4tNhpXlcZCBwGHM930ntgNB6
- qrrDBUfFMlsmpBGHN8/PoHv0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a4c70f3a2ee9d18c;
-	Mon, 07 Dec 2026 22:16:03 +0000
-X-Mizu-Trace-ID: a4c70f3a2ee9d18c
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 07 Dec 2026 22:15:58 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: paulmck@kernel.org, "Paul E. McKenney" <paulmck@kernel.org>
-CC: Frederic Weisbecker <frederic@kernel.org>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- Joel Fernandes <joelagnelf@nvidia.com>,
- Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>,
- Uladzislau Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>,
- rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcu: simplify rcu_sr_normal_gp_init()
-In-Reply-To: <e2d6cd87-f8f6-4fed-9f7c-06c3455da9eb@paulmck-laptop>
-References: <20261202164928.327410-1-bradley.morgan@linux.dev> <e2d6cd87-f8f6-4fed-9f7c-06c3455da9eb@paulmck-laptop>
-Message-ID: <F6367CF5-6DAD-4BEE-BBAB-7FA9B283A555@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fxRbx8r7
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f033dc37cfso37997115ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681815; x=1797286615; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
+        b=fxRbx8r7tqgzymjLxJyRn79aUxJmYPfQ0X3tGmIEI6x/uw3fcNDy5I4T29grEUWm9g
+         oCZQmPwqGlOjrVd377AGvHuBjbf2GnEyjyLdm06BuHzvBu9DDl/oCDM2YdGqLqK3fZTH
+         jQRF4HgnIfIc9Kjmj3Q/04eHhef26Atq08MDHZgk5SCyX1jMBogevxD+bbwDzm/+5nA2
+         QC6mB5nOWmqcZdUFDbqug/yxwiKlsLp/ZgIS91PxhXfOGfgTlMofYchRKfNsQHloNq6X
+         +7ZLbbfSNwVpeJRdhiA0K8xYMKkHGj3+M2K251/E4o8J/SmyWP9N5biIT674traWh4if
+         QVBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681815; x=1797286615;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
+        b=2vMxZYUcvP2YMuFh6b70c4eUsEc0Tp/isAEGP6I1CqFz2IjpR66wgb8qOqdF2hridR
+         DAAcAcyzBLdcMJNPeVhsNB/TwsVPTO/FP5TY1hWfS5UFu7qf9ynVEFnAKrgN3NP6GPhs
+         2UUj6azCtNQvMGJdI77aDM4FVSrsepjcHL/hrD8vBvibJ9oaNNOONWtk3kl8AMKHBSep
+         xzroSVPAEZCzemX4UwcqW7p9lqntR62q1CUKUViHe9b0Aem0KOUdab3CBdtxfWaJcZZi
+         XNzJJWGfoKdqPP1XtZqNOB24FT29IoaLK9IM+prPf0/UppHoUkwqbdE2W39xPmFSSiXG
+         rzzw==
+X-Forwarded-Encrypted: i=1; AL+hErGS2lF5Wb89mUKfLDcOyUcoviW6iZWblvgs8B8tSnDzpLnO5K+Zp+z4TtavjQ/vWAb+RX6WATI1H0YNeYE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqsOzLMjkMerC7DZ6u3r3MTEmrg2uAX8+z+miO4kUIAe9pnWSD
+	goEdEEzL/p4M0Drw56i5p/6GpnBN//OkwgK8KlK6DoKGyVS6Gwvr3vtQWcJ3IjjCqQmCFmmz9wI
+	HbOrqSQ==
+X-Received: from pllj7.prod.google.com ([2002:a17:902:7587:b0:2ed:5073:70bd])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:cece:b0:2ed:379:1592
+ with SMTP id d9443c01a7336-2f1ba1a1933mr124129225ad.26.1796681814912; Mon, 07
+ Dec 2026 14:16:54 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:22 -0800
+In-Reply-To: <20261015201940.1655956-1-sohil.mehta@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,88 +78,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261015201940.1655956-1-sohil.mehta@intel.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668142252.60286.15571359851341338255.b4-ty@b4>
+Subject: Re: [PATCH v5 0/6] KVM: x86: Add LASS virtualization support
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, x86@kernel.org, 
+	Sohil Mehta <sohil.mehta@intel.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H . Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>, Binbin Wu <binbin.wu@linux.intel.com>, 
+	Peter Zijlstra <peterz@infradead.org>, "Chang S . Bae" <chang.seok.bae@intel.com>, 
+	Kai Huang <kai.huang@intel.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Chao Gao <chao.gao@intel.com>, Yosry Ahmed <yosry@kernel.org>, 
+	Claudio Imbrenda <imbrenda@linux.ibm.com>, David Matlack <dmatlack@google.com>, 
+	Bala-Vignesh-Reddy <reddybalavignesh9979@gmail.com>, Kishen Maloor <kishen.maloor@intel.com>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Farrah Chen <farrah.chen@intel.com>, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On 7 December 2026 19:50:01 GMT, "Paul E. McKenney" <paulmck@kernel.org>
-wrote:
->On Wed, Dec 02, 2026 at 04:49:28PM +0000, Bradley Morgan wrote:
->> rcu_sr_normal_gp_init() has a start_new_poll variable that is always
->> false on the first return, is set to true only when
->> rcu_sr_get_wait_head() fails, and is false again at the end. The
->> variable buys nothing, so return the constants directly.
->> 
->> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
->
->Good simplification, but this change loses the hint as to what the
->return value from rcu_sr_normal_gp_init() means.  I added a sentence to
->the header comment as shown in the updated patch below.  Does that work
->for you?
+On Thu, 15 Oct 2026 13:19:34 -0700, Sohil Mehta wrote:
+> Linear Address Space Separation (LASS) is a security feature that blocks
+> accesses across the user/kernel boundary based on bit 63 of the linear
+> address alone, before any page walk is performed. Host support for LASS
+> has been merged [1][2]. This series adds the KVM virtualization support.
+> 
+> Patches
+> -------
+> I am posting a refreshed version because kvm-x86/next has advanced and some
+> patches needed to be rebased. v5 contains only a couple of minor changes.
+> Overall, the series is ready for maintainer review (and potential inclusion
+> in the next cycle).
+> 
+> [...]
 
-that's perfect Paul. I'm happy with that.
+Applied to kvm-x86 misc, thanks!
 
->
->							Thanx, Paul
->
->------------------------------------------------------------------------
->
->commit bd3077e798e3587ef9aa91c6d8122ca2f0e08064
->Author: Bradley Morgan <bradley.morgan@linux.dev>
->Date:   Wed Dec 2 16:49:28 2026 +0000
->
->    rcu: simplify rcu_sr_normal_gp_init()
->    
->    rcu_sr_normal_gp_init() has a start_new_poll variable that is always
->    false on the first return, is set to true only when
->    rcu_sr_get_wait_head() fails, and is false again at the end. The
->    variable buys nothing, so return the constants directly.
->    
->    Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
->    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
->
->diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
->index 35bfaea4ca953..defcd435ba36f 100644
->--- a/kernel/rcu/tree.c
->+++ b/kernel/rcu/tree.c
->@@ -1770,23 +1770,22 @@ static void rcu_sr_normal_gp_cleanup(void)
-> }
-> 
-> /*
->- * Helper function for rcu_gp_init().
->+ * Helper function for rcu_gp_init().  Returns true if a new polled
->+ * grace period should be started.
->  */
-> static bool rcu_sr_normal_gp_init(void)
-> {
-> 	struct llist_node *first;
-> 	struct llist_node *wait_head;
->-	bool start_new_poll = false;
-> 
-> 	first = READ_ONCE(rcu_state.srs_next.first);
-> 	if (!first || rcu_sr_is_wait_head(first))
->-		return start_new_poll;
->+		return false;
-> 
-> 	wait_head = rcu_sr_get_wait_head();
-> 	if (!wait_head) {
-> 		// Kick another GP to retry.
->-		start_new_poll = true;
->-		return start_new_poll;
->+		return true;
-> 	}
-> 
-> 	/* Inject a wait-dummy-node. */
->@@ -1801,7 +1800,7 @@ static bool rcu_sr_normal_gp_init(void)
-> 	rcu_state.srs_wait_tail = wait_head;
-> 	ASSERT_EXCLUSIVE_WRITER(rcu_state.srs_wait_tail);
-> 
->-	return start_new_poll;
->+	return false;
-> }
-> 
-> static void rcu_sr_normal_add_req(struct rcu_synchronize *rs)
->
+[1/6] KVM: x86: Add an emulator flag to differentiate branch targets from fetches
+      https://github.com/kvm-x86/linux/commit/1baef42d4cfd
+[2/6] KVM: x86: Use linear_read_system() to read the TSS I/O bitmap
+      https://github.com/kvm-x86/linux/commit/da9607dbb194
+[3/6] KVM: x86: Add LASS violation checks during instruction emulation
+      https://github.com/kvm-x86/linux/commit/a183dc1b29e0
+[4/6] KVM: VMX: Implement LASS violation check
+      https://github.com/kvm-x86/linux/commit/dfb113cda3fb
+[5/6] KVM: x86: Virtualize LASS and advertise support to userspace
+      https://github.com/kvm-x86/linux/commit/ec1d9da39d95
+[6/6] KVM: selftests: Extend set_sregs_test to cover LASS
+      https://github.com/kvm-x86/linux/commit/90df48ba78b6
 
---- Thanks!
+--
+https://github.com/kvm-x86/linux/tree/next
