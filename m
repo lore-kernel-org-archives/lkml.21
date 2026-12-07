@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639709;
-	b=Osq8qLOna7oST8cHpM2vgtf4XxHxh+iYaY62GIMPRXbKwZ0BGGOvbb59CXszZJY6euyV
-	 ikMCsoOx+MsIAO2SAQcMJed6Pi49ZxIbQ63WiryMmt8Wew+yLee79VkI7Zmtikbv+eoFJ
-	 agupezlpYzBuyR3T7+QWUKenhZ+tPPWbWoV9WChlTrChlleqSQ8mXFQrO0IvLjLPEMkq6
-	 i6npwwVlMiPaZzM2xLSDVEImfEykCmwJLHCo0FxwstrMP7dYse01VscA6f+4NCaVkYlHD
-	 D3JRgsFtJgBZ7td4yfCJMOSrFuESNWg0/4h2NdQJBYFiB7Q/Hmbwe3LdtqKXe7nu3eg==
+	t=1796639720;
+	b=QAkPHhxeoMxNWauRdywOQ2h19u/HO0CnER5a32nsZkZsoJ9ufPoZHFmALH1wcSMX3uBZ
+	 0SxjtMXErb7jEh0l5sghuOqkVqRR7rVCSsERwZMQJ6kWzEIk2OS44CN1PvAWEFOli9pPx
+	 vGR2q2V9NMYtyHy22YN/QSxAFfpC/0GSdngCT7TUeqiOS6CAWx0UauCq+mD5LyWivSSyR
+	 mqOxeMACnS9+4h6+XUWlZzZ4n02YSUHxyTYCvhLJpPrS5Jm/R+3Zc4N4K/7o2WFiVT5nd
+	 88tohsEiNXFk0/g5qffn3MM+BD2P4+hXGMHHHvCQ8sXb7pzoCwuECPgcJeHRXvByNyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639709;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=85BDWyNGKhD/cYLXMStkCXPgW8Z49eLIMvDZMX+Du/A=;
-	b=A47vsOf84+41kkN/ULF1lVaxDWji2/EgaOgswU60fAEBEgA6eYBlAldsu5kh5x7svSbP
-	 5qRKRqjknrGEMqwS43NnhVW3TYEON2WX7gpHgvoDiTpD2ZlshCznMWKsfqvjou0kYmi+g
-	 4DUhZ4hjxIiNofxAwM9Ez88ZpvMieKKpwSkJ/9tw7xNKh9gmoAenhkNodGhWLl6Oz9ic4
-	 +aOlYItgo0J+rUKSrLc2hSBTnHBHsUhMfnpfxgQGg3bmNOZkEZsA7lx4gRdmrpbtbnpBD
-	 czvh5t7gxSvvl4UMq/OKTx3TKQnIMt2b/jJfl0egMUpN54RGdtGbgsctcNbVEZ6v0Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639720;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=0Kt0SOLkNyfISf7Istdv3oqV7QN8uVXzD8qIZE5sofQ=;
+	b=DyCISM/HS9Lmp8LanECBvYWVaLNz/J/BV45fAyAfTnbv5ASIWBQ0j22k/9erBBJXEVx4
+	 yuCr3tDxPLbBzr0sy57DNUAoVZp60eTDrTFDUAdNIOcnMW2zi2haYCY5bmtd/yMmiLK9+
+	 BjJG/W6eNsjISq78WPKsU1Fbu3uyx9FAjW1OUPDDmBateTdoIKVX376cq1pNIUX6vY0w0
+	 jFvOjGAU7466KlAOuR6Wrrt3DAQ+ln8QqIMQGrFjZ0QdOWT4MJQzRkN8xEMezVe4OaSKl
+	 2rEEsLj7EPY44yx7L2811o/iBoDy9OuCXYypdbsmKc0iP45p33nmSZMclzsKa/MqYjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxoCFaE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=josMcs9B;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413A0606A31D;
-	Mon,  7 Dec 2026 10:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E307606A31F;
+	Mon,  7 Dec 2026 10:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E307606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxoCFaE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07D961F0093B;
-	Mon,  7 Dec 2026 10:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639708;
-	bh=85BDWyNGKhD/cYLXMStkCXPgW8Z49eLIMvDZMX+Du/A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NNxoCFaEtW3uj0QIgTQwjELkH3Dnm9/6JY+8x7NnHwr3KYjX9oyaLVmj6juR7maeP
-	 tP8m/ElM0yYZ+ksFqdoMu3XQofKGshYbAxy3gag1r10ES/5ZorVdAfC5AR6CUflWkr
-	 H0gnRIwebByvE1yPQfzqMzIvaSmqfQ9RHEkD68P75tQa7+awoG532OGzmJsiKta0pS
-	 AC0i8HpX+DQY7USvy5JZewexU0n3TcapX5cmE7v4Oj34EUg9aBrF/QodxAO+dqDcQw
-	 jMzprHdeJ98aT0Ejy8dDKduiHiSiN/halhy81Y+AfZUO3Z34/x0Pb8PIWv6f9bzFuI
-	 bTelpuwY/tJxg==
-Date: Mon, 7 Dec 2026 10:35:04 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <20261207103504.GD12361@kernel.org>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-3-lee@kernel.org>
- <axKlkxrjjDD509_s@ashevche-desk.local>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=josMcs9B
+Received: from francesco-nb (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 0ABCF1FC02;
+	Mon,  7 Dec 2026 11:35:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796639710;
+	bh=0Kt0SOLkNyfISf7Istdv3oqV7QN8uVXzD8qIZE5sofQ=; h=From:To:Subject;
+	b=josMcs9BYKsG0SY1kTuDap+JibOE5yRlch7tJEnshsxskB/QZBsCQoEVjQIPb/YDg
+	 RgvbMXKrYz7NC2PofKeyQMzS9JiHwyPBZwtDyLBE8heIma24OnqKXpc3U07nFAC+Io
+	 o/DdTm1wXKzke6yt87+HgEcdeqrxdxKpHgPnqaHrU3OEMf4SVwhud3z3QDf+5qa6VU
+	 ex/zv548FCWBWoEiLUe6HF9K6EJUw718e1OyhLcmTNUqDska3yyLxlyvju8s7OapkV
+	 lV6xyAvUUgLvzZrXx1DYhcIfdDrkgUYMWYcuWmPUy2IoJMKXW/RMSMk9oTpHjPuvE8
+	 szbqCq9iOhkjw==
+Date: Mon, 7 Dec 2026 11:35:06 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] drm/bridge: Add THine THC63LVD827 LVDS encoder
+Message-ID: <20261207103506.GA185934@francesco-nb>
+References: <20261005095006.20290-1-francesco@dolcini.it>
+ <20261005095006.20290-3-francesco@dolcini.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,61 +84,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axKlkxrjjDD509_s@ashevche-desk.local>
+In-Reply-To: <20261005095006.20290-3-francesco@dolcini.it>
 
-On Fri, 04 Dec 2026, Andy Shevchenko wrote:
+Hello,
 
-> On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
-> > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> > reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> > gpio_device reference before returning, a concurrent GPIO controller
-> > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> > subsequent descriptor configuration helpers run.
-> > 
-> > Expose gpio_devices_srcu internally within gpiolib, guard the
-> > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> > gpio_device reference via gpio_device_get() before leaving the SRCU
-> > read-side critical section.
+On Mon, Oct 05, 2026 at 11:50:02AM +0200, Francesco Dolcini wrote:
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
 > 
-> Yep, it sounds possible scenario.
-> 
-> ...
-> 
-> >  	for (i = 0, idx = 0; idx <= index; i++) {
-> >  		struct acpi_gpio_info info = {};
-> > +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> >  		struct gpio_desc *desc;
-> >  
-> > -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > +		scoped_guard(srcu, &gpio_devices_srcu) {
-> > +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > +			if (!IS_ERR(desc))
-> > +				gdev = gpio_device_get(desc->gdev);
-> > +		}
-> >  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
-> >  			return PTR_ERR(desc);
-> 
-> I would rewrite this as
-> 
-> 		struct acpi_gpio_info info = {};
-> 		struct gpio_desc *desc;
-> 
-> 		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> 		scoped_guard(srcu, &gpio_devices_srcu) {
-> 			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> 			if (IS_ERR(desc)) {
-> 				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> 				if (PTR_ERR(desc) != -EPROBE_DEFER)
-> 					return PTR_ERR(desc);
-> 			} else {
-> 				gdev = gpio_device_get(desc->gdev);
-> 			}
-> 		}
+> Add THC63LVD827 DPI to LVDS bridge driver. The driver supports
+> configuring the LVDS data mapping. As of now only single link LVDS is
+> supported, dual link support can be added if/when needed.
 
-This is just a re-jig, right?  No functional changes?
+This is in the list since a couple of month, any chance someone can have
+a look? The binding was acked by the DT maintainers.
 
--- 
-Lee Jones
+How can I help moving this forward?
+
+Francesco
+
