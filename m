@@ -1,87 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662633;
-	b=GEllfNXaKD10wGOL7xupfOL2OiYoPLw5mtmVR9EAQBfmyjXl5JD24M2pEspR3zQfdvbi
-	 ySbeoZuJIJzcU2VUsSJUpluuWRhj7CiNzwJQ9shCT8/k+6zgsha/dGGXlO2edDtGVVDT/
-	 p0NGT5MZcgaww5CxCSxoRNZ5gu/zQ8BWa9gZ2mY+fEhgP+vah0gy1FpWqZi9sKnlKdbOd
-	 gIYoZ+QJV73s9jPRjLEW9JmLm91h6pfYQKVpy5e1+ARKgvbKT/2swfYHEXmaxxnjgKTG5
-	 FSy70HDYINPuj6oWJb/0ov3v++PzVKMviSzxQjnSbP7lbNcK7a5tqokQfENaeRVbJPw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662633;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796662755;
+	b=fkX/A0CBA559oqaFppePAAyjRHVJAXAM3eHR9h8ZnuoFGSrINa64BlJuValikcTnoNBX
+	 sPmZwv7OUljr8/SceEsCcY7CQKvIzTYyF7bPeK6+bBTKti6xBOtLsgOkqI7p8TZ3+nRkJ
+	 6u2UjTSRau1007J4zJ0dsEmmvI5iJr5HkK9NhxK7CLVRZRYoYrZc+70zSsGpzPg4KZKaN
+	 Tgc12GEiNLBebgZcHNiXcRXN/UyP5flfFihxLRwlIPaekj1TgYyMPSj8OQVAccVpMF2bV
+	 RTe519kujGpjg6GFu3XIOgO6WqhOeEkeMU93y6igtXZc3aUW57oaLuJof6b9IzcvoBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662755;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+Pk+9yZ9WW9okmuMYLGLEDSF9ASCQyPyuZVmsy+lX5s=;
-	b=SWEubRaA60YO6x90bmw0re/fpyx+lge6T9l1248lvkBAN2sPipYBhA0j569NqeizGAea
-	 3ssk1kd9Ho1t9Wt5iQE7KS0GLLAfUMCSkeoEzwcvUL5F6/Hv32wnDYKAufUuLSi94c8rm
-	 x24M64IWWF8gRhD3Zy1x1+NRUOk0XTyll+mUojL+/VLfDxxZ28NMXR83aRSzsrrL0C1Cm
-	 CWohqn+TuaNoVdH8MpzbbJLYWgZzgroKEaptdCD19TigU9izK7ZGGWQgvQbrxfNRL3xOY
-	 r9sj/LMR+XZfZpTE+4QhQDnuh8tpTzgkmJvEiR0wdtJifUi7zZu2RdCAKIYWW7EpSrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+	b=J6xrL9F5UoRfn4FRktt0+HDJRpqDx70gGPUJeB/kI+2zR6CMljUc/9jyvaOl8t1KzbQ9
+	 QCHGSbDwhrrRTcLZxFN2uo7w8amDOYK80HHmkremKFPJcaUxpCLbMW5hevEHD2wZAcRMY
+	 8fiWM6maboz9F8XS+cTMWvxq6boyMDF5o1hr1aI8H8f5E2zzGnX9inCd3w4cbBt5heiwl
+	 R9WCbEd0fiYSkBfKuBZA8cD2upkitR8Q60ORl7gBQoAVuZwi/zD+fXJPYZs4o/M+HLqQw
+	 nHzPTRiZo3glAgjxHS2a83akBuLhnijve/BBFq8wmcc/Zdzv8zTXWCRxH6yCZdKUpPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b1klydj1;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZuOtAiL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56244606A33C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56244606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF979606A33D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF979606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b1klydj1
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a358881793so2097918f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:57:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZuOtAiL
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b01d6c2194so2492601fa.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:59:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796662753; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CmwIYJzka2GZpeAXe618WoEAPRB6PK4Ewm7kTQvZGSFxtZpaKYu1BjCBAbbThLumDq
+         +Dr+xiCqVO2EOZym+IJTJ4NV1zupHUnUl8IRwMbo4gtUkdZMsMRaATZ04Pax1a82UVrb
+         XIGVH1HDI/hYztm2neqhbCfNSHR+y29xaSaqgy9z/9EcEeWARnaBKbVo4f/gSKDQbjmL
+         YtsO8LULD3rioI1+6Uvi+5e1t58Ui8PFcChpMlgAbGP5HKGzeWOiTiwr7nS2uSnVDVSb
+         Gs5ufj6KKnXbgjKkNpPlj9TsVW2zoojRjJ560inS47bNN+Un3d7TiTiIX+P3rypvWv/i
+         fOPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+        fh=S4P/MHmcRLqDWj7iFpY7g5XX+uyUmqpXCp3N6oM5YBY=;
+        b=lAUq8ktBaP3HrnFUVkce/czI+AsimFatdq5zDgweyBUKbqYHjMDf38CUA7frDtNXBw
+         Gyuj8Y3xt6ACVkiWyA4chySjpeuhewaagLu1gpugjosdZp20JouCbCToqwDPkDe+4S/J
+         sAV59iJroSNTYBq2d3MuW833MzfsicWCggeJ1yWXBiyARyYW94+OVBW19zHIfPHUZokJ
+         /B51LkcgIMX6H4Jd7bhvSJg1YfFrRmItYNKFvz2iF3PwKigwS0QAZQs7LhsxUSeciZzD
+         B1Q1r67tFR9BNnVKamCjy5nSnLuUBYSUsd1PE5vSFphZNSmPh0/Lj7JnSNc4ioC07zGM
+         Rybg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662632; x=1797267432; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Pk+9yZ9WW9okmuMYLGLEDSF9ASCQyPyuZVmsy+lX5s=;
-        b=b1klydj1OyI5NFJ3H/Oti9GnDqJi0IIwXjl7O5IFPt/GTN9xsf6Hs2T+yCdAbdJ+ig
-         SB27sL+mV7J65gOcaWv/q0x1bBm4kUH9+M3ShyzzR32/NQSueCOxC3wkdsNHUCyYkf7R
-         oG0Wll8zXiDcOtrbNeQwpKnmRBfLSxDp2gb36prrZTR7J6MOAz2NpobAW6E1q4Ht5XsE
-         XP6igWurZhBsjnHIPDaYDeNG7VQlSpAu18dWIACcqiJ3A+aC7IH/DngmNqwSxQAjbf9d
-         Yl4mpfulDYO67RU23kUmNfv6tBAcHXlCNg2qInKvOrM4VrgJ1oEIHooH/BvrIdG6EjXD
-         zd7w==
+        d=gmail.com; s=20260707; t=1796662753; x=1797267553; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+        b=AZuOtAiLTD84RvHGSoX1crgs6bMhJCp9lrSW3xNachVgG+3P+GMoW+qzw6xSLRUx3M
+         a2Eb8di7vS6OxuTHr7xpdMYs7GhuJh5e/sA8omrN5ZO0xjYbTtE7I+URD6y9AdrhjFBO
+         NlDaXPJy2HlwRZP2W1oG2cBEZSNUUwz+z7eq8iuTU5jokTveeHbqs0DBPvGawdCHzgbW
+         65trmK5NhKoNYlOIzilnz7zQzsxBtLLb4l4zAbTQk/+b9C0ZWgpuGKagJFtwjHlUu3+W
+         /3bkaOirYWyMyunN26pYCee5HQpjwDUe8iSjjH3HJckZ5DSMmyiCHIbfBG3A5J+dUV12
+         4yPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662632; x=1797267432;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796662753; x=1797267553;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+Pk+9yZ9WW9okmuMYLGLEDSF9ASCQyPyuZVmsy+lX5s=;
-        b=2hCmTjkDd7B1VRFPgsPOuENfRV29yAFN9nWPuJno43RaXxT2pU18Oq7gi0K3j8Bw1c
-         lshAhTdLxsmtXnbrsBfEdb6nHzxnOPv3w0LlzHbGPadNwGgvMcmPov/z0Rl6sosE4dHB
-         Movim5AReggEY4k8r/tC7yDsBWot00Da2jZsipzTKOReICe/K/WT3URQMka6EcDTFp7a
-         6oiyVohH+jvxRdzmScOAsi41Y18uSWkv2OINCE37PgdcnUjcEcrxMkCmBSNixk8YyMKg
-         TWXF4VrM+hnpMd3IcvLWjN3/yHaXHL/hfzIoJrbA1teyxWuIRXmsaBo+b0ytYhSY2ICL
-         1vbQ==
-X-Forwarded-Encrypted: i=1; AL+hErFstVDpkBG7tMDrfa4XwWhoWm/QJdUag+wr4Zi7ridqjQr776rARd7E6AqzjqZrisdiolRiSBWGZ5rGoHk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlo235D/nsbE1ak+Goa2eX4amxYyjWW1A1Cx2OpmkhnJiKuOAv
-	bvzjqXrNYV4VqxXD5dAXU1QpGsPAUKajR448IHZW0DPUY1c2j7LfkIoN
-X-Gm-Gg: AZFdTZfTgPuupC9E8CSPpIVXZzcNK7kWPjg8Qt4if0huzBWu6UXc9emqKOTJlhTnC19
-	TlWKLyXQ3AUCmUcwcfUfouPOsDf4go0VH8bWky9LMOclo1C9jhaRGG527FtPKlUPGWgnL5gq7Gv
-	cEJKs5Ywu4ok9r+bxLCBbSWp6scKbPO5Lnef+JeuwYbGCThFDIZLz+VISICp/6sgab5hVKAbnSq
-	wMNtPbut5iOFSLOukDd+ly/dxxBK4sI9HjDoOb4WpIbYS/rbUaszg3GDhSWIeq201CDrOIX75ta
-	Bn1lYPJnAeygg5EVUaSYoYk1Mvf8uK/DhWC5rHgsI+1rAAoqdrusgrVGNBu4IA1RKPeoABw8gq8
-	emmR8riW/SOVhIpJ2A5Gzb/w37vpwD/oeTRMjv9iuFUV49bYB7D4tQQGpunFEH9z4ov6P5ivHma
-	kCeTH5Wy/Eh+/KBImz/4C2aipEXuHS8KunopJzzvB7oQhE0WSZ1ESoXbJH1coQNl1A3/0+jzqGT
-	93bwkoFy0Ea9sPKi1kj9VgY0tTJDaVwH5zDai6wrgAt7W3Drx+51oLt+5qm1GR3jNiPNq/GVqLl
-	XBnsHgbLLWSpGLB8qbPEhqMe+arYnY0hwbPUhE6UWv/LmKMfOLJjGbYhS49AkjVABDV/8xds
-X-Received: by 2002:a05:6000:2904:b0:48e:d7c:4bc8 with SMTP id ffacd0b85a97d-4d1e291e0a9mr23043837f8f.7.1796662631752;
-        Mon, 07 Dec 2026 08:57:11 -0800 (PST)
-Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.57.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:57:11 -0800 (PST)
-From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:56:07 +0300
-Subject: [PATCH 19/19] clk: mediatek: Add MT6895 vencsys clock support
+        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
+        b=zUEPwfGW7BAo5n5GJwSRwmvzPwZDChwWR2pj5J5l1HvxIUBbqZNhrU+SJrYdUjqSns
+         uzqINKaN4j9x/28FpypMWsHDurQ4eNXKAdgJuZrqoeWtEzWkltBUlx8mPXPgdLRsG9vI
+         2qbC8JJ13b6jF/sCrD42kczwF3owqpBD6J68YDECzEUc4GLoAho02ZLivzOR0eY1kgFl
+         0BAIXNHGkmWOn7byEUm7neMH+aBEMEYRkSv4ip3GaHNHdBvKeJ4NHpEf/340YRQe7EDL
+         nTJclFNaQTm0qZlcFcZa5MJli15sh/NMDSCYX+F6SFgAcbOzZ8MUcFyt9jcGlpBr0+tS
+         fPvw==
+X-Forwarded-Encrypted: i=1; AL+hErG/TKoYnGEIE8Qkt2216Uribi84mXFZRt+uFzzi1HP8mACCrDr1Aqy/VrrbtpWhnCY0pJiEJ8LCwmp4538=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvpUffBIDN6df9YyOfOHGU4mDcP0dI6IGF1cM+6prm4TBfHCMG
+	DhFKG2YDboC5Ff9ZZCA3CG+FYj+tiDbWRH2Dhkw6TPg9TPbdx10YIokIyhWjNcrwKDGmHoN4spQ
+	4L29Wp4L+eu3iuO7JFaDobzueMjGbNY4=
+X-Gm-Gg: AZFdTZcwqvcxtlSjAiRv+n4iXz+Lq1avePCyraqobdwYn2XNILE4+M7c9rzi5xhoBqJ
+	FsAO8Nfd5jTP4L/LYrRm4aiRQWYrb8PkHKMX4VzJ3sHMlQPCWzSP3aRkRaAQP1wac7nf12GYrSH
+	alzFFQxBWKDzgnFUn0VcdZ21YASV9eK9GTjJ01yYFwbkzeaVG44GU0ksbhAGkGlVpuhOFI6Ht8w
+	xLl2ZuUrzbNrEeAeVbPphWv0Z0HmUFq7FaYqdtxIFpz/aNBdxDkGyyuRXbMAK9D7bkN2bonuFgi
+	pAQpiqIIAlrkuAzhe3NEfSNnMmqaYqtvt3gOTkkTCVEi3BVQBu4Ww9oDO/HKqmVE9zb/Td9HuL5
+	0GrAgB74RKxdMTbBWfpSt5qZN93kvFPx4AWavlRU82F2MhAWuCgZldup6Y4AX4z5vjfYi0rm//i
+	a1aKJjBAw5iiGXlbBayIJMpIraOPA/F8piu+MdBXcCArwD11VAScH8ZlwNMhGD64UFUaGMgU28W
+	PpGYJFF5ySfXBoMFhac0IPW8I8ZDnYqn5FdDQwsDqPLGQw5SChiVxweNerjXYY7M5s7CZSs+Ovw
+	U/b/AbUMU66uGqNGFg==
+X-Received: by 2002:a05:6512:6203:b0:5c3:99e3:900c with SMTP id
+ 2adb3069b0e04-5c399e390ecmr1193676e87.3.1796662752652; Mon, 07 Dec 2026
+ 08:59:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,151 +107,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-19-50b3bea13c96@gmail.com>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
-In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- mfd@lists.linux.dev, devicetree@vger.kernel.org
-X-Mailer: b4 0.15.2
+References: <20261112185748.8877-1-da.gomez@kernel.org> <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
+In-Reply-To: <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 7 Dec 2026 17:59:01 +0100
+X-Gm-Features: Aa3M54r-wdpvWN4lGpCsYi9dbxOzzEa4qcovoexXcq-JFCaFofej-_a7W2zYduY
+Message-ID: <CANiq72mMjSgSDCZRTRayyjbvvxQg9WrEPnks5ksiOzqvXbfcjw@mail.gmail.com>
+Subject: Re: [GIT PULL] Rust XArray for v7.5
+To: Daniel Gomez <da.gomez@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Julia Lawall <Julia.Lawall@inria.fr>, 
+	Corinn Tiffany <corinn.tiffany@inria.fr>, "Liam R. Howlett" <liam@infradead.org>, 
+	Philipp Stanner <pstanner@redhat.com>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Samsung GOST <gost.dev@samsung.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add support for the clock gates of the two MT6895 video encoder blocks,
-vencsys and vencsys_c1. These gates enable their clock when the bit is
-set. The gate registers can only be accessed while the VEN power domain
-of the block is on, so use runtime PM.
+On Mon, Dec 7, 2026 at 10:33=E2=80=AFAM Daniel Gomez <da.gomez@kernel.org> =
+wrote:
+>
+> Would you mind picking this up for the next merge window? It has been in
+> next for over a month with just minor conflicts with other trees.
 
-Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
----
- drivers/clk/mediatek/Kconfig           |  7 +++
- drivers/clk/mediatek/Makefile          |  1 +
- drivers/clk/mediatek/clk-mt6895-venc.c | 80 ++++++++++++++++++++++++++++++++++
- 3 files changed, 88 insertions(+)
+Perhaps Matthew does (which I think would be ideal), since there is
+still more than a week until the merge window.
 
-diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index f451d5a713af..9e2488b23b97 100644
---- a/drivers/clk/mediatek/Kconfig
-+++ b/drivers/clk/mediatek/Kconfig
-@@ -446,6 +446,13 @@ config COMMON_CLK_MT6895_VDECSYS
- 	help
- 	  This driver supports MediaTek MT6895 video decoder clocks.
- 
-+config COMMON_CLK_MT6895_VENCSYS
-+	tristate "Clock driver for MediaTek MT6895 vencsys"
-+	depends on COMMON_CLK_MT6895
-+	default COMMON_CLK_MT6895
-+	help
-+	  This driver supports MediaTek MT6895 video encoder clocks.
-+
- config COMMON_CLK_MT7622
- 	tristate "Clock driver for MediaTek MT7622"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
-diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index 504f1be13768..23976df49b5e 100644
---- a/drivers/clk/mediatek/Makefile
-+++ b/drivers/clk/mediatek/Makefile
-@@ -46,6 +46,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895_MFGCFG) += clk-mt6895-mfg.o
- obj-$(CONFIG_COMMON_CLK_MT6895_MMSYS) += clk-mt6895-mminfra.o clk-mt6895-mmsys.o
- obj-$(CONFIG_COMMON_CLK_MT6895_UFSSYS) += clk-mt6895-ufs.o
- obj-$(CONFIG_COMMON_CLK_MT6895_VDECSYS) += clk-mt6895-vdec.o
-+obj-$(CONFIG_COMMON_CLK_MT6895_VENCSYS) += clk-mt6895-venc.o
- obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
- obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
- obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
-diff --git a/drivers/clk/mediatek/clk-mt6895-venc.c b/drivers/clk/mediatek/clk-mt6895-venc.c
-new file mode 100644
-index 000000000000..1639993423c6
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-venc.c
-@@ -0,0 +1,80 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2021 MediaTek Inc.
-+ * Author: Ren-Ting Wang <ren-ting.wang@mediatek.com>
-+ * Copyright (c) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
-+ */
-+#include <dt-bindings/clock/mediatek,mt6895-clock.h>
-+
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-gate.h"
-+#include "clk-mtk.h"
-+
-+static const struct mtk_gate_regs venc_cg_regs = {
-+	.set_ofs = 0x4,
-+	.clr_ofs = 0x8,
-+	.sta_ofs = 0x0,
-+};
-+
-+#define GATE_VENC(_id, _name, _parent, _shift)				\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &venc_cg_regs, _shift,	\
-+		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
-+
-+static const struct mtk_gate venc_clks[] = {
-+	GATE_VENC(CLK_VEN1_CKE0_LARB, "ven1_cke0_larb", "venc_sel", 0),
-+	GATE_VENC(CLK_VEN1_CKE1_VENC, "ven1_cke1_venc", "venc_sel", 4),
-+	GATE_VENC(CLK_VEN1_CKE2_JPGENC, "ven1_cke2_jpgenc", "venc_sel", 8),
-+	GATE_VENC(CLK_VEN1_CKE3_JPGDEC, "ven1_cke3_jpgdec", "venc_sel", 12),
-+	GATE_VENC(CLK_VEN1_CKE4_JPGDEC_C1, "ven1_cke4_jpgdec_c1",
-+		  "venc_sel", 16),
-+	GATE_VENC(CLK_VEN1_CKE5_GALS, "ven1_cke5_gals", "venc_sel", 28),
-+	GATE_VENC(CLK_VEN1_CKE6_GALS_SRAM, "ven1_cke6_gals_sram",
-+		  "venc_sel", 31),
-+};
-+
-+static const struct mtk_gate venc_c1_clks[] = {
-+	GATE_VENC(CLK_VEN2_CKE0_LARB, "ven2_cke0_larb", "venc_sel", 0),
-+	GATE_VENC(CLK_VEN2_CKE1_VENC, "ven2_cke1_venc", "venc_sel", 4),
-+	GATE_VENC(CLK_VEN2_CKE2_JPGENC, "ven2_cke2_jpgenc", "venc_sel", 8),
-+	GATE_VENC(CLK_VEN2_CKE3_JPGDEC, "ven2_cke3_jpgdec", "venc_sel", 12),
-+	GATE_VENC(CLK_VEN2_CKE4_JPGDEC_C1, "ven2_cke4_jpgdec_c1",
-+		  "venc_sel", 16),
-+	GATE_VENC(CLK_VEN2_CKE5_GALS, "ven2_cke5_gals", "venc_sel", 28),
-+	GATE_VENC(CLK_VEN2_CKE6_GALS_SRAM, "ven2_cke6_gals_sram",
-+		  "venc_sel", 31),
-+};
-+
-+static const struct mtk_clk_desc venc_desc = {
-+	.clks = venc_clks,
-+	.num_clks = ARRAY_SIZE(venc_clks),
-+	.need_runtime_pm = true,
-+};
-+
-+static const struct mtk_clk_desc venc_c1_desc = {
-+	.clks = venc_c1_clks,
-+	.num_clks = ARRAY_SIZE(venc_c1_clks),
-+	.need_runtime_pm = true,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6895_venc[] = {
-+	{ .compatible = "mediatek,mt6895-vencsys", .data = &venc_desc },
-+	{ .compatible = "mediatek,mt6895-vencsys-c1", .data = &venc_c1_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_venc);
-+
-+static struct platform_driver clk_mt6895_venc_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6895-venc",
-+		.of_match_table = of_match_clk_mt6895_venc,
-+	},
-+};
-+module_platform_driver(clk_mt6895_venc_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6895 vencsys clocks driver");
-+MODULE_LICENSE("GPL");
+So I will wait and put it on top of everything else I will send if
+Matthew hasn't picked it up.
 
--- 
-2.56.1
-
+Cheers,
+Miguel
