@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632257;
-	b=PHK7L6itDE+gerue+JvAssaYx1RACd1tSjIUeURPDy9DV+60UQjoW+PABW3OCuMVPaV9
-	 a4TOpx2zFu4yI0oln8Ty/Whx6MIyKlAkdLpxfHj29vbxaFpkGJgEztLW9ppllu1wMKplJ
-	 BTJHQgafxDqsbznJaZO7MC9kcftkUw0TCPrvfQo4HqYZu4KEyR4mOgRnwRTPt7XIiWKVQ
-	 ZVpY2WJz2jYzegY/U37XSjgoOXfTz2f9+bzb2I/CwtVPy7Y/J7VqB+L4bBWef2Fm+hJxq
-	 5F454t56YaeE1BT1hNmv2Lpx8+H+ZJIQQymVccRrkON2YO/N58ohl1Jjvtvo2HOOxCQ==
+	t=1796632276;
+	b=g8BysTSbiURTuLtBrwPbbk+L48ZLQsw8T4axAz8QUFVA+2xRfL1o+oDq7nVHHBkGb58N
+	 VHYpS6TcQpznYQl/SgaYcijdWKAeTf7OkkZiy4wtRaapXNDZ6RgHllHWrU+GzoeD+Y+KF
+	 lVSWcvXmX2pUqD4AR7rUKpRRODmlLjwqRZZ6jYwqte4TQoKby3txKso3o5eDd+hzPhezO
+	 7l5ryAYnHWQZGTSpb0ZU45DKU3PMkmSDCIOgDW1LcMKGwNtBN1IjdiWcIc5jt8Liobl8f
+	 CJC5AtU3NcN65Xrj+/u2HCju4BEhaZVTPqN1NnMH2rAvWrll8Sq09gZN2I3oUoBZDVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632257;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=nStotUHskU0N/W15DpOmNPF0zp5vPsf79KdKtlTyNbk=;
-	b=Hl1ZGKYkbgLl5IGUSmoiFINLXf6syn1rvkwVJ+Das+hiQXrxnySrG7VkJ2KyT3ukeGLy
-	 dAXUOH8RLhMx9GREhefkwHopuF07RG2b1CEWoVzwvd9p1VTnkVVY4lvwElCK7MEXFisXn
-	 4nzPAJJtA+XH3cZ+Ts0kiXjaQocWreag71vyN3w5pY2vUYnzlnwZ8yw18OxhUbb5Auv4H
-	 Jb3z8GN+1FaRWWFiGG/jYH9frA98jI07YnIKsZjMUrcWgfXDeuFp95FvL8je9gqHTQazp
-	 gYjhc7MgvFgY2QTDDonWqyDslrqCA5pYoFRf7o3lMg24viDfLOFYScGMxRSo6IjP8PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QmpXuBbQQo69gzcKFMxEX/6UjiLkhMJzNrE1kHbt+5o=;
+	b=0TanbMxx1yLwuUABduyTSiKRq7xg4aFNa0ZJnGjwyh5dp1+uLu9ZqJd4G2KG3/Y4N4Pt
+	 zYsfb4htCqseEOgAop6GMe7uhC0EEaZheQaVakU2qS9+nqKCPG19JZ+aVcm48yeb0nZ6u
+	 3slI15/apWyRN8A5XGCgMtbdJpg6HKVstzhkNaJjUk8l5+phWzB8AoRn8CbBESQ0xqzVQ
+	 C++b2ZcpmKTRIvICHStXhAINknl9hT7TDQtDzrKyEfNEkKEDr2TaQ32oW83ka7FQOIAhf
+	 cB0t519O5ZhXGph7LrCOhMtrO5mnsTwpQ1UrwNnb1ZakwNGJXwkUyBKqjyJUO4C5dfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbHmnihR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ja7kc3HC;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16A9606A31D;
-	Mon,  7 Dec 2026 08:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6855606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:31:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6855606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbHmnihR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468101F00A07;
-	Mon,  7 Dec 2026 08:30:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632257;
-	bh=nStotUHskU0N/W15DpOmNPF0zp5vPsf79KdKtlTyNbk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VbHmnihRIH9rdec1ls0wy8P1axFnaamHdGyrk3FVOx//k1k0r8mb6ArlOHh6qB1Vx
-	 kNbt2sdfPaC/IScH35Q+8yOFASU12gf8o4QLJjM4CcSbKDil8SHgiIJJrsMT+QJMH0
-	 K5WMqgvkDfttSICnDLaXUl7dJkS6Xh6C92K4pVjxKY0zYPoVR1LZ7v5f8ocNnlHV3D
-	 6xxcqY+HP/WIFg55MAA+C0/QbSDNRCPKiEMLmxZ323XNBs0Y+oY260M+3I198NI4J1
-	 pMPMo0twUmI8JOS20L64XFYpe57kQTrJfw87lD2nk8HlOYzrlsN79zpaIap3W7vGgK
-	 6ic6qqpAxNwYA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaU7a-000000081Tz-3KJp;
-	Mon, 07 Dec 2026 08:30:54 +0000
-Date: Mon, 07 Dec 2026 08:30:54 +0000
-Message-ID: <86ik15wkzl.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Steffen Eiden <seiden@linux.ibm.com>
-Cc: Andreas Grapentin <gra@linux.ibm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Friedrich Welter <fritz@linux.ibm.com>,
-	Gautam Gala <ggala@linux.ibm.com>,
-	Hariharan Mari <hari55@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Nico Boehr <nrb@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org
-Subject: Re: [PATCH 01/12] arm64: Prepare for sharing with s390
-In-Reply-To: <20261207081950.20120-A-seiden@linux.ibm.com>
-References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
-	<20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
-	<86y0a5wb3y.wl-maz@kernel.org>
-	<axKh9IVloSuL1wbT@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
-	<87fqwbo9ts.wl-maz@kernel.org>
-	<20261207081950.20120-A-seiden@linux.ibm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ja7kc3HC
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1748312f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:31:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796632273; x=1797237073; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QmpXuBbQQo69gzcKFMxEX/6UjiLkhMJzNrE1kHbt+5o=;
+        b=ja7kc3HCIuqf5yrB4zKHkdfpRMG/1OP/A0m56ENDpGZ9GJSQa1TdmByKx2SgwvrOwM
+         L+rZJD0Vs9ms5OpcuqWvzg/PLAG5IIkhvErI8v/zE38BCrBjtEX6KO+TO6iNUMiyqXS7
+         /36Ehzx82tJ0c7Zp+5wfO/5KhgaQfzCOjU1DuGZbNSSYCUN0alcq/v+YpJFIHIQ0PlsN
+         HwTxx2F92BsgzQjphSscWJDWbCEcYfzrFYaFFC2LIA0TPwbqzVX9tK/Eqcm23rST3Usv
+         NEjSGjZhHYAJg3+oKOYEKUyTq4RUjnCxosHhNAqWztU8aOxMsPrFKR9Oa+vhz0jFzsq3
+         We3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796632273; x=1797237073;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QmpXuBbQQo69gzcKFMxEX/6UjiLkhMJzNrE1kHbt+5o=;
+        b=c3XhfkWE5ctJv0KIKicK1FnPlYFNtDGnrRQX0ljHZpybTo9if5XYmdmbAgzvszZmqx
+         cXKosYiqzUnjqbYwep7g1vO2meVbvZraqEYCSUE3rdVhTwpRKEf78MMesuixVo8OvdqX
+         nuNrgcb3tPWb5HTYuv8KjsAoIJKEEjITi06vS4fsRKPzZmkvkiXV07sdLxh0w5aqwYry
+         nfa/9opPrysvCDuNH1a8F8ZVZYSTPOUv4cEhfFXPkZmLreRCNqH+tN95KVU94aJJU1pW
+         zgoioKsjj57fGLw6KIZIIhdYDTJhsygNr6iBMMORIDfxUxNIKiKVegBHIKfSvf2ZjcAq
+         GR3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGdBgOBzv7P19VVSjODTJhBZ8IGgyRVJo6vInQ+jKJm51QnNEzwQkV/y6Wsz0EGz0+3DjvBcq52uL1Ph4M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0M0zpCJZp82Wa4HY7mjiuLEov9/2R/4YY4EirA03K7wRNYZPk
+	h1RR8Q4ZVSkxdtQLlhFY7ngLeuV4i20xvInsu8jZDtSi9dVY8voLQa0pPswCmVi5Ye8=
+X-Gm-Gg: AZFdTZeVjGfi2EFs5udssdE0W5qnTsiaV8coeRAsAUm4b/4hgUXoNDA/up8XEFteKzb
+	B9ob/AmWJA4ieqHsNwkL42z85/0Tg4uf03ME5ledZy7Pn1V+URi3gDu54Vzyy40haHVSqXPZuol
+	1jnK3UIvs2MmFybMZn5kUsgEKZ0X8ppTWLKvY/w0yL8LiNM8bMYJQjV6q4CSeXeP9+T5EeBBFHX
+	XquLHBNscvXBjQ2iU6WxPQfmHIc+Er4/adZilo0QccgQzQAcptBNbZNlwSpfbc67MIYfTSKBgRT
+	x6gbxuBc46Fd+h2Z9GZL9vIHrP6797bvuSjaudLWqOUmxIZE7EzPKsjsX22fcr0LXywwK4fonas
+	wiNQ+rdZiBsxMhxGkPZuCW3/tUTs/RRvRsVu3Z/Z16tUD/FTPya+ANV+P3wlatlyzx3/7wP7Ysf
+	0IberBoODZdAsyZUmw5xiMqsFMGGnvefWukBcGjAggiBgQWPpNr7Y0EB8VjM3Q9PP857wsCAso8
+	ba2xB2TR+CeowXoZeI6jOjIWCQOQRSQ/Jtcq+HnPpkggpgS9hIOLuFj87owfUt6j/ivOIt5nEdC
+	TMSLVaKNtFIklIz6BnYqVNwp3hXh+EPu53BziyB6tzVYjzSYfvbRui+nDNO9CThpiz8FAv2vbMX
+	4j6y46jxep/IVaC68CGfqU5Tyutk=
+X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr19982448f8f.33.1796632272987;
+        Mon, 07 Dec 2026 00:31:12 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:d450:3fe:c800:52b4? ([2a01:e0a:106d:1080:d450:3fe:c800:52b4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb80sm23406623f8f.36.2026.12.07.00.31.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 00:31:12 -0800 (PST)
+Message-ID: <64514cc4-5f34-4cb5-b7ed-fcedad0bbff7@linaro.org>
+Date: Mon, 7 Dec 2026 09:31:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,137 +92,105 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, gra@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v8 0/5] iio: adc: add support for the MAX34417
+ Four-Channel High Dynamic Range Power Accumulator
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Michael Hennerich <Michael.Hennerich@analog.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com,
+ linux-doc@vger.kernel.org, Conor Dooley <conor.dooley@microchip.com>,
+ Marius Cristea <marius.cristea@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
+ <20261205224220.26f7fed2@jic23-hlaptop>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261205224220.26f7fed2@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, 07 Dec 2026 08:19:50 +0000,
-Steffen Eiden <seiden@linux.ibm.com> wrote:
+On 12/5/26 23:42, Jonathan Cameron wrote:
+> On Mon, 30 Nov 2026 17:30:34 +0100
+> Neil Armstrong <neil.armstrong@linaro.org> wrote:
 > 
-> On Sat, Dec 05, 2026 at 06:34:39PM +0000, Marc Zyngier wrote:
-> > On Fri, 04 Dec 2026 11:27:55 +0000,
-> > Andreas Grapentin <gra@linux.ibm.com> wrote:
-> > > 
-> > > On Dec 04 26, Marc Zyngier wrote:
-> > > > On Wed, 02 Dec 2026 14:11:39 +0000,
-> > > > Steffen Eiden <seiden@linux.ibm.com> wrote:
-> > > > > 
-> > > > > Add s390 guards for arm headers which reside in include/kvm. This allows
-> > > > > s390 to use headers placed in its arch include/arm64/ .
-> > > > 
-> > > > As I said in my reply to another patch, this isn't an acceptable
-> > > > outcome. If you are taking the full include file, you take it all,
-> > > > without s390 stuff in it.
-> > > > 
-> > > > > diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
-> > > > > index 2df152207ccd..5ce4c2d43f9a 100644
-> > > > > --- a/include/kvm/arm_hypercalls.h
-> > > > > +++ b/include/kvm/arm_hypercalls.h
-> > > > > @@ -4,7 +4,10 @@
-> > > > >  #ifndef __KVM_ARM_HYPERCALLS_H
-> > > > >  #define __KVM_ARM_HYPERCALLS_H>
-> > > > >
-> > > > > +/* s390 provides its own header view */
-> > > > > +#ifndef __s390__
-> > > > >  #include <asm/kvm_emulate.h>
-> > > > > +#endif // !__s390__
-> > > > >
-> > > > >  int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
-> > > >  
-> > > > The real question really is: why can't this directly target your own
-> > > > version of kvm_emulate.h? My hunch is that the problem is in the
-> > > > generated path:
-> > > > 
-> > > > $ find . -name kvm_emulate.h | grep arm64
-> > > > ./arch/s390/include/arm64/kvm_emulate.h
-> > > > ./arch/arm64/include/asm/kvm_emulate.h
-> > > > 
-> > > > Shouldn't the s390 path be arch/s390/include/arm64/asm/kvm_emulate.h
-> > > > so that <asm/kvm_emulate.h> reaches the correct file?
-> > > 
-> > > We tried this initially, but there were examples where a header with the
-> > > path ./arch/s390/include/asm/foo.h already exists, which would shadow
-> > > the generated header during compile time.
-> > > 
-> > > We tried to solve this with a bunch of unholy trickery in the include
-> > > paths, but in the end we settled for rewriting all the asm/ includes to
-> > > arm64/ during processing of the shared headers to separate the
-> > > namespaces cleanly.
-> > > 
-> > > The fallout of this decision is that actually verbatim shared headers
-> > > now disagree in their view of the include path.
-> > 
-> > There seem to be a pretty simple solution to this conundrum, in the
-> > form of a symbolic link. See the hack below, which allows me to build
-> > the kvms390/sea branch without any __s390__ horror.
-> >
-> 
-> Yes I thought about symlinking as well but on a per file base but this
-> gerneral approach should also work. At least it is better than poisinig
-> arm code with __s390__. I agree with that. If-defing at this position is
-> more like a hack.
-> 
-> I'll evaluate this approach and add your patch to the series if
-> feasible.
+>> The MAX34417 is a specialized current and voltage monitor used to
+>> determine power consumption of portable systems. The driver supports
+>> getting the channels voltage, average power and accumulated average
+>> power and energy over an I2C/SMBUS serial interface.
+>>
+>> The MAX34417 datasheet only specified on how to calculate the
+>> accumulated average power, but with the Sample Per Second rate
+>> we can easily get accumulated Energy in Joules.
+>>
+>> By default the IIO driver only supports single-shot Voltage
+>> and Power sensing, but the accumulation can be enabled by
+>> enabling the Energy IIO channel which then enables the
+>> Continuous Accumulation Mode.
+>>
+>> The counter is common to all channels, so when reading a single
+>> channel we will copy all accumulators to registers, so in order
+>> to permit reading individual channels we must accumulate the
+>> other channels in the driver when Continuous Accumulation Mode
+>> is enabled.
+>>
+>> The get_unaligned_be56() helper is added since we effectly
+>> get an unaligned 56bit value from the HW.
+>>
+>> While Analog Devices originally provided an HWMON driver for this
+>> IC, using IIO makes much more sense because it provides
+>> much more flexibility to support getting the power values
+>> and will make it easier to support trigger to dump all
+>> channels in a single shot and then support the Bulk Update
+>> feature to update all MAX34417 on the same bus via the
+>> trigger mechanism.
+>>
+>> The v3 implementation has been completely revised since
+>> v1/v2 to better match the capabilities of the MAX34417.
+>>
+>> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Applied to the testing branch of iio.git, so lined up for next merge
+> window.  Make sure to check out the minor things Sashiko called out
+> and send patches on top if they makes sense,
 
-Thanks. If you do, can you please fix the commit message as below?
+Ack, thanks.
+
+Neil
 
 > 
-> > Or is there another set of nasty stuff lurking somewhere else?
-> >
+> Thanks,
 > 
-> I did not smell anything nasty yet.
-> 
-> > Thanks,
-> > 
-> > 	M.
-> > 
-> > From cf64943fbd34b626d748b1fd101dbaf872bd1bb9 Mon Sep 17 00:00:00 2001
-> > From: Marc Zyngier <maz@kernel.org>
-> > Date: Sat, 5 Dec 2026 18:12:31 +0000
-> > Subject: [PATCH] KVM: s390: arm64: Allow asm/foo.h directives in inherited
-> >  arm64 code
-> > 
-> > Make sure that:
-> > 
-> > - arch/arm64/include/arm64 is in include path for code inherited
-> >   from arm64
-> > 
-> > - asm/foo.h can be located in arch/arm64/include/arm64 by having
-> >   an "asm" symlink pointing to that same directory
+> Jonathan
 
-Believe if or not, I find it almost impossible to write arch/s390, and
-automatically revert back to arch/arm64... Please translate
-accordingly.
-
-> > 
-> > This ensures that any foo.h include file that has is present in
-> > arch/arm64/include/arm64 can be reached using <asm/foo.h>, and
-> > avoids other unsavoury methods.
-> > 
-> 
-> This has one side effect: All files in <..>/arm64/ can be reached
-> directly. IMO tolerable, but requires vigilance when adding includes to
-> use the arm64/header.h path.
-
-If you want to address that, you need a different hack:
-
-- arch/s390/include/arm64 contains stuff that is s390-specific
-
-- arch/s390/include/arm64/asm contains stuff that is a "rewrite" of an
-  existing arm64 file
-
-Yes, the distinction is extremely subtle, and I'm not sure I grasp it
-myself. More coffee needed.
-
-In any case, I hope this paves the way for something more manageable.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
