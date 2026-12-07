@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660253;
-	b=Q44rm0KCq+ObbccVdsiyEMhvQUR9nObO3NXvJ5jgipDURIvioSEz6H7gjnb6BT8AtRhi
-	 VJuoRhCo56KZdIyG1Qz8T14RZzMF2yhkCmUok5vkRB5wq9Y8KIQXAoiPswMW156bF4/Tm
-	 mz6H8r4Nm5wKn8pptreLy7IwqhIFopywX9stuHQGJWbUP586bsplUnTEgctCXBQ6VOx0q
-	 MIQLjmSApLlJ+YFVdTjAYY66KbpRTkl9pQ21GRgzBwqH36yX6rcMUWud6jxTNiC+pPCEZ
-	 K7mW4GYGb6bdGOeD0Ddq+dc+5AflPsyGNz2fUzCEQJAA8CwjR74yd61Vjy6s7LiSR4Q==
+	t=1796660254;
+	b=LUMeFaByOFLICtiwCkiETpFFqcs1kuEp7jttqKhpT9iUFFhOnwYY7L9iQKxkbzzcMH7l
+	 nEB7QIBQya0pgjBhtIM5rxA9fS+E5ZQQ0UftRAsRAaQIp7Rzu9rKfipOERDgNRaQr1JBx
+	 NsOQfWHlcWr0wc7RIjJMR6Fj/eSgxj62tz9Gz7nnjOB3+zLjt0DhiCCJUEGXM77JqIc8D
+	 xoG4NUgZh+H3J6hEeDa3wPn8klcbAJN0gu2lA5xVP0DirtX2z+TqPR8bFVhKnCuTbn/rm
+	 sN0YFR/IvApdnuBc+66EVJGql5MYxatsfwkFm5s5arrI+oj9iy5Pvep9N6XvqUXvKnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660254;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=aUvI4829nsjSjCXp5RCK0OlRl5JDlFP1Kc/K9A1zwdQ=;
-	b=p6XTDfh/rODKXcVfqChEuD19q5QSwKCd70uPUEsy1+ohNGVomoi3nbm425Nevx5loJZA
-	 RuMPSmsvO+XBtkfXqNGNoJaDtyVln+NvT4RJN8HYTzlTEFSqyFrQQQvSMsIA68ZYa9bD0
-	 UB/WLcD80PZRZ8V+Oa4RA6vWebcPDiEXMzO135nuWzDYR8ixYFrVAFqV/4Oll5UTE55IT
-	 Fb5/4/Xhg9Cta0E+7mn64P2Arwtg6Fcwjj7ZMN2c5DgE9erkJtNAatQrUqNU3jAEyh4lH
-	 9cVOF7IrjajS5+/YDBSE7X57JUb13x+Z946rXcxD1B251EtWcrycBMjFdhH2C1SydCw==
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=;
+	b=mg6LioR4B6XalxNCxbpPeANpvZwK1jejZqT1pCmdEHTIyUcaBAa4AB40T+UjHepjRno/
+	 5uXBPiPlBAeI+lXG1o1lc0xHsob8orpkmQHpI9OCT3RuKSOwQ0pB7byO0kJFkBKiKsVTI
+	 ErY/byOkHRm+hwEhH/wT/bkNC6E7K345HeQxe0nA+Ffr4XS/BABUEbsoi7SzPZc06bwV8
+	 5Qp40G0cLHD21KEV4b/eBev4Hx8ykHYjicGc+9DLXkg7iZYWq5aCXFOOPTeBdym2qAB39
+	 LcNn3cvPR4SWnWbDXDZFytpG7MfK93/kt3yvx++ENawCkjRR0307tYW0W382xpeVgvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hH3NNMNr;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IAfoGWVv;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f21Zjugm;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J7Ql+DWd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EC4606A339
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43EC4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F16606A69B
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F16606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hH3NNMNr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IAfoGWVv
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FVbv7652580
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 16:17:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f21Zjugm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J7Ql+DWd
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FVFBL750582
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 16:17:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aUvI4829nsjSjCXp5RCK0OlRl5JDlFP1Kc/K9A1zwdQ=; b=hH3NNMNrX0JW6aJc
-	xLHKEMhECE1tEYZMb9ss74CUaffjOfT32whhyWsmmuQrQ7K6xyA2NEjTzS0TbOaS
-	DHJi3LlOhWe2f3ES+XXm9gn0U7DUYLZHBy42L+6lInlT7gHc1uqeckZaUybM2dKV
-	sKQKVULfX2OvuRx9gGW2FdbuOvESvlsDK7u1WsleuZ5yyheNPMKN9aVNgLRsNDY1
-	243GbvJ+HbVSBS/fr6rT/NiKBBZhxe0zg8ZIP4KF1a8XKG/QYVjugX2vIafiDZxu
-	MoU8BQkp3EwzElIp7nR8fxUEPzcnNJNI94L+bISeG1yMxr6el+YNDO2xELSIyX6m
-	hyzMQw==
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqt1j39-1
+	665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=; b=f21Zjugm8IpFOYvP
+	rMxOp2e3z6esPk/kPPesmKD5f1XGUzESz+sQ1D6+OY12TPcaOxaYE6YJo60UBlSA
+	0NeCyTALlsSxdS787fURpQu7Tmpf3i4/34ltxAHQ+xNvVASCgU7JLOkrGgUIeID3
+	9m4AY3yRGvZ6ZGirhWLKJLhkM4JNAgEbEwuAKfix76FRd/Dvepo0YkFTa163n2aA
+	Vst1jtcEbwvjJyTwD2vbFtUYIvZ8l4ZDRiucJZTC309820h5BPegQfTPq+GfD8XR
+	haI3jw+Jb/lanVTbRsuXXAJxqus7kmI7IV0f6BPvO577rX5EkeFCqUzSqncBo9Fx
+	NQMHaw==
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8hpkt-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:17:31 +0000 (GMT)
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b50256700cso45295007b3.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:17:31 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:17:33 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4bb8bf464so46126407b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:17:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796660251; x=1797265051; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796660253; x=1797265053; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aUvI4829nsjSjCXp5RCK0OlRl5JDlFP1Kc/K9A1zwdQ=;
-        b=IAfoGWVv/L1RYcbaWvpUmwhYavRqim3YCxlIhTm4so3Av+oxBDHUYkb4Tqw2YAPxzR
-         TuMU9BKuJB5AuZjjeD9P5QXVU+2iDs2cFhcTBmIQ4FbfNsXAc/rrkmafz74agLF5Dsgs
-         EW/yzlcscoyduTBncm3H507X0FChE2xQcKJeL9x8mmmKfPdDAQJlFr41mhnvfZIkC5cd
-         48mueDwX7YyXzvgcqqC8M8tOKc6z5YRz6uccRvxEjJD8jw8GAyCkOzAPITo/XhFDe6R1
-         KFFdxaLFOMCXRvBjketALatO18qVcSsDB3QJ5FlPo8W0E8teXOwWx6tghtX0aKdPUGhK
-         5L0A==
+        bh=665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=;
+        b=J7Ql+DWdEysxf740ZcP++L48QcKC1wWv2MgG0lbfVDnh7ABzOTHzlAblqd4s0ZUKqA
+         9ybOaTaNdBxt2YGoAI2fBiPANknA2bh4LO855r8fATwnK7etC5QmIG/U70TwLTw5iA/x
+         unZZEypW4W9WreropfSEmsbAtJoUhmfR87ON9WCAX0RsaXr0Mc0KgrmXtIzIGdNi48uu
+         ppAJ5RokkHUw5/Cdqx0dB+B2OU+UvQBDt2p1mlFUFn2+dvCeCbPMCRm+C6h1IOuGV6AC
+         bRPm5Zy9TXHa6ibR5ixrSt4MWnHBS++2wPmMjJT1HDO2QIqXOQdvMp/tZqmUfRA1kjHs
+         34QQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660251; x=1797265051;
+        d=1e100.net; s=20260707; t=1796660253; x=1797265053;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aUvI4829nsjSjCXp5RCK0OlRl5JDlFP1Kc/K9A1zwdQ=;
-        b=DAy6YvlsYPt+A51DsH7oYzbTX/M5U5v6kDkHkpArJNmgjqTHk/RcoyFDdQPf/nX744
-         jXvniYujIWAmK76ChA1XLyVtrDFb+VoXErjLhpUsO+j6PsGXu6qosE30IU40zgKmTT6P
-         /qOkGpkm2RgBjhXIeIJb+EAGudSoHQ49YXbEoe0nQRqWw/Jr3UvzYeskAY7yuydCvT/S
-         b4DvhuPeaOx3JRKmtwfqXYHNFD4WlAlGkVNVX3TduOo5osrD1tZd00xg4t5XcMfi8mQm
-         ZsQ7Azsfyr3JfI11xMVijQBKAxyorOzdus9dtulnqG4dTVxHAuAGyt8aRfbWpjHeBnwO
-         9stQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHi7+hfpm5H2osHWTjP4j2ZNkOgZPj0IHulOrudXSsTiP/qfkyNT0A4D5w5mSjgcj9JfBJHp6h7Vndslg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhTEtWp0TkgxpRPpplYKDpt74p+uW2lUmua6YeOB8swVFmFxvR
-	wk83ZqDaU6o19OdIsPKOFnpgpI7kepHBW/5igc447ixF53joKcj4HZFVIWUi0u/5Y4Q+qJS+UCJ
-	jhOZE0cqig9XHqpm4LvUaNTuSFG63SYWcQghFH5mjcMzDB92rytRSe/Rdcm1LqnU+hZg=
-X-Gm-Gg: AZFdTZfb1jkQz7KPOvcjv5TNFuhVWmvu8K96ykNuErSWcQGnLbvyrMbyH1UHxphrRHg
-	OBIOwmePaJKIFGFNcxxKwjYAOuiA7dJb+xoiqPvZn8UKM+1OndqDxrhkz91sIh8B7XdMI5dLQG+
-	QuNmS0s7K+jG/fWiCiVPMkaaHsVGAuTlaOO04g6r6isY/56484F4tOXSlP6r7/jvQszlI+cFlDf
-	0thVvQBvfyek0CWeh09T3g0LMw6hycGE8KwUxGlr2pkImT0oRHEoAFzIbT7rY7buVnIzQXnmrvV
-	rooY3kriCczrQ7kUpsqscSrjDJUrZxxq65tG5pUXx0lg5IYRmS8uOlpc838oyI0dwEtKOZbzXlF
-	98fgYG2BCNm3BB75Ry0N28TcssrdN389RqTj76F3P6aSJPAxD5+7RM68=
-X-Received: by 2002:a05:690e:400b:b0:679:2c7b:de5f with SMTP id 956f58d0204a3-67f7d3a5ec5mr4501479d50.159.1796660250389;
-        Mon, 07 Dec 2026 08:17:30 -0800 (PST)
-X-Received: by 2002:a05:690e:400b:b0:679:2c7b:de5f with SMTP id 956f58d0204a3-67f7d3a5ec5mr4501460d50.159.1796660249765;
-        Mon, 07 Dec 2026 08:17:29 -0800 (PST)
+        bh=665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=;
+        b=ErR/e8crYjgX/aTjTVxOM/6DMFmLU/AuedHiIPVDUB5t2zCPZU/VotqF0L3bImhf34
+         J7/vPGzl0ObRtqM9W3Q5RKUIpHRSVTXmL2Om5gg3sznRQvql7LvpultKbYMz9v6y0TWQ
+         mqYQNO7pcyTj4Yrh1v/xLWShXQ0kMiOWqR/X8fSj234wyRXmQaw7368+5bGrUXp/IMeB
+         E60vrRjCR9y6VbFnZgXUnzMk2XqmDPUoWehHlevqFlWm++mkECQQFe1Ya1HVUmGVK4El
+         7WwcPgqTRLM04tWmhRpSqTVqHyGQycV71k/CEXB7Lrx7a43ZmL4c65xBJpHdQnb53yna
+         lxvQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZTUxqhSNFJLLYmupqd62mvucmk6ZskMxfYYIRjQEcPIVM/oBxNYx5yiizQn28LgCUn3eVOkkJjPTc60g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqlh6uViaifHz0TRK7ey+QrUJDmCcViI/ZPFaxrW6buKwXUmoG
+	OljSpKD7y6HUYHLwLyUeRNPsZqVk8XakgIXfny1X50Bx6gKWfr7fR24F2Z4pfmFa7+zRzWKWYV6
+	I/ckMqLAdgs6lKqCi9gvTADd/KBs3IclUoeuUzYrBaxmBojgNEmpZ2g+VgLc33zGsl5Y=
+X-Gm-Gg: AZFdTZd+UNoZWWegjiU5Ga7E+l9mk/+yCYTxRivWSaS7S7io28A+pVAOpy3dFUyONhd
+	ufsbTpkVBkOpmkx9noeXRNvB7p3RXquiJRE/U6o0nSZzHqT2VtJchgEJUjzS0nbu9KLzj2OU9GG
+	H9qPHtnOhaX2Uiox0LMv3SYJyK0IUODUI30Ex5zwwodudojyG3MX9sZEosoQo5rjT1Ozwbh7cXO
+	10j23aHHVD5RCRLOUXavGnX4S/COuvG/LBaDUkuQgRhDfREify9IlLnWhXf+pKtjmMChd5OEUzY
+	bcr448sYcOAOtZlR5ZzOPBS3IfRbg0+mDnzzhCH3PMY5GYtgVGB/vuJavh8fPsMXU5uZ6M43dL0
+	KEhELUf0aNUVXh8GNHMqNlYTJ9h7XANMT7Pecot3mZARRwLhMeKaI8LU=
+X-Received: by 2002:a05:690e:1185:b0:67d:c37d:331c with SMTP id 956f58d0204a3-67f7249b3f0mr4478385d50.159.1796660252446;
+        Mon, 07 Dec 2026 08:17:32 -0800 (PST)
+X-Received: by 2002:a05:690e:1185:b0:67d:c37d:331c with SMTP id 956f58d0204a3-67f7249b3f0mr4478363d50.159.1796660251762;
+        Mon, 07 Dec 2026 08:17:31 -0800 (PST)
 Received: from [127.0.1.1] ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2886f6sm319068605e9.8.2026.12.07.08.17.28
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2886f6sm319068605e9.8.2026.12.07.08.17.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:17:29 -0800 (PST)
+        Mon, 07 Dec 2026 08:17:31 -0800 (PST)
 From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 18:17:14 +0200
-Subject: [PATCH RFC 1/2] remoteproc: qcom: pas: Add a detach callback
+Date: Mon, 07 Dec 2026 18:17:15 +0200
+Subject: [PATCH RFC 2/2] remoteproc: qcom: pas: Unbind the remote
+ processors across hibernation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-1-86f0c1345aeb@oss.qualcomm.com>
+Message-Id: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-2-86f0c1345aeb@oss.qualcomm.com>
 References: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-0-86f0c1345aeb@oss.qualcomm.com>
 In-Reply-To: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-0-86f0c1345aeb@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -130,110 +131,420 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
         linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
         linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1996;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11920;
  i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
- bh=pjXK0fxAkwxD6/ohGrW60+1dcPxRc/cOZsm96zxhC0c=;
- b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrFtwU++jj2jBUAEzD8jFoFtMhQwNC89wD/zdul
- Zfd66StzmeJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxbcFAAKCRAbX0TJAJUV
- Vh2NEACzKRWIMgxDUpJtJ6k12kxyZUKUwxBBpJgeC55IIgyO4o4JKtMRnp9hihoTFzZ05Dyl19v
- R8foi8PYGoe+iJniOuZXcTSGMz2oS1KEUeS7Ktww0a7MhuDeh9TqF5MQNkWBRV6rPdO+6LI2HBa
- kaK9w/l+8SXdEjE1OtjOfgbHkVguRaZ8PtiGduAS1dCXotDsbduZIF+EvNDdAIM8IuNzeVbQSoz
- yw7vwBtRQjxTBNgZu0HJ+H4xoFZ9hMWrEZrmLwrLBJ4yd8GMSjfJrppOFStwolMpATb46k75qIz
- Eh8adwHpYgfs5iSqMnYM6trikwcrCUkooICqgTI2u6xLqT/FXERGkVEhYWfPM/rPIZLP7wUCQQw
- FpVmxAveKwUZSG9Genc1kyKfWE77geEx0Z6bdfbpryLit3sFRPG3sOTT98Dpvqia/7vX8ilNJTc
- pE3a1gob1kqjR0Qt1HCaq7UCoFXkLmv9dqCQ1ewTRaFLwfhsYDQgqNTzVWjD3MOkxUgt+5IQXvd
- 4f13s83j5MENbqJPtKtppxY6tB683E+Iq45kQCWrf/L5SKpOgVRJzrqYCcA7yqOZoDba4GDRwzG
- c1neOBQUd6n758wca3pD7xZ5CFdlHNqFDO3dzHR3J4lqKSDpDJRku2baOPLRq4RYJEO2VxlkumU
- m+jtX6PCQ3/smmg==
+ bh=0q87SeMKNFFOL+4NvUxYaMpqBPReS0uiF4x0/bt8cDs=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrFtwVhyIcDoLWYcHO0sNoCZkROJyl8yUE02BKc
+ jAvbmdtr3eJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxbcFQAKCRAbX0TJAJUV
+ VhJpEADB5Tgrd8OYF2lLy2XCQ55JVgB39obFsLQUK25bPRBR7wWevWm+VoKN7WwzhHg/j+wTCoU
+ j2H6ITJk6Oqs8cccD+Kq5Aebnegs1z09x70M1tWJNV9Ual0bnUi3lCCApPCDW4CyBvs6L8ytOmR
+ 8ZUnpF7Oi3CA/rCmQ3WdaFUCwSLU5K3jI5ovA6Os22uLQ/FLsNzgKy5fTeLZgilbqNEhd/RMmOG
+ /Ojd5f2k9En3X3Q/M8Vx7nK/y+du+uJNjgyCkvohi1F/0NQO9R579RXACT2jZd30zNJFxBk9V5+
+ hSekmsW6M7AxdsoIWhHqOckfJStT0rsa1mofbuwU65CMz/sBX4mdgO8DyYzoeKKZepZKWuz+Kkl
+ QINd5thY2ROnJ2J4+URxIp/hfHF770KS6y9/9D+EchI1076r/v7VWgtMX1xRXA1nf1kV60fu3wO
+ 3TwSGAjqf9wdUqEaOxDzJOpIkbRdorEiPcdvIOactZNtTDLg3ofi/1FUcEjRkgkaWCi0TWTWd6n
+ iGi3e3IhficH2b6soPO6Q8b2zlv4d5YTxLJwbJk3k7LBAxPv2RbQXdJIEc2UqTfDeULYHvMhCC3
+ psvpJwx4NpMWLQKxP2YmGE+PHftTr1k284/XVT4Znc4ZfQW45oXQBZnf8s43wovCY7gcTmTRPne
+ k+CHmW5YbGmHc/w==
 X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
  fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NCBTYWx0ZWRfXzxG5+m1dasL8
- SnZvjwEMOatpPIWoMD9EsTxVv4c9Yfe1mvkolgPbciQvGNBNfh9oippkVK5v6IOXI8qhxPHfHmm
- 6mWyXmB2efi69EL9RcbDWIs1nElJQGY=
-X-Proofpoint-GUID: HEWmkhhIGzoWXuKhCgEvDtoFHH5Cx9rX
-X-Proofpoint-ORIG-GUID: HEWmkhhIGzoWXuKhCgEvDtoFHH5Cx9rX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NCBTYWx0ZWRfX8apGPSG6uNSq
- 8rTtEZBl3+NYxJ4UYZ7ajoQcz8XSFksCV2iEMLSHHgCm0qA04WzE53hyWGZEsbsYD6IrAmwXPyX
- evUafso02xZ2gwWsEpob+dHe5h/H0QVznhreONjAGdLq9JOnfVX/QF7yajX2DpUo1oiHP76TbxB
- K86MYwLK7XIBg0eXQ/3Ly5Rw58f7Jh95EyzgVMMRVVmWLRZoKPrPQBNMwWOoeh6ej9RXNYFHdrv
- 1Fn8i422yBJ9nVpwYZcdI1rfzZfF63KElJuwF8TUdddq0MmWCofXT+5PuwVaooV4+zUMt+tHjnx
- w6DTkT10D7rx/sMx1JbNjzEaBedqGnm3U6IJP0NOpLpOs0iOXhowjQaB0VKmwQYm2wcf4XwVVYe
- tBUsxAGDqo46zjEmzFniMu5/3jF6kfpP2UnY2KKYBaxAJ9ZjEkEUYfX29fE5OWnqQikgciKUWpG
- YOpRB8ZSq1EkwwbeFAw==
-X-Authority-Analysis: v=2.4 cv=OdoNnRTY c=1 sm=1 tr=0 ts=6b16dc1b cx=c_pps
- a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=SpMlU7X97J/MInrigadoqw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NCBTYWx0ZWRfXzXEV5B1bcuQs
+ 23A8LcTjNl4/5N6MuwnGOeevPzgfR6uj960SGrg80oIMG6ZLbBvfnBSPpSG85AXqAjkKOrv5MmX
+ BhbMVPMirSw/xgMhg5KmHxb1JPmymz4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NCBTYWx0ZWRfX5UzFhpY8jKm3
+ 0kga+T9JLs7lRxZrvf37z3R0AxSOgwwU+EKnKcortN5ACI2Qm2Xj2yDGXy05zrhxytnmXkU37aF
+ 0tNzw0y2oz3lF/mycBEWVyhwyRn8NavJzBRzpO3GC4dLInqkcMsk2t0yAbdAZuCoKS4WoejirCR
+ /+8+8gMt7YoqHef5Zol+Y/xAAk1r9r1vTfEB5ZO33w4KD7nX88oAs32W2mkcrwz39vteQQQjkeD
+ kpgIw0DRmAfLb1C1qEBRzK9D0qahiVouLrlEONMhY0sBOcZIY6Z5jyjvsF3DkZthjHyT3KxmnoV
+ s4NvC3K/h+TCCZI7j2b4i413IkkfU/i3TUkNfi2kODI/V++vZ7ctfR1/sd+sr0F1tj7AzubSKCZ
+ nDZzOWbjRTNsaSZhGMrCyMjJK988pug8w5tCDWJeZ+hHEftjLxTnZTly6eVKt1H690FKm1YE4UM
+ 0ZT7/kytVEjAtBAF4vQ==
+X-Proofpoint-GUID: B7M-tgZ65ovUoVtsIGt0KbCXAxMxwgCL
+X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16dc1d cx=c_pps
+ a=0mLRTIufkjop4KoA/9S1MA==:117 a=SpMlU7X97J/MInrigadoqw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=7z6prjMRDAWq1reYcX4A:9 a=QEXdDO2ut3YA:10
- a=kLokIza1BN8a-hAJ3hfR:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=5Ucdq84sWb-xOUiTCboA:9 a=QEXdDO2ut3YA:10
+ a=WgItmB6HBUc_1uVUp3mg:22
+X-Proofpoint-ORIG-GUID: B7M-tgZ65ovUoVtsIGt0KbCXAxMxwgCL
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015
- spamscore=0 priorityscore=1501 bulkscore=0 impostorscore=0 malwarescore=0
+ spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070054
 
-The remote processors the bootloader has started, like the SoCCP on
-Glymur, are attached to at probe, but there is no way to let go of them
-again without stopping them, which needs firmware the kernel may not
-have.
+A hibernation image is restored after a power cycle, by a kernel that
+may have started or attached to the remote processors itself. Neither
+the processors nor the shared memory, smp2p and GLINK state they use
+match what the image remembers, so the restored kernel cannot talk to
+them, and cannot stop them either:
 
-Add a detach callback. The remote processor keeps running, only the
-watchdog and fatal interrupts must no longer be treated as a crash of a
-processor we are attached to.
+  qcom_q6v5_pas d00000.remoteproc: fatal error received: xport_smem.c:709:Assertion 0 failed
 
-Note that a remote processor does not reset its end of the GLINK
-transport on a detach, so attaching to it again only works after it has
-been restarted, for example after a power cycle.
+Make sure a hibernation image holds no session with a remote processor.
+Before the image is created, and before the kernel that loads an image
+jumps into it, unbind the remote processors. The ones we attached to
+are detached from by the remove callback rather than stopped, once the
+devices depending on them are unbound, so that they keep running. Once
+the restored kernel runs again, or if the hibernation or restore fails,
+bind them again.
+
+If a remote processor cannot be detached from, or the devices to bind
+again cannot be remembered, give up on the hibernation. A remote
+processor that probes while the others are unbound is not bound, it is
+probed again once the hibernation is over.
+
+Unbinding rather than just stopping them matters for the devices that
+depend on what a remote processor provides. fw_devlink makes the
+remote processor the supplier of the consumers of nodes below it, like
+the LPASS macros using the clocks of the ADSP, as those nodes only get
+devices once the remote processor runs. Stopping the ADSP alone takes
+those clocks away from under the macros and resets the machine, while
+unbinding it unbinds the macros first and probes them again once it is
+bound again.
+
+The kernel that loads the image must not have attached to a remote
+processor that it cannot restart, as that processor will not accept a
+new GLINK session afterwards. For the same reason, a hibernation that
+is given up on after the remote processors were unbound leaves such a
+processor unusable until the next boot.
 
 Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 ---
- drivers/remoteproc/qcom_q6v5_pas.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/remoteproc/qcom_q6v5_pas.c | 270 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 268 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index ff2483529d73..b29ba49bc93e 100644
+index b29ba49bc93e..f9c1587f7cef 100644
 --- a/drivers/remoteproc/qcom_q6v5_pas.c
 +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -606,6 +606,20 @@ static int qcom_pas_attach(struct rproc *rproc)
- 	return ret;
+@@ -22,6 +22,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
++#include <linux/suspend.h>
+ #include <linux/firmware/qcom/qcom_pas.h>
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <linux/regulator/consumer.h>
+@@ -146,6 +147,8 @@ struct qcom_pas {
+ 	struct qcom_pas_context *dtb_pas_ctx;
+ 
+ 	struct qmi_tmd_client *tmd_inst;
++
++	struct list_head node;
+ };
+ 
+ static void qcom_pas_segment_dump(struct rproc *rproc,
+@@ -922,6 +925,215 @@ static int qcom_pas_setup_tmd(struct qcom_pas *pas, const struct qcom_pas_data *
+ 	return 0;
  }
  
-+static int qcom_pas_detach(struct rproc *rproc)
-+{
-+	struct qcom_pas *pas = rproc->priv;
++static LIST_HEAD(qcom_pas_list);
++/* Protects the lists below, except the rebind one, and the hibernation state */
++static DEFINE_MUTEX(qcom_pas_list_lock);
 +
-+	/*
-+	 * Nothing to tell the remote processor, it keeps running. Just make
-+	 * sure its watchdog and fatal interrupts are no longer treated as a
-+	 * crash of a processor we are attached to.
-+	 */
-+	pas->q6v5.running = false;
++struct qcom_pas_unbound {
++	struct list_head node;
++	struct device *dev;
++};
++
++/* Remote processors to bind again once the hibernation is over */
++static LIST_HEAD(qcom_pas_unbound_list);
++
++/* Platform devices that had a driver before the remote processors were unbound */
++static LIST_HEAD(qcom_pas_rebind_list);
++
++/* Set while the remote processors are unbound for a hibernation */
++static bool qcom_pas_hibernating;
++
++/* What went wrong while unbinding the remote processors, if anything */
++static int qcom_pas_hibernation_err;
++
++static int qcom_pas_unbound_add(struct list_head *list, struct device *dev)
++{
++	struct qcom_pas_unbound *unbound;
++
++	unbound = kzalloc_obj(*unbound);
++	if (!unbound)
++		return -ENOMEM;
++
++	unbound->dev = get_device(dev);
++	list_add_tail(&unbound->node, list);
 +
 +	return 0;
 +}
 +
- static void qcom_pas_coredump(struct rproc *rproc)
++static int qcom_pas_note_bound(struct device *dev, void *data)
++{
++	if (!dev->driver)
++		return 0;
++
++	return qcom_pas_unbound_add(&qcom_pas_rebind_list, dev);
++}
++
++/*
++ * Make the remote processor known to the hibernation notifier. If the remote
++ * processors have been unbound for a hibernation already, it is too late for
++ * this one to be unbound with them, so have it probed again once the
++ * hibernation is over instead.
++ */
++static int qcom_pas_list_add(struct qcom_pas *pas)
++{
++	struct qcom_pas_unbound *unbound;
++	int ret;
++
++	guard(mutex)(&qcom_pas_list_lock);
++
++	if (!qcom_pas_hibernating) {
++		list_add_tail(&pas->node, &qcom_pas_list);
++		return 0;
++	}
++
++	list_for_each_entry(unbound, &qcom_pas_unbound_list, node) {
++		if (unbound->dev == pas->dev)
++			return -EPROBE_DEFER;
++	}
++
++	ret = qcom_pas_unbound_add(&qcom_pas_unbound_list, pas->dev);
++
++	return ret ?: -EPROBE_DEFER;
++}
++
++/*
++ * A hibernation image is restored after a power cycle, by a kernel that may
++ * have started or attached to the remote processors itself. Neither the
++ * processors nor the shared memory, smp2p and GLINK state they use match what
++ * the image remembers, so make sure the image holds no session with a remote
++ * processor.
++ *
++ * Before the image is created, and before the kernel that loads it jumps into
++ * it, unbind the remote processors. That stops the ones we started, after
++ * unbinding the devices that depend on what they provide, like the audio
++ * macros using the clocks of the ADSP. The ones we attached to are detached
++ * from instead, by the remove callback, so that they are not stopped. Once the
++ * restored kernel runs again, bind them again, which also probes their
++ * consumers again.
++ */
++static int qcom_pas_hibernation_unbind(void)
++{
++	struct qcom_pas_unbound *unbound, *tmp;
++	struct qcom_pas *pas;
++	LIST_HEAD(unbinding);
++	int ret;
++
++	/* Remember which platform devices have a driver now */
++	ret = bus_for_each_dev(&platform_bus_type, NULL, NULL, qcom_pas_note_bound);
++	if (ret)
++		return ret;
++
++	scoped_guard(mutex, &qcom_pas_list_lock) {
++		/* A remote processor probed from here on is not to be bound */
++		qcom_pas_hibernating = true;
++		qcom_pas_hibernation_err = 0;
++
++		list_for_each_entry(pas, &qcom_pas_list, node) {
++			ret = qcom_pas_unbound_add(&unbinding, pas->dev);
++			if (ret)
++				break;
++		}
++	}
++
++	/*
++	 * Not under the lock, which the remove callback takes. A device still
++	 * being probed holds its device lock, so this waits for it.
++	 */
++	if (!ret) {
++		list_for_each_entry(unbound, &unbinding, node)
++			device_release_driver(unbound->dev);
++	}
++
++	scoped_guard(mutex, &qcom_pas_list_lock) {
++		list_splice_tail_init(&unbinding, &qcom_pas_unbound_list);
++		if (!ret)
++			ret = qcom_pas_hibernation_err;
++	}
++
++	if (ret)
++		return ret;
++
++	/* Keep only those which lost their driver along the way */
++	list_for_each_entry_safe(unbound, tmp, &qcom_pas_rebind_list, node) {
++		if (!unbound->dev->driver)
++			continue;
++		list_del(&unbound->node);
++		put_device(unbound->dev);
++		kfree(unbound);
++	}
++
++	return 0;
++}
++
++static void qcom_pas_hibernation_bind(void)
++{
++	struct qcom_pas_unbound *unbound, *tmp;
++	LIST_HEAD(binding);
++	int ret;
++
++	scoped_guard(mutex, &qcom_pas_list_lock) {
++		qcom_pas_hibernating = false;
++		list_splice_init(&qcom_pas_unbound_list, &binding);
++	}
++
++	list_for_each_entry_safe(unbound, tmp, &binding, node) {
++		ret = device_attach(unbound->dev);
++		if (ret < 0 && ret != -EPROBE_DEFER)
++			dev_err(unbound->dev, "failed to bind after hibernation: %d\n",
++				ret);
++
++		list_del(&unbound->node);
++		put_device(unbound->dev);
++		kfree(unbound);
++	}
++
++	/*
++	 * Binding the remote processors again binds the devices depending on
++	 * them again as well, but not necessarily those which depend on those
++	 * in turn: a device unbound before its supplier through a link of its
++	 * own, like a SoundWire controller using the clocks of a LPASS macro,
++	 * is not probed again when the supplier comes back. Give every device
++	 * that lost its driver another chance.
++	 */
++	list_for_each_entry_safe(unbound, tmp, &qcom_pas_rebind_list, node) {
++		if (!unbound->dev->driver) {
++			ret = device_attach(unbound->dev);
++			if (ret < 0 && ret != -EPROBE_DEFER)
++				dev_warn(unbound->dev, "failed to bind after hibernation: %d\n",
++					 ret);
++		}
++		list_del(&unbound->node);
++		put_device(unbound->dev);
++		kfree(unbound);
++	}
++}
++
++static int qcom_pas_pm_notify(struct notifier_block *nb, unsigned long action,
++			      void *data)
++{
++	int ret = 0;
++
++	switch (action) {
++	case PM_HIBERNATION_PREPARE:
++	case PM_RESTORE_PREPARE:
++		ret = qcom_pas_hibernation_unbind();
++		/* A notifier that fails is not told that the hibernation is over */
++		if (ret)
++			qcom_pas_hibernation_bind();
++		break;
++	case PM_POST_HIBERNATION:
++	case PM_POST_RESTORE:
++		qcom_pas_hibernation_bind();
++		break;
++	}
++
++	return notifier_from_errno(ret);
++}
++
++static struct notifier_block qcom_pas_pm_nb = {
++	.notifier_call = qcom_pas_pm_notify,
++};
++
+ static int qcom_pas_probe(struct platform_device *pdev)
  {
- 	struct qcom_pas *pas = rproc->priv;
-@@ -628,6 +642,7 @@ static const struct rproc_ops qcom_pas_ops = {
- 	.load = qcom_pas_load,
- 	.panic = qcom_pas_panic,
- 	.attach = qcom_pas_attach,
-+	.detach = qcom_pas_detach,
- 	.coredump = qcom_pas_coredump,
+ 	const struct qcom_pas_data *desc;
+@@ -1049,16 +1261,23 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto remove_ssr_sysmon;
+ 
+-	ret = rproc_add(rproc);
++	ret = qcom_pas_list_add(pas);
+ 	if (ret)
+ 		goto remove_setup_tmd;
+ 
++	ret = rproc_add(rproc);
++	if (ret)
++		goto remove_from_list;
++
+ 	node = of_get_compatible_child(pdev->dev.of_node, "qcom,bam-dmux");
+ 	pas->bam_dmux = of_platform_device_create(node, NULL, &pdev->dev);
+ 	of_node_put(node);
+ 
+ 	return 0;
+ 
++remove_from_list:
++	scoped_guard(mutex, &qcom_pas_list_lock)
++		list_del(&pas->node);
+ remove_setup_tmd:
+ 	if (pas->tmd_inst)
+ 		qmi_tmd_exit(pas->tmd_inst);
+@@ -1084,10 +1303,36 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ static void qcom_pas_remove(struct platform_device *pdev)
+ {
+ 	struct qcom_pas *pas = platform_get_drvdata(pdev);
++	bool hibernating;
++	int ret;
++
++	scoped_guard(mutex, &qcom_pas_list_lock) {
++		list_del(&pas->node);
++		hibernating = qcom_pas_hibernating;
++	}
+ 
+ 	if (pas->bam_dmux)
+ 		of_platform_device_destroy(&pas->bam_dmux->dev, NULL);
+ 
++	/*
++	 * A remote processor we attached to has to keep running across a
++	 * hibernation, there may be no firmware to start it again with. Let go
++	 * of it now that the devices depending on it are unbound, so that
++	 * rproc_del() does not stop it. If that fails, it is stopped below and
++	 * the hibernation is given up on.
++	 */
++	if (hibernating && pas->rproc->state == RPROC_ATTACHED) {
++		ret = rproc_detach(pas->rproc);
++		/* Someone else may still hold the remote processor */
++		if (!ret && pas->rproc->state == RPROC_ATTACHED)
++			ret = -EBUSY;
++		if (ret) {
++			dev_err(pas->dev, "failed to detach for hibernation: %d\n", ret);
++			scoped_guard(mutex, &qcom_pas_list_lock)
++				qcom_pas_hibernation_err = ret;
++		}
++	}
++
+ 	rproc_del(pas->rproc);
+ 
+ 	if (pas->tmd_inst)
+@@ -2123,6 +2368,27 @@ static struct platform_driver qcom_pas_driver = {
+ 	},
  };
  
-@@ -641,6 +656,7 @@ static const struct rproc_ops qcom_pas_minidump_ops = {
- 	.panic = qcom_pas_panic,
- 	.coredump = qcom_pas_minidump,
- 	.attach = qcom_pas_attach,
-+	.detach = qcom_pas_detach,
- };
- 
- static int qcom_pas_init_clock(struct qcom_pas *pas)
+-module_platform_driver(qcom_pas_driver);
++static int __init qcom_pas_init(void)
++{
++	int ret;
++
++	ret = register_pm_notifier(&qcom_pas_pm_nb);
++	if (ret)
++		return ret;
++
++	ret = platform_driver_register(&qcom_pas_driver);
++	if (ret)
++		unregister_pm_notifier(&qcom_pas_pm_nb);
++
++	return ret;
++}
++module_init(qcom_pas_init);
++
++static void __exit qcom_pas_exit(void)
++{
++	platform_driver_unregister(&qcom_pas_driver);
++	unregister_pm_notifier(&qcom_pas_pm_nb);
++}
++module_exit(qcom_pas_exit);
+ MODULE_DESCRIPTION("Qualcomm Peripheral Authentication Service remoteproc driver");
+ MODULE_LICENSE("GPL v2");
 
 -- 
 2.54.0
