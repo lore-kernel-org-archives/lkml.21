@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669875;
-	b=r9SlMBU00c+lPC/jUlcHYrfzcK4CwPY0oD63c4SAW6Rs9tvJiwzvKFFY9AwCChTCw95T
-	 a661lZx+ieRxoVXTgGOyzKq9aY5amZIt6L63lQL03OLz+STYXp5/Qh+FXbACBI9/53u4S
-	 vSzeCO173rsK+nIdIZYZpTmbPAcA42M68SqasGhACJrbjpQEPTxF0/QyalU+gT79z2VF0
-	 PfkF+9li/2bqo+LsiLaUEwqNJ+9jEdaEA4p5X6J8zINE3QfE9xrfnrc4lyNjWd41pyrb3
-	 bogTsZzKFmX3MFPOSRGE64p8Wsa7SyySHns8eNNLYlluOYaSxrx83Q1929pkdF68iRA==
+	t=1796669888;
+	b=GQ9+skOm0zRew0+eoTAio4ikjMcbEjpx6GPl/W/K9ACAxk10t9ERy4W3eWUSGiamdcD/
+	 9zvDw1ET7R8siPlib5WFIZp8Dg3I9yZ9W8RBDohyBQCuaIYdJ/IudwdESovLLuxyFK+v/
+	 bL21SzZ5H4nqmQeBKOIky+pomsneNPtLxfVCzTUO8jQwhCCrLGdkQHpkPPVScnJQk7yBp
+	 RJXcAwaIkNz039QKzsD3KWVFCRBSA36WZ6eYvNaQ1kMwSWvCa/Ahe6EvMMh/1vnEh60O9
+	 FX38GhdKQytwKanxam6XCc0i3Sxj8dgGbjdceIEVhEwps16TW9AjYarVHHpTNkSXjnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669875;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=zmRKG8CSmWcaRJWFGRa6wlKZ8XGp3szBDhEji2bFP4s=;
-	b=tnwF+89vennVOMY394BOiekvzEU/zx50CGMIIcbcoDFbiN+8QDkKyBH+zIdRvW8nWPTY
-	 s1R/T3qbxFR1/NFzIRTs+Waub1UzSv4HlIWUnoPpdjDpG3EZp7NR4kyuGa5QrW+2odX2H
-	 L7UGiCY/is8YJqm17qjB4ofb0wrWmzhwUtgw04fifLSweoPxLfPGA7yaQqM1WLbtYik6i
-	 WYAOxElmsd6cK2D29SY5blMYIk0AlExxFA4dqhf5EdK7nsgn67mgJ8Q01TUd8wDg+8Sih
-	 GZW5Z6kU460lDUU44pZJvL3FquPHWPuiglt9QKeYV/Y2VFKXiU5Vz3lEaGhxDZQjXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669888;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5Pl1iRTKvPmmB+a0/nZfOgyI/nhCuUHb2Z4ZkjkTdkE=;
+	b=zsziTXih6EiMJGeUJoAkdb6JJXFr9i1LEJQTc2bGJXRnhmYc91fuE/qRumkhiKO9bHXv
+	 AEn4ANgOdr11KkGsy45Pt3ml/NdZoseIdKABwUdkXvJ03zITzxfO8qk6G+f3HDl2CCarw
+	 4WVg+RIQ/8VFNhu5jrYXpIvcfrYaaA8NBRBGVIItwA5y6hCgbGRLuwNvqM6o2B48k2WWV
+	 mTu1z8sU/GMhallLQOKtvYMupLvHi59HLMw68i2DBo9/6A9GnNYcDDMUDynaZ9otfrwUh
+	 WuSupB95u/gtBQAcDjpTaPjJzXkdF0oj9ykKSmDSktAtjXVOIoqAoA67/GMvk6Uom3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNtpmnP2;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcX89M1b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A4F606A31D;
-	Mon,  7 Dec 2026 18:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A4F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE3B606A31D;
+	Mon,  7 Dec 2026 18:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNtpmnP2
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a4b399;
-	Tue, 8 Dec 2026 02:57:51 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcX89M1b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72AC41F0093B;
+	Mon,  7 Dec 2026 18:58:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669887;
+	bh=5Pl1iRTKvPmmB+a0/nZfOgyI/nhCuUHb2Z4ZkjkTdkE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PcX89M1bPBKOAM31BZ6y7ByAOm5a16kw9AVZHOymUDS4cpBScviMR26N+nEVeTc8n
+	 RlBZDpshXNw7Ti0ux57RWp3tFIHsk9j1Eb+yoziIlvFgt3RVojjdYxTdd9GC5jSigD
+	 IoxfiBTen9FBzug2XCcC3LGYEmcREfl2lOkwvB1xcUrCVGeoGco2apvuzBDzzZrIK2
+	 +//o21ibNU0mbMbDQG8HXoV15BT33S+xhAho32zzYtjpCqDKHrjFxt4MM7HW+zClpc
+	 un4cd10goKaJVmIW+Gaj288M+gYnjAAErbnh8hJQVssQU6bizBssY2VNTw4QWghYtd
+	 g91/M0Eg+cJ/w==
+Date: Mon, 7 Dec 2026 18:58:02 +0000
+From: Conor Dooley <conor@kernel.org>
+To: gaohan@iscas.ac.cn
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Inochi Amaoto <inochiama@outlook.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Han Gao <rabenda.cn@gmail.com>, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH 1/4] dt-bindings: interrupt-controller:
+ thead,c900-aclint-mswi: Add T-HEAD TH1520
+Message-ID: <20261207-underfeed-raft-1e066d7cce32@spud>
+References: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
+ <20261207-th1520-aclint-v1-1-44c738580a61@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,106 +67,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] mmc: rtsx_usb_sdmmc: init led_work before LED registration
-Message-Id: <719DC5A6-41EA-4493-80AF-9BF372F7C8C5@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:57:41 +0800
-Cc: linux-kernel@vger.kernel.org
-To: Ulf Hansson <ulfh@kernel.org>,
- Sean Rhodes <sean@starlabs.systems>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-mmc@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251de953f03a1kunm3cbd9f1812634d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0kZVhlJS0wZTxoeSxkeHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
-	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=TNtpmnP2jwIGDR39Dkg7Z05as8yMg/mDMHRKyFES5ou08XaAqLDzQHJPlETDa9mluengXhO+wjjN4P+aRiA+y8tVpQTz4y4iyyLxbIpXUS3TurNFMB6sbgt//OST+k/90QDCW1afo21V79rnO+dUmAJifeXp99EW1GvT7kEVLFs=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=zmRKG8CSmWcaRJWFGRa6wlKZ8XGp3szBDhEji2bFP4s=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Ov6IakgiGAWO1RyF"
+Content-Disposition: inline
+In-Reply-To: <20261207-th1520-aclint-v1-1-44c738580a61@iscas.ac.cn>
 
-rtsx_usb_sdmmc_drv_probe() registers the LED class device before it
-initializes the work item that serves it:
+--Ov6IakgiGAWO1RyF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-  err =3D led_classdev_register(mmc_dev(mmc), &host->led);
-  ...
-  INIT_WORK(&host->led_work, rtsx_usb_update_led);
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Once the class device exists, a write to its brightness attribute
-(mode 0644, owned by root) calls rtsx_usb_led_control(), which does
-schedule_work(&host->led_work).  If that happens before INIT_WORK(),
-host->led_work is still all zeros and __queue_work() rejects it:
+--Ov6IakgiGAWO1RyF
+Content-Type: application/pgp-signature; name=signature.asc
 
-  ------------[ cut here ]------------
-  WARNING: kernel/workqueue.c:2432 at __queue_work+0x83f/0x970, CPU#0: =
-sh/94
-  Modules linked in: rtsx_usb_sdmmc kprobe_widen(O) rtsx_stub(O) =
-rtsx_usb mfd_core
-  CPU: 0 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
-  RIP: 0010:__queue_work+0x83f/0x970
-  Call Trace:
-   <TASK>
-   queue_work_on+0x7c/0x80
-   brightness_store+0xc8/0x130
-   kernfs_fop_write_iter+0x1d7/0x280
-   vfs_write+0x602/0x7d0
-   ksys_write+0xc9/0x160
-   do_syscall_64+0x116/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  </TASK>
-  ---[ end trace 0000000000000000 ]---
+-----BEGIN PGP SIGNATURE-----
 
-The work is not queued.
-rtsx_usb_led_control() is missing from the trace because it tail-calls
-schedule_work().
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcBugAKCRB4tDGHoIJi
+0hTxAQDYNnM0zO9A5h4mOloGPDiqPpC3LYifGElEsTSL04P5CQEA7HAfgipMhBEg
+IlU/h8RxrLRk58Jy9kpYyUWptyUs6wY=
+=aqWt
+-----END PGP SIGNATURE-----
 
-Between led_classdev_register() returning and INIT_WORK() there is only
-the error check, so the window is short: the write has to land there.
-
-Call INIT_WORK() first.  The work item depends on nothing but host and
-on rtsx_usb_update_led(), both available at that point.
-
-Fixes: c7f6558d84af ("mmc: Add realtek USB sdmmc host driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on v7.3 (KASAN and lockdep), driver built as a module.  probe(),
-run on a stub platform device, was stalled for 1 s right after
-led_classdev_register() with a kretprobe and 255 was written to
-/sys/class/leds/mmc0::/brightness from the other CPU: the WARNING above
-in 3/3 runs without this change, in 0/2 runs with it.  On master
-(d14d00a5fea1) the patch was applied with git am and checked with
-checkpatch --strict only; it is not built there.  On v7.4-rc6
-(292ac9b693fa) the unmodified in-tree driver still reproduces: 3/3
-runs hit the same WARNING, at kernel/workqueue.c:2527.  The reproducer =
-is
-available on request.
----
- drivers/mmc/host/rtsx_usb_sdmmc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/rtsx_usb_sdmmc.c =
-b/drivers/mmc/host/rtsx_usb_sdmmc.c
-index b77c1ee8618a..c72b91895d5b 100644
---- a/drivers/mmc/host/rtsx_usb_sdmmc.c
-+++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
-@@ -1417,11 +1417,12 @@ static int rtsx_usb_sdmmc_drv_probe(struct =
-platform_device *pdev)
- 	host->led.default_trigger =3D mmc_hostname(mmc);
- 	host->led.brightness_set =3D rtsx_usb_led_control;
-=20
-+	INIT_WORK(&host->led_work, rtsx_usb_update_led);
-+
- 	err =3D led_classdev_register(mmc_dev(mmc), &host->led);
- 	if (err)
- 		dev_err(&(pdev->dev),
- 				"Failed to register LED device: %d\n", =
-err);
--	INIT_WORK(&host->led_work, rtsx_usb_update_led);
-=20
- #endif
- 	ret =3D mmc_add_host(mmc);
-
+--Ov6IakgiGAWO1RyF--
