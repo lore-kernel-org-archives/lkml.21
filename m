@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644680;
-	b=cvOBmSepBaSMU1bOz9KCds56T1p8OqXBmha5dc+lULJrxYJPT4J/trl3ZUHwRHksnzST
-	 GHgBrwxslvpokCtx3d6LbJaYpqZP5k3A6Lg4YmFX6yM5h0Ry0nc2/svAm5Hij54BJovz1
-	 ZSRTFcgFFAWSw+kPA4GgtbL76AUf+Xec1dmF36LsEzoPRwgotPw6Z27Z/OiI59A929rkt
-	 02ky6n7uNrasE5rrgZyorGdznBoUbAIvCVkPGNOiLARDiP0X2nbBj9fhlFX/nBDohJvuK
-	 oqxc8oGwZntfEKrh21LTiU98UhL4zB7EA35+6sSqdJIGFa6gZshn6qf6DJCDeaFpI0A==
+	t=1796644685;
+	b=i7MNRBiBy8UPsIalc60vT2XyK/D+254LSyZcT/IgJqms6rDD6ta1UVUsB9Lzwvvd+UVs
+	 vCbIsLGrmmUm1J+1iLVAuUJBMtbDj/v0yxmqGY8PEmb0P1wcOs+ZBE5SyGIbDgmQ/c+9s
+	 03WIjs7eNIyIh6aCs4bQW93AeC51akCu+wi++AeRzvuS85o8SLlwDo7j7rB1FVVW+j8x9
+	 c0+9bje2tfRrJPaNMDQpfFC4svIL5sCi4NcgiVVMODjx+fB15cucjmLon9G9R35fZqAj3
+	 t9RW+kIxn822yoFOcBpEbOesLfz+A1ZKFNxmnapcsykCuq+kMugTtT3p8TtpcX07Qwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644685;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OHm/Vp2m/VFe/WJUOr4MIQNBF0HHPa60xCXVF+4pTBI=;
-	b=eHI/XuLbXMij1+d+SSC157l8LMxlLo34mJ/Ac4PqvlIE67jTBTAh+fsnw5K1TLxE5rZa
-	 Qv/9QIaA/Q5sCoBOuPYgvKeBKUNK1dTfJdXxNHuI4PacXYa09TrbDxyzJouQz/AHJXIAj
-	 pWXl2ACb7kmoz/0T1R7YVgPZkNOkkkjEKhn92rWjk/ISmXsTabRK8M351KzXmuQyfjfaC
-	 Rl0jdqdxBuKB2prQ6ksI/N0DHffTb8mMN5ushitVNGXZ7RBo08KdW59M9KN4Jh0UiJysj
-	 ZngzWR9ZmlDJE13sF4SGAqlQkuBFGaO0AIKd6vMUVxqJiRKBZBrNlSrQ4XZsOAdYExg==
+	bh=9YhmJSb1tzPhamIMIJ6Ug3L+PVqJbVQNi27mw0gSBKI=;
+	b=c9aWuvum1HSwEm0rG+OZpN5UTgLnMJiDIEBL5owr7jdYkErBybO6lUqgtYU9co5bF6po
+	 QlAtQE4RMjN302DkrzE3VJzSqj0Q4Fc3DxdtqZ07f3kQixfpsHp9uAWw4avP2sN+IyEHl
+	 0rvoyRC4D4J0O39Apx2+Xx0j1GDTs8ol0DamS9Uir9gtedE3g3mNlhdM/vwnMgC+T6oGx
+	 sD/jEyLkOxVg2aYiPUhbDiEbItNDLhA0Zf1hKCNDKTvw7lotAZfxL9QWwXO3SyNSAXDlH
+	 kgC10ioRmJEvXKJHOpHIx+U+SfKCVsPvAiMPBX0aaDXsyARjQpsYVIyKLJFt6ksOMEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Zy2ihv42;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WojODIDh;
+	arc=none smtp.remote-ip=115.124.30.101
+Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2086F606A326;
-	Mon,  7 Dec 2026 11:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2086F606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B466606BB42;
+	Mon,  7 Dec 2026 11:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B466606BB42
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Zy2ihv42
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WojODIDh
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644677; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=OHm/Vp2m/VFe/WJUOr4MIQNBF0HHPa60xCXVF+4pTBI=;
-	b=Zy2ihv42mQcBdUvulvBqXERWd+h5SOe06tpCxJ1ICV7KG86lpCIxoZggYitH4rulpNgNQzqdZCRF2BqD9Sr8gzmq7g6bBTi2PuxlO+DVru2YFFhuJ7C9rlAUE+UbV7F1fNNZa+eMaa4XTp47lIIvQN81b5/kweMhguJB/UqHkrQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R721e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuDN_1796644671;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuDN_1796644671 cluster:ay36)
+	t=1796644679; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=9YhmJSb1tzPhamIMIJ6Ug3L+PVqJbVQNi27mw0gSBKI=;
+	b=WojODIDhpUs2GEqsLsV/vUq81X3CvJrBKhmsBBCWbAnu2NTeOiyrUQW5aYWxqkq31spa8cVG79p5NYJGsrLNPz8M4bJzxCy4M0EMKM0YQweyOhWHqCpsPRg1dU/TogoqvLZtcJwWD80GoyExi2bFzQ1rQZg9Tmaeq4dM2JOKi/M=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R481e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuHj_1796644675;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuHj_1796644675 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:57:52 +0800
+          Mon, 07 Dec 2026 19:57:56 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 20/33] iommu/sun50i: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:38 +0800
-Message-ID: <20261207115651.989223-21-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 24/33] vfio: use iova_to_phys_length for efficient unmap and replay
+Date: Mon,  7 Dec 2026 19:56:42 +0800
+Message-ID: <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,76 +90,191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement iova_to_phys_length for sun50i IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
+Use iommu_iova_to_phys_length() to retrieve both the physical address
+and the length of the largest physically contiguous chunk starting at
+each iova, bounded by the end of the dma range, in a single page table
+walk. vfio_unmap_unpin() uses that length directly to size its
+iommu_unmap() calls instead of open coding the merging of the following
+pages with repeated per-page translations.
 
-The reported length is measured from @iova to the end of the page,
-clamped to @last_iova, and a failed translation returns
-PHYS_ADDR_MAX instead of 0.
+vfio_iommu_replay() had two more instances of the same open coded
+per-page merging loop: the lookup of already mapped ranges when
+replaying them into a new domain, and the unwind path that unmaps and
+unpins the partially replayed ranges on failure. Convert both to
+iommu_iova_to_phys_length() as well. In the unwind path a translation
+failure is the normal way the loop steps over the region it has just
+unmapped, so it keeps advancing without a warning, while the unexpected
+failures in the unmap and the mapped replay paths use WARN_ON_ONCE() to
+avoid flooding the log when a whole range fails to translate.
+
+The core code accumulates the contiguous length up to the first
+physical discontiguity on behalf of the caller, so each loop iteration
+only performs one translation and the result is the same maximal
+contiguous chunk the open coded loop used to compute.
+
+The length is kept page aligned, as VFIO requires, and a bogus length
+report is clamped to at least PAGE_SIZE so the loop cannot spin.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/sun50i-iommu.c | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ drivers/vfio/vfio_iommu_type1.c | 109 ++++++++++++++++++++------------
+ 1 file changed, 67 insertions(+), 42 deletions(-)
 
-diff --git a/drivers/iommu/sun50i-iommu.c b/drivers/iommu/sun50i-iommu.c
-index acdccb7c9eef..50e443e80baa 100644
---- a/drivers/iommu/sun50i-iommu.c
-+++ b/drivers/iommu/sun50i-iommu.c
-@@ -659,26 +659,38 @@ static size_t sun50i_iommu_unmap(struct iommu_domain *domain, unsigned long iova
- 	return SZ_4K;
- }
+diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
+index f7addfbe1aab..454465d2bac1 100644
+--- a/drivers/vfio/vfio_iommu_type1.c
++++ b/drivers/vfio/vfio_iommu_type1.c
+@@ -1181,26 +1181,36 @@ static long vfio_unmap_unpin(struct vfio_iommu *iommu, struct vfio_dma *dma,
  
--static phys_addr_t sun50i_iommu_iova_to_phys(struct iommu_domain *domain,
--					     dma_addr_t iova)
-+static phys_addr_t
-+sun50i_iommu_iova_to_phys_length(struct iommu_domain *domain,
-+				 dma_addr_t iova,
-+				 dma_addr_t last_iova,
-+				 size_t *mapped_length)
- {
- 	struct sun50i_iommu_domain *sun50i_domain = to_sun50i_domain(domain);
- 	phys_addr_t pt_phys;
- 	u32 *page_table;
- 	u32 dte, pte;
-+	u32 offset = sun50i_iova_get_page_offset(iova);
+ 	iommu_iotlb_gather_init(&iotlb_gather);
+ 	while (pos < dma->size) {
+-		size_t unmapped, len;
+-		phys_addr_t phys, next;
++		size_t unmapped, len = 0;
++		phys_addr_t phys;
+ 		dma_addr_t iova = dma->iova + pos;
  
- 	dte = sun50i_domain->dt[sun50i_iova_get_dte_index(iova)];
- 	if (!sun50i_dte_is_pt_valid(dte))
--		return 0;
-+		return PHYS_ADDR_MAX;
+-		phys = iommu_iova_to_phys(domain->domain, iova);
+-		if (WARN_ON(!phys)) {
+-			pos += PAGE_SIZE;
+-			continue;
+-		}
+-
+ 		/*
+ 		 * To optimize for fewer iommu_unmap() calls, each of which
+ 		 * may require hardware cache flushing, try to find the
+-		 * largest contiguous physical memory chunk to unmap.
++		 * largest contiguous physical memory chunk to unmap.  The
++		 * core reports both the physical address and the length of
++		 * the largest physically contiguous chunk starting at iova,
++		 * bounded by the end of the dma range, in a single page
++		 * table walk, so there is no need to open code the merging
++		 * of following pages here.
+ 		 */
+-		for (len = PAGE_SIZE; pos + len < dma->size; len += PAGE_SIZE) {
+-			next = iommu_iova_to_phys(domain->domain, iova + len);
+-			if (next != phys + len)
+-				break;
++		phys = iommu_iova_to_phys_length(domain->domain, iova,
++						 dma->iova + dma->size - 1,
++						 &len);
++		if (WARN_ON_ONCE(phys == PHYS_ADDR_MAX)) {
++			/* Skip the failed page and keep cleaning the rest. */
++			pos += PAGE_SIZE;
++			continue;
+ 		}
++		/*
++		 * Keep the unmap length page aligned, as VFIO requires,
++		 * and never let a bogus length make the loop spin.
++		 */
++		if (WARN_ON_ONCE(!len || len < PAGE_SIZE))
++			len = PAGE_SIZE;
++		else
++			len &= PAGE_MASK;
  
- 	pt_phys = sun50i_dte_get_pt_address(dte);
- 	page_table = (u32 *)phys_to_virt(pt_phys);
- 	pte = page_table[sun50i_iova_get_pte_index(iova)];
- 	if (!sun50i_pte_is_page_valid(pte))
--		return 0;
-+		return PHYS_ADDR_MAX;
-+
-+	/*
-+	 * The reported length is measured from @iova to the end of the
-+	 * page, clamped to @last_iova.
-+	 */
-+	if (mapped_length)
-+		*mapped_length = min_t(size_t,
-+				       SZ_4K - offset,
-+				       last_iova - iova + 1);
+ 		/*
+ 		 * First, try to use fast unmap/unpin. In case of failure,
+@@ -1834,30 +1844,37 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
+ 			size_t size;
  
--	return sun50i_pte_get_page_address(pte) +
--		sun50i_iova_get_page_offset(iova);
-+	return sun50i_pte_get_page_address(pte) + offset;
- }
+ 			if (dma->iommu_mapped) {
+-				phys_addr_t p;
+-				dma_addr_t i;
++				dma_addr_t last = dma->iova + dma->size - 1;
  
- static struct iommu_domain *
-@@ -857,7 +869,7 @@ static const struct iommu_ops sun50i_iommu_ops = {
- 		.flush_iotlb_all = sun50i_iommu_flush_iotlb_all,
- 		.iotlb_sync_map = sun50i_iommu_iotlb_sync_map,
- 		.iotlb_sync	= sun50i_iommu_iotlb_sync,
--		.iova_to_phys	= sun50i_iommu_iova_to_phys,
-+		.iova_to_phys_length	= sun50i_iommu_iova_to_phys_length,
- 		.map_pages	= sun50i_iommu_map,
- 		.unmap_pages	= sun50i_iommu_unmap,
- 		.free		= sun50i_iommu_domain_free,
+ 				if (WARN_ON(!d)) { /* mapped w/o a domain?! */
+ 					ret = -EINVAL;
+ 					goto unwind;
+ 				}
+ 
+-				phys = iommu_iova_to_phys(d->domain, iova);
+-
+-				if (WARN_ON(!phys)) {
++				/*
++				 * The core reports both the physical address
++				 * and the length of the largest physically
++				 * contiguous chunk starting at iova, bounded
++				 * by the end of the dma range, in a single
++				 * page table walk, so there is no need to
++				 * open code the merging of following pages
++				 * with repeated per-page translations here.
++				 */
++				phys = iommu_iova_to_phys_length(d->domain,
++								 iova, last,
++								 &size);
++				if (WARN_ON_ONCE(phys == PHYS_ADDR_MAX)) {
+ 					pos += PAGE_SIZE;
+ 					continue;
+ 				}
+-
+-				size = PAGE_SIZE;
+-				p = phys + size;
+-				i = iova + size;
+-				while (pos + size < dma->size &&
+-				       p == iommu_iova_to_phys(d->domain, i)) {
+-					size += PAGE_SIZE;
+-					p += PAGE_SIZE;
+-					i += PAGE_SIZE;
+-				}
++				/*
++				 * Keep the map length page aligned and never
++				 * let a bogus length make the loop spin.
++				 */
++				if (!size || size < PAGE_SIZE)
++					size = PAGE_SIZE;
++				else
++					size &= PAGE_MASK;
+ 			} else {
+ 				unsigned long pfn;
+ 				unsigned long vaddr = dma->vaddr + pos;
+@@ -1918,25 +1935,33 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
+ 
+ 		while (pos < dma->size) {
+ 			dma_addr_t iova = dma->iova + pos;
+-			phys_addr_t phys, p;
++			dma_addr_t last = dma->iova + dma->size - 1;
++			phys_addr_t phys;
+ 			size_t size;
+-			dma_addr_t i;
+ 
+-			phys = iommu_iova_to_phys(domain->domain, iova);
+-			if (!phys) {
++			/*
++			 * Resolve the physical address and the length of the
++			 * largest physically contiguous chunk starting at
++			 * iova, bounded by the end of the dma range, in a
++			 * single page table walk instead of open coding the
++			 * merging of following pages. An already unwound iova
++			 * translates to PHYS_ADDR_MAX, which is how the loop
++			 * steps over the region it has just unmapped.
++			 */
++			phys = iommu_iova_to_phys_length(domain->domain, iova,
++							 last, &size);
++			if (phys == PHYS_ADDR_MAX) {
+ 				pos += PAGE_SIZE;
+ 				continue;
+ 			}
+-
+-			size = PAGE_SIZE;
+-			p = phys + size;
+-			i = iova + size;
+-			while (pos + size < dma->size &&
+-			       p == iommu_iova_to_phys(domain->domain, i)) {
+-				size += PAGE_SIZE;
+-				p += PAGE_SIZE;
+-				i += PAGE_SIZE;
+-			}
++			/*
++			 * Keep the unmap length page aligned and never let a
++			 * bogus length make the loop spin.
++			 */
++			if (!size || size < PAGE_SIZE)
++				size = PAGE_SIZE;
++			else
++				size &= PAGE_MASK;
+ 
+ 			iommu_unmap(domain->domain, iova, size);
+ 			vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
 -- 
 2.43.7
 
