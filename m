@@ -1,121 +1,121 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647614;
-	b=uPrwE0o2vAmoCflZTdAKIysV96irbUB1cj52vK4h2pcpg2je2WW3u6peqdNtZM69xyPk
-	 hSQphPPJjyfWACw3LMwK0JEldr0CSKbEMUdaY7V+fuZXk+3epee8k07qUQCVurKvC6oUm
-	 2keSAq2QLBp1JW7R2UIoaeItjS/knOp1F0aR/B9Ob8ziM/8OHN6qdyP2L6x4ZDHOylGj0
-	 GJI3RTDecCMPXXW7SsctTAxAAbMpZRMDw1UNyfIoDC29frcCLcOldyYA/kL2bYkxgsnDd
-	 07J0axDTOexlF0mPfqn1dWCLej1hyOjrc7xYo0oN+JtQ/b22TD/GfE0LLY3Ym41Jg0A==
+	t=1796647611;
+	b=BiIPYdVYnl6b9A41POw3iPyFwWDnN72cpK84ym0C7U3xIx19je0strJBa9K2aVXbGhBp
+	 m8Y++mKuTgglZ15fiJq3WUrm2skAgwJC5C12A8ENbA99aaT0YXHxXgNHtYE90mXqakuwe
+	 lmnN6zwEvqXeL+T0W6q/CkYcY894J0/4DzV4EC7V7cStk0BKt6e3A/ZICz5A9tV1I48Gq
+	 ZchSR8HxI9d3k8T+1kuKgiwk7xEPNd86AH5nzBAZVQdMbpZdREUEGWQerySnjV/z+vuAR
+	 tc6KABJwlZID6ZgwBWpo+IN1CinNlE8QuHoaUl+65dp2ywQYrJJnzYpRyNP+iG3fITg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647611;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iP5sZP0qkxP1GWIZwsa2tXXRQmmtZf5dOnNgR8OwESM=;
-	b=GvyQYHs3vKEtd+8jLQMumTES5vwbEZFslAxTA3QtqYXKyVhrG73zozIpqzHs1+kyhY+I
-	 sQZ/qaRRKIBk/euRqvIn8lT1Ym6IZ2/+dVamGWxXhFIpyAPYqdBcA5GdT0glOw/azPtns
-	 /9XglUw54pcta1enf+uZ3YUsPO78mIQAtxkw/epNSMkfrjkOzNJgMZs27/dqzpkkTWrGv
-	 2pQkVHJzA9mQpAhKRMWCjNL8w96j7odLb/u4/47yAYRFyNxjq17acP0hAh9BnXEW+4Cng
-	 jMONety0Agac9McYXGAAqg6irquX6XzmFIgciBMSq2mwoJZo9wTPZi2VdiJ+AFgEyhg==
+	bh=rSPcAEWEerWdDKbN8IB2pG7YWiKUKtj0Aek2gGaIaw8=;
+	b=lrVn63io4PWl8KTYTz9Ul21ghUeeI+q5klf/6+i3nhcnfHndytenrfTUxTA7m6pKn5DY
+	 3vWK5RjznWt4cMWnLtlfO3CZL8FHuaRQeQZ5tJC/wth5XySU9niPNpEhfSVFuu1TiFHHn
+	 nxPmoRrMgqfkhfozHc3m05wJosAIXNVhDaUwDnokHnZ299BCRGAXbFXBmuHDjS2BVFkOi
+	 CAA0jDuVJrWLBSzOExTgjxAYtGFS8oMGf1z9UsWBR1iytc0u8+FSstTb8dXL1QAEuIK3Z
+	 8ztsMGi9JlsCTXw1PWO1W7MlyY+uSPRJxvi3LNM5wPjgtKWLuQmbHfK/BX+H3UKlTvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=6zxaw9hQ;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=m22wju7S;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=EoWfP4FF;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="PunFmO/c";
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F11606B290;
-	Mon,  7 Dec 2026 12:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F11606B290
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F46B60A6F62;
+	Mon,  7 Dec 2026 12:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F46B60A6F62
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=6zxaw9hQ;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=m22wju7S
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=EoWfP4FF;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PunFmO/c
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796647597; bh=iP5sZP0qkxP1GWIZwsa2tXX
-	RQmmtZf5dOnNgR8OwESM=; b=6zxaw9hQfSQ8EcChWPCRJ7EQHi/pM2ytthN1rJFcF53QDEa3DJ
-	PifwIZ2YwE/sbILuQB+W6/VtJiD0baPTvVDA==;
+	h=To:Message-Id:Subject:Date:From; t=1796647608; bh=rSPcAEWEerWdDKbN8IB2pG7
+	YWiKUKtj0Aek2gGaIaw8=; b=EoWfP4FFJzFvZ6MWlxk8ZjnoZWCevBxmnPLK6Y4ssJFe2dkCJw
+	xmXr+XfIAOSOaxcW6wPhd/7b2Bbq7LRJdzBw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796647597; bh=iP5sZP0qkxP1GWIZwsa2tXX
-	RQmmtZf5dOnNgR8OwESM=; b=m22wju7Sd4hzEWgeeWwILQ0T+PjKYud3ZOKazK+y6WfOxCdYBo
-	xv/6w08FlEkNITiS21A3jYenU6HbYA6ZQeVrZkv5Re+kVlww+WJJAxBsW5voJV79d26txfaSZpd
-	b4Y3gvGw0c/leo/6RNYYZSsmncJy5Hh3xaw5Pn9Bu78FXbfLIPQQAwIjOQaytGMgUXtrI/0u5rn
-	UM9G71ejk/pgia5aBGmXfh9OVCmWzKB2DLDE/UMOmfzijcsyi1sEAfk9+qUMv/MUbhc0ojanmX9
-	W0oqIsF+srBdfmbQuEmuz+0SRnTMH7NDGyKyqkk8NztmNW5q0Hb59hnCOt5XyITs9Tg==;
-Message-Instance: m=1; h=sha256:orSn9WiSlT2BrPnKyjAzPtoua0kpPYbXcDFU8/Fe
-	YD0=:GMympkbr0UI90PcxHQORgDvITyYkdg73UrWMHz9MJ4Y=;
-DKIM2-Signature: i=1; m=1; t=1796647597; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796647608; bh=rSPcAEWEerWdDKbN8IB2pG7
+	YWiKUKtj0Aek2gGaIaw8=; b=PunFmO/cHeN9rdpqLfHAG6bgQfkAhcN8ixBnLOjTVCIBTWAnzO
+	SGBhHJtPbggv8Wijbq/Vx9EEfAs4aQUKvtXF/pmxhA6cBy4v+DGztoKCMTNM+VwSJJycg1v9mTK
+	fqJzRIrk94MeyJmsx8GR/YaeWHKTnOucdqy00g46rhXlPK15WuQgXIpHabNLfTqgZnPFcZwWUss
+	qCqjce1MTnjWVcn+U2eDxocmG7ViazhTb7VO74WYmfYe66KwmxDeZozi43fR7pDh3qsKKGCnKmF
+	cTZhC/LgRoLBWxQhm2u9KVeV00CHc/8U69iRH7gJP00OTuTvHANqHI4MfS27odBnuZw==;
+Message-Instance: m=1; h=sha256:iWLUkZ1Jh45qKGay6mQuSUBbZL3eg0IwWqcdXDSZ
+	fJ4=:EP2c0gyToZH3/BCMiNyQVCkUQaWbRXBqmjtbZYPtWeo=;
+DKIM2-Signature: i=1; m=1; t=1796647608; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
 	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
 	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
 	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
 	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
 	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
-	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHNldG90YXVAbWFpbmxp
-	bmluZy5vcmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwu
-	b3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5r
-	ZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2Vy
-	Lmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:v4kJYaEDL+UI9mk1kILX
-	zt04LwXg/iJowEK3EDllyd1WY5RIShBcBHi/kcL1svOlC/7nTK/0AJrENR627+XoCw==|
-	v2-mldsa44-20261206:mldsa44:CaORdFR44fi/9N5gFX1fCotr89KUz2PtN1dHg/ZIk0gV
-	gavPnQdUKp0fFgoAqUM33JFk6WlZ8gZz+eFCeAR0zny0GHSKRuAc2bzYdw59k5tuEjWrmpQc
-	qsEVKC1jmvv/Cd8MKQzbPLE8oXpOqtQBMzop08b/HYPT/o71yYZukd926VtQr9X9j9gsty9D
-	ggYk5u/WyAS1y6NzZP4sNJqUnCtURJguscbP6zaTjQfPuCe37wGH3F3EDvuvO8hjB5EuXdL0
-	fKkkEmhp7r2DB66hi0NaO+eu+l9HNsm4tFxJHKBvKw7AYF+z3+NVgaFv/QTKOiT5py7iDDkv
-	s+5enCZdBwaThm3jKg64RTWphLJqcu+MDi5QhnGC9uR8FVxR4ncMSGmGr2Y0tvGMfFtes3Kx
-	EaJZiBEwf0mHLOwpKoQGLHnpzosKKghys2kHgWmb9oHQMbuhG5F4f5QsmPnMEg36GOPe6Yvc
-	vvVQ4FwZPtpnGyt42g9e8KCpcas1m5stQOBdOeI++5ZjcPtaC0M9dKPSRt8UqhPldEGgNNmT
-	AzjCfrMUTBIl6mh/u9T4grHj7jP+6FbMNNd5XSDyhhrxLTdcLOgsgvuQbgJ6Hm3hKhwfKWE5
-	LnYRwsfoYhL0S2FPbbUHVU3GYVQYuT5G2NeRXougZ6dvuM3xAP0vikwM0AEfa50uGFEZt3ul
-	02p/Qhr8gaszOjE0owxMYq7GM8w1rOhOUYYXBrOS+lMYPAcvs04Bk/8QiKXJHF000h8gkRM/
-	urgh3rsIk4UYVJ5Ftnh3BAJwE1OfyZcdN105Rg0mUg4y4qy6zeUEc05kgQ5vjnKmHLU2v7PO
-	ipdjPrnTdwuu+PynIHgb0LDCm+x5on4S76qzzawS+oaFngAVaUPeiWmAxDYyOeBzECKLpMbe
-	lmC2yMv0fZmLYNHshkM9Ms82yrFjcCPMOEl73JOIZ0ciO+YAaYjy/KtieAWdN2gPJCxoXaWK
-	VhFYtFJcH3i1bxL0wOuOW1hrndM1Wo/UISQRVtqfKakmsPbZmFtLf3bLfamw6eLvQWUACRfY
-	7LjmCma224/v3eqkFmjC1LV3jvWU9Ek0hyhPGHr5XVAKlT66rxfPo9hhK2NlWgxvPg8Ti0vB
-	I9eT5L7+Jh9dc0vcV860OX4OaB+0cJgAXYigf4qME16KNS2HMUaD0kSzcl9KdIJrtELXwDLm
-	9emqx/SldpehJYmvF8mUnyIZecxJWtTbMjl+fACD9YmhbWB8pIf9WEDEKMGGKUnwW2HHzrVF
-	qW9CmnExrpI3s86RMz9yfbyBxkmioJRtCVczeXzQOsRKcW+5tc7M5qbym48Oyr2iteHRTy9m
-	d/bZ6bYuH34hflH17J+y7lBvj1zM0IHOTgDq2PYRdlDLV+/aG8j04HyhB2LQynC7r6eZT8Jk
-	Fxt0jDxQ2LoOl0c7vXrAigyasmH/KuTurkbnLpgwOmI1AFgrCmNHMmo5qe3yAR7Nyw4YZdWm
-	Np9oDBiShmUm0l+iC4ph0ful0ckHLVy8VsxYarhQ8YEyiaioDkjzqUBgrb4giO/ivSjmfPMY
-	JNaZEnBZZCZ7ZDGT+74Yba45+X4JS9L2IPDqEqVc8PZ2eZ3XvzYSznsKvxrbK9ezCzUYJCsD
-	AbCbGgwg+YCqQiEsLmH1agTZgDpOoL7ChvED6uau86NYno1yR9hAmU7bSor44xQ063o/7hzU
-	pVCTtmAA4ZYtjj+0PzqaOr3TbIt5WN1ECPQMpWMuJ9hdrW6XSP9TsOssKcSjz+MJ18a+PJ/R
-	uxsM4du/ypbFUONVxjfbGEqrItGWD5A/kHLOdGWdzEDwQnGYQkaxptf/Wv1dOFNtneBpawS1
-	zdR3mah70aeflTlPLF8y6OTSGUI92BeAIWq8P0n/EJZ5nkaDU8f5L00XqKOv9H1nXCO2joJ1
-	3vXCEr+JE5xsaQGouEsRCJ8KjqMiiBQCQlYYVV2BkrMJgsT1t0xLEghEa2qXIwvvhZqjIeUB
-	Ichoud28RJHZ3cwzq01Go3IbQOcNAEr154+/wtCN3f0Ha8cZVRTbd4TJh23XE07i1071BCyR
-	QJGYTF3ckgiu1mS7ri31jZ36TiGD5o8Gse5SXSi8Sde0gNnyhaB9TV4AcTi90Zm6yJ86Hzxx
-	ZEsDKlWZtRQsfqCJIdrzgK717izl7Clg19FpW1dhwalBKWkpOIQtBpz0QcbLGYL6VLDsNQEZ
-	no9rxPUCKZ2N81lanRWGnLtrQrWGKp04ASoMeAuWP3+BhGCEeNkPLIiLJ2AS/3Zw0v2ljiti
-	XBj97dugoL+xHWJ6wHg4oe+wylz5S7zdj3Ady+nY7PHpr/8PlcXMFOQFG+9hMQU2P3KiBruN
-	9CMn8YAnTzrATyJz2kv8z1CanFrcFlOMYkO/7q50pL1eD1SxbAUAWGt+uAIj3BC/2BMAiHAj
-	CbPVWfe/2kUWyHVDhNVq50Ui/7mY1AYI2v8ilY6adwNdcaHxmFdIfr9sjSC/zgB6DcJSSHQ+
-	Ewi8uTKxUZLyIWrAB3l/nf7qrGDSlpTKIX8Bf+aVNpAtp37vgn6naoTTVQCaq+8pCQ622jWD
-	DW/Ba1YRhIiZsxyWrzxBZUTI127XzsDBGogFj8mrmQhLLzD2Ra7FofILJpHpnCUyxbRWCgoa
-	rcMbZVtfZhJHC9moQ/nrJL3XIxuW+y9KLo0USqHG2mUaHm77GIR3ljFNndOpi2Cz5bwmsnvc
-	rhX1iPNWNfVqxEcMB8HKOXI07XWZMFl8Wz+nDYYTg/OISW1Gmz+quqVheNVQ4J/yOo8BrhaE
-	2Ck4esDeuWJBFNodDE6LVCo4pFoKZ3Z1noi8jFe1InUDfsmOB+S9jZOyq7u2XVLN1Z5Rp5nI
-	7O0MYGD9J0XuiHeCk6KuCb2Yrj51eVwkispa1juagoYu9QSVotPhWy6LRv349PtqP3VVDKLC
-	3+1vjY6uDgjmK2MSlklzry8oJZkoW9LrAOB3l8V71x8Wxr7aVQLmqO9bZ6JAG2xvTzFZU5dr
-	v0CVOgh2p2ZF3ik9JxjKj4WC6VVULzH7sng+WcWzP3clTdpYIV1GhvV+f4IMLvRIbMUiQhrT
-	KkXvePcAmsgjbzoAQTbk8ux1Eoi+UHEriK4b4jiH/qDzhsIUGjg8QVBWZHt9l5qcp7zF1fIQ
-	FxonMjY5PD1PXWFvlpe4ucfQ0dLb4PABM05stLfCEBcdRE9RYHN9hIuUpqjGztUAAAAAAAAA
-	AAAAAAAAABIqMUI=|v2-rsa-20261206:rsa-sha256:V6YMZsf+Fdhdi8YalSr/bQJyT7et
-	U8wYiOwcrtkDaefAh1XWUDhb+1IF1oebJO/qv3VLD7hk6ETjdfId4Yazyc5f2v4GZTd0GRhu
-	YGeQkl9A+9lCWNp7PNyyFQEJiNzLd2E8h+vCDqIPPh8cqKtJ/rSK+fr1xT0yAY1vnRvpVOet
-	jH9RlIpMP1SphF3dMJLpCGAWpke5XsX0ldOXLfVs5avlAScrIDfPp7rW2dTpsoVGB8pEhYL8
-	sACQQGZKkIm2inq+NRk2CIHftPtlU1jmuHD7oArIttLM8PF4GZHBP7Zj+3uUu3MOGBlAq1ZW
-	43r6J8Z2lrZ6IILdDgv6/jBH9Q==;
+	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQu
+	Y29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtl
+	cm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5l
+	bEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=
+	v2-ed25519-20261206:ed25519-sha256:Z6k7lU4XW0mGyUP9IbOH+Z4hyKGnw/QLf3Ug4DBR
+	DahROoumGJ1PUmO5BPCLrZvo+cnS5HGzGjB1Ilyfx5PrCw==|v2-mldsa44-20261206:
+	mldsa44:OzTko35bRwtNvaV78MfhhgeQj98aND5z/4nUfmxQcLRqoXk4IhyXOs/u96pzUpeB
+	dQ48vYBlb2UIUr5ovyr/V36nEVQhGU0+ZCuXnhu6AJjlyVGedUDZp+p+0Ce8L0yCB1ajNlXd
+	+7pb0uS3uG6vutiIfhn2xl+Ygh7b9BzYGFJ+j00DiI9jLj6DM5jVLZfepmKv0+RG5iy11KHx
+	x6vqsS6gMO2M1PQWg0/JZc3QlIduYCogGntMn2ly8sOd8r7a3YxK0mShfGeV/WX/1U6Xqhy5
+	eejhsA0JhFEDEuBNhc8qlMpCY3GPXE1i6fvBZ4sahVNt+a+8xydpflg9anFOe+kVS6p+dT26
+	qIRtagp+eKOHWaNEUafms06uit0YsIWX75pd9gQGhcrG4z2mZr1BnXA098zwmII6eysnHx2V
+	zkoIFbpL6sknIQ9Z3WYYOgTEusT/zOLfShWIScglEXSSatiNRjke6VUC6Zcks3mb7EbLcBX1
+	Rl4jNmReOVn6z6372zO8lByiBEayzWAkk38ced74hfE6rp8y+Y6Sr9CJ8e2OjA1Beued2Z+n
+	k3RYgGhCd9th/ZXJLw1X6BAtboxuJq3ypbHjXKeVXvWmQDT7VcgFCNTPfBwBEqC77zwZUcHx
+	8obkyBkcUIOHrW84cmC9hn/RcwOBysHa+X5R7TLIq9UPvFAsQAP81pWUm4csXbgA5iDNB7kn
+	bKtLwwckKE5pocqyMYJh42zDjvm0EY9cTYsdmQZVBfBzOHMc7veaPimCNLtmfd5ulHokmZ44
+	LfwsCzWpb+celSd9U37qcdfwrNjM1Vm47xZd2U1A4KQwEdqzNowIeK3mC3CK3gTtds0Qtkjh
+	mztTN/CxgT42lbKLHOuUX/9UDpTHuRhjxTiZ9K/dSDNEVBNgS3GrzTz7UzFbNpMyJ8IwTyJx
+	hktHYcMidtkVUwO1rqQaAX95D98xGVOvtnIvIBL0JdyWnJgeFV/ZC8GWVP28JGoiOF9Yrftg
+	jf5R5u+wKm0LFh9zh+iLVhfp32NMAr/JRZx67ER5aGpRZHF1PuX7XkDMNLrIKrGn8AfTLIwg
+	Pi5AVwyksSqZGEuEy0Zf7L5oVZ/R4L6PIPPsc4GwxbR9cRMSQ4UjUeIQG7bnwQ9niT2dtyj3
+	B4YPdiqJCOfOpQtUn23VrhNdCe+2/gH271HABvMLaltynB18bG53DSTUMHkpWcOnHkH8Xxst
+	d+h615jXC5wOfHKYlCNQast2NDnpFpZjnGpPK3B3qtvojf1FdHmpUGnc4zWmshlHxRPYOHQB
+	f57Ye/WPaBJmIQB58JFNdHa8IPr5DSjRoRB8HQHjrO1WUPd3Bj0sg34Y0Vbbs0ehnmwbLAXB
+	NTW4bJ9/UqoPo3wgBIskNFgrRvMuprefx0GuJfUii9EzO++nByDZQ06O2fu++xC6J+CoG+Yl
+	/268JwdmJ03JJF7FWNT0lYs0jgYqYhh09Yn2kWf1M5IiZWNH+1mqS495KUzxwJLoWK1sOJYW
+	UBYS6C30btmwfMNIqpx7HRdZxsS7UowXCUcyjf4umP/RaVN6gb3gy5r0ENjTiDTqTkejGXHA
+	yJWqKKlLGV/hw3PmJHX4cXgO3h9APmJ6Hx/eOlCddlNB+/LZtAkoMPb5y3xAMeOY2fTKUK84
+	Eo4VgS3snrvsC1Bs+uFd6kU1jzDEaFy9XaVkDg1pZG83TekutqI8I5qsNkUWh1fizlt2+5JF
+	gnXC5GRABmznazm24uboo08ss/xaqlvAyQWsFy9ZU39HmjH0tEQ5wMcMVteXVLSYwt/bGq2E
+	4MSknf5PSopAJBtcYh2/14fKD74xbN5JW/k+yJZOBaYo/3SNYxW9/Awb3AmEJmKDLWI5C7WB
+	QqJ8GWZ7AOdjGykKY1irspeflWpqWW9d6UAS6z33sakkw8eC0xl+nvbmeBI78JhtlbUJ935C
+	FnkEC1Juk920WjaBm5nJY10SQU29E2qERIzLKuR6AQlTr3qyOKGkdbIYljrH7t7oA1RkhkWn
+	QFm8sIOmaoH0Qoudl0dx8SF2Gph8FkL8RrPZklxIcuuLFaiQDnVNYJQPrwi58meCA1N22uHq
+	BMD/wMSkcGtj8TI+O49e33dQkb25suc8xRj0m5AyduGdR8QYbg9ad62b1yYExVR1m4xe6YQz
+	OiuD0EUwC7FUIm110XDmg9YWuRWI5WPw4c3kOCwav0Vg6xSFYMFZ65Gwba+WRJkn20LJl/v+
+	SZ+GXmXse5aY7LzMFwXvcKXOZZnoMr8tK7ylehHbTAbbyyNxOo2QMKlSwFQekHjcPK8AGlBO
+	J25/2LTjk7B6nRgc3MAl6SKrw+8CRo2+WnNAKETY4G5qrQiOE3tLHywO/8pZBtx6g1INnaxN
+	9oT9yMDB9QSN2F+u89GymL5phs9RS+wPsaryTqhwC6nbJO8K+YXJVBbatkLWW0OsBnNbi4Of
+	1CahJ1Ky8fdYHNT23OghTWn6yF+CrQoIrJorU1Z0ESWGBBw2/PSXi0GWjwKizi1ZNmcAAdFb
+	G+qtHhb/OXKR92+dAPfzv1+YQO+l4TGrIt6tvhn8bVcMWl2R0twPg2D+i++V48PuNa98nBmT
+	sy7c33iwb/fG3t55rH+qL7XUQLbMq4AMyAKPiJAi6gjHX5dp/TO19L64/igHsrHcHPHezPcN
+	9kTgDYJpnBBkqsLwFhEcxhjxbOcn5T9HAE0bOBFfiYfaMxYFTQd+07QqjOFVR3+eLwuFKbBt
+	WPn/Bxx38tYqPQnKDtESQ0lflpFCHS7J4+vmpcPVVPnmETM0k7PKJeaSWn/xfGGLWXiZE5rq
+	DN59WnaTiDolmzsMb7pN6N2yI5fKqAWiDErutrhXsBNW+d1pJ1MeLdYEVYf2M8UB8M3b+Y1g
+	stvIGc02gZ1abQTs21gIBQwIA2vXPQ9QFI5nH/Ds8GDjxsrP+6ZZxSaFDuoc/vVbB/2Sb5z+
+	/fsFb1F1NLiny/h/SAk2uc2uJnM1whWtrbPotnGjYTPUv0zCDCnPNj45C6ZuBlEoA559MVYe
+	ZBA7CqYcXjYZzqV5/ZyX35pRMDUvQtIQxLFO7yk5JHLju9Zx0Jt4Trm6voEapLu9Dps/1gvF
+	VgIEOUUZiZ4I2LaZ5K0eAqtOp3wHGjU3P2V9o77FxuX/AmCYmp2fuNXY9/8ZJCg8VFlwgpyg
+	pcLDxcnf9ggQNkR2d32Wl5ihyM3f4Of3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0YKTo=|
+	v2-rsa-20261206:rsa-sha256:dXIHn9bGhPthu9qo/FDz8IcbxsEKFGYZSJWiYzrzV2isCn1f
+	+JdnGnjYQmjP5PM4exIxbpo2u+iwGVvxD9ljAIe7rBQy4vZO7tCFbySGE+eLe+dRufzGPhvw
+	eBV2vLpMKENNsZNNobpqAR1roB4BAFXhUTei4ByD/oMQfgSsiHskuXiub6Fl9zJiLuAgSQzT
+	TcbYpGWH3tWraK3+YyU657GZbngunDeqMIYtE6BR5DicvCLUvxH8PXGmh7PAz81pCpdjzt1J
+	14N7sYT3KO4VmjmMd1FGZ2k4HkWBPIIPHr9kBOEU1S5XW5YwyJyTgiXgVgnwTCJpqvGDzKr/
+	7FoyOg==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Mon, 07 Dec 2026 15:46:32 +0300
-Subject: [PATCH 02/16] net: ipa: refactor GSI code
+Date: Mon, 07 Dec 2026 15:46:41 +0300
+Subject: [PATCH 11/16] net: ipa: add WAN filter rule handling
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,7 +127,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
+Message-Id: <20261207-qcom-ipa2-support-v1-11-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
 In-Reply-To: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -141,3566 +141,1537 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- Vladimir Lypak <vladimir.lypak@gmail.com>, 
- Sireesh Kodali <sireeshkodali1@gmail.com>
+ Sireesh Kodali <sireeshkodali1@gmail.com>, 
+ Vladimir Lypak <vladimir.lypak@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647593; l=132173;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647593; l=50264;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=GMympkbr0UI90PcxHQORgDvITyYkdg73UrWMHz9MJ4Y=;
- b=GpBmTD5fI2955B+wXf8W+Vei8eUbvM4I/DswuQgGgBIs7pi7nFPXXRt+5Cqh9zTroD2QLAz2r
- bdLjjIi/hR0Bg+69viRkUHw/PwxsDxMqRA3oluLnp3SblDRwSwjKCMj
+ bh=EP2c0gyToZH3/BCMiNyQVCkUQaWbRXBqmjtbZYPtWeo=;
+ b=RT3XgCgUyx8UEPrb19EQjjAnDr3ttFxvTpcuRKTufbV500xH5niF5B464LFoveYEYrceb/7Hu
+ waJdh2SpaUXCeA4X1r15cJDghsdzu/jIQ76MBo5ptLuaRWDRuAJzLzi
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
-Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/Makefile                           |   2 +-
- drivers/net/ipa/gsi.c                              | 319 +++++++++++----------
- drivers/net/ipa/gsi_reg.c                          |  12 +-
- drivers/net/ipa/gsi_reg.h                          |   8 +-
- drivers/net/ipa/ipa.h                              |   6 +-
- drivers/net/ipa/ipa_cmd.c                          |  78 ++---
- drivers/net/ipa/ipa_cmd.h                          |  20 +-
- drivers/net/ipa/{gsi.h => ipa_dma.h}               | 183 ++++++++----
- .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |  61 ++--
- drivers/net/ipa/ipa_endpoint.c                     |  74 ++---
- drivers/net/ipa/ipa_endpoint.h                     |   6 +-
- drivers/net/ipa/ipa_gsi.c                          |  18 +-
- drivers/net/ipa/ipa_gsi.h                          |  12 +-
- drivers/net/ipa/ipa_main.c                         |  16 +-
- drivers/net/ipa/ipa_mem.c                          |  14 +-
- drivers/net/ipa/ipa_power.c                        |   4 +-
- drivers/net/ipa/ipa_table.c                        |  28 +-
- drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       | 185 ++++++------
- drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  89 +++---
- 19 files changed, 632 insertions(+), 503 deletions(-)
+ drivers/net/ipa/ipa_modem.c   |   6 +
+ drivers/net/ipa/ipa_qmi.c     | 393 ++++++++++++++++++++++++++++--
+ drivers/net/ipa/ipa_qmi.h     |   9 +
+ drivers/net/ipa/ipa_qmi_msg.c | 555 ++++++++++++++++++++++++++++++++++++++++++
+ drivers/net/ipa/ipa_qmi_msg.h | 156 +++++++++++-
+ drivers/net/ipa/ipa_table.c   | 129 +++++++++-
+ 6 files changed, 1211 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-index e148ec3c1a10..7bfab02b27b9 100644
---- a/drivers/net/ipa/Makefile
-+++ b/drivers/net/ipa/Makefile
-@@ -13,7 +13,7 @@ obj-$(CONFIG_QCOM_IPA)	+=	ipa.o
+diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
+index d84c1dbd3b1a..67d81e7954dd 100644
+--- a/drivers/net/ipa/ipa_modem.c
++++ b/drivers/net/ipa/ipa_modem.c
+@@ -71,6 +71,12 @@ static int ipa_open(struct net_device *netdev)
  
- ipa-y			:=	ipa_main.o ipa_power.o ipa_reg.o ipa_mem.o \
- 				ipa_table.o ipa_interrupt.o gsi.o gsi_reg.o \
--				gsi_trans.o ipa_gsi.o ipa_smp2p.o ipa_uc.o \
-+				ipa_trans.o ipa_gsi.o ipa_smp2p.o ipa_uc.o \
- 				ipa_endpoint.o ipa_cmd.o ipa_modem.o \
- 				ipa_resource.o ipa_qmi.o ipa_qmi_msg.o \
- 				ipa_sysfs.o
-diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-index 624649484d62..cf6a1881ec83 100644
---- a/drivers/net/ipa/gsi.c
-+++ b/drivers/net/ipa/gsi.c
-@@ -13,15 +13,18 @@
- #include <linux/platform_device.h>
- #include <linux/types.h>
+ 	netif_start_queue(netdev);
  
--#include "gsi.h"
--#include "gsi_private.h"
-+#include "ipa_dma.h"
-+#include "ipa_dma_private.h"
- #include "gsi_reg.h"
--#include "gsi_trans.h"
-+#include "ipa_trans.h"
- #include "ipa_data.h"
- #include "ipa_gsi.h"
- #include "ipa_version.h"
- #include "reg.h"
- 
-+static u32 gsi_channel_tre_max(struct ipa_dma *gsi, u32 channel_id);
-+static void gsi_exit(struct ipa_dma *gsi);
++	/* The stock AP installs the WAN downlink filters when the interface
++	 * comes up; do the same so a modem call-setup filter reset cannot
++	 * leave the modem without them.
++	 */
++	ipa_qmi_wan_filters_install(ipa);
 +
- /**
-  * DOC: The IPA Generic Software Interface
-  *
-@@ -164,15 +167,15 @@ static void gsi_validate_build(void)
- }
+ 	(void)pm_runtime_put_autosuspend(dev);
  
- /* Return the channel id associated with a given channel */
--static u32 gsi_channel_id(struct gsi_channel *channel)
-+static u32 gsi_channel_id(struct ipa_channel *channel)
- {
--	return channel - &channel->gsi->channel[0];
-+	return channel - &channel->dma_subsys->channel[0];
- }
- 
- /* An initialized channel has a non-null GSI pointer */
--static bool gsi_channel_initialized(struct gsi_channel *channel)
-+static bool gsi_channel_initialized(struct ipa_channel *channel)
- {
--	return !!channel->gsi;
-+	return !!channel->dma_subsys;
- }
- 
- /* Encode the channel protocol for the CH_C_CNTXT_0 register */
-@@ -192,7 +195,7 @@ static u32 ch_c_cntxt_0_type_encode(enum ipa_version version,
- }
- 
- /* Update the GSI IRQ type register with the cached value */
--static void gsi_irq_type_update(struct gsi *gsi, u32 val)
-+static void gsi_irq_type_update(struct ipa_dma *gsi, u32 val)
- {
- 	const struct reg *reg = gsi_reg(gsi, CNTXT_TYPE_IRQ_MSK);
- 
-@@ -200,12 +203,12 @@ static void gsi_irq_type_update(struct gsi *gsi, u32 val)
- 	iowrite32(val, gsi->virt + reg_offset(reg));
- }
- 
--static void gsi_irq_type_enable(struct gsi *gsi, enum gsi_irq_type_id type_id)
-+static void gsi_irq_type_enable(struct ipa_dma *gsi, enum gsi_irq_type_id type_id)
- {
- 	gsi_irq_type_update(gsi, gsi->type_enabled_bitmap | type_id);
- }
- 
--static void gsi_irq_type_disable(struct gsi *gsi, enum gsi_irq_type_id type_id)
-+static void gsi_irq_type_disable(struct ipa_dma *gsi, enum gsi_irq_type_id type_id)
- {
- 	gsi_irq_type_update(gsi, gsi->type_enabled_bitmap & ~type_id);
- }
-@@ -215,7 +218,7 @@ static void gsi_irq_type_disable(struct gsi *gsi, enum gsi_irq_type_id type_id)
-  * only enabled when we issue an event ring command.  Only the event
-  * ring being operated on has this interrupt enabled.
-  */
--static void gsi_irq_ev_ctrl_enable(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_irq_ev_ctrl_enable(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	u32 val = BIT(evt_ring_id);
- 	const struct reg *reg;
-@@ -233,7 +236,7 @@ static void gsi_irq_ev_ctrl_enable(struct gsi *gsi, u32 evt_ring_id)
- }
- 
- /* Disable event ring control interrupts */
--static void gsi_irq_ev_ctrl_disable(struct gsi *gsi)
-+static void gsi_irq_ev_ctrl_disable(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 
-@@ -248,7 +251,7 @@ static void gsi_irq_ev_ctrl_disable(struct gsi *gsi)
-  * enabled when we issue a channel command.  Only the channel being
-  * operated on has this interrupt enabled.
-  */
--static void gsi_irq_ch_ctrl_enable(struct gsi *gsi, u32 channel_id)
-+static void gsi_irq_ch_ctrl_enable(struct ipa_dma *gsi, u32 channel_id)
- {
- 	u32 val = BIT(channel_id);
- 	const struct reg *reg;
-@@ -267,7 +270,7 @@ static void gsi_irq_ch_ctrl_enable(struct gsi *gsi, u32 channel_id)
- }
- 
- /* Disable channel control interrupts */
--static void gsi_irq_ch_ctrl_disable(struct gsi *gsi)
-+static void gsi_irq_ch_ctrl_disable(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 
-@@ -277,7 +280,7 @@ static void gsi_irq_ch_ctrl_disable(struct gsi *gsi)
- 	iowrite32(0, gsi->virt + reg_offset(reg));
- }
- 
--static void gsi_irq_ieob_enable_one(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_irq_ieob_enable_one(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	bool enable_ieob = !gsi->ieob_enabled_bitmap;
- 	const struct reg *reg;
-@@ -294,7 +297,7 @@ static void gsi_irq_ieob_enable_one(struct gsi *gsi, u32 evt_ring_id)
- 		gsi_irq_type_enable(gsi, GSI_IEOB);
- }
- 
--static void gsi_irq_ieob_disable(struct gsi *gsi, u32 event_mask)
-+static void gsi_irq_ieob_disable(struct ipa_dma *gsi, u32 event_mask)
- {
- 	const struct reg *reg;
- 	u32 val;
-@@ -310,13 +313,13 @@ static void gsi_irq_ieob_disable(struct gsi *gsi, u32 event_mask)
- 	iowrite32(val, gsi->virt + reg_offset(reg));
- }
- 
--static void gsi_irq_ieob_disable_one(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_irq_ieob_disable_one(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	gsi_irq_ieob_disable(gsi, BIT(evt_ring_id));
- }
- 
- /* Enable all GSI_interrupt types */
--static void gsi_irq_enable(struct gsi *gsi)
-+static void gsi_irq_enable(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 val;
-@@ -344,7 +347,7 @@ static void gsi_irq_enable(struct gsi *gsi)
- }
- 
- /* Disable all GSI interrupt types */
--static void gsi_irq_disable(struct gsi *gsi)
-+static void gsi_irq_disable(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 
-@@ -381,7 +384,7 @@ static u32 gsi_ring_index(struct gsi_ring *ring, u32 offset)
-  * completion to be signaled.  Returns true if the command completes
-  * or false if it times out.
-  */
--static bool gsi_command(struct gsi *gsi, u32 reg, u32 val)
-+static bool gsi_command(struct ipa_dma *gsi, u32 reg, u32 val)
- {
- 	unsigned long timeout = msecs_to_jiffies(GSI_CMD_TIMEOUT);
- 	struct completion *completion = &gsi->completion;
-@@ -395,7 +398,7 @@ static bool gsi_command(struct gsi *gsi, u32 reg, u32 val)
- 
- /* Return the hardware's notion of the current state of an event ring */
- static enum gsi_evt_ring_state
--gsi_evt_ring_state(struct gsi *gsi, u32 evt_ring_id)
-+gsi_evt_ring_state(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	const struct reg *reg = gsi_reg(gsi, EV_CH_E_CNTXT_0);
- 	u32 val;
-@@ -406,7 +409,7 @@ gsi_evt_ring_state(struct gsi *gsi, u32 evt_ring_id)
- }
- 
- /* Issue an event ring command and wait for it to complete */
--static void gsi_evt_ring_command(struct gsi *gsi, u32 evt_ring_id,
-+static void gsi_evt_ring_command(struct ipa_dma *gsi, u32 evt_ring_id,
- 				 enum gsi_evt_cmd_opcode opcode)
- {
- 	struct device *dev = gsi->dev;
-@@ -433,7 +436,7 @@ static void gsi_evt_ring_command(struct gsi *gsi, u32 evt_ring_id,
- }
- 
- /* Allocate an event ring in NOT_ALLOCATED state */
--static int gsi_evt_ring_alloc_command(struct gsi *gsi, u32 evt_ring_id)
-+static int gsi_evt_ring_alloc_command(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	enum gsi_evt_ring_state state;
- 
-@@ -459,7 +462,7 @@ static int gsi_evt_ring_alloc_command(struct gsi *gsi, u32 evt_ring_id)
- }
- 
- /* Reset a GSI event ring in ALLOCATED or ERROR state. */
--static void gsi_evt_ring_reset_command(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_evt_ring_reset_command(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	enum gsi_evt_ring_state state;
- 
-@@ -483,7 +486,7 @@ static void gsi_evt_ring_reset_command(struct gsi *gsi, u32 evt_ring_id)
- }
- 
- /* Issue a hardware de-allocation request for an allocated event ring */
--static void gsi_evt_ring_de_alloc_command(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_evt_ring_de_alloc_command(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	enum gsi_evt_ring_state state;
- 
-@@ -506,11 +509,11 @@ static void gsi_evt_ring_de_alloc_command(struct gsi *gsi, u32 evt_ring_id)
- }
- 
- /* Fetch the current state of a channel from hardware */
--static enum gsi_channel_state gsi_channel_state(struct gsi_channel *channel)
-+static enum gsi_channel_state gsi_channel_state(struct ipa_channel *channel)
- {
--	const struct reg *reg = gsi_reg(channel->gsi, CH_C_CNTXT_0);
-+	const struct reg *reg = gsi_reg(channel->dma_subsys, CH_C_CNTXT_0);
- 	u32 channel_id = gsi_channel_id(channel);
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	void __iomem *virt = gsi->virt;
- 	u32 val;
- 
-@@ -522,10 +525,10 @@ static enum gsi_channel_state gsi_channel_state(struct gsi_channel *channel)
- 
- /* Issue a channel command and wait for it to complete */
- static void
--gsi_channel_command(struct gsi_channel *channel, enum gsi_ch_cmd_opcode opcode)
-+gsi_channel_command(struct ipa_channel *channel, enum gsi_ch_cmd_opcode opcode)
- {
- 	u32 channel_id = gsi_channel_id(channel);
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	struct device *dev = gsi->dev;
- 	const struct reg *reg;
- 	bool timeout;
-@@ -550,9 +553,9 @@ gsi_channel_command(struct gsi_channel *channel, enum gsi_ch_cmd_opcode opcode)
- }
- 
- /* Allocate GSI channel in NOT_ALLOCATED state */
--static int gsi_channel_alloc_command(struct gsi *gsi, u32 channel_id)
-+static int gsi_channel_alloc_command(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	struct device *dev = gsi->dev;
- 	enum gsi_channel_state state;
- 
-@@ -578,9 +581,9 @@ static int gsi_channel_alloc_command(struct gsi *gsi, u32 channel_id)
- }
- 
- /* Start an ALLOCATED channel */
--static int gsi_channel_start_command(struct gsi_channel *channel)
-+static int gsi_channel_start_command(struct ipa_channel *channel)
- {
--	struct device *dev = channel->gsi->dev;
-+	struct device *dev = channel->dma_subsys->dev;
- 	enum gsi_channel_state state;
- 
- 	state = gsi_channel_state(channel);
-@@ -605,9 +608,9 @@ static int gsi_channel_start_command(struct gsi_channel *channel)
- }
- 
- /* Stop a GSI channel in STARTED state */
--static int gsi_channel_stop_command(struct gsi_channel *channel)
-+static int gsi_channel_stop_command(struct ipa_channel *channel)
- {
--	struct device *dev = channel->gsi->dev;
-+	struct device *dev = channel->dma_subsys->dev;
- 	enum gsi_channel_state state;
- 
- 	state = gsi_channel_state(channel);
-@@ -643,9 +646,9 @@ static int gsi_channel_stop_command(struct gsi_channel *channel)
- }
- 
- /* Reset a GSI channel in ALLOCATED or ERROR state. */
--static void gsi_channel_reset_command(struct gsi_channel *channel)
-+static void gsi_channel_reset_command(struct ipa_channel *channel)
- {
--	struct device *dev = channel->gsi->dev;
-+	struct device *dev = channel->dma_subsys->dev;
- 	enum gsi_channel_state state;
- 
- 	/* A short delay is required before a RESET command */
-@@ -671,9 +674,9 @@ static void gsi_channel_reset_command(struct gsi_channel *channel)
- }
- 
- /* Deallocate an ALLOCATED GSI channel */
--static void gsi_channel_de_alloc_command(struct gsi *gsi, u32 channel_id)
-+static void gsi_channel_de_alloc_command(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	struct device *dev = gsi->dev;
- 	enum gsi_channel_state state;
- 
-@@ -699,7 +702,7 @@ static void gsi_channel_de_alloc_command(struct gsi *gsi, u32 channel_id)
-  * we supply one less than that with the doorbell.  Update the event ring
-  * index field with the value provided.
-  */
--static void gsi_evt_ring_doorbell(struct gsi *gsi, u32 evt_ring_id, u32 index)
-+static void gsi_evt_ring_doorbell(struct ipa_dma *gsi, u32 evt_ring_id, u32 index)
- {
- 	const struct reg *reg = gsi_reg(gsi, EV_CH_E_DOORBELL_0);
- 	struct gsi_ring *ring = &gsi->evt_ring[evt_ring_id].ring;
-@@ -713,7 +716,7 @@ static void gsi_evt_ring_doorbell(struct gsi *gsi, u32 evt_ring_id, u32 index)
- }
- 
- /* Program an event ring for use */
--static void gsi_evt_ring_program(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_evt_ring_program(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	struct gsi_evt_ring *evt_ring = &gsi->evt_ring[evt_ring_id];
- 	struct gsi_ring *ring = &evt_ring->ring;
-@@ -773,11 +776,11 @@ static void gsi_evt_ring_program(struct gsi *gsi, u32 evt_ring_id)
- }
- 
- /* Find the transaction whose completion indicates a channel is quiesced */
--static struct gsi_trans *gsi_channel_trans_last(struct gsi_channel *channel)
-+static struct ipa_trans *gsi_channel_trans_last(struct ipa_channel *channel)
- {
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 	u32 pending_id = trans_info->pending_id;
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	u16 trans_id;
- 
- 	if (channel->toward_ipa && pending_id != trans_info->free_id) {
-@@ -807,26 +810,26 @@ static struct gsi_trans *gsi_channel_trans_last(struct gsi_channel *channel)
- }
- 
- /* Wait for transaction activity on a channel to complete */
--static void gsi_channel_trans_quiesce(struct gsi_channel *channel)
-+static void gsi_channel_trans_quiesce(struct ipa_channel *channel)
- {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 
- 	/* Get the last transaction, and wait for it to complete */
- 	trans = gsi_channel_trans_last(channel);
- 	if (trans) {
- 		wait_for_completion(&trans->completion);
--		gsi_trans_free(trans);
-+		ipa_trans_free(trans);
- 	}
- }
- 
- /* Program a channel for use; there is no gsi_channel_deprogram() */
--static void gsi_channel_program(struct gsi_channel *channel, bool doorbell)
-+static void gsi_channel_program(struct ipa_channel *channel, bool doorbell)
- {
- 	size_t size = channel->tre_ring.count * GSI_RING_ELEMENT_SIZE;
- 	u32 channel_id = gsi_channel_id(channel);
- 	union gsi_channel_scratch scr = { };
- 	struct gsi_channel_scratch_gpi *gpi;
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	const struct reg *reg;
- 	u32 wrr_weight = 0;
- 	u32 offset;
-@@ -921,9 +924,9 @@ static void gsi_channel_program(struct gsi_channel *channel, bool doorbell)
- 	/* All done! */
- }
- 
--static int __gsi_channel_start(struct gsi_channel *channel, bool resume)
-+static int __gsi_channel_start(struct ipa_channel *channel, bool resume)
- {
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	int ret;
- 
- 	/* Prior to IPA v4.0 suspend/resume is not implemented by GSI */
-@@ -940,9 +943,9 @@ static int __gsi_channel_start(struct gsi_channel *channel, bool resume)
- }
- 
- /* Start an allocated GSI channel */
--int gsi_channel_start(struct gsi *gsi, u32 channel_id)
-+static int gsi_channel_start(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	int ret;
- 
- 	/* Enable NAPI and the completion interrupt */
-@@ -958,7 +961,7 @@ int gsi_channel_start(struct gsi *gsi, u32 channel_id)
- 	return ret;
- }
- 
--static int gsi_channel_stop_retry(struct gsi_channel *channel)
-+static int gsi_channel_stop_retry(struct ipa_channel *channel)
- {
- 	u32 retries = GSI_CHANNEL_STOP_RETRIES;
- 	int ret;
-@@ -973,9 +976,9 @@ static int gsi_channel_stop_retry(struct gsi_channel *channel)
- 	return ret;
- }
- 
--static int __gsi_channel_stop(struct gsi_channel *channel, bool suspend)
-+static int __gsi_channel_stop(struct ipa_channel *channel, bool suspend)
- {
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	int ret;
- 
- 	/* Wait for any underway transactions to complete before stopping. */
-@@ -995,9 +998,9 @@ static int __gsi_channel_stop(struct gsi_channel *channel, bool suspend)
- }
- 
- /* Stop a started channel */
--int gsi_channel_stop(struct gsi *gsi, u32 channel_id)
-+static int gsi_channel_stop(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	int ret;
- 
- 	ret = __gsi_channel_stop(channel, false);
-@@ -1012,9 +1015,9 @@ int gsi_channel_stop(struct gsi *gsi, u32 channel_id)
- }
- 
- /* Reset and reconfigure a channel, (possibly) enabling the doorbell engine */
--void gsi_channel_reset(struct gsi *gsi, u32 channel_id, bool doorbell)
-+static void gsi_channel_reset(struct ipa_dma *gsi, u32 channel_id, bool doorbell)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 
- 	mutex_lock(&gsi->mutex);
- 
-@@ -1026,15 +1029,15 @@ void gsi_channel_reset(struct gsi *gsi, u32 channel_id, bool doorbell)
- 	/* Hardware assumes this is 0 following reset */
- 	channel->tre_ring.index = 0;
- 	gsi_channel_program(channel, doorbell);
--	gsi_channel_trans_cancel_pending(channel);
-+	ipa_channel_trans_cancel_pending(channel);
- 
- 	mutex_unlock(&gsi->mutex);
- }
- 
- /* Stop a started channel for suspend */
--int gsi_channel_suspend(struct gsi *gsi, u32 channel_id)
-+static int gsi_channel_suspend(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	int ret;
- 
- 	ret = __gsi_channel_stop(channel, true);
-@@ -1048,28 +1051,28 @@ int gsi_channel_suspend(struct gsi *gsi, u32 channel_id)
- }
- 
- /* Resume a suspended channel (starting if stopped) */
--int gsi_channel_resume(struct gsi *gsi, u32 channel_id)
-+static int gsi_channel_resume(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 
- 	return __gsi_channel_start(channel, true);
- }
- 
- /* Prevent all GSI interrupts while suspended */
--void gsi_suspend(struct gsi *gsi)
-+static void gsi_suspend(struct ipa_dma *gsi)
- {
- 	disable_irq(gsi->irq);
- }
- 
- /* Allow all GSI interrupts again when resuming */
--void gsi_resume(struct gsi *gsi)
-+static void gsi_resume(struct ipa_dma *gsi)
- {
- 	enable_irq(gsi->irq);
- }
- 
--void gsi_trans_tx_committed(struct gsi_trans *trans)
-+void gsi_trans_tx_committed(struct ipa_trans *trans)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
- 
- 	channel->trans_count++;
- 	channel->byte_count += trans->len;
-@@ -1078,11 +1081,11 @@ void gsi_trans_tx_committed(struct gsi_trans *trans)
- 	trans->byte_count = channel->byte_count;
- }
- 
--void gsi_trans_tx_queued(struct gsi_trans *trans)
-+void gsi_trans_tx_queued(struct ipa_trans *trans)
- {
- 	u32 channel_id = trans->channel_id;
--	struct gsi *gsi = trans->gsi;
--	struct gsi_channel *channel;
-+	struct ipa_dma *gsi = trans->dma_subsys;
-+	struct ipa_channel *channel;
- 	u32 trans_count;
- 	u32 byte_count;
- 
-@@ -1111,11 +1114,11 @@ void gsi_trans_tx_queued(struct gsi_trans *trans)
-  * We report this information to the network stack, which uses it to manage
-  * the rate at which data is sent to hardware.
-  */
--static void gsi_trans_tx_completed(struct gsi_trans *trans)
-+void gsi_trans_tx_completed(struct ipa_trans *trans)
- {
- 	u32 channel_id = trans->channel_id;
--	struct gsi *gsi = trans->gsi;
--	struct gsi_channel *channel;
-+	struct ipa_dma *gsi = trans->dma_subsys;
-+	struct ipa_channel *channel;
- 	u32 trans_count;
- 	u32 byte_count;
- 
-@@ -1130,7 +1133,7 @@ static void gsi_trans_tx_completed(struct gsi_trans *trans)
- }
- 
- /* Channel control interrupt handler */
--static void gsi_isr_chan_ctrl(struct gsi *gsi)
-+static void gsi_isr_chan_ctrl(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 channel_mask;
-@@ -1151,7 +1154,7 @@ static void gsi_isr_chan_ctrl(struct gsi *gsi)
- }
- 
- /* Event ring control interrupt handler */
--static void gsi_isr_evt_ctrl(struct gsi *gsi)
-+static void gsi_isr_evt_ctrl(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 event_mask;
-@@ -1173,7 +1176,7 @@ static void gsi_isr_evt_ctrl(struct gsi *gsi)
- 
- /* Global channel error interrupt handler */
- static void
--gsi_isr_glob_chan_err(struct gsi *gsi, u32 err_ee, u32 channel_id, u32 code)
-+gsi_isr_glob_chan_err(struct ipa_dma *gsi, u32 err_ee, u32 channel_id, u32 code)
- {
- 	if (code == GSI_OUT_OF_RESOURCES) {
- 		dev_err(gsi->dev, "channel %u out of resources\n", channel_id);
-@@ -1188,7 +1191,7 @@ gsi_isr_glob_chan_err(struct gsi *gsi, u32 err_ee, u32 channel_id, u32 code)
- 
- /* Global event error interrupt handler */
- static void
--gsi_isr_glob_evt_err(struct gsi *gsi, u32 err_ee, u32 evt_ring_id, u32 code)
-+gsi_isr_glob_evt_err(struct ipa_dma *gsi, u32 err_ee, u32 evt_ring_id, u32 code)
- {
- 	if (code == GSI_OUT_OF_RESOURCES) {
- 		struct gsi_evt_ring *evt_ring = &gsi->evt_ring[evt_ring_id];
-@@ -1206,7 +1209,7 @@ gsi_isr_glob_evt_err(struct gsi *gsi, u32 err_ee, u32 evt_ring_id, u32 code)
- }
- 
- /* Global error interrupt handler */
--static void gsi_isr_glob_err(struct gsi *gsi)
-+static void gsi_isr_glob_err(struct ipa_dma *gsi)
- {
- 	const struct reg *log_reg;
- 	const struct reg *clr_reg;
-@@ -1241,7 +1244,7 @@ static void gsi_isr_glob_err(struct gsi *gsi)
- }
- 
- /* Generic EE interrupt handler */
--static void gsi_isr_gp_int1(struct gsi *gsi)
-+static void gsi_isr_gp_int1(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 result;
-@@ -1290,7 +1293,7 @@ static void gsi_isr_gp_int1(struct gsi *gsi)
- }
- 
- /* Inter-EE interrupt handler */
--static void gsi_isr_glob_ee(struct gsi *gsi)
-+static void gsi_isr_glob_ee(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 val;
-@@ -1316,7 +1319,7 @@ static void gsi_isr_glob_ee(struct gsi *gsi)
- }
- 
- /* I/O completion interrupt event */
--static void gsi_isr_ieob(struct gsi *gsi)
-+static void gsi_isr_ieob(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 event_mask;
-@@ -1339,7 +1342,7 @@ static void gsi_isr_ieob(struct gsi *gsi)
- }
- 
- /* General event interrupts represent serious problems, so report them */
--static void gsi_isr_general(struct gsi *gsi)
-+static void gsi_isr_general(struct ipa_dma *gsi)
- {
- 	struct device *dev = gsi->dev;
- 	const struct reg *reg;
-@@ -1364,7 +1367,7 @@ static void gsi_isr_general(struct gsi *gsi)
-  */
- static irqreturn_t gsi_isr(int irq, void *dev_id)
- {
--	struct gsi *gsi = dev_id;
-+	struct ipa_dma *gsi = dev_id;
- 	const struct reg *reg;
- 	u32 intr_mask;
- 	u32 cnt = 0;
-@@ -1418,7 +1421,7 @@ static irqreturn_t gsi_isr(int irq, void *dev_id)
- }
- 
- /* Init function for GSI IRQ lookup; there is no gsi_irq_exit() */
--static int gsi_irq_init(struct gsi *gsi, struct platform_device *pdev)
-+static int gsi_irq_init(struct ipa_dma *gsi, struct platform_device *pdev)
- {
- 	int ret;
- 
-@@ -1432,17 +1435,17 @@ static int gsi_irq_init(struct gsi *gsi, struct platform_device *pdev)
- }
- 
- /* Return the transaction associated with a transfer completion event */
--static struct gsi_trans *
--gsi_event_trans(struct gsi *gsi, struct gsi_event *event)
-+static struct ipa_trans *
-+gsi_event_trans(struct ipa_dma *gsi, struct gsi_event *event)
- {
- 	u32 channel_id = event->chid;
--	struct gsi_channel *channel;
--	struct gsi_trans *trans;
-+	struct ipa_channel *channel;
-+	struct ipa_trans *trans;
- 	u32 tre_offset;
- 	u32 tre_index;
- 
- 	channel = &gsi->channel[channel_id];
--	if (WARN(!channel->gsi, "event has bad channel %u\n", channel_id))
-+	if (WARN(!channel->dma_subsys, "event has bad channel %u\n", channel_id))
- 		return NULL;
- 
- 	/* Event xfer_ptr records the TRE it's associated with */
-@@ -1481,7 +1484,7 @@ gsi_event_trans(struct gsi *gsi, struct gsi_event *event)
-  *
-  * Note that @index always refers to an element *within* the event ring.
-  */
--static void gsi_evt_ring_update(struct gsi *gsi, u32 evt_ring_id, u32 index)
-+static void gsi_evt_ring_update(struct ipa_dma *gsi, u32 evt_ring_id, u32 index)
- {
- 	struct gsi_evt_ring *evt_ring = &gsi->evt_ring[evt_ring_id];
- 	struct gsi_ring *ring = &evt_ring->ring;
-@@ -1506,7 +1509,7 @@ static void gsi_evt_ring_update(struct gsi *gsi, u32 evt_ring_id, u32 index)
- 	event_avail = ring->count - old_index % ring->count;
- 	event_done = gsi_ring_virt(ring, index);
- 	do {
--		struct gsi_trans *trans;
-+		struct ipa_trans *trans;
- 
- 		trans = gsi_event_trans(gsi, event);
- 		if (!trans)
-@@ -1517,7 +1520,7 @@ static void gsi_evt_ring_update(struct gsi *gsi, u32 evt_ring_id, u32 index)
- 		else
- 			gsi_trans_tx_completed(trans);
- 
--		gsi_trans_move_complete(trans);
-+		ipa_trans_move_complete(trans);
- 
- 		/* Move on to the next event and transaction */
- 		if (--event_avail)
-@@ -1531,7 +1534,7 @@ static void gsi_evt_ring_update(struct gsi *gsi, u32 evt_ring_id, u32 index)
- }
- 
- /* Initialize a ring, including allocating DMA memory for its entries */
--static int gsi_ring_alloc(struct gsi *gsi, struct gsi_ring *ring, u32 count)
-+static int gsi_ring_alloc(struct ipa_dma *gsi, struct gsi_ring *ring, u32 count)
- {
- 	u32 size = count * GSI_RING_ELEMENT_SIZE;
- 	struct device *dev = gsi->dev;
-@@ -1553,7 +1556,7 @@ static int gsi_ring_alloc(struct gsi *gsi, struct gsi_ring *ring, u32 count)
- }
- 
- /* Free a previously-allocated ring */
--static void gsi_ring_free(struct gsi *gsi, struct gsi_ring *ring)
-+static void gsi_ring_free(struct ipa_dma *gsi, struct gsi_ring *ring)
- {
- 	size_t size = ring->count * GSI_RING_ELEMENT_SIZE;
- 
-@@ -1561,7 +1564,7 @@ static void gsi_ring_free(struct gsi *gsi, struct gsi_ring *ring)
- }
- 
- /* Allocate an available event ring id */
--static int gsi_evt_ring_id_alloc(struct gsi *gsi)
-+static int gsi_evt_ring_id_alloc(struct ipa_dma *gsi)
- {
- 	u32 evt_ring_id;
- 
-@@ -1577,17 +1580,17 @@ static int gsi_evt_ring_id_alloc(struct gsi *gsi)
- }
- 
- /* Free a previously-allocated event ring id */
--static void gsi_evt_ring_id_free(struct gsi *gsi, u32 evt_ring_id)
-+static void gsi_evt_ring_id_free(struct ipa_dma *gsi, u32 evt_ring_id)
- {
- 	gsi->event_bitmap &= ~BIT(evt_ring_id);
- }
- 
- /* Ring a channel doorbell, reporting the first un-filled entry */
--void gsi_channel_doorbell(struct gsi_channel *channel)
-+void gsi_channel_doorbell(struct ipa_channel *channel)
- {
- 	struct gsi_ring *tre_ring = &channel->tre_ring;
- 	u32 channel_id = gsi_channel_id(channel);
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	const struct reg *reg;
- 	u32 val;
- 
-@@ -1598,12 +1601,12 @@ void gsi_channel_doorbell(struct gsi_channel *channel)
- }
- 
- /* Consult hardware, move newly completed transactions to completed state */
--void gsi_channel_update(struct gsi_channel *channel)
-+void gsi_channel_update(struct ipa_channel *channel)
- {
- 	u32 evt_ring_id = channel->evt_ring_id;
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	struct gsi_evt_ring *evt_ring;
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	struct gsi_ring *ring;
- 	const struct reg *reg;
- 	u32 offset;
-@@ -1646,14 +1649,14 @@ void gsi_channel_update(struct gsi_channel *channel)
-  * moved to completed state and the first such transaction is returned.
-  * If there are no more completed transactions, a null pointer is returned.
-  */
--static struct gsi_trans *gsi_channel_poll_one(struct gsi_channel *channel)
-+static struct ipa_trans *gsi_channel_poll_one(struct ipa_channel *channel)
- {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 
- 	/* Get the first completed transaction */
--	trans = gsi_channel_trans_complete(channel);
-+	trans = ipa_channel_trans_complete(channel);
- 	if (trans)
--		gsi_trans_move_polled(trans);
-+		ipa_trans_move_polled(trans);
- 
- 	return trans;
- }
-@@ -1667,26 +1670,26 @@ static struct gsi_trans *gsi_channel_poll_one(struct gsi_channel *channel)
-  *
-  * Single transactions completed by hardware are polled until either
-  * the budget is exhausted, or there are no more.  Each transaction
-- * polled is passed to gsi_trans_complete(), to perform remaining
-+ * polled is passed to ipa_trans_complete(), to perform remaining
-  * completion processing and retire/free the transaction.
-  */
- static int gsi_channel_poll(struct napi_struct *napi, int budget)
- {
--	struct gsi_channel *channel;
-+	struct ipa_channel *channel;
- 	int count;
- 
--	channel = container_of(napi, struct gsi_channel, napi);
-+	channel = container_of(napi, struct ipa_channel, napi);
- 	for (count = 0; count < budget; count++) {
--		struct gsi_trans *trans;
-+		struct ipa_trans *trans;
- 
- 		trans = gsi_channel_poll_one(channel);
- 		if (!trans)
- 			break;
--		gsi_trans_complete(trans);
-+		ipa_trans_complete(trans);
- 	}
- 
- 	if (count < budget && napi_complete(napi))
--		gsi_irq_ieob_enable_one(channel->gsi, channel->evt_ring_id);
-+		gsi_irq_ieob_enable_one(channel->dma_subsys, channel->evt_ring_id);
- 
- 	return count;
- }
-@@ -1706,9 +1709,9 @@ static u32 gsi_event_bitmap_init(u32 evt_ring_max)
- }
- 
- /* Setup function for a single channel */
--static int gsi_channel_setup_one(struct gsi *gsi, u32 channel_id)
-+static int gsi_channel_setup_one(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	u32 evt_ring_id = channel->evt_ring_id;
- 	int ret;
- 
-@@ -1744,9 +1747,9 @@ static int gsi_channel_setup_one(struct gsi *gsi, u32 channel_id)
- }
- 
- /* Inverse of gsi_channel_setup_one() */
--static void gsi_channel_teardown_one(struct gsi *gsi, u32 channel_id)
-+static void gsi_channel_teardown_one(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	u32 evt_ring_id = channel->evt_ring_id;
- 
- 	if (!gsi_channel_initialized(channel))
-@@ -1763,7 +1766,7 @@ static void gsi_channel_teardown_one(struct gsi *gsi, u32 channel_id)
-  * the ability to determine channel state for a modem channel, so we simply
-  * issue the command and wait for it to complete.
-  */
--static int gsi_generic_command(struct gsi *gsi, u32 channel_id,
-+static int gsi_generic_command(struct ipa_dma *gsi, u32 channel_id,
- 			       enum gsi_generic_cmd_opcode opcode,
- 			       u8 params)
- {
-@@ -1816,13 +1819,13 @@ static int gsi_generic_command(struct gsi *gsi, u32 channel_id,
- 	return -ETIMEDOUT;
- }
- 
--static int gsi_modem_channel_alloc(struct gsi *gsi, u32 channel_id)
-+static int gsi_modem_channel_alloc(struct ipa_dma *gsi, u32 channel_id)
- {
- 	return gsi_generic_command(gsi, channel_id,
- 				   GSI_GENERIC_ALLOCATE_CHANNEL, 0);
- }
- 
--static void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
-+static void gsi_modem_channel_halt(struct ipa_dma *gsi, u32 channel_id)
- {
- 	u32 retries = GSI_CHANNEL_MODEM_HALT_RETRIES;
- 	int ret;
-@@ -1839,7 +1842,7 @@ static void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
- 
- /* Enable or disable flow control for a modem GSI TX channel (IPA v4.2+) */
- void
--gsi_modem_channel_flow_control(struct gsi *gsi, u32 channel_id, bool enable)
-+gsi_modem_channel_flow_control(struct ipa_dma *gsi, u32 channel_id, bool enable)
- {
- 	u32 retries = 0;
- 	u32 command;
-@@ -1864,7 +1867,7 @@ gsi_modem_channel_flow_control(struct gsi *gsi, u32 channel_id, bool enable)
- }
- 
- /* Setup function for channels */
--static int gsi_channel_setup(struct gsi *gsi)
-+static int gsi_channel_setup(struct ipa_dma *gsi)
- {
- 	u32 channel_id = 0;
- 	u32 mask;
-@@ -1882,7 +1885,7 @@ static int gsi_channel_setup(struct gsi *gsi)
- 
- 	/* Make sure no channels were defined that hardware does not support */
- 	while (channel_id < GSI_CHANNEL_COUNT_MAX) {
--		struct gsi_channel *channel = &gsi->channel[channel_id++];
-+		struct ipa_channel *channel = &gsi->channel[channel_id++];
- 
- 		if (!gsi_channel_initialized(channel))
- 			continue;
-@@ -1934,7 +1937,7 @@ static int gsi_channel_setup(struct gsi *gsi)
- }
- 
- /* Inverse of gsi_channel_setup() */
--static void gsi_channel_teardown(struct gsi *gsi)
-+static void gsi_channel_teardown(struct ipa_dma *gsi)
- {
- 	u32 mask = gsi->modem_channel_bitmap;
- 	u32 channel_id;
-@@ -1960,7 +1963,7 @@ static void gsi_channel_teardown(struct gsi *gsi)
- }
- 
- /* Turn off all GSI interrupts initially */
--static int gsi_irq_setup(struct gsi *gsi)
-+static int gsi_irq_setup(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	int ret;
-@@ -2004,13 +2007,13 @@ static int gsi_irq_setup(struct gsi *gsi)
- 	return ret;
- }
- 
--static void gsi_irq_teardown(struct gsi *gsi)
-+static void gsi_irq_teardown(struct ipa_dma *gsi)
- {
- 	free_irq(gsi->irq, gsi);
- }
- 
- /* Get # supported channel and event rings; there is no gsi_ring_teardown() */
--static int gsi_ring_setup(struct gsi *gsi)
-+static int gsi_ring_setup(struct ipa_dma *gsi)
- {
- 	struct device *dev = gsi->dev;
- 	const struct reg *reg;
-@@ -2063,7 +2066,7 @@ static int gsi_ring_setup(struct gsi *gsi)
- }
- 
- /* Setup function for GSI.  GSI firmware must be loaded and initialized */
--int gsi_setup(struct gsi *gsi)
-+static int gsi_setup(struct ipa_dma *gsi)
- {
- 	const struct reg *reg;
- 	u32 val;
-@@ -2102,16 +2105,16 @@ int gsi_setup(struct gsi *gsi)
- }
- 
- /* Inverse of gsi_setup() */
--void gsi_teardown(struct gsi *gsi)
-+static void gsi_teardown(struct ipa_dma *gsi)
- {
- 	gsi_channel_teardown(gsi);
- 	gsi_irq_teardown(gsi);
- }
- 
- /* Initialize a channel's event ring */
--static int gsi_channel_evt_ring_init(struct gsi_channel *channel)
-+static int gsi_channel_evt_ring_init(struct ipa_channel *channel)
- {
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	struct gsi_evt_ring *evt_ring;
- 	int ret;
- 
-@@ -2136,10 +2139,10 @@ static int gsi_channel_evt_ring_init(struct gsi_channel *channel)
- }
- 
- /* Inverse of gsi_channel_evt_ring_init() */
--static void gsi_channel_evt_ring_exit(struct gsi_channel *channel)
-+static void gsi_channel_evt_ring_exit(struct ipa_channel *channel)
- {
- 	u32 evt_ring_id = channel->evt_ring_id;
--	struct gsi *gsi = channel->gsi;
-+	struct ipa_dma *gsi = channel->dma_subsys;
- 	struct gsi_evt_ring *evt_ring;
- 
- 	evt_ring = &gsi->evt_ring[evt_ring_id];
-@@ -2147,7 +2150,7 @@ static void gsi_channel_evt_ring_exit(struct gsi_channel *channel)
- 	gsi_evt_ring_id_free(gsi, evt_ring_id);
- }
- 
--static bool gsi_channel_data_valid(struct gsi *gsi, bool command,
-+static bool gsi_channel_data_valid(struct ipa_dma *gsi, bool command,
- 				   const struct ipa_gsi_endpoint_data *data)
- {
- 	const struct gsi_channel_data *channel_data;
-@@ -2215,11 +2218,11 @@ static bool gsi_channel_data_valid(struct gsi *gsi, bool command,
- }
- 
- /* Init function for a single channel */
--static int gsi_channel_init_one(struct gsi *gsi,
-+static int gsi_channel_init_one(struct ipa_dma *gsi,
- 				const struct ipa_gsi_endpoint_data *data,
- 				bool command)
- {
--	struct gsi_channel *channel;
-+	struct ipa_channel *channel;
- 	u32 tre_count;
- 	int ret;
- 
-@@ -2238,7 +2241,7 @@ static int gsi_channel_init_one(struct gsi *gsi,
- 	channel = &gsi->channel[data->channel_id];
- 	memset(channel, 0, sizeof(*channel));
- 
--	channel->gsi = gsi;
-+	channel->dma_subsys = gsi;
- 	channel->toward_ipa = data->toward_ipa;
- 	channel->command = command;
- 	channel->trans_tre_max = data->channel.tlv_count;
-@@ -2256,7 +2259,7 @@ static int gsi_channel_init_one(struct gsi *gsi,
- 		goto err_channel_evt_ring_exit;
- 	}
- 
--	ret = gsi_channel_trans_init(gsi, data->channel_id);
-+	ret = ipa_channel_trans_init(gsi, data->channel_id);
- 	if (ret)
- 		goto err_ring_free;
- 
-@@ -2268,32 +2271,32 @@ static int gsi_channel_init_one(struct gsi *gsi,
- 	if (!ret)
- 		return 0;	/* Success! */
- 
--	gsi_channel_trans_exit(channel);
-+	ipa_channel_trans_exit(channel);
- err_ring_free:
- 	gsi_ring_free(gsi, &channel->tre_ring);
- err_channel_evt_ring_exit:
- 	gsi_channel_evt_ring_exit(channel);
- err_clear_gsi:
--	channel->gsi = NULL;	/* Mark it not (fully) initialized */
-+	channel->dma_subsys = NULL;	/* Mark it not (fully) initialized */
- 
- 	return ret;
- }
- 
- /* Inverse of gsi_channel_init_one() */
--static void gsi_channel_exit_one(struct gsi_channel *channel)
-+static void gsi_channel_exit_one(struct ipa_channel *channel)
- {
- 	if (!gsi_channel_initialized(channel))
- 		return;
- 
- 	if (channel->command)
- 		ipa_cmd_pool_exit(channel);
--	gsi_channel_trans_exit(channel);
--	gsi_ring_free(channel->gsi, &channel->tre_ring);
-+	ipa_channel_trans_exit(channel);
-+	gsi_ring_free(channel->dma_subsys, &channel->tre_ring);
- 	gsi_channel_evt_ring_exit(channel);
- }
- 
- /* Init function for channels */
--static int gsi_channel_init(struct gsi *gsi, u32 count,
-+static int gsi_channel_init(struct ipa_dma *gsi, u32 count,
- 			    const struct ipa_gsi_endpoint_data *data)
- {
- 	bool modem_alloc;
-@@ -2343,7 +2346,7 @@ static int gsi_channel_init(struct gsi *gsi, u32 count,
- }
- 
- /* Inverse of gsi_channel_init() */
--static void gsi_channel_exit(struct gsi *gsi)
-+static void gsi_channel_exit(struct ipa_dma *gsi)
- {
- 	u32 channel_id = GSI_CHANNEL_COUNT_MAX - 1;
- 
-@@ -2354,7 +2357,7 @@ static void gsi_channel_exit(struct gsi *gsi)
- }
- 
- /* Init function for GSI.  GSI hardware does not need to be "ready" */
--int gsi_init(struct gsi *gsi, struct platform_device *pdev,
-+int gsi_init(struct ipa_dma *gsi, struct platform_device *pdev,
- 	     enum ipa_version version, u32 count,
- 	     const struct ipa_gsi_endpoint_data *data)
- {
-@@ -2387,6 +2390,20 @@ int gsi_init(struct gsi *gsi, struct platform_device *pdev,
- 
- 	mutex_init(&gsi->mutex);
- 
-+	gsi->setup = gsi_setup;
-+	gsi->teardown = gsi_teardown;
-+	gsi->exit = gsi_exit;
-+	gsi->suspend = gsi_suspend;
-+	gsi->resume = gsi_resume;
-+	gsi->channel_tre_max = gsi_channel_tre_max;
-+	gsi->channel_start = gsi_channel_start;
-+	gsi->channel_stop = gsi_channel_stop;
-+	gsi->channel_reset = gsi_channel_reset;
-+	gsi->channel_suspend = gsi_channel_suspend;
-+	gsi->channel_resume = gsi_channel_resume;
-+	gsi->channel_update = gsi_channel_update;
-+	gsi->trans_commit = gsi_trans_commit;
-+
  	return 0;
- 
- err_reg_exit:
-@@ -2397,7 +2414,7 @@ int gsi_init(struct gsi *gsi, struct platform_device *pdev,
- }
- 
- /* Inverse of gsi_init() */
--void gsi_exit(struct gsi *gsi)
-+static void gsi_exit(struct ipa_dma *gsi)
- {
- 	mutex_destroy(&gsi->mutex);
- 	gsi_channel_exit(gsi);
-@@ -2423,11 +2440,11 @@ void gsi_exit(struct gsi *gsi)
-  * maximum number of outstanding TREs allows the number of entries in
-  * a pool to avoid crossing that power-of-2 boundary, and this can
-  * substantially reduce pool memory requirements.  The number we
-- * reduce it by matches the number added in gsi_trans_pool_init().
-+ * reduce it by matches the number added in ipa_trans_pool_init().
+diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+index 57f15a25e4ae..da59e3765ffe 100644
+--- a/drivers/net/ipa/ipa_qmi.c
++++ b/drivers/net/ipa/ipa_qmi.c
+@@ -5,6 +5,7 @@
   */
--u32 gsi_channel_tre_max(struct gsi *gsi, u32 channel_id)
-+static u32 gsi_channel_tre_max(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
  
- 	/* Hardware limit is channel->tre_count - 1 */
- 	return channel->tre_count - (channel->trans_tre_max - 1);
-diff --git a/drivers/net/ipa/gsi_reg.c b/drivers/net/ipa/gsi_reg.c
-index e13cf835a013..b9ff022ce938 100644
---- a/drivers/net/ipa/gsi_reg.c
-+++ b/drivers/net/ipa/gsi_reg.c
-@@ -5,12 +5,12 @@
- #include <linux/io.h>
- #include <linux/platform_device.h>
- 
--#include "gsi.h"
-+#include "ipa_dma.h"
- #include "gsi_reg.h"
- #include "reg.h"
- 
- /* Is this register ID valid for the current GSI version? */
--static bool gsi_reg_id_valid(struct gsi *gsi, enum gsi_reg_id reg_id)
-+static bool gsi_reg_id_valid(struct ipa_dma *gsi, enum gsi_reg_id reg_id)
- {
- 	switch (reg_id) {
- 	case INTER_EE_SRC_CH_IRQ_MSK:
-@@ -79,7 +79,7 @@ static bool gsi_reg_id_valid(struct gsi *gsi, enum gsi_reg_id reg_id)
- 	}
- }
- 
--const struct reg *gsi_reg(struct gsi *gsi, enum gsi_reg_id reg_id)
-+const struct reg *gsi_reg(struct ipa_dma *gsi, enum gsi_reg_id reg_id)
- {
- 	if (WARN(!gsi_reg_id_valid(gsi, reg_id), "invalid reg %u\n", reg_id))
- 		return NULL;
-@@ -87,7 +87,7 @@ const struct reg *gsi_reg(struct gsi *gsi, enum gsi_reg_id reg_id)
- 	return reg(gsi->regs, reg_id);
- }
- 
--static const struct regs *gsi_regs(struct gsi *gsi)
-+static const struct regs *gsi_regs(struct ipa_dma *gsi)
- {
- 	switch (gsi->version) {
- 	case IPA_VERSION_3_1:
-@@ -120,7 +120,7 @@ static const struct regs *gsi_regs(struct gsi *gsi)
- }
- 
- /* Sets gsi->virt and I/O maps the "gsi" memory range for registers */
--int gsi_reg_init(struct gsi *gsi, struct platform_device *pdev)
-+int gsi_reg_init(struct ipa_dma *gsi, struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct resource *res;
-@@ -155,7 +155,7 @@ int gsi_reg_init(struct gsi *gsi, struct platform_device *pdev)
- }
- 
- /* Inverse of gsi_reg_init() */
--void gsi_reg_exit(struct gsi *gsi)
-+void gsi_reg_exit(struct ipa_dma *gsi)
- {
- 	iounmap(gsi->virt);
- 	gsi->virt = NULL;
-diff --git a/drivers/net/ipa/gsi_reg.h b/drivers/net/ipa/gsi_reg.h
-index cf046567f3fe..dccb699afdc7 100644
---- a/drivers/net/ipa/gsi_reg.h
-+++ b/drivers/net/ipa/gsi_reg.h
-@@ -12,7 +12,7 @@
- 
- struct platform_device;
- 
--struct gsi;
-+struct ipa_dma;
- 
- /**
-  * DOC: GSI Registers
-@@ -362,7 +362,7 @@ extern const struct regs gsi_regs_v5_0;
-  * @gsi:	GSI pointer
-  * @reg_id:	GSI register ID
-  */
--const struct reg *gsi_reg(struct gsi *gsi, enum gsi_reg_id reg_id);
-+const struct reg *gsi_reg(struct ipa_dma *gsi, enum gsi_reg_id reg_id);
- 
- /**
-  * gsi_reg_init() - Perform GSI register initialization
-@@ -372,12 +372,12 @@ const struct reg *gsi_reg(struct gsi *gsi, enum gsi_reg_id reg_id);
-  * Initialize GSI registers, including looking up and I/O mapping
-  * the "gsi" memory space.
-  */
--int gsi_reg_init(struct gsi *gsi, struct platform_device *pdev);
-+int gsi_reg_init(struct ipa_dma *gsi, struct platform_device *pdev);
- 
- /**
-  * gsi_reg_exit() - Inverse of gsi_reg_init()
-  * @gsi:	GSI pointer
-  */
--void gsi_reg_exit(struct gsi *gsi);
-+void gsi_reg_exit(struct ipa_dma *gsi);
- 
- #endif	/* _GSI_REG_H_ */
-diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
-index 8ca577f15fb5..cd24ec63ca46 100644
---- a/drivers/net/ipa/ipa.h
-+++ b/drivers/net/ipa/ipa.h
-@@ -9,7 +9,7 @@
- #include <linux/notifier.h>
+ #include <linux/qrtr.h>
++#include <linux/slab.h>
+ #include <linux/string.h>
  #include <linux/types.h>
  
--#include "gsi.h"
-+#include "ipa_dma.h"
- #include "ipa_endpoint.h"
+@@ -12,6 +13,7 @@
  #include "ipa_mem.h"
- #include "ipa_qmi.h"
-@@ -23,7 +23,7 @@ struct ipa_smp2p;
+ #include "ipa_modem.h"
+ #include "ipa_qmi_msg.h"
++#include "ipa_table.h"
  
  /**
-  * struct ipa - IPA information
-- * @gsi:		Embedded GSI structure
-+ * @dma_subsys:		Embedded DMA subsystem structure
-  * @version:		IPA hardware version
-  * @dev:		IPA device pointer
-  * @completion:		Used to signal pipeline clear transfer complete
-@@ -71,7 +71,7 @@ struct ipa_smp2p;
-  * @qmi:		QMI information
-  */
- struct ipa {
--	struct gsi gsi;
-+	struct ipa_dma dma_subsys;
- 	enum ipa_version version;
- 	struct device *dev;
- 	struct completion completion;
-diff --git a/drivers/net/ipa/ipa_cmd.c b/drivers/net/ipa/ipa_cmd.c
-index 984311a9a5f2..920676953acf 100644
---- a/drivers/net/ipa/ipa_cmd.c
-+++ b/drivers/net/ipa/ipa_cmd.c
-@@ -10,8 +10,8 @@
- #include <linux/dma-direction.h>
- #include <linux/types.h>
- 
--#include "gsi.h"
--#include "gsi_trans.h"
-+#include "ipa_dma.h"
-+#include "ipa_trans.h"
- #include "ipa.h"
- #include "ipa_cmd.h"
- #include "ipa_endpoint.h"
-@@ -33,7 +33,7 @@
-  * immediate command's opcode.  The payload for a command resides in AP
-  * memory and is described by a single scatterlist entry in its transaction.
-  * Commands do not require a transaction completion callback, and are
-- * always issued using gsi_trans_commit_wait().
-+ * always issued using ipa_trans_commit_wait().
-  */
- 
- /* Some commands can wait until indicated pipeline stages are clear */
-@@ -323,47 +323,47 @@ static bool ipa_cmd_register_write_valid(struct ipa *ipa)
- 	return true;
- }
- 
--int ipa_cmd_pool_init(struct gsi_channel *channel, u32 tre_max)
-+int ipa_cmd_pool_init(struct ipa_channel *channel, u32 tre_max)
- {
--	struct gsi_trans_info *trans_info = &channel->trans_info;
--	struct device *dev = channel->gsi->dev;
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
-+	struct device *dev = channel->dma_subsys->dev;
- 
- 	/* Command payloads are allocated one at a time, but a single
- 	 * transaction can require up to the maximum supported by the
- 	 * channel; treat them as if they were allocated all at once.
- 	 */
--	return gsi_trans_pool_init_dma(dev, &trans_info->cmd_pool,
-+	return ipa_trans_pool_init_dma(dev, &trans_info->cmd_pool,
- 				       sizeof(union ipa_cmd_payload),
- 				       tre_max, channel->trans_tre_max);
- }
- 
--void ipa_cmd_pool_exit(struct gsi_channel *channel)
-+void ipa_cmd_pool_exit(struct ipa_channel *channel)
- {
--	struct gsi_trans_info *trans_info = &channel->trans_info;
--	struct device *dev = channel->gsi->dev;
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
-+	struct device *dev = channel->dma_subsys->dev;
- 
--	gsi_trans_pool_exit_dma(dev, &trans_info->cmd_pool);
-+	ipa_trans_pool_exit_dma(dev, &trans_info->cmd_pool);
- }
- 
- static union ipa_cmd_payload *
- ipa_cmd_payload_alloc(struct ipa *ipa, dma_addr_t *addr)
- {
--	struct gsi_trans_info *trans_info;
-+	struct ipa_trans_info *trans_info;
- 	struct ipa_endpoint *endpoint;
- 
- 	endpoint = ipa->name_map[IPA_ENDPOINT_AP_COMMAND_TX];
--	trans_info = &ipa->gsi.channel[endpoint->channel_id].trans_info;
-+	trans_info = &ipa->dma_subsys.channel[endpoint->channel_id].trans_info;
- 
--	return gsi_trans_pool_alloc_dma(&trans_info->cmd_pool, addr);
-+	return ipa_trans_pool_alloc_dma(&trans_info->cmd_pool, addr);
- }
- 
- /* If hash_size is 0, hash_offset and hash_addr ignored. */
--void ipa_cmd_table_init_add(struct gsi_trans *trans,
-+void ipa_cmd_table_init_add(struct ipa_trans *trans,
- 			    enum ipa_cmd_opcode opcode, u16 size, u32 offset,
- 			    dma_addr_t addr, u16 hash_size, u32 hash_offset,
- 			    dma_addr_t hash_addr)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	struct ipa_cmd_hw_ip_fltrt_init *payload;
- 	union ipa_cmd_payload *cmd_payload;
- 	dma_addr_t payload_addr;
-@@ -393,15 +393,15 @@ void ipa_cmd_table_init_add(struct gsi_trans *trans,
- 	payload->flags = cpu_to_le64(val);
- 	payload->nhash_rules_addr = cpu_to_le64(addr);
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
- }
- 
- /* Initialize header space in IPA-local memory */
--void ipa_cmd_hdr_init_local_add(struct gsi_trans *trans, u32 offset, u16 size,
-+void ipa_cmd_hdr_init_local_add(struct ipa_trans *trans, u32 offset, u16 size,
- 				dma_addr_t addr)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	enum ipa_cmd_opcode opcode = IPA_CMD_HDR_INIT_LOCAL;
- 	struct ipa_cmd_hw_hdr_init_local *payload;
- 	union ipa_cmd_payload *cmd_payload;
-@@ -423,14 +423,14 @@ void ipa_cmd_hdr_init_local_add(struct gsi_trans *trans, u32 offset, u16 size,
- 	flags |= u32_encode_bits(offset, HDR_INIT_LOCAL_FLAGS_HDR_ADDR_FMASK);
- 	payload->flags = cpu_to_le32(flags);
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
- }
- 
--void ipa_cmd_register_write_add(struct gsi_trans *trans, u32 offset, u32 value,
-+void ipa_cmd_register_write_add(struct ipa_trans *trans, u32 offset, u32 value,
- 				u32 mask, bool clear_full)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	struct ipa_cmd_register_write *payload;
- 	union ipa_cmd_payload *cmd_payload;
- 	u32 opcode = IPA_CMD_REGISTER_WRITE;
-@@ -480,14 +480,14 @@ void ipa_cmd_register_write_add(struct gsi_trans *trans, u32 offset, u32 value,
- 	payload->value_mask = cpu_to_le32(mask);
- 	payload->clear_options = cpu_to_le32(options);
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
- }
- 
- /* Skip IP packet processing on the next data transfer on a TX channel */
--static void ipa_cmd_ip_packet_init_add(struct gsi_trans *trans, u8 endpoint_id)
-+static void ipa_cmd_ip_packet_init_add(struct ipa_trans *trans, u8 endpoint_id)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	enum ipa_cmd_opcode opcode = IPA_CMD_IP_PACKET_INIT;
- 	struct ipa_cmd_ip_packet_init *payload;
- 	union ipa_cmd_payload *cmd_payload;
-@@ -504,15 +504,15 @@ static void ipa_cmd_ip_packet_init_add(struct gsi_trans *trans, u8 endpoint_id)
- 		payload->dest_endpoint = endpoint_id;
+  * DOC: AP/Modem QMI Handshake
+@@ -229,7 +231,310 @@ static void ipa_server_driver_init_complete(struct qmi_handle *qmi,
  	}
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
  }
  
- /* Use a DMA command to read or write a block of IPA-resident memory */
--void ipa_cmd_dma_shared_mem_add(struct gsi_trans *trans, u32 offset, u16 size,
-+void ipa_cmd_dma_shared_mem_add(struct ipa_trans *trans, u32 offset, u16 size,
- 				dma_addr_t addr, bool toward_ipa)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	enum ipa_cmd_opcode opcode = IPA_CMD_DMA_SHARED_MEM;
- 	struct ipa_cmd_hw_dma_mem_mem *payload;
- 	union ipa_cmd_payload *cmd_payload;
-@@ -546,13 +546,13 @@ void ipa_cmd_dma_shared_mem_add(struct gsi_trans *trans, u32 offset, u16 size,
- 	payload->flags = cpu_to_le16(flags);
- 	payload->system_addr = cpu_to_le64(addr);
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
- }
- 
--static void ipa_cmd_ip_tag_status_add(struct gsi_trans *trans)
-+static void ipa_cmd_ip_tag_status_add(struct ipa_trans *trans)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	enum ipa_cmd_opcode opcode = IPA_CMD_IP_PACKET_TAG_STATUS;
- 	struct ipa_cmd_ip_packet_tag_status *payload;
- 	union ipa_cmd_payload *cmd_payload;
-@@ -563,14 +563,14 @@ static void ipa_cmd_ip_tag_status_add(struct gsi_trans *trans)
- 
- 	payload->tag = le64_encode_bits(0, IP_PACKET_TAG_STATUS_TAG_FMASK);
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
- }
- 
- /* Issue a small command TX data transfer */
--static void ipa_cmd_transfer_add(struct gsi_trans *trans)
-+static void ipa_cmd_transfer_add(struct ipa_trans *trans)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	enum ipa_cmd_opcode opcode = IPA_CMD_NONE;
- 	union ipa_cmd_payload *payload;
- 	dma_addr_t payload_addr;
-@@ -578,14 +578,14 @@ static void ipa_cmd_transfer_add(struct gsi_trans *trans)
- 	/* Just transfer a zero-filled payload structure */
- 	payload = ipa_cmd_payload_alloc(ipa, &payload_addr);
- 
--	gsi_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
-+	ipa_trans_cmd_add(trans, payload, sizeof(*payload), payload_addr,
- 			  opcode);
- }
- 
- /* Add immediate commands to a transaction to clear the hardware pipeline */
--void ipa_cmd_pipeline_clear_add(struct gsi_trans *trans)
-+void ipa_cmd_pipeline_clear_add(struct ipa_trans *trans)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	struct ipa_endpoint *endpoint;
- 
- 	/* This will complete when the transfer is received */
-@@ -620,7 +620,7 @@ void ipa_cmd_pipeline_clear_wait(struct ipa *ipa)
- }
- 
- /* Allocate a transaction for the command TX endpoint */
--struct gsi_trans *ipa_cmd_trans_alloc(struct ipa *ipa, u32 tre_count)
-+struct ipa_trans *ipa_cmd_trans_alloc(struct ipa *ipa, u32 tre_count)
- {
- 	struct ipa_endpoint *endpoint;
- 
-@@ -629,7 +629,7 @@ struct gsi_trans *ipa_cmd_trans_alloc(struct ipa *ipa, u32 tre_count)
- 
- 	endpoint = ipa->name_map[IPA_ENDPOINT_AP_COMMAND_TX];
- 
--	return gsi_channel_trans_alloc(&ipa->gsi, endpoint->channel_id,
-+	return ipa_channel_trans_alloc(&ipa->dma_subsys, endpoint->channel_id,
- 				       tre_count, DMA_NONE);
- }
- 
-diff --git a/drivers/net/ipa/ipa_cmd.h b/drivers/net/ipa/ipa_cmd.h
-index 2077fdbade99..39675129d003 100644
---- a/drivers/net/ipa/ipa_cmd.h
-+++ b/drivers/net/ipa/ipa_cmd.h
-@@ -8,8 +8,8 @@
- 
- #include <linux/types.h>
- 
--struct gsi_channel;
--struct gsi_trans;
-+struct ipa_channel;
-+struct ipa_trans;
- struct ipa;
- struct ipa_mem;
- 
-@@ -60,13 +60,13 @@ bool ipa_cmd_table_init_valid(struct ipa *ipa, const struct ipa_mem *mem,
-  *
-  * Return:	0 if successful, or a negative error code
-  */
--int ipa_cmd_pool_init(struct gsi_channel *channel, u32 tre_count);
-+int ipa_cmd_pool_init(struct ipa_channel *channel, u32 tre_count);
- 
- /**
-  * ipa_cmd_pool_exit() - Inverse of ipa_cmd_pool_init()
-  * @channel:	AP->IPA command TX GSI channel pointer
-  */
--void ipa_cmd_pool_exit(struct gsi_channel *channel);
-+void ipa_cmd_pool_exit(struct ipa_channel *channel);
- 
- /**
-  * ipa_cmd_table_init_add() - Add table init command to a transaction
-@@ -81,7 +81,7 @@ void ipa_cmd_pool_exit(struct gsi_channel *channel);
-  *
-  * If hash_size is 0, hash_offset and hash_addr are ignored.
-  */
--void ipa_cmd_table_init_add(struct gsi_trans *trans, enum ipa_cmd_opcode opcode,
-+void ipa_cmd_table_init_add(struct ipa_trans *trans, enum ipa_cmd_opcode opcode,
- 			    u16 size, u32 offset, dma_addr_t addr,
- 			    u16 hash_size, u32 hash_offset,
- 			    dma_addr_t hash_addr);
-@@ -95,7 +95,7 @@ void ipa_cmd_table_init_add(struct gsi_trans *trans, enum ipa_cmd_opcode opcode,
-  *
-  * Defines and fills the location in IPA memory to use for headers.
-  */
--void ipa_cmd_hdr_init_local_add(struct gsi_trans *trans, u32 offset, u16 size,
-+void ipa_cmd_hdr_init_local_add(struct ipa_trans *trans, u32 offset, u16 size,
- 				dma_addr_t addr);
- 
- /**
-@@ -106,7 +106,7 @@ void ipa_cmd_hdr_init_local_add(struct gsi_trans *trans, u32 offset, u16 size,
-  * @mask:	Mask of bits in register to update with bits from value
-  * @clear_full: Pipeline clear option; true means full pipeline clear
-  */
--void ipa_cmd_register_write_add(struct gsi_trans *trans, u32 offset, u32 value,
-+void ipa_cmd_register_write_add(struct ipa_trans *trans, u32 offset, u32 value,
- 				u32 mask, bool clear_full);
- 
- /**
-@@ -117,14 +117,14 @@ void ipa_cmd_register_write_add(struct gsi_trans *trans, u32 offset, u32 value,
-  * @addr:	DMA address of buffer to be read into or written from
-  * @toward_ipa:	true means write to IPA memory; false means read
-  */
--void ipa_cmd_dma_shared_mem_add(struct gsi_trans *trans, u32 offset,
-+void ipa_cmd_dma_shared_mem_add(struct ipa_trans *trans, u32 offset,
- 				u16 size, dma_addr_t addr, bool toward_ipa);
- 
- /**
-  * ipa_cmd_pipeline_clear_add() - Add pipeline clear commands to a transaction
-  * @trans:	GSI transaction
-  */
--void ipa_cmd_pipeline_clear_add(struct gsi_trans *trans);
-+void ipa_cmd_pipeline_clear_add(struct ipa_trans *trans);
- 
- /**
-  * ipa_cmd_pipeline_clear_count() - # commands required to clear pipeline
-@@ -148,7 +148,7 @@ void ipa_cmd_pipeline_clear_wait(struct ipa *ipa);
-  * Return:	A GSI transaction structure, or a null pointer if all
-  *		available transactions are in use
-  */
--struct gsi_trans *ipa_cmd_trans_alloc(struct ipa *ipa, u32 tre_count);
-+struct ipa_trans *ipa_cmd_trans_alloc(struct ipa *ipa, u32 tre_count);
- 
- /**
-  * ipa_cmd_init() - Initialize IPA immediate commands
-diff --git a/drivers/net/ipa/gsi.h b/drivers/net/ipa/ipa_dma.h
-similarity index 55%
-rename from drivers/net/ipa/gsi.h
-rename to drivers/net/ipa/ipa_dma.h
-index 9d8e05d950e3..1d56e61c22b5 100644
---- a/drivers/net/ipa/gsi.h
-+++ b/drivers/net/ipa/ipa_dma.h
-@@ -16,15 +16,17 @@
- /* Maximum number of channels and event rings supported by the driver */
- #define GSI_CHANNEL_COUNT_MAX	28
- #define GSI_EVT_RING_COUNT_MAX	28
-+#define BAM_CHANNEL_COUNT_MAX	20
- 
- /* Maximum TLV FIFO size for a channel; 64 here is arbitrary (and high) */
- #define GSI_TLV_MAX		64
- 
- struct device;
- struct platform_device;
-+struct dma_chan;
- 
--struct gsi;
--struct gsi_trans;
-+struct ipa_dma;
-+struct ipa_trans;
- struct ipa_gsi_endpoint_data;
- 
- struct gsi_ring {
-@@ -59,7 +61,7 @@ struct gsi_ring {
-  * The result of a pool allocation of multiple elements is always
-  * contiguous.
-  */
--struct gsi_trans_pool {
-+struct ipa_trans_pool {
- 	void *base;			/* base address of element pool */
- 	u32 count;			/* # elements in the pool */
- 	u32 free;			/* next free element in pool (modulo) */
-@@ -68,7 +70,7 @@ struct gsi_trans_pool {
- 	dma_addr_t addr;		/* DMA address if DMA pool (or 0) */
- };
- 
--struct gsi_trans_info {
-+struct ipa_trans_info {
- 	atomic_t tre_avail;		/* TREs available for allocation */
- 
- 	u16 free_id;			/* first free trans in array */
-@@ -77,11 +79,11 @@ struct gsi_trans_info {
- 	u16 pending_id;			/* first pending transaction */
- 	u16 completed_id;		/* first completed transaction */
- 	u16 polled_id;			/* first polled transaction */
--	struct gsi_trans *trans;	/* transaction array */
--	struct gsi_trans **map;		/* TRE -> transaction map */
-+	struct ipa_trans *trans;	/* transaction array */
-+	struct ipa_trans **map;		/* TRE -> transaction map */
- 
--	struct gsi_trans_pool sg_pool;	/* scatterlist pool */
--	struct gsi_trans_pool cmd_pool;	/* command payload DMA pool */
-+	struct ipa_trans_pool sg_pool;	/* scatterlist pool */
-+	struct ipa_trans_pool cmd_pool;	/* command payload DMA pool */
- };
- 
- /* Hardware values signifying the state of a channel */
-@@ -96,8 +98,8 @@ enum gsi_channel_state {
- };
- 
- /* We only care about channels between IPA and AP */
--struct gsi_channel {
--	struct gsi *gsi;
-+struct ipa_channel {
-+	struct ipa_dma *dma_subsys;
- 	bool toward_ipa;
- 	bool command;			/* AP command TX channel or not */
- 
-@@ -108,6 +110,8 @@ struct gsi_channel {
- 	struct gsi_ring tre_ring;
- 	u32 evt_ring_id;
- 
-+	struct dma_chan *dma_chan;
+-/* The server handles two request message types sent by the modem. */
++/* Generic success response for requests we acknowledge but do not parse */
++struct ipa_generic_rsp {
++	struct qmi_response_type_v01 rsp;
++};
 +
- 	/* The following counts are used only for TX endpoints */
- 	u64 byte_count;			/* total # bytes transferred */
- 	u64 trans_count;		/* total # transactions */
-@@ -116,7 +120,7 @@ struct gsi_channel {
- 	u64 compl_byte_count;		/* last reported completed byte count */
- 	u64 compl_trans_count;		/* ...and completed trans count */
- 
--	struct gsi_trans_info trans_info;
-+	struct ipa_trans_info trans_info;
- 
- 	struct napi_struct napi;
- };
-@@ -129,11 +133,11 @@ enum gsi_evt_ring_state {
- };
- 
- struct gsi_evt_ring {
--	struct gsi_channel *channel;
-+	struct ipa_channel *channel;
- 	struct gsi_ring ring;
- };
- 
--struct gsi {
-+struct ipa_dma {
- 	struct device *dev;		/* Same as IPA device */
- 	enum ipa_version version;
- 	void __iomem *virt;		/* I/O mapped registers */
-@@ -149,67 +153,102 @@ struct gsi {
- 	int result;			/* Negative errno (generic commands) */
- 	struct completion completion;	/* Signals GSI command completion */
- 	struct mutex mutex;		/* protects commands, programming */
--	struct gsi_channel channel[GSI_CHANNEL_COUNT_MAX];
++static const struct qmi_elem_info ipa_generic_rsp_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_response_type_v01),
++		.tlv_type	= 0x02,
++		.offset		= 0,
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{ }
++};
 +
-+	int (*setup)(struct ipa_dma *dma_subsys);
-+	void (*teardown)(struct ipa_dma *dma_subsys);
-+	void (*exit)(struct ipa_dma *dma_subsys);
-+	void (*suspend)(struct ipa_dma *dma_subsys);
-+	void (*resume)(struct ipa_dma *dma_subsys);
-+	u32 (*channel_tre_max)(struct ipa_dma *dma_subsys, u32 channel_id);
-+	int (*channel_start)(struct ipa_dma *dma_subsys, u32 channel_id);
-+	int (*channel_stop)(struct ipa_dma *dma_subsys, u32 channel_id);
-+	void (*channel_reset)(struct ipa_dma *dma_subsys, u32 channel_id,
-+			      bool doorbell);
-+	int (*channel_suspend)(struct ipa_dma *dma_subsys, u32 channel_id);
-+	int (*channel_resume)(struct ipa_dma *dma_subsys, u32 channel_id);
-+	void (*channel_update)(struct ipa_channel *channel);
-+	void (*trans_commit)(struct ipa_trans *trans, bool ring_db);
++/* Element info that decodes no TLVs; the handler just acknowledges */
++static const struct qmi_elem_info ipa_ignore_ei[] = {
++	{ .data_type = QMI_EOTI },
++};
 +
-+	struct ipa_channel channel[GSI_CHANNEL_COUNT_MAX];
- 	struct gsi_evt_ring evt_ring[GSI_EVT_RING_COUNT_MAX];
- 	struct net_device *dummy_dev;	/* needed for NAPI */
++static void ipa_server_ack(struct qmi_handle *qmi, struct sockaddr_qrtr *sq,
++			   struct qmi_txn *txn, u16 msg_id)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++	struct ipa_generic_rsp rsp = { };
++	int ret;
 +
-+	/* BAM channels may not deliver their completion interrupt; poll */
-+	struct delayed_work poll_work;
- };
- 
- /**
-- * gsi_setup() - Set up the GSI subsystem
-- * @gsi:	Address of GSI structure embedded in an IPA structure
-+ * ipa_dma_setup() - Set up the DMA subsystem
-+ * @dma_subsys:	Address of ipa_dma structure embedded in an IPA structure
-  *
-  * Return:	0 if successful, or a negative error code
-  *
-- * Performs initialization that must wait until the GSI hardware is
-+ * Performs initialization that must wait until the GSI/BAM hardware is
-  * ready (including firmware loaded).
-  */
--int gsi_setup(struct gsi *gsi);
-+static inline int ipa_dma_setup(struct ipa_dma *dma_subsys)
-+{
-+	return dma_subsys->setup(dma_subsys);
-+}
- 
- /**
-- * gsi_teardown() - Tear down GSI subsystem
-- * @gsi:	GSI address previously passed to a successful gsi_setup() call
-+ * ipa_dma_teardown() - Tear down DMA subsystem
-+ * @dma_subsys:	ipa_dma address previously passed to a successful
-+ *		ipa_dma_setup() call
-  */
--void gsi_teardown(struct gsi *gsi);
-+static inline void ipa_dma_teardown(struct ipa_dma *dma_subsys)
-+{
-+	dma_subsys->teardown(dma_subsys);
-+}
- 
- /**
-- * gsi_channel_tre_max() - Channel maximum number of in-flight TREs
-- * @gsi:	GSI pointer
-+ * ipa_channel_tre_max() - Channel maximum number of in-flight TREs
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  * @channel_id:	Channel whose limit is to be returned
-  *
-  * Return:	 The maximum number of TREs outstanding on the channel
-  */
--u32 gsi_channel_tre_max(struct gsi *gsi, u32 channel_id);
-+static inline u32 ipa_channel_tre_max(struct ipa_dma *dma_subsys, u32 channel_id)
-+{
-+	return dma_subsys->channel_tre_max(dma_subsys, channel_id);
-+}
- 
- /**
-- * gsi_channel_start() - Start an allocated GSI channel
-- * @gsi:	GSI pointer
-+ * ipa_channel_start() - Start an allocated DMA channel
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  * @channel_id:	Channel to start
-  *
-  * Return:	0 if successful, or a negative error code
-  */
--int gsi_channel_start(struct gsi *gsi, u32 channel_id);
-+static inline int ipa_channel_start(struct ipa_dma *dma_subsys, u32 channel_id)
-+{
-+	return dma_subsys->channel_start(dma_subsys, channel_id);
-+}
- 
- /**
-- * gsi_channel_stop() - Stop a started GSI channel
-- * @gsi:	GSI pointer returned by gsi_setup()
-+ * ipa_channel_stop() - Stop a started DMA channel
-+ * @dma_subsys:	Pointer to ipa_dma structure returned by ipa_dma_setup()
-  * @channel_id:	Channel to stop
-  *
-  * Return:	0 if successful, or a negative error code
-  */
--int gsi_channel_stop(struct gsi *gsi, u32 channel_id);
-+static inline int ipa_channel_stop(struct ipa_dma *dma_subsys, u32 channel_id)
-+{
-+	return dma_subsys->channel_stop(dma_subsys, channel_id);
-+}
- 
- /**
-  * gsi_modem_channel_flow_control() - Set channel flow control state (IPA v4.2+)
-- * @gsi:	GSI pointer returned by gsi_setup()
-+ * @dma_subsys:	Pointer to ipa_dma structure returned by ipa_dma_setup()
-  * @channel_id:	Modem TX channel to control
-  * @enable:	Whether to enable flow control (i.e., prevent flow)
-  */
--void gsi_modem_channel_flow_control(struct gsi *gsi, u32 channel_id,
-+void gsi_modem_channel_flow_control(struct ipa_dma *dma_subsys, u32 channel_id,
- 				    bool enable);
- 
- /**
-- * gsi_channel_reset() - Reset an allocated GSI channel
-- * @gsi:	GSI pointer
-+ * ipa_channel_reset() - Reset an allocated DMA channel
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  * @channel_id:	Channel to be reset
-  * @doorbell:	Whether to (possibly) enable the doorbell engine
-  *
-@@ -219,41 +258,59 @@ void gsi_modem_channel_flow_control(struct gsi *gsi, u32 channel_id,
-  * GSI hardware relinquishes ownership of all pending receive buffer
-  * transactions and they will complete with their cancelled flag set.
-  */
--void gsi_channel_reset(struct gsi *gsi, u32 channel_id, bool doorbell);
-+static inline void ipa_channel_reset(struct ipa_dma *dma_subsys, u32 channel_id,
-+				     bool doorbell)
-+{
-+	dma_subsys->channel_reset(dma_subsys, channel_id, doorbell);
-+}
- 
- /**
-- * gsi_suspend() - Prepare the GSI subsystem for suspend
-- * @gsi:	GSI pointer
-+ * ipa_dma_suspend() - Prepare the DMA subsystem for suspend
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  */
--void gsi_suspend(struct gsi *gsi);
-+static inline void ipa_dma_suspend(struct ipa_dma *dma_subsys)
-+{
-+	dma_subsys->suspend(dma_subsys);
-+}
- 
- /**
-- * gsi_resume() - Resume the GSI subsystem following suspend
-- * @gsi:	GSI pointer
-+ * ipa_dma_resume() - Resume the DMA subsystem following suspend
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  */
--void gsi_resume(struct gsi *gsi);
-+static inline void ipa_dma_resume(struct ipa_dma *dma_subsys)
-+{
-+	dma_subsys->resume(dma_subsys);
-+}
- 
- /**
-- * gsi_channel_suspend() - Suspend a GSI channel
-- * @gsi:	GSI pointer
-+ * ipa_channel_suspend() - Suspend a DMA channel
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  * @channel_id:	Channel to suspend
-  *
-  * For IPA v4.0+, suspend is implemented by stopping the channel.
-  */
--int gsi_channel_suspend(struct gsi *gsi, u32 channel_id);
-+static inline int ipa_channel_suspend(struct ipa_dma *dma_subsys,
-+				      u32 channel_id)
-+{
-+	return dma_subsys->channel_suspend(dma_subsys, channel_id);
-+}
- 
- /**
-- * gsi_channel_resume() - Resume a suspended GSI channel
-- * @gsi:	GSI pointer
-+ * ipa_channel_resume() - Resume a suspended DMA channel
-+ * @dma_subsys:	Pointer to ipa_dma structure
-  * @channel_id:	Channel to resume
-  *
-  * For IPA v4.0+, the stopped channel is started again.
-  */
--int gsi_channel_resume(struct gsi *gsi, u32 channel_id);
-+static inline int ipa_channel_resume(struct ipa_dma *dma_subsys,
-+				     u32 channel_id)
-+{
-+	return dma_subsys->channel_resume(dma_subsys, channel_id);
-+}
- 
- /**
-  * gsi_init() - Initialize the GSI subsystem
-- * @gsi:	Address of GSI structure embedded in an IPA structure
-+ * @dma_subsys:	Address of ipa_dma structure embedded in an IPA structure
-  * @pdev:	IPA platform device
-  * @version:	IPA hardware version (implies GSI version)
-  * @count:	Number of entries in the configuration data array
-@@ -264,14 +321,36 @@ int gsi_channel_resume(struct gsi *gsi, u32 channel_id);
-  * Early stage initialization of the GSI subsystem, performing tasks
-  * that can be done before the GSI hardware is ready to use.
-  */
--int gsi_init(struct gsi *gsi, struct platform_device *pdev,
-+int gsi_init(struct ipa_dma *dma_subsys, struct platform_device *pdev,
-+	     enum ipa_version version, u32 count,
-+	     const struct ipa_gsi_endpoint_data *data);
++	rsp.rsp.result = QMI_RESULT_SUCCESS_V01;
++	rsp.rsp.error = QMI_ERR_NONE_V01;
 +
-+/**
-+ * bam_init() - Initialize the BAM subsystem
-+ * @dma_subsys:	Address of ipa_dma structure embedded in an IPA structure
-+ * @pdev:	IPA platform device
-+ * @version:	IPA hardware version (implies BAM version)
-+ * @count:	Number of entries in the configuration data array
-+ * @data:	Endpoint and channel configuration data
-+ *
-+ * Return:	0 if successful, or a negative error code
-+ *
-+ * Early stage initialization of the BAM subsystem, performing tasks
-+ * that can be done before the BAM hardware is ready to use.
++	ret = qmi_send_response(qmi, sq, txn, msg_id, 64,
++				ipa_generic_rsp_ei, &rsp);
++	if (ret)
++		dev_err(ipa->dev, "error %d sending QMI 0x%02x response\n",
++			ret, msg_id);
++}
++
++/* Tell the modem which pipe the rules were installed on, as downstream
++ * does after handling the Q6 UL filter request.
 + */
-+int bam_init(struct ipa_dma *dma_subsys, struct platform_device *pdev,
- 	     enum ipa_version version, u32 count,
- 	     const struct ipa_gsi_endpoint_data *data);
- 
- /**
-- * gsi_exit() - Exit the GSI subsystem
-- * @gsi:	GSI address previously passed to a successful gsi_init() call
-+ * ipa_dma_exit() - Exit the DMA subsystem
-+ * @dma_subsys:	ipa_dma address previously passed to a successful gsi_init()
-+ *		or bam_init() call
-  */
--void gsi_exit(struct gsi *gsi);
-+static inline void ipa_dma_exit(struct ipa_dma *dma_subsys)
++static void ipa_server_filter_notif(struct ipa *ipa, u32 source_pipe,
++				    const struct ipa_install_fltr_rule_req *req)
 +{
-+	if (dma_subsys)
-+		dma_subsys->exit(dma_subsys);
++	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++	struct ipa_fltr_installed_notif_req notif = { };
++	struct qmi_response_type_v01 rsp;
++	struct qmi_txn txn;
++	u32 count;
++	u32 i;
++	int ret;
++
++	if (!req->filter_spec_list_valid)
++		return;
++
++	count = min_t(u32, req->filter_spec_list_len, IPA_QMI_MAX_FILTERS);
++	notif.source_pipe_index = source_pipe;
++	notif.install_status = QMI_RESULT_SUCCESS_V01;
++	notif.filter_index_list_len = count;
++	for (i = 0; i < count; i++) {
++		notif.filter_index_list[i].filter_handle = i + 1;
++		notif.filter_index_list[i].filter_index = i;
++	}
++
++	ret = qmi_txn_init(&ipa_qmi->client_handle, &txn,
++			   ipa_fltr_installed_notif_rsp_ei, &rsp);
++	if (ret < 0) {
++		dev_warn(ipa->dev, "no QMI transaction for filter notif\n");
++		return;
++	}
++	ret = qmi_send_request(&ipa_qmi->client_handle, &ipa_qmi->modem_sq,
++			       &txn, IPA_QMI_FILTER_INSTALLED_NOTIF,
++			       sizeof(notif),
++			       ipa_fltr_installed_notif_req_ei, &notif);
++	if (ret) {
++		qmi_txn_cancel(&txn);
++		dev_warn(ipa->dev, "error %d sending filter notification\n",
++			 ret);
++		return;
++	}
++	/* On success qmi_txn_wait() returns the number of decoded bytes */
++	ret = qmi_txn_wait(&txn, msecs_to_jiffies(1000));
++	if (ret < 0)
++		dev_warn(ipa->dev, "filter notification not acknowledged: %d\n",
++			 ret);
 +}
- 
- #endif /* _GSI_H_ */
-diff --git a/drivers/net/ipa/gsi_private.h b/drivers/net/ipa/ipa_dma_private.h
-similarity index 61%
-rename from drivers/net/ipa/gsi_private.h
-rename to drivers/net/ipa/ipa_dma_private.h
-index 968ab1e596e8..04b0603f1655 100644
---- a/drivers/net/ipa/gsi_private.h
-+++ b/drivers/net/ipa/ipa_dma_private.h
-@@ -6,36 +6,42 @@
- #ifndef _GSI_PRIVATE_H_
- #define _GSI_PRIVATE_H_
- 
--/* === Only "gsi.c" and "gsi_trans.c" should include this file === */
-+/* === Only "gsi.c" and "ipa_trans.c" should include this file === */
- 
- #include <linux/types.h>
- 
--struct gsi;
--struct gsi_channel;
-+struct ipa_dma;
-+struct ipa_channel;
- struct gsi_ring;
--struct gsi_trans;
-+struct ipa_trans;
- 
- #define GSI_RING_ELEMENT_SIZE	16	/* bytes; must be a power of 2 */
- 
-+/* GSI-specific transaction commit, dispatched by ipa_trans_commit() */
-+void gsi_trans_commit(struct ipa_trans *trans, bool ring_db);
 +
-+/* Move a transaction to the pending list (used by the BAM transport) */
-+void ipa_trans_move_pending(struct ipa_trans *trans);
-+
- /**
-- * gsi_trans_move_complete() - Mark a GSI transaction completed
-+ * ipa_trans_move_complete() - Mark a GSI transaction completed
-  * @trans:	Transaction whose state is to be updated
-  */
--void gsi_trans_move_complete(struct gsi_trans *trans);
-+void ipa_trans_move_complete(struct ipa_trans *trans);
- 
- /**
-- * gsi_trans_move_polled() - Mark a transaction polled
-+ * ipa_trans_move_polled() - Mark a transaction polled
-  * @trans:	Transaction whose state is to be updated
-  */
--void gsi_trans_move_polled(struct gsi_trans *trans);
-+void ipa_trans_move_polled(struct ipa_trans *trans);
- 
- /**
-- * gsi_trans_complete() - Complete a GSI transaction
-+ * ipa_trans_complete() - Complete a GSI transaction
-  * @trans:	Transaction to complete
-  *
-  * Marks a transaction complete (including freeing it).
-  */
--void gsi_trans_complete(struct gsi_trans *trans);
-+void ipa_trans_complete(struct ipa_trans *trans);
- 
- /**
-  * gsi_channel_trans_mapped() - Return a transaction mapped to a TRE index
-@@ -44,19 +50,19 @@ void gsi_trans_complete(struct gsi_trans *trans);
-  *
-  * Return:	The GSI transaction pointer associated with the TRE index
-  */
--struct gsi_trans *gsi_channel_trans_mapped(struct gsi_channel *channel,
-+struct ipa_trans *gsi_channel_trans_mapped(struct ipa_channel *channel,
- 					   u32 index);
- 
- /**
-- * gsi_channel_trans_complete() - Return a channel's next completed transaction
-+ * ipa_channel_trans_complete() - Return a channel's next completed transaction
-  * @channel:	Channel whose next transaction is to be returned
-  *
-  * Return:	The next completed transaction, or NULL if nothing new
-  */
--struct gsi_trans *gsi_channel_trans_complete(struct gsi_channel *channel);
-+struct ipa_trans *ipa_channel_trans_complete(struct ipa_channel *channel);
- 
- /**
-- * gsi_channel_trans_cancel_pending() - Cancel pending transactions
-+ * ipa_channel_trans_cancel_pending() - Cancel pending transactions
-  * @channel:	Channel whose pending transactions should be cancelled
-  *
-  * Cancel all pending transactions on a channel.  These are transactions
-@@ -67,10 +73,10 @@ struct gsi_trans *gsi_channel_trans_complete(struct gsi_channel *channel);
-  * NOTE:  Transactions already complete at the time of this call are
-  *	  unaffected.
-  */
--void gsi_channel_trans_cancel_pending(struct gsi_channel *channel);
-+void ipa_channel_trans_cancel_pending(struct ipa_channel *channel);
- 
- /**
-- * gsi_channel_trans_init() - Initialize a channel's GSI transaction info
-+ * ipa_channel_trans_init() - Initialize a channel's GSI transaction info
-  * @gsi:	GSI pointer
-  * @channel_id:	Channel number
-  *
-@@ -78,13 +84,13 @@ void gsi_channel_trans_cancel_pending(struct gsi_channel *channel);
-  *
-  * Creates and sets up information for managing transactions on a channel
-  */
--int gsi_channel_trans_init(struct gsi *gsi, u32 channel_id);
-+int ipa_channel_trans_init(struct ipa_dma *gsi, u32 channel_id);
- 
- /**
-- * gsi_channel_trans_exit() - Inverse of gsi_channel_trans_init()
-+ * ipa_channel_trans_exit() - Inverse of ipa_channel_trans_init()
-  * @channel:	Channel whose transaction information is to be cleaned up
-  */
--void gsi_channel_trans_exit(struct gsi_channel *channel);
-+void ipa_channel_trans_exit(struct ipa_channel *channel);
- 
- /**
-  * gsi_channel_doorbell() - Ring a channel's doorbell
-@@ -93,7 +99,7 @@ void gsi_channel_trans_exit(struct gsi_channel *channel);
-  * Rings a channel's doorbell to inform the GSI hardware that new
-  * transactions (TREs, really) are available for it to process.
-  */
--void gsi_channel_doorbell(struct gsi_channel *channel);
-+void gsi_channel_doorbell(struct ipa_channel *channel);
- 
- /* gsi_channel_update() - Update knowledge of channel hardware state
-  * @channel:	Channel to be updated
-@@ -101,7 +107,7 @@ void gsi_channel_doorbell(struct gsi_channel *channel);
-  * Consult hardware, change the state of any newly-completed transactions
-  * on a channel.
-  */
--void gsi_channel_update(struct gsi_channel *channel);
-+void gsi_channel_update(struct ipa_channel *channel);
- 
- /**
-  * gsi_ring_virt() - Return virtual address for a ring entry
-@@ -117,7 +123,7 @@ void *gsi_ring_virt(struct gsi_ring *ring, u32 index);
-  * Report that a TX transaction has been committed.  It updates some
-  * statistics used to manage transmit rates.
-  */
--void gsi_trans_tx_committed(struct gsi_trans *trans);
-+void gsi_trans_tx_committed(struct ipa_trans *trans);
- 
- /**
-  * gsi_trans_tx_queued() - Report a queued TX channel transaction
-@@ -126,6 +132,15 @@ void gsi_trans_tx_committed(struct gsi_trans *trans);
-  * Report to the network stack that a TX transaction is being supplied
-  * to the hardware.
-  */
--void gsi_trans_tx_queued(struct gsi_trans *trans);
-+void gsi_trans_tx_queued(struct ipa_trans *trans);
-+
-+/**
-+ * gsi_trans_tx_completed() - Report completed TX transactions
-+ * @trans:	TX channel transaction that has completed
-+ *
-+ * Report to the network stack that a TX transaction has completed,
-+ * used to manage transmit rates.
++/* Fill in one filter spec for the stock WAN downlink default rule set.
++ * Both rules match on the IPv4 destination address, which the hardware
++ * encodes as an offset_meq_32 equation at byte offset 16.
 + */
-+void gsi_trans_tx_completed(struct ipa_trans *trans);
++static void ipa_qmi_wan_dl_filter_init(struct ipa_filter_spec *spec, u32 id,
++				       u32 mask, u32 value, u32 mux_id)
++{
++	struct ipa_filter_rule *rule = &spec->filter_rule;
++
++	spec->filter_spec_identifier = id;
++	spec->ip_type = IPA_QMI_REQ_IP_TYPE_V4;
++	spec->filter_action = IPA_QMI_REQ_FILTER_ACTION_ROUTE;
++	spec->is_routing_table_index_valid = 1;
++	spec->route_table_index = IPA_QMI_WAN_DL_ROUTE_TABLE;
++	spec->is_mux_id_valid = 1;
++	spec->mux_id = mux_id;
++
++	rule->rule_eq_bitmap = BIT(2);		/* offset_meq_32_0 */
++	rule->num_offset_meq_32 = 1;
++	rule->offset_meq_32[0].offset = 16;	/* IPv4 destination address */
++	rule->offset_meq_32[0].mask = mask;
++	rule->offset_meq_32[0].value = value;
++}
++
++/* Send the WAN downlink filters the stock AP installs on the modem.
++ * ipacm sends these over QMI after its local route and header setup; do
++ * the same once the modem's uplink filter request has been handled.
++ */
++static void ipa_qmi_install_wan_filters(struct ipa *ipa)
++{
++	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++	struct ipa_install_fltr_rule_req *req;
++	struct ipa_install_fltr_rule_rsp rsp = { };
++	struct qmi_txn txn;
++	int ret;
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	req = kzalloc_obj(*req);
++	if (!req)
++		return;
++
++	/* The WAN DL filters use mux ID 0, matching ModemManager's
++	 * default rmnet link.
++	 */
++	req->filter_spec_list_valid = 1;
++	req->filter_spec_list_len = IPA_QMI_WAN_DL_FILTER_COUNT;
++
++	/* ipacm walks the table backwards: broadcast first, then the
++	 * multicast prefix.
++	 */
++	ipa_qmi_wan_dl_filter_init(&req->filter_spec_list[0], 0,
++				   0xffffffff, 0xffffffff, 0);
++	ipa_qmi_wan_dl_filter_init(&req->filter_spec_list[1], 1,
++				   0xf0000000, 0xe0000000, 0);
++
++	ret = qmi_txn_init(&ipa_qmi->client_handle, &txn,
++			   ipa_install_fltr_rule_rsp_ei, &rsp);
++	if (ret < 0) {
++		dev_warn(ipa->dev,
++			 "no QMI transaction for WAN filter install\n");
++		goto out_free;
++	}
++
++	ret = qmi_send_request(&ipa_qmi->client_handle, &ipa_qmi->modem_sq,
++			       &txn, IPA_QMI_INSTALL_FILTER_RULE,
++			       IPA_QMI_INSTALL_FILTER_RULE_REQ_SZ,
++			       ipa_install_fltr_rule_req_ei, req);
++	if (ret) {
++		qmi_txn_cancel(&txn);
++		dev_warn(ipa->dev,
++			 "error %d sending WAN filter install request\n", ret);
++		goto out_free;
++	}
++
++	/* On success qmi_txn_wait() returns the number of decoded bytes */
++	ret = qmi_txn_wait(&txn, msecs_to_jiffies(1000));
++	if (ret < 0) {
++		dev_warn(ipa->dev,
++			 "WAN filter install not acknowledged: %d\n", ret);
++		goto out_free;
++	}
++
++	if (rsp.rsp.result != QMI_RESULT_SUCCESS_V01) {
++		dev_warn(ipa->dev,
++			 "modem rejected WAN filters: result %u error %u\n",
++			 rsp.rsp.result, rsp.rsp.error);
++		goto out_free;
++	}
++
++	dev_dbg(ipa->dev,
++		"installed WAN DL filters on modem (rt %u, %u handles)\n",
++		 IPA_QMI_WAN_DL_ROUTE_TABLE,
++		 rsp.filter_handle_list_valid ? rsp.filter_handle_list_len : 0);
++
++out_free:
++	kfree(req);
++}
++
++/* Re-install the WAN downlink filters on the modem.  The stock AP does this
++ * when the WAN interface comes up (ipacm install_wan_filtering_rule), i.e.
++ * after the data call exists; installing only at modem boot can be undone
++ * by the modem's call setup.
++ *
++ * On IPA v2.6L the modem installs its own WAN downlink filters; an AP-side
++ * INSTALL_FILTER_RULE request for the WAN DL path conflicts with the modem
++ * and leaves DL at 0 pps, so do not install them there.
++ */
++void ipa_qmi_wan_filters_install(struct ipa *ipa)
++{
++	if (ipa->version == IPA_VERSION_2_6L)
++		return;
++
++	ipa_qmi_install_wan_filters(ipa);
++}
++
++static void ipa_server_install_filter_rule(struct qmi_handle *qmi,
++					   struct sockaddr_qrtr *sq,
++					   struct qmi_txn *txn,
++					   const void *decoded)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++	const struct ipa_install_fltr_rule_req *req = decoded;
++	struct ipa_install_fltr_rule_rsp rsp = { };
++	u32 count;
++	u32 i;
++	int ret;
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	dev_dbg(ipa->dev,
++		"received install filter rule request (%u specs)\n",
++		req->filter_spec_list_valid ? req->filter_spec_list_len : 0);
++
++	ret = ipa_table_install_filter_rules(ipa, req);
++	if (ret)
++		dev_err(ipa->dev, "error %d installing filter rules\n", ret);
++
++	rsp.rsp.result = QMI_RESULT_SUCCESS_V01;
++	rsp.rsp.error = QMI_ERR_NONE_V01;
++
++	count = req->filter_spec_list_valid ? req->filter_spec_list_len : 0;
++	count = min_t(u32, count, IPA_QMI_MAX_FILTERS);
++	if (count) {
++		rsp.filter_handle_list_valid = 1;
++		rsp.filter_handle_list_len = count;
++		for (i = 0; i < count; i++) {
++			rsp.filter_handle_list[i].filter_spec_identifier =
++				req->filter_spec_list[i].filter_spec_identifier;
++			/* Handles are only meaningful to this driver */
++			rsp.filter_handle_list[i].filter_handle = i + 1;
++		}
++	}
++
++	ret = qmi_send_response(qmi, sq, txn, IPA_QMI_INSTALL_FILTER_RULE,
++				sizeof(struct ipa_install_fltr_rule_rsp),
++				ipa_install_fltr_rule_rsp_ei, &rsp);
++	if (ret) {
++		dev_err(ipa->dev,
++			"error %d sending filter rule response\n", ret);
++		return;
++	}
++
++	/* Now tell the modem the rules are in place.  This is a separate
++	 * request in the other direction and must follow the response.
++	 */
++	if (ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]) {
++		u32 pipe;
++
++		pipe = ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id;
++		ipa_server_filter_notif(ipa, pipe, req);
++	}
++
++	/* The modem also needs the AP's WAN downlink filters before it can
++	 * forward downlink traffic into the AP's IPA.  Stock ipacm sends
++	 * this request after setting up its local rules; do the same here.
++	 * On IPA v2.6L the modem owns the WAN DL filters; an AP-side
++	 * request conflicts with it and leaves DL at 0 pps.
++	 */
++	if (ipa->version != IPA_VERSION_2_6L)
++		ipa_qmi_install_wan_filters(ipa);
++}
++
++static void ipa_server_filter_installed(struct qmi_handle *qmi,
++					struct sockaddr_qrtr *sq,
++					struct qmi_txn *txn,
++					const void *decoded)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	dev_dbg(ipa->dev, "received filter installed notification\n");
++	ipa_server_ack(qmi, sq, txn, IPA_QMI_FILTER_INSTALLED_NOTIF);
++}
++
++static void ipa_server_config(struct qmi_handle *qmi, struct sockaddr_qrtr *sq,
++			      struct qmi_txn *txn, const void *decoded)
++{
++	struct ipa_qmi *ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
++	struct ipa *ipa = container_of(ipa_qmi, struct ipa, qmi);
++
++	if (ipa->version > IPA_VERSION_2_6L)
++		return;
++
++	dev_dbg(ipa->dev, "received IPA config request\n");
++	ipa_server_ack(qmi, sq, txn, IPA_QMI_CONFIG);
++}
++
++/* The server handles request message types sent by the modem. */
+ static const struct qmi_msg_handler ipa_server_msg_handlers[] = {
+ 	{
+ 		.type		= QMI_REQUEST,
+@@ -245,6 +550,27 @@ static const struct qmi_msg_handler ipa_server_msg_handlers[] = {
+ 		.decoded_size	= IPA_QMI_DRIVER_INIT_COMPLETE_REQ_SZ,
+ 		.fn		= ipa_server_driver_init_complete,
+ 	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_INSTALL_FILTER_RULE,
++		.ei		= ipa_install_fltr_rule_req_ei,
++		.decoded_size	= sizeof(struct ipa_install_fltr_rule_req),
++		.fn		= ipa_server_install_filter_rule,
++	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_FILTER_INSTALLED_NOTIF,
++		.ei		= ipa_fltr_installed_notif_req_ei,
++		.decoded_size	= sizeof(struct ipa_fltr_installed_notif_req),
++		.fn		= ipa_server_filter_installed,
++	},
++	{
++		.type		= QMI_REQUEST,
++		.msg_id		= IPA_QMI_CONFIG,
++		.ei		= ipa_ignore_ei,
++		.decoded_size	= 1,
++		.fn		= ipa_server_config,
++	},
+ 	{ },
+ };
  
- #endif /* _GSI_PRIVATE_H_ */
-diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoint.c
-index 0bd9b9fbbf56..c07dbbc60366 100644
---- a/drivers/net/ipa/ipa_endpoint.c
-+++ b/drivers/net/ipa/ipa_endpoint.c
-@@ -11,8 +11,8 @@
- #include <linux/if_rmnet.h>
- #include <linux/types.h>
+@@ -296,32 +622,40 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	req.platform_type = IPA_QMI_PLATFORM_TYPE_MSM_ANDROID;
  
--#include "gsi.h"
--#include "gsi_trans.h"
-+#include "ipa_dma.h"
-+#include "ipa_trans.h"
- #include "ipa.h"
- #include "ipa_cmd.h"
- #include "ipa_data.h"
-@@ -430,16 +430,16 @@ static u32 ipa_endpoint_max(struct ipa *ipa, u32 count,
- }
- 
- /* Allocate a transaction to use on a non-command endpoint */
--static struct gsi_trans *ipa_endpoint_trans_alloc(struct ipa_endpoint *endpoint,
-+static struct ipa_trans *ipa_endpoint_trans_alloc(struct ipa_endpoint *endpoint,
- 						  u32 tre_count)
- {
--	struct gsi *gsi = &endpoint->ipa->gsi;
-+	struct ipa_dma *gsi = &endpoint->ipa->dma_subsys;
- 	u32 channel_id = endpoint->channel_id;
- 	enum dma_data_direction direction;
- 
- 	direction = endpoint->toward_ipa ? DMA_TO_DEVICE : DMA_FROM_DEVICE;
- 
--	return gsi_channel_trans_alloc(gsi, channel_id, tre_count, direction);
-+	return ipa_channel_trans_alloc(gsi, channel_id, tre_count, direction);
- }
- 
- /* suspend_delay represents suspend for RX, delay for TX endpoints.
-@@ -590,7 +590,7 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
- 		else if (ipa->version < IPA_VERSION_4_2)
- 			ipa_endpoint_program_delay(endpoint, enable);
- 		else
--			gsi_modem_channel_flow_control(&ipa->gsi,
-+			gsi_modem_channel_flow_control(&ipa->dma_subsys,
- 						       endpoint->channel_id,
- 						       enable);
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM_HEADER);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.hdr_tbl_info_valid = 1;
+ 		req.hdr_tbl_info.start = ipa->mem_offset + mem->offset;
+ 		req.hdr_tbl_info.end = req.hdr_tbl_info.start + mem->size - 1;
  	}
-@@ -599,7 +599,7 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
- /* Reset all modem endpoints to use the default exception endpoint */
- int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE);
+-	req.v4_route_tbl_info_valid = 1;
+-	req.v4_route_tbl_info.start = ipa->mem_offset + mem->offset;
+-	req.v4_route_tbl_info.end = modem_route_count - 1;
++	if (mem) {
++		req.v4_route_tbl_info_valid = 1;
++		req.v4_route_tbl_info.start = ipa->mem_offset + mem->offset;
++		req.v4_route_tbl_info.end = modem_route_count - 1;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_ROUTE);
+-	req.v6_route_tbl_info_valid = 1;
+-	req.v6_route_tbl_info.start = ipa->mem_offset + mem->offset;
+-	req.v6_route_tbl_info.end = modem_route_count - 1;
++	if (mem) {
++		req.v6_route_tbl_info_valid = 1;
++		req.v6_route_tbl_info.start = ipa->mem_offset + mem->offset;
++		req.v6_route_tbl_info.end = modem_route_count - 1;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_FILTER);
+-	req.v4_filter_tbl_start_valid = 1;
+-	req.v4_filter_tbl_start = ipa->mem_offset + mem->offset;
++	if (mem) {
++		req.v4_filter_tbl_start_valid = 1;
++		req.v4_filter_tbl_start = ipa->mem_offset + mem->offset;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_FILTER);
+-	req.v6_filter_tbl_start_valid = 1;
+-	req.v6_filter_tbl_start = ipa->mem_offset + mem->offset;
++	if (mem) {
++		req.v6_filter_tbl_start_valid = 1;
++		req.v6_filter_tbl_start = ipa->mem_offset + mem->offset;
++	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.modem_mem_info_valid = 1;
+ 		req.modem_mem_info.start = ipa->mem_offset + mem->offset;
+ 		req.modem_mem_info.size = mem->size;
+@@ -334,7 +668,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	/* skip_uc_load_valid and skip_uc_load are set above */
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM_PROC_CTX);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.hdr_proc_ctx_tbl_info_valid = 1;
+ 		req.hdr_proc_ctx_tbl_info.start =
+ 			ipa->mem_offset + mem->offset;
+@@ -346,11 +680,11 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	if (mem && mem->size) {
+ 		req.zip_tbl_info_valid = 1;
+ 		req.zip_tbl_info.start = ipa->mem_offset + mem->offset;
+-		req.zip_tbl_info.end = ipa->mem_offset + mem->size - 1;
++		req.zip_tbl_info.end = req.zip_tbl_info.start + mem->size - 1;
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_ROUTE_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v4_hash_route_tbl_info_valid = 1;
+ 		req.v4_hash_route_tbl_info.start =
+ 				ipa->mem_offset + mem->offset;
+@@ -358,7 +692,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_ROUTE_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v6_hash_route_tbl_info_valid = 1;
+ 		req.v6_hash_route_tbl_info.start =
+ 			ipa->mem_offset + mem->offset;
+@@ -366,13 +700,13 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V4_FILTER_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v4_hash_filter_tbl_start_valid = 1;
+ 		req.v4_hash_filter_tbl_start = ipa->mem_offset + mem->offset;
+ 	}
+ 
+ 	mem = ipa_mem_find(ipa, IPA_MEM_V6_FILTER_HASHED);
+-	if (mem->size) {
++	if (mem && mem->size) {
+ 		req.v6_hash_filter_tbl_start_valid = 1;
+ 		req.v6_hash_filter_tbl_start = ipa->mem_offset + mem->offset;
+ 	}
+@@ -473,10 +807,23 @@ static const struct qmi_ops ipa_client_ops = {
+ int ipa_qmi_setup(struct ipa *ipa)
  {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	u32 endpoint_id;
- 	u32 count;
- 
-@@ -636,7 +636,7 @@ int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
- 
- 	ipa_cmd_pipeline_clear_add(trans);
- 
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
- 
- 	ipa_cmd_pipeline_clear_wait(ipa);
- 
-@@ -1235,7 +1235,7 @@ static void ipa_endpoint_init_seq(struct ipa_endpoint *endpoint)
-  */
- int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb)
- {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	u32 nr_frags;
+ 	struct ipa_qmi *ipa_qmi = &ipa->qmi;
++	size_t max_recv = IPA_QMI_SERVER_MAX_RCV_SZ;
++	size_t max_client_recv = IPA_QMI_CLIENT_MAX_RCV_SZ;
  	int ret;
  
-@@ -1254,17 +1254,17 @@ int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb)
- 	if (!trans)
- 		return -EBUSY;
+ 	ipa_qmi->initial_boot = true;
  
--	ret = gsi_trans_skb_add(trans, skb);
-+	ret = ipa_trans_skb_add(trans, skb);
- 	if (ret)
- 		goto err_trans_free;
- 	trans->data = skb;	/* transaction owns skb now */
- 
--	gsi_trans_commit(trans, !netdev_xmit_more());
-+	ipa_trans_commit(trans, !netdev_xmit_more());
- 
- 	return 0;
- 
- err_trans_free:
--	gsi_trans_free(trans);
-+	ipa_trans_free(trans);
- 
- 	return -ENOMEM;
- }
-@@ -1298,7 +1298,7 @@ static void ipa_endpoint_status(struct ipa_endpoint *endpoint)
- }
- 
- static int ipa_endpoint_replenish_one(struct ipa_endpoint *endpoint,
--				      struct gsi_trans *trans)
-+				      struct ipa_trans *trans)
- {
- 	struct page *page;
- 	u32 buffer_size;
-@@ -1315,7 +1315,7 @@ static int ipa_endpoint_replenish_one(struct ipa_endpoint *endpoint,
- 	offset = NET_SKB_PAD;
- 	len = buffer_size - offset;
- 
--	ret = gsi_trans_page_add(trans, page, len, offset);
-+	ret = ipa_trans_page_add(trans, page, len, offset);
- 	if (ret)
- 		put_page(page);
- 	else
-@@ -1337,7 +1337,7 @@ static int ipa_endpoint_replenish_one(struct ipa_endpoint *endpoint,
-  */
- static void ipa_endpoint_replenish(struct ipa_endpoint *endpoint)
- {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 
- 	if (!test_bit(IPA_REPLENISH_ENABLED, endpoint->replenish_flags))
- 		return;
-@@ -1355,7 +1355,7 @@ static void ipa_endpoint_replenish(struct ipa_endpoint *endpoint)
- 
- 		/* Ring the doorbell if we've got a full batch */
- 		doorbell = !(++endpoint->replenish_count % IPA_REPLENISH_BATCH);
--		gsi_trans_commit(trans, doorbell);
-+		ipa_trans_commit(trans, doorbell);
- 	}
- 
- 	clear_bit(IPA_REPLENISH_ACTIVE, endpoint->replenish_flags);
-@@ -1363,7 +1363,7 @@ static void ipa_endpoint_replenish(struct ipa_endpoint *endpoint)
- 	return;
- 
- try_again_later:
--	gsi_trans_free(trans);
-+	ipa_trans_free(trans);
- 	clear_bit(IPA_REPLENISH_ACTIVE, endpoint->replenish_flags);
- 
- 	/* Whenever a receive buffer transaction completes we'll try to
-@@ -1372,7 +1372,7 @@ static void ipa_endpoint_replenish(struct ipa_endpoint *endpoint)
- 	 * If the hardware has no receive buffers queued, schedule work to
- 	 * try replenishing again.
++	/* IPA v2.x modems send filter-rule and configuration requests over
++	 * the IPA QMI service; those messages are far larger than the
++	 * initialization messages the server handle was sized for.  The
++	 * client handle also has to receive the modem's responses to the
++	 * filter-rule requests sent in this direction.
++	 */
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		max_recv = IPA_QMI_V2_SERVER_MAX_RCV_SZ;
++		max_client_recv = IPA_QMI_V2_CLIENT_MAX_RCV_SZ;
++	}
++
+ 	/* The server handle is used to handle the DRIVER_INIT_COMPLETE
+ 	 * request on the first modem boot.  It also receives the
+ 	 * INDICATION_REGISTER request on the first boot and (optionally)
+@@ -484,7 +831,7 @@ int ipa_qmi_setup(struct ipa *ipa)
+ 	 * sent over the server handle if requested.
  	 */
--	if (gsi_channel_trans_idle(&endpoint->ipa->gsi, endpoint->channel_id))
-+	if (gsi_channel_trans_idle(&endpoint->ipa->dma_subsys, endpoint->channel_id))
- 		schedule_delayed_work(&endpoint->replenish_work,
- 				      msecs_to_jiffies(1));
- }
-@@ -1382,7 +1382,7 @@ static void ipa_endpoint_replenish_enable(struct ipa_endpoint *endpoint)
- 	set_bit(IPA_REPLENISH_ENABLED, endpoint->replenish_flags);
- 
- 	/* Start replenishing if hardware currently has no buffers */
--	if (gsi_channel_trans_idle(&endpoint->ipa->gsi, endpoint->channel_id))
-+	if (gsi_channel_trans_idle(&endpoint->ipa->dma_subsys, endpoint->channel_id))
- 		ipa_endpoint_replenish(endpoint);
- }
- 
-@@ -1595,7 +1595,7 @@ static void ipa_endpoint_status_parse(struct ipa_endpoint *endpoint,
- }
- 
- void ipa_endpoint_trans_complete(struct ipa_endpoint *endpoint,
--				 struct gsi_trans *trans)
-+				 struct ipa_trans *trans)
- {
- 	struct page *page;
- 
-@@ -1616,7 +1616,7 @@ void ipa_endpoint_trans_complete(struct ipa_endpoint *endpoint,
- }
- 
- void ipa_endpoint_trans_release(struct ipa_endpoint *endpoint,
--				struct gsi_trans *trans)
-+				struct ipa_trans *trans)
- {
- 	if (endpoint->toward_ipa) {
- 		struct ipa *ipa = endpoint->ipa;
-@@ -1671,7 +1671,7 @@ static int ipa_endpoint_reset_rx_aggr(struct ipa_endpoint *endpoint)
- {
- 	struct ipa *ipa = endpoint->ipa;
- 	struct device *dev = ipa->dev;
--	struct gsi *gsi = &ipa->gsi;
-+	struct ipa_dma *gsi = &ipa->dma_subsys;
- 	bool suspended = false;
- 	dma_addr_t addr;
- 	u32 retries;
-@@ -1697,13 +1697,13 @@ static int ipa_endpoint_reset_rx_aggr(struct ipa_endpoint *endpoint)
- 	 * active.  We'll re-enable the doorbell (if appropriate) when
- 	 * we reset again below.
- 	 */
--	gsi_channel_reset(gsi, endpoint->channel_id, false);
-+	ipa_channel_reset(gsi, endpoint->channel_id, false);
- 
- 	/* Make sure the channel isn't suspended */
- 	suspended = ipa_endpoint_program_suspend(endpoint, false);
- 
- 	/* Start channel and do a 1 byte read */
--	ret = gsi_channel_start(gsi, endpoint->channel_id);
-+	ret = ipa_channel_start(gsi, endpoint->channel_id);
- 	if (ret)
- 		goto out_suspend_again;
- 
-@@ -1726,7 +1726,7 @@ static int ipa_endpoint_reset_rx_aggr(struct ipa_endpoint *endpoint)
- 
- 	gsi_trans_read_byte_done(gsi, endpoint->channel_id);
- 
--	ret = gsi_channel_stop(gsi, endpoint->channel_id);
-+	ret = ipa_channel_stop(gsi, endpoint->channel_id);
- 	if (ret)
- 		goto out_suspend_again;
- 
-@@ -1735,14 +1735,14 @@ static int ipa_endpoint_reset_rx_aggr(struct ipa_endpoint *endpoint)
- 	 * complete the channel reset sequence.  Finish by suspending the
- 	 * channel again (if necessary).
- 	 */
--	gsi_channel_reset(gsi, endpoint->channel_id, true);
-+	ipa_channel_reset(gsi, endpoint->channel_id, true);
- 
- 	usleep_range(USEC_PER_MSEC, 2 * USEC_PER_MSEC);
- 
- 	goto out_suspend_again;
- 
- err_endpoint_stop:
--	(void)gsi_channel_stop(gsi, endpoint->channel_id);
-+	(void)ipa_channel_stop(gsi, endpoint->channel_id);
- out_suspend_again:
- 	if (suspended)
- 		(void)ipa_endpoint_program_suspend(endpoint, true);
-@@ -1769,7 +1769,7 @@ static void ipa_endpoint_reset(struct ipa_endpoint *endpoint)
- 	if (special && ipa_endpoint_aggr_active(endpoint))
- 		ret = ipa_endpoint_reset_rx_aggr(endpoint);
- 	else
--		gsi_channel_reset(&ipa->gsi, channel_id, true);
-+		ipa_channel_reset(&ipa->dma_subsys, channel_id, true);
- 
- 	if (ret)
- 		dev_err(ipa->dev,
-@@ -1815,10 +1815,10 @@ int ipa_endpoint_enable_one(struct ipa_endpoint *endpoint)
- {
- 	u32 endpoint_id = endpoint->endpoint_id;
- 	struct ipa *ipa = endpoint->ipa;
--	struct gsi *gsi = &ipa->gsi;
-+	struct ipa_dma *gsi = &ipa->dma_subsys;
- 	int ret;
- 
--	ret = gsi_channel_start(gsi, endpoint->channel_id);
-+	ret = ipa_channel_start(gsi, endpoint->channel_id);
- 	if (ret) {
- 		dev_err(ipa->dev,
- 			"error %d starting %cX channel %u for endpoint %u\n",
-@@ -1841,7 +1841,7 @@ void ipa_endpoint_disable_one(struct ipa_endpoint *endpoint)
- {
- 	u32 endpoint_id = endpoint->endpoint_id;
- 	struct ipa *ipa = endpoint->ipa;
--	struct gsi *gsi = &ipa->gsi;
-+	struct ipa_dma *gsi = &ipa->dma_subsys;
- 	int ret;
- 
- 	if (!test_bit(endpoint_id, ipa->enabled))
-@@ -1855,7 +1855,7 @@ void ipa_endpoint_disable_one(struct ipa_endpoint *endpoint)
- 	}
- 
- 	/* Note that if stop fails, the channel's state is not well-defined */
--	ret = gsi_channel_stop(gsi, endpoint->channel_id);
-+	ret = ipa_channel_stop(gsi, endpoint->channel_id);
- 	if (ret)
- 		dev_err(ipa->dev, "error %d attempting to stop endpoint %u\n",
- 			ret, endpoint_id);
-@@ -1864,7 +1864,7 @@ void ipa_endpoint_disable_one(struct ipa_endpoint *endpoint)
- void ipa_endpoint_suspend_one(struct ipa_endpoint *endpoint)
- {
- 	struct device *dev = endpoint->ipa->dev;
--	struct gsi *gsi = &endpoint->ipa->gsi;
-+	struct ipa_dma *gsi = &endpoint->ipa->dma_subsys;
- 	int ret;
- 
- 	if (!test_bit(endpoint->endpoint_id, endpoint->ipa->enabled))
-@@ -1875,7 +1875,7 @@ void ipa_endpoint_suspend_one(struct ipa_endpoint *endpoint)
- 		(void)ipa_endpoint_program_suspend(endpoint, true);
- 	}
- 
--	ret = gsi_channel_suspend(gsi, endpoint->channel_id);
-+	ret = ipa_channel_suspend(gsi, endpoint->channel_id);
- 	if (ret)
- 		dev_err(dev, "error %d suspending channel %u\n", ret,
- 			endpoint->channel_id);
-@@ -1884,7 +1884,7 @@ void ipa_endpoint_suspend_one(struct ipa_endpoint *endpoint)
- void ipa_endpoint_resume_one(struct ipa_endpoint *endpoint)
- {
- 	struct device *dev = endpoint->ipa->dev;
--	struct gsi *gsi = &endpoint->ipa->gsi;
-+	struct ipa_dma *gsi = &endpoint->ipa->dma_subsys;
- 	int ret;
- 
- 	if (!test_bit(endpoint->endpoint_id, endpoint->ipa->enabled))
-@@ -1893,7 +1893,7 @@ void ipa_endpoint_resume_one(struct ipa_endpoint *endpoint)
- 	if (!endpoint->toward_ipa)
- 		(void)ipa_endpoint_program_suspend(endpoint, false);
- 
--	ret = gsi_channel_resume(gsi, endpoint->channel_id);
-+	ret = ipa_channel_resume(gsi, endpoint->channel_id);
- 	if (ret)
- 		dev_err(dev, "error %d resuming channel %u\n", ret,
- 			endpoint->channel_id);
-@@ -1927,7 +1927,7 @@ void ipa_endpoint_resume(struct ipa *ipa)
- 
- static void ipa_endpoint_setup_one(struct ipa_endpoint *endpoint)
- {
--	struct gsi *gsi = &endpoint->ipa->gsi;
-+	struct ipa_dma *gsi = &endpoint->ipa->dma_subsys;
- 	u32 channel_id = endpoint->channel_id;
- 
- 	/* Only AP endpoints get set up */
-diff --git a/drivers/net/ipa/ipa_endpoint.h b/drivers/net/ipa/ipa_endpoint.h
-index e7d8ae6c6f6a..383c1085a36b 100644
---- a/drivers/net/ipa/ipa_endpoint.h
-+++ b/drivers/net/ipa/ipa_endpoint.h
-@@ -15,7 +15,7 @@
- struct net_device;
- struct sk_buff;
- 
--struct gsi_trans;
-+struct ipa_trans;
- struct ipa;
- struct ipa_gsi_endpoint_data;
- 
-@@ -200,8 +200,8 @@ int ipa_endpoint_init(struct ipa *ipa, u32 count,
- void ipa_endpoint_exit(struct ipa *ipa);
- 
- void ipa_endpoint_trans_complete(struct ipa_endpoint *endpoint,
--				 struct gsi_trans *trans);
-+				 struct ipa_trans *trans);
- void ipa_endpoint_trans_release(struct ipa_endpoint *endpoint,
--				struct gsi_trans *trans);
-+				struct ipa_trans *trans);
- 
- #endif /* _IPA_ENDPOINT_H_ */
-diff --git a/drivers/net/ipa/ipa_gsi.c b/drivers/net/ipa/ipa_gsi.c
-index cb654c7b5498..5f75f5e92197 100644
---- a/drivers/net/ipa/ipa_gsi.c
-+++ b/drivers/net/ipa/ipa_gsi.c
-@@ -6,31 +6,31 @@
- 
- #include <linux/types.h>
- 
--#include "gsi_trans.h"
-+#include "ipa_trans.h"
- #include "ipa.h"
- #include "ipa_data.h"
- #include "ipa_endpoint.h"
- #include "ipa_gsi.h"
- #include "ipa_version.h"
- 
--void ipa_gsi_trans_complete(struct gsi_trans *trans)
-+void ipa_gsi_trans_complete(struct ipa_trans *trans)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 
- 	ipa_endpoint_trans_complete(ipa->channel_map[trans->channel_id], trans);
- }
- 
--void ipa_gsi_trans_release(struct gsi_trans *trans)
-+void ipa_gsi_trans_release(struct ipa_trans *trans)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 
- 	ipa_endpoint_trans_release(ipa->channel_map[trans->channel_id], trans);
- }
- 
--void ipa_gsi_channel_tx_queued(struct gsi *gsi, u32 channel_id, u32 count,
-+void ipa_gsi_channel_tx_queued(struct ipa_dma *gsi, u32 channel_id, u32 count,
- 			       u32 byte_count)
- {
--	struct ipa *ipa = container_of(gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(gsi, struct ipa, dma_subsys);
- 	struct ipa_endpoint *endpoint;
- 
- 	endpoint = ipa->channel_map[channel_id];
-@@ -38,10 +38,10 @@ void ipa_gsi_channel_tx_queued(struct gsi *gsi, u32 channel_id, u32 count,
- 		netdev_sent_queue(endpoint->netdev, byte_count);
- }
- 
--void ipa_gsi_channel_tx_completed(struct gsi *gsi, u32 channel_id, u32 count,
-+void ipa_gsi_channel_tx_completed(struct ipa_dma *gsi, u32 channel_id, u32 count,
- 				  u32 byte_count)
- {
--	struct ipa *ipa = container_of(gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(gsi, struct ipa, dma_subsys);
- 	struct ipa_endpoint *endpoint;
- 
- 	endpoint = ipa->channel_map[channel_id];
-diff --git a/drivers/net/ipa/ipa_gsi.h b/drivers/net/ipa/ipa_gsi.h
-index c02cb6f3a2e1..85df59177c34 100644
---- a/drivers/net/ipa/ipa_gsi.h
-+++ b/drivers/net/ipa/ipa_gsi.h
-@@ -8,8 +8,8 @@
- 
- #include <linux/types.h>
- 
--struct gsi;
--struct gsi_trans;
-+struct ipa_dma;
-+struct ipa_trans;
- struct ipa_gsi_endpoint_data;
- 
- /**
-@@ -19,7 +19,7 @@ struct ipa_gsi_endpoint_data;
-  * This called from the GSI layer to notify the IPA layer that a
-  * transaction has completed.
-  */
--void ipa_gsi_trans_complete(struct gsi_trans *trans);
-+void ipa_gsi_trans_complete(struct ipa_trans *trans);
- 
- /**
-  * ipa_gsi_trans_release() - GSI transaction release callback
-@@ -29,7 +29,7 @@ void ipa_gsi_trans_complete(struct gsi_trans *trans);
-  * transaction is about to be freed, so any resources associated
-  * with it should be released.
-  */
--void ipa_gsi_trans_release(struct gsi_trans *trans);
-+void ipa_gsi_trans_release(struct ipa_trans *trans);
- 
- /**
-  * ipa_gsi_channel_tx_queued() - GSI queued to hardware notification
-@@ -41,7 +41,7 @@ void ipa_gsi_trans_release(struct gsi_trans *trans);
-  * This called from the GSI layer to notify the IPA layer that some
-  * number of transactions have been queued to hardware for execution.
-  */
--void ipa_gsi_channel_tx_queued(struct gsi *gsi, u32 channel_id, u32 count,
-+void ipa_gsi_channel_tx_queued(struct ipa_dma *gsi, u32 channel_id, u32 count,
- 			       u32 byte_count);
- 
- /**
-@@ -54,7 +54,7 @@ void ipa_gsi_channel_tx_queued(struct gsi *gsi, u32 channel_id, u32 count,
-  * This called from the GSI layer to notify the IPA layer that the hardware
-  * has reported the completion of some number of transactions.
-  */
--void ipa_gsi_channel_tx_completed(struct gsi *gsi, u32 channel_id, u32 count,
-+void ipa_gsi_channel_tx_completed(struct ipa_dma *gsi, u32 channel_id, u32 count,
- 				  u32 byte_count);
- 
- /* ipa_gsi_endpoint_data_empty() - Empty endpoint config data test
-diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-index 14ac2d2faf7c..1b74943353b6 100644
---- a/drivers/net/ipa/ipa_main.c
-+++ b/drivers/net/ipa/ipa_main.c
-@@ -115,7 +115,7 @@ int ipa_setup(struct ipa *ipa)
- 	struct device *dev = ipa->dev;
- 	int ret;
- 
--	ret = gsi_setup(&ipa->gsi);
-+	ret = ipa_dma_setup(&ipa->dma_subsys);
+ 	ret = qmi_handle_init(&ipa_qmi->server_handle,
+-			      IPA_QMI_SERVER_MAX_RCV_SZ, &ipa_server_ops,
++			      max_recv, &ipa_server_ops,
+ 			      ipa_server_msg_handlers);
  	if (ret)
  		return ret;
- 
-@@ -165,7 +165,7 @@ int ipa_setup(struct ipa *ipa)
- 	ipa_endpoint_disable_one(command_endpoint);
- err_endpoint_teardown:
- 	ipa_endpoint_teardown(ipa);
--	gsi_teardown(&ipa->gsi);
-+	ipa_dma_teardown(&ipa->dma_subsys);
- 
- 	return ret;
- }
-@@ -189,7 +189,7 @@ static void ipa_teardown(struct ipa *ipa)
- 	command_endpoint = ipa->name_map[IPA_ENDPOINT_AP_COMMAND_TX];
- 	ipa_endpoint_disable_one(command_endpoint);
- 	ipa_endpoint_teardown(ipa);
--	gsi_teardown(&ipa->gsi);
-+	ipa_dma_teardown(&ipa->dma_subsys);
- }
- 
- static void
-@@ -863,7 +863,7 @@ static int ipa_probe(struct platform_device *pdev)
+@@ -494,11 +841,11 @@ int ipa_qmi_setup(struct ipa *ipa)
  	if (ret)
- 		goto err_mem_exit;
+ 		goto err_server_handle_release;
  
--	ret = gsi_init(&ipa->gsi, pdev, ipa->version, data->endpoint_count,
-+	ret = gsi_init(&ipa->dma_subsys, pdev, ipa->version, data->endpoint_count,
- 		       data->endpoint_data);
+-	/* The client handle is only used for sending an INIT_DRIVER request
+-	 * to the modem, and receiving its response message.
++	/* The client handle sends INIT_DRIVER and filter-rule requests to
++	 * the modem, and receives their response messages.
+ 	 */
+ 	ret = qmi_handle_init(&ipa_qmi->client_handle,
+-			      IPA_QMI_CLIENT_MAX_RCV_SZ, &ipa_client_ops,
++			      max_client_recv, &ipa_client_ops,
+ 			      ipa_client_msg_handlers);
  	if (ret)
- 		goto err_mem_exit;
-@@ -871,7 +871,7 @@ static int ipa_probe(struct platform_device *pdev)
- 	/* Result is a non-zero mask of endpoints that support filtering */
- 	ret = ipa_endpoint_init(ipa, data->endpoint_count, data->endpoint_data);
- 	if (ret)
--		goto err_gsi_exit;
-+		goto err_dma_exit;
- 
- 	ret = ipa_table_init(ipa);
- 	if (ret)
-@@ -923,8 +923,8 @@ static int ipa_probe(struct platform_device *pdev)
- 	ipa_table_exit(ipa);
- err_endpoint_exit:
- 	ipa_endpoint_exit(ipa);
--err_gsi_exit:
--	gsi_exit(&ipa->gsi);
-+err_dma_exit:
-+	ipa_dma_exit(&ipa->dma_subsys);
- err_mem_exit:
- 	ipa_mem_exit(ipa);
- err_reg_exit:
-@@ -990,7 +990,7 @@ static void ipa_remove(struct platform_device *pdev)
- 	ipa_smp2p_exit(ipa);
- 	ipa_table_exit(ipa);
- 	ipa_endpoint_exit(ipa);
--	gsi_exit(&ipa->gsi);
-+	ipa_dma_exit(&ipa->dma_subsys);
- 	ipa_mem_exit(ipa);
- 	ipa_reg_exit(ipa);
- 	kfree(ipa);
-diff --git a/drivers/net/ipa/ipa_mem.c b/drivers/net/ipa/ipa_mem.c
-index 078d32a18dbf..887e7d5a94b4 100644
---- a/drivers/net/ipa/ipa_mem.c
-+++ b/drivers/net/ipa/ipa_mem.c
-@@ -13,7 +13,7 @@
- 
- #include <linux/soc/qcom/smem.h>
- 
--#include "gsi_trans.h"
-+#include "ipa_trans.h"
- #include "ipa.h"
- #include "ipa_cmd.h"
- #include "ipa_data.h"
-@@ -45,9 +45,9 @@ const struct ipa_mem *ipa_mem_find(struct ipa *ipa, enum ipa_mem_id mem_id)
- 
- /* Add an immediate command to a transaction that zeroes a memory region */
- static void
--ipa_mem_zero_region_add(struct gsi_trans *trans, enum ipa_mem_id mem_id)
-+ipa_mem_zero_region_add(struct ipa_trans *trans, enum ipa_mem_id mem_id)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	const struct ipa_mem *mem = ipa_mem_find(ipa, mem_id);
- 	dma_addr_t addr = ipa->zero_addr;
- 
-@@ -79,7 +79,7 @@ int ipa_mem_setup(struct ipa *ipa)
- {
- 	dma_addr_t addr = ipa->zero_addr;
- 	const struct ipa_mem *mem;
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	const struct reg *reg;
- 	u32 offset;
- 	u16 size;
-@@ -111,7 +111,7 @@ int ipa_mem_setup(struct ipa *ipa)
- 	ipa_mem_zero_region_add(trans, IPA_MEM_AP_PROC_CTX);
- 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM);
- 
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
- 
- 	/* Tell the hardware where the processing context area is located */
- 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM_PROC_CTX);
-@@ -416,7 +416,7 @@ void ipa_mem_deconfig(struct ipa *ipa)
+ 		goto err_server_handle_release;
+diff --git a/drivers/net/ipa/ipa_qmi.h b/drivers/net/ipa/ipa_qmi.h
+index 12c73a0a707e..13649cc140d0 100644
+--- a/drivers/net/ipa/ipa_qmi.h
++++ b/drivers/net/ipa/ipa_qmi.h
+@@ -68,6 +68,15 @@ int ipa_qmi_setup(struct ipa *ipa);
   */
- int ipa_mem_zero_modem(struct ipa *ipa)
- {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
+ void ipa_qmi_signal_uc_loaded(struct ipa *ipa);
  
- 	/* Get a transaction to zero the modem memory, modem header,
- 	 * and modem processing context regions.
-@@ -431,7 +431,7 @@ int ipa_mem_zero_modem(struct ipa *ipa)
- 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM_PROC_CTX);
- 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM);
++/**
++ * ipa_qmi_wan_filters_install() - (Re)install the WAN downlink filters
++ * @ipa:	IPA pointer
++ *
++ * Called when the modem network interface is opened, after the data call
++ * has been established.
++ */
++void ipa_qmi_wan_filters_install(struct ipa *ipa);
++
+ /**
+  * ipa_qmi_teardown() - Tear down IPA QMI handles
+  * @ipa:		IPA pointer
+diff --git a/drivers/net/ipa/ipa_qmi_msg.c b/drivers/net/ipa/ipa_qmi_msg.c
+index e2401d8475b6..46ec9bb24c4f 100644
+--- a/drivers/net/ipa/ipa_qmi_msg.c
++++ b/drivers/net/ipa/ipa_qmi_msg.c
+@@ -701,3 +701,558 @@ const struct qmi_elem_info ipa_init_modem_driver_rsp_ei[] = {
+ 		.data_type	= QMI_EOTI,
+ 	},
+ };
++
++/* Element info for struct ipa_ipfltr_range_eq_16 */
++static const struct qmi_elem_info ipa_ipfltr_range_eq_16_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_range_eq_16,
++					       offset),
++		.offset		= offsetof(struct ipa_ipfltr_range_eq_16,
++					   offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_range_eq_16,
++					       range_low),
++		.offset		= offsetof(struct ipa_ipfltr_range_eq_16,
++					   range_low),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_range_eq_16,
++					       range_high),
++		.offset		= offsetof(struct ipa_ipfltr_range_eq_16,
++					   range_high),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_mask_eq_32 */
++static const struct qmi_elem_info ipa_ipfltr_mask_eq_32_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_32,
++					       offset),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_32,
++					   offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_32,
++					       mask),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_32,
++					   mask),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_32,
++					       value),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_32,
++					   value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_eq_16 */
++static const struct qmi_elem_info ipa_ipfltr_eq_16_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_16, offset),
++		.offset		= offsetof(struct ipa_ipfltr_eq_16, offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_16, value),
++		.offset		= offsetof(struct ipa_ipfltr_eq_16, value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_eq_32 */
++static const struct qmi_elem_info ipa_ipfltr_eq_32_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_32, offset),
++		.offset		= offsetof(struct ipa_ipfltr_eq_32, offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_eq_32, value),
++		.offset		= offsetof(struct ipa_ipfltr_eq_32, value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_ipfltr_mask_eq_128 */
++static const struct qmi_elem_info ipa_ipfltr_mask_eq_128_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_128,
++					       offset),
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_128,
++					   offset),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 16,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_128,
++					       mask[0]),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_128, mask),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 16,
++		.elem_size	= sizeof_field(struct ipa_ipfltr_mask_eq_128,
++					       value[0]),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_ipfltr_mask_eq_128, value),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_rule */
++const struct qmi_elem_info ipa_filter_rule_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       rule_eq_bitmap),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   rule_eq_bitmap),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       tos_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   tos_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule, tos_eq),
++		.offset		= offsetof(struct ipa_filter_rule, tos_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       protocol_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   protocol_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       protocol_eq),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   protocol_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_ihl_offset_range_16),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_ihl_offset_range_16),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_range_eq_16),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_range_16),
++		.ei_array	= ipa_ipfltr_range_eq_16_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_offset_meq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_offset_meq_32),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_32),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   offset_meq_32),
++		.ei_array	= ipa_ipfltr_mask_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       tc_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   tc_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule, tc_eq),
++		.offset		= offsetof(struct ipa_filter_rule, tc_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       flow_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   flow_eq_present),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       flow_eq),
++		.offset		= offsetof(struct ipa_filter_rule, flow_eq),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       ihl_offset_eq_16_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_16_present),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_ipfltr_eq_16),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_16),
++		.ei_array	= ipa_ipfltr_eq_16_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       ihl_offset_eq_32_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_32_present),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_ipfltr_eq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_eq_32),
++		.ei_array	= ipa_ipfltr_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_ihl_offset_meq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_ihl_offset_meq_32),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_32),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ihl_offset_meq_32),
++		.ei_array	= ipa_ipfltr_mask_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       num_offset_meq_128),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   num_offset_meq_128),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 2,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_128),
++		.array_type	= STATIC_ARRAY,
++		.offset		= offsetof(struct ipa_filter_rule,
++					   offset_meq_128),
++		.ei_array	= ipa_ipfltr_mask_eq_128_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       metadata_meq32_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   metadata_meq32_present),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_ipfltr_mask_eq_32),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   metadata_meq32),
++		.ei_array	= ipa_ipfltr_mask_eq_32_ei,
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_rule,
++					       ipv4_frag_eq_present),
++		.offset		= offsetof(struct ipa_filter_rule,
++					   ipv4_frag_eq_present),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_spec */
++const struct qmi_elem_info ipa_filter_spec_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       filter_spec_identifier),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   filter_spec_identifier),
++	},
++	{
++		.data_type	= QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec, ip_type),
++		.offset		= offsetof(struct ipa_filter_spec, ip_type),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct ipa_filter_rule),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   filter_rule),
++		.ei_array	= ipa_filter_rule_ei,
++	},
++	{
++		.data_type	= QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       filter_action),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   filter_action),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					is_routing_table_index_valid),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   is_routing_table_index_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       route_table_index),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   route_table_index),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec,
++					       is_mux_id_valid),
++		.offset		= offsetof(struct ipa_filter_spec,
++					   is_mux_id_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_spec, mux_id),
++		.offset		= offsetof(struct ipa_filter_spec, mux_id),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_install_fltr_rule_req */
++const struct qmi_elem_info ipa_install_fltr_rule_req_ei[] = {
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_req,
++					       filter_spec_list_valid),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_req,
++					   filter_spec_list_valid),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_req,
++					       filter_spec_list_len),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_req,
++					   filter_spec_list_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= IPA_QMI_MAX_FILTERS,
++		.elem_size	= sizeof(struct ipa_filter_spec),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_req,
++					   filter_spec_list),
++		.ei_array	= ipa_filter_spec_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_handle */
++static const struct qmi_elem_info ipa_filter_handle_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle,
++					       filter_spec_identifier),
++		.offset		= offsetof(struct ipa_filter_handle,
++					   filter_spec_identifier),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle,
++					       filter_handle),
++		.offset		= offsetof(struct ipa_filter_handle,
++					   filter_handle),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_install_fltr_rule_rsp */
++const struct qmi_elem_info ipa_install_fltr_rule_rsp_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_rsp,
++					       rsp),
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   rsp),
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_rsp,
++					       filter_handle_list_valid),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   filter_handle_list_valid),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_install_fltr_rule_rsp,
++					       filter_handle_list_len),
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   filter_handle_list_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= IPA_QMI_MAX_FILTERS,
++		.elem_size	= sizeof(struct ipa_filter_handle),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct ipa_install_fltr_rule_rsp,
++					   filter_handle_list),
++		.ei_array	= ipa_filter_handle_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_filter_handle_index */
++static const struct qmi_elem_info ipa_filter_handle_index_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle_index,
++					       filter_handle),
++		.offset		= offsetof(struct ipa_filter_handle_index,
++					   filter_handle),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_filter_handle_index,
++					       filter_index),
++		.offset		= offsetof(struct ipa_filter_handle_index,
++					   filter_index),
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for struct ipa_fltr_installed_notif_req */
++const struct qmi_elem_info ipa_fltr_installed_notif_req_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_fltr_installed_notif_req,
++					       source_pipe_index),
++		.tlv_type	= 0x01,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   source_pipe_index),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_fltr_installed_notif_req,
++					       install_status),
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   install_status),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		.elem_size	= sizeof_field(struct ipa_fltr_installed_notif_req,
++					       filter_index_list_len),
++		.tlv_type	= 0x03,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   filter_index_list_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= IPA_QMI_MAX_FILTERS,
++		.elem_size	= sizeof(struct ipa_filter_handle_index),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x03,
++		.offset		= offsetof(struct ipa_fltr_installed_notif_req,
++					   filter_index_list),
++		.ei_array	= ipa_filter_handle_index_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
++
++/* Element info for the response to the notification */
++const struct qmi_elem_info ipa_fltr_installed_notif_rsp_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_response_type_v01),
++		.tlv_type	= 0x02,
++		.offset		= 0,
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{ .data_type = QMI_EOTI },
++};
+diff --git a/drivers/net/ipa/ipa_qmi_msg.h b/drivers/net/ipa/ipa_qmi_msg.h
+index 1924ac2dfa90..074ef049dc9c 100644
+--- a/drivers/net/ipa/ipa_qmi_msg.h
++++ b/drivers/net/ipa/ipa_qmi_msg.h
+@@ -18,6 +18,9 @@
+ #define IPA_QMI_INDICATION_REGISTER	0x20	/* modem -> AP request */
+ #define IPA_QMI_INIT_DRIVER		0x21	/* AP -> modem request */
+ #define IPA_QMI_INIT_COMPLETE		0x22	/* AP -> modem indication */
++#define IPA_QMI_INSTALL_FILTER_RULE	0x23	/* modem -> AP request */
++#define IPA_QMI_FILTER_INSTALLED_NOTIF	0x24	/* modem -> AP request */
++#define IPA_QMI_CONFIG			0x27	/* modem -> AP request */
+ #define IPA_QMI_DRIVER_INIT_COMPLETE	0x35	/* modem -> AP request */
  
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
+ /* The maximum size required for message types.  These sizes include
+@@ -37,6 +40,34 @@
+ #define IPA_QMI_SERVER_MAX_RCV_SZ		8
+ #define IPA_QMI_CLIENT_MAX_RCV_SZ		25
  
- 	return 0;
- }
-diff --git a/drivers/net/ipa/ipa_power.c b/drivers/net/ipa/ipa_power.c
-index c572da9e9bc4..f17396947972 100644
---- a/drivers/net/ipa/ipa_power.c
-+++ b/drivers/net/ipa/ipa_power.c
-@@ -128,7 +128,7 @@ static int ipa_runtime_suspend(struct device *dev)
- 	/* Endpoints aren't usable until setup is complete */
- 	if (ipa->setup_complete) {
- 		ipa_endpoint_suspend(ipa);
--		gsi_suspend(&ipa->gsi);
-+		ipa_dma_suspend(&ipa->dma_subsys);
- 	}
++/* IPA v2.x modems send filter-rule and configuration requests to the AP
++ * over the IPA QMI service; these are much larger than the init messages.
++ * The filter-rule request is a fixed array of filter specs and is over
++ * 4 KB, so the receive buffer must be comfortably larger than that.
++ */
++#define IPA_QMI_V2_SERVER_MAX_RCV_SZ		16384
++
++/* INSTALL_FILTER_RULE requests the AP sends to the modem use the
++ * published QMI enum values, unlike the requests the modem sends to
++ * the AP (which use V4=0 and V6=1).
++ */
++#define IPA_QMI_REQ_IP_TYPE_V4			1
++#define IPA_QMI_REQ_IP_TYPE_V6			2
++#define IPA_QMI_REQ_FILTER_ACTION_ROUTE		3
++
++/* The stock AP rule set installs the WAN downlink default filters on the
++ * modem: the IPv4 multicast prefix 224.0.0.0/4 and the broadcast address,
++ * both routed through the WAN downlink routing table (ipa_dflt_wan_rt).
++ */
++#define IPA_QMI_WAN_DL_ROUTE_TABLE		8
++#define IPA_QMI_WAN_DL_FILTER_COUNT		2
++#define IPA_QMI_INSTALL_FILTER_RULE_REQ_SZ	1024
++
++/* The response to an INSTALL_FILTER_RULE request can carry a handle for
++ * every filter spec, so it is larger than the INIT_DRIVER response.
++ */
++#define IPA_QMI_V2_CLIENT_MAX_RCV_SZ		4096
++
+ /* Request message for the IPA_QMI_INDICATION_REGISTER request */
+ struct ipa_indication_register_req {
+ 	u8 master_driver_init_complete_valid;
+@@ -247,7 +278,130 @@ struct ipa_init_modem_driver_rsp {
+ 	u8				modem_driver_init_pending;
+ };
  
- 	ipa_power_disable(ipa);
-@@ -147,7 +147,7 @@ static int ipa_runtime_resume(struct device *dev)
- 
- 	/* Endpoints aren't usable until setup is complete */
- 	if (ipa->setup_complete) {
--		gsi_resume(&ipa->gsi);
-+		ipa_dma_resume(&ipa->dma_subsys);
- 		ipa_endpoint_resume(ipa);
- 	}
- 
+-/* Message structure definitions defined in "ipa_qmi_msg.c" */
++/* === IPA v2.x filter rule installation ===
++ *
++ * IPA v2.x modems send an INSTALL_FILTER_RULE request containing the
++ * filter rules the modem wants the AP to install in the shared IPA
++ * hardware.  The rules are for packets arriving from the modem, and
++ * each one names the routing table entry used to forward a match.
++ */
++
++#define IPA_QMI_MAX_FILTERS		64
++
++/* IP type values used by the v2.x modem.  Note these differ from the
++ * published QMI service definition (which has INVALID=0, V4=1, V6=2);
++ * the modem sends 0 for IPv4 and 1 for IPv6.
++ */
++#define IPA_QMI_IP_TYPE_V4		0
++#define IPA_QMI_IP_TYPE_V6		1
++
++struct ipa_ipfltr_range_eq_16 {
++	u8 offset;
++	u16 range_low;
++	u16 range_high;
++};
++
++struct ipa_ipfltr_mask_eq_32 {
++	u8 offset;
++	u32 mask;
++	u32 value;
++};
++
++struct ipa_ipfltr_eq_16 {
++	u8 offset;
++	u16 value;
++};
++
++struct ipa_ipfltr_eq_32 {
++	u8 offset;
++	u32 value;
++};
++
++struct ipa_ipfltr_mask_eq_128 {
++	u8 offset;
++	u8 mask[16];
++	u8 value[16];
++};
++
++struct ipa_filter_rule {
++	u16 rule_eq_bitmap;
++	u8 tos_eq_present;
++	u8 tos_eq;
++	u8 protocol_eq_present;
++	u8 protocol_eq;
++	u8 num_ihl_offset_range_16;
++	struct ipa_ipfltr_range_eq_16 ihl_offset_range_16[2];
++	u8 num_offset_meq_32;
++	struct ipa_ipfltr_mask_eq_32 offset_meq_32[2];
++	u8 tc_eq_present;
++	u8 tc_eq;
++	u8 flow_eq_present;
++	u32 flow_eq;
++	u8 ihl_offset_eq_16_present;
++	struct ipa_ipfltr_eq_16 ihl_offset_eq_16;
++	u8 ihl_offset_eq_32_present;
++	struct ipa_ipfltr_eq_32 ihl_offset_eq_32;
++	u8 num_ihl_offset_meq_32;
++	struct ipa_ipfltr_mask_eq_32 ihl_offset_meq_32[2];
++	u8 num_offset_meq_128;
++	struct ipa_ipfltr_mask_eq_128 offset_meq_128[2];
++	u8 metadata_meq32_present;
++	struct ipa_ipfltr_mask_eq_32 metadata_meq32;
++	u8 ipv4_frag_eq_present;
++};
++
++struct ipa_filter_spec {
++	u32 filter_spec_identifier;
++	u32 ip_type;
++	struct ipa_filter_rule filter_rule;
++	u32 filter_action;
++	u8 is_routing_table_index_valid;
++	u32 route_table_index;
++	u8 is_mux_id_valid;
++	u32 mux_id;
++};
++
++/* Only the filter spec list is of interest; the modem does not send the
++ * other (optional) TLVs for the v2.x request.
++ */
++struct ipa_install_fltr_rule_req {
++	u8 filter_spec_list_valid;
++	u8 filter_spec_list_len;
++	struct ipa_filter_spec filter_spec_list[IPA_QMI_MAX_FILTERS];
++};
++
++struct ipa_filter_handle {
++	u32 filter_spec_identifier;
++	u32 filter_handle;
++};
++
++/* The response maps every spec identifier back to a rule handle */
++struct ipa_install_fltr_rule_rsp {
++	struct qmi_response_type_v01 rsp;
++	u8 filter_handle_list_valid;
++	u8 filter_handle_list_len;
++	struct ipa_filter_handle filter_handle_list[IPA_QMI_MAX_FILTERS];
++};
++
++/* FILTER_INSTALLED_NOTIF is sent by the AP after installing the rules */
++struct ipa_filter_handle_index {
++	u32 filter_handle;
++	u32 filter_index;
++};
++
++struct ipa_fltr_installed_notif_req {
++	u32 source_pipe_index;
++	u16 install_status;
++	u8 filter_index_list_len;
++	struct ipa_filter_handle_index filter_index_list[IPA_QMI_MAX_FILTERS];
++};
++
++extern const struct qmi_elem_info ipa_filter_rule_ei[];
++extern const struct qmi_elem_info ipa_filter_spec_ei[];
++extern const struct qmi_elem_info ipa_install_fltr_rule_req_ei[];
++extern const struct qmi_elem_info ipa_install_fltr_rule_rsp_ei[];
++extern const struct qmi_elem_info ipa_fltr_installed_notif_req_ei[];
++extern const struct qmi_elem_info ipa_fltr_installed_notif_rsp_ei[];
+ extern const struct qmi_elem_info ipa_indication_register_req_ei[];
+ extern const struct qmi_elem_info ipa_indication_register_rsp_ei[];
+ extern const struct qmi_elem_info ipa_driver_init_complete_req_ei[];
 diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
-index 4e4a3f8aa8e8..8b40210268fb 100644
+index b2d17202f213..8fa6e5c0f78b 100644
 --- a/drivers/net/ipa/ipa_table.c
 +++ b/drivers/net/ipa/ipa_table.c
-@@ -11,8 +11,8 @@
- #include <linux/io.h>
- #include <linux/types.h>
+@@ -26,6 +26,7 @@
+ #include "ipa_version.h"
  
--#include "gsi.h"
--#include "gsi_trans.h"
-+#include "ipa_dma.h"
-+#include "ipa_trans.h"
- #include "ipa.h"
- #include "ipa_cmd.h"
- #include "ipa_endpoint.h"
-@@ -202,10 +202,10 @@ static dma_addr_t ipa_table_addr(struct ipa *ipa, bool filter_mask, u16 count)
- 	return ipa->table_addr + skip * sizeof(*ipa->table_virt);
- }
+ static void ipa_ap_route_setup(struct ipa *ipa);
++static int ipa_v2_dl_setup(struct ipa *ipa);
  
--static void ipa_table_reset_add(struct gsi_trans *trans, bool filter,
-+static void ipa_table_reset_add(struct ipa_trans *trans, bool filter,
- 				bool hashed, bool ipv6, u16 first, u16 count)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	const struct ipa_mem *mem;
- 	dma_addr_t addr;
- 	u32 offset;
-@@ -234,7 +234,7 @@ static int
- ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- {
- 	u64 ep_mask = ipa->filtered;
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	enum gsi_ee_id ee_id;
- 
- 	trans = ipa_cmd_trans_alloc(ipa, hweight64(ep_mask));
-@@ -258,7 +258,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 		ipa_table_reset_add(trans, true, hashed, ipv6, endpoint_id, 1);
- 	}
- 
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
- 
- 	return 0;
- }
-@@ -294,7 +294,7 @@ static int ipa_route_reset(struct ipa *ipa, bool modem)
- {
- 	bool hash_support = ipa_table_hash_support(ipa);
- 	u32 modem_route_count = ipa->modem_route_count;
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	u16 first;
- 	u16 count;
- 
-@@ -321,7 +321,7 @@ static int ipa_route_reset(struct ipa *ipa, bool modem)
- 		ipa_table_reset_add(trans, false, true, true, first, count);
- 	}
- 
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
- 
- 	return 0;
- }
-@@ -348,7 +348,7 @@ void ipa_table_reset(struct ipa *ipa, bool modem)
- 
- int ipa_table_hash_flush(struct ipa *ipa)
- {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
- 	const struct reg *reg;
- 	u32 val;
- 
-@@ -378,14 +378,14 @@ int ipa_table_hash_flush(struct ipa *ipa)
- 
- 	ipa_cmd_register_write_add(trans, reg_offset(reg), val, val, false);
- 
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
- 
- 	return 0;
- }
- 
--static void ipa_table_init_add(struct gsi_trans *trans, bool filter, bool ipv6)
-+static void ipa_table_init_add(struct ipa_trans *trans, bool filter, bool ipv6)
- {
--	struct ipa *ipa = container_of(trans->gsi, struct ipa, gsi);
-+	struct ipa *ipa = container_of(trans->dma_subsys, struct ipa, dma_subsys);
- 	const struct ipa_mem *hash_mem;
- 	enum ipa_cmd_opcode opcode;
- 	const struct ipa_mem *mem;
-@@ -453,7 +453,7 @@ static void ipa_table_init_add(struct gsi_trans *trans, bool filter, bool ipv6)
- 
+ /**
+  * DOC: IPA Filter and Route Tables
+@@ -481,6 +482,15 @@ static void ipa_table_init_add(struct ipa_trans *trans, bool filter, bool ipv6)
  int ipa_table_setup(struct ipa *ipa)
  {
--	struct gsi_trans *trans;
-+	struct ipa_trans *trans;
+ 	struct ipa_trans *trans;
++	int ret;
++
++	/* Make sure the modem's TX pipe has a rule that delivers downlink
++	 * traffic to the AP before the tables are programmed, rather than
++	 * waiting for a QMI INSTALL_FILTER_RULE request from the modem.
++	 */
++	ret = ipa_v2_dl_setup(ipa);
++	if (ret)
++		return ret;
  
  	/* We will need at most 8 TREs:
  	 * - IPv4:
-@@ -479,7 +479,7 @@ int ipa_table_setup(struct ipa *ipa)
- 	ipa_table_init_add(trans, true, false);
- 	ipa_table_init_add(trans, true, true);
- 
--	gsi_trans_commit_wait(trans);
-+	ipa_trans_commit_wait(trans);
- 
- 	return 0;
- }
-diff --git a/drivers/net/ipa/gsi_trans.c b/drivers/net/ipa/ipa_trans.c
-similarity index 79%
-rename from drivers/net/ipa/gsi_trans.c
-rename to drivers/net/ipa/ipa_trans.c
-index ecd9a3b8754f..ee4e611f5c34 100644
---- a/drivers/net/ipa/gsi_trans.c
-+++ b/drivers/net/ipa/ipa_trans.c
-@@ -6,14 +6,15 @@
- 
- #include <linux/bitfield.h>
- #include <linux/bits.h>
-+#include <linux/device.h>
- #include <linux/dma-direction.h>
- #include <linux/refcount.h>
- #include <linux/scatterlist.h>
- #include <linux/types.h>
- 
--#include "gsi.h"
--#include "gsi_private.h"
--#include "gsi_trans.h"
-+#include "ipa_dma.h"
-+#include "ipa_dma_private.h"
-+#include "ipa_trans.h"
- #include "ipa_cmd.h"
- #include "ipa_data.h"
- #include "ipa_gsi.h"
-@@ -84,7 +85,7 @@ struct gsi_tre {
- #define TRE_FLAGS_BEI_FMASK	GENMASK(10, 10)
- #define TRE_FLAGS_TYPE_FMASK	GENMASK(23, 16)
- 
--int gsi_trans_pool_init(struct gsi_trans_pool *pool, size_t size, u32 count,
-+int ipa_trans_pool_init(struct ipa_trans_pool *pool, size_t size, u32 count,
- 			u32 max_alloc)
- {
- 	size_t alloc_size;
-@@ -121,7 +122,7 @@ int gsi_trans_pool_init(struct gsi_trans_pool *pool, size_t size, u32 count,
- 	return 0;
+@@ -763,6 +773,8 @@ static void *ipa_table_write(enum ipa_version version, void *virt, u64 value)
  }
  
--void gsi_trans_pool_exit(struct gsi_trans_pool *pool)
-+void ipa_trans_pool_exit(struct ipa_trans_pool *pool)
- {
- 	kfree(pool->base);
- 	memset(pool, 0, sizeof(*pool));
-@@ -132,7 +133,7 @@ void gsi_trans_pool_exit(struct gsi_trans_pool *pool)
-  * require up to max_alloc elements from the pool.  But we only allow
-  * allocation of a single element from a DMA pool at a time.
-  */
--int gsi_trans_pool_init_dma(struct device *dev, struct gsi_trans_pool *pool,
-+int ipa_trans_pool_init_dma(struct device *dev, struct ipa_trans_pool *pool,
- 			    size_t size, u32 count, u32 max_alloc)
- {
- 	size_t total_size;
-@@ -153,7 +154,7 @@ int gsi_trans_pool_init_dma(struct device *dev, struct gsi_trans_pool *pool,
- 	/* The allocator will give us a power-of-2 number of pages
- 	 * sufficient to satisfy our request.  Round up our requested
- 	 * size to avoid any unused space in the allocation.  This way
--	 * gsi_trans_pool_exit_dma() can assume the total allocated
-+	 * ipa_trans_pool_exit_dma() can assume the total allocated
- 	 * size is exactly (count * size).
- 	 */
- 	total_size = PAGE_SIZE << get_order(total_size);
-@@ -172,7 +173,7 @@ int gsi_trans_pool_init_dma(struct device *dev, struct gsi_trans_pool *pool,
- 	return 0;
- }
+ #define IPA_AP_RULE_SIZE		(sizeof(__le32) * 5)
++/* Route table entry the AP uses for modem -> AP (WAN) downlink traffic */
++#define IPA_V2_WAN_RT			8
+ #define IPA_AP_FILTER_RULE_SIZE		20
+ #define IPA_V2_ENDP_INIT_ROUTE_OFFSET	0x370
  
--void gsi_trans_pool_exit_dma(struct device *dev, struct gsi_trans_pool *pool)
-+void ipa_trans_pool_exit_dma(struct device *dev, struct ipa_trans_pool *pool)
- {
- 	size_t total_size = pool->count * pool->size;
- 
-@@ -181,7 +182,7 @@ void gsi_trans_pool_exit_dma(struct device *dev, struct gsi_trans_pool *pool)
- }
- 
- /* Return the byte offset of the next free entry in the pool */
--static u32 gsi_trans_pool_alloc_common(struct gsi_trans_pool *pool, u32 count)
-+static u32 ipa_trans_pool_alloc_common(struct ipa_trans_pool *pool, u32 count)
- {
- 	u32 offset;
- 
-@@ -200,15 +201,15 @@ static u32 gsi_trans_pool_alloc_common(struct gsi_trans_pool *pool, u32 count)
- }
- 
- /* Allocate a contiguous block of zeroed entries from a pool */
--void *gsi_trans_pool_alloc(struct gsi_trans_pool *pool, u32 count)
-+void *ipa_trans_pool_alloc(struct ipa_trans_pool *pool, u32 count)
- {
--	return pool->base + gsi_trans_pool_alloc_common(pool, count);
-+	return pool->base + ipa_trans_pool_alloc_common(pool, count);
- }
- 
- /* Allocate a single zeroed entry from a DMA pool */
--void *gsi_trans_pool_alloc_dma(struct gsi_trans_pool *pool, dma_addr_t *addr)
-+void *ipa_trans_pool_alloc_dma(struct ipa_trans_pool *pool, dma_addr_t *addr)
- {
--	u32 offset = gsi_trans_pool_alloc_common(pool, 1);
-+	u32 offset = ipa_trans_pool_alloc_common(pool, 1);
- 
- 	*addr = pool->addr + offset;
- 
-@@ -216,9 +217,9 @@ void *gsi_trans_pool_alloc_dma(struct gsi_trans_pool *pool, dma_addr_t *addr)
- }
- 
- /* Map a TRE ring entry index to the transaction it is associated with */
--static void gsi_trans_map(struct gsi_trans *trans, u32 index)
-+static void gsi_trans_map(struct ipa_trans *trans, u32 index)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
- 
- 	/* The completion event will indicate the last TRE used */
- 	index += trans->used_count - 1;
-@@ -228,21 +229,21 @@ static void gsi_trans_map(struct gsi_trans *trans, u32 index)
- }
- 
- /* Return the transaction mapped to a given ring entry */
--struct gsi_trans *
--gsi_channel_trans_mapped(struct gsi_channel *channel, u32 index)
-+struct ipa_trans *
-+gsi_channel_trans_mapped(struct ipa_channel *channel, u32 index)
- {
- 	/* Note: index *must* be used modulo the ring count here */
- 	return channel->trans_info.map[index % channel->tre_ring.count];
- }
- 
- /* Return the oldest completed transaction for a channel (or null) */
--struct gsi_trans *gsi_channel_trans_complete(struct gsi_channel *channel)
-+struct ipa_trans *ipa_channel_trans_complete(struct ipa_channel *channel)
- {
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 	u16 trans_id = trans_info->completed_id;
- 
- 	if (trans_id == trans_info->pending_id) {
--		gsi_channel_update(channel);
-+		channel->dma_subsys->channel_update(channel);
- 		if (trans_id == trans_info->pending_id)
- 			return NULL;
- 	}
-@@ -251,20 +252,20 @@ struct gsi_trans *gsi_channel_trans_complete(struct gsi_channel *channel)
- }
- 
- /* Move a transaction from allocated to committed state */
--static void gsi_trans_move_committed(struct gsi_trans *trans)
-+static void gsi_trans_move_committed(struct ipa_trans *trans)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 
- 	/* This allocated transaction is now committed */
- 	trans_info->allocated_id++;
- }
- 
- /* Move committed transactions to pending state */
--static void gsi_trans_move_pending(struct gsi_trans *trans)
-+void ipa_trans_move_pending(struct ipa_trans *trans)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 	u16 trans_index = trans - &trans_info->trans[0];
- 	u16 delta;
- 
-@@ -274,10 +275,10 @@ static void gsi_trans_move_pending(struct gsi_trans *trans)
- }
- 
- /* Move pending transactions to completed state */
--void gsi_trans_move_complete(struct gsi_trans *trans)
-+void ipa_trans_move_complete(struct ipa_trans *trans)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 	u16 trans_index = trans - trans_info->trans;
- 	u16 delta;
- 
-@@ -288,10 +289,10 @@ void gsi_trans_move_complete(struct gsi_trans *trans)
- }
- 
- /* Move a transaction from completed to polled state */
--void gsi_trans_move_polled(struct gsi_trans *trans)
-+void ipa_trans_move_polled(struct ipa_trans *trans)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 
- 	/* This completed transaction is now polled */
- 	trans_info->completed_id++;
-@@ -299,7 +300,7 @@ void gsi_trans_move_polled(struct gsi_trans *trans)
- 
- /* Reserve some number of TREs on a channel.  Returns true if successful */
- static bool
--gsi_trans_tre_reserve(struct gsi_trans_info *trans_info, u32 tre_count)
-+ipa_trans_tre_reserve(struct ipa_trans_info *trans_info, u32 tre_count)
- {
- 	int avail = atomic_read(&trans_info->tre_avail);
- 	int new;
-@@ -315,16 +316,16 @@ gsi_trans_tre_reserve(struct gsi_trans_info *trans_info, u32 tre_count)
- 
- /* Release previously-reserved TRE entries to a channel */
- static void
--gsi_trans_tre_release(struct gsi_trans_info *trans_info, u32 tre_count)
-+ipa_trans_tre_release(struct ipa_trans_info *trans_info, u32 tre_count)
- {
- 	atomic_add(tre_count, &trans_info->tre_avail);
- }
- 
- /* Return true if no transactions are allocated, false otherwise */
--bool gsi_channel_trans_idle(struct gsi *gsi, u32 channel_id)
-+bool gsi_channel_trans_idle(struct ipa_dma *gsi, u32 channel_id)
- {
--	u32 tre_max = gsi_channel_tre_max(gsi, channel_id);
--	struct gsi_trans_info *trans_info;
-+	u32 tre_max = ipa_channel_tre_max(gsi, channel_id);
-+	struct ipa_trans_info *trans_info;
- 
- 	trans_info = &gsi->channel[channel_id].trans_info;
- 
-@@ -332,13 +333,13 @@ bool gsi_channel_trans_idle(struct gsi *gsi, u32 channel_id)
- }
- 
- /* Allocate a GSI transaction on a channel */
--struct gsi_trans *gsi_channel_trans_alloc(struct gsi *gsi, u32 channel_id,
-+struct ipa_trans *ipa_channel_trans_alloc(struct ipa_dma *gsi, u32 channel_id,
- 					  u32 tre_count,
- 					  enum dma_data_direction direction)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
--	struct gsi_trans_info *trans_info;
--	struct gsi_trans *trans;
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_trans_info *trans_info;
-+	struct ipa_trans *trans;
- 	u16 trans_index;
- 
- 	if (WARN_ON(tre_count > channel->trans_tre_max))
-@@ -347,7 +348,7 @@ struct gsi_trans *gsi_channel_trans_alloc(struct gsi *gsi, u32 channel_id,
- 	trans_info = &channel->trans_info;
- 
- 	/* If we can't reserve the TREs for the transaction, we're done */
--	if (!gsi_trans_tre_reserve(trans_info, tre_count))
-+	if (!ipa_trans_tre_reserve(trans_info, tre_count))
- 		return NULL;
- 
- 	trans_index = trans_info->free_id % channel->tre_count;
-@@ -355,13 +356,13 @@ struct gsi_trans *gsi_channel_trans_alloc(struct gsi *gsi, u32 channel_id,
- 	memset(trans, 0, sizeof(*trans));
- 
- 	/* Initialize non-zero fields in the transaction */
--	trans->gsi = gsi;
-+	trans->dma_subsys = gsi;
- 	trans->channel_id = channel_id;
- 	trans->rsvd_count = tre_count;
- 	init_completion(&trans->completion);
- 
- 	/* Allocate the scatterlist */
--	trans->sgl = gsi_trans_pool_alloc(&trans_info->sg_pool, tre_count);
-+	trans->sgl = ipa_trans_pool_alloc(&trans_info->sg_pool, tre_count);
- 	sg_init_marker(trans->sgl, tre_count);
- 
- 	trans->direction = direction;
-@@ -374,9 +375,9 @@ struct gsi_trans *gsi_channel_trans_alloc(struct gsi *gsi, u32 channel_id,
- }
- 
- /* Free a previously-allocated transaction */
--void gsi_trans_free(struct gsi_trans *trans)
-+void ipa_trans_free(struct ipa_trans *trans)
- {
--	struct gsi_trans_info *trans_info;
-+	struct ipa_trans_info *trans_info;
- 
- 	if (!refcount_dec_and_test(&trans->refcount))
+@@ -795,10 +807,22 @@ static void ipa_ap_route_setup(struct ipa *ipa)
+ 	if (!count)
  		return;
-@@ -384,7 +385,7 @@ void gsi_trans_free(struct gsi_trans *trans)
- 	/* Unused transactions are allocated but never committed, pending,
- 	 * completed, or polled.
- 	 */
--	trans_info = &trans->gsi->channel[trans->channel_id].trans_info;
-+	trans_info = &trans->dma_subsys->channel[trans->channel_id].trans_info;
- 	if (!trans->used_count) {
- 		trans_info->allocated_id++;
- 		trans_info->committed_id++;
-@@ -400,11 +401,11 @@ void gsi_trans_free(struct gsi_trans *trans)
- 	/* Releasing the reserved TREs implicitly frees the sgl[] and
- 	 * (if present) info[] arrays, plus the transaction itself.
- 	 */
--	gsi_trans_tre_release(trans_info, trans->rsvd_count);
-+	ipa_trans_tre_release(trans_info, trans->rsvd_count);
- }
  
- /* Add an immediate command to a transaction */
--void gsi_trans_cmd_add(struct gsi_trans *trans, void *buf, u32 size,
-+void ipa_trans_cmd_add(struct ipa_trans *trans, void *buf, u32 size,
- 		       dma_addr_t addr, enum ipa_cmd_opcode opcode)
- {
- 	u32 which = trans->used_count++;
-@@ -419,7 +420,7 @@ void gsi_trans_cmd_add(struct gsi_trans *trans, void *buf, u32 size,
- 	 *
- 	 * When a transaction completes, the SGL is normally unmapped.
- 	 * A command transaction has direction DMA_NONE, which tells
--	 * gsi_trans_complete() to skip the unmapping step.
-+	 * ipa_trans_complete() to skip the unmapping step.
- 	 *
- 	 * The only things we use directly in a command scatter/gather
- 	 * entry are the DMA address and length.  We still need the SG
-@@ -435,7 +436,7 @@ void gsi_trans_cmd_add(struct gsi_trans *trans, void *buf, u32 size,
- }
+-	for (i = 0; i < count; i++)
+-		((__le32 *)ipa->route_table_virt)[first + i] =
++	/* v2.x hashes every packet over the whole route table, not just the
++	 * AP's share, so a hash into the modem's range (entries 0..first-1)
++	 * must also resolve to a valid rule.  Fill the entire table with the
++	 * match-all rule; the modem later overwrites its own entries in the
++	 * shared SRAM with its per-flow rules, leaving any entries it does
++	 * not touch pointing at the AP match-all -> Q6_LAN_CONS.
++	 */
++	for (i = 0; i < ipa->route_count; i++)
++		((__le32 *)ipa->route_table_virt)[i] =
+ 			cpu_to_le32((u32)ipa->ap_route_rule_addr);
  
- /* Add a page transfer to a transaction.  It will fill the only TRE. */
--int gsi_trans_page_add(struct gsi_trans *trans, struct page *page, u32 size,
-+int ipa_trans_page_add(struct ipa_trans *trans, struct page *page, u32 size,
- 		       u32 offset)
- {
- 	struct scatterlist *sg = &trans->sgl[0];
-@@ -447,7 +448,7 @@ int gsi_trans_page_add(struct gsi_trans *trans, struct page *page, u32 size,
- 		return -EINVAL;
- 
- 	sg_set_page(sg, page, size, offset);
--	ret = dma_map_sg(trans->gsi->dev, sg, 1, trans->direction);
-+	ret = dma_map_sg(trans->dma_subsys->dev, sg, 1, trans->direction);
- 	if (!ret)
- 		return -ENOMEM;
- 
-@@ -457,7 +458,7 @@ int gsi_trans_page_add(struct gsi_trans *trans, struct page *page, u32 size,
- }
- 
- /* Add an SKB transfer to a transaction.  No other TREs will be used. */
--int gsi_trans_skb_add(struct gsi_trans *trans, struct sk_buff *skb)
-+int ipa_trans_skb_add(struct ipa_trans *trans, struct sk_buff *skb)
- {
- 	struct scatterlist *sg = &trans->sgl[0];
- 	u32 used_count;
-@@ -474,7 +475,7 @@ int gsi_trans_skb_add(struct gsi_trans *trans, struct sk_buff *skb)
- 		return ret;
- 	used_count = ret;
- 
--	ret = dma_map_sg(trans->gsi->dev, sg, used_count, trans->direction);
-+	ret = dma_map_sg(trans->dma_subsys->dev, sg, used_count, trans->direction);
- 	if (!ret)
- 		return -ENOMEM;
- 
-@@ -532,7 +533,7 @@ static void gsi_trans_tre_fill(struct gsi_tre *dest_tre, dma_addr_t addr,
- }
- 
- /**
-- * __gsi_trans_commit() - Common GSI transaction commit code
-+ * gsi_trans_commit() - GSI transaction commit code
-  * @trans:	Transaction to commit
-  * @ring_db:	Whether to tell the hardware about these queued transfers
-  *
-@@ -542,9 +543,9 @@ static void gsi_trans_tre_fill(struct gsi_tre *dest_tre, dma_addr_t addr,
-  * pending state.  Finally, updates the channel ring pointer and optionally
-  * rings the doorbell.
-  */
--static void __gsi_trans_commit(struct gsi_trans *trans, bool ring_db)
-+void gsi_trans_commit(struct ipa_trans *trans, bool ring_db)
- {
--	struct gsi_channel *channel = &trans->gsi->channel[trans->channel_id];
-+	struct ipa_channel *channel = &trans->dma_subsys->channel[trans->channel_id];
- 	struct gsi_ring *tre_ring = &channel->tre_ring;
- 	enum ipa_cmd_opcode opcode = IPA_CMD_NONE;
- 	bool bei = channel->toward_ipa;
-@@ -595,58 +596,64 @@ static void __gsi_trans_commit(struct gsi_trans *trans, bool ring_db)
- 		/* Report what we're handing off to hardware for TX channels */
- 		if (channel->toward_ipa)
- 			gsi_trans_tx_queued(trans);
--		gsi_trans_move_pending(trans);
-+		ipa_trans_move_pending(trans);
- 		gsi_channel_doorbell(channel);
- 	}
- }
- 
- /* Commit a GSI transaction */
--void gsi_trans_commit(struct gsi_trans *trans, bool ring_db)
-+void ipa_trans_commit(struct ipa_trans *trans, bool ring_db)
- {
- 	if (trans->used_count)
--		__gsi_trans_commit(trans, ring_db);
-+		trans->dma_subsys->trans_commit(trans, ring_db);
- 	else
--		gsi_trans_free(trans);
-+		ipa_trans_free(trans);
- }
- 
- /* Commit a GSI transaction and wait for it to complete */
--void gsi_trans_commit_wait(struct gsi_trans *trans)
-+void ipa_trans_commit_wait(struct ipa_trans *trans)
- {
-+	struct device *dev = trans->dma_subsys->dev;
++	/* The WAN downlink entry points at the AP WAN consumer rule */
++	if (ipa->pipe_5_route_rule_virt)
++		((__le32 *)ipa->route_table_virt)[IPA_V2_WAN_RT] =
++			cpu_to_le32((u32)ipa->pipe_5_route_rule_addr);
 +
- 	if (!trans->used_count)
- 		goto out_trans_free;
+ 	trans = ipa_cmd_trans_alloc(ipa, 2);
+ 	if (!trans) {
+ 		dev_err(ipa->dev, "no transaction for AP route table\n");
+@@ -1009,7 +1033,6 @@ static u32 ipa_filter_slot(struct ipa *ipa, u32 endpoint_id)
  
- 	refcount_inc(&trans->refcount);
- 
--	__gsi_trans_commit(trans, true);
-+	trans->dma_subsys->trans_commit(trans, true);
- 
--	wait_for_completion(&trans->completion);
-+	if (!wait_for_completion_timeout(&trans->completion,
-+					 msecs_to_jiffies(100)))
-+		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
-+			trans->channel_id, trans->used_count);
- 
- out_trans_free:
--	gsi_trans_free(trans);
-+	ipa_trans_free(trans);
- }
- 
- /* Process the completion of a transaction; called while polling */
--void gsi_trans_complete(struct gsi_trans *trans)
-+void ipa_trans_complete(struct ipa_trans *trans)
+ static int ipa_hdr_proc_ctx_setup(struct ipa *ipa, struct ipa_trans *trans)
  {
- 	/* If the entire SGL was mapped when added, unmap it now */
--	if (trans->direction != DMA_NONE)
--		dma_unmap_sg(trans->gsi->dev, trans->sgl, trans->used_count,
-+	if (trans->direction != DMA_NONE) {
-+		dma_unmap_sg(trans->dma_subsys->dev, trans->sgl, trans->used_count,
- 			     trans->direction);
-+	}
+-	u8 *hdr;
+ 	u32 *ctx;
  
- 	ipa_gsi_trans_complete(trans);
+ 	if (ipa->hdr_table_virt)
+@@ -1021,12 +1044,12 @@ static int ipa_hdr_proc_ctx_setup(struct ipa *ipa, struct ipa_trans *trans)
+ 	if (!ipa->hdr_table_virt)
+ 		return -ENOMEM;
+ 	ipa->hdr_table_size = PAGE_SIZE;
++	/* QMAP header template: flags, mux_id, pkt_len (filled by IPA).
++	 * The mux ID must match the rmnet link's mux ID; the zeroed
++	 * table gives the default mux ID 0.
++	 */
+ 	memset(ipa->hdr_table_virt, 0, ipa->hdr_table_size);
  
- 	complete(&trans->completion);
- 
--	gsi_trans_free(trans);
-+	ipa_trans_free(trans);
+-	/* QMAP header template: flags, mux_id, pkt_len (filled by IPA) */
+-	hdr = ipa->hdr_table_virt;
+-	hdr[1] = 1;	/* QMAP mux id */
+-
+ 	ipa->proc_ctx_virt = dma_alloc_coherent(ipa->dev, PAGE_SIZE,
+ 						&ipa->proc_ctx_addr,
+ 						GFP_KERNEL);
+@@ -1052,10 +1075,79 @@ static int ipa_hdr_proc_ctx_setup(struct ipa *ipa, struct ipa_trans *trans)
+ 	return 0;
  }
  
- /* Cancel a channel's pending transactions */
--void gsi_channel_trans_cancel_pending(struct gsi_channel *channel)
-+void ipa_channel_trans_cancel_pending(struct ipa_channel *channel)
- {
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 	u16 trans_id = trans_info->pending_id;
- 
--	/* channel->gsi->mutex is held by caller */
-+	/* channel->dma_subsys->mutex is held by caller */
- 
- 	/* If there are no pending transactions, we're done */
- 	if (trans_id == trans_info->committed_id)
-@@ -654,7 +661,7 @@ void gsi_channel_trans_cancel_pending(struct gsi_channel *channel)
- 
- 	/* Mark all pending transactions cancelled */
- 	do {
--		struct gsi_trans *trans;
-+		struct ipa_trans *trans;
- 
- 		trans = &trans_info->trans[trans_id % channel->tre_count];
- 		trans->cancelled = true;
-@@ -668,17 +675,17 @@ void gsi_channel_trans_cancel_pending(struct gsi_channel *channel)
- }
- 
- /* Issue a command to read a single byte from a channel */
--int gsi_trans_read_byte(struct gsi *gsi, u32 channel_id, dma_addr_t addr)
-+int gsi_trans_read_byte(struct ipa_dma *gsi, u32 channel_id, dma_addr_t addr)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	struct gsi_ring *tre_ring = &channel->tre_ring;
--	struct gsi_trans_info *trans_info;
-+	struct ipa_trans_info *trans_info;
- 	struct gsi_tre *dest_tre;
- 
- 	trans_info = &channel->trans_info;
- 
- 	/* First reserve the TRE, if possible */
--	if (!gsi_trans_tre_reserve(trans_info, 1))
-+	if (!ipa_trans_tre_reserve(trans_info, 1))
- 		return -EBUSY;
- 
- 	/* Now fill the reserved TRE and tell the hardware */
-@@ -693,19 +700,19 @@ int gsi_trans_read_byte(struct gsi *gsi, u32 channel_id, dma_addr_t addr)
- }
- 
- /* Mark a gsi_trans_read_byte() request done */
--void gsi_trans_read_byte_done(struct gsi *gsi, u32 channel_id)
-+void gsi_trans_read_byte_done(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 
--	gsi_trans_tre_release(&channel->trans_info, 1);
-+	ipa_trans_tre_release(&channel->trans_info, 1);
- }
- 
- /* Initialize a channel's GSI transaction info */
--int gsi_channel_trans_init(struct gsi *gsi, u32 channel_id)
-+int ipa_channel_trans_init(struct ipa_dma *gsi, u32 channel_id)
- {
--	struct gsi_channel *channel = &gsi->channel[channel_id];
-+	struct ipa_channel *channel = &gsi->channel[channel_id];
- 	u32 tre_count = channel->tre_count;
--	struct gsi_trans_info *trans_info;
-+	struct ipa_trans_info *trans_info;
- 	u32 tre_max;
- 	int ret;
- 
-@@ -719,7 +726,7 @@ int gsi_channel_trans_init(struct gsi *gsi, u32 channel_id)
- 	 * allocation succeeds only if the TREs available are sufficient
- 	 * for what the transaction might need.
- 	 */
--	tre_max = gsi_channel_tre_max(channel->gsi, channel_id);
-+	tre_max = ipa_channel_tre_max(channel->dma_subsys, channel_id);
- 	atomic_set(&trans_info->tre_avail, tre_max);
- 
- 	/* We can't use more TREs than the number available in the ring.
-@@ -757,7 +764,7 @@ int gsi_channel_trans_init(struct gsi *gsi, u32 channel_id)
- 	 * committed.  So we need as many scatterlist elements as the
- 	 * maximum number of TREs that can be outstanding.
- 	 */
--	ret = gsi_trans_pool_init(&trans_info->sg_pool,
-+	ret = ipa_trans_pool_init(&trans_info->sg_pool,
- 				  sizeof(struct scatterlist),
- 				  tre_max, channel->trans_tre_max);
- 	if (ret)
-@@ -777,12 +784,12 @@ int gsi_channel_trans_init(struct gsi *gsi, u32 channel_id)
- 	return ret;
- }
- 
--/* Inverse of gsi_channel_trans_init() */
--void gsi_channel_trans_exit(struct gsi_channel *channel)
-+/* Inverse of ipa_channel_trans_init() */
-+void ipa_channel_trans_exit(struct ipa_channel *channel)
- {
--	struct gsi_trans_info *trans_info = &channel->trans_info;
-+	struct ipa_trans_info *trans_info = &channel->trans_info;
- 
--	gsi_trans_pool_exit(&trans_info->sg_pool);
-+	ipa_trans_pool_exit(&trans_info->sg_pool);
- 	kfree(trans_info->trans);
- 	kfree(trans_info->map);
- }
-diff --git a/drivers/net/ipa/gsi_trans.h b/drivers/net/ipa/ipa_trans.h
-similarity index 68%
-rename from drivers/net/ipa/gsi_trans.h
-rename to drivers/net/ipa/ipa_trans.h
-index c1b3386cbb9d..56a4f07deb7a 100644
---- a/drivers/net/ipa/gsi_trans.h
-+++ b/drivers/net/ipa/ipa_trans.h
-@@ -8,6 +8,7 @@
- 
- #include <linux/completion.h>
- #include <linux/dma-direction.h>
-+#include <linux/dmaengine.h>
- #include <linux/refcount.h>
- #include <linux/types.h>
- 
-@@ -18,17 +19,17 @@ struct page;
- struct scatterlist;
- struct sk_buff;
- 
--struct gsi;
--struct gsi_trans_pool;
-+struct ipa_dma;
-+struct ipa_trans_pool;
- 
- /* Maximum number of TREs in an IPA immediate command transaction */
- #define IPA_COMMAND_TRANS_TRE_MAX	8
- 
- /**
-- * struct gsi_trans - a GSI transaction
-+ * struct ipa_trans - a GSI transaction
-  *
-  * Most fields in this structure for internal use by the transaction core code:
-- * @gsi:	GSI pointer
-+ * @dma_subsys: DMA subsystem pointer
-  * @channel_id: Channel number transaction is associated with
-  * @cancelled:	If set by the core code, transaction was cancelled
-  * @rsvd_count:	Number of TREs reserved for this transaction
-@@ -38,6 +39,7 @@ struct gsi_trans_pool;
-  * @cmd_opcode:	Array of command opcodes (command channel only)
-  * @sgl:	An array of scatter/gather entries managed by core code
-  * @direction:	DMA transfer direction (DMA_NONE for commands)
-+ * @cookie:	DMA cookie for data mapped into the transaction
-  * @refcount:	Reference count used for destruction
-  * @completion:	Completed when the transaction completes
-  * @byte_count:	TX channel byte count recorded when transaction committed
-@@ -47,8 +49,8 @@ struct gsi_trans_pool;
-  * transactions it is updated later to reflect the actual number of bytes
-  * received.
-  */
--struct gsi_trans {
--	struct gsi *gsi;
-+struct ipa_trans {
-+	struct ipa_dma *dma_subsys;
- 	u8 channel_id;
- 
- 	bool cancelled;			/* true if transaction was cancelled */
-@@ -63,6 +65,7 @@ struct gsi_trans {
- 	};
- 	struct scatterlist *sgl;
- 	enum dma_data_direction direction;
-+	dma_cookie_t cookie;
- 
- 	refcount_t refcount;
- 	struct completion completion;
-@@ -72,7 +75,7 @@ struct gsi_trans {
- };
- 
- /**
-- * gsi_trans_pool_init() - Initialize a pool of structures for transactions
-+ * ipa_trans_pool_init() - Initialize a pool of structures for transactions
-  * @pool:	GSI transaction pool pointer
-  * @size:	Size of elements in the pool
-  * @count:	Minimum number of elements in the pool
-@@ -80,26 +83,26 @@ struct gsi_trans {
-  *
-  * Return:	0 if successful, or a negative error code
-  */
--int gsi_trans_pool_init(struct gsi_trans_pool *pool, size_t size, u32 count,
-+int ipa_trans_pool_init(struct ipa_trans_pool *pool, size_t size, u32 count,
- 			u32 max_alloc);
- 
- /**
-- * gsi_trans_pool_alloc() - Allocate one or more elements from a pool
-+ * ipa_trans_pool_alloc() - Allocate one or more elements from a pool
-  * @pool:	Pool pointer
-  * @count:	Number of elements to allocate from the pool
-  *
-  * Return:	Virtual address of element(s) allocated from the pool
-  */
--void *gsi_trans_pool_alloc(struct gsi_trans_pool *pool, u32 count);
-+void *ipa_trans_pool_alloc(struct ipa_trans_pool *pool, u32 count);
- 
- /**
-- * gsi_trans_pool_exit() - Inverse of gsi_trans_pool_init()
-+ * ipa_trans_pool_exit() - Inverse of ipa_trans_pool_init()
-  * @pool:	Pool pointer
-  */
--void gsi_trans_pool_exit(struct gsi_trans_pool *pool);
-+void ipa_trans_pool_exit(struct ipa_trans_pool *pool);
- 
- /**
-- * gsi_trans_pool_init_dma() - Initialize a pool of DMA-able structures
-+ * ipa_trans_pool_init_dma() - Initialize a pool of DMA-able structures
-  * @dev:	Device used for DMA
-  * @pool:	Pool pointer
-  * @size:	Size of elements in the pool
-@@ -110,11 +113,11 @@ void gsi_trans_pool_exit(struct gsi_trans_pool *pool);
-  *
-  * Structures in this pool reside in DMA-coherent memory.
-  */
--int gsi_trans_pool_init_dma(struct device *dev, struct gsi_trans_pool *pool,
-+int ipa_trans_pool_init_dma(struct device *dev, struct ipa_trans_pool *pool,
- 			    size_t size, u32 count, u32 max_alloc);
- 
- /**
-- * gsi_trans_pool_alloc_dma() - Allocate an element from a DMA pool
-+ * ipa_trans_pool_alloc_dma() - Allocate an element from a DMA pool
-  * @pool:	DMA pool pointer
-  * @addr:	DMA address "handle" associated with the allocation
-  *
-@@ -122,28 +125,28 @@ int gsi_trans_pool_init_dma(struct device *dev, struct gsi_trans_pool *pool,
-  *
-  * Only one element at a time may be allocated from a DMA pool.
-  */
--void *gsi_trans_pool_alloc_dma(struct gsi_trans_pool *pool, dma_addr_t *addr);
-+void *ipa_trans_pool_alloc_dma(struct ipa_trans_pool *pool, dma_addr_t *addr);
- 
- /**
-- * gsi_trans_pool_exit_dma() - Inverse of gsi_trans_pool_init_dma()
-+ * ipa_trans_pool_exit_dma() - Inverse of ipa_trans_pool_init_dma()
-  * @dev:	Device used for DMA
-  * @pool:	Pool pointer
-  */
--void gsi_trans_pool_exit_dma(struct device *dev, struct gsi_trans_pool *pool);
-+void ipa_trans_pool_exit_dma(struct device *dev, struct ipa_trans_pool *pool);
- 
- /**
-  * gsi_channel_trans_idle() - Return whether no transactions are allocated
-- * @gsi:	GSI pointer
-+ * @dma_subsys: DMA subsystem pointer
-  * @channel_id:	Channel the transaction is associated with
-  *
-  * Return:	True if no transactions are allocated, false otherwise
-  *
-  */
--bool gsi_channel_trans_idle(struct gsi *gsi, u32 channel_id);
-+bool gsi_channel_trans_idle(struct ipa_dma *dma_subsys, u32 channel_id);
- 
- /**
-- * gsi_channel_trans_alloc() - Allocate a GSI transaction on a channel
-- * @gsi:	GSI pointer
-+ * ipa_channel_trans_alloc() - Allocate a GSI transaction on a channel
-+ * @dma_subsys: DMA subsystem pointer
-  * @channel_id:	Channel the transaction is associated with
-  * @tre_count:	Number of elements in the transaction
-  * @direction:	DMA direction for entire SGL (or DMA_NONE)
-@@ -151,79 +154,87 @@ bool gsi_channel_trans_idle(struct gsi *gsi, u32 channel_id);
-  * Return:	A GSI transaction structure, or a null pointer if all
-  *		available transactions are in use
-  */
--struct gsi_trans *gsi_channel_trans_alloc(struct gsi *gsi, u32 channel_id,
-+struct ipa_trans *ipa_channel_trans_alloc(struct ipa_dma *dma_subsys, u32 channel_id,
- 					  u32 tre_count,
- 					  enum dma_data_direction direction);
- 
- /**
-- * gsi_trans_free() - Free a previously-allocated GSI transaction
-+ * ipa_trans_free() - Free a previously-allocated GSI transaction
-  * @trans:	Transaction to be freed
-  */
--void gsi_trans_free(struct gsi_trans *trans);
-+void ipa_trans_free(struct ipa_trans *trans);
- 
- /**
-- * gsi_trans_cmd_add() - Add an immediate command to a transaction
-+ * ipa_trans_move_pending() - Move a transaction to the pending list
-+ * @trans:	Transaction to move
++/* Install the default downlink rules.
 + *
-+ * This is provided for use by the DMA transport implementation (BAM).
++ * Downlink packets enter the IPA from the modem's TX pipe (endpoint 6) and
++ * must be routed to the AP's WAN consumer pipe (endpoint 5).  Do this at
++ * set-up time, not only when the modem sends a QMI INSTALL_FILTER_RULE
++ * request: until such a request arrives the modem's pipe matches no filter
++ * rule and every downlink packet is dropped, which shows up as zero RX on
++ * rmnet_ipa0.  The modem's request, when it comes, re-installs the same
++ * rules and adds its per-mux uplink rules.
 + */
-+void ipa_trans_move_pending(struct ipa_trans *trans);
++static int ipa_v2_dl_setup(struct ipa *ipa)
++{
++	struct ipa_endpoint *dl_endpoint;
++	struct ipa_endpoint *rx_endpoint;
++	u8 *rule;
++	u32 slot;
 +
-+/**
-+ * ipa_trans_cmd_add() - Add an immediate command to a transaction
-  * @trans:	Transaction
-  * @buf:	Buffer pointer for command payload
-  * @size:	Number of bytes in buffer
-  * @addr:	DMA address for payload
-  * @opcode:	IPA immediate command opcode
++	if (ipa->version > IPA_VERSION_2_6L)
++		return 0;
++
++	dl_endpoint = ipa->name_map[IPA_ENDPOINT_MODEM_LAN_TX];
++	rx_endpoint = ipa->name_map[IPA_ENDPOINT_AP_MODEM_RX];
++	if (!dl_endpoint || !rx_endpoint ||
++	    !ipa->filter_table_virt || !ipa->filter_table_virt_v6 ||
++	    !ipa->route_table_virt)
++		return 0;	/* Nothing to do (or not IPA v2.x) */
++
++	slot = ipa_filter_slot(ipa, dl_endpoint->endpoint_id);
++	if (slot >= 1 + ipa->filter_count)
++		return -EINVAL;
++
++	if (!ipa->pipe_5_route_rule_virt) {
++		rule = dma_alloc_coherent(ipa->dev, IPA_V2_ROUTE_RULE_SIZE,
++					  &ipa->pipe_5_route_rule_addr,
++					  GFP_KERNEL);
++		if (!rule)
++			return -ENOMEM;
++		memset(rule, 0, IPA_V2_ROUTE_RULE_SIZE);
++		ipa->pipe_5_route_rule_virt = rule;
++		rule = ipa_rt_rule_write_match_all(rule,
++						   rx_endpoint->endpoint_id,
++						   false);
++		put_unaligned_le32(0, rule);
++	}
++
++	if (!ipa->dl_flt_rule_virt) {
++		rule = dma_alloc_coherent(ipa->dev, IPA_V2_FLT_RULE_MAX_SIZE,
++					  &ipa->dl_flt_rule_addr, GFP_KERNEL);
++		if (!rule)
++			return -ENOMEM;
++		ipa->dl_flt_rule_size = IPA_V2_FLT_RULE_MAX_SIZE;
++		memset(rule, 0, ipa->dl_flt_rule_size);
++		ipa->dl_flt_rule_virt = rule;
++		rule = ipa_flt_rule_write_match_all(rule, IPA_V2_WAN_RT);
++		put_unaligned_le32(0, rule);
++	}
++
++	/* Both IP versions filter on the modem's TX pipe */
++	((__le32 *)ipa->filter_table_virt)[slot] =
++		cpu_to_le32((u32)ipa->dl_flt_rule_addr);
++	((__le32 *)ipa->filter_table_virt_v6)[slot] =
++		cpu_to_le32((u32)ipa->dl_flt_rule_addr);
++
++	/* Downlink packets matching the rule go to the AP WAN consumer */
++	((__le32 *)ipa->route_table_virt)[IPA_V2_WAN_RT] =
++		cpu_to_le32((u32)ipa->pipe_5_route_rule_addr);
++
++	return 0;
++}
++
+ /* Install the filter rules sent by the modem for the AP's uplink pipe,
+  * and a match-all rule on the modem's TX pipe so downlink traffic is
+- * delivered to the AP.  Route table entry 1 is pointed at a pipe-5 rule;
+- * the modem's other route entries are left untouched.
++ * delivered to the AP.
   */
--void gsi_trans_cmd_add(struct gsi_trans *trans, void *buf, u32 size,
-+void ipa_trans_cmd_add(struct ipa_trans *trans, void *buf, u32 size,
- 		       dma_addr_t addr, enum ipa_cmd_opcode opcode);
  
- /**
-- * gsi_trans_page_add() - Add a page transfer to a transaction
-+ * ipa_trans_page_add() - Add a page transfer to a transaction
-  * @trans:	Transaction
-  * @page:	Page pointer
-  * @size:	Number of bytes (starting at offset) to transfer
-  * @offset:	Offset within page for start of transfer
-  */
--int gsi_trans_page_add(struct gsi_trans *trans, struct page *page, u32 size,
-+int ipa_trans_page_add(struct ipa_trans *trans, struct page *page, u32 size,
- 		       u32 offset);
+ int ipa_table_install_filter_rules(struct ipa *ipa,
+@@ -1108,7 +1200,7 @@ int ipa_table_install_filter_rules(struct ipa *ipa,
+ 		goto out_power_put;
+ 	}
+ 	ul_slot = ipa_filter_slot(ipa, ul_endpoint->endpoint_id);
+-	wan_rt = 8;
++	wan_rt = IPA_V2_WAN_RT;
  
- /**
-- * gsi_trans_skb_add() - Add a socket transfer to a transaction
-+ * ipa_trans_skb_add() - Add a socket transfer to a transaction
-  * @trans:	Transaction
-  * @skb:	Socket buffer for transfer (outbound)
-  *
-  * Return:	0, or -EMSGSIZE if socket data won't fit in transaction.
-  */
--int gsi_trans_skb_add(struct gsi_trans *trans, struct sk_buff *skb);
-+int ipa_trans_skb_add(struct ipa_trans *trans, struct sk_buff *skb);
+ 	dl_slot = ipa_filter_slot(ipa, dl_endpoint->endpoint_id);
+ 	if (ul_slot >= 1 + ipa->filter_count ||
+@@ -1134,7 +1226,13 @@ int ipa_table_install_filter_rules(struct ipa *ipa,
  
- /**
-- * gsi_trans_commit() - Commit a GSI transaction
-+ * ipa_trans_commit() - Commit a GSI transaction
-  * @trans:	Transaction to commit
-  * @ring_db:	Whether to tell the hardware about these queued transfers
-  */
--void gsi_trans_commit(struct gsi_trans *trans, bool ring_db);
-+void ipa_trans_commit(struct ipa_trans *trans, bool ring_db);
+ 		spec = &req->filter_spec_list[i];
  
- /**
-- * gsi_trans_commit_wait() - Commit a GSI transaction and wait for it
-+ * ipa_trans_commit_wait() - Commit a GSI transaction and wait for it
-  *			     to complete
-  * @trans:	Transaction to commit
-  */
--void gsi_trans_commit_wait(struct gsi_trans *trans);
-+void ipa_trans_commit_wait(struct ipa_trans *trans);
- 
- /**
-  * gsi_trans_read_byte() - Issue a single byte read TRE on a channel
-- * @gsi:	GSI pointer
-+ * @dma_subsys: DMA subsystem pointer
-  * @channel_id:	Channel on which to read a byte
-  * @addr:	DMA address into which to transfer the one byte
-  *
-  * This is not a transaction operation at all.  It's defined here because
-  * it needs to be done in coordination with other transaction activity.
-  */
--int gsi_trans_read_byte(struct gsi *gsi, u32 channel_id, dma_addr_t addr);
-+int gsi_trans_read_byte(struct ipa_dma *dma_subsys, u32 channel_id, dma_addr_t addr);
- 
- /**
-  * gsi_trans_read_byte_done() - Clean up after a single byte read TRE
-- * @gsi:	GSI pointer
-+ * @dma_subsys: DMA subsystem pointer
-  * @channel_id:	Channel on which byte was read
-  *
-  * This function needs to be called to signal that the work related
-  * to reading a byte initiated by gsi_trans_read_byte() is complete.
-  */
--void gsi_trans_read_byte_done(struct gsi *gsi, u32 channel_id);
-+void gsi_trans_read_byte_done(struct ipa_dma *dma_subsys, u32 channel_id);
- 
- #endif /* _GSI_TRANS_H_ */
+-		if (any_mux && (!spec->is_mux_id_valid || spec->mux_id != 1))
++		/* ModemManager's bearer mux is 0 (qmapmux0.0), but the
++		 * modem's uplink filter specs have also been seen with the
++		 * on-wire mux 1.  Accept either rather than dropping the
++		 * uplink rule set entirely.
++		 */
++		if (any_mux && (!spec->is_mux_id_valid ||
++				(spec->mux_id != 0 && spec->mux_id != 1)))
+ 			continue;
+ 		if (!spec->is_routing_table_index_valid ||
+ 		    spec->route_table_index >= ipa->modem_route_count) {
+@@ -1207,7 +1305,11 @@ int ipa_table_install_filter_rules(struct ipa *ipa,
+ 		if (!pipe5_base)
+ 			goto err_free;
+ 		memset(pipe5_base, 0, IPA_V2_ROUTE_RULE_SIZE);
+-		ptr = ipa_rt_rule_write_match_all(pipe5_base, 5, true);
++		/* Stock uses a plain header-table entry for the WAN route
++		 * (proc_ctx = 0, hdr_offset into the system header table),
++		 * not a header processing context; follow it.
++		 */
++		ptr = ipa_rt_rule_write_match_all(pipe5_base, 5, false);
+ 		put_unaligned_le32(0, ptr);
+ 		ipa->pipe_5_route_rule_virt = pipe5_base;
+ 		ipa->pipe_5_route_rule_addr = pipe5_addr;
+@@ -1225,7 +1327,8 @@ int ipa_table_install_filter_rules(struct ipa *ipa,
+ 		for (j = 0; j < nspecs; j++) {
+ 			spec = &req->filter_spec_list[j];
+ 			if (any_mux &&
+-			    (!spec->is_mux_id_valid || spec->mux_id != 1))
++			    (!spec->is_mux_id_valid ||
++			     (spec->mux_id != 0 && spec->mux_id != 1)))
+ 				continue;
+ 			if (!spec->is_routing_table_index_valid ||
+ 			    spec->route_table_index >= ipa->modem_route_count)
 
 -- 
 2.56.1
