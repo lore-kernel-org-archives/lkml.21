@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644867;
-	b=naFGSWtRSk+A21RMcAG6fAwmrJVgdmvy9/cR/ruT7R324MspPYEI4bgE56STW82vbo7D
-	 GXC7fv5mWZG6y8wJaC+qNMpw+hezmnXvUZ86R4E1xxZtHmKNP8PEXoxuRsKM14SXB4TyC
-	 N47KS7bCDg9P5fyHWsR9ZyVIdSwdHg1STSyWDKI2qHDs3UF6djJXYaURD0ozWoiPlOdWI
-	 hqwc1Bx8Oazpvf0A0LHCUvP+OVzBMFLU4hK03iz9wfvP9U01RRrgPcqgRmX/Aocb1J0xk
-	 B3eEjKYwQ47+SIJOqSqFTZmN5vyVi8+8+WPqg/ZshO9OiUPZT8uMXgmBgLmI2iyj44Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644867;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tAcCt/ex55ichQxl3zxQkYakApaZqZ4MAtug+CgGldM=;
-	b=lCVGlfO3L/Ya5uwrt+UpzQNkPvWi3XowlhInVP1Cy0iWujeF47MWHjIdhz9M7Z6bLony
-	 7dCsC/YZeJgJGuq4iU/2Fb+2GQyczBR5nR9ZjUogpuPCFUjNI5I3TVMyfq54qWT37CitD
-	 VI2ezjKSkibahkswezzBHH1EhFV5cu+TwYbhkdowOm2idpEOnVz5huCuha38DQzcFmzRE
-	 9BOBmgtbTjD5op5flM6OzhGJoVk4D9w2Zwb/O7pNt/r+xb6ZL5Z8lTV1RjsK6XOPJMWum
-	 4Rr8uyq0CvzGAHBNU7vJUItrFpLxuFxiCR2GiTxaaGc9qSNgiShpFB0V/4ECZ5yz88g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pe33QrYh;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796644886;
+	b=vYS5oXtEjGZjKz7nW5LvXM7WU2ReJK/fu0oTS6zqisc79YvEIfaLYdv1dskTJvZoeLaJ
+	 NZtaNdxGEFnuxUgwzXaYw2dh0ezRUgL4oMhqxpEzznn30JjzMY/vWoIUIlUXIDDvn4hnA
+	 o0Al256Apv68AMHLUe0boJCu/nU8L8DYq9OPFIenN2RZ9Sjgk3w1Bxq5ma13rq2mRsqUa
+	 KsNt2+J+fIrY+6RU2BPmCQILWOrlF2VhWIAx/OzZvVou5blq+ld1xPhrXenPAZAWU/Ge7
+	 pTQhjyf3IdUSAc/lLF3pxPShj1sK4K+89T4pRWFmpbqCa4YYvB2NelNWjJW2dFmba/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644886;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rlIcNdhu4N+XFluip4j5YtNpxZxqa/SkBUxMOfaO7EI=;
+	b=KiHzO38hOK+sZ1gsDDXeuIbmj07qKmf+OTD4EjMo/Yativferc0z0P0vae0MKS/sBd/a
+	 teIT9nxa7UD0FzPfuB8/uGQQskDVTde20OwFGmx5dq1vQ7CzFqk4/+DI/42lOjMA1qX68
+	 Ot1V8YqK3nJaHzanVWshH7Iu/z3trv6w9e1PJzRhWUOtOkZ4BTMYlMde6DCxZSicZrYR8
+	 rlB+MpO8FsJrEb8bAmCyIf5ZQ2T+/kKYbtXIU1PA+74NQEtcXmXhHigO8SaUqLwF/EwTL
+	 Egs4ECsjTpPbxz2TIdy372wWcUAXkoaYdTabsl2CPY6J+muNPvvcDzGIDhuzWRqibcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4iOjIQQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3720606A691;
+	Mon,  7 Dec 2026 12:01:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4iOjIQQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796644885;
+	b=MOn+0h7kThrzWysfx8G/nl7GMTtvl8XqSSWsL96ZdcNQdNQBTzMVc7Y5IwlYSfmDwfIW
+	 CgALoBSD1Abgpzjuk40u5gT66shRuRbvXvxe3QnIgzSOO5vSVcVA0Shn5WlQ2c4D9HAYG
+	 mi/rgXB3Q7hMPQ8EQoPZm6mvl7cNbquelffFIPqRtjD3yPeqBGEDgmsDhQnszo/GMuN58
+	 KFjU82CZpJqg+tgcUpVoJA2u8+W4qV44GlbIowM5aXl+UavE2jxDPuZsVA1NLxzHU0Nye
+	 erquuCuFl+hQfqV5naWDwvK2n/7KUQsr+YSFVgR/G0U5IH7Fc5SMRuWUML/4bJ+zMIw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796644885;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rlIcNdhu4N+XFluip4j5YtNpxZxqa/SkBUxMOfaO7EI=;
+	b=ooKUEwKMrSTIvBsu3w7ZSB3xfNQ+XWusdWwvTgbQNysfZtWvAs9algxHF6YSvn7A+4sU
+	 w2h622dqtTvPNmccZHk4EPiE0wmXpVvNPi8mkRBnnVqnydgaHE8eCZXoCgu5Ug/iR89zz
+	 WKc/1I6bn2JT6aqgNC+Cey7OVH0KWw39q+sFP8C63UNKoKQvAdK6iv5mH4ew7YlXYDnba
+	 X1fi5736a7zZW2hiq7Vn/fqyNxYbkHYl5easdB8XHh63KWvi5wGmUurgoD75qsyVIbfi5
+	 O/qIqdqSUdScWRklgDy3mnvNuEdzlWqZC7hohPEkOAb3hMJMIMrqiROjvHcgloMY18A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5507606A336
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5507606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Pe33QrYh
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so23711345e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:01:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796644865; x=1797249665; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tAcCt/ex55ichQxl3zxQkYakApaZqZ4MAtug+CgGldM=;
-        b=Pe33QrYhcQidSDv9SgpZslawTQMx9NFZViehWsjd19emILFv7wMJAU9ERUISLd5gAM
-         6j+g1WfsMOgHkNZMm8vJQwe67q2Mu8QAnZ7GLxDuE+YqzCpawHByPWzr9e55pbHreEee
-         yxg7fEwww3PF42w7DhrAs8BC7zRGt8VlPHgAyS+CLcDiW73ONPM9j5x+j7BC/sGnqp6c
-         rWT+ff+I4nOmZIa9lHJg2pMwWWtYfhSpfKh2uTNFDDj2jvlV9aH3oiNwSwsdA+HQwWPd
-         xcVrBJj04khJ+ycZKv4z+c4HInMxWivSwMFRgPdapvftGJ8PVGNhlp+0h7N4D6A3hCMg
-         aR6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644865; x=1797249665;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tAcCt/ex55ichQxl3zxQkYakApaZqZ4MAtug+CgGldM=;
-        b=edT11flLd2k/YtYEOgU9RbrZZM8mTNSFToxjhypueH2a4NjQpOiWlzc3AehMxcB2uV
-         2YtjnCY8LNe+kQJ6BBHM4/2aKwkeHXOmvx7HyrlhLbJ8S8UYTknv2teJP+YTDOdBCLwY
-         Y6wIDnX5BqVhqYLeCg1tDGJPNmPzUtA5FN66lgkRBv50+ctwooyDlYFLRN33s+283MMS
-         TNCJ5VIYHdEHjZNhXaSQ5T0gl/iuxuxQ4E4JSNPqqDG+1wBSwOreeXoI31CRuxKAxEUE
-         ADQHS5iHZpdgPd92JbrkiAssXJJ2b7mmOEz2t0qA6uBr86+lK6GQgcBuQj24oy54zrvB
-         IMpA==
-X-Forwarded-Encrypted: i=1; AL+hErHty9Cr55vGIQP67PHKWEgZa15uM0PcBgTqjOWlpErZkmciRC7lJWeysmlNrBF8xs57TZOMcn/+iAJBFc0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rk2J2traGMjNHJGEFVQcHRUlRl5sRKu8nhrDI3oVWaNCu55FF
-	FjTv+acItNez4G79RkoHwcDf+uYPZwAZGICj5VsGNlatkYyVZZzEc3d0YyhXRTfXh1w=
-X-Gm-Gg: AZFdTZcBYTfsVYXAER36UWtvJ/6PQW22w9wvwq6F2RJqa1sZmmQez291bz5UGUBrYL9
-	0ijO2cWGD6fAAX1ngvQ97eU7IGMpwU31lHPZjJB0WL+I+i6KkciByfyXQd4kd9Xoqe8X+pdmktl
-	gqt9Wwhtv4FBFjXiKFopQ0d4Y6OB3RPoGh5RKUZ7WtRLuOQwH9xxSVmyo7arpQEIGpbYTgrRNdW
-	+acu/iPnTgUhJ9zl+w+7Uy5SpkhnEPyxdk/akLs3GTi43k95AqaSOg0FdEV0ly+jh8CwKbgycIT
-	bB7MSk5q7Tr02WXj5ZQaFyfvF19dkJWe3kZQHEJMOY2fAyeeJAY5KZnCKESfVWBaPq9+uZx8iRp
-	JcB8trliBKOc+LGiczZn0pTnZS2SKg1cJBEKTq5OSE8c8QjGxEQ5R2MBcQ8BatQ1BcGpCdG0JAc
-	u9SWHZAKqOV7U7c/mh1QgXWKcLO5ld06vjL1qdJCPmm/qq+FplTUp0QiDeUPWqG6cRtn/BbWdMG
-	2gj2Xbs5XSeY2XoAd8f19eJBKz7WSW9MQuhy6li/mZNprn3yKdKi2yAa1CQKjKFzIqtL3fS59Op
-	NOEV8EePJcVWuVHkgOwfNk73sHI=
-X-Received: by 2002:a05:600c:a48:b0:4a1:fa27:df7c with SMTP id 5b1f17b1804b1-4bbeb8f8306mr206042075e9.34.1796644865221;
-        Mon, 07 Dec 2026 04:01:05 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm22961073f8f.32.2026.12.07.04.01.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:01:04 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Mon, 7 Dec 2026 13:05:05 +0100
-To: Lee Jones <lee@kernel.org>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Naushir Patuck <naush@raspberrypi.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 07/10] clk: rp1: Propagate determine_rate() return value
- for PLL dividers
-Message-ID: <axag8VeJr7wHDkhe@apocalypse>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-8-lee@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6CE281F00A10;
+	Mon,  7 Dec 2026 12:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796644885;
+	bh=rlIcNdhu4N+XFluip4j5YtNpxZxqa/SkBUxMOfaO7EI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=M4iOjIQQwcn3UjjDPNgNfsW5wO3kBSc4qrLRpg2zUm/L4FU6iQDU8KXsXYI6jlA/x
+	 8KLS4rOU35w/HYiskLP/ozK9W22qNFS+/kJjIVwKH3TUJ+Z8ABT+qapy35LVGAwO89
+	 15IgK92XCZ7uSVMHEDC27EOrLO6vqqAAGfr1HtYKUMUrHyFPuKOJI3+SIemTxR+b8N
+	 KFywA4hL0Pt+HwT0Q+ffg3N3jxlbOlHLsrqrSO0+dlnkTb6ciRXolgU8087GhcBSqs
+	 FEnOmQn3nurJSnmkHI6p0DpcFhj0lSHPdRbxg4sFpO6HmG6jGXF/rqZ1OglcZDXZ6Y
+	 nBvbfxgkQJKdA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ECF9A50C93;
+	Mon,  7 Dec 2026 12:01:23 +0000 (UTC)
+From: =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?= <devnull+gg.condado.dev@kernel.org>
+Date: Mon, 07 Dec 2026 09:01:17 -0300
+Subject: [PATCH bpf-next v2 2/3] libbpf: Load objects with weak typed ksyms
+ on kernels without BTF
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,50 +83,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127192620.3443537-8-lee@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
+References: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev>
+In-Reply-To: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev>
+To: bpf@vger.kernel.org
+Cc: Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, Samuel Wu <wusamuel@google.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, tweek@google.com, 
+ =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644882; l=2881;
+ i=gg@condado.dev; s=20261205; h=from:subject:message-id;
+ bh=gqNSv49MpkFetIIdoZEz29VkdUALTUtxMPg3PTtQkHs=;
+ b=8pQOaMMYikpAuAn/jifbxOZzG3pUQS+ThtzByTbQRSV/rzdQCwdA2HqklnW97mILvTbxE74jn
+ KMASz/4mbYNCgcmjcrtOy+YCkR9nyvJH4sG0iV9fy0BUUAMNnsP66UR
+X-Developer-Key: i=gg@condado.dev; a=ed25519;
+ pk=iqdtnNU73f31AFToNb/1HhaWgNZlFWKaIzcm7iTVwI4=
+X-Endpoint-Received: by B4 Relay for gg@condado.dev/20261205 with
+ auth_id=1757
+X-Original-From: =?utf-8?q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+Reply-To: gg@condado.dev
+Content-Transfer-Encoding: 8bit
 
-Hi Lee,
+From: Geyslan Gregório <gg@condado.dev>
 
-On 19:25 Fri 27 Nov     , Lee Jones wrote:
-> rp1_pll_divider_determine_rate() assigns the return value of
-> clk_divider_ops.determine_rate() to req->rate and always returns 0.
-> Because determine_rate() updates req->rate in place and returns 0 on
-> success or a negative error code on failure, every call overwrites
-> req->rate with zero or a cast errno and discards errors.
-> 
-> Return the result of clk_divider_ops.determine_rate() directly.
-> 
-> Fixes: 41c9570e4178 ("clk: rp1: convert from round_rate() to determine_rate()")
-> Closes: https://sashiko.dev/#/bug/linux-ce521c83-c4f2-4949-91e9-1e9702c8bbd1
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/clk/clk-rp1.c | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
-> 
-> diff --git a/drivers/clk/clk-rp1.c b/drivers/clk/clk-rp1.c
-> index 1dd276dd2bb3..cfa7cbefad2e 100644
-> --- a/drivers/clk/clk-rp1.c
-> +++ b/drivers/clk/clk-rp1.c
-> @@ -770,9 +770,7 @@ static unsigned long rp1_pll_divider_recalc_rate(struct clk_hw *hw,
->  static int rp1_pll_divider_determine_rate(struct clk_hw *hw,
->  					  struct clk_rate_request *req)
->  {
-> -	req->rate = clk_divider_ops.determine_rate(hw, req);
-> -
-> -	return 0;
-> +	return clk_divider_ops.determine_rate(hw, req);
->  }
+An object that declares a typed ksym makes libbpf load vmlinux BTF, and
+bpf_object__load() fails when the kernel was built without
+CONFIG_DEBUG_INFO_BTF:
 
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
+  libbpf: failed to find valid kernel BTF
+  libbpf: Error loading vmlinux BTF: -ESRCH
 
-Many thanks,
-Andrea
+It fails even when every typed ksym is weak and btf_custom_path serves
+the CO-RE relocations. Weak ksyms are optional: when one is missing
+from kernel BTF, libbpf leaves it unresolved, its address is 0, and a
+call to an unresolved kfunc is poisoned and must be dead code. A kernel
+without BTF has no kfunc and no typed variable to resolve to, so it is
+the same case.
 
->  
->  static int rp1_clock_is_on(struct clk_hw *hw)
-> -- 
-> 2.56.1.839.g22a8290db9-goog
-> 
+Stop counting typed ksyms in obj_needs_vmlinux_btf(). Have
+bpf_object__resolve_ksyms_btf_id() load vmlinux BTF itself and leave
+the typed ksyms unresolved when there is none (-ESRCH).
+bpf_object__resolve_externs() already rejects an unresolved strong
+ksym, so an object with one fails as before. Any other error loading
+kernel BTF stays fatal.
+
+-ESRCH is also what a process gets when the kernel has BTF but it
+cannot see /sys/kernel/btf, in a container without sysfs for example.
+Its weak kfuncs then read as absent although the kernel has them, so
+the "Error loading vmlinux BTF" warning stays.
+
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Geyslan Gregório <gg@condado.dev>
+---
+ tools/lib/bpf/libbpf.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index e3e17bbfa960..ebf594f5371e 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -3740,7 +3740,6 @@ static bool obj_needs_vmlinux_btf(const struct bpf_object *obj)
+ {
+ 	struct bpf_program *prog;
+ 	struct bpf_map *map;
+-	int i;
+ 
+ 	/* CO-RE relocations need kernel BTF, only when btf_custom_path
+ 	 * is not specified
+@@ -3748,15 +3747,6 @@ static bool obj_needs_vmlinux_btf(const struct bpf_object *obj)
+ 	if (obj->btf_ext && obj->btf_ext->core_relo_info.len && !obj->btf_custom_path)
+ 		return true;
+ 
+-	/* Support for typed ksyms needs kernel BTF */
+-	for (i = 0; i < obj->nr_extern; i++) {
+-		const struct extern_desc *ext;
+-
+-		ext = &obj->externs[i];
+-		if (ext->type == EXT_KSYM && ext->ksym.type_id)
+-			return true;
+-	}
+-
+ 	bpf_object__for_each_program(prog, obj) {
+ 		if (prog->load_strategy == BPF_PROG_LOAD_STRATEGY_DISABLED)
+ 			continue;
+@@ -9970,6 +9960,14 @@ static int bpf_object__resolve_ksyms_btf_id(struct bpf_object *obj)
+ 	struct extern_desc *ext;
+ 	int i, err;
+ 
++	/*
++	 * No kernel BTF: typed ksyms stay unresolved, the caller rejects
++	 * strong ones.
++	 */
++	err = bpf_object__load_vmlinux_btf(obj, true);
++	if (err)
++		return err == -ESRCH ? 0 : err;
++
+ 	for (i = 0; i < obj->nr_extern; i++) {
+ 		ext = &obj->externs[i];
+ 		if (ext->type != EXT_KSYM || !ext->ksym.type_id)
+
+-- 
+2.56.1
+
+
