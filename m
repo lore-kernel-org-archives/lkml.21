@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637566;
-	b=Y9KhIPMal/ghd/fcjWzIpxcEHAtBBof1DnxEWTAxmpPC5Gs6mnlqvzgSRj8b8JMIz/Wa
-	 X8APQZ8RWxIfOuxpA4/Zum0Uv0xRKWKlFCB7UuBd0ElgOMkOv3p53GpScDboSG4aUQMIJ
-	 VyamhfS33wjp6KTqlw8/CnXIKWSAmnyP1NibZjLR+lG9TZGSHsAJR0kxOj98biL28lg2o
-	 W9Yj6dcHugVuDuxIZ8lM5EECoREbDW2EeylYoRcTVXbQN2AGS5t9QpPyoX5U0ohzX7yA0
-	 jBsZDfG1VW2fB2ehG0aE2Ng/6R6o/SuKyCKsilDQrL2QUo8ups+x3x2YDdBZ3o5Q4gw==
+	t=1796637589;
+	b=QT1moNL2j61XPHIVGFQj14XQOUvPrCGD4zsGOeC2GbTJ4qyaFPBbrHa+gR9rUjT9lc/Y
+	 J3XgOQzwco4PBX78oSBaGGdVUHKafYhbtdzBmR3D2E6QmUwLeGWfg2RXRHLDBIB2BpG9y
+	 ctQcBqwN1WokhbPt0Eb17NQaCQpd6Wtthrl2CuhUg7NLBDDqdGMgY8AwMV6Yc5PwSUMlC
+	 WBjuC4Q9UNnteEPxICtwAfew+78VRminkZpNibbUj2qij4St4qNr9Vp0IXWKbSH/KnpIN
+	 jJNIFKC05kd3NIUI3W2AT+KeC04ptwrFpU8lxlMB4px3qFCUZF/GR51KGRN+PllJocw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637566;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=N0Y5mYvrBImzVqmuJu9s4IL18HXploTYQ4HaaR01yeY=;
-	b=OUIdNX3c0auwdc4VT6PPYJlhaESrF9izLeKLuhEs1gIcTpftPi/uMgM0taoVngsiP6Zg
-	 oBZU2fjbMkXkXR19pJ6JGPSbjHTvwh2HAK49qiQ3dNASvBLYQKjo+qZaWuSjobGO1Ragq
-	 ocZOKe4thKwHn1+4PQBT6CBJth/NAGFI8TopZliV2vqvh+8icLTvhlsdBnn+2weWxDtuX
-	 oJbDnMuh4sv7D33bvSp2LH797yiDeqe2AUT1mwxjoUCJJwDmzIUk76VNBzLsAqtv5F5uy
-	 gjQdKcsvuUP7N4xCdwHw44Ld/0iURt+K6Js7YR4qHhfP0KuWKIEMTt14piOGbBK82kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637589;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=p/ebMnU3c+E1gVc7UYiY3J90PbUMcw6p3mCxF+HKavI=;
+	b=ehAezu+e27ZDL1ho6nQ5GpQmNWbJfQUXX0A7AqdWPm7mZKBRwHLIxLF9GzskGNwWlm4+
+	 44adRSGtU9nwY1IR7kBPJllbihC/sSNCQpY0VowOLrtG9n+q6X2/rZx/VS4eV4xzw3qfp
+	 eU4o2ujRQZTAv8bbGXYoq37/anEChB3/UhM8CIr/W9SFIykRg+hfJb2nOiAcvozia/xWz
+	 tjVlYBMk871fM6GK5v57oSjiouOnlGhXv2JkBc0IVIiuNa0pm8eE3kkVEyrK/QsycqSBx
+	 WIrAL0z8h8EJHffW8hntn6yXNo/YIASZi/MhwrsYNnqig8jVmygRHZVdTY1MH2Z/W/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A9oLM0L2;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hTR4Slt9;
+	arc=none smtp.remote-ip=95.215.58.251
+Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD34B606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD34B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B41606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A9oLM0L2
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a3ac4ac65bso373290f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:59:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796637564; x=1797242364; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N0Y5mYvrBImzVqmuJu9s4IL18HXploTYQ4HaaR01yeY=;
-        b=A9oLM0L2IFTn9IZVhM7ViOrAv+KZ2Z0VrA1XUcirJ8hPJb7ujDznJQ1+rTcNLIE5al
-         nxiQpBwrpsRjM8wnZ1atyGtleys4Jqs/mVSq66UCHqADgQ9+mUZ1/q3sxRwmkHKPBash
-         Q55cmvWddgWfbkatrrtVlQ/55OGU7i8zO56QBrIGM8sLk8+yomSkQ84f1zrnDxdXwayS
-         yDzEbd/By+Okb64JlvIESf4WDJhxJwPOM0wY/hUXxzZwcl6pWkl1D1jrzP09hjw1MvmT
-         BhDecCad8Bi7Lkgz53YoObLO5B6MR+T+D7Peut3d69Y9Bu9Nf5liUwHOWep8iGSY2lVI
-         n0xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796637564; x=1797242364;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N0Y5mYvrBImzVqmuJu9s4IL18HXploTYQ4HaaR01yeY=;
-        b=l7CIq5KQAlQ7gYpxsz0KCEsHw1gyaYeuqgbP++wYNEyoRCX/epSVkY/gMjYcFSKzXr
-         PkzehlNWmoeqE3jfbuQva5KmuoohlM4e7coIxa+jAmbQS5ec+Oi6/PtDa7Bn9tDHkKgI
-         ztkdigkG7ypf6D+UyqBckvP0BVCxXExsft79/G1Wrpqs7m3V8dBu1ePbWF8pl90WOiKb
-         5ZyWIMhryhnq81gW99fkx74M3k1xjLHuJSMDdYLlX9VB6cBkOhQfeweuQha3Jxiyg18w
-         8m/EfQQ2htGK56tC0T1Z2jPDOD+8YCDzBfBlI0CxS2Gc0EgTgxw9rB8BplHdvmXNAJ0s
-         02Yg==
-X-Forwarded-Encrypted: i=1; AL+hErE2LF3noDf6UU8TiLBRkWCSWAaR+vkunkBt5q2qqcIRGHZ5vFbS8wyhFmsmojeDv3+NwikTFeVnIcKGDlo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+IfOG+lj/Z+GRLwh/uw2mD332dvfDlLrzCLih9c7kLHVKu4bzv
-	RorDU1cs73sRXuX20q93zDh/DJT0LPkuXv+XIy8zWkt8uh5+FdySF7qN
-X-Gm-Gg: AZFdTZdmTjdHcgWwYNU4R/gfMwwWoOULYYygWSg2trXTIHl+LvuVafs0f5Dp/0KqWzN
-	n18RtydB5rmJnKGKvlwpfxqoao4xC2XLGZCGmvqdHoN0inHPLPQ7k4j8qEI3LGvjTMBjlbO+XZg
-	0QBHmOiTY1moMNtRO2En7MMoCcy68Y4eLPYQne8kp8NStTnWBm9OjAv+cWeKO0lnwZAy6rq0kuO
-	omuxMyySc8EcTqgMN7aqwC48uXY+KC0pVgDwS8PlcCZX+rseE3N7qOqMc+N6NC3uOyd1AS6pIMh
-	otQQHwlLZyLqaPALtoAI3VxT8wmXjZ+a37qAhM3Oi6u9tfG6DbQ/WkmST6CeosjycQMVgeKPKBT
-	EZlbYxd1TPOJUOoxTEWXq84fp6EXLms8oHqz8sC1RoqOytstFSLfUrNLdPEFB/TuXr27N+LliuI
-	cuqUViAJpQJyM+FuPxDPwTZf5yDQbn6/imPsJMvtK31s/Ad2+JU9RJL5vMAAlKSa9WUtyXV3nEm
-	SNwUkoPmzGjz1dR4EXuFuLdkLZk6RTmO5jrF3+viOyzLNzLMwMdFMiTic4HsnC9az5z9AT4xv3Y
-	09IzaEqXC5ASdvHRcAx7
-X-Received: by 2002:a05:600c:4754:b0:4bb:7ad9:301f with SMTP id 5b1f17b1804b1-4bbf10aa453mr146778965e9.2.1796637564144;
-        Mon, 07 Dec 2026 01:59:24 -0800 (PST)
-Received: from skbuf ([2a02:2f04:d204:2901:9a7e:f3cf:f681:8e3a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf1714d53sm134037585e9.1.2026.12.07.01.59.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:59:23 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:59:20 +0200
-From: Vladimir Oltean <olteanv@gmail.com>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Linus Walleij <linusw@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Pawel Dembicki <paweldembicki@gmail.com>, 
-	Tobias Waldekranz <tobias@waldekranz.com>, Daniel Golle <daniel@makrotopia.org>, 
-	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 6/7] net: dsa: undo a failed bridge join in the
- order of a leave
-Message-ID: <axaCzngXjsFQaQai@skbuf>
-References: <20261206100504.1409651-1-julius@bairaktaris.de>
- <20261206100504.1409651-7-julius@bairaktaris.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hTR4Slt9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MAsz4gaz5RMz27heqa3hM/D8qzB8/QdISh+52XikVC8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796637586; v=1; x=1797242386;
+ b=hTR4Slt97LPezIfr1EEEPrishAOw/gWf8BWiRaqA/Fie4SOcn1hsF6lh/8ZpmHH/QJyVanNZ
+ maQCLhW9POPmMBrY8PGmwnjRgrhMq1iYRufqjxN9tE8OrxzuYU0DnC4EbWsF/6kiDnr0wQQfwyo
+ 1kcfTqvyQIDp8hR7tYgYk2/c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 24132dad6a8dc1f4;
+	Mon, 07 Dec 2026 09:59:46 +0000
+X-Mizu-Trace-ID: 24132dad6a8dc1f4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <69e7d0d7-d0c3-433d-bebb-c82eefdbfe38@linux.dev>
+Date: Mon, 7 Dec 2026 10:59:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,66 +58,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206100504.1409651-7-julius@bairaktaris.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] riscv: misaligned: Do not decode cm.push as
+ c.fsdsp without Zcd
+To: Zihui Guo <youzih27@gmail.com>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261207055655.3554582-1-youzih27@gmail.com>
+ <20261207055655.3554582-2-youzih27@gmail.com>
+Content-Language: en-US
+From: Clement Leger <clement.leger@linux.dev>
+In-Reply-To: <20261207055655.3554582-2-youzih27@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 11:05:03AM +0100, Julius Bairaktaris wrote:
-> When switchdev_bridge_port_offload() or dsa_port_switchdev_sync_attrs()
-> fails after the BRIDGE_JOIN broadcast, dsa_port_bridge_join() sends
-> BRIDGE_LEAVE while dp->bridge is still set, and clears it afterwards.
-> dsa_port_bridge_leave() does it the other way round, and drivers that
-> recompute membership from dp->bridge in their leave callback rely on
-> that: mv88e6xxx_port_bridge_leave() rebuilds the port VLAN maps through
-> mv88e6xxx_port_vlan(), which still counts the failed port as a member
-> of the bridge, so the port and the other members of the bridge keep
-> forwarding to each other in the switch although the port is now
-> standalone. The rollback also sends the copy of the bridge taken before
-> the join, without the tx_fwd_offload the joining switch set, so
-> mv88e6xxx skips the remap of the bridge's virtual device in the PVT.
-> And unlike a leave, the rollback does not undo what
-> dsa_port_switchdev_sync_attrs() set before it failed, so the now
-> standalone port keeps the bridge port flags (learning), STP state and
-> VLAN filtering of the bridge.
+
+
+On 12/7/26 06:56, Zihui Guo wrote:
+> The misaligned store emulation decodes the c.fsdsp encoding without
+> checking for Zcd. Zcmp and Zcmt reuse that encoding for cm.push,
+> cm.pop, cm.popret, cm.popretz, cm.mvsa01, cm.mva01s, cm.jt and
+> cm.jalt, and both extensions are incompatible with Zcd. On a hart
+> with Zcmp, a cm.push with a misaligned sp traps and is emulated as
+> c.fsdsp: eight bytes of a floating-point register are stored instead
+> of the register list, sp is not adjusted, and the task continues with
+> the wrong stack contents.
+
+Hi Zihui,
+
+After looking a bit more in-depth at this, I wonder what's the current 
+status of Zcmp support. AFAICT, Zcmp/Zcmt isn't exposed by the kernel 
+HWPROBE interface. Additionnaly, "Zcmp is primarily targeted at embedded 
+class CPUs due to implementation complexity. Additionally, it is not 
+compatible with application class profiles.", do we still want to 
+support such embedded class CPUs ?
+
+If so, I would say that the proper path toward this is to expose ZCMP by 
+checking the compatibility with a validate callback in cpufeature.c 
+(same for ZCD), expose it via hwprobe and use it in the userspace.
+
+Thanks,
+
+Clément
+
 > 
-> Undo the join as a leave does: take the bridge as it is now, clear
-> dp->bridge, send BRIDGE_LEAVE, then reset the port attributes with
-> dsa_port_switchdev_unsync_attrs(). When switchdev_bridge_port_offload()
-> failed and nothing was synced, the reset leaves the port as
-> dsa_port_bridge_leave() leaves any port: standalone flooding without
-> learning, the forwarding state, and VLAN filtering changed only if the
-> bridge's setting differs from what the switch needs standalone.
+> Only accept the c.fsdsp encoding when Zcd is present. Otherwise the
+> store is not emulated and the task gets SIGBUS, as for any other store
+> the emulator does not handle.
 > 
-> Fixes: 5961d6a12c13 ("net: dsa: inherit the actual bridge port flags at join time")
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> Fixes: 7c586a555a48 ("riscv: add floating point insn support to misaligned access emulation")
+> Signed-off-by: Zihui Guo <youzih27@gmail.com>
 > ---
-> v2: new, found while reviewing 5/7; also resets the port attributes
-> that dsa_port_switchdev_sync_attrs() set before it failed.
->  net/dsa/port.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+>   arch/riscv/kernel/traps_misaligned.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> diff --git a/net/dsa/port.c b/net/dsa/port.c
-> index 7ebdc9ce6b92..f07064384f34 100644
-> --- a/net/dsa/port.c
-> +++ b/net/dsa/port.c
-> @@ -548,7 +548,14 @@ int dsa_port_bridge_join(struct dsa_port *dp, struct net_device *br,
->  					&dsa_user_switchdev_blocking_notifier);
->  	dsa_flush_workqueue();
->  out_rollback_unbridge:
-> +	/* Undo the join as dsa_port_bridge_leave() does: drivers see the port
-> +	 * out of the bridge, and the bridge as it is now
-> +	 */
-> +	info.bridge = *dp->bridge;
-> +	dsa_port_bridge_destroy(dp, br);
->  	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
-> +	dsa_port_switchdev_unsync_attrs(dp, info.bridge);
-> +	return err;
->  out_rollback:
->  	dsa_port_bridge_destroy(dp, br);
->  	return err;
-> -- 
-> 2.53.0
-> 
+> diff --git a/arch/riscv/kernel/traps_misaligned.c b/arch/riscv/kernel/traps_misaligned.c
+> index 6e8ae6c66322..4e5d1d09a71e 100644
+> --- a/arch/riscv/kernel/traps_misaligned.c
+> +++ b/arch/riscv/kernel/traps_misaligned.c
+> @@ -387,7 +387,9 @@ static int handle_scalar_misaligned_store(struct pt_regs *regs)
+>   		fp = 1;
+>   		len = 8;
+>   		val.data_u64 = GET_F64_RS2S(insn, regs);
+> -	} else if ((insn & INSN_MASK_C_FSDSP) == INSN_MATCH_C_FSDSP) {
+> +	} else if ((insn & INSN_MASK_C_FSDSP) == INSN_MATCH_C_FSDSP &&
+> +		   riscv_has_extension_unlikely(RISCV_ISA_EXT_ZCD)) {
+> +		/* Without Zcd, this encoding is cm.push, cm.jt and the like */
+>   		fp = 1;
+>   		len = 8;
+>   		val.data_u64 = GET_F64_RS2C(insn, regs);
 
-Please review this patch.
-https://lore.kernel.org/netdev/20261207022358.37700-7-mmyangfl@gmail.com/
