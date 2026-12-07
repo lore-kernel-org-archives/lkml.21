@@ -1,126 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652966;
-	b=fR0r2iJwS09kjR9jKCJp466jBsv8SuhjErHlsOxhcCV2T/vJ+GDbRoN5Ud24koPmp2CU
-	 BFDUIwu9p87ag4TcBsTJaSPQqlKwM5KSrXXmbrDEO21awzfBtjk9lpIszAS8u0I6Z7vVn
-	 SnbFPz1KiRNI6qkDvxvidoMXkgp3mtVA1nA2XZYg7S+RYJ969FYRnm3Lp/mOttylNjBbj
-	 EHmY/IOJ7eHF9uUPAZ6YsZTiGKDiCvaNxicqrjFsk4A6+1Ha0/G9V+tjsU9/nC0j4QVNh
-	 FxdIHUj5pt1NW/EjvP9SUXd9mPNqXU2wJPYG2xPoH3/kPzZ1TTVKAk/IiYUBk84gKuA==
+	t=1796652976;
+	b=qqHS/ZJrQmZC0vkVNlsuuNb4XK5Q3CmNjNJS+3HoOkEdyEaG75K8FzohqcXaTm59C7Ps
+	 wGDCutRV2a5DcHoU1cFpcSi3QbdT3JRv+oD2379twULsZ7KEbjsxWMoIr2mSjtsSPeBWU
+	 UtkRG8vCJsqY/ci8QpJWs0yNq2Xsy9FBparRefnMbYhhTlrLqMVfK2hnoYi1aCjm8KcEo
+	 ZRjGCFW7yDxrzeQ8KCIJy4vXpCJ+Z462dO3imuG0nuuO2Gh9hio/sk9PmGN7GQLqe4mJV
+	 rR7kSozA7zt0xhp3ZUh9BPxRmq3H5ZVV0Xr3O4wAZ+p6WsIp72x0foF4s8NpZhBdgCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652966;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=/PfNfbAwxHdJ+oCYaovTW0z/UMY664qKJHwb1sDYM10=;
-	b=TlJf5Ha39BfoNHCZCsHf7eEXVNY8imO7+CbJgidaTa0zLlZ/NwowHUdCOvwlj+QiCBwI
-	 i7OkRGSzBdHx5L+684m8Nk2NeJvqNuYK9PPbFMMTvCTM1ncHs0cNt0326lpU8FHZ7W8q1
-	 s7ZX1D58Hg0DfqoWSLU+JXhzPUJIP1kl6UYtB4Ms897ny8iENu01dNPbUQGIkozWAlfue
-	 A3o5NL1PYCnJl6omp3mgiGgx1Vk0sMEI2tJ6Zjq4qngCJwwC6uKE2bMpl52Vx1Q2HWDVu
-	 RRrtplRw80LmhxCiGrAQrERv6fwn8XULaoCdpQ+HTLDleRndJZuOyb9uPB3cg9bhQWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=mdup+8R6lEoDrupjOtUDR+m6NE7/qqlyx3xV0M1DI3g=;
+	b=gimJgRKi4Oejf48fgQHIf9TI1jExboTUREJlmlI8VI4xoH0d0yfQdL96zTyow6f4UnFI
+	 lPT612jnSmQQgIueke6HSCwIcH1U1QdDbQdR4lM55Za2Ap5PAvhOvemyJ6DW7aH/XDwoo
+	 6e/lJse794V0A5VSVs0AYi1mPX5OM1Zkvd9NV4Cu3rO49lwgWWS4Eer/1GEmZmTZ2vvhB
+	 t137ToCrGS0HGgPbriFftX5kcm5cINmFZEHnONPpaLt29VWngP+MTU/A1Bc6rsDfnCgVC
+	 IRgBNCBcj2po7qtWOIDRjBQpa4rnv/wONhtzLO2PiyyPOHqD2AsKMWv5XTVFZQlaS1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eastwillow.dev;
-	spf=pass smtp.mailfrom=eastwillow.dev;
-	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=DXa00Ez6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zvhq8dlB;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvAaU4Et;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A07606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A07606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAC4606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:16:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AAC4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=DXa00Ez6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zvhq8dlB
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailflow.stl.internal (Postfix) with ESMTP id CFA0E1300B65
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:16:05 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 09:16:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796652964; x=
-	1796656564; bh=/PfNfbAwxHdJ+oCYaovTW0z/UMY664qKJHwb1sDYM10=; b=D
-	Xa00Ez6iW8OH7cLnZwZBsGZdiwazkR5SIrO9yCHQR3PjXo/D1jwdW39sDDCkYKnb
-	Y7uwWH+zJwcxTahZKbPUEVYh29mHGL6sBIwDYBY9W/1GSvgXCp0po50k805b5Lgs
-	podSXuI/c+CMp8nejIVPW+QFqOciSmi64Vsl+VNRYa0Z+2MpziqxsB9K3pBiFkuI
-	etzxn4DA9RslYyxEurg9lBj3M6vn0nqj9TIccmJV1ZFpNflEE5YmRDUNVBQ6UISn
-	IyeKli6N5UlvRCt4BpSPFllVW68c6brHbMw8oiIQj7etmeApwwJtpWt+cqflBoZP
-	JQK2+/vihagPFF9dPgoUw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796652964; x=1796656564; bh=/
-	PfNfbAwxHdJ+oCYaovTW0z/UMY664qKJHwb1sDYM10=; b=zvhq8dlBxpdSP/mFm
-	KamtUFeBm8J4U0LiY20wbCYf4186MV6RztUEt/XJarz6HQXs5XFbTJAANbdFYztE
-	u3UdKEF1ZeWInYNSvw/sZpZZ1M7gdgM8V3pyjQR/QvcpI/JzK81MQ9aWeSFaNUrb
-	5GP1GJZIwgQHw540kNGOs7o9EYb86JbqFkheaddm6FPd9ANl07es/qJwsfLUtyfC
-	37IepONoLTmeEQcC0zeLUD3aC9T4EPX9NEu8KFRiAyOSvN3GMUXHqklBt4ZbyphZ
-	KsZ1LXF55VoL02NdFhcIpSrzzw9jqVnNeONO6vN9Xa/s2NYoeWVk360HKaDgQa5X
-	E1Wsg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=eastwillow.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796652964; d=eastwillow.dev;
-	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Y1RUXpYOYwAEGqna+V+sVIdKdXVkCqd+30I3IwiaRDWDEAM
-	TLtNbKDo85r4rwCa468LNPY3/1+AEQE2dvvzZ9KR5jEVscRket27UO0H3sDeBu9g
-	q2Xy3EMoM24UprTbLYOTdQ2GwoysPliq8LPDpw6gmflDZhiQnc03hJ2ePzoFqs/h
-	dwywzxIGrGKhqroFzzUYd3T7Q3rUmY2oEC2AimbzIKdCfC0aXUlHEq2+vj0qh2Cp
-	ImlnKzLtFJvF+/xmnHwrjFCDK9EmbHfSfn+WGxZNtBAwOujaBUmoxK2V35g6zUZg
-	kAylEO+mINTh+33d6FuBW9mBkk8IIvj5t00GYww==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:zASbZMcUh19+LeGPEEyi5Op9CGP7HRCSXegq5liGbFo=:keLuB04S/Pcqb0ltAlC9MjpGFAqdh6AEo1jSHjCjGRQ=;
-X-ME-Sender: <xms:pL8WaxARocVWW2ljYn_11wOkEI_KpdyEn_eyVMpQncuKFgXIl_QyaA>
-    <xme:pL8Wa5jBkeogAU_IVIckMmLKxBnhP171wvOt-zmaKMQW_c5dQ8ORV-S-xBlePBCjr
-    IYTv2aonqOnjUGwCEB_Uun0-7gWWOgqCgw9v2U3M8i57UVQt5so0iMS>
-X-ME-Received: <xmr:pL8WazOMXERHpWZJMVZxJwlo2gLZChQBM_4_3pedJxynmX24kt3iKv92dQ7bbJ1vHtbvbYJGVMyX60wXpTziFlIkX4N1zND2XpO7AfA>
-X-ME-Proxy-Cause: dmFkZTGT5h+RoQ8bIB11p6BYDMhS+AB62zz8dEN5JChtfRwaVFTuV4OmHoEyAP+w4qXo79
-    BMFAWunHnsvPEfL3n9ltBivVv6abBxp6GlrFiaFxqkXcGGM2S/1juuIl0MtYcC5ISN0ktA
-    YHz7jpCJrcGyE+FbS2SS3GnuSl31sbec1sechghRVQqaIoIiaBkRWdH7dI920nB/1/Lnky
-    wD5PB3bj1iK6zNaGGuJf1lMU9WcUQXvOM6A1iz9nC9M/IgfRAbSU1cBmV2sAXwAbqbp/nP
-    R75Em9l/8h8wFyoa2BPcOZeqeCBJtKahgzWHqKEhORLfBZDn6GpqfKDSBRNH5qOPu8paeR
-    y0/N5tvTJKuhCv4wt+7II4Dc9fvWaW42lEnYI1nC9YgfzQj/dnEN5iF1bonlX2+EL8X3hC
-    EmzxuajkAbcCL67pCDayWxYWywSOkbexGScpUs7gin+uR1BLaVICokC5u9cy6KtBvQz/x+
-    vYKheVj1Cot4jA5gpTFbVEtusVApUt4Mt5FBZuyDe4jHaPiSEPEDr176DyXzrBVaDV/V2J
-    JzZkc6CVcWc2b9cCghJ4h9z9yC0xrTPGLxRwHA8wBkkyb4uD4TE6atUzyRrtO9+akpdX65
-    TI4TiK5KP6jHfqWqMXXe4YPavReYiWGuSbm56TWl1wAbauVl/nWy2/OyYewA
-X-ME-Proxy: <xmx:pL8Wa5-BGZspxSM_SL_JF2yLFe9J_jZZLoi_qxdGyQ03pR1WQAFjyw>
-    <xmx:pL8Wa0dbqNdBMkvDxK17fAo25MJKJpPO_YnoFlzDowAZD1_syXLdwA>
-    <xmx:pL8Wa4yH2P4As3PsFts-hdnCg8751w8z2e9Q4X7YbdqRZfHAIBERAQ>
-    <xmx:pL8Wa5JTJ_AsNKtKM5zRxwNPDSY0aiztLCQ1S8F-yjj2y65o4sUiXA>
-    <xmx:pL8Wa1tyVo6rTRWiV676LPZTjjwU6uPVJTSGVcf_Mw00gBHGBiydwLAn>
-Feedback-ID: i2ab64a9a:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 09:16:01 -0500 (EST)
-From: Yu-Ti Kuo <yuti@eastwillow.dev>
-To: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>
-Cc: linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v2 2/2] iio: adc: ina2xx: Avoid negative sync poll delay
-Date: Mon,  7 Dec 2026 22:14:41 +0800
-Message-ID: <20261207141441.7488-3-yuti@eastwillow.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207141441.7488-1-yuti@eastwillow.dev>
-References: <20261207141441.7488-1-yuti@eastwillow.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvAaU4Et
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ccca948203aso1647970a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:16:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796652975; x=1797257775; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mdup+8R6lEoDrupjOtUDR+m6NE7/qqlyx3xV0M1DI3g=;
+        b=rvAaU4Et9XtQQNcTkOPQQOScVnEdxeesVb6HZ8pAU/DC37tCQJvkal+cxSoVx2bwM9
+         dwVRBcUzBjPvQKpK6iNhHDc5fm8X41HNoXLeOulUAOJJsy1mIcbH1y6tNPXkYeR4e0nq
+         TJP/Mx2sWVXVuBQ58MIObCJSMgsxVasjM6GQ/tJ3S/XhCkpywTo8jOEB+uVcLVbnQJUB
+         JX043/GvTkzT/d8R9y53/EwJ2vjIiQvuQ1HMEyVp8ZDGmrs1acCLASdN+7xpCQwMfyuy
+         QPjJ0lZX3wBjnBPiNe4g+cGdFIx/lF1uWM/X089FqciRrm59ok6fRb4iPGZCR64v9qny
+         2b5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796652975; x=1797257775;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mdup+8R6lEoDrupjOtUDR+m6NE7/qqlyx3xV0M1DI3g=;
+        b=YOYsPrWT3tMwR+u0SdTCCNldq4bc0j96XpAB9nxj/qOSGcCaabwGErTFR3KrzHxP9E
+         DdgB7KIQIIGiLTR7Y1g+sd8wWAjK62s1qP8XTjYLCiro1X/a5umlwr8fxuQl2lhu78QA
+         4IwZsoZoon6fTMoU1mzjB3dj1QBwxAxOa5y+hHzPU0RNaEUgHVgAIWTg1GoRbgUV0Hnj
+         UhUGg8HpCDiqLrIhSx9zj2npC/aB1tX/mUkCoOYXlOQfE3ln0uCbouUVXuc5F1lbKSyg
+         XBpTOGTxPHbWuFQT0JBNzGkgLF/PuglhKKXa3V3eYkCwLIz6e0YKuqhkEKXEV2K+7v0p
+         USDA==
+X-Forwarded-Encrypted: i=1; AL+hErFhqnQ6Wy5v4X7fS3S4f05M3ax9gO7taq2eSglQ3SNQeWKF9cnF8gxIaYLzlkPe1lTlLRUKx4bivoYX52g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84DdZZ4D9ylxsz++6h+WCEhvyrXAD8fmVfG20RPiZpNbWsGLvP
+	GVPFUjX+Yd7jCVC90gR5AGWIRkTYGkOWoMLKrAXrC7VY2Itt7xsHQmDU
+X-Gm-Gg: AZFdTZfo7Y/KuMfz+hjWtI+RRB3OgmoNb7qM7jWTIy0Yu0uCU5DJJe0pb7XqGpn1xrq
+	2G18x9L6UjR/f8yGUA7COQFION/j3Ht4lcx08/q4lj8r/pa4vHu305FPmilqb36bVNDIzkfgtki
+	8gXMprineb99zj907ItO/Ix0Mbj6xe/JYgYa27tS5Rdq5fjWMYZdBk5xMdAael2drbQ3i9L1HxG
+	GAV+3RvgpdQTds6qQ2Msuh+SlwJx/b/9Xqt/v/CDifom6P8HjRn5+FAlcsLQEBzDi1vEK+P+2OU
+	T74KimMOslgMS0MpaAfX3vwvfMrMOqhDn+t2HzofG7bz3sGLQAtRRSzr1RFrwXJjHCdiS8JMaSi
+	FaFjNgl/vYSOM2T5N1xzIDLp2sfIctTviIKrfiMt0vrfKDYv4bx0lQEXtAJVU2ykY+37kVI5PWD
+	mBsFkofJbwMGYwy/URPbXX2kHJwRLbATLSD+/Vs6DcaB2xZ5VYbWviFUu6iq+yn3XLpBNRoj1Cz
+	miY8Cinh/gYoqSv1b+oBmg5LgXDdszFIsbCY96XF4GJkKnmISBZQUjBE0uAbghIZHkOEKnJ1Cf4
+	qJNI2hpLjRJxRqeS0aq0tKxTWf8g2xt7elcIzvQI
+X-Received: by 2002:a05:6a21:a8d:b0:3e2:b17e:40e6 with SMTP id adf61e73a8af0-4155ef15739mr11257090637.4.1796652974833;
+        Mon, 07 Dec 2026 06:16:14 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235c40e5sm4977587a12.16.2026.12.07.06.16.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:16:14 -0800 (PST)
+Subject: [PATCH] dm thin: Add a presuspend_undo hook for noflush suspend
+From: Alex Guo <alexguo1023@gmail.com>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+ Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 14:15:42 +0000
+Message-ID: <179665294268.1166597.16688573948862661343@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,55 +91,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On INA219 with synchronous readout, 84 us shunt and 84 us bus
-integration times give a 168 us sampling period. Subtracting the fixed
-200 us early-polling margin makes sampling_us -32, which sign-extends
-to u64 in timespec64_add_ns() and hangs kthread_stop() on buffer
-disable.
+thin_presuspend() starts a noflush suspend by setting tc->requeue_mode
+through do_noflush_start(). The only code that clears it is
+thin_postsuspend(), which runs only when the whole suspend succeeds. If
+__dm_suspend() fails after presuspend, for example when the wait is
+interrupted by a signal, the core calls only
+dm_table_presuspend_undo_targets() and skips postsuspend. The thin target
+has no presuspend_undo hook, so requeue_mode stays set.
 
-Halve sampling_us when the period is 200 us or less so polling starts
-halfway through conversion with a positive sleep on non-sleeping I2C
-buses. Keep the fixed 200 us margin above 200 us, as halving longer
-periods would wake early, over-poll I2C, and risk unverified side
-effects on other INA2xx chips.
+The device is then still live, but thin_bio_map() completes every bio with
+BLK_STS_DM_REQUEUE. DMF_NOFLUSH_SUSPENDING is already cleared by then, so
+the core turns the requeue into an I/O error or keeps requeueing it,
+until a later noflush suspend completes.
 
-Fixes: 8ea2a6386951 ("iio: adc: ina2xx: Use a monotonic clock for delay calculation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+Add a presuspend_undo hook that runs do_noflush_stop(), as the thin-pool
+target in the same file does for its own presuspend state. The hook must
+not test dm_noflush_suspending() because dm_queue_flush() has cleared the
+flag before the undo hooks run, and requeue_mode is only ever set by the
+noflush start, so clearing it unconditionally is safe.
+
+Fixes: 738211f70a1d ("dm thin: fix noflush suspend IO queueing")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-Tested on Orange Pi 5 Plus (RK3588) with TI INA219AID (84 us shunt +
-84 us bus, sync) over i2c-gpio (100 kHz) and i2c-rk3x (400 kHz).
 
- drivers/iio/adc/ina2xx-adc.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Similar fixes:
+	d67ee213fa57 dm: add presuspend_undo hook to target_type
+	pool_presuspend_undo() in the same file (dm-thin.c:3652)
+	raid_presuspend_undo() in dm-raid.c
 
-diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
-index 9df5452c4471..ff08d0a60781 100644
---- a/drivers/iio/adc/ina2xx-adc.c
-+++ b/drivers/iio/adc/ina2xx-adc.c
-@@ -806,8 +806,17 @@ static int ina2xx_capture_thread(void *data)
- 	 * Poll a bit faster than the chip internal Fs, in case
- 	 * we wish to sync with the conversion ready flag.
- 	 */
--	if (!chip->allow_async_readout)
--		sampling_us -= 200;
-+	if (!chip->allow_async_readout) {
-+		if (sampling_us > 200) {
-+			sampling_us -= 200;
-+		} else {
-+			/*
-+			 * Poll from half the period when <= 200 us to stay
-+			 * ahead of conversion ready with a positive sleep.
-+			 */
-+			sampling_us /= 2;
-+		}
-+	}
+ drivers/md/dm-thin.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
+index 358ed77ffb2b..4d0f250611e5 100644
+--- a/drivers/md/dm-thin.c
++++ b/drivers/md/dm-thin.c
+@@ -4374,6 +4374,17 @@ static void thin_presuspend(struct dm_target *ti)
+ 		noflush_work(tc, do_noflush_start);
+ }
  
- 	ktime_get_ts64(&next);
- 
++static void thin_presuspend_undo(struct dm_target *ti)
++{
++	struct thin_c *tc = ti->private;
++
++	/*
++	 * DMF_NOFLUSH_SUSPENDING is already cleared when this is called,
++	 * so don't test dm_noflush_suspending() here.
++	 */
++	noflush_work(tc, do_noflush_stop);
++}
++
+ static void thin_postsuspend(struct dm_target *ti)
+ {
+ 	struct thin_c *tc = ti->private;
+@@ -4498,6 +4509,7 @@ static struct target_type thin_target = {
+ 	.end_io = thin_endio,
+ 	.preresume = thin_preresume,
+ 	.presuspend = thin_presuspend,
++	.presuspend_undo = thin_presuspend_undo,
+ 	.postsuspend = thin_postsuspend,
+ 	.status = thin_status,
+ 	.iterate_devices = thin_iterate_devices,
 -- 
-2.53.0
+2.43.0
 
