@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677017;
-	b=Fi5PlGtZnOa7FDtCFLjMSnafY9hmUCP88/ZMJhKUEkeCMoE0yyAOQUFdG5Ti2G/VqSN/
-	 gfxVP1pU/oIQ80JPTk/jwXzWe2LCR1sFce7doXok25Y7pbr7cRzYQY550pKOR2fLiNZGZ
-	 XfaqU6mGjp/y7kjw34tiNIwWgboVBCMPC8I99R6O4VmYwNUEZNVz6i1RO9dtXOZPXONXp
-	 2PFrvlCOZGHkXQz/wCp+/vL0eJCLCpshjA2nE8rv5SGm/9IW/l8osR6aO3w1OpDqZQW1p
-	 HiPw2CIqnm8K6S9D/GbMQMMl6Fxgs2ic4yiDkAJixLh8muq0eAjO0cwOZ6a2oOmjOTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-	b=CJCDa/FNGWKST1w6ZMTnHPoZSOnXgJAruPV6kzxVp4sHiKeFDywCHyndRHp4L4QTi0Vn
-	 qt0p3YD6HxTofky5H7PdvgzvC0ueApi2TlwhKOu7JojdWcEJDBl8RF0mTXE19H7YPzDWZ
-	 0PiLr+eY0QjuGV1MZIhL/yvlbWwb9s0fuK6m2cA7oHZ8hke6nA2ATah91wIYnFe/tAMT6
-	 VGcpaQ9GM1sesXoyCX+C4RXLCn9JutOXb38u/qYRUUl2BlB5ufzhoLJo5rs7cLAlriOLJ
-	 DLqqxaTvNzGUiLeGog9phBTsjRkPU5pObb2HRuIEsw1+cwBGTO+qrci839BKzDwI3sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=UZZ3wkWU;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796677010;
+	b=3pPHkAjrykJUNhS2qsv6SPotHo2YHStIrC0vN6ygYm1JVkoZfrOXSDuIrQv7yFmTK+8t
+	 sJDQ+uy5p2IPGMtCQUGiMq7BWB8KFRoGvJnmz2ucyp4h7rm3PHpCt5NJb9+7hmpYEOOhl
+	 4xAOtp/D70nanXpHwt8Gp91vZR5w72ekfWcrRmOLTINFd/j0ss6eXqD0RQxxH6MzfToqn
+	 SCe7G6C3d6Hz74gyVgdtV8r8I4/Y1OGeaOycdJbo9gz/VlndCE1tEay7ed0suAnmZVkc7
+	 I3XjIQZb4/a0vzQHrReGc7HlIKSKhkQo3l7nP+oS+PXwPKoewUYUYZz0umxKWiQ0oCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677010;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=r3Kw7KzZ2q1HFfWA2fo+p74VFXiNG/rC6oUlwT3CBuk=;
+	b=Amu3w5VQyWn2aKdZNh3UhERK3r/umLRSaSHLsrjtBU4rfwfdschhlPj5LPTG3NvVrbyQ
+	 82AMX47djLNOVQYxw0bG4bM75d0vmxN3Qqavm/ZXEk/OqB68/jbcXyfZeEWbvW1im3ijZ
+	 Exg9Yj7sT9rQyglR9L3M32GAetTe3PegTFYPtslVLXwkFbsVlV2D5KH72BeNeMS2Vfuys
+	 f7BnpIQUR86nj3/EbxqTGgAOr2NqkG+pBiywtSNapSOYfuv/svSk04Nei1H0OVYnFGZUD
+	 LNLmcvCbMF66WU/gj+LayeKevMKLIfrmygueQc+ThmhMnuiYtcb6rS5loYLepsVG+cQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0xOjKE+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547BF606A31C;
+	Mon,  7 Dec 2026 20:56:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0xOjKE+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796677009;
+	b=mHTffAqLBcSvHGoPSVi3nDHGw0qBOSB6sbZAeMZQbT8sU4GGpPRb4nH5+lCdV1ua5Dqt
+	 FuALXLO2ZclweCemSLZLMmPGlE6XPdryZ6DxfA9EqmFf6N52A52AfumlM1mJb30FwQN14
+	 ccUbel2Gw1ElpME3a+5Qgu4VM8/eRuJ/Xz3/EmxjHvoEOF/1BtPGT/gndwnXjn6xz3S4f
+	 3K7YBU1qpOPnGXGAp4GiaKENI5enochaWNQ+mBVS0Rt/i80FkUXb/J51wj6heGDaGecGN
+	 32EZj7YfFB1Z5NNajW3xwOw2ZiVP95SN7GTNu7gqD2agDdAzBfci8knc+e8m6UYmDdQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796677009;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=r3Kw7KzZ2q1HFfWA2fo+p74VFXiNG/rC6oUlwT3CBuk=;
+	b=muPS/1litD5nUlMbmaARSuut76G2mpDU5pS6sfTiysrAJsLyUI3kdDtj1Aj47WCf+iPJ
+	 VuI8jyuyv3vyU55GJ0XfKGgvKhMpaDuXAcAo3oQB9a9W2zCk1kZigLOAUk+sivUyQzEYN
+	 9hCY22uaaJ7TfcCqLwTT3iSvWRRyCyfo/Z0YSU6ozdqyve8BzL8lrOuTUIQ6bTY+fF3JQ
+	 r71LSQEIwa7Q87muDKcCeqozp5Z/ytsAQgu4zev2P9rQ9//wH3n7w+jqXkDCEAU1Zq1Zf
+	 1IQaH1f/Yfx+d1xUWzXXzJpZh9kHV1Onv2h4dTRqMVCiQrdh2LmYUNcsv7LiE2pnoZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050B3606A690
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 050B3606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=UZZ3wkWU
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71af0656bedso2141200eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:56:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796677015; x=1797281815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-        b=UZZ3wkWUSPEKTC8XAd2KL9iVuS4mdTudv4EVzvUX8x51j6cvhTE6bG/ESrspNBKkDF
-         9gdnF8siUE9d+SIb1ZnnyRtBct7m4Tb3lzKg5C1MEU3UEZz30Dn9a3e6NBpRrqE3RCWV
-         MwSVD+V+pFu35qlXK/DTpkreZzLOxzXZ9T9wmmceDuFmhxOntgX2EC30D9lhOCqJYCpM
-         NRLj1g4qqYIQaYWOB2v/jUIYwPVSHZpFeRX9G041StE2pPsUuTdcXTKlCsPs72VHBCJg
-         eyDmgPPMLOtOol9ChUJSBFoe46RZ2ONAZdyHkXsyv71TLEC9CAZD/p15iq5xqEvTSZz3
-         frqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677015; x=1797281815;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-        b=Gl0ijv92piBARD/x7gwUV62mEOqupfPKeWcznQKirbRjzAXCd2v4Kvok2WNAN0vqtv
-         o4FY9K7I89SWd8V2kOhDttO8bjZ4rJDBGqUK/LZ736hMcsJirYmQ/jZCCS3NB2vSzuMc
-         xzaqdBS8Gs8KGdoLav+zc9mDLJJQQgjLovOfjpSFmCDPOf3DMSdy0I7FWsyLu040ns4R
-         XVfAhFICdSowj+VulIU65Oz06pzVKp+tg4gGHCWplLD7T1c7uH+35M+ZdRxeyKdV2NP2
-         2aAZjEyfUcQpxpBi6M1Ru1Yf12usAGnyuy0PC0qp6sIOiEwEBv5DT9y90gyh8dwQDprR
-         nSAw==
-X-Forwarded-Encrypted: i=1; AL+hErGk08qepjIcZcJtbq5sLRHF+o9sq0Zh2U4juvziFwMe8R98urmKpS7cKmy+wsRqHvL9CmCGfI8cW54t14c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UCMPykyExfVyl0zEuiB2n5N0apCS7ekF48heofZpW6wMpd6Go
-	EYOlkmnDVv+AX6ovegfP4870Aaf3u6/WgKDXUbESmp3DTBMWLpDbbz6DP5xszWmPvEg=
-X-Gm-Gg: AZFdTZcghK18zlUu9TfRGxLr03JCSsgjjAJ+E23Pa5ilYO3AvBVCpdrfVJLo8au7G3s
-	CtMobalY2p5DtuAKE6OK2wBiF8NVn/+LewZRe6edpbheiODSM+b5+97rJnbg/LWubinShurJpMn
-	9LxPk07Sbmrl0eQSLbOOBGJ010thbb90qyTqGuOx7hmoK9SYxlGmfqws3bYWaAv8uKQZzyDdZRg
-	fh1FXkmInSS6XUQ1jPrKjDJZcwJujiogC3T+uW1uQfQNsndODUujHk8/GjlkPbrOucYIjzmCybR
-	CwxBKqrHtDZMibaY8jGflheurt9rAjnjTIWCckrlTSMdvH0+lonnNpy8am3Laa6tJEzLFgiiCD4
-	aU8sXSf0ekrUOTtlUuHWf7fQwNXSdy0roCtVA4T670amu3yxTKj5mR7YBW1VHJT66Pk0h4fuksL
-	ji2NUxz8R1EKo6K8ODzTHpR0TQDMKvkykpCsEAcPBx0V+L8D+lQUL86IjeRxVafISEZUQT2PUwt
-	4mIvq4YIVM8vvIX/5QgJtSOKUafvojFFi8x0HO3qH/K7WXV7YGEW1MRCZR1/0dG9epH2VuUw/LQ
-	6G1cNGXjJ/otrbCaZPU0B4R8xWOiAvA=
-X-Received: by 2002:a05:6820:c60d:20b0:71a:ef8b:4765 with SMTP id 006d021491bc7-71bf2067ab8mr6079607eaf.47.1796677014986;
-        Mon, 07 Dec 2026 12:56:54 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3a6e3d5easm8086268fac.1.2026.12.07.12.56.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 12:56:54 -0800 (PST)
-Message-ID: <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
-Date: Mon, 7 Dec 2026 14:56:53 -0600
+	by smtp.kernel.org (Postfix) with ESMTPS id 5CFA01F00936;
+	Mon,  7 Dec 2026 20:56:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677009;
+	bh=r3Kw7KzZ2q1HFfWA2fo+p74VFXiNG/rC6oUlwT3CBuk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=o0xOjKE+3eVK7hps8UJToxCA7bihueE7k6pSdwEJMdwfMp0835AIWUHiFYOcBXGAi
+	 eW9xJX1eOJhmlJhA5YEe2eZEv3E3zM53MX/bSsvMVmr62TDXqXn5aKUEO0NshFDDvP
+	 Yk5NU0a2RQ1561NL9RgxCaHxL7mtWYtcwW6SxHvBmbYBZudzS3mtH023Vzd3BXXoxL
+	 mKmTbCmz6vZcD/QCiw4MU8hS2PQFTgzB2NmtwexGcqhuQMBti7g593oHu0Wr9gqREe
+	 lIYd9Qe4U0Ta5c7o6kUzmQTDfdq2Wta4oNyYR/OEor+VHMRBLkqIEcdbsz/Tvej0rz
+	 A9OQgbaAdZvkQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E633750EF7;
+	Mon,  7 Dec 2026 20:56:48 +0000 (UTC)
+From: Henrik Ma Johansson via B4 Relay <devnull+dahankzter.gmail.com@kernel.org>
+Subject: [PATCH RFC v2] io_uring: add IORING_OP_COPY_FILE_RANGE
+Date: Mon, 07 Dec 2026 21:56:46 +0100
+Message-Id: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,174 +83,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
- conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Andrea della Porta <andrea.porta@suse.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <179665171109.82809.12982423677725704055.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQ6CMBAFf4Xs2ZpSsAZPJiZ+gFfDoS1bWAPUt
+ Eg0pP9uwaPHeZnMWyCgJwxwyhbwOFMgNyYQuwxMp8YWGTWJQXAheSWOzFjPvDWswLyQyigrS4R
+ kPz1aem+lO9yuF6h/Y3jpB5ppbaxaR2Fy/rP9zfkm/6XnnHF20FXTaORlxe25HRT1e+MGqGOMX
+ +bA3a21AAAA
+X-Change-ID: 20260927-cfr-rfc-3e136acaf64e
+To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4663;
+ i=dahankzter@gmail.com; h=from:subject:message-id;
+ bh=sXY5s3DwyKnaGtdExsiLfIwYiYQYbfH5XQ0FHDFr/Lw=;
+ b=owGbwMvMwCXG83nVLZlv8sKMp9WSGLLFZSd4a/ReDvMR22TRbf94ajNTirueqcCZ0LbOJceKN
+ 3ofFNzZUcrCIMbFICumyHKpxnXhOYYbuY4pHxJg5rAygQxh4OIUgImwn2D4K560KWP3nu2bFu/4
+ +XGCWOivk/Pa7jZGzqg1it8aqmzBWsHw3/G3xs4ZuvtL/jS3vJbUb+x/wqDYJR/bs3dDj+jk0Nu
+ mnAA=
+X-Developer-Key: i=dahankzter@gmail.com; a=openpgp;
+ fpr=D27C45A1CE00D86D4164F0600CF3AADA1CF61F13
+X-Endpoint-Received: by B4 Relay for dahankzter@gmail.com/default with
+ auth_id=1067
+X-Original-From: Henrik Ma Johansson <dahankzter@gmail.com>
+Reply-To: dahankzter@gmail.com
 
-On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> On 2026-11-05 15:24 -0600, Alex Elder wrote:
->> Move the bulk of what happens inside of_pci_prop_ranges() into
->> a helper function that builds up the value to be passed to
->> of_changeset_add_prop_u32_array().
->>
->> This helper will be used in the next commit to build the ranges
->> property for a statically-defined PCI endpoint devicetree node
->> when it has a "pci-ep-bus" sub-node.
->>
->> Tested-by: Andrea della Porta <andrea.porta@suse.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
->>   1 file changed, 83 insertions(+), 43 deletions(-)
->>
->> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
->> index 702675672fbc5..b202f45b3660b 100644
->> --- a/drivers/pci/of_property.c
->> +++ b/drivers/pci/of_property.c
->> @@ -8,6 +8,10 @@
->>   #include <linux/of_irq.h>
->>   #include <linux/bitfield.h>
->>   #include <linux/bits.h>
->> +#include <linux/ioport.h>
->> +#include <linux/slab.h>
->> +#include <linux/wordpart.h>
->> +
->>   #include "pci.h"
->>   
->>   #define OF_PCI_ADDRESS_CELLS		3
->> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
->>   					       ARRAY_SIZE(bus_range));
->>   }
->>   
->> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
->> -			      struct device_node *np)
->> +/*
->> + * Build a "ranges" property value that defines the mapping between
->> + * child and parent PCI address space for each of the given PCI
->> + * device's resources.
->> + *
->> + * Returns a dynamically allocated array of u32 devicetree cells, or
->> + * a null pointer if allocation fails.  The cell array is built as a
->> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
->> + * byte order.  It is suitable for use as the value of a PCI device
->> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
->> + * The total number of cells in the array is returned in *count.
->> + *
->> + * Caller is responsible for ensuring the returned pointer gets freed.
->> + */
->> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->>   {
->> -	struct of_pci_range_entry *rp;
->> +	bool bridge_device = pci_is_bridge(pdev);
->> +	struct of_pci_range_entry *entries;
->> +	struct of_pci_range_entry *ep;
->> +	u32 resource_count = 0;
->>   	struct resource *res;
->> -	int i, j, ret;
->>   	u32 flags, num;
->> -	u64 val64;
->> +	u32 first;
->> +	u32 i;
->>   
->> -	if (pci_is_bridge(pdev)) {
->> +	if (bridge_device) {
->> +		first = PCI_BRIDGE_RESOURCES;
->>   		num = PCI_BRIDGE_RESOURCE_NUM;
->> -		res = &pdev->resource[PCI_BRIDGE_RESOURCES];
->>   	} else {
->> +		first = PCI_STD_RESOURCES;
->>   		num = PCI_STD_NUM_BARS;
->> -		res = &pdev->resource[PCI_STD_RESOURCES];
->>   	}
->>   
->> -	rp = kzalloc_objs(*rp, num);
->> -	if (!rp)
->> +	/* First count how many resources will get a range property */
->> +	res = pci_resource_n(pdev, first);
->> +	for (i = 0; i < num; i++, res++)
->> +		if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
->> +			resource_count++;
->> +
->> +	entries = kzalloc_objs(*entries, resource_count);
->> +	if (!entries)
->> +		return NULL;
->> +
->> +	ep = entries;
->> +	res = pci_resource_n(pdev, first);
->> +	for (i = 0; i < num; i++, res++) {
->> +		u64 size = resource_size(res);
->> +
->> +		if (!size || of_pci_get_addr_flags(res, &flags))
->> +			continue;
->> +
->> +		/* Record the size in the range entry */
->> +		ep->size[0] = upper_32_bits(size);
->> +		ep->size[1] = lower_32_bits(size);
->> +
->> +		/* Record the parent bus address from the resource */
->> +		of_pci_set_address(pdev, ep->parent_addr,
->> +				   pci_bus_address(pdev, first + i),
->> +				   flags, false);
->> +
->> +		/*
->> +		 * For a bridge device, the child address matches the
->> +		 * parent address (including its flags cell).  For an
->> +		 * endpoint device, the (flags) cell contains the BAR
->> +		 * number, and the two address cells are zero.
->> +		 */
-> 
-> The encoding of the 'ranges' property for an Endpoint node is not properly
-> documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
-> of the property is documented, but not the actual encoding. So the driver is the
-> only place where this property gets a proper definition, which is wrong. This is
-> present even before this series, but since this series touches the same code and
-> tries to extend it, it is the high time the property gets a proper
-> documentation.
+Hi,
 
-I agree with you.  The 3-cell "BAR addresses" are clearly different
-from 3-cell PCI addresses, and I think it might have been helpful
-to have had that better documented before I began.
+Rebased onto for-7.5/io_uring and resending as v2 to try to pick this
+back up -- v1 went out back in September and slipped past during 7.4.
 
-So I will take a shot at documenting this address type (and
-the use of a PCI function's BAR number in its first cell) in
-"pci-ep-bus.yaml".
+This adds IORING_OP_COPY_FILE_RANGE, a thin io_uring front end for
+vfs_copy_file_range(). A liburing helper, man page and test are ready
+to follow once the kernel side is settled.
 
-Is there anywhere else you think it should go?  I haven't really
-reviewed this code for a month or so, but if it seems like the
-code is lacking a good description of the format I'll try to
-improve that as well.
+Why not splice: copy_file_range lets the filesystem choose how to copy.
+XFS and Btrfs share extents (reflink); NFS, CIFS and Ceph copy server
+side. IORING_OP_SPLICE needs a pipe on one end, so today's io_uring
+alternative is two linked splices through a pipe, which always moves
+every byte. It has been asked for in liburing issues #831 and #1383.
 
-> Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
-> define the encoding. Especially, how cell 0 should be defined and cells 1/2
-> should be zero.
+4 GiB copy + fsync, virtme-ng guest (relative numbers only):
 
-I'm not sure the last two of three cells is required to be 0x0.
-It makes sense to do that, but it seems to me *someone* might
-have a reason to use a different BAR-relative offset.
+                  this op            two linked splices
+  xfs             0.010 s, 0 MiB     3.17 s, 4+ GiB written
+  btrfs           0.010 s, 0 MiB     2.29 s, 4.0 GiB written
+  ext4            3.27 s             3.22 s   (no reflink; both copy)
 
-(Maybe I'm missing something though--please correct me if that's
-wrong.)
+On loopback NFSv4.2 the copies show up as nfsd COPY operations.
 
-> Nit: While respinning the series, please fix double spaces after full stop in
-> comments.
+Semantics are the syscall's: the SQE is packed like splice, -1 offsets
+use and advance f_pos, and all checks are vfs_copy_file_range()'s, so
+there are no fs/ changes. The length is clamped to MAX_RW_COUNT since
+cqe->res is 32 bits.
 
-These are very old habits and I doubt they'll ever change for me.
-But it's no big deal and I'll do what you ask.
+There's no nonblocking path, so it's always punted to io-wq, like
+splice, fallocate and ftruncate. This is not a throughput win: for
+cheap reflinks it is 1.6x (xfs) and 1.2x (btrfs) slower than a
+synchronous call in my runs, because of the punt.
 
-					-Alex
+The point is what the punt buys a userspace runtime. Thread-per-core
+runtimes (I'm working on glommio) keep a per-shard blocking thread for
+syscalls the ring can't express, and copy_file_range is one of the last
+runtime-internal users of it, so user work queues behind runtime copies.
+Modelling that with 30 queued 16 MiB copies and a probe task:
 
-> - Mani
+                  probe wait, p50     p90
+  thread pool     51-83 ms            52-87 ms
+  this op         28-40 us            45 us - 0.6 ms
+
+Userspace could split its queues instead (Seastar did), but on the ring
+the copy also links with open/fsync/close, completes on the same CQ,
+works with fixed files and can be cancelled: queued copies get
+-ECANCELED, a running byte copy stops early with a short count. One
+caveat: io-wq workers inherit a pinned submitter's CPU mask, which shows
+up as ~3 ms tails, so pinned runtimes want IORING_REGISTER_IOWQ_AFF.
+
+Questions I'd like opinions on:
+
+ 1. Should a short copy break an IOSQE_IO_LINK chain (as read/write/
+    splice do, and as this patch does), or only errors? EOF on the
+    source gives a short count in normal use.
+ 2. audit_skip: set as for the other data transfer ops, since the
+    syscall is in no audit class. Right for an op that can allocate
+    blocks?
+ 3. How should this fit with the thread identity handoff RFC? The issue
+    path works inline or from io-wq unchanged; cheap reflinks look like
+    a good fit for blocking inline issue, long byte copies less so.
+
+Testing: the liburing test passes on xfs, btrfs, ext4, tmpfs and
+NFSv4.2, on release and KASAN+lockdep kernels, and checks error parity
+with copy_file_range(2). No new failures in the liburing suite. Base:
+for-7.5/io_uring at ed5396dbee6e.
+
+AI assistance (Documentation/process/generated-content.rst): v1 (patch,
+test, man page, benchmarks and letter) was drafted with Claude, and the
+v2 rebase and cleanups with Gemini. I reviewed all of it, and I'm
+responsible for it.
+
+---
+Changes in v2:
+- Rebased onto for-7.5/io_uring (ed5396dbee6e).
+- Switched req->flags assignment to io_req_set_flags() per commit
+  33e97a6c6080 ("io_uring: use io_req_{set,clear,switch}_flags()").
+- Dropped local -ERESTARTSYS -> -EINTR mapping (and RFC question #4)
+  now that io_issue_sqe() calls io_fixup_restart_res() on IOU_COMPLETE.
+- Also reject non-zero sqe->__pad2[0] in prep.
+- Dropped Assisted-by tag from the patch commit message per commit
+  1e035297ffda; tool disclosure stays in the cover letter.
+- Link to v1: https://patch.msgid.link/20260927-cfr-rfc-v1-0-5b9ddbe0490f@gmail.com
+
+---
+Henrik Ma Johansson (1):
+      io_uring: add support for copy_file_range
+
+ include/uapi/linux/io_uring.h |  1 +
+ io_uring/opdef.c              | 11 +++++++++
+ io_uring/splice.c             | 57 +++++++++++++++++++++++++++++++++++++++++++
+ io_uring/splice.h             |  3 +++
+ 4 files changed, 72 insertions(+)
+---
+base-commit: ed5396dbee6eee2c1f913d6bf747ba93a252706c
+change-id: 20260927-cfr-rfc-3e136acaf64e
+
+Best regards,
+--  
+Henrik Ma Johansson <dahankzter@gmail.com>
+
 
