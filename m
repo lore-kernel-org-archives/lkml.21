@@ -1,75 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682695;
-	b=z9waH/i+hsPhD2VmvSLLiCaFhJgFNLcfZrBSVKvKd4kwGFgtP+XbOpMrrEMPO5vjjPYP
-	 Ng8eVacAG/XGggIhpcMs4MsFnnmQUg4t8RQlWzBI4cdHo/nbJqZhYCXL9gnyYNKEJR3LS
-	 r07m7HtbqIeeP1GymefToo0rI+z72eFm1xeFOFa18bhIzCjX/+odvvm/uPLL+kM/NPJek
-	 FMER+p7O29z18Z1FuOov1Nb8b+5WxjQV8A4uwWBJT3MWpxWGLmFfOFXrYCxrLPxGspLiT
-	 Qe7vXHngi7Bp1E1QuDr/pSK59wwd+F2vNeCiKj9Iv6PYFsPTUjoDqS3/4OToOa8BWqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682695;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
-	b=vG12JA4H3TzTTGeTqfMWFLO9obZr67bQ3LCIMruVXplU3fMMyTK6gJa/XJOE1LIqguVd
-	 dbmHtpta+ohq4MqNwmu2nvPiYOyKVVMR90dN8VmuvS4D1d7TSgSRztQ0MjAQdjUJMSAAF
-	 sdfyk51cd4rpmdr3+GRpoXZZuvW7H/Fd9fhQVanq7LTN3F7RUUNi/hkvpOb5aUrDhLDCF
-	 o4mK4aO9q280zy6qH7Sl0Fk/GzBkZxR8yYNu7+z5nxKk3lvF52PLuV0dvG3wrUevPukwZ
-	 DHByWfkQrPQWiPV1AC4orzVY9QFeTes60LPyKB8Nc8EPCor2j0I4OtJHp0PyVznY1XA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH75SHXJ;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796682746;
+	b=gwz/G2hcf0gYIUEJkMcEL89RCVkCrH7plm9IwQ67g5preY4kIb6a4NCquIblSO4n434e
+	 9OfV8O4OWt78eNkGhNxjRlKwC1/Xni5ZPUI33s/EKDakqpm/uWyOScpyK3mYvV5n5CvCm
+	 Ze7vN4bkLpks5sPuT3ZwPwDqvk8doumbJvbwg2Lqzek3dvm6+48bJ9zTFE6otOiRaGYS4
+	 8GFyfh+NyieKUMApFwNwhIxyGdTPfCSgYXU17naha372Kq1onuMqfBBQczwg93Dd19jux
+	 i6bes/9dwLBWVxH2eKw0vXs1pqzn+2rm1SiEtaggVfyAPyP9j7fHyjOvlUGt8qHG3BQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682746;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=oXuGWM0Rm0ZSexw7r/wgJgUL+Smdb4Wi1yGBiW7cqw4=;
+	b=JbU36OYgx04fb+kIcNT3tHKKSe4qKCurRdmOy0M8Ka7ycWKO84H/utLxcTbsOqyK6Lif
+	 /n0UbnxiZ+35PN0y22jyLGv+r0C19jBtisaECH/vbVODKFMkSYWEd1/lQdm/3XwP84F5Y
+	 CBgBlsYAAn+h1BebpRNy3TD/x4V0s+YloxdCAW40z6zGhd9T84Kqy26s4Q5fMLLPhsNbU
+	 XuVH8AA/fui68BIt2eSmRRVebCrf4wqn98MNWyLbNEmYfLTcXHlLW4nvcCtFkZA9SrtEf
+	 MFFwBOvm1PkqFbJbMIXGo6SJ8bxoTCkm3lbXhPZ+4TOhbn6xdM1nLOyz5/71U9julbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=iokpp.de;
+	spf=none smtp.mailfrom=iokpp.de;
+	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=b0d6lSPg;
+	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=a9Km3tdh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701AE606A33F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 701AE606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06DDB606A31D;
+	Mon,  7 Dec 2026 22:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06DDB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iokpp.de
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=iokpp.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH75SHXJ
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b63224f15cso2962674a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:31:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796682694; x=1797287494; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
-        b=lH75SHXJRbsDtxZjbtM7c6nqmkMXApJ1pqZYHNbsyG4kuDNUaOmWH8XvMqN99qThMh
-         lAZOX5wbc0WomnRCdAb3qj2J9EYbHlT5oRdS2BMzGl5F/aR6eGZeivIOCmETsi8hbySm
-         pZTd8Q5DX944MYuwC592Ar5HgihIDyXu/65qqYyI/0odfWb0BjK3Wb0kDG6FGHAapcvH
-         EX4HoqSF1yVmRhCJPudlc3SpoupSYwvV0oaWcpWQWWt6Gf8q1kOtsrDCdIsfzwF/UeyE
-         0RDnmrc3wa9//A2GUNOln9ec1lSd96pZT9ur0PO6qwPLXODAptvc4GAXdEOxbAr8sKyA
-         57Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682694; x=1797287494;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
-        b=W3/ycOqztWRsykxlQjU5prMFRYocjuObKIODh4JLiYWbLJgjqtb6vrKPB8zv3XSamA
-         0O6dbjNSQJdsD3uj0gbYR83UJ4EyNJQsq5tTwv0k9XZ6FaOhOKROpVUGekwLxYs1rJfz
-         QWwGHZ4JlicH8PJg7s9jSioq6S5Sqb8OZKTRxJSSGte5lM1Z3/ATOG8UzfcgMQ/tVcAj
-         qyHtiqAnGpQeCHcMJu5AlWeOIuOg6byFPumM2LaTjMrPVyHPU17w3cXKIxzwtXPmbmx5
-         /iVJiR7QeTwD7NYSX5dr3UpgWpM2Kq7ZxfdT3rOVecmnr2HrTxk7ecBYIwbNkWEdwDbn
-         rlCQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCvRc0eoTEVDTGFUXQZD8/u3czQKMQ7I21MhWzdM1UVWJ4Q/lre4EiQbyO4PzLjOpnhk0Bad60O+wtVKE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPQ7pn0rC4H/gL1fzLhQDjShKJ3AAsuKaTokEaxit7vqjLfwyW
-	GD7VkJaIQLeVsYMm9IgYCB+tElK3ei/jzVIuhKy1qXdAGGosDZTAFwjUG9dGYPmls624e88BFAD
-	Em7Un0g==
-X-Received: from pjne2.prod.google.com ([2002:a17:90a:8182:b0:3a5:f1d:43a6])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2f84:b0:3b0:9e42:b67c
- with SMTP id 98e67ed59e1d1-3b5e069b2b6mr11777828a91.61.1796682693682; Mon, 07
- Dec 2026 14:31:33 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:57 -0800
-In-Reply-To: <20261028081658.1228484-1-binbin.wu@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=b0d6lSPg;
+	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=a9Km3tdh
+ARC-Seal: i=1; a=rsa-sha256; t=1796682713; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=rLuFO2HvzeGUsjQ2G/+Ew07xAKZEvJvlnU3u4UMpSIAhuXiIvLS+d5yyQOkaAhnZGZ
+    WCtxTUFDgq0xIh7Kwrbj3s7/lGtx0xOoqwYkq4236Tbz8BadQ2+zw2iRBO8hz/OlmUQy
+    636kR6nEWiyZJ7aeZ2Xp69WlSx70Wo7ViLMkaTYn9UEB/EN3nlawyR8sqR9kQMr2iwJr
+    A4jnX7j0Z8OgQwhEUnxwC5Dv7Lsaffx3KvThGYlEe+ioBAJZtEeHM0Ic5rJn0jz+bV8P
+    iuxlVmDWBW+wDU0ec+PDiNUG8g8ksR+fuUWIrmnrzciVD045DOuJTb2r8Qf6B4h/9R+V
+    bV/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796682713;
+    s=strato-dkim-0002; d=strato.com;
+    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=oXuGWM0Rm0ZSexw7r/wgJgUL+Smdb4Wi1yGBiW7cqw4=;
+    b=aiWxic7S+dmOeLghLtCEX1rkX2qVfyEbFeJS4Fj8XZ6zsgLaD+dm0qUXESYxHnGB90
+    MCTG9IkgUMxeabr7uOoMGvv/Sx/TNMHgTJFQb7q3IzWtEkrjIiEESS/MrRXGVthKGnWy
+    OzHG+gAuVMXjcyi7E/ZEh6/9kbONC1aEtO7Ej+NbK+UonKx99vVg3eFUzJGpeGk1FAj3
+    MEZcKaQNl28DnB37EG0O+fCVjVU06Wfb2yYZhlW3Z1rgztQ96Q9qRi/caaniuJ5HyOAY
+    3KkghVfag5pyqhf4WV2L8E/To99q/tSmBigMCQEaXvljOdZmGQANSmbn3463cqSoi47B
+    Z9Kg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796682713;
+    s=strato-dkim-0002; d=iokpp.de;
+    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=oXuGWM0Rm0ZSexw7r/wgJgUL+Smdb4Wi1yGBiW7cqw4=;
+    b=b0d6lSPgk2aqT1y7/8DKAtQ3g/TTjo9KOmUIzJRRk44yLUflB9eWKfeyrNpY6aSi+h
+    1YzSfUjuGM7xSD4PUhTcrQW9A0nyhG9/Cd0Get7GXhmJXrRLLeWjWrr4iaUXTAVCbpNx
+    5GB2RPCoy3lLwBCxRBm8VdyMV9BSPtFyRw5vW2zjp1LIbWWmlxAbXBCqZVkmycECAlaQ
+    OJJVL0t9/ZP/i1uRH6ELuQ0tBy4XrlDLFijqcXfbZLPszjzYHjV8kzVoasF1m9cXMG4E
+    H+NmOh9vpeOynS9nK/NpYz1UsniImW/WNx7smSBdU2/eod6aCegEDl341ShhoVcmjCaC
+    kXxw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796682713;
+    s=strato-dkim-0003; d=iokpp.de;
+    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=oXuGWM0Rm0ZSexw7r/wgJgUL+Smdb4Wi1yGBiW7cqw4=;
+    b=a9Km3tdhClG94AnEYBVXFw3Y48aLybx5xALCp28UlEEVLUhbQJuVSvAPEaECzuS/Ae
+    RTWiqRSmgBTQZZA5B+AA==
+X-RZG-AUTH: ":LmkFe0i9dN8c2t4QQyGBB/NDXvjDB6pBSe9tgBDSDt0V0zNriHg+YfT0rGaTpIu+qOOHzSpF788TLKi6ad1ylsugSEqBqKw="
+Received: from p200300c5872329e6326c119b3fd629b0.dip0.t-ipconnect.de
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id z831ad2B7MVqRdi
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Mon, 7 Dec 2026 23:31:52 +0100 (CET)
+Message-ID: <e8aa089030931b5678cbae3790b19db603c12a04.camel@iokpp.de>
+Subject: Re: [PATCH 2/2] scsi: ufs: core: Support multi-run FOM averaging
+ during TX EQTR
+From: Bean Huo <beanhuo@iokpp.de>
+To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
+ <huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, Bart Van
+ Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Stanley Jhu
+ <stanleyjhu@google.com>,  "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+ <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, Peter Wang
+ <peter.wang@mediatek.com>,  linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 23:31:52 +0100
+In-Reply-To: <20261204114249.2115343-3-powenkao@google.com>
+References: <20261204114249.2115343-1-powenkao@google.com>
+	 <20261204114249.2115343-3-powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+User-Agent: Evolution 3.44.4-0ubuntu2.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,42 +110,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261028081658.1228484-1-binbin.wu@linux.intel.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668144171.60654.5032182419150192690.b4-ty@b4>
-Subject: Re: [PATCH v6 0/4] KVM: TDX: Validate directly configurable CPUID bits
-From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Binbin Wu <binbin.wu@linux.intel.com>
-Cc: pbonzini@redhat.com, dave.hansen@linux.intel.com, 
-	andrew.cooper3@citrix.com, nik.borisov@suse.com, kas@kernel.org, 
-	rick.p.edgecombe@intel.com, xiaoyao.li@intel.com, chao.gao@intel.com, 
-	tony.lindgren@linux.intel.com, kishen.maloor@intel.com, dedekind1@gmail.com
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-On Wed, 28 Oct 2026 16:16:53 +0800, Binbin Wu wrote:
-> This is a quick respin of the TDX CPUID validation series (v5 [1]) to
-> address Rick's changelog comments [2] and to rebase on top of Sean's TDX
-> CPUID fixes series [3], which this series depends on.  Also, patch 4 now
-> ignores the index for non-indexed CPUID functions when looking up the
-> allowlist, as userspace isn't required to zero it.
-> 
-> I think this version is in good shape.  If there are no further concerns,
-> I'd appreciate it if this could be considered for queueing.
-> 
-> [...]
+T24gRnJpLCAyMDI2LTEyLTA0IGF0IDE5OjQyICswODAwLCBQby1XZW4gS2FvIHdyb3RlOgo+ICsK
+PiArc3RhdGljIHZvaWQgdWZzaGNkX2ZpbmFsaXplX3R4X2VxdHJfZm9tKHN0cnVjdCB0eF9lcXRy
+X2l0ZXIgKml0ZXIsCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGNvbnN0IHN0cnVjdCB0eF9lcXRy
+X2ZvbV9hY2N1bSAqYWNjdW0sCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGludCBudW1fbGFuZXMs
+IHVuc2lnbmVkIGludAo+IG1lYXNfbG9vcHMpCj4gK3sKPiArwqDCoMKgwqDCoMKgwqBpbnQgbGFu
+ZTsKPiArCj4gK8KgwqDCoMKgwqDCoMKgaWYgKCFpdGVyLT5pc191cGRhdGVkKQo+ICvCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm47Cj4gKwo+ICvCoMKgwqDCoMKgwqDCoGZvciAo
+bGFuZSA9IDA7IGxhbmUgPCBudW1fbGFuZXM7IGxhbmUrKykgewo+ICvCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqAvKgo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgKiBSZXNv
+bHZlIDUwLzUwIHRpZXMgdG8gcHJlLWNvZGluZyBlbmFibGVkIHRvIGJldHRlciBwcm90ZWN0Cj4g
+K8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAqIG1hcmdpbmFsIGxpbmtzIGFnYWluc3Qg
+REZFIGJ1cnN0LWVycm9yIHByb3BhZ2F0aW9uLiBUaWVzCj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoCAqIGNhbm5vdCBvY2N1ciB3aGVuIG1lYXNfbG9vcHMgaXMgb2RkLgo+ICvCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgKi8KPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgYm9vbCBwcmVjb2RlX2VuID0gYWNjdW0tPnByZWNvZGVfY250W2xhbmVdICogMiA+PSBt
+ZWFzX2xvb3BzOwoKClVGU0hDSSA1LjAgKEpFU0QyMjNHKSBzZWN0aW9uIDcuNiwgc3RlcCA4IHNh
+eXM6CgoiQ2hlY2sgVUZTIEhvc3QgUlhfRk9NWzddIGZvciBlYWNoIGFjdGl2ZSBsYW5lOyBvbmx5
+IGZvciB0aGUgbGFuZXMgb24gd2hpY2ggVUZTCkhvc3QgbmVlZHMgdG8gZW5hYmxlIFByZS1Db2Rp
+bmcgKFJYX0ZPTVs3XSBpcyBzZXQpLCBIb3N0IFNvZnR3YXJlIHNob3VsZCBzZXQKUHJlQ29kZUVu
+IGZvciBSWCBpbiBVRlMgSG9zdCBQQV9QcmVDb2RlRW4gYXR0cmlidXRlIGFuZCBQcmVDb2RlRW4g
+Zm9yIFRYIGluIFVGUwpEZXZpY2UgUEFfUHJlQ29kZUVuIGF0dHJpYnV0ZS4iCgpTbyB3aGVuIFJY
+X0ZPTVs3XSBpcyBzZXQsIHRoZSByZWNlaXZlciBuZWVkcyBwcmUtY29kaW5nLgoKd2l0aCB0aGlz
+IHBhdGNoLCBwcmUtY29kaW5nIGlzIGVuYWJsZWQgb25seSBpZiBSWF9GT01bN10gaXMgc2V0IGlu
+IGF0IGxlYXN0IGhhbGYKb2YgdGhlIHJ1bnMuIEZvciBleGFtcGxlLCB3aXRoIDUgcnVucywgaWYg
+UlhfRk9NWzddIGlzIHNldCBpbiAyIHJ1bnMsIHByZS1jb2RpbmcKaXMgbm90IGVuYWJsZWQuIEJ1
+dCBpbiB0aG9zZSAyIHJ1bnMsIHRoZSByZWNlaXZlciBzYWlkIGl0IG5lZWRzIHByZS1jb2Rpbmcu
+CgpzaG91bGQgUHJlLUNvZGluZyBiZSBlbmFibGVkIGlmIFJYX0ZPTVs3XSBpcyBzZXQgaW4gYW55
+IHJ1bj8KCgo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1OCBhdmdfZm9tID0gKHU4
+KShhY2N1bS0+Zm9tX3N1bVtsYW5lXSAvIG1lYXNfbG9vcHMpOwo+ICsKPiArwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgaXRlci0+Zm9tW2xhbmVdID0gKGF2Z19mb20gJiBSWF9GT01fVkFM
+VUVfTUFTSykgfAoKdGhpcyBtYXNrIGlzIG5vdCBuZWVkZWQuIHVmc2hjZF9hY2N1bXVsYXRlX3R4
+X2VxdHJfZm9tKCkgYWxyZWFkeSBtYXNrcyBlYWNoCnZhbHVlIHdpdGggUlhfRk9NX1ZBTFVFX01B
+U0ssIHNvIGVhY2ggdmFsdWUgaXMgMC4uMTI3LCBhbmQgdGhlbiB0aGFuIGF2ZXJhZ2Ugb2YKdGhl
+c2UgdmFsdWVzIGlzIGFsc28gMH4xMjcuIHJpZ2h0PyAgVGhpcyBjb3VsZCBiZToKCglpdGVyLT5m
+b21bbGFuZV0gPSBhdmdfZm9tIHwgKHByZWNvZGVfZW4gPyBSWF9GT01fUFJFQ09ESU5HX0VOX0JJ
+VCA6IDApOwoKCgoKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAocHJlY29kZV9lbiA/IFJYX0ZPTV9QUkVDT0RJTkdfRU5f
+QklUIDogMCk7Cj4gK8KgwqDCoMKgwqDCoMKgfQo+ICt9Cj4gKwoKCktpbmQgcmVnYXJkcywgCkJl
+YW4K
 
-Applied to kvm-x86 vmx, thanks!
-
-[1/4] KVM: TDX: Track configurable CPUID bits allowed by KVM
-      https://github.com/kvm-x86/linux/commit/9bfd44e712a1
-[2/4] KVM: TDX: Add CORE_CAPABILITIES to the allowlist
-      https://github.com/kvm-x86/linux/commit/55bab3ad2ff0
-[3/4] KVM: TDX: Report only KVM-allowed CPUID bits in KVM_TDX_CAPABILITIES
-      https://github.com/kvm-x86/linux/commit/388881d55050
-[4/4] KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM
-      https://github.com/kvm-x86/linux/commit/7bdbbe4fdda0
-
---
-https://github.com/kvm-x86/linux/tree/next
