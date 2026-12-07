@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646816;
-	b=Gmaide2KpEGub+J+lRROF56ABrpv6JRblcTmrT4hOLbgexh7jy2zuFnrG5FGjrLU6bCP
-	 c4SOTMJWnY59SFVT4l4yiq0QsN0fo4yaNSRh6tWrCCp845nSsi9g2RgbA5v/P5u7p3BUM
-	 d2j6yZeR9ie/XVC0pyRhndamXIEgVJbiKKD94Ywq9LuTqy9aqqeN2y4WiPjO/8Qhgvjbm
-	 UkZgHHoeXYek5grLItWePePp4XxedRIDXgE1kfKFo5LYqwysHCcU88ILAGRgzFahv6E5e
-	 ++E6y7NBrimlRXHhXT9cYk73nfAd2SP25qiEVMKL1Taulg4D7Gy0jj9JN0iO5p1dCXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646816;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=b/HhJ/mK0N3+dlB5Am1eF+85IUhl92Bs82eSTCH7jtU=;
-	b=kxf+O/1e4jWuNH5nt7s9aMPLuPu2SOuZAWYaKnf9F2R73MmP/5KafF+4ZMlGhSlAJRJ2
-	 ZQyURpg+4opkPcnhmVmZecDmIQhXwrEBFQIwGrq8Cjr7Xg8OR2vTTDiN19UK1iBN+N6My
-	 3GvcCZdKpYRlC8jR7zQZwyZ//opr1c28wj+OFrdcpQLp5eiq5V/MloHiEkqIVhbQLtjPV
-	 0hhyeK/A6m/Tw+dU7NFQCzWeqjYnwoNk/0NQciI59ZaEWruKzIWgsOvGd6+K794StX0lv
-	 sDuKhhU8w35prl0pjvplXnNcxOG/XCF/zJWGtMe+2UgR4/J7D7tMaY86H5JYaYdgTbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796646848;
+	b=kwtiZpeLTXJa5RF6e4KhPDNZNLMsfaZSIq5vqismxr7DjSd49KkrH4TOwdo4hrVcf15r
+	 f0LKMhOGwUZnn5BYwsA8aAGbDClRyfGzI5yeqLSes2ncIjiB/0P+mPCUsmGqy5/jX09Xh
+	 13269B0e1g5r6v1nPmqZruKM23TTHmDOXsyDdUTPLNZ4DdI1HSUd96HHE1DSBG5iTlNJi
+	 //ZM2P1gi9+VVlg34NSF+A3JOD50NIXLsq1SgkCn4pn20meWzIhdP8NOdALuNEhnNBjke
+	 RRFv9UpaP6N880u/N6G9p4U5eBARBmJho55sW01eV8p+I7+o7sUEI0uJ6G7dVN/DzNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646848;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Message-ID:In-Reply-To:
+	 References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=uboRmUpXtTUq8z1UzVIFn6/aWYRQIQeNtMOwwKCovU4=;
+	b=1YGYa/JDzRnP699qjl3SMowNMpZN+3/p5zHexNSHpjS66KrOPFcXUq2bP+A7rPfPK6Ty
+	 nkyDlGhsN7IKAZVeKe48RmY6RaUjtAJ1lofQpWr557rQu1gTEWL0Zzh+HiuZtZt+Y+pLa
+	 +omugI/fGrOl1Nw8NK+lgtNw5eGELxTV6eraGr+UDt8zpQW9Yx7kDdAME+1JvSbhGsbyi
+	 Lx0opkf+qOllG6jPxYzsMEu3cabtAYkD82INydBtljt9sTP7QygCBZJyXmvtdw53u+y2A
+	 XUBJ+4LMTNCHaiKsKHcsHjtXRnutculkErRAEyp4vMonQZmiTkTaAQJSNtq4iKk8B2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=sakurapi.org;
+	spf=pass smtp.mailfrom=sakurapi.org;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
+Received: from sender5-of-o50.zoho.com (sender5-of-o50.zoho.com [165.173.182.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932E2606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932E2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-4b6c84feb67so2977887fac.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:33:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646815; x=1797251615;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b/HhJ/mK0N3+dlB5Am1eF+85IUhl92Bs82eSTCH7jtU=;
-        b=pVnQfQYYe1OmDh7o9UrVAYdCfk3B57lc+VCnGoOk1Lxv+Xen7wDgtiqB1LRNXPU/a1
-         IhjGZOGxktKhZwykrQpdtbwGAQc/TiTgzUo//0oND04vWvBJRS1YRWKCCj5PjcbA1ywV
-         vADXlVLqOZoK280Q8UnZn0c9BDHL21sjV+1KHAGdLEbyFVSqhCkrxmF0Cxed4OPny95y
-         wb6CTJNVXaejWMO6BXtUoM2IRl4rxRjlRHDRS/Oly2/PKeQHxfZsxGy0WPwxUdmCuyyV
-         aYgu3qK1ES0I5OQlusNQMPaZLW01kkM49LgtPPeXl32OkDPoLggkJGeKzGN3GLI8tvzI
-         nMeg==
-X-Forwarded-Encrypted: i=1; AL+hErG3NvZbEn6yr851F/JWwMdNTbSUId92SPBKXexfoT6/LegTDaDAx4IkmGAVQdLQaAa68ra9lb6M6s7Sxe8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pvDaRBs99Fud74Y8dGP9WvS8WRE4POOMhk1ZObdSuuJqG3GJu
-	xPHjPXySs62nbHyAyWKZ0q2i1aK+zfnkspXtbQoptcU3RJXAxyFgdvjK7MgB9vYrSX5oltDIlqm
-	JGFK1s8tzTuNkiS3Cyit+FlxFW7D92IifptshVCMSWNAGtUrfyHzD3C2qfVQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A45606A31F;
+	Mon,  7 Dec 2026 12:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2A45606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sakurapi.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakurapi.org
+ARC-Seal: i=1; a=rsa-sha256; t=1796646829; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=O8242DLIpNdjm7PnzTgK1Z1ut7irveEvN9whY+Q+r9d/8vvgvX5YrqYU92PFetThqFNgTMFOmICLCLQMRWmDulz17TCEJlAJPWcYyf6HXufaGJLX5ZB8Me9qd0m9Tp7kHCl3FVdFpsJCrKaAoRzF/qjVHh5FPVyxYi+9+5qRRRc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796646829; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=uboRmUpXtTUq8z1UzVIFn6/aWYRQIQeNtMOwwKCovU4=; 
+	b=HW1o4s1VI5SHogl2z8TmugySk26AVhEZPGvgFrlYkx19MW/y+QG1JMT78q9Y4S/zs0HzlbkOrEMHtZmgHTo+EbdDBisqB2qFGhBtQuLl/zeOu5zPmcEe3QN0AmNsU4gj6WHNdsIdw6fyBH0l1pYmUFprX2h6u72IVnU9gwnszsY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	spf=pass  smtp.mailfrom=thesnowfield@sakurapi.org;
+	dmarc=pass header.from=<thesnowfield@sakurapi.org>
+Received: from mail.zoho.com by mx.zohomail.com
+	with SMTP id 1796646827576133.77591268560423; Mon, 7 Dec 2026 04:33:47 -0800 (PST)
+Date: Mon, 07 Dec 2026 20:33:47 +0800
+From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+To: "Chaoyi Chen" <chaoyi.chen@rock-chips.com>
+Cc: "Sandy Huang" <hjc@rock-chips.com>, "Heiko Stuebner" <heiko@sntech.de>,
+	"Andy Yan" <andyshrk@163.com>, "Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Conor Dooley" <conor+dt@kernel.org>,
+	"Damon Ding" <damon.ding@rock-chips.com>,
+	"Yuanpai Zhang" <ssp97@sakurapi.org>,
+	"dri-devel" <dri-devel@lists.freedesktop.org>,
+	"devicetree" <devicetree@vger.kernel.org>,
+	"linux-rockchip" <linux-rockchip@lists.infradead.org>,
+	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>,
+	"linux-kernel" <linux-kernel@vger.kernel.org>
+Message-ID: <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
+In-Reply-To: <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
+References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org> <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org> <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
+Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,50 +69,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6f8d:b0:57e:9c9d:d3d9 with SMTP id
- 5614622812f47-57f205a3956mr9151922b6e.12.1796646815660; Mon, 07 Dec 2026
- 04:33:35 -0800 (PST)
-Date: Mon, 07 Dec 2026 04:33:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b16a79f.fe9f304b.d2479.019b.GAE@google.com>
-Subject: [syzbot] Monthly bluetooth report (Dec 2026)
-From: syzbot <syzbot+list286517d074c486ab0bee@syzkaller.appspotmail.com>
-To: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	luiz.dentz@gmail.com, marcel@holtmann.org, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-Hello bluetooth maintainers/developers,
+Hi Chaoyi,
 
-This is a 31-day syzbot report for the bluetooth subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/bluetooth
+Thanks for the review.
 
-During the period, 1 new issues were detected and 3 were fixed.
-In total, 14 issues are still open and 120 have already been fixed.
-There are also 4 low-priority issues.
+1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revision 1.1, Aug. 2018),
+although other sections of the datasheet/TRM mention 1080p.
 
-Some of the still happening issues:
+Since there seems to be an inconsistency in the documentation,
+could you confirm whether the RK3308 VOP hardware actually supports up to 1920x1080?
 
-Ref Crashes Repro Title
-<1> 10126   Yes   WARNING in call_timer_fn
-                  https://syzkaller.appspot.com/bug?extid=6fb78d577e89e69602f9
-<2> 5167    Yes   INFO: task hung in synchronize_rcu (4)
-                  https://syzkaller.appspot.com/bug?extid=222aa26d0a5dbc2e84fe
-<3> 193     Yes   kernel panic: kernel: panic_on_warn set ... (3)
-                  https://syzkaller.appspot.com/bug?extid=fe5ea83cdd7fc263f452
-<4> 57      No    possible deadlock in rfcomm_run
-                  https://syzkaller.appspot.com/bug?extid=0adf2aef8ca78b84c4df
+If 1920x1080 is the actual the limit, I will update to 1920x1080 in v2.
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Best regards,
+Chiyuki
 
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
 
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+To: <thesnowfield@sakurapi.org>
+Cc: "Sandy Huang"<hjc@rock-chips.com>, "Heiko Stuebner"<heiko@sntech.de>, "Andy Yan"<andyshrk@163.com>, "Rob Herring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yuanpai Zhang"<ssp97@sakurapi.org>, <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, <linux-rockchip@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Date: Mon, 07 Dec 2026 10:12:05 +0800
+Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
 
-You may send multiple commands in a single email message.
+ > Hi, 
+ >  
+ > On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote: 
+ > > From: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
+ > > 
+ > > Add VOP support for the Rockchip RK3308 SoC: 
+ > > - Internal RGB LCDC output interface. 
+ > > - WIN0 (primary, with scaling) and WIN1 (cursor) planes. 
+ > > - Max output resolution of 1280x800. 
+ >  
+ > Why? I think the maximum resolution should be 1920x1080. 
+ >  
+ > > 
+ > > Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org> 
+ > > Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org> 
+ > > Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
+ > > --- 
+ > >  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++ 
+ > >  1 file changed, 40 insertions(+) 
+ > > 
+ > > diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+ > > index 72301e0a3..ebafdae4d 100644 
+ > > --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+ > > +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
+ > > @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = { 
+ > >      .max_output = { 1280, 1280 }, 
+ > >  }; 
+ > > 
+ > > +static const struct vop_output rk3308_output = { 
+ > > +    .rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0), 
+ > > +    .rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1), 
+ > > +    .rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2), 
+ > > +}; 
+ > > + 
+ > > +static const struct vop_common rk3308_common = { 
+ > > +    .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
+ > > +    .cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0), 
+ > > +    .dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14), 
+ > > +    .dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8), 
+ > > +    .dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7), 
+ > > +    .dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6), 
+ > > +    .dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2), 
+ > > +    .dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5), 
+ > > +    .gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0), 
+ > > +    .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
+ > > +}; 
+ > > + 
+ > > +static const struct vop_win_data rk3308_vop_win_data[] = { 
+ > > +    { .base = 0x00, .phy = &px30_win0_data, 
+ > > +      .type = DRM_PLANE_TYPE_PRIMARY }, 
+ > > +    { .base = 0x00, .phy = &px30_win1_data, 
+ > > +      .type = DRM_PLANE_TYPE_CURSOR }, 
+ > > +}; 
+ > > + 
+ > > +static const struct vop_data rk3308_vop = { 
+ > > +    .version = VOP_VERSION(2, 7), 
+ > > +    .feature = VOP_FEATURE_INTERNAL_RGB, 
+ > > +    .intr = &px30_intr, 
+ > > +    .common = &rk3308_common, 
+ > > +    .modeset = &px30_modeset, 
+ > > +    .output = &rk3308_output, 
+ > > +    .win = rk3308_vop_win_data, 
+ > > +    .win_size = ARRAY_SIZE(rk3308_vop_win_data), 
+ > > +    .max_output = { 1280, 800 }, 
+ > > +}; 
+ > > + 
+ > >  static const struct vop_common rv1126_common = { 
+ > >      .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
+ > >      .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
+ > > @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = { 
+ > >        .data = &rk3188_vop }, 
+ > >      { .compatible = "rockchip,rk3288-vop", 
+ > >        .data = &rk3288_vop }, 
+ > > +    { .compatible = "rockchip,rk3308-vop", 
+ > > +      .data = &rk3308_vop }, 
+ > >      { .compatible = "rockchip,rk3368-vop", 
+ > >        .data = &rk3368_vop }, 
+ > >      { .compatible = "rockchip,rk3366-vop", 
+ > > 
+ >  
+ > -- 
+ > Best, 
+ > Chaoyi 
+ >  
+ > 
+
+
