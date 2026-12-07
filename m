@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686118;
-	b=MZ09Q5ZB62Ktrucs8iFI/j5hEfuHzi/uktPw3bYSehinUGJiPTeoJHhJg1FP4c03FI/E
-	 YkAV/vXcBF16yW5RPlIXaTCDTNVhRXKg1G4Dv4hRXM14pPL362OyHdww8j1GoHUw0XnO0
-	 LBDSoU0uxUQ0mQb3Tt2yLkrhQzZYwax2WF3Ki75mzu8Pv1LnfvRjTiIuvChil/SaWpkm+
-	 9pPvL9sEAbCdCGj37XiQiMIz7JoFcB7bQyxDGfz/ljmF8eKFPxL1nX6NfbLaaZvT5WsDt
-	 vz+kCuBDgaEJaHnPxHqL9KROSGS+qpfWBjJU7ayaxzI3OhIL5HyDkWb9E/Qwo3c3azg==
+	t=1796686209;
+	b=0dwxyQZSv1ic340DtoWj+byjy2gPox/MCfMQKjPBBJ4k4cjLnS3iUMSLNjZ3X2apqTW0
+	 z8rT36LP0E9oi58zdQMulXBbvLhgUHceNrWzspC3YEiRV7NJhrswHh3ti5v2+6Jemv82m
+	 w2esGBNkPILn5myK0DrLYW/y1DdwRIxkWyRjjq+75emRW1FWnKehbEuPCvISe+aEalml5
+	 uuQTESDJzfb1tL5RT+fIjD+HAszkCaJZ9k3JhWFjiLlQ/2swk6CqaKKFJ8dWzwLFKeYQ9
+	 uMWv6SzPfiSsfQLVUrPc8VJFlvAFvcKfoJrsfOLfBmxa9fWm5keZgqw4J2UU8PnrYmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686118;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rAQ0NhiTmBCudPJ9rIW2btsZr4Gaq4wHTKgBYny9XdY=;
-	b=N18MKY1M1rVctGijfXEQnCfD7H4mt05uyys+ufb0xOgIQGt2thHvHYuoxYcbFrFjiGQQ
-	 LguaBjDlm62+jxFlsbB7BQeMxTnW3NAWD7vrVTH01OOxx/RBsVMD8dEqpho8K7iZYOVwl
-	 JnZzW6dwG1gcNIU/4WzFQsvIoooM/iMNwrfN1aMwI90oHYEbdCnimGp4KDAlxhk93H9A3
-	 n+1DvvtNShitf8Wach0et81qt1dByljW0fr0vOdXHC9JmmTuXVgM//G6R50/R1tvnV8WW
-	 CV5npQvaaWFn+p2nCEjdeHVJJeggFUyoYsaXosHfhEDzo+JbcXfvSUqEmUCpXgkNUag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
+	b=FffScsOIbpYXlVcapP7Fre/jVPuQnl3v8EQFhIRkS4ldpNURASlb1hSNWeIcVXOZ47KD
+	 PtSYNAMVyqM1cvwQe1Ie9JWbBdmaydQovs3GEZ3a1KdhJjq0ArrTuNZaJXLRBq09i4/yX
+	 xjAnhXgvqku89dBExn5gaJkL8Its3xqOtzIrw8IyhTSgqjpehdEKOIPoZgF3jaGgpqhuS
+	 G+YK1+pDWImXiMzclP8JCChQuTSzRRHXt+tJBzwhFGXM+CVbl48pyCHNzAxi14kO/xAB1
+	 MAA3idm+dvE4lxhJ6ZpfSg2FaHEzlJ4xlaERkr/LmLFpTTTcXPtVFOexQG2jtS7koRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ik2Ir4pi;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA0D606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA0D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650AA606A330;
+	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ik2Ir4pi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796686118; x=1828222118;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=rAQ0NhiTmBCudPJ9rIW2btsZr4Gaq4wHTKgBYny9XdY=;
-  b=Ik2Ir4pirDq0CS+JKaSfpvqn11cg4aA0BvUq/0B8QVOl+LCFThLsfSGL
-   aSxX7Ry15eO+mLuicnP9WetRMh/XcEtnyFc0++9KABUrwEbshsL5HBQxq
-   9x2sl3RtW47CDgPHXgmTk9RzcRL9b3CXUNJz39jYL8SI2d1xOygCCfqKa
-   KY2xSukeA/naJpG8AL0shMudUO59MvNksECf7u6xlM0xJ0qM2CSdLMEQ4
-   D22lekV6RFxOMn8O+jG+2jkkj6vxMrESBf+SCiNMJW6DFe5cQgG7SOmkc
-   34yG8IA2Iry2nRfC3FzanFAmd9mKtxGngPt0r/iEQcwS24jgW5PMrYOci
-   A==;
-X-CSE-ConnectionGUID: 71RvrcyhRjS0uE2/ItiLcA==
-X-CSE-MsgGUID: Q9TqCbvETmqyKs5E2Tki0A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5635262"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5635262"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:28:37 -0800
-X-CSE-ConnectionGUID: EMqToZ6kROav+h9a94InqA==
-X-CSE-MsgGUID: lpo+NSvOSpy3sX7T4lZJoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14948127"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:28:36 -0800
-Message-ID: <f4380fcc-ff07-47ab-b34f-b8af4f0ee767@linux.intel.com>
-Date: Tue, 8 Dec 2026 07:28:33 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261FF1F00936;
+	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796686209;
+	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=nL8nzvDRacIqIjq7jxvHysDdFjQ8VxHaofHTWJ7eSH0vbT4MO16mH0+cImSMEailQ
+	 WRpjmZWnwlCgrB8KVTqiaMEnrxPAvnt/zMxdH+z9kvl6lj5sn0WdKXGBzKFqKyBWQ6
+	 6SYAWoZxie3oYwhXT5pFyQtNiigUxNBWCIqRYcbrLgaobepQ8O6Mu5oGCl/Xwnrk2w
+	 Jp0j6eXAoaYe6fQ1fA+5KDdPVYX0Z8nZkz/1wdxs+UmbTm5tfH0Iq9zHz4waQqqBLp
+	 84IGUtPLd37WZafEqocX2VKhu+GNSFed7DjmJiBGNsVHsmCEZ5mFOGyHfkY305PFnl
+	 bC/ewJQJvBnOw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA3E3800455;
+	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,34 +53,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Elkin Cruz <elkin@google.com>,
- Ahmed Abdelfattah <me@ahmedabdelfattah.dev>,
- Runyu Xiao <runyu.xiao@seu.edu.cn>, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/7] iommu/vt-d: Set up scalable mode context entries for
- DMA aliases
-To: Joerg Roedel <joro@8bytes.org>
-References: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
- <20261207063418.2193300-3-baolu.lu@linux.intel.com>
- <6daefcdf-7b16-480c-b650-70ab3d0bc45f@linux.intel.com>
- <axZiiaVsQr4TJRRH@8bytes.org>
- <c1f6ecef-1fae-473e-ba98-584409bfc32a@linux.intel.com>
- <axZrNOie95viMVPz@8bytes.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <axZrNOie95viMVPz@8bytes.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v7 0/9] psp,
+ tls: don't send offloaded contents in cleartext
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 23:30:07 +0000
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+In-Reply-To: <20261124010601.3995693-1-toddfreed@meta.com>
+To: Todd Bert Freed <toddfreed@meta.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+ bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dsahern@kernel.org, dtatulea@nvidia.com,
+ edumazet@kernel.org, idosch@nvidia.com, kuba@kernel.org,
+ john.fastabend@gmail.com, leon@kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, pabeni@redhat.com, raeds@nvidia.com,
+ rrameshbabu@nvidia.com, sd@queasysnail.net, saeedm@nvidia.com,
+ shuah@kernel.org, horms@kernel.org, tariqt@nvidia.com, weiwan@google.com,
+ willemdebruijn.kernel@gmail.com
 
-On 12/7/2026 4:16 PM, Joerg Roedel wrote:
-> On Mon, Dec 07, 2026 at 03:43:07PM +0800, Baolu Lu wrote:
->> Not needed. This is a pre-existing issue, and we still need some time to
->> discuss it before merging.
-> Alright, these changes are now applied. Please send me the fix as soon as it is
-> ready.
+Hello:
 
-Sure. Thank you!
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Thanks,
-baolu
+On Mon, 23 Nov 2026 17:05:52 -0800 you wrote:
+> While working on adding support for socket-less PSP associations, I
+> noticed the case of IPv6 extension headers was not being handled
+> properly for PSP packets. It will be relevant with that series, because
+> it adds UDP support, for which the inner packet needs to be inspected
+> to set the PSP nexthdr.
+> 
+> That led me to various other ways the encryption offload path could
+> transmit packets unencrypted.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v7,1/9] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
+    https://git.kernel.org/netdev/net/c/bfc41dd2f61c
+  - [net,v7,2/9] psp: don't encapsulate ipv6 packets with extension headers
+    https://git.kernel.org/netdev/net/c/ad1ce01d218a
+  - [net,v7,3/9] net: don't fragment decrypted skbs
+    https://git.kernel.org/netdev/net/c/7a4b2f431908
+  - [net,v7,4/9] ipv4: icmp: don't quote decrypted payload in icmp errors
+    https://git.kernel.org/netdev/net/c/098c4ae912cd
+  - [net,v7,5/9] ipv6: icmpv6: don't quote decrypted payload in icmpv6 errors
+    https://git.kernel.org/netdev/net/c/b9fe7a5d3164
+  - [net,v7,6/9] ipv6: don't send redirects for decrypted skbs
+    https://git.kernel.org/netdev/net/c/2cca0ee2bc1f
+  - [net,v7,7/9] selftests: drv-net: psp: test ipv6 tcp socket with extension headers
+    https://git.kernel.org/netdev/net/c/4eafd2d7241b
+  - [net,v7,8/9] selftests: drv-net: psp: test that ipv4 psp packets aren't fragmented
+    https://git.kernel.org/netdev/net/c/63cf85c4aa0b
+  - [net,v7,9/9] net/mlx5e: psp: tso: replace only the length in checksum seed
+    https://git.kernel.org/netdev/net/c/2e45e2a99a7e
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
