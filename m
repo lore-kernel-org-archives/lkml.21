@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796663818;
-	b=3mb8wkloVGmKRMzk3/LFaBPJJfyYoN/O6oYBSwWrFCfp7isodYUb/ww0o7GRlAMa3Hij
-	 h6fed4GV1xYTh1HvhkKjlOuBRBCojXikA9MuQyK1etO6Jhz8dzzF1Lh4PU763SB79QX93
-	 6l2GL3ZG5exJcZXZZjA5X/5M2XpR/xFs++3Qz9a0dHLDJyDulJG/40yHSHBde/r31lTWs
-	 qQnWeY4cDO3+9o8u/4uFe7UkfBcU1KdWcWykvf/xLTCPQj2Nh7BO1pCNGJC5j3L19KM97
-	 DJxPXGhgzVJ1MkAGawO9T7zldIzMhAj5d3jGd+5T1gqQl9NkeSePPNbfBMyG4OMjyRQ==
+	t=1796663831;
+	b=JYQG/0RyPExNuI/GlNvEHePA473aqXSZRCA9c/N5hFBYvZmRh9B8b5gLbeH5FbPQnZ41
+	 JOLAYy5rJrxqVhXYhMgLg6hBzwo1l8mf/N/nv2z34ijFhkOHFRV0dJQMfbSSqpG+gd4GH
+	 Fke3w9+CO2GUjomy3XDtkrg53VVU4SXsKcJ9nv4fhQL2TWEqPoaqtTcLjlcN8u0kD2hcM
+	 SCowX+O+PSQRUoroylmk53gqt0X6AjNEjnkLVRnPwPQZOA0nhOYjBWiy6Oaq5c0X41cAh
+	 1yKw6FCeJkMF7yPwtVkDGprf2b7eUPESYX9kBJM3KUXoe0H8In55LV6BSQc5z11LWpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663818;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=liiGk/hNN/rIRe5cJbGKhXPN4QuYlRJ28hyVXZpCBz0=;
-	b=Nf9DZMUytX+C7XdGT3HFc5RrZOzd7fcf2ILTJCeSc5SsOlYG1oLODqfw61fucMo4dcT3
-	 EjGabBu+pZTgX4TxNuEZ3FBuzlKg0zXsaL3+jYscmzh1thxNHQAeQrG08dJ/LpeOimNo8
-	 yIzxRl6yyBsGbBDrN10yA+V9fVvl+TrdtZ6FQ51asvLJ2URCGz/qBjRVSzCWdIUNDfEIM
-	 VHDfXtFOhKIOnnzh/aonCoSLSOLpzh1aGvERevMdMk4+Y8sCVD+noxBaypShCZ7yNsYPG
-	 ZGtruO/r1WkW3bpt7zR6PsX4CH2QqbiYuFyuxOd1vpuTUABxXSpYwUTREqHDojC+E4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663831;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+	b=y3sEgpzTA6tROQARM19v/pFnSAeY9uvQjv0I+At4oCD5b8hNCDNVUmHD7Ae6JIqc299Q
+	 Z/gwb5T10j23dcFWZ0CCuTu0iznzUazNegKf9YNMCTcDwwjxIN4jN1TI9dA9xHX2D1BOP
+	 qoBPXOyM6qya1JtxX4CGhuBrpCzHaid0gPJpnp5M+fLjexfgGawthF4YJeQM6+0XgUcEy
+	 N6WS4LTdGhl59xoqktPJun4Dpu0/RLfkXyT3GdcbA5qeWHEfPO2arYxed6VoNzLoNu8+T
+	 CeJsA7HugufMB1l2QCokXAOxRpR+Ws0LhWj4xlM5+jsLnjSX3kjfvyJFICNNODEHeiA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=FS9gjpkF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="qFz/4w6G";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5810606A333;
-	Mon,  7 Dec 2026 17:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5810606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C232C606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C232C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=FS9gjpkF
-ARC-Seal: i=1; a=rsa-sha256; t=1796663791; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=EDddPucmQMiYpCmpk+NcJpO8Y+zknLOEOy7SdTIYloSNa36G7EHFHbznB8Uas38WK6J5Opt3fEI5F7ogeiT+kAE1U7HC3LDDnQ/xprV/45L6lLi+ZN6L+ZVB/HwqrC3CWegFKxv0M987JOpBcnQRiO/k5ZERSwVekjRxRg5Fi60=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796663791; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=liiGk/hNN/rIRe5cJbGKhXPN4QuYlRJ28hyVXZpCBz0=; 
-	b=A3SDc7KO8yV9gS3TbRcdP4BPb5rYHHQthZ7yW0MHtU+jw1ZA/4uJfpFo6WlC4kKdjIz3bDnNXfxwwwCW8O56mlXH3ukhdKMi7c0ze3QNJfN2rZZDDbQS0FFyOGK4/WbuoImFF32an3tvb4KSEC0ZECBG/5rEZRDtgYjcTxd8MRw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=FS9gjpkFtiTnotxGIE33lAoy4B+tF1/Jp13+RuoALLEwbYJkyfPRWEu69cWrlt4trznytu5l7muVJqePtHB5jab9iEqClnZtqguVgj1yCgDlLAesnUj9aPFrwrCxmDIgxiNxgJ/V108zvWXbQul3FA4BjmbTd0g9l+XeUlJK9Mg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=liiGk/hNN/rIRe5cJbGKhXPN4QuYlRJ28hyVXZpCBz0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796663789315675.5481318751454;
-	Mon, 7 Dec 2026 09:16:29 -0800 (PST)
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Date: Mon, 07 Dec 2026 10:16:03 -0700
-Subject: [PATCH v2 1/2] drm/tyr: get preallocated gpuva before mapping
- starts
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qFz/4w6G
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-499f20c7054so1705512fac.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:17:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796663830; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KJm0kp8gX8sX4APDLgDoha4AtVb97Jke/whdM5S6dA9Uq1P9JEMEx8o0bZ+hxjA9if
+         33fOvjNY45IJMROrS2aX0+bVbrw347H/1UEYRK2f9194Zi2nMdBkCknH9kPBsPe44D8x
+         B9SFqQ6za0Tn9639dfrz0ywSAGANxhovrC9kc9Y5qZavnOBQpAczutA7t67QWEjBkFzG
+         BLgrNUXXTFORokxUzdNsX6gmvdfSWXnOM2DvAFeOBad4V6OXmlNYZ2AyLuEvRItndtw1
+         OCVXZVE5iNTIdLQ3rW16B/bgKdlM33WTek/vTxOY5j0OiiWEFrp6OKEYav3dklcH+MNY
+         O8ww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+        fh=ZjsDlTfWR4VaXMBLbwupg/to2e7fnaYWljPG+rP6jb8=;
+        b=eN2q5hDOZHnEYEm1S3zHBgRPNwCkfgyo/5sbdejm2GWu+zD2nppYG2sebv6Rh9b93P
+         7b5JVohQpdr/zuLj1pkQkkqj4doNuldsnK76dPfGP+Pr2xNi+P8o/ujRlm3n315SOZrz
+         S3fmIYM9lrSsEqNGljWBvbDepKCviKCeaRrBIaQf/+Xb+NKTgk+nqeUX6qKgBvLoruSD
+         X2jLhx5fYRWb3dy7dYRFk4Kn2kR3LmwBtBZZt7S4s5sBa3RkHCaMgNgW/tZuR6G/UkAr
+         V1fxZ6dPMx+bW1937Jy611Y//b7pm3rkxcztY/J65LQqKrhMuTSY9sMZoHfYfaR6hJuG
+         Ppag==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796663830; x=1797268630; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+        b=qFz/4w6GWe7HUp0XwOEjM2G1dtMm8eZ2LdceEyRh+Nh0uTPVtsrc7+6tlR+tEZ5y2a
+         Qyi1bhSCYvDAwFHcHTiPGKmWIXhI6zFz//PNHnzRMOzcQ70w9wiIGr4dxL2upeCXKf3q
+         MmDPMMoiC5RKY8JzN1NpL9F9cAA+Fd71nvo3SX59TYxe4y0jdSxeMfonjNvVc60Z1hCT
+         vfh4jdQzuHaVXvNSyC56JJpzHIg4IN/ZKJ9i06O11xa/dAY5WqnoUbzEjPJM3QmyqfcD
+         hjojJteDJndlvtmcktkzGcu8HZpyiyD37FrDfMrv2kbku6dWn0eyp/i5WO1fPNLq8bAo
+         dfUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663830; x=1797268630;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+        b=nyBzsXU4pMTbwHutbqpXr5WvkpTuYjAvBWYgKI4avRdn3793YBNag3UjUVdounIg0z
+         yEVFiJsdFDnj4h09A7v1L/P9N50hm21v5AjnBUBaKdlAYSXHrOj3s7Nh6bNw9etcaf1e
+         CSEdqI8igZJ+RTY1Pipg8xUYjec2ZM+2qBPByj7fwwF3YajzXpAjhjZOSiNU6Yw3D0ep
+         TDh2dYfXMIozj0cUtQi50RLpcL0IEdtdwDAM3aShQbtwUuRez1FbM2BbVJx4xT9WZ5e6
+         Rl3yvEbWVh880mGIZ+AudmV229Y5Qbj6BZK00k2raYQiODlEqy59jN08xSzZngLQRmPS
+         seWA==
+X-Forwarded-Encrypted: i=1; AL+hErGcJuCakhOn4BlUK/d8CUnLAeQuLvDv+1/++rPTeD2WNpOLHKn05cY0+FFM+reExyXf9e7388C1kysPC3A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEad06B9k0bjpSOIzjfLjSXB29yl06bQJi2nhdM791xkfD3ucTy
+	agq0FVSxQL3fYPP3rpg3fgtkwMhagi2MImTZHh9NLVKKU73ZrMFo7LCIfB4uXM8kCpv1xpv2vOL
+	CJuzL7IEHVH9n4R2EMOgJFppTffGmajWq6ERuK+UVznZKHnjeNWUXAr3Q
+X-Gm-Gg: AZFdTZeG1FYz7O6O5Moh8BKyeRx1uSGx46nrCgdZrinBvt74RRZ91WBbQmwyf26fA2q
+	ybGKB4/x7/si91c4QDLKMnbsRaxv1egZZmOOhdm8g51MawiWLzQb4Bu+xIZio6j2uuxfUaGuj0G
+	LYGCmNyc9cw+bCdcXmXihvnj4OsD4hq9ZSJdgrBETXPTLwMY1ZEviiqi+aEinh1XDk6SGLkv+IH
+	yWmVnQ9x894ePFeOpX6cHXR+SF77AyYlpYvy0bEfqkyGOqKdqkpXoDNECck0IvVyXId7ZY1Krny
+	i65PyQW1vkzSIiC6hDiAC9QLWYskLZ7vBPkLVsCENH2EUfYcBzKSzRG0Qp2Fkcm5ogQbcRkOLW0
+	uJRrbCu26klnfA5n2XtLuvln7XM+86hNqxL+ODDwMMBYYbjPtAbiFsXn3W+DO7T//xYBB8ekG99
+	p7OxtXImmNEJntQl+QpXVk3JOzzdc=
+X-Received: by 2002:a05:6870:5d8a:b0:4b6:d9cb:d260 with SMTP id
+ 586e51a60fabf-4e3d7dba12fmr8949342fac.56.1796663829378; Mon, 07 Dec 2026
+ 09:17:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,64 +104,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-b4-mark_failed-v2-1-ff64d4da1553@collabora.com>
-References: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
-In-Reply-To: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Deborah Brouwer <deborah.brouwer@collabora.com>, sunke@kylinos.cn, 
- alvin.sun@linux.dev
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1235;
- i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=x/p0NJkbnPV+WQYtV+8abC/kNvX/50mk5SqI+YMQJx8=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNliL+8qHy43OimcUqy9N1isSeWFpWCs+LdsG52AQpFfS
- 6Kk3pl3lLIwiHExyIopspy1N+oRr3pvpDv/fzPMHFYmkCEMXJwCMJGnygx/OHyuCF/9t2lNkIy3
- 4w1v3Snn7apmqs2yrzjxw+9IZbTHVob/uQsf3H50j4fVRHjZic2nZnx5LD3no3iT3uucdR95722
- QZwIA
-X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
- fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
+References: <20261207115153.2995616-1-lee@kernel.org> <20261207115153.2995616-10-lee@kernel.org>
+In-Reply-To: <20261207115153.2995616-10-lee@kernel.org>
+From: Jacob Moroni <jmoroni@google.com>
+Date: Mon, 7 Dec 2026 12:16:57 -0500
+X-Gm-Features: Aa3M54p29XPI5uX-iy2dOkekhq9Q-3FrO7MysHTfnrqjjlKgnEyiv-UDT_UfsMY
+Message-ID: <CAHYDg1RQuVnXy+UwsqT6fqk8fctT=K2DnZpYqF3cfyqy85=m-g@mail.gmail.com>
+Subject: Re: [PATCH 09/10] RDMA/irdma: Clear pbl_allocated after freeing PBLE
+ on registration error
+To: Lee Jones <lee@kernel.org>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Leon Romanovsky <leon@kernel.org>, Shiraz Saleem <shiraz.saleem@intel.com>, 
+	Sindhu Devale <sindhu.devale@intel.com>, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Currently, it is possible for a page table mapping to succeed, while the
-call to obtain a preallocated gpuva could fail, so that an error is
-returned before gpuvm is updated with the new mapping.
-
-Avoid this scenario by obtaining the preallocated gpuva before the page
-table is modified.
-
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
----
- drivers/gpu/drm/tyr/vm.rs | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
-index 62d1d37db413..345d3e9c2b32 100644
---- a/drivers/gpu/drm/tyr/vm.rs
-+++ b/drivers/gpu/drm/tyr/vm.rs
-@@ -658,6 +658,9 @@ fn sm_step_map<'op>(
-             return Err(EINVAL);
-         }
- 
-+        // Return any error here before modifying the page table.
-+        let gpuva = context.preallocated_gpuva()?;
-+
-         let sgt = op.obj().sg_table(context.dev).inspect_err(|e| {
-             dev_err!(context.dev, "Failed to get sg_table: {:?}", e);
-         })?;
-@@ -728,7 +731,6 @@ fn sm_step_map<'op>(
-             return Err(EINVAL);
-         }
- 
--        let gpuva = context.preallocated_gpuva()?;
-         let op = op.insert(gpuva, GpuVaData { prot });
- 
-         Ok(op)
-
--- 
-2.56.0
-
+Reviewed-by: Jacob Moroni <jmoroni@google.com>
