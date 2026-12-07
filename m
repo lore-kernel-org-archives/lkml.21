@@ -1,60 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612492;
-	b=bY8fpmKo0HMabS0byn2w6p1wUjiQO9Fu6ibPIJbvWvf/4gb6iG5NnKd92mT9GJ1ziKXB
-	 zYpeEK/PTJXZCTvtNtx+5nF4Hzq5/NcWKOrFSg+VkUQdks3h4Prr7YdNxEs7iJpiXpZyo
-	 0/izvpmYm0CwahB6TlqTSmcAo7AGWRarQMt/eM6HxmLtJ/4haqh0nX7tjC86YHwMM9V9X
-	 GhLkhmG2Tlk6n/8cYogl4NsQ1NYNsHVJsZiNAe7KgOGJAdq8z/psic39kQYrvcKiOwrzY
-	 NCAuEa4UDwGeqY+l0k++FmjqVQKNYaKHaLzAMpKLRf6gyA3EsZmt2oEGSZt9xTqgmlA==
+	t=1796612493;
+	b=0dt8ZXq+nVKbtnhggnbx6jQ3lSQHk0VTULIe4cjTjq/ZPIll4sz8JW0St6PYMw7cSpKe
+	 IKaO2sltp7Op99zWoA8N8i0IX6ITK/UQwv7P+T7mRRiSR6cdFcexlB4tmPXe0ZGHzyYay
+	 G0F10NzJer4fXC3HNGY2v+mwhHd2OwEcDbvvHbTxO6J6oXtN5GllmGOSL/hrd2Ktv+P9D
+	 KnxY63ZizM+sawmcNfLpewoUUdL+0GGYqxLWooHpbncaQMt8ehOWNr0PFI/QX569pBugt
+	 H2PpeSTj+eY6BCMA7Ho7KlWxl7Wjs1iJiR0d9ldCHCjJZaPN8Mc6yeJsHeoFeuS+Vsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612492;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=xE7jgL+Zs2G5Ybylq/ji22AOB0dnkfsrb1Fw5He0gvc=;
-	b=aWlO2L25C3qLs/AAe/aQlxahCon+8pXeIqso6KVvsJk1WcfxlAZ3WjRFOEm0pEoZWbKm
-	 KIh5vW7ZpZIUVuEnKwH6ydr3rwevtMlsoZJxcgWZ/UrXT67HdUiuWYeZ85409r0K8CgZE
-	 hScea0chlpCnwMtrOq5n5Rqox+XVh5LYWln5vZfxtZPYY2ay5EOCRdY177uI6bgDS+s04
-	 kwNETTSrA/MMTYIJhF0tlqYUke/BlXzPCfmphIFqA98k4P/Kkn/VUf8waTB3hISSXqzfg
-	 ++uBFuZkgnXkuYr5wsnyk7mVS2DjNyGfCTwjiyHWFsQQae8dPBWhN2pz+CkcVAIva4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
+	b=1VozoJ2x/EArwItAGJoLlr1ae3bHv/vOmw8bBRwWn3g0HybFJCL9dIgvl/6onefPBkt4
+	 jzeks32H6IEdnhlvObHeCqYpD0ZiM3RkMHDGXHFvHYP3+78LvgffZ/v2XJIvaLslUZuKR
+	 uUuyKRPexrm/BuYpTFWqrQCSDOqyutHW6XhUh+xJJHvqOdnPmq0O7yBnjYnspsmtfiZq6
+	 xEA6F3hkWGGdyvIvN2hPqZpmq9jFd6eIVt+zX3l8ATwEEoshkFLg/j9r+8tpQIyNN7ZFG
+	 DscnrpsR0zeR4dGhp4k27NHdwCx9MewudQauSUe5sswCFJWi7kzSQ53xwe+Gd/k/yPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M++/lalf";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UuJlI6eE;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D64D8606A334;
-	Mon,  7 Dec 2026 03:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9D7606A332
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9D7606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M++/lalf
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2950F1F00936;
-	Mon,  7 Dec 2026 03:01:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612492;
-	bh=xE7jgL+Zs2G5Ybylq/ji22AOB0dnkfsrb1Fw5He0gvc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M++/lalfaj9NJ3biclUjg0056WsPVOQ0Ymp/vge0Umdn7mEr7voPdajMLiGMkbjcg
-	 bu2ovrqagya8WoV40avHW2VrR13iHvyUS5QIqzXni9UoFVkdMofDiCWyt7UTGWEGOv
-	 ZrqtgP3e9cf/3S9Z1MZCk+YxlFdTm7wqr1CvH6j4rauIYIHK09vXkd369SNFsO3nKg
-	 3Z63rVCByYBH/tOt8aYUBxOgfJR61IAlN4v9JTwUcxPC4VxWeN/P6kXEzDs5nGGpjY
-	 mtSAi4iO/gPsO2MfLGJnvOUDF1+9phFoHwfbrgV2GmqShOkgwhCMbSfo73Vcb6nRrC
-	 0iiMl56y8tkjw==
-Date: Mon, 7 Dec 2026 05:01:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Andrew Halaney <andrew@amutable.com>,
-	Jeremy Bingham <jbingham@gmail.com>,
-	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
-	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 40/90] pidfd: add PIDFD_EMPTY
-Message-ID: <axYhibfnX8BV-0ZR@kernel.org>
-References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
- <20261105-b4-cells-v3-40-bc9095937a84@toxicpanda.com>
- <axYge9SX8wyIr1Bn@kernel.org>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UuJlI6eE
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38699cf08dfso4350282eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:01:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796612492; x=1797217292; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
+        b=UuJlI6eE1UbFERyvhAL/VZzuzqfm2Ei2461t5izRpGnDdmrkkc4o2qM/evaHOeYgkH
+         C/NFuCKVfKaJ1qCuYkpgaGS11ZqBaOa7NkMGxgP0XwkvPZ12bgTp+yWiaI/KcEOFLJvT
+         qsG/uIdv2lVtRbybc/zqY5smeAImizJgixfKk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612492; x=1797217292;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dbg8oEnRFyzsk+Sqp3T6p/wmBSnnYwUN0sshooyrlIw=;
+        b=wyly/OeqoIgJ0M8BKXXVMJas4XgzQ8iiF00sjlhU82bx+kubgP1+HrJua+ihYR+0ZW
+         4zFw+hpwGuqQSvyxgyoZ9dtpW95O1brmSm7/3CYajS8y0MA/YmIy0/yJz8r+RrrG8UWP
+         FsPcA+z5FPu7x73dRLHswz81yK87uS+1SghWeD7paknt66KtvV4PFkwcfa4lHfZnfdrr
+         6D7Y1vxXi3+TRgR0f4SCe//5jBxTZvKPYPg75gyy1dllHQIdA/y1EpflguiHh9B6kUof
+         AGaf+PYGK7wInNtfzee8DZkCNb1nXX9Ao3ToHJb6G7w7E7bExEqml6n2AB0ptSa7c2ld
+         elpw==
+X-Forwarded-Encrypted: i=1; AL+hErHORnRQwpMwzyJHm7DfwZ9XS+6iuuEl+D8UyNrCIHjcylmy+/mQIakBymTUmn1+Wl6Mh6cagxG+SzsRs4g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEV8q6y6wpSil/hIxqg/eums6okrBNF3OX8wbzj/t9by6vDz6C7
+	ag/aKEGDuHwxxSzLWpbTQOzZ0fpGNy5vSOONTkLEJOt1917kBXiyjLSqoeLqUN3PIA==
+X-Gm-Gg: AZFdTZcUymuUbnSg78aFrJPmy8ETzGhEBOwHBDnn+ob7qusmji6pkKj14eTvb+eWii0
+	1FVnW3GxFjPvWKFthmSC6smqoG5Azhz9uXrttUk99UW4uJQTZ63X7FQv7059S0FcXkqIYZ9nByF
+	bpOblxCQBQT9DPyUM0UafiyVp1mU76flik3d/NpVqHlJxyOFuxBnK9UZPDHbBHhD/HcjLu4fUD7
+	Ehp2SO/PvKOJ25ibAVjprUtVoZZEFacHV70v2boBmTZVZ1KMQ83yypbJ9TJcghiN/pwT/aw+DlU
+	vUDBDBdHuDhLIQThVyc1FSwhkexRGteoboie8gmwkzxEq/JRGS/Zp48ExMlzK8FVqSaJhdtgyej
+	6TkSmGznaa7F0BAdvMZNBijE/5UwmnOzPqff+LY5sF1VkXkOhIBkti/rz35MhEHsBIV8wEmivAD
+	XDms2X4TgYf6cejx8nwb3FcVabqWyUEdlkWKk57oTeQ3F990oZuqMKCwYs0I9CaAalfYi/vMBMv
+	elCKwlPHAwSOGGI6XqJKXO8yojkZgl7kY7WhFY3sEAUh/RQENPVJRAwiyRY5Di6uYFP79Vh6NdQ
+	q9MGvf8vveOalKUA2m9nABe/OFgDzmU07/4xBblRN94hQjG3Gg0XswkX8yoYGVVCA/Akk4T+MfD
+	y+1zoKxnbozppKg==
+X-Received: by 2002:a05:7301:4309:b0:387:4952:474c with SMTP id 5a478bee46e88-38752142299mr9435113eec.21.1796612491748;
+        Sun, 06 Dec 2026 19:01:31 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm42751552eec.21.2026.12.06.19.01.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:01:31 -0800 (PST)
+Date: Mon, 7 Dec 2026 12:01:22 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+Message-ID: <axYg7RGyOhgTTheN@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+ <axYgcgKnVdGxkv2M@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,116 +119,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axYge9SX8wyIr1Bn@kernel.org>
+In-Reply-To: <axYgcgKnVdGxkv2M@google.com>
 
-On Mon, Dec 07, 2026 at 04:57:04AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Nov 05, 2026 at 03:02:32PM +0000, Josef Bacik wrote:
-> > Do for tasks what fsopen() did for mounts. pidfd_open() with PIDFD_EMPTY
-> > returns a pidfd that has no task yet. The caller then describes the task
-> > and starts it.
+On (26/12/07 11:58), Sergey Senozhatsky wrote:
+> On (26/12/02 18:33), Michal Wilczynski wrote:
+> > lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+> > LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+> > than x86_64 has general-purpose registers, and tests for an external
+> > dictionary on every candidate, even when none is loaded. On the 4K
+> > pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+> > replaces.
 > > 
-> > It is an ordinary pidfd, for a struct pid that has no task and no numbers.
-> > Everything that takes a pidfd already handles a pidfd without a task: it
-> > returns ESRCH, or ECHILD in the case of waitid(). Once the task exists it
-> > is still the same pidfd on the same inode, and pidfd_open() on the pid of
-> > the task finds that inode.
+> > Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+> > up the hash chain search without a dictionary": input without a
+> > dictionary gets its own copy of the search, without the external
+> > dictionary branch, which checks the maximum match length on pointers
+> > it already holds. Output is unchanged.
 > > 
-> > pidfs itself needs changes, because it takes a missing task to mean that
-> > the task has exited. Teach it the difference between "no task yet" and "no
-> > task any more" in three places:
+> > The pull request is not merged yet. If upstream changes it, this patch
+> > follows; once a release has it, the next re-sync replaces this patch.
+> > Note the change in lz4_deps.h's description of upstream/.
 > > 
-> >   - poll() must not report an exit.
-> >   - PIDFD_GET_INFO has no exit status to report.
-> >   - fdinfo shows "Pid: 0" instead of -1.
-> > 
-> > The namespace ioctls already return ESRCH, and a struct pid without
-> > numbers cannot be found by file handle.
-> > 
-> > Nothing is reserved ahead of time. The struct pid gets its numbers when
-> > the task is created. So the task that is started first becomes the init of
-> > its pid namespace, an empty pidfd that is closed leaves nothing behind,
-> > and one that is never started does not keep zap_pid_ns_processes()
-> > waiting.
-> > 
-> > The size of a struct pid depends on the level of its pid namespace, so the
-> > namespace must be known when the pidfd is created. With PIDFD_EMPTY the
-> > first argument of pidfd_open() is therefore a cellfd instead of a pid.
-> > Such a task would be useful outside of a cell as well. That is not
-> > implemented, and -EBADF in place of the cellfd is reserved for it.
-> > 
-> > The configuration is attached to the file. So only the file that
-> > pidfd_open() returned can be used to configure the task, no matter who
-> > else can open a pidfd for it.
-> > 
-> > Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+> > Link: https://github.com/lz4/lz4/pull/2216
 > 
-> Since the argument is that this ought to be better launch path than
-> clone3(), I tested the theory, and with some tweaking got a working PoC
-> with patches from this patch up until this patch. I'm for the best
-> sauce. mainly.
-> 
-> It's also worth of mentioning that up to this patch every patch is
-> somewhat clean and only fraction of total patch set LOC has been
-> accumulated. Since this at the half-way, just by experience something is
-> probably going "more right" up until this patch and "more wrong" after
-> this. Looking into what accumulates complexity would be worth looking
-> into (side-note).
-> 
-> Also doing LSM hooks would make sense because thinking those through
-> might reveal some unneeded complexity. They are a good test case
-> for that. Generally we don't know "what this is" because there is
-> "too much" so heavy hammering is better IMHO than fixing issues
-> nitpicked ATM. I mean that way we can also see the good parts
-> better.
-> 
-> So here's how I understand this.
-> 
-> PIDNS_EMPTY is only a namespace primitive. An empty PID namespace fd
-> plus setns() and fork could replace CLONE_INTO_RUNFD for PID placement
-> alone, but it still needs a process-creation call and doesn’t put the
-> child into the rest of the run or give it the prepared root.
-> 
-> I.e. however you turn this around you either need clone3() patching, or
-> completely new type of objects.
-> 
-> What runfd() is as an abstraction is really a managed clone3()
-> abstraction with allow-list shared namespaces with the hst i.e., it does
-> not try to do much more than wrap that execution life-cycle. That's
-> exactly its scope.
-> 
-> My current believe is that this from "container to run" shift of the
-> perspective is also the right pick, and yeah, SGX affects a lot
-> what has drive to that design (like pre- and post-ENCLS[EINIT]).
-> 
-> What I don't know is that the right sauce, and even am I right at
-> all in the end of the day. Presuming I have some right angle, I'm
-> trying to understand at least:
-> 
-> 1. Would there be hypothetical combination of e.g. runfd() and
->    PIDNS_EMPTY combination that would make sense? It's an
->    interesting feature but not ATM piece in my puzzle.
->    This bothers me.
-> 2. I'm not sure if it is the case already but I think it would
->    make sense to reorganize series so that anything generically
->    applicable is at the bottom and anything main beef specific
->    at the top.
-> 
-> I mean even in my current series I've done only 50% of the all work,
-> and this is probably a long walk exercise, so I at least don't mind
-> where the pieces come from as long as they are right pieces.
-> 
-> I'm happy to review this series in next iterations so that the
-> actual problem gets solved. I don't mind if I have my own ongoing.
-> For the next iteration in runfd(), I'll include extensive data sheet
-> type documentation of assumptions, states and stuff like that
-> when it comes to clone3() and other syscalls, which might be
-> some reflection point also for this series.
+> Worth noting that this and next PRs are not merged upstream yet,
+> as far as I can tell.  Do we want to wait until they are merged?
 
-It is good to mention that NS_SET_IDMAP ioctl is completely
-runfd-independent part of the series I have.
-
-
-Br, Jarkko
+Ah, #2217 was closed in favor of #2230.  It probably makes sense
+to not take any un-merged PRs (now and in the future).
