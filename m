@@ -1,59 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603633;
-	b=j/YP763KnMgtpZAXC1Amskn14v0wAMG0JAki0DYBKRg1csKXbNXN1xIh4HBsvA5Hz4oe
-	 KKCHJ5Qdbg7zpsjJHJcVYCNGDgH5Vpsd5rJd97jo53WvSV9oZhOL8kk0HpCVNECg7yb4N
-	 Sbwn7k85k1mEk6ERXAkXYiJMCKDX/0I+1f4d8ohpyacCTQ52YyeNwRctlPRfHmGbId6xd
-	 nou6495uwXazg53LBlr7ioWwSP9l6Ze8wHF/JSK3+e/gOQ7uNfvsqF93/LrCFNJHGbJmo
-	 9Brsb+4jRpeOSXylMAVXKnHQgckHHdh/64rIYjSsUsmLIY/SeRW3J5pkGk3dBog+o9A==
+	t=1796603659;
+	b=pDIoi2Hrh7m9aj+17iB21/xeI6iN+bTFD79SeOfFAxM/7mvgkg3PBWxYU2eDHByYJvMa
+	 yhJlqESWjVGkHtXP0eyFma1+kMPDj/Y58o81x7S1AuydJd6G/heRH2hZrUhugEJtrJQOw
+	 n2qNkPFnsm8lt10dZG81U6hou0cHj7un3DYf07lz5l2nMJpjDwxFNEnUq/koPjZ31CvWp
+	 E5mgSZOANhji/YUfPb50UBNjHsOppKwhKEQiR0OzIPwxiLySnkWNR5bG7n8jlevhCpCHs
+	 AnZ5jChoRb4Pvc0M/PNcp/uI0404qwqvUhCOQI2s7ZkEIFx8fAqdZKcTsgmls4dLdWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603633;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=A7ZGYqxAdKsK62yvlif2QnnFaCsOL5FJB1kbRRqsu7Y=;
-	b=Kg9IBGLuhWqmGOpUhcjdQbnoFfsyq4iuUWGwqNpTN80i2mbLJAbu49qtvCUtxkiOU41k
-	 AncF3fg8wDw/rPET18e3Z40Imul5Yu8sZB/vrFGHNPR3lRva7TWcE1H38oGfk39BiIFeB
-	 WPVjfX79YwuPpiQlGV8JmvmxiLYBFEuzAZenHB2lGotxjZNxz+1gr03IZX3jwCgMLQdve
-	 AZZYwZpedqFNveHxiT1aa1y4gp2o8EebxODc4KrJPgyqE2pOQcQ+9ujWmqwbd2W1XdHlO
-	 B+LALyL2uLFRBQle6qHzJ6gcZMC20dSfMrPLApgj1hunc4O5o9ucosPnGwsHFdiwjjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=c51YeYCWe6y/qHgArU81drcCLkYpuF2PFICE+HPCXDY=;
+	b=4KYcBl1H5mfz41Z9HP0rh0NZyQUAO1PIkzecWrPxtlq0uUOfdHXclC0lxdoKyxiX2+hg
+	 n67y54tvVeRaFLDCW6KpPcF0x0CWwCcD9ypQotgFpfcvXaegicbwLPIkzOSBV0+hVwjDD
+	 HN1JMT3aCdsamumMb6ul3Y59GE0L6ZdiRQ+OvdwGoCZK6nn2KhSk96bxIC0bBkJyB2cLq
+	 yqGm921XEZ3leHdLnDSgzpdNE9PX1s+cZ8c3KQWcQSNOXINtxjqaHlaqZkDI8JziTtS1B
+	 wTVKrDlYI2RvexIzwQDzGlr040La7+YSpKF/b17z+AIAAwaDRHzkXTomGPDPKG6/+zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlGMI6A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jX7Sw1ee;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38085606A31F;
-	Mon,  7 Dec 2026 00:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD522606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD522606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIlGMI6A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B8A1F0093B;
-	Mon,  7 Dec 2026 00:33:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796603632;
-	bh=A7ZGYqxAdKsK62yvlif2QnnFaCsOL5FJB1kbRRqsu7Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=AIlGMI6AyNTm48W+ReZ6GEOdZjAL0LO4ZB5bZB4vBjZlv3SHW9Ta6HMjsh5ZAHVE/
-	 i898SOkPcJbXoK/6oOnGn35ebjq4WZGEetlQ3hbYKBCzimbOWZEqnEzGxlZ5pYKCsN
-	 qeqsdPmoAUekF90DmuKusIX14UvJp0LY4ejkDbpgE0xMClqhJxpmcx6dPljl1sKA/X
-	 qGJITp7VZA3OAO9EgnpEaj6zx5tCfI+0gb8VXJ6raKMxBTMmLVgW34dkPW3BZF+dlf
-	 xn9GYMQolRO8Kca/q1u2JTagAJ3vTULECKY5NllQkLdlcVhtSvqBHwUJ1mRaYGlP1h
-	 n6XkchX462wBA==
-Date: Mon, 7 Dec 2026 00:33:46 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Arnav Kapoor <kapoorarnav43@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, Gwendal Grignou <gwendal@chromium.org>,
- Stephen Boyd <swboyd@chromium.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] iio: proximity: sx93xx: reject fractional event
- values
-Message-ID: <20261207003346.50d35a62@jic23-hlaptop>
-In-Reply-To: <20261206161819.300987-1-kapoorarnav43@gmail.com>
-References: <20261206161819.300987-1-kapoorarnav43@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jX7Sw1ee
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso4117102eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 16:34:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796603658; x=1797208458; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c51YeYCWe6y/qHgArU81drcCLkYpuF2PFICE+HPCXDY=;
+        b=jX7Sw1eeu4JSJSI1pjpnAN3cxwd4RLltcWSNVzjnI3BHX0O3YGDfJOCBNKkDm9Bj0N
+         anyo1Rohg7lMcxqBsnjU5zzxqSyQoH7OQ6vpjdBmdRGtBCdQDKVTjCZRq3Wq6qtmVBJ2
+         p9zyTBjkgMk5t5LPgID/qG3CbFOof4x6zjp514IwnOB/0RPXKAmuqXDUug915RAGxuJ5
+         srijKmzPQH4U8sjOdGgV0w/y7sSxu41B+vMO9brDmgkTSWczgSUOI5XZz8CuzoBMMQaO
+         kqA5kPHhsouLlUeqLWkHVewQO7AKM1q8eJAve9Ljnx8VltmTzkBw3O4pVMrpg1l7HBgO
+         8FMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796603658; x=1797208458;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c51YeYCWe6y/qHgArU81drcCLkYpuF2PFICE+HPCXDY=;
+        b=2QdA8xwANexXqcwAxvqYtglDEgdYaS5aeVP47bjdn8DSyq0++WM6u4ses/5klwGevR
+         xTO/fC/pavUjr7XC4UbF13ynC0WOk5dVIW+Hw7Py0gfYcqRYAUZx5vsfrq0GhS7siRxO
+         IEcWAX1L2x4RLYOfYTRvlP7YKONz4RwJP22fyxcKp4myczCii0v7cJlTnaf9QNvJKFHG
+         TO4KKKxzuD11BufWr3jsnp427z1NWDlLR0af1LBqazM346YI7a4aOZrvCVxktuBX74C4
+         LppXTPquvfWtfWaLSmioldnHR1uxMkDOOw4sFcrrBmpaVryVUR16poQHHQ32Mk9h3ts+
+         oF0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHrJnD7p0xPRHv96BAGxl7vM6JkFhT/fYSGd/Weald+HYDFIGIIRm1m3MdVOFo3VnvYLZvUfRrtts59GzQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrOFwwR1OdXwnhVVfDBvYtuQhU/ydp01j4S5uoDDXfq5YqCV3b
+	too8MhNvsY9RZ+mknjRYyaIIQSDORyrT8ThB8gw4QCoXU4SmuTgLlJfcD1kJ8zUn1Q+e4R7fAv3
+	VX+GbXJearw==
+X-Received: from dycph6.prod.google.com ([2002:a05:7300:dd46:b0:384:71f1:1227])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:808c:b0:37e:9a3b:76a3
+ with SMTP id 5a478bee46e88-3875215e106mr8791172eec.11.1796603657550; Sun, 06
+ Dec 2026 16:34:17 -0800 (PST)
+Date: Sun,  6 Dec 2026 16:34:16 -0800
+In-Reply-To: <2026120729-grooving-gesture-e2b1@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,58 +78,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261206172157.3910122-1-irogers@google.com> <2026120729-grooving-gesture-e2b1@gregkh>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207003416.550115-1-irogers@google.com>
+Subject: Re: [PATCH] dmaengine: ioatdma: Wait for kobject release in ioat_ktype
+From: Ian Rogers <irogers@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun,  6 Dec 2026 21:47:47 +0530
-Arnav Kapoor <kapoorarnav43@gmail.com> wrote:
+Hi Greg,
 
-> sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
-> event values (threshold, period, hysteresis) are integers and read back
-> as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
-> is stored as 1 and -0.999999 is accepted as 0. Each patch returns
-> -ERANGE for a non-zero val2, once at the top of the callback, so it
-> covers every event value and not only the hysteresis.
-> 
-> This is the follow-up Jonathan suggested on v3 of the gain/threshold
-> series:
-> https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
-> 
-> Changes in v2:
-> - Return -ERANGE instead of -EINVAL, and test val2 != 0 (Andy)
-I don't care that strongly about this.  ERANGE suggested to me
-that it meant out of range, but it is documented as
-#define	ERANGE		34	/* Math result not representable */
+Fair point -- I should not have sent untested completion-based kobject
+teardown patches, and you're right about the module-unload race after
+complete() as well as the overly wordy changelogs.
 
-Which I suppose is sort of valid here.
+I'm withdrawing this and the other completion-based kobj_type::release
+patches and will leave the FIXME comments in place until they can be
+properly reworked without completions and tested after v7.5-rc1.
 
-Anyhow this passes my good enough test and I don't really want
-to bikeshed the return code for ever!
-
-Applied to the testing branch of iio.git
-
-Thanks
-
-Jonathan
-
-
-> - Rebase on the current iio testing branch
-> - Link to v1: https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/
-> 
-> Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
-> don't have SX93xx hardware.
-> 
-> Arnav Kapoor (3):
->   iio: proximity: sx9310: reject fractional event values
->   iio: proximity: sx9324: reject fractional event values
->   iio: proximity: sx9360: reject fractional event values
-> 
->  drivers/iio/proximity/sx9310.c | 4 ++++
->  drivers/iio/proximity/sx9324.c | 4 ++++
->  drivers/iio/proximity/sx9360.c | 4 ++++
->  3 files changed, 12 insertions(+)
-> 
-> 
-> base-commit: 27bae9cc834c13108eb5f362da8f3fa5904a4955
-
+Thanks,
+Ian
