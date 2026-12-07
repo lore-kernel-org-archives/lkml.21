@@ -1,95 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609773;
-	b=enLBi/0rzpU8hzqudk0EZVYOmCIrfrBiM7g/tSxSjTYZ3/GmkbuWt5uuV62bhE9TapFk
-	 yeCcJWo32oMTuPAF0RAdDxMB6X9RGhxSGWs9O78aehrPjRmPI5HBRyiQm5FSp3Ogmue2q
-	 z8iuMfH93yjNQAJwcMrW1evTms/l8D+SNhHVTWll2Gq1aO7n+zWDzEH72to+Egh4Y2afE
-	 tSUlgiwzEurqBn2Wn+8DpiqhCM19Lkrx+UjQS4AAAMwemguA0hxvCBkyvsigTYOlg+Bn5
-	 uXpCtbMeqMvaQYnS5/eLgpnjcubTaJgp433YCDJZBjc4TZeQ0SCfRCHckBbm4Lj3VyA==
+	t=1796609789;
+	b=2Xb30gkS4SmcaEp4oWxqon6tkZjUfHgIPHHZVOEKz8ujZFlcnnBB2bCh11KV2+f6+XXF
+	 imm69EAYBNBbyBN0msKLosfUcPslwec1s6ev2nDThnizjRtUtIMzHk86A2IZUhj/GI9Z9
+	 ugR50O2ben+g4bSiIPMtNXn5sM1xbkDrH/2FoWWSlCpgPx3stUnLXmTmqwq/RUuAYOVep
+	 KBCA54KpsVdOfvwHr8K9oflgyAWdYycXMcE0sPX0NL1FUubtL1MzbmXl0thllga6XUkPI
+	 rfuVbS5k2h7+8immi6N+9hEDUjRiiwmRZfcS0x5eYTsIZ7v4+qRY+ha/srgjIxRIfqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609773;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/w5ChCQIZpsCtGgcmn7cpPLyjiIk8yn6oXCLjV4XnbY=;
-	b=P8wHHH60OTk6SFheb0ZCzQF6xC501Y4DT1bMVuYsQw/D0dPAiTG4UQ2hu3m1qata90I0
-	 HbdZpFttAnrg7N6b16xpXcC3I6a0ATvPGv9QbmKQ+z0Q7VZG7yLjnVuYwkeMJrcygy5m+
-	 fEOogpx/FTuOmihmawLdZque5dff3+2ysRN0X/o3reJpO0cFWwDIk5MjxW2K99S0j9cVT
-	 j/qKrtt+gNXoNKhr0ZkyJ4Nl2bsWDeQUiRxCiUW+RELQoyLmfCpwywovEs5NMN6PzNH0e
-	 gWFUzyh08OqAtzoNXg/ovXdyzErtmp76e2/AhWqRkQqXhjKVX/zPpYirrm17BThEE/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609789;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-MAIL:
+	 DKIM-Signature;
+	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
+	b=NZbq7tfA/+f011vsSdL5azQ/JsUyf1wTnHVH2tB1Fah9+QXeDC+k4bqOcVqBr1X5tykp
+	 JTuLwZtGnRT17SQcnuJ8UuNVEItxjNhI2kjK3XzREq0YxE4COOjWwkcV1Ce28TcTiNigg
+	 asA6j/aFy+PnxoPu87KLo+j6c7aBy6J3Dgk4wh20ZjqYbb01irJ86FNEYHSNkW9ppyZva
+	 INGANITYUsOal5O+zOVnzr83LtJfdaiLXbUbDDtLhEyECskAlSV/yypSxcedtLE30LLLF
+	 bMBze/ruZXP+C0ixRE+jhjt59Zc+5xhWO8kvETw1sKBruwowNSJ6kYC+7g7c1tMvGuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f13hO+1K;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=unisoc.com;
+	spf=pass smtp.mailfrom=unisoc.com;
+	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg;
+	arc=none smtp.remote-ip=222.66.158.135
+Received: from SHSQR01.spreadtrum.com (unknown [222.66.158.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF5F606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF5F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE3F606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE3F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f13hO+1K
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3869f03af6aso3486890eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:16:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796609772; x=1797214572; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/w5ChCQIZpsCtGgcmn7cpPLyjiIk8yn6oXCLjV4XnbY=;
-        b=f13hO+1Ktwxf47kDk/XjYD0MaCFOL2BPXTXYJMON0MObiESnmrcfK71iwz79KvypOx
-         Hoyb2ZbLw1TKlDxVRc5WsqdJ8guiq1elLtHhUj91dNGni/NUbW1PSCt5XxDzTYbmGgp1
-         W+nFJngBzQ8Ha+oa1cvgxvEJbdoyDhijuRBcwxxyEnnEYMbt4jFUz60JnVQmkBTRblgH
-         30HvmwN1JtmCQkVlEuV+ofPYq6aGIkBlTvJldRO9jiPyMWmC+gd5oCD/BCdkhIe4WsnB
-         nuWuo1+p7HRSpdvjrUSkOC3wP+TXrGue+TDyL3Tmfizxf3J1E7zZc0D4zgsa22tfR7rw
-         JZYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609772; x=1797214572;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/w5ChCQIZpsCtGgcmn7cpPLyjiIk8yn6oXCLjV4XnbY=;
-        b=s/Jxv+00XSVO69usPvQ1WdKkeOzPwbKswO2thOvJWt+ozx9b2MTcYRe0ZQnjUjehG3
-         pSUOxT9+rbllInvSkCtxqKQbUnxV5ZW+tSWsk8hN99KHjyYP2dWa5W2/0B4xtvm1+0CZ
-         967b16UVoASGIXRMlB7bD/VWq3hx0h62wbcKDJKdpqsvYsAgfit/D6G2aJx54ykozZ+C
-         wl8hKLuUQCmPzVuLb4AnvzFDZmOFK9NVoXxzTBUcykndePYBjktdPnEj1kJ+JGwmsw0e
-         0pw2nD4/jIk7WaMbgTSuOsiV8LiKfEo4yAvLDy39KuDYa9cdohrPRLHzF1MuYRKH6AlP
-         Uq3Q==
-X-Forwarded-Encrypted: i=1; AL+hErE3wp/tP6v2HfJm6KNS+fX/yIgerMsuhFtBUFWvv5c4t2fpk9jCpZ86vjGyK9Q/nv41Wa0a2Xir1VfHmGc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBwdbWVh9CVOTopNkkHTdtbvPhkqspR5eFIJ5uzqDDgCZTWe1l
-	3u9oqr5SJxWBXYPkFxqTHSJbTB2v9bcZ8V8VzxO9SMmUByzXi1KkjHHo
-X-Gm-Gg: AZFdTZdasfaWE9JCR8xCKtduwufVT1th41wkPFs5UGsTMBx1KtCeVJYiHCW3isSP0Ps
-	6UilmB994b5lFxHDLVk5kbwGrWERGC8UscDdl/IgDwYMXdrbRvzSx6xzZZA6Qq9qulYj71dSxOu
-	46o1GUeHpkU2XAJH1I44Oser7Sig7RU7EXf6XbhxhVfTrIj0bfK/Pi1pSySFYJDMaPOHbUPWzkv
-	DjeRqA6Pr14kqslWjlriBYRDjGxKxfjXaVLNcSyy/kBffXXAFfFOOevNf1Z6Iony9UNgRFiBHEz
-	IXkGrleBqF2fJEmivmwNbEuH/Z7JCqOTK4eqp31Qf+w9Eo9CAtf4itZRIiKkFZQjiW8+izFdOoP
-	rQMIYjJNGXJrlgI7Ro5WfLmjeuRu6KjTYjc4PLcdn2GhtOg+RkVA/pBfIpgG7u9lAwPKFc9vYnM
-	Gs2nq9i+BfC3qGKG/gq6kFC7e8OmPX0ajRsOwJV5KPwWVWkPth2yOonFR61Spmo/2e7ESKyFaOD
-	ucoh/Qd4bdNPWiTfj4H/OuCqS9MuzmQJRpmKboM2KdJokkLWJ/FgtrNcAGWRsU8OISRNrMH6wve
-	iRw2xkXr8DQKpOdvwvnJ
-X-Received: by 2002:a05:7300:7c13:b0:386:9618:309c with SMTP id 5a478bee46e88-38742dc6dc8mr17086139eec.22.1796609771657;
-        Sun, 06 Dec 2026 18:16:11 -0800 (PST)
-Received: from localhost ([20.89.137.63])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm39726752eec.25.2026.12.06.18.16.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:16:11 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:16:09 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: Bozhen Peng <bozhenpeng93@gmail.com>
-Cc: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, 
-	Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 1/4] platform/x86: bitland-mifs-wmi: Allow per-model
- hwmon configuration
-Message-ID: <axYVq9jGc4B3MFAp@qby-laptop>
-References: <1877df10-8cce-426e-942a-789de5f65f80@gmail.com>
- <69f6f76b-47b7-4414-968e-e076571ceb2e@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg
+Received: from dlp.unisoc.com ([10.29.3.83])
+	by SHSQR01.spreadtrum.com with ESMTPS id 6B72Fugv062487
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 7 Dec 2026 10:15:56 +0800 (+08)
+	(envelope-from Ziwei.Dai@unisoc.com)
+Received: from SHDLP.spreadtrum.com (BJMBX01.spreadtrum.com [10.0.64.7])
+	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jjQgD5P6gz1VVh;
+	Mon,  7 Dec 2026 10:15:36 +0800 (CST)
+Received: from bj04576pcu008.spreadtrum.com (10.0.77.159) by
+ BJMBX01.spreadtrum.com (10.0.64.7) with Microsoft SMTP Server (TLS) id
+ 15.0.1497.48; Mon, 7 Dec 2026 10:15:53 +0800
+From: Ziwei Dai <ziwei.dai@unisoc.com>
+To: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: "Paul E . McKenney" <paulmck@kernel.org>,
+        Frederic Weisbecker
+	<frederic@kernel.org>,
+        Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+        Joel
+ Fernandes <joelagnelf@nvidia.com>,
+        Josh Triplett <josh@joshtriplett.org>,
+        Boqun Feng <boqun.feng@kernel.org>,
+        Uladzislau Rezki <urezki@gmail.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Mathieu Desnoyers
+	<mathieu.desnoyers@efficios.com>,
+        Peter Zijlstra <peterz@infradead.org>, Ingo
+ Molnar <mingo@redhat.com>,
+        Will Deacon <will@kernel.org>, Waiman Long
+	<longman@redhat.com>,
+        Lai Jiangshan <jiangshanlai@gmail.com>,
+        Zqiang
+	<qiang.zhang@linux.dev>, <lina.yang@unisoc.com>
+Subject: [PATCH v2] rcu: Stop re-initializing ->boost_mtx on every boost cycle
+Date: Mon, 7 Dec 2026 10:15:43 +0800
+Message-ID: <20261207021544.402879-1-ziwei.dai@unisoc.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,122 +79,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <69f6f76b-47b7-4414-968e-e076571ceb2e@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
+ BJMBX01.spreadtrum.com (10.0.64.7)
+X-MAIL:SHSQR01.spreadtrum.com 6B72Fugv062487
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
+	s=default; t=1796609777;
+	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
+	h=From:To:CC:Subject:Date;
+	b=SMSvh8wgqRENqaYg0dmxW1zApjerrLYK61WqQcK/QUAKmrxKNfozdrLiKhGW2La0+
+	 s5brhfo2du31skwcynfxt3mxMxO+Zkczv9aWmC4BdRNG0l+dl88WT3hIDR8kTtMpM2
+	 7QWGp5pkbFPwS9fOMYAIUmmB8XuJP6xb7Wsb9CQ4mp2cCrlZcX1bj7HN8TG3FgSdCe
+	 dYgr/l4ZDNJpVVmSEhEpYnMm9m/KTi/3K+32ejIRLh4O3pB+g9hyCzItTCHLN2tY5F
+	 chRvN4syXQc6ctze0bhZC1dITV/6vVtR60mmDYYjmVwTa80FuSBoNyLn+ln4gheLEf
+	 sJDX3zVPmwb+A==
 
-On 26/12/06 02:35PM, Bozhen Peng wrote:
-> My WUJIE15 PRO HPT has two fans and no CPU temperature reading.
-> I moved the hwmon layout and fan labels into a per-model configuration
-> so I can describe its sensors separately. Existing models keep their
-> current sensor layout.
-> 
-> Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
-> ---
->  drivers/platform/x86/bitland-mifs-wmi.c | 43 +++++++++++++++++++------
->  1 file changed, 34 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index e0f7911faadd10c52e21cc4e19d362c2c2c0aa41..417574b39bb66119678c2eb322bc19bd0dff0878 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -94,9 +94,18 @@ struct bitland_profile_entry {
->  	bool battery;	/* Set in place of the AC entry while on battery */
->  };
->  
-> +struct bitland_hwmon_config {
-> +	const struct hwmon_chip_info *chip_info;
-> +	const char * const *fan_labels;
-Drop the extra space after the first `*`:
+rcu_boost() calls rt_mutex_init_proxy_locked() on the permanently
+embedded rcu_node::boost_mtx at the beginning of every boost cycle.
+That helper runs __rt_mutex_base_init(), which rewrites lock->wait_lock
+via raw_spin_lock_init().
 
-	const char *const *fan_labels;
-> +	size_t num_fans;
-> +};
-> +
-> +static const struct bitland_hwmon_config default_hwmon_config;
-> +
->  struct bitland_mifs_quirks {
->  	const struct bitland_profile_entry *profile_entries;
->  	size_t num_profile_entries;
-> +	const struct bitland_hwmon_config *hwmon;
->  
->  	bool return_code_at_end;
->  	bool skip_ac_type_check;
-> @@ -596,12 +605,18 @@ static const struct platform_profile_ops laptop_profile_ops = {
->  	.profile_set = laptop_profile_set,
->  };
->  
-> -static const char *const fan_labels[] = {
-> +static const char * const default_fan_labels[] = {
-Drop the extra space.
->  	"CPU", /* 0 */
->  	"GPU", /* 1 */
->  	"SYS", /* 2 */
->  };
->  
-> +static const struct bitland_hwmon_config *
-> +bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
-> +{
-> +	return data->quirks->hwmon ?: &default_hwmon_config;
-> +}
-> +
->  static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
->  			     u32 attr, int channel, long *val)
->  {
-> @@ -647,13 +662,15 @@ static int laptop_hwmon_read_string(struct device *dev,
->  				    enum hwmon_sensor_types type, u32 attr,
->  				    int channel, const char **str)
->  {
-> -	if (type == hwmon_fan && attr == hwmon_fan_label) {
-> -		if (channel >= 0 && channel < ARRAY_SIZE(fan_labels)) {
-> -			*str = fan_labels[channel];
-> -			return 0;
-> -		}
-> -	}
-> -	return -EINVAL;
-> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
-> +	const struct bitland_hwmon_config *config = bitland_hwmon_config(data);
-> +
-> +	if (type != hwmon_fan || attr != hwmon_fan_label ||
-> +	    channel < 0 || channel >= config->num_fans)
-> +		return -EINVAL;
-> +
-> +	*str = config->fan_labels[channel];
-> +	return 0;
->  }
->  
->  static const struct hwmon_channel_info *laptop_hwmon_info[] = {
-> @@ -675,6 +692,12 @@ static const struct hwmon_chip_info laptop_chip_info = {
->  	.info = laptop_hwmon_info,
->  };
->  
-> +static const struct bitland_hwmon_config default_hwmon_config = {
-> +	.chip_info = &laptop_chip_info,
-> +	.fan_labels = default_fan_labels,
-> +	.num_fans = ARRAY_SIZE(default_fan_labels),
-> +};
-> +
->  static int laptop_kbd_led_set(struct led_classdev *led_cdev,
->  			      enum led_brightness value)
->  {
-> @@ -944,6 +967,7 @@ static int bitland_notifier_callback(struct notifier_block *nb,
->  
->  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  {
-> +	const struct bitland_hwmon_config *hwmon;
->  	struct bitland_mifs_wmi_data *drv_data;
->  	enum bitland_wmi_device_type dev_type =
->  		(enum bitland_wmi_device_type)(unsigned long)context;
-> @@ -1015,10 +1039,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  	}
->  
->  	/* Register hwmon */
-> +	hwmon = bitland_hwmon_config(drv_data);
->  	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
->  								   "bitland_mifs",
->  								   drv_data,
-> -								   &laptop_chip_info,
-> +								   hwmon->chip_info,
->  								   NULL);
->  	if (IS_ERR(drv_data->hwmon_dev))
->  		return PTR_ERR(drv_data->hwmon_dev);
+The rewritten spinlock may still be in use by the task that was
+boosted in the previous cycle.  That task releases ->boost_mtx with
+rt_mutex_futex_unlock() from rcu_preempt_deferred_qs_irqrestore(),
+and it does so *after* raw_spin_unlock_irqrestore_rcu_node().
+rnp->lock therefore does not serialize that release against the next
+round's re-initialization, contrary to what the comment in rcu_boost()
+claims.
+
+Nothing else serializes the two, either.  rt_mutex_futex_unlock()
+clears ->owner under ->wait_lock, and only then releases ->wait_lock.
+As soon as ->owner is NULL, the rt_mutex_lock()/rt_mutex_unlock() pair
+of the boost kthread takes the fast path, which does not touch
+->wait_lock at all.  The kthread can thus complete that pair, return
+from rcu_boost(), enter rcu_boost() again and re-initialize
+->boost_mtx while the previous owner is still inside the wait_lock
+critical section of its rt_mutex_futex_unlock().
+
+When this happens, the non-atomic rewrite lands on a spinlock that
+another CPU currently holds.  On ARM32, which uses ticket spinlocks,
+this was observed on a 32-bit ARM system with CONFIG_DEBUG_SPINLOCK=y
+during a reboot stress test (the RCU boost code there is identical to
+mainline) as a lock word going from 0x00010000 (next=1, owner=0:
+held) to 0x00010001 (next=1, owner=1: free) while the real holder was
+still inside the critical section: the re-initialization clears the
+lock word, the unlock of the previous holder increments the owner
+ticket, and the next acquisition of the boost kthread then "succeeds"
+on a lock word with owner == next.  The unlock of the boost kthread
+fails
+
+	SPIN_BUG_ON(!raw_spin_is_locked(lock), lock, "already unlocked");
+
+in debug_spin_unlock() and panics:
+
+  BUG: spinlock already unlocked on CPU#1, rcub/0/22
+  lock: rcu_state+0x6c/0x880, .magic: dead4ead, .owner: rcub/0/22, .owner_cpu: 1
+
+On architectures using qspinlocks the tail/pending encoding of a
+queued waiter is lost instead, so the failure is expected to be less
+obvious there (a hang or silent corruption rather than a clean BUG()).
+
+Fix it by initializing ->boost_mtx exactly once, in
+rcu_spawn_one_boost_kthread(), before the boost kthread is published
+via ->boost_kthread_task and hence before any rcu_boost() can run.
+Each boost cycle now only transfers ownership through the new
+rt_mutex_boost_set_owner(), which is rt_mutex_init_proxy_locked() minus
+the destructive re-initialization.
+
+This is safe because the waiters tree is always empty at the start of a
+boost cycle: rcu_boost() is only called by the single per-rcu_node
+boost kthread, which completes its rt_mutex_lock()/rt_mutex_unlock()
+pair before returning.  A WARN_ON_ONCE() documents and checks that
+invariant.
+
+Fixes: 02a7c234e540 ("rcu: Suppress lockdep false-positive ->boost_mtx complaints")
+Reported-by: Houtang Zhang <houtang.zhang@unisoc.com>
+Signed-off-by: Ziwei Dai <ziwei.dai@unisoc.com>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+---
+
+v2:
+ - Add the missing __must_hold(&lock->wait_lock) annotation to
+   rt_mutex_boost_set_owner(), mirroring rt_mutex_init_proxy_locked(),
+   to fix the clang -Wthread-safety-analysis warning reported by the
+   kernel test robot.
+ - Fix the kernel-doc "bad line" warning: the summary continuation line
+   was missing its " *" prefix. Reflow the summary onto a single line.
+ - Collect Paul's Reviewed-by. No functional change.
+
+ kernel/locking/rtmutex_api.c    | 34 +++++++++++++++++++++++++++++++++
+ kernel/locking/rtmutex_common.h |  3 +++
+ kernel/rcu/tree_plugin.h        | 29 +++++++++++++++++++++++++++-
+ 3 files changed, 65 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+index eb18b094473c..7c0a1ca7df59 100644
+--- a/kernel/locking/rtmutex_api.c
++++ b/kernel/locking/rtmutex_api.c
+@@ -294,6 +294,40 @@ void __sched rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+ 	rt_mutex_set_owner(lock, proxy_owner);
+ }
+ 
++/**
++ * rt_mutex_boost_set_owner - set the owner of an already-initialized rt_mutex
++ * @lock:		the rt_mutex, which must have been initialized already
++ * @proxy_owner:	the task to set as owner
++ *
++ * No locking. Caller has to do serializing itself.
++ *
++ * Counterpart of rt_mutex_init_proxy_locked() for RCU priority boosting,
++ * which reuses a single, permanently embedded rt_mutex
++ * (rcu_node::boost_mtx) for every boost cycle.  This performs exactly the
++ * same owner assignment, but deliberately does *not* re-initialize @lock
++ * and therefore does not rewrite lock->wait_lock.
++ *
++ * Re-initializing ->wait_lock is not possible once the mutex is in use.
++ * The task which was boosted in the previous cycle releases ->boost_mtx
++ * via rt_mutex_futex_unlock(), and it does so without holding the rcu_node
++ * lock.  The ->owner = NULL store in that path happens while ->wait_lock
++ * is held, so the fast path of rt_mutex_lock() can already succeed at
++ * that point.  Rewriting ->wait_lock from the boost kthread in this
++ * window lands on a spinlock which the other CPU still holds, which
++ * corrupts the lock word (on ARM32 ticket spinlocks the previous holder
++ * then trips "BUG: spinlock already unlocked") or, worse, lets two CPUs
++ * run inside the wait_lock protected section at the same time.
++ *
++ * Callers must initialize @lock once, up front, and use this function for
++ * every subsequent ownership transfer.  @lock must be free and have no
++ * waiters queued when this is called.
++ */
++void __sched rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
++				      struct task_struct *proxy_owner)
++{
++	rt_mutex_set_owner(lock, proxy_owner);
++}
++
+ /**
+  * rt_mutex_proxy_unlock - release a lock on behalf of owner
+  *
+diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+index c38b7bdea7b3..1d8565f91585 100644
+--- a/kernel/locking/rtmutex_common.h
++++ b/kernel/locking/rtmutex_common.h
+@@ -81,6 +81,9 @@ struct rt_wake_q_head {
+ extern void rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+ 				       struct task_struct *proxy_owner)
+ 	__must_hold(&lock->wait_lock);
++extern void rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
++				     struct task_struct *proxy_owner)
++	__must_hold(&lock->wait_lock);
+ 
+ extern void rt_mutex_proxy_unlock(struct rt_mutex_base *lock)
+ 	__must_hold(&lock->wait_lock);
+diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+index ae5d21bae7bc..11f5acf544f1 100644
+--- a/kernel/rcu/tree_plugin.h
++++ b/kernel/rcu/tree_plugin.h
+@@ -1222,9 +1222,22 @@ static int rcu_boost(struct rcu_node *rnp)
+ 	 * rnp->lock also resolves races between our priority boosting
+ 	 * and task t's exiting its outermost RCU read-side critical
+ 	 * section.
++	 *
++	 * But rnp->lock does not cover the release of ->boost_mtx itself:
++	 * the task boosted in the previous cycle drops it with
++	 * rt_mutex_futex_unlock() *after* it has dropped rnp->lock, so that
++	 * release can still be in flight here.  Never re-initialize
++	 * ->boost_mtx, as that would rewrite ->wait_lock while the other CPU
++	 * might still hold it.  ->boost_mtx was initialized once by
++	 * rcu_spawn_one_boost_kthread(), so only transfer the ownership.
++	 *
++	 * The waiters tree must be empty here: rcu_boost() is only ever
++	 * called by this rcu_node's single boost kthread, which completes
++	 * its rt_mutex_lock()/rt_mutex_unlock() pair before returning.
+ 	 */
+ 	t = container_of(tb, struct task_struct, rcu_node_entry);
+-	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, t);
++	WARN_ON_ONCE(!RB_EMPTY_ROOT(&rnp->boost_mtx.rtmutex.waiters.rb_root));
++	rt_mutex_boost_set_owner(&rnp->boost_mtx.rtmutex, t);
+ 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+ 	/* Lock only for side effect: boosts task t's priority. */
+ 	rt_mutex_lock(&rnp->boost_mtx);
+@@ -1334,6 +1347,20 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
+ 	if (WARN_ON_ONCE(IS_ERR(t)))
+ 		return;
+ 
++	/*
++	 * Initialize ->boost_mtx exactly once, here, before it is made
++	 * reachable through ->boost_kthread_task and therefore before the
++	 * first rcu_boost() can run.  Passing a NULL proxy owner leaves the
++	 * mutex unlocked and unowned, and applies the same lockdep class to
++	 * ->wait_lock that rt_mutex_init_proxy_locked() used to re-apply on
++	 * every boost cycle.
++	 *
++	 * rcu_boost() only transfers the ownership of ->boost_mtx from now
++	 * on, so that ->wait_lock is never rewritten while the task boosted
++	 * in the previous cycle may still be inside rt_mutex_futex_unlock().
++	 */
++	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, NULL);
++
+ 	raw_spin_lock_irqsave_rcu_node(rnp, flags);
+ 	rnp->boost_kthread_task = t;
+ 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.43.0
+
