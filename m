@@ -1,64 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637192;
-	b=R5O5tBGm5qNc9qn+LkhbCQxCZOK2THyionKzR7oiDmuqbsYf5DLuHvR8e5pbFLWFvxtP
-	 clqTMOthimLCSnsyW5yoJBLS3mJvbJuKZdBWHIcaDGX+0yhKKMlmM7S2JXeIBk/eEPEFY
-	 V7BkQDLnKePmtYndoEbrhbRAF6gfKqkAAYeQ58Idoeie6tXS+MQWzdSooVZfa+KPG10Ny
-	 nLKMSugC2qcWpcEDHje4k/GhdwgJ8Sq7qnQTIFZt6mosBw7uyfnWUv3dypAmoWa/0ndqT
-	 3pV4S4hZS5ExxVp4qjgcVeQbg1I1rjF6oo4CAAp2nvKl04+AP+cN8k9K88sAQOhkPJw==
+	t=1796637235;
+	b=rnNoJ8u+sAmXMuutcIosjMWanPcrxoJ6X8uG5hPMkdVTJHZG/jxym/VcL9rBmCf4Bv+a
+	 NB1/9QMCNs04Tpx6msHbMAhDQGLI7eo/0ZVeYi2Os+zBBeLw8M/+e3eNPC+yuaPTO82z+
+	 bAC+9a0JdqCiB/EAtUCTRMQF1AAwYTgDczDPzEpBMaOR5WUSPQzOZgan5fGd02KkFwpU/
+	 fX1M/0uhcW3gBx1MJbjIH0NcCxFk58hUVgRqK9jRdpIKsmWcNToHi2EmQ7wOMtTV0gnkX
+	 yN/tMBLfIlQhUI8HKkHyQTK0kvVtomFPiafTC4FrLdqwZ/TUSnAz/T/0lb9SY99ZdPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637192;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
-	 References:MIME-Version:Content-Type;
-	bh=puGjpmFG3lKJSyV4eX1drD9gcSxSR5DVoSDs+MwxPNs=;
-	b=rab4Hr8CRoxPwPfteZ0BddyGU+u3T7FbheKDMBHMNGDPq0TDXFkc2vtDvRcc6ao9pHAD
-	 dQryYW+zWsUcEmP2GqhHCJ1M5dtqS6j6GnCcPUjzd/eTAsxIAvoftFOwZRJJMPuj2/APm
-	 en/+YKnfTJ4/CqUWjrl6aZA4Or7zRNdAHQ1PwQhs/TuCIi2x0NDL9gBpaYsxMjCu5a5ic
-	 LAsOXxcpzcVGbCm7U2T4lcyhHOrVvoLvfPoG+m38EQrhwS8yld5UtmjnfaD47q22uKDNk
-	 6NkCtqsiY03C5BN8noLZltm45+OlklxTo5gLcX82JBmgQM+MGRSQzWAD7DQIvkFh1fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=00RjpA+eEvJC2RMKqYaCWcaCAxEC72HAaLZ/0bOniJw=;
+	b=iPl+/yxyiPBWH3A+vmX3oisW7VXXzZArNYVoFcyPDs510kLs91poQuH90srNVJ8BO7PN
+	 1vm1/YqGxP0/LTjx/ESRJ/twTTa1RNjoa92xmC2vNG9EoXRZR3H7WU17gEOFYSQMbk6xo
+	 TlpeqJPD5V1cn+FoEPShQ2zgvK3UQ8KrZnC9dnzRJazfSiWKa+sWDSEBZx8qLmZaTYX5F
+	 aMzR3lUivI4Hfc5JdEgE4YQVLQDUGVMVMulkEyE7Z2eNDaEy+GXUc1p5DoXfX/OyN/zsp
+	 gSSueahi4dLFEi1Usr28p5KmmN/Cj20QszYK1Dy18MordA2fxTKkOR6y1pZsYPnmR9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MGIcU8ZA;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1ue8J9t;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9441F606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9441F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF5A606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF5A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MGIcU8ZA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1ue8J9t
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490b7266f7bso358890f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:53:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=puGjpmFG3lKJSyV4eX1drD9gcSxSR5DVoSDs+MwxPNs=;
-  b=MGIcU8ZAQO2F/Vgr2ud1MfhURf+ZmGdUlQoP5aj6cCYUoLOl/lA/YY/y
-   yyYic/xf5BaEERaxe2YzbTuXn4ydwp8DRLa0IKefYMCgiurhc3qVA5V2E
-   kl8HOY2dncNVvy4Zbq16k9CRhPg+ZMgz8FNMQBJua1mzcqUfgtJOX4M0T
-   w=;
-X-CSE-ConnectionGUID: VMa+tztwQECvyoBFPEb+7w==
-X-CSE-MsgGUID: UPFlsN8bSwyimTCRaV9MnQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,83,1794870000"; 
-   d="scan'208";a="164941334"
-Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:53:03 +0100
-Date: Mon, 7 Dec 2026 10:53:01 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Marco Elver <elver@google.com>
-cc: Julia Lawall <Julia.Lawall@inria.fr>, 
-    Nicolas Palix <nicolas.palix@imag.fr>, linux-kernel@vger.kernel.org, 
-    cocci@inria.fr, kasan-dev@googlegroups.com, 
-    Bart Van Assche <bvanassche@acm.org>
-Subject: Re: [PATCH v3] coccinelle: locks: Add must_hold.cocci
-In-Reply-To: <20261123104616.226112-1-elver@google.com>
-Message-ID: <c6721824-67ab-629b-8530-4d11adf3af4@inria.fr>
-References: <20261123104616.226112-1-elver@google.com>
+        d=gmail.com; s=20260707; t=1796637233; x=1797242033; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=00RjpA+eEvJC2RMKqYaCWcaCAxEC72HAaLZ/0bOniJw=;
+        b=B1ue8J9twrNv/WSBzkv5zQanHYlrhdVcJAZQ1KcmYxgm47cb5wH1n8AEs5JqbVsYMk
+         qOa3C5E7IVModOzNGiev2PCA/xsBqytPFWH9WSKMjMI3IpNn4hH/FLFANEORxYFQuFcE
+         wmzvoUf/w9M/f3JFclHu8+58nVHKTkaI62YuDQEnbWUTtRp9KKH1hV6y1+tNCmNToVGw
+         sjmClENYLSOQ8T4ehiCfEgOen40NEDfm2j73rqFqH6ZzARzTNczXwTeCOwOonpLdhBnJ
+         +r1hv/VoZqgnf3UuTY3wDogW60yq7qH+pxVdNxy87ui4XhuTJXZywFDSLBntGUyFn74p
+         tL8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796637233; x=1797242033;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=00RjpA+eEvJC2RMKqYaCWcaCAxEC72HAaLZ/0bOniJw=;
+        b=2PMdjzFJli+7Ew3RPUvsFs7vNtQIY7NDPNG2ZtNfnYvzYOz3luVirOetxvSwRPWdd3
+         Q09cMn4IC6LNEtXJdI3BSLg92H8MCu2V3WavOlIoiehmx6+bl/wIRLt9IbbElaXWP1Bl
+         pdJuHepKLHQXuthNhL/4g9YtKg30cq6mgJbbYomM0xrdPJ4tIDRCkbSIwJGbga2AAJiv
+         YchiVfRYVKS0EE3KIIxgetgQUh2htMLl+zZzVwTPTjAaLXLsnf9xBYFN5iam+JvQLrvP
+         nHbE/cpPWJRGg0MNcE8jcy8YS28w/21uFEeZbCxnrl5TjOahoJ5gZHMbA+rZ0BlnCEXh
+         3sDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEq1MyKz+WnciXufZJcnjmn/IgKUZq2NayQSZR5lPW/ej/sHSFCdmocq1yA563JdimA9apsoG5gGiBkSI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jrwv0l0i4lpDyEspSXW14oPN06rz98SXLrTGOwwuC9RVdsgmM
+	uCGJt7WZoHktdJKPqri8t1zKjR/q6fBDMfAR0R7KLve5lJWOki86eWN0
+X-Gm-Gg: AZFdTZfjne2ZVXJYdlA88Xl93pqa12uhh6fKWZ3WlSJtrxGb6yZCHlPJjpRszsrBiv0
+	8DTARrTdW9AP46fAAGrcikCqKWV+SkmdQw2iFe6MdnZWcOW8pJJHTvtTcOz/Fb15bNEOTPd2wjg
+	hhfDdy/UTja17cd9733A+e0oAlC+Twotw8kv5ZycFbpwlzK48DIZOigtXqCu6bSed7QU8sr/xKm
+	TCsWD0Iqe7Xtr9iiiyt2i2651yBxhKltdRYchG2Gqnqixose2Lz+oT9qSbJwO7Ic2XTm+LEbWyZ
+	aNPBX5JROn9sFKudhiE24i3zp80NVqKzfJCPl64CHxEcf4JlnWNXosv6UXGiPyLNYIc+0SzxAnY
+	vGE7NQvfjW37Gc14BnMLpraXtYxvCHZx05i02830yDJZAT6dlem6uM8uGcC3N+ykQOfqYDIQ/nj
+	Kut11gzIfuZsJpKspbFjnkdkVdLw1MsRpwzXq9WuorfzkJBMEtYBw70QYAU+oweawaMW9x3eO7X
+	X3QNOqT7qok2Vg4MPt0+465V3RvHu+CMAp9U95l8Hgs+q+1xQGsMHGjBdk141nh6ahyFme1hGUt
+	xBp0ydZZHYGyGutDQ71U
+X-Received: by 2002:a05:600c:4754:b0:4bb:7ad9:301f with SMTP id 5b1f17b1804b1-4bbf10aa453mr146503735e9.2.1796637232879;
+        Mon, 07 Dec 2026 01:53:52 -0800 (PST)
+Received: from skbuf ([2a02:2f04:d204:2901:9a7e:f3cf:f681:8e3a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17160desm173148915e9.2.2026.12.07.01.53.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:53:52 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:53:49 +0200
+From: Vladimir Oltean <olteanv@gmail.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: andrew@lunn.ch, netdev@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, alvin.sipraga@analog.com, sdf.kernel@gmail.com, 
+	linusw@kernel.org, florian.fainelli@broadcom.com, f.fainelli@gmail.com, 
+	paweldembicki@gmail.com, tobias@waldekranz.com, daniel@makrotopia.org, 
+	linux@armlinux.org.uk, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 0/7] net: dsa: bridge numbers across switches
+Message-ID: <axZ3u564gg6VdjZN@skbuf>
+References: <20261206100504.1409651-1-julius@bairaktaris.de>
+ <axWZAlNxFFH4Vko6@skbuf>
+ <20261206230910.647001-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,245 +102,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206230910.647001-1-julius@bairaktaris.de>
 
+On Mon, Dec 07, 2026 at 12:09:10AM +0100, Julius Bairaktaris wrote:
+> On Sun, Dec 06, 2026 at 07:19:57PM +0200, Vladimir Oltean wrote:
+> > What problem are you really trying to solve here? What made you write
+> > these patches?
+> 
+> While working with an LLM on a tag_8021q tagger for qca8k in OpenWrt,
+> I had it review the bridge number code that tag_8021q relies on, and
+> that review and the ones of v1 and v2 flagged these. I reproduced them
+> with dsa_loop in QEMU.
+> 
+> Julius
 
+OK, so it sounds like the LLM used you to write these patches, rather
+than the other way around.
 
-On Mon, 23 Nov 2026, Marco Elver wrote:
+You can absolutely ignore LLM produced feedback if it is irrelevant to
+what you're trying to do. In fact I even prefer you to ignore it, if the
+alternative is to produce a soup of words that reviewers will have to
+untangle.
 
-> Clang's context analysis treats lockdep_assert_held*() as an assumption
-> that the lock is held. A function that asserts instead of being
-> annotated with __must_hold() therefore passes the analysis, but its
-> callers are never checked.
->
-> Add a script that reports functions which assert on all paths that a
-> lock is held, where the lock can be named in a function attribute, and
-> which are not annotated with __must_hold*(), __releases*(),
-> __cond_releases*(), __context_unsafe() or __no_context_analysis. A lock
-> can be named if all identifiers in the lock expression are parameters or
-> member names, or if it is a global of the form &name or &name.member.
-> Functions that mention the lock before asserting it, e.g. to acquire it,
-> are skipped.
->
-> lockdep_assert_held() passes for any mode, so for it the script cannot
-> tell __must_hold() from __must_hold_shared() and reports both.
->
-> For example, on v7.4-rc2:
->
->   kernel/locking/rwsem.c:396:1-20: rwsem_del_waiter() asserts &sem->wait_lock is held but lacks __must_hold(&sem->wait_lock) or __must_hold_shared(&sem->wait_lock)
->   kernel/futex/pi.c:919:1-20: fixup_pi_state_owner() asserts q->lock_ptr is held but lacks __must_hold(q->lock_ptr) or __must_hold_shared(q->lock_ptr)
->   drivers/nvme/host/fabrics.c:650:1-20: nvmf_lookup_transport() asserts &nvmf_transports_rwsem is held but lacks __must_hold(&nvmf_transports_rwsem) or __must_hold_shared(&nvmf_transports_rwsem)
->
-> Limitations:
->
->  - Annotations on a prototype in another file are not seen; non-static
->    functions are reported with "check prototype".
->  - Annotations are detected textually and are not matched against the
->    asserted lock.
->  - Functions that require a lock without asserting it are not found.
->  - Only lockdep_assert_held{,_write,_read,_once}() and
->    assert_{raw_,}spin_locked() are matched; wrappers such as
->    lockdep_assert_wiphy() are not.
->  - Functions that test the lock expression before the assertion, e.g.
->    __futex_unqueue(), are skipped along with those that acquire it.
->  - &name.member is assumed to be a global.
->  - Lock expressions that contain a cast are skipped.
->  - spatch 1.3 fails to parse functions annotated with __cond_acquires*()
->    or __cond_releases*(), so these are not checked unless a macro file
->    defines these as MACROANNOTATION.
->
-> Cc: Bart Van Assche <bvanassche@acm.org>
-> Link: https://lore.kernel.org/all/CANpmjNNM=qBJMvBkRu-WbhKA0hnkb_Bk8fyF9DTTsVmENDvZuQ@mail.gmail.com/
-> Signed-off-by: Marco Elver <elver@google.com>
+There are a gazillion problems in this world, but as a general rule of
+thumb, if it's an LLM that pointed you to them rather than they having
+real world impact, direct all such patches to net-next. dsa_loop is not
+a real world driver and may also be used non-real-world conditions.
 
-Acked-by: Julia Lawall <Julia.Lawall@inria.fr>
-
-Marco, you can take it.
-
-julia
-
-> ---
-> v3:
-> * Also skip functions annotated with __cond_releases*() (Bart).
-> * Keep whitespace between words in the lock expression (Bart).
-> * Read each file once, and only record parameters of functions that
->   contain an assertion (Bart).
-> * Document that casts and __cond_*() annotated functions are not handled.
->
-> v2:
-> * Report both __must_hold() and __must_hold_shared() for
->   lockdep_assert_held() (Bart).
-> * Fix detection of annotations on prototypes in the same file (Bart).
-> * Make "forall" explicit (Bart).
-> * Skip functions that mention the lock before asserting it (Bart).
-> * Require all identifiers in the lock expression to be parameters or
->   member names; accept &name.member as a global (Bart).
-> * Match parameter names and "static" in SmPL instead of with regular
->   expressions (Bart).
-> * Also match lockdep_assert_held_once() and assert_{raw_,}spin_locked()
->   (Bart).
-> * Document skipped attributes and further limitations.
-> ---
->  scripts/coccinelle/locks/must_hold.cocci | 149 +++++++++++++++++++++++
->  1 file changed, 149 insertions(+)
->  create mode 100644 scripts/coccinelle/locks/must_hold.cocci
->
-> diff --git a/scripts/coccinelle/locks/must_hold.cocci b/scripts/coccinelle/locks/must_hold.cocci
-> new file mode 100644
-> index 000000000000..a393d229d2bf
-> --- /dev/null
-> +++ b/scripts/coccinelle/locks/must_hold.cocci
-> @@ -0,0 +1,149 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/// Find functions that unconditionally assert that a lock is held, but lack
-> +/// the corresponding __must_hold() annotation. The compiler's context
-> +/// analysis does not check the callers of such functions.
-> +///
-> +/// Only locks that can be named in a function attribute are reported: either
-> +/// all identifiers in the lock expression are parameters or member names, or
-> +/// the lock is a global of the form &name or &name.member. Functions that
-> +/// mention the lock before asserting it (e.g. to acquire it) are skipped, as
-> +/// are functions annotated with __must_hold*(), __releases*(),
-> +/// __cond_releases*(), __context_unsafe() or __no_context_analysis.
-> +//
-> +// Confidence: Moderate
-> +// Comments: Annotations on a prototype in another file are not seen; such
-> +//	     functions are reported with "check prototype". Annotations are
-> +//	     detected textually and are not matched against the asserted lock.
-> +//	     Wrappers like lockdep_assert_wiphy() are not handled, nor are
-> +//	     lock expressions that contain a cast. Functions annotated with
-> +//	     __cond_acquires*() or __cond_releases*() are not parsed unless a
-> +//	     macro file defines these as MACROANNOTATION.
-> +// Options: --no-includes --include-headers
-> +
-> +virtual report
-> +virtual org
-> +
-> +@initialize:python@
-> +@@
-> +
-> +import re
-> +
-> +# All of these imply that the lock is held on entry, or disable the analysis.
-> +ATTRS = re.compile(r'__(must_hold|must_hold_shared|releases|releases_shared|'
-> +		   r'cond_releases|cond_releases_shared|'
-> +		   r'context_unsafe|no_context_analysis)\b')
-> +
-> +# Parameters and linkage of the functions matched by rule r.
-> +params = {}
-> +static = set()
-> +# The most recently read file: (name, text, lines).
-> +src = (None, None, None)
-> +
-> +def key(pf):
-> +	return (pf[0].file, pf[0].line)
-> +
-> +def missing_must_hold(f, a, E, pf, p):
-> +	global src
-> +	k = key(pf)
-> +	# Drop whitespace, except where it separates two words.
-> +	e = re.sub(r'\s+(?=\W)|(?<=\W)\s+', '', E)
-> +
-> +	# Identifiers that are neither member names nor called functions.
-> +	free = re.findall(r'(?<![\w.>])[A-Za-z_]\w*(?!\w*\()', e)
-> +	if not (all(i in params.get(k, ()) for i in free) or
-> +		re.fullmatch(r'&\w+(\.\w+)*', e)):
-> +		return None	# Cannot be named in an attribute.
-> +
-> +	if src[0] != k[0]:
-> +		with open(k[0], errors='replace') as fp:
-> +			text = fp.read()
-> +		src = (k[0], text, text.splitlines(True))
-> +
-> +	# Attributes on the definition, or on a prototype in the same file.
-> +	hdr = ''
-> +	for l in src[2][int(k[1]) - 1:]:
-> +		hdr += l
-> +		if '{' in l:
-> +			break
-> +	if ATTRS.search(hdr.split('{')[0]):
-> +		return None
-> +	for d in re.finditer(r'\b%s\s*\([^;{}]*;' % re.escape(f), src[1]):
-> +		if ATTRS.search(d.group(0)):
-> +			return None
-> +
-> +	if a == 'lockdep_assert_held_read':
-> +		want = "__must_hold_shared(%s)" % e
-> +	elif a == 'lockdep_assert_held':
-> +		want = "__must_hold(%s) or __must_hold_shared(%s)" % (e, e)
-> +	else:
-> +		want = "__must_hold(%s)" % e
-> +	return "%s() asserts %s is held but lacks %s%s" % (
-> +		f, e, want, "" if k in static else "; check prototype")
-> +
-> +@r forall@
-> +identifier f;
-> +identifier a = {lockdep_assert_held, lockdep_assert_held_write,
-> +		lockdep_assert_held_read, lockdep_assert_held_once,
-> +		assert_spin_locked, assert_raw_spin_locked};
-> +expression E;
-> +position pf, p;
-> +@@
-> +
-> +f@pf(...)
-> +{
-> +	... when != E
-> +	a@p(E);
-> +	...
-> +}
-> +
-> +@prm@
-> +identifier f, x;
-> +type T;
-> +position r.pf;
-> +@@
-> +
-> +f@pf(..., T x, ...) { ... }
-> +
-> +@script:python@
-> +x << prm.x;
-> +pf << r.pf;
-> +@@
-> +
-> +params.setdefault(key(pf), set()).add(x)
-> +
-> +@st@
-> +identifier f;
-> +position r.pf, ps;
-> +@@
-> +
-> +static f@pf@ps(...) { ... }
-> +
-> +@script:python@
-> +ps << st.ps;
-> +@@
-> +
-> +static.add(key(ps))
-> +
-> +@script:python depends on report@
-> +f << r.f;
-> +a << r.a;
-> +E << r.E;
-> +pf << r.pf;
-> +p << r.p;
-> +@@
-> +
-> +msg = missing_must_hold(f, a, E, pf, p)
-> +if msg:
-> +	coccilib.report.print_report(p[0], msg)
-> +
-> +@script:python depends on org@
-> +f << r.f;
-> +a << r.a;
-> +E << r.E;
-> +pf << r.pf;
-> +p << r.p;
-> +@@
-> +
-> +msg = missing_must_hold(f, a, E, pf, p)
-> +if msg:
-> +	coccilib.org.print_todo(p[0], msg)
-> --
-> 2.56.1.750.gf70dc682cf-goog
->
->
+Also, the stable kernel (to which 'net' patches will be backported) is
+supposed to be stable, so changing the locking scheme of a framework is
+a major decision and the justification must be strong as well. Please
+consider updating Documentation/networking/dsa/dsa.rst with the locking
+rules you want to propose, explain why they're this way, and please
+hand-type that part. It's not that I'm anti-AI (I'm not), but it's the
+one thing I can ask to ensure that I'm not the first human reading it.
