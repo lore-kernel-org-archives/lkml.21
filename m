@@ -1,75 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675095;
-	b=clbd1NdbZgIe9TIx85uDBJwt6aM7WC1FZapR2moX3qDwkOLVU0/hS9cwnTjsOozX2nAZ
-	 0BPmAaIxowzJTtz1hPcET++btX/Jk2QnxjN8XUPn0Wd8Mf3LVee/mSHD/uFsdTXqBP4v0
-	 W0RwUGMdDVBMn3Glt+bM5czzcSeK/MulHsQJi+b9KPqTCd1qfpQQq0UqYJOECvCQ4CT3H
-	 pnp179Nfa0Onl8ENWsH6YZdGRfozCS0yNOJfzQvSiG7bwBF4sUyyNI4nub6ybU11pUwxV
-	 xuaMhatqCO/ayYvH+S0RBri49oCsIwRgbnl7BOnFo+Bmqj1LlgBMFer7t5DqnlYzIvQ==
+	t=1796675096;
+	b=VmAuegSSwizYWgeBuHyfCZdq9zcFyuBp242pJyJEqwiSMP+dIwrfNhNX8geMaT7WGRYd
+	 SjMAmIu1wP3AdHK7pDq2FrqDGGDDacc4Z7oG1aBCJ6kRaV4M3fXsgYa4X73UzmCn1PS5m
+	 DHtAHhpNmcAVMXSQ0nO6YINgEutcitZOTe1VkPMkDaogUrdffoc/28Wec210qZUQV/SCg
+	 zyzrtSl9KNzjDqnF8/SviESK4+tNg5mG4BqEuMjnMB/cS+GWPykwAl8/ZsAj2rS60oE/h
+	 OFQnIdjSAqYV6TxWI2P8y+zTB8lvi3pll5ZT1jzgp8e3y/u0/et5gzyn3cCKBCJJcmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
-	b=W/YuOOSPkim898ayOOaup3MOOvR4lCa7XpGeTpxRZRxchN/GkO8Eveo9K+5pLlynE0GX
-	 ZSweMrlD81e2P3ggbGN4YwqnuXXACiKiD/m195wmNO4X6JMAfmlL4xKVSUqmymOWW4X7I
-	 PxHzSMEfP/yGI0REbr+CxbMqHLvTbj4qsFiNtbcWZD6P8sqjtTJ+4naQISEyKVkQ4VEaq
-	 Ob1r8+7Jh7TpGp/yeu50O655M6/XyhazfSn/qsxTJmKJhnjYJFXxy3OFfhJ1cYZSy4nPg
-	 lTssylmtw9jcJ5P1Sa/TaxfjPuizEwZrk+ZfkGWIuQ07Y4zSWqbZtyPiI4YIRKvhiyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675096;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E1mP7QpbSr1h8HATo9O2o1VObb6VL5x/IeWj1I4AGGo=;
+	b=U/ckJqIBDjt33ps75jGcpc1EE71uNR62ci4zW9NC63+IexbJG+Xyj8q7tm3TwvheUILu
+	 CF+PdTdW7bg5903J+NttQh2H7NGNT2XDF2qiLth7xusDUTmFmllSTOyXp1acTRxR3dmZu
+	 ZqTj05E8t2p6Ncw9jyb6umh77XmLNs4/xrHmC3UZ3CGRVjbF0Y3wP1ViGjq2Kg3ZrpgBy
+	 aV53Aj9FuFXdHEsxsdNHChHrD3xY/DpJv3nxqjnn2lBl40OQzraHfMLJZERgzgSThrHAK
+	 JwqcEI0LlC8V3+bA1q+glK7WudmM7Ax+z0s67QrFryo0rryYLlzT2QzDEb/4wmKMM3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zovw+8J6;
-	arc=none smtp.remote-ip=209.85.208.199
-Received: from mail-lj1-f199.google.com (mail-lj1-f199.google.com [209.85.208.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKOtb1Ge;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5B5606A333
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5B5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D773B606A338;
+	Mon,  7 Dec 2026 20:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zovw+8J6
-Received: by mail-lj1-f199.google.com with SMTP id 38308e7fff4ca-3acf056c220so18013081fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:24:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796675093; x=1797279893; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
-        b=Zovw+8J6DOMeXKQ97RtIbGP17DIbqSFctMKn0nscYrzSHHOuN4WOkF8TGe/twHvjIC
-         OrH7wqd1COCcUq4BGIH9Y6Fydm1Y83aDwzcbaQnvFTK+JLX35pl40Wgy7x+VwxWbEQ1o
-         NweGnv9rhWpM8nQHIT/ApPVpfZ0KUsgEGqYfUcpXa8c6pU6wQNqdUaDlLKdwpUMy8DW8
-         ltT0zFntHw1qLXi2dZuGYm81l8rgomLMEZUWNTTRuGmP0ZHF831VgVxVU1nD+UPw4eof
-         WyaSn3Ji05jX5VQlgOSgXLPVC5yFXSC9lkFqT9Sswz6Dmsg5r/gCvAQsbsugg02HhKnH
-         KMwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675093; x=1797279893;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G163AoQHGfs/gQ1x4cG/X782+TLqNOvZcho2REtU08o=;
-        b=ftbEDwN/WZsRNOk+xRhOsg0+IwQ3zRwAvTZSHDCNQdq0qUxoi2ggQLpTzuJpZvGRwJ
-         VH3jQhy8wV6JqV2E9N5x25h48ka8fKCA7Kc9vQzW4BusExWU65X71ljYYu7//bOBn9lC
-         vfVddL5s6pHjmsDrbxsfpWogtkaBiWQbn4fUoRojUKUxPWvOrdABZ5Xej7EvcyU+fYvK
-         s6HGpydnKXBbID0WAhg/cxsgMrbgGZhsw9F5zO38WybQbfQUPs9Q8MfP6+k85ZJdCkf+
-         UdHsfACS3UuLS9gRDk6STZxA9aYjb/QLjIJP1hlBmh4SUAx+zkn7BGsNgj6pONh6nanW
-         LydQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSIWptGHfFsHsHcXvBT/jr6bqUFHI/XY4WLWcXoBoyxHbRYoe4wjf3T5yH4xSnLAggKe7SxWb+L2svsxo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaOiEPWCSt6RTeefav1/LnrVjUo95uW/zj7e7FIcABkREF4Mlh
-	he1Z6VQY8EQU+nP3tN58lWSy7g2es7yCHgPTL4fkNFW5aKdOcifMzTBNtQmJ5LgfEGLTPGl549+
-	exvvDBdPngA==
-X-Received: from lfru12.prod.google.com ([2002:a05:6512:20cc:b0:5c3:a740:a9dc])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3c95:b0:5c3:a4ef:df16
- with SMTP id 2adb3069b0e04-5c3a4efe64amr758089e87.11.1796675093526; Mon, 07
- Dec 2026 12:24:53 -0800 (PST)
-Date: Mon,  7 Dec 2026 20:24:48 +0000
-In-Reply-To: <axbGs0ZZAqMAOyba@tzungbi-laptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKOtb1Ge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6C61F00936;
+	Mon,  7 Dec 2026 20:24:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796675096;
+	bh=E1mP7QpbSr1h8HATo9O2o1VObb6VL5x/IeWj1I4AGGo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HKOtb1Ge3ANP86pp+VYi43l49oim4J0JTuSyXzZC1nBB8q0zZB6mVnO5hRzrqagxo
+	 R/LHWAhg+oumQ1uNFMAfbNSkEmVkbiNgDQdr/g07iBHqDlGnyXb7PDulqprDJEUxau
+	 tyVZO0kzpFSUtnrCaJ7qm1kHhqcTJhpRNdgVo7SxMS8YoatTY0LZRBth7AhaiBP27d
+	 prQ8BI7pIVlrnlBWWZkQJ8IrQzkx4xHE8kdAjMwCiITLmz9Zni8aMv+U2lwdRLFIhr
+	 jV0dzJWCxNSnADf/SyC+j/qojv7QWODqd9wJk04MT7L7Ck23mpa8NjBjxtQFECKUQG
+	 k6NjZ8Mn5XF4A==
+Date: Mon, 7 Dec 2026 14:24:54 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Manivannan Sadhasivam <mani@kernel.org>, linux-usb@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org,
+	Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	Mathias Nyman <mathias.nyman@intel.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 3/9] dt-bindings: usb: add the Amlogic T7 USB controller
+Message-ID: <179667507164.3265565.12100956247578945480.robh@kernel.org>
+References: <20261129092810.146043-1-tanure@linux.com>
+ <20261129092810.146043-4-tanure@linux.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,65 +66,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130201635.3600292-1-dbalint@google.com> <20261130201635.3600292-2-dbalint@google.com>
- <axbGs0ZZAqMAOyba@tzungbi-laptop>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207202448.2750422-1-dbalint@google.com>
-Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
-From: Daniel Balint <dbalint@google.com>
-To: Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Daniel Balint <dbalint@google.com>, Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
-	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129092810.146043-4-tanure@linux.com>
 
-On Mon, Dec 07, 2026 at 10:46:11PM +0800, Tzung-Bi Shih wrote:
-> More of an architectural question: why does this have to rely on MKBP
-> events to retrieve the data?  Couldn't the EC gather the data and return
-> it in a synchronous host command response?
 
-Hi Tzung-Bi,
+On Sun, 29 Nov 2026 09:28:04 +0000, Lucas Tanure wrote:
+> The Amlogic T7 has two USB controllers that are not described. Each one
+> can be a USB host or a USB device. In the host role it is an xHCI that
+> cannot use addresses above 4GB, although it reports that it can. The
+> driver must know this, so the controller needs its own compatible.
+> 
+> The binding allows both roles, so that device mode can be added later
+> without changing existing device trees.
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  .../bindings/usb/amlogic,t7-usb.yaml          | 78 +++++++++++++++++++
+>  1 file changed, 78 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/amlogic,t7-usb.yaml
+> 
 
-Thanks for the review!
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Asynchronous delivery via MKBP is mandated by the existing EC power
-monitoring interface (synced in commit b57af7f8d194 ("platform/chrome:
-cros_ec: Sync host command header with EC")). During the architectural
-review of the EC power monitoring subsystem, it was a specific
-requirement from EC firmware owners that the EC has to avoid returning
-all rails synchronously from the host command handler for latency
-reasons: after EC_PWRMON_LATCH refreshes the power accumulators,
-reading back up to 64 channels across multiple ADCs over I2C takes
-non-trivial time and would block the EC host-command task, risking
-host-command timeouts and stalling unrelated EC requests. Returning
-immediately from EC_PWRMON_LATCH lets the EC sample/read the latched
-rails asynchronously and emit each channel via MKBP.
-
-Since this protocol is already fixed on the EC side, the driver collects
-the async MKBP events triggered by EC_PWRMON_LATCH.
-
-> `accumulated_energy` is never reset to 0.  Is it intended?
-
-It is intentional. It exposes a free-running cumulative energy counter
-in microjoules since probe, matching standard IIO_ENERGY accumulator
-semantics. This is what userspace expects as it computes deltas between
-consecutive timestamped buffer frames. I can add a brief comment in v4
-about this.
-
-> Consider using `mul_u64_u64_div_u64()` to avoid any potential overflow in
-> the multiplication.
-
-Switching to mul_u64_u64_div_u64() in v4.
-
-> `st->lock` looks redundant:
-> - This handler runs in a threaded IRQ, so it won't be called concurrently.
-> - `cros_ec_pwrmon_stop()` is called via devm after IIO resources have been
->   cleaned up (LIFO), so it cannot race with this handler either.
-
-Good catch. Dropping redundant st->lock in v4.
-
-Thanks,
-Daniel
+But fix the sashiko comment.
