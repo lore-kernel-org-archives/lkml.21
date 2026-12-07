@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633595;
-	b=hveuPHMUvYGVguRiJRBcQ0QeElkfd1Vh5NDDLgphJyn3H8rb/bdP/vO4Lns6wk/32nVX
-	 0bcTYoN9+Lmr+a7kmZrVtQWBFP/zqJ1KNwW4STmXS1abR3iVP0sYntumTteiBsMRSHyDq
-	 D3ski5vAuJvkl/xfEQvyrhBUNnApOTBm5L6cxYRYfVBzaKXh0yWl90TmwPlqdNqjlDknj
-	 kNKZqOUI9m0Sl7YtBADppptMZZ0gDDEFvayoFNN8/0Z0vgHO6DRafIYJFw8beAd/DHwao
-	 pgGSp6pkci+Ag9ttOSUefIPIzuTHPnbaVbNjv7y5kX2CjnWX29vu630J7VmcWKdDlCQ==
+	t=1796633596;
+	b=kpZzbRNUJGoTRqe3IwI97ix4/fi5u+C5RavUaOSCtWHlQnARo9J/hDJUarbk+BNCkY2Y
+	 7tUF4rX4pgQ0XaI2P7dVZ+DYKDK70vw6C1a+Ssfq+BFg8LWT9yJuH+mKGJwMIGQdWgqFe
+	 cr4mXoIFPA1dQvFSx8Eue5yknzhJuHVe9e/nYEVsbMUPHip5nZgCCTp+1PJfwmsELfySK
+	 e7BlrtGZ9OkwAVHNxheA6r1C5KCoNzXCMnANMwZgQ9wjsqP3C/Jit1o6yR9hoQftnwUIE
+	 H3jZ3sGXxGWeiKl/+APYINlZe/UdFl9o8SXLPUPx0DSC6ykQ2KHR4MD9hnk4TlYXTtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633595;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NpmB4X6gqtgLi1wcNXTJiEIWDDPLx9KO4BbXuvEOMN0=;
-	b=sg31IuthiDzt5dRoc8kyJzA8cy/4ZdN1IahA1eGHcCP7U3kHZz0b/n0BlMECV8aAlW4G
-	 iH8n3OLmvZ4Kwdfik53yY3Gi5XWifHZEq62xL15rX8leR7zY6Fau+JY4gNJe6E0hI2f3G
-	 SjQLdYYt3VRaP9vo3HZg3aMCDRAxFe7lZyVUTghrDPGZbGHCsYSjYLF3+o4u/J3Tb4aQm
-	 G2Bm9/oDzNNKs4rCbe7gvfHkGw0Q2OmmcBgjZ8DM5fHYsW55QoI9wzCqhv81qbu7Awe16
-	 AlHmIUuQWLg8nOKq+spHDy+QEB2L0q3+hSzXuc8BwQmgDj64j25GlhFa6hc6mFsE4Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633596;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=L9ZJeuB1JAvcWlB7tzzN08EX33QE3P3xeUYHQKtafTI=;
+	b=wDRzFa/OfbHh1XBab2e9vHD49LEhL4CRGP2j9hGXJ/MfVEWuyNFUk0mGBF262YlLZqCc
+	 gGh/NMlVofwQbk7nU2QGnGBNRpHK3k2Pa97Kdj0iOsAQkW3hDVytv4WRd2Itq42bfd6pU
+	 Cr/LvRdQwwMLJs3Wd84nSXW6xpliMVGGT4k55KLc5WDz6KRjoOb8hLIrrSTafPZUAOxkD
+	 b60bSKhO57Na/JKqb6DN3ExAcF+BMxgvDZj6ob7WKBsQIz7RD0HXIvGdY2rVlNj3+T9fl
+	 7gBYujaxBPHsovrh0oA8gGOagNDDz0cWtI4CTyO4fel/BqnauN/V0IwOdb8yIhRR19g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXtC1eC4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ld6bccLc;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A896B606A31D;
-	Mon,  7 Dec 2026 08:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B5C606A330;
+	Mon,  7 Dec 2026 08:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B5C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXtC1eC4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B9EC1F0093B;
-	Mon,  7 Dec 2026 08:53:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633595;
-	bh=NpmB4X6gqtgLi1wcNXTJiEIWDDPLx9KO4BbXuvEOMN0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iXtC1eC4fOeVhFUTeWvyv83V+XGbeb1n28/VmHHfGW/GM30RlqjabfejgOcTX5Ivx
-	 eUhVYAv+JCYmHFq3l69AZI56cxUgdk4Fx5BxER4xOs2+TZIpU7QcCfDHncGJ97pBL0
-	 0y3Xc6cKTjj2Bx1R4b4PkrG5+JEYUbME7hxVtTVDxq3Wso0SmdRkKVVyxPI46ObeVP
-	 xinwjHRonT706D8CZ2Bwsusv2gRsCzIJc68Hqqm8psTUORJIOv4Z+OH3hEduqCb7Z3
-	 XkheiFt/8GDrimGHkygqb2xaYOUSBRtouqdL7XrluyjuiTyCwYWTeHjX5abYZquNLQ
-	 p5JBQSXmUXo6Q==
-Message-ID: <7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org>
-Date: Mon, 7 Dec 2026 09:53:12 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ld6bccLc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796633582; bh=L9ZJeuB1JAvcWlB7tzzN08EX33QE3P3xeUYHQKtafTI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ld6bccLcdPoP5+CZb+maeZ+N7WgZGDAsFqZXkqBtd4sPNMUFM6AL7QVWg9/Y1Sn1C
+	 61qmzFfUvR/OHHahES5GFozprBoZnGrquQdrLcUiMZodC81fv3zxuYdjQXT3x8ydg8
+	 dhOhzxANzf5VBCOUkqNnAYzEgf/AbF2byO9Uhnlo=
+Received: from [192.168.123.32] ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id D3B864ED; Mon, 07 Dec 2026 16:52:59 +0800
+X-QQ-mid: xmsmtpt1796633579tqs9zpbm0
+Message-ID: <tencent_A20F8078E11E11F080D98A96687E205D2A06@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25G1RL57uV4y6LcqtYHYt2PM3gRGjKjseAE6mf6iOvf5nAqRVPWGH
+	 e9/hLTOV85tI64Zmvo4EP5GdwqU4Ub8A4UIlfHo9kHCXdje8Utsc37QzH9S0Ev+i3MY3BeDHpe3l
+	 rfvYBsbqXN3CLgIs8zNwA6xypIBZvrZMNJIT/rmzbk4+uI3/qjJ+H1H3HKLtUrQRYgREauQ4SWpT
+	 Tcf0flE2DPay3zZOSHdkBgxUVG8eVDK1vlWZqVqVncd5rR5nn+jnWs0FJ7tbfJvLxG/J7dc2ypAl
+	 V0+Sste3LiRoqKWWwsjjjAoEk4qtz3A+8ICBGIassTs6UJkq1us0pXQsY6yu/hpXj4iiX0YqQnck
+	 goSgzaHVpNq7cBJqrw4VdWGrtBzXQxAUKUNhmmsrOCcyDTJ37B8LUr4NxQ9cP3itEuYBfWXPFZyP
+	 v4VFcc4umqx5Yqd+fnqHas/LztAQ3Hw2vkD/v1v+XUZleq7JOHsNVJ3lkhcIC95MS7aWivhZ4cAZ
+	 +K8EJqdhT0Tka+awxi3skaIc5nVPzbyU7a0/hWyu+l2FTxYOjtvyOmSvvrEoRFl2ovomm5R/hnDt
+	 cD9LlMRN+s8BALxRPVpn0byutNW99GMwhdevkGS1LnOz4ku+du5HlKY88HQsrMz8RuX22cVN+uqD
+	 iAu3W2tzAAr0uwCRQbs8rb5BZ57BNWOnuQ2ZFaPx3Mc/nqSqfDoNo1TYjj2QLI4hOh02xbnbdMxI
+	 Qt0ripSMVyPHQQYLGsDRkjnrMiqbh8AoMojyfNoT7sOSw95i19eUnfhRzO1zKk7U0Epi+LJ2KlBA
+	 6cF0aiyXm4rhWOcP//rrFIRu+x8dkn26qllP0lSYMH5Dq8e9v+IQ7oBhivH+snfkjCFm0XIr/62Q
+	 sg2Df9tFXcEe2cZahO1e6VWB7gAEZO1y6W+yMG/FvykB8KcnpDGALRfYJPQSLjrxH6bQEsTQRKxX
+	 c1E78On7yK7NmegU9AOT4dHM66lziawN9GrcpqCxHq9Ujft0WzHNuIybcN/6aTFU6n36x9G2nd8X
+	 +ijaBCrPQMgKD3IbvldGpxs4kgtd8/xa/V4dT6WPhwZtoYyaHibxYmADjwvhwAw7IloETBhcj86Q
+	 C7RI7VrK+t49rpvro=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: NanamiKite <nanami@yosoro.hk>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
+Date: Mon, 07 Dec 2026 16:52:46 +0800
+X-OQ-MSGID: <179663356684.178134.4802979154656526887@yosoro.hk>
+In-Reply-To: <20261206222749.1947f38f@jic23-hlaptop>
+References: <20261204085504.184447-1-nanami@yosoro.hk>
+ <tencent_9200994207A2F601959504D19340EC540707@qq.com>
+ <20261206222749.1947f38f@jic23-hlaptop>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,144 +86,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] devm-helpers: Disable work instead of cancelling it
- on detach
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>,
- Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207005417.2257231-1-ericyunlinchiang@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207005417.2257231-1-ericyunlinchiang@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Jonathan,
 
-On 7-Dec-26 01:54, Eric Yun Lin Chiang wrote:
-> devm_work_autocancel() and devm_delayed_work_autocancel() cancel the
-> work when the driver is detached, but nothing stops it from being
-> queued again afterwards. devres releases in reverse order, so whatever
-> was set up before the helper, an IRQ or a registered power supply, is
-> still live at that point. If it queues the work in that window, the
-> work runs after the driver's devm memory is freed. The comment at the
-> top of this header describes the same window for work cancelled in
-> remove(); the helpers leave it open when the source comes first.
+On Sun, 06 Dec 2026 22:27:49 +0000, Jonathan Cameron wrote:
+> Note that for an RFC I would have expected to see questions that needed
+> answers or some other explanation of why you consider the driver not
+> ready to be considered for merge. Makes sure to include those for v2
+> or just drop the RFC tag.
 
-Setting up the event-source before initializing the work and thus
-disabling the event-source after the work has been cancelled is a bug
-in the driver.
+Sorry about that, the questions were in the 0/2 cover letter, which got
+split into its own thread because smtp.qq.com rewrites Message-ID headers.
+I've switched to b4's web relay now and will drop the RFC tag for v2.
 
-If the event source is setup before the work which it might queue then
-there is a race where the event-source might trigger the work before
-it it initialized and that will trigger a WARN() in the workqueue code.
+> What works depends a bit on how the hardware deals with it. I took a quick =
+look
+> at the datasheet but please look into this a little deeper.
+> options:
+> 1. When using buffered mode we assume fifo is in play and that fifo can take
+>    one of several forms.
+>    a) ODR is same for both accel and gyro and we get them in same order eve=
+ry
+>       time (I think that's what we have here?)
+...
+> I think we have the easy case, but I'm not sure what that means for
+> the ODRs here. Are they just about filtering or do they reflect real rates
+> at which data can be read?
+>
+> The quaternion support is probably best done by just leaving that as sysfs
+> access only given it runs at max 64Hz.
 
-> In-tree drivers that set up such a source before the helper:
-> - qcom_spmi-regulator: the OCP IRQ handler queues ocp_work;
-> - adc-battery-helper (used by ug3105_battery and intel_dc_ti_battery)
->   and generic-adc-battery: external_power_changed() queues the work,
->   and the power supply is registered before the helper.
+Turns out I was looking at an older rev 0.9 draft before; QST has a newer
+Rev A datasheet (13-52-27) out. Checking that, this is indeed option 1a:
+when both accel and gyro use the FIFO, the datasheet requires them to run
+at the same ODR (Section 8.2), and the FIFO just interleaves 12-byte
+AX..AZ + GX..GZ frames with no tags (temp stays at 8 Hz and doesn't go
+into the FIFO). The ODR bits in CTRL2/CTRL3 set the actual sample rates
+(derived from the 22.42 kHz gyro clock in 6DOF mode) and scale the LPF
+bandwidths along with them. Rev A also dropped the quaternion /
+AttitudeEngine support from QMI8658C completely (0x07 is now reserved).
 
-Please fix these drivers to do things in the proper order.
+So I'll switch to a single shared sampling_frequency
+(info_mask_shared_by_all) in v2 and update CTRL2 and CTRL3 together.
+While going through Rev A I also noticed the 6DOF ODRs changed from
+29.375..7520 Hz to 28.025..7174.4 Hz (measured ~221.7 Hz on my board at
+the nominal 224.2 Hz setting), and +/-2048 dps is marked NA on QMI8658C,
+so I'll fix those two tables and update the datasheet link as well.
 
-As for this patch itself, it will make things more robust, so I think
-the idea is good. But please reword the commit message and comments to
-make clear that setting up the event-source before initializing the work
-it might queue is a BUG.
+One thing I wanted to check with you before sending v2: Rev A Section 6.3
+mentions that in non-SyncSample mode, reading the output registers
+without synchronizing to the INT2 DRDY pulse can race with a new sample
+update. The chip has a SyncSample locking mode (CTRL7.bit7, Section
+13.2), but over I2C it requires disabling AHB clock gating via CTRL9
+handshaking, polling STATUSINT + waiting Data_Lock_Delay + burst reading
+through GZ_H on every read, unlocking/relocking around ODR changes, and
+it can't be used together with the FIFO. For an initial direct-mode
+driver, is plain 2-byte regmap_bulk_read() (plus a one-shot STATUS0 poll
+on the first read so we wait for gyro startup without stalling probe())
+okay, or would you rather have SyncSample locking from the start?
 
-Regards,
+As for all the other minor comments (including dropping L: from
+MAINTAINERS on patch 1/2), they all make sense and I'll fold them into
+v2, keeping dev_err_probe() inside chip_init() as you suggested.
 
-Hans
-
-
-
-
-> 
-> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-> ---
-> Sending this as RFC because it changes what the helpers do for every
-> user. A queue attempt after detach is now dropped instead of run. I went
-> through the 66 in-tree users and found none that queues and expects the
-> work to run after its own autocancel action; their flushes are all in
-> probe, remove(), suspend, resume or shutdown. The other way to fix this
-> is per driver, by setting the helper up before the source. That works
-> for qcom_spmi-regulator and generic-adc-battery, and I can send those
-> instead if you prefer. It does not work for adc-battery-helper: its
-> documented usage asks for adc_battery_helper_init() after the power
-> supply is registered, and the init reads psy->battery_info.
-> 
-> The four drivers above were found by reading the users. I looked at IRQ
-> handlers and power supply external_power_changed() callbacks as
-> sources; other notifiers and timers I did not check across all users.
-> 
-> Tested: a local KUnit test, not included here. A device-managed timer
-> that queues the work is set up before devm_work_autocancel() and keeps
-> queueing while the device is unregistered. Without this patch the work
-> runs after the devm memory is freed and KASAN reports slab-use-after-free
-> in every run; with it there is no report. Ran on UML and on ARM32 QEMU
-> (ast2600-evb), both with KASAN. The same test passes with the source
-> set up after the helper, and when unbinding and binding again (the
-> second probe can queue the work as before). Built all 66 users with
-> allmodconfig, x86_64 and ARM, W=1: no new warnings. Not tested on the
-> affected hardware. I can post the KUnit test if it is useful.
-> 
-> This change was prepared with the help of an AI coding assistant
-> (Claude); I reviewed it and stand behind it.
->  include/linux/devm-helpers.h | 20 +++++++++++---------
->  1 file changed, 11 insertions(+), 9 deletions(-)
-> 
-> diff --git a/include/linux/devm-helpers.h b/include/linux/devm-helpers.h
-> index 708ca9131..16071e3e2 100644
-> --- a/include/linux/devm-helpers.h
-> +++ b/include/linux/devm-helpers.h
-> @@ -28,7 +28,7 @@
->  
->  static inline void devm_delayed_work_drop(void *res)
->  {
-> -	cancel_delayed_work_sync(res);
-> +	disable_delayed_work_sync(res);
->  }
->  
->  /**
-> @@ -37,9 +37,10 @@ static inline void devm_delayed_work_drop(void *res)
->   * @w:		Work item to be queued
->   * @worker:	Worker function
->   *
-> - * Initialize delayed work which is automatically cancelled when driver is
-> - * detached. A few drivers need delayed work which must be cancelled before
-> - * driver is detached to avoid accessing removed resources.
-> + * Initialize delayed work which is automatically cancelled and disabled when
-> + * driver is detached, so that sources released later, such as an IRQ requested
-> + * earlier, cannot queue it again. A few drivers need delayed work which must be
-> + * cancelled before driver is detached to avoid accessing removed resources.
->   * devm_delayed_work_autocancel() can be used to omit the explicit
->   * cancellation when driver is detached.
->   */
-> @@ -53,18 +54,19 @@ static inline int devm_delayed_work_autocancel(struct device *dev,
->  
->  static inline void devm_work_drop(void *res)
->  {
-> -	cancel_work_sync(res);
-> +	disable_work_sync(res);
->  }
->  
->  /**
->   * devm_work_autocancel - Resource-managed work allocation
->   * @dev:	Device which lifetime work is bound to
-> - * @w:		Work to be added (and automatically cancelled)
-> + * @w:		Work to be added (and automatically cancelled and disabled)
->   * @worker:	Worker function
->   *
-> - * Initialize work which is automatically cancelled when driver is detached.
-> - * A few drivers need to queue work which must be cancelled before driver
-> - * is detached to avoid accessing removed resources.
-> + * Initialize work which is automatically cancelled and disabled when driver is
-> + * detached, so that sources released later, such as an IRQ requested earlier,
-> + * cannot queue it again. A few drivers need to queue work which must be
-> + * cancelled before driver is detached to avoid accessing removed resources.
->   * devm_work_autocancel() can be used to omit the explicit
->   * cancellation when driver is detached.
->   */
+Thanks,
+NanamiKite
 
