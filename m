@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633239;
-	b=jIBmoRkhr7r6D+tDtyscJGnTO07FOIXgZsk/SgmJXfzIp8gLkuDb3qQq2rg/4PXyYnH/
-	 I63X9J4vEtfRTefvVEhbGg1G9nfvFzXVuV5PfVk0HSdOxveb60fcuZuiSfZla5PRWTccm
-	 ktdyh9yoFGURLwcWS3T+NMpj3ZZcAuV7FUndV45pWmEsUXFCmZmaSL5Ax13bC+0Hf2c9o
-	 WqP208VnPTPPmhUP9dcZdoltXsD/g7v3Kygevyz9Dqu4WMwCPsYrk7ojvetucgZmyllPq
-	 0smrQUQzB4aBkHuzXWfS4gmpf4QyplGl9usT+2Jo0CaAKebV2tCy+qvPdiJKlyENtbw==
+	t=1796633258;
+	b=ss8X35MJyFT1+VTEHtaf3imu1O9vc9DSbeXl2fZOeHpZhl5Z1gOfuU7ZyJipD9hYGfAl
+	 EOrhOc15nYmQzsinzLzIq9pfLEiXfEh9O0/40r7EN0YyG1Xjjma3ZnEBkuyutkr1CEz8M
+	 U3ziAZ3YAk6DdQjTdzqce5XgSUiFSehDgsiSNNkDALPr5lOgGtuvfolQmCN7QUULnz0rj
+	 hm3aBqhdXO7QjcQeC60U20wZxQuoR4QylKpLq4IHRUD/bKrY1uJzeTttJuZYuIYMu2hkb
+	 tDxMhhOMk9guHmCXXxv1BA1qIyOv8E2uchwvE9cLxT5zzDKFyJwgNKUnWEO+D2RR3IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633239;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
-	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6fLTm8LnZDW5unTSSB8sRJqmjHmRAlP5fctlq9w8nis=;
-	b=uLqHixkVHT/bSA63gAoIEnZdxcVnXNAy5zQ+g73fpm0pfE/OEwkU/0bnymSJ5MqcAPcc
-	 KDBmy9xwF5Z1XOV9ipb8HeOsISzG0wAnVZ2EU0nVvNegEfW5d+LmrqcgKCGSQRTt6aFPR
-	 C31lSQvFH7H1apGixEm2gNAhmztkhhwAUTp0Gk6B21OyKVT9En9nbEk4B+RQnZ3Hg/7D4
-	 Pm0L6Zp7aIjkeTPSwt4eIQC58Fmc5lNwqlnq1ZvUWZjRrzzk+FnxptHbnTCcWX6jzLFMT
-	 DTYRBD/ki2s772h1EcXQvvvOg4Kz18zuz/dU+cJa2sjgsZfzWx7bmAmzv2JzTdzVXyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633258;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=IW+wrJyBSRTIqJtShc3QOu4G65AU4yTV9VvzDBYInqU=;
+	b=hUmWo23/WjZg7MlSU6Mo+1CtRjzIA29Fmy1zkS4SIumsBysCU2AbQnD4bgbhFxsUJenH
+	 4bvASq7ccTX2ddTF3MUltNU7h0fnWcER+O8fFprSAvPcsSVRbhnC2QMkLV3Ne25W9oB2n
+	 SxQEtAQktHL3kKnrsqBM6s0HCDeb6REX/hoNjZxBYUmojVvWzx7xvxY2IIP3OZYx57017
+	 tfadYd+nNnig/9TVadMFTcmCjLHdr9bqII6b1JPCS5G+bpvTiNcfbS8iIc82GviqH+Lak
+	 wXT+WXdeZTMnqM/vOVa2yg+5R/r4+btdpuJfU+nC92SIerLik/ytzHrJaRGdyJcQqfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.124
-Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PKXIIAdB;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02EA3606A31D;
-	Mon,  7 Dec 2026 08:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02EA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09048257|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0944326-0.0124667-0.893101;FP=16333712844469032467|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=17;RT=17;SR=0;TI=SMTPD_---.kIJWIMO_1796633225;
-Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kIJWIMO_1796633225 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 16:47:06 +0800
-Subject: Re: [PATCH 0/4] sched/core: Core scheduling beyond SMT siblings
-To: Ahmed Abdelraoof <araoof@amazon.de>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Ahmed Abdelraoof <araoof@amazon.com>
-References: <20261203221307.86078-1-araoof@amazon.de>
-From: Li kunyu <likunyu@open-hieco.net>
-Message-ID: <1a76a86c-a0c1-c733-a419-e155278a7a16@open-hieco.net>
-Date: Mon, 7 Dec 2026 16:47:10 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACCB606A31D;
+	Mon,  7 Dec 2026 08:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACCB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PKXIIAdB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=IW
+	+wrJyBSRTIqJtShc3QOu4G65AU4yTV9VvzDBYInqU=; b=PKXIIAdBB60p8Ox6dn
+	mLk8mMGK75Itw0KtX5vPjOPzR1nyqiYUjrUsuBXVB7+ntcSe2S/RvEElkGooimdQ
+	92xyfvcpQVbaYq6pBhlH+JIgxEfqMr7Yf70tPMsDyi1oGjjySYIki6ax1XfgyrGk
+	2PD8hy03NPuzT8/3sR28fiZF8=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCX+TWHchZr3KwVKg--.21949S2;
+	Mon, 07 Dec 2026 16:47:04 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Naohiro Aota <naohiro.aota@wdc.com>,
+	Christoph Hellwig <hch@lst.de>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] btrfs: clear BTRFS_ORDERED_TRUNCATED on non-truncated split head
+Date: Mon,  7 Dec 2026 16:47:02 +0800
+Message-ID: <20261207084702.10238-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <9c8816c8-fcbd-4d1d-b78d-93c17bdb0d9d@wdc.com>
+References: <20261205071730.77541-1-zihengw03@163.com> <20261205071730.77541-2-zihengw03@163.com> <9c8816c8-fcbd-4d1d-b78d-93c17bdb0d9d@wdc.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,49 +67,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261203221307.86078-1-araoof@amazon.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgCX+TWHchZr3KwVKg--.21949S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trWxKrWUtFyfWrWUtw1UJrb_yoW8KFW5pr
+	1akrWftF48Jw1kKr4qv3WrJr1fK3Z7AF17AFy5Krn5Za45Ar1jyFyIkrWFk3y7XrykZF42
+	qr1qqFZFqr1DJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOJ5rUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7ggfb2sWcojVlAAA3Q
 
-Hi,
+On Mon, Dec 07, 2026 at 09:06:43AM +0100, Johannes Thumshirn wrote:
+> On 05.12.26 08:17, Ziheng Wei wrote:
+> > When ordered->truncated_len > len, the split-off head [file_offset,
+> > file_offset + len) is completely before the truncation offset, yet
+> > BTRFS_ORDERED_TRUNCATED was left set on new with new->truncated_len
+> > still equal to (u64)-1.
+>
+> This paragraph doesn't parse in my head sorry. Maybe s/completely/completed?
 
-On 2026/12/4 6:13, Ahmed Abdelraoof wrote:
-> Core scheduling isolates tasks that distrust each other by never
-> running them simultaneously on CPUs that share microarchitectural
-> state. Today the isolation unit is hard-wired to the SMT sibling set.
-> 
-> New processors can share an L2 cache between pair of cores while
-> providing no SMT at all. There, the SMT sibling set reduces to a
-> single CPU, so core scheduling has nothing to isolate, while the
-> shared L2 exposes the same class of side channel one level up.
-> 
-> This series generalizes core scheduling to a configurable isolation
-> unit and adds support for cluster unit, which on x86 is the set of CPUs
-> sharing an L2. Two side-channel classes motivate this:
-> 
-> - Cache-based channels (Prime+Probe and friends): if an attacker and
->   a victim can co-run on cores sharing an L2 between a small number of
->   cores, a reliable cross-core channel exists. Restricting each cluster
->   to same-cookie co-residency removes that concurrent precondition.
->   Attacks that span a context switch remain out of scope, as they are
->   for SMT core scheduling.
-> 
-> - Frequency-domain channels: one core's activity modulates the clock
->   the whole cluster observes, leaking information without any cache
->   traffic. This series does not attempt to mitigate that class; it is
->   future work.
+I meant the byte range, not completion.  When ordered->truncated_len > len,
+the truncation point lies after the split point:
 
-I have carefully reviewed the description and the patch and understand
-the approach, but I have a couple of questions (performance is a major
-concern for me):
+  |<---------------------- num_bytes ---------------------->|
+  |<------- len ------->|<-------- num_bytes - len -------->|
+  |<------------ truncated_len ------------>|<-- truncated ->|
+  ^                     ^                   ^
+  file_offset      split point       truncation point
 
-1. How much does this actually affect performance? For example, on
-   machines where SMT is disabled or not supported, as mentioned in the
-   description.
+Thus, the split-off head new covers [file_offset, file_offset + len) and
+lies entirely before the truncation point; only the remaining tail ordered
+is truncated.
 
-2. As Peter mentioned, are we only concerned about L2 security and not
-   considering L3?
+However, alloc_ordered_extent() initializes new->truncated_len to (u64)-1,
+and new inherits BTRFS_ORDERED_TRUNCATED from ordered->flags.  On the
+normal COW completion path, insert_ordered_extent_file_extent() then uses
+(u64)-1 as the file extent item's num_bytes.  The extent-map cleanup also
+sets logical_len to (u64)-1, resulting in:
 
--- 
-thanks,
-kunyu
+  unwritten_start = file_offset + (u64)-1
+                  = file_offset - 1 (mod 2^64)
+
+So this is not merely a stale flag: both the file extent length and the
+extent-map cleanup range are computed from the uninitialized sentinel
+value.
+
+The ordered->truncated_len == len case is separate: the else branch sets
+new->truncated_len = len and keeps BTRFS_ORDERED_TRUNCATED set, so the
+cleanup computes unwritten_start = start + len = end + 1.  We directly
+hit this case in QEMU while testing patch 2/2:
+
+  WARNING: fs/btrfs/extent_map.c:820 at btrfs_drop_extent_map_range+0xbb9/0x14c0
+  RDX: 0000000000000fff RSI: 0000000000001000 RDI: ffff8880063324d8
+  Call Trace:
+   <TASK>
+   btrfs_finish_one_ordered+0x554/0x1d90
+   btrfs_finish_ordered_zoned+0x298/0x970
+   btrfs_finish_ordered_io+0x10c/0x150
+   btrfs_work_helper+0x175/0xcd0
+
+Here RSI is start (0x1000) and RDX is the inclusive end (0xfff), matching
+unwritten_start == end + 1.
+
+I'm happy to send a v3 with this clarified explanation and trace in
+patch 1/2's commit message if you prefer.
+
