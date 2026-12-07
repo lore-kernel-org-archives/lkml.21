@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684089;
-	b=rrjKNnojFa+KVO62qByunOLKV02mpr/dp+hjCH8mcDXJ/ptpY3sJAA5pTkL4ouYwSvNl
-	 GQr3oUNvADcZJjlIvfue2ANHiVteyKw9Z303pg2M/z8D2zcB+lGQ+1nmr5w3szpFf5ItN
-	 AEK0ZD+PRvEyfhmCs8w/1tTkeTOzrJ7D3FlJuiPatXem2OjFDFYOqFdtZ+DP05o+5dNzF
-	 GnIa4vi+1IW97vqScyz5LUIlaFWHtiiBDclsOqYcxPpOmzPDV+fuk9klaM6JxcU9MTXIR
-	 In8oGzG3ryRRMQg+vXkyQYSEh0l/p23rEjUWZQyYN+ctgN9GDqkQPt9YYaIDMJZ/LoA==
+	t=1796684090;
+	b=ab1aswEQLhP0ZkQGd+DmbqlG6BUCthWK9kn6zKnB17CtLkmLmN8QcjJuOU9CPZD+q6/h
+	 joXk52jMmoytdS9pkpYCQoAhfQOBNYtc8lIXcLKQ9dbOBnvMaqBkRXs1RHb1LW3xkinB9
+	 lviRsc6xgt8YbxjM0XuxILYE3seLUqBxRoHXAXxbknacBG6Z11E++FLPuhnV9SzRXdSO8
+	 7UEtVGl2oAG+pFgaLLdQfSntoFmvk8tMDNu4+OcrWDfwOmCApEn9Z9ASMCQEtA/pvILWs
+	 Uv46PtXJwHrjdgLsNzfZO97Qwm+8l0/+Gy2bqiQYRbux1vkPM40HjaSsi29i73jvn1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=amNG0JOWn1o+naSUo0SirSLDqpbCOmi+2poCPmZuZRc=;
-	b=H2kuY/wXi91Mzll64v8CR4dsS4u1ofxJZrVvQglTotvrJYGaPB7xMdPs7aeNP4rCWkPV
-	 hH2TpKuc+5obLHqEcJlUgGYFrO2nOme9OJhFoBYA+XCh2HCKQbLMNfkvUAIOGp2pmnWBs
-	 Fzg1VbhIDG9XiopX5XNn83we5231jQlRRmIbR40QkTjaf304vDhJacv+MqkmAp7D7oCSL
-	 QFYVgjet1je0MqKH6pMacnAkhgbFdEOzyVUqD7Ka1CP3rvTOqvYmDwEzm32QWwXEwbKGO
-	 S10czRFc5nktTFnRBTDkp6Tp7870PbU+6yH5EHb2ucrqiP3bkzhD4cPClJHHIhrziDw==
+	bh=4ttQsY21SOax5Ieh6wCWcoLX7ixLLbIEj7AVhiMQna0=;
+	b=Sy0p5IJWR0QHIEq9z/OOGw5yjJe3kvqM640Sr+294z5d/J/maKsur6VeGbadoQ7EKct1
+	 E2ghufw5z3s4S/lwUmb4hpTbEsllFo2K/nrOL5zHv82SUPzpUg/sH0K5J3mskhKCz2dWd
+	 /FCJcZV2sts3JbC3VflEOeHA/tFm4CQF+zwWP4kM43oJA7Iitr4FDLEnR+ft/prdtqtON
+	 Xk/8hV5uAS820kjQzOzGLa2jBoOH2tdomBiSqG3r5ZY3091IPE7m9TYLHahpxPfrPN4tG
+	 7ZHg20kQzdo3x/MD/Dw0v2Y+OmdqbxM9C7E/BOBFII22g8YDktaHOys4YlBT+ar3uqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se0tPe94;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdKSTGds;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E91606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66C2606A68A;
 	Mon,  7 Dec 2026 22:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se0tPe94
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A711F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdKSTGds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802DD1F0093B;
 	Mon,  7 Dec 2026 22:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796684089;
-	bh=amNG0JOWn1o+naSUo0SirSLDqpbCOmi+2poCPmZuZRc=;
+	bh=4ttQsY21SOax5Ieh6wCWcoLX7ixLLbIEj7AVhiMQna0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Se0tPe94G6LtVz4jXFPx0fA6IOPe1BRKJAul5S34xEGsvta/qzJCfIwrO6HqQEmiS
-	 9CjBAvryTtTmcA6g/3LMnJNmngvx3EgveQE/hAFGUdBhJWwbyr18dWg2tFXSmEQ+Ij
-	 f+XWKBsSTNlXiKBj9r7kRTpUy0S2AMQ+ThQjI1o1HtjcKkcmNmHGyihhZxielJG+DL
-	 GBOCKDfmVO4yFD5zwLTaQFKOySgNDDX3FT1SR2EMvtQZWnHp/hHVNMps8qmQr0d8Dj
-	 ltzUtoAXF8xIWm3bsmuFR6wDarhys7a1Z1hFRlbujDa/VIpRMvQoaq/AR0bivtlsM/
-	 SjPXsXcPFNc+Q==
+	b=WdKSTGdsWxtf5CHbqZ1xwVhDLUGLyZZ7LXYNGpZgx3q7xU+a0PuG8Z7Hds5AWKAjr
+	 sRR9nNCHuf/uiy5THEBR+8P3SA3E3LXWV5Wlp5kshAg7bUhkQRcFNsVLbGQ6YFidlv
+	 y6ePYOmyv5lu0P/9tH7ailsx5uXJogJgee/cGKQ4tJzD8TL7DsOXRff36Mv0EfLZOV
+	 OqWBJcyNY49sYCbkD81EweLkQ283sM7CP2FugNj5s3Jcc3ellE234eAYD0L1Le47iZ
+	 1oynI3TxxBJZAHG9G7nbPROVnXKKBVsPTu1IXxCD5aElUSZ/O6c40Qr1ba7ws9s5BD
+	 778ocGN/8uIWA==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org,
-	Ulfar Erlingsson <ulfar@google.com>
-Subject: [PATCH v2 2/4] KVM: nSVM: Update virtual LBR state/intercepts on KVM_SET_NESTED_STATE
-Date: Mon,  7 Dec 2026 22:54:40 +0000
-Message-ID: <20261207225442.1954184-3-yosry@kernel.org>
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH v2 3/4] KVM: nSVM: Call svm_update_lbrv() outside nested_vmcb02_prepare_save()
+Date: Mon,  7 Dec 2026 22:54:41 +0000
+Message-ID: <20261207225442.1954184-4-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261207225442.1954184-1-yosry@kernel.org>
 References: <20261207225442.1954184-1-yosry@kernel.org>
@@ -64,46 +62,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KVM calls svm_update_lbrv() to check if virtual LBR (i.e.
-SVM_MISC2_ENABLE_V_LBR) needs to be enabled in the VMCB and update the
-intercepts accordingly on nested transitions, and when
-MSR_IA32_DEBUGCTLMSR is updated.
+svm_update_lbrv() must be called after both the save and control areas
+of vmcb02 are set up as it uses fields from both areas. In the nested
+VMRUN path, it is called at the end of nested_vmcb02_prepare_save().
+Move it to its only caller, enter_svm_guest_mode(), to make it more
+obvious and consistent with svm_set_nested_state().
 
-During live migration, if MSR_IA32_DEBUGCTLMSR is restored before nested
-state, and the vCPU is restored into guest mode, svm_update_lbrv() is
-not called again to recompute virtual LBR state after vmcb02 is updated
-(e.g. to account for L1 enabling/disabling virtual LBR).
+No functional change intended.
 
-Call svm_update_lbrv() after updating vmcb02 in the restore path to
-set up virtual LBR accordingly.
-
-Fixes: 8a4821412cf2 ("KVM: nSVM: Fix and simplify LBR virtualization handling with nested")
-Cc: stable@vger.kernel.org
-Reported-by: Ulfar Erlingsson <ulfar@google.com>
-Reported-by: Sean Christopherson <seanjc@google.com>
-Closes: https://lore.kernel.org/kvm/atpGGKVAL3bAnmnk@google.com/
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/nested.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/x86/kvm/svm/nested.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 81d768ec82419..c5a572b58be07 100644
+index c5a572b58be07..44afa4068e05b 100644
 --- a/arch/x86/kvm/svm/nested.c
 +++ b/arch/x86/kvm/svm/nested.c
-@@ -2091,6 +2091,12 @@ static int svm_set_nested_state(struct kvm_vcpu *vcpu,
+@@ -821,7 +821,6 @@ static void nested_vmcb02_prepare_save(struct vcpu_svm *svm)
+ 		svm_copy_lbrs(&vmcb02->save, &vmcb01->save);
+ 	}
+ 	vmcb_mark_dirty(vmcb02, VMCB_LBR);
+-	svm_update_lbrv(&svm->vcpu);
+ }
  
+ static inline bool is_evtinj_soft(u32 evtinj)
+@@ -1070,6 +1069,7 @@ int enter_svm_guest_mode(struct kvm_vcpu *vcpu, u64 vmcb12_gpa, bool from_vmrun)
+ 	svm_switch_vmcb(svm, &svm->nested.vmcb02);
  	nested_vmcb02_prepare_control(svm);
- 
-+	/*
-+	 * Update virtual LBR state after setting up vmcb02's control area in
-+	 * case DEBUGCTLMSR was already restored.
-+	 */
+ 	nested_vmcb02_prepare_save(svm);
 +	svm_update_lbrv(vcpu);
-+
- 	/*
- 	 * Any previously restored state (e.g. KVM_SET_SREGS) would mark fields
- 	 * dirty in vmcb01 instead of vmcb02, so mark all of vmcb02 dirty here.
+ 
+ 	ret = nested_svm_load_cr3(&svm->vcpu, svm->nested.save.cr3,
+ 				  nested_npt_enabled(svm), from_vmrun);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
