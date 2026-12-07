@@ -1,91 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646928;
-	b=PJRnYTzO1X2OrkVAU0JvmZ7hJXxWvO5eX9XrrHmcMv9gd0jax4RoKU6oF7/uRrSkYKls
-	 l68W7p3mZq5WOU00dv7WbtwG9G9xEZr6GXa16ivlPi8mmdIbKTXLbjkflP6MBuIOL94CK
-	 IVyoxjfbjeBjTdR5SsvMXAlNE1j1eZg958W4lLrLiY79FB7Ls+bBNHuWPttOe3kM6iOEy
-	 dWBzuzC3XZfUJ8vJr1MVmqaPjGEyabGTii5exnjlHSex4tqLeZnCSRBmDbpBeM/ANEd5f
-	 syvV+/Edg71Wi3fwcJw9n7PNEnv79o181NvOIyUhp8MTKoWTCY3I1MrzgPz18LtjsEg==
+	t=1796646923;
+	b=CmETjNtkKBjGgyVMdTDb2OMbJG0jcSxCgARt++vxutISqskTq21og15p0nfEpHT1Om4S
+	 qz7SrQCskr5iXHJNstFs95uzVAhBkyxc6rBE6B8ft4Ht0xho4G1HsCJH2+0riG9uh4YCx
+	 4d7VW3LG50TZTuiScYUFwcupzvYkBcEsuuuMqZnlMSMQn6/Tugh3uUdy2EyXrYQgLr1uU
+	 03X1K9VQDy+1thpyKBFD403jqtZVwRc0roMsXUsw+unp8h26K7MQo4s2DOas61JOcBVdm
+	 HqblpPf7x21fvhKND35Y1IFm/MytkReVoKAF8dwCe9kekfsx7hpjJUvKW3CMrThFk3A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646923;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
-	b=cpkxW39Hinpvk4dpGWsRj8bbwODa92WYSTeNohxYDqUD9toivYkEqRjfTss22nXFvZ2O
-	 o/CazeXWzYxcIQw9sDEvxwlq9ux6AxP9dljJDE5ja0Q++W10zM0nSmT0d81yHpU4WG1xl
-	 79LJFcohmkQ7aDinr6ncY9YStsCYT834kqQQP3QKxsRUUR1mijgPYKFh8ES5+9MH/ESm5
-	 zgdpcIQjIJ72I0q0DOyhWRLyE5f3wvaI5gIkPHrTA5oFTrKFWP5qEPUDdGjnetBj5T2IB
-	 YvJyMaJXJldEtL/wt1DTB8Z0A7pGgNr06EmYj4vrJ73Zuj7HQEYa9lLaARLHP+V2ECQ==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
+	b=JEHXQmfJVML16bRbslZzldlrBIJTrRBlsM8mzrszTvw8TKKwVCHJq69/cN/mrmZ8oeDn
+	 uqdyT+wGAlFpEbYRI5yekcNRaWNLZzRce37RAdc+GTz2QH1DnLqcQmY+W4Q1oN1Y/Dre9
+	 PmUYlXrv5mTsQIovxWTYs2tp3s9Vi6B8Ns07zR2qYta4z1+hhu5b6sJ3zYaqh5ti+tho+
+	 J7Pa0AYadHMvPcuOn1PKNqxethVojt5cjd2hwiSwZXlNaT55nSF3dB6oMkJTvukNoJeNP
+	 XNIrpjcibP+hMaDlvGnqmzbyl0Mjrk0ZXrCGsSkmC6ksXFtG/EfutZXul2lL1uWcjnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI6irsGw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4gLTj4H;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1626606A68C;
-	Mon,  7 Dec 2026 12:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F214606A695;
+	Mon,  7 Dec 2026 12:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI6irsGw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4gLTj4H
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646928;
-	b=MKMFrd7fs1w9yzC3ltJCdrp45sN97GH5uoAo+AZIHiRq/7GJleHSFa76KkTvo2eJOTXS
-	 SfiCE8mg/gruzbgBU3br4UQh6KoiMQ2q6juqTxl/3HkMJFwcpscnCcgGzx6QhvRl61kAb
-	 OdK09+Hy6C2T+WoYNLwZAOwTRtbKwLZUjPldRZK/WfabQqXXDoGCxm6cQYH6goJFpTiOg
-	 Uvi8K5hrsEp2kfSfFccw5TMMeiJO7kUuRLzk2aesTmLuUWAkHpvOryHr2xBH9Wy5K3g2v
-	 9VixJ2Aqdor9A4dtleD+5SuzF5H02BLXcxufKbTz6hBs47WqU5NinwJKhUzUGfBgOiA==
+	t=1796646922;
+	b=tIuR1B/JZvA8S/udvyF3nY71ubVTpn5358AeqSbct+9nFnd3fskRRJSg+mt5ncYdXzUc
+	 ZiJoHhkl6vqcjDco0vGBqV7WVGvCOfMEMNVeSeRsg3XUnl9cD+ps4ue+nQEjrMIhIbdqa
+	 ToEKF+CSPiQJUULvQvDGMvse/cO1oPzvw6MyWwlOrqNZQOLDAE/iSuD56UIDDpYHo6hsz
+	 wRAsh93AJldsv1dqyo0tBF+A7o7JweTxxDLai/WzuvvK5FlwiW5ymyEKxtDtuu66mTkQi
+	 IZYzsaCwv36rnRRJGDiTINSGphO+TWc9/ruFWW54HbqBCGOzYIKxI9HYnCTyJlOILsA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646928;
+	c=relaxed/relaxed; t=1796646922;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
-	b=zI2Qk3mBrHXS8wdQ15gRSTTW8w6ROuFlElAwnA1r7CGzs9w+SK7MpVrLcPJCckSvQCMH
-	 SJkMx6bjV5N9XRxalxxJIZHhOm4miNE3drWmzfbOtY+Py1fG8hkT+ntpmxmczrsg1YdtC
-	 jkEajUIqosNRHC+Zmxhx66ydDImBZsQv9YfJ8COStR/JwlQ7jQXk94YqUElYHJ7Bol0xd
-	 iB1QG7U8tVFBMtSs3wvyK7jFw6ExzJUvJ00OHGLiYc/tSBdDOJ/8M1ouShgYXfub5rY38
-	 +NgV7Lq+XvS+x0+R4Z5tpqVmwCfG0sksQIIL1n0Z5BZBLpYFuA8SnqRKHO/ZGpLuF9Q==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
+	b=FUsgCq6jPwRw0Kv/yKZlbYMQy7HcVuN3aFMh0+9ePoH9FeUzJpMsjd25JdM3R8vwzjwK
+	 AjVELqs8G9bZ6fEsq067aIryxe4YuM06uQJweHAugYnYb/idSFeGIm3pjKnPbffgVcAZH
+	 iTEg7w4ltIgghJKz4dxdCusnHTkXiJSmYIdP7Ctq0RA0xjJnfg76SfKCiY3mpbDO77Ekq
+	 Zqrbg0sGwZXKftSTWPlDmysg3ADHuig+sI0YsCzJOBLLsf35iWtzCpPoyZjoJwm8LPBBF
+	 /4Zq1vh+fDMh/3A+K4TcJ5Q06yvY6HhwQGFGer/HtBTHg0uHt3NLOQyo4AGGLeoe7iw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAC491F00AD1;
-	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AF5AC1F00A18;
+	Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646928;
-	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=EI6irsGwKWfPyHrg4QyWlAByCK+0UNAEVRGz8oqwzGKFRgJHpL6PYexBl0jTkafI/
-	 HeEJx6FlyVlgLHDAkX90m1ClFE+ZTy/rWhpg8KHqa3Uzpri/jHG6UuDFry+utqav5a
-	 JwFg78QIwMTfGq4SI9PFDEaDTe4K2bTIRSa/muAPgyuLFVHm2/h3So5ZY9Ph9830XW
-	 yqEBfyyUiaqakkulj/CScVBgqXXgrC0Pftd+DhlDvKqork51X8ArZsTdXss8p9kaJn
-	 SakDCtxAHmnqbgJBWrE5BrP1LmM81VFpMECuEJX7Uy8DCcl9/oa+7QX4Il8OFoQCjx
-	 vc8ZtiDwQMuOQ==
+	s=k20260515; t=1796646922;
+	bh=hBFj89AhSjzBYTyNYx5/hqJCIB+aUuR5rAY1nTXxBLg=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=D4gLTj4HweCo0a4L9jUonGsiGqBfOSt6KbWldEXHAfwwyi+NJ0nTxjvu27l3ZyLbx
+	 jEz0QeO9ktALlbtd3xYn+PFqd0IuK/ZDs74XSjNc4MDFnyxwiE15Kt+xCMbP+kNuil
+	 ISPfwHcZ4mIdMdxu1wuqSruT1fo83SHERGORLRJ+mYH9orAgA1KI37Ye3B/DsIWcHi
+	 fE7aW/TEyMasonOlKH8TxEwDQlpMsj8xTUYIn9jvJIyr1n8dc6EzuWqBzqN5ErzWT4
+	 +DxhQ9WeLQAmshyzrkxjzsM+Tqf43ncNZ0uGJNZK6iI+4j/0lMj75FmILlswqqLLbn
+	 tZF70FrLYghhQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5BB9C50CEB;
-	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 429C250BE4;
+	Mon,  7 Dec 2026 12:35:17 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-Subject: [PATCH v2 2/2] drm/virtio: release vbuf->objs on control queue
- submission failure
-Date: Mon, 07 Dec 2026 20:35:21 +0800
-Message-ID: <20261207123519.523-3-luob87709@gmail.com>
-In-Reply-To: <20261207123519.523-1-luob87709@gmail.com>
-References: <20261207123519.523-1-luob87709@gmail.com>
+Subject: [PATCH v2] ALSA: serial-u16550: shut down buffer_timer on teardown
+Date: Mon, 07 Dec 2026 20:35:16 +0800
+Message-ID: <20261207123516.506-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -98,11 +89,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646919; l=3586;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646916; l=5236;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=0XT1t/sJARMBnjP1takPGT/Nki4ljsZ3+SQxx9gKcw0=;
- b=KTSI9NOBJBUlEIGdqGcT91teZM/dCNzK5ZydJp5fzZQgXUuSqqzkrQALi/JVMea5oGRk/4fdE
- 2Z14yhhgWD+DV+wxD3MTHTcSK/Ssem9GC0ubfK4tHlbnAOsvzawXcRR
+ bh=F//1SBQALw9AE1Z+ecINULvK4hbRFzgSmz5ZH/IazAc=;
+ b=IdweuEUn/LJK3DIkew7oXhf1eyGTK6KFybW6L+92y4Y+SvaCMPSiImncAUNpnytqTiXtk5WzN
+ xDdoJjyZr0VCdK50pv2F0JzznmhadN0K6wygxOjkteFfrVREihbMsMv
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -112,100 +103,123 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-Callers of virtio_gpu_queue_ctrl_buffer() and
-virtio_gpu_queue_fenced_ctrl_buffer() that attach a GEM object array to
-vbuf->objs transfer ownership of that reference array to the submission
-path and do not free vbuf->objs on error.
+In polling mode (uart->irq < 0), snd_uart16550_write_buffer() and
+snd_uart16550_io_loop() arm uart->buffer_timer to periodically drain
+buffered MIDI bytes into the UART FIFO.  However, the driver never
+synchronously shuts down uart->buffer_timer on teardown, and
+snd_uart16550_buffer_timer() does not check whether any substream is
+still open:
 
-When virtio_gpu_queue_ctrl_sgs() aborts because drm_dev_enter() fails
-or vgdev->vqs_released is set during device unplug, it unlocks the
-reservation objects (if fenced) and calls free_vbuf(), but never calls
-virtio_gpu_array_put_free(vbuf->objs).  Similarly, when
-vmalloc_to_sgt() fails in virtio_gpu_queue_fenced_ctrl_buffer(), both
-vbuf and vbuf->objs are leaked.
+1. snd_uart16550_do_close() runs while holding uart->open_lock and only
+   calls non-synchronous timer_delete(&uart->buffer_timer).  If
+   snd_uart16550_buffer_timer() is already executing on another CPU and
+   waiting on uart->open_lock, it acquires the lock after do_close()
+   returns, calls snd_uart16550_io_loop(uart) without checking the open
+   bits in uart->filemode, and can re-arm uart->buffer_timer if
+   uart->buff_in_count > 0.
 
-Under concurrent userspace submissions (such as
-DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST) during PCI unbind, leaking
-vbuf->objs pins the GEM objects past device removal and triggers:
+2. If snd_rawmidi_output_trigger() races with
+   snd_rawmidi_dev_disconnect(), SERIAL_MODE_OUTPUT_TRIGGERED (or
+   SERIAL_MODE_INPUT_TRIGGERED) can remain set when
+   snd_uart16550_output_close() (or snd_uart16550_input_close()) clears
+   only the OPEN bit, skipping snd_uart16550_do_close() and leaving
+   buffer_timer active while snd_card_free() frees uart->rmidi.
 
-  Memory manager not clean during takedown.
-  WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x40/0x60
-  Call Trace:
-   drm_managed_release+0x155/0x450
-   drm_dev_put.part.0+0x94/0xe0
-   virtio_dev_remove+0xbf/0x1f0
+3. When the platform device is unbound or the module is unloaded,
+   devres releases the sound card, UART I/O region, and struct
+   snd_uart16550 without ever calling
+   timer_shutdown_sync(&uart->buffer_timer), leaving a pending or
+   running timer able to dereference freed uart->rmidi or uart memory
+   and released I/O ports.
 
-Fix this by saving vbuf->objs before freeing vbuf and releasing it with
-virtio_gpu_array_put_free() (after drm_dev_exit() where applicable) on
-all three error paths, and freeing vbuf in the !sgt error path.
+Fix this by checking SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN
+under uart->open_lock in snd_uart16550_buffer_timer(), clearing the
+corresponding TRIGGERED bit on input/output close, and registering a
+devm action after snd_card_register() in snd_serial_probe() to call
+timer_shutdown_sync(&uart->buffer_timer).  Because devres executes
+actions in LIFO order, buffer_timer is permanently shut down before
+snd_card_register()'s trigger_card_free() frees uart->rmidi and before
+the IRQ, I/O port region, and uart object are released.
 
-Reproduced on v7.4-rc4 in QEMU KVM under concurrent
-DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST traffic and PCI driver unbind/bind
-(46/46 cycles triggered drm_mm_takedown() before the fix; 0/55 cycles
-after).
+Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_TIMERS)
+against an emulated 16550A UART (port=0x2f8 irq=-1): 25 cycles of
+module load, /dev/snd/midiC0D0 polling writes, close, and module
+unload, plus 10 cycles of polling writes and sysfs driver unbind/bind,
+all completing with 0 KASAN, 0 ODEBUG, and 0 Lockdep warnings.
 
-Fixes: b1df3a2b24a9 ("drm/virtio: add drm_driver.release callback.")
-Fixes: e1218b8c0cc1 ("drm/virtio: Use vmalloc for command buffer allocations.")
-Fixes: a46991b334f6 ("drm/virtio: abort virtqueue wait on device removal to avoid hung task")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v2:
-- Add Fixes tag for a46991b334f6.
+- Register the devm timer_shutdown_sync() action after
+  snd_card_register() in snd_serial_probe() so LIFO devres teardown
+  shuts down buffer_timer before trigger_card_free() frees uart->rmidi.
+- Clear SERIAL_MODE_INPUT_TRIGGERED / SERIAL_MODE_OUTPUT_TRIGGERED in
+  snd_uart16550_input_close() / snd_uart16550_output_close().
+- Check (SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN) directly in
+  snd_uart16550_buffer_timer().
 
- drivers/gpu/drm/virtio/virtgpu_vq.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ sound/drivers/serial-u16550.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index 0a4b0d86e91d..292312589d65 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -437,9 +437,12 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	int ret, idx;
+diff --git a/sound/drivers/serial-u16550.c b/sound/drivers/serial-u16550.c
+index 8f8bcbcdc879..ad60fa637d44 100644
+--- a/sound/drivers/serial-u16550.c
++++ b/sound/drivers/serial-u16550.c
+@@ -298,6 +298,8 @@ static void snd_uart16550_buffer_timer(struct timer_list *t)
+ 	uart = timer_container_of(uart, t, buffer_timer);
+ 	guard(spinlock_irqsave)(&uart->open_lock);
+ 	snd_uart16550_del_timer(uart);
++	if (!(uart->filemode & (SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_OUTPUT_OPEN)))
++		return;
+ 	snd_uart16550_io_loop(uart);
+ }
  
- 	if (!drm_dev_enter(vgdev->ddev, &idx)) {
--		if (fence && vbuf->objs)
--			virtio_gpu_array_unlock_resv(vbuf->objs);
-+		struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+		if (fence && objs)
-+			virtio_gpu_array_unlock_resv(objs);
- 		free_vbuf(vgdev, vbuf);
-+		virtio_gpu_array_put_free(objs);
- 		return -ENODEV;
- 	}
+@@ -509,7 +511,7 @@ static int snd_uart16550_input_close(struct snd_rawmidi_substream *substream)
+ 	struct snd_uart16550 *uart = substream->rmidi->private_data;
  
-@@ -459,10 +462,13 @@ again:
- 		 * synchronize_srcu() wait in drm_dev_unplug().
- 		 */
- 		if (vgdev->vqs_released) {
--			if (fence && vbuf->objs)
--				virtio_gpu_array_unlock_resv(vbuf->objs);
-+			struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+			if (fence && objs)
-+				virtio_gpu_array_unlock_resv(objs);
- 			free_vbuf(vgdev, vbuf);
- 			drm_dev_exit(idx);
-+			virtio_gpu_array_put_free(objs);
- 			return -ENODEV;
- 		}
- 		goto again;
-@@ -542,8 +548,12 @@ static int virtio_gpu_queue_fenced_ctrl_buffer(struct virtio_gpu_device *vgdev,
- 			sgt = vmalloc_to_sgt(vbuf->data_buf, vbuf->data_size,
- 					     &sg_ents);
- 			if (!sgt) {
--				if (fence && vbuf->objs)
--					virtio_gpu_array_unlock_resv(vbuf->objs);
-+				struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+				if (fence && objs)
-+					virtio_gpu_array_unlock_resv(objs);
-+				free_vbuf(vgdev, vbuf);
-+				virtio_gpu_array_put_free(objs);
- 				return -ENOMEM;
- 			}
+ 	guard(spinlock_irqsave)(&uart->open_lock);
+-	uart->filemode &= ~SERIAL_MODE_INPUT_OPEN;
++	uart->filemode &= ~(SERIAL_MODE_INPUT_OPEN | SERIAL_MODE_INPUT_TRIGGERED);
+ 	uart->midi_input[substream->number] = NULL;
+ 	if (uart->filemode == SERIAL_MODE_NOT_OPENED)
+ 		snd_uart16550_do_close(uart);
+@@ -545,7 +547,7 @@ static int snd_uart16550_output_close(struct snd_rawmidi_substream *substream)
+ 	struct snd_uart16550 *uart = substream->rmidi->private_data;
  
+ 	guard(spinlock_irqsave)(&uart->open_lock);
+-	uart->filemode &= ~SERIAL_MODE_OUTPUT_OPEN;
++	uart->filemode &= ~(SERIAL_MODE_OUTPUT_OPEN | SERIAL_MODE_OUTPUT_TRIGGERED);
+ 	uart->midi_output[substream->number] = NULL;
+ 	if (uart->filemode == SERIAL_MODE_NOT_OPENED)
+ 		snd_uart16550_do_close(uart);
+@@ -839,6 +841,13 @@ static int snd_uart16550_rmidi(struct snd_uart16550 *uart, int device,
+ 	return 0;
+ }
+ 
++static void snd_uart16550_timer_shutdown(void *data)
++{
++	struct snd_uart16550 *uart = data;
++
++	timer_shutdown_sync(&uart->buffer_timer);
++}
++
+ static int snd_serial_probe(struct platform_device *devptr)
+ {
+ 	struct snd_card *card;
+@@ -916,6 +925,11 @@ static int snd_serial_probe(struct platform_device *devptr)
+ 	if (err < 0)
+ 		return err;
+ 
++	err = devm_add_action_or_reset(card->dev,
++				       snd_uart16550_timer_shutdown, uart);
++	if (err < 0)
++		return err;
++
+ 	platform_set_drvdata(devptr, card);
+ 	return 0;
+ }
 -- 
 2.43.0
 
