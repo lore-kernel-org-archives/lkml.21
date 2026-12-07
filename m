@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679012;
-	b=E5qVRFiBKgqfoESNEhulW7KK21LIMzb1LM/fsIJhQxefiEI3CuhHp42rpZ0BovmuCo0w
-	 22XeHl/6lipK4Ko6ecZRqSv62Cc0LA2v/0mKcoh8EgTxuwZXPlvXUbyYZmumqLOYPrv67
-	 hmCmhg7Pe0tZ13TIbHgPDcR8vhuVdyAUJKttoBM1bNLoyv6RsYuxyULLO0pKZHLfDe0OH
-	 Mt+1PC9YIUPW5EWy3vkh805UU44JPJyBxnbXLPQ0a0ktlQmzYnt8Tsyjgp1PFl0LTxIkB
-	 K+L1nhrGXSdYjApWAqSMV+mM458z5ZfygnnHVO5ml0eFPQl6FaZF0ecpWyiVyWsvqjQ==
+	t=1796679030;
+	b=UxESrNok/0wDL8jqVESaKgFC2F3bLPxs++IoWe6MbW1gPeUHVgFa86RVAi5v3UNioNUG
+	 vI9yAlGRSe2wlDaawatzh6CW0Wbby5b0WFk9vhjtcz8F4vhZoewxDdlRCecklG9/GOwaA
+	 jSRN7MLlZ5zgSNaE5eS+hyXFeU4FwAh9RLbS0AfkrHv6rC6CC64P8yilxoi4IEAQtHJCM
+	 9en8jgHn9DVE5QtQ53i2APKL960npAjleG8yV/kYie2q8bCbcL3qYHIRZD65sv/EKuAP1
+	 1YhklyU4iPb7XVjkTBWGSyP9rLsjJtYw1D7uzr0xoA1rFMAWpstjHWAICftJBZ/8LLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679012;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=kXC9YkdSr/d95A8uEG7SFDBWozeql9g8qliTlpe7/7g=;
-	b=VYD5gVCNlnqTwpBHE0wZpWg8gSMyEGfv11KIXELmvZRggHFlm37sI+BzPn39tWbD5III
-	 8mLNGmgKxlkbPfnPYa1V/L7oy8V3/HDbE067B7qWq9CunAsH2HCYdii+LCwHykdbTVeWn
-	 JCuGExVlWR/ZsH8SF90XEDRHGhn8wT9Ll+xbWdIVyb7rYyXUAioznVUiidvtRyarXjeYU
-	 3L2x2EEwHLBZRs6y2n9UQqk7sPf3MQ/8R0SZCF1IPSTJlsec9ZN9eX1lLavzZixURm+V0
-	 8fG5YvZ6kU0+icDV4pa3q5hYqD4L5KusQ6eSwdySFqYHwOwoCu7XnxIZ+xZn5AEP9Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679030;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=zaY03VvgzDUYBvHlkrv4o4CS9SxOydvGR9IBaz2c1NA=;
+	b=KknR+0go4PKwnLmXep9Lb0bT1xCI+j77TaicCT4uiKuuSx77eALp8q8K74/lmyQ0oOjE
+	 YTy2MFr5/bcE1W5Y2RtsWaZPeC6Ee0nH+iCJMW0R1x5/yamC9r66LtuE6lm1LmgpdV9+1
+	 LZ7pRGWPre2P89f9yYL0pd43YudUjU8VZ7OZ0BJggFhSF68Arv7XyBqG+L0zLBLiGa/cK
+	 96a5A593K6saS6h33t0ZOAUD9yGQAhHgk/KCUox55sK/gv6sRWHGFyYqUaR0qtrbHv3Ua
+	 Gq6QWFrnZDT+yFgy5wLseK5n1WwGNBBo7ExVwHAwYq5oleMatshLnSZhnsmR2BsCvtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oSPt/oR9";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JxJdBouw;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B09606A682;
-	Mon,  7 Dec 2026 21:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780B6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780B6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSPt/oR9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27CEF1F00A10;
-	Mon,  7 Dec 2026 21:30:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679012;
-	bh=kXC9YkdSr/d95A8uEG7SFDBWozeql9g8qliTlpe7/7g=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oSPt/oR9qdbdQYxFg21wMUGZ2A3VUkKtbgvpc7PaP5CkSJ7M6mKGV1qiPNRhwhLUX
-	 /eVxYg7TYqJ4+uIoSPM/Ipm14bojWcejVXUt6pBh7GhwzKlq01hz2JwS2ZXPVMlO5f
-	 /XeYDtP7X+ANauoDa69Myqt39NnHJTfs5S/uYo7IAu5Q4sCXCCvAzCo/6c9fBj03oW
-	 VmL2XgYHM5zya8E+qPHMQS4hH/BnAc/2sClvISa5XT8oGjILkEJKJYPavc84mKbBs6
-	 pR/zofR9Qc0/i3ooS3LE3QHlu3qfJ9d4m1Uoh6mL6a9zkEvdnVOiYBJ3QWqyM1AvYs
-	 nos4PZZvzPe0Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C973380044D;
-	Mon,  7 Dec 2026 21:30:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=JxJdBouw
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207213027euoutp02d12d41668ec4dae712268655eb60e90a~vFg5gOnSF0716907169euoutp02S
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:30:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207213027euoutp02d12d41668ec4dae712268655eb60e90a~vFg5gOnSF0716907169euoutp02S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796679027;
+	bh=zaY03VvgzDUYBvHlkrv4o4CS9SxOydvGR9IBaz2c1NA=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=JxJdBouwdjr8UeZbVvrRCtCtp4tRrfAkGgIP+XlcAYIN6j3Cd6HFcDQFX/1MN5miL
+	 E0ZAyZ3E24aZjQMg6Rwse/d7YtrWnZppsJ23ZVrd+HiT+P0aSt5MZoWlGdVc8Eh42M
+	 cPFAXSzV16ZG4/8eG7L9iBbfi6xhzQ7KChVulpgs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0~vFg5OQa3j2961929619eucas1p28;
+	Mon,  7 Dec 2026 21:30:27 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207213026eusmtip19f48add97ffe57fd7d6a2637d6334507~vFg4kyysH0859508595eusmtip1N;
+	Mon,  7 Dec 2026 21:30:26 +0000 (GMT)
+Message-ID: <97c447d3-0577-467f-bc38-7417d0909623@samsung.com>
+Date: Mon, 7 Dec 2026 22:30:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,42 +64,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] usb: dwc3: Resend full Data Packet for non-compliant
+ USB3.1 devices
+To: Konrad Dybcio <konradybcio@kernel.org>, Thinh Nguyen
+	<Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	usb4-upstream@oss.qualcomm.com, Raghavendra Thoorpu
+	<rthoorpu@qti.qualcomm.com>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20260915-topic-usb3_tunneling_fixup-v1-1-61264d3103cb@oss.qualcomm.com>
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2] Bluetooth: SCO: avoid deadlock in sco_conn_free()
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179667901064.271656.12198766588108712883.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 21:30:10 +0000
-References: <20261206003203.76893-1-alishmery18@gmail.com>
-In-Reply-To: <20261206003203.76893-1-alishmery18@gmail.com>
-To: Ali Firas <alishmery18@gmail.com>
-Cc: luiz.dentz@gmail.com, marcel@holtmann.org,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- iam@sung-woo.kim, pav@iki.fi, stable@vger.kernel.org
+X-CMS-MailID: 20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0
+X-EPHeader: CA
+X-CMS-RootMailID: 20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0
+References: <20260915-topic-usb3_tunneling_fixup-v1-1-61264d3103cb@oss.qualcomm.com>
+	<CGME20261207213027eucas1p2d05a526ee804e07f97565a3dc99772d0@eucas1p2.samsung.com>
 
-Hello:
+On 15.09.2026 21:03, Konrad Dybcio wrote:
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+> Some non-compliant devices require that a full Data Packet (and not
+> only the header) is resent upon LBAD. One such device is the USB3
+> protocol adapter within the Qualcomm USB4 router.
+>
+> DWC3 has a toggle to enable that behavior within LLINKDBGCTRL, use it.
+>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+This patch landed in today's linux-next as commit 1a6a25d7e012 ("usb: dwc3:
+Resend full Data Packet for non-compliant USB3.1 devices"). In my tests I
+found that it triggers the following oops on Qualcomm RB5 board (SM8250):
 
-On Sun,  6 Dec 2026 03:32:03 +0300 you wrote:
-> sco_conn_free(), the struct sco_conn kref release, cancels the connection
-> timeout work synchronously with disable_delayed_work_sync().  It runs in
-> whatever lock context drops the last reference.  sco_sock_timeout(), the
-> work it cancels, takes lock_sock(sk).  When the last reference is dropped
-> under lock_sock(sk) while the work is running, disable_delayed_work_sync()
-> waits for the work and the work waits for the socket lock: an AB/BA
-> deadlock.
-> 
-> [...]
+  Unable to handle kernel paging request at virtual address ffff8000809de058
+    FSC = 0x07: level 3 translation fault
+  Internal error: Oops: 0000000096000007 [#1]  SMP
+  Workqueue: events_unbound deferred_probe_work_func
+  pc : dwc3_readl+0x30/0x198
+  lr : dwc3_core_init+0xb90/0x1148
+  x1 : 000000000000d058   (offset passed to dwc3_readl)
+  Call trace:
+   dwc3_readl+0x30/0x198 (P)
+   dwc3_core_init+0xb90/0x1148
+   dwc3_core_probe+0xd10/0x1764
+   dwc3_probe+0x78/0xc8
+   platform_probe+0x5c/0x9c
+   ...
 
-Here is the summary with links:
-  - [v2] Bluetooth: SCO: avoid deadlock in sco_conn_free()
-    https://git.kernel.org/bluetooth/bluetooth-next/c/b238288b7cfd
+LLM pointed that on SM8250 the dwc3 node has reg = <0 0x0a600000 0 0xcd00>,
+while the DWC3_LLINKDBGCTRL(0) is 0xd058, past the end of that mapping, what
+causes the access faults.
+This feature has to be enabled conditionally or the dt files have tp be updated
+to cover that region.
 
-You are awesome, thank you!
+
+> ---
+>  drivers/usb/dwc3/core.c | 8 ++++++++
+>  drivers/usb/dwc3/core.h | 2 ++
+>  2 files changed, 10 insertions(+)
+>
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index fd5c2cd36c59..d375ebee297b 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -1514,6 +1514,14 @@ int dwc3_core_init(struct dwc3 *dwc)
+>  		}
+>  	}
+>  
+> +	if (DWC3_IP_IS(DWC31) || DWC3_IP_IS(DWC32)) {
+> +		for (int i = 0; i < dwc->num_usb3_ports; i++) {
+> +			reg = dwc3_readl(dwc, DWC3_LLINKDBGCTRL(i));
+> +			reg |= DWC3_LLINKDBGCTRL_RETRY_DP;
+> +			dwc3_writel(dwc, DWC3_LLINKDBGCTRL(i), reg);
+> +		}
+> +	}
+> +
+>  	/*
+>  	 * STAR 9001346572: This issue affects DWC_usb31 versions 1.80a and
+>  	 * prior. When an active endpoint not currently cached in the host
+> diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+> index 608daeb7ef10..6af644a9672d 100644
+> --- a/drivers/usb/dwc3/core.h
+> +++ b/drivers/usb/dwc3/core.h
+> @@ -180,6 +180,8 @@
+>  #define DWC3_OSTS		0xcc10
+>  
+>  #define DWC3_LLUCTL(n)		(0xd024 + ((n) * 0x80))
+> +#define DWC3_LLINKDBGCTRL(n)	(0xd058 + ((n) * 0x80))
+> +#define DWC3_LLINKDBGCTRL_RETRY_DP	BIT(31)
+>  
+>  /* Bit fields */
+>  
+>
+Best regards
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
