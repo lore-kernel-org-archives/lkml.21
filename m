@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622038;
-	b=Z7J9/PNrcCIFEoOy8en1i/MRK4/DonMKzQK09SN4MJPBkEdaw0YNXYNVaiwXOLHS/xaO
-	 36oB8rhQlZgvGFX3n+5ZbWZhAXbULbLeJK3NsmkWi8/32U9klQQ5eBcm0gSD3hJ/d7XUZ
-	 Kg29gEWuP6Rlmi4Quq12WkcFZqai3nLwpwilxfIoBmhQPvfjJAPz0tiw7YPwKC2Qp8COn
-	 B7qQfNt7WguDFyoes27gmnRq/jAofhQDyTwNTDfBFopuP0cGE7zuCqrQtEZ1uu3g/j23N
-	 Cl4UXo3+u2gJloZ3IMIqnxu6W2x5QI7aCcCTjSGHFp9NQK3r9E2HOn3MP9Pv2suZxxA==
+	t=1796622054;
+	b=TsGrdHbOIsbsILzzbRdEimbYmZN1DjfTBVQHbs6kgt0VbCjfsX00t0aKXbC0mGyN5f+O
+	 cUFn9ArASUcTE2L/Txw/twyebr6KAYPSNAcG1cNq796QBh4KsNdqddusK2toYp5wwW1MM
+	 +zhBIwRIaRRfUxGNRL5W2peuZ49PY8sauh1CDVl366hZLzqowyccT3ZDuqgjjsu+/0FQD
+	 fQPe/4dNAdsZudt0a8Y1ExSs+gS0iYoKXapg1k3P9PCyor2XB6bI5IcndepR6yEtK7C5b
+	 D+WbJDt/+MppMJlqHZRklpQhW1a+w02fggoBn7bwZ0JomN5Rc8yWI6eAHhS3UYE0WtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cM64eX5NdeJ77ifDCv+sJ963/he6ouOyvfQW9W337Jc=;
-	b=4DLJizDvKyrCT4+5T5LxcDgs+xnRKSANvalwR72p4SsR2UJkVr889bj90tyCXMaAIkJB
-	 FdgAu/ECbk/dlbnBGOvrn0m5a4CU4RoM4KHlwb7PftJEmh4HlZ6oNc41XVL9RyGZm0a8N
-	 g7ZCcvgtEyNAyZ3oDorzO8V0HpEQ9gwjUTBmDySBSyUb1InbKlU4AL5Oagj3nWBFNLvyf
-	 8RoIEITUt/5lnysFL8tgCl03U4B1Zsz0AoXd4ZLGA/0k94Yg+xtyaPY1oTaPQOZ59ZvZx
-	 UBp6nWzKc4bSVKOqJslfGsyqO3PjyFHYep47rDYYC+/WJSd6wf6mfFqQklo6W6IvM0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622054;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dInaA/5f9QvYHGVmP0CyUJ6J213UGdXVxbgR4l4sXvE=;
+	b=DdLXhdwqdIusBqfe/d+fqFswnSoSWNdCpg+h8TNDh5778MQxEsBd3hK0HU9BMnBLnVPx
+	 4y7ywUGDaO4utd+kEgfxwYsEy95nmpb66UD4ykWC/hfApnPqSb4zZn1O8Wb2V4Ygb0zSm
+	 BpAl3EF6KQGixMpGmjAnMUoZXx16iXoPbFImjBu5gGvk/P/86kQUx0YvTgPxsx0D1pZc7
+	 582zEEm/PhJdnmkd+oRC9TqBFAYx42o65yIMLU9yGh+BfTwEhNxTkd43ww47JSuo2Xb/q
+	 SfbLium4ETi9cXqECryS3ug84Ibn9TVrasG5RldpbxxTKmVSwgcBVoEqaQk+iaO654g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmkpTTWQ;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZS2hwQt/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F60606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F60606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE22B606A31D;
+	Mon,  7 Dec 2026 05:40:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmkpTTWQ
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2f59de176so2221907b3a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 21:40:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796622037; x=1797226837; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cM64eX5NdeJ77ifDCv+sJ963/he6ouOyvfQW9W337Jc=;
-        b=hmkpTTWQRaZhVAOg16KdIOwuWtGaV7NrVUwztjGnY4JYBdBUnK2nHJkvzBql6rdQVU
-         rPW/kH5SuqVeAmBtkKwxSMYJi2+zg6C1MhJJY8Ix10MFwwHPNTVMnYfHiAc5KpctSiqZ
-         CR9Iv38Wq2A8PtPUCmxt4CHAsx5RFl2MgecQntIVnV89VnqP8LUq8mp2fpCkOWd9KxN3
-         DRJI9HqXKZe8ucwdF8IUBbm2WCtavZet7TVJtm7IeSHkk9F/vG1uS0lfYa8c18ydpnn4
-         Be0/Cfw1MYqaiOhmOJJbY2Iwb8qM02ID0NQzI3As9xQa+oWn7ks4hbWNbJdSrMv8iapJ
-         3/6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796622037; x=1797226837;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cM64eX5NdeJ77ifDCv+sJ963/he6ouOyvfQW9W337Jc=;
-        b=lV1AFoqHiWOPT8ftH8oNdjcecXkL6+VNaDgAbyLygANdHPfVHc1AuNoMHi1kwtrHuX
-         NRsu804nR30lNbVxDodzUekNqUU0th9lHOYs6qUw+GAM/4RxiAF+9GvYFV7DxDN/L/zP
-         qosG7boeoWNs9qBLiCmnGXSFc8msr2RoIA4AhWTM6XL41XybRqXShTrd2EPpG+wVb3cn
-         YaTAXwino9F+b14b1FJ5NqwCXiXXJQJ2wKooPed4p8CS5YJbMdb/sp8ps0cNz0/viUxu
-         x4l0JFlMCEOQlDF2ccMlLsGDHRwYsMOM73tE04xp6j9tQrBGbR/5rtxukUGtp3cqm20n
-         AwRA==
-X-Forwarded-Encrypted: i=1; AL+hErGfByVqF2B25miwNtxJEYr2Kb8B0OeWu/fPPKQN2hiXU2xYzYSGr4QGG3TLAGCXijkRW705PbHMkOBqHzA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MFyaYUMBVafgfUANsBC1kY9Pp1ddym+kf2W9PUuNvVQ4zkICc
-	j0LMMKMLM0oEKSquYUKY7dx2xLUuSkBu62aX43GVELB2Y1oQXGQ1BhZS
-X-Gm-Gg: AZFdTZec7fuGoPE060j81Lk3srKiqo3ikDAxHu5pPRZwPjt9J4Ng5c9BfLdprCn1t4d
-	oh4FyttC3XI09x9HilFtpTtGqZf4OrQDoqZqUnqwRRQWhafyzqf7rYeexcJGr1pzND4ed9e0MoJ
-	XsV+3R4J5y5/jclFTm94Yvwy2LER+oNA6UXxuKo8kzsHh9yv2Ze5WN9lbj+mrIciHBlDKjlz1H7
-	Z7Cp+vUobk1mY1Z+dsqkNAYAXnxcrl5CuFUZK7Elj7y1laQCjOLqdKff3V8otMHatEmTG9kNYFb
-	EANYv7yXqzk2cOPajDjxDvDQuuDncge7IyKwWO0kvGe67RXVPn3l3SVL0bp1E/03MPZTthvfrS+
-	1G845qaOY6RRBXdjZOXIcMlFpdENLdLmh2ZbWHwN8yUI4zMa0RO+dA8jL1l0OhdHFkBzX90dPtt
-	k4w8VZjEA5v7KGgDglLX/B6fbZ1tQsZAnHddp/LgWhGqtqFjmVueEw8l+UsMzysi4xrYI9CGzUp
-	RCUvdlaUjDL2eT+Pl5qct2H52b3p1hYGxoDTx3FCfYiKodxXQhkH35fXCls02dzGfhnsbjyyh7B
-	6HuZMpi9ctDgNCDSwzDAQfKT0foST+hKTVu4mA==
-X-Received: by 2002:a05:6a00:1c8e:b0:89e:df2e:cebb with SMTP id d2e1a72fcca58-8de2edaa253mr8355547b3a.59.1796622037114;
-        Sun, 06 Dec 2026 21:40:37 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:bd2c:ba55:ddf7:bd83])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1dd454ab1sm767824b3a.41.2026.12.06.21.40.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 21:40:36 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: Zeknes <zeknes0202@163.com>
-Cc: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost register layout
-Date: Mon,  7 Dec 2026 14:40:33 +0900
-Message-ID: <20261207054033.1189-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <179661800997.426268.14973275805120373288@163.com>
-References: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn> <20261124045040.559317-6-xiaqinghuan@mail.ustc.edu.cn> <179661800997.426268.14973275805120373288@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZS2hwQt/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084BC1F0093B;
+	Mon,  7 Dec 2026 05:40:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796622054;
+	bh=dInaA/5f9QvYHGVmP0CyUJ6J213UGdXVxbgR4l4sXvE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZS2hwQt/UakGctqpPBqT7NMd/R5027/e9Sv6nnvdeNLBy1MCrqLgtHnbWvX59xias
+	 juIC1JbGu0/Y+K/87V/HIrc8DFJPsA88fnEwvpuVXIpmVv+coPyl0asco7plpNgm+x
+	 QGrskQXoC9UOIQBpGNgqtO22I7Z1eVWqzjfHzkDWXzujjnLVYompSLXVEh4mJUDGMZ
+	 3uf5Q5XB1Dw0vTzqHbs827/+VAqD9dVVmRwsfymSXSP0Ld8GcjnKoEslCzJoqMFvOU
+	 kR7zAWMXs7jwCjLjbZd6ftqw+99vQgrbQe3RJ7LNvf2EeK05xONk5ZdPJ/p5yU9IEZ
+	 n/lTicoekrW6g==
+Message-ID: <cc57194a-0810-4d23-aebf-ea858b8b00f1@kernel.org>
+Date: Mon, 7 Dec 2026 06:40:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,31 +51,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux
+ for DP alt mode
+To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
+ <8105d2d6-df33-4e93-b882-2b6ce210d678@kernel.org>
+ <0b0f0c01-4436-44c1-b0cb-bb6a93ce76c9@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <0b0f0c01-4436-44c1-b0cb-bb6a93ce76c9@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 07 Dec 2026 12:33:29 +0800, Zeknes wrote:
-> Tested on two TB323FU tablets (mainline v7.3 plus this series, Fedora 45
-> aarch64): while playing, both chips read back PLAYCFG3 = 0x10 and
-> VBATCTRL = 0x00, i.e. AUTO_BST enabled, BRK_BST_MD clear and software VBAT
-> mode selected.
+On 07/12/2026 06:18, Balaji Kalkonda wrote:
+> 
+> On 05-12-2026 08:36 pm, Krzysztof Kozlowski wrote:
+>> On 12/11/2026 11:18, Balaji Kalkonda wrote:
+>>> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
+>>> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
+>>> it. Without a physical path for AUX, every DPCD probe times out and
+>>> the display never comes up:
+>>>
+>>>   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
+>>>   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
+>>>   [drm:msm_dp_bridge_detect [msm]] failed to read caps
+>>>   [drm:msm_dp_bridge_detect [msm]] aux not connected
+>>>
+>>> Add the wcd_usbss typec-mux node on i2c3, along with its supply and
+>>> reset line, and wire its SBU endpoint to a new port on the pmic-glink
+>>> connector. This gives the AUX/SBU signals a physical path from the
+>>> USB-C connector through the mux to the DP PHY.
+>>>
+>>> Fixes: 193fd5f1aadf ("arm64: dts: qcom: eliza-mtp: Enable DisplayPort on USB")
+>>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>> v1 which was reviewed DID NOT have a Fixes tag. Why did you add it after
+>> review?
+> 
+> Hi Krzysztof,
+> While reviewing eliza-mtp, I noticed that the DisplayPort node was already enabled, so I initially assumed DP support had been fully enabled. However, DP was not functional on hardware, and I observed repeated AUX timeout and "aux not connected" errors.
+> 
+> Further investigation showed that the WCD9390 USB-SS mux node was missing from the DTS. After adding the mux and the required connections, DisplayPort came up successfully. Based on that finding, I submitted this fix upstream.
+> 
+> The Fixes tag was intended to reference the commit that enabled DP over USB-C, but I inadvertently omitted it from v1 and added it in v2.
 
-I see the same with this patch on a Lenovo Y700 Gen 5 (TB323FU,
-Kaanapali) with two AW86937. On v7.3 with v4 of the series, and then
-with this patch on top, both chips give:
+The DP patch from that time, before the rest of USB stack was in place,
+yet it was still correct code. Nothing to be fixed here, because your
+change is incorrect when combined with the older/mentioned 193fd5f1aadf
+commit - there is no USB there.
 
-                                     v4      v4 + this patch
-  VBATCTRL before any playback       0x00    0x00
-  PLAYCFG3 while playing             0x14    0x10
-  PLAYCFG3 after playback            0x17    0x13
-  VBATCTRL after playback            0x40    0x00
+> 
+> Hi @jorn,
+> If you would prefer not to have the Fixes tag, I can send a v3 with it removed.
 
-Timed by polling the chip's state register (GLBRD5), a 500 ms rumble
-runs for 508 to 521 ms on both motors with the patch (522 to 560 ms
-with v4), and a 10 ms effect for 10 to 14 ms (33 to 37 ms with v4).
+Patch was merged, so nothing to change now.
 
-The Tested-by that 5/6 carries is the one I sent for v2, after feeling
-both motors run; I had not read these two registers back.
-
-For this fix, if it is folded into v5 or sent as a follow-up:
-
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+Best regards,
+Krzysztof
