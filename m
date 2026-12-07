@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633932;
-	b=PnVxDTtp5LWvQqEhzJk2wsNDUUBESCNclnMIxitaUD0emgahrt5UGT+48rQOXY7ABctt
-	 egn/r3UlW7yvTDAWs9GcE46NLBLCaBJAPvTFsWD1NMcEOhwAiaKXuCrpedTs7sY3NmeRQ
-	 x29NDN9nJ7+R+0JIgeihO6rTRpPMy/PAWa+7Vz4PuL+kT1ckN9InKAhS6Syqi0oXUlNeK
-	 EGNfO/mEN75Ut3u9jntBZyHRU2etMMutlgqdljh8I1BmmFJlR1UAhSSQLR3z2lT8dtK6q
-	 9D+QDwu+bl0N4Z0tuy144U+zUXc3O6+1mZ3fSvUlWak4vjeBmsnUIg2npLGqSFcGWAQ==
+	t=1796633941;
+	b=Tk0AHhDZ77x7vNbNaADUgIuAYrt6gWKdNWYxA22Mh9itkrcyPgvI+RUNZ3H8bUSGN+2x
+	 Ejs2Y/xNAsAVMqkvv1SzXWo+8pM4mn4QNhKop7TpyTFcfCT5Dw3X63OPDtMzWfDwjjrP2
+	 IVHvtOvW40hqZnadv6v12ebviX5dI2WD7W3OhkA+ppv/gZnkU+Cqz9muuzP3dUaXhRuhi
+	 AA4w5Kpb2nNV0swahO7izAyQQJjJvO/tn8O/NglSldgCY0XVI/hKY3w4qVnXRAmFjvXp8
+	 C9/YHqdrlmCCYGcwW3q4PSYtw4WXUAP1v2IC7q53YWx4RRUf1qLjB+yxYxNPqsGx2SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633941;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=mGPfZKnA+MeKJGAvPDXHirPvzcH/K/rktnWEvKLAiNI=;
-	b=pwAhIa7SD+lwL6kRZVjBo5K0VvHw9nRSmc/cLKCCrhrTGZ6FksP3fqxepQEdzoPBQBb7
-	 53Ic17xWGwyZsPH9uTFt3n16w1oVTfuegtna5j1mk5d1TKMfnLLjIT5kADwifpXdiSS3u
-	 Wyl0E8WVoQeA+AAmercje3nSfiHHw2WXACYGTENHmLJNPB5FZbH9DYoP2Dy6zwXNQzpn2
-	 fbDYwRPwIDAauhWvd0LouuA+Grnd1JOq5gmV4sKObbzdNryTT/0Qn9Wg1d9RBhxI7RTA4
-	 YJ0R7Tq9HlD1aacpbCivX/sDT+LYcOqRe9e/q+gQzSr5zqPpA7KAn5XKIYto8hk9DLQ==
+	bh=xBl+nv9lfdifZUOBQ1v2MpGjl8Sp9V2f0ee8E5iXZlI=;
+	b=fnlXg4AeNcDSP7nv0jOlXNsvz9U8wQcEPc2tZa7x7ovDGw6h6qtROBU7L0r6ErXycddr
+	 KPqM77AuGk6LxZSGVC4tbUQiSEKu++0YEXafz9Yk4zH453DGvcTQOKkt5HQywAokwxLQ2
+	 PluxJL9LzgCZ3FyHPPXOGvT8cuMf3pjr6+G8I+CaD7Kkz1KO2ynL+/OM4U844FiP62Cvi
+	 ie45PfYn7AnsMAPOlJ20zk9/VQSPlXJj89VIkSFS4J+gWqU0ZZa0Mg4Xj3AYEzMvmp6uE
+	 5T7XDddS5G9RGrY/HEW9VsPSTVJM1HzZVpR8TvyNvwlYxJkQ756YrddfSpWaEoM9/ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=synopsys.com;
 	spf=pass smtp.mailfrom=synopsys.com;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=D17WNiW4;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=PWXX3NH+;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=qKZ65yf9;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=SfjZHBLw;
 	arc=none smtp.remote-ip=148.163.158.9
 Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6154606A685;
-	Mon,  7 Dec 2026 08:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6154606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159AD606A683;
+	Mon,  7 Dec 2026 08:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 159AD606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=D17WNiW4;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=PWXX3NH+
-Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
-	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76it8T2540495;
-	Mon, 7 Dec 2026 00:58:47 -0800
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=qKZ65yf9;
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=SfjZHBLw
+Received: from pps.filterd (m0297265.ppops.net [127.0.0.1])
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iHaW2401051;
+	Mon, 7 Dec 2026 00:58:52 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=pfptdkimsnps;
-	 bh=mGPfZKnA+MeKJGAvPDXHirPvzcH/K/rktnWEvKLAiNI=; b=D17WNiW4IlQA
-	hsl+IZhC/0amHSklnbJqqyH/SC5slZ1ccQyGzfX0L8+F+0pb8LJ9HcwCXtmpSyTV
-	o73/wuZHtgygB9/UH2KqnVZMGPriwzckP9Z5MO5XFnMsXuaeWODVNh7LVNsbkORW
-	0nlAwVCBFf+7niiasiz70TWL/aRzjCZWEmDrKZMAA/ZQB9kIZz2dMsnfEgjGpn/c
-	QZ1Ds/uWtoL0aNm03Y6QknFAowBz6e34FyYhu4c7ogX7mwKJAjMfJV4TPXtM+WKN
-	9ylXNBi0PWLF0RdJWX/URZiQwUSnU9rj/OQg+mpxTIKFQCSBgBL+60J+FFKaeTa5
-	r5N+JjtNAA==
+	 bh=xBl+nv9lfdifZUOBQ1v2MpGjl8Sp9V2f0ee8E5iXZlI=; b=qKZ65yf9aNG4
+	9TfplVrNyNX328Ihc/WGXWZSeErwiR0iBasvJH5MZq28CuUN2DEn1xNSPcfEudgM
+	zBL85HDpc7WCs41wRlgVovwJQJSUAqJLvFnXLKwvGOz/rONlz0SBoqEZIP9TAAAI
+	20363iIX+L106aTfbBUySRiwdTXbHW5QyAGdZg1zyq4oJn7etTbVex3Gl2AQj0fR
+	eFcRNHln7cW+baKBdN5E+IUHKIjRmjCD1hf+dGr9R2WMwV4x2sGQHAn39u2VikHy
+	aTgxu05u0mMWuoh0PyNerEOwIHrL7+DEwJdJtyrJcZCbVT8y4RD+8hustRMkLHFi
+	FsD9SuZ6Iw==
 Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
-	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4jcj4jr0hc-1
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jcjdyqx31-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 00:58:47 -0800 (PST)
+	Mon, 07 Dec 2026 00:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1796633926; bh=p1O8K7lW0iEapavRMFrej/KpmHbhwPw1mldRRJGqUWE=;
+	t=1796633931; bh=UeSukpE1shkUtjrltE0T0znWaOKPlDRykqjll62r1Fs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PWXX3NH+IccRcfGCpX0Q/IbuSMRxrUeWK64xvLsw2jVJtWamG0QO2Q7RX2Q2Rg7AG
-	 +pBMWEqOsHFo0VOdMlP3gLKyJOK3KOT2Gqvx1K+MRnu23laYIiimQ8OYzxh3UlR36K
-	 Hqz6MfzbFJZDkDTLStcHoZ6Tz3kz38J52MwkYO3iSCj6Eh4fSzW2vwYBe2otJ8HEo5
-	 C1fdeVvkIcuVSoktC5JQlRd1VM5IpPIKvLN7QjIMlij6Fankat/p2irF8kirRFaFPc
-	 hLlTK0ovOlrHuoP8mND1214AFzlvSNoZHfygkwpbRucYRBu07Li26pDjBrSNHHR1Z0
-	 BOCPuTSEcoxRg==
+	b=SfjZHBLw1gtUePjuJD8bdu6RPB0EJZRC+JayUWDRVnZuJP6B9ZtqOGtEUe6u9e2Xh
+	 ZavVyQal5u+UsWbZsMQj0JvkPVhNb88ZtHBh83zWAPR092c/4ILNXKEiBJZ+3XhAzy
+	 WINFhwRk8MbOVAxiIhZXQfHI/TVCkjyP+HuPxW7SeyqeXaaNrSE/CiX/DSc6fjv29x
+	 73YozBOI6Xd4ePTHyoNnPWTc7QuSPeLnxlukYRDpIWBdPAHJZ+T1xLJ6kS42rOLDEM
+	 36/674FBcUBvblaadt4WBuqsZtiNtdlBwtanLVlthRNLBXpL6j3GqvjCnl9xleat3R
+	 vgn8oi+jd/TEA==
 Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
 	 client-signature RSA-PSS (2048 bits))
 	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 411AF4083F;
-	Mon,  7 Dec 2026 08:58:46 +0000 (UTC)
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id DB1E84015C;
+	Mon,  7 Dec 2026 08:58:50 +0000 (UTC)
 Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(Client did not present a certificate)
-	by mailhost.synopsys.com (Postfix) with ESMTPSA id 6B8FBC16E3;
-	Mon,  7 Dec 2026 08:58:41 +0000 (UTC)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 8038EC16DD;
+	Mon,  7 Dec 2026 08:58:45 +0000 (UTC)
 X-SNPS-Relay: synopsys.com
 From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 To: Mark Brown <broonie@kernel.org>
@@ -88,9 +88,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
         Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
         Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: [PATCH v3 4/5] spi: dw-g2: Add support for SPI-NAND devices
-Date: Mon,  7 Dec 2026 14:27:27 +0530
-Message-Id: <20261207085728.190151-5-prakriti@synopsys.com>
+Subject: [PATCH v3 5/5] spi: dw-g2: Add support for memory-mapped XIP
+Date: Mon,  7 Dec 2026 14:27:28 +0530
+Message-Id: <20261207085728.190151-6-prakriti@synopsys.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207085728.190151-1-prakriti@synopsys.com>
 References: <20261207085728.190151-1-prakriti@synopsys.com>
@@ -105,187 +105,1238 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: FugtrHJBnPRZWW2Jp82IW2mXiIDbmBrW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX/6IRlo1wgyWZ
- b9G3PhW8xmhUU1Ptrybac1Wc16xRJxveQjA313ImnsK6GOWdnJHY3NsieS/fP/nMdAbAJdRWW2v
- 7C6CzOaXRHk1ZM23XMaTvMou7LmtVQQ=
-X-Authority-Analysis: v=2.4 cv=ZZOIpcVA c=1 sm=1 tr=0 ts=6b167547 cx=c_pps
+X-Proofpoint-GUID: -Z50DDKdaeSUgzVGPEDRgVbAzWnYZIAg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXzaJdKe86VgmW
+ 1Nb7BLvRjLUCVzWoti70btK5bbmfXMD2+EtConNQp84aCIKb9WEin6/Ogd60hQzVC+v0czgl5aL
+ o2kXm0uZ8Wf91vrmyH7mIgXvFSeutX4=
+X-Authority-Analysis: v=2.4 cv=d7VgWhjE c=1 sm=1 tr=0 ts=6b16754c cx=c_pps
  a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22
- a=jIQo8A4GAAAA:8 a=8aGhXBhOOW6ABzqiwIsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: FugtrHJBnPRZWW2Jp82IW2mXiIDbmBrW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXw40EEY7dBKVG
- daJSq+NpmdFGpA3QFpNUxwmSTb0E7cCXIBIyGQ8CFZgzY3vJWoB1fIiIn8q6UjtdY9BgDYaghgL
- MUtOBDeajhGc5jApfu3JdvlvDTdraxmv/2IdCdjj/WM/DFBsq47dSS1GT6WqVF0y+3AnVG1jn5e
- Cv4CjlnEQzg+4xicuQZK6TChZ7PqTwe7uWF+md9h+lwfBEweHOb1+oyPK9agrV6F6/2A5trR7Ly
- gx5up67O//e5vNYGYDE5iRXzpLLWn7TafycElSHB6Kphrt5gZIRLzJqkRdl6vFGB+v5LZ0NQTVb
- KJgtIZJrp0fD5IJyL+BQ+xdoyzMe+ac580H2X9J/Rxq2SlOeD4Y+W9pncEtbu+NmRMyqG1r3e3C
- 6ZOqbR0nT7a/pf6P5ZXEgS3qBSDBsiphWQlPw2Bx0hsvvjil5AdyHOLat6u4F8AeWHxzfkEedSu
- go+8fxYlXx7030uv4GA==
+ a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22
+ a=jIQo8A4GAAAA:8 a=VwQbUJbxAAAA:8 a=TS12FD3X0LRkPNXZmgAA:9
+ a=86Z4QEUy0PmjwjmQ:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX6ebzeKTcsdfV
+ 5qPJJFTwBpLOpYQ9NN1WFZeRlu5QCpB/mTZN77RxoJvxW1RaBITciz67D+qF1GGstCErMNNcz9R
+ 5ykxbJw7BLRQULHA8kG3pC+Y/oqZ/8stS7rEko93gUSLqa2Aky181g7LYrY/RCk0B2b0fMZq8+t
+ 9Rdn3ZBHTKN+mjz/xc1zy/xjxEeU9+gI/aMwZFE+b3c89TSaOwI0kODpH6ek3O1ju6iK/sgehDE
+ Yi5ki251gja8UGda9WxicZkfdYSffHgXXScExlAsn2mh13iwdBtyReyBDjejREEM8ueLMIAt1VD
+ qG+ULnx6fqBThgaoI+ctgKRY5j/n1mkcn+kyF0t8FuSVjVR5znL44mpWKsOB22yepVFeBr7iw2z
+ WEEUWiEHbvsfR4X1tqQFVSIxX9cfYz1haIyUpratshdAcksOh2LVR45Xq7gaLL+2hMw/SKW/+To
+ 6AJ1RoD3ZsFyemckvQA==
+X-Proofpoint-ORIG-GUID: -Z50DDKdaeSUgzVGPEDRgVbAzWnYZIAg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 bulkscore=0 priorityscore=1501
- spamscore=0 phishscore=0 impostorscore=0 malwarescore=0 adultscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 classifier=typeunknown
- authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612070025
+ policy=outbound_active_cloned score=0 spamscore=0 phishscore=0
+ impostorscore=0 clxscore=1015 malwarescore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070025
 
-Validate SPI-NAND style operations in supports_op() so that spi-mem
-only hands the driver operations the hardware can frame:
+Add spi-mem direct mapping so flash reads can use the controller XIP
+engine through the optional second register window (xip_mem). XIP is
+used whenever that window is described; without it, or with XIP
+turned off, dirmap reads and writes go through the FIFO paths.
 
-- DTR is accepted only in enhanced modes, with every phase in DTR.
-- Enhanced reads need a multi-wire data phase, and any multi-wire
-  command or address phase must use the same width, as CTRLR0.SPI_FRF
-  selects a single width for all enhanced phases.
-- Addresses are limited to 4 bytes and dummy cycles to WAIT_CYCLES.
+Expose xip_mode, xip_continuous_mode and xip_prefetch_mode in sysfs.
+Continuous and prefetch modes depend on the attached flash and the
+workload, so they default to off.
 
-Advertise DTR in mem_caps, and cap enhanced reads at the RX FIFO depth
-so each read completes within one chip select assertion.
-
-SPI-NAND register operations also need a short delay after chip select
-is asserted; without it ID and feature reads fail on W25N01JW.
+NOR page programs always use the FIFO path, as the XIP write engine
+cannot issue the Write Enable that each program needs.
 
 Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
 Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
 ---
- drivers/spi/spi-dw-g2-core.c | 84 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 84 insertions(+)
+ .../ABI/testing/sysfs-driver-spi-dw-g2        |  31 +
+ MAINTAINERS                                   |   1 +
+ drivers/spi/spi-dw-g2-core.c                  | 673 +++++++++++++++++-
+ drivers/spi/spi-dw-g2-mmio.c                  | 212 ++++++
+ drivers/spi/spi-dw-g2.h                       |  80 +++
+ 5 files changed, 994 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-spi-dw-g2
 
+diff --git a/Documentation/ABI/testing/sysfs-driver-spi-dw-g2 b/Documentation/ABI/testing/sysfs-driver-spi-dw-g2
+new file mode 100644
+index 000000000000..b0f2da43c2df
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-driver-spi-dw-g2
+@@ -0,0 +1,31 @@
++What:		/sys/bus/platform/devices/<dev>/xip_mode
++Date:		November 2026
++KernelVersion:	7.6
++Contact:	Prakriti Sharma <prakriti@synopsys.com>
++Description:	(RW) Selects how spi-mem direct mappings access the flash
++		on a Synopsys DWC SSI v2.02a controller. Only present when
++		the controller has an XIP memory window in Device Tree.
++
++		- 0: indirect FIFO transfers
++		- 1: memory-mapped XIP transfers
++
++		Defaults to 1 when the XIP window is described. Writing 0
++		also clears xip_continuous_mode and xip_prefetch_mode.
++
++What:		/sys/bus/platform/devices/<dev>/xip_continuous_mode
++Date:		November 2026
++KernelVersion:	7.6
++Contact:	Prakriti Sharma <prakriti@synopsys.com>
++Description:	(RW) Enables XIP continuous-transfer mode, where the
++		controller omits the command on sequential reads while chip
++		select stays asserted. The attached flash must support
++		continuous read. Writing 1 fails with -EINVAL unless
++		xip_mode is 1. Defaults to 0.
++
++What:		/sys/bus/platform/devices/<dev>/xip_prefetch_mode
++Date:		November 2026
++KernelVersion:	7.6
++Contact:	Prakriti Sharma <prakriti@synopsys.com>
++Description:	(RW) Enables XIP hardware prefetch of the next line after a
++		completed XIP access. Writing 1 fails with -EINVAL unless
++		xip_mode is 1. Defaults to 0.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 90b358076e5c..d1e6dd249749 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -27309,6 +27309,7 @@ M:	Prakriti Sharma <prakriti@synopsys.com>
+ M:	Siddhant Kumar <sidkumar@synopsys.com>
+ L:	linux-spi@vger.kernel.org
+ S:	Maintained
++F:	Documentation/ABI/testing/sysfs-driver-spi-dw-g2
+ F:	Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+ F:	drivers/spi/spi-dw-g2*
+ 
 diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
-index 12fefdfa2929..8468c0b3d475 100644
+index 8468c0b3d475..2b51ce9dcc63 100644
 --- a/drivers/spi/spi-dw-g2-core.c
 +++ b/drivers/spi/spi-dw-g2-core.c
-@@ -338,6 +338,12 @@ static inline bool dw_spi_g2_is_reg_op(struct dw_spi_g2 *dws,
- 	       op->data.nbytes > 0 && total <= limit;
+@@ -154,6 +154,18 @@ void dw_spi_g2_set_sampling_mode(struct dw_spi_g2 *dws, u8 cs,
+ 	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(cs), spictrlr0);
  }
  
-+static bool dw_spi_g2_spi_is_nand(struct spi_device *spi)
++static void dw_spi_g2_clear_xip_engine(struct dw_spi_g2 *dws)
 +{
-+	return spi && spi->dev.of_node &&
-+	       of_device_is_compatible(spi->dev.of_node, "spi-nand");
++	u32 cs = dws->cs;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_SER, 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_WR_SER, 0);
++	if (cs < DW_SPI_G2_MAX_CS) {
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_CTRL(cs), 0);
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_WRITE_CTRL(cs), 0);
++	}
 +}
 +
  /**
-  * dw_spi_g2_xfer_timeout_us - Timeout for clocking a number of bytes
+  * dw_spi_g2_build_ctrlr0 - Build CTRLR0 register value
   * @dws: Driver state
-@@ -674,6 +680,15 @@ static int dw_spi_g2_reg_op(struct dw_spi_g2 *dws, const struct spi_mem_op *op)
+@@ -217,6 +229,7 @@ static void dw_spi_g2_controller_reset(struct dw_spi_g2 *dws)
+ 	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
+ 	dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
+ 	dws->irq_xfer = false;
++	dw_spi_g2_clear_xip_engine(dws);
  
- 	dw_spi_g2_cs_assert(dws, dws->cs);
+ 	/* Drain any stale RX data left from previous transfers */
+ 	while (dw_spi_g2_readl(dws->regs, DW_SPI_G2_RXFLR) > 0 &&
+@@ -234,6 +247,24 @@ static void dw_spi_g2_controller_reset(struct dw_spi_g2 *dws)
+ 	}
+ }
  
-+	/*
-+	 * SPI-NAND: short settle after CS before ID/feature reads.
-+	 * Check the current device (not a sticky controller flag).
-+	 */
-+	if (dw_spi_g2_spi_is_nand(dws->curr_spi)) {
-+		(void)dw_spi_g2_readl(dws->regs, DW_SPI_G2_SR);
-+		usleep_range(10, 20);
++static int dw_spi_g2_dirmap_check_bounds(struct spi_mem_dirmap_desc *desc,
++					 struct dw_spi_g2 *dws, u64 offs,
++					 size_t len)
++{
++	u64 base = desc->info.offset;
++
++	if (base >= dws->xip_len)
++		return -EINVAL;
++	if (desc->info.length > dws->xip_len - base)
++		return -EINVAL;
++	if (offs >= desc->info.length || len > desc->info.length - offs)
++		return -EINVAL;
++	if (dws->use_xip && base + offs > dws->xip_len - len)
++		return -EINVAL;
++
++	return 0;
++}
++
+ /**
+  * dw_spi_g2_get_frf - Determine frame format from operation bus widths
+  * @op: SPI memory operation
+@@ -534,6 +565,19 @@ static u32 dw_spi_g2_fill_tx_buf(u8 *buf, const struct spi_mem_op *op,
+ 	return pos;
+ }
+ 
++/*
++ * spi-mem operations are issued as a single FIFO stream: the native chip
++ * select is de-asserted by the controller as soon as the TX FIFO drains,
++ * so the opcode, address, dummy and data bytes cannot be sent as separate
++ * spi_transfers. Each path below queues the whole stream (or as much as
++ * the FIFO holds) with SER cleared, then sets SER to start the transfer.
++ */
++
++/*
++ * Command-only operations (WREN, WRDI, Chip Erase, Sector Erase, etc.)
++ * TMOD=1 (TX-Only) — Send opcode + optional address, no data phase
++ */
++
+ /**
+  * dw_spi_g2_cmd_only_setup - Configure controller for command-only operation
+  * @dws: Driver state
+@@ -790,6 +834,10 @@ static void dw_spi_g2_update_ddr_drive_edge(struct dw_spi_g2 *dws,
+ 			 (baud <= 2) ? 1 : 0);
+ }
+ 
++/*
++ * Indirect read operations
++ */
++
+ /**
+  * dw_spi_g2_indirect_read_setup - Configure controller for indirect read
+  * @dws: Driver state
+@@ -944,6 +992,11 @@ static int dw_spi_g2_indirect_read(struct dw_spi_g2 *dws,
+ 	return ret;
+ }
+ 
++/*
++ * Indirect write operations (Page Program)
++ * Uses TMOD=TO (Transmit-Only) mode
++ */
++
+ /**
+  * dw_spi_g2_indirect_write_setup - Configure controller for indirect write
+  * @dws: Driver state
+@@ -1057,6 +1110,542 @@ static int dw_spi_g2_indirect_write(struct dw_spi_g2 *dws,
+ 	return ret;
+ }
+ 
++/*
++ * XIP (direct mapping) support
++ */
++
++static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
++				       const struct spi_mem_op *op);
++
++/**
++ * dw_spi_g2_xip_setup - Configure XIP mode for direct memory access
++ * @dws: Driver state
++ * @op: SPI memory operation template
++ * @is_write: true for write operations, false for read operations
++ *
++ * Configures the XIP registers to enable direct memory-mapped access.
++ * This allows CPU to read/write flash directly via memory bus without
++ * going through the SPI controller's data registers.
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++static int dw_spi_g2_xip_setup(struct dw_spi_g2 *dws,
++			       const struct spi_mem_op *op,
++			       bool is_write)
++{
++	u32 xip_ctrl = 0;
++	u32 dummy_cycles = 0;
++	int tt;
++
++	if (!dws->xip_mem) {
++		dev_err(dws->dev, "XIP memory region not mapped\n");
++		return -EINVAL;
 +	}
 +
- 	if (op->data.dir == SPI_MEM_DATA_IN) {
- 		/* TMOD=TR returns one byte per byte sent */
- 		ret = dw_spi_g2_xfer_fifo(dws, NULL, 0, buf, len);
-@@ -1045,11 +1060,73 @@ static int dw_spi_g2_indirect_write(struct dw_spi_g2 *dws,
++	tt = dw_spi_g2_get_tt(op);
++	if (tt < 0) {
++		dev_err(dws->dev, "Unsupported XIP transfer type\n");
++		return tt;
++	}
++
++	if (op->dummy.nbytes) {
++		if (!op->dummy.buswidth || op->dummy.buswidth > 8)
++			return -EINVAL;
++		dummy_cycles = (op->dummy.nbytes * 8) / op->dummy.buswidth;
++		/*
++		 * In DTR mode two bits are clocked per cycle, so the dummy
++		 * phase needs half as many controller cycles as in SDR mode.
++		 */
++		if (op->data.dtr && dummy_cycles)
++			dummy_cycles /= 2;
++		if (dummy_cycles > DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX)
++			return -EINVAL;
++	}
++
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	if (!is_write) {
++		/* Configure XIP read control */
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_CTRL_FRF_MASK,
++				       dw_spi_g2_get_frf(op));
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_CTRL_TRANS_TYPE_MASK, tt);
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_CTRL_ADDR_L_MASK,
++				       dw_spi_g2_addr_len(op->addr.nbytes));
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_CTRL_INST_L_MASK,
++				       dw_spi_g2_inst_len(op->cmd.nbytes));
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_CTRL_WAIT_CYCLES_MASK,
++				       dummy_cycles);
++		/*
++		 * DFS_HC (Data Frame Size - Hardware Controlled): let the
++		 * XIP engine derive the frame size from the AHB transaction
++		 * width instead of CTRLR0.DFS. With DFS_HC cleared the
++		 * engine uses CTRLR0.DFS (which is 8, since
++		 * ctlr->bits_per_word_mask = SPI_BPW_MASK(8)) and packs
++		 * each AHB beat MSB-byte-first on the wire, which the
++		 * little-endian AXI wrapper stores byte-reversed in memory
++		 * (per-32-bit-word byte-swap on dirmap reads). Mirrors the
++		 * XIP_WR_CTRL_DFS_HC bit already set on the write path.
++		 */
++		xip_ctrl |= DW_SPI_G2_XIP_CTRL_DFS_HC;
++
++		if (op->data.dtr) {
++			xip_ctrl |= DW_SPI_G2_XIP_CTRL_DDR_EN;
++			xip_ctrl |= DW_SPI_G2_XIP_CTRL_RXDS_EN;
++			dw_spi_g2_set_sampling_mode(dws, dws->cs,
++						    DW_SPI_G2_SAMPLING_DATA_STROBE);
++		} else {
++			dw_spi_g2_set_sampling_mode(dws, dws->cs,
++						    DW_SPI_G2_SAMPLING_RX_DELAY);
++		}
++		if (op->cmd.dtr)
++			xip_ctrl |= DW_SPI_G2_XIP_CTRL_INST_DDR_EN;
++		if (op->cmd.opcode != 0)
++			xip_ctrl |= DW_SPI_G2_XIP_CTRL_INST_EN;
++
++		/* Per-op BAUDR: matched ops at op->max_freq, else safe rate */
++		dw_spi_g2_program_baudr(dws,
++					dw_spi_g2_op_freq(dws, op));
++		dw_spi_g2_update_ddr_drive_edge(dws, op);
++
++		/*
++		 * XIP Performance Optimizations
++		 *
++		 * Continuous Transfer Mode (CONT_XFER_EN):
++		 *   When enabled, the controller omits the command byte on
++		 *   subsequent sequential reads from the same CS.
++		 *
++		 *   Requirements:
++		 *   - Flash must support continuous read mode (e.g., 0xEB Fast
++		 *     Read Quad I/O with mode bits)
++		 *   - Must use consistent command across all accesses
++		 *   - CS must remain asserted between transfers
++		 *
++		 *   The controller automatically re-sends the command when:
++		 *   - CS is de-asserted (chip select change)
++		 *   - Transfer type changes (e.g., switching from quad to single)
++		 *
++		 * Prefetch Mode (PREFETCH_EN):
++		 *   The controller speculatively fetches the next cache line
++		 *   when the current access completes, anticipating sequential
++		 *   reads. This reduces latency for instruction fetches during
++		 *   XIP code execution.
++		 *
++		 *   Best for: Sequential code execution, linear data reads
++		 *
++		 * Both features are disabled by default for maximum flash
++		 * compatibility and are enabled via device tree when supported.
++		 */
++		if (dws->xip_continuous_mode && op->cmd.opcode != 0) {
++			xip_ctrl |= DW_SPI_G2_XIP_CTRL_CONT_XFER_EN;
++
++			/*
++			 * Program XIP_CNT_TIME_OUT
++			 * In continuous mode, this hclk-cycle timeout deselects
++			 * the target if no AHB request arrives within the
++			 * window. Must be written while SSI is disabled.
++			 */
++			dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_CNT_TIME_OUT,
++					 FIELD_PREP(DW_SPI_G2_XIP_XTOC_MASK,
++						    DW_SPI_G2_XIP_XTOC_DEFAULT));
++		}
++
++		if (dws->xip_prefetch_mode)
++			xip_ctrl |= DW_SPI_G2_XIP_CTRL_PREFETCH_EN;
++
++		dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_CTRL(dws->cs),
++				 xip_ctrl);
++
++		if (op->cmd.opcode != 0) {
++			dw_spi_g2_writel(dws->regs,
++					 DW_SPI_G2_XIP_INCR_INST(dws->cs),
++					 op->cmd.opcode);
++			dw_spi_g2_writel(dws->regs,
++					 DW_SPI_G2_XIP_WRAP_INST(dws->cs),
++					 op->cmd.opcode);
++		}
++	} else {
++		/* Configure XIP write control */
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_WR_CTRL_FRF_MASK,
++				       dw_spi_g2_get_frf(op));
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_WR_CTRL_TRANS_TYPE_MASK, tt);
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_WR_CTRL_ADDR_L_MASK,
++				       dw_spi_g2_addr_len(op->addr.nbytes));
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_WR_CTRL_INST_L_MASK,
++				       dw_spi_g2_inst_len(op->cmd.nbytes));
++		xip_ctrl |= FIELD_PREP(DW_SPI_G2_XIP_WR_CTRL_WAIT_CYCLES_MASK,
++				       dummy_cycles);
++		xip_ctrl |= DW_SPI_G2_XIP_WR_CTRL_DFS_HC;
++
++		if (op->data.dtr) {
++			xip_ctrl |= DW_SPI_G2_XIP_WR_CTRL_DDR_EN;
++			dw_spi_g2_set_sampling_mode(dws, dws->cs,
++						    DW_SPI_G2_SAMPLING_DATA_STROBE);
++		} else {
++			dw_spi_g2_set_sampling_mode(dws, dws->cs,
++						    DW_SPI_G2_SAMPLING_RX_DELAY);
++		}
++		if (op->cmd.dtr)
++			xip_ctrl |= DW_SPI_G2_XIP_WR_CTRL_INST_DDR_EN;
++
++		/* Per-op BAUDR: matched ops at op->max_freq, else safe rate */
++		dw_spi_g2_program_baudr(dws,
++					dw_spi_g2_op_freq(dws, op));
++		dw_spi_g2_update_ddr_drive_edge(dws, op);
++
++		dw_spi_g2_writel(dws->regs,
++				 DW_SPI_G2_XIP_WRITE_CTRL(dws->cs),
++				 xip_ctrl);
++
++		if (op->cmd.opcode != 0) {
++			dw_spi_g2_writel(dws->regs,
++					 DW_SPI_G2_XIP_WRITE_INCR_INST(dws->cs),
++					 op->cmd.opcode);
++			dw_spi_g2_writel(dws->regs,
++					 DW_SPI_G2_XIP_WRITE_WRAP_INST(dws->cs),
++					 op->cmd.opcode);
++		}
++	}
++
++	dw_spi_g2_target_enable(dws, dws->cs);
++
++	dev_dbg(dws->dev, "xip_setup: %s cmd=0x%02x addr_bytes=%u dummy=%u cs=%u\n",
++		is_write ? "WRITE" : "READ",
++		op->cmd.opcode, op->addr.nbytes, dummy_cycles, dws->cs);
++
++	return 0;
++}
++
++/**
++ * dw_spi_g2_dirmap_create - Create a direct mapping for XIP access
++ * @desc: Direct mapping descriptor
++ *
++ * Sets up XIP mode configuration for the specified operation template.
++ * The actual memory mapping is expected to be set up by the platform driver.
++ *
++ * This configures both CTRLR0 (for data frame size and SPI mode) and the
++ * XIP-specific registers (for command, address, and transfer type).
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++int dw_spi_g2_dirmap_create(struct spi_mem_dirmap_desc *desc)
++{
++	struct spi_device *spi = desc->mem->spi;
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
++	const struct spi_mem_op *op = desc->info.op_tmpl;
++	u32 ctrlr0;
++	int ret;
++
++	if (!dws->xip_mem) {
++		dev_dbg(dws->dev, "XIP memory region not available\n");
++		return -EOPNOTSUPP;
++	}
++
++	dws->cs = spi_get_chipselect(spi, 0);
++	dws->curr_spi = spi;
++
++	if (dws->cs >= DW_SPI_G2_MAX_CS)
++		return -EINVAL;
++
++	if (!dw_spi_g2_supports_mem_ops(desc->mem, op))
++		return -EOPNOTSUPP;
++
++	if (desc->info.offset >= dws->xip_len ||
++	    desc->info.length > dws->xip_len - desc->info.offset)
++		return -EINVAL;
++
++	dev_dbg(dws->dev, "dirmap_create: cmd=0x%02x addr_width=%u dir=%s dummy=%u\n",
++		op->cmd.opcode, op->addr.nbytes,
++		op->data.dir == SPI_MEM_DATA_IN ? "READ" : "WRITE",
++		op->dummy.nbytes);
++
++	/*
++	 * Configure CTRLR0 with data frame size and SPI mode settings.
++	 * XIP mode uses these settings for all memory-mapped accesses.
++	 */
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TR,
++					DW_SPI_G2_FRF_STANDARD);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++
++	/* Configure XIP registers for read/write operations */
++	ret = dw_spi_g2_xip_setup(dws, op,
++				  op->data.dir == SPI_MEM_DATA_OUT);
++	/*
++	 * xip_setup enables the target (sets BIT(cs) in
++	 * DEDICATED_CS_EN) to program per-CS registers.
++	 * Clean it up so stale bits don't leak into
++	 * cmd_only / reg_op operations on other CS lines.
++	 * dirmap_read/write will re-enable when needed.
++	 */
++	dw_spi_g2_target_disable(dws, dws->cs);
++	return ret;
++}
++
++/**
++ * dw_spi_g2_dirmap_read - Direct memory-mapped read from flash
++ * @desc: Direct mapping descriptor
++ * @offs: Offset within the mapped region
++ * @len: Number of bytes to read
++ * @buf: Destination buffer
++ *
++ * Performs direct memory-mapped read using XIP mode. The controller
++ * automatically sends the configured command and address for each access.
++ * Supports 8/16/32-bit data frame sizes for optimal performance.
++ *
++ * Return: Number of bytes read on success, negative error code on failure
++ */
++ssize_t dw_spi_g2_dirmap_read(struct spi_mem_dirmap_desc *desc,
++			      u64 offs, size_t len, void *buf)
++{
++	struct spi_device *spi = desc->mem->spi;
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
++	u8 __iomem *src;
++	u32 ctrlr0;
++	int ret;
++
++	dws->cs = spi_get_chipselect(spi, 0);
++	dws->curr_spi = spi;
++
++	if (dw_spi_g2_dirmap_check_bounds(desc, dws, offs, len))
++		return -EINVAL;
++
++	if (!dws->use_xip) {
++		struct spi_mem_op op = *desc->info.op_tmpl;
++		size_t chunk, done = 0;
++		unsigned int dummy_shift = 0;
++
++		/*
++		 * Standard SPI has no enhanced RO framing: send each chunk as
++		 * one TR FIFO stream through reg_op().
++		 */
++		if (dw_spi_g2_op_is_std_spi(&op)) {
++			u32 hdr = op.cmd.nbytes + op.addr.nbytes +
++				  op.dummy.nbytes;
++			u32 fifo = min_t(u32, dws->fifo_len,
++					 DW_SPI_G2_REG_OP_BUF_SIZE);
++
++			if (hdr >= fifo)
++				return -EOPNOTSUPP;
++
++			while (done < len) {
++				chunk = min_t(size_t, len - done, fifo - hdr);
++				op.addr.val = desc->info.offset + offs + done;
++				op.data.nbytes = chunk;
++				op.data.buf.in = (u8 *)buf + done;
++
++				ret = dw_spi_g2_reg_op(dws, &op);
++				if (ret)
++					return ret;
++
++				done += chunk;
++			}
++
++			return (ssize_t)len;
++		}
++
++		/*
++		 * Fold dummy bytes into the address field when RO mode is used
++		 * without the XIP engine. Plain RO with WAIT_CYCLES > 0 can
++		 * leave the RX FIFO empty; XIP uses WAIT_CYCLES normally.
++		 * Only fold when the result still fits the 32-bit address
++		 * entry and uses the address width; otherwise keep the dummy
++		 * phase as WAIT_CYCLES, as exec_op() does.
++		 */
++		if (op.dummy.nbytes &&
++		    op.addr.nbytes + op.dummy.nbytes <= 4 &&
++		    op.dummy.buswidth == op.addr.buswidth &&
++		    op.dummy.dtr == op.addr.dtr) {
++			dummy_shift = op.dummy.nbytes * 8;
++			op.addr.nbytes += op.dummy.nbytes;
++			op.dummy.nbytes = 0;
++		}
++
++		while (done < len) {
++			chunk = min_t(size_t, len - done, dws->fifo_len);
++
++			op.addr.val = (u64)(desc->info.offset + offs + done)
++				<< dummy_shift;
++			op.data.nbytes = chunk;
++			op.data.buf.in = (u8 *)buf + done;
++
++			ret = dw_spi_g2_indirect_read(dws, &op);
++			if (ret)
++				return ret;
++
++			done += chunk;
++		}
++
++		return (ssize_t)len;
++	}
++
++	if (!dws->xip_mem)
++		return -EOPNOTSUPP;
++
++	/*
++	 * Restore full XIP register state. An indirect transfer (from a
++	 * prior mode switch) may have left CTRLR0 in TMOD_RO/TO and
++	 * SPI_CTRLR0 with non-XIP framing, which corrupts XIP accesses.
++	 */
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++	ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TR,
++					DW_SPI_G2_FRF_STANDARD);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	ret = dw_spi_g2_xip_setup(dws, desc->info.op_tmpl, false);
++	if (ret)
++		return ret;
++
++	src = (u8 __iomem *)dws->xip_mem + desc->info.offset + offs;
++
++	/* Enable XIP mode for read */
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_SER, BIT(dws->cs));
++	dw_spi_g2_enable(dws, true);
++
++	/*
++	 * PIO read from XIP window. The XIP engine turns each AHB read
++	 * into a (cmd + addr + dummy + data) SPI transaction.
++	 */
++	memcpy_fromio(buf, src, len);
++
++	/* Disable XIP mode and clean up DEDICATED_CS_EN */
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_SER, 0);
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	return (ssize_t)len;
++}
++
++/**
++ * dw_spi_g2_dirmap_write - Direct memory-mapped write to flash
++ * @desc: Direct mapping descriptor
++ * @offs: Offset within the mapped region
++ * @len: Number of bytes to write
++ * @buf: Source buffer
++ *
++ * Performs direct memory-mapped write using XIP mode. The controller
++ * automatically sends the configured command and address for each access.
++ * Supports 8/16/32-bit data frame sizes for optimal performance.
++ *
++ * Routing rules:
++ *   - NAND Program Load (addr_nbytes == 2): XIP burst path, pushed as a
++ *     writeb() loop. The on-die page buffer auto-increments the column
++ *     counter on each transaction; the per-byte writeb() pace is required
++ *     because this controller's XIP-write engine only emits the first
++ *     byte of each multi-beat AHB store.
++ *   - NOR Page Program (addr_nbytes >= 3), or XIP disabled: indirect
++ *     FIFO path, one FIFO fill per call (spi-nor issues WREN and polls
++ *     WIP itself). XIP writes have no auto-WREN, so NOR never uses them.
++ *
++ * Return: Number of bytes written on success, negative error code on failure
++ */
++ssize_t dw_spi_g2_dirmap_write(struct spi_mem_dirmap_desc *desc,
++			       u64 offs, size_t len, const void *buf)
++{
++	struct spi_device *spi = desc->mem->spi;
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
++	u8 __iomem *dst;
++	u32 ctrlr0;
++	bool use_indirect = false;
++	int ret;
++
++	dws->cs = spi_get_chipselect(spi, 0);
++	dws->curr_spi = spi;
++
++	if (dw_spi_g2_dirmap_check_bounds(desc, dws, offs, len))
++		return -EINVAL;
++
++	if (!dws->use_xip || desc->info.op_tmpl->addr.nbytes >= 3)
++		use_indirect = true;
++
++	if (use_indirect) {
++		struct spi_mem_op op = *desc->info.op_tmpl;
++		u32 hdr = op.cmd.nbytes + op.addr.nbytes + op.dummy.nbytes;
++
++		if (hdr >= dws->fifo_len)
++			return -EOPNOTSUPP;
++
++		/*
++		 * CS de-asserts when the TX FIFO drains: write at most one
++		 * FIFO fill and let spi-nor / spinand issue the remainder.
++		 */
++		len = min_t(size_t, len, dws->fifo_len - hdr);
++
++		dev_dbg(dws->dev,
++			"dirmap_write: ROUTE=INDIRECT-FIFO cmd=0x%02x offs=0x%llx len=%zu\n",
++			op.cmd.opcode, (unsigned long long)offs, len);
++
++		op.addr.val = desc->info.offset + offs;
++		op.data.nbytes = len;
++		op.data.buf.out = buf;
++
++		ret = dw_spi_g2_indirect_write(dws, &op);
++		return ret ? ret : (ssize_t)len;
++	}
++
++	/* XIP write path - only reached for NAND Program Load */
++	if (!dws->xip_mem)
++		return -EOPNOTSUPP;
++
++	dev_dbg(dws->dev,
++		"dirmap_write: ROUTE=NAND-XIP cmd=0x%02x offs=0x%llx len=%zu\n",
++		desc->info.op_tmpl->cmd.opcode,
++		(unsigned long long)offs, len);
++
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++	ctrlr0 = dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TR,
++					DW_SPI_G2_FRF_STANDARD);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs), ctrlr0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_SPI_CTRLR0(dws->cs), 0);
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR1(dws->cs), 0);
++	ret = dw_spi_g2_xip_setup(dws, desc->info.op_tmpl, true);
++	if (ret)
++		return ret;
++
++	dst = (u8 __iomem *)dws->xip_mem + desc->info.offset + offs;
++
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_WR_SER, BIT(dws->cs));
++	dw_spi_g2_enable(dws, true);
++
++	/*
++	 * PIO write into the XIP window. The XIP engine turns every AHB
++	 * write into one (cmd + addr + data) SPI transaction, but on
++	 * this controller only the first byte of each AHB beat is shifted
++	 * out to the flash -- a multi-byte AHB store (writel/writeq, as
++	 * memcpy_toio() emits on arm64 with the MMU on) drops every byte
++	 * past the first. The corruption pattern in flash is unmistakable:
++	 *   buf[0..7]   = 00 01 02 03 04 05 06 07
++	 *   flash[0..7] = 00 04 ff ff ff ff ff ff   <- only +0 and +4 land
++	 * confirming two 32-bit AHB beats per writeq, each beat emitting
++	 * only its low byte. We must therefore push the payload as a
++	 * writeb() loop so every byte is its own AHB beat -> its own SPI
++	 * Program-Load transaction. The on-die NAND page buffer
++	 * auto-increments its column counter on each transaction, so the
++	 * full page lands correctly.
++	 */
++	{
++		const u8 *src = buf;
++		size_t i;
++
++		for (i = 0; i < len; i++)
++			writeb(src[i], dst + i);
++	}
++
++	ret = dw_spi_g2_wait_idle(dws);
++
++	/* Disable XIP WR mode and clean up DEDICATED_CS_EN */
++	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_WR_SER, 0);
++	dw_spi_g2_enable(dws, false);
++	dw_spi_g2_target_disable(dws, dws->cs);
++
++	return ret ? ret : (ssize_t)len;
++}
++
  static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
  				       const struct spi_mem_op *op)
  {
-+	bool op_is_dtr =
-+		op->cmd.dtr || op->addr.dtr || op->dummy.dtr || op->data.dtr;
-+
-+	if (op_is_dtr) {
-+		/*
-+		 * DTR requires enhanced SPI modes (Dual/Quad/Octal).
-+		 * Reject standard-width DTR since it has no practical use
-+		 * and the hardware doesn't support it meaningfully.
-+		 */
-+		if (op->data.dir != SPI_MEM_NO_DATA && op->data.buswidth == 1)
-+			return false;
-+
-+		/*
-+		 * In DTR mode all phases must agree on DTR — reject
-+		 * mixed STR/DTR within a single operation.
-+		 */
-+		if (op->addr.nbytes && op->addr.dtr != op->cmd.dtr)
-+			return false;
-+		if (op->data.dir != SPI_MEM_NO_DATA &&
-+		    op->data.dtr != op->cmd.dtr)
-+			return false;
-+		if (op->dummy.nbytes && op->dummy.dtr != op->cmd.dtr)
-+			return false;
-+	}
-+
-+	/*
-+	 * cmd_only / indirect_write stay FRF_STANDARD. Reject multi-wire
-+	 * or DTR data-out and command-only so spi-mem falls back to 1-1-1.
-+	 * Multi-wire reads use the enhanced RO path when get_tt() works.
-+	 */
-+	if (op->data.dir == SPI_MEM_DATA_OUT ||
-+	    op->data.dir == SPI_MEM_NO_DATA) {
-+		if (!dw_spi_g2_op_is_std_spi(op))
-+			return false;
-+	} else if (!dw_spi_g2_op_is_std_spi(op)) {
-+		u32 dummy_cycles = 0;
-+
-+		if (dw_spi_g2_get_tt(op) < 0)
-+			return false;
-+
-+		/* CTRLR0.SPI_FRF is one width for data and multi-wire cmd/addr */
-+		if (op->data.buswidth == 1 ||
-+		    (op->cmd.buswidth > 1 &&
-+		     op->cmd.buswidth != op->data.buswidth) ||
-+		    (op->addr.nbytes && op->addr.buswidth > 1 &&
-+		     op->addr.buswidth != op->data.buswidth))
-+			return false;
-+
-+		/* indirect_read() pushes the address as one 32-bit FIFO entry */
-+		if (op->addr.nbytes > 4)
-+			return false;
-+
-+		if (op->dummy.nbytes && op->dummy.buswidth) {
-+			dummy_cycles = op->dummy.nbytes * 8 / op->dummy.buswidth;
-+			if (op->dummy.dtr)
-+				dummy_cycles /= 2;
-+		}
-+		if (dummy_cycles > DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX)
-+			return false;
-+	}
-+
- 	return spi_mem_default_supports_op(mem, op);
- }
+@@ -1175,17 +1764,20 @@ static int dw_spi_g2_exec_mem_op(struct spi_mem *mem,
+ 	struct spi_device *spi = mem->spi;
+ 	struct dw_spi_g2 *dws = spi_controller_get_devdata(spi->controller);
  
- /*
-  * Controller capabilities advertised to the spi-mem core:
-+ *   - .dtr: the indirect paths program INST_DDR_EN / DDR_EN.
-  *   - .per_op_freq: BAUDR is reprogrammed at the start of every op, so
-  *     op->max_freq may differ from mem->spi->max_speed_hz.
-  *   - .no_cs_assertion: without clock stretching, the native chip select
-@@ -1057,6 +1134,7 @@ static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
-  *     across FIFO-sized chunks.
-  */
- static const struct spi_controller_mem_caps dw_spi_g2_mem_caps = {
-+	.dtr = true,
- 	.per_op_freq = true,
- 	.no_cs_assertion = true,
- };
-@@ -1069,6 +1147,10 @@ int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op *op)
- 	/*
- 	 * Standard-SPI ops are sent by reg_op() as one TR/TO FIFO stream:
- 	 * cmd + addr + dummy + data must fit the FIFO in a single fill.
-+	 *
-+	 * Enhanced reads must fit one CS assertion (RX FIFO depth). Hidden
-+	 * driver-side chunking would toggle CS mid-read; let spi-mem /
-+	 * spinand advance the address.
- 	 */
- 	if (dw_spi_g2_op_is_std_spi(op)) {
- 		u32 hdr = op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
-@@ -1077,6 +1159,8 @@ int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op *op)
- 		if (hdr >= fifo)
- 			return -EINVAL;
- 		limit = fifo - hdr;
-+	} else if (op->data.dir == SPI_MEM_DATA_IN && dws->fifo_len) {
-+		limit = min(limit, dws->fifo_len);
++	/* Validate operation structure */
+ 	if (!op || !op->cmd.nbytes) {
+ 		dev_err(dws->dev, "Invalid operation: missing command\n");
+ 		return -EINVAL;
  	}
  
- 	if (op->data.nbytes)
++	/* Validate command length */
+ 	if (op->cmd.nbytes > 2) {
+ 		dev_err(dws->dev, "command length %u exceeds maximum 2 bytes\n",
+ 			op->cmd.nbytes);
+ 		return -EINVAL;
+ 	}
+ 
++	/* Validate address length */
+ 	if (op->addr.nbytes &&
+ 	    op->addr.nbytes * 8U > DW_SPI_G2_ADDR_L_MAX_BITS) {
+ 		dev_err(dws->dev, "address length %u bytes (%u bits) exceeds max %u bits\n",
+@@ -1193,15 +1785,44 @@ static int dw_spi_g2_exec_mem_op(struct spi_mem *mem,
+ 		return -EINVAL;
+ 	}
+ 
++	/* Validate dummy cycles */
++	if (op->dummy.nbytes) {
++		u32 dummy_cycles;
++
++		if (!op->dummy.buswidth || op->dummy.buswidth > 8) {
++			dev_err(dws->dev, "invalid dummy buswidth %u\n",
++				op->dummy.buswidth);
++			return -EINVAL;
++		}
++		dummy_cycles = (op->dummy.nbytes * 8) / op->dummy.buswidth;
++		/*
++		 * In DTR mode two bits are clocked per cycle, so halve the
++		 * cycle count derived from dummy.nbytes before checking the
++		 * hardware limit.
++		 */
++		if (op->data.dtr && dummy_cycles)
++			dummy_cycles /= 2;
++		if (dummy_cycles > DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX) {
++			dev_err(dws->dev, "dummy cycles %u exceed maximum %u\n",
++				dummy_cycles, DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX);
++			return -EINVAL;
++		}
++	}
++
++	/* Validate data length against controller limits */
+ 	if (op->data.nbytes > DW_G2_MAX_CHUNK) {
+ 		dev_err(dws->dev, "data length %u exceeds maximum %u\n",
+ 			op->data.nbytes, DW_G2_MAX_CHUNK);
+ 		return -EINVAL;
+ 	}
+ 
++	/* Get primary chip select (index 0 = first CS of this device) */
+ 	dws->cs = spi_get_chipselect(spi, 0);
+ 	dws->curr_spi = spi;
+ 
++	dev_dbg(dws->dev, "exec_op: cmd=0x%02x addr=0x%llx len=%u dir=%d\n",
++		op->cmd.opcode, op->addr.val, op->data.nbytes, op->data.dir);
++
+ 	if (op->data.dir == SPI_MEM_NO_DATA) {
+ 		if (!dw_spi_g2_op_is_std_spi(op))
+ 			return -EOPNOTSUPP;
+@@ -1224,8 +1845,18 @@ static const struct spi_controller_mem_ops dw_spi_g2_mem_ops = {
+ 	.supports_op = dw_spi_g2_supports_mem_ops,
+ 	.adjust_op_size = dw_spi_g2_adjust_mem_op_size,
+ 	.exec_op = dw_spi_g2_exec_mem_op,
++	.dirmap_create = dw_spi_g2_dirmap_create,
++	.dirmap_read = dw_spi_g2_dirmap_read,
++	.dirmap_write = dw_spi_g2_dirmap_write,
+ };
+ 
++/*
++ * FIFO depth is a synthesis-time parameter not exposed by any
++ * discoverable register and varies per instantiation. TXFTLR's field is
++ * only log2(fifo_depth) bits wide, so writing increasing values and
++ * reading back finds where the hardware clamps it - same probe
++ * spi-dw-core.c uses for this IP. Caller must have SSIENR=0.
++ */
+ static u32 dw_spi_g2_detect_fifo_len(struct dw_spi_g2 *dws)
+ {
+ 	u32 fifo;
+@@ -1414,9 +2045,16 @@ irqreturn_t dw_spi_g2_irq(int irq, void *dev_id)
+ }
+ EXPORT_SYMBOL_NS_GPL(dw_spi_g2_irq, "SPI_DW_G2_CORE");
+ 
+-int dw_spi_g2_init(struct dw_spi_g2 *dws)
++/**
++ * dw_spi_g2_hw_init - Put the controller hardware in a known state
++ * @dws: Driver state
++ *
++ * Disables the SSI, clears chip selects and dedicated CS enables, masks
++ * and clears interrupts, and sets the DDR drive edge for every CS. Per-CS
++ * transfer registers are programmed by each operation.
++ */
++static void dw_spi_g2_hw_init(struct dw_spi_g2 *dws)
+ {
+-	struct spi_controller *ctlr = dws->ctlr;
+ 	u8 cs;
+ 
+ 	dw_spi_g2_enable(dws, false);
+@@ -1425,8 +2063,37 @@ int dw_spi_g2_init(struct dw_spi_g2 *dws)
+ 	dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
+ 	dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
+ 
+-	for (cs = 0; cs < DW_SPI_G2_MAX_CS; cs++)
++	/*
++	 * Set DDR_DRIVE_EDGE for all CS. Value of 1 means data is driven
++	 * on the falling edge of ssi_clk in DDR mode, which aligns the
++	 * output with the sampling window on the flash side.
++	 */
++	for (cs = 0; cs < DW_SPI_G2_MAX_CS; cs++) {
+ 		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DDR_DRIVE_EDGE(cs), 1);
++		dws->cur_rx_sample_dly[cs] = U8_MAX;
++	}
++}
++
++/**
++ * dw_spi_g2_init - Initialize the SPI controller
++ * @dws: Driver state
++ *
++ * Performs one-time controller initialization:
++ *   - Disables SSI and clears chip selects
++ *   - Masks all interrupts (enabled per transfer_one; mem ops poll)
++ *   - Sets FIFO depth and mode bits
++ *   - Registers the transfer_one and spi-mem operations
++ *
++ * Called once during probe. The controller is left in a disabled state;
++ * individual transfers will enable it as needed.
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++int dw_spi_g2_init(struct dw_spi_g2 *dws)
++{
++	struct spi_controller *ctlr = dws->ctlr;
++
++	dw_spi_g2_hw_init(dws);
+ 
+ 	dws->fifo_len = dw_spi_g2_detect_fifo_len(dws);
+ 	spin_lock_init(&dws->irq_lock);
+diff --git a/drivers/spi/spi-dw-g2-mmio.c b/drivers/spi/spi-dw-g2-mmio.c
+index 194779d77aa8..ff9957571259 100644
+--- a/drivers/spi/spi-dw-g2-mmio.c
++++ b/drivers/spi/spi-dw-g2-mmio.c
+@@ -16,6 +16,184 @@ struct dw_spi_g2_mmio {
+ 	struct reset_control	*rstc;
+ };
+ 
++static int dw_spi_g2_xip_mode_set(struct dw_spi_g2 *dws, int val)
++{
++	if (val != 0 && val != 1)
++		return -EINVAL;
++
++	if (val && !dws->xip_mem) {
++		dev_err(dws->dev,
++			"Cannot enable XIP: no memory-mapped region available\n");
++		return -EINVAL;
++	}
++
++	dws->use_xip = !!val;
++	if (!dws->use_xip) {
++		dws->xip_continuous_mode = false;
++		dws->xip_prefetch_mode = false;
++	}
++	return 0;
++}
++
++static int dw_spi_g2_xip_continuous_mode_set(struct dw_spi_g2 *dws, int val)
++{
++	if (val != 0 && val != 1)
++		return -EINVAL;
++
++	if (val && !dws->xip_mem) {
++		dev_err(dws->dev, "Cannot enable continuous mode: no XIP region\n");
++		return -EINVAL;
++	}
++
++	if (val && !dws->use_xip) {
++		dev_err(dws->dev, "Cannot enable continuous mode: XIP not active\n");
++		return -EINVAL;
++	}
++
++	dws->xip_continuous_mode = !!val;
++	return 0;
++}
++
++static int dw_spi_g2_xip_prefetch_mode_set(struct dw_spi_g2 *dws, int val)
++{
++	if (val != 0 && val != 1)
++		return -EINVAL;
++
++	if (val && !dws->xip_mem) {
++		dev_err(dws->dev, "Cannot enable prefetch: no XIP region\n");
++		return -EINVAL;
++	}
++
++	if (val && !dws->use_xip) {
++		dev_err(dws->dev, "Cannot enable prefetch: XIP not active\n");
++		return -EINVAL;
++	}
++
++	dws->xip_prefetch_mode = !!val;
++	return 0;
++}
++
++static ssize_t xip_mode_show(struct device *dev,
++			     struct device_attribute *attr, char *buf)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(dev);
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++
++	if (dws->use_xip)
++		return sysfs_emit(buf, "1\n");
++
++	return sysfs_emit(buf, "0\n");
++}
++
++static ssize_t xip_mode_store(struct device *dev,
++			      struct device_attribute *attr,
++			      const char *buf, size_t count)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(dev);
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++	int val, ret;
++
++	if (kstrtoint(buf, 0, &val))
++		return -EINVAL;
++
++	/* Serialise against in-flight dirmap transfers */
++	mutex_lock(&ctlr->io_mutex);
++	ret = dw_spi_g2_xip_mode_set(dws, val);
++	mutex_unlock(&ctlr->io_mutex);
++
++	return ret ? ret : count;
++}
++
++static DEVICE_ATTR_RW(xip_mode);
++
++static ssize_t xip_continuous_mode_show(struct device *dev,
++					struct device_attribute *attr,
++					char *buf)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(dev);
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++
++	if (dws->xip_continuous_mode)
++		return sysfs_emit(buf, "1\n");
++
++	return sysfs_emit(buf, "0\n");
++}
++
++static ssize_t xip_continuous_mode_store(struct device *dev,
++					 struct device_attribute *attr,
++					 const char *buf, size_t count)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(dev);
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++	int val, ret;
++
++	if (kstrtoint(buf, 0, &val))
++		return -EINVAL;
++
++	mutex_lock(&ctlr->io_mutex);
++	ret = dw_spi_g2_xip_continuous_mode_set(dws, val);
++	mutex_unlock(&ctlr->io_mutex);
++
++	return ret ? ret : count;
++}
++
++static DEVICE_ATTR_RW(xip_continuous_mode);
++
++static ssize_t xip_prefetch_mode_show(struct device *dev,
++				      struct device_attribute *attr,
++				      char *buf)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(dev);
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++
++	if (dws->xip_prefetch_mode)
++		return sysfs_emit(buf, "1\n");
++
++	return sysfs_emit(buf, "0\n");
++}
++
++static ssize_t xip_prefetch_mode_store(struct device *dev,
++				       struct device_attribute *attr,
++				       const char *buf, size_t count)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(dev);
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++	int val, ret;
++
++	if (kstrtoint(buf, 0, &val))
++		return -EINVAL;
++
++	mutex_lock(&ctlr->io_mutex);
++	ret = dw_spi_g2_xip_prefetch_mode_set(dws, val);
++	mutex_unlock(&ctlr->io_mutex);
++
++	return ret ? ret : count;
++}
++
++static DEVICE_ATTR_RW(xip_prefetch_mode);
++
++static umode_t dw_spi_g2_attr_is_visible(struct kobject *kobj,
++					 struct attribute *attr, int n)
++{
++	struct spi_controller *ctlr = dev_get_drvdata(kobj_to_dev(kobj));
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(ctlr);
++
++	return dws->xip_mem ? attr->mode : 0;
++}
++
++static struct attribute *dw_spi_g2_attrs[] = {
++	&dev_attr_xip_mode.attr,
++	&dev_attr_xip_continuous_mode.attr,
++	&dev_attr_xip_prefetch_mode.attr,
++	NULL
++};
++
++static const struct attribute_group dw_spi_g2_group = {
++	.attrs = dw_spi_g2_attrs,
++	.is_visible = dw_spi_g2_attr_is_visible,
++};
++__ATTRIBUTE_GROUPS(dw_spi_g2);
++
+ static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -45,6 +223,24 @@ static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dws->regs))
+ 		return PTR_ERR(dws->regs);
+ 
++	/* XIP memory region for direct mapping */
++	mem = platform_get_resource(pdev, IORESOURCE_MEM, 1);
++	if (mem) {
++		dws->xip_mem = devm_ioremap_resource(dev, mem);
++		if (IS_ERR(dws->xip_mem)) {
++			dev_warn(dev, "Failed to map XIP region, direct mapping disabled\n");
++			dws->xip_mem = NULL;
++		} else {
++			dws->xip_phys = mem->start;
++			dws->xip_len = resource_size(mem);
++			dev_dbg(dev, "XIP region mapped: phys=0x%llx len=0x%zx\n",
++				(unsigned long long)dws->xip_phys, dws->xip_len);
++		}
++	} else {
++		dws->xip_mem = NULL;
++		dev_dbg(dev, "XIP memory region not specified, direct mapping disabled\n");
++	}
++
+ 	/* clocks */
+ 	dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
+ 	if (IS_ERR(dwsmmio->clk))
+@@ -88,6 +284,21 @@ static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
+ 
+ 	dws->max_freq = clk_get_rate(dwsmmio->clk);
+ 
++	/*
++	 * XIP (direct mapping) is enabled when a second memory region is
++	 * present. Continuous and prefetch modes default off and can be
++	 * toggled at runtime via sysfs together with xip_mode.
++	 */
++	dws->use_xip = !!dws->xip_mem;
++	dws->xip_continuous_mode = false;
++	dws->xip_prefetch_mode = false;
++
++	device_property_read_u32(dev, "rx-sample-delay-ns",
++				 &dws->def_rx_sample_dly_ns);
++
++	dev_dbg(&pdev->dev, "transfer mode: %s\n",
++		dws->use_xip ? "XIP" : "indirect");
++
+ 	/* SPI Controller Setup */
+ 	ctlr->dev.of_node = pdev->dev.of_node;
+ 
+@@ -151,6 +362,7 @@ static struct platform_driver dw_spi_g2_mmio_driver = {
+ 	.driver = {
+ 		.name = "dw-spi-g2-mmio",
+ 		.of_match_table = dw_spi_g2_of_match,
++		.dev_groups = dw_spi_g2_groups,
+ 	},
+ };
+ 
+diff --git a/drivers/spi/spi-dw-g2.h b/drivers/spi/spi-dw-g2.h
+index 980fe7e4117e..d6a476d88524 100644
+--- a/drivers/spi/spi-dw-g2.h
++++ b/drivers/spi/spi-dw-g2.h
+@@ -30,6 +30,71 @@
+ #define DW_SPI_G2_CTRLR1(cs)            (DW_SPI_G2_CS_OFFSET(cs) + 0x10)
+ #define DW_SPI_G2_SPI_CTRLR1(cs)        (DW_SPI_G2_CS_OFFSET(cs) + 0x14)
+ 
++/*
++ * XIP (eXecute In Place) registers for direct memory-mapped access
++ */
++#define DW_SPI_G2_XIP_HEADER                    0x124
++#define DW_SPI_G2_XIP_SER                       0x128
++#define DW_SPI_G2_XIP_CNT_TIME_OUT              0x12C
++#define DW_SPI_G2_XIP_WR_SER                    0x134
++
++/*
++ * XIP_CNT_TIME_OUT fields
++ * XTOC[7:0]: timeout in hclk cycles to deselect target in continuous mode
++ *            if no AHB request arrives within this time. Max value 0xFF.
++ */
++#define DW_SPI_G2_XIP_XTOC_MASK                 GENMASK(7, 0)
++#define DW_SPI_G2_XIP_XTOC_DEFAULT              0xFFU
++
++/* Dedicated CS XIP register base offsets (per-CS stride = 0x10) */
++#define DW_SPI_G2_XIP_CTRL_BASE                 0x22C
++#define DW_SPI_G2_XIP_CTRL_STRIDE               0x10
++#define DW_SPI_G2_XIP_CTRL(cs) \
++	(DW_SPI_G2_XIP_CTRL_BASE + (cs) * DW_SPI_G2_XIP_CTRL_STRIDE)
++#define DW_SPI_G2_XIP_MODE_BITS(cs)             (DW_SPI_G2_XIP_CTRL(cs) + 0x04)
++#define DW_SPI_G2_XIP_INCR_INST(cs)             (DW_SPI_G2_XIP_CTRL(cs) + 0x08)
++#define DW_SPI_G2_XIP_WRAP_INST(cs)             (DW_SPI_G2_XIP_CTRL(cs) + 0x0C)
++
++/* XIP Write registers (per-CS stride = 0x0C: 3 regs × 4 bytes) */
++#define DW_SPI_G2_XIP_WR_CTRL_BASE              0x270
++#define DW_SPI_G2_XIP_WR_CTRL_STRIDE            0x0C
++#define DW_SPI_G2_XIP_WRITE_CTRL(cs) \
++	(DW_SPI_G2_XIP_WR_CTRL_BASE + (cs) * DW_SPI_G2_XIP_WR_CTRL_STRIDE)
++#define DW_SPI_G2_XIP_WRITE_INCR_INST(cs)       (DW_SPI_G2_XIP_WRITE_CTRL(cs) + 0x04)
++#define DW_SPI_G2_XIP_WRITE_WRAP_INST(cs)       (DW_SPI_G2_XIP_WRITE_CTRL(cs) + 0x08)
++
++/* XIP_CTRL fields (SSI_CSx_XIP_CTRL register) */
++#define DW_SPI_G2_XIP_CTRL_FRF_MASK             GENMASK(1, 0)
++#define DW_SPI_G2_XIP_CTRL_TRANS_TYPE_MASK      GENMASK(3, 2)
++#define DW_SPI_G2_XIP_CTRL_ADDR_L_MASK          GENMASK(7, 4)
++#define DW_SPI_G2_XIP_CTRL_INST_L_MASK          GENMASK(10, 9)
++#define DW_SPI_G2_XIP_CTRL_MD_BITS_EN           BIT(12)
++#define DW_SPI_G2_XIP_CTRL_WAIT_CYCLES_MASK     GENMASK(17, 13)
++#define DW_SPI_G2_XIP_CTRL_DFS_HC               BIT(18)
++#define DW_SPI_G2_XIP_CTRL_DDR_EN               BIT(19)
++#define DW_SPI_G2_XIP_CTRL_INST_DDR_EN          BIT(20)
++#define DW_SPI_G2_XIP_CTRL_RXDS_EN              BIT(21)
++#define DW_SPI_G2_XIP_CTRL_INST_EN              BIT(22)
++#define DW_SPI_G2_XIP_CTRL_CONT_XFER_EN         BIT(23)
++#define DW_SPI_G2_XIP_CTRL_HYPERBUS_EN          BIT(24)
++#define DW_SPI_G2_XIP_CTRL_RXDS_SIG_EN          BIT(25)
++#define DW_SPI_G2_XIP_CTRL_XIP_MBL_MASK         GENMASK(27, 26)
++#define DW_SPI_G2_XIP_CTRL_PREFETCH_EN          BIT(29)
++#define DW_SPI_G2_XIP_CTRL_RXDS_VL_EN           BIT(30)
++
++/* XIP_WRITE_CTRL fields (SSI_CSx_XIP_WRITE_CTRL register) */
++#define DW_SPI_G2_XIP_WR_CTRL_FRF_MASK          GENMASK(1, 0)
++#define DW_SPI_G2_XIP_WR_CTRL_TRANS_TYPE_MASK   GENMASK(3, 2)
++#define DW_SPI_G2_XIP_WR_CTRL_ADDR_L_MASK       GENMASK(7, 4)
++#define DW_SPI_G2_XIP_WR_CTRL_INST_L_MASK       GENMASK(9, 8)
++#define DW_SPI_G2_XIP_WR_CTRL_DDR_EN            BIT(10)
++#define DW_SPI_G2_XIP_WR_CTRL_INST_DDR_EN       BIT(11)
++#define DW_SPI_G2_XIP_WR_CTRL_HYPERBUS_EN       BIT(12)
++#define DW_SPI_G2_XIP_WR_CTRL_RXDS_SIG_EN       BIT(13)
++#define DW_SPI_G2_XIP_WR_CTRL_DM_EN             BIT(14)
++#define DW_SPI_G2_XIP_WR_CTRL_WAIT_CYCLES_MASK  GENMASK(20, 16)
++#define DW_SPI_G2_XIP_WR_CTRL_DFS_HC            BIT(21)
++
+ #define DW_SPI_G2_SSIENR                0x4C
+ #define DW_SPI_G2_SER                   0x54
+ #define DW_SPI_G2_TXFTLR                0x58
+@@ -261,6 +326,14 @@ struct dw_spi_g2 {
+ 
+ 	struct spi_device       *curr_spi;
+ 
++	/* XIP (Direct Mapping) support */
++	void __iomem		*xip_mem;
++	resource_size_t		xip_phys;
++	size_t			xip_len;
++	bool			use_xip;
++	bool			xip_continuous_mode;
++	bool			xip_prefetch_mode;
++
+ 	/* Per-CS RX sample delay (in SSI clock cycles) */
+ 	u8			rx_sample_dly[DW_SPI_G2_MAX_CS];
+ 	u8			cur_rx_sample_dly[DW_SPI_G2_MAX_CS];
+@@ -323,6 +396,13 @@ int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op *op);
+ 
+ irqreturn_t dw_spi_g2_irq(int irq, void *dev_id);
+ 
++/* XIP/Direct mapping support */
++int dw_spi_g2_dirmap_create(struct spi_mem_dirmap_desc *desc);
++ssize_t dw_spi_g2_dirmap_read(struct spi_mem_dirmap_desc *desc,
++			      u64 offs, size_t len, void *buf);
++ssize_t dw_spi_g2_dirmap_write(struct spi_mem_dirmap_desc *desc,
++			       u64 offs, size_t len, const void *buf);
++
+ u32 dw_spi_g2_op_freq(struct dw_spi_g2 *dws,
+ 		      const struct spi_mem_op *op);
+ void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws, u32 freq);
