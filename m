@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684735;
-	b=maYhIjqhtdyqL3wE4RCYTPm+OfreV+01sIYSdWNX7ZetnW++EWsRNBshwTu/RIdqyQF/
-	 BOGkwJEc3b/JC8moJPHm5j7Ua/wHP5fK2w8ZBvmDWOwoJCSVOKgLblfsULjSKSF/p0krm
-	 kosf2OttDUiC3S4eJZqJomXgQ5h6GKD7bwa0TNJenT4kTmHzjQgRbrPaa5MBrbWtTOQ18
-	 goNrwGVMentLXPsTEMuF71wVAC4Prf2GNenlb2ueTQx2oPj1nixQKNjY41Ksg3xZdzUfI
-	 FCqV+5XUhuHD8ubgJZEM1WomhhivCuzvtc27gqsKktfuSAuKba7i5WuCHllzI36accA==
+	t=1796684824;
+	b=GAQTdBRPqeMlsu0WAW77ll2l7JBPsPpws0TCs5KB9/1m9egERzBqmhsS3P7yIjQZSV0U
+	 u+agyAdX08+rrY3KGUW1IB14o0bdxUrFxmcvbzZDzCRdDrlrp/YX4fYfD8bWXagqQc+zX
+	 KwGhSwASu1A17Mb6bB1Nywwu/TvcMwl10rDCQhwoYFSrv6JN0xhpbFTdy/F9MQvX1eGAb
+	 nxilGUfJ74h1DbvduN8emJBa6M85wlJj0k85VPpWas4yGSq/I7KOsyENvM6Pf3Y2zt5vR
+	 SBp+h1etxFi874Jgqe5ueSzHjxwgdbVxgyktbwMxQTgdsKXrza1dagu4SByh+FBgnGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684735;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BgqtSrCUCeBSZz913TQl+UtZ68tlYT8g7HH6qxxww14=;
-	b=aZJ+NH1hL1O9t6/45QqmmKJsqWsrJGzvAx+gx3nnLQWQ1VUh/Eazdd7/41YZZz3hod6F
-	 SFibMfLJpOHT/Zf9hcYaSq4j+yuYIe+mONNmVVSHzE0Hfvx9cc/7psT4Ww/Dw8f0eyn7K
-	 fI1ELmbJ7uBM4bhBaVzS5e21SkskXIwdd9jhPtqxvyj0PCOr0r/A2lMfNOml2nE0izixB
-	 4bfWvV2D8keORG5kXGVAAdx0CcD/r4B/4E76d1xNuMItcx+k0EcMwLC6JV0jXlhBTbJHx
-	 Ni9iLX+UH+zxfT60m+6GW26/HyWh5B3xjA8gIzrROEHzAd95jZMlzpoPvI9uJRFSf4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684824;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=eAlF5en/KbS9h0Nfyw97DvEEOi3XCGsH0wXe6kgFZ+A=;
+	b=d0SxFxugxcjRSfs5nwFiwSuGflYLVkOt/GIE8uGD1mgBnArkNUGANEAVUYVX4XIFnomT
+	 3iq2DuNr3spRaSV65+I207BfdVYmWX3OKq/v3ENvRbXL+HFEqmXOlHpyficr2nYZsqrTd
+	 l4JKigPbNkZHV4OOt77JHNK/rsq5IN3Bav5d3i+qqQbAP6W/FaJjSPEoI3xYKBQeabTmS
+	 NweL1Mv4NgOWzk1/Ai1wqm7Z47G1woghX+Ty5PsfKeoV54iSWbbxPRuRgrMWOME66t0Ad
+	 z9rql673rxSfYzzetqPxUabrbMuwlfAGPRCcvUjLZmqfDMArNDTfmb74d+4OPYlCMiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOXe354P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BimoLOrT;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8916606A31D;
-	Mon,  7 Dec 2026 23:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF9F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAF9F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOXe354P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7593E1F00936;
-	Mon,  7 Dec 2026 23:05:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684735;
-	bh=BgqtSrCUCeBSZz913TQl+UtZ68tlYT8g7HH6qxxww14=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=SOXe354PQGhjrNxGuy+A67rH+JgUAqmxFcvkZrHNsNXZGMELY0qvSIJ4YbF9Z4Xd5
-	 ryb1db/EikL3K8bntpgmwZwzsPyVakPYrlCEEuH7FFXJqTY9uu2XyJxya/BJglMnKC
-	 +1xfffsFm2oj6YT/S76VHDGxx9l4goDpTHGLDlWU3/BlP5Zqe3hLyCFrFDwOMoRsHq
-	 j7N9u2PZHIy8MnLkHQWvf27ircnHplJ0/3X2B0ufPuDz9v4QwN/cU2pp9DuMOJcj/E
-	 JYdbFR/ORrrLdX1Fah7qIL0sIDyYSs112oMihAggvITeiUKxVDX5haZtzgibi4pRFM
-	 xitHH20FydGOg==
-From: Brian Masney <masneyb@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-Cc: linux-clk@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
-References: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
-Subject: Re: [PATCH v2 0/2] clk: stm32mp13: remove LSE from the RNG1 kernel
- clock sources
-Message-Id: <179668461323.43109.1027195831906972830.b4-ty@b4>
-Date: Mon, 07 Dec 2026 18:03:33 -0500
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BimoLOrT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796684821; x=1828220821;
+  h=date:from:to:cc:subject:message-id;
+  bh=eAlF5en/KbS9h0Nfyw97DvEEOi3XCGsH0wXe6kgFZ+A=;
+  b=BimoLOrTClHPKwK2PYTtxfvuusINwdDMCU/pbzqWNLpwV2sY/FLcWg+k
+   CNo8HHP8PdOSG1X9xQqRClZoaTaAtM1pXymJh9NYhrC0ezF8aP3wM1cka
+   UlUgTcWDWAAzf7uPr0jbMh0BLguPqShFA1pOap4CA0lXyw2mmC3N5wUMN
+   JEQoO7LUQf/2w2DCMbTPd30Jtvq8QfcTIi1ca65OTVSsGS+AFJrFxulga
+   y7X9dz0PtKOyN1w/J+TfAcBRLjt/uzpBmhU/8ASEgUp/oUrMn+MYMzePy
+   wBFgY6qaxe2d1T5YLIDVQPYPHUL0pklyVI7Ut2G5fytG7TXJHAHtkuAp0
+   g==;
+X-CSE-ConnectionGUID: zq8dsxtDT86eVXlTauJg2g==
+X-CSE-MsgGUID: Q5mFNC0BQ3e+AT05ZQKQBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5592361"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5592361"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:07:00 -0800
+X-CSE-ConnectionGUID: xkf+tebwSZKFf7C22QoJkw==
+X-CSE-MsgGUID: l2vVU6xSSO2vfYx3c+HDQw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14837108"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 07 Dec 2026 15:06:59 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xahnM-000000005fm-39Xr;
+	Mon, 07 Dec 2026 23:06:56 +0000
+Date: Tue, 08 Dec 2026 00:06:40 +0100
+From: kernel test robot <lkp@intel.com>
+To: Raju Rangoju <Raju.Rangoju@amd.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jakub Kicinski <kuba@kernel.org>
+Subject: arch/powerpc/boot/decompress.c:132: undefined reference to
+ `__decompress'
+Message-ID: <20261208000119.QP9k1EBf-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,43 +80,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=924; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=9o/1wQR7cDi9qkfiDFVyeELlEyW3YW0nD3ydkmmUlt0=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFrXcJ7nnxbFO+sPrOV4e2/BS4umKO5IIm41LFE4tkP
- xQ0TPrs3FHKwiDGxSArpsiyJNeoICJ1le29O5osMHNYmUCGMHBxCsBESuYy/PeY9yihbsolj1Du
- 592OF+8Ihz2d6HR7klqB11xHPhb79A8M/5Rb0i+oak6R+nu6ZClD40TDuZp3J89cklda9muZJLO
- 1NhcA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+
+Hi Raju,
+
+First bad commit (maybe != root cause):
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   36727e33dc6a7655d52370afb22696a0b418d70c
+commit: ee9241524b4682a34ed4b66d8c68c33304810b93 amd-xgbe: do not select NET_SELFTESTS when INET is disabled
+date:   10 months ago
+config: powerpc-randconfig-r2302-20261206 (https://download.01.org/0day-ci/archive/20261208/20261208000119.QP9k1EBf-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208000119.QP9k1EBf-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: ee9241524b46 ("amd-xgbe: do not select NET_SELFTESTS when INET is disabled")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261208000119.QP9k1EBf-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   powerpc-linux-ld: arch/powerpc/boot/wrapper.a(decompress.o): in function `partial_decompress':
+>> arch/powerpc/boot/decompress.c:132: undefined reference to `__decompress'
 
 
-On Wed, 02 Dec 2026 16:54:23 +0100, Gabriel Fernandez wrote:
-> clk: stm32mp13: remove LSE from the RNG1 kernel clock sources
-> 
-> On STM32MP13 silicon cut 1.1, the value 0b10 of the RNG1SRC field of
-> RCC_RNG1CKSELR is reserved: LSE can no longer be selected as the RNG1
-> kernel clock source.
-> 
-> The clock framework assumes that the parent index is the value of the
-> mux selector field, so the LSE entry can't simply be dropped from the
-> parent list: ck_lsi, which is encoded as 0b11, would then end up at
-> index 2 and the driver would write the reserved value 0b10 to select it.
-> 
-> [...]
+vim +132 arch/powerpc/boot/decompress.c
 
-Applied, thanks!
+1b7898ee276b39 Oliver O'Halloran 2016-09-22   97  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22   98  /**
+1b7898ee276b39 Oliver O'Halloran 2016-09-22   99   * partial_decompress - decompresses part or all of a compressed buffer
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  100   * @inbuf:       input buffer
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  101   * @input_size:  length of the input buffer
+930a77c3ad79c3 Zhang Jianhua     2021-05-10  102   * @outbuf:      output buffer
+930a77c3ad79c3 Zhang Jianhua     2021-05-10  103   * @output_size: length of the output buffer
+6efc2f1a64ef62 Yang Li           2024-04-08  104   * @_skip:       number of output bytes to ignore
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  105   *
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  106   * This function takes compressed data from inbuf, decompresses and write it to
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  107   * outbuf. Once output_size bytes are written to the output buffer, or the
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  108   * stream is exhausted the function will return the number of bytes that were
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  109   * decompressed. Otherwise it will return whatever error code the decompressor
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  110   * reported (NB: This is specific to each decompressor type).
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  111   *
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  112   * The skip functionality is mainly there so the program and discover
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  113   * the size of the compressed image so that it can ask firmware (if present)
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  114   * for an appropriately sized buffer.
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  115   */
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  116  long partial_decompress(void *inbuf, unsigned long input_size,
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  117  	void *outbuf, unsigned long output_size, unsigned long _skip)
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  118  {
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  119  	int ret;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  120  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  121  	/*
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  122  	 * The skipped bytes needs to be included in the size of data we want
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  123  	 * to decompress.
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  124  	 */
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  125  	output_size += _skip;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  126  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  127  	decompressed_bytes = 0;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  128  	output_buffer = outbuf;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  129  	limit = output_size;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  130  	skip = _skip;
+1b7898ee276b39 Oliver O'Halloran 2016-09-22  131  
+1b7898ee276b39 Oliver O'Halloran 2016-09-22 @132  	ret = __decompress(inbuf, input_size, NULL, flush, outbuf,
 
-[1/2] clk: stm32: add support for a parent table in the muxes
-      https://git.kernel.org/clk/linux/c/5177cda2f6d0
-[2/2] clk: stm32mp13: remove LSE from the RNG1 clock sources
-      https://git.kernel.org/clk/linux/c/5557be0d824e
+:::::: The code at line 132 was first introduced by commit
+:::::: 1b7898ee276b39e54d870dc4ef3374f663d0b426 powerpc/boot: Use the pre-boot decompression API
 
-Best regards,
+:::::: TO: Oliver O'Halloran <oohall@gmail.com>
+:::::: CC: Michael Ellerman <mpe@ellerman.id.au>
+
 -- 
-Brian Masney <masneyb@kernel.org>
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
