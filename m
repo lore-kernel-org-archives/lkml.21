@@ -1,105 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640449;
-	b=jBHim81ic04EMuow4NLhZX/wlkWR3PAmll7ySxZVR9mtvWUj3PclUtNF/mF9c8aiT1cP
-	 r3fy19IGkS8M/YJhxtO94dUBiEL3aFLdDYk4IbDENlfs0Ar+kSsz2O/s26xoZpNBiAc1T
-	 U+eHA1QgXqdD26WgAcA4mHHxJlZkDAHoRI4lbaVWCZcY08FuWbaBxCuJb3u3PUNLX1ghJ
-	 Fdwd+MN2ReUDTxztHjinS4RlE0EcZQbJy5b2zVzy2J0LdSQiFkPKFqxeJH+yCDCfzdjmW
-	 R0sMoOdCJPboXceimFSahJK4wT4BijuyYzptAPtLq/llXBPmKI/TTtI7+YRHQIiKRKA==
+	t=1796640460;
+	b=wN+QrQoQkMFvm6EakIvvxrKo9pLioaW6imRr4hIP1WwNkbXu0y9ZfYW1e8ggRXFvvSBz
+	 IAOdHeNMvLabxSZZvsvjx/Mt8JCm+cPsCmgNZRmquwKtaeD0NugGyM5ivRMU1xnk3G8Zs
+	 jULt/+iRpovf8lKRdoQHoeBSKiR04ZJU/xJTGezk2YvpAbsz/HBOqvOszK2Iu4aipiLWQ
+	 mA+lb3B/HnbpTdeuaOkQsGR0P28P3Lg8j7dNyr+dzLyrsVvAYhIPt3/LlJpMlApwzfGng
+	 j2IjqxVmyRp4p/qV+ZDfTMbqhJSP0iZUaR8DgJtY8A6ckjM1KMAhuu1cNhm02JzBS4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640449;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=UOvHQBkmw2ffHX5i6C8Qc5MQfbTj7MV7VR1RxDsnkk4=;
-	b=H3IdsGr23als+QnmU2ouVPj0EyIxsvJrB7k6IS1hhIU7qRL3tzMe0yjG06ZCPgrkMSfy
-	 oQCaZQ+19uX5zdbK8U9xIpkTXz8atefy4Ud6te1vODUZrbCL1q7kQjcue0oW8C+CWa5F1
-	 FjkRnxRRRtvf+jlGOqsqGaMVkOcvQv4ja+n7cPzu9R7SdsJ9Ypmp5DdHcsQbbxOhh+1BC
-	 rv4g5eIn3FR7pd/UiGP1IDsNSBn2XMmbKByK48nMiKWuoZBtfygZd/vM4Zt53luJ8eEwa
-	 en6KckOtxRWHF1aeTWCECSqK5rL5pGJlrY9qMqUgAk527ICfGdU/7ffR4CbFxuELljQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640460;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=YsnlzlzxeW4qIs9XXOZS+0nI4MkXqvYmr5fH9mMORtg=;
+	b=0owqRJmsyeo7QUVjpLsJ05mY8iWvqPPzjblcochVAZ3SIrl8YYGsfXdMCAW2XSY6HbY0
+	 Q20WUu1k/CRK2dtLHkVPg3oCOWmEoBDxpajxipRdsM19yCVUK+5ltk0Sc2a6uMQLE2r3D
+	 lY+dYOh9i4NSYtR216tWO30mi1qsMfMsqdjlK8IRHpO4L7b2cFrLMmo1GgUTiWqhxP2kg
+	 Lm6wtR/o6LHAl4ZToyDLsIQZJ7ed9NhAzIMwcFcDqE9gxRbdCvj0R4doCGwb15ZXjogyL
+	 D0kwb7Gd3eon40l/d+aHF3wQM6bVPj48GSOwfwhtzMX19b+KUkGzp4chIanpERkY+tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eLK5zPCy;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=urDUsqG9;
+	arc=none smtp.remote-ip=212.227.17.10
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A4C606A31D;
-	Mon,  7 Dec 2026 10:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A4C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E14606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E14606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eLK5zPCy
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUmwf2049834;
-	Mon, 7 Dec 2026 10:47:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=UOvHQBkmw2ffHX5i6
-	C8Qc5MQfbTj7MV7VR1RxDsnkk4=; b=eLK5zPCydOQIfDCsjxZsqm2YeVcsOtIWl
-	S82H+/IYx+qUSBmJHmUQCwpKzL8LDx/ESjCE5QjjmcJKxR3NIyF3iFVbe+7eRSjl
-	DDr/QWxNYuSUX1RlWQt9F225XbZxDzDE9PazeyWUd5QyBSqgqFe75l++KCm3Ss+v
-	kaRixzWckExoup3Ok4tb5IJubxvquTfKkKooireevxaUQJefnFdkGh3CUmz9Hjny
-	+LN9IOi7NcrP0oLVoyZ+LGmiWrTjby1dcj4cA+esyLsq86QEfmu9SPfwQ2f46ipQ
-	sR/6uOWBcGeOjt9nFKwRfCWg3XS5ZJPzmRrfiIe9olE+yrLipDXCg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca430bw6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:47:02 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYMwQ1243062;
-	Mon, 7 Dec 2026 10:47:01 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gvj91-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:47:01 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Al0jg17826430
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 10:47:00 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A5FC95805A;
-	Mon,  7 Dec 2026 10:47:00 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 368665803F;
-	Mon,  7 Dec 2026 10:46:51 +0000 (GMT)
-Received: from Narayanas-MacBook-Pro.bl1-in.ibm.com (unknown [9.123.0.66])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 10:46:50 +0000 (GMT)
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, Radu Rendec <radu@rendec.net>,
-        sbhat@linux.ibm.com, harshpb@linux.ibm.com, gautam@linux.ibm.com,
-        Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
-        Vivian Wang <wangruikang@iscas.ac.cn>,
-        Shawn Lin <shawn.lin@rock-chips.com>,
-        "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Farhan Ali <alifm@linux.ibm.com>,
-        Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
-        Yuanhe Shu <xiangzao@linux.alibaba.com>,
-        Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
-        Miles Krause <mileskrause5200@gmail.com>,
-        Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
-        linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] powerpc/pseries/msi: Release RTAS MSI state with unused device domains
-Date: Mon,  7 Dec 2026 16:15:21 +0530
-Message-ID: <20261207104518.55726-6-nnmlinux@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207104518.55726-4-nnmlinux@linux.ibm.com>
-References: <20261207104518.55726-4-nnmlinux@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=urDUsqG9
+DKIM2-Signature:  i=1; m=1; t=1796640457;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:MxtiC2vORsk0nHHGR+OkewQa4jxN
+   5F6wios5SKMcmXj6VVnsJezcGTUaBNNFy7iyXSRxBGwkGgFVX0+2+GzTJo5+dBOUaenVgBDq9Oh
+   mFjpBXkvZZgJZoq1Qd3eAyyEKd677NPdqCOJHKHxBNFNRA05UT4McYYJMuS6Lp7m9NevbvMCAEo
+   N3vKUpDzOkHMCx367Snfr30RArSUdGyqSnASEvu8PabhaPEyFlfjAOXXMlhRf03pswYut5xtbbY
+   7WEYi1rggTKpg6K6b9MgquDwxRUh5uAnWhL2pZKTdDkbKCega2wnVb2pc5VkDL3vze+ksQtP+Xf
+   u3xSl9PJCb80Ow==;
+Message-Instance:  m=1;
+ h=sha256:
+   XEUdkqUWsJXX6WIfBvrW7vlzAA3Tqx1xs7VmIno3uB8=:
+   FBU3gAW3isTqNUe2vpJJW/FgcPLdrxTqWlY/7W5fv/s=,
+  sha512:
+   faDmw7TA7fzDWTYkvASwTwHv6YSFtSz08vvYAsAikf9EptaR4t4u4cUmyQJtzoGq2Xbu5/es6uJjPJkbMT5O7g==:
+   WPJHzcdg1cKBJ1SA+RKS9HoeGoLLy+Gg1y4akisMQOnmnctJapQnqEMnV91fW+5EtwhPKiRZq/mTAlg5cKkmgQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1796640441; x=1797245241; i=linux-dev@morknet.de;
+	bh=YsnlzlzxeW4qIs9XXOZS+0nI4MkXqvYmr5fH9mMORtg=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=urDUsqG9AhTD7fYOAtxPk8fdX6vH1VZjcXXxcdTmWnOyjA5WtCxmxK8MmrfLfbgg
+	 aSYzZAbUMNXyOgdgQzeg3pUI/dvZmv1sayQpvTh4LGyyzXIOtGaCbg1+zxnyn+cJm
+	 Or0FPdj/izFWSxfI9mYbZ8BTOHz+dza0VWri7exsr4X6OE2D5BsVAq/IKiCqLLDvn
+	 jKeyX93M6f8Dt5+Oh+55aDG/uNBylW+tdQSUxqRnRn3auNZQ+gs9Pisa8hEe3JqMO
+	 nA9p/9J3+aildLc+w5T0QvXn5028NkAgj2Xw56ajhST+wdHDKz59/53NrWNxAUowC
+	 TtJ2fvHC/Qz66xsyVQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue109
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1MhUDl-1y4v7L3XoB-00k0rQ; Mon, 07
+ Dec 2026 11:47:20 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B7AlJkt3326285
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 7 Dec 2026 11:47:19 +0100
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B7AlJrM610523
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Mon, 7 Dec 2026 11:47:19 +0100
+Message-ID: <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
+Date: Mon, 7 Dec 2026 11:47:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,75 +90,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX+h/Ll8H73Hcn
- TwgOP7dhid549/IaokVLkij/m0cbPd9APaRQiGsX/xY2n82exK9NJKtWnQqfFO3ASvEk38OSPky
- EQ4moeSeKE6ScAN7VfHl5ce00RPmUmoqw8DqbgZWAGnMnLLDv+GTkfqaBWLQtRHDOkScWdrlAG5
- L2ai2CR5xQxO7mncaiKdFEhC/N3Xc9kvj3znrvNoMs3PQjc/IvbzIs6abmACmWB3D3LBcqcoQzK
- s/6DwKNvnntktkqYG+HuXVOuoNpieQDNUIp3ilHpdrsIyjmiLgb2h5DqSBdT75vPDeurTWd+DVj
- 99ZJiXyetdmSn54yNnnuO2wU8V0SRYI6ghQA/ykXlRRpsQIpBNuZ0ocLdxDpFg1t6X/wHtPkkr/
- Q2sAa7obSsESGah5uNs3pH5DXCI+VeEUd4c1ivp0w6fPoPFeL+hiNpC0aon8NGKVnaFJ/DDsbCa
- SwDjrnrrSMdyM23UJ4Q==
-X-Proofpoint-GUID: WVTvXXfS3WsqXjE5yuJPJm0nRCmE_G7l
-X-Proofpoint-ORIG-GUID: dx3eWU7IUiECE8cLZbFLsdTSkLtJzf25
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b168ea7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=YblganyXgZ3xq8TGKwcA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX0vzeQB+gS1tK
- mzJ5ZE8WoxBF4P0BOwAO3OJHnTVmB4ZpWnn7JBlkBZV+axpEe8LlcKswJKGUYEVKoVfBoXtv2PC
- G1qBN+Y3TN51VlMOsZyWHdL2EEMZBxM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070031
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org,
+        linux-m68k@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, Debian m68k <debian-68k@lists.debian.org>
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+ <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+ <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+ <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
+Content-Language: en-US
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+Autocrypt: addr=linux-dev@morknet.de; keydata=
+ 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
+In-Reply-To: <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:n+Ofe+/2FfnQVo9Ju79fl/o5NGOv3Q9m+CFpvvB3Z5UuBdtKyS0
+ wdP65niSXSmaxDuRdWfyO6D8yWAqUjgtQSW8tenrutHHgQ4GX0Omk6EammUDHJBEagrEmCl
+ 3ehK/kBjbfkHzW0TCvFUh4RSzgLGbsRqof2HlXrg1bKBw6UxCga2tpYajhiDrXs2J3P7nct
+ Jx++p3RL5XgMZPJgwgSlA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:hKZKZ1P3rfg=;qHvbNpnzdYLT78zJq3+f6NQZRrI
+ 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
 
-Before commit daaa574aba6f ("powerpc/pseries/msi: Switch to
-msi_create_parent_irq_domain()"), pSeries released RTAS MSI resources
-from the MSI post-free callback when all vectors were freed.
+Am 06.12.26 um 17:33 schrieb Geert Uytterhoeven:
+> Hi Steffen,
+Hi Geert,
 
-The conversion moved RTAS cleanup to the per-device domain's
-msi_teardown() callback. As PCI/MSI normally retains the device domain
-after MSI/MSI-X vectors are disabled, the firmware configuration can
-remain in place and later allocations can reuse the domain without
-running msi_prepare() again.
+> On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrot=
+e:
+>> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
+>>> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amig=
+a
+>>> console keymaps working, and Roman Zippel pushed back against switchin=
+g
+>>> to standard Linux keycodes when this came up again in 2007:
+>>>
+>>> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c=
+@mail.gmail.com
+>>>
+>>> It has been the driver's behavior for 20 years now and changing it wil=
+l
+>>> break setups still using existing Amiga keymaps. Unless Geert wants th=
+is
+>>> change, we should leave the driver alone.
+>=20
+>> IMO we should rethink the 20 year old behaviour since there is no
+>> scancode mapping in evdev and X11. So X and espacially xterm is unusabl=
+e
+>> with the actual amikbd.c
+>=20
+> Unfortunately currently I am not in a position to test this.
+> This definitely needs synchronization with the distro people, as
+> recovering from broken keymaps is never fun.
 
-Require removal of unused MSI device domains on pSeries. The PCI/MSI
-core then invokes the existing domain teardown on complete vector
-disable or terminal allocation failure, allowing the next allocation
-to prepare RTAS MSI state afresh.
+I know what you mean. ;-) I'm using Debian/Sid since it is the only
+currently supported m68k distro. Based on the pc105/de keyboard layout,
+I've adjusted the Amiga keys, which differ from a standard PC keyboard,
+on both the VT and X. It's a lightweight workaround that should be easy
+for the distro maintainers to merge.
 
-This restores the intended firmware resource lifecycle without changing
-other MSI providers. The issue was investigated with a physical NVMe
-controller assigned to a pSeries guest through VFIO; missing guest
-interrupts and subsequent timeouts were observed in the failing setup.
+> BTW, which X server are you using?
 
-Fixes: daaa574aba6f ("powerpc/pseries/msi: Switch to msi_create_parent_irq_domain()")
-Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
----
- arch/powerpc/platforms/pseries/msi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I'm still using fvwm on my Ubuntu/x86 machines, so it's straightforward
+to use Xorg/fvwm on my Amiga 2000 as well.
 
-diff --git a/arch/powerpc/platforms/pseries/msi.c b/arch/powerpc/platforms/pseries/msi.c
-index 8285b9a29fbf..736050fed2d0 100644
---- a/arch/powerpc/platforms/pseries/msi.c
-+++ b/arch/powerpc/platforms/pseries/msi.c
-@@ -517,7 +517,8 @@ static bool pseries_init_dev_msi_info(struct device *dev, struct irq_domain *dom
- 
- #define PSERIES_PCI_MSI_FLAGS_REQUIRED (MSI_FLAG_USE_DEF_DOM_OPS	| \
- 					MSI_FLAG_USE_DEF_CHIP_OPS	| \
--					MSI_FLAG_PCI_MSI_MASK_PARENT)
-+					MSI_FLAG_PCI_MSI_MASK_PARENT	| \
-+					MSI_FLAG_REMOVE_UNUSED_DOMAIN)
- #define PSERIES_PCI_MSI_FLAGS_SUPPORTED (MSI_GENERIC_FLAGS_MASK		| \
- 					 MSI_FLAG_PCI_MSIX		| \
- 					 MSI_FLAG_MSIX_CONTIGUOUS	| \
--- 
-2.54.0
+> AFAIK there is no more support for non-packed frame buffers in recent
+> Xorg releases.  XF68_FBDev was removed ages ago.
+> Same for KDrive/Xfbdev, which gained non-packed frame buffer support
+> just before its early retirement.
 
+Xorg/fvwm works fine with a BSC FrameMaster true-color gfx card running
+the resurrected fm2fb driver.
+
+> Gr{oetje,eeting}s,
+Greetings
+
+>                         Geert
+=2D-=20
+Steffen
