@@ -1,77 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672726;
-	b=OlywtQ9rA05lQ7U84iBGy9XSWg3s3gVAEHdZE29HCrPsSyGelcrUqCd1XsgKC7WoEBG0
-	 4zMoafVyiPgtMTtsnlhRNxOb8CwR6PzQy4/oEjplQ4BARbue6oQY4z6Lp3+7vihF5n+nT
-	 xR/tbxDaLXItPFHfky7nQG2EYGQcJqeZVM+q6ODv61Jcfsq19oydYQMKUOL2mFemvB7v8
-	 nSkAZrKM0wsSBfnBUDycwCqnznEx8fHbWDOhGAP+YzdSfvFIw94wWvmF5PDO4pT3ry2vI
-	 k2ARzN/F/GoW+ltnyGXAn80gO1JhnpDSGUXMLyOmM8AY2q7ZwSwlGlY4Rrz7lNjpOrw==
+	t=1796672727;
+	b=VyM93YrjGyabO/aTNMCcwIJF6UwD3GWUQrQumYkvyCYeddaLcDrMWvYRXjFQJgg4rUDI
+	 vMq8IrVulqCLn8QBr4QDknNgTOOtYfE16IOnnfiNe2kgcmdPVg+0PrLYTisHMoGmmxTkj
+	 LWmsQTqg5LDpZAZ3hcVmJfRtR1t8DfsXgpTrN4Yg/WmRzFR3v7UoR603QjVJZzwDoE6SJ
+	 rARn2TnMflxE9PY0FTADNpJD6RpZ23d3e+K+51ml1jkmzUNDtCILsGIOUjRgPWtHwnF42
+	 HUtUstD/XZFRo2aCWbulpmFD6mMHUCtjBiNWGdS1uI+GzQaiRrjOqDPewpO+2S3jrbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672726;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=ZqViTPsiTU4L8b54KYdz1v5S8BldeFAnA0/tJ65Ld+o=;
-	b=Tb2s9DAMrJlkoPqWJUNrKCkE0Ck5SfOIifxgjTuInaWv2opZ9pDJIcphw2K4LJ9gdAcj
-	 2fN/CRno5eC7gDBF26v52e4lcEpfywfR4cronDup5F2RlTW/AUrChguieGDvILL1AuLp6
-	 tjK1kaUVZ2wExMAfTF78x0yU2SFo+Ocg3mMHonoUpAqWR/h0Tpult4iwQ0ytM6bqubLBx
-	 8gp5kYqbL2I3LEUoPzt4ZGCXFTZpUU6xqzzFut0v/AZijUQw2kvUCpNApKkLAOcVTKgQ7
-	 P1QblNTM2fIhej43/45WP8WjoYyDEBTdSpSeYMMzo2I4mtAam5V2ZWgzjpDyTKca1eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672727;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
+	bh=S7970b16LysBJd5M2aSERIYaInzxGmw4cxirNHdAUiY=;
+	b=jaJeC+YyUW7ZBxTf1lR9pegJWLg7aclj5fuYJ+gNFSdL7WzKixOsH0oC4BePMgMMtNTd
+	 wtB9nZIGy6mncP6QIsa73WN8xKzP0dyO63hkTAL4AcQkFZiiFB4FdO31RVArhFv+BsifU
+	 oDXuLxLyzPHl3XBlvlXU7AdCb89DbGzL2P385Oplr1ghm7TXWaJwSi84x5gSDtS3dTcwi
+	 92M4LyAKnLKfqi8kbG/4PnWmJ2mhvVt++yBF+IOTCTx2BfdQdiebMAjDOSD5ultPg780Q
+	 WlMDIcHsE6ikE4M4GHEONncFmmqZFDmOqRWO109p9+4zGslNzpnCoCLC28TRsqnFtAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=iQ8lhOxe;
-	arc=none smtp.remote-ip=212.77.101.11
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
+	dmarc=none header.from=danielvonmitschke.com;
+	spf=pass smtp.mailfrom=em901383.danielvonmitschke.com;
+	dkim=pass header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=aX3xaN8p;
+	arc=none smtp.remote-ip=158.120.85.99
+Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFC7606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAFC7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B0A606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:45:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B0A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danielvonmitschke.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em901383.danielvonmitschke.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=iQ8lhOxe
-Received: (wp-smtpd smtp.wp.pl 5045 invoked from network); 7 Dec 2026 20:45:17 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796672717; bh=ZqViTPsiTU4L8b54KYdz1v5S8BldeFAnA0/tJ65Ld+o=;
-          h=From:To:Cc:Subject;
-          b=iQ8lhOxe8nYr4VPl+HaSeJqTrLruP/w1awI2ckOGLBhTesbOomQ1r6hBcQzlJNxAQ
-           0orxvNLNZmCCK96tcSOEOAs5oAa6syFuH6GDIQ5i2VElDnsu55L5TvmJ0DLDKu8ywB
-           W88Ji19eWHtIAaSnmgNEOH+U/MAEXMKaJvfiAeGoKI//KCCZ1e9aWYOeWwpJv6Y0XE
-           19HPGZQhRtXl58fOV7Uhq/eBLgMFQJBeXXXUw6cj8n2SerRdGMVBxRzzG+34lR+M1g
-           1YPiizJtkKEWqH7l4hJknDhQpP/j0AlPshB5LXi9jpKs+NGX7gPu2jBu9652FzOCMd
-           EcTdyHMR7zAaQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <rostedt@goodmis.org>; 7 Dec 2026 20:45:17 +0100
-Date: Mon, 7 Dec 2026 20:45:16 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axcMzCDtSkvU_6Oo@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
- <20261207133246.566a3ae9@gandalf.local.home>
+	dkim=pass (2048-bit key, unprotected) header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=aX3xaN8p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=danielvonmitschke.com; i=@danielvonmitschke.com; q=dns/txt;
+ s=s901383; t=1796672718; h=from : subject : to : message-id : date :
+ list-unsubscribe : list-unsubscribe-post;
+ bh=S7970b16LysBJd5M2aSERIYaInzxGmw4cxirNHdAUiY=;
+ b=aX3xaN8pAzfpKA2XuGaacALDMQZvq+3u8ZyHsxSfahFKGNmNcurbJIxXlBd89PB5IE94h
+ tuwoLqO3wm7wUe0DjAgOp8kPZhB2RGRKT4vgx8vWE1B0AmL8zlLbbYX76F5F9WGLu7nVD3L
+ 6Pdkq+UJ65zavOcv+1zsP9yPNtMxFbHaeHjhCvPjhOMxDAkV6Us9Qg+Rqp5Hf7U7IBj5E0u
+ JCRJ4uzIZrbf+9dDK7BNlThRN3/JHYDZxM1FFE25NdOqWBTAf9GjAiU9kHRaTVP7sUaHYmb
+ tjjDYMaV7UIKkJvN/MkG9IK82JxrxKGCgszd+8nR8Nc69f06v0x/Iplg9JYw==
+Received: from [10.27.245.57] (helo=localhost.localdomain)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA512__CHACHA20_POLY1305:256:X25519)
+	(Exim 4.100.1)
+	(envelope-from <hello@danielvonmitschke.com>)
+	id 1xaeeB-FnQW0hPkZ2S-j4gz;
+	Mon, 07 Dec 2026 19:45:15 +0000
+From: Daniel von Mitschke <hello@danielvonmitschke.com>
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Takashi Sakamoto <takaswie@kernel.org>
+Cc: linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Daniel von Mitschke <hello@danielvonmitschke.com>
+Subject: [PATCH] firewire: sbp2: use coherent DMA for the management ORB login response
+Date: Mon,  7 Dec 2026 20:45:10 +0100
+Message-ID: <20261207194510.2318-1-hello@danielvonmitschke.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,109 +68,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207133246.566a3ae9@gandalf.local.home>
-X-WP-MailID: 3923df2bb97661067d2ae300a5d56c80
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [weMU]                               
+Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 901383m:901383afVN8WO:901383sMdBUafzE9
+X-smtpcorp-track: fdAb8-JXzyRb.rJ1YvpujBLPk.fm0zogS83TW
 
-On Mon, Dec 07, 2026 at 01:32:46PM -0500, Steven Rostedt wrote:
-> On Mon, 7 Dec 2026 18:19:41 +0000
-> David Laight <david.laight.linux@gmail.com> wrote:
-> 
-> > > The one reason I can see is that those function will be traceable if not
-> > > overridden by strong symbol. But is is this really worth the additional 
-> > > complexity and module load overhead just for 18 kvm symbols and maybe 10 
-> > > more from other modules ?  
-> > 
-> > With so few weak symbols to worry about, why worry about the optimisation
-> > at all?
-> 
-> I believe the issue is that to find these few weak functions it must
-> analyze all functions within a module. For modules with 100,000 functions
-> or more, it takes a noticeable time (seconds even). So it's not an
-> optimization on the weak functions themselves, it's an optimization on the
-> process.
-> 
-> > IIUC all the ftrace requests are first looked up in the symbol table,
-> > that lookup won't return a weak symbol so the corresponding ftrace
-> > entry is never referenced - or have I missed something 'blindingly obvious'?
-> > 
-> > I've also been thinking about the table for the kernel itself.
-> > 
-> > AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
-> 
-> Note, most archs use recordmcount.c directly now which does all the updates
-> to the .o file in place. I'm not even sure what still uses the perl script.
-> Probably some of the more archaic ones.
-> 
-> > build a list of the addresses, and adds it back into the .o file.
-> > The kernel link merges all those sections together.
-> > For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
-> > otherwise it is sorted during kernel startup.
-> > Kernel startup also patches out all of the 'call mcount' calls.
-> 
-> The sorttable also looks for weak functions that were overwritten and zeros
-> them out in the table at build time. These are skipped over linearly at
-> start up.
-> 
-> > At run time any ftrace request first looks the symbol up in 'kallsyms' and
-> > then does a second lookup in the 'mcount' table to see if it is possible
-> > to insert the trace hook (loosely re-instating the 'call mcount').
-> > 
-> > Why not add a bit to the kallsyms table to indicate that the function has
-> > a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
-> > kernel image.
-> 
-> Note, gcc and clang can build the _mcount_loc[] array and recordmcount.c is
-> not even used for x86 and arm (and possibly other architectures).
-> 
-> > It ought to be possible to do this in scripts/kallsyms.c.
-> > Still run recordmount.pl, but make the output section not have 'ALLOC' set
-> > so that it isn't loaded (is that possible??)
-> > I suspect it also ought to be possible to make the table have relative
-> > addresses (like the ones kallsyms generates) that ought to make it easier
-> > to parse at build time, especially for relocatable kernels.
-> > 
-> > You do need more than one bit, on x86 there might be an ENDBRA and I think
-> > ppc might have 4 or 8 bytes between the label an the location to be patched.
-> > (I'm not sure what arm64 looks like, it has an offset of -8 for something.)
-> > But that is a few bits that could be added to the symbol name entry
-> > (I'd probably put them and the symbol type (currently compressed with the
-> > name) into a separate byte - cost maybe 4 bits per symbol.)
-> > On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
-> > exactly 3 bytes for each symbol on kallsyms.
-> > 
-> > Does ftrace allocate another larger structure for every traceable symbol?
-> > Or just the ones that have been actively traced?
-> 
-> The _mcount_loc[] is converted into a descriptor table that holds the state
-> of each function (what's traced, how many tracers are attached, etc). You
-> see this output on each boot:
-> 
-> [    0.095195] ftrace: allocating 46388 entries in 184 pages
-> [    0.095198] ftrace: allocated 184 pages with 4 groups
-> 
-> Each group is sorted by address for quick look ups.
-> 
-> Now, I forgot what's the issues to doing sorttable and removing weak
-> functions to module code at build time. That would remove the need for this
-> patch set.
+On systems where DMA is not cache-coherent, logging in to an SBP-2 device
+over a PCIe FireWire controller (observed on the Raspberry Pi 5, BCM2712)
+fails: the management ORB for the login completes, but the login response
+read back by the driver is corrupted. The response carries the command
+block agent base address and the login ID, so with a bad response no
+further ORBs can be sent and the device never becomes usable.
 
-One possible reason is the build-time overhead. It has to be done for
-any build module (or some program has to be run to filter modules
-without weak symbols).
+sbp2_send_management_orb() obtains the response buffer by calling
+dma_map_single() on &orb->response, a field embedded in the larger
+kmalloc()'d struct sbp2_management_orb that the CPU accesses while the
+DMA is in flight. On a non-coherent platform this is unsafe:
+&orb->response is not a cache-line exclusive buffer, so the required
+cache maintenance can corrupt the DMA'd-in response.
 
-What I'm proposing is essentially like:
+Allocate the response buffer with dma_alloc_coherent() instead, copy it
+into orb->response once the ORB has completed, and free it. This makes
+login reliable on non-coherent platforms; on cache-coherent platforms
+the behaviour is unchanged.
 
-#define __weak		__attribute__((__weak__)) notrace
+Signed-off-by: Daniel von Mitschke <hello@danielvonmitschke.com>
+---
+ drivers/firewire/sbp2.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-[But have to deal with possibility that __weak can be used on data,
-so introduce __weak_func define and use it for module weaks functions]
-
-This should eliminate the need for handling of weak functions in 
-modules, both at build time and at module load time.
-
-Regards
-Stanislaw
+diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
+index 1a19828114cf76..4b163b356063ce 100644
+--- a/drivers/firewire/sbp2.c
++++ b/drivers/firewire/sbp2.c
+@@ -554,6 +554,7 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
+ 	struct sbp2_management_orb *orb;
+ 	unsigned int timeout;
+ 	int retval = -ENOMEM;
++	__be32 *resp_coh = NULL;
+ 
+ 	if (function == SBP2_LOGOUT_REQUEST && fw_device_is_shutdown(device))
+ 		return 0;
+@@ -563,10 +564,9 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
+ 		return -ENOMEM;
+ 
+ 	kref_init(&orb->base.kref);
+-	orb->response_bus =
+-		dma_map_single(device->card->device, &orb->response,
+-			       sizeof(orb->response), DMA_FROM_DEVICE);
+-	if (dma_mapping_error(device->card->device, orb->response_bus))
++	resp_coh = dma_alloc_coherent(device->card->device,
++				      sizeof(orb->response), &orb->response_bus, GFP_NOIO);
++	if (!resp_coh)
+ 		goto fail_mapping_response;
+ 
+ 	orb->request.response.high = 0;
+@@ -634,8 +634,9 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
+ 	dma_unmap_single(device->card->device, orb->base.request_bus,
+ 			 sizeof(orb->request), DMA_TO_DEVICE);
+  fail_mapping_request:
+-	dma_unmap_single(device->card->device, orb->response_bus,
+-			 sizeof(orb->response), DMA_FROM_DEVICE);
++	memcpy(orb->response, resp_coh, sizeof(orb->response));
++	dma_free_coherent(device->card->device, sizeof(orb->response),
++			  resp_coh, orb->response_bus);
+  fail_mapping_response:
+ 	if (response)
+ 		memcpy(response, orb->response, sizeof(orb->response));
+-- 
+2.54.0
