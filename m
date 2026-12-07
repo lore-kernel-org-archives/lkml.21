@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653657;
-	b=fctkAx1VdLuiwL6Eo+bE3ObsbA9ZGaxF+GcCMNR41wNiQWuhP5GUlYZcq3XhOU3BjFeV
-	 DRQt/mhoBbACsp3UnPpMO3eFHsVbdO08rPbmEN+jN0Ao33joPOTom4DvvI2khqs+nIOgE
-	 AIZ+80dLBlub9HCCVreZ7ZJRL+uMJI7lATM7BR7vVXshqlDfmfWJFGCN86BsWz4/eTp7B
-	 5QbnxypJKCGagCzChpqHZTv3vNI31SS7DrCEIPht+imZ1VjEPjN7ft9TpPsJLJqWyJug0
-	 rRVWwdVdbUsSPZV4FOjiQhFB4ZEH/eWzeIlUWShnoDQew/NkE8Zs4PiZWMOePx1ziZg==
+	t=1796653653;
+	b=pWKT0k4ht7kBlSoyrKuCq6UScdDEYhOfickpoamb8i7XW2t6y5X9HzfpdMXasEBMQybI
+	 7KxzZwnAV/Z1qkZN0pwJEWA7x0yB45TSlT4lnHQ3aKMw0s9jKQod+TBEiGbgKSJPdx2Y5
+	 tM8NtyKOTolvDBrjNxJW+CWwtHnw0dEh7x2gUe1tR6dFSBtVYIsBPF36ylXLQX4ucsYHQ
+	 cKv+Bhx30m2tFnUf3u70XOx70QT9RDqP4vN+1nD2awPuztNsMkwLipUav35EvdXuII9P+
+	 cK+BS6x8gzIjx1wEBd+kEGS7cgtbZsrv0SIc1TUzo9TBTPk8ZJZynKHj0m+K4Jv/kbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653653;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=qDSSSOqPEJWEQK9ltCC6prvlvSOKMv320zAgWxMkShU=;
-	b=VxbFWGsUj1mci8cRTafm5IYeJEP3C9jsmYpdielThw26CrXYQ2xzjOQIwU8+6xtn/GFE
-	 RAgBlxWeZVBFkaNXLRdzvdjE/q7Wdm7RHtGWU/Kuqce4C66+Mmd2QQ8hs4tMpuJmCPcMS
-	 CFqzc5Lh1bYVrf5TVL1NrIxeFCWLNMIW1NgXCOzV+K7ffENHlfRIAnQmMQyQsaylWi+Do
-	 Jnjn2Lmuit2mhf/38/VuDTrE32+ut8cBNd12HNQCaDWYRfL2tGlssgR/r/PQWJxc9K/jo
-	 ccqdpyl+qvOOzlO3pNtrqG2vXX78NN5srOMinnVfmhCPwWYpstwnM8dOIga8hmtnCjQ==
+	bh=jvUwa/IbH7VZ8Pycvd3WVbTlvnQ+d8ipuAWck+speCU=;
+	b=DkaMbc7sV3cxESawd5UFvGpPTuSHwDvgd1jTIyvLjJlrhAbpw2qXRnwhFtKb+FcDspDx
+	 D1sGvJve39zl2eM3MMuxoKUynKYg3f9P2xH4oJFeYilUhP/s7O/6Rdx7nRX9lZsJ1Zg2N
+	 +RWUebZ4byY2i1oH3cRMSL1BnY8pdINHgy5Z0O4wOoOSGpkhbTJFGUfP533/lDq5ofG9A
+	 +pUqs9Xh48slPLt6tIe2k+SBPEZrw8u2ael+EPfRSb9OO+ExFHAd/vzeeBMJta0Vw2D+y
+	 QhyWx2V3v2OURfDkWV7sKwzg2p1wqyz1UuNM18YdzqTA4o1TRXiI6Su4mplEyrt3edg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NuQEWAqq;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kdn038m0;
+	arc=none smtp.remote-ip=209.85.208.72
+Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6D0606A339
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:27:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB6D0606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097EB606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097EB606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NuQEWAqq
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4a68703d177so2009593f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:27:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kdn038m0
+Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6babdfe377cso2817139a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:27:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796653655; x=1797258455; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796653651; x=1797258451; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qDSSSOqPEJWEQK9ltCC6prvlvSOKMv320zAgWxMkShU=;
-        b=NuQEWAqqX1qjXt4d0acG/y/EwauozUDsqRtKgQnQLBt5O5CriBHVHaR59ZyOdZAxJM
-         5lYfK9i/NUmT+WKv7HjrA7+YA8HOERq1V8S/s7U7ms+g0JU2mTpGZ0EFtbkPp2HS/Mgm
-         vOFdn4R0JyPpR/9EZi0kmxt/EpmfovGpCcegNtgEwbVw8/8p6V9vNWOjA2sz9dY130so
-         G6VKZ4ElvYQ6k+JZQQWb9zfUnLMWTT2H8m//8aYKdMWz8l3bOWlXT23bSPHAgeKia1QY
-         YR9OylBshkw0Qgh5DUriwSjDlKpbZBN+I9zQw9UZnEHiDWIvyveeUopD9rk/y2vNeGLv
-         GOrA==
+        bh=jvUwa/IbH7VZ8Pycvd3WVbTlvnQ+d8ipuAWck+speCU=;
+        b=kdn038m0LdTSNPyIxFBffV2pbVqpo1FK94pnsofUZYX2McrGhF9m/RWjezt4igBP9u
+         Y/GbneJmnhcvtoLWwP/swXpSzbNbHVAt+ZXtzzofuhwJRGQX4scEVzsAjfZFPR6piw+/
+         IoR8//WYwLJiEFprFsLGlgoa9KruK8stoLWQafCdT5WxhcNROaKBn2XKtntZoCQ3jF0z
+         e+wK3PHHUl3lbQWadPZ8icQVPcXm45wX2tajXFXY9O5eY9zo9EHlYYfvpz5h2WTOg94B
+         Fprl3qFVHjXTqQyMTa9m/5v8e5FKaRmVijzbvBxB+5gGI1dVtC4oa8MXE73yyDxn+Yqi
+         AAgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653655; x=1797258455;
+        d=1e100.net; s=20260707; t=1796653651; x=1797258451;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qDSSSOqPEJWEQK9ltCC6prvlvSOKMv320zAgWxMkShU=;
-        b=mHtq0EgLVqRCM14FOLXmzVkZZvQqKY8Ra0pd5821Im1f+moN2MAa3KCMkUp+hgSixR
-         zf8vt7BY4UAGDDZL8UgwKPyrPLnuMWfXkW2RL5OwDI0Bk+hmY32sLcQPtGRlhS7vRrgP
-         3izKoLqqMBSh9WAjulVvsyT6sdVhfBSLA5KBDlZPImHFCjIA+632SRX0bde1cy8W41ss
-         UuFXaIvNsONW0XqP/0CVFnXSu5nF979uHwOAP/Xrzy8utmZuG1C2bs5g1MMQiZwgDmKy
-         IPDT18lvS6L7rjqP/T19jwyD7J/FuEMuSkPxJbLedwe2AjhxAWcsxDfgwKmb+dHnTmD5
-         WOmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQR45gGz2gT2lTFaUoJUc/3E181XLfw4AyiG8mhLA4yUlzhqEA71qk9MUhbVXeUWyoJ7RCokwmNBYD/Mc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdNyKBN/TTj14ZulvKx+sP5cD88lJcvLFNlnMMHLc3KRTWPHmA
-	qEuhlcQbXF583bi2J+hkEHbkpvMWzJEtMOm+zGsRUL4UGniNDk3cI5OfGzv5niW1lMBlcA+LWmn
-	QtbUZ76wWMHdgyeU9kWrtWwDkvd/pqQ==
-X-Received: from wrpq18.prod.google.com ([2002:adf:f792:0:b0:4b8:5e5b:92ea])
+        bh=jvUwa/IbH7VZ8Pycvd3WVbTlvnQ+d8ipuAWck+speCU=;
+        b=kqlT0TK9RsN41bl+nGh3HgKUU4nHIkEciA6b31zv+eMt3KKWs2Nf/nEPLYubIoKLj+
+         wi29kkRGvTDHnBDbjZEQsX60PACueMvxn/u+Q+OqQTFMmkJY2uJO/qDZq5qKwQXL3VuS
+         Q1sNwwwSHU7LIG4Cmjz6giIZUE/XapNV+OG8j7UU/huR2MAJNGp0AuS8I5Ic+EjJavLW
+         DnWfPeJ9B2wXeQ+bbJidSb59a++WGNGsD5Akz7XQaNh20KIgry6fUD7Icll266OQ6D4T
+         F/i/nGJPsbaBeCMgbFcKmSmTnjwH5NJiwGFS7VceDw5B4GpJ8qQ1J7ANfKXIzoQPGS+E
+         X4tA==
+X-Forwarded-Encrypted: i=1; AL+hErEq2PqFXDwKrzZ53E1btR1wvIdUxbaWx6vVSD3etFZGlL9nXLHsrZrFUxtfE7TU/iGBFQeo5ZMcx1MBqjI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjlTcQtRw8e3j5dIJZmU1apKSgeBIUGBxiQ8jwi6psGWKfR1HB
+	4sB9y8K/sJVy2OB262rxMViaHrcFUo9IN/oNLvmXWc0qd4dTMgSZS1soJ8cwLfDXKtM/9DfEisO
+	tcGBc4XnY0l9fthCvyzkdwaH4Rn+hAA==
+X-Received: from edcps7.prod.google.com ([2002:a05:6402:c207:b0:6b8:91b6:d640])
  (user=jprusakowski job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4804:b0:4a9:cbb5:803f with SMTP id ffacd0b85a97d-4d1e9d09d09mr18228265f8f.37.1796653654939;
- Mon, 07 Dec 2026 06:27:34 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:27:23 +0000
+ 2002:a05:6402:4594:b0:6bb:579a:c53f with SMTP id 4fb4d7f45d1cf-6bcc1641b23mr4990288a12.18.1796653651199;
+ Mon, 07 Dec 2026 06:27:31 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:27:19 +0000
 In-Reply-To: <20261207142723.4099745-1-jprusakowski@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,408 +81,445 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207142723.4099745-1-jprusakowski@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207142723.4099745-6-jprusakowski@google.com>
-Subject: [PATCH 5/5] f2fs: update block addresses of direct writes at I/O completion
+Message-ID: <20261207142723.4099745-2-jprusakowski@google.com>
+Subject: [PATCH 1/5] f2fs: add in-flight blocks to the segment manager
 From: Jan Prusakowski <jprusakowski@google.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
 Cc: Christoph Hellwig <hch@infradead.org>, Eric Biggers <ebiggers@google.com>, 
 	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-A direct write that allocates blocks, i.e. one that fills a hole, extends
-the file, or writes out of place in LFS mode, makes the node blocks refer
-to the new blocks in f2fs_map_blocks(), before the data is written. If
-the write then fails, e.g. with an I/O error, or if the system goes down
-after a checkpoint was written but before the data reached the device,
-the file refers to blocks that were never written and exposes their stale
-content. generic/250 and generic/252 detect the former.
+When data is written out of place, f2fs_allocate_data_block() makes the
+new block valid in SIT and invalidates the old one, and the caller makes
+the node block refer to the new block, all before the data is written. If
+the write then fails, or if a checkpoint is written and the system goes
+down before the data reached the device, the file refers to a block that
+was never written, and exposes its stale content.
 
-Undoing the block address updates when the write fails can't help with
-the latter. Don't let the node blocks refer to a block before it was
-written instead, like the file systems that have unwritten extents do.
+To be able to update the node block only once the data was written, add
+in-flight blocks. f2fs_reserve_data_block() allocates a block in a
+current segment like f2fs_allocate_data_block() does, but it doesn't
+update SIT, and it doesn't invalidate the old block. The block is only
+tracked in memory, in a bitmap per segment that keeps SSR and the discard
+away from it. Once the data was written, f2fs_commit_inflight_block()
+makes the block valid in place of the old block. Otherwise
+f2fs_abort_inflight_block() gives it up. A checkpoint doesn't know about
+the in-flight blocks, so after a sudden power-off they are simply free
+blocks.
 
-Let f2fs_map_blocks() only reserve in-flight blocks for a direct write,
-and remember them for the write. A hole becomes NEW_ADDR first, which
-reads as zeroes like the blocks that fallocate() reserves, so that
-nothing new is needed on disk for a block that was not written yet.
-Such a mapping is passed to iomap as IOMAP_UNWRITTEN, which makes iomap
-complete the write in process context, and f2fs_dio_write_end_io() then
-makes the node blocks refer to the blocks that were written, and gives
-up the others. A failed write thus leaves the old data, or blocks that
-read as zeroes, behind. As before, the blocks that it reserved past EOF
-are truncated.
+A block is reserved under f2fs_lock_op(). It can't be committed under it
+when the I/O has completed, though: a task may wait for I/O while it
+holds f2fs_lock_op(), so a checkpoint that waits for this task would
+block the I/O completion, and with it the task, forever. Add
+f2fs_lock_commit() for that. It takes node_change and node_write for
+read, like the block reservation of buffered writes and the quota writes
+do, which excludes the commit from the point where the checkpoint makes
+sure that no inode metadata, and no node block, is dirty anymore.
 
-A mapping can end before the last block that was reserved for it, if
-that block is not contiguous with the blocks before it. The next mapping
-finds it in the blocks that the write remembers. This replaces
-m_last_pblk, which commit f0a7adfedcc8 ("f2fs: don't break allocation
-when crossing contiguous sections") added for the out-of-place writes in
-LFS mode.
-
-As a reader can't see the blocks of a direct write before they were
-written anymore, f2fs_file_read_iter() doesn't have to wait for the
-direct writes in LFS mode, which commit 0cac51185e65 ("f2fs: fix to avoid
-racing in between read and OPU dio write") added for the writes that it
-could cover.
+Nothing uses the in-flight blocks yet, and the next patch keeps the
+segments that have them from being freed.
 
 Suggested-by: Christoph Hellwig <hch@infradead.org>
 Assisted-by: LLM
 Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
 ---
- fs/f2fs/data.c | 179 ++++++++++++++++++++++++++++++++++++++++++-------
- fs/f2fs/f2fs.h |   8 ++-
- fs/f2fs/file.c |  15 ++---
- 3 files changed, 168 insertions(+), 34 deletions(-)
+ fs/f2fs/checkpoint.c |  21 +++++
+ fs/f2fs/f2fs.h       |   8 ++
+ fs/f2fs/segment.c    | 197 ++++++++++++++++++++++++++++++++++++++++++-
+ fs/f2fs/segment.h    |  27 ++++++
+ 4 files changed, 250 insertions(+), 3 deletions(-)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 12d562cfb5b0..c9117ade6a54 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -1983,6 +1983,119 @@ static int __allocate_data_block(struct dnode_of_data *dn, int seg_type)
- 	return 0;
+diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
+index a8c98a2acc53..42c70b0c8d06 100644
+--- a/fs/f2fs/checkpoint.c
++++ b/fs/f2fs/checkpoint.c
+@@ -218,6 +218,27 @@ void f2fs_unlock_op(struct f2fs_sb_info *sbi, struct f2fs_lock_context *lc)
+ 	f2fs_up_read_trace(&sbi->cp_rwsem, lc);
  }
  
 +/*
-+ * Return the block that the direct write already reserved for @fofs, if any:
-+ * a mapping can end before the last block that was reserved for it.
++ * A block address that is updated when the I/O to the new block has completed
++ * can't be updated under f2fs_lock_op(): a task may hold it while it waits for
++ * that I/O, e.g. for the writeback of a folio, and a checkpoint that waits for
++ * this task then blocks f2fs_lock_op() in the I/O completion. Such updates are
++ * excluded from the checkpoint like quota writes and the block reservation of
++ * buffered writes are instead: from the point where block_operations() makes
++ * sure that no inode metadata, and then no node block, is dirty anymore.
 + */
-+static block_t f2fs_dio_reserved_blkaddr(struct f2fs_dio_ctx *dio, pgoff_t fofs)
++void f2fs_lock_commit(struct f2fs_sb_info *sbi)
 +{
-+	struct f2fs_dio_extent *ext;
++	f2fs_down_read(&sbi->node_change);
++	f2fs_down_read(&sbi->node_write);
++}
 +
-+	if (!dio || !dio->dw)
-+		return NULL_ADDR;
++void f2fs_unlock_commit(struct f2fs_sb_info *sbi)
++{
++	f2fs_up_read(&sbi->node_write);
++	f2fs_up_read(&sbi->node_change);
++}
 +
-+	/* A write only moves forward, so such blocks are in the last extents. */
-+	list_for_each_entry_reverse(ext, &dio->dw->extents, list) {
-+		if (fofs >= ext->fofs + ext->len)
-+			break;
-+		if (fofs >= ext->fofs)
-+			return ext->blkaddr + (fofs - ext->fofs);
+ static inline void f2fs_lock_all(struct f2fs_sb_info *sbi)
+ {
+ 	f2fs_down_write(&sbi->cp_rwsem);
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index e9ef37be869e..66d448627cb3 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -4363,6 +4363,12 @@ int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
+ 			block_t old_blkaddr, block_t *new_blkaddr,
+ 			struct f2fs_summary *sum, int type,
+ 			struct f2fs_io_info *fio);
++int f2fs_reserve_data_block(struct f2fs_sb_info *sbi, block_t *new_blkaddr,
++			struct f2fs_summary *sum, int type,
++			struct f2fs_io_info *fio);
++void f2fs_commit_inflight_block(struct f2fs_sb_info *sbi, block_t old_blkaddr,
++			block_t new_blkaddr);
++void f2fs_abort_inflight_block(struct f2fs_sb_info *sbi, block_t blkaddr);
+ void f2fs_update_device_state(struct f2fs_sb_info *sbi, nid_t ino,
+ 					block_t blkaddr, unsigned int blkcnt);
+ void f2fs_folio_wait_writeback(struct folio *folio, bool ordered, bool locked);
+@@ -4428,6 +4434,8 @@ static inline bool f2fs_need_rand_seg_blk(struct f2fs_sb_info *sbi,
+ void f2fs_lock_op(struct f2fs_sb_info *sbi, struct f2fs_lock_context *lc);
+ int f2fs_trylock_op(struct f2fs_sb_info *sbi, struct f2fs_lock_context *lc);
+ void f2fs_unlock_op(struct f2fs_sb_info *sbi, struct f2fs_lock_context *lc);
++void f2fs_lock_commit(struct f2fs_sb_info *sbi);
++void f2fs_unlock_commit(struct f2fs_sb_info *sbi);
+ void f2fs_stop_checkpoint(struct f2fs_sb_info *sbi, bool end_io,
+ 							unsigned char reason);
+ void f2fs_flush_ckpt_thread(struct f2fs_sb_info *sbi);
+diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+index 60b5316d40e2..f967947568e9 100644
+--- a/fs/f2fs/segment.c
++++ b/fs/f2fs/segment.c
+@@ -2744,6 +2744,125 @@ void f2fs_invalidate_blocks(struct f2fs_sb_info *sbi, block_t addr,
+ 	up_write(&sit_i->sentry_lock);
+ }
+ 
++/*
++ * In-flight blocks: blocks that were allocated in a current segment to write
++ * data to, but that only become valid once the write has completed, so that a
++ * node block never refers to a block that was not written. Until then, they
++ * are only tracked in memory: a checkpoint doesn't know about them, so they
++ * are just free blocks after a sudden power-off.
++ *
++ * They are protected by sentry_lock. They are allocated with f2fs_lock_op()
++ * held, and become valid or are given up with f2fs_lock_op() or
++ * f2fs_lock_commit() held, so that they don't change while a checkpoint
++ * flushes SIT and frees the segments without valid blocks.
++ */
++static void __set_inflight_block(struct f2fs_sb_info *sbi, block_t blkaddr,
++					struct f2fs_inflight_seg **new)
++{
++	struct sit_info *sit_i = SIT_I(sbi);
++	unsigned int segno = GET_SEGNO(sbi, blkaddr);
++	unsigned int offset = GET_BLKOFF_FROM_SEG0(sbi, blkaddr);
++	struct seg_entry *se = get_seg_entry(sbi, segno);
++	struct f2fs_inflight_seg *ifs;
++
++	ifs = xa_load(&sit_i->inflight_segs, segno);
++	if (!ifs) {
++		/* It is only missing if the current segment just changed. */
++		ifs = *new;
++		if (!ifs)
++			ifs = kzalloc_obj(*ifs, GFP_NOFS | __GFP_NOFAIL);
++		*new = NULL;
++		xa_store(&sit_i->inflight_segs, segno, ifs,
++					GFP_NOFS | __GFP_NOFAIL);
 +	}
-+	return NULL_ADDR;
++
++	if (unlikely(f2fs_test_and_set_bit(offset, (char *)ifs->map))) {
++		f2fs_err(sbi, "In-flight bitmap was wrongly set, blk:%u",
++								blkaddr);
++		f2fs_bug_on(sbi, 1);
++		return;
++	}
++	ifs->count++;
++
++	/* Don't discard the block while it is being written. */
++	if (f2fs_block_unit_discard(sbi) &&
++			!f2fs_test_and_set_bit(offset, se->discard_map))
++		sbi->discard_blks--;
++}
++
++static void __clear_inflight_block(struct f2fs_sb_info *sbi, block_t blkaddr,
++								bool valid)
++{
++	struct sit_info *sit_i = SIT_I(sbi);
++	unsigned int segno = GET_SEGNO(sbi, blkaddr);
++	unsigned int offset = GET_BLKOFF_FROM_SEG0(sbi, blkaddr);
++	struct seg_entry *se = get_seg_entry(sbi, segno);
++	struct f2fs_inflight_seg *ifs;
++
++	ifs = xa_load(&sit_i->inflight_segs, segno);
++	if (unlikely(!ifs ||
++			!f2fs_test_and_clear_bit(offset, (char *)ifs->map))) {
++		f2fs_err(sbi, "In-flight bitmap was wrongly cleared, blk:%u",
++								blkaddr);
++		f2fs_bug_on(sbi, 1);
++		return;
++	}
++
++	if (!--ifs->count) {
++		xa_erase(&sit_i->inflight_segs, segno);
++		kfree_rcu(ifs, rcu);
++	}
++
++	/* The block is free again, and it may have been written. */
++	if (!valid && f2fs_block_unit_discard(sbi) &&
++			f2fs_test_and_clear_bit(offset, se->discard_map))
++		sbi->discard_blks++;
 +}
 +
 +/*
-+ * Reserve a block for a direct write to the file offset @fofs, without making
-+ * the node block refer to it: a hole becomes NEW_ADDR, which reads as zeroes
-+ * like the blocks reserved by fallocate(), and the block to write to is only
-+ * an in-flight one. f2fs_finish_dio_write() commits it once it was written.
++ * The in-flight block @new_blkaddr was written: make it valid in place of
++ * @old_blkaddr. The caller holds f2fs_lock_commit() or f2fs_lock_op(), and
++ * updates the node block.
 + */
-+static int f2fs_reserve_dio_block(struct dnode_of_data *dn,
-+				struct f2fs_map_blocks *map, pgoff_t fofs)
++void f2fs_commit_inflight_block(struct f2fs_sb_info *sbi, block_t old_blkaddr,
++							block_t new_blkaddr)
 +{
-+	struct inode *inode = dn->inode;
-+	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-+	struct f2fs_dio_ctx *dio = map->m_dio;
-+	struct f2fs_dio_write *dw;
-+	struct f2fs_dio_extent *ext, *last;
-+	struct f2fs_summary sum;
-+	struct node_info ni;
-+	block_t blkaddr;
-+	int err;
++	struct sit_info *sit_i = SIT_I(sbi);
 +
-+	if (WARN_ON_ONCE(!dio))
-+		return -EIO;
++	if (GET_SEGNO(sbi, old_blkaddr) != NULL_SEGNO)
++		f2fs_invalidate_internal_cache(sbi, old_blkaddr, 1);
 +
-+	if (unlikely(is_inode_flag_set(inode, FI_NO_ALLOC)))
-+		return -EPERM;
++	down_write(&sit_i->sentry_lock);
 +
-+	err = f2fs_get_node_info(sbi, dn->nid, &ni, false);
-+	if (err)
-+		return err;
++	__clear_inflight_block(sbi, new_blkaddr, true);
 +
-+	ext = kmalloc_obj(*ext, GFP_NOFS);
-+	if (!ext)
-+		return -ENOMEM;
++	update_segment_mtime(sbi, old_blkaddr, 0);
++	update_segment_mtime(sbi, new_blkaddr, 0);
 +
-+	dw = dio->dw;
-+	if (!dw) {
-+		dw = kmalloc_obj(*dw, GFP_NOFS);
-+		if (!dw) {
-+			err = -ENOMEM;
-+			goto out_free;
-+		}
-+		dw->iocb = dio->iocb;
-+		INIT_LIST_HEAD(&dw->extents);
++	update_sit_entry(sbi, new_blkaddr, 1);
++	update_sit_entry(sbi, old_blkaddr, -1);
 +
-+		spin_lock(&sbi->dio_write_lock);
-+		hash_add(sbi->dio_writes, &dw->node,
-+					(unsigned long)dw->iocb);
-+		spin_unlock(&sbi->dio_write_lock);
-+		dio->dw = dw;
-+	}
++	locate_dirty_segment(sbi, GET_SEGNO(sbi, old_blkaddr));
++	locate_dirty_segment(sbi, GET_SEGNO(sbi, new_blkaddr));
 +
-+	if (f2fs_data_blkaddr(dn) == NULL_ADDR) {
-+		err = f2fs_reserve_new_block(dn);
-+		if (err)
-+			goto out_free;
-+		/*
-+		 * If the write doesn't reach it, a block reserved past EOF
-+		 * is truncated, unless that would also drop the blocks that
-+		 * fallocate() reserved there.
-+		 */
-+		if (!file_keep_isize(inode) &&
-+		    fofs >= F2FS_BLK_ALIGN(sbi, i_size_read(inode)))
-+			file_need_truncate(inode);
-+	}
-+
-+	set_summary(&sum, dn->nid, dn->ofs_in_node, ni.version);
-+	err = f2fs_reserve_data_block(sbi, &blkaddr, &sum, map->m_seg_type,
-+									NULL);
-+	if (err)
-+		goto out_free;
-+
-+	last = list_last_entry_or_null(&dw->extents, struct f2fs_dio_extent,
-+									list);
-+	if (last && last->fofs + last->len == fofs &&
-+	    last->blkaddr + last->len == blkaddr) {
-+		last->len++;
-+		kfree(ext);
-+	} else {
-+		ext->fofs = fofs;
-+		ext->blkaddr = blkaddr;
-+		ext->len = 1;
-+		list_add_tail(&ext->list, &dw->extents);
-+	}
-+
-+	/* The address to map, the node block is not changed. */
-+	dn->data_blkaddr = blkaddr;
-+	return 0;
-+
-+out_free:
-+	kfree(ext);
-+	return err;
++	up_write(&sit_i->sentry_lock);
 +}
 +
- /*
-  * Make the node blocks of @inode refer to the @len in-flight blocks from
-  * @blkaddr on, which were written for the file offset @fofs on, and make them
-@@ -2230,14 +2343,10 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
- 	unsigned int start_pgofs;
- 	int bidx = 0;
- 	bool is_hole;
--	bool lfs_dio_write;
++/*
++ * Give up the in-flight block @blkaddr, e.g. because it failed to be written.
++ * No node block refers to it, so it is simply free again. The caller holds
++ * f2fs_lock_commit() or f2fs_lock_op().
++ */
++void f2fs_abort_inflight_block(struct f2fs_sb_info *sbi, block_t blkaddr)
++{
++	struct sit_info *sit_i = SIT_I(sbi);
++
++	down_write(&sit_i->sentry_lock);
++	__clear_inflight_block(sbi, blkaddr, false);
++	locate_dirty_segment(sbi, GET_SEGNO(sbi, blkaddr));
++	up_write(&sit_i->sentry_lock);
++}
++
+ void f2fs_reserve_device_alias(struct f2fs_sb_info *sbi, block_t addr,
+ 				unsigned int len)
+ {
+@@ -3199,10 +3318,16 @@ static int __next_free_blkoff(struct f2fs_sb_info *sbi,
+ 	unsigned long *target_map = SIT_I(sbi)->tmp_map;
+ 	unsigned long *ckpt_map = (unsigned long *)se->ckpt_valid_map;
+ 	unsigned long *cur_map = (unsigned long *)se->cur_valid_map;
++	struct f2fs_inflight_seg *ifs;
+ 	int i;
  
- 	if (!maxblocks)
- 		return 0;
+-	for (i = 0; i < entries; i++)
++	ifs = xa_load(&SIT_I(sbi)->inflight_segs, segno);
++
++	for (i = 0; i < entries; i++) {
+ 		target_map[i] = ckpt_map[i] | cur_map[i];
++		if (ifs)
++			target_map[i] |= ifs->map[i];
++	}
  
--	lfs_dio_write = (flag == F2FS_GET_BLOCK_DIO && f2fs_lfs_mode(sbi) &&
--				map->m_may_create);
--
- 	if (!map->m_may_create && f2fs_map_blocks_cached(inode, map, flag)) {
- 		struct extent_info ei;
+ 	return __find_rev_next_zero_bit(target_map, BLKS_PER_SEG(sbi), start);
+ }
+@@ -3977,19 +4102,28 @@ static void f2fs_randomize_chunk(struct f2fs_sb_info *sbi,
+ 		get_random_u32_inclusive(1, sbi->max_fragment_hole);
+ }
  
-@@ -2306,10 +2415,25 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
- 		goto sync_out;
- 	}
+-int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
++static int __f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
+ 		block_t old_blkaddr, block_t *new_blkaddr,
+ 		struct f2fs_summary *sum, int type,
+-		struct f2fs_io_info *fio)
++		struct f2fs_io_info *fio, bool inflight)
+ {
+ 	struct sit_info *sit_i = SIT_I(sbi);
+ 	struct curseg_info *curseg = CURSEG_I(sbi, type);
+ 	unsigned long long old_mtime;
+ 	bool from_gc = (type == CURSEG_ALL_DATA_ATGC);
+ 	struct seg_entry *se = NULL;
++	struct f2fs_inflight_seg *new_ifs = NULL;
++	block_t inflight_blkaddr = NULL_ADDR;
+ 	bool segment_full = false;
+ 	int ret = 0;
  
 +	/*
-+	 * The direct write may already have reserved the block, for a previous
-+	 * mapping that ended before it.
++	 * Don't fail the write for it, and preferably don't allocate it with
++	 * the locks held: do it here if the current segment needs it.
 +	 */
-+	if (flag == F2FS_GET_BLOCK_DIO && map->m_may_create) {
-+		block_t reserved = f2fs_dio_reserved_blkaddr(map->m_dio, pgofs);
++	if (inflight && !f2fs_inflight_blocks(sbi, READ_ONCE(curseg->segno)))
++		new_ifs = kzalloc_obj(*new_ifs, GFP_NOFS | __GFP_NOFAIL);
 +
-+		if (reserved != NULL_ADDR) {
-+			blkaddr = reserved;
-+			is_hole = false;
-+			map->m_flags |= F2FS_MAP_NEW;
-+			goto map_block;
-+		}
+ 	f2fs_down_read(&SM_I(sbi)->curseg_lock);
+ 
+ 	mutex_lock(&curseg->curseg_mutex);
+@@ -4024,6 +4158,16 @@ int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
+ 		segment_full = true;
+ 	stat_inc_block_count(sbi, curseg);
+ 
++	if (inflight) {
++		/*
++		 * SIT is updated by f2fs_commit_inflight_block() once the
++		 * block was written. SSR must not reuse it until then.
++		 */
++		__set_inflight_block(sbi, *new_blkaddr, &new_ifs);
++		inflight_blkaddr = *new_blkaddr;
++		goto skip_sit_update;
 +	}
 +
- 	/* use out-place-update for direct IO under LFS mode */
- 	if (map->m_may_create && (is_hole ||
- 		(flag == F2FS_GET_BLOCK_DIO && f2fs_lfs_mode(sbi) &&
--		!f2fs_is_pinned_file(inode) && map->m_last_pblk != blkaddr))) {
-+		!f2fs_is_pinned_file(inode)))) {
- 		if (unlikely(f2fs_cp_error(sbi))) {
- 			err = -EIO;
- 			goto sync_out;
-@@ -2323,14 +2447,18 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
- 			}
- 			break;
- 		case F2FS_GET_BLOCK_PRE_DIO:
--		case F2FS_GET_BLOCK_DIO:
- 			err = __allocate_data_block(&dn, map->m_seg_type);
- 			if (err)
- 				goto sync_out;
--			if (flag == F2FS_GET_BLOCK_PRE_DIO)
--				file_need_truncate(inode);
-+			file_need_truncate(inode);
- 			set_inode_flag(inode, FI_APPEND_WRITE);
- 			break;
-+		case F2FS_GET_BLOCK_DIO:
-+			/* The node block is updated after the write. */
-+			err = f2fs_reserve_dio_block(&dn, map, pgofs);
-+			if (err)
-+				goto sync_out;
-+			break;
- 		default:
- 			WARN_ON_ONCE(1);
- 			err = -EIO;
-@@ -2338,7 +2466,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
- 		}
- 
- 		blkaddr = dn.data_blkaddr;
--		if (is_hole)
-+		if (is_hole || flag == F2FS_GET_BLOCK_DIO)
- 			map->m_flags |= F2FS_MAP_NEW;
- 	} else if (is_hole) {
- 		if (f2fs_compressed_file(inode) &&
-@@ -2375,6 +2503,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
- 		}
- 	}
- 
-+map_block:
- 	if (flag == F2FS_GET_BLOCK_PRE_AIO)
- 		goto skip;
- 
-@@ -2394,15 +2523,10 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
- 
- 		if (map->m_multidev_dio)
- 			map->m_bdev = FDEV(bidx).bdev;
--
--		if (lfs_dio_write)
--			map->m_last_pblk = NULL_ADDR;
- 	} else if (map_is_mergeable(sbi, map, blkaddr, flag, bidx, ofs)) {
- 		ofs++;
- 		map->m_len++;
+ 	if (from_gc) {
+ 		old_mtime = get_segment_mtime(sbi, old_blkaddr);
  	} else {
--		if (lfs_dio_write && !f2fs_is_pinned_file(inode))
--			map->m_last_pblk = blkaddr;
- 		goto sync_out;
- 	}
+@@ -4039,6 +4183,8 @@ int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
+ 	update_sit_entry(sbi, *new_blkaddr, 1);
+ 	update_sit_entry(sbi, old_blkaddr, -1);
  
-@@ -6637,17 +6761,19 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 	map.m_next_blkofs = &next_blkofs;
- 	map.m_seg_type = f2fs_rw_hint_to_seg_type(F2FS_I_SB(inode),
- 						inode->i_write_hint);
--	if (flags & IOMAP_WRITE && iomap->private) {
--		map.m_last_pblk = (unsigned long)iomap->private;
--		iomap->private = NULL;
--	}
-+	if (flags & IOMAP_WRITE)
-+		map.m_dio = container_of(iomap, struct iomap_iter,
-+							iomap)->private;
- 
++skip_sit_update:
++
  	/*
- 	 * If the blocks being overwritten are already allocated,
--	 * f2fs_map_lock and f2fs_balance_fs are not necessary.
-+	 * f2fs_map_lock and f2fs_balance_fs are not necessary. A block that
-+	 * the write already reserved, for a mapping that ended before it, is
-+	 * not: the node block doesn't refer to it yet.
- 	 */
- 	if ((flags & IOMAP_WRITE) &&
--		!__f2fs_overwrite_io(inode, offset, length, true))
-+	    (f2fs_dio_reserved_blkaddr(map.m_dio, map.m_lblk) != NULL_ADDR ||
-+	     !__f2fs_overwrite_io(inode, offset, length, true)))
- 		map.m_may_create = true;
+ 	 * If the current segment is full, flush it out and replace it with a
+ 	 * new segment.
+@@ -4104,16 +4250,46 @@ int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
  
- 	err = f2fs_map_blocks(inode, &map, F2FS_GET_BLOCK_DIO);
-@@ -6675,13 +6801,18 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 			return -EINVAL;
+ 	mutex_unlock(&curseg->curseg_mutex);
+ 	f2fs_up_read(&SM_I(sbi)->curseg_lock);
++	kfree(new_ifs);
+ 	return 0;
  
- 		iomap->length = F2FS_BLK_TO_BYTES(sbi, map.m_len);
--		iomap->type = IOMAP_MAPPED;
-+		/*
-+		 * The blocks reserved for a direct write are unwritten: the
-+		 * node blocks don't refer to them, and reads don't see them,
-+		 * until f2fs_dio_write_end_io() has committed them.
-+		 */
-+		if (map.m_flags & F2FS_MAP_NEW)
-+			iomap->type = IOMAP_UNWRITTEN;
-+		else
-+			iomap->type = IOMAP_MAPPED;
- 		iomap->flags |= IOMAP_F_MERGED;
- 		iomap->bdev = map.m_bdev;
- 		iomap->addr = F2FS_BLK_TO_BYTES(sbi, map.m_pblk);
--
--		if (flags & IOMAP_WRITE && map.m_last_pblk)
--			iomap->private = (void *)map.m_last_pblk;
- 	} else {
- 		if (flags & IOMAP_WRITE)
- 			return -ENOTBLK;
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 4331d460f475..f3f1621a8d42 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -850,13 +850,19 @@ struct f2fs_dio_write {
- 	struct list_head extents;	/* in ascending file offset order */
+ out_err:
++	/* The block is not returned, so nobody would commit or abort it. */
++	if (inflight_blkaddr != NULL_ADDR) {
++		__clear_inflight_block(sbi, inflight_blkaddr, false);
++		locate_dirty_segment(sbi, GET_SEGNO(sbi, inflight_blkaddr));
++	}
+ 	*new_blkaddr = NULL_ADDR;
+ 	up_write(&sit_i->sentry_lock);
+ 	mutex_unlock(&curseg->curseg_mutex);
+ 	f2fs_up_read(&SM_I(sbi)->curseg_lock);
++	kfree(new_ifs);
+ 	return ret;
+ }
+ 
++int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
++		block_t old_blkaddr, block_t *new_blkaddr,
++		struct f2fs_summary *sum, int type,
++		struct f2fs_io_info *fio)
++{
++	return __f2fs_allocate_data_block(sbi, old_blkaddr, new_blkaddr,
++						sum, type, fio, false);
++}
++
++/*
++ * Allocate a block to write data to, like f2fs_allocate_data_block(), but
++ * only as an in-flight block: SIT is not updated, and the old block, if any,
++ * stays valid. Once the block was written, it is either made valid with
++ * f2fs_commit_inflight_block(), and the node block is updated, or it is given
++ * up with f2fs_abort_inflight_block(). The caller holds f2fs_lock_op().
++ */
++int f2fs_reserve_data_block(struct f2fs_sb_info *sbi, block_t *new_blkaddr,
++		struct f2fs_summary *sum, int type, struct f2fs_io_info *fio)
++{
++	return __f2fs_allocate_data_block(sbi, NULL_ADDR, new_blkaddr,
++						sum, type, fio, true);
++}
++
+ void f2fs_update_device_state(struct f2fs_sb_info *sbi, nid_t ino,
+ 					block_t blkaddr, unsigned int blkcnt)
+ {
+@@ -5122,6 +5298,7 @@ static int build_sit_info(struct f2fs_sb_info *sbi)
+ 	sit_i->elapsed_time = le64_to_cpu(sbi->ckpt->elapsed_time);
+ 	sit_i->mounted_time = ktime_get_boottime_seconds();
+ 	init_rwsem(&sit_i->sentry_lock);
++	xa_init(&sit_i->inflight_segs);
+ 	return 0;
+ }
+ 
+@@ -6056,6 +6233,20 @@ static void destroy_sit_info(struct f2fs_sb_info *sbi)
+ 	if (!sit_i)
+ 		return;
+ 
++	/* All writes have completed, so no block should be in-flight. */
++	if (!xa_empty(&sit_i->inflight_segs)) {
++		struct f2fs_inflight_seg *ifs;
++		unsigned long segno;
++
++		xa_for_each(&sit_i->inflight_segs, segno, ifs) {
++			f2fs_err(sbi, "segment %lu still has %u in-flight blocks",
++							segno, ifs->count);
++			kfree(ifs);
++		}
++		xa_destroy(&sit_i->inflight_segs);
++		f2fs_bug_on(sbi, 1);
++	}
++
+ 	if (sit_i->sentries)
+ 		kvfree(sit_i->bitmap);
+ 	kfree(sit_i->tmp_map);
+diff --git a/fs/f2fs/segment.h b/fs/f2fs/segment.h
+index 918bc4452ad0..c33e420f3ff0 100644
+--- a/fs/f2fs/segment.h
++++ b/fs/f2fs/segment.h
+@@ -208,6 +208,17 @@ struct sec_entry {
+ 	unsigned int ckpt_valid_blocks; /* # of valid blocks last cp in a section */
  };
  
-+/* passed by f2fs_dio_write_iter() to f2fs_iomap_begin() */
-+struct f2fs_dio_ctx {
-+	struct kiocb *iocb;
-+	struct f2fs_dio_write *dw;	/* allocated with the first extent */
++/*
++ * Blocks of a segment that are being written, but that are not valid yet:
++ * they are not referenced by a node block and not valid in SIT until the
++ * write has completed, see f2fs_reserve_data_block().
++ */
++struct f2fs_inflight_seg {
++	struct rcu_head rcu;
++	unsigned int count;		/* # of in-flight blocks */
++	unsigned long map[SIT_VBLOCK_MAP_SIZE / sizeof(unsigned long)];
 +};
 +
- struct f2fs_map_blocks {
- 	struct block_device *m_bdev;	/* for multi-device dio */
- 	block_t m_pblk;
- 	block_t m_lblk;
- 	unsigned int m_len;
- 	unsigned int m_flags;
--	unsigned long m_last_pblk;	/* last allocated block, only used for DIO in LFS mode */
-+	struct f2fs_dio_ctx *m_dio;	/* direct write to reserve blocks for */
- 	pgoff_t *m_next_blkofs;		/* point next possible non-hole blkofs */
- 	pgoff_t *m_next_extent;		/* point to next possible extent */
- 	int m_seg_type;
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 813601e25f9a..e03bdfe649b9 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -5658,12 +5658,6 @@ static ssize_t f2fs_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ #define MAX_SKIP_GC_COUNT			16
  
- 	dio = f2fs_should_use_dio(inode, iocb, to);
+ struct revoke_entry {
+@@ -235,6 +246,7 @@ struct sit_info {
+ 	struct rw_semaphore sentry_lock;	/* to protect SIT cache */
+ 	struct seg_entry *sentries;		/* SIT segment-level cache */
+ 	struct sec_entry *sec_entries;		/* SIT section-level cache */
++	struct xarray inflight_segs;		/* segments w/ in-flight blocks */
  
--	/* In LFS mode, if there is inflight dio, wait for its completion */
--	if (f2fs_lfs_mode(F2FS_I_SB(inode)) &&
--	    get_nr_caches(F2FS_I_SB(inode), F2FS_DIO_WRITE) &&
--		(!f2fs_is_pinned_file(inode) || !dio))
--		inode_dio_wait(inode);
--
- 	if (dio) {
- 		ret = f2fs_dio_read_iter(iocb, to);
- 	} else {
-@@ -5895,7 +5889,8 @@ static void f2fs_dio_write_submit_io(const struct iomap_iter *iter,
+ 	/* for cost-benefit algorithm in cleaning procedure */
+ 	unsigned long long elapsed_time;	/* elapsed time after mount */
+@@ -368,6 +380,21 @@ static inline unsigned int get_ckpt_valid_blocks(struct f2fs_sb_info *sbi,
+ 		return get_seg_entry(sbi, segno)->ckpt_valid_blocks;
+ }
+ 
++/* # of blocks of the segment that are being written */
++static inline unsigned int f2fs_inflight_blocks(struct f2fs_sb_info *sbi,
++						unsigned int segno)
++{
++	struct f2fs_inflight_seg *ifs;
++	unsigned int count;
++
++	rcu_read_lock();
++	ifs = xa_load(&SIT_I(sbi)->inflight_segs, segno);
++	count = ifs ? READ_ONCE(ifs->count) : 0;
++	rcu_read_unlock();
++
++	return count;
++}
++
+ static inline void set_ckpt_valid_blocks(struct f2fs_sb_info *sbi,
+ 		unsigned int segno)
  {
- 	struct inode *inode = iter->inode;
- 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
--	struct kiocb *iocb = iter->private;
-+	struct f2fs_dio_ctx *dio_ctx = iter->private;
-+	struct kiocb *iocb = dio_ctx->iocb;
- 	enum log_type type = f2fs_rw_hint_to_seg_type(sbi, inode->i_write_hint);
- 	enum temp_type temp = f2fs_get_segment_temp(sbi, type);
- 
-@@ -5950,6 +5945,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 	const bool do_opu = f2fs_lfs_mode(sbi);
- 	const loff_t pos = iocb->ki_pos;
- 	const ssize_t count = iov_iter_count(from);
-+	struct f2fs_dio_ctx dio_ctx = { .iocb = iocb };
- 	unsigned int dio_flags;
- 	struct iomap_dio *dio;
- 	ssize_t ret;
-@@ -5998,7 +5994,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
- 	if (pos + count > inode->i_size)
- 		dio_flags |= IOMAP_DIO_FORCE_WAIT;
- 	dio = __iomap_dio_rw(iocb, from, &f2fs_iomap_ops,
--			     &f2fs_iomap_dio_write_ops, dio_flags, iocb, 0);
-+			     &f2fs_iomap_dio_write_ops, dio_flags, &dio_ctx, 0);
- 	if (IS_ERR_OR_NULL(dio)) {
- 		ret = PTR_ERR_OR_ZERO(dio);
- 		if (ret == -ENOTBLK)
-@@ -6167,7 +6163,8 @@ static ssize_t f2fs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	}
- 
- 	/* Don't leave any preallocated blocks around past i_size. */
--	if (preallocated && i_size_read(inode) < target_size) {
-+	if ((preallocated || file_should_truncate(inode)) &&
-+	    i_size_read(inode) < target_size) {
- 		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
- 		filemap_invalidate_lock(inode->i_mapping);
- 		if (!f2fs_truncate(inode))
 -- 
 2.56.1.915.g69d5ec7298-goog
 
