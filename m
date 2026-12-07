@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685607;
-	b=H1MX81uJE2rb4rTu6JwFM1UDh5si3q7xSZjHEiA+i7N94tnlLcttuGJaD2tZQx8VTUn9
-	 rhlm7x0knU66R6Q4dGT+A2ngRlIhd7AUxfjN+6AXHxB15awKaXyXGaB7tt/C/4PqI6UBA
-	 T9rJu96XeE/Cs12mfNt3XHqtCPXG0IQk/d8JmI9KrhDJYKwRWUIFifpGt1/yqxUk5/LlL
-	 N/E5iBOmOf+31sQqC0naoSHh+8JPLI69fOXr++N95k5p2tKgQuc+o+yZwBIn3b65cgred
-	 GLkI9WmZvqe/sPGS3jNJIPNdXJgJRWkD43djm5IY0Uea3fAK3swZUYQYUh/XcZsvlcQ==
+	t=1796685733;
+	b=qF812shRL7cBTn1W0qfiN8QcoNVYqU1MAeMJurU2vEqZBtZ18R8rTdyvTRcO+w0BhHYZ
+	 oN4rEFTUJ3Gsk0LFI8Cyrfu3+MOLgIoMywS2vYF+YlmMs+ItQv9mTgfzRgCye+1PKctG8
+	 B6sy1jdxsbLiwd37cQlfc9BhcoG8s7yrDgrix5nyGuLq0h/FfcW8jPI6QVbcRe89xDuW+
+	 nrzL0KF/K/65u5swH30HW0+sT4ZUXftDdsWEkslVpmVoXGoF/llvj/XD3rVUFmkW/8lcw
+	 6UMKLbxDTgPfAnhzm4So959W1EX6NDO4C7nmrco87WYcloQJOWdAWLdICGiAUDG9JyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685607;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=M+o+VscvbXjp8MaondezWxHO3EQs2SQGVNRNgaIEfrw=;
-	b=4L08qKZTpFNgERNXSAKvd1GKgB1EJeU/p8TtmdYnfW+Wh7XbBypg3CRgwyJougNm6uII
-	 FLFZlWgk/acYX5kEcBXEUdKpopfcKB7GtJCwu8isjSI84qPzo7l5Dp59dR8Zw5o8T7d6d
-	 TAG08o2wgvym8Bb4YmBaPkniHI89849qIqSbcIuIPMDycRnki5lH+nzrXb0Wvi2c1pTnH
-	 VXj8+1ctf6AV9G6S6w4PYw4XjH12K7xv5U0MR5xrL9bTy0s2O1/kao+9WUEZ5I8awzteB
-	 0fYyCbupl4da2U5rfgTYC8Po09J/+9OIfPxoZCiGm5nwWzdxg+mtVT9EOEiBuUD7iUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685733;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=MORTkUV/4znmqWU2USTS1y91VhkqPhrDmh8RoRGGSEg=;
+	b=cQQ4rBl5REL/KiRAHxgMoc1qwS4S2b2FiCu4/jhEhWnS8yvenm59hJFZpjEMo/UTrnW/
+	 r/WSIxtMERqTCxu4B2B9H7zH1Ymlwr9vep3WDR8RESNEAilfa9waKrhf4Uqkz9zpVgpEd
+	 73cBNMD4sfN0tnV4vUEz5ef6UzZ7+hCt4ofQfXI2VyVtNcYx8JZ1N4jtKOVVJXIOPr5yo
+	 r8Zgk8etVCYG0MRsII73A4VtILj3Fsu+iDIze5Zw3qB0S0ZQgeP8rq+kmlsBLKc0JIg6c
+	 /FbMx7IpDtHZ4rm66oqWEtBwhPVrhYUrggjo9z9DP++uJERoNwTxxWZhRLuwYhDbgCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuxZwRKN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkDHKuTm;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423E6606A31D;
-	Mon,  7 Dec 2026 23:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CE8606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CE8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuxZwRKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D061F00936;
-	Mon,  7 Dec 2026 23:20:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685607;
-	bh=M+o+VscvbXjp8MaondezWxHO3EQs2SQGVNRNgaIEfrw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JuxZwRKNwGcfRhPHEedzKNxhn9Mk0o7rQZ6aqQdwfBrghI7RjhhZ7fJgKRbuu/lso
-	 2p6p6OAbtyiMl2XwvOHyDb27VSOyqDlRBq82ZURWvG3/RFYF11drfRHlltrTQX5s01
-	 XcN4jjSUnBPvyHn94cTYD6t7TGPOVTs7qsjH56r1Tx7VbvsTlwCEsZPQiJ6OVYX8R5
-	 1SHxgZx05vfF4cLaS+qRpGG44tUC7Yqa/oz/WpBMQ7ZvyL8ANZwT7+XEvDpWlnXQIU
-	 mLg705T6GCbUQVGHrSxQO6vzUxSCkpR3FqreawAyOc/bYQf0/XiaaUK5Ky3RMEC409
-	 3b9+L+3LWRB9Q==
-From: Brian Masney <masneyb@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Weidong Wang <weidongw@illinois.edu>
-Cc: Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
-References: <20261207-kbug-l1923-v2-1-a657839e5e7a@illinois.edu>
-Subject: Re: [PATCH v2] clk: vt8500: Return the error from
- vtwm_pll_determine_rate()
-Message-Id: <179668544406.43109.8551781505687519215.b4-ty@b4>
-Date: Mon, 07 Dec 2026 18:17:24 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkDHKuTm
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5b37993ecso13490070c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:22:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796685732; x=1797290532; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MORTkUV/4znmqWU2USTS1y91VhkqPhrDmh8RoRGGSEg=;
+        b=DkDHKuTm+F4nZGN8/qghNx1rGmuzNarZs4abqmbMYpa8ar5RDdI8QTicjse0HMW6po
+         n1EciPLedZZe21t3eV8JZaw0sycUUA/gZyYaIOd70p4+JpiLWYmhwT+YwiCdbRESDeCe
+         QA3LvLSyMxG6TVJOjd4Ptab0r0enupxIw1IY8fyq1CgZZTo8nD1oVZmM3NQXg0mWBf1B
+         AhU1jVc5jYsVf5dtCTu99sKnPMKJBRH9MxgRF54KUmiSp66g5OQfc8DWA8mcKQAZpLKh
+         KWh/kJUQzwxmTHJgLIBswvTPRse6p3chdj+KSotGl2CZ+571T6GxIlUhFnn4yN76a0Yg
+         rf+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796685732; x=1797290532;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MORTkUV/4znmqWU2USTS1y91VhkqPhrDmh8RoRGGSEg=;
+        b=x0KxjhiMDMBF4v0q9xNFS46sbQfxJgGYQlihL+pvM6B7I8DyfWItm0nLXzj9XqqnX+
+         fKadS2wbXiZZmYFyf559EtFQUcu7T2HIdKbDuvdwqd6dUylGwvalhUGRBmX1YypqlATE
+         Df0zD6CAp6Bnx4GqVINoZQHnEAvY/Iq9qyA4/AYYtdI7NOAdKKiB0o5hRwogv6mBTUl4
+         7odKqNL7oVEyyurj69NIR3Tca2xq6fra/veNpkVF7wU0dNS0c8QgkPL/RZggtkcjiZ2e
+         i5zpRYqvauSmruobeLC1WZ/Wx05oFPZPfGvFWBaySOlG7OP1KhSsN/8a+42vrYKHckxi
+         htRw==
+X-Forwarded-Encrypted: i=1; AL+hErEDnSXzBT0oX88L6AmXTCWM0enuowfymIfq4v3SIsn85i/hwYFACL+Ts5AWAfaRGWKu17sDqv16ypb2zrU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pXNGg7pVnHTJI3x0bLHYVKq73VK//+j62TH1O5miryOZuZwN9
+	J7O2/9LEXB0FUCSn5HKiY7UHQClpDqOX0EqqRq11ANyk0Z6LI5eHwmpvRVvIzm/ZBjEpudPFaMO
+	0hRCsYLK2ZTsLAA==
+X-Received: from dlbrx21.prod.google.com ([2002:a05:7022:1715:b0:1ab:a092:67c3])
+ (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701b:451b:20b0:1ae:e0f5:2cdd with SMTP id a92af1059eb24-1b5d70fbfaamr12118398c88.28.1796685731538;
+ Mon, 07 Dec 2026 15:22:11 -0800 (PST)
+Date: Mon,  7 Dec 2026 15:21:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,32 +75,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=371; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=/LvVwPtwnXznEJ9WuMHjP0vzXDwvkfiziB8qvgnK5bg=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF7ZUe3HhitUPX3rdgyY+VRz9NLdvQO1Xp9bxdc+5+T
- NNyVvp4vKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJLM9lZJi0Lu+ygcDnZ50y
- y/foavKfX5P513TF4isLTG/OqtPZ/9eC4X+xZvK63z+q7L4WmdfcK7vDtLps7cnE46J/3mU+k1z
- xL5sdAA==
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207232146.3649746-1-scollyer@google.com>
+Subject: [PATCH 0/2] cros_ec: Recover sensor streaming after sensor hub reset
+From: Scott Collyer <scollyer@google.com>
+To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
+	Jonathan Cameron <jic23@kernel.org>
+Cc: Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>, 
+	"=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
+	Gwendal Grignou <gwendal@chromium.org>, chrome-platform@lists.linux.dev, 
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Scott Collyer <scollyer@google.com>
+Content-Type: text/plain; charset="UTF-8"
+
+Unlike a main ChromeOS EC (which controls platform power rails and cannot
+reset without bringing down the AP), an integrated sensor hub running
+ChromeOS EC firmware (such as an Intel ISH or similar auxiliary sensor
+coprocessor) can reset in-place while the host AP stays running.
+
+In-place resets occur both on firmware-initiated panics/watchdog resets
+and on host-driven resets triggered by the kernel (for example, ISHTP
+error recovery or D3 resume via cros_ec_ishtp_reset()). Rebooting the AP
+on sensor hub crashes is disruptive and does not address host-initiated
+resets, so the sensor stack needs to recover cleanly from any in-place
+sensor hub reset while keeping the AP running.
+
+When the sensor hub restarts, its firmware comes up with the motion-sense
+FIFO interrupt disabled, its sensor timestamp counter reset to zero, and
+all sensors reinitialized to their default state (ODR = 0). After
+rebooting, the firmware signals EC_HOST_EVENT_INTERFACE_READY.
+
+Without handling EC_HOST_EVENT_INTERFACE_READY in the sensor hub and IIO
+drivers, stale timestamp overflow/filter/batch state persists across the
+reset and active sensor streams stall until userspace closes and
+reconfigures them.
+
+This two-patch series handles EC_HOST_EVENT_INTERFACE_READY so active
+sensor streams recover automatically after an in-place reset, using
+notifier priorities to enforce deterministic recovery order regardless
+of driver probe order (cros_ec_ready_event() at priority 0, sensorhub
+at -1, individual sensors at -2):
+
+  1. platform/chrome: sensorhub: Reset FIFO timestamp overflow, median
+     filter, batch, and future-timestamp state, re-enable the FIFO
+     interrupt, and register the sensorhub notifier at priority -1.
+  2. iio: cros_ec: Cache active sensor sampling frequency (ODR) and
+     report latency (EC rate), and replay range, EC rate, and ODR back
+     to the sensor hub at priority -2 for FIFO-backed sensors.
+
+Testing:
+Verified on an Intel Panther Lake platform running Zephyr CrOS EC ISH
+firmware by streaming cros-ec-accel at 50 Hz (20 ms report latency) and
+injecting 5 consecutive ISH panics (divzero, udivzero, oops, assert,
+stack overflow). Active accelerometer streaming resumed automatically at
+50 Hz after all 5 resets without reopening the sensor. Also compile-tested
+with W=1 under both CONFIG_PM=y and CONFIG_PM=n.
+
+Tooling disclosure:
+Patch preparation, code review checks, and commit message drafting were
+assisted by Gemini. All changes were reviewed and tested on hardware by
+the author.
+
+Scott Collyer (2):
+  platform/chrome: sensorhub: Reset FIFO state on
+    EC_HOST_EVENT_INTERFACE_READY
+  iio: cros_ec: Restore sensor configuration on
+    EC_HOST_EVENT_INTERFACE_READY
+
+ .../cros_ec_sensors/cros_ec_sensors_core.c    | 80 ++++++++++++++++++-
+ .../platform/chrome/cros_ec_sensorhub_ring.c  | 35 +++++++-
+ .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
+ 3 files changed, 120 insertions(+), 5 deletions(-)
 
 
-On Mon, 07 Dec 2026 16:48:06 -0600, Weidong Wang wrote:
-> clk: vt8500: Return the error from vtwm_pll_determine_rate()
-
-Note: I updated the commit message slightly.
-
-Applied, thanks!
-
-[1/1] clk: vt8500: Return the error from vtwm_pll_determine_rate()
-      https://git.kernel.org/clk/linux/c/fb1b42352b48
-
-Best regards,
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Brian Masney <masneyb@kernel.org>
+2.56.1.987.g2ec0ab4260-goog
 
