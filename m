@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676532;
-	b=1POVvAzvuZB5OMJzLxISPi7++xENIS9ULDRKTlkxsahsbKyc+OJTfPscJ1DX9nHy3hFM
-	 wIEecVABzHTwJ7hhGBtr/YgPKuDqF/6ppvm7TrGipQ+U1F//QKuvy9RTTO7VZO061B2gI
-	 2udz9AZ+FrFavOKj3kcUA+jYvjLm6a/Ve+03T0uay4gVd2pIW4cfGaSJZLhbkFc1trdH/
-	 JP9FslZDiUM5xSwWoIisH4+AJhysObRGUqnO7MV0pKIYhlw6uzd7W386aqdmavwpLQCyc
-	 5jiVZsaqos90KWwIjCpovzYIxlXBUGi6nvjWa7cx8dDpB2kgKz3C1AvQ9pxk6R7femQ==
+	t=1796676544;
+	b=UldkKYO1pM8DFa4Zx8lxZyo0Y9n7Zf2Aud+7olz7jvFM8xLs9IZtqB/ksbJdfwWnRUbY
+	 TuMFAkInED37aL0byAZMfSNjTKe4q5/wniZz+2Ld8nSo4jGhzBR+FBWg2tbaaYVCK7SAF
+	 YSrnLQ4VCfct++oVx9X0V0K62V3ZhP8QI3Ng2e64hk2JEoUAqoTzw7e0dSALnogN6AOl2
+	 XLxCg2cY8f7TZxy+LC4LsYHVnJ1SCwfGu6daRV1j/ciI2wvsqSa3VBbTVIEijH/clzyam
+	 6MExaWxou6h7LPC6IzV/phi1+DA9Yy1D0bsaEwMHErf6swGs1O5RDV7mCsv7HoIK4nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676532;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EITy6r3G1wnt/1S55xGRytX64o8MpTssXfUWTsM9C9s=;
-	b=OOM+BwEjYnaeuYDQ1Jm34BOVkJlU59nSk9Ekz7JQuDVoWawGLAFixMcxdhkIFWZmv+gF
-	 OPk7gs5Tzk5OXPyD6y5CDyW7wLevsOOH+SQNq2gQkaSDhragDY7lTejS3Cn/IGnbRkuk8
-	 SaIcL+z8hAnWERcmxgQLwtfU2nkmFWHcMZzME/iQJ3x2KaXL0H95X3t7N4fq2jl+3hLHl
-	 E1Y1jMMjZO/HpD5FI8cLJxzoA7mL/5BTw4Immqwz8C3Ux1Dl+WhdDSMYNVowjpTbTds7x
-	 vKnn7kfL2Wqmcz6UCyknAUMYcgeiVscCgLAXgtoPu8T//YhVW9GOM01ucN2CKM/Kx7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676544;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e2k6EIfF6tqv4zZ+dAvDCFH+nQU38HGCszLghAXIBE8=;
+	b=1uoFdCYl5B39A9S5ClU/pL72jkWGmgIGRfwKm4SOmjdZ4nsiwnR4qSFCOn1Pv9/W3XC1
+	 ELaFPUqXIONtQiS9AN1WRCfdgixkIwT/TPdnuiZSsaQMFgLRdBWU4+ZZf8E6lezM6+b93
+	 oHLu1iT1a1N8X04ssxpLFlc08paZiOUeAgyHTUuUlkP6Z2yIbFXHxtah5eyemRYoN9z7o
+	 eItexpWARQrF7gc5dE3V+SWwKgnF/OIKcw0zHhYMgJFVBZdisbTXJzqtaAo+XaBRha1gK
+	 9UlzYAwPGU64IwscVMdT7eWIpTDyslwJUncwdXfpSdc/sVDZ10JdqC9OTkmHH6LgUcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=gLK6oVQe;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OuyhqaOi;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=n9EyduUt;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Pb48ZJEy;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AD5606A31C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9AD5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5300C606A687
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5300C606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=gLK6oVQe;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=OuyhqaOi
-DKIM2-Signature: i=1; m=1; t=1796676531; d=talkjune.com; mf=PGIxYXVqMnNl
-	dXV1bXBhMjRzc2FpazJ2aWV1cGE0aHB5a2d2YnN0d2lyam1vemZoZ2VpdmFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:FF2pnRKTAM/REMFUDJ4rjoIuqUs8fTeEbgnTZrQ4vK8puNrb2j+f
-	e3mMiSnFmg+5bcIYIX1XvpBWeu5/vj9LGUpNY+gOupJcXLeyd9zCU3LjDli7zR7oXc8nN3tj
-	nXPrLqapu8Rl7uKJfrzAk38yJvkSXDOfzsNlUx7aBSU4ZQdlaBQWiVOmWbkT6jQCbQHs0Wkj
-	t2qZF26GXkYmH/2XVQloYEYvTGv1neqqcgKGrPlFf6W9Oekwvv1oWA+P0naUUBqQAlDicjdB
-	UDl5Di5HJvZCLrZJFkedjsjarR/EFEcEwzsxdOG8kZY/T3v1Z7kKuTzyGRRK1VI5qc9Z1n4U
-	+g==;
-Message-Instance: m=1; h=sha256:GJSJy3p/bjKk76qQpKT9WdK1on3++KastoJ+YyRR
-	rgs=:boq/xgZmwbcyYsHGCwoOXCcjUJgolClsqYmicL7DM9I=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796676531; x=1797281331; bh=
-	EITy6r3G1wnt/1S55xGRytX64o8MpTssXfUWTsM9C9s=; b=gLK6oVQesQqflEKKqb8idMxOVgQ
-	6YRzPxDN2l4kao+cj264jKlMnVWK3rV3QXSGSwAChXgoZWWoGLigJN5ohIzvw75QlodbXCvCCqa
-	y7fMALkb038PVAngDC3nr9pR6JUmY4XWw3B5x0Imv0wwHgcxB3JBNchcjA86GPdLJGtuCCRpAUh
-	lPmT9akuUiWtEj17ixXHcOcHUhirFklYetCIarvP8DkJtbQ6UPm9dfDq6ydWDFD/YPE6MhX77IF
-	njYEhxsTBmXKO1xEa47E6QMGIJJkAauKiBRGfgxcGXfp+iIkhUyWMCeUaJcgBjqXhcXEdON5vhM
-	lJktMd9U9XZTkpg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796676531; x=1797281331; bh=
-	EITy6r3G1wnt/1S55xGRytX64o8MpTssXfUWTsM9C9s=; b=OuyhqaOiVPBpdbemuv5AmXvbmWd
-	fcXhpDHPA+uq322YI/hbeloEAPvBRQ6r+8yEG/jUFtB5DV/RgG0pS8I9kKJJ7Z8Fl8K+Ga7vC2t
-	LEWvSAPLLQQaM7Wu7Z5dJA2G5nw+G/ti40SkxeV1uq/iytzhuERTWL1DcqvHvrb1B6RHd2tQYCv
-	b1WW4qaLqvkbx1ketxHDQ3TMCu1QrDvr8bQCWhspJTTe1bRjdEvKoMpdS3LfZsMRVD2iYKZjrm5
-	7OK808CI7zFL7JsXPT04tDkRMO7Z+0VJUB/kpbQBh594/fQFz7jLhxLMCDjqydC5pxGjJJek5Ns
-	MJT0gOG2b3hu+tg==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <tRHvNuoAiBLt3aKUarIP1sTwJoGpSBPJHRtP@talkjune.com>
-Date: Mon, 07 Dec 2026 20:48:48 +0000
-Subject: [PATCH] hfs: add KUnit tests for 512-byte b-tree node operations
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=n9EyduUt;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Pb48ZJEy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796676540;
+	bh=lEt25p3I6piUqyC6+CCaCY+P/1gsJyTWvKIRN4dhq/E=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=n9EyduUtBDcFtUaGL57ttfZhzpzJFCZZMOF1TXaj0odpKfRIvtYlgN68+HFG0sSYC
+	 nruL0CGZkxxYkj9mKaBkeRuOgb7f9dyvymNG8je8H3sMvOFhRWaL/i7YmiYW7zVA9d
+	 ke855vBRLs9uZIdVsJfnTTSqfKjLrcLLV75+XwLEsyW20+5oc8fsww9k1PLfNCwKHu
+	 bjjGfd1pZLQkYFr3VOZMccEVMXnxU6qcGKytmx4RHV0v/HwBOK+aSqRyo6o8XW8B80
+	 xX8Vu6QrlFn+BpkMtOXKlqKMsbhHcpRxwa0OC8WtGriSe93d292o/J8Kwa+Q7hcFws
+	 OfqyIHYK2DEHg==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id EXFFXtciSne7p-I6eIWIkA
+  for <linux-kernel@vger.kernel.org>;
+  Mon, 07 Dec 2026 20:49:00 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796676540; bh=lEt25p3I6piUqyC6+CCaCY+P/1gsJyTWvKIRN4dhq/E=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Pb48ZJEyWFNUOYf+QVKTAFAAjVKVccD2HJjix7D7KqmJL+b30Riu5fZhzVcjCMAg8
+	 upcdq8sRvhbgQKF4gKHhoL9Pzggk9pYz9j+kH9bPQwfHOAdg1vIXOY+IfEKmix84Cc
+	 l418xiUvfHRAQw53/c84K7KOqCvi2dfoC79GTdKeF8prq38EeoeJ21LK7VqM5ypvnR
+	 jlneacuyHCfzRJ276/gRnaqH8/J1BHOuHS0XBOGksJor8F0LTaK49/yxyOUQIJ+N1x
+	 CdzwTKiDh3Y+bIpv3mShYOXk8oHgqPIpHY1MEndc+re866JLseKkeUJZDmctZZWWMf
+	 //yW9qkg+V17g==
+X-Session-ID: 0hLtGtquTBC1GJhjGWb+9Q
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IqbdFoMlFqJZ+HmlKqud+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 0hLtGtquTBC1GJhjGWb+9Q
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Mon, 07 Dec 2026 20:48:59 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	selinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7] selinux: validate primary symbol count when loading policy
+Date: Tue,  8 Dec 2026 05:48:59 +0900
+Message-ID: <179667071635.365795.6134294516477600043@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,501 +87,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Add a KUnit suite for hfs_bnode_write(), hfs_bnode_clear(),
-hfs_bnode_copy() and hfs_bnode_move() (along with the u8/u16 and read
-helpers) on standard 512-byte HFS b-tree nodes.
+policydb_read() trusts each symbol table's primary count independently
+of its serialized entries. A malformed policy can therefore request
+oversized policy index arrays and trigger allocator warnings.
 
-Because multiple 512-byte HFS nodes share a single page at different
-page_offset values, each test places its node at a non-zero page_offset
-and fills the rest of the page with a guard byte, checking after each
-operation that both the node contents match expectations and the
-surrounding regions of the page are untouched.  The suite covers normal
-ranges, overlapping and disjoint moves, copies between nodes on separate
-pages and on the same page, length clamping at node_size, out-of-range
-offsets and zero-length requests.
+Bound each count by the remaining policy size where the format guarantees
+at least a u32 of serialized data for every primary value. Exempt the type
+table before POLICYDB_VERSION_AVTAB because type attributes contribute to
+nprim but only version 20 and later serialize a type-attribute bitmap for
+every value. Exempt the role table at every version because role attributes
+contribute to nprim but are never serialized in kernel policies.
 
-Export the helpers with EXPORT_SYMBOL_IF_KUNIT(), as the existing HFS
-tests do for string.c and inode.c.
+Since class values are represented by u16, also reject a class primary
+count above U16_MAX before it reaches the later GFP_ATOMIC class-array
+allocation.
 
-Found and written with an LLM coding assistant.
+The input-size bound can still permit large arrays when the policy contains
+padding. Allocate the bounded policy index arrays with kvzalloc and
+__GFP_NOWARN, allowing an unreasonable request to fail quietly without
+requiring physically contiguous memory. Keep role_val_to_struct on kzalloc
+because role counts cannot be bounded by the policy size; this preserves
+the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
 
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-Notes:
-Based on hfs/for-next (a2c27efbbd43); applies cleanly on top of
-[PATCH v2] hfs: reject b-tree node sizes other than 512 bytes as well.
+Changes in v7:
+- Add __GFP_NOWARN to the level_val_to_struct allocation, as pointed out
+  by Stephen Smalley.
+- Link: https://lore.kernel.org/all/CAEjxPJ616H4d7kzWYRzKBc8UK=QKuX8xXaxKgSCGLsjYj7Smyw@mail.gmail.com/
 
-Tested with KUnit on UML with CONFIG_KASAN=3Dy (kunit.py run --kunitconfig=
-=3Dfs/hfs
---kconfig_add CONFIG_KASAN=3Dy 'hfs*'): all 20 tests pass (hfs_string 3/3,
-hfs_time 13/13, hfs_bnode 4/4), W=3D1 clean on fs/hfs/.
+Changes in v6:
+- Keep role_val_to_struct on kzalloc so an unbounded role count fails
+  before the two role index arrays can consume gigabytes. This addresses
+  the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-252154@kernel.org/
 
- fs/hfs/Makefile     |   2 +-
- fs/hfs/bnode.c      |  10 ++
- fs/hfs/bnode_test.c | 345 ++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 356 insertions(+), 1 deletion(-)
- create mode 100644 fs/hfs/bnode_test.c
+Changes in v5:
+- Set rc to -EINVAL before rejecting an oversized class count. This
+  addresses the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-250600@kernel.org/
 
-diff --git a/fs/hfs/Makefile b/fs/hfs/Makefile
-index be68c5305..c19138944 100644
---- a/fs/hfs/Makefile
-+++ b/fs/hfs/Makefile
-@@ -10,4 +10,4 @@ hfs-objs :=3D bitmap.o bfind.o bnode.o brec.o btree.o \
-             part_tbl.o string.o super.o sysdep.o trans.o
-=20
- # KUnit tests
--obj-$(CONFIG_HFS_KUNIT_TEST) +=3D string_test.o hfs_time_test.o
-+obj-$(CONFIG_HFS_KUNIT_TEST) +=3D string_test.o hfs_time_test.o bnode_test=
-.o
-diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
-index ec1b0189a..1d84e0809 100644
---- a/fs/hfs/bnode.c
-+++ b/fs/hfs/bnode.c
-@@ -12,6 +12,7 @@
- #include <linux/pagemap.h>
- #include <linux/slab.h>
- #include <linux/swap.h>
-+#include <kunit/visibility.h>
-=20
- #include "btree.h"
-=20
-@@ -54,6 +55,7 @@ void hfs_bnode_read(struct hfs_bnode *node, void *buf, u3=
-2 off, u32 len)
- 		off =3D 0; /* page offset only applies to the first page */
+Changes in v4:
+- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
+  Smalley's correction:
+  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
+- Exclude role counts from the size bound after Stephen pointed out a
+  valid small v35 policy with two concrete roles and 1024 role attributes.
+- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
+  review Stephen pointed to:
+  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
+
+Changes in v3:
+- Preserve valid v15-v19 policies whose type attributes are counted but not
+  serialized (Sashiko review).
+- Use non-contiguous, warning-suppressed allocations for policy index arrays
+  that a padded image can still make large (Sashiko review).
+- Rebase onto selinux next.
+
+Changes in v2:
+- Bound nprim by the remaining policy image instead of comparing it with
+  nel, as suggested by the Sashiko review.
+- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
+  and secilc, as requested by Stephen Smalley.
+
+v5: https://lore.kernel.org/all/179643369147.1996725.5532974391711154788@skku.edu/
+v4: https://lore.kernel.org/all/179641334208.1696188.13639506462697032325@skku.edu/
+v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
+v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
+v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The patch was tested in KVM with valid v15, v23, and v35 policies, the
+v35 role-attribute case, the original malformed policy, and an unbounded
+role count. The unbounded role count fails without allocating the two
+gigabyte-sized role index arrays.
+
+A reproducer is available on request.
+
+
+ security/selinux/ss/conditional.c | 16 ++++++-----
+ security/selinux/ss/policydb.c    | 45 +++++++++++++++++++++++--------
+ 2 files changed, 43 insertions(+), 18 deletions(-)
+
+diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
+index b517e31959f5..3cff01927016 100644
+--- a/security/selinux/ss/conditional.c
++++ b/security/selinux/ss/conditional.c
+@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
+ 
+ void cond_policydb_destroy(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
++	kvfree(p->bool_val_to_struct);
+ 	avtab_destroy(&p->te_cond_avtab);
+ 	cond_list_destroy(p);
+ }
+ 
+ int cond_init_bool_indexes(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
+-	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
+-					     p->p_bools.nprim);
++	kvfree(p->bool_val_to_struct);
++	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
++					      p->p_bools.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->bool_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
+ 	struct cond_bool_datum **cond_bool_array;
+ 	int rc;
+ 
+-	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
+-				       orig->p_bools.nprim);
++	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
++					orig->p_bools.nprim,
++					GFP_KERNEL | __GFP_NOWARN);
+ 	if (!cond_bool_array)
+ 		return -ENOMEM;
+ 
+ 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
+ 			       cond_bools_copy, cond_bools_destroy, NULL);
+ 	if (rc) {
+-		kfree(cond_bool_array);
++		kvfree(cond_bool_array);
+ 		return -ENOMEM;
  	}
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read);
-=20
- u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off)
- {
-@@ -62,6 +64,7 @@ u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off)
- 	hfs_bnode_read(node, &data, off, 2);
- 	return be16_to_cpu(data);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read_u16);
-=20
- u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
- {
-@@ -70,6 +73,7 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
- 	hfs_bnode_read(node, &data, off, 1);
- 	return data;
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read_u8);
-=20
- void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off)
- {
-@@ -116,6 +120,7 @@ void hfs_bnode_write(struct hfs_bnode *node, void *buf,=
- u32 off, u32 len)
- 	memcpy_to_page(page, off, buf, len);
- 	set_page_dirty(page);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write);
-=20
- void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data)
- {
-@@ -123,12 +128,14 @@ void hfs_bnode_write_u16(struct hfs_bnode *node, u32 =
-off, u16 data)
- 	// optimize later...
- 	hfs_bnode_write(node, &v, off, 2);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write_u16);
-=20
- void hfs_bnode_write_u8(struct hfs_bnode *node, u32 off, u8 data)
- {
- 	// optimize later...
- 	hfs_bnode_write(node, &data, off, 1);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write_u8);
-=20
- void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len)
- {
-@@ -154,6 +161,7 @@ void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u=
-32 len)
- 	memzero_page(page, off, len);
- 	set_page_dirty(page);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_clear);
-=20
- void hfs_bnode_copy(struct hfs_bnode *dst_node, u32 dst,
- 		    struct hfs_bnode *src_node, u32 src, u32 len)
-@@ -175,6 +183,7 @@ void hfs_bnode_copy(struct hfs_bnode *dst_node, u32 dst,
- 	memcpy_page(dst_page, dst, src_page, src, len);
- 	set_page_dirty(dst_page);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_copy);
-=20
- void hfs_bnode_move(struct hfs_bnode *node, u32 dst, u32 src, u32 len)
- {
-@@ -196,6 +205,7 @@ void hfs_bnode_move(struct hfs_bnode *node, u32 dst, u3=
-2 src, u32 len)
- 	kunmap_local(ptr);
- 	set_page_dirty(page);
- }
-+EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_move);
-=20
- void hfs_bnode_dump(struct hfs_bnode *node)
- {
-diff --git a/fs/hfs/bnode_test.c b/fs/hfs/bnode_test.c
-new file mode 100644
-index 000000000..b5253835c
---- /dev/null
-+++ b/fs/hfs/bnode_test.c
-@@ -0,0 +1,345 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for HFS b-tree node operations
-+ *
-+ * HFS b-tree nodes are always 512 bytes and multiple nodes share a single
-+ * memory page at different page_offset values.  The tests place each test
-+ * node at a non-zero page_offset and fill the rest of the page with a gua=
-rd
-+ * byte, verifying that reads, writes, clears, copies and moves stay within
-+ * the node's 512-byte slice and leave neighboring regions untouched.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/gfp.h>
-+#include <linux/highmem.h>
-+#include <linux/mm.h>
-+#include <linux/overflow.h>
-+#include <linux/string.h>
-+#include "btree.h"
-+
-+#define TEST_NODE_SIZE		512
-+#define TEST_GUARD_BYTE		0xa5
-+
-+static void hfs_bnode_test_free_page(void *data)
-+{
-+	__free_page(data);
-+}
-+
-+static struct hfs_btree *hfs_bnode_test_tree(struct kunit *test)
-+{
-+	struct hfs_btree *tree;
-+
-+	tree =3D kunit_kzalloc(test, sizeof(*tree), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, tree);
-+	tree->node_size =3D TEST_NODE_SIZE;
-+	tree->pages_per_bnode =3D 1;
-+
-+	return tree;
-+}
-+
-+static struct page *hfs_bnode_test_alloc_page(struct kunit *test)
-+{
-+	struct page *page;
-+	void *p;
-+
-+	page =3D alloc_page(GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, page);
-+	KUNIT_ASSERT_EQ(test, 0,
-+			kunit_add_action_or_reset(test,
-+						  hfs_bnode_test_free_page,
-+						  page));
-+
-+	p =3D kmap_local_page(page);
-+	memset(p, TEST_GUARD_BYTE, PAGE_SIZE);
-+	kunmap_local(p);
-+
-+	return page;
-+}
-+
-+static struct hfs_bnode *hfs_bnode_test_init_node(struct kunit *test,
-+						  struct hfs_btree *tree,
-+						  struct page *page,
-+						  unsigned int page_offset)
-+{
-+	struct hfs_bnode *node;
-+
-+	KUNIT_ASSERT_LE(test, page_offset + TEST_NODE_SIZE, PAGE_SIZE);
-+
-+	node =3D kunit_kzalloc(test, struct_size(node, page, 1), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, node);
-+	node->tree =3D tree;
-+	node->page_offset =3D page_offset;
-+	node->page[0] =3D page;
-+	memzero_page(page, page_offset, TEST_NODE_SIZE);
-+
-+	return node;
-+}
-+
-+/* Offset of the first byte that differs, or @len */
-+static u32 hfs_bnode_test_diff(const u8 *a, const u8 *b, u32 len)
-+{
-+	u32 i;
-+
-+	for (i =3D 0; i < len; i++)
-+		if (a[i] !=3D b[i])
-+			break;
-+
-+	return i;
-+}
-+
-+static void hfs_bnode_test_check_guard(struct kunit *test, struct page *pa=
-ge,
-+				       unsigned int start, unsigned int len)
-+{
-+	const u8 *p, *bad;
-+
-+	if (!len)
-+		return;
-+
-+	p =3D kmap_local_page(page);
-+	bad =3D memchr_inv(p + start, TEST_GUARD_BYTE, len);
-+	KUNIT_EXPECT_NULL_MSG(test, bad,
-+			      "guard byte modified at page offset %td",
-+			      bad ? bad - p : 0);
-+	kunmap_local(p);
-+}
-+
-+static void hfs_bnode_test_check_node(struct kunit *test,
-+				      struct hfs_bnode *node,
-+				      const u8 *expected)
-+{
-+	u8 buf[TEST_NODE_SIZE];
-+	u32 diff;
-+
-+	memcpy_from_page(buf, node->page[0], node->page_offset, TEST_NODE_SIZE);
-+	diff =3D hfs_bnode_test_diff(buf, expected, TEST_NODE_SIZE);
-+	KUNIT_EXPECT_EQ_MSG(test, diff, TEST_NODE_SIZE,
-+			    "node contents differ at offset %u", diff);
-+}
-+
-+/* Check node contents and that the rest of the shared page is untouched */
-+static void hfs_bnode_test_check(struct kunit *test, struct hfs_bnode *nod=
-e,
-+				 const u8 *expected)
-+{
-+	unsigned int end =3D node->page_offset + TEST_NODE_SIZE;
-+
-+	hfs_bnode_test_check_node(test, node, expected);
-+	hfs_bnode_test_check_guard(test, node->page[0], 0, node->page_offset);
-+	hfs_bnode_test_check_guard(test, node->page[0], end, PAGE_SIZE - end);
-+}
-+
-+static u8 *hfs_bnode_test_pattern(struct kunit *test, u32 size, u8 seed)
-+{
-+	u8 *buf;
-+	u32 i;
-+
-+	buf =3D kunit_kmalloc(test, size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	for (i =3D 0; i < size; i++)
-+		buf[i] =3D seed + i * 7 + (i >> 8);
-+
-+	return buf;
-+}
-+
-+static void hfs_bnode_write_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct page *page =3D hfs_bnode_test_alloc_page(test);
-+	struct hfs_bnode *node;
-+	const struct { u32 off, len; } ranges[] =3D {
-+		{ 0, sizeof(struct hfs_bnode_desc) },
-+		{ 14, 100 },
-+		{ 250, 128 },
-+		{ TEST_NODE_SIZE - 6, 6 },
-+	};
-+	u8 *expected, *data, *buf;
-+	u32 i;
-+
-+	node =3D hfs_bnode_test_init_node(test, tree, page, TEST_NODE_SIZE);
-+
-+	expected =3D kunit_kzalloc(test, TEST_NODE_SIZE, GFP_KERNEL);
-+	buf =3D kunit_kzalloc(test, TEST_NODE_SIZE, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, expected);
-+	KUNIT_ASSERT_NOT_NULL(test, buf);
-+	data =3D hfs_bnode_test_pattern(test, TEST_NODE_SIZE, 0x11);
-+
-+	for (i =3D 0; i < ARRAY_SIZE(ranges); i++) {
-+		hfs_bnode_write(node, data, ranges[i].off, ranges[i].len);
-+		memcpy(expected + ranges[i].off, data, ranges[i].len);
-+
-+		hfs_bnode_read(node, buf, ranges[i].off, ranges[i].len);
-+		KUNIT_EXPECT_MEMEQ_MSG(test, buf, data, ranges[i].len,
-+				       "read back at offset %u", ranges[i].off);
-+	}
-+
-+	/* record offset at the end of the node and single-byte helper */
-+	hfs_bnode_write_u16(node, TEST_NODE_SIZE - 2, 0x1234);
-+	expected[TEST_NODE_SIZE - 2] =3D 0x12;
-+	expected[TEST_NODE_SIZE - 1] =3D 0x34;
-+	KUNIT_EXPECT_EQ(test, 0x1234,
-+			hfs_bnode_read_u16(node, TEST_NODE_SIZE - 2));
-+
-+	hfs_bnode_write_u8(node, 8, 0xab);
-+	expected[8] =3D 0xab;
-+	KUNIT_EXPECT_EQ(test, 0xab, hfs_bnode_read_u8(node, 8));
-+
-+	/* write past the end of the node must clamp and leave guard bytes */
-+	hfs_bnode_write(node, data, TEST_NODE_SIZE - 4, 16);
-+	memcpy(expected + TEST_NODE_SIZE - 4, data, 4);
-+
-+	/* out-of-range offset and zero-length writes are no-ops */
-+	hfs_bnode_write(node, data, TEST_NODE_SIZE, 4);
-+	hfs_bnode_write(node, data, 0, 0);
-+
-+	hfs_bnode_test_check(test, node, expected);
-+}
-+
-+static void hfs_bnode_clear_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct page *page =3D hfs_bnode_test_alloc_page(test);
-+	struct hfs_bnode *node;
-+	u8 *expected;
-+
-+	node =3D hfs_bnode_test_init_node(test, tree, page, TEST_NODE_SIZE * 2);
-+	expected =3D hfs_bnode_test_pattern(test, TEST_NODE_SIZE, 0x5a);
-+	hfs_bnode_write(node, expected, 0, TEST_NODE_SIZE);
-+	hfs_bnode_test_check(test, node, expected);
-+
-+	hfs_bnode_clear(node, 14, 20);
-+	memset(expected + 14, 0, 20);
-+	hfs_bnode_test_check(test, node, expected);
-+
-+	/* clear past the end of the node clamps to node_size */
-+	hfs_bnode_clear(node, TEST_NODE_SIZE - 8, 32);
-+	memset(expected + TEST_NODE_SIZE - 8, 0, 8);
-+	hfs_bnode_test_check(test, node, expected);
-+
-+	/* out-of-range offset and zero-length clears are no-ops */
-+	hfs_bnode_clear(node, TEST_NODE_SIZE, 8);
-+	hfs_bnode_clear(node, 0, 0);
-+	hfs_bnode_test_check(test, node, expected);
-+
-+	/* what hfs_bnode_put() does for a deleted node */
-+	hfs_bnode_clear(node, 0, TEST_NODE_SIZE);
-+	memset(expected, 0, TEST_NODE_SIZE);
-+	hfs_bnode_test_check(test, node, expected);
-+}
-+
-+static void hfs_bnode_copy_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct page *src_page =3D hfs_bnode_test_alloc_page(test);
-+	struct page *dst_page =3D hfs_bnode_test_alloc_page(test);
-+	struct page *shared_page =3D hfs_bnode_test_alloc_page(test);
-+	struct hfs_bnode *src, *dst, *shared_a, *shared_b;
-+	const struct { u32 dst, src, len; } copies[] =3D {
-+		{ 14, 20, 100 },
-+		{ TEST_NODE_SIZE - 64, 10, 64 },
-+		{ 3, 5, TEST_NODE_SIZE - 8 },
-+		/* clamped to destination end */
-+		{ TEST_NODE_SIZE - 10, 0, 32 },
-+		/* clamped to source end */
-+		{ 0, TEST_NODE_SIZE - 12, 32 },
-+		/* zero-length no-op */
-+		{ 0, 0, 0 },
-+	};
-+	u8 *data, *expected;
-+	u32 i, eff_len;
-+
-+	src =3D hfs_bnode_test_init_node(test, tree, src_page, TEST_NODE_SIZE);
-+	dst =3D hfs_bnode_test_init_node(test, tree, dst_page,
-+				       TEST_NODE_SIZE * 3);
-+
-+	data =3D hfs_bnode_test_pattern(test, TEST_NODE_SIZE, 0x21);
-+	hfs_bnode_write(src, data, 0, TEST_NODE_SIZE);
-+	hfs_bnode_test_check(test, src, data);
-+
-+	expected =3D kunit_kzalloc(test, TEST_NODE_SIZE, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, expected);
-+	for (i =3D 0; i < ARRAY_SIZE(copies); i++) {
-+		hfs_bnode_copy(dst, copies[i].dst, src, copies[i].src,
-+			       copies[i].len);
-+		eff_len =3D min(copies[i].len, TEST_NODE_SIZE - copies[i].src);
-+		eff_len =3D min(eff_len, TEST_NODE_SIZE - copies[i].dst);
-+		if (eff_len)
-+			memcpy(expected + copies[i].dst,
-+			       data + copies[i].src, eff_len);
-+		hfs_bnode_test_check(test, dst, expected);
-+	}
-+	hfs_bnode_test_check(test, src, data);
-+
-+	/* copy between two 512-byte nodes sharing the same page */
-+	shared_a =3D hfs_bnode_test_init_node(test, tree, shared_page,
-+					    TEST_NODE_SIZE);
-+	shared_b =3D hfs_bnode_test_init_node(test, tree, shared_page,
-+					    TEST_NODE_SIZE * 3);
-+	hfs_bnode_write(shared_a, data, 0, TEST_NODE_SIZE);
-+	hfs_bnode_copy(shared_b, 0, shared_a, 0, TEST_NODE_SIZE);
-+
-+	hfs_bnode_test_check_node(test, shared_a, data);
-+	hfs_bnode_test_check_node(test, shared_b, data);
-+	hfs_bnode_test_check_guard(test, shared_page, 0, TEST_NODE_SIZE);
-+	hfs_bnode_test_check_guard(test, shared_page, TEST_NODE_SIZE * 2,
-+				   TEST_NODE_SIZE);
-+	hfs_bnode_test_check_guard(test, shared_page, TEST_NODE_SIZE * 4,
-+				   PAGE_SIZE - TEST_NODE_SIZE * 4);
-+}
-+
-+static void hfs_bnode_move_test(struct kunit *test)
-+{
-+	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
-+	struct page *page =3D hfs_bnode_test_alloc_page(test);
-+	struct hfs_bnode *node;
-+	const struct { u32 dst, src, len; } moves[] =3D {
-+		/* overlapping, towards the end (hfs_brec_insert()) */
-+		{ 102, 100, TEST_NODE_SIZE - 200 },
-+		{ 260, 250, 120 },
-+		/* overlapping, towards the start (hfs_brec_remove()) */
-+		{ 100, 102, TEST_NODE_SIZE - 200 },
-+		{ 250, 260, 120 },
-+		/* disjoint */
-+		{ 260, 14, 200 },
-+		{ 14, 260, 200 },
-+		/* small move */
-+		{ 16, 14, 2 },
-+		/* clamped to node end */
-+		{ TEST_NODE_SIZE - 10, 0, 32 },
-+		/* zero-length no-op */
-+		{ 0, 10, 0 },
-+	};
-+	u8 *expected;
-+	u32 i, eff_len;
-+
-+	node =3D hfs_bnode_test_init_node(test, tree, page, TEST_NODE_SIZE);
-+	expected =3D hfs_bnode_test_pattern(test, TEST_NODE_SIZE, 0x37);
-+	hfs_bnode_write(node, expected, 0, TEST_NODE_SIZE);
-+
-+	for (i =3D 0; i < ARRAY_SIZE(moves); i++) {
-+		hfs_bnode_move(node, moves[i].dst, moves[i].src, moves[i].len);
-+		eff_len =3D min(moves[i].len, TEST_NODE_SIZE - moves[i].src);
-+		eff_len =3D min(eff_len, TEST_NODE_SIZE - moves[i].dst);
-+		if (eff_len)
-+			memmove(expected + moves[i].dst,
-+				expected + moves[i].src, eff_len);
-+		hfs_bnode_test_check(test, node, expected);
-+	}
-+}
-+
-+static struct kunit_case hfs_bnode_test_cases[] =3D {
-+	KUNIT_CASE(hfs_bnode_write_test),
-+	KUNIT_CASE(hfs_bnode_clear_test),
-+	KUNIT_CASE(hfs_bnode_copy_test),
-+	KUNIT_CASE(hfs_bnode_move_test),
-+	{}
-+};
-+
-+static struct kunit_suite hfs_bnode_test_suite =3D {
-+	.name =3D "hfs_bnode",
-+	.test_cases =3D hfs_bnode_test_cases,
-+};
-+
-+kunit_test_suite(hfs_bnode_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for HFS b-tree node operations");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-
-base-commit: a2c27efbbd43d2e3756860ebd1bf891d7481f2c5
---=20
-2.53.0
-
+ 
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
+index 1849505e97f8..26558ca5f337 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -831,28 +831,33 @@ static int policydb_index(struct policydb *p)
+ 
+ 	symtab_hash_eval(p->symtab);
+ 
+-	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
+-					      p->p_classes.nprim);
++	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
++					       p->p_classes.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->class_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
+-					     p->p_roles.nprim);
++					     p->p_roles.nprim,
++					     GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->role_val_to_struct)
+ 		return -ENOMEM;
+ 
+-	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
+-					     p->p_users.nprim);
++	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
++					      p->p_users.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->user_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
+-					      p->p_types.nprim);
++					      p->p_types.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->level_val_to_struct = kvzalloc_objs(*p->level_val_to_struct,
+-					       p->p_levels.nprim);
++					       p->p_levels.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->level_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -862,7 +867,8 @@ static int policydb_index(struct policydb *p)
+ 
+ 	for (i = 0; i < SYM_NUM; i++) {
+ 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
+-						 sizeof(char *), GFP_KERNEL);
++						 sizeof(char *),
++						 GFP_KERNEL | __GFP_NOWARN);
+ 		if (!p->sym_val_to_name[i])
+ 			return -ENOMEM;
+ 
+@@ -943,9 +949,9 @@ void policydb_destroy(struct policydb *p)
+ 	for (i = 0; i < SYM_NUM; i++)
+ 		kvfree(p->sym_val_to_name[i]);
+ 
+-	kfree(p->class_val_to_struct);
++	kvfree(p->class_val_to_struct);
+ 	kfree(p->role_val_to_struct);
+-	kfree(p->user_val_to_struct);
++	kvfree(p->user_val_to_struct);
+ 	kvfree(p->type_val_to_struct);
+ 	kvfree(p->level_val_to_struct);
+ 
+@@ -3016,6 +3022,22 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 			goto bad;
+ 		nprim = le32_to_cpu(buf[0]);
+ 		nel = le32_to_cpu(buf[1]);
++		if (i == SYM_CLASSES && nprim > U16_MAX) {
++			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
++			       nprim);
++			rc = -EINVAL;
++			goto bad;
++		}
++		if (i != SYM_ROLES &&
++		    (i != SYM_TYPES ||
++		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
++			rc = size_check(sizeof(u32), nprim, fp);
++			if (rc) {
++				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
++				       i, nprim);
++				goto bad;
++			}
++		}
+ 
+ 		/* every read_f() implementation reads at least 128 bytes
+ 		 * for any valid entry
+@@ -3185,7 +3207,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 
+ 	rc = -ENOMEM;
+ 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
+-					       p->p_types.nprim);
++					       p->p_types.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_attr_map_array)
+ 		goto bad;
+ 
+-- 
+2.43.0
 
