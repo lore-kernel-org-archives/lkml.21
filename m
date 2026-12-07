@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633701;
-	b=3bDaigahq/lVQKany7won6i9HPtWwwVmltSIwMprOtBVFF0/6R+BMGIFrjvZ/9Y9EVGV
-	 LaDT2NWFkOfZYMtYWvglswtPxSswaxaxHsNAEJOcf0p4ks7CzPRVP7P1WcCZxtpQYhtX1
-	 IZzojtxQnsSSByBIR0JdfMVRUUm+hJpIV9O54deiGZix7vRq32i70uUsgZa/xBoBU3VN9
-	 0yCbqF92NJXMs4GaNb2dcG9UIzqYgwNiblTCo/OdoKccpRIyrFswKlk0W0aufgfzT/ZXg
-	 NB/m7vj3yg8GN1ozBNvl4O8zhqtygrXYiEdV0rLfQ6JhBmMlB50+C0aJAjL7oBZfCvQ==
+	t=1796633708;
+	b=2uSbqBcNnWeHh1dl8OBBgncaP1KlBK7g4RSFeuXUkAYlCAFG7CQ89FpmRRqp5vzWfDzp
+	 tbtGHerWOF+EKoHv70f5y7bicsrQnboo8iI5Xty2eAveZgbHypUBkL2UukXY4MIOYZ2FI
+	 OT1qmLfgD7U7qXW3/hV1qgcimZSHI1PH8IGOsaRgYklXHmxNWX51eYLZfbO4CeMPQVejY
+	 joJmduJt+rcbV3GXxiYEsvG4pkCuYbqZh15CpbJgNsU8nyLVAQEtuiR1YEovRqJetPhLV
+	 qoqSPXhH91k3SeoyrXIWeDffPM+NzJG1CijJ5BvQ041pFGahmygJ9jhODHHBencmGbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633701;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633708;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Xs/7cheoHUndEhYYYmAFT6cd+ss7/3GDMjvRXXtxmjM=;
-	b=F20g17mgxcwFO67hDYMAEhcMkncZwOPJJ7eLL9wvzAX1AUaT1qPSIYylc9jopLnT7NTU
-	 y7b+w/oxHSPFKgkiJHnhol9KCGa18hInaG05o6xNCM/62xnC4rsHY4NWCdq6qb/Z4HufL
-	 x5ZxNdJY6jkofOF+wPIp3SOGKqPM0Q8vITw5cRDxaRmhHFIzOfsiNTgvZwnvTW3QAZZu8
-	 0Ai18Cvo+0DiqM6hEhs4gSYSTT8PKa0gFZ64QA2Lb29b6bMpAelQZNsStIkZWD50WeI0Q
-	 XcAgHfxl0gT2r9PyXbp/O+Bd5ngpvVA/MtN28AyYpoc1S3BLw+mBbnqlxaNx8vNlfLw==
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=IJI4jwk7IAfVLYjO6jdFrDkFHnoBZ4o5H0iVw8h5ckM=;
+	b=QxVI+Nf/6f5fpyPdwiqVuTElk6bQGU2p5TMqH6SW/ZkbbD1fc16L1T2KSDOL/WXMQxq2
+	 0tngDk9MjAZHU9w7WhxmVGIxKE7rsEodW/S9uviK5oHQcZ69eO5bA8PJ9u+CRN5HhsxZr
+	 0koQ0yRQFhHylBuSrcACdlpBAt52ee6lpIiUdGJewpUmorD9gv8x7OCn+0Qq1T1UcdxNj
+	 1CHWzFeIo6tDU0j2oYZ0WJRLJOpuEBf3TdqTnFtWaICX40GWV6wxyyxPuD44gEGR7IS0N
+	 ib454reSCayzKtG6kBtOpNSuhYnjZb/bTMPs4S0GHDx0MSM0Jv3Lg2xadw+GAL3Jc3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FsaLHil7;
-	arc=none smtp.remote-ip=95.215.58.40
-Received: from mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=AsmH6zfF;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=OJ2LwV2f;
+	arc=none smtp.remote-ip=148.163.156.19
+Received: from mx0a-00230701.pphosted.com (mx0a-00230701.pphosted.com [148.163.156.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7109C606A339
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7109C606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7113B606A326;
+	Mon,  7 Dec 2026 08:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7113B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FsaLHil7
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=y2qu9GCsJIrUxdYzqp2sHqrzhWVH8eCKbU9E+0i8U0k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796633698; v=1; x=1797238498;
- b=FsaLHil7IQIJ2Db8bn/VjMr3ZiuiP5Xvs9OKTuClfBPjtvA3708fCkg+XypkQP5ZcOUK69no
- latEpHViF7NTHANbjRX4omsNV4ZKaAeHKGaA1j2mZhti+d85dcf4EAUDpn04zhrKNM3WpyXzbgg
- vKOzcuWj9a21uSaDhJLx/VQ0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9bc3842a7ec2c5df;
-	Mon, 07 Dec 2026 08:54:58 +0000
-X-Mizu-Trace-ID: 9bc3842a7ec2c5df
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Martijn Bogaard <martijnbogaard@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/3] KVM: arm64: Remove map_donated_memory_noclear()
-Date: Mon,  7 Dec 2026 08:54:55 +0000
-Message-ID: <20261207085456.3756860-3-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207085456.3756860-1-fuad.tabba@linux.dev>
-References: <20261207085456.3756860-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=AsmH6zfF;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=OJ2LwV2f
+Received: from pps.filterd (m0297266.ppops.net [127.0.0.1])
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76iJ3W1673224;
+	Mon, 7 Dec 2026 00:54:49 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pfptdkimsnps; bh=IJI4jwk7
+	IAfVLYjO6jdFrDkFHnoBZ4o5H0iVw8h5ckM=; b=AsmH6zfFyzEyCEy/WpyKtTr2
+	YFD947fXIrwfpeCzZl+UH5b7yce/RcxAlUd9Z3nyafxWC/YpyxTp1x/d+taRia4Q
+	xHnUzJB6OTBPud7BdLFI6ruz6OoNjnlMYsgi/NnBKXNb2WQfrODre6S6W1k7lsnK
+	zFJ+oSut/wz0nsr9j3tiE077jRD90EkqSVkJ9fE0sNh5WpY6n4/7Ix2BnTabudxF
+	fRNc0UZNKZo4FBtkNu+J42SN+ACOvlrUsF8N6T31KIK9m0Q/w4uiYJIDA3dUu7CK
+	dEvTGgrNm3tS83j5lB0+txA8j/z4UgzPzgqSAiC+BbqNL6mQs5xltqcN9uVdUQ==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jcjr9qsuw-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 00:54:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796633689; bh=nv5ICnvIA6AOMuQDLxjRaTnWtsO52cESXGG8KDOqc+0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=OJ2LwV2fCbtBv5yn8xL9c/dMQddDA7cT/Jjf1+HztA3UnG9dk9fHjiZS/NRItUDP+
+	 DUrWoqZAjgEm0L/BL5u8QQavJv1voktSndbtHjgXGRraVMBVmUYSeBNX19z2PMgSax
+	 w5y4vHcm5RZNY9VwrhXv3NQrFiFwiv8cpaMsfVnYvCvNzYfajrlIlWWYWtjib6P4pJ
+	 MuMl6Ek+M5Ck7KcIjRXlUoEZBElBXfaZ270qCzzH6F/SJFAhfByT5VNTUYnW1JX06n
+	 xYkm/I/5ogpyx9TgX0JRKuzLTpC/mWNdxk5Cmw+0Bfw4Nuac505G/fGWTr5n+7jHe3
+	 sZl4UDosCi9Sg==
+Received: from mailhost.synopsys.com (eudc-mailhost2.synopsys.com [10.213.161.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id B0BE44015C;
+	Mon,  7 Dec 2026 08:54:48 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 133D1C0169;
+	Mon,  7 Dec 2026 08:54:43 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+To: robh@kernel.org
+Cc: broonie@kernel.org, linux-spi@vger.kernel.org,
+        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
+        Siddhant.Kumar@synopsys.com, Nelson.Costa@synopsys.com,
+        Jose.Abreu@synopsys.com,
+        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller binding
+Date: Mon,  7 Dec 2026 14:24:32 +0530
+Message-Id: <20261207085432.190061-1-prakriti@synopsys.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130164106.GA872464-robh@kernel.org>
+References: <cover.1795683279.git.prakriti@synopsys.com> <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com> <20261130164106.GA872464-robh@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,79 +102,116 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=QbHzLcbv c=1 sm=1 tr=0 ts=6b167459 cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
+ a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=tU_645BZ7FZt8VqRJtHG:22 a=Wo6YDfOMAEstGd-0DxeT:22 a=_5PH19BeZJYteW030sUA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX51Ypny1jatk0
+ Bycd+C0dyZWtFUtxGMnWsmBpiPGcVWuYNhHYAS6PBNiRwWkeAZsTuWpQTcgr3twAPavJ+q/197S
+ c6TXCCiKx6qqvr+dexSfimMXzhI63/U=
+X-Proofpoint-ORIG-GUID: uRazhyHT0YTSt0FnV-oybXRAGQPbGkoJ
+X-Proofpoint-GUID: uRazhyHT0YTSt0FnV-oybXRAGQPbGkoJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXz0NFbXn9mbtv
+ QKzw1llp9adRr/sfKCiozbYF1LSXX/HVpFOofCEVynYtPcXuwKXzogPRwdstJz3mwGTyIEOnHkZ
+ DpFVd4P1BQvLFfPFBF9qBwcoRfuwjFofDeyLs5Y4MUAqo0KLkpmMKQyAa5+p2SvrrKwH/gtRnaA
+ rh1qcnXejTwc/sP/LWxg1S9+uL32qbSr0YVNjAdI+7zv0DlN+2qs2IVXqbCYaV1cdF//EA0zL9a
+ 1XLnLWIimaik5LJenbUJjqoxUrOD7vfKdVMblobfmH4ISl0Lk10xZldPfTrR7v5L996OD48XX/z
+ WRftHcqQQegfFIvRoMtAO8gGDPQ96HbMx9RUg3w+gOgxwRNUJrMrowNq7ynWMXXNaK5UxPiWcw2
+ u+c9ydtsPjseNM71TTnmzn0HuoknBqFqcvucqyhBfvj7n5E6zXblzZKxRNldPayK3It0Wjo4/d7
+ 6a1wHjJ9SuIzkW0Q+wQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 lowpriorityscore=0 clxscore=1015
+ phishscore=0 priorityscore=1501 impostorscore=0 spamscore=0 malwarescore=0
+ adultscore=0 suspectscore=0 bulkscore=0 classifier=typeunknown authscore=0
+ authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612070025
 
-map_donated_memory_noclear() translates and donates the PGD for
-__pkvm_init_vm(), its only caller. Its page-alignment test is covered
-by the PGD alignment check that runs before it.
+Hi Rob,
 
-Remove it. Translate pgd_hva first, so that the alignment check tests
-the translated pointer rather than cast a __kern one, and donate the
-PGD from __pkvm_init_vm() itself. A failed donation now returns the
-error from __pkvm_host_donate_hyp() rather than -ENOMEM.
+Thanks for the review. All points are addressed in v3.
 
-Suggested-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- arch/arm64/kvm/hyp/nvhe/pkvm.c | 25 +++++--------------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+On Mon, Nov 30, 2026 at 10:41:06AM -0600, Rob Herring wrote:
+> > +description: |
+>
+> No need for '|' here.
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-index 03e530e15b4a2..4d2b9b4c678a4 100644
---- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
-+++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-@@ -748,20 +748,6 @@ static size_t pkvm_get_hyp_vm_size(unsigned int nr_vcpus)
- 		size_mul(sizeof(struct pkvm_hyp_vcpu *), nr_vcpus));
- }
- 
--static void *map_donated_memory_noclear(void __kern *host_va, size_t size)
--{
--	void *va = kern_hyp_va_host(host_va);
--
--	if (!PAGE_ALIGNED(va))
--		return NULL;
--
--	if (__pkvm_host_donate_hyp(hyp_virt_to_pfn(va),
--				   PAGE_ALIGN(size) >> PAGE_SHIFT))
--		return NULL;
--
--	return va;
--}
--
- static void __unmap_donated_memory(void *va, size_t size)
- {
- 	kvm_flush_dcache_to_poc(va, size);
-@@ -903,7 +889,7 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 	size_t vm_size, pgd_size;
- 	unsigned int nr_vcpus;
- 	pkvm_handle_t handle;
--	void *pgd = NULL;
-+	void *pgd;
- 	int ret;
- 
- 	ret = hyp_pin_shared_mem(host_kvm, host_kvm + 1);
-@@ -924,7 +910,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 
- 	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
- 	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
--	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
-+	pgd = kern_hyp_va_host(pgd_hva);
-+	if (!IS_ALIGNED((unsigned long)pgd, pgd_size)) {
- 		ret = -EINVAL;
- 		goto err_unpin_kvm;
- 	}
-@@ -935,10 +922,8 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
- 		goto err_unpin_kvm;
- 	}
- 
--	ret = -ENOMEM;
--
--	pgd = map_donated_memory_noclear(pgd_hva, pgd_size);
--	if (!pgd)
-+	ret = __pkvm_host_donate_hyp(hyp_virt_to_pfn(pgd), pgd_size >> PAGE_SHIFT);
-+	if (ret)
- 		goto err_free_hyp_vm;
- 
- 	init_pkvm_hyp_vm(host_kvm, hyp_vm, nr_vcpus, handle);
--- 
-2.47.3
+Dropped here and on the other descriptions.
 
+> > +  compatible:
+> > +    const: snps,dwc-ssi-2.02a
+>
+> Is that the only version of the IP?
+>
+> We generally don't allow only a IP compatible because there are
+> typically SoC specific quirks. If there's no SoC (or some FPGA
+> validation platform?) yet, you can do something like:
+>
+> compatible:
+>   items:
+>     - not: {}
+>     - const: snps,dwc-ssi-2.02a
+
+v2.02a is the only version this driver supports. The series was
+validated on an SoC that is not upstream yet, and its compatible will
+come from the SoC.
+
+v3 uses your form. With only "not: {}", though, no example can pass
+dt_binding_check, so I added a Synopsys validation entry for the
+example:
+
+  compatible:
+    oneOf:
+      - items:
+          - not: {}
+            description: SoC-specific compatible
+          - const: snps,dwc-ssi-2.02a
+      - items:
+          - const: snps,fpga-dwc-ssi-2.02a
+          - const: snps,dwc-ssi-2.02a
+
+> I would assume it's either 1 combined or all 4 interrupts, so define the
+> order.
+
+Yes. interrupt-names is now the fixed list rxf, txe, txaf, wsf, and
+the schema requires four interrupts when interrupt-names is present.
+Otherwise a single combined interrupt is used.
+
+> > +  rx-sample-delay-ns:
+> Drop. If this is needed, then it goes in the child nodes.
+
+Dropped from the controller node. The example sets it on the flash
+child node instead.
+
+> > +  snps,xip-enabled:
+> This should be dropped. OS policy as sashiko points out. And you can
+> determine XIP capable by presence of the 2nd reg entry.
+
+Dropped. The driver uses XIP when the xip_mem reg entry is present.
+
+> > +  snps,xip-continuous-mode:
+> That's a property of the flash, not the controller.
+>
+> > +  snps,xip-prefetch-mode:
+> Why would you not want this always?
+
+Both are dropped from the binding. They default to off and can be
+turned on through sysfs, since continuous mode depends on the flash
+and prefetch on the workload.
+
+> > +patternProperties:
+> This is not how this schema is used. Drop.
+>
+> > +      rx-sample-delay-ns:
+> This property is already supported in spi-peripheral-props.yaml, so no
+> need to define it again here.
+
+Both dropped.
+
+The yamllint warning from bot was in the dependencies block,
+which went away with the snps,xip-* properties.
+
+Thanks,
+Prakriti
