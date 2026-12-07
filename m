@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796617204;
-	b=iuPSz0FQ5oiVUjrpFjOu1iAXs+K7xv6X6h3o/yy9x/6sQ7GVSPLM80CfYNnYhrzWTvO2
-	 BWBqMg6FHH9ZF3ZQio4dN4eTPnOTAmrDWbpSNrchOQXK0ABy/FYBxNhb6f2voTPx0o8j6
-	 xrch5xwh5iv9WUuFkCfnCHdXzVB0JjyiWgYvIwmAf4+jHehsAXMOg3RWddHPOIRCpHKj1
-	 8T5NJSrYrv5kasFMNL8j68rQ4RYp+FfEi7/6iA1PwlA6ZVG208YxDgB1fhYx1BhsMG6ap
-	 P4/v/ALgyhrYa9KwyKuUzdjRtOHIeleKWV1aRQhgwRhoSz08A8qeYTunWNU1br5Vteg==
+	t=1796617205;
+	b=RIbPCboGUQhdXkKsXwJ6OLjj5TIQ2vTcVW0DyETjXOzwRMj3SHnteUN3sXdA/Mg8LLjI
+	 x5WImiT/pwWFaNJUvVoZEbQIAxic9WY6xpb2/esKHLVGjydWtacpuZddtElFASUX4aZ6R
+	 CHmNVMxqHCKZPlwTB48ke3V7EKBRif0g6xgd67TTXoVyzGPzK/ut1qJHjqrpA/VQf0lwt
+	 QtXASl7R8d2n2cGiICC/l7rN7zoxM2wBF1f3drYwpEhQK0LiTsFlJKp+uDVuUA+epkoLm
+	 1CN8+B/HXs4XCxt//hKfmf+KGt8ekXM0EWQBEQY2TCuYHFeg/Et/TtLK+IYJG1BuiBQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Lowq2ydAn0mNMTavXrn4DmKTMakwFLhsXcwfBqXOKgM=;
-	b=CmTmUCnV6zc7Z8Vf9chei9iGnlKLiWOvoZkcVy/7svq2p2iW3fLucKWpE4ygm3KgWkeE
-	 7f9o6cO2vGk4rJuZjr280xuzICIbbcroAZOLqvQ5Cwx8jhW0GiLF+Jc/8Kqzolt7ilJki
-	 rCs8ovss3MKnH5C6GI+EMf+vbzR65Mp/YWLN7nnNbR2oHXgPN8gN54qn7V9WP7h7ouYAH
-	 8mJm0Yk/0xniOwtSJ8eCTprgIMhHyXgmeRD3KvqtGJXOYtKindra1FZdf2JPtv0FFY7LS
-	 eXLTp0zt2GsJSzcb6epjt96WUTkkz39m+v6Dm+unVGPFmpQo21qd6xeXsy0bULK0HFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617205;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TN/tRJgFlmMcS9zD3T1OsnX5QYEcy0/hGUn6ss1QfZQ=;
+	b=iWGifTLwp1ZfB68W3hLcwXNBpvmPtiXDBK0xcyPbPqeISga4K0no0e/vHFCBezzttvhO
+	 UCcs60W0ipo/tOtMAWqRv+4ty/MM976H5kkdfoJ3OIrsNxBZlY8S3wszxKRnxN5dNXDYC
+	 l94JcOXFWAsyO01dFJhJAOGtv/sSHGSXLidlAEshSwnr1AM8nmCc4XIqpI3R6MJuqXfgb
+	 vWakG95TPzC1Enof9RHs0UjEAtnbeKgqQWX59aDlzmZD89Zm8/ZPzPpQlSsdhDibi9v5A
+	 ecTtFKO/OvspZfQOayk4SLwrrsXt/aIOMt/MnMTGm/JRHiFtiMaCjq+DiK7SwvE/FWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=adWeyLxm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkWh4jg1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346C2606A336;
+	Mon,  7 Dec 2026 04:20:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkWh4jg1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796617205;
+	b=FQTWHGxtVsFRnEryWHRoq3beMxlVHaLged5ESbDVwjhhGfa3nb9o+T7ZyuGzb8x1reeX
+	 SRzPmRi3nTGIWddgkvoWvfuSJI5/8NIoUj/og9E5pDsuuYixZe2uQzc67xYVlCYdIUn9o
+	 mKY0vZNrZpXs6zfMS5lkSR4l1K1dGBl/BWtyoRIOx+cTsJh81ht4alNyJ3WKMlnroKN5E
+	 A+r7Ihc8DNtSzuwvPsxOcV5wvK6Zf/8v86rgzAOzRFkrDtQNVjrr/+EMLLmI+8ZlP+Eom
+	 aNWa9f7NQQXwr9Edw/EXRNYpA+CXCEzZUkBKNHdBcZAOyQ2grZlIPW1kEyD2h0rP2Vw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796617205;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TN/tRJgFlmMcS9zD3T1OsnX5QYEcy0/hGUn6ss1QfZQ=;
+	b=wAhpTYKeYANi2/hFxttxs4yDotRWbtUmNkowsI5MwdurupkpOI+Rvxt6siuqRJy7dGLk
+	 +Uinmpn2MPpR8vF2oEKCXdG/lk/0GozkW7CSJkzfnVAwWeKwH9CwfaOkcZeKE2ED9DcZO
+	 OFkYlYpzYio/ogAf471ppqLeR+9T/WKqe6bH26/voPEq15M4b/lZhPvSYz0gMPnN4FYpW
+	 PWA/TCmbK855LRKJzDwq8YnONXCd8DWNSIgnhmxsbT1xGe6vfYlhBSyiMkCcmhK6dIN6u
+	 tEwFYl7IcQwfy70gduhWbrz5CrQdTXGRVJhd3TFolok3Z9Bm9l02tfIGpKY5MZqGDCA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2A0606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD2A0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=adWeyLxm
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67921b515a7so2547972d50.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:20:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796617203; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FCFgHQrQTU/Pm9vecMlO4YodjeDKyJfm5UdQeZreKYmXQq/DolGDWPHlNhx6EdLq3w
-         yWSe39mTt1nIIMKlqtA2vqQCXMck0A1OBhud60a9Kia/ETJFghXoaax/7scpaGrmKU7f
-         xyM5tBX27LmN6Z1/I9kXKPhNR/N28T48hFdmOAGOJ0Ap2Wc/lwE46FfkPXY6kNG3SiEC
-         ehzf4Kgm1YXsIC4R23xSeJZws7Nq0oRXi7ajXh7ik/eAenOYx75lqRCFz3opxjUKyHeB
-         YobVKvbbxWNPgxvwwb1xkZdQ//YipD0sOmbgIv4xu98zpWlCPxiZCSDT69rDxiDOy7X1
-         1ooQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Lowq2ydAn0mNMTavXrn4DmKTMakwFLhsXcwfBqXOKgM=;
-        fh=5V7qYudQ/S3OT8js1D4WMXaqwI1w9n6+ANM5ocIixrw=;
-        b=W+bhu/bn0TSEY0QDnJ/RWAhZ/7YVXs0p1vRliAGAWuiGvdnKrRVos54kUS80PIK1dp
-         RYR0iucg+qXyfyAEdsjy5aDzGLob7A2R2BHxLKzngwmgDFbTCmk+hv2DxHYt4vX5RML5
-         5nwvUg9VIewSxugik17Tc3QyKhQWx17j7XVneQ2yQtEuo2LS3cSE1jt79o4r2RN0yrsL
-         eL4/d+4s5igPMuZZoALNa615Bj1AN7CsVkwQZ/YnqeF1w/xl8SSbCuSDVJQnuCbKdfmj
-         a+mpGbSkKsceuyhbcSVxhGdMNsagXG2pWWCGUf5+kq5WpHM3j4KjFNBFArjkWOaJKDGr
-         s01w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796617203; x=1797222003; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Lowq2ydAn0mNMTavXrn4DmKTMakwFLhsXcwfBqXOKgM=;
-        b=adWeyLxmTA6nnHHCe1T9vuFJVWeB1orkQmIhr6zkc7gnjMCTguc1phJdgzTwm0oq+4
-         TkdW0Ark2ZjyiQxrg3gF5WdJBCNZwW9jqZEAL6YzwFMaHwPtbsgqX3BPxGvHBvwKAvJC
-         scVN4eebZkQ71Xp+qYAO5ppKnr24eZvNhBATQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617203; x=1797222003;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lowq2ydAn0mNMTavXrn4DmKTMakwFLhsXcwfBqXOKgM=;
-        b=xdGEBaX318xrC/hwtEm+hMS1IneJBXPTmYQpOXUINcbto+KP8cIvJlVzMV7ZK4achW
-         vn91SniBcNwF9kpLFnCU5UH4FHQM0wcYfO4iQR8Jn9BIOKjz5xf3TjzBJVTlGQ0FmsQz
-         tF4paWYFzU15vQPaYD0vcI5PA6emVIF0fUcDRxYMXhAFIXAJehfzVUhfTDJS1qcIK6Rt
-         4/jBUEkyFHjEBlzwZ0qNl1VgMPjMvjQavBspgAUSPpet6c1CDrDb3wgPgwO3GUW1+HoE
-         uPB/QsCCtSyo0VO1STO4dF92Lk+vd8jWBHwmQFr8NCAFvJ1Wju/xe6hewJXBHXBF0YgU
-         8O6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFQp+BLNtv9N4dwqD5U2NZjA4iJB3QA8ezwqJgXVdGqE/wuSACUc3J2hZQVaWbVbtqEfZ+vPUokuhF5ieQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgD9YXre1Yj+yEq4HFojZZ0Nf1uybAlmAv3NpJkqrPl4JAAksD
-	tgwrRl3J/UYkgcWu2qk+4SkJRK0T8DJ+oBn5j0TY3HA1I9CpGiVdFFWiUSroC8TEWQLiLwx+WZr
-	FmzaOsZF4Ei/PDzTMW9gkd8wOXStP8f5gqrKCP4V8
-X-Gm-Gg: AZFdTZdrtEo2NHomgfNNQkig0KcR9N3dGUvSeOcmDlknfCCgr96MwbKMDHA+vaFZvxy
-	Ou1nq/K78Ye6scWGT8Fc5Hw/fjx3fE9yFQGhb0G8Hkp6/jOHYrB2hwHjp+8iO3M9XLHHPOE+s7W
-	pmRa+HWDPb0hZpdMLU87817xOT4MCCMUx/XCCAN8mMgDyTZM6XGvojlj4Vg5pyP47GKLnC6ku5q
-	eHutGUlRSaQaJQrsGubWC5MLpjmm9+V4ylLNGP6N5sVVD7boAk0WnMt8BtdIymQhXLgEqQ0Bsz4
-	jR6oqr602b0rx62uGgJhX8DXgebvc4jrE1PkaAF+HTDC1/CQdvd2FgX7/lmAFOLZ181UGG4RQNN
-	2fgW0xYxUmmNffH8Ylj65wl5lFu2FI+SiUunn
-X-Received: by 2002:a05:690e:438c:b0:67b:e219:e623 with SMTP id
- 956f58d0204a3-67f72480847mr2824566d50.104.1796617202798; Sun, 06 Dec 2026
- 20:20:02 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 704EC1F00A07;
+	Mon,  7 Dec 2026 04:20:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796617205;
+	bh=TN/tRJgFlmMcS9zD3T1OsnX5QYEcy0/hGUn6ss1QfZQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QkWh4jg1kbhd5am10d20cgVVqVPTISajdD3KqiZE8AIKggkFMhx+kdLH86Npx2FIB
+	 kWmFk5J6I8r1xpI0SU8P6ml7foijynk1Q1SNFRaIm2tWJ5/8m7afkTlRHBb6hi68x9
+	 QJiS0TjvIseCm0Ul999c4jWCt/Jwg9ZcvlJWYzBHwmgpeBFoK/HJTB/ABlL/rkK1Wq
+	 TsxuXRZlBw24o3Z5S9pg9NpG1Tzu73+J6vbqzUSIrpCskbrZLndkZOnGFopPFsMFNr
+	 SJwz/61dYf/ANIilVSwOWdEWZS0+yCx8MqIWGdC+1BjX45bTe1gCoxk5+fFOeJiWTA
+	 rhol9Ta79I5Vw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F08F850AC8;
+	Mon,  7 Dec 2026 04:20:03 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 22:19:14 -0600
+Subject: [PATCH v3 1/2] module: Add module_kallsyms_on_each_addr()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,36 +82,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-cqe-recovery-fix-v1-0-404b8d26fdcc@chromium.org>
- <20261201-cqe-recovery-fix-v1-2-404b8d26fdcc@chromium.org> <eae1e3b9-ae05-42d0-b42a-030a6d9242d9@intel.com>
-In-Reply-To: <eae1e3b9-ae05-42d0-b42a-030a6d9242d9@intel.com>
-From: Athira Palliprath <palliprath@chromium.org>
-Date: Mon, 7 Dec 2026 09:49:51 +0530
-X-Gm-Features: Aa3M54q0VmDTsCai1HsY5GJlUYz6_NFLgTw8jLVtirCnwrLxtsDEv8aCrzDFV-g
-Message-ID: <CAMdUbCMY3cLikNL02wfYaYP0VRH1OgchoF1ky_3HUXyPmqwB8A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] mmc: cqe: Reset card on finish halt/clear failure and
- before final retry
-To: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Asutosh Das <quic_asutoshd@quicinc.com>, Ritesh Harjani <ritesh.list@gmail.com>, 
-	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-ftrace-mod-bsearch-v3-1-2c94043621d6@gmail.com>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+In-Reply-To: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>
+Cc: Aaron Tomlin <atomlin@atomlin.com>, Stanislaw Gruszka <stf_xl@wp.pl>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu Yang <yangtiezhu@loongson.cn>, 
+ Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796617201; l=4446;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=d+mIiO8o/zT+F5Euu4bGN4y9nVjYp5An16LDPC/P/O4=;
+ b=RYdUps4Ux+RI0ye4RxR68SMufMYJ9roB3AWbO31jB+9NcVS9RLv/1WTll7rbeBcEZ3uni0UHH
+ aNDrNw9QeFrAdRC8HlYH/i/gUyPhfOsoWnYuAHjMOqAVG51M8rfQ5kQ
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Adrian,
+From: Lawrence Lin <deduce@gmail.com>
 
-Thanks for the detailed review =E2=80=94 all of your suggestions make sense=
-:
-- I'll split this into two separate patches (cqe_recovery_finish() error
-  propagation, and resetting the card before the final CQE retry).
-- Drop the unnecessary pre-clear of the reset flag before mmc_cqe_recovery(=
-).
-- Rename `ret` to `finish_err` and use `return err ?: finish_err;` in
-  mmc_cqe_recovery().
-- Rename `cqe_recovery_reset` to `cqe_reset_needed`.
-- Keep local declarations in descending line-length order in
-  cqhci_recovery_finish().
+ftrace needs the addresses of the symbols of a module while the module is
+still being loaded: ftrace_module_init() runs before complete_formation(),
+while the module is MODULE_STATE_UNFORMED, and
+module_kallsyms_on_each_symbol() skips unformed modules. It also needs
+exactly the symbols that find_kallsyms_symbol() may resolve an address
+to, so that it agrees with kallsyms_lookup().
 
-I'll follow up with a 3-patch v2 once we align on patch 1.
+Factor the symbol filter of find_kallsyms_symbol() into is_lookup_symbol()
+and add module_kallsyms_on_each_addr(), which calls a function with the
+address of each such symbol of a given module. Like find_kallsyms_symbol(),
+it reads mod->kallsyms under RCU, which add_kallsyms() has set up by then.
 
-Best regards,
-Athira
+No functional change to find_kallsyms_symbol().
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Lawrence Lin <deduce@gmail.com>
+---
+ include/linux/module.h   | 10 ++++++++++
+ kernel/module/kallsyms.c | 44 +++++++++++++++++++++++++++++++++++---------
+ 2 files changed, 45 insertions(+), 9 deletions(-)
+
+diff --git a/include/linux/module.h b/include/linux/module.h
+index 76f4f3596477..a2a691b9a770 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -984,6 +984,10 @@ unsigned long module_kallsyms_lookup_name(const char *name);
+ 
+ unsigned long find_kallsyms_symbol_value(struct module *mod, const char *name);
+ 
++void module_kallsyms_on_each_addr(struct module *mod,
++				  void (*fn)(void *, unsigned long),
++				  void *data);
++
+ #else	/* CONFIG_MODULES && CONFIG_KALLSYMS */
+ 
+ static inline int module_kallsyms_on_each_symbol(const char *modname,
+@@ -1027,6 +1031,12 @@ static inline unsigned long find_kallsyms_symbol_value(struct module *mod,
+ 	return 0;
+ }
+ 
++static inline void module_kallsyms_on_each_addr(struct module *mod,
++						void (*fn)(void *, unsigned long),
++						void *data)
++{
++}
++
+ #endif  /* CONFIG_MODULES && CONFIG_KALLSYMS */
+ 
+ /* Define __free(module_put) macro for struct module *. */
+diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
+index 1ff8ce857d92..e66bf24f0d84 100644
+--- a/kernel/module/kallsyms.c
++++ b/kernel/module/kallsyms.c
+@@ -249,6 +249,18 @@ static const char *kallsyms_symbol_name(struct mod_kallsyms *kallsyms, unsigned
+ 	return kallsyms->strtab + kallsyms->symtab[symnum].st_name;
+ }
+ 
++/*
++ * Whether find_kallsyms_symbol() may resolve an address to symbol @symnum.
++ * Unnamed symbols are ignored: they're uninformative and inserted at a whim.
++ */
++static bool is_lookup_symbol(struct mod_kallsyms *kallsyms, unsigned int symnum)
++{
++	const char *name = kallsyms_symbol_name(kallsyms, symnum);
++
++	return kallsyms->symtab[symnum].st_shndx != SHN_UNDEF &&
++	       *name != '\0' && !is_ignored_kernel_symbol(name);
++}
++
+ /*
+  * Given a module and address, find the corresponding symbol and return its name
+  * while providing its size and offset if needed.
+@@ -289,15 +301,7 @@ static const char *find_kallsyms_symbol(struct module *mod,
+ 		const Elf_Sym *sym = &kallsyms->symtab[i];
+ 		unsigned long thisval = kallsyms_symbol_value(sym);
+ 
+-		if (sym->st_shndx == SHN_UNDEF)
+-			continue;
+-
+-		/*
+-		 * We ignore unnamed symbols: they're uninformative
+-		 * and inserted at a whim.
+-		 */
+-		if (*kallsyms_symbol_name(kallsyms, i) == '\0' ||
+-		    is_ignored_kernel_symbol(kallsyms_symbol_name(kallsyms, i)))
++		if (!is_lookup_symbol(kallsyms, i))
+ 			continue;
+ 
+ 		if (thisval <= addr && thisval > bestval) {
+@@ -461,6 +465,28 @@ unsigned long find_kallsyms_symbol_value(struct module *mod, const char *name)
+ 	return __find_kallsyms_symbol_value(mod, name);
+ }
+ 
++/*
++ * Call @fn with the address of each symbol of @mod that find_kallsyms_symbol()
++ * may resolve an address to. Unlike module_kallsyms_on_each_symbol(), this
++ * also works while @mod is still being loaded.
++ */
++void module_kallsyms_on_each_addr(struct module *mod,
++				  void (*fn)(void *, unsigned long),
++				  void *data)
++{
++	struct mod_kallsyms *kallsyms;
++	unsigned int i;
++
++	guard(rcu)();
++	kallsyms = rcu_dereference(mod->kallsyms);
++
++	/* ELF starts real symbols at 1. */
++	for (i = 1; i < kallsyms->num_symtab; i++) {
++		if (is_lookup_symbol(kallsyms, i))
++			fn(data, kallsyms_symbol_value(&kallsyms->symtab[i]));
++	}
++}
++
+ int module_kallsyms_on_each_symbol(const char *modname,
+ 				   int (*fn)(void *, const char *, unsigned long),
+ 				   void *data)
+
+-- 
+2.56.0
+
+
