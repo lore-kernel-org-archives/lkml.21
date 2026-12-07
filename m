@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662351;
-	b=5a2fJQswZpf6HmJ+ZxG9Jutlc7ko7ccPCLnbj3BJW2VYpUCmp9dj5ckA41oCxYwWkLVU
-	 oyINEEPQlFLfxOa7TNAHRP9WketczMhvcxezGjqAKLu+yRFN3g8M5rdmXhiHh28WV6ano
-	 K70cPwK5KkHyW8uis8OO3O5KxgWHPr6kjEeQ4/ZCx/+zc0MnCoy4/Gx2AbZjiFci6Sm0C
-	 ppHW3cZkXF0A+xXNhaUVrD2qbTU3tTldecfP4qemGYwltfDyBga1RiQB4LXa71X1n2ppy
-	 kDBnLWeDUSwRMoDOXaEJbNvasflgpGRmjRIoNmiSR/j5jJCt4peEcnI4hyqdHG9aOKg==
+	t=1796662353;
+	b=JUvEEknm9B2x/tLPJr/1foFyjIlTHchvD1A4m98OcQ+wndLdPpCIRw+oR+T+JUH9UxEL
+	 pgTTQJLyQPnuUHzmZFuHve0CgcVBOzVBJa2ge2UxOrrUT2FSJoJe4v5cfzHVT49i3FEXS
+	 Hrmmj8bGpuL7Tz9LAilc9gY+BnT3yDTSFVw74J8G3kNUqyfTBBF/4r+Gk3feCePnDwLN3
+	 lt43k2jsVin0Ju67q+fYg1h9hnsqS/RgN+ybm/6wQUhIvTqDXXSpENEPf4vtyeYuYeUX1
+	 Uz9p7W/17qzLc6qtoyfgt1l7yMpS8EVspYuer++LJiPjU/Gao449WPnRCM2maOzB49A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662353;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=VmK2gVT67jcapFBAUGVj94E2ng4ZlgUXKuygA8Aacmo=;
-	b=gUxJpEB0pX0eKvBAL1d9fWPBpfhUSMme7HXWayjbGWFwbKb9JX3bkxOwAF4eLLORYVJt
-	 4Lxe4AkFfy9S3bmJdg7duC7YoUAl6llMLNxUfKKsk9p3P7kMtNS8nWgdptWpkFza9nvME
-	 Dk6DcnQRP4HVHa1avAlQYdrPNqy0iDQLRFsCUSOn/1OmyzBUPq5aSny8r6VSyuUQ4a95r
-	 mdF7n4ZySjcMULy9+PmQTyqU9acc94UK8cSdjhp/Me5aDkA31TWJAAfLWSlCC0XjzCPh8
-	 CDbVxqpia4RhWBSFHrcr715Syo/GW1TM48BcLssOn+acq2yilHaDVXAMoON6+TmB2SQ==
+	bh=CEJ17cd1D8DNywq/IlgrQQrkETZbvxb+1ucK6CsE93U=;
+	b=ULpUjDp1inBs/yR1BdcrxcRUOwQdP0m+R5ING64bZRxadANfsc+llr+MFC2wz3JBhXgY
+	 oY1qVrxskm4Xx1L3sHxzOz+ASqABJ4jdwWDOZsjLaLsAnvhGHQqHvNYr/Qd2GfIeXNFr6
+	 dPDrzl9haO2wm/RBec96hrt6ulRB4Jkp3QPs2TP4IuYOTslNmC+b0AVTcisgyOuy3nBi0
+	 v1p2u5HZ6KhzZhVAMUTqGMvpMM7L0XBILmzdBFUf+VUBb7NPd7xvIUnLGOCZeytQeU+bv
+	 cQWrlEtw32NQhLscN+woRD1nOL4Ai+XcloNCxhUbpPT9F7rhyzsngebVy05d5eZJjgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sDHQX3qU;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="y/VdrxWa";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94BE606A6AF
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E94BE606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B1D60A2618
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:52:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B1D60A2618
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sDHQX3qU
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y/VdrxWa
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id DA94EC08C87;
-	Mon,  7 Dec 2026 16:52:42 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9FBB94E418F6
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:52:31 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A160460435;
-	Mon,  7 Dec 2026 16:52:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EC33211EA15EC;
-	Mon, 07 Dec 2026 17:52:27 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6DD5960435;
+	Mon,  7 Dec 2026 16:52:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3413F11EA0C4F;
+	Mon, 07 Dec 2026 17:52:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796662348; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796662350; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=VmK2gVT67jcapFBAUGVj94E2ng4ZlgUXKuygA8Aacmo=;
-	b=sDHQX3qUk/NGBOeCZokX07sSjlyEymzK9xZmERngO2AjafC5SsnXMo0n4abRR9KtjqFNGb
-	H6xGo0u055nBe4j15VJnSdHTVeY0wGZbKWnhzdLF4MRLAE4uXzgiEW9AbQ/yshz1kwQpqS
-	Bk3bm9/dqQ330LA0HHk/4DAR0YPGY0/wdkzAIY5eTtpgmj93dcNJ2nCYvDLy9mEx9V4aKo
-	sfMaqSE1J6YgOTBo22iSy8aYIgoASuEiRsjeEO+pm7HPbfQMvdROOY8YiClniOH0rIMWr3
-	drJAdyZzWesPb2i8C3QIZytNj+xK2+Lh5IJ/PPlLSsW8deeUefjVNVLEwE0mow==
+	bh=CEJ17cd1D8DNywq/IlgrQQrkETZbvxb+1ucK6CsE93U=;
+	b=y/VdrxWaikhdrnJg+zaueTt6nqgCetHNA81LyDgajzUmzgwmLCOSbrupnfaJg80+hZEbYF
+	3i7OXIm7C5eGRUJUKpzG0vw6k5Aiw2A6vvfDBxAsscMAJYRl5aQYIWi+zjkwrLvoOh/6PE
+	oeCKMbVNNhsaZ/ReQj0vG8E7SGitvjFZY7Fbt9Qon/7wxu28OmkG3GwrIN26KsaHw0ZZsz
+	iEXuAc84P9f7D3Gzdycceh6jiKbhag632h07Mpk00FCVO6G0YoRxzuEJ6MPP2GKT/KU/oY
+	t2pXDA6WuBJ2gyemdAE1qOOCNlmS8aQJOR3CMB/7qPfFO0oJxuaxai+jpNz/1A==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 07 Dec 2026 17:52:02 +0100
-Subject: [PATCH v9 05/11] i2c: cgbc: Use platform data to get bus ID and
- adapter name
+Date: Mon, 07 Dec 2026 17:52:04 +0100
+Subject: [PATCH v9 07/11] i2c: cgbc: Add support for fixed frequency buses
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-5-4fa27a0815d3@bootlin.com>
+Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-7-4fa27a0815d3@bootlin.com>
 References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
@@ -77,186 +76,109 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Obtain the bus ID (from the BC point of view) and adapter name from
-platform data. This allows the specific definitions to be removed, leaving
-only a generic adapter definition.
+Some I2C buses run at a fixed frequency. Add a fixed_freq flag to struct
+cgbc_i2c_platform_data to identify them. But the frequency is still needed
+to compute read_maxtime_us, so split cgbc_i2c_set_frequency() into two
+functions:
+- cgbc_i2c_set_frequency(): sets the bus frequency (skipped for
+  fixed-frequency buses).
+- cgbc_i2c_get_frequency(): reads the bus frequency and computes
+  read_maxtime_us.
 
 Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/i2c/busses/i2c-cgbc.c | 68 ++++++++++++++++---------------------------
- 1 file changed, 25 insertions(+), 43 deletions(-)
+ drivers/i2c/busses/i2c-cgbc.c | 37 ++++++++++++++++++++++++++-----------
+ include/linux/mfd/cgbc.h      |  2 ++
+ 2 files changed, 28 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
-index baf02bfe090c..50483bdc6730 100644
+index 50483bdc6730..5b39778cc11d 100644
 --- a/drivers/i2c/busses/i2c-cgbc.c
 +++ b/drivers/i2c/busses/i2c-cgbc.c
-@@ -12,9 +12,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--#define CGBC_I2C_PRIMARY_BUS_ID	0
--#define CGBC_I2C_PM_BUS_ID	4
--
- #define CGBC_I2C_CMD_START	0x40
- #define CGBC_I2C_CMD_STAT	0x48
- #define CGBC_I2C_CMD_DATA	0x50
-@@ -60,11 +57,6 @@ enum cgbc_i2c_state {
- 	CGBC_I2C_STATE_ERROR,
- };
- 
--struct i2c_algo_cgbc_data {
--	u8		bus_id;
--	unsigned long	read_maxtime_us;
--};
--
- struct cgbc_i2c_data {
- 	struct device		*dev;
- 	struct cgbc_device_data *cgbc;
-@@ -73,6 +65,8 @@ struct cgbc_i2c_data {
- 	int			nmsgs;
- 	int			pos;
- 	enum cgbc_i2c_state	state;
-+	u8			bus_id;
-+	unsigned long		read_maxtime_us;
- };
- 
- struct cgbc_i2c_transfer {
-@@ -115,10 +109,9 @@ static unsigned int cgbc_i2c_reg_to_freq(u8 reg)
- 
- static int cgbc_i2c_get_status(struct i2c_adapter *adap)
- {
--	struct i2c_algo_cgbc_data *algo_data = adap->algo_data;
- 	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
--	u8 cmd = CGBC_I2C_CMD_STAT | algo_data->bus_id;
-+	u8 cmd = CGBC_I2C_CMD_STAT | i2c->bus_id;
- 	u8 status;
- 	int ret;
- 
-@@ -132,7 +125,6 @@ static int cgbc_i2c_get_status(struct i2c_adapter *adap)
- static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 				  unsigned int bus_frequency)
- {
--	struct i2c_algo_cgbc_data *algo_data = adap->algo_data;
+@@ -128,7 +128,6 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
  	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
  	struct cgbc_device_data *cgbc = i2c->cgbc;
  	u8 cmd[2], data;
-@@ -144,7 +136,7 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 		bus_frequency = I2C_MAX_STANDARD_MODE_FREQ;
- 	}
+-	int ret;
  
--	cmd[0] = CGBC_I2C_CMD_SPEED | algo_data->bus_id;
-+	cmd[0] = CGBC_I2C_CMD_SPEED | i2c->bus_id;
+ 	if (bus_frequency > CGBC_I2C_FREQ_MAX_HZ ||
+ 	    bus_frequency < CGBC_I2C_FREQ_MIN_HZ) {
+@@ -139,21 +138,31 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
+ 	cmd[0] = CGBC_I2C_CMD_SPEED | i2c->bus_id;
  	cmd[1] = cgbc_i2c_freq_to_reg(bus_frequency);
  
+-	ret = cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
+-	if (ret)
+-		return dev_err_probe(i2c->dev, ret,
+-				     "Failed to initialize I2C bus %s",
+-				     adap->name);
++	return cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
++}
+ 
+-	cmd[1] = 0x00;
++static int cgbc_i2c_get_frequency(struct i2c_adapter *adap)
++{
++	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
++	struct cgbc_device_data *cgbc = i2c->cgbc;
++	u8 cmd[2] = { CGBC_I2C_CMD_SPEED | i2c->bus_id };
++	unsigned int bus_frequency;
++	u8 data = 0;
++	int ret;
+ 
  	ret = cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
-@@ -170,7 +162,7 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 	 * can be read by a command is CGBC_I2C_READ_MAX_LEN.
- 	 * Therefore, calculate the max time to properly size the timeout.
- 	 */
--	algo_data->read_maxtime_us = (BITS_PER_BYTE + 1) * CGBC_I2C_READ_MAX_LEN
-+	i2c->read_maxtime_us = (BITS_PER_BYTE + 1) * CGBC_I2C_READ_MAX_LEN
- 		* USEC_PER_SEC / bus_frequency;
+ 	if (ret)
+-		return dev_err_probe(i2c->dev, ret,
+-				     "Failed to get I2C bus frequency");
++		return ret;
  
- 	return 0;
-@@ -200,7 +192,6 @@ static unsigned int cgbc_i2c_xfer_to_cmd(struct cgbc_i2c_transfer xfer, u8 *cmd)
+ 	bus_frequency = cgbc_i2c_reg_to_freq(data);
  
- static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- {
--	struct i2c_algo_cgbc_data *algo_data = adap->algo_data;
- 	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
- 	struct i2c_msg *msg = i2c->msg;
-@@ -210,7 +201,7 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 	u8 cmd_data, data_len;
- 
- 	struct cgbc_i2c_transfer xfer = {
--		.bus_id = algo_data->bus_id,
-+		.bus_id = i2c->bus_id,
- 		.addr = i2c_8bit_addr_from_msg(msg),
- 	};
- 
-@@ -268,7 +259,7 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 
- 		ret = read_poll_timeout(cgbc_i2c_get_status, status,
- 					status != CGBC_I2C_STAT_BUSY, 0,
--					2 * algo_data->read_maxtime_us, false, adap);
-+					2 * i2c->read_maxtime_us, false, adap);
- 		if (ret)
- 			goto err;
- 
-@@ -282,7 +273,7 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 			goto err;
- 		}
- 
--		cmd_data = CGBC_I2C_CMD_DATA | algo_data->bus_id;
-+		cmd_data = CGBC_I2C_CMD_DATA | i2c->bus_id;
- 		ret = cgbc_command(cgbc, &cmd_data, sizeof(cmd_data),
- 				   msg->buf + i2c->pos, len, &data_len);
- 		if (ret)
-@@ -350,44 +341,35 @@ static const struct i2c_algorithm cgbc_i2c_algorithm = {
- 	.functionality = cgbc_i2c_func,
- };
- 
--static struct i2c_algo_cgbc_data cgbc_i2c_algo_data[] = {
--	{ .bus_id = CGBC_I2C_PRIMARY_BUS_ID },
--	{ .bus_id = CGBC_I2C_PM_BUS_ID },
--};
--
--static const struct i2c_adapter cgbc_i2c_adapter[] = {
--	{
--		.owner		= THIS_MODULE,
--		.name		= "cgbc-i2c0",
--		.class		= I2C_CLASS_DEPRECATED,
--		.algo		= &cgbc_i2c_algorithm,
--		.algo_data	= &cgbc_i2c_algo_data[0],
--		.nr		= -1,
--	},
--	{
--		.owner		= THIS_MODULE,
--		.name		= "cgbc-ddc0",
--		.class		= I2C_CLASS_DEPRECATED,
--		.algo		= &cgbc_i2c_algorithm,
--		.algo_data	= &cgbc_i2c_algo_data[1],
--		.nr		= -1,
--	},
-+static const struct i2c_adapter cgbc_i2c_adapter = {
-+	.owner		= THIS_MODULE,
-+	.class		= I2C_CLASS_DEPRECATED,
-+	.algo		= &cgbc_i2c_algorithm,
-+	.nr		= -1,
- };
- 
- static int cgbc_i2c_probe(struct platform_device *pdev)
- {
--	struct cgbc_device_data *cgbc = dev_get_drvdata(pdev->dev.parent);
-+	struct device *dev = &pdev->dev;
-+	struct cgbc_device_data *cgbc = dev_get_drvdata(dev->parent);
-+	struct cgbc_i2c_platform_data *pdata;
- 	struct cgbc_i2c_data *i2c;
- 	int ret;
- 
--	i2c = devm_kzalloc_obj(&pdev->dev, *i2c);
-+	i2c = devm_kzalloc_obj(dev, *i2c);
- 	if (!i2c)
- 		return -ENOMEM;
- 
-+	pdata = dev_get_platdata(dev);
-+	if (!pdata)
-+		return dev_err_probe(dev, -ENODEV, "missing platform_data\n");
++	/*
++	 * A zero frequency is invalid and will cause a division by zero when
++	 * computing read_maxtime_us. Return an error instead.
++	 */
++	if (!bus_frequency)
++		return -EIO;
 +
- 	i2c->cgbc = cgbc;
--	i2c->dev = &pdev->dev;
--	i2c->adap = cgbc_i2c_adapter[pdev->id];
-+	i2c->dev = dev;
-+	i2c->adap = cgbc_i2c_adapter;
- 	i2c->adap.dev.parent = i2c->dev;
-+	i2c->bus_id = pdata->cgbc_bus_id;
-+	strscpy(i2c->adap.name, pdata->name, sizeof(i2c->adap.name));
+ 	dev_dbg(i2c->dev, "%s is running at %d Hz\n", adap->name, bus_frequency);
+ 
+ 	/*
+@@ -373,9 +382,15 @@ static int cgbc_i2c_probe(struct platform_device *pdev)
  	i2c_set_adapdata(&i2c->adap, i2c);
  	platform_set_drvdata(pdev, i2c);
  
+-	ret = cgbc_i2c_set_frequency(&i2c->adap, I2C_MAX_STANDARD_MODE_FREQ);
++	if (!pdata->fixed_freq) {
++		ret = cgbc_i2c_set_frequency(&i2c->adap, I2C_MAX_STANDARD_MODE_FREQ);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to set I2C bus frequency");
++	}
++
++	ret = cgbc_i2c_get_frequency(&i2c->adap);
+ 	if (ret)
+-		return ret;
++		return dev_err_probe(i2c->dev, ret, "Failed to get I2C bus frequency");
+ 
+ 	return i2c_add_numbered_adapter(&i2c->adap);
+ }
+diff --git a/include/linux/mfd/cgbc.h b/include/linux/mfd/cgbc.h
+index 4b6e41b9ca4a..63fdf16fec95 100644
+--- a/include/linux/mfd/cgbc.h
++++ b/include/linux/mfd/cgbc.h
+@@ -45,10 +45,12 @@ int cgbc_command(struct cgbc_device_data *cgbc, void *cmd, unsigned int cmd_size
+  * struct cgbc_i2c_platform_data - Platform data of the CGBC I2C driver
+  * @name:		I2C adapter name
+  * @cgbc_bus_id:	I2C bus ID (from Board Controller point of view)
++ * @fixed_freq:		I2C bus has a fixed frequency
+  */
+ struct cgbc_i2c_platform_data {
+ 	const char *name;
+ 	int cgbc_bus_id;
++	bool fixed_freq;
+ };
+ 
+ #endif /*_LINUX_MFD_CGBC_H_*/
 
 -- 
 2.53.0
