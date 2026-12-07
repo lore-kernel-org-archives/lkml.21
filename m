@@ -1,132 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796678629;
-	b=QbngmT0Sf46V9LvakPUl4ULVh96PSMvR2qvivNQVyXbsQC1EolLtdMBapDU2VPipBom+
-	 uDOfyH9NG3v/Lp3yjvPsqqKdUS9mJd2w21DLMR5f6f0xRYnGPmeq3v2XcN+3ao/nrqvFy
-	 VdGRqNcqXcpbeKAO2FcI8Tlf0H0NgEZogS9YD+NpSOKf/XJd3VhC+w8fzAlYKaqI3gMjj
-	 xNcOnbACNVARPs+CzQJKMyyLljUQPh5SdcfxT+JUKP3PapC868X5d+k2FEcGHl4kWlrX5
-	 1KAjF/siaT81NzKgFzLCKysSHClH3iDSReidx4Ac+OxdYX82QjI7E/X9Ho726N3OLAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678629;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=9Yyg7pYdPCTo38KftPyXIubaSnTvUj9u3sZT9FOSvT4=;
-	b=mb6wmnzr0nNmLZAFvjVmRyk7KPfkmVIbaWWJFksE01+Aup2b70CDEA4QDVjbgS/xcfh1
-	 4yvm2oRzZ9+khfLJftWfUtZWmnWRif35lLQX4gphgkMS53vaKcXwnnc+g5/UE8m4FSLDj
-	 bnG3QFLgto21XREamKcjPaxqnbSfdXqHl7XxNOrOOExXi7xS3CE5epdI+4NRGx+t6QaI9
-	 SCbEJinDObnTFvf0w5UCvMrZ/pz6+3Fc6++gaXO303MSACQGmv6Ab6icC/XEOIkb6+c/V
-	 JaZnYwQSVWH+DOBdB+dy57GDdleMqkjQm4frOkOFFQTGN+tUNgxjyPL3Wj13qemnOPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZN8NeJU0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796678701;
+	b=ml457kNR/nmwkFYyawD6Bw7euvrAdoeHzv6mPPQ52lZEu6hkn2o7p4sa6VqUdUZ2QMOG
+	 U2jlrdqMD2SulQB8mEQlaM4nc4pEmWVdSdBF52AvKRh0KPELOF+EXnJd5XwMaZ9Lu36nU
+	 IodbgzVdsEFubbpVyLiLEWEAUEVn6Bb5eKCz5d49qimXG1AvVUQWKS3+p1OD4ISr2Pj6I
+	 W1OcR0mOMWpP9tO86t9BbVAMtOf3zL0RdJByvY8GiR5t36c7ySZMG3x4xkXYqtMcVZ4R7
+	 UJQb1e4HeaKTONs6s78mGmlI6iIVhJRXOuCqwen8Q6rQd1fGLfAZMZrFmEn5VRw3QJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678701;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3EzsDYS3DzluVtJFhuM+eAs0rZPNLgAGbpF73xGcVOY=;
+	b=CjYfDVut1S48VHXPXi4nPsueLAsk4LpYUnIpm5QGrPlKQrCsG+Lbk6D9YY87GzDdK+eT
+	 LfBzVG2NRa6hRn6M/kR8EWu8PKQfSKJ4CwEQTJIF6IB5Cp230T+L+lUarW5C/1JxGefcv
+	 cc2RgSfBg6m0K5nHbAFBv5nO4vb4hYsHUPuZH9HcL6Hn/U9sL41+u79M/x9RhQZKpbIE9
+	 fSRNreV+vGB0E/RZu1VBFjgnKjHN07YURW3CwvemdW+RhrL62V750pQ4kYJK/jaxJms3k
+	 3n52knrlQlgvzImIRct4XaDkU4Y8fQwSmwojcZrUxLzMk1k7Td3hrf+AMskp6doK0tg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=A0QUwgYo;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=AUGlNum4;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C96606A31C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C96606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1F4606A31C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1F4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZN8NeJU0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796678628; x=1828214628;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=9Yyg7pYdPCTo38KftPyXIubaSnTvUj9u3sZT9FOSvT4=;
-  b=ZN8NeJU0SvFdehlDCRfqn0fIjatOKzjlckt/ANJxD1ms3Rp3g4b1AJjw
-   eDzpD/jrFh0MOrN+uK9UYrXCwXrtKQbydY9vOcknq1Bsa2j8Y+98Cvlva
-   nqFFUTwkyk1spHvTE+vYRLG6l9yAUC/XcmBkvKbfzmx4hSpqaPrPuCBgC
-   e+0yMjtqgpiRHbSB2wgWvQiIoJC0mRAuAf/Xb6cWv7IN6FAfjtdU8kPca
-   SOkoSItiWrPCHMnx3keBkQKe7Nr023a64D0ZacazfV0VP00+z3gGYR0I0
-   WWio2JGuiCGZUc8f6dBNBigP2RRY9BtLcP1iPCeCR4E93Xez2kxVVHXly
-   A==;
-X-CSE-ConnectionGUID: j6MPybrHQLKpA3dkuOIdmw==
-X-CSE-MsgGUID: 44YNafNKS2ujxAH/7EEdUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5545883"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5545883"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:23:48 -0800
-X-CSE-ConnectionGUID: W07CR2d9TdSMa8BZCqZqvA==
-X-CSE-MsgGUID: Rn45KGprTWqACNbmd31GwQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6255345"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:23:47 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 13:23:47 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 13:23:47 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.68)
- by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 13:23:46 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IUQAb5iMREUjYidjD4ioKzQu/QPNnAvAY7vgVauHHW0ukeYP0KKgMd0yNgvNOIb1vLoqHrTd40oiNxUDmeyE085e+5Q4arvnhXg69As/CNEGwPyY8TDJ8Cn/kG1QD66FZBgUZKaEBgYi1MiaN4efJHnwfxGurTphxloJuGcTFNylq8FKUxy+ff6BRQFevDx5Q0kwiiwUfZsNn/ZqtUcH90hCFvHiZfGp/bCgvhVoGyKeUBNrNRNAtYhg0bx7mNEBKEOSvvqrqHBQnJANeww6rGFi01JoPFwlqj9OgcQYIq8/g+guGw2wv4d3qbk1ntY4KfHcv2ysEzpLqYd1rIzs2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9Yyg7pYdPCTo38KftPyXIubaSnTvUj9u3sZT9FOSvT4=;
- b=Ko3LzHfs2MLBQG+GzzMF/DehMqHHmWUEqFGPfp/ojsT1/zVjrO5i7mPPaHs50EYdRK2j/3AH1nrGiYyNzLc7/N+FvghaABydylRZQJr2nBcQHA65G1VgCuFZZo1Q7nKzQvXISvi+tUUieCS2rVslmbRbzpxTVj3rhQkceQXdQIBU/UKgY+jj6M6oVJZRwJKZSZAPCjfj8JH0Z5EC+kQMCy5YB7WIx5xiwzoVMoqM1q7X9bDxv0NqD+dJ1xa71++Hd/fC7WoW7NornUrJ0KjfoLXtkjNMHFy5Nf3HZqChHFVwHN+sc6/+ZP+UNjSmrOWd4p/PxBXN6V4SqTXHiw0y2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by SA7PR11MB9596.namprd11.prod.outlook.com (2603:10b6:806:4d0::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 21:23:43 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 21:23:43 +0000
-Message-ID: <8c1d7ac2-8d01-4d5a-9447-3f50848c4e02@intel.com>
-Date: Mon, 7 Dec 2026 13:23:41 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] fs/resctrl: Use open-time credentials for task move
- permission checks
-To: Hungyu Lin <dennylin0707@gmail.com>, <tony.luck@intel.com>
-CC: <x86@kernel.org>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<babu.moger@amd.com>, <ben.horgan@arm.com>, <fustini@kernel.org>,
-	<tglx@kernel.org>, <fenghua.yu@intel.com>, <josef@toxicpanda.com>,
-	<linux-kernel@vger.kernel.org>
-References: <20261120090022.44526-1-dennylin0707@gmail.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <20261120090022.44526-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0231.namprd04.prod.outlook.com
- (2603:10b6:303:87::26) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=A0QUwgYo;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=AUGlNum4
+DKIM2-Signature: i=1; m=1; t=1796678700; d=talkjune.com; mf=PGIxYXVqMnBq
+	aW55cXVpb2NjaGxhaGlzbHhzZXZlemFtYWN6M3RwNWhpcHB3bm4zaHJ0aWFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:cSHhVTWuvaBp+wxoIqPRYz1rygEnRsSKWPtsBrdLHpK+yO8zrREt
+	JP/Z7iL7j6uegxYiJ5d7HV39vSy8+veRkE3gXKBtijOJ0XSREGBhNXpI25Ef4nkT8fBRAFTY
+	kVg29yuafip+9niSgQV+XWnnC+nFCCiGDrsh4vqMHMVaC/mFPNmZP2Nnu399NZquyb6lK5WB
+	E2uK22zI7j/3AiK8znIq4/Q9uGZHQ9ZkxoRpYkJGNddeRie3yCYHPPgnbTXV8r8ZBQgfSasM
+	xgeUvGJwGPOPnDVWx4VIQFd7zovpQigII9o15CY9OBJTdzafL6HVjAdxXJLN3nl5Qbb90bdo
+	AQ==;
+Message-Instance: m=1; h=sha256:/xAcvemDEYqZtWo6yVt8lmbs8kxs72ALsIHeKmWG
+	U78=:2HKJNIAWnMF4g80OIiLu4fIXy0Yu1RqDqEtK4IaHHaM=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796678700; x=1797283500; bh=
+	3EzsDYS3DzluVtJFhuM+eAs0rZPNLgAGbpF73xGcVOY=; b=A0QUwgYoh+E+E0ar7varO2+0mw5
+	liNVH3sTM9xNRgGn/aSj6B1NPooHJsTi7pj4bZkonPeuts+JVnbzPies7by1iT0layzmPoGgdcA
+	e23trjK/nqJfVerRG2MZDe8Mf+/L5L8pym/HmNMvEG8L7ns9y+Fxsp2sNGAPb6WBgAQGlJRtKRI
+	gl1yO0ou7mn4B7M8z+qk2L3aw7z6XQudBamY1WjCkFaQnM1udDV4cimmqXgir+B9qmxDyhh15Hs
+	vyWTo3mOHOdXwXSudmTGMu3OlcaLHATv2+Ov9mFf4EOu0pK+PPKRe/eFstHcjY0yWHbOE/id8xP
+	hMEQOyAgE8Ykl6Q==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796678700; x=1797283500; bh=
+	3EzsDYS3DzluVtJFhuM+eAs0rZPNLgAGbpF73xGcVOY=; b=AUGlNum4gXtMKY72HJUPTv1LLDm
+	0An3N2g59/DoWSGiS0xFMG6xjE3Mu3l8ptW6koIhKBVY3dOUhkhZx4Cqbglj/Cxe3Ds6+2mTjEo
+	rK17VLPmToIEZVC0+F3d/q+xB6RSu+x3By767r7eDuq8V0svN9v3sqGUQhDPwTeLqL7wvyG7YCw
+	pG9SHs6FoJ+gBDEu02TSVZSydVMsQJnfc+iCGGQze5moO7zpkwx7vm3f080xnRXKwe4I9WaNL2S
+	dwBf1lfNhcyZwlK+3eIdnF+TBjuGFpeA4xsqWBZhdod/8/labXqJ5hW018CdXdVvByvgMZbf2c5
+	zyhVcNUHZY4a41Q==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <KAvqzgZqK2um4RMFOgD9QYWvCXEJPqY4bPiS@talkjune.com>
+Date: Mon, 07 Dec 2026 21:24:57 +0000
+Subject: [PATCH v3] hfs: reject b-tree node sizes other than 512 bytes
+To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
+ Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,165 +84,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|SA7PR11MB9596:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3af05170-9d92-4085-678c-08df54a85ec6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026135527099003|261026121527099003|261102123227099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|11063799006|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info: GVVoXHLGLXhY8dPSSltESHrn9viHfyLFHyPgmsjK2hz/da3UpPAnkYqLxt4uO2EaXvEqKEXDTw2PPgP4OBIMYHotLwju6jb5Ppi2ewKkZoylYZV0ILSCl1czQNXJ0r07tjqX4qvTgSxwOKl9HJ04UJX8CmxuR6xqJ5Q1PMNpsw7BapZehwkncQori6sOCaSW3EL5EkBH25Xbnl2ihvKBOvCPC1jTAo1HUR4A/Yx5Oao9capbb0qrT3K2xIY/raUvdwSkL1SGZddfLK0YaFoSBsnfLyV89CaeeYyhFVAboGxK0nMp2WuyVMYfDj9V3VKoKZ/109+Imp9EO0bbnpH86cSNzY+FazlAvfvjtgaA2ySq8yIj/u5p4Zf1wzGvpiTX+2q7MNsychIzF9O/aSgGZgqHQ80s4RceT1I4mg7YMdHKzA0GbNA/fVeHq6SP1tyoKSoSwrmnzykQUGdJ09/3ZWhgH1HAOWhcKqWsY6wyxLQnlirPsgFariOK8LsGRz1vvzR3pbKyKydYUmLz8FsBT1/WCXCA08ZLESsGAO/GI783aEhNJtY/iYFYRjGcCQjUHlv2FjsQBh3Nq0PcL8FSyOjrofzs9iSWIaYyBsVX5x3A72Hzff1netTap/zkk3x+
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026135527099003)(261026121527099003)(261102123227099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?M1ZiVUNSNlY2Y1BqTkhENDllZnUvU2JDZnYrdWRmK0VuelY1ZXVHUHdoS2Rq?=
- =?utf-8?B?aEZaOEI4NTU3Qmo2RFlyYVpwRjFjQXhnWkJucU8xc2VYTmJGdWp1OGFHNC9P?=
- =?utf-8?B?S0JoNTBPS2tqSVkyM2JSYjgvTjhlMVBNb3ZYUWw5cy9IUGNQa1Qxam1vWjJP?=
- =?utf-8?B?WFhFUU1Jb243YlBIc2RyNk1zenJieWlGeDlQWCtsZ3Q1cUZTT0NtSXpMZDNT?=
- =?utf-8?B?d0oxUnA0bGoyMXNxNnkwWkdGRDZFYUg4RllSSnQwczViR3F0QzZaRmRwaURo?=
- =?utf-8?B?ZTVGd0ZpYVFQTFVDZ1NISUZuS25KdWFMcFpZdWF1aGJXY0o2RGtpUmFjeFI0?=
- =?utf-8?B?TkMwRkNyZW5hOWZLcCsvTjJCUFRmdkpjY1ZiWXZaemZ2a2RhUktqYnJGbitu?=
- =?utf-8?B?VWxNaG9HTDRMMHpmMFc4ZDNva2k3NXdqZGNRaWpJb3NUUWVmQlFhbVdCME9V?=
- =?utf-8?B?TUVWZENqMnRRZXc2RVRVcXFSbG05bldxRmtDRDBOWkszRFNmS1RmTld6TlBG?=
- =?utf-8?B?RjdDWkVRWmlzMXZsTEsvVmp6NjdJUVZkamFHbUlJVHFGTGl4cHlja2FvaUE5?=
- =?utf-8?B?MG5OT3RvZFlkSkJPU1k0YjFBQWFINVdVYWNIL3V2TnFpMGpRK3FyQzhWNzNB?=
- =?utf-8?B?L01vY0U2UmZ0UHFDenFJak0yS1puNmd4TCtIMkVKcmhKbmNhZVBqcWZXKytZ?=
- =?utf-8?B?TmJJMmNXRVJuZ3puQkVVSWdvRGlFSE9jSGFTUGpMbG5JKzE3N0NSWkpSV2JX?=
- =?utf-8?B?T2JJL09Wb1NVYW05Q2svNmd4YnhUOTBHWHFIelowZS93cUY0aUpTMEdOcEd0?=
- =?utf-8?B?TGl1MjVvWFNIVmJWUnN0UHdQbDFPNTh6M1Vaa0k3MUZ6TVgvUUdFS3hJcWtN?=
- =?utf-8?B?WmoxeWtvQ0JOT01XbmJpMExnR1k3Vk9RWHZzRDRIWUVkWThIYlc4WDNlOThB?=
- =?utf-8?B?UUUza0FjR3lienFHSWdwZ2gwcDBHeTVQOU1HNzNmUjRZeFI1NTdDUkF3UVZH?=
- =?utf-8?B?V0dlQVg5UFlGbm9na052cFBzRWFSMWx6VEZnRkNvQ0lvd3cxYzZLNWU0ZmNE?=
- =?utf-8?B?cnduSHI3REkwTk11UDNiWGllTVJtMENNMG1jang2VVpPV0FDKyttOVRVanR1?=
- =?utf-8?B?NDJxZzVJTllFS0RDTVN3OEFWQm5DK25mV3V2cEY1emZTenFvRDR0TkNWU0c4?=
- =?utf-8?B?N25pejVGMHRyRUVlV3A5R1hUTlBNUHR2YnVMVWc5SWRPaFVEejdTV3UyZWJu?=
- =?utf-8?B?NUJpdjlsTkxyaTlWWGlRT29hbWNOaVpEMVhGd0xlQ1JRUDV6cngyU1AyK2xP?=
- =?utf-8?B?RkFMaVdqMDJCaWVjaVlOMlNqTmpPVW83QnQ1Z0kwWll5QXlZT01ZYVJvV1A2?=
- =?utf-8?B?U01jazFFV3MrMm0zZ3JjaWg1c2w3QXVwc0IrY2g5WlIzLy9kRnRsTXU3Tjdo?=
- =?utf-8?B?bDVUcGhhSGF0Z3AzckRNRm5ENSttU0hpaXlVdlpHZzRES2o0YnVZY2luWVdB?=
- =?utf-8?B?YVhETm9uMzNUME5ReHBpZmxsWHIyemlhUEFOVnJwVHB5aDdYMTFyMzY4UTc4?=
- =?utf-8?B?VGdnankreHlHMHlkQ2lPR0I1Z0NWNEhqV0tnQjhFd1JDbDJXVjlhMnJGenhJ?=
- =?utf-8?B?SjA5NitTUzI4NTNmeThaR1VJNUV0RS9td2hqTmJ6eWwzSnpXeE9vcUFFeEJM?=
- =?utf-8?B?dG9NclVEcVBlZzNQakQrWWRnN3grZDhNMmkwS1Q3bHlScUdYaGgzUUVjeXRw?=
- =?utf-8?B?SmMyV2ZqdkE4M2RxRzBIWVBFVzBHWUdZKzNkOVZJUEZUVFBqUTVLN1pBMnN6?=
- =?utf-8?B?Y2VWWG5wcFM5K0l0SDhNV3pvUVV3d0hmVitHdEJTRnJtV1hZcHdkZTVJa2wx?=
- =?utf-8?B?Mk8ra1IyaFJjS0FsVElRNnlielM0TGV6MjVRV1ExY3Y5WXBoU0JGbVZNQ2pB?=
- =?utf-8?B?M2k1allRbTRtWGhQazJOTDJ2WkVlUUpDOVVPVUZEMGFwRUVvdy91dlgxM29N?=
- =?utf-8?B?LzY2YytrSjNkNHdBYjVVa1MvVmo0QTAxaDJkTzdjUEdyUGxpUnhqaG5lUUIy?=
- =?utf-8?B?QUM2RjcyamNhZkR3Zi9OdmptWFBTOXNEaHlMVFhJWTVnVk5RT05QYlJNNkZ0?=
- =?utf-8?B?MURNT0doWXUwdWNpVEVidmtsbzRIT2JUWnl2aHM2a1ROZ3c3MnJlZVpLK0pR?=
- =?utf-8?B?NXZ4c0ZvTUI0NytYbUJNcHBLT2lwMFBiSTcvcC94ZytRTEo3REh4WE5Palc0?=
- =?utf-8?B?NTBCUTJTTjlvb1hIT29VZ0p4T3NRU2EwVUpPaUdST1laUHV2RmNmbElRUTha?=
- =?utf-8?B?eEZ2NWlSM20xUUlFditkVjh2bk9memlQYUp6WG1GSzNPQ2dKNncwdWQ3dWw5?=
- =?utf-8?Q?3z7LPE5orrxNrH/w=3D?=
-X-Exchange-RoutingPolicyChecked: CgpNeG8aKyNQUHHwMWMCNyHWN0HnX7E5mlsJ4u2OqxeKZ5NSrxeTWpSgqdw7Q3TWItUIPM0thv3y3ovmm8cAmHkXd3nQQYC4XqaPykWx4H+FVpv4YbEWV3c1YWrPmGUxAOeo0hLEhlCros9nm6W/AEBZTBq5u5/44nAnRe1wv8lm5dr2rGzK8CNV+BTjO1BdwtSlBhVAje/Xc6n6Bzw0AN7SmUgXj2jfcKE405Hc9ujHSIwAGbMns2IuhIkj8arFw1aAXE9hVSGRnDojBYmLyPsC+DTwdi5voMqB90a3VtSKt/M8wipH3AnoMlT88x0pNoeiVo/PoSoLhSI7+xjnJg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3af05170-9d92-4085-678c-08df54a85ec6
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:23:43.3091
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gDF0Wa36oqV4aoEtRxd33VoVvDDM2r48zSmFBwHnoInY0xQYtjIfTrs/FQY2uoaNYR7cC5/noDrzD3vqkmH8YXi2bhv1yaHKwsX6nhKWpfY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA7PR11MB9596
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Hungyu,
+HFS b-tree nodes are always 512 bytes.  Inside Macintosh: Files says
+the nodes of a B*-tree file are "512 bytes long", and TN1150 says "In
+an HFS B-tree, nodes always have a fixed size of 512 bytes".  But
+hfs_btree_open() only checks that the node size in the header node is
+a power of two, so it accepts any node size from 1 byte to 32 KiB.
 
-On 11/20/26 1:00 AM, Hungyu Lin wrote:
-> Writing a PID to a resctrl group's "tasks" file moves that task into the
-> group. Whether the move is allowed depends on the PID written, so
-> rdtgroup_task_write_permission() checks it at write time, applying the
-> same cred_ids_allow_move() rule as __cgroup1_procs_write().
+hfs_bnode_write(), hfs_bnode_clear(), hfs_bnode_copy() and
+hfs_bnode_move() only use a node's first page.  On a crafted image
+whose catalog or extents tree has nodes larger than PAGE_SIZE, a change
+to that tree can write up to 28 KiB past that page (with 4 KiB pages).
 
-cred_ids_allow_move() does not exist in upstream Linux (yet?). While the commit
-you point to below exists in linux-next it is the first time I hear about it.
+Reject any node size other than 512 bytes when the catalog or extents
+tree is opened, and log it.  A 512-byte node never crosses a page
+boundary, so the write helpers stay within node->page[0].
 
-From what I can tell, this fix does not actually depend on cred_ids_allow_move().
-Could the above mention and stated dependency just be dropped? Or, do not name the
-helper but instead name the rule that both resctrl and cgroupv1 follow? Otherwise
-this fix needs to wait for 
+Found and written with an LLM coding assistant.
 
-	https://lore.kernel.org/all/20261104-b4-cred-ids-v2-0-956213608f16@toxicpanda.com/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+Changes in v3:
+- Use SZ_512 (and include <linux/sizes.h> in include/linux/hfs_common.h)
+  for HFS_BTREE_NODE_SIZE (thanks, Slava).
+- Link to v2: https://lore.kernel.org/linux-fsdevel/cqBIXnOxXx3ey7plxkEtHUg=
+hzAOub4g70HWj@talkjune.com/
 
-to land and I do not see it receiving much attention. 
+Changes in v2:
+- Accept only 512-byte nodes, as Inside Macintosh and TN1150 define
+  them for HFS (thanks, Slava), instead of making the write helpers
+  walk the pages of larger nodes.  This replaces v1 patches 1 and 2.
+- Drop the KUnit patch: its cases were for nodes larger than a page.
+- Link to v1: https://lore.kernel.org/linux-fsdevel/MNEd8Lar2cPfPtaOkVL2Pis=
+pJ3ysmgFipjnu@talkjune.com/
 
-> 
-> It checks current's credentials. That may allow a less privileged
-> process to trick a more privileged one into writing into a fd that it
+Built with W=3D1 for fs/hfs/ and fs/hfsplus/ on hfs/for-next (a2c27efbbd43)
+and checked with checkpatch.pl --strict; applies cleanly to mainline as
+well.  Runtime behavior is unchanged from v2 (tested with an x86_64 KASAN
+build with CONFIG_DEBUG_VM under QEMU on hfs/for-next).
 
-"it" could refer to either process. Perhaps " ... into writing to a file descriptor
-that the less privileged process opened."
+ fs/hfs/btree.c             | 5 +++--
+ include/linux/hfs_common.h | 3 +++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-> opened. Commit 1756d7994ad8 ("cgroup: Use open-time credentials for
-> process migraton perm checks") closed the same hole in cgroup by using
+diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
+index f07038403..21ab54585 100644
+--- a/fs/hfs/btree.c
++++ b/fs/hfs/btree.c
+@@ -11,7 +11,6 @@
+=20
+ #include <linux/pagemap.h>
+ #include <linux/slab.h>
+-#include <linux/log2.h>
+=20
+ #include "btree.h"
+=20
+@@ -229,8 +228,10 @@ struct hfs_btree *hfs_btree_open(struct super_block *s=
+b, u32 id, btree_keycmp ke
+ 	tree->depth =3D be16_to_cpu(head->depth);
+=20
+ 	size =3D tree->node_size;
+-	if (!is_power_of_2(size))
++	if (size !=3D HFS_BTREE_NODE_SIZE) {
++		pr_err("invalid node size %u\n", size);
+ 		goto fail_folio;
++	}
+ 	if (!tree->node_count)
+ 		goto fail_folio;
+ 	switch (id) {
+diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
+index eb119a1c5..b2800721c 100644
+--- a/include/linux/hfs_common.h
++++ b/include/linux/hfs_common.h
+@@ -7,6 +7,8 @@
+ #ifndef _HFS_COMMON_H_
+ #define _HFS_COMMON_H_
+=20
++#include <linux/sizes.h>
++
+ #ifdef pr_fmt
+ #undef pr_fmt
+ #endif
+@@ -532,6 +534,7 @@ struct hfs_btree_header_rec {
+=20
+ /* HFS BTree misc info */
+ #define HFS_TREE_HEAD				0
++#define HFS_BTREE_NODE_SIZE			SZ_512	/* The only HFS node size */
+ #define HFS_BTREE_HDR_MAP_REC_INDEX		2	/* Map (bitmap) record in Header no=
+de */
+ #define HFS_BTREE_MAP_NODE_REC_INDEX		0	/* Map record in Map Node */
+=20
 
-This patch needs to flow through the tip tree which has a requirement on how
-commits are identified. Please change to:
+base-commit: a2c27efbbd43d2e3756860ebd1bf891d7481f2c5
+--=20
+2.53.0
 
-  Commit
-
-    1756d7994ad8 ("cgroup: Use open-time credentials for process migraton perm checks")
-
-  closed the same ...
-
-For comparison you can consider the following examples of changelogs:
-  commit 242c0ab4d51d ("fs/resctrl: Change last_cmd_status custom during input parsing") 
-  commit ee3d4c81d89c ("fs/resctrl: Add monitor property 'mbm_cntr_assign_fixed'")
-	
-
-> the credentials saved at open time. rdtgroup_task_write_permission()
-> still uses current_cred().
-
-Doesn't "It checks current's credentials." and "rdtgroup_task_write_permission()
-still uses current_cred()" state the same thing twice?
-
-> 
-> Use of->file->f_cred instead, as cgroup1 does.
-
-Could you please instead write what this means. For example,
-	"Use the credentials saved at open time, as cgroup v1 does."
-
-> 
-> Fixes: e02737d5b826 ("x86/intel_rdt: Add tasks files")
-> Cc: stable@vger.kernel.org
-
-Please place the "Cc:" tag below the author SoB. For reference, please see
-"Ordering of commit tags" in Documentation/process/maintainer-tip.rst
-
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
-> v2:
-> - Rebased onto commit 27369da9c651 ("fs/resctrl: use
->   cred_ids_allow_move()") in linux-next.
-> - Dropped the comment change.
-> 
-> v1: https://lore.kernel.org/all/20261107093253.62518-1-dennylin0707@gmail.com/
-> 
->  fs/resctrl/rdtgroup.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-> index 6e81b58e4cb8..c9b35fc2b513 100644
-> --- a/fs/resctrl/rdtgroup.c
-> +++ b/fs/resctrl/rdtgroup.c
-> @@ -725,7 +725,7 @@ static int rdtgroup_task_write_permission(struct task_struct *task,
->  					  struct kernfs_open_file *of)
->  {
->  	const struct cred *tcred = get_task_cred(task);
-> -	const struct cred *cred = current_cred();
-> +	const struct cred *cred = of->file->f_cred;
->  	int ret = 0;
->  
->  	/*
-
-The fix looks good to me.
-
-I am not able to tell why the comment change was dropped in this version, could you please
-add it back? Just like you had in v1
-
-	https://lore.kernel.org/all/20261107093253.62518-1-dennylin0707@gmail.com/ ?
-
-Thank you.
-
-Reinette
 
