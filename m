@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656609;
-	b=uCe6dH5NzZQDtUQZF8jDNIwwz5e2YzKJ3NkgY4LREJr/G8efm88cCt6HdTTE5Ec5qdqD
-	 xk+GxzoDYOao9IVVJ8W661vnOCQPqk7NCEfMbn+/sH4FdjT89hMR6kBGawDDQ4unxmvX2
-	 JulilzXguKlPvhxoO2Kiuwn6h7mPJOShUF9ziOpngXq+zI40FRq/Pzm826ZixybirUGvg
-	 BeCICJhoTOd139MGeD947UZGj3ajUHLDvfWZ5d2fOXqby5JcTJ2BjjMAxYM+h6cBiCjjV
-	 E0oO2YoHb44aLH+6/6BcCxvckjfzZR0RrlZKbpOxF/BEb7bueri4xMvSulP/jUzTbdg==
+	t=1796656615;
+	b=aJxmvN76IyQRfFwHbcQGcTYQYlKdTcSDYz6KQ4lmsVl2zOLMyP9frm3CjHbUnb97tb+s
+	 ZTw8e2PgbC8eFIIIMtu8Ok+iwOocNwbxXi9n4ObYEK3QYI2T5SZny5k8voBP72nIoh0tT
+	 OnHIiIcteI++OKFWtKQPCeWOK2rYCIu1UeegiDtnPHbJ5By4pxm16w0X07L5nygMTA23g
+	 Dhst9feHIIFd2AEniuoD6B5lPjpU6CxA+GfTdgGOl0ER3gMA0YEhEcCCy/Kamf/t+w8t9
+	 ejjcrFlHYw2b7brCzi0KqUfzM90lxBoIvQ+Ag1vREJj/68iZ6bAdMkau883HUxKJVYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656609;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=/N6erj2fBzk21iwX0wzzAONCwLrWIOMzvyAuzht5ifI=;
-	b=Rb6kf9de5zI1/5XKg/zScYwgwd8q1V0hr4yXArWLPKVyuObgD/XwUGZ/kEEna+lFUMpF
-	 Xu2ktNDaYBVfr/7USA168KBgYdpiWt/fCc57PV/HY+UaNcRBnVW2zL9OyPAnXm2BJHVs7
-	 dossMzeGVigVg/Ke0R324Hm2o8VRzl6VP2RxjctH+/52PcIMcVTwDqeWWUw6r/M8UTpgs
-	 7xiRkk5V3+G434ObLEX4iT3xbdQnMP2dy+ahYiogJL7gCl+oNY+2BYU6omulKzTp9JL9B
-	 WhXDLUG9pZGKGu6QNGC5OZms8sN9B19Pb6mEgo5PSpCF0EylNbrEdg2TQOGez/Fv5kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656615;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=X2jcDKGZ+p8ghUpC6UOrArNXOZuE7CjI1ni4nsO8V5U=;
+	b=VupdWBQbMZiBi4AcmwCebadRXaunResNJ3wnKVDssh70I1n8UyhKCUMqGCkDs98LCSLe
+	 ph7KybGdAaVdGVnyzaTd+nEf9jg73/QVb0qJJ9PBtwy/DsUFBDXH/7mk1L6vaRe7JngvT
+	 +m/CTV1yxxZlaJ0ye8YoNNIwHHuWNKylvjcM9oHe8kSsG1t8OvuJOIxb88sS4MNLcgEyI
+	 9EDn8tXSt0V/7BD/HBVIcyOS3quHsq7dJp/3uKr6XPJHBNlL3SDPL+C+5RcDyMbTWVi3E
+	 mnd/NOccKsFJq0/dnyumCIDuEIznwjGQlS/o6P3BGCGtZJMgZiAOvK7Q3fmfYOIjhWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1PX5s8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5A2606A68E;
-	Mon,  7 Dec 2026 15:16:49 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=p3e8YEQ7;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB730606A697;
+	Mon,  7 Dec 2026 15:16:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB730606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1PX5s8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2B41F0093B;
-	Mon,  7 Dec 2026 15:16:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656609;
-	bh=/N6erj2fBzk21iwX0wzzAONCwLrWIOMzvyAuzht5ifI=;
-	h=Date:From:To:Cc:Subject;
-	b=Jv1PX5s8AiOq5yJ0p8+IXIc0JZ+F7/FD1XO5hiD7tilkNzRMArWWkVC+ytStvudOg
-	 J/TGH+RsngEgYH53Nnh+nZCb2a1fz08+NHrgZ/4oI2awxRetSxjvuvvh2wkh+PGPXd
-	 2x2uDu3EPoovTZ3xFyPzT+5FdT4pI07pRIU/mOeKeGtXM6xulVcmVDPIfGzKxCNyMI
-	 x+eL1SGpaVBj4Yj/dHX/F1IyhXnPrpZtRhy2Ya9i9b3cT0ye8bOkK5FKse3Vn1vbUn
-	 zr8CvWXxFwggpDKeLfxE1zAZrnyPUGlyY0eFHQOmIjJwq5VoYV43/FA2vWBLOAKPNg
-	 NRnJdHNxNjx6A==
-Date: Mon, 7 Dec 2026 15:16:45 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Subject: linux-next: manual merge of the kvm-x86 tree with the origin tree
-Message-ID: <axbN3eKahCVhnErQ@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=p3e8YEQ7
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 2CAED20B717A;
+	Mon,  7 Dec 2026 07:16:50 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2CAED20B717A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796656611;
+	bh=X2jcDKGZ+p8ghUpC6UOrArNXOZuE7CjI1ni4nsO8V5U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=p3e8YEQ757o/iXCo9+OVd73DTokFX0Xhap4JhoUrPZW4Gsq4B2uBHdivowFocLE8P
+	 ZZuxl8fqCIst4GmxGh+e0ZtBBNfnmXLEkClcquHPsk4DqONqoU6drq+t7uDmFaQ9Yh
+	 W/5buzUmTiRzHQCQ4rM26aZz7VUB4t6OrdgfRaRI=
+From: Wei Hu <weh@linux.microsoft.com>
+To: longli@kernel.org,
+	kotaranov@microsoft.com,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	edumazet@google.com,
+	andrew+netdev@lunn.ch,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	stephen@networkplumber.org
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	gargaditya@linux.microsoft.com,
+	kees+treewide@kernel.org,
+	kees@kernel.org,
+	mawasthi@linux.microsoft.com,
+	weh@microsoft.com,
+	edumazet@kernel.org
+Subject: [PATCH net-next v14 1/5] net: mana: validate the HWC doorbell before ringing it
+Date: Mon,  7 Dec 2026 15:16:41 +0000
+Message-ID: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.1@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.0@linux.microsoft.com>
+References: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.0@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,115 +83,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="D4W5hDCICVSGzM5L"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+From: Long Li <longli@microsoft.com>
+Date: Mon, 24 Aug 2026 20:04:01 +0000
 
---D4W5hDCICVSGzM5L
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The HWC gets its doorbell page from an initialization event. Unlike a
+registered device, it uses that page without checking that it fits in
+BAR0. The EQ can also try to rearm before a page has been assigned.
 
-Hi all,
+Check the page before storing it and skip doorbell writes until a page
+is available. Fail setup on a bad page rather than waiting for another
+event on an EQ that cannot be rearmed.
 
-Today's linux-next merge of the kvm-x86 tree got a conflict in:
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Signed-off-by: Long Li <longli@microsoft.com>
+Signed-off-by: Wei Hu <weh@microsoft.com>
+---
+ .../net/ethernet/microsoft/mana/gdma_main.c   | 25 +++++++++++++------
+ .../net/ethernet/microsoft/mana/hw_channel.c  | 19 ++++++++++++++
+ include/net/mana/gdma.h                       |  1 +
+ include/net/mana/hw_channel.h                 |  1 +
+ 4 files changed, 38 insertions(+), 8 deletions(-)
 
-  virt/kvm/kvm_main.c
-
-between commits:
-
-  fca5e4804655f ("KVM: Set mn_active_invalidate_count when the VM's mm is r=
-eleased")
-  fd00a80aa395b ("KVM: WARN if there are in-flight memslot updates when a V=
-M's process exits")
-
-=66rom the origin tree and commit:
-
-  70659bd090ecd ("KVM: Destroy memslots immediately after mmu_notifiers are=
- unregistered")
-
-=66rom the kvm-x86 tree.  This really needs double checking, especially
-the ordering.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc virt/kvm/kvm_main.c
-index 926040ed39644,88a131b13735c..0000000000000
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@@ -1325,32 -1352,27 +1366,30 @@@ static void kvm_destroy_vm(struct kvm *
-  	}
-  	kvm_coalesced_mmio_free(kvm);
-  	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
- +
-  	/*
- -	 * At this point, pending calls to invalidate_range_start()
- -	 * have completed but no more MMU notifiers will run, so
- -	 * mn_active_invalidate_count may remain unbalanced.
- -	 * No threads can be waiting in kvm_swap_active_memslots() as the
- -	 * last reference on KVM has been dropped, but freeing
- -	 * memslots would deadlock without this manual intervention.
- -	 *
- -	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
- -	 * notifier between a start() and end(), then there shouldn't be any
- -	 * in-progress invalidations.
- +	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
- +	 * to detect a unpaired start() or end().  KVM increments the count in
- +	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
- +	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
- +	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
- +	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count mu=
-st
- +	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start=
-().
-  	 */
- -	WARN_ON(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
- -	if (kvm->mn_active_invalidate_count)
- -		kvm->mn_active_invalidate_count =3D 0;
- -	else
- -		WARN_ON(kvm->mmu_invalidate_in_progress);
- +	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate=
-_in_progress);
- +
- +	/*
- +	 * Squash the invalidate count so that arch code can update memslots
- +	 * as part of VM destruction.
- +	 *
- +	 * TODO: Drop this once KVM x86 no longer relies on setting internal
- +	 *       memslots to munmap() the corresponding VMAs.
- +	 */
- +	kvm->mn_active_invalidate_count =3D 0;
-+ 	kvm_destroy_memslots(kvm);
-+=20
-  	kvm_arch_destroy_vm(kvm);
-  	kvm_destroy_devices(kvm);
-- 	for (i =3D 0; i < kvm_arch_nr_memslot_as_ids(kvm); i++) {
-- 		kvm_free_memslots(kvm, &kvm->__memslots[i][0]);
-- 		kvm_free_memslots(kvm, &kvm->__memslots[i][1]);
-- 	}
-  	cleanup_srcu_struct(&kvm->irq_srcu);
-  	srcu_barrier(&kvm->srcu);
-  	cleanup_srcu_struct(&kvm->srcu);
-
---D4W5hDCICVSGzM5L
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWzd0ACgkQJNaLcl1U
-h9B0TAf8DYeVeHBeUQQtqOapRyGvku83uccImj8v2Ljl71h1Xkn16gpMTFGOomxW
-QzeKgw7y3/3teh4n2eP3aqNL2GVaQD0bJY+NJa2xSHzqyaxXWqa07X5aMq2s3zb2
-bVJgZ7ZcSCHIAEGnl4mWchDzPAz8gvK5IqK18KHcJQ1vd56W8hNUu5fEDGhfJomF
-XsULMl9UrdBcRp3towDsJ6zd+ZXxmbbf9o0g34271LkDAwI17cL926P1KdF1OrOV
-r5almoQoXjGkXj9veksFOizY808uiARhym9E2eSCIkvKenofY5kHqBbLgus5dt3f
-bzuYpkxm9ZOBHC/YCAnOwnoMggWStQ==
-=r0nG
------END PGP SIGNATURE-----
-
---D4W5hDCICVSGzM5L--
+diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+index a2e167ef1b5a01ccc5be223eba777464461ae9f3..88280452d6576ed917e0cbcdc766fb23bd0100a1 100644
+--- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
++++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+@@ -547,13 +547,28 @@ static int mana_gd_disable_queue(struct gdma_queue *queue)
+ #define DOORBELL_OFFSET_EQ	0xFF8
+ #define DOORBELL_OFFSET_DIM	0x820
+ 
++bool mana_gd_is_valid_doorbell(struct gdma_context *gc, u32 db_id)
++{
++	if (!gc->db_page_size || gc->db_page_off >= gc->bar0_size)
++		return false;
++
++	/* The page size comes from a 16-bit register field. */
++	return db_id != INVALID_DOORBELL &&
++	       gc->db_page_size * ((u64)db_id + 1) <=
++	       gc->bar0_size - gc->db_page_off;
++}
++
+ static void mana_gd_ring_doorbell(struct gdma_context *gc, u32 db_index,
+ 				  enum gdma_queue_type q_type, u32 qid,
+ 				  u32 tail_ptr, u8 num_req, u8 client_offset)
+ {
+-	void __iomem *addr = gc->db_page_base + gc->db_page_size * db_index;
+ 	union gdma_doorbell_entry e = {};
++	void __iomem *addr;
++
++	if (unlikely(db_index == INVALID_DOORBELL))
++		return;
+ 
++	addr = gc->db_page_base + gc->db_page_size * db_index;
+ 	addr += client_offset;
+ 
+ 	switch (q_type) {
+@@ -1538,13 +1553,7 @@ int mana_gd_register_device(struct gdma_dev *gd)
+ 		return err ? err : -EPROTO;
+ 	}
+ 
+-	/* Validate that doorbell page for db_id is within the BAR0 region.
+-	 * In mana_gd_ring_doorbell(), the address is calculated as:
+-	 *   addr = db_page_base + db_page_size * db_id
+-	 *        = (bar0_va + db_page_off) + (db_page_size * db_id)
+-	 * So we need: db_page_off + db_page_size * (db_id + 1) <= bar0_size
+-	 */
+-	if (gc->db_page_off + gc->db_page_size * ((u64)resp.db_id + 1) > gc->bar0_size) {
++	if (!mana_gd_is_valid_doorbell(gc, resp.db_id)) {
+ 		dev_err(gc->dev, "Doorbell ID %u out of range\n", resp.db_id);
+ 		return -EPROTO;
+ 	}
+diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+index fb9f38f65911ca9e4171f03ff7f9c8f2a40b5b28..130b249318f208ae8369c98facf5113a3743cfd4 100644
+--- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
++++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+@@ -123,6 +123,15 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
+ 	switch (event->type) {
+ 	case GDMA_EQE_HWC_INIT_EQ_ID_DB:
+ 		eq_db.as_uint32 = event->details[0];
++		if (!mana_gd_is_valid_doorbell(gd->gdma_context,
++					       eq_db.doorbell)) {
++			dev_err(hwc->dev, "Invalid HWC doorbell %u\n",
++				eq_db.doorbell);
++			WRITE_ONCE(hwc->hwc_init_error, -EPROTO);
++			complete(&hwc->hwc_init_eqe_comp);
++			break;
++		}
++
+ 		hwc->cq->gdma_eq->id = eq_db.eq_id;
+ 		gd->doorbell = eq_db.doorbell;
+ 		break;
+@@ -182,6 +191,10 @@ static void mana_hwc_init_event_handler(void *ctx, struct gdma_queue *q_self,
+ 		break;
+ 
+ 	case GDMA_EQE_HWC_INIT_DONE:
++		if (gd->doorbell == INVALID_DOORBELL) {
++			dev_err(hwc->dev, "Missing HWC doorbell\n");
++			WRITE_ONCE(hwc->hwc_init_error, -EPROTO);
++		}
+ 		complete(&hwc->hwc_init_eqe_comp);
+ 		break;
+ 
+@@ -676,6 +689,8 @@ static int mana_hwc_establish_channel(struct gdma_context *gc, u16 *q_depth,
+ 	struct gdma_queue *cq = hwc->cq->gdma_cq;
+ 	int err;
+ 
++	gc->hwc.doorbell = INVALID_DOORBELL;
++	WRITE_ONCE(hwc->hwc_init_error, 0);
+ 	init_completion(&hwc->hwc_init_eqe_comp);
+ 
+ 	err = mana_smc_setup_hwc(&gc->shm_channel, false,
+@@ -690,6 +705,10 @@ static int mana_hwc_establish_channel(struct gdma_context *gc, u16 *q_depth,
+ 	if (!wait_for_completion_timeout(&hwc->hwc_init_eqe_comp, 60 * HZ))
+ 		return -ETIMEDOUT;
+ 
++	err = READ_ONCE(hwc->hwc_init_error);
++	if (err)
++		return err;
++
+ 	*q_depth = hwc->hwc_init_q_depth_max;
+ 	*max_req_msg_size = hwc->hwc_init_max_req_msg_size;
+ 	*max_resp_msg_size = hwc->hwc_init_max_resp_msg_size;
+diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
+index e17219a29fa5ffc813e73a1a5d4f86f6fa6c8503..22cb44c1360e0a2a8d845331fff3947ab3c40e69 100644
+--- a/include/net/mana/gdma.h
++++ b/include/net/mana/gdma.h
+@@ -1183,6 +1183,7 @@ int mana_gd_post_and_ring(struct gdma_queue *queue,
+ int mana_gd_alloc_res_map(u32 res_avail, struct gdma_resource *r);
+ void mana_gd_free_res_map(struct gdma_resource *r);
+ 
++bool mana_gd_is_valid_doorbell(struct gdma_context *gc, u32 db_id);
+ void mana_gd_wq_ring_doorbell(struct gdma_context *gc,
+ 			      struct gdma_queue *queue);
+ void mana_gd_wq_ring_doorbell_ext(struct gdma_context *gc, struct gdma_queue *queue,
+diff --git a/include/net/mana/hw_channel.h b/include/net/mana/hw_channel.h
+index 1ab2d66c891e42f3a847e62acf75b69fcf7ffb1e..113b01325137bfbab4a0b4c42f1ee883dbcbedb5 100644
+--- a/include/net/mana/hw_channel.h
++++ b/include/net/mana/hw_channel.h
+@@ -186,6 +186,7 @@ struct hw_channel_context {
+ 	u32 hwc_init_max_req_msg_size;
+ 	u32 hwc_init_max_resp_msg_size;
+ 
++	int hwc_init_error;
+ 	struct completion hwc_init_eqe_comp;
+ 
+ 	struct hwc_wq *rxq;
