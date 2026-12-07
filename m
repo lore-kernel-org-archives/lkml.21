@@ -1,95 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796619876;
-	b=YLtjeQOguRvEJzJh054GEKJbQiYg7uktDIYa5izMOyyOPXg1QrflSQguv5hTNE3LIklW
-	 sjCodFFw6gw3eZiv6mictMO3RVTSaX7HW52fYV+1brEXkZMM5S7p7K+fhKA+q2mfz4hJt
-	 GeTiHJq+IZwFwWVJ3PpPdRccWmx8EgRi3IsdrtOSa12VnKjaxzFxlO8iJY/gONnlp4TwV
-	 z7wQTKTXwMVpPHgvK4vatVPThx5RC97IME4FDWYmapzYTiiVmB5h18k+TID8RYJXN6rGP
-	 chNHKC8bKBB/5CFiYI6BOHTrkYnLSGsv5DKzEgKW2zgmh5oo+pMRiASKmX1NDZEfiDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619876;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IghRM1JjsibtAJqCudFhpPZ50J3NdeAwAhSYnH0Clc0=;
-	b=ILb4Basm/sGuj9KUPqsowHKWK6KDMDqNBunaiYZk0kPVuhsCseB9/1vn6bG+kOoGK488
-	 LEvr+qkuAb6CScypn57Hf5qdnki3o/B41sV8yHgxsTssfc9NEqbkjTHX6A4MsCy8Bba4h
-	 97AGV1owLfy0ZzAsXJnRqk68Nz1I+BY0UrAH91JTWybZEcnFKcP9dibLiy4c+u4vM5Lp4
-	 Eo3JpqKmSRjzUprfLctUnEwaN89551M8+g5O6mqhf19Vfox6PAF0HcBXvCWuXG68og6L7
-	 l4R2BaAEnhZj97HivMSOsMK+KNJYfqWn6/ifQBkvbuGfoUeNderRJxJ601NwVQ7STiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="khbM1k/a";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.30
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013030.outbound.protection.outlook.com [40.107.201.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.135.125
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796620166;
+	b=ZDMXlJw8pnAeM1Y3O5qBrB+aoKgRqfqvf/YDA3NdMJUTxNlbF8s0SocnoeEkW6xs+rOY
+	 p/SODLt9QuMT6UB8KWw+4gQYJis2fZ3AO5ZyWLP/mK9G6XTPKUlILy78mxJSXFRmfU/8t
+	 4LPMDv9sGVkdECGx9T4lvvWQP0CCR5Jtttd8eKkOS3jkeDaZFly/blJUuCV8kpgL24yYi
+	 g3mgqKtGyDPpF8fg3/dn+cgdmlOk7FpEN9FpAReo09P3s32odJ3GxZARvoWFx7aFPPtDk
+	 lbEt59WPnYFlX5/+GSJuESuSdWvVrQkQ31gEN7rWkzPQBdtYUrFOa9RU4WTgexCLcPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620166;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
+	bh=h6OZ8hpmd/4MdnfNzx0BBY3cUOzV0tqsmC1UhafPYTY=;
+	b=s0X/6usgHXe6eeAn+4Ft0IBm1c9SuASCeOX4XksXd6MsSi1XKlFjf7VA4TGFHbHRDSk3
+	 ye+ZHQ15FC2DzXvzq7aZ8YBFsNbVpCsXmNJQeO8Nzmk78Q/dZoyTfkCrAoPRjHhFPPldm
+	 Eq0Z7Oq3z/0zylPK/91k8DHRMwdGZjoRobfx3s1jMOP6fp8paGs0CGbb9ASEdhQDyF2oN
+	 Lffv3pZSnLKk/ki3nxS5qnoa2OJ4EBpsMi1cLAJTB1tb55J47Da/fst3/F/YHJSR6Tc7l
+	 5Z0oIRq0GkSvNOxh9RvQjnGhQoGUKaF68LYgbOqtkKP2XkDCLzXXzyU1Yxp4oOan/tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=O7gt7avs;
+	arc=none smtp.remote-ip=74.6.135.125
+Received: from sonic310-15.consmr.mail.bf2.yahoo.com (sonic310-15.consmr.mail.bf2.yahoo.com [74.6.135.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF27606A31D;
-	Mon,  7 Dec 2026 05:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF27606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F38606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:09:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F38606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=khbM1k/a
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IjZBe8XK9d9CJ5u+voQUXKGRQJq5BA+L3XkmcakNm4uIUNKp0obouL0KBeQ0EhcB2G7sGn2u2mnXPPX6GEBMsyAfMx8Owgxil5UVmhNQALZZ1ZFUiRHlQBD2gpkZ88NfRcISdsjT9DNe8ERv8Nsbkv3Cx+KkjNmKPNGgP6QBUtYVjA74h2aIsgHt4hk9GNmPzQnhs3ZgxLvhXZK6l3L0r1KlDpPYefcBji5+c7NjVkf5SbhklrostiI44EPfj3kaFMMUZA4giPLUnRJm3lqPNneosfJelNQuuxAnPpa+2lQIKU8QfzfBuCS0rLraMjNSPT2XeML17pg8XSzRkWksHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IghRM1JjsibtAJqCudFhpPZ50J3NdeAwAhSYnH0Clc0=;
- b=AdG17KNOIpJW5ompDxzIKI35+73cpmbDS1eziPakrd6Mu9Qj0AkyXi7wF9CwY6sUEcWa6hUT7VarxdoH82Ebd6lfT4sjO0huPiQghTvL7pgowsZy9iruh8k4TvqRRqAt1P/m5GhXo/GixIJHfM30w2QZqDvgg6uhuItocpij0FZZIjKLEIKQYRSLGMgvTmsaCr68F4+FA5mCV/IZnuBHjPKWL/t7bnnCOtZJkGzr9TZ/Lr3COMQbI3BN9Du+QDPl14YIbyAizAtLVpqVvWYX4EbOlUpOlEQtEFgHbTRYyH/1YnYaJoty8Qic+FB9Z4tsRQLkh1IAO5FO0Fn4wp+Eww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IghRM1JjsibtAJqCudFhpPZ50J3NdeAwAhSYnH0Clc0=;
- b=khbM1k/ah2tBzGd8j6c55ngCZk8mMKdz609CKMrMi1tow2q2tH7Zds88JWIucdd7UC8c48pyxAD+yWU+KZ9x4q1w5zMA/6y3ChRzjZJ+ZGQVAmcR2N/EhxSvlts5RB/LdQBmr8bViO4iYMfwbcvvzmgC+Z2H1yOk+0K2yL36J0Q=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from FT1PR12MB155092.namprd12.prod.outlook.com
- (2603:10b6:170:3d::20) by IA0PR12MB8302.namprd12.prod.outlook.com
- (2603:10b6:208:40f::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 05:04:32 +0000
-Received: from FT1PR12MB155092.namprd12.prod.outlook.com
- ([fe80::22f5:3f1a:b201:15a4]) by FT1PR12MB155092.namprd12.prod.outlook.com
- ([fe80::22f5:3f1a:b201:15a4%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 05:04:32 +0000
-Message-ID: <c304b2e4-8024-4816-9342-72e6fa86445f@amd.com>
-Date: Sun, 6 Dec 2026 21:04:30 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v5 0/8] Add SEV-SNP restricted injection hypervisor
- support
-To: Joerg Roedel <joro@8bytes.org>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <bonzini@redhat.com>, LKML <linux-kernel@vger.kernel.org>,
- kvm@vger.kernel.org, x86@kernel.org
-References: <cover.1794171754.git.huibo.wang@amd.com>
- <axKr4j3oXNnEpi4Y@8bytes.org>
-Content-Language: en-US
-From: Melody Wang <huibo.wang@amd.com>
-In-Reply-To: <axKr4j3oXNnEpi4Y@8bytes.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PH8P222CA0029.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:2d7::7) To FT1PR12MB155092.namprd12.prod.outlook.com
- (2603:10b6:170:3d::20)
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=O7gt7avs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796620165; bh=h6OZ8hpmd/4MdnfNzx0BBY3cUOzV0tqsmC1UhafPYTY=;
+ h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=O7
+ gt7avs1Zgv4NNC28Oq2q0359iZYeq4pMwoQCRl/KVtMCBvzQjmDQItSN5hPtU2PuI0E24cSzW5YRS
+ ghuhlhrCuZbSHcbj2oc6QmNfcBbbHw2o7RvUpr2c21v6LINJs20FLpa6p+1YifTF4HO874iufnKcE
+ sYL+A1Uk6fgbH3Zo1BYwDFrIM2cahk2HO+jV9nq1HA5Wj7QVI9rx5JqQDM7bWGAqeUckIksuF65wi
+ aisOcdB17RXZd4NvtgF4e6ls/eD5sCBL/V2ARwzG/TJ9RsAFwojyIekhFyzSZr4azmcMYSJrsLe44
+ owkv9G4v91hd8GCk9F9YoBdA3JeEDJcQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1796620165; bh=K4PpExyoaB96s7ZVJl0zvcAv/6yYAiQebuJCFBPZmda=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=hMnS0KiHF2zJp2hiBIunhpJmmpk
+ gaY9nIw4gshVAOIH+uAJsOUCBl3DPkrWUt2d2v4p03u1Nud77q7adLVhCObITYClH+dQH614r/InV
+ cMjRf19yFlJJGMegyG8mZE2JCKsp1cFc54rSheWAVxJG9ibwKde2BzAGOW4CDpZRLa5n+GxHMh+bE
+ 59p41wRcc5sXywNherqjfjbHf521WdwnJXjkOcXF7lgaahLyMe7+eTHN0j5TFdeXhv2TVTqeajmsj
+ Pm3I2EqTdhVAMgGQGfeOHvKvJOcMoDQrDNx4Zg5v8bTHa5rUTMLLlE2SY8jLxAdy0qD4HFDJbkq25
+ f0vbcvw==
+X-YMail-OSG: urkISkYVM1mOgV_0ZnFGfMiGt7OHXCrXk5bzGDrsaoK8OgPQb9_tN9ZbHwM5shx
+ vlLkMfhiixR86bllqgwduzwZafoGIysMNUYPi7sXffXPVTNOL0mumjEOMy5p6svOC2KGIhsnZfLP
+ nBn_nAP9RL6364cmwWahmG_X.JkCMC6yYBx_hYJ0HWwxAkusAuC7kb4dSHpD8dGQEMM8t7dAbIQT
+ m3Zs_JPa30ibFAkCB8y4hlp1.s3vFz1lqPAhvqS9aBRt26asySCK5SUkj6bTGL2asdKSQV7G3dLd
+ aysx2z._gxyKGMdVchEnqWS3MSSWm78RMH_pJaCKvyKwFIg6aqrk1lGrU23tXogpmZEacjkjn19j
+ W2raAbj_pPHj8fIGz2OBAIZ1G7yMyQSBKMZwIzONcK6k_IimMJ_yyFPUYCEBaVZDGsVcGcTe8cRU
+ 5b0vs0xGC3fBaY1mlO694sAWXCgJiCU1KcevZW6gXDqB9kzTiAcb698WBVuzxyTEyuHC7G9Hwrae
+ eV8r3FUUNpNBPbFWeSN.1vr4Q_IGvaEnpPnGhskAh5H73YmWzCNP6PKulMIMjoF2G9fhufwz1lVu
+ 2DNoUAGE_q0En9gzSYqTARAo7xj2geut5njVTwqJzUEyQDq.SWdi_oo1n5ePxxkvmb_ulCyy0_WQ
+ lHH8jBym1y3UqnoU.rVl_4BbsbXg7LS1hyUD1lS3e.gHzsqfQfckLHea9RPkmavwvUJiHPvQL2AR
+ 0X9KNPI.7WuO.XQ1r7CliCpPaacmxRXntkBU0uROlCZkr4jaeZAeebAQzJFkEHJbHGlPDDEcoS7s
+ YtGYwW8gEkxuivG11BHCWY5t4BSMa_K1yKv5J0N6JE7m0kniCVrMjEseeLRTncBJiwfKSECOS6Y1
+ 0bRdJVl7tXccQxArrHfcJ4Vup7lEsMkSlQJNWybHvxsMRr5y_7McC.fwPTGHpLnb1feXxf5lW9SA
+ avgFeNqWcP1Zb0NrAVqDZfEbfdcHuPcGn1S35LNsf28pZCRkczgQCNGJfGOlDh32x83MfceZ1n.Q
+ aHDWpHcDDDMLdrco1sYAy.crMoK6DczsovKaWtVSSQCbn_NKxkaR.8f.2Kh7qxYRV3p3WnIK29WW
+ VJY5tW2fJEI_uO7CL4biVhg6hCYhknvMzG8HTyCzzmMw_vqeTaOE_u8j8Hf5Sop2Uhzzz02zmALg
+ 6zNmsVRTUR8OQ8InlOunwfT4wKqnZpSKTj9Kqf3viaVOZ4KlCywDEF8KawQhQ7DS_GazKthMWO4D
+ K3fBxn.qtXbUdcnlTgCSQaFUcp6vLCiC1.z2qee0j0IogTZFf6i4af0K9MfTCu.u9IHanXoYHTvG
+ enls4Q01e66y5XMo2QufMfzyeb1nJstOvwLXC_VVOje_CVoM1NgCFGTM94GFLrxBQUga4j2d53vC
+ E1meXe5ig4AxHyF6updWjK_1sTNkI6UADbRjbeuK464Tth7FKT5tlCBipsnsALPLmfRiHwlBx5ff
+ zfECu_NCakKwbaWM1o08Qws61jF9MU2Q8ILVhiWjzYb7IAr1nmJOgzmKNzv_Ekyo9uX0OVUDbb27
+ CRqigFh.OD1PnWISjAa5PUCnySqrNXBo0S4M6HRgETlKVC40KrPBZPMD0_vGAVPv9h4No3uHdg63
+ vtWYmOhYqu.LUdNr7equLm7QKaKp6VR.2xIimM7R8fTsHwiXGGxjlfJ752909lxvmMLs7WQsX8Ir
+ Lq7CYMFB5JUV33zR7HLF8Q.oaoHrKm3OtW9Vghdswor7OkgKZg2rcEtAj6lHl7BUTxazIDQs3MF6
+ 41tBYyIaYU4btnxfLQfgxDW0IX7_RJS3xfLaPRZhV5xlBZTDA39iQS.vBXURvHBSz1E7KGZLiqgq
+ Pdob6usGDGDmdAkdLsg.h2NKsNtVPLWH4Gihc6jWqZ33QYgNaAS7CLxPV6SEy9xLEiV4iwyQSPgs
+ iSu2t7Oasu40Rv82GFkgfVsapHKq_GlgBi5MkaXyl6hXqrtF0B4bDrEI09n.fThJSKxGlngAiipN
+ 3VbrfADCiu_.6DXQRfHSN2mdksJcObL_lnFomVDovfTjC5NzgNu5Hg2YhoXYg0vQGwx9DV0lTrf.
+ ENp_AYVr3Umho7BKuJ1gFGNBATRmCh8MJY9VfuD0lsF2sAiECmzHNbXY68q3yxONPSpfpD7bZ8pl
+ kDWASNqmdz0JvYWw0CZpICv8w3TO295n17v5QsZUOIuHfAwVHNPx5IddrJzGJIXepmIrKBsee2Yw
+ 1JBNgN9vjOZ46NrK9djdkD.DUD9snJbQ39wXV6S3gYFtyQazuec3BU4RZT0erfTXQAh8-
+X-Sonic-MF: <deaner92@yahoo.com>
+X-Sonic-ID: 8e56b616-cb62-4767-b431-511f269ac778
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.bf2.yahoo.com with HTTP; Mon, 7 Dec 2026 05:09:25 +0000
+Received: by hermes--production-bf1-8768df57c-sm5vm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 914841c2848a48aeb4a013a20d144b08;
+          Mon, 07 Dec 2026 05:09:20 +0000 (UTC)
+From: Jeremy Dean Clifton <deaner92@yahoo.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com,
+	Jeremy Dean Clifton <deaner92@yahoo.com>
+Subject: [PATCH v2] Bluetooth: hci_event: Ignore BR/EDR-only events for non-ACL links
+Date: Mon,  7 Dec 2026 05:08:02 +0000
+Message-ID: <20261207050802.549876-1-deaner92@yahoo.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,79 +105,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: FT1PR12MB155092:EE_|IA0PR12MB8302:EE_
-X-MS-Office365-Filtering-Correlation-Id: e93a5fd6-619e-452e-3308-08df541f94b9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|10067099003|56012099006|261021123027099003|22082099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	2I1SdWUtGvOdFFberFs2YTQXXjHuOmMo6MY9zj/5ELuWMoiNDLsdKE4nhc23yhFED+zCLOf6bh8Fqs+gSzd8Mkv3mSOjwQiMWGdYmTJZEpGTjfhFhTrMMNodSv6WOSZzlKs/21Q967LxjuLtN88tewmwyJ6ujlQlC4j4VxH3xtsPl1uV9KchT1UhX7FPW9zAbxQBcfQgaFXN0UXgZMuft/POvUBSW29/Tg7//Lx5lLa+c/tnWBXKgr2UQopDN9mJYgVWyUwvE15uL89EywGVz0JlGWqMgGzLsNadwFNEjgNYTNVMrv8LAtC3i4ZfoE5DQ1t3mukehx0htB6rz7NZy2jJUIc3Uj/8+GCmH/M5sBtt6+jCSwwB/CantT+idJYQwH2HGP4VBo7xJBIABeXAgYK/LszmCR+ruUEisKN5etuijPn1L8+DTsRRV/IbHjswN0OBtNCMvsyn4Waui3AYsjfXPdAJ394K4aRFveMnXc0+QA18uQQbJPol6pHHLYNrx1Xy7BDOySjG6sUDgg91NdRCtyo+YZYoYoi8+m7YUvT2oo9JRz5zuC2IrD/WU7B0a5OrRM1YWfWiQJvDoOk0Y3wMBdFoPGvSvkaJFvrHQ9WzY32YxJcPXUlDnTGmMhF5
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR12MB155092.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(10067099003)(56012099006)(261021123027099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YjJPVjFmN25xYUIwb3ZhY0EybGtvMmFldVYwK3J5aHRzejFNTnh0cWRqNk92?=
- =?utf-8?B?eThNOUJ4MnhMdXRHaExkNDN0VkF6NGgzUGtka08vb2dGU3FBbmRlWkhJRVZs?=
- =?utf-8?B?UmlJRWptZjBia0pHMWwwRkZPbk0wRDNoWlZ5ZlMxM1JtbGVYZUFHbko5YkhL?=
- =?utf-8?B?ak9HaVBLWDNKOEZ1UlF1WlNMcFdEZllLQktFZ245VUUrNXlVTXc1Q0s1dDFH?=
- =?utf-8?B?T0FsamFIejl6L1JRN0Y2M3IrSkxOMit6TDdaRXpib3VBRXNNUTlCbUJXc1hO?=
- =?utf-8?B?dXNJbnN0d0V2Qm15RjNxRzZLY0V2OTNCVjdrNFJSMmMrWmRRNkJFaTZOczFQ?=
- =?utf-8?B?NEROWWFBTnJlY0M4NGNqRGhSVXFnU0x1LzZVMGxUZ1NWNzc4Y3V5dExENy9Y?=
- =?utf-8?B?cTlha2k5d1FLZnVaZ2FwZHBmMnBFSDNsZGdHaEpuS2NVZnRuYndaOTZReU1m?=
- =?utf-8?B?NDNtZ2VQR1o2YythZlNiSG9pZmI2djdHZVJpcDBHV21lNGRkcURHUFVvZXgw?=
- =?utf-8?B?QWtnekRFbDRPTTdSMUNjbHc4Nm1lUmt5aFZFSkJsQnVGeVNrQ2xDZS9CU2RZ?=
- =?utf-8?B?Mng1VUo1Z28vVzZVUmpRQ3p2LzhPZUhiZzh0ZHk2RmVpMGo1ZUljcFdlbGZS?=
- =?utf-8?B?TDJ3cEtHWEJ1MW82aEVNUUNPMnVtWmxuakgwQ3JJWHFZRmtmUHdUTndNbTN2?=
- =?utf-8?B?N1QvUEhmT1liYm51UXArWVJOWFRVN09ieXNyTXhic0R3RVZGbEM0U3VBbWI4?=
- =?utf-8?B?bWI3WmNjdmhNZDFBWjhnU1pVTEF6cGJLQUQ2RDhEVWxvSlFqTnNnbGVvSG9Z?=
- =?utf-8?B?ajh0TUJuWVFKRWdlSTFYVSthUGpPbnNXYmJiY25kYXorNHAzWFVmNFNYbXlP?=
- =?utf-8?B?TWJVZk9LemQ1dGlGVWxidk93cmNvMUdTL2lXOHVFUjM1cklQeG5sSlpzMUp0?=
- =?utf-8?B?SGlwVDBOVk9JbkJneUpscDJzOTF2c0dWVzd3dFNTcGo0UldKQy91WGE3dnhP?=
- =?utf-8?B?dldzUFVSbll6Q3RERU9INTN3VnlaSFhSNjhsR1JicnVDMTRQVWhUSldkemZk?=
- =?utf-8?B?N25kczJpckl4MERibUtGaVhZMkVsN1NCK2hOQTVRSXowVGFwV2dWSXd0UXdx?=
- =?utf-8?B?OGI1UE1xMHNUSGZwbWxrZXdtcnBGMmJlNW05MHczejhJQUFmU0E0NzZldnlw?=
- =?utf-8?B?QXVRVTQzeThCVzhsTUFrRVFtNkRINkN3OHpxS0xhNzJiTExtQXV0OGhvbjJO?=
- =?utf-8?B?Tng0R25EL0VXMHZ4bnQwWDFFaktpNXM3aEpIYWoyaEFIcmNpTU5MSEtydWhr?=
- =?utf-8?B?c2N5NEVhN0JOSmY1L3FLZ01RR1JHS3E3T08ySGNQYXgvMW5kdXlpWnZ3UkR1?=
- =?utf-8?B?TTdmN0dGMEtBTFNpU2lmOUd2anQybHhDdTZQMEZ5emZWZWdySGJDbG5ET1Q4?=
- =?utf-8?B?cjVlbmdEM2dlUzRzY0krOFZDQ1ZjMDFKeE5oTko3Zm0yendjUjJkMUg1cXU5?=
- =?utf-8?B?VUdlOHBjV213a05RZTdKbFZpY1VkSUthaEs1QmlaM24zVUU0dU84RDBWdEto?=
- =?utf-8?B?VHFsT3pyZjdyc1ljbis4SEJMNlBNVTVZQ0xMSG5uYmVUWmNESERxcjVYamVQ?=
- =?utf-8?B?YS94K0JDRnBiVkxpU3V6UEUzc0hIc1RiZEttRkN0WWxIYXRPcWt3cHZ6SFhK?=
- =?utf-8?B?LzhvaTRQT0YyV3hPNkVEQXR3WnBLRGlsenJIcmF2ZFZzTVJTdzNEUHRqVnNQ?=
- =?utf-8?B?UnhJWmhqSmJXKzhSSTRsM29lREo5eVJacHVhRXhPRW8zMnZZTlRVbitTank1?=
- =?utf-8?B?bDEzc2I5WHR1M0VMQjJLT0xaZS9MM2ZWY01lRHU2WWxxS1BacmU5RnJDZlVS?=
- =?utf-8?B?QVJJZVlvSmtUVnBWS3cxRlZYbmxQcUJMNVMyVUJxTEYxWE9ZL1VVUWNCYjBk?=
- =?utf-8?B?WDBEMFlENEhMSkZDV2NkQWJHL1QvZDJsUWIxVjRna1EzbHZCaktJMHNKSnEy?=
- =?utf-8?B?dEF0VXJjMzFZbXdPUVlETFYvU2F4KzR1a1dhZ0Y1b0NRWlVCb1FSRGl2S3Mw?=
- =?utf-8?B?di9RL0pEcGVicldJQ242ektSZG90ZHlubUZzNm1pM0dla0MvUGlhc0FXc1RW?=
- =?utf-8?B?VzQ2WkNNeVJ4dE9OdDM1ZXdYNXlJUUpoMXNUN0ZaMk5JTStVWXFSZ0dBOWJM?=
- =?utf-8?B?SUNvVm1RblJCWFMyUnQwdlBjUVVra3VKdTRqRDRjMmxVVzc2eHRVTjQ1cTVY?=
- =?utf-8?B?V002Vmhab3lnaGg4MmFkb0ZXZmtXa2tUUVZmcVpacno4UytrSXE2c29rTEdo?=
- =?utf-8?Q?s/P69U5D2jBI+Zpqo7?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e93a5fd6-619e-452e-3308-08df541f94b9
-X-MS-Exchange-CrossTenant-AuthSource: FT1PR12MB155092.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:04:32.6519
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UrEtXLBYmxWtJEB7HNiS/J7q7RU9pXIOwVM/+I0OBmw/n/z/hV1SM5RMiwENqLoUq9DesSD9DSX5d/P02hXEPw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8302
+Content-Transfer-Encoding: 8bit
+References: <20261207050802.549876-1-deaner92.ref@yahoo.com>
 
-On 12/4/26 4:03 AM, Joerg Roedel wrote:
-> For whatever reason patch 6/8 did not make it to my inbox or lore, can you
-> please check?
+Authentication Complete, Read Remote Features Complete and Read Remote
+Extended Features Complete are only defined for BR/EDR (ACL) links, but
+their handlers look the connection up by handle and do not check its
+type. If a controller sends one of them with the handle of an LE link,
+the ACL code runs on the LE link.
 
-Whoops, sorry, here it is, just sent it:
+For an ACL link still in BT_CONFIG, each of these handlers can complete
+setup and drop the reference hci_conn_complete_evt() took when setup
+started. An LE link in BT_CONFIG never took that reference; the one
+that keeps it alive during setup belongs to the remote features request
+started by hci_le_read_remote_features() and is dropped by
+le_read_features_complete(). The event therefore drops a reference the
+LE link does not have, and refcnt stays one below the number of
+holders. If it reaches zero early, disc_work is queued, and once the
+last holder drops its reference, refcnt goes to -1 and
+hci_conn_timeout() warns:
 
-https://lore.kernel.org/all/20261207050113.623364-1-huibo.wang@amd.com/
+  WARNING: net/bluetooth/hci_conn.c:631 at hci_conn_timeout+0x16a/0x230
+  Workqueue: hci0 hci_conn_timeout
 
+The remote features handlers can also send a Remote Name Request for
+the LE peer, and the extended features handler can set
+HCI_CONN_SSP_ENABLED and HCI_CONN_SC_ENABLED from the event data.
+
+Before commit a106e50be74b ("Bluetooth: HCI: Add support for LL
+Extended Feature Set"), the LE reference was dropped by the LE Read
+Remote Features command status and completion handlers, and only while
+the link was still in BT_CONFIG, which these events had already
+cleared, so the extra drop did not make refcnt negative. That commit
+moved the drop to le_read_features_complete(), which drops it
+unconditionally.
+
+A controller that follows the specification never sends these events
+for an LE handle, but the kernel should not corrupt its own state when
+one does. Add hci_conn_is_acl() and ignore the three events for any
+link type other than ACL before they change the connection. ACL
+handling is unchanged.
+
+Tested on arm64 under QEMU with the syzbot C reproducer on
+bluetooth-next, with a temporary WARN in hci_conn_drop() when refcnt
+goes negative. Without this patch it fired within the first second, in
+le_read_features_complete() for the LE link with handle 0, after an
+Authentication Complete for that handle had taken the link out of
+BT_CONFIG; with it, it did not fire.
+
+Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
+Reported-by: syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=fc4b5b2477d4ca272907
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
+---
+Changes in v2:
+- Apply the same check to hci_remote_features_evt() and
+  hci_remote_ext_features_evt(), through a helper shared by the three
+  handlers (Luiz, netdev Sashiko).
+- Keep the code within 80 columns (Luiz).
+- Use one log message for the three handlers, which prints the event
+  code.
+- v1: https://lore.kernel.org/all/20261130221722.530577-1-deaner92@yahoo.com/
+ net/bluetooth/hci_event.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index a9b6a6ccaa03..5442d66874ea 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -3670,6 +3670,22 @@ static void hci_disconn_complete_evt(struct hci_dev *hdev, void *data,
+ 	hci_dev_unlock(hdev);
+ }
+ 
++/* Authentication Complete and Read Remote (Extended) Features Complete
++ * are only defined for BR/EDR links. Their handlers complete the setup of
++ * an ACL link and drop the reference it took in BT_CONFIG, so ignore them
++ * for a handle that belongs to any other link type.
++ */
++static bool hci_conn_is_acl(struct hci_dev *hdev, struct hci_conn *conn,
++			    u8 event)
++{
++	if (conn->type == ACL_LINK)
++		return true;
++
++	bt_dev_err_ratelimited(hdev, "event 0x%2.2x for non-ACL handle 0x%4.4x",
++			       event, conn->handle);
++	return false;
++}
++
+ static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
+ 				  struct sk_buff *skb)
+ {
+@@ -3684,6 +3700,9 @@ static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
+ 	if (!conn)
+ 		goto unlock;
+ 
++	if (!hci_conn_is_acl(hdev, conn, HCI_EV_AUTH_COMPLETE))
++		goto unlock;
++
+ 	if (!ev->status) {
+ 		clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
+ 		set_bit(HCI_CONN_AUTH, conn->flags);
+@@ -4080,6 +4099,9 @@ static void hci_remote_features_evt(struct hci_dev *hdev, void *data,
+ 	if (!conn)
+ 		goto unlock;
+ 
++	if (!hci_conn_is_acl(hdev, conn, HCI_EV_REMOTE_FEATURES))
++		goto unlock;
++
+ 	if (!ev->status)
+ 		memcpy(conn->features[0], ev->features, 8);
+ 
+@@ -5509,6 +5531,9 @@ static void hci_remote_ext_features_evt(struct hci_dev *hdev, void *data,
+ 	if (!conn)
+ 		goto unlock;
+ 
++	if (!hci_conn_is_acl(hdev, conn, HCI_EV_REMOTE_EXT_FEATURES))
++		goto unlock;
++
+ 	if (ev->page < HCI_MAX_PAGES)
+ 		memcpy(conn->features[ev->page], ev->features, 8);
+ 
 -- 
-Thanks,
-Melody
+2.43.0
 
