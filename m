@@ -1,45 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668509;
-	b=d7wJJqz/MnQBZ8u+utFPQfEaqXgLvA94omPtSLxZKzS+jnOx7dsW70tEkEmkwCl+6hEn
-	 oFwXsosOBMc2vGEQ5npMf3EPj5kqklDy1jSBItBAt/4+R4CerlD/XkdwZWt42F+kuHIsO
-	 Sjq9lW/5b4TICjD2RrNRYyocnd3LLzxzwIMNHxCbA1WFstgkwfugRV37CZQPa8lvSBtWW
-	 z7vVvIl3Xz/D7K6/05zMhOE33Cq2lpfffWSfrI3JSWhTR0kc5s8kvITwBIiOSX9GjsdgA
-	 Aoawe+QUcG6l/Zkc9ZI6wA63DR2IxmY08CGiK/02gyJRyNzpOiBXWbGum8cgSXX7qyg==
+	t=1796668586;
+	b=vhjOoVpG9Z0B5yCewbA1b8UXvn65CH+C3KcCOROUGKzqgTm8K8T+DOzPRKIUInMKKbGg
+	 DhezZSkY619jk04exBzDRLGSENQj/TEYmc814uYuiVzo2GgxVxxckwoS12haLA4ADbJW1
+	 guCo1GusRE1F5hMYM3KrUCgsqAgeMDc1raWSzjOhwviBg04yfcFsW6TzkJEk3CJ1hnNiH
+	 H0AjYjbav5NFjhnEUce8KQM5Er+77WHVbAzj4Q5rGeGJVf+kLcXeFj+UXIYXmeKp5/Tng
+	 alKPS1nI9GqWcOA5D92hnjAjTEImi5tEPGQ3JJQNfVVLquVwvuYNj/4XJmSCck86MlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668509;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UvA88q1iUXgMjOSWrCF2pcP+JlRtj+EhcIBR9WBjyM8=;
-	b=bd23219KVFMV/QxsUPR6FUmdu2qMPCGqK0cqGbWrsFGp5NrUbSHG7ZsIKKqVOj4eoNsl
-	 3E6raoTB0KDTKQvT0yum9yNdRlUtKYqwZQwjBWRtdS1w9BgI3uCRKZoMgVPbsQpDPUrwS
-	 C+8AE0rHy8gyoNzeRzr+Bpaiibc9/upejpA26T1VKZ0kBZKkf7aWd6QUsR0JipjD4/Gbv
-	 nyQNwweXMO63vQQaVq6Hho9vx2GihmptJPM9CRv4sxWTNmPVFsezjaQr3BX4p0ry3iusR
-	 FCcPPR2gI2wDRzmvnALmVrQ5HS5ECTCJ0QWgT3D133FpHqNQEFF2nZTt2StqtFMRniA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668586;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=vVUscYcAskJiyn/3NoLtDuP5s0YrBcpBw6ZIVFyqogc=;
+	b=YjvvxJ9ZkyOk05ed19jvdojAJtT+KFva8f6cXny4+rIGnOTboCbVgES5cwUFYlSkRKh6
+	 nwuRQbCoA4chdbg5/v4IKKBYzW2OhO3E+mBkW2jxVaGkYcI4YIMOU6Us7NTZMZTKJcjxO
+	 FZbzr1bCWIY/UgMSo1hMsRvW23XYF4d9W1KVWxtZ+0la9uSvRQy7av9WcIwIPmfo6QO2B
+	 QR428DlGRiDTW2gzzRxEiaohKfUYYLIlbPzs6PZd+7H+ExHENf48mj+myVtqQvjjVRul/
+	 /j1S331X5krzlsRMoydO0NJcg6a4c9oYuzm/CEkAw59Fs7TS3yr/gnVeOcKti/YXKFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3riAt33;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=kdTnY5Fp;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XTUZig3m;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BDA606A32D;
-	Mon,  7 Dec 2026 18:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF960606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF960606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3riAt33
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0721F0093B;
-	Mon,  7 Dec 2026 18:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668509;
-	bh=UvA88q1iUXgMjOSWrCF2pcP+JlRtj+EhcIBR9WBjyM8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=m3riAt331oeuNc03WBpBE18wRMWWxHwHP35RGs4QMP0fn3IkUgSABiN6jBBFdQTSY
-	 /CcC9LRpbEVf3peMakJzYg+MremZSHQK5I/ncix0ckBfVH+rAptSUaeq0P1KmXlSrw
-	 ZWs36JclM2WZAG6RlfqraJoJdhtKt9MLJ5cmZjDAb9K8ZgiboQ45x0UMWjbOsndjhK
-	 KLg39YlnYR1hf73YQjurpQmzYfd48nJf0kiSSw7zly55NV/AMro9oBiHQYwGuE2xVv
-	 ALC+AeYYoBXyPNjCPsDovVFKMfE0QRcPSKY/l02RCbYYH1oTFZGJpmRqg/XT9LQYuf
-	 1fXWU6XkApsSw==
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=kdTnY5Fp;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XTUZig3m
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfout.stl.internal (Postfix) with ESMTP id 3D00A1D002BD
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:36:25 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 13:36:25 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796668585;
+	 x=1796754985; bh=vVUscYcAskJiyn/3NoLtDuP5s0YrBcpBw6ZIVFyqogc=; b=
+	kdTnY5FpyXbNSqoXP9JqzqDAywKinfqVNjBiYqRRsgMFYELDSlhabtPZxoXKPkOv
+	Hr8soJ5/XfJSnvn4l7ZlEKyofw9CGXrUcmbXmdsiLVqOnG8V4xZ7J0yGumzSL72z
+	B3Z6dZUqq8LRwHz3HNTwTWouerDBHv8D9V1B5MCZnkjxcgwaSBUB54mA7/r5bjTb
+	bYFiGH2KC5iFlpV0xXt49kjHJfHVQin6cIjc2hzIJBH20f3836aex4JLPKYWVYB5
+	f8FB6ceBVGuiDylQsQTEeTggBuGvSwT9o0nzOwdz4eAni215yfA7AWdG4noePiFd
+	G7+y7UlgF/jLX42CxUDdfA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796668585; x=
+	1796754985; bh=vVUscYcAskJiyn/3NoLtDuP5s0YrBcpBw6ZIVFyqogc=; b=X
+	TUZig3m1SnZRoNweTkQzMy4xQbBv7k9KVl/2VIozgBr4yQ3qrPnxZJl+2Ud199bQ
+	CKJwQXm4lFlPw9EnNSfX5ocX+V+klIFVq1zvzjPceuB6JTeEFum4SHLrLzKNa8PL
+	eDIOCxDunmbCRWT7jCIdZseP78GC3UtJhTKuiFob65Hx04JOH16M3y3EaCZG/mob
+	/K+nhsoKlE4V4VjRUe2jtrGbO+df3/GdlWST/WqEgRUQIOqkvyrhpz+FyisDU6Au
+	p1cDzNjU+/am20TcOmv0lCE39J6GKywHViamKM/2DsF9kvNfiPgi4EwTS4Kyprn0
+	SHsedeEQuD7i+MZVuh/3Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796668585; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:ZrMxxRErbzm/hXdNoQbx+2X+c/orG0Vp+cyZsSuSoVFz1iH
+	ICrdeYjtuoUqAs3C/Q+veR4fAK5+meS13ajoLnw0NGT4C9/HJs25NNC/Tc2lKQlj
+	jvIP0C9Q8hkbAlaZHlxzNA0vq36Z22cJrZ+fDfkRwo5//O6cBvJ01WBBBotxln4O
+	w03n/U4ZKIs2A44ih3tcBcOsA6TnfnAFbjvih5aQJPcISsdUwgGwDpL8OIXJvA7Y
+	ToYMdtJZm1CXO2bumknWNvCLD/JF6Dql0TE0Bzj0CNgfxC6jC0nyV4t7U6D1AN04
+	Dbss5tN0VTCKx78eOtjPIg4pFpkX0psib3BwaGQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:a0ipyRUyus0C8+WAFk4U6R23sh4/hJyEje3R/dFAHfg=:OSIQsqpY90qweeAPJi5v8uRYOXjkdvuE13A5CYjWh5k=;
+X-ME-Sender: <xms:qPwWawC0vH1-3FvNh8cIVpbcrg4g-R38ISREN8MVeWMj0OjguOPzPQ>
+    <xme:qPwWa9V3n97rGuecQAl7q0j_aOZwe3NOvA7t-a8xgDea-82x-3WCSe9zSpR1Y9xvx
+    X_9e19s2JGgMlszAsBQ5f11BE6zzD1ULZDYiv1rrdjLCT-FHJgPsHs>
+X-ME-Proxy-Cause: dmFkZTEOJips72uwiVsRz/sCi572KXZ+JIoPwISkGmwQA+Ca6ARJGp9ElCAlRIwOIjBoq+
+    1emrACSocMNYzBTGR6NBb5j51yFI1IIJlRnaCrZp0yVccBeSxHhJ1RlxJIOev20Ysf+TWo
+    FfpGvUccpkkuEFty2oP40CnIVkqTkUq4BQQAs7+7Q/R4RrW4IJqCPJkRxxw2/pdHeifQKm
+    Q4Nev9LEoqmN/8+ACbOqfZQ5D7aSVEYjKAFk6J1IHbtFf4zjMpNM7QIm5sdy1JWBnf7rCy
+    lzlBXOe6nTaD/xJ2ypJfhTUDkFpYElx3w5/W80VNwWkAdrah6SZoYiVG5/I8aUwIuHTdo+
+    RD/6au6J593fX8+sDvHuA7PvJUudnn/pmAfergPBsFgJ8Yc4Y4Y/KpB0dFk/nt+UJ+6l2t
+    24wHUOFA5Yv+E1FcZwkbY7nkuzsdE6ptLLs6/IV9ws89+97O/gRvr6vV86vfG3/fFTU33j
+    5b1SIQzKK+j6vdB3f67HOm/aBKziL1Aaj22RxHs4KXB4ggA/3nHa6YGiAk8KvuzGXuAg8V
+    K3CG1YOSTAeX2N7Z5MAOHGSVkKrWSDZubadb2Ya+/lfXKOa2T7o7v6C1+4I9WHvMvdHH2j
+    7eDcuvRaVA9nQ+HHhaLjx0Zc80ldjiBEMb2oSgL2Fcumqn7U8QnPmZ1lYtlg
+X-ME-Proxy: <xmx:qPwWa_9H8d5mky5FM7CyM1TsqjD6vlbve6OWEPlty2KlAkc_33Iotg>
+    <xmx:qPwWawp3C0IpCCO_kZ07dk9tgm1QCaanZA8qNDoGKC330xJJs8SqgQ>
+    <xmx:qPwWaxTbjFY-37XirQoXI4kuzFdHg9alggPamNVtiu4A4_53aYs6rA>
+    <xmx:qPwWa7P13sbIq8EpPkf1bhmBF9svzAW_P9M6SbWvycm1Fmpt-4yfaw>
+    <xmx:qfwWa6K2X69TDfXaM9UWlDq3FzuRoCTkzJTEU24-29TxDjd5kG1CZH26>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 87A742C00085; Mon,  7 Dec 2026 13:36:24 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,58 +115,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AWDqZBJzMO6F
+Date: Mon, 07 Dec 2026 13:36:04 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Lee Jones" <lee@kernel.org>,
+ "Derek J . Clark" <derekjohn.clark@gmail.com>, "Rong Zhang" <i@rong.moe>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <bf3bc078-4f89-4c6d-8615-24c32d4ef64e@app.fastmail.com>
+In-Reply-To: <20261207175250.1097664-8-lee@kernel.org>
+References: <20261207175250.1097664-1-lee@kernel.org>
+ <20261207175250.1097664-8-lee@kernel.org>
+Subject: Re: [PATCH 07/10] platform/x86: lenovo-yogabook: Free IRQ before
+ yogabook_remove()
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Subject: Re: [RESEND PATCH v15 0/2] clk: scmi: fix the i.MX OEM spread
- spectrum configuration
-From: Brian Masney <masneyb@kernel.org>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>, Peng Fan <peng.fan@nxp.com>, 
- linux-amarula@amarulasolutions.com, linux-kernel@vger.kernel.org, 
- michael@amarulasolutions.com, arm-scmi@vger.kernel.org, imx@lists.linux.dev, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Sebin Francis <sebin.francis@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
- linux-clk@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-References: <20261202155430.918884-1-dario.binacchi@amarulasolutions.com>
-Date: Mon, 07 Dec 2026 13:35:03 -0500
-Message-Id: <179666850327.22468.1867598868987668645.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=894; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=pwFrs/8Mqoq6PE9jScH5jLBv2kbHdwOxcuqqri/+sg0=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLF/kR82r49Vfb8lX98NjeFnsYc3CUqcMT8invGRMFYR
- SVrsUXPO0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZhIy1RGhkXNWWI7FV+mGIRJ
- fVGYkzZhe/upPZGyAkl5UTeK/zQcq2D4H+AaWSHP3Lsze+XElgWWOql+y1/y/LlUrig7j/f4zyw
- lfgA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Hi Sudeep,
-
-> This is a resend of v15 with the collected tags, no code changes.
+On Mon, Dec 7, 2026, at 12:42 PM, Lee Jones wrote:
+> yogabook_pdev_remove() calls yogabook_remove(data) before
+> free_irq(data->pen_touch_irq, data).  Because pen_touch_irq remains
+> enabled while yogabook_remove() cancels data->work and calls
+> device_reprobe() on kbd_dev and dig_dev, a pen-touch interrupt firing in
+> that window can re-schedule data->work concurrently with teardown and
+> unbind kbd_dev or dig_dev again after reprobing.
+>
+> Free data->pen_touch_irq before calling yogabook_remove(data) so
+> teardown runs in reverse initialisation order and yogabook_remove()'s
+> cancel_work_sync(&data->work) drains the work item once and for all.
+>
+> Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform 
+> driver support")
+> Closes: 
+> https://sashiko.dev/#/bug/linux-5a6b0327-79af-4117-975f-cd362aa3feca
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/platform/x86/lenovo/yogabook.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+>
+> diff --git a/drivers/platform/x86/lenovo/yogabook.c 
+> b/drivers/platform/x86/lenovo/yogabook.c
+> index ea8173200ed2..102f078f168d 100644
+> --- a/drivers/platform/x86/lenovo/yogabook.c
+> +++ b/drivers/platform/x86/lenovo/yogabook.c
+> @@ -524,9 +524,8 @@ static void yogabook_pdev_remove(struct 
+> platform_device *pdev)
+>  {
+>  	struct yogabook_data *data = platform_get_drvdata(pdev);
 > 
-> Patch 1/2 is a fix for 7.3: the i.MX SCMI OEM extension converts the
-> spread to the wrong unit, so the hardware is programmed with no spread
-> at all for any valid configuration. Patch 2/2 rejects the
-> configurations that do not fit in the OEM fields, instead of silently
-> truncating them.
-> 
-> Cristian replied "LGTM" to 2/2 [1], but without a well-formed
-> Reviewed-by tag, so I did not add it.
-> 
-> Sudeep, Brian is waiting for an ack from the SCMI side to pick these
-> up. Could you please take a look?
-> 
-> [1] https://lore.kernel.org/all/avMtgxmGXTbTKG1t@pluto/
+> -	yogabook_remove(data);
+>  	free_irq(data->pen_touch_irq, data);
+> -	cancel_work_sync(&data->work);
+> +	yogabook_remove(data);
+>  	put_device(data->dig_dev);
+>  	put_device(data->kbd_dev);
+>  }
+> -- 
+> 2.56.1.915.g69d5ec7298-goog
 
-Given the reviews on this series, I'm planning to pick this up sometime
-after Wednesday, and send out it for the v7.5 merge window unless I hear
-otherwise from you.
+Looks good to me. 
 
-Brian
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 
--- 
-Brian Masney <masneyb@kernel.org>
+Mark
