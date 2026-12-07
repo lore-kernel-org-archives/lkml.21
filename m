@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657780;
-	b=IwPDmuUN8buOiroJnfi/UO4KzUj+HWQo88wrUzf9DgIcB0/9d+CHkTI8rN1tj/oNK7xV
-	 5xvu5NZb9AqgM5ZqvYLBP4gQ7zoARmX4AOS/UcCWltmfpJ8DX4nXUAHKS4qoqmRQVizRa
-	 jlY+zgJhmUWgL/TX8240TDTS5oHhg4PzHxwB3/hk2y4fiY2Elwh3Eo6HcTzg2nqS6G4k2
-	 YJ/OL7m9k1iZEN7BpYUDl+einSFqRftTiZSVgPTK2hdbgrdyi1sgoabADVWx6cFxFliVz
-	 QBVUHc5j0RuJOEKAPIlpCfgWT3i9+KEA3xowwrjcJRc2htaAoyTapoiLZ6FEPVSf3lA==
+	t=1796657783;
+	b=RBkLyRfD1hKOlnu0SDHhTwZkQd0QGdWiO0RLoxwc5A097Eq5HaifMfaWwttXF9h5qjxg
+	 FNMej9zK9CD8dbitFh09PmF21IlRY/iIShX7oBfZZlB+XLGaCRPuUPZGL1elzVkSmVJOO
+	 iBjSTdxX5ZtxeclF7uIzDc8gFAhAii9HC/rzWn05Kk2CFyJBArAJJjM2sL+HzkUtgVX3i
+	 Kd+Pkq2qLb/NeOP99L2n0WARMAePZ8PmcMRXBxI1ml/mtgSPMRKIBxh2WsfcjGdTigJbV
+	 lpIK82jhttk0obSCyJ21iW971fvKpXYFp5nkbIfmbhfrkzKPVWT3h88/KikU7Hlr0hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657783;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-	b=cK16qGGnd7dAcx5WvxTLQAa/mKpIU2k+tRuJEgdqYsNC9IASz+2WL13T1qyfKDW2WfwP
-	 FfnWSoa3lQuOdpNoTRDFbvhUWiwGIkjDn0TAH0WmAAg2NmCXwylbiVHBMGwUQyqJNn3Yl
-	 +NfQDMJzxLU8Hj5VIbPDuA2hImaPvTSVAp18tMwciSxCmr/q7E1rCa1h80I8xRsQ76c72
-	 OJJbRWkJKmb3uhUbZFt2VsK8yyhweUflnq6U13ZRtyDCNwCBJt/6ecOBuT7SoT5C/fnJo
-	 ATeWtOZJW2dllcuAaooRZtHisEb1bQM5sqNZjGQSaTjMomgPh6O8alwTlwj8zSV4e0g==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G+reeHtmqZQy8Wq+a9L5sYUM9li45EDkOAizhbqI4lg=;
+	b=LUkfdM5ahyrotS29Ppof1vrqgIymnmdZfTDDfI2vxs0tWn3tx0uWPz7R5/EkKkg2fe61
+	 qDeyxTWzWtWyDqemyU2zFBujIW8ifd2EMaC4z8K39vgcXiwhkNJk5phVE4ado7H3QnIiT
+	 x3+YL7H4QIo5APTyLIC1XTER8szkwxsbYp/zv8N3tuigkSRNG4eebGs1P9CUTlt+duqg8
+	 +AtSeUECVyUDBGGF8fAiC2Hsx7DskzLswIKY3WZjtDT3xCgbA2MAIHds8OUgrVtWBKwT7
+	 T94BHABQ+BJK+Lzv6Vu7xzC0f5wrSNKf7pGJUmbwwFoIJo9D9jgfqESUoGhIbCvhQNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lists.scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=ThiE7oay;
+	arc=none smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CC606A68B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D31CC606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D87606A683
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:36:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D87606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so27502345e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:36:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=ThiE7oay
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-8633b750a12so1708959a34.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:36:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796657777; x=1797262577; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-        b=kk0yS9VwfaZNva7sENeiUiQRZ4e60YPt4y1phtpcBLsEfg95lP4fp2jdbAVU/mJyE7
-         91/I58sRx7K9lRDiyLRyYWZ6ijuHN8P7c2DiUSz03DfMEF0L1/HmAQvlZlKnFrYoXXR5
-         THFphzQ+1ssKr4HIZlWNjfCP5gXxWi+xB/4N2AnUMk8XmemlTXPtbhZenGYUbpvYpDAd
-         B97Q3k0dEksjM1ihNFkAtvDyc6qUfGGDH85Z7Eya44PJAz9dmFaJs13vx8u9UNg6/OKk
-         lWszoynQdClETZc0aucm8ntJL2iFUFxbANWIBAthP6DchSl7hT3+RD1oYKTh2AYLrwGx
-         KMmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657777; x=1797262577;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=ieee.org; s=google; t=1796657781; x=1797262581; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
-        b=VOcYQcdObTSUvDZFYa92kTpypUMVaeTqMr1+eNRLzvfv+3kvTWaLJ7UDnAECDN28fI
-         LQtR9ku1q7j/T/LCLcN1zTemxd80ny77FC7RUKnvh+Au3ZKGSUf5pYxQU7zjP7sia3Uu
-         FdllPcuCffwS93DIed7StCCKlYDPXRU/zzIHgcUzMoBxO2044FXEW6oWfGfpsdYJPKny
-         ZG8IzuZJCernpQqJrUPAYpJo//FTo30KcgvmiNfYtJQusOzgfK9QI+i6k0Shgus1tR6q
-         tmDBApSG5x1IY8Zn5tNHSYBPFUI2eMQfdXfjtVQqhZnuRxGhcOoiODg+WixamafXiH94
-         +Pkg==
-X-Forwarded-Encrypted: i=1; AL+hErEAmWE7c5Ff6Pb+n5KX9YxOwbtMXCjw/sj9Lcdmf/kZIUySrHX6weZ8n7myqhEdxzv//WEo5TVF0Te1RXM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YB69BmOP4PXGp7KxmYHlZ4BljJWRcS9Hdc27s5yfJtD6dBZ7w
-	1EInxmCT28hbiMlYFLCH1hlotqTWslV1UQt3bJwhqnJq3ey4JVEwBK0YeqZroSNXn7Q=
-X-Gm-Gg: AZFdTZcRNeFd29E/UMKNjDyqSxHYwLtw+4d8DeSek7feWaTQZmnxZAsYq9Axeokcrv1
-	TZ+75C/e5k0bCMOBnzWokzqS9jk9yA7gWRSA64ig6gv5PELmyytst50wTvFd00P29KZMEAHQVNG
-	zVkQ41VJPvSpLa3YtVhBCOU7fV6AUHwQld5FNFXGWRCcXbcgq+V/Inka64qCbVlcUdGe92kNo/v
-	Fyebq/Z2TX41FyxD9r+ODzRRV/SI2y6hArWiS6ipS0v11VBux9wq5MgDMAarlWzhQQsWyXwkBZ1
-	qdBScwfudOWbwODO9WPSO9dX+xkGZRuY9L8Sn4rtr1+HUZYsywqY55/s7VhLLUk9LOXAfTM545f
-	HDtsZWCsQNdD4invstafJJYIJYHTCPH7bAravBBEnhhZaML1A6ccrSg1LUiMirTS0pV7ST3FiZ8
-	fnDWQ6krY76ujIBcREMZbt5YDmt2GcWpKP9O6xfhvLaRmj3pJJkqZ0LE5LFFFsSfo4kTxr+cmRB
-	bOK3Zgboh6MD992zPOqXsRC+nTF3QpruCKCqrqYDKpDMENHWENRuHK3zN8ry7vKFZp2SK/671dy
-	NBFKPJ71WYMGYM/TRuPPgcoHfU4zx54tSKIB2DtTdnn2ujH0F9BXUki4+gbatLEj4aCOPQCR4JW
-	OJZ/w8Zjy
-X-Received: by 2002:a05:600c:354f:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbeb8cafc3mr235244135e9.12.1796657777112;
-        Mon, 07 Dec 2026 07:36:17 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm127814355e9.4.2026.12.07.07.36.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:36:16 -0800 (PST)
-From: Avi Kivity <avi@lists.scylladb.com>
-Date: Mon, 07 Dec 2026 17:35:52 +0200
-Subject: [PATCH v2 2/2] kho: allow disabling KHO at runtime
+        bh=G+reeHtmqZQy8Wq+a9L5sYUM9li45EDkOAizhbqI4lg=;
+        b=ThiE7oaytLy+gOchOrjz6kszWl5quakFep7Qs7Ha+xOZHUlDvtch6ToaZtUZplwJzR
+         ABCINmLGEJ9zr3562qAHFQsIX5KTNYDQrMDS5eo0CqzSqgpI8+Ii48O4GQ8olAdtm5Rl
+         cZcV3Q4HicE/NYFR2jycauOTVrjTvkIzV25Do=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657781; x=1797262581;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G+reeHtmqZQy8Wq+a9L5sYUM9li45EDkOAizhbqI4lg=;
+        b=I5cTbjD0QjyIShXLZxJIcuiHOOyuctER7k8RzuW8Rpacp+Qp/XEULVoP8tEg+Xo8Py
+         A+uRMGrSMKdSVs5NoUAcAXf2XoiM1rrFw8w56HLzSeGnnPHYVrfFR9d5EQkrLaZGvKim
+         tiYN3syx+BckMFn0muS+S54uaHH5VVlJtguueMAd89s+EjAZIawUW9z8pJq4Kead7ABV
+         Qm9ZoWKx5pe4ytzAc6IoaSbhRn4O2Kd/jJORBMpCZRIGRtEpY2SH5tO/40FBIaTR2OhB
+         h0RcI0CKmgI8n8ZmepWt0uSiqsKvGbS5kgZFq5Zir9R7a/HBwJbUgO3kLqPk1P5w1KuT
+         5Nbg==
+X-Forwarded-Encrypted: i=1; AL+hErE9HD4pMvap8+4o+XT8HK+cN2W6lJV/LA9knxuUAWeUf5AxtXop/rVEHbbcgzss+v7AuKBMQyv3pQOCNbI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CBW6JTXRnnU4nOIQiDmk4Pr/91Ids2YSg0fEsM9H591lNUMux
+	AECUjGUN+3BgueKosNiNvS8u2h2XAu4aFYQgJnQRcZOaEY4BW5VfaIJUpwOK7K8OWQ==
+X-Gm-Gg: AZFdTZe/ptjROWIc+pn79yudA533OJtniHtM/Cr+U7QG0m5RksMFmImsyfSY69HpN/R
+	40rwOFSp/UFqRV7VKHcG2GGfVIHjJo4KlSBq9CpGskWuqxIBtRjD4v8PxwYB5S0W7QKMEc/I/7l
+	RHVNrBskD8kS5uabT574HoVV/UOcNIWxgEkGhZ3O3qTGHlUnFH6/UA+aDNsNrD6dcbjhH6yTMex
+	Vp6TwsU6l55ebKbRq4NH7u11LfwKPUpZXPusDuAgwkpRI4gL+WdUI1CXPDiJVB4EYLsMCmdUC3A
+	lLE8DnomDCQPEo6lmUWSFChFvi/xn/p4HaBzrcTcfhU4q7Y/TJrHB6aNvkcoEHTamlBSbAlq9wb
+	XTayopAwx+sbB8UGM10CFGLfa1V0A2j27yJCc3gfnUBfkKGneFIybiuRmwS7U3EYutPGFWICSs2
+	dykKXZQnWtmF4FbRs6JHsqJiRRUZKf8eRxn/upJjmTr2ZB036UO8PF46duvM46ZN3s96Gy+M1+U
+	YOi5yrDmtwG6OeECLavG8+YscuO9V298v9K2AaR4qxgNOCqRdTH+bCLxclDpldZ/k2/R3yvsKKl
+	EEhSMFshk/n2WO3FFSimq9fInQ==
+X-Received: by 2002:a05:6830:a8b:b0:863:959c:7994 with SMTP id 46e09a7af769-863f89152dbmr10034166a34.1.1796657780990;
+        Mon, 07 Dec 2026 07:36:20 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 46e09a7af769-863f81e6241sm11205127a34.4.2026.12.07.07.36.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 07:36:20 -0800 (PST)
+Message-ID: <8c26d851-0ae7-466e-9e89-3b54b0559b0a@ieee.org>
+Date: Mon, 7 Dec 2026 09:36:18 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,351 +89,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/16] net: ipa: ipa2 support
+To: Nickolay Goppen <setotau@mainlining.org>, Alex Elder <elder@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, Sireesh Kodali <sireeshkodali1@gmail.com>,
+ Vladimir Lypak <vladimir.lypak@gmail.com>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com>
-References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
-In-Reply-To: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
-To: linux-mm@kvack.org, kexec@lists.infradead.org, 
- Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Avi Kivity <avi@scylladb.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657768; l=10732;
- i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
- bh=LIj1UmW1BrmpS2toanAUlaApxoC9gffVxJ7jOpb2lDA=;
- b=bZO91i13bkO165s3uuV3OoVWXc7mDGoPYou0LZVut8CBUUM+zZ2qpivoPfPRkAbjhU2J20++e
- 5ZJeJFaQ+CwDTcrkVp8i0HuR6zQynJyKLs3M0O/dOp9Tvqw8vMiM/O9
-X-Developer-Key: i=avi@scylladb.com; a=ed25519;
- pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
 
-From: Avi Kivity <avi@scylladb.com>
+On 12/7/26 6:46 AM, Nickolay Goppen wrote:
+> This series adds support for ipa2 to the existing ipa driver
+> It's a modernized version of this series:
+> https://lore.kernel.org/netdev/09719f6e-a886-68b8-3fb9-cc0a92db41af@ieee.org/T/
 
-When KHO is enabled, its bootmem areas are released to the page allocator
-as MIGRATE_CMA, so only movable allocations can use them. This shrinks the
-memory available to unmovable kernel allocations, which hurts workloads
-that mlock() most of memory, even when kexec handover is never used.
+Looking at my feedback in 2021, it seemed fairly positive and
+encouraging.
 
-Add /sys/kernel/kho/enabled. Reading it reports whether KHO is enabled;
-writing 0 disables KHO and converts the bootmem areas to MIGRATE_MOVABLE
-with release_cma_pageblocks(). KHO cannot be enabled again afterwards,
-since unmovable allocations may now land in the former bootmem areas.
+I have not really reviewed the current series at this point.
 
-Disabling is refused with -EBUSY while a kexec image is loaded, since its
-segments may live in bootmem with checksum verification skipped, and when
-live update is enabled, since it relies on KHO to carry its state. The
-kexec lock is held while switching KHO off to serialize against
-kexec_file_load(), which consults kho_is_enabled() when placing segments
-and deciding whether to verify checksums. It is dropped before releasing
-the bootmem areas, so crash kexec and crash hotplug updates are not
-blocked by the scan.
+The project to provide upstream support for IPA began in early
+2019.  We (I) began with downstream IPA code, and evolved it (for
+close to a year) to make it possible to even consider sending it
+out for upstream review.  As part of that refactoring process, it
+became clear that many, many things were obviously wrong, or
+inefficient, or hard to understand/read, and so on, so the actual
+structure of the code changed fundamentally from what we started
+with.  It originated with Qualcomm's downstream code, but it's
+really a completely different driver now.
 
-Disabling is refused with -EOPNOTSUPP after a KHO boot: the bootmem
-pageblocks are then made MIGRATE_CMA without being accounted in
-zone->cma_pages, and early CMA areas managed by mm/cma.c may have been
-placed inside bootmem, so they cannot be released blindly.
+There was a conscious decision made when this upstream IPA code
+project began to completely ignore anything prior to IPA v3.0.
+The reason was that the BAM and GSI interfaces to the hardware
+(used for pre-3.0 and 3.0+ versions of IPA, respectively) were
+quite different, and trying to do both made the result considerably
+harder, and would not permit making a lot of the cleanups and
+optimizations that got made.  (In fact, IPA v3.5.1 was the first
+version supported, and the earlier ones were sort of added but
+I don't recall whether they really got tested.)
 
-After disabling, kho_bootmem_cnt is cleared so the former bootmem areas
-are no longer special-cased by kho_bootmem_overlap(), e.g. for hotplugged
-memory or new preservations. Readers of kho_bootmem_cnt snapshot it with
-READ_ONCE(). kho_enable is no longer __ro_after_init and is accessed with
-READ_ONCE()/WRITE_ONCE().
+The other reason it was not considered was that, even in 2019,
+BAM was "old" and was never going to be used for future versions
+of IPA.  So including support for "ancient" hardware wasn't viewed
+as necessary, or even worthwhile, given it might interfere with
+the maintainability of the upstream code.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Avi Kivity <avi@scylladb.com>
----
- Documentation/ABI/testing/sysfs-kernel-kho      |  13 +++
- Documentation/admin-guide/kernel-parameters.txt |   2 +
- MAINTAINERS                                     |   1 +
- kernel/liveupdate/kexec_handover.c              | 144 +++++++++++++++++++++++-
- kernel/liveupdate/kexec_handover_debugfs.c      |   8 +-
- 5 files changed, 162 insertions(+), 6 deletions(-)
+I'm actually very impressed that you have had success getting
+this working at all.  I scanned through your changes, and
+while they seem a bit simpler than what I would have expected,
+you don't supply the kind of informative explanation of what
+you're changing for me to want to even dig much deeper.
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
-new file mode 100644
-index 0000000000000..994333c284d76
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-kho
-@@ -0,0 +1,13 @@
-+What:		/sys/kernel/kho/enabled
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	linux-mm@kvack.org
-+Description:
-+		Reads 1 if Kexec HandOver (KHO) is enabled, 0 otherwise.
-+
-+		Writing 0 disables KHO and returns its bootmem areas, which
-+		are otherwise restricted to movable allocations, to general
-+		use. This fails with -EBUSY while a kexec image is loaded or
-+		live update is enabled, and with -EOPNOTSUPP if the kernel
-+		was booted via KHO. Once disabled, KHO cannot be enabled
-+		again until the next boot; writing 1 then fails with -EINVAL.
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae980..587e926d5ca27 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3021,10 +3021,12 @@ Kernel parameters
- 	kho=		[KEXEC,EARLY]
- 			Format: { "0" | "1" | "off" | "on" | "y" | "n" }
- 			Enables or disables Kexec HandOver.
- 			"0" | "off" | "n" - kexec handover is disabled
- 			"1" | "on" | "y" - kexec handover is enabled
-+			KHO can later be disabled at runtime, releasing its
-+			bootmem reservation, via /sys/kernel/kho/enabled.
- 
- 	kho_bootmem=	[KEXEC,EARLY]
- 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
- 
- 			Defines the size of the KHO boot memory region. The
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c498..713a4b7693fe3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14788,10 +14788,11 @@ M:	Pratyush Yadav <pratyush@kernel.org>
- R:	Alexander Graf <graf@amazon.com>
- L:	kexec@lists.infradead.org
- L:	linux-mm@kvack.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
-+F:	Documentation/ABI/testing/sysfs-kernel-kho
- F:	Documentation/admin-guide/mm/kho.rst
- F:	Documentation/core-api/kho/*
- F:	include/asm-generic/kexec_handover.h
- F:	include/linux/kexec_handover.h
- F:	include/linux/kho/
-diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index 42c6609a1766a..c972c764aa8b3 100644
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -17,10 +17,13 @@
- #include <linux/count_zeros.h>
- #include <linux/kasan.h>
- #include <linux/kexec.h>
- #include <linux/kexec_handover.h>
- #include <linux/kho_radix_tree.h>
-+#include <linux/kobject.h>
-+#include <linux/liveupdate.h>
-+#include <linux/sysfs.h>
- #include <linux/utsname.h>
- #include <linux/kho/abi/kexec_handover.h>
- #include <linux/kho/abi/kexec_metadata.h>
- #include <linux/libfdt.h>
- #include <linux/list.h>
-@@ -65,15 +68,15 @@ union kho_page_info {
- 	};
- };
- 
- static_assert(sizeof(union kho_page_info) == sizeof(((struct page *)0)->private));
- 
--static bool kho_enable __ro_after_init = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
-+static bool kho_enable __read_mostly = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
- 
- bool kho_is_enabled(void)
- {
--	return kho_enable;
-+	return READ_ONCE(kho_enable);
- }
- EXPORT_SYMBOL_GPL(kho_is_enabled);
- 
- static int __init kho_parse_enable(char *p)
- {
-@@ -804,14 +807,14 @@ static phys_addr_t __init bootmem_size_node(int nid)
- 	return round_up(size, BOOTMEM_ALIGNMENT_BYTES);
- }
- 
- bool kho_bootmem_overlap(phys_addr_t phys, size_t size)
- {
-+	unsigned int i, cnt = READ_ONCE(kho_bootmem_cnt);
- 	phys_addr_t bootmem_start, bootmem_end;
--	unsigned int i;
- 
--	for (i = 0; i < kho_bootmem_cnt; i++) {
-+	for (i = 0; i < cnt; i++) {
- 		bootmem_start = kho_bootmem[i].addr;
- 		bootmem_end = kho_bootmem[i].addr + kho_bootmem[i].size;
- 
- 		if (phys < bootmem_end && (phys + size) > bootmem_start)
- 			return true;
-@@ -2112,5 +2115,138 @@ int kho_locate_mem_hole(struct kexec_buf *kbuf,
- 
- 	ret = kho_walk_bootmem(kbuf, func);
- 
- 	return ret == 1 ? 0 : -EADDRNOTAVAIL;
- }
-+
-+/**
-+ * kho_disable - Disable KHO at runtime and release the bootmem areas
-+ *
-+ * The bootmem areas are kept as MIGRATE_CMA so that they can only hold
-+ * movable allocations, which leaves less memory for unmovable kernel
-+ * allocations. This hurts workloads that mlock() most of memory. Users that
-+ * do not need kexec handover can give that memory back to general use here.
-+ *
-+ * KHO cannot be re-enabled afterwards, since unmovable allocations may land
-+ * in the former bootmem areas.
-+ *
-+ * Return: 0 on success, -EBUSY if a kexec image is loaded or live update is
-+ * enabled, -EOPNOTSUPP if the kernel was booted via KHO.
-+ */
-+static int kho_disable(void)
-+{
-+	unsigned int i, cnt;
-+	int err = 0;
-+
-+	/*
-+	 * Holding the kexec lock serializes against kexec_file_load(), which
-+	 * places segments into bootmem and skips checksum verification based
-+	 * on kho_is_enabled().
-+	 */
-+	if (!kexec_trylock())
-+		return -EBUSY;
-+
-+	if (!kho_enable)
-+		goto out_unlock;
-+
-+	/*
-+	 * After a KHO boot, the bootmem pageblocks were made MIGRATE_CMA
-+	 * without being accounted in zone->cma_pages, and early boot CMA
-+	 * areas managed by mm/cma.c may have been placed inside bootmem.
-+	 */
-+	if (is_kho_boot()) {
-+		err = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
-+
-+	/*
-+	 * A loaded image may have segments in bootmem and no checksums, and
-+	 * live update relies on KHO to carry its state over.
-+	 */
-+	if (kexec_image || liveupdate_enabled()) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
-+
-+	WRITE_ONCE(kho_enable, false);
-+
-+	/*
-+	 * Stop treating the former bootmem areas specially: preservations
-+	 * there are now allowed and hotplugged memory is not made CMA.
-+	 */
-+	cnt = kho_bootmem_cnt;
-+	WRITE_ONCE(kho_bootmem_cnt, 0);
-+
-+	/*
-+	 * kexec_file_load() now sees KHO disabled, so drop the kexec lock
-+	 * rather than hold it across memory hotplug locking and the long
-+	 * bootmem scan below, where it would make crash kexec and crash
-+	 * hotplug updates fail their trylock.
-+	 */
-+	kexec_unlock();
-+
-+	for (i = 0; i < cnt; i++) {
-+		unsigned long start = PHYS_PFN(kho_bootmem[i].addr);
-+		unsigned long end = start + PHYS_PFN(kho_bootmem[i].size);
-+
-+		release_cma_pageblocks(start, end);
-+	}
-+
-+	pr_info("disabled, released %u bootmem areas\n", cnt);
-+	return 0;
-+
-+out_unlock:
-+	kexec_unlock();
-+	return err;
-+}
-+
-+static ssize_t enabled_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			    char *buf)
-+{
-+	return sysfs_emit(buf, "%d\n", kho_is_enabled());
-+}
-+
-+static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			     const char *buf, size_t count)
-+{
-+	bool enable;
-+	int err;
-+
-+	err = kstrtobool(buf, &enable);
-+	if (err)
-+		return err;
-+
-+	if (enable)
-+		return kho_is_enabled() ? count : -EINVAL;
-+
-+	err = kho_disable();
-+
-+	return err ? err : count;
-+}
-+
-+static struct kobj_attribute kho_enabled_attr = __ATTR_RW_MODE(enabled, 0600);
-+
-+static struct attribute *kho_attrs[] = {
-+	&kho_enabled_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group kho_attr_group = {
-+	.attrs = kho_attrs,
-+};
-+
-+static int __init kho_sysfs_init(void)
-+{
-+	struct kobject *kobj;
-+	int err;
-+
-+	kobj = kobject_create_and_add("kho", kernel_kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	err = sysfs_create_group(kobj, &kho_attr_group);
-+	if (err)
-+		kobject_put(kobj);
-+
-+	return err;
-+}
-+late_initcall(kho_sysfs_init);
-diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
-index 3a91c47ad7a6d..4d2c04aaae04d 100644
---- a/kernel/liveupdate/kexec_handover_debugfs.c
-+++ b/kernel/liveupdate/kexec_handover_debugfs.c
-@@ -76,20 +76,24 @@ void kho_debugfs_blob_remove(struct kho_debugfs *dbg, void *blob)
- 	}
- }
- 
- static int bootmem_phys_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].addr);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_phys);
- 
- static int bootmem_len_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].size);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_len);
+Patch 2, for example, seems to add an entirely new "ipa_dma"
+abstraction, and I don't know how that differs from the
+"gsi" structure that was there before.  That patch provides
+absolutely no introductory text.
 
--- 
-2.56.1
+At this point though, I'm a little skeptical that this can be
+done very cleanly, and even if you managed to do that, I'm
+not going to spend much time trying to evaluate what you've
+done without having better overviews of the nature of your
+changes.
+
+					-Alex
+
+
+> Basic description:
+> IPA v2.x is the older version of the IPA hardware found on Qualcomm
+> SoCs. The biggest differences between v2.x and later versions are:
+> - 32 bit hardware (the IPA microcontroler is 32 bit)
+> - BAM (as opposed to GSI as a DMA transport)
+> - Changes to the QMI init sequence (described in the commit message)
+> 
+> The fact that IPA v2.x are 32 bit only affects us directly in the table
+> init code. However, its impact is felt in other parts of the code, as it
+> changes the size of fields of various structs (e.g. in the commands that
+> can be sent).
+> 
+> BAM support is already present in the mainline kernel, however it lacks
+> two things:
+> - Support for DMA metadata, to pass the size of the transaction from the
+>    hardware to the dma client
+> - Support for immediate commands, which are needed to pass commands from
+>    the driver to the microcontroller
+> 
+> Separate patch series have been created to deal with these (linked in
+> deps).
+> 
+> This patch series adds support for BAM as a transport by refactoring the
+> current GSI code to create an abstract uniform API on top. This API
+> allows the rest of the driver to handle DMA without worrying about the
+> IPA version.
+> 
+> Testing:
+> This series was tested on the sdm660-xiaomi-clover-plus
+> (not in mainline yet).
+> Pings are working, and web pages can be fetched using browser.
+> 
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+> ---
+> Nickolay Goppen (16):
+>        net: ipa: add IPA v2.x version definitions
+>        net: ipa: refactor GSI code
+>        net: ipa: add IPA v2.x register definitions
+>        dmaengine: qcom: bam_dma: add the IPA BAM configuration
+>        dt-bindings: dma: qcom,bam-dma: add IPA v2.x options
+>        net: ipa: add support for using BAM as a DMA transport
+>        net: ipa: add support for IPA v2.x commands and table init
+>        net: ipa: add support for IPA v2.x endpoints
+>        net: ipa: add support for IPA v2.x memory map
+>        net: ipa: add support for IPA v2.x in the driver's QMI interface
+>        net: ipa: add WAN filter rule handling
+>        net: ipa: add support for IPA v2 microcontroller
+>        net: ipa: add IPA v2.6L initialization sequence support
+>        net: ipa: add hw config describing IPA v2.x hardware
+>        dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA
+>        arm64: dts: qcom: sdm630: add IPA node
+> 
+>   .../devicetree/bindings/dma/qcom,bam-dma.yaml      |   22 +
+>   .../devicetree/bindings/net/qcom,ipa.yaml          |   41 +-
+>   arch/arm64/boot/dts/qcom/sdm630.dtsi               |   67 ++
+>   drivers/dma/qcom/bam_dma.c                         |  221 ++--
+>   drivers/net/ipa/Makefile                           |    8 +-
+>   drivers/net/ipa/bam.c                              |  580 ++++++++++
+>   drivers/net/ipa/data/ipa_data-v2.5.c               |  257 +++++
+>   drivers/net/ipa/data/ipa_data-v2.6L.c              |  256 +++++
+>   drivers/net/ipa/gsi.c                              |  319 +++---
+>   drivers/net/ipa/gsi_reg.c                          |   12 +-
+>   drivers/net/ipa/gsi_reg.h                          |    8 +-
+>   drivers/net/ipa/ipa.h                              |   47 +-
+>   drivers/net/ipa/ipa_cmd.c                          |  253 +++--
+>   drivers/net/ipa/ipa_cmd.h                          |   31 +-
+>   drivers/net/ipa/ipa_data.h                         |    3 +
+>   drivers/net/ipa/{gsi.h => ipa_dma.h}               |  183 +++-
+>   .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |   61 +-
+>   drivers/net/ipa/ipa_endpoint.c                     |  268 +++--
+>   drivers/net/ipa/ipa_endpoint.h                     |    6 +-
+>   drivers/net/ipa/ipa_gsi.c                          |   18 +-
+>   drivers/net/ipa/ipa_gsi.h                          |   12 +-
+>   drivers/net/ipa/ipa_interrupt.c                    |   22 +-
+>   drivers/net/ipa/ipa_interrupt.h                    |   11 +
+>   drivers/net/ipa/ipa_main.c                         |  111 +-
+>   drivers/net/ipa/ipa_mem.c                          |  161 ++-
+>   drivers/net/ipa/ipa_mem.h                          |    9 +
+>   drivers/net/ipa/ipa_modem.c                        |    6 +
+>   drivers/net/ipa/ipa_power.c                        |    4 +-
+>   drivers/net/ipa/ipa_qmi.c                          |  426 +++++++-
+>   drivers/net/ipa/ipa_qmi.h                          |   20 +
+>   drivers/net/ipa/ipa_qmi_msg.c                      |  555 ++++++++++
+>   drivers/net/ipa/ipa_qmi_msg.h                      |  156 ++-
+>   drivers/net/ipa/ipa_reg.c                          |   33 +-
+>   drivers/net/ipa/ipa_reg.h                          |    4 +
+>   drivers/net/ipa/ipa_resource.c                     |    4 +
+>   drivers/net/ipa/ipa_smp2p.c                        |   11 +-
+>   drivers/net/ipa/ipa_sysfs.c                        |   28 +-
+>   drivers/net/ipa/ipa_table.c                        | 1116 +++++++++++++++++++-
+>   drivers/net/ipa/ipa_table.h                        |   21 +
+>   drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       |  185 ++--
+>   drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |   89 +-
+>   drivers/net/ipa/ipa_uc.c                           |  164 +--
+>   drivers/net/ipa/ipa_uc.h                           |   11 +
+>   drivers/net/ipa/ipa_version.h                      |   20 +
+>   drivers/net/ipa/reg/ipa_reg-v2.5.c                 |  240 +++++
+>   drivers/net/ipa/reg/ipa_reg-v2.6L.c                |  240 +++++
+>   include/linux/dma/qcom_bam_dma.h                   |    4 +
+>   47 files changed, 5519 insertions(+), 805 deletions(-)
+> ---
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> change-id: 20261207-qcom-ipa2-support-d798e3e9378e
+> prerequisite-change-id: 20261201-qcom-bam-dmux-qmap-6879f7f485ff:v1
+> prerequisite-patch-id: 71bdb8aa4d64bb86c63f2fe88794413dc18bd4fe
+> prerequisite-patch-id: 5c9324904715cf9f0229848b1eb04d78f1b9e8f0
+> prerequisite-patch-id: ee994a0a518d6ec629d3f643af49c15c946d142e
+> prerequisite-change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e:v2
+> prerequisite-patch-id: 72656713837004f8457fcf036fb81f4a446a447f
+> prerequisite-patch-id: 8e321a2a598c8dc92b28bce52b39b8cad42cd077
+> 
+> Best regards,
+> --
+> Nickolay Goppen <setotau@mainlining.org>
 
