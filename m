@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671879;
-	b=G2Sk9eNgQog8sUlWb0CABg/8wotHeBgubdPcVMDBZ5sZosJX4o3Ja/GjY2XE2gakPNbj
-	 6b6HyxIGff3zm+XGruLfI6TGO8RyobdlGhvFB300wzqkDG528zh60ZqWci2FTEeFu9f8C
-	 HClbkijvUZusvuBsHbRCXKQH7tLGc8qZuHAij1QhkhbBtuwWCbNhvWW/9z4V5NMgbNVhV
-	 IJpZ0WiAcG2GUVL9wcIHKWl2ntKsVBIAqEp/+f5zmkerBeGsT5SDDMESbS5mNdwXtRsRJ
-	 571zQ1A75MiI4+tK1e8DTKL/LAeHc3X/CU+xYp4xDs9gy2T/XhJ+51J2RDjD8+swNuw==
+	t=1796671942;
+	b=aZE2oZEP3sJbK861/ahv3EXZ7WgL8RS4k77OOMp57gZdJSLcQFoFdRi01gxlQzvSetoE
+	 cQ1LgDlKOWkxj80yt0I8hcg9pueAiYF1jQCcsU1ZC3vXx0F7aUDGneVtPsnP0WnZLf3Ht
+	 301Z6otEkSQ4NMo1ResdrW8y8GArH5DRineF93tG9zrOcOTuRfTHyxyhg2XrsOOn2eXe+
+	 s/PilUpCPGjxrYbJbkgAZDq0+AiHUFmp9Y/SkRWdi82oAh5MLjHuv8vDiF9KI50AWwZuh
+	 hXd6cyoPnkKy5FaRW2RynsE2/qFWEY2aZPFQ+0Zugj+ZXVdNEIsZwBZaojvLf2hCjEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671879;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=BbNLE32iGnLFGLuxrnkVX5OV9yAoUA08nkPDFNZ64I8=;
-	b=jMsJDoHWu15xqZ1ntF7R4r7wg2mVf0saL/iuKBo4sSC/Dy4oX2WNMeDG15RrUg7qqOmL
-	 1ZdRSp8vFh+Oy+JeV8Msi2h4V0ME1Faf0dDT9SqD/b+35aXgdS7oqXrgWM2xW2/M4Yht3
-	 Cm5nUVmz7deTtkcAEpeBMu+vk5x1DMcEN0KCPuJISt3vU+yj58Y+xEjnnLY48F9lgd1Hw
-	 7yOXd0ApOq/1+G+yjWZnTk54/6cHy01UcnplrlkYBsNrFllwPQsL3mgEwWwF/cFv/USOQ
-	 0yyrYL+RRRVhAH3A1LHCc21sEh6RYM3O/RGrrsM5A0xsjXCshrRybtZJbcUnWCRcYjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671942;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rWd2TCy6ntu3p5337JmuzDLkwr2HYmNAPDaJeS0DgAE=;
+	b=OHOprfJoAP0f+c65Zdh10wHwuQCPF2vi19kLSr2po/Pu2jlL2ldJe5C2xkso3mOUAZ7j
+	 cV1/yJElqSRkGsjZJeOVNSceKEEk6laLrZBzIWDchgkKO0YEK1QEER5/vdjD6ZIY4iHuk
+	 suC3x5DjUn0bYXUH/O7yxMi5LtqulVpu/MSbLPBTujdEIe9RZLuQfU4/h8mOugMHVgMPb
+	 vT4FJoG5Lo64lsm1Fv3EUkg16qOQ3XeLXp3zW+CCxMKmUQnJCJP5JosikYW4YWjoVPmYP
+	 wooJ2XvACVJFpEyaOxwyhewhpS9qKM1WffCD9GERyMQ2H5xnHyf8ev88l/p7y79cgjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=gz4Ed1Ci;
-	arc=none smtp.remote-ip=212.77.101.9
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyQtfCBh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76DD606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA8606A31C;
+	Mon,  7 Dec 2026 19:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=gz4Ed1Ci
-Received: (wp-smtpd smtp.wp.pl 24668 invoked from network); 7 Dec 2026 20:31:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796671875; bh=BbNLE32iGnLFGLuxrnkVX5OV9yAoUA08nkPDFNZ64I8=;
-          h=From:To:Cc:Subject;
-          b=gz4Ed1CiXb/wkLWR8BEIHWADgXSXRIaFOHcC63PU9y+3tcT7JKU/+I2KZK7xO5ITm
-           ZCqe8ixFyVrJ6ZBVqA+tX5L1XsK8+bSzpRsgWe7GMQPzJPtGtYXIDxV6SDRNbhvAmp
-           h+/dVvAheFyBAFiOyCiapvLKOxw2Snzi5ifs57/W1pEZclz77/Vn96WfTSVQFAZ4Wv
-           m05sILtxI2K+VUEKlO+0G0JQxmN/zN6jVIBX1wi5dkAGX9+Stw9jZrJ6OIaO7uu6ba
-           TrdHzn7fY8DmOojw1g1DYqfkQ8ZHOj0YRRJFtziRG/xRqxPOl2bMY8yUajR2eg9Lzg
-           ccAiU1F+aDmQw==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <david.laight.linux@gmail.com>; 7 Dec 2026 20:31:14 +0100
-Date: Mon, 7 Dec 2026 20:31:14 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: deduce@gmail.com, Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axcJgk6lT-t7NbZm@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyQtfCBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A31F00936;
+	Mon,  7 Dec 2026 19:32:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671942;
+	bh=rWd2TCy6ntu3p5337JmuzDLkwr2HYmNAPDaJeS0DgAE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YyQtfCBhxnRigOeTMONqyeh5Ace4isU3ArxvinqvON2ZeJOTDWQzJd7eOWIADKz4O
+	 qaGp3qMcUZShhvXYh4A46fv3YIzYBS/1xTyLZkycVZvWViWzOFGsZwdDwaxOzZBCz0
+	 4yz/rWRhHvlHOQ1BiM/6Nen8yeoUsBhtu2zDmBrWmjV9GvG0GoED/bGMTp5tdjnWUl
+	 NTHiGRZ2CHT0ViV+TqGjQ1Jdgr61P3TysJGBBS+oXnLVTMg1BkcLIiCXCigUkllL6Z
+	 3496DaYjJJaji0tFQlMuJcKKiXdgS9uhqgO/8u5JAh1IHxn64lYp6CBl9Ec6IwTSoG
+	 j7K+DsMbNDHgQ==
+Date: Mon, 7 Dec 2026 19:32:16 +0000
+From: Conor Dooley <conor@kernel.org>
+To: michael.reeves077@gmail.com
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
+ schema
+Message-ID: <20261207-haven-arrive-8f07b1223590@spud>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,113 +66,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="nV6lKuOBJ07I/ddZ"
+Content-Disposition: inline
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
+
+--nV6lKuOBJ07I/ddZ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207181941.3384cac2@pumpkin>
-X-WP-MailID: 9a2f0a63bd60ad36828ad5d9e9baeab3
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [0TOU]                               
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 06:19:41PM +0000, David Laight wrote:
-> On Mon, 7 Dec 2026 17:05:01 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> 
-> > Hi,
-> > 
-> > On Sun, Dec 06, 2026 at 10:19:15PM -0600, Lawrence Lin via B4 Relay wrote:
-> > > From: Lawrence Lin <deduce@gmail.com>
-> > > 
-> > > Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
-> > > adding weak function"), ftrace_module_enable() checked every ftrace record
-> > > of a module being loaded with test_for_valid_rec(), scanning the whole
-> > > module symbol table per record under ftrace_lock. Commit 976c208caaf2
-> > > ("ftrace: Speed up module enable by binary searching module symbols") made
-> > > that check binary search a sorted copy of the module's symbol addresses
-> > > instead.
-> > > 
-> > > Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
-> > > mcount_loc table") fixed vmlinux at build time, noting that the real
-> > > solution is to not add a weak function into the ftrace table in the first
-> > > place. Modules are not covered by it, and still keep such records: a weak
-> > > function in virt/kvm that arch/x86 overrides inside the same kvm.ko keeps
-> > > its mcount location, has no symbol, and stays in the table disabled as an
-> > > __ftrace_invalid_address___ entry. In an x86_64 distribution build of
-> > > v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has any.
-> > >
-> > > Do the same for modules when they are loaded. In ftrace_process_locs(),
-> > > after the locations are sorted, find for each symbol of the module, by
-> > > binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
-> > > and zero the locations no symbol marked. ftrace_process_locs() already
-> > > skips zeroed locations, so no record is created for them, and
-> > > ftrace_module_enable() no longer has to check records or build a sorted
-> > > symbol array; drop ftrace_mod_syms and the enable-time check. This costs
-> > > one bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
-> > > time once at load.  
-> > 
-> > Are there good reasons to have this code at all? Wouldn't it be simpler to
-> > mark weak functions in modules as notrace, as proposed here
-> > https://lore.kernel.org/linux-trace-kernel/awFSpF86nx3t1g07@wp.pl/
-> > ?
-> > 
-> > The one reason I can see is that those function will be traceable if not
-> > overridden by strong symbol. But is is this really worth the additional 
-> > complexity and module load overhead just for 18 kvm symbols and maybe 10 
-> > more from other modules ?
-> 
-> With so few weak symbols to worry about, why worry about the optimisation
-> at all?
-> IIUC all the ftrace requests are first looked up in the symbol table,
-> that lookup won't return a weak symbol so the corresponding ftrace
-> entry is never referenced - or have I missed something 'blindingly obvious'?
+On Mon, Dec 07, 2026 at 12:34:58PM +0000, Michael Reeves via B4 Relay wrote:
+> From: Michael Reeves <michael.reeves077@gmail.com>
+>=20
+> Add a shared schema for generic HID device properties, defining
+> hid-country-code to represent the USB HID bCountryCode value for
+> localized keyboard layouts.
+>=20
+> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/input/hid.yaml | 21 ++++++++++++++++++=
++++
+>  1 file changed, 21 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/input/hid.yaml b/Documenta=
+tion/devicetree/bindings/input/hid.yaml
+> new file mode 100644
+> index 000000000000..38a59e99e3cc
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/input/hid.yaml
+> @@ -0,0 +1,21 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/input/hid.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: HID Devices Common Properties
+> +
+> +maintainers:
+> +  - Michael Reeves <michael.reeves077@gmail.com>
+> +
+> +properties:
+> +  hid-country-code:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    default: 0
+> +    maximum: 255
+> +    description:
+> +      USB HID country code (bCountryCode) for the keyboard layout varian=
+t.
+> +      The default value of 0 indicates a non-localized layout.
 
-FWICT we want to avoid __ftrace_invalid_address___ in
-available_filter_functions.
+What does "non-localised" mean? That whatever the device reports is
+accurate, and the populating this means the device does not report
+accurately?
 
-Some user-space tools already handle these entries, see e.g.:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=730067022c0137691b27726377c2d088f7f8e33c
+I dunno enough about USB HID to know why this is needed, but it is odd
+to me that something like this has only become required now.
 
-But there may be others that don't, so exposing these entries again
-_might_ be considered as breaking user-space.
+> +
+> +additionalProperties: true
+>=20
+> --=20
+> 2.56.0
+>=20
+>=20
 
-Regards
-Stanislaw
+--nV6lKuOBJ07I/ddZ
+Content-Type: application/pgp-signature; name=signature.asc
 
-> I've also been thinking about the table for the kernel itself.
-> 
-> AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
-> build a list of the addresses, and adds it back into the .o file.
-> The kernel link merges all those sections together.
-> For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
-> otherwise it is sorted during kernel startup.
-> Kernel startup also patches out all of the 'call mcount' calls.
-> At run time any ftrace request first looks the symbol up in 'kallsyms' and
-> then does a second lookup in the 'mcount' table to see if it is possible
-> to insert the trace hook (loosely re-instating the 'call mcount').
-> 
-> Why not add a bit to the kallsyms table to indicate that the function has
-> a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
-> kernel image.
-> It ought to be possible to do this in scripts/kallsyms.c.
-> Still run recordmount.pl, but make the output section not have 'ALLOC' set
-> so that it isn't loaded (is that possible??)
-> I suspect it also ought to be possible to make the table have relative
-> addresses (like the ones kallsyms generates) that ought to make it easier
-> to parse at build time, especially for relocatable kernels.
-> 
-> You do need more than one bit, on x86 there might be an ENDBRA and I think
-> ppc might have 4 or 8 bytes between the label an the location to be patched.
-> (I'm not sure what arm64 looks like, it has an offset of -8 for something.)
-> But that is a few bits that could be added to the symbol name entry
-> (I'd probably put them and the symbol type (currently compressed with the
-> name) into a separate byte - cost maybe 4 bits per symbol.)
-> On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
-> exactly 3 bytes for each symbol on kallsyms.
-> 
-> Does ftrace allocate another larger structure for every traceable symbol?
-> Or just the ones that have been actively traced?
-> 
-> David
-> 
-> > 
-> > Regards
-> > Stanislaw
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcJwAAKCRB4tDGHoIJi
+0tE6AP0UvOG1SmUtfCio01UnRDutNrHAG0Glaj0ykqPJPZExBQD+LswCFup/ZpwB
+2omM8FemnnZWLvI8ovD4jIKDrS9W0Q4=
+=d+Ar
+-----END PGP SIGNATURE-----
+
+--nV6lKuOBJ07I/ddZ--
