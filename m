@@ -1,82 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632212;
-	b=sistm373Of01lwo9+ryby51RrUqGcPD5Z+JMbOUUYjCaDISntU8OoJEXfgthqw+6YIoe
-	 5mOL68un7CQD4o1zuWgP8x/n0fu3bpGrSww+WJ/WwRMT/x/EL8Lz8RDo5vzWrul3K1hgU
-	 rzhUptpNjtRKOauSRl9e3sP8lt1CGD1ZF2BHq9ZLGGNUug81Et/hkqILA6gsnrE/p2UEm
-	 eYMml9KobBDNSzy666yzDc1Bx32UZubW9aOGrTuPQSmJnciN25gCLE2E7WFQotHXYisfp
-	 K5W0RB9O+JBRk+Y96rDyp/PNwWvVsSkuUW6ZZ7lPXb+/Jh3BJ5EbzPGD2vX9L9Woz4g==
+	t=1796632257;
+	b=PHK7L6itDE+gerue+JvAssaYx1RACd1tSjIUeURPDy9DV+60UQjoW+PABW3OCuMVPaV9
+	 a4TOpx2zFu4yI0oln8Ty/Whx6MIyKlAkdLpxfHj29vbxaFpkGJgEztLW9ppllu1wMKplJ
+	 BTJHQgafxDqsbznJaZO7MC9kcftkUw0TCPrvfQo4HqYZu4KEyR4mOgRnwRTPt7XIiWKVQ
+	 ZVpY2WJz2jYzegY/U37XSjgoOXfTz2f9+bzb2I/CwtVPy7Y/J7VqB+L4bBWef2Fm+hJxq
+	 5F454t56YaeE1BT1hNmv2Lpx8+H+ZJIQQymVccRrkON2YO/N58ohl1Jjvtvo2HOOxCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632212;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=FBmCDBPraveOTqDK4uRYaPQH6vdvji+Znq4jAU6Snew=;
-	b=qJ4aj5pXap6lgTXKaithGk2QnXLQcXXCzLtntVV8PEaIbYz2F7a1OCT/LDvthHyfio5c
-	 +xlVz4ChkPgYjNPst+RmukB3MoAs13FAfPMCfTbS/26Otj/nBo1p+ynWv40qtAOgjkj7L
-	 c8/ca7ut+Oh+ZIUde1OtNvq/BxbLhVCrcTzOPSEZxji4GD0c6nH712ce1CR07QnZ05pTJ
-	 s9cmq3C6XWMVM387MuZnedvUxBUMOPXwYkYr/MOp50B71k0XnrnwLSGq4fC9OjTBdlg8R
-	 m8aj82OOsG0b5wECeCyDYmtQ18gbsYDEJmOxSKbYity3MN1xomW1l/cMKDrmf/QVI0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632257;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=nStotUHskU0N/W15DpOmNPF0zp5vPsf79KdKtlTyNbk=;
+	b=Hl1ZGKYkbgLl5IGUSmoiFINLXf6syn1rvkwVJ+Das+hiQXrxnySrG7VkJ2KyT3ukeGLy
+	 dAXUOH8RLhMx9GREhefkwHopuF07RG2b1CEWoVzwvd9p1VTnkVVY4lvwElCK7MEXFisXn
+	 4nzPAJJtA+XH3cZ+Ts0kiXjaQocWreag71vyN3w5pY2vUYnzlnwZ8yw18OxhUbb5Auv4H
+	 Jb3z8GN+1FaRWWFiGG/jYH9frA98jI07YnIKsZjMUrcWgfXDeuFp95FvL8je9gqHTQazp
+	 gYjhc7MgvFgY2QTDDonWqyDslrqCA5pYoFRf7o3lMg24viDfLOFYScGMxRSo6IjP8PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="fIORYa/J";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbHmnihR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2DB606A324;
-	Mon,  7 Dec 2026 08:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2DB606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16A9606A31D;
+	Mon,  7 Dec 2026 08:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fIORYa/J
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770EFm1501004;
-	Mon, 7 Dec 2026 08:29:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=FBmCDB
-	PraveOTqDK4uRYaPQH6vdvji+Znq4jAU6Snew=; b=fIORYa/JlgyoUhvVb8NmPZ
-	iVbVItlnvS4tTwBTalh6jBe+IuWlpnlcPDDH97yoL8DAgCWodGeRvStFPLhoZP4b
-	sVnhyetW6/3lglqe2IqeXQr9PRCGnu2t/Vys0/WVEnravUubdrlWgLsFFdF36S/9
-	+uSfq0p9iJoXkOi+49oahsRcPFur7h+TbmgbkoX6PWWvjHawX2AQm0KsQt9Nc34Y
-	rgJ5BwkeLCuvWbzOFJBX4sY+Z8WxxHAREdCjsjr2wLL9fB7jtxmNc6Txy+rk8wuY
-	yCNUSqzR1E6wS8L1G8iCnHlfgkzye25F+FVB4PrmC8LWWLOHU56ol3FVI5hSTMiQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3qt04-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 08:29:01 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nadv1397537;
-	Mon, 7 Dec 2026 08:29:00 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavmdhq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 08:29:00 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78S6km7013076
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 08:28:06 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D32295805E;
-	Mon,  7 Dec 2026 08:28:58 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B34AC58052;
-	Mon,  7 Dec 2026 08:28:49 +0000 (GMT)
-Received: from [9.123.0.66] (unknown [9.123.0.66])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 08:28:49 +0000 (GMT)
-Message-ID: <fb1f5860-478f-40ee-a086-a3db7706b2d9@linux.ibm.com>
-Date: Mon, 7 Dec 2026 13:58:48 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbHmnihR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468101F00A07;
+	Mon,  7 Dec 2026 08:30:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796632257;
+	bh=nStotUHskU0N/W15DpOmNPF0zp5vPsf79KdKtlTyNbk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VbHmnihRIH9rdec1ls0wy8P1axFnaamHdGyrk3FVOx//k1k0r8mb6ArlOHh6qB1Vx
+	 kNbt2sdfPaC/IScH35Q+8yOFASU12gf8o4QLJjM4CcSbKDil8SHgiIJJrsMT+QJMH0
+	 K5WMqgvkDfttSICnDLaXUl7dJkS6Xh6C92K4pVjxKY0zYPoVR1LZ7v5f8ocNnlHV3D
+	 6xxcqY+HP/WIFg55MAA+C0/QbSDNRCPKiEMLmxZ323XNBs0Y+oY260M+3I198NI4J1
+	 pMPMo0twUmI8JOS20L64XFYpe57kQTrJfw87lD2nk8HlOYzrlsN79zpaIap3W7vGgK
+	 6ic6qqpAxNwYA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaU7a-000000081Tz-3KJp;
+	Mon, 07 Dec 2026 08:30:54 +0000
+Date: Mon, 07 Dec 2026 08:30:54 +0000
+Message-ID: <86ik15wkzl.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Andreas Grapentin <gra@linux.ibm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH 01/12] arm64: Prepare for sharing with s390
+In-Reply-To: <20261207081950.20120-A-seiden@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+	<20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+	<86y0a5wb3y.wl-maz@kernel.org>
+	<axKh9IVloSuL1wbT@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+	<87fqwbo9ts.wl-maz@kernel.org>
+	<20261207081950.20120-A-seiden@linux.ibm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,409 +100,137 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] PCI/MSI: Allow opt-in teardown of per-device MSI
- domains
-To: Thomas Gleixner <tglx@kernel.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Bjorn Helgaas <bhelgaas@google.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin
- <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, Radu Rendec <radu@rendec.net>,
-        sbhat@linux.ibm.com, harshpb@linux.ibm.com, gautam@linux.ibm.com,
-        Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
-        Vivian Wang <wangruikang@iscas.ac.cn>,
-        Shawn Lin <shawn.lin@rock-chips.com>,
-        "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Farhan Ali <alifm@linux.ibm.com>,
-        Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
-        Yuanhe Shu <xiangzao@linux.alibaba.com>,
-        Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
-        Miles Krause <mileskrause5200@gmail.com>,
-        Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
-        linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
- <20261204164141.20530-5-nnmlinux@linux.ibm.com> <871p7tluey.ffs@fw13>
-Content-Language: en-US
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-In-Reply-To: <871p7tluey.ffs@fw13>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXzFPUqquf84VP
- Ryc7LtJygS0vWnRleaz57ELEa7AHRsYQgkpZ0CoQI6F7IwdMeX3Ra3m7Zh49+NYNISTt4hA7KlX
- qZjEu5DxdYtHFM/Pi/55eeXs6YpXLMtrArVcc0/wDCZ7exLNiiuppysXX2qY3tkbaZ285vZkgYN
- 4mraOEFb7ItfimoafS391ypcc1ST1815ToqhdH4eW3ho2/vuu9XJEkalYCGk7VSfgqb4xXnhXmO
- k/R2vfA/CEE+L4Wy/m2vT4p/C7rrVLb1BAqVr9DzfNTByIS8nQkmMCP8oM+lGpLN3cvwn9KpyMX
- RcvtVCBfOFV5NuHV8yaJtdJB/T9SK2XriVf34ij/MxKvDPm1N7Y2MTKetg1aMuMc/C6xjfvgte8
- tleb9ivslnwkPKPxTRPqaSNQtiWQGQ+u0PhTJ82b48gTmYZ2FZ+9JbjBS56goKC5ndUJsjaQL5L
- kRm1bj/e2KsFbGnR5ug==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX6AHXOZnkjL2O
- J4i4TB3pcaRxr0yprNKmpC7iOrYMatngD5qYGR22EdoPMPmp6m6GYZMRIXBBqsDq0Vuy0pCPjm+
- D0kM+mw1duXAdXAhW9TZsCOSBWE5B18=
-X-Proofpoint-GUID: yZkdJfjXuh-f4pkiBfF4_KlZIvjde7ad
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b166e4d cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VF89TBGp9xJ9QyARkd8A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: ZPPEnCSUoMChWJOBqw8WanxvuHP_rENZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, gra@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thanks Thomas and Bjorn Helgaas for the review and the suggested changes.
+On Mon, 07 Dec 2026 08:19:50 +0000,
+Steffen Eiden <seiden@linux.ibm.com> wrote:
+> 
+> On Sat, Dec 05, 2026 at 06:34:39PM +0000, Marc Zyngier wrote:
+> > On Fri, 04 Dec 2026 11:27:55 +0000,
+> > Andreas Grapentin <gra@linux.ibm.com> wrote:
+> > > 
+> > > On Dec 04 26, Marc Zyngier wrote:
+> > > > On Wed, 02 Dec 2026 14:11:39 +0000,
+> > > > Steffen Eiden <seiden@linux.ibm.com> wrote:
+> > > > > 
+> > > > > Add s390 guards for arm headers which reside in include/kvm. This allows
+> > > > > s390 to use headers placed in its arch include/arm64/ .
+> > > > 
+> > > > As I said in my reply to another patch, this isn't an acceptable
+> > > > outcome. If you are taking the full include file, you take it all,
+> > > > without s390 stuff in it.
+> > > > 
+> > > > > diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
+> > > > > index 2df152207ccd..5ce4c2d43f9a 100644
+> > > > > --- a/include/kvm/arm_hypercalls.h
+> > > > > +++ b/include/kvm/arm_hypercalls.h
+> > > > > @@ -4,7 +4,10 @@
+> > > > >  #ifndef __KVM_ARM_HYPERCALLS_H
+> > > > >  #define __KVM_ARM_HYPERCALLS_H>
+> > > > >
+> > > > > +/* s390 provides its own header view */
+> > > > > +#ifndef __s390__
+> > > > >  #include <asm/kvm_emulate.h>
+> > > > > +#endif // !__s390__
+> > > > >
+> > > > >  int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
+> > > >  
+> > > > The real question really is: why can't this directly target your own
+> > > > version of kvm_emulate.h? My hunch is that the problem is in the
+> > > > generated path:
+> > > > 
+> > > > $ find . -name kvm_emulate.h | grep arm64
+> > > > ./arch/s390/include/arm64/kvm_emulate.h
+> > > > ./arch/arm64/include/asm/kvm_emulate.h
+> > > > 
+> > > > Shouldn't the s390 path be arch/s390/include/arm64/asm/kvm_emulate.h
+> > > > so that <asm/kvm_emulate.h> reaches the correct file?
+> > > 
+> > > We tried this initially, but there were examples where a header with the
+> > > path ./arch/s390/include/asm/foo.h already exists, which would shadow
+> > > the generated header during compile time.
+> > > 
+> > > We tried to solve this with a bunch of unholy trickery in the include
+> > > paths, but in the end we settled for rewriting all the asm/ includes to
+> > > arm64/ during processing of the shared headers to separate the
+> > > namespaces cleanly.
+> > > 
+> > > The fallout of this decision is that actually verbatim shared headers
+> > > now disagree in their view of the include path.
+> > 
+> > There seem to be a pretty simple solution to this conundrum, in the
+> > form of a symbolic link. See the hack below, which allows me to build
+> > the kvms390/sea branch without any __s390__ horror.
+> >
+> 
+> Yes I thought about symlinking as well but on a per file base but this
+> gerneral approach should also work. At least it is better than poisinig
+> arm code with __s390__. I agree with that. If-defing at this position is
+> more like a hack.
+> 
+> I'll evaluate this approach and add your patch to the series if
+> feasible.
 
-On 07/12/26 7:32 AM, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 22:11, Narayana Murty N. wrote:
->> diff --git a/drivers/pci/msi/api.c b/drivers/pci/msi/api.c
->> index c18559b6272c..b042c92e1114 100644
->> --- a/drivers/pci/msi/api.c
->> +++ b/drivers/pci/msi/api.c
->> @@ -56,6 +56,7 @@ void pci_disable_msi(struct pci_dev *dev)
->>   	guard(msi_descs_lock)(&dev->dev);
->>   	pci_msi_shutdown(dev);
->>   	pci_free_msi_irqs(dev);
->> +	pci_msi_teardown_device_domain(dev);
-> 
-> I don't see a real reason for doing this locked. If there would be
-> concurrency vs. device teardown, domain setup or interrupt
-> allocation/free, then the domain teardown is the least of your worries.
-> 
-> The other two functions require the lock as they access or call stuff
-> which has lockdep checks inside.
-> 
-> The check for the condition can be done lockless if done right and the
-> domain removal itself takes the lock. So keeping it held around the
-> whole thing is pointless.
-> 
-Agreed. The additional locked removal and flag-query helpers are 
-unnecessary. I'll keep the descriptor lock around interrupt shutdown and 
-IRQ cleanup, and use the existing msi_remove_device_irq_domain() 
-interface for the subsequent conditional domain removal.
-> Also this function wants to have a _cond_ in the name for clarity.
-> 
-Agreed. I'll rename it to pci_cond_remove_msi_device_domain().
-
->>   void pci_msi_teardown_msi_irqs(struct pci_dev *dev)
->>   {
->>   	struct irq_domain *domain;
->> diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
->> index 8a0133a6a286..0e0a977d0a20 100644
->> --- a/drivers/pci/msi/msi.c
->> +++ b/drivers/pci/msi/msi.c
->> @@ -465,8 +465,10 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
->>   	for (;;) {
->>   		if (affd) {
->>   			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
->> -			if (nvec < minvec)
->> -				return -ENOSPC;
->> +			if (nvec < minvec) {
->> +				rc = -ENOSPC;
->> +				break;
->> +			}
->>   		}
->>   
->>   		rc = msi_capability_init(dev, nvec, affd);
->> @@ -474,12 +476,18 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
->>   			return nvec;
->>   
->>   		if (rc < 0)
->> -			return rc;
->> -		if (rc < minvec)
->> -			return -ENOSPC;
->> +			break;
->> +		if (rc < minvec) {
->> +			rc = -ENOSPC;
->> +			break;
->> +		}
->>   		nvec = rc;
->>   	}
->> +
->> +	scoped_guard (msi_descs_lock, &dev->dev)
->> +		pci_msi_teardown_device_domain(dev);
->> +	return rc;
-> 
-> So why not leaving all of this readable, split the function into the
-> pre-checks and the loop. Call the loop function after the prechecks and
-> react on the return value.
->
-Agreed. I'll move the retry loops into separate MSI and MSI-X helpers, 
-following your suggestion. This will keep the prechecks and 
-terminal-failure cleanup separate while preserving the domain across 
-retry attempts.
-
->> +	/* Remove the PCI device MSI domain on vector disable */
->> +	MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN	= (1 << 11),
-> 
-> That flag is a misnomer and it has nothing to do with 'vector disable'
-> as the code tears it also down on allocation failures. Also there is
-> nothing PCI specific about this. The flag is generic and can be used as
-> a condition to signal this to device domain management code,
-> e.g. PCI/MSI.
-
-Agreed. MSI_FLAG_REMOVE_UNUSED_DOMAIN better describes the intended 
-lifecycle policy without making it PCI-specific.
+Thanks. If you do, can you please fix the commit message as below?
 
 > 
-> As I said above there is no reason to retrieve this information from the
-> actual device domain. The same information is available via
+> > Or is there another set of nasty stuff lurking somewhere else?
+> >
 > 
->         dev_get_msi_domain(&pdev->dev)->msi_parent_ops->required_flags
+> I did not smell anything nasty yet.
 > 
-> with a few sanity checks obviously. Similar to pci_msi_domain_supports().
-> 
+> > Thanks,
+> > 
+> > 	M.
+> > 
+> > From cf64943fbd34b626d748b1fd101dbaf872bd1bb9 Mon Sep 17 00:00:00 2001
+> > From: Marc Zyngier <maz@kernel.org>
+> > Date: Sat, 5 Dec 2026 18:12:31 +0000
+> > Subject: [PATCH] KVM: s390: arm64: Allow asm/foo.h directives in inherited
+> >  arm64 code
+> > 
+> > Make sure that:
+> > 
+> > - arch/arm64/include/arm64 is in include path for code inherited
+> >   from arm64
+> > 
+> > - asm/foo.h can be located in arch/arm64/include/arm64 by having
+> >   an "asm" symlink pointing to that same directory
 
-I'll use the parent domain's required_flags with the appropriate domain 
-checks, rather than inspecting the instantiated device domain.
->> --- a/drivers/pci/msi/irqdomain.c
->> +++ b/drivers/pci/msi/irqdomain.c
->> @@ -19,6 +19,13 @@ int pci_msi_setup_msi_irqs(struct pci_dev *dev, int nvec, int type)
->> 	 return pci_msi_legacy_setup_msi_irqs(dev, nvec, type);
->>   }
->>
->> +void pci_msi_teardown_device_domain(struct pci_dev *dev)
->> +{
->> +	if (msi_device_domain_has_flag_locked(&dev->dev, MSI_DEFAULT_DOMAIN,
->> +					      MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN))
->> +		msi_remove_device_irq_domain_locked(&dev->dev, MSI_DEFAULT_DOMAIN);
->> +}
-> 
-> You couldn't have found a more random place to stick this in? What has
-> this to do with setup/teardown of the interrupts? The domain functions
-> are further down, no?
-> 
-Agreed. I'll move the conditional removal helper alongside the PCI 
-device-domain management functions.
-> Something like the uncompiled below should just work.
+Believe if or not, I find it almost impossible to write arch/s390, and
+automatically revert back to arch/arm64... Please translate
+accordingly.
 
-I'll use your proposed diff as the basis for v2, verify it against the 
-current tree, and validate the MSI/MSI-X retry, terminal-failure, and 
-domain teardown paths before posting the revision.
-
-Thanks for the review and the suggested implementation.
-
-Regards,
-Narayana.
+> > 
+> > This ensures that any foo.h include file that has is present in
+> > arch/arm64/include/arm64 can be reached using <asm/foo.h>, and
+> > avoids other unsavoury methods.
+> > 
 > 
-> Thanks,
-> 
->          tglx
-> ---
->   drivers/pci/msi/api.c       |   16 +++++---
->   drivers/pci/msi/irqdomain.c |   11 +++++
->   drivers/pci/msi/msi.c       |   87 ++++++++++++++++++++++++--------------------
->   drivers/pci/msi/msi.h       |    1
->   include/linux/msi.h         |    6 +++
->   5 files changed, 77 insertions(+), 44 deletions(-)
-> 
-> --- a/drivers/pci/msi/api.c
-> +++ b/drivers/pci/msi/api.c
-> @@ -53,9 +53,11 @@ void pci_disable_msi(struct pci_dev *dev
->   	if (!pci_msi_enabled() || !dev || !dev->msi_enabled)
->   		return;
->   
-> -	guard(msi_descs_lock)(&dev->dev);
-> -	pci_msi_shutdown(dev);
-> -	pci_free_msi_irqs(dev);
-> +	scoped_guard(msi_descs_lock, &dev->dev) {
-> +		pci_msi_shutdown(dev);
-> +		pci_free_msi_irqs(dev);
-> +	}
-> +	pci_cond_remove_msi_device_domain(dev);
->   }
->   EXPORT_SYMBOL(pci_disable_msi);
->   
-> @@ -195,9 +197,11 @@ void pci_disable_msix(struct pci_dev *de
->   	if (!pci_msi_enabled() || !dev || !dev->msix_enabled)
->   		return;
->   
-> -	guard(msi_descs_lock)(&dev->dev);
-> -	pci_msix_shutdown(dev);
-> -	pci_free_msi_irqs(dev);
-> +	scoped_guard(msi_descs_lock, &dev->dev) {
-> +		pci_msix_shutdown(dev);
-> +		pci_free_msi_irqs(dev);
-> +	}
-> +	pci_cond_remove_msi_device_domain(dev);
->   }
->   EXPORT_SYMBOL(pci_disable_msix);
->   
-> --- a/drivers/pci/msi/irqdomain.c
-> +++ b/drivers/pci/msi/irqdomain.c
-> @@ -282,6 +282,17 @@ bool pci_setup_msix_device_domain(struct
->   	return pci_create_device_domain(pdev, &pci_msix_template, hwsize);
->   }
->   
-> +void pci_cond_remove_msi_device_domain(struct pci_dev *pdev)
-> +{
-> +	struct irq_domain *domain = dev_get_msi_domain(&pdev->dev);
-> +
-> +	if (!domain || !irq_domain_is_msi_parent(domain))
-> +		return;
-> +
-> +	if (domain->msi_parent_ops->required_flags & MSI_FLAG_REMOVE_UNUSED_DOMAIN)
-> +		msi_remove_device_irq_domain(&pdev->dev, MSI_DEFAULT_DOMAIN);
-> +}
-> +
->   /**
->    * pci_msi_domain_supports - Check for support of a particular feature flag
->    * @pdev:		The PCI device to operate on
-> --- a/drivers/pci/msi/msi.c
-> +++ b/drivers/pci/msi/msi.c
-> @@ -421,11 +421,30 @@ static int msi_capability_init(struct pc
->   	return __msi_capability_init(dev, nvec, masks);
->   }
->   
-> +static int pci_do_enable_msi_range(struct pci_dev *dev, int minvec, int nvec,
-> +				   struct irq_affinity *affd)
-> +{
-> +	for (int rc; ; nvec = rc) {
-> +		if (affd) {
-> +			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-> +			if (nvec < minvec)
-> +				return -ENOSPC;
-> +		}
-> +
-> +		rc = msi_capability_init(dev, nvec, affd);
-> +		if (rc == 0)
-> +			return nvec;
-> +		if (rc < 0)
-> +			return rc;
-> +		if (rc < minvec)
-> +			return -ENOSPC;
-> +	}
-> +}
-> +
->   int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
->   			   struct irq_affinity *affd)
->   {
-> -	int nvec;
-> -	int rc;
-> +	int nvec, rc;
->   
->   	if (!pci_msi_supported(dev, minvec) || dev->current_state != PCI_D0)
->   		return -EINVAL;
-> @@ -462,24 +481,10 @@ int __pci_enable_msi_range(struct pci_de
->   	if (nvec > maxvec)
->   		nvec = maxvec;
->   
-> -	for (;;) {
-> -		if (affd) {
-> -			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-> -			if (nvec < minvec)
-> -				return -ENOSPC;
-> -		}
-> -
-> -		rc = msi_capability_init(dev, nvec, affd);
-> -		if (rc == 0)
-> -			return nvec;
-> -
-> -		if (rc < 0)
-> -			return rc;
-> -		if (rc < minvec)
-> -			return -ENOSPC;
-> -
-> -		nvec = rc;
-> -	}
-> +	rc = pci_do_enable_msi_range(dev, minvec, nvec, affd);
-> +	if (rc < 0)
-> +		pci_cond_remove_msi_device_domain(dev);
-> +	return rc;
->   }
->   
->   /**
-> @@ -799,6 +804,26 @@ static bool pci_msix_validate_entries(st
->   	return true;
->   }
->   
-> +static int pci_do_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
-> +				    int nvec, struct irq_affinity *affd)
-> +{
-> +	for (int rc; ; nvec = rc) {
-> +		if (affd) {
-> +			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-> +			if (nvec < minvec)
-> +				return -ENOSPC;
-> +		}
-> +
-> +		rc = msix_capability_init(dev, entries, nvec, affd);
-> +		if (rc == 0)
-> +			return nvec;
-> +		if (rc < 0)
-> +			return rc;
-> +		if (rc < minvec)
-> +			return -ENOSPC;
-> +	}
-> +}
-> +
->   int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
->   			    int maxvec, struct irq_affinity *affd, int flags)
->   {
-> @@ -847,24 +872,10 @@ int __pci_enable_msix_range(struct pci_d
->   	if (!pci_setup_msix_device_domain(dev, hwsize))
->   		return -ENODEV;
->   
-> -	for (;;) {
-> -		if (affd) {
-> -			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
-> -			if (nvec < minvec)
-> -				return -ENOSPC;
-> -		}
-> -
-> -		rc = msix_capability_init(dev, entries, nvec, affd);
-> -		if (rc == 0)
-> -			return nvec;
-> -
-> -		if (rc < 0)
-> -			return rc;
-> -		if (rc < minvec)
-> -			return -ENOSPC;
-> -
-> -		nvec = rc;
-> -	}
-> +	rc = pci_do_enable_msix_range(dev, entries, minvec, nvec, affd);
-> +	if (rc < 0)
-> +		pci_cond_remove_msi_device_domain(dev);
-> +	return rc;
->   }
->   
->   void __pci_restore_msix_state(struct pci_dev *dev)
-> --- a/drivers/pci/msi/msi.h
-> +++ b/drivers/pci/msi/msi.h
-> @@ -117,6 +117,7 @@ enum support_mode {
->   bool pci_msi_domain_supports(struct pci_dev *dev, unsigned int feature_mask, enum support_mode mode);
->   bool pci_setup_msi_device_domain(struct pci_dev *pdev, unsigned int hwsize);
->   bool pci_setup_msix_device_domain(struct pci_dev *pdev, unsigned int hwsize);
-> +void pci_cond_remove_msi_device_domain(struct pci_dev *dev);
->   
->   /* Legacy (!IRQDOMAIN) fallbacks */
->   
-> --- a/include/linux/msi.h
-> +++ b/include/linux/msi.h
-> @@ -567,6 +567,12 @@ enum {
->   	MSI_FLAG_PCI_MSI_MASK_PARENT	= (1 << 9),
->   	/* Support for parent startup/shutdown */
->   	MSI_FLAG_PCI_MSI_STARTUP_PARENT	= (1 << 10),
-> +	/*
-> +	 * Flag to signal that unused device domains should be removed. Not used
-> +	 * in the core code. The flag is set for code which manages device
-> +	 * domains, e.g. the PCI/MSI core.
-> +	 */
-> +	MSI_FLAG_REMOVE_UNUSED_DOMAIN	= (1 << 11),
->   
->   	/* Mask for the generic functionality */
->   	MSI_GENERIC_FLAGS_MASK		= GENMASK(15, 0),
+> This has one side effect: All files in <..>/arm64/ can be reached
+> directly. IMO tolerable, but requires vigilance when adding includes to
+> use the arm64/header.h path.
 
+If you want to address that, you need a different hack:
+
+- arch/s390/include/arm64 contains stuff that is s390-specific
+
+- arch/s390/include/arm64/asm contains stuff that is a "rewrite" of an
+  existing arm64 file
+
+Yes, the distinction is extremely subtle, and I'm not sure I grasp it
+myself. More coffee needed.
+
+In any case, I hope this paves the way for something more manageable.
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
