@@ -1,41 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.181.117.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646172;
-	b=1cWoyyc08f2BBH2kOKFYbIeK73sQ6yGp1Bw/86kYHQiJ+aTo/VBybRFqLWUg5wDOJNMh
-	 mKW69BeooIed1CviZALOHeEO9Rs5SPMj83efyNnkjgQMEZ1p/gf/1evbe2DyiAaG3eukU
-	 9DJgLCBEJ9fMgefKCT6wjl9P9h07h+sB27Zp5XDVcwhIWlDtr49oz3TFaISFtjBziCz9J
-	 qT8FHYEBCvL90sls2E9Ab7eV1AwBy2xH3dpOanXLY5fPGdKLNOvFhfZIDiB4LibVfKcNb
-	 B0kCnulEZcXnmLMuLNLrGWwt0B8QjNQTnUE1Jg19KVFVPZ1r8C9iG3F5hQVkDOLYg+w==
+	t=1796646176;
+	b=Vp/l7FfpKC3jDwGBUPsZRcoIY7crHqLtrsYKkOhtDgPPgXzezN780IjjU3w9god15Ekf
+	 Q0EDf7tJ11yu5fnxinDK9D5cEfY/Veow2DVaCzFzvVXQEufwYzQu0DB4/69u9oHYDqzRD
+	 oBJb7Z5oi8EO2a5aNc0J2d/tupntEwEj9RjhCYdOKr02IwdSfoEwJ3/D6+nSDaz/9mj7P
+	 NXVfF5h9vfRE9LLWFlwgh7jGtUMjgw7HtO5cHVsba+iPJcoTMXDRT0PRzEvgfRsvkZBL1
+	 cbegpmfGIiEj9wWKB4gJtdtS2IHQAYOY4xYSsP87JMZEvvUt/qnndik1pBc2pqF/Ctg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646172;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-EsetResult:X-EsetId;
-	bh=ao0KG9IiJ8XeyQ8FSLkdoMfMJRj3UE6+hXKhRaGe8sU=;
-	b=PX6y6jjX9IfczEFKZdc2AtGiju9omHHFxajNa2VEN+RHkKd0COFPv1I8DeFDcbLx49gK
-	 aFX/pyzINUI06kT3+CI+EJdLEG42GblAbKLPMICEgFCm1yOkb+KHTCoOl8rZubZZwSa9m
-	 r1d1hOiC3F9K0l5JBUMDtfz03HDMVPJQCb58ldVxVyvMamDOcCy2BU6qSEL7JfJOQX3N1
-	 j0+TmtLZ1cLpcCwZwR+aTY9HHJ2t/fTsmz77blXMBhUeMxB8xuOUHlK4nh9sZmorapcwp
-	 wWcs2NwXKtduy+J9NocYmySGWqraScawAbfu+GzfDvNuwa+6dV/TfX8lajsBmTorrwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646176;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rDWme+dEKiGRvdttNDyTWrqBeuOjV4nNr0xy8Mvi9DA=;
+	b=jfwoWNl5QmcyfZIpt0beAirpf6J8oZirosYDH2qS+/FWo3Y5ZRIQl/R2Jmc3Ke6sBPrL
+	 hsxdW7qNDq2MZ90aWwOGwNHA9mvY9IEofenuxpFs0gQbOxzG+zDkOyJwD7/7T6wKE/vWG
+	 H2Dje8HWoMzaXu2gzxuk0w759HohXooNEre3LZ8CKTxiK1KupQrH+l9M/nDsni16ST4RH
+	 pBGdy8LmcVk/pbtFp2nmd/940hJPMhxUiBIHbzwHAHuiRdCpTQ4JiUJhHDfqxQx8h7kb5
+	 h8nHCStQIpdYdQl+aJ/wd+ST6CIfNkXSC04Cn/f9NAi4NKpkEFXBy5TrupjWdKs514w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=actia.se;
-	spf=pass smtp.mailfrom=actia.se;
-	arc=none smtp.remote-ip=212.181.117.226
-Received: from mail.actia.se (mail.actia.se [212.181.117.226])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub0JIGZB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666F0606A31D;
-	Mon,  7 Dec 2026 12:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=actia.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=actia.se
-Received: from [10.12.12.95] (10.12.12.95) by S185ANL.actianordic.se
- (10.12.31.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 13:22:44 +0100
-Message-ID: <9734b263-1649-4d36-8910-b09085418437@actia.se>
-Date: Mon, 7 Dec 2026 13:22:44 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5AC606A685;
+	Mon,  7 Dec 2026 12:22:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub0JIGZB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F541F00A12;
+	Mon,  7 Dec 2026 12:22:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796646176;
+	bh=rDWme+dEKiGRvdttNDyTWrqBeuOjV4nNr0xy8Mvi9DA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ub0JIGZB6YUqFbHUoLPKoB+R5X/TQOLaiJkXEPwQfQJN5TJaHfJmF/v31VDgZmbGr
+	 HQV9MjNAHxRRt4zc0NLO6SFl8EfRQ6kbrd+9pxh8Gv+q29zAdCiEd03bIeoHiukhHt
+	 jHcbaZv+8mn9yu2wmeTGy9fGfNa7wg5uXrQxrPus=
+Date: Mon, 7 Dec 2026 21:22:54 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: au.dang.jx@renesas.com, biju.das.jz@bp.renesas.com,
+	geert+renesas@glider.be, jirislaby@kernel.org,
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	prabhakar.mahadev-lad.rj@bp.renesas.com, stable@vger.kernel.org,
+	thierry.bultel.yh@bp.renesas.com, wsa+renesas@sang-engineering.com
+Subject: Re: [PATCH v3 0/4] Fix transmit handling on SCI/RSCI ports
+Message-ID: <2026120723-womanless-preorder-da29@gregkh>
+References: <20261026-g2ul_sci-v3-0-b3097163edd5@bp.renesas.com>
+ <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,75 +58,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] usbip: stability changes
-To: Shuah Khan <skhan@linuxfoundation.org>, Michael Grzeschik
-	<grzeschik@puzzle.ch>, Valentina Manea <valentina.manea.m@gmail.com>, "Shuah
- Khan" <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>
-CC: <linux-usb@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261111-usbip-v1-0-da5217ac71d7@puzzle.ch>
- <131283b8-0d92-4277-9dc7-eebfe30de5ae@linuxfoundation.org>
- <d9cbecc5-3130-48f1-adfd-4483c1bb4031@actia.se>
- <5ffddf60-7549-45a8-8b7d-496967a4e91a@linuxfoundation.org>
- <f2bca889-4554-4daa-be61-635fc193a276@actia.se>
- <28270951-748d-4717-bb42-1e73e4847f71@linuxfoundation.org>
-Content-Language: en-US
-From: John Ernberg <john.ernberg@actia.se>
-In-Reply-To: <28270951-748d-4717-bb42-1e73e4847f71@linuxfoundation.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: S185ANL.actianordic.se (10.12.31.116) To
- S185ANL.actianordic.se (10.12.31.116)
-X-EsetResult: clean, is OK
-X-EsetId: 37303A29379CA95B637660
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
 
-Hi Shuah,
-
-On 20/11/2026 21:39, Shuah Khan wrote:
-> On 11/17/26 05:33, John Ernberg wrote:
->> Hi Shuah,
->>
->> On 17/11/2026 00:16, Shuah Khan wrote:
->>> On 11/13/26 04:34, John Ernberg wrote:
->>>> Hi Shuah,
->>>>
->>>> On 12/11/2026 23:46, Shuah Khan wrote:
->>>>> On 11/11/26 04:34, Michael Grzeschik wrote:
->>>>>> While using usbip on kirkwood embedded machine, I came accross
->>>>>> some stability issues. This series is addressing the reference 
->>>>>> counting
->>>>>> on and usage of the event handler itself.
->>>>>
->>>>> Tell me more about the stability issues? What doesn't work
->>>>> without these patches? Do you have reproducers for these
->>>>> problems?
->>>>>
->>>>
->>>> Since we also had the issue that 2/2 solves: The issue we have is 
->>>> that we see occasional CI failures with ghost USB devices remaining 
->>>> on the client side after our system (server side) had been 
->>>> suspended, even if the device was removed from the server.
->>>>
->>>> Applying a patch 2/2 (or our version of it sent earlier) solved the 
->>>> issue.
->>>
->>> Hi John,
->>>
->>> Can you send Tested-by for the 2/2 - did you also test patch 1/2?
->>
->> I have not tested patch 1/2 because we have not seen that problem in 
->> our use cases so far, so we do not have a measurement of "good" for 
->> that fix. Michael will have to comment on that one.
->>
->> Regarding patch 2/2, it seems Michael prefers our version [1].
->> I can provide a tested-by if you rather want to pick this one.
+On Mon, Dec 07, 2026 at 12:16:39PM +0000, Diogo Ivo wrote:
+> Hi Greg,
 > 
-> Can you please resend your patch? I don't see it in my Inbox.
+> > Hi All,
+> 
+> > This series fixes several transmit problems on the SCI (PORT_SCI) and
+> > RSCI ports of the sh-sci driver, seen on Renesas RZ SoCs:
+> > 
+> >  - Patch 1 removes the code that disables TE at the end of a
+> >    transmission on SCI, which the hardware manual does not describe.
+> >  - Patch 2 stops the TEI handler from turning the transmitter off
+> >    while the xmit kfifo still holds data, which could stall or lose
+> >    output. It also covers the TE handling that patch 1 no longer does
+> >    in sci_transmit_chars().
+> >  - Patch 3 skips the software clear of the TDxE flag on SCI, since
+> >    hardware clears it on a TDR write and the extra clear caused a
+> >    spurious TXI and a duplicated last character.
+> >  - Patch 4 forces a TE toggle when restoring SCSCR in the console
+> >    write path on SCI, so the TXI that restarts an interrupted drain is
+> >    generated. Without it the RZ/G2UL console can hang during boot.
+> > 
+> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> 
+> I saw that you applied this series to tty-next. However, there is an updated
+> version of it which can be found here [1]. You may have missed it because the
+> updated series does not strictly contain the patches in this v3, but rather
+> adds 3 more with more fixes found in the meantime. This is relevant because
+> in the updated series [2] we address Sashiko's comments on Patch 2 of this series,
+> both here and in v4 [3], which were found to be relevant and eliminate bugs
+> that this version of Patch 2 still has. The updated version of the patch is
+> here [4].
+> 
+> So my question here is what is your preferred approach to solve this? Are
+> you keen on replacing Patch 2 in tty-next with the updated version found
+> in [1]?
 
-It was re-sent about 2 weeks ago [1]. Did it make it to your inbox?
+I can't replace any patch as I can't rewrite history.  So either I
+revert these, and apply something else, or you send a fixup patch?  Your
+choice.
 
-Best regards // John Ernberg
+thanks,
 
-[1]: 
-https://lore.kernel.org/linux-usb/20261123140902.2177108-1-john.ernberg@actia.se/
+greg k-h
