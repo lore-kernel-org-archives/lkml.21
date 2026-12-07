@@ -1,124 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651952;
-	b=Y6EXzkGPtPLHxw7N2S0slnHfgA/g3xgIYY5nvRy7fIlHbqV4jpDRDRszmnDN6ptwwzVS
-	 KhDJujw79La6aYVtFbuNUtojQJWoleLmH7EQSTYwQ/2TBeFewTSsPFT7B/yhsq+AdWpnZ
-	 BIk/APEbDTcjRBmMKvaJCLC7rG5Uchiu4KI5N/7sx22R7wPfv2gwZZoQexbOH7Aguj53a
-	 JZmsCE7jbBqM3iU0yobynAcCmpJJcIOrWCSx8eXG6DbmL6XeLZk0zmjoLZVBrxGapZgz+
-	 1DkR3i7FwVKL6MIZuxcyeL1dtZhlA813HpH7+fRHWC1SHNmUOif5R9TqkLgW1Yz8K9g==
+	t=1796652011;
+	b=xzZlWrcu00/gVXw9f7/jDnybZ3/DaTos2A9CBZF2pL3lIofwRJC0vg2Gy9FEF3l1NSzh
+	 vVtjCrPMxJrlQBvFs4ttrynuMge/3KlaSH2SxMkkfv5tktgvgXjlKKbTyJ/tY2/AVbb3C
+	 uprldTKq/MpN20M7HNUJdNGV8yKO1GJa9+/3bkp2k9aLhkZbE7/4Yfq9TcaiT6ueatEkd
+	 KJsP/VAsaZ2HojgZZ7RObmfIXWzsEN8taruUIvuBGAzeiXxQF8RRe/ynHgMcJk+82Zaof
+	 qIlJFF4oYszzbRHrKZvuxcWsSfpL2Ur5PNzzi2GugMB6KHPqv7kBqj5FoHLv48JWoag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651952;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-	b=c2UllErE5CpP/11hIpFy53H/ipD0VmmnRh7LHrQWB3UvWcSyFE5yZWamawZ7rekmmUkm
-	 ZnPkpTfG4xTtMmy/W2bE8mcLnq+oLhEk/TduyAlHJ8Y7I/ehwOmRX1V0UmiYfmmmDqV/F
-	 l0NfeJTtWMBQ5xQRVOR7b0cXjqt7pY2JcR7+HLBjN2jD8jYSFo4DjlgetuAlt1X9bxbt/
-	 aaVPIVkwwC+/C9TXzNw6y+LDT7CYyLgzK357CJeCt/Cd+DMF0o+XNaxnXyzPfF4ARydz9
-	 kYrgN4SfZgh0+Dj7qlBCG1T7HQZO+xqz4CGA+XlK6h5fChO+m+jExwOPzhytOwWd7Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652011;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fe7u7tIfSJYcrGqUSRvlbWPLN/W2C3CKvndy7yxzquE=;
+	b=WEFfwsQe9DBCKq6jjOj4w/2d4xpYEKNPRXZOt8ncwqH62jSLeSZXLc1n8Wo/ORxFO4YH
+	 bF9BFMGbmnNSVOf4E5fNGHXJUYkqkYpDhE2m+yWO4zc8uUi3a+Z/fh6wJ3czaSG89dhOo
+	 XR96cANoiMkjbmzONoSeoijoQ9gkQRjMx5Yo7gqW5QQ3mAKpdf+B3sJxLbVYiO43SkW/R
+	 5yhwgaQ/rIP/xJgH7vXNzuTYXwHcxgX6SWuu1Fz5ENYZBQmBwOxezskX3E/Y6WCrpQ7vT
+	 8nOaZe+QKTMAqVM5Kvg9zftF/aBYA8+6IeqEVZOBLsstBjBY4w7npcg3+uYGYkE9BQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QGT9Uxfn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Gvy6SR+B;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JG3OXz6I;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30CF606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C30CF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60021606A321;
+	Mon,  7 Dec 2026 14:00:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60021606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QGT9Uxfn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Gvy6SR+B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796651950;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-	b=QGT9Uxfn61bA8tZLLgHQbO/lUmff5w8VPPkYXIcACWbAVIWoEf03ojV0e9N72N0LiCL/Pm
-	y0+tOuGuSYXQIT5OcomFAWZh3lHLtMKxYTdNzMu+d9gCD+550Lr4GcoVCquRd1Z/UxipMk
-	5v7P19ylwbuq+f6OLst5ShK5sGJPYVg=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-563-8q0hXqaRMcSXkAHuiAC_Ag-1; Mon, 7 Dec 2026 13:59:09 +0000
-X-MC-Unique: 8q0hXqaRMcSXkAHuiAC_Ag-1
-X-Mimecast-MFC-AGG-ID: 8q0hXqaRMcSXkAHuiAC_Ag_1796651948
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48df02b91f9so2918729f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:59:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JG3OXz6I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796651948; x=1797256748; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-        b=Gvy6SR+B2YDd1fHfCB6OJl/D4zKMIq8hERoHldw9wWdUw4nLM1jOi1V+WvSQN4aOe9
-         hRma1iYlLGasdA16rsnv/Upx+vFZA7vkaDBCWec7v0+t3FMNwl8tnvkPh2cgyNmZiMnU
-         GPUlANIr8LWXyjG9un9Vn2MRlemIpEVfE1aBBsjMImpyZA3pA+N4bP1d/AENec3bRhCg
-         5aeQkfDbf0mGK7KElpqt6LQhnDrsljVRem8ciC2cKDEKdW2LgImSbxdyqW6zFHblSH/N
-         2oI8q7qQAiuNTw/qwBKyDCQF85mqyPX4KUN1WFDjroB/byjlHXSgu5qwAqw6ZPc/G4we
-         ZedQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651948; x=1797256748;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-        b=cGQ9twCf3+w1yGU3UK2YeQHi9pDUwgH2clPxgPtSRqxcs66xo0SZU6oFFuuPZlVCPY
-         njm0ZAJz2GcuJXLUZhfdv6cC7YQZyrMPfZb5Q1I0eQSc2qTb4R0o7aXC2bOj1lHUEcF0
-         AAavPTaqQR8C2tAaC9VHRnWmtdPUz511rFqcGd6RO3eiM+G32pcp1DP+sq8Y2Mhtd0qK
-         hAlqZu9Rx+MAEZs22Mnwk8zcxCCoij07cSrm4DlCWU3arPvoJDFMXYf+toNVM6w6dWf3
-         Pir6KxZLIy7Zg/vHu+1MEV2JCKM3izGiKFLRUuOcta5BOz7sARCTBOAWxyRSMZEgr2E+
-         jVdg==
-X-Forwarded-Encrypted: i=1; AL+hErE/jAbUb4RfxlCpGtdNYWnEBDVQ1l556Qt981Mg3UyXbJ0dDoEBaO7+loLBKIh2qyq1T7+/3D8sqD9aRl8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdHgGMJ9t6paSXx5Rlg1cjyAOpEA9KJKot1rKPHz9AC4e1ygJW
-	iU8MMoZMXj6rPEGek+uX/YugemZLJGZGG99XmyJpzffCrzN2RhNC3ytLYUyqkPfhZbOP/H/UlNB
-	RiltPe2WM4ZgKnMbunQuMAZe8Id4LxCqLk8O7s6xSrzwM2/nwbkmys62MCO9AiC9oXA==
-X-Gm-Gg: AZFdTZdaqSiBq+4HU7BpS5hZxstyLFO2KoOY6kn/l5VnL7I6YfTvCAkPfHqqbwEwML0
-	g5kRgKpEDWV6TN8LLpKrXf4RnSuH+fZ/V0djbFPFPEu3Ovt5140ulNPaXvZLQo0zQAm8eFg+Hme
-	4YTwXWYSjnJZr4pgeCI4so2GHXxgsZl5G0iN8zZkfLXlG4jmUQIfgDV8iEHZyehfARRtMrm02AZ
-	GHDd+gL5D/QGUtdj8u5NkdzRHnwN6XIPIVhlwmhyms4q10MZ0adTc6vb2wIZ5pqzUorqjg4TSFy
-	Sfn8Jvj60qCARkCo3eOW0NW24m+cN+iNCxQHAph24/992RLIIyJr4/aTaFdBDIvoe+LZbqL/EjB
-	KgNNgq6Iv+dWRKGdqesp+G11usLfuhjY9JkfZ7eYE
-X-Received: by 2002:a05:6000:18a6:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4d1e8dbce01mr26783510f8f.6.1796651947672;
-        Mon, 07 Dec 2026 05:59:07 -0800 (PST)
-X-Received: by 2002:a05:6000:18a6:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4d1e8dbce01mr26783410f8f.6.1796651946993;
-        Mon, 07 Dec 2026 05:59:06 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm17025430f8f.6.2026.12.07.05.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:59:06 -0800 (PST)
-Date: Mon, 7 Dec 2026 08:59:02 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry
- cannot fix
-Message-ID: <20261207085801-mutt-send-email-mst@kernel.org>
-References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796652011; x=1828188011;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=fe7u7tIfSJYcrGqUSRvlbWPLN/W2C3CKvndy7yxzquE=;
+  b=JG3OXz6Iwsd0JiTwOh6XJCV/HJaE4QpkwC6X6juxov5cX9O+eK05MtcL
+   xdGOjA4krssQ9oIGYJZdvpqxIW/+0xJGHkYAiiOrpfNyPGEqpSFj4w2nF
+   4Wdmlt3McfhUvVJubbt9qYjI220Tz7QnC9IR04TL29g+b2ovWQw7/8nTc
+   IPYtOugttkPIIi4K0ERru5CU6iL964Q/+VPVqpBg/J8zn6gmDnwVwAyI/
+   QJl/UhbsHR6CxKLqV6dTeetZoDAEI7Oc9zczaMYXYW6fMD6ScJBBDo6jm
+   g7uYW18rf1joAsrq0rV6RkZEsuXcLbNTe1NGH0wNJhhEAU2tPpO3Ce13E
+   w==;
+X-CSE-ConnectionGUID: wzb4BjeiTRGEalo4EPTvvA==
+X-CSE-MsgGUID: vPQNff00QYCcu51E1jVXDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5465343"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5465343"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 06:00:10 -0800
+X-CSE-ConnectionGUID: 0L0vGBPkS1OR6tv0SuD4qA==
+X-CSE-MsgGUID: Ta4bQzrKRTWE0GKpGQdY6g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14598954"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO [10.245.244.22]) ([10.245.244.22])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 06:00:08 -0800
+Message-ID: <cf107167-69a2-4438-91c5-ba9d01e04ac2@linux.intel.com>
+Date: Mon, 7 Dec 2026 16:00:05 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,46 +72,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: xhci: Relax high-speed bulk max packet size rules
+To: Michal Pecio <michal.pecio@gmail.com>,
+ Mathias Nyman <mathias.nyman@intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Nicolai Buchwitz <nb@tipi-net.de>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261028104329.3d1c8029.michal.pecio@gmail.com>
+ <20261206093016.1f242dbc.michal.pecio@gmail.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261206093016.1f242dbc.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 06, 2026 at 05:26:34AM -0800, Haishuang Yan wrote:
-> When sendmsg() or vhost_net_build_xdp() fails with an error that a retry
-> cannot fix, vhost_net puts the descriptor back and the worker retries the
-> same packet at once. The TX queue stops and the worker uses a full CPU.
+On 12/6/26 10:30, Michal Pecio wrote:
+> On Wed, 28 Oct 2026 10:43:29 +0100, Michal Pecio wrote:
+>> Nicolai reported multiple dodgy high-speed devices still being made
+>> which declare out-of-spec bulk wMaxPacketSize and actually require
+>> the host to use it for correct operation. Apparently, Windows copies
+>> this field to the EP Context verbatim and other Linux HCDs like EHCI
+>> and DWC2 do similar things for compatibility's sake.
+>>
+>> We are also aware of devices like astronomical cameras which use 1KB
+>> to reduce protocol overhead, and audio devices with MIDI endpoints
+>> that specify unusual MPS like 8 or 4 (the latter was full-speed) and
+>> work with larger sizes just fine because they never do multi-packet
+>> transfers where MPS really matters.
+>>
+>> I found that sensible (power of two, 8 - 512) MPS are usable on many
+>> xHCI controllers from vendors like AMD, ASMedia, Fresco, NEC/Renesas,
+>> and VIA. Nicolai also tested two Raspberry Pi SBCs and a modern Intel
+>> machine running Windows 11 and 64B endpoints worked.
+>>
+>> OTOH, Etron rejects Configure Endpoint if MPS != 512. For such cases,
+>> commit e4f47e3675e6 ("USB: xHCI: override bogus bulk wMaxPacketSize
+>> values") sets HS bulk MPS to 512, which obviously breaks those dodgy
+>> devices that perform multi-packet transfers with other size.
+>>
+>> Problematic devices known so far use power of two MPS of at least 64,
+>> so try to recognize them with this heuristic. Non power of two or
+>> small MPS seems to indicate a clueless device which treats bulk like
+>> interrupt and specifies intended transfer size; we will use standard
+>> MPS here to avoid trouble with potential other HCs like Etron.
+>>
+>> Reported-by: Nicolai Buchwitz <nb@tipi-net.de>
+>> Closes: https://lore.kernel.org/linux-usb/20261020-fix-usbtmc-short-packets-v1-0-903f4d029193@tipi-net.de/
+>> Link: https://lore.kernel.org/linux-usb/93d5aeb4-f1c7-9342-7bc5-4b277b4ec55e@veikia.lt/
+>> Link: https://lore.kernel.org/alsa-devel/CAE-xCyPhrS6pgY0T9SG0TCubSi0CE2Yd5H=ttOzBmvgrR8fTPA@mail.gmail.com/
+>> Link: https://lore.kernel.org/linux-usb/348c50de-f922-8295-ef87-cf5cdea5c7f4@gmail.com/
+>> Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
 > 
-> Patch 1 drops the packet on -ENOMEM/-ENOBUFS from sendmsg() (e.g. an 8MB
-> frame on tun). Patch 2 drops packets with a bad virtio-net header in the
-> XDP batch path.
+> Hi,
 > 
-> Trade-off of patch 1: a transient allocation failure now drops the packet
-> instead of retrying. With 10% of order >= 3 allocations failing in the
-> vhost worker, a guest TCP stream went from 104 to 42 Gbit/s; at 1% there
-> was no throughput loss, only some retransmits. I can add a bounded retry
-> instead if preferred.
+> Gentle ping about this one. I'm not a big fan of out-of-spec, but this
+> seems to be widely accepted as necessary evil (we can also add NVIDIA
+> Tegra K1 and Texas Instruments TUSB7340 to the tested list).
+> 
+> Windows seems to take this for granted so much that it can't configure
+> my DIY 64B maxpacket device on Etron - it looks like they don't make an
+> exception for Etron, we will.
 
-So we are trading a ton of performance for ... what exactly?
+If this is how Windows does it then I guess its works reasonably well, and
+we can use it.
 
-You send a ton of bad packets, break your networking. Why is this an issue?
+xHCI specification also says the bulk endpoint context max packet size field
+should be set based on value in descriptor, not hardcoded to 512.
+Max Packet Size = Endpoint Descriptor:wMaxPacketSize.
+So in that sense this also fair.
 
+Still wondering if there's a regression risk in cases where device reported incorrect
+max packet size, but it worked fine with a xhci forced 512 value anyway.
 
-> Tested on x86_64 with a program that drives /dev/vhost-net and queues a
-> bad packet followed by a good one: before, the queue is stuck; after,
-> both packets complete.
-> 
-> The issues were found with the help of an AI coding assistant.
-> 
-> Haishuang Yan (2):
->   vhost_net: drop TX packets that tun cannot allocate
->   vhost_net: drop TX packets with a bad header in the XDP batch path
-> 
->  drivers/vhost/net.c | 17 +++++++++++------
->  1 file changed, 11 insertions(+), 6 deletions(-)
-> 
-> 
-> base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
-> -- 
-> 2.43.0
-> 
-> 
+Makes sense to me to add it to get those devices working, we can revert it
+if there are unwanted sideffects.
+
+Thanks
+Mathias
