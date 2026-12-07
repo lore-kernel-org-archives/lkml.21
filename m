@@ -1,71 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679922;
-	b=YrTl/TNoRNczwKIK2MQbqDNri6FqhdhputRmmeW6CgYMV8qnKDaCix11KME40Ho8+T2i
-	 MpfL4pj5dH5f6J1NGJdmoc8uQh9/mH0kBNkVNVZUxyBW2RnleDpZmRi2qnvxRL6TpsWQd
-	 MjHFHZQJ/MLjMFirUi+l+tkCDmgfZ6K5ke4HhD1FizhVZ+EFnPVatJwc+agePP2BOrX/I
-	 fgDSQ6TyERS56rxaFJzdddkRq7dTg6XSXQsQ73Le50VQu0vv8nqI7qPPTjaTNh8ZGPJX9
-	 41hp35uTL2+Qtt22LoQyIwNJTSm4vwVyPEx95a63jxXdpl7HOww4/rH3foPSI4A2GQw==
+	t=1796679978;
+	b=paEWWgj1ssAIBRnjLeTvWx1SwSa3n7St9yF545E00laiwhmqMKE2Ps9tpqHCKOosDfKS
+	 3mBTFv8Eu4behQ5hU4dsjh1NlhHFA+ST2/eppLR5C2ob//MDQEMArj79XHSjtxuQxsvPs
+	 jUabdNoYrf/tjUNPRKf8LwxxnTMfNAxOELzMwn/F38/IJUQJRSnGhX4fSvUuZylpAfNWS
+	 vuX1lsq+TqdvfCajFluv520yHqkSxwLOghennStSm1fkTguAEVJFyUbAu10mCtV3IqhJ0
+	 4fCfZh5sFkvZ4xbX/NSiLYPvmdeZSYWTcmeqeBuwZAty6bVIKNJf1Pi/B+mo0pEXTVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679922;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=JwbC83+MXNbiyno1m0ttNYNqLkWb+x4SN+1XvbfmPuY=;
-	b=H0h5QZDaqScNrStrJVNiggwvu/mHuNn+GIZDcCQT9BOF/UnLprdM9KmR3TggdR7YzQOt
-	 TKQFc0Caykr9zgKYxbXvggiV14lqHHHE8LjC3FgZzFIPX5aGFw6ewBtZxWjn7UQsmJRPN
-	 QTNONBA9aBT7wbWquJL7N5X7eLeCQEKnqkOyaaT2b7PYycYccxuJjRqmfzLyhHqea4Tid
-	 Zc/jEecELiXpe0egCpeOMj0TVVCPTBiaCdZqvZcNIiloTWQURszSaGnHtsS419Or2FeXZ
-	 BcLSCL1Gfr/1PNoli88gYgA8twdkMYYeTObQgEYsXEk2a4BtgGpYTZgIblvl9GNHCgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679978;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8xL8jgtMDBJsoh9W5gz6GmVXOCDdwFHRd/iVWcu4zJk=;
+	b=o9AxlStbzl62ulJqNdrNtE7aAKhdkVFLi+7536L+8WM7PLnRPG2TRt9oV1vZ/nmYVFZw
+	 CP3CAzUIpoKc+OATyDy03tJ2Rmq1gMgx82ykUWcflLIrIZuQ0fi6l7WCoJItcg86vKjuW
+	 GBWVJozjYn2AOnETjzhpj05g+M3tfK6IrxPU6PR5gVGAc6RsSopAa5gwKfC7EMmPZDLov
+	 dJl31qcTcw1CoHkaqNzd/icAuWyh1QJy4wAtfAnFi2nwDpqRd0fEOvjQOXRNMAjyWtRMr
+	 U7UVrUXFJrjuA6R5CSf2nB3jywTuzUGj6+ldys7juFYdhuGeSG8KQjrwovkN2ebme7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=PmK7nHrr;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SZR1tRgf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f+X1Rw69;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C39606A335;
-	Mon,  7 Dec 2026 21:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C39606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D01606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D01606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=PmK7nHrr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=JwbC83+MXNbiyno1m0ttNYNqLkWb+x4SN+1XvbfmPuY=; b=PmK7nHrrJRuHrT/WpRuKm2C3Fs
-	xmXspk0Le30LTfc779mU4N0pqUY7XsTtdd6P2zDNXiXul+SbzJGzMXtVnDBokf/9cx+dkCdPCOak3
-	6Ms49mW/HU/sU7KMY/qdCTWP5lmFTpRoXBRG2yJ60yh9hxGNC18Mx/561q1abNoS5EbJivy5Gpy24
-	lE4xBmWFcjKJoFxaxfOr0LDzdo3x/hxevdEdv1dMzYqQKTzBWoqSVkkwNqcBbHz893EUB9iPPzzov
-	7sicU+SG864OL21fvcmiuJ2liz9yqDXwKlOZza6VFM4ii6HOMrawj/taO7sxTPlv/ECJhompMiwwk
-	ICm4brjg==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Support Opensource <support.opensource@diasemi.com>,
- Linus Walleij <linusw@kernel.org>,
- Charles Keepax <ckeepax@opensource.cirrus.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Laxman Dewangan <ldewangan@nvidia.com>,
- Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>,
- Joseph Chen <chenjh@rock-chips.com>, Herve Codina <herve.codina@bootlin.com>,
- Christophe Leroy <chleroy@kernel.org>,
- David Rhodes <david.rhodes@cirrus.com>,
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
- Nikita Shubin <nikita.shubin@maquefel.me>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Haotian Zhang <vulab@iscas.ac.cn>,
- linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org,
- patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH 08/12] pinctrl: rk805: Fix firmware node reference count underflow
-Date: Mon, 07 Dec 2026 22:44:55 +0100
-Message-ID: <3gDvuS1pRI-kce-8C15b5Q@sntech.de>
-In-Reply-To: <20261204-pinctrl-fwnode-fix-v1-8-8589cbd35fb2@gmail.com>
-References:
- <20261204-pinctrl-fwnode-fix-v1-0-8589cbd35fb2@gmail.com>
- <20261204-pinctrl-fwnode-fix-v1-8-8589cbd35fb2@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SZR1tRgf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f+X1Rw69
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7LDuWr1515649
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 21:46:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8xL8jgtMDBJsoh9W5gz6GmVXOCDdwFHRd/iVWcu4zJk=; b=SZR1tRgfiD+ZxY/C
+	J0FAXF4ll1gluRRRkwLrjO3MqOKD1tI6BWqjJO0Qby3N3+3ZUVyVTs9aQUP2g2Yl
+	S/MNxC21XIIT2A9tZG/cfT96K1SC6wBFTYOVDCCh09WrFdbwSsxfVv1U7WqrTwx3
+	4zQZEJLJwQQ8EmTzGKNQMvvx3mKgIufQ3Yb43+c/VYJnRPn6gu4TLkwSGEz5s3Hz
+	VGATF1LrbzDU2BGV5f5oAu1k0/wRmWZtLQ9HzSClqTJThtCsaDYz4sC9kmoJto9d
+	Z9lEfKsQhzfArB2Ob5Kca1L2NMDOpOfOG5WXby1g8SQ4Yh6T0ujWsXteB+A9hjVN
+	Q0Q/PQ==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hm839n-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 21:46:16 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so5853592a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:46:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796679976; x=1797284776; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8xL8jgtMDBJsoh9W5gz6GmVXOCDdwFHRd/iVWcu4zJk=;
+        b=f+X1Rw69YvjGHJEq465N+Diotj+EyiegWZ5FfPr26u04U/0CxBPYJf0jPI+dWipugp
+         yENrBeLBWBpbIxZcdohLhMs/3CED2sDY/MMEwUk3cKiorvIQdXUtv0iCVJBIFqI+0+c9
+         pukmyXJVgwhJx2hzGoClLljcpEwlDuunzkSrfNEXJexXW0PxoertReEA+AzD8Puhpbkz
+         xc7II/1lo75vQQq1K+At4EvR7g5wVMvwnfuXSujB0eHPCG6Esgdo/6WDkmbTCkrRFPuf
+         HTmrnUwz/Z+3G/ICZUwFz2tzK3sIuGGYS4XSxqxV2kWNa0h6ynVpzbrfmVbvKEXtTmvw
+         R8RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679976; x=1797284776;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8xL8jgtMDBJsoh9W5gz6GmVXOCDdwFHRd/iVWcu4zJk=;
+        b=ITRTxK92zbW6+o6sPaDs2+CUyWgDs37K7LO15HyPHNhvpJs/qXnm1IiCWzvXCZqKrE
+         IS+Yq55XdFBZCBYviC842vtiRkLCAk3QoR1I1QgwlhqLXfgOlPQufio8li32Dx0FqFMa
+         Zm6nvRf8vPQzb+4m0jXAhMtMNIj4OvUJG7cEAmj+Q+X2lvbVtpcjB/jP+seoRPSHKf9f
+         SxPrRujiGu0s9FCAKs08Cw0v4NPPa/1R+IF+HUQIcSimVQ6YkMYRT6w9j5IPAHBzg4SP
+         0knMD2jVbf8xJxsp6n5p1u7freJNVTCJYLR3bn3qujRm89h7AMzN4o3LSkCDcnsvKmpf
+         xh9g==
+X-Gm-Message-State: AB4q+uHSa1okQsNjZhOZrrBN1YLDZR7n98Ku+8Gg/Ct6VUIxLXbubAro
+	DWgYt5gecyreBcpOGVKbW5BmmEuXk/L9jdFD6Ae5dQuAslXn0rHfzp98QjDNtOcPDXRKWmYjgxa
+	MxILDK3453gZDiUBx95rbrPGQ7Lx1CdVH8eLPMbfFq1KW2/OAGlseBeUjcsf5KTq4Bno=
+X-Gm-Gg: AZFdTZec10uLeAp5kNYMSkhipIw6kKawsAYz5WZaknxjPT9sCzEk36/4yIfptW93x4+
+	s5sMGoDdGi7YBxKyLdc5ETXk6yQ9zI0SNFOCqEWudguW9jYWvKlTzGl0gPOivprgwsIpOw96C7n
+	mVZN/za0diQMX64CwOECqEJWyqa33pZnkD9D/qcHb0h6Tf0ViS9lbIIPIh9mw6KmWuq4X5oMyky
+	Ii9CItWMR/t/HfwS8U/6cq2ETQZWRgrwGIKmhZLHR6F/H/uhUue4r2vB/EvliXc/y5vsky+GAgy
+	UGlucsEu3gMva6R0f05lLCRSZbRRPyf967z8F/XvcC2MVRCMQLLSbS3NpW1Rk0uOZkvWom2BflM
+	8ZlHUz1CWwJHGrBrooqHzcjRup4JsCf7qhm7g8ZxPJiXgYoLB2NsxrVpowWUOrRC2Lswd6y3Qmu
+	cvb5t+YNkqH2SQYp72W4cDfiWh7sg/kJH2/bWhJA==
+X-Received: by 2002:a17:90b:2ccb:b0:3b1:bdc8:c32b with SMTP id 98e67ed59e1d1-3b5e06a49femr11961023a91.53.1796679976222;
+        Mon, 07 Dec 2026 13:46:16 -0800 (PST)
+X-Received: by 2002:a17:90b:2ccb:b0:3b1:bdc8:c32b with SMTP id 98e67ed59e1d1-3b5e06a49femr11960986a91.53.1796679975788;
+        Mon, 07 Dec 2026 13:46:15 -0800 (PST)
+Received: from [192.168.1.8] ([122.177.244.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7e66sm892524a91.11.2026.12.07.13.46.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 13:46:15 -0800 (PST)
+Message-ID: <6b530989-7e31-4fa7-ae67-5aab4115e6aa@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 03:16:10 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,63 +114,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-
-Am Samstag, 5. Dezember 2026, 07:38:36 Mitteleurop=C3=A4ische Normalzeit sc=
-hrieb Dmitry Torokhov:
-> rk805_pinctrl_probe() attaches the parent MFD device's firmware node to
-> the child platform device using device_set_node() without taking a
-> reference. On teardown, platform_device_release() calls
-> device_remove_software_node() and fwnode_handle_put(), underflowing the
-> parent's reference count and prematurely tearing down a parent software
-> node.
->=20
-> Drop device_set_node() and pass the parent device's firmware node
-> directly via pinctrl_desc.fwnode and gpio_chip.fwnode instead of
-> mutating the registered platform device during probe.
->=20
-> Fixes: ea479996c79b ("pinctrl: Add pinctrl driver for the RK805 PMIC")
-> Fixes: ce852837335a ("pinctrl: Propagate firmware node from a parent devi=
-ce")
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-
-Acked-by: Heiko Stuebner <heiko@sntech.de>
-
-> ---
->  drivers/pinctrl/pinctrl-rk805.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/pinctrl/pinctrl-rk805.c b/drivers/pinctrl/pinctrl-rk=
-805.c
-> index ff446e29ab0b..b704781c9a32 100644
-> --- a/drivers/pinctrl/pinctrl-rk805.c
-> +++ b/drivers/pinctrl/pinctrl-rk805.c
-> @@ -605,8 +605,6 @@ static int rk805_pinctrl_probe(struct platform_device=
- *pdev)
->  	struct rk805_pctrl_info *pci;
->  	int ret;
-> =20
-> -	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
-> -
->  	pci =3D devm_kzalloc_obj(&pdev->dev, *pci);
->  	if (!pci)
->  		return -ENOMEM;
-> @@ -615,8 +613,10 @@ static int rk805_pinctrl_probe(struct platform_devic=
-e *pdev)
->  	pci->rk808 =3D dev_get_drvdata(pdev->dev.parent);
-> =20
->  	pci->pinctrl_desc =3D rk805_pinctrl_desc;
-> +	pci->pinctrl_desc.fwnode =3D dev_fwnode(pdev->dev.parent);
->  	pci->gpio_chip =3D rk805_gpio_chip;
->  	pci->gpio_chip.parent =3D &pdev->dev;
-> +	pci->gpio_chip.fwnode =3D dev_fwnode(pdev->dev.parent);
-> =20
->  	platform_set_drvdata(pdev, pci);
-> =20
->=20
->=20
+User-Agent: Mozilla Thunderbird
+Subject: Re: linux-next: Tree for Dec 7 (usb: kernel-doc warning)
+To: Randy Dunlap <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>,
+        Linux Next Mailing List <linux-next@vger.kernel.org>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+        linux-usb@vger.kernel.org,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+References: <axbzbym3ZoxD150q@sirena.org.uk>
+ <5530708f-04ca-4248-9a78-9414aa3c546b@infradead.org>
+Content-Language: en-US
+From: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+In-Reply-To: <5530708f-04ca-4248-9a78-9414aa3c546b@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b172928 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=zq5uyZp/pLdBroSWIaAu2Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=8h-IKWCPG25VXuXgZL4A:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NiBTYWx0ZWRfXxjNRN+lashux
+ bmDBUQbH47CQ4/IxCwBZdwk+VJ5snPir5sb7R31bfO+JH+QOOHdunpOVmNIUIRBpvKvQs4a19sY
+ 6V1v/aGkBqNWUj09STyTOrwggM9mNkE=
+X-Proofpoint-GUID: GPfnyvRuf3oXJkYokCTiWPg-wrveDlAG
+X-Proofpoint-ORIG-GUID: GPfnyvRuf3oXJkYokCTiWPg-wrveDlAG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NiBTYWx0ZWRfX8MpIlNfaMR69
+ ZINS/lG7fwm5gXnNwIAEDaof+bIeWBZ1l3eseIP01e9TfQu3caUmXP7R5qDXwRE2Cup3Gu8zyzO
+ zapnak0Xe7FMzOY24CWKMVUZ5vcYrzF9t/ieYX1RpT+fzLEV7KIq1DyAITSD7DXToaj+q/u/3Z0
+ zt74KQ6KbVBMEaNeyQixLIDCi8oJrDgcbH19YoPDdE46FB9df8WSyzWS5FUT+wmkkmQyAa10mkW
+ nEoSKRhWwVPU6rYmjsoJq6xMB1mev9l5Yp+lrsKXeKBeAsWOEabA2iXg0DK2cy3U9VegZfDo7eS
+ frIzdgzXhOMmZOR9IRoJlvJTg6RrwP2wtBXuGBRYQsqEwXvCfAZjMWw0PCtiukE6L6xZLKEnEOz
+ G7bSdXgJw69LXSNAf/IZ65UdoK9W5jWKZmv+ChY+6dP2cXpqIn6GCL4Wr5Idn4dyvD/MZmBRp/5
+ RX5mHgwA5DfxeFtQwSw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
+ suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070076
 
 
 
+On 12/7/2026 11:44 PM, Randy Dunlap wrote:
+> 
+> 
+> On 12/7/26 9:57 AM, Mark Brown wrote:
+>> Hi all,
+>>
+>> Changes since 20261204:
+>>
+> 
+>> The usb tree acquired a conflict with the qcom tree.
+> The usb tree acquired a kernel-doc warning:
+> 
+> WARNING: drivers/usb/dwc3/core.h:1462 struct member 'skip_phy_init' not described in 'dwc3'
+> 
+> 
+
+Sent [1] to fix this up.
+
+[1]: 
+https://lore.kernel.org/all/20261208-fix-kernel-doc-v1-1-01f96697ef63@oss.qualcomm.com/
+
+Regards,
+Krishna,
 
