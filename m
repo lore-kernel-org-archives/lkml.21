@@ -1,47 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654002;
-	b=vAvClc8rbvoEqxxxF7v3+UL1UNQdRmeqNC4Phd0UOLnfrboeIyb++qCrjH1q3m6une4u
-	 GoA83fdyFVrwUHU/wVwM73kUkUVgrQl/CewHgF4MOVJatIEL+fcUHUhgSO6PahDGoxElx
-	 Q3ansQnTppHa+shMeZVbnbeeEN/EJZGRZP/SmhajpfTWGEcWd+h2XQBulAXUcCE3AypHb
-	 Qvx42w3+j1jmqEcja5mAP2ZpmcvFGx6WQhf90GxYjcbQE5B+7Vw2WxDPQuWHgJFWcDUMZ
-	 4aHo/BDMH+u34wzIeKsKRX02xsAbtg3cI+IG21RHDUSEQgO+1E14jSPQouLMS3hBt5Q==
+	t=1796654010;
+	b=NkINfS4STDtmEUUlfB7U1YTsV/Vvj4uKlUCuBCxKwvvTEJtJcTiXaCoEddtcREFAlDco
+	 JoHdyuRId1dnkFq0D+Uqz5Nvpn4ZwinCq3W6k/88osJBK8Advgkxtg7mfJYAdpiXct0pA
+	 f5W1tuBGQt7iMgtaikS3ZWYiGAA0NJ+Rb2kDnk36z6tL7Fz/2aHz9qqXlipSpmPqRH63j
+	 e4d4cA2IDyv6qySShNKE5Sc67jD9EpyROvD9tWXW1kEbHhHnY94bySFt2dqwY8IHtQeQu
+	 09K9Iyuc8466a+3jln3Bos+P0EehvhnwY8J5XbjnNL2II5iL92uNVfmEGHCfYZ+iI+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654002;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bSQzzG0wHjaUvCngi85dIXQS2cxSNGg3/amTsZwhHvs=;
-	b=F/0fAP+ZYOpz+w8XZYgIblKmbwg4krFl4L8HSUbNNcKdhrloQQ0zGzHGWUEHfIW/HVSP
-	 OI4beE7B63vVH9/ku1QnnlnQbCkYJuiN9VoJmqFSIwRZP13v8MhgI9WUt517LBT6zcdIP
-	 ZiJiRsW6EpIRAdQkJRxCNvBLNZlCL9skZcySDMDzAkGNA5OcH6fUKdiwPFnPOyTiQCzTb
-	 Qbw0IZ6t7NvInzY7p98yGXMygdy8kriMqtoAl5XPEYBCM7rhmdVNRJhPpfrVx/5H8eHdD
-	 m0B9iXb7SL02CXcdreNPBKLzl8yUnO6BgPoXDefraE8u+uiW/nZnlJ8hJeU+I/QQQfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654010;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=zsYvT0pRi3WDnfQu8DoXQLMVzQyaoj7iB65FoNIMYFg=;
+	b=sC3r9JUyLLRuPqICY3FHCwC4s4qdVO4+40ZxjHeErRUARjeen20yNPwi/3gzDrcFhJB7
+	 dj5hmzPsXbqQb4yJGIeA1zA78/NYGVFA/cFooL0svX7AEsf/Hv/hxhUluyB4Q9NpgopgI
+	 wftvTqXdFakYEMmKW1ct5PSjTuhBdponVpf28fC24BUav0TJyY5ESjsOmCX/t/7gMu8gY
+	 dZf2rRCxuHI/T9LhVAzQjlkDMVPEuxBbtV/X3GU0dR7kiwsYOq2Wo3FBhSXt7rSy6tI8H
+	 hQo84B0N7udIbWqyXdNeP2u9rapNqkEYL9Ub4/nliKMumzmxIw0gQ19Jqra88rKrVyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNUbD8nL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yPa0qHfv;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9466606A336;
-	Mon,  7 Dec 2026 14:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF259606A33A;
+	Mon,  7 Dec 2026 14:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF259606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNUbD8nL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24A5F1F00A11;
-	Mon,  7 Dec 2026 14:33:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654002;
-	bh=bSQzzG0wHjaUvCngi85dIXQS2cxSNGg3/amTsZwhHvs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CNUbD8nLe959BmTUtWcfn0tVGPGmUYOcA17dqdc9MSsGSTiVIPKsTg6n21CxvNtqF
-	 yF2A+xkhR4ftP86M+P8YrQU9pwDsJmB4jo+9lTY5rodq6/KAXVvTUK/oyPA2AKXkjJ
-	 GzvrKpsiPhxQ2ebsiUhXhssK0/rD+AiOk1F9071Spx08sn9NDG7sE0cRrQi0eJB0rP
-	 IuXuE2vBNAWA2wMsh+zDiSPLdhji9HxhXcKXxuYjtRUNuYDBD2PsBDq/h+TM/o0SNy
-	 h+QJNQPCKvlNxIHJKC5RWpcVX2iG9OREYPJlhSt9waiSlFbzs9xFRzNwz7mU6nDw+T
-	 Eiho5V+SkABOw==
-Message-ID: <e7614690-ad4d-4f13-bb54-f947ac6e0d71@kernel.org>
-Date: Mon, 7 Dec 2026 15:33:18 +0100
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=yPa0qHfv
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jjl2G28Pzz4xVHY;
+	Mon, 07 Dec 2026 22:33:10 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796653990;
+	bh=Y9vLDAowPo/SNynjUJKMUODqGzgUVyN98NoYYMigCbI=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=yPa0qHfv5ahXmij2P7eboT8eEt/kHZK8ZMLRPuZJrJgR9AZiB4yOoV+/JvyZicrd3
+	 D1R2wDpDg6lUM4ekLYjo/7TeHPB52hJqMUht4bGGjJAVQzWs2a/NgIEpCoyi9hUjPL
+	 si9wo4tJEgquAgAZyB4kYRSI6/USMcFr5MSw8ta3qjdd7p3r6O4VshVr0yoDFrk1cx
+	 KUFOarN+DxID8Nrpwd5O1JxwBcwElg0YOW70F9q87zfmQiOcXwn5er5HwZkiO4xe3T
+	 H+osaM/ZlHifmqAcBmaVtCZc16uUYJRCd+ghLLbz3bNT72SYeJec/JGMGVM769wmf3
+	 sOzUNzJtGowMg==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl2.zte.com.cn with SMTP id 6B7EX6rN097364;
+	Mon, 7 Dec 2026 22:33:06 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 7 Dec 2026 22:33:08 +0800 (CST)
+X-Zmail-TransId: 2af96b16c3a4bd1-0b0d1
+X-Mailer: Zmail v1.0
+Message-ID: <20261207223308118bRGC9GnlHONX7K5EDzR--@zte.com.cn>
+In-Reply-To: <20261207223258926oB4WQHOpqHfx3OoF5FHCW@zte.com.cn>
+References: 20261207223258926oB4WQHOpqHfx3OoF5FHCW@zte.com.cn
+Date: Mon, 7 Dec 2026 22:33:08 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,111 +72,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] ASoC: arizona-jack: Finish HPDET and reset state
- when disabling jack detection
-To: shyckless@gmail.com, lgirdwood@gmail.com, broonie@kernel.org
-Cc: ckeepax@opensource.cirrus.com, perex@perex.cz,
- patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, tiwai@suse.com
-References: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
- <20261207-arizona-jack-remove-v2-1-1b6e02205b07@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207-arizona-jack-remove-v2-1-1b6e02205b07@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
+        <linux-mtd@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        <linusw@kernel.org>, <pengpeng@iscas.ac.cn>, <fthain@linux-m68k.org>
+Subject: =?UTF-8?B?W1BBVENIIDQvNF0gbXRkOiBwYXJzZXJzOiByZWRib290OiBhdm9pZCBOVUxMIGRlcmVmZXJlbmNlIGZvciBhbiBlbXB0eSBGSVMgdGFibGU=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6B7EX6rN097364
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Mon, 07 Dec 2026 22:33:10 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B16C3A6.000/4jjl2G28Pzz4xVHY
 
-Hi,
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-On 7-Dec-26 14:54, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> arizona_jack_disable_jack_detect() frees the jack interrupts and cancels
-> the detection works, but leaves two things behind.
-> 
-> If a headphone measurement is running, arizona_hpdet_irq() would end it:
-> it clears the HP clamp and drops the runtime PM reference taken by
-> arizona_identify_headphone(). With the HPDET interrupt freed, neither
-> happens, so the clamp stays set and the PM reference is leaked.
-> 
-> The detection state is also kept. If jack detection is enabled again,
-> for example when the card is bound again, last_jackdet still holds the
-> old jack state, so arizona_jackdet() suppresses the first event as a
-> duplicate and an inserted jack is not reported. hpdet_done is still set,
-> so headphone detection is skipped.
-> 
-> Wait for a running measurement and undo its setup, as the jack removal
-> path in arizona_jackdet() also waits for it, and reset the detection
-> state to what arizona_jack_codec_dev_probe() sets up.
-> 
-> Sashiko pointed these out while reviewing v1 of the next patch.
-> 
-> Fixes: ffcc84b9e814 ("ASoC: arizona-jack: convert into a helper library for codec drivers")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
-> with these codecs.
-> ---
->  sound/soc/codecs/arizona-jack.c | 21 +++++++++++++++++++++
->  1 file changed, 21 insertions(+)
-> 
-> diff --git a/sound/soc/codecs/arizona-jack.c b/sound/soc/codecs/arizona-jack.c
-> index 6f2286eb7cbe..b06202a413a5 100644
-> --- a/sound/soc/codecs/arizona-jack.c
-> +++ b/sound/soc/codecs/arizona-jack.c
-> @@ -1416,6 +1416,20 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
->  	cancel_delayed_work_sync(&info->micd_detect_work);
->  	cancel_delayed_work_sync(&info->micd_timeout_work);
->  
-> +	/*
-> +	 * A headphone measurement can't be aborted, and the HPDET IRQ that
-> +	 * would finish it is gone now. Wait for it and undo its setup here.
-> +	 */
-> +	if (info->hpdet_active) {
-> +		arizona_hpdet_wait(info);
-> +		regmap_update_bits(arizona->regmap, ARIZONA_HEADPHONE_DETECT_1,
-> +				   ARIZONA_HP_IMPEDANCE_RANGE_MASK |
-> +				   ARIZONA_HP_POLL, 0);
-> +		arizona_extcon_hp_clamp(info, false);
+When CONFIG_MTD_REDBOOT_PARTS_UNALLOCATED is enabled,
+parse_redboot_partitions() dereferences the head of the parsed image list
+to add the leading unallocated partition.  The list is empty when the FIS
+directory entry is present but the first slot of the table is the
+0xff,0xff end-of-table marker, so fl is NULL and the dereference faults
+during boot.
 
-I think you are missing a:
+Report no partitions for an empty table instead of dereferencing the
+list.
 
-        if (info->hpdet_id_gpio)
-                gpiod_set_value_cansleep(info->hpdet_id_gpio, 0);
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG guest) with a RAM-backed MTD
+device whose FIS directory entry is followed by an end-of-table marker:
 
-here ?
+  unpatched                            patched
+  general protection fault in          no partition registered
+  parse_redboot_partitions()           (empty table)
 
+With CONFIG_MTD_REDBOOT_PARTS_UNALLOCATED the parser dereferenced the
+empty image list; it now reports an empty table.
 
-> +		pm_runtime_put_autosuspend(arizona->dev);
-> +		info->hpdet_active = false;
-> +	}
-> +
->  	ret = regmap_update_bits_check(arizona->regmap, ARIZONA_MIC_DETECT_1,
->  				       ARIZONA_MICD_ENA, 0,
->  				       &change);
-> @@ -1434,6 +1448,13 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
->  	arizona_clk32k_disable(arizona);
->  	info->jack = NULL;
->  
-> +	/* Start from scratch if jack detection is enabled again */
-> +	info->last_jackdet = ~(ARIZONA_MICD_CLAMP_STS | ARIZONA_JD1_STS);
-> +	info->detecting = false;
-> +	info->mic = false;
-> +	info->jack_flips = 0;
-> +	info->hpdet_done = false;
-> +
->  	return 0;
->  }
->  
-> 
+ drivers/mtd/parsers/redboot.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Regards,
-
-Hans
-
-
+diff --git a/drivers/mtd/parsers/redboot.c b/drivers/mtd/parsers/redboot.c
+index 120b2eab21fc..f966fd1b65f5 100644
+--- a/drivers/mtd/parsers/redboot.c
++++ b/drivers/mtd/parsers/redboot.c
+@@ -233,6 +233,16 @@ static int parse_redboot_partitions(struct mtd_info *master,
+ 
+ 		nrparts++;
+ 	}
++
++	/*
++	 * An empty FIS table (the directory entry is present but the first
++	 * slot is the end-of-table marker) has no image to report.
++	 */
++	if (!nrparts) {
++		ret = 0;
++		goto out;
++	}
++
+ #ifdef CONFIG_MTD_REDBOOT_PARTS_UNALLOCATED
+ 	if (fl->img->flash_base) {
+ 		nrparts++;
+-- 
+2.34.1
