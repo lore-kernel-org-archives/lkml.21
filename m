@@ -1,56 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626636;
-	b=cGOyvsaBgxXL+bD/M84lQUsq77D7s7SRBWPzjgpJapkIsFvDeTntNjLn4V0Fet26fcop
-	 xdcQ7cFsbT4AeJTvb5iCgqVZR3H+eZYCifomzy+0zOLHx4ACUWNfOoUZ9ciLxhoZaL1dT
-	 aZB8FVV1fF4dROZrBFklhQeiyU6lU57GaOE4E63tJRgkSYVaIDQWWEh1nCS0+0d7S02lu
-	 08k04j4GANPrpdyGxrpjpvV3oTW0OfE9oOVuRZgPPyAQ3n9VoSQ6nCFzshzoGWKmylan3
-	 esL4a0Bel2RcY622dRmpI8YTR8WiOlix98dtTSL3ZQEzqkaKnN7DR0EPUtWxBrTivKQ==
+	t=1796626666;
+	b=nS+0NkxHyS/FfiIcbSKXmBcsdi5uGHgt3j8ar8XZZ2i8NiRVsrmXhTTib/GD1Jn1i50I
+	 MezCc26N2Rch5vgJJLsvvVLFtZy6p55AEUESiSYnJYrvplkGIf7HSMowxIe62v38d9YKz
+	 sCeTeCplK8I0qGK2AOhbaa+2/6Q67ZJFsPxaIdjkcfv7LhicPagHWkLfS1OjLn7qsTZQn
+	 w5jMtm3om/6036ZRGvkV7Hhx6GfwdGyZpRgCSMjr4Sv0NIRDLN31FUf0pCihuhzqXageG
+	 q9CqZ+VOvy310nFYQzwn37gTpPHzI1A5BVy2qGYvcHj6FHDd6EAHJJsuruVLvQ6y5tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626636;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=3PPVjp5vCTfg6MxQPxtCV5oZkueSXf2WH0zWl6grIdU=;
-	b=dO3maMq0rF6DJI/Lly5Q1TezvVHNrTC0GMBJ/oiLCZqli5DtGnkgqJZU/tCR7MlZ+wW7
-	 +KeRWfxnh+UDUh9yN/F7/WbjRdJv6wcXaLT3pxZuBcZhhLyxi7opvtEtAcXYJAEGCSdzQ
-	 jewi4T7s9Tvbv0MPJwrZRXZ/Wd7urcqnQPSAHOd0L1dWF8xAGDQdRdVh4C9X9NAK725fw
-	 VwnMhWlHwcVN+A6YIFwxEWYIYdp0fzZzjArJwAJACg1wgmZpq2fHfEIGauxy15VL2Sg0u
-	 QSB4dgWbcXqiVimcA55F3HFYaaKBYH8sUt3cEQvZ/AmhBBVHr9dFRM+NicDmBNejn+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626666;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=LL15P8xtGJxhsf114H9yVzaoO4dJ6ISuD4ebsPCYLnM=;
+	b=Ge1fhTlM+cCljZ7Ph6xJY1+3ELTcxE79vVNyKdboGG8ZhPp+jmtTskXKygTZ0y6sCWDu
+	 AAAomDlU/ytVTBSFlUJfY1UR6AquZDg+YUvYhB9wfC1fqLzjlW4uqoJ49kLTpRFlMtZao
+	 esQn+DIAKdGvr3NS6ONGqjvTxP/8RHr/+sm1Q83VCbeVpXu8S7H6mL/CcMaeeahOU+wga
+	 Uobi0d76DiWsD/2DJceKLk6ZwzOpV2QwgfrtAy9OKOmrdf6dSDfHQzKMup+7N4+Q4n9u5
+	 SrLVyoO2T8fZTwaKZOzO+Y2jbzE9xTsmEd0GzGIBYtmDssy3rvSDzaOFXri0amCL8cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="dD/Mg5Xb";
-	arc=none smtp.remote-ip=91.218.175.180
-Received: from mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ewGu86tW;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB02D606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:57:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB02D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F689606A31D;
+	Mon,  7 Dec 2026 06:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F689606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dD/Mg5Xb
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Z5Z+ekbLj2v2Rzn/Eh+U9iazDq+SyOrPKuEZybr97U0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796626632; v=1; x=1797231432;
- b=dD/Mg5Xbt55IgAm/1YDmQcVwPa28bIEXXHGaVbNe0A+WhdLNGhHPyinW3kmDrxNPYpeWvGzh
- lunGuS82xiUAbTQMLE8NIyP5pA2AYwgnisc7r1WGANTT0SjPdLUrovOFAUaNXM0jZsnfw28JWkl
- WJ6x7eVnCxp55PhFERXBBIsQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 5aab666c4d888ada;
-	Mon, 07 Dec 2026 06:57:12 +0000
-X-Mizu-Trace-ID: 5aab666c4d888ada
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Mon, 07 Dec 2026 14:57:05 +0800
-Subject: [PATCH] selftests/run_kselftest.sh: Reject missing option
- arguments
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ewGu86tW
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjXwk6QRKzKqQp;
+	Mon, 07 Dec 2026 07:57:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796626662;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LL15P8xtGJxhsf114H9yVzaoO4dJ6ISuD4ebsPCYLnM=;
+	b=ewGu86tWcOLHBXVDVISTUifPJfFqUFU08GNoXzrI3g+KSxSWBnJbyrPBZeJs+WWJwQOlNP
+	bnhT9waTwoFQYakJApdiXD/0oGSM+gYYG4QF+5ioirU2S9OsVUQbS14r2HdvK3Wuzlzd9D
+	86esulU06jDgM0/3eKlhxVkG9e8Pafcl8/1KFbnZm7Ya9IPn+1h7GdHBMvoj+Wehtw3G1o
+	WvB54CmtADbYoY3GC6f11dPmdF8g3NlHyK1lrZTyS22kbF4TzUrLYl9PvNs1SAfq4/xXs3
+	o4VbNhf5MpuN9NzCS7mHDHAdvw1BLyM8HCjcSx8oI1LHN0MZQ9p43cRm2cRQVQ==
+Date: Sun, 6 Dec 2026 22:57:42 -0800 (PST)
+From: vdso@mailbox.org
+To: Mukesh R <mrathor@linux.microsoft.com>
+Cc: haiyangz@microsoft.com, linux-hyperv@vger.kernel.org, wei.liu@kernel.org,
+	decui@microsoft.com, mhkelley58@gmail.com,
+	linux-kernel@vger.kernel.org, kameroncarr@linux.microsoft.com
+Message-ID: <472177804.152401.1796626662453@app.mailbox.org>
+In-Reply-To: <632435437.63501.1796458861988@app.mailbox.org>
+References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
+ <20261204025836.3855312-4-mrathor@linux.microsoft.com>
+ <632435437.63501.1796458861988@app.mailbox.org>
+Subject: Re: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw
+ confidential VMs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,81 +74,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-selftest_args-v1-1-8fada8840e86@kylinos.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrA3EVNrSq4iIiX/siFjJxCKId
- zfq8lu8t5EgMIQ+2UYBfxb+TQlFnpH7tlMPxV0yGW2ehdEPJRh9hMSmDb0oa9/dC1670htKzRz
- geb1+VX1bFjvAxXNC+34AVHAAoHEAAAA=
-X-Change-ID: 20261203-selftest_args-bb8d7ef0c4f2
-To: Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Hangbin Liu <liuhangbin@kylinos.cn>
-X-Mailer: b4 0.16.0
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: ryziwuk15axqzsdnd9tt9u1acygzjjpn
+X-MBO-RS-ID: f97e759960bcde505e8
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Some options consume two positional parameters with shift 2. If one
-of these options is the last parameter, shift 2 fails. In shells that
-continue after the failed shift, the parser sees the same option again
-and repeats the error "shift: 2: shift count out of range".
+> 
+> LGTM.
+> 
+> For the series,
+> Signed-off-by: Roman Kisel <vdso@mailbox.org>
+> 
 
-Check for a missing or empty argument before shifting. Report which
-option requires an argument on stderr and exit with status 1.
+I meant to say:
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- tools/testing/selftests/run_kselftest.sh | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+For the series,
+Reviewed-by: Roman Kisel <vdso@mailbox.org>
 
-diff --git a/tools/testing/selftests/run_kselftest.sh b/tools/testing/selftests/run_kselftest.sh
-index e11b0e93ba41..4a98a5924ca2 100755
---- a/tools/testing/selftests/run_kselftest.sh
-+++ b/tools/testing/selftests/run_kselftest.sh
-@@ -36,6 +36,13 @@ EOF
- 	exit $1
- }
- 
-+require_arg() {
-+	if [ -z "${2:-}" ]; then
-+		echo "ERROR: $1 requires an argument" >&2
-+		exit 1
-+	fi
-+}
-+
- COLLECTIONS=""
- TESTS=""
- SKIP=""
-@@ -78,12 +85,15 @@ while true; do
- 				shift
- 			fi ;;
- 		-t | --test)
-+			require_arg "$1" "$2"
- 			TESTS="$TESTS $2"
- 			shift 2 ;;
- 		-S | --skip)
-+			require_arg "$1" "$2"
- 			SKIP="$SKIP $2"
- 			shift 2 ;;
- 		-c | --collection)
-+			require_arg "$1" "$2"
- 			COLLECTIONS="$COLLECTIONS $2"
- 			shift 2 ;;
- 		-l | --list)
-@@ -99,6 +109,7 @@ while true; do
- 			RUN_IN_NETNS=1
- 			shift ;;
- 		-o | --override-timeout)
-+			require_arg "$1" "$2"
- 			kselftest_override_timeout="$2"
- 			shift 2 ;;
- 		-h | --help)
+Sorry about that :)
 
----
-base-commit: e2da854fcfb0e98b944e79c46eeb8350fca938c7
-change-id: 20261203-selftest_args-bb8d7ef0c4f2
-
-Best regards,
---  
-Hangbin Liu <liuhangbin@kylinos.cn>
-
+Cheers,
+Roman
