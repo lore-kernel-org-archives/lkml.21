@@ -1,129 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642867;
-	b=xXifgrfrkGqj5/EZRQX9k6d3qg+V0FKr7whMu+XXdY4wFrv0JJYObkMzM01MphDurQE3
-	 fFa4n3T4bee7Qau4YGdGwWkKUn1i2/W8bjEDmqGm+5YLgVP5+cT+nLV91y28Zd25V00Od
-	 Z+o9eWjXQvPRWvC+JUE+HHA9sPo/v26Zr7iAGNAWAxSAv9CLoLOXAXf+JXX0q7rnrkHDZ
-	 hSJnxMux9RBPjCdNRWmWYJt+WP1Tx9GOcwgLNVMZa8UYwkzBrO6L4/Emi6y9VEvIt1DOM
-	 Kzrvi2spZJHYMljOdrzTNM4X/cD1tzRakE6pKXJPYuc7exoqCiphwgnp1BjrnTqiOIw==
+	t=1796642877;
+	b=E1+ElDA/uarC1d3eClKbIUkoYidQC8eOZPiaVtUehuaYjWxtCIo5e1p1uTEIcwHB2/RQ
+	 qFmELIFfefSS0oSIfGR2fG0sTCDABuiR4PldQKsx+vzwA879bsyGS9qYxmJfA1Pqlg9ky
+	 TxiP4/BMBXpDvOLqnebbJYKSzuw6XFFQgF0M+rJ/FbWDdI4nJKGQFSLnEyhvDZ+d+GX8I
+	 TvUsDKqWTRr60t2y8KZZ5zoTPlTP7229BJwXQw31yyNf9/fbnlP6dWva9ZtBTlctPvIxZ
+	 SQ0jELNFPQOxG4Kwap3ZrjLky/+qyZzg93BW2n2kjamyOBhF4sFW2sOkYKpf9IjWC6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642867;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=DM4fkQzmJhVQfzK9S5ABKx2lQArFT1wlmMEd0YSJFAU=;
-	b=g0+X4FRqe0GbPKPNw6ZUxW1sbbY6VsaYaM7wsTfQp0aFfjW7hJbuJrkJEzgqjlp8Pi2u
-	 mPWSpa4C28V00g33PG3wfcg8XUNrxuZOpTu908qfdEQLego6iEev/dF8220KFGLQoaTUq
-	 c5rSq3dPKYAmiYzo1wIyOyp3ALhNXnnnSsxhdhIIHVvun5fX8xuHKyKUwXdE/Cr2Tjdee
-	 nOMIP0t8f4jjWzs0LWKk5judfYfrScwyuSmI7nHXWm5242EbQ2An071ri6GB3upZs/XJC
-	 MfnAuYm1Aq7mWGeDkzo+xDe/SAkgYENky0ClfWqR1tpi9eNtjBGvMjMMYVVsQwu5Eyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642877;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JKW7X38yKElLyRBDipVP7Fyo3BNFQeivew34QHZz7Qo=;
+	b=hhUta3m/hDFPi2OwP+Pkrya4Na3po11ncOUtyvbosze2eQjjdD3a+j9NqDNJWXH6KTK3
+	 sBV5BRPeDVX8/POEOW/Tnudi+MNxiPDG+8C9vHcwp76pRkPSuG/WQ9LRpMBgpu1AxTS0W
+	 AlE+KVSv5pz9gB2NLoA5avAM7e/F/nw24Yp/Yz41aDa7Ea5+ynXkxqdDSZbrA/0EcTXo3
+	 XBxwK1leD+Xad9eZX90z7Gdqm9Pn1TdzDK0M97Pe8i6d0JsDQ3pVzn4N6IBReucfldqTb
+	 Y1G2gT0+pSsN+9X3KlpN905Qu68jYA45rztywZXRoQ/BzY9o0wlCUWhfcbQAF1xqUvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hLmWSGoA;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SpNngoyv;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=Zn46BuOo;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=fnbknoKT;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AA8606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AA8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFF9606A321;
+	Mon,  7 Dec 2026 11:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFF9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hLmWSGoA;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SpNngoyv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796642865;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=DM4fkQzmJhVQfzK9S5ABKx2lQArFT1wlmMEd0YSJFAU=;
-	b=hLmWSGoAZfli/WRbDr0aFhclSZGH8in2geRdgCj3mfZgRgPNkgbpy7XECVxNSHXMDFOlk8
-	aA7tTYNeb9eIfEj+Dg7ygzqwf+P1kizKUxEyHFBFC4TDgB91yqGKhnU2izu5X9iWEV6bKp
-	qgT0aie0e9fmcV2ZauNMrC9fzZM2yCA=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-465-IecoiatDP223mTxJD3XDCg-1; Mon, 7 Dec 2026 11:27:43 +0000
-X-MC-Unique: IecoiatDP223mTxJD3XDCg-1
-X-Mimecast-MFC-AGG-ID: IecoiatDP223mTxJD3XDCg_1796642862
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4a68703d177so1894640f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:27:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796642862; x=1797247662; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DM4fkQzmJhVQfzK9S5ABKx2lQArFT1wlmMEd0YSJFAU=;
-        b=SpNngoyvrKQpoXpOpCcA9dw6gI4uVfq6CaLOf6SXbbzp54ztTfRbNGlG7Q8bKdcGHg
-         3lb38xzkbeIS6IABWEsmc/EdyyjSMHIA0Hnuf64hx0V+RBDqcURt5zxYJ46gd7iXJpjL
-         0yOAyGpNt0NNvYvd2EpA0zXMM/1nI1yG2CZMM4ukfOcdniAhgGgvMG29VFyjVRIvHhGa
-         usmOOp/WHxy+y5NZK+MsoRNF4yQrm8pROAhZ0+vrzDsPU3L0eLbhK4zNz1ttOfnP0fek
-         1fVqrS7JumAeUP+B/rJfsDUFdHIN4l4VRTeFFWVwIFWlGRpo9KGT4mroOe2bXJ3cGY4K
-         sXcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796642862; x=1797247662;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DM4fkQzmJhVQfzK9S5ABKx2lQArFT1wlmMEd0YSJFAU=;
-        b=dFLLVHsyiu4lQmJPxzR9Iv0DMlvTlaCiE0y8ILIejaSkSel7CnvjxWrB/OtC5yncDS
-         SfGlJ2K1sVmps4g2mdt7kchoxGfv0gkYoqznC6ICO6hmG0/NSadlWyHTstGDLiPSiQtt
-         jip5fighA3VOQLkczQOeW2hnlDk76h2T1QIS0rq9nuH5lrU5wc24cq1jAFQJoSJt8/Q4
-         M1Pr3tcY/ypUwq4wLXuOd9QtLD72YSxafhShozAr3Xj+etlGp3F0G/VKQrEPalKeM4W+
-         fMLMz2/jnCjbsYjlXjNA/ZVB+DmyXhjtvZAefN15TCCoJmFE3mFEwsghPYhnbU7GhbyL
-         g10w==
-X-Forwarded-Encrypted: i=1; AL+hErGVFIWZXj7Q3MBUWqJPd8sXhqp1/8aiC2Nkw6Z/IS/NBdsD9GzUL3JGopIkhlmypTHK8jydR+Rsc2AqELI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHR1vSmWz8Zn0IAxwyqPF7IozITpR/McRQatnF+2BV7ENS4e2b
-	YhQmXqUfTcrohgtuGZLEo/QFLPVrf16pPRpCe9me2cRWDND4B9eTnYnTrKV2IIT+Ck3TPsnDmfX
-	e9cHRoAIdVEC7A0LsBtX3IMnEtQUEFZYKXElPTIxYXMWHaDebXG2XQjEZRt1WZ+nI5w==
-X-Gm-Gg: AZFdTZep5L1cgHQIrIFCV/1grk/dyJ9Ca/cXVs8q3finmBdLQDCwQwC7kxGb89t4d5+
-	YZJp5yYGUHmG54OMiLxbPePvYLy20IrvbJBVGVrNWB9QV/RvjG4XjfIK7lhtIyQaYj+xLiBpjDn
-	GX06OkzJSLtb3bmd95fy2Teltxql+NapYVJL9439Ak8oVy2TI1LfiS46rrHHml4B9cNtE3Ynr8g
-	i6oryAMY72DUCRY/TA2vBp5MbnXWIbD/woEn/s99wfjg06lBwpK6oMaG8RnDk3mJHTuqmj4c29J
-	+O33FQQMZiQb69lUnjlqqOACh/qcwytyl6BiULBBX/AFHmcAgevq8qkgrwEn/Grl+E0AjVO5JnN
-	GLh8NCdkvmJCAji2KZwpgBcMzmj+Hu+IzWk6kV1w+ygH7cGCN9PtqcgzsYX2OkhCJ55cTtoDtz5
-	CR2Q==
-X-Received: by 2002:adf:e011:0:10b0:4b7:6d41:f12d with SMTP id ffacd0b85a97d-4d1e909ad1bmr14335133f8f.27.1796642862496;
-        Mon, 07 Dec 2026 03:27:42 -0800 (PST)
-X-Received: by 2002:adf:e011:0:10b0:4b7:6d41:f12d with SMTP id ffacd0b85a97d-4d1e909ad1bmr14335103f8f.27.1796642862096;
-        Mon, 07 Dec 2026 03:27:42 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm22663298f8f.55.2026.12.07.03.27.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:27:41 -0800 (PST)
-Message-ID: <2ba80e37f3e5c025e5c0fb61a1a8d59c2859e741.camel@redhat.com>
-Subject: Re: [PATCH] rv: Normalize opid IRQ state to a boolean
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Nam Cao <namcao@linutronix.de>, Karl Mehltretter
- <kmehltretter@gmail.com>,  Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
-	 <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 12:27:40 +0100
-In-Reply-To: <87zeuixj7t.fsf@yellow.woof>
-References: <20261020035158.90190-1-kmehltretter@gmail.com>
-	 <87zeuixj7t.fsf@yellow.woof>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=Zn46BuOo;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=fnbknoKT
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1796642874; bh=JKW7X38yKElLyRBDipVP7Fy
+	o3BNFQeivew34QHZz7Qo=; b=Zn46BuOoUE55CzzUaI5Y3uqUQp5Gv8LWbaKzRXt3QyDcWIX+Rv
+	flIkLUxAMFLvjzvocBQ80oDi8giQUVm8UhCQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1796642874; bh=JKW7X38yKElLyRBDipVP7Fy
+	o3BNFQeivew34QHZz7Qo=; b=fnbknoKTdSa1r7HXBkLtbKmgzXxzsym4SXZoL1Ii439LaChNna
+	3U7bE4Z5f2lhYwTws1HN5QSwebihvxGsLISPX0qeCb1f4/xQ0MjT9L0O4QF9l8sGv/qz23yhuLH
+	x8mfHqTs8/16Irigv9LiYbkyQ56u1tIM6e7VKHRJ/1MlNtLSuSaARd+BSklIfC8SOanQAmOFl1C
+	IRXEMqjjvzLLh11oCG52DLUQlr9kTX5JYKojDVFat2KBUxpX9M0drUwRfucL+XNrDjVe73sX+gP
+	F0jswSqFVxJxFG9DBSgzwKW9RwqgLnc/WY6pP1c0fN0cDjNULFOMENPt0xm7nXPvNuw==;
+Message-Instance: m=1; h=sha256:B5/AtFng3Citjv3zbqS3ufqk0tQEJ1bL67nvmzuA
+	b/A=:VKVEema8JbxUICYEzni8Z5XgxPtbXemQq9L2zdd9C9Y=;
+DKIM2-Signature: i=1; m=1; t=1796642874; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHNpcmVlc2hr
+	b2RhbGkxQGdtYWlsLmNvbT4=,PHJkdW5sYXBAaW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtl
+	cm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,
+	PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQub3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHNl
+	dG90YXVAbWFpbmxpbmluZy5vcmc+,PHJpY2hhcmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRpLmNv
+	bT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJu
+	ZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2Vy
+	Lmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:eYnmwk3VQ8SwfetEGO0g
+	VAeXwd+tTvUNZsDrhcEk16gLo+TXJWYB0rzOVZAfVSGjGPk/0mua8EwYdExACNC3DQ==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAAA8gMkI=|v2-rsa-20261206:rsa-sha256:kdmmP6UbKRib3SczmEE3oAMtgMMp
+	5RBKqaHQVt0GsLpDt6noov9Xt3shop8iRdEpNjTQsoxBoU4AQTvEdU0jA0EEivKH5z6/mwOt
+	elnu7URycn2xLRRJyG8ri5GMOHh82l8P7s41KziTKpE+zKTfjUBMJjTtJqZCKcguM9qwNEm0
+	35XJPyIGDmue5DJ1lbab6ZNkVoTmEBSgci24Mt/HnnrVhRoDbH/VZE2cSYw3JPpMz9VD14k3
+	kW/YeOBA3/IN/ZqElXZbxgFwdELZuIahKrSUhbnSxFoCDu+IyL8MiPJIFvR8nH3zMNMOsRZN
+	fJxpMsxb9JUb8uMa4S99yXYwSg==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Subject: [PATCH v2 0/2] dmaengine: Add support for immediate commands
+Date: Mon, 07 Dec 2026 14:27:49 +0300
+Message-Id: <20261207-qcom-bam-dma-immediate-v2-0-a34c1063100f@mainlining.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,263 +123,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhaxEZX3sOwKO0AY2yrLRIN6
+ d0FPIDLl7z//gyJIlOCczFDpIkTB7+A3BVgBu17QrYLgyzlUQhR49MEh612aJ1Gdo4s65GwVkp
+ UlVHKSIJl/IjU8XsLX5sfp1d7IzOutdUYOI0hfrbnSaze35NJYIknXdruYHTVkrg4zf7Onn2/D
+ 7GHJuf8BbkBS1rTAAAA
+X-Change-ID: 20261115-qcom-bam-dma-immediate-577133c77c2e
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Nickolay Goppen <setotau@mainlining.org>, dmaengine@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org, 
+ Sireesh Kodali <sireeshkodali1@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796642873; l=3444;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=VKVEema8JbxUICYEzni8Z5XgxPtbXemQq9L2zdd9C9Y=;
+ b=6l+vnWsRZZ1prmQbRJpkSzLGhudv7fg3THydPg+js7XgglxU5LOv1bLLeXY19JXMJYyLVbHN0
+ j3hXL55Y3JPAlOS0sLunSfPKStOaKX/yYxAiUgj9iwUtbseK0RdNbUv
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-On Sun, 2026-12-06 at 21:11 +0100, Nam Cao wrote:
-> Karl Mehltretter <kmehltretter@gmail.com> writes:
-> > The opid hybrid-automaton guards compare irq_off with 1. However,
-> > irqs_disabled() only guarantees zero or nonzero. On 32-bit Arm,
-> > arch_irqs_disabled_flags() returns the CPSR I bit, 0x80. Consequently,
-> > valid events with interrupts disabled fail the guard and spuriously
-> > trigger the reactor.
-> >=20
-> > Normalize the value before returning it. Add a KUnit regression test
-> > that handles a need-resched event with local interrupts disabled.
-> > Without the normalization, the test triggers a reaction on Arm.
->=20
-> This patch looks fine. But I wonder if instead we should change
-> irqs_disabled()'s return type to bool. Its name clearly hints a boolean
-> return type.
+The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
+send and receive packets from the AP. It also uses BAM to receive
+commands from the AP (and possibly the modem). These commands are
+encoded as "Immediate Commands".
 
-Mmh, that would make sense, I quickly checked all users and they seem to ex=
-pect
-a boolean, besides a few printing the value (e.g. __cant_migrate() ).
+Immediate (IMM) (only for BAM-NDP): Allows the software to create
+descriptors of type immediate, which does not generate any data
+transmissions or registers configuration, it is simply supplied to the
+peripheral, the peripheral then parses its fields (which are
+irrelevant to the BAM). Only the flags of this descriptor are relevant
+to the BAM, address and size are irrelevant, and BAM simply passes
+them as is to the peripheral. This can be used for the software to
+operate peripheral-specific operations within regular data operations.
+Immediate descriptors are published on the sidebands as 1 byte size
+descriptor, once BAM_NDP fetches an immediate descriptor, it publishes
+all recently fetched descriptors including the immediate descriptor
+with immediate indication, to inform the peripheral that the last
+published descriptor was immediate descriptor.
 
-Now however, I'm not sure if everyone would be happy about this. It's
-essentially a change in behaviour.
-Previous users may expect to see some extended flag (e.g. 0x80) while debug=
-ging
-and would simply find 1.
+Adding support for immediate commands is trivial. Per review feedback
+the control-word flags are not added to the generic dmaengine API:
+they are driver-private flags in <linux/dma/qcom_bam_dma.h>, the same
+approach mxs-dma uses. Patch 1 prepares this by also moving the
+existing, similarly qcom-specific DMA_PREP_CMD flag out of the generic
+API.
 
-The opid monitor was simply the only one expecting true to be 1, so essenti=
-ally
-this patch isn't doing anything wrong, though it would be superfluous if
-(everybody agreed that) irqs_disabled() was boolean.
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+Changes in v2:
+- Reworked per review feedback: the control-word flags are no longer
+  part of the generic enum dma_ctrl_flags. BAM_DMA_PREP_CMD and
+  BAM_DMA_PREP_IMM_CMD are now driver-private flags in
+  <linux/dma/qcom_bam_dma.h>, following the mxs-dma.h approach.
+- Patch 1 migrates the only DMA_PREP_CMD user (qpic NAND) to the
+  private flag and drops DMA_PREP_CMD from the core API and its
+  documentation.
+- Dropped the client API and provider.rst patches; immediate command
+  support now lives entirely in the bam_dma driver and its private
+  header.
+- Link to v1: https://patch.msgid.link/20261115-qcom-bam-dma-immediate-v1-0-9a0df4ca3be1@mainlining.org
 
-I think I would still send this patch in the next pull request, probably in=
- the
-next couple of days after a few public holidays.
+To: Vinod Koul <vkoul@kernel.org>
+To: Frank Li <Frank.Li@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+Cc: dmaengine@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-mtd@lists.infradead.org
 
-Do you believe this should be dropped for now until there's a clear Ack/Nac=
-k to
-your change to bool?
+---
+Nickolay Goppen (1):
+      dmaengine: bam_dma: Move control-word flags out of the generic API
 
-Thanks,
-Gabriele
+Sireesh Kodali (1):
+      dmaengine: bam_dma: Add support for immediate commands
 
->=20
-> diff --git a/arch/arc/include/asm/irqflags-arcv2.h
-> b/arch/arc/include/asm/irqflags-arcv2.h
-> index 30aea562f8aa..74fb1069f747 100644
-> --- a/arch/arc/include/asm/irqflags-arcv2.h
-> +++ b/arch/arc/include/asm/irqflags-arcv2.h
-> @@ -119,12 +119,12 @@ static inline long arch_local_save_flags(void)
-> =C2=A0/*
-> =C2=A0 * Query IRQ state
-> =C2=A0 */
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return !(flags & CLRI_STATUS_IE_MASK);
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/arc/include/asm/irqflags-compact.h
-> b/arch/arc/include/asm/irqflags-compact.h
-> index 85c2f6bcde0c..72ec9ab891e2 100644
-> --- a/arch/arc/include/asm/irqflags-compact.h
-> +++ b/arch/arc/include/asm/irqflags-compact.h
-> @@ -146,7 +146,7 @@ static inline long arch_local_save_flags(void)
-> =C2=A0/*
-> =C2=A0 * Query IRQ state
-> =C2=A0 */
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return !(flags & (STATUS_E1_MASK
-> =C2=A0#ifdef CONFIG_ARC_COMPACT_IRQ_LEVELS
-> @@ -155,7 +155,7 @@ static inline int arch_irqs_disabled_flags(unsigned l=
-ong
-> flags)
-> =C2=A0=09=09));
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/arm/include/asm/irqflags.h b/arch/arm/include/asm/irqfl=
-ags.h
-> index aeec7f24eb75..21de8f1af50b 100644
-> --- a/arch/arm/include/asm/irqflags.h
-> +++ b/arch/arm/include/asm/irqflags.h
-> @@ -176,7 +176,7 @@ static inline void arch_local_irq_restore(unsigned lo=
-ng
-> flags)
-> =C2=A0}
-> =C2=A0
-> =C2=A0#define arch_irqs_disabled_flags arch_irqs_disabled_flags
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return flags & IRQMASK_I_BIT;
-> =C2=A0}
-> diff --git a/arch/csky/include/asm/irqflags.h
-> b/arch/csky/include/asm/irqflags.h
-> index 9e3a569a55d6..01a14ec929de 100644
-> --- a/arch/csky/include/asm/irqflags.h
-> +++ b/arch/csky/include/asm/irqflags.h
-> @@ -38,7 +38,7 @@ static inline void arch_local_irq_restore(unsigned long
-> flags)
-> =C2=A0}
-> =C2=A0#define arch_local_irq_restore arch_local_irq_restore
-> =C2=A0
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return !(flags & (1<<6));
-> =C2=A0}
-> diff --git a/arch/loongarch/include/asm/irqflags.h
-> b/arch/loongarch/include/asm/irqflags.h
-> index 620163628a7f..1da9b571d825 100644
-> --- a/arch/loongarch/include/asm/irqflags.h
-> +++ b/arch/loongarch/include/asm/irqflags.h
-> @@ -70,12 +70,12 @@ static inline unsigned long arch_local_save_flags(voi=
-d)
-> =C2=A0=09return flags;
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return !(flags & CSR_CRMD_IE);
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/mips/include/asm/irqflags.h
-> b/arch/mips/include/asm/irqflags.h
-> index 70e5b05fd88b..4586aa0a4ad1 100644
-> --- a/arch/mips/include/asm/irqflags.h
-> +++ b/arch/mips/include/asm/irqflags.h
-> @@ -132,12 +132,12 @@ static inline unsigned long arch_local_save_flags(v=
-oid)
-> =C2=A0}
-> =C2=A0
-> =C2=A0
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return !(flags & 1);
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/nios2/include/asm/irqflags.h
-> b/arch/nios2/include/asm/irqflags.h
-> index 25acf27862f9..bdfa2a32457d 100644
-> --- a/arch/nios2/include/asm/irqflags.h
-> +++ b/arch/nios2/include/asm/irqflags.h
-> @@ -37,12 +37,12 @@ static inline void arch_local_irq_enable(void)
-> =C2=A0=09arch_local_irq_restore(flags | STATUS_PIE);
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return (flags & STATUS_PIE) =3D=3D 0;
-> =C2=A0}
-> =C2=A0
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/riscv/include/asm/irqflags.h
-> b/arch/riscv/include/asm/irqflags.h
-> index 6fd8cbfcfcc7..c756836032c3 100644
-> --- a/arch/riscv/include/asm/irqflags.h
-> +++ b/arch/riscv/include/asm/irqflags.h
-> @@ -34,13 +34,13 @@ static inline unsigned long arch_local_irq_save(void)
-> =C2=A0}
-> =C2=A0
-> =C2=A0/* test flags */
-> -static inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return !(flags & SR_IE);
-> =C2=A0}
-> =C2=A0
-> =C2=A0/* test hardware interrupt enable bit */
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/sparc/include/asm/irqflags_64.h
-> b/arch/sparc/include/asm/irqflags_64.h
-> index 0071566c2c22..bb58287367f0 100644
-> --- a/arch/sparc/include/asm/irqflags_64.h
-> +++ b/arch/sparc/include/asm/irqflags_64.h
-> @@ -57,12 +57,12 @@ static inline notrace void arch_local_irq_enable(void=
-)
-> =C2=A0=09);
-> =C2=A0}
-> =C2=A0
-> -static inline notrace int arch_irqs_disabled_flags(unsigned long flags)
-> +static inline notrace bool arch_irqs_disabled_flags(unsigned long flags)
-> =C2=A0{
-> =C2=A0=09return (flags > 0);
-> =C2=A0}
-> =C2=A0
-> -static inline notrace int arch_irqs_disabled(void)
-> +static inline notrace bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
-> diff --git a/arch/x86/include/asm/irqflags.h b/arch/x86/include/asm/irqfl=
-ags.h
-> index 6f25de05ed58..764b76d1fa4f 100644
-> --- a/arch/x86/include/asm/irqflags.h
-> +++ b/arch/x86/include/asm/irqflags.h
-> @@ -141,12 +141,12 @@ static __always_inline unsigned long
-> arch_local_irq_save(void)
-> =C2=A0#endif /* CONFIG_PARAVIRT_XXL */
-> =C2=A0
-> =C2=A0#ifndef __ASSEMBLER__
-> -static __always_inline int arch_irqs_disabled_flags(unsigned long flags)
-> +static __always_inline bool arch_irqs_disabled_flags(unsigned long flags=
-)
-> =C2=A0{
-> =C2=A0=09return !(flags & X86_EFLAGS_IF);
-> =C2=A0}
-> =C2=A0
-> -static __always_inline int arch_irqs_disabled(void)
-> +static __always_inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09unsigned long flags =3D arch_local_save_flags();
-> =C2=A0
-> diff --git a/include/asm-generic/irqflags.h b/include/asm-generic/irqflag=
-s.h
-> index 19ccbf483a24..1c25222b173c 100644
-> --- a/include/asm-generic/irqflags.h
-> +++ b/include/asm-generic/irqflags.h
-> @@ -58,7 +58,7 @@ static inline void arch_local_irq_disable(void)
-> =C2=A0
-> =C2=A0/* test hardware interrupt enable bit */
-> =C2=A0#ifndef arch_irqs_disabled
-> -static inline int arch_irqs_disabled(void)
-> +static inline bool arch_irqs_disabled(void)
-> =C2=A0{
-> =C2=A0=09return arch_irqs_disabled_flags(arch_local_save_flags());
-> =C2=A0}
+ Documentation/driver-api/dmaengine/provider.rst | 10 ----------
+ drivers/dma/qcom/bam_dma.c                      |  6 +++++-
+ drivers/mtd/nand/qpic_common.c                  |  5 +++--
+ include/linux/dma/qcom_bam_dma.h                | 13 +++++++++++++
+ include/linux/dmaengine.h                       |  4 ----
+ 5 files changed, 21 insertions(+), 17 deletions(-)
+---
+base-commit: 84abb955b1015477aa11a96e2f3ac1b938b77f48
+change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e
+
+Best regards,
+--  
+Nickolay Goppen <setotau@mainlining.org>
+
