@@ -1,78 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646906;
-	b=u0HqmGUKWj0+KGDmV6IRDo2kTHelNLzekVI0cUtfRbGytbDBCguTjMwAlv9eWcv6PRDl
-	 yiUV+LyDDWWXW+4n04MuXIZQ2TJt29UMr4RYygmN6U13J1cxWlq7KCqwwVprMdtUUMD5m
-	 qOXa1cR2MSMRkBUXMWyCz/ZSyIUPtFUIseEPiGOoJbKL+LgaKMxL+Y/FAqREQ7P1jPRAh
-	 n0l+TTMEscdJyK32fOQW1oaSKtl2UJH+uYZowGTUNwKTim61mYM9VUfV5RRNCQuOr9TXP
-	 ySbHCLEZzwSLXwjTc1WKQlLEhyGQ0NrCMB25Oum1F2VjijiOtliCBv+FoDlfn/bdstw==
+	t=1796646917;
+	b=cL6QjKrCFdy265piCgs8xARX/l+mJtfcQjvjCtVxnujoUZX5FRf9zGsfun47IMGKDasw
+	 zbuC3RbJJhYgMImqtp7teTA7V7ug4ki2x3C3q/8eNcjP+fyfWkYLEgWdMptGeR9/zjlnn
+	 6KmTaVXpw8AmfWzGXK9EPC4MiT/AdfQ+XDUXJatKYI78WTbXD9joDcTMUNvOBxO4KheqR
+	 Gm09uq3Yo82bu9k58COm5FNfNV6H7MAjYGBxT9DUfOSmUV3Wgqb6Lj3tX1uxKCtpPl6O2
+	 1LrmSBJAfw+TmKnw+fJcblj7ZLNWBay/C4aJTqh7UP3RkleeWo7wqPCUoz5Ca6ozlbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646906;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646917;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bd9/XXAC7zNBwP8/WnsVU1oqeOvjrHXRDtYDD+kISQQ=;
-	b=ruYMx0N4uz1jUJ5xarv0+5GW/nniJhJU5t6uHDGs9u3vhwVCPwgwJgAUjp39IaHYw49N
-	 f6GQUBzNWb4u7kxqFPG/+cmCz/xAc1IVhSyKsllbgx/rNWVEFKAkyxiH0fFM83e2Ncd8M
-	 mUTkdG7IJU+3A3XuP/zyJf65M6eCkCT+uhb7nRkjAF4NvgwrQjLnubRqvqwu2sSjeY/7n
-	 QCsvjz3rjbA8GfkT2EYE+zBLeNp6G7OBtfEvjvlryH0O5CrwbyMskDv1Zgw3wNYfz84lu
-	 S5CvzqKk0c/24tCqXpLMgyYrNCJCAwmzQIqKcNcHJjHJ4l/0I5j16ETb0gyjWhasbFQ==
+	 X-Original-From:Reply-To;
+	bh=60lYHJ/jatqP6G+/giLsfPO7aEeRWYU6v80Fr7vhA2M=;
+	b=mfS8JHrz7/Db43fUbWl8sZr9VsxObz7u3cAE1UQGDbXveLitxF1yJcaw6mc4S5ydPsgM
+	 cMIVv3kvPu11CZD3BomD9jc9paUCK7VSg+Tct8CynXbiAvXpBqVqqcxLiKd3NzOnJh5zZ
+	 6CMmtu89YjBK4zNiMNIJVNt4dzungILYxVjNKc+OMc9Peaebp6923f/Gz11dRAuIbqb33
+	 NTO1dYmV61UuIThwnZU3svNVmn2Rm5wlr0Zb9syExn6oQ/J4Ki0iM/3I6NfVOIj6nREIl
+	 MxRsrMcDk+kACfcEh2cVB4pSVhOMV7F43jLfajmYOuAnZ1dPKCj9sqR8D3azcgKJ49g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N79HOMVx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVd+c7J4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDCD606A33E;
-	Mon,  7 Dec 2026 12:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C42E606A689;
+	Mon,  7 Dec 2026 12:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N79HOMVx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVd+c7J4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646906;
-	b=1QS70g7fLXhH5tR/R2h6rGyySyb/4VuKrQtR8pWpSSxLL+skhB9zKZzyyiBjqpuIrDF9
-	 za4Bjpu7YFqn+tXCpt/COcxhfv+8BiihJHgLSDr3tt/hJ//3BETwaW2aMYqit3Vbl0Rcc
-	 cazY1HarBDZElJrovJnSmrWhregycAmQEUcCx/zTSsg78qhNBOacjYTvGrojKy+kk6nJu
-	 H1LnrupMvVUj1RbyjcTFpBEdgIGWm8DyF+G8j3y9tJ3TPImZ9Hcn6ePpjO9Cah36Uq6xO
-	 JDxGS5dFfEj1EOgPqAXdRl2xomB+xRulYkdPyntyoH1GonvVkkB3yOEpQFarwGZopug==
+	t=1796646916;
+	b=xiNyDj+y+JplIvKkOdSD8g+Ifn6gk4WoEpZU9zUgPuSVNW9oFRxfG/JhK6D5tGQISkIm
+	 T7JrHWV/ujp6jDsYSsGJAzJmZBrk2JJvogyiVFpMTBzrwb4wGhFiMWc1R6roXDik0zMzh
+	 yGiRTaypJvEVQFAXOYdqg1zoZQXMYNL3VdxvpYby/7g/7VnvNyoKuHHnBOL4HgQ1zJjz0
+	 +hhqWsd74XY0dRyEzPMNRk467A1MCtw29gjWMs72nSIhKy67Wp05K+auJza5ORDkqscVW
+	 NhfMgAb2ZOUL5gebQSJMRCqVX228v6CxJO4V1n0O+YeYooiDq8Yfwpd+BmTNe7lE2Vw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646906;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1796646916;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bd9/XXAC7zNBwP8/WnsVU1oqeOvjrHXRDtYDD+kISQQ=;
-	b=J+v/MsdNZ7VlNCoaj0yM8n80M6HnJ83BMNCZJ2zDuNGY5MiqNdIJFoznHUGE5I14ojvR
-	 wlZwMEMKZ4cHw7OYA3n5YXk+qy3jQ7IIjewDehprBt9aR83JMGMa8QYKMW6ADARlVTWLP
-	 ZQkGeeFa8aLpiLV/86rPhvi7iedE/1J5PzvWYDem/zT7GG4BGiNNxpv+b+wmsNSIzwTRe
-	 E/k7bHOLpLDZCcKBFkYuf3YyR6X6lP+EhVY8uhFSK+OaOEZU9ffZCep9V5JjEDszDPyw1
-	 m2QHST3cc5jr8bqcwhRO9TLJwS9StpkCibNfPBD96uUilaCAGIPg0OWu6cpSvIFeVoQ==
+	 X-Original-From:Reply-To;
+	bh=60lYHJ/jatqP6G+/giLsfPO7aEeRWYU6v80Fr7vhA2M=;
+	b=UXbtRhCPgNCR3I0xomZyw6mKWgc+3fYtYunde+F1wsHHDpsgEL82zUcw+zUsGPXDTrO2
+	 l4JCEElaxlwJ6PWDnQls39hPkWGBzLFXZgIloD448KFw3PTgFbD2bE8OeIJXSPSrtPnHI
+	 csXGt3iwZqn8QSwoHthB12qrfqVlaugSkpsiy3Oa5QMSkd9tmthAtRh2xjABWelXImeXQ
+	 gQTv1rU59trc1NV93/HrQw/YrP5oVEyJHKEVijwIhVJ8eC+ENf+jE2CxBJYfNoKqF+jYV
+	 8yvLH3xc0kSB8bcSLJjJgW2RY8sbJI8oKcJKcuqhiSAyOXGm9D9OdhXhQMenVGajmMQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1818C1F00A20;
-	Mon,  7 Dec 2026 12:35:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 070011F00A2B;
+	Mon,  7 Dec 2026 12:35:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646906;
-	bh=bd9/XXAC7zNBwP8/WnsVU1oqeOvjrHXRDtYDD+kISQQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N79HOMVxCPzNbL1CkG5Hx+F6zaqLozF8mHBO0+pbQFIEO5wb+W4LwKKFD0XaMVwTx
-	 avm2GADbr5xu4P5AIbi4ROKXDTCCjQuz0hdUXGs58xw8x3ssyQM/UZKrxqk3zC2oGZ
-	 qlMOAH/nVf0ZdEP06HrMWtrASR3F2TO8bN55Oqv/ZRE24j12eQRadSeLD58qB2WkAn
-	 4A2u32i3hoxcwjHqvbGU5wGTfL2eb3gq9mg9UGC63XVC05NOAF3IVZkMSGS+Wdj1pf
-	 OjFHLOVfovIjNlF4vptUAw4A34xEXSqgwTYDAX+0J2xXFUYlrc5Tb6R99Y3KBwN3Bl
-	 xFDLadw/FKR2w==
+	s=k20260515; t=1796646916;
+	bh=60lYHJ/jatqP6G+/giLsfPO7aEeRWYU6v80Fr7vhA2M=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=DVd+c7J4CywL4sZ6smZ/2pecCldv5OGrhHf/ebh5+LusJHY95G9xBWTovRXNrIPu0
+	 viE3mcNyHQIpCMB/yHEMzDMK/bXprCGSZ8muBTt+rKZjDCA5MBxvBssC1isz1bhNNJ
+	 kpVXHKUOcMaY8xcJMh0OfTXciKX9QejU49+lRkLthCFL+X6HJYO9FdB/9gN4jroaKt
+	 wFwO1dHZY9kJGRlvCU2lb3ssULtfG78w+Trds5Id8WS5GYRey+X3E5eMSHLyIHFMT/
+	 c/0tGlNmfP4v0jshs88ZdmR/4DsD8WdWyc35wzMtDMrn5/IkHINvaAny8hQNuzemYw
+	 3L23UFbIjWbSQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9A0CD50CCB;
-	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
-From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 12:35:00 +0000
-Subject: [PATCH v6 4/8] mailbox: apple: Add DockChannel FIFO controller
+	by lkml.kernel.org (Postfix) with ESMTP id 8B55650BE4;
+	Mon,  7 Dec 2026 12:35:15 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v2] HID: microsoft: disable ff_worker on device removal
+Date: Mon, 07 Dec 2026 20:35:14 +0800
+Message-ID: <20261207123514.498-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,523 +88,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-apple-mtp-keyboard-v6-4-5981a5a9700d@gmail.com>
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
-In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
- Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
- Benjamin Tissoires <bentiss@kernel.org>, 
- Michael Reeves <michael.reeves077@gmail.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-input@vger.kernel.org, Hector Martin <marcan@marcan.st>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=14456;
- i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=0KmyAUHPxXybxVN49C1jfoRTLtVL+A8BgpNO14qumTA=;
- b=NHgeSAv4ZcIaUfZtUb03qCZ3dpxwtaA1SfxtpuNmvll85SAG/YEgZH8D5yRUF5PCJtqH1iNNd
- KRs3y/zNkUvBltWddyC3yxF7ndIPkbUpKYvCSrkatuL999Fbk1Jke/S
-X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
- pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
-X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
- with auth_id=1442
-X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
-Reply-To: michael.reeves077@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646914; l=3611;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=FQbJe5/omDLryiO4XNIUOJFzrBxOIJvwycjdJsVceeg=;
+ b=hPlrC9Vytm8kiz+dGYuFUdicf9gk/OeuJ45kQmGuh6Q6Iqv+/xBrxqs9ttbOznm9aLYNyGBzH
+ GZJ+M9SwD1ND/VhVc3wltiQdGA2jLqguaFbhBpD30ELXq3Kw39RPTbb
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-From: Michael Reeves <michael.reeves077@gmail.com>
+From: Bin Luo <luob87709@gmail.com>
 
-DockChannel is a hardware FIFO used by Apple coprocessors for
-low-latency byte-stream communication with the AP.
+For Xbox One S and other MS_QUIRK_FF controllers, ms_play_effect()
+schedules ms->ff_worker on system_wq to send XB1S force-feedback output
+reports via hid_hw_output_report(), referencing ms->hdev and
+ms->output_report_dmabuf (both managed by devres on hdev->dev).
 
-Expose it as a mailbox controller for HID and future serial clients,
-with TX completion signalled by the TX-empty interrupt. Handle interrupts
-in a thread so mailbox callbacks run outside hard-IRQ context.
+However, ms_remove() only calls hid_hw_stop(hdev) and never cancels or
+disables ms->ff_worker.  Worse, hid_hw_stop() unregisters the input
+device, causing ff-memless (input_ff_flush() -> erase_effect() ->
+ml_ff_playback() -> ml_play_effects() -> ms_play_effect()) to
+re-schedule ms->ff_worker during teardown.  Once ms_remove() returns,
+devres frees ms->output_report_dmabuf and struct ms_data while
+ms->ff_worker may still be pending or running, causing a use-after-free
+in ms_ff_worker().
 
-Co-developed-by: Hector Martin <marcan@marcan.st>
-Signed-off-by: Hector Martin <marcan@marcan.st>
-Reviewed-by: Neal Gompa <neal@gompa.dev>
-Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+Initialize ms->hdev and ms->ff_worker unconditionally in ms_probe(),
+split hid_hw_start(hdev, 0) and hid_connect() so the hid_connect()
+error path disables ms->ff_worker before hid_hw_stop() tears down the
+transport, and call disable_work_sync(&ms->ff_worker) before
+hid_hw_stop() in ms_remove().
+
+Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
+with a virtual Bluetooth Xbox One S controller (0005:045E:02FD) via
+/dev/uhid: 30 cycles covering UHID_OUTPUT FF report ID 3 delivery and
+device destruction with active FF_RUMBLE effects, all passing with 0
+KASAN, 0 ODEBUG, and 0 Lockdep warnings.
+
+Fixes: 1cfc77a64b71 ("HID: microsoft: move FF initialization to .input_configured()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- MAINTAINERS                               |   2 +
- drivers/mailbox/Kconfig                   |  12 +
- drivers/mailbox/Makefile                  |   2 +
- drivers/mailbox/apple-dockchannel.c       | 367 ++++++++++++++++++++++++++++++
- include/linux/mailbox/apple-dockchannel.h |  31 +++
- 5 files changed, 414 insertions(+)
+Changes in v2:
+- Split hid_hw_start(hdev, 0) and hid_connect() in ms_probe() so
+  disable_work_sync(&ms->ff_worker) runs before hid_hw_stop() on error.
+- Update Fixes tag to 1cfc77a64b71 ("HID: microsoft: move FF
+  initialization to .input_configured()").
+- Fix ff-memless flush call chain in the commit message.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cc44fbe5be9e..63d107eb73ff 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2753,6 +2753,7 @@ F:	drivers/input/touchscreen/apple_z2.c
- F:	drivers/iommu/apple-dart.c
- F:	drivers/iommu/io-pgtable-dart.c
- F:	drivers/irqchip/irq-apple-aic.c
-+F:	drivers/mailbox/apple-dockchannel.c
- F:	drivers/mfd/macsmc.c
- F:	drivers/nvme/host/apple.c
- F:	drivers/nvmem/apple-efuses.c
-@@ -2771,6 +2772,7 @@ F:	drivers/video/backlight/apple_dwi_bl.c
- F:	drivers/watchdog/apple_wdt.c
- F:	include/dt-bindings/interrupt-controller/apple-aic.h
- F:	include/dt-bindings/pinctrl/apple.h
-+F:	include/linux/mailbox/apple-dockchannel.h
- F:	include/linux/mfd/macsmc.h
- F:	include/linux/soc/apple/*
- F:	include/uapi/drm/asahi_drm.h
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index ab869769e278..503d3286fa11 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -36,6 +36,18 @@ config ARM_MHU_V3
- 	  that provides different means of transports: supported extensions
- 	  will be discovered and possibly managed at probe-time.
- 
-+config APPLE_DOCKCHANNEL
-+	tristate "Apple DockChannel FIFO mailbox"
-+	depends on ARCH_APPLE || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	depends on OF
-+	help
-+	  DockChannel is a hardware FIFO used on Apple Silicon SoCs for
-+	  communication between the application processor and co-processors.
-+	  This driver exposes DockChannel FIFOs through the mailbox framework.
-+
-+	  Say Y here if you have an M2 or later Apple MacBook.
-+
- config AST2700_MBOX
- 	tristate "ASPEED AST2700 IPC driver"
- 	depends on ARCH_ASPEED || COMPILE_TEST
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index 45dc59bb3e7f..61b15fe45595 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -11,6 +11,8 @@ obj-$(CONFIG_ARM_MHU_V2)	+= arm_mhuv2.o
- 
- obj-$(CONFIG_ARM_MHU_V3)	+= arm_mhuv3.o
- 
-+obj-$(CONFIG_APPLE_DOCKCHANNEL)	+= apple-dockchannel.o
-+
- obj-$(CONFIG_AST2700_MBOX)	+= ast2700-mailbox.o
- 
- obj-$(CONFIG_CV1800_MBOX)	+= cv1800-mailbox.o
-diff --git a/drivers/mailbox/apple-dockchannel.c b/drivers/mailbox/apple-dockchannel.c
-new file mode 100644
-index 000000000000..f6e666435a6c
---- /dev/null
-+++ b/drivers/mailbox/apple-dockchannel.c
-@@ -0,0 +1,367 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Apple DockChannel mailbox controller
-+ *
-+ * Copyright The Asahi Linux Contributors
-+ *
-+ * DockChannel is a byte FIFO used by Apple co-processors. This driver exposes a
-+ * single FIFO pair as a Linux mailbox channel and moves payload bytes with PIO.
-+ * There is no DMA involved, so relaxed MMIO accessors are sufficient for the
-+ * FIFO accesses themselves.
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/mailbox/apple-dockchannel.h>
-+#include <linux/mailbox_controller.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/spinlock.h>
-+#include <linux/unaligned.h>
-+
-+#define IRQ_MASK			0x0
-+#define IRQ_FLAG			0x4
-+
-+#define CONFIG_TX_THRESH		0x0
-+#define CONFIG_RX_THRESH		0x4
-+
-+#define DATA_TX8			0x4
-+#define DATA_TX32			0x10
-+#define DATA_TX_FREE			0x14
-+#define DATA_RX8			0x1c
-+#define DATA_RX32			0x28
-+#define DATA_RX_COUNT			0x2c
-+
-+struct apple_dockchannel {
-+	struct device *dev;
-+	struct mbox_controller controller;
-+	struct mbox_chan chan;
-+
-+	void __iomem *irq_base;
-+	void __iomem *config_base;
-+	void __iomem *data_base;
-+	int irq;
-+
-+	spinlock_t lock; /* protects IRQ mask and TX state */
-+	u32 irq_mask;
-+	u32 irq_tx;
-+	u32 irq_rx;
-+
-+	bool tx_active;
-+
-+	u8 rx_buf[APPLE_DOCKCHANNEL_FIFO_SIZE];
-+};
-+
-+static void apple_dockchannel_irq_update(struct apple_dockchannel *dc,
-+					 u32 bits, bool enable)
-+{
-+	if (enable)
-+		dc->irq_mask |= bits;
-+	else
-+		dc->irq_mask &= ~bits;
-+	writel(dc->irq_mask, dc->irq_base + IRQ_MASK);
-+}
-+
-+static void apple_dockchannel_irq_enable(struct apple_dockchannel *dc, u32 bits)
-+{
-+	/*
-+	 * IRQ_FLAG is write-to-clear. Clear stale latched flags before
-+	 * unmasking so the next interrupt reflects current FIFO state.
-+	 */
-+	writel(bits, dc->irq_base + IRQ_FLAG);
-+	apple_dockchannel_irq_update(dc, bits, true);
-+}
-+
-+static void apple_dockchannel_irq_disable(struct apple_dockchannel *dc, u32 bits)
-+{
-+	apple_dockchannel_irq_update(dc, bits, false);
-+}
-+
-+static bool apple_dockchannel_tx_empty(struct apple_dockchannel *dc)
-+{
-+	return readl_relaxed(dc->data_base + DATA_TX_FREE) ==
-+	       APPLE_DOCKCHANNEL_FIFO_SIZE;
-+}
-+
-+static void apple_dockchannel_write(struct apple_dockchannel *dc,
-+				    const void *buf, size_t count)
-+{
-+	const u8 *p = buf;
-+
-+	while (count >= sizeof(u32)) {
-+		writel_relaxed(get_unaligned_le32(p), dc->data_base + DATA_TX32);
-+		p += sizeof(u32);
-+		count -= sizeof(u32);
-+	}
-+
-+	/* TX data is in bits [7:0]; RX uses those bits for the count. */
-+	while (count--)
-+		writel_relaxed(*p++, dc->data_base + DATA_TX8);
-+}
-+
-+static void apple_dockchannel_read(struct apple_dockchannel *dc, void *buf,
-+				   size_t count)
-+{
-+	u8 *p = buf;
-+	size_t left = count;
-+
-+	while (left >= sizeof(u32)) {
-+		put_unaligned_le32(readl_relaxed(dc->data_base + DATA_RX32), p);
-+		p += sizeof(u32);
-+		left -= sizeof(u32);
-+	}
-+
-+	while (left) {
-+		/*
-+		 * The byte FIFO register returns the byte in bits [15:8] on
-+		 * these instances.
-+		 */
-+		*p++ = readl_relaxed(dc->data_base + DATA_RX8) >> 8;
-+		left--;
-+	}
-+}
-+
-+static int apple_dockchannel_send_data(struct mbox_chan *chan, void *data)
-+{
-+	struct apple_dockchannel *dc = chan->con_priv;
-+	struct apple_dockchannel_msg *msg = data;
-+	unsigned long flags;
-+
-+	if (!msg || !msg->data || !msg->len)
-+		return -EINVAL;
-+
-+	if (msg->len > APPLE_DOCKCHANNEL_FIFO_SIZE)
-+		return -EMSGSIZE;
-+
-+	spin_lock_irqsave(&dc->lock, flags);
-+
-+	if (dc->tx_active) {
-+		spin_unlock_irqrestore(&dc->lock, flags);
-+		return -EBUSY;
-+	}
-+
-+	if (!apple_dockchannel_tx_empty(dc)) {
-+		writel(APPLE_DOCKCHANNEL_FIFO_SIZE,
-+		       dc->config_base + CONFIG_TX_THRESH);
-+		apple_dockchannel_irq_enable(dc, dc->irq_tx);
-+		if (!apple_dockchannel_tx_empty(dc)) {
-+			dc->tx_active = true;
-+			spin_unlock_irqrestore(&dc->lock, flags);
-+			return -EBUSY;
-+		}
-+		apple_dockchannel_irq_disable(dc, dc->irq_tx);
-+	}
-+
-+	dc->tx_active = true;
-+
-+	apple_dockchannel_write(dc, msg->data, msg->len);
-+	writel(APPLE_DOCKCHANNEL_FIFO_SIZE,
-+	       dc->config_base + CONFIG_TX_THRESH);
-+	apple_dockchannel_irq_enable(dc, dc->irq_tx);
-+
-+	spin_unlock_irqrestore(&dc->lock, flags);
-+
-+	return 0;
-+}
-+
-+static int apple_dockchannel_startup(struct mbox_chan *chan)
-+{
-+	struct apple_dockchannel *dc = chan->con_priv;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&dc->lock, flags);
-+	/*
-+	 * The mailbox framework has no per-client RX threshold. Use byte
-+	 * granularity because UART-style DockChannel clients require it.
-+	 */
-+	writel_relaxed(1, dc->config_base + CONFIG_RX_THRESH);
-+	apple_dockchannel_irq_enable(dc, dc->irq_rx);
-+	spin_unlock_irqrestore(&dc->lock, flags);
-+
-+	enable_irq(dc->irq);
-+
-+	return 0;
-+}
-+
-+static void apple_dockchannel_shutdown(struct mbox_chan *chan)
-+{
-+	struct apple_dockchannel *dc = chan->con_priv;
-+	unsigned long flags;
-+
-+	disable_irq(dc->irq);
-+
-+	spin_lock_irqsave(&dc->lock, flags);
-+	apple_dockchannel_irq_disable(dc, dc->irq_tx | dc->irq_rx);
-+	dc->tx_active = false;
-+	spin_unlock_irqrestore(&dc->lock, flags);
-+}
-+
-+static const struct mbox_chan_ops apple_dockchannel_mbox_ops = {
-+	.send_data = apple_dockchannel_send_data,
-+	.startup = apple_dockchannel_startup,
-+	.shutdown = apple_dockchannel_shutdown,
-+};
-+
-+static irqreturn_t apple_dockchannel_irq_thread(int irq, void *data)
-+{
-+	struct apple_dockchannel *dc = data;
-+	unsigned long irqflags;
-+	u32 flags;
-+	u32 pending;
-+	bool tx_done = false;
-+	bool rx_pending;
-+
-+	spin_lock_irqsave(&dc->lock, irqflags);
-+
-+	flags = readl_relaxed(dc->irq_base + IRQ_FLAG);
-+
-+	pending = flags & dc->irq_mask & (dc->irq_tx | dc->irq_rx);
-+	if (!pending) {
-+		if (flags & (dc->irq_tx | dc->irq_rx))
-+			writel_relaxed(flags & (dc->irq_tx | dc->irq_rx),
-+				       dc->irq_base + IRQ_FLAG);
-+		spin_unlock_irqrestore(&dc->lock, irqflags);
-+		return IRQ_NONE;
-+	}
-+
-+	if (pending & dc->irq_tx) {
-+		writel(dc->irq_tx, dc->irq_base + IRQ_FLAG);
-+		if (apple_dockchannel_tx_empty(dc)) {
-+			apple_dockchannel_irq_disable(dc, dc->irq_tx);
-+			tx_done = dc->tx_active;
-+			dc->tx_active = false;
-+		}
-+	}
-+
-+	rx_pending = !!(pending & dc->irq_rx);
-+
-+	spin_unlock_irqrestore(&dc->lock, irqflags);
-+
-+	if (tx_done)
-+		mbox_chan_txdone(&dc->chan, 0);
-+
-+	if (rx_pending) {
-+		for (;;) {
-+			struct apple_dockchannel_msg msg;
-+			size_t avail;
-+
-+			avail = readl_relaxed(dc->data_base + DATA_RX_COUNT);
-+			if (!avail) {
-+				writel(dc->irq_rx, dc->irq_base + IRQ_FLAG);
-+				avail = readl_relaxed(dc->data_base + DATA_RX_COUNT);
-+				if (!avail)
-+					break;
-+			}
-+
-+			avail = min_t(size_t, avail, APPLE_DOCKCHANNEL_FIFO_SIZE);
-+
-+			apple_dockchannel_read(dc, dc->rx_buf, avail);
-+
-+			msg.data = dc->rx_buf;
-+			msg.len = avail;
-+			mbox_chan_received_data(&dc->chan, &msg);
-+		}
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static struct mbox_chan *
-+apple_dockchannel_of_xlate(struct mbox_controller *mbox,
-+			   const struct of_phandle_args *spec)
-+{
-+	if (spec->args_count != 0)
-+		return ERR_PTR(-EINVAL);
-+
-+	return &mbox->chans[0];
-+}
-+
-+static int apple_dockchannel_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct apple_dockchannel *dc;
-+	u32 irq_index = 1;
-+	int ret;
-+
-+	dc = devm_kzalloc(dev, sizeof(*dc), GFP_KERNEL);
-+	if (!dc)
-+		return -ENOMEM;
-+
-+	/* Older keyboard devicetrees implicitly select interrupt pair 1. */
-+	if (device_property_present(dev, "apple,irq-index")) {
-+		ret = device_property_read_u32(dev, "apple,irq-index", &irq_index);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "invalid interrupt pair index\n");
-+	}
-+	if (irq_index > 15)
-+		return dev_err_probe(dev, -EINVAL, "interrupt pair index out of range\n");
-+
-+	dc->irq_tx = BIT(2 * irq_index);
-+	dc->irq_rx = BIT(2 * irq_index + 1);
-+	dc->dev = dev;
-+	spin_lock_init(&dc->lock);
-+	platform_set_drvdata(pdev, dc);
-+
-+	dc->irq_base = devm_platform_ioremap_resource_byname(pdev, "irq");
-+	if (IS_ERR(dc->irq_base))
-+		return PTR_ERR(dc->irq_base);
-+
-+	dc->config_base = devm_platform_ioremap_resource_byname(pdev, "config");
-+	if (IS_ERR(dc->config_base))
-+		return PTR_ERR(dc->config_base);
-+
-+	dc->data_base = devm_platform_ioremap_resource_byname(pdev, "data");
-+	if (IS_ERR(dc->data_base))
-+		return PTR_ERR(dc->data_base);
-+
-+	writel_relaxed(0, dc->irq_base + IRQ_MASK);
-+	writel_relaxed(~0, dc->irq_base + IRQ_FLAG);
-+
-+	dc->irq = platform_get_irq(pdev, 0);
-+	if (dc->irq < 0)
-+		return dc->irq;
-+
-+	ret = devm_request_threaded_irq(dev, dc->irq, NULL,
-+					apple_dockchannel_irq_thread,
-+					IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+					dev_name(dev), dc);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request IRQ\n");
-+
-+	dc->chan.con_priv = dc;
-+	dc->controller.dev = dev;
-+	dc->controller.ops = &apple_dockchannel_mbox_ops;
-+	dc->controller.chans = &dc->chan;
-+	dc->controller.num_chans = 1;
-+	dc->controller.txdone_irq = true;
-+	dc->controller.of_xlate = apple_dockchannel_of_xlate;
-+
-+	ret = devm_mbox_controller_register(dev, &dc->controller);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to register mailbox\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id apple_dockchannel_of_match[] = {
-+	{ .compatible = "apple,t8112-dockchannel" },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(of, apple_dockchannel_of_match);
-+
-+static struct platform_driver apple_dockchannel_driver = {
-+	.driver = {
-+		.name = "apple-dockchannel",
-+		.of_match_table = apple_dockchannel_of_match,
-+	},
-+	.probe = apple_dockchannel_probe,
-+};
-+module_platform_driver(apple_dockchannel_driver);
-+
-+MODULE_DESCRIPTION("Apple DockChannel mailbox controller");
-+MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
-+MODULE_AUTHOR("Michael Reeves <michael.reeves077@gmail.com>");
-+MODULE_LICENSE("Dual MIT/GPL");
-diff --git a/include/linux/mailbox/apple-dockchannel.h b/include/linux/mailbox/apple-dockchannel.h
-new file mode 100644
-index 000000000000..4a54b594d5ac
---- /dev/null
-+++ b/include/linux/mailbox/apple-dockchannel.h
-@@ -0,0 +1,31 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+/*
-+ * Apple DockChannel mailbox message format.
-+ *
-+ * Copyright The Asahi Linux Contributors
-+ */
-+
-+#ifndef _LINUX_MAILBOX_APPLE_DOCKCHANNEL_H_
-+#define _LINUX_MAILBOX_APPLE_DOCKCHANNEL_H_
-+
-+#include <linux/types.h>
-+
-+#define APPLE_DOCKCHANNEL_FIFO_SIZE	0x800
-+
-+/**
-+ * struct apple_dockchannel_msg - DockChannel mailbox payload
-+ * @data: Pointer to the byte stream payload
-+ * @len: Number of payload bytes
-+ *
-+ * For TX, @data must remain valid until mbox_send_message() completes or the
-+ * client receives tx_done in non-blocking mode.
-+ *
-+ * For RX, @data is owned by the controller and is valid only for the duration
-+ * of the rx_callback.
-+ */
-+struct apple_dockchannel_msg {
-+	void *data;
-+	size_t len;
-+};
-+
-+#endif /* _LINUX_MAILBOX_APPLE_DOCKCHANNEL_H_ */
+ drivers/hid/hid-microsoft.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/hid/hid-microsoft.c b/drivers/hid/hid-microsoft.c
+index 226733718c48..69298911c94a 100644
+--- a/drivers/hid/hid-microsoft.c
++++ b/drivers/hid/hid-microsoft.c
+@@ -334,9 +334,6 @@ static int ms_input_configured(struct hid_device *hdev, struct hid_input *hidinp
+ 	if (!list_is_first(&hidinput->list, &hdev->inputs))
+ 		return 0;
+ 
+-	ms->hdev = hdev;
+-	INIT_WORK(&ms->ff_worker, ms_ff_worker);
+-
+ 	ms->output_report_dmabuf = devm_kzalloc_obj(&hdev->dev,
+ 						    struct xb1s_ff_report);
+ 	if (ms->output_report_dmabuf == NULL)
+@@ -357,6 +354,8 @@ static int ms_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		return -ENOMEM;
+ 
+ 	ms->quirks = quirks;
++	ms->hdev = hdev;
++	INIT_WORK(&ms->ff_worker, ms_ff_worker);
+ 
+ 	hid_set_drvdata(hdev, ms);
+ 
+@@ -372,17 +371,29 @@ static int ms_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		return ret;
+ 	}
+ 
+-	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT | ((quirks & MS_HIDINPUT) ?
+-				HID_CONNECT_HIDINPUT_FORCE : 0));
++	ret = hid_hw_start(hdev, 0);
+ 	if (ret) {
+ 		hid_err(hdev, "hw start failed\n");
+ 		return ret;
+ 	}
+ 
++	ret = hid_connect(hdev, HID_CONNECT_DEFAULT | ((quirks & MS_HIDINPUT) ?
++			  HID_CONNECT_HIDINPUT_FORCE : 0));
++	if (ret) {
++		disable_work_sync(&ms->ff_worker);
++		hid_hw_stop(hdev);
++		hid_err(hdev, "hw connect failed\n");
++		return ret;
++	}
++
+ 	return 0;
+ }
++
+ static void ms_remove(struct hid_device *hdev)
+ {
++	struct ms_data *ms = hid_get_drvdata(hdev);
++
++	disable_work_sync(&ms->ff_worker);
+ 	hid_hw_stop(hdev);
+ }
+ 
 -- 
-2.56.0
+2.43.0
+
 
 
