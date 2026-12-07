@@ -1,86 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640949;
-	b=vPPKw45yIFNspE+UZfJKa7PyDtI3/XurSmq2e3tktD1VVB5V9LAD6NigBaoE/HzLoe1J
-	 WlrD72V67ROEMy5SJPRuwG8NplIKqkYzDE4cndhh0aCMDkOmexokDeLuBdw1oKrDEsI29
-	 zVfvnQJ0hj/k92+L1gkur1ON/Zz4clJ0v5euAeOaDmvYyEg344auiVWc/W9tiy9iBGUly
-	 F9nTFagXShc7wVolOYf85XnE1bWgxTI2gEPUb5h5TwgN23cgjOJC7lKaPs31BpfrTjP2L
-	 DipQhTuZQzOI/LYbA2CUBvjpDeNsPZE+thFFAwl3rx9I/NsE5HVDkD82aOKidjhIa4w==
+	t=1796640996;
+	b=CFWywjj3zvfRkp2yXguQiZm/Mc8vZFSKSy3OKNG+uVVFeW4NRKI8EbV3PN4t6A1Afqw7
+	 SHCtEGhhWd9ra8mgpKUbLHMe4yy/vpZWnKfreuMVIVmb2Z3ekIGhArS81AQU8mCAkFcAI
+	 y42Me4cdrEfDL/dFGooUj8RyL2VVvlD8B4wErIRU+oYhtkhNNMKpY6k19vskAkTA2eUPO
+	 fryDL4reDGNfgbfdm+sv/41XLGccdLVkGzotZtqgVXOrpcwMhWO5Qgz9c04TVEOuRU3uf
+	 66Te7uy4EzQApWWojDsvjHDEpS3zH8zezHwi7pg+DO7kLn9nb0gN921MF5my/toK1dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640949;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
-	b=Mv3wA5pOQkn8dpQAuwSHhDKE9lXjrsnWso98NQwvP2FizZOgzdKljae5cV15Kkmhkfm8
-	 zhq8IBBYUHtxxelchqTdDY6/z3+zf1rKPTv9kFdTmua5u1U2D43wEisddYoAe7j5aqhiu
-	 O7Eq9HlBA5gqtdPfTZtXv6kUOLNHaeVndkVhqDykisT6S5FU1K/rWem/B/Tw6WPamVXce
-	 I+7+TwKVWxPUOED1EjqNlrbmCzp5hsNHd+lYa8NbOHJZNIm64FlTihd9RMo5L3cHEmurc
-	 jPB5rY6PXls4nzZB21Ikt+FgagjHdJRvqN3ojZ1a1QRWk8XRm6zfcyBlf46YR5HyU6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=E/b7hZQiLoM4OIYJvmkf/aswbpZMA+DNBOC+o/yiVw8=;
+	b=YWV/iQF9+6AeYEtKMc+uI4g2EqxChHWWZe0AwJP6Zrd+dDfTn35JsRirBstezsK1ZxiU
+	 V6yQ20+QLUQZHiXOnCeDPbYtlcIZRSR4c6t52jwQpRnRDF4nEYS5RUgmj5m+QAn1UGxJL
+	 WMrPtsZfqM710bvdXROlgv9fWnwgzyi/RVIGuv1MXDaqqVpJRhjqjNrJhVAGOa1Q9l31Z
+	 SNKgnUwdgCxRS5UJlIV87NFtS7PhOuBh90ijnq2wHGFZpXjy9Wm3pSppKCBd9hd4/JTog
+	 u8y92UMU5EPxRaVcDjdn182tVang6kpywYhmiTnc5K09kEvZwtIZI3JTvNcP4a1t4BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oC79F9M9;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C212606A31D;
-	Mon,  7 Dec 2026 10:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D485606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D485606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmDulwX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8381F0093B;
-	Mon,  7 Dec 2026 10:55:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640948;
-	bh=TbDMllwuwhvLcARsTo5uZZH0Gr5tNOS9LNzJ4PjNpUQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=LTmDulwXzMSEC4ZPBUPK8aioFmIaqRSYYXt4B8mYNxdnst5FBL2zJcG9p/7ly+vOU
-	 daWW6SXaBbAETlzEJ2GaD5ReW3GN0LCa4n9oJ1JusTvLUtSdDUhjOFULkFXuRnqXic
-	 3WSksTbR8eJXAzcvrEdOAbcO2zTw41lnf2hjVZRoTyWhnmX/axiloLQUwcbs0G7KWU
-	 t6uhJlMoIUwoKIivBprOjdcNkuq8N+CuYA9QdSJtNYT/5OFxHsMe3eqSQWySzDjYiY
-	 1VsiL+pR6XUPfMs0JMHvn6Fk6dbGhaaor/p5jE9ir3Yw4DLYt9oo9Gjhl/4Bj9NyS8
-	 b6bLMHbIJbEKA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Wilcox <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
- <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
- Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
- Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
- Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
- Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
- Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
- <arve@android.com>, Todd Kjos
- <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
- <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
- <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Jens Axboe
- <axboe@kernel.dk>
-Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
-In-Reply-To: <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
- <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
- <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
- <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
- <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
- <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
- <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
- <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
- <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
- <879166BB-179A-412E-99C9-A3570DFA6890@nvidia.com>
- <875wx96uwq.fsf@t14s.mail-host-address-is-not-set>
- <410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org>
-Date: Mon, 07 Dec 2026 11:55:31 +0100
-Message-ID: <87cxrd5pi4.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oC79F9M9
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386d1859e1cso3081262eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:56:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796640996; x=1797245796; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E/b7hZQiLoM4OIYJvmkf/aswbpZMA+DNBOC+o/yiVw8=;
+        b=oC79F9M93hwwY/VhjtkFbgi8TAa7jTGVtVQk1q1Gr5P9jy7z7/E2NdzDf1U4qRIyGR
+         n5aQaOIL7fmCmYRK1HUGWCPu9cNAmspQpeJ8wAtjDNngAFII+djMMnKl8/X5HoHFE3+H
+         NcsxhJE1Mxzu5L5rl9QoZMMjNKKaV6gKlQRYw1X/8wfus19Qk2YKN/n3SQUa7ypE6+XU
+         6OfxsoZn50gdVN6HWaiNoJ/EbuX07Wi/PCEwH6M/Y0iz+pRg7vLuxEQQM+oEECIuhS6m
+         Pj/raGoq79gsLYZzUK+70mROCMMbE8mu2OEDhHRtXEYcIT/yPlqIhs8fDpiz1a96g5dG
+         +2nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796640996; x=1797245796;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E/b7hZQiLoM4OIYJvmkf/aswbpZMA+DNBOC+o/yiVw8=;
+        b=WqxRa/fqTJIhLtYZK90OZii28j3gyTIid2s0ZY1tcDnXzkdsg4DnU8eIRMbc794KwD
+         DmTCF5rykCxDwpaOZjpEVbTotwFneGmc0Paz5UjTCzJR4lfQkCsXneg6Os2g41mRUiXi
+         z6zRIjXYl+kULAIcDvrVeW6bx2m85/tEHErl5V0mcnN+vpZhHarOCIJbE7G5XkZnYL5n
+         E5j8Jb8nBop0J6xSoRAb8ghNeEzhSWRegVNRtyyEo+6VxJANpH0j0gH0fUUNyAlxZHhn
+         ZeLKZnzsV8fFb5fmyuKEgvUD2115JZYDhMHVWJq9sjvxWEtiaXhDLN2kM1z/OjZdB1h4
+         6++g==
+X-Forwarded-Encrypted: i=1; AL+hErFgMSGzl0fFGxQ9VISK9uRtcNVz7OvMCWjGOXupAbPwnXtllJIppHJX/RRMHiEmJghc1SzS7RHH9HkUUQU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjrFKxLeWDCuha+B1GaA5vf+Fv1rhQJBJpnZOeBGyJyXG3CAA/
+	JZJOEgqNnN+fTIDP4TJykjrXSGXLMy81GCOJeBe+AI9RYTpD+2cf/tw9
+X-Gm-Gg: AZFdTZeE9U2zVkHb4MTcxrTirFOjL+mbq7UIYqwTgwVIoRygHZigY1RkwABsYppM7ZN
+	AlSc/qcD8R8GhlaTRY5OvwA+70h35knN4husGErTKKqDxBUO3wQd6wb5sss4u76aQkPuGRnI1lE
+	ebr1cafTfGv7qxLRheMpcJXhmyuwppmX+8NRNrM33i0j30YSsuRHRiPDdGYcvGq/GP3pSVuFZuC
+	OiVaufRTi4PfVICwYetjM+hjHjj6zDoJqoFoy3QZutm9a8ZI4doWzpzGGVo5O9+cAisvktWBaHf
+	f8xscHqH2iTKGOzQpl/Jcwo5XZ3+a5b8FjeyCbLa1zJpHIVINBdmjEJLHgGaOC3jEOwDanX9tG3
+	oxsGVizZwfbD2LYopJbHX144la0gh1EUInBjIM1F377Hsb3D13lxKkTwh6oAm3a1iUCc7X3mkte
+	2AaVpsGhYLigTLaV+5M4n6NS/J8Ca+fjOoD6pSMOwZziW52WIGY4L94xk8Fz0WRSmFA9OA+yLiI
+	QXkk9qe0eAqL+NX+5uAmkcQQXh4w3VTv/ZLIvyxJbEcju9Pz6LFplavRk12Wi3/95kgSJ4l0e+o
+	US/ofawHr09l7Byhpr75bcp1KIpkItKxpxFbBrj0RvsVo4U7l8FAC+xb09HXwQus3K+FZYeBPm9
+	0RBw=
+X-Received: by 2002:a05:693c:2d8a:b0:386:ebd4:c0e4 with SMTP id 5a478bee46e88-38742d7ff8fmr18542872eec.16.1796640995579;
+        Mon, 07 Dec 2026 02:56:35 -0800 (PST)
+Received: from ThanhNguyxn ([2001:ee0:4101:4a8f:64ca:555:3797:7f8a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm42045880eec.1.2026.12.07.02.56.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:56:35 -0800 (PST)
+From: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
+To: Ian Abbott <abbotti@mev.co.uk>,
+	H Hartley Sweeten <hsweeten@visionengravers.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org,
+	syzbot+516526e174b85b412d92@syzkaller.appspotmail.com,
+	Thanh Nguyen <thanhnguyentuan2007@gmail.com>
+Subject: [PATCH v2] comedi: comedi_parport: reject per-CPU IRQs in parport_attach()
+Date: Mon,  7 Dec 2026 05:56:25 -0500
+Message-ID: <20261207105625.639-1-thanhnguyentuan2007@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,66 +98,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-"David Hildenbrand (Arm)" <david@kernel.org> writes:
+parport_attach() accepts a user-supplied IRQ number in the legacy ISA
+range 1..15 from COMEDI_DEVCONFIG (it->options[1]) and passes it
+directly to request_irq().
 
-> On 12/4/26 14:24, Andreas Hindborg wrote:
->> Zi Yan <ziy@nvidia.com> writes:
->>=20
->> <cut>
->>=20
->>>>
->>>> If this is the wrong approach, I can just as well use the refcounted
->>>> page underneath. I picked the frozen one because of Willy's suggestion
->>>> on an earlier version of this series.
->>>>
->>>
->>> I talked to willy and David in today=E2=80=99s THP cabal meeting about =
-this.
->>> The consensus is that in the memdesc world, refcount should be only
->>> used by userspace memory like anon folio and pagecache folio and
->>> other kernel and driver allocations do not need it, unless there
->>> is something special. But we are not there yet.
->>>
->>> To get to the memdesc world, we need to understand why drivers want
->>> to use alloc_pages() instead of kmalloc(). kmalloc() can return
->>> up to MAX_PAGE_ORDER memory, the same as alloc_pages(). And why
->>> Rust chooses Page as a data access abstraction? Maybe we should
->>> discuss this in LSFMM.
->>=20
->> The concrete reason for rnull to use page allocation rather than kmalloc
->> and friends, is that this is what C null_blk does. rnull is a reference
->> Rust implementation of null_blk, meant to facilitate an apples to apples
->> comparison between the same functionality implemented in two different
->> languages. If we use backing memory allocated via a different allocator,
->> the comparison becomes less useful.
->
-> We don't want people to work on raw pages, especially not in new driver c=
-ode.
->
-> At some point pages will stop having a refcount and other fields. Anybody=
- that
-> needs metadata assigned to a page frame then needs to use a proper memdesc
-> (folio, ptdesc etc).
->
-> We'll have plenty of stuff to do to clean up all the C side of things alr=
-eady,
-> we certainly don't want to clean up the rust side as well "just because C=
- also
-> did it".
+Because CONFIG_COMEDI_PARPORT only depends on HAS_IOPORT, it can be
+enabled on non-ISA architectures such as RISC-V where virtual IRQ
+numbers 1..15 may be mapped to per-CPU interrupts (IRQ_PER_CPU /
+IRQ_PER_CPU_DEVID). Calling request_irq() on an IRQ_PER_CPU_DEVID
+interrupt triggers WARN_ON(irq_settings_is_per_cpu_devid(desc)) in
+request_threaded_irq() and returns -EINVAL, and a parallel port can
+never legitimately use a per-CPU interrupt.
 
-I understand. It's not "just because" though. It is there to facilitate
-a comparison. If I deviate from the C driver and the rust driver ends up
-being slower (or faster), I'm never going to hear the end of it. Thus, I
-want to keep the two implementations as close to each other as possible.
+Skip requesting the interrupt when irq_is_percpu() or
+irq_is_percpu_devid() is true, so the device still attaches without
+interrupt support as it does when request_irq() fails.
 
-But looking at this from a different angle, given what you wrote, would
-you say that changing the C null_blk from using direct page allocation
-to using kmalloc or vmalloc is due?
+Reported-by: syzbot+516526e174b85b412d92@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=516526e174b85b412d92
+Fixes: 241ab6ad7108 ("Staging: comedi: add comedi_parport driver")
+Signed-off-by: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
+---
+Changes in v2:
+- Also reject IRQs with irq_is_percpu() set as suggested by Ian Abbott.
+  irq_set_percpu_devid_flags() sets both IRQ_PER_CPU and IRQ_PER_CPU_DEVID,
+  while some legacy per-CPU interrupts only set IRQ_PER_CPU; checking both
+  rejects all per-CPU interrupts.
+- Kept the 1..15 ISA range check from commit 790ea6844593 ("comedi:
+  comedi_parport: validate the IRQ supplied by userspace"), which prevents
+  claiming dynamically mapped PCI/IO-APIC GSIs (>= 16) whose descriptors
+  can be freed while the handler is still attached.
 
-Best regards,
-Andreas Hindborg
+ drivers/comedi/drivers/comedi_parport.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/comedi/drivers/comedi_parport.c b/drivers/comedi/drivers/comedi_parport.c
+index 94284ff15..c631d834b 100644
+--- a/drivers/comedi/drivers/comedi_parport.c
++++ b/drivers/comedi/drivers/comedi_parport.c
+@@ -57,6 +57,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/interrupt.h>
++#include <linux/irq.h>
+ #include <linux/comedi/comedidev.h>
+ 
+ /*
+@@ -244,7 +245,9 @@ static int parport_attach(struct comedi_device *dev,
+ 	outb(0, dev->iobase + PARPORT_CTRL_REG);
+ 
+ 	/* only ISA interrupts are valid on a parallel port */
+-	if (it->options[1] >= 1 && it->options[1] <= 15) {
++	if (it->options[1] >= 1 && it->options[1] <= 15 &&
++	    !irq_is_percpu(it->options[1]) &&
++	    !irq_is_percpu_devid(it->options[1])) {
+ 		ret = request_irq(it->options[1], parport_interrupt, 0,
+ 				  dev->board_name, dev);
+ 		if (ret == 0)
+-- 
+2.56.1
 
