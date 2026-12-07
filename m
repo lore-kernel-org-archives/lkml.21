@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672144;
-	b=oWWG7f+dV1FQQPgRrqfIhpm0m3TOKbwRC4jjOM09Cq1VV7Ij9NFDkjSn8VLJxMtQMZY/
-	 wprPH4miUcDHVjowWbScnmw+uxQ2/ghPVf3Z1oAH1Wx47SP8/s/CiFYUmxAsWlCh+23UM
-	 Yx9Bjwt41D4hgfKP1OKks3oSmH/KIv8sIPrnJWxxESOW22+h6rnlWd3YHISxvaupXSB6n
-	 axsX5Hj69CYH9RYrmU36eIX7AQzkTlNc/S0Tn2M2Ew9JeCIPJ6ZxZR+sAUALcsL6e3CJp
-	 Wo1QG22cXM7Taj20K4Og8lXOpytI+/yO4uJ8az/vr+UvijN7rDUS8LoTl6t9ZPx1Xkw==
+	t=1796672153;
+	b=ODlv8bbpnx+yLqzmjqx+cJyEgjc7uNv2DqWD7VwX3zjlX5E848PSPl+r1waH+EXus8sx
+	 AW6QXyzdv4UtHzAfivhMMr2VpYqXg5bHXlxL9qiCfGpaKz/pPJqz80GNQ0mPnR30hco1V
+	 1fGcXbwbhHUk7+IePN1dz9GXAttEjZv8h4cvukUcNqrqW5M0EP8ZrVCJLng6rK2H3TLMp
+	 od9j+wGbOpQ31impaiv0rHq0jGVaMkjMQVUXkoDiSADl7VNk7knns7wJaWdDX++fGouPw
+	 0YEPI58e3YCCY30IpztEb4lEq3r2itlvB9tbhBGLny0v+8Q/yDIVTbmKpSgLmlL/6Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672144;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
-	b=csYoQ3fMJ65o2Z+n1UuIlKcfTAAixCUd4H7yfC8SbBsdrKiyArPzlTzT8X09Rkq/X84H
-	 c/zNT445VDeej7Qc8d/60mwQRVpsU3ULNHRRQ2ajPh1UrVHLy/jrXXlaAtyoV5DHn77Hr
-	 pfnWfTMZ600Op+kv0C3yPWXSqnZiYkwAUCtg/ruuztzzMCPWROpIBza4S1X3vC78cFQsS
-	 wUfVaH3k7PLJghVpvguyS3r+YskP1sE/lYcXY/OqOuN2tO7mYVTzN2LiLNaEW+36TivG/
-	 BTd0mQlJM4nH/93xjl2TbnTPp4xHEcEakxwvJEVSYco2MQptjRdW3Z+FGuJrcMFsjrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672153;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=dFkl2bO5QU5V+FD6Z9pSPKcDm8KGeUcB6UUIQBpWR28=;
+	b=MeUZkK2IvLjs5F37bCPIr1ACGpTpSkZQT3OjxIUOlQ9bUiDuB5darT+iNlN/+xJwJhi8
+	 heMzeCV3MTZa387hJYm+oTd/cxPMbot2xScazh40Q7DA90WxnoTqSFlwJzJxHUlvX90e/
+	 ijiX9DlWiebPP9zKH9fJgNUjlgicMLobklu5EY8SwCkax/NOgv9XPmWavb3vPBcJt1W1b
+	 dp6Hl3+w9VISJ3nzo5SSUdiK9yrFSGrbUBwbrGiCIdcryC+i3kIwOKFI3aLSjzYOmHlDg
+	 sOD8XDjGAeaTo54FYW9k56eweEPlJrpt1cTT2HYy3ONuCPgprbwP1OtrdcnDOTRWaZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ju4uTv6g;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=dn+6MofV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pVLcAU1N;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A05A606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:35:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A05A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CC0606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CC0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ju4uTv6g
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71af0656bedso2091703eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:35:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672143; x=1797276943; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
-        b=Ju4uTv6g7IAxKdhVY0BNoTIgjeIVG260GTrNCEvaYYglA24Ww/MwpNdT6U+1EJ9+vm
-         J80RP0+Hh8FHUq3KF2wlDwRGEyU/gsymxN2cVYadIgYtYf/Hh1XqvsT0OfRWMUCh3SfA
-         U3y290ohym3oGGcpO6Q2Xv5GSKARYj21SYkwDXmu3DAnxrlR8+S54LA6NaN+AUZ02Xp7
-         OXt6HEKSQJLSYTnwle8/hNLj7FVvWYhXbNlw+EiS1H94p/fNsjLCMSE7TmSMwlhSvlEm
-         MAAKQpkaY5An+f3SUyR9QpaADYAX9hXAurwu5vKqW49M675Ev9JOXd+nFORB0m54tRYq
-         97iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672143; x=1797276943;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
-        b=H3ymyjOilpgeHoRTIi56hVQ0O8A68IIUt9q34wF+nf3Cn0Yhp9GerMV9MBLRn84AkA
-         RJ/qgNgutqYiURQIDMRyOusu6t1DDLEFidVhs5kXDVcUys4hFTDWVIG1MLYXmq2MY4cD
-         kaDOTj6sGEzc9IYW31qniBfDzPIvmdmFquou8wirj1wBK3jnru3Oj5ZN4O6ZwI/+P1Gp
-         jRWXaVp3I1bW8amjlgjxeB0gWlw5rafUqQeQu0Xj+SrAL9Fi+GCxDfy6y9ASfXgDg/wj
-         W+NkI1CTHePoLupqpxtG0+8MBdDZTmDwZM2RAFzQPvUfgt06QNfNmDhpGP3CwR4BHAbp
-         Kddw==
-X-Forwarded-Encrypted: i=1; AL+hErGL9aKHVuK7NBv0v3kz5nP17abime6QE/0lCjJdm2yVv+hF3y64XtUUYOQqvrLKm6ycXzQ9G6SUrFuLf4Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9O7WjQCCEeSb5j2gfrnF/nx4Zfvrv8w8MSnun+2Ey8YAjZV/GZ
-	tQl23mixyQ8q95DetepQ/h06wQKHwDuGA2RlI3/+G9SgA1hJHiS9NgAOPbC7ixGj5EA=
-X-Gm-Gg: AZFdTZfhnQMSUhks+U2LPFAwBuunLw8QYG6qhEalt9f19EENysum5H3HIwCBsVU2QEG
-	NvT4NbSYsFO/QJZ/8Vabh01Ugu8nP2Fe9nShgSBWS4cQXyWoPOHWHjMC5ftNROblNRZPYtYZDPP
-	eSSKaI+cNcmTnCQqlOO3n2eIUyCoqNP75Ei2PDiE2Lf3TMileObb1GdrtalU/qbjZ1tpNPDZHRw
-	TC/gkM2sQcKN6e49/HysmyfBflfSIE5cCSZ5BIpCCPeJizEMZxBHXwYmrFDY8COfcRsQlhmFyi/
-	CpMH8QWbCBtHQQIG0SAowe6f4Js8+m7YvNZiMkCYvhsmS5ewehcJ4hKEmt3llWrONJ6idNmqsBX
-	77yVHQ17G0dA1ywDyM9nzB31a8j/nO4Y+xgPdvW6qeyj+DShbaxEtuMNdgODVR9vR3I3UbP9Bpg
-	5wRltjcNYWYmO5H2StYH4024DdwiQYflNDRALL6t4D91Mub0RY2yhdhOla5c28EIzSzqMrqz/1P
-	IpJq5gnaoq1mU5aah7nOLseNSMiTAic/hm5wp4PiXrAMvlWcqXkK8bI0Tv39FgT40ko1yId/Cor
-	8sOdD4n8E16osV4Goz2uHsPVCOif4fJ+mqBVq8nqOp8+rISWMHyP5M42QmMsc+0sM8NlD7GhPfv
-	qPVI0IyGPrVQ7JOL0foDAoYP21EQ6803APXniW9TiOL1lwTEpLaXaDS5NrCr3EzlogvahIh2wlt
-	Mpxz0ZhlhfutemwAax0oHLhX/HWls60HFyng3Js2xObmZ/PzgOVfEP8VI=
-X-Received: by 2002:a05:6820:1611:b0:6f8:2346:cd8e with SMTP id 006d021491bc7-71bf20a9580mr9434484eaf.80.1796672143000;
-        Mon, 07 Dec 2026 11:35:43 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm11858944a34.16.2026.12.07.11.35.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:35:42 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 12:35:37 -0700
-Subject: [PATCH net v6] net: stmmac: preserve RX checksum capability when
- offload is disabled
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=dn+6MofV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pVLcAU1N
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id DC3237A02DB
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:35:51 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 14:35:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796672151;
+	 x=1796758551; bh=dFkl2bO5QU5V+FD6Z9pSPKcDm8KGeUcB6UUIQBpWR28=; b=
+	dn+6MofVFrNCTdpvZ6pKVNG7+wTX6/Z7GK8KBPkJye0xh3DblOE3PGVT8UaJc6V4
+	X5vnQqzCHqiLaF9/qQgD5lFsLutG7ZAZkemiznoARlUXTUU7cEKAKeiF/A4/D7pu
+	j28pKzp80b6XJAHDYIH6cLVU20Xal50BoKd9MIqgL32W392P3zE3j1/pTQFsaTym
+	rXJiO2oSONO7ZAAagMyACSKqNoOj3SvP4dYZlKai3tSG/GbjP7eJAOxM5OsGgsrq
+	Br/hvqeaBTQKgWjMjFLfThNy3PIJ/N/aNBopCZ46vaBEm8gHLSqVD5/1o9t1rYuN
+	wwurb1XldDP2HcJdTml0Og==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796672151; x=
+	1796758551; bh=dFkl2bO5QU5V+FD6Z9pSPKcDm8KGeUcB6UUIQBpWR28=; b=p
+	VLcAU1NRo76gXa7oJdMbJIt/xCjGG9U8lZtkJ3kB/Vx78ohOWhr8FKCBbybCXvQq
+	EANQ6A0oq8jLbes/8QkVSMY8hxoA+qPED1ykFirNfgWvkkSj1f81qk+W2GHdl5c4
+	h9K0+sFEIQzlcG511IggdRRjrKxRZPBUfWwUjoKQm0tBmUFDeeG7GasBjIWayKba
+	L+U8nD/p45oi5xqFJqexr3SL2MLjEOzsjsJvL/3O1F4H9E2HlrssYv3kVmY8cGCR
+	voS0Sndqcfrq2W3De/dT4p7K0vUUaHZtjnjJ0cdTcx+CRttn3V7GxZ1GNZJ8aD0y
+	7phNe4O7qd3Cgqt6rZ1Ew==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796672151; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:lT4Ruh9RPbHb6srkW1792NzX4MXC98sn76lr7sDcc1pEI5N
+	YgxJeCwt6BKMjR81E/D9DWoheu0HYmdD3qDWcXF14vKhbCTEABSqFjA2Ht5wNs9j
+	som5Ea4xLeVKcG4kwYE0joGijomTHa9TMoqSpxdi2EmZ9Tuy0P3Y8QgvdAvmFVJV
+	FPtgyu4bNSItoH0cu/XtThXorFOautKEfa3gMYtbkGYV1hQ+rEU0t0l9O3MpZiSl
+	q5neCbaeE+p+813RViV+0JrlNzRt9UHsmIFPUt3UnACcZrUUIUG0rKAr0JS9nE4Q
+	qHjUowdBMeyr9l1PUCltH0DcrXBW2tNP09yh5xw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:MnaJzkC/J2t7YId6YbAQnHh2Zm1kJ3SqQUnX8V8n1Lc=:/OgBx3v6j0jaWxy1TVQmsUwIOQSRZndgqOYlmIL45HY=;
+X-ME-Sender: <xms:lwoXazTIVg8zrJ7yZrdpYBlVOZt2XyOp3RlSkTNTazUhFwr5pe9VyQ>
+    <xme:lwoXa_nJUAOwruSiKpNf-aaQL2QOJhjyl9v6g03lBVXdWgv0sfTkepoD6YCQqxTnX
+    Ocv-q5NBrLKeUUCJTePv6MkL1T-0XqlpndZlS3h3raT-6eD42msWFY>
+X-ME-Proxy-Cause: dmFkZTGkUuD733gyeM71z31st4LC7MLIkcew0LPCP9XrORLmNpcjEoIL9I71nWnLXkmUIH
+    p/SdcApg5K+f33Tp1Kg3NjMCvDpJwvYNUXk42uSCOintqkZwBzMMCby/UkPaKIxpM0wSvI
+    62dNA0wJ+thoVAEvJWVoRngqAPBS1fxK/DPYd+RkAw8+KvKWZhs8LIJoRuNAyrT5CJWTOs
+    iZCsY0S3mQ2FMy/eBQP8Vz/AB/q2GN8IvOWhkaTH8GHma/u5EYIIjTGyFNPjgZsQaW50yK
+    GiYzqw4X8eCg4G+shsWfGq7pmEP6h/Pz2x3n85oqbAEVPZAVLJdelN+tmY94CEKTo34GSw
+    qCa8ijaKom5bpSqHPDPKeaadOZ55hJKIGlWNuBzR3XDUVIX9oFmIX0rrXXeXwPc9Txvqww
+    myfnxZzmH0EI7PMot8HqwWmj4pbbwrueoCm5SlXR7m5QWe3dRr4Q2mdQ03Nb1WvsPO9fRr
+    l4uAYkKUXvBNkC9oGbcg4Ncd1uxA2OAbq2ipjBzp7U6JRXh9FwiVZt/oV26ej73lAasYYg
+    BrJSQVKXQnzqFXhe4aXjXZSOZ6SCLWAzvvSl+Sr8c+a3J3K6eLs+Jc8wSCt9tScEGkMTCs
+    jtEI9u8mQ7oK5NbrKizpuUF6CPONa62FBnrd7fD3CHOkxpMORvo3hoH1Mtwg
+X-ME-Proxy: <xmx:lwoXa63rmbpPO1YAI2IHybfigd47Ok_yJJ9DVC9pMmCmP-US2M29ng>
+    <xmx:lwoXa1TXNMlkWIUydxrpg_-RJg9RrfWh7gEehtoao9VC6TcCkTYe8Q>
+    <xmx:lwoXa-fo3wcW6cknbimfAxWE9WENdQD7oeJaKsTBLs60MaK7VO14-g>
+    <xmx:lwoXa2c6Au-BQUPsi6iKKGWZVWctAkJnlNwUZNfROMSFwVNiiwqSiw>
+    <xmx:lwoXa7VxjPc-kfSO67OJnr1lIgyV7VNq27zmcy4pr-YiKnJ8UTv3db3d>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 2BE5E2C0008C; Mon,  7 Dec 2026 14:35:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,126 +115,309 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: A8oNAhoHgctk
+Date: Mon, 07 Dec 2026 14:35:31 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Rong Zhang" <i@rong.moe>, "Ike Panhc" <ikepanhc@gmail.com>,
+ "Derek J . Clark" <derekjohn.clark@gmail.com>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: "Punnay Sharma" <punnaysharma805@gmail.com>, Artem <temmi556@mail.ru>,
+ "Arnav Kapoor" <kapoorarnav43@gmail.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ linux-kernel@vger.kernel.org
+Message-Id: <879267c7-32de-414d-830e-29322b0d3962@app.fastmail.com>
+In-Reply-To: <20261205-ideapad-refine-kblc-v1-1-21a42513cae2@rong.moe>
+References: <20261205-ideapad-refine-kblc-v1-1-21a42513cae2@rong.moe>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Unify keyboard backlight handling
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XSzW4CIRAH8FcxnEsDLF/TU9+j6QHYQWm7ahfca
- Izv3nHtYeNJEy7A5PcnM5xZxbFgZW+rMxtxKrXstrSxLyuWNmG7Rl562jMllJVSGl4PcSiN1zY
- MIfHxyNMG03c9DDyFfYjlp7QTnyTHbK02znsAxUjbj5jLcU76YFts7PN2SN4XpnbNuJZtSm278
- TS/Z5Jz8dPRtCg/KJtDZz1EfF8Pofy8pt0wp05q6brHXUWuMJBBA6TO23u3W7hKPO521/cCytx
- 7kzsv7l29dNXjriY3OkUdyMqC6e9ds3Sf6K8h18QoA6BKEdLSvdzGOuLvgT5T+x94DBU53ZNPn
- 8to4XUPoLVy6JNzfeiFDSBs9kZGnaQz1GDCLn+1MVUqoQIAAA==
-X-Change-ID: 20261115-submit-stmmac-rx-checksum-capability-v1-ef6645788992
-To: netdev@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
 
-The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offload
-is enabled after programming the requested state. A zero return is
-therefore expected when hw->rx_csum is zero.
 
-stmmac_hw_setup() treats every zero return as a lack of hardware support
-and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
-then reopening the interface loses the saved capability. Subsequent
-attempts to enable offload are rejected by stmmac_fix_features(), which
-uses plat->rx_coe to filter NETIF_F_RXCSUM.
-
-Only clear the capability if offload was requested but could not be
-enabled. Keep calling rx_ipc when offload is disabled so that the hardware
-is still programmed with the requested state.
-
-Found while investigating RX checksum offload behavior on H616. Maxime
-Chevallier reproduced the capability loss on AgileX5, CycloneV and
-STM32MP1 and verified that this change fixes it.
-
-Fixes: d2afb5bdffde3 ("stmmac: fix the rx csum feature")
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes in v6:
-- Restore the v2 one-line fix, following Maxime's review.
-- Split live-enable failure handling into a separate net-next patch.
-- Remove the Sun8i prerequisite; the fix applies to net on its own.
-- Link to v5: https://patch.msgid.link/20261125-submit-stmmac-rx-checksum-capability-v1-v5-1-5bb1a9e2cb9c@gmail.com
-
-Changes in v5:
-- Base on posted Sun8i checksum-delivery v3 and retain its always-on
-  checker while adding the callback's enable argument.
-- Apply unrelated features in the same request when a live RX checksum
-  enable fails; report the active mask to ethtool.
-- Recheck a previously failed checker before RX starts. Recalculate
-  features only when the checker's availability changes.
-- When merging the RXALL series mentioned below, apply RXALL alongside
-  VLAN stripping even if RXCSUM is refused.
-- Link to v4: https://patch.msgid.link/20261122-submit-stmmac-rx-checksum-capability-v1-v4-1-b729bef2695d@gmail.com
-
-IPC readback confirms the register state, not whether frames already in
-the FIFO or ring were checked. The live NAPI and FIFO transition is
-unchanged.
-
-Changes in v4:
-- Repeat feature negotiation after a reset-time RX checksum retry fails,
-  so RXCSUM is masked before unrelated requested features are applied.
-- Link to v3: https://patch.msgid.link/20261120-submit-stmmac-rx-checksum-capability-v1-v3-1-e9e1fd85f380@gmail.com
-
-The sun8i checksum-delivery fix for net [0] renames the RX IPC callback.
-When merging, keep its new name and body, and add the bool enable
-argument from this patch. The RXALL series for net-next [1] also changes
-stmmac_set_features(); apply the RXALL setting after the RX checksum
-change succeeds.
-
-[0] https://lore.kernel.org/r/20261122-submit-sun8i-rx-features-v1-v2-1-24a2564f6edf@gmail.com/
-[1] https://lore.kernel.org/r/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com/
-
-Changes in v3:
-- Check a live enable before reporting hardware-verified checksums;
-  defer requests made while down to hardware setup.
-- Keep a failed enable from blocking unrelated feature changes and
-  recheck the saved request before RX starts on open and resume.
-- Pass the requested state directly to the MAC and document the
-  callback's return value.
-- Link to v2: https://patch.msgid.link/20261117-submit-stmmac-rx-checksum-capability-v1-v2-1-059f9499c386@gmail.com
-
-Changes in v2:
-- Correct the Fixes tag to reference the mainline commit.
-- Add Maxime Chevallier's Reviewed-by and Tested-by tags.
-- Include the discovery and hardware confirmation context.
-- Link to v1: https://patch.msgid.link/20261115-submit-stmmac-rx-checksum-capability-v1-v1-1-ea26fa3689be@gmail.com
----
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 39a65e9753ab..3a74f8d16b25 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -3738,7 +3738,7 @@ static int stmmac_hw_setup(struct net_device *dev)
- 	stmmac_safety_feat_configuration(priv);
- 
- 	ret = stmmac_rx_ipc(priv, priv->hw);
--	if (!ret) {
-+	if (priv->hw->rx_csum && !ret) {
- 		netdev_warn(priv->dev, "RX IPC Checksum Offload disabled\n");
- 		priv->plat->rx_coe = STMMAC_RX_COE_NONE;
- 		priv->hw->rx_csum = 0;
-
----
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
-change-id: 20261115-submit-stmmac-rx-checksum-capability-v1-ef6645788992
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
-
+On Fri, Dec 4, 2026, at 2:41 PM, Rong Zhang wrote:
+> There are multiple ACPI methods controlling the keyboard backlight:
+> HALS/SALS and KBLC. The former pair are legacy ones, while the latter is
+> present on modern models. Their divergences lead to inconvenience and
+> scattered code snippets.
+>
+> Collect most KBLC code snippets together into a new helper method called
+> ideapad_kbd_bl_kblc(). HALS/SALS ones are collected into
+> ideapad_kbd_bl_legacy(), which is called by the former to simulate KBLC.
+>
+> The KBLC code path is rewritten to transparently handle the type of
+> keyboard backlight, return value and success status.
+>
+> Also rename and rearrange the pre-existing macros for KBLC to improve
+> readability and consistency. Based on my analysis to the DSDT tables of
+> different devices, some bit fields are added or changed. Particularly,
+> BIT(0) means success, the type parameter takes 12 bits instead of 4, and
+> the value parameter takes 16 bits instead of 4.
+>
+> Since BIT(0) is now checked before returning from ideapad_kbd_bl_kblc(),
+> a QUERY_TYPE failure no longer prints a warning on devices with a
+> stubbed KBLC method, and the warning message itself now prints the
+> correct type (with only the relevant bit field).
+>
+> Reported-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+> Closes: https://msgid.link/20261126073107.765676-1-kapoorarnav43@gmail.com
+> Signed-off-by: Rong Zhang <i@rong.moe>
+> ---
+>  drivers/platform/x86/lenovo/ideapad-laptop.c | 165 ++++++++++++++++-----------
+>  1 file changed, 97 insertions(+), 68 deletions(-)
+>
+> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c 
+> b/drivers/platform/x86/lenovo/ideapad-laptop.c
+> index b225dfee18c5..a28e7f8dfb90 100644
+> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
+> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+> @@ -147,9 +147,11 @@ enum ymc_cmd {
+>  };
+> 
+>  /*
+> - * The enumeration has two purposes:
+> + * The enumeration has multiple purposes:
+>   *   - as an internal identifier for all known types of keyboard backlight
+> - *   - as a mandatory parameter of the KBLC command
+> + *   - as a mandatory parameter of the KBLC GET/SET command
+> + *   - (the latter two) as the return value of KBLC QUERY_TYPE command
+> + *   - as the max hardware brightness
+>   *
+>   * For each type, the hardware brightness values are defined as follows:
+>   * +--------------------------+----------+-----+------+------+
+> @@ -173,25 +175,27 @@ enum ymc_cmd {
+>   * | Write                    |      off | low | high |
+>   * +--------------------------+----------+-----+------+
+>   */
+> -enum {
+> +enum kbd_bl_type {
+>  	KBD_BL_STANDARD      = 1,
+>  	KBD_BL_TRISTATE      = 2,
+>  	KBD_BL_TRISTATE_AUTO = 3,
+>  };
+> 
+> +enum kbd_bl_op {
+> +	KBD_BL_OP_QUERY_TYPE		= 1,
+> +	KBD_BL_OP_GET_BRIGHTNESS	= 2,
+> +	KBD_BL_OP_SET_BRIGHTNESS	= 3,
+> +};
+> +
+> +#define KBD_BL_PARAM_VALUE	GENMASK(31, 16)
+> +#define KBD_BL_PARAM_TYPE	GENMASK(15, 4)
+> +#define KBD_BL_PARAM_OP		GENMASK(3, 0)
+> +
+> +#define KBD_BL_RETURN_VALUE	GENMASK(15, 1)
+> +#define KBD_BL_RETURN_SUCCESS	BIT(0)
+> +
+>  #define KBD_BL_AUTO_MODE_HW_BRIGHTNESS	3
+> 
+> -#define KBD_BL_QUERY_TYPE		0x1
+> -#define KBD_BL_TRISTATE_TYPE		0x5
+> -#define KBD_BL_TRISTATE_AUTO_TYPE	0x7
+> -
+> -#define KBD_BL_COMMAND_GET		0x2
+> -#define KBD_BL_COMMAND_SET		0x3
+> -#define KBD_BL_COMMAND_TYPE		GENMASK(7, 4)
+> -
+> -#define KBD_BL_GET_BRIGHTNESS		GENMASK(15, 1)
+> -#define KBD_BL_SET_BRIGHTNESS		GENMASK(19, 16)
+> -
+>  #define KBD_BL_KBLC_CHANGED_EVENT	12
+> 
+>  struct ideapad_dytc_priv {
+> @@ -240,7 +244,7 @@ struct ideapad_private {
+>  				  * >0: initializion finished
+>  				  * <0: unregisteration ongoing/finished
+>  				  */
+> -		int type;
+> +		enum kbd_bl_type type;
+>  		struct led_classdev led;
+>  		unsigned int last_hw_brightness;
+>  		struct mutex mutex; /* protects brightness tracking */
+> @@ -412,11 +416,6 @@ static int exec_sals(acpi_handle handle, unsigned long arg)
+>  	return exec_simple_method(handle, "SALS", arg);
+>  }
+> 
+> -static int exec_kblc(acpi_handle handle, unsigned long arg)
+> -{
+> -	return exec_simple_method(handle, "KBLC", arg);
+> -}
+> -
+>  static int eval_kblc(acpi_handle handle, unsigned long cmd, unsigned 
+> long *res)
+>  {
+>  	return eval_int_with_arg(handle, "KBLC", cmd, res);
+> @@ -1820,9 +1819,61 @@ static void 
+> ideapad_backlight_notify_brightness(struct ideapad_private *priv)
+>  /*
+>   * keyboard backlight
+>   */
+> -static int ideapad_kbd_bl_check_tristate(int type)
+> +static int ideapad_kbd_bl_legacy(struct ideapad_private *priv, enum 
+> kbd_bl_op op, u16 value)
+>  {
+> -	return (type == KBD_BL_TRISTATE) || (type == KBD_BL_TRISTATE_AUTO);
+> +	unsigned long res;
+> +	int ret;
+> +
+> +	switch (op) {
+> +	case KBD_BL_OP_SET_BRIGHTNESS:
+> +		return exec_sals(priv->adev->handle, value ? SALS_KBD_BL_ON : 
+> SALS_KBD_BL_OFF);
+> +	case KBD_BL_OP_GET_BRIGHTNESS:
+> +		ret = eval_hals(priv->adev->handle, &res);
+> +		return ret < 0 ? ret : test_bit(HALS_KBD_BL_STATE_BIT, &res);
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int ideapad_kbd_bl_kblc(struct ideapad_private *priv, enum 
+> kbd_bl_op op, u16 value)
+> +{
+> +	unsigned long cmd = 0, res;
+> +	int ret;
+> +
+> +	switch (op) {
+> +	case KBD_BL_OP_SET_BRIGHTNESS:
+> +		if (value > priv->kbd_bl.type)
+> +			return -EINVAL;
+> +
+> +		cmd |= FIELD_PREP(KBD_BL_PARAM_VALUE, value);
+> +		fallthrough;
+> +	case KBD_BL_OP_GET_BRIGHTNESS:
+> +		switch (priv->kbd_bl.type) {
+> +		case KBD_BL_TRISTATE:
+> +		case KBD_BL_TRISTATE_AUTO:
+> +			cmd |= FIELD_PREP(KBD_BL_PARAM_TYPE, priv->kbd_bl.type);
+> +			break;
+> +		case KBD_BL_STANDARD:
+> +			/* KBLC does not define KBD_BL_STANDARD, simulate it. */
+> +			return ideapad_kbd_bl_legacy(priv, op, value);
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +		fallthrough;
+> +	case KBD_BL_OP_QUERY_TYPE:
+> +		cmd |= FIELD_PREP(KBD_BL_PARAM_OP, op);
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	ret = eval_kblc(priv->adev->handle, cmd, &res);
+> +	if (ret < 0)
+> +		return ret;
+> +	if (!(FIELD_GET(KBD_BL_RETURN_SUCCESS, res)))
+> +		return -ENXIO;
+> +
+> +	return FIELD_GET(KBD_BL_RETURN_VALUE, res);
+>  }
+> 
+>  static int ideapad_kbd_bl_brightness_parse(struct ideapad_private 
+> *priv, unsigned int hw_brightness)
+> @@ -1844,26 +1895,7 @@ static int 
+> ideapad_kbd_bl_brightness_parse(struct ideapad_private *priv, unsigne
+> 
+>  static int ideapad_kbd_bl_hw_brightness_get(struct ideapad_private *priv)
+>  {
+> -	unsigned long value;
+> -	int err;
+> -
+> -	if (ideapad_kbd_bl_check_tristate(priv->kbd_bl.type)) {
+> -		err = eval_kblc(priv->adev->handle,
+> -				FIELD_PREP(KBD_BL_COMMAND_TYPE, priv->kbd_bl.type) |
+> -				KBD_BL_COMMAND_GET,
+> -				&value);
+> -
+> -		if (err)
+> -			return err;
+> -
+> -		return FIELD_GET(KBD_BL_GET_BRIGHTNESS, value);
+> -	}
+> -
+> -	err = eval_hals(priv->adev->handle, &value);
+> -	if (err)
+> -		return err;
+> -
+> -	return !!test_bit(HALS_KBD_BL_STATE_BIT, &value);
+> +	return ideapad_kbd_bl_kblc(priv, KBD_BL_OP_GET_BRIGHTNESS, 0);
+>  }
+> 
+>  static int ideapad_kbd_bl_brightness_get(struct ideapad_private *priv)
+> @@ -1886,23 +1918,13 @@ static enum led_brightness 
+> ideapad_kbd_bl_led_cdev_brightness_get(struct led_cla
+>  static int ideapad_kbd_bl_hw_brightness_set(struct ideapad_private 
+> *priv,
+>  					    unsigned int hw_brightness)
+>  {
+> -	unsigned long value;
+> -	int type = priv->kbd_bl.type;
+> -	int err;
+> +	int ret;
+> 
+>  	guard(mutex)(&priv->kbd_bl.mutex);
+> 
+> -	if (ideapad_kbd_bl_check_tristate(type)) {
+> -		value = FIELD_PREP(KBD_BL_SET_BRIGHTNESS, hw_brightness) |
+> -			FIELD_PREP(KBD_BL_COMMAND_TYPE, type) |
+> -			KBD_BL_COMMAND_SET;
+> -		err = exec_kblc(priv->adev->handle, value);
+> -	} else {
+> -		value = hw_brightness ? SALS_KBD_BL_ON : SALS_KBD_BL_OFF;
+> -		err = exec_sals(priv->adev->handle, value);
+> -	}
+> -	if (err)
+> -		return err;
+> +	ret = ideapad_kbd_bl_kblc(priv, KBD_BL_OP_SET_BRIGHTNESS, hw_brightness);
+> +	if (ret < 0)
+> +		return ret;
+> 
+>  	priv->kbd_bl.last_hw_brightness = hw_brightness;
+> 
+> @@ -2684,18 +2706,25 @@ static int ideapad_check_features(struct 
+> ideapad_private *priv)
+>  	}
+> 
+>  	if (acpi_has_method(handle, "KBLC")) {
+> -		if (!eval_kblc(priv->adev->handle, KBD_BL_QUERY_TYPE, &val)) {
+> -			if (val == KBD_BL_TRISTATE_TYPE) {
+> -				priv->features.kbd_bl = true;
+> -				priv->kbd_bl.type = KBD_BL_TRISTATE;
+> -			} else if (val == KBD_BL_TRISTATE_AUTO_TYPE) {
+> -				priv->features.kbd_bl = true;
+> -				priv->kbd_bl.type = KBD_BL_TRISTATE_AUTO;
+> -			} else {
+> -				dev_warn(&priv->platform_device->dev,
+> -					 "Unknown keyboard type: %lu",
+> -					 val);
+> -			}
+> +		int ret = ideapad_kbd_bl_kblc(priv, KBD_BL_OP_QUERY_TYPE, 0);
+> +
+> +		switch (ret) {
+> +		case KBD_BL_TRISTATE_AUTO:
+> +		case KBD_BL_TRISTATE:
+> +			priv->features.kbd_bl = true;
+> +			priv->kbd_bl.type = ret;
+> +			break;
+> +		/* KBLC does not define KBD_BL_STANDARD. */
+> +		default:
+> +			/*
+> +			 * Stubbed method. The device either has no keyboard
+> +			 * backlight or exposes it via a non-ACPI interface.
+> +			 */
+> +			if (ret < 0)
+> +				break;
+> +
+> +			dev_warn(&priv->platform_device->dev, "Unknown keyboard type: %d\n", ret);
+> +			break;
+>  		}
+>  	}
+> 
+>
+> ---
+> base-commit: fea9dfe6c4d93dc3f4b4b3534dc25bf283eaef08
+> change-id: ff0c0f96-ideapad-refine-kblc-b84742028289
+>
+This looks good to me.
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Mark
