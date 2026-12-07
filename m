@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644664;
-	b=Bn+ZRyvCqZQp7t6mX911p5gz0PtS+95O/CyPWJtE3LsV8YMcbG07hIjnW+c8fSf2PRCR
-	 AcfXHUalpbh/Y+Wo2NC0DHJFttbotsSfG2+RqodNq5Lf1uCF0KgCzY+s9Js60OEoxrOTf
-	 rshtucTxqUwCElg7CmCe1w4e8Jubs2KvlcbhZy9DEYzYynbNpgNvQor1rd1mtj3SMREnQ
-	 cODCWhKeEPAv5vn1fGteKl8ECf/mNV73F0XLS/EWZy+JNvXYc11yK4pqm5FuJBs+6bodb
-	 S110hc6BRpm09qX+rEHyon5kgQ/vahNEZeqXrEzRh79qEWgdf2/x/Mu9Q/6v5igz11Q==
+	t=1796644671;
+	b=5gixDDd1++Nu3fq36GhTZQrXAREOCrYY71RXeVJFxlYgx00RRboVHlQMwofhGffUmC3E
+	 2UgyKuN0wJVyhW25FKk8oz7pxdgGO6tEIVDvXkkEjd4i6x0K23rWNbuMWz0pJIW/hLqnC
+	 c6VhEDpXIfphFw+hodD1W9//n1wl09Hs+mk9AXzuPN2ad8Yau8aXpxdXOCGWCEF5ilEOv
+	 p3y3voSBEjvtfsku8Qv8QoLCBQcqcdUQePi9N9vz/at1Ns9ktkPuezHPouqudBXJpgX9W
+	 6wnnJtKWuSC+7/C/+K/tNc55XF0a07tF8WPvlbpsPM5gFzB8fRgAr078/0p90Ci9oYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644671;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pSQacAiY59x9kDUQaedYcDSng25wwkJyiJEwwjzmjTE=;
-	b=XpHwpYKwlquVIwhDj0CohTb7rUC+3Au9ee5ehgEvYP2pfdDdNIPN8bXx5/TR3mTT7Wgq
-	 uM0rcj/yfw7MWlgTmXTL30k8mkNP6+Py6bX6/wbZQ6EbZUtaprSOwBWXbU7k5XCfpZzxh
-	 i9/EDNofEOxTgXDbypSYZFWO7aduZStdqpYEgDKeOBdouX/md4E/rZcCEUbPDesKsgjMy
-	 aL3FgIS2So4Sl5wOkEJhEkcCjqYbvu9F5ws7GOZ38O2bBQzJS2IkWgV0fXAlwO4XYZ0Va
-	 SfxFQX4vL5mqePGeV4pvBtrjauc573xefiLSTW53ia1Gj+sp38HndlOYu+NnREA9iRg==
+	bh=Jciv6SXNcoFRT8aOM+/bzUVrw1TwbhNuVkXX5Z/NJUA=;
+	b=LldzHHCAyfoE79IhjBW6SYv+gteHQTg6eVOozfoGY33TkDTFVaGe6E98U7iRwW0uNww0
+	 CuHaeknyZA7Zs4AGUAvTdkhF7vshCw6O17q65ctoVPZY4RLTNTDCHm4sB1Hpq5+6YRiiT
+	 7WmaN4N64zCQe53VcvwYcZS8GRcnf4leJCUU1LD/0stsiAdIpHVtSKFM+A/RUlQM2eEZs
+	 jvJVbRiVNUyfuFI8YYbpCmLDzNrTGbWl1rpsHhZW6VtUUF2ABR6rN8jZhDa1Mq8uexZKH
+	 Uz2d/y47jCRCGxJ5mrggWbx/p2qKp7ibaMjQenk/g1nfdc5I760VGzKF1k06kCCyb4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KPfImdVr;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ho6iGWgs;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4AF606A685;
-	Mon,  7 Dec 2026 11:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4AF606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2008F60A2626;
+	Mon,  7 Dec 2026 11:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2008F60A2626
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KPfImdVr
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ho6iGWgs
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644656; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=pSQacAiY59x9kDUQaedYcDSng25wwkJyiJEwwjzmjTE=;
-	b=KPfImdVrf7Iiq5J8Sk6u2GcjHqS6ylX4ajrmZUvlQnHR+Ct5YzaOcfM8gJvjiRNmmtycToRXrWYpQEwP+T1UdF57MHKlC+kyxXZiEnluy6Esm/GNNlH3eLzSyQ1k9Zz3Hkptiyqi8Z4NoCkc25S33jZ6uE5eq1I56OYxCCgLfuI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVptx5_1796644654;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVptx5_1796644654 cluster:ay36)
+	t=1796644662; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Jciv6SXNcoFRT8aOM+/bzUVrw1TwbhNuVkXX5Z/NJUA=;
+	b=Ho6iGWgsYIfnfbcbqTWmu9ws6lTC23Shcw2eXx4s+XZZN5j+8tedlvyN5d6f4p1CdtKyKkMudXToraU9Y0D9rviSu/DtNcnztlmqZU2t9qz4RfcmAn1h8QtCb8PPXXlxZNGoTJamiQu4YLa0tPm8oFkeGdvl0ai3/0Z9zVY8nxc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R711e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpu0A_1796644658;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpu0A_1796644658 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:57:34 +0800
+          Mon, 07 Dec 2026 19:57:38 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 03/33] iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
-Date: Mon,  7 Dec 2026 19:56:21 +0800
-Message-ID: <20261207115651.989223-4-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 07/33] iommu/arm-smmu: implement iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:25 +0800
+Message-ID: <20261207115651.989223-8-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,85 +90,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement the new iova_to_phys_length callback in the ARM v7s backend.
-The mapping granularity is derived from the contiguous entry mask of
-the resolved level. The reported length is measured from @iova,
-including any offset of @iova within the contiguous entry, to the end
-of the entry, clamped to @last_iova. Only a single entry is reported,
-the IOMMU core code continues to accumulate on top of that.
+Migrate ARM SMMU to implement iova_to_phys_length, calling
+ops->iova_to_phys_length on the io-pgtable layer. Update qcom-debug
+caller accordingly.
 
-Failure to resolve a translation now returns PHYS_ADDR_MAX. The old
-arm_v7s_iova_to_phys is kept as a thin wrapper that calls the new
-function without a length request and converts PHYS_ADDR_MAX back to 0,
-preserving the historical return convention.
+Adapt to the new callback signature that takes the range end
+@last_iova: the length reported by the io-pgtable layer is measured
+from @iova to the end of the entry, clamped to @last_iova, and a
+failed translation now returns PHYS_ADDR_MAX instead of 0. The
+hardware translation path reports the conservative page size, the
+translation granule is not known there, and its software table walk
+fallback and the qcom-debug caller are converted to the new
+io-pgtable callback with no length request.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/io-pgtable-arm-v7s.c | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+ .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |  4 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu.c         | 38 ++++++++++++++-----
+ 2 files changed, 31 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
-index 1dbef8c55007..749549fa162b 100644
---- a/drivers/iommu/io-pgtable-arm-v7s.c
-+++ b/drivers/iommu/io-pgtable-arm-v7s.c
-@@ -641,8 +641,10 @@ static size_t arm_v7s_unmap_pages(struct io_pgtable_ops *ops, unsigned long iova
- 	return unmapped;
- }
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-debug.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-debug.c
+index 2225fc9c8c05..3c0b789e7767 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-debug.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom-debug.c
+@@ -414,7 +414,9 @@ irqreturn_t qcom_smmu_context_fault(int irq, void *dev)
+ 		return IRQ_HANDLED;
+ 	}
  
--static phys_addr_t arm_v7s_iova_to_phys(struct io_pgtable_ops *ops,
--					unsigned long iova)
-+static phys_addr_t arm_v7s_iova_to_phys_length(struct io_pgtable_ops *ops,
-+					       dma_addr_t iova,
-+					       dma_addr_t last_iova,
-+					       size_t *mapped_length)
- {
- 	struct arm_v7s_io_pgtable *data = io_pgtable_ops_to_data(ops);
- 	arm_v7s_iopte *ptep = data->pgd, pte;
-@@ -656,14 +658,35 @@ static phys_addr_t arm_v7s_iova_to_phys(struct io_pgtable_ops *ops,
- 	} while (ARM_V7S_PTE_IS_TABLE(pte, lvl));
+-	phys_soft = ops->iova_to_phys(ops, cfi.iova);
++	phys_soft = ops->iova_to_phys_length(ops, cfi.iova, cfi.iova, NULL);
++	if (phys_soft == PHYS_ADDR_MAX)
++		phys_soft = 0;
  
- 	if (!ARM_V7S_PTE_IS_VALID(pte))
+ 	tmp = report_iommu_fault(&smmu_domain->domain, NULL, cfi.iova,
+ 				 cfi.fsynr & ARM_SMMU_CB_FSYNR0_WNR ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ);
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index 8d50a4ad221d..c79ea9295a29 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1342,11 +1342,11 @@ static phys_addr_t arm_smmu_iova_to_phys_hard(struct iommu_domain *domain,
+ 	u64 phys;
+ 	unsigned long va, flags;
+ 	int ret, idx = cfg->cbndx;
+-	phys_addr_t addr = 0;
++	phys_addr_t addr = PHYS_ADDR_MAX;
+ 
+ 	ret = arm_smmu_rpm_get(smmu);
+ 	if (ret < 0)
 -		return 0;
 +		return PHYS_ADDR_MAX;
  
- 	mask = ARM_V7S_LVL_MASK(lvl);
- 	if (arm_v7s_pte_is_cont(pte, lvl))
- 		mask *= ARM_V7S_CONT_PAGES;
-+
-+	/*
-+	 * The contiguous entry mask derives the mapping granularity. Only a
-+	 * single entry is reported, the IOMMU core code continues to
-+	 * accumulate on top of that.
-+	 */
-+	if (mapped_length) {
-+		size_t entry_size = ~mask + 1UL;
-+		size_t len = entry_size - (iova & ~mask);
-+
-+		*mapped_length = min_t(size_t, len, last_iova - iova + 1);
-+	}
-+
- 	return iopte_to_paddr(pte, lvl, &data->iop.cfg) | (iova & ~mask);
+ 	spin_lock_irqsave(&smmu_domain->cb_lock, flags);
+ 	va = iova & ~0xfffUL;
+@@ -1363,7 +1363,7 @@ static phys_addr_t arm_smmu_iova_to_phys_hard(struct iommu_domain *domain,
+ 			"iova to phys timed out on %pad. Falling back to software table walk.\n",
+ 			&iova);
+ 		arm_smmu_rpm_put(smmu);
+-		return ops->iova_to_phys(ops, iova);
++		return ops->iova_to_phys_length(ops, iova, iova, NULL);
+ 	}
+ 
+ 	phys = arm_smmu_cb_readq(smmu, idx, ARM_SMMU_CB_PAR);
+@@ -1371,6 +1371,7 @@ static phys_addr_t arm_smmu_iova_to_phys_hard(struct iommu_domain *domain,
+ 	if (phys & ARM_SMMU_CB_PAR_F) {
+ 		dev_err(dev, "translation fault!\n");
+ 		dev_err(dev, "PAR = 0x%llx\n", phys);
++		addr = PHYS_ADDR_MAX;
+ 		goto out;
+ 	}
+ 
+@@ -1381,20 +1382,37 @@ static phys_addr_t arm_smmu_iova_to_phys_hard(struct iommu_domain *domain,
+ 	return addr;
  }
  
-+static phys_addr_t arm_v7s_iova_to_phys(struct io_pgtable_ops *ops,
-+					unsigned long iova)
-+{
-+	phys_addr_t phys = arm_v7s_iova_to_phys_length(ops, iova, iova, NULL);
-+
-+	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
-+}
-+
- static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
- 						void *cookie)
+-static phys_addr_t arm_smmu_iova_to_phys(struct iommu_domain *domain,
+-					dma_addr_t iova)
++static phys_addr_t arm_smmu_iova_to_phys_length(struct iommu_domain *domain,
++					dma_addr_t iova, dma_addr_t last_iova,
++					size_t *mapped_length)
  {
-@@ -714,6 +737,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
- 		.map_pages	= arm_v7s_map_pages,
- 		.unmap_pages	= arm_v7s_unmap_pages,
- 		.iova_to_phys	= arm_v7s_iova_to_phys,
-+		.iova_to_phys_length = arm_v7s_iova_to_phys_length,
- 	};
+ 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+ 	struct io_pgtable_ops *ops = smmu_domain->pgtbl_ops;
++	phys_addr_t phys;
  
- 	/* We have to do this early for __arm_v7s_alloc_table to work... */
+ 	if (!ops)
+-		return 0;
++		return PHYS_ADDR_MAX;
+ 
+ 	if (smmu_domain->smmu->features & ARM_SMMU_FEAT_TRANS_OPS &&
+-			smmu_domain->stage == ARM_SMMU_DOMAIN_S1)
+-		return arm_smmu_iova_to_phys_hard(domain, iova);
++			smmu_domain->stage == ARM_SMMU_DOMAIN_S1) {
++		phys = arm_smmu_iova_to_phys_hard(domain, iova);
++		if (phys == PHYS_ADDR_MAX)
++			return PHYS_ADDR_MAX;
++
++		/*
++		 * The hardware translation resolves a single 4KB page
++		 * and does not report the mapping granularity, report
++		 * the remaining bytes of the 4KB page clamped to
++		 * @last_iova.
++		 */
++		if (mapped_length)
++			*mapped_length = min_t(size_t,
++						SZ_4K - (iova & (SZ_4K - 1)),
++						last_iova - iova + 1);
++		return phys;
++	}
+ 
+-	return ops->iova_to_phys(ops, iova);
++	return ops->iova_to_phys_length(ops, iova, last_iova, mapped_length);
+ }
+ 
+ static bool arm_smmu_capable(struct device *dev, enum iommu_cap cap)
+@@ -1649,7 +1667,7 @@ static const struct iommu_ops arm_smmu_ops = {
+ 		.unmap_pages		= arm_smmu_unmap_pages,
+ 		.flush_iotlb_all	= arm_smmu_flush_iotlb_all,
+ 		.iotlb_sync		= arm_smmu_iotlb_sync,
+-		.iova_to_phys		= arm_smmu_iova_to_phys,
++		.iova_to_phys_length	= arm_smmu_iova_to_phys_length,
+ 		.set_pgtable_quirks	= arm_smmu_set_pgtable_quirks,
+ 		.free			= arm_smmu_domain_free,
+ 	}
 -- 
 2.43.7
 
