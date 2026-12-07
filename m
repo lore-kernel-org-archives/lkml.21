@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679788;
-	b=dp+YKti5m0Y0bP9c4gMAVcPNF3M3h1ELV+INcbK4LQyGVwfZXdTPUvEMicw7n1ZUowv7
-	 boajXUQ0wy8XBpF5oy3UZguK5A12yMET/Z9hugXmlWMPKOXaNyOVbWVp1fwA6ug3QEXg+
-	 KBGi+PCY5vMzFPKM9xb5PGwoeAgmEYHK1u8rom5bizMUnasRCUdB053UQVSJ0Xc7hm1OA
-	 BOSeUQ8Any61/AiknjTwQEDQM9r7ImUgPvMjA2+DSUx0hWJ5djVSyFWSeriyQVA+JFlO5
-	 LwISnK5Ml2mx8kprVzuR1W//3Bbhri247vmP/GeoDzk8sBp+JqzF5YQO8iGe65CKocg==
+	t=1796679815;
+	b=R0oXEEmazOuf7UefRxofOvdAkCRVvMkfuwT4f6f4qv+v7LUegxm4KPg3jYGZ0KtDjJxz
+	 jYYRK4TzD5IvnHis1PrUjrh97ruJixliNLxzP/PmGIq0w2p76imUpueMAvB04wpkiaNc9
+	 isJbn8gFvm1p6FPGzgY/xI5lEhcc161IWRGQN3FIocpEtKbaPofykbNY8nzLGoEffTJvy
+	 xzoVKMkSn1+M2hG7tKi6PRPwFUtC4h4oaRWSkrZZm6E5GYQ3nq8YJOAS9xtHYfWgN6vMy
+	 e5FYiRwmU3ARdhgE62U+9RvLvjVQdfudg7MLwsr7jchVYGhhTMWAtYEYoMTJeZxHNQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679788;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=Z12dhtYGn4SoKvGRIudwPJQYvdKAviUZmte3tifcr14TFwZHUQLYfV6icGg1KSKPyGTp
-	 6sfzVvAjwDTotL4Vp1MI5tVAlUXh4JMv+AyDeG32CriJCBRr5F/+hNL+iBeSmg7TyKCvG
-	 yKxL5PU9+iDtrdUWRee0LCP3UHXgLsnGlkcAoMlDMSTh1Ak+l/2Vawvxf6kXzNGGiGkV/
-	 TkDvchte+9bsfwFLWLNxmoxyMzeOpWH4/hnIoW0PieRC8NoaYQCOGwPIn+I52YSmRLDAG
-	 mN2CyET6P6NUnXFBs0C7nDFJqL+hOX0akDjH4LU5IV7TUs4BTJnzd1E0cEVgxz3uXEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679815;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wr1srrdo/pELH3zq75x7Xeyb58pGpHhvDZYIoWDuKsY=;
+	b=US5/elFO7fvVoiZKV9uoCsEnvNQwijXUY1SbKZOvU+piTIDHNaMabpynMXQaAHsRMviB
+	 FuQcxPE14PQX4BK6O2ohikeZ3GuTHd7HF0wLfOlcYjWY1om9Bn0zQ3OEQ8gxU/tz8Y08l
+	 cKP7XnUnpPKNvdVTel5/efC2gsUtl6kNjaCpqe4wZ1iauCXByRR58gD4FHYBL1IBhTkOi
+	 pxD/6dArLXMdBy5w6cgj1DAWSy7KYZuCRe+JP9WrFjYVqUf783hzlBlQyg9dLh2j5PsP2
+	 8a7Dvz9RTS1yVKwNkEbgCfmcu6yUi29EqXHJfCk4mPVcC+OzmQ8+CSWv4/NrkhRhsuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfw3YYdS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oexnfYRn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADA7606A335;
-	Mon,  7 Dec 2026 21:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840EA606A31D;
+	Mon,  7 Dec 2026 21:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfw3YYdS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62DDF1F00936;
-	Mon,  7 Dec 2026 21:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oexnfYRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EF1D1F00936;
+	Mon,  7 Dec 2026 21:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679787;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfw3YYdSMKyrpfCBiqmZgr6oLLeDYL+bUJjKRaxLgVGarD4HqQdsdEyGGsIpBXn6D
-	 fGd1exxt38n5nvenKHSePjmmPn980B2tbbYsSAK3yLF2i85tbe/TqbaLfc/FNnKmV8
-	 fT45RQYJKh6flPPU966gYH5gh6SfhFvKiGgRaK4cLEml8FyyhtYN4HUz2Ix9RuPq4u
-	 gUaYk7q/0IpKTok2FxB5rGFA881Bl67wpjNFh9+IA9sXG/gfcveeDNqlpdiZ+aex7k
-	 3x2PX0tjSKKnwmqKAkP+zkOXG8s1IafKgN7yR9rGrd2O7xeD7Ccu5kWKdu6w4tK6oL
-	 c/epzd9AkRRgA==
-From: netdev-bot+sinfo@kernel.org
-To: Xin Xie <xiexinet@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
- qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
- bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
- liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
- lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-Subject: Re: [PATCH net v11 0/3] net: hsr: fix super-packet forwarding
-Date: Mon, 07 Dec 2026 21:43:05 +0000
-Message-ID: <179667978591.3307.1766115082988706789@kernel.org>
-In-Reply-To: <20261207213652.1989-1-xiexinet@gmail.com>
-References: <20261207213652.1989-1-xiexinet@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796679815;
+	bh=wr1srrdo/pELH3zq75x7Xeyb58pGpHhvDZYIoWDuKsY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oexnfYRnZSAfkNZAc0F51UzWkGryZUcS0E5UWp9GFd9WLykabOrXCdd7AvxNoI+NZ
+	 ucjNu7KTt23ACwqTHqvqIXWM6t/+ddlxzOwFyN5G9LlD0ptUfSBEYCFJ7+jIIJoDhl
+	 D9cvKfvcoTqHSdd0VFKXI7qPuGZGynBqzB7fO4JSZ2/30L46ejJdO6+VBFzUD6t+vS
+	 vVowAgi3g1V1dXBc71mA2NReIBEX4v3QS4SIyl4IbJwtfLbuAn/D3PsLMXMKhcqmS6
+	 8BTY+gUE4dd0MWWgl6cBYgEhBUqZVXHgA5iTDw1ZuEDp1wJLJOLydVhmo3q8vF+wLA
+	 bCj2RwDChourw==
+Date: Mon, 7 Dec 2026 14:43:30 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] drm/msm: Use designated initializers for the map_ops
+ tables
+Message-ID: <20261207214330.GA1004164@ax162>
+References: <20261130141501.1793800-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,22 +63,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130141501.1793800-1-sashal@kernel.org>
 
-Hi!
+On Mon, Nov 30, 2026 at 09:15:00AM -0500, Sasha Levin wrote:
+> struct map_ops has only function pointers, so CONFIG_RANDSTRUCT
+> randomizes its layout and it can't be initialized positionally. Builds
+> with RANDSTRUCT fail on both tables:
+> 
+>   drivers/gpu/drm/msm/msm_iommu.c:228:2: error: a randomized struct can only be initialized with a designated initializer
+>   drivers/gpu/drm/msm/msm_iommu.c:762:2: error: a randomized struct can only be initialized with a designated initializer
+> 
+> allmodconfig selects RANDSTRUCT_FULL when the compiler supports it and
+> no Rust toolchain is available, so KernelCI's allmodconfig builds
+> fail too.
+> 
+> Use designated initializers.
+> 
+> Fixes: aa20cf2a2960 ("drm/msm: Extract out map/unmap helpers")
+> Fixes: 1600c10eeda0 ("drm/msm: Convert iommu map/unmap to helpers")
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261130033851.XvzzLGV5-lkp@intel.com/
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+This is still broken in -next, it would be great if this could be picked
+up soon.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+> ---
+> Built drivers/gpu/drm/msm/msm_iommu.o with clang 21, x86_64 allmodconfig and
+> CONFIG_RANDSTRUCT_FULL=y on top of msm-next: fails before, builds after.
+> 
+>  drivers/gpu/drm/msm/msm_iommu.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/msm/msm_iommu.c b/drivers/gpu/drm/msm/msm_iommu.c
+> index cc0856d4817d7..55655f25a1c75 100644
+> --- a/drivers/gpu/drm/msm/msm_iommu.c
+> +++ b/drivers/gpu/drm/msm/msm_iommu.c
+> @@ -225,7 +225,9 @@ __flush_pgtable(void *arg)
+>  }
+>  
+>  static const struct map_ops pgtable_ops = {
+> -	__unmap_pgtable, __map_pgtable, __flush_pgtable
+> +	.unmap = __unmap_pgtable,
+> +	.map = __map_pgtable,
+> +	.flush = __flush_pgtable,
+>  };
+>  
+>  static int msm_iommu_pagetable_unmap(struct msm_mmu *mmu, u64 iova, size_t size)
+> @@ -759,7 +761,9 @@ __flush_iommu(void *arg)
+>  }
+>  
+>  static const struct map_ops iommu_ops = {
+> -	__unmap_iommu, __map_iommu, __flush_iommu
+> +	.unmap = __unmap_iommu,
+> +	.map = __map_iommu,
+> +	.flush = __flush_iommu,
+>  };
+>  
+>  static int msm_iommu_map(struct msm_mmu *mmu, uint64_t iova,
+> 
+> base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+> -- 
+> 2.53.0
+> 
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Cheers,
+Nathan
