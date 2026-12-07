@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636153;
-	b=vXyHtp+45+I1EYpKmm4N2/oBfarjm+ab+Qki3JIbvhAmgxGrnC6hX1eEdGE8zUh3XP/x
-	 6DhXZmC2PSUfb9POWZhm+7eUvcYzCuCEPHpBjDzk3CdnZD1QMVRMJ+6DX4Bfx1xX4dgn/
-	 32gOuPNjJTopRAA+gaYYQfREtarBEUehD6uzliLcneL6e28OfAFhvzCi7Nhfh5WEgNHlU
-	 ofZCOTfRouReaMG3yKLFwd2LtAVlEpwFq5dHUU8sq6ME9nIDEjCATMvqVee/6D2flkWhl
-	 xVfs654xk98bHeggaIV9FcEmM+p6FJ5hlPQSe3EL0lWoyRCz0jt0s5GRZtj9eimxBTQ==
+	t=1796636214;
+	b=Cn8QJs1ykrKuYKgPIuuhpKjxC0y3KryLB/U5UaAIzUbVYbsrD0Mq3cy/SIKxIz6rR/6y
+	 uZmrQ4NY+ZHdfjcq7lJX9ifG8Kya5yjTONPNpUqhrmozrv3IEqqF8tvMSwhqHQ+fb4xWJ
+	 EL9L5cWuB+HUwJt5kBnDuwMZxikDCJe8XE8nW1WG0XWEiB8NgvWe+rx9dUhEWcmqDg/UT
+	 Zdup8/PYcvuJKm8FJ1o5oRC8G3izKmV5w2e/I0cX5v6RHuVJygu55tSw+bQP5P6bzj43G
+	 m9ggGkWAdlNAM+ad78tmcRsuWW5jg21ruIroSAbJC1VeJn8yBIH9ZgUHkNt6QSqKOwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636153;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Reply-To:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636214;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=PWFYaMIj8/rdYGSwtlzhgfmhMH3I5c3YPSG7gsCpB7o=;
-	b=V2zNG1XprtvrV0i6g4Qhde+hSGlRMdpT4ZzrSjKIyawPuiHOaH6qJFBV2bxt6hVIKTz8
-	 ZLscAxUf1EX/kAHpqqBwCMthnnwAAzxXpz6g53C6Ffhljpaxdk5A/Zy8K1jbe5lcBWAVQ
-	 i7iUifM5Dl8HF56Bc03jZBHTcNsLjnxBTA7S1IGKAchnZZ/NL3QqSl1vKqMH8SYCqlzrH
-	 B+zrVmHV4LEXkAmJlQ7UYDpxmmwM5PpxTmz36ZjDPTgKc+UN80G0ClczuvjA8cMN+qz90
-	 OgB9/HW5fCEgu+dfZu6tL4u7/Bhr2RvUV3PKC34NNDPkFpK7ARDXYM2MG8pydL+Vnlg==
+	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
+	b=PQnQ32uNDSeKL2wi6Ey2M/VMad12CupLW/HrParm4ydadA77t1uWOVP5EmEs5gGitLzR
+	 fyn2nrH0jOH/PoHY+5O68bmy5BYCxYy4+oa15ArZj7o4i7SMJnmHmZsbcN4S2X27y0dp9
+	 BVuSEgHGMj3QPnl4DsImXV/PeETJ7YYVfEDfj3rXyodW6qBGSrGp8TQ54GxDzE+3i2CI6
+	 y4lqVviBO/SUY62f7+Rm5si1uCzVgyX2Kja9a7lyFPWYrFI+f7J+Q1xShpqzOloxTXxQn
+	 izjNHm8YL82+m2vPVia4Emu1cJvinu1R3fWstN27sHXZR/o1ffl+TJKZS/RVk68rxrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gBBgz9KO;
-	arc=none smtp.remote-ip=95.215.58.197
-Received: from mta1.migadu.com (out-197.mta1.migadu.com [95.215.58.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8m9j2fx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFA9606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFA9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D7E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gBBgz9KO
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=t4tC30KuwQ3/3m/k+XmfkL1DxJpkz13P9KI3P1soNJc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796636150; v=1; x=1797240950;
- b=gBBgz9KOxJozdXHc0RMC6dEIiVIwIUuIqhzibIuNG8/ZFVcMjozBuinB2tq3mpg0rk56zI9H
- iDo1QvzGocVQyiBSUQNro12YzFI7UVRi6q76oSNQV0DKHC6qMMYKBphn43La9wqZWbQAv6bIX0O
- oAdXC0CUvlkPCPl5vnImbWl0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0feeb4dfa4abaee5;
-	Mon, 07 Dec 2026 09:35:50 +0000
-X-Mizu-Trace-ID: 0feeb4dfa4abaee5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c3561ebd-a3e4-4aff-aaa5-ed6a6626ddfa@linux.dev>
-Date: Mon, 7 Dec 2026 11:35:45 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8m9j2fx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66F681F0093B;
+	Mon,  7 Dec 2026 09:36:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796636214;
+	bh=m/S8us4seGuL8s0vvOpr02sS992nWfNLwWbICgtXqtc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=b8m9j2fx5cxAgMnAPU7QUPuVCVYSUdgS7MoVJB85rndjc/MY2NkKIQx8YFLTgn+hM
+	 uM2RZQ010rhL0wqgnI8ir9DsLZWOKsH3R9AwymGwvCa74UAlA1N9bHB1Yt0NwHJ8hL
+	 nmoHTXJx60pj15RyztBWyBaAMHS+tmO+Hq+4nUnGdkMOLffv6G7YMMwEfG7qqe2Rtq
+	 yZCan8NJCQ4apCxf5aA43HxSa3CNlaI+YuBdUnW9CpuFLoIQCTm0lkd81yZ2YMUyCV
+	 R63rZ9IMWtaF42O2XHAcAJBG9ukEXmvwooOtPrpJRIrJ+NYOZ5GmS+qJfW+zBhicJz
+	 2uwn5i9Qs43Mg==
+Message-ID: <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+Date: Mon, 7 Dec 2026 10:36:42 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,51 +52,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: mazziesaccount@gmail.com
-Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>,
- Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
- <20261206002108.2caa9e4f@jic23-hlaptop>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-In-Reply-To: <20261206002108.2caa9e4f@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+To: tarunsahu@google.com, linux-mm@kvack.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ dmatlack@google.com, Chris Down <chris@chrisdown.name>
+Cc: linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 06/12/2026 02:21, Jonathan Cameron wrote:
-> On Wed, 2 Dec 2026 15:39:21 +0200
-> Matti Vaittinen <matti.vaittinen@linux.dev> wrote:
+On 12/3/26 18:58, tarunsahu@google.com wrote:
 > 
->> From: Matti Vaittinen <mazziesaccount@gmail.com>
->>
->> The BD7971x are logically similar to BD7970x. Main difference is the
->> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
->> BD7971x use 10-bit DAC word.
->>
->> The SPI data format differs. The BD7971x requires two least significant
->> bits to be zeroes, and carries the DAC word in following 10 bits. The
->> channel number is in highest 4 bits.
->>
->> Add support for the BD7971x family of DACs.
->>
->> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> Trivial stuff only inline.
+> Hi all,
+
+Hi,
+
 > 
+> I would like to start a discussion on whether migration of movable
+> memory to CMA area support is useful for others or not.
 
-Thanks! Fixed in v2.
+BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+unmovable memory?
 
+Or is this really only a CMA problem?
 
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+Cheers,
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+David
