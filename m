@@ -1,49 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663189;
-	b=cLRQ9CBhIHeIVxzVlv0apKbNehD1z6jmaq1VkC2qbOSMJr/GpU5TmG52IjM5erOJkSmp
-	 B5QKyCBRgUZDimY57XE56H7/Ye8lc+Yqif2n4X1hWOMY6jEGA1JqZrbwSckmRLPbwj2Kp
-	 stcUEExFSDPI5ox2BYhtNXaMTNfa1N9R+pduK6aBXRe61Ajh71SJg39XyTRacnf1ZJtJu
-	 ZQs0x365wTtaSUEhvY3L6J9J55CL38BYGlCh9UHoU0TeX3wIuPeGVj2ouMMr27EJPv2cm
-	 WOA9obcz64TvoR9ViAhOEfG9UL7V/kEW5qhV740sq64gcGniNsLCn/7EEfEbshLuPzg==
+	t=1796663229;
+	b=sl6qfjBzUcJsvVWz1ILa0PjMnMGPKieOMrdqx8TScnS8Yy/bFWLNLU9NWl/wV8ZfFxN9
+	 jEYGgreYPOlPd0SKjSb05Eswl9R/r0QSQbL4U8fWxYfkb8WSvoa1rN+3w0jOfa8IJnTnd
+	 iD7IlIrGucyZHfMyRNuU/8I+WA81jgf0pqMyvWhrZ8dD49m+Z7WXbZ/q7vDqLIuUukAgi
+	 D6L0/c0cwK/cXSMP56OOAJEz15Vkubf8b1Q/u90r6+QZVOwPeVRgZ+9MybwDFPsiruJgv
+	 aQjZDfcjgce6qHdBdmOcTGlAAXIw5m7kXtpsVHbhAjUAsd2GpCDmzUHZxMPxkcs3XSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663189;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kcVemmIT8ZCTFBMOwCxFJTY9WxrDnb6UcAvMWvV4g7c=;
-	b=eafnrjw0NVIzGS9LjSxAuJJ0ZEahpgy3ArS1sJ8QERqSUrlPBOW4WfXGNVlmwVfkhGZH
-	 0q3OxtR0C5hzcKwhQmtB9dvVvFAYCk6lxNELRydsnU3QD6ed5Bi303m6mBHdSxSQJtUKq
-	 O9VlwjUmaaTb1mSz8Hn8/gqaltiYhvzXH9QcP1vhtwHVmh3PCZ08AQG7qW6Bk9rAipZfc
-	 5LeCrtuZBcN+JwRgik4UOFAz/JESdGeNN6eAcyIr9ojlDs7bmc7JEIbhmQ/jwXy9ikgc5
-	 SHQ0VJle8ymx41XPizVZANCcmbYZx11WHQV4lmFgC8rJn2FxK8dym7lRhBuAL5/rehg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663229;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=EGRQ1OYLydIaAvGKd+LCrK6awGmbfAlQmvBHjcY1yeA=;
+	b=xLUemdqAqPgkzEtyRrWUPpIfFz+47BJKHtXHYN5MHN0CJF3x4dK8bEnp2XYaYN8kfRu2
+	 ibK4URvGTVAgPRYrM20bj2kX8QQecS+SzREsp0iT3Q3ismWYPbHGbntBwBlMrpiRpjBtV
+	 laOUQZu/17bLe/nzlOi6gOMPdo0u71MIGNe9udvhwHSbJPKW200BWkZNoTMnn1u+fa6Tv
+	 LWln2K9XTs1Q+NcVgKXMeyANnHzprRuUDrssikfCZPKThf/pu1nXdp02cARgq0X+OGh1D
+	 pKiL1S90ozlglOLBV/28oHo6gwNRw1M1WZhbJPTifBHoU+7t3iO8Gp2RO7Z0W871z8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NUZlKCcQ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 975A6606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975A6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf4tw6LH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D26606A32D;
+	Mon,  7 Dec 2026 17:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NUZlKCcQ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 426091476;
-	Mon,  7 Dec 2026 09:06:24 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4E88D3F7B4;
-	Mon,  7 Dec 2026 09:06:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796663187; bh=Om/T3GWaoo0+pC39TF10jninnuL5q/aL+uINJ08cFfw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NUZlKCcQCeyK6Ae5iIKzyhVmA0W1A4s9ycTSRMK9LEi+M75fk09XLsTZpGXvGYH3N
-	 cj4sm0NCZr2+mtg6SvkQbyIAs+ezntdyA/Wzwq8Ew/jQ/Sf2PJUOKnlwrCUUrv9/d4
-	 Ah14jIbPQAtU4P1ZqW92fJ+7ZQzQ+J5P2PaEwymk=
-Message-ID: <fb92024c-ec80-45ec-b6dc-742cfa1abd64@arm.com>
-Date: Mon, 7 Dec 2026 17:06:23 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf4tw6LH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95FA71F00A10;
+	Mon,  7 Dec 2026 17:07:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796663228;
+	bh=EGRQ1OYLydIaAvGKd+LCrK6awGmbfAlQmvBHjcY1yeA=;
+	h=Date:From:To:Cc:Subject;
+	b=Pf4tw6LHQpQGaQJ9Mq/hIi6rt60wMAlc+ajht0tOhG0XJethO6aYEvKmWehNfV1YE
+	 c3t9OMOxHGmj1g/ci4HZcfYo9XU2+k6kSCuBLcp9vJ7mAWEBCXEHOoZ9hr4vCGtqWn
+	 A+rwAD9niKDWp7xzK6k8wFBdkPUca0F+wsfraMJH7Dqc2+oLgqnc0DnsuoV4g2dUKg
+	 GN0r/I7mlmLiPI6mH+lR6QxQg7TBavlYYRfoN2HAsvQG7KVI6LSph6eQuh0Wbjcbsl
+	 TdMsORUucBdlP9x6DGx2Et3bJT7WHhzQlWvZAWbSRON5xfpMlDwnMG42q4htDiV7Cv
+	 /gP7uRozVZ55w==
+Date: Mon, 7 Dec 2026 17:07:05 +0000
+From: Mark Brown <broonie@kernel.org>
+To: ChunAn Wu <an.wu@canonical.com>, Greg KH <greg@kroah.com>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the tty tree
+Message-ID: <axbnubwZEwq3UnyG@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,75 +55,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm_mpam: resctrl: reset a CPU's default PARTID/PMG when
- it comes online
-To: Fenghua Yu <fenghuay@nvidia.com>, James Morse <james.morse@arm.com>,
- Reinette Chatre <reinette.chatre@intel.com>, Will Deacon <will@kernel.org>,
- Dave Martin <Dave.Martin@arm.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Kevin Huang <kevinhuan@nvidia.com>,
- Shaopeng Tan <tan.shaopeng@fujitsu.com>, Richard Cheng <icheng@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261207155635.28851-1-fenghuay@nvidia.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261207155635.28851-1-fenghuay@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="0ny84t2tlaBsrEcy"
+Content-Disposition: inline
 
-Hi Fenghua,
 
-On 07/12/2026 15:56, Fenghua Yu wrote:
-> The per-CPU default PARTID/PMG survives CPU offline, and
-> mpam_thread_switch() installs it for a default-group task. resctrl puts
-> an onlined CPU in the default group, but mpam_resctrl_online_cpu() never
-> resets the per-CPU value, so a CPU offlined from a group with a bandwidth
-> limit comes back in the default group still applying the old group's
-> PARTID. A default-group task on it stays throttled until the CPU is
-> explicitly reassigned.
+--0ny84t2tlaBsrEcy
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Oops
+Hi all,
 
-> 
-> Reset the CPU to the default group's closid/rmid from the arch online
-> hook before resctrl_online_cpu(), as x86 does with clear_closid_rmid()
-> in resctrl_arch_online_cpu().
-> 
-> Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
-> ---
->  drivers/resctrl/mpam_resctrl.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-> index 5468367776e2..63d3846b4e3a 100644
-> --- a/drivers/resctrl/mpam_resctrl.c
-> +++ b/drivers/resctrl/mpam_resctrl.c
-> @@ -1803,6 +1803,16 @@ int mpam_resctrl_online_cpu(unsigned int cpu)
->  		}
->  	}
->  
-> +	/*
-> +	 * The per-CPU default PARTID/PMG outlives CPU offline and is what
-> +	 * mpam_thread_switch() installs for a default-group task. resctrl
-> +	 * puts an onlined CPU in the default group, so give the CPU the
-> +	 * default group's values too. Otherwise it keeps the policy of the
-> +	 * group it was in when it went offline.
-> +	 */
-> +	resctrl_arch_set_cpu_default_closid_rmid(cpu, RESCTRL_RESERVED_CLOSID,
-> +						 RESCTRL_RESERVED_RMID);
+After merging the tty tree, today's linux-next build
+(arm64 allnoconfig) failed like this:
 
-Why did you choose to fix this in the architecture code? To me it seems that, whilst this is an MPAM
-specific bug, the policy of a CPU coming back online in the default group is a cross-architectural
-concern that should be managed from resctrl. How about calling
-resctrl_arch_set_cpu_default_closid_rmid() from resctrl_online_cpu() and dropping the arch specific
-handling in x86?
+/tmp/next/build/scripts/mod/devicetable-offsets.c: In function 'main':
+/tmp/next/build/scripts/mod/devicetable-offsets.c:63:50: error: invalid application of 'sizeof' to incomplete type 'struct serdev_device_id'
+   63 | #define DEVID(devid) DEFINE(SIZE_##devid, sizeof(struct devid))
+      |                                                  ^~~~~~
+/tmp/next/build/include/linux/kbuild.h:6:69: note: in definition of macro 'DEFINE'
+    6 |         asm volatile("\n.ascii \"->" #sym " %0 " #val "\"" : : "i" (val))
+      |                                                                     ^~~
+/tmp/next/build/scripts/mod/devicetable-offsets.c:222:9: note: in expansion of macro 'DEVID'
+  222 |         DEVID(serdev_device_id);
+      |         ^~~~~
+/tmp/next/build/include/linux/stddef.h:16:33: error: invalid use of undefined type 'struct serdev_device_id'
+   16 | #define offsetof(TYPE, MEMBER)  __builtin_offsetof(TYPE, MEMBER)
+      |                                 ^~~~~~~~~~~~~~~~~~
+/tmp/next/build/include/linux/kbuild.h:6:69: note: in definition of macro 'DEFINE'
+    6 |         asm volatile("\n.ascii \"->" #sym " %0 " #val "\"" : : "i" (val))
+      |                                                                     ^~~
+/tmp/next/build/scripts/mod/devicetable-offsets.c:65:39: note: in expansion of macro 'offsetof'
+   65 |         DEFINE(OFF_##devid##_##field, offsetof(struct devid, field))
+      |                                       ^~~~~~~~
+/tmp/next/build/scripts/mod/devicetable-offsets.c:223:9: note: in expansion of macro 'DEVID_FIELD'
+  223 |         DEVID_FIELD(serdev_device_id, name);
+      |         ^~~~~~~~~~~
 
-Thanks,
+Caused by commit
 
-Ben
+   d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
 
-> +
->  	resctrl_online_cpu(cpu);
->  
->  	return 0;
+I have used the tree from next-20261204 instead.
 
+--0ny84t2tlaBsrEcy
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW57gACgkQJNaLcl1U
+h9B5dAf9EvqXldfuvmJDfph4S5IIWpV5IVvgPraC3z9kbPDYhJgGsvpdaiB2IREK
+sWiacHE2+tdmezfwWtzJSUDtqZWhzMY7qE0vIwKLdj5upivz8oo3cp9Tr8XpnoMm
+Z85zK3ah8p24LK8/jVJDV5ORcEd5vE+wO1PRmWGj8hOmXELSNE7MZmlUGBgSdo2P
+vOVYWBKVZjjaCBgRmzVFWE1C8l+w1TdnQHexQvkod/zZVeAGeSGfhd8K0+eZop9P
+q7KUtw5eBBF81cp6fZNaOM9FaG1APQtcq/SUO8SIiXjhueyjXUsgP1TKxnfg4jaw
+cfwcM1sdjohRoO6roi4jJmYe2BUSrQ==
+=ZA3m
+-----END PGP SIGNATURE-----
+
+--0ny84t2tlaBsrEcy--
