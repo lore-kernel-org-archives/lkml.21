@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606731;
-	b=GTMfcszDGgB4Wtas9wYGvKoSNBBFvJuvbMcCjyeElo/QEdN0884Iv3Q8UwJ58TnYpK3p
-	 mt8CEjQy+68ckGRz+lTf4E5ivoRIpLFCeXAOqR7eDOvyQWI3AjBHE9+ZnOSRfszi/5+g5
-	 JZLHgW5zErISbIBXPCdW7lWgsGGxBDAGMG+7YtVMMbnrQToS2P4OoBl1WybvADainMUC/
-	 WJ2OVAgJ4yqtURDAawcdHSNoqY+NPdR+D7mamEUFzV7iwBZyNTmMuEPEWGiaCcTH7Jcgt
-	 yHlInWWHCT5qmgI/CzHZyS/sIbTC5Hj2Loa9Es7OMwp24oAcOsLo0zfu5RwqgmjfpeA==
+	t=1796606738;
+	b=BQ4dab7MYx7zSUI4UyASpZulcFhBdee8vdHagG4kkyNJjFP3fhC0pYUFttD8nSZl2M07
+	 N14EjeiCZRY6Pnh7ggQr5Je5kZ8EQBzMkSiPM5w5s2fp3/5kd+yP7XTsJXUDM7/lKrSGx
+	 hKsLZAI5qDu9OOZVkjF/fg6KDs4hP7CyqtdQC4qlLSKyE4p/46pt3R2kt6SMMCXCII6TA
+	 zPEy1XsHOlRdzymFsRLUMKDmbeEju3rBjgMmK1z97tk73Q5pDpJ6PpT/bacRxSTcksMqt
+	 HQzK9v6DpRqWRYdWg2KXfgkl5iaOcxdSaxOhZOpihgzW7N+G4d52yDE9SRFKjQA4Rcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606731;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oG7yjQHIaYdR0cM58UeQHwCz+/J7X4X6+1uJVQ6zEEw=;
-	b=nf7GGvAn2O4rr2EHAYh6xGnAS6KhgovwES8Qd+C6onf3IF+nmIaoLeM9SzzrpCnZXH0W
-	 Y7qRJauidIM6pLKv5EsEWJtzPisqtpn1mtOW4L0NCVym5raGkmJf4K9a9kMwndSLfzGL2
-	 1lhT3MXBB2hITJl2S1K+pmCe8Ugib/iBb55awSU/GlxW/Ta+A9Vd0c0W8/MTGrmUoN3//
-	 Pvrrv/U8h3l0mfAtNHwcPpEK/ttisoZUFBosli0CP8Qq9d6cNj9dWpWvc2Q1R/htpqF9+
-	 O0wOCji6wOThrkBsY4tcQng3Jx5Ytq8yWDVJLbDWy3L54IGlKUfx5CuRKEbwoGZ/ASw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606738;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=YF/N4e92OyaIybP2yOVl5jl3fIyIhVQpx9/QYB4eaGQ=;
+	b=rEVtZaY3SDxseNZJt3gJEtMpJaR+b/sp4Hbbt/hhRoGsuRI5mbs+BUU1n2lwkpGolksw
+	 +KawKYppvTr28B2/1F1hGMxiQb2S3VJqvxVRlUCvyYC70ZNCmNDes5IsgLFBHhlyg4Y6i
+	 iRVawBW5SWGPD2odMQyhDj2LhpXBFLV8fL/En42RB9Mb/yMfyTv16naUNalZU2dHYSkaG
+	 81R/qj0Hld6x9BYxoz9ABhXdcVMdij9gUnjCU1qBxamU120wfGB+IPi5qA1F1mjd19NkN
+	 T0XgvQHFT+LcQA6bn8vXAEU60veUlEXmcIIKvufQ9tLE0vmzFLZl7/h8fMJKWVBrNvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Up3zligu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O+UIlTB0;
+	arc=none smtp.remote-ip=95.215.58.178
+Received: from mta1.migadu.com (out-178.mta1.migadu.com [95.215.58.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6286E606A31F;
-	Mon,  7 Dec 2026 01:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F003F606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:25:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F003F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Up3zligu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700E11F0093B;
-	Mon,  7 Dec 2026 01:25:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796606731;
-	bh=oG7yjQHIaYdR0cM58UeQHwCz+/J7X4X6+1uJVQ6zEEw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Up3zliguSQ7yeqXF+QRsNmoUAy7//pFt9TwBXlpQjwwsjDY6OiHUCxUhpUzMkBzxO
-	 8nH0Ppi3ELjL0MMrFeLDb/NAoae2/o5XEEHcYMU1VGU+Ru9WV5Uxta0/qOxdB3KWUM
-	 yCVtjF4C6XFgboOhuZ6dwV1NWk1OVgFrtfoUr4NF8X5rq+gqYJu5feVoa4z1CkMzot
-	 9W/hSfQd0GM0nFMOX0cx6AEkvE244GGPHAAuxuaF4TMdEdgjGMpMdd5yJfbBvRSo2I
-	 Rdyu3LYEgFvRVRevK3QEysV8ZnU+oO56FJuA69eWt+Ke7qON+FW6PVbYOTGX1luH6l
-	 iw0kqXg9y5/Cw==
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Volodymyr Chapman <volodymyrchapman@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: tegra: nyan: Enable the 32 kHz clock for the Wi-Fi module
-Date: Mon,  7 Dec 2026 02:25:27 +0100
-Message-ID: <20261207012528.892987-1-thierry.reding@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261114-nyan-wifi-32k-v1-1-311c6f2163d4@gmail.com>
-References: <20261114-nyan-wifi-32k-v1-1-311c6f2163d4@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O+UIlTB0
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=HrBPfT1DQR2GTJRs+y0D5gzl+GwpHtV6/HmWQr1c0tU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796606735; v=1; x=1797211535;
+ b=O+UIlTB0RY2gZQ4HlpdrV+p2cOsI88V9Ue3X+BgeSSMFYYbXRFzNw9AdyhvsI15QVlO3Fs4H
+ bPzPgHKgPdxj3QSje1p6BXVd+fPLMaMZm8eXk2zDPli2bidE35dLySGkWW4drvpFkcvk1Ip3sE2
+ I/Gz2Zt1kYmm3Qk+IMimW1xA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 7a8ccf4903702800;
+	Mon, 07 Dec 2026 01:25:34 +0000
+X-Mizu-Trace-ID: 7a8ccf4903702800
+X-Migadu-Flow: FLOW_OUT
+From: Hangbin Liu <hangbin.liu@linux.dev>
+Subject: [PATCH net-next v7 0/6] seg6: add End.X PSP flavor support and
+ selftests
+Date: Mon, 07 Dec 2026 09:25:10 +0800
+Message-Id: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,23 +61,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QzWrDMAwH8FcpPs/DVuSP7LT3GKPUtrKaFWfYw
+ aSUvPu8HNaOhF0EQuinP7qxQjlSYS+HG8tUY4ljao15OjB/PqUP4jG0noEALXoAXnLVx+FyqmM
+ uR0ph5j3aXkodlPDI2t5XpiHOq/nGEk080Tyx9zY5xzKN+boeq3Kd/+NWyQXHIKQXyqNx5vXze
+ olpLM8+rVyFX0IK0e8R0AilT94MtrMDyg3R3Qkpd1N0jfC9NMY5F3qtNgQ+ErspsBFg0QeHFol
+ oQ6gHAvQeodZfWOiAyKPADaHvRCt7hP4hSAlnwZIR8IdYluUbFJYmfAwCAAA=
+X-Change-ID: 20260922-srv6_flavors_endx-9489116d50c4
+To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
+ Andrea Mayer <andrea@common-net.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.16.0
 
-From: Thierry Reding <treding@nvidia.com>=0D
+This series adds End.X PSP flavor handling in seg6local and extends the
+SRv6 selftests to cover it.
 
-On Sat, 14 Nov 2026 14:12:49 +0000, Volodymyr Chapman wrote:=0D
-> The Marvell SD8897 Wi-Fi/Bluetooth module on the Nyan Chromebooks needs=0D
-> a 32.768 kHz sleep clock, which these boards take from the PMC blink=0D
-> output (CLK_32K_OUT_PA0). Nothing in the device tree requests that=0D
-> clock, so whether it is running when the SDIO card is brought up=0D
-> depends on the state the firmware left it in. On warm reboots it is=0D
-> usually off, and every attempt to bring up the card fails with:=0D
-> =0D
-> [...]=0D
-=0D
-Applied, thanks!=0D
-=0D
-[1/1] ARM: tegra: nyan: Enable the 32 kHz clock for the Wi-Fi module=0D
-      commit: 9815c9492497=0D
-=0D
-Branch: for-7.5/arm/dt=0D
+Patch 1 splits the final forwarding step out of end_flv8986_core() so
+RFC8986 flavor logic can be reused outside the End path.
+
+Patch 2 uses that to add End.X PSP support through the same
+end_flv8986_core() path.
+
+Patches 3-5 refactor the PSP selftest setup/cleanup so flavor tests can
+be added more cleanly. Refactor test_kernel_supp_or_ksft_skip with
+checking the route really add the flavor.
+
+Patch 6 adds End.X PSP connectivity coverage and updates the selftest
+policy parser to accept an explicit action field.
+
+The goal is to make End.X PSP behavior consistent with End PSP, while
+keeping the selftest structure easier to extend for later flavors.
+
+Run all srv6 selftests on debug kernel. All passed without error.
+
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+---
+Changes in v7:
+- patch 05: remove policy initialization (Andrea Mayer)
+- patch 06: update setup_rt_unreachable() $2 description (Andrea Mayer)
+- Link to v6: https://patch.msgid.link/20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn
+
+Changes in v6:
+- Patch 03: sync the variable format with others (Andrea Mayer)
+- Split the kernel support checking changes to a new patch (Andrea Mayer)
+- For patch 06 (Andrea Mayer)
+  - update commit description and function comments
+  - use exact route for setup_rt_unreachable
+  - use the new check_kernel_support function for End.X PSP testing
+  - some other minor changes
+- Link to v5: https://patch.msgid.link/20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn
+
+Changes in v5:
+- various fixes and updates on patch 5, suggested by Andrea Mayer.
+- Link to v4: https://patch.msgid.link/20261119-srv6_flavors_endx-v4-0-284cdb484eee@kylinos.cn
+
+Changes in v4:
+- Thanks for Andrea' reviewing. All the changes are based on Andrea's suggestion
+- Patch 3:
+  - always report on every setup error
+  - keep adding proxy entry __setup_rt_policy
+- Patch 4:
+  - update commit subject and description
+  - defer proxy route
+  - defer setup_hs_lo_addr
+- Patch 5:
+  - add helper __get_srv6_node_id() and __get_srv6_adjacent_id to get
+    node id and adjacent id. Remove __get_srv6_rtcfg_all_id.
+  - merge three __get_*_func() to one __get_func() helper
+  - update build_csid() to use the 2 new add helper
+  - __setup_rt_policy
+    - add a check to drop incorrect policy
+    - use get_rt_sid() to get the policy
+    - read the element once, and pass only what setup_rt_endpoints() needs
+  - add a check of the kernel support for End.X PSP.
+  - add a own SID for each adjacency
+  - add consumed SRH testing for End.X
+- Link to v3: https://patch.msgid.link/20261112-srv6_flavors_endx-v3-0-c9177bbbd965@kylinos.cn
+
+Changes in v3:
+- Rebase on Andrea's "seg6: fixes for the PSP flavor of SRv6 End"
+- Update selftest to support the new SID format
+- Link to v2: https://lore.kernel.org/r/20261009-srv6_flavors_endx-v2-0-56ac7f838f41@kylinos.cn
+
+Changes in v2:
+- rebase on Andrea's "seg6: ensure packet data is writable before modifying SRH and IPv6 DA"
+- Patch 2: Update end_flv8986_core() comment for End.X
+- Patch 3: Move ret check in this patch
+- Patch 4: Do not remove noflv route
+- Link to v1: https://lore.kernel.org/r/20260922-srv6_flavors_endx-v1-0-4d01c05c47b7@kylinos.cn
+
+---
+Hangbin Liu (6):
+      seg6: split final End process out of flavor processing
+      seg6: add RFC8986 flavor support for End.X
+      selftests: seg6: move SRv6 End PSP setup into its own helper
+      selftests: seg6: explicit cleanup for SRv6 End PSP test
+      selftests: seg6: verify PSP flavor on the installed probe route
+      selftests: seg6: add PSP flavor testing for SRv6 End.X
+
+ net/ipv6/seg6_local.c                              |  31 +-
+ .../testing/selftests/net/srv6_end_flavors_test.sh | 628 +++++++++++++++++----
+ 2 files changed, 546 insertions(+), 113 deletions(-)
+---
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+change-id: 20260922-srv6_flavors_endx-9489116d50c4
+
+Best regards,
+--  
+Hangbin Liu <liuhangbin@kylinos.cn>
+
