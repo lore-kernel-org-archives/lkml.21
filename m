@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652960;
-	b=oqeYMaJHoI2qtPxvwW/MfSyfOmmJBl9m7u8CUH7u4m5u/4PS1gPUZQWGQBQNefS1leKx
-	 soN/Ek3iZFZT2oRUF9FcoNLS22IohVi3TX6Bfaxd17qketlWAKSM6RpMWdVV48yiaj8Dv
-	 5l0o171DWNloUt+Y1mKa/NoZYwlChkKhtTRYYPUK8Xy9kVvixNhW75NUSuYvdAtfjsejN
-	 7naR7Enp+SnJ+vwxl+BvkLeLQS0byRg0IR3ta9iUhGxbKOde1XT9L5WgWWyO8OsnASkd9
-	 tBEYLh6BSLw1qLo2Gdg+a9RMI1UXQs6XrhBiM9AL8XX+YCGNNanarqLlQ1nVkzMBAXA==
+	t=1796652963;
+	b=W4gj6BmeZm+GJj0I24BCFLfqJDtqw/xxQ2oPiLpEeu5l8KnZTiRoL4Mtu6aUyLVhHBoI
+	 uI68+3K6a2QAwtkxF3++CLTCHuaEcETtpCmVClRKkpYqb9PBVvbNkyfO408U6+NQywaen
+	 n/bc2T2U1lLARY/LESjbE0Qul6Na1lJ9IwBDD+7ArR4yMVjAm1UzqQahwhJCPW0roG81A
+	 VQGIeW8c5FSVWrAbTDkTj9QubqHByJEFghTEqECGM3VoapxPQqAAFbOksvideLFRINaDQ
+	 G5fZTZs9GTBTLtyzAdPQ6QTCx0kbNw83t08EsGozMRkoabZRt0QhrlPK+o9PbS7wC2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BaLk9c2L5cnupZ2nWE7muKaL/26P4y6NZGpXT9YY7+E=;
-	b=n9QOjg6HP589HotrMLVP35gDGA/WL2IvMsl/FLCQ2+eQG0ixpshmqN/mZmDUSa08nWco
-	 Mq/W1cq64VzcwZihBUkA65xGLWWeea1uUOj1MRGKvEVPikbt3QJNGY0mWSqHGl13z2X8j
-	 znoVadh5gO+W/nZ/kCvCKOPTMNb0Sxwj7fwhPBGXDa4pTPMcVb4myCyuECQLou1RlvL5M
-	 yb2Chm/lXJhkmScmLmml3KbIjUende8TB4lI/IG3KbEr7GxN36rnr1everg/7LYzHOh6H
-	 Kb8A9x6gvkCPsW3Sqqjt3GZ+/45/eQhp127MFxYW7dw07mRLP/8ph+h25reQiRKnK5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652963;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WOzT5cDhdONs7A2jaeDZw6UlKJagMXtjqWvoie1jz8w=;
+	b=J9c0D7YQEt5v0LRQyYv4qfSjc8UwG8zJ7QGuTWNN5p4rr2LvDzjIJ+d9dLwIT5Cmb4hu
+	 y17QC/AJpyxNx9M2xCawTAEhvypGZtz8IPhFDK/lANivt4464XEm8lJsfZmfiHU+lVQyP
+	 SEK6hwomnJX0kc3pYluDQSJiOBv8BMpzn9GTB3tUHYhxMivwGmVznQUMkm8qcIJGyYT5l
+	 KFcx8CfEA7Hwci7Ca1X1rznX/dxZPdEJXWZQ95I2x2HZOqhXMk6gEpb/+3NpBP/bjzhua
+	 ZIFZiv5hthjAET1wr2BLWhWNpjbVW+P//gCyCUeXaQsCHF7uurZp+snEnQ4UfW5qJKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jMZcJoLi;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KzpUk/Lj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D33F606A33B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:15:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D33F606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DBB606A682;
+	Mon,  7 Dec 2026 14:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jMZcJoLi
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b55745994eso3823577a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:15:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796652958; x=1797257758; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BaLk9c2L5cnupZ2nWE7muKaL/26P4y6NZGpXT9YY7+E=;
-        b=jMZcJoLihJqwUWNPN7bPVBUqAL1cvHjmLjDf5QUavjkidI/c2AYyEXTzYVyu0RC81S
-         Qw6WK0gO02AC/QgtCYFqobHmRzV0CdC0aPsaa/crN9NBh2m9O91dmVBhnbnfykkJdyqm
-         /x29QvVOS0hlVcgwf79Zkfw3x33xdy02fr3MhePuqoStHtJsAnrdZ7XfcUhCYsnHky2/
-         QDPgedeoUUx3obrkk0h8H17oNJa9xyseiByu/dQnI2eaSG/kmWWGx8eIMQqiF81fwG+o
-         yEe4NuruBXQpc74BlFt8TOoVdTA1r9WY2mdNjodGJjKapYdQdxJVMtEquNYBSb8K3ugB
-         XwIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652958; x=1797257758;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BaLk9c2L5cnupZ2nWE7muKaL/26P4y6NZGpXT9YY7+E=;
-        b=j3CqFfdjzw7laOFdXacReHZLp4hzrdtOeBLnjP21Py4Eeq2nMmiCJEu28cnmZl1HkZ
-         C6P2nz88BoT225ExcdMK5bVCsysDBxsoBftx4JU2r1xzzO+lN0+S9YUe8rovb1USl5me
-         +liAFcMgc//EBjFI3xBs1DRi8BFVxdthDXvoS2xfORt5vLzNjWJeu3SmCM+Y3wWgCAUU
-         s8QMVdZUBM5Ea2OuLNN17Th9pl//SzBcDocmNXDWrnJ4pAiNJ/WLukiO3cqtxb3yv+l/
-         t+tAEyB18qfNLcncSchqId1lnE9qSdPCfzr7aX5aBiyId/CgrXFmaaxT8Hd2UDu4gUZv
-         hQDA==
-X-Forwarded-Encrypted: i=1; AL+hErFuSuyUdCNc2Ain26hUjrwLjaPhBFwVSTbWuaklvEe1OpAoJjgOQOxvE5EakrziB4y1o0TFTsuU7l2K6v8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUzXojcWS3DEWjMt5KDOWDMUaxWVXkkFU5gSvJEuKFlOGwGYuu
-	3r07jmQzY/zTOjORaMtBnFyXIyoeqBSWE9FJt4Ym3MYZbZfYuuFXxuQoZ30kc+ykXu+uD734EC5
-	hkiwp+g==
-X-Received: from pjez9.prod.google.com ([2002:a17:90a:149:b0:3b4:c0b:389d])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d0d:b0:3a8:337d:228a
- with SMTP id 98e67ed59e1d1-3b5e05491d0mr6136748a91.6.1796652958296; Mon, 07
- Dec 2026 06:15:58 -0800 (PST)
-Date: Mon, 7 Dec 2026 06:15:56 -0800
-In-Reply-To: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzpUk/Lj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49ADB1F00A1B;
+	Mon,  7 Dec 2026 14:16:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652962;
+	bh=WOzT5cDhdONs7A2jaeDZw6UlKJagMXtjqWvoie1jz8w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KzpUk/Lj5f/OrqJVNs3yNPSgfHEeJFzy7d2iqDKWEllT/6lt40ub5qoxk5Hb1sTb5
+	 yFWO35rPvPXSAQn90W+XyAAjeHxP2TTPgwIBmiso7GpaoO9ffzyICBhOgGdCpsWuXp
+	 6/ImlZDKKMKmULptTEzMwx7foGChthoz0BOd17T+a2aq8h332gpV/530n1x7ypP5cp
+	 gPNuCQOKT7ciaWTj0Hl5xBKTe/enLei6TjNMZiMaFfkO55RGKrGv+LYAxLoIu/wvxn
+	 35Renr+aJOoFevewkn3VCWXTfglTnwZiL6s+fde1ZGISmdUo3yJ1s75V5MPgKxRKb7
+	 KHXlXriXAm9Fg==
+Date: Mon, 7 Dec 2026 14:16:00 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, x86@kernel.org, kees@kernel.org, peterz@infradead.org, 
+	hpa@zytor.com, gustavoars@kernel.org, ardb@kernel.org, hca@linux.ibm.com, 
+	nathan@kernel.org, ndesaulniers@google.com, morbo@google.com, 
+	justinstitt@google.com, linux-hardening@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, 
+	rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
+Subject: Re: [PATCH v2 1/2] x86/boot/startup: Disable kernel stack depth
+ tracking
+Message-ID: <axa_U0VCTLU9CVh0@thinkstation>
+References: <20261123174703.133167-1-usama.arif@linux.dev>
+ <20261123174703.133167-2-usama.arif@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,20 +62,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
-Message-ID: <axa_nCiyy2RwQGs_@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v3 0/2] KVM: x86: Fix stalled descriptor table accesses to MMIO
-From: Sean Christopherson <seanjc@google.com>
-To: Weichen Chen <weichen.chen@linux.alibaba.com>
-Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	x86@kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	srutherford@google.com
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123174703.133167-2-usama.arif@linux.dev>
 
-On Mon, Dec 07, 2026, Weichen Chen wrote:
-> Fix stalled LGDT, LIDT, SGDT, and SIDT accesses when their explicit memory
-> operand maps to MMIO without a backing memslot
+On Mon, Nov 23, 2026 at 09:46:38AM -0800, Usama Arif wrote:
+> Commit 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
+> renamed DISABLE_STACKLEAK_PLUGIN to DISABLE_KSTACK_ERASE everywhere
+> except in arch/x86/boot/startup/Makefile. The old name now expands to
+> nothing, so the startup code is built with stack depth tracking enabled.
+> 
+> The startup code is linked with every symbol prefixed by __pi_, so that
+> it cannot call into the rest of the kernel by accident. It has no alias
+> for the tracking callback, and tracking stack depth there is of no use.
+> 
+> At the default KSTACK_ERASE_TRACK_MIN_SIZE of 100 no startup function is
+> large enough to be tracked, so this went unnoticed. With Clang,
+> CONFIG_AMD_MEM_ENCRYPT=y and a minimum below about 90 bytes,
+> pvalidate_4k_page(), snp_cpuid() and do_vc_no_ghcb() get a call to
+> __sanitizer_cov_stack_depth() and vmlinux fails to link:
+> 
+>   ld.lld: error: undefined symbol: __pi___sanitizer_cov_stack_depth
+> 
+> Use DISABLE_KSTACK_ERASE, which disables tracking with either compiler.
+> 
+> Fixes: 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+> ---
 
-Why?  What is the motiviation for touching code that is technically broken, but
-is almost never used in practice and has been "fine" for years and years.
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+
+-- 
+Cheers,
+Harry / Hyeonggon
