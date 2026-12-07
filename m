@@ -1,89 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687294;
-	b=cMG779p3OY5prM4ALU9VL4prKzyMKD9eEOJ0fQVmC/MWwTqOOgPjseO28xlUmnhPuaOV
-	 +ExvJBB0ymerMJBL6fU75SWpJxPztItQcOaqGGFiaB2VB2683HoP9bdPRCp3d5LY8E2Zd
-	 tKwyZ6qOD54wZA7wxwURlh0LMPo368NwhKZtZ2gkeltGhWFBuM8ey5gxLPSMF/V5ICy2f
-	 hN7DGHyXzOixU/dSHyzQsKi6dqURd/w9hC6c0x+yqDQlkkWzl2apNk6lMCuQ6XosCrTJ+
-	 M8EGErkxHCC/ch3SQ6q+A/POj/spl9rA9hBX9pWxcxuj8URcbM3ByU+NQlU0KV/DVOg==
+	t=1796687352;
+	b=gxlTWCDfjNXtemtgxQYSBZE1VkWc6EVT820eq+BaRDPN9K9+CIDj4wocNnb+oBoSFl4X
+	 hlXXJoTso3J7HMf0T6cgnkO6TGmnIlkLh+NUPrag21+2lYOtXPpkcBfwhuOcY9phHZ3ly
+	 aBm9B1VCF+NZNm7JYSy9KtQk0K71FFHRNgo9lSCLr+zT9fpb4iX8ZUBn1A/4Nt4jVJi0X
+	 4uaSUE2xX/a1mcnmQtOZx1hovr0/dQtSKWAFpQNsnDL8HZWxtJGYTg5NswtM5oVYcaRKR
+	 e0wEHiJ1SbatGlXCzQNlukRXDTphkquLnHlzrmWudlkfb30NsOf5GZxjrpJx1cuGL6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687352;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oJbMDqjAejuIFp1+M3NNu7qk8h/Zidji2DeDy9BoC5I=;
-	b=yLLQBHuWbleEXHMGCcPzJ0tx108oNNY2cdSTcY0hfXBYWUg7GdzEY0BBgcNDkGNetrn0
-	 26t4cE7sP9OVkOVYSD9fVhPNGhE+32b52oFiTVlMv6Tm3rLqpzUdUkyGl5qlqkxt+g4+4
-	 yw89Ew1mXj+usKfIBv4J4UTjoEeZ/vRQkfkm/LhTEcl7Gej6slsDFpJ8E3pCSefVfSTmN
-	 MTMyfImqeJJnsVQWBwL1cwqliyl6635k75buTIbHoa4H4Mb4pKEIivbAvDjeU1mBzH/wN
-	 71Do15R2CuERPc6KF4USekkt3I2TcIGq0CIOlz4mkL/0Te3DcPD/Jr+1fH21UiE0Gxw==
+	 Message-ID:Subject:From:To:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=swWHUwnTIhLLWO3qeSIWZXbwSM/K6KcUv6uuyCnOkU8=;
+	b=XHBKGgZSLplvI+1er5aviCoSoxIuAW1fdD0CtpzzCRX6BN82ItqyvFEqwJo3Y09s/LDa
+	 QwUSGJL3UQjxkDVu/e51/8xnaElOINPvVUneKD2WUHiptJYkUlX9K94NIQl40go616h1R
+	 WIRyMhgA665lWJc7aYMxz8CU7OpwYGA6X6buBuSwygJFQUezpVtJ7BITHoYv1gGyHO28L
+	 r+o81nlkHxKH7zO9YK5bmt9zVHe8KtlAKRCVNGBm+IO4uP+YoJ8l4m2NlXdSOTivkWtDq
+	 XFCuZ++CbeiJ6zkdkE+7jFiZbgc22gneiPHQ/j54BL0QWjVb2IH/BrREL5pG1IU3Qkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8fO3pfi;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aPNyeRy0;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAFF606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FAFF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2024606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2024606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8fO3pfi
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387504e1934so4240813eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:48:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aPNyeRy0
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-6767d92cde6so3711016d50.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:49:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687293; x=1797292093; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oJbMDqjAejuIFp1+M3NNu7qk8h/Zidji2DeDy9BoC5I=;
-        b=n8fO3pfi0u+2rNiLZ681e1XjBe4BZ+3+rAD8yhE5tQSloV0FJAJBW9cxGUnT0dJ0uT
-         ZsOj3vgAHsbTYpZrsL07cThAs3s9LJU3ezBvq6ZMEkvhgvigoi4Yu1JuS4knvyRHMaUw
-         JTVbfCpzwC6WOLf+gVl1OXwbmDxjjYdFQeLXCe30rmyzewKxvmnqP3MyJ6Mc09SJWsBu
-         tsQ9rd4/OFU+sE0I6DFrMubudaAf+R+9NhhRjDlXn4z0/DWbGpLYGT/8AcdO7aEt7S+j
-         2fKzTE9K5ORcsP9O8Drgqhxs4fGgCvL+7ePnDyeOubCEhj+hA11/5zRZ1eAZde/H7cpY
-         iUCA==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796687351; x=1797292151; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=swWHUwnTIhLLWO3qeSIWZXbwSM/K6KcUv6uuyCnOkU8=;
+        b=aPNyeRy0NP0Tteer2ijj+/ql4pvMsDNhyy+mNYWMJQePlhzcZqSTyke6aGQJFvALAf
+         LNw2jrmZDoFosiD44kerP61Co+YCudIoKCnE72ksdMs01aJD3PnP+y6/G2XLaY1piuGE
+         UcY5s9YkrhO7H1PaYOGMdAtDqzeki/vPaAeScDpmcTMwpL0Cy8HqO9rLa2AVbIH3VTPS
+         MB4NbQCZWl2/NnKaCW5NwJqYmk8wHqDb/q6mAJ43F3aHktmjOc6tW8Gal+hTKPHKywhx
+         MyJ9KJpvcGZt6SeF7/0uSG47tbQjON5iSB22045bxCzLl+wfm+pyGwK2vdb4+6f/Fr/8
+         EpTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687293; x=1797292093;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oJbMDqjAejuIFp1+M3NNu7qk8h/Zidji2DeDy9BoC5I=;
-        b=B2KEZt7DCHM4WebshaVYrenrqMAX6jX3ykiQ9ChhbB/i+4WNTqGvHZSWw7JmLD1f9p
-         FTPtRBcXDmDWgaBFiY2Wpcnm5DafVOaHGfBBulexRwjjwsrDwc+WGaRMwFDJrqsoF0K+
-         +sVVBM03kddgJi2PPD0krmeq+lhMwf2p9FVaq5JiaDdYngXA2iog3fDMskXAFrkCnSQF
-         3wnj0v6t6b0SBIzMwZJ3w95ed9/NEvsf7oy8UjCdGypCwzRN1r6xTv9+QjHoEADuqeXc
-         M+4Q6Ho7OUVXbw6/GdOhNjVCqlFrF5gqqKNOtB5ipFv+bMECyxfjiO2NQ/7VD3lrIwgp
-         m7vA==
-X-Forwarded-Encrypted: i=1; AL+hErEbzYJaFLSOz7v8OBb6wSa2zRfspZxz7vnk8JmN5yVRGNtdpNx0aaunvl5sVX72HeS1UyvR+yohKfBgdtM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH863RvSdhkb7M0ibDJmKfCI6Gyx+i39KcEzsYylnxOZ1bfgHjv
-	ZRpiBvl1/bumCjlG8Rk4LE+FBkgBmfTAtdrYc+K6wp102Ajnh+o4a+as
-X-Gm-Gg: AZFdTZcOMT7hOm4/nQEMnNNVkcCjbRht6GvDFbYFq+HsGjHPYzzs/Jtq1GQeRDUYHA1
-	C8AYuw3XjTfs5hZ+8CwonOXn61fiXe3rv3qSZaOYEWK//jMLEhZg8wG3n/WHNLBWQMBZxMfiomv
-	G/Jzchkjfx2cjDaX44yceqL/BGvw1UxrBJyhxeno8ojlU5UVxBRgRNNEly32Lo4M/FvA91eP78C
-	mfWC3dgFqiMK+Zb4NbjIo1gV69bHx2QCwNXVpReo4x7WnxrTpWZUd5U8ThMPs1FSyLdQyCqExD8
-	+8YrPec6B3yRQhlaTGqeJ+eoZSx6mfz+Vx1R0Z07XlFBQip/eCXaWFe/DFtXNZXUTo5eldKDeQ1
-	GuzPrJAUzPH7A2Qmtqp/ShIqi1X+PV/Vo1UdZwzAcgxyrUeARsqbCaQ0BarsieLrEmcGYKVrAZ3
-	o+v/TsmYJL/ghxzwyVY8BOAK7X8eyraGlYiuv/bTTf75fsjZKz1mUSMX27yqZ2GmAN739UfM0bU
-	Un9dDUYQ4BA9SOT4+RZxRHuf0ZXGQTbaSrJIWLbL020fBF/VCgx6xbcT+OKSz/h7ghJr4t5YCcT
-	VeAf9oAvo/rXjr0yKTKiPXjHOKcftZWqoAgVq4+riRg3j423NLIQMGFlzrS6EeAf9Un5l0+vcUz
-	z4szaKM9gWAPr/gABMoOmC/M0nqElA7LXiguqPLMrqlGTHf8DFipPAujPmbs=
-X-Received: by 2002:a05:693c:2183:b0:386:5adb:ac25 with SMTP id 5a478bee46e88-38752186620mr12992869eec.22.1796687293282;
-        Mon, 07 Dec 2026 15:48:13 -0800 (PST)
-Received: from ?IPV6:2804:14d:4c64:82a2:c2c9:ec64:5c15:14e0? ([2804:14d:4c64:82a2:c2c9:ec64:5c15:14e0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm41278537eec.17.2026.12.07.15.48.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 15:48:12 -0800 (PST)
-Message-ID: <aa66ac2a-e51a-45eb-92a7-ec914eccb0c3@gmail.com>
-Date: Mon, 7 Dec 2026 20:48:07 -0300
+        d=1e100.net; s=20260707; t=1796687351; x=1797292151;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=swWHUwnTIhLLWO3qeSIWZXbwSM/K6KcUv6uuyCnOkU8=;
+        b=ysVc5DRjRhCgbbP1ZMNow05V+P42wTG/YInoJ18PnA0M7QuQVE2WWqCSrTROz5pQom
+         Hy1tG6C3FKfHQ1RZxRqRxTAgih5zcNMN24UKgrzs3P9+M/z/ynvg3BwUhVD+AOQVFjIk
+         o0wmGfDvKYxFD64mPfKck9GNa2RSSmZ8EnSJ1pHQYVRzfyWpHbKr5uLsMLNRA9O2vaNz
+         C9HRsPZNkl2ZQE+5SJtm3WeFLBSZyC41RSWeFlpl4TzeQ5XUJzgEzotHyfvxK7WFYnTe
+         SGu562aqYRuli9zn2BzS6vnMydy9lwv+URHWVQO+BE0D1aAck80MRfbXS2FIkhHNYPUN
+         +Ibg==
+X-Forwarded-Encrypted: i=1; AL+hErF6gaZhCCQ2RSO7Tj1kj63pfZCtU4yZajNVBSU/Mtllf18DIRYFOPnyuzxWdw5V1n/1u0zrw8GYu2Ow29U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkOlkH2alZPfkeaS21VhgxkLvNe/ncDzdrbPPpEg6Y7gOuEb1s
+	5kkrEB78lrPSPSNECpsajKcQNg6iPquWMrYx+siGnq5XYpuaPu8EOSKdrrYPmpV5xB4=
+X-Gm-Gg: AZFdTZdju4LlzZ/l7PPOZrslxaj8xANT2eazzwBdeoPxP/gjeFcOx7nRtYRPc3q0fqU
+	RTYvWABvtmQkvEehW8YI4YNzgUTH8nAg6eDc22gWxRd/J0gphARYal4IB5LxS2KwJAxYuhfPMI3
+	7PcKwCYwvUKKhEU9GhcfAMwlE+Xt/HsS98qctRoQfUToIS1GdtvOXVKvLCbHPMGpRDqS+JuNSR0
+	LSw2UUJvuYDI0+zAMxAG0aAWJBGC7rU+UZ0BlqUEWsOEeB1yms+XReLe04gAwE0nbt9X68+lOmt
+	g73bkm+5Ai7k4pShHkqFPWZ1uzupKPW+YDL1F2bD1b+AAQd4uFP1auX1974wB6IYkkACEMV948F
+	RU04HSnovfhmxjrToRvV+g2THqwZyF3zhjxYkrbXcRxFZ4eNRsS1bVS81UqrvoP1C6qp+7cgNuV
+	Xd1/zbZIZyJjhLxp7/ZES+KhR9BddlnoDKZagP6S7UtzUTkkl1rokrKhTwa3W80rNoaBg6PkAHu
+	kBxbCEcJEoNv5axlXSCM7WqJ/xTRQJyRNICfTKsyimjLOec9h5a1Tp0XJwhHNQbCXG9U9jYOESR
+	Q+aYNM9QGGfJQgLk9buKVjMhfQujdczKuTlmmvg3VKxu1zIfegp32B56PMzG0jeJbkbqBP5TWU8
+	vccVX9N8xkEhtRDHNulOmPVFStWkVu5rVlA6Eydc+Yy6lDNy54Rwh6kmnmk8PTKU5U0J3Jlvu09
+	eeveOrfVgDKOIn/32uX90=
+X-Received: by 2002:a05:690e:190d:b0:67c:2804:fac7 with SMTP id 956f58d0204a3-67f72438bdfmr6166905d50.74.1796687350362;
+        Mon, 07 Dec 2026 15:49:10 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:f33d:3145:e744:5227? ([2600:1700:6476:1430:f33d:3145:e744:5227])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c087d4bsm5106417d50.4.2026.12.07.15.49.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 15:49:09 -0800 (PST)
+Message-ID: <131d32680ef1404856c83138532da3f9515ed04e.camel@dubeyko.com>
+Subject: Re: [PATCH v2] hfs: add KUnit tests for 512-byte b-tree node
+ operations
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Mar Dominguez <mar@talkjune.com>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 15:49:08 -0800
+In-Reply-To: <SQ0YV5B1ImbWEu7em5UuJu8XqNUvyvEANxTD@talkjune.com>
+References: <SQ0YV5B1ImbWEu7em5UuJu8XqNUvyvEANxTD@talkjune.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,48 +136,591 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/3] staging: media: atomisp: use kvmalloc_objs() and
- drop redundant OOM messages
-To: Feng Ning <feng@innora.ai>, andy@kernel.org, hansg@kernel.org,
- mchehab@kernel.org, sakari.ailus@linux.intel.com, gregkh@linuxfoundation.org
-Cc: ~lkcamp/patches@lists.sr.ht, linux-kernel-mentees@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linux-staging@lists.linux.dev
-References: <20260714225235.47134-1-rodrigo.gobbi.7@gmail.com>
- <a848c700-f1b4-4975-8c80-27b8c81160ec@gmail.com>
- <fFOS6YphXT9R2XDv53HTfEYV5vtnDpJcxclUqfj6zTAiE3lzliiJwFvLcdzqa8Fa0hkkyo_lQPZ3Rig_d1bBLIaIXoDYI5glhBs15cjjZ_E=@innora.ai>
-Content-Language: en-US
-From: Rodrigo Gobbi <rodrigo.gobbi.7@gmail.com>
-In-Reply-To: <fFOS6YphXT9R2XDv53HTfEYV5vtnDpJcxclUqfj6zTAiE3lzliiJwFvLcdzqa8Fa0hkkyo_lQPZ3Rig_d1bBLIaIXoDYI5glhBs15cjjZ_E=@innora.ai>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 11/20/26 22:17, Feng Ning wrote:
-> Hi Rodrigo,
-> 
-> As co-author of 2 of the 3 patches in this v4 series, I'd like to add my
-> support to your ping.
-> 
-> The series is still marked "New" on patchwork and does not appear to have
-> been picked up or delegated yet.  Since d178c7ca8fef has already been
-> merged, the remaining changes are small cleanups on top of it.
-> 
-> If it helps, I'm happy to help rebase onto the current media tree or
-> prepare a v5, subject to your preference as the series owner.
-> 
-> Thanks for taking a look when time permits.
-> 
-> Best regards,
-> Feng Ning
+On Mon, 2026-12-07 at 22:47 +0000, Mar Dominguez wrote:
+> Add a KUnit suite for hfs_bnode_write(), hfs_bnode_clear(),
+> hfs_bnode_copy() and hfs_bnode_move() (along with the u8/u16 and read
+> helpers) on standard 512-byte HFS b-tree nodes.
+>=20
+> Because multiple 512-byte HFS nodes share a single page at different
+> page_offset values, each test places its node at a non-zero
+> page_offset
+> and fills the rest of the page with a guard byte, checking after each
+> operation that both the node contents match expectations and the
+> surrounding regions of the page are untouched.=C2=A0 The suite covers
+> normal
+> ranges, overlapping and disjoint moves, copies between nodes on
+> separate
+> pages and on the same page, length clamping at node_size, out-of-
+> range
+> offsets and zero-length requests.
+>=20
+> Export the helpers with EXPORT_SYMBOL_IF_KUNIT(), as the existing HFS
+> tests do for string.c and inode.c.
+>=20
+> Found and written with an LLM coding assistant.
+>=20
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Signed-off-by: Mar Dominguez <mar@talkjune.com>
+> ---
+> Changes in v2:
+> - Rename fs/hfs/bnode_test.c to fs/hfs/hfs_bnode_test.c (and update
+> =C2=A0 fs/hfs/Makefile) to match hfs_time_test.o and avoid module name
+> =C2=A0 clashes with HFS+ (thanks, Slava).
+> - Trim the file header comment to a brief file-level description.
+> - Use HFS_BTREE_NODE_SIZE from <linux/hfs_common.h> instead of a
+> local
+> =C2=A0 TEST_NODE_SIZE constant.
+> - Link to v1:
+> https://lore.kernel.org/linux-fsdevel/tRHvNuoAiBLt3aKUarIP1sTwJoGpSBPJHRt=
+P@talkjune.com/
+>=20
+> Notes:
+> Depends on [PATCH v3] hfs: reject b-tree node sizes other than 512
+> bytes
+> (
+> https://lore.kernel.org/linux-fsdevel/KAvqzgZqK2um4RMFOgD9QYWvCXEJPqY4bPi=
+S@talkjune.com
+> /),
+> which defines HFS_BTREE_NODE_SIZE in include/linux/hfs_common.h,
+> applied
+> on top of hfs/for-next (a2c27efbbd43).
+>=20
+> Tested with KUnit on UML with CONFIG_KASAN=3Dy (kunit.py run --
+> kunitconfig=3Dfs/hfs
+> --kconfig_add CONFIG_KASAN=3Dy 'hfs*'): all 20 tests pass (hfs_string
+> 3/3,
+> hfs_time 13/13, hfs_bnode 4/4), W=3D1 clean on fs/hfs/.
+>=20
+> =C2=A0fs/hfs/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=
+=C2=A0=C2=A0 2 +-
+> =C2=A0fs/hfs/bnode.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 |=C2=A0 10 ++
+> =C2=A0fs/hfs/hfs_bnode_test.c | 343
+> ++++++++++++++++++++++++++++++++++++++++
+> =C2=A03 files changed, 354 insertions(+), 1 deletion(-)
+> =C2=A0create mode 100644 fs/hfs/hfs_bnode_test.c
+>=20
+> diff --git a/fs/hfs/Makefile b/fs/hfs/Makefile
+> index be68c5305..3e57d9f26 100644
+> --- a/fs/hfs/Makefile
+> +++ b/fs/hfs/Makefile
+> @@ -10,4 +10,4 @@ hfs-objs :=3D bitmap.o bfind.o bnode.o brec.o btree.o
+> \
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+part_tbl.o string.o super.o sysdep.o trans.o
+> =C2=A0
+> =C2=A0# KUnit tests
+> -obj-$(CONFIG_HFS_KUNIT_TEST) +=3D string_test.o hfs_time_test.o
+> +obj-$(CONFIG_HFS_KUNIT_TEST) +=3D string_test.o hfs_time_test.o
+> hfs_bnode_test.o
+> diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
+> index ec1b0189a..1d84e0809 100644
+> --- a/fs/hfs/bnode.c
+> +++ b/fs/hfs/bnode.c
+> @@ -12,6 +12,7 @@
+> =C2=A0#include <linux/pagemap.h>
+> =C2=A0#include <linux/slab.h>
+> =C2=A0#include <linux/swap.h>
+> +#include <kunit/visibility.h>
+> =C2=A0
+> =C2=A0#include "btree.h"
+> =C2=A0
+> @@ -54,6 +55,7 @@ void hfs_bnode_read(struct hfs_bnode *node, void
+> *buf, u32 off, u32 len)
+> =C2=A0		off =3D 0; /* page offset only applies to the first
+> page */
+> =C2=A0	}
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read);
+> =C2=A0
+> =C2=A0u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off)
+> =C2=A0{
+> @@ -62,6 +64,7 @@ u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32
+> off)
+> =C2=A0	hfs_bnode_read(node, &data, off, 2);
+> =C2=A0	return be16_to_cpu(data);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read_u16);
+> =C2=A0
+> =C2=A0u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
+> =C2=A0{
+> @@ -70,6 +73,7 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32
+> off)
+> =C2=A0	hfs_bnode_read(node, &data, off, 1);
+> =C2=A0	return data;
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_read_u8);
+> =C2=A0
+> =C2=A0void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off)
+> =C2=A0{
+> @@ -116,6 +120,7 @@ void hfs_bnode_write(struct hfs_bnode *node, void
+> *buf, u32 off, u32 len)
+> =C2=A0	memcpy_to_page(page, off, buf, len);
+> =C2=A0	set_page_dirty(page);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write);
+> =C2=A0
+> =C2=A0void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data)
+> =C2=A0{
+> @@ -123,12 +128,14 @@ void hfs_bnode_write_u16(struct hfs_bnode
+> *node, u32 off, u16 data)
+> =C2=A0	// optimize later...
+> =C2=A0	hfs_bnode_write(node, &v, off, 2);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write_u16);
+> =C2=A0
+> =C2=A0void hfs_bnode_write_u8(struct hfs_bnode *node, u32 off, u8 data)
+> =C2=A0{
+> =C2=A0	// optimize later...
+> =C2=A0	hfs_bnode_write(node, &data, off, 1);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_write_u8);
+> =C2=A0
+> =C2=A0void hfs_bnode_clear(struct hfs_bnode *node, u32 off, u32 len)
+> =C2=A0{
+> @@ -154,6 +161,7 @@ void hfs_bnode_clear(struct hfs_bnode *node, u32
+> off, u32 len)
+> =C2=A0	memzero_page(page, off, len);
+> =C2=A0	set_page_dirty(page);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_clear);
+> =C2=A0
+> =C2=A0void hfs_bnode_copy(struct hfs_bnode *dst_node, u32 dst,
+> =C2=A0		=C2=A0=C2=A0=C2=A0 struct hfs_bnode *src_node, u32 src, u32 len)
+> @@ -175,6 +183,7 @@ void hfs_bnode_copy(struct hfs_bnode *dst_node,
+> u32 dst,
+> =C2=A0	memcpy_page(dst_page, dst, src_page, src, len);
+> =C2=A0	set_page_dirty(dst_page);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_copy);
+> =C2=A0
+> =C2=A0void hfs_bnode_move(struct hfs_bnode *node, u32 dst, u32 src, u32
+> len)
+> =C2=A0{
+> @@ -196,6 +205,7 @@ void hfs_bnode_move(struct hfs_bnode *node, u32
+> dst, u32 src, u32 len)
+> =C2=A0	kunmap_local(ptr);
+> =C2=A0	set_page_dirty(page);
+> =C2=A0}
+> +EXPORT_SYMBOL_IF_KUNIT(hfs_bnode_move);
+> =C2=A0
+> =C2=A0void hfs_bnode_dump(struct hfs_bnode *node)
+> =C2=A0{
+> diff --git a/fs/hfs/hfs_bnode_test.c b/fs/hfs/hfs_bnode_test.c
+> new file mode 100644
+> index 000000000..fc02e49a2
+> --- /dev/null
+> +++ b/fs/hfs/hfs_bnode_test.c
+> @@ -0,0 +1,343 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * KUnit tests for HFS b-tree node operations
+> + */
+> +
+> +#include <kunit/test.h>
+> +#include <linux/gfp.h>
+> +#include <linux/hfs_common.h>
+> +#include <linux/highmem.h>
+> +#include <linux/mm.h>
+> +#include <linux/overflow.h>
+> +#include <linux/string.h>
+> +#include "btree.h"
+> +
+> +#define TEST_GUARD_BYTE		0xa5
+> +
+> +static void hfs_bnode_test_free_page(void *data)
+> +{
+> +	__free_page(data);
+> +}
+> +
+> +static struct hfs_btree *hfs_bnode_test_tree(struct kunit *test)
+> +{
+> +	struct hfs_btree *tree;
+> +
+> +	tree =3D kunit_kzalloc(test, sizeof(*tree), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, tree);
+> +	tree->node_size =3D HFS_BTREE_NODE_SIZE;
+> +	tree->pages_per_bnode =3D 1;
+> +
+> +	return tree;
+> +}
+> +
+> +static struct page *hfs_bnode_test_alloc_page(struct kunit *test)
+> +{
+> +	struct page *page;
+> +	void *p;
+> +
+> +	page =3D alloc_page(GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, page);
+> +	KUNIT_ASSERT_EQ(test, 0,
+> +			kunit_add_action_or_reset(test,
+> +						=C2=A0
+> hfs_bnode_test_free_page,
+> +						=C2=A0 page));
+> +
+> +	p =3D kmap_local_page(page);
+> +	memset(p, TEST_GUARD_BYTE, PAGE_SIZE);
+> +	kunmap_local(p);
+> +
+> +	return page;
+> +}
+> +
+> +static struct hfs_bnode *hfs_bnode_test_init_node(struct kunit
+> *test,
+> +						=C2=A0 struct hfs_btree
+> *tree,
+> +						=C2=A0 struct page *page,
+> +						=C2=A0 unsigned int
+> page_offset)
+> +{
+> +	struct hfs_bnode *node;
+> +
+> +	KUNIT_ASSERT_LE(test, page_offset + HFS_BTREE_NODE_SIZE,
+> PAGE_SIZE);
+> +
+> +	node =3D kunit_kzalloc(test, struct_size(node, page, 1),
+> GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, node);
+> +	node->tree =3D tree;
+> +	node->page_offset =3D page_offset;
+> +	node->page[0] =3D page;
+> +	memzero_page(page, page_offset, HFS_BTREE_NODE_SIZE);
+> +
+> +	return node;
+> +}
+> +
+> +/* Offset of the first byte that differs, or @len */
+> +static u32 hfs_bnode_test_diff(const u8 *a, const u8 *b, u32 len)
+> +{
+> +	u32 i;
+> +
+> +	for (i =3D 0; i < len; i++)
+> +		if (a[i] !=3D b[i])
+> +			break;
+> +
+> +	return i;
+> +}
+> +
+> +static void hfs_bnode_test_check_guard(struct kunit *test, struct
+> page *page,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 unsigned int start, unsigned
+> int len)
+> +{
+> +	const u8 *p, *bad;
+> +
+> +	if (!len)
+> +		return;
+> +
+> +	p =3D kmap_local_page(page);
+> +	bad =3D memchr_inv(p + start, TEST_GUARD_BYTE, len);
+> +	KUNIT_EXPECT_NULL_MSG(test, bad,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "guard byte modified at page offset
+> %td",
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 bad ? bad - p : 0);
+> +	kunmap_local(p);
+> +}
+> +
+> +static void hfs_bnode_test_check_node(struct kunit *test,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct hfs_bnode *node,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const u8 *expected)
+> +{
+> +	u8 buf[HFS_BTREE_NODE_SIZE];
+> +	u32 diff;
+> +
+> +	memcpy_from_page(buf, node->page[0], node->page_offset,
+> +			 HFS_BTREE_NODE_SIZE);
+> +	diff =3D hfs_bnode_test_diff(buf, expected,
+> HFS_BTREE_NODE_SIZE);
+> +	KUNIT_EXPECT_EQ_MSG(test, diff, HFS_BTREE_NODE_SIZE,
+> +			=C2=A0=C2=A0=C2=A0 "node contents differ at offset %u",
+> diff);
+> +}
+> +
+> +/* Check node contents and that the rest of the shared page is
+> untouched */
+> +static void hfs_bnode_test_check(struct kunit *test, struct
+> hfs_bnode *node,
+> +				 const u8 *expected)
+> +{
+> +	unsigned int end =3D node->page_offset + HFS_BTREE_NODE_SIZE;
+> +
+> +	hfs_bnode_test_check_node(test, node, expected);
+> +	hfs_bnode_test_check_guard(test, node->page[0], 0, node-
+> >page_offset);
+> +	hfs_bnode_test_check_guard(test, node->page[0], end,
+> PAGE_SIZE - end);
+> +}
+> +
+> +static u8 *hfs_bnode_test_pattern(struct kunit *test, u32 size, u8
+> seed)
+> +{
+> +	u8 *buf;
+> +	u32 i;
+> +
+> +	buf =3D kunit_kmalloc(test, size, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, buf);
+> +	for (i =3D 0; i < size; i++)
+> +		buf[i] =3D seed + i * 7 + (i >> 8);
+> +
+> +	return buf;
+> +}
+> +
+> +static void hfs_bnode_write_test(struct kunit *test)
+> +{
+> +	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
+> +	struct page *page =3D hfs_bnode_test_alloc_page(test);
+> +	struct hfs_bnode *node;
+> +	const struct { u32 off, len; } ranges[] =3D {
+> +		{ 0, sizeof(struct hfs_bnode_desc) },
+> +		{ 14, 100 },
+> +		{ 250, 128 },
+> +		{ HFS_BTREE_NODE_SIZE - 6, 6 },
+> +	};
+> +	u8 *expected, *data, *buf;
+> +	u32 i;
+> +
+> +	node =3D hfs_bnode_test_init_node(test, tree, page,
+> HFS_BTREE_NODE_SIZE);
+> +
+> +	expected =3D kunit_kzalloc(test, HFS_BTREE_NODE_SIZE,
+> GFP_KERNEL);
+> +	buf =3D kunit_kzalloc(test, HFS_BTREE_NODE_SIZE, GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, expected);
+> +	KUNIT_ASSERT_NOT_NULL(test, buf);
+> +	data =3D hfs_bnode_test_pattern(test, HFS_BTREE_NODE_SIZE,
+> 0x11);
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(ranges); i++) {
+> +		hfs_bnode_write(node, data, ranges[i].off,
+> ranges[i].len);
+> +		memcpy(expected + ranges[i].off, data,
+> ranges[i].len);
+> +
+> +		hfs_bnode_read(node, buf, ranges[i].off,
+> ranges[i].len);
+> +		KUNIT_EXPECT_MEMEQ_MSG(test, buf, data,
+> ranges[i].len,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "read back at offset %u",
+> ranges[i].off);
+> +	}
+> +
+> +	/* record offset at the end of the node and single-byte
+> helper */
+> +	hfs_bnode_write_u16(node, HFS_BTREE_NODE_SIZE - 2, 0x1234);
+> +	expected[HFS_BTREE_NODE_SIZE - 2] =3D 0x12;
+> +	expected[HFS_BTREE_NODE_SIZE - 1] =3D 0x34;
+> +	KUNIT_EXPECT_EQ(test, 0x1234,
+> +			hfs_bnode_read_u16(node, HFS_BTREE_NODE_SIZE
+> - 2));
+> +
+> +	hfs_bnode_write_u8(node, 8, 0xab);
+> +	expected[8] =3D 0xab;
+> +	KUNIT_EXPECT_EQ(test, 0xab, hfs_bnode_read_u8(node, 8));
+> +
+> +	/* write past the end of the node must clamp and leave guard
+> bytes */
+> +	hfs_bnode_write(node, data, HFS_BTREE_NODE_SIZE - 4, 16);
+> +	memcpy(expected + HFS_BTREE_NODE_SIZE - 4, data, 4);
+> +
+> +	/* out-of-range offset and zero-length writes are no-ops */
+> +	hfs_bnode_write(node, data, HFS_BTREE_NODE_SIZE, 4);
+> +	hfs_bnode_write(node, data, 0, 0);
+> +
+> +	hfs_bnode_test_check(test, node, expected);
+> +}
+> +
+> +static void hfs_bnode_clear_test(struct kunit *test)
+> +{
+> +	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
+> +	struct page *page =3D hfs_bnode_test_alloc_page(test);
+> +	struct hfs_bnode *node;
+> +	u8 *expected;
+> +
+> +	node =3D hfs_bnode_test_init_node(test, tree, page,
+> +					HFS_BTREE_NODE_SIZE * 2);
+> +	expected =3D hfs_bnode_test_pattern(test, HFS_BTREE_NODE_SIZE,
+> 0x5a);
+> +	hfs_bnode_write(node, expected, 0, HFS_BTREE_NODE_SIZE);
+> +	hfs_bnode_test_check(test, node, expected);
+> +
+> +	hfs_bnode_clear(node, 14, 20);
+> +	memset(expected + 14, 0, 20);
+> +	hfs_bnode_test_check(test, node, expected);
+> +
+> +	/* clear past the end of the node clamps to node_size */
+> +	hfs_bnode_clear(node, HFS_BTREE_NODE_SIZE - 8, 32);
+> +	memset(expected + HFS_BTREE_NODE_SIZE - 8, 0, 8);
+> +	hfs_bnode_test_check(test, node, expected);
+> +
+> +	/* out-of-range offset and zero-length clears are no-ops */
+> +	hfs_bnode_clear(node, HFS_BTREE_NODE_SIZE, 8);
+> +	hfs_bnode_clear(node, 0, 0);
+> +	hfs_bnode_test_check(test, node, expected);
+> +
+> +	/* what hfs_bnode_put() does for a deleted node */
+> +	hfs_bnode_clear(node, 0, HFS_BTREE_NODE_SIZE);
+> +	memset(expected, 0, HFS_BTREE_NODE_SIZE);
+> +	hfs_bnode_test_check(test, node, expected);
+> +}
+> +
+> +static void hfs_bnode_copy_test(struct kunit *test)
+> +{
+> +	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
+> +	struct page *src_page =3D hfs_bnode_test_alloc_page(test);
+> +	struct page *dst_page =3D hfs_bnode_test_alloc_page(test);
+> +	struct page *shared_page =3D hfs_bnode_test_alloc_page(test);
+> +	struct hfs_bnode *src, *dst, *shared_a, *shared_b;
+> +	const struct { u32 dst, src, len; } copies[] =3D {
+> +		{ 14, 20, 100 },
+> +		{ HFS_BTREE_NODE_SIZE - 64, 10, 64 },
+> +		{ 3, 5, HFS_BTREE_NODE_SIZE - 8 },
+> +		/* clamped to destination end */
+> +		{ HFS_BTREE_NODE_SIZE - 10, 0, 32 },
+> +		/* clamped to source end */
+> +		{ 0, HFS_BTREE_NODE_SIZE - 12, 32 },
+> +		/* zero-length no-op */
+> +		{ 0, 0, 0 },
+> +	};
+> +	u8 *data, *expected;
+> +	u32 i, eff_len;
+> +
+> +	src =3D hfs_bnode_test_init_node(test, tree, src_page,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 HFS_BTREE_NODE_SIZE);
+> +	dst =3D hfs_bnode_test_init_node(test, tree, dst_page,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 HFS_BTREE_NODE_SIZE * 3);
+> +
+> +	data =3D hfs_bnode_test_pattern(test, HFS_BTREE_NODE_SIZE,
+> 0x21);
+> +	hfs_bnode_write(src, data, 0, HFS_BTREE_NODE_SIZE);
+> +	hfs_bnode_test_check(test, src, data);
+> +
+> +	expected =3D kunit_kzalloc(test, HFS_BTREE_NODE_SIZE,
+> GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, expected);
+> +	for (i =3D 0; i < ARRAY_SIZE(copies); i++) {
+> +		hfs_bnode_copy(dst, copies[i].dst, src,
+> copies[i].src,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 copies[i].len);
+> +		eff_len =3D min(copies[i].len,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 HFS_BTREE_NODE_SIZE - copies[i].src);
+> +		eff_len =3D min(eff_len, HFS_BTREE_NODE_SIZE -
+> copies[i].dst);
+> +		if (eff_len)
+> +			memcpy(expected + copies[i].dst,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 data + copies[i].src, eff_len);
+> +		hfs_bnode_test_check(test, dst, expected);
+> +	}
+> +	hfs_bnode_test_check(test, src, data);
+> +
+> +	/* copy between two 512-byte nodes sharing the same page */
+> +	shared_a =3D hfs_bnode_test_init_node(test, tree, shared_page,
+> +					=C2=A0=C2=A0=C2=A0 HFS_BTREE_NODE_SIZE);
+> +	shared_b =3D hfs_bnode_test_init_node(test, tree, shared_page,
+> +					=C2=A0=C2=A0=C2=A0 HFS_BTREE_NODE_SIZE *
+> 3);
+> +	hfs_bnode_write(shared_a, data, 0, HFS_BTREE_NODE_SIZE);
+> +	hfs_bnode_copy(shared_b, 0, shared_a, 0,
+> HFS_BTREE_NODE_SIZE);
+> +
+> +	hfs_bnode_test_check_node(test, shared_a, data);
+> +	hfs_bnode_test_check_node(test, shared_b, data);
+> +	hfs_bnode_test_check_guard(test, shared_page, 0,
+> HFS_BTREE_NODE_SIZE);
+> +	hfs_bnode_test_check_guard(test, shared_page,
+> HFS_BTREE_NODE_SIZE * 2,
+> +				=C2=A0=C2=A0 HFS_BTREE_NODE_SIZE);
+> +	hfs_bnode_test_check_guard(test, shared_page,
+> HFS_BTREE_NODE_SIZE * 4,
+> +				=C2=A0=C2=A0 PAGE_SIZE - HFS_BTREE_NODE_SIZE *
+> 4);
+> +}
+> +
+> +static void hfs_bnode_move_test(struct kunit *test)
+> +{
+> +	struct hfs_btree *tree =3D hfs_bnode_test_tree(test);
+> +	struct page *page =3D hfs_bnode_test_alloc_page(test);
+> +	struct hfs_bnode *node;
+> +	const struct { u32 dst, src, len; } moves[] =3D {
+> +		/* overlapping, towards the end (hfs_brec_insert())
+> */
+> +		{ 102, 100, HFS_BTREE_NODE_SIZE - 200 },
+> +		{ 260, 250, 120 },
+> +		/* overlapping, towards the start
+> (hfs_brec_remove()) */
+> +		{ 100, 102, HFS_BTREE_NODE_SIZE - 200 },
+> +		{ 250, 260, 120 },
+> +		/* disjoint */
+> +		{ 260, 14, 200 },
+> +		{ 14, 260, 200 },
+> +		/* small move */
+> +		{ 16, 14, 2 },
+> +		/* clamped to node end */
+> +		{ HFS_BTREE_NODE_SIZE - 10, 0, 32 },
+> +		/* zero-length no-op */
+> +		{ 0, 10, 0 },
+> +	};
+> +	u8 *expected;
+> +	u32 i, eff_len;
+> +
+> +	node =3D hfs_bnode_test_init_node(test, tree, page,
+> HFS_BTREE_NODE_SIZE);
+> +	expected =3D hfs_bnode_test_pattern(test, HFS_BTREE_NODE_SIZE,
+> 0x37);
+> +	hfs_bnode_write(node, expected, 0, HFS_BTREE_NODE_SIZE);
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(moves); i++) {
+> +		hfs_bnode_move(node, moves[i].dst, moves[i].src,
+> moves[i].len);
+> +		eff_len =3D min(moves[i].len, HFS_BTREE_NODE_SIZE -
+> moves[i].src);
+> +		eff_len =3D min(eff_len, HFS_BTREE_NODE_SIZE -
+> moves[i].dst);
+> +		if (eff_len)
+> +			memmove(expected + moves[i].dst,
+> +				expected + moves[i].src, eff_len);
+> +		hfs_bnode_test_check(test, node, expected);
+> +	}
+> +}
+> +
+> +static struct kunit_case hfs_bnode_test_cases[] =3D {
+> +	KUNIT_CASE(hfs_bnode_write_test),
+> +	KUNIT_CASE(hfs_bnode_clear_test),
+> +	KUNIT_CASE(hfs_bnode_copy_test),
+> +	KUNIT_CASE(hfs_bnode_move_test),
+> +	{}
+> +};
+> +
+> +static struct kunit_suite hfs_bnode_test_suite =3D {
+> +	.name =3D "hfs_bnode",
+> +	.test_cases =3D hfs_bnode_test_cases,
+> +};
+> +
+> +kunit_test_suite(hfs_bnode_test_suite);
+> +
+> +MODULE_DESCRIPTION("KUnit tests for HFS b-tree node operations");
+> +MODULE_LICENSE("GPL");
+> +MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
 
-Hi Feng,
+Thanks for the v2. The rename and the switch to HFS_BTREE_NODE_SIZE
+look good.
 
-Thanks for the support on the ping.
+I applied it on top of the node size v3 patch on hfs/for-next
+(a2c27efbbd43) and ran the HFS suites:
 
-Please go ahead with the rebase onto the current media tree and the
-v5, if one is needed. I'm fine with you taking the series from here,
-as I'm short on time at the moment.
+- UML with CONFIG_KASAN=3Dy: 20/20 pass.
+- x86_64 under QEMU with CONFIG_KASAN=3Dy and CONFIG_DEBUG_VM=3Dy: 20/20
+  pass, no KASAN or VM_BUG reports.
+- With HFS_FS=3Dm and HFS_KUNIT_TEST=3Dm, hfs.ko and hfs_bnode_test.ko
+  build and link with W=3D1.
+
+I also checked again that the tests catch real bugs: removing the
+length clamp in hfs_bnode_write() makes hfs_bnode_write_test fail, and
+using the wrong destination offset in hfs_bnode_copy() makes
+hfs_bnode_copy_test fail.
+
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
 Thanks,
-Rodrigo
+Slava.
