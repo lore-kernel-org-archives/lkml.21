@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796616939;
-	b=3KPr/XbOJnodRHvGYEnfnmJpBWm19g6HmaISZgV2eGnnmMBrUZLJMQIU05DDXKeY8fSs
-	 s3CMRJyeQbDScRoRlshanIVBGHTGkM1rwC69pyg3BY7VTjMttWBGaNqy1o6wmabL8dD7F
-	 0Fn7w8SCZWvOJujXRfcp5/afDaxhfJl+JuZ2EDP2/fk3jmvS+/Dr5n1dgZiwq8AcoWoYG
-	 E4cRwO4HDJu8dWraQy7S2JTztk0mFoB7+qu8hWqoqbmuL+3ghXdTrQvfwN7ApAdE5B+bb
-	 x4STonWTjE7Rfhb2FXVBfXe3FBgBPKt7AT8njHN/evOTWdwXHJS4l+mxrBQ52krSUKA==
+	t=1796617031;
+	b=Tr8SnWxzzWqCJDwwBKHjGD0J5kpkRk596uZIUCfDAr8YXijqGfvEO9RQJnXc8IBXlA9Y
+	 PR7Hze8+lXKQ0iY5Ye+y+PeUtDgWNEQKYEfbkLWvQxbq3YeRDRWu41xTeODrYK3HVkMv+
+	 dUMWGtvDVPVyL+XUIyQjc9d5duR9+L3CEYAkhBYKwRdcg3qGwBYtaGOlgzWghOqfB9vJG
+	 dLJ5idpE6qFsFysnDsmMB+Kk+gr80q2zMaRoNpX6FSnDFA8VyAMHe2cDUigWLdPs40ElU
+	 9JGmhH+0tJcYYXRXfurBvpeBmzQxzHIHghGTTVZEoTVam1pmjSuV/kdv5Wx8Ig86u6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796616939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617031;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ZNYtCLrXKC8vbOAMtBT/Wj0WiN7JMIh1XXG4z1TyvCc=;
-	b=EzTzOm2UiWKhDucm0vU65IpmlIsUpEnZuZ7Lg8uWNAcQ0w8Hgi9Vv+a8MO/trEliaWLl
-	 0B47bl9sQjMt4hqRHPSxF00R8LVScXWfX0PUzMTp4DVD5B0qNmnNA1GMC6jltEU/97gxI
-	 ICqpje5v7gg5JFNQm0pg3Mhdu/HCe1cRQYZoJ1l9EEqZtfaE3hxtjyFLaT+3H+FrL//6U
-	 94x8aO9b1697LmXsMqiJ6GEL+VhweId5LXeEzu5mTGGpkaML63HSaOiqAGtYJixas6xIM
-	 isYI1jMNFmAoNSCqqwLd7Z79PhbIJ3hLQlJqWXK/764VQ9qV+1TOZ68iM29p/vy2T0w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fFaOV3nCvcZtwTZDwD4U+p19UYGs8cNisjIAC0UE4I0=;
+	b=n+1jTS/sMG7akOvpdlwQ9kOTkL54j4+LDDV5Fil3NFrC8V7RPSGEA9WdLLha7Qt8uiSx
+	 VcrXf2XZCT/7pfjy+2k3nAUxVvQdhpaCfD3gEivKQ7RR0nenlfhyU/zCGgVx9pA9p/nCb
+	 tCpBHO6PDgrfilLstwSQUWfiNeUPTm3Il9o5urJsg3860JKfUsSLzlgWVf4+m3pejgQDl
+	 eAzp2XNYJww4sB57VkGq6xXN5cge2PX/D05kb8hR42cQ5P4KMKHhU5OylDj+jlvz+PQAR
+	 lMTC06Zr5Zj8Ir0Iav1vhMGSbqyoglwU1MNJ08PUEsEHX92EwYFOOwC9Dcp9v3KH68g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZVVoyWo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfaL1Uyh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5DC606A326;
-	Mon,  7 Dec 2026 04:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8001A606A31D;
+	Mon,  7 Dec 2026 04:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZVVoyWo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A882E1F00A07;
-	Mon,  7 Dec 2026 04:15:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfaL1Uyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB501F0093B;
+	Mon,  7 Dec 2026 04:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796616939;
-	bh=ZNYtCLrXKC8vbOAMtBT/Wj0WiN7JMIh1XXG4z1TyvCc=;
+	s=k20260515; t=1796617030;
+	bh=fFaOV3nCvcZtwTZDwD4U+p19UYGs8cNisjIAC0UE4I0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DZVVoyWoIdaI1pNVGBUIUplh4ovb8VSUhF/IWo28wr3QY8YYB0Kx/AKone2swf3En
-	 iqiTTb+7Kfmur864h+ZY0PYH3HxarfUzNeMLIwptw4NC/b76qshsQed8X5KEZaHt4o
-	 swhbAT7/9wqPsO2Bbw5CIFBmZJ+7CFC3rbA8wVDq/DhS0NBoKJxQwyE1uulYJJ6jjz
-	 WHc/ULO2NlKUdv650q1fSWXFYkEaC3TIS5M1kau/C5dzdZLnfCOrmoawxyKftGHYVd
-	 IGM6kigfoUw6lgH+P0lgWnmrxNVTYYOWuWC/CkPRqMhw3PR+x2tyU7YfuWx/cpG6Qh
-	 BICYd1evV721Q==
-Date: Mon, 7 Dec 2026 05:15:35 +0100
+	b=lfaL1UyhQ4i3zRxUwv8EVa/YQDi8uYwRM4vEOvcX9jh9y9ynrNymbAH7r5BcxWu1t
+	 HN+pT61Q6af8gH5z2MRR3v3ncqzP/MiiBMvjZisReRzyNTtaR1dxutUQdHVH0aFiQi
+	 VOGT5IFZ7Om4Kn7jzyUBD3ugv6QW5CN9KAwGAUEVY/DMK2oiZA1Hw5EFOI3SB0kNfg
+	 JgaPlrcaY9H2DaXOcjKWS88A+LViJKffGQdIL93CfJCNoD1nFGIsO0k8borZlQ5dRy
+	 7GM8kXaRoBOCFZ5b70NLucjEh2gm9ovlZjVr1d/l2sUFs5AePg7cH4C+cmTfUqj18V
+	 cNDiTqxuc00kA==
+Date: Mon, 7 Dec 2026 05:17:07 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Adil =?utf-8?Q?H=C3=BCsrev?= Tepe <tadilhusrev@gmail.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, Michael McAllister <me@michaelmcallister.org>, 
-	phone-devel@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 1/2] dt-bindings: display: panel: novatek,nt36672a:
- Add NT36525 CSOT panel
-Message-ID: <20261207-purring-inscrutable-guillemot-ffdcfa@quoll>
-References: <20261205-nt36525-v5-0-8c3f07ee3311@gmail.com>
- <20261205-nt36525-v5-1-8c3f07ee3311@gmail.com>
+To: Amber Kao <ite_pd@ite.com.tw>
+Cc: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>, 
+	Yaode Fang <Yaode.Fang@ite.com.tw>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/4] dt-bindings: usb: ite,it8851: Add Amber Kao as
+ maintainer
+Message-ID: <20261207-bouncy-prodigious-lynx-fd5661@quoll>
+References: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
+ <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,26 +63,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261205-nt36525-v5-1-8c3f07ee3311@gmail.com>
+In-Reply-To: <20261204-ucsi-itepd-it527x-v4-3-0aa4ee23c790@ite.com.tw>
 
-On Sat, Dec 05, 2026 at 06:20:43AM +0300, Adil H=C3=BCsrev Tepe wrote:
-> The Samsung Galaxy XCover5 (SM-G525F) has a 720x1480 video mode DSI panel
-> made by CSOT that is built around the Novatek NT36525. It is a single
-> link panel with the same three supplies as the NT36672A panel described
-> here, so add it to this binding. Its reset line is active low.
->=20
-> The panel has no OF graph connection: it is only a child node of the DSI
-> host, whose binding does not require an output port. So "port" is not
-> required for this panel. The requirement is kept for the existing
-> NT36672A panel so that its schema does not change.
->=20
-> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+On Fri, Dec 04, 2026 at 02:46:27PM +0800, Amber Kao wrote:
+> Amber Kao maintains the ITE Type-C PD controller support together with
+> Jeson Yang. Add her to the maintainers of the binding.
+> 
+> Signed-off-by: Amber Kao <ite_pd@ite.com.tw>
 > ---
-> Changes in v5:
-> - drop the new file novatek,nt36525.yaml and add the panel to
+>  Documentation/devicetree/bindings/usb/ite,it8851.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+> index 91e9e1824b07..370d6f7dced3 100644
+> --- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+> +++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+> @@ -8,6 +8,7 @@ title: ITE USB Type-C Power Delivery Controllers
+>  
+>  maintainers:
+>    - Jeson Yang <jeson.yang@ite.com.tw>
+> +  - Amber Kao <ite_pd@ite.com.tw>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Odd email. Do you really have named inbox amber.kao and ite_pd? Why not
+using the first here?
 
 Best regards,
 Krzysztof
