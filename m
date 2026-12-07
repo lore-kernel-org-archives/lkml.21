@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623022;
-	b=ckP8/Ft6q6IeAapNnB4PiVWxP39Y8O6w4+nvEJyH0hAip2MXsXk3JnigvI2qO0s4gNbW
-	 JtasrRrnYCC+kk4BoSFzHS5vA6295Je9a4iRRCgu87hlpHvkLAE0JJfCLezkW0IQltNnG
-	 fes83FZjlfsXZJBlKF1KGLBS1vXAOnjxE4dUDJc2rZqObAuIUz8XdHEhs8kEte4qwzGrV
-	 IKg6U1rFScErsVzWefT+hwg9vi6j5s53Z2PdgOBNmzedR8U/hq0X4YLRItuVEIJRcn2la
-	 +z8C/bTzGTmonUlhvGk207t/vVK8lRtcjirvZx2vDHfb6O9JVqA7j299ihsOVOxFyaw==
+	t=1796623025;
+	b=i3dZRy2UiyvCCUCa0VUlq4Vac9cxu8JnIh+VhQuZjN8ZhJ7mhpkyX5b5CIb512Y0YoI8
+	 7yZZc4ynX1x14Pl75vCCQym+dNYIjJElqqBAVzhSd3BvVHleU5hZ7lRf48T9K3dzhxx9h
+	 RaVTxIE1E6JELDPSKdc/nR9ExVnRaHGm7WTubyg2CKhoeAxH3nrHt3QvHT3ANqr1YJO6j
+	 zy8eRPm+dfI5FtIhcAh8OJSv/mjCep0+V4NyCUkbQDrsrpVhiNlIkKVLF6v7hiMeTgXVg
+	 oo3HtG21ufjy5Wkn3p0//Lu/c/4L43XprURUpGAtIVYnWvP8Q7ZNrjtfVx0omQSiSVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623025;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uA6ylw7Pe99Kl/SH48jHWd9j7j76MzM0oAZMCqZdTGg=;
-	b=t/D/GL7a1IfcYF+ElRncVLJMWUzz46/jQlHtU1WA63TwgBihkkYxbhsQLxYohuzJ6GHr
-	 AyH/k9PpWHcxzo9Q6gmlDy+bQS5TdPMNEKe7azKzWz6Er0YT9LEtLBHGPPDtbBupfZDYe
-	 AGFxePz1qXjM73c2/cQ7Eq/efsO+BgaQvlnutvD85SOlyM6bApHs6h74AP7RI+iJCum51
-	 qv8XyHBJb4rMg7+oc+lIxYPFCYhuN23cATjpsN2NvxCDmmfTl7SPt7pJ6Ktyk50UJ4x3y
-	 1auYkwIY6Qb9o5+9GaoJ3CxMf4sM2DskHuGSKYBEpvtjGXczt96IBJQ8BO6o60mLPig==
+	bh=ZBrT2xkhu0oA1foKInhD/mcvOCrNvP5z11gCqtJqUlU=;
+	b=obkje/95mY31eu1E1OMS58bpv4qjgyOcxdlxlwXL36q2XhK+8gxpZNeVi+PpulmkRkN9
+	 Y9oObcxruUndO9hPOsHh3kfOYf3S6Gl2skIpJ9cyDRdiF3BOXWoE880KQMt033rmugo1I
+	 gdGCrHjIZc3wCLfz9bXW+XXGN/P0601XeDJgQ7u+GwhLemvDuxgng6fsKdyos3dYkUAZ5
+	 gyR6JBJv29NgQUbgDqnSmKkYRahnTm4Hb7HuDyQBIzsIQD74jcuoTsH/T4V/GQg6mC/w1
+	 jOhkO/CRDKXWF+2WGYzXrezyYSUveQGGPgo2T8xnghnpfmMBy+Z+qQD292yA/hQA1IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LmN1W62n;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=isdXPRIS;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A005606A324
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A005606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBD1606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBD1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LmN1W62n
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso1289508eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 21:57:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=isdXPRIS
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-377157fde7bso1436642eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 21:57:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796623021; x=1797227821; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796623024; x=1797227824; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uA6ylw7Pe99Kl/SH48jHWd9j7j76MzM0oAZMCqZdTGg=;
-        b=LmN1W62nmjl1vUau1R9Sp4FKjZEJiaGe3i4Q14nViZmniBQvFR5L4qct3+pbm6325f
-         1s9LuF+K1Z3uStllDcHSnR65ZMUvcvOzHKHTsup6H4PlZnzSo+nyohuYA/OBxT38oaFM
-         KIKcW6ttDwCcGhgyy1OAtCWF5hy2Nb9gOG2AK7QB/JHD1gUBIp4VmfPwyN4By473qsdJ
-         IxLuevz6lIFm3u/LdiwGkTQjAnjVU/UAXVQDTgi/NNopDru+oLHuCj74gX/5wyhhCw6T
-         Ns5XqH5wG2odjTNnlkMxFbjDBFw8DoqdmN/Z4OzyMLLO+vQMBYa3qjtBcviEkvwsEKka
-         ykCg==
+        bh=ZBrT2xkhu0oA1foKInhD/mcvOCrNvP5z11gCqtJqUlU=;
+        b=isdXPRISZM9A6DYAnxFf/XFSeDvdwP7XcniLPS38MjoIbipm1orOB7Ffa3jTJQOeCQ
+         m65j6cOHAzCzFK8WKmggSo/AsAHHXESfJmD04UAnvi8vX7q4qhSAJTlkCAZzPq8TMn1W
+         Kmpswrr3YtMd3j2C3J1AY0u4uj3kQFsVVgSSC8najNySXdC9iCra+AbQj+MMrqYe3Hb6
+         1mnFW9zBhb11PKo2gFlKxZSftwkgBjUStmtxSkt+xanSPyLSZFiP1jvTp8l5NVhtrose
+         KqzCzfM5b4LnAKbs+dD0wV4fjRs3FDo7npj6j6F0uzsfIP6BFxq5EwnPAD8JBm31G0W2
+         MkQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796623021; x=1797227821;
+        d=1e100.net; s=20260707; t=1796623024; x=1797227824;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uA6ylw7Pe99Kl/SH48jHWd9j7j76MzM0oAZMCqZdTGg=;
-        b=ePHPb3mxaKBn8RCLuChDXhsKOJ0P3qcXfg66tooZRgKS4YFaohjXc/71rN6XwHrvi7
-         bgXbTNODd7w6YYoNphGNQyVvlzQiDvx8cgpGBNXgEKm046V4D0lllfyn+VAi3xwWnrxo
-         3YjFTBffxZObfab1vyu0ElkETf0SzZOR9HEUkMG0nM/p6HA3tNTRNucsvIU99X5CGmGa
-         V1HApwjRMKGYXVfVBh0kDLez5s5sRcqdm8m4kYuKXIdrtcIj9MI3Wg0hcx3rj4B1nlXI
-         rrnHgPOVr3dqimBaOZbGPgmxiHryJQDcp1aGqQ1Uyn5mejilbC3JZdn74R0UtAP/Y4sI
-         SLcA==
-X-Forwarded-Encrypted: i=1; AL+hErFAm8H00T1d3NuD5fZavIL/VN3fuaq0SQr9zPTQvdcXXym816Guj8H13gxLzMfhteEqvC+zSSwSSS02vTc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwhpB59f6yeRtQ0IUP0DM9MO254EtQduaaxXi7uwiOqkHrieYK
-	nlJm6g81YXQJjJ9CuFOacEPyfJjH4CTj+H7VFIkt6sMgH4a+lMB0HZHj
-X-Gm-Gg: AZFdTZfVDnv9H0E2AW6Gvp54IrZ3XFJhN996elYUNjvN3fBOdCdMZYM5NqFhz8qXDKb
-	p1BOj0SeZZeV3UkklN1F741FwPM6Nh4Mh5W5wOGrMQJxd7ir2pQkXFZwLiTcsiHqniAIpzqtMAe
-	i5UIX1Xs366iZBeCn8PxoE1tTKsAor2TKbnqPgRc1Bhvan1DDCwtHThLnUlcs9vmgqB7u9ruCnQ
-	19MMu+rAi7CV9mPZe0LaIYZOE/fOYzB4+9Wa7+DCH0OVYSr5IYxuvg8UvsIQm1+IXIm+PBcQrCm
-	HoCS5hYV4paWE3n6yg4FUobF7CuFEacebiSWaN9DitGdZQzFg9r7lJXjk3dCMqg3xLRiSH/BNCd
-	TuOsFbWH+c4ow4gZ3zVaQRgbuT2Doq1jbyCleu41jw9PIBN7pdJZvz+M2l23fuPhc/xcOPSE7Na
-	NZkBhCB+nFltMBCXG02t4rvuHA6hjdjkZ6sDzWDnNWAHGXYnzpqglENEDO2HVmNspM5z8hx1bNb
-	zUUfpV2l61hdPYAY/HyB5KpAh0+zEO6PlYM+9fTA/aAf75YgauB1EewpCttfhb3zql02w/ALN5u
-	jF4VwosidtEifhy4hH08ArilL7W779s3cQ1x3MN9hH+O8GtRi0Pt6N8+S9YrRexgelzLP0KtST5
-	i9hDdJJ4=
-X-Received: by 2002:a05:7301:907:b0:386:c3c2:a37b with SMTP id 5a478bee46e88-38751fc4a6emr10453000eec.4.1796623021489;
-        Sun, 06 Dec 2026 21:57:01 -0800 (PST)
+        bh=ZBrT2xkhu0oA1foKInhD/mcvOCrNvP5z11gCqtJqUlU=;
+        b=p8mYPBXwKElP642dgLW645ushzZ5bFClMTPd+zdCZ2FLSMualx8AMP+asnN6YdaL6W
+         iQ5e1l3iuAGobSS0xC84KvrWx3Qm3mF6F2RExc2htbPyRrdLIqi4DAGHWdMZ+ch5gFXA
+         cZoW7QTmVuS9+jx6Ne8hUwb3+8rajujSVYGs83+46qmsX3NJiP7BN8Shsldi6h6pbcio
+         yJaqGpQ1oYFaxtIFu3K6qm+eo6fvL8EmycfboPkr/90zdCU2DO3Ojk/ktezI3OEwI3h8
+         0q7zmrNQYFpW0lmM+u7JZ98ZKRqPbQGOEzd5iK3cfxFj3RxiW1bCTXoyNMdQCvrfVn6H
+         xB5Q==
+X-Forwarded-Encrypted: i=1; AL+hErErUhbF0+c2l72TyQAfpGd1/Xy4nKBjJcs7d+3ZbQyaAK3UQyiokw8FI/I6gGtPZhbs4YeMaQl1KkmoE4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMSmH9Te9y3jgLrw+PMz0Tvu9VtIkFTLvVFHkVBr/MqP9IszUK
+	1/64nc2B+/3RIwDReyiu0xy6KFoisqlGsjPVBCh2OjPBYC1Eaa9L6eRU
+X-Gm-Gg: AZFdTZcilmBTxRZ/wIscAcHciH2WRDGjM/zOPQT6//tyzKPX18pVrAgSMDPviRQ4xj5
+	ZVxXkZr0F4BaB/dpVrNL2t4KbUFnxbDneAFc/caejHcB+oTspGa1WKCp1xYF89kugf8AljcZSnE
+	sq1qt9Zh7saKvyjwXvksX5VSNMU3Mt5Y8K4ZmvnT6xx+8yrMYY4RfKBYKRKhDl+k7Hd/Yevz3vA
+	wYvwEJjzwAXlx1KLMnfvBzzSfPA8MnFu0O5F+ZoiTo44jXVI9v0F0MCH5EOraOhZq9UPhMmpD0O
+	Gx2bn+g8OZ/OuQ9YlhlBbcNKzhZwjb8SwM5ZSO4GRkgOyrVtjbxDJ9dXF4fLBZOelw9tnnFw731
+	b56nKr1Nu65qcETY1f8uiY47X/6+C+3OZoifSMM4shwBfd5wMAa5vkdFGBFxiZsoe9Cyv0uG+C7
+	8nsT44mtk9xV/KZN8iX3RxCMy2BKKyazS9x+Y048R8JxCXuN6y/EynDmTbUFeAPFifUJdhZtBZ/
+	kJe1GXssTbUZPZ9g6aVcFwNhHB5FAJCpaZ8Y4WvD3zk6ZXqogsAEo1wXG1hNy8CEONXh75ZeMSI
+	ppOksv4heiZunffBNOwu5UdqJLBCeCegtt21w2cuEqEqTBSCDcK+GXlK+q7cyOcmwT7FfRbetVT
+	HGmCWuF4=
+X-Received: by 2002:a05:7300:72ce:b0:36f:202c:48 with SMTP id 5a478bee46e88-38752155739mr13606449eec.14.1796623023731;
+        Sun, 06 Dec 2026 21:57:03 -0800 (PST)
 Received: from zihui.lxd ([137.132.218.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm41814488eec.25.2026.12.06.21.56.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm41814488eec.25.2026.12.06.21.57.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 21:57:01 -0800 (PST)
+        Sun, 06 Dec 2026 21:57:03 -0800 (PST)
 From: Zihui Guo <youzih27@gmail.com>
 To: Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -87,9 +87,9 @@ Cc: Alexandre Ghiti <alex@ghiti.fr>,
 	=?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
 	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] riscv: misaligned: Do not decode cm.push as c.fsdsp without Zcd
-Date: Mon,  7 Dec 2026 05:56:53 +0000
-Message-ID: <20261207055655.3554582-2-youzih27@gmail.com>
+Subject: [PATCH v2 2/2] selftests: riscv: Add a test for misaligned cm.push
+Date: Mon,  7 Dec 2026 05:56:54 +0000
+Message-ID: <20261207055655.3554582-3-youzih27@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207055655.3554582-1-youzih27@gmail.com>
 References: <20261207055655.3554582-1-youzih27@gmail.com>
@@ -104,40 +104,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The misaligned store emulation decodes the c.fsdsp encoding without
-checking for Zcd. Zcmp and Zcmt reuse that encoding for cm.push,
-cm.pop, cm.popret, cm.popretz, cm.mvsa01, cm.mva01s, cm.jt and
-cm.jalt, and both extensions are incompatible with Zcd. On a hart
-with Zcmp, a cm.push with a misaligned sp traps and is emulated as
-c.fsdsp: eight bytes of a floating-point register are stored instead
-of the register list, sp is not adjusted, and the task continues with
-the wrong stack contents.
+Zcmp reuses the c.fsdsp encoding of Zcd. Run cm.push {ra}, -16 with a
+misaligned sp in a child process: the push must either complete or
+raise SIGBUS. Without "riscv: misaligned: Do not decode cm.push as
+c.fsdsp without Zcd", the kernel emulates the misaligned store as
+c.fsdsp: sp is not adjusted, f16 is stored at sp - 8, and the child
+continues without a signal.
 
-Only accept the c.fsdsp encoding when Zcd is present. Otherwise the
-store is not emulated and the task gets SIGBUS, as for any other store
-the emulator does not handle.
-
-Fixes: 7c586a555a48 ("riscv: add floating point insn support to misaligned access emulation")
+The test is skipped when hwprobe reports Zcd, and when the hart does
+not run 0xb842 as cm.push with an aligned sp.
 Signed-off-by: Zihui Guo <youzih27@gmail.com>
 ---
- arch/riscv/kernel/traps_misaligned.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tools/testing/selftests/riscv/Makefile        |   2 +-
+ .../selftests/riscv/misaligned/.gitignore     |   1 +
+ .../selftests/riscv/misaligned/Makefile       |  10 ++
+ .../selftests/riscv/misaligned/cm_push.c      | 107 ++++++++++++++++++
+ 4 files changed, 119 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/riscv/misaligned/.gitignore
+ create mode 100644 tools/testing/selftests/riscv/misaligned/Makefile
+ create mode 100644 tools/testing/selftests/riscv/misaligned/cm_push.c
 
-diff --git a/arch/riscv/kernel/traps_misaligned.c b/arch/riscv/kernel/traps_misaligned.c
-index 6e8ae6c66322..4e5d1d09a71e 100644
---- a/arch/riscv/kernel/traps_misaligned.c
-+++ b/arch/riscv/kernel/traps_misaligned.c
-@@ -387,7 +387,9 @@ static int handle_scalar_misaligned_store(struct pt_regs *regs)
- 		fp = 1;
- 		len = 8;
- 		val.data_u64 = GET_F64_RS2S(insn, regs);
--	} else if ((insn & INSN_MASK_C_FSDSP) == INSN_MATCH_C_FSDSP) {
-+	} else if ((insn & INSN_MASK_C_FSDSP) == INSN_MATCH_C_FSDSP &&
-+		   riscv_has_extension_unlikely(RISCV_ISA_EXT_ZCD)) {
-+		/* Without Zcd, this encoding is cm.push, cm.jt and the like */
- 		fp = 1;
- 		len = 8;
- 		val.data_u64 = GET_F64_RS2C(insn, regs);
+diff --git a/tools/testing/selftests/riscv/Makefile b/tools/testing/selftests/riscv/Makefile
+index 5671b4405a12..50e922ad45ff 100644
+--- a/tools/testing/selftests/riscv/Makefile
++++ b/tools/testing/selftests/riscv/Makefile
+@@ -5,7 +5,7 @@
+ ARCH ?= $(shell uname -m 2>/dev/null || echo not)
+ 
+ ifneq (,$(filter $(ARCH),riscv))
+-RISCV_SUBTARGETS ?= abi hwprobe mm sigreturn vector cfi
++RISCV_SUBTARGETS ?= abi hwprobe mm sigreturn vector cfi misaligned
+ else
+ RISCV_SUBTARGETS :=
+ endif
+diff --git a/tools/testing/selftests/riscv/misaligned/.gitignore b/tools/testing/selftests/riscv/misaligned/.gitignore
+new file mode 100644
+index 000000000000..4193862b4cac
+--- /dev/null
++++ b/tools/testing/selftests/riscv/misaligned/.gitignore
+@@ -0,0 +1 @@
++cm_push
+diff --git a/tools/testing/selftests/riscv/misaligned/Makefile b/tools/testing/selftests/riscv/misaligned/Makefile
+new file mode 100644
+index 000000000000..7e5fe6a244dd
+--- /dev/null
++++ b/tools/testing/selftests/riscv/misaligned/Makefile
+@@ -0,0 +1,10 @@
++# SPDX-License-Identifier: GPL-2.0
++
++CFLAGS += -I$(top_srcdir)/tools/include
++
++TEST_GEN_PROGS := cm_push
++
++include ../../lib.mk
++
++$(OUTPUT)/cm_push: cm_push.c
++	$(CC) -static -o $@ $(CFLAGS) $(LDFLAGS) $^
+diff --git a/tools/testing/selftests/riscv/misaligned/cm_push.c b/tools/testing/selftests/riscv/misaligned/cm_push.c
+new file mode 100644
+index 000000000000..9d692509bd35
+--- /dev/null
++++ b/tools/testing/selftests/riscv/misaligned/cm_push.c
+@@ -0,0 +1,107 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Zcmp reuses the c.fsdsp encoding of Zcd. Run cm.push with a misaligned
++ * sp: whether the hart or the kernel handles the misaligned store, the push
++ * must either complete or raise SIGBUS. It must not run as c.fsdsp.
++ */
++
++#include <signal.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include <asm/hwprobe.h>
++
++#include "kselftest.h"
++
++#define RA_VALUE	0x5a5a5a5aUL
++
++static uint64_t stack[16];
++
++/*
++ * Run cm.push {ra}, -16 with the given sp and ra: it stores ra at
++ * sp - sizeof(long) and subtracts 16 from sp. Return the new sp.
++ */
++static unsigned long cm_push(unsigned long sp, unsigned long ra)
++{
++	unsigned long new_sp;
++
++	asm volatile("mv	t0, sp\n\t"
++		     "mv	t1, ra\n\t"
++		     "mv	sp, %[sp]\n\t"
++		     "mv	ra, %[ra]\n\t"
++		     ".2byte	0xb842\n\t"	/* cm.push {ra}, -16 */
++		     ".2byte	0x0001\n\t"	/* c.nop, keeps 4-byte alignment */
++		     "mv	%[new_sp], sp\n\t"
++		     "mv	sp, t0\n\t"
++		     "mv	ra, t1\n\t"
++		     : [new_sp] "=&r" (new_sp)
++		     : [sp] "r" (sp), [ra] "r" (ra)
++		     : "t0", "t1", "ra", "memory");
++	return new_sp;
++}
++
++/*
++ * Run cm.push in a child, which exits with 0 if ra was pushed and sp
++ * adjusted. Return the wait status of the child.
++ */
++static int run_cm_push(unsigned long sp)
++{
++	unsigned long new_sp, val;
++	int status;
++	pid_t pid;
++
++	fflush(stdout);
++	pid = fork();
++	if (pid < 0)
++		ksft_exit_fail_perror("fork");
++	if (!pid) {
++		new_sp = cm_push(sp, RA_VALUE);
++		memcpy(&val, (void *)(sp - sizeof(long)), sizeof(long));
++		if (new_sp == sp - 16 && val == RA_VALUE)
++			_exit(0);
++		ksft_print_msg("sp %#lx -> %#lx, %#lx at sp - %zu\n",
++			       sp, new_sp, val, sizeof(long));
++		fflush(stdout);
++		_exit(1);
++	}
++	if (waitpid(pid, &status, 0) != pid)
++		ksft_exit_fail_perror("waitpid");
++	return status;
++}
++
++int main(void)
++{
++	struct riscv_hwprobe pair = { .key = RISCV_HWPROBE_KEY_IMA_EXT_0 };
++	int status;
++
++	ksft_print_header();
++
++	if (syscall(__NR_riscv_hwprobe, &pair, 1, 0, NULL, 0) || pair.key < 0)
++		ksft_exit_skip("hwprobe failed\n");
++	if (pair.value & RISCV_HWPROBE_EXT_ZCD)
++		ksft_exit_skip("Zcd present, 0xb842 is c.fsdsp\n");
++
++	/* With an aligned sp, check that 0xb842 runs as cm.push */
++	status = run_cm_push((unsigned long)&stack[4]);
++	if (WIFSIGNALED(status) && WTERMSIG(status) == SIGILL)
++		ksft_exit_skip("cm.push not supported\n");
++	if (!WIFEXITED(status) || WEXITSTATUS(status))
++		ksft_exit_skip("0xb842 does not run as cm.push\n");
++
++	ksft_set_plan(1);
++
++	status = run_cm_push((unsigned long)&stack[4] + sizeof(long) / 2);
++	if (WIFSIGNALED(status) && WTERMSIG(status) == SIGBUS)
++		ksft_test_result_pass("misaligned cm.push: SIGBUS\n");
++	else if (WIFEXITED(status) && !WEXITSTATUS(status))
++		ksft_test_result_pass("misaligned cm.push: ra pushed\n");
++	else
++		ksft_test_result_fail("misaligned cm.push: wait status %#x\n",
++				      status);
++
++	ksft_finished();
++}
 -- 
 2.43.0
 
