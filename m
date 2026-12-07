@@ -1,52 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643991;
-	b=fbhkr9qZ6BfXobirs8HJL+WSFVOHljmJCVc9OIFxAHGYxZjw1NDLV1caHYXiZ/extyaK
-	 0kpSF6kW3Wv0HcqGSw0Py/Ubt5y2STxnH27uQL97PyE6NIcmwbuWpDCsBkJLVP5wNFypM
-	 NJVCN1Oe/I2MaixeMTlAisMKg3/y6xqK31+SBIOWp5IEpYis3J1iCpnt+65IwzrP36uX5
-	 gEwIv2n4ciFBCwwJBGg6Wz2YBjWxQyz+EJFZS5DieclBCYsVnKWxJDE0bQ8cR7L2Cyoui
-	 o+6+TCosLQTVa0W8PGhHnuWDt+k3I9rpEew0Z/Y35U8VuA4vx6/BJOIrkqomHCMik5g==
+	t=1796644093;
+	b=BHBb635VAsNMUl411AaSpO1onN6hVuxd4PSy2jg7A2ABrCtOpEGU9o+BShY6kTpy76oG
+	 aG/nzQmk6tN0SamM8fqujkganPP54Wh1qUAJGfd1yBHYPCC3CRdbcvQDaNYzcq5sqUF3T
+	 capFnsEx9qjsRJecvItAQuP2bGLOMm5usLiv3kfb91b0hES87IKWITVFu1jxdM0T5K4ha
+	 9UUnZty9dV4FmfaHRECC5yos/2+1gWXD1y8mkr7iIqCO8njZyHr8w7Uc/+BZzarlghLyH
+	 J99pBBVU2pLytiOvj/0YWmkDgquauIFRjm8bUbm9ru0BeQ4Fs0RMiPWS3WsBJkUcOJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643991;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=3FFEjMVS9G0KVnzS8ljjgQ7qcikr5v6OvtoRMcXRlnM=;
-	b=cWRaKvZmEOS3IGCiwVH/44MePpuLjxQGtdNPjkICQG3bu/Wt29YRNql7tkYnCVDQR5HF
-	 8YRXBXjy2XucuVw1zmk4U3N4qapyD5rIUuOL+HIomHVIKerlCowHgzzP3CXR9eZ/1WXdN
-	 N/2ofYcsfTHkp4k3DKJDb3HcpoWv+rVpIsC7saXj/43Ndmr83CMzPVvHJ6L5S2O4a20y7
-	 5fDO3fwmCFAbnZF4KqQ+IR/CMQjswv6/Q0Qg/BkQcXKbehpOtH1q8JSgh0cSKddRroPz3
-	 8yIkAnLcp+dQeVCGWl3sRRcn+tatevlLqVMeWUxzsgywcDs6jbod1qxNzkoMcAkhD8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
+	b=uOFUoVOljqgKiX9md41tNlgtYIxFPHiMX379U5T381IsJUka3o+kS/d1ksWTrkJFOjv4
+	 zFgU7kV0RzqS/usTdtSEdBnDeIC2dut1CCyOblQ+PKR8b/rItCYd9rusz73FnZrjzXtis
+	 KT+/pPhKotp2mNmR/GZL3JREWAuiSdo2p8sz7z94vRi7DwcH2CohDh8FXri03fJMxwSFk
+	 +FDkZ6usCQEOcAPoAjXamjszAovsZP7XZg6DW8NfrxOpNCgarpOvekfYkJKNMPA0wzO2N
+	 +q9O/g+44+uJGVY5z3ZQJTCV/TW5YqV5F3OxC+oENQd53ZlX6bVzId2UWN6zaXtCvZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hNvr8SAI;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1188A606A32D;
-	Mon,  7 Dec 2026 11:46:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1188A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyzAK0YI;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD331606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD331606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hNvr8SAI
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A62FE1476;
-	Mon,  7 Dec 2026 03:46:27 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D430A3F632;
-	Mon,  7 Dec 2026 03:46:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796643990; bh=ESPVcatsdZ0upc9Q4DV1inFUSLuWAifRJTKSG46tve8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=hNvr8SAIU8SvJZrV7tDNOmdqBbWELG5iooLY7sY41+0BVuag91o5N1y9U+WSezGzI
-	 +4Lp/wnUPo/LMxe91NIP30QJbF+oh3gFp3fCV3HHvSvwjqPw3cjcKHYoWTCT6niq7c
-	 Nqix2VsBhFXV4TYXUtw/tewPjPCMPs4kz40Ut3YI=
-From: Leo Yan <leo.yan@arm.com>
-Date: Mon, 07 Dec 2026 11:46:15 +0000
-Subject: [PATCH v3 6/8] perf: Assemble split thread maps in script and stat
- report
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VyzAK0YI
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so32214e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:48:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796644091; x=1797248891; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
+        b=VyzAK0YIoT1apt+toCAl2TBeJPlRGMXcVPIHhIMYZV9q26rbPv/kZCJOGslfLm0ihF
+         +VwxN/QtCdJiBAfQ6n4f75gasgUS5425NiO98cPTwTcvUNojFtHZnuo3MjIctqTyiXLZ
+         mHQopMM5mlW3ymvX/tnQoeH59ou5yz7f1kw96q+iqKsREfxtmqWrKHzAZDCSL/aBsuEx
+         DRak8M8BIYGx1+SRh9sYA8Nv2r1aFGhsW08PWlK1mJm/L4sq41ZsCjKGH/RGnKBqRHza
+         W6vav+Gh91ZwXDYkIorUCpmbdGH8uxOGq/g1svxWjNamp53IPLASABorMiSbo22lPJd3
+         aU0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796644091; x=1797248891;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+aTuU4gK/s1ZcaT/Rym1Lv2i9MnThe4StM0D3aDCfGU=;
+        b=enY96AtK6aU5J0qja3G6jWaj8eI2LrWiT94tv1X9IjEaPmswdHG98UfdYAdbFFWm5O
+         l6Qn+X7kEeaFMMFp2PoPo6Eax6yTKJixe0WuVypntJ2/wUrNXYrvcC44QEOGDyflC2lg
+         ov6HF6ZSC3GhFyfjA50gzW4CHNMKAAchW68JwbVhrpWqkpHLLDSlKWyOZkbY3p9V4BDV
+         EtQpxIfPhexVlV+kMYMoX1UwTlz0rK3DJxD/h3SY8vizTk267gKvkvge5F2mTeKdRvqX
+         e2WTJHvBH0hWqKIZx+qMbzelffi+3kZOk6kcf61GYMRYK0ZqTyUSiKMo0BVwiIYdpcfa
+         v/QQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrdclNX/tpR1b7h9sK6mkwYT21gkZMACkoOlT7ktJI55Myauhiu4U/AA5fVwV/bOkd+ZXBt4LWZ/y569M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwQ+uXfj6EOklp3OIREQGZNvId/5pPwT0/j+q1avsdjuI5SOVc
+	1Iuu9CP0M4Fol7yYbjM3uBNGUJCdpXk2phE7yDzNo9Mk/1C3iHe7/Yla
+X-Gm-Gg: AZFdTZdEi/2CR8G7Ad95vhivGznyaKMOdjqzgdf+QIX4/RHLJeAD7OdZn0FrUkJDz3G
+	fEhW5zp/voPsZza13Uz6OajoaRGmiHcYsV03NZRSJ9m2VJNYI/vzTulsTALUgtRvfxfGVA7FgYW
+	OujBgeCuu1ymKQ01NtgJa6JLo941w8TkSIrVbkZ24nIbIcGZcVlEIKZ4IkbKp0SvZRhR67NTfNi
+	wZZT8+UUwGNN1wFq8PslhltkcN9PVjaCN4TJf+OBCnEJYYr9TeJD//ab7nfJMwq+zUJmwyFSUF3
+	71fu1o/y8RpWaL/BouTvC6RiLPhIDRq5U9h4nq0p9zidqwWhHpPa5Fl+v6lZWKKxDp81Qpe/Pzv
+	8r3oj06ePxuQWl/iLYPOjBYeY1a/dy32oMtVB/lhPrRf1397U7jybHEO0V4ryWxS5Zcgz5SWzNC
+	l2sy/YHYrzJZuHCo8AuGJlSuh+EVzAPnsR3zwkIsa/Mov3z5JCPFa2IzQZKEB+/lOLE4IGIlui+
+	LtT1aAIYeSHnLPiLFkeMnELc0D4L3fwd0gCKtIIQp2SOVKBrQCqdRfjYxeSc9ICS8e1dIvYyCS2
+	lj2M+x3OfTFtbQ0FtwWhUrTTL+krL6fFkiZkDg2tOSWkKHt7ezxrggElHTK55D7Q/GB7T46JzBH
+	XstCitLDu
+X-Received: by 2002:a05:6512:ad5:b0:5bf:d653:ff04 with SMTP id 2adb3069b0e04-5c3861cc211mr2252563e87.60.1796644090636;
+        Mon, 07 Dec 2026 03:48:10 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b01e08ec4dsm16871131fa.26.2026.12.07.03.48.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 03:48:10 -0800 (PST)
+Message-ID: <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+Date: Mon, 7 Dec 2026 13:48:08 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,356 +93,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kim Seer Paller <kimseer.paller@analog.com>,
+ Ariana Lazar <ariana.lazar@microchip.com>,
+ Rodrigo Alencar <rodrigo.alencar@analog.com>,
+ Joshua Crofts <joshua.crofts1@gmail.com>,
+ Janani Sunil <janani.sunil@analog.com>,
+ Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+ <axaU_7h35oD_UNG_@ashevche-desk.local>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <axaU_7h35oD_UNG_@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-perf_fix_large_threads-v3-6-7d7f40389d0d@arm.com>
-References: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
-In-Reply-To: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Suyash Mahar <smahar@meta.com>, 
- Amir Ayupov <aaupov@fb.com>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=11579;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=ESPVcatsdZ0upc9Q4DV1inFUSLuWAifRJTKSG46tve8=;
- b=zHNE8YneMlcLtqoXdM+xLew9OARysJ1d6DAJH3gVxus+Tp0KxPIJIOw747itgGBESEJzPkpLa
- iHcvJHSvTKHDyQol8vcCB4YjMi7sEqaj9/9Jy9aIgAI06tyzNSilmXg
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-Add thread_map__append_event() to assemble records in order, and reuse
-it for single-record construction. Free any command names copied by a
-failed append.
+On 07/12/2026 13:14, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
+>>
+>> The BD7971x are logically similar to BD7970x. Main difference is the
+>> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+>> BD7971x use 10-bit DAC word.
+>>
+>> The SPI data format differs. The BD7971x requires two least significant
+>> bits to be zeroes, and carries the DAC word in following 10 bits. The
+>> channel number is in highest 4 bits.
+>>
+>> Add support for the BD7971x family of DACs.
+> 
+> ...
+> 
+>>   config BD79703
+>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+>> +	tristate "ROHM Semiconductor BD797xx DAC driver"
+> 
+> This...
+> 
+>>   	depends on SPI
+>>   	select REGMAP_SPI
+>>   	help
+>> -	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
+>> -	  to Analog Converter (DAC).
+>> +	  Say yes here to build support for a few ROHM Semiconductor Digital to
+>> +	  Analog Converters (DAC).
+>> +
+>> +	  | 8-bit   |  10-bit | channels | voltage ranges |
+>> +	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
+>> +	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
+>> +	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
+>> +	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
+> 
+> This is an interesting approach, does it look like a table in the help? What if
 
-Keep the map private until the final record arrives. Publish it to the
-evlist and allocate counters once both the complete thread map and CPU
-map are available. This avoids reallocating a map already shared with
-the evlist.
+Yes. I see it as a table, (but I am biased). If you ask whether the help 
+is actually rendered as a table in same way as markdown:
 
-Signed-off-by: Leo Yan <leo.yan@arm.com>
----
- tools/perf/builtin-script.c  | 46 ++++++++++++++++++++++++++++++++++-----
- tools/perf/builtin-stat.c    | 52 +++++++++++++++++++++++++++++++++++++++-----
- tools/perf/util/thread_map.c | 51 +++++++++++++++++++++++++++++++++----------
- tools/perf/util/thread_map.h |  2 ++
- 4 files changed, 128 insertions(+), 23 deletions(-)
+| col 1 | col2 |
+----------------
+| foo   | bar  |
+| baz   | baf  |
 
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 88aaf9cfd132a7aa80ae240edf8268e59af9cc47..e9fc3c7b1864789b3f99a1f0534c0d6a10e0ed9f 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -162,6 +162,7 @@ struct perf_script {
- 	bool			show_cgroup_events;
- 	bool			show_text_poke_events;
- 	bool			allocated;
-+	bool			threads_is_appending;
- 	bool			per_event_dump;
- 	bool			stitch_lbr;
- 	struct evswitch		evswitch;
-@@ -3416,6 +3417,10 @@ static int __cmd_script(struct perf_script *script)
- 	}
- 
- 	ret = perf_session__process_events(script->session);
-+	if (!ret && !session_done() && script->threads_is_appending) {
-+		pr_err("Incomplete thread map: missing final record.\n");
-+		ret = -EINVAL;
-+	}
- 
- 	if (script->per_event_dump)
- 		perf_script__exit_per_event_dump_stats(script);
-@@ -3940,13 +3945,34 @@ static void script__setup_sample_type(struct perf_script *script)
- 	}
- }
- 
--static int process_stat_round_event(const struct perf_tool *tool __maybe_unused,
-+static int process_stat_event(const struct perf_tool *tool, struct perf_session *session,
-+			      union perf_event *event)
-+{
-+	const struct perf_script *script = container_of(tool, struct perf_script, tool);
-+
-+	if (!script->allocated) {
-+		pr_err("Maps are not allocated: threads_is_appending=%d\n",
-+		       script->threads_is_appending);
-+		return -EINVAL;
-+	}
-+
-+	return perf_event__process_stat_event(tool, session, event);
-+}
-+
-+static int process_stat_round_event(const struct perf_tool *tool,
- 				    struct perf_session *session,
- 				    union perf_event *event)
- {
-+	const struct perf_script *script = container_of(tool, struct perf_script, tool);
- 	struct perf_record_stat_round *round = &event->stat_round;
- 	struct evsel *counter;
- 
-+	if (!script->allocated) {
-+		pr_err("Maps are not allocated: threads_is_appending=%d\n",
-+		       script->threads_is_appending);
-+		return -EINVAL;
-+	}
-+
- 	evlist__for_each_entry(session->evlist, counter) {
- 		perf_stat_process_counter(&stat_config, counter);
- 		process_stat(counter, round->time);
-@@ -3975,6 +4001,10 @@ static int set_maps(struct perf_script *script)
- {
- 	struct evlist *evlist = script->session->evlist;
- 
-+	/* Appending can move the map, so share it only after the final record. */
-+	if (script->threads_is_appending)
-+		return 0;
-+
- 	if (!script->cpus || !script->threads)
- 		return 0;
- 
-@@ -3996,18 +4026,22 @@ int process_thread_map_event(const struct perf_tool *tool,
- 			     union perf_event *event)
- {
- 	struct perf_script *script = container_of(tool, struct perf_script, tool);
-+	int ret;
- 
- 	if (dump_trace)
- 		perf_event__fprintf_thread_map(event, stdout);
- 
--	if (script->threads) {
-+	if (script->threads && !script->threads_is_appending) {
- 		pr_warning("Extra thread map event, ignoring.\n");
- 		return 0;
- 	}
- 
--	script->threads = thread_map__new_event(&event->thread_map);
--	if (!script->threads)
--		return -ENOMEM;
-+	ret = thread_map__append_event(&script->threads, &event->thread_map);
-+	if (ret)
-+		return ret;
-+
-+	script->threads_is_appending =
-+		event->header.misc & PERF_RECORD_MISC_THREAD_MAP_MORE;
- 
- 	return set_maps(script);
- }
-@@ -4624,7 +4658,7 @@ int cmd_script(int argc, const char **argv)
- 	script.tool.auxtrace_info	 = perf_script__process_auxtrace_info;
- 	script.tool.auxtrace		 = perf_event__process_auxtrace;
- 	script.tool.auxtrace_error	 = perf_event__process_auxtrace_error;
--	script.tool.stat		 = perf_event__process_stat_event;
-+	script.tool.stat		 = process_stat_event;
- 	script.tool.stat_round		 = process_stat_round_event;
- 	script.tool.stat_config		 = process_stat_config_event;
- 	script.tool.thread_map		 = process_thread_map_event;
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 7b2025c37e87cff4ddcf7da8c643db008bdaed54..a00594b2210929e1856a744a9c2b00dcc7f9d631 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -147,6 +147,7 @@ struct perf_stat {
- 	u64			 bytes_written;
- 	struct perf_tool	 tool;
- 	bool			 maps_allocated;
-+	bool			 threads_is_appending;
- 	struct perf_cpu_map	*cpus;
- 	struct perf_thread_map *threads;
- 	enum aggr_mode		 aggr_mode;
-@@ -2234,16 +2235,37 @@ static int __cmd_record(const struct option stat_options[], struct opt_aggr_mode
- 	return argc;
- }
- 
--static int process_stat_round_event(const struct perf_tool *tool __maybe_unused,
-+static int process_stat_event(const struct perf_tool *tool, struct perf_session *session,
-+			      union perf_event *event)
-+{
-+	const struct perf_stat *st = container_of(tool, struct perf_stat, tool);
-+
-+	if (!st->maps_allocated) {
-+		pr_err("Maps are not allocated: threads_is_appending=%d\n",
-+		       st->threads_is_appending);
-+		return -EINVAL;
-+	}
-+
-+	return perf_event__process_stat_event(tool, session, event);
-+}
-+
-+static int process_stat_round_event(const struct perf_tool *tool,
- 				    struct perf_session *session,
- 				    union perf_event *event)
- {
-+	const struct perf_stat *st = container_of(tool, struct perf_stat, tool);
- 	struct perf_record_stat_round *stat_round = &event->stat_round;
- 	struct timespec tsh, *ts = NULL;
- 	struct perf_env *env = perf_session__env(session);
- 	const char **argv = env->cmdline_argv;
- 	int argc = env->nr_cmdline;
- 
-+	if (!st->maps_allocated) {
-+		pr_err("Maps are not allocated: threads_is_appending=%d\n",
-+		       st->threads_is_appending);
-+		return -EINVAL;
-+	}
-+
- 	process_counters();
- 
- 	if (stat_round->type == PERF_STAT_ROUND_TYPE__FINAL)
-@@ -2266,6 +2288,12 @@ int process_stat_config_event(const struct perf_tool *tool,
- {
- 	struct perf_stat *st = container_of(tool, struct perf_stat, tool);
- 
-+	if (!st->maps_allocated) {
-+		pr_err("Maps are not allocated: threads_is_appending=%d\n",
-+		       st->threads_is_appending);
-+		return -EINVAL;
-+	}
-+
- 	perf_event__read_stat_config(&stat_config, &event->stat_config);
- 
- 	if (perf_cpu_map__is_empty(st->cpus)) {
-@@ -2293,6 +2321,10 @@ int process_stat_config_event(const struct perf_tool *tool,
- 
- static int set_maps(struct perf_stat *st)
- {
-+	/* Appending can move the map, so share it only after the final record. */
-+	if (st->threads_is_appending)
-+		return 0;
-+
- 	if (!st->cpus || !st->threads)
- 		return 0;
- 
-@@ -2314,15 +2346,19 @@ int process_thread_map_event(const struct perf_tool *tool,
- 			     union perf_event *event)
- {
- 	struct perf_stat *st = container_of(tool, struct perf_stat, tool);
-+	int ret;
- 
--	if (st->threads) {
-+	if (st->threads && !st->threads_is_appending) {
- 		pr_warning("Extra thread map event, ignoring.\n");
- 		return 0;
- 	}
- 
--	st->threads = thread_map__new_event(&event->thread_map);
--	if (!st->threads)
--		return -ENOMEM;
-+	ret = thread_map__append_event(&st->threads, &event->thread_map);
-+	if (ret)
-+		return ret;
-+
-+	st->threads_is_appending =
-+		event->header.misc & PERF_RECORD_MISC_THREAD_MAP_MORE;
- 
- 	return set_maps(st);
- }
-@@ -2405,7 +2441,7 @@ static int __cmd_report(int argc, const char **argv)
- 	perf_stat.tool.thread_map	= process_thread_map_event;
- 	perf_stat.tool.cpu_map		= process_cpu_map_event;
- 	perf_stat.tool.stat_config	= process_stat_config_event;
--	perf_stat.tool.stat		= perf_event__process_stat_event;
-+	perf_stat.tool.stat		= process_stat_event;
- 	perf_stat.tool.stat_round	= process_stat_round_event;
- 
- 	/*
-@@ -2424,6 +2460,10 @@ static int __cmd_report(int argc, const char **argv)
- 	evsel_list         = session->evlist;
- 
- 	ret = perf_session__process_events(session);
-+	if (!ret && !session_done() && perf_stat.threads_is_appending) {
-+		pr_err("Incomplete thread map: missing final record.\n");
-+		ret = -EINVAL;
-+	}
- 
- 	perf_thread_map__put(perf_stat.threads);
- 	perf_cpu_map__put(perf_stat.cpus);
-diff --git a/tools/perf/util/thread_map.c b/tools/perf/util/thread_map.c
-index 918ab318023205e48ccc18d9a0dd675c1b77f1ed..4b3e0cd022fb79635b914610f32cb0c9c161568f 100644
---- a/tools/perf/util/thread_map.c
-+++ b/tools/perf/util/thread_map.c
-@@ -336,28 +336,57 @@ void thread_map__read_comms(struct perf_thread_map *threads)
- 		comm_init(threads, i);
- }
- 
--static void thread_map__copy_event(struct perf_thread_map *threads,
--				   struct perf_record_thread_map *event)
-+int thread_map__append_event(struct perf_thread_map **map,
-+			    const struct perf_record_thread_map *event)
- {
--	unsigned i;
-+	struct perf_thread_map *threads = *map;
-+	bool new_map = !threads;
-+	u64 old_nr = threads ? threads->nr : 0, nr, i;
- 
--	threads->nr = (int) event->nr;
-+	/*
-+	 * Trust event->nr to describe chunks of a valid thread map, whose total
-+	 * count and allocation size are representable without overflow.
-+	 */
-+	nr = old_nr + event->nr;
-+
-+	threads = perf_thread_map__realloc(threads, nr);
-+	if (!threads)
-+		return -ENOMEM;
-+
-+	if (new_map) {
-+		threads->nr = 0;
-+		refcount_set(&threads->refcnt, 1);
-+	}
-+	*map = threads;
- 
- 	for (i = 0; i < event->nr; i++) {
--		perf_thread_map__set_pid(threads, i, (pid_t) event->entries[i].pid);
--		threads->map[i].comm = strndup(event->entries[i].comm, 16);
-+		u64 idx = old_nr + i;
-+
-+		perf_thread_map__set_pid(threads, idx,
-+					 (pid_t) event->entries[i].pid);
-+		threads->map[idx].comm = strndup(event->entries[i].comm,
-+						 sizeof(event->entries[i].comm));
-+		if (!threads->map[idx].comm)
-+			goto out_free;
- 	}
-+	threads->nr = nr;
- 
--	refcount_set(&threads->refcnt, 1);
-+	return 0;
-+
-+out_free:
-+	while (i--)
-+		zfree(&threads->map[old_nr + i].comm);
-+	return -ENOMEM;
- }
- 
- struct perf_thread_map *thread_map__new_event(struct perf_record_thread_map *event)
- {
--	struct perf_thread_map *threads;
-+	struct perf_thread_map *threads = NULL;
- 
--	threads = thread_map__alloc(event->nr);
--	if (threads)
--		thread_map__copy_event(threads, event);
-+	if (thread_map__append_event(&threads, event)) {
-+		perf_thread_map__put(threads);
-+		return NULL;
-+	}
- 
- 	return threads;
- }
-diff --git a/tools/perf/util/thread_map.h b/tools/perf/util/thread_map.h
-index d700a22b7ae4663aca843baf80f7e5f522d6e607..7ddb9dd3fe9f2525cc7ba358bd6294a293cac910 100644
---- a/tools/perf/util/thread_map.h
-+++ b/tools/perf/util/thread_map.h
-@@ -13,6 +13,8 @@ struct perf_thread_map *thread_map__new_by_pid(pid_t pid);
- struct perf_thread_map *thread_map__new_by_tid(pid_t tid);
- struct perf_thread_map *thread_map__new(pid_t pid, pid_t tid);
- struct perf_thread_map *thread_map__new_event(struct perf_record_thread_map *event);
-+int thread_map__append_event(struct perf_thread_map **map,
-+			     const struct perf_record_thread_map *event);
- 
- struct perf_thread_map *thread_map__new_str(const char *pid,
- 		const char *tid, bool all_threads);
+
+might be rendered by a viewer - then no. It is displayed as monospace 
+text. (Tested only with `make menuconf` from a terminal, which I tend to 
+use anyways).
+
+> the screen terminal is narrow, does it look okay? Also it's not how we have it's
+
+It looks okay to me. I mean, rows aren't messed up. The rightmost side 
+of the help is just not visible if it doesn't fit. And, since most of 
+the other lines are longer than the table (which is less than 60 chars 
+wide), the problem of end of the lines not being visible hits other 
+parts of the text long before reaching this table. So, if one is 
+interested in the help text, he needs anyways widen the terminal to read 
+the help.
+
+> done in the many other drivers that support number of chips. Not that I insist
+> to follow the style, but just questioning the chosen approach.
+
+I tried a few other approaches, but the table was finally the cleanest 
+way to explain the differences while having the part-IDs properly visible.
+
+> 
+> ...
+> 
+>> - * BD79703 ROHM Digital to Analog converter
+>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+> 
+> ...this...
+> 
+> ...
+> 
+>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+> 
+> ...and this have three (!) different texts. Please, unify to have
+> the same or very similar one.
+
+I suppose I can do this, although my personal opinion is that this is 
+again a _very_ silly requirement. I am wondering what artificial problem 
+this solves...
+
+Furthermore and in general, the requirements for a first line of a 
+header comment is completely different from the requirements for a 
+single line of help-text, that is also baked into a binary. Also, 
+requirements for the first line of a config text is different from the 
+above mentioned requirements. Finally, even if the text serve same type 
+of purpose, the purpose is still different for each of them. Hence, it 
+is just natural they _can_ be different, and it would be better if we 
+didn't invent yet another "general rule of thumb", just for the sake of 
+inventing it. That'll actually degrade the outcome.
+
+Yours,
+	-- Matti
 
 -- 
-2.34.1
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
+~~ When things go utterly wrong vim users can always type :help! ~~
