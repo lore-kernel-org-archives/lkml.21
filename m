@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625002;
-	b=j15sczGmxEAVLGkINcGw2kQL6Wr3lYc7ZY+zjqF2IGgT1PiELK3RXi8nC5mwVximxNJK
-	 47woLrSqriCOciPwEFA4N1LAlXcUAUWG4O3oNdREXx4NZUNIC8KaT+qS97liiYt+HEgXK
-	 3Rkqhz8EtoJ/ExNo/ktfVb7SKlEA9uJ65WK9mjbhkGpjogVzxxthTXuMb51s6+3VYdqP4
-	 J3EmoLrkwj60LAK7OcA4K2ic0TdobdEQH2tSwdvxkBhuRuECO+9WAL3yCTQ4x1KiwWhLd
-	 qsVlV6LHppdSSzuD6BbQKWW3ByQKQ8Tox5TAjo7hVC9qCZXS2tQyBOOKmEgx8YtRtMg==
+	t=1796625060;
+	b=QJj9DA/EnIcMiPZWieVGMFgGTnloURu1MPjuIME5oEYG8ESxcN/MScI/FE9x3HZP7jyK
+	 DaSuiCKiZypI0J12VkF05ArVwjMf+KSP02DSoSpJ0s2aNDQA/xK2LOg3wLH0hvp9tMoJs
+	 dPWNX84is4JXR9LCphHxXQKdXVB8/eRJ1dESjyTRq+YXZYNvHgrt1YjDWHfUJN7o6PHkD
+	 tRA5VxNxaGZmdyz2TT3HRf/5L7gAxqkKcoFj8xrd20OEIhexQvTm6WoTcfySmWp8ONboJ
+	 5FcBeBnvGvDk3ZMpkV74phswXctKDTlbfoJeesnqijHZhTI70cTWKn7IZulDtgomXGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625002;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
-	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FINh2OomA6jDl5Gcdpz1ltLhbe2i2XKizhXXdv/xxjI=;
-	b=hpqkYigk0GEtyuAnb6tQ9B8Lrwi9lt0k8DFCWkExD93S2HlGlCx1K0g+jn2cisRNzWD3
-	 Pq8+bP6jFFAo9qTOZ/CMx4XchDZfgy9aYOEHx9ReLKgn9TqgSibdoPy/pDtqDHvQkDlJp
-	 mLFxWWJE3LjuvmyPII/s4PWgIoW3le/pOdhPXg1vWJudytRUBMnrtVK5/2mYu9tRIBew8
-	 roAFpCqxAQxZM5gUDMTUaGMQv4HTq4SXz2gQGKWvCBcmuoVnISIRTuXXDZQr5a/CKfBye
-	 X6GRwTWvLZfxSd9d3ObvXqJdj1V3V6IFiWFBHtiw0SvUl4pU82kcGswZ18sYMQZ60pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625060;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nbo6nXNFU5w++MMsL+erkcRVdFcLGP5lMlMsE9FARoU=;
+	b=UrOK3bH7YdwL3F+tsxUhkxAls3oETcQxEdsWAnI0mMpoPeICDHEG22MMfniCtdQmi05A
+	 CYuE62iHHH8WVqskVC43rEoBqW34B44P+VVVZgmlp7Nae/Rxs30Nh+FvAEemfEMVGolbC
+	 6Q4pdfJehU496TqViJl75uxBeIbg8Ih5etmewd3gpTAjxPdfo6X/5tiDSew+AunKEvVV4
+	 IxyEYoJ8WYV3L01d3NdbytbvKxsGhDezJI47223g7AH1AgMb2wwrxKKevF+7I0cn4OB6J
+	 GE/G78E3yYGrd5NSW4fdU7q05rSgv7DowWes/KNPSIS9YqnDdiXHpMUZowRKcAuCEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=KapHWimb;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b="bFBRR/WH";
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpNoGtJh;
+	arc=none smtp.remote-ip=95.215.58.37
+Received: from mta1.migadu.com (out-37.mta1.migadu.com [95.215.58.37])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EEB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1EEB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86602606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86602606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=KapHWimb;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=bFBRR/WH
-DKIM2-Signature: i=1; m=1; t=1796625001; d=talkjune.com; mf=PGIxYXVqMjI0
-	c2x2b253eWU3cXhma3hwYXd6eXNmejdxbmg1NzZ6d3U1ZjJpMmp4ZjZvb3FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:GJs+zlKdfYvmxbWlo7R1sT6HOoJEWykBgX14NASTPuWlkD5Qayuc
-	r0vXjobOK/HFmOLgRtBXphh+Fu8PPmf9XrG/1tS2I7CnhMo+KHJ/Yhc/seb9qQSM7y3+ZbF8
-	JOG/kCZ/KWef9v0O8gk1Z3eKYVPveEDw5PAIjzrj+vPMwn8KP67tbfrdWCNdxLa3yLi14aur
-	spmmHmhEgeWfVu/QVhcXBDFcC1AKIFyNkN7iCqxKcGTIDyFEcWkNfv3ba7kJYMWu4Q44o7Xk
-	3gqanV+FNTX4mGEkbSt3CKdLCdOkyIlPitx8++3adMA3MEj0P4iZBCwedcWFXLN94ynTjiQn
-	9A==;
-Message-Instance: m=1; h=sha256:rZcHObGdpWwDWIKfA43DCCh5Q16JzWrOrDB5saed
-	7fc=:Bfv+9h8Ij6A7J6pPhmmiONn/As+/arDDgrNoUFLnCOc=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796625001; x=1797229801; bh=
-	FINh2OomA6jDl5Gcdpz1ltLhbe2i2XKizhXXdv/xxjI=; b=KapHWimbUkXP6AL/1fMQQtmUoGt
-	QR30NWmSYJYiBUPqd7AjXdEtYCNuGfRuxys61JZiwPlkvAzUgkp+ThqgTsOvqG7Zbsf3NG8m1Ik
-	j1xwEATDpGg9I7+UNvJTiJ6Mznaw0vo3Ly+T2oU8pChiPu5UOsJGn4A4WvX7kpHM6S/qVdiootB
-	Kcc+o3pKj6IuF7Y+8o3k7/zcxPTAVeIVTQjzKkVnVDSqi07eZ5W466STOOR2BSzRgPelV/zB28n
-	UXhjBFA2WBmUjKs0rIbhojmmveh+LUu1c5soYXSa/qRRz3wI/ctQI1dnInxQyop1INW4LqLmQms
-	8PuPAdY8lSgW6mQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796625001; x=1797229801; bh=
-	FINh2OomA6jDl5Gcdpz1ltLhbe2i2XKizhXXdv/xxjI=; b=bFBRR/WHhZBA1V8GiTRSYt8f7Gt
-	qGaAKkh19caDumx1YJFG8KY9kh7pFy03vNsKDmL6ZH9x0AVpSKy/bR5/3FV81okkGxSFmOUwoAB
-	dX5L5Ln+owtWK7VVB1eQZweOj3KHqhopZgBE9hi8733aA85wd6MG8/lCfheTbE1J98XW5/lW4FD
-	wFX5i0ICAXI+jpBgayJ2EMdlv2+3sJaEybkA56FXEUgaiTfWFBvbs1KHTG5uxTlDKmgiTveNaJX
-	JPUDGKoEe7vqtDhKWb6O89abOBr1duIAmTftInICZm9go0bBdWsE0KfXsz/L5lYSBR+GODQ7OFS
-	ufmCwgzs1Dl5Scw==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <uAPqNHSkRPp2oPkctZywgqO0ciCzxaZxUShu@talkjune.com>
-Date: Mon, 07 Dec 2026 06:29:59 +0000
-Subject: [PATCH 3/3] fs/ntfs3: read DeleteIndexEntryAllocation entry size
- after validation
-To: "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
-In-Reply-To: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpNoGtJh
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=OFtxkia+WcQVsEjucPm5x1qjKKrbAlY0X8oBdQ0k+Wc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796625056; v=1; x=1797229856;
+ b=wpNoGtJhs5Pyp8hFd2ZSR+TK1EUTv9SMh0kI/BZwHbsva+18xiFJSQTS30VP4zI59G5BFcaM
+ lhhTiXMvF27Pr2povjR0R/ErOJX52iSJLcW9583vvd2wHiXhvgopIRhQSx9GoX+76ZM5GJL5Lat
+ b99hRheN48sGnfNLnS2krL/g=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id eb01cf054fbe8565;
+	Mon, 07 Dec 2026 06:30:56 +0000
+X-Mizu-Trace-ID: eb01cf054fbe8565
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <63b710b7-5550-488c-8165-846b83f15437@linux.dev>
+Date: Mon, 7 Dec 2026 14:30:49 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,59 +58,260 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 11/12] cpuset: introduce local_partition_update()
+To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261129024431.2485721-1-ridong.chen@linux.dev>
+ <20261129024431.2485721-12-ridong.chen@linux.dev>
+ <1aa549ee-cd0a-45e6-805a-47f1050c587d@redhat.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <1aa549ee-cd0a-45e6-805a-47f1050c587d@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-DeleteIndexEntryAllocation reads e->size at ib + attr_off before
-check_index_buffer() and check_if_alloc_index() have validated
-attr_off.  attr_off comes from the log record, so the read can land up
-to 64 KiB past the index buffer that was read for the operation:
 
-  BUG: KASAN: slab-out-of-bounds in do_action.isra.0+0x7633/0x9a60
-  Read of size 2 at addr ffff888003dfb010 by task init/1
-  Call Trace:
-   do_action.isra.0+0x7633/0x9a60
-   log_replay+0xcf97/0xd9a0
-   ntfs_loadlog_and_replay+0x3f3/0x510
-   ntfs_fill_super+0x122f/0x45d0
-  The buggy address is located 16 bytes to the right of
-   allocated 4096-byte region [ffff888003dfa000, ffff888003dfb000)
+[...]
 
-Read the size only after the entry has been validated, as
-DeleteIndexEntryRoot does.
+Hi Longman,
 
-Found and written with an LLM coding assistant.
+Thank you for your review,
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
- fs/ntfs3/fslog.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+>>   }
+>> +/**
+>> + * __local_partition_update - Update local partition configuration
+>> + * @cs: Target cpuset to update
+>> + * @xcpus: New exclusive CPU mask
+> I believe you should use the same description of @xcpus in partition_update() 
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index f2859d0872..10ac25f840 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -3773,7 +3773,6 @@ static int do_action(struct ntfs_log *log, struct OPE=
-N_ATTR_ENRTY *oe,
- 		ib =3D Add2Ptr(buffer_le, roff);
- 		hdr =3D &ib->ihdr;
- 		e =3D Add2Ptr(ib, aoff);
--		esize =3D le16_to_cpu(e->size);
-=20
- 		if (is_baad(&ib->rhdr))
- 			goto dirty_vol;
-@@ -3785,6 +3784,7 @@ static int do_action(struct ntfs_log *log, struct OPE=
-N_ATTR_ENRTY *oe,
- 			goto dirty_vol;
- 		}
-=20
-+		esize =3D le16_to_cpu(e->size);
- 		e1 =3D Add2Ptr(e, esize);
- 		used =3D le32_to_cpu(hdr->used);
-=20
---=20
-2.53.0
+Will do.
 
+> here to make clear that xcpus can be NULL.
+>> + * @excpus: New effective exclusive CPU mask
+>> + * @tmp: Temporary mask storage for intermediate calculations
+>> + * @excl_check: Flag to enable exclusivity validation
+> The optional excl_check() is making the code more complicated and it can be hard 
+> to for people to figure out where it is turned on or off. I think we should 
+> separate this optional part out of here and validate_local_partition() as a 
+> separate helper or open code it at local_partition_update(). It will simplify 
+> the code a bit.
+
+Agreed. local_partition_update() is the only caller that needs it, so
+I'll open code the check there and drop excl_check from both
+validate_local_partition() and __local_partition_update().
+
+>> + *
+>> + * Handles updates to local CPU partition configurations by validating
+>> + * changes, managing state transitions, and propagating updates through
+>> + * the cpuset hierarchy.
+>> + *
+>> + * Note on exclusivity checking: Exclusivity validation is required when
+>> + * transitioning from an invalid to valid partition state. However, when
+>> + * updating cpus_allowed or exclusive_cpus, exclusivity should have already
+>> + * been verified by validate_change(). In such cases, excl_check must be
+>> + * false since the cs cpumasks are not yet updated.
+>> + *
+>> + * Return: Partition error code (PERR_NONE indicates success)
+>> + */
+>> +static int __local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
+>> +                    struct cpumask *excpus, struct tmpmasks *tmp,
+>> +                    bool excl_check)
+>> +{
+>> +    struct cpuset *parent = parent_cs(cs);
+>> +    int part_error = PERR_NONE;    /* Partition error? */
+>> +    int old_prs, new_prs;
+>> +
+>> +    lockdep_assert_cpuset_lock_held();
+>> +    /* For local partition only */
+>> +    if (WARN_ON_ONCE(is_remote_partition(cs) || cs_is_member(cs)))
+>> +        return PERR_NONE;
+>> +
+>> +    old_prs = cs->partition_root_state;
+>> +    /*
+>> +     * If new_prs < 0, it might transition to valid partition state.
+>> +     * Use absolute value for validation checks.
+>> +     */
+>> +    new_prs = old_prs < 0 ? -old_prs : old_prs;
+>> +    cpumask_andnot(tmp->addmask, excpus, cs->effective_xcpus);
+>> +    /*
+>> +     * An invalid partition doesn't own any CPU, so it gives nothing back
+>> +     * and the housekeeping check must not count any CPU as released.
+>> +     */
+>> +    if (is_partition_valid(cs))
+>> +        cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
+>> +    else
+>> +        cpumask_clear(tmp->delmask);
+>> +    part_error = validate_local_partition(cs, new_prs, excpus,
+>> +                          excl_check, tmp);
+>> +    if (part_error) {
+>> +        /*
+>> +         * An invalid partition only needs to update its error code.
+>> +         * Keep the error code if the parent is not a valid partition
+>> +         * root, e.g. for an invalidated remote partition, as the
+>> +         * cpuset can't become a valid local partition anyway.
+>> +         */
+>> +        if (is_partition_valid(cs)) {
+>> +            partition_disable(cs, -new_prs, part_error, tmp);
+>> +            update_partition_sd_lb(cs, old_prs);
+>> +        } else if (is_partition_valid(parent)) {
+>> +            WRITE_ONCE(cs->prs_err, part_error);
+>> +        }
+>> +        return part_error;
+>> +    }
+>> +
+>> +    /* Nothing changes, return PERR_NONE */
+>> +    if (new_prs == old_prs &&
+>> +        (cpumask_empty(tmp->addmask) && cpumask_empty(tmp->delmask)))
+>> +        return PERR_NONE;
+> 
+> The original code use addmask and delmask to compute the addition and 
+> subtraction to the parent effective_cpus for a valid partition. However, your 
+> new code doesn't use them as similar computation is done within the helpers 
+> themselves. So you can skip the computation here and just check if excpus == cs- 
+>  >effective_xcpus.
+> 
+
+The masks are still needed: tmp->delmask is used by the housekeeping
+check in validate_local_partition(), and partition_update() takes
+tmp->addmask/delmask as input. But you are right about the check. As
+partition_update() now returns false when nothing changes, the early
+return is not needed, and I'll remove it.
+
+>> +
+>> +    /*
+>> +     * If partition was previously invalid but now passes checks,
+>> +     * re-enable it and update related flags.
+>> +     * Otherwise, partition state doesn't change, only cpumasks change.
+>> +     */
+>> +    if (is_partition_invalid(cs)) {
+>> +        partition_enable(cs, parent, new_prs, excpus);
+>> +        update_partition_sd_lb(cs, old_prs);
+>> +    } else {
+>> +        partition_update(cs, new_prs, xcpus, excpus, tmp);
+>> +    }
+>> +
+>> +    cpuset_update_tasks_cpumask(parent, tmp->addmask);
+>> +    update_sibling_cpumasks(parent, cs, tmp);
+>> +    return PERR_NONE;
+>> +}
+>> +
+>> +static int local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
+>> +{
+>> +    /*
+>> +     * A valid partition has passed the exclusivity check already. An
+>> +     * invalid partition has to pass it before becoming valid again when
+>> +     * cpuset.cpus.exclusive is empty.
+>> +     */
+>> +    bool excl_check = is_partition_invalid(cs) &&
+>> +              cpumask_empty(cs->exclusive_cpus);
+>> +
+>> +    compute_excpus(cs, tmp->new_cpus);
+>> +    return __local_partition_update(cs, NULL, tmp->new_cpus, tmp,
+>> +                    excl_check);
+>> +}
+>> +
+>>   /**
+>>    * update_parent_effective_cpumask - update effective_cpus mask of parent 
+>> cpuset
+>>    * @cs:      The cpuset that requests change in partition root state
+>> @@ -2127,9 +2230,9 @@ static int local_partition_enable(struct cpuset *cs,
+>>    * check for error and so partition_root_state and prs_err will be updated
+>>    * directly.
+>>    */
+>> -static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>> -                       struct cpumask *newmask,
+>> -                       struct tmpmasks *tmp)
+>> +static int __maybe_unused update_parent_effective_cpumask(struct cpuset *cs, 
+>> int cmd,
+>> +                              struct cpumask *newmask,
+>> +                              struct tmpmasks *tmp)
+>>   {
+>>       struct cpuset *parent = parent_cs(cs);
+>>       int adding;    /* Adding cpus to parent's effective_cpus    */
+>> @@ -2149,23 +2252,6 @@ static int update_parent_effective_cpumask(struct 
+>> cpuset *cs, int cmd,
+>>       adding = deleting = false;
+>>       old_prs = new_prs = cs->partition_root_state;
+>> -    if (cmd == partcmd_invalidate) {
+>> -        if (is_partition_invalid(cs))
+>> -            return 0;
+>> -
+>> -        /*
+>> -         * Make the current partition invalid.
+>> -         */
+>> -        if (is_partition_valid(parent))
+>> -            adding = cpumask_and(tmp->addmask,
+>> -                         cs->effective_xcpus,
+>> -                         parent->effective_xcpus);
+>> -        if (old_prs > 0)
+>> -            new_prs = -old_prs;
+>> -
+>> -        goto write_error;
+>> -    }
+>> -
+>>       /*
+>>        * The parent must be a partition root.
+>>        * The new cpumask, if present, or the current cpus_allowed must
+>> @@ -2525,12 +2611,12 @@ static void update_cpumasks_hier(struct cpuset *cs, 
+>> struct tmpmasks *tmp,
+>>           rcu_read_unlock();
+>>           if (update_parent) {
+>> -            update_parent_effective_cpumask(cp, partcmd_update, NULL, tmp);
+>> +            local_partition_update(cp, tmp);
+>>               /*
+>>                * Capture current partition_root_state as it may have
+>>                * changed. Always recompute effective cpumask as tmp->new_cpus
+>>                * may be clobbered when update_sibling_cpumasks() is called
+>> -             * within update_parent_effective_cpumask().
+>> +             * within local_partition_update().
+>>                */
+>>               new_prs = cp->partition_root_state;
+>>               compute_effective_cpumask(tmp->new_cpus, cp, parent);
+>> @@ -2689,8 +2775,8 @@ static void partition_cpus_change(struct cpuset *cs, 
+>> struct cpuset *trialcs,
+>>                          trialcs->effective_xcpus, tmp);
+>>       } else {
+>>           if (!trialcs->prs_err)
+>> -            update_parent_effective_cpumask(cs, partcmd_update,
+>> -                            trialcs->effective_xcpus, tmp);
+>> +            __local_partition_update(cs, trialcs->exclusive_cpus,
+>> +                         trialcs->effective_xcpus, tmp, false);
+>>           else if (is_partition_valid(cs))
+>>               partition_disable(cs, -cs->partition_root_state,
+>>                         trialcs->prs_err, tmp);
+>> @@ -4144,60 +4230,67 @@ void cpuset_force_rebuild(void)
+>>    */
+>>   static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks 
+>> *tmp)
+>>   {
+>> -    static cpumask_t new_cpus;
+>> +    static cpumask_t new_cpus, old_cpus;
+> 
+> Try not to create too many static cpumask_t variables. Depending on the distros, 
+> NODES_SHIFT can be up to 10. This means a cpumask_t variable can occupy up to 
+> 256 bytes in size. I would prefer to create more cpumask_var_t variables at boot 
+> time and use them here.
+> 
+Good point. I'll drop old_cpus instead of allocating another cpumask.
+cs->effective_cpus can only be changed by the partition updates in
+cpuset_hotplug_update_tasks() when the partition state changes, e.g.
+by reset_partition_data() when the partition is invalidated. If the
+state is unchanged, partition_update() only changes the parent's
+effective_cpus and cs->effective_xcpus. So I'll update the tasks when
+either the partition state or the effective cpumask changes:
+
+cpus_updated = cs->partition_root_state != old_prs ||
+		!cpumask_equal(&new_cpus, cs->effective_cpus);
+
+v7 was sent before your reply, so these will be in v8.
+
+v7: 
+https://lore.kernel.org/cgroups/20261207030509.3673785-1-ridong.chen@linux.dev/T/#t
+
+-- 
+Best regards
+Ridong
 
