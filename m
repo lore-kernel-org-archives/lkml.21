@@ -1,112 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625839;
-	b=lG3/qz2DPImWi9FYeLHus2l9rLmOAMbJu3lPJLMe//6DGT+go8U+fMBXK/KB3YpkgspU
-	 d4JzjuNQ3yCwg30YjaL0Xpi1egepNv9M88LPFFjFM5IMFu8xETtK2vxlrxpIof55HlN7c
-	 AbjHlec7nBDEODAyHmL228HNo7vVo3L27+OVr849/Vx1TtYHBJ2K5SA/ifNCsr3YSC/Ot
-	 kLJ4r0afpqQXLky/00vfEvGmdcuXQWSccJ6ztg8a33saNb4dSaQp+OnI6Dqn94dpeIc9+
-	 WnzuLkcAsA9V87MBFgf0Mzbq1Rn3Bz1otZOCb4tTPNINm4bdjz7dL/R/jcnBUVQs1og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625839;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
-	b=qvhe0Ewc4i57nvnmWd+vwAN2IEk1LQny44wTknEtlGb74MsqOt4p15HBKVetsRO7MSy2
-	 V871jWNKrIEngTynwzJjfZJphPQOVuRQ9J7KLG8OcEqL5q6n1uZi2GLE1FLKqY6xHvV/k
-	 iiMblx9QgcS8Nf1nxxk4yPStfPWSKxjWgbpN5Pe0Z/r/Rvpj5zSMSPUccW0ci1Nu4fkVa
-	 uw1Dtk6BMK6C57mVHh1+5pRFiRn1zaQYDjBvnLuxriPGBn3H1/olB3yiV7FKb4ZvztXXj
-	 EwnArevkybxGH+bYF3cutO1vGcSCXaHzB6AULeFDGV2va3bWPwXMbjQIbVUbA6N+uqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796625847;
+	b=GI3wVtmBjXwViKiuNsIR52Th8Cvi1XiV9bOPgWOiZcfoekYN4hq2Lgir1RVoq5oRyBQJ
+	 Ofw28Lhf28zT4FLeNs2dKaRcV+kDBW6Ufu2ewOQ0B8cdXAEsUvmL15uOm6N19nG8TeKTV
+	 wcvgIt2ywfoHLhMOsFk/zhOVr4DLobd3J72/akibBLpZtl97kcHIFCMVS+1ygEP+lYoEv
+	 OT39BIrZgi8NDn9AuauQmg4aC6q2xjs3A6NrEuGdeLQjM9MAOFX8EnCeYayk5QulOBd/G
+	 if71Zh6sxSriZBHeIMetslzsUVaoSfGmevWxBcFgzm0DTeusyl9ub5MNNRuWNJA11gA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zs+U25MwCZm5/1IWMrnDyTfwPUlPH/GQAXiWlqt9lac=;
+	b=WeeSusZjvPZ/XUgttdR+lljAhVDZ2S29TNIS+PbjGrMNcwNyGmQZRwn1rGN9Qj3NUruT
+	 f7Vj9fkbbHAYCbCjFvjKkze9TQBI6L8W8/El6D044vtndm1ts/rAlSUWBSitim4amyshZ
+	 W+9wPKjdFHi1Scn11j+ne7paaO9+zyiJOZzhf9wr//yBxPgOTRN77B27NzYcreVkcKng2
+	 YA6aRcCU1JvBh6VJz+PC8GId6HReQ6PD0O5y6wcmA85pGrcqZYGuc+7ld0qRGO5vNp8Zr
+	 cQ+hlXp1r0vh7NIsZ5fO+sFaWh/gSJ3cPXdU1YCQMX3QGpi/sOe/OfP2F9Y/1iROt8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0qIdJd7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 19B93606A31D;
-	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC55606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:44:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC55606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 014ED1F00936;
-	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796625838;
-	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q3fZP9xub1KcONYQnv1ttGD27I5rxONcqTpOzDnOZNiia5L/TO7ISZxXFWCRUSmom
-	 1bYwWH7o/EoJsqnLyKVkRtPTTc42wwy1ZY6tFlxb0ha1+Rfmzgxa/Tx4loHAsAyKRl
-	 5JiIfdZVGvjcD8efAbkKRMOPRVaZz6MqSP8Kc9blghzPNjN8XlEhlwXFFM00u2qUKT
-	 V1NdSGC7uE0qvR0zONt/JkAV+cme9UozgYA3lbn3U3h2dsvE6ymYOSsSOKEbvA8aD8
-	 lZZECdwKyTFbCB7YdcDYQ0FcmOoJIcPEeyba2WcW1BU97xYKlvd0lQ3xs6UXowLMai
-	 f2Tjg0zEjtXsg==
-Date: Mon, 7 Dec 2026 08:43:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 00/29] runfd: Staged namespace execution
-Message-ID: <axZVqmI4W_TRE9_j@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0qIdJd7
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so4231612a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 22:44:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796625846; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S6KxT4BSJFahwge7/XH+hAzGCSH1j3hGOk7MuuW8GNaK+2hIykVzXY8ug1M5C8Anp4
+         eS+LFe4vUPZaAIfwhmieOEt5HiDCmc0LC0wzqbo9oPpRo4R7nU4z9xjRDD2RKlL4PDD1
+         gvsjzOIdE0TxjPoHSOVAw9q7s0u05psFDpQjmd9NydVRhBmJOwG3+ZhjeZnBtSKa8gKx
+         HswPSzj9p3B0yFjqV4y9e8jeVcEQLFG1HyhY90m1BzeKgghyxxpTKcqTySgbzs3hUemq
+         8Iw8iNMfTncQiKivpa/PU5F8+uwJMxU69Kr/9TOIoKY+mAm6txVJQ51zJKSHM+wuOdAw
+         FT0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zs+U25MwCZm5/1IWMrnDyTfwPUlPH/GQAXiWlqt9lac=;
+        fh=4+hvaWRkBpyvlXtfmOTygpUbgfW92LWAr8aFQK2q9Xg=;
+        b=r2B0NZrUcLRISqJeWYZCx+cGcBrbHthZn2Z8AIGBNrNozDn0xrSxOVq+zOGa7nb9T2
+         BrehYv3c5pJk6TpmUven2jnA6tPZ4Wq0866Cjtxjmb8jFbCzANTnKfRuPdsREjvJMRKZ
+         jTgfH+2e3wC2tHjPZapJ/+fvo9AibiS+VXqId6z1iFEW8tBJp6hu8B5qXzT/VQ4dzs5T
+         k6kmFFKrS0jvr/mO+6tUHw96TazJV8x0JEjtRX6JXQSgDnioeKDPGfYYrKbzQUYemQa4
+         ezIZjiSMrYMM3erhXVbaH5He32y1joMuAv5lb/ZXXCITWk0WBikxGbVkJbX2JKZ1DNQN
+         NYhQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796625846; x=1797230646; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zs+U25MwCZm5/1IWMrnDyTfwPUlPH/GQAXiWlqt9lac=;
+        b=z0qIdJd74gwNXrlwlgoWKJF91EYonP1z+QEUc1R+ZtY6oji7m3qnzvEPGkY/jJYKYp
+         HvH8KYmZtq+hcz5LAJnasnhNdyoraLRblZXUl8+AWHXR5MoG7Wp54Spa7sfKTVSzRIlz
+         25GPRCGXSTP/U+TyQtMAwCm4+Gnina+fDtValErArcLMMep98LcDow+owfXYOiwtAHUK
+         Gzk9To1bV8f7HsIxlZwBuQeMm393iiwe+oyvOkBxstTjJOxgTsUvtylfr0C4F421e5A2
+         oPRpar7yR2706606qsEwoImDjwYIuLzDXOrVYw3IH2dStSwFeo/Lab5GMpes7mp+rdMb
+         WWtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796625846; x=1797230646;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zs+U25MwCZm5/1IWMrnDyTfwPUlPH/GQAXiWlqt9lac=;
+        b=Ij4p7V/Ys5g3wclmz6BGyEMQu38WuM78gY8ySmKM88CjFTcCvx0nyXEXyz9ZEnGw1D
+         G9owUAd/Cltvwb8U/IoKh24uEsIEhjofzXb/hnIWX7dWAYg83ZmC9pPZQiS7rmhGCkxM
+         dQ/bpuzKe7SLLWqUegeLKU4ZZIcfI1BC4LAJFVPYbzgulCb6Pg2b7a8TVQndMvUDLti7
+         tnah8CpkFfF8vjLYQm+6fsOMpvRx6qpR15kLUcOIz8mGLXa5UMQwnSDPa8gnrbLuZoKk
+         flOTiHuuoBxI363M89LKQWPWzXQX9YCWW7DOUn6WO2cmUDQy4TNZMkYotoj18E+RplnS
+         8e7g==
+X-Gm-Message-State: AB4q+uG3mf2ZNwtysc6WU1AviYCdVI+AVOzudLGqX6MBCfCJaMV3SyoM
+	hR53eoKpvYTA6gcalRuOoZpAhjpcc6xosl7m89ei8fT+2ZZDt9wVEp6D/JqA92eJFg19hA85b0b
+	rt1N587nceevn7XZ0UuwM2Y/Tx2+pGh6IHLTh
+X-Gm-Gg: AZFdTZf7l1479Qwkkc824dSHXcqNCEFOGlYbUOcxvllnMfrB0iOwat5amm0zjWylJVL
+	0BdlefiMz9mrlIHpsEXG4jWBUIgkx9MI9b0gpC3nsCLtzJ9k5UICo8dwHR6WB8Ys9dH3sEA9nqt
+	A4gqv767ppTK+3vxcEqgDp5cgukCb9/WbMg/cQjHV65Yw72TAzRTAO5LADNYyknQ9XOoGFDdc/r
+	FY1rVipHiEw6N2rgAsWk+W5nPJwGfWvoYTXXGjrO1hVIfwFU31ShinvGSTBrsCjvfrRxBaS1YeL
+	7yUoaw2fqSa2PZXKCBzZF/wz8V6vAmHC93gi+8uYFFIxmNVOgZFv2eDIYfESC2bT0cXV3BrX2ii
+	naike/3trPqj9YSuPQqX9M2OTboohbP5w8jAEm9ciMeG8fSiROG7LHoC2RhTsaQyPJ3HV
+X-Received: by 2002:a05:6402:2713:b0:6b8:7e86:3e90 with SMTP id
+ 4fb4d7f45d1cf-6bcc2254933mr5455837a12.38.1796625845858; Sun, 06 Dec 2026
+ 22:44:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,36 +103,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
+References: <20261201-kfifo-kunit-tests-v1-0-8d2a4ff45ad4@gmail.com> <20261201-kfifo-kunit-tests-v1-2-8d2a4ff45ad4@gmail.com>
+In-Reply-To: <20261201-kfifo-kunit-tests-v1-2-8d2a4ff45ad4@gmail.com>
+From: Felix Huang <akafelixab@gmail.com>
+Date: Mon, 7 Dec 2026 01:43:53 -0500
+X-Gm-Features: Aa3M54rcX6Q5rvTuWl3_nS0DECWa9U_cvXyaXk-WuhNypHfljHPWqN9JX7pUMpA
+Message-ID: <CAHqDnwsp+CnmW+YWq5cbcsa-Qy5t0jGF_Gpipdf_NG+qgtSY3Q@mail.gmail.com>
+Subject: Re: [PATCH 2/2] kfifo: add tests for kfifo_avail and full-FIFO behavior
+To: linux-kernel@vger.kernel.org
+Cc: stefani@seibold.net, akpm@linux-foundation.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 06:40:13AM +0200, Jarkko Sakkinen wrote:
-> RESOURCES
-> =========
-> 
-> [1] https://lwn.net/Articles/780364/
-> [2] https://github.com/jarkkojs/systemd/tree/main
-> [3] https://github.com/jarkkojs/bubblewrap/tree/main
-> [4] https://github.com/jarkkojs/podman/tree/main
-> [5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/
-> [6] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
-> [7] https://lore.kernel.org/all/20190217001152.GR2217@ZenIV.linux.org.uk/
-> [8] https://lore.kernel.org/all/20190217001440.GS2217@ZenIV.linux.org.uk/
-> [9] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
-> [10] https://lore.kernel.org/all/axYge9SX8wyIr1Bn@kernel.org/
+Hi Stefani and Andrew,
 
-Bubblewrap, Podman, and SystemD are a bit too correlated targets to
-derive any conclusions. Getting any of them right gets two other in the
-ballpark right.
+Cc'ing you for review of patch 2/2, which adds KUnit coverage for
+kfifo_avail() and the behavior of a full FIFO.
 
-Next, I will patch Chromium's sandbox [1] and try to get that working
-inside a Debian VM. Getting Chromium right gets most of the Linux
-desktops right; at least in the ballpark.
+The series also cleans up the existing kfifo KUnit tests in patch 1/2.
+The cover letter and both patches are available here:
 
-If the Chromium trial is successful (to be seen), the combined evidence
-will have full end-to-end operating system coverage.
+https://lore.kernel.org/all/20261201-kfifo-kunit-tests-v1-0-8d2a4ff45ad4@gm=
+ail.com/
 
-[1] https://chromium.googlesource.com/chromium/src.git/+/master/sandbox/linux/
+Could you please take a look when you have a chance?
 
-Br, Jarkko
+Best regards,
+Felix
+
+On Tue, Dec 1, 2026 at 10:16=E2=80=AFPM Felix Huang via B4 Relay
+<devnull+akafelixab.gmail.com@kernel.org> wrote:
+>
+> From: Felix Huang <akafelixab@gmail.com>
+>
+> Add KUnit tests covering kfifo_avail() and the behavior of a full
+> FIFO.
+>
+> Verify that kfifo_avail() reports the remaining writable capacity as
+> elements are added and removed. Also verify that a full FIFO rejects
+> further kfifo_put() calls and that reading an element makes space
+> available again.
+>
+> Signed-off-by: Felix Huang <akafelixab@gmail.com>
+> ---
+>  lib/tests/kfifo_kunit.c | 54 +++++++++++++++++++++++++++++++++++++++++++=
+++++++
+>  1 file changed, 54 insertions(+)
+>
+> diff --git a/lib/tests/kfifo_kunit.c b/lib/tests/kfifo_kunit.c
+> index dbef9d2c6..eecc20a67 100644
+> --- a/lib/tests/kfifo_kunit.c
+> +++ b/lib/tests/kfifo_kunit.c
+> @@ -199,6 +199,58 @@ static void kfifo_test_peek_should_not_remove_elemen=
+ts(struct kunit *test)
+>         KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 3);
+>  }
+>
+> +static void kfifo_test_avail_tracks_free_space(struct kunit *test)
+> +{
+> +       DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE);
+> +       KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
+> +
+> +       KUNIT_ASSERT_EQ(test, kfifo_put(&my_fifo, 0), 1);
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 1);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE - 1);
+> +       KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
+> +
+> +       kfifo_reset(&my_fifo);
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE);
+> +       KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
+> +}
+> +
+> +static void kfifo_test_full_fifo_rejects_put(struct kunit *test)
+> +{
+> +       u8 value;
+> +
+> +       DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
+> +
+> +       for (int i =3D 0; i < KFIFO_SIZE; i++)
+> +               kfifo_put(&my_fifo, i);
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
+> +       KUNIT_EXPECT_TRUE(test, kfifo_is_full(&my_fifo));
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_put(&my_fifo, U8_MAX), 0);
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
+> +
+> +       KUNIT_ASSERT_EQ(test, kfifo_get(&my_fifo, &value), 1);
+> +       KUNIT_EXPECT_EQ(test, value, 0);
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE - 1);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 1);
+> +       KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_put(&my_fifo, U8_MAX), 1);
+> +
+> +       KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
+> +       KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
+> +       KUNIT_EXPECT_TRUE(test, kfifo_is_full(&my_fifo));
+> +}
+> +
+>  static struct kunit_case kfifo_test_cases[] =3D {
+>         KUNIT_CASE(kfifo_test_reset_should_clear_the_fifo),
+>         KUNIT_CASE(kfifo_test_define_should_define_an_empty_fifo),
+> @@ -210,6 +262,8 @@ static struct kunit_case kfifo_test_cases[] =3D {
+>         KUNIT_CASE(kfifo_test_define_should_equal_declare_init),
+>         KUNIT_CASE(kfifo_test_alloc_should_initialize_a_ptr_fifo),
+>         KUNIT_CASE(kfifo_test_peek_should_not_remove_elements),
+> +       KUNIT_CASE(kfifo_test_avail_tracks_free_space),
+> +       KUNIT_CASE(kfifo_test_full_fifo_rejects_put),
+>         {},
+>  };
+>
+>
+> --
+> 2.56.1
+>
+>
