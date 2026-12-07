@@ -1,101 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673106;
-	b=Qhlg0N+lM8iI1wY67McwGGMLPA2ZX9MvVe+YxTmOKzmt7/a6NUw1baVvQbPhZ/OKDXaR
-	 rsTgIa5u9OsP9QtbGu3ZuNVSiOQJ1cyS2QUVcyZAkKt3a6/J33978eCKpEBXBl5cYFMig
-	 I8gBmTbYIF1g6m/yCOWJDv7d2rPwQKtuCS3r1nOS9ze8ZXirtokNuMktU4buOS0G4BT25
-	 iyrzynnKBXwDtgALypahBZJNYEiMC0tUCyQSpoTPi9/D9rLjYmOEQbGmy6TjYCfOw+FWO
-	 l6mSp8itOQdaCe8/1FZLsihI7sczNxeFMaNlAR6KsOgsYg/yYqpVNGFDudBjOW0nWOg==
+	t=1796673136;
+	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
+	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
+	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
+	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
+	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673106;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gkAFYE7o6IZRoNI9RDVd0gM3y39u9qo0q8eJaCmxvAI=;
-	b=HYxXrlYYOA81Fa0tUJQ9BgpdFzHxiDSRVHvSZsAIZbz6hwRVvspQ10LgwpCNUEZMEUg+
-	 Ihy3T7nHnSZlJ7p3zG7htXxh2h4TPpX1XbHGOw0krfJQdnAIpQ2SokHfBiwKs41TV1QWL
-	 lm6vgV00GSuQezVUJD14eUm2zS6ZLyafn16IzzCeTpt57hOjduTNZhJoU+8gTzp4IQ9fr
-	 JZR35t3gLUL5q4RzNBOOFpjKM7BsDrfQ45M4SXZS4+bvbdeYkUmRWiWbDLloF/Ew6PfpX
-	 G9QFnKphPnvqO/z446wJLEn46f2JbFADuw5YeeYEOEBM20b45Jba+vY2eircSh6ZEPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
+	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
+	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
+	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
+	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bf9u/PKF";
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07151606A31C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07151606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
+	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bf9u/PKF
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so59938f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:51:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796673104; x=1797277904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gkAFYE7o6IZRoNI9RDVd0gM3y39u9qo0q8eJaCmxvAI=;
-        b=bf9u/PKFPjaQW5pHwUcCTMr5wPtvvIeQi4oROpD/PXoftl/1B00smajohruYarZjJO
-         9xR3tj4vLkJ8az1XBdKw7/U5yhX01Nq4LkWEE/cC6dfemBn2ezCkruRvBcj3K8YR16Og
-         urNXey31+J+aFnjN5KgK0gntG46Rjd1ZbEb3dG1YRiVsiba63i6DCiuyKzI0N0sZaxlM
-         LloO1krOFDy8vqm3Fyam72e6A6LGt631UHqjjixQ613IR2xsnlgBbh6XElP4jXdsZonR
-         FuoSk/kN/lFDneYhNdBChERXYA72L0jZi5lCECZSpVia8miSq6GpwijCwvL9ldHEKyfB
-         XN4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796673104; x=1797277904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gkAFYE7o6IZRoNI9RDVd0gM3y39u9qo0q8eJaCmxvAI=;
-        b=VGPWO1R2R1YrbSb267AMhRY9pHTjFH3GZJf9qGnPWZuqmgrCIjaqaTzb37Cg0H9hL8
-         8h4P9qCmPzgxCw0FG9I9cYrttFvAorcZ2rLz3iuHS2d5ibMl7Eunl54xW0MCmNPk06go
-         1gSj9LV/8fflUUuKnuxHK1QwdCof5w4iAtwibUoLgcu6Lbzsup/NuNpFSk07hoalYHQN
-         AoEZCWMNY3ZMliZ6CR7Gz05Lg1z4/Rww6xhWsbTCNS71ch36WHoZTNshJmPf91UuJkLr
-         eFbFXUXgU5fBjG4vkC4nMjWhAal4tl8id5YVEc6rusoCVpUFVm9uqOuHGrjVKrCE6sNx
-         SVxg==
-X-Forwarded-Encrypted: i=1; AL+hErFONSM5KTGcjgNEqqesmngzs5HGl6swm/Jn+xYRwb4dlrXz63rBEmReH2TL3UKHwB2kUVdpV5qh1blEH8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHypsoYlHO/PoVr4EYDceFWR2lsvPEA2lTMUk3R5b/y+8vzVC3D
-	7bDtrzcvj1jfK1Gd3fLCfzikboL9mJkoT/woIaUK5+bSU0QBy33KBDWe
-X-Gm-Gg: AZFdTZeMryZUmWTJVbyOKo2613GI/5cIpxgXCqampH0+vxKl79u9qtwBNTpcyf/sOcf
-	by0Suj/VtFRuDkI4/x/Lc6PTVKOx/5CbmvswK5DEWPFsfi48tmYqjOyoo9pYfNPhuC5F6CEM2KP
-	EVSbPsBgtKQuCdyXh1oqMBYys7+RzlrJMte0mhASWoNM0UGTHVsm1y4XoRk0UtKr+o4pH1efCsS
-	Gk2vesbNo0ZkKOTrrm56l8/hgLyTbudy7l2EhH00IUoIHIVrEfn+YmLKYCWVlQgLT1O3A3y08C2
-	n1MshpvtIJBM9CoW/AqB7t1Z5g/FyrScl4bX9Sob68+xNqTpNhkXOeAybtZ4iSLWC3wkzJyX6El
-	LUqgRJf+DR2yCSi+EwAi73Xl3dx48g/T5pVaSFlzBbekd7If5UzHF2Mal42H/AZmHBw+vOPfiau
-	agdsY7N4PfWBYgLxFTA6lVEuDDUIBwxuibYG63iEYAhV3OT+Ct3yaR8/MdXzGEycNOldpSzkNTr
-	wH5v0AfdjUTIoZ6wdvVgoI99fIOAEjHnSK2nH2Hs/OGif6dv/jnIQdI3+adFXjKAm35J1Oi0Wv6
-	c8VptsqCcHVQDybejvyqDmI0tDO4CaUCI3l8O2VzIlxvNzp8wJe6YgOmKFQM0eq0hDhCz0Lh65x
-	oH/lqnTqwwL4PQlE7uJsI1FTk5A7Z0KSYgL2sw9E00/8ansjhyTZPnLHdvuqZ5YioRf+Fe+TMjB
-	sk58KL5b4qFS2CLB4plhkdYX2t5y4AWw9IByqodPNBACCZAx2wNE4JlBWlff6z9M+yaGFmN8JrH
-	ba6dnkD0kjS7CWrCuePzbMXJk7PXwyFCUG/vUuq
-X-Received: by 2002:a5d:5f51:0:b0:493:c0a:507d with SMTP id ffacd0b85a97d-4d1e23603f7mr21220884f8f.1.1796673104214;
-        Mon, 07 Dec 2026 11:51:44 -0800 (PST)
-Received: from px13.tail3a7e86.ts.net (91-201-161-69.ip4.as24916.net. [91.201.161.69])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm26001704f8f.24.2026.12.07.11.51.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:51:43 -0800 (PST)
-From: Lee Mann <leepaulmann@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	linux-sound@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Shenghao Ding <shenghao-ding@ti.com>,
-	Niranjan H Y <niranjan.hy@ti.com>,
-	Waldemar Hamm <waldemarhamm@gmail.com>,
-	Antoine Monnet <antoine@montane.tech>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: tas2783-sdw: only split the stereo stream when the amps share a link
-Date: Mon,  7 Dec 2026 19:51:32 +0000
-Message-ID: <20261207195132.12285-1-leepaulmann@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
+	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673135;
+	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
+	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
+	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
+	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
+	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
+	 dhvXKklVNo9NA==
+Date: Mon, 7 Dec 2026 21:52:11 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axcOa43CJu14IM6S@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,70 +118,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
 
-Commit 5310547c148b ("ASoC: tas2783-sdw: restore the stereo split when
-no SDCA function data") gives each of two amps a single channel and
-relies on sdw_compute_slave_ports() placing them in consecutive slots
-on the link.
+On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in the existing runfd kernel-doc, describes how
+> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> up a run, and link it from the userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-If each amp sits on its own SoundWire link and the links are grouped in
-one DAI link, slot placement runs per link and each amp is the only
-peripheral there, so both amps take the first slot: both play the left
-channel and the right channel is lost.
+As the next step I will reintroduce kselftest because only now it is
+has an anchor, and I know how it should be in order to make any sense.
 
-Only split when the DAI link has a single CPU DAI. The SoundWire
-machine drivers create one CPU DAI per link in a group, so this means
-both amps are on the same link. Otherwise keep the full mask, as
-before the split.
+It'll be a model-based test with randomized runs and printed seed for
+replayability. I'll figure out a common sense model that intersects
+with the majority of the runfd.rst constraints.
 
-Tested on the ASUS ProArt PX13 (two TAS2783 on SoundWire link 1) with
-the v7.4 driver backported to v7.3.7, speaker-test -c2 -t wav: left
-and right correct. Not tested on a board with one amp per link.
+Then, idea of runfd() will have implementations:
 
-Fixes: 5310547c148b ("ASoC: tas2783-sdw: restore the stereo split when no SDCA function data")
-Suggested-by: Mark Brown <broonie@kernel.org>
-Link: https://lore.kernel.org/all/179665692717.222727.18245024100632105389.b4-review@b4/
-Assisted-by: LLM
-Signed-off-by: Lee Mann <leepaulmann@gmail.com>
----
-Follow-up to Mark's comment on v3, against broonie/sound for-7.4.
+1. The kernel source code.
+2. The specification.
+3. The kselftest model.
 
-AI note: written with Claude Code; I reviewed, built and tested it.
+The invariant is that they must be always in-sync while still being
+fully decoupled. Redundancy is good if it has a different viewpoint.
+They essentially give the rails for a long-term feature life-cycle.
 
- sound/soc/codecs/tas2783-sdw.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Right after this, I plan to wire and verify the following software
+packages:
 
-diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
-index cc9a3e1..0dcc0e6 100644
---- a/sound/soc/codecs/tas2783-sdw.c
-+++ b/sound/soc/codecs/tas2783-sdw.c
-@@ -999,17 +999,19 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
- 	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
- 	 * init table is never written and both amps keep the PPU21 Posture
- 	 * Number from tas2783_init_seq, so with the full mask from
--	 * snd_sdw_params_to_config() the pair does not render stereo.  On a
--	 * link with one amp per channel, give each amp a single channel, as
--	 * the prefix-based split did before; sdw_compute_slave_ports() then
--	 * places the amps in consecutive slots in link order.  Links with more
--	 * amps than channels keep the full mask, as do platforms where the
--	 * init table is applied.
-+	 * snd_sdw_params_to_config() the pair does not render stereo.  When
-+	 * both amps share one link, one per channel, give each a single
-+	 * channel, as the prefix-based split did before;
-+	 * sdw_compute_slave_ports() then places the amps in consecutive slots
-+	 * in codec order in the DAI link.  Links with more amps than channels,
-+	 * amps on separate links and platforms where the init table is
-+	 * applied keep the full mask.
- 	 */
- 	if (!tas_dev->sa_func_data &&
- 	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
- 	    params_channels(params) == 2 &&
- 	    snd_soc_substream_to_rtd(substream)->dai_link->num_codecs == 2 &&
-+	    snd_soc_substream_to_rtd(substream)->dai_link->num_cpus == 1 &&
- 	    component->name_prefix) {
- 		const char *idx_str = strrchr(component->name_prefix, '-');
- 		unsigned long idx;
--- 
-2.56.1
+1. K3s: A VM test.
+2. bootc: A VM test in an installation use case.
+3. Chromium browser: A bare-metal test. Does not make sense to do all
+   the effort and not test Chromium properly.
 
+If any of the above packages hit the wall, there's no reason to continue
+this effort. Let's do the science lab and see how it goes.
+
+Br, Jarkko
