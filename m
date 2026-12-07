@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686209;
-	b=0dwxyQZSv1ic340DtoWj+byjy2gPox/MCfMQKjPBBJ4k4cjLnS3iUMSLNjZ3X2apqTW0
-	 z8rT36LP0E9oi58zdQMulXBbvLhgUHceNrWzspC3YEiRV7NJhrswHh3ti5v2+6Jemv82m
-	 w2esGBNkPILn5myK0DrLYW/y1DdwRIxkWyRjjq+75emRW1FWnKehbEuPCvISe+aEalml5
-	 uuQTESDJzfb1tL5RT+fIjD+HAszkCaJZ9k3JhWFjiLlQ/2swk6CqaKKFJ8dWzwLFKeYQ9
-	 uMWv6SzPfiSsfQLVUrPc8VJFlvAFvcKfoJrsfOLfBmxa9fWm5keZgqw4J2UU8PnrYmA==
+	t=1796686232;
+	b=Ws7iK/5oElMFuGJtAHemb0+T/CsMYW9fScSbMq4ccn4Ir1bn93IzCVy2r8a3IlxaYmj9
+	 XRm3/Fgn77MFML16npy4w9fIrnXx2k58kVitDRZml5n0hJ6YYzxaotoFRGmA2Q5zf3ZT5
+	 TJ6Y99gn196NDo2jkVOzBb5OVfnTc+Z95kkLv3dbrMPDbmiGsaRWkDF0IdOLuxNecIGDa
+	 CO2mE0jyc004PRbNQXmpWR7+vZuRsaEZMmd89OQN+X3No/71qaH4beh82qV2+BpImiImT
+	 pTehNzcu0yS82CKy3w1vJCXvIy5+i9PNP2p7OVI4Xi4d4q5Eu7yL6Vcr9AyhepEKlYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
-	b=FffScsOIbpYXlVcapP7Fre/jVPuQnl3v8EQFhIRkS4ldpNURASlb1hSNWeIcVXOZ47KD
-	 PtSYNAMVyqM1cvwQe1Ie9JWbBdmaydQovs3GEZ3a1KdhJjq0ArrTuNZaJXLRBq09i4/yX
-	 xjAnhXgvqku89dBExn5gaJkL8Its3xqOtzIrw8IyhTSgqjpehdEKOIPoZgF3jaGgpqhuS
-	 G+YK1+pDWImXiMzclP8JCChQuTSzRRHXt+tJBzwhFGXM+CVbl48pyCHNzAxi14kO/xAB1
-	 MAA3idm+dvE4lxhJ6ZpfSg2FaHEzlJ4xlaERkr/LmLFpTTTcXPtVFOexQG2jtS7koRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686232;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=s38O2WHsL8wDM5GJrF+muzIvD72KRoCKhJD3dvaCeC0=;
+	b=jFJBJD4Rn0i+bKUHf54T5Twz6D4OBL+lelISswGMxoa7HoA2gNOjszUP/9VZjxVlfYyI
+	 SQnJZTfiMBSNoEXsYTpFFeN81SL4tD0m4X0egZiWRwE6EAbECJoSYY3HZCZyPvdpkvQhH
+	 /GHlk3mXRnZY1hQQS68lM7XWe3hwJiRzt+5GTSSmQJ35SieWNOKmygPMkPKn7BmXPJZbQ
+	 yS3YPuGnILGk4VwbL/x0HtWZ7S4JumqbIB5zz+7z3FThaKQ5R3xKHMROcC/aBzUy+Oef4
+	 P+ePpwdB3d8aNhfsEv33tDHMtWULpM5ayE8aWVwlILOaWIc/y75uzJ3MOgSdba6gfSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=hg2titcc;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650AA606A330;
-	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B8B606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B8B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261FF1F00936;
-	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686209;
-	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nL8nzvDRacIqIjq7jxvHysDdFjQ8VxHaofHTWJ7eSH0vbT4MO16mH0+cImSMEailQ
-	 WRpjmZWnwlCgrB8KVTqiaMEnrxPAvnt/zMxdH+z9kvl6lj5sn0WdKXGBzKFqKyBWQ6
-	 6SYAWoZxie3oYwhXT5pFyQtNiigUxNBWCIqRYcbrLgaobepQ8O6Mu5oGCl/Xwnrk2w
-	 Jp0j6eXAoaYe6fQ1fA+5KDdPVYX0Z8nZkz/1wdxs+UmbTm5tfH0Iq9zHz4waQqqBLp
-	 84IGUtPLd37WZafEqocX2VKhu+GNSFed7DjmJiBGNsVHsmCEZ5mFOGyHfkY305PFnl
-	 bC/ewJQJvBnOw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA3E3800455;
-	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=hg2titcc
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71ae5389c00so2417139eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:30:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796686231; x=1797291031; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s38O2WHsL8wDM5GJrF+muzIvD72KRoCKhJD3dvaCeC0=;
+        b=hg2titcc0bIRSU77CLaWJQGzEmv1dSMGPPIB6cKdwDxixTpWs2C39Jsduwn2OxYmt6
+         iVwZKAuxo/GXNdokPSAcYtHnEKBWpbdJqCxOiqTLjIRDaWbPVwAzbci5tOGTY9XUhOmo
+         owlsf9piyP5KGuQvIPRd03sKptAL8soM7QoN0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796686231; x=1797291031;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s38O2WHsL8wDM5GJrF+muzIvD72KRoCKhJD3dvaCeC0=;
+        b=BstT2UBHxUBcymjHRgYFKlcoMyQ0kC1XdFQHOCwj0rEKqzKFez+kt2u6+0TfcEIzTU
+         qt91E6ojib8vwz6v+AwGfPCwW6Ns93+u7zeQRl8gs+UAve1OFQ2iwTKaVNaHnEijR+Cb
+         ZHMtKbl3yz8T5SDWzy/EX8+jX8EZqbAhbSSYIRdbrAhAld3GPLqQPqNAP9yTJk2wcoF9
+         G5dCnSoE9JGoKTZTsu3Br77XYIqZ1yNRKS92k2hWw4X1gM0Alf1YnMZlDn9xCpil2uNH
+         7ms/m72kOYHUhZechQvMv4oZN1K1dZbO1GEuE5ly1l7ZR5FOds6oGiX9smCeU8JheqF3
+         9Sqg==
+X-Forwarded-Encrypted: i=1; AL+hErEnH8r+lqoQwA1svaAoaET5Ro2KoGaTdmGLLEJrV5PK1PXC7Z9t0ZO+IC8/kNAw0UvBqAJNFzAkkocSfBo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VwNOyxxiiUAKGEZ4p07xsUmZfzVtEIFCGdVOqwOZ5OfKqvlzi
+	lKiANQ8UpPSKWE9BvCSTrgXO+nPv+7RyINuqXKpUGWqwJooNsy924FVYPiv+Oxqukao=
+X-Gm-Gg: AZFdTZeEE0l9tW/+cy/i+ZZ0b53aS3Vm2nwLpwenYaUuB/HjxC9vYlDlvXI6xkXsCLq
+	jsOxpgFfdgapay1w2kmUh0D/0YsmW+5+0eKb8EZDJCFL25R2GeHC+YxC801EVHeuva1Ht6c3fGu
+	cgLuT+30YYOJoQUqBXB1Gbf3iouEtGo1pnQhAfMOCrPlA04W8mB6ncfkSnW0zq5mB10dMVSV/5c
+	8zGUfpSfZblIcuNr9x+24dBsuN5+5VqlJrRQ1ttBP+OaVUbPJys7k36444yQAlJYSaFHJDnhXpa
+	/E1WlzSmQ6k14lHxHbI4HRiOD018mzTm9S77LnZb2cxJc8uKSerPT7/VTBpNvKe61Llxgtq8+FO
+	vvV3GvGOfHbUl9NhloEZuUysi8h+8C6xKE9+sjRkiyBNQzeNhp/TiEg/WyGXCtSVDWpv+B3j2dU
+	82mlMFG6368/6l6KCHlEFJUHr+Dxq+R4+4nAgFxOGHFGQwpVqb+rjnOIXDsmfWHQJJ3AzXnUHzG
+	I3KjZBV5Mdg7nKRLnKDHLWmiMoMGAttiLsq8CiyTWKVP1o8EfCGLpsKrJ8BAoGv7F70a3JokeQW
+	Yf9lnTftc6xA27V1KZ0FPj7eSFlcm73hqs1nHQ==
+X-Received: by 2002:a05:6820:813:b0:719:1627:6c11 with SMTP id 006d021491bc7-71bf1acf20cmr10822587eaf.11.1796686230687;
+        Mon, 07 Dec 2026 15:30:30 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0ccbd5sm11255299eaf.5.2026.12.07.15.30.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 15:30:30 -0800 (PST)
+Message-ID: <fefcc96a-2cfb-4362-8be0-4f60a6acb172@linuxfoundation.org>
+Date: Mon, 7 Dec 2026 16:30:27 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,67 +89,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v7 0/9] psp,
- tls: don't send offloaded contents in cleartext
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 23:30:07 +0000
-References: <20261124010601.3995693-1-toddfreed@meta.com>
-In-Reply-To: <20261124010601.3995693-1-toddfreed@meta.com>
-To: Todd Bert Freed <toddfreed@meta.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
- bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
- daniel.zahka@gmail.com, dsahern@kernel.org, dtatulea@nvidia.com,
- edumazet@kernel.org, idosch@nvidia.com, kuba@kernel.org,
- john.fastabend@gmail.com, leon@kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, pabeni@redhat.com, raeds@nvidia.com,
- rrameshbabu@nvidia.com, sd@queasysnail.net, saeedm@nvidia.com,
- shuah@kernel.org, horms@kernel.org, tariqt@nvidia.com, weiwan@google.com,
- willemdebruijn.kernel@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] usbip: stability changes
+To: John Ernberg <john.ernberg@actia.se>,
+ Michael Grzeschik <grzeschik@puzzle.ch>,
+ Valentina Manea <valentina.manea.m@gmail.com>, Shuah Khan
+ <shuah@kernel.org>, Hongren Zheng <i@zenithal.me>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <20261111-usbip-v1-0-da5217ac71d7@puzzle.ch>
+ <131283b8-0d92-4277-9dc7-eebfe30de5ae@linuxfoundation.org>
+ <d9cbecc5-3130-48f1-adfd-4483c1bb4031@actia.se>
+ <5ffddf60-7549-45a8-8b7d-496967a4e91a@linuxfoundation.org>
+ <f2bca889-4554-4daa-be61-635fc193a276@actia.se>
+ <28270951-748d-4717-bb42-1e73e4847f71@linuxfoundation.org>
+ <9734b263-1649-4d36-8910-b09085418437@actia.se>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <9734b263-1649-4d36-8910-b09085418437@actia.se>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Mon, 23 Nov 2026 17:05:52 -0800 you wrote:
-> While working on adding support for socket-less PSP associations, I
-> noticed the case of IPv6 extension headers was not being handled
-> properly for PSP packets. It will be relevant with that series, because
-> it adds UDP support, for which the inner packet needs to be inspected
-> to set the PSP nexthdr.
+On 12/7/26 05:22, John Ernberg wrote:
+> Hi Shuah,
 > 
-> That led me to various other ways the encryption offload path could
-> transmit packets unencrypted.
+> On 20/11/2026 21:39, Shuah Khan wrote:
+>> On 11/17/26 05:33, John Ernberg wrote:
+>>> Hi Shuah,
+>>>
+>>> On 17/11/2026 00:16, Shuah Khan wrote:
+>>>> On 11/13/26 04:34, John Ernberg wrote:
+>>>>> Hi Shuah,
+>>>>>
+>>>>> On 12/11/2026 23:46, Shuah Khan wrote:
+>>>>>> On 11/11/26 04:34, Michael Grzeschik wrote:
+>>>>>>> While using usbip on kirkwood embedded machine, I came accross
+>>>>>>> some stability issues. This series is addressing the reference counting
+>>>>>>> on and usage of the event handler itself.
+>>>>>>
+>>>>>> Tell me more about the stability issues? What doesn't work
+>>>>>> without these patches? Do you have reproducers for these
+>>>>>> problems?
+>>>>>>
+>>>>>
+>>>>> Since we also had the issue that 2/2 solves: The issue we have is that we see occasional CI failures with ghost USB devices remaining on the client side after our system (server side) had been suspended, even if the device was removed from the server.
+>>>>>
+>>>>> Applying a patch 2/2 (or our version of it sent earlier) solved the issue.
+>>>>
+>>>> Hi John,
+>>>>
+>>>> Can you send Tested-by for the 2/2 - did you also test patch 1/2?
+>>>
+>>> I have not tested patch 1/2 because we have not seen that problem in our use cases so far, so we do not have a measurement of "good" for that fix. Michael will have to comment on that one.
+>>>
+>>> Regarding patch 2/2, it seems Michael prefers our version [1].
+>>> I can provide a tested-by if you rather want to pick this one.
+>>
+>> Can you please resend your patch? I don't see it in my Inbox.
 > 
-> [...]
+> It was re-sent about 2 weeks ago [1]. Did it make it to your inbox?
 
-Here is the summary with links:
-  - [net,v7,1/9] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
-    https://git.kernel.org/netdev/net/c/bfc41dd2f61c
-  - [net,v7,2/9] psp: don't encapsulate ipv6 packets with extension headers
-    https://git.kernel.org/netdev/net/c/ad1ce01d218a
-  - [net,v7,3/9] net: don't fragment decrypted skbs
-    https://git.kernel.org/netdev/net/c/7a4b2f431908
-  - [net,v7,4/9] ipv4: icmp: don't quote decrypted payload in icmp errors
-    https://git.kernel.org/netdev/net/c/098c4ae912cd
-  - [net,v7,5/9] ipv6: icmpv6: don't quote decrypted payload in icmpv6 errors
-    https://git.kernel.org/netdev/net/c/b9fe7a5d3164
-  - [net,v7,6/9] ipv6: don't send redirects for decrypted skbs
-    https://git.kernel.org/netdev/net/c/2cca0ee2bc1f
-  - [net,v7,7/9] selftests: drv-net: psp: test ipv6 tcp socket with extension headers
-    https://git.kernel.org/netdev/net/c/4eafd2d7241b
-  - [net,v7,8/9] selftests: drv-net: psp: test that ipv4 psp packets aren't fragmented
-    https://git.kernel.org/netdev/net/c/63cf85c4aa0b
-  - [net,v7,9/9] net/mlx5e: psp: tso: replace only the length in checksum seed
-    https://git.kernel.org/netdev/net/c/2e45e2a99a7e
+Hmm. I don't see it. Please resend.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+thanks,
+-- Shuah
