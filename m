@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659911;
-	b=oamf+Yo3LKz72lyrNP2rVGdOrR6YhdxmOr3XTwg/kVJE9acvUZ1sXvcniiF2iRKGvWOw
-	 MruXTlbxm57ONdkLQX0Kf0MACrFr9ZagyVwrzoISICiux1a9pGhvNYXl6otAti8Qn5rTG
-	 5rhnfpyJou4Z6UW1615qJPTNosUmbRdU1u4sgsbqCwwwwIv0b9Hx5FcIcw9aRgIF1hjpt
-	 EFCrMUz526vL7Djew3RcjKZTbMKJo4b53p/KNbc9i2S0VOdb+LGwtcesWtlVAEqjEP1m+
-	 RKXfQXkmCtd3dc+QGGDE7357slM+1vUdo+aZrUGBrO3rz+3Y/xsLEkr2mlFvrlhFHoQ==
+	t=1796659914;
+	b=kWskP3ASY5Bv5GgNyxrMjAWVasJGlwq/glbovO89bIggtMlpa/rSvFGLt0hcRsVIbeO+
+	 H3AIADWPUXdrpsDNW3OuuPNXp6kLO8SAqzruIQPsJCy9cuGx9rCFeG9jiRdp90S5wfAFe
+	 u1+4oL+pwBwEdCSERfPmTEL4lca6KGoUouY5+ewoXL69KPaKay/GfLHHVToo0dDSEwFLC
+	 gASnWpE5fYk2HwN5URbymSP+bwG4knM42Bo41gRCfN2b+jWW57zTJVZMnT89X4LVZPztS
+	 FFTb+sRyG/fgb233FiTBXW/XRByHomAH07AhdKa9cBBBvwkwkl2hWwph9AUPG6vZnUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659911;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=nyoYXC3ppLHJgMmIo8WxGsrgW2E0TysHvyo6Ihtem3o=;
-	b=K+DbjGZg3KNX13SeD87PPBvTA9s4uFCsUMXTCmE9g4m6FhdJPQgJrhwnlcb5SRnyrT1u
-	 Xv5+L4JXwIwgAUi113tvA3aBxmsNhgb1g8C1in6F42DWwHe5TdpM3Vz5bhjWHw/kQhwGw
-	 e+XRqa5G2fiP97DqD/fyi4vxLiUVHzXqGsqQycN8frf14lX2GVpHS86UQqbxyv2uJ/gsM
-	 NUqCVemMd7EGWMP8oT0rg7WpuKat4DBPr2kkgDGLz71MBbzYfPiJl2siHakTPdft91bYu
-	 GXqMJFmoMur2+F+4YggfkwD5MEJ4/AQ0qZTkBSgs2D2FUULxwyHQIypoYjGVumu7CjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659914;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=hMtp67ak0oT0eOlxOYA5GgXLIzZlUj2xT5K7ve/rmv0=;
+	b=u0f4UqZ5NAUYrk50OZA2zlkAt+08YAMdAhKbbQKKSLEMioVxNOUXVDcq3NNi4WveSTSR
+	 0l2NK9wiMHzyiWkO9qZ4QYFgScHm1+LbGdJh2eRLHN03ayemwCGZTa24I+08EYqy0lNBv
+	 63VNtlXenlc4u3XnSgUNCGBroJTf5PrYwiQB0o+bB1Mg3LZ1yB1WXPmsScMeiAKk5856O
+	 mObhoJdxpEM++ltmwN5JJn/Kn5w6FvaGaZnK/DTe2C8fyQmL/JVFPQyDcbwhcvrDD4Tbs
+	 PSiweM+upuYGMbGoJy+qrMrUZhzsqiJlMY93OaRZNJEY9fVinhM+YBGj2EIj+JSFUSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0d0avI8A;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BieEM96s;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZYT03gLU;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F75606E486;
-	Mon,  7 Dec 2026 16:11:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F75606E486
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9211C606F0E1
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9211C606F0E1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0d0avI8A;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BieEM96s
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659909;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nyoYXC3ppLHJgMmIo8WxGsrgW2E0TysHvyo6Ihtem3o=;
-	b=0d0avI8AypLCwyfisQAMfzXX+4HovUy7l1Mb7wZMkBaFrscm2bJQEmtfDOFtROFZtvQtSt
-	yUYE2b3Q+g/z7KR8jMMxxJuDkVd9lYBFwEZAi0kWm59T88lvoMvpozIHVO/WGKlbMYg0Yx
-	BZ17xv4wuqKx+bTpP45G4MwkAA3W/Rx3MnHAfUqonTLVgsk64/d25ynjqd0b2q/4q4tuT2
-	HfbPpyMsGuQEtp3edctaxWDOdXIQGF96ywDMTaYm/LRhQMscxnKdjFFwHuusx9QRfd2ehU
-	LE3Fn5ZMQx33pX+zXY7WFEqdS3kIRZftV4wElJ5NPoMaT1EfAMKw93jguKGYxQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659909;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nyoYXC3ppLHJgMmIo8WxGsrgW2E0TysHvyo6Ihtem3o=;
-	b=BieEM96s8RcWUTVKoS0cxfYyj4s3AsA0x5kFO1QKGwaZtT+w1174oExQZQm/sGN3arNfpt
-	vLvKz9Qc03ymQlCQ==
-Date: Mon, 07 Dec 2026 17:10:37 +0100
-Subject: [PATCH 36/40] timekeeping: auxclock: Implement clock_nanosleep()
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZYT03gLU
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so26365685e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:11:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796659912; x=1797264712; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hMtp67ak0oT0eOlxOYA5GgXLIzZlUj2xT5K7ve/rmv0=;
+        b=ZYT03gLUZ+0EN7IfpAb1GGfjBMwuRsfzljLtfnK/aOnqAH9zA16ieDG82nfZKBE1wL
+         zPi0LRO8nWwiRyvDPpglqonJvN27IXN7i6bzNaGcKmzUgs6id7N3Cb5mO2IRcsRp/Kyt
+         Askt2oLmbiyQW3onteZ/UuVwFrPNqsl0UTY+MmjSBFYUJkGgx8AqifAsEGWKNkENuW8L
+         4T8k20WjD/IS0+CBuMRVYbRxIAB7N/tjmIMo1McsafzXRxzKTzyF/0aW9y+lTEaNgRkh
+         QJZEeGYR1PFTIjRgkoFQj8lRnnZTQvGOIlnRuPj7n44Mo6D9kQTwm5v2ZK0EG+Rl4Mrn
+         uMmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659912; x=1797264712;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hMtp67ak0oT0eOlxOYA5GgXLIzZlUj2xT5K7ve/rmv0=;
+        b=e3r/IHC2buc9VEvIJ4qW1sdHx/oN3IRV00hFfnoOp33Fs0tcvVTr9zIbz4bQe7t1+D
+         mh2hYFd3jcADU39CNHA4HcTNDArBp3SOBtti2duC+oKUQojAO/ugFpOiJaajlw/eCcSJ
+         6wyQZyDbPo8bzxuv7nfwbtRwMecCmZJoaFg3yJZEzMd03OIbIe+tSlVkz04w6YZ0kR2a
+         KyUnSw4yT2dPfjN7+0+f6EeSqHJaafNbql2RebJoIBVWPIwpN52CjjZBJgb68WuGjGz4
+         UdmoZMtBx9ZiqIRXw7zLZa6W2Li2SYa+f4V7Oo+ui+zc6gO31VBqHfMRzZxzKQNeLFzR
+         XDFA==
+X-Forwarded-Encrypted: i=1; AL+hErHn4rpsCi2JhLRlqar01hUYvb3yKUYRbWy7+KhvicLZxWktDKurryAzkSJk9/DzhroIPGcIVjVqqNE1Bds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XRoHJ+K0n6y0xGuc66WSuR2bpPOhJD3xNirxOmB8wAl6D7PxK
+	tgKP+H0mfiYzwqE/0BoBY/HlkMipcl3tE39bpVl5coKEEoUybTARAYVS+1mEfNXBJaA=
+X-Gm-Gg: AZFdTZdjb1Z/heJGM4Uyz1OTRHbfWUyqKM58KiXCQp7NOi+VpcCc9k7E1v+eUEFD+ey
+	YQu5WuBCc8KJsB73gZ+9QFY6xBWAImit/IJ2vCVxucej+4bpHhXxy7PMPXhyMCzOstOyNdVvv+Y
+	dSG9UZLcwX5CxC1Y1J4DxAtYXIPUeDFE2htdvNR8tf6nNE3HiofxSW5hSrI4ARVd/iET0CbnChB
+	7cQvJgh9VYIL1/P2XQ/V6il1dVB6Ae+1sIcddbRHcVLb33+znRVpcyCWBZZ+H8Y5TVhagXLb9lZ
+	xFJz85j8UskMARqr1vHMKQBKnm2NSrZIn6df+qJ/BRQa8RiT7MoOtrzhTY6Hjp4FGSQZ1XN0HzK
+	PaeQakWjGxqc/HKaFCrx1UvfrEUZ7x/wIYgL3S4SzraRH4DTSTsF6A2v3C4A+piHDaOmW/2u5Q9
+	RUKMwKx5yZRh/n/JhgJnut/paF2K+O0HsKcSA3wUijZsNFeYhmr95iCZenCbIR0dfDcMBtD2FiV
+	NlxAiUc2LU/FZYQrZKama6epMzG0Z52Uf/4EZb15HOVx1KODlvO2Tlxxq6u48v/3wom+Vu1ezGF
+	QR/E/Bwz6dExGxAZtA7Dby7xkiAay+/R8nscDAnsyq5L9eZ9aH/KXdPKplqh7FSWh5cOk7X4
+X-Received: by 2002:a05:600c:4712:b0:4a2:1a:a120 with SMTP id 5b1f17b1804b1-4bbeb8bd512mr219739155e9.6.1796659911968;
+        Mon, 07 Dec 2026 08:11:51 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:11:51 -0800 (PST)
+From: Guillaume La Roque <glaroque@baylibre.com>
+Date: Mon, 07 Dec 2026 17:10:51 +0100
+Subject: [PATCH v5 07/11] drm/meson: serialize OSD state updates with the
+ IRQ
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,68 +94,150 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-36-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Anna-Maria Behnsen <anna-maria@linutronix.de>, 
- Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@kernel.org>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
- Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=1179;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=WaBgzNU1J4sMBMVK7G6oulsgaXpUrPIUec720nRuVtI=;
- b=89sbr/76S1pebLqtxLgjFEFALPwnaYpRCHi/CYWgXhLvdtRLAOKelceL4duTe10KoGuW8Lh8T
- 0ONxh71Kz1sAxpte1fVjBo6YKy3r1xJIzcKj8zv9syOF2kTkArrgKbg
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-meson-g12a-osd2-v5-7-b51b88720aa7@baylibre.com>
+References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+In-Reply-To: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Jourdan <mjourdan@baylibre.com>, 
+ Chris Wilson <chris@chris-wilson.co.uk>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
+ Guillaume La Roque <glaroque@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=4427;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=MdpSt5kOvYF6Dvs0Dwvt3jSzzEgpBD0pCKQ7vdiwEqA=;
+ b=g6nB/XyTY8mM5t3xG29mR56KLxb0I4B7IujYC2+1PAVNfSe6Uy+tka3saB3LlvwTJF3MzD6lr
+ 9751tkwTMCyDx1sIbgRKGSl7U853tKC/FZnCxBb4HfmEa/KYSQ0ZUG4
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 
-hrtimers for auxiliary clocks are now implemented.
+Use event_lock when the IRQ consumes the cached OSD state and when atomic
+flush publishes the commit flags, matching the lock held by plane update.
 
-Use them for the clock_nanosleep() implementation.
+Clear the cached enable state under the same lock before disabling the
+primary hardware. This prevents the IRQ from programming it during
+teardown and prepares the shared state handling for a second OSD.
 
-Disabled auxiliary clocks are reported with a ENODEV error.
-
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- kernel/time/timekeeping.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/gpu/drm/meson/meson_crtc.c  | 13 +++++++++++++
+ drivers/gpu/drm/meson/meson_plane.c |  9 ++++++---
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index d29768bf6d33..e1760df5332a 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -3795,11 +3795,23 @@ static int aux_clock_adj(const clockid_t id, struct __kernel_timex *txc)
- 	return ret;
+diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
+index 71efaa58c183..70acb034b812 100644
+--- a/drivers/gpu/drm/meson/meson_crtc.c
++++ b/drivers/gpu/drm/meson/meson_crtc.c
+@@ -168,13 +168,16 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	unsigned long flags;
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+ 	drm_crtc_vblank_off(crtc);
+ 
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	priv->viu.osd[0].enabled = false;
+ 	priv->viu.osd[0].commit = false;
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+ 	priv->viu.vd1_enabled = false;
+ 	priv->viu.vd1_commit = false;
+@@ -193,11 +196,13 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	unsigned long flags;
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+ 	drm_crtc_vblank_off(crtc);
+ 
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	priv->viu.osd[0].enabled = false;
+ 	priv->viu.osd[0].commit = false;
+ 
+@@ -208,6 +213,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+ 			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
+ 			    priv->io_base + _REG(VPP_MISC));
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+ 	if (crtc->state->event && !crtc->state->active) {
+ 		spin_lock_irq(&crtc->dev->event_lock);
+@@ -239,9 +245,12 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
++	unsigned long flags;
+ 
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	priv->viu.osd[0].commit = true;
+ 	priv->viu.vd1_commit = true;
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
  }
  
-+static int aux_clock_nsleep(const clockid_t which_clock, int flags,
-+			    const struct timespec64 *rqtp)
-+{
-+	ktime_t texp;
-+
-+	texp = timespec64_to_ktime(*rqtp);
-+
-+	return hrtimer_nanosleep(texp, flags & TIMER_ABSTIME ? HRTIMER_MODE_ABS : HRTIMER_MODE_REL,
-+				 which_clock);
-+}
-+
- const struct k_clock clock_aux = {
- 	.clock_getres		= aux_get_res,
- 	.clock_get_timespec	= aux_get_timespec,
- 	.clock_set		= aux_clock_set,
- 	.clock_adj		= aux_clock_adj,
-+	.nsleep			= aux_clock_nsleep,
- };
+ static const struct drm_crtc_helper_funcs meson_crtc_helper_funcs = {
+@@ -333,6 +342,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
+ 	unsigned long flags;
  
- /*
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
++
+ 	/* Update the OSD registers */
+ 	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
+ 		meson_crtc_flush_osd(priv, 0);
+@@ -393,6 +404,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 		priv->viu.osd[0].commit = false;
+ 	}
+ 
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
++
+ 	/* Update the VD1 registers */
+ 	if (priv->viu.vd1_enabled && priv->viu.vd1_commit) {
+ 
+diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+index 85490a03d707..ffefe5ee1ecf 100644
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -427,6 +427,12 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+ {
+ 	struct meson_plane *meson_plane = to_meson_plane(plane);
+ 	struct meson_drm *priv = meson_plane->priv;
++	unsigned long flags;
++
++	spin_lock_irqsave(&priv->drm->event_lock, flags);
++	meson_plane->enabled = false;
++	priv->viu.osd[meson_plane->index].enabled = false;
++	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+ 	if (priv->afbcd.ops) {
+ 		priv->afbcd.ops->reset(priv);
+@@ -440,9 +446,6 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+ 	else
+ 		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
+ 				    priv->io_base + _REG(VPP_MISC));
+-
+-	meson_plane->enabled = false;
+-	priv->viu.osd[meson_plane->index].enabled = false;
+ }
+ 
+ static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
 
 -- 
-2.56.1
+2.34.1
 
