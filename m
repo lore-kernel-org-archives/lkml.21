@@ -1,102 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796669768;
-	b=tBCmJdRSde6vgFdy8yqT6YEyRgmpp32sKgjxMb1lmDJxrWMaMtIcfXuAJ/vQQWdR/Oc1
-	 YlqOte4EZKxZOVtIG4FD82Sk0wRoyh8iWDJ1MCRrbxm5MWBtWQb7jjwUQFZEY9U+d512T
-	 Wyoc4ErdF0Z4IzokHWH6O4uLL4XCob4dqoZFHyM622p3nilSH1+7aocDDdkrsmazxzydZ
-	 Tn/POw8QAIDuqZmVSxradanORT3rARtLWhwCf81tL68DtjlcU+mQdgsOlhuRLrZ7X3tL0
-	 IOtWfXj6EvYWlpaJ5sYpf7Nr/aLntAe+fBDipc3vDIClMzZ7zXX1pkdclEVlZW71jAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-	b=eMyaxlUy2XjjRsI2pScch6NzMQSa0+bvNbzqDSDf3fEFD5JhKsD3nRAwozveVwJAtLB3
-	 CxD3JoN3q7UdQTkgQTDO0t80y/yMbhfKcB9KGo6f1OTc/wk/Hx1z+zhreYR2xkSj9490w
-	 s6ffMkxljGzlL8gjxVVTdY58ppCnVU1BUpwGAG1C6BhvtUiQtiUb4X+1yRDMNFWCuYmSh
-	 ymHERgrs+dFZHFWgzpk+LwQH/aaNIT+Syrc42ZMI1oKmAwSvZ2YKZH7PzAtgnbN0Hr9SX
-	 r25/EryWSBU/JbOFR8IlRDGg9FmLyWhWlduXG8iEtS9J4aIBGH9bEQgbP6I26VojoQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pFZU1K3i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796669807;
+	b=2lmovbpI6WtZ5Y5+cwjNpRcgi+LTGixAV1fC2n2O37Dxh0KBfvM/5l/2EFx7ktRTPzOx
+	 cDX9jYe1xIacZCdJRXScVeRx3URENwH8DGZjPqhuJ9tj8EbP9J/fFDtV5XUzATM6205Vt
+	 XGAgasuHcByYy/V6c2f5oIXIwjfA7T+UKvIt7JGMHT41E8+eBFRsfmuGQBhYlzs9ReNlY
+	 HHTLh1VabL+VOOPBlXv9jsouW9XI8ZzLPoCfxAEqIM+lVbaPgOAV5vMULxG1CG873uoYT
+	 ROmt3wagmMgj8S3jVJTQYek3ft71lgoN16efWtw5oYWBTk5wf5WakcG+38eINFrOt8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669807;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	b=vDXx5iils80flUVhV3L7XKIUV/R9OgQylwT6zeyF7niQ485ga3tcAQrhYfrwrmnxxcEZ
+	 9EjUOWt4IeJedda4Adkmi2h2RU2SFeHj6yAYDiJQmxSMXLJL4DwYsWYRXKdrKRKuJXRNe
+	 nbeDKKNRip7cJ5qY+vjXftZ6SayQg4XiW60FzPQXtqPwDlBCNXvZ2EXYilp19SKfraiWP
+	 94Hw5vK4rvH13SsRwQjoBU4YJqjPUsn5QRDRUrE6WPjLtT2iXJagJsZM/xig+uQaB8WjN
+	 LMoQoQNA2/RT4oZkXjqfmjxVSldpecknP6+TQqqBmwdYJ17OZj1syAWMZ8ze//0MCLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVZPSBMZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1CC606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A1CC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A672B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pFZU1K3i
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67df3b1ca06so3763755d50.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:56:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796669767; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eqp3DgvSAf7f2RQnKk/M13Q2p3ELMjGlxEpxjFl9Ek4c5DFFu6LWUAOE5cAOU6hoxA
-         NM+8GGfW7q7UHxnUpe/Am2uyK6acASBpfAIfwl4rwCVv4fHkyZsIMW7uP1bynH4E9j1p
-         WVEals0pn8Eb4grNe4vCSgwBV90T+8nDBS9dLVdm3iUXS7ZyA1vKeXpgVVLWPWGJduMl
-         eBYMwwXyoLJUfheKx2dJ4JYsJct8ScS02l8UsNT+yyaMHmLkghcBbvSU3qDa4pcLcAN7
-         5fEM8suNubAl67c4X4mLsphOSQQtGxjGe60G+NLjThim4KV0m+1nw14AEToMK3iS30lb
-         PcWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-        fh=3mrt6UOSyp0uQWkyzuJFdnF/6D/CoCwm7IGEMtAAu24=;
-        b=rASgUfGW4yyTyVpB4K5w94nizFf+967FYp3wtKphXH/KEFzkSvXxIVKdMvehdsKvnf
-         2cIwQ5EdYXHSkQANc+KyNI8lnBOtw7qfWuC9P4GOCCNKko3FZamBfmbEV4Y+ZXyqXlu8
-         KNr7DtBRKWnqq4G+RpdeIcRGH2KIgEP3iousoxv5auMRzCsCnZs32kqkvTPfasQQ/4cf
-         GWXOwO9I5SzaCLIl1lY8fdfnRFaV58LE3P1c6CVWr5tN4biyqICUrdo+azbQMndRScYC
-         Fce/0XC9J3vSh7IRLsAtVhxBRWJgkJ0DiDH1wcN2X1XkFKwtO43cbI+jgsaRp/wNsLmo
-         b8Pg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796669767; x=1797274567; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-        b=pFZU1K3iZGIN/++sUTy3RlFWIHdMeaowAOOthi7A3XK25bzoKQCsraf1ksHg2ykPMJ
-         8TvE8iJfcOhfrQFGK66ULJzrrxXemrwes5IL9YD1WNjFH+fka0CCKkrSFuW/OncxI/uZ
-         l77qNaN/3b/LQJtq7DJnPHVTMFElg2NmUmpIR8fSumup1zxLvO2nGxUZz4mCVRn1UlrR
-         trdeCx3zB0lYPfl1FTZDOKt+NX+LF+t3DHYNrKNVFBNyHgvrT9ersMkNvwib/+HP/iMO
-         5DXccq8Hidrc7xNrkTzmdulDkiYg5qKYQfHynmqmglSnrx+c0zwTJSWjfsUHnJTRbpsa
-         eE1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796669767; x=1797274567;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-        b=S1Wl2lvy8iBRay2ahcjWz5nTSH2cU8y2nOWIn0qZWIzuNJkUxoYmbQ2nGWoSwQbqvz
-         SOpASEAGfQcFBIN+Ao5uTUfNOh2DUDXIw2UHlc3+S2w8b4ttL3golM1zkruODgnudx4M
-         4JQg7wkB3CFyM1ZWdnKN4QrPtbKbRYsXZfVgOl97vjqOkpyaA5xxgEBYHvEeMY/LQpjg
-         rEW+FVMp8HGILxZUXtRFgh86TX01dDeL+ixGq+BnECwyOITdMWmR0wobMDvu+H6bL+uH
-         H0OMklxxh8JrOZcOydDhZepir6LD/BlhpdXcwUKDxpFvijDqwouqFo9T3KJZfXZFGPfs
-         vyeQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqCm0eiGHv0N7g/6AbHOhzFlPRlXxQi/doQhDk48S1s+F7kEkj2+1r4+mvu9gG9wfl58Bx8RIEZVoCFAQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbw34ouAP3dQH7rGcHjPN5g+LIHITcAfLzZpB7npCEPenWtGqh
-	ipcwOTCcgVmeu3loQgf/VUd67NUtAN0z2y06z42QnsVSMq1RgAYont+QHIp6TIvf/D0jQkwjoY9
-	wY7KjQEViElOUZHYagVZanCljVCaQur8=
-X-Gm-Gg: AZFdTZf9A1m5+1CJD/nD2KZvG/76lbkwJX4xvKQEuGEpImwocJzW9A/GPvh9XfRDBEE
-	/1CiNip3GHlwdh4PQ7eiAL67T2ZvBRM33FQEWiWAb6ZUMWMeZ2tYBhSDZZ/eaaRbfHyBT037NS9
-	Hdr1Y/mjhhdUBVyulbtCubiGWsQ8gEMeuTdf7or1Y39hmzDY8u7tCw7O7m+O46cYoaV0a3ezRNV
-	cP1uNrfZ+/UPb2KRrf8YxVcUdDF76Gu73qP9S9pUZZS9uiXQz8nN6AmGIr1HF3et7LiTalwZFsf
-	/8Y7MpAS68SCfjjGgZWoWThdrefqTmMbaYGIblh1mOSmVqZQMIAU6dcoelbDBdOIYVr0QMZe224
-	8BEuajPEe8XZD7BgsZJXNu8xkdCyEA1TUVhXde5LpLDfKleGeVqB1ZDwRTzjxVTGw9/MZoI1z1+
-	fy7nqkpYH+QFjn5gdf9sprKJPab9ja8fvz1RNFZVigWOLsH1fRv13AQgXxXrAqFA72vFdKZ9Q1v
-	zBVvsU=
-X-Received: by 2002:a05:690e:1242:b0:67d:b898:4b38 with SMTP id
- 956f58d0204a3-67f6a3a63bfmr5229229d50.9.1796669767457; Mon, 07 Dec 2026
- 10:56:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVZPSBMZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C8D1F0093B;
+	Mon,  7 Dec 2026 18:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669807;
+	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eVZPSBMZ4i6+JN3d9xTwVL+xzx0jyZEl58kMqW6rL80mhFM99IQLvG7IezeGTGE9h
+	 dx/tfm4stSnOspETVHBUVjk9tHkgjQQOwCyTJEQuv/2icOZC39Pe7fBeFX1exf6aeA
+	 MreTzJ0MiKlYJRhtbhONROO03Zxb82+h63oxi94MzgYuiSMFzRFMgJ/rPtROsxcUYX
+	 vxXBW7lS8TvAQm3cn1DYx8zotiDTn+LK/JF+uyU5sp0/j3iT3BK5luLMnnp9XaiZuo
+	 1KPEsGwQqQm0ngekuazX9TxDQxkJQcZ1uErdEcwsTDEdSFOxM5yLExB8eL9aiAZToG
+	 +2vW05DeMFjKA==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id AB7A7198004A;
+	Mon,  7 Dec 2026 13:56:29 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:56:42 -0500
+X-ME-Sender: <xms:XQEXa6eYbcpVGTKSkxazbYLBJRzHZyQM1IIJQGGESf04hrUw3rknBA>
+    <xme:XQEXa8YGKUlZSYLPTjcf7pUdsCBE5prYoPJ5_RxZL9QjtMuDd0YXWmybW6YKGyH2V
+    ixt__FoBTwZvoJEa6rxHlKTJ4vMKVK9MB6iX47wkY5-joVCoRWURm-P>
+X-ME-Received: <xmr:XQEXa37ILo5gEkplesH6Vxqqej1Pnh6vWgjuau3hWysjVCA9_oWP6xsam8w>
+X-ME-Proxy-Cause: dmFkZTEmXPji9bUAbvtBgS/f39vYbXiViBbmYpunq79/ISoUOHzsvyK0++rMSMs0edI/sY
+    3SDGdBFEyNIUUfJkZjl9Ie0X1mYud2ljeaqSQkg2g+YZUeU78g6hGRP3YHRK+h+OdFTBZh
+    tOgDjrqd3BTsIsG0nRQAPAY2YXw+2gu7Vi9dgmg6HDUV/s2xuJM4UawGAZ+NCbiQ5CNWCA
+    7HRFD9PSQKWYgGS7xT7wJfAZNXd5YZBn4POMbnxpSNQwjp585LcwCO+9qwbS0W8ySmfAss
+    WELrVXJ+3HEdXzyMwGU4s7PT/bI1P8B3Ml9iveIYd9P6W1TH0j3xupxWpxxVdWBKcMjiAX
+    G5b60hPeKzX3IjVyahN+ADkgIx08DfXkmesWJGtvMGeV5M81Sum2vHmfbqZlUn9XstCfq+
+    Y9Bfj631BF8WFU8ba+Wyx1W6otrVcJmA7Hm3fp0hUHtw70VDKiNEwDnFmkCQSQrwSv/mYL
+    dBXxCTAr0e2ydlVIziDyWYRnZMc1BA8iiwrYBcgnOpUoGSDWT5Gc9v1G2TS0hlTAcFKhFG
+    sHl6XsPw9iG9tACAXyyOtb0A0yoevUhtBDmLkyYmKKTPGtXMy20VjrMLG73Iuj5C50ugS3
+    /fCFKU5ZqWoL4/gP9bhVvKkqmokm2k1WOK/l7KwvVMgJ2drOoM3KFxTfTsGw
+X-ME-Proxy: <xmx:XQEXa7-fquVnrthUAs495edeJGOkxIynIy5NEVUd038FHTfm8UM5Pg>
+    <xmx:XQEXaz0cLn9xi3Ck4Dlq_JZ3PBS8mecU2FaUAX_ZuweGu6gnbc_bDQ>
+    <xmx:XQEXa7RpKB4z0JWlWpe92H-6mjQNr6YWZI-4bwMrr18aDuV2S5gqAQ>
+    <xmx:XQEXa-cNu0vymSPRqGQ4jrEo16URJhFNRa7GfSxh-HnZVtmw3ib96g>
+    <xmx:XQEXa22wx6uAoJrem56k0cukUDeR6AAPSdWOI4LzLouFn3jQg8KN4FgM>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:56:25 -0500 (EST)
+Date: Mon, 7 Dec 2026 10:56:24 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2 01/31] mm/shmem: count only the swapped pages in the
+ requested range
+Message-ID: <axcBFKnzC3CBc6cZ@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,93 +120,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179658091337.2387411.9246076824763501981@skku.edu>
-In-Reply-To: <179658091337.2387411.9246076824763501981@skku.edu>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 7 Dec 2026 13:55:55 -0500
-X-Gm-Features: Aa3M54rijFyT0sq5ByKSwVdqmx20T-_9f1XZmoS9WA8C2BRtbj6iIkAoqhFuk4E
-Message-ID: <CAEjxPJ616H4d7kzWYRzKBc8UK=QKuX8xXaxKgSCGLsjYj7Smyw@mail.gmail.com>
-Subject: Re: [PATCH v6] selinux: validate primary symbol count when loading policy
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Paul Moore <paul@paul-moore.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	sashiko-reviews@lists.linux.dev, selinux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
 
-On Mon, Dec 7, 2026 at 12:34=E2=80=AFAM Kyuwon Cho <kyuwon.cho@skku.edu> wr=
-ote:
->
-> policydb_read() trusts each symbol table's primary count independently
-> of its serialized entries. A malformed policy can therefore request
-> oversized policy index arrays and trigger allocator warnings.
->
-> Bound each count by the remaining policy size where the format guarantees
-> at least a u32 of serialized data for every primary value. Exempt the typ=
-e
-> table before POLICYDB_VERSION_AVTAB because type attributes contribute to
-> nprim but only version 20 and later serialize a type-attribute bitmap for
-> every value. Exempt the role table at every version because role attribut=
-es
-> contribute to nprim but are never serialized in kernel policies.
->
-> Since class values are represented by u16, also reject a class primary
-> count above U16_MAX before it reaches the later GFP_ATOMIC class-array
-> allocation.
->
-> The input-size bound can still permit large arrays when the policy contai=
-ns
-> padding. Allocate the bounded policy index arrays with kvzalloc and
-> __GFP_NOWARN, allowing an unreasonable request to fail quietly without
-> requiring physically contiguous memory. Keep role_val_to_struct on kzallo=
-c
-> because role counts cannot be bounded by the policy size; this preserves
-> the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
+On Fri, Dec 04, 2026 at 01:49:52PM +0100, David Hildenbrand (Arm) wrote:
+> shmem_partial_swap_usage() counts whole swap entries even when only part
+> of an entry falls within the requested range. Further, when a walk
+> starts inside a large entry, xas_pause() can resume beyond its end and
+> skip subsequent entries.
+> 
+> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+> smaps_rollup, especially for private writable mappings where the
+> function can be called once per empty PTE, but we can also undercount
+> it.
+> 
+> Let's fix it by clamping each entry to the remaining range and advancing
+> "start" to avoid counting pages twice, and by using xas_set() to resume
+> at the first uncounted index after cond_resched_rcu().
+> 
+> This has low urgency, as it only affects the "Swap" statistics in
+> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+> 
+> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Zi Yan <ziy@nvidia.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policyd=
-b.c
-> index 1849505e97f8..66c0040059ad 100644
-> --- a/security/selinux/ss/policydb.c
-> +++ b/security/selinux/ss/policydb.c
-> @@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
->
->         symtab_hash_eval(p->symtab);
->
-> -       p->class_val_to_struct =3D kzalloc_objs(*p->class_val_to_struct,
-> -                                             p->p_classes.nprim);
-> +       p->class_val_to_struct =3D kvzalloc_objs(*p->class_val_to_struct,
-> +                                              p->p_classes.nprim,
-> +                                              GFP_KERNEL | __GFP_NOWARN)=
-;
->         if (!p->class_val_to_struct)
->                 return -ENOMEM;
->
->         p->role_val_to_struct =3D kzalloc_objs(*p->role_val_to_struct,
-> -                                            p->p_roles.nprim);
-> +                                            p->p_roles.nprim,
-> +                                            GFP_KERNEL | __GFP_NOWARN);
->         if (!p->role_val_to_struct)
->                 return -ENOMEM;
->
-> -       p->user_val_to_struct =3D kzalloc_objs(*p->user_val_to_struct,
-> -                                            p->p_users.nprim);
-> +       p->user_val_to_struct =3D kvzalloc_objs(*p->user_val_to_struct,
-> +                                             p->p_users.nprim,
-> +                                             GFP_KERNEL | __GFP_NOWARN);
->         if (!p->user_val_to_struct)
->                 return -ENOMEM;
->
->         p->type_val_to_struct =3D kvzalloc_objs(*p->type_val_to_struct,
-> -                                             p->p_types.nprim);
-> +                                             p->p_types.nprim,
-> +                                             GFP_KERNEL | __GFP_NOWARN);
->         if (!p->type_val_to_struct)
->                 return -ENOMEM;
->
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-Is there a reason you didn't update the level_val_to_struct allocation
-in the same manner?
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
