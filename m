@@ -1,124 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662144;
-	b=gG2Y4TVDrzhcAitRWmEEMtKG31CugItko4cJPK1zPYxy9+jT8np2w+nvfLku7Lp/8X9i
-	 iKyKEKohOLdf+TpBBuKgGmzlFMn/DkgLmLyxoStRbiGdJyCvo/a4R46MOMWo9JdzS3F2P
-	 kxjx1BBe2XvAdOLjADiM4RFZ16bcQ+WlFyjvU95QhFd4Cqnuh0DFojYBeNzNLFD21nO4K
-	 iBppeZl204pAIyJfU0Q/NnbvEL7fZbOid3W4NevlhvL6HTdplcuRi+9cR3/h6D1OI6iWN
-	 u19Uz7pAsvc8Yv3JjXFt4bAzqQSI1xnZueLpXztMVraZdLfMMNbinEy036GCZl9uyEQ==
+	t=1796662181;
+	b=QaLKOnvAOZVFpA2//Ge4h6D30qLWw8Dqc6XnrxQ6vtAxij0UKSWmctiq5GRvzZsPYZmZ
+	 a+gtbJ9pZ3vo9J3JYqUAbGHrqM6ul/Bwk+fONx/RRN0Jur6grh0BOOwmPg4zVb4Mvp0no
+	 tSEXcpelQPfM5iylhWdAUwjxiSehV6feEcZ4FKwCYP7lZa7vhOXnAIB6QrnAM4QNv8vKs
+	 Mjddny8tMXIMB/B7QOeKdt684oO2O1M5Wy7+cFPSD3p5YwXoaSvAvLWv/joIiH0yFlN3+
+	 OWNsiitg8No9dsjMHY1z6P3raZQz0VhS3hQTE8YGKo+zYu+rjBjGJ5K7o7ciEwCxFVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662144;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=KzW95p0IX7orz8VdDClz244M96RThrlFl6LuMKN6r64=;
-	b=34CcbvNV9BFs2p7ASb77chUrh0opCVhimYnP8sbU0hSH/8wWt6EbaJsIttXj1mBANqEu
-	 iUiB/gr8a1BYUnfNfOp1fGOD6lseoJp38iZ6bYrYsPeYJeh4UUaVdpn2wiZLeHT18u6pV
-	 D5JIdmqSCrnIgDWQTWz3bmp6ZDEaShOGYhrt5135A6NxlCv8ZPfsNBTduAiwsIIPsezAr
-	 us49jCrzADEhdOdNW2t1iDHC6wQGU9QfXoFTATJT933m2hbrwerzQQrYNLrSWNu5RKAK9
-	 LjsAiSbdx9GJKSgyxPPuIxebzngi79oeWJEu5Iii2rKGChMdGi51/TquUwChokdEltw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662181;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
+	bh=nyQj86LIrik7QzDstfPADxMcbHgYZRK9ExeGjHjG/4k=;
+	b=XVdCjiNRBl2aHXd3h3Em2v5V+NLx47sXSG9JGW3xTSrl+hsg3XezHxqi147pNk6e3kSI
+	 XNkcEbKDbtAt7t7max+i3BBE0fnyU2g+fAZGKQxYwKMq6n6DdP97cjv94HaIf5S7+D7lu
+	 nH7332+ktnXBrHXNE+pybjib0EbAEyuBXwKlHfuzQhHlPTkGKHHEwfgIZ2A5rgcURf30s
+	 Q9Rw0bWbFItPyl+t0bvzVeIdo1ULvJiE2I2YW5dVC15XSRQIwRpL9fgQ56/aix53e+SAd
+	 I/Jd6ev27d/ZMtd4xQWJoFabocs0HEjk4lqB0g0qGSEyH7PghcIrxlGSZdTZu8uKavw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEG62xo4;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=astralinux.ru;
+	spf=pass smtp.mailfrom=astralinux.ru;
+	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=Nr3jM02g;
+	arc=none smtp.remote-ip=37.230.196.243
+Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B21F606A31F;
-	Mon,  7 Dec 2026 16:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B21F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3E9606A31D;
+	Mon,  7 Dec 2026 16:49:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEG62xo4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796662143; x=1828198143;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=KzW95p0IX7orz8VdDClz244M96RThrlFl6LuMKN6r64=;
-  b=oEG62xo4mryeXIiENbIDsAvqAYFs41y5z7rSbIhi8rtQYVsfGYgTDEQ5
-   I0I3G20dVL9IXCXYF7oc20DM9lH1YLNiG+7Igias4aCDJI/9Ja3OhIVVS
-   fI9Ex6vT2oGCilt2m2VqS5/sNtw+8CI3mlty4E5rdk3M4K/+LRo5/rvqq
-   SnerlG0vDzjRrTFc+abk2xuIMOCGCfIOJa7coRE1c9gzm8CqF8Zlr8YkY
-   rjpwp0+q29pCOM8TcjaSpmQpUqpURZLb8fJPNBQHUtfwxO5Ezx3uHPxpP
-   iOO0EFdh0JCJKzMICHLPMHiXpGz1ox7zI7h2dtem1+ki7k3NmA4NKxDpa
-   A==;
-X-CSE-ConnectionGUID: X+6rE7mDQZGESNoRlMUMkw==
-X-CSE-MsgGUID: WHUzHrXwTG+8vXp+jU63rg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5624787"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5624787"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:49:02 -0800
-X-CSE-ConnectionGUID: fzha0cfxRBuArqeyE/hIbw==
-X-CSE-MsgGUID: 3Q6r3KmMTmGyi6Z4JwO7Gg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15265515"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:48:47 -0800
-Date: Mon, 7 Dec 2026 18:48:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Taichi Sugaya <sugaya.taichi@socionext.com>,
-	Takao Orito <orito.takao@socionext.com>,
-	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Martin Tuma <martin.tuma@digiteqautomotive.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-	Mengyuan Lou <mengyuanlou@net-swift.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-media@vger.kernel.org,
-	mfd@lists.linux.dev, netdev@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
- registration
-Message-ID: <axbjbUXrdCii_0qs@ashevche-desk.local>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=Nr3jM02g
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
+	s=mail; t=1796662171;
+	bh=58Hf6sgsmgVqVRvYTKyhf4ipPOt9mMakIqOfV+kzR2w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Nr3jM02gidmDqFQ9f2dNxVMFb5Oo6lqI+j7xAmQxc182ovNuHKcKjz0nM3FnnNPas
+	 yBMwuXVUabmgIp2sqZv6b7bLoweCCS6ayGpzvLSTRbt46FIbV5D3DI4euHKCfE8QnW
+	 0AjUzBTU55DkZkHQtodd+sB0s2uAWRKo1ouaXMOu1lSa6zHaSJXx86ojaBCutCSrRJ
+	 kAOAP9IRDCJGhWIN2WvGLUbyKBehyx0ytKFiCk5YxKuWjpxA5acvjWTYbVjHvG7OnX
+	 x9WH3rNWVdgTYGJ/dDUGrS27+HLaIEIv119jEzLaoccE4PeO9aQquAM4bdhlqjsqvT
+	 zznHqINQAuG4A==
+Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
+	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 063E725703;
+	Mon,  7 Dec 2026 19:49:31 +0300 (MSK)
+Received: from mail.astralinux.ru (unknown [10.205.207.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 19:49:28 +0300 (MSK)
+Received: from DESKTOP-D46TNHI (unknown [10.198.23.253])
+	by mail.astralinux.ru (Postfix) with ESMTPA id 4jjp3W6H51zdM0;
+	Mon, 07 Dec 2026 19:49:27 +0300 (MSK)
+From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH 6.1 0/2] Backport Minix bitmap overflow fix
+Date: Mon,  7 Dec 2026 19:49:06 +0300
+Message-ID: <20261207164913.893-1-mdmitrichenko@astralinux.ru>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,42 +85,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
+X-KSMG-AntiSpam-Info: LuaCore: 137 0.3.137 b38bf689564ab3736c649271a1585df5cebd87d6, {diag_burst_silent}, {date_rfc_vio_soft_silent}, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;mail.astralinux.ru:7.1.1;astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1, FromAlignment: s
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208216 [Dec 07 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/07 14:09:00 #29052452
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 1
 
-On Mon, Dec 07, 2026 at 05:40:38PM +0100, Konrad Dybcio wrote:
-> 
-> Clock registration functions allow the clocks to be associated with
-> their provider, e.g. to track their runtime PM state. Pass the nearby
-> struct device ptr to enable that.
+Please apply these two patches to 6.1 to fix CVE-2026-72369.
 
-...
+The regression was introduced into 6.1 by 66c7c239c653 ("minix: Add
+required sanity checking to minix_check_superblock()"), the backport of
+upstream 8c97a6ddc956. It replaced the explicit rejection of zero bitmap
+block counts with checks using minix_blocks_needed(). The helper can
+overflow near UINT_MAX and return zero, allowing a malformed Minix v3
+filesystem to pass those checks and crash the kernel during mount.
 
-> static int register_device_clock(struct acpi_device *adev,
+Patch 1 takes only the math.h addition from upstream b16510a530d1.
+The crypto helper and frontends changed by that commit are absent in
+6.1, so their changes are omitted. Patch 2 backports fb3e566cafc3
+without code adaptations.
 
->  	prv_base = pdata->mmio_base + dev_desc->prv_offset;
->  
->  	if (pdata->fixed_clk_rate) {
-> -		clk = clk_register_fixed_rate(NULL, devname, parent, 0,
-> +		clk = clk_register_fixed_rate(&adev->dev, devname, parent, 0,
->  					      pdata->fixed_clk_rate);
->  		goto out;
+Build-tested only, on v6.1.194 for x86_64 and i386.
 
-I'm not sure about this. I think for pure ACPI device we must have a platform
-device as physical representation. ACPI device per se nowadays has to be
-considered only as a virtual companion. Rafael will correct me, if I'm wrong.
+Lukas Wunner (1):
+  crypto: ecdsa - Harden against integer overflows in DIV_ROUND_UP()
 
->  	}
+Michael Bommarito (1):
+  minix: avoid overflow in bitmap block count calculation
 
-...
-
-Ditto for the rest of similar changes.
+ fs/minix/minix.h     |  2 +-
+ include/linux/math.h | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+2.43.0
