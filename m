@@ -1,77 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640139;
-	b=wPNJQxzPVPpa3iEefBajSk/nEuzLbyZc/25XbvfoRk7LdxLTxJzt6cuQDY0JPuFMmTWw
-	 vFdlAAsdjDxtE0wH6gG7W0EWOHT9f6PlwqqMYWBHQ1yqSKJkSIWolq5yX+xRS252DBCkL
-	 aBMSCTuP9D2SNXXpkix5D22EHHF9PqfP3bbKjJPDxyZc8xxYRW3atQqhDZvCMsautoQWQ
-	 HBzm4W++hay01UWEGlp1VPBro7YV5wSlvCkQdv0Q3gDjz59Sqf6YLqOxoRYrOM+3p8SFE
-	 0sI6iypSYt5Qhc6xBv4lNqDOCbGuTBN4rWz7tIIXexaGw4gO5a196L7tZ+mh+nz6aLw==
+	t=1796640134;
+	b=2y0PPv75f3FdSFjb2IE6ZffAvX8zNv7K2ItzLhadmNwifeJ/zAkrCLaoDurD9A9WQ19w
+	 QlQvrPS07w7nCyqkOFPt1jxEcEgqY0eXId38QHAFfkcpG2YRTtKXcxmVPKNRiYW+FPraC
+	 xrpXZiM1bEUftuz+rkunxv/tnmdfQJ0o4luhJZaTiyQcABz0kdD2hzFxA3Cy+xzckjYj+
+	 h3/pKFnAFbkSDw4VWkYBwdffoo2fsZslW4YMtwoDs6r6V6rBQK0GFOZdGAQammw+nlZ9g
+	 S1c0WNkp3ajcr8yAHMN9WRcQ8QPWgddHugdJgf8aHrr/QonbME2/OTAYDB9T0UD6SfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640134;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=RBbCBVIntbbuZX3Viy1JxW2aWaRlXAKq4pAyZcp5YXo=;
-	b=Klns64Ny1KM0E6cvyIJNFZ1FSkdtaDcrkL6cCZ7puw18I/aZ8qn+sIjWzqK/mcllI2KD
-	 lk4Ak01BbeQdYRqMN4PZ2rtbZ79DuDKIsBNhePBeR9XDAuEGhhGKAruM3PWwPCYP2YQzs
-	 WRjnBwT8IFgZGtoCNWTEoyoblZ9yCTsz1G7hHhpAEoj+O/AUpEIvBkWzEXFz1ALLOBXR3
-	 27C3Fe1nFMho94m/dtuheWm7nyQDvug7aNFaYfgjznGxEwgaUyqTceaUPSfbfaOBdzBws
-	 MKznlaeYDnlX/G4uNYNk4qkB5+WkHuCEi0xMEIQFa/xv4/WVIkOYnHkVlidaEEjLFwA==
+	bh=HIGdFni/rviEOqRSEG3smT5kYdEiy0ccuMuxqZ8KDAQ=;
+	b=lONQ3a0ANqUKQudRipS0rOuX3MkXD60OoBMJheuGzC7AD3L/xEbfPIiSg0h133FihX3S
+	 5K3lOKuDzkBTRzjxt4k9hgGNIbO8i57lKKBB3HcjrgjgaRZbvJZQncn5L38LcKQ8wHaAd
+	 1kY7eIel7oUOixy+ujOHp3w2SoxFCYOsL1y4L8LEi6ErRQt/gHKxuIUU1NZu8892a7G6+
+	 eeYZ4UzZ0f5c3OtsqmhZ9OEdLg29CoTnRL3a/WNt/yrdG6AzXuk5IWCXtP97Z5stz9vGL
+	 VO207ROiBFqIRZQ2ERbYxSciBMu6/zVTBWQYDJytKDAfulEoLIzb1Fll0T1ktwxj+lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SITvdB3s;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mpDruhrh;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SHDNQ3Zr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kv1QGSlQ;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67966606A31D;
-	Mon,  7 Dec 2026 10:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67966606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4884D606A690;
+	Mon,  7 Dec 2026 10:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4884D606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SITvdB3s;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mpDruhrh
-Date: Mon, 07 Dec 2026 10:42:15 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SHDNQ3Zr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kv1QGSlQ
+Date: Mon, 07 Dec 2026 10:42:10 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796640137;
+	s=2020; t=1796640132;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=RBbCBVIntbbuZX3Viy1JxW2aWaRlXAKq4pAyZcp5YXo=;
-	b=SITvdB3sCVrcRTsV/gKlX47h1843P2rJvMULl7z2eTQg/As99arLWi5qzCLr+2tRTAvR4N
-	GvA6sMMe2ed5t/q1Vu32IBzrepSBM1eyPa8wYD46AWxtfJzqi7sRSdq19W0C4mRfOx4L5p
-	DnpkapzrdrYr7Ztm8rTnA9wbB3QJbCiED1iiyrGUzkQw9SDeHqQ63joiIsKZBIG6Aiyr02
-	hD325Fav5LemZPCxDk5Zz13y+HTkAGLNsFdZDKzwEU7R/mJR8rRAUqYlaPjH8OXBk/VjD9
-	KwsaHBCv64YbGbGJbLUyI6f0QmpeAzEBZvOTI+P5NF5MxzOgI3y3BCwYKv7mRg==
+	bh=HIGdFni/rviEOqRSEG3smT5kYdEiy0ccuMuxqZ8KDAQ=;
+	b=SHDNQ3ZrYy7697AEsWDbrndzWaHBcMdnjPFIB+lIJlNvZS4ToZLKxW4fTQiWY2YKjqrwsb
+	gUlaSeGV5n0gSzK8PgO66gDh9+pCqoeG5vJBK/b2rxzdTkoLMzhfNSvhxEs52Mf9aW8eKW
+	HaopLIPb8sUb4/cWgCqtvJ30lbh0OCElHjTKPRAn/X+NMo0bjzEMhDnswh3qYvixqjpHLM
+	tOMm+OKAXRaimXvJxZkEcjD4Cf951uKUGCs/iAokCr+2/XCAd3LX0NJNRdc0a+Jvz7zQzs
+	/owKz34Uat7sCT0r8GooWbe7wNbbkrh2DRZ81URGgUzDWOpa4NjQMQmxxZZP8A==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796640137;
+	s=2020e; t=1796640132;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=RBbCBVIntbbuZX3Viy1JxW2aWaRlXAKq4pAyZcp5YXo=;
-	b=mpDruhrhAeWVhT6gxurTRAFdJL5o1aszOeYg8Rdvt7nkXDVKb0TbP0HvsfN7DYqWWJMz2l
-	Kof19LPYw5s8pdAw==
+	bh=HIGdFni/rviEOqRSEG3smT5kYdEiy0ccuMuxqZ8KDAQ=;
+	b=kv1QGSlQZn/lkt/v8zbpvzMbitLYUZrGCrlXrnoROfsSaA3BLzjgsTXYiWPpAKsAM7ZJum
+	STrs6u8cGxlQStCQ==
 From: "tip-bot2 for Mathieu Desnoyers" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] sched/deadline: Let a task boosted by a deadline
- waiter change its policy
+Subject: [tip: sched/core] sched/deadline: Take cpuset_mutex for a deadline
+ policy change only with PI
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  "Peter Zijlstra (Intel)" <peterz@infradead.org>,
  Ingo Molnar <mingo@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
  stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3C32e83abf79c6cebb23193478bdfea27e3525b025=2E1795115?=
+In-Reply-To: =?utf-8?q?=3C9194486f15bb0cb36b51e4525f471d1150c0d58b=2E1795115?=
  =?utf-8?q?075=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
-References: =?utf-8?q?=3C32e83abf79c6cebb23193478bdfea27e3525b025=2E17951150?=
+References: =?utf-8?q?=3C9194486f15bb0cb36b51e4525f471d1150c0d58b=2E17951150?=
  =?utf-8?q?75=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,7 +82,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179664013541.2286038.15346420001452815298.tip-bot2@tip-bot2>
+Message-ID: <179664013086.2286038.10452880895403113503.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -92,95 +92,119 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the sched/core branch of tip:
 
-Commit-ID:     3b97ebf090d8b34e35b302af02126ee0692da807
-Gitweb:        https://git.kernel.org/tip/3b97ebf090d8b34e35b302af02126ee0692=
-da807
+Commit-ID:     4bad7e20794b900dfa6e4b7ce2910dd7cd2a378b
+Gitweb:        https://git.kernel.org/tip/4bad7e20794b900dfa6e4b7ce2910dd7cd2=
+a378b
 Author:        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-AuthorDate:    Thu, 19 Nov 2026 14:07:00 -05:00
+AuthorDate:    Thu, 19 Nov 2026 14:07:03 -05:00
 Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Mon, 07 Dec 2026 11:31:30 +01:00
+CommitterDate: Mon, 07 Dec 2026 11:32:34 +01:00
 
-sched/deadline: Let a task boosted by a deadline waiter change its policy
+sched/deadline: Take cpuset_mutex for a deadline policy change only with PI
 
-A SCHED_OTHER or SCHED_FIFO task that holds an rt_mutex can be boosted
-into the deadline class by a deadline waiter. Then a sched_setattr() or
-sched_setscheduler() call on it fails with EBUSY, unless it asks for
-SCHED_DEADLINE. sysrq-n would not reset it either.
+__sched_setscheduler() takes cpuset_mutex for a change that involves
+SCHED_DEADLINE. On success, it releases it only when pi is set.
+normalize_rt_tasks(), for sysrq-n, is the one caller with pi unset. It
+runs under read_lock(&tasklist_lock). So sysrq-n takes the mutex in
+atomic context for a deadline task, and never releases it. Every later
+change that involves SCHED_DEADLINE then blocks forever.
 
-The admission test runs "if setscheduling to SCHED_DEADLINE (or
-changing the parameters of a SCHED_DEADLINE task)", as its comment
-says. sched_dl_overflow() then handles three cases, by the task's
-policy: the task enters, leaves or stays in SCHED_DEADLINE. But the
-call site tests dl_task(p). That tests the priority, so a boosted task
-passes it. For such a task and another policy, sched_dl_overflow()
-matches no case and returns -1.
+Commit 710da3c8ea7d ("sched/core: Prevent race condition between cpuset
+and __sched_setscheduler()") took the cpuset lock only when pi is set.
+normalize_rt_tasks() cannot take it under tasklist_lock. Its changelog
+accepts this: after sysrq-n, the deadline guarantees are gone anyway.
+Commit 111cd11bbc54 ("sched/cpuset: Bring back cpuset_mutex") then took
+the mutex only for deadline tasks. It replaced the pi test by a policy
+test, and left the release under pi.
 
-Fix this by testing the policy, with task_has_dl_policy(). A boosted
-task has no bandwidth of its own to admit or release.
+Fix this by taking the mutex for a deadline change only when pi is
+set.
 
-Now sysrq-n can take a boosted task out of the class.
-normalize_rt_tasks() calls __sched_setscheduler() without pi, so the
-task gets its normal priority. Nothing then drops the boost. At the
-unlock, rt_mutex_setprio() sees no change of priority. The pi_se of the
-task would keep pointing to the waiter, which can exit. So also drop the
-boost in __setscheduler_dl_pi() when the task leaves the class, as
-rt_mutex_setprio() does.
+The policy test reads p->policy before the runqueue lock. It is checked
+again under the lock only when the caller gave no policy. Otherwise,
+the task can enter SCHED_DEADLINE in between. The call then takes it
+out of the class without the mutex. A rebuild of the root domain
+accounting could run at the same time. So check again under the
+runqueue lock, and retry with the mutex.
 
-The boosted_owner_policy case of deadline_bw_test, added later in this
-series, fails with EBUSY on v7.4-rc2. It passes with this series. The
-sysrq_boosted_owner case of deadline_switch_test tests the sysrq-n path.
+sysrq-n on v7.4-rc2, with a deadline task and lockdep on:
 
-Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEAD=
-LINE tasks")
+  sysrq: Nice All RT Tasks
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.=
+c:623
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 4356, name: deadline=
+_switch
+  locks held by deadline_switch/4356: 4, on CPU#3:
+   ...
+   #3: ffffffff83006098 (tasklist_lock){.+.+}-{3:3}, at: normalize_rt_tasks+0=
+x34/0x150
+
+A sched_setattr(SCHED_DEADLINE) after it never returned, in 8 VMs of 8.
+The sysrq_normalize case of deadline_switch_test, added later in this
+series, tests this with DEADLINE_TEST_SYSRQ=3D1. It passes with this
+series.
+
+Fixes: 111cd11bbc54 ("sched/cpuset: Bring back cpuset_mutex")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/32e83abf79c6cebb23193478bdfea27e3525b025.17951=
+Link: https://patch.msgid.link/9194486f15bb0cb36b51e4525f471d1150c0d58b.17951=
 15075.git.mathieu.desnoyers@efficios.com
 ---
- kernel/sched/syscalls.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ kernel/sched/syscalls.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 02218b8..e9e7275 100644
+index e9e7275..7c9edca 100644
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -292,6 +292,13 @@ static inline void __setscheduler_dl_pi(int newprio, int=
- policy,
- 			scope->flags |=3D ENQUEUE_REPLENISH;
+@@ -581,9 +581,11 @@ recheck:
+=20
+ 	/*
+ 	 * SCHED_DEADLINE bandwidth accounting relies on stable cpusets
+-	 * information.
++	 * information. Do not take cpuset_mutex when pi is unset: the
++	 * caller is normalize_rt_tasks(), which holds tasklist_lock and
++	 * cannot sleep.
+ 	 */
+-	if (dl_policy(policy) || dl_policy(p->policy)) {
++	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
+ 		cpuset_locked =3D true;
+ 		cpuset_lock();
+ 	}
+@@ -661,7 +663,13 @@ change:
  		}
  	}
-+
+=20
+-	/* Re-check policy now with rq lock held: */
 +	/*
-+	 * Without pi, as from normalize_rt_tasks(), a boosted task can leave
-+	 * the class. Drop its boost then, as rt_mutex_setprio() does.
++	 * The caller gave no policy (SETPARAM_POLICY): the request was
++	 * derived from an unlocked read of p->policy above. If the task
++	 * changed policy since, re-derive the request from scratch, and
++	 * release cpuset_mutex: the re-derived request re-decides whether
++	 * it is needed.
 +	 */
-+	if (!dl_prio(newprio))
-+		p->dl.pi_se =3D &p->dl;
- }
- #else /* !CONFIG_RT_MUTEXES */
- static inline void __setscheduler_dl_pi(int newprio, int policy,
-@@ -709,6 +716,10 @@ change:
- 	 * is available. Keep this check last. If a later check failed,
- 	 * nothing would give back the bandwidth it reserves.
- 	 *
-+	 * Test the policy, not the priority. A task boosted into the class
-+	 * by priority inheritance has no bandwidth of its own to admit or
-+	 * release.
-+	 *
- 	 * With SCHED_FLAG_KEEP_PARAMS, the task keeps its parameters, so
- 	 * there is nothing to admit. Such a call changes other attributes,
- 	 * such as the utilization clamps. A deadline task does not use its
-@@ -717,7 +728,8 @@ change:
- 	 * them from the task without a lock.
- 	 */
- 	if (!(attr->sched_flags & SCHED_FLAG_KEEP_PARAMS) &&
--	    (dl_policy(policy) || dl_task(p)) && sched_dl_overflow(p, policy, attr)=
-) {
-+	    (dl_policy(policy) || task_has_dl_policy(p)) &&
-+	    sched_dl_overflow(p, policy, attr)) {
- 		retval =3D -EBUSY;
- 		goto unlock;
+ 	if (unlikely(oldpolicy !=3D -1 && oldpolicy !=3D p->policy)) {
+ 		policy =3D oldpolicy =3D -1;
+ 		task_rq_unlock(rq, p, &rf);
+@@ -672,6 +680,18 @@ change:
+ 		goto recheck;
  	}
+=20
++	/*
++	 * The caller gave an explicit policy, so the request needs no
++	 * re-derivation (oldpolicy is -1 above). But the decision to
++	 * take cpuset_mutex used the same unlocked read: the task
++	 * entered SCHED_DEADLINE since, and the change below would take
++	 * it out of the class. Retry to take the mutex.
++	 */
++	if (unlikely(pi && !cpuset_locked && task_has_dl_policy(p))) {
++		task_rq_unlock(rq, p, &rf);
++		goto recheck;
++	}
++
+ 	oldprio =3D p->prio;
+=20
+ 	newprio =3D __normal_prio(policy, attr->sched_priority, attr->sched_nice);
