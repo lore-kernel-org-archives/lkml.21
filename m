@@ -1,73 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657126;
-	b=cO2+JOA5TgBMq2vXWQpHDdpvQH4sQQUX4hO8yNC29rM48ndHgQl1V3KcXP4IFo1c3jqj
-	 wKUqM12XhVbgJ1jAxeAYXrQvqcUbkXZUZuwMKWyqNVooMuOrOlL0MGsmIFOtlR7x5etZX
-	 IslESbxhfpDH47GY4CbXPjOiFX3ATMoZppBSHUQO6INp/8M9Q+rggjY4H7cJiZ2GT2rA7
-	 PO8rE4B3/wMBwUvL4FhEYvVHL7beDHTUxN5u3mH3KrW5H0vd66cQOT+tlTS6TTosyrKUC
-	 gkCpQkOVleqiZ552Qz9RbXyz0ObJxdY6j/4AP/esMVnw4s93HPdmljz19QA/SC6rQ9w==
+	t=1796657154;
+	b=p+5DB1O43IS7ar4LLBYeZ9Qsz/c/w5qBrKTarT5Z0GdM7zykte5YqtcG2qooNvi9mU0T
+	 B8p7wbOBSTvwwYgiLpi8IWKXX3W7RwY8xIyGVogrReBdozADezgrNchZs3PIPgOKAIeLq
+	 n0+lfPRTU7WtYvACliqJAWGeQzVelxoTGtxXBN+7uLglVQ7s+P3v5rRmLzOOA5fANGDei
+	 CYrjDsqVN2Y+FO0dIlzxMbgwuLxKufsBa8KfYpEb2b1ha1JVLzgGLo63L/cF4VexbZ2kf
+	 p/QLuuKuAAaPDbgMJ8x6Ta30xBCSuiWQad+z/CaKzrDqaXZ3ShZ5jkJpDjM3zPtyhLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657126;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=MzybgcRwLectgQaRmLtzxj/7OFjfGXtkOZj82JKVsiM=;
-	b=qMFBXkklmL5yW9mRO1isuFVwfiL9UJ1k4z0H1yCSsnK6CbEGk+GYz2xpJGT6Gf0PyUD2
-	 6FWOLIuWwntjxsKQ+TfxqmwVQw3z5t8VopPy6H4pI77Lsq7giG/JOErKYDYaGE+jAPEKP
-	 ZvVk1UXMueEeSqvCE6MhVYZ30E4Ok5btowLym/oa2LtSxgkeoRdY+DP3NNA9aZn30pKLL
-	 npk+tIFxaH7+kXyMquESDLvL4fPGzhSVcSa0E7fpZ0eYubuU/6C/rvrdatgIwIccCFKhK
-	 zPkHFLRKmTcFY7no/bE++HJU+cwEGTa9cHRF6mdYiLjL4361QlxVpkbeyU6FhCOv1aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657154;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=nS4qaer61p2qjYSb6ahhkM60GxdyxvbQe1FDFcZSuqM=;
+	b=H15oHu+LllOHG9etQG62994r4wZ1SUDfrx/IFFoPaSFdyDoJBhagXp2COpcrZIGocbPV
+	 dGyqpaneVPwVozV9YSM83PvdG88tys5yjrpE7825X5zdW6Xj6BLpb+5WNC1hj8lTdZYN/
+	 JqYWud62hf40VABgqKia/QBEp7EGWloDyGyQdt7No9GUUM/p45DK1vJ1esEhvU7KVrsO9
+	 RUgCm3G1VItYgGwOUbgoM2bW08i0xgecFmS6sAW2vFCd5ZMxcfYjOdAafDE830gr941zJ
+	 GMvJuvkgvn5hKmMrKXfiaLUm7jLmkzPgAbqV12Ljn1j+e8sFVFs0ELZ0CE2dytJlwhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/9N1UEU";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LjPgE6Tx;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4C5606A68B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7152C606A68E;
+	Mon,  7 Dec 2026 15:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7152C606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/9N1UEU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB0C1F0093B;
-	Mon,  7 Dec 2026 15:25:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657126;
-	bh=MzybgcRwLectgQaRmLtzxj/7OFjfGXtkOZj82JKVsiM=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Y/9N1UEUi+Mktfx32QKoln0Ipaj/M7W2AOc+BfqqoBtvWlYBrPyD0VHuPjHUVj5Kw
-	 koJ7dG2WZdwDy5NLvXDm/Z3cTIoURwPfT60jQBUVjURzG2J0qDhiIWs2EKCKHqAECP
-	 zqehfiFisHyr2ld1Te6KPb3YSUsWnR3lAqZjBdWvDYp/K2hzQo3kkh2M24t+JeNDvm
-	 xD2iKglsEw4Upe4cv7ffh1JMT7U1k8zxk+fOQ6AItteirPzMYuFTs9dTAd7VyKQKZe
-	 E0UktJDvNtfDhqnSqCCF0FHYpJSupfSUsI+VTohbrBOUXkuMS8RUVVZ/LH6CCD7gzl
-	 DrPm7r0EZJS8g==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 196591980052;
-	Mon,  7 Dec 2026 10:25:24 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:25:24 -0500
-X-ME-Sender: <xms:4s8WazZ2xmlfU0MNHrm-tTBtEWsH3tWVqpJN0I0UeRmSLnj7Kjrzfw>
-    <xme:4s8Wa9OsCwF20u5qWAbJ7-kna4qD491wjfMrYYjXKwCDuPZxbfWUPHUF4W0tVMOcI
-    UdJD2HANFc7rfeR9wpIY8lchqMnfDT0oIA8tOvscPj46fF0Qh56ap_F>
-X-ME-Proxy-Cause: dmFkZTEdd45CTB/PV6NK/rLiTvc1ituMJU4+vKR0XBQxh3a26cKZHflqeqafGexRoWGV8U
-    rVTBiTKDFRGlrq0UUbmHgfUlgXONOL3c/mlmcYEeAfYeYGiVns4vPendLEJFYhYmJlXt+P
-    Q6fRbUWM/WDKLY+XJ8ME/aw2XFBtnzyATCgr44BOTxDJ5tv4FH0JYOdByoVpmUaSxirJLZ
-    G9LhuzAfmRil+VGKHNiuYHo6JOuxo2gwfaxls8n3IUTiC5fVyU+maS8aeKra8Nxl9F4K5v
-    tDzVrlhKoJVI9n+YhFr0y4ZRYSPC0Q7Hl8tZ8zDJdIyqhsSDHSE/wysejImDjyLNbZ2BHT
-    AJvd4bOXRPACFtF/0t2UZKe6ttMgFqqM4lIkxBi0gfy+2AM4dhKGcq42CmF2M3BzG+K8VX
-    Oc+l/JhnSMpgcidRKxlw805iYWudHUwImbXZcF65OIrQAZgvjQnOxMxwjDXmsug5mr3EWd
-    PXHsD5yWZIGvtKfhHfvbGWJrofchenE3SS5po2i89Numw43FgDbjtgroyiQI9utwOBqbNA
-    RENi36nlGBsyBTtHxi/7Z2SeFSQ3INw9rrhOYJsKIRffiNb/1ZuNF53UrArLtfdf73r2/s
-    wY1uIupHXDkIrtblt2L0t7zyfsxNaJV4yiC8Hz28EeWjks9JNilQx8npAfjg
-X-ME-Proxy: <xmx:5M8WaxBFvPoHWzYCXgQRWmdtghH4tP6L7rYpS4sy_nKbZpFRn3dASg>
-    <xmx:5M8Wa5knQ8X3aniPmVd2TREImlggKOMRC1JgFccLd0JgVOL-7zGAVg>
-    <xmx:5M8Wa8etEfZujNcPK5pp7UuuPqGUyJdXf8kR20U_yuRJ_LAZfE1Cig>
-    <xmx:5M8Wa9TChPuWi8Fpzj1zvBH8pEGE0bxg60uxQZ1M5la1vwt7uwhrHw>
-    <xmx:5M8WazsqjmXzcE37WAfrI1wu7zfSgMCKcexRjNcGKTXjUqedGpUMHm00>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id AF4E6F8009D; Mon,  7 Dec 2026 10:25:22 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LjPgE6Tx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796657148;
+	bh=L+W+P98kBPyHaSIKGCZUcGVftxgIadwH5YT4oUZkcjc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=LjPgE6TxrXTWieFOxzzcqH2Tx7iaqIFCCYJuM/6RTSr0bIyeZ2I9lH7DaMA/GQxLo
+	 yQT3D5nx6wzu3Rvc1i6kWqOZuAYumEvvRe7aESVgViXsERmqGUg2yA/gpun8JRh7oP
+	 iIag2yiNV7LNpNsRDnkVjesXyFTXSGX9ZyOF76Z0fWAOTbt765ewmNxE+aZ6jXqVtq
+	 Un56lMKbf9thu31L6igFECbdtoAtC4shZNLE6hIWuv3plJY3261AqThZmgqeFyDz8C
+	 H6fNlgLxWEZ6yYxtASCjmNXtlPhrdvaVf4BzrMe1W+Q/QDo+5VZfzOWLGeEyIPOYsm
+	 4stv9bSVEDqlw==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 35EF817E05BD;
+	Mon, 07 Dec 2026 16:25:47 +0100 (CET)
+Message-ID: <88648aedc6af867deaf871da0df490fd29954972.camel@collabora.com>
+Subject: Re: [PATCH] media: verisilicon: av1: Refuse frames 57 to 64 pixels
+ high
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: aiyengar1990@gmail.com, Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
+ <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 10:25:45 -0500
+In-Reply-To: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
+References: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-70BDbbDl7RnBQxMOKRm/"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,37 +89,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 16:25:02 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Javier Martinez Canillas" <javierm@redhat.com>,
- "Thorsten Blum" <blum@kernel.org>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Vincent Mailhol" <mailhol@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <01416f41-aa2b-4299-b565-0169ff301783@app.fastmail.com>
-In-Reply-To: <xlv1a4n9rpqw.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-References: <20261108152835.20294-2-blum@kernel.org>
- <xlv1a4n9rpqw.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-Subject: Re: [PATCH] efistub/x86: Use struct_size() in preserve_pci_rom_image()
-Content-Type: text/plain
+
+--=-70BDbbDl7RnBQxMOKRm/
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Arun,
+
+Le samedi 05 d=C3=A9cembre 2026 =C3=A0 22:52 +0000, Arun Iyengar via B4 Rel=
+ay a
+=C3=A9crit=C2=A0:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> The RK3588 AV1 decoder does not finish a frame that is 8 blocks (57 to 64
+> pixels) high: 64 at widths 16 to 256, and 58, 60 and 62 at width 128,
+> with 64 and 128 pixel superblocks. Each frame ends in the decoder timeout
+> (status 0x00040100) after about 0.7 seconds and its buffer is returned
+> with the error flag. Rockchip's MPP computes the height-dependent
+> registers the same way and has no special case for these heights.
+
+Just from you commit message you say that MPP works, we fail, and we simply
+hack around our own bug. Unless I read this the wrong way.
+
+Nack.
+
+Nicolas
+
+>=20
+> Fail these frames before starting the decoder.
+>=20
+> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+> Tested on an Orange Pi 5 (RK3588S): AV1 frames 128 wide and 57 to 64 high
+> are refused without starting the decoder (before: 0.7 s timeout per frame
+> at heights 58, 60, 62 and 64); heights 49 to 56 and 65 to 80 decode
+> bit-exact with FFmpeg and GStreamer.
+>=20
+> Developed with Claude (Anthropic), which wrote the code and the commit
+> messages. I reviewed every change.
+> ---
+>  drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 7 ++++=
++++
+>  1 file changed, 7 insertions(+)
+>=20
+> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_de=
+c.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> index f143df99cdb5..171b4088b49e 100644
+> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
+> @@ -1375,6 +1375,7 @@ rockchip_vpu981_av1_dec_set_output_buffer(struct ha=
+ntro_ctx *ctx)
+> =20
+>  int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+>  {
+> +=09struct hantro_av1_dec_ctrls *ctrls =3D &ctx->av1_dec.ctrls;
+>  =09struct hantro_dev *vpu =3D ctx->dev;
+>  =09struct vb2_v4l2_buffer *vb2_src;
+>  =09int ret;
+> @@ -1385,6 +1386,12 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx =
+*ctx)
+>  =09if (ret)
+>  =09=09goto prepare_error;
+> =20
+> +=09/* The decoder times out on frames 8 blocks (57 to 64 pixels) high */
+> +=09if (DIV_ROUND_UP(ctrls->frame->frame_height_minus_1 + 1, 8) =3D=3D 8)=
+ {
+> +=09=09ret =3D -EINVAL;
+> +=09=09goto prepare_error;
+> +=09}
+> +
+>  =09vb2_src =3D hantro_get_src_buf(ctx);
+>  =09if (!vb2_src) {
+>  =09=09ret =3D -EINVAL;
+>=20
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261205-b4-av1-min-height-286621097c81
+>=20
+> Best regards,
+> -- =20
+> Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+>=20
+>=20
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+
+--=-70BDbbDl7RnBQxMOKRm/
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
 
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxbP+QAKCRDZQZRRKWBy
+9GZcAQDwec36bSsNAR3YJfFb/Xp5g74qI5aVTTmt67DZKFIO6QD/T4+KtD5AfaKK
+JF7pyO+PMpZ1ST9c+bht8upbRvtGSAQ=
+=pY73
+-----END PGP SIGNATURE-----
 
-On Mon, 16 Nov 2026, at 12:15, Javier Martinez Canillas wrote:
-> Thorsten Blum <blum@kernel.org> writes:
->
-> Hello Thorsten,
->
->> Use struct_size(), which provides additional compile-time checks for
->> structures with flexible array members (e.g., __must_be_array()), to
->> determine the ROM allocation size.
->>
->> Signed-off-by: Thorsten Blum <blum@kernel.org>
->> ---
->
-> Acked-by: Javier Martinez Canillas <javierm@redhat.com>
->
-
-Queued up for v7.5, thanks.
+--=-70BDbbDl7RnBQxMOKRm/--
