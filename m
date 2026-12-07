@@ -1,145 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611191;
-	b=HxRaDUHRsmqwaGYMZ7XLQ+/FNmjKhetW1fMCu7xMjB5Q8pSjSgfFYj86IL5tB0gnoj2d
-	 Gt2VSJH3pQDm67P+wGZRlyTj2NqR3+vozYbwpxh0X9XdWLI77ztFlJ6nI4Lm8+WmiClyH
-	 gSXk3z3ZlKms3sOHVt08BC7ERfRIAM+B46Vqshbmf9ciCYkiB9bKCm3E/HvXKKmZuPXWx
-	 MZFKdXcPi9nz09e9JT3z4FXAQwMepNZjr1y9CYjr3HGY5KPS5wA7c98RMKPYOznU77BgY
-	 8GErjWECH9PS0xuJLoIeS5bfWZ4rijsHxDZaIrs46UcST31MdLXCI5aet9IqqAd3grw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5EPcrZvD/RztE5SSz/DfZgwZ/LTtxqZ5NrXLgvdPmXs=;
-	b=pVrCZAWSi7jSocs9TGgKiTD+PcHN1ykffUNp4F+3YIe7BmD1HKnIiMKPynAmuIWcSScp
-	 EC/9hlKZv35gldacjruBns6CrOEMBCQT683kiSgXC65Q7japkF/q7fSXERPjiKe7tz/JI
-	 V/DZPcTfbXoT7reJqfIZ9fJAugheeh4WVR5NB6Qp1K9H14JrUNo/W1focy6ZNmMa4pJ6Z
-	 AnbYDO5h1GTCizQlLXtQzjLXyO0rC61c4z+KMcGoCxdKONhtE8ncQiFLeBB1tg1kbZEL/
-	 yRmPAhdF7HP4Z8bTgH3sYNAWjvSULHh7iYgKcDV8OtFVQb9TiHyKZCUg5vRF8JdnWNw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NUqzpHNG;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796611193;
+	b=RCDt1gNlaM3b1mLh5jZ12VClA/L6kqHt8z9Cykb878K+lCoO8QR09h3sRTHKooJlhWuP
+	 y/+BQPJcoglcqJ8r8NluFq3QJ9FjuVVWrgnl8pBGtjm2GlpRFG3Bs7aqYhKO7f0xpBQ+I
+	 ZmD+WXWOQelFZzs1gc8C2mDY/vGRPTMDYDbGOYnFdXzcxvVAULykl7USxo6jD5DLDyFA4
+	 GwTvMSQ9l4JKv5HDnIU7OhcaVi18KAAjvoQ9aZGiImsTtWWNiMSqDWWRHz7txQpkwCvue
+	 jUt6anGwIES7u+1w2GvzbZ7lJIVsbhTAyOs1KRuhoqSoOeCPQNE1u3IGa63IOQtVUcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611193;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ikVaZE3iaPeXJukioWImr4aNsuTsB+9Skxuu3Zh74nY=;
+	b=Q13T1tsz0JSugCBnQ1S53yrLTIk58sTccORYXL0PluODh8P7YhSnbNNLJp1ApBqGh/5R
+	 TkhHu+4eWDK9SMN7MoOOMwZoijv/+RQO1Gx2M65wS3DdKqSq8C8UirPM01fVAsmvOVsva
+	 tcPH/qJT1K9vBs+yoMiSTY73IZBhLn2IdiwFSScHxSl2XNmqb4H6WDkFbtIS2jmgGXL3g
+	 sxd5DbhHMtsgNk9L66EFtUuBNWbAb1NZxFkKLAmqGN5Xn8AbsmttWeZbPuEBuovtaOq2g
+	 +8So86nrqq4Y58kxZv/g8gGVFFmqcuJesW2gCq8xJqjuoM6Wn2ZiyyDFzVf0Ao6UxsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OCAn+e8k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.59
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013059.outbound.protection.outlook.com [40.93.201.59])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2714E606A324
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2714E606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859ED606A339;
+	Mon,  7 Dec 2026 02:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859ED606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=NUqzpHNG
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf7625cso3567003eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:39:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796611190; x=1797215990; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5EPcrZvD/RztE5SSz/DfZgwZ/LTtxqZ5NrXLgvdPmXs=;
-        b=NUqzpHNGmElyJz1ydpR24+SRQgTbQWfKy62MsXkgVXUcKiLWcrDiJUtnGtT/m13o71
-         VS3QOduAUvarBsobfPUDdLdIy2WETH09zfoHThF+lOaFnqo9xSdbYrS6DeNMEeE1WWCk
-         TUrPbX2wgJ97eW+TiOJ83/iFxUPnMXQ9KjlK+9Lu1R2O/05d4PFXy91iDMCEz7ZVvcj0
-         Sp2kY5Nh5ctO1glfYiUiSpR/23XV74iMvp9h2fL2sswksd+jJW9GDZ5IJNDKFLrGkhjV
-         xfTS3ZILLWaFURg2pqZ0+IB8sm4YgHaJq0QA0fiodE7bARqNKbv3nujNck/Cph4luf1b
-         T0rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611190; x=1797215990;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5EPcrZvD/RztE5SSz/DfZgwZ/LTtxqZ5NrXLgvdPmXs=;
-        b=P1WPYnZ0+tCPwzdxDS6BbrohAacNAnJzrOMZRwjWCvehVfJVnaVzuzYTL5I87kXIVv
-         EMHuBejKOpJpuNplqk65THts63gvFwYXFIoQZcQWpxh43dzUzRK/7nUKUNkfWJ/ioAJp
-         1JTI22YIDNNn3xYG9TSWsWtUpSf/zgBi4+U7uc1tZgEDJJts5P969c0b34GVHt41fF4n
-         2nhRhw1QMhSfGjid+J9YVgaNrTIcLELRkhPTtc50c6OVs87w9Tar8CUkESmQ3EVTi2+x
-         58s+RuktAwZYd8Nlh8sbNdHmGRWrpDfcT/8TzHmxpcNPelDVM7EFf8tVY1H/JTvOnNkx
-         rabw==
-X-Forwarded-Encrypted: i=1; AL+hErHhqN36hDNI/P0dV8Sa6qwsjeWjGSu+vNk3gOm3JhJjmxIGi4CO5gaLZ7/TTcQXUozInZTy4hC+OAp8ftg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgBuinEczBFpOnGLqLdbnCtXH3E3YfHMR+7DLENuYtmyqqGeAa
-	rtkNVMHwhwH1PSQIX0j8f+vK5S6B1laoXRsdb85aePyYfnSF7DvffkHQcfGl5kjxAJ8=
-X-Gm-Gg: AZFdTZdZYp+7cuC2KsLF7Vxu6x4MuTRlwch2WDNKRas7xA2vQt17Nkvtyr1O9X0yo2K
-	rTeyFSNKagLLBJpQSIOt9TH+SDlHrNWcxMZdpgkh6IUsmy67Sy+MQGbBYNOTKlo2fsgPzc7Wmql
-	Tuaiwbdy0xCCLRXyYeyHY5ydJtAn09r1031qFJUCSbsGaft0zWb3rtZ4jc+xrk7h+t/oR3HfXfB
-	wv9ufZSDE3VBoyc2DtuhP8NuG5Lg5OJzJHt33ylukglLN5/9SDm+H3nmmdeC46JSGDpHsQa5hmp
-	M5fHm2E9z3iMtUWc9rIhsvlfGPJk2Di7Wt5Tm9jgE1vlXwT4x8AGZICKMrsprkaWwdnUm30Q94T
-	yR8gwRGcBtUzglnRFrMDFsJ4WE1QMvzhAiKsXlsj7kVmeeE3W7/wHfOpWYURQyF1PYp5MNxVKyi
-	6vY/dBFM0EjI8PvS6iF9qEogF8yCU9WWmLklfEIFef2xvqW0CM0wBozLeLKixBYe43o7BIQ4xZv
-	jXOlsL1Pur8XtWcSDLmhtNOpjpUxRk3OMibZuwOTlbDbhz398xUDd3/gea4TUQyNJmSpYd97awc
-	RwaUWqRagxWB5Vz0vXk4RJc2CmVZdr22K/Qq8vmUQZDnH6VhwfcKDepO1hSVOpexH7ymRw==
-X-Received: by 2002:a05:693c:88c4:10b0:389:9f1e:2354 with SMTP id 5a478bee46e88-3899f1e4bdfmr1352254eec.34.1796611190011;
-        Sun, 06 Dec 2026 18:39:50 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.245])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.39.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:39:49 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v13 08/10] riscv: implement preemptible this_cpu cmpxchg operations
-Date: Mon,  7 Dec 2026 10:35:51 +0800
-Message-Id: <20261207023553.4591-9-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261207023553.4591-1-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OCAn+e8k
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=I9W/SyutEvT7p6v0Sr+S/YnDzOzb8oq2Zl//ppvLF6gGNiNK2YmVt0QZDGEA2NRh8zjIhdVea6gToCYBWYLqH7q8XrCr+D0rdAELG9RtO+4yWHEqmhjw6uGSqQUhJm2UjfFz+e1dNZuQC5GiyEqf+NsTVirWkF9zRjExNzv26Du+lZDWLreRNEmgNPy1Qa+15KaFnV/ZcD1Iaz4rCHOgeC0+/XckLXFh8gz1Fyz5N5z2sLuh/2LC8rln3Rn1n33w9gKuWFq6sPMh5ILodni6SdyvBeVM7VN8NFPDAy2agjjUBmzHPYp/GDjJJQuCeRPx5A7XL/dDwnbWszXfneDd7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ikVaZE3iaPeXJukioWImr4aNsuTsB+9Skxuu3Zh74nY=;
+ b=mon3Q1WZkISEsFKjZ04CnTREcrdBUKIob3j/8Nral8MSU7hNKnCmcg16WxsyCrfEnBukx2yhtPwddtUoe+xa8Ek8dmD5ocaxlb6m+0DJ1HAS6lgy3R2H7aCeDOb4VxjlU+YJLPLf0I5lZ26pfI45MCA920CVK9m6EQ30ijZs9a79G4rokq3j3i6m2sFZ+Pj4xt/l5/NUcljgyOZ2qXfCwVAwBTjiropzQM+mOaJrE0dn9S58qwHqW7NEqmbocCUxaD4w25OX1MfZW6pnfEKphAtNvm0lbpe8Rn9k3THa4mGjdBPROgOiDDahWMjaExtGnP17hvPDskGH1lvYu4W42A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ikVaZE3iaPeXJukioWImr4aNsuTsB+9Skxuu3Zh74nY=;
+ b=OCAn+e8kMO089Q+pDcOL0IzkqEMIWzIAvA0jqdqRzDoKKlEIp3nFXzqmuurK1FVuLdlz+evuiyFoaLnN0SThTfXIUeN5EXhyFtMg1KGqZUU5O5IZndraVeFjlHBbTIJc/ptsF+8tzLqozVQcZWV48KuLQ6Drox5XwciiZSY3PELEILrEM3Kuln0MoIxpl5/rOt8N3GHRACg0khx5hgQGi1JD2Lhfte2dld3/tEiKGzJvtpWjxyeiWmYBhMCHYIiAlQVfqEt0TXntKHo2VixXYwRANa5K0Yx6weNVu8nJ9013VZ3Mi99mW2JhmFizYGhdKF9v8oHmQJptz7ETjXdeYQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by CYYPR12MB9014.namprd12.prod.outlook.com (2603:10b6:930:bf::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 02:39:48 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 02:39:48 +0000
+Message-ID: <1d74109c-cf3f-4d42-af3c-7d2cdcf10f2e@nvidia.com>
+Date: Sun, 6 Dec 2026 18:39:46 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/5] gpu: nova-core: gsp: match GSP RPC replies by
+ sequence, not just function
+To: Eliot Courtney <ecourtney@nvidia.com>,
+ Alexandre Courbot <acourbot@nvidia.com>, Danilo Krummrich <dakr@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Benno Lossin <lossin@kernel.org>,
+ Gary Guo <gary@garyguo.net>
+Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org,
+ dri-devel <dri-devel-bounces@lists.freedesktop.org>
+References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
+ <20261204-r000-followups-v1-2-17164ae87e31@nvidia.com>
+ <DNE4IQT3YXN0.2HU1ZXRIH9JLP@nvidia.com>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <DNE4IQT3YXN0.2HU1ZXRIH9JLP@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY5PR17CA0046.namprd17.prod.outlook.com
+ (2603:10b6:a03:1b8::14) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,177 +107,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CYYPR12MB9014:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3e612167-4cc3-4103-e69b-08df540b5c22
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|10070799003|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	/EbR5ADRnjxNGqyAh7GFyIdwpy8rHyXCewGo/YZm3QNJWEz1m5x7bvbhLfgHKZZ+OrnF6uumHjDEtb0Pxi3WBzAavutLoag7cO5oO2jgOn8oQjNfuOVXtGIkqKsTPY53bJkdYhNhT273BzfYvseeo8kk7iZn+feLF3JJLoNrlL1eVZTvutuLwwgqVrOEZCKFDnFiCGF3DC96mZsZy0bzqnYfYUgU774m77A63isLB3NTP3DmVneXI10uv39ra80n6J/u9UuvmoZld/zxup/YhxgwNtyq1t1ONdQ70fQVf4CRqIQJ5skWK2x+5oKxH/QixRqq9GrMktkXV+GjT+XEGGF+4hAl7uPMBcfD/SeH2BN9o84++zO5WmnnOCGnoTvE0w6WmLcJCBjHQdcX1MIgo8UK096IjQmfw8OBy6J0jPf8qedkZe49TO2wGi0wLcTb2cR/OG/OnOYnV8LYXvyNxlSv8NOgNciBMQSz8WFVdZfCSYB4FCnvhFnZo3mDIMjVodxPQyI31WPHnV/Y1MkWnvPqwROT5+L8L/riu1y0AlFH71hY5T/huxAd5lrqXQu3Lhc7SH18Sx1YvSN3P6LUDo+8xP+VJFp/WzDe58WWXKbwdiPMe9J3ghqTvLCAnEeSyGMTUT5PLJGXnwLsDtY2pHFckQ6ZfLuiwMD7af2HLhs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(10070799003)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SjhiUk9RbWl6UUR3RHZ5dkY5VnY0Mk5zRmFUM1h2Ly9QUk56Szk3OTd1MFZB?=
+ =?utf-8?B?QzhNOTJJUDFacUY4cVJBcWVKOXozYk5aK0Zydnh2dmRjbm1sZjF1MWd5eGUv?=
+ =?utf-8?B?TitsN1dWVVFtSTU1MzlMZjhoNmhXa3JQUnU3T0MrWWNYMVlzV2c3Rjc3K0ZQ?=
+ =?utf-8?B?R0Z5Q1JIV3pVWEI4OUpPR0lQY0orL293M2Y5MHF4M1FUR2NvdUhHWjd5L2s0?=
+ =?utf-8?B?R1VsZDZrYmRqeEJ1SFRjaTIzVnNiRkQwdWFodTZrUHNNVzhGejlFZDZ3RStH?=
+ =?utf-8?B?L2RJWWtLR3pZdUZIRUhsQXZ1MzhFVm9GK2hHQWtHVStJbmQ4MGZHRHpiM1RZ?=
+ =?utf-8?B?WGxZRFB2cHowK0hkYjVIZ2t3ZW5BcXJBeDNVd3ZSRWRObml1NFdlbjQ4ZWlr?=
+ =?utf-8?B?bFFvbjZMSUFhdFJ5enpMelVjYjhTQyt6UitRQUoxYVU4YUtNUzMyclBwREZC?=
+ =?utf-8?B?bTJvbk9ITGl5dVBmUklSNkF5ZG1WSnJvcFlmaVlDNldZOFpHUDhZd3VxdDRC?=
+ =?utf-8?B?eTVod01CUWw1Qm9pMlg3QXFmWGRsdUtldEJPTHN0M3NGNkI0dFlYOTh0Q3lz?=
+ =?utf-8?B?MmFTQVVIbHVBbFk2aWtZZnh3aG1KdjdSU1ZkbWVZWVBONkVFSk1hU1VOeEZR?=
+ =?utf-8?B?dHZMWEV6QnpKc3cwWGkrakptdzJJUFRvbHdNUVdHUTl1OGVZN1lPZHVVZi94?=
+ =?utf-8?B?YWd0Ylp1NWVQYnVNM2tXZDN6UjNKclNubkF3SXdQaDhQMWNWWjJUSVVtQTVD?=
+ =?utf-8?B?THNGb0kvQnJtZTVKQ0ZNcWdNNXBQdmJiMXc4NnIvdFdteU50QWtxcWhHK2dK?=
+ =?utf-8?B?RGtGRjU5ekpMeTlSMTZ6cWtFTnhTd3RGUWEvaFRFMzVxRHRPdm02YXd0MHEw?=
+ =?utf-8?B?M2ljK1VLNTFhU2dURHNrVHdBeHcvb3lrbVprSElJUFpTbndJMmZrYVo4TXFs?=
+ =?utf-8?B?NU8xVk9wTlJaMjlLUHQ0bjg5bWU1ODBIREJ1Z3J6NUNjcHkyS3ZWODhnc3Fi?=
+ =?utf-8?B?RngxRFdmZGJDd0xsRzVhWGZXTklvWEhuYWtrNTZ2K2sza1p0TFQ5U25oajQw?=
+ =?utf-8?B?RGQwYkU0YjAvR0NiTytNWld1ZEw4U0Z5amVSVHZuNCtrbTFpQVk1QjdoclBa?=
+ =?utf-8?B?NDlMNnpBTkp1eHJBQzdDWE9mTEFSYjFvcW50WjF1SXJ2RkhMZGlsRlJrMVUr?=
+ =?utf-8?B?WDEwT2hxQk5WTGhocHYyUTJPcjBoSXVzUkdTZGJLU04zZmJaZ01vREtyNXYx?=
+ =?utf-8?B?N285TmE3cXQ3QUZJNnFhaGJTUUFoVExHMDE2TVlrcmlTQ0s0VkRiWkU4WDJW?=
+ =?utf-8?B?S0xWTWRWTjVrT3hFcHlOdWY3ZWgzYjdZMFVSZWRLSHZTL1ZoQ1Rud0ZwZDR6?=
+ =?utf-8?B?emFLTFc3RzlNMTdkQlQyT1pBSGRkOWpMVXlWaHhFblc5S1lUQjY2VW1QNC9Q?=
+ =?utf-8?B?VWkyRmdTeXNTc3dHRlE4TXVlejFrc1ZvZDJrUHgwWDQvYWNEd3F6NGJ3bUFj?=
+ =?utf-8?B?R0lmSFpDMTh2bzRnTUlzQktJaFJNaW1lSFpaQm9Ed1ZOZTJNVGRNMFlTRy9R?=
+ =?utf-8?B?NGI3b0NycDR3UXlBQ1dxdFVmdVJNN1VBaW5aTXVON0lsWVlvVkhoalh0dkUy?=
+ =?utf-8?B?Z0xIM2pXT29nK08zU3lEeFZzS0o1Z1JMeFpFY1JYM1hZU0lBOXJUSGRuQkNK?=
+ =?utf-8?B?dmM2d0xDbVJ5WU1lUThqZWNLcndEb08zSmIxbjlCa3lVeGlCaStoREFvdDA4?=
+ =?utf-8?B?M1NyUG91N254eGUwTldvZXNzd0pVN01pcWptSExFd0dPSE84MWhsL0oyNmRy?=
+ =?utf-8?B?RXZWNDdvR1JYemNOa0NCSmZBck5XTFFwcnNXSVFLWmMxT0tMbE82SWp3cG5m?=
+ =?utf-8?B?RzMvZkJHZlFSZHd0NnhtTUdwYlhMT01nYU1RU0FjM2hyUFVVMCs2U1NFUlNW?=
+ =?utf-8?B?WUhzSVJjenQrNDNySy91bUdQcTE4aTA4YXI4dEZ6N1o4UGpHQTZTUVo1V0sw?=
+ =?utf-8?B?QlZBV0ZFeXlDNzd6eXFYNXp0UDRSVVVmS2dRWWJTdXhKczdWUDc1cXdhQVQy?=
+ =?utf-8?B?djNNMnQxY0s4L2F3Q3pQTjdxVUd5UFpoTG8vSDdXcGwwT05hMkpnYnUxeFcr?=
+ =?utf-8?B?TU9RREVXbnRhTkQxeDhrbmR0M25ENEhIZVhicU1TY0lzajZJTk1wL01VbVZw?=
+ =?utf-8?B?d2lacVhTWU1acHAraTJCL1hvd29RR1RvK05KOEZnZVNwTzl0QjY5MWozdjZ4?=
+ =?utf-8?B?MnYrekhNRFJTL1AxRnROUUF4S1pGOVREQXNSM0JlWk9hTVZyVUtNY1JHRDFM?=
+ =?utf-8?B?SnRxVWZSay82MVZYczM4NW43dGxkMVdoNzVya25HaGlpc2ZRM0VraUQvYU1a?=
+ =?utf-8?Q?iCyPjek5j5g9buPI=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3e612167-4cc3-4103-e69b-08df540b5c22
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 02:39:48.0313
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MdV5hMO0p4av2jEXBwSsblCZd9M8azpJGuqXyvZ7OvQYh/z/YRG/ceXkXo/i8rVi5LLQI47Ck1DXsBTljvFlKA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB9014
 
-Apply the recoverable per-CPU address handling to compare-and-exchange
-operations so they do not require local interrupt masking. Use AMOCAS
-where available and LR/SC otherwise, keeping the API usable without
-optional Zacas support.
+On 12/6/26 5:53 PM, Eliot Courtney wrote:
+> On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
+>> From: John Hubbard <jhubbard@nvidia.com>
+...
+>> -The RPC sequence number takes no part in the match.
+>> +A command's reply must carry the RPC sequence number that nova-core wrote into
+>> +the command, as well as its function code to be considered a reply to that
+>> +command. An unsolicited event answers no command, so a caller awaiting one
+>> +matches on the function code alone.
+> 
+> "An unsolicited event answers no command"
 
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/riscv/include/asm/percpu.h | 126 ++++++++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
+This is a typically horrible Claude-style phrase, that's for sure.
+Sorry again for that.
 
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index 18dcf921814cf..fc8b0c69e13f4 100644
---- a/arch/riscv/include/asm/percpu.h
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -9,6 +9,7 @@
- #include <linux/thread_info.h>
- 
- #include <asm/asm.h>
-+#include <asm/cmpxchg.h>
- #include <asm/cpufeature-macros.h>
- #include <asm/current.h>
- #include <asm/gpr-num.h>
-@@ -289,6 +290,113 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
- __PERCPU_8_16_XCHG_CASE(8, .b)
- __PERCPU_8_16_XCHG_CASE(16, .h)
- 
-+#define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
-+static __always_inline unsigned long					\
-+__percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
-+			   unsigned long new)				\
-+{									\
-+	__PCPU_OP_CONTEXT();						\
-+	u##sz ret = (u##sz)old;						\
-+									\
-+	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
-+	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
-+	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
-+		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-+			".option push\n"				\
-+			".option arch, +zacas\n"			\
-+			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
-+			".option pop\n"					\
-+			__PCPU_GPRS_END(gprs)				\
-+			: [gprs] "=m" (__ti->pcpu_gprs),		\
-+			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
-+			  [ret] "+&r" (ret)				\
-+			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-+			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
-+			: "memory");					\
-+	} else {							\
-+		const long cmp = (long)(s##sz)(u##sz)old;		\
-+		unsigned long rc;					\
-+									\
-+		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-+			"0: lr" #sfx " %[ret], 0(%[addr])\n"		\
-+			"bne %[ret], %[old], 1f\n"			\
-+			"sc" #sfx " %[rc], %[new], 0(%[addr])\n"	\
-+			"bnez %[rc], 0b\n"				\
-+			"1:\n"						\
-+			__PCPU_GPRS_END(gprs)				\
-+			: [gprs] "=m" (__ti->pcpu_gprs),		\
-+			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
-+			  [ret] "=&r" (ret), [rc] "=&r" (rc)		\
-+			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-+			  [pcp] "r" (pcp), [old] "r" (cmp),		\
-+			  [new] "r" ((u##sz)new)			\
-+			: "memory");					\
-+	}								\
-+									\
-+	return ret;							\
-+}
-+
-+__PERCPU_CMPXCHG_CASE(32, .w)
-+#ifdef CONFIG_64BIT
-+__PERCPU_CMPXCHG_CASE(64, .d)
-+#endif
-+
-+/*
-+ * Use XLEN-wide masks to clear the upper bits of an RV64 sign-extended
-+ * LR.W result before comparing a high byte or halfword.
-+ */
-+#define __PERCPU_8_16_CMPXCHG_CASE(sz, sfx)				\
-+static __always_inline unsigned long					\
-+__percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
-+			   unsigned long new)				\
-+{									\
-+	u##sz ret = (u##sz)old;						\
-+									\
-+	if (IS_ENABLED(CONFIG_RISCV_ISA_ZABHA) &&			\
-+	    IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
-+	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
-+	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
-+	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
-+		__PCPU_OP_CONTEXT();					\
-+									\
-+		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
-+			".option push\n"				\
-+			".option arch, +zacas, +zabha\n"		\
-+			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
-+			".option pop\n"					\
-+			__PCPU_GPRS_END(gprs)				\
-+			: [gprs] "=m" (__ti->pcpu_gprs),		\
-+			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
-+			  [ret] "+&r" (ret)				\
-+			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
-+			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
-+			: "memory");					\
-+	} else {							\
-+		__PCPU_8_16_LRSC_CONTEXT(sz, pcp, unsigned long);	\
-+		const unsigned long old_field =				\
-+			(old & field_mask) << shift;			\
-+		const unsigned long new_field =				\
-+			(new & field_mask) << shift;			\
-+		unsigned long ret32, tmp;				\
-+									\
-+		__PERCPU_8_16_LRSC("lr.w %[ret], 0(%[addr])\n"		\
-+			"and %[tmp], %[ret], %[mask]\n"			\
-+			"bne %[tmp], %[old], 1f\n"			\
-+			"and %[tmp], %[ret], %[inv_mask]\n"		\
-+			"or %[tmp], %[tmp], %[new]\n",			\
-+			ret32, tmp, pcp32,				\
-+			[mask] "r" (mask), [old] "r" (old_field),	\
-+			[new] "r" (new_field), [inv_mask] "r" (~mask));	\
-+									\
-+		ret = (ret32 & mask) >> shift;				\
-+	}								\
-+									\
-+	return ret;							\
-+}
-+
-+__PERCPU_8_16_CMPXCHG_CASE(8, .b)
-+__PERCPU_8_16_CMPXCHG_CASE(16, .h)
-+
- #define this_cpu_read_1(pcp)	_pcp_wrap_return(__percpu_read_8, pcp)
- #define this_cpu_read_2(pcp)	_pcp_wrap_return(__percpu_read_16, pcp)
- #define this_cpu_read_4(pcp)	_pcp_wrap_return(__percpu_read_32, pcp)
-@@ -352,6 +460,22 @@ __PERCPU_8_16_XCHG_CASE(16, .h)
- 	_pcp_wrap_return(__percpu_xchg_case_64, pcp, (__force unsigned long)(val))
- #endif
- 
-+#define this_cpu_cmpxchg_1(pcp, o, n)					\
-+	_pcp_wrap_return(__percpu_cmpxchg_case_8, pcp,			\
-+			 (__force unsigned long)(o), (__force unsigned long)(n))
-+#define this_cpu_cmpxchg_2(pcp, o, n)					\
-+	_pcp_wrap_return(__percpu_cmpxchg_case_16, pcp,			\
-+			 (__force unsigned long)(o), (__force unsigned long)(n))
-+#define this_cpu_cmpxchg_4(pcp, o, n)					\
-+	_pcp_wrap_return(__percpu_cmpxchg_case_32, pcp,			\
-+			 (__force unsigned long)(o), (__force unsigned long)(n))
-+#ifdef CONFIG_64BIT
-+#define this_cpu_cmpxchg_8(pcp, o, n)					\
-+	_pcp_wrap_return(__percpu_cmpxchg_case_64, pcp,			\
-+			 (__force unsigned long)(o), (__force unsigned long)(n))
-+#define this_cpu_cmpxchg64(pcp, o, n)	this_cpu_cmpxchg_8(pcp, o, n)
-+#endif
-+
- #undef __PERCPU_AMO
- #undef PERCPU_RW_OPS
- #undef __PERCPU_AMO_OP_CASE
-@@ -359,6 +483,8 @@ __PERCPU_8_16_XCHG_CASE(16, .h)
- #undef __PERCPU_8_16_OP_CASE
- #undef __PERCPU_XCHG_AMO_CASE
- #undef __PERCPU_8_16_XCHG_CASE
-+#undef __PERCPU_CMPXCHG_CASE
-+#undef __PERCPU_8_16_CMPXCHG_CASE
- #undef __PCPU_8_16_LRSC_CONTEXT
- #undef __PCPU_OP_CONTEXT
- #undef __PERCPU_8_16_LRSC
+> 
+> Could we tighten up the docs here + other locations a bit?
+
+How about replacing that paragraph with this:
+
+   RPC replies match on function code and sequence number, whereas unsolicited
+   events match on function code alone.
+
+> 
+>>   
+>>   The read pointer advances past every valid element, whether it matched or was
+>>   an event. An element that fails framing or message-header validation, or
+>> diff --git a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
+>> index ffe8b950c1d9..fb7397012804 100644
+>> --- a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
+>> +++ b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
+>> @@ -127,7 +127,7 @@ fn write(&self, dev: &device::Device, seq: u32, dst: &mut GspCommand<'_>) -> Res
+>>           let (rpc_header, contents) =
+>>               RpcMessageHeader::from_bytes_mut_prefix(dst.contents.0).ok_or(EIO)?;
+>>           let (cmd, payload_1) = M::Command::from_bytes_mut_prefix(contents).ok_or(EIO)?;
+>> -        let rpc_header_init = RpcMessageHeader::init(size_in_bytes, M::FUNCTION);
+>> +        let rpc_header_init = RpcMessageHeader::init(seq, size_in_bytes, M::FUNCTION);
+>>           // SAFETY: `rpc_header` is a valid reference, and is not touched if the initializer fails.
+>>           unsafe {
+>>               pin_init::raw_try_init(core::ptr::from_mut(rpc_header), rpc_header_init)?;
+>> @@ -278,9 +278,9 @@ pub(crate) fn send_rpc_command<M>(&self, command: M) -> Result<M::Reply>
+>>           Error: From<<M::Reply as MessageFromGsp>::InitError>,
+>>       {
+>>           self.with_inner_locked(|inner| {
+>> -            inner.send_rpc_command(command)?;
+>> +            let seq = inner.send_rpc_command(command)?;
+>>   
+>> -            inner.await_rpc_msg()
+>> +            inner.await_rpc_msg(Some(seq))
+>>           })
+>>       }
+>>   
+>> @@ -298,12 +298,14 @@ pub(crate) fn send_rpc_command_no_wait<M>(&self, command: M) -> Result
+>>           M: CommandToGsp<Reply = NoReply>,
+>>           Error: From<M::InitError>,
+>>       {
+>> -        self.with_inner_locked(|inner| inner.send_rpc_command(command))
+>> +        self.with_inner_locked(|inner| inner.send_rpc_command(command).map(|_| ()))
+>>       }
+>>   
+>>       /// Waits for an unsolicited GSP event of type `M`. Events that arrive before it are logged and
+>>       /// consumed.
+>>       ///
+>> +    /// Events answer no command and are matched on function code alone.
+> 
+> Same here w.r.t. tightening up the docs.
+
+How about this for `Cmdq::await_rpc_msg`:
+
+   /// Events match on function code alone.
+
+And for the other two doc comments in rpc.rs:
+
+CmdqInner::send_rpc_command:
+
+   /// Sends `command` to the GSP and returns the sequence number of its first element.
+   ///
+   /// The command may be split into multiple messages if it is large. Each message carries its
+   /// own sequence number, and GSP-RM copies the first message's sequence number into its reply.
+
+CmdqInner::await_rpc_msg:
+
+   /// If `expected_seq` is `Some`, the message must carry that sequence number.
+
+> 
+> With tightened up docs:
+> 
+> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+
+thanks,
 -- 
-2.39.5
+John Hubbard
 
