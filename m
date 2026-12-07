@@ -1,103 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796662755;
-	b=fkX/A0CBA559oqaFppePAAyjRHVJAXAM3eHR9h8ZnuoFGSrINa64BlJuValikcTnoNBX
-	 sPmZwv7OUljr8/SceEsCcY7CQKvIzTYyF7bPeK6+bBTKti6xBOtLsgOkqI7p8TZ3+nRkJ
-	 6u2UjTSRau1007J4zJ0dsEmmvI5iJr5HkK9NhxK7CLVRZRYoYrZc+70zSsGpzPg4KZKaN
-	 Tgc12GEiNLBebgZcHNiXcRXN/UyP5flfFihxLRwlIPaekj1TgYyMPSj8OQVAccVpMF2bV
-	 RTe519kujGpjg6GFu3XIOgO6WqhOeEkeMU93y6igtXZc3aUW57oaLuJof6b9IzcvoBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
-	b=J6xrL9F5UoRfn4FRktt0+HDJRpqDx70gGPUJeB/kI+2zR6CMljUc/9jyvaOl8t1KzbQ9
-	 QCHGSbDwhrrRTcLZxFN2uo7w8amDOYK80HHmkremKFPJcaUxpCLbMW5hevEHD2wZAcRMY
-	 8fiWM6maboz9F8XS+cTMWvxq6boyMDF5o1hr1aI8H8f5E2zzGnX9inCd3w4cbBt5heiwl
-	 R9WCbEd0fiYSkBfKuBZA8cD2upkitR8Q60ORl7gBQoAVuZwi/zD+fXJPYZs4o/M+HLqQw
-	 nHzPTRiZo3glAgjxHS2a83akBuLhnijve/BBFq8wmcc/Zdzv8zTXWCRxH6yCZdKUpPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZuOtAiL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796662759;
+	b=v6Q2V2R5AqKyFKQVLwwJ0OSiXzLdhZ3FOATownxL61LQ2BMdU25XnHhVfGq54BIbdiCN
+	 yFEa5oSorSGAdvrkx7AM+pT7ae5/7i5k7gKwWANRZ1IsB0LfCWisq5f+OKWwr8aHjbUFD
+	 gCUNxbIX6iobif0zOouqMAkHypGzilkvlpBV10nT6vx2KsQdNR/ERLCnWCC6qpHINkA8x
+	 XWukoizxf848tnddABH4bzfg9WxiaN1MaSZBfqhfTsKLOH8Ey4ZxvxxhfjI0UxHYfyyC+
+	 +ZF7VUzmrtyVZZ7bM6xxy+Jjk5u7aj/oJs0p8RHmLy6ev5dkJwCcri82/LaJ03xlS7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662759;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8ljWqDQt2iWp7c2DlonLIPKxdl9r46leqfocjEK4eyA=;
+	b=IPQ8fmQGXWZowchbMxVQi2BwkiakXl06Im8ZE5yv2vnCj4at51USF2Fl2Civ5XSkuPfa
+	 2/6Gqm+RDQxi7Ycd9AaORgkjmGO+rBtb90L5sL4BuGl0nqRny9FaoOejHN2S7vpuXgNef
+	 WYa0n4byKzev9rW2f8uoOf25fNRJVElgB9I9yvO7e3M8Hv3ATmRIY776yVE1Lad47vocV
+	 3kq5O21x/gHdhJeERVv2WzAFHzd2wzJqc5INmd0v2f+EdGE8rhdIR1LGdRnnS23pBFcNd
+	 vcWKEE6fJXMbYp8CPf0uM9GJZRKnjiNq67PvsDezK2g5oNZidC1fPdgB4+YCIsB3xKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZEDx2KQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF979606A33D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF979606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBC3606A33C;
+	Mon,  7 Dec 2026 16:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZuOtAiL
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b01d6c2194so2492601fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:59:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796662753; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CmwIYJzka2GZpeAXe618WoEAPRB6PK4Ewm7kTQvZGSFxtZpaKYu1BjCBAbbThLumDq
-         +Dr+xiCqVO2EOZym+IJTJ4NV1zupHUnUl8IRwMbo4gtUkdZMsMRaATZ04Pax1a82UVrb
-         XIGVH1HDI/hYztm2neqhbCfNSHR+y29xaSaqgy9z/9EcEeWARnaBKbVo4f/gSKDQbjmL
-         YtsO8LULD3rioI1+6Uvi+5e1t58Ui8PFcChpMlgAbGP5HKGzeWOiTiwr7nS2uSnVDVSb
-         Gs5ufj6KKnXbgjKkNpPlj9TsVW2zoojRjJ560inS47bNN+Un3d7TiTiIX+P3rypvWv/i
-         fOPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
-        fh=S4P/MHmcRLqDWj7iFpY7g5XX+uyUmqpXCp3N6oM5YBY=;
-        b=lAUq8ktBaP3HrnFUVkce/czI+AsimFatdq5zDgweyBUKbqYHjMDf38CUA7frDtNXBw
-         Gyuj8Y3xt6ACVkiWyA4chySjpeuhewaagLu1gpugjosdZp20JouCbCToqwDPkDe+4S/J
-         sAV59iJroSNTYBq2d3MuW833MzfsicWCggeJ1yWXBiyARyYW94+OVBW19zHIfPHUZokJ
-         /B51LkcgIMX6H4Jd7bhvSJg1YfFrRmItYNKFvz2iF3PwKigwS0QAZQs7LhsxUSeciZzD
-         B1Q1r67tFR9BNnVKamCjy5nSnLuUBYSUsd1PE5vSFphZNSmPh0/Lj7JnSNc4ioC07zGM
-         Rybg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662753; x=1797267553; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
-        b=AZuOtAiLTD84RvHGSoX1crgs6bMhJCp9lrSW3xNachVgG+3P+GMoW+qzw6xSLRUx3M
-         a2Eb8di7vS6OxuTHr7xpdMYs7GhuJh5e/sA8omrN5ZO0xjYbTtE7I+URD6y9AdrhjFBO
-         NlDaXPJy2HlwRZP2W1oG2cBEZSNUUwz+z7eq8iuTU5jokTveeHbqs0DBPvGawdCHzgbW
-         65trmK5NhKoNYlOIzilnz7zQzsxBtLLb4l4zAbTQk/+b9C0ZWgpuGKagJFtwjHlUu3+W
-         /3bkaOirYWyMyunN26pYCee5HQpjwDUe8iSjjH3HJckZ5DSMmyiCHIbfBG3A5J+dUV12
-         4yPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662753; x=1797267553;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WLnupIWW1GRwVs5Kk8EM5+65U9kB2YHdBC/Tj+4gRks=;
-        b=zUEPwfGW7BAo5n5GJwSRwmvzPwZDChwWR2pj5J5l1HvxIUBbqZNhrU+SJrYdUjqSns
-         uzqINKaN4j9x/28FpypMWsHDurQ4eNXKAdgJuZrqoeWtEzWkltBUlx8mPXPgdLRsG9vI
-         2qbC8JJ13b6jF/sCrD42kczwF3owqpBD6J68YDECzEUc4GLoAho02ZLivzOR0eY1kgFl
-         0BAIXNHGkmWOn7byEUm7neMH+aBEMEYRkSv4ip3GaHNHdBvKeJ4NHpEf/340YRQe7EDL
-         nTJclFNaQTm0qZlcFcZa5MJli15sh/NMDSCYX+F6SFgAcbOzZ8MUcFyt9jcGlpBr0+tS
-         fPvw==
-X-Forwarded-Encrypted: i=1; AL+hErG/TKoYnGEIE8Qkt2216Uribi84mXFZRt+uFzzi1HP8mACCrDr1Aqy/VrrbtpWhnCY0pJiEJ8LCwmp4538=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvpUffBIDN6df9YyOfOHGU4mDcP0dI6IGF1cM+6prm4TBfHCMG
-	DhFKG2YDboC5Ff9ZZCA3CG+FYj+tiDbWRH2Dhkw6TPg9TPbdx10YIokIyhWjNcrwKDGmHoN4spQ
-	4L29Wp4L+eu3iuO7JFaDobzueMjGbNY4=
-X-Gm-Gg: AZFdTZcwqvcxtlSjAiRv+n4iXz+Lq1avePCyraqobdwYn2XNILE4+M7c9rzi5xhoBqJ
-	FsAO8Nfd5jTP4L/LYrRm4aiRQWYrb8PkHKMX4VzJ3sHMlQPCWzSP3aRkRaAQP1wac7nf12GYrSH
-	alzFFQxBWKDzgnFUn0VcdZ21YASV9eK9GTjJ01yYFwbkzeaVG44GU0ksbhAGkGlVpuhOFI6Ht8w
-	xLl2ZuUrzbNrEeAeVbPphWv0Z0HmUFq7FaYqdtxIFpz/aNBdxDkGyyuRXbMAK9D7bkN2bonuFgi
-	pAQpiqIIAlrkuAzhe3NEfSNnMmqaYqtvt3gOTkkTCVEi3BVQBu4Ww9oDO/HKqmVE9zb/Td9HuL5
-	0GrAgB74RKxdMTbBWfpSt5qZN93kvFPx4AWavlRU82F2MhAWuCgZldup6Y4AX4z5vjfYi0rm//i
-	a1aKJjBAw5iiGXlbBayIJMpIraOPA/F8piu+MdBXcCArwD11VAScH8ZlwNMhGD64UFUaGMgU28W
-	PpGYJFF5ySfXBoMFhac0IPW8I8ZDnYqn5FdDQwsDqPLGQw5SChiVxweNerjXYY7M5s7CZSs+Ovw
-	U/b/AbUMU66uGqNGFg==
-X-Received: by 2002:a05:6512:6203:b0:5c3:99e3:900c with SMTP id
- 2adb3069b0e04-5c399e390ecmr1193676e87.3.1796662752652; Mon, 07 Dec 2026
- 08:59:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZEDx2KQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EBD1F0093B;
+	Mon,  7 Dec 2026 16:59:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662758;
+	bh=8ljWqDQt2iWp7c2DlonLIPKxdl9r46leqfocjEK4eyA=;
+	h=From:To:Cc:Subject:Date;
+	b=CZEDx2KQu0ZbUqQmEsWwO7ZyhnA81DEiIjEIay5NUH04WZXmL/wp+CjBG17IZpZhR
+	 JARCRvrqotpN9ydYmg7/LSLiBubwY4ZOIVOluyO/SSY2EEGYGqC9kv6HMm0sDc2gl+
+	 Mx5k7xLIcG1+gsSPKqfwcrOhTzevkJyhXPjErjM6q+BqAHPPymiY/TFRkcodFAqciT
+	 7iL6EmfMH0BU/QialcUW7EM1ui/Vv8FmmZzcpGEN20llsmPkg2W+85pmlGdmaGqDlx
+	 roOWfiw6V6AHxnL6ReLYEu3kDfjwMBZkvXwGnWtseRVuzB7VUYvXmL6uVbtMZM5s1z
+	 m22FDsPN3p1lQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Alan Cox <alan@redhat.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Ingo Molnar <mingo@elte.hu>,
+	Jingchang Lu <b35083@freescale.com>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Ke Zhang <m202171830@hust.edu.cn>,
+	linux-serial@vger.kernel.org,
+	linux-snps-arc@lists.infradead.org,
+	Michael Walle <michael@walle.cc>,
+	Mika Westerberg <westeri@kernel.org>,
+	Stefan Roese <sr@denx.de>,
+	Vineet Gupta <vgupta@kernel.org>,
+	Yegor Yefremov <yegorslists@googlemail.com>
+Subject: [PATCH 00/10] serial: Fix 10 critical and high bugs across serial drivers
+Date: Mon,  7 Dec 2026 16:58:17 +0000
+Message-ID: <20261207165913.619240-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,40 +75,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261112185748.8877-1-da.gomez@kernel.org> <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
-In-Reply-To: <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 7 Dec 2026 17:59:01 +0100
-X-Gm-Features: Aa3M54r-wdpvWN4lGpCsYi9dbxOzzEa4qcovoexXcq-JFCaFofej-_a7W2zYduY
-Message-ID: <CANiq72mMjSgSDCZRTRayyjbvvxQg9WrEPnks5ksiOzqvXbfcjw@mail.gmail.com>
-Subject: Re: [GIT PULL] Rust XArray for v7.5
-To: Daniel Gomez <da.gomez@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Julia Lawall <Julia.Lawall@inria.fr>, 
-	Corinn Tiffany <corinn.tiffany@inria.fr>, "Liam R. Howlett" <liam@infradead.org>, 
-	Philipp Stanner <pstanner@redhat.com>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Samsung GOST <gost.dev@samsung.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 10:33=E2=80=AFAM Daniel Gomez <da.gomez@kernel.org> =
-wrote:
->
-> Would you mind picking this up for the next merge window? It has been in
-> next for over a month with just minor conflicts with other trees.
+These issues were reported by Sashiko.
 
-Perhaps Matthew does (which I think would be ideal), since there is
-still more than a week until the merge window.
+This series addresses ten critical and high issues across ma35d1,
+8250, fsl_lpuart, and arc_uart, grouped by driver.  The fixes cover
+alias bounds, clock validation, IRQ locking and sysrq handling,
+console section mismatches, IRQ hash locking, GPIO and DMA pointer
+teardown, port array cleanup, and ARC UART removal and error paths.
 
-So I will wait and put it on top of everything else I will send if
-Matthew hasn't picked it up.
+Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
+Cc: Alan Cox <alan@redhat.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Dongliang Mu <dzm91@hust.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hemanth Selam <hemanth.selam@gmail.com>
+Cc: Ingo Molnar <mingo@elte.hu>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: Jingchang Lu <b35083@freescale.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>
+Cc: Ke Zhang <m202171830@hust.edu.cn>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-serial@vger.kernel.org
+Cc: linux-snps-arc@lists.infradead.org
+Cc: Michael Walle <michael@walle.cc>
+Cc: Mika Westerberg <westeri@kernel.org>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
+Cc: Stefan Roese <sr@denx.de>
+Cc: Vineet Gupta <vgupta@kernel.org>
+Cc: Yegor Yefremov <yegorslists@googlemail.com>
 
-Cheers,
-Miguel
+Lee Jones (10):
+  serial: ma35d1: Validate serial alias index in ma35d1serial_probe()
+  serial: ma35d1: Set and validate uartclk for port 0 in probe
+  serial: ma35d1: Hold port lock across IRQ handler and fix sysrq
+  serial: ma35d1: Remove __init from ma35d1serial_console_setup()
+  serial: 8250: Hold hash_mutex across serial_link_irq_chain()
+  serial: 8250: Clear uart->gpios on unregister and registration failure
+  serial: fsl_lpuart: Clear DMA channel pointers in
+    lpuart_dma_shutdown()
+  serial: fsl_lpuart: Clear lpuart_ports entry on probe error and remove
+  serial: arc_uart: Implement remove callback and clear membase on
+    failure
+  serial: arc_uart: Avoid storing ERR_PTR in port->membase
+
+ drivers/tty/serial/8250/8250_core.c |  9 +++++++-
+ drivers/tty/serial/arc_uart.c       | 29 +++++++++++++++++++------
+ drivers/tty/serial/fsl_lpuart.c     | 10 +++++++--
+ drivers/tty/serial/ma35d1_serial.c  | 33 ++++++++++++++++++-----------
+ 4 files changed, 60 insertions(+), 21 deletions(-)
+
+-- 
+2.56.1.915.g69d5ec7298-goog
+
