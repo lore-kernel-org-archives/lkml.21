@@ -1,92 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660919;
-	b=iY5AWP+VUJeQzQeJ+79EeIHlHrKXkKsn+QkGIsV191G4ysMGfmC/1XnLzlAJbXuFqxsh
-	 VKBsU9Z6H66BD7dUNN8I2vWQrB9ymPIoO41CiBWnCdr2SRTZ9+NuzgoEfw/fO7ya6bGKm
-	 Xa4r5kJ7L2nmsS0yxk1MQ5i7kG0jXFOQAGr/MY83sXglD0hdARvLM7ZVky9Oc3MBBOAKa
-	 uAhbDp3ZINVSXW0MXGsi0jMlT/HXO6cr+pVY7ev5TmrkUkPkvV5yYyb1gwekdiJzrX0h6
-	 XrqeaR51qY5WdMLveDtkLQoDJu0oSZDToMFc5bdYQiC7yzWkZh97ex/0cP+RRqG+jog==
+	t=1796660940;
+	b=KV+nZRfTdSfgyBLYAX9ZLPEB0pqJi9uBEqPET4E2QX7M9RZkUqNWMlU7ZdvKJAOrtC4S
+	 /oZjemMYIXHvUshpWordLmpeefUSGp6ixdQ8a1JzoIsJzdipTNR/1WBK4RDFe0oFm1dHO
+	 B6FI4sB6yqQUhV4wRSuo3zPrgQta9IlC3M3oFkrJWff83an7aEF+VK+IgC5PyXmq2v0w0
+	 /o9YGZZuR0X6CVzG0Q4+DellNmMH6vN54ytDXQTugEn1ezzP2gZJZdBW9HwyZND7ub5fs
+	 UZkuOQuiJcqSUhHV3L41uks+JRVYWHJM0DX8T8SDzUrHdfcZSP7lW1UWielL0HYkFXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660919;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5zG+V4hb+gieeFLJoF2Ivvktrm8LIx0otURQCgDogX8=;
-	b=pVTCdk8Ogzs85HqAd0Enku9OosoRjqpQuHtCv92PWrpUnhZE4mreaQY6+0djt/Lw00NL
-	 fUg4gWriN4WsAQymhDf3w8Bk/pX54kA7w8owv+J76MW/0Nf/SfCKnCkhTqJ22azbvtC2E
-	 anXiu9QvArSydhht2wnjUqEzm3Jk2MX1r7L4YmQ9b4owDCc5/bIRQcX7NgqxE8K1s1TWc
-	 aoEPY0dlG/ZYh2mSeQVi+WydeqB0cVSC7b3OyhsfnjCP+I12o5pCizYtwR8MLYZOm4NY5
-	 ifiTo4DDmxibNEh5rGUMwMz4fEN0ruqxVcy2zDRjD30ZLg7j5/pVP5GYU+QEAqFYSYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660940;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=WAimKS18Fau2nF64I9ichiBl2pka32nffjuDNelKZiU=;
+	b=Wv/iD7HiI8WEI8pZHIl32PIN12W4xPMX55m7wcK29pFl8orVxxIcj7f+yA9AdT3/Uqga
+	 5WFp93SrVEZ1uQ0mLVTVoO3LxUopO0wPfYK1CHlTP5eVK810tNiTYgJUD7IwRikQmp6c9
+	 Owv8ijyV+WWlciGvvzl/YUkaVdEqs9ufKTs5HjZwsgFwKmvShKJJZfIluWn05Cf0LQWPI
+	 EG1FGcvsxt0wSMBG3tIYgaFTZU0lOkqxMbP/wnyc+DFsgeLq5A7e0G07lWa26WleY8jJz
+	 izx7aK6q7Vc34s+JQRMHwDXpGc8u0ga+Qw0mShnOlN7Me8VJzdxgiJ9Ys4RH2jYFaTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FSQaki6z;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1OwV6vl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA4A606A31D;
-	Mon,  7 Dec 2026 16:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA4A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45953606A31D;
+	Mon,  7 Dec 2026 16:28:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45953606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FSQaki6z
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FUitJ2537201;
-	Mon, 7 Dec 2026 16:28:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=5zG+V4
-	hb+gieeFLJoF2Ivvktrm8LIx0otURQCgDogX8=; b=FSQaki6zMAxKwtYVl/dqJu
-	m34upsR7RAScK63vMj7QZhJGh6xGSi/4TIBY9Hi5K1bWe8IOJaRDzBXzrJ0UjuqZ
-	n4dyPLVcIke3d2lDykv81k5T4tII303AHfvINR73tqhrY/O4Y2sf12qxHl0UHlo7
-	eKTXiSdT++75eS4hnkpU7RmqrGR3XepBSeSfMi9ARchT+gNk9rMNqvNCAEFSEFnu
-	GwIam3ZHMKJ15yMygLfMGWb2jwvcA2lbk0Zig32gQqeZJ+/ocVmPbzqHcSj3XE8/
-	qeyEZG7heqTrq4BJws7kmvZfveFzDtbbceNl2qGGVcl6K3CIAzGQUVBfMr6Y9yKA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1n5m-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 16:28:27 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FYIZt2618802;
-	Mon, 7 Dec 2026 16:28:27 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpp5ah-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 16:28:27 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7GSQCt19596002
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 16:28:26 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 62DA65805A;
-	Mon,  7 Dec 2026 16:28:26 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9F05558054;
-	Mon,  7 Dec 2026 16:28:25 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.91.14])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 16:28:25 +0000 (GMT)
-Message-ID: <1cec199334d7e74cb8bfea78807a645c71275a20.camel@linux.ibm.com>
-Subject: Re: [RFC PATCH 8/8] ima: check the digest of every modsig signer
- against the blacklist
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
-In-Reply-To: <20261127025912.1383750-9-bmeneg@redhat.com>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
-	 <20261127025912.1383750-9-bmeneg@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:28:25 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1OwV6vl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660939; x=1828196939;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=WAimKS18Fau2nF64I9ichiBl2pka32nffjuDNelKZiU=;
+  b=i1OwV6vl9v2OqlKY/VvKOdAjAXxNMQCNzMEvnEwDi0+/aLP2GXyllNK/
+   aZj1aEQb3uQdB8n3Tgsp3npWzB7spCirkz5nEtk+Fl4wK40X3vdRMEyw4
+   EPC4zt4mr9S7aHcJXLo9vQYuU3vqOw/cbegvTj76wuayFQ6jmffGqDjJx
+   MmOvpJS9huwyehOG8F4diHXEnpTfhuOaxz0RQsRwszIHgaqmHscRqDdc7
+   8uP+IEO+9rTYV6s6RaYtzMSBY/k4Po6e5RWg36/uFxoTN/JAyigeImJ5M
+   VXWWc4fIlWeI0zHz4+2BjF0eM9Y1KGQa0VETnf3EkSOlOQIwp0nhdPu3h
+   g==;
+X-CSE-ConnectionGUID: OR3xhSy5TEGVekrBOHWKEg==
+X-CSE-MsgGUID: EUqJ+/LaRS2k+au99sncDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5583050"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5583050"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:28:58 -0800
+X-CSE-ConnectionGUID: 6tYvCy4vS8urLaNPgpN0lQ==
+X-CSE-MsgGUID: IEkY/h2kTjy0zSJU/mB0dA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15049206"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:28:56 -0800
+Date: Mon, 7 Dec 2026 18:28:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 11/11] iio: adc: ad7793: add firmware support
+Message-ID: <axbexYpnbjs3hhGk@ashevche-desk.local>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
+ <axKuGWDVqze8JLqq@ashevche-desk.local>
+ <20261207142129.4a743524a987353c@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,47 +88,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16deab cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=6UwJnhgSJ6NV1iK7:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
- a=20KFwNOVAAAA:8 a=5Hyw7Bh4U64kzcuag5IA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
- a=ZXulRonScM0A:10
-X-Proofpoint-GUID: ChAMyjlNDT-TbRxRw3oBgDbkSxfN1udp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX3VqFXg87m04b
- YQ2OYpmuM6ZLn1IRPE7l5eZngcoA0PmWOZX6A8/S9j7nkh28Lw5cK0QWmYFRPsFqoMzJSqqrRYS
- lTdgLJ1dzOWHO8B8ZeLgI2kk7nexaHmCCpMSTk1bXPhirY+3bBhEAjZNFn4B8PEvqSXB+zdTryQ
- ACjiRrn0s3MgObHf6ZgFn6QTUZbjKFUXsijieO1whnCYG4DCzyMv5sSk2Gyltxyx76V/iETuejO
- sPkeRKvNQut3YSjHpAgsccDoGP/BQ9fcqgS32RxPL7oaMI/wX9hg/17UmAbjwytrD1ObEzm5+ta
- 8jC3mjwpO/4aBvKKlAKs10aWeNKy23MsFQMSaUSuDtYL16mB1p5T49uHRuhwBJdoungAxZqmdvI
- 0AUYsWRRdedtanERwu1x67+bRxbEcn9nHhvO/QRm2DjIUDBbuIvAZf8gqlHolN7iEzBw/Q+sKlL
- y4ftBWA2DKrCJll7UBQ==
-X-Proofpoint-ORIG-GUID: ChAMyjlNDT-TbRxRw3oBgDbkSxfN1udp
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX05sJTygXLzMo
- P71qXeXHrr961U9fMq34N7k8BSjdtmEN2H4k337JhlA4GoTlnipEZGznm7ucYZQeKgbLLACNc8B
- D7+AeJ3TNmlTpm3/ltYU2S23vWgij0I=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070053
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207142129.4a743524a987353c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
-> When checking the binary blacklist, traverse every signer content digest
-> appended to the file. If one digest fails (-EPERM), the content is deemed
-> blocked.
->=20
-> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+On Mon, Dec 07, 2026 at 02:21:29PM +0000, Nuno Sá wrote:
+> On Fri, 4 Dec 2026 14:12:09 +0200, Andy Shevchenko wrote:
+> > On Wed, Dec 02, 2026 at 05:05:43PM +0000, Nuno Sá wrote:
 
-Thanks, Bruno.  It would be worthwhile to mention here in the patch descrip=
-tion
-that signatures based on pure ML-DSA without authenticated attributes are
-skipped, at least for now.
+...
 
-Mimi
+> > > +#include <linux/clk.h>
+> > >  #include <linux/interrupt.h>
+> > >  #include <linux/device.h>
+> > >  #include <linux/kernel.h>
+> > > +#include <linux/property.h>
+> > >  #include <linux/slab.h>
+> > > +#include <linux/string.h>
+> > >  #include <linux/sysfs.h>
+> > >  #include <linux/spi/spi.h>
+> > >  #include <linux/regulator/consumer.h>
+> >
+> > >  #include <linux/sched.h>
+> > >  #include <linux/delay.h>
+> > >  #include <linux/module.h>
+> > > +#include <linux/units.h>
+> >
+> > No. With so many additions, please cleanup the mess first with two additional
+> > patches:
+> > - sort each group alphabetically
+> > - rework in accordance with IWYU
+> 
+> Well, I explicitly mentioned in the cover that I do not want for this to
+> become a complete refactor and keep adding patches to the series. I'll
+> do the above but I really don't intend to do more unrelated work on this
+> one.
+
+If you added a single header, I would keep my mouth shut, but there +4 inclusions!
+That's why it makes the difference.
+
+> > >  #include <linux/iio/iio.h>
+> > >  #include <linux/iio/sysfs.h>
+
+...
+
+> > > +	if (device_property_present(dev, "adi,excitation-pins")) {
+> > > +		ret = device_property_read_string_array(dev, "adi,excitation-pins",
+> > > +							names, ARRAY_SIZE(names));
+> > > +		if (ret != ARRAY_SIZE(names))
+> >
+> > > +			return dev_err_probe(dev, ret < 0 ? ret : -EINVAL,
+> > > +					     "Invalid adi,excitation-pins\n");
+> >
+> > Unroll this mess.
+> >
+> > 		ret = device_property_read_string_array(dev, "adi,excitation-pins",
+> > 							names, ARRAY_SIZE(names));
+> > 		if (ret < 0)
+> > 			return ret;
+> 
+> So I assume you mean:
+> 
+> ret = device_property_read_string_array(...);
+> if (ret < 0)
+> 	return ret;
+> if (ret != ARRAY_SIZE(names))
+> 	return dev_err_probe(...)
+> 
+> FWIW, I do find the above fairly readable (yes, I also don't love
+> ternary that much) that I went for the less LOC. I can agree with the not
+> so nice "catch all" error condition though.
+
+The problem still in your case is that the error message is the same for
+semantically different -EINVAL:s. You also need to rephrase error message for
+ret != ARRAY_SIZE(). I think the unrolled version will be much better at
+the end.
+
+...
+
+> > > +		/* IOUT pin number for IEXC1 and IEXC2 */
+> > > +		for (unsigned int i = 0; i < ARRAY_SIZE(names); i++) {
+> > > +			ret = match_string(iout_pins, ARRAY_SIZE(iout_pins),
+> > > +					   names[i]);
+> > > +			if (ret < 0)
+> > > +				return dev_err_probe(dev, ret,
+> > > +						     "Invalid adi,excitation-pins\n");
+> > > +
+> > > +			pins[i] = ret + 1;
+> > > +		}
+> >
+> > Hmm... Can device_property_match_property_string() be helpful here?
+> > Or maybe device_property_match_string() in a loop?
+> 
+> Not really. We can have the same string in the both entries of the
+> property.
+
+Ouch. This might need a comment.
+
+...
+
+> > > +	cfg->refsel = AD7793_REFSEL_INTERNAL;
+> > > +	for (unsigned int i = 0; i < ARRAY_SIZE(refin_names); i++) {
+> > > +		ret = devm_regulator_get_enable_read_voltage(dev, refin_names[i]);
+> > > +		if (ret < 0 && ret != -ENODEV)
+> > > +			return dev_err_probe(dev, ret, "Failed to get %s voltage\n",
+> > > +					     refin_names[i]);
+> > > +		if (ret == -ENODEV)
+> > > +			continue;
+> >
+> > Deduplicate ENODEV check, we do this with if-else-if chain.
+> 
+> If you mean:
+> 
+> if (ret == -ENODEV)
+> 	continue;
+> else if (ret < 0)
+> 	return dev_err_probe();
+> 
+> I really feel it's just style preference. You don't want the duplicated
+> ENODEV while I prefer to check for errors first. So I'll prefer not to
+> change the above unless Jonathan steps in and asks for it :)
+
+It's really harder to read when the same error code is checked twice or more
+(Why? — this is the Q reader may ask).
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
