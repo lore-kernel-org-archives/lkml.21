@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796654999;
-	b=0INS9J6YKr35SKO6vvbeb/78XVHbJPQeRHPlJuvaRL0jzYcIFImYc5Ba0wd/2tPCY5Mj
-	 sryfQx4Ed+u1H588UKO59HXlWJcSVYslB4noHwXQxE3hfQpEFQY8IJXqcLlr06efsQ9Zg
-	 +SZt05CoNi2psFOrxYTgThNlONdvwMu9xsyy08ceu1MHsnLWuevq/KtNCkS1WmDLEwi+Y
-	 tUTUYiQK/8Nuwy5tOFLl1E82r5uZOy4x4sKt2bPLpbVKdbuHA0qC3uBGzBdFqN8lu4dkt
-	 zNLsPwCQP7Gq0jB73o4eVwmVCl68hCtX8Q5aX37GDlzW6Xb40MmAH/Kz5g/XL3mn9Zw==
+	b=kEfGzC+WtKww3Yc5IsSyabbK8Tcm3W7dKFu57VDDx8YWewLNFVQH1e4adiWE+hNj7EiW
+	 KraXSzCVEDRvv7zmNuW2PFJdbBTaRiVUNus4dbXg/735A2e/78SG5UBdT2FxISuiZeP8N
+	 bpwrQTcoE1IZFJUBPp6bb9PkMUApHQqMZAOZDktQedPS+6mWpL6n/7D+6ShWmEj7Wq+B1
+	 SLdu1ammkR9rLdHe7+8LgSLIzRlHSqieciZ8y226VnwWoaM3/M4hH89AmVbS0IbTyWTkp
+	 KsEZpDUwEvBDtqrzNnRqkhWt12VkEcC110GtLqA3mW9mJtqWm8aIJTMMzZkS+g6Js+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796654999;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=cv0PAkYaEW48ea0YwMdtHEFST+813NWqCljfw/vxyT0=;
-	b=M1sbHepEEPCBJXysWwYkIRuqmikK+2FW2To5wC9dDaAw0zPDciFB7LR9nKIHaGJY8ZQ2
-	 au3WVd24YbYxhIX+Y+IMMbwzOQA4wlIcuRYJaz20sZ0mxtNBqoDI7V2dmgE/4gUhcxQ9F
-	 2WyR2ypTnpFySsemlgRF44wJSGvwSqKnSmY0kCpDiy5c8712OB3rLj6TMipxGKfz8lYU3
-	 BSX8Rj7P9m7ZMEJniLjwD+uBxO4bsXHUoFii6x/C3Uni0M83N3z+iIIj2HXKHrreGwvwp
-	 p2nPPX+qN6shRYgxohNsAc2jp5wigRvw82dU0FgZNMqOexGL4NYPZ+DyHNGYZiDnNHQ==
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=OqNZ5IoFaD1bH0rYSMKTR2xnMLqhevhuaejAoGqu12U=;
+	b=UskqY7aRvHMPWkSmF2lQ/tDE2bKUIQoCW3lZJMiHkaqr1MPWt4GNQ6vex8wV/WSVFDTl
+	 WkswOe9qoaImxCsHMfSwLyTWiWE7eZHO0A2j9I/rSYlaDcUmOFsOjZj1vHbxoc33G51LC
+	 mzDtMSr8v7FIa02M7tklJPrpLnk9zHe1+19xrjwt10gbqioWrx9QMRfeFXMuEdG8X2+GV
+	 Gu2UnxnFqHyiLAHft5jVUaCdVYSb20F73rODlr+5bi2rjkcG3Py/otz9yFsfkTHMadJxu
+	 1CXTfD4HgpSDT6NRzQS30gloW1rO3C274MJu/NsIY/BMCx863MqUV06HtROTIiJhcWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cJ2Bmduj;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A0A606A33F;
-	Mon,  7 Dec 2026 14:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A0A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xaYRK-000000007vX-2Q5V;
-	Mon, 07 Dec 2026 14:49:50 +0000
-Date: Mon, 7 Dec 2026 14:49:47 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v2 0/5] x86: Initial support for MaxLinear Lightning Mountain
-Message-ID: <cover.1796654085.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30D5606A33D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F30D5606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=cJ2Bmduj
+DKIM2-Signature:  i=1; m=1; t=1796654996;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:rVTJLjSPsceIpzaKlLqWFBLnT4cv
+   oVgMchaLNiph9cAaBxYFyv5TYCFLr1L1rymvLFmx8opYGm0M5kfBoVZ4iiXoYlJSYAHHvRXNxeo
+   u6RJPkhJYZ2etiG57jQpFyZW4QBCYQ2vU/QyjTQuPph7JCYpI4QLTFdt/jxgKI2FuMZyJ3UnEn1
+   3DycIhFHZ7n41636TiCT/0SMfQzoXDsdTks2MRB0mFqJ+jHZKexL6hIrzHTDAVNtgtZxxoFa2em
+   sCPtPRt00CicCjKs1JDNtgsNt8u3ERUjdCkdK10RFWh23qSeDKwcfqBkHl6HH5XvB6Z7/aTapCE
+   omvh+CyshimvoA==;
+Message-Instance:  m=1;
+ h=sha256:
+   Pr1VXqLSj0KeXesjzQzJal5galJ9TtM/LfKIpTNTlnM=:
+   qKxC7nBWe3RLrG40n6nvvtskuCgXface7QZJFbbY4qE=,
+  sha512:
+   FNCLnyoEjC9SMZUn3xki8pefiVTnC4iEVWd7yb+KG6apz82gK555Y4MvonxP1lWnaDFOPhBJNEYTFDkw1QRQbA==:
+   b+3DmxbqgWfA4tl5G/WkXo6q/TyZHqx3OshXGNn7JAe/0k+saPs+NkJxPcWCHFfTKsBla7JQ3Gf0fiXGEP/+sw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796654993; x=1797259793; i=deller@gmx.de;
+	bh=OqNZ5IoFaD1bH0rYSMKTR2xnMLqhevhuaejAoGqu12U=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=cJ2BmdujZ5DCP7PUE413ogtJNXZ1j7B1yA2Iiw1h6DW9f6EmVS48m/Irgwe6HEcX
+	 Z4AVi/Zeamnz6J8aPdjThLkXY2LSWVOtE+LLIfXLTSjLV9AuCJL3I8y2+JmFCptjm
+	 y5NKRiH/r5kVsFEeWDlj5EKGLKXQL9lgLLslVV37gXdNPnA9W92b3iKiq1L0z6+fT
+	 /uzt4P2ZwQf1I1S1EI8GarVd1Nt3TcbOrT3qaXiupHilqt2/bMMv9x+1eMR6hbVY1
+	 34zSoF+8cIPMDBwU7JJEUyNbmjheLN2+DUeSNlXtFACsZ0u7D2BUtjjiKyska/bRu
+	 1iu//GyQtplspQp2Tw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1ML9yS-1xrYgs44gc-00Ueci; Mon, 07
+ Dec 2026 15:49:53 +0100
+Message-ID: <75376d24-be9f-4c70-89f0-0c276f5fcd1e@gmx.de>
+Date: Mon, 7 Dec 2026 15:49:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,142 +81,272 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/08] viafb: fix cursor position and size
+To: Johann Klammer <klammerj@a1.net>, FlorianSchandinat@gmx.de,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
+References: <25960a54-d148-4061-8ca7-1a70a2252fd2@a1.net>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <25960a54-d148-4061-8ca7-1a70a2252fd2@a1.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:3To+4pN0g6lfv3J+bOPMHWTE1OaNMjtFhuDHYsDfuQ4fwnaBbhr
+ fmWgZ/pIdebU4cahKcYWxe95lce3syvpzwlEeRhgutpNO+gXP+e+/QW5DUiyaz+sP1eRcyk
+ NClrQYF6V4fLQckhnrcb3z6hmQdMGatAOMQST2EsGbdmQZ17iJpgJ5QnXqWvMMi3Ytj2nJJ
+ /eh+p2PTWJ1h1gXivLYMQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:dmemUIyw1UY=;frrcA5423UmOKeo4G+qVuLm0u1Q
+ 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
+ kB1ue5UrKvwg=
 
-The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
-URX641, are network processors built around Atom Airmont cores. They
-have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
-device tree to the kernel. Drivers for several of their peripherals
-have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
-ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
-for any board using them.
+On 12/5/26 23:23, Johann Klammer wrote:
+> Motivation: get those low-res modes working.
+> the hardware cursor is ignorant of doublescan.
+> y coordinate and cursor height has to be doubled, so it displays correct=
+ly.
+>=20
+> From: [GPT-6]
+> Signed-off-by: Johann Klammer <klammerj@a1.net>
 
-This series adds what is needed to boot the MxL25641-HDK-6 reference
-board (URX641, two cores) into a shell on the serial console:
+same comments as before...
 
- - the "intel,lgm-asc" compatible, matched by the ASC driver, is
-   documented
- - the HPET binding is converted to DT schema, so that the new device
-   tree passes dtbs_check without warnings
- - root node compatibles, a platform Kconfig option and the device
-   trees themselves, in arch/x86/boot/dts
+> ---
+> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
+*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
+too.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/driver=
+s/video/fbdev/via/viafbdev.c
+> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-12-0=
+5 21:25:49.332370762 +0100
+> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-0=
+5 21:29:38.968377017 +0100
+> @@ -774,7 +774,7 @@ static int viafb_cursor(struct fb_info *
+>   	void __iomem *engine =3D viapar->shared->vdev->engine_mmio;
+>   	u32 temp, xx, yy, bg_color =3D 0, fg_color =3D 0,
+>   		chip_name =3D viapar->shared->chip_info.gfx_chip_name;
+> -	int i, j =3D 0, cur_size =3D 64;
+> +	int i, cur_size =3D 64;
+>  =20
+>   	if (info->flags & FBINFO_HWACCEL_DISABLED || info !=3D viafbinfo)
+>   		return -ENODEV;
+> @@ -793,6 +793,8 @@ static int viafb_cursor(struct fb_info *
+>  =20
+>   	if (cursor->set & FB_CUR_SETPOS) {
+>   		yy =3D cursor->image.dy - info->var.yoffset;
+> +		if(info->var.vmode & FB_VMODE_DOUBLE)
+> +			yy *=3D 2;
+>   		xx =3D cursor->image.dx - info->var.xoffset;
+>   		temp =3D yy & 0xFFFF;
+>   		temp |=3D (xx << 16);
+> @@ -890,19 +892,46 @@ static int viafb_cursor(struct fb_info *
+>   			break;
+>   		}
+>  =20
+> -		if (cur_size =3D=3D 32) {
+> -			for (i =3D 0; i < size; i++) {
+> -				cr_data->bak[j] =3D (u32) cr_data->data[i];
+> -				cr_data->bak[j + 1] =3D ~cr_data->bak[j];
+> -				j +=3D 2;
+> -			}
+> -		} else {
+> -			for (i =3D 0; i < size; i++) {
+> -				cr_data->bak[j] =3D (u32) cr_data->data[i];
+> -				cr_data->bak[j + 1] =3D 0x0;
+> -				cr_data->bak[j + 2] =3D ~cr_data->bak[j];
+> -				cr_data->bak[j + 3] =3D ~cr_data->bak[j + 1];
+> -				j +=3D 4;
 
-The clock controller only probes with a node which follows its binding
-once "clk: mxl: Look up the CGU regmap by device node" is applied. That
-fix was patch 1 of v1 and is now sent to the clk maintainers on its
-own [1]; the series builds and passes all checks without it.
+The lines below are getting too long.
+Please check if the following "{" can be dropped, e.g.
+by moving stride, dbl and row,col,dst definitions up to the function
+beginning.
+Then use checkpatch to verify if it complains.
 
-The x86 device tree code already sets up the local APIC, the I/O APIC,
-the HPET and the secondary CPU from this device tree, no change is
-needed there.
+> +		{
+> +			int stride =3D (cursor->image.width + 7) >> 3;
+> +			int dbl =3D (info->var.vmode & FB_VMODE_DOUBLE) &&
+> +				(cursor->image.height <=3D 32);
+> +			int row, col, dst =3D 0;
+> +
+> +			if (cur_size =3D=3D 32) {
+> +				for (row =3D 0; row < cursor->image.height; row++) {
+> +					u32 row_bits =3D 0;
+> +					for (col =3D 0; col < stride; col++)
+> +						row_bits |=3D (u32)cr_data->data[row * stride + col] << (col * 8)=
+;
+> +					cr_data->bak[dst] =3D row_bits;
+> +					cr_data->bak[dst + 1] =3D ~row_bits;
+> +					dst +=3D 2;
+> +					if (dbl) {
+> +						cr_data->bak[dst] =3D row_bits;
+> +						cr_data->bak[dst + 1] =3D ~row_bits;
+> +						dst +=3D 2;
+> +					}
+> +				}
+> +			} else {
+> +				for (row =3D 0; row < cursor->image.height; row++) {
+> +					u32 row_lo =3D 0, row_hi =3D 0;
+> +					for (col =3D 0; col < stride && col < 4; col++)
+> +						row_lo |=3D (u32)cr_data->data[row * stride + col] << (col * 8);
+> +					for (col =3D 4; col < stride && col < 8; col++)
+> +						row_hi |=3D (u32)cr_data->data[row * stride + col] << ((col - 4) =
+* 8);
+> +					cr_data->bak[dst] =3D row_lo;
+> +					cr_data->bak[dst + 1] =3D row_hi;
+> +					cr_data->bak[dst + 2] =3D ~row_lo;
+> +					cr_data->bak[dst + 3] =3D ~row_hi;
+> +					dst +=3D 4;
+> +					if (dbl) {
+> +						cr_data->bak[dst] =3D row_lo;
+> +						cr_data->bak[dst + 1] =3D row_hi;
+> +						cr_data->bak[dst + 2] =3D ~row_lo;
+> +						cr_data->bak[dst + 3] =3D ~row_hi;
+> +						dst +=3D 4;
+> +					}
+> +				}
+>   			}
+>   		}
+>  =20
 
-As Krzysztof suggested, I would like the series to be merged through
-the SoC tree, as Documentation/process/maintainer-soc.rst describes
-for a new platform, and it is based on soc/for-next. Dave, Thomas,
-Ingo, Borislav: an Acked-by for the Kconfig patch would allow that.
-
-The device trees are in arch/x86/boot/dts, where the dtbs, dtbs_check
-and dtbs_install targets find them, which Krzysztof named as the
-preferred place. arch/x86/platform/ce4100/falconfalls.dts stays where
-it is: nothing builds it today, most of its bindings are still in text
-form, so moving it would only add dtbs_check warnings for a board I
-cannot test, and Arnd has raised whether the CE4100 platform should
-stay at all.
-
-Sebastian, the converted HPET schema names you as its maintainer, as
-you added the device tree support of x86 and the CE4100 device tree,
-and I have no CE4100 hardware. Please say if you would rather not be
-listed there.
-
-Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
-standard boot protocol and passes the device tree as SETUP_DTB:
-
-  tftpboot 0x8000000 mxl25641-hdk-6.dtb
-  tftpboot 0x8200000 bzImage
-  setenv fdtaddr 0x8000000
-  setenv bootargs mem=4G
-  zboot 0x8200000
-
-mem=4G is required with this boot loader, its e820 map reports RAM
-from 4 GiB to 17 GiB which the board does not have. The console is
-taken from stdout-path.
-
-Tested on a MxL25641-HDK-6 with v1 on top of next-20261127: boots
-into a busybox shell from an initramfs with both CPUs online, serial
-console input and output work, reboot resets the board through the
-RCU restart handler. v2 changes only the order of properties in one
-node and drops the clk fix from the series.
-
-Checks run on v2: dt_binding_check and dtbs_check with W=12 and
-DT_CHECKER_FLAGS=-m, dt-check-style --mode=stricter, yamllint -s with
-the bindings' .yamllint, dtc with all checks as errors, and
-checkpatch.pl --strict --codespell, all without findings.
-
-Known limitations, to be addressed separately:
- - a panic or emergency restart hangs, as
-   native_machine_emergency_restart() never reaches the restart
-   handler of the reset controller
- - the kernel probes for a CMOS RTC which the SoC does not have, which
-   costs about a second during boot; Andy pointed out that Intel MID
-   has the same issue, and a common solution for both is the plan
-
-Tool use: An LLM coding assistant (Claude Code) was used to find out
-which of our downstream changes mainline still needs for a console
-boot, by booting unmodified linux-next on the board and analysing the
-failures, and it drafted the patches and changelogs of this series.
-For v2 it also ran the checks listed above and drafted this cover
-letter. I personally review every line of code before submission, and
-test manually on the hardware, then add my SoB. LLM is producing
-drafts queued for human review and submission.
-
-Changes since v1:
- - patch 1 (clk: mxl: Look up the CGU regmap by device node) sent
-   separately to the clk maintainers [1]
- - clocks and clock-names before interrupts in the ASC binding example
-   and in the ASC node, following dts-coding-style.rst (found by
-   Sashiko AI review)
- - HPET schema: Sebastian Andrzej Siewior as maintainer, and the schema
-   listed in the HPET: x86 entry of MAINTAINERS
- - rebased onto soc/for-next
-
-v1: https://lore.kernel.org/all/cover.1796234065.git.daniel@makrotopia.org/
-[1] https://lore.kernel.org/all/5f5e0a86b98ba0100f44e61fc9c950e1578ff6f8.1796650756.git.daniel@makrotopia.org/
-
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-
-Daniel Golle (5):
-  dt-bindings: serial: lantiq,asc: Add Lightning Mountain
-  dt-bindings: timer: Convert intel,ce4100-hpet to DT schema
-  dt-bindings: x86: Document MaxLinear Lightning Mountain
-  x86/platform: Add MaxLinear Lightning Mountain SoC option
-  x86/dts: Add MaxLinear MxL25641-HDK-6 board
-
- .../bindings/serial/lantiq,asc.yaml           | 46 ++++++++--
- .../bindings/timer/intel,ce4100-hpet.yaml     | 37 ++++++++
- .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++
- .../devicetree/bindings/x86/timer.txt         |  6 --
- MAINTAINERS                                   |  7 ++
- arch/x86/Kconfig                              | 16 ++++
- arch/x86/boot/dts/Makefile                    |  2 +
- arch/x86/boot/dts/maxlinear/Makefile          |  2 +
- .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
- .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
- arch/x86/boot/dts/maxlinear/urx641.dtsi       | 13 +++
- 11 files changed, 257 insertions(+), 14 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
- create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
- delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
- create mode 100644 arch/x86/boot/dts/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
- create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
- create mode 100644 arch/x86/boot/dts/maxlinear/urx641.dtsi
-
-
-base-commit: 95e3d33c69117b13561e96036d363f214225bce2
--- 
-2.56.1
