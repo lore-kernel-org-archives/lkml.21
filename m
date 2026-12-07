@@ -1,61 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673600;
-	b=Of7yxX1fv4X+lQ4Mzv2xSNYaTN5mqtZGCOVmTW7WUFT61bIzVCSIp9bAwzUehj1WFZqw
-	 5vgxJdF9VfHRGGwErvZZrBgmZ3qvAlLIMXBhItIn8CTJHz5PDMXWJFGz/13n/TT1TRWfi
-	 RFxp0/rDVPD8Cc0NgaxvERtbq84+6r1U2hyZg+bn4iDQoDI9+4JYp+OVSblaFEuXPfO8h
-	 rKGbQWzEYuuIOG5Fv/hbGcmS3UG0YBiG3rfy8kks0IvBlaTp0vHd2tvt9Ru25+m7b17iC
-	 zAkf/eY8RWWwEI5dX+yu4qi0IRjvi+M4txUuianuW0LccGJBxgcGRjtYJDx9qE6R4Mw==
+	t=1796673753;
+	b=rxyuVRi8IKfMnCQv5ZB/LH612yMphSDByA01hhfQGKxzSn9RCLwaKdPpknyWcAgQz8Cb
+	 ODwYifA/ZCOb0fZ50z4xTFgLZQ9uGkK5DjLgKZmrBecIQeoZXCLlZW6Z97tGzKMbEVm3v
+	 RLsxXBFI45+lURqJ44kxNGGqSrktzMLUjnwKeNRN+B94i0aLUjxrGsblGEdxm4HEZgHzw
+	 koJ7gGnEgRsBnAYH4lZjF8nW7vyQNwCpb1UVdsNSyigf5fm+qmsDF5Dijwpvbt2Oj1hp4
+	 1kedR1qp85ZD/bmal81zUKZq4wZWUbzjp7dew+yYNT+09iEsc7aIoHyvuiiaNWJ+Etg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673753;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bB5G+wmZ2g6T6v4Jxv062+feP+hcbBE9CfGzx9ynjvA=;
-	b=CR/K1IU4Kyov/gLGs+0FQOA/J2NDZt5Vtju9cJJDLfzS9N3WiJr6jFfREhg65zLgIs6k
-	 ZopioZXvXu1B4+Rbx4kdjv+9QtV1XxyLDhRAFarmlRb+5EK8M3+bSTMe6Z5/RM22wttj3
-	 NjPb0fzAPBHRIouXTK5oQGJAGdn+JcC7TwA0K/pUjubZgqeBIqT+aBLIxj2U6FSpTS+nm
-	 3gulHiPqBFBisH0GOFwtVpEjBJDCaiWj5N7I8hOJij6qZH1LtHg0+nV6HGfrmDj9o5Qc2
-	 mn+sMrTnOGNTNaNnlUVwTr0SQwb2meHfyFGkKqPGT+Xx7VwAb9JH68nVlmm4Nav5OKQ==
+	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
+	b=0VYi6umBoQDsjUvMXZIYggG+pRHkGXW6KKlqa64NC2I/cuOZQTV42NRKMB718oaJR04U
+	 kED3xzmid/qf++u2WPbc0LtK51GT9TtTcz75cOnxd5nc2eo1GBOy0nV9qF2c+cMeYvLoZ
+	 E3Vl1iUri+EyJ0yKgFMEHiR7TD/MPSQLSQzy0p+UL87OHsslYIvYPdEkDCLuO8FC6puXw
+	 MoC+YQRx4TamzESQFxcj1CxAmxTTeWjtsQ/RgjX9mcGXp2n5pjM39xHvMoAq4Ru95jWhK
+	 YjuOo3qf1zahZO72CYLX3xmYQvCzmi3qiLAtJQgHCj67hZkrg90VH/+UzDk+ffZWjRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCRGFI5s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E757E606A31C;
-	Mon,  7 Dec 2026 19:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E9B606A31C;
+	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCRGFI5s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C0D1F00A11;
-	Mon,  7 Dec 2026 19:59:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA4A1F00936;
+	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673599;
-	bh=bB5G+wmZ2g6T6v4Jxv062+feP+hcbBE9CfGzx9ynjvA=;
+	s=k20260515; t=1796673752;
+	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fCRGFI5scUtgUFQ6OM4snFtS4lrYiJwFHui23nim5SVI/k15EZYPsZQos0T/onw5t
-	 w7+CytfTHsibs237OwwJVC9RAHelzzXUtY+fe+02qaHyhnShepUffV2YfrR2D3cP3T
-	 1TnowSIz8IbqJej/cDt8rVJHExAtBw6ErlpYiEeUCc514xc6IYLIy+0nsoH6+NZkS1
-	 LgGjgAg4UeT6Be6QU/s4Q1j7pyX7IZiTHDX22gAt/8jbJL444s9V8LXZBZHQHXcRQt
-	 GwdMJNSEv8PAPy7PYakK0aVnf53mKTJaGR8z+G/J4gMrd4W9Xowu7QY+1rakBkg8Ep
-	 jz5a4++B61H+g==
-Date: Mon, 7 Dec 2026 19:59:57 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Gu Bowen <gubowen5@huawei.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>,
-	Ignat Korchagin <ignat@linux.win>, linux-crypto@vger.kernel.org,
-	keyrings@vger.kernel.org, Stefan Berger <stefanb@linux.ibm.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Tianjia Zhang <tianjia.zhang@linux.alibaba.com>,
-	linux-kernel@vger.kernel.org, Lu Jialin <lujialin4@huawei.com>
-Subject: Re: [PATCH RFC 0/3] Resurrect SM2 on the crypto_sig API
-Message-ID: <20261207195957.GB1010416@google.com>
-References: <20261207085825.2864756-1-gubowen5@huawei.com>
+	b=KB8enDQ3JrMOhHFrEQq35889hJLQqnWANjDESJJITmFPrpZDlVrutZAB9AEWenUv4
+	 R6y4uTdjS/uBC+6B+uwpB58mGtvFKfxEspbP8Sje482wn8eWGTgcF6WJFFMoU/oPNq
+	 In5UPDLL1188je8kxxhqGNdEMCZ10DlFIKpSxGUIkZoV4imDLhDUtDKXQVadUdT55R
+	 xa/ISBVvMWb6dhraJwFpOVzRSSWC2pHO82KQuY6RwCk2R+f8BGKWZTt0/Fp4E4Psc0
+	 8jArPUR6MyFHeaY2v5C4u8qyTJzuI8FcRdUYzW979Ceq6zsvsxD4JZ+udhF5Zox2Pq
+	 3wduBlkyz1gMw==
+Date: Mon, 7 Dec 2026 14:02:30 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Lukas Timmermann <foss@timmermann.space>
+Cc: Conor Dooley <conor+dt@kernel.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	linux-kernel@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	linux-samsung-soc@vger.kernel.org,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 1/7] dt-bindings: input: touchscreen: samsung,s6sy761:
+ Add S6SY791 and reset GPIO
+Message-ID: <179667375043.2980846.2384391093001816765.robh@kernel.org>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,23 +71,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207085825.2864756-1-gubowen5@huawei.com>
+In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
 
-On Mon, Dec 07, 2026 at 04:58:21PM +0800, Gu Bowen wrote:
-> this series resurrects SM2
 
-With everyone else currently rushing to migrate away from 256-bit
-elliptic curve cryptography due to the upcoming cryptanalytic results,
-this is an awkward time to be adding a new 256-bit elliptic curve
-algorithm!  It seems that SM2 is likely to be affected just like the
-others.
+On Sat, 28 Nov 2026 14:51:28 +0100, Lukas Timmermann wrote:
+> S6SY791 is the SPI-based counterpart of S6SY761. The register map and
+> commands are identical for the subset the kernel currently implements.
+> Therefore add S6SY791 as a related touch controller.
+> 
+> Optionally, the reset line can be controlled on some boards,
+> such as the Google Pixel 6 Pro (raven).
+> 
+> Also reference spi-peripheral-props for the SPI bus properties.
+> 
+> Signed-off-by: Lukas Timmermann <foss@timmermann.space>
+> ---
+>  .../input/touchscreen/samsung,s6sy761.yaml         | 51 +++++++++++++++++++++-
+>  1 file changed, 50 insertions(+), 1 deletion(-)
+> 
 
-That's in addition to the usual issues with adding redundant
-country-specific algorithms.  Implementing ECC algorithms correctly is
-notoriously very difficult (and indeed, this patchset seems to have a
-lot of bugs).  It's a huge burden on the kernel community to have to
-maintain this stuff.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-So my vote is a strong no.
-
-- Eric
