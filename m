@@ -1,53 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643219;
-	b=XWJsgE8vuazNTsYP0luTUdrdHtS0OkYaNlrhRIYVKY67qNZWQD5/lHjJYc83ZyLHiAtR
-	 uqAcw0UIgoOdbtjXzQqQZFWWaeMB0D93GvnSv8ZAd9lwaxuwMJHErUQNv8OtS+l+vycsh
-	 UoXYVoDj2XXjbDQ5cqT7SbxhgLOIRffZxUE7qJn+phKq1zKpy7k1z+ngpDnI0spr54AfM
-	 A9ViVAi9AcmfZa1xAgxAJoEpDEsL5p/YTtJt7Y8xUt6x+0M6jS0hH0CF027+Y7y6tO4aP
-	 4HNAjjGmu4P/SvXuohrxqFnkHHzBYgzXRGLp2YxPnzjBpX1QiJX2aCyGRtEtcCO/Vyw==
+	t=1796643324;
+	b=mRG1zSXcSUvW5b9ZjTA6vJHTtAMr7JR/i8WtDbk8uO7Ikoq+/ELGOul7kJYHO0s/bpQD
+	 WQsHGa2ytMYZzEXZpFYwOl7XiEQs2Ehc0P7x89JgB02u8P6ncXAXrcmjACiDKPQfK8SZP
+	 fl3JLfweVZupAb1Zzt9HU0gclMT64jr4zp23KqE3FoCAvYqc3890DMzHNML0MbGZ42k4Y
+	 UEoykLeV7lPI2Ma1fZUrLAhUF/m0540vvXQXsGFWX5GywEd+Jyyeq6j4KTGD0mjpUiOaB
+	 GmlQk6Efr51avj9a7Ncip1oOCTqAzPnkwES13hRoObNzkNvyfFplvqPpr/kg3FJZU8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643219;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4lxDfbbeoFUOxtFu6eZqmWx9SClzTSLlTnO4qizeWlM=;
-	b=RhoxCLmODuOwWvNcHACMVtSVxxSOE4OaCL4uZLrb2YPxH2JPZLdIeWd47GS/5HS+IQnN
-	 5IukMp0Q6DxghwlmzcJz1jxmBKIo+ymm/vHFUf9RssfXU2/egOPo1FDqtQzei5OM+MK5c
-	 JpchSW+7cuJnyYt3fcA8ev/CrZT2YzxOJ6TrczNAjC7ntVTEB1K5HMzqmj0X+kCyk9I0J
-	 jav6WvF2DoJTm6AOAkCwXb6cAld0spt3qPKDi/x985M+ZrjhvI2XqtPX+8tjBBa5LoaGf
-	 ZufUxKP43mgoiEIfM90+c5qahJ7eAF0UWpCuYunhxpGrl2dJqhOCJ9iKe7x/UdLkQ4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643324;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=+jk4sg+ErLpNzWYe25SUHtIySBNp+thDar4Au0d6Qvk=;
+	b=u94mrKYiP9YMvMm2ZKvbwj2bWTqV3gcW6JpyPsaVHt3PCw0EY2nrcNNBhxR4kCCKEu7A
+	 tbTvA3v4A8cO7sh4yjOi23q83Of/h7+2PyC2h5hM9jlK6qwi/BEX2+moDesjShcROHEAI
+	 a8lQID5DRoQYN1KwnD5mwODplqWGPWoBqp2757U5NbTfX6FeIzHz70otCFReP4ov4IUoP
+	 l5GbEOGuALH3s3ljCM7A4bJcnNkyfClq34I6z9x0K16EEpyj6AVk8bOGrX8B7T66nBa9F
+	 q0gneAVjc3D1MfSTujTnsbd8o9fbtKAR1OGaTjowrY+BGiKms7pVJeuLuCcDpntkHjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhldtgu7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxcVyy4j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2759A606A31D;
-	Mon,  7 Dec 2026 11:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7819606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bhldtgu7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91A41F0093B;
-	Mon,  7 Dec 2026 11:33:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxcVyy4j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652241F0093B
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643218;
-	bh=4lxDfbbeoFUOxtFu6eZqmWx9SClzTSLlTnO4qizeWlM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Bhldtgu7yU73GLPn6MdLOIWvSALFRJaGOfHb4V8o8f4dbJx7Gi2WyQDMAN7+5Xaym
-	 T2nmP5br1AaYX+FSnYfF7wBqLp4Ej9z9nVhkrApq5ZGpKB4NVUYhekTIktAVaA+dk3
-	 XLEbwT1WDqJ2jxGuJo+KH7ZD6xxVZOiJkESnLUBK7XfdsfQmYXw1x/1cM2lie/JUw1
-	 Jo3x92HCxgHp71s/hAPf7nQXJxzS11GUR9IdU4VRzct7n9+1rSpfGu6ip98AYYyAzj
-	 SNYMg0UEntYGWVvf2JuqzWL5a65g0uht3/S3KJpHhFdwEuU1tUpVKupP4FKqTewpjD
-	 drCQLoDkUeCSA==
-Date: Mon, 7 Dec 2026 19:33:35 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/chrome: cros_ec_chardev: Set .owner =
- THIS_MODULE in chardev_fops
-Message-ID: <axaZjzvfXAJel7px@tzungbi-laptop>
-References: <20261206172028.3905272-1-irogers@google.com>
+	s=k20260515; t=1796643324;
+	bh=+jk4sg+ErLpNzWYe25SUHtIySBNp+thDar4Au0d6Qvk=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=fxcVyy4jOtGH5UuNSx7A36eWA2s/BFscSzOnCFlQp3u187FqjU+8iCqWfeV+z7PbV
+	 c8tRKPTAupysR3gwuLzGGAP2q8eczouPJcVHkohCE8F9wF85mwSKdEyqF/Gn/Sn7Vz
+	 U5Wi8pGln38pbmrfMvtSSmX02H6L5u6lMKvNb7RlE8aymgiNI91S4wp1ZFj2UNm8aW
+	 6eL6CSiUC7B4CWK1B/QjAwhRD+6Abu4ByHphkY07VzqG1iqkey07p08ntSNO8PFyTK
+	 IjABb2lkdYRw0xNlLIjsqd4UWmwFiR/UeIgOhePyJ80nvbOACN5YidfX+Kao/sF/Mt
+	 fpHQlGYL4fcrQ==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id A95E1198004A;
+	Mon,  7 Dec 2026 06:35:22 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 06:35:22 -0500
+X-ME-Sender: <xms:-ZkWa7JQB_eoFkgebgooAhL6I_HuS3WH07lY9QXUzu18IVha0LRzAw>
+    <xme:-ZkWa58bRFz-jWlnuvtYw-2fDFzrwn2t6yIb_VaVMgU8BVkOEJZsW_o7pA1kJOmia
+    043McbiaFq8Zv1v_GZRWLs_n_dveDVV6izckeIm_-JK4gJrLBvAcblp>
+X-ME-Proxy-Cause: dmFkZTGvrLMvSnb7vdOk+2L00jD4Bp85j2n7sDRO3Z4MssFNVhvcokfB8zK/HhMgoPL4s9
+    1SD3Mml8aLoVG3C+YsSxmfuG398qDlsDf09D+1AYcbmxBmMd1348WMChf2O31u+xeXo5//
+    QKjEc3UY4eBY9et1XoBQslRv0SVIpiQPnzgQszCA2OaY2E3HEmSL8v1Wo0ALCwWzOePTbr
+    wUNYLMrF0JWTj+biRfz9rzA0RbDXK5aFDvqNfr0kuBeVJrFGy/71Xp+EaiQq66QwAZQnjc
+    78CatqjxtSs3h9RWAOvK8XixxrFOIPbbsWd7LFGjbZEmp7LnvlGMLR66NHS38GikGPcXSq
+    YW5gsD+DGwtl4ol8A0yXyxiln4d3wV/5cEjIEFz1JtG0F2y/ndHD2IQkHR/Liw7z4PGtzK
+    29NSjMpMIbngCRbsZVaLXLPyJN4x733NWpn0ilKyRoa3Tq7ZAVLsvmmi+KfPcxt5tE+cFP
+    81ZQisogLU7f+SLvqh7Ksp9LiC0jKQnOnClARS2rOb1Ke7ysLy5huY8efikbZMt4qkWzk8
+    gQf7/zwGgmMCVVLpXrqqXbnkhaZurwesyBe/h1zxWHiIqN1RA5KavEftZ2Kwnq7oPLXry5
+    YMFhgIQW6DeM/uHcwTM9fIRA+tAaqcu4wKB9OmqCPpFVKIXOjrLetifKmK6w
+X-ME-Proxy: <xmx:-pkWa02sDzUG-h1kQS0D-XVxzZDrNCLl7mMPFSUHArvqCe7--aLO2g>
+    <xmx:-pkWa19xomTErYI9ErsnyhII1eoydk67r_MubNRmOTLALAL39sOUiw>
+    <xmx:-pkWa1MyrFNK6GTxtSYRTXu5v5ZPD0En8R4JNlerVCjZZtGGspg1OQ>
+    <xmx:-pkWa5cprTmf3uCfVsQOKJjGefhnc8czcfChcagiI-sHY93DfcnTvg>
+    <xmx:-pkWa0UcYqD5gS_0E2orysEcPV38OV74_5llxwSGThKCHCvXa4QeeZNn>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 97EB92F8005C; Mon,  7 Dec 2026 06:35:21 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,31 +77,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206172028.3905272-1-irogers@google.com>
+X-ThreadId: AYXulGLqK7HZ
+Date: Mon, 07 Dec 2026 12:34:57 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Lee Jones" <lee@kernel.org>
+Message-Id: <33c9c3c5-30f6-4d16-9303-b83b5ddae310@app.fastmail.com>
+In-Reply-To: <axVAORrsIw-tIZFr@alpha.franken.de>
+References: <cover.1791890466.git.kaloz@kernel.org>
+ <b7cfc6e2171c2fdbda2b37fb2b9d3816c297b42c.1791890466.git.kaloz@kernel.org>
+ <axQRUmXg5T-dloVi@alpha.franken.de>
+ <27fba7a5-0925-46f4-a522-f54f4108b4ca@app.fastmail.com>
+ <axVAORrsIw-tIZFr@alpha.franken.de>
+Subject: Re: [PATCH v2 13/53] MIPS: SGI-IP27: add the Bedrock hub register windows
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 06, 2026 at 09:20:28AM -0800, Ian Rogers wrote:
-> cros_ec_chardev_probe() registers a miscdevice using chardev_fops. When
-> userspace opens the device, misc_open() calls fops_get(iter->fops),
-> which executes try_module_get(fops->owner) to pin the owning module for
-> the lifetime of the open file descriptor.
-> 
-> Because chardev_fops omits .owner, try_module_get(NULL) silently
-> succeeds without taking a module reference. Although
-> cros_ec_chardev_remove() deregisters the miscdevice and uses kref plus
-> ec_dev_sem to drain open file descriptors across device unbind, nothing
-> prevents rmmod cros_ec_chardev (CONFIG_CROS_EC_CHARDEV=m) from unloading
-> the module while descriptors are still open, causing subsequent read(),
-> poll(), ioctl(), or release() calls to execute freed module text.
-> 
-> [...]
+On Sun, Dec 6, 2026, at 12:00, Thomas Bogendoerfer wrote:
+> On Sat, Dec 05, 2026 at 04:07:11PM +0100, Imre Kaloz wrote:
+>> Hi Thomas,
+>> 
+>> On Sat, Dec 5, 2026, at 14:27, Thomas Bogendoerfer wrote:
+>> 
+>> > why not the name file bedrock.h ? 
+>> 
+>> I named it after sn0/hub.h, which it sits next to in agent.h, and the
+>> old IP35 arm there already included sn1/hub.h.
+>> 
+>> I can rename it to bedrock.h in next round if it's preferred.
+>
+> as everything talks about bedrock, please use bedrock.h. Maybe instead
+> of HUB*_IP35 using BEDR* defines would express the same. But I have
+> not hard feelings about that, so depends on the amount of work needed
+> for changing.
 
-Applied to
+Done in v3: the header is sn1/bedrock.h and the defines use a BEDR_ prefix.
 
-    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
+v3 follows shortly
 
-[1/1] platform/chrome: cros_ec_chardev: Set .owner = THIS_MODULE in chardev_fops
-      commit: ec9854f07b157ff1108748c526fb7861538e50af
 
-Thanks!
+Thanks,
+Imre
