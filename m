@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627626;
-	b=aiq33TrNPEqry3bMOZ24POurWLl6JYsmSYGIn9SnMmn/u+IWkgAhGJRWrgwTS8duzMFm
-	 SEhxMElXqd1osjQ4jnh4VKTT7seex/fDrQUOtF78KeBlMwMbeqU0Bz5zEXbR9vv5MsaGY
-	 4eexFfsOHDb8r1USxB+Z74YXZytZ3B9Q30j6Jea5Xu+/CXoC0b21SoAJwIqwa7Zr/zYhJ
-	 y/u6L3Phh8E3d4X8R9CeDijXgclSeyLpEjXVPY+Q9Ewm3+BnxchvMD6evCIQ/Vc6dvaoS
-	 hXrA+5nbeH0buQNlt8P/FcbnayKs7OImtDBn97/N+uQv8hSpiXnZ+fhZGNDQ7p0FaIQ==
+	t=1796627637;
+	b=nWadKVkGnQIaYt595J+rBOPO7TZxBFRZnwT8X95w2xdA0uXHyx5sE6DG+xsYQXQ+zYyp
+	 UvCatLDt4G7sooDCTD/axVxtcMrH/ML3YWateNdgebhTVBZpUqRY/eEByhbIgh2wQU3Uf
+	 UhEzEIjekE0gKDPSQxPhqJhYirBS0wrWREWogOMWIylwgEo01MKujmCaed1ADCtZoNDX+
+	 O2ICZZtfBhLpCVD6iH+FLlATAsgJClaVA+105HfI7Y46ZIXhTCTuy33Ei6lQBd2Hc4y2t
+	 OCaiNntclvQ5nrmsQsT4IvfRRR/CoTKaQ12JJFtP5AqSK/WfGcqoDR40dUQm5sKIQwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627626;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zc4qZFUfKtVmOLM+mCn1M0esvXs7n7OV1zNiohbaKWE=;
-	b=1yXc03uRBe0nOMdPcaqOgckOLNWzaMNcEZWlI1AVlCNKBHOKMTv0lzTB0RCYkR8eHc5o
-	 WqExUvGAJ+O61owznCUdzVonT5Yp+Z9F1O7iO465Sd1hVZIwHKuT+hS6EjDcq+nuArM3c
-	 R9h6/jRr8AnkfW1FUlYNSDu7OM3LRYwK+BnRz1azysbClFAzh4K+NqKl6aG2s287jDI0i
-	 3bdfezYra8akb1JdRA3bVVoa9Cn0dMKcXd/x6wbKpvdwMLuUjNMvxA0gpPZ7408pdSC71
-	 Y9B0fFHlLJVGXup4Ucn84l3Z1LP2YNvUpQbWJmMs1Pv3YzOnqKVRwtDBr2/Y4GsDnFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627637;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=gukvrXy6QvQdztFOgxkr+I9pMnxH8Tpkf4aiH+umc0o=;
+	b=VtYm7ubIWzNyHVFRYcS3Hjo20NKa3y0JfmQDJgW+rr3iDpT5iNPyF0DcmmBM3x3ucIpV
+	 qvYuUY7zHc65kxfwJc/IpshimBltj9L9Hkx1MNnm0fJRuFnif1OJy85BaIoNJlEb/5uBv
+	 d8hggWpro5luSzoBmFXSKRVXUrkJja4TW22qBJ1JjtUbnK9gQ9rX8DEziPJ+kQAoGFWlc
+	 hyOQrQgNbZYe813o3+bHihyU5DgK20aU3A5p/W+B3WrPpRbw3WK3VU5L69cBAPGmk3ehv
+	 bz/YqRs1dgnrxeCxCHafH6lXEdj+pi4BhJUURVCqLpuio6cGQZz1EUDsGmgzmGLkD6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Psy9Rmkn;
-	arc=none smtp.remote-ip=95.215.58.162
-Received: from mta1.migadu.com (out-162.mta1.migadu.com [95.215.58.162])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bEsK2TyY;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CBB606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5CBB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C6A606A321;
+	Mon,  7 Dec 2026 07:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56C6A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Psy9Rmkn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=azbUfNUaP16/Q30y4q5WLfh9bui8spff1/fRnVsLROY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796627624; v=1; x=1797232424;
- b=Psy9RmknZuiwVb42bXUx8yufiONvk4taWH9Rvkf1GfR/ajq4M+owAV0zfassB3WW5/31Vwt6
- ShH/dP1VFL90vdOYkLIaVyvgZtVJDNJYVndbBJVRCkgQJWV7pO07GYzkpyToQ2rSp4RPwmX1+/L
- 3WReCJkzt2XojNvNLY9ELSw4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 316164481207ab14;
-	Mon, 07 Dec 2026 07:13:43 +0000
-X-Mizu-Trace-ID: 316164481207ab14
-X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH] mm/mglru: prefetch the previous folio in scan_folios()
-Date: Mon,  7 Dec 2026 15:13:21 +0800
-Message-Id: <20261207071321.3788560-1-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bEsK2TyY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796627637; x=1828163637;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=gukvrXy6QvQdztFOgxkr+I9pMnxH8Tpkf4aiH+umc0o=;
+  b=bEsK2TyYaAPEC5cS1zc4zcX92s9Bzh/wbMbZfYfw+sfNqXBmeljxMva0
+   xd8aZpfJMBhN8JShReMeCQ7z/7E+U0vYO/yk9lhO4/thN1hR13AXNYkRZ
+   JlY2vw+vo3b4vv2hTmPc7TwmNoQbcPoXuRs3239sr/D4lqchWXE7sOwVe
+   hyOR3Isb+DPQ4VSHmBub7Wyt8mwSxVTKW0D6UjFQTpIUx5rrd45FCPc6E
+   gLx2WfXBywKJ4ViRF7PBew2hJdSiW8WPJJUV/70rxdLloH/Ey1V6/dhAQ
+   Y7bZYyI1YX6c1pV9yxACn0ckHNbs79r8EdHnBNV7lPg3Q+UMtGEWrIkXx
+   w==;
+X-CSE-ConnectionGUID: R8AfzCX9S4CtsNiJXMhi8g==
+X-CSE-MsgGUID: GOm+dGhpS8C/EKW/AGb10w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5547221"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5547221"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:13:56 -0800
+X-CSE-ConnectionGUID: QFtVuUW3Tlm9gVSIfOQwcQ==
+X-CSE-MsgGUID: WgQVqSnjTayB5WfvePMlcg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14923489"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:13:54 -0800
+Date: Mon, 7 Dec 2026 15:13:50 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Jonas Zhou <jonaszhou@zhaoxin.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>,
+	linux-ext4@vger.kernel.org, yi1.lai@intel.com
+Subject: [linus:master] [ext4]  2a837444e9:  stress-ng.fiemap.ops_per_sec
+ 35.9% regression
+Message-ID: <202612070849.24682aa9-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,98 +79,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-From: Ridong Chen <chenridong@xiaomi.com>
 
-isolate_lru_folios() and inc_min_seq() prefetch the next folio on the
-list while walking it, but scan_folios() does not. scan_folios() runs
-under the lruvec lock, so the cache miss on each folio's flags and lru
-fields is paid while the lock is held.
+Hello,
 
-Prefetch the next folio, like isolate_lru_folios() does. scan_folios()
-takes folios from the tail, so the next one is the previous entry on
-the list.
+kernel test robot noticed a 35.9% regression of stress-ng.fiemap.ops_per_sec on:
 
-When many tasks reclaim from the same memcg, they serialize on the
-lruvec lock, so shortening the critical section also shortens the wait
-of the other reclaimers. That is why the gain grows with the number of
-threads.
 
-Test: random 4K pread() on files 3x the memcg limit, one thread per CPU,
-all threads in one memcg, base and patched interleaved in one boot.
+commit: 2a837444e911ae75e24e71b1c2a32b6d6e1ef8b9 ("ext4: move orphan tracking away from journal state") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
 
-On an arm64 tablet with 8 CPUs, reads per second per thread (5 rounds):
+testcase: stress-ng
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 224 threads 2 sockets Intel(R) Xeon(R) (Sapphire Rapids) with 128G memory
+parameters:
 
-  threads    base     prefetch
-     1     180688      +1.5%
-     2     189663      +2.0%
-     4     181787      +3.2%
-     6     168018      +3.8%
-     8     146523      +6.1%
+	nr_threads: 100%
+	disk: 1SSD
+	testtime: 60s
+	fs: ext4
+	test: fiemap
+	cpufreq_governor: performance
 
-On x86 (i7-13700HX), 3 rounds:
 
-1. Single thread, toplev:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/202612070849.24682aa9-lkp@intel.com
 
-                  base    prefetch
-  Memory_Bound    37.0%   35.8%
-    DRAM_Bound    14.1%   13.6%
 
-The difference is within noise. perf stat shows the prefetch does cut
-misses, per 1000 reads:
+Details are as below:
+-------------------------------------------------------------------------------------------------->
 
-                      base      prefetch
-  L2 miss loads        9621       9151    -4.9%
-  L3 miss loads        3512       3201    -8.8%
-  stalls_l2_miss    1005849     949796    -5.6%
-  stalls_l3_miss     721517     671991    -6.9%
-  cycles            5171345    5155932    -0.3%
 
-The saved cycles are only about 1% of the total, so single-thread
-throughput doesn't change.
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261207/202612070849.24682aa9-lkp@intel.com
 
-2. Multiple threads, perf lock contention on the lruvec lock:
+=========================================================================================
+compiler/cpufreq_governor/disk/fs/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/1SSD/ext4/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-spr-2sp3/fiemap/stress-ng/60s
 
-  threads   avg wait            max wait
-     8      17.7 -> 15.7us      76 ->  68us
-    16      52.0 -> 39.5us     200 -> 163us
-    24     116.4 -> 87.9us     332 -> 252us
+commit: 
+  291cccad43 ("ext4: set awu_max_opt to awu_max")
+  2a837444e9 ("ext4: move orphan tracking away from journal state")
 
-The number of contentions stays about the same, but each wait gets
-shorter, so the gain comes from the lock being held for less time.
+291cccad437eafaf 2a837444e911ae75e24e71b1c2a
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+  50676491 ±  2%     -35.9%   32493870 ±  3%  stress-ng.fiemap.ops
+    844741 ±  2%     -35.9%     541709 ±  3%  stress-ng.fiemap.ops_per_sec
+   7000909           -11.1%    6224428        stress-ng.time.file_system_outputs
+  64244094 ±  2%     -34.8%   41871927 ±  3%  stress-ng.time.involuntary_context_switches
+     19872            +2.4%      20342        stress-ng.time.percent_of_cpu_this_job_got
+     11900            +2.5%      12195        stress-ng.time.system_time
+     53.17 ±  2%     -22.8%      41.05 ±  2%  stress-ng.time.user_time
+  15001445 ±  2%     -22.8%   11577210 ±  2%  stress-ng.time.voluntary_context_switches
 
-3. Throughput:
 
-  threads     1      8      16      24
-            +0.6%  +1.9%  +8.4%  +15.5%
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
 
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
----
-This was patch 2/2 of the RFC series "mm/mglru: shorten the lru_lock
-hold time in scan_folios()" [1]. As Barry suggested, it is now sent on
-its own, with the topdown and lock contention data added.
 
-[1] https://lore.kernel.org/linux-mm/ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev/
-
- mm/vmscan.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 3db55735b862..9ab20368df2d 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -5146,6 +5146,8 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 			struct folio *folio = lru_to_folio(head);
- 			int delta = folio_nr_pages(folio);
- 
-+			prefetchw_prev_lru_folio(folio, head);
-+
- 			VM_WARN_ON_ONCE_FOLIO(folio_test_unevictable(folio), folio);
- 			VM_WARN_ON_ONCE_FOLIO(folio_test_active(folio), folio);
- 			VM_WARN_ON_ONCE_FOLIO(folio_is_file_lru(folio) != type, folio);
-
-base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
 -- 
-2.34.1
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
