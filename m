@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639428;
-	b=yQpGREJIYFhRyrvTiC8jGD5ZllWxFKzILhirJOuXsFdsd4jpPZnAk84PgMcKZwkijxmC
-	 hitZnp8WFIJvVIlv29Vvf70K4kyt/ANe8uyX9BvmdrqXiRCG1zCofQ3hoUsGOTjwLQcA4
-	 jo9m7Bo4rWOOrMmJozbnjd/FS+ajDyWeaboALphTWxgdRH9m+ZAqM/okYEyWwdvqGr3Tw
-	 gSgdTkDJGBZveGlMF0vj40FiFB/Qwspz/55jsV+Dv5Z/LN6EigxG3prl93NhFg2aKNkxA
-	 h0Azvy6ijzU0fQ2RwY65RvcouIXElXXZxkWy79dL0GsyH954LI6RCN/6Jq59KrkVOLQ==
+	t=1796639586;
+	b=eV5GtvRKunUVABh506QKCZWVlF0twqCbhbblN8w29k+2cvNrXxseF8KVi377RfoRR97D
+	 VJLEzF44+jmgdl49HkK2tPJ6b3TqQ4LKQRvJFNHXaHvNG+ik65PsZAz/bh3ng4C58HiBU
+	 d3Vv5Z0bo2E+WazKbA3qpCU2nOzPAgfoK+4RcnMRipj6aVqAQ/TYiOG4PDuxHEp2qUPHy
+	 CG0sp1PGVRjNrbgFkGhanUCk1InZFKNdr2LnHfgrTelOxezJBsf1AFtBvlNc/h0IWE7DI
+	 2OwpaTq+/CE5J7mlXQ2fMiP5hRa8Pa+Trnuv/G6TIpl+x1o+Y2a9kPStMNZ3B45ThmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639428;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=l3UOLW8ZboZsvuN4dWgdE6FUZYyc0xnW6bJ2nBhl6ig=;
-	b=uFG7fI/ji/4uFx82rWwIivOqD+nvR3ByZlcVXKoP8j0VLUrntvbz2C/Jg2xvO+5kad+G
-	 8TPN9yKR1A5Df6A/sxIdKEHJVb8Hjwy/A183KoHeZ9pjUNcskAeNXRJ+XQwHTfKlxGRJB
-	 UtyHbw1q05fAQ3eGI0Q6R87NBWJMS63wTzAAtfRC79ox5rPNfT9Vz/6HmleHqOfEZF02q
-	 pNDr790FG8m1NAOCZSXEtulW1oQkC/HTKMeIgedRz9/q+lmI3E3MT4TdEbHYsreJFyTQe
-	 BvTTdV6BLHepzNrkd0P0V6f0OxXhQgk6k+4PbHAhf3+lidCBzlaZsJZfLyHpMaacNEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DEL4Ivbi1bGAyW2X5x67R6/Muq6lskm2B/kWBrs34UI=;
+	b=nyz23S/IIVjwnq7khyXXJbHprsPS1uPEQ1LtjapTNXPgcEvOxlS7JnD4sR1KClBn+gzV
+	 qGTkhrBlhpYOeHvtk0kHaSYYcbg/Prq2yn089BUJnZJtiMuM+RmmXZuJnAsZyWHIVwBQO
+	 Aaz4qiM+vc24xJV5WpJiEBMbTq4FGiwI0zrhOQHqfJS4wqXSQG/iQD6rEmaHH2DbZojYv
+	 1MmU9TqUZfWdqKi94xr/h7aVdFY2fPqupHWgAu9yUUFyNKMGLA9BwTmkPBtNaYlmZNZto
+	 3VxOzVpGP1JWS84/u0qMGYULBsFHxww/sv+tUekHV/n6RJYIv5WZWiNQ3NdsYwAfVsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZKLnm0ie;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEekw20x;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E8A606A33B;
-	Mon,  7 Dec 2026 10:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E8A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE99606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE99606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZKLnm0ie
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770GmF209498;
-	Mon, 7 Dec 2026 10:29:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=l3UOLW
-	8ZboZsvuN4dWgdE6FUZYyc0xnW6bJ2nBhl6ig=; b=ZKLnm0ieylKrR3VRYwWa3k
-	Bzml4c3jSFpVAU25BuDEieYh8FwXiltyZQG84gOZ5++NdFObXtNNrtWZXxtmNxg/
-	0e1429S9Iv5K8uDi4YS3LES0arQ4vcHczP3Z2ppk7wr3gJBCukLurr90WkNyqNgq
-	cPL/Y3SDRjW02V7sb/pPtHEqnO9a86Mmc39BQzm/J3RDTvHmtY0WAe/b2BvLZxtX
-	TmAyULfiRzQi2atWIF4K53HJoX4lV9Eo19Xcrp2UI6IHCcAKTFkycHL5RYl8jemR
-	UKyNnSiBDE6FVlv+GtmewM6ApwLs2LJB30HLZHab9gchnWR1O1ZBrST23uF0sXZA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ddbw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:29:45 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nH722149944;
-	Mon, 7 Dec 2026 10:29:45 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxmddm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:29:45 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7ATiFI38076954
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 10:29:44 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 097DD58058;
-	Mon,  7 Dec 2026 10:29:44 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1AAE958059;
-	Mon,  7 Dec 2026 10:29:33 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.32.167])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 10:29:32 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
-        ritesh.list@gmail.com, sshegde@linux.ibm.com, ojeda@kernel.org,
-        boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
-        lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
-        tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com,
-        tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
-        linkmauve@linkmauve.fr, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-        "Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>
-Cc: FUJITA Tomonori <tomo@flapping.org>
-Subject: Re: [PATCH V6] powerpc/bug: Add ARCH_WARN_ASM and refactor _EMIT_BUG_ENTRY for Rust support
-Date: Mon,  7 Dec 2026 15:59:31 +0530
-Message-ID: <179663924639.701723.17274182913362118145.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260922054311.906816-1-mkchauras@gmail.com>
-References: <20260922054311.906816-1-mkchauras@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEekw20x
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso30432645e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:33:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796639584; x=1797244384; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DEL4Ivbi1bGAyW2X5x67R6/Muq6lskm2B/kWBrs34UI=;
+        b=XEekw20xCGmhE1dp27Feel+fUW4kYWN+iy1Y1X0HyCrsfIkYbuB4AHxqT6flRghhOd
+         D9w+k8SnoiuXjHqpporCopwhxxYeMXhzyC0OuxCKD5EBbwktyENbnT5cM3boT6zkYDQV
+         oMWwbOs90EO2Mhv/eynnN/8O/nqsP80Q0meonU4cfL+mefLPi11z/5Pd8TfI97h8/8jk
+         tfC5gze7LwAaOmxQAM9sPr9WhiptrZV/Pqov46NqZH85G0Wg7jhO6AeZZ1ApVnWxusF4
+         MuyFEn9RoCldGrM416FpIESYF3KtBWQALvBBDDZ1UFdJueE46BCiuJ9pKDgfvXALlv//
+         g9Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796639584; x=1797244384;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DEL4Ivbi1bGAyW2X5x67R6/Muq6lskm2B/kWBrs34UI=;
+        b=dp0RfaC65faMOUU3/fx8CE3rfKxsZRN+Rtz7Newd4df/twJD1tR6UaOhFbnWpxCzsP
+         2GQoIB2bz/t0YlLjupij+SYWNL1nJsq21GWYTKoGXWGODI10c1W5vpyRXSuqGMmnztri
+         2pyM+z4kwpZCB21cMw7ehIXQk2Fchqrv8gcHnNo8xSXUP+RnLSrwmsQEuR8UPaQBkV2k
+         55yHl7BT+TWd+RTAQlfFOS8U0VYvbeRTwospdIjvt0A3O47GJa0cBS7Z8FSEgJoJEeSD
+         DnXnajYrldovIdNnr5yD8IgWb5w2NC3AxQvfGY/8Z4tjdI7DXyFfgplGvs6gXt51sG2P
+         ka3g==
+X-Forwarded-Encrypted: i=1; AL+hErE/t1/oQlovNzlB1kb24gKoHJ/vwIFK8C/kAT40/8rpYmBjxd0lefqEQfk+X4MzVA4Y5Tg+jRXjCSTgyQI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FUDB8HeFY2Oh8iV8k29k2HuALkaZYhdLsvhfK3ltdbozcB5Lk
+	DCIgT+KAq5PULFChpgvBN1dOS4XLLQcJWvNdx00izlujp2pN4vibQZJS+aPfG5HA
+X-Gm-Gg: AZFdTZdGkvsHBlohIK7bde6MmzN0vnO73Onl/EY27XqqbNhbDRJXKdEq4ArFHNnw4n7
+	UGd3jxzeDu4QfgiuGhdRbiTm0XBmoagpSC3D/lPeUOMRu0IWCZXgOiuxIP/1RFv1n7oDAn8zQuY
+	9ytdRkpDDvVERpc8M2WSb6GSsq14J2KlcDsHkEOZCR8GWoREtlzTufECZrVyYU1BMZoKx7DqYqw
+	9iWjgIsZG2gu/RF/xrfR1Bejo0+QMu865A69O1ahcba5N05MLaM4mpjPreDb72XdJsmpQYkQuin
+	2Bakd3yWquEkjaEX6yl+wqdjKXP0tMOr9MyJgVLlt/DS5y1CIBvi9vmLi95uwtzZRKchUrMEztx
+	Jmopb3ZtR1TbzW5eDBr1FhTeDm2oPdOTwkyM/rsVK5t9LLw1N41A1pVS0qnFHhkm+Mh3uDwyu4s
+	if2ePwAdrum9WkV1o45vrx8fxXG6p/Su+SRpnTrNhcM0sr5U79pqG3RIg0Vbwdf08X22Vqaz0VI
+	qMe0cxQ1tIJVBKuxbHsA28uoOjungIWH1FJjpQBNfvJ2GekdEPHbCTdxgSrmk/nwH9TL0kt3lvH
+	aFi56fBDdTyb0GsT8lmnf6lUksQMeJ0Nf1DfU8/ZjTsyoTaAVEJL/tlDCESBANWkbrNJjLAEyF+
+	ukcBoTaFmpSthccqqDqfCbOS8M4TEyXJDrClfdu8CoZ8dZY/2eNFrr288fDSOl6hQ7MT+ibzTJm
+	1CV2GgqBAlE7pVkOXhmWdbJzf1p/S1c8iGBvjjo4Ui+JVpF+pbRH1HJWGvXApjIlXQ8yLhTbPyw
+	RpaVDPkz9bCD1QI5EzUrBh9jtdNfKvk7VQtfEY=
+X-Received: by 2002:a05:600c:8b34:b0:4bb:8143:e182 with SMTP id 5b1f17b1804b1-4bbeb8512c9mr196116975e9.5.1796639583866;
+        Mon, 07 Dec 2026 02:33:03 -0800 (PST)
+Received: from longitude (2a02-8434-fda5-4201-1522-cbbd-1bcd-6dbe.rev.sfr.net. [2a02:8434:fda5:4201:1522:cbbd:1bcd:6dbe])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm24841047f8f.44.2026.12.07.02.33.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:33:03 -0800 (PST)
+From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+To: mhiramat@kernel.org
+Cc: rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] tools/bootconfig: Fix command exit statuses
+Date: Mon,  7 Dec 2026 11:32:47 +0100
+Message-ID: <cover.1796639569.git.edumucelli@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796599025.git.edumucelli@gmail.com>
+References: <cover.1796599025.git.edumucelli@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,64 +101,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX3X0xg0IOphin
- Q0MoGKbFIaWrJbReXKbnF2vpJwBtM95uFkODEC7EzrAMg46SyuMx1h1UOUUr2lhMpdVc+iGqqub
- XEIOP4mBbnTIOUmR0Rjb3zJnD6YV6fY0MGfmLblEiHppMWkRzqpmDbbdZzaiu56PVgoHFg0V7va
- CWbGZsTvlnmUmdf7JvVnOdP+xwiKVaqWbYm1kjA35D8is99WYsgwUzlYxWYX1C/sRz2fuM2jBEi
- rQi59tAZNTfF+lPghSSVdiYxoiyihRZZbuBGp7ECafHFY5cDWn3FNPVtu6PulN83rgf937pMK9J
- Lg2XYpc7VhCl5mRAVO5NP4nKC3kolSLWV/8nL0V+kt3m1IjTfebNUHh+stpHDRHNIuFoja/IrGD
- SZRtfnfsSxmeRfjmN0/Jfj5GjrmQfVfkKTsIs4rhf4ze9woy33Z6snqIgdMNnjZp2rCFmkWKQYT
- VJxu0tUSNg+b4ji+0ew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX7fqzXLt6n2AA
- FPksJoA79mN1QKjbssupYITVF9ZJhX4gc4dS+fWTh9xP+2ZC5mLTddLRPE3xQqSA/fuc0fFQUGc
- gwA0aCQ0Zp7c9xw2F2ifmQ43TwH+TTE=
-X-Proofpoint-GUID: chfWtJSX_3iy2KDq5CIP9B6-OkFS9sSm
-X-Proofpoint-ORIG-GUID: iA4NrUjFQ1pMOVwX2FEGOYMW_S9z0axQ
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b168a9a cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=sPnrolecBOqBi_mIJUgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070029
 
-On Tue, 22 Sep 2026 11:13:11 +0530, Mukesh Kumar Chaurasiya (IBM) wrote:
-> The Rust kernel infrastructure generates inline asm for WARN() via
-> ARCH_WARN_ASM(file, line, flags, size), expanding it through a C
-> preprocessor pass (generated_arch_warn_asm.rs.S) to produce an
-> arch-specific asm template string for use in Rust's core::arch macros.
-> 
-> powerpc currently lacks ARCH_WARN_ASM and ARCH_WARN_REACHABLE, causing
-> Rust builds to fail on powerpc with
-> ```
-> error: no rules expected `ARCH_WARN_ASM`
->    --> /home/linkmauve/dev/linux/wii/rust/kernel/generated_arch_warn_asm.rs:1:28
->     |
->   1 | ::kernel::concat_literals!(ARCH_WARN_ASM("{file}", "{line}", "{flags}", "{size}"))
->     |                            ^^^^^^^^^^^^^ no rules expected this token in macro call
->     |
->    ::: ../rust/kernel/lib.rs:279:1
->     |
-> 279 | macro_rules! concat_literals {
->     | ---------------------------- when calling this macro
->     |
->     = note: while trying to match sequence start
-> 
-> [...]
+Hi Masami,
 
-Applied to powerpc/next.
+Thanks for reviewing the earlier bootconfig fixes. The Sashiko review
+pointed out that v1 still reported success for -h when writing the help
+text failed. I reproduced that with stdout redirected to /dev/full.
 
-[1/1] powerpc/bug: Add ARCH_WARN_ASM and refactor _EMIT_BUG_ENTRY for Rust support
-      https://git.kernel.org/powerpc/c/4b9cbcd41908d6077837dbcb33c044778d0ffe8f
+In v2, patch 2 uses the same stdout check as the display modes. It also
+adds a test for redirecting help to /dev/full. Patch 1 is unchanged.
 
-cheers
+The new check failed on v1, and all 112 CLI checks passed on v2.
+
+Thanks,
+Eduardo
+
+Eduardo Mucelli Rezende Oliveira (2):
+  tools/bootconfig: Report stdout write failures
+  tools/bootconfig: Return success for -h
+
+ tools/bootconfig/main.c             | 21 +++++++++++++++++++--
+ tools/bootconfig/test-bootconfig.sh | 18 ++++++++++++++++++
+ 2 files changed, 37 insertions(+), 2 deletions(-)
+
+
+base-commit: 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd
+-- 
+2.53.0
+
