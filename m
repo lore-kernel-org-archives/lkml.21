@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675415;
-	b=S18828vGk2SN9vpg/33Ivid4Bt9JtfW1uY+/GugQuUMyAztd2beJdU1oK8xIQdoKCVK/
-	 0FeyBjUfTOrRfAignVTBs9YMxxrIR5UDyUnpfJZj8Bdc12iNEjXthu+z6VPb+g61ueKus
-	 PG1HVpvCcxLwyPKWvd6Ocq8Qt707tmggxO5g/OYZpA3nch22O5wHw2XBRDf2GB6xfnqyO
-	 /LfjnixnLBx78AYem6RUtCW1ck4t1O6zdj/4X7Ox8i1JsNyjoNv+Kq0Er2qlcnNAhfqz4
-	 YXEGASh8X25Sd/eovPs4VEXgTHoAcgflAhVLTAsq+geCglXoHCv5E7FGZ1eD00kJDUg==
+	t=1796675446;
+	b=tvjuMz3J7WaXCxs/9P2AWoeQJ0lyjffmWveB29DHW3pao0oFPYNHjf5WPtAvipCLWvxt
+	 NTKrcot1RfVNjpBtvvzYsgK3uImthti/2O0qd5Sltsai7WfIucKKUoJVCsz4EbDkYFeX4
+	 dFlWh0VUEiUd/GDacZAdZn4GFaLGESJAgpbMKGWRTzjMa/EIvklEiWyx84JCqyCj/PbHS
+	 jUno8pCbhZ8ZS1DSqrvgyBqO2iYbvhFJ2BixWFWL88JC9IvfPu6P8Lvtlf6E3gOVq91a7
+	 xS1fH1GUWCrp3fgsTH2owunaET5JCdiPX39WbbmJjr4WR/1jFDonC2zAgxSPWbBDFoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eM6f9Z30XgdgiG5JMwkXfN4OROJHe28Thop3y/M6yMI=;
-	b=uBky43uZ2393pg/e634mP/LbIeypy7iUHxH0FNWHT1TrZfdB6EAUTme80cFX3qfIvV//
-	 8RkNJcxFdv64wgSad2YAf5q03fSeEqfUtOZDAAhRkApuBVZUBAWMUcCDEK4ym6SB87jlR
-	 3nmODCqeJWpi/KQ8iS3vhPmIbkEFnDC90Ao/VIS/gl5UFg2TlQCBG2Gc2Gs2MHhkKhIba
-	 tpTMkk9/u9ktnfZJWEfVfWEWYfXZIWCudYshelWX1oHC+wapRb4iMwIs8+g4j6+qEZ2Sj
-	 GQET8z4XzmABNB6PwqGdQfyPvIOmXgw7wp3TN2Ak97UIYFTLNZvOAmbVx37VB67qRBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675446;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-type:Content-Transfer-Encoding:
+	 X-Scanned-By;
+	bh=LDV8U8X5dXhUYN/HMITtZ8K4qDIajG7HhfEBzpPOHqo=;
+	b=sVgVABQTPOcHgJZQyY6xfr/On8RXXjGIKF/D3ejnjLRr2DxBSztsUUdFcRn84GH3nEVg
+	 u30CytTKte+SDfn8tTdEhnY76j8uVGInToXqQJxByj+43jJc+4+Dei4Wq2fDYWt7Qemrc
+	 /yI2574SIbr2kOx/0k/SVgsIZxquFGXz1Zg/dYDZFEogX+j5obSxQKpOxwpdf0FMT/A8H
+	 SM0dNKczuKr5y1E8ekDnG0vrysaoi6hnZWczQyENm026m4bEguOorL2xP8efINVrtVT+R
+	 b2oNH79eCEGn9Njpoda0Oo/5+zDiChEBJaSVpEw7Mxc0mYoBZHtK52nadGKaV5WxnUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHHWuwBF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QCVgCcMI;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16981606A33C;
-	Mon,  7 Dec 2026 20:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3C7606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHHWuwBF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA0431F00A15;
-	Mon,  7 Dec 2026 20:30:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675414;
-	bh=eM6f9Z30XgdgiG5JMwkXfN4OROJHe28Thop3y/M6yMI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VHHWuwBFHvHNm2NJIwmjJEbbULLSOd3HYl/RW+x78P6d76eYbgxm1ium8AZ7kKs2X
-	 FXV9lBjJrR970MhKOOLM77GK7d9lv9gA96LWkjdcVmK9qDO/B2VIeLClxruZgfGzO8
-	 5t6RJ5NRloQR9Rb7Uxhqa+0U0XISE2nWuVrI3io+Z9I0NIQu2BjptVxetZsyRqs8/0
-	 lQiJSqjRZlXkAP+6w1qXp+Q/irYrHzlR16/AYq8afwyLnhcBFjC5icgBwjbYUmqBcM
-	 FBuiqwqditCs0aamDU6ks2zlMUmC3Lpoe/E5YLm00JfCNISk/Vr2X/jYyMVGpwMhOe
-	 fSB2C4t8NtZ1A==
-Date: Mon, 7 Dec 2026 14:30:12 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: pinctrl: qcom,ipq6018: correct the function
- list
-Message-ID: <179667541257.3280267.8275677943777510212.robh@kernel.org>
-References: <20261129175957.2591505-1-julius@bairaktaris.de>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QCVgCcMI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796675445;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LDV8U8X5dXhUYN/HMITtZ8K4qDIajG7HhfEBzpPOHqo=;
+	b=QCVgCcMIbbBqTrwYGpRrxYePDPmha4OC4yT8my6JqXYT4Lf6g/gMRSUI+ujBVLjLOnez/n
+	Vov57gY3ozqaXHnf4bAUuVOp6KnXz3inytd02OWAnRxMEs2YiZs1fOUtz3KRa7JyAttCGC
+	JEhf+ETReF3LDlMThsMlfRiGJcfdf+4=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-386-564MVWRYNBCFFYA4P0xUXg-1; Mon,
+ 7 Dec 2026 20:30:39 +0000
+X-MC-Unique: 564MVWRYNBCFFYA4P0xUXg-1
+X-Mimecast-MFC-AGG-ID: 564MVWRYNBCFFYA4P0xUXg_1796675438
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9B53B18089B6;
+	Mon,  7 Dec 2026 20:30:36 +0000 (UTC)
+Received: from rules.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4A78D1806D29;
+	Mon,  7 Dec 2026 20:30:33 +0000 (UTC)
+From: Vladislav Dronov <vdronov@redhat.com>
+To: Lukas Wunner <lukas@wunner.de>,
+	Ignat Korchagin <ignat@linux.win>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Vladislav Dronov <vdronov@redhat.com>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] crypto: rsa-pkcs1pad.c - reject undersized keys when encrypting and decrypting
+Date: Mon,  7 Dec 2026 21:30:16 +0100
+Message-ID: <20261207203016.49801-1-vdronov@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,40 +80,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129175957.2591505-1-julius@bairaktaris.de>
+Content-type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
+PKCS#1 v1.5 requires an encoded message of at least 11 bytes. The encrypting
+and decrypting functions do not reject smaller RSA modulus sizes. Implement
+the same fix as in 364e520095b2 ("crypto: rsassa-pkcs1 - reject undersized
+keys when verifying") and 4cf50332b538 ("crypto: rsassa-pkcs1 - reject
+undersized keys when signing") for pkcs1pad_encrypt() and pkcs1pad_decrypt()
+functions in crypto/rsa-pkcs1pad.c.
 
-On Sun, 29 Nov 2026 18:59:57 +0100, Julius Bairaktaris wrote:
-> The function enum of the IPQ6018 TLMM does not match the functions of
-> pinctrl-ipq6018.c, which have not changed since the driver was added.
-> 83 of the driver's 122 functions are missing, among them mdc, mdio, the
-> pwm, mac, pcie0 and audio functions and blsp3_uart to blsp5_uart, the
-> eight qdss_cti_trig_* functions are spelled qdss_ctitrig_*, and 91 of
-> the listed names, such as cam_mclk0 and gsm0_tx0, are not functions of
-> the driver. A board that muxes its MDIO, PWM or PCIe wake pins fails
-> dtbs_check although the driver accepts the node.
-> 
-> Replace the enum with the functions of the driver.
-> 
-> Fixes: eed1015c4c42 ("dt-bindings: pinctrl: qcom: Add ipq6018 pinctrl bindings")
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> 
-> Notes:
->     Found with dtbs_check on OpenWrt's IPQ6018 board files while porting
->     OpenWrt to v7.4. The in-tree ipq6018-cp01-c1 uses only blsp0_spi,
->     blsp2_i2c, blsp2_uart and qpic_pad, which are in both lists, and checks
->     clean before and after the change. dt_binding_check of this schema
->     passes, and dtbs_check of a test board file that muxes mdc, mdio,
->     pwm00, pcie0_wake and blsp3_uart reports all four states before the
->     change and none after it.
->     I used Claude (Anthropic) to help write these patches.
-> 
->  .../pinctrl/qcom,ipq6018-pinctrl.yaml         | 48 +++++++++----------
->  1 file changed, 22 insertions(+), 26 deletions(-)
-> 
+Given the code in these functions is same or very similar to one in
+rsassa_pkcs1_sign() and rsassa_pkcs1_verify(), an integer underflows can lead
+to write OOB or 1 byte OOB read.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+While used less frequently, the pkcs1pad_encrypt() and pkcs1pad_decrypt()
+functions still can be called by the asymmetric keys subsystem ("keyctl
+pkey_encrypt / pkey_decrypt" with "enc=pkcs1").
+
+Fixes: 3d5b1ecdea6f ("crypto: rsa - RSA padding algorithm")
+Signed-off-by: Vladislav Dronov <vdronov@redhat.com>
+---
+ crypto/rsa-pkcs1pad.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/rsa-pkcs1pad.c b/crypto/rsa-pkcs1pad.c
+index 50bdb18e7b48..abfc2f23a093 100644
+--- a/crypto/rsa-pkcs1pad.c
++++ b/crypto/rsa-pkcs1pad.c
+@@ -132,7 +132,7 @@ static int pkcs1pad_encrypt(struct akcipher_request *req)
+ 	int err;
+ 	unsigned int i, ps_end;
+ 
+-	if (!ctx->key_size)
++	if (ctx->key_size < 11)
+ 		return -EINVAL;
+ 
+ 	if (req->src_len > ctx->key_size - 11)
+@@ -246,7 +246,7 @@ static int pkcs1pad_decrypt(struct akcipher_request *req)
+ 	struct pkcs1pad_request *req_ctx = akcipher_request_ctx(req);
+ 	int err;
+ 
+-	if (!ctx->key_size || req->src_len != ctx->key_size)
++	if (ctx->key_size < 11 || req->src_len != ctx->key_size)
+ 		return -EINVAL;
+ 
+ 	req_ctx->out_buf = kmalloc(ctx->key_size, GFP_KERNEL);
+-- 
+2.56.1
 
