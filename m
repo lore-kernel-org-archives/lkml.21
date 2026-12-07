@@ -1,92 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657793;
-	b=zY8HHdrXA8Pc8mPybURLRl35Y23IJj7uCn7N1jpZKW1lEgMMkYNbeluZmsVYEHAkyAxl
-	 tvYpbECA2L/Q9witctL8FgeHlGWeEwziVqXT4JN5I44zkDoWmBGJrijiGOuewkYJ1iNKx
-	 oAd3SOtJVwtL7hVsEGk8OnTgdaKPqDVZUJs46eyI9gvjESjpXwFpxAAd7CkUe8eSCCLwq
-	 CucASip7yCSaYj0io+hx8Wr6VaqMfTm4lKlvfy3BRUNLZmdM1caWB8qEJ6Y1TnBmJ1/CT
-	 U9zCX1GyZOpcWCBLmVaFyJlnLZYe2506gYVV4SwBKHExsUSc9xBelJPfJNi57l/SNcw==
+	t=1796657805;
+	b=0x9avs/Kw+4b3Ee/jy8z2Ao4D9FJ7C8vDWau4HFdhWgszuTobtUi2wPH836uak6hQ5kQ
+	 fRKIaIEjGHwRrXjxIr41XEIBz3F4blby3SFCxTW7nM2k+bVbZi8uzD6QKYJGGvf/VMe5m
+	 Vcsb4ZavmI70zMYFOWVJH/i6df8YeTloG+dV2U4MdgZUKJjRuh2IsAiZx0KahxuP38QN5
+	 h/eIOApnK/MnhGdJC20H/JNf5404dj2LlNLRTp3I7qSGMIlKefnwIYiOyYbmS6dHr+DaG
+	 Vv0QgZ6VRpaSHAamAhdhu7e4Nts+5YJcPbnRdNnsgM28O4pIBmpFtWytyPgbEyeeuaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657805;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=2u8bIs7sD8ZkCfMjT7h5/+qSmcLcLqe5BkVuZPNZAVk=;
-	b=iDmHEqz7pm3KSroGqGCe8jCZaOIwwgnf3q02X2u1YCtfnLwhGiTLK+T0vyzD1JRCx51z
-	 pZu2myypQZAqxnzEngUVY3MYsz5G1DH+dORaMhc3876dkaaBArxfu+ZdbXKB6SRCCHNV+
-	 M5EsnMgP+CJK+kdqIjSR7+UYDsw6Mmy1cYHr2ocIR3nke7LzR3DZ5uxjT0zYQ1GhQIVhh
-	 Cn224/AvC8krz6+SRs0sOjJsMEB/WqHS+HefFPcuTfVLOxJQS9QTjnyekzEdXaPPR1NYf
-	 KI+W5dA5UQnvKI5b9w3Bc7fAx9BSN3uVICr1ZGVqIMhnHPL0lN9ud5REbjr/L9/eusw==
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References:
+	 MIME-Version:Content-Type;
+	bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+	b=pfPjubBK6xbwDoSXSRTltO8/ILkLYKyixmNs+OjSXK51jjteABUcQdXuo1LbkJQQ5RHR
+	 s3O0ZBT5KKaKQCbn/kdPIXmdbIXskceNvY0nIHfhldKmgBgkRVQ1lV2M01Y9VybFOR5VZ
+	 4YW8XbsjmZATv8EJ2h5Z5oV5W3cm96q2xhe+mLZ/NNduFfVLfykSju36ZqOLqfM+To/ho
+	 YzscwO1R5tfwM6svFP/CHITCejxFV/Gfi3zyFVOln0d58LVia9F9T2NYwxhsj8pdpDSx2
+	 X1Lbf+HmLwjrMDL4mmUps1gY6HZBvfUSJVRXVKrCSAhG/Tor4vDmZD3MZt1YuUxB5KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxPR02Bi;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGZ9C6OS;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4A9606A690
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4A9606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4EB606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4EB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxPR02Bi
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so2231321a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:36:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGZ9C6OS
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38190551625so4508753eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:36:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657792; x=1797262592; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2u8bIs7sD8ZkCfMjT7h5/+qSmcLcLqe5BkVuZPNZAVk=;
-        b=DxPR02BiruSZoBnwmYCWLDOSjU5DMFO75ZLB0pzSBCHrYL+vpydWEBQVlADoQ/dVwR
-         4I1MjbG9FqKr2oDqsnHyDFT1/rkWgqNvbjjyGDe7H5sKGZW9wLFKJk9Nno0oNyyQC2A5
-         voMfwXNc0xsXXJMo508KFUi71+8m3wZmWiglQQ9PWuufu8mAf5oYtfThJZ8bmI3WfvvC
-         n5k7emiIh3Rte2HS5xLQa6b/godiLFNO6c1HKJq6bV4tWPfleRieZs2VsYwC4YzOojPT
-         jxaDGAWytPPqXdM98uhC0iRGJPqF64ciUISugNYlpzhlecUZuQ/xeM++DrLhX4L+VHh8
-         3qYw==
+        d=gmail.com; s=20260707; t=1796657802; x=1797262602; darn=vger.kernel.org;
+        h=content-type:mime-version:references:message-id:date:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+        b=UGZ9C6OSCw7texUg8QiU66B4jN9699Pd/2kWI85zOa29qvsvca+ZrzDPO+GHs793UL
+         j2c19SRNEhaeR7j/jAENBK3rBuHGS5Q8O2+5QOhTDJuIz0YDd9fEahGQ6z5AAPgBhekG
+         JCQ6pouWOJSACER/fOWCxT6wcphoMIGUuU5h1ZOACHZ5CMYZZEpwOjBqPsoPnmGNLZ0U
+         F0r+tc8TjfERsdy1pgi0Eao7bdxJoCd3glP2y8tCdo7+LGeq9fxG+2DR+GufSbHQ7My8
+         m2Si5SCCRu9WK533LD8MbHxRREzdK+BVgEVRgPD1jsa0l3VwNNk8gOvRFqye2cUJ/005
+         K3wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657792; x=1797262592;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2u8bIs7sD8ZkCfMjT7h5/+qSmcLcLqe5BkVuZPNZAVk=;
-        b=kcblQ77pxmxgktRBPoNPJV0UcjRkQCsYv3DTvPqE+Hb9CIBq42R8GOH3te+40R//w/
-         Qgh4tf5UhX6gXMYlalL95wZqrWTSiHNO5oVQcz2Ix0KNG1lGr1iCLoGHL2QJi/IEaLAZ
-         Oi9k3CpU88QE65+jYW2HZkdz5OeRqUb2nkZzDg33Vx5hDbb795cUvw7GAsiLInUXBNnm
-         qSwfzCnF5TysAeoPzQVDJ0geHvVK9UYYt0VTOnf1l90pdBOoRpXEhGl9fP+OxmUwuGym
-         wevR8+rfvLo7Wj1OzqwCUU1coOjZE0FO5+KdhOJ8U9aQcuDyLlLQ0s/O+X+vlFM2G55c
-         j1Bg==
-X-Forwarded-Encrypted: i=1; AL+hErEH87bh7SpwHRicBUJLF9+oXbUJrSl3HCMYNU3j0GEqoKVowQooUoWFSWyu8L8UR34yuO2gPlgaq9BNkfw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0U6PphPSB/wG/7TZbancJ0cS/z9UPqVKeWbUJxl/djUXSbgDB
-	2zQAa7U9FDw5TquW0LiyXKJv4q0utZPX0PbVCA173dEQxm/YYoJA29zb
-X-Gm-Gg: AZFdTZfScnYA/OaTtWHqSQHl97HjzZkNeUnN1/QP2qTmlaEZH87iRti13Uad5kUaOw5
-	lCzCo+udLO20/otj5G8HTRDZqhmHDP4nnJw+F5nSSnIEehZk04OqGfnZ8gwRNQ4VBtsSf6g00Xl
-	4UeZUyXJ2qld1evYnBIcSLaLbvaHQcUjIiEjA9Jt6T/VsMtUEhalcVOG6GivdTbiY1Q8Sv3K3mE
-	C48E0MhgWjW8PdF+rzJNI6WgjtiWFZt3L2gT5S/vH12NCf8JFi9K6wU1OEkrHyYqYUIYynUc/cz
-	ZeNAZ+DCeneBrEq7jzZwu9KTTADlNTepVD5sRdmZegpx+2JZ4yntkJn0AKuDw2t/4q9T6UmXc8d
-	crKkEAKmDVQn3TGl405KB46UOZ9De3mYbWY6hrVGTdaJ6DIC++wE1B1OlrhYolD4JVetYRxURJp
-	hR3/8d+T+B9gO8UMyt/D+PSg5MCdfBKuoBj910JVxA2VSiO0KH6Ffbg0zS5dh+Qmfeq+WEB0gd/
-	PDaOpDK5TlNuFvCMIdlpGkYpdFO2NgchhROPC7kmF0qp8iilSgOzU1TtqkILB7ja4ZnPda4/msC
-	/9xFzSPMv0RAd+OgEKaPB6Mzf35XJkQ39nU0IvXp
-X-Received: by 2002:a17:90b:5690:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b5e061a0dfmr6227391a91.14.1796657791989;
-        Mon, 07 Dec 2026 07:36:31 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm18050281a91.0.2026.12.07.07.36.28
+        d=1e100.net; s=20260707; t=1796657802; x=1797262602;
+        h=content-type:mime-version:references:message-id:date:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zPr7T0qpz59lGSckzsoJuGtkdvOnNeNzbvC2YQ2l2ys=;
+        b=E2UO6Q1QhEiz1jP8m8qqvWTopvZNHIpEQTvknUv3J8jbWgiMdVaIluMK0W2O30SWv6
+         T0cl9MNwKRVAl+wmD1E2Cdn/Py0QXsoU7n3BZvR/qAKUyaEnp/L9JhzBw9XxDT7y0Vth
+         6ZizcH2Nraa1PrmOLByccRM0ZswVsLL5Hy+pFido0CHbM5vDrZHfwHi9JFT+QAFwpIxQ
+         +YtIgoTIeXe6wVPSEJRs6BXYiB9nqHXhRZkUpZlc9iX+pKRecSCbmd8cQ9j0m77yL05d
+         ZrTK4QOxlJo44dY0eOjSjkxkbc0SyFz1S7KiFYcqa8sCdq3e5hKCpK8VW1f98YYIJGFv
+         UErg==
+X-Forwarded-Encrypted: i=1; AL+hErGJWaYFuVMo9EjO+R510DPjvU6tva9F0l4QMFY5AigHExuvWElrApjTwKabvnT/vsJkNVXwHH5+msuymBc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjub5ELQnU6tpto0nPk+k7qMDUs15tYsZmxAZw42GnxGy4YYny
+	0wrjDZL7sGSFua1kLoFienSZJKB5kK/loxTEOwXN2Rf2B2oMGKbaVfMM
+X-Gm-Gg: AZFdTZdqaHhIv4byTDAo8IPIdEVHTP5vCdxRjkn5f4NrLECd6yT6W7mvR6vRkjpGOHY
+	HwUVvhLcSgXPmN5Vj+cOB6OVvu1rRdrUWt6H3AYYIhbuxmfWjz42O9D+/c/FsTk1kwN2ruto4oH
+	DZTyQpEc/C/bWgm1WkHdiNsQmZFtOezlkmVWlRwdsg2380IXqHVAjolgYHcvbi9gwjTvNsRVNPF
+	ZSwsE6EmLrEU+CJxENA3WCxz6fkQeHISfLzz+W9nv9UKLXTGGzSy5CTwuDdKTHCsbsbKxlvUpHy
+	O/Hjva9/LGVFmnfPqQ6WTiGPn8gmYOdbE8RgiDuQr3t6WWaIvKQmJH8D9grJZ0qXVbf9SBUsHU9
+	OKucdwkR0d6IwwiCFnJ9O7cmA18BBDUP8xrPt90fwlw6v8DKPibp0Be8M6I84PgmI355W58iO0m
+	90sLArnAZY0r5o/pKjD2m9+nX8/U21R1dcpWLw4r9XTedJRj3hL4PSSigVQpcQEvBGogJmc8IwF
+	4q+0HWWXFSTqwek6b5IolIA2Xyq5Z+eyzVQp7VqJQcF/0XQRDEe285rJOq37NU+glK5ySkkOY6F
+	xPZIps2L+otwWVAzTvdWdMwcAzg=
+X-Received: by 2002:a05:693c:62cf:b0:387:465a:8e77 with SMTP id 5a478bee46e88-3875218dc24mr10834863eec.16.1796657802232;
+        Mon, 07 Dec 2026 07:36:42 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm71205748eec.18.2026.12.07.07.36.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:36:31 -0800 (PST)
-Subject: [PATCH net] net: ethernet: mtk_eth_soc: Free netdevs when
- mtk_add_mac() fails
-From: Alex Guo <alexguo1023@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Mon, 07 Dec 2026 15:36:24 +0000
-Message-ID: <179665778498.1183099.8246812044237467973@gmail.com>
+        Mon, 07 Dec 2026 07:36:41 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hongfu Li <lihongfu@kylinos.cn>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+	Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Guillaume Morin <guillaume@morinfr.org>, Yang Shi <shy828301@gmail.com>, 
+	James Houghton <jthoughton@google.com>, Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+	Christian Brauner <brauner@kernel.org>, "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+	Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, Sashiko <sashiko-bot@kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH v2 11/35] mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Date: Mon, 07 Dec 2026 20:53:27 +0530
+Message-ID: <se09unbk.ritesh.list@gmail.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org> <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,77 +119,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-mtk_add_mac() allocates a net_device and returns -EPROBE_DEFER from
-of_get_ethdev_address() without freeing it, unlike its other error exits,
-which go through the free_netdev label. In addition, mtk_probe() jumps to
-err_deinit_hw when mtk_add_mac() fails, which is below err_free_dev, so
-the net_devices of MACs added by earlier loop iterations are never freed,
-and their netdevice notifiers are never unregistered. The notifier is
-embedded in the freed private area.
 
-This happens on every probe deferral, for example when the nvmem cell with
-the MAC address is not ready yet, and also on an allocation failure for a
-later MAC.
+++linuxppc-dev
+  ...will help if affected arch mailing lists are also put in cc please.
 
-Make the -EPROBE_DEFER exit use the free_netdev label, and clear
-eth->netdev[id] and eth->mac[id] there so that mtk_free_dev() does not
-free the device a second time. In mtk_probe(), jump to err_unreg_netdev on
-failure, which unregisters the notifiers of the MACs added so far and then
-frees them through err_free_dev. The later cleanup steps on that path are
-no-ops here because the ppe, mdio and dummy_dev are not set up yet.
+"David Hildenbrand (Arm)" <david@kernel.org> writes:
 
-Fixes: 1d6d537dc55d ("net: ethernet: mtk_eth_soc: handle probe deferral")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+> With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+> huge pages. If it ends up not reserving anything, it sets
+> hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+> the hugetlb CMA area exists.
+>
+> However, if the architecture does not support hugetlb CMA,
+> hugetlb_cma_reserve() only warns and returns, but leaves
+> hugetlb_cma_size as set by the command line.
+>
+> Consequently, we skip the boot-time allocation of gigantic huge pages,
+> which matters on architectures where gigantic huge pages are allocated at
+> boot, like powerpc with the hash MMU in an LPAR, where the firmware
+> provides 16G pages. Further, we disable demotion of small huge pages and
+> don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+> at all.
+>
+> This only affects architectures with gigantic huge pages but without
+> hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+> an LPAR.
+>
+> The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+> the other paths that don't reserve anything.
+>
+> This has low urgency, as it requires passing hugetlb_cma= on one of these
+> architectures. No need to CC stable.
+>
+> Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Similar fixes:
-  603ea5e7ffa7 net: ethernet: mtk_eth_soc: fix memory leak in error path  (mtk_probe() error labels fixed for a resource not released on failure)
-  8110437e5961 net: ethernet: mtk_eth_soc: fix resource leak in error path  (same driver, same class of leak)
-  The free_netdev label in mtk_add_mac() and err_unreg_netdev in mtk_probe() already exist for the other failures.
+Thanks! That explaination make sense.
+For Hash on LPAR the gigantic hugepages comes from firmware & DT.
+So, if someone passes hugetlb_cma= there, then we should ensure that if
+arch doesn't support it, we reset hugetlb_cma=0, otherwise the boot-time
+allocations of gigantic hugepages on that platform gets skipped.
 
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Feel free to add:
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 21abeccfe094..970fa4105a9c 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -4867,7 +4867,7 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 
- 	err = of_get_ethdev_address(mac->of_node, eth->netdev[id]);
- 	if (err == -EPROBE_DEFER)
--		return err;
-+		goto free_netdev;
- 
- 	if (err) {
- 		/* If the mac address is invalid, use random mac address */
-@@ -5026,6 +5026,8 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 
- free_netdev:
- 	free_netdev(eth->netdev[id]);
-+	eth->netdev[id] = NULL;
-+	eth->mac[id] = NULL;
- 	return err;
- }
- 
-@@ -5288,7 +5290,7 @@ static int mtk_probe(struct platform_device *pdev)
- 		err = mtk_add_mac(eth, mac_np);
- 		if (err) {
- 			of_node_put(mac_np);
--			goto err_deinit_hw;
-+			goto err_unreg_netdev;
- 		}
- 	}
- 
-@@ -5391,7 +5393,6 @@ static int mtk_probe(struct platform_device *pdev)
- 	mtk_mdio_cleanup(eth);
- err_free_dev:
- 	mtk_free_dev(eth);
--err_deinit_hw:
- 	mtk_hw_deinit(eth);
- err_wed_exit:
- 	mtk_wed_exit();
--- 
-2.43.0
 
