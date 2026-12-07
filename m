@@ -1,65 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660844;
-	b=bXtyD6JdldI4a3HVfsDcieAuB1/1KlIw8QR0aJkHh/Ky68mnSG8J8+O3TPg1jDKwUyJe
-	 283tvcc3SuwMpVjDKOWkpppBSrD52CKHwcnjsx066rh/b8vSbsnA30P1x1ov5kFOFA46u
-	 vAmpJD+0YnQeKqtkXelgRWl+BM4W9psVq/twaAJTy+cZ82G2V9SvIEWLrRlnUoTm+BwTV
-	 qDIVsYRTqnojuuNCi7Ztj8bj618vcxA2lW3PYaJ/jqVpVnFV6MVJRaZKZfdR5Nv/aaa3l
-	 R4ZDQ3dNDMSNyvO84lf8SszkU36eGtMMjAqA4oryt++7ciKnVQ5suysyH17URNdEthQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660844;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
-	 X-Zoho-AV-Stamp;
-	bh=LYAkBVwwrj4a5YQk0JPvksTjBJIZW+qWi87t41QQ50o=;
-	b=dTvKz7KblpOK3LMMQTF8fe8GEYPUsqag3Xq6jy2+y/X4tjAsfh2teAzlGqFzwiiv1cGN
-	 +OOFHEBzV8C9Cp8/6k6dAjAQjf4ANEWxpQpMk1QyPbqWA/usIaOZJMenzSYNMCVYBoo+z
-	 tHEwcAHjvS8n9+cm4U9zocLPjTeQWgE1meiSGl3gRndiqvqH9E9PQ8EjDKbKFq0yYPrxL
-	 Jp84lTHaTe8+FRwi5wGtVi4DjUsS8Iv1T8PH5wE7B5tBb6opmRe4YAXtxVG0YZBRQ7mDb
-	 +KlVqsS66zUY9gElH+hn1A/QQqTyD6VjI0/+TpcsbzsLWJZyV0806eXAo7vOidK/qEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="fO1Gh/aJ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796660919;
+	b=iY5AWP+VUJeQzQeJ+79EeIHlHrKXkKsn+QkGIsV191G4ysMGfmC/1XnLzlAJbXuFqxsh
+	 VKBsU9Z6H66BD7dUNN8I2vWQrB9ymPIoO41CiBWnCdr2SRTZ9+NuzgoEfw/fO7ya6bGKm
+	 Xa4r5kJ7L2nmsS0yxk1MQ5i7kG0jXFOQAGr/MY83sXglD0hdARvLM7ZVky9Oc3MBBOAKa
+	 uAhbDp3ZINVSXW0MXGsi0jMlT/HXO6cr+pVY7ev5TmrkUkPkvV5yYyb1gwekdiJzrX0h6
+	 XrqeaR51qY5WdMLveDtkLQoDJu0oSZDToMFc5bdYQiC7yzWkZh97ex/0cP+RRqG+jog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660919;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5zG+V4hb+gieeFLJoF2Ivvktrm8LIx0otURQCgDogX8=;
+	b=pVTCdk8Ogzs85HqAd0Enku9OosoRjqpQuHtCv92PWrpUnhZE4mreaQY6+0djt/Lw00NL
+	 fUg4gWriN4WsAQymhDf3w8Bk/pX54kA7w8owv+J76MW/0Nf/SfCKnCkhTqJ22azbvtC2E
+	 anXiu9QvArSydhht2wnjUqEzm3Jk2MX1r7L4YmQ9b4owDCc5/bIRQcX7NgqxE8K1s1TWc
+	 aoEPY0dlG/ZYh2mSeQVi+WydeqB0cVSC7b3OyhsfnjCP+I12o5pCizYtwR8MLYZOm4NY5
+	 ifiTo4DDmxibNEh5rGUMwMz4fEN0ruqxVcy2zDRjD30ZLg7j5/pVP5GYU+QEAqFYSYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FSQaki6z;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6ACA606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6ACA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA4A606A31D;
+	Mon,  7 Dec 2026 16:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=fO1Gh/aJ
-ARC-Seal: i=1; a=rsa-sha256; t=1796660825; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=gDxmZHkG3liM+fAvOQJc84MJrw7jHS/A6JKoD6H6txW2v27PEx12Jbl9zAGSAB5trKM/vWV4yiJ2o410vUjdNbQOdGHTDBgNzXr9bbIfLewA/t1obXWIXAw2lp646HMjWfee6OEiEjh/Pyo8YM84w6eEBUYXFU8Zl9PH3/mAdfY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796660825; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LYAkBVwwrj4a5YQk0JPvksTjBJIZW+qWi87t41QQ50o=; 
-	b=RtHvlguNZ/1A5BaD52fkwrAc8n2nkGc8tNm/ZSJI70MfUnEwv83lSdmgFyoaUEb/DicYG6BXISsPDKAqo7D4FZ3llyxJFv9AezAF/0xs/aYcKSt+upEKbEEyyiL94B6j+Me+oALThZe1CJOA2XZFXdAMr4199i7W8xy804mJkG0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
-	dmarc=pass header.from=<adrian.larumbe@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=fO1Gh/aJzO5Z1Dy3zDr/NKWcI/7CdZ17kUQc0iUVm+gj+8nbgvQBDOsroczPLFyd8eAiwVcWC6wAamdkGVYRTef6MpWe8BXL4IF10b45aXR0lZOZrUlzfXqO9RvCfKDbmMP5bEUZtwZ+WNn9YjKwGMtMXEJCA6bB2ArMQ0gc4RE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=LYAkBVwwrj4a5YQk0JPvksTjBJIZW+qWi87t41QQ50o=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796660824403921.6732371487268;
-	Mon, 7 Dec 2026 08:27:04 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:27:00 +0000
-From: Adrian Larumbe <adrian.larumbe@collabora.com>
-To: Haoming Gao <Naixumogu@whut.edu.cn>
-Cc: boris.brezillon@collabora.com, Steven Price <steven.price@arm.com>, 
-	Liviu Dudau <liviu.dudau@arm.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/panthor: Fix overflow in fdinfo engine time
- conversion
-Message-ID: <axbeSpToSyJpd6Xb@sobremesa>
-References: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FSQaki6z
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FUitJ2537201;
+	Mon, 7 Dec 2026 16:28:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=5zG+V4
+	hb+gieeFLJoF2Ivvktrm8LIx0otURQCgDogX8=; b=FSQaki6zMAxKwtYVl/dqJu
+	m34upsR7RAScK63vMj7QZhJGh6xGSi/4TIBY9Hi5K1bWe8IOJaRDzBXzrJ0UjuqZ
+	n4dyPLVcIke3d2lDykv81k5T4tII303AHfvINR73tqhrY/O4Y2sf12qxHl0UHlo7
+	eKTXiSdT++75eS4hnkpU7RmqrGR3XepBSeSfMi9ARchT+gNk9rMNqvNCAEFSEFnu
+	GwIam3ZHMKJ15yMygLfMGWb2jwvcA2lbk0Zig32gQqeZJ+/ocVmPbzqHcSj3XE8/
+	qeyEZG7heqTrq4BJws7kmvZfveFzDtbbceNl2qGGVcl6K3CIAzGQUVBfMr6Y9yKA
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1n5m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 16:28:27 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FYIZt2618802;
+	Mon, 7 Dec 2026 16:28:27 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpp5ah-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 16:28:27 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7GSQCt19596002
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 16:28:26 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 62DA65805A;
+	Mon,  7 Dec 2026 16:28:26 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9F05558054;
+	Mon,  7 Dec 2026 16:28:25 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.91.14])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 16:28:25 +0000 (GMT)
+Message-ID: <1cec199334d7e74cb8bfea78807a645c71275a20.camel@linux.ibm.com>
+Subject: Re: [RFC PATCH 8/8] ima: check the digest of every modsig signer
+ against the blacklist
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
+        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
+In-Reply-To: <20261127025912.1383750-9-bmeneg@redhat.com>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+	 <20261127025912.1383750-9-bmeneg@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 11:28:25 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,60 +96,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.651.51
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16deab cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=6UwJnhgSJ6NV1iK7:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22
+ a=20KFwNOVAAAA:8 a=5Hyw7Bh4U64kzcuag5IA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=ZXulRonScM0A:10
+X-Proofpoint-GUID: ChAMyjlNDT-TbRxRw3oBgDbkSxfN1udp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX3VqFXg87m04b
+ YQ2OYpmuM6ZLn1IRPE7l5eZngcoA0PmWOZX6A8/S9j7nkh28Lw5cK0QWmYFRPsFqoMzJSqqrRYS
+ lTdgLJ1dzOWHO8B8ZeLgI2kk7nexaHmCCpMSTk1bXPhirY+3bBhEAjZNFn4B8PEvqSXB+zdTryQ
+ ACjiRrn0s3MgObHf6ZgFn6QTUZbjKFUXsijieO1whnCYG4DCzyMv5sSk2Gyltxyx76V/iETuejO
+ sPkeRKvNQut3YSjHpAgsccDoGP/BQ9fcqgS32RxPL7oaMI/wX9hg/17UmAbjwytrD1ObEzm5+ta
+ 8jC3mjwpO/4aBvKKlAKs10aWeNKy23MsFQMSaUSuDtYL16mB1p5T49uHRuhwBJdoungAxZqmdvI
+ 0AUYsWRRdedtanERwu1x67+bRxbEcn9nHhvO/QRm2DjIUDBbuIvAZf8gqlHolN7iEzBw/Q+sKlL
+ y4ftBWA2DKrCJll7UBQ==
+X-Proofpoint-ORIG-GUID: ChAMyjlNDT-TbRxRw3oBgDbkSxfN1udp
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX05sJTygXLzMo
+ P71qXeXHrr961U9fMq34N7k8BSjdtmEN2H4k337JhlA4GoTlnipEZGznm7ucYZQeKgbLLACNc8B
+ D7+AeJ3TNmlTpm3/ltYU2S23vWgij0I=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070053
 
-Reviewed-by: Adrián Larumbe <adrian.larumbe@collabora.com>
+On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+> When checking the binary blacklist, traverse every signer content digest
+> appended to the file. If one digest fails (-EPERM), the content is deemed
+> blocked.
+>=20
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
-On 21.11.2026 23:27, Haoming Gao wrote:
-> The timestamp counter accumulates GPU ticks per DRM client. Multiplying
-> that counter by NSEC_PER_SEC in u64 can overflow before the division by
-> the timer frequency, even when the result in nanoseconds fits in u64.
-> 
-> On an RK3588 with a 24 MHz timer, drm-engine-panthor dropped from
-> 768569012750 ns to 422647638 ns between two reads of the same client's
-> fdinfo. The GPU cycle counter continued to advance.
-> 
-> Use mul_u64_u64_div_u64_roundup() to preserve the full product and keep
-> the existing rounding. The helper was checked against a 128-bit
-> reference on the board, including at the first wrap boundary.
-> 
-> Fixes: e16635d88fa0 ("drm/panthor: add DRM fdinfo support")
-> Signed-off-by: Haoming Gao <Naixumogu@whut.edu.cn>
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index dc8d0191aef4..39b827a9b9cc 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -8,6 +8,7 @@
->  #endif
->  
->  #include <linux/list.h>
-> +#include <linux/math64.h>
->  #include <linux/module.h>
->  #include <linux/of_platform.h>
->  #include <linux/pagemap.h>
-> @@ -1708,8 +1709,8 @@ static void panthor_gpu_show_fdinfo(struct panthor_device *ptdev,
->  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_TIMESTAMP) {
->  #ifdef CONFIG_ARM_ARCH_TIMER
->  		drm_printf(p, "drm-engine-panthor:\t%llu ns\n",
-> -			   DIV_ROUND_UP_ULL((pfile->stats.time * NSEC_PER_SEC),
-> -					    arch_timer_get_cntfrq()));
-> +			   mul_u64_u64_div_u64_roundup(pfile->stats.time, NSEC_PER_SEC,
-> +						       arch_timer_get_cntfrq()));
->  #endif
->  	}
->  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_CYCLES)
-> 
-> base-commit: 878c885830ef004a32e8974c4d1ae14e2ea30c5a
-> -- 
-> 2.43.0
+Thanks, Bruno.  It would be worthwhile to mention here in the patch descrip=
+tion
+that signatures based on pure ML-DSA without authenticated attributes are
+skipped, at least for now.
 
-Adrian Larumbe
+Mimi
