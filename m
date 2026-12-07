@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655068;
-	b=TsRtQoPIcz4cPC8k1bZYlEcgKXJC2W3xyC9zMOCnL8hQSTQw1CyTmW+jE/PRY99tWG/l
-	 rLMBDHGz9gnVaphINnzET6Tze4uajAY7YUoWk40lYhypL9A4ZA+OPb5PCIhxKQVh7fJDZ
-	 Jt5Yfzv49lZhQmiE6wSnh3Q7SvvuSkqJHTv4vRtdlktE7v7d+F/73OC7+cNbh79xKmnRz
-	 PKMkQ1pF+yJcO1gY0F/dCEXSGZlELPsZ8jPdQ4s6aSYaQpL8RF7PXK6a5S5i3WBtDexAB
-	 0au7+xCoTsmiWpdcw09fggJoNEYRdUHRAXF8WCnC2UYihB0aSaJnCSPpecGUfSpWTbQ==
+	t=1796655077;
+	b=gMFmY7A/cV873VUcb3ZYbGBt5CJHgoQv7h6P565xaJlUJA16XLLeZahLFZPrNDrCGJe9
+	 b/8sJjIWP6WVPLXFwy+B2ndlLM/Wk+oePk+8ix4Zt2p94JBuur/fu6r3wwQe+ywbxC3W5
+	 U27se2i/VyHtioVsAfv+0+gQpqgnzlmlb5lif+BH1uuBeAwbVvJSwxr2sTi5A9bm9lVgX
+	 Ej42xfLCrptBzXCpID/HDbIMl8/dZDRloR+t1byvcyy/JRXkRTtH6d26LenxyNMuyXaO9
+	 6IC29hiYZ4BhqBTX+RkKNu/0CTDtv4geH6X7HohWU5nDDsroLXgjCjqqG5UUQFWYlRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655068;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=D4gxc4yCFuJoSd2JqqVZjQFUm0HKQmKdGxN+9ulZ8Mk=;
-	b=qLTq4WUGuH0BPMvYaKaa95iHelhV/bJiWpvRtYN2QyRpmmGjjwSVsA7KJUKdQhL3nI8d
-	 Ip8zmDNnhhGBDsYtBDYEJqRXomkWJTsW5dBPpamr4IlZSgwJUzy7dEFuJAxq7d42c1ZOk
-	 J51qaxPQ8mm3FcFEaKWtGY5De1LDrdW/ItN9r8iWUJ2zupbzsu3aTRRNdSsPwDXhdwdGe
-	 FnkpYHplYDBLBaKgpP9z1MdnDiPaEYtqDuxp8a/2q9jBf294QT9VEgAWIP6QI3595bBcj
-	 U4/6hjxZx1q4AnAbyuhOzE+50THiuKYx67ajYPMpLhl0sbYq16A18qN3hGHlfQoR4Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655077;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=H5YbJhwIh5uLVLWRc3DNeSD5v3ZfQWRTdIOww/kRJ3o=;
+	b=OTALGmp/KTZEZy86bVAYH49Kz2S9TAF/BEF858sUNliMwOSK7fq3hQ0c7u7x38Er3+rH
+	 zTyr4iy+xRz3ZgaMcOvnLg7TI3Bxo2fOiftRKC+lYcVEcNilQryEaR4EfvOryDkTFesKP
+	 9mJs44hagAwwlg1BJHAQ0ZSXPgjo8+nsAsG6YVGWYLBj4h8jvZnEtPvqPPKZbobiheB2w
+	 sMFB7CfDIXrPOJjIhHDe3fRuiFhSoTYsleZvANPMYha5tucN6YNV1bxQxKBIcJF6URyN+
+	 OU+Y0MOeC/RAsR4qv1KrbxAkxPmBF6i1qFSNybAqQU5GThkhVkTtFfW2kYtINiWkVlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyQSofiE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF4C606A33E;
-	Mon,  7 Dec 2026 14:51:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyQSofiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203711F00A13;
-	Mon,  7 Dec 2026 14:51:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655068;
-	bh=D4gxc4yCFuJoSd2JqqVZjQFUm0HKQmKdGxN+9ulZ8Mk=;
-	h=Date:From:To:Cc:Subject;
-	b=TyQSofiEmqXMK3qklpbW5CNuKzziWCL8U4irwATGefcDi7EUwBFd+BPTiCTUzUuzA
-	 OHhiPusGfont2nxst3FPh7vomFKioWcpNP+dKusTvpk9snz06cmCUbA/QFrdYaDtRi
-	 E34LCNdeDjEo3JCXxOtNkXF6RVCZWnnOA3PauGa/7VBM2SbygPUANY87RU+Cxg9FPq
-	 WKNGScfOcPmahW+9Amc4cU+GJ0Gk8k/Os4FQ3sEsiSnkGcQWOYLm1RuG0fkNQrIm0j
-	 boEdl3T3Ag0D0jc48WtBU18uNRB1E4FV2r8WoI/tp5ouv6QnHh810yoePTF474QTmX
-	 70xqtDULjgEvg==
-Date: Mon, 7 Dec 2026 14:51:03 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Changyul Lee <lcy8047@gmail.com>, Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: linux-next: manual merge of the net-next tree with the net tree
-Message-ID: <axbH17Va-KXaONEb@sirena.org.uk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E414E606A33C;
+	Mon,  7 Dec 2026 14:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E414E606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xaYSe-000000007zN-1lab;
+	Mon, 07 Dec 2026 14:51:12 +0000
+Date: Mon, 7 Dec 2026 14:51:09 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: [PATCH v2 5/5] x86/dts: Add MaxLinear MxL25641-HDK-6 board
+Message-ID: <f917085e4c851b7dea272b4386697c25b648a117.1796654085.git.daniel@makrotopia.org>
+References: <cover.1796654085.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,112 +65,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ptVi2RUEcguSi4ls"
-Content-Disposition: inline
-
-
---ptVi2RUEcguSi4ls
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <cover.1796654085.git.daniel@makrotopia.org>
 
-Hi all,
+Add device trees for the Lightning Mountain SoC family, its two-core
+member URX641 and the MxL25641-HDK-6 reference board. They describe
+what is needed to reach a shell on the serial console: the CPUs, the
+local and I/O APIC, the HPET, the clock and reset controllers and the
+ASC UART.
 
-Today's linux-next merge of the net-next tree got a conflict in:
+The device trees are placed in arch/x86/boot/dts, where the dtbs,
+dtbs_check and dtbs_install targets of the top level Makefile find
+them.
 
-  drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+The e820 map of the vendor boot loader reports RAM above 4 GiB which
+the board lacks, so mem=4G has to be passed on the kernel command line.
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+v2:
+ - clocks and clock-names before interrupts in the ASC node, following
+   dts-coding-style.rst (found by Sashiko AI review)
+v1: https://lore.kernel.org/all/3e045651bcb25b2852aa8703e94fd55fb0ebec95.1796234065.git.daniel@makrotopia.org/
 
-between commits:
+ MAINTAINERS                                   |  1 +
+ arch/x86/boot/dts/Makefile                    |  2 +
+ arch/x86/boot/dts/maxlinear/Makefile          |  2 +
+ .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
+ .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
+ arch/x86/boot/dts/maxlinear/urx641.dtsi       | 13 +++
+ 6 files changed, 131 insertions(+)
+ create mode 100644 arch/x86/boot/dts/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+ create mode 100644 arch/x86/boot/dts/maxlinear/urx641.dtsi
 
-  570fa491b1092 ("net/mlx5e: Create IPsec flow counters once per SA")
-  e0fc6ed750039 ("net/mlx5e: Stop counting packets dropped by IPsec RX SA r=
-ules")
-
-=66rom the net tree and commits:
-
-  95a4108c07a8b ("net/mlx5e: ipsec: Move RX marker from ft_metadata to flow=
-_tag")
-  4559350e01867 ("net/mlx5e: ipsec: Block TC offload when IPsec is enabled")
-  94000ee4029bb ("net/mlx5e: Generalize TC <-> IPsec mutual exclusion")
-  a6e391baedf30 ("net/mlx5e: IPsec, Fix RX mapped ID leak when adding a rul=
-e fails")
-
-=66rom the net-next tree.  This is a little nasty, I'm not super confident
-in the fixup.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index df90ae327f23f,f5dd6320fc787..0000000000000
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@@ -2094,24 -2100,28 +2096,31 @@@ static int rx_add_rule(struct mlx5e_ips
-  	flow_act.crypto.type =3D MLX5_FLOW_CONTEXT_ENCRYPT_DECRYPT_TYPE_IPSEC;
-  	flow_act.crypto.obj_id =3D sa_entry->ipsec_obj_id;
-  	flow_act.flags |=3D FLOW_ACT_NO_APPEND;
- -	flow_act.action |=3D MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
- -			   MLX5_FLOW_CONTEXT_ACTION_COUNT;
- -	if (attrs->drop)
- +	/* Keep decrypting packets even when dropped, to allow ESN state
- +	 * updates.
- +	 */
- +	flow_act.action |=3D MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT;
- +	if (attrs->drop) {
-  		flow_act.action |=3D MLX5_FLOW_CONTEXT_ACTION_DROP;
- -	else
- -		flow_act.action |=3D MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
- -	if (!attrs->drop && rx !=3D ipsec->rx_esw) {
- -		spec->flow_context.flags |=3D FLOW_CONTEXT_HAS_TAG;
- -		spec->flow_context.flow_tag =3D
- -			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
- -				   MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC);
- +		rule =3D mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, NULL, 0);
- +	} else {
- +		struct mlx5_flow_destination dest[2];
- +
-++		if (rx !=3D ipsec->rx_esw) {
-++			spec->flow_context.flags |=3D FLOW_CONTEXT_HAS_TAG;
-++			spec->flow_context.flow_tag =3D
-++				FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-++					   MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC);
-++		}
-++
- +		flow_act.action |=3D MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
- +				   MLX5_FLOW_CONTEXT_ACTION_COUNT;
- +		dest[0].type =3D MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
- +		dest[0].ft =3D rx->ft.status;
- +		dest[1].type =3D MLX5_FLOW_DESTINATION_TYPE_COUNTER;
- +		dest[1].counter =3D sa_entry->fcs[MLX5_IPSEC_FC_RULE];
- +		rule =3D mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
-  	}
- -	dest[0].type =3D MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
- -	dest[0].ft =3D rx->ft.status;
- -	dest[1].type =3D MLX5_FLOW_DESTINATION_TYPE_COUNTER;
- -	dest[1].counter =3D counter;
- -	rule =3D mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
-  	if (IS_ERR(rule)) {
-  		err =3D PTR_ERR(rule);
-  		mlx5_core_err(mdev, "fail to add RX ipsec rule err=3D%d\n", err);
-
---ptVi2RUEcguSi4ls
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWx9YACgkQJNaLcl1U
-h9DTqgf+MNZ6ywDp00eZ6r0EWmyk5ZZRVaZN2/vP8v4UoBQvtLcXlUSZ9u1xPQ9K
-b5yXiCshXPwjpyyKHl8Ux0+yjtddBFIXsn7oqJRCOF+25Kcx2YdcQodMkcBRw1Xl
-7wPnIBbY8BulWex3IWvVJqHzmikb9XNezoQVMhYdwvBOt9tYCwW+J0bwlzmjIKFW
-0lc1MR8F/0TC474/5QtxmT4Hh+sa180PqVZlgoWyGFsLky62fEXm75QTaSxC0hqz
-XD1YbrSTpbIrtSsiYzHDm35Us+aCni2cQPxn/4o4UQli0fA73VD0KBXGOA+VOo0f
-4u0RihBbui9P6LQZ/rN0Vg6pcKReAw==
-=EMzw
------END PGP SIGNATURE-----
-
---ptVi2RUEcguSi4ls--
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0366c548f154e..a09d7ed1d32d0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16615,6 +16615,7 @@ MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
+ M:	Daniel Golle <daniel@makrotopia.org>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
++F:	arch/x86/boot/dts/maxlinear/
+ 
+ MAXLINEAR MXL862XX SWITCH DRIVER
+ M:	Daniel Golle <daniel@makrotopia.org>
+diff --git a/arch/x86/boot/dts/Makefile b/arch/x86/boot/dts/Makefile
+new file mode 100644
+index 0000000000000..d1ff013a06201
+--- /dev/null
++++ b/arch/x86/boot/dts/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0
++subdir-y += maxlinear
+diff --git a/arch/x86/boot/dts/maxlinear/Makefile b/arch/x86/boot/dts/maxlinear/Makefile
+new file mode 100644
+index 0000000000000..e4e8d079e4374
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0
++dtb-$(CONFIG_X86_MAXLINEAR_LGM) += mxl25641-hdk-6.dtb
+diff --git a/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+new file mode 100644
+index 0000000000000..c226dc99c28be
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++/*
++ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
++ */
++
++#include <dt-bindings/clock/intel,lgm-clk.h>
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			reg = <0x0>;
++		};
++
++		cpu1: cpu@2 {
++			device_type = "cpu";
++			reg = <0x2>;
++		};
++
++		cpu2: cpu@8 {
++			device_type = "cpu";
++			reg = <0x8>;
++		};
++
++		cpu3: cpu@a {
++			device_type = "cpu";
++			reg = <0xa>;
++		};
++	};
++
++	soc {
++		compatible = "simple-bus";
++		ranges;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		interrupt-parent = <&ioapic>;
++
++		rcu: reset-controller@e0000000 {
++			compatible = "intel,rcu-lgm";
++			reg = <0xe0000000 0x20000>;
++			#reset-cells = <2>;
++			intel,global-reset = <0x10 30>;
++		};
++
++		cgu: clock-controller@e0200000 {
++			compatible = "intel,cgu-lgm";
++			reg = <0xe0200000 0x33c>;
++			#clock-cells = <1>;
++		};
++
++		asc0: serial@e0a00000 {
++			compatible = "intel,lgm-asc";
++			reg = <0xe0a00000 0x1000>;
++			clocks = <&cgu LGM_CLK_NOC4>, <&cgu LGM_GCLK_ASC0>;
++			clock-names = "freq", "asc";
++			interrupts = <128 1>;
++
++			status = "disabled";
++		};
++
++		ioapic: interrupt-controller@fec00000 {
++			compatible = "intel,ce4100-ioapic";
++			reg = <0xfec00000 0x1000>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		hpet: timer@fed00000 {
++			compatible = "intel,ce4100-hpet";
++			reg = <0xfed00000 0x400>;
++		};
++
++		lapic: interrupt-controller@fee00000 {
++			compatible = "intel,ce4100-lapic";
++			reg = <0xfee00000 0x1000>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			intel,virtual-wire-mode;
++		};
++	};
++};
+diff --git a/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+new file mode 100644
+index 0000000000000..16be62aa28357
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++/*
++ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
++ */
++
++/dts-v1/;
++
++#include "urx641.dtsi"
++
++/ {
++	model = "MaxLinear MxL25641-HDK-6";
++	compatible = "maxlinear,mxl25641-hdk-6", "maxlinear,urx641",
++		     "intel,lgm";
++
++	aliases {
++		serial0 = &asc0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++};
++
++&asc0 {
++	status = "okay";
++};
+diff --git a/arch/x86/boot/dts/maxlinear/urx641.dtsi b/arch/x86/boot/dts/maxlinear/urx641.dtsi
+new file mode 100644
+index 0000000000000..9897e1fdbc2d8
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/urx641.dtsi
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++/*
++ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
++ */
++
++#include "lightning-mountain.dtsi"
++
++/ {
++	cpus {
++		/delete-node/ cpu@8;
++		/delete-node/ cpu@a;
++	};
++};
+-- 
+2.56.1
