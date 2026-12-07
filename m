@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659911;
-	b=mwkpnb60k22CRWW8k4DGj+nMYhySUxxTf5kYblf1sS4XGaF/B00cJzQqzMdDGi2L7ni+
-	 2tCVGQO7/Yn2w+4C0RSsutq1Pk61UIPO7N9WJJDqpqqvMQhA/XBlkt4qmvfKNmM7H8UXQ
-	 Z3XLyVTC6GOKZRwAgEMffxd4RT4+18TsBcfKBZ50DfGpRcCoHwiJlEV5+KA03o0rNB5ep
-	 FILUusbhH0z+bnkQ1mGVEj+UTvwF/n9GxvvNj7smIcHnphKsPw7HwCR7uGem0B2vmYw79
-	 smnIvaC70KTXs07OZmZ87FVAX83Wi5235Xc5nTD+xGA9wG/ak99DF+v0JH5Pi1lYxrg==
+	t=1796659916;
+	b=MVCdgkoZTQmTRblPwjkHWIRyVRptAtd9xJ/gmmtzB/uf5pNy2H+o/4OHtufLZ4+SZjX5
+	 k4AfkOna58ON8kYKf368xo3RSkqLxm+KVh0bE4XT3msshNhCiYRMdsS16+7uHzI6RV7tT
+	 X6h2wE6hhvirGgaKdp5LfCn5G4DJ4HVjhmHuMesRf6FaeHFmd4REpEP4CC8q7dzBVo/J8
+	 XxC+b9KbsUbT4ujPzfzupH8f6LFrZNN8u4gtxXGKtI8cvvPaAVlVb0dIIFIzH2fIQx1dn
+	 piX3wIcxnvPCc1nzSlnIvtNzjO7zgHk934k4U1xTDffE6eg1c9IrP+hNDBlXdApxOZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=KQODMRJcgReFMpPrc3PPRpDJiwvDSE4KxCxqJhepydA=;
-	b=u+563urn9LX5LlD5NDyxUDdzpdh2rCIY9fYkSuD6ZJsAya20LW4pRWEeQpQX4Pjb5sl4
-	 Qk8dGpkBGuku5W02G/FxmIhHsS0DTjN/WizMmOX0i92P+qnPMjWe2j/jZcwi4q2NDVVCr
-	 B/t9hd7va2RScj3LIKOskOdPPLYdUg0nGC0hYRFaMudYuz6qNA5Fkc7RAOJV6raLjjVeZ
-	 9bwCFjb1iONwm1y+m26yVBufVQmPUjSQjCWcTkPbZplvompvfCvp4IoeWXWckxpGtF33Q
-	 iKV1+k9Go73hF3Q/uBNLH/kTMSQ+OkqB0E41Sx6N6dWs0ztZi71yXK75L9UGUsPInKA==
+	bh=KpfcUAdRui6L3+VV3U9T5nDsSCR8syzuBLzqPAtYSB4=;
+	b=d+uautx9baghTL+ffYTyxHp4QHGXSy+Bu69BCmCv1Tybp62CCPefPltDJafzbNj+gGsJ
+	 r6mkEeWatm6oxJigYH+1rOkzANimVRTK2bDjF0+MoOh9JKBhrg/q91xNOBquQRGHshx5e
+	 nZE68scuXNG1hWHfCs5oLKdLeZsf3pHgFXxGsxyy+ttfefBDlZEnkjbuxsIw8vtJktFiL
+	 +6XgbUB0zV7lQiHCqpX7XTCepJMQvncRa6QomeazWu124TqFq6g4G10H8K2vVXTHYLz4/
+	 l5X/41zoXfz2ruWz12EfHB3WmV3zahPVLGLuB96XwRVNV47OgrH3Yo4u+VARB9ViRlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="fRNd/uJh";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=GC+EErzZ;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E03606E485
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:11:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E03606E485
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0C4606FC67
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0C4606FC67
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fRNd/uJh
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2081273f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:11:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=GC+EErzZ
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso39259575e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796659909; x=1797264709; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796659915; x=1797264715; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KQODMRJcgReFMpPrc3PPRpDJiwvDSE4KxCxqJhepydA=;
-        b=fRNd/uJhGv2fB/hKayyaPIjTgSZ2v4zC4yq4ms2kPLY0QsbpSGeDvFeQD16gcH2oWZ
-         WlEwHwmRKOVK40fv/SwL1uuUpCIP5JJgQ/ME0tBNbN8uH8wj1+nnZyWmcCX7gYeyOK6s
-         a3R98LUUdPm0onnX1drAA0raXzMUxNKuFOqNKAkM54gXYpXG+tYG+DqpQrFBXPIGxpqz
-         lhsi04uWse12jYxbbwgJ3/P592gir7uv0avo/6GJDtlY208PEF3GQEPjvyP3n4kdU8w4
-         X9Tq2+JTXj42FLBI6YtkwxLwp1LvSf26CacQQhD9hwcy2tX1kYGN9SytbYz4PJkCBSHd
-         kr2g==
+        bh=KpfcUAdRui6L3+VV3U9T5nDsSCR8syzuBLzqPAtYSB4=;
+        b=GC+EErzZht6YJ9pWRG3Wxg/09mwnLafnkXCIdVeKqnrE2n4uGWANDCH862oc2PG3SU
+         eVuwrqOxZyzBj5e/DZIHDyA5DOLTicO7K3/DRG/M51n19riRdQon0mhaJkLXqRHafdKI
+         GLehaG1Z8qiWLQCRTCud5B3mlWmTow0+5U+5FGDCxtI+8648WfwjwqtVAM8rz2x9DQhB
+         iYZ6OXIUsy+JHx3k5Lm2ueEY+lxcNVCjb9nWosYG3v3ETX8TpaUA3/cwkZZC9LdYJR/o
+         9dXFqt+00Gxm6OXR1noZ0ILCmp82l6sXSmbXygFuGpij99adIjIdNwIzlYFYG4Fb6lLQ
+         nIPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659909; x=1797264709;
+        d=1e100.net; s=20260707; t=1796659915; x=1797264715;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KQODMRJcgReFMpPrc3PPRpDJiwvDSE4KxCxqJhepydA=;
-        b=KjamYPRuL3DxHL1yt5Yq4iGRmBhKY3xujjBlUireA56N3B1xnlMNbv6f4YdvULDbwF
-         xhSf8ixWXeyPCrFAXyUILwrRuFgWd/ZaN5abHFi7/NDFtVn0ODcODmC1R5qXTZDgg3bu
-         3yTvefl8sjyC2GjAl0wLGbUeVcdBx6xbPxLxB8N48ssTrY+VOkENoxCnUXVSLKPUbO+4
-         d7TT9lfgXp8nx+6NMc4a+6Xpu2CzEMepSZ7w6BREAvfbPUIWnEDAZ+u1VGP4cj4KRbVY
-         a0vBbnp28jRCI6YXAe0J9um5vWro/UY0cGUoQr8p0X73AIQBchCt51NDrWN6fDIR5mvL
-         d8Bw==
-X-Forwarded-Encrypted: i=1; AL+hErEUajp0V1fNlsD1TBCgw0Cz0CuICqiNn77ckFaqpREPZIPUAD2m4btWqy6BXRSryO505mW3QF8JvL/boOk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GH/92/Pap6gPtz1iSK1udr+nTFU2MdSRizuKT1rq8FqCkhp82
-	547xMDXSszByI0yOh2/brtDpoheY/Ys6bUF3E26aubbFuLiluvaQ8PNCCuQrUevH/ZI=
-X-Gm-Gg: AZFdTZfnbVpr08VRYSVtz66hcqVMjDwwawOx+Jxmb1cHjA0S9bs79iOQvVMMm1uBt1w
-	8EzuZtpIjFg1Nxv5+Hwjaak+G6BRmBDEnWigmO5AUNeMHnngBhloH/N+V1BMECEKjNwdoT7uFdD
-	ef55SsZiJcrj/aZJADcL/WbINX1y5WDN3RiuJTgrPRtojNeL18OUyoVrxNJHGzeXZFhVMaIhRzm
-	Xt1Alwbw3vIuSo4A+tP1/63c/3Bqw70qWvlD3nH1PcU2JL04ecgc3Mf6v7cHTOEgLOwG9p1SjaG
-	WCKbkJ6+f4zlZ+ksaniqbNx55ZtZiyXuHg9rWTQOjaWQ9fzblkBm5dN8F2sQv+C1tHLSnOyZVCN
-	7kPEV+HF6YX9FIHDlIFlYlKNtbu7NXyJBiqeld0h49MX3768XaD7jl5CLJZrv8r9EG68M1j3BKH
-	m0bwzz5+4tZtbVuvzYyyEMZyg+n9RRSpEuow8iQdOjzVclZ0afG632QQHEKt5hqJQ6CBSMFIjyF
-	8nvqzxxzaa1eKaGthijbwTKgL8+iFTH3iGidCG22nqPq94/KxB+KGccfX24im6Pk6kbnxqMciA0
-	+rW+QA3aFZ2ndqiMW8Lk2RJmUGKS6c9g1IKrcuhimghaD1rapfA=
-X-Received: by 2002:a05:600c:3556:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bbeb8cb001mr228153665e9.16.1796659909535;
-        Mon, 07 Dec 2026 08:11:49 -0800 (PST)
+        bh=KpfcUAdRui6L3+VV3U9T5nDsSCR8syzuBLzqPAtYSB4=;
+        b=a5yXhivo8GdXk2Reik9K1tXT44dbLCj9DA1JUkbkevb9E4iYmSAj3/M2JkIjEeL5r6
+         LUv/nDxxeH69jHkgE+0C7/UTnhfh+NqPiqNAkLtqVmJ/8n7i0Fp9622NuRhrgUmc4ft/
+         tykdSSv3W0iII4xHtSbX7lI0t+TsjwjRQjZ2SxuJ5t+RW/GzxNSnf26y8fpFA4QlpJ3E
+         bA6u7KCoWnO1mydGyfhg+Oag1ah2+18rhpPggyOu7s0kl9GRerxOXdRoJnkMcjOWB331
+         GxyKl9nt3eUB8gDrE+ZcwO45YwL76O5n/KG/AiWtU/89STDs54Mjo7AmluU8wLpMcBTt
+         3Z/w==
+X-Forwarded-Encrypted: i=1; AL+hErHKnrhgwuKLxQE3gAEZPqVnh4BYTjG1RnR4AE6m3/61EalebKpkiK6fZ0hNq1tZn53OGEkywJ+9Jk89N9A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+t2ZYhjyl+fgeZSPC5sHM74zkGr17KcadJMDpUiU5tmg8UoCPN
+	KI5LN5LnBCXAsVGTA2Sy9BHPtJ9VvnHPj6iP4kjORkKIxP+pPaP2VmjBb4HfPC8cpV4=
+X-Gm-Gg: AZFdTZcvy469DDNW4nsp0iW1+i3iVU2CuF0qrcSXwwNndqpgiWZofQQDD5BumTwgJRB
+	cJX6YNF9ZuQdx8nxbPupvlPp33s/jW6zaGedOcrePKxtdaxcBZppFjJ5hJoLlwy48gOE4cMlpyB
+	lh+YNYxndRLpmgtNe4amnrHyzfUXipfiNeViheX3MS+mM1vW+XieqdW6ztD7V1zmWALJw4TeExK
+	DFtO/cDKC0kYKuzwpFIz+B/oWVgym3fivxAWkrWWXvSlwWNsR7XWG7j7VVBw1CUAUQEGnbkvCfF
+	5lY7sltGTuruRxVp/zVNxhbyDxEUOY9ZT5MsIOrfNKO3unc2DORMUFgEM7vsAgrRXOhvGLNVsO8
+	DayCe6Iz4Mz4de4V0Hl5mxx9Z9UaXJ+QbBjo5Va4XrbWcTI6lts+os1+U9B+xuupWLSt/0gaglt
+	oVs5xXyBB1poe9pqOQvU5g7EFqnIfqq8ArUdRWq/yEul8Ndj2Ouf2coEtSpeg+HZdhBA7u69/ja
+	eJ04a+lltsIYxoyW6n7y3wecFSE3tPv14VDAlmDAOqe4ghDJ3/NriojP2VLm9baFM7Ou7pPRtMV
+	HfP9PVcmPMMBiY9ZXGkv/JtVk8YQQj9vgATNpQbWYY/mFTKqCO7tTJBZSw==
+X-Received: by 2002:a05:600c:4743:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bbeb851326mr219818365e9.4.1796659914768;
+        Mon, 07 Dec 2026 08:11:54 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:11:49 -0800 (PST)
+        Mon, 07 Dec 2026 08:11:53 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Mon, 07 Dec 2026 17:10:49 +0100
-Subject: [PATCH v5 05/11] drm/meson: handle primary plane zpos allocation
- failure
+Date: Mon, 07 Dec 2026 17:10:53 +0100
+Subject: [PATCH v5 09/11] drm/meson: release canvas slots after stopping
+ scanout
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-meson-g12a-osd2-v5-5-b51b88720aa7@baylibre.com>
+Message-Id: <20261207-meson-g12a-osd2-v5-9-b51b88720aa7@baylibre.com>
 References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
 In-Reply-To: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -113,42 +113,51 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=1177;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=1407;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=gND3t8pfaHVfpUuWaJgIkCLNv/60/yjZBR1qvIynMH4=;
- b=vCnZFCUUH5Ka0ax3qKn+c9O6jVnGI82mYg1jQCus91fns0eAivaHpz5g63eJMn8ys1NIe1EQ+
- PGjn1A5a35yDKywJbu4vy94OwKCb9BzhBqi7IMyuRfzgzLCQXtvOzWC
+ bh=3cnk9QgDuSF90lCJZftr/I0Mmpa23Uj4NdJfw8zpE4g=;
+ b=ggHQGrX2txQPWfZ/n8VaGFQn83d+sPN0Xw9G3j+xVYNu90D2g9ohYDOEzxPkx9gGnXdNAFxCY
+ u5QeTgauxtTDghkomH/if8UPSkl7zV2MUXQg0F8OEC2/QnT2rXJDBoR
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 
-Return the allocation error and clean up the primary plane if its zpos
-property cannot be created. Otherwise probe succeeds without the property
-that describes the plane's fixed stacking order.
+The vblank handler programs canvas descriptors while scanout is active.
+Keep the slots reserved until shutdown has disabled the planes and
+free_irq() has drained the handler.
 
-Fixes: fd311d880c76 ("drm/meson: Add zpos immutable property to planes")
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Fixes: 66cae477c380 ("drm/meson: Use optional canvas provider")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_plane.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/meson/meson_drv.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index f4bb94927409..224b8936135a 100644
---- a/drivers/gpu/drm/meson/meson_plane.c
-+++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -590,7 +590,11 @@ int meson_plane_create(struct meson_drm *priv)
- 	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index 0f1552cd1875..8ca096d7c2b8 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -490,6 +490,11 @@ static void meson_drv_unbind(struct device *dev)
+ 	struct meson_drm *priv = dev_get_drvdata(dev);
+ 	struct drm_device *drm = priv->drm;
  
- 	/* For now, OSD Primary plane is always on the front */
--	drm_plane_create_zpos_immutable_property(plane, 1);
-+	ret = drm_plane_create_zpos_immutable_property(plane, 1);
-+	if (ret) {
-+		drm_plane_cleanup(plane);
-+		return ret;
-+	}
++	drm_dev_unregister(drm);
++	drm_kms_helper_poll_fini(drm);
++	drm_atomic_helper_shutdown(drm);
++	free_irq(priv->vsync_irq, drm);
++
+ 	if (priv->canvas) {
+ 		meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
+ 		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_0);
+@@ -497,10 +502,6 @@ static void meson_drv_unbind(struct device *dev)
+ 		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_2);
+ 	}
  
- 	ret = drm_plane_create_blend_mode_property(plane, blend_modes);
- 	if (ret)
+-	drm_dev_unregister(drm);
+-	drm_kms_helper_poll_fini(drm);
+-	drm_atomic_helper_shutdown(drm);
+-	free_irq(priv->vsync_irq, drm);
+ 	drm_dev_put(drm);
+ 
+ 	meson_encoder_dsi_remove(priv);
 
 -- 
 2.34.1
