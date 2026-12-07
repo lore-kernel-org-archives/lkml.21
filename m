@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618075;
-	b=jhjjRYw1VnFJjB9IDsmJTaobDmZ/dYBs5kEbsUoFQQNYT6rLgyG5nw7fvVvc99SoblYL
-	 bjQSybvQq51WBq8QFFfS/XVRVnMjz9BnJtvcx5zHA7AanSuEHIWZBjjnWfk0fEwzML/Dj
-	 a9x+0jFCYxFu1m3TSYwqMPt/IopKAR4LrKf36/20dF/4DoLb4DsH5582UiOqjPP1De7ER
-	 9K0kovIfql/vqlYFGCq7wax66rLYpu1YInEjAtUDExStH8idCBRKFVasNz2N+Em+aSOL9
-	 SXj+j8cEzoDTy1tIaUFOqkbtlOQ8EuRxLCkiW1GcXdpvdVDwrLfMhRCiNWKCG4RntBA==
+	t=1796618082;
+	b=ZL0+o1lMzf9EtBlMpF9Mqgqj5EYwvOd4wwxXgEblxSRWaDZeE0PZVSC3okFGifBuifSD
+	 8gkbofjqFVnT6KCNF0gGQ5kWhZH80ZDKJRS65ZnK5hLsBhbMkPNwrnzMO/pJGYjH0FivC
+	 1mAxQzCpb0u22nPf0G7BJZDMHIvhwuRaq9Y+/pQ1EI4r/83hi82s6ypZJFsbZuQmsKmC1
+	 nN4U+NZH8izxQB7+iqqV+3jwIjRZ/urIcptyAtmLqHu4aBzrI0Qd7wqRBbCxyNQPXjL2Y
+	 6MgBRkYuHIGlPj58lcQ+c89W3jR0g/keZEQvkBZO7OUp5Ia+PhiBU4QLcFMAsRxKSow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=UqU8Hr/c9z18YsETnl/UUT6nY2n9uoVMpQ5EjX2Niu4=;
-	b=Fbd90rXkuYUaS9r6asbCcwh2NDYDwqmV6F20gMdLJ4lWb4kj2fC7q+V5JbbKl2qhN2Xz
-	 GrfA6al1sAmB8XJPwTxNI6h3QkxTbX8rMHQ2eWQ6ROMZWeY5NJ3ldcmHtydUNdugDKNhn
-	 7gEJXaFaKvwaIwLDmw03fFDG2z5nGo3G8xH6Rl8AdxadyE50hyDQa2voIBTuCAXTI/eqy
-	 ZAgd546ja0/0YCf6+yOaTkBPcrET/0eKGvNnmQX8QtdFvSuAjbRMVOR5rMRyWai8dKp5M
-	 XiLJJQwGiAhZN6Zvoeei2RqzXH1Fanio1jR4aJp9AFB23H1M/ACFZuOFqpUg74xVk0g==
+	bh=cjYTo+m+3fGQz6Bn1tF0m2uWEDvxsN2M5+TMGxdp4lM=;
+	b=NCNAnmiqFZzBM/E+9R5ICuvZtSCr71F1Q6qXpWSyA8had8qL8nXmsjWvVreB+/3Ld8iF
+	 /p/fnXESF549AZJwDovdzCtid+FzDEXp8oLkLaGuZXnMBS+6P+maidR/zzDgrgcUvEJ/u
+	 8UdHZgTX/FOtaLLbmlk9DKz4oyyIGbRUH4XL4gjteTNDzZwEHTbuznGGEGllWQZEu5xXy
+	 5rXLZk+bVXCYtSnkLCp+0IHzt5G1MiM5EdgUs1FwtOrBC04GploOsXHag33Ugc1OByAk4
+	 5KdNWLZAeilw2VwLdNjEODs/Oz3mGcT4FL4Qr1CYXK3qXQdyNaxR0+4ImyRx61jqD3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jmvm5qpM;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p5sES5fy;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77C7606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77C7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7393F606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7393F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jmvm5qpM
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5e46459so3585468c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:34:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p5sES5fy
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869accaac2so2637248eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618074; x=1797222874; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618081; x=1797222881; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UqU8Hr/c9z18YsETnl/UUT6nY2n9uoVMpQ5EjX2Niu4=;
-        b=Jmvm5qpMG2KzO/y6d9Q/ltJsAJ0Gf85sn+VQ/5Pdaroqym40eDrXpNRQie8G1X5Axy
-         mqN6mj3g8BJh2Ek5bWYHiN7z6aQN+/Y9wLNwHIhP21Pq2h5WpK6seSQsa3K8nLybZW6r
-         yNUzW5k5XlNUPTea/O8MvIcorY2ApTKX6TAUOhwasK+MT7oesBHUp+AkCo7C2plF2q0M
-         6CJValZouil0awLi3oN0sjaB7UK2vO5ZjAZw6BEvWTqZ16jXy/N0eYwQs31ZvNemFS2B
-         k+UDgvpsAqgrm65GM5D+qP4nnzAlDsHhvd5gQVhT3lfILwfEXfKirPDT7hfvqr2OzgL/
-         CqfA==
+        bh=cjYTo+m+3fGQz6Bn1tF0m2uWEDvxsN2M5+TMGxdp4lM=;
+        b=p5sES5fyMaQHgaMpz+ddvvVobAw5FQOVZYlJtR/5BA8HSuoiqCooIRA/QJn9ghB23A
+         zCnPe/0E2+HuYHoo8MmlRaVAO+KRrCb48yL3bKsHalVELjUXRaPfl7TaljAhAxMryMaG
+         jcA5M93z7OiDOqqAuRfNriw1AMStM+98OLRd6oEgSqeQvzRiFE5aq/jMkC+GDdqa4thE
+         sU/SIb8+kclGNWEmCdGA2HVpdLqxBjUg3uZ3Gl6NRLG/Hbw1RB0vuD4dCJ5BRb19PxEw
+         yq2H0oQDt2qg2dKb3mLDMoxY59/Goz4roJ1AdBdM2mgDmkDepxYTLCZULy/i52XBnNid
+         clxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618074; x=1797222874;
+        d=1e100.net; s=20260707; t=1796618081; x=1797222881;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UqU8Hr/c9z18YsETnl/UUT6nY2n9uoVMpQ5EjX2Niu4=;
-        b=gGTcr7QoKlFJ5dnBR24BWF/TqTKZJB0qFbeYvWYJkMpuRwLi16znlZhoVijakWy13D
-         WZvCdQYrp5aWUWbhQCcPkZjhPlQoPIBId1pGE1KLr2kTir5Ssa28j/IEKLoF2EUW6W3V
-         ZbQ/SEbnAbM5Q+kWKzSJEt4hzvbHZeg0hLVnSvX8L/fEEj/KjX2s8wvzrW7suNneq366
-         jTd6Y0oKp2nRl0w+6r7Go9kRstuGBWWgmXRpyS4BvUIHbsBv6zcfTHGnbjnMAAkCf+MH
-         rZZU12taeWxh06GiwgHOSHrzo/fN38Rg2xajNq8toaAVCbn5ZZ2U5HfQrcnKPGS8QkKc
-         YpEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUBaiGfvqro8bsBCWXhY46+GzqL5xgin2FeDtSEmOzJGOiAEIYEL0TKX30OK+dR7rQWz8+9HQbXZdEUjE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CFoloqdjHxpHgc7W4NTCAo7ocLlIyu/9Mtw9j3QbZx3e1sCo2
-	muHK1TTs6YC3iU81F332Bpoz6rMNEdXetqB9xpZ+fVnTVqwLu8ga5y2eo5e6c57VXvjypJin7dF
-	xQw9mEQr++g==
-X-Received: from dlec7-n2.prod.google.com ([2002:a05:701b:4287:20b0:1b5:df43:df43])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ccca:20b0:14a:d8fe:3390
- with SMTP id a92af1059eb24-1b5d7258d2emr9611177c88.32.1796618073782; Sun, 06
- Dec 2026 20:34:33 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:33:03 -0800
+        bh=cjYTo+m+3fGQz6Bn1tF0m2uWEDvxsN2M5+TMGxdp4lM=;
+        b=EBA69o6Gt/nK/Km01f5cQCLa6RkzOrnPUyKe9yUHFsqP+sdnWES6g/P3sfg5fLIHhg
+         ryJykVI7rJM0AWn73fjr9lvisf2LafE+/gaZpA7vKeqZESUvBcgE/vWRiL6CUM2ZFKzX
+         6GO/u6empdKCF5s9/PfMwwy3wrWOIM7iEOZtZeR4nFnzVM73gfXN/TD/+mLOHWY2oV2B
+         SyTozb4lI3PyQiTfcwJTZkx2yimsA8mv6OMxyXp1hGIXdBrmf8IvWIarxcFxGXRcMxlO
+         SXGCHY/BN2L+3bGC4l06OCCzmxjhr8Vm/OX1AxOLknqu13S9DCj8b7+Gbev5oduggOr2
+         EZHA==
+X-Forwarded-Encrypted: i=1; AL+hErHVTgspj1/AdEIWjGrJaT+rNKUdPw2zD0yMQneXfVZ5sRotj03F2VMvI7B/HdHPe8vHTiJzHsFpkpTnofY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHT1C9Y+AeYVf8udNyc3DuHBkxvY6XHttN50hPQPYHC1y3itZdf
+	uSIBr3W6Fn8CEJT0KajxtFyJwhPhPbr/6YzTdVoI0M4Mcsg2xek3pDZbS0kSJ1G8JO8tEt9mixZ
+	eUOALb7cSJA==
+X-Received: from dyjt21.prod.google.com ([2002:a05:7300:7b15:b0:369:fbca:f649])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:b05:b0:36a:79cd:12df
+ with SMTP id 5a478bee46e88-387520f03fcmr8576279eec.9.1796618080341; Sun, 06
+ Dec 2026 20:34:40 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:33:05 -0800
 In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043316.1158103-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-21-irogers@google.com>
-Subject: [PATCH v4 20/32] perf parse-events: Decode metric-id terms when
- adding events
+Message-ID: <20261207043316.1158103-23-irogers@google.com>
+Subject: [PATCH v4 22/32] perf pmu: Add perf_pmu__for_each_name_from_config()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,436 +91,188 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Metric events are parsed from an event string where the identifier from
-the metric expression is passed as a metric-id term. As characters such
-as '@' and ',' can't appear in a term value the metricgroup code encodes
-them and, after parsing, walked the parsed evlist replacing each evsel's
-metric_id with its decoded version.
+perf_pmu__name_from_config() returns the first event alias of a PMU
+whose parsed config matches, ignoring the perf_event_attr type. So a
+legacy hardware event alias can be returned for a raw config of the
+same value, only one of possibly several names is found, and the names
+of legacy events whose aliases were replaced by sysfs or json events of
+the same name can't be found.
 
-Move the encoding and decoding to parse-events.c, adding
-parse_events__encode_metric_id() for the metricgroup code, and store the
-decoded metric-id on the evsel when it is created in __add_event(). This
-avoids rewriting the metric_id of evsels after parsing, leaving
-metricgroup with only the replacement of the evsel names of metric
-events by friendlier versions of the metric-id. While moving the
-decoding, fix the out of bounds check on the encoded character index
-and return -EINVAL for a bad encoding.
+Add perf_pmu__for_each_name_from_config() that calls a callback for
+each event name of a PMU whose encoding has a given type and config,
+ignoring the extended PMU type of legacy encodings and, for core PMUs,
+also searching the legacy hardware and cache event tables. Make
+perf_pmu__name_from_config() return the first such name for the PMU's
+type. Also fix pmu_config_term() leaking help_msg when err is NULL, as
+called by perf_pmu__parse_terms_to_attr().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/metricgroup.c  | 110 ++++++++---------------------
- tools/perf/util/parse-events.c | 123 ++++++++++++++++++++++++++++++---
- tools/perf/util/parse-events.h |   1 +
- 3 files changed, 141 insertions(+), 93 deletions(-)
+ tools/perf/util/pmu.c | 117 +++++++++++++++++++++++++++++++++++++++---
+ tools/perf/util/pmu.h |   3 ++
+ 2 files changed, 113 insertions(+), 7 deletions(-)
 
-diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
-index 628d6e7a5f7a..fdad5e50bc6c 100644
---- a/tools/perf/util/metricgroup.c
-+++ b/tools/perf/util/metricgroup.c
-@@ -610,57 +610,13 @@ int metricgroup__add_matching_metrics(struct evlist *evlist, bool system_wide)
- 					    find_matching_metrics_cb, &args);
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index 52b0f500c651..a047a6a69c4b 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -1620,6 +1620,7 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 		} else {
+ 			pr_debug("%s (%s)\n", unknown_term, help_msg);
+ 			free(unknown_term);
++			free(help_msg);
+ 		}
+ 		free(pmu_term);
+ 		return -EINVAL;
+@@ -2824,25 +2825,127 @@ void perf_pmu__delete(struct perf_pmu *pmu)
+ 	free(pmu);
  }
  
--static const char *code_characters = ",-=@";
--
--static int encode_metric_id(struct strbuf *sb, const char *x)
--{
--	int ret = 0;
--
--	for (; *x; x++) {
--		const char *c = strchr(code_characters, *x);
--		if (c) {
--			ret = strbuf_addch(sb, '!');
--			if (ret)
--				break;
--
--			ret = strbuf_addch(sb, '0' + (c - code_characters));
--			if (ret)
--				break;
--		} else {
--			ret = strbuf_addch(sb, *x);
--			if (ret)
--				break;
--		}
--	}
--	return ret;
--}
--
--static int decode_metric_id(struct strbuf *sb, const char *x)
--{
--	const char *orig = x;
--	size_t i;
--	char c;
--	int ret;
--
--	for (; *x; x++) {
--		c = *x;
--		if (*x == '!') {
--			x++;
--			i = *x - '0';
--			if (i > strlen(code_characters)) {
--				pr_err("Bad metric-id encoding in: '%s'", orig);
--				return -1;
--			}
--			c = code_characters[i];
--		}
--		ret = strbuf_addch(sb, c);
--		if (ret)
--			return ret;
--	}
--	return 0;
--}
--
--static int decode_all_metric_ids(struct evlist *perf_evlist, const char *modifier)
-+/*
-+ * The metric events are parsed with a metric-id holding the identifier used in
-+ * the metric expression. If the evsel name is just the parsed event, which
-+ * contains the encoded metric-id, use the metric-id to give a more friendly
-+ * display version.
-+ */
-+static int set_metric_event_names(struct evlist *perf_evlist, const char *modifier)
- {
- 	struct evsel *ev;
- 	struct strbuf sb = STRBUF_INIT;
-@@ -668,51 +624,39 @@ static int decode_all_metric_ids(struct evlist *perf_evlist, const char *modifie
- 	int ret = 0;
- 
- 	evlist__for_each_entry(perf_evlist, ev) {
--		if (!ev->metric_id)
-+		bool has_slash = false;
-+
-+		if (!ev->metric_id || !strstr(ev->name, "metric-id="))
- 			continue;
- 
- 		ret = strbuf_setlen(&sb, 0);
- 		if (ret)
- 			break;
- 
--		ret = decode_metric_id(&sb, ev->metric_id);
-+		ret = strbuf_addstr(&sb, ev->metric_id);
- 		if (ret)
- 			break;
- 
--		free((char *)ev->metric_id);
--		ev->metric_id = strdup(sb.buf);
--		if (!ev->metric_id) {
--			ret = -ENOMEM;
--			break;
-+		zfree(&ev->name);
-+		for (cur = strchr(sb.buf, '@') ; cur; cur = strchr(++cur, '@')) {
-+			*cur = '/';
-+			has_slash = true;
- 		}
--		/*
--		 * If the name is just the parsed event, use the metric-id to
--		 * give a more friendly display version.
--		 */
--		if (strstr(ev->name, "metric-id=")) {
--			bool has_slash = false;
--
--			zfree(&ev->name);
--			for (cur = strchr(sb.buf, '@') ; cur; cur = strchr(++cur, '@')) {
--				*cur = '/';
--				has_slash = true;
--			}
- 
--			if (modifier) {
--				if (!has_slash && !strchr(sb.buf, ':')) {
--					ret = strbuf_addch(&sb, ':');
--					if (ret)
--						break;
--				}
--				ret = strbuf_addstr(&sb, modifier);
-+		if (modifier) {
-+			if (!has_slash && !strchr(sb.buf, ':')) {
-+				ret = strbuf_addch(&sb, ':');
- 				if (ret)
- 					break;
- 			}
--			ev->name = strdup(sb.buf);
--			if (!ev->name) {
--				ret = -ENOMEM;
-+			ret = strbuf_addstr(&sb, modifier);
-+			if (ret)
- 				break;
--			}
-+		}
-+		ev->name = strdup(sb.buf);
-+		if (!ev->name) {
-+			ret = -ENOMEM;
-+			break;
- 		}
- 	}
- 	strbuf_release(&sb);
-@@ -787,7 +731,7 @@ static int metricgroup__build_event_string(struct strbuf *events,
- 			ret = strbuf_addstr(events, "/metric-id=");
- 			RETURN_IF_NON_ZERO(ret);
- 		}
--		ret = encode_metric_id(events, id);
-+		ret = parse_events__encode_metric_id(events, id);
- 		RETURN_IF_NON_ZERO(ret);
- 		ret = strbuf_addstr(events, "/");
- 		RETURN_IF_NON_ZERO(ret);
-@@ -1521,7 +1465,7 @@ static int parse_ids(bool metric_no_merge, bool fake_pmu,
- 		parse_events_error__print(&parse_error, events.buf);
- 		goto err_out;
- 	}
--	ret = decode_all_metric_ids(parsed_evlist, modifier);
-+	ret = set_metric_event_names(parsed_evlist, modifier);
- 	if (ret)
- 		goto err_out;
- 
-diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index 7dcb645d2636..d84a9602d609 100644
---- a/tools/perf/util/parse-events.c
-+++ b/tools/perf/util/parse-events.c
-@@ -171,6 +171,76 @@ static void fix_raw(struct parse_events_terms *config_terms, struct perf_pmu *pm
- 	}
- }
- 
-+/*
-+ * Characters that can't appear in a metric-id term value are encoded as '!'
-+ * followed by the character's index in this string.
-+ */
-+static const char *metric_id_code_characters = ",-=@";
-+
-+/**
-+ * parse_events__encode_metric_id - Encode a metric identifier as a metric-id
-+ *                                  term value.
-+ * @sb: The buffer the encoded identifier is appended to.
-+ * @x: The metric identifier to encode.
-+ *
-+ * Return: 0 on success or the strbuf error.
-+ */
-+int parse_events__encode_metric_id(struct strbuf *sb, const char *x)
+-const char *perf_pmu__name_from_config(struct perf_pmu *pmu, u64 config)
++static bool pmu_config_equal(__u32 type, u64 a, u64 b)
 +{
-+	int ret = 0;
-+
-+	for (; *x; x++) {
-+		const char *c = strchr(metric_id_code_characters, *x);
-+
-+		if (c) {
-+			ret = strbuf_addch(sb, '!');
-+			if (ret)
-+				break;
-+
-+			ret = strbuf_addch(sb, '0' + (c - metric_id_code_characters));
-+			if (ret)
-+				break;
-+		} else {
-+			ret = strbuf_addch(sb, *x);
-+			if (ret)
-+				break;
-+		}
-+	}
-+	return ret;
++	/* Ignore the extended PMU type in the upper bits of legacy encodings. */
++	if (type == PERF_TYPE_HARDWARE || type == PERF_TYPE_HW_CACHE)
++		return (a & PERF_HW_EVENT_MASK) == (b & PERF_HW_EVENT_MASK);
++	return a == b;
 +}
 +
-+/*
-+ * Decode a metric-id term value encoded by parse_events__encode_metric_id()
-+ * into @sb.
-+ */
-+static int parse_events__decode_metric_id(struct strbuf *sb, const char *x)
-+{
-+	const char *orig = x;
-+	size_t i;
-+	char c;
-+	int ret;
++struct legacy_name_args {
++	__u32 type;
++	u64 config;
++	int (*cb)(const char *name, void *data);
++	void *data;
++};
 +
-+	for (; *x; x++) {
-+		c = *x;
-+		if (*x == '!') {
-+			x++;
-+			i = *x - '0';
-+			if (i >= strlen(metric_id_code_characters)) {
-+				if (sb)
-+					pr_err("Bad metric-id encoding in: '%s'\n", orig);
-+				return -EINVAL;
-+			}
-+			c = metric_id_code_characters[i];
-+		}
-+		if (sb) {
-+			ret = strbuf_addch(sb, c);
-+			if (ret)
-+				return ret;
-+		}
++static int pmu_legacy_name_cb(const struct pmu_event *pe,
++			      const struct pmu_events_table *table __maybe_unused,
++			      void *data)
++{
++	static const char hw_prefix[] = "legacy-hardware-config=";
++	static const char cache_prefix[] = "legacy-cache-config=";
++	struct legacy_name_args *args = data;
++	const char *prefix = args->type == PERF_TYPE_HARDWARE ? hw_prefix : cache_prefix;
++
++	if (!pe->name || !pe->event || !strstarts(pe->event, prefix))
++		return 0;
++	if (!pmu_config_equal(args->type, strtoull(pe->event + strlen(prefix), NULL, 0),
++			      args->config))
++		return 0;
++	return args->cb(pe->name, args->data);
++}
++
++/**
++ * perf_pmu__for_each_name_from_config - Call @cb for event names of an encoding.
++ * @pmu: The PMU whose event names are searched.
++ * @type: The perf_event_attr type of the encoding, such as the PMU's type or
++ *        PERF_TYPE_HARDWARE for a legacy hardware event.
++ * @config: The perf_event_attr config of the encoding.
++ * @cb: Called with each event name of @pmu with the encoding, a non-zero return
++ *      stops the iteration.
++ * @data: Passed to @cb.
++ *
++ * As event aliases from sysfs or json replace legacy event aliases of the same
++ * name, the names of legacy hardware and cache events of core PMUs are found
++ * from the legacy event tables. @cb may be called more than once for a name.
++ *
++ * Return: 0 or the first non-zero value returned by @cb.
++ */
++int perf_pmu__for_each_name_from_config(struct perf_pmu *pmu, __u32 type, u64 config,
++					int (*cb)(const char *name, void *data),
++					void *data)
+ {
+ 	struct hashmap_entry *entry;
+ 	size_t bkt;
++	int ret;
+ 
+ 	if (!pmu)
+-		return NULL;
++		return 0;
++
++	/*
++	 * Sysfs and JSON aliases use @pmu->type, so legacy PERF_TYPE_HARDWARE
++	 * and PERF_TYPE_HW_CACHE encodings on core PMUs can be resolved
++	 * directly from the default core events table without eagerly loading
++	 * and parsing all PMU aliases.
++	 */
++	if (pmu->is_core && type != pmu->type &&
++	    (type == PERF_TYPE_HARDWARE || type == PERF_TYPE_HW_CACHE))
++		goto legacy_names;
+ 
+ 	pmu_aliases_parse(pmu);
+ 	pmu_add_cpu_aliases(pmu);
+ 	hashmap__for_each_entry(pmu->aliases, entry, bkt) {
+ 		struct perf_pmu_alias *event = entry->pvalue;
+-		struct perf_event_attr attr = {.config = 0,};
+-		int ret = perf_pmu__parse_terms_to_attr(pmu, event->terms, &attr);
++		struct perf_event_attr attr = { .type = pmu->type, };
+ 
+-		if (ret == 0 && config == attr.config)
+-			return event->name;
++		if (perf_pmu__parse_terms_to_attr(pmu, event->terms, &attr) ||
++		    attr.type != type || !pmu_config_equal(type, attr.config, config))
++			continue;
++		ret = cb(event->name, data);
++		if (ret)
++			return ret;
+ 	}
+-	return NULL;
++legacy_names:
++	if (pmu->is_core && (type == PERF_TYPE_HARDWARE || type == PERF_TYPE_HW_CACHE)) {
++		struct legacy_name_args args = {
++			.type = type,
++			.config = config,
++			.cb = cb,
++			.data = data,
++		};
++
++		return pmu_events_table__for_each_event(perf_pmu__default_core_events_table(),
++							/*pmu=*/NULL, pmu_legacy_name_cb, &args);
 +	}
 +	return 0;
 +}
 +
- static struct evsel *
- __add_event(struct list_head *list, int *idx,
- 	    struct perf_event_attr *attr,
-@@ -178,12 +248,14 @@ __add_event(struct list_head *list, int *idx,
- 	    const char *name, const char *metric_id,
- 	    struct perf_pmus *pmus, struct perf_pmu *pmu,
- 	    struct list_head *config_terms, struct evsel *first_wildcard_match,
--	    struct perf_cpu_map *user_cpus, u64 alternate_hw_config)
-+	    struct perf_cpu_map *user_cpus, u64 alternate_hw_config,
-+	    int *err_out)
- {
- 	struct evsel *evsel;
- 	bool is_pmu_core;
- 	struct perf_cpu_map *cpus, *pmu_cpus;
- 	bool has_user_cpus = !perf_cpu_map__is_empty(user_cpus);
-+	int err = -ENOMEM;
- 
- 	/*
- 	 * Ensure the first_wildcard_match's PMU matches that of the new event
-@@ -251,6 +323,8 @@ __add_event(struct list_head *list, int *idx,
- 	if (!evsel) {
- 		perf_cpu_map__put(cpus);
- 		perf_cpu_map__put(pmu_cpus);
-+		if (err_out)
-+			*err_out = -ENOMEM;
- 		return NULL;
- 	}
- 
-@@ -261,7 +335,14 @@ __add_event(struct list_head *list, int *idx,
- 	}
- 
- 	if (metric_id) {
--		evsel->metric_id = strdup(metric_id);
-+		struct strbuf sb = STRBUF_INIT;
-+		int ret = parse_events__decode_metric_id(&sb, metric_id);
++static int first_name_cb(const char *name, void *data)
++{
++	const char **first = data;
 +
-+		if (ret)
-+			err = ret;
-+		else
-+			evsel->metric_id = strdup(sb.buf);
-+		strbuf_release(&sb);
- 		if (!evsel->metric_id)
- 			goto out_err;
- 	}
-@@ -293,6 +374,8 @@ __add_event(struct list_head *list, int *idx,
- 	zfree(&evsel->name);
- 	zfree(&evsel->metric_id);
- 	free(evsel);
-+	if (err_out)
-+		*err_out = err;
- 	return NULL;
- }
- 
-@@ -305,7 +388,8 @@ struct evsel *parse_events__add_event(int idx, struct perf_event_attr *attr,
- 	return __add_event(/*list=*/NULL, &idx, attr, /*init_attr=*/false, name,
- 			   metric_id, pmus, pmu, /*config_terms=*/NULL,
- 			   /*first_wildcard_match=*/NULL, /*cpu_list=*/NULL,
--			   /*alternate_hw_config=*/PERF_COUNT_HW_MAX);
-+			   /*alternate_hw_config=*/PERF_COUNT_HW_MAX,
-+			   /*err_out=*/NULL);
- }
- 
- static int add_event(struct list_head *list, struct parse_events_state *parse_state,
-@@ -313,10 +397,12 @@ static int add_event(struct list_head *list, struct parse_events_state *parse_st
- 		     const char *metric_id, struct list_head *config_terms,
- 		     u64 alternate_hw_config)
- {
-+	int err = -ENOMEM;
++	*first = name;
++	return 1;
++}
 +
- 	return __add_event(list, &parse_state->idx, attr, /*init_attr*/true, name, metric_id,
- 			   parse_state->pmus, /*pmu=*/NULL, config_terms,
- 			   /*first_wildcard_match=*/NULL, /*cpu_list=*/NULL,
--			   alternate_hw_config) ? 0 : -ENOMEM;
-+			   alternate_hw_config, &err) ? 0 : err;
++/**
++ * perf_pmu__name_from_config - The first event name of @pmu with @config.
++ * @pmu: The PMU whose event names are searched.
++ * @config: The perf_event_attr config of an event of @pmu's type.
++ *
++ * Return: An event name or NULL if none was found.
++ */
++const char *perf_pmu__name_from_config(struct perf_pmu *pmu, u64 config)
++{
++	const char *name = NULL;
++
++	if (!pmu)
++		return NULL;
++
++	perf_pmu__for_each_name_from_config(pmu, pmu->type, config, first_name_cb, &name);
++	return name;
  }
  
- /**
-@@ -668,6 +754,7 @@ int parse_events_add_breakpoint(struct parse_events_state *parse_state,
- 	struct perf_event_attr attr;
- 	LIST_HEAD(config_terms);
- 	const char *name;
-+	int ret;
+ bool perf_pmu__reads_only_on_cpu_idx0(const struct perf_event_attr *attr)
+diff --git a/tools/perf/util/pmu.h b/tools/perf/util/pmu.h
+index 7605c3859337..ab7123964423 100644
+--- a/tools/perf/util/pmu.h
++++ b/tools/perf/util/pmu.h
+@@ -365,6 +365,9 @@ struct perf_pmu *perf_pmu__lookup(struct list_head *pmus, int dirfd, const char
+ struct perf_pmu *perf_pmu__create_placeholder_core_pmu(struct list_head *core_pmus);
+ void perf_pmu__delete(struct perf_pmu *pmu);
  
- 	memset(&attr, 0, sizeof(attr));
- 	attr.bp_addr = addr;
-@@ -698,8 +785,11 @@ int parse_events_add_breakpoint(struct parse_events_state *parse_state,
++int perf_pmu__for_each_name_from_config(struct perf_pmu *pmu, __u32 type, u64 config,
++					int (*cb)(const char *name, void *data),
++					void *data);
+ const char *perf_pmu__name_from_config(struct perf_pmu *pmu, u64 config);
+ bool perf_pmu__is_fake(const struct perf_pmu *pmu);
  
- 	name = get_config_name(head_config);
- 
--	return add_event(list, parse_state, &attr, name, /*mertic_id=*/NULL,
-+	ret = add_event(list, parse_state, &attr, name, /*mertic_id=*/NULL,
- 			&config_terms, /*alternate_hw_config=*/PERF_COUNT_HW_MAX);
-+	/* Free the config terms if they weren't moved to an evsel. */
-+	free_config_terms(&config_terms);
-+	return ret;
- }
- 
- static int check_type_val(struct parse_events_term *term,
-@@ -906,6 +996,12 @@ do {											\
- 		break;
- 	case PARSE_EVENTS__TERM_TYPE_METRIC_ID:
- 		CHECK_TYPE_VAL(STR);
-+		if (parse_events__decode_metric_id(/*sb=*/NULL, term->val.str)) {
-+			parse_events_error__handle(parse_state->error, term->err_val,
-+						   strdup("Bad metric-id encoding"),
-+						   NULL);
-+			return -EINVAL;
-+		}
- 		break;
- 	case PARSE_EVENTS__TERM_TYPE_RAW:
- 		CHECK_TYPE_VAL(STR);
-@@ -1454,10 +1550,12 @@ static int __parse_events_add_numeric(struct parse_events_state *parse_state,
- 	name = get_config_name(head_config);
- 	metric_id = get_config_metric_id(head_config);
- 	cpus = get_config_cpu(head_config, parse_state);
--	ret = __add_event(list, &parse_state->idx, &attr, /*init_attr*/true, name,
-+	ret = -ENOMEM;
-+	if (__add_event(list, &parse_state->idx, &attr, /*init_attr*/true, name,
- 			metric_id, parse_state->pmus, pmu, &config_terms,
- 			first_wildcard_match, cpus,
--			/*alternate_hw_config=*/PERF_COUNT_HW_MAX) ? 0 : -ENOMEM;
-+			/*alternate_hw_config=*/PERF_COUNT_HW_MAX, &ret))
-+		ret = 0;
- 	perf_cpu_map__put(cpus);
- 	free_config_terms(&config_terms);
- 	return ret;
-@@ -1527,6 +1625,7 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
- 	struct parse_events_terms parsed_terms;
- 	bool alias_rewrote_terms = false;
- 	struct perf_cpu_map *term_cpu = NULL;
-+	int add_err = -ENOMEM;
- 
- 	if (verbose > 1) {
- 		struct strbuf sb;
-@@ -1555,7 +1654,8 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
- 				    /*init_attr=*/true, /*name=*/NULL,
- 				    /*metric_id=*/NULL, parse_state->pmus, pmu,
- 				    /*config_terms=*/NULL, first_wildcard_match,
--				    /*cpu_list=*/NULL, alternate_hw_config);
-+				    /*cpu_list=*/NULL, alternate_hw_config,
-+				    /*err_out=*/NULL);
- 		return evsel ? 0 : -ENOMEM;
- 	}
- 
-@@ -1623,11 +1723,14 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
- 	evsel = __add_event(list, &parse_state->idx, &attr, /*init_attr=*/true,
- 			    get_config_name(&parsed_terms),
- 			    get_config_metric_id(&parsed_terms), parse_state->pmus, pmu,
--			    &config_terms, first_wildcard_match, term_cpu, alternate_hw_config);
-+			    &config_terms, first_wildcard_match, term_cpu,
-+			    alternate_hw_config, &add_err);
- 	perf_cpu_map__put(term_cpu);
- 	if (!evsel) {
-+		/* The config terms weren't moved to an evsel. */
-+		free_config_terms(&config_terms);
- 		parse_events_terms__exit(&parsed_terms);
--		return -ENOMEM;
-+		return add_err;
- 	}
- 
- 	if (evsel->name)
-diff --git a/tools/perf/util/parse-events.h b/tools/perf/util/parse-events.h
-index 8df8e3cb69fe..68efbd24df9b 100644
---- a/tools/perf/util/parse-events.h
-+++ b/tools/perf/util/parse-events.h
-@@ -245,6 +245,7 @@ int parse_events_add_breakpoint(struct parse_events_state *parse_state,
- struct evsel *parse_events__add_event(int idx, struct perf_event_attr *attr,
- 				      const char *name, const char *metric_id,
- 				      struct perf_pmu *pmu);
-+int parse_events__encode_metric_id(struct strbuf *sb, const char *x);
- 
- int parse_events_multi_pmu_add(struct parse_events_state *parse_state,
- 			       const char *event_name,
 -- 
 2.56.1.915.g69d5ec7298-goog
 
