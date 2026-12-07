@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672042;
-	b=wczkZ3QJr3CKaMQWcxn6B5xPpGNoDcX0hPa1WTniAi6pNoPNIfypn5P04m0BlWznkgb3
-	 EhFYlcPTGddtMqjMHP+ivtex4v39YETdbFNnlEyHRmr5u/3dtRKyzqh7LH18Yl8fNPJf+
-	 HiuH2Uw1wCTsxmbRsym/AFerrLqG/ukhPQ0K40vgcg+uEpEV2L+5LpxMaeNlDzXRFS/J2
-	 BO1x4381HF0NraZFfBrwg3SNf/5LLBqrLeBYl1l0RwVn0sJmCeEzeeuu3ATMklsRp3edG
-	 tQDWmSEn0crGKxwx8MatnxsErgd9b5zlggt1CF6nXL7sNF77qoNc4N3bU/u7jp54uqQ==
+	t=1796672081;
+	b=bm35IFAq+Y6yjufRMCMsn05gYJisEBagl4u0IUc1rVr8l92M1PByVmfpjmrdU3iBh3jO
+	 kIB1/60BkE9p3T8FOOCdEMBmfMdjufYZXiTPaTlZpJs3SUCSEycK5nuNW4IM1xPd4Ehql
+	 brsy1qOjNxclCQvV9X6KLIB/fiVhs7PjZJAx20nO/hIsmsSnv4uUXoG6r+qXUln6rNGfY
+	 cxhJYkMdCRIQ2Thd2h55TRdUQNWn6wTg/qVViEOyHSZKlnnWQ00o0Rz/MpneXnOouurKL
+	 Jh+D4pShl4t+53pqe0XpumlQjT62UlBTL3Ftodf5sHkgwdNF4OPSiTUzxbRvMtE5uJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GZ1FdYiXEP6AN4p9deY2xD3ANM/BmOy2L6zIbeSEph0=;
-	b=jzGBzj58uZ+BulsK8sIUOBTZa+Zv2NXeMm0aEM3v79fr+ZKYAB6ibqruUPfWfb7GgDSK
-	 NpjH/BZz5OMi1LlP+99noLednCwcKfc/uUbqjC6I9VozTJNVCkGPhZwVibZnj/MvzM7QZ
-	 x3sLJhtBDdS8KjVpLMLUslgydHxhBbi3/8KmwSiYwNJhXXRKG69NPsXrc8CpmQziG4MIi
-	 IpZaOKVDtlS593oamz1JymF0Y2dtM+qyvsjfe+DtOK10fMZVRupLu+W/YcU+Sn13YGn7u
-	 kdsK4f1chwGX3vt1xu+p78lMubL6YEEASjrAaUbgipHGxt+ZWmCiAlOoy4PoSmbO1Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672081;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=56YJ2VSfY+Gue0VkvcAb1SatdVM61N3lVQXzMzyF4Yw=;
+	b=CE8LUaCKqz8Cvuvkrs8yW2nyhXd5OvNHXEeC+qbAVtYcWLeLvBTJ7Xql9YLlMLoa1R/s
+	 XKCXOX2gMCCfLEy2usKc1IaFu43loxv5zqbJ/f/2sWjH1hb1M806rnKxzwqjNHHVeZle8
+	 nnWTcJPJGAD6/loEz5diaopKKcCghoPxxj9DFtWCYyWgCtaSRpzEeEFrws89nSI0Ski8e
+	 EVKAOEpI/uG8eKbbgS6f7dd5IvY3I9H+g5XmZdlC8SoEQ/fXFoXDGZEtmFeIaF+mTDspD
+	 DduUDkVTtUO3PM+vvWFHoGaP/7L89aonlq39EAq7KvqkHIz22+Z3IAp+T1sAsk+FNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hvTt4AVF;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=pfUdwTIT;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72BC606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72BC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E543D606A31C;
+	Mon,  7 Dec 2026 19:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E543D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hvTt4AVF
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb549so3142078f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:34:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672040; x=1797276840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GZ1FdYiXEP6AN4p9deY2xD3ANM/BmOy2L6zIbeSEph0=;
-        b=hvTt4AVFBXI2FAujf4N6qR1PNafJMyrl8ECqm4wYoXXlSAr7HPOXflWR+wRa37nZn7
-         SedrAAT0qsPOajFbeitnyjHbV55N5ZNLf5eFLbj2IKDxVU/cSnzlbp7JkTflVH6Ni/SR
-         56dI7avc6FPSjDDrm0wYhbEF9Sk3O3sQMG8NlMQd6i4TujjWeKAKI2lzvgWC1ATOwI1M
-         /J99qfjxQ+QYU1D3sZ5Qa73SI/P3KhJ7XZ8SWijSkq2gyRV0L/JtgTivUohcI785SJ3N
-         N+eSvgrpm+G6fC21rymP+VG+AdCQ68y/I6wG5CxUFmc6jqDiDmfCgpx5CmrAGUvq215J
-         GQbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672040; x=1797276840;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GZ1FdYiXEP6AN4p9deY2xD3ANM/BmOy2L6zIbeSEph0=;
-        b=YsgZyh1OCNRnHwK2yIyCjwYQwdv5RL2YHUmfgAu1EQ0MRXsP5aNlxmVYaZVuhm+kOu
-         MTzPRKMD8DdHhkgjCbeR0ma8CKVUsa4YytLKDQKRdAxHCXxSaeQFsFIiCmgT3uwdcgmy
-         ZwqYZwZK4lB2yoxFQl2GJuD+00UTe3kBNWRzwuYia3CF6igDsnA5ynFjM1oFQkCbbSU8
-         xjP47Z53sARIEDs2aZvPuHzKETMD+xhTtmIaCtgFPQvzmD+eSS7eofbRlsEmo0QnH40+
-         8jKBT9lIM52nQ4n3FU3XsUyddgXC69/+F6mPf0b2DPAtb9P/FYYCQ71yAXv0i6/RkCbz
-         U0sg==
-X-Forwarded-Encrypted: i=1; AL+hErHPYhNDViVsYlSPsS/moxS0m+k3JZOPjiw54E78EXvhpuY8AFy2u6HDwA7KM36ek+uWu48iABxuzLxn924=@vger.kernel.org
-X-Gm-Message-State: APuU4Z94ad3qAiEfLxkoJAw0rIChtufAbon6p8Ad2vH9++yq9Rusl0IM
-	z09qQtruU+/8Ch1TUtO2NFx1vS+jj1zdVk5+IzEFrf+YRrIaV52GsQJI
-X-Gm-Gg: AZFdTZffv+dSTjAKjdUrfmt0lqpWyVc4Mo8ySEGm1+vj4p4zrjCples/qeT3p4VE7+u
-	hlgcFGlqmRPRx2Ac52hE1zUNEu+OPqzQ2lriEDt/OQYYvFyDfIh1z8ub2fjERLa8anloB0vhx8V
-	E7RIgogJcf8A+GIKHc+LZeJ3CLnmJSMVqckqCRlAljQEau45qfeb/7qybIwzK/Ma4OjPfARgzGG
-	KmhKiVxSS+05smqA6Hwej1eXtmLtk022jFJ+nLvRaZb6/gEMSFY+CMK1Zp16uItkX6QxPMYKQa5
-	iDXjv0MpnQBri6MbPF2LbiX15EX3o7NKpe75v0AgxpcnQ6viOExefPLNqIU8yP3FDT+2GwYlDbY
-	gCKXKO6+V+Q/UhJHciuwXeh7JnhZItOxVLan+IkDRjEAqQoto4rI+Gfnr5TlKgaien2LJNsUyBk
-	F/ZlCr2tiDktFkU+dkEAXomT3yZM7Qcl5H0tkCZs71eVsBcdg+FSwBHnsnmSdEMgBZGGhTn5k0I
-	aYufWkWLAQNbmNQnwhqdonvdoAe8oXSPMElRTKW848l01U5mx5Lk+HOkMSnLRC56rBlLF6jRl+N
-	WGZC9PAkMTVol1AGHN1PNb7Ax2ArkUZ9kzxSnjOoqpqHxhQ+6IVcd9lTflcr3BGJlM8FEBR45qG
-	cW3UWFpfLfViCNG1UA24a2qDdGyDibEObmXuzZbPn
-X-Received: by 2002:a05:600c:6612:b0:4bb:e287:f4f3 with SMTP id 5b1f17b1804b1-4bbeb896132mr222781305e9.15.1796672040073;
-        Mon, 07 Dec 2026 11:34:00 -0800 (PST)
-Received: from beelink0 (host86-181-68-246.range86-181.btcentralplus.com. [86.181.68.246])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737dac8esm26099049f8f.33.2026.12.07.11.33.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:33:59 -0800 (PST)
-From: Graeme Harker <graeme.harker@gmail.com>
-To: geert@linux-m68k.org
-Cc: David Laight <david.laight.linux@gmail.com>,
-	Finn Thain <fthain@linux-m68k.org>,
-	linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org,
-	Graeme Harker <graeme.harker@gmail.com>
-Subject: [PATCH v2] m68k: delay: Fix rounding of short udelay()
-Date: Mon,  7 Dec 2026 19:33:53 +0000
-Message-ID: <20261207193353.1754593-1-graeme.harker@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=pfUdwTIT
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id E010740AC7;
+	Mon,  7 Dec 2026 19:34:33 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 0D5498000F;
+	Mon,  7 Dec 2026 19:34:31 +0000 (UTC)
+Date: Mon, 7 Dec 2026 14:34:30 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Andrea Parri <parri.andrea@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 1/2] tracepoint: Always use the iterator for faultable
+ tracepoints
+Message-ID: <20261207143430.60c7fe10@gandalf.local.home>
+In-Reply-To: <20261204153452.17096-2-parri.andrea@gmail.com>
+References: <20261204153452.17096-1-parri.andrea@gmail.com>
+	<20261204153452.17096-2-parri.andrea@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,91 +62,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 0D5498000F
+X-Stat-Signature: ofpgsw8ke7y49enn1st4dbm4f3mr8mw7
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/jxiGRXokc46QCsZ2HcMvFFMGE6l5bxQQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=56YJ2VSfY+Gue0VkvcAb1SatdVM61N3lVQXzMzyF4Yw=; b=pfUdwTIT+6+fzzra77HWKcnOvfGPWQByVKzh7m1Ah9lcH2smT883xJdC3Xj2rrVLBNwcu2moTq3zgPCHMmgR0UR51aHazrWxfSoHiM5K5Oi0jdsaJNoR+U1sLBAkvSLffF9CvQDOoCnXw7jpAUeuE0k8QisCUoEBu/rWshMkWZQ=
+X-HE-Tag: 1796672071-368173
+X-HE-Meta: U2FsdGVkX1+HiNL/QYDovS2CI5g4IvojuYifYvyRCsI+tj3tH8Huu4dnBRNyLV78CFLWWazLeFa0MlcMVnwKLkTLFA48sRJrrGi94zxoFi/QaDlFWC6hbDGkv5CUyTYi2QVekwDOVVc87jbBTRrd6JF9qSkDYNJKgFmoqGtPolpsCTXDd1ePPZ9f45kFU2szXc1KSU9W1+LCZvsyv3QYvrv/htacC1brZmRN+7CHLmRke7q1YZK6ealwCRYXMkkcc4YFtMcd150U8exyWDQPMzyADXdlGak1uYQQYv0ymWrdQr+Y3+p8fZWkVycLLT2774L4eZc3JK/4I+CC8affBgU4tEytJIT6
 
-__xdelay() takes the high word of xloops * loops_per_jiffy and only then
-multiplies by HZ, so the loop count is truncated to a multiple of HZ.
-On a 16 MHz 68030 (loops_per_jiffy 17792, HZ 100) every udelay() below
-57 us becomes __delay(0): measured on such a machine, udelay(10),
-udelay(20) and udelay(50) all take the same 8 us, the call overhead,
-and udelay(100) takes 67 us.
+On Fri,  4 Dec 2026 16:34:50 +0100
+Andrea Parri <parri.andrea@gmail.com> wrote:
 
-Multiply by loops per second instead and keep the high word, which
-truncates by less than one loop; __delay() runs one more loop than it
-is given, so the delay is never short.  As on x86, a factor of 4 is
-moved from loops per second to xloops, so that the product
-loops_per_jiffy * HZ only overflows above 2**34 loops per second
-(34000 BogoMIPS).
+> diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
+> index dffef52a807bc..11401df67e7b2 100644
+> --- a/kernel/tracepoint.c
+> +++ b/kernel/tracepoint.c
+> @@ -275,7 +275,14 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
+>  	/* Synthetic events do not have static call sites */
+>  	if (!tp->static_call_key)
+>  		return;
+> -	if (nr_func_state(tp_funcs) == TP_FUNC_1)
+> +	/*
+> +	 * Faultable tracepoint readers can be preempted between loading
+> +	 * funcs[0].data and the static call, and tp_rcu_cond_sync() does not
+> +	 * wait for them. Keep the iterator, which loads each probe together
+> +	 * with its data.
 
-Measured on the 68030 (1 s of each, timed by jiffies, interrupts on),
-time per call before -> after:
+Nuke the comment, it's way too much info. AI loves to do these :-p
 
-  udelay(10)     8.0 us ->   18.4 us
-  udelay(20)     8.0 us ->   29.4 us
-  udelay(50)     8.5 us ->   62.5 us
-  udelay(100)   67   us ->  115   us
-  udelay(1000) 1020  us -> 1080   us
+> +	 */
+> +	if (nr_func_state(tp_funcs) == TP_FUNC_1 &&
+> +	    !tracepoint_is_faultable(tp))
 
-About 8 us of each is the call and the 64-bit multiply on this CPU.
+Make the above one line. We don't do a hard 80 character limit anymore. By
+making it one line, it's just 81 characters. Anything less than 100 is fine.
 
-Signed-off-by: Graeme Harker <graeme.harker@gmail.com>
-Assisted-by: Claude:claude-opus-5.5
-Assisted-by: Claude:claude-fable-5.2
----
-Changes in v2:
-- Drop the ndelay() change, after Geert's review: it made long ndelay()s
-  16% long (5 is 2**32 / 10**9 rounded up) and gave short ones the
-  64-bit multiply.  ndelay() is unchanged.
-- The table is re-measured with the form sent here (v1's table was
-  taken with xloops * (loops_per_jiffy * HZ)); the udelay() rows moved
-  by less than 2%.
-- Finn Thain measured v1 on a Mac LC 630 (68LC040, interrupts off):
-  udelay(10/20/40/100/200/400/1000) went from 10.8/19.7/37.8/92.3/192/
-  392/973 us to 11.8/21.5/41.1/99.7/198/393/980 us.
+-- Steve
 
-v1: https://lore.kernel.org/r/20261113143832.168233-1-graeme.harker@gmail.com
 
-The 68030 is a homebrew board whose support is not upstream; this form
-has run on it since v1 was sent.  Build-tested on m68k master with
-multi_defconfig, sun3_defconfig, virt_defconfig and m5208evb_defconfig
-(the CPU_HAS_NO_MULDIV64 side).
-
- arch/m68k/include/asm/delay.h | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/arch/m68k/include/asm/delay.h b/arch/m68k/include/asm/delay.h
-index 751712f8beea..07025e117bfa 100644
---- a/arch/m68k/include/asm/delay.h
-+++ b/arch/m68k/include/asm/delay.h
-@@ -57,14 +57,24 @@ extern void __bad_udelay(void);
- 
- #else
- 
-+/*
-+ * xloops is the delay in units of 2**-32 s.  Multiply by loops per second
-+ * and keep the high word, so the result is truncated by less than one loop;
-+ * __delay() runs one more loop than asked, so the delay is never short.
-+ * Scaling by loops_per_jiffy first and by HZ afterwards would truncate in
-+ * steps of HZ loops, turning any delay below HZ loops into __delay(0).
-+ *
-+ * As on x86, a factor of 4 is moved from loops per second to xloops, so
-+ * that loops_per_jiffy * HZ may be up to 2**34.
-+ */
- static inline void __xdelay(unsigned long xloops)
- {
- 	unsigned long tmp;
- 
- 	__asm__ ("mulul %2,%0:%1"
- 		: "=d" (xloops), "=d" (tmp)
--		: "d" (xloops), "1" (loops_per_jiffy));
--	__delay(xloops * HZ);
-+		: "d" (xloops * 4), "1" (loops_per_jiffy * (HZ / 4)));
-+	__delay(xloops);
- }
- 
- /*
-
-base-commit: 49ae098fb83e7f2d3112994aa432a81f6f532378
--- 
-2.53.0
+>  		func = tp_funcs[0].func;
+>  	__static_call_update(tp->static_call_key, tp->static_call_tramp, func);
+>  }
+> @@ -319,7 +326,7 @@ static int tracepoint_add_func(struct tracepoint *tp,
+>  		 * 1->0->1 transition sequence.
+>  		 */
+>  		tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
+> -		/* Set static call to first function */
+> +		/* Set static call to first function, unless faultable */
+>  		tracepoint_update_call(tp, tp_funcs);
+>  		/* Both iterator and static call handle NULL tp->funcs */
+>  		rcu_assign_pointer(tp->funcs, tp_funcs);
+> @@ -401,7 +408,7 @@ static int tracepoint_remove_func(struct tracepoint *tp,
+>  		if (tp_funcs[0].data != old[0].data)
+>  			tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
+>  		tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
+> -		/* Set static call to first function */
+> +		/* Set static call to first function, unless faultable */
+>  		tracepoint_update_call(tp, tp_funcs);
+>  		break;
+>  	case TP_FUNC_2:		/* N->N-1 (N>2) */
 
