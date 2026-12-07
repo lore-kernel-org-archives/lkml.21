@@ -1,77 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654553;
-	b=1uS1Y++eWP+Ny09v9qMnklEhgvTW5wHKkeiUMzrNaj4Kliz/637cg8C92pHZXaAmw10N
-	 wdGXxddCAK0JM5JqgMC20nvOra5jhXts1sGybwIvz0QE6b0e1IWeq1lR0a5Ar/2lK/6En
-	 JfAQLPcy5tdig7q0njrXV+RpLeGBnAmBacV26ZE90qafogtcCy4fz+GSZt2xTHQUcaBf1
-	 r0pvckW6SalYTWmtVAkzvq5O98mIErZoPNxSYxxcc6zyFQInmzKM76eTLJ9BUCccl/HnY
-	 afHLkQh6g/RVzhxMrUq/GXvODoxCzt899BEEJTlKOZe/ec9IfadFtQSonaYHd06EA5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654553;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=YHesVICVxZjceehG4vJEBCtMGYOJ4iKjbEV5iOy53wA=;
-	b=HrQqvUFhAz66cjI5kVuixpHnx0sOEn+P2j4S75DfFW1YIQs+tTmi79pGG3eoWJpRAHYq
-	 8iLQYBsnwNJ6pIVBQzrggjeeYB7UsYdqD/a5vAc2rlGxdC/Cj1i1a5rVyFdit9OMehK5H
-	 VUPpClKnKvRtESuwsuk4dMbMFonb1bzduujlm0Tdoi4aWI8lBoLPImLL0wx8dQazz69L7
-	 vkre7g1rZmg12mUuQHNN8geMMtaPTN6qbN3xTfu/nsSorashxaCCliVNTyHEQnDU8e274
-	 PqsQUdGqmRRoZMvp5rH8pSxKabhZ7VjcMT6QikPQBmO2sR6bEKqMq1cddW3QtX30qiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=hHVTzENy;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796654554;
+	b=uyOrkN9D8jPBOQ5LTSLqa3sqH9Taq1b5GbRq5FIJbozjClTmoryq1/AKW1IxtQ6sPuEi
+	 +88dQRoHpPocgI51ev1ICJu6Fb6TRh3bre7RtbyGP7Nqdf5kWanaaP2CMy09cul7mJxa4
+	 QfaQCH5sHOgSeAxKYpZYyqTMOtS1TjKBrEA7+BhFksX1WTlWWxzCVVCujAfxOwr3Oow5r
+	 YnWADzkMxXOydqmCPKCBy4wgXo/fQyYBnS8tShSZ7HbVAWUd0TtBuFJfoLfKBn7udcwqm
+	 nx/P6mGsmLLDY0fllvSdb/a5PiDQI7kKwLmxxr7VmuI2uteFH7dvHXLoe4gSPNA9D0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654554;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NLA1OPIvUOyFUR3sK+uLFBKKRYxho9PlWCo6gzDDqKY=;
+	b=uSk6bg3n3zGKhF0vm4PAMdKN0sKSDO9LMdezDxKW5l7YTyc4NDn9VG3yjjC6suEkdPVz
+	 PWVkLLLnJTizM5bbUlWPE6AECMIFxWzNEXfsBk4eGr6dRHyDQzrrN+Nxx2xhNqzftjUSB
+	 cGKrr8LzrkHH3VME2KZrfTKhFq6RPWs0dLe3kjyvyvmkKyMdoSXimoWqg+diKXCtdHn5/
+	 hIc0b3PsDKP2duI5fApoPBdvkuGEgT5H92CNauAar4mo4y+4fX2qhC6a11KLSbMMQKFP4
+	 k55FRwDz7ByDv7ke8VtItyhl+14BJhLooYZcTs/SC7OX27CQl+/HCrAKM1KREyo0AzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=RrvVUCtD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E50D606A324
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E50D606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8540606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8540606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=hHVTzENy
-DKIM2-Signature:  i=1; m=1; t=1796654550;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:R0TAxC0AH60uhHsfzpyu3kwPzyVa
-   j/GfPzl9heuk72uZbaH133MRIu7VfhuwQ8VpIYHFh5EGgdH1wC/QXVmGFtyPz2FTlK4NMmvzeuj
-   6lv6mXI0FnKmFKJCy8DOM0pmv6xcScljC4rYaQuOc49thC1jUoC+XsCPHucEAfc6vxuCiLMZpbl
-   uNwgD/7OwblqEAunHp1CT0keyGfTkwGaYbcj6M4LwInaoG2FRY8aRYXkJSB6nHic9cgDxuVRgG5
-   rlLngWzuNQICY3tMMO8ON6MrNeV3d0IDChvjiqvot0SHbhi2Qv8dR9m0P8OU2SEHBNKWqPZmhb7
-   t+t6VJfFMT1MBw==;
-Message-Instance:  m=1;
- h=sha256:
-   /vNk0X9n3GD/9C6jwpNKTocTy1LJw44k1+t0b6DN8Ks=:
-   LWRZ3LZWQgxsZa1ERzP+pon8chu1brRG9VU+34oWse4=,
-  sha512:
-   6JzAmrkF/gYbHoUJJDEX//jBTbRwKd5WA2RdxWyLPhD7hkbyvYDZCpFJhOVmqS6xoxM+vCrR6LBS3gvvX/JQcw==:
-   KZEMdvl/oGrss0sbJ37zRJP1Zv7ZGXzP0xTiwhQDPHErA68yyYFgnoWzxWtiNPwjqvg90S4czhp241ModKd8Zg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796654547; x=1797259347; i=deller@gmx.de;
-	bh=YHesVICVxZjceehG4vJEBCtMGYOJ4iKjbEV5iOy53wA=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=hHVTzENyhdDRyudlY9kUWyaZ54wEA1Drcpt3VpTfHUGWnkeqShXEz3nr+SqMNOBZ
-	 G3P2RqVPxTf0grXKrLnno0QCaxSynoFR9vgBZJaFRLOkjJqyu3dAZh2us/BsXP8DU
-	 sUOLXzO+t22djU2Yto8EZoSG72eySF+NMf8cnCcsKa5JGTZKUyUBBxr66/ExozDN0
-	 aOVtbJXTjMneUHH6klw/y3bEJrFTY9K8+17CayllsrHlj7P/dkUe83mEHiiYsLKC/
-	 NLHjryHkmVmqtPbOdKEQTzl4sZOmqa33Qpa4uS0MA3rOEytz8wovZwUOydj2rFlMY
-	 v4UT0n6mWs2SEJwk1g==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MxUs7-1yPGf41IVN-015cfV; Mon, 07
- Dec 2026 15:42:27 +0100
-Message-ID: <81400063-87ab-4394-a988-91348cc0026d@gmx.de>
-Date: Mon, 7 Dec 2026 15:42:26 +0100
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=RrvVUCtD
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so7089519a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:42:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796654552; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qRpXPO6abboiS/KC2/Lc65GaazAcsiGhaAC/8RO64++o6b42mag7dgDWiLwprR+vdn
+         IpGVY7NHZDoEr8++aSSzwdmt+sEPG6NPTuPWDx330Y4wvIqDInN5NH1NH6jiv5+53CjG
+         FDlaP19Sov66SxRMI1WCf/c/NiX2Lc0Q/xVP/ovN8//0uRa37IuqgQxaxKMsDOyQZ834
+         qLS0/Kgv6eLvDve9BH+qbnYR/9PVchXGYLJwlmcbUVxahgZb5TE6gIuIz1XK6sq7O/Fu
+         RtnEi0rUDL17Ly2X8mPRAAwiLihQxurJ57ps5Gwkvn3+uMJDAQ2V3cSCVTUTVtrK6Hpj
+         3CXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NLA1OPIvUOyFUR3sK+uLFBKKRYxho9PlWCo6gzDDqKY=;
+        fh=eOp3QIzxqH1uXBifTzcMRgfWhLmNoiZA1nJZQK5BGko=;
+        b=BUCu5ioRuMkaTovctSGvTyhdEaqCEqcvB696M5KqxHHcKm7L2DE9hXkyNWtDobQrT4
+         hgu3MEu8YfctVscQgPbxJfw4piU8oj9ey1e/jW8tckdEP/aeNvBZx9Qtjs1sz0P1rW+v
+         yRITPOq8gVqyyZb75MBdSAX1kNucqG6Td8+y85Wb/uoVhas816L6mW+N69+D4WwGkHCm
+         Xv0iSZC+6KGWBkHfXcLEUEbZl60csflreGkJ6bDPFhWfEXzdufYMnyTXdxpThMMxVV0A
+         17RjT4ElSYkyDlEz4fzyRwlgoCbU4KDXIHsjFNWr51wYZ/Lw/DvqBl6nMwJxBXbG/PoS
+         1l6A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796654552; x=1797259352; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NLA1OPIvUOyFUR3sK+uLFBKKRYxho9PlWCo6gzDDqKY=;
+        b=RrvVUCtDJBzrUawMmaiZxu+uaM1TTOuM14/m29A+Yj7TWAA1o7T7S09+tMvPyl7LR+
+         Yp/us7Tr4+oTq4vUzuKcb/r6vzXue8fFUW6abIu5FhN/3EXx2WjmlJ1jKy0A/xmtDAR0
+         Ru/+IRuD2Qv63P2KLZLsB4biLcsJxcwEMg4sw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654552; x=1797259352;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NLA1OPIvUOyFUR3sK+uLFBKKRYxho9PlWCo6gzDDqKY=;
+        b=gOXHjC/Z/le2fcS10m+RDHix/HDbe6N7cVe2h0GdCl+bE05dv3ow0MEcLInjMzVSs8
+         OyZRoKMxYVVZ6H/nm4HJrLE9vaDKykeR/6qZVYBQyWfOppAi0rzCU555svPMRAX5mziI
+         8FSP9zWpP63lSn03mTcWL4AFuWOhIMLFBel+4a5BC3dMaTkt4ihvEt9ntWLDxTCaehsm
+         HfYl1siURDYC4o/939oVxzy3E/9JKx+DMCPZ1QPujOCSHxVB7+vukk8LDvdwIoWhfzPP
+         kga0oBUtiosj2MM87EEggW9j/sRvW2XPCxWSz3jkfUw9NKlGMLbmkBLsqBMpdeW5oWMr
+         CRIQ==
+X-Gm-Message-State: AB4q+uFWtav4jeiuK+Bz8lCWluML4UdwMTxtqvfxWXy5HoB4hE/ghX+H
+	xp6rb2AkGSvJqezGOKWLXdvPWaVDbSwD4Pg2f8oPhfkPl+1U5dMlOFlxnaSo2nWIqPO2nrX64Kc
+	gQQ+2Uy2JFQjVVuiAKmtYAMCgzw1BR+0YlFxOuo66q+M4kYIYArsY+sUkCXqM
+X-Gm-Gg: AZFdTZfAMY/Jwl5rTwh3652GTTIyEB4tYwisxRGtaWnpR23Ksxbq84nynTq9qCXetOu
+	c6iKLFL8gsBKPz69mdDkCDU+jNzeFQdzWfP/p0tT+T/3d2eWS2gThSkAkr7y0FO9fEj5sWKCArP
+	xnnQqGWdqYTrM7eghZVn7Zeg4lXAM0k1tX5crVR7+qoWzFyoxHSU/8PGFF9WhJiinBVqwB7xXi2
+	baBk7tDd9aKlP94+E6ZgHY//q4XwIuou11D926xaSdOiuCBOmSb4elpZ14NXDJHJVmRa0e/ZuUH
+	6YdY+PlwazO5PzhtGBpPzz2l6HYVBzYeTvoTqmU9+8zyFSV0eJRhTYoewHNBm2VfWLp/u33/7ps
+	2SnyWRVoM/OudTXq1saDr1YNtcb/0i07yOlswL8eL0iPa/g/JOzZEd+Hvii7JsBy5xtB7G7RCxg
+	s4p4nE2MlEylBS5DlsCY8+nwlCJlK5yJcU98FS4BY8oRDnOK/VUj9olWUo
+X-Received: by 2002:a05:6402:94a:b0:6bb:1279:574c with SMTP id
+ 4fb4d7f45d1cf-6bc9c692784mr5734428a12.11.1796654552150; Mon, 07 Dec 2026
+ 06:42:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,243 +101,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/08] viafb: support low clock rates
-To: Johann Klammer <klammerj@a1.net>, FlorianSchandinat@gmx.de,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
-References: <3df53a35-5612-461a-9b16-9553cfb66f86@a1.net>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <3df53a35-5612-461a-9b16-9553cfb66f86@a1.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+References: <20261207143019.2691260-1-piyus@iiitd.ac.in>
+In-Reply-To: <20261207143019.2691260-1-piyus@iiitd.ac.in>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Mon, 7 Dec 2026 20:12:19 +0530
+X-Gm-Features: Aa3M54qsfWzHjk86CKVPy--rixIx1miydCE7W0IZPTcTEo0R0OsKRNwG2A1FPB0
+Message-ID: <CADq=QSxbMTk1bMaPE75y2GCDmkSfxk_fapTYSgo_BD2oN_Hsow@mail.gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: stop ni_query_ads() at a short copy to user space
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:zF/8bZET+JX7/34cHiEiw7FqMBI+JY0a0aWjBF6B7l/2uEm07lv
- lCxb0QHDNFiCaM5bDpqNBXeYou9DC35/PJxhPg3bI9dUd0hMdf5dlMycjlfItVa4WwopwgZ
- g/3YmTY62admUQo3L+TEdoip0jCfxtHhj9Cnx0K3kOKcIXEd39Ft7cRf1sMnasIdU6t4ap7
- e5xRz2YPEDp0sxVEx5EVQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:dTA+whTPCPY=;AQ5qlN3QCnQok+IX/d7N5gNQWmp
- vOO5yPTBVY9j8ZTAWAzehaqwRizptAVEERIekdtm1ZrhiWJYmgOFvV2VO2L2Uzbrc7JWgHRLQ
- UmVrw484/eZShl3ELBbkL6Wljfd93AOFehiFqWDN1EIkrLSKdLQyQy4jmOogkpyVzAuMwVwwd
- Qtn++ogI6GGxfbhkS35pjMMDxwnasoYx6Hrg7d83hOSjxIen4fXL67u6gAHWaUx9AQnPjzCgD
- XkHKvj4usXFLX5YnvFsz7KIaXW/z0antesPT82mpoqf+9fhoVCtDLQFBe17VItv+lKS/1arqI
- yvFEf6bKSdMWlT0RlT7Ak7ZYd5dGhh2VYmohydoA+BXqJwXuxS5HapPBvCtAzAeVLVUiYQfEY
- vInHVQu3Lf5DnE0RXVwqy6IqBIJud/K3ZmU4cSOHkhNGIs40+3JCblqyTwFi0/BPQ7MasLnEN
- JhkEEklJh+NB4KaqOQFb+gjJTs4zmPLW2xt4eAbLZAfvD/vtOgwlqcryOA/y/4n4x4gbyPVH/
- xANYsdF/PoJ6BI2FfrO2l5EXG7JqKR+nngtBHQIOLFMjldmG3wGHBXsGorq7UxezLA9+zeAMa
- pEjLnkV8+VkKxD6yxd/c68TMPIwCKnETs7zKIhNqfc0s5GYYNWgFlAhvRw2Fo4dR2i8aY/4/D
- R2IkRAa7Fj/EW4T0l2ymbEKPHfUEnTRE49WkCokGHSQtuTRKVCaMtDE8UgEMlWx+gqlnd/75d
- qCiHQY7IOmBq5pSp0tzxj3ybBQJodsSWOx9Dwu2CpE8zWF6iE+2FR2xCFW2yRETdJzHssyuTV
- Gisr9EAOAROgOAuxGTSr240gafO+nozTxH+31Fmj44GKK+eLS+YMt5oAq6qFNqYlknMNyacGr
- /laANZaI6YubkNYPsaxftvvW2LhmtYXC4TGC/tglZa6iujCKea+blcmBGSVvDb25rrxHOXq7c
- L49tlAjkgXFhftt/8ql0+025FyGcDERwAq3Te6ztrsr5c704g0V25dRUxvl9lbuQIlqrmeec6
- U+6k/ZZUfKsxOlJgBgb9P2o4h01zYd1O1pMQX1wQIIeqVljG2BDWNbizdE1aBoiRygjT3cubB
- IkpcFj5kopw0EBT847/E8pNslLls0XWoMq8mXPPoqd0AS0HIjf0PuPb+bLAs9Uwc3O6GIJx7C
- crs1HyxF/krOF2M1O0b2AiwMSAjzdToSvXn2xG+NcRKCV8V7H0unZAV82nAttNlHYRQR21Okk
- tPXf2bA/nQPXAsc9eimA0uWNxoAj5Ib4cmoEw8KvgUIa1JTjbqY4n43mpl6D77n95U/q2Bj79
- nNbW4YeBfLpD82gBh0vdcon2mujYQJPqmM7c2ZyTuIkiJTjiVO1EGCUUNO+97BCnNd/dPihQM
- UxLiN/a/uwGsKfMvfcyqRCGN2SF7+qabPX0J8O7/rf4JHtV4LwiNA26tgLMPiC3NCkwrUJw3a
- KHwbsBWLJcJJ8KDBxXgudxvClQEwnJN9e52r7++gMh3NZwf9PnXsTXRVCxVY1o0agW5jtW3k5
- itdD1xm4Y6L40aSJb40sOVqqsTkaL1fX49lgqTdsWUxSUEqLaCCYomI6Ex8CDF7q6uiCFuUKP
- 5sVIjXljJ0hfzQ/rx08deec78HrYe4wprj/ypgAHuqzJU8vp3Yfx0olsvw156jseeUfITwTF1
- 7Y74+PzFCncrpiIH9Xw//ENtoD6MugU9gXAnu9LjJqp0gaeYpDxqij6r6rrAlBNFsGAXrgeR6
- sV8exMNIbI3j9ssl8WsxSHk4mDPrfyG1kaxKYZ8vt2lYOhUWo+R6g7m6dAzcSWYZy4wnpSnho
- taqoWIr0iYqbOOdv++l+gLoH18cJATdCLnI25uVNtoiWyfCoiXDlL3agbGBjqr/J9raRcQooq
- XWrrVxNzcKaiaXqS3VajoYErpcgCfNxYc9xgYaTrngzbSEXeaK6k9ycQhzXV/t7gfydg9E+bx
- 7B2bwwzh+FTDSs5BqbqEbDkSlPiA8Zo3AelEHctJyMcPWc4s6riYoNdWUQlHOQzBjatiyUS5X
- YnoJ2azy+LtGrtnxEbyp31e2REO9DCRzVAdC8KDE0z0wOHS2lMBpHsYbEsg40M+YsA30xxc8z
- QDZAVP39rvtfrKfSllmcjmo3kvqJ7xJntixZ2JSBEuMwMNVKE0tiadshglWU+0RPMQBED30Nm
- 0v4nvwS+BFazkUkpT+SsT83+PxOTY+3BICkakcEz9PBybJmLib89TyVD1XHw7hCB1QjwpImtN
- U2Y3KfmKY0npwZCWXYCFJwFzPKfXlvZeKs6vdMNg7QbuGghDl1xxOzfgGA/Q3QH/NmHObnYpg
- TWJBew2y5OWK5gJ8YpI4wj0tlevsla9LmR5oi/Ovt+bGTy+J0Y6Asdxe81a5Q4V0riQpv67OA
- I0wYNi9cxVpuJnOv1Ti6Sj84ou38Aq8kcLS9bLKTedLodvvNUdxJgoK+0ngw+68doMYFSoXMl
- lIDqYnODBKJCZfmJoT0QYQRgDDNZ46ZohsrqpCeLDEB6eQbMNI0MBfbhI4cTFyX1eX4+e9vx9
- t7t3jJ1tuqFOv5Tu5/hrNa2mrLYrd9FiLbmUK2SQumnldOsREDbB9WcKIn0SRLImqdtDx+I2/
- 8cvE32KAU335Ctqa1ik66KQ/wCBvQaHRW0iqP7avy5Az1grUWTwqTWHzmcjqmprpzLm6b/2pN
- hXBpHQesEPcdQf1YexfI1U/aN/5pg0wL9MPaCqywUuECO2cboN/lUWAwMxOtXL6BB2brLEMbO
- YN/lE6HPtW8/w33FiZF4Xy2pPeGx2F0NU7Ek3zRz0j071B+xvirqKOxpeq5x2c0rss4uFhQNt
- Y7iLRQm3mQPNsEhDB4CJd82SqUY9Wk/n5tRJWjV0CfkOl/TRydzfpeVxUhI8hW2h9NaSEFsxB
- mXlfPsuwNLu0pD8iSnFeleVAUf/oUxNLkou6T4g8TP+QAi0GxbbT2syRR/kZGtnfLjkucxiNA
- LxTaSXsn0rM2fYK6pjSLOwFjYF/MlSeYD9MyOQOGC/T3NbnECcGBbzihFadKXvmzZTpITKBBA
- w7b9RPdy8CG1s+/NItdWh85mM+Rd127eZAfOVVZ7YkLpXMhmsJdsHumkdosZaQo34ZeCCC+3B
- 9ESU+oJOGhKR9Qo7ZHVaqOaKfGyzKYdTgb3G+ooKlAvbHN8tyGxHV81A6Qp5YnbWnsjJGMZmj
- q0UI5MBKYnfkkTiRaNlmcCyw8C30ebi67brL6RYvGVQARB81sN6lYgdRfFg5uYdPLh8Z5h4a3
- XNYs/lVkuXCWKdWWP5bPP30RHhs0LwaGNmOVPaLTednTyJpF9VmVta5pmPuWLWNRkYWKgAQvz
- sJj6GDz3zDHwvoXk60LRjd9071Q9wtE1YywqBftKjVYi4pHeEBiQN0kZ5bhwxDHOwHs7APXLw
- VDCdftz0vShGjrioQPSgD9FO+aIqnUeWz/LVg+hiOpe5gpgzzJOfBrkHqbZCT4/ljxEy6kf3Y
- f4qF8dTyw9JVqFLEtrQNhlOpnSB4Qp7+NN/BErdvg+yVCKQoR/FTRYfPZjyf1dbEj1OLWOhUt
- btTpIlh0BNyB/R0TGhldDH/617n+cbVB8GyzMsUJhGs+j0poRDmyGVUNONArV1IM7CRUdukX3
- 9yW79cUc/ijtxfyPuwMSUDHeTM3HmARSF4cQWABROcNrQ6Yycrm4/a0Kcj1cz5k6YhHrQckJL
- wyrdbQjrEmeH5rjU5es84YzsX2ix95GM04mqZS0bLxUMuJfcncYdede9ykLYKHkqVzsXHn8kO
- QqTencl6JM8Myd97H9NlcuSfmHKWQb7GllgAZVPgF1Sd1XFdQ7+17BCvZc2G+k43uiz9agU9C
- BAr4YbMzLH6yREKbRJ9M42gRCOc0XR5zRqIpvlvCAnVsGHC03btVxoUr9MSVrI4c8vdcTwMXD
- 9KFchbDlhUB1c7SyIpsLYUTCd+utK9xa1vBflYw4kMk7HeiCsXlIsmSjbdiaj879U5oWA8cIY
- qLuUdwkumpkHG38z2NipJaNd5EiNC1vT9I0DxD9nFgnxdERAVycfRbeK1TjkIUD1yoIMQEnO4
- B2d5icmbR5tRmgsRZrRkE8tkOJPyzZ2Z9PvDLPSKBlAWhyh8DMDFF49Z2b3l7MTXNl28CPhbP
- d1pCk+WOhEsj42gkc8iWslMiHCIqFBg0gEbWLH6fNjdKXb/6Pc9Yz+ArzHIQJ+wL/oYDuTSjX
- RbNmyxQLz19UV5eGGAuJjd/cGaC/+v9FOYf0xm1cjky+alq36mC5lSNHt7H6V/ZECqaO3HmH5
- am9qTB+HPv4c4BZNrlwD7sHjV+EPDVdnCkwLi1YU8WlPmvWd+QzVhSEWjxUzbELoc98ueKZSa
- I9l7fF0D2YC4xT6cxvzJlFYSf0rzfdT1CwLqQCGnl++8iDzcDVd/CSy56zkojDyZsJUEsnl49
- hZPaIt6InUBRY6IKlvb1S/Qv1sEXITai49cnU+ULCk8O6HCk0QxYiP4brX3H8M7CkYKiC7DO+
- i+5fvohIDx7mF9oFgfkWOqzGwtBRz533RgznSplx0LEqJcfT4RbfbYF0mlzufPEkJTtWKGFTc
- 1QT7DQnBJi+Ua0nrpwpbw1C6O8TpxaUGD4zh/0zvmD5fi66Iz7ChDm0i37rCgci315045HmMA
- O0GewJye/5axCFhpi9r1B07QoRJ2KZTGvP+wferE5nmtzKUx/2fe2TSOMBOJNGh9FJX2J16wy
- vKnwL2ESk7d7uJ/ZuTrMVfi5jikFCN6Jf/0V+NPryaVH1MGkudwigEo7A5xxZjClZuMU5Gqh6
- iO8uFRUG4SpJ1+3J3NQFDW3TIWY91pq3P50UiATyoKvGnP74pNGbZrSt5+6owQ6BYUlu9+GNe
- HB9x4+f+MN0TUeuHzbTjFiRr8aDZvZI+YFLsqPGcyJD8Q4NJp3OdGjuYaLWvovX8LoxQGCKFd
- 28afD0fkLXUUn2TRQ3YkHoBu+bEQdRKoTf2g/TJHYPr/1dsObd9Qn2S36VtUolxqMSgUPZXme
- KCfjbD//V/Z/fG6WS0h0z+5WKCgWGY+XfgZm7ajt0Z+cfA30os4ahi5ybccXISP8qM4EDhGHn
- uCS6VETJoudrtUy7ilg2FZqbB2XZHEPsT20KHcQr+KBht12tkEGi/iGIRb389eEvnvK+BXFIj
- kO2bZotx3Pda9UsCQWCN3yESbPGlhjMFDxtnuO+GkbGPWSPwg6W87W+JAjnVPT0nWX5VjlOLr
- 9zo591B/12Q2EfIa5OpjYXhFOSSgg14+n33U8UpaE6Agmss3dlP9UkORV5LToT+5ULDNseC0t
- ZObUM3i7NLQNskaqgK3OrMBX5L9P1bvFw14JsCuVkqL4nYzpl93FNekYkpIFUVSHwAlU4cxcV
- ++5PTIz3hhZC2JrpAiX+lfeR2TTEm7hwSkxjSJFk7sYQ8W7MpVJZ0Z/qwudeu/LXK6TkWT79W
- iLLnDSGKOE0nPm2lamr7TOqfXIwEuFMADNX05ziK8ZT4mYx6DuVim8M68kODjeTTpjK0f9sf3
- LKE2kChI5UDCZIDUP/9WS1ihOLLEBUkD5f1KNRLFmPrV14DHrbYBYPc26LeIjkgO4r0CJcH4j
- S4qNx7JLpKGH4klDZLrkicm8xcHqLtH6wGIdB3RK3/pgIIPVsYD19PUUIQG/HeNQ+QyJb8oUZ
- 3SyjCE3/E3iDOuiK9/RVQ4ff8ejYdW09ITA8Cfk1tMmlf9h6FL0Ts8WT3H5FSBw+BICqYvjFT
- A2FX/xNlGP1YxnUJ3jkoAKRklV09TRL6ICwsSCwd1lT/rVkoMpS4ssh8uAQkhs8/NgAhwaE3a
- wdMmz76gKlMcgEgnqR/FEXmv7suw9Z93kyRSQuCZRCnZKk76sXcCxZAF52m11GB+MKWp7qpAv
- s+zrOsqjudNfBhaRgRGfE/9taABa6HCk3Iq8vXix+LyqspdoREEBPIBLZx2Y5nYqN6ppn0CWx
- Z9HsJHHlYhX0zSZUMr5Bp7LdbCVdxPpt1Vx1gf8VydhoCuhqBM5dfe1CKb2wTJA3uyDtLmIlo
- 9ooyj1jB7MrYmZlFchOm0BVmqulS0gQyyQME6uf8tSG5DxpKhzZm9BBnBhXWsP26BpBX+Esy/
- oXCAH4KhNTNeC5AWEt7qBXRZpelNI9MpeDg519umm/3pzA17pAkwSe4+K70cUt1N/rUCrrBpF
- 1YJOdbnt70CRqKgY1laYU92ChnYURTm5sU13fUtnk/pPsTgnMgXcAKoYHwm3aRbry3Nd2BUds
- 6WekrMnvwZMD0UtYVUHPQlMT1zDME20uDn3oJ8T7eOgA1CR++41c0cQmBaFcEEgu9PR1QJteu
- fXVaA29aNn3zYanX+0PrymS3HxcVcoV2OR4Yvhkk4tIlnhCiPeXSRs/cE7Yk+eoPLttpBU8hf
- NfCYX1q0ZGWiCB5BHT4dd9hVvhCEVOE9ABmLCavsZwD9V1C0DZGGX+yvNEK5NLKcD7PrujrhS
- tG6NMCBi0y6jz8n7cJ1n+GJ11tjDlxMF35sna5BuKvzLH356q5jxw/KA0Lpywwj1uOm8vyCJM
- Qh+Zx6X8tqR0wwzx4GNLtJWFgtD0b9RDIu/cvlztEy5iqn7zt5wvZg0Bw2/YH99kJznLISwQQ
- +sIjihSLbsYEkPBkU/pZpuMj8HZvPsTOXVIBPoHk5Gx8jj4655yUiXWwnfcrzQPyLBZUdDwdv
- WmhXFVgM33fJv+r6E+j9VZtTP7mEsfN7SLJlJrxxASeJkr4wOerkAHo5lpD7oQWwISOvq80AN
- 9uHtlkV5jR/1pKCu8zycQ9nACmH88oIOV5l5uCnN2Fls23yHwJXBjK76vTLxN70LB4PUWk+OE
- rliAIvsckpKJ5yDhFjcpMLO8sCiRh9MUGN5ksYXDSyPZAvj3Hrc96KBcpdV1AOMk2dwh9RMh/
- /dCX719zzfGhXwU4iuF2FZ/JvymXT+lkmkCeS4AALjmSYcSzY92wzmB1/7DCLScL4K3lSfQQu
- mDCzNNlkLNFjNsEWq37I8yMwiL1j/UThM0GvZlx//9XUbUTKbMQN3n/eKLHwGBWrCJKhdUHiw
- qZKtyiRneKYGhPlYrqNSy/U/D/pavFrZQzmveSrGWwhdhfI+EkBognmWT8AFpEON2XP/ubt70
- O0r+/WKFtqmkK+MonbOulYuxx9Yeb8GDLaS7/+y2WfVK3jaHo4jpT/KCWFOF+YPeR1H6GI9bk
- yUYndSuuDYz/NYykkLHB6v3ae/XodOmxAKg/ojyMaKwB+59nb4GKlzQZDVy2I//+YKdqCL/8Y
- PnPZ/rAWoevQ=
 
-On 12/5/26 23:20, Johann Klammer wrote:
-> Motivation: get those low-res modes working.
-> IGA1 also has an additional clock divider.
-> it extends the usable clock down to about 12.5MHz.
-> This is rather necessary for dotclocks below 25MHz.
+Hi,
 
-Maybe enhance the commit message (length is OK, so keep it short).
- =20
-> Signed-off-by: Johann Klammer <klammerj@a1.net>
+Withdrawing this patch because another patch that fixes the same
+problem is available. Sorry for spamming.
+
+Best,
+Piyus
+
+On Mon, Dec 7, 2026 at 8:00=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
+e:
+>
+> Reading "file:query_streams" returns the names of the file's streams
+> through ni_query_ads().  When copy_to_iter() copies less than asked,
+> because the user buffer faults, the loop still advances vbo by the
+> whole name while *pos moves only by what was copied.  For the next
+> stream off =3D *pos - vbo is negative, and the name is copied from before
+> the start of buf.  No crafted image is needed: a read(2) of
+> file:query_streams into a buffer that faults part way, on a file with
+> two streams, does it:
+>
+>   BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x292/0xf10
+>   Read of size 74 at addr ffff888022bb5ffd by task h/9449
+>    _copy_to_iter (lib/iov_iter.c:197)
+>    ni_query_ads (include/linux/uio.h:228 fs/ntfs3/frecord.c:3438)
+>    ntfs_file_read_iter (fs/ntfs3/file.c:851)
+>    vfs_read (fs/read_write.c:554)
+>    ksys_read (fs/read_write.c:696)
+>
+> There 2 of the 5 bytes of "aaaa\n" were copied, so the next copy
+> started 3 bytes before buf.  With hardened_usercopy=3D1 the same read
+> hits the BUG() in usercopy_abort() instead.
+>
+> Stop at a short copy and return what was copied, or -EFAULT if
+> nothing was, as other read paths do.
+>
+> This was found with syzkaller driven by an AI agent; the fix and this
+> changelog were drafted with Claude Code and reviewed and tested by us.
+>
+> Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data st=
+reams")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 > ---
-> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
-*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
-too.orig/drivers/video/fbdev/via/hw.c linux-7.3.0-gentoo.work/drivers/vide=
-o/fbdev/via/hw.c
-> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/hw.c	2026-12-05 21:0=
-6:25.692339068 +0100
-> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/hw.c	2026-12-05 21:0=
-8:42.480342794 +0100
-> @@ -1498,7 +1498,19 @@ void viafb_fill_crtc_timing(const struct
->   		&& viaparinfo->chip_info->gfx_chip_name !=3D UNICHROME_K400)
->   		viafb_load_FIFO_reg(iga, var->xres, var->yres);
->  =20
-> -	viafb_set_vclock(PICOS2KHZ(var->pixclock) * 1000, iga);
-> +	if(iga =3D=3D IGA1) {
-
-space
-
-> +		if(var->pixclock > 39750) {
-> +			via_write_reg_mask(VIASR, 0x01, 8,8);
-> +			viafb_set_vclock(PICOS2KHZ(var->pixclock) * 2 * 1000, iga);
-> +		} else {
-> +			via_write_reg_mask(VIASR, 0x01, 0,8);
-> +			viafb_set_vclock(PICOS2KHZ(var->pixclock) * 1000, iga);
-> +		}
-> +	} else {
-> +		if(var->pixclock > 39750)
-> +			printk(KERN_WARNING "viafb_fill_crtc_timing: IGA2 may not support pi=
-xel clock below 25.175MHz\n");
-
-spaces and pr_warn().
-
-more below.
-
-> +		viafb_set_vclock(PICOS2KHZ(var->pixclock) * 1000, iga);
-> +	}
->   }
->  =20
->   void viafb_init_chip_info(int chip_type)
-> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
-*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
-too.orig/drivers/video/fbdev/via/lcd.c linux-7.3.0-gentoo.work/drivers/vid=
-eo/fbdev/via/lcd.c
-> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/lcd.c	2026-11-04 08:=
-38:55.000000000 +0100
-> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/lcd.c	2026-12-05 21:=
-10:52.252346328 +0100
-> @@ -574,7 +574,19 @@ void viafb_lcd_set_mode(const struct fb_
->   		viafb_load_FIFO_reg(set_iga, set_hres, set_vres);
->  =20
->   	fill_lcd_format();
-> -	viafb_set_vclock(clock, set_iga);
-> +	if (set_iga =3D=3D IGA1) {
-> +		if (var->pixclock > 39750) {
-> +			via_write_reg_mask(VIASR, 0x01, 8, 8);
-> +			viafb_set_vclock(2 * clock, set_iga);
-> +		} else {
-> +			via_write_reg_mask(VIASR, 0x01, 0,8);
-> +			viafb_set_vclock(clock, set_iga);
-> +		}
-> +	} else {
-> +		if (var->pixclock > 39750)
-> +			printk(KERN_WARNING "viafb_lcd_set_mode: IGA2 may not support pixel =
-clock below 25.175MHz\n");
-> +		viafb_set_vclock(clock, set_iga);
-> +	}
->   	lcd_patch_skew(plvds_setting_info, plvds_chip_info);
->  =20
->   	/* If K8M800, enable LCD Prefetch Mode. */
-
+> Tested with KASAN on d70570cf8003 (fs/ntfs3 identical to mainline
+> c3500c5ef648; the patch also applies to next-20261204): the read above
+> reported 15 of 15 times before, 0 of 15 after.  A read into a buffer
+> that faults at its first byte now returns -EFAULT instead of 0; a read
+> into a normal buffer returns the same list.  Reproducer available on
+> request.
+>
+>  fs/ntfs3/frecord.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
+> diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+> index 16ac847de48d..d9dd05aba4bd 100644
+> --- a/fs/ntfs3/frecord.c
+> +++ b/fs/ntfs3/frecord.c
+> @@ -3438,6 +3438,7 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t =
+*pos, struct iov_iter *iter)
+>                         done =3D copy_to_iter(Add2Ptr(buf, off), min(used=
+, bytes),
+>                                             iter);
+>                 } else {
+> +                       used =3D 0;
+>                         done =3D 0;
+>                 }
+>
+> @@ -3445,6 +3446,12 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t=
+ *pos, struct iov_iter *iter)
+>                 *pos +=3D done;
+>                 if (done >=3D bytes)
+>                         break;
+> +               if (done < used) {
+> +                       /* Short copy: *pos is now behind vbo + err. */
+> +                       if (!ret)
+> +                               ret =3D -EFAULT;
+> +                       break;
+> +               }
+>                 bytes -=3D done;
+>                 vbo +=3D err;
+>         }
+> --
+> 2.34.1
+>
