@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796650678;
-	b=pFiFtECpILq1nDN04H6Ib/TxfYvx3DwMHKj7YZ14GQwOMNIGnJmjWCnliS7HyW6Pk/hP
-	 5e9pQcY1K5QGBDW6cURj+cXhXHfAFuP0pDEkXyxiM7e9seesr+xK0D2PKRP/MrHGvgiC0
-	 3QOVTF2g9B8Tmz+pRHNBUCf+3SgjjW1RG9Xrh4H3Nc5DRmZcSbvAhyInTL4Yzize2d6Xu
-	 uTacqJKNBkB2JnerA3dElrPm6ugm6oqAweNXnZuzjdbLpXixq+YP79GA5KXA7QOTKF2sE
-	 OjbOwe7H+3lkDPs2502wbXbPX3ZNqc5gWrelN4ixQlg/3BwIxes6w/qNADMwAA1pLqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650678;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=42waLCYcH31p3nK2TXqGhocVWDg3Rmv8eKGwsUr8WlM=;
-	b=X8cthHDsDuyVwTte5rlTFfZzFa3JunlcGJErn2JiL528D0CxMiPY+i5HD8HLY+eB2mf7
-	 CwI0p5tyKzlbRUlna8F238lmiGOeZod8HnVu41LLE0FjZVJ3OYlEtKeRKk73pzMP8CRNi
-	 1z5UC81ClgeLQNuDn5FJNsvvQeY6sWF4ZDKQ6/tv24tGar/9nzLSNQKcj+gLyGV75iTR/
-	 iXCLcpwaiwhWKHeb63QKQjqEBE9h5izXFkT6Ma7EqF3rqGFMPBYx75mgy+eJCPKTukL/i
-	 BnKskqVYDqyPi9w7K12/GCIZd8GWGyP0OTRO2/U/ZL3WMfqw0VwyDPPVtOoNKDyxn9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A6YrebXA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.70
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011070.outbound.protection.outlook.com [52.101.52.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796650694;
+	b=HbuqAD5yFO1Xv8Tyls+93wJlVxJPGaRmc8AGt9TM9g+kzqFkjv8mTbRQTY1CR9jwXqC4
+	 KLWJ5buWD4ORjuIrdvfEU5hR3ZuMGH5fCykBOBoByH2g5xeCg1bvqEm/VN+/a1w4Mk466
+	 TdjZ2Nt36gaOh1HdrUM2xz9ibsDXei1wuk8/81h4h3BGf+qmYzwUidm0B11YP46LAFVR0
+	 CcxUCCjXQcLEwtHKY9iXVc7aoN3rs5uwR96TZTEXvaRKRcbPp2ujHTkaXQBO2AWcslaUw
+	 o9WfsObQgtlGEqi1c+JLBr3S55zv5lKiGlBT+opgD3REYHOfkuKcRcuPsu8TcGlca9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650694;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FgTG3PPnzdV+v5muSc0W617erz4c416c107m4sczl3M=;
+	b=s7GnNP01UWm7z3hLa6zyyI4pKWzP4yYR3rd2W2aOhcSIdBpr6vBF/oEnuMZgQrIgdB9U
+	 MtqTvFJtWpbpo31HQzga0gojLpC8soYKJxoR+HJhVNFI+JSjgcbQv6+IqL12SmgOQubT+
+	 xJEZMRpBmar6ezwkAuW9Semk0wlk6reaZ6jHtlO1EknlYL66NauZuyr9gGE9Z7KsRS/22
+	 1oEG4WqdyMpf0YUyV6M1TzlCpXbGKUfQIaxKUb7kRd/Fr0A/hfS+plIewDNLg1XkSDj4h
+	 46evnv2NS7lL9VJ4TxZBbZ+CqNai5IN9fp0smjWtKQ6Y6PBGkD+3w1WZ7ezr2XqwEXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=readmodwrite.com;
+	spf=none smtp.mailfrom=readmodwrite.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Un/dXFHe";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ACE606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5ACE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97FD606A33C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97FD606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=A6YrebXA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nB0lmGRGT4Ai1JbB1wvN0VgAXzsWpo+BkuoRROG7L9DDrcoiczwXL01eB1IBrCuVgqMmkQs8g9saJAN+m7JvbpqS3TNZcVzg76o+q9TpniWazHNgndwV9WY8TUIH0NOuRwBDAnch+FL3XSDuc+KWoxkLcoscJHP+KfEfwBAGzeS/xo9xV+twMbVWC1nDcBTW89cN3RMuR6bE1kPLSUOzz5xL93JTu2krYJWL4l/jsGWL36rP2XOA0G9nWwxPyePqcyN0PoR/KhRu9F9RE82I0rqWqflNAR9OLIC9Ie8XxJ26hfBIc4VeD9x+8AgYyNnbNY2CCx1t/aqJIGsAAVzLNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=42waLCYcH31p3nK2TXqGhocVWDg3Rmv8eKGwsUr8WlM=;
- b=HZqBVnfyo7EgictC6vVivE2Jn2OvzwpU7yIpU1nWAAaLPpXn3uM+qzxuwWq2drff93ixbaZ1PodvnhPthyvUENprAdm2HaAh6wr3pqlOI9c4x6FGz2ddyK9SuXriz62/ipnyu+h9WHp0v3PcfojGvTZbS7/srYzBh0qfuGvFRiruBQh7s3mMuipx2cLoZqfXrl6PNoTJTKrnXkpJWid7q4HR9raikmuT/grLVkYaFFX3qkrB9S0dMrIrA3yDzIGGK4Ga5Qtfx4kU9fQz7UeswpXtF5MwMxO68IYsoD/hLVBC8jqD4FLmAMSLO9EJiEV5z44bB0QVRnx+o77hmeNsnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=42waLCYcH31p3nK2TXqGhocVWDg3Rmv8eKGwsUr8WlM=;
- b=A6YrebXA/0p7739ULa2xxwZNQL27tSJdPfqN4zMFrbVdEDt1ZsYvD4JIuPLvrVYOMlMJtABPJ/m0ixOjj1R3p5jhAzU0GGIqEeg/l+b1dh52cCaClkEEx0JxgUBMTfRf9VDLV9Nfp4ObQQqRacZGysmLDMP3od988l3MR48tses9ro8BzepAM968YWqz4WAqWC46BdNuaS/8+XkuXWEjwEOg4wiM4NZQgQvOt22krOfp4IiqFp376MdlqXQj6/uTIMeAFNVR7j26FZdhDiOkOH9dlrwVwcOtEMvR45DhckJRB6eHGv+78uOkKU0b02lO/yRC+J4IC2M0rETtd3LDsQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- DSVPR12MB999174.namprd12.prod.outlook.com (2603:10b6:8:389::5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 13:37:53 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:37:53 +0000
-From: Eliot Courtney <ecourtney@nvidia.com>
-Date: Mon, 07 Dec 2026 22:33:11 +0900
-Subject: [PATCH] gpu: nova-core: gsp: cmdq: check that MCTP message fits in
- the read area
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cmdq-fix-v1-1-31a2e012c97b@nvidia.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNz3eTclELdtMwK3TTj1BRLi0TzFAMjYyWg8oKiVKAw2KjoWAi/uDQ
- pKzW5BKRfqbYWAKHZDnRsAAAA
-X-Change-ID: 20261207-cmdq-fix-f3ed98a7d023
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: JK2P305CA0012.IDNP305.PROD.OUTLOOK.COM
- (2603:1096:180:12::17) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key, unprotected) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Un/dXFHe
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2764134f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:38:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650691; x=1797255491; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FgTG3PPnzdV+v5muSc0W617erz4c416c107m4sczl3M=;
+        b=Un/dXFHe2/hMgshZsQuh269tY/tiLVkckLR9ptAwN2GYZRcSLkx4qwP3EnO2+Q1pwk
+         slq3mPqSyUR7VtQ17DeFw2NU0ahG+zHjRHOd9JIS5NcE2we3Jor/6v7tJwF8o+axz5ii
+         0h34WQ+d1EB6wvHnCTPwv4EyUEkaSSXB+pwIRUERnCIyvh9DX9URhpG4g35h3gW2dJyH
+         kbVUtHixlXkd4tJ1e/LtYUqQ8vvmeaGUDWRMtP4+GE8n9FAiA6xGM0mna1lm/BlERnw+
+         LDcqfDAyhEmRH+NAOduhkISLdiiypWJPc666i3ZC4I84QZ8R/RG+kPyQCcktyfNyCxyh
+         pGng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796650691; x=1797255491;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FgTG3PPnzdV+v5muSc0W617erz4c416c107m4sczl3M=;
+        b=VDQXQ8z5fi0Ebf1h7WVutxO+Rcn/caDFLGEjSkKOyH1dzYq/YPBgyOcugCS3631MO3
+         IJQV7CL+CjeyxXjKAs207e5WkgEeaYJP4+X+0wOA4rKyn+cppfsN3zMHzc31FTjl2mLH
+         Tksh9VqXIHw8Lf++zZ/3e5Q6lPS2mI843IXcHVWFOXETxETzwSvnljEYtYKz9aLE3Lxc
+         D9a/FQsZO53rh5ZoCMLII/UwXXt9UsDbdcxY0SWvALkuqMf9jM0Wx+JSNcn/5WvlQ1mu
+         JjE2wBlgXSKvTtkjt3bZLmcemBz9C8NxQNqbJVv+mYoJmsOwsbK/U3drxr3G3cyXu/Eb
+         xzig==
+X-Forwarded-Encrypted: i=1; AL+hErGLUoIZceLMgT0pehj5kZk7VjIhAWdB9W4Z/fUedUdCvL1WBb5Q+ixtcZZzSftX0basGWYf66pmzojGGjo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH33/uT1a0u2q8MJ+SMDBIU5xawyMGakIQYBwLyaEReIMpp1cHu
+	FsNUXMlUr01ePJPpsfSYc4acvSsB6jciik3rv54uN7ntdmHZWOP/EUrpZo1ygpISdeo=
+X-Gm-Gg: AZFdTZdmJabnV74oc/4kkz8T+rOC2S9xZJUySslIF4A1gesdHvOon2mOLWxlqzHp8xe
+	HmoVv8iBuOrATq6tD1NDcWmjZTkQV39JZhaqGEbnpfbDe2hTnBRW4M+Jhryc/hCc+2enw3v2bY1
+	Igp1QawyL5jKOYogts2OboNnGtY44bf8gJASPrvnvaC4fXOwi6KeglP3GmmkReT0Gdx/3bE8JM1
+	Z/T9o4SUHqUvlqN6NABL6+j0doLuhXTLxeS7y+ghAlVzb7bVhmy7wxr1tathIkfsDTmqQie4N0P
+	cZO0qVP5Fr6SAcKPld6nNsg1waaFAHEbj6wrJ2nGk7ZAhtbToHPUfuDvsBof6tsbc6jD++q+1JW
+	NYNdGZcD4HSVfg9OFrVdQudgxQKNQM+z7x/8AXgqfzFGYI9h5htsD+30ULENdS0Y3w73I+8us+E
+	qEbdpPzVobTuKjtBqSI80RfONJ99TU7gj5KEdlQSySmO3g0jDa9IWh7Cep7KPrSSQV5m0CWQ91S
+	s8mG9qo2jQ5AitPAA6BcZCf1eqUWmuGQcORrqZ5CZuvrk9WC55GXVWJdsQ0Tz0T3Rgymc5uzjMO
+	RGN9cNmJ4gXSCu/KIIF6MVmh8uGQ8opY
+X-Received: by 2002:a05:6000:2083:b0:4a5:b0ea:3f5c with SMTP id ffacd0b85a97d-4d1e263ea53mr22053651f8f.2.1796650690812;
+        Mon, 07 Dec 2026 05:38:10 -0800 (PST)
+Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:38:10 -0800 (PST)
+From: Matt Fleming <matt@readmodwrite.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Marco Elver <elver@google.com>
+Cc: Alexander Potapenko <glider@google.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jani Nikula <jani.nikula@intel.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Kieran Bingham <kbingham@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Caleb Kan <calebkan1106@gmail.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kasan-dev@googlegroups.com,
+	dri-devel@lists.freedesktop.org,
+	kernel-team@cloudflare.com
+Subject: [PATCH v5 00/10] stackdepot: store compressed frames in stack records
+Date: Mon,  7 Dec 2026 13:37:57 +0000
+Message-ID: <20261207133807.3175503-1-matt@readmodwrite.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,142 +119,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DSVPR12MB999174:EE_
-X-MS-Office365-Filtering-Correlation-Id: e35430fd-74a2-4164-8ff2-08df54674aee
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|10070799003|23010399003|10067099003|56012099006|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	DqWMTyqpz1QUNUyATCHdru3H7V9ICu9jgYYD+BfCVqshMvlXw2wXtdKGdtaFiMKm2umGIzwQRu5jClH/6TKFyzJbLYC+NhmkZ1sAMkQpV2y6ByeJyJ0fQ2Th1mP0m5t9rNfUTc8YlGT1PsEcgNI0eSE4xl4BziAQY921xrtFhtudCNRKCs7ELQ0+YkB2E54pTOzaUZ+FrzPyB3Jh+XAsEvKVf/Ya3GA3KvMKu+LCN5PSAY4RRwteh3WhnQtdG61j9V3Bnn9DaSVMjh+dOtHUZmfDXgaHMoJiJTCmerQSidiUymC7x7Vee/rDS+OlmDM/00QMxhA8LunzNbAfm/40OdMM2QEAItRHxpK0tFSU5DgUBUrmftx2YirqBlWMpQDPZtEWcBW/N1r9CTHboOTOTcZksEBPz1oWN9MuZ3JrfHySFarcRER47j8+Dmsve3ErVawtbWhvgRolGTm7eu8KoSJbVRDmoCDQVG9g7kWeGNpgjfNu8c/anYecOItzSBy/ediU65PhRQmgUv9JROlZ2pQKWQchbkZRIeiriESP+T6OOeLuCGxsOxHoqCtWs9GUlCfgYaxCZsCIY3C0oNcdXD1qVCFNdWhvO3HfHkIj/BMIh84NaIevxIKieU5z4Gi8tVN4bgMGx7CyHOciJI3fR8YMJXW0EbXBzQsq//6kpxs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10070799003)(23010399003)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?enE2dzdGeWFwVmVGRlVpTmlzQlN5aEdIbUFoU1JYbGV1SWRRd1hZQjExaHF0?=
- =?utf-8?B?eUlQRFc3WUxWdHVXUC91cjNJZFdTUTd0NTVKSWtmOTE5cUF4S1BPTldtdm56?=
- =?utf-8?B?NTdOeXlmenZxSi9TNWlQTW9MeU9hT1RUQ1pyZHFOaW14Z1RHVEVRNElQTW96?=
- =?utf-8?B?RTBGcmo1amxOdEdJYkZ0aWIxbklBNHVua2FKUUd5aHBjaDg5UkRUeDhFcW5Z?=
- =?utf-8?B?ZGFFS3V5dHNCV3I2UkpiKys1b0FBcjNaVEF0cjZEWVpjOXNoamNLbXEwbTNW?=
- =?utf-8?B?Q3JlRFkxMHoyY1VVL1F3bkxiWVFYcUg5dldGTXZ2ZCtRTEZ3SHFNWFAxM3Bx?=
- =?utf-8?B?NEI3TUQ1SU5Yc002RWxySzRxV2JzT2RLWEkyNmQ4TlU4QVZaYmRrSHBtdmgv?=
- =?utf-8?B?dUdRcTNya0NEbTRGMmNxTFBIVjd5OWtab0MrOGNiYzZUL0ovK2trOTE2WEZI?=
- =?utf-8?B?Z214RXI0cCtVTENZZlpiRmlFZnZnQzd0S0ExM3pPRXRld2JJT28wMDVLSE1T?=
- =?utf-8?B?R3pJY0hHcmk1ck81ZVFza0duUjFnWnBqSjJYaVJGRkE1TWJKOElSdjgvRDdS?=
- =?utf-8?B?Mzl2ZE1Jb0hOY2FxT0ZPVkQ4UkdaRFZTYzFxZjFvVmQrUExQWVdUaENpSHZ6?=
- =?utf-8?B?QWw3OGZGSTJKY1hLWnNkdkF0czREWjRmMXFPdnpFeGdKYW5sUTdEMVBLaDg1?=
- =?utf-8?B?a1B6cWc5blA0UU41TUh2anVYWEFpWXlHTVZ1NzZqN1NNQXR4c2VFTDVuaXVw?=
- =?utf-8?B?NGdhTmRUYld5c1dKczZZTmF3eTlYQnBJTllIUFlCMnJHYzBFUHFxM2ZGT0p0?=
- =?utf-8?B?SE9SOUV6S2s3Q1BMRndOYlMzellEZE0wT25JdXlCaFd4OEZXQ2dSbGx5V0NY?=
- =?utf-8?B?SUtxeE1QT2UwQXhZdGg4bmV0Y0tnZXV2YWcrWkh0bWtnSTlmQ1NZZzdRS09J?=
- =?utf-8?B?RU5qN3o4VUx5UDM2bWZ1RGlNeFNBMEg3Tk9NSTNBdEROSzMzYnV4YzFMcGtB?=
- =?utf-8?B?VGxxRWlnWkcrcXZlOTI0TlYzdHlqOE1qZDNUT2xtRHpCWWpMeU8zTUFrRXFm?=
- =?utf-8?B?ZHdNaVFKTGdiT29Jc2pKVFA5R3pwYUpzdkpod2NZQ2YrVmZzdm5CQTFXaVF2?=
- =?utf-8?B?RUgydUpQKzcxdWowTk5EZUd1K2hDL2tuclBScEdsRTkvL3llVkhHd1E2MVVs?=
- =?utf-8?B?VU94eHlMWC9ZVUlNNCs4enlwY0RaSEI0Y2pKSFVLVlBjVjZQSU96N1dOME50?=
- =?utf-8?B?Qi93WHBwc1F4WDZGMG9IVjE0UWVXcGR2ZEY0MFJ3N1NEY1pPWDZmcnZHMTJC?=
- =?utf-8?B?Q1NBK2dYaDg2aFE1aFlrS2gxTDV4MmRNTjJDczdOQnZVMnY2MmZITTY3OUNz?=
- =?utf-8?B?M0xsbkgwbUgxaXhtWWlPZTJBMzJ1OFRZSTlaa3VUSHoxSlVkYTA3U1ptaTgw?=
- =?utf-8?B?cmhISDFUaEJyYmcrVWJQVFpPYncwSHRiWkl0UzBYTlphN3RtZTdKWCtSaGtm?=
- =?utf-8?B?YkoxR0RSZ0ZHY28zZ2pNcXZYK0RmS0VMdmd6S0l5clE0ZWFsSFBZR0ZLTTRi?=
- =?utf-8?B?akx2Y3lUY3ZXekNRSFBvU2M4K3JPYWVKSjkvYVVwYjZHYWg4MnFKcGxQKzlr?=
- =?utf-8?B?dlJBWDJzUkZMcnNZWkFCdjJVc0RBelhmUGNWRW9HMVljT0p5bzYwQyt0Visr?=
- =?utf-8?B?MEk3Uy83ZHFZTytYeFRRMG5Telg1aTVsQ1pHYzBCZXhsZVJUUDNyYWg0RlpP?=
- =?utf-8?B?dDVCcEtJM3hzV2FOYUMzTkR1Vm0vcHRURExFaUxvWERlRkFhMHVnTlcwU1Bv?=
- =?utf-8?B?TlIxUGFZTFIveW83QmVic2srSGRkUHVHS2FNVGtNc3Zia0tBQ0dzdHpCQ1Vw?=
- =?utf-8?B?TU9zL2VrUm8xNW03aWoyWlJMSU1yNmYwNDZXM0NJK2ltbjBCOHQ4dXgxaGpq?=
- =?utf-8?B?MUlhTUVIclc2NGk5YVdXUUh6QzZkZXVtTFNoZTEzaU4yaFhPS2VJSjVBS0dl?=
- =?utf-8?B?Z29QcHc5V0RjNCt1ZzVockdnd1FPM2VLRVFBQThOUFFtUGdoVzQ4OHFTMTlN?=
- =?utf-8?B?ekhNd1kwWEdxTzd0d0p0eFFTUWgxczl6SUlNMk4rbG9hVVlST3VWcmlzZmtq?=
- =?utf-8?B?ZEY3dzVEWUwzYjdSM1gxMHhKYWUrMGk2L005STJUZW1SVFlWWE9uMDIyanB5?=
- =?utf-8?B?eEhhS09QVnBpTHI3aS9PMlRZNmM3OGRueENGT2d5OGJXVTJYamVrUGVFNThj?=
- =?utf-8?B?ejhkbTFrWEQrNFkxRnBtcVVQZE9yd0ZNNjhuWE1EL2lwYXQ1ZGhTQTF4Z3Y3?=
- =?utf-8?B?ZGVDMzF6aGFIT21LM1dLNHkwTmhrbzJVSDlZVi8yMGl3eDhTSVl0RWhQYUZH?=
- =?utf-8?Q?rQ/94JLfRQG7gDjYmc/6pMf6jNBFNe5YJxCJkUqbgWOyg?=
-X-MS-Exchange-AntiSpam-MessageData-1: RrsKMcIS0C6/Aw==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e35430fd-74a2-4164-8ff2-08df54674aee
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:37:52.9885
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M9d+fy6exTfkrUXReIgP8v8/eeeT5T38jfph+KBqj11RHfxafm8h2etpxq61S2xrAwdrnGyProvIx3gazEiQtQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999174
+Content-Transfer-Encoding: 8bit
 
-Currently, `wait_for_msg()` only checks that `header.message_len()` fits
-in the read area, not `header.element_len()` (the declared MCTP payload
-length). If `element_len()` is larger than the slots available to read,
-`consume_element()` advances `cpu_read_ptr` past the GSP write pointer.
+From: Matt Fleming <mfleming@cloudflare.com>
 
-So, check that `header.element_len()` fits in the read area and return
-`EIO` if it doesn't.
+Hi,
 
-Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
----
-Check that the MCTP message's declared length actually fits in the read
-area from GSP. If it doesn't (something is wrong), also advancing the
-read ptr past the write pointer is not good.
+Cloudflare runs KASAN on pre-production servers, and on some of them
+stack depot keeps running out of pools even with stack_depot_max_pools
+raised to 65,536. Once the depot is full, new persistent traces get no
+handle and later KASAN reports lose the allocation and free history.
 
-This is based on drm-rust-next with [1] and [2] applied.
+v2 of this series tackled that with a trie that shares common frame
+prefixes. Marco asked how much of the saving came from compressed frames
+alone [1]. It turns out we can get a decent saving with just frame
+compression and none of the trie complexity.
 
-[1]: https://lore.kernel.org/all/20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com/
-[2]: https://lore.kernel.org/all/20261204-r000-followups-v1-0-17164ae87e31@nvidia.com/
----
- drivers/gpu/nova-core/gsp/cmdq.rs | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+When every frame of a persistent record is within +/-2 GiB of _stext,
+the record stores 32-bit offsets from _stext instead of unsigned longs.
+Evictable records are always allocated at maximum size, so they stay
+uncompressed.
 
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index f526558d4d59..fb84f4fd8953 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -626,6 +626,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
-         }
-         .map(|(slice_1, slice_2)| (slice_1.as_flattened(), slice_2.as_flattened()))?;
- 
-+        let avail_bytes = slice_1.len() + slice_2.len();
-+
-         // Extract the `QueueElementHeader`.
-         let (header, slice_1) = QueueElementHeader::ref_from_prefix(slice_1).map_err(|_| EIO)?;
- 
-@@ -633,14 +635,21 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspMessage<'_>> {
-             dev_err!(&self.dev, "GSP receive: bad queue element header\n");
-         })?;
- 
-+        // Check that the declared MCTP payload length actually fits in the
-+        // slots available to read. Otherwise advancing the read pointer by
-+        // `header.element_count()` could move it past the GSP write pointer.
-+        if header.element_len() > avail_bytes {
-+            dev_err!(
-+                &self.dev,
-+                "GSP receive: read area ({} bytes) shorter than element ({} bytes)\n",
-+                avail_bytes,
-+                header.element_len(),
-+            );
-+            return Err(EIO);
-+        }
-+
-         // Cut the message slices down to the length that the queue element header declares.
--        let contents =
--            trim_message_slice((slice_1, slice_2), header.message_len()).inspect_err(|_| {
--                dev_err!(
--                    &self.dev,
--                    "GSP receive: read area shorter than the message\n"
--                );
--            })?;
-+        let contents = trim_message_slice((slice_1, slice_2), header.message_len())?;
- 
-         Ok(GspMessage { header, contents })
-     }
+On our production KASAN hosts this reduced stack depot pools per 1000
+stacks by 41.5% on x86-64 and 27.1% on arm64. arm64 saves less because
+we run a lot of BPF programs, and their code lives outside the +/-2 GiB
+range around _stext that can be compressed.
 
----
-base-commit: 874b607ce661dd086197c851cbb81f75fb16c4c3
-change-id: 20261207-cmdq-fix-f3ed98a7d023
+Compressed records aren't contiguous unsigned long arrays, so callers
+can no longer borrow stack depot's storage. Patch 1 fixes an existing
+bug in DRM code the series touches. Patches 2-8 move every
+stack_depot_fetch() user to stack_depot_fetch_into() or the print
+helpers and then remove stack_depot_fetch(). Patch 9 stores compressed
+frames, and patch 10 teaches the GDB helper to decode them. Debuggers
+outside the tree that read stack_record->entries directly, such as
+drgn's stack_depot_fetch() helper, will need to check
+STACK_RECORD_COMPRESSED.
 
-Best regards,
---  
-Eliot Courtney <ecourtney@nvidia.com>
+Changes in v5:
+- Drop the per-architecture hooks and store frames as signed 32-bit
+  offsets from _stext on all 64-bit kernels (Andrew). This compresses
+  the same frames on x86-64 and arm64, and extends compression to other
+  64-bit architectures, including UML.
+- The GDB helper decodes frames with a single _stext-relative decoder.
+- stack_depot_fetch_into() now WARNs if the caller's buffer is smaller
+  than the stored trace, instead of silently returning 0.
+- New patch 1 zeroes the DRM contended lock backtrace buffer, which
+  printed uninitialized memory when the stack depot save failed.
+- Rebase onto v7.4-rc4.
+
+Changes in v4:
+- Write *frame in the generic arch_stack_depot_frame_decompress() stub
+  so callers never use an uninitialized value (sashiko).
+- Use the address of _text in the GDB helper rather than relying on its
+  debug info type (sashiko).
+- Rebase onto v7.4-rc3.
+
+Changes in v3:
+- Drop the trie backend, the stackdepot.trie_enabled boot parameter and
+  the trie KUnit tests.
+- Drop STACK_DEPOT_FLAG_COUNTABLE. page_owner reads traces with
+  stack_depot_fetch_into() instead.
+- Remove stack_depot_fetch() now that it has no users.
+- stack_depot_print() and stack_depot_snprint() decompress one frame at
+  a time instead of copying 16-frame chunks.
+- Store compressed frames directly in hash records, using the u16 size
+  and u16 flags header layout from v2's COUNTABLE patch.
+- The GDB helper decodes compressed frames instead of rejecting trie
+  handles.
+- v2's patch 1 landed as 8f56ea8e0706 ("stackdepot: stop preallocating
+  after the final pool").
+
+Thanks to Caleb, who wrote v1 and v2.
+
+[1] https://lore.kernel.org/all/CANpmjNMP=NdD8ZE9rPwikUBcLwc8V=J648X05YGPn41yAZ5hmw@mail.gmail.com/
+
+v1: https://lore.kernel.org/all/20260817-stackdepot-trie-v1-0-53870ca1651b@cloudflare.com/
+v2: https://lore.kernel.org/all/20260908-stackdepot-trie-v2-0-1996d5cef732@cloudflare.com/
+v3: https://lore.kernel.org/all/20261113185702.1332171-1-matt@readmodwrite.com/
+v4: https://lore.kernel.org/all/20261119153143.4099483-1-matt@readmodwrite.com/
+
+
+Caleb Kan (5):
+  stackdepot: add caller-owned stack trace fetching
+  mm/kmemleak: use stack_depot_fetch_into() for leak reports
+  kmsan: use stack_depot_fetch_into() for origin reports
+  mm/slub: use stack_depot_fetch_into() for owner tracking
+  drm/locking: print deadlock backtraces with stack_depot_snprint()
+
+Matt Fleming (5):
+  drm/locking: Zero the contended lock backtrace buffer
+  mm/page_owner: Read stack traces with stack_depot_fetch_into()
+  stackdepot: Remove stack_depot_fetch()
+  stackdepot: Store compressed frames in stack records
+  scripts/gdb: Decode compressed stack depot frames
+
+ drivers/gpu/drm/drm_modeset_lock.c |   7 +-
+ include/linux/stackdepot.h         |  48 ++++--
+ lib/Kconfig.debug                  |  16 ++
+ lib/stackdepot.c                   | 179 +++++++++++++++++----
+ lib/tests/Makefile                 |   1 +
+ lib/tests/stackdepot_kunit.c       | 242 +++++++++++++++++++++++++++++
+ mm/kmemleak.c                      |   4 +-
+ mm/kmsan/kmsan_test.c              |   4 +-
+ mm/kmsan/report.c                  |  28 ++--
+ mm/page_owner.c                    |   8 +-
+ mm/slub.c                          |  12 +-
+ scripts/gdb/linux/constants.py.in  |   5 +
+ scripts/gdb/linux/stackdepot.py    |  19 ++-
+ 13 files changed, 498 insertions(+), 75 deletions(-)
+ create mode 100644 lib/tests/stackdepot_kunit.c
+
+-- 
+2.43.0
 
