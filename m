@@ -1,76 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624014;
-	b=Vz2A6+vlCfK2CYxpIVm9iAJO41+IFICMQrvyjbKVJK3bAaWMI/wzH5qAipst9+Ip/w4C
-	 K9k0gEcph/BQI1uz/AYPfxidTKZpVEIVwQqd/NDhc2eoseCkv49TbuBFb/9IVfFc0otI3
-	 r5xVj73zpPwaVjaqmlgDtqiWKM9r6AU5D6qRkuk31lBO4KNmKp2eNYKCA3QAgSFOwdqvK
-	 nVYf8iHHA8sxW/M3OhwQaZOeVpA6lpsBXkXeZoFg2obbL6/ZBvOAElQg6ucdf8aMyYroT
-	 1mn1QJg4thiHB+opH4BS3BKrVD2cCpOL9Oe66Mma/VDWK2S6P9hDCfb/LlkMubEMZDA==
+	t=1796624039;
+	b=3kBhDDIoQth8Ip0I/nEksiySsGWtSGaPOaj8BmHsBFhoIDM2QGRnZMyteycgZJmfLkRp
+	 NI0E5gDyLd7fiQFUvkwSN28HPOeuS4sXCPetuL2ez7qCtAyr6whvMvbyorVr9f0ujwU/y
+	 w6zhLjlRX6bU76AmqgNsLQctBGQc+dI75nQNFaJvwsGU/0cB/Itq6zedxX0OCxg0YVXWf
+	 3aMxE9rN5CzkBkrof20HXeAlneVi3s5PNcaheofNAUv/C4KHcn0pEFBZfwQnq5z9uYN+A
+	 94gv0rJ0DAi0yNKZKHRR5hNzkYunn4lGWSndLcQSr5CofhwE0NClZFT58qX+rve3Fxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624014;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=t0UMvEd1HM7Wi4xpNGB1C/3gXclmxu+5YfeMSN2PU5o=;
-	b=qDp+sLx0APp+h+ylfVU+GbS6BszQzDgO9miSuMWhtvcdiUXYN39/Zs20RCmNODG8to2l
-	 bzwxp3GqBw9YY2bCSlmwmhknEbHkh45g0dyVbm82coxpIn2TAPh14UA3wBvYHyH+8NW4E
-	 8Lz3bAizOjiE50JBGmHpm6v6uL0UKWqJmgZWceDi/NU1mxvwC3ABOtYZu4bl0YSCCaHI9
-	 hlCDjIXvssjjXsN61tqB5dR+HqWvo73xfPKLtjLaa9038cWcn803FgdE3h+5T/xKhj+KL
-	 0kZo4g+A+80Slt1rxbQORcUD0teA65CILJuKWRrqC5jr7z3Tp6mSWXER4+/8ep04FaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624039;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=UwpB1enckLia6ZiVmwF8ZWS7M2Tg72nkD9w5+rjcAq0=;
+	b=kJffgBViRA5cSDOUYNEsjurqY6pHo5htkYJE0CeXysAhCyXSsXcIgff42f/knMxmhz5I
+	 BG8VcrlRymrt9S0THbXM3yzhIIqaigzQgQ/1UuVh2LoaNIh0Pv8RYgmWk6rCiac1aOtd4
+	 EZAHF2PFBX34boK/4T9+dJwKCttL2D5KYibI0h4ps7xdqqKFsQUhUlPAGkj92pgJmelUZ
+	 3VQVyzOTd/ctefer5COF7tfSLnmi/JmYcPqNZn+fHWAisvdjmH7vFWlkE+byVzJYOho2c
+	 5y6fx3jZgzrpKjVYRQJ8aIRY0qn27uVdT7XloZ7Bje9zzIQ6KOiBKO591MNIDNIQHIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eVZOuM9z;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="uolb/yXj";
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9477A606A31F;
-	Mon,  7 Dec 2026 06:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9477A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815B5606A31D;
+	Mon,  7 Dec 2026 06:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815B5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eVZOuM9z
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746UH33297356;
-	Mon, 7 Dec 2026 06:13:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=t0UMvEd1HM7Wi4xpNGB1C/3gXclmxu+5Yfe
-	MSN2PU5o=; b=eVZOuM9zivfYYvzm/2NEH03j4Bh99NA0At8anbz1kALbYI3nB1k
-	OT9m0hPzdMBeqAl0WDL6YSxvqmTWKUHpl6xg8BeYYwBk15VMLdmQZr81pnmJOqhO
-	JCpG9NxxnrtSGr3Ra06WbqGPmlPxHoqlPbRo/DAIUTwIq+A1XkHeWTn2y8bV16eO
-	Wt3yUrOBqwvrMLc25nsAZ5jidS0aTvanWNN0gAfVVFgXrrgisUkJ0YiAJnvSuR/E
-	KlLOoztI0U9ZB9YyoHdWZp2u5lG+AasY+qcPH3e919tiH6gH50yuVMZdInG2PZy1
-	Pxvr/JiU0mY9tJ46zt7MhFRsFuSnwq1fmbA==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwwwbv-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 06:13:30 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76Ahkc3018766;
-	Mon, 7 Dec 2026 06:10:43 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pussin-hyd.qualcomm.com [10.147.247.182])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B76Agpm3018757
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 06:10:42 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4706513)
-	id B5F10655; Mon,  7 Dec 2026 11:40:42 +0530 (+0530)
-From: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-To: krzk@kernel.org
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-Subject: [PATCH v5] devfreq: qcom: bwmon: Reduce zone1 threshold count to 3
-Date: Mon,  7 Dec 2026 11:40:41 +0530
-Message-Id: <20261207061041.2195621-1-pushpendra.singh@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=uolb/yXj
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjWy36sq8zKqMp;
+	Mon, 07 Dec 2026 07:13:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796624028;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UwpB1enckLia6ZiVmwF8ZWS7M2Tg72nkD9w5+rjcAq0=;
+	b=uolb/yXjMrew7sY+DyGi09BMoZaf42WqKo8fclYwoW+e3ZiUafSqA0+O1rv2F+CEk5K39R
+	ZkCfwRI3z9F8daKFpUAMpbpY0YWQp0ZfISy8gj9mqzCl1B0UV+6d1VnVCJpO05dG8zy1oi
+	ZFFR+ypRoCcdpCMl4gAwHDrZziVS9VNfXP8PQwauBzCGIiIAkjSXYfkvwCYa8GPVlKlaP2
+	lWSeJPdwcx7LDVDbrx39/t44T94SlD6/+Pzwz5fhjsrecj5g03n50I5WgaKNMX6KiQwU5h
+	QdRbEDF2RL4GEz+zC9tD6vSMTbfT03IFcHk8bUaSjhKbSdb0+zfrERpIuxRvUQ==
+Date: Sun, 6 Dec 2026 22:13:47 -0800 (PST)
+From: vdso@mailbox.org
+To: Naman Jain <namjain@linux.microsoft.com>, haiyangz@microsoft.com,
+	wei.liu@kernel.org, decui@microsoft.com, corbet@lwn.net
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mhklinux@outlook.com,
+	romank@linux.microsoft.com, skinsburskii@linux.microsoft.com,
+	muislam@microsoft.com, anbelski@linux.microsoft.com,
+	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, hargar@linux.microsoft.com,
+	ssengar@linux.microsoft.com
+Message-ID: <536228749.145221.1796624027061@app.mailbox.org>
+In-Reply-To: <20261203112422.52576-1-namjain@linux.microsoft.com>
+References: <20261203112422.52576-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH v3] mshv_vtl: Add a per-CPU transition statistics ioctl
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,110 +75,402 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: 7g_Lk5ywwgHlwvFrL0Vi_kgO7bP5HkRw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNCBTYWx0ZWRfX+SYfIJkfbAvC
- ea+Lv3XCcl8tTr2PYuvvJ5uXPfTIfrB1AOgMw09LDzpC4cUUvRXL6D0fHEzuMydueoRck6KhcJp
- R5iB2QZydfOgDIDUokVLIqljpbHpK3c=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b164e8a cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8
- a=4sdLLlmQ8mJc9YImkEQA:9 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNCBTYWx0ZWRfX1srNpDZT1M0d
- 1ENDvkZOHZSqebCCQwnWlCpwYJfswr8QqtHljh4eUnCcmRd0e37e1PZFEIR8SSMCxSHrpno3aar
- 2AO/O2XYj0ns0LnpxA3xR6hMBIKrT5DUzIaugNt37ba8IKQ+jp1BtgG9KmhxocYRlRZHhfxasza
- rbNLLwnDGj6eoR7VZ70sLL+LkLMBnvZEYU0TTDUfGfM/sdUQKRn1MGksekW+8X9PDqIg8ljjoLv
- ZE6BKl+O8bdQT7ZHCZA8GqE4q7B9hzvaVFFF/ZdQ/fsNlabefaXcIrD4n8Liw4XiTSR8/Du+lTp
- bf/0bDIGgdTu744rKHHqBB8p5PND3aXrmIPBK1uplFTU4BdJVkj+GR9+RACm8WqhVijiF1/xq3Z
- mZ/H4ixNfvkK/n6tIbBWXwMg1JfSMThusEg9Fad5XJVHMxC1RS1pQymFQ6vOpmbl5qOMwrvM9gx
- xsbzOR7D6yFq4zzl92Q==
-X-Proofpoint-ORIG-GUID: 7g_Lk5ywwgHlwvFrL0Vi_kgO7bP5HkRw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070014
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: cep1fucqhzc9biyoa7uy3hktyxuqcqdz
+X-MBO-RS-ID: 252a7b015dcedffad4e
 
-Reduce zone1_thres_count from 16 to 3 to allow BWMON to lower the bus
-vote after three sampling windows instead of waiting for 16. With the
-current sampling interval, 16 windows correspond to roughly 64 ms,
-which delays downscaling and keeps the bus at a higher vote longer than
-necessary for workloads with rapidly changing bandwidth requirements.
 
-Power and performance were evaluated on SC8480XP (Glymur) using a
-v7.3-rc5 based kernel, comparing zone1_thres_count values of 16 and 3.
-with the following results::
+> On 12/03/2026 3:24 AM PST Naman Jain <namjain@linux.microsoft.com> wrote:
+> 
+>  
+> The VTL driver does not expose per-CPU transition counts or timing.
+> This information is important to track number of VTL transitions based
+> on the use-case, debug issues where a VP gets stuck in VTL2 etc.
+> It is needed in production, where debugfs and tracing are not enabled.
+> Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
+> information periodically or on error handling paths. Report switch
+> counts in each direction, the latest timestamps, and total and maximum
+> interval durations. Include the last observed state so userspace
+> can calculate the age of an unfinished interval. These are elapsed times,
+> not exclusive CPU execution times.
+> 
+> Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl. Include a
+> flags field and reserved space so the interface can be extended later.
+> 
+> Use ioctl number 0x46 and capability 0x5 to avoid numbers already used
+> by out-of-tree OpenHCL interfaces.
+> 
+> While at it, remove the unused num_vtl0_transitions counter.
+> Add documentation in a generic VTL interface file. Documentation for
+> existing ioctls is outside the scope of this patch.
+> 
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> ---
 
-Usecase                         zone1_cnt=16    zone1_cnt=3       Delta
-YouTube streaming (power)       4126.49 mW      3991.30 mW      -3.28%
-Google Meet audio (power)       3058.79 mW      2929.73 mW      -4.22%
-Speedometer 3.1(perf)           25.8            26.5            +2.7%
-Geekbench 6.5 ST(perf)          3907            3905            -0.1%
-Geekbench 6.5 MT(perf)          18636           18680           +0.2%
+Hi Naman,
 
-The reduced threshold therefore allows BWMON to react sooner to falling
-bandwidth demand, providing measurable power savings in the tested
-workloads without a meaningful performance regression.
+LGTM!
 
-Signed-off-by: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
+Signed-of-by: Roman Kisel <vdso@mailbox.org>
 
-Changes in v5:
-- Update the commit message to specify the target used for validation.
-- Link to v4:
-  https://lore.kernel.org/all/4edb20e7-d0fe-4963-a20a-e5acbaf13f63@oss.qualcomm.com/
-
-Changes in v4:
-- Rework the commit message to clarify why reducing zone1_thres_count
-  improves BWMON downscaling responsiveness.
-- Clarify the empirical selection of 3 compared with lower and higher
-  threshold values.
-- Add power and performance measurements comparing zone1_thres_count=16
-  and zone1_thres_count=3.
-- Link to V3 :
-  https://lore.kernel.org/lkml/14d9e262-c3e6-41b4-a408-3d12185b0d48@oss.qualcomm.com/
-
-Chages in v3:
-- Update commit message
-- Link to v2:
-  https://lore.kernel.org/lkml/d72182bc-f8d4-4314-b2f1-c9242618eb67@quicinc.com/
-
-Changes in v2:
-- Update commit message
-- Link to v1:
-  https://lore.kernel.org/lkml/463eb7c8-00fc-4441-91d1-6e48f6b052c8@quicinc.com
----
- drivers/soc/qcom/icc-bwmon.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/soc/qcom/icc-bwmon.c b/drivers/soc/qcom/icc-bwmon.c
-index 1ee9f5ce35cd..4cf1bf30d6d2 100644
---- a/drivers/soc/qcom/icc-bwmon.c
-+++ b/drivers/soc/qcom/icc-bwmon.c
-@@ -830,7 +830,7 @@ static const struct icc_bwmon_data msm8998_bwmon_data = {
- static const struct icc_bwmon_data sdm845_cpu_bwmon_data = {
- 	.sample_ms = 4,
- 	.count_unit_kb = 64,
--	.zone1_thres_count = 16,
-+	.zone1_thres_count = 3,
- 	.zone3_thres_count = 1,
- 	.quirks = BWMON_HAS_GLOBAL_IRQ,
- 	.regmap_fields = sdm845_cpu_bwmon_reg_fields,
-@@ -849,7 +849,7 @@ static const struct icc_bwmon_data sdm845_llcc_bwmon_data = {
- static const struct icc_bwmon_data sc7280_llcc_bwmon_data = {
- 	.sample_ms = 4,
- 	.count_unit_kb = 64,
--	.zone1_thres_count = 16,
-+	.zone1_thres_count = 3,
- 	.zone3_thres_count = 1,
- 	.quirks = BWMON_NEEDS_FORCE_CLEAR,
- 	.regmap_fields = sdm845_llcc_bwmon_reg_fields,
--- 
-2.34.1
-
+> Changes since v2:
+> https://lore.kernel.org/all/20261203054302.3544702-1-namjain@linux.microsoft.com/
+> Address Sashiko AI review -
+> - Use per-CPU sequence counters so readers do not block transition updates.
+> - Cacheline-align the per-CPU statistics with DEFINE_PER_CPU_SHARED_ALIGNED().
+> - Remove the contention-related EAGAIN error and update the documentation.
+> Other changes:
+> - Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl.
+> - Add a flags field and reserved space so the struct can be extended.
+> - Rename the count and timestamp fields to state the switch direction.
+> 
+> Changes since v1:
+> https://lore.kernel.org/all/20261117081211.2063781-1-namjain@linux.microsoft.com/
+> Address Hardik's review comments -
+> - Rename the per-CPU variable to mshv_vtl_cpu_stats.
+> - Change the ioctl number from 0x41 to 0x46 to avoid existing OpenHCL
+>   allocations, and explain the choice in the commit message.
+> 
+>  Documentation/virt/hyperv/index.rst    |   1 +
+>  Documentation/virt/hyperv/mshv-vtl.rst | 106 +++++++++++++++++++++++++
+>  drivers/hv/mshv_vtl_main.c             |  77 +++++++++++++++++-
+>  include/uapi/linux/mshv.h              |  43 ++++++++++
+>  4 files changed, 225 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
+> 
+> diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
+> index c84c40fd61c91..9fcff8c0f7db8 100644
+> --- a/Documentation/virt/hyperv/index.rst
+> +++ b/Documentation/virt/hyperv/index.rst
+> @@ -13,3 +13,4 @@ Hyper-V Enlightenments
+>     vpci
+>     hibernation
+>     coco
+> +   mshv-vtl
+> diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
+> new file mode 100644
+> index 0000000000000..d28bc08686c81
+> --- /dev/null
+> +++ b/Documentation/virt/hyperv/mshv-vtl.rst
+> @@ -0,0 +1,106 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +MSHV VTL userspace interface
+> +============================
+> +
+> +The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
+> +and run a lower VTL.
+> +
+> +The ioctls described below operate on a VTL file descriptor returned
+> +by ``MSHV_CREATE_VTL``.
+> +
+> +MSHV_GET_VTL_STATS
+> +------------------
+> +
+> +Return a snapshot of transition counts and timing for one Linux CPU.
+> +
+> +Set the ``cpu`` field in ``struct mshv_vtl_stats`` and set ``flags`` to
+> +zero before calling the ioctl. All other fields are output; ``pad`` and
+> +``reserved`` are returned as zero. Possible CPUs are accepted even when
+> +offline. Statistics are shared across VTL file descriptors and accumulate
+> +for the lifetime of the loaded driver.
+> +
+> +Userspace can check for this ioctl by calling ``MSHV_CHECK_EXTENSION``
+> +with ``MSHV_CAP_VTL_STATS`` on ``/dev/mshv``. It returns 1 when the ioctl
+> +is supported.
+> +
+> +.. kernel-doc:: include/uapi/linux/mshv.h
+> +   :identifiers: mshv_vtl_stats
+> +
+> +Accounting
+> +~~~~~~~~~~
+> +
+> +Each switch from VTL2 to the lower VTL increments ``to_lower_vtl_count``,
+> +and each switch back to VTL2 increments ``to_vtl2_count``. Every switch in
+> +an in-kernel re-entry loop is counted separately. Work or cancellation before a switch does not
+> +add a transition.
+> +
+> +All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
+> +
+> +* Lower-VTL intervals run from a switch to the lower VTL to the next
+> +  switch back to VTL2.
+> +* VTL2 intervals run from a switch back to VTL2 to the next switch to
+> +  the lower VTL.
+> +* Totals and maxima include completed intervals only.
+> +* The initial VTL2 interval before the first switch is not measured.
+> +
+> +The statistics work without tracing. They measure elapsed time,
+> +including switch overhead and descheduling, not exclusive CPU
+> +execution time. Only switches made through this driver's x86-64 Hyper-V
+> +return path are measured. Intervals are not split by target VTL.
+> +
+> +There is no reset, histogram, or transition-history buffer. Accounting
+> +adds two clock reads and short per-CPU critical sections to each switch.
+> +
+> +Current interval
+> +~~~~~~~~~~~~~~~~
+> +
+> +The ``state`` field reports the last observed software state:
+> +
+> +* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
+> +* VTL2: Use ``snapshot_ns - last_to_vtl2_ns``.
+> +* LOWER_VTL: Use ``snapshot_ns - last_to_lower_vtl_ns``.
+> +
+> +Counts, durations, and transition timestamps are zero before the first
+> +switch. The state does not prove that the CPU is currently executing in
+> +that VTL. An offline CPU retains its last recorded statistics.
+> +
+> +Errors
+> +~~~~~~
+> +
+> +* ``EINVAL``: The CPU number is outside the possible CPU set, or
+> +  ``flags`` is not zero.
+> +* ``EFAULT``: The userspace buffer could not be accessed.
+> +
+> +Reading another CPU's statistics does not send an IPI to that CPU.
+> +Readers retry if an update overlaps the snapshot; they do not hold a lock
+> +that blocks the transition path.
+> +
+> +Example
+> +~~~~~~~
+> +
+> +Using an existing VTL file descriptor::
+> +
+> +    struct mshv_vtl_stats stats = { .cpu = 0 };
+> +
+> +    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
+> +        perror("MSHV_GET_VTL_STATS");
+> +        return -1;
+> +    }
+> +
+> +    printf("cpu=%u state=%u\n"
+> +           "to_lower_vtl_count=%llu to_vtl2_count=%llu\n"
+> +           "last_to_lower_vtl_ns=%llu last_to_vtl2_ns=%llu\n"
+> +           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
+> +           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
+> +           "snapshot_ns=%llu\n",
+> +           stats.cpu, stats.state,
+> +           (unsigned long long)stats.to_lower_vtl_count,
+> +           (unsigned long long)stats.to_vtl2_count,
+> +           (unsigned long long)stats.last_to_lower_vtl_ns,
+> +           (unsigned long long)stats.last_to_vtl2_ns,
+> +           (unsigned long long)stats.lower_vtl_total_ns,
+> +           (unsigned long long)stats.lower_vtl_max_ns,
+> +           (unsigned long long)stats.vtl2_total_ns,
+> +           (unsigned long long)stats.vtl2_max_ns,
+> +           (unsigned long long)stats.snapshot_ns);
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index 8e374c02128f3..4cbb17a2a6402 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -19,6 +19,8 @@
+>  #include <linux/poll.h>
+>  #include <linux/rcupdate.h>
+>  #include <linux/file.h>
+> +#include <linux/seqlock.h>
+> +#include <linux/timekeeping.h>
+>  #include <linux/vmalloc.h>
+>  #include <asm/debugreg.h>
+>  #include <asm/mshyperv.h>
+> @@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
+>  static union hv_register_vsm_capabilities mshv_vsm_capabilities;
+>  
+>  static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
+> -static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
+> +
+> +struct mshv_vtl_cpu_stats {
+> +	seqcount_t seq;
+> +	struct mshv_vtl_stats stats;
+> +};
+> +
+> +static DEFINE_PER_CPU_SHARED_ALIGNED(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
+> +	.seq = SEQCNT_ZERO(mshv_vtl_cpu_stats.seq),
+> +};
+> +
+>  static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
+>  
+>  static const union hv_input_vtl input_vtl_zero;
+> @@ -158,6 +169,8 @@ mshv_ioctl_check_extension(void __user *user_arg)
+>  		return mshv_vsm_capabilities.return_action_available;
+>  	case MSHV_CAP_DR6_SHARED:
+>  		return mshv_vsm_capabilities.dr6_shared;
+> +	case MSHV_CAP_VTL_STATS:
+> +		return 1;
+>  	}
+>  
+>  	return -EOPNOTSUPP;
+> @@ -649,6 +662,37 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
+>  	return 1;
+>  }
+>  
+> +static void mshv_vtl_record_transition(bool to_lower_vtl)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
+> +	struct mshv_vtl_stats *stats = &cpu_stats->stats;
+> +	u64 now, elapsed;
+> +
+> +	/* Only the local CPU writes, with preemption and interrupts disabled. */
+> +	now = ktime_get_ns();
+> +	write_seqcount_begin(&cpu_stats->seq);
+> +
+> +	if (to_lower_vtl) {
+> +		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
+> +			elapsed = now - stats->last_to_vtl2_ns;
+> +			stats->vtl2_total_ns += elapsed;
+> +			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
+> +		}
+> +		stats->to_lower_vtl_count++;
+> +		stats->last_to_lower_vtl_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
+> +	} else {
+> +		elapsed = now - stats->last_to_lower_vtl_ns;
+> +		stats->lower_vtl_total_ns += elapsed;
+> +		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
+> +		stats->to_vtl2_count++;
+> +		stats->last_to_vtl2_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_VTL2;
+> +	}
+> +
+> +	write_seqcount_end(&cpu_stats->seq);
+> +}
+> +
+>  static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  {
+>  	struct hv_vp_assist_page *hvp;
+> @@ -672,7 +716,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
+>  	}
+>  
+> +	mshv_vtl_record_transition(true);
+>  	mshv_vtl_return_call(vtl0);
+> +	mshv_vtl_record_transition(false);
+>  }
+>  
+>  static bool mshv_vtl_process_intercept(void)
+> @@ -725,7 +771,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+>  		local_irq_restore(irq_flags);
+>  
+>  		hvp = hv_vp_assist_page[smp_processor_id()];
+> -		this_cpu_inc(num_vtl0_transitions);
+>  		switch (hvp->vtl_entry_reason) {
+>  		case MSHV_ENTRY_REASON_INTERRUPT:
+>  			if (!mshv_vsm_capabilities.intercept_page_available &&
+> @@ -807,6 +852,31 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
+>  	return ret;
+>  }
+>  
+> +static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats;
+> +	struct mshv_vtl_stats stats;
+> +	unsigned int seq;
+> +	u32 cpu, flags;
+> +
+> +	if (get_user(cpu, &user_stats->cpu) ||
+> +	    get_user(flags, &user_stats->flags))
+> +		return -EFAULT;
+> +	if (flags || cpu >= nr_cpu_ids || !cpu_possible(cpu))
+> +		return -EINVAL;
+> +
+> +	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
+> +	do {
+> +		seq = read_seqcount_begin(&cpu_stats->seq);
+> +		stats = cpu_stats->stats;
+> +		stats.snapshot_ns = ktime_get_ns();
+> +	} while (read_seqcount_retry(&cpu_stats->seq, seq));
+> +	stats.cpu = cpu;
+> +	stats.flags = flags;
+> +
+> +	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
+> +}
+> +
+>  static long
+>  mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  {
+> @@ -826,6 +896,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  	case MSHV_RETURN_TO_LOWER_VTL:
+>  		ret = mshv_vtl_ioctl_return_to_lower_vtl();
+>  		break;
+> +	case MSHV_GET_VTL_STATS:
+> +		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
+> +		break;
+>  	case MSHV_ADD_VTL0_MEMORY:
+>  		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
+>  		break;
+> diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
+> index 32ff92b6342b2..ae3167b93d256 100644
+> --- a/include/uapi/linux/mshv.h
+> +++ b/include/uapi/linux/mshv.h
+> @@ -330,6 +330,7 @@ struct mshv_get_set_vp_state {
+>  #define MSHV_CAP_REGISTER_PAGE          0x1
+>  #define MSHV_CAP_VTL_RETURN_ACTION      0x2
+>  #define MSHV_CAP_DR6_SHARED             0x3
+> +#define MSHV_CAP_VTL_STATS              0x5
+>  #define MSHV_MAX_RUN_MSG_SIZE                256
+>  
+>  struct mshv_vp_registers {
+> @@ -365,6 +366,47 @@ struct mshv_vtl_set_poll_file {
+>  	__u32 fd;
+>  };
+>  
+> +#define MSHV_VTL_STATS_STATE_UNKNOWN	0
+> +#define MSHV_VTL_STATS_STATE_VTL2		1
+> +#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
+> +
+> +/**
+> + * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
+> + * @cpu: Input Linux CPU number.
+> + * @flags: Input flags; must be zero.
+> + * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
+> + * @pad: Reserved; returned as zero.
+> + * @to_lower_vtl_count: Number of switches from VTL2 to the lower VTL.
+> + * @to_vtl2_count: Number of switches back to VTL2.
+> + * @last_to_lower_vtl_ns: CLOCK_MONOTONIC time of the last lower-VTL switch.
+> + * @last_to_vtl2_ns: CLOCK_MONOTONIC time of the last switch back to VTL2.
+> + * @lower_vtl_total_ns: Total time of completed intervals in the lower VTL.
+> + * @lower_vtl_max_ns: Longest completed interval in the lower VTL.
+> + * @vtl2_total_ns: Total time of completed intervals in VTL2.
+> + * @vtl2_max_ns: Longest completed interval in VTL2.
+> + * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
+> + * @reserved: Reserved for future fields; returned as zero.
+> + *
+> + * All fields other than @cpu and @flags are output.
+> + * Durations are elapsed nanoseconds, not exclusive CPU execution time.
+> + */
+> +struct mshv_vtl_stats {
+> +	__u32 cpu;
+> +	__u32 flags;
+> +	__u32 state;
+> +	__u32 pad;
+> +	__u64 to_lower_vtl_count;
+> +	__u64 to_vtl2_count;
+> +	__u64 last_to_lower_vtl_ns;
+> +	__u64 last_to_vtl2_ns;
+> +	__u64 lower_vtl_total_ns;
+> +	__u64 lower_vtl_max_ns;
+> +	__u64 vtl2_total_ns;
+> +	__u64 vtl2_max_ns;
+> +	__u64 snapshot_ns;
+> +	__u64 reserved[4];
+> +};
+> +
+>  struct mshv_vtl_hvcall_setup {
+>  	__u64 bitmap_array_size; /* stores number of bytes */
+>  	__u64 allow_bitmap_ptr;
+> @@ -392,6 +434,7 @@ struct mshv_sint_mask {
+>  #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
+>  #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
+>  #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
+> +#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
+>  #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
+>  #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
+>  
+> 
+> base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+> -- 
+> 2.43.0
