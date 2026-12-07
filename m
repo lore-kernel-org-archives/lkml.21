@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666259;
-	b=EloeofUymAbjZWGdqK2E67qbFg48H1edcmNsvkqpaDHKDZiFOI7OGdvHY9+RbE06vNjS
-	 47Zem3Z4MoGS4ck0PxCgG/bhp23FlY+soU3hhfKLXqzg65C8ozSu2oHhHZEcUFsJHCw7h
-	 /hZ0b8R/ZUVHl7MvXBlDfxpdzcI8b2fBLxOITglXdnQ/2RI93/iyxXqwmMDw4iNhfgy8e
-	 2yuy7vdptXEwBf8MGL9wwmGX/hpBb5FcCYvkEyU3SL8LWv52kmuNWsDhB3SPS0rE/hS5F
-	 G1VMKhLtcgO6P6ieG4vfjWsFy9d9PL2qg+WJmSBw/iwuLsQ9649D6UNOfjeCe3I4a8g==
+	t=1796666307;
+	b=SkT3PCc8x1YIXe4m8lSEHOs+38d9K7gSHxIXSeQWnjkiDH2ocQpJBSlruL7gLokt09In
+	 TM89Yf2vbmvP5iLL6zqzql3IR8Riliaix9XJJYMcV15+XW3LTjnIgKNHfiGABn/33Fx6W
+	 eLpTg/EKQPYDfR6PlcBuRWJ9FNMIY+JAjglS3e1RI0RBi06DUwWDKa9AKXrxt1HMktIcZ
+	 qyCNHNHpfpL+nEp8AiH0XpA13A7f7NL57q2mhxHFqqrvo3LZyfWNF9ixyCy8u/5e7Yo32
+	 0DuZblspbkU70n56xKJ1JUfe0Uzv7/yLoOn5VNqXkL8AvHODHIE51voE+gXwLOzZuHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666259;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
-	b=W0DOsl/crhbUoR3WAHicxoSySDXIW+Q99WyM8TmupkEZv/rj7/F7Xaq/sTw9vsRpvBAR
-	 yyqax7swaoVDrpr4jIrOmVqQp9Sx51n4ZHTgNqfaN6e03o0qqiU/BnUvI56ip9soeL1fQ
-	 2h/6X1lB6TOvGcNvO1WowydUR+WmH6IF7UQPm+925lAjYVIBMtjgwtTLCVGfS8Gk6wa+H
-	 LOM98MfZ3AtqXHo053BMtNdsTzSIQiXBbBuIrSosDQBLdb4nysvKv25ATrhUIln046Rd4
-	 1vWVnMUNxcV5Hr7uGAb65Fq/HCe+Oa0nCHwit2oxKrOY6RBK3qQE/tDi4wYPDwCmE7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666307;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=LhZzOnRE8dAXEDkuQRCkPiZKKzsunHbaYUjWjWVexBo=;
+	b=w1xoensZmlP/SokQUrunrczFP+cLWyaOKHdVCN1PGUgcyE5oQ13ZXHgWjO/8Aq+GzdqV
+	 mtYR2bcplnVgfrY3wW1C3aIAr6GQ9Pb+LTJ+eslh29iEP693w131KKE+4bWNFJySgM4Bj
+	 uLs1UVY/FztPqNshcgv+Cpa/XyfAyEawn5piqLSGrtcZArCdtnx2vN37T352X0e05Tn+6
+	 t4K4xggLtYknA+QhBiiiC+2H5TGR8ebQcx/UYmWRi8r2ACBH5t7HPHOT5UmceuXdinqir
+	 ZF/fXvdDIcaklN0KzZVKMvId13Ks2WbIAGHJwNUZ0GowQZOmfnQd3Hr+9IZlK1Y9fQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQj4v36b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0663E606A31D;
-	Mon,  7 Dec 2026 17:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A785E606A31D;
+	Mon,  7 Dec 2026 17:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DD51F00936;
-	Mon,  7 Dec 2026 17:57:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQj4v36b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 886B21F00936;
+	Mon,  7 Dec 2026 17:58:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666258;
-	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QMIkZzd9Q+/1e6JGs3OlqQvTbMRQ3pamaKOz9YRtVvHuBG220ysku1T6kzi7/ZnKT
-	 b0qW0y9BBn52QE8uTxFf8TDD/dg1qiBvrTEnzF8MQAQZ7i+ws7C5fk2RYxwVpHKlfy
-	 LvFZl1lvTGi9sEcY86KFbpaWO7/yu2P39/C1dD9glJakrWejXzpZjJbYhF8iKGUXiA
-	 cndblx4kLbca3ITyQrBuNrRrNgo/sgJAKfZexRqYuJGg5ATIWBJa7+cetJ0/HzHQNy
-	 kWMvfZYlvJLgqKq5dE8ThiemBW1kFRdeFKq0j6H/3pwWcEcyzSOrjp64nQlP9N2sRq
-	 7VyCyipbXFokw==
-Message-ID: <5f23bcc7-673f-4bef-a493-0403c98e7bf4@kernel.org>
-Date: Mon, 7 Dec 2026 18:57:30 +0100
+	s=k20260515; t=1796666307;
+	bh=LhZzOnRE8dAXEDkuQRCkPiZKKzsunHbaYUjWjWVexBo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GQj4v36b1PFboNYzdG8+RYuBp17l6afEpMQQQMQwY30cbmVqksJINHCUeTwbW+Ui+
+	 MJ6AKqvZF0ega73IK/GaIcKLwlcLb4532XD4YJi3IOA1VIEWKApoXQDsnuUb2mTm15
+	 hntrKC+Y1e/QumY5A/m/r3o4qG1P1AN0eefYKZKyspRB0OTf6rI1tk07HIpLw4o9kq
+	 8Lc0AvgpvFS599vvV4n188XPYbBN6dQWeGocnz6zdf6Dvow0k3S7yOJVVBezw2zPQ7
+	 OlPJXL/qNjSXyWJeBbvChw0BY2CXs3ncnmZLRN2rf5vU9Q32pOTCnC7jHSeUpoEx12
+	 DtghSTCtLcVEw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jorge Lopez <jorge.lopez2@hp.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 04/10] platform/x86: hp-bioscfg: Avoid integer overflow in audit_log_entries_show()
+Date: Mon,  7 Dec 2026 17:42:51 +0000
+Message-ID: <20261207175250.1097664-5-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
+References: <20261207175250.1097664-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,118 +64,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/util: don't let get_cmdline() stall on
- file-backed arguments
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>,
- audit@vger.kernel.org, sashiko-bot@kernel.org, kernel-team@meta.com
-References: <cover.1796349991.git.chris@chrisdown.name>
- <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/4/26 03:18, Chris Down wrote:
-> get_cmdline() reads a task's arguments with access_process_vm(), and
-> in the setproctitle() case reads on into its environment. Since
-> commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
-> file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
-> FOLL_ANON so that they only read anonymous memory, but get_cmdline()
-> was left alone and still faults in whatever is mapped there.
-> 
-> The task decides what is mapped at arg_start. It can mmap() a file
-> over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
-> needs no capability. If that file is on a FUSE filesystem whose server
-> the user runs, the read blocks for as long as the server holds back
-> the reply.
-> 
-> That matters when the reader is somebody else. Yama reads the target's
-> command line when it reports a denied ptrace attach, and the msm and
-> etnaviv drivers read the command line of the task whose job hung the
-> GPU from their hang recovery path, msm with gpu->lock held. So the
-> task that hung the GPU can also hold up the recovery.
-> 
-> For example, take a FUSE server that waits three seconds before it
-> answers a read, and an unprivileged task that maps a file from it and
-> points arg_start there. When another of the user's tasks tries to
-> attach to it and Yama denies the attach, ptrace() takes the full three
-> seconds to fail:
-> 
->     PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
->     ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
-> 
-> Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
-> memory as /proc/pid/cmdline. A task whose arguments are not in
-> anonymous memory gets an empty command line (audit logs
-> proctitle=(null)), as /proc already shows it. The task decides what
-> its arguments say anyway, so this doesn't let it hide anything from
-> audit. With this applied, the attach above fails straight away.
-> 
-> Since commit 775abaa42585 ("mm: do not call vm_ops->access with
-> FOLL_ANON"), this also keeps get_cmdline() away from device mappings
-> with a vm_ops->access handler.
-> 
-> Fixes: a90902531a06 ("mm: Create utility function for accessing a tasks commandline value")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
+In audit_log_entries_show(), count is a firmware-supplied u32 and
+LOG_ENTRY_SIZE is 16.  The multiplication count * LOG_ENTRY_SIZE can
+wrap around 32 bits and pass the > PAGE_SIZE check, causing the loop to
+overflow the sysfs PAGE_SIZE output buffer.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Compare count against PAGE_SIZE / LOG_ENTRY_SIZE instead.
 
+Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
+Closes: https://sashiko.dev/#/bug/linux-a739fa4a-df43-4a06-b179-67948c1f9581
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
+index d689ee844be2..856e836897f2 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
+@@ -67,7 +67,7 @@ static ssize_t audit_log_entries_show(struct kobject *kobj,
+ 	 * The show() api will not work if the audit logs ever go
+ 	 * beyond 4KB
+ 	 */
+-	if (count * LOG_ENTRY_SIZE > PAGE_SIZE)
++	if (count > PAGE_SIZE / LOG_ENTRY_SIZE)
+ 		return -EIO;
+ 
+ 	/*
 -- 
-Cheers,
+2.56.1.915.g69d5ec7298-goog
 
-David
