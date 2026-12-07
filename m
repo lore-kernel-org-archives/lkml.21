@@ -1,82 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631727;
-	b=1VMabmHY/MpsvxjTP78D7VLYBe9FOqhiSP56sE7o2/eF1SSrT44Ogxx9iOOfJnTUNdgH
-	 jSbo2rLf+cDLU/mu+Gjm2tTLKUoSPXD1d7PAabZ/UIAECL03XRLfzKv4cPm59xt4z89ss
-	 /PacK0q4864jgiFbY+iKVb483Ol65UuNuFb3PvLo9nasWvw6TK82sjf3j8wVUrPff7KOZ
-	 kZc52KthCKrHuTbXiv0Nnbx7GkeY/1YrSX5qvBw7ZaPSbeOFf7dqtYB+YVyEgTV6GRJiC
-	 WtwnNtCgkf5vFTrrpKwj6rP8CBW7hYSNtEIJVKhMK1M5uf4eQPXO8+Fcs053fzdyS/A==
+	t=1796631730;
+	b=2vPyM1XEcvA0CzvAQjvb2EG/0Dp4oJ4PFCWX9bE8h7cTyQRRhOjv1AhJuUfN4+UY1kw9
+	 HkEUVde9AQnAvMs3c90iRinT6xvCINVVJICSLgMVFjZdwuQy9cROJ6X7dp4mqyspvquW4
+	 j2dTJrhVqkUy96REVHd5ZAjR0KyFwLLcfq4x5iiRZqjvRwSuCUfan51cX0viaNgZOZM1A
+	 92F4eqgx4AwHi1HBlcMuAkD/176Rbz9N0hek0cGlxfR7Ibxu148pbnYU1TysXiEELy4yb
+	 nyAs2JQK9e920bQ5yD8njzAqWDnNoYWZyO9bkakDvwrXWHUI4laDpIIDcatN0WjkXZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631727;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=fyPfnC4PEvAmn31FpS5IYVgX7xEDcjWjBR5f6fv4PUU=;
-	b=VNhyGzwGTnNZxcA/oh7yWH/JVCuJ0/MYPXZQHDk/gOHglWdlZewxRR9fZbm9mXo/xeml
-	 Nibo0hLdaMU4uriIXanysLbmhvzfZEge+38H98NM8HBmO3w8TBMym8TUJGGXJGssjjU93
-	 VYdX268u+fXrWOO5hjbUEasWuLmEcyy/7Usr4bJkzijDsVblj0/uDmSWhkNqKQrJcmJzR
-	 fQaorxcHmk9N+QhZ8MXF+q6jW8Q/H1xFW5F1th59iGaX81IfeAmt5EDFBo0BIBs1Z1JC2
-	 fsCoybNCjHzhdrwvO0JCQoAZjJncxS7pVc9s11cavGltO/8aBLL8ll3h3C92I5/fgtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631730;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 DKIM-Signature;
+	bh=jeFdezv94WSDFZA8+LdHLa138eyfhfPE3y+aCNjuZx4=;
+	b=JTOhx5dhvsi10Kef1K3GXXZMRlqTtxTeZi0j2Vu++f5oDBXurQRZgyMJ25OWFnz8pi4c
+	 jDC0aEPJ1ccYOQUKZ8pw1C40L/gZwTVPgisyCq2PLNj9t6zwq5dLdlWkhDl/44Zw788QR
+	 /+Ytggv+GK2/hDvBhUqvEm6SF1qjT3yfP5ww8JlquvUnF/7lhWAXgSO6y+naK48O8QzYK
+	 o8ZtNgma4lYXJSC0HTmnvvlDp0AGt2dPewtfXIjGYWmHxTlxawsGVpRc7tyWz186NGSs1
+	 OoDhlGQwzED3rFWWZbAugo+eU/1T8u293dxgc/prY+ShsOfCPgxVq6/035Ekliv/8iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=YfZ+kpk3;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE5E606A322;
-	Mon,  7 Dec 2026 08:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=fZBY1NCO;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 78992606A33F;
+	Mon,  7 Dec 2026 08:22:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78992606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=YfZ+kpk3
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id ED50520684;
-	Mon,  7 Dec 2026 09:21:57 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id Og3-2EqeTF_R; Mon,  7 Dec 2026 09:21:57 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 764CE200AC;
-	Mon,  7 Dec 2026 09:21:57 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 764CE200AC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796631717;
-	bh=fyPfnC4PEvAmn31FpS5IYVgX7xEDcjWjBR5f6fv4PUU=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=YfZ+kpk30uPcDgq7Wxs9v0ujuHxVEA0N4Te3zUejF7qLYzUaQfm8z2TMCo0+sIrv7
-	 jhtKi9nMus4PM96fUPgfPHfLfnhxr1Bz/RKlmnhx7NZNCW2wLS0q+JFj7OYML/YE9W
-	 sjVNQ3CskNPf6y2AnuwhJYU9+2WeTT17t+onWbHZ+H/zn7Y74lcJYoEWMgcMf50jS5
-	 GCPOHgpQmZCupJAR9Ti6RoxItIVxO0RMuYlzy4PywlFhKPsPsRfY76lTJrfB/mSlwV
-	 MS93tjmS9qdRaNNVUVlzct8ZkzN9T2DGgTkK9ZVRluCv3jjAk5gP0yFzsmwUHbBvOg
-	 /uCWHUf8FRMOg==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Mon, 7 Dec
- 2026 09:21:56 +0100
-Received: (nullmailer pid 915616 invoked by uid 1000);
-	Mon, 07 Dec 2026 08:21:55 -0000
-Date: Mon, 7 Dec 2026 09:21:55 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Andrii Tereshchenko <opensource@andrii.net>
-CC: <netdev-bot+sashiko@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
-	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <syzkaller@googlegroups.com>
-Subject: Re: [PATCH ipsec] xfrm: policy: avoid an undefined shift when
- testing the auth algorithm
-Message-ID: <axZso7Pi0QoAzrq4@gauss4>
-References: <928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net>
- <179593186284.3146.17226586054560246501@kernel.org>
- <715d488f-594d-4eac-950a-1aeabdecec1e@mid.andrii.net>
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=fZBY1NCO
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.48
+From: "Li,Rongqing" <lirongqing@baidu.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, Philipp Stanner
+	<pstanner@redhat.com>, =?gb2312?B?S3J6eXN6dG9mIFdpbGN6eai9c2tp?=
+	<kwilczynski@kernel.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: =?gb2312?B?tPC4tDogW1BBVENIIHYyXSBQQ0k6IEZpeCBwY2ltX2lvbWFwX3JlZ2lvbnMo?=
+ =?gb2312?Q?)_error_path_rollback_and_leak?=
+Thread-Topic: [PATCH v2] PCI: Fix pcim_iomap_regions() error path rollback and
+ leak
+Thread-Index: AQHddySYY2/uZ/oEXkqhh7+eEc/e4LdRWaXQ
+Date: Mon, 7 Dec 2026 08:22:04 +0000
+Message-ID: <27c4c4d50f9340a0a1a73336f28f7ae3@baidu.com>
+References: <20261118061809.2327-1-lirongqing@baidu.com>
+In-Reply-To: <20261118061809.2327-1-lirongqing@baidu.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,19 +64,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <715d488f-594d-4eac-950a-1aeabdecec1e@mid.andrii.net>
-X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
- (10.32.0.171)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1796631728;
+	bh=jeFdezv94WSDFZA8+LdHLa138eyfhfPE3y+aCNjuZx4=;
+	h=From:To:Subject:Date:Message-ID:Content-Type;
+	b=fZBY1NCOVbYso4gkKhlWHp+tFDGWUw1CruZJ+CJyPUe59Wzu+ww0NkduQP+tG9I1R
+	 Gx+q25YSJb0Q//CaG6tzFW+5h4U6Df7Q2eqHmfa125V6BwxJ8t7aWYpeMPC7msEBdf
+	 GWA4jftMvVxHoVCT1+3HKZHLSTUPcRYYJ/e0wY0IdA4LUkdy0nFLsmYBywC/xSy2hr
+	 sXFqMmAbu5hniQsJ0pdwVfz+gNM+77mvSqu1jt47X7WWRwFDiKVu73BKEdj+dsU5Ko
+	 oVI3NFyPBddhOShjc7OwNQrzyCAi3/bHLx1Vo9D8m4EYCzoXsK3fdDoJB/QIq5t5v4
+	 nxYN/EUpe8Btg==
 
-On Sun, Nov 29, 2026 at 07:05:35PM -0700, Andrii Tereshchenko wrote:
-...
-> Steffen, if you want the behaviour change in the git history, I'll send
-> a v2 with the same code and the note moved above the --- in place of
-> "no functional change".
-
-Yes, please do it. The commit message should reflect what the
-change is doing.
-
-Thanks!
+DQoNCj4gRnJvbTogTGkgUm9uZ1FpbmcgPGxpcm9uZ3FpbmdAYmFpZHUuY29tPg0KPiANCj4gcGNp
+bV9pb21hcF9yZWdpb25zKCkgaGFzIHR3byBwcm9ibGVtcyBpbiBpdHMgZXJyb3IgcGF0aC4NCj4g
+DQo+IEZpcnN0LCB0aGUgcm9sbGJhY2sgbG9vcCB3YWxrcyBldmVyeSBCQVIgaW5kZXggYmVsb3cg
+dGhlIGZhaWxpbmcgb25lIGFuZCB1bm1hcHMNCj4gaXQsIHJlZ2FyZGxlc3Mgb2Ygd2hldGhlciB0
+aGF0IEJBUiBpcyBpbiB0aGUgbWFzayB0aGlzIGNhbGwgd2FzIGFza2VkIHRvIG1hcC4NCj4gcGNp
+bV9pb3VubWFwX3JlZ2lvbigpIG1hdGNoZXMgZGV2cmVzIGVudHJpZXMgYnkgKHR5cGUsIGJhcikg
+b25seSwgc28gaXQgY2FuDQo+IHJlbGVhc2UgYSBtYXBwaW5nIHRoYXQgYW4gZWFybGllcg0KPiBw
+Y2ltX2lvbWFwX3JlZ2lvbigpL3BjaW1faW9tYXBfcmVnaW9ucygpIGNhbGwgbWFkZS4gVGhlIGRy
+aXZlciBpcyB0aGVuIGxlZnQNCj4gd2l0aCBhbiBfX2lvbWVtIHBvaW50ZXIgdGhhdCBoYXMgYmVl
+biB1bm1hcHBlZCBhbmQgYSBsZWdhY3kgdGFibGUgZW50cnkNCj4gY2xlYXJlZC4gUmVzdHJpY3Qg
+dGhlIHJvbGxiYWNrIHRvIGJhcnMgaW4gbWFzay4NCj4gDQo+IFNlY29uZCwgd2hlbiBwY2ltX2Fk
+ZF9tYXBwaW5nX3RvX2xlZ2FjeV90YWJsZSgpIGZhaWxzLCB0aGUgY3VycmVudCBiYXIncw0KPiBt
+YXBwaW5nIGlzIG5vdCByZWxlYXNlZDogdGhlIHJvbGxiYWNrIGxvb3Agc3RhcnRzIGF0IC0tYmFy
+LCBzbyB0aGUgZmFpbGluZyBCQVIgaXRzZWxmDQo+IGlzIHNraXBwZWQsIGFuZCB0aGUgbWFwcGlu
+ZyBzdGF5cyByZWdpc3RlcmVkIHVudGlsIHRoZSBkcml2ZXIgZGV0YWNoZXMuIFJlbGVhc2UgaXQN
+Cj4gb24gdGhpcyBwYXRoIGFzIHdlbGwuDQo+IA0KPiBGaXhlczogYmJhZmY2OGJmNGE0ICgiUENJ
+OiBBZGQgbWFuYWdlZCBwYXJ0aWFsLUJBUiByZXF1ZXN0IGFuZCBtYXANCj4gaW5mcmFzdHJ1Y3R1
+cmUiKQ0KPiBTaWduZWQtb2ZmLWJ5OiBMaSBSb25nUWluZyA8bGlyb25ncWluZ0BiYWlkdS5jb20+
+DQoNClBpbmcsIHRoYW5rcw0KDQpbTGksUm9uZ3FpbmddIA0KDQo+IC0tLQ0KPiBEaWZmIHdpdGgg
+djE6IHMvYmFyL0JBUi8NCj4gDQo+ICBkcml2ZXJzL3BjaS9kZXZyZXMuYyB8IDYgKysrKystDQo+
+ICAxIGZpbGUgY2hhbmdlZCwgNSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pDQo+IA0KPiBk
+aWZmIC0tZ2l0IGEvZHJpdmVycy9wY2kvZGV2cmVzLmMgYi9kcml2ZXJzL3BjaS9kZXZyZXMuYyBp
+bmRleCBmMDc1ZTc4Li45YmRiNGRlDQo+IDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL3BjaS9kZXZy
+ZXMuYw0KPiArKysgYi9kcml2ZXJzL3BjaS9kZXZyZXMuYw0KPiBAQCAtNjg5LDE0ICs2ODksMTgg
+QEAgaW50IHBjaW1faW9tYXBfcmVnaW9ucyhzdHJ1Y3QgcGNpX2RldiAqcGRldiwgaW50DQo+IG1h
+c2ssIGNvbnN0IGNoYXIgKm5hbWUpDQo+ICAJCQlnb3RvIGVycjsNCj4gIAkJfQ0KPiAgCQlyZXQg
+PSBwY2ltX2FkZF9tYXBwaW5nX3RvX2xlZ2FjeV90YWJsZShwZGV2LCBtYXBwaW5nLCBiYXIpOw0K
+PiAtCQlpZiAocmV0ICE9IDApDQo+ICsJCWlmIChyZXQgIT0gMCkgew0KPiArCQkJcGNpbV9pb3Vu
+bWFwX3JlZ2lvbihwZGV2LCBiYXIpOw0KPiAgCQkJZ290byBlcnI7DQo+ICsJCX0NCj4gIAl9DQo+
+IA0KPiAgCXJldHVybiAwOw0KPiANCj4gIGVycjoNCj4gIAl3aGlsZSAoLS1iYXIgPj0gMCkgew0K
+PiArCQlpZiAoIW1hc2tfY29udGFpbnNfYmFyKG1hc2ssIGJhcikpDQo+ICsJCQljb250aW51ZTsN
+Cj4gIAkJcGNpbV9pb3VubWFwX3JlZ2lvbihwZGV2LCBiYXIpOw0KPiAgCQlwY2ltX3JlbW92ZV9i
+YXJfZnJvbV9sZWdhY3lfdGFibGUocGRldiwgYmFyKTsNCj4gIAl9DQo+IC0tDQo+IDIuOS40DQoN
+Cg==
