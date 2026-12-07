@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680667;
-	b=39jbcKBQ3bE0XdU6L1LApEcqltBI5Matq9pAbQZUajIpBiv/a6Y2KpLdiqhwLVvH0X2z
-	 S16QG29bPLgH1zh4YmeBIlyC4UCrXC0Bye4JozSsobDBK5NPJZ5AYZEg3L+quh7oL2DK5
-	 XzWLoJQoPEfvtoWPcTo3BSNyy2PhAlYmuqP1bjmBpJ+JYhfRCW9FDdIdqchOP4EDDmTqS
-	 39+T42WX36SMdguag7Tcnk6Hzm3Hpp9FxkEMhlJRvvjpPkZdbLfCchoDKPUxXMwFibUrq
-	 AApX5niMv4XkC2uMELSTWLzcEM8pq251zxq3h2exco4y2XXQr6Vr1brC37t/UYPhhhQ==
+	t=1796680709;
+	b=LGFjwCwQEZW371EOB1dnYp49rlxTmoaN7r9rRrl6nBHtImexcbbGHNASTQRwWF1INAgX
+	 bXug0ioTp3F8Zegf86pJBxeOSw87Gw7SyBUh1DktmqqRvOrDpLcmNO7nj7lcDntMhfKF0
+	 AclJSMj72bP8lg6x/vKq6XKm/ewj3vZUdxdFdXiQb7xEbyRA2i0mMMxcBAb5lu1KkDZ1o
+	 gfq1Ta0BZkvKkxLyVZhYL1Ive6a+dkuLXybDiQmnfI4iQHOE4h0cXXqcOFLs1VeegaWRn
+	 FkbYnYr+5aZ7XU+yqoG1gfzyl2wn/KVELRB1iuPMuo/oM0OyZec+lQ8wMKcMTUinbPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680667;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
-	b=wjCOVe1jic5JLJGtWVOtn9i09lWYvE1ON58G7ECtNDW0A0DShL0PIqNSjAPbWY7mRQaf
-	 hNFnBb0Q3RLjTkvCkA9eLfECf9O5E7WP1R2dbdzmYLI6/r0SWv+Ida48+8nS5ZJgcMd+9
-	 KpIsoVVGqhnSsLzGMxojtOX65+2ZSBK92ik0HpmM5TlESQ2ulRykrv3KAm5a4X9mYQ5wY
-	 ZNJyfLuIdI+/moowlizkifZSqImDm+k7YX/MPM0JOY1Z72DJ70qCIuibnTL+IUbcpdWwG
-	 HgRfmVczbzeFXbhg6No/T7eYVEWKswuYAkxfTtvjyfTcu4WAreO6UFig6riCfQsi+qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680709;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PjgdzdXk2Jjvx0PK+NojWk/2mQtWysJF0hmX9S8KL3k=;
+	b=ugFf4nlbRUHDPiFl1EYhL2gAehzDV0n7UAIC24I+0rRC7KQk+sZtBU5S914o1vZK/OXE
+	 W2Xe1NpSMc0HQaa9Me/fYsk3X1bD2hl8PA3D1rJbx29kfjFVR4n9ei680n9A88yl+2AWG
+	 KpnzKICMaVtdFf9+2AwNTyLGatZODJV4P6TX6Qgf6lwhI8h9t4gNqA5pJ8HqQYZ6sGYIq
+	 Ur2OLuxDq7Ha4FMX+yc6uagYQFNmOOYoyIJaUjyibwQvxOVhLCL+MVU3ViXzFnCB1ixTp
+	 6U/rDZEBjwzMx6kiI+IWiGzEOGfziGYjVcye9Zn/ZPzvPb3+uYLveIDBKYEZzxB+Q+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=timsurber.de;
-	spf=pass smtp.mailfrom=timsurber.de;
-	dkim=pass header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hiGg57lY;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BCB60A261D;
-	Mon,  7 Dec 2026 21:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7BCB60A261D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timsurber.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timsurber.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882B3606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 882B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=IfNnuvd3
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjwv44hngz8v5n;
-	Mon, 07 Dec 2026 22:57:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
-	s=MBO0001; t=1796680656;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=LMd4XQXn0Kc+VdqXrPWdgkU+nnGWA/A7wlKMFgXGinQ=;
-	b=IfNnuvd3c5v7uoNDPBmYsL4h/HbM+o6OZ/OdSKI98U+OGhfW/XlT0VG2xmKYKIMLL3X3KK
-	YedCJURQY+VBvXN516smw2Ua2bUP5OcgI4hYn9inpDRHD/PQGlbgO9ym4p/5wKdYsJtcZ8
-	etAT5j/ZXppVajhWMRf+IDA1/MyXWvMeOi4hbC9BVPHiMhww3hRvkydO3WS3pOokp0n9io
-	wT4ggKCKVt31iLvQ4UY03q45S4gwdQ+PT+oHFWBro4nDnuojM37e24xw7/I1tRKRxjxDdM
-	TUZN4uEbFSakewlShgczk4pgoJgN3nzz8CN+dUJEyhUKRy7J5wU50BJ8kYIjvA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=me@timsurber.de
-From: Tim Surber <me@timsurber.de>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Tim Surber <me@timsurber.de>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Elaine Zhang <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-clk@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hiGg57lY
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-49412eb1474so2159162f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:58:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796680708; x=1797285508; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PjgdzdXk2Jjvx0PK+NojWk/2mQtWysJF0hmX9S8KL3k=;
+        b=hiGg57lYi3cTuQUKzYiGFxq1sbVqSL3b8LU+jiGBCv60KPyNcbtS2DOMfplTApDuOm
+         slLN0NsfYI5MJ+AnDqSXgw27AkXut5El1uwvZsYZ0Oh+9cOQMOPOc5OD3oAM910X7pcT
+         348mhKvaF9XBHQkb2P57xJ+xTeOzvAs5X8PI3qBk17qdBa5QjYjjibfirHiYrTx3VHiJ
+         qxM4J57fEbHIEjNuak699b4ne2tPRmNbBBdNlX32lmx9xjmsMWWqaERjIXXWQ0vYTfw9
+         x1VXFKeg9CqfYcWZpq0nfBRXvnA4a7SfvP0f5C920AnVDUhlDGoR80/qpfrSSKf3Bw/j
+         egdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680708; x=1797285508;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PjgdzdXk2Jjvx0PK+NojWk/2mQtWysJF0hmX9S8KL3k=;
+        b=h3lhZtgnjf78SapS4sPxoTfqi+14lrDJKra/TMuvEAKOtfv7ypz0phmpUssNc+efrL
+         GXL2MALegaSBkqDtNeRkkfvlyf0NRZ2Pxxit/GWRuqGKT1eexHyI/vX+WCKR3MKh6+ly
+         Wd/lCoNsimeGUHyfSwCn4zmXNNyY3cvCV7NVWoRuzudnBxLWpo10hk1GHM7jiptGrCz5
+         2ivRNnde1vorW9tDWUYyHpJKil9vUvdi+Gkjlc6P+QNuTRXg9z62WS9vIdS+7kmGb7kq
+         4ui27RQQKG3XSzBe1G6ifkNHeVLYDdEPNyZDVi3/JgoGZgJPT51FLf8ZwHlWwCGCnKxf
+         mTzA==
+X-Forwarded-Encrypted: i=1; AL+hErFEtvr0oWNr6ujxyATWHshwX2GmvXh3JNJ4/7VDrGbKT45OyH+FRAWpbHx1Hn3d3yOhaphoZWZAUZCJFKk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHUl8jj3id3GN+T3+JYOZT3hZxCWjJpGmW5d8j5LJHw3KuBx4p
+	9SmYySerMmJerTY3ZHrbBuTr+2CIs3u4CjZ7/GumM1sNS2vfaLwblRts
+X-Gm-Gg: AZFdTZe0Zh6IQS9h0nP78Js+RLhkGTj69bnkO4gLQmd5t12aorN4rAIf8GCHrxIizCa
+	ATa/mn6IaZTu6ZpI9JGuTZFDPf8qw+IrahILmLdxnlDQJiAIUsKMMUmKzNdgcJtRpDPVxVHICNV
+	uYC6BtUKTh3Ew9Ifpm1EzDS+S/Eto0o1YxrlRtwzY2NixYQGFUvd+3IImlUijvYwzAyo0g1CcUg
+	mlxZr1LdpxJyqaFDAnltryLyVsltg0V5rRbN80KClSxy2Xhw4xWlbEmZv7UZNnqKuNGBetrKOBv
+	R621Fxw0BIEHNWjYg5eV4CtwpPGQRb3P2GZPPf2KPFyWp8C7h+ZJ41+Re7zcZX/HEcK73t9ePLc
+	xZMJ+3VFPGoDE3bkRlYc2T4rGclAWioY4L88NUt0fiXoOxDpzYB0IANGZuSeMTiU7roV/azUGT5
+	c9miAkXDuSwQ2cMlTtHmyMnxaTzbFq++OosplpgCz2oXj07k3mBOnsxJxETWse8y/eIzPqGP5fb
+	cdpv5joPB/LTn3fsy/rzn+QSIu33ZrE8qiEn3BGdLIzfMKYfPJuMDZSWZ6DKauaKjQwuQEUwnmS
+	gj2VydWYyb9oH+gyi6x84yDL6Q==
+X-Received: by 2002:a05:6000:4541:b0:4a6:ad0e:6cd4 with SMTP id ffacd0b85a97d-4d1ec44a416mr16953848f8f.48.1796680707804;
+        Mon, 07 Dec 2026 13:58:27 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm25803014f8f.55.2026.12.07.13.58.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:58:27 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Russell King <linux@armlinux.org.uk>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] clk: rockchip: rk3588: Allow I2S5 TX and I2S6 RX frac to set parent rate
-Date: Mon,  7 Dec 2026 22:57:17 +0100
-Message-ID: <20261207215723.847452-1-me@timsurber.de>
-X-Mailer: git-send-email 2.55.0
+Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+Date: Mon,  7 Dec 2026 22:58:22 +0100
+Message-ID: <20261207215823.61045-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207-sagging-clarify-6be52e1684f7@spud>
+References: <20261206193516.136771-1-wafgo01@gmail.com> <20261206193516.136771-2-wafgo01@gmail.com> <20261207-sagging-clarify-6be52e1684f7@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,86 +116,28 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjwv44hngz8v5n
 
-All RK3588 audio fractional dividers except clk_i2s5_8ch_tx_frac and
-clk_i2s6_8ch_rx_frac are registered with CLK_SET_RATE_PARENT. Without
-it, the divider cannot raise the rate of its *_src parent again once the
-parent has been lowered, so e.g. 176.4 kHz playback on HDMI0 after a
-192 kHz stream runs at about 54% speed.
+Hi Conor,
 
-Add CLK_SET_RATE_PARENT to both dividers, as on all other RK3588 I2S
-and SPDIF fractional dividers and in the vendor kernel.
+On Mon, Dec 07, 2026 at 08:20:25PM +0000, Conor Dooley wrote:
+> Not too keen on the familial compatible here, without any soc-specific
+> ones because it seems like they have different features depending on
+> device? At least, that's the only logic explanation I can come up with
+> for why the number of interrupts varies.
 
-Fixes: f1c506d152ff ("clk: rockchip: add clock controller for the RK3588")
-Signed-off-by: Tim Surber <me@timsurber.de>
----
-Changes in v2:
-- Shorten the commit message; move the reproducer, test results and
-  vendor kernel links below the cut line
-- Link to v1: https://lore.kernel.org/linux-rockchip/20261111220656.3603628-1-me@timsurber.de/
+My wording was bad. BCM47622 is a real SoC, and BCM6755 is a variant of
+it with the same block (the Broadcom SDK builds the RT-AX56U as a 947622
+board). The number of interrupts does not vary, minItems: 2 was only
+because the driver uses two. v3 makes all 6 required.
 
-On RK3588, 176.4 kHz playback on HDMI0 runs at about 54% speed if it
-follows a 192 kHz stream. The 24.576 MHz MCLK for 192 kHz is an integer
-divisor of AUPLL (786.432 MHz / 32), so the mux selects
-clk_i2s5_8ch_tx_src directly and sets its divider to 32. For 176.4 kHz
-the mux switches to the fractional divider.
-rockchip_fractional_approximation() sees that the parent is less than
-20 times the requested rate and computes m/n against AUPLL, but without
-CLK_SET_RATE_PARENT the parent stays at 24.576 MHz. The divider is
-programmed with m/n = 147/160, which it cannot produce.
+> These descriptions are odd. Why are the inputs to this device named
+> after the output port for the controller? Why are they not named after
+> their functions, like I assume WoL is?
 
-Reproducer, on any RK3588 board with HDMI0 audio enabled and a sink
-that accepts 192 and 176.4 kHz LPCM:
+They have no fixed function. SYSTEMPORT has an internal interrupt router
+and software selects which DMA events go to which INTRL2 output. Only
+WoL is fixed. In v3 I describe them as "interrupt router output N" and
+keep the intrl2-N names. Is this OK for you?
 
-  aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 192000 -d 1 /dev/zero
-  time aplay -q -D hw:HDMI0 -t raw -f S16_LE -c 2 -r 176400 -d 2 /dev/zero
-
-On linux-rockchip for-next the second command takes 3.7 s instead of
-2.0 s, and clk_i2s5_8ch_tx_src stays at 24.576 MHz.
-
-Tested on a FriendlyElec CM3588 NAS with HDMI0 cabled into its HDMI
-receiver, the receiver's EDID advertising 192 and 176.4 kHz.
-
-With the patch the 32 to 192 kHz rates still play at their nominal
-rate, and a frame counter played at 176.4 kHz after a 192 kHz stream
-was captured bit-exact by the HDMI receiver. I2S6 RX is not used on
-this board and was not tested.
-
-Vendor kernel, which sets the flag on both dividers:
-
-  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2037
-  https://github.com/rockchip-linux/kernel/blob/470f9dccbdc42e7b8a824d0a5c5640a10e9457d2/drivers/clk/rockchip/clk-rk3588.c#L2055
-
- drivers/clk/rockchip/clk-rk3588.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/clk/rockchip/clk-rk3588.c b/drivers/clk/rockchip/clk-rk3588.c
-index 24baa0ef9..63aeeb501 100644
---- a/drivers/clk/rockchip/clk-rk3588.c
-+++ b/drivers/clk/rockchip/clk-rk3588.c
-@@ -2024,7 +2024,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
- 	COMPOSITE(CLK_I2S5_8CH_TX_SRC, "clk_i2s5_8ch_tx_src", gpll_aupll_p, 0,
- 			RK3588_CLKSEL_CON(140), 10, 1, MFLAGS, 5, 5, DFLAGS,
- 			RK3588_CLKGATE_CON(62), 6, GFLAGS),
--	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src", 0,
-+	COMPOSITE_FRACMUX(CLK_I2S5_8CH_TX_FRAC, "clk_i2s5_8ch_tx_frac", "clk_i2s5_8ch_tx_src",
-+			CLK_SET_RATE_PARENT,
- 			RK3588_CLKSEL_CON(141), 0,
- 			RK3588_CLKGATE_CON(62), 7, GFLAGS,
- 			&rk3588_i2s5_8ch_tx_fracmux),
-@@ -2043,7 +2044,8 @@ static struct rockchip_clk_branch rk3588_early_clk_branches[] __initdata = {
- 	COMPOSITE(CLK_I2S6_8CH_RX_SRC, "clk_i2s6_8ch_rx_src", gpll_aupll_p, 0,
- 			RK3588_CLKSEL_CON(146), 7, 1, MFLAGS, 2, 5, DFLAGS,
- 			RK3588_CLKGATE_CON(63), 0, GFLAGS),
--	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src", 0,
-+	COMPOSITE_FRACMUX(CLK_I2S6_8CH_RX_FRAC, "clk_i2s6_8ch_rx_frac", "clk_i2s6_8ch_rx_src",
-+			CLK_SET_RATE_PARENT,
- 			RK3588_CLKSEL_CON(147), 0,
- 			RK3588_CLKGATE_CON(63), 1, GFLAGS,
- 			&rk3588_i2s6_8ch_rx_fracmux),
-
-base-commit: c3baae5f1a15645cddadcb2b9abddef5df291f59
--- 
-2.55.0
-
+Thanks,
+Wadim
