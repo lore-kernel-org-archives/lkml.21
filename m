@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612966;
-	b=F751nQqOMXk2dWPk6vNEO1SvUdhPABsKKnUaTxf+msnLsoJxMd1eXHuqO7CDR5Nv3Mg4
-	 s91T727N4riCUUuCpANaAqopBVoZqd3z0nmP40Rw33dXvsaWxuGRejDF2N5Hi6HkmMzRZ
-	 fTnd6PIUJTcn1V4sHBPEh+FRG2xLWHAoFMM+ccJewkCmuNu+hvrRS0MlaD/QUxFgnYO5/
-	 GLAFNXXZyCF4eJuXfDrBa0ypdHCz/TW0kztI2wMphN5/kL+0+BXY+2KwnBg8hO40wbm0S
-	 CJJajYOiAyCGhyTi5oslS7rBRH5mlY4MoC/IEHD/mHgkb9T4azZrbaVNAAuHhWSVCeg==
+	t=1796612969;
+	b=POsRgkOvGjeID4YmLHY3sZ+P49hcncnrTFf7AucniK4QFSFTWCq/dFwdOAm/rK6H4anv
+	 a1KAOrOHlWTGSxwqYDnyFnZOTH2l1rE7Nm3d/saO+UM6V0J2KBLlPRi7H67Z2PjAkvaHh
+	 0z/aIG6E8IqLn8I+jJJJiAIAZsHnsYIMUhg09qEgfNtwi8XKdCXLBN1N1fk03+YzjvAO5
+	 Yveiak5mA4BWjQ8HKo56ml60LBNHAn73UE0TfbZHnK21udmDqJeTAt1jQcPhAs9rO/7/7
+	 sUNs44TrNxIVKiaWPqOO/hyovIlCEMl+ldc7N6rn8WQci0sIp6CXGSGylBmFMGYbrig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=AF+7tPHlE9YgQu2AwiKRmuK7BaZSlXbTYiX9l3n6xwI=;
-	b=GkLAtx0dcEzxuerKkVrY98oyNXdxUkHNuHO39eISWbWhqy013xfF3zkmDv6y+DA06jYo
-	 nDcr+uHLWJamWejKRips9RlBCad6X8FAEsIeIMzjHqaeT8e8H5XYPl8n425gd37U1aRdr
-	 5+wWV1EbLofLZSO1AOFwyOrRWb4lb0nBY0oc25qWA3r6nyTogFiK0DnhkipxzZxdfj9kh
-	 d6vDsEZI2kMLE9qjQJKyvAEa6Ys2gBneAVVuzzM0IlE8lHJ4Njyh79E9Dnrb7EvKcR6Ro
-	 d8YTk6TIgZiz/fZ5eP+IeH50YwnspsrLhQY93ZCaZ9I7ewnz/Kn+XsSHxfuy3Mi5GCg==
+	bh=8c/YOFfDy6tM67Yz63oTJ6EAhuHg2+MAD/YDzL343f4=;
+	b=R0Vj8wbT9K+tSRI376TE1XwVM3WSWjZTPSXz/6q5pAbeEnM6EE0nwhG11MX+wQ16J/ck
+	 O664NEDteBRFq3P3genIQBKpPE3m5483cHxNsNfVCF8JLoGYgsbSUKlkKSRsfJ95zY4Gq
+	 cRYUjk5nH1FaXiiGoJuBHL22YRZurKzIjGUBtnoJV+dK6FnMKQgp9YCl53Re16MKxtcZc
+	 i9nqtEhKdyHzp0ixzAnUT+E0EMsZm/3dG0lvGj6u5UvtCKf5mVBrjvFLjA+qC/HYgXZVe
+	 t63CSEcywoArMJmApQigG39Xwz5pjYneTy30/td2VCUim+gmnizS/pFVWBSnTZkWVww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fNdw8TA3;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VS6whija;
+	arc=none smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5E9606A326
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5E9606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD7C606A33C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD7C606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fNdw8TA3
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67ea52372f7so3249484d50.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:09:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VS6whija
+Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-67bfda43022so440699d50.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:09:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796612964; x=1797217764; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796612968; x=1797217768; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=AF+7tPHlE9YgQu2AwiKRmuK7BaZSlXbTYiX9l3n6xwI=;
-        b=fNdw8TA3CtN83W1bXAPITMh2cYAYRC4un+/qAecx3q2xJBljbSLOx8bQj7J1VvZnzU
-         77VcA2iMvQGgxEqtKsf7dZwMhy34WKtGQwVO5Z4q2NZD6YEq8jLzFpB2ZJtZNpvz4Hs+
-         memCj7uOxgeNn3cLqG4XY/pDHJWrHh0FiNYcA=
+        bh=8c/YOFfDy6tM67Yz63oTJ6EAhuHg2+MAD/YDzL343f4=;
+        b=VS6whijac8xdvBJUaX/+wZVN1ozhoVD3esgWmKrSCoSHplvL1mjDvA0TCN3ewuF7qV
+         mHxzrFR7gJ/Z+1CtJtUZqd0+s/p7Z4FZmuekP/zdcJTd2KgOuSLTr7ZLbcTBBYwjnTny
+         FYCv99kiUtZz28JM60gwH8Af3WwN1hYLHy46Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612964; x=1797217764;
+        d=1e100.net; s=20260707; t=1796612968; x=1797217768;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AF+7tPHlE9YgQu2AwiKRmuK7BaZSlXbTYiX9l3n6xwI=;
-        b=kGhdFMkDUB1z1yD5P2fgMx7opBR/ng4m3SyC5Bt2Ss3qFXY4fS6Ah9jh8uuOlPkK8x
-         fAtM27sQJ3cqkjc5C4ALN/CBPoq70fk4pzg4Ru1+p6OdaUISIMGgHUQZVrUt9F6wWSuD
-         IpGiASMZtUfgLb3BfPRb3znjW6LLJvea4fL2vvzuei0mXUZ0GL44JelyeLZPp/bHCHNK
-         nn1hsb7FOHYcTLP2sflKxehC/GOD0Y5ZggeO5dPMi3K/FKGqRuFR5S5vT2Ui5vQxBGO1
-         IPhrzx7qvp4wAdPjVRpMVCTBiVZVzytgTa5ExMlkslg+l9dADSPlYoC4b4NfEZ3PrHTU
-         eVEQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+rwxSKWdkPX2AKfi3D5+E/TjJoe/R/zRiYjmdeZ5qsmPjG+ftQz3w63c5JNE9nQ9MtFezye596ne7uRY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESpwg89+1rvVCGDuTTXwiYbGXx/e3FaTjE+tHNzODpfTMD5NQ9
-	C5scRUaHkrRcRzuplbDlU+HilOGnVAAdF5K9dmFBSE9ITsxWYQUAFWXAwofHfcZhgSg=
-X-Gm-Gg: AZFdTZdEwyUBDPIuLOHi69HZ7Orf/qYRXRkH/YUBjjRfE/T6M5ISgRxl9e+wFCxBoaP
-	9XM06V6QY81Kf4iIjQCaWdEKcnwcd74AhP+ZVOHYadk3QHkNDB/wArlI7Y8WpNA5/gUuEzFC3Vg
-	H3siYLaVXRPVS+CZ7YBj/XY2n1wQI92UaAmRfT3MUVjPSZwb44ZtBZIzfyQbxXSNt8Memhi6e6a
-	GZtt6zN+S6m0byusYz+9MBCAfhKqKoONQRtAqDxoKXPAgDm+bL1igKYiCfL2Yw6+XPdKlsbRmfS
-	wpJQox5q7X2yw3EtwVDlu/jOYAaeF/y+omYdeQ4x8E/QJaZ9mQthLmQZzlD7mkblajcWUdeJMU8
-	RSoyvk2fM1sYPU3SwLJqPHtHZQ4iUjUbpkSs3i5NlffaYwKXhUwwA3+9gq5VPY/YTBz4bkFc/SJ
-	PM8/BniNJLLA/kS2CmSX3u7PWIFHyG2l6WaiGDNfYsmoH3Jna7Bpv4TV8wLZBGhKQoKvbjs9vM3
-	1O9CsWAOXdNNn4UNBhnLo87h2O5j8OEvakniGF1mkwYD6rier8J1zUkoOWaNBRUidW1qurEZsDT
-	OWPt1JS4zLtpu85LsfZ9OsvE/2vrBz/7Bow4DRNNSgjC1oCVf7ibYH9LBkdbv8TbrQ5teEPzt2j
-	DeRokMFo5UskDPmRA0hGrjSmYBpYmSqFVci75XX1c/1IhAEXJzKjJrrAOkA+JLWVgt4z+7F5Hoj
-	Z5p2KAh2vzoARGviBh9LLbxjeu04oT+AQuNohufnfzf8lKSnx5quaLUsWeOjacvAjJgNrIaUfO9
-	NQj1jXKjvelpI+ketsZs1y0iPvrYwzzganyV6ipOVC5
-X-Received: by 2002:a05:690e:1689:b0:67d:a102:b8f4 with SMTP id 956f58d0204a3-67ecdd77380mr5922823d50.0.1796612964436;
-        Sun, 06 Dec 2026 19:09:24 -0800 (PST)
+        bh=8c/YOFfDy6tM67Yz63oTJ6EAhuHg2+MAD/YDzL343f4=;
+        b=CPjsawSPu7NNgchV/WIX79ZcqE+rKENWgCMb9iQhfdr6uOn0tvg1FAm3ZYRsyWZnJI
+         oLk6mIcIia8o0gFVr7HVWTog/FwwiCu8M7rrl8kChypVwbBtMJkpUcazsq9WVHUvlvUe
+         aGp+ymTxEPXLf22J9pBr2+H/8H7nrVmUtGGEIf559sDvv7TXOFZGLWwABZdukg5R9nSY
+         8dslrdrjNtq18zQhvxWxAIVc8qjxg4C4LCGSyKsbJDdvZYYWncPCq1s3FXly+Raw6+ix
+         4YZZc7Glsx8ykU7hxxlHweKdB5GuG5u9YM+VVaO2CqvEKGIOEv+WfYK1aAm5CSK7rBw5
+         ujSA==
+X-Forwarded-Encrypted: i=1; AL+hErE3KLjXWVjdSArqqs186pdDZ8k18+0YC2KETB9JCLMkbBB4jRR6hKDOrYxZvhTA/Hsd44YBuHAisr3QLy0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSAmt+pGAppOcWZdIngK2z2M+fC/QwT9ZM5d8EkZHN/DtMcMhZ
+	QzvUphJVnBqJu7BD5aSaCSb51erfqz3ruF0qd2dnZn5Cf2NcEGc2Syxy32ehPZa6DUk=
+X-Gm-Gg: AZFdTZf3LjkTeSyozFjkxAg9HeLwGH1n7Dk1ZNviU4mYFwNjtc6thPO02kGCtfcO10Y
+	CNI8ZWMTXiaoO7eloj7P6h99i8GtEbtqUywyn32yAT/dkJeuXjxpx9joxNeftD7J0sYl78Q6g0L
+	rmot+9trpVO6OBGGdsxeaXw4ozXXRf7uqZsnzWLtcFNMAlCTWbQ3d7veYG8xvp4IoNhzKwQcqgG
+	IiLzkvwtUSyqMASU4p5TDuT49ydW8Qi92hePCF+w7L6VqVK1KRoL+jOZIawGCg//bQM/5NK06rg
+	t/iBcraQKKS4ykIV5bepLQkafXSJ85E3qHgVZsCEGpg+9pQsUuYjJ+9r0OR46CtmWCEMkwa0CMV
+	ZmJksxA8424nsYLaoO5PZRMUgKt87BLxkQear18eoqZZbHLibk5v5d+1+zjqAdX1VgAr2vUX4va
+	fqMUmDzZ++W2Gxjavzql6PEWiXmMTosnvecdTtIGceezMCaROjK0ypYwB8GJUJWAzfDlDCwkS4i
+	tA3EORmXzv4KwoAdYi+e6Y1lo2dvW7cV1brfPYkDSXa4B9WYx/syuDm9tXU2Wj7wX1Z41DOGtD2
+	9W52VsK7eMMsM68FIzwNjrypa9g8fNQnf2M8HOSKXNy9ABPOLGb8lQocJIgiBCRMwiKnwplrido
+	2haBKeSTU2dWfhZ3IJH7CvJIRRS/xDhIPRY/Bj1goSyiS1L0khsBbLD/Q33eLYy5pIWz5DS0+R+
+	QhiQWH0gmBP3Ccp0sA1Zp1UwWQO1M8PBa/9s/UtuvMat1SUWPklOCKP6iByLMUhuuP5icg5bD0Y
+	WGULO74MejWTIDuDHUuqsE=
+X-Received: by 2002:a05:690e:191a:b0:67c:332f:3fdc with SMTP id 956f58d0204a3-67f7248bd41mr4262467d50.82.1796612967849;
+        Sun, 06 Dec 2026 19:09:27 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd04b79sm4252718d50.10.2026.12.06.19.09.22
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1e19asm3923302d50.18.2026.12.06.19.09.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:09:23 -0800 (PST)
-Date: Sun, 06 Dec 2026 19:09:21 -0800
-Message-ID: <eb48b4b725265420361362019100cabdd1d327fb.1796415960.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 19:09:27 -0800 (PST)
+Date: Sun, 06 Dec 2026 19:09:25 -0800
+Message-ID: <52dee5b5e00d5f469729485690e981800184b5ce.1796415960.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
 References: <cover.1796415960.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 3/6] mm/slab: Support selecting SLAB_BUCKETS at boot
+Subject: [PATCH v4 5/6] mm/slab: Support disabling KMALLOC_PARTITION_CACHES at
+ boot
 To: Vlastimil Babka <vbabka@kernel.org>,
     Harry Yoo <harry@kernel.org>,
     Andrew Morton <akpm@linux-foundation.org>
@@ -115,210 +116,117 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-SLAB_BUCKETS gives allocations with user-controlled size and contents,
-like memdup_user() and msg_msg, their own set of kmalloc caches, at the
-cost of the memory for those caches. It can only be chosen at build
-time, so hosts which want it and hosts which would rather not pay for it
-need separate kernels.
+KMALLOC_PARTITION_CACHES creates several copies of each normal kmalloc
+cache and spreads allocations across them. That costs a fair bit of
+memory: Harry measured about 18 MiB more slab memory after boot on a 64
+CPU, 64 GiB VM, mostly from under-used slabs [1]. It can only be chosen
+at build time.
 
-Add a slab_hardening= early parameter which takes a comma separated list
-of options, so that the buckets can be turned on and off at boot with
-slab_hardening=buckets and slab_hardening=nobuckets.
+Add partition and nopartition options to slab_hardening=. Partitioning
+is still enabled by default on kernels built with
+CONFIG_KMALLOC_PARTITION_CACHES=y. When it's off, the copies alias the
+normal caches rather than being created.
 
-kmem_buckets_alloc() and friends now have their own entry points, so
-building the buckets code no longer adds a parameter to the
-kmalloc_node() family. So, let's always build it and have
-CONFIG_SLAB_BUCKETS only set the default. Kernels built with
-CONFIG_SLAB_BUCKETS=n still have the buckets off, but can now turn them
-on at boot for the hosts which want them.
+Unlike SLAB_BUCKETS, the config option still decides whether the code is
+built, because with it every kmalloc() call passes a token and picks a
+partition from it. Kernels built without it shouldn't have to pay for
+that, so partitioning can only be turned on at boot where it's built in.
 
-When the buckets are off, kmem_buckets_create() returns NULL, which
-kmalloc_slab() already takes to mean the regular kmalloc caches, so
-nothing on the allocation path has to check the setting. It no longer
-returns ZERO_SIZE_PTR, which was only for kernels built without the
-buckets code. Neither of its callers checks the return value.
+Let's leave kmalloc_type() unchanged since each index simply resolves to
+the same cache when partitioning is off.
 
-slab_hardening= is intended to dictate every slab hardening feature
-which can be selected at boot rather than only this one, so it also
-takes "on" and "off" to switch all of them at once.
-
+Link: https://lore.kernel.org/r/179312451613.474906.1475329637924619088@kernel.org [1]
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- .../admin-guide/kernel-parameters.txt         | 15 ++++++
- mm/Kconfig                                    |  7 ++-
- mm/slab_common.c                              | 52 ++++++++++++++-----
- mm/slub.c                                     |  9 ----
- 4 files changed, 61 insertions(+), 22 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |  7 ++++++
+ mm/Kconfig                                    |  5 +++++
+ mm/slab_common.c                              | 22 +++++++++++++++----
+ 3 files changed, 30 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 34fe7d926ab2..df77d75a1de1 100644
+index df77d75a1de1..0061767a99f6 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6996,6 +6996,21 @@ Kernel parameters
- 			option which can be undone by adding the
- 			"hash_pointers=always" option.
+@@ -7010,6 +7010,13 @@ Kernel parameters
+ 				When disabled, allocations use regular
+ 				kmalloc caches.
+ 				Default set by CONFIG_SLAB_BUCKETS.
++			partition, nopartition
++				Enable or disable kmalloc cache partitioning.
++				When disabled, the copies of the normal
++				kmalloc caches are not created.
++				Only available on kernels built with
++				CONFIG_KMALLOC_PARTITION_CACHES=y, where it
++				is enabled by default.
  
-+	slab_hardening=	[MM,EARLY]
-+			Format: <option>[,<option>...]
-+			Select which slab hardening features are enabled.
-+			Options are applied in the order given.
-+
-+			on
-+				Enable all of the features below.
-+			off
-+				Disable all of the features below.
-+			buckets, nobuckets
-+				Enable or disable separate kmalloc buckets.
-+				When disabled, allocations use regular
-+				kmalloc caches.
-+				Default set by CONFIG_SLAB_BUCKETS.
-+
  	slab_max_order= [MM]
  			Determines the maximum allowed order for slabs.
- 			A high setting may cause OOMs due to memory
 diff --git a/mm/Kconfig b/mm/Kconfig
-index dee16cb0e238..86b10b5f2d0c 100644
+index 86b10b5f2d0c..7c1b09769fc5 100644
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -217,7 +217,7 @@ config SLAB_FREELIST_HARDENED
- 	  freelist exploit methods.
+@@ -265,6 +265,11 @@ config KMALLOC_PARTITION_CACHES
+ 	  limited degree of memory and CPU overhead that relates to hardware
+ 	  and system workload.
  
- config SLAB_BUCKETS
--	bool "Support allocation from separate kmalloc buckets"
-+	bool "Allocate from separate kmalloc buckets by default"
- 	default SLAB_FREELIST_HARDENED
- 	help
- 	  Kernel heap attacks frequently depend on being able to create
-@@ -230,6 +230,11 @@ config SLAB_BUCKETS
- 	  of extra pages since the bulk of user-controlled allocations
- 	  are relatively long-lived.
- 
-+	  This option only sets the default. The separate buckets can be
-+	  enabled or disabled at boot with the "slab_hardening=" kernel
-+	  parameter. When they are disabled, these allocations use the
++	  The partitioning can be disabled at boot with the
++	  "slab_hardening=nopartition" kernel parameter, in which case the
++	  copies are not created and all normal kmalloc allocations use the
 +	  regular kmalloc caches.
 +
- 	  If unsure, say Y.
- 
- config SLUB_STATS
+ choice
+ 	prompt "Partitioned slab cache mode"
+ 	depends on KMALLOC_PARTITION_CACHES
 diff --git a/mm/slab_common.c b/mm/slab_common.c
-index 193b5a03bc47..3659ad7f3f7d 100644
+index 9fadd8e723ac..ddae8721ba4c 100644
 --- a/mm/slab_common.c
 +++ b/mm/slab_common.c
-@@ -418,6 +418,37 @@ EXPORT_SYMBOL(__kmem_cache_create_args);
+@@ -422,9 +422,13 @@ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
+ bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
+ EXPORT_SYMBOL_IF_KUNIT(slab_buckets_enabled);
  
- static struct kmem_cache *kmem_buckets_cache __ro_after_init;
++static bool kmalloc_partition_enabled __ro_after_init =
++	IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
++
+ static void __init slab_hardening_set_all(bool on)
+ {
+ 	slab_buckets_enabled = on;
++	kmalloc_partition_enabled = on && IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
+ }
  
-+static bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
-+
-+static void __init slab_hardening_set_all(bool on)
-+{
-+	slab_buckets_enabled = on;
-+}
-+
-+static int __init setup_slab_hardening(char *str)
-+{
-+	char *opt;
-+
-+	if (!str)
-+		return -EINVAL;
-+
-+	while ((opt = strsep(&str, ","))) {
-+		if (!strcmp(opt, "on"))
-+			slab_hardening_set_all(true);
-+		else if (!strcmp(opt, "off"))
-+			slab_hardening_set_all(false);
-+		else if (!strcmp(opt, "buckets"))
-+			slab_buckets_enabled = true;
-+		else if (!strcmp(opt, "nobuckets"))
-+			slab_buckets_enabled = false;
-+		else
-+			pr_warn("slab_hardening: ignoring unknown option '%s'\n", opt);
+ static int __init setup_slab_hardening(char *str)
+@@ -443,6 +447,10 @@ static int __init setup_slab_hardening(char *str)
+ 			slab_buckets_enabled = true;
+ 		else if (!strcmp(opt, "nobuckets"))
+ 			slab_buckets_enabled = false;
++		else if (!strcmp(opt, "partition"))
++			kmalloc_partition_enabled = IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
++		else if (!strcmp(opt, "nopartition"))
++			kmalloc_partition_enabled = false;
+ 		else
+ 			pr_warn("slab_hardening: ignoring unknown option '%s'\n", opt);
+ 	}
+@@ -1032,10 +1040,16 @@ new_kmalloc_cache(int idx, enum kmalloc_cache_type type)
+ 		flags |= SLAB_CACHE_DMA;
+ 	}
+ 
+-#ifdef CONFIG_KMALLOC_PARTITION_CACHES
+-	if (type >= KMALLOC_PARTITION_START && type <= KMALLOC_PARTITION_END)
+-		flags |= SLAB_NO_MERGE;
+-#endif
++	if (IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES) &&
++	    type >= KMALLOC_PARTITION_START && type <= KMALLOC_PARTITION_END) {
++		if (kmalloc_partition_enabled) {
++			flags |= SLAB_NO_MERGE;
++		} else if (type != KMALLOC_NORMAL) {
++			/* Use the normal caches, which have already been created. */
++			kmalloc_caches[type][idx] = kmalloc_caches[KMALLOC_NORMAL][idx];
++			return;
++		}
 +	}
-+
-+	return 0;
-+}
-+early_param("slab_hardening", setup_slab_hardening);
-+
- /**
-  * kmem_buckets_create - Create a set of caches that handle dynamic sized
-  *			 allocations via kmem_buckets_alloc()
-@@ -432,10 +463,11 @@ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
-  *
-  * Context: Cannot be called within an interrupt, but can be interrupted.
-  *
-- * Return: a pointer to the cache on success, NULL on failure. When
-- * CONFIG_SLAB_BUCKETS is not enabled, ZERO_SIZE_PTR is returned, and
-- * subsequent calls to kmem_buckets_alloc() will fall back to kmalloc().
-- * (i.e. callers only need to check for NULL on failure.)
-+ * Return: a pointer to the cache on success, NULL on failure or when the
-+ * separate buckets are disabled, see the "slab_hardening=" boot parameter.
-+ * In both of these cases subsequent calls to kmem_buckets_alloc() with the
-+ * returned value fall back to kmalloc(), so callers that can live without
-+ * separate buckets do not need to check the return value.
-  */
- kmem_buckets *kmem_buckets_create(const char *name, slab_flags_t flags,
- 				  unsigned int useroffset,
-@@ -448,13 +480,9 @@ kmem_buckets *kmem_buckets_create(const char *name, slab_flags_t flags,
  
- 	BUILD_BUG_ON(ARRAY_SIZE(kmalloc_caches[KMALLOC_NORMAL]) > BITS_PER_LONG);
- 
--	/*
--	 * When the separate buckets API is not built in, just return
--	 * a non-NULL value for the kmem_buckets pointer, which will be
--	 * unused when performing allocations.
--	 */
--	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
--		return ZERO_SIZE_PTR;
-+	/* NULL makes kmalloc_slab() use the regular kmalloc caches. */
-+	if (!slab_buckets_enabled)
-+		return NULL;
- 
- 	if (WARN_ON(!kmem_buckets_cache))
- 		return NULL;
-@@ -1064,7 +1092,7 @@ void __init create_kmalloc_caches(void)
- 	/* Kmalloc array is now usable */
- 	slab_state = UP;
- 
--	if (IS_ENABLED(CONFIG_SLAB_BUCKETS))
-+	if (slab_buckets_enabled)
- 		kmem_buckets_cache = kmem_cache_create("kmalloc_buckets",
- 						       sizeof(kmem_buckets),
- 						       0, SLAB_NO_MERGE, NULL);
-diff --git a/mm/slub.c b/mm/slub.c
-index 29bc004f186d..e051d4a3fafd 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -5783,9 +5783,6 @@ void *__kmem_buckets_alloc_noprof(kmem_buckets *b, DECL_TOKEN_PARAMS(size, token
- 		.alloc_flags = SLAB_ALLOC_DEFAULT,
- 	};
- 
--	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
--		b = NULL;
--
- 	return __do_kmalloc_node(b, flags, NUMA_NO_NODE, PASS_TOKEN_PARAM(token), &ac);
- }
- 
-@@ -5798,9 +5795,6 @@ void *__kmem_buckets_alloc_node_track_caller_noprof(kmem_buckets *b,
- 		.alloc_flags = SLAB_ALLOC_DEFAULT,
- 	};
- 
--	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
--		b = NULL;
--
- 	return __do_kmalloc_node(b, flags, node, PASS_TOKEN_PARAM(token), &ac);
- }
- 
-@@ -7264,9 +7258,6 @@ void *__kmem_buckets_valloc_noprof(kmem_buckets *b, DECL_TOKEN_PARAMS(size, toke
- 		.alloc_flags = SLAB_ALLOC_DEFAULT,
- 	};
- 
--	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
--		b = NULL;
--
  	/*
- 	 * It doesn't really make sense to fallback to vmalloc for sub page
- 	 * requests
+ 	 * If memcg_kmem is enabled and this is a KMALLOC_NORMAL or
 -- 
 2.56.1
 
