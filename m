@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611089;
-	b=1z6LuUGPyFRaPZd2PMPR8moiBtD8AzAkYC0DApYI1tYGzdLc7q3ToMhiZUBIwcJl0wPz
-	 7CFuUreKUeavdxYjKnwa9NRdLL0MErQGgHVjF0nJTpkYz24V8j5M6m0+1keUfGDeqih1M
-	 o3B4FBXRwdD80IUI/TNxKRtzNYTilwutiD7hXKH/q5zSTsrCOIxUnAnLLY/e9dknvkKI2
-	 /7C1XJgMfl9j5jSdkAlBTkdMzjpttFwjZQl7yIm0fiHfYmbgL5bjqzjHrbrYsfbbcorSx
-	 jXn77U3OsoYLh/qzxy4EUmxFNgwN8/mgWveEo8TUGN2CX3hTN7HsrwdoOmqLTnpiiaA==
+	t=1796611093;
+	b=20+YZZzSiOOkGUsF2YUIlsfWKE4o+ppxdt07jX7oMytqA1xijL1g3poPPh21HHC66zS3
+	 yYVDeC67JZnTYIerg32mM2b4JBDtNXRTIsd1V7s6IW7Q8B4ICcnW/f6aCu85IvwYPimxS
+	 /WBIEgA54cdrSja8af3yHZ111MHJJeOTmkKLCGkY+sJx2YBBXxfIMGQdYJhTmJAhKcLIF
+	 HHeCvA6rNDEGolEIe/igPXPB5BjvRTLE2Avq0P1cW+Y6nVXlyGHUfZyxEJIVFM8NE1lxG
+	 5rk1ukRYNRgJKgR+0ey9Wh+9c0FZdPrva7uYFTWh3ovTP8GaYPX7ZvxLM48YXXWPXBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LpLNIOfwu1r/EyeUsOCCua5fCxevhgEoxUaZ7RsqjG8=;
-	b=yx5h6FRHud7GYHboE+Wzs9V0IvAsj0To2F4I/wyzXy3zSbQZBktJ9W02jxp7uM0CU18S
-	 3tIfSJr94IsGTBMamymZ6816b1PVSVchIOwfoF3+Ymjq1rNzEQDpyKQeW3XN2yj22HgUq
-	 RSH6kSbF1e3GgBsE0XmDQA15ha6c7z4mrHsTYEhb+BqK6RHUoWTYT/GD1aLRHqFNAiTnm
-	 lrySsgDiySBmusRPUnk0fJ6ZGH76GK/Q8W4EwZetY/paR4T3YPGIXKhsZMZ/8P1+0X1uE
-	 +dtwCnw9Wa+ZTdjJXDDM5ElI3RrllFJhHLjT0Fg7TVVC5yBkGYpbEVT2NQP4TDP95KQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=crUPK6ZVuU6oaldN4ZodE6k1F9og+5woCP8Rh4MIv2w=;
+	b=Tfm/rCsbqrmP+mYwkEGPc0568nbx5UKTtjejBJJmcDQKezZkjABlMXRHBaPCpKmWyn2T
+	 Cd2fIxDaFaRB1YhMxZmkBcGYfzoRicgqIcnajciBErAzQBFQJmIKJEFPphI4D3d44FDFv
+	 ImgMkZpxdpUkwKyWj1Qjf3lUrYeKAD45N8G2cenLxzJIqIGpBNVyj0GaeWpt/WFV8wVEX
+	 DSFNvDDDN4fgqL6c95KM6CXuC2XrrMSiWGIYkSRbDz4aqZTQWZv69/TSKJc5yaa7lmn+u
+	 UtvFEIgmFtlUHuuckS5D45OYLlZ8njHw3MpZ8fTzksJUHGK3IHNZOV9G8u8VPUdvx8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CZnG/Wn9";
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xh7zPJpA;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1349C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:38:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1349C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1788E606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1788E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZnG/Wn9
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce14634f546so264149a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:38:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xh7zPJpA
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1281418a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:38:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796611088; x=1797215888; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LpLNIOfwu1r/EyeUsOCCua5fCxevhgEoxUaZ7RsqjG8=;
-        b=CZnG/Wn9ySH2KllOMBQClyDA+cWuy65PCCZkfZu+VpGww2CJqjHYUPVvllcI5E0nvv
-         9KP4Z2pO/83ef0tkptRlwdbqj4SLDzZTKXtrMLwJR6RwzhnVyWBcpUsN4lQl06e8dXlT
-         AGhaboRy20D8K/DiFx0ajrmHS4WW5Q9TCVRo0xvJe0D84FJG2ADoivbtvpruUjthqAsS
-         LSQ3kiughHKjKt7RUvthhfmupz5LQW3MS6WYoApD5aAKgLT6pheNLyk12VPjjMwuReSe
-         PT3TobbQiK0ouUvGJIo4CjIVAq8H5Ts6NmV0YjgIGxYEI+Al1zwanyJTmAhfXDszOP5E
-         M6Lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611088; x=1797215888;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796611092; x=1797215892; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LpLNIOfwu1r/EyeUsOCCua5fCxevhgEoxUaZ7RsqjG8=;
-        b=D3TbWMTcDPYsbUecOmCqgN84x3xR5TJMcpNXhUtAOut/brCmV68qrFUFoF73xbAAF7
-         kZmaahdctbfd3I9QUbro2Y2Ih+DCuVastj/tVAmRTbUdC9FqzFfLE+ET+z6RIjTBbn/9
-         5fb+N5ORCpE6SdY+kz1QPONBGCjuK6Fm4ipxSHzlkujhejtr7ZdBwcP6VoCJ7zjy5fgX
-         pU9wH+F3GRfl0lE1bibvVerY5aM+Xk3mQdhqbF71yBZhmXsvlbtYTp55prXaf3c1AbCY
-         cemZjuIZLCBg55FUaPUtDJ3MGs2RibWmo9A3EGYq2ZRt/S8Dl7s2Hr1oiBcm/VgcdYHv
-         C4JA==
-X-Forwarded-Encrypted: i=1; AL+hErE9RPId4gW5ojCZqPBR6ZecOUynqZpimyOpjsgLfrhYtQ/K4p2vuJzQK9+eaqkqaHCjpOXPSCCXdFAbRsw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExGBL0lOpwVRb+MWROmQ6YOG4O2HSFH9MSWqdr+SQq+ZLDDOJ/
-	W+on69sSjyPyv82VoOA4sc828e5LbzsWSrzBITwZnmyEelAKG51M6DqW
-X-Gm-Gg: AZFdTZdkmmud6smItbbJGOmNXkRnKepCtL1ar1FlGC44BEMSFYQEZoFoO+xrgcQoK6T
-	L5bsh7EBzG88LnyC8SHeNTCiCupDEP5ko3XoH29dqGzRmBpmBUWWnhTec0XQAlugvkFsMURL1vb
-	zH5VMBWk1Amu5w8tvAzyYqPPrmm+D7Jn4djGH9Ybl56xoQNl5ztn9EA0kqyI/cShIhyIvlduNkL
-	29NsfXRoeYgdu2b7z+epi84ogOGUB+pjB5/QEO2zx0XkLkM+Sl4gnjebKGXDZ9hOusAHf9ElB4l
-	zHz3p3gZ74D1ID2hrbZSaRFkOE6zGqX7Ol1W2LMP5FNgn6ikMouKR1OIMg6iVeiOdXMQaU+Q14E
-	So5FWyhgw1pgdi2JvM5XU/AyelELBEZ3daUWt2aoHEMPZNPwK4IPFsIWtuaKcKjv3JFFR/fPQPY
-	AtQwhesbRWsocS8QQwwjtRu36bZmqyV/fPAwKzmP2sedpbvQXZrOxZBSiPR9ZRzIjPqaXZG5IXA
-	nENx6mZvS6r8kck4Aixq+brMwCltBNn1bD1FJqJIh+Dwca5Rh+C2QuoxcS4V0ELhRot8A0UjS7u
-	vbFdkYLLEL6xwoC2uy/JchqsPSPGAdRfTw==
-X-Received: by 2002:a17:90b:134f:b0:3b4:2eb:d9cf with SMTP id 98e67ed59e1d1-3b5e063da1emr7652326a91.19.1796611088144;
-        Sun, 06 Dec 2026 18:38:08 -0800 (PST)
+        bh=crUPK6ZVuU6oaldN4ZodE6k1F9og+5woCP8Rh4MIv2w=;
+        b=Xh7zPJpA6kALl35QWlu4L3KrlRiqzIpcOc/GSwrWzfF1sLnYBO7J/TCOPfcvbZDCtT
+         Z3msF6PY8b10aoJhbDBcXosfHHT8Cm559ych5GUxw1/dYK82R7admpm/7DDFd9Sa2reu
+         IapVBhL+ICvBSaAwszkP+l3Ho+vZu8Rb6Vt+XJCYbYaybSeiOlfl0w+89SLzYlSC587S
+         COA6b+sWAiHA4906JAh6KpeGb48VTJikVumYT0855vzv4HPS4ci8l61UleVzrMu0bYkV
+         aAeR5WBNK8xldew2q5SnktdEOvirSHyqEI11v5yNLNM0wHj0wKw5rTHb3L/XBjnfP+Ml
+         t3ZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796611092; x=1797215892;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=crUPK6ZVuU6oaldN4ZodE6k1F9og+5woCP8Rh4MIv2w=;
+        b=SZoPP8mo+jsHvVOpbl8FHrV0hqEK209rUclhX2xSKHGG6eowCogF5jANXDas0Wo0lS
+         jLo2pgg5QTpeL/eKmV/xUR/PO6n+f0VGYdObLAwJZAa1XT9hgOSoKKl3YCFNek0MgFGm
+         5Sxmn3vZVPlfpcS2Mo5/qimu2AxfYaoch2Xzm7Nb4BoCUtvP5zf6swf3eiHdnODSLLYs
+         eoAR/4GvFRp0mhVht4aRp8CFHZZQ0UHpgcjfPc/7WvtLiPxpSuE3eV/H2IZQjs1pcB04
+         VtFa48QmU2khVn1hLn+BZXpm90slt3NGMPf3ELNHwMNxAH3OYQObfI0fAOygARADT77+
+         Mkyg==
+X-Forwarded-Encrypted: i=1; AL+hErF2N0TxeAyjHjAFUn35N336c/R8eCYpaMkXU5Boqz4jdO3GS/8doWHUT+L5f8wY6w6mGpHndcMFggqzVK4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+ZOdUv4Aw07L1n6Bp+kxBbJ1Ld6U56jjIe8UuScg6snZPjjDT
+	uOFymJWmISojLUcCFxUsz65j1fkrJ//zzwdrErfLJ1CdVbhJ/F7CqTIR
+X-Gm-Gg: AZFdTZfCHoZTNb+WXUVLavl7IP6biDrqjKMExU+bJ0ATsGMLlLZ9gxyD50HSgVRj4ae
+	1wkQ2SAP13wizQyV+STpduOkTJf2KjG7CR66t/B1692yQhAJGjsasqfAmf52eT8YOUR0ZlIN1Ey
+	fhST+2GQ2op5/oNwzR208uIV7WEI7xMjJPSbVcKtTYN4uaLE72LjWmA22DzTdMbT0U91tpTCV5P
+	OLLtGbalOM1mTstntZEggjnz/NzuPUvzdoxihqzR+/2YVXnCPWJCEWKl5/pw3QRQU8ivP7ExQsz
+	Z/LoiUZxE241VWU4KvA9a6zs6E42VPEficTXttSYbMhiNOYTNW4DAxSoLzvE8nO+okhGaN1q8Fg
+	PaE+r6y5i5Aljhq32J6WcurzZ/KnahnNlTkm1cUyE/J5MUaWRzeWkm8umpDblBtTajAmRmmxvGo
+	Bjs16W7KZlPPU6UXHWOSnfxvNJI+RwdXMm5UAb+3C9f838Z++JtTZ/ivdmpvmN2OIcaS7XyHzw/
+	vz9v1R04y/6iCkrwatQ9bHbViV4mxv7t1SON8OPZfOrgdjYIZtVSTB/sjABh363Orn6Mx91Azgg
+	GN4UPDk2KxJnXW6FRWTuus0PpF5kZjFlZQ==
+X-Received: by 2002:a17:90b:5346:b0:3ac:9c37:942e with SMTP id 98e67ed59e1d1-3b5e065799dmr8722032a91.49.1796611092204;
+        Sun, 06 Dec 2026 18:38:12 -0800 (PST)
 Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6321a2ffdsm5019935a91.0.2026.12.06.18.38.04
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6321a2ffdsm5019935a91.0.2026.12.06.18.38.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:38:07 -0800 (PST)
+        Sun, 06 Dec 2026 18:38:11 -0800 (PST)
 From: Ping Li <leeonion.muyu@gmail.com>
 To: miquel.raynal@bootlin.com,
 	richard@nod.at,
@@ -86,10 +87,12 @@ Cc: tudor.ambarus@linaro.org,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v5 0/4] mtdchar: per-device bounce buffer policy
-Date: Mon,  7 Dec 2026 10:37:57 +0800
-Message-Id: <20261207023801.1784434-1-leeonion.muyu@gmail.com>
+Subject: [PATCH v5 1/4] mtd: core: add per-device bounce buffer allocation helper
+Date: Mon,  7 Dec 2026 10:37:58 +0800
+Message-Id: <20261207023801.1784434-2-leeonion.muyu@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261207023801.1784434-1-leeonion.muyu@gmail.com>
+References: <20261207023801.1784434-1-leeonion.muyu@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,83 +104,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series implements a per-device bounce buffer allocation policy:
-low-level drivers decide whether they may receive non-linear-map
-buffers, and a helper applies the allocation policy accordingly.
-The design follows the discussion with Miquel [1][2], and the
-previous revision of this series is at [3].
+Introduce mtd->allows_vmalloc_bufs and two helpers for the callers:
 
-Patch 1 introduces mtd->allows_vmalloc_bufs (defaults to false,
-partitions inherit it from their master) and mtd_alloc_buf()/
-mtd_free_buf().  By default buffers come from mtd_kmalloc_up_to(),
-which shrinks the size under fragmentation.  Drivers that can
-handle non-linear-map buffers may set the flag to get
-kvmalloc()'s vmalloc fallback instead, so a large read()/write()
-no longer degrades into many small mtd_read()/mtd_write() calls.
+  - mtd_alloc_buf(): by default buffers come from
+    mtd_kmalloc_up_to(), which gracefully reduces the size under
+    fragmentation so that drivers never receive a buffer which is
+    not DMA-able.  Drivers that only memcpy() the buffer, or which
+    bounce it internally, may set the flag in their probe to get
+    kvmalloc()'s vmalloc fallback instead, so the requested size is
+    kept even when the buddy allocator is too fragmented to serve a
+    contiguous block; this avoids degrading large transfers into
+    many small ones.  The size reduction is intentionally not kept
+    as a last resort for those devices: an allocation failure is
+    reported to userspace rather than silently shrinking the
+    buffer, so that the declared contract cannot be quietly broken.
+    __GFP_NORETRY is passed so the vmalloc fallback does not
+    invoke the OOM killer, and __GFP_NOWARN so that the failure,
+    which userspace only sees as -ENOMEM, does not splatter the
+    log.  Systems without an MMU have no non-contiguous fallback
+    and always take the shrinking helper.
+  - mtd_free_buf(): the matching release, kvfree() based.
 
-Patch 2 fixes a pre-existing bug found while re-reviewing v3:
-the bounce buffer size is taken from the unclamped count, so a
-read() near the end of a device allocates far more than the
-actual transfer.
+The flag defaults to false (zero-initialized) and partitions
+inherit it from their master, so a driver which does not opt in
+-- on the master or any partition -- keeps today's behaviour and
+can never unexpectedly receive a non-DMA-able buffer.
 
-Patch 3 converts mtdchar_read()/mtdchar_write() to the helper.
+No functional change yet; mtdchar is converted later in this series.
 
-Patch 4 is the first user: rpc-if copies data with the CPU
-(memcpy_fromio), so vmalloc'd buffers are safe to hand over;
-am654-hbmc, whose DMA fast path a vmalloc'd buffer would
-bypass, keeps the default behaviour.  This conversion is
-compile-tested only.
+Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+---
+ drivers/mtd/mtdcore.c   | 47 +++++++++++++++++++++++++++++++++++++++++
+ drivers/mtd/mtdpart.c   |  1 +
+ include/linux/mtd/mtd.h |  9 ++++++++
+ 3 files changed, 57 insertions(+)
 
-Changes in v5 (from the sashiko-bot review of v4):
-- Add __GFP_NOWARN to the kvmalloc() call so an expected
-  -ENOMEM does not splatter the log.
-- Route !CONFIG_MMU systems through mtd_kmalloc_up_to():
-  without an MMU the vmalloc fallback is just another
-  contiguous allocation, so the opt-in would only lose the
-  shrinking backoff there.
-- Drop the KMALLOC_MAX_SIZE clamp: it silently shrank large
-  requests, contradicting the no-degradation contract, and
-  scaled up to 512 MiB on 64 KiB page systems.  Requests are
-  already bounded by what the device has left, and kvmalloc()
-  refuses crazy sizes on its own.
-- Correct the Fixes tag of the clamp patch (the bug dates
-  back to 3e45cf5e85a4, not to 2.6.12) and drop the inaccurate
-  vmalloc space mention from its commit message.
-- Fix the kernel-doc "Return:" section marker.
-
-Changes in v4:
-- Add __GFP_NORETRY to the kvmalloc() call to avoid the OOM
-  killer.
-- Fix the unclamped bounce buffer size as a separate patch.
-- Restrict the hyperbus opt-in to rpc-if only, instead of opting
-  in both controllers from the core.
-- Drop the onenand samsung opt-in (its DMA path only serves
-  aligned, single-page accesses, so a vmalloc'd buffer would
-  hurt performance for unaligned transfers).
-- Re-run the platform tests on v4: the opt-in still delivers
-  the full-size transfer in one piece under heavy
-  fragmentation, matching the v3 numbers.
-
-[1] https://lore.kernel.org/linux-mtd/875wxtf8uy.fsf@bootlin.com/
-[2] https://lore.kernel.org/linux-mtd/87ecbyk5wo.fsf@bootlin.com/
-[3] https://lore.kernel.org/linux-mtd/20261204091640.444442-1-leeonion.muyu@gmail.com/
-
-Ping Li (4):
-  mtd: core: add per-device bounce buffer allocation helper
-  mtd: mtdchar: clamp bounce buffer size to the remaining transfer
-  mtd: mtdchar: use mtd_alloc_buf() for the read/write bounce buffers
-  mtd: hyperbus: rpc-if: accept vmalloc'd bounce buffers
-
- drivers/mtd/hyperbus/hyperbus-core.c |  1 +
- drivers/mtd/hyperbus/rpc-if.c        |  1 +
- drivers/mtd/mtdchar.c                | 30 +++++++++---------
- drivers/mtd/mtdcore.c               | 47 ++++++++++++++++++++++++++++
- drivers/mtd/mtdpart.c               |  1 +
- include/linux/mtd/hyperbus.h         |  2 ++
- include/linux/mtd/mtd.h              |  9 ++++++
- 7 files changed, 77 insertions(+), 14 deletions(-)
-
+diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
+index b170c3144ca8f..bc51857c13801 100644
+--- a/drivers/mtd/mtdcore.c
++++ b/drivers/mtd/mtdcore.c
+@@ -2566,6 +2566,53 @@ void *mtd_kmalloc_up_to(const struct mtd_info *mtd, size_t *size)
+ }
+ EXPORT_SYMBOL_GPL(mtd_kmalloc_up_to);
+ 
++/**
++ * mtd_alloc_buf - allocate a bounce buffer for an MTD device
++ * @mtd: the MTD device the buffer will be used for
++ * @size: requested size, updated to the size actually allocated
++ *
++ * By default (see mtd->allows_vmalloc_bufs) buffers come from
++ * mtd_kmalloc_up_to(), which gracefully reduces the size under
++ * fragmentation so that drivers never receive a buffer which is not
++ * DMA-able.  Systems without an MMU have no non-contiguous
++ * fallback and always use the shrinking helper.
++ *
++ * Drivers that declared themselves vmalloc-safe (they only memcpy()
++ * the buffer or bounce it internally) get kvmalloc()'s fallback
++ * instead, so the requested size is kept even when the buddy
++ * allocator is too fragmented to serve a contiguous block; this
++ * avoids degrading large transfers into many small ones.  The size
++ * reduction is intentionally NOT kept as a last resort for those
++ * devices: an allocation failure is reported to userspace rather
++ * than silently shrinking the buffer, so the declared contract
++ * cannot be quietly broken.  __GFP_NORETRY is passed so the vmalloc
++ * fallback does not invoke the OOM killer, and __GFP_NOWARN so that
++ * a failed allocation, which userspace only sees as -ENOMEM, does
++ * not splatter the log.
++ *
++ * Buffers must be released with mtd_free_buf().
++ *
++ * Return: a pointer to the allocated buffer, or NULL on failure.
++ */
++void *mtd_alloc_buf(const struct mtd_info *mtd, size_t *size)
++{
++	if (!IS_ENABLED(CONFIG_MMU) || !mtd->allows_vmalloc_bufs)
++		return mtd_kmalloc_up_to(mtd, size);
++
++	return kvmalloc(*size, GFP_KERNEL | __GFP_NOWARN | __GFP_NORETRY);
++}
++EXPORT_SYMBOL_GPL(mtd_alloc_buf);
++
++/**
++ * mtd_free_buf - release a buffer allocated with mtd_alloc_buf()
++ * @buf: buffer returned by mtd_alloc_buf()
++ */
++void mtd_free_buf(void *buf)
++{
++	kvfree(buf);
++}
++EXPORT_SYMBOL_GPL(mtd_free_buf);
++
+ #ifdef CONFIG_PROC_FS
+ 
+ /*====================================================================*/
+diff --git a/drivers/mtd/mtdpart.c b/drivers/mtd/mtdpart.c
+index ddded0dbe77e0..9c245ad421a55 100644
+--- a/drivers/mtd/mtdpart.c
++++ b/drivers/mtd/mtdpart.c
+@@ -75,6 +75,7 @@ static struct mtd_info *allocate_partition(struct mtd_info *parent,
+ 	child->oobsize = parent->oobsize;
+ 	child->oobavail = parent->oobavail;
+ 	child->subpage_sft = parent->subpage_sft;
++	child->allows_vmalloc_bufs = parent->allows_vmalloc_bufs;
+ 
+ 	child->name = name;
+ 	child->owner = parent->owner;
+diff --git a/include/linux/mtd/mtd.h b/include/linux/mtd/mtd.h
+index 8d10d9d2e8300..e746c9d490041 100644
+--- a/include/linux/mtd/mtd.h
++++ b/include/linux/mtd/mtd.h
+@@ -368,6 +368,13 @@ struct mtd_info {
+ 	 */
+ 	bool oops_panic_write;
+ 
++	/*
++	 * Set if the driver can handle vmalloc'd buffers (memcpy-only
++	 * or internal bounce).  Defaults to false: buffers always come
++	 * from mtd_kmalloc_up_to().
++	 */
++	bool allows_vmalloc_bufs;
++
+ 	struct notifier_block reboot_notifier;  /* default mode before reboot */
+ 
+ 	/* ECC status information */
+@@ -699,6 +706,8 @@ struct mtd_notifier {
+ extern void register_mtd_user (struct mtd_notifier *new);
+ extern int unregister_mtd_user (struct mtd_notifier *old);
+ void *mtd_kmalloc_up_to(const struct mtd_info *mtd, size_t *size);
++void *mtd_alloc_buf(const struct mtd_info *mtd, size_t *size);
++void mtd_free_buf(void *buf);
+ 
+ static inline int mtd_is_bitflip(int err) {
+ 	return err == -EUCLEAN;
 
 base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
 2.34.1
+
