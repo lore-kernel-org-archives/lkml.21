@@ -1,66 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649356;
-	b=Y7Ye5JEQSE+DfbyU9SIj+M3LpEo1ha6QBwpPGpaiB1iHJ6M/kVXRt/uUjIHn4xmRjZEL
-	 N/NZ9a0Hhhng0/OS52FwTUBzwbpR4YJxumWSQxvsE2nTut8pNOgDjIylKTsVhY4azcCJb
-	 GV0ILH4CFuxbv4BZNyTPVU84B1f08As2Zn2XyNFDv9N8TAP3yNQGS3sDKX4zk5zlnya5P
-	 HccXuw9mIwTpGp/U+OCgrsgFtfWek5/b1b8LVWct+9Y45oGXH7/2gaSNdWKq49WUZeP+8
-	 BP9Qzz2TK7Kcv0dZNxfn2/+NbBUt4aN0z76MEBJ5v1Xo29GU4TKb+3c58gS/Kk8Artw==
+	t=1796649379;
+	b=TOlF+avYxDvECV0rN/mbPp3jdvHb6p65wlhYDI8pTT9fYuoaSoTSYHB+wgGdyxbzaTOA
+	 Gf23HYXuk2I3MVl9q6xEoMxg87cEfAE1nBxBVJ6/6Rh0B1OcnDdNAh+IDPkk+h4oMdcMT
+	 2tiV3EzqEjUYrk9SA2NgmfpJ2FSr3n5qbuhjA9kfHFTKvbIqRdp7g2Zee80P6DF3SUaj6
+	 /Q+6n9PTfVT/xuZWoRBelgm+Wcxg50M7OfXw8wrgD8hJZzKGuamS2+OiyRSIUZc/0RDxt
+	 RMqZ3a3XbJHrjdhuQyguDYIeV9JPy6kaujN1fdHzafRbEC6A+aWHiB09QXuhQy4AT/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649356;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pUGiBErlUZtNtehd7XYLfBuvK/MBhDF8qbU23efbPgE=;
-	b=pfWSIKOSbJYqz+8Bfh0s3U+gzhkYIN7JjpIRWP0t4Tc0UCuG4el7GWVzUj8jTN4k5dJd
-	 87uCqpFp4kXxDOKCCID3u+L1MEAc4AXPK+L+ZcTTBTNWcsPwmla2ZKbKwK+ixoJF5X98L
-	 cKHEuymy0Lmzo92C331LXuURhBYsZWIwJ2Z+ikjDTdFDViAHGda3ZVgCZv2XWB6mGIMGR
-	 EJCAMTOSHulIfex71RhV4jIvbfkFR7ksKdHhF8hbTSB7EmxSC3kVNGFbphQFzb6NsYG1V
-	 NbjvWi0BgpBZezoOxLvqfv+HzZPmYtb5pWnY9wQNoZSjjxK8iywp0Sqg6g3vokYG8tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649379;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
+	b=KCYVyzPAsMcM3C/KEflg8eLrkxPy5Fkq6tXxq+Pu1bWVrcfqmGYCB0FKcWd807/r2uul
+	 LZUlfUJ5D1OgE5enGW0d/82TAbFNxZ3Op6gb04Bpo9+uLrwlnq/whehcpVnR0KJkh7xuX
+	 jos4oR01GGMLkHE3o3JDhcdXx1xnc3wbKzV3attrNSJb0Nor14wvyz0ZFUSCd9OlyUYkr
+	 kzkMANeDxPatRYzhzQbMX8dOC+eK/h/Fyj31+js5nY+qMFMlFwOklONMMu8cjW0Auu5i0
+	 HUU/uhylUCPqRji1H5xzaYI3+2Iu9YNAd5s33b88p64tq89uFn9DuP81NGHVGZWXLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJDAA7+M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hh3gQk4j;
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F94606A31D;
-	Mon,  7 Dec 2026 13:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD60F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD60F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJDAA7+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E9F1F00A07;
-	Mon,  7 Dec 2026 13:15:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649355;
-	bh=pUGiBErlUZtNtehd7XYLfBuvK/MBhDF8qbU23efbPgE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gJDAA7+MoV6/7Ss53xqf/cHVfUFjZCpcMPCyJtwtko3DL/TxirqHEfaZqc9U9Yn77
-	 YepqFbMd/pfIov0mt1B8D9RcVAWoJmkyFE9EdAB44EEbzakKOHU74ePqEMeirBN1er
-	 HPlGUzA6ShdvA8NtO0ixy0JguAEiDf+oL3Odtg/arb3znvqV0uCnbItADZ9y/LtN8L
-	 8Va0aHq0NKYFWHXSgmQloveaGeOid7C257RQeyenz/V2niY2PWVs/6s2+liIe/JVy3
-	 1QQRw24smn0bE+xmk43UHuK/6PSxpoGfZGyVCAeLPX/38aBnbX4cz79uR5+uhc5vf3
-	 M/kz07IEXLnPw==
-Date: Mon, 7 Dec 2026 13:15:22 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Jan Kara <jack@suse.cz>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-mm@kvack.org, 
-	selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
-Message-ID: <axavpllDNsPsFIsv@gremlin>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
- <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hh3gQk4j
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2386129e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:16:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796649376; x=1797254176; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
+        b=hh3gQk4j4uhlCWdjsEyn+ws5HQSz29roGMgvrQ26JGZHJivInpT/lulAUuFXvxF9n8
+         VHXRrWp4q/Z+S6UiCaM3d0w2QS2bsK4dpAyL7U6O3KAiyVpVUTuG/HfTiP0w08nzPfv1
+         Js39E6hyEgcGL3ZastPBw02QzQddxe+0pwOggHRHza5ocQUtu6q8uwc24WfvAe+pm8m+
+         5Zt0yXahM4U878hR8aONA4tBqpPknk16OZelAz8I2Rna+6mQ/YIASAomGMPp/pJXg+t7
+         /R/LU7/A3QWdaCu2SuMrCIRaxWyvCXb5d8umnZkZnfRu09g4zyP7N9df7GDr761X7Jy7
+         EzHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796649376; x=1797254176;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
+        b=kboL1Dxl398ngZNIZHQ4DPiQM/fOkfsDO/OvdeYoC2cVDOGMLBe5/txBTdkzgkT9kr
+         oqSyX9v8+UDJPD1ymGYOSMXYkgpvbmmlR5DSoB3Ggm6D4BddL6E90xKsMl/6LOOs9YEi
+         ImJEJFkWpf24Z/ago/q6ZxoYZ7y7nLLoMWvHCbZJ9c0nCj+7S/ZfwmPtXEiZP6l2ThyI
+         MEBbuws/k9Zn6msRt3jrQx6DI8yjZEPAsPrPH+jMPhQ3iGq+0G03eZKKE7wxALAs0RMT
+         Gt6I3jLwqYum2N09z6P275XzrbTmAlBKzjES1ae63i/Y9op9QhcYh9xwSGGdPEHBWs1m
+         yxTg==
+X-Forwarded-Encrypted: i=1; AL+hErFvVfOvjSskmIfhbLEUJs8fA02vUXEbKzZ5jK6jqTZuqVpsdjE189wToxKTk2FVpHbU7Qjj6/DygvD8sWY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHO/jiBeywxVxJqMp8LCZn3hyHMMif4xjeTrUqtDQjmP2pP62+9
+	4BtJ8RMVFR3eeCe1YAQSsV9nzhyN+glRCbS/2I0+3LLC+mdgf/7ll609oBa6w7hvBks=
+X-Gm-Gg: AZFdTZezHIK0SRMD6iW9mEYLjTSf0yHvOfo+3S6rxJ7Un9+bXPkv35bgsOMiO9J890V
+	senSeyOd/vC4+ruqhWfpsUAAdkYqmWK6mPzj+0WpocV0wjNAUV6zDaV9I1OgFHWwrqpmmohxcdY
+	gdPsDY52qv1CGbCwpFfjZQw1xSZ/8OpBpXJb5oLDpGqStdNoKetZYzudreGQfo0CV2T1bSO2QrW
+	RNDV3VS0snykFyQvMy2PoFEFsH4nzq0BU2iOmSJKFKzV0Zq27xss6AOQ51ZlZdjamaQEoAfTcwI
+	zpnNc8FLfA9sCjccOIAOMC0mgVDr6ATLR4778YvW3ZW5+rPdj9JfRAG0T8ZRJIs7Dhcz/QtAQak
+	uLuEwwh0M/KjrwLd70B7Wb78zt2KO+rnHRKzBoxLbkLq8xKtr5DW+le37aGNMlKoRuaVVO70TOe
+	4C1+Fd+1YP+KBMY8zZbwHH2/k3DUjdcvkRjpCL1LfGgwMJ6EP82KhWImpZeCyWBBkeHEya0jloD
+	hjzOFv2t5AK2/fYnzBKNWHFv7GAZhpS/3rVtaU+hcVRqUkap39sNWR3I9YpkLYYFuoAYnSTT8pV
+	ZwMI3hhNSOnjYZqQnHyIq1VZ2JyhmECxVNKh
+X-Received: by 2002:a05:6512:1243:b0:5c3:2502:b4e0 with SMTP id 2adb3069b0e04-5c3861d729amr2566458e87.59.1796649375851;
+        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm1655905e87.77.2026.12.07.05.16.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:16:09 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axat0UH0kEm5JNpL@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,144 +109,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
+In-Reply-To: <axXPfQwlEwKsXy0-@kernel.org>
 
-On Thu, Dec 03, 2026 at 01:33:24PM +0100, David Hildenbrand (Arm) wrote:
-> Uprobe writes breakpoints and updates the reference counters of SDT
-> markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
-> cannot access the parts of VM_MIXEDMAP mappings that are not backed by
-> "struct page".
+Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+>On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+>> From: Jiri Pirko <jiri@nvidia.com>
+>> 
+>> Linux has several attestation interfaces, each tied to one technology.
+>> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+>> and SEV, none of them discoverable, and requesting a signed quote takes
+>> another set, SPDM included. A new root of trust has no logical home
+>> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+>> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
 >
-> However, valid_vma() and valid_ref_ctr_vma() never excluded such
-> mappings. For example, cramfs XIP file mappings use either
-> remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
-> enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
-> enabled before such a mapping appeared fails with -EFAULT as well,
-> leaking the uprobe.
+>Here's my initial thoughts on TPM2. I considered this additionally from
+>SGX perspective too but that hits the wall: the trust boundary i.e.,
+>kernel TCB is untrusted in the enclave threat model.
 >
-> Further, since commit 83e3dc9a5d4d ("uprobes: simplify
-> find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
-> the VMA flags, assuming that a trap instruction in a VMA implies that we
-> installed a breakpoint there. But we never install breakpoints into
-> some VMAs, such as MAP_SHARED mappings. If the file itself contains a
-> trap instruction at the offset of a uprobe, executing it in such a VMA
-> will find the uprobe, and instead of delivering SIGTRAP, we let the task
-> loop on that trap instruction forever.
+>This one possible breakdown for ctlv-attestation-tpm2.
 >
-> Let's fix it by only considering VMAs managed by core mm, using
-> vma_is_mm_managed().
+>Protocol
+>========
 >
-> Move the existing VMA flag checks in valid_vma() into a new helper
-> valid_vma_flags(), and call vma_is_mm_managed() from there.
->
-> Then, check valid_vma() also in find_active_uprobe_rcu(), and
-> valid_vma_flags() in find_active_uprobe_speculative(), essentially
-> reverting 83e3dc9a5d4d.
->
-> In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
-> valid_vma_flags() would be wrong as we don't need exec permissions.
->
-> vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
-> covers VM_IO mappings as well for anything we would probe. For example,
-> remap_pfn_range() sets VM_IO together with VM_PFNMAP.
->
-> This has low urgency and is likely not stable-worthy.
->
-> Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-> Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>/dev/attestation/* should be auth and policy session free and statelss
+>meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
+>but not operations such as TPM2_Create, TPM2_EvictControl an
+>TPM2_ActivateCrendetial.
 
-With the __always_ineline change below, LGTM and:
+Agreed, that is what I had in mind for TPM2 as well.
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>
+>Signing
+>=======
+>
+>TPM2 has no implicit quote key and EKs cannot sign (they can only bless
+>AKs).
+>
+>Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
+>blessed by an EK) is what I see as the only possible option.
+>
+>Evidence 
+>========
+>
+>Initial right of the bat specs:
+>
+>- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
+>  key object.
+>- auxiliary: signing key TPM2B_PUBLIC.
+>- event-log: firmware TCG2 log (base spec should use a generic TCG2
+>  name rather than 'ccel').
+>- cert-chain: EK X.509 certs from TCG NV indices.
+>
+>E.g., in this laptop:
+>
+>	$ tpm2sh memory
+>	HANDLE     CLASS      DETAILS
+>	01c00002   nv-index   rsa-2048:sha256
+>	01c0000a   nv-index   ecc-nist-p256:sha256
+>
+>	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
+>	Certificate:
+>	    Data:
+>		Version: 3 (0x2)
+>		Serial Number: 1298017026 (0x4d5e2b02)
+>		Signature Algorithm: ecdsa-with-SHA256
+>		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
+>		Validity
+>		    Not Before: Sep 16 22:18:38 2020 GMT
+>		    Not After : Sep 16 22:18:38 2035 GMT
+>		Subject:
+>
+>The drawback: while I think certs at NV indexes are common, they are not
+>unconditionally there. However where I've seen them being loss, is
+>mostly gaming desktop PCs, and I see this like a data center feature for
+>the most part. So would not think this as a show stopper either.
+>
+>Measurement registers
+>=====================
+>
+>Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
+>when the current locality is not allowed to extend a register.
 
-> ---
->  kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
->  1 file changed, 20 insertions(+), 10 deletions(-)
->
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index 6015289fd92c6..a6c178f99ea11 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->  	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
->  }
->
-> +static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
+Did you think about NV indexes measurements (TPM2_NV_Extend and
+TPM2_NV_Read)?
 
-Since we want to address the folding compilation stuff I think this should be:
 
-static __always_inline bool valid_vma_flags(struct vm_area_struct *vma,
-		bool is_register)
+>
+>Open questions
+>==============
+>
+>device-get assumes the list of evidence objects is fixed for the
+>lifetime of the device, whereas user space may make an attestation key
+>persistent with TPM2_EvictControl after boot.
+>
+>Should a provider be able to update its evidence objects dynamically?
 
-> +{
-> +	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> +					     VMA_MAYSHARE_BIT);
-> +
-> +	/* We can only write breakpoints to mappings managed by core mm. */
-> +	if (!vma_is_mm_managed(vma))
-> +		return false;
-> +
-> +	if (is_register)
-> +		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> +
-> +	return vma_test(vma, VMA_MAYEXEC_BIT) &&
-> +	       !vma_test_any_mask(vma, forbidden);
-> +}
-> +
->  /*
->   * valid_vma: Verify if the specified vma is an executable vma
->   * Relax restrictions while unregistering: vm_flags might have
-> @@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
->   */
->  static bool valid_vma(struct vm_area_struct *vma, bool is_register)
->  {
-> -	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-> -					     VMA_MAYSHARE_BIT);
-> -
-> -	if (is_register)
-> -		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-> -
-> -	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
-> -		!vma_test_any_mask(vma, forbidden);
-> +	return vma->vm_file && valid_vma_flags(vma, is_register);
->  }
->
->  static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-> @@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
->
->  	return uprobe->ref_ctr_offset &&
->  		vma->vm_file &&
-> +		vma_is_mm_managed(vma) &&
->  		file_inode(vma->vm_file) == uprobe->inode &&
->  		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
->  		vma->vm_start <= vaddr &&
-> @@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
->  	 * that whatever we speculatively found is correct
->  	 */
->  	vm_file = READ_ONCE(vma->vm_file);
-> -	if (!vm_file)
-> +	if (!vm_file || !valid_vma_flags(vma, false))
->  		return NULL;
->
->  	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> @@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
->  	mmap_read_lock(mm);
->  	vma = vma_lookup(mm, bp_vaddr);
->  	if (vma) {
-> -		if (vma->vm_file) {
-> +		if (valid_vma(vma, false)) {
->  			struct inode *inode = file_inode(vma->vm_file);
->  			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
->
->
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
+Yeah, this is changed in my working tree now. RFCv3 will have this
+dynamic.
