@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676563;
-	b=p/R1WEBWK8ZOEt7UBguycNHzHvB7fL1xbSQ2YXrNPV/UGaRvbewbNLx3z26O/cudjpXZ
-	 1a/e9aqcwY2DptZdHjQ7uTnJ28iM+xteUw0k7zt4n30SVg41/1/83pY7dkeXzryYng0fA
-	 YgE2iXOWE6X958I38cP8SkIMxinCf6GO7jjhFvbTq8p3YoOHx368Xgjs1ku3YXycgGh2M
-	 O5tM6vI6RU6CEYMZxo4hYjtx/Q4ezyc9LzVu/okQG93RP50zhOj//tVwKFMBYgqFb77u8
-	 6tnrSzrXYoIB3n3WlQJj3+wvtSuy9GcH36yfqeOgpys0aVh6YWbOV5KxO1HqhZrFdUA==
+	t=1796676562;
+	b=5dR8bXJTUW43AaOLNZzy62+ebOnyRfbnPL2r6BkJIQoxwee5ZG5iI/R3A9o66JMdTOoP
+	 QmQWGTfVY/J9gKXCTpxJ5jx24WsEW0scFZo5/5H0yQpimH1XDFBjXCAwHhIolX0BCjBk4
+	 +OpTf+m7mS5juxOXsYwCwPJnWwk5fVRukC4Yya7706E+JJBOXeV+EwTrXL0x9mJ1vaVqG
+	 i5hS7czvkbZowWYJsOWX6sanxrkB+5O74g725KHEEqljAEparBpHishhwaswbvUDWN1Sl
+	 rsJs+sB8nJVd8XvKP/3XL2zLvnRkGNF44sg40GPX5zM3QfLOxnZPjN62DTT1D6SLQAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676563;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2Wgv+zJ1UBltDwOXh+2VduTbDd7kFD83pXf02jvC3gg=;
-	b=Rn5JAcZrqMkjF2qH7tHNTTtBTXWPfUSw8kUKO10bIDndRDO93XZR96buMhXijkX1QjJi
-	 NONnh26paTMV0x4UwVWodV6s/aDL3ggcSyvlIKk6pErJTEVPEALrGd7mzEK/Wl5hYq5NO
-	 oViQh9XQgBSHYXkhEPKU33opyhoA0uM0v7jhtVAufDVICVzwAQ1lLm9L4AF2lg5svNM6y
-	 ABCqPVwyYbPeglBiPIDbTUXQKkfURP8M+r6k9I9qqDO2CDOUMOlL8Xnt8p84M+8SBENXU
-	 M9m6qjALk+Z09GyeJlpuV+euHsfCi7NpZ8wISvrgmDRsXw4mm+M+xDBzSnKv/j1MNuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676562;
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fxnWd8mXQ912DhTFOMhIF8xbe00wrdc/2Zex9aGo96I=;
+	b=HqGNjig8lwX4U7TINMkA/VY7t2ZH6GQX9QR/Q9XsanN+UJn1oxV3QqktgfIfSQkesifA
+	 yzRt5b7sI8VXQgFAPAVsAdRPDAOTg4rQXS7JMpiC00NuivMjC1SmkkL5tkz91h7MZ+yUz
+	 bA4m3XqwJ/lmQXS1hXQtbwSF7kWGgS+PKxd/1Wk4AMO9VfFLQV5XhgkMkU5kt2XyLBUz4
+	 pPpemu8yyx273IPEzi8JqQYRQY4DVP7Z/BDDhxFHF/DzsKN1x8cfZY1F0H67GgRj4BZAj
+	 gzoodwUX9w+AEyv3jROGt1mYuuMhlAgT2oO5EzN8dVJrMYWTJ0+LXlA80USxnQ0Db3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=VmV3GsXX;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=VjoWcjXo;
-	arc=none smtp.remote-ip=125.209.209.19
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=eU6yqTiB;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9490606A69E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9490606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1AC606A681
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1AC606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=VmV3GsXX;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=VjoWcjXo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796676558;
-	bh=bVAkwopn01aBCLJANI7KMq1xlk7tvJx34ASoL5D6dSg=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=VmV3GsXX+T5qrhtCKkLTJWBhM/GsdG1COASx0ribLUIPBYXZVZlKz0Ju4lXz555u/
-	 ed6/s32l0DJ7o9Lg3ultAgO49sXGGS32hcttLa56UiVszPNTIrhnYIPp1bhMfUnQi9
-	 rjxmFtKzQRWH1zt94D4EOggPz21Xu/Q+g3qmbXge9Uy6FCoUFjqGAVAhEuMMDLsxXR
-	 3nj8PYHTIDVK6UEj1BrvUvJDIgeFo43C+Kn/U3ur0vYTzSxnfpVi0fJLL/NLFmh51K
-	 EOooQGRW+xyh5vnpU4rVHIMqrGrwOBYuhHJJvp3svAn0vozIQ7YrLOcZj+RnLlGA0/
-	 0pL2WkvWQVZ+Q==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id b4i-DW+uRluL3mo0Lnlyig
-  for <linux-kernel@vger.kernel.org>;
-  Mon, 07 Dec 2026 20:49:18 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796676558; bh=bVAkwopn01aBCLJANI7KMq1xlk7tvJx34ASoL5D6dSg=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=VjoWcjXoKwrJCkZJPYTzAxtG9ctO9G7yviquO8PrPFlWtaouaN+dQtHjLFdV+3aK0
-	 QPMTNpG0C/e9hXfKBbKrrqcqLt8BB9oS+ZdkoCKEm9jnANULm2lF5AlxUX6Y6Tfyey
-	 zxRqiTCVXbwPDUirxKv59cLAjmaGGMDAc7YJIMb5V8zbuxVcPX3rbRuTuusBYGxhHf
-	 UfE2SI5WR/2vmqwTZAnySMsJZhJFyDopShD8p4SZNeNvYrDZpEBI52aTzq4HtH9ZRc
-	 Bv4yIEr41CDFUMRJApUr3qwTz+epGOAZbm88gaTXLgBF3wqPQqSGcXfObh6fmN1YeU
-	 lCLl5n/b0VaMQ==
-X-Session-ID: mWsVNHJrQranwcm8heV96Q
-X-Works-Send-Opt: wXYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAiYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IqndFoMlFqJZ+Hm/Fxud+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id mWsVNHJrQranwcm8heV96Q
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Mon, 07 Dec 2026 20:49:18 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH v2] udf: validate partition mapping inode extents
-Date: Tue,  8 Dec 2026 05:49:18 +0900
-Message-ID: <179667007695.285824.8515013499126626881@skku.edu>
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=eU6yqTiB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796676553;
+	bh=oeYOF1qK536NqCS0LsHP1+HcqC60k74QJPUqnt+Co/Y=;
+	h=From:Subject:Date:To:Cc:From;
+	b=eU6yqTiBDzohGUjrL4UBkjB7k+T1Pp0jpzEshwStXD6k1kf7XiKGPu6IzJLoprKxy
+	 EG3pe2tbtyjDWQ3WlRGm7zN+KgmmVNimBmWefbbduT9sgJCakyFJh43pIn79bcTZ6e
+	 8JfvE1RaTIUhTAq7SgWF+9wZELFWbHZ+e3DI2aHM=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Subject: [PATCH v3 0/4] tools/nolibc: add support for fcntl()
+Date: Mon, 07 Dec 2026 21:49:08 +0100
+Message-Id: <20261207-nolibc-fcntl-v3-0-71bcb94f63e8@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,98 +53,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WO0Q6CIBSGX8VxHQ1wKnbVe7QuBA9Bc1iAVHO+e
+ 6htrro523/2n+87I/LgDHh0yEbkIBpveptCvsuQ1I29ADZtyogRVlLCcmz7zgiJlbShwwSgIVw
+ QxesKpZObA2WeC+50XrMfxBVkmBmfhoP7kDxhq2njQ+9eyxORztvVR1nx7YsUE1yQvOW0FazO1
+ fEBxnsv9aD3FgKaaZFthDR+CCwRyoIqVVSciqb5I0zT9AYztJHYFgEAAA==
+X-Change-ID: 20261023-nolibc-fcntl-0eea08b0f897
+To: Willy Tarreau <w@1wt.eu>
+Cc: linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+ Danish Khateeb <danishkhateeb03@gmail.com>, 
+ David Laight <david.laight.linux@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796676552; l=1612;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=UyR//sBYgnwale3DduwvKOwVkq+z7OltJiv0uGzlka4=;
+ b=hCr3khd2JM7OABJuuJ3j8tGTVlWct378y5VU4wHBUj7KesRAAkouFgAm5uoSxMbUtBxnNKgm6
+ gNxE+EihEl1Du0ZdI/2o9r0CzFfwFHnnpEvBDtqMrRDxZXCwQJNuihc
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-VAT and metadata files translate blocks for other partitions. If one of
-their own extents points to a virtual or metadata partition, resolving that
-extent can recursively map the same inode until the kernel stack is
-exhausted.
 
-Mark inodes used for partition mapping and require their extents to
-reference a Type 1 partition. This covers both VAT and metadata mapping
-inodes.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Suggested-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
+Changes in v3:
+- Explain flock changes better.
+- Pick up tags from Willy.
+- Prefix macro-private variable with underscore.
+- Rename the selftest to make the SETLK focus clearer.
+- Handle disabled CONFIG_FILE_LOCKING.
+- Link to v2: https://patch.msgid.link/20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net
+
 Changes in v2:
-- Mark partition mapping inodes instead of checking only the VAT inode.
-- Require extents of both VAT and metadata mapping inodes to reference a
-  Type 1 partition.
+- Add functional tests.
+- Add translations for F_GETLK -> F_GETLK64, etc.
+- Make the clang --target= detection more robust.
+- Link to v1: https://patch.msgid.link/20261125-nolibc-fcntl-v1-0-503d81db293f@weissschuh.net
 
-v1: https://lore.kernel.org/all/179620182404.1864269.501775410872007864@skku.edu/
+To: Willy Tarreau <w@1wt.eu>
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Weißschuh <linux@weissschuh.net>
+Cc: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: David Laight <david.laight.linux@gmail.com>
 
-This issue was found by an LLM-guided test generator used in our research prototype.
+---
+Thomas Weißschuh (4):
+      tools/nolibc: derive clang target flags from ARCH if CROSS_COMPILE is not set
+      selftests/nolibc: split out the structure member compatibility checks
+      tools/nolibc: add support for fcntl()
+      tools/nolibc: remove the open-coded fcntl() in dup2()
 
- fs/udf/inode.c | 10 ++++++++++
- fs/udf/super.c |  3 +++
- fs/udf/udf_i.h |  3 ++-
- 3 files changed, 15 insertions(+), 1 deletion(-)
+ tools/include/nolibc/Makefile                |   8 ++
+ tools/include/nolibc/fcntl.h                 |  48 +++++++++
+ tools/include/nolibc/sys.h                   |  11 +-
+ tools/include/nolibc/types.h                 |  16 +++
+ tools/testing/selftests/nolibc/nolibc-test.c | 155 ++++++++++++++++++++++++---
+ 5 files changed, 218 insertions(+), 20 deletions(-)
+---
+base-commit: 7f77437e795bbaed6de60fa8b8bf1290eefaa5c9
+change-id: 20261023-nolibc-fcntl-0eea08b0f897
 
-diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-index 8f1f7c3da725..b9c58aaa8cc5 100644
---- a/fs/udf/inode.c
-+++ b/fs/udf/inode.c
-@@ -2373,6 +2373,16 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
- 			  UDF_SB(inode->i_sb)->s_partitions);
- 		return -EFSCORRUPTED;
- 	}
-+	if (iinfo->i_part_mapping) {
-+		u16 partition = eloc->partitionReferenceNum;
-+		u16 type = UDF_SB(inode->i_sb)->s_partmaps[partition].s_partition_type;
-+
-+		if (type != UDF_TYPE1_MAP15) {
-+			udf_debug("partition mapping inode extent references partition type %u\n",
-+				  type);
-+			return -EFSCORRUPTED;
-+		}
-+	}
- 
- 	return 1;
- }
-diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 42d6aa339ce5..310e167147ba 100644
---- a/fs/udf/super.c
-+++ b/fs/udf/super.c
-@@ -162,6 +162,7 @@ static struct inode *udf_alloc_inode(struct super_block *sb)
- 	ei->i_strat4096 = 0;
- 	ei->i_streamdir = 0;
- 	ei->i_hidden = 0;
-+	ei->i_part_mapping = 0;
- 	init_rwsem(&ei->i_data_sem);
- 	ei->cached_extent.lstart = -1;
- 	spin_lock_init(&ei->i_extent_cache_lock);
-@@ -969,6 +970,7 @@ struct inode *udf_find_metadata_inode_efe(struct super_block *sb,
- 		iput(metadata_fe);
- 		return ERR_PTR(-EIO);
- 	}
-+	UDF_I(metadata_fe)->i_part_mapping = 1;
- 
- 	return metadata_fe;
- }
-@@ -1293,6 +1295,7 @@ static void udf_find_vat_block(struct super_block *sb, int p_index,
- 		ino.logicalBlockNum = vat_block - map->s_partition_root;
- 		inode = udf_iget_special(sb, &ino);
- 		if (!IS_ERR(inode)) {
-+			UDF_I(inode)->i_part_mapping = 1;
- 			sbi->s_vat_inode = inode;
- 			break;
- 		}
-diff --git a/fs/udf/udf_i.h b/fs/udf/udf_i.h
-index fdaa88c49c2b..bc9c8bf22b1d 100644
---- a/fs/udf/udf_i.h
-+++ b/fs/udf/udf_i.h
-@@ -45,7 +45,8 @@ struct udf_inode_info {
- 	unsigned		i_strat4096 : 1;
- 	unsigned		i_streamdir : 1;
- 	unsigned		i_hidden : 1;	/* hidden system inode */
--	unsigned		reserved : 24;
-+	unsigned		i_part_mapping : 1;
-+	unsigned		reserved : 23;
- 	__u8			*i_data;
- 	struct kernel_lb_addr	i_locStreamdir;
- 	__u64			i_lenStreams;
--- 
-2.43.0
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
 
