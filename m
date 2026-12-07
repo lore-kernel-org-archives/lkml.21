@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655991;
-	b=KLvCouy84zGvtvQGd+tlOtzKzTi6VDI/FfhmqsfagAXjtIS1bXUL9Hb79Vume4PeDJBr
-	 Cx+hTnMGFAIL8NJg382jpUGodHV1SCMJJDiHH+DUXAeSCHJg44zto98T5iobhkDCYzHY9
-	 UQeRukHCZ65OzCoyExfFnlnFYirkzEhEWdKN+1ovg2dPZT43S02OvLX9b6V6hxZ/Y5h4p
-	 bADmDHGKLa+iK0kS4yJA9Uh8bIvlEi3UcqaMV9m4diImqEpjOLB9IBTQS/C6uaobsC/UC
-	 EHwn7A0Hr9dbUvHhq/f4G63WBjRTxg6Vnf9bH9PwOHo5UJqhhxT8uEL9KWg/UKflywQ==
+	t=1796655995;
+	b=waoTUU2+W5p/K2U7NRstFYzQBVeD2kyaelIgR7G5n1PNZT96sIJDxxnvCVKZrbZKtV4m
+	 H5UraSSTVeG4NbmDn5Tq7vfIgqHt1+dzrjXH3fVZ24nNjv9g1fXL1R/oYXvYsgXBkt0El
+	 0vntyOA6JX0jJdQOrjxR1U5rCTW8l98mVn9yxfVIt5Q/ayjvjnZhDuGj8GOHxWhEJ3LwM
+	 4qsHkyn5Aq94VUR405oklwju9Hng+KK4fQAktvfl6xFEjIqhYZZXUEOENW2vLFS91Uxu5
+	 oDKk6jNldWjpXIVDuKJxWb36nZpQX2X+QsPwdGzs89lnYgT+NrfERRmAUvpnROQJrUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655991;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Content-Type:
-	 Date:X-Original-From:X-Lms-Return-Path:To:Cc:Received:In-Reply-To:
-	 Message-Id:Mime-Version:References:X-Mailer:From:Subject;
-	bh=qHXTKQqjyPJrselljzzK+d867q1o+kIXQ8SHQxCN2GI=;
-	b=Qy4IVVg/eP4dbCRkbndv+0d9RIRhIU9e7OuRymhwtMfgvyLSpzKTswtm95e+RN+hiF+y
-	 D9jC88YtHdKh79FUkk+CrLmC4Klher6Ha0dT7Nwm7hgqqMvnKjzTNGmYEajh+bXnfD5TK
-	 qfTjJhlpZg4MRRe7ODWEVkzQO5KtsArKpFpi+wA12av3X7DN4qCGWiSyrmwsdXQriLbTh
-	 +wkOUSJ0TvTO6Skisn5hwDXPfYCBSVJVw0hhk3FCMY333F1E0MBtcVNaxhdjYhx9TeR0g
-	 5KDHVb8OZWoDQ+2SoMhzYD4sJj7wCJac02hdphfAJEyPpj4TLSCY/DVk02weSezMMiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655995;
+	h=DMARC-Filter:DKIM-Signature:Subject:Mime-Version:Content-Type:Cc:
+	 From:Date:Message-Id:X-Mailer:Content-Transfer-Encoding:References:
+	 X-Lms-Return-Path:Received:To:In-Reply-To:X-Original-From;
+	bh=0tEtqwKfJ5Dpkt4utZitUiMxTBeZnrXqYPmrlgb8Lcs=;
+	b=bAQaZDWlCt4NcvKHDiSUs/4EcQox1J5fb0c64Jh+O8cKGv48+idQRmVnfOX9UUfsetNj
+	 i/GXkBKDoLvsP1BG/Dnvvh8/URD15jgbnONw3ILKWkx7/AeMwKTGAC0GlrSqwtmRyFuoc
+	 2DIxVOvP38Y03UIZgA6lOYUeEbwf5775/fQ3Kl8VWLFxS+Jn0/ugj5ssexjvfLCVMfkmH
+	 8/9i0W23N5DFzfOFTZcxergq0r+yZCeKvu3kxhv2fq3iivMJ1AWWNF394ooWaCukI7DUH
+	 /QeHUQTKj4jx/Fv7++ihxCzwdVhsANsyeNzb5FdKOXkPM/tUl4bmJrgbwxDOSOIMHIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=picoheart.com;
 	spf=pass smtp.mailfrom=picoheart.com;
-	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=RSY595zg;
-	arc=none smtp.remote-ip=209.127.231.38
-Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=l6aqu5Jm;
+	arc=none smtp.remote-ip=209.127.231.36
+Received: from va-2-36.ptr.blmpb.com (va-2-36.ptr.blmpb.com [209.127.231.36])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864B3606A69E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864B3606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6170606A69D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6170606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=picoheart.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=picoheart.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=RSY595zg
+	dkim=pass (2048-bit key) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=l6aqu5Jm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1796655978; h=from:subject:
+ s=feishu2604151535; d=picoheart.com; t=1796655976; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=qHXTKQqjyPJrselljzzK+d867q1o+kIXQ8SHQxCN2GI=;
- b=RSY595zgxJisIob4wVJtpGrGjC1V7+IqZeCcFCWENvmS+m4HwqmwUUEqGlAj+vbfJ3c7fd
- ka95iyQCLyCeLpKvZh687Jss7G/z0feJ6QE6B2TyyxpT6B3SIxUJc3wtO+uQExO8lS5bK0
- P8OCXsH0qaT1eXj6RdpXHuWz1W1ivqPctoLNRnY/NWMp4EDH8EMz5YJ7kVTsCyThUvcZ0J
- PAERGkvKD6a2gtPgeqH0hLcLqvgX8JdLal6d4+Y1s8OzPJ3V/X3YUV9lL3/in2+4abAUd5
- jIPMK9xuntbCCmQpglICK6VLWAIwn8yCiuzasiAHDeAwR0PnXIHR1D+AZaqlgQ==
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-Date: Mon,  7 Dec 2026 23:06:04 +0800
-X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
-X-Lms-Return-Path: <lba+26b16cb68+afec0c+vger.kernel.org+yang.yicong@picoheart.com>
-To: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, 
-	<linux-riscv@lists.infradead.org>
-Cc: <conor@kernel.org>, <wangruikang@iscas.ac.cn>, <ganboing@gmail.com>, 
-	<alex@ghiti.fr>, <cleger@meta.com>, <geshijian@picoheart.com>, 
-	<niehaitao@picoheart.com>, <cuiyunhui@bytedance.com>, 
-	<gaohan@iscas.ac.cn>, <yang.yicong@picoheart.com>, <jszhang@kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Received: from G9WYR9K0VW.ramaxel.com ([61.141.241.108]) by smtp.feishu.cn with ESMTPS; Mon, 07 Dec 2026 23:06:16 +0800
-In-Reply-To: <20261207150604.44872-1-yang.yicong@picoheart.com>
-Message-Id: <20261207150604.44872-5-yang.yicong@picoheart.com>
+ bh=0tEtqwKfJ5Dpkt4utZitUiMxTBeZnrXqYPmrlgb8Lcs=;
+ b=l6aqu5Jmgp5Gq46BqHGooI7IHYcGpVemdivobYnBcRSZw5mu2qymDhlIFDPSVAb0WEZLE1
+ Zbt6LBT6C/HnH/Yv7q4MMerywBkrdP7wmZeSJS/XOoU99jNSIH5nMTJHYpYG6hdRWmfQX9
+ mkZkHZwt1lmnr5rzx0GDMu3t+tCUYLsC6FqnH/afE5WRZyUiuGpznHodUo7jctpr6sunYE
+ szpw8k+KyWqVbZOxE79+PfMMkRnncowmr6/aV2cYVGjzyN56jk7xKa7Wy2O5+6ZD2AHMnv
+ K5mlSgNy1wj9fA50AHBcKQF8/4BIZ3uj5HG/DeTvTmU6GWnsK2lB1Q+xNiOEYg==
+Subject: [PATCH v8 3/4] riscv: errata: Add init framework for picoheart errata
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,308 +53,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261207150604.44872-1-yang.yicong@picoheart.com>
-X-Mailer: git-send-email 2.54.0
+Content-Type: text/plain; charset=UTF-8
+Cc: <conor@kernel.org>, <wangruikang@iscas.ac.cn>, <ganboing@gmail.com>, 
+	<alex@ghiti.fr>, <cleger@meta.com>, <geshijian@picoheart.com>, 
+	<niehaitao@picoheart.com>, <cuiyunhui@bytedance.com>, 
+	<gaohan@iscas.ac.cn>, <yang.yicong@picoheart.com>, <jszhang@kernel.org>, 
+	<linux-kernel@vger.kernel.org>
 From: "Yicong Yang" <yang.yicong@picoheart.com>
-Subject: [PATCH v8 4/4] riscv: errata: picoheart: Add workaround for cbo.clean errata
+Date: Mon,  7 Dec 2026 23:06:03 +0800
+Message-Id: <20261207150604.44872-4-yang.yicong@picoheart.com>
+X-Mailer: git-send-email 2.54.0
+Content-Transfer-Encoding: 7bit
+References: <20261207150604.44872-1-yang.yicong@picoheart.com>
+X-Lms-Return-Path: <lba+26b16cb66+96e576+vger.kernel.org+yang.yicong@picoheart.com>
+Received: from G9WYR9K0VW.ramaxel.com ([61.141.241.108]) by smtp.feishu.cn with ESMTPS; Mon, 07 Dec 2026 23:06:14 +0800
+To: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, 
+	<linux-riscv@lists.infradead.org>
+In-Reply-To: <20261207150604.44872-1-yang.yicong@picoheart.com>
+X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
 
-cbo.clean may fail to write back the cacheline in a few very corner
-cases on the affected Picoheart SoCs. Since cbo.flush is not affected,
-the problem could be solved by promoting cbo.clean to cbo.flush to
-keep the data coherent. So Implement and register Picoheart specific
-riscv_nonstd_cache_ops. Implement riscv_nonstd_cache_ops->wback with
-cbo.flush. The remaining operations use the standard Zicbom implementation.
+Add init framework for handling upcoming picoheart erratas.
 
-This could solve the issue in the kernel space. For userspace, clear
-the xenvcfg.CBCFE to trap the cbo.{clean, flush} and emulate
-the cbo.clean with cbo.flush in the kernel space to avoid the issue.
-
+Tested-by: Han Gao <gaohan@iscas.ac.cn>
 Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
 ---
- arch/riscv/Kconfig.errata            |  13 +++
- arch/riscv/errata/picoheart/errata.c | 168 +++++++++++++++++++++++++++
- arch/riscv/include/asm/errata_list.h |  23 ++++
- arch/riscv/kernel/cpufeature.c       |   3 +
- arch/riscv/kernel/traps.c            |   4 +
- 5 files changed, 211 insertions(+)
+ arch/riscv/Kconfig.errata                    | 10 ++++
+ arch/riscv/errata/Makefile                   |  1 +
+ arch/riscv/errata/picoheart/Makefile         | 15 ++++++
+ arch/riscv/errata/picoheart/errata.c         | 54 ++++++++++++++++++++
+ arch/riscv/include/asm/alternative.h         |  3 ++
+ arch/riscv/include/asm/errata_list_vendors.h |  4 ++
+ arch/riscv/include/asm/vendorid_list.h       |  1 +
+ arch/riscv/kernel/alternative.c              |  5 ++
+ 8 files changed, 93 insertions(+)
+ create mode 100644 arch/riscv/errata/picoheart/Makefile
+ create mode 100644 arch/riscv/errata/picoheart/errata.c
 
 diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-index 3713e88bb446..c75dec4b0ba7 100644
+index 4f77b3c6d7fd..3713e88bb446 100644
 --- a/arch/riscv/Kconfig.errata
 +++ b/arch/riscv/Kconfig.errata
-@@ -189,4 +189,17 @@ config ERRATA_PICOHEART
+@@ -179,4 +179,14 @@ config ERRATA_THEAD_GHOSTWRITE
  
- 	  Otherwise, please say "N" here to avoid unnecessary overhead.
+ 	  If you don't know what to do here, say "Y".
  
-+config ERRATA_PICOHEART_CBO_CLEAN
-+	bool "Apply Picoheart cbo.clean errata"
-+	depends on ERRATA_PICOHEART && MMU
-+	select RISCV_NONSTANDARD_CACHE_OPS
-+	select JUMP_LABEL
-+	default y
++config ERRATA_PICOHEART
++	bool "Picoheart errata"
++	depends on 64BIT
 +	help
-+	   This will apply the cbo.clean errata workaround on the affected
-+	   Picoheart SoCs where cbo.clean instructions may fail to write back
-+	   the cacheline in few corner cases.
++	  All Picoheart errata Kconfig depend on this Kconfig. Disabling
++	  this Kconfig will disable all Picoheart errata. Please say "Y"
++	  here if your platform uses Picoheart CPU cores.
 +
-+	   If you don't know what to do here, say "Y".
++	  Otherwise, please say "N" here to avoid unnecessary overhead.
 +
  endmenu # "CPU errata selection"
+diff --git a/arch/riscv/errata/Makefile b/arch/riscv/errata/Makefile
+index 02a7a3335b1d..a36c5ce1ce7b 100644
+--- a/arch/riscv/errata/Makefile
++++ b/arch/riscv/errata/Makefile
+@@ -16,3 +16,4 @@ obj-$(CONFIG_ERRATA_ANDES) += andes/
+ obj-$(CONFIG_ERRATA_MIPS) += mips/
+ obj-$(CONFIG_ERRATA_SIFIVE) += sifive/
+ obj-$(CONFIG_ERRATA_THEAD) += thead/
++obj-$(CONFIG_ERRATA_PICOHEART) += picoheart/
+diff --git a/arch/riscv/errata/picoheart/Makefile b/arch/riscv/errata/picoheart/Makefile
+new file mode 100644
+index 000000000000..1a780c47f7a9
+--- /dev/null
++++ b/arch/riscv/errata/picoheart/Makefile
+@@ -0,0 +1,15 @@
++# SPDX-License-Identifier: GPL-2.0
++
++ifdef CONFIG_RISCV_ALTERNATIVE_EARLY
++CFLAGS_errata.o := -mcmodel=medany
++
++ifdef CONFIG_FTRACE
++CFLAGS_REMOVE_errata.o = $(CC_FLAGS_FTRACE)
++endif
++ifdef CONFIG_KASAN
++KASAN_SANITIZE_errata.o := n
++endif
++
++endif
++
++obj-y += errata.o
 diff --git a/arch/riscv/errata/picoheart/errata.c b/arch/riscv/errata/picoheart/errata.c
-index 29084bb186f3..14089e7ed80e 100644
---- a/arch/riscv/errata/picoheart/errata.c
+new file mode 100644
+index 000000000000..29084bb186f3
+--- /dev/null
 +++ b/arch/riscv/errata/picoheart/errata.c
-@@ -5,20 +5,188 @@
-  * Author: Yicong Yang <yang.yicong@picoheart.com>
-  */
- 
-+#include <linux/align.h>
- #include <linux/cacheflush.h>
- #include <linux/cleanup.h>
-+#include <linux/jump_label.h>
- #include <linux/kernel.h>
- #include <linux/memory.h>
-+#include <linux/mm_types.h>
-+#include <linux/mmap_lock.h>
-+#include <linux/signal.h>
- #include <linux/string.h>
-+#include <asm/asm-extable.h>
- #include <asm/alternative.h>
-+#include <asm/cpufeature.h>
-+#include <asm/dma-noncoherent.h>
-+#include <asm/entry-common.h>
- #include <asm/errata_list.h>
-+#include <asm/insn.h>
-+#include <asm/insn-def.h>
- #include <asm/text-patching.h>
-+#include <asm/uaccess.h>
- #include <asm/vendor_extensions.h>
- #include <asm/vendorid_list.h>
- 
-+#ifdef CONFIG_ERRATA_PICOHEART_CBO_CLEAN
-+
-+static bool insn_is_cbo_clean_flush(u32 insn_buf)
-+{
-+	u32 rd, opcode, funct3, funct12;
-+
-+	/* CBO instructions don't have compressed variants */
-+	if (GET_INSN_LENGTH(insn_buf) != 4)
-+		return false;
-+
-+	rd = RV_EXTRACT_RD_REG(insn_buf);
-+	opcode = insn_buf & __INSN_OPCODE_MASK;
-+	funct3 = insn_buf & RV_INSN_FUNCT3_MASK;
-+	funct12 = insn_buf & RV_INSN_FUNCT12_MASK;
-+
-+	if (rd != 0 || opcode != RVG_OPCODE_MISC_MEM ||
-+	    funct3 != RV_ENCODE_FUNCT3(CBO) ||
-+	    (funct12 != RV_ENCODE_FUNCT12(CBO_CLEAN) &&
-+	     funct12 != RV_ENCODE_FUNCT12(CBO_FLUSH)))
-+		return false;
-+
-+	return true;
-+}
-+
-+static void cbo_clean_fault_sigsegv(struct pt_regs *regs, unsigned long addr,
-+				    unsigned long cause, int code)
-+{
-+	regs->badaddr = addr;
-+	regs->cause = cause;
-+	current->thread.bad_cause = cause;
-+	do_trap(regs, SIGSEGV, code, addr);
-+}
-+
-+bool riscv_picoheart_illegal_insn_handler(struct pt_regs *regs)
-+{
-+	unsigned long insn = regs->badaddr;
-+	unsigned long addr, cause, flags;
-+	unsigned long epc = regs->epc;
-+	void __user *line_addr;
-+	int ret = 0;
-+	u32 rs1;
-+
-+	if (!insn) {
-+		if (get_insn(regs, epc, &insn))
-+			return false;
-+	}
-+
-+	if (!insn_is_cbo_clean_flush(insn))
-+		return false;
-+
-+	rs1 = RV_EXTRACT_RS1_REG(insn);
-+	addr = rs1 ? ((unsigned long *)regs)[rs1] : 0;
-+	line_addr = (void __user *)ALIGN_DOWN(addr, riscv_cbom_block_size);
-+
-+	/*
-+	 * The affected CPU revision lacks Supm, so rs1 already holds the
-+	 * effective address. Check that the entire cache block is in the
-+	 * user address range.
-+	 */
-+	if (!access_ok(line_addr, riscv_cbom_block_size)) {
-+		cbo_clean_fault_sigsegv(regs, addr, EXC_STORE_PAGE_FAULT, SEGV_MAPERR);
-+		return true;
-+	}
-+
-+	/*
-+	 * Disable the page fault as the nofault path records the cause before
-+	 * the fixup. Otherwise a stale cause could be record if a fatal signal
-+	 * arrives during the page fault.
-+	 */
-+	local_irq_save(flags);
-+	pagefault_disable();
-+	__enable_user_access();
-+	asm volatile("\n"
-+		"1:	\n"
-+		CBO_FLUSH(%[addr])
-+		"2:	\n"
-+		_ASM_EXTABLE_UACCESS_ERR(1b, 2b, %[err])
-+	: [err] "+r" (ret)
-+	: [addr] "r" (untagged_addr(addr))
-+	: "memory");
-+	__disable_user_access();
-+
-+	/* Save the cause when interrupt is disabled to avoid override */
-+	if (ret)
-+		cause = current->thread.bad_cause;
-+
-+	pagefault_enable();
-+	local_irq_restore(flags);
-+
-+	if (!ret) {
-+		/* Resume after a successful emulation */
-+		regs->epc += GET_INSN_LENGTH(insn);
-+		return true;
-+	} else if (cause == EXC_STORE_ACCESS) {
-+		cbo_clean_fault_sigsegv(regs, addr, cause, SEGV_ACCERR);
-+		return true;
-+	} else if (cause == EXC_STORE_PAGE_FAULT) {
-+		/* For other fault cases reuse the general fault routine to help */
-+		regs->badaddr = addr;
-+		regs->cause = cause;
-+		handle_page_fault(regs);
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+static void picoheart_errata_cache_wback(phys_addr_t paddr, size_t size)
-+{
-+	void *vaddr = phys_to_virt(paddr);
-+
-+	ALT_CMO_OP(FLUSH, vaddr, size, riscv_cbom_block_size);
-+}
-+
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * The errata only affects the cbo.clean (wback) so use standard operations
-+ * for other semantic.
++ * Copyright (c) 2026 Picoheart (SG) Pte. Ltd.
++ *
++ * Author: Yicong Yang <yang.yicong@picoheart.com>
 + */
-+static const struct riscv_nonstd_cache_ops picoheart_errata_cmo_ops = {
-+	.wback = &picoheart_errata_cache_wback,
-+};
 +
-+DEFINE_STATIC_KEY_FALSE(has_picoheart_cbo_clean_errata);
++#include <linux/cacheflush.h>
++#include <linux/cleanup.h>
++#include <linux/kernel.h>
++#include <linux/memory.h>
++#include <linux/string.h>
++#include <asm/alternative.h>
++#include <asm/errata_list.h>
++#include <asm/text-patching.h>
++#include <asm/vendor_extensions.h>
++#include <asm/vendorid_list.h>
 +
-+static void picoheart_errata_probe_cbo_clean(unsigned int stage,
-+					     unsigned long archid,
-+					     unsigned long impid)
++static u32 picoheart_errata_probe(unsigned int stage, unsigned long archid,
++				  unsigned long impid)
 +{
-+	if (stage != RISCV_ALTERNATIVES_BOOT)
++	return 0;
++}
++
++void picoheart_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
++				 unsigned long archid, unsigned long impid,
++				 unsigned int stage)
++{
++	struct alt_entry *alt;
++	void *oldptr, *altptr;
++	u32 cpu_req_errata;
++	u32 tmp;
++
++	BUILD_BUG_ON(ERRATA_PICOHEART_NUMBER >= RISCV_VENDOR_EXT_ALTERNATIVES_BASE);
++
++	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
 +		return;
 +
-+	if (!riscv_isa_extension_available(NULL, ZICBOM))
-+		return;
++	cpu_req_errata = picoheart_errata_probe(stage, archid, impid);
++	for (alt = begin; alt < end; alt++) {
++		if (alt->vendor_id != PICOHEART_VENDOR_ID ||
++		    alt->patch_id >= ERRATA_PICOHEART_NUMBER)
++			continue;
 +
-+	if (archid != 0x804a555049544552 || impid != 0x100)
-+		return;
++		tmp = (1U << alt->patch_id);
++		if (cpu_req_errata & tmp) {
++			oldptr = ALT_OLD_PTR(alt);
++			altptr = ALT_ALT_PTR(alt);
 +
-+	/* Provide cache ops only when Zicbom is enabled in kernel space */
-+	if (IS_ENABLED(CONFIG_RISCV_ISA_ZICBOM)) {
-+		riscv_noncoherent_supported();
-+		riscv_noncoherent_register_cache_ops(&picoheart_errata_cmo_ops);
++			guard(mutex)(&text_mutex);
++			patch_text_nosync(oldptr, altptr, alt->alt_len);
++		}
 +	}
-+
-+	static_branch_enable(&has_picoheart_cbo_clean_errata);
 +}
-+
-+#else /* CONFIG_ERRATA_PICOHEART_CBO_CLEAN */
-+
-+static void picoheart_errata_probe_cbo_clean(unsigned int stage,
-+					     unsigned long archid,
-+					     unsigned long impid)
-+{ }
-+
-+#endif /* CONFIG_ERRATA_PICOHEART_CBO_CLEAN */
-+
- static u32 picoheart_errata_probe(unsigned int stage, unsigned long archid,
- 				  unsigned long impid)
- {
-+	picoheart_errata_probe_cbo_clean(stage, archid, impid);
- 	return 0;
- }
+diff --git a/arch/riscv/include/asm/alternative.h b/arch/riscv/include/asm/alternative.h
+index 6be7b2b6ade9..b727e74606bf 100644
+--- a/arch/riscv/include/asm/alternative.h
++++ b/arch/riscv/include/asm/alternative.h
+@@ -55,6 +55,9 @@ void sifive_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
+ void thead_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
+ 			     unsigned long archid, unsigned long impid,
+ 			     unsigned int stage);
++void picoheart_errata_patch_func(struct alt_entry *begin, struct alt_entry *end,
++				 unsigned long archid, unsigned long impid,
++				 unsigned int stage);
  
-diff --git a/arch/riscv/include/asm/errata_list.h b/arch/riscv/include/asm/errata_list.h
-index 6fdb445c0f45..90fbf918fb4a 100644
---- a/arch/riscv/include/asm/errata_list.h
-+++ b/arch/riscv/include/asm/errata_list.h
-@@ -154,6 +154,29 @@ asm volatile(ALTERNATIVE(						\
- #define THEAD_C9XX_RV_IRQ_PMU			17
- #define THEAD_C9XX_CSR_SCOUNTEROF		0x5c5
+ void riscv_cpufeature_patch_func(struct alt_entry *begin, struct alt_entry *end,
+ 				 unsigned int stage);
+diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/include/asm/errata_list_vendors.h
+index 02b5ab0d23a8..8160afed8d21 100644
+--- a/arch/riscv/include/asm/errata_list_vendors.h
++++ b/arch/riscv/include/asm/errata_list_vendors.h
+@@ -28,4 +28,8 @@
+ #define ERRATA_MIPS_NUMBER 2
+ #endif
  
-+#ifdef CONFIG_ERRATA_PICOHEART_CBO_CLEAN
++#ifdef CONFIG_ERRATA_PICOHEART
++#define ERRATA_PICOHEART_NUMBER	0
++#endif
 +
-+#include <linux/jump_label.h>
-+
-+DECLARE_STATIC_KEY_FALSE(has_picoheart_cbo_clean_errata);
-+
-+static inline bool riscv_has_picoheart_zicbom_errata(void)
-+{
-+	return static_branch_unlikely(&has_picoheart_cbo_clean_errata);
-+}
-+
-+bool riscv_picoheart_illegal_insn_handler(struct pt_regs *regs);
-+
-+#else /* !CONFIG_ERRATA_PICOHEART_CBO_CLEAN */
-+
-+static inline bool riscv_has_picoheart_zicbom_errata(void) { return false; }
-+static inline bool riscv_picoheart_illegal_insn_handler(struct pt_regs *regs)
-+{
-+	return false;
-+}
-+
-+#endif /* CONFIG_ERRATA_PICOHEART_CBO_CLEAN */
-+
- #endif /* __ASSEMBLER__ */
+ #endif /* ASM_ERRATA_LIST_VENDORS_H */
+diff --git a/arch/riscv/include/asm/vendorid_list.h b/arch/riscv/include/asm/vendorid_list.h
+index 7f5030ee1fcf..1ea6d00eb61a 100644
+--- a/arch/riscv/include/asm/vendorid_list.h
++++ b/arch/riscv/include/asm/vendorid_list.h
+@@ -10,5 +10,6 @@
+ #define MIPS_VENDOR_ID		0x127
+ #define SIFIVE_VENDOR_ID	0x489
+ #define THEAD_VENDOR_ID		0x5b7
++#define PICOHEART_VENDOR_ID     0x77d
  
  #endif
-diff --git a/arch/riscv/kernel/cpufeature.c b/arch/riscv/kernel/cpufeature.c
-index b4ce5221a26c..aeb7e75eab88 100644
---- a/arch/riscv/kernel/cpufeature.c
-+++ b/arch/riscv/kernel/cpufeature.c
-@@ -1289,6 +1289,9 @@ void __init riscv_user_isa_enable(void)
- 	if (!riscv_has_extension_unlikely(RISCV_ISA_EXT_ZICBOP) &&
- 	    any_cpu_has_zicbop)
- 		pr_warn("Zicbop disabled as it is unavailable on some harts\n");
-+
-+	if (riscv_has_picoheart_zicbom_errata())
-+		current->thread.envcfg &= ~ENVCFG_CBCFE;
- }
- 
- void riscv_clear_hypervisor_csr(void)
-diff --git a/arch/riscv/kernel/traps.c b/arch/riscv/kernel/traps.c
-index f8292adda099..a103203622ff 100644
---- a/arch/riscv/kernel/traps.c
-+++ b/arch/riscv/kernel/traps.c
-@@ -176,6 +176,10 @@ asmlinkage __visible __trap_section void do_trap_insn_illegal(struct pt_regs *re
- 		local_irq_enable();
- 
- 		handled = riscv_v_first_use_handler(regs);
-+
-+		if (!handled && riscv_has_picoheart_zicbom_errata())
-+			handled = riscv_picoheart_illegal_insn_handler(regs);
-+
- 		if (!handled)
- 			do_trap_error(regs, SIGILL, ILL_ILLOPC, regs->epc,
- 				      "Oops - illegal instruction");
+diff --git a/arch/riscv/kernel/alternative.c b/arch/riscv/kernel/alternative.c
+index bbb215349452..d9e0e963237c 100644
+--- a/arch/riscv/kernel/alternative.c
++++ b/arch/riscv/kernel/alternative.c
+@@ -61,6 +61,11 @@ static void riscv_fill_cpu_mfr_info(struct cpu_manufacturer_info_t *cpu_mfr_info
+ 	case THEAD_VENDOR_ID:
+ 		cpu_mfr_info->patch_func = thead_errata_patch_func;
+ 		break;
++#endif
++#ifdef CONFIG_ERRATA_PICOHEART
++	case PICOHEART_VENDOR_ID:
++		cpu_mfr_info->patch_func = picoheart_errata_patch_func;
++		break;
+ #endif
+ 	default:
+ 		cpu_mfr_info->patch_func = NULL;
 -- 
 2.54.0 (Apple Git-157)
