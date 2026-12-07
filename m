@@ -1,110 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634318;
-	b=luukcw8MDJQsL/qw3GA7yYbMoJ+wCdD7JKO2zxaIDLUyjrsYPMsvKnQgQnqF/Hv5TLnW
-	 yY0CVePaLKpAPqmqMPZAYRdn1/Yl8h5ClKm7wK4peYbtlsWTx1CfR2nUXQk2xUCQQyT+j
-	 TMSa0ta2MOuvom22XRolp/JZBlIveJ4TuRNd5qdqWa2h7ZdeR/vx/m5yJpdGvIIqdWg+h
-	 bpNEJ3YVygqIdWedSxUFqL3BohXLKpB65JDFHTXdO45ge/Up7z6pjWIeRQ4EJBt61sud5
-	 cpFJpHiqWj67QzFjwlevWmBatgSlZbX3C5f2yxyD1IYmBpBXqp0UirtF0uLU9kfAbEA==
+	t=1796634334;
+	b=2W1MdIbC6TD5cSq1sMrBK3onhMxYMo/916hia/DgOUOvyKKf6EIa+cf+Uduu0bwb4GT2
+	 JWCtrqjKg0zrTvRg6OJOwe9UnoxWHNgWEI74IHUQq5WerWHKjSsCDeYkD2QK1d0mqkKG/
+	 Q7W02dmZ2Du7h2rztL5EklGsAzHwAWMrirZUx0yOKHfO2l/QdGrwVkC2J6r1haVKobJXr
+	 H94EFgUeeFO3D0sVdoD470WZlvtE9JLJ5JWbdyg+uZiBxz1Wy8/kmFrkIzLD9iWIxXary
+	 k70k3+paY21sRLxXs+Q+NF5aiEljMT8w3Irt69P8Owh4k0M91Iu5BvrfBUWrD0SyHNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634318;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=EuHNQGiWrj8HmEso2orUX6iUghYQEK+pb8dwPNMd9Q4=;
-	b=v88NWCMde8YVcGEgNK86ewOQuRq1CHMdkSVKbnouuLwVjGW61NCAoO5Xw9PemvfD/+7Y
-	 4EZncMYDXkUHUa3bzoRtJFFhFE82+OYLxzTM5H6NgP0kQQ43Myk8/fKtgTziX8kXXogd2
-	 w2OdycfuM//oBX+Xm+vBJIGgg8xrBMPTn60Ne4GgZJo9tMVZFCY6EudQ2Oan/ivndxbHu
-	 q2g59bkt6i6FIIG1K6bKjcdcdjW6DwJEJMkjvdiCgyIKwW0AWHjiTNPKRr0cZbgV+L71F
-	 mEzDB5AYbc1BUsVaioMUP+4YcFWXW6EQCvEiOkt/zdqS/9vbQM7ZZUndEQFJ855CuTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634334;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
+	b=bVi/WaDCTEDvMHbSDcggxteSMDeZQK7Humvr8jTAd6juxMAEdoiPrsu/wVm7xuVXsvbC
+	 sTjsj/B0Xf0zT8/2/kGFbKEA3cgfAz8BzHqOPsi/m0ROEQM472t2KZkmKG/BFWGu/HlA3
+	 27FTdxahkvb4ni6qxkIaeafVngEnGbVBrS/odk1XdifcTYSyWC6Donb/kZO73+beSjIT8
+	 aYxcowVbIFoqJ8BZf8MKe+VrhdQ4YZWAbV8SWH/u/cooPA6aFHE4YuSNULt7eqB3u45SY
+	 uUKrm+c9qiqTQXlqOCe2ZwHcLUnwAqmeCiiJfj3TgpW8eD3V9O+LywnXPdQEjMvUzhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FaVwlITj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HMN7w5cz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ma7mmnmX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q1xx8tNA;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsOelp4o;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4A6606A31D;
-	Mon,  7 Dec 2026 09:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4A6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB59606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB59606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=FaVwlITj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HMN7w5cz;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ma7mmnmX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q1xx8tNA
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id CC2E760292;
-	Mon,  7 Dec 2026 08:59:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796633988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EuHNQGiWrj8HmEso2orUX6iUghYQEK+pb8dwPNMd9Q4=;
-	b=FaVwlITjFo1WfN6Bhyk/K+pnEx9v0xpNRm1YGIu6WIic+mvDJe5G7L3bYgHv3Jf4/L6miS
-	0ppgVZ36xwAIdiJUnvel/HhfSLw9zTpvCwb19gRyX3HiY7RCkT4/IvCPbQlQbvUr3D0vN/
-	gjshtOQ/UqADKicUPj/mz+Fikdg/X/U=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796633988;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EuHNQGiWrj8HmEso2orUX6iUghYQEK+pb8dwPNMd9Q4=;
-	b=HMN7w5cz34cuYAPwkenQN/0FhPkKHJ2CvOL6g+YWVMK/zs/PC8cd3WHLRM5pTd5DTU9d/p
-	Ms9kSFhWtvss/pBg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=ma7mmnmX;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q1xx8tNA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796633986; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EuHNQGiWrj8HmEso2orUX6iUghYQEK+pb8dwPNMd9Q4=;
-	b=ma7mmnmXkbkwseaDHuLk55BLft3IHf0lSKKROnKKzE8iTKCIiiBXvXeAH+SkxEYrfqrqAb
-	Cr+5MXE7IXndQ+yItvb1p9cRVibrTLPEoxgsVKaOat4GDOP+sy1YvQg07PzO/+wXAAirtj
-	70jb2I0RtSTNg9bzHV/hu6Netd5W6Mw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796633986;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EuHNQGiWrj8HmEso2orUX6iUghYQEK+pb8dwPNMd9Q4=;
-	b=q1xx8tNAv706wT4cZ6oAyytSwcauiRcgKJumZPdH5NRJ4egiQrGeaeyRWD76r/CIBbD+LV
-	1uEWDkn+hyKZrXDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 594AE13736;
-	Mon,  7 Dec 2026 08:59:45 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id YnD8DYF1FmueEwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 08:59:45 +0000
-Date: Mon, 07 Dec 2026 09:59:44 +0100
-Message-ID: <87tskpqxdr.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Cc: perex@perex.cz,
-	tiwai@suse.de,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: hda: Reset jack_detect on failure
-In-Reply-To: <20261204090300.3099-1-sreekuttan2156239@gmail.com>
-References: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
-	<20261204090300.3099-1-sreekuttan2156239@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsOelp4o
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso2227346f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:05:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796634332; x=1797239132; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
+        b=gsOelp4oKwg1MxBy9WpXGBj6OadFaA7W/yQjQubbYASJtJf0Rapj4O1gJ1TIjNTnF+
+         H+sqd/CcwuilipJzKWBZbl4gruYwFTWhDe9UkQnuAva/+a4QftJaw8w/EAA5t6b0q4n9
+         za526/RnBWYk0+AZFzGQ+KHoNTYuh0GMcFA2l2/A90qeXZfqqUi58ZurCjTZcB0/qpw4
+         lq7YcDIX9CBNa0cYKEPXdVx5YEYOIL+51DvBa7XPqVrd6A2mQqfA1Y7VMIPHstq4tr9H
+         ohENA7jy97BgMlCYW6CHBXn+jmYIFxYCs5iEvFGVH9SlarV7HLqBIJYVSogu83N7cjVl
+         eDPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796634332; x=1797239132;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
+        b=f2IfPhmpgAsH2eBzNTLoCt92RJCvU9pPG6i2mxGebu4KNesFFBbKm5k+0O9KVWxrEL
+         sOdWSaa5EYoDNz7ku/pA6xWoYSnq3XwzXSy+tCcs4JKi+n/UtsS3/nwFXv60hMPZQAIn
+         lFpkE/5yTFedYxNOcFNaiSXMDb7E/Z6tMw16uNF7y4cVB2ij1gam+iVV72luEAKpYm2O
+         UbZBGV9KHXcd23gmnW3HBboSp2W2vu9dV3c9TOgD8hTJ/xUUA9r75IIq+CUi6ey9gvr9
+         jsq8OOS4xIB1NlNF6i2DXvVZeCLsUwPFdqUEqhNaWqQg1h/JMpp6BV92nUVrJnVbiP/i
+         Svnw==
+X-Forwarded-Encrypted: i=1; AL+hErFoGjbgCHKA0IT53jRnR3nRq/e+oRT9yjY/o33EdCDttMFi5InSJECgibA6w5LkjhLlPwNw6rUKeB6hT9M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZ+AtS9CnnUMsVFDX5BQoFeMUJe/14UpKmXPn1iTrE5sjQPWop
+	YsXw4PBpZ8lQ4dFENaqoTylZ0sRqDrihBhEunENyZEYCAEJhZ0LubeR9C6dm9bSxO4HiaQ==
+X-Gm-Gg: AZFdTZeFZnOX4xNkPwzmkaF5AywOxrBfcgSfwfeRLBEQigIoKZi1Pl35npJ5/PjQA0N
+	xVpLIGAs/bMtPHJR9sZPlXtproK3LyE/aUgfk/hIElePpqm+BJ2ugUxGXT+fMeFAjsqKMa8OZ8Q
+	k3fUSBDEUgp6GKwUo6h42xtMthWXNOBk29Qn/0sPweR4Z/lMw523BXZlampKK0y0Lv66y7SzOmF
+	PFjVagaIb5Tpq1FWs4mPuBarFJ/XlwFEm8g5ZUSFsrF+FgIveHkUuOMoIgwGdn/U6rQh5JpDekg
+	TL2YUo+NuZd4ucWh348Fvzs7ZieH8U8bzrETQAVizblfgnWSRu9zWJyBXY9jcHmzrsu60pYZ/ge
+	T9fzrzWLfTD+s4Z2Vv/XcC8vMXn2R8Jjfq7fsc6Xs2d4ZecQQTV7DoheP3Q8cn2W4IYq2F3FG+2
+	b9KwB7uNZce1ttQe6P01EtOBbJsv5ohL8TRXmmfYYzGtOXd5Cwx0TUyMoYKvqKNm3Kp4ULDhGMG
+	t29PvnMyBKYTvrwv087ieT49+z1DqgIxwr96FXxNJ4Xj+5Tj+bVm04vUIGAIEgQ9La/9Wkamt0P
+	wYsZayeYFvkJb2BYWD2QfsPpO2uZ420=
+X-Received: by 2002:a05:6000:d1:b0:4ad:d65:ab13 with SMTP id ffacd0b85a97d-4d1ecced5ccmr14786386f8f.51.1796634332141;
+        Mon, 07 Dec 2026 01:05:32 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c9bsm23367053f8f.3.2026.12.07.01.05.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:05:31 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mairacanal@riseup.net>,
+	=?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
+Date: Mon,  7 Dec 2026 10:05:21 +0100
+Message-ID: <20261207090522.12675-1-oaroraetimis@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207084914.8120-1-oaroraetimis@gmail.com>
+References: <20261207084914.8120-1-oaroraetimis@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,55 +105,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: CC2E760292
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	RCVD_COUNT_TWO(0.00)[2];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.51
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 10:03:00 +0100,
-Sreeraj S Kurup wrote:
-> 
-> Reset jack_detect to 0 when enabling jack
-> detection fails.
-> 
-> This allows a later call to try enabling
-> jack detection again.
-> 
-> Fixes: 01a61e12b460 ("ALSA: hda - Create jack-detection kcontrols")
-> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+block_y * block_pitch can exceed INT_MAX and make the offset negative,
+which reads in front of the buffer. Use size_t for the block pitch and
+the offset.
 
-Applied to for-next branch.  Thanks.
+Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+v2: drop the redundant casts.
 
+ drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Takashi
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+index 6f3ade34fad4..5a1b7c6100a7 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.c
++++ b/drivers/gpu/drm/vkms/vkms_formats.c
+@@ -32,7 +32,7 @@
+  * With this function, the caller just have to extract the correct pixel from the block.
+  */
+ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
+-				 int plane_index, int *offset, int *rem_x, int *rem_y)
++				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
+ {
+ 	struct drm_framebuffer *fb = frame_info->fb;
+ 	const struct drm_format_info *format = frame_info->fb->format;
+@@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
+ 
+ 	int block_x = x / drm_format_info_block_width(format, plane_index);
+ 	int block_y = y / drm_format_info_block_height(format, plane_index);
+-	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
+-										  plane_index);
++	size_t block_pitch = (size_t)fb->pitches[plane_index] *
++			     drm_format_info_block_height(format, plane_index);
+ 	*rem_x = x % drm_format_info_block_width(format, plane_index);
+ 	*rem_y = y % drm_format_info_block_height(format, plane_index);
+ 	*offset = fb->offsets[plane_index] +
+@@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
+ 			       int x, int y, int plane_index, u8 **addr, int *rem_x,
+ 			       int *rem_y)
+ {
+-	int offset;
++	size_t offset;
+ 
+ 	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
+ 	*addr = (u8 *)frame_info->map[0].vaddr + offset;
+@@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+ static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
+ 				   int x, int y, int plane_index, u8 **addr)
+ {
+-	int offset, rem_x, rem_y;
++	size_t offset;
++	int rem_x, rem_y;
+ 
+ 	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
+ 					      plane_index) != 1,
+-- 
+2.56.1
+
