@@ -1,104 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676144;
-	b=MNxhskbyR7+Z5laPsbSfjOXB5nnDSd7JZqKqq7kqFw9o8r98mlyX6nI0oqhhngg2koeM
-	 hIPRSxz6wwq7OqgxK+1ZeMJTxLQI+66qnjWPdC5cCzayG4wNIriEWz8xkEhlnxkjuELJa
-	 HuCYDOqdFIwhIizMpBkVMIgNKclrhg+J2FzTpkm2hhilcIDFf1keffmEh+W8kOd55AzWf
-	 s38KjFH4pAzouTcVAUKYav6mybCxTXa2LRCyul4FF3qX9jD6Pp2coIk5rjpaMTNzIqPjN
-	 W1P6YTsO+J9gv4m8Er4gMOLB3iaVayGTtV+h8Ksv0jjNl+eq03NRefi39ofT4IpMfKQ==
+	t=1796676139;
+	b=aV59abSA6f6SO0/uA/KXMK++KOEfIvmn2zHBeIpAN5UNdworE4R7vR2wNV5l6J21chHm
+	 KHTejSOqFAlpAdQEptZqBvVXeMf0rbCEO7Sin+yk53PPo3mYS+FFo7c2S8M7hISSzKDHv
+	 I9MLobQ1NaEsiSSEXhe76sRLlmV+3yYDB2NHtaraz8PsqbgCq2gV7OX47WcmrASCFVZnU
+	 +KSOvEdECCxAkqVKQ3eBHwiw4Ffpma3o8jrBAkIXL92HrqY793ZJjYetm9w+1/xybkmFT
+	 k6hkbRVYkMAdX7mR9EG0A4Yi+FR0ryPsPF34IJ+ZF/tIEQTw2JKVNDb3yX9ItEQ7F+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676144;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676139;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Bgx4FKjD1Rt+bfjnf1XqzPZgD7Xmw+UnXrYQdnahqxc=;
-	b=aHMQcth5zd1QO2C/4wW2kaHYxSj0oTsDMRTKNm16UkSkGf5YOQhO/g5OGhekMnDMqj68
-	 cmqarOs63T56uZtTANvcLHV9wOflLs8q3ZLBADTY/Cg2ka6Qu+bq5zWGakS8V/QxDuw3l
-	 u+cJyMRrr/kIvQ6b4v8x0dcVi7QPWPK8LMl/RZLTKg8sVAIo3msdBkVTu5SoslPNkQS08
-	 +tRyGI8saGxHY4f4zohTWRXYgW0KBvy5p9ZRem6hZSytU53OHX7LO6OQntHqUB7uxdUsM
-	 KkyL7Z9lFw8LrwsmK+H9A27jOu0lP94BiXhXlSEna/BR3jkUp5SShNFhuA81uOhk0Fw==
+	bh=eWc/so2Nb3trhnMRnGFtaTsJUie2it26j241qHPZBe4=;
+	b=bPdyYGIOtFmuyPj7m+gxGPwIiNNKBhmaaf570WJfskwmxEULFCeCBUAdij2kzYkKx4In
+	 JvYNcg3MlLixJpvdQ5n7GphQbQO6qHVYBKwAL5TU2SCW7h9QBp58xNj+Psma3ejrrfjyM
+	 88AJ5umnAPZ1zHWRCM1+ATkP896nAEt2z9dmzrXeTdDdc9hASgZsV7P3XPgzcEg2O1NIX
+	 4kLKDktOn6xz5Ui+nVXvUo1WSpoJUXYUy+S2O9MnqQzUbmR1cpO8YawwWJMWEf/Ggx4jj
+	 +KC4TlVRQzbaPWh4KFwvoVDPN5Y+Zr/22NUYJ4nXhNI0220fd6mjoozgJnXHLB1mSJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTaxkCVL;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VAeEXBeA;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D17606A6A2
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66D17606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0383F606A695;
+	Mon,  7 Dec 2026 20:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0383F606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTaxkCVL
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03f3631b2so23856825ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:42:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VAeEXBeA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796676134; x=1797280934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Bgx4FKjD1Rt+bfjnf1XqzPZgD7Xmw+UnXrYQdnahqxc=;
-        b=NTaxkCVLrzadKEUWISss48ZVFpKs7TPxlP+R/XlsmEu22UIXkKIWETQm/GdzWw9YQy
-         vVXPoE9+LMHSNiNhKQJRn8qhXdWuCBYN2M9i3bV5DZ0bLcwkwqy8P7u4nff6tB7KxdoF
-         sEPN33dxZhg35Doao0aoOUTdWlkZPb2IGZprAlvEE7YC8gWr5MC0Hw4r6sLGQZ3dNWSG
-         Dkdr2bdDYViPHzxN0bDWWQ7cSQlpP9WJ3ALUEWJgoR/7qGUDyYiDpSKYwa1li6nIVNwZ
-         QYc40TCHVGDvKPhytWa+VXiCV4ZHw7WhS8NhlKLyXV7RiI7BA/yvgZHJb9FuedzbgxNU
-         ZvoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796676134; x=1797280934;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bgx4FKjD1Rt+bfjnf1XqzPZgD7Xmw+UnXrYQdnahqxc=;
-        b=qgzu6sBTy0oIcCnifGbId+OcBh7ckUSRoJDqjo4x4KKqEuq8uxt/zBWg5947FPnreM
-         Frs2VinheJ+VwlIiBNKzF7O+RrCsMNo5j9LVQXp1mJa+RsA0jI6LRmEgXuN0uCD5gAA2
-         q2TCtFTGKDhgZpUSEsU9xP9AF2D05IWv+xrpMgYjCKWdCnxC2UAcAKdeniVT8M9h7KrU
-         ICuCA2DUsA01bU1TWFQjs+pUNkNHUd6DHqTA5jry55+aL3SRAE0m5TjHR+7wg1QeNtfG
-         PkF+XerbY3LE9LZRjnNMpqqvV2OAirDp0e7FEbvqjb8MeedEZgxPNqzR8TPFPj0pgO4N
-         Dn8g==
-X-Gm-Message-State: AB4q+uE2ZrCjWs2bQ5onhRQaJMzkVBLQP7stJNHKTs7bhMInh6JYITsD
-	90QPfWnltSK1zkGpzinJh4YxS10YzeQdVFn7v5n9B7TyxbZ+hHp9+mKU
-X-Gm-Gg: AZFdTZd5MLnkxcD4tPbIHU9V4erIF1qojrf2lEhXLO29aISZDRuzg2KyVWvcgUWi8Qs
-	SV/JO5ZB2fCnm9Oc7erExJPNrwLeycY7TwvZ8AwUU8JLOvkWPnrz2HBIgYBF8HRu9TbnQFmOsEa
-	dfTaPEsK+F7h2sHwvG34t188iUZKE8AoxMsLJ/TN4inobCT/nvFNrRAk4Q+lJBibo29qEv0GIxh
-	0v4waG+j1Wc9HrFczo8WEYP47MBvduLxo6AIAA6cVGysgSVfsxUcSX57ZV57wFAw6fIuzRJu0Jp
-	Xr/2rgZDXK+TjqGLUyWiuRBfDKUZbZeJcfy49fDDehGVaur4idEwltuMTnbDLht7Lt6YO0vX9Gu
-	j2255wbdSubKehLg8u3XO7xEqdLn3zHsBZM3U1FRfphCNedYnBcS9kfmXukFELMbMjHmIBK+sGg
-	cMzVJHPfpHL0tHHrsFd535tU7UzkApwKi4kUDm9SYzz++hUYMeP0+shzTM23xliJgwHyWjhLI3J
-	92GXjSgZRjTRmcT5aEQeV4Hrht+uifUOeCACSz1m5y+PuV+KEk2K66b0wDCfXysYB3GZlUeeT6I
-	yrqtjKpCpdyzp+SH2KFnzuyEA7ohtTppI58tUT0IyHpD9heVQ3QKPvnFdJIyPyfGjlV2C+znfQ+
-	GRkooGJpL62RKqVKqPsg7WkJHDccSR2TRLbIZVjpVJY8i3+WX9U1i9SrybNEBJh82O3AQxkXcQE
-	UQww==
-X-Received: by 2002:a17:902:f706:b0:2f0:4f8a:c166 with SMTP id d9443c01a7336-2f1ba181c8emr100612935ad.56.1796676133378;
-        Mon, 07 Dec 2026 12:42:13 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791b095sm56224865ad.29.2026.12.07.12.42.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:42:12 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Alban Bedel <albeu@free.fr>,
-	Antony Pavlov <antonynpavlov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v5 1/7] MIPS: ath79: apply the QCA956x timer workaround in setup
-Date: Mon,  7 Dec 2026 12:42:01 -0800
-Message-ID: <20261207204207.55818-2-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207204207.55818-1-rosenp@gmail.com>
-References: <20261207204207.55818-1-rosenp@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796676130; x=1828212130;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=eWc/so2Nb3trhnMRnGFtaTsJUie2it26j241qHPZBe4=;
+  b=VAeEXBeA4lDgeF9KbTgarkGmd+Ntf1DebFqe3yt/KGKjus5Y/kQCU7r/
+   NN+CAtEINh1n2hem5kDD7dlcHNQoYJP3mWlr8yItUj+B3qgck8xYvRyD8
+   wUnSRXKQm9N3qe6y2v+mn4hjGNq4SLldXUnEdCKhxMZE0dPCk94/9SfK/
+   e6bcr412SMZTJk/nIRKzhZnde+Ozq44DbBn8jNpq5KLCqcYM8lPs6aD/X
+   c/IsgWrywQu5bl3oLsw5p0Dbq7qNyGK9g9iCwqCH5W2PQWkdcRXoOKsco
+   GhJfWhJ7BKEyDx9JPo5jrcElzQPITMVLW8b1CYwdO95RBGBJ9Iw5seSOB
+   w==;
+X-CSE-ConnectionGUID: L83HAExbReegToGW0Gd8vQ==
+X-CSE-MsgGUID: LerYPX7CTtKopObZrl7qzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528837"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5528837"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 12:42:09 -0800
+X-CSE-ConnectionGUID: jNCCUCfjR6uquONKVXO3ug==
+X-CSE-MsgGUID: uezROSthS0CgaHwkP2VV9Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16444539"
+Received: from b04f130c83f2.jf.intel.com ([10.165.154.98])
+  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 12:42:09 -0800
+From: Tim Chen <tim.c.chen@linux.intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: Tim Chen <tim.c.chen@linux.intel.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Chen Yu <yu.c.chen@intel.com>,
+	Jemmy Wong <jemmywong512@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] sched/cache: Fix decision matrix comment above can_migrate_llc()
+Date: Mon,  7 Dec 2026 12:47:00 -0800
+Message-Id: <13ac1c68e6772cd6d1805a0f9722a3f1edbe0980.1796676117.git.tim.c.chen@linux.intel.com>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <cover.1796676117.git.tim.c.chen@linux.intel.com>
+References: <cover.1796676117.git.tim.c.chen@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,66 +98,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qca956x_clocks_init() enables the MIPS timer interrupt in the misc
-interrupt controller, which QCA956x needs before the clocks are set
-up, or there are no jiffies. That has nothing to do with the clocks,
-and it ties the clock code to ath79_reset_base.
+The example tables in the comment did not match what the function
+computes with the default thresholds. The imbalance test is a ratio,
+so 50% is noticeably busier than 40% (25% above), and several cells
+were wrong: 40%->60% toward the preferred LLC is forbidden, 50%->30%
+out of the preferred LLC is allowed, and 60%->40% out is allowed.
 
-Do it in plat_time_init() right before of_clk_init() instead, which
-runs the clock setup. The order is the same. TP9343 boards use the
-QCA956x PLL and took this path too, so check for both.
+Use 45% instead of 40% so the tables also illustrate the imb_pct
+hysteresis, and recompute every cell from the code.
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Fixes: 23b2b5ccc45ce ("sched/cache: Introduce helper functions to enforce LLC migration policy")
+Cc: stable@vger.kernel.org # v7.2.y v7.3.y
+Co-developed-by: Chen Yu <yu.c.chen@intel.com>
+Signed-off-by: Chen Yu <yu.c.chen@intel.com>
+Signed-off-by: Tim Chen <tim.c.chen@linux.intel.com>
 ---
- arch/mips/ath79/clock.c | 10 ----------
- arch/mips/ath79/setup.c | 13 +++++++++++++
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ kernel/sched/fair.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
-index 1ae8b21ef04d..dfea050bfa6a 100644
---- a/arch/mips/ath79/clock.c
-+++ b/arch/mips/ath79/clock.c
-@@ -538,16 +538,6 @@ static void __init qca956x_clocks_init(void __iomem *pll_base)
- 	u32 cpu_pll, ddr_pll;
- 	u32 bootstrap;
- 
--	/*
--	 * QCA956x timer init workaround has to be applied right before setting
--	 * up the clock. Else, there will be no jiffies
--	 */
--	u32 misc;
--
--	misc = ath79_reset_rr(AR71XX_RESET_REG_MISC_INT_ENABLE);
--	misc |= MISC_INT_MIPS_SI_TIMERINT_MASK;
--	ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
--
- 	bootstrap = ath79_reset_rr(QCA956X_RESET_REG_BOOTSTRAP);
- 	if (bootstrap &	QCA956X_BOOTSTRAP_REF_CLK_40)
- 		ref_rate = 40 * 1000 * 1000;
-diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
-index 4e18cdcf65a0..d9e1cc77ad04 100644
---- a/arch/mips/ath79/setup.c
-+++ b/arch/mips/ath79/setup.c
-@@ -241,6 +241,19 @@ void __init plat_time_init(void)
- 	struct clk *clk;
- 	unsigned long cpu_clk_rate;
- 
-+	/*
-+	 * QCA956x needs the MIPS timer interrupt enabled in the misc
-+	 * interrupt controller before the clocks are set up, or there are
-+	 * no jiffies.
-+	 */
-+	if (soc_is_qca956x() || soc_is_tp9343()) {
-+		u32 misc;
-+
-+		misc = ath79_reset_rr(AR71XX_RESET_REG_MISC_INT_ENABLE);
-+		misc |= MISC_INT_MIPS_SI_TIMERINT_MASK;
-+		ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
-+	}
-+
- 	of_clk_init(NULL);
- 
- 	np = of_get_cpu_node(0, NULL);
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 8a55571b9719..b1d911fd9b89 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -10838,20 +10838,20 @@ static __maybe_unused bool get_llc_stats(int cpu, unsigned long *util,
+  * 1. moving towards the preferred LLC, dst is the preferred
+  *    LLC, src is not.
+  *
+- * src \ dst      30%  40%  50%  60%
+- * 30%            Y    Y    Y    N
+- * 40%            Y    Y    Y    Y
++ * src \ dst      30%  45%  50%  60%
++ * 30%            Y    Y    N    N
++ * 45%            Y    Y    Y    N
+  * 50%            Y    Y    G    G
+  * 60%            Y    Y    G    G
+  *
+  * 2. moving out of the preferred LLC, src is the preferred
+  *    LLC, dst is not:
+  *
+- * src \ dst      30%  40%  50%  60%
++ * src \ dst      30%  45%  50%  60%
+  * 30%            N    N    N    N
+- * 40%            N    N    N    N
+- * 50%            N    N    G    G
+- * 60%            Y    N    G    G
++ * 45%            N    N    N    N
++ * 50%            Y    N    G    G
++ * 60%            Y    Y    G    G
+  *
+  * src :      src_util
+  * dst :      dst_util
 -- 
-2.56.1
+2.32.0
 
