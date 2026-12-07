@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688421;
-	b=iOLE3tfUjjidj5SqlrJTRLD93MX+7t40SCe7KBaW5dCmgFetQvA6L94NU5gcKet9csDg
-	 bdSosLSEqNXBpnB6mEGcWDq/tLr1XTUckd0HrjEHOpa1u8VuTmXMz8G3eN3I5aWqBwvfH
-	 Noe2kxkqgFL2HZGkw+bdXMKNnJUODKbuwa8jvUpNl657KXo4EW9vrxCw/NFGe/9jutdML
-	 OXzFTuH8An3Z3W/gCOdww8ZrjifNRY90uG/WVMF8R/4f01WK2qRvseVVowODz/V6h9xqd
-	 auM5vTkU27dNmKca41YBd+YU87LT8XGt3VsON+a0rJjmhS4pDtkhuonPvwT+mE0S9xw==
+	t=1796688426;
+	b=ePHLloJzx/KeHWqCX77wvjJW6W89hDANWhtIFmLv7NzjL2tZoPAboBBGd4Qu+FhkHPdq
+	 PDQJNhuzCG5310kKn8Y4eKvT1C9hZuOy2Fh37v1s8u8v8OLLXX/dB5TcQ3y/xSov6aGaj
+	 x26FCvx1PB/m7yNmo35X8Yqs7oaeXNT3Tzpx8KbQjUZe34S+jeDSXczk+FWL0AGRj5eOX
+	 TEsN5FikU2ibNMYTI6kLBU4ZZOnspIct272CSqutbNHunImYarccl4ff3TYqmCyknxoMB
+	 4kOnRpRTKlH8GmTlebT8+J2QI1S2iQ4nvG758yXjBg4UqXKluv2bwW6WUGCJjcr7xnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688426;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=g4BpRsCrCCl0fKezMXaFKbOYDGd+MCQs0L3GMPx4BnE=;
-	b=aQRGymmW943I3zAE+WcO7V2xqRLW2N3qhc89LpbRD9nO41bwmSRbtl6yS2LEW4MNdAbD
-	 I6gpdR90qKkhpjgHTGaVf2uzML00h/WafLNlgZtCjRaVai+khIt2wBejA7+SJfzDa5KWf
-	 yg8ACUsuxNVQ3JKpnUso7/rUaPKWwcc7UmFGUhRuf9S34xPmCT3v4fQ3pUAYjq08XxdAt
-	 b4toZ3FURWyMJ1RqojbcFwY5JEwS+ScpIvCg/jy6UrbzeTRJqmUfHUKd0zelcix032J82
-	 1RndH3HlFKQTdXTBX1NMdFfKyUOdJ0/GfrmmnsebwublfP4ADF6I2huTIGOd4LOlVmA==
+	bh=GxVGvByBarZxtot3woRgVY85P+QoSeX7AgWStkNZixA=;
+	b=lbmGioQoYxongGOS2bEqE1qAKzUC6LC+3upK//z3okykQ5VnUoEkHhS9MwiKWEcXJpPR
+	 FStmVShtDCC2OrDvvPI3btttKFwLoV9JMJwfoILgycGqHizwAb5l/MAX3ty1MNaySrNUG
+	 LZnpo5C77lTbxdcshZiLyAtau4F/XtfPnbvwqwNjM8GpaXFyDQvannzjIPkK9YDq6sDcN
+	 6rvFwRe5OayeokzC4KFq7xnXvi3BYZlxts+gejTCrlu3nWhvXFdf+Ac3xOpgEAOxxtkrl
+	 v/9mmfkvk8xV0K4DjXFBuKJ9a2p44EM5igctzC0EGLmbotOwSqbWpDolnBmMdBF7+ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sntech.de;
 	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=AKMgFHt8;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sNLEXdnZ;
 	arc=none smtp.remote-ip=185.11.138.130
 Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D067C606A330;
-	Tue,  8 Dec 2026 00:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D067C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DEC606A31D;
+	Tue,  8 Dec 2026 00:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05DEC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=AKMgFHt8
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=sNLEXdnZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=g4BpRsCrCCl0fKezMXaFKbOYDGd+MCQs0L3GMPx4BnE=; b=AKMgFHt8WA6JZjMZ0/Wkz/1tq4
-	MH9nmTHRx6Z250Grx8JDc91lw/zHwAsrzvtOT3pK4dnHFy5rcFXG+nVwFpr7l9qLuWPZLfkmrta70
-	mhrrGMIUMaQ8/tXJ5SOz7FwhZkQ14deuqSCM7JZ8Qjj3iu4tJHaKhMhwWVmpGWohMmWE6w89pwbbe
-	PhGp9VCyYudF6ywN4rJGsHMjw0y7o/cxP8LAgkmPT/JHE9nJLO3C/NaLh+nc1KdSotrhTg0XonXdX
-	l3wkuq29zVEulyoMbJ3LMTtRPmtywpqTPsc0lMN4igyzEPr1GpbZIsWDeWFKkKRVfAoUXddR/CXOG
-	ti1RUdmA==;
+	bh=GxVGvByBarZxtot3woRgVY85P+QoSeX7AgWStkNZixA=; b=sNLEXdnZa5UnINt4lWAGY9I/NW
+	5JG5dGF6mD60IEa1F9zo7OE0jnEvLVXTTWmtIepay+p4UiIwaaDdDNO4ug2MurxAGnf1jw/Sgqobw
+	6JRXU55YiarXxvTV/uNjxublR05JWgBWnOfPXD+wBdd/DObEfJ8L3dm8J7lmjhMUPeKBoY7P65hSZ
+	FSOgMjD+aGc6EAociWZ9hD7SwPjRCk488rSfI0T2mso/oeuexzoxC9KI8MqUoPuPrfFmvsNCdXsmX
+	1lwBvwZL2mQcnYSU0V90yQ95sNalbU19B6OAJvLtSIXQjkf/aNONKlPANN94k590UEiBAMYk0vwt/
+	d6DZym8w==;
 From: Heiko Stuebner <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Igor Velkov <iav@iav.lv>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card
-Date: Tue,  8 Dec 2026 00:41:28 +0100
-Message-ID: <179668688575.2247511.12668320693176394319.b4-ty@b4>
+Subject: Re: [PATCH v2] clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
+Date: Tue,  8 Dec 2026 00:41:31 +0100
+Message-ID: <179668688588.2247511.13115629835497034144.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261113-odroid-m1-sdr104-v2-1-1a1611fc4cbf@iav.lv>
-References: <20261113-odroid-m1-sdr104-v2-1-1a1611fc4cbf@iav.lv>
+In-Reply-To: <20261205083117.2603316-1-praneethb2002@gmail.com>
+References: <20261205083117.2603316-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,24 +76,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 13 Nov 2026 21:20:52 +0000, Igor Velkov wrote:
-> The SD card already switches to 1.8 V, but only SDR50 is described, and
-> clk_sdmmc0 on RK3568 is a mux without a divider: dw_mmc-rockchip asks
-> it for twice the card clock, 200 MHz for SDR50, the mux rounds down to
-> the 100 MHz parent and the card runs at 50 MHz.
-> 
-> Describe SDR104 as well. With the 150 MHz max-frequency from
-> rk356x-base.dtsi the clock comes from the 300 MHz parent and the card
-> runs at 150 MHz. Hardkernel's vendor kernel already uses sd-uhs-sdr104
-> on this board. With a SanDisk 128 GB card, direct read goes from
-> 22 MB/s to 58-64 MB/s and direct write from 20 MB/s to 47-50 MB/s.
+On Sat, 05 Dec 2026 00:31:17 -0800, Praneeth Balasubramanian wrote:
+> The rockchip,grf property of the RK3188, RK3288 and RK3368 CRU nodes is
+> optional in the DT bindings. When it is absent,
+> syscon_regmap_lookup_by_phandle() stores an error pointer in ctx->grf.
+> For rk3066-type PLLs the registration code then selects the no-rate ops.
+> Those ops still install the .enable callback.
+> rockchip_rk3066_pll_enable() calls rockchip_pll_wait_lock(), which
+> passes the error pointer to regmap_read_poll_timeout(). All in-tree DTs
+> set the property, so this needs an out-of-tree DT.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card
-      commit: ef7231fb334a1d4a0e75b1a7ad0c805df695f170
+[1/1] clk: rockchip: Do not gate rk3066 PLLs when the GRF regmap is missing
+      commit: edff9a0b85ff7e3091b52e4cd8a3c1776ff0c4c4
 
 Best regards,
 -- 
