@@ -1,112 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648218;
-	b=CLAnTJUP0qXzs5XdcgGdiKXrl01VwslqaKXvxEohOqn0URC8QNIAQa7svsKq3uqtxWnD
-	 WCfNKndRS1i87bSWru+nmu0g8ZMIuC/TxT57qX+HzrC2iBn84EpyNGwnPoJJ4ruj9+juK
-	 AOhi9TE7im1ajOH//pmCHXOu8DPHBsQbm6+OuYSc30gVdrLeTRHL8bhYl1DInIdNLR+Ac
-	 +WOJfUGo6NkZz0CaIASRAQ3K5GIb5gN8uzXrDufXxzeLMXJFX9Yl/CuyXWUpneED94j8G
-	 1DJ6qzUh2EKSOajMrVmRfQLA/AiI+Iwaj9WaX4xPGA0VxgwYhoOpbeLfZ2g8gjlLyVA==
+	t=1796648297;
+	b=2rjwziurpcSVunBwltme72hZ1Ydge6T5CMwEvzTLQ/UA0XF+Cmc2c1MRkrvqVuBu4KsA
+	 OQpuk02XnaN6XkI/GCVdw1Txz8IEnzPjG13DkfJ02eh8UJv/RM88Cm1rsby6Z5T7xaOa2
+	 JuCR7QMBflcu8SBoB6bo1DcNBCPKQzeREujRcClJoyBLQvUbwKK2XZSLyztKDr+nNKhZx
+	 Tm14ipp6Q/SGIi6WVGOnvrepmdE3ajCePa0BMv/HKmNuPTGq/OSF/4KjU8mhQhX9V/LjP
+	 8jRxaCiC8E8p7LnbuS/DgcMG4YweFGWwyUfOB7VKB3d7W0N0FhfLWjagDj4lcDaK4Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648218;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=;
-	b=FBm8KHiguSPixbnSu8w+cj1vDcdlcfDgBqz2lMWBDccQB1B3hgWcsbjidIM1IJJc7RZ5
-	 VFNF5kjAvSuZW/v6smkm7XVAC0QnWLH5zUD3W6skyfwdgeB/1TVZi8bUGXvhnJxN8872h
-	 fwo6lQiqxO4hUeUbrai0iarEvcCKcSvseujutH8g31WUnupLhOoABE7o5v+noLnDSVIx2
-	 Jbh5RTY6n1sYkUn4Bb+rbjHVPhU49OlXpEiK1Ebyn5lSUk0Z/ViXhK2GUXJmsSF++S+hG
-	 h7YpdiydPprTWn/8VBLj4oXoTb9PU2Yp62QAnaXohe7c8S8SnILOOiBJ9/O08aOvIKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648297;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KMgYmKomcOAErh/uElTBz5rzH1JSY1Pb+wVD/ZY676s=;
+	b=yK8pwnclA7IN/9tiC5G5BI36gbxV6/w9LquCXHgGDu3OWPsg/143Njoz8VXedIak0Jv3
+	 z90nnfcLWIoA7/A7AJeZ/wH8ljP3uYsp3AcGISP9oMypfe7SNXVeoAhKBwSBNzYd4KYAV
+	 TFf2qb7t4rU0QF7GgN+XhZKiQZcLC3xwBJaUjQ7cmnDS0uErGJopc0kSDPoyTl7CRo2+4
+	 /d6HwAXaFfLGHspNwraNYtXqzuDP/1Ry03tbOjhYOXxXYefJ/3nsnRaYoF1HdVh9XLxcs
+	 BxYUdjHUOl7lz9NiYNvKwPFNQB7I10RUvKjF5W1BMhdpBpcuF8bEjPd40C0OF6ExR8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BxgWVwRb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="I/0etBOk";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mjsfx+Cd;
+	arc=none smtp.remote-ip=95.215.58.123
+Received: from mta1.migadu.com (out-123.mta1.migadu.com [95.215.58.123])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245F5606A337
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 245F5606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C701606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C701606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BxgWVwRb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I/0etBOk
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AQDcT1408902
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 12:56:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=; b=BxgWVwRbxC8WZwl8
-	Thn1bYmT6YcNGqofpXDfmoS8aqlQK4SqueLJ7gYySgIpoI9gp7sRq3pKgt0z4ihz
-	TKkI5SIo0Rga6a05rO/MjcIYnLusGi+FTRbUudmU8S/26g+hd2dLghW+KWBJZGaH
-	Ir0celVKWbaqqDFUd2tJLeVjJM8vcqGrZnYUUF9M+VV/U3xvQb1ZSdXm+e/TQHyP
-	N0auEGgoMkXtuQ1+xtK6YoZJD89JiRrX7HvpoE/0vaUfFeVEX84gvLjjPWU+OjzC
-	j0fo7dJ2UeoD0Rik7Trq1lRkwzpI2axT1sgkpit46hVuK1UnRntc5nKHkCq/WVLE
-	f7angA==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvymsy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:56:57 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso5547902eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:56:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796648216; x=1797253016; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=;
-        b=I/0etBOkZDskY3Y//SgWugNTmGIArNox5cre0yB4OQn2iIdvUld+woPKLcTt3cpGOQ
-         XDgRuVenO0BP+iFoDsiEgswVKkecyoXDC3SMvGhKtiKk7G16FmHLW/5553uYVhYZpuNy
-         oQcIIbdh+UVz07SzA2Pt9n8pqKlzVI7VU67E2xQCFgnsnNxOxFJNhYMGy0jQdsyzJU94
-         9UcqwObOex5NcLsUjefgFl5APP6R1qTUzOv5cjPM1dU+1fJfhqv4N6Mctg8wBAXnzFzh
-         pEMji+HY/G0w8zjS7LPG0OC8QCIKRn9oPG/Z5PDGdQ/XxBORcTZlFrJI1rui2I6sZ5+s
-         X3kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648216; x=1797253016;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h6PSXIfflYVbShqmcGTEH2zpuc97WuWRCNSwzvaaAG4=;
-        b=pakLl3olsMY4Y/ouJsp7Ko2vjG0OVcZTkXAXRrhOuORlVLx+8gO/lMzCJByIV7w08k
-         +n5d6yTvECiwq9MlrAMZcwUptjlqnYZlU9U9P/a8udIrLKYbdDkzLWq5ab0q7ko81GT+
-         3+VOdxLTPkpAL4NnvxF4AgsOg0yOoHOEyDHModl4neZE71mNHb7n2IzFnCFxxjctRfb8
-         kumQuN27vaz94kaTTjzLb8yUmcBRSkVmLZPSVw3ierheh96qZY8ZuNhIo2w3Qvemp+n0
-         Mg9ZvhpfDjiEUEVe6V0HrZGgXe53x00d/2VsHCMTlqxuDw9OQ8rYmO/LO1ZcRFTJ6YTB
-         ymbA==
-X-Forwarded-Encrypted: i=1; AL+hErHUqG4+jvsZ30V+G2Svo8Cu5j3rbLh2ssriGrVO1Fcr3AP929Vki4da+TbxyY2WuFQGRgs1cFoXmFniEtk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhU6rWuJxGzpe4fgObkWq3027AVTVK9vGNVhsP199x9I7iJTGZ
-	qUkbDU5FfJbJoX22nnj5bt9887E86ohAJnmto3LuUgu4am8InR1BKBZe8pWLwec480aANB1K4CN
-	Fve6amtFwvHJG31cDjbdQHDbYEaHRCRuFANm6Spr+XVoZB+B+sm8yMvONxPVsNWf2sQ8=
-X-Gm-Gg: AZFdTZf+Hmymw2RJCa+UTuRCbCMe5grXSOsH2C23Jk2h6vxxMgKxm5ervZFA1zDzwoa
-	aVd6BDjlOw0vuld99FFdRmI+fHUZ0lJo1bsTr68e6gthDO2cl0dWf+xvuXUaag2XJ1rZmQNsQth
-	IicqoSjqplh7Q4Fdsvfnp8g+bd2xqCkzqmWa+Dm8amTdc/kpQOpV8tkIZpPvJTSua1bfgrTrFYf
-	aTRZsF3hpF8Xlp9hTDhnCRon5djKBEIMPEztOPTwFOSQb4+cYC9Ep5Ely7CKA65rF+f5fnQvj/g
-	wTK4+vnoBjBghSjRPL/HtQQ1+rDoCo0YpZcB68iHgaZ8XH1OU4UV8L4xpNVG52AyH03YI61bP13
-	MidwcuEE/NVhmNn2zSJan+D1osa4S+v8DncmsIyUDFtcHnvZCXKzuk/ot4N9WNvWSf0jc2PMp/d
-	MbNfvy
-X-Received: by 2002:a05:7300:a225:b0:381:a3bb:f945 with SMTP id 5a478bee46e88-3875210ab65mr10823912eec.22.1796648216006;
-        Mon, 07 Dec 2026 04:56:56 -0800 (PST)
-X-Received: by 2002:a05:7300:a225:b0:381:a3bb:f945 with SMTP id 5a478bee46e88-3875210ab65mr10823865eec.22.1796648215270;
-        Mon, 07 Dec 2026 04:56:55 -0800 (PST)
-Received: from [10.204.101.12] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm37930926eec.17.2026.12.07.04.56.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:56:54 -0800 (PST)
-Message-ID: <13f6cdc4-5134-49b3-8093-1dfd649047e9@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 18:26:44 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mjsfx+Cd
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oQoBgRejoxvubqXYSyuirJ44JYJVcBQeC5W+ksGiDjc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796648294; v=1; x=1797253094;
+ b=Mjsfx+CdNZWChohiW11rRsGxHBbWvNrg8/3ifNOqpCWFxHAmrPgXNnueBXtOO4wnidFezjd3
+ 3rYnnvOYrH3a6Xw+p/FUJ83Tb/qOkChMWJOPO6icUePHKK0PqTq/pBePILP6BslODhtrwVnCY/k
+ ecwrwCPJ/GjobVhxtDPsXowE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 39ef495c8e4b2104;
+	Mon, 07 Dec 2026 12:58:13 +0000
+X-Mizu-Trace-ID: 39ef495c8e4b2104
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b52d9a07-0781-4d8a-a849-2654abd11b5d@linux.dev>
+Date: Mon, 7 Dec 2026 20:57:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,242 +59,282 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/4] iommu/of: Add support for "iommu-ranges" on a
- device node
-To: Will Deacon <will@kernel.org>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Vasant Hegde <vasant.hegde@amd.com>,
-        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        David Woodhouse <dwmw2@infradead.org>,
-        Lu Baolu <baolu.lu@linux.intel.com>,
-        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
-        Eric Auger <eric.auger@redhat.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Joerg Roedel
- <jroedel@suse.de>,
-        Srinath Mannam <srinath.mannam@broadcom.com>,
-        Oza Pawandeep <quic_poza@quicinc.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
-        linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
-        devicetree@vger.kernel.org, kvm@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
- <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
- <axLKw7wKrpuBUx4A@willie-the-truck>
-Content-Language: en-US
-From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-In-Reply-To: <axLKw7wKrpuBUx4A@willie-the-truck>
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Weijie Yuan <wy@wyuan.org>
+Cc: Boqun Feng <boqun@kernel.org>, alexs@kernel.org, si.yanteng@linux.dev,
+ dzm91@hust.edu.cn, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, paulmck@kernel.org, linux-doc@vger.kernel.org,
+ rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+ <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev> <axZaronCRlHyYms3@wyuan.org>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <axZaronCRlHyYms3@wyuan.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: AANW1ZMhqlr-qV6Elx9aIbLNoZkdaY-G
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX5agv1a2xU6AG
- bInckxvrEDX3jE7qwI+vvQZ6ycwSfkfgGJQznfLCnpRfc7y9fq+8a86H4frNKaIofdKXB6HybL1
- ZVgkOBAwY8FwW7PdBorNX82/FDzt+kk+CKZP4pbT2ey/5c1xOOxMlFERoj+fVTxGdM91PssHiFJ
- ymkQbGhK4VXiKIgrujqP5G1YI/yLSJOfPrQbORUh+5T7DJuCrMhS0QuJDierZdb8ufjRyeHSesS
- 5D2G72IiXuSI6ORUvwWHc0frGgJaRz4Uv+9sYb3YmN4eEXc9uu/qjIZW+nye6SPa81andw3pOvM
- VGVvvF1NH1yZrHLb5Jn+nu7hM2OLPezfgDmt6DwsnaAHrF4yDVmYY8Ce7WFvpdmC62Y5bQEEb4E
- Vx9q34dPcCuQIF4KJqKOY/Laujn0BRd6rXfuda6AF6Y6lflIHzXz8qIV60WLa1ktcYHPC3VB9FZ
- jFYW0jRwo4aLvduX3Qg==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b16ad19 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=2Jkhp5sGFY-Eil9ERPMA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: AANW1ZMhqlr-qV6Elx9aIbLNoZkdaY-G
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX39cL4bd8YtLz
- 1lglU4b1+IVcVoS6sJC8R/790OQSsmlMHPfQ3LqQupg0sJ6eo3xaUMi7iXSigrdkItvCLzDZ6vo
- HRdc6XKqzUJrFLh4645+7YnrXHks0Q8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070041
+Content-Transfer-Encoding: 8bit
 
-Hi Will,
 
-On 12/4/2026 7:44 PM, Will Deacon wrote:
-> On Fri, Nov 20, 2026 at 04:05:16PM +0530, Vikash Garodia wrote:
->> Reserving an IOVA address using "iommu-addresses" requires it to be
->> placed in the reserved-memory node. But when "iommu-addresses" is the
->> only property being described and there is no backing "reg" (i.e. no
->> actual reserved system memory), it does not really belong under
->> /reserved-memory. A device IOVA range is specific to its own address
->> space, and does not describe the system physical memory to make it
->> qualify under reserved-memory. Given this, place "iommu-addresses"
->> inside reserved-memory only when it is paired with a "reg", otherwise,
->> define it within the device own node. It was discussed here:
->> https://lore.kernel.org/all/662f7093-fb0a-4564-9ca0-98e03e68ba9a@kernel.org
-> 
-> nit: Move this to a Link: tag
-> 
 
-Sure
-
->> Existing "iommu-addresses" property expects a phandle, which does
->> not make sense when the property is defined within the device node.
->> "iommu-ranges" was introduced to specify the device specific IOVA ranges
->> when there is no backing "reg".
+On 12/7/2026 3:05 PM, Weijie Yuan wrote:
+> On Mon, Dec 07, 2026 at 01:29:43PM +0800, Bruce Song wrote:
 >>
->> Suggested-by: Rob Herring <robh@kernel.org>
->> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
->> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
->> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
->> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
->> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
->> ---
->>   drivers/iommu/of_iommu.c | 107 +++++++++++++++++++++++++++++++++++++++++++++++
->>   1 file changed, 107 insertions(+)
 >>
->> diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
->> index 6675fc900e6c2d55b34c61dc9effaeb48e24f18f..2ee5490ba3572cd9f2d2b7655cbe93055ac87d03 100644
->> --- a/drivers/iommu/of_iommu.c
->> +++ b/drivers/iommu/of_iommu.c
->> @@ -190,6 +190,111 @@ iommu_resv_region_get_type(struct device *dev,
->>   	return IOMMU_RESV_RESERVED;
->>   }
->>   
->> +/**
->> + * of_iommu_derive_resv_regions - derive reserved regions which
->> + *                                are outside of iommu-ranges
->> + * @dev: device for which to get reserved regions
->> + * @list: reserved region list
->> + *
->> + * A device can describe its own usable IOVA ranges directly on its node
->> + * via "iommu-ranges". Everything not under those ranges is derived
->> + * as a reserved region so the IOMMU allocator won't use it. Entries may
->> + * appear in any order in the property.
->> + */
->> +static void of_iommu_derive_resv_regions(struct device *dev, struct list_head *list)
->> +{
->> +	struct of_iommu_range {
->> +		struct list_head node;
->> +		phys_addr_t start;
->> +		phys_addr_t end;
->> +	} *pos, *new, *next_range;
->> +	int size, prot = IOMMU_READ | IOMMU_WRITE;
->> +	struct iommu_resv_region *region;
->> +	const __be32 *maps, *end;
->> +	struct list_head *prev;
->> +	phys_addr_t next = 0;
->> +	LIST_HEAD(ranges);
->> +
->> +	maps = of_get_property(dev->of_node, "iommu-ranges", &size);
->> +	if (!maps)
->> +		return;
->> +
->> +	end = maps + size / sizeof(__be32);
->> +
->> +	while (maps < end) {
->> +		phys_addr_t iova, iova_end;
+>> On 12/5/2026 1:41 AM, Boqun Feng wrote:
+>>> On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
+>>>> From: Xiongwei Song <xiongwei.song@linux.dev>
+>>>>
+>>>> Translate .../RCU/whatisRCU.rst into Chinese.
+>>>>
+>>>> Update the translation through commit b3eb16109ae1
+>>>> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
+>>>>
+>>>> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+>>>
+>>> Thanks for the patch! A few comments below
+>>>
+>>> [...]
+>>>
+>>>> +synchronize_rcu()
+>>>> +^^^^^^^^^^^^^^^^^
+>>>> +	void synchronize_rcu(void);
+>>>> +
+>>>> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
+>>>> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
+>>>> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
+>>>> +	区执行完成。例如，考虑下面事件序列::
+>>>> +
+>>>> +	         CPU 0                  CPU 1                 CPU 2
+>>>> +	     ----------------- ------------------------- ---------------
+>>>> +	 1.  rcu_read_lock()
+>>>> +	 2.                    enters synchronize_rcu()
+>>>> +	 3.                                               rcu_read_lock()
+>>>> +	 4.  rcu_read_unlock()
+>>>> +	 5.                     exits synchronize_rcu()
+>>>> +	 6.                                              rcu_read_unlock()
+>>>> +
+>>>> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
+>>>> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
+>>>> +
+>>>> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
+>>>> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
+>>>> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
+>>>> +
+>>>> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
+>>>> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
+>>>> +	synchronize_rcu()的开销必须非常小。
+>>>> +
+>>>> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
+>>>> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
+>>>> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
+>>>> +	能极其重要的情况下非常有用。
+>>>> +
+>>>> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
+>>>
+>>> 轻易 -> 随意
+>>
+>> Pesonally, I think 轻易 is better here because "lightly" in this
+>> circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't
+>> have this meaning. Could you please share some detials of why you think 随意
+>> is proper?
 > 
-> I must say, the types and naming seem like a bit of a mess for the IOVA
-> stuff. I'll reply on the first patch, because that's really confusing
-> in this area.
+> Although I feel like there's no *that* much difference between these
+> two, I think 轻易/轻率 is slightly better, if have to choose.
 > 
->> +		resource_size_t length;
->> +
->> +		maps = of_translate_dma_region(dev->of_node, maps, &iova, &length);
->> +		if (!maps) {
->> +			dev_err(dev, "%pOF: failed to parse iommu-ranges\n",
->> +				dev->of_node);
->> +			goto exit;
->> +		}
->> +
->> +		if (!length)
->> +			continue;
->> +
->> +		iova_end = iova + length - 1;
->> +
->> +		if (iova_end < iova) {
->> +			dev_err(dev, "%pOF: iommu-ranges overflows address space\n",
->> +				dev->of_node);
->> +			goto exit;
->> +		}
->> +
->> +		prev = &ranges;
->> +		list_for_each_entry(pos, &ranges, node) {
->> +			if (pos->start > iova)
->> +				break;
->> +			prev = &pos->node;
->> +		}
->> +
->> +		new = kmalloc_obj(*new);
->> +		if (!new)
->> +			goto exit;
->> +
->> +		new->start = iova;
->> +		new->end = iova_end;
->> +		list_add(&new->node, prev);
->> +	}
->> +
->> +	if (list_empty(&ranges))
->> +		return;
->> +
->> +	if (of_dma_is_coherent(dev->of_node))
->> +		prot |= IOMMU_CACHE;
+> I read "should not be used lightly" as advice to think carefully before
+> choosing call_rcu(), especially given the point about update-rate
+> limiting in the next sentence.
 > 
-> Why do we care about 'prot' at all for IOMMU_RESV_RESERVED regions? This
-> is just about the IOVA allocation, so I think we should just pass 0 for
-> the prot.
+>>>> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
+>>>> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
+>>>> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
+>>>> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
+>>>> +
+>>>> +rcu_assign_pointer()
+>>>> +^^^^^^^^^^^^^^^^^^^^
+>>>> +	void rcu_assign_pointer(p, typeof(p) v);
+>>>> +
+>>>> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
+>>>> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
+>>>> +	呢？）
+>>>> +
+>>>> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
+>>>> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
+>>>> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
+>>>> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
+>>>> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
+>>>> +	构的加载和存储操作都是排好顺序的。
+>>>> +
+>>>> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
+>>>> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
+>>>> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
+>>>> +	原语被间接使用，比如list_add_rcu()。
+>>>> +
+>>>> +rcu_dereference()
+>>>> +^^^^^^^^^^^^^^^^^
+>>>> +	typeof(p) rcu_dereference(p);
+>>>> +
+>>>> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
+>>>> +
+>>>> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
+>>>> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
+>>>> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
+>>>> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
+>>>> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
+>>>
+>>> Instead of translating it, I would prefer keeping the English word
+>>> "volatile" here, mainly because it's a C key word and the concept is
+>>> better expressed in the formal of the key word instead of a translation.
+>>> Make sense?
+>>
+>> Ok, I will keep the English word.
 > 
+> Agreed.
+> 
+>>>> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
+>>>> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
+>>>> +
+>>>> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
+>>>> +	地变量，然后解引用这个本地变量，如下所示::
+>>>> +
+>>>> +		p = rcu_dereference(head.next);
+>>>> +		return p->data;
+>>>> +
+>>>> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
+>>>> +
+>>>> +		return rcu_dereference(head.next)->data;
+>>>> +
+>>>> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
+>>>> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
+>>>> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
+>>>> +	开销。
+>>>> +
+>>>> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
+>>>> +	例如，下面的用法是不合法的::
+>>>> +
+>>>> +		rcu_read_lock();
+>>>> +		p = rcu_dereference(head.next);
+>>>> +		rcu_read_unlock();
+>>>> +		x = p->address; /* BUG!!! */
+>>>> +		rcu_read_lock();
+>>>> +		y = p->data;	/* BUG!!! */
+>>>> +		rcu_read_unlock();
+>>>> +
+>>>> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
+>>>> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
+>>>> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
+>>>> +
+>>>> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
+>>>> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
+>>>> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
+>>>> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
+>>>> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
+>>>> +
+>>>> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
+>>>> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
+>>>> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
+>>>> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
+>>>> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
+>>>> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
+>>>> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
+>>>> +	注释以获取更多的细节和使用样例。
+>>>> +
+>>>> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
+>>>> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
+>>>> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
+>>>> +	界区之外调用，并且没有mylock的保护下发出警告。
+>>>> +
+>>>> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
+>>>> +::
+>>>> +
+>>>> +
+>>>> +	    rcu_assign_pointer()
+>>>> +	                            +--------+
+>>>> +	    +---------------------->| reader |---------+
+>>>> +	    |                       +--------+         |
+>>>> +	    |                           |              |
+>>>> +	    |                           |              | Protect:
+>>>> +	    |                           |              | rcu_read_lock()
+>>>> +	    |                           |              | rcu_read_unlock()
+>>>> +	    |        rcu_dereference()  |              |
+>>>> +	    +---------+                 |              |
+>>>> +	    | updater |<----------------+              |
+>>>> +	    +---------+                                V
+>>>> +	    |                                    +-----------+
+>>>> +	    +----------------------------------->| reclaimer |
+>>>> +	                                         +-----------+
+>>>> +	      Defer:
+>>>> +	      synchronize_rcu() & call_rcu()
+>>>> +
+>>>> +
+>>>> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
+>>>> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
+>>>> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
+>>>> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
+>>>> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
+>>>> +针存储和加载传递空间变化。
+>>>> +
+>>>> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
+>>>> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
+>>>> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
+>>>> +
+>>>> +a.	rcu_read_lock() / rcu_read_unlock()
+>>>> +	rcu_dereference()
+>>>> +
+>>>> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
+>>>> +	local_bh_disable() / local_bh_enable()
+>>>> +	rcu_dereference_bh()
+>>>> +
+>>>> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
+>>>> +	preempt_disable() / preempt_enable()
+>>>> +	local_irq_save() / local_irq_restore()
+>>>> +	硬中断入口 / 硬中断出口
+>>>> +	NMI入口 / NMI出口
+>>>> +	rcu_dereference_sched()
+>>>> +
+>>>> +这三种模式使用场景如下：
+>>>> +
+>>>> +a.	RCU应用于通常的数据结构。
+>>>> +
+>>>> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
+>>>> +
+>>>> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
+>>>> +
+>>>> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
+>>>> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
+>>>
+>>> Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
+>>> their English form.
+>>
+>> I will keep the Enlgish form. To be honest, I was not sure which form was
+>> better.
+> 
+> Agreed.
+> 
+> By the way, please remove the following part below while at it, see
+> commit 644fa4ac4115 ("docs/zh_CN: remove Translator field in header
+> template") as per guidance from Jon Corbet.
 
-Ack, you're right that prot has no effect here, can be replaced with 0.
+Thank you for sharing this. But I can't find the commit number from 
+upstream, am I missing somthing?
 
->> +	list_for_each_entry_safe(pos, next_range, &ranges, node) {
->> +		if (pos->start > next) {
->> +			region = iommu_alloc_resv_region(next, pos->start - next, prot,
->> +							 IOMMU_RESV_RESERVED, GFP_KERNEL);
->> +			if (region)
->> +				list_add_tail(&region->list, list);
->> +		}
->> +
->> +		if (pos->end >= PHYS_ADDR_MAX - 1)
->> +			goto exit;
->> +
->> +		if (pos->end >= next)
->> +			next = pos->end + 1;
->> +
->> +		list_del(&pos->node);
->> +		kfree(pos);
->> +	}
->> +
->> +	region = iommu_alloc_resv_region(next, PHYS_ADDR_MAX - next,
->> +					 prot, IOMMU_RESV_RESERVED, GFP_KERNEL);
->> +	if (region)
->> +		list_add_tail(&region->list, list);
 > 
-> Does the list of regions ever get checked for consistency? For example,
-> if we have overlapping regions, or if somebody tries to reserve the
-> MSI_IOVA_BASE etc?
+> | +:翻译:
+> | +
+> | + 宋雄微 Xiongwei Song <xiongwei.song@linux.dev>
+> | +
+> | +:校译:
 > 
+> And it seems that Sashiko has a few comments. Although I only took a
+> quick look, it doesn't seem to be any major issue. So maybe we could
+> just ignore..
+> 
+> https://sashiko.dev/#/patchset/20261126132802.6627-1-xiongwei.song%40linux.dev
 
-There is no explicit validation of the per-device list, but overlaps
-are already handled safely. The "iommu-ranges" entries are sorted by 
-start address, and each reserved region is the gap between the end of 
-the ranges covered so far ("next") and the start of the next range. If 
-two "iommu-ranges" entries overlap or nest, the pos->end >= next check 
-just merges them, so no region is created for that gap.
-
-On MSI_IOVA_BASE: a derived IOMMU_RESV_RESERVED region that covers the
-SW_MSI window doesn't break MSI. The reservation only takes IOVA space
-away from the allocator. In every path, the MSI doorbell is mapped 
-directly with iommu_map(), not through that allocator.
+Yes, looks not so important comments in it. I will ignore.
 
 Regards,
-Vikash
+Xiongwei
 
-> Will
 
