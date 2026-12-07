@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796667614;
-	b=rXpVS27RFBwHckkTUXCYyY47TsJvAKaik42hGtuCdQLD/yy/zr46TJy+rG7I9oIUq9hc
-	 yxcS+h29Yp+XW0NtWCMN3BvCUnoIwy5+qAFhlOl/AOyH6BRIEkRlIpGJtSk4drbqn2H/r
-	 n9oPdjSXLDLn2GNUeMA21ojsfHLwm8od8TRER7L6Qp2iKdaCy2mRWvxWT/R1Z0sjNW85i
-	 2dFLbnaQ+erauCCdLBFo3iGhwET7AW+apvL/tkUBbrNKlfnK5yZT6/f9/Oi7nupvb7PjT
-	 iL/mL0v5+G0CMJhFdjGVqxoulw5d9ie9z40R04ASURokNWzCkjBH83b5Fpj7/lJsvDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667614;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796667680;
+	b=5UTgL3ZfGnUCLOWHs1CqwNFXIQcBmuPWvelPIozBds2KBPLtNVUfSEdDzlBrQM0OpnoD
+	 EcXyJjTCuvw9E2ag1jvFAj/+IDdxtCImAYM1goK8rUlFQeZTfBsGMHBfVrFD5Mpzc3mDP
+	 xeRvgY+cqs2jw9Uvx1qTobaoP9kk3KScaYpXkCo6Ll2HV8D1Bn+eaPDe7QrkScuWLUe3h
+	 P0NnNyvHNBd4+OAtYLjy2mzz1dCMu+3dGh/H7a3Gpzuo93MnzGChj+zYOE1+XDKt+wviy
+	 s++0uMfeYDcmJKFaLRT7DmeQ3sIV9Rq/DZnf3313mK0/5f3QTEufFofVcrOL86juAAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0uNbLYzKK4HzCxaTIwvkHFuS4EE/Ti0KvfUCvvPDwPk=;
-	b=Rug6ph/X5OacSAo0LBKblbVxWcttWD8DkgLjv6M9jBuUEde22qcihp/9ZYiPSRbaixg5
-	 Z/gHMJl00fyjHFzAtHo7grd1xYx540u7N57LFw9+ZLT4VpFhSVzN7NSz23OpPoXupi22G
-	 MJvHt7QhEhrSTJRgbeGrp76Jk4zddtIjaSlmEN4W3Jq96fuVZ317SsonrXHa4Ea4DRgCU
-	 D+5KdC9p6/4jyghLYBcXED95kyYW8cGN47M2qgiPcCrF1HVXdVw/DZGjJY6dSnznx0Rpt
-	 gISgk0OX2RUhbilQHyMLEvi77St2X+gnDKKkCx3KnspTUbyUUIhnYGvGHJrJXWgvEVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
+	b=Ozug/RxpF6nDwohtnA7u5o5LgAKQ9N1JXbKIeW3/gSUTyrpRydmt+lhdiX05GKrWWfQv
+	 XKywvoMkcSWBAcXi/NDGwvdNHWHneT3biGrEIwvFohqzWn5gwum3MfTYexPKpqKoy8ug3
+	 UPVhxx/jy2K/OsdztpdZCm6UaNwDftafVZEy1JMbsTyXJEb5u1rkniCDhOaMvd2oD+NlD
+	 nDoEOvNKSfpH+VkSATqBpYhJ557HCWMnyaEuEqDvfVRK0ASpeQKBpDNkykBYxKoJS5Vo2
+	 Piu/cJ/JtFd91T+BSRBL+gkfF3IfyakSCQk0PeTzEtnxCwlAtYEJ54uHu6p/AzceEWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJLZV6k9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XnN3eYOi;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E84B606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E84B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDDC606A330
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDDC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJLZV6k9
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so2085725a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:20:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796667613; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qjuxKhN2ypqNHS6j6xFi9Xhg0yuxWOhigrCodnL/lf3il/pMgpoCJsen2xwnCplf6m
-         5ADWQMxrNm9X1qWrmQfNo2gJHpviuA4xU4MIV8NQNit3ckrS/AUBTcsrsf8KDaBIJepd
-         43wvKmmTNOkR67gUV9U4HSYPTU7QTDLhOpDYU4MS2y/ZPn6WW4IiCiMl5rp5pcnvzVF/
-         jiB6iyswLcZW7mJ9ObLRtEpIY4dFoAKkcGBx9TpG8CY1EWCiCFd4qBnvhxVGlGN+9L/N
-         1AD3YcSTVTRQHrX38QjfpWR6od7LwwPrwJM95+bJTE0Ps+VlX4K4V604+hVt7dLltcKR
-         Q52g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0uNbLYzKK4HzCxaTIwvkHFuS4EE/Ti0KvfUCvvPDwPk=;
-        fh=13MZZChKqfIeC0V1mPIxrhOocYUGSYjBEnErrS6w5To=;
-        b=BH674SWApHf7r+71Z4bgrgVJ4n+xxRvGovJJeTR7WsgTXlGOHlAKXJ79ok3oJIY5bY
-         DCLQ3YUssrUyAPYzAB8RKcPjAkomDdn0ODGVWJUV88Z78NHIqQ/xtffSqUepE04UKM1Z
-         QlA7Jly5cHjWcZrugttM/vTF/ygXAfBLtx3s/zJ444OhIcBjDdLVIXSpYU7l2g80Q0a2
-         hdBT0JzysZgZ87gIjNrsI8xMejsDDLUh25UR+YlCeRVfp0P/4lPRyRlGRA7S3f4f5Qt8
-         SB7Flx4U/+NeIv/rM+mnTvdLypB6a9EcJGIuVml4SupCwaQGYdDHLxaW793Y9SznWQzB
-         akeQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XnN3eYOi
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so4746273a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:21:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796667613; x=1797272413; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796667679; x=1797272479; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=0uNbLYzKK4HzCxaTIwvkHFuS4EE/Ti0KvfUCvvPDwPk=;
-        b=OJLZV6k9iopAUN6VsYa7O1XsjpKj8iSXXGeiriXrlL6fajjrQYFGXX7R8tBPJynqYo
-         e4ZVuZ6210e8aBYAStMO5VtHHYuPajHmcU0SQd8Ru+QCUofCPHocQWQkzj3mgr3N/skr
-         jOyIGAEFcmn8T0WyMRPlbWdZutphyrCoIRYuqHkFA01EnGXz6lgV5MlzRZcRoUeFKotx
-         wYqrla61SOYvIPXEMv/C1xTUWj2dsicPUX5gMlHxGTWOO2M2CTHk930jEIHiimADYLB1
-         YBHHmM/mYSRNxA3kl4fIz6RNEa9DGa6ryQ6XcLtQqp8lBo0USdR5HqkAX8EXT1B77v8m
-         SoiA==
+        bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
+        b=XnN3eYOifZTvYMZrF+QR88RL4prYNimQHUQp7dSR9Q7SfdQpnWxqHbMr9D7u4C/6IF
+         s8FvcwwhTmUieXzUunr1FlDDMqONiTeQH3QjSOYDaFGO43AMeERF0VfrKk1M/eyMNQN0
+         TNichWiHCI6qI3CISbcyBfL1kahvsAAGfBnVlY3pW+Nm4XOt13uKj75gVq2UQtNxbmJQ
+         m5uqxTEFDes5f7cSaX1GkkBTTHATgKR/yEFiUTMd9LOng0j7M6y0aZp984k1r6c14Cav
+         rK5oF66AaJO2SVOxNa5PSmDVTSlPub4lgBdkuyxHNrNY+VMvpBA6iMBWj2kM4JPHwW8n
+         91LA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667613; x=1797272413;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796667679; x=1797272479;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0uNbLYzKK4HzCxaTIwvkHFuS4EE/Ti0KvfUCvvPDwPk=;
-        b=NJWpvxItzRdnHiRAvpm4KQ6JTcCfUBf4ofaz0goGoCcpUcOesNf8fwZ4/LM9vLW7xZ
-         NYeafmTZ8P309ZCq04doa2FxOn26/dJS5nKjbHSi+kuPUGQHCU6n9vEXpxwhSXM/Ww6/
-         4gUZEUeDcXyoNjYTBZvfzsq+BcOdvfwiRUPiMNJDCIObZ0KusMcQ2AsNL48JwuKG6+zV
-         5ggfCg2vZOS4tezC+FdYfSDbxtxuK6H4JVd4dGbyp07l9T6iy8aqSRTHd7/ximhEgsxI
-         1UaPTEjIqI09nMlrrMF99J8WFlHiC6KVmDzR0xx2IR970bnblg3S5WRQ4xhJDbPx72Tl
-         hy0w==
-X-Forwarded-Encrypted: i=1; AL+hErERCfmY3bGYTSMUL7g5HLFuPj/XvsAUY824ah/O9OevlzEczRgoKwgZOkR2LwxIUq+Fc/ZlJqSSrfGckHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFn6nwyFw0v812eJVA+4ZiSaYGKpV1VnDP9fR+ftNljr4Df/mlv
-	gT/lMyXZTBsUbH/OVir9JybMpxs1nrT+CICzY6Ju8Ulyrm6VVOmGdyqoQSSucSol7iO/BWAroCT
-	dj3HAQ80pFifuVrHIAf4xQwUUUmagC8g=
-X-Gm-Gg: AZFdTZcNqMxPcDU/mqPKhpAhqhaWZbXjLrGuwNQWEKJ6O2s2gEbC/chhJoDCASr0j1w
-	UiYfnfM00FJhM+wxpmY5KF9TzNiLCF4sulHAHaxOEH2TUGxJouuD8bqKpG0r/rWIF9YUiA4AbYw
-	SQBcZbsqSRKOG3yF5XftpDfvAr35EQLlxoyRh8Skbw0zM6i3nDy8vH5lQk/72GRTT8hcag6SLsO
-	oKvTwz4/xdGQg3YxURRORoFj11TlmmVLj09MGEqzvkOOGZnygdA7SZaeLY1J9z1ajjsjcUvUSaS
-	k4D7itFu6o8npKuuzvvEVD2tuuKU+81smld6VJrUy7IggJyKh5J1N45LNroBtgsoI2/5idoVW6B
-	G+bhV4BOhnrOUgL+UWPrwGaO9mHsDhVzwVTmwQgi3uzfCWYpjTGHVAuWNfof/h6adnFKib1ZQIy
-	qJZYSNb4eXvu5o
-X-Received: by 2002:a17:90b:4c4b:b0:3b5:7d1d:8847 with SMTP id
- 98e67ed59e1d1-3b5e0699794mr9924827a91.52.1796667613379; Mon, 07 Dec 2026
- 10:20:13 -0800 (PST)
+        bh=4O3OJA0nBbUKA5hCJahsNBVisrpjyt6TeSG9T6BscEY=;
+        b=DG7es61tEJWtqZy5JH7K24Ur73phXnt0NEJ5YVzYUyoDKNJPsgxzooj2GkZJFi0iI9
+         881sRiJmoTz5c8WzrNo9syxnOgPnWGB6cVnM6p//CqrCzNdZjj3mgTY5cyDJVwvsnwkT
+         0RuQEpEard5FH4eJDk08iajLfbrE1qKnzv1K4j2r6ZGpPaSdAPd2dYNma/bki4VvYUaG
+         QPV5AZrNTaKj+C9f7rZooCyK+sKVS52TQ8WWRTwLK1OcjjC04Xbqd1dBraG8sqW60taY
+         zAbZtLmEDthPs5H2IuGyuJaf2+G+z/12XKDpRCCxsUXH2yZr+xOMBcEb+8aiky2siHwM
+         S0Ug==
+X-Forwarded-Encrypted: i=1; AL+hErFx1jo4DivAHHAWb21ldoPbrjFetrUx+0QBZW1pqkWNxsT4gz7072c3oHTHtivgy16bzPP9m6BAUOv9QK4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0z8IE0dYEQGMAJWZbLzxhWCuAxbhIXy/oiFxapp5BkB+qCExq
+	fplkHMx7mmLcyW6iw1mhfMpd5bCW7LhaWUFyX54lmf2BRbWdvKxPkQa2
+X-Gm-Gg: AZFdTZe9fJhfZbM4jGm/2Lu4n0E1pumnpPqiR3N9GQ2wMV/UIomNtq5RNXL3E73uxsB
+	nqCYQ7fZ67oOYRfWNEk3+LfHojMoek/bqSrNAyuIUeRb65n97S5nfGMF5CLXC4JmkwKugDTJxSI
+	kEcpQnMCrSfUjbHwSP81SXRJFPtOw63U+u8j4/CsDxtZ2KUQqAMSwBO+mTTejqmcaZw/4W9B6Ne
+	B9MaDWUKRsYPp2lD5PuGmy1ZW+tMwKCnIGkYPYLM6wQKafQX5hoM1j62NaTy9DTT5iGYOTe/5Hc
+	6nyl3s9x1gmrK8FAw51BQ+yECwHzNEgS+c2bEy+o96Xu/PCRw4ubOB76+jGRhgj0WpPYLt2QPzy
+	9KLaCyYfYIacHCNAlhufLvXEJUIhn2LAeTZQTUcbUNW9sqrzIVc8Ey4aQBBQnqN4e8SoFbEhphH
+	FKxCAmC5L6iP2fAkcDa868L8VVEkP5w6zg3Z0NP9sgoU/ZgrGRjpClPYA36AWMbY0SmYD8Xmgls
+	Y1NCTiQVt7oVYdxOzYAb5XAytSjuyYhyO+5f0UcizQNJ3auYmoxTuZ22JQzv8CKnsWYukAWmzSW
+	B8HH5zlCrRBzTw==
+X-Received: by 2002:a05:6402:4506:b0:6ba:b340:4d1 with SMTP id 4fb4d7f45d1cf-6bcc115d117mr6807696a12.21.1796667678780;
+        Mon, 07 Dec 2026 10:21:18 -0800 (PST)
+Received: from milan ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb4461sm3565077a12.3.2026.12.07.10.21.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:21:18 -0800 (PST)
+From: Uladzislau Rezki <urezki@gmail.com>
+X-Google-Original-From: Uladzislau Rezki <urezki@milan>
+Date: Mon, 7 Dec 2026 19:21:15 +0100
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
+Message-ID: <axb5G37Z7B0L57mi@milan>
+References: <20261201173727.90526-1-urezki@gmail.com>
+ <axYhGg6Op8nFoO9q@fedora>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,48 +100,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129234207.138115-1-pmazzini@gmail.com> <20261129234207.138115-3-pmazzini@gmail.com>
- <20261205014712.44844-1-pmazzini@gmail.com> <1ff26cb3-f0a6-4adc-b7ba-c8cf32c6291c@sirena.org.uk>
- <CAAxh=juJdDXqv+Ta5yWTEyoZOsu23RPQm-zVSZn8NHEE2rUfBA@mail.gmail.com> <2fd9baf3-af58-4c9d-b904-55307b74f767@sirena.org.uk>
-In-Reply-To: <2fd9baf3-af58-4c9d-b904-55307b74f767@sirena.org.uk>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Mon, 7 Dec 2026 18:20:02 +0000
-X-Gm-Features: Aa3M54qc-ORreFIpUUrvgZMRr9NUvb5_Neql7B79VkjwEACVejePhMJjPnWGy4M
-Message-ID: <CAAxh=ju9S4J_1DJgOBuk7yX4_M1vbV2XayLixb2p9=vsDk7xYQ@mail.gmail.com>
-Subject: Re: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD option
-To: Mark Brown <broonie@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Alistair Francis <alistair@alistair23.me>, Andreas Kemnade <andreas@kemnade.info>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axYhGg6Op8nFoO9q@fedora>
 
-On Mon, Dec 07, 2026 at 02:10:31PM +0000, Mark Brown wrote:
-> That's
->
->    hwmon: sy7636a: read the temperature only while the rails are on
->
-> Why would I take a hwmon patch?  I have no idea why I'm even CCed on
-> this series.
+On Mon, Dec 07, 2026 at 10:59:38AM +0800, Baoquan He wrote:
+> On 12/01/26 at 06:37pm, Uladzislau Rezki (Sony) wrote:
+> > vmalloc() is not allowed to be invoked from the NMI,
+> > hard-irq and softirq contexts because doing so may
+> > deadlock on internal locks.
+> > 
+> > Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
+> > on BH disabled context") replaced the deprecated in_interrupt()
+> > macro with explicit in_nmi() and in_hardirq() checks, but
+> > unintentionally dropped the softirq context check.
+> > 
+> > Example:
+> > 
+> > <snip>
+> > vzalloc() in a task
+> >  spin_lock(&vn->busy.lock)
+> >   <------ Hard irq
+> >    irq_exit()
+> >     process softirq on the same CPU
+> >      vmalloc()
+> >       spin_lock(&vn->busy.lock)
+> >        spins forever
+> > <snip>
+> > 
+> > Restore the original context restriction including BH-disabled
+> > task context.
+> > 
+> > Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
+> > invalid callers are reported without triggering a BUG.
+> > 
+> > Cc: David Hildenbrand (Arm) <david@kernel.org>
+> > Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
+> > Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> > ---
+> >  mm/vmalloc.c | 7 ++++++-
+> >  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+> 
+Thank you!
 
-It depends on 5f828ac25ef9 ("regulator: sy7636a: bind to the I2C
-device directly") in your for-7.5, so Guenter acked it for your tree.
-Otherwise I'll send it to Guenter after 7.5-rc1.
-
-On Mon, Dec 7, 2026 at 2:10=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> On Mon, Dec 07, 2026 at 01:23:43PM +0000, Pablo Mazzini wrote:
-> > On Mon, Dec 07, 2026 at 12:15:54PM +0000, Mark Brown wrote:
-> > > defconfig updates generally go through the SoC tree.
->
-> > Ok, I'll resend 2/2 for the i.MX tree after 7.5-rc1. Could you take
-> > 1/2?
->
-> That's
->
->    hwmon: sy7636a: read the temperature only while the rails are on
->
-> Why would I take a hwmon patch?  I have no idea why I'm even CCed on
-> this series.
+--
+Uladzislau Rezki
