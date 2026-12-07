@@ -1,64 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796604239;
-	b=SCbFy/WYwmxhdcfh09ct35t0OOr43XtsebHhLSyl9kMKkdQkmoyj4KvG5Q59+fmDsrRy
-	 2LbRs4sNbQAYMxUtNDtq/jknIzrnicmxET3DxAwqUcKABY+OiCBtcnaWU8HmYcqRX7uNd
-	 Bko3nkcUFawnWxVbv6XTT3v9q6veGfpFWbQDAYClRQ4EVfMu8HqBTzLTCMwq41B8Gwfs+
-	 +v3KrmE2lL5xaQ/5yNLhlf2oeMVlwaIJpWyRz5Er1YHycQvEa7AdvQza/wVBbdLu4ZEmq
-	 Og8/9e5hfSDf1Lk1XTzC3AcRo+UNg8dt9qgRk/Rwmxvoy6kra8csLA+lPmCbd5ACQ3A==
+	t=1796604552;
+	b=l6mWnaaVeLeBUEOOxw/jdV8jHLfAShvS+U5rn/Sm0gCYinPCW+9INEkvIXapeSJvX4p2
+	 BbdKvaAGN5PuyovFYs5lh9pRKwXYWUL8VLf2foalyQXnTqtDkWhiwwvkwxyN8HOwjv+K7
+	 JbBZQ0LT5fc3cQrCdhpbuFL+Cye3qtw2Wrl3Nv/I0Kw0ZsRoH0b767kMbfa58Gsqbue37
+	 hoCRq7EfaoprTl7PfVtxgu/14WkKbTpDPM31V7hBO+PPwkYz2iU8ruGG5BWP1V/WF+TVG
+	 2Cagn7ziKppywsp8cYzIlFrsoihhQ7lQ6UVI6tgoeWXOjonUUKMFThwIpIkgasmZieA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796604239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604552;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oaxKZpxSvW9BAmh/9CIm5EBGCnsl/m9jg52GRmMDNEM=;
-	b=su+KggubRq85kfM2ABG9YN/kk6BRqJqwPL/qn/c95c0Tqva39N1VtrssPkEzX2SFhuCm
-	 HuT7Nvhq83X0Tx0Cvna9FjslwN8lH6lBouNlpF1ISE2BIcptCyaVI05IrM0qij5St/rqo
-	 gVEvHhKW3UlaN5MdqGucx8XlQd0tgS94oOKyG94vZEltRuVdO6iwqGlIJ3EWdmGGCG5/X
-	 tqcvYm/LY8s0I87b4KRDEWI/okuMplLbwZwCV/0VqrEiDapUNqL16VEm3EuL/ia8XDIOR
-	 w9iBL3u89pLy7BLhp5qrtTimMMNJtYTX0yD1lIYLMsDcnH3a7wAAixu5RBRRtg1W/9w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6Y8cy9c8XH2vNLGMpgkJ6nyzxoOiKwy471N1wjuq+r4=;
+	b=NNHmxrUpL+kd7xAN11n+e/1Rt1kPfBGlCFxaJnchn2FMAKq8bQVPCfp8hZzy08RwA79K
+	 XLtRaWTMAjxUlQa+Z4Sj8xBG4S9+J3NxaS86KU0i8NwYH8fDpddlyqQID6JkHdY+he2wD
+	 aVh7KP6pQhU7n9i/IKCVKptaQXZ8JztP+eejFrEyl2tjgiq3eQW/wHgdDrCMIXKHC81Dc
+	 Yu0FKF0MaLJlGv1CbYP2mj3Ve9srU41GlKAj+aPY8BkfM+nPDupur/5wkr7mzUm3MbZii
+	 wMJWg7cH1fPt2I2F6vHS57tjxJTi/mBRMay1nuXrJADD8U4A30RMf6S7xro/kcjwR7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNKblmNj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5KDExfI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB5C606A322;
-	Mon,  7 Dec 2026 00:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65879606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNKblmNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A5C1F00A07;
-	Mon,  7 Dec 2026 00:43:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796604239;
-	bh=oaxKZpxSvW9BAmh/9CIm5EBGCnsl/m9jg52GRmMDNEM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZNKblmNjj2W43D32QcFF5e72a0THu8hJJNJFsh2eihgBTjUoNs3T/lwpomapNxZHF
-	 FxW+X6o7IKyOzUTiiKkFULX4iskRHEEXUnZ+DaC6hP1YuY8CEP0KjiQ4IcnPiRjr2f
-	 zekbaetSZ5jDBrncYgqWc1QIdrEYiQ1+660aq20Wi5pDfvT79wmF0DCaJxHHOjIHTm
-	 RJkZ9vZXaflOsYRvLsaMIxl4pN8DhJEBMUreAOQvL2NDcwrbcPdWbmrvEIP+3GH14w
-	 WRyMpbGMTEu9yr+Vq6pxUThZQf708zhNqtx3nnLndAZmsRu2twK61DrfCzWe93ptTI
-	 AkQfJJz2RkusA==
-Date: Mon, 7 Dec 2026 00:43:53 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>, Jiri Kosina
- <jikos@kernel.org>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/7] iio: magnetometer: hid-sensor-magn-3d: drop
- redundant probe error messages
-Message-ID: <20261207004353.44a38b0f@jic23-hlaptop>
-In-Reply-To: <aw2vXdjLY4UGy-8P@ashevche-desk.local>
-References: <20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com>
-	<20261127-19-oct-hid-iio-unified-print-framework-v2-3-3f476fe1a940@gmail.com>
-	<awlkzVRCTNaA4-gJ@ashevche-desk.local>
-	<6D3C4DCD-559F-4552-ABAB-C37BCB84F6AD@gmail.com>
-	<aw2vXdjLY4UGy-8P@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5KDExfI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BA7D1F0093B;
+	Mon,  7 Dec 2026 00:49:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796604551;
+	bh=6Y8cy9c8XH2vNLGMpgkJ6nyzxoOiKwy471N1wjuq+r4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d5KDExfIjNP9lr+QyLXUUWdBEh7JwKhzikDCfTwbG+k59wyCnqICgnlTZXGd6At3w
+	 wn5ZNstfHudwddLHKLSWM+g1qdpdRsgtiA2X0br41WYhOBD70HdOcqsNo9jt4i8pf+
+	 UjLVGDCFDG+8cter8KSf/YpZGzJ/xMqyitx1I220=
+Date: Mon, 7 Dec 2026 09:49:09 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Danilo Krummrich <dakr@kernel.org>, amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] drm/amdgpu: Wait for xcp sysfs kobject release on
+ fini
+Message-ID: <2026120730-canning-coyness-896c@gregkh>
+References: <20261206172242.3911853-1-irogers@google.com>
+ <20261206172242.3911853-2-irogers@google.com>
+ <2026120735-outskirts-caloric-4743@gregkh>
+ <20261207003418.550350-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,64 +60,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207003418.550350-1-irogers@google.com>
 
-On Mon, 30 Nov 2026 19:16:13 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+On Sun, Dec 06, 2026 at 04:34:18PM -0800, Ian Rogers wrote:
+> Hi Greg,
 
-> On Mon, Nov 30, 2026 at 10:34:24PM +0530, Sanjay Chitroda wrote:
-> > On 27 November 2026 4:39:01=E2=80=AFpm IST, Andy Shevchenko <andriy.she=
-vchenko@intel.com> wrote: =20
-> > >On Fri, Nov 27, 2026 at 04:03:58PM +0530, Sanjay Chitroda via B4 Relay=
- wrote: =20
->=20
-> ...
->=20
-> > >> -	if (attr_count <=3D 0) {
-> > >> -		dev_err(&pdev->dev,
-> > >> -			"failed to find any supported usage attributes in report\n");
-> > >> +	if (attr_count <=3D 0)
-> > >>  		return  -EINVAL;
-> > >> -	} =20
-> > >
-> > >What is the meaning of attr_count < 0 value? Does it hold the error co=
-de already?
-> > > =20
-> >=20
-> > attr_count is not the error code. it's incremented for each supported
-> > magnetic channel usage found in the HID report. =20
->=20
-> What is the negative meaning?
->=20
-> ...
->=20
-> > >> static int magn_3d_parse_report(struct platform_device *pdev, =20
-> > > =20
-> > >> -	if (*chan_count <=3D 0) {
-> > >> -		dev_err(&pdev->dev,
-> > >> -			"failed to find any magnetic channels setup\n");
-> > >> +	if (*chan_count <=3D 0)
-> > >>  		return -EINVAL;
-> > >> -	} =20
-> > >
-> > >Same question here. =20
-> >=20
-> > *chan_count is the number of IIO channels successfully configured from =
-the
-> > discovered HID attributes. =20
->=20
-> It doesn't answer the question.
->=20
-Hi Sanjay,
+There is no context here at all, what email client are you using that
+strips everything off?  Surely you aren't using a LLM to send email,
+right?
 
-Just a reminder that this patch hasn't been applied given these outstanding
-questions from Andy.
+Remember, some of us get 1000+ emails a day, proper context is REQUIRED.
 
-No rush, but I'm now going to assume a v3 of this one and mark it as such
-in patchwork.
-
-Thanks,
-
-Jonathan
-
+greg k-h
