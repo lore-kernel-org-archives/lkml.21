@@ -1,45 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669385;
-	b=4YIcInzfLKdENWD7csppqBDx1v2ZnU0AwZj8+sbFtDYWf3Isjm7PFImia6sbl10qHdyx
-	 D41yULR+7kGmeINlg8hyDJwGzSYi/4MDibI2joAO2AI9+2EL9W0IBnV/fg66mQMJYuo5W
-	 mx2USvCNXwd+Oj9cIkrcfmfgD3BX8WYC+cwuYphprxetlfzS5kGijIUQlGoCJnEGlDx9x
-	 H9AMBdzo5QDV/pcEpDTX/F/aS746k8q8EgJ5pd7xCLLMo9m2gBvcEPAgpfYTPykQ37Q7/
-	 Mm5Ro8f7SolQvFpZTAtAsazTRMhfiZo8u6IDCWRPP8oO/NqX3Otha04QlJB/5lBDjXQ==
+	t=1796669469;
+	b=WJ93TwvP/g01qWIDt8//xDUMW4QkkmcvW3+KvnaSogYrCvVtErXLV6khsowPL4h8iGih
+	 Bax+CXx/pLaFMN/UwtsXqvS0736w8RD5yUFfwphXGuAccg0d49gh9zPM4DDHbAPhGN5iK
+	 U+jYhLpcU2Zb6qwBa1JBU8vyCi4mohenk4JRY8xApsMwkZe60+8U2mG5cKgZdfu6691Fl
+	 puNYxQk5+t1Dt+05vT+VnvWpqfLqFprMVQKRNiY+e6NSkfMkT42SDBb25qlhoBAKG55bw
+	 WvIbGpWETgVYofs8dNo3QDafrdIjRP33ZiYbOO7d1CtC6Zx2l04MbbjMcOVQ/RD/P8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669385;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=huxT2qwxZJPAcKD+lVDDedSZIua/p9f2UhkJ5arRYu0=;
-	b=cxfhELTBU0D1U6myplAURUqFBeO2SMslUobOpEN7KvP1/VFD9j4HjwuMrXV37Q3ay0AA
-	 JuUX2JiDG+Ihu+UoQK8uRLEJZMDviqzsEehQAyZnr6VzKGDveDw1R4fnJDSRK74QIyPGz
-	 SS4majhfDqg0VdKYghgrXnRQK1zdAQqdXMAmHOOhgZZvMDTkTgyCQqo1HBY+D+BotsHE1
-	 dFmiCfst8iE+7RK3HVte8KoisGZDFZB3P8al4VecqXZwPaAaEOK0OoeUlwLGeDsNHceQQ
-	 wAfTWb4B7t0+XjQwQFX/gEBglb6Ld23gjwPZGsrqtLZk6lahDP/ja6vY+9p6v1EHo8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669469;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QXNXQ3iQ7+9jbOtkMI2PUfNy9m7QyA7f3E3XXxaC1cw=;
+	b=jdgIV/ljxqGW3pLNf+WSmGv3GnN7tfZE6nASV2ZNjHoYO8kTtOsOi+li2HWx/Tg9H/Db
+	 p6POrWMVTh/jKmmf+IaLikrYCbmSAb2mQK6CnxpX9JyOCiq9wU8JfPMW360SF0xhJvNva
+	 7B57vAwVfDQIajJnt1/QeWHRY3pDxcIAMeFsg7THndHR1HKwzAu7J2XZT0tJX4Ckf0kMv
+	 l9tqWQDFS9Z30/Sg9GkiWy9BguQ96Yiqdj/0SDrZ1rIGEDaPrGnTtwnlXsrnwodLtHR+b
+	 cF1iqXcD85DkB/4q2x9ZJZBMxYzzNjUrEW8IAPnrmW0nT3EjrsbWLYpn5icVMhRrZsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="IkbUpG2/";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnjJr7hb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1042606A31D;
-	Mon,  7 Dec 2026 18:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1042606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872FD606A330
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IkbUpG2/
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a26c7c;
-	Tue, 8 Dec 2026 02:49:40 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnjJr7hb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC791F0093B
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:51:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669469;
+	bh=QXNXQ3iQ7+9jbOtkMI2PUfNy9m7QyA7f3E3XXxaC1cw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WnjJr7hbLp2ptzF/8L2O1xDFWcADqG4NbsydjRip0IAC7vTqZObXydYHm2+oUo8YJ
+	 to1+f2DTTQ60ZDyWR7ekCpAaVvL47zr/2z5+L7iTwZiHITvkGPhGpzxYIx0mwytdHn
+	 fi55UMiB764PZuson7Phtx8iDNeGLNdPeKZrow09L474fHCycFZxqeXEnJq3gxyVpR
+	 y+7Oy7o+D8RD+HKwTMkh6GviUIJ/gCukSHJ/9K01u674iFAPzPgEkp9u9QAb3A0Vzf
+	 LAlYFdtZ5gxmpb6m9JcZRDu+t6UHuJ64MPb9M3CrEm3RRR7SUkYhDpKpH+nq73A1VN
+	 tfa7hVJEf/h6A==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so891883e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:51:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF0PQ8khnR5V86sfYZTmeliH1euWigrghjLiD5+YgxFKDTdTkCBi/3vDRStp/CKFxgLnF+mljvubnszdTE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAFKcQs6WbQ9pgoWhDxOdz+k2LSPn4Uxve+yZACfjYgrheUau3
+	Az7ivYivNxistxmQy1AkaJu1xyb2aRgOJKfnxS1sjG23VFd6KEH1ilhDLWQtMSs5dXg0JMqc91c
+	cTr5DZwf/bHWeJWwzDO1vk2LkI6m8Yes=
+X-Received: by 2002:a05:6512:124a:b0:5bf:aa60:26ac with SMTP id
+ 2adb3069b0e04-5c3861e745cmr2525144e87.67.1796669467542; Mon, 07 Dec 2026
+ 10:51:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,122 +58,130 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] media: sti: delta: set drvdata before register video device
-Message-Id: <46C5C06E-C733-4D1D-96F9-CF112F51DA1C@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:49:30 +0800
-Cc: Peter Griffin <peter.griffin@linaro.org>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251d7179103a1kunmbed6fb24125eba
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQk8eVkhNT05NGEsdTRpLH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
-	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=IkbUpG2/VuMvVZ1Ofuf/lTTwP5NkK74sUEW94PmRSsTot8rVCGkLdmW9pQNtpuE8oTMd0Jiyz0XxTxiC232hZ+QW6PSFT7uAv7RWaC8CVYmLnkO/GRZmM+Zyi8L9Hdrd5E7NiubiMWwm2f0tbPICe90ecr/h0ZYxZ+GgRClwgCk=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=huxT2qwxZJPAcKD+lVDDedSZIua/p9f2UhkJ5arRYu0=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+References: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
+ <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com> <87zeuj6edz.fsf@beagleboard.org>
+In-Reply-To: <87zeuj6edz.fsf@beagleboard.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 7 Dec 2026 19:50:55 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iWgKCiAiwan7S0E_Wr-SGQTfvmNoa1awMBwD9e1sv39Q@mail.gmail.com>
+X-Gm-Features: Aa3M54r4UuSvyIkBel-fHcfbEf3SXXm00VsEkafp2JiRlT7V3TPMgK1V1yR1sug
+Message-ID: <CAJZ5v0iWgKCiAiwan7S0E_Wr-SGQTfvmNoa1awMBwD9e1sv39Q@mail.gmail.com>
+Subject: Re: [PATCH v2] ACPI: power: Evaluate power resource _ON methods exclusively
+To: Ayush Singh <ayush@beagleboard.org>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-delta_register_device() calls video_register_device() first and only
-afterwards stores the video device in delta->vdev and calls
-video_set_drvdata(vdev, delta).
+On Sat, Dec 5, 2026 at 2:33=E2=80=AFPM Ayush Singh <ayush@beagleboard.org> =
+wrote:
+>
+> "Rafael J. Wysocki (Intel)" <rafael@kernel.org> writes:
+>
+> > On Thu, Nov 26, 2026 at 6:21=E2=80=AFPM Ayush Singh <ayush@beagleboard.=
+org> wrote:
+> >>
+> >> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive i=
+n
+> >> the second M.2 slot is frequently lost after resuming from s2idle:
+> >>
+> >>   pcieport 0000:00:02.1: broken device, retraining non-functional down=
+stream link at 2.5GT/s
+> >>   pcieport 0000:00:02.1: retraining failed
+> >>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 ms=
+ec
+> >>   nvme nvme1: Disabling device after reset failure: -19
+> >>
+> >> The _ON methods of the two M.2 slots' power resources update a clock
+> >> control register shared by both slots without any locking, and sleep i=
+n
+> >> the middle of the update. Since the root ports are resumed
+> >> asynchronously, the two methods can run concurrently, and one of them
+> >> can undo the other's change, leaving that slot's reference clock
+> >> disabled. Its link then never trains.
+> >>
+> >> The same symptom has been reported on the closely related IdeaPad Pro =
+5
+> >> 14AKP10 (83JL) [0], which likely has the same problem and should be
+> >> fixed by this as well.
+> >>
+> >> Evaluate power resource _ON methods one at a time using the
+> >> acpi_evaluate_object_exclusive() helper. With this, 20/20
+> >> s2idle cycles succeeded, versus failure within 1-2 cycles before.
+> >> Also tested in normal laptop usage for a few days.
+> >>
+> >> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+> >>
+> >> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+> >> Assisted-by: claude-opus-5-5
+> >> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+> >> ---
+> >> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
+> >> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
+> >> every s2idle resume, while the drive in the other M.2 slot (GP10) alwa=
+ys
+> >> comes back. Updating to the latest BIOS did not help, and neither did
+> >> disabling SSD power management via kernel parameters or recovering the
+> >> device from userspace.
+> >>
+> >> The "broken device, retraining non-functional downstream link at
+> >> 2.5GT/s" / "retraining failed" messages come from the Target Speed qui=
+rk
+> >> reacting to a link that cannot train at all. The actual cause is a rac=
+e
+> >> between the two slots' power resource _ON methods in firmware, which
+> >> can leave one slot's reference clock disabled, as described in the
+> >> patch. I can share the relevant AML and debug logs if useful.
+> >>
+> >> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
+> >> within 1-2 cycles without the patch. I have also done normal daily use
+> >> testing outside of synthetic suspend.
+> >>
+> >> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
+> >> the same root port [0].
+> >>
+> >> As suggested, we now use acpi_evaluate_object_exclusive
+> >> unconditionally.
+> >>
+> >> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+> >> ---
+> >> Changes in v2:
+> >> - Switch to using acpi_evaluate_object_exclusive() unconditionally
+> >> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef431=
+90b1@beagleboard.org
+> >> ---
+> >>  drivers/acpi/power.c | 2 +-
+> >>  1 file changed, 1 insertion(+), 1 deletion(-)
+> >>
+> >> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+> >> index 23a4e207a01e..82c8af6f8c7a 100644
+> >> --- a/drivers/acpi/power.c
+> >> +++ b/drivers/acpi/power.c
+> >> @@ -368,7 +368,7 @@ static int __acpi_power_on(struct acpi_power_resou=
+rce *resource)
+> >>         struct acpi_power_dependent_device *dep;
+> >>         acpi_status status =3D AE_OK;
+> >>
+> >> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
+> >> +       status =3D acpi_evaluate_object_exclusive(handle, "_ON", NULL,=
+ NULL);
+> >>         if (ACPI_FAILURE(status)) {
+> >>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+> >>                 return -ENODEV;
+> >>
+> >> ---
+> >
+> > Unfortunately, this doesn't work for reasons explained by Sashiko:
+> >
+> > https://sashiko.dev/#/patchset/20261126-ssd-fix-v2-1-32c91f6532e3%40bea=
+gleboard.org
+> >
+> > So after all, using a separate lock around _ON and _OFF evaluation is
+> > a better approach.
+>
+> In patch v1, I was only serializing _ON. At least in my particular case,
+> there was no problem related to _OFF methods. Do you want both serialized=
+?
 
-Once __video_register_device() has set V4L2_FL_REGISTERED, the new
-/dev/videoN node can be opened.  An open() that gets in before those
-two assignments runs delta_open() with video_drvdata() still NULL and
-passes &delta->lock to mutex_lock(), which oopses:
-
-    BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
-    Read of size 8 at addr 0000000000000130 by task opener/91
-    Call Trace:
-     <TASK>
-     __mutex_lock+0x109/0x1500
-     delta_open+0x42/0x4a0 [st_delta]
-     v4l2_open+0x11a/0x250
-     chrdev_open+0x159/0x370
-     do_dentry_open+0x253/0x850
-     vfs_open+0x5a/0x1b0
-     path_openat+0x96d/0xe40
-     do_file_open+0x17c/0x2a0
-     do_sys_openat2+0xbe/0x160
-     __x64_sys_openat+0xd0/0x140
-     do_syscall_64+0x116/0x5f0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-    BUG: kernel NULL pointer dereference, address: 0000000000000130
-    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-Nothing sleeps between the end of __video_register_device() and the
-two stores, so the window is short (a few dozen instructions on a
-production build); the race is won by an open() on another CPU inside
-it, or by the probing CPU being preempted or interrupted there.
-
-Set both before video_register_device().  They are not read before the
-device has been registered: delta_open() and delta_querycap() need a
-successful open(), and delta->vdev is otherwise only used by
-delta_remove() and by delta_probe() after a successful registration.
-
-Fixes: f386509e4959 ("[media] st-delta: STiH4xx multi-format video =
-decoder v4l2 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on v7.3 (KASAN + lockdep, x86_64 QEMU, st-delta as a module on a
-stub platform device): with the registering CPU held for 3 s after
-__video_register_device(), oops 9/9 opens across 7 boots before this
-change (5 as root, 4 as uid 65534), 0/9 with it.  Without the hold, an
-open()/close() loop against repeated bind/unbind of the driver hit the
-same oops within the first 798, 1251 and 3315 cycles in 3 of 3 runs on
-this debug kernel, and 0 times in ~6,200 cycles with the patch (same
-opener loop; there the driver was bound and unbound by insmod/rmmod of
-the stub device).  Builds without new warnings on v7.3 and on master
-d14d00a5fea1.  Reproducer available on request.
-Unmodified driver still reproduces on v7.4-rc6 (292ac9b693fa): 4/4 boots
-with the same 3 s hold, st-delta.ko taken unchanged from the master =
-tree,
-each reporting BUG: KASAN: null-ptr-deref in __mutex_lock+0x104/0x1510
-from delta_open+0x42/0x490 [st_delta].
----
- drivers/media/platform/st/sti/delta/delta-v4l2.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/st/sti/delta/delta-v4l2.c =
-b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-index f1aeed6fb3da..6382b27d0e63 100644
---- a/drivers/media/platform/st/sti/delta/delta-v4l2.c
-+++ b/drivers/media/platform/st/sti/delta/delta-v4l2.c
-@@ -1775,6 +1775,15 @@ static int delta_register_device(struct delta_dev =
-*delta)
- 	snprintf(vdev->name, sizeof(vdev->name), "%s-%s",
- 		 DELTA_NAME, DELTA_FW_VERSION);
-=20
-+	/*
-+	 * Set the drvdata before registering the video device: the
-+	 * device node can be opened as soon as video_register_device()
-+	 * activates it, and delta_open() dereferences the pointer
-+	 * returned by video_drvdata().
-+	 */
-+	delta->vdev =3D vdev;
-+	video_set_drvdata(vdev, delta);
-+
- 	ret =3D video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret) {
- 		dev_err(delta->dev, "%s failed to register video =
-device\n",
-@@ -1782,8 +1791,6 @@ static int delta_register_device(struct delta_dev =
-*delta)
- 		goto err_vdev_release;
- 	}
-=20
--	delta->vdev =3D vdev;
--	video_set_drvdata(vdev, delta);
- 	return 0;
-=20
- err_vdev_release:
-
+Yes, as per Sashiko's comments, it's better to serialize them both.
