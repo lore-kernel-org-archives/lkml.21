@@ -1,72 +1,178 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632910;
-	b=YQuJlp+JasU1DPXZfWZ9KK1jqN+s01085KSXT3ylr2jBpqJKrF6H0ANpuWNwoSMPR7j/
-	 IgPTUMfZkx8G2RGfdGqBFxT3spVPGT8Exh3ALIRX1nteFDFyciiKkBSwYr78CxuvMwOVs
-	 kD1yi7F5v41BUN/123zb2giu+5aH3WT2fk1AagHtFuVk+5wX6L7mYoFgp1aeChLHKl2le
-	 sC6qdsKPU4B4PJ2arKvuT7VdJOay9XFZPV79Rhw6GruRA89lWzvpgn9cVKXMyU0qN3RBz
-	 E+vLqw+ctiCQkrOSm4qNp2RgqcNW0CUVcmebAvKHXLaZwf4vXRDqm6bPPrt7IQ1LTWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632910;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=Ne9diqYpcKN5cnBjCygM5vyY4On8lhWRYt4ryp10mY4=;
-	b=4qKirryTpLTCLn1x8rtH2oIlCCZO5u1o6iJEtRiABAmtpJf9C7DMagLmKBpqAmCIVB/F
-	 5ezuFMwqo6dzc3f3fBZJiAs7r4uCrBlRful4yHFcdCf7/N8+GGZP7/JrFNrGZQeoCwkYZ
-	 SjvW+yeK9b3Zi8XNZIih8hDP8230XQqkrfAkAPixCDMYwW7uQEIAD2EoWEpq1u7gi9huO
-	 NyOs5UpQM+VF9hXFkVyGmZ/GbXiwtprohx68YW6s+ZZwHRF5SGHg4gCjor0Tynd9ErhsO
-	 qyAh4RsUevklxlih76wiZL1YVAH/r0iQ7CRsdRb4GaEcdBrKGDcz0PoEB1bUD/E1BLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YQznpDDJ;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796632931;
+	b=Z/kUxqrh9vZTkenjRo61iRxaiK7zEF2sfhqPIVjd0bRKuiR8ArcVP1T/hcQDyVEknVXK
+	 PTflHci6dGnvyMzqow1PB/SyoldqO/OuLrWjymkOsTJXEwyhYA+EtBEczlvR2YD/gku8d
+	 ZpKl0CqzWtNp1nsVFYAuJWm/kzjr7hv8cb0jR9c6iDDxwUstA+QUSUgtzE+VLIpYs+opJ
+	 6tNeZhOpHFO+BBF40apx7TUVoed6lwqcXTQfAXmh3gf1LG2Y55Y9Ae8ib/T8BQ+qKyWB/
+	 pNNAZC8uCPqzT6IxNOyAKkl++hACx0Zbh1aPtdpdmGzdvoAZh0Tue+f9cKrI+3odkQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632931;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=tWFEnF1awbFI9YftJmWdipPStbqvjM23/ja8zvvrvZY=;
+	b=VzsEuPRscF1deYxTCR4P64UcJE5vEX3tmuMQ6jEYqADoHuq2krAes0iUnUd/5c0um+7u
+	 ZFds6lxyeIWc13wXHBzIyQafOYk+tAYlxSlTTZLiEw4eOMh3UTdmbnN3evukmJLZ/W6Am
+	 SpXCReCn2XejhN/swzMbxSCZFlQjQBg0hjV9pqUOG81NXyvQErMNOo9db0CIRHSqZsDjx
+	 UQKAmQKq9hGf1/a2Peq2vWv/tUS0s+fSUlgU3WUUrcLJBE5ccNJuQbdBBAce6OF699Wjk
+	 QpzrdpPwbrh7gZU/zaTEHWAL3mUPyM4RlbqRd9uA6x6JwsTcOHBMoj3OwaGeSpfNTfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y2nsHLWi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5890606A31D;
-	Mon,  7 Dec 2026 08:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5890606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7814606A31D;
+	Mon,  7 Dec 2026 08:42:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7814606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YQznpDDJ
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=Ne9diqYpcKN5cnBjCygM5vyY4On8lhWRYt4ryp10mY4=;
-	b=YQznpDDJJmQe33Mq+xiw0B2DtvJmHajEPjwohnSeKfE95obdkluIKyCNmY+4gvxf6B4FQcGEZ
-	IKAa6l2sOzkmBiVudWGTOGdqkPtKOERyAmltC3e+I4kFAVNYLXlDqnX8XgAhaqBCcPer4bmxJGz
-	WseL3SWLsNha7Fztz4kBEkc=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jjbBv5xN8zcZyg;
-	Mon,  7 Dec 2026 16:40:07 +0800 (CST)
-Received: from whupemk300004.china.huawei.com (unknown [7.152.185.168])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5A69840538;
-	Mon,  7 Dec 2026 16:41:35 +0800 (CST)
-Received: from huawei.com (10.67.174.33) by whupemk300004.china.huawei.com
- (7.152.185.168) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 16:41:33 +0800
-From: Gu Bowen <gubowen5@huawei.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
-	<davem@davemloft.net>, David Howells <dhowells@redhat.com>, Lukas Wunner
-	<lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>,
-	<linux-crypto@vger.kernel.org>, <keyrings@vger.kernel.org>
-CC: Stefan Berger <stefanb@linux.ibm.com>, Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin
-	<dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>,
-	Tianjia Zhang <tianjia.zhang@linux.alibaba.com>,
-	<linux-kernel@vger.kernel.org>, Lu Jialin <lujialin4@huawei.com>
-Subject: [PATCH RFC 2/3] crypto: sm2 - resurrect on top of the crypto_sig API
-Date: Mon, 7 Dec 2026 16:58:23 +0800
-Message-ID: <20261207085825.2864756-3-gubowen5@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207085825.2864756-1-gubowen5@huawei.com>
-References: <20261207085825.2864756-1-gubowen5@huawei.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y2nsHLWi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796632931; x=1828168931;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=SjnPqsDZH6l80br1bJTQHRTleBov40FYlrESD+pcmRA=;
+  b=Y2nsHLWiLe9JXP/eS6mqmpsW1FCPQ0KQOfpVB90/m5OaloqWOUW/5SlA
+   ZBg/51o4KY4GxmgJdlMEHiqoNVGiWP1L2EeI2WqTKRFB2JkJVbzm1DOwu
+   RVP3dhJce9BKEQ1FGJg4uWrTYBKgG6PyiI8pCXTlIQdxgMPhh1+VVGud6
+   oehZus7ci+DmTkBAR+o8uwcnX/CUrrP+OnvWcO/Mk3Y+l4iqCEklqWQz/
+   ojtEql6sA3pPWLild2HLGLchhcPXTKzNZPh7e34nkW9HLveDaKsk/NQ6V
+   ZYq36wkCjpe67aM3O9LUYFm07UBut9+gyJpg10BIr+TQOec5G7BmvNIyn
+   g==;
+X-CSE-ConnectionGUID: VsIuRQc8QR6e+4r3WJC/vw==
+X-CSE-MsgGUID: sIQle+W/Sau0V1CQjMEqOQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="166375"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="166375"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:42:10 -0800
+X-CSE-ConnectionGUID: PwjahuymQUSgeFTi2Dyz5A==
+X-CSE-MsgGUID: gvfTymsgRCaY5HKBo9c9nQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14988705"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:42:10 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 00:42:09 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 00:42:09 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.32) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 00:42:09 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nv+838hcpVN527i7qLzBosBsSO/stGgS9TLFklEAc6qmaXm4+RqWQ3wrJlPnelYxG7DArgbuNG3VzOpt7E7q9BI9IVBOaTc4PJ8DkIcBzcEat+ddktzSrp+ob0QKk3iFzDOKiGmiFjuXAJyP5wyX/93OR3ZqpvvigFkweu6Fc267ttu9CKNVAZuPHnJbP30Um+mfR/gk8epfK7MzPB7hX/CR+TmvdRJRHZS4C2uMX/sbjlI+Yfi5T3TszR5Z1VcJ0blwEMQlNSVRQpZWe3jYVDSkj+rtvbBcpBSRR8AmxUmNvSUdW+qzYMoWGNsfBDUMILabJvwG+u/mDHaHez8qsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tWFEnF1awbFI9YftJmWdipPStbqvjM23/ja8zvvrvZY=;
+ b=CfTr+MDuX4SnHsEjIviVfmPC1Z9G3EIKEhF3ts9cfBG851TEr/vK2jUSnnZ7EUW+PaGMYOfbADs/9nfzuuYbsWeH2L5Ih6r2jSWks4HP6MSlNTK1GT4rpU/xXFnYhVTDcfWyxjABj6tdR27nQZZ/0pk0oppjaXhcgvGv9FVmGKKqOBoq42koJRPsEAkcEkW9eXBlReIYClNW68k4hAPETddh/y1j6/q8Q8yzcXdoYAE+5VLNr3n2JVin3LQmZqXH1VKQXWAHXLJeB9+LIVNntfBuM9WEHQfDj88gRD/AK+UFSJ6l4CpMn6ilbagA0G6Nt22BYOpGAaNwuTWdn6b5jw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from LVWPR11MB9883.namprd11.prod.outlook.com (2603:10b6:408:3c0::11)
+ by LV2PR11MB9597.namprd11.prod.outlook.com (2603:10b6:408:379::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 08:42:07 +0000
+Received: from LVWPR11MB9883.namprd11.prod.outlook.com
+ ([fe80::310:e83f:69b8:e11e]) by LVWPR11MB9883.namprd11.prod.outlook.com
+ ([fe80::310:e83f:69b8:e11e%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 08:42:07 +0000
+From: "Voon, Weifeng" <weifeng.voon@intel.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, KhaiWenTan
+	<khai.wen.tan@linux.intel.com>
+CC: Rodolfo Giometti <giometti@enneenne.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, Jonathan Corbet <corbet@lwn.net>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Zage, David" <david.zage@intel.com>, "Looi,
+ Hong Aun" <hong.aun.looi@intel.com>, "Hall, Christopher S"
+	<christopher.s.hall@intel.com>, "Tan, Khai Wen" <khai.wen.tan@intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH 0/4] pps: add Intel Timed I/O PPS input support
+Thread-Topic: [PATCH 0/4] pps: add Intel Timed I/O PPS input support
+Thread-Index: AQHdgjzCd2mJFbGB90erOC/+AccTPbdLKloAgAYe1+A=
+Date: Mon, 7 Dec 2026 08:42:07 +0000
+Message-ID: <LVWPR11MB988355BF56204AA2B432DBFB88572@LVWPR11MB9883.namprd11.prod.outlook.com>
+References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
+ <axFPAHmejQCRPzcu@ashevche-desk.local>
+In-Reply-To: <axFPAHmejQCRPzcu@ashevche-desk.local>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LVWPR11MB9883:EE_|LV2PR11MB9597:EE_
+x-ms-office365-filtering-correlation-id: 9500f5cf-326c-4f4d-5207-08df543df9e9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|38070700021|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|10067099003|261009223027099003|4143699003|11063799006|3023799007;
+x-microsoft-antispam-message-info: /Uk1VlsIXB35dyOStD1bbX9ZZoRoLJrxmNruS1bJFmD35iFuGkCAjyhrarB8GFE71GMHnfX7/s7g0bc9AhF9pbyErcJZHYUfKnhLIGevEseqb6oPwcTw5NOYC9o2VCUNSbWNTpUwCkyH8p0skuI1j8gCU07/PjbGP2MoXdEkG0ax5htlQ6EvxYAlrfAgn2exMwmq1U7fcVOlOQlifEWQ3EJdNXfDJfFgXcJrvrUHNg4thktt9st2RUE1QR1riMcmq3dbgrhv7lOpPbi9rkqeTFgwKMJ594jhAaWiSsV/5FIAGJCvmHWwNiOyD6JJsYpo/+I9M/NWov+0fK/IHXzEnWoUL0DIYJTyvnspwZBv5RZIZTxKL6gj7w/wXKqUVzJDdmRBN/FuZsybgZTEKHkwC5HAj4VgnYZGDSXNgWEUolY12OGsegvHFdlIRZH8V+4Zx6L4MYpve/Q6yFoQ9SmMMQA1Ir0bNBXrI3tXMBlEcderQX0T3LjfEETxUFHZiePtT90JhERUMNW0uFE6LqPOlig8Iiru8CjUezKV8Oq2S9P7THEF1EebzpiMMnkpIlroE42t66PGhOuC/X6G7bKFnktRUkSQ4F8uSJ7aGtNrKF84t9chC/tgxdRD6mTQ4oqHxE4A//0/fyGWEQ2EzN+6dCUaeWaJrUjv62friAUkfVLMhF/7eafwZccAkzW3Mx0KaxXArFcYnJOes4TWJlAEZ1nS7JlvlvFGEF0YRhaGjI8=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR11MB9883.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(38070700021)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?S27gQv+fBGrqegXu1kc76z5PU6Adtm9J2/bp4AXalee88FGJNkn4N/59LPBE?=
+ =?us-ascii?Q?50ICf+c54xKu1jH7/6n9n06Tphju/T+nDLHWIIK5hrlVwk0BBXYzFvw1R9XQ?=
+ =?us-ascii?Q?SqJh0f0Dc/56Zp7qsB7oDSvi1Y61nq6mC6BCSpc9IJXUgLETJ+xKqvAuIi7d?=
+ =?us-ascii?Q?5d48BwPu4bY4J0LKUBfhv60ambVO4+MILgU5fzsuY6T8MJvGDUrXkWyXTtOH?=
+ =?us-ascii?Q?8qusLXs0ocjvOfFqub4ep+1J8iKi0Ks5freTlL7OCK3GIhoSs3n4tzemOnvl?=
+ =?us-ascii?Q?kWuDRh2fgItDN4IrSKmYU0QftnTzqkoeQ1FiCfRJxfuQRAbJB5hPKaNxhkuK?=
+ =?us-ascii?Q?LDlvHk4xn0IQyuvpZxCGwTUBAQ/8Ir8ivS8d7rnpy0mWgvhLC3V0CNBm/VEZ?=
+ =?us-ascii?Q?LhzGuTXWFr+7/oiYLdLCies6KpFyxjHvYZd6jxZRvGwyfJuhKQ87kLcvQtgc?=
+ =?us-ascii?Q?CVpQRzpS4vCjBFMeaP7iVoVR/U4GJtXPAnJV1UXtfP95WWe2/h1E/Gwwgso2?=
+ =?us-ascii?Q?1b7CBA6fRCu0/vw+UNP7rxPEAcj5Or84DfpXBTUmBWuPTReTFEaDrxh3M9BQ?=
+ =?us-ascii?Q?HF5ZPUrlyic7xqKNWjtONtsZMjhikfjXnkJpVGtoMsuAX/uCzw+pEbsurwjY?=
+ =?us-ascii?Q?89jS7372Ceag2CzfR0VgJrs4oEY6UJ8epuo1L8uCwNDg6vnNN1P1CdyjvDJ8?=
+ =?us-ascii?Q?hjpxGfW7vbZO5jYLDNuDLUYlWV0uCV3CBx6vpgQLMHzRu3K5UgwGoHWnnCb+?=
+ =?us-ascii?Q?nbNgu37pEu5ad0xtRM0OVKM16Q0rmna0Qr89wBKlNyVkoKOSFU6p/C1o6+UB?=
+ =?us-ascii?Q?gr9+GcsVnhlY6KkwqVjVJXXcI108rKxv3tqp7w2vRoGjSsLlXw49g8wYsGY8?=
+ =?us-ascii?Q?eW/wkUKGDBiIQwmHD28NXgzHRSyV8vnZXFPdWSsj1xWNPGG9+qE7CSElYoUW?=
+ =?us-ascii?Q?+uRgO9zxau0XlPzy3WMbuxQ3PpyRFX6bNaFjTVhc/vodKKCgLixgVyEGoUda?=
+ =?us-ascii?Q?nFrxNKRC6Xmb1/ePYXAgsN6eiX5PClIt16FyehK/s8BiWEA3EkxbL+skWAoM?=
+ =?us-ascii?Q?ZuIJab3C79vrlAoToytc47KDVIKLEy0wktCqtJLtWjv/hfK/d7hsBZSl5vMk?=
+ =?us-ascii?Q?fSfCZ6Qp0aNCkJW3CSyC7AtJ8CW/I0kq3eXBTzA8R5EzvOTF6CAulLg77J1u?=
+ =?us-ascii?Q?vMd1/rSUDrgHnntv/8xLrJc9ZZyPLg4p7zdTfrb4mXjuGzwNzAKOHR4QeXlq?=
+ =?us-ascii?Q?BPq1sV50kpsGMXOGa1eyY1I9i3/evnI4MY84FF2lncux7Bb5IW1Wu49h+HYx?=
+ =?us-ascii?Q?F5rfuGse7+aFEoXTHauEtEBOB7kcYqqFf3wKTktaoTd60zArTx7ixr6ioIJg?=
+ =?us-ascii?Q?I5tcgiLw/qxHcMYuHqpBfAlAG+m4vIDa4OBem+zA1QcMnu2TojmIA3Heo67R?=
+ =?us-ascii?Q?Zl0n6h5CHF0fTnuIQBcR9WcdMhZDQ51ZCQchQzaT72Z2vR1GgT4IKx5BaBVi?=
+ =?us-ascii?Q?Qnqn0WOLJ3K2y+NT+vogjM0Pi1nK3Qyc/zDkvK+nHb0SqX6kTRS6YCVetUO9?=
+ =?us-ascii?Q?yJpVKVqryikjjOEGqLfdNBUMj/dvFOFDEVY0nzyA243lbIx+0RmIGTB57/tS?=
+ =?us-ascii?Q?1nRM7++XWAphQxohXIqpz9uN6n5iloNELH5e7nCaYYQCYpFhdT0v2ERYba/Y?=
+ =?us-ascii?Q?wUoanR8wKgTFnvTs5TZxBvf7d7jxOOB9oYe+hiHhlAgubjy3jpSnLc0zAD4r?=
+ =?us-ascii?Q?CaQiK/14EQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,640 +182,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemk300004.china.huawei.com (7.152.185.168)
+X-Exchange-RoutingPolicyChecked: OoUUfD1FRmnHLE2uWXKSrsOlrQe6ce+lrBCQzLfWcy7WTJMcAfvCURUicip9RNdJxDZXmq1zwpKXmDghUFF1O4V2vSf/DXbMpiCGnm8X4mMxXFkzVsCHM+qtBgEwwZOv4KF9OApGY418gtTSHDY8+c7PX5DGFGfNiqIsWecsoElz/0bQ84A33Ahpv3D5/RiRCFqI9bWrf6KXD2DksMtLMmqRk+/BDvSiDBY2q3z35w2Ahb/3pmJjABsZyqxeyFjxcZ3ICVrTzOTedTcLaqbpjvn5xyuyiW36LzRf5l++ktgEoS63Ze3m/odNXaBj27kEpSdXiObY7gGkh7oRi9w/Og==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LVWPR11MB9883.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9500f5cf-326c-4f4d-5207-08df543df9e9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 08:42:07.1980
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ShXr9SFOBp/epMkROqmSjvWNWCJCm9x8SrHUiB9QvZKNU8o78MXDJvyxD26B83bK9rZ48jQlS/P+r/8gq8Mskw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR11MB9597
+X-OriginatorOrg: intel.com
 
-Re-introduce the SM2 public key algorithm, removed in commit
-46b3ff73afc8 ("crypto: sm2 - Remove sm2 algorithm") because it never
-integrated properly with asymmetric_keys: the SM2 digest is computed
-over ZA || M, where ZA binds the public key and the user ID, which did
-not fit the akcipher-based verification flow where the caller had to
-precompute the digest.
+> On Thu, Dec 03, 2026 at 01:21:54AM +0800, KhaiWenTan wrote:
+> > Intel Timed I/O (TIO) pins can either generate output edges at a
+> > programmed time or capture input edges, both timestamped in the ART
+> > clock domain. The existing pps_gen_tio driver supports generation only.
+> > This series adds capture support as a PPS client, so an external PPS
+> > signal on a TIO pin can be used as a regular /dev/ppsN source.
+> >
+> > Patches 1-2 prepare the existing generator code:
+> >
+> >  - Patch 1 serializes the PPS generator sysfs callbacks with source
+> >    removal using the existing info lock, rejects opens and reports a
+> >    hangup after removal, and cleans up when cdev_device_add() fails.
+> >
+> >  - Patch 2 moves hrtimer_cancel() in pps_gen_tio out of the spinlocked
+> >    section, since the timer callback takes the same lock, and serialize=
+s
+> >    enable, disable and removal with a mutex.
+> >
+> > Patch 3 moves ACPI enumeration and register ownership into a new
+> > shared pps_tio platform driver. It creates "generator" and "client"
+> > auxiliary devices, and pps_gen_tio becomes an auxiliary driver. The
+> > platform driver name and the generator's user-visible behavior are
+> > unchanged. A new driver_manages_enabled flag in struct
+> > pps_gen_source_info lets the driver own the enabled state so the
+> > generator core cannot overwrite an asynchronous missed-pulse failure.
+> >
+> > Patch 4 adds the pps_tio_client driver. It registers a PPS source per
+> > TIO device, polls the latched timestamp and event counter, converts
+> > the ART timestamp to system time with get_device_system_crosststamp()
+> > and reports the edge as a PPS assert or clear event. Capture is
+> > disabled by default and is controlled per device through two new sysfs
+> > attributes, capture_enable and capture_edge, documented in
+> > Documentation/ABI/testing/sysfs-platform-intel-tio and in
+> > Documentation/driver-api/pps.rst.
+> >
+> > Generation and capture are mutually exclusive on a pin. Enabling one
+> > while the other is active fails with -EBUSY. The hardware retains only
+> > the most recent captured edge, so edges arriving between polls are
+> > lost; the driver warns when the event counter shows this has happened.
+>=20
+> We need some synchronisation between teems internally, please hold on on =
+this
+> series.
+>=20
+> --
+> With Best Regards,
+> Andy Shevchenko
+>=20
 
-The crypto_sig API removes that obstacle: it passes the signature and
-the digest as separate arguments, and a "data signature" algorithm may
-receive the raw message and do its own digestion. Rebuild SM2
-accordingly:
-
-- implemented on the kernel's ECC library (crypto/ecc.c) instead of
-  MPILIB, following the ECDSA model: the fixed-width vli primitives
-  and ecc_point_mult_shamir() replace the MPI wrapper layer, and the
-  curve comes from ecc_get_curve();
-
-- the driver takes the raw message and computes the digest itself:
-  ZA = SM3(ENTLA || IDA || a || b || xG || yG || xA || yA) over the
-  public key and the default user ID of GM/T 0009-2012, then
-  e = SM3(ZA || m);
-
-- public keys are validated with ecc_is_pubkey_valid_full(), which
-  the MPI version never performed;
-
-- the operands of the final (e + x1) mod n are reduced below the
-  group order first, as vli_mod_add() assumes inputs below the
-  modulus (a 256-bit digest or an affine x1 may exceed the order);
-
-- a signature whose s*G + t*Q lands on the point at infinity is
-  rejected, as GM/T 0003.2 requires;
-
-- DER parsing stays inside the driver via sm2signature.asn1, as
-  GB/T 0003 defines no raw (P1363-style) encoding for SM2
-  signatures;
-
-- the digest is computed with the SM3 library (lib/crypto/sm3.c)
-  with the hash state on the stack: a verification allocates
-  nothing, cannot trigger a module load, and leaves the tfm
-  context immutable across verifications.
-
-digest_size reports UINT_MAX rather than the internal SM3 digest
-size: SM2 is a data-signature algorithm and the message length is
-unbounded, and keyctl KEYCTL_PKEY_VERIFY caps its input at the
-reported size.  The keyctl query ABI stores the value in 16 bits,
-capping it at 65535 there; the kernel-internal X.509 and PKCS#7
-paths do not consult it.
-
-The crypto self-tests cover a fresh set of vectors generated with
-OpenSSL over raw messages, plus a negative vector with a tampered
-signature byte.
-
-Signed-off-by: Gu Bowen <gubowen5@huawei.com>
----
- crypto/Kconfig           |  17 ++
- crypto/Makefile          |   6 +
- crypto/sm2.c             | 397 +++++++++++++++++++++++++++++++++++++++
- crypto/sm2signature.asn1 |   4 +
- crypto/testmgr.c         |   6 +
- crypto/testmgr.h         |  79 ++++++++
- 6 files changed, 509 insertions(+)
- create mode 100644 crypto/sm2.c
- create mode 100644 crypto/sm2signature.asn1
-
-diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 6682ac091b38..0f13a710637f 100644
---- a/crypto/Kconfig
-+++ b/crypto/Kconfig
-@@ -330,6 +330,23 @@ config CRYPTO_ECRDSA
- 	  One of the Russian cryptographic standard algorithms (called GOST
- 	  algorithms). Only signature verification is implemented.
- 
-+config CRYPTO_SM2
-+	tristate "SM2 (ShangMi 2)"
-+	select CRYPTO_LIB_SM3
-+	select CRYPTO_ECC
-+	select CRYPTO_SIG
-+	select ASN1
-+	help
-+	  SM2 (ShangMi 2) public key algorithm
-+
-+	  Published by State Encryption Management Bureau, China,
-+	  as specified by OSCCA GM/T 0003.1-2012 -- 0003.5-2012.
-+
-+	  References:
-+	  https://datatracker.ietf.org/doc/draft-shen-sm2-ecdsa/
-+	  http://www.oscca.gov.cn/sca/xxgk/2010-12/17/content_1002386.shtml
-+	  http://www.gmbz.org.cn/main/bzlb.html
-+
- config CRYPTO_MLDSA
- 	tristate "ML-DSA (Module-Lattice-Based Digital Signature Algorithm)"
- 	select CRYPTO_SIG
-diff --git a/crypto/Makefile b/crypto/Makefile
-index 42a4a0d5a466..d811651036ef 100644
---- a/crypto/Makefile
-+++ b/crypto/Makefile
-@@ -58,6 +58,12 @@ ecdsa_generic-y += ecdsa-p1363.o
- ecdsa_generic-y += ecdsasignature.asn1.o
- obj-$(CONFIG_CRYPTO_ECDSA) += ecdsa_generic.o
- 
-+$(obj)/sm2signature.asn1.o: $(obj)/sm2signature.asn1.c $(obj)/sm2signature.asn1.h
-+$(obj)/sm2.o: $(obj)/sm2signature.asn1.h
-+sm2_generic-y += sm2signature.asn1.o
-+sm2_generic-y += sm2.o
-+obj-$(CONFIG_CRYPTO_SM2) += sm2_generic.o
-+
- obj-$(CONFIG_CRYPTO_MLDSA) += mldsa.o
- 
- crypto_acompress-y := acompress.o
-diff --git a/crypto/sm2.c b/crypto/sm2.c
-new file mode 100644
-index 000000000000..56a1d1074138
---- /dev/null
-+++ b/crypto/sm2.c
-@@ -0,0 +1,397 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * SM2 asymmetric public-key algorithm
-+ * as specified by OSCCA GM/T 0003.1-2012 -- 0003.5-2012 SM2 and
-+ * described at https://tools.ietf.org/html/draft-shen-sm2-ecdsa-02
-+ *
-+ * Copyright (c) 2020, Alibaba Group.
-+ * Copyright (c) 2026, Huawei.
-+ *
-+ * Reimplemented on the crypto_sig API with the kernel's native ECC
-+ * library, based on the earlier MPI-based implementation.
-+ */
-+
-+#include <linux/module.h>
-+#include <linux/asn1_decoder.h>
-+#include <linux/unaligned.h>
-+#include <crypto/internal/ecc.h>
-+#include <crypto/internal/sig.h>
-+#include <crypto/ecdh.h>
-+#include <crypto/sig.h>
-+#include <crypto/sm3.h>
-+#include "sm2signature.asn1.h"
-+
-+/* The default user id as specified in GM/T 0009-2012 */
-+#define SM2_DEFAULT_USERID "1234567812345678"
-+#define SM2_DEFAULT_USERID_LEN 16
-+
-+struct sm2_ctx {
-+	const struct ecc_curve *curve;
-+
-+	bool pub_key_set;
-+	u64 x[ECC_CURVE_SM2_P256_DIGITS]; /* pub key x and y coordinates */
-+	u64 y[ECC_CURVE_SM2_P256_DIGITS];
-+	struct ecc_point pub_key;
-+};
-+
-+struct sm2_signature_ctx {
-+	const struct ecc_curve *curve;
-+	u64 r[ECC_CURVE_SM2_P256_DIGITS];
-+	u64 s[ECC_CURVE_SM2_P256_DIGITS];
-+};
-+
-+/*
-+ * Get the r and s components of a signature from the DER-encoded data.
-+ */
-+static int sm2_get_signature_rs(u64 *dest, size_t hdrlen, unsigned char tag,
-+				const void *value, size_t vlen,
-+				unsigned int ndigits)
-+{
-+	size_t bufsize = ndigits * sizeof(u64);
-+	const char *d = value;
-+
-+	if (!value || !vlen || vlen > bufsize + 1)
-+		return -EINVAL;
-+
-+	/*
-+	 * vlen may be 1 byte larger than bufsize due to a leading zero byte
-+	 * (necessary if the most significant bit of the integer is set).
-+	 */
-+	if (vlen > bufsize) {
-+		/* skip over leading zeros that make 'value' a positive int */
-+		if (*d == 0) {
-+			vlen -= 1;
-+			d++;
-+		} else {
-+			return -EINVAL;
-+		}
-+	}
-+
-+	ecc_digits_from_bytes(d, vlen, dest, ndigits);
-+
-+	return 0;
-+}
-+
-+int sm2_get_signature_r(void *context, size_t hdrlen, unsigned char tag,
-+			const void *value, size_t vlen)
-+{
-+	struct sm2_signature_ctx *sig = context;
-+
-+	return sm2_get_signature_rs(sig->r, hdrlen, tag, value, vlen,
-+				    sig->curve->g.ndigits);
-+}
-+
-+int sm2_get_signature_s(void *context, size_t hdrlen, unsigned char tag,
-+			const void *value, size_t vlen)
-+{
-+	struct sm2_signature_ctx *sig = context;
-+
-+	return sm2_get_signature_rs(sig->s, hdrlen, tag, value, vlen,
-+				    sig->curve->g.ndigits);
-+}
-+
-+/*
-+ * Parse an uncompressed (RFC 5480 style) public key, the two
-+ * coordinates of the curve point, into x and y.
-+ */
-+static int sm2_parse_pub_key(u64 *x, u64 *y, const void *key,
-+			     unsigned int keylen, unsigned int ndigits)
-+{
-+	const unsigned char *d = key;
-+	unsigned int digitlen;
-+
-+	if (keylen < 1 || ((keylen - 1) & 1) != 0)
-+		return -EINVAL;
-+
-+	/* we only accept uncompressed format indicated by '4' */
-+	if (d[0] != 4)
-+		return -EINVAL;
-+
-+	digitlen = (keylen - 1) >> 1;
-+	if (DIV_ROUND_UP(digitlen, sizeof(u64)) != ndigits)
-+		return -EINVAL;
-+
-+	d++;
-+
-+	ecc_digits_from_bytes(d, digitlen, x, ndigits);
-+	ecc_digits_from_bytes(&d[digitlen], digitlen, y, ndigits);
-+
-+	return 0;
-+}
-+
-+static int _sm2_verify(struct sm2_ctx *ctx, u64 *hash,
-+		       const u64 *r, const u64 *s)
-+{
-+	const struct ecc_curve *curve = ctx->curve;
-+	unsigned int ndigits = curve->g.ndigits;
-+	u64 t[ECC_CURVE_SM2_P256_DIGITS];
-+	u64 x1[ECC_CURVE_SM2_P256_DIGITS];
-+	u64 y1[ECC_CURVE_SM2_P256_DIGITS];
-+	struct ecc_point res = ECC_POINT_INIT(x1, y1, ndigits);
-+
-+	/* r, s in [1, n-1] */
-+	if (vli_is_zero(r, ndigits) || vli_cmp(r, curve->n, ndigits) >= 0 ||
-+	    vli_is_zero(s, ndigits) || vli_cmp(s, curve->n, ndigits) >= 0)
-+		return -EBADMSG;
-+
-+	/* t = (r + s) mod n, t == 0 */
-+	vli_mod_add(t, r, s, curve->n, ndigits);
-+	if (vli_is_zero(t, ndigits))
-+		return -EBADMSG;
-+
-+	/* (x1, y1) = s*G + t*Q */
-+	ecc_point_mult_shamir(&res, s, &curve->g, t, &ctx->pub_key, curve);
-+
-+	/* s*G + t*Q must not be the point at infinity (GM/T 0003.2) */
-+	if (ecc_point_is_zero(&res))
-+		return -EKEYREJECTED;
-+
-+	/* R = (e + x1) mod n; both operands may exceed the group order,
-+	 * reduce them below n first as vli_mod_add() requires
-+	 */
-+	if (vli_cmp(hash, curve->n, ndigits) >= 0)
-+		vli_sub(hash, hash, curve->n, ndigits);
-+	if (vli_cmp(res.x, curve->n, ndigits) >= 0)
-+		vli_sub(res.x, res.x, curve->n, ndigits);
-+	vli_mod_add(t, hash, res.x, curve->n, ndigits);
-+
-+	/* check R == r */
-+	if (!vli_cmp(t, r, ndigits))
-+		return 0;
-+
-+	return -EKEYREJECTED;
-+}
-+
-+/*
-+ * Convert a vli into its big-endian byte representation.
-+ */
-+static void sm2_digits_to_be(u8 *out, const u64 *in, unsigned int ndigits)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ndigits; i++)
-+		put_unaligned_be64(in[ndigits - 1 - i], out + 8 * i);
-+}
-+
-+/*
-+ * Hash a vli into the SM3 digest, with zero-padding to pbytes: the
-+ * value is converted to big-endian, reduced to its minimal
-+ * representation, and the fixed-width field left-padded with zeros
-+ * (the least-significant pbytes bytes are taken should it be longer).
-+ */
-+static void sm2_z_digest_update_vli(struct sm3_ctx *sctx,
-+				    const u64 *vli, unsigned int ndigits,
-+				    unsigned int pbytes)
-+{
-+	static const unsigned char zero[ECC_MAX_BYTES];
-+	u8 be[ECC_MAX_BYTES];
-+	unsigned int nbytes = ndigits * sizeof(u64);
-+	unsigned int off, len;
-+
-+	sm2_digits_to_be(be, vli, ndigits);
-+
-+	/* skip leading zero bytes to get the minimal representation */
-+	for (off = 0; off < nbytes && !be[off]; off++)
-+		;
-+	len = nbytes - off;
-+
-+	if (len < pbytes) {
-+		/* padding with zero */
-+		sm3_update(sctx, zero, pbytes - len);
-+	} else if (len > pbytes) {
-+		/* take the least-significant pbytes bytes */
-+		off = nbytes - pbytes;
-+		len = pbytes;
-+	}
-+
-+	sm3_update(sctx, be + off, len);
-+}
-+
-+static void sm2_z_digest_update_point(struct sm3_ctx *sctx,
-+				      const struct ecc_point *point,
-+				      unsigned int pbytes)
-+{
-+	sm2_z_digest_update_vli(sctx, point->x, point->ndigits, pbytes);
-+	sm2_z_digest_update_vli(sctx, point->y, point->ndigits, pbytes);
-+}
-+
-+/*
-+ * Compute ZA = H256(ENTLA | IDA | a | b | xG | yG | xA | yA) over the
-+ * curve parameters and the public key (GM/T 0003.1, Annex A.2).
-+ */
-+static void sm2_z_digest(struct sm3_ctx *sctx,
-+			 const struct ecc_curve *curve,
-+			 const struct ecc_point *pub, u8 *za)
-+{
-+	unsigned int ndigits = curve->g.ndigits;
-+	unsigned int pbytes = ndigits * sizeof(u64);
-+	u8 entl[2];
-+	unsigned int bits_len;
-+
-+	bits_len = SM2_DEFAULT_USERID_LEN * 8;
-+	entl[0] = bits_len >> 8;
-+	entl[1] = bits_len & 0xff;
-+
-+	/* ZA = H256(ENTLA | IDA | a | b | xG | yG | xA | yA) */
-+	sm3_init(sctx);
-+	sm3_update(sctx, entl, 2);
-+	sm3_update(sctx, SM2_DEFAULT_USERID, SM2_DEFAULT_USERID_LEN);
-+	sm2_z_digest_update_vli(sctx, curve->a, ndigits, pbytes);
-+	sm2_z_digest_update_vli(sctx, curve->b, ndigits, pbytes);
-+	sm2_z_digest_update_point(sctx, &curve->g, pbytes);
-+	sm2_z_digest_update_point(sctx, pub, pbytes);
-+	sm3_final(sctx, za);
-+}
-+
-+/*
-+ * Compute the SM2 digest e = SM3(ZA || m) over the message
-+ * (GM/T 0003.2, section 6.2), as u64 digits.
-+ */
-+static void sm2_digest(struct sm2_ctx *ctx, const void *m, unsigned int mlen,
-+		       u64 *e)
-+{
-+	const struct ecc_curve *curve = ctx->curve;
-+	struct sm3_ctx sctx;
-+	u8 za[SM3_DIGEST_SIZE];
-+
-+	sm2_z_digest(&sctx, curve, &ctx->pub_key, za);
-+
-+	sm3_init(&sctx);
-+	sm3_update(&sctx, za, SM3_DIGEST_SIZE);
-+	sm3_update(&sctx, m, mlen);
-+	sm3_final(&sctx, za);
-+
-+	ecc_digits_from_bytes(za, SM3_DIGEST_SIZE, e, curve->g.ndigits);
-+}
-+
-+/*
-+ * Verify an SM2 signature over the given message.
-+ */
-+static int sm2_verify(struct crypto_sig *tfm,
-+		      const void *src, unsigned int slen,
-+		      const void *m, unsigned int mlen)
-+{
-+	struct sm2_ctx *ctx = crypto_sig_ctx(tfm);
-+	struct sm2_signature_ctx sig_ctx = {
-+		.curve = ctx->curve,
-+	};
-+	u64 hash[ECC_CURVE_SM2_P256_DIGITS];
-+	int ret;
-+
-+	if (unlikely(!ctx->pub_key_set))
-+		return -EINVAL;
-+
-+	ret = asn1_ber_decoder(&sm2signature_decoder, &sig_ctx, src, slen);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* e = SM3(ZA || m) */
-+	sm2_digest(ctx, m, mlen, hash);
-+
-+	return _sm2_verify(ctx, hash, sig_ctx.r, sig_ctx.s);
-+}
-+
-+static int sm2_set_pub_key(struct crypto_sig *tfm, const void *key,
-+			   unsigned int keylen)
-+{
-+	struct sm2_ctx *ctx = crypto_sig_ctx(tfm);
-+	int ret;
-+
-+	ctx->pub_key_set = false;
-+
-+	ret = sm2_parse_pub_key(ctx->pub_key.x, ctx->pub_key.y, key, keylen,
-+				ctx->curve->g.ndigits);
-+	if (ret)
-+		return ret;
-+
-+	ret = ecc_is_pubkey_valid_full(ctx->curve, &ctx->pub_key);
-+
-+	ctx->pub_key_set = ret == 0;
-+
-+	return ret;
-+}
-+
-+static int sm2_init_tfm(struct crypto_sig *tfm)
-+{
-+	struct sm2_ctx *ctx = crypto_sig_ctx(tfm);
-+
-+	ctx->curve = ecc_get_curve(ECC_CURVE_SM2_P256);
-+	if (!ctx->curve)
-+		return -EINVAL;
-+
-+	ctx->pub_key = ECC_POINT_INIT(ctx->x, ctx->y,
-+				      ctx->curve->g.ndigits);
-+	return 0;
-+}
-+
-+static void sm2_exit_tfm(struct crypto_sig *tfm)
-+{
-+	struct sm2_ctx *ctx = crypto_sig_ctx(tfm);
-+
-+	ctx->pub_key_set = false;
-+}
-+
-+static unsigned int sm2_key_size(struct crypto_sig *tfm)
-+{
-+	struct sm2_ctx *ctx = crypto_sig_ctx(tfm);
-+
-+	return ctx->curve->nbits;
-+}
-+
-+static unsigned int sm2_digest_size(struct crypto_sig *tfm)
-+{
-+	/*
-+	 * SM2 is a data-signature algorithm: the message length is
-+	 * unbounded (SM3 absorbs any input), so report "no limit"
-+	 * rather than the size of the internal digest.  The keyctl
-+	 * query ABI stores this in 16 bits, capping it at 65535
-+	 * there; the kernel-internal paths do not consult it.
-+	 */
-+	return UINT_MAX;
-+}
-+
-+static unsigned int sm2_max_size(struct crypto_sig *tfm)
-+{
-+	struct sm2_ctx *ctx = crypto_sig_ctx(tfm);
-+
-+	/* Worst case DER: a SEQUENCE of two INTEGERs, each carrying up to
-+	 * ndigits*8 content bytes plus a possible leading zero, plus their
-+	 * tag/length overhead and the SEQUENCE header.
-+	 */
-+	return 2 * (ctx->curve->g.ndigits << ECC_DIGITS_TO_BYTES_SHIFT) + 8;
-+}
-+
-+static struct sig_alg sm2 = {
-+	.verify = sm2_verify,
-+	.set_pub_key = sm2_set_pub_key,
-+	.key_size = sm2_key_size,
-+	.digest_size = sm2_digest_size,
-+	.max_size = sm2_max_size,
-+	.init = sm2_init_tfm,
-+	.exit = sm2_exit_tfm,
-+	.base = {
-+		.cra_name = "sm2",
-+		.cra_driver_name = "sm2-generic",
-+		.cra_priority = 100,
-+		.cra_module = THIS_MODULE,
-+		.cra_ctxsize = sizeof(struct sm2_ctx),
-+	},
-+};
-+
-+static int __init sm2_init(void)
-+{
-+	return crypto_register_sig(&sm2);
-+}
-+
-+static void __exit sm2_exit(void)
-+{
-+	crypto_unregister_sig(&sm2);
-+}
-+
-+subsys_initcall(sm2_init);
-+module_exit(sm2_exit);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("SM2 generic algorithm");
-+MODULE_ALIAS_CRYPTO("sm2");
-+MODULE_ALIAS_CRYPTO("sm2-generic");
-diff --git a/crypto/sm2signature.asn1 b/crypto/sm2signature.asn1
-new file mode 100644
-index 000000000000..ab8c0b754d21
---- /dev/null
-+++ b/crypto/sm2signature.asn1
-@@ -0,0 +1,4 @@
-+Sm2Signature ::= SEQUENCE {
-+	sig_r	INTEGER ({ sm2_get_signature_r }),
-+	sig_s	INTEGER ({ sm2_get_signature_s })
-+}
-diff --git a/crypto/testmgr.c b/crypto/testmgr.c
-index 417977f12735..56284ba09c2a 100644
---- a/crypto/testmgr.c
-+++ b/crypto/testmgr.c
-@@ -5255,6 +5255,12 @@ static const struct alg_test_desc alg_test_descs[] = {
- 		.suite = {
- 			.hash = __VECS(sha512_tv_template)
- 		}
-+	}, {
-+		.alg = "sm2",
-+		.test = alg_test_sig,
-+		.suite = {
-+			.sig = __VECS(sm2_tv_template)
-+		}
- 	}, {
- 		.alg = "sm3",
- 		.generic_driver = "sm3-lib",
-diff --git a/crypto/testmgr.h b/crypto/testmgr.h
-index 14b0e1181b7b..3dc3af155dd5 100644
---- a/crypto/testmgr.h
-+++ b/crypto/testmgr.h
-@@ -5206,6 +5206,85 @@ static const struct hash_testvec hmac_streebog512_tv_template[] = {
- 	},
- };
- 
-+/*
-+ * SM2 test vectors (message and signature generated with OpenSSL,
-+ * default user ID "1234567812345678").
-+ */
-+static const struct sig_testvec sm2_tv_template[] = {
-+	{
-+	.key =
-+	"\x04\x63\x8f\xb2\xb7\x0a\x0c\x76\x41\x8e\xac\x90\x93\x5c\xe5\x2e"
-+	"\xbf\xa0\x78\x58\x8b\xf5\x88\x01\xef\xdd\x18\x17\x70\x13\x81\x5d"
-+	"\x0c\x1a\x96\x96\x4b\xb4\x23\x8b\xa9\xc3\x51\x88\x21\xfe\xf1\x9f"
-+	"\x82\x96\xa5\x6b\x3b\x7b\x9a\x42\x30\x1b\x7c\xde\x06\xf9\xb9\xfe"
-+	"\x05",
-+	.key_len = 65,
-+	.param_len = 0,
-+	.m =
-+	"\x54\x68\x65\x20\x71\x75\x69\x63\x6b\x20\x62\x72\x6f\x77\x6e\x20"
-+	"\x66\x6f\x78\x20\x6a\x75\x6d\x70\x73\x20\x6f\x76\x65\x72\x20\x74"
-+	"\x68\x65\x20\x6c\x61\x7a\x79\x20\x64\x6f\x67\x0a",
-+	.m_size = 44,
-+	.c =
-+	"\x30\x45\x02\x20\x4c\x5c\x20\x67\x2b\x61\x9c\x97\x23\x44\xbf\x5e"
-+	"\xe6\xd9\x62\x4e\xdd\xf1\xe1\x28\x59\x9b\x45\x2b\x21\xa2\x90\x0d"
-+	"\x11\x54\xa2\x13\x02\x21\x00\xec\xb5\xd5\x48\xbb\xee\x93\x07\xcb"
-+	"\x92\x19\x95\x17\xad\x07\xe4\xfd\xef\x27\x95\xd8\xca\x68\x7c\x30"
-+	"\x54\x94\x65\xf5\x16\xb2\xa5",
-+	.c_size = 71,
-+	.algo = OID_SM2_with_SM3,
-+	.public_key_vec = true,
-+	},
-+	{
-+	.key =
-+	"\x04\x2f\x86\x62\xae\x56\xf2\xfd\x32\xaa\xa5\x44\x9d\xea\x2f\x3c"
-+	"\x8a\x33\x1e\x16\x9e\x6a\x32\x2b\x99\x08\x8a\x46\x7f\x97\xa0\xe4"
-+	"\xaf\xca\xbf\xe0\xa9\xce\x0a\xb5\x49\x1f\x00\x00\x2d\xbb\xdd\x45"
-+	"\x68\x46\xf6\xd4\xce\xda\xd9\x5d\x93\x5d\x96\x8b\xbb\x7b\xe4\xd5"
-+	"\x08",
-+	.key_len = 65,
-+	.param_len = 0,
-+	.m =
-+	"\x6b\x65\x72\x6e\x65\x6c\x20\x73\x6d\x32\x20\x73\x65\x6c\x66\x74"
-+	"\x65\x73\x74\x0a",
-+	.m_size = 20,
-+	.c =
-+	"\x30\x46\x02\x21\x00\xfc\x42\x4f\xd0\x0f\x4e\xbe\x84\x45\xcb\x13"
-+	"\x62\x99\x25\x9f\x97\x89\xc1\x0e\x36\xc3\xcb\x82\x5f\x0b\x91\x4e"
-+	"\x9c\x1c\xf5\x94\x51\x02\x21\x00\xb2\xf8\x4d\x1f\xa4\xa7\x9d\x42"
-+	"\xe4\x58\xec\x2e\x96\xb2\x9e\x9b\x64\x22\x19\x7f\x50\xcd\x2d\x9c"
-+	"\x4a\x9b\x29\xe4\xf4\xb0\xdb\x11",
-+	.c_size = 72,
-+	.algo = OID_SM2_with_SM3,
-+	.public_key_vec = true,
-+	},
-+	{ /* Invalid signature: one byte of s tampered */
-+	.key =
-+	"\x04\x63\x8f\xb2\xb7\x0a\x0c\x76\x41\x8e\xac\x90\x93\x5c\xe5\x2e"
-+	"\xbf\xa0\x78\x58\x8b\xf5\x88\x01\xef\xdd\x18\x17\x70\x13\x81\x5d"
-+	"\x0c\x1a\x96\x96\x4b\xb4\x23\x8b\xa9\xc3\x51\x88\x21\xfe\xf1\x9f"
-+	"\x82\x96\xa5\x6b\x3b\x7b\x9a\x42\x30\x1b\x7c\xde\x06\xf9\xb9\xfe"
-+	"\x05",
-+	.key_len = 65,
-+	.param_len = 0,
-+	.m =
-+	"\x54\x68\x65\x20\x71\x75\x69\x63\x6b\x20\x62\x72\x6f\x77\x6e\x20"
-+	"\x66\x6f\x78\x20\x6a\x75\x6d\x70\x73\x20\x6f\x76\x65\x72\x20\x74"
-+	"\x68\x65\x20\x6c\x61\x7a\x79\x20\x64\x6f\x67\x0a",
-+	.m_size = 44,
-+	.c =
-+	"\x30\x45\x02\x20\x4c\x5c\x20\x67\x2b\x61\x9c\x97\x23\x44\xbf\x5e"
-+	"\xe6\xd9\x62\x4e\xdd\xf1\xe1\x28\x59\x9b\x45\x2b\x21\xa2\x90\x0d"
-+	"\x11\x54\xa2\x13\x02\x21\x00\xec\xb5\xd5\x48\xbb\xee\x93\x07\xcb"
-+	"\x92\x19\x95\x16\xad\x07\xe4\xfd\xef\x27\x95\xd8\xca\x68\x7c\x30"
-+	"\x54\x94\x65\xf5\x16\xb2\xa5",
-+	.c_size = 71,
-+	.algo = OID_SM2_with_SM3,
-+	.verify_error = -EKEYREJECTED,
-+	.public_key_vec = true,
-+	},
-+};
-+
- /* Example vectors below taken from
-  * http://www.oscca.gov.cn/UpFile/20101222141857786.pdf
-  *
--- 
-2.43.0
+We have synced internally and are now aligned.
+The conflict arose because there was an internal review of patches targetin=
+g the=20
+same TIO IP. Those internal patches cover the TIO generator, while this ser=
+ies adds
+ support for TIO input. The two series address different aspects of the TIO=
+ IP.
+Going forward, I will be the primary point of contact for driving TIO suppo=
+rt upstream.
+Hence, we can continue this series.=20
 
