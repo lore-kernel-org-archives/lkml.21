@@ -1,96 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796663764;
-	b=m00jkJ0h6rF8WheoxRpidkCrYuTNdN0622QXgrq7gNJHvFiHes1lawpLfVtdU3fjhxXv
-	 7SBzF8dTuxTjnmkCrTLStWYZCmeYylSTol4oeXsNznH+OyxSs8IuPlLC/OcjCXU0lgvpI
-	 swgG5xJu4RalaXlsA2D9qBYSkQkt3KXNAZeAW+Gdpad06MlBUTK/VOish7X+OZbFJIvGZ
-	 iv57qWuzKLSFtxfrmVAjTlSvnNYpbu6+L00TgyJXcVBAsi08t7qqJzMUvs/h6VkHSLHiN
-	 FMrUsew53ZndVn4uJTstV9pxGFQDEOE7YwNaVgZcil3bDhTWhpzkAWy3gLsnLHebA5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796663767;
+	b=nwSQon0uOg2xIaWNl4TMy+TIZi9dck6OgMcftJgQm0Sv6Ijk5ElhZPykPIKvjHv1VKBQ
+	 luM5UR/fqx26NuF6T5aZkgDhDORnwa4Oc8oFuMcT9t5JXRZ8lhdlDnZ+yFaWSgYnqhN3K
+	 q+yT5t9hmsLE4DNcrXtNH0Lxq3i9XFDJbn35X6WCQly0cKUU3FT7qafmaLpsxGTAKJI8D
+	 5R/4MoMPdzz0kp2CoczMvNV7HxzQ7RDHdKBey1yWxDng2L8YiWIxXOrRNhCZ3AB2o6e9F
+	 gYcY4g/SceYKxQaK3bYGnLsjZxY9601YvpaJyUYN2AmmzBtjfVhDRCJUvwArg+ezwRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663767;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-	b=PHAxa+Fkru7Tli32KWzKfvGy+ufAVtUXjDtoOyyEUsfRM58YIYKMKOFgOkTULO/iC6E6
-	 6mSlumr5a9lLYAOq+MZcCM9RB5WEYot2PnptA8I73LlvjO7Cq9nm+4fmn1uY2EuDNLnSv
-	 eRgDsdxRptgha5gD850W9Ze6Af+kB9uxD2bPU/SEyzNomb+aSSlemrFhFER0y8A+s7j7+
-	 9zI+CdXzzw7Y2SoM2JsSZ7X3aVxoBYerWRx/i1gs5e1pmhImBWI83MqDu95cMm+xJMMcm
-	 m6NF3ne3f4Vlpgy6/z7y1uHzDVp5eJ3UvtOGNhsaHbfysZ3LDYZ4n3vhJm4LmBL7w5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uber.com;
-	spf=fail smtp.mailfrom=uber.com;
-	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=y6MWf7aq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=y2jOlSUMj5w8DOKdmYdMr4va+8Y9qiQhQvDZBiTZqgI=;
+	b=QMB6PhYY5ajThNdtCXEkOKcrL6luXYrfPdxOj1WTcG7dJLBIyha8GBxJ1p4ybqyt3lkG
+	 wsFnhVYv/DT/CKWYXl6LsBBO17YTiCuVfiEMFALd8gVfcC/r2jnCVyNtAoyAVepGeaXmk
+	 jb32av+Mx1xoqV1WAyvqOqXrc6jSk0xtbwPvy5shxCmJc9Q3r7etfZ500O4Z/7BcFoq7O
+	 IvVHfxMLs0W/amWcaSn1rCbWdiv9nonB5EwzbIoxYmThswRnnIb3nsocDkU3WTldopKqX
+	 DZzjtnB5YVoYUd6G7oXgS64kHlOPZJ8GNnmpxLH5oCcUZ2V53C8W7j5j9vTlFzuBXKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UjkLd8Ph;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=S7pR2UQc;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC88606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC88606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC24606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC24606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=y6MWf7aq
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67df3b1ca06so3644052d50.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:16:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796663763; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W8W/CDlToHkxqAyFWbNSc++mV3Rs+qdcTSeIVrf/uCsyqYHwdpvl3zRzY4IeAgfZU7
-         YMyMZ+1m5UaFwVEsbYRsbU5rtauYZ90MVF7I+NbhMFccaObyPhwPR1AoSmYCutPUn+Xe
-         xQickGiiWGj51IeIoc6Cm06YOVPCV9G4VQj6wiAZE8RIydQKwfVQCsEBmaL1lLqI/SII
-         p+ZG3Zkc5IrARTO1WjVn5j3wB6H1G4HpzZDt1Pbn83USIZu8VpqAHsOFGP68lpMeLq8p
-         vRx3eXJDRy1BqspqrxJ2PP0w8BUKOCOUvItUgnKRg9KggkRdgpwZtyByTmEfeveo4eXC
-         KJ9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-        fh=KRMHsgl/2FoVZzKnbLlQGoMRpfoQeNUvE1TpK9v23BE=;
-        b=M53SdTmcAiOdmBlnFu+dM2T4jmJgEX6zwv3OXM0+twlit3QYBasE+0ZrbjUoPAYgNC
-         7LWXFkrpd/f5KwB8VV0pzNijWyrPZ7y2C9DgHk1zuvQotlO93FHrN/+RlxLOy8BrD+ul
-         HeHvnWJNYpWonMU6ZW0BGNyAqUKSTZGbqPKbE/zqPQpCTImfJAFrxBMDdqz4AA4g20Mw
-         zU2s7bh1khr2OYy/TLVuAuzRFp03Y6PbvEnwjCSBIFPZEhcUxrZ4SVQn5/3XHApFYso/
-         aUl1EdIsDfp/KcZLzMfnZeUGAUrmvXn7bfk0vRDuUr5PaRZxofl26LXQ+N52PAGARVX+
-         C64w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UjkLd8Ph;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=S7pR2UQc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796663765;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=y2jOlSUMj5w8DOKdmYdMr4va+8Y9qiQhQvDZBiTZqgI=;
+	b=UjkLd8PhRjBb5LNZy65z+3RXovDEEUNjvlg+KwyqPpCOg+uInZZnE9xPmENgMG5CQogkPM
+	wQJSTXkFBebT7xB009D//KNmH86moqtfQxo58dUOZoJ9Io20chIvaRHdX2sq2wcuwRgNPv
+	gpH33X/96Xnshs+kXb4zbKQp7vKKTsA=
+Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com
+ [209.85.222.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-187-CI7lJzSJMc-jmgTa3_1-1A-1; Mon, 7 Dec 2026 17:16:03 +0000
+X-MC-Unique: CI7lJzSJMc-jmgTa3_1-1A-1
+X-Mimecast-MFC-AGG-ID: CI7lJzSJMc-jmgTa3_1-1A_1796663762
+Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99089f9591aso783241241.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:16:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uber.com; s=google; t=1796663763; x=1797268563; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796663762; x=1797268562; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-        b=y6MWf7aq02wlQMDDTmYNqJVSFrTPhWCmOmFHW5vGY0zY72TaCvCvCU6QVl0XfEYZX0
-         aO1KbNKgi/3tyjVkbxt5dnStubv0sJmsGOyP/hIRAH3U6svyfG2FBE3rL9bJP9SxmxoF
-         QwjbRDWdBEYoOz9loMRBugaQGZx5SGCp2RsAE=
+        bh=y2jOlSUMj5w8DOKdmYdMr4va+8Y9qiQhQvDZBiTZqgI=;
+        b=S7pR2UQc55J5wqoUMLioxUjBPD2CN/VU9xp5Kgq9sNinDjR85dW/zsn610jQpPDLr/
+         ZTmZcr7a2D62PqwyrR4CNSmW+CYvIu0ZhzJE94m7nasjaI/ldG3TE6aQRIdVaWQoLCkG
+         v2W8ZVHhK9fpqrK65ewRgUf72jq3sJfl1gfeWvuphd4rqFGfRvPzkYJaSym6CXDU6B7x
+         ryKhmFwbxGGRDTuE4JqFwXIn2XPiPqWhI/MZE/PArOXRv4/jHleFwyQNIAJmJ+dX5bIm
+         B2pj/HYJSL7sVxTtyPzNGBRq1NSPU6C14WYkZJMX04tiBaLuzGgMBhjN9jXTHA3xTiP9
+         JRgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663763; x=1797268563;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
-        b=hXtcHjr9DxtgSjBcJ2GSP+ijaOdIC1FZL3zJXhzBlZtCbwRl1G7JXwyDrPq4DXIkYw
-         eDJ3Tm5rC0kUCVUzXbjIWyT6lIzzZRN53sarSMZnfae/Vs9x7EcvwzAHJ+TN5wGABBRo
-         X/OgV1JFrR+uasMZkl3zhFgnNYh8i9dNjejnvu45CWGmv1F0iBER4NOSDZ1IlEXBTdKy
-         SkseJd4jT2baCvEGPR52EleyEZv+HiOXTZV03DOxUBF2cqzQudMl5zCu2+VHx9Q3+Itg
-         /QAI95TbJzoaOv8xsRppFxxxghlLizz4m5fTdTAeh0Zqg1OJeeg4Aud67EJzsPTVY1Cq
-         nPbA==
-X-Forwarded-Encrypted: i=1; AL+hErGUbOkOiEU4nzTG6zJJXVodYxUXC04XV8jpXK+2gRnaw7xYr4fyFjfMUJcjwD2kw2k4J4KzMedke3R/5MM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuxS0lgzfO23+8kqf9DYeF066AOtGie82Bf2UPIZG903LyjH+i
-	jttGpg5SOMq+gVNogXYvzMDchv5ScG+VaEDX3fVXcxg8ISi2pYVzkxZhyuldsE0/VIoNsUelLn/
-	FI9SmeLlWEbOkjMm3D2qqQ9y16hKpRBECWba01ukIsA==
-X-Gm-Gg: AZFdTZePrzfGii4nxFG3wM1ALApAq5YbRiwBXG6D+XgJe5GFuCe3WbgDP5MFXaM2qmf
-	pD/ShtpakMlRYzZOhNkx1NDKjaaWh+z30Y3KX9/7GbUAsv5PPwlU1VAGC90JMZ0rSEB5wfMvxDC
-	wVU4uFlcutchKqDMy+b+c0xntDikmASyUbEop/AwTxSp5lClXoAScTnX+gWe0Ua6DD/IlckAvA3
-	X2cp27MyzM1dEn1EnEoLrmtOaf3NU/bCnic+UIeVovpoBxeTZPubVZq08m+B3v/+u1ywdj52Btl
-	oZscfVYl5pAOgPpArvPbAmXJz44eNck1oVWNhV1pLSNVzLKWPzGeG3awGViKx8CZZ141ERVNjAT
-	VWtYGz1CDZKrMmj/S4Mvh1EIqekZRnLeooJV0clmZbzi3pTZ5/55m11azHzmhI9Ubi3r/Bw==
-X-Received: by 2002:a05:690e:4399:b0:679:93e2:2002 with SMTP id
- 956f58d0204a3-67f724505f3mr3157128d50.80.1796663762637; Mon, 07 Dec 2026
- 09:16:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796663762; x=1797268562;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y2jOlSUMj5w8DOKdmYdMr4va+8Y9qiQhQvDZBiTZqgI=;
+        b=ocR2u7h774oqUXinb/vLwTydL7QXv16EV220hG8o5k2dbAYI0UMfb0s/YHusLID0w2
+         n9SjW2ESTnMYv7dFMZ//RxlmU6am8pnPzjgKxpEJmIckOUOXjH0u/6twUIAgW8R04SFH
+         6kEK+UZEwQpjKkaiweygCiyopVCoT6md/oeXeyhmuuILdECwndKzT4YhkAsMagXd64mU
+         zuhrGicgigvb7vtM7hxZq2FO6LiKagA7EzjGI9Bpaj8sGRIGExGku/Lvm7PB7dTxDLIg
+         GuszYd4ZdKg+S+FNVf970oY57eFLX9kpPwmU1uKulatk5Gzj3S5cAvRexeuenHcyLhFx
+         IILQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/zBwlwJSNqXW1h3oz12S6t0Zn10yIaI2dUGqoSSjn7VR1EVhyfu7jzHY1VZ17A9dhKIZu8y6K6zlPAeo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpjC1ho+x9GaE7BfqD/5R5u8BlnlG5rSW5HOov9fy5kDRZOuAP
+	Se1KBYIYVy6TKlDGYJkq7Yqwj7MAFHmzfl1hnuGhc30ayWgnDqHWEfOJVkcSngCc/38fSQJrpL+
+	E5bScuOr7j+KavLQwh3FGEY/rhqz174Q+FIxuY56N4tJJ2DDOozhEmQFeqd/B4LzL/g==
+X-Gm-Gg: AZFdTZe4USt7cwxDA+kNegtYoczOOf3HQQVFD67edHz0Mlyq4RqLxy4uZsaLycKtJ/4
+	k6qoaKa6Q7bwpNaTUD8Uuvo5fXkwXxLptuX/96u92QLjCIfKy7D76VzObFA9CuA7PhjXeLzT3lZ
+	wgZo/YSf7lBHvMvrDm9828lsfheiafchgPtdwbk2IMdLOwnWxJbiYlQsuhijt4UPrvMW7tcmNy3
+	0gtE0u/dBd4DaBBmkx48QZfa7NLoWZYPemTsXAZZWgMKgu6cXSfyL3C9ImvbWPk+FZeLsAzfj8d
+	jBjkcG2FkXFNFfC2ypQcJzlMAFr4xH7Mdfv8VW8rgcApJPGlj8jNxiD96gtY/CS+oFgLw8t0ZgW
+	YoyFvCMK4mAWLI9XS2wxwJA+WGYMlBkV9DEzNgo8ZCT/2AcYaEaDCdiIpk3YZyW93MgsHSTqvrN
+	6KMmngHPjAHQwOyQFvyrA1d2b+hw80rPnTnsJ765LdQE4=
+X-Received: by 2002:a05:6122:4d8b:b0:5f0:46f8:57db with SMTP id 71dfb90a1353d-5f046f8818cmr436762e0c.0.1796663762246;
+        Mon, 07 Dec 2026 09:16:02 -0800 (PST)
+X-Received: by 2002:a05:6122:4d8b:b0:5f0:46f8:57db with SMTP id 71dfb90a1353d-5f046f8818cmr436743e0c.0.1796663761781;
+        Mon, 07 Dec 2026 09:16:01 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d39fcccsm6779789e0c.6.2026.12.07.09.15.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 09:16:01 -0800 (PST)
+Message-ID: <67c3dc6d-d3a1-4668-bdcd-a99e09fd06dd@redhat.com>
+Date: Mon, 7 Dec 2026 18:15:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,36 +112,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206190053.3584-1-irogers@google.com> <20261206190053.3584-4-irogers@google.com>
-In-Reply-To: <20261206190053.3584-4-irogers@google.com>
-From: Alireza Haghdoost <haghdoost@uber.com>
-Date: Mon, 7 Dec 2026 09:15:46 -0800
-X-Gm-Features: Aa3M54pWUCKkcqRSlFtvyhxf39LGhP77bJ1xOBersjdo022mNkQH7uEpQlc0MbA
-Message-ID: <CA+w=M=ROmGZGp=xphJx-sb2zbEQdBsjL2au_LgGXDJAPj9ck2g@mail.gmail.com>
-Subject: Re: [PATCH v12 03/12] perf test lazy_load_symbols: Normalize vDSO
- temp path in report diff
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
+ power management
+To: Jonas Jelonek <jonas@jonasjelonek.de>
+Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ russell@personaltelco.net
+References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
+ <20261207121314.51890-1-pabeni@redhat.com>
+ <5d88d2d9-e642-4178-ac0c-43827160c1d4@jonasjelonek.de>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <5d88d2d9-e642-4178-ac0c-43827160c1d4@jonasjelonek.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 6, 2026 at 11:00 AM Ian Rogers wrote:
-> When a sample or
-> --children callchain frame hits [vdso], vdso__find_or_create_dso() sets
-> dso__long_name(dso) to a per-invocation mkstemp() path
-> (/tmp/perf-vdso.so-XXXXXX), causing consecutive perf report -vv runs to
-> differ even when both use the eager loader.
+On 12/7/26 13:21, Jonas Jelonek wrote:
+> Hi Paolo,
+> 
+> On 07.12.26 13:13, Paolo Abeni wrote:
+>> This is an AI-generated review of your patch. The human sending this
+>> email has considered the AI review valid, or at least plausible.
+>> Full review at: https://netdev-ai.bots.linux.dev/sashiko/
+>> ---
+>> --- Patch [1]: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management ---
+>> commit 7275aa2ad476a8b502987cb485c3135f0a78be13
+>> Author: Russell Senior <russell@personaltelco.net>
+>>
+>> net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
+>>
+>> This commit adds a SET_POWER_MGMT_MODE command to both dialects: 0x17
+>> for Gen1 and 0x10 for Gen2. rtpse_mcu_register() issues it to put the
+>> MCU into dynamic power management with port priority (mode 0x02). Probe
+>> fails if the command fails, and the mode is selected before the
+>> disable-ports GPIO is deasserted.
+>>
+>>> diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+>>> index c70b09ca20122..e382045932e9e 100644
+>>> --- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
+>>> +++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+>> [ ... ]
+>>
+>>> @@ -369,6 +373,26 @@ static int rtpse_mcu_set_global_state(struct rtpse_mcu_ctrl *pse, bool enable)
+>>>   	return (resp.payload[0] == 0x0) ? 0 : -EIO;
+>>>   }
+>>>   
+>>> +static int rtpse_mcu_set_power_mgmt_mode(struct rtpse_mcu_ctrl *pse)
+>>> +{
+>>> +	struct rtpse_mcu_msg req, resp;
+>>> +	const struct rtpse_mcu_opcode *opc;
+>>> +	int ret;
+>>> +
+>>> +	opc = &pse->dialect->opcode[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE];
+>>> +	if (!opc->valid)
+>>> +		return -EOPNOTSUPP;
+>>> +
+>>> +	rtpse_mcu_msg_init(&req, opc->op);
+>>> +	req.payload[0] = RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO;
+>> [Severity: Medium]
+>> [Finding: main-7-1]
+>> [Sources: opus-5-5]
+>> Is the global power budget that this mode checks against ever set?
+>>
+>> This function writes only the mode byte. enum rtpse_mcu_cmd has no
+>> budget command, and neither the Gen1 nor the Gen2 opcode table maps
+>> one. In the Gen1 command family, 0x18 (next to 0x17) is the set global
+>> power budget command.
+>>
+>> The only budget reference in the driver is in rtpse_mcu_register():
+>>
+>>      pse->pcdev.supp_budget_eval_strategies = PSE_BUDGET_EVAL_STRAT_DYNAMIC;
+>>
+>> pse.h says PSE_BUDGET_EVAL_STRAT_DYNAMIC compares "the current
+>> consumption per ports compared to the total power budget". It also
+>> says this mode "is managed by the PSE controller". pse_core does not do
+>> its own budget accounting for this strategy.
+>>
+>> If a board's firmware defaults to a non-managed mode, the MCU used to
+>> ignore its stored budget. With this patch, every probe makes the MCU
+>> enforce whatever budget the firmware holds.
+>>
+>> If that budget is below the real supply, or zero, could PDs be refused
+>> or shed? If it is above what the PSU can deliver, could the PSU be
+>> over-committed?
+>>
+>> The commit message says the driver should "ensure that the MCU performs
+>> dynamic power management with priorities as advertised". Should the
+>> budget also be programmed here, or at least read back and logged, so
+>> that the policy is actually established?
+>>
+>>> +
+>>> +	ret = rtpse_mcu_do_xfer(pse, &req, &resp);
+>>> +	if (ret)
+>>> +		return ret;
+>>> +
+>>> +	return (resp.payload[0] == 0x0) ? 0 : -EIO;
+>>> +}
+>> [ ... ]
+> 
+> See my response to that in [1]. If you'd like this to be handled in
+> a specific way, please suggest so.
+> 
+> [1] https://lore.kernel.org/all/502140fa-a266-432d-ab32-56c8ce898f49@jonasjelonek.de/
+I think that the separate net-next series is ok.
 
-Thanks for catching this. I could reproduce it without the patch: in 1
-of 20 recordings of perf test -w thloop, a single sample landed in
-__vdso_time and the eager and lazy reports differed only in the
-/tmp/perf-vdso.so-XXXXXX name.
+Note that at this point of the cycle even this of fixes - H/W init issue
+present from day 1 - should go via net-next, too.
 
-One small thing if you respin: I think the function here is
-machine__findnew_vdso(), not vdso__find_or_create_dso().
+No need to resubmit, I'll re-state the patch in PW.
 
-Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
+/P
