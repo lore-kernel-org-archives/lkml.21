@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796662539;
-	b=lrEvmCIjVi63XsyQQQ/UxPBm9RPEqkJFmJ6UkBfhQgHizdjWdLBZ0+Zc+knt4xj9GSmW
-	 jYtY4DMFUmb8zz2ZfENw15hUivBZUOoogSWUR+WT0j7XT9wh32XI197yNqJL+ExU2oBqW
-	 5QYlotxspAr4E9ENgaYUM7Ad8Hs9eo+PR42AvsfmzrVQe4jAeFDeDW7RYetMdd1U4fShO
-	 xsvizx15Y9itbQTrhIlInPUHFNE5QV8k4uewLSPmrrSX0kklx1/iw2piSJr6cWMn2sfA5
-	 dxkjWzzygYm8bdKc9gWQkto8GZtQBwd6X6TjwQTI6vean84AkriFNsPuwnUrKDIsj4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662539;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=00+mEPjFRw0xYEPWYLiUEdtfMh6vpwACsxX55qtZ6NU=;
-	b=aPtvpq+UF8Q/PeudOd8I/OsoxPA2yS4WKJC+VT2yEMPxVfTiJOCp6yS5qtWgHMaGWaTC
-	 GrayWapnK5r/j4nvdr5//Ntz7fLp2JdYP4wiVJn9XzwwMv8nB/eo1c8+27Tm+jmVEEfQS
-	 l5VlJonSfRiWmT10mhfM+yuvQiWUI0VDScZUMbG4PD0+xHNbR14WDhSBVtavILeXgzqZR
-	 YMCBiHCwtzUyRAGyA5mB4SwX8A3bCSV3Sbdcth/VzXRxHDorSnRdgoDENO1O7HPPe7eDf
-	 MC3SIGMCje8kmCnNFu/hgYARAY4gVs0s2ckzYCnXmlyHG/FPam9mOIWMD2qGPFQTelA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=udE4oRmB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.56
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013056.outbound.protection.outlook.com [40.93.201.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796662558;
+	b=SCi2vqrz4IDmByFiaJpdgo88p8vKmb453n82I5KPkxGvswLBNLHywlqsxXo88fKZxCT/
+	 6xeYkv9g2DzVJFY+kdGYdTDzW2DTwI2+q8wxL+tae5hwYJNdPquKlqEi3cbb24lHyCChs
+	 1XGm6DwPReDfg9YyHVxK/gD08gwXDhRxCv4mTcOVTX6Kxz78hbpD6W16jNe7YScRaOOor
+	 v7X4+AnpBdBJgHfkpsKwfI2y+YEMz186nbSxmU56T2bfatntXJvpnsSbE+KPTGC8jG5Vx
+	 N9pI3c6Xa+8gmuGinZT+Cnm5WaTxLwqq7fJNemEvlSrqMc+F300i9x7b3nxo1jOfYhg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662558;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+	b=fhSV9LmR+C7fFoXO6NugDaIj9eZXzWflQ901tcp/gxv68K9tEykoL1ircI6SAXwxvch3
+	 DAjCfw/JjmLV1hIM6X0iWK0iLJ0ge3IttMaeAhUNIlwtXh5GAj79JkmH5cdr/0C2UmtuU
+	 E/WpNeRw3iRxpMc23GLjwDCE/eGsunvV3oDf4N7Maqe6Lk6cbkNGdUaxOzEedXblVDtu/
+	 2wd7Xr0THNmU/y9WA7Y3oXuZ59oANX/SWoGqbfsUUA+P10ndyOrXvrvLBgihlApC+m4x4
+	 Qzwx6nZ7ObWBunyrLjCUrFqe4VRksc5lyJ82br9l9h6ou1fiALP02JCerPJPmdi0Dhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpwdGBcW;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF35606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF35606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1D7606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:55:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F1D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=udE4oRmB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ykCZL1DyFeTOERj7fj7t3CGkbeEeu/NW/GE2w9iiPfScijgoHFF7n4NcWIrUPVUw9wcbZe4dNTe8yZ1oBd4a4nI0xAzWWx9dixwnRyf0VK3ZFQfMwaw1IUKVnf9Yg030t6iFnZYmWlGmG8AEWiXbnQt+sSn+yhJMbaXRUaR5eS3kV+SWwkWf3vyAjOEwVO3e/9FHYwomumqd8s8tPMtY3h6CT8kYJioQ41ZV9ea0sfc9JgyCwHHmWXXGxPGccRblbCcLvcielujRvCxKfh0IOAW9SEMldND2eswIxYrS5MDh9ZFAl5RY9E7Rq6eiKjziB3IGuor43JnAqgaO4uHgzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=00+mEPjFRw0xYEPWYLiUEdtfMh6vpwACsxX55qtZ6NU=;
- b=vFbzMXGqwyKugmhsMSJn8VS8Azqn2KPsTgEZADfXUvH0WXybDj+/0tXUvZh27cwENHAZgf6ZPlGuHMJMrJd5gPvCd0ZhufbvbA3yTDXi33WFpbKcLBir8oQnGrUOKXucafE/g+LQLSiX2So1/f8fTI2b+mUk7m0yiETZ+YLYqmRlV/BEZjh5ii12jK5f/a1zgBygi8uxBe4UQsBUm88t2dzekCSUPNeYyZa4FqnuPB7eyiYmYTe6yfmtLD45WPHJQGWsRmN7qcXASyAVtxH0mMuET84UXDpYxIMKjUVqVTN0UHybkTxU6U19agZt0vDueqwxul/1N2Z/JuBgLgWOxw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=00+mEPjFRw0xYEPWYLiUEdtfMh6vpwACsxX55qtZ6NU=;
- b=udE4oRmBzTGtBE78YDATGlVNYPW5cXzfw4QiHJYLnhZ7MhC1eGr9p55J0kKJYc5cv93iLSQl0piUi1sv0irjE1tbzfGgZRB0dBIImtZK/efLqwyrB//InCHqbnA62UOc40PFN6M5MzC0xPUB+VPGlB23JjrOcthrTTbDl626IPLReOuUG2/Ck0pjq5nLjjOFkOBpS7q/jFh2fWkcMM5SBdtwfMlfoP3NDSNzQN0MIO3D5pGxNYuJ8/Xq4+KEM4jjFOIRAVHVPss4UI34mOuF6WwXeBfWE1Bi7bDV0p9qxJvYPVlTilNL+sFFt3JFb+qthA/yWDwIHZUKCBdoyTZz1w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by BY5PR12MB4084.namprd12.prod.outlook.com (2603:10b6:a03:205::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 16:55:35 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:55:34 +0000
-Date: Mon, 7 Dec 2026 11:55:33 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Alessio Maroni <alessiomaroni0@gmail.com>
-Cc: yury.norov@gmail.com, akpm@linux-foundation.org, david@kernel.org,
-	mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-	linux@rasmusvillemoes.dk, xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev
-Subject: Re: [PATCH v2 1/2] bitmap: add bitmap_all_set() and
- bitmap_all_clear()
-Message-ID: <axblBUvqik_prTR0@yury>
-References: <20261206163641.430682-1-alessiomaroni0@gmail.com>
- <20261206163641.430682-2-alessiomaroni0@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206163641.430682-2-alessiomaroni0@gmail.com>
-X-ClientProxiedBy: BL1PR13CA0016.namprd13.prod.outlook.com
- (2603:10b6:208:256::21) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpwdGBcW
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so2008619f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:55:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796662557; x=1797267357; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+        b=HpwdGBcWX+3euhXiL0bqP3xkTPFwz6nVVaFGuV1qbz99g9vW3Tns3Dl40u8iD8Topq
+         98aWTGdAu5iKZ9TlVd/RV4Kcfb0ie4QCEzkJCF6mUk1BilIIT0H7GvJRk7AnWkAJZEJa
+         Qjd62eWdRTuzINarC01am3BzkpLfNzQWOlr/6K/Zf2CHaQT8zbqbyBS3nwnVka+wljQy
+         U3h/ujmOO0pqICzgJkXLLawrKVW/XE4apdDapXbm7xNDe4Jx7wOFp20g0zxp6KCOeFxf
+         uOlRdyjdPd6+M5iL21zoPhFEQaDBwCNvh0uq0zIg0Etn5NHWMqevPBnDJSx/rMCt0zpQ
+         rKvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662557; x=1797267357;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S2N+hgveZWGtKtdf42vjqgRnfMccXgCojx4FUc5Q9r8=;
+        b=mPwbbFb4aSaYSX/gzQus0o0je2YzASEcfPN1CQdn7yk8ISS371yMgdPIqlb3SIe4+p
+         AAQB2TAZU6pxgNfO446wpvHoSW+apeKPpJVT12k3lzqrgAKNG4mGzXILMKpgCymDNV+B
+         H3qXQgfXqeFJRwqcQ1XGzaMlh03op2Q1csD48+LH6fOV25VG00KV1WNKD66Rgpf8p5DM
+         KfuGnD0WTV6nMuEH/C87y16OorYUkn+F8PYwaeO6Q+6eifP/vjjjxlRzKrsQsQAC+Txb
+         YTlB4l24z5Oo2fYiuwHAZku6W5YfY3dmvYjmOWWJ+dxQP9D7fytuTGpsPoOPni8Mtadh
+         xV2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEqIawm/rQXYOKI6Mi+6HGOVM7OW0NJCeCL3ih9QN22IMGTVXJr7EjQIfb1PzAPeU5njeWGPZf6ydx3Ggo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH67yJKn3FLGVDJUgW021hPuFLHZiJC6waNsYkqy88xaLHXdDeW
+	eC0SVo4oJfJomabvf0bBUMVEprVvsasj/KT9/qWf56oOA+j3CMuGKthC
+X-Gm-Gg: AZFdTZeCwwA//q94VOelvs6JYfwl9jCAVqL/3Rbcm1W9JdhZWgcq3LRBjbba86eTrWZ
+	UeUeUCUCmDr7PZ8x6YPH/SetLLnQ+IwCvHaol+JYMABNcStTox8JClj0y1xr/Szu8t2kKlfYhhD
+	Pj61VPgDLSNFlPBSpsiFa1G96UCukz3P0icMO20dxSVGaqlxLctN/i0sDK7xQkTes3Kw5FF6v1k
+	IK+nuypfROrnWa4cUlKoOgUzZHVMg52e41Z0DpZruQgaqsAIXXAcg/VkY2vLIW03lGam4zS/eod
+	Q3PYuP6fZvY6HhO5cZecizouXHt7mooaa4t1GsWFua6IoqThtEfnCzHQ9E4MBBJbGwbeHIQruD8
+	y7wP4tDZVnN9ORVBO4tBk8byRGctg00RFu4BJFuKIPgz9zn6vs0Ley9VEI2J4A9G7OASRE4MIm1
+	uzEQpzWS1GwIKLeSw1iNrNfmSbndEzPphHXzDs5GIVvrLWtd6s3HRtJghthpWyBf2iII6i/wpIf
+	qYcXdKVKClKmFieXkwIfI3Px0ySjlczyWP1W+NrCizhvYw3gNE+AUl7PkXzRB/sEOAu2FwmLLbr
+	jRj8TkvZpc+lAORoxi6xwzS2XRZwWAtZ1Iy+aqATW/ycao5CuOJinUEH9dTFuZlRW9q3LI3f
+X-Received: by 2002:adf:e189:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4d1e9b209d0mr19956735f8f.35.1796662556536;
+        Mon, 07 Dec 2026 08:55:56 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.55.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:55:56 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Subject: [PATCH 00/19] clk: mediatek: Add MT6895 clock support
+Date: Mon, 07 Dec 2026 19:55:48 +0300
+Message-Id: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,248 +91,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|BY5PR12MB4084:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2e5b1796-ae33-4bd3-f1db-08df5482e93c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|10070799003|4143699003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	Rn7JznGy/KUhaKBBcwykXIcF4ddpvB1+VKL2/T/RAosodFZiDWBvpcYJUFZqNWwE1pGXA8lr2Nfnnd3E9JmsM6hwemGK7dV0wg/83XyB79W/PbRghFdwcZxlriyGjHJAA0dNuKQ8IWMpOjI+FA2/8O4zDCdRouCXDrHhpOsDWBPKnYWJX89qkhMA607uUqVPt5GqnmH8pULSJkL6662309kiGMBuThEekyz9l+OzL/T7NUXhqrYvcOQNyS7mF45GrdccBojh78d222l6aVluvt+vJvWbLZBB14wYqaPll2ODunlt5zGKSxVAb7etOlOT2GTrXTcBeV/NnZ7L1d0I4ML6CSstqzWAYKMn7N0YwtcbM1Vt6GWyfQce5/dpOHEptQtA/4lSh+P6HmFeqTCXjmiiamiYI9C3JAn75enaKox216a6jY8lUaT/pyjjwjiTV4NdnV+gs0J0dbiTKVkfpSr+bv+tm8N7PvZxUxPeGc9TixeqfD9E2TjkY9bAhKmj1IbJTpyX/BH015vDUzg3On6A5r1YF2GbAOqEbxCasvKV35O2+vmEYV84SJb0EOcSwtNvp5h8Dy5PbUEmZSYp3ZJGHXeSLYSBIqhhhdIadjcmaU/aKBcZqhdnffGg+yk2qsnr3LwWbKVizh0yxHSXk+4kwHYLZbgwh0G3isMDdTc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(10070799003)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?sCVOtQYJDYn9yN5buvauhjEBOzkVArWhl4mrcEe6J645ZLQbmwJNMsdHopUW?=
- =?us-ascii?Q?P4c2IBTMd0s/NvMV8DsnAeGNTY35a5w7vfGL0Lt/9PR1IXER+0U3BgLXT2ee?=
- =?us-ascii?Q?Y7igV9lMM/DqPqfdgJ99rg6PIHjf1DF/RDD3OV99QYQoL9zpZiDZmvtHW74A?=
- =?us-ascii?Q?lUotcDpdhH4Bfxiq8CXNsbboI36hgc62nYVfRvlTMJH1gxiYJoKwoEZVBssr?=
- =?us-ascii?Q?TxcxgCc9sJDVvQh3TBchHmd+NaSICxSvVwtXg3hJApX3KctUrmqBaZBmn9uF?=
- =?us-ascii?Q?1IxDifZqwKnctXRnAfWM4kQeFguWJv6oBg+SY1VA5q/OPGc2SIT4tlRS1Crn?=
- =?us-ascii?Q?fyoCx4kmMvswU9SSPjXpYxZzYRXMYSpnZM7dp42g1XF8iHZygqOUNSeQLJPy?=
- =?us-ascii?Q?pgfbNoTBdJ69CGrGdW/lkkp7Ltp5nSXcPSjnBehT9kIt0qzy9mPxzxG1NlI3?=
- =?us-ascii?Q?tnKMfPIeJNiKqk/BbkA5KWU9xubL+zIJWsGWiNFum5/03YNGSv2tbMNX+/1x?=
- =?us-ascii?Q?H4DJwhi8ZREnqJZnVzrH2J9ubo0cFERpMl9O3UK7ILU4SfVdts4Q7XrtnfN5?=
- =?us-ascii?Q?+fhnbNW5ecLMYk8++9CTlsNfcgR/c8cW6n+HJgz4LBzdDvoc4wgx2/xioThZ?=
- =?us-ascii?Q?glpAd07KtHknztJ/vAgn+fje8PRGuftNF02QiRUHaJXok224gYfo9UE1CmM8?=
- =?us-ascii?Q?AcT/TMBGjYjNWdUU6e413VZvmJ3zxrdxEV0Y/cJ3SjNbisR8yQLlgmMZWoP/?=
- =?us-ascii?Q?fLvcKyMYr3mqvA2We+KXEuc+75sJSqwpdcQe+zts5loLff3p9iGXo7H0BMPz?=
- =?us-ascii?Q?emcde5WhwRLnz96Kv9+eFAC4BSsR3wO3j3NHOe79O8QZWVkWcGatSlVbGtzC?=
- =?us-ascii?Q?v232cUuRpr65khhFQSh0YPi0aULefXnn6KJNOmPXtyummwxLfs9o9zk6IzHt?=
- =?us-ascii?Q?TChsxVFv6VPLQxjzRVKagrN9D2CZa6P/6ZdetIZFwPaNhledE3yCQJwQypQn?=
- =?us-ascii?Q?gdmRPSLJwFdWHxmaASzD+h/wrancd2nBU48yGUXjdgPhq3SG+yFOFtfwFpGh?=
- =?us-ascii?Q?OAOhA2KR5eA8k9ujga+K5dHvhzi85HEac86EFGSl01YX0h45srPV/XbHY+A9?=
- =?us-ascii?Q?XqQjsd5q7JSd6PI89BGWW+AI8UNdcFOkjzntfA/J50fFRNK+EVN7z/qGAAaL?=
- =?us-ascii?Q?pA7XN0WoHisZJNGnIgBV6Wq5qc+IEyT8f6nEZPusfXEGAzps01aOgVXEhgBF?=
- =?us-ascii?Q?yOf7vacHed77uoO5OerXfAVAZCFbK+BnppNpqZvvpzMEUEITEZ592/F+NpDR?=
- =?us-ascii?Q?/TY5VwUHFrG6UhjP7D7wJ9esvA6W5ayedG3C15moo/uUY0CCnGtRUwlnIvhO?=
- =?us-ascii?Q?Sc+RS3GtzpadeukcorTojh2ChegqoFiZyT3pIkcHaYfWnqPr+ZapJz5vWEfD?=
- =?us-ascii?Q?+J0RvoR4wtwcs4AUzg+mGRIEbet8BeYvStgobBTf8h3BkDEKlUSIt7J+pSfa?=
- =?us-ascii?Q?2fJjW2w6v2gx7bTT2mV+P2fGZXo4nD4zqF87Ow5ILfmZuzAvQk0rVB0NZJZm?=
- =?us-ascii?Q?800Q5pQMcJA/XxMSGs9a4QElMj7zfDYjJvO6uSORPI5KTdfoo9nW2ZGTt1qL?=
- =?us-ascii?Q?Q57zqBFBmDWlGe+Z7mMQslgpoip4vVIpN4liBrtLX9EbXYb78zB0j6kmAtZ8?=
- =?us-ascii?Q?4bsZEW9yPAyDJYno/FYexKIGedGd+p6QOq+s32/o9LRifIkkXtmGVElFv9ab?=
- =?us-ascii?Q?hvBSrvg0VweOSIDusQxmj4vbYE61g3ERUa5WwtW8+nmXdWNkpS4c?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e5b1796-ae33-4bd3-f1db-08df5482e93c
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:55:34.8410
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1ALM81h6vDa5960AXURIzK5ctisBmLSbfsBtFt1Gd/GWilvMkhuNBeL9pFXEGiZb7CDZfKYsY9XuxBwDWh/xEQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4084
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDVpK0pdRSyowfhPi0jE3RXLb
+ /HeBQ4toYMsuMDiQY6W2UOEAZiunFtkVHuD5FIJwTUz48CmTaU6ZpEqeVJLWSnNwQerxYbOb5Y
+ Xv91e9Wi29wD3/QBgCLmkbgAAAA==
+X-Change-ID: 20261109-clk-mt6895-36a07d22b690
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ mfd@lists.linux.dev, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On Sun, Dec 06, 2026 at 05:36:40PM +0100, Alessio Maroni wrote:
-> Add bitmap_all_set() and bitmap_all_clear() helpers to check whether
+This series adds the clock drivers for the MediaTek MT6895 (Dimensity
+8000/8100): apmixedsys, topckgen, infracfg_ao, pericfg_ao, the I2C
+wrappers, vlpckgen, the GPU PLLs, the UFS clock controllers and the
+multimedia clock controllers (mminfra_config, mmsys0/1, mdpsys0/1,
+imgsys, camsys, ccusys, vdecsys, vencsys). The infracfg_ao and the UFS
+clock controllers also provide the reset lines of the thermal and UFS
+host controllers.
 
-We've got bitmap_empty() and bitmap_full(). Please keep the naming
-aligned.
+Four of the PLLs and nine topckgen mux gates on MT6895 are shared with
+other masters and controlled through the hardware voter (HWV). MT8196
+also has HWV muxes, but reports their state through FENC, which MT6895
+does not have for muxes, and there is no upstream support for HWV PLLs,
+so the first two patches add ops for both.
 
-I suggested the bitmap_empty_from() back in 2022. Can you pick from
-there maybe?
+A PLL or mux that the bootloader left running without a vote stays on:
+it reads as prepared or enabled, so clk_disable_unused() clears the AP
+vote, which was never set, and the clock keeps running. The MT8196 HWV
+muxes and gates behave the same way, so this is left for a separate
+series covering all HWV users.
 
-https://lore.kernel.org/all/20221028014834.572819-2-yury.norov@gmail.com/
+The vendor kernel for MT6895 does not describe the UART mux and two VLP
+muxes. They follow the vendor driver for MT6983 and agree with what the
+preloader selects and with the frequency meter on the stock firmware,
+see the topckgen and vlpckgen patches. The gates of the second USB port
+and of the UFS host controller and UniPro get different parents from the
+vendor driver, after tests on xaga, see the pericfg_ao and UFS patches.
 
-bitmap_all_set/clear() naming is the absolute mislead.
+SCPSYS needs some of the multimedia gates as subsys clocks to switch
+the multimedia power domains: the SMI common, larb and GALS gates, and
+the gates that clock the ISP and camera sub-blocks. The bus protection
+of a domain is only acknowledged with them on. The controllers that
+hold such gates have no power-domains and no runtime PM, as on MT8192
+and MT8195, since SCPSYS could not get its clocks from a controller
+that waits for it; the others (dip, wpe, ipe, venc) use the power
+domain of their block, as on MT8196. The list of these gates follows
+the vendor DT; on xaga, powering MDP0, MDP1, ISP_MAIN, VDE0 and VDE1
+off times out with the gate closed and succeeds with it open. On
+MT6895 the gate registers of a powered-off block read as 0 and ignore
+writes (also checked on xaga), so clk_disable_unused() and clk_summary
+do not hang on the controllers without runtime PM.
 
-> all bits in an arbitrary [start, start + nbits) range are set or
-> clear, generalizing bitmap_full() and bitmap_empty() with the same
-> (map, start, nbits) signature style as bitmap_set() and bitmap_clear().
-> 
-> Include compile-time fast paths for zero, single-bit, and small
-> single-word ranges, falling back to find_next_zero_bit() and
-> find_next_bit() otherwise. Add corresponding test cases in
-> lib/test_bitmap.c.
-> 
-> Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
-> ---
->  include/linux/bitmap.h | 49 ++++++++++++++++++++++++++++++++++++++++++
->  lib/test_bitmap.c      | 42 ++++++++++++++++++++++++++++++++++++
->  2 files changed, 91 insertions(+)
-> 
-> diff --git a/include/linux/bitmap.h b/include/linux/bitmap.h
-> index 08de1467367e..feec00b0957c 100644
-> --- a/include/linux/bitmap.h
-> +++ b/include/linux/bitmap.h
-> @@ -61,6 +61,8 @@ struct device;
->   *  bitmap_weight_andnot(src1, src2, nbits)     Hamming Weight of andnot'ed bitmap
->   *  bitmap_weight_from(src, start, end)         Hamming Weight starting from @start
->   *  bitmap_set(dst, pos, nbits)                 Set specified bit area
-> + *  bitmap_all_set(src, pos, nbits)             Check if specified bit area is all set
-> + *  bitmap_all_clear(src, pos, nbits)           Check if specified bit area is all clear
->   *  bitmap_clear(dst, pos, nbits)               Clear specified bit area
->   *  bitmap_find_next_zero_area(buf, len, pos, n, mask)  Find bit free area
->   *  bitmap_find_next_zero_area_off(buf, len, pos, n, mask, mask_off)  as above
-> @@ -576,6 +578,53 @@ void bitmap_clear(unsigned long *map, unsigned int start, unsigned int nbits)
->  		__bitmap_clear(map, start, nbits);
->  }
->  
-> +/**
-> + * bitmap_all_set - check if all bits in a region are set
-> + * @map: address to the bitmap memory region
-> + * @start: bit offset of the region
-> + * @nbits: number of bits to check
-> + *
-> + * Return: true if all @nbits bits starting at @start are set,
-> + * false otherwise.
-> + */
-> +static __always_inline
-> +bool bitmap_all_set(const unsigned long *map, unsigned int start,
-> +		    unsigned int nbits)
-> +{
-> +	if (unlikely(!nbits))
-> +		return true;
+Three groups of clocks are left out on purpose:
+- the bg3d gate of mfgcfg: the vendor kernel registers it, but nothing
+  uses it through the clock framework (gpufreq drives the GPU block
+  itself). With it closed, the mfgcfg registers fault on read and
+  powering MFG1 off raises an SError. It belongs with the GPU support,
+  where it will be clear whether the kernel or the GPUEB firmware owns
+  it, as on MT8196;
+- the audio (AFE) gates: they share AUDIO_TOP_CON with the AFE and will
+  be registered by the ASoC driver, as on MT8195;
+- the three APU PLLs (apupll, npupll, apupll1): the bootloader sets up
+  their rate and frequency hopping once while the APU is powered, and
+  from then on the APU power controller turns them on and off in
+  hardware. With the APU off, writing their registers raises an SError
+  (checked on xaga). The vendor kernel does not register them either;
+  they belong with the APU power driver.
 
-This is the caller's error, we don't optimize for this case. Please
-see test_zero_nbits() in lib/test_bitmap for details.
+The display gates of mmsys0 and mmsys1 are registered by the mmsys
+driver, as on MT8196. The mediatek,mmsys.yaml compatibles and the
+mtk-mmsys driver data for these blocks come with the display support
+in a separate series; until then these clocks are not registered.
 
-> +	if (__builtin_constant_p(nbits) && nbits == 1)
-> +		return test_bit(start, map);
+Tested on the Xiaomi Poco X4 GT (xaga), together with the MT6895 SCPSYS
+series and the mtk-mmsys data for mmsys0/1.
 
-I'm sure, test_bit() has its own compile-time optimization.
+Parts of this series were assisted by Claude Opus 5.5.
 
-Even if nbits is not a compile-time constant, it's still worth to 
-try this 1-bit optimization.
+---
+Alexander Letuchiy (19):
+      clk: mediatek: pll: Add ops for PLLs voted through HWV
+      clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
+      dt-bindings: mfd: syscon: Add MediaTek MT6895 hardware voter
+      dt-bindings: clock: mediatek: Describe MT6895 clock controllers
+      clk: mediatek: Add MT6895 apmixedsys clock support
+      clk: mediatek: Add MT6895 topckgen clock support
+      clk: mediatek: Add MT6895 infracfg_ao clock support
+      clk: mediatek: Add MT6895 pericfg_ao clock support
+      clk: mediatek: Add MT6895 I2C wrapper clock support
+      clk: mediatek: Add MT6895 vlpckgen clock support
+      clk: mediatek: Add MT6895 GPU PLL clock support
+      clk: mediatek: Add MT6895 UFS clock support
+      clk: mediatek: Add MT6895 mmsys clock support
+      clk: mediatek: Add MT6895 mdpsys clock support
+      clk: mediatek: Add MT6895 imgsys clock support
+      clk: mediatek: Add MT6895 camsys clock support
+      clk: mediatek: Add MT6895 ccusys clock support
+      clk: mediatek: Add MT6895 vdecsys clock support
+      clk: mediatek: Add MT6895 vencsys clock support
 
-> +	if (small_const_nbits(start + nbits))
-> +		return (*map & GENMASK(start + nbits - 1, start)) ==
-> +		       GENMASK(start + nbits - 1, start);
-> +
-> +	return find_next_zero_bit(map, start + nbits, start) >= start + nbits;
+ .../bindings/clock/mediatek,mt6895-clock.yaml      |  151 +++
+ .../bindings/clock/mediatek,mt6895-sys-clock.yaml  |  119 ++
+ Documentation/devicetree/bindings/mfd/syscon.yaml  |    1 +
+ drivers/clk/mediatek/Kconfig                       |   80 ++
+ drivers/clk/mediatek/Makefile                      |   13 +
+ drivers/clk/mediatek/clk-mt6895-apmixedsys.c       |  128 ++
+ drivers/clk/mediatek/clk-mt6895-cam.c              |  192 +++
+ drivers/clk/mediatek/clk-mt6895-ccu.c              |   59 +
+ drivers/clk/mediatek/clk-mt6895-img.c              |  147 +++
+ drivers/clk/mediatek/clk-mt6895-imp_iic_wrap.c     |   80 ++
+ drivers/clk/mediatek/clk-mt6895-infra_ao.c         |  131 ++
+ drivers/clk/mediatek/clk-mt6895-mdpsys.c           |  122 ++
+ drivers/clk/mediatek/clk-mt6895-mfg.c              |   73 ++
+ drivers/clk/mediatek/clk-mt6895-mminfra.c          |   67 ++
+ drivers/clk/mediatek/clk-mt6895-mmsys.c            |  200 +++
+ drivers/clk/mediatek/clk-mt6895-peri_ao.c          |  107 ++
+ drivers/clk/mediatek/clk-mt6895-topckgen.c         | 1270 ++++++++++++++++++++
+ drivers/clk/mediatek/clk-mt6895-ufs.c              |  104 ++
+ drivers/clk/mediatek/clk-mt6895-vdec.c             |  110 ++
+ drivers/clk/mediatek/clk-mt6895-venc.c             |   80 ++
+ drivers/clk/mediatek/clk-mt6895-vlpckgen.c         |  189 +++
+ drivers/clk/mediatek/clk-mux.c                     |   35 +
+ drivers/clk/mediatek/clk-mux.h                     |   34 +
+ drivers/clk/mediatek/clk-pll.c                     |  101 +-
+ drivers/clk/mediatek/clk-pll.h                     |   26 +-
+ drivers/clk/mediatek/clk-pllfh.c                   |    2 +-
+ include/dt-bindings/clock/mediatek,mt6895-clock.h  |  627 ++++++++++
+ include/dt-bindings/reset/mediatek,mt6895-resets.h |   20 +
+ 28 files changed, 4264 insertions(+), 4 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261109-clk-mt6895-36a07d22b690
 
-This would look like:
+Best regards,
+--  
+Alexander Letuchiy <asalde.le1@gmail.com>
 
-        
-	if (small_const_nbits(start + nbits))
-		return (*map & GENMASK(start + nbits - 1, start)) ==
-		       GENMASK(start + nbits - 1, start);
-
-        if (nbits == 1)
-		return __test_bit(start, map);
-
-	return find_next_zero_bit(map, start + nbits, start) >= start + nbits;
-
-> +}
-> +
-> +/**
-> + * bitmap_all_clear - check if all bits in a region are clear
-> + * @map: address to the bitmap memory region
-> + * @start: bit offset of the region
-> + * @nbits: number of bits to check
-> + *
-> + * Return: true if all @nbits bits starting at @start are clear,
-> + * false otherwise.
-> + */
-> +static __always_inline
-> +bool bitmap_all_clear(const unsigned long *map, unsigned int start,
-> +		      unsigned int nbits)
-> +{
-> +	if (unlikely(!nbits))
-> +		return true;
-> +	if (__builtin_constant_p(nbits) && nbits == 1)
-> +		return !test_bit(start, map);
-> +	if (small_const_nbits(start + nbits))
-> +		return !(*map & GENMASK(start + nbits - 1, start));
-> +
-> +	return find_next_bit(map, start + nbits, start) >= start + nbits;
-> +}
-> +
->  static __always_inline
->  void bitmap_shift_right(unsigned long *dst, const unsigned long *src,
->  			unsigned int shift, unsigned int nbits)
-> diff --git a/lib/test_bitmap.c b/lib/test_bitmap.c
-> index ba09d057f47f..b696166d38b5 100644
-> --- a/lib/test_bitmap.c
-> +++ b/lib/test_bitmap.c
-> @@ -1541,6 +1541,8 @@ static void __init test_zero_nbits(void)
->  	bitmap_xor(NULL, NULL, NULL, 0);
->  	bitmap_zero(NULL, 0);
->  
-> +	ret = bitmap_all_clear(NULL, 0, 0);
-> +	ret = bitmap_all_set(NULL, 0, 0);
->  	ret = bitmap_and(NULL, NULL, NULL, 0);
->  	ret = bitmap_empty(NULL, 0);
->  	ret = bitmap_equal(NULL, NULL, 0);
-> @@ -1570,6 +1572,45 @@ static void __init test_zero_nbits(void)
->  	ret = find_random_bit(NULL, 0);
->  }
->  
-> +static void __init test_bitmap_all_set_clear(void)
-> +{
-> +	DECLARE_BITMAP(bmap, 256);
-> +	unsigned int start, nbits;
-> +	bool expected_set, expected_clear;
-> +
-> +	bitmap_zero(bmap, 256);
-> +	bitmap_set(bmap, 3, 17);
-> +	bitmap_set(bmap, 60, 12);
-> +	bitmap_set(bmap, 128, 64);
-> +
-> +	expect_eq_uint(true, bitmap_all_set(bmap, 3, 0));
-> +	expect_eq_uint(true, bitmap_all_clear(bmap, 3, 0));
-> +	expect_eq_uint(true, bitmap_all_set(bmap, 3, 1));
-> +	expect_eq_uint(false, bitmap_all_set(bmap, 2, 1));
-> +	expect_eq_uint(true, bitmap_all_clear(bmap, 2, 1));
-> +	expect_eq_uint(false, bitmap_all_clear(bmap, 3, 1));
-> +	expect_eq_uint(true, bitmap_all_set(bmap, 3, 17));
-> +	expect_eq_uint(false, bitmap_all_set(bmap, 3, 18));
-> +	expect_eq_uint(true, bitmap_all_clear(bmap, 20, 10));
-> +	expect_eq_uint(false, bitmap_all_clear(bmap, 0, 4));
-> +	expect_eq_uint(true, bitmap_all_clear(bmap, 72, 20));
-> +	expect_eq_uint(false, bitmap_all_clear(bmap, 120, 16));
-> +
-> +	for (start = 0; start < 200; start++) {
-> +		for (nbits = 0; nbits <= 256 - start; nbits++) {
-> +			expected_set = find_next_zero_bit(bmap, start + nbits,
-> +							  start) >= start + nbits;
-> +			expected_clear = find_next_bit(bmap, start + nbits,
-> +						       start) >= start + nbits;
-> +
-> +			expect_eq_uint(expected_set,
-> +				       bitmap_all_set(bmap, start, nbits));
-> +			expect_eq_uint(expected_clear,
-> +				       bitmap_all_clear(bmap, start, nbits));
-> +		}
-> +	}
-> +}
-> +
->  #undef TEST_BIT_LEN
-
-Please also add a case in test_zero_nbits().
-
->  
->  static void __init selftest(void)
-> @@ -1607,6 +1648,7 @@ static void __init selftest(void)
->  	test_for_each_set_clump8();
->  	test_for_each_set_bit_wrap();
->  	test_bitmap_find_next_zero_area_off();
-> +	test_bitmap_all_set_clear();
->  }
->  
->  KSTM_MODULE_LOADERS(test_bitmap);
-> -- 
-> 2.56.1
