@@ -1,68 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626443;
-	b=3gMWUvYaVtMszOWp9Qt0Y/zpFej6rVzBIqYkecBhh1TD/TZgkonjrxxKsnLCAwwaXK6K
-	 UgdgAHXekGO5l8KVmS5E5Q53JyIlhKlyk/paLtqi3WWoq9UXeD6NpgjjntdZYFIcms0AV
-	 /oANhTGz2TTHUucwKPQVeDkEWVbDxCwGyhUA00bxakHp5KBBm4YxJaNHnTYwvk7y9CGeq
-	 uf86CoUY8PbPyAPb8ckSlGN07hkw7Tq8EuhispfzRK0WO3NCJqRKeedVtVaBNhUdZmc3k
-	 HF/c07X+qiyVJFnufwIRDrCkoADnHsiujjBugNmjiLYIK9VFh9qE24q+8Eq91ux/Mqg==
+	t=1796626497;
+	b=OFCrawqEZ/6JqMVO54tPTZY5oNS0g675PR64G4g04wUmdXxV63FhJi2vlQadwtZiMJkJ
+	 y26A7ZTyA+7bz2natq7n0CfOleYdV55UBLJZ16G+wYjy+vXdzXuExPxZydQIyVpra2hNW
+	 YFP00NR/QHyRtGkw+x35kJt4pQmmyrV9YdHK4t4AX3UtMix6psF3JKgSP1D1yjZRZcGsT
+	 X250MbAIiFB+vaXNF+cXe8+eqavRfjUdQLe4oPPh2Q4IszFvU17+i+1c3u9uCYGjghhXo
+	 xn7VHYcMn19ObUUCOj43IIjwaJ9cPdFduwck9W17Rekw1jCqju+YeukV8CiTIdEFiCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626443;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=tsOgXq0Y0S6dTeLzdSAGUeIeV4T6y0v2xoXaLftDflA=;
-	b=Z6LE3TBHVCPTYEyKGB5O1Mqy5CZFYCR217kI77wvf7v7M5VzuTA2ndEok+npS1XuQqiD
-	 BlloFF2rmOQ4KpItDt4KrzjBwxI+Ed9/9sEW3m2jVZ+bUfvNTWcwoG5YibmOjMM60WHrl
-	 WAkC2n7FTHsj3BSaDfQhrObDcohOgf86smhdg+LQ1qYH3V1GKHzN3NHg7x586Qp2QgVED
-	 vOyyh98cKReRuo9TcYEVF5E585CaoxDqivHS8jPK7LW6Vj16aD/+WX+/s0bEmHiWt1hj4
-	 QJHDZxuxIzC1TZoJfaXUnv4BfHiJJ4DaBc6TxR4RYPskB+h341L/VQz9FxxwSFWbc0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BCU+X/Aq4QTtZczn4HGIDEM/6WvBghJk1a+10U7+ilM=;
+	b=p0dsF+FWsrSSjQ8JNoDZY7CxF3nx2aVWqo0W5YVx3SJhWTPWEUI0BTAWba2T68Q0QNJc
+	 yM6qraje4KunGH9a8q/PkeCGZCGD+UsmQibz6AnvLJA07OaUHDc0jeU/dJupZ57jFOqWc
+	 Xsy9vH/ZtN/M3HI/HjXOk1E53uRHJf7V5mdLECkVsgXAUqhzrLUQ2WW53Mp8tAL3QVbLX
+	 OtM9OwXQnHHrckvgFbPfNNCf7caC6N0N3d7mPvpIcaNqTliOb1APFrYcismVhLw0kiKf6
+	 w/iYV+4nmHjID2PkDGCwsa4WHN83ikSIAVna0tn4oRApPGk4Q3rEGFT4Bs1L41JQIVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R2Zs26+d;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nrmbESID;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF43606A31D;
-	Mon,  7 Dec 2026 06:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF43606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EA2606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EA2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R2Zs26+d
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nrmbESID
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e2e3488d2cso52631b3a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 22:54:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796626443; x=1828162443;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=tsOgXq0Y0S6dTeLzdSAGUeIeV4T6y0v2xoXaLftDflA=;
-  b=R2Zs26+dd9U41VlnSDW1lxeEjFammfNPbfbPLaeYYaiRZ5ZG7gRp0jir
-   hB6lKUuI3/oQZeFJ/Fxnjf+nxiTetfTS89uy6Fv9fTLCwqMabDygwVyua
-   CnEsIg4py4e6MuWbXhg6oGUkNPaVUFN412y8LnWOtNI1GUwfaW94IU9/b
-   Wn1/Vo3/Bq5PYGJmMsn/BThq7TXKA+Yp5vKoluBhpiA5VdscUvsTfzlr3
-   IlwvdPhTtkzWvd5z6p6leW/CeCEInJFzmoDcYA48DPzxU9ZsL/3HW11mg
-   tta7ro8Y1gOya7fHK7Fp7abDdmJjSGUXAk1HBn5bPIslr5loBjhBWFzIr
-   Q==;
-X-CSE-ConnectionGUID: 2ygNC29aTyeOF1YjSnTwwg==
-X-CSE-MsgGUID: 9RbDmuMLRKWu2oVzH7/2BQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5429769"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5429769"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:54:02 -0800
-X-CSE-ConnectionGUID: cnCU6JSkS9uaaOQ8wpmJKA==
-X-CSE-MsgGUID: dkjdDfWER4uI/L+yE2KB4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14541763"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:53:59 -0800
-Message-ID: <77d9afcf-744e-4e5b-a1c5-e87fc30d5289@linux.intel.com>
-Date: Mon, 7 Dec 2026 14:53:56 +0800
+        d=gmail.com; s=20260707; t=1796626496; x=1797231296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BCU+X/Aq4QTtZczn4HGIDEM/6WvBghJk1a+10U7+ilM=;
+        b=nrmbESIDkC2Nw9AmjWLzcaBcC6tCzgvL8t78Rh7eOP5Y7E5iRl2Z/noCEZXddyPiXU
+         xz4ezLLDPucg1rBASzK1pRUXa0EcQ1sSioLome8E4i9eGUtsgNg+A58UkhM2g8T1mXap
+         GYZr+EcBlziKNOO7LWTKt0hRZhFebXJQS+x45apKBpkU3+VZNEgIEO8UMYmebabZ/UWb
+         e9sR0GP/0KtP9WgAuvwTPhAn3sZLWn3DKuJIbnOfhDWty+33U/5nB+4PnY8OyR3CzKdZ
+         Eb4YwWdMuYS7fJyR7nUvS5xWIaT4bz2wSLSTh50X93tmHttCD3S/r9B8sJhP472UA3QA
+         QvCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796626496; x=1797231296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BCU+X/Aq4QTtZczn4HGIDEM/6WvBghJk1a+10U7+ilM=;
+        b=VAOFN5qqPvMC5106d1bhIigvxKXPNYYRQgi8Ea8bzn2XN4u6TVoEz8sq1Jv3Jr9/iy
+         1CccM9OzWue/lzh6AgsTDMvcVWGC5sQcU8mdZm0Uih8qOwc5D7CSchc2VaXbk658ZMNY
+         W9Sk5yy67wbNZ5TZyOh8uvZtoHtQMuTlYq95K8B7J/SlplDz1xfSKjH5nqDdcvUJP0U3
+         gnbWhqv92r0awkfZUu3D7nF/2TOMI9OtL278n/d6Z/Rr7iAzbnbXpvJ3toWzIJuQ84Rw
+         vRdlpM77PTF+RNUmOZTshZ4qlnwSNFFLPLCqwTq6AoWTI8h7DmfGxQU42UG8xVo3dgdm
+         vXSQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+TYx11N6G2O8le+mN5VLzdxEuenP00S98yi0QSMgMVto5ZMbmGm3ZNPTz/qa75eSejfxAcxzMC1H+K9s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gVq6Wz2WbewuXH2tYi1jI0oK/lZTYgUgnGaeg0pWbJCrJV1vt
+	GtNbxVilniGPwgdMVktL3crlsXxYcCNBOUY/AyUzJKWWVBujbG7XTCVA
+X-Gm-Gg: AZFdTZefj3NuQHUmMnntgv4pz6uCYWyyJfNn/zZZ5sajR55nOTlHlmd9cbZRUqOseLB
+	3K03Mrlv2Tsp+NbW8KDMfylsL4OMijxd2ou0/4GHWSUpN7GYAi4dLYfjWD9m+ctRYSCN+AAMgoL
+	kamEQD1uR+mgR2dxtqxAtDWhy0lw02MjMMXEHQGNRqYoQupqrsPLLz4DvDM6iLXBih5Gt0rPnfD
+	aQ0B60yK0cQRwTREPm2pmPhtOZe70z6iPnZQv8YmpTzr+cRqcA/GzRr5+VrJVWjoLmsrkTt/1GU
+	sllg0kf6fjEt7FVV7sFyLB2AMvHQIs4MEybqKUYpPlEEcyQmruhAhiOcZFLyhFwhCKX5O0RpV+W
+	tJLZmpvlnjDUVjPmhrlJUBz78IiXH9xYabvGgzmTw7Ai95u5g0aURriqz37k2o5Oj0TKRzwhdv8
+	glEXBTi3qTswYYGLg2j4cCQfkHQ/vJ3klxZQTSuNsiA4YgHRRDxaPztjGsrW4naVkk7Wz/QyJv3
+	/c/IUcGAjoGL4DHPN+QAwq3FFe6dHf+1doIxfIjJhgw1Vb5Y82bOrOlqfsLjlT+kY5+Jpuv/y8i
+	ajcVENrrKUhof0nMbjwT4WxSUzJIA2q8QM4ZG1g9eDL3f+FkaLw7JhtTl6QbsA==
+X-Received: by 2002:a05:6a00:e0d:b0:8dc:b7d9:5f30 with SMTP id d2e1a72fcca58-8de2da15f0bmr8288957b3a.36.1796626496149;
+        Sun, 06 Dec 2026 22:54:56 -0800 (PST)
+Received: from shan-YTG-XXX.. ([64.118.131.33])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e227c88afdsm801824b3a.32.2026.12.06.22.54.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 22:54:55 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: lee@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	quic_adharmap@quicinc.com,
+	shanshanzhang711@gmail.com,
+	baijiaju1990@gmail.com
+Subject: [PATCH] mfd: qcom-pm8xxx: use raw spinlock for SSBI regmap
+Date: Mon,  7 Dec 2026 14:54:39 +0800
+Message-ID: <20261207065439.18991-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,296 +102,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/36] perf pmu-events: Intel event/metric fixes and
- TMA 5.32 updates
-To: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>
-Cc: Zide Chen <zide.chen@intel.com>, Thomas Falcon <thomas.falcon@intel.com>,
- Chun-Tse Shao <ctshao@google.com>, Lalit Maganti <lalitmaganti@gmail.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796231664.git.irogers@google.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <cover.1796231664.git.irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-The whole patchset looks good to me. Thanks.
+The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
+.reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
+created with .fast_io = true and without .use_raw_spinlock, so it is
+protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
+ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
+third spinlock_t, chip->pm_irq_lock.
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+On PREEMPT_RT all three spinlock_t instances are rtmutex-backed
+sleeping locks, but they are taken from atomic context:
 
+- handle_level_irq() calls the irq_chip ->irq_mask_ack callback with
+  the raw desc->lock held, and from hardirq context.  This leads to
+  pm8xxx_irq_mask_ack() -> pm8xxx_config_irq() -> pm_irq_lock, the
+  regmap lock and ssbi->lock.
+- __setup_irq() calls ->irq_set_type with the raw desc->lock held,
+  which leads to pm8xxx_irq_set_type() -> pm8xxx_config_irq() and
+  the same three locks.
+- ->irq_unmask is called with desc->lock held as well.
 
-On 12/3/2026 2:40 AM, Ian Rogers wrote:
-> This series updates jevents.py, metric.py, and the Intel x86 vendor
-> event/metric JSON tables across 33 models.
->
-> Changes in v2 (v1: https://lore.kernel.org/linux-perf-users/cover.1796199085.git.irogers@google.com/):
-> - Add Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com> to patch 1.
-> - Fix Fixes: tags on broadwellx (patch 9), haswellx (patch 18),
->   ivytown (patch 22), and jaketown (patch 23) per Sashiko AI review to
->   cite the commits that stripped ExtSel and QPI_*_BANDWIDTH_TX rather
->   than the earlier commits that added them.
-> - Add matching Fixes: tags on cascadelakex (patch 10) and skylakex
->   (patch 34) for the commits that dropped UPI_DATA_BANDWIDTH_TX.
-> - No code or JSON changes from v1.
->
-> Patches 1-3 fix pmu-events tooling bugs and clean up obsolete logic:
-> - Map "cpu_lowpower" in jevents.py (matching arch/x86/events/intel/core.c)
->   and accept uppercase "0X" hex prefixes in is_zero()/canonicalize_value().
-> - Fix constant folding and Function.Equals() bugs in metric.py and add
->   unit tests.
-> - Remove the obsolete "0 * slots" simplification exception in metric.py
->   now that parse-events.c automatically injects slots for Intel topdown
->   metric events (commit 8dcd27b1b866).
->
-> Patches 4-36 re-generate Intel vendor events and metrics per model using
-> the updated intel/perfmon create_perf_json.py scripts (pushed to
-> https://github.com/captain5050/perfmon/tree/create-perf-json-fixes):
-> - Update TMA metrics to v5.32 (TMA_Metrics-full.csv v5.3-full /
->   5.320-full) across 24 models and add Diamond Rapids TMA/cstate metrics.
-> - Bring in upstream event releases for Emerald Rapids (v1.26) and
->   Sapphire Rapids (v1.41).
-> - Align uncore PMU unit names and event encodings with
->   arch/x86/events/intel/ drivers (HAC_CBOX, MDF_SBO, DMR cbo and CXLCM
->   port_en=0xf, KNL iMC, QPI ExtSel, lowercase 0x hex normalization,
->   mixed-case QPI/UPI bandwidth events, zero-valued PortMask/FCMask
->   cleanup, and counter.json count initialization).
-> - Align cstate metrics with arch/x86/events/intel/cstate.c (including
->   cstate_module), escape '=' in hybrid msr@tsc\,cpu\=<unit>@ expressions,
->   adopt aggr_nr() for uncore frequency/occupancy metrics, drop bogus
->   "Available PDIST counters" text on non-precise events, filter TMA
->   Related metrics / Sample-with references to available entries, and
->   prune unused metric groups from metricgroups.json.
->
-> Tested with metric_test.py, mypy, checkpatch.pl, and `perf test` as root
-> on an Intel Core i7-14700 (GenuineIntel-6-B7-1): all 104 PMU JSON event
-> tests, x86 topdown tests, jevents unknown-key check, perf all PMU test,
-> perf all metricgroups test, perf all metrics test, and perf metrics
-> value validation passed.
->
-> Ian Rogers (36):
->   perf jevents: Map cpu_lowpower unit and handle uppercase 0X hex values
->   perf pmu-events: Fix Simplify() and Equals() bugs in metric.py
->   perf pmu-events: Remove 0 * slots simplification exception in
->     metric.py
->   perf vendor events intel: Update alderlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update alderlaken events and metrics
->   perf vendor events intel: Update arrowlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update broadwell events and TMA metrics to
->     5.32
->   perf vendor events intel: Update broadwellde metrics to TMA 5.32
->   perf vendor events intel: Update broadwellx events and TMA metrics to
->     5.32
->   perf vendor events intel: Update cascadelakex events and TMA metrics
->     to 5.32
->   perf vendor events intel: Update clearwaterforest events and metrics
->   perf vendor events intel: Add diamondrapids TMA 5.32 metrics and
->     update events
->   perf vendor events intel: Update elkhartlake events
->   perf vendor events intel: Update emeraldrapids events to 1.26 and TMA
->     metrics to 5.32
->   perf vendor events intel: Update grandridge events and metrics
->   perf vendor events intel: Update graniterapids events and TMA metrics
->     to 5.32
->   perf vendor events intel: Update haswell events and TMA metrics to
->     5.32
->   perf vendor events intel: Update haswellx events and TMA metrics to
->     5.32
->   perf vendor events intel: Update icelake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update icelakex events and TMA metrics to
->     5.32
->   perf vendor events intel: Update ivybridge metrics to TMA 5.32
->   perf vendor events intel: Update ivytown events and TMA metrics to
->     5.32
->   perf vendor events intel: Update jaketown events and TMA metrics to
->     5.32
->   perf vendor events intel: Update knightslanding events
->   perf vendor events intel: Update lunarlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update meteorlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update novalake events
->   perf vendor events intel: Update pantherlake events
->   perf vendor events intel: Update rocketlake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update sandybridge metrics to TMA 5.32
->   perf vendor events intel: Update sapphirerapids events to 1.41 and TMA
->     metrics to 5.32
->   perf vendor events intel: Update sierraforest events and metrics
->   perf vendor events intel: Update skylake events and TMA metrics to
->     5.32
->   perf vendor events intel: Update skylakex events and TMA metrics to
->     5.32
->   perf vendor events intel: Update snowridgex events
->   perf vendor events intel: Update tigerlake events and TMA metrics to
->     5.32
->
->  .../arch/x86/alderlake/adl-metrics.json       |   62 +-
->  .../pmu-events/arch/x86/alderlake/cache.json  |   29 -
->  .../pmu-events/arch/x86/alderlake/memory.json |   13 -
->  .../arch/x86/alderlake/metricgroups.json      |    5 -
->  .../pmu-events/arch/x86/alderlake/other.json  |    4 -
->  .../pmu-events/arch/x86/alderlaken/cache.json |   21 -
->  .../arch/x86/alderlaken/memory.json           |   10 -
->  .../arch/x86/alderlaken/metricgroups.json     |    1 -
->  .../pmu-events/arch/x86/alderlaken/other.json |    3 -
->  .../arch/x86/arrowlake/arl-metrics.json       |   80 +-
->  .../pmu-events/arch/x86/arrowlake/cache.json  |    8 -
->  .../pmu-events/arch/x86/arrowlake/memory.json |    3 -
->  .../arch/x86/arrowlake/metricgroups.json      |    8 -
->  .../pmu-events/arch/x86/arrowlake/other.json  |    4 -
->  .../arch/x86/arrowlake/uncore-cache.json      |    4 +-
->  .../arch/x86/broadwell/bdw-metrics.json       |   53 +-
->  .../arch/x86/broadwell/counter.json           |    2 +-
->  .../arch/x86/broadwell/metricgroups.json      |   14 -
->  .../arch/x86/broadwellde/bdwde-metrics.json   |  105 +-
->  .../arch/x86/broadwellde/metricgroups.json    |   14 -
->  .../arch/x86/broadwellx/bdx-metrics.json      |   59 +-
->  .../arch/x86/broadwellx/metricgroups.json     |   12 -
->  .../arch/x86/broadwellx/uncore-cache.json     |    2 +-
->  .../x86/broadwellx/uncore-interconnect.json   |  140 ++
->  .../arch/x86/cascadelakex/clx-metrics.json    |   68 +-
->  .../arch/x86/cascadelakex/metricgroups.json   |    3 -
->  .../arch/x86/cascadelakex/uncore-cache.json   |   24 +-
->  .../x86/cascadelakex/uncore-interconnect.json |   11 +
->  .../arch/x86/cascadelakex/uncore-io.json      |    2 -
->  .../arch/x86/clearwaterforest/cache.json      |    2 -
->  .../arch/x86/clearwaterforest/counter.json    |   14 +-
->  .../x86/clearwaterforest/cwf-metrics.json     |   15 +-
->  .../arch/x86/clearwaterforest/memory.json     |    5 -
->  .../x86/clearwaterforest/uncore-cache.json    |    4 -
->  .../arch/x86/clearwaterforest/uncore-cxl.json |    1 -
->  .../clearwaterforest/uncore-interconnect.json |    2 +-
->  .../arch/x86/clearwaterforest/uncore-io.json  |   26 -
->  .../arch/x86/diamondrapids/counter.json       |    2 +-
->  .../arch/x86/diamondrapids/dmr-metrics.json   | 2166 +++++++++++++++++
->  .../arch/x86/diamondrapids/memory.json        |    3 -
->  .../arch/x86/diamondrapids/metricgroups.json  |  142 ++
->  .../arch/x86/diamondrapids/other.json         |   46 -
->  .../arch/x86/diamondrapids/uncore-cache.json  |   58 +-
->  .../arch/x86/diamondrapids/uncore-cxl.json    |    6 +-
->  .../arch/x86/elkhartlake/cache.json           |  261 +-
->  .../arch/x86/elkhartlake/memory.json          |  171 +-
->  .../arch/x86/elkhartlake/other.json           |   30 +-
->  .../arch/x86/emeraldrapids/cache.json         |   38 -
->  .../arch/x86/emeraldrapids/emr-metrics.json   |   75 +-
->  .../arch/x86/emeraldrapids/memory.json        |   29 +-
->  .../arch/x86/emeraldrapids/metricgroups.json  |    3 -
->  .../arch/x86/emeraldrapids/other.json         |    1 -
->  .../arch/x86/emeraldrapids/uncore-cache.json  |   51 +-
->  .../emeraldrapids/uncore-interconnect.json    |   62 +-
->  .../arch/x86/emeraldrapids/uncore-io.json     |   70 +-
->  .../arch/x86/emeraldrapids/uncore-memory.json |   90 -
->  .../pmu-events/arch/x86/grandridge/cache.json |    5 -
->  .../arch/x86/grandridge/grr-metrics.json      |   43 +-
->  .../arch/x86/grandridge/memory.json           |    2 -
->  .../pmu-events/arch/x86/grandridge/other.json |    1 -
->  .../arch/x86/grandridge/uncore-cache.json     |    3 -
->  .../arch/x86/grandridge/uncore-io.json        |   13 -
->  .../arch/x86/graniterapids/cache.json         |   35 -
->  .../arch/x86/graniterapids/counter.json       |   12 +-
->  .../arch/x86/graniterapids/gnr-metrics.json   |   69 +-
->  .../arch/x86/graniterapids/memory.json        |   19 -
->  .../arch/x86/graniterapids/metricgroups.json  |    3 -
->  .../arch/x86/graniterapids/other.json         |    1 -
->  .../arch/x86/graniterapids/uncore-cache.json  |    4 -
->  .../arch/x86/graniterapids/uncore-cxl.json    |    1 -
->  .../graniterapids/uncore-interconnect.json    |   74 +-
->  .../arch/x86/graniterapids/uncore-io.json     |   26 -
->  .../pmu-events/arch/x86/haswell/counter.json  |    2 +-
->  .../arch/x86/haswell/hsw-metrics.json         |   45 +-
->  .../arch/x86/haswell/metricgroups.json        |   21 -
->  .../arch/x86/haswellx/hsx-metrics.json        |   53 +-
->  .../arch/x86/haswellx/metricgroups.json       |   19 -
->  .../arch/x86/haswellx/uncore-cache.json       |    2 +-
->  .../x86/haswellx/uncore-interconnect.json     |  140 ++
->  .../pmu-events/arch/x86/icelake/counter.json  |    2 +-
->  .../arch/x86/icelake/icl-metrics.json         |   45 +-
->  .../arch/x86/icelake/metricgroups.json        |    5 -
->  .../pmu-events/arch/x86/icelakex/counter.json |    2 +-
->  .../arch/x86/icelakex/icx-metrics.json        |   59 +-
->  .../arch/x86/icelakex/metricgroups.json       |    3 -
->  .../arch/x86/ivybridge/ivb-metrics.json       |   53 +-
->  .../arch/x86/ivybridge/metricgroups.json      |   17 -
->  .../arch/x86/ivytown/ivt-metrics.json         |   67 +-
->  .../arch/x86/ivytown/metricgroups.json        |   15 -
->  .../arch/x86/ivytown/uncore-interconnect.json |  169 ++
->  .../arch/x86/jaketown/jkt-metrics.json        |   38 +-
->  .../arch/x86/jaketown/metricgroups.json       |   37 +-
->  .../x86/jaketown/uncore-interconnect.json     |   48 +
->  .../arch/x86/knightslanding/counter.json      |    4 +-
->  .../x86/knightslanding/uncore-memory.json     |    8 +-
->  .../pmu-events/arch/x86/lunarlake/cache.json  |   15 -
->  .../arch/x86/lunarlake/lnl-metrics.json       |   67 +-
->  .../pmu-events/arch/x86/lunarlake/memory.json |    9 -
->  .../arch/x86/lunarlake/metricgroups.json      |    8 -
->  .../pmu-events/arch/x86/lunarlake/other.json  |    5 -
->  tools/perf/pmu-events/arch/x86/mapfile.csv    |    4 +-
->  .../pmu-events/arch/x86/meteorlake/cache.json |   21 -
->  .../arch/x86/meteorlake/memory.json           |    9 -
->  .../arch/x86/meteorlake/metricgroups.json     |    5 -
->  .../arch/x86/meteorlake/mtl-metrics.json      |   64 +-
->  .../pmu-events/arch/x86/meteorlake/other.json |    4 -
->  .../arch/x86/meteorlake/uncore-cache.json     |    4 +-
->  .../pmu-events/arch/x86/novalake/counter.json |    2 +-
->  .../pmu-events/arch/x86/novalake/memory.json  |    3 -
->  .../pmu-events/arch/x86/novalake/other.json   |   14 -
->  .../arch/x86/pantherlake/cache.json           |   10 -
->  .../arch/x86/pantherlake/counter.json         |    2 +-
->  .../arch/x86/pantherlake/memory.json          |    6 -
->  .../arch/x86/pantherlake/other.json           |    1 -
->  .../arch/x86/rocketlake/counter.json          |    2 +-
->  .../arch/x86/rocketlake/metricgroups.json     |    5 -
->  .../arch/x86/rocketlake/rkl-metrics.json      |   45 +-
->  .../arch/x86/sandybridge/metricgroups.json    |   37 +-
->  .../arch/x86/sandybridge/snb-metrics.json     |   32 +-
->  .../arch/x86/sapphirerapids/cache.json        |   43 -
->  .../arch/x86/sapphirerapids/memory.json       |   29 +-
->  .../arch/x86/sapphirerapids/metricgroups.json |    3 -
->  .../arch/x86/sapphirerapids/other.json        |    1 -
->  .../arch/x86/sapphirerapids/spr-metrics.json  |   71 +-
->  .../arch/x86/sapphirerapids/uncore-cache.json |   39 +-
->  .../sapphirerapids/uncore-interconnect.json   |   62 +-
->  .../arch/x86/sapphirerapids/uncore-io.json    |   70 +-
->  .../x86/sapphirerapids/uncore-memory.json     |   90 -
->  .../arch/x86/sierraforest/cache.json          |    5 -
->  .../arch/x86/sierraforest/memory.json         |    4 -
->  .../arch/x86/sierraforest/other.json          |    1 -
->  .../arch/x86/sierraforest/srf-metrics.json    |   41 +-
->  .../arch/x86/sierraforest/uncore-cache.json   |    4 -
->  .../arch/x86/sierraforest/uncore-cxl.json     |    1 -
->  .../x86/sierraforest/uncore-interconnect.json |    2 +-
->  .../arch/x86/sierraforest/uncore-io.json      |   26 -
->  .../pmu-events/arch/x86/skylake/counter.json  |    2 +-
->  .../arch/x86/skylake/metricgroups.json        |    7 -
->  .../arch/x86/skylake/skl-metrics.json         |   54 +-
->  .../arch/x86/skylakex/metricgroups.json       |    4 -
->  .../arch/x86/skylakex/skx-metrics.json        |   58 +-
->  .../arch/x86/skylakex/uncore-cache.json       |   24 +-
->  .../x86/skylakex/uncore-interconnect.json     |   11 +
->  .../arch/x86/skylakex/uncore-io.json          |    2 -
->  .../pmu-events/arch/x86/snowridgex/cache.json |  261 +-
->  .../arch/x86/snowridgex/counter.json          |    2 +-
->  .../arch/x86/snowridgex/memory.json           |  171 +-
->  .../pmu-events/arch/x86/snowridgex/other.json |   30 +-
->  .../arch/x86/snowridgex/uncore-io.json        |    2 -
->  .../arch/x86/tigerlake/counter.json           |    2 +-
->  .../arch/x86/tigerlake/metricgroups.json      |    5 -
->  .../arch/x86/tigerlake/tgl-metrics.json       |   45 +-
->  tools/perf/pmu-events/jevents.py              |    5 +-
->  tools/perf/pmu-events/metric.py               |   55 +-
->  tools/perf/pmu-events/metric_test.py          |   43 +-
->  155 files changed, 4261 insertions(+), 2690 deletions(-)
->  create mode 100644 tools/perf/pmu-events/arch/x86/diamondrapids/dmr-metrics.json
->  create mode 100644 tools/perf/pmu-events/arch/x86/diamondrapids/metricgroups.json
->
->
-> base-commit: 419442c00c667d33e27db4fef9733fa966e6a149
+Taking a sleeping lock there triggers "BUG: Invalid wait context" /
+"sleeping function called from invalid context" on PREEMPT_RT.
+
+Convert pm_irq_lock and ssbi->lock to raw_spinlock_t and switch the
+regmap to use_raw_spinlock, so the whole chain uses non-sleeping locks.
+pm8xxx_read_block_irq() also needs raw_spin_lock_irqsave(): on
+PREEMPT_RT the PMIC IRQ handler is force-threaded, so this code runs
+from the IRQ thread while the same lock is acquired from the hardirq
+flow handler, and a plain raw_spin_lock() could deadlock against it.
+
+The critical sections only perform MMIO accesses and short udelay()
+polling, which is valid with interrupts disabled under a raw spinlock.
+
+Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/mfd/qcom-pm8xxx.c | 18 ++++++++++--------
+ drivers/mfd/ssbi.c        | 12 ++++++------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
+index 0c3634f46cf3..2b09f790dbb7 100644
+--- a/drivers/mfd/qcom-pm8xxx.c
++++ b/drivers/mfd/qcom-pm8xxx.c
+@@ -70,7 +70,7 @@ struct pm_irq_data {
+ 
+ struct pm_irq_chip {
+ 	struct regmap		*regmap;
+-	spinlock_t		pm_irq_lock;
++	raw_spinlock_t		pm_irq_lock;
+ 	struct irq_domain	*irqdomain;
+ 	unsigned int		num_blocks;
+ 	unsigned int		num_masters;
+@@ -83,8 +83,9 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
+ 				 unsigned int *ip)
+ {
+ 	int	rc;
++	unsigned long flags;
+ 
+-	spin_lock(&chip->pm_irq_lock);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
+@@ -95,7 +96,7 @@ static int pm8xxx_read_block_irq(struct pm_irq_chip *chip, unsigned int bp,
+ 	if (rc)
+ 		pr_err("Failed Reading Status rc=%d\n", rc);
+ bail:
+-	spin_unlock(&chip->pm_irq_lock);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 	return rc;
+ }
+ 
+@@ -105,7 +106,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
+ 	int	rc;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&chip->pm_irq_lock, flags);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, bp);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", bp, rc);
+@@ -117,7 +118,7 @@ pm8xxx_config_irq(struct pm_irq_chip *chip, unsigned int bp, unsigned int cp)
+ 	if (rc)
+ 		pr_err("Failed Configuring IRQ rc=%d\n", rc);
+ bail:
+-	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 	return rc;
+ }
+ 
+@@ -333,7 +334,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
+ 	block = pmirq / 8;
+ 	irq_bit = pmirq % 8;
+ 
+-	spin_lock_irqsave(&chip->pm_irq_lock, flags);
++	raw_spin_lock_irqsave(&chip->pm_irq_lock, flags);
+ 	rc = regmap_write(chip->regmap, SSBI_REG_ADDR_IRQ_BLK_SEL, block);
+ 	if (rc) {
+ 		pr_err("Failed Selecting Block %d rc=%d\n", block, rc);
+@@ -348,7 +349,7 @@ static int pm8xxx_irq_get_irqchip_state(struct irq_data *d,
+ 
+ 	*state = !!(bits & BIT(irq_bit));
+ bail:
+-	spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
++	raw_spin_unlock_irqrestore(&chip->pm_irq_lock, flags);
+ 
+ 	return rc;
+ }
+@@ -482,6 +483,7 @@ static const struct regmap_config ssbi_regmap_config = {
+ 	.val_bits = 8,
+ 	.max_register = 0x3ff,
+ 	.fast_io = true,
++	.use_raw_spinlock = true,
+ 	.reg_read = ssbi_reg_read,
+ 	.reg_write = ssbi_reg_write
+ };
+@@ -555,7 +557,7 @@ static int pm8xxx_probe(struct platform_device *pdev)
+ 	chip->num_blocks = DIV_ROUND_UP(data->num_irqs, 8);
+ 	chip->num_masters = DIV_ROUND_UP(chip->num_blocks, 8);
+ 	chip->pm_irq_data = data;
+-	spin_lock_init(&chip->pm_irq_lock);
++	raw_spin_lock_init(&chip->pm_irq_lock);
+ 
+ 	chip->irqdomain = irq_domain_create_linear(dev_fwnode(&pdev->dev), data->num_irqs,
+ 						   &pm8xxx_irq_domain_ops, chip);
+diff --git a/drivers/mfd/ssbi.c b/drivers/mfd/ssbi.c
+index 551a18fcaa85..313251b2693e 100644
+--- a/drivers/mfd/ssbi.c
++++ b/drivers/mfd/ssbi.c
+@@ -65,7 +65,7 @@ enum ssbi_controller_type {
+ 
+ struct ssbi {
+ 	void __iomem		*base;
+-	spinlock_t		lock;
++	raw_spinlock_t		lock;
+ 	enum ssbi_controller_type controller_type;
+ 	int (*read)(struct ssbi *, u16 addr, u8 *buf, int len);
+ 	int (*write)(struct ssbi *, u16 addr, const u8 *buf, int len);
+@@ -236,9 +236,9 @@ int ssbi_read(struct device *dev, u16 addr, u8 *buf, int len)
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&ssbi->lock, flags);
++	raw_spin_lock_irqsave(&ssbi->lock, flags);
+ 	ret = ssbi->read(ssbi, addr, buf, len);
+-	spin_unlock_irqrestore(&ssbi->lock, flags);
++	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
+ 
+ 	return ret;
+ }
+@@ -250,9 +250,9 @@ int ssbi_write(struct device *dev, u16 addr, const u8 *buf, int len)
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	spin_lock_irqsave(&ssbi->lock, flags);
++	raw_spin_lock_irqsave(&ssbi->lock, flags);
+ 	ret = ssbi->write(ssbi, addr, buf, len);
+-	spin_unlock_irqrestore(&ssbi->lock, flags);
++	raw_spin_unlock_irqrestore(&ssbi->lock, flags);
+ 
+ 	return ret;
+ }
+@@ -299,7 +299,7 @@ static int ssbi_probe(struct platform_device *pdev)
+ 		ssbi->write = ssbi_write_bytes;
+ 	}
+ 
+-	spin_lock_init(&ssbi->lock);
++	raw_spin_lock_init(&ssbi->lock);
+ 
+ 	return devm_of_platform_populate(&pdev->dev);
+ }
+-- 
+2.43.0
+
