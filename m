@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624060;
-	b=t4pGWhbV6wMNkux+WfL8wkFVBJzj87jNxL34JNIpfR7YR6no0ftNsiFakcjXXXjMO/ho
-	 GFj9r0UrOUPn09+Ru0duIogqmImE0orCDiG7XJ442wZworJOh7BMuRR85JD7IAOR6LgBD
-	 kvgh2kVLQJATFj6s2CSPj+F+LMLvpBD4XXeho+xwO8sxF9K15ppP9PaYUm4QFYsL/mjna
-	 WUesnj46Mk0KCfMfKI9m3c5070CaTXoyDLjMMYVyw+4FkOfCGtuqbcqT8sBDI3vkZwQwO
-	 Rk8EJyK1l/1Ys3R8HBbhk4xibCut9AcInGRvEhk1+1Ee95sXeTLEj0u1GiZng7WEd7w==
+	t=1796624127;
+	b=S4aiCIfTfQeeHCtbF4ONhc2ArQw9eBxRVlFDIZRAytXTJYtgsdeC3ooDmOxPOGtWQkqU
+	 ZBpFEM1gwi3jyGNzLVzSAIfMxIfvfS5wB6p8IayGZ3axR5IO1C7YztXshFr3UxMEL/XcV
+	 YuhEAQ0e9aAQYT0OVXaiFT+gojF/zo6ZiVqJLx6wIlpRpjK1aHjlpGGOzvKGsm07CHrV0
+	 3wqK9vEOWGT0rY0NYjktxY5jL9fCGx0NuA0xJsS/enTvsA9Jcf9XmLQMlR+s6E01MS74L
+	 ic4WoF1fQEfXn+igRMziAZMtGwFf3GQwLZqdXyJuhqVfmxQ3hI5zsSGDgrVHxj1tIvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624060;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=bO2mcvgG+ftXZLrYNBjyde2hI96knLFhhvJx23QgbDg=;
-	b=FRxvKu970W7t1XV2RffcyC1uqW0uG8eLdjiPfiNa5GC5gvOXB53SocLSNO5mxEXtruQa
-	 r0dRO67ZrC7ojwvBsk2Cv0M4VUPIDcr0GLMCasQLi/J+6gF27Dis2lhVH1h10Z1tlQMn7
-	 J/pnyCSX4awWKW5Rz8bTs/ayiNHFQIb1e8n9pxRkSbpEek/HuuIecQewtQl71EzcUmPOE
-	 0QTUFnHyrH0aC7oF5bYjB1x1otieEWAk66syCz+7B7E/QGCLK8hdp3/0kDpv8nA/ZI0qu
-	 8td2fcAkRkyQ5DvVNTR3dgh9MBSOlM8cz/A0ymBp7i4eS5XIr25qNgOd/TMWGFZv/UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624127;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=B/rnHYSd9V6v/j6RD25SGljC21lKgQeCKJem7xEJPl4=;
+	b=Ke0fOMin1a/YjMLnJ8koZBKVZu2JQ1pFnC7Vh5/44CTPQfukGHqEoGWEso8b/3SjVZU0
+	 qEzvkMAs2N4+JyFuVwFZKRp6A30Lylx29kZKN5TwYp4f9SNLrRDg/qa/cfCXz6PRToPTK
+	 amEZ0HIum6HlxijCO8EPNTcS9KKrK4L3dR+C6qI5oj8Uq8E93lkIm+yqa/JoKuXeR/+B3
+	 nc7gTapqbCu88f6dwKy1ayggg3YAvMf/WXbzhXyl6dh119zhFImJIcyKKgJLbTQ2wjh4V
+	 BCvhoOPPtHnjwKHs9aVB5hALU66gvWizI4tFHbjJMWv0/rRvPl3yMM5zBi7XV7Znpeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=fjOU+ojd;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DC1606A31D;
-	Mon,  7 Dec 2026 06:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DC1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E593606A31D;
+	Mon,  7 Dec 2026 06:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E593606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=fjOU+ojd
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jjWyQ5vCgz6KRR;
-	Mon, 07 Dec 2026 14:14:06 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH] KVM: x86: Reject invalid DR7 values in KVM_SET_GUEST_DEBUG
-Date: Mon,  7 Dec 2026 14:14:06 +0800
-X-Mailer: git-send-email 2.48.1
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjWzw28wrzKn9C;
+	Mon, 07 Dec 2026 07:15:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796624124;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B/rnHYSd9V6v/j6RD25SGljC21lKgQeCKJem7xEJPl4=;
+	b=fjOU+ojdEsfDocXBwlpPnT+Ode7EA1AoyEvUCBHpQjXD3UsPSQ5XD2sMY5s2yiG89W04mX
+	Std9kEfuZ8QiLIuR8qzbE59UCMwydEbN4WgdJD5Rd1cAhwgSeMCYH68SZgyrK4dG6OPhXc
+	KKSmHWqBL/WKh7Br5CvMC6ITfHStsOEAk6TLPTKlfDZ6c0G4kM4drtaKhg9n1ktdlzXQ1g
+	bpmj4cDVuEyzG0SsCGqpjPJLbvlQ03q1KRs2t/LXl8CFSZGvZbIcycKdnH8MJminPYmhCM
+	jjAGZVKBC/ar2njLJqR06kzI3zOjR4uA3njRYRhZHpWqfGqkNa7+hgF0ixAbFw==
+Date: Sun, 6 Dec 2026 22:15:22 -0800 (PST)
+From: vdso@mailbox.org
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: hargar@linux.microsoft.com, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, mhklinux@outlook.com, muislam@microsoft.com,
+	ssengar@linux.microsoft.com, anbelski@linux.microsoft.com,
+	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, corbet@lwn.net, decui@microsoft.com,
+	wei.liu@kernel.org, haiyangz@microsoft.com
+Message-ID: <1421382001.145389.1796624122840@app.mailbox.org>
+In-Reply-To: <762d0243-ec02-4049-96ca-27f0cc6fec8c@linux.microsoft.com>
+References: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+ <580714666.62719.1796457238593@app.mailbox.org>
+ <762d0243-ec02-4049-96ca-27f0cc6fec8c@linux.microsoft.com>
+Subject: Re: [PATCH v2] mshv_vtl: Add a per-CPU transition statistics ioctl
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,60 +76,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Mon, 07 Dec 2026 14:14:07 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B164EAE.005 by FangMail milter!
-X-FangMail-Envelope: 1796624047/4jjWyQ5vCgz6KRR/6B164EAE.005/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1796624047.6B164EAE.005
-X-FangMail-Outinfo: 1796624047/6B164EAE.005/4jjWyQ5vCgz6KRR/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1796624047.6B164EAE.005.4jjWyQ5vCgz6KRR@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B164EAE.005/4jjWyQ5vCgz6KRR
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: eh7fsdzii5khzriyykbu4i6nsdo65d6u
+X-MBO-RS-ID: ab3dd7e00ac43b39504
 
-When KVM_SET_GUEST_DEBUG is called with KVM_GUESTDBG_ENABLE and
-KVM_GUESTDBG_USE_HW_BP, kvm_arch_vcpu_ioctl_set_guest_debug() stores
-dbg->arch.debugreg[7] directly into vcpu->arch.guest_debug_dr7 and loads
-it into the VMCS/VMCB via kvm_update_dr7() without validating that the
-reserved upper 32 bits are zero.
 
-Unlike KVM_SET_DEBUGREGS, kvm_set_dr(), and nested VM-entry checks, all
-of which use kvm_dr7_valid(), KVM_SET_GUEST_DEBUG silently accepts a DR7
-value with bits 63:32 set.  On the next KVM_RUN, hardware rejects
-VM-entry with EXIT_REASON_INVALID_STATE on VMX (also invoking
-dump_vmcs()) or VMEXIT_INVALID on SVM, returning KVM_EXIT_FAIL_ENTRY to
-userspace.  Under nested VMX, leaving an invalid DR7 in vmcs01.GUEST_DR7
-can also trigger WARN_ON(kvm_set_dr(vcpu, 7, vmcs_readl(GUEST_DR7))) in
-load_vmcs12_host_state().
+> On 12/06/2026 8:33 PM PST Naman Jain <namjain@linux.microsoft.com> wrote:
+> 
+>  
+> On 12/5/2026 1:23 PM, vdso@mailbox.org wrote:
+> > Hi Naman,
+> > 
+> > I do remember num_vtl0_transitions was shared through a /proc-based interface
+> > but maybe that part wasn't upstreamed. The new interface is above and beyond
+> > that by any measure.
+> > 
+> > LGTM.
+> > 
+> > Signed-off-by: Roman Kisel <vdso@mailbox.org>
+> 
+> Hi Roman,
+> Thanks for reviewing. Yes, there were couple of challenges in
+> upstreaming that interface, so we had to move to this new approach.
+> 
+> Would you mind sharing your review on v3 please. I had to solve AI
+> review comments on this one.
 
-Validate dbg->arch.debugreg[7] with kvm_dr7_valid() before loading the
-vCPU or queuing debug exceptions when both KVM_GUESTDBG_ENABLE and
-KVM_GUESTDBG_USE_HW_BP are set.
+Hi Naman,
 
-Fixes: ae675ef01cd8 ("KVM: x86: Wire-up hardware breakpoints for guest debugging")
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
- arch/x86/kvm/x86.c | 5 +++++
- 1 file changed, 5 insertions(+)
+My pleasure, thanks for pointing that out!
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index afcac1042947..d57004f238a0 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -12562,6 +12562,11 @@ int kvm_arch_vcpu_ioctl_set_guest_debug(struct kvm_vcpu *vcpu,
- 	if (vcpu->arch.guest_state_protected)
- 		return -EINVAL;
- 
-+	if ((dbg->control & KVM_GUESTDBG_ENABLE) &&
-+	    (dbg->control & KVM_GUESTDBG_USE_HW_BP) &&
-+	    !kvm_dr7_valid(dbg->arch.debugreg[7]))
-+		return -EINVAL;
-+
- 	vcpu_load(vcpu);
- 
- 	if (dbg->control & (KVM_GUESTDBG_INJECT_DB | KVM_GUESTDBG_INJECT_BP)) {
--- 
-2.48.1
+Cheers,
+Roman
 
+> 
+> Regards,
+> Naman
