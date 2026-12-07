@@ -1,115 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609868;
-	b=hcYJVcJX2JxW6ZguClmciMzzxtJWM7CwBfsti/mvp1ycnP+tQTIQFhNdvsMwYZnP4/kT
-	 MgM1NnAuxi3PAizOb5Bcl4FTicfJ1uFoeuFXHjvp0hZdq0/t7ZFy8AyvxmZi/vvgS6ldk
-	 JWoyHPu6mNXkbF6IexbGN70GzivK8DmmShcBdEC0Uxz9n8qiLHPRpaFxRR/KHem7y35gy
-	 zuR/7NXyqNYn7hvYNIzNqAieJctyHSS0E+Cuk/qTzVIyLa81L+Sf38LrH1SZrz3X+Q8KZ
-	 C5OxmGoCVq547Kxda0hkYEH3Wsw4UncM7L7CrC4PhTqk2fDQZfNyjOZYVPyXjrDD1kw==
+	t=1796609986;
+	b=jPEqh8WjWsMe3MmSU8NcrYDJgqP5+ferQ5ecDRNZ+YSK6FWBKX+3Y1wml6qihk37oacF
+	 J8dLIAgibyxPWWzRCmvvxs9bzAxj27uiSLnh0/g6w00bxOFoIR/sNJMqEf4xc6lTHUxah
+	 qTbwfy3BDp7Hhri1A0GwMbx28xJSFus66ak/BdTgucwKV9HAW76bAPqfwG2WDJizuJ1TM
+	 wJyEPNOjhEgvyyZpfhuKMwcyZeq9PdRBqha2wCXeCr/PQa+lQtW/c62TCaW2JmmxA+7Uy
+	 IwiW5m9Is3PrLLHOKqilI6RhyRNDcgig7SsENtokIXEr2rYTom2Up9esyjw2xe4AwgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-	b=cLJmwGnG20I9rTSV6U5eNSewgMBQsuQljtea/JnxHu/C65nj08mfF7Du0VwH+pULPN4y
-	 bflj88fl4P2fZxxveyFSV2lbHPIj0hjA43AKqT0tOR/T21m0y+AoblGq4ZRSf4n4TguKs
-	 TRnFo65N3KGvsn5iNnNSgUWPhvsreTrdDOIJNqGIEHM+XdPBVMv+j9CA6JNLv5xTmca22
-	 iDDqxx3QFBZktYrzrdATI4J8TtDuIEdNU1fZGjJmRm40eekhymvNj3WtBcjeoiZtuvtQr
-	 AkOWW2FDjWu7q8bCzLwBdxDLvRNEORXpYC0N6/IBJWPkhKfSp+6YcgNfogmQ9sYF1JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609986;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=rIYrNbfX6fy9by/vyfWuoMcTbeK6Nt4Bl+GRHXl8v/8=;
+	b=oPjUO+WCY9MRV92wGC1mwIpemKRzzJffvYbdmFg9tqqg2hsbjUKp0k35EANOwHTmbvRm
+	 WSWEh/evQJBDruaCxHivvA4FAQg5xqPL+WodnreFE+KDaiqmtlq+TBkAa2aRz0gHzk0Z0
+	 y0lZIU/10XjvxdF1SXiTB8aahFylC3EV32Sp81CtaDvGn1OGb7fYJ8ELaAYRua02/MIKi
+	 MFi8+XQibrb3ioOidjeILuVf9mJGOEtMNCdb8CSfDerkePpiM9ZSXn9v/9QJ+iCjN5b6Z
+	 +yjquakr43Lk34vtZ6WBAQziDcVI6Zb12hDZMABO+MB34wPhoy9DjURM4r86341GDCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBaZs09F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F0A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F0A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E8A606A31F;
+	Mon,  7 Dec 2026 02:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso1719714a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:17:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796609867; x=1797214667; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-        b=Tmo05u5F/g2+wn4L0J6xwgFbw9WEeEKJv+0hZ9KhgQgapTXzpIzdA4U2vbGLSqKjZb
-         WstuNT88tWPQ/BKW8fqLaeRqz49KZLIfS86Sy51pfchl6j0Paqn3Vrk8NDrBDMk1y/y5
-         EGG3UmT0PrMMcG/DYuLJuvutwoCd4Xh+xc3FlZv6y1Z3dz4IWWIqTpT+GUXg6RgiSyiX
-         rsZzNlDyJ/sim5c8PBOQtxB5mslz48BcHxNpn44HmPgrlwB596H2tnuiLbfE9HxVTjX1
-         cL9XL5pnrBZsPbVLa0uyEXnxZ0iEU20UxpQGNjq+dE9HMJmFwklxXjoh+1O4tIR6Zizl
-         ztMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609867; x=1797214667;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
-        b=19SIwkJVfs1t572vI+lZM/56a3895W119O9JUi+NwEExtzewXyCT7MB6LEBoOxNUHH
-         0NRbkU/NZASDcajSlvLSWTfpJYvWHWJAVu3zxONPWDN/K1KxcY1OTC/m1oHSUCokZ/pV
-         beMua2Fh5KPvzWbASVt9j0vDQ7w5xfcGcAMWE8lyd5+HTjxCTFEUU2GJTRGSOQTZfnhg
-         mXQF0P9R3lfogpWmk3SLAPJiDGn+gIqwYyJ22H0EeBY5s2ZHJ0MrFvXHVxOpJGwQNouQ
-         6PR2CzCu2a8680rvzGMJj5LhSLvtq3WCJ0KV5iqoUP4r5fKlkHk0U7Hrwm8KX0Ir7/1E
-         kRbw==
-X-Forwarded-Encrypted: i=1; AL+hErG+0UZ/RVZfxcuYLir/YIBfwKlZgNEVhxpe8PmX69kLzBaAB6zdzSKvVstujUd/L6HD6c2hLQaKpejKxpk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsRk3Gn+q65RXvl0sd1Z/Y1iXkYlqRGaOZb/l4jjaFLeh1Nc3K
-	WPX71fnOSSqdwt5i/Tm9kmDTP3X61wNvJcrs7Rc+VUqP+N/5DfF20K3D
-X-Gm-Gg: AZFdTZfdzrWT4qHfyovZ7V1Zl5MieMjzyOOHj1ZcW8kLwXjESpzeQ2MuxITj0sCS2wf
-	bzdmCwdOqyO1rR2nH+8xot3iETeX6QyoZAhc8244IUiHfKxZM2PwFfin5b5of1a8kujobGUXzrR
-	EUh7xjHp37LhQL/zbVrIOJqY2aJ283W5/J1DnRHGpj1ggZHHd0NKBV9nT3uJDIZQQaRU4N6L2jE
-	nUbY51gvTpskVBigS1i/U3ulfsBkIqP9Chynmp6Z2GBRE30iznJzZrnwY6eO6S7XfdUQU/Xz7ri
-	xmGCUJ2AKjHVbUREhv/khqgLkAQCVWLO1sW05hxcvpAaSYDQF6+YXOEfIK19BPaW9NrxRqDl+yW
-	AOcQlBpm2smv8U9JXNRxS2ByVPF8nEh83+0L7NVIJBfLfIInD7MvDrX/n1tZogWIbT9DHMw38X6
-	9yLzuAQvRURMQ2ZjDs3YwEuAomtTZViXklz4nm4ooaTh5LhtmR8IIiTEG/KNCET8s0XdpLwb6W/
-	FaMkB1AUwrPN56T7Ihvd2ZIuRAVscmeNJuJpt0qc97IoUnmbm3hYcn4kfd85iGkvFyAQAfZJa6T
-	Oo1lax11rp5ZvFQNg1vR3RXjmxF2AXLSsCHVNiAKeoxv
-X-Received: by 2002:a17:90b:3c87:b0:3b4:1877:8d31 with SMTP id 98e67ed59e1d1-3b5e06a52d3mr8152745a91.55.1796609867166;
-        Sun, 06 Dec 2026 18:17:47 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm20376805a91.8.2026.12.06.18.17.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:17:46 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:17:32 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 10/19] mm/mglru, gup: mark folios referenced via a
- fast helper
-Message-ID: <315f48c8-a85f-473f-bdf2-455d8dccfbfd@gmail.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBaZs09F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404A91F00936;
+	Mon,  7 Dec 2026 02:19:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796609986;
+	bh=rIYrNbfX6fy9by/vyfWuoMcTbeK6Nt4Bl+GRHXl8v/8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dBaZs09FrMYB9KejjGB78CwMGa5ojIc5Klq4Vv67unGk1BgzNWkD1Qr6JhFsJNzSS
+	 Qni5wOaVy0pNSFy+V16szzYkZ0opdTx2zSUaifG+3W/A3fL0i6NhJu/cEVCGavmeSy
+	 enZYvLi8V3cftjuxH7ysRc4Ns9zm8xaffc2DAQI0VTbKfcEHFx+l66GZN6xPjd+VyM
+	 qdWa0mx9AkFCdYKj96YVRjuzfHeeZJ6e+n3Tm6x6EHnLlPEoFMx8fIr9zRvms8SGev
+	 +9LZ7B0J4VoVX5ApojOH7+hdulbj0yByYub412QegrPRpdQ77gFua8QiOHCJ5W426E
+	 ljtLE8uXgaaRg==
+Message-ID: <bc3931e87d14861907f3bf92a863d356cb8aeb7d.camel@kernel.org>
+Subject: Re: [PATCH net v8] net/rds: check the loopback address directly
+From: Allison Henderson <achender@kernel.org>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 06 Dec 2026 19:19:45 -0700
+In-Reply-To: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
+References: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,137 +60,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
 
-On Fri, Dec 04, 2026 at 01:02:41AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> Introduce folio_inc_lru_refs_fast(): raise refs from 0 to
-> LRU_REFS_REFERENCED via cmpxchg, or just set PG_referenced for the
-> classical LRU as before. No counter update or promotion is needed,
-> nonzero MGLRU refs are left unchanged.
->
-> The classical path is taken for a folio that is off the gen lists while
-> MGLRU is off, not on lru_gen_enabled() alone: while MGLRU is being
-> turned off, a folio can still be on a gen list after the static key
-> flips, and setting PG_referenced there would bump its refs count.
->
-> That check uses lru_get_gen_flags(), so move the helper out of the
-> CONFIG_LRU_GEN block, it is now built with the option off, where
-> LRU_GEN_WIDTH is 0 and LRU_GEN_MASK is zero. Keep the decoded value in
-> an int so the subtraction of the offset-by-one encoding cannot fold to
-> ULONG_MAX before it happens to avoid -Woverflow error with CONFIG_WERROR.
->
-> This helper only aims to be fast, it exists so the gup fast path can
-> stay a fast path: folio_set_referenced() would corrupt the MGLRU refs
-> count, of which PG_referenced is bit 0, and folio_inc_lru_refs() is too
-> heavy, while this one only raises the count to LRU_REFS_REFERENCED and
-> never moves the folio to another generation, so a cmpxchg is all it
-> needs. The new helper doesn't account for refs above LRU_REFS_REFERENCED
-> but that's fine for now as GUP never used that or anything similar for
-> CLRU either.
->
-> Convert the gup fast-path sites. No behavior change for classical LRU,
-> no regression for MGLRU either. Just prepare for the following changes
-> by providing a helper that follows the new convention.
->
-> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Link: https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+Hi Aibing,
+
+Thanks for sticking with this all the way through v8!  The code looks good
+to me, and it builds and tests cleanly.  The sashiko review only found low
+level text nits this time, but a few of them are worth fixing:
+
+On Fri, 2026-12-04 at 18:39 +0800, Aibing Chen wrote:
+> __rds_conn_create() decides whether a connection is loopback by calling
+> rds_trans_get_preferred() with the destination address.  That runs from
+> the rdma_cm handler path, where cma_ib_req_handler() already holds
+> rdma_cm's handler_mutex, so the check either takes that mutex again
+> through the IB transport's ->laddr_check()/rdma_destroy_id() or holds
+> rds_trans_sem under it, which lockdep reports as circular or recursive
+> locking once a connection is established.
+
+The handler's mutex is never taken again.  rdma_destroy_id() locks the
+probe id's own handler_mutex, a different instance of the same lock
+class. So, the above message should be revised. Something like:
+
+rdma_destroy_id() there locks the probe id's own handler_mutex, a
+different instance of the lock class the handler already holds, and
+rds_trans_sem ends up taken under handler_mutex.  Lockdep reports these
+as recursive and circular locking, but neither is a real deadlock since
+the probe id is private.
+
+>=20
+> All the decision needs is whether the destination is a local address, so
+> check that directly instead of probing every transport: compare against
+> the loopback network for IPv4-mapped addresses, inet_addr_type() for
+> IPv4 and ipv6_chk_addr() for IPv6.
+>=20
+> This is the same answer rds_tcp_laddr_check() gives, without taking any
+> transport lock in the rdma_cm handler context.
+>=20
+> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c12504=
+7.camel@kernel.org/
+> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 > ---
->  include/linux/mm_inline.h | 58 ++++++++++++++++++++++++++++++++++-------------
->  mm/gup.c                  |  6 ++---
->  2 files changed, 45 insertions(+), 19 deletions(-)
->
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index e88229aeb641..0f3d1fe0e0f6 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -127,6 +127,22 @@ static __always_inline enum lru_list folio_lru_list(const struct folio *folio)
->  #define MIN_SEQ_UNBOUNDED	0UL
->  #define MAX_SEQ_UNBOUNDED	ULONG_MAX
->
-> +/**
-> + * lru_get_gen_flags - Return the LRU generation number from folio flags.
-> + * @flags: folio flags
-> + *
-> + * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-> + * -1 if the flags indicate the folio is off the list (e.g., isolated).
+> Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
+> can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
+> ---
+>  net/rds/connection.c | 42 ++++++++++++++++++++++++++++++++++++++----
+>  1 file changed, 38 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/net/rds/connection.c b/net/rds/connection.c
+> index c752a8623..e4143907f 100644
+> --- a/net/rds/connection.c
+> +++ b/net/rds/connection.c
+> @@ -35,6 +35,7 @@
+>  #include <linux/slab.h>
+>  #include <linux/export.h>
+>  #include <net/ipv6.h>
+> +#include <net/route.h>
+>  #include <net/inet6_hashtables.h>
+>  #include <net/addrconf.h>
+> =20
+> @@ -169,6 +170,42 @@ static void __rds_conn_path_init(struct rds_connecti=
+on *conn,
+>   * For now they are not garbage collected once they're created.  They
+>   * are torn down as the module is removed, if ever.
+>   */
+> +/*
+> + * Check whether addr is a local address without going through the
+> + * transports: this runs from the rdma_cm handler path, where asking a
+> + * transport's ->laddr_check() would take rdma_cm's handler_mutex again
+> + * or call into RDS transports under rds_trans_sem.
+
+Same nit here about the mutex verbiage that the commit message had. =C2=A0
+
+Also, the new helpers ended up between __rds_conn_create() and its header
+comment, so the two comments now run together.  Please move the helpers abo=
+ve
+the "There is only every one 'conn'" comment so that the original comment f=
+or=20
+__rds_conn_create stays with that function.
+
 > + */
-> +static inline int lru_get_gen_flags(unsigned long flags)
+> +static bool rds_conn_addr_is_local(struct net *net,
+> +				   const struct in6_addr *addr, int dev_if)
 > +{
-> +	int gen = (int)((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF);
+> +	bool ret =3D false;
 > +
-> +	/* The gen is stored offset by one, so zero means off-list */
-> +	VM_WARN_ON_ONCE(gen > MAX_NR_GENS);
-> +	return gen - 1;
+> +	if (ipv6_addr_v4mapped(addr)) {
+> +		if (*(u8 *)&addr->s6_addr32[3] =3D=3D IN_LOOPBACKNET)
+
+Optional, but since this is a new helper, ipv4_is_loopback(
+addr->s6_addr32[3]) reads easier than the cast and keeps sparse happy.
+
+> +			return true;
+> +		return inet_addr_type(net, addr->s6_addr32[3]) =3D=3D RTN_LOCAL;
+> +	}
+> +
+> +	if (ipv6_addr_loopback(addr))
+> +		return true;
+> +
+> +#if IS_ENABLED(CONFIG_IPV6)
+> +	if (ipv6_mod_enabled()) {
+> +		struct net_device *dev =3D NULL;
+> +
+> +		rcu_read_lock();
+> +		if (dev_if)
+> +			dev =3D dev_get_by_index_rcu(net, dev_if);
+> +		if (!dev_if || dev)
+> +			ret =3D ipv6_chk_addr(net, addr, dev, 0);
+> +		rcu_read_unlock();
+> +	}
+> +#endif
+> +
+> +	return ret;
 > +}
 > +
->  #ifdef CONFIG_LRU_GEN
->
->  static inline bool lru_gen_switching(void)
-> @@ -190,22 +206,6 @@ static inline void lru_set_gen_flags(unsigned long *flags, int gen)
->  	*flags |= (gen + 1UL) << LRU_GEN_PGOFF;
->  }
->
-> -/**
-> - * lru_get_gen_flags - Return the LRU generation number from folio flags.
-> - * @flags: folio flags
-> - *
-> - * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
-> - * -1 if the flags indicate the folio is off the list (e.g., isolated).
-> - */
-> -static inline int lru_get_gen_flags(unsigned long flags)
-> -{
-> -	int gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
-> -
-> -	/* Exclude the legal -1 from the unsigned MAX_NR_GENS comparison */
-> -	VM_WARN_ON_ONCE(gen != -1 && gen >= MAX_NR_GENS);
-> -	return gen;
-> -}
-> -
->  static inline int folio_lru_gen(const struct folio *folio)
+>  static struct rds_connection *__rds_conn_create(struct net *net,
+>  						const struct in6_addr *laddr,
+>  						const struct in6_addr *faddr,
+> @@ -179,7 +216,6 @@ static struct rds_connection *__rds_conn_create(struc=
+t net *net,
 >  {
->  	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-> @@ -493,6 +493,32 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
->  }
->  #endif /* CONFIG_LRU_GEN */
->
-> +/**
-> + * folio_inc_lru_refs_fast - Bump folio refs count without promotion.
-> + * @folio: the folio
-> + *
-> + * Raise refs from 0 to LRU_REFS_REFERENCED and leave hotter folios
-> + * untouched. For a folio off the gen lists with MGLRU off, a plain
-> + * PG_referenced set. This replaces folio_set_referenced(), which corrupts
-> + * the MGLRU refs count, for paths that must stay cheap like GUP-fast: no
-> + * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
-> + * everywhere else.
-> + */
-> +static inline void folio_inc_lru_refs_fast(struct folio *folio)
-> +{
-> +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
-> +
-> +	do {
-> +		if (old_flags & BIT(PG_referenced))
-> +			break;
-> +		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
-> +			if (old_flags & LRU_REFS_FLAGS)
-> +				break;
-> +		}
-> +		new_flags = old_flags | BIT(PG_referenced);
-> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> +}
-> +
+>  	struct rds_connection *conn, *parent =3D NULL;
+>  	struct hlist_head *head =3D rds_conn_bucket(laddr, faddr);
+> -	struct rds_transport *loop_trans;
+>  	struct rds_conn_path *free_cp =3D NULL;
+>  	unsigned long flags;
+>  	int ret, i;
+> @@ -249,9 +285,7 @@ static struct rds_connection *__rds_conn_create(struc=
+t net *net,
+>  	 * can bind to the destination address then we'd rather the messages
+>  	 * flow through loopback rather than either transport.
+>  	 */
+This comment no longer matches the check.  Something like "If the
+destination address is local then we'd rather the messages flow through
+loopback rather than either transport." would fit.
 
-LGTM, Thanks!
+> -	loop_trans =3D rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+> -	if (loop_trans) {
+> -		rds_trans_put(loop_trans);
+> +	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+>  		conn->c_loopback =3D 1;
+>  		if (trans->t_prefer_loopback) {
+>  			if (likely(is_outgoing)) {
+>=20
+>=20
+With those changes, feel free to add:
+Reviewed-by: Allison Henderson <achender@kernel.org>
 
-Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
-
---
-Cheers,
-Vernon
+Thanks for working through this!
+Allison
