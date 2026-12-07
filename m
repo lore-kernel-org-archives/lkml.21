@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682601;
-	b=j0wYzEC+V/ll9epNU3zvl7n7aFe5RVxVfcXd26BhM++X3pgqEGXoN+esCw4yKrA0Mb5K
-	 Q8VFPr/0MITtDh5jst8miRETRlB2OvHxrn+dXDZS9Ily+O0voyHw5fQq4Idxn030vBbge
-	 ptVQqw4jL1pZH/xgv2dF1worjjWbbeqRl0Ux+8ryDCrg/p2myPN6rgzBWYV/6o1N7za1d
-	 D8oiiErylKTIVVMmaXIyGFv0uVenliAJ6Ta/hpVG4L4VlhgPyIj9Wz2cQaWTRIC/9OME3
-	 wqYZDYKjw0DlC+N9mY2F6j97uZBjHJluFGEP9BMLq3up1V+RfBOriXJpR4n6pp6lngA==
+	t=1796682602;
+	b=N7gOesDvRz6Xj9wTIaJFFcKCc5NlSKS/kacuhv4wLK8x+6BBm7bdva/Kg2iRTePdTxL/
+	 N8/JZhVuNYIzD3jpRXY9uLRNeI9Qz6SBrht5VumOJOV0IYlrd8LdxgiWslhkMbILIwysn
+	 LH+hbUtZUD8VkhdFxMGqL7kT4TDTdQgjmptBFdGVyvJj1bisfTdiSPBplqQlASoaLXesH
+	 ThTX8X96WNs1gpHG8i1fQryDa66e2oiFwe7Y0muG7tqaDBGU8fsGthehqgBZnDwXCQc+G
+	 kFObnk9zKr843+/H7fxIr476m3Xp4/qAZ2BrvH7zbXnzJIt3SNVTR3H+t554CpXs4EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682601;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=bE4BGtccQ4u5k7z8L8IqhQJFyGSB7a1PhHTf3w/wHUc=;
-	b=2gdMjx7aMdIY1Wqfr8aNe+4ejYrLXM9lHSx06U2jpRO10kENFzcLX+GUwF3glqCC7yfn
-	 qIrodpVgY7/4sB8YNK5SLCX+pN9UIYpmg5Vzdy43lOLCzWd/JvZxG9xBqweob+Znmrkm/
-	 N058Ggadgxisl6wUqbnOqcxJFo22C3/XSFr1Ic5ELsbuBT+s+yKhTfoACMk73iJYXBalJ
-	 nw0MbGgW3+EiGJVoYWGEmxkuiNWQQb/se1J5xfNJxIZjw4RBXb4qmvAkrFecPjzBgxPw3
-	 UsmEQVFIiN/JeclYtbcke6GZ7YwYebYOTUtBc66VPTE8mHuQF/ibZMl5R5dt2ztdA1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682602;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ciQCT2PF0pOmpqkMSuiMzJbt2eQF0PjE9xE6HH4Oz8o=;
+	b=LPgxJeeilLArIrGBG4nPEUb0xpF+P5VTREjs8yEhUm2j2AEbzuC1g2EwXyJKAnl7PxbC
+	 m0UuxEJq/XUU18dqTq3xlhtr77/liBR/dZX/++BSbdOSkNBZnxIKBPiQTf/44RrFLpqjN
+	 Z/XIvmRxbOPFJC61XIu30ZhQJJsSPIIyWHhOH89XRjcjPz+k6RIoj1PgqR4vduRFYDJ2m
+	 mgLp3u2Cikvj8F2PvWfJU7+RTGW3tHfKckun6zGcpezwRHGFydFZDb3qQJgcmhf1NuF14
+	 YRflJuVdaGpOoH3wGc1wJZHGKTYTmlaEVu09qqewq+qK5V0WDQSwAHMyYSS25k5ohyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYwmpow1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nLzQiMGs;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995DF606A68B;
-	Mon,  7 Dec 2026 22:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA35606A336
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDA35606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYwmpow1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB87B1F00A14;
-	Mon,  7 Dec 2026 22:29:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682601;
-	bh=bE4BGtccQ4u5k7z8L8IqhQJFyGSB7a1PhHTf3w/wHUc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=YYwmpow1ufB5ejlnt9eXBUQY4rQIeNd7p3754QMxdyfwFVO50zEH3SqyKKiefPmQH
-	 6YWVAKGCBcr82jPo+tPcqCbmWW0G4zVtPocfaEmg7/7gKT7xAQ7YGuJFbik9weAMd4
-	 jODvKsRSldo9l1HXq3OFP9b0S2WFuh7rSfs6kda1QhAiujMTRB9bBvuEv+SgEsGLd+
-	 GtDngHOH6KjqA/l93KiMlu1VrX5UUZMJNSlbOYYtAwZmoSMVyTWqKplFHK7zrAsq6t
-	 /0JVV06z0uwnkLGIlV5mjqpvMpVVE51sEHaC9mBTmzWh932Y3PFIoOLWeo7G5xdKBJ
-	 M9PGCHZvDwk1A==
-Content-Type: multipart/mixed; boundary="===============0234066104011617382=="
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nLzQiMGs
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e0558afebeso2315073b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:30:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796682601; x=1797287401; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ciQCT2PF0pOmpqkMSuiMzJbt2eQF0PjE9xE6HH4Oz8o=;
+        b=nLzQiMGsf29lF0HkXzWpJGAnjPE/aJozBdqYG0lQwG97YtjhASr1MAOi1JpNs3Li/r
+         eLm9CdZq6ttPC/9CmxpS/GTuf32ktHJw0Z7Pp13QqNwieCRRQvYBgzLykuxHTxNJdx2n
+         /avMiFLhua/F9GMofUyJRlJX99fB9Lhp/YTOonnJXyoQI9rPCVN5waKdBCbPSPipAahN
+         RMgEG2ubewGHr4Mwlk4fb0dcFXXdsgbIqNmAzJdKiFU1OWLKB3f9dRb5qVnppUPtoR67
+         c06i6Gcj1nre45rDgNwMRMupQFaVMV1HWzdD57nFNHaeVNUQ4EBGVpDXoTSRdMsDnK6a
+         iXGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796682601; x=1797287401;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ciQCT2PF0pOmpqkMSuiMzJbt2eQF0PjE9xE6HH4Oz8o=;
+        b=OgNIhtxA2iGRu66BukMN8Cjkg/m/fR1/mJ4TKls1o+WC+ZrDIQ2iKWp69NOmKQ22g1
+         roYuMEGwysIlfIAAOA0+usAPriMjRix6cI2FVJGd8MISsEGjOmOLNo02YdlQlkQ2im+0
+         Hb8ug06lKBkp0kw+scouPbXa7CWwfRmveTbD8H5ERmQGuZFNPveoMuWSHaAwmP+QNhBA
+         zZD8v/+ywJ7RaBkHU7bRPN9FfoByfmtTxPqNJDXqeQ6zQXwuFXIzI2IVlBunR1ztgRqs
+         l8Enlu8nuL0or/zmSuw/TOJrMNpZotkDrv9pMF/4SfGlJ+Npgns0ek5guKV9tpy+CWB2
+         RWEw==
+X-Forwarded-Encrypted: i=1; AL+hErFGDI19FjsSzfyMFUmISYZJGcJSL2tHT/4E0enrH1oq31kvgX8pLV7xHTu5ktiuoyzhsKXEOxtSdD7WTMI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBXSNC/5PDysPXfDE6qOyG0Lmff2M/GkZTMMLCpFG/5nwMw3VC
+	NR3Y7VUH/9RCsRXpOmtT7aUyLPvvqOqvT07aRfPSpRVvgnncSPHttIGxv3jB9+/UuSKWopRg23h
+	nUl0FVg==
+X-Received: from pja15.prod.google.com ([2002:a17:90b:548f:b0:3b4:13d2:a56b])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2790:b0:3b5:aa21:c5e2
+ with SMTP id 98e67ed59e1d1-3b5e069fbd4mr11546234a91.49.1796682601153; Mon, 07
+ Dec 2026 14:30:01 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:49 -0800
+In-Reply-To: <20261114000730.2190544-1-jmattson@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,58 +78,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <655043a6853fd574bf7e18e565b09a110b5a1e18559023be48305ce7052c9f87@mail.kernel.org>
-In-Reply-To: <20261207195925.14861-3-mason@kernel.org>
-References: <20261207195925.14861-3-mason@kernel.org>
-Subject: Re: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
-From: bot+bpf-ci@kernel.org
-To: mason@kernel.org,brauner@kernel.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
-Cc: Felix.Kuehling@amd.com,amd-gfx@lists.freedesktop.org,akpm@linux-foundation.org,peterz@infradead.org,mingo@redhat.com,kees@kernel.org,tj@kernel.org,bsingharora@gmail.com,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,martin.lau@linux.dev,song@kernel.org,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,jason.wessel@windriver.com,danielt@kernel.org,dianders@chromium.org,kgdb-bugreport@lists.sourceforge.net,sched-ext@lists.linux.dev,linux-mm@kvack.org,mason@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 22:29:57 +0000 (UTC)
+Mime-Version: 1.0
+References: <20261114000730.2190544-1-jmattson@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668146531.61101.11369649709708293765.b4-ty@b4>
+Subject: Re: [PATCH v2] KVM: nSVM: Gate CET state copy in svm_copy_vmrun_state()
+ on guest SHSTK
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>
+Cc: Yosry Ahmed <yosry@kernel.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
---===============0234066104011617382==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, 13 Nov 2026 16:07:30 -0800, Jim Mattson wrote:
+> svm_copy_vmrun_state() should gate copying s_cet, isst_addr, and ssp on
+> guest_cpu_cap_has(vcpu, X86_FEATURE_SHSTK) (i.e. the feature is advertised
+> to the guest), without which the shadow stack MSRs cannot be set. Instead,
+> copying is gated on kvm_cpu_cap_has(X86_FEATURE_SHSTK) (i.e. the host
+> supports shadow stacks).
+> 
+> Check guest_cpu_cap_has(vcpu, X86_FEATURE_SHSTK) instead of
+> kvm_cpu_cap_has(X86_FEATURE_SHSTK) in svm_copy_vmrun_state().
+> 
+> [...]
 
-> fork: make init_task the parent of idle tasks
+Applied to kvm-x86 svm, thanks!
 
-TL;DR: Commit message only: the Fixes: tag (b637a328bd4f, RCU stall stack
-dumps) seems to point at the wrong commit, since the idle-task parentage
-problem predates it. Should it be dropped or changed?
+[1/1] KVM: nSVM: Gate CET state copy in svm_copy_vmrun_state() on guest SHSTK
+      https://github.com/kvm-x86/linux/commit/a7d83ea3ec0c
 
-> The parent of an idle task can be a stale pointer.
->
-> PID 1's first thread forks the idle tasks and becomes their real_parent.
-> If another thread of PID 1 calls exec, the first one exits and is freed.
-> The idle tasks don't get a new parent then, because they aren't on its
-> list of children. So sched_show_task() or a BPF program can read a freed
-> task_struct.
->
-> The fix used here is to make init_task the real_parent of idle tasks.
->
-> Fixes: b637a328bd4f ("rcu: Print remote CPU's stacks in stall warnings")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-
-Is this Fixes: tag pointing at the right commit?
-
-b637a328bd4f only added dump_cpu_task() and rcu_dump_cpu_stacks() for RCU
-stall reports.  It did not touch fork_idle(), idle task parentage or
-real_parent handling.
-
-The problem described is that fork_idle() lets idle tasks inherit the
-forking thread of PID 1 as real_parent, and that thread is not
-reparented when it exits.  That predates the RCU commit, and readers such
-as sched_show_task() or BPF programs are only the victims.
-
-Should the tag be dropped, or changed to the commit that made idle tasks
-children of the forking thread?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47930854332
---===============0234066104011617382==--
+--
+https://github.com/kvm-x86/linux/tree/next
