@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671871;
-	b=UCGHzYO6eQuWkLyTJwzS3k/ifJYIeaaA8PemQrtyBb+l41leSsjRKJt+XcObiiYXlBQy
-	 rRLe2y3nvWfoDd/pyHleLpj1OI0kHle6+PHFY0/moJWGiEFBM8jULVnmT1SEf8yvb6ze0
-	 dklEWXymJbw0GwYJUI3XwPVQdGs38y70UotlguOSgii27wYBA/zIUgVRrZuZxq9quugWG
-	 LFySMabyi+LugQlJqVgMgdwDKMZ3ewcBxSoeBG4iLFcwY4eBxHY5rhXi+awhjUlzXV69r
-	 L/8Fwmdq8hYdMV7iUf5VSZiMIm/wAFnp0wg3caA7DdsJwEOZdUeyMqwrzV23qNMbfqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671871;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-	b=EfphMf8E80ArTT3vGdXBec3BV2aaDS5cMlhItg+Hf9lmC2KLoRkHZZflIfqiIyPygYlU
-	 jpvtg/q6/BVkbkfUJFrpy8CXcPQsqEVh1AAh5Avr5JR752KV9be+hxHGTQlV+OHRAMCse
-	 6ETyoaQnzmLlxBXvovgB1IPf952ec3cekmQaUmuiAVY8t3m06KDYqiWbC5BzYdGrpe1Zd
-	 oQXuvj4ScrGOmM2fE/o21Y9177mOpZA0ccwHHoKTYL8tUIixr1Ton6X+FJQlcivHPCNpV
-	 7Ijs8tPCm2dr6yG9uYdSzvrKdRJLAwwgd2F/R+GUZkzqnrvQKOP+IV7lkx7DAZaNeMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ONomxHEW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796671879;
+	b=G2Sk9eNgQog8sUlWb0CABg/8wotHeBgubdPcVMDBZ5sZosJX4o3Ja/GjY2XE2gakPNbj
+	 6b6HyxIGff3zm+XGruLfI6TGO8RyobdlGhvFB300wzqkDG528zh60ZqWci2FTEeFu9f8C
+	 HClbkijvUZusvuBsHbRCXKQH7tLGc8qZuHAij1QhkhbBtuwWCbNhvWW/9z4V5NMgbNVhV
+	 IJpZ0WiAcG2GUVL9wcIHKWl2ntKsVBIAqEp/+f5zmkerBeGsT5SDDMESbS5mNdwXtRsRJ
+	 571zQ1A75MiI4+tK1e8DTKL/LAeHc3X/CU+xYp4xDs9gy2T/XhJ+51J2RDjD8+swNuw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671879;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=BbNLE32iGnLFGLuxrnkVX5OV9yAoUA08nkPDFNZ64I8=;
+	b=jMsJDoHWu15xqZ1ntF7R4r7wg2mVf0saL/iuKBo4sSC/Dy4oX2WNMeDG15RrUg7qqOmL
+	 1ZdRSp8vFh+Oy+JeV8Msi2h4V0ME1Faf0dDT9SqD/b+35aXgdS7oqXrgWM2xW2/M4Yht3
+	 Cm5nUVmz7deTtkcAEpeBMu+vk5x1DMcEN0KCPuJISt3vU+yj58Y+xEjnnLY48F9lgd1Hw
+	 7yOXd0ApOq/1+G+yjWZnTk54/6cHy01UcnplrlkYBsNrFllwPQsL3mgEwWwF/cFv/USOQ
+	 0yyrYL+RRRVhAH3A1LHCc21sEh6RYM3O/RGrrsM5A0xsjXCshrRybtZJbcUnWCRcYjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=gz4Ed1Ci;
+	arc=none smtp.remote-ip=212.77.101.9
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF21606A335
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF21606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76DD606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76DD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ONomxHEW
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55be673e029so42131cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:31:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796671870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=auaoIYP627qz5TXAvtgBljTaC2U8yedTC3jbC7tXYA+cTz1nCQ0U5lxA4kIinNmn4n
-         mn36v2wE4HgOmOHwenvNWKyrDeTnPFS2frMOedyQdtpkabmLcTbu/66lvul2umpTVnUz
-         DLBnbwcQwK2RkUMOam7/2hKlqJ7SsgTIeh+4SrqfPaKK+HuHezkcjv1reeYPRhncUoyY
-         /eM4oSFANyel+E7c76jFUkMvV78z+Irux7vp8rCPkerF+6w+/TNw+Bcuf6QZpVYM8eS1
-         fdft2zZzGH4qm3gYUIkmqiRfOI0thgmaZKVYWLzNGVGfEHerksZKpQC64pjyrVAaDz8H
-         9GMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-        fh=aMBqwrF7pqII0VOifgj1bumiPNyB7HRmAkKJZS6m9OY=;
-        b=bIwhpNXxIjBMQZtuZfUHaNiXSm//BNcy6ZOYAAl0trL9hb3D9GCr2mEknjWSwcK7Ng
-         lZw4OYymiptFzg8p22qj/+56vxY4nByvJGjq1Uh6PxQHI04eezs+jaRtNfix3EdhnnVa
-         CqpxeT6nr9Xzi9U4Ozo6bzHw/E+2/mECgiOlK5E5ZsINZhdPB1x5A/md10NP5zukKIrV
-         KEaKicOhG0Kx5+kfIrT5uA28TUMAOdr1erUpVLysyaaZM4lSiPSnpu6qUGpvx2Xdwmn4
-         PMxaMH08tiOHoBJVrtlkINP5b/2HDluDBvdZWfrQTHbvmAAEzPkIMqP8sOC5YGXiZrM2
-         0BFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796671870; x=1797276670; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-        b=ONomxHEWgBbbP96n5WIbrwDVEY2pRmkoiupVrqvyALuQKL+AHTsuu/7HVJZK6Zvf1D
-         ZBCCl2Mns/2ES9MYm0rCyXet+SeaIYLdq+Zdn/jlTK0bL2NYig2G5Lvobyj/9hG7uQcC
-         XXL3/GrLYOF/45EJXzLYHOnugxKzNb7bPSENtBkTEHQt86xamBptRSB6ACRQ3Y2lDrDj
-         HKRgVdAH9zYE8xWzjMf/FesJoJW4eiaLAzqm5gwHhKbxM56y3j5ZK5W9kAwxouBh8se2
-         x4Z+DbmeKe4uTqkYLaJMO6BxiidtSw3MeVlrKWuW+JnoWG8nFfXU4TQom+ZHa+x9pzd6
-         09yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671870; x=1797276670;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3uDTysefO4FZdttGRcQGNKrxAKaP39FW2ypLbafXFRQ=;
-        b=1yT+qQHZZ3jN3N/kOn25fZvYQooLTVJMvq71FTjvssnQbqCNynPUYQPVEEEiqUTYVH
-         oav2sVdptFh8uOuVdsY9UYes9gEVag4XF0jQzoL6J/YM9sktj8BvzDuHyoZmp3BaCcqX
-         50QxJ2uRTQkegbWm492FqEyTLcOFN+KsenbRa9bgi3HxQTNN+rifAFgpbF5jlVpeVzEz
-         3vu0TL8BOSdqykQvP4sRAYy9Ojd2OaBARPMKCVU5gCG/WoLiuclQkq59LI6sVqiML9Ne
-         KQCymYDVUUs9Z5URZQxSUdT75aAF4u4KITXDh13fQ3EBG5VEE+udFtUOBOpYeoWsicjq
-         MFQA==
-X-Gm-Message-State: APuU4Z8CMeEs4QLUYhCeWJzKjOCwdtLXYTJZhkFmOLuz7H7rQuKCVI5V
-	hSHsR1SJsKsnSQA7Cn+tIN4ZgelP5dY0Kv87y0DNNnfIuJQ2Ojdk1rfY2viTNl0YUyNaQC+bRKW
-	3tqapdERCORZ8Gd+UTD4piD6UUP2zpEqd+eqcyDyx
-X-Gm-Gg: AZFdTZfq7WhXO4hpR3yZw49enYZsEDkIiaoUePwG4k0wnZInDtiiJnpBh+s9qylfDQP
-	TT0rlDPb1npYn6iMUOVgFG3hdZgkkJoV4Odrpnq3fXSDJNlylWIvpBiVBVXYMbXcgJed+so2GAe
-	wL8ImZHWQBfswpv6u5rN60IwHOk/Q2nWvNunmgE5rsMP+AQTARukoF2irEYAOrRy3iLoDaMTPPr
-	hDCd3uFbJpThhKANeZxi64bS8pVYEu3FHNb4w3S6C1yM/iVRq8AU+Ry2MjTHJKg7LmPBs6bDaDU
-	ndyIgMZgZTiud2BIEO4CFVUIcmsdH/JIlVVPDZRcwwqdO4Yix38z9NAY5UpkAm3BCrbKbYxTL4v
-	FPlw6vy/zkhGhjTDZM+nKyF6LZc2Hkgd+W1UmMO2jCt27AAF6ESRurNfGdlNgjHXE9js=
-X-Received: by 2002:a05:622a:228a:b0:55e:36e8:b804 with SMTP id
- d75a77b69052e-55e684967e3mr972951cf.21.1796671869369; Mon, 07 Dec 2026
- 11:31:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=gz4Ed1Ci
+Received: (wp-smtpd smtp.wp.pl 24668 invoked from network); 7 Dec 2026 20:31:14 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796671875; bh=BbNLE32iGnLFGLuxrnkVX5OV9yAoUA08nkPDFNZ64I8=;
+          h=From:To:Cc:Subject;
+          b=gz4Ed1CiXb/wkLWR8BEIHWADgXSXRIaFOHcC63PU9y+3tcT7JKU/+I2KZK7xO5ITm
+           ZCqe8ixFyVrJ6ZBVqA+tX5L1XsK8+bSzpRsgWe7GMQPzJPtGtYXIDxV6SDRNbhvAmp
+           h+/dVvAheFyBAFiOyCiapvLKOxw2Snzi5ifs57/W1pEZclz77/Vn96WfTSVQFAZ4Wv
+           m05sILtxI2K+VUEKlO+0G0JQxmN/zN6jVIBX1wi5dkAGX9+Stw9jZrJ6OIaO7uu6ba
+           TrdHzn7fY8DmOojw1g1DYqfkQ8ZHOj0YRRJFtziRG/xRqxPOl2bMY8yUajR2eg9Lzg
+           ccAiU1F+aDmQw==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <david.laight.linux@gmail.com>; 7 Dec 2026 20:31:14 +0100
+Date: Mon, 7 Dec 2026 20:31:14 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: deduce@gmail.com, Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Yaxiong Tian <tianyaxiong@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <axcJgk6lT-t7NbZm@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+ <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+ <axbZLf14HnDcko0K@wp.pl>
+ <20261207181941.3384cac2@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,66 +80,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125061523.1540234-1-irogers@google.com> <20261125061523.1540234-13-irogers@google.com>
- <a07554af-f6df-4a7f-a656-d01b8bc6ab6a@linux.ibm.com>
-In-Reply-To: <a07554af-f6df-4a7f-a656-d01b8bc6ab6a@linux.ibm.com>
-From: Ian Rogers <irogers@google.com>
-Date: Mon, 7 Dec 2026 11:30:56 -0800
-X-Gm-Features: Aa3M54oiid4ObWsFgWQoeJVMnFdShuU3NwdSZHiJrJXvzTFxbw2Re707CP1dkAo
-Message-ID: <CAP-5=fX7JTcMOo2pxVzdzQvj9SDoRdmnCkn1=8QO4GLCGL0R-w@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 12/30] x86/unwind: Add Minimal DWARF CFI kernel unwinder
-To: Jens Remus <jremus@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, jpoimboe@kernel.org, rostedt@goodmis.org, 
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, bp@alien8.de, 
-	dave.hansen@linux.intel.com, x86@kernel.org, catalin.marinas@arm.com, 
-	will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, mhiramat@kernel.org, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, bpf@vger.kernel.org, 
-	nathan@kernel.org, llvm@lists.linux.dev, nsc@kernel.org, 
-	linux-kbuild@vger.kernel.org, ojeda@kernel.org, 
-	rust-for-linux@vger.kernel.org, ardb@kernel.org, linux-efi@vger.kernel.org, 
-	maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com, wnliu@google.com, 
-	dylanbhatch@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207181941.3384cac2@pumpkin>
+X-WP-MailID: 9a2f0a63bd60ad36828ad5d9e9baeab3
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [0TOU]                               
 
-On Fri, Nov 27, 2026 at 7:43 AM Jens Remus <jremus@linux.ibm.com> wrote:
->
-> > +   if (row.ra_rule == DWARF_CFI_RULE_UNDEFINED)
-> > +           goto the_end;
-> > +
-> > +   if (row.ra_rule != DWARF_CFI_RULE_OFFSET)
-> > +           goto err;
->
-> Good: For RA rule only OFFSET is supported.  SP and FP rules may need
-> checking (see below).
-> ...
-> > +   if (row.fp_rule == DWARF_CFI_RULE_OFFSET) {
-> > +           if (!deref_stack_reg(state, cfa + row.fp_off, &state->bp))
-> > +                   goto err;
-> > +   } else if (row.fp_rule == DWARF_CFI_RULE_FP_OFFSET) {
-> > +           if (!deref_stack_reg(state, state->bp + row.fp_off, &state->bp))
-> > +                   goto err;
-> > +   }
->
-> IIUC any other FP rule falls through and is implicitly handled as SAME.
-> Furthermore row.sp_rule is not checked anywhere, so that any SP rule is
-> explicitly handled as SP = CFA.  The implementations for the other archs
-> are similar.  Maybe I am missing something.
+On Mon, Dec 07, 2026 at 06:19:41PM +0000, David Laight wrote:
+> On Mon, 7 Dec 2026 17:05:01 +0100
+> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> 
+> > Hi,
+> > 
+> > On Sun, Dec 06, 2026 at 10:19:15PM -0600, Lawrence Lin via B4 Relay wrote:
+> > > From: Lawrence Lin <deduce@gmail.com>
+> > > 
+> > > Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
+> > > adding weak function"), ftrace_module_enable() checked every ftrace record
+> > > of a module being loaded with test_for_valid_rec(), scanning the whole
+> > > module symbol table per record under ftrace_lock. Commit 976c208caaf2
+> > > ("ftrace: Speed up module enable by binary searching module symbols") made
+> > > that check binary search a sorted copy of the module's symbol addresses
+> > > instead.
+> > > 
+> > > Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
+> > > mcount_loc table") fixed vmlinux at build time, noting that the real
+> > > solution is to not add a weak function into the ftrace table in the first
+> > > place. Modules are not covered by it, and still keep such records: a weak
+> > > function in virt/kvm that arch/x86 overrides inside the same kvm.ko keeps
+> > > its mcount location, has no symbol, and stays in the table disabled as an
+> > > __ftrace_invalid_address___ entry. In an x86_64 distribution build of
+> > > v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has any.
+> > >
+> > > Do the same for modules when they are loaded. In ftrace_process_locs(),
+> > > after the locations are sorted, find for each symbol of the module, by
+> > > binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
+> > > and zero the locations no symbol marked. ftrace_process_locs() already
+> > > skips zeroed locations, so no record is created for them, and
+> > > ftrace_module_enable() no longer has to check records or build a sorted
+> > > symbol array; drop ftrace_mod_syms and the enable-time check. This costs
+> > > one bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
+> > > time once at load.  
+> > 
+> > Are there good reasons to have this code at all? Wouldn't it be simpler to
+> > mark weak functions in modules as notrace, as proposed here
+> > https://lore.kernel.org/linux-trace-kernel/awFSpF86nx3t1g07@wp.pl/
+> > ?
+> > 
+> > The one reason I can see is that those function will be traceable if not
+> > overridden by strong symbol. But is is this really worth the additional 
+> > complexity and module load overhead just for 18 kvm symbols and maybe 10 
+> > more from other modules ?
+> 
+> With so few weak symbols to worry about, why worry about the optimisation
+> at all?
+> IIUC all the ftrace requests are first looked up in the symbol table,
+> that lookup won't return a weak symbol so the corresponding ftrace
+> entry is never referenced - or have I missed something 'blindingly obvious'?
 
-Good catch -- you're right, implicitly falling through on unhandled
-sp_rule / fp_rule values (especially once VAL_OFFSET and REGISTER are
-supported) would silently mis-unwind instead of returning an error.
+FWICT we want to avoid __ftrace_invalid_address___ in
+available_filter_functions.
 
-Following Peter's feedback on x86-64 kernel CFI unwinding, the kernel
-unwinder patches are deferred from RFC v3 (keeping v3 focused on
-user-space unwind_user). In the user-space unwinder
-(kernel/unwind/user.c and user_cfi.c), all CFA, SP, FP, and RA rules are
-now handled via explicit switch statements with default error returns
-and a clear comment for DWARF_CFI_RULE_UNDEFINED terminating the walk.
+Some user-space tools already handle these entries, see e.g.:
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=730067022c0137691b27726377c2d088f7f8e33c
 
-Thanks,
-Ian
+But there may be others that don't, so exposing these entries again
+_might_ be considered as breaking user-space.
+
+Regards
+Stanislaw
+
+> I've also been thinking about the table for the kernel itself.
+> 
+> AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
+> build a list of the addresses, and adds it back into the .o file.
+> The kernel link merges all those sections together.
+> For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
+> otherwise it is sorted during kernel startup.
+> Kernel startup also patches out all of the 'call mcount' calls.
+> At run time any ftrace request first looks the symbol up in 'kallsyms' and
+> then does a second lookup in the 'mcount' table to see if it is possible
+> to insert the trace hook (loosely re-instating the 'call mcount').
+> 
+> Why not add a bit to the kallsyms table to indicate that the function has
+> a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
+> kernel image.
+> It ought to be possible to do this in scripts/kallsyms.c.
+> Still run recordmount.pl, but make the output section not have 'ALLOC' set
+> so that it isn't loaded (is that possible??)
+> I suspect it also ought to be possible to make the table have relative
+> addresses (like the ones kallsyms generates) that ought to make it easier
+> to parse at build time, especially for relocatable kernels.
+> 
+> You do need more than one bit, on x86 there might be an ENDBRA and I think
+> ppc might have 4 or 8 bytes between the label an the location to be patched.
+> (I'm not sure what arm64 looks like, it has an offset of -8 for something.)
+> But that is a few bits that could be added to the symbol name entry
+> (I'd probably put them and the symbol type (currently compressed with the
+> name) into a separate byte - cost maybe 4 bits per symbol.)
+> On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
+> exactly 3 bytes for each symbol on kallsyms.
+> 
+> Does ftrace allocate another larger structure for every traceable symbol?
+> Or just the ones that have been actively traced?
+> 
+> David
+> 
+> > 
+> > Regards
+> > Stanislaw
