@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681855;
-	b=eQThwAa17IiJYUBvziB2wHdPVeCwryKertLXs053eIVn6ey4/pf7irNGXpqGqwGL+FOD
-	 2FB7tfp4UrkLKXegtff5SfEjsHZodBEQgtW2aluC5gg17fdY06ij55aiqAsyWGg5N2Fec
-	 mVPctfHmI8c413WJmHXOHVe3Z7ozNMvpViKVZUJntg/xlK1T7kJh5ax3nY+/WasL1h/dg
-	 B87hprjcTPRmaOdxMBPG1v3dObAmCGjAycEZfdMCjABJEsavDN0oAbwE0nFeb3SmS54DC
-	 vvj+2URBKdhI3jDb6r+c2hR0ambvUOq4L2n+UaFLyZ147BQwhbh8Ejq2fyPRRyF34jw==
+	t=1796681860;
+	b=NTYob5Z5pYxzIYKxE6G8PBkbWDIAaJWAt7SVfdbOtjtflGvgvqn0Mws7BM4gEID8SC4o
+	 HricS/idZopTxY5r+p6+VZ1bot5rxq8gt6BYr7C8EK9ttmpAWGomQIf2xPSC2Vi3RqsHn
+	 JyIdGaEaF4grpExhrBMSuibDLP3CEu/lOfvcn2kK9Rc0mBQMC2Gh+VHItNCNaIE11F/zX
+	 ZEjl+Bb/jQG8ZfNgNbYUXHBkgEHe/+uPML8tBmiSF9NTEFuPd/sgdV5MH9PWY5mTJSEcL
+	 pywD135NIa6HKzIK6lfxvcJTY+JSAN936SfWCK2BCgZvetZKj4DyzULtYXsUxgvRDIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681860;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=dLjSfxpNPTLCrgknZ2mPStqMi1uXR4tOeC5Npz8W5Z0=;
-	b=LcvuXBpEIy/vuegfM68l20RcuQqWXNVq1HfYOtmf9URp8k15/aFe1MzC4IqoAmE5E5pN
-	 O4Q47r7rfNekBd6vtJKHy/63Ic2OFe139NgaoxRWwwp51EMWblRkCHzHeJ4PP595rz2B0
-	 YsLUFN1qE2OE0vNTwLHT9gbF6JODhYQojlGvDWuEQjDx+em8LF8Kcr7U9+vMF6NciFIX+
-	 mqBDIeAFwEPP8FZOWjF4YfO9pvAiFR8RW1RUwN9K5TuEFmCrkt3TQhu83xujVKgA3a3is
-	 /O7ZeWn0z3w79xqRwutEjqzPnN8PXHhvpwCJpQST+GwKl9lEq9M/ZqDFl98LIVayLCQ==
+	bh=ydnP/Nn6tnRgqLbm6iGcLlFzglT4x8Kf13n2HFKuraI=;
+	b=kc5b0KBiHfGN6XJ4qZXOu0McAaXpqIhCSLkljbOaLTKHr7g0ZdP7DkiZ01F3tL3uncfv
+	 rejSYa1Bnm3m4dAx7JrAe7ktFeaavXKMxVaJW3MyGQMgEIB3+UziJNNpgVw/Q82RNYkrj
+	 xdQ7outJQ8Lo6+QcZbkjyNWZS806XuCePcTikwmtZFydQ9p55J9+7/PuQ4xhanX3okore
+	 Rd3GUFJmnQkxVfugzl0Vo9AJdX6LLkWxtCyVVkorAFsGyYK09yn2fFNgD+S2/ez9GJ0Di
+	 p3pEgB3k6na7QfkXsm4Ej3OO1wHN29npMg6Zk8MhXKykrhu6ts+rdnRabSLY1XpI2Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mnsexmm4;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cBh4CRzi;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D56606A33C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D56606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67536606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67536606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mnsexmm4
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so32945805ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:17:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cBh4CRzi
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so2208800a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:17:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681854; x=1797286654; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796681859; x=1797286659; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dLjSfxpNPTLCrgknZ2mPStqMi1uXR4tOeC5Npz8W5Z0=;
-        b=Mnsexmm4Gn7TGS8nOS7AiKlTCIMTua8jaRdaDKhhjqa3ekUTOx0OtIpGt+8+skAxPs
-         4gTO2/6M1RytEFiPNc7tfNixwTOQIHpZtTiYjZTYW+Uk9iP49RUv0jMEMeNB0ZPpGhOC
-         wpMi3Zcd9WpcOI2RfsLu5KVefnSvXhn13tqNnimGoEQJ7LV9gFAk2ophqy0vz5LYxmPQ
-         TqNeH/g83fJ8cRRgburzQ3wuIDPdkqGTCPWGc33R3WDOSMLMZnfxCCLwewnW8buN2lqv
-         9h9ykVVCasqrWGKJsPT6HT+3ttBew2elx6zZ/rJI9w+KmZA8wwD/CYLckNrLCvhX2J67
-         vitw==
+        bh=ydnP/Nn6tnRgqLbm6iGcLlFzglT4x8Kf13n2HFKuraI=;
+        b=cBh4CRzibVoZ6+tf0a5AQYIzQM7pRA1/v6TxNv/dSU8q6yq7B8Aw1VohiGMDqLQLqS
+         XssRdF9ssOa8xyq5Tq/CoG63PpM8AVclrWc7b2viguyZMfeHDv74W1BRvwn9ePeJQYXK
+         EV0DROWFo7ZO6I8vPDgLptb7vi/89kDu3afhBJsPfRDikiCIaGn6BlZTQZQNx3CzZLRg
+         CamL2q3PZ3/3WuC2IN1Y2O9LM7/6D3f6v3acf0DLE8u2Hr7BVjyuALUAjxEkkipwYGVl
+         fQgrmRuZ4u45zhpCgBWilhiqgAFmjPJL2DGo/J84vBOWdgJ4ayFlhCZDcUTE/oituJJh
+         t9GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681854; x=1797286654;
+        d=1e100.net; s=20260707; t=1796681859; x=1797286659;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dLjSfxpNPTLCrgknZ2mPStqMi1uXR4tOeC5Npz8W5Z0=;
-        b=LbX1Dh15QL5dRJ/G0mZ2pKDtZpInYRGu8U7ZkWDgoRcg4lVofNPn0g6Ls9Gx/36T57
-         EZPT8pY1/XGnCATUJhxdUhZRKMZTHv8MPRuQ/+oz4ycOCKAoIoTbA7y/9QsklnggFzl+
-         YKHlwP2lXOKlDLQLNh3xTx1h7npZ9oaO8v7O3oDTG9BA7MAQxUO1CU8gbYyggi3NRa+r
-         jLO0CeQvmPtgPYjuzPh1SeU9a2dyx4J1bh5a95cOq9Q5v0WzkgiDmY3rMn6xsZidBOmf
-         LCXuS0ow7Gkr/0W53JsTeJ6dO6cRaCr9Lm9iTBqxC9RWhC+lUomgOEa4fi1YBf0Pt/Kd
-         0D6g==
-X-Forwarded-Encrypted: i=1; AL+hErGzRpqBKtMBJhsoENIEP11VCFG7tKNL7IUZ/wrNuawzXDvHPI1VPFOStmyQfiUfNF9yupzWsvcKrxSPhzc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfU/6wGaxHDJ58lbUITRr/hr11XAfx7ANYE5cRZm0MVvE8PoJU
-	/zJUwmazpVwVBk7f/TFXncErXmjSUkmwMs8BWz1dLD1ZHhcsoOEwiSiISQYXv7UzTIQR4YgAYfd
-	ixQa55w==
-X-Received: from plbjl18.prod.google.com ([2002:a17:903:1352:b0:2f0:2039:7919])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:dacf:b0:2eb:3522:99f9
- with SMTP id d9443c01a7336-2f1ba12d041mr115666175ad.17.1796681854382; Mon, 07
- Dec 2026 14:17:34 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:28 -0800
-In-Reply-To: <20261118-feat-kvm-tdp-mmu-rcu-barrier-v1-1-24106947c616@linux.dev>
+        bh=ydnP/Nn6tnRgqLbm6iGcLlFzglT4x8Kf13n2HFKuraI=;
+        b=o3dhYfwL03yOkRAizU6kWdpwVrsJBZPCJGufwlrdU35w16/p8P371HjIndZ/SWhy65
+         kDZegnAVR9gzXrRa1euKZN5cBRYApPY9OYmMmy/Sl/r53TwyrbYwHP+6iTmjqAC/zh+Y
+         gDASpJgY+jWnWKVn0vKCjs2Lh2IbvSVTPO0uSjzD9seEcNPniGUc1O0OLucdmZfhZ/3d
+         umDrnGE2LEtAbpRF+tkaF/AlVuIicKyjv5sPWK0Y8iPPzFgsaxaTU2PFLIzYL9jxBq1f
+         VXeTXyc0on0pRYLpXoX+LtEohHITivrOYEztojGzSvBp6Pz0cly6BJad3yN2CaN2bdNy
+         Ku6g==
+X-Forwarded-Encrypted: i=1; AL+hErGwBWhd8PVhqopwiczyKj7pmuIpSyUGJaY13n5O36r3p6RZ/7bKoR6CKSqY+zVbAjl00c5VIk3YlWEWgTI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Xma7UUfHOthpjoR4mt+l059jLYR4AhFXW48SOkTdSwZTxL5Ws
+	E1HCrXlo0lEch25NRdeccEQ1x5YhnqMoUNYSqAdbS3XjTWCd4oHUFY76Re4OwrD0ZbRSG/MH0WF
+	gpPGRVw==
+X-Received: from pgbm1-n2.prod.google.com ([2002:a05:6a02:6181:20b0:cc7:492f:3ac1])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:7010:b0:3f8:c7b1:6899
+ with SMTP id adf61e73a8af0-41561f3275amr12088714637.42.1796681858627; Mon, 07
+ Dec 2026 14:17:38 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:30 -0800
+In-Reply-To: <20261013231728.883001-1-yosry@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,36 +79,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261118-feat-kvm-tdp-mmu-rcu-barrier-v1-1-24106947c616@linux.dev>
+References: <20261013231728.883001-1-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668131816.59533.17239506733088331035.b4-ty@b4>
-Subject: Re: [PATCH] KVM: x86/mmu: Wait for freed TDP MMU pages only before
- destroying caches
+Message-ID: <179668078357.56766.7098331039871083118.b4-ty@b4>
+Subject: Re: [PATCH 0/4] KVM: x86/mmu: Don't sync cached roots created for a
+ different MMU context
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Sean Christopherson <seanjc@google.com>, Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-On Wed, 18 Nov 2026 10:44:51 -0500, Qiliang Yuan wrote:
-> The TDP MMU frees page table pages from RCU callbacks, so that lockless
-> walkers never see a freed table. kvm_mmu_uninit_tdp_mmu() ends with
-> rcu_barrier(), which commit 7cca2d0b7e7d ("KVM: x86/mmu: Protect TDP MMU
-> page table memory with RCU") added so that these callbacks run before
-> the VM is torn down.
+On Tue, 13 Oct 2026 23:17:24 +0000, Yosry Ahmed wrote:
+> When invalidating an address, KVM walks and syncs cached roots using the
+> current MMU context, but cached roots may have been created for a
+> different context after a nested transition.  With TDP disabled, this
+> lets a guest trigger a BUG_ON() and crash the host (see patch 3 for
+> details).
 > 
-> The callbacks only free the page table page and return its kvm_mmu_page
-> to mmu_page_header_cache; they do not touch the VM. Still, destroying
-> any VM waits for the RCU callbacks pending on every CPU, which accounts
-> for most of the time it takes to destroy a small VM and limits how fast
-> sandboxes that run one short-lived VM per task can be recycled.
+> Patch 1 downgrades the BUG_ON() to a WARN_ON_ONCE(), patch 2 is prep
+> work, patch 3 is the fix, and patch 4 drops a TODO that isn't worth
+> pursuing.
 > 
 > [...]
 
-Applied to kvm-x86 mmu, thanks!
+Applied to kvm-x86 mmu, with the tweaked comment in patch 1.  Thanks!
 
-[1/1] KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches
-      https://github.com/kvm-x86/linux/commit/288395b4d6b8
+[1/4] KVM: x86/mmu: WARN, don't BUG, when walking a cached root with a PAE MMU
+      https://github.com/kvm-x86/linux/commit/00f2a8e4738e
+[2/4] KVM: x86/mmu: Drop for_each_shadow_entry_using_root()
+      https://github.com/kvm-x86/linux/commit/99ac827037c3
+[3/4] KVM: x86/mmu: Don't sync cached roots created for a different MMU context
+      https://github.com/kvm-x86/linux/commit/2247795ea6ae
+[4/4] KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVVPID
+      https://github.com/kvm-x86/linux/commit/8f72243a291d
 
 --
 https://github.com/kvm-x86/linux/tree/next
