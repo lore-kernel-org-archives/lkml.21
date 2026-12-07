@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646115;
-	b=mZM3wAPJSQ27vOWk9bgbW/UAZRJI1pS3CYU58p5mk19aeqqnYG8+FoCOxPkewkqCw39V
-	 ZsAIVNKhqQ78q/qCLpksfsmbEybIGmbHNFuIbkwBGpGtgYPZDLxMdUNHZxSftCGjVhlan
-	 pItynTAeRc5WTmUZpW7XOfec3ffJvgfPDaiPB7g4IYaz+38swsx1UbaNKan0tC2GPt2nr
-	 tj1NpFWrzcTOHm/h/f3foEcVG16POzfPSwQkWluCdG7RH7nvZ9Ec7EJQwGuB7R3b/Rw8V
-	 nGBXD3gY6SMOXXB2FLVSGi+RNvBtByPeVxcsfKuhNVxPZWS3sCL89W3tsDx8DsUQPSQ==
+	t=1796646117;
+	b=IrDx3s15EOBboi27hpHjdu9CyUyO6MnSvmlRdEP+BZGvrNqNUWJLy2Pr+Ap6PHVY7KFG
+	 doU9D4joer2258SG+VbfgR5OuercdUM64DCrn4tjbBT0l7O15OYINgpe+jXWpljMRs1Ll
+	 sMzDRvfnEFPLLW2ZlEvL/eUzp9Sbr2PmKiLZPnizn2GYJF8fm/TkUgFJG0LtugmMCJqoe
+	 VUtu0BJQ+CmQIyWRvPU1PsEdjoOkJBlp6QNCvL9YJ1MUe7pvUp0+qTpaW3dgtleXn1nHU
+	 FCdElNQx3o/4D4HV8tmfIbskdMbOR7jwOcLy2SZxbPdCRWl7VAeSMyLq3rMxMiFvI/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646117;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=ViL+j2BQ9emQr8WM6dCXnCbyKyC+khRsjFvPNVBDtnI=;
-	b=OdCFQSoj1qn9Cqp3LPZzgTpCIXZXz/e6cYhB5VpVWmFjvhfdpJZNydRjnneA5eV1AP0R
-	 P04R2zzmEELJFoFTrjpciAlA+tVZawvddeslP4QXudXvKBKIRe4qTQx2/dqud/BaGsJxZ
-	 t5ivX5YbE766D7vgk31SUfLEE733NJGPrEYRicrNjgFwjbF/KTxvx3dsRpv4W1NHX1lMV
-	 sUbQzgF+BQfsLHr1kW3OnS1W1tscFs+XTPvlvfs0w9q/uO8MSCtMbtJW7/AsFXWIYudEX
-	 s0nhrFslH/3icMB2Hf9EgAJaaV9b1JcqBs4c4yYdCFRZ37fvjfNTmXlM3oW3nlnNTlA==
+	bh=hIOYWhc8LTb2RaXmYESgiQY2IAo/ol3iPh2G6z3/LC8=;
+	b=kk1/OMvsl35AqITxeKHBZZfvn3YD9o8s8VZ0Fa8C+kjrQ4pHFZpMuqOlqRB8v7XpwRXz
+	 Q+Eiolwfzr7gRZweWXsuN1gpUgTB7kFkyE8D6RsyH+S+XCliA3FuKNi4srvfriBJ8n6ym
+	 r3SEXJxuehVbEoxJvFJFWfFbDbZ8cAPxPULjMCzUBejj6hGEn1/jueqe4XNAxJfamOWDu
+	 UHcSEtNClSIW3x5JxYUubWq3H/FgpX7myHLSJikHqregzdzoM+82hfRD0krU0qXp3p0l8
+	 dTVIaXx6jQYhb1peAR6+vQ5t+KPf1H8lEVqFMtZHPnWReCmZUWU1hjLVe/BeTwJKP3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=thorsis.com;
 	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=iliAGs6U;
+	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=gqe+ukyc;
 	arc=none smtp.remote-ip=217.92.40.78
 Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C20A606A31F;
-	Mon,  7 Dec 2026 12:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C20A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6064606A336;
+	Mon,  7 Dec 2026 12:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6064606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=iliAGs6U
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D6B01497C05;
-	Mon, 07 Dec 2026 13:21:57 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=gqe+ukyc
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 934491497C18;
+	Mon, 07 Dec 2026 13:21:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796646118; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796646121; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ViL+j2BQ9emQr8WM6dCXnCbyKyC+khRsjFvPNVBDtnI=;
-	b=iliAGs6U2K37MzmumpyVggJ6gTT8sWYet9iElPqvHlVkmbtSBR5Fnt5nhpVnuPMoT3jCU7
-	2PnfpK0gSHXBBv7H6CcMBKoXX0V+05nNnTeetLSj7f0Cyaz5+hCn8O7PghV/9PwmhiwLLV
-	TVncLn5tjPb9rHH1guEILJ2N5IDrEq2G152rgKjveJuTcY7ab5RGxB9NGe3HAVFg9HhIet
-	gRo6h0FBd8cO5nRzv7aYmcvf/VOutdCVNadOuiCG244sh8tsY5qegX99dAYxT5ZwCS58IF
-	FGQiT+KqSLf6fXvC5o/SlKG1FYiBs02TjGAaw8Wwmf7TbBM5QUu3TNplB4N8ww==
+	bh=hIOYWhc8LTb2RaXmYESgiQY2IAo/ol3iPh2G6z3/LC8=;
+	b=gqe+ukycTa6MsiM9kbz3zOX+YEr6FQwZbpf6nai98d812KMcAoBYV56DxZ6XO6hw4imsbK
+	uPekf6HPm76huGiJGh1epbQ19XInz455FHfDLm12E/osUCHlEZgA6Y2UhKNnMlIpgNGHcT
+	1WYskzTNQAOY2jXsdCqKGoDsKYWK1cWPcdk6Knog+SnG5ZPyf1jRBWQ4na3KQ4toV+bQPn
+	rSqFWT6pXdrOT36J5SP5zWfUtihYtK10e/Xmq7e5xe1mqeOS11a9iyIXt32ya7iikWGrQh
+	vsYTM8iy7aCZldblcLF5pvFN1MbLQOhPTBYJ+KRRiCXP16xDAYgx/rLmza7PIg==
 From: Alexander Dahl <ada@thorsis.com>
 To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Ryan Wanner <ryan.wanner@microchip.com>,
-	Rob Herring <robh@kernel.org>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
+	Claudiu Beznea <claudiu.beznea@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
 	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
 	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 15/16] ARM: dts: microchip: sam9x60_curiosity: Enable OTP Controller
-Date: Mon,  7 Dec 2026 10:15:41 +0100
-Message-ID: <20261207091603.37152-16-ada@thorsis.com>
+Subject: [PATCH v5 16/16] dt-bindings: clock: at91: Remove old PMC definitions
+Date: Mon,  7 Dec 2026 10:15:42 +0100
+Message-ID: <20261207091603.37152-17-ada@thorsis.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
 References: <20261207091603.37152-1-ada@thorsis.com>
@@ -73,43 +78,69 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Allows to access the OTP memory and Product UID now.
+Those were split up per SoC and are not used anymore.
 
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
 Signed-off-by: Alexander Dahl <ada@thorsis.com>
 ---
 
 Notes:
     v5:
-    - no changes
-      (but sashiko should not warn anymore because of a change in patch 14)
+    - Add Reviewed-by (thanks Claudiu)
     
     v4:
-    - no changes
+    - Added Acked-by tag (thanks Rob)
     
     v3:
-    - Reworded commit message after reordering patches
-    
-    v2:
-    - same as in v1, no changes
+    - new patch, not present in v2
 
- arch/arm/boot/dts/microchip/at91-sam9x60_curiosity.dts | 4 ++++
- 1 file changed, 4 insertions(+)
+ include/dt-bindings/clock/at91.h | 32 --------------------------------
+ 1 file changed, 32 deletions(-)
 
-diff --git a/arch/arm/boot/dts/microchip/at91-sam9x60_curiosity.dts b/arch/arm/boot/dts/microchip/at91-sam9x60_curiosity.dts
-index b9ffd9e5faacc..c110a8e87568a 100644
---- a/arch/arm/boot/dts/microchip/at91-sam9x60_curiosity.dts
-+++ b/arch/arm/boot/dts/microchip/at91-sam9x60_curiosity.dts
-@@ -252,6 +252,10 @@ ethernet-phy@0 {
- 	};
- };
+diff --git a/include/dt-bindings/clock/at91.h b/include/dt-bindings/clock/at91.h
+index f2a7b7d39c0d0..ebc41cb4edb92 100644
+--- a/include/dt-bindings/clock/at91.h
++++ b/include/dt-bindings/clock/at91.h
+@@ -14,38 +14,6 @@
+ #define PMC_TYPE_GCK		3
+ #define PMC_TYPE_PROGRAMMABLE	4
  
-+&otpc {
-+	status = "okay";
-+};
-+
- &pinctrl {
- 	adc {
- 		pinctrl_adc_default: adc-default {
+-#define PMC_SLOW		0
+-#define PMC_MCK			1
+-#define PMC_UTMI		2
+-#define PMC_MAIN		3
+-#define PMC_MCK2		4
+-#define PMC_I2S0_MUX		5
+-#define PMC_I2S1_MUX		6
+-#define PMC_PLLACK		7
+-#define PMC_PLLBCK		8
+-#define PMC_AUDIOPLLCK		9
+-#define PMC_AUDIOPINCK		10
+-
+-/* SAMA7G5 */
+-#define PMC_CPUPLL		(PMC_MAIN + 1)
+-#define PMC_SYSPLL		(PMC_MAIN + 2)
+-#define PMC_DDRPLL		(PMC_MAIN + 3)
+-#define PMC_IMGPLL		(PMC_MAIN + 4)
+-#define PMC_BAUDPLL		(PMC_MAIN + 5)
+-#define PMC_AUDIOPMCPLL		(PMC_MAIN + 6)
+-#define PMC_AUDIOIOPLL		(PMC_MAIN + 7)
+-#define PMC_ETHPLL		(PMC_MAIN + 8)
+-#define PMC_CPU			(PMC_MAIN + 9)
+-#define PMC_MCK1		(PMC_MAIN + 10)
+-
+-/* SAM9X7 */
+-#define PMC_PLLADIV2		(PMC_MAIN + 11)
+-#define PMC_LVDSPLL		(PMC_MAIN + 12)
+-
+-/* SAMA7D65 */
+-#define PMC_MCK3		(PMC_MAIN + 13)
+-#define PMC_MCK5		(PMC_MAIN + 14)
+-
+ #ifndef AT91_PMC_MOSCS
+ #define AT91_PMC_MOSCS		0		/* MOSCS Flag */
+ #define AT91_PMC_LOCKA		1		/* PLLA Lock */
 -- 
 2.47.3
 
