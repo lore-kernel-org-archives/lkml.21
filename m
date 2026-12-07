@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662206;
-	b=4RiS2xvvcjUQNRYLVVEJm9Iv+CJnGiK1tp6kD+wMn5dClV35HRY9zWwLH7kGFIQj/Kzc
-	 MQfNYm1W88fkotFUicFaEPHNUuiI43SrIq1MmqpO8ehy/iopxahE/xRfxu2WDBHxXHeL7
-	 1AL91Y0WDb0VqMdOjxti4jr8Y6VtM5elmspl7J/cqmW4ydNN9BtmhQd3YolhPbnj+2sKd
-	 JBVOjxV/cu5vNwGPUIprAWm8HV6p3vN6DFNZL7AnmZlfuOFCEVWg4CVv0zN9rwXWQbDqk
-	 YXGuuiqUz6rScM0I+SQWfBlG3oJxzqaa5wxDA5ANlLVRd1HuzixiWBS/qm/tSE8i+/A==
+	t=1796662262;
+	b=z2J1LtslZa42qvFz7wNW0iXlkrGBhHUbO3ODpabnujF8T6ZzNua5pXZlg7XqlkQq3J2M
+	 6tREPx09OC48NZzfIjFY/0XC/bnwiPy7mtjpR1ivEYc8kxRfsBEAqn332dyhoi7AK7TAV
+	 7Jlo96mNVxhMYG/Qyk4gc9KAmMSp5y9gpw8mOFrHTZuC1i77JztRCK3flAKlDE8IqWOGh
+	 SladeXylINSXEwsu66P62kGtQKpoUYPv8xYhITgjoTxnBaIBWsbcJeJcxotSvdy2rvY1c
+	 +SEqFMioDVKUFOSn0Jo+Fof+RDiNOfoyA3zl1jp16t8hUzqNUUR2I+RzsXT1ce9aRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662206;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=z0Z/UpmKKUqENmWbulhRf2VIx/LfypHjLzEZWEkIwPg=;
-	b=iymw2N27ef1G08cmnfaDvUDqS/lXaT02EHxAtIkNICTTvGJ+a0IIx53UNoa9ZBNRQbCr
-	 B1YoSLk6xNMx7U4i/Biz4mfelHMwqYRpsXrxCdFCCYAoRnmB0iclgrCgHQJEZ7skx4VhC
-	 9nsSlE7WoC5Cq3PevO1akL+tiWaytfMKJButaQ+41ergyCF4qP7YekTT9aJ3kmm4ksTuv
-	 b7/CPfmB3dZIhsGigaK9CQlsVWEMhSSp4YmsHYgmvPUKIIAZkc2HWmBIQy2I1JMS14/wl
-	 r6iW35DcnnVZFqvxnd7aHFbIwzsau8T6YCCXWsinkack+4SM/5PjyP1EaxhU63vNBew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662262;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
+	b=EmySkxhRteMulTU3AonjH8xTpjKpKEkbJC/Z8zGc1f/uy+9R6wafYDdB316yLPjtmI6s
+	 Ad0tUkPBGMyeK3HqWxzGjloImitdpVZDPZF42/2RDNdLRaybW1IaHVoHEwzg2bXRrY4ga
+	 P9ra0ucHdlJ6Jfnfx4wJHVmk9oxuaAyYifo/BLLPBmZKlw50x3L5I3XIyCCXQEpYPqQKU
+	 mbfOElLdabS/Ud7xytndhO6OdFPeZkh7hh1CFuoqO/ticA8/XzV6arbiwZlNuUuJj/ics
+	 OcMoP9uGawy0Y9uptZy4pW/uwKDPzF5t41QXgs1uSQ6LDXiUM0jJKSSB4Ixf9BM8J1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq2eS+sf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJgseK7Y;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 534F1606A326;
-	Mon,  7 Dec 2026 16:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D047E606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:51:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D047E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq2eS+sf
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9FAA61F0093B;
-	Mon,  7 Dec 2026 16:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662206;
-	bh=z0Z/UpmKKUqENmWbulhRf2VIx/LfypHjLzEZWEkIwPg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kq2eS+sf3rcJ42K3NRQLDwnRjIHpZF9gU+7bTPAU3LvSecv0kIWhx5z4pFPmjroF+
-	 sK7UEb1s0d1FH+zYF3cyFNQQsrprLbkxe1LZVORYT/u6THFS7YqQIdw1RLzGJDuQhY
-	 SXab+6xbreVZMHcn34K01w4gG/iCIn0S+RmyPoTiikJxNTQVPF48n5Uzz1vpO1D4Dk
-	 sTPTqt0EzAOT5LZEMmRofpDn99v74HQajAgGdn0JeCsOpl7AzAUmSJbR+59wH65jqK
-	 0/Z3A2rqe6T5vSF15uahcAKeKDfCtDQmFn886ZbHwXFaT7IER7jQglEXHVY7rRUZ6+
-	 wNqG4jovieOSA==
-From: Nicolas Schier <nsc@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
-Cc: Masahiro Yamada <masahiroy@kernel.org>, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, kernel-team@android.com, 
- stable@vger.kernel.org
-In-Reply-To: <20261203191820.2576904-1-elsk@google.com>
-References: <20261203191820.2576904-1-elsk@google.com>
-Subject: Re: [PATCH] kbuild: serialize scripts after scripts_unifdef
-Message-Id: <179666029019.634644.7658809424373409366.b4-ty@b4>
-Date: Mon, 07 Dec 2026 17:18:10 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJgseK7Y
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so624575e87.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:51:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796662260; x=1797267060; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
+        b=dJgseK7YPtUcI4GHTRlr9HWG1xiD8oogdnQf5tFp0YpgEeQ3nhYVyLM4wVzA95adK8
+         bLFVmpnZt2I3Imeg5Y2LBV5XhMuFb3iwS6xkk4G5wUkPcxpUKsS2m+CE0a7H2mSIje3O
+         6U1IqfMGKBYvc0mevNIQILjL42UCUop0ndht//jij23yRsCW7Jg+hm0IzPmSEvi3co2/
+         vdZIqgsm48ydyf4jAmjr1WyoULq2OWO3CGdPW6sf0fr57wrC6yIdagrvMqNFlwYqnXYe
+         KH3ZeJ4I1FiyvfRBsja/x5Za//9rzPf+XAFfNPeK4yLyw+zCIlp5GtU8RFJYCKKCTHJH
+         qNKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662260; x=1797267060;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iyz4BybIISGGrGeCMekCyH22Stb4t1Owt39C7OGEmEQ=;
+        b=y/0AaqTrkHbB3GUEuQ1fvCa8/VZNTKahxM5GkF93Zncsf83/Qv/j7QUlxu3EEc7pIE
+         Ghk6fq2g9Jkm7iBgEiT7bCyUs+trdu42ydI8kmJS59v67XG7RykYeHuWVSgmdmlAAsKN
+         ZEW9OpHRswb279WKBOIrUnaL1b5atVObWTx8iSxcRWgZNsE0ItfpakgWVieNAF4ZQaQG
+         j5Nr6Avg2tGVGWsQcP4pEt1t/eSRdcq2026DPTlmVFWgKBnbzQvX3jVO1WFQSiRkthHB
+         BxrNj+YwFGYPnvNrNCXECTPpm6gh2+obGFgn7bFohmDlJX8gtuWfzJ2JYTWWl5f/o7PG
+         JUaA==
+X-Forwarded-Encrypted: i=1; AL+hErEygED5o9yHOV881Q3ApBekZRzQbGxf+tzu4J1rY9QUl/nHJmVq7T+EifnPp+7oCsoV1olbcxpBEhXDMyI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGc53BDjrhqOVtqyE0FTt0DXRoTpLQls7TAbgzwzBDuTniuuV3d
+	x4wsnWqGg0yhx4OtryXvlLDO9uaryWWgn8bN+m15mmUD2n50jCvbeqXOOXTbGxZzMYM=
+X-Gm-Gg: AZFdTZdXHm0Dd8w5j1gxodQYb8Lg8dk4YzywZLaltj9WF3Evh5wOJjFClDE90X/5RRR
+	biVUVZ/DYbGX7iNHnalOmvBNRZOyQhKEvyCj1IVAEpIhpICJHwRmXBIvFjiemDuwuBblJOCRzab
+	0MkiBevDOSOPxV+51NcOiSsKzhUHbCh/5L66Tuve9FMFa+U8r96iSGJw+7otxKr+O6TdgJIC1lR
+	og8/zKv9dICROyX189sqbr8GLl8NRmeFlH3n2YMa86U+WOPPRfZ7O64jAlBmjHnR1VxOzUw7Mvm
+	9SAAH60IEJCNT3sGo24P8DAtcJ9/Hvb+7YJPpqVR3rD3Lq3rkF7CNHN2e+jAU13owNvaNNkH8k4
+	qJ1qpoFgH95LuEa8CBrCCzmq9eNWyRQZkxpAZORm4LjHsPPeEnFHJO+LWgk119Ej+/LADUlKNQ+
+	1mPh6KcZC+aWqFEmMWKI4qHtkv1zdergD+CjZ6z5rwjILN2ddymV7WD7L12Ip9eTt+0Lhi3Eraa
+	IWRB6D+bH5MmbcH49GhCGjJaZocLOl71wf7omM55mvKGDGUBr2mYkdVSqnMR06rO5HJIRxQCtRs
+	plJILNBAqV+3KJCqZA==
+X-Received: by 2002:a05:6512:4017:b0:5c3:a4ef:df25 with SMTP id 2adb3069b0e04-5c3a4efe30cmr582756e87.32.1796662259720;
+        Mon, 07 Dec 2026 08:50:59 -0800 (PST)
+Received: from glass ([81.25.57.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa9cc3sm3034081e87.78.2026.12.07.08.50.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:50:58 -0800 (PST)
+From: Andrey Starostin <ndrstrstn@gmail.com>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Andrey Starostin <ndrstrstn@gmail.com>
+Subject: [PATCH RESEND] ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
+Date: Mon,  7 Dec 2026 19:50:42 +0300
+Message-ID: <20261207165042.19853-1-ndrstrstn@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,46 +98,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=710; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=APkGEHZby9NdJDnBe+pxpMW/0UUaSqowb6bD5V1AG6E=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtxDYEAUcbgyTRMBd8ssi5CVDZY9cIt7eav4Y
- gzAg96aiUqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcQwAKCRAHUgpwFiYS
- aWK3D/9br23wVazoBlGqUWYvWa1ChSUApa6GECt/c3FneQl5waDbAfj+HEei38uF3bW+qfjKGOo
- k9DktztGVUYKhWDNIJHRV4ZBLBAdPuSmE/v9BDWsmyQAJIFIgpBTCXYyzmaYcGdLzm9Tqj6QERs
- XtKv3JNwlusBSY1Zn9GuU4HyEr5DNUQYxR0wet9hczL2IbYxcSd+n1duQ+xWmra92Kc4ZutE9Ux
- U/RWUIKXuVXkEjRU67dabNZXymOavqY9wNfxoSolUG8j65Lhg1tSY1O2b3jRFaJHvXzM200hC+o
- ZwU+fouawlHWoTaMWXqad/u+Q7kA7E2GU4oA1Pf0lVfC9y9IHVu5c1sxXNi/OV6rUirSpLMt4CE
- 4G2Hf+uajghmOsVGEOw9k+UGXo6AUUlbAeBk0pcUojQiUkWSUVzrfiUZU8jiMKve3QXQkpKzb7/
- BK92lQIPQ9cJJvJeEof9dycTaJqUSn2f/dINizZG7leBhW8bMnQn30hkbmt9d7QBf9mm/GQL9dQ
- wQlHv4CwZIMqEib1Npe1g94mDA6sPdJSrOPWFoPLBq5zlkZznDX37Y9C1PnZUiFOsVkWNt/Iys8
- 4tGAT3ne5++kLlvL0mZ9TbuAX2O7mf7BlJDU+JYGaGWsblgl7jHoF1nmKco0DrGSKWSoYZIEtwy
- OeF/Ej9FuluEIEQ==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 19:18:20 +0000, HONG Yifan wrote:
-> kbuild: serialize scripts after scripts_unifdef
+The Acer Extensa 215-23 has an internal digital microphone connected to
+the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
+through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
+back to the DMI quirk table, finds no match and returns -ENODEV, so no
+DMIC sound card is created and the internal microphone is unusable.
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+Add a DMI entry for this model.
 
-[1/1] kbuild: serialize scripts after scripts_unifdef
-      https://git.kernel.org/kbuild/c/8d730c7b
+Assisted-by: LLM
+Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
+---
+This was applied to broonie/sound.git for-7.3 on 2026-09-15 as commit
+581289734a6d ("ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23"),
+but it is not in the current for-7.3 history, linux-next or mainline,
+so it seems to have been dropped when the branch was rebuilt. I'm not
+aware of any report against it. Resending unchanged, rebased on current
+mainline.
 
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
+Link: https://patch.msgid.link/20260914131610.46732-1-ndrstrstn@gmail.com
 
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
+Tested on the affected machine, running 7.2.3 and 7.3.6 with this change
+built as an out-of-tree module. Before: writing to the driver's "bind"
+attribute for acp_yc_mach.0 fails with -ENODEV and no DMIC card exists.
+After: "acp_yc_mach acp_yc_mach.0: Enabling ACP DMIC support via DMI", a
+card "acp6x" with "DMIC capture dmic-hifi-0" appears, and
+arecord/PipeWire capture live audio from the internal microphone.
+Speaker output via the HDA codec is unaffected.
 
-Best regards,
+DMI strings of the machine:
+  sys_vendor:      Acer
+  product_name:    Extensa 215-23
+  product_version: V1.18
+  board_vendor:    MDC
+  board_name:      HerbagEX_MDU
+  bios_version:    V1.18 (06/18/2024)
+
+Per Documentation/process/generated-content.rst: the diagnosis (HDA pin
+defaults, acp6x_probe() failure path) and this patch were produced with
+the help of an AI coding assistant (Claude); the change was reviewed and
+tested by me on the hardware.
+
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 505d481173ce..8a602726a13c 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Extensa 215-23"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
-Nicolas
-
+2.56.1
 
