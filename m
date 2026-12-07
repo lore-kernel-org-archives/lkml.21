@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657879;
-	b=G6eRJE+6/614DTS2Ze/aHfFCL1gcOB2II/ODAZMvF3sjc9FndsPAiHO18eYk34cmrIAC
-	 11wYivLdYp1buZmO1Zb9hY0RISoui+QIiyZj5vgQMWQ4mIcxwFV1/pNbkSirZUsnYzSnm
-	 /aT66TNuxxVmnayK4xD5n8FGVuNRG2r0QXx6aNrSVhM6CkRGRc1+JJ0G+BGKeWUnm1l6t
-	 Iav0TE85dXyFc2UJi0YDh5Mbot08gVjPUfZMRG+zh7+cg9o17rbCKhpeip0r0cX17N9qi
-	 eTLNA16ydy5IjLuYY2BIt70s1tjqlpYdwRVzQu24IzJPjmkOiSzFo1dYeHRWAPOjmNA==
+	t=1796657882;
+	b=STzk013ziCmJz0+kN+3cD7Y8wSWOupnNpAAD5FqDJvJ+KupMsS8YQIOnvv2DnjecGYCD
+	 i2ut1bLayphGX3wSkFNxKTQwalw3eLpyVaTwMY1Cia6Rz8B/UyC+MTSDwxyTTk3e4o4//
+	 woqtIUeawEIIROoBNlckbFgqHrXuAgWmeqxtt57MjexrW6jvDcX9RZsch2ehRLD8hPAjQ
+	 hmlwgLiN9nrg62JW6y3MP7AbxhBIabxzgzMRTwLwW/e2QRN1l1b3E2WvR2ITONVTPUNLu
+	 O8UELfuCb9xIkxHU29YmzoKJoM3tG933I1HtTj6YxLTaATF0caaXRrHLI5irV4o+Neg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657882;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=0dDK+ZqdM41yZagnnma/Dvkduz+RxiCeHfqgol8nZF4=;
-	b=4o4wBPCF0/Vg+V2Q7cS7qW+yx7ZkGG2epRPY9LsXgd1rCO5pAz8wSiYtAjlo+DD57gzm
-	 mJ4MrPwT5P/S3QJDH+vHuJwENxd2Sk7Vy1GUzfS7QkxuDdRI/sGWSp0e0ys6fyNDjMD6e
-	 JIsxJtNBBXQSH2KELtNXqagHwN2xykCy8v7orKjqYB8/crNu9uwyTRNzc/2Jcj1JpcR5l
-	 oDWAKh33xgQIJNJi/m4X9DiQZPK0EpYt4CfQ6t2md/WdceDlk2j4s8LbUbrDA2pTwe5sz
-	 6PIt+P74Q52skSBp/WpyTfgOGEHo6C5UBYe1I7O+UjkH86sJx2ZNTBzHluC+2MAFAeg==
+	bh=rdPndFyi/dgEDwSOPkntNwq99Zxj5Djx4UZmuf8peBM=;
+	b=MPyiHEmi9/JYMBw3yc6wM2yCqJudaggv+da4s3nVAqrDjhD/7aUaESo12WN9TGDcRIN/
+	 BNup0olcvyrXntqucTV2sZ/iZv+A5zbD3Pj0Khyhtcmc03K53eR3d9xmeP3Zqwh9J6qhh
+	 hFj0+B7BukXzja6I8Qux4lcwVBtRd3pdk+Go0iHYkKgI5MzqPvtE4QX+q+UwFGMmKJqAq
+	 jwbYLyviBLYQ4G65SrF4Z96MG2CvY3ctSf8dNGdDrM5WraxJ8ylaM9GoDajozd6K9kemC
+	 KGxq7+hdUbBIvT4nBh/TKzStNgSjTz5Y35oZfmf7NqxOCRekvaq6AFSo9rsEQVvLraQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ltd2NSe8;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OeltGd+y;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D796C606A334;
-	Mon,  7 Dec 2026 15:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D796C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39330606A335;
+	Mon,  7 Dec 2026 15:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39330606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ltd2NSe8
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OeltGd+y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796657877;
-	bh=0rfUVq+J4HlJMO96NCj6AfSNG5Ir7d0cPNPUz04njtg=;
+	s=mail; t=1796657879;
+	bh=TZh7aeLdxArk4gU9IZA/t1+RiA2vn+k6KweugOMsFq8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Ltd2NSe8QCw4QyB9L8a+XfZYrb9dsQMeUKYfFCG9sQGCFu5IOIVL6iFwPA1NQWlhN
-	 u30CxtqIvjIDko/oc53bu4TDESTCFiDX7sLgLjBHXkaiz6Ynj2Htlnl7V1xdTzgaqv
-	 14B+dKNN1Gj9OvIwYVCGnDGtx4md0wbxtZkqFM3saDx+j2U8zKWdeJSJDTdllIkC9S
-	 5zFmwvzZK4e+XFqgVLBOjJbxPEAtLyKMP4OOnsy1tUqP1OwbljdsoyYyaAnm3/u28a
-	 tkDlmulLSLW783gu0mfthlgrO+sLfcyXZq0ZLXS6A2ZDA+CZZbol+Q6q9C6NrbUtdU
-	 UqOWQO4RPUkdw==
+	b=OeltGd+yZV0Z2wnY9OYe0D00qzr2PRlnnFzYfat/ocvw7SNhNuZ4kkrJnMmKh8CGW
+	 cTPwr3tCDU0EmX/VsV4JGUxqur22ZmnxRuIertjoJfshXxuU++5ftx8egBuahZlcDq
+	 DXeaXo6kndicZuvsAwif4fWjQ1vSvcvPSzmIC4UI/5hojbLtCNef4E9VOxc2Q5uRvC
+	 glaF8lw9phIIm6uOYQcyfxr0JZ10dVzXsishgI8XejI45q5yRZOg8BY6TR9wtRX5ug
+	 HgVlTZ03dflzlwkArUVjE38Vvh5pcHpkr8yy3Qq5hKh3MVTEU6kGEKYelOGbNzYnJL
+	 CqS17SXBZT1uQ==
 Received: from [192.168.0.15] (unknown [100.64.0.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: detlev)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C8C2217E0967;
-	Mon, 07 Dec 2026 16:37:55 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9372B17E0E61;
+	Mon, 07 Dec 2026 16:37:57 +0100 (CET)
 From: Detlev Casanova <detlev.casanova@collabora.com>
-Date: Mon, 07 Dec 2026 10:37:47 -0500
-Subject: [PATCH v5 1/6] media: v4l2: Add callback for show_fdinfo
+Date: Mon, 07 Dec 2026 10:37:48 -0500
+Subject: [PATCH v5 2/6] docs: media: add documentation for V4L2 driver
+ usage metrics
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-v4l2-add-fdinfo-v5-1-635dab3d0e5b@collabora.com>
+Message-Id: <20261207-v4l2-add-fdinfo-v5-2-635dab3d0e5b@collabora.com>
 References: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
 In-Reply-To: <20261207-v4l2-add-fdinfo-v5-0-635dab3d0e5b@collabora.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -76,69 +77,435 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-rockchip@lists.infradead.org, kernel@collabora.com, 
  Detlev Casanova <detlev.casanova@collabora.com>, 
- linux-arm-kernel@lists.infradead.org
+ linux-arm-kernel@lists.infradead.org, 
+ Christopher Healy <healych@amazon.com>
 X-Mailer: b4 0.15.2
 
-Allow v4l2 drivers to add information in the fdinfo file matching the
-opened /dev/videoX file. The core prints the standard "v4l2-driver:"
-key with the driver name and then calls the driver's optional
-show_fdinfo callback, added to struct v4l2_file_operations, to let
-drivers append their own key:value pairs.
+From: Christopher Healy <healych@amazon.com>
 
+Document the V4L2 fdinfo interface for per-file-descriptor usage
+metrics exposed by V4L2 drivers via /proc/<pid>/fdinfo/<fd>.
+
+The interface is defined generically for V4L2 drivers, with a set of
+mandatory keys ("v4l2-driver", "v4l2-driver-type") that identify the
+driver and its type, and per-driver-type sections describing
+additional keys. This leaves room to extend the interface to other
+driver types (stateful codecs, capture devices, ISPs, ...) later
+without breaking existing users.
+
+The initial per-type section targets stateless (request API based)
+codec devices, both decoders and encoders. With stateless codecs the
+kernel driver explicitly submits each frame to the hardware and
+receives a completion interrupt, providing a clean per-job metrics
+update.
+
+The specification defines "v4l2-" prefixed keys for per-core engine
+utilization time and operating frequency, following the same
+conventions as the DRM fdinfo mechanism documented in
+drm-usage-stats.rst.
+
+"v4l2-core-usage-cycles-<core_id>" is added as an optional key for HW
+cycle counters, when supported.
+
+Also provide ABI documentation, currently as testing.
+
+Signed-off-by: Christopher Healy <healych@amazon.com>
 Signed-off-by: Detlev Casanova <detlev.casanova@collabora.com>
 ---
- drivers/media/v4l2-core/v4l2-dev.c | 10 ++++++++++
- include/media/v4l2-dev.h           |  2 ++
- 2 files changed, 12 insertions(+)
+ Documentation/ABI/testing/procfs-fdinfo-v4l2       | 173 ++++++++++++++++++
+ .../userspace-api/media/drivers/index.rst          |   1 +
+ .../media/drivers/v4l2-usage-metrics.rst           | 194 +++++++++++++++++++++
+ 3 files changed, 368 insertions(+)
 
-diff --git a/drivers/media/v4l2-core/v4l2-dev.c b/drivers/media/v4l2-core/v4l2-dev.c
-index fd267fb74905..35ccc1fb1c29 100644
---- a/drivers/media/v4l2-core/v4l2-dev.c
-+++ b/drivers/media/v4l2-core/v4l2-dev.c
-@@ -481,6 +481,15 @@ static int v4l2_release(struct inode *inode, struct file *filp)
- 	return ret;
- }
- 
-+/* Override for the show_fdinfo function */
-+static void v4l2_show_fdinfo(struct seq_file *m, struct file *filp)
-+{
-+	struct video_device *vdev = video_devdata(filp);
+diff --git a/Documentation/ABI/testing/procfs-fdinfo-v4l2 b/Documentation/ABI/testing/procfs-fdinfo-v4l2
+new file mode 100644
+index 000000000000..6c4987e2f315
+--- /dev/null
++++ b/Documentation/ABI/testing/procfs-fdinfo-v4l2
+@@ -0,0 +1,173 @@
++What:		/proc/<pid>/fdinfo/<fd> (V4L2 device file descriptors)
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		Per-file-descriptor usage metrics for V4L2 devices, exposed
++		as a set of "key:\tvalue\n" lines in the fdinfo file
++		associated with an open /dev/video<N> file descriptor.
 +
-+	if (video_is_registered(vdev) && vdev->fops->show_fdinfo)
-+		vdev->fops->show_fdinfo(m, filp);
-+}
++		All standardised keys are prefixed with "v4l2-". Driver
++		specific keys are prefixed with "<driver_name>-".
 +
- static const struct file_operations v4l2_fops = {
- 	.owner = THIS_MODULE,
- 	.read = v4l2_read,
-@@ -494,6 +503,7 @@ static const struct file_operations v4l2_fops = {
- #endif
- 	.release = v4l2_release,
- 	.poll = v4l2_poll,
-+	.show_fdinfo = v4l2_show_fdinfo,
- };
- 
- /**
-diff --git a/include/media/v4l2-dev.h b/include/media/v4l2-dev.h
-index 2e0f6d2e6a78..258b3e7a76e7 100644
---- a/include/media/v4l2-dev.h
-+++ b/include/media/v4l2-dev.h
-@@ -191,6 +191,7 @@ int v4l2_prio_check(struct v4l2_prio_state *global, enum v4l2_priority local);
-  * @mmap: operations needed to implement the mmap() syscall
-  * @open: operations needed to implement the open() syscall
-  * @release: operations needed to implement the release() syscall
-+ * @show_fdinfo: operations needed to implement the show_fdinfo() syscall
-  *
-  * .. note::
-  *
-@@ -212,6 +213,7 @@ struct v4l2_file_operations {
- 	int (*mmap) (struct file *, struct vm_area_struct *);
- 	int (*open) (struct file *);
- 	int (*release) (struct file *);
-+	void (*show_fdinfo)(struct seq_file *, struct file *);
- };
- 
- /*
++		Counter values are cumulative since the file descriptor was
++		created and strictly monotonically increasing.
++
++		See Documentation/userspace-api/media/drivers/v4l2-usage-metrics.rst
++		for the full specification.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-driver
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		String. Name of the V4L2 driver backing this file descriptor.
++
++		Format:
++		  v4l2-driver:\t<name>\n
++
++		Mandatory for every driver that implements this interface.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-driver-type
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		String. Type of V4L2 device exposed through this file
++		descriptor. Tells userspace which additional type-specific
++		keys to expect.
++
++		Format:
++		  v4l2-driver-type:\t<type>\n
++
++		Standard values currently defined:
++		  - "stateless-decoder"
++		  - "stateless-encoder"
++
++		Additional values will be defined as the interface is
++		extended to other driver types.
++
++		Mandatory for every driver that implements this interface.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-client-id
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		Unsigned integer. Unique value identifying the open file
++		description this file descriptor refers to. Conceptually the
++		value maps 1:1 to the in-kernel struct v4l2_fh instance.
++
++		File descriptors sharing the same open file description (for
++		example after dup(), fork() or passing it over a UNIX socket
++		with SCM_RIGHTS) report the same value, while independent
++		open() calls report different values. The value is globally
++		unique across all V4L2 devices and is never reused.
++
++		Format:
++		  v4l2-client-id:\t<uint>\n
++
++		Userspace must use this key to avoid double accounting usage
++		metrics: all file descriptors reporting the same
++		v4l2-client-id refer to the same client, and their metrics
++		must only be counted once.
++
++		Always provided by the V4L2 core.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-core-usage-time-<core_id>
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		Unsigned integer, in nanoseconds. Time the hardware core
++		identified by <core_id> spent busy processing work belonging
++		to this file descriptor, cumulative since the file descriptor
++		was created.
++
++		<core_id> must be a non-negative decimal integer (0, 1, 2,
++		...). Strings or other non-numeric identifiers are not
++		allowed.
++
++		Format:
++		  v4l2-core-usage-time-<core_id>:\t<uint> ns\n
++
++		Time is measured by the driver, typically from just before
++		the hardware is started to just after the completion
++		interrupt is handled, so it is slightly less precise than a
++		hardware cycle counter but is always available.
++
++		Mandatory for stateless-decoder and stateless-encoder driver
++		types.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-core-usage-cycles-<core_id>
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		Unsigned integer. Number of hardware clock cycles the core
++		identified by <core_id> spent busy processing work belonging
++		to this file descriptor, cumulative since the file descriptor
++		was created.
++
++		<core_id> must be a non-negative decimal integer.
++
++		Format:
++		  v4l2-core-usage-cycles-<core_id>:\t<uint>\n
++
++		More precise than v4l2-core-usage-time-<core_id>, but
++		requires the hardware to expose a cycle counter. Cycles must
++		be counted on the main clock of the core, as reported by
++		v4l2-maxfreq-<core_id>.
++
++		Together with v4l2-maxfreq-<core_id>, userspace can derive
++		the capacity utilization of the core over an interval of
++		delta_t seconds as:
++
++		  delta_cycles / (delta_t * maxfreq)
++
++		This stays correct when the core frequency changes during
++		the interval. When this key is not available, userspace
++		should fall back to v4l2-core-usage-time-<core_id>.
++
++		Optional.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-maxfreq-<core_id>
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		Unsigned integer, in Hz. Maximum operating frequency of the
++		main clock of the core identified by <core_id>.
++
++		<core_id> must be a non-negative decimal integer.
++
++		Format:
++		  v4l2-maxfreq-<core_id>:\t<uint> Hz\n
++
++		A core may have several clocks associated with it, but only
++		the one that actually clocks the hardware processing engine
++		of the core (its "main clock") is reported.
++
++		This is the reference capacity of the core when computing
++		utilization from v4l2-core-usage-cycles-<core_id>.
++
++What:		/proc/<pid>/fdinfo/<fd>: v4l2-curfreq-<core_id>
++Date:		July 2026
++Contact:	Detlev Casanova <detlev.casanova@collabora.com>
++		linux-media@vger.kernel.org
++Description:
++		Unsigned integer, in Hz. Current operating frequency of the
++		main clock of the core identified by <core_id>.
++
++		<core_id> must be a non-negative decimal integer.
++
++		Format:
++		  v4l2-curfreq-<core_id>:\t<uint> Hz\n
++
++		This is an instantaneous value, sampled when the fdinfo file
++		is read. With dynamic frequency scaling, it may differ from
++		the frequency the core was running at while processing jobs,
++		so it must not be combined with
++		v4l2-core-usage-cycles-<core_id> or
++		v4l2-core-usage-time-<core_id> deltas to compute
++		utilization. Informational only.
+diff --git a/Documentation/userspace-api/media/drivers/index.rst b/Documentation/userspace-api/media/drivers/index.rst
+index 8d2c489b8453..75fc96a888de 100644
+--- a/Documentation/userspace-api/media/drivers/index.rst
++++ b/Documentation/userspace-api/media/drivers/index.rst
+@@ -39,4 +39,5 @@ For more details see the file COPYING in the source distribution of Linux.
+ 	omap3isp-uapi
+ 	thp7312
+ 	uvcvideo
++	v4l2-usage-metrics
+ 	vgxy61
+diff --git a/Documentation/userspace-api/media/drivers/v4l2-usage-metrics.rst b/Documentation/userspace-api/media/drivers/v4l2-usage-metrics.rst
+new file mode 100644
+index 000000000000..a2ca000bf548
+--- /dev/null
++++ b/Documentation/userspace-api/media/drivers/v4l2-usage-metrics.rst
+@@ -0,0 +1,194 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. _v4l2-usage-metrics:
++
++==========================
++V4L2 client usage metrics
++==========================
++
++V4L2 drivers can optionally expose per-file-descriptor usage metrics via
++``/proc/<pid>/fdinfo/<fd>``. This is analogous to the DRM fdinfo mechanism
++documented in :ref:`drm-client-usage-stats`, but uses the ``v4l2-`` key
++prefix for V4L2 devices.
++
++The interface is generic to V4L2: any driver type (stateless or stateful
++codecs, capture devices, ISPs, converters, ...) may implement it and provide
++the metrics relevant to its hardware. This document defines a common set of
++mandatory keys that identify the driver and the kind of device, plus per
++driver-type sections describing additional keys.
++
++The initial set of type-specific keys documented here targets stateless
++(request API based) codec devices, both decoders and encoders. With
++stateless codecs, the kernel driver explicitly submits each frame to the
++hardware and receives a completion interrupt, providing a clean per-job
++boundary that can be attributed to the submitting file descriptor. Other
++device types (stateful codecs, capture devices, ISPs, ...) can be added
++later with their own set of type-specific keys.
++
++Implementation
++==============
++
++The V4L2 core provides the plumbing: drivers implement the ``show_fdinfo``
++callback in ``struct v4l2_file_operations``, and the core wires it into the
++kernel ``struct file_operations`` so that ``/proc/<pid>/fdinfo/<fd>`` output
++includes the driver-provided keys.
++
++File format specification
++=========================
++
++- File shall contain one key value pair per one line of text.
++- Colon character (``:``) must be used to delimit keys and values.
++- All standardised keys shall be prefixed with ``v4l2-``.
++- Driver-specific keys shall be prefixed with ``driver_name-``.
++
++All counter values reported through this interface are cumulative since the
++file descriptor was created, and are strictly monotonically increasing.
++
++Mandatory keys
++==============
++
++The following keys must be exposed by every driver that implements this
++interface, regardless of the device type.
++
++- v4l2-driver: <valstr>
++
++  String shall contain the name of the V4L2 driver.
++
++- v4l2-driver-type: <valstr>
++
++  String shall identify the type of V4L2 device exposed through this file
++  descriptor. This key tells userspace which additional type-specific keys
++  to expect. Standard values currently defined are ``stateless-decoder``
++  and ``stateless-encoder``. Additional values will be defined as this
++  interface is extended to other driver types.
++
++- v4l2-client-id: <uint>
++
++  Unique value identifying the open file description this file descriptor
++  refers to. Conceptually the value maps 1:1 to the in-kernel
++  ``struct v4l2_fh`` instance. File descriptors sharing the same open file
++  description (for example after ``dup()``, ``fork()`` or passing it over a
++  UNIX socket with ``SCM_RIGHTS``) report the same value, while independent
++  ``open()`` calls report different values.
++
++  The value is globally unique across all V4L2 devices and is never reused.
++  It is always provided by the V4L2 core, drivers do not need to emit it.
++
++  Userspace must use this key to avoid double accounting usage metrics: all
++  file descriptors reporting the same ``v4l2-client-id`` refer to the same
++  client, and their metrics must only be counted once.
++
++Stateless codec keys
++====================
++
++The keys described in this section apply to file descriptors whose
++``v4l2-driver-type`` is ``stateless-decoder`` or ``stateless-encoder``.
++
++A stateless codec may be composed of one or more independent hardware
++cores. Per-core metrics are reported using keys suffixed with a
++``<core_id>`` identifier, so a single file descriptor can report metrics
++for multiple cores.
++
++``<core_id>`` must be a non-negative decimal integer (e.g. ``0``, ``1``,
++``2``, ...). Strings or other non-numeric identifiers are not allowed, so
++that userspace can reliably parse and enumerate cores.
++
++Utilization keys
++----------------
++
++- v4l2-core-usage-time-<core_id>: <uint> ns
++
++  Mandatory.
++
++  Time in nanoseconds that the hardware core identified by ``<core_id>``
++  spent busy processing work belonging to this file descriptor, cumulative
++  since the file descriptor was created.
++
++  Time is measured by the driver, typically from just before the hardware
++  is started to just after the completion interrupt is handled, so it is
++  slightly less precise than a hardware cycle counter but is always
++  available.
++
++- v4l2-core-usage-cycles-<core_id>: <uint>
++
++  Optional.
++
++  Number of hardware clock cycles that the core identified by ``<core_id>``
++  spent busy processing work belonging to this file descriptor, cumulative
++  since the file descriptor was created.
++
++  This is more precise than ``v4l2-core-usage-time-<core_id>`` but requires
++  the hardware to expose a cycle counter. Cycles must be counted on the main
++  clock of the core, as reported by ``v4l2-maxfreq-<core_id>``.
++
++  Together with ``v4l2-maxfreq-<core_id>``, this lets userspace compute the
++  capacity utilization of the core, see `Computing utilization`_. When this
++  key is not available, userspace should fall back to
++  ``v4l2-core-usage-time-<core_id>``.
++
++Frequency keys
++--------------
++
++- v4l2-maxfreq-<core_id>: <uint> Hz
++
++  Maximum operating frequency of the main clock of the core identified by
++  ``<core_id>``. This is the reference capacity of the core when computing
++  utilization from ``v4l2-core-usage-cycles-<core_id>``.
++
++- v4l2-curfreq-<core_id>: <uint> Hz
++
++  Current operating frequency of the main clock of the core identified by
++  ``<core_id>``.
++
++  This is an instantaneous value, sampled when the fdinfo file is read.
++  With dynamic frequency scaling, it may differ from the frequency the core
++  was running at while processing jobs, so it must not be combined with
++  ``v4l2-core-usage-cycles-<core_id>`` or ``v4l2-core-usage-time-<core_id>``
++  deltas to compute utilization. It is provided for informational purposes
++  only.
++
++A core may have several clocks associated with it, but only the one that
++actually clocks the hardware processing engine of the core (its "main
++clock") should be reported through these keys.
++
++Computing utilization
++---------------------
++
++As counters are cumulative, userspace samples them twice and uses the
++difference between both samples. In the formulas below, ``delta_t`` is the
++wall-clock time elapsed between the two samples, ``delta_time`` and
++``delta_cycles`` are the differences of ``v4l2-core-usage-time-<core_id>``
++and ``v4l2-core-usage-cycles-<core_id>``, and ``maxfreq`` is the value of
++``v4l2-maxfreq-<core_id>``. Times are expressed in seconds.
++
++- Busy ratio: ``delta_time / delta_t``
++
++  Fraction of the interval during which the core was processing work for
++  this file descriptor, regardless of the frequency it was running at.
++
++- Capacity utilization: ``delta_cycles / (delta_t * maxfreq)``
++
++  Fraction of the maximum processing capacity of the core used by this file
++  descriptor. As cycles measure the amount of work done, this stays correct
++  when the core frequency changes during the interval: a core busy for the
++  whole interval at half of its maximum frequency reports a busy ratio of
++  100% but a capacity utilization of 50%.
++
++- Average frequency while busy: ``delta_cycles / delta_time``
++
++  Mean frequency of the main clock while the core was processing work for
++  this file descriptor. As ``v4l2-core-usage-time-<core_id>`` includes some
++  driver overhead, this slightly underestimates the actual frequency.
++
++Example output
++==============
++
++::
++
++  v4l2-driver:                  hantro-vpu
++  v4l2-client-id:               42
++  v4l2-driver-type:             stateless-decoder
++  v4l2-core-usage-time-0:       123456789 ns
++  v4l2-core-usage-cycles-0:     74000000
++  v4l2-maxfreq-0:               600000000 Hz
++  v4l2-curfreq-0:               600000000 Hz
 
 -- 
 2.56.1
