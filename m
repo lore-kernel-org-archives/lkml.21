@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796687390;
-	b=QfFUb85xRSkER389PKtXJG5x84ys46QbHRLdABm9OAcgtQjZaNOQ9NG9+lRfVETasVpr
-	 i7mqG5PgzsffTkEtRK34dVzoDDOtLWm0kKzBK2yLXUcu6eaaNuCUn3OfNoJRmfky9AfOX
-	 9D83yOG592P+RX0QBje7vcOjqADFTNuIM8sDRPT0Z0i/54lvHOVQ/Jy2YGrTRU5cGVvbL
-	 qYXrlcP6qxPr11owDOYduX1Tp1m6dGQ6K/Uv+tBF3WDr3bAmlqg53EmDE3hEEBputSMp6
-	 SvwK+QH+id8pwcJX86TV2d85JEo110L87yJGuhToqQ/2qwLDYYALfUsdegJV/kUM76g==
+	t=1796687409;
+	b=2DvzlILD0rJUG684QCOIVdB4IsKDpb+rh5hhGhzDSUTftAAi4YnHHxFHsCyKmAQ5mNSN
+	 AhUcaMn/YIiepI9fasQTsoT4/Wg/eEZMwr5VqRB6p6WUj7hxc3d7MysdlOK2+51Px2z0L
+	 c/qw+0+6jbjsMJK0RmnXqCT6s/qlfhsgVQgC9UBG2S8SpFSIbX/mhSN8M8VSXGfBFRtZY
+	 UTW+Z93ElB/DRDwDFAiPxVB/EfUXG5M9T+RlZDOfT8h8FMReYVZDDLiySH6r8D5pmI7tA
+	 ufM1vKe8ValB2nyLu6gVcIfq/U8FNBewgqsuZ6LCfOqAOfIWclm+j6z3WYrzFaSgnZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687409;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
-	b=n4mhCWzvMGgJI3AGDXW1ZknLCWxop5NKoFW3EQKxVJqOERYmLAAnn2PjB8HQgr5cGPdt
-	 YoZJlSTe7eN0H4E5m71I/bFMju+egplNhJHuDlkV2FQ0hTsHaLjJT6r5dI89OCaqjgWNk
-	 VXM31IoM5D/VeelqoJQ2S1iQMXKNa7DKQyf6FSTM8E8BH6g/kmmPa7IoyhOKx6+Iul5Eg
-	 7m8mE3S6dsy626PKcR3Keg7XNepfu7MeGnwMAcSdwD9lQxjaWnzNTshfnup0bcPsuKCif
-	 QN3lM2Z+TTq5gp8bK0B3uw62HsxlNwLuo2iZ06SPsmiC6eic3aMY4vicCGrITZFSEUw==
+	bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
+	b=tg9HMEdOZAp5PEnYz5zTiZ8SdR0M7P/vRmjIqJ6I4VZU0Rnyg/EywrfRYSZ2h9PahDHO
+	 K0z3gDyHXiUG2fmZT4DX8EEuLtkmY5ZBQhWBYvf1TellX154Te2zgGr0FeVsCta4kk/xT
+	 US2m6wWm0VRWkglGtSe/6NqKjff5VW7dWIiw+VOCjUO1G48Pc9DC+gzdF7nlCTKiJFBPd
+	 XexoaL6BsQxsJQ/M9f+QQbSOxm1rrQrWCOEI6Lk2dmYYH3fa2I8kN2Q3HtMYAv28+qe+i
+	 ecWsJFC9rBWVkr6hKrDXAsOhwrDuVKjYoYey8WEXeKmQkC/6i2AJ5JT/V3OMrpLa/QQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwFzwhnM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
-Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIQUDEeF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA800606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA800606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75D3606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:50:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75D3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwFzwhnM
-Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-6ddef424972so3420623eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:49:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796687389; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIQUDEeF
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71bec1453ddso3789516eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:50:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796687408; cv=none;
         d=google.com; s=arc-20260327;
-        b=MX8cqB8/Xpyj/ftojdN/n6E6UiYnArE/INQPzvAMKUIQJzmpnMolr30XoRfJ+6zMbJ
-         vHOohpJizXGKKxoZWC2bww93OjpDzmP53u8ccovu0ojtlZPxlFUt4hBAbVsH0hZoMPvV
-         V9mH3m3sHQYNVWnEkHJTfXTC+BYOOhLk0J/UKUBZrohbWrDStUwRQS1QJNaicg9DCfZ+
-         KF6RQzGMvCxQ/EN+wehJDn8AMC53G3/MpJ4gPjWR0VgCrDZNFMSTgfoDjM9Z2QkNJ0q1
-         eENBy7dHFaG1dUvfFKKu+WufsqJ7biAKFXZVS1QOyry0u87nhoM00wRI5PUpCuvKuprQ
-         F+/A==
+        b=pq3noiiVt7EP8sW2X5BgGOwTrakZHO3aJYXAWfN525A3r9UFzl5aGI2pdljlVpORzX
+         Xz6/OrSUZgx8mzR1H2zXmI6jFnhskjw4MtNgcVqe5jLg5b4tXM1V1/FzS45B9FDzYU7o
+         8sXvRvLbywT02/p2usuaOp0/tfF3D3OzwVXROdeLfH2SA4wdRZA0B4+TnZX4d0nkoQs2
+         uA2RpaH4R9aqdlacrKi/PrUn4rC80B26zggc0TreIaZb2P46D9GB55JsTTL1/KA89Zlq
+         P/H3Ir+PY0V7xux949aFEA/O0GgQ1MJod8CKhQYba5n+wJ3rgxx0nkpiSZkdp7Rqeuvr
+         rgeA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
-        fh=/WC6HFyWXr0RCskAPAn5nFUj4l+bBUCBV7yrQxGrY/8=;
-        b=ZASnw8bqpC/yMZ62qYoWOPpnI0eaWPW1qNIxz++yz6XoTTolZZgvWQ/muTCvu6YyZg
-         GoYSTZ6FWc0YzjmuiTEwcqHpbIV97VHG2JsyW/hViHMamWwL5hzipy3NLeKHOftk/uS8
-         RSGgWIjo1k50bZMr3vniMvFo/WpUMJmuVW2Ygh4pSkWzxuuMK2BShnAdZ32Z+3MXjK0U
-         idWz2l2WIDsCnYKhVKNZ1MVevHlYNVtHYJ93KrrzOaj6xqRog0CMgIARwJzVJv9C9Nd6
-         7q6Asx4thEVvH5hP3wK4HsaASZO//vIjJE5XSQUO5MvQWdiz7mzerUSUAXW8ruGkpKhw
-         xLXQ==;
+        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
+        fh=RhW81SgRzD/E9RiOsFqFj8PdulTNVjTGh3FXhCZYwVU=;
+        b=IWu6pIpZAfb5FzshBl23Zltrb2wlFUfQy/1WFbhTzWAyFrvdlBHt5XureiZWAMVJLZ
+         52QHJQFVtx/v13MtSVNIbBOfDnrbfW6J2Rewtw0n9yDY6qgdD059Ifd3JY+mN5HJnUbf
+         dubf7PUT5947pi/2mVVPvPIek9rBmVDuZJoJ/Z2qeLvZUGdP+BdrQ2Fxfs/V75WHocAP
+         24N7aM3od41p4s0TvdzTwrUoVjop4MZ45yUrE2WrrdfArVpXIYOdYFHowOSRhj2K1gu3
+         YJW7ZR3XGLVCsV8LMqRMrQyQKnmPTiumqiVNdVMMsH+pM8EvtAPo6QauEfGNX4kwU9kf
+         26RA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687389; x=1797292189; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796687408; x=1797292208; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
-        b=hwFzwhnMnyb8O/8Qa+YNfbsGbbl62xvZbAF8/1fHJKphQxIsHiOjeU1qTNyeOaxKBc
-         t/4xdEm+U6jrT/hm9AlgPngmXfrRxAt0dbDoAsQFkIGhtU7HsVGG0fOT6Sj8v37NnC71
-         sfpipPXsOAEhFRwz37y2PCuMkxOSOaNFAZyWKXSlSrbz2psezSFkvW9gQgkpF2xIAhxT
-         ezNDW23sOcvFylqsVAmMJ3SgXILvMBWPHT+E66ONV0XSA27X+dBNPyTHcDCAYKPFWk7K
-         4UQpRKqVh+Utvg4PfB0FjKEr6ocPqwAsFQU8k1HBxa/MoMx//Hc+732ni3Glv9ROTeZK
-         s3Kw==
+        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
+        b=kIQUDEeFQtGz6D4w0vxNCniLX/OUXgGG5vNJoHO3FmvwJO3A14l/jWFV2m55jFB4Pc
+         ByrekK4d8jDqGgNYyLNKMaIPzplEvNjBhWBayEXfomv9kgrGyfa0P1SZLe3ZfKOePumO
+         ZYtMdOV79WqgPu4a6yaFPOmI3OiLKgPWKm5Ac3XtYv7EmPKQ19IH0bZM+FZ0HOMUH6Mu
+         1TPxRVquzW+SeLy7XZuV8nPNedB67Hwa172EZsDWrEv2Wl5GymxRRYmn2F+TWMPiVR3K
+         tg6dzxxnE0oCkRD8qD1AB+zxmKqj15wOUXntBOtaJ27zNQlKmBnsFuANG+HI3gcVKS5s
+         vhJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687389; x=1797292189;
+        d=1e100.net; s=20260707; t=1796687408; x=1797292208;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=XJAC6PsnwfNAn4FVhRZrKE2QxgpRQs0m8P9yUzv59Hk=;
-        b=ElXgtIZfWLmXm7SgrrFVLRg1L+Chim1BMsEPNFM14qgO9sg+id1sX9Ln1rhAuG4YQD
-         /1t1pzsZxx4rZOP2C4uZ8ALoCieFZ2Tw+l0wEVdsj6zYQqId6TyDXE74Fw9CceAMfNtc
-         hFB2BGfOLdhP8r1PJzzrTw8/o07q3413r6ZxeS28Z7piNJsMBCT4jk+2i8WKU6zWZXen
-         aKinO6JnCMzPQbwE6V1G8WbmgqmXzLc9IeAI3V8vWnypmeqlQtmZ9AsvLzwUqpXiWxb5
-         G+5RgWDLzHiryBqYzT/9Jk7h8s/fr+7LZItT0msRW325ivxvXRB3rqjnrFQMSvyZsHcs
-         JHLA==
-X-Forwarded-Encrypted: i=1; AL+hErFdK/OZdtA6ANuQrpudUMqsTRhnNQXWp2ZR5Nc4N3PVPmevan2kJcwz1rhCTYiKlEqrInE1TmH1mQeZyHs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95BsiBokEH/iU1h7IsorP9fOyA0bm/bTpR8du5M2gK4HGuh/Pr
-	+D6EJgAPy1Qelm/GRw9XVP+XC/LzGGEixxGFqHqUFL2A7inGbtsj0P4G3aUoX3s99TR3p6tai+n
-	9SxShBomRyTs5KYe3gjc2k8V+EBvFfw==
-X-Gm-Gg: AZFdTZcTcEPpgyCI59MyaMFnMWjOUqDp0QT3CiIfOpB2AELNJ8GEWiWfQf92SC1JhPD
-	F4ooRAqpmdg0lxsNY3wo6aOpE7YMslXVGXGVe3/DOOJA5jyjsWNgitt6eaTgyHAv/YaDuqfLehR
-	zMi06mxNpOQ7rDuhNrSfyQQ61ezM0pPQTItaYoRChE19A51qhgofu0/nu+/WWE6P6lk+nG7IGRD
-	4zmXuHoileBNGh6ZWvtApex4iG6tbTJ+ggGj4pFdVDdVyzdpa8OGmA7b/ZHmnayprtN1vIUOmJk
-	QxQ5mB+jTXK2siA/8AvRnZ/LuMWj2WLkElf3s001AfAETOrd5c8ZgbFtVIxud6kIruRZ3hZwlwA
-	a7SHbvjCN842xrfWXJFhhALLbJj1JS8TXzmU=
-X-Received: by 2002:a05:6820:1344:b0:716:b9a3:e7ae with SMTP id
- 006d021491bc7-71bf2071dd9mr9535099eaf.15.1796687388624; Mon, 07 Dec 2026
- 15:49:48 -0800 (PST)
+        bh=RV+IX5SiXe42J8c1Tmg7CroG25BulPpk9g3dY9fpClI=;
+        b=j0dJllKxmX1vfYhfAKvfjpcwvsIt34j4UQiYAQHl3+9qRAf8y6QyWa7DyVV0Vvtfln
+         aeaQgK9p+hhUp/yIZrN6ptXEZDli7CkthMBPpTaE1C9+Ouqov1o5avW6l2+hI5rgsgt/
+         AaTGRUF4Nn2xu73RxJIzTsX+xnDTQ7Agy7YBWuWKFpeCw81FQ5Kww/CjsDV3hofLye+4
+         To8b+yYpOXMY6JB74DQiOg12v3OxkWWEVbCpyCb1fUrjdSPlmqPNtQgEp/g/0xsjT/QG
+         csDqxRwbgmcMsmgv5i7vx3VPd/Kvcp5+qCdF9BgzrJRC9XzBpdfydSMfnPbIBBF+4nl9
+         UOdg==
+X-Forwarded-Encrypted: i=1; AL+hErHzS34Bzzvqz7Lepz/6Xv/bmZLIyViXWjhqxCa2bwA5BkqvbpHHyPOmSvy33rPat+sGRwoXT8lvIb3AmlY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z97s459AE+QmZPF3qEWhjl5xzRN/rk6W1hEjDIUTxXb2UX5833H
+	HpwGgvfBVd0sxXfPnqY2wloSnffZCo5qrvPrIDIwRbUFZ+fac93ktoimw0kqiJ+sVwzR+YOQN7r
+	/sZDEC2Pn9hCX5/vGwU/7sEEF0xizVw==
+X-Gm-Gg: AZFdTZfMAlFgrCtWmDrvX3xlbLhmN/ZCgvdEPpbKYlWd0LdleyrIQ/SggsvHgMl7719
+	zuGF9Q7Gz2sLg4U9H49kb09Hxpay6mMGABJGG0N3pa2W/5PqJCXbWUF8almZAVm/9idpbGFJWdK
+	HzI+xArbUyfoFOPngXP8pRsWEwe0bJ5UX48c2OMPUi5AwKElHUwp+RnfG9hzLBVzDEZK1bSt1/7
+	rbaAYqkuzCIcuQ6g9iS8O5wrT7+D0XzND7EjUD0/9GnFnU4QQ69SIA/lCDqhIOrVmLfgJb9c8AM
+	i7ISOI2xhFQPNlNiQyxgKSVw2a1ucrDvXhbLwIZPdDZWKonTN10x+FHz+6aKQnfTwcup5PFcyF7
+	3TxoNQsd3dUCgpCrDBPm8tEFV8XGdAQxmcDQ=
+X-Received: by 2002:a05:6820:3416:20b0:71b:8345:c243 with SMTP id
+ 006d021491bc7-71bf2087e8bmr6425853eaf.41.1796687407591; Mon, 07 Dec 2026
+ 15:50:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,11 +102,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: David Stringfellow <macg4dave@gmail.com>
-Date: Mon, 7 Dec 2026 23:49:48 +0000
-X-Gm-Features: Aa3M54qvCkLO5ICIE9SjWQPvYyGdk8UBQbrRnu0_iBvm9SlDHjdyoR7iCDKIgIE
-Message-ID: <CAHgqfrWJvhApTHzckpRNXHzJ=6wJjWDK3aGrFRydrfbh8YSXbQ@mail.gmail.com>
-Subject: [BUG] soc: mediatek: MT8186 SVS GPU INIT02 results clamp all OPPs to
- 600 mV
+Date: Mon, 7 Dec 2026 23:50:08 +0000
+X-Gm-Features: Aa3M54qm1xdYMkA1LIeRxyeiIMRfjm04lGwKUIzEDozKWfXTXJZb2k02H3eAShs
+Message-ID: <CAHgqfrUmoWBOMgo_V4mcDp7regeq=C7CWej-oDBcmzvpjN_pEA@mail.gmail.com>
+Subject: [BUG] soc: mediatek: MT8186 SVS probe fails due to thermal-zone name mismatch
 To: linux-mediatek@lists.infradead.org
 Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
@@ -114,31 +113,48 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi,
 
-We observed a GPU SVS calibration problem on a Lenovo Magneton
-Chromebook (MediaTek MT8186) running TillyOS with Linux 7.3.4.
+While testing TillyOS (Debian-based) on a Lenovo Magneton Chromebook
+with an MT8186 SoC and Linux 7.3.4, we found that the stock mtk-svs
+driver fails to probe with -ENODEV during thermal-zone lookup.
 
-After correcting a separate thermal-zone naming mismatch in the SVS
-driver, the GPU bank's INIT02 results were all 0x20 (600 mV), including
-the 850 MHz OPP whose device-tree voltage is 800 mV.
+The driver constructs thermal-zone names by appending "-thermal" to
+cpu-big, cpu-little and cci. The MT8186 device tree uses numbered CPU
+thermal zones (cpu-big0-thermal, cpu-big1-thermal, etc.) and does not
+define a CCI thermal zone.
 
-As a downstream workaround, we disable the GPU SVS bank so the GPU
-continues to use its original device-tree voltages. All 16 GPU OPP
-voltages were unchanged after a clean boot with this workaround.
+Our downstream workaround maps the big bank to cpu-big0 and the
+little and CCI banks to cpu-little0, following the equivalent mapping
+in the ChromeOS 5.15 driver. With this change, the CPU and CCI banks
+initialise on Magneton.
 
-This is an observation from one device using a locally modified
-driver. We have not established the cause of the GPU calibration
-behaviour or whether other MT8186 devices are affected.
+The downstream build also disables the GPU SVS bank due to a separate
+calibration problem, which is not proposed as part of this fix. After
+a clean boot with both downstream changes, 13 of 16 big-core OPPs
+were reduced by a mean of 19.1 mV (as recorded in our test notes),
+the GPU OPP voltages were unchanged, and a 10-minute all-core stress
+test completed.
 
-Tracking issue and supporting notes:
+The source mismatch was also identified by inspection of upstream
+commit 292ac9b693fa0ccb541abb54c60a8507507ce364. We have not
+independently confirmed reproduction on a clean build of that commit.
+
+Tracking issue:
 https://github.com/macg4dave/TillyOS/issues/31
-https://github.com/macg4dave/TillyOS/issues/31#issuecomment-7469618276
+
+Driver:
+https://github.com/torvalds/linux/blob/292ac9b693fa0ccb541abb54c60a8507507ce364/drivers/soc/mediatek/mtk-svs.c
+
+Device tree:
+https://github.com/torvalds/linux/blob/292ac9b693fa0ccb541abb54c60a8507507ce364/arch/arm64/boot/dts/mediatek/mt8186.dtsi
+
+Downstream test notes:
+https://github.com/macg4dave/TillyOS/blob/0e29cf15362bee536fdcbe3d5310f75f66d33014/docs/MAGNETON-FIRST-BOOT.md#prioritised-findings
 
 Downstream patches:
 https://github.com/macg4dave/TillyOS/tree/960f59fa/systems/chromebook_corsola/installer/overlay/usr/share/tillyos/dkms/tillyos-mtk-svs-7.3.4%2Bcpu1/patches
 
-Is this a known limitation of the MT8186 GPU SVS implementation, or
-are there specific calibration registers or diagnostics that would
-help investigate it?
+Would this thermal-zone mapping be appropriate for an upstream fix?
+We can provide further hardware testing if needed.
 
 Thanks,
 Dave
