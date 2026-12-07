@@ -1,59 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658365;
-	b=FaIO9mXgQ/VpGc6WtNbdPklkkC+X7nGoW1zLF6WrDeKHLDN5FJx3uAF6YixH+H0XTrQF
-	 t3/NgncXVzhnPteaH5eaAKmIZRtU5gdOdo65d7CRUOPuRZDP0yrG0lxqHPBZDvsfsRiqu
-	 qODZ7u7AYXCQQd3ZQPk7VGjd3Wj1xzpPiHO6Pq+y5HMA2LbsyAi8lqxs/zlNi/ZWhs8O9
-	 6IJp+AHTT2+oNBPSspgzhiFc6ewAAxz3Y5ty1W4Jn7xqeT8IlKwhJgEVLV2Wwcz/HQ4UI
-	 dSDpWFfhEO10EtLgBcTdfDk9aEUJ+g2qJGS3/ACIp8gbU5wAYdQ/wKVydqUtFrQSdJA==
+	t=1796658392;
+	b=XS15fZt63kGMe4vZhx1CZSAvU9yfd+UsYcPui739qlsrtuEcPmv+ju41ltq5eiUFUCqM
+	 YGCV/1auaFCrlza3iCLy4qpBUpHvty8cOpASxPq76i/rnbI7r7OeMsGTOJbxZpwIqOCBA
+	 S8S41Ju4q48QmUNZCDcUUF4CUqbicpGaaWTvIKI6llA59oWWjSSbLHf7e5tN8OOfJnYfW
+	 EIUonVCsCA3Dx53w9lbTgh+SVWBFCKgqtFqYdtYKWvYAr59TUmJp8NOjkjz3T8blQsCAT
+	 9Ye0cfoEQ+/CQm5URyYuRva6nQ0K48SM/e/rmwYxVTDG8e65f8cBotaUW5G9+L4DhbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658365;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
-	b=pOTkPzo9T+RmWscP5rxKWfHtHOa873SoJ0nLewvrr0NOMm+u5cpBRVdGT64Y4w27/jFw
-	 rb76gXuVQatww3Y+JUi3h6arHO/K0laodbreWgTiIDGj3VJQZ6GoB0knhXSj65nJRgXA4
-	 8hCL4nz8vpNWYWHEIrBHyU2SCcxpYrtY920Dn5I+BQO7kIWdrzOnMFU+3Vr9PLkGMuyfz
-	 DHIzFk4bOJa+nKGeBkNjIO+qhW0ZIvhEhbnexJKcLZPx25XvS0AVbynfBj+fuqW8nOeEl
-	 z7kh6mEmJNbH8N572ytxwnchrpWoaAipjGZKzKFA/t0WQ8XV7uyK3z9d8vHjaw1W9Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
+	b=MhN6eWMyqEK8Ex0Fr9vHK63o87LjnFzo3UpNFROdZEu6yPmwZ6P1EEnz47H47NpCArGz
+	 CdEK5MEOjmrj0JHhRY797ToXif5aY9bcQcNP7ZjSX5gBH6iGBBHtdoFts+MeozurU2TKd
+	 TeOfkzItJKx3RczyqhVESpRtq+ntCoKPjCVFYHIbobbq2OLsMSdNXMMPMXOe6HDIZ6uPt
+	 GRde8BpO+13D3Y4HQG1mV72g/RphfpvfRyOiP+zQqyd8Ps2AkJ/PqjFihQCghJfJEj846
+	 h7Q4WRCtxdt0RcnXS9fV89hePZ3cTBJzDoazabiYXXHjRnNCKi3JkcMhTTBHuqtCA3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GgMW8aYZ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="ogP5L/IQ";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54B4606A68C;
-	Mon,  7 Dec 2026 15:46:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E54B4606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B778E606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B778E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GgMW8aYZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D1515C08C85;
-	Mon,  7 Dec 2026 15:46:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 96B4C602E2;
-	Mon,  7 Dec 2026 15:46:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42ABC11EA15F7;
-	Mon, 07 Dec 2026 16:46:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796658362; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
-	b=GgMW8aYZ364GEYKTbf1oISLeVjEOtjqVH7+GeuzSbu5QTqVkncM2hHMBlXVhjO8wmS3mGC
-	8wF/+UsvLWAQl5V6NQ7RAkMFndsBM7yBKZ5vm5cgY8KR0HPnf7YUrBh11UM3AL8WDQsNxc
-	J+7k3OU0xYycbE7/v9VFlLaEobNRXuiBhueDxijC44/On4itqzeI8EsVGKILN5HwBp5weB
-	8SrV6JKo5qOtKOOXJ06jWX7kvWnsHao53Iv6DNOnCNSp1X9x5rfb3nmOUfQcZNa7311lBn
-	iPp47awLzuqaA4WPOgLXL8Rq6FIXXernxvg3W7dx4CZzwZ345wrUvcjWiOs37w==
-From: Gregory CLEMENT <gregory.clement@bootlin.com>
-Date: Mon, 07 Dec 2026 16:45:10 +0100
-Subject: [PATCH v7 5/5] MAINTAINERS: add EyeQ5 MSI controller entry
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ogP5L/IQ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso22117315e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:46:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796658390; x=1797263190; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
+        b=ogP5L/IQY2wqZ1XQBfnmMla78p65wTOIjRiVp1JHhOkU3fEvLYcoEvmncgLBkrbtP7
+         huXPLP2DLZDm3HuDYoaFu/GX3zl/2BD8FkPMa0PI7V7xVmrhl6tfICOGxfWuoCzwxWSJ
+         K5Dp/qaZLbR2eYei5MNJaeGeWu2ntBt/IcT3ZdiH9hZBZE6lSCRr7xfUZBACptqTn78H
+         4URalqg7l37N2/Izy4yMJ7R8uBJmmDOqbPwzA5J6NwmQPPxTnr7KrzVhjSnZA3QfQH1t
+         PCdVyBo5aFDVMpuDyor/95f8XoeZOLnUJ3zFRwiS4yOFLYzG//pXGV8BPeh4PXdnbDwZ
+         vbfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796658390; x=1797263190;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pmcL4v1tGufNoWQ3D69ZsSRcXp/EtixBSZ1b+Fe7iUQ=;
+        b=McZA4+Y2DkU772tBLCM4Aee7QtU471J6HiZuJ3EWmooMcIwONlqt6ii+ELLQAYhRaM
+         YpOOzOZIZooX2ctTGsjfV9c8WxNWWWdFRwfrQN5dKPpwE+68fA1sRL0sZv/xpVVcW4XN
+         0blS+42ggGrkBLR2loPmlSGVg4MAUEoN5AjKy4ZY5BFN0w925TCKetcu8i5EKjmIrgE4
+         F5f/ezwiY4Zv8zS5WUvobYTHf21vEhfg1e8n9koqNS0o63InrusfWjzJjNIMmXPBxQ6P
+         x2I4OE6lEdPj5cVtIqpA2HztlB48zCLn9J9Vq0TMG/cRB+4RzIQ7m4vveI20y6xjmrmK
+         rogA==
+X-Forwarded-Encrypted: i=1; AL+hErHRJHcvyl8GKh7LUc43QMefE401w0p+qhmHzxPlZ0WYfQYG0dLYLmJRSwuZSsWMko5tFqX+qPcfI3I+a/Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gT05N5EYlm0p7z3Kff3kMKuLP9oCtEQePRydTwYM0CgCGIA8N
+	/Q9MDYx2sALrBJ+8WG1HrmUrFyQraG3eN+gN6TfGtKnXxtMPAjQ9FJGdgrCnlei+TrM=
+X-Gm-Gg: AZFdTZfCd/ssKVhlZwwQpn1ndhiXPrYd8kj9j2U5HuBhsETcL9PAbTYlMRJg1RD5WNK
+	/jfwfKcwJu97gqIE5/i5dzktbzuL1rBuvVexHfQ/BwUcgTVFc08Y+vcpNS5hm2cYxUO5uemDWld
+	Xv398XEcurBb89sCjUznfSzPX3nxH1AjnYsc2cwdeZ2gDAxb5EOZYolbgdAS3KDuBydYt0ncL7s
+	MRk5hUJRS4j2y/O47P+AWWUGQjzs8K6Y1nOpE5vY4NgI4MTsMqJ/UfSukXyccY3HCEoE36PLwdI
+	fHF4LTRtItsicbHCR/irhf/N9QbZqO/pW5nH5YfG/78IufVnRInkxIvbQaF68/tBiLiPEuiRmeS
+	QlEeIdNN8VYPwz8Tpeuemz8pLbpvAdO8LeDgNhPcTYTwKKD6YirUsQosflmg83z6900rUVArrgS
+	B4uy76+zFbzs/2Lcq7AZDsSzx6iqjg0qn0ryEP986LQ/OdMVkusudY4QPMr5nFvZeJWxZ0kshNf
+	c4LyTuEIrYXXc4uID31OChQKS0K3Xw1avpVO/VPxC6sWuKWhNsz2CPtTbG/FSBBJubK1y3ee36k
+	vO5xiLwrUjmBkFnxK7c/IO7Y70agyQWq/oo0cgIGT2MADpyS3UbTkmYy
+X-Received: by 2002:a05:600c:3510:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bbeb8e0e88mr196841445e9.25.1796658390080;
+        Mon, 07 Dec 2026 07:46:30 -0800 (PST)
+Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm306915845e9.11.2026.12.07.07.46.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:46:29 -0800 (PST)
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Subject: [PATCH v2 0/3] Add the MT8196 GPU temperature sensor
+Date: Mon, 07 Dec 2026 15:46:19 +0000
+Message-Id: <20261207-mtk-mfg-thermal-v2-0-794816882aa8@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,50 +92,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-eyeq5_msi-v7-5-aee08bc49c87@bootlin.com>
-References: <20261207-eyeq5_msi-v7-0-aee08bc49c87@bootlin.com>
-In-Reply-To: <20261207-eyeq5_msi-v7-0-aee08bc49c87@bootlin.com>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMvUFmsC/2WOy27DIBREf8W661IBsS8lq/5HlAWPS0wb4hSIl
+ Sjyv5fY3XU50syZ84RCOVKBffeETHMscbq0IN86cKO5nIhF3zJILlEIMbBUv1kKJ1ZHysmcmQ6
+ 9Uc6pDzQEbXXNFOJ9JR6OWy43+0WuvjB/jUw/t3ZVtxpYU4i5KaVY911A7FF7rflgd9pLJ5EbM
+ Xjl0dt+4KH3FpUT8KKPsdQpP1b9WaywzXTH/5nOgnFGHIUiiUFz+WnN4xxtpvf2DcdlWX4BDOF
+ yXw8BAAA=
+X-Change-ID: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>, 
+ Moudy Ho <moudy.ho@mediatek.com>
 X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-Add the EyeQ5 MSI controller binding document and driver.
+No mainline driver reports the temperature of the MT8196 GPU, so a
+thermal zone cannot throttle the GPU when it heats up. This series
+takes the temperature that the GPUEB, the microcontroller managing
+the GPU power and frequency, reports to the kernel, and makes it a
+thermal sensor that a device tree thermal zone can use.
 
-Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+The usual way to get this temperature would be to extend the driver of
+the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+the value that the GPU firmware reports instead, because the firmware
+already reads these sensors. Any read clears the flag that marks a new
+measurement, so this flag cannot be shared by two readers: a read by
+one makes the other miss that a new measurement is there. A prototype
+Linux reader of these sensors often found the flag already cleared
+without having read it. On the test board, the value that the firmware
+reported stayed within one degree of the average of these sensors.
+
+Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
 ---
- MAINTAINERS | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Drop the <linux/mod_devicetable.h> include from gpueb_thermal.c (Uwe)
+- Link to v1: https://patch.msgid.link/20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065d..ca3a32790261d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18769,12 +18769,14 @@ M:	Gregory CLEMENT <gregory.clement@bootlin.com>
- M:	Théo Lebrun <theo.lebrun@bootlin.com>
- L:	linux-mips@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml
- F:	Documentation/devicetree/bindings/mips/mobileye.yaml
- F:	Documentation/devicetree/bindings/soc/mobileye/
- F:	arch/mips/boot/dts/mobileye/
- F:	arch/mips/configs/eyeq*_defconfig
- F:	arch/mips/mobileye/board-epm5.its.S
- F:	drivers/clk/clk-eyeq.c
-+F:	drivers/irqchip/irq-eyeq5-msi.c
- F:	drivers/phy/phy-eyeq5-eth.c
- F:	drivers/pinctrl/pinctrl-eyeq5.c
- F:	drivers/reset/reset-eyeq.c
+---
+Alexandre Mergnat (2):
+      pmdomain: mediatek: mfg: Expose GPU temperature
+      thermal/drivers/mediatek: Add GPUEB thermal driver
 
--- 
-2.53.0
+Moudy Ho (1):
+      dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+
+ .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+ drivers/pmdomain/mediatek/Kconfig                  |  1 +
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+ drivers/thermal/mediatek/Kconfig                   |  9 ++++
+ drivers/thermal/mediatek/Makefile                  |  1 +
+ drivers/thermal/mediatek/gpueb_thermal.c           | 51 ++++++++++++++++++++++
+ include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+ 7 files changed, 108 insertions(+)
+---
+base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+
+Best regards,
+--  
+Alexandre Mergnat <amergnat@baylibre.com>
 
