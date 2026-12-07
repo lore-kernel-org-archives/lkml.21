@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680541;
-	b=XOE9lKpGA0p+NL3m4hAMzVlNNVh3tpx42Ep/Wr6HTtNTnp1eZUH+/95HgqRmp2Kw1MFZ
-	 SptECeP1CwPe3WtL4CHGd/Szs2f0yNXeTxxj17ysASPN8z2suIQSwPkyJkb3Q5LPxCHmU
-	 f9hRBZiQ/8oyhf0f3+EehXsfMGEf9WXGWhxNwwr4faMsv9DU7osI30LjjL9a+mftrqlpZ
-	 CN0buEjRtbpJA5RI6XtnvDlKW6GFA10O9sN49oYvfuHs3skrtKKZH/C04hxzT99q9YGI7
-	 27wadftZTMm4XK/TF3+6JYmSUfpdcNSwny89sdq4IT7SdSVaKe/YdWEkVJKN9nXuq6g==
+	t=1796680660;
+	b=rUobjdHUDcWTcTr1ytopljHp4ka/wrpYyOB4uZZdiGz6vrvdDZZoZ5PdViFfn+WYd1fK
+	 K+roACA+Kcwv91yinmOLh1VSDimTjoBteq0NqInqgK70LPc5z4koAOijbShYUKMMsg79l
+	 8olIOa0T+wbduTwwJE8CGVqrAOEsvdDDvOd71wcsN3dAb2vH1JJChIWlwVj2jvVgnIUdP
+	 0OePpHLFJ0thIl/vqg32+vcfECP/2HQGNBqpqedXJvr5rIzRBfxVHk83Dr4gUTDyeQ3cb
+	 99yViLsTYabB/IE0/B/7l2rxq3SCEi9dy6UM/BvlCux/MkNWzVsu3ax/y70Xs6tPhzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680541;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
-	b=TMmdQBhW41a2KAkREdWxxn18O6KvKlACmtMc3b8bKZyfreKvO90X3nFavusYQFqo1/qE
-	 XlBLQ6aJkz65bauBxBdGJhEffX11J+VSfus5AZl+8RFW8/9Q+smPqesSmG6hrZcNzBeBA
-	 6R17W2AneoxkczLNg5EZQWlY0+ebQQGdkFGjY38OFx9/hjs60glj/S6cqmVdAbN4hKYD3
-	 +Pr2+AmkS6ugd7k/GaPoLKMDiB/OB4LW3/33x3quuYo6nLRWP9PbTrje2sk6XkC/Uwqi9
-	 86rT5hW1jPJd97MN0GTM9FmtZ5ZfgKMBj5VBs09Q2ucw8AC2VYaJ0RXmpZ9FcAsSL2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680660;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XDFeVbwItNykEKwZlk1dfIZ/Phl4CygKOmlDJGmijTI=;
+	b=OVhGmX98LdFxFpkTekc1tgAWxgViRRpIf39A9sy8LF51fXYnPOgjb3cgNdUvCAiY0aQE
+	 BrrqiPrfSCqIVSpKA1oW956jL9CEn//6XqL9zWOqzRslOUz6Di1NGG/YIjjKRKJZD9uts
+	 Q7d+pUzjGSX6MbC7GhEuG/gz03nHM3hCFacDFNZjXpIwjqF1QL+irIew1URjSqQ6EqPtd
+	 ebojDD5l7fw36nWNGpn2zz40y9VQzcFxZbg5easDGGVDtvi+z9QcnOjoks1BxOhooJPy8
+	 YxSjkwHl1IoMsT1A78aAB/pjwqSTvDuphTBoWcyWK//rhTN7nyAZU79deW5/HXiJMSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WS6dlYx9;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D155E606A31C;
-	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0E3606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0E3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725F51F00936;
-	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680541;
-	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lXdMGS7+4pia/JZ8PstN6HPby6v+iR/HsOM6oHT6O4x6oUpInRf5BvFwdQFCFeIWx
-	 o/GUaeNTApzWgyW6AsIs8Y8ab29qM5ooZU6KIjpxnvo61D24leoC2XgUQvfkjNQMVV
-	 khxrYiaUyR2EdbUd37yD/JWm0f8jMuGF4f4bOoEXTL3t3hLWbX9j3MyMQJjs8alX+2
-	 xVkqkllT8fSQ7HKj7nM/CvOPHrwH552361tkVc3znaz7DgmKOTuT98lMbQGaYwGH6G
-	 R4N4JhMuJ6WGg8cJ0PGScj6tLcDZ7W4SurdxpaoEuRVZpCiNmIKOfj1aGHmqLxc9FD
-	 7LorxLj+pBtFg==
-Date: Mon, 7 Dec 2026 15:55:39 -0600
-From: Rob Herring <robh@kernel.org>
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, potin.lai.pt@gmail.com,
-	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
-	pankit.garg@nxp.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com
-Subject: Re: [PATCH v13 1/2] dt-bindings: rtc: Add pcf85053 support
-Message-ID: <20261207215539.GA3434397-robh@kernel.org>
-References: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WS6dlYx9
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b574438300so4604220a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:57:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796680660; x=1797285460; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XDFeVbwItNykEKwZlk1dfIZ/Phl4CygKOmlDJGmijTI=;
+        b=WS6dlYx9nAcykpUgR45r6NQVmK9NmOYcnB2/yyD+vqBeE951KKnVMh3NfK0Zq9DPGa
+         ehU6OWBWFkNUw99bdmPgVIRqO3sIG/JulXG7R7oaYm8jem/qOxUj+qXCq198i/ebAT6z
+         1FSWOfHti9rgrEHqi3EE2O2zHFQfW6KxafTZuPMdvQGE7sEE8o9/IAVOnhdLG8pA+9FU
+         5DjZJeuBFWm7wiaUyP82++ylFVoqW2ymtaOGZVeTuiZ1QdSwnj3NmjdLydAwt7NIbgp2
+         CE0A44YYEeU/my0KX/7zZzzsMT2VBHl7XrLSzq0FUCGjLBQQmPRK/fG5tZO0S/SzJf0g
+         Eajg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680660; x=1797285460;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XDFeVbwItNykEKwZlk1dfIZ/Phl4CygKOmlDJGmijTI=;
+        b=viFokafoDFxx6sxYhs8gwk5yNU+ugaefGM25i10UE1g+gUpsf0oz+Ptex1DhdJmO7q
+         3BcmuesvG90Dkv4OSax6cEjOag0JYabT84b71i5oCMcw9BakaEq5pGi/QABCO9haNow8
+         6e7iVcxXGL44CTc332FEUUu8GIe7xn/Wz1DAxCqKX3FP2frWatS4bPVPHwOjyilEZ9ct
+         Cq4sfUcCU0sDvN+oxdBVwn9JF2Layc0rk4OHIGk4jIcRL1KAUrsETGHYlp4pLu32wqQx
+         MS24/9dFEQDvLS1Cd80HQ5hae2EMxxrzzWqrkzITMvKfZmSA/VYxpOS8w0U4KynBo9qx
+         zL1Q==
+X-Forwarded-Encrypted: i=1; AL+hErESFIj+Pg3+mUDDl1L5OoRfuMHaaumXA069QLWAr3C5RbFMENXqj4XToRKnPdFA7hKGZwL+1JQDcV1LlMw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHya1fMgc8vz1/3XiPwBDgwYP4rUoos2uZOkc2v4N5p0MHWflXq
+	I8kyvLn5qdhfDQdCfF/Z8PfHEb3yPiAEiL2Ml6RG4S6Dzgx77yPGF6537snpVCs3f0v/uxR1CNs
+	dhg==
+X-Received: from pgmb2-n1.prod.google.com ([2002:a05:6a02:6ac2:10b0:ce1:5095:5532])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:57ce:b0:3b5:35eb:5e94
+ with SMTP id 98e67ed59e1d1-3b5e0684b69mr11702377a91.41.1796680659453; Mon, 07
+ Dec 2026 13:57:39 -0800 (PST)
+Date: Mon,  7 Dec 2026 21:57:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,97 +75,74 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207215739.3458898-1-tavip@google.com>
+Subject: [PATCH net v2 0/3] tcp: fix zerocopy leftover copy and mid-frag recv_skip_hint
+From: Octavian Purdila <tavip@google.com>
+To: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
+	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Octavian Purdila <tavip@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026 at 04:11:00PM +0530, Lakshay Piplani wrote:
-> Add device tree bindings for NXP PCF85053 RTC chip.
-> 
-> Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
-> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> ---
-> V12 -> V13: - Split primary and secondary interface examples into separate
-> 	      examples using standard I2C node names.
->             - Place vendor-specific properties after standard properties in
-> 	      the examples.
->             - Drop Reviewed-by from Conor Dooley due to binding changes.
-> V11 -> V12: - Drop the nxp,write-access property as write ownership
-> 	      is no longer configured statically.
-> 	    - Describe nxp,interface in terms of the two hardware
-> 	      I2C interfaces.
-> 	    - Update the single-host and dual-host examples.
-> V10 -> V11: - no changes
-> V9 -> V10: - Add description for the active-low level alarm interrupt.
->            - Move the PCF85053 MAINTAINERS entry to the driver patch.
-> V8 -> V9: - Document optional CLKOUT clock provider and add it to the example.
->           - Disallow interrupts and nxp,write-access on the secondary interface.
->           - Describe the alarm interrupt as active-low level triggered.
->           - Use 'const' for the single compatible string.
-> V7 -> V8: - Use 'unevaluatedProperties: false' instead of 'additionalProperties:
->             false'.
->           - Fix typo in 'nxp,interface' description ("ready only" -> "read only").
-> V6 -> V7: - no changes
->           - Added Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
-> V5 -> V6: - Dropped driver-specific commentary from property descriptions.
->           - Simplified and clarified descriptions for better readability.
-> V4 -> V5: - Updated schema validation logic to enforce correct combinations of
->             'nxp,interface' and 'nxp,write-access' using oneOf clauses.
->           - Refined property descriptions for clarity and hardware alignment.
-> V3 -> V4: Add dedicated nxp,pcf85053.yaml.
->           Remove entry from trivial-rtc.yaml.
-> V2 -> V3: Moved MAINTAINERS file changes to the driver patch
-> V1 -> V2: Handled dt-bindings by trivial-rtc.yaml
->  .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++++++++++++++++++
->  1 file changed, 100 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-> new file mode 100644
-> index 000000000000..01da2693bf6d
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-> @@ -0,0 +1,100 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +# Copyright 2025-2026 NXP
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/rtc/nxp,pcf85053.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: NXP PCF85053 Real Time Clock
-> +
-> +maintainers:
-> +  - Pankit Garg <pankit.garg@nxp.com>
-> +  - Lakshay Piplani <lakshay.piplani@nxp.com>
-> +
-> +properties:
-> +  compatible:
-> +    const: nxp,pcf85053
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: |
+When TCP receive zerocopy is used with copybuf enabled on skbs larger
+than the caller's mapping buffer (such as GRO, coalesced, or BIG TCP
+skbs), two bugs in tcp_zerocopy_receive() cause sustained fallback from
+zerocopy to copying:
 
-Don't need '|' here.
+1. After the mapping loop fills zc->length while >= PAGE_SIZE bytes
+   remain in the current skb, tcp_zc_handle_leftover() still runs using
+   zc->recv_skip_hint (the remaining skb length) and copies copybuf_len
+   bytes out of the next mappable page, misaligning copied_seq mid-frag.
 
-> +      Alarm interrupt output. The ALRT pin is active-low and should be
-> +      configured as a level-low interrupt.
-> +
-> +  "#clock-cells":
-> +    const: 0
-> +    description: |
+2. When copied_seq is mid-frag (offset_frag != 0), tcp_zerocopy_receive()
+   breaks with zc->recv_skip_hint left as skb->len - offset instead of
+   computing the exact bytes to the next mappable frag, forcing callers
+   or copybuf to copy the remainder of the skb instead of realigning at
+   the next page boundary.
 
-Don't need '|' here.
+Patch 1 skips tcp_zc_handle_leftover() when length == zc->length and at
+least PAGE_SIZE bytes remain in the skb, preserving sub-page tail
+straggler copying. Patch 2 computes the exact recv_skip_hint directly
+from the current frag via find_next_mappable_frag() when offset_frag is
+non-zero. Patch 3 adds a kselftest covering both fixes and sub-page tail
+straggler copying for IPv4 and IPv6.
 
-With those 2 fixed,
+An AI coding assistant helped with code analysis, drafting the fixes,
+the new tcp_zerocopy_receive selftest, and commit messages. All changes
+were reviewed and verified against the new selftest and tcp_mmap on a
+locally built kernel.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Changes in v2:
+- Patch 1: Carry Reviewed-by from Kuniyuki Iwashima.
+- Patch 2: Compute recv_skip_hint directly using frags and
+  find_next_mappable_frag() instead of calling
+  tcp_zerocopy_set_hint_for_skb() to avoid a redundant
+  skb_advance_to_frag() walk (Kuniyuki Iwashima); update Fixes tag to
+  05255b823a61.
+- All patches: Drop obsolete Assisted-by tag (Kuniyuki Iwashima) and
+  rebase onto latest net.
 
-> +      Present when the CLKOUT pin is exposed as a clock provider. In a
-> +      dual-host configuration, only one PCF85053 interface node should
-> +      expose CLKOUT as a clock provider.
+v1: https://lore.kernel.org/netdev/20261204054107.96092-1-tavip@google.com/
+
+Octavian Purdila (3):
+  tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
+  tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
+  selftests: net: add TCP_ZEROCOPY_RECEIVE leftover and hint tests
+
+ net/ipv4/tcp.c                                |  16 +-
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/tcp_zerocopy_receive.c      | 428 ++++++++++++++++++
+ 4 files changed, 444 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/net/tcp_zerocopy_receive.c
+
+
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
