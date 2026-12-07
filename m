@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650332;
-	b=sQBb4LhgIzgAUqLgITod+fKHz3ZyCiqxp7r1TC2GIsVXFkZ+Qt9AdWLmg/DcI2/D39UL
-	 H4OX3JGyuzTYwy/HecgpZhBco2D43Zkj4HI6KTUTOSlDxZz9/pfd1bfAeumO03hoYYKWh
-	 TN+r+gHZRSsJbRNol4aeQiLsBpF+1cWJYFOIwm8mf9r5VPD2gMgNTon9jpEBPseQj3nMa
-	 /ibzstLb/3TXxv7By64Ds/0QtL4hKABmKMWXeITwsNf0qkCO2aBuOKVUDEBeOCg7Yf1nY
-	 6bq4m6MFycjqd9ICMCtNLob2p+/oQYOmZFseQ2xjBIFv0D6ZAO7vhNa3b9d4VL28tbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650332;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796650371;
+	b=QaltP+IDA3MMzhCJsaiuo97HXTLtUOOzfmL5fQOz6g8bePhWBqgJWil/fjJu8V0yYsoS
+	 Qe4TX9t5V/G5PQAjgiubFQXzI0VkjLQKD6S/xVZ1NV3omrjQn854CxTZEeuG8Al0H7UX+
+	 5y7VxuvSeLAgfIL84PP9rQjLq9I2/kz4DxnHe4ySSklBMgyPjYzvDjXuJ6ZPzJpObZsdZ
+	 eBSIFp9U3Vm8g0/jY0pILX9+pFgMyoXcc1AyleUs/Dm35FPm/OEGRyUSlOiu1v4qTjvR5
+	 yXe6qQFWYhmYeb+OhczWTmf1wgRJkeRLboLFMRbJBEPvnMrgf3Kq6ooO1OZG+gqEmMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650371;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fhYPT+TS8E0Kn51gzaNEvv13nwuJW7uyXR/dCu5mn0g=;
-	b=VCvkAP7TSpZPd01EvloY+nSAfkc3A2nXhyuTFLqjGIRjOfGEabtqrkVQndlgVFrINZ1a
-	 6R08VAb3RM//LNOo+tntUS3eNF2jB5d6TpJ9NciSmpqdFjXmr9KHn1cV4F0NXjCL3x5E6
-	 cQe9/mzrlDl/09TfOSz/HkHJ/2m7BNPi1NnKCJKgDfdK+8GMAMn8Wdid5QFk29ez8chxE
-	 chIKXgB4beDBAV7rWGVFxFVpw987YjklclOy9w8+Mc835y8sMU5VglD1U74GHfCPCt4Xi
-	 KOfMmAamPO3oBKtjudQpzjhgKsm2KuPOE653rEdvgzt9ZwbfeBMxEIdDIUDXOA0e5eg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NVfJTJBa1F27lXOuAupevBYLuZzixUEbZKgG5+HfD74=;
+	b=xQTTAm9DrlexIztNCpjLw1E1WYfUUwXhgBNfiDl5W+7vAfecfb2626L7g3TXxf2mIG07
+	 3f2CS9FtHSjEKsrBUJW5ZQU2/bfiyhts9HcqsGjad8s44CgHg6UG90UGgNHL0M0Lg7JlQ
+	 VCxkX7J63iiXJNDv90WVFVYYgU5E92aUjH12jgxm6gOAweXp4eRkcPmeN4TQ14r+JTbM+
+	 nvxEEHkktsWUDEYo/xWItVS7QnoXQ9uKogAZSeJ3T22NRYuD8/jpG4MpOCM6WygATPLld
+	 76jXpg8GbiOY/1qzW0PU4bRL/SGHziDKzM9djWijXJxe5M0W1pi++fpFXz3Uc5vOGUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNRMkV20;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odgWbiYv;
+	arc=fail smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE08606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE08606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7BA606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC7BA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNRMkV20
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3adef977ad9so25902071fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:32:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=odgWbiYv
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c344258d79so3661629e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:32:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796650369; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pYeo3ekA+3bizOw/XkVulVOdRILs4CI2ppdIoxYSFlrCFrER218s+sVFVbD8SBfirz
+         TZgo3EDXbm1GABlgSVdeHXGTdn8AYcFculSaNNylQRr66K9JKIRbnY7rJyuMsizbYtdh
+         9qCb3Q79cmtt3Aq8DjDdnPlmOcOcYcSF7CTr9wzG0rShBU08wPBEfpO4/tWkrOCEwxnt
+         iwOxRd8KnV5anAROjD8rWUcwhEam5lCAponqkahNXqJ8FkeAHPdqpVvaHF9k1xIyVCvN
+         L4NpXGd2935V7jGu58Qrp6DxoawJZpLFAA2wpCoc8FTkXahvu8soSBQ8iFAVcjii1Koz
+         DTWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NVfJTJBa1F27lXOuAupevBYLuZzixUEbZKgG5+HfD74=;
+        fh=eMpeu2vU9TZ6cO2N3FzUUCNa4oNrhwh7byS9JyNxp/M=;
+        b=HjXzCI9RDLeGRkmky3iNEdyd37qW52GWfIQOIwMbns4Ya+hFy7V1GmkxkdvDT0aj95
+         YuG5NzsTHw/rnGsLfQMqVH0JGqCF0oFHnKidHZTiQOb4G4/zEvu2s6sGkNbvMvUB9gvz
+         8KhFG80teLnOfshvIaBFxSTdL+X1oRS1YPPTl3vlxDErWnu28DQ4Mn4BGdksITYKEdsT
+         rA1CiC+rqiQnd/x5EFSWllDQXQ+k2vpPgzjgJ3UgfzIswBecb2g+9t0ns6ETQ+8qHuY7
+         eBlb7IL7PpJT+37M4qbgSb76wTg+9WQPJhx7p7vNJi3L2yPx8IW1dGx2gC3kkHOHSYUL
+         9XTA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796650330; x=1797255130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fhYPT+TS8E0Kn51gzaNEvv13nwuJW7uyXR/dCu5mn0g=;
-        b=yNRMkV205orzH2Lr9xJQdb0bcnHWzURzXG0hu3CPqMvcUIOVLFPnPHza6q4kNykCN5
-         /q5MvLc3Z1BAXiFaObwRmYxb2Coh6ylx/1Hw0Bd0YVQnCJ0t5eiy6jvgmrdyS6Kx0914
-         v2+EoDOYahQvJA9VBtxofkJ1V6oE4ucBeKWBDx8nvA4+pB1pwDu07Og1NHzt72IdtvLI
-         +vMPMZb47Vk3F2YIiw1fffb4S1hw/DyuD+WqqH3Mwaelce6sZxp6S0z0fg72Mmtkv+39
-         qBfobMU0R0AGzifPXLyqAMkZGWdTaOGGH4wbSvoCSba/zd8R1qEBU9gUCm4Qh+/SV62D
-         55wg==
+        d=gmail.com; s=20260707; t=1796650369; x=1797255169; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NVfJTJBa1F27lXOuAupevBYLuZzixUEbZKgG5+HfD74=;
+        b=odgWbiYvuqCmktszOf8sHxVIGCiyJak8lV8CftizamsdbEzxyX/MLBLl6WlogEBavn
+         CMDswx2KtKTd+z4DRVcbE2jaWGtTie2bqChsRi8yoiahFqYYpPCbAh0+L5DhxUGdLgLA
+         rY+f5Ioj8Xiu70K9P19ZSrExWJi82Lgp78q6VYkwJzQlPQfriWWyWUSQtq7c6QSQv0zR
+         Bu17aAI+AnliHRH9KAbxrNaG5JpNTYvjb6gUuMclwP0QShnynAgOPCnqkntel6xkr0Gg
+         9Z/4T6u96eNRNKXBtQzAaK2zyUNhkEeVszV0XFonXg9tMH2avws1C6cEAur5Mq0rS+Mz
+         JN6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650330; x=1797255130;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fhYPT+TS8E0Kn51gzaNEvv13nwuJW7uyXR/dCu5mn0g=;
-        b=CyuHylKLfxxuDEAAFkNGaXeve717lfPoLgv1528HDnG0QDjpg+CDFxiJ9cEH2LAEQw
-         nUarrYkRqgUp5pmhxlaKyPRnI8KrhCusVaQnNrUl/F9Vus5pUkYWp+UCdhWiBJTS8VHY
-         O4M9cYx6QC1qQHMXwSq99qdj4PXBNL7Kar6rWdS6iH3LNEJSUSzaL0eCtIQijgwcjzqY
-         hVW65XCYJtzxPDPFMU2VIuKOigZgnGzi2dgs3bXjapfYoKS+gEpbV065wyAwWmVQlCdH
-         QW8eC8QfrulY3EXR/Bw3xkS9NjIN6bW4Fu7BAf/9GU1U568rfxQ1UjohWdF6qKhNffSC
-         ayHQ==
-X-Forwarded-Encrypted: i=1; AL+hErECq7RKGdxcx1B0c5l7dx2TGBMIvYelTpsT+7LPXa7gmVYO+04HYJUQQip0DTxKDLa9YKMbsq4wqXIFtwY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIVrqvjkKUSCZEPeWnbjxmdA287MCJXmwmL0+d8YdC+t7WoCWX
-	twTL477S+GLAinxxdcSWCdU82AiH183tDM6JKltamWfDvwbYyy82qpjf
-X-Gm-Gg: AZFdTZeQ9dcukMK7sTXb6ApGlE2nfq2Qd7M8wCTCUPLoKfN/00nk6QrEQ737rKEBM3B
-	zhWIIl2KQ8elGs213AFaz5DYIC8seDW2CBF5sk/rMqXbP9RYo057Xr3gyu0fjmafSTx0Ptw9rdL
-	2qTpF0Rw58Oo6QOIylczR5kTc2cB8dvVSIH+eUgI5k6CfFXOaP1ZQo+bGbu3/2IRwOfMfqa2c9G
-	f/fA7d0XxVM7AXVR0SuGTYw1ph+ymEpZnWEYf+vyAMVAuuQT/g3AW6q5YZezSNSbla2ZLm/fENl
-	v5WpSrC1rJGATonm+u32j7BAgHkRr7AgNvZSgHYmCQDgS4WBAwEDKm6s64eAO55RU+/NxXd6aR3
-	XqM4yKvYVu4o14sRZUwx+SBUtl4e68wN1mHDZiGJnsh0ZQbnwms1EyXA3lpOpt28bKSUMjNDWfw
-	NDF3vl6sO4RQWbI4MAbjsELl327n/p7H0Y1AMWVcgfwERGC1ehwDbC3cySpmxGlFkipqJNSSNcp
-	WsTJMO8FhxBt/rbiqLxlxHVYVQl7KuT+6Mtg1l9a2z0ASaoEE1N4r5ZG7R8DHg8yE9khv1/Ksna
-	VQibJEgnGnyqLDUD+2+mRPgn1f72V9q4NaFQYnYqVTQbOEygV0pOHNRz7xHyDP8w3NljARJCFHS
-	0UOv5xzRi
-X-Received: by 2002:a05:651c:4207:b0:3ac:df51:9c2a with SMTP id 38308e7fff4ca-3b0045177cfmr18485301fa.25.1796650329927;
-        Mon, 07 Dec 2026 05:32:09 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b02561aab5sm9734601fa.19.2026.12.07.05.32.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 05:32:09 -0800 (PST)
-Message-ID: <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
-Date: Mon, 7 Dec 2026 15:32:08 +0200
+        d=1e100.net; s=20260707; t=1796650369; x=1797255169;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NVfJTJBa1F27lXOuAupevBYLuZzixUEbZKgG5+HfD74=;
+        b=rQTBNjnqAa1LkSzG9SUfSKmADvia6vyLyZeOV7q0UVmyW9DPvskwvAkXTaq1qM8lzv
+         ubzyyR5wBxGRJ3lnCTSr6FrTzWeKiCWVuLwPiCNdjxA9Z/vsqJncGtiWaffA5r1nfBIL
+         Mw+8zmmxJwUOe+uxOLuuxIXIrfXpHiMNmpPLUJGeTRnpLIe2A3zgVpbVaNPfIz6RARE4
+         OAxyPeK3ssH9Q6cLg68VWMNkjHg/IZYoYsPopQSiBS+Zp/JrYLeetp+z6KLXzGvGiFU6
+         77ffAOKEFyFXB/VAo9mdheStBSRnwna+ovbg/jDg6NBfSxoVZj6MwK5fAI3xndkdPWz9
+         C4Eg==
+X-Forwarded-Encrypted: i=1; AL+hErGpKKUb442W1X6lgp0oswBVv0LDZ1M6gd27Nh1u3venZgA/tAGRoYIW6mtEmtBrg40866Jv+lmeKjwx5ys=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkBiP3o02bG34NLSiqVexpJjwAI12S4EiI2/Z65TWMHdRDdGzK
+	35Zqdh4I7WIVU9aQNvU346LXAmiA4ai0LSoiJg4NN/o0VMzgOSxhwNr6iK6pwpe4nZalsGH4Ng/
+	9kiu+o+6PX6DncM7qqOgU+AfgspWByhg=
+X-Gm-Gg: AZFdTZcyk8oT88hxbYkGTCtMVl0TCDwkOAPMljXxptUstK7jsiK8oNYDBteZf5CmGsm
+	lpPwPQpsn0XDuBqEVs8RABCHhovSTtWJRHv3ApEDlqM5zDWvzyYDv+RqHe4Fh9/MR0odGcrMvPX
+	LHMoqkzAIY0m1lA8a1j+3CXHvAnL0AX18pjpgYKpzdgBBx876hNRxu+5ZakOAcyZa5RSac5fUvn
+	xkPhZD0FgFFDV6Y0TdAWIJp5iZriQzvxhfqGow72NreIYcwt3JCV0BbVhHSo9bVclsxVAGd/ypF
+	ghcWl480A7gDKApN5gDdKFkqbdHN84zbZDmySN22oApkbdoR4zvjP2Dr1Zcf4n+gmeK5bBkVQm+
+	xBqghZUnBJ63SS79fGWiKg26Zpt0QkF99VQ==
+X-Received: by 2002:a05:6512:2204:b0:5bf:d9c1:58d9 with SMTP id
+ 2adb3069b0e04-5c3861e4700mr2222912e87.23.1796650368941; Mon, 07 Dec 2026
+ 05:32:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,69 +104,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-To: Robert IJtsma <robertijtsma@gmail.com>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
- <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
- <axafvRaD8vIEnxzP@ashevche-desk.local>
- <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261203192550.1426401-1-jeff.roach0@gmail.com> <3bd9d837-8648-4b0a-be11-9e5e36327e7e@oss.qualcomm.com>
+In-Reply-To: <3bd9d837-8648-4b0a-be11-9e5e36327e7e@oss.qualcomm.com>
+From: Jeff Roach <jeff.roach0@gmail.com>
+Date: Mon, 7 Dec 2026 07:32:37 -0600
+X-Gm-Features: Aa3M54o_PxLWEK34FF_T3X1giE4yTDKTxFNu73AKAK8el2wv9p4cQKeGUCXkQrw
+Message-ID: <CAAnD8RZnakE-rraWdPWpT0kffp=MMYFSfQxwFh_+DrVTsBVy8w@mail.gmail.com>
+Subject: Re: [PATCH v6 0/2] arm64: dts: qcom: Add HP OmniBook X 16-cp1
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 07/12/2026 15:18, Robert IJtsma wrote:
-> On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
->>> +struct tcs3430_scale_spec {
->>> +	int max_scale_int;
->>> +	int max_scale_nano;
->>> +};
->>
->> Useless. Just use 2D int array directly.
-> 
-> Will do in v6.
-> 
->>> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
->>> +						     prev_time, val2,
->>> +						     &new_gain, &gain_in_range);
->>> +	if (ret)
->>> +		return ret;
->>> +	if (!gain_in_range)
->>> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
->>
->> Why is it not a problem? new_gain is still supplied below...
-> 
-> When the ideal gain needed to keep the scale constant at a longer
-> integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
-> sets gain_in_range = false and clamps new_gain to the minimum supported
-> hardware gain (1x) so the integration-time change still succeeds without
-> saturating. I'll add a brief comment and clarify the dev_dbg() message in
-> v6 (and move 'i' into the for-loop header in probe).
+On Mon, Dec 7, 2026 at 5:58=E2=80=AFAM Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+> > - Keep dr_mode =3D "host" on &usb_2, nothing sets a USB role on the USB=
+-A
+> >   port (not tested without it)
+>
+> Could you please test it given the line above you mentioned you have
+> a way to do so?
 
-I think you're using this API for the exact purpose it was written for. 
-I see this exactly same usage pattern in all drivers using it. I don't 
-think there is anything exceptional here. Hence, I am not sure it 
-warrants a comment. (Not against one though, assuming people see it 
-worthy. It's just a bit 'meh' to me, if we end up replicating the same 
-comment in all drivers using this API. Especially so, because it seems 
-to me this is the sole purpose it exists.)
+Tested: without dr_mode =3D "host" the USB-A port doesn't work. dwc3 comes =
+up
+with the role switch in device mode (usb_role for a000000 reads "device"),
+and a USB stick plugged into the port is never enumerated. Nothing on that
+port sets the role, so I'll keep dr_mode =3D "host" in v7.
 
-Yours,
-	-- Matti
-
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+Thanks,
+Jeff
