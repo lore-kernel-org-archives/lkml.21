@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683584;
-	b=hcC1igySM1PAz6ddehrPBuq96XfmnnRcQWx1KXvJ8G4gh+JAh5ok5VswvKKPEc5htknb
-	 bZdubbb5GIBdFttq047mIvk/c4QHZMBawaIwfLxvceS/OcuC2WeF9CQlDYz8Gr5jIRKfF
-	 pPO0HyDY/fOdkpu1JrQ86zf4i7zwu5DaJfmjCCWH27yHNpiiQiTk9T3ZDNk+MHETwsWR8
-	 QSILhdaYmva3I6Fo9mNZcV8eJ2Q9TZrarRZxydiIbKOA64iZGjNJoE5UwTaPNFt+5co2n
-	 cILpM1G2Krtp0bh8CD4XJr/PCU/irdzd1N5Mm2cNbFDHQ7UpR9oKF2r1pTf9VRdulSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683584;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=gPz/0NSqD6M3m/FVdJHCAOlNaZixUOOXIhtjCOLqNNQ=;
-	b=nhyc17MMRY1hfQQBokzrvaXPQ/J66cLsdz00ujJSBLX6cAwKlqqfn8N/4Q8fhJpXCbVT
-	 Y9/tZPa/oaCVnXrmUe4KZKVvea68uZQH22Vj248k4uCBMtPQk9w2eRxXJ6lqeFab9xwQ3
-	 4kT441MWpCnfhzZ84Jds181XrtSqPdExWDWwNeWRTMFy+/nB0+jK+HDqxrdE/EtncX3Vp
-	 v+ztMVIrs3y0sgxVV80Qq3F8ebmBgqhANSJF0Wv8ygxTwWhDrM8dMa1/sWg0NpfiXcfW8
-	 +a7Df7n8DYqUByI5RV9rLvCuI3qP9oCkc0b50Nwdac82Uayw2pGvmxtAy1pjkBufLOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sg1jNUir;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796683648;
+	b=WB+vedC0SJs7ndrjFEGtf/PJ47wo15tBR6TgoeaOSp2JFGEuKZb+k3f6PaMurDXr9N5u
+	 E8dLqeBjCxmYr/SIwOLY7hnTkDDwY7bxpTAVuuuzmTOEeMbGkfv28tDFJaM4aeVFDtS62
+	 QtYs3zFlKkYtj/jlu/IO6Osmd2LwVfk2yW4OVvgmGtlP20AwRV03ERc9mSmpDR88Yd93S
+	 RYgkSUazQbDuwcS3Dyg/zclGsDvEe1+pMDMus3qr5T0kPQ4kBPNApfVxX/LNpCjxyTP+g
+	 jAypbOUDsX0u8/x6imEn60bYn4UkYmzTOyLZaInrKIktF47R+I/jxZkcUBu7s95WSJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683648;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+	b=b8CZQ3H6ELGERKgViNka2T3kP1fE7j/ZtIFM70hylcTk0rkCaR2sXtv/TCDBAAoBbhDN
+	 ZjZG8I9kIrcslpZFxKpuHCdHX63E0TZcGQqNfd+w+KxgTZpA+kcugIBE2nkam8uZUvrdA
+	 DrVAYZ6lkcvD/H4JJifC0PLbEUe21zw6e0H+koQO2eBJ+RAlgmAWAeWIURLln2hC7zRKt
+	 Qt++hr/atB7U5c9zd5ajWy8j9St7wbauLKaOjdza9G0fHoBkHJXePTkS28y5L7PkruAUt
+	 5DV/R2CQ+9JCw4GodUTlB7HzhTeAAedcQX7IuL312D+tHXfIyNsBWU13hg8w/uEY9pg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8GExhpu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCE3606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:46:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CCE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACFD606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ACFD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sg1jNUir
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8GExhpu
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so4837344a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:47:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796683647; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SRR/pNOX2ljecUJg5y3irI9MTjG2lFKINGBbwQfMIQlAAJbodKt5hRHPvwArM6eVbj
+         3y4XCAJiGuZMZ0OF8Ljlyaj8EjHbfkjEmnnlSDCPCKPd9FJ9J5/5uyVgXShcis5t9Ikb
+         IfHBedpG0R76/4VVpVG99pSl3OW3XsHhSHUY+fPAW21fc2MysZZ7q1Mw4/VG/Q4wI6Oe
+         v8nPhwNndtcOpetDazOPfvgk1U4Rr5gntZCzM0JEQZwXpyJWfSfn1/IMIOS6Wiun2MYK
+         1Gcp7RsCK894PFmwEP1aGhk4nSORB3OBRy8GICzEhfSGK0iz0jrPlWWabP4W7Znkngfd
+         HeWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+        fh=r/WIBVNNq+7APlqgjd+rFiB4B7kjq/0E+xtovkV1KvE=;
+        b=ZwEmtNpj+YPV7yagvPJhyYdHuIPlngw2xfYVNWnuxXMkrUd7JrZZN2m3kg3DGKGB6e
+         L6jOYPAiAjnUL6dgtt0jmiuBy5yLj6JOiHRIGiI4Cs530WMiXYi/EREwbmYT8KDqtZL0
+         n6sEmFXcQxxGhJoba0GFsA+BfJj0rKY81d3zvU9QzBRUqB1pFQdf5MtHbOwecVC0IOh6
+         8h19NzPyOH9+sSxdDk7TU28Bx840sFTj1PFhV82k7MPiuywSvFrAI4UFCjjT3yPkQrW3
+         gYxmfrY6pO69NF3sxihCNVhpyUYpTXibtfrUn+5fPQCqn0cbx+sSSKd7GgDENsBwBLSk
+         iUWQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796683584; x=1828219584;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=gPz/0NSqD6M3m/FVdJHCAOlNaZixUOOXIhtjCOLqNNQ=;
-  b=Sg1jNUirH4A25hhzZ4SofCSXSM92vTO2qlgsNrci/nQjKlor+9JD1zwu
-   R17u8nk7Fc2Cr0LZpoeqrx3/0PV2YxWsuPoqvSzZ2/JDiI79aftL5nJP/
-   EpqQYy5tUMlrkt0PZlHwOBlOwxfWMfKVjwi1ImoFUdOBWYczdEfTieapX
-   2+vmxJQAhrQLiikrF2Juzh8mK+w/wyljVqA074+Y2zX7wjvdKmJ/ZCan2
-   CQ5jrwYuTpifDJlE+ya0v+q+00Iyij9sXSCYQaPj3M2FxEjmEAMBOLAae
-   WDMeoUMe3CHcAJulG8eKpuA3aBI/ciEsVKrvVUjYRUczRtK8ym4eyUpbw
-   g==;
-X-CSE-ConnectionGUID: /tL4FHmDRNO3Dou1wtmmFg==
-X-CSE-MsgGUID: gZgts1cpQHOi1u7F13U5xg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5528926"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5528926"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:46:24 -0800
-X-CSE-ConnectionGUID: 9DUXB8CKQaytZmTd/7sXwQ==
-X-CSE-MsgGUID: BBHluZnyQyOwiFraLahZOw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15067328"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa003.fm.intel.com with ESMTP; 07 Dec 2026 14:46:22 -0800
-Received: from black.igk.intel.com (localhost [IPv6:::1])
-	by black.igk.intel.com (Postfix) with ESMTP id A0E1F93;
-	Mon, 07 Dec 2026 23:46:20 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Andy Shevchenko <andy@kernel.org>, Willy Tarreau <willy@haproxy.com>, 
- Ksenija Stanojevic <ksenija.stanojevic@gmail.com>, 
- Ian Rogers <irogers@google.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261207203004.1294373-1-irogers@google.com>
-References: <20261207203004.1294373-1-irogers@google.com>
-Subject: Re: [PATCH v2 0/2] auxdisplay: Set missing .owner = THIS_MODULE in
- miscdevice fops
-Message-Id: <179668358064.4126528.16055362983530160749.b4-ty@b4>
-Date: Mon, 07 Dec 2026 23:46:20 +0100
+        d=gmail.com; s=20260707; t=1796683647; x=1797288447; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+        b=C8GExhpuzGNuuN3jsUmRmzr8V0UiN7J9FXMDodwGyctiRX9oEamGEV8lu88GBx7MLW
+         6lZwpEYfBpGV5exAf2Di5Uw+ycfwalr2Pb/l2HngrV7A/dt0vWAmucp3od24jHpOx0ts
+         oYbpoEsa1U/YsUPbklFYPDqhgmD1CMQP1SRypzw0pxZdhz/30GOrPSCHBujHE3uUOCPi
+         To3JhmNvD/6EV0g61Fh+9vke7Xr7UvPdb4FxoZUP5AG0906IXba0kHbdFmeYQ9jzsCtS
+         yXS2qAYm8bPB3jGSYUmVEiYYuq416WLh/+/vLdPfk0JOPUFsbcTfmVaxShhnJ8tkzvYZ
+         YSMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796683647; x=1797288447;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+        b=cx1lbIFTG9gQYB+55dixSt3087rzJjLsCOzrJGkJbsLwv3mW81fQayZXkh5O8MPHFw
+         VM5EqAi9PNgbGsdsG9Geon9wFxBpvvAm5N92bEXJNhbtB00cxEMHIwwks7pDoczhr07c
+         vEfY3WWSk2JDgJw19We8Lt1gG+5vH+NahNKwdUBg4k0l2i7GNk8Mlz48IiBVd71T5SVA
+         y7ZO4Kux+IoW+K9ETumqgO06PBmL0KFKw4t5Oyf0xKaXkg4Xe6Y5eiIzTaTSF2VSKYUc
+         4m9kZr61MOepTdWF2fzKDBuUOGcjTU2OndV92KOywNTFPO+YOJiT/huqYiUGeFYYcXQE
+         rvsg==
+X-Forwarded-Encrypted: i=1; AL+hErErkpZ2YzILlt5mhI8teWQASardnrTwwwuLBfXTx3iHAInJWXWwi66LEypDD7RwUuh29UW4sUcRaGblbuk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCA/uXE1B3jS9FcELg7rK4fBKvWE5iDaLZslX/dIF8+hLjmBSr
+	HIupulIy9vfzASl1qnfJp3WI2g1jg0d6eyI9X3ZEq5os1JsIcBWoVgKdLRt5M/mj9QepkH8UIsM
+	9wkSByiwQHv1Mgax/IuWshZ/46RtMTXE=
+X-Gm-Gg: AZFdTZfghiCD0yuu1lsQ1yrrFa30CgYfcEScIK59sl1SpHR78mdm3YCTzWTNZCaaPEQ
+	2lL6SSwCOw6WPVxACNP9jbszgVsF5uuMTAFPyZMyUD0Q9NqoKFUYJmMfUEo3hibASJjOT/uT/wL
+	gGKB+moB0Lli3hYSNszygHk47Gj/iNmb4gUsvNKqy1xzfJqtTGenuyPsYlaNsCVSzV+cptlFq7F
+	Dl/GHyYsrKENUFvc9TMwVBgFXWUvr1NRCq2iUyceQpZwSbW90/uqR7r1qvjO7N4ah52CLv4ci1b
+	qPDx/Et/Bv7XhGXeAtvi/kS/xa06W/UBXHjA3DPxdSkdqmb2nU2YNYmkHoXNge+VOI9Msx8Vjkq
+	PFOJRpEeSHCKhIi4F74d0QNhrbgrAP8atAwo7FpNEKYHpgwapPw==
+X-Received: by 2002:a05:6402:c9e5:b0:6ba:1f45:324b with SMTP id
+ 4fb4d7f45d1cf-6bcc1f45817mr5495704a12.40.1796683646516; Mon, 07 Dec 2026
+ 14:47:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,36 +104,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+References: <20261204233611.3062683-1-gutoohk@gmail.com> <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
+ <2d97d45420c745268ecf7cfa9e5134f0@realtek.com> <179655146360.146859.3058429763273768275@linux.dev>
+In-Reply-To: <179655146360.146859.3058429763273768275@linux.dev>
+From: Augusto Carneiro <gutoohk@gmail.com>
+Date: Mon, 7 Dec 2026 19:47:14 -0300
+X-Gm-Features: Aa3M54rMWHlc6J_bg2vabg6f_dkQbTRTcSDeYVyhwNEkkLbC-Evf4lJT8iiVK6g
+Message-ID: <CAJU9-AodOEGp+h36ZfO0=qkd8Q8wH4GLUy7EgnMTG4J-+RyjKA@mail.gmail.com>
+Subject: Re: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Luka, Ping-Ke,
 
-On Mon, 07 Dec 2026 12:30:02 -0800, Ian Rogers wrote:
-> Set missing .owner = THIS_MODULE in the miscdevice file_operations for
-> panel (/dev/keypad) and charlcd (/dev/lcd) so both modules stay pinned
-> while open.
-> 
-> Found while auditing .owner fields for the __must_init effort queued in
-> driver-core-next for v7.5-rc1 [1]. An AI coding assistant helped audit
-> call sites and Fixes commits; build-tested as modules with LLVM=1
-> (x86_64 allmodconfig) and checkpatch --strict, not runtime-tested on
-> hardware.
-> 
-> [...]
+Thanks for the reviews.
 
-Applied, thanks!
+On Sun, Dec 6, 2026 at 7:04 AM Luka Gejak <luka.gejak@linux.dev> wrote:
+> Augusto, could you check the board name on your laptop?
+>
+>         cat /sys/class/dmi/id/board_name
 
-[1/2] auxdisplay: panel: Set .owner = THIS_MODULE in keypad_fops
-      commit: a42a6e2c5e3790c671af617aaf148540f2cef62a
-[2/2] auxdisplay: charlcd: Set .owner = THIS_MODULE in charlcd_fops
-      commit: e2ae14138c7747a16bfb4be7485182f4c951e32f
+It's 881B as well.
+
+On the ASPM question, I compared on 7.2.11 without the quirk:
+
+ - default settings: about 288 "failed to leave lps state" messages
+   per hour (about 19,000 in 24 hours)
+ - only rtw88_core.disable_lps_deep=3Dy, ASPM left enabled: none in
+   60 minutes of active use
+
+I was on a video call for most of that hour. I didn't hear the
+dropouts I had before, but I did still hear some minor audio
+artifacts. They got worse when I switched window manager workspaces,
+so they look CPU/scheduling related rather than Wi-Fi related.
+
+So the ASPM bit doesn't seem needed. I'll send a v2 that disables only
+deep LPS and also matches DMI_BOARD_NAME "881B".
 
 Best regards,
--- 
-With Best Regards,
-Andy Shevchenko
+Augusto
 
 
-
-
+On Sun, Dec 6, 2026 at 7:04=E2=80=AFAM Luka Gejak <luka.gejak@linux.dev> wr=
+ote:
+>
+> Hi Ping-Ke,
+>
+> On December 6, 2026 2:36:34 AM GMT+00:00, Ping-Ke Shih
+> <pkshih@realtek.com> wrote:
+>
+> > I don't lean to list SKU or not, but the same product with different SK=
+U
+> > might be existing the same problem. For normal users, I guess they don'=
+t
+> > have data to know about this.
+>
+> I agree a SKU match could miss other affected machines. The product
+> name appears on 881C [1] as well as on 881B, where Fedora has a report
+> of a deep LPS exit timeout [2].
+>
+> Augusto, could you check the board name on your laptop?
+>
+>         cat /sys/class/dmi/id/board_name
+>
+> If yours is also 881B, I think we can add DMI_BOARD_NAME to the product
+> match and cover other SKUs using that board.
+>
+> [1] https://browser.geekbench.com/v6/cpu/2934971
+> [2] https://retrace.fedoraproject.org/faf/reports/1296215/
+>
+> Best regards,
+> Luka Gejak
