@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796653816;
-	b=C3iQ947DixKOVxhXxZvwnGzRdwb+YEHYbqi33QeX0MH+Yk84FyT/UN0hY00Jm++KMSA0
-	 ARxji5GZsVrPlcmeanXjEi5y9LuyyJDTeyr9CY7or29LMEeEQxNswelZrGpBf3zxn8Lu0
-	 Mn21BpwLGiPAabSb+bstfxVx9WG2+nMMZq+4YuocZZetmVNHXHpdyGFYuL+Jj0CQ638rV
-	 tQwvBLFAmLUSUs3oFSf8s+2s7a1sEcRsQjrKjt+J9TeU3carhUVbjc6RKiINUZ01/v/r1
-	 3T+Oiaq/AbB1yrbcV/wL1l8bYutwSl2Sk1zKB+O7Kd3KcbjcfChYnipQ22j9LFnEscQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653816;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sw7tmPB+Mgm72m4zu3R+/MBOcbWH69crfHBau1gY6lc=;
-	b=jtVLUp2Qn1LcotFxjtmDqKKYk97DJGiKwwSufgTURFbdUmwH7fWFp4kEHYqn9zb/AEpi
-	 mf+6bDxhfGMrfSHyn+WJEcKRCf3ZzmGyXHbXsgJJkYcZ7SDfjDw7Spwsx+lPvbRPI7Xp6
-	 K1qrOzrtBFSfRSvdaLzIngj+oB6G5id/B0tuK7nMbBJ7zU6lT4+xeVj+7VSMGfuL606KV
-	 xg1CXa0qguS4PMWhFbyf+VuZJQkodoxl2Sy0qOeEASKPu1GGuVeER76FdrSJiRu0nbvcC
-	 mcNuQzyuvCUjySnpE59XYs/FSTfdPQMIeHVNEGT/HzP4m70wIqzrGdhC0OPUgMYPZ6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uUTokVaH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.25
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010025.outbound.protection.outlook.com [52.101.46.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796653825;
+	b=08IDQHlcVSMNsOwQ1FcNdKWMWUWqEi/mdYOtvDcFmvqmqlFS/QDvJ8la3LcCBeGipqQm
+	 /Kj339k0lWDEydyboHFgfv6xwaC286ZDP+5EN2iIupWNPUIFGR+uwHsIQX4YFPee1VnBS
+	 jkqn1++bPWKx9kgVVcjtahSVZ/LK9CmXl98J4fZU9jKQlgR3H2h5SRP0xhxFdx9Ywimu2
+	 pn8wljr07MAlsoXakTPYPdl3V2pdlEeJoZTFjj2/mkmPV2bX7OEDTRay2irgI4YLNI9zI
+	 lb8ddGzM3GEA0XCITle3+pcuqn5fV3FKNZJyEQ8iWO4wya5p8e9vX352J7RPFGgZRrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Fr0t/m0NFxRDbeKODoJXGHpEeRQObVVr7a0GpYUVhJ8=;
+	b=PthdBuihkmRZdN7ySu9aihEIu5C0tHjD5WBTGWuurooxoJp+D0GupmyUQIeaAO/eLW2d
+	 ydW18lDQAalTO6GW1NkovipuRK1++VFlM4v5VTgVgr6NzRW4fpVwW/ONIcWgejfIsDlsn
+	 CD47di/1iwKv2lgFvrKNzYCS+EwdgjA/a8xlKnA2WyqpHW66CfC41RDkaIy3chiYtueGC
+	 d1lpeLBRdRlQXSl+nBM/ABXYcSALyMJIKFyCM9dcW44O/mjDpUuOjDPrnpAwsNVxUK3sc
+	 FLB0MWzBh9l/e0GGQE9yZePKqCFA1plF8Lu86enoYMwg1DrsZuU05U9Kv7wq47xXEPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=PUZNzEXa;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B69A606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:30:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B69A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E596606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E596606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uUTokVaH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WzOW5uxUcru8+D+oWKKG+fQHMGJPKpn5oVnfOUF8whmsgkmcFoi4edxWvJlrfGEhdSbDNHa8wjOXigMb3ddC27x/visDbA/PH4kJ114nQV8x1kzMj+wbF6gcAUigH1zoZJfrkYcU5o9ufsWaLof4JCLDLdHFNb7ESab/t7WSoSNuBBHhbzkJyOTnH9Y5K1jy38F7jdsg2TsqwZgpUxHffnmojxGIJrlNf1mkTBRxWroKEx6PQ7u6P1GMiig0V6mpXDIe/xMOuvnWouSNWutlvGQDBoTOM6/9Ot2i5gdNKR/bVV9xL6G2dvVAbv+EIuxCllogUHrvn7LzOvXVCu1svw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sw7tmPB+Mgm72m4zu3R+/MBOcbWH69crfHBau1gY6lc=;
- b=ifrwu8zsTh+SXGVdWfZ2Q44MvRtg6rRnToCjjC6fNHcSzfXyAyr+mUXTiXI+HDzETtOf1aRzSLb5Th16Ajxq7Wp1zMb7f1E7gZ115ZMzZO/TwltLg/jV/mNbkFQ5Wghfir+a24Zz85aayfPr1rTb59+cRI0fGrLq6lajK2OJ3B9yfM4DoqW2/1Z4wTZKo1n7I36v9XD63FE2P5WS26QYXDVIWFZrBibnSLCzw8VbdQ6en+FRNshCLwkhrbdUs9OXOCq5rUSp0ABDULIw+6e/+ss8jUrLCZOKGdm7HVnCiOUxuhhmJuihMToqgqTdR503ZOTES2ZXh0I92I2my0YlSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sw7tmPB+Mgm72m4zu3R+/MBOcbWH69crfHBau1gY6lc=;
- b=uUTokVaHIZIZLp0Qsg4J0w/FbsYywWmkguBfdDP9LWDsQxt17zSgsSp4TIDIKM+/mpNOGCxxLwgiwGFISfgfdK8sE0PBwsYwP+53Vi60ab43ODsAzDWQi2+gw6WJ1JY/PNq/i0fj4VQ0V2DmTW4ijizaSBLepWVrWlh48zrb+vc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- PH7PR12MB7841.namprd12.prod.outlook.com (2603:10b6:510:273::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:30:03 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 14:30:01 +0000
-Message-ID: <793bc3f7-3176-4978-a4d2-06e445b273d0@amd.com>
-Date: Mon, 7 Dec 2026 08:29:58 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/amd_node: Do not check the value after a failed SMN
- read
-Content-Language: en-US
-To: Shankar S <sankara1626@gmail.com>, Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>,
- linux-kernel@vger.kernel.org
-References: <20261207114753.1203617-1-sankara1626@gmail.com>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <20261207114753.1203617-1-sankara1626@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CH0P221CA0019.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:610:11c::8) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=PUZNzEXa
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f1d18fbb98so20805045ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:30:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796653825; x=1797258625; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fr0t/m0NFxRDbeKODoJXGHpEeRQObVVr7a0GpYUVhJ8=;
+        b=PUZNzEXa9D5NyZLLiSIXww2tyucYhyX9M337wBB/RNEeVZpKYNdLe0+LprPXQJlGW2
+         GA0bsoej4muBvfIaaBgIMmdPQombOHB+yIXYCDu3UoZYW6ZHcaSBjCOLtZve49veX2Xk
+         G2M+UaZVq1s88PN0s8d8npBGL25K2WIQYqpAM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653825; x=1797258625;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fr0t/m0NFxRDbeKODoJXGHpEeRQObVVr7a0GpYUVhJ8=;
+        b=seCf6YI0vapDJko//SihXOnDIx6Gpfm+afXcv/fzqqH8Ks0PqLTX9lXJNL68ZLui2j
+         ppOsynsiRmS2kilLMcOVR2aiUudG9d3GGW/41fWfjFfjS7QgpUU+vhBphTnG08o94oIv
+         eJPabuureUnMiKmAUFnlLqCD6VCtFIPPoc+eQuPzYmF7B28eeClEzAdFa9erOdxdTZhC
+         +Y0mAbdV5ZObVutpS8vf5pNV/II5/hzjAjjRtnyNAXyOzU5ioMxcNUygMihQFzEAcs2f
+         ZBK/Ar198i+e67h4GV71VlNm0Ca6z+cpDb6eJoBI/vPgM5OAKYvRqn2/T1JVV/aIdQy/
+         0hKg==
+X-Gm-Message-State: AB4q+uFY145WS1wmVaNNF1qr9zlIgs9sbn0suw3npgYQXLdtljfSJRXB
+	OBpu7OnA0/k4BRRyXoQ8itkS0nG9PkVeCdgxNdZQ0yQw8saPLetwccBDajQAR9dbaP9ASWPeJbO
+	t0PDh5bo=
+X-Gm-Gg: AZFdTZfsCt1d9BNkuU9t5Y0X6I2gzSjlHSJUFWXR6m29zg+5QcN2rp8zyEwj+5CCSPz
+	+Zpaaa7a9GfK4RJ09zQydOZbabhj32SAM37owOkfQV3F27csfk/Tw8Rn252serKQasjLpvugp/u
+	h/BX9zovRD61nV6PLM7cmv8p5ws/10z7XFDPTi44ZATYk78wTjKCDJuFAKeVrXC21ttybgCR3B4
+	Pn/SjTZC5itvTFGVomayIsW+nmujqmVu4rA3SjGt3D4JY5S8OJY2csZdvpyh4N0ADXpBeY6B680
+	lg9/dnbrhpCumKoPEmTefRiaYNvflQfIr/AOX6M/ZSFeRFx1pcoqcjNF8bPSYaApNjPT4vKDQIE
+	/lNShcqyAxVmeu8onQwKXYCHfMurzRJgQ/v84J9+gjol7EpundOmUxOmjneC7pt34qtpguYQUEC
+	rYXcQ6XTzr378xlPkKNmO0aoSrSPLP5xDMFhhRIY0Mxz6A3uTZOF7RzAL8/yJ/69XUk2vZQou1t
+	JpN4JMSVs0kkztgzyLN52+27H1pIH3jsvqAB7t0zKbh1Y9VVg6Y0moPOQXe1yIDwY60WjVie8By
+	ooFqo0x0GF2egRFslqcxS/BEJRFzpj3Z97MfeEnwu5dpR4NqI54byPUy44tpfo5CuaVsYrwI+gG
+	2y2+s3JNl8+5PkMJ6FhhHgYYV70KpLhW+Ttum8jgaKDM7M/p0jqkgE+1pNEu7UBCW
+X-Received: by 2002:a17:90b:394c:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3b5e0554149mr10523955a91.5.1796653824582;
+        Mon, 07 Dec 2026 06:30:24 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm17311374a91.16.2026.12.07.06.30.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:30:24 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	ntfs3@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] fs/ntfs3: stop ni_query_ads() at a short copy to user space
+Date: Mon,  7 Dec 2026 20:00:19 +0530
+Message-Id: <20261207143019.2691260-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,113 +92,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|PH7PR12MB7841:EE_
-X-MS-Office365-Filtering-Correlation-Id: acd46275-c2d8-4a9f-f89a-08df546e9385
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|10067099003|261028144727099003|56012099006|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	L6W1qos9VOGWlynqlnIuyMWyEXHkbpQHuwsbIi+UaXUylP49ESgBX7Lj35FP5EW4dlFsoxe/F8qyAFXlaqJctP44USyRlWq+Ka2lUI4UJMP/SztF2a5wob7XHj5Zg4XeUVOesD5pg/0ZNdYRxAqWVaVd+OzcmPU7X7V0ljpR4nC1As2sTC7Cjzx4Cfw12pjZILetWIod01d2bRSgiSj5MQ5Qd33rlCMP3Favv8ZsWe6sOWNOhx/O7FN7yBr7lN2md755UUw97tR7D6nhP3Tr08vVkjSTigYltXkjw68x0A+WHCzmuU2GcXiAArEHbv7RfBoQs66rFnErajAOWLOGanlXWArJ1qpeaZdL8LG3Mk8TSF1kxbQD7zEreiJTaiw4teV+bvuV6Ri1g8AHQ2gFa1GlKHYgu7zb6wXE0x3t9Z8+p5jFeIoe4JqRMxOJVgSYMzByYFJSUIcCErRuKvXkbghNm/5uUdRF4B0YtPLMGKg0wXCOJzPuYVo3SHTnmcwu6XZyB2Kxl5HiT28153gHcgnFNHpg5t91NnKGSU+igh51hNpz/sz3Nv8LMCp8TTXs7vd5zltdC0uyuIIcTXvOaIeuwoxQGT51laCnYOZXqf+b4i2HbYKrF5aVWLn1wEKvcd1es8oXIXA660VTZZvusZAKEkvzK80cFi/g0xr1kmI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NFBWQm1kMmxudmp1R1ZjLzhHN1l6aFZzd0o2MXNwQ3pQOHB3eVdWRzFiczhK?=
- =?utf-8?B?cFRpSWVPb0w3WU11RmZzcmVGekswbkZWMXl3L1U3OWtkck9XbDd5RWJrQ1JD?=
- =?utf-8?B?Nk13N3pjWXVVNk1YZ1kwYm9kVjRWZEluS3JQS1FPTTQ1cEIyMEZmSG5raGhw?=
- =?utf-8?B?SUhlNThsVndTL256SlkwRU1hWFRjRVA2VHp4SXBPM3k0RjFVc21LSEV5dDQx?=
- =?utf-8?B?NFhMQXRJc3ltNTFjTFVObWI2bGxaOVJJYk4rcEpOcTVnZzVld2RWZzExdzNN?=
- =?utf-8?B?YUkweDRBZkgvTkdFWitCS05zcnF3UmZBUzFwMlM0TTNXRmZldVN6S1N4QWg5?=
- =?utf-8?B?TlFFSkIxQUZPZ24ySjhxY3hIOENnVTlIbWNCZTVDb3liTjdZNmFuamt0QmJ6?=
- =?utf-8?B?K2Yzd1pUa2g1WlhlVmVqaThIWWF5bi8zVFJZKzQ0THpocEErWTdUSEw4d3hs?=
- =?utf-8?B?WkxiR1RPRXdOVUxUZWczRkt0NjZSdGpwZnloZmlkQlRMUnZkS1RpWGpoYjlz?=
- =?utf-8?B?U2xiZVdIbVY0RTNIa1IrVVVoai9aSFFXZFZXL2U4QnA5d0xJT2pYdnlDVFJC?=
- =?utf-8?B?SW9YOXhvNjlWNU8rV3BXTjdrbFVXVml3azlhemdqZE9NKy9mYTdCckw1eVVV?=
- =?utf-8?B?d25WSkQ0U2s0RmpoMnM4VzV1cnNyeUVhR0EwU1AreVEvVFFPRWhieStSWk5y?=
- =?utf-8?B?UlVoSlBZMHNJZTI1U0crbnNPSjdZNklKMFNCMWxOTkNjK2Z3ZzRDL1BPcGY3?=
- =?utf-8?B?TWJ6cG9QM1p6UXV2R0YwcXlnaWw2TGp5emR5Z0VWZGpWRUtEZmJmSHR5QlpD?=
- =?utf-8?B?MUdyMmdoVDRsQUtXTlpxWjBYSHVtNTJ6WUs4aGVEaERJbHBoeGM4VlJQcHh5?=
- =?utf-8?B?ZnV2R0Ziem1ERjZLR3ozakRYdjB3K0dTd1RHOXovN21pSDRIa3c2MmpING45?=
- =?utf-8?B?YkJOZ1BwYmMrQk90cEEzWnpPTU8vdEk1ZVgxOW01aERqamkzWFFSRVFEOHcr?=
- =?utf-8?B?UUkyRkVzdXlaOWU1VkhoRHNHK29UTCt5NWRHM2ZNUlRac0FUNk8vZjYwOGEz?=
- =?utf-8?B?WVRCWWtxZXBuWDVXM3FaYTBoL2E2OE9xY0tVTCt5MFVkZHg4MkJGTHQ4OWlG?=
- =?utf-8?B?OEh3TVljY05uQzRpYnJ3T2RGWS9XbTBVanpWaUlERndhelV5M1ZVRjBicHFK?=
- =?utf-8?B?VjJRdlJSV2tXWThlSGwxUWtXNGdvTnBIL0RCaURkQ3ZOTDltUzQ1WWp5WkJT?=
- =?utf-8?B?QTliZnhDUDNTNUk3LzNESWZLalZqSlN6YVBjSXRsWndRb3dHdzJEV25EZ0pt?=
- =?utf-8?B?Q0ZJRktsRk5DWkR6RWdTTW16d0tobWNQcmVJcmVQZ0ZNZ2wrV3VNZlorQ2ww?=
- =?utf-8?B?ZWpabVU5MFQzWDYxQWl2VmhqL2k0c2swVUhwODJNZG9CcU9LNWQwZml0M241?=
- =?utf-8?B?ZEUrNE9OZmhQZlJQUjNDUXFnTVlUS3NCQkZSSnFiZmdpV2ZBclhQc1YwL003?=
- =?utf-8?B?d1ZpcjRUTnVzdFhXWmtHYmhGMHBZYWVoTkFEcXhPczd3MmVrU014MWRueGtr?=
- =?utf-8?B?cFkvRmgwS3dhUFRFaHlveEU3MjE4S3U5anV2SFlVakQyL1dlVjhHVE9SNDVy?=
- =?utf-8?B?dzY4YzM0KzVZMnFUWTRTbDhhMzlOZC9EcVRjenhneFFRTWJYdGU4WDNaQi9j?=
- =?utf-8?B?cVA5bXl4Yk5XTVdNcnd1ZjYrOXRtWHBUbi9oNXM4Snl1cWt6QVFGdjRBZEdC?=
- =?utf-8?B?NG1CYVRQaXE1aEN3bk5GZ092SDVYTUIvU0tiOTcyaWwvZFVUV0ZKd2FVbnNw?=
- =?utf-8?B?UStkekcwc1kzb1ZnWWdaVTF5RXVNa05RQ203NVg3ajI5SCs0N0RvMUpMcG1Z?=
- =?utf-8?B?RHVKcTZ0ODRYS090bDY3MDkySXpzK2JyMitxRFpYeG0zdHYzT0RGbkFIeFpS?=
- =?utf-8?B?SlYxM3BqdXFESUw0MGR0U05JeUNsQzltT2xDc3A5Z0U0Q3E1aHBjaURzL0VM?=
- =?utf-8?B?TnBrQjkwQWdWQXc1dENFOFUycjJ6czNvbkx4YXZ1UVR5bkJ5d1ozSEprdmFM?=
- =?utf-8?B?V1g0ZUxFNGFVWVFhQ0oycHJUT3NtcUdLTHVPRTVrejM3ME14bWFQNG9yS05l?=
- =?utf-8?B?Z2c3Rm9mVi83MDdhQnd2TkQ1TWdTU2ZjblR4NmVQbGFPcTlxb3RGcUlqQUh6?=
- =?utf-8?B?Nm1VWkFNOVBoQ0lzTVlFaXRDa0toZ0ppa0VnUU5kWnJKWXVoWU80TVZwNHBS?=
- =?utf-8?B?N3dSc3F0LzFvQ2Rla3Q0NW1OOWsrZXVQbitQQzVlbTdFUUluMFdnWGk1K3RD?=
- =?utf-8?Q?4mAuyYt0mkE7nPMMKl?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: acd46275-c2d8-4a9f-f89a-08df546e9385
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:30:01.0129
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Bs8w9skKb3S5ru4usMCAcJnX1vTfivPZ1Ckm9NGohZCUmTMg1ix/qqS0hKNcmJyVjrAbTJCDwVbO/5r4IQ0tuA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7841
+Content-Transfer-Encoding: 8bit
 
+Reading "file:query_streams" returns the names of the file's streams
+through ni_query_ads().  When copy_to_iter() copies less than asked,
+because the user buffer faults, the loop still advances vbo by the
+whole name while *pos moves only by what was copied.  For the next
+stream off = *pos - vbo is negative, and the name is copied from before
+the start of buf.  No crafted image is needed: a read(2) of
+file:query_streams into a buffer that faults part way, on a file with
+two streams, does it:
 
+  BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x292/0xf10
+  Read of size 74 at addr ffff888022bb5ffd by task h/9449
+   _copy_to_iter (lib/iov_iter.c:197)
+   ni_query_ads (include/linux/uio.h:228 fs/ntfs3/frecord.c:3438)
+   ntfs_file_read_iter (fs/ntfs3/file.c:851)
+   vfs_read (fs/read_write.c:554)
+   ksys_read (fs/read_write.c:696)
 
-On 12/7/26 05:47, Shankar S wrote:
-> amd_smn_read() tests PCI_POSSIBLE_ERROR(*value) unconditionally after
-> __amd_smn_rw(). If __amd_smn_rw() failed before reading the register
-> (invalid node, SMN not initialized, or a failed index write), *value was
-> never written, so the check looks at whatever the caller left in it.
-> 
-> For a caller with an uninitialized variable, such as smn_value_show(),
-> this reads uninitialized memory and, if the stale contents look like a
-> PCI error response, replaces the original error code with -ENODEV.
-> 
-> Only check the value when the access succeeded, and return a zeroed value
-> on any error.
-> 
-> In-tree callers check the return value before using the result, so no
-> functional change is expected.
+There 2 of the 5 bytes of "aaaa\n" were copied, so the next copy
+started 3 bytes before buf.  With hardened_usercopy=1 the same read
+hits the BUG() in usercopy_abort() instead.
 
-Why would there be an expectation caller can use the pointer data if an 
-error was returned?
+Stop at a short copy and return what was copied, or -EFAULT if
+nothing was, as other read paths do.
 
-> 
-> Signed-off-by: Shankar S <sankara1626@gmail.com>
-> ---
->   arch/x86/kernel/amd_node.c | 5 +++--
->   1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/kernel/amd_node.c b/arch/x86/kernel/amd_node.c
-> index b7926ba361..feb86c03e3 100644
-> --- a/arch/x86/kernel/amd_node.c
-> +++ b/arch/x86/kernel/amd_node.c
-> @@ -120,10 +120,11 @@ int __must_check amd_smn_read(u16 node, u32 address, u32 *value)
->   {
->   	int err = __amd_smn_rw(SMN_INDEX_OFFSET, SMN_DATA_OFFSET, node, address, value, false);
->   
-> -	if (PCI_POSSIBLE_ERROR(*value)) {
-> +	if (!err && PCI_POSSIBLE_ERROR(*value))
->   		err = -ENODEV;
-> +
-> +	if (err)
->   		*value = 0;
-> -	}
->   
->   	return err;
->   }
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN on d70570cf8003 (fs/ntfs3 identical to mainline
+c3500c5ef648; the patch also applies to next-20261204): the read above
+reported 15 of 15 times before, 0 of 15 after.  A read into a buffer
+that faults at its first byte now returns -EFAULT instead of 0; a read
+into a normal buffer returns the same list.  Reproducer available on
+request.
+
+ fs/ntfs3/frecord.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index 16ac847de48d..d9dd05aba4bd 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -3438,6 +3438,7 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
+ 			done = copy_to_iter(Add2Ptr(buf, off), min(used, bytes),
+ 					    iter);
+ 		} else {
++			used = 0;
+ 			done = 0;
+ 		}
+ 
+@@ -3445,6 +3446,12 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
+ 		*pos += done;
+ 		if (done >= bytes)
+ 			break;
++		if (done < used) {
++			/* Short copy: *pos is now behind vbo + err. */
++			if (!ret)
++				ret = -EFAULT;
++			break;
++		}
+ 		bytes -= done;
+ 		vbo += err;
+ 	}
+-- 
+2.34.1
 
