@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667748;
-	b=l87bi+SUECr6ZwEufhNaGXEuJzkoGq66eVM6XdQZY0bk5zZHfKQLz5YGy+YLxYTMk30d
-	 SdgTN3HX1TzOCXSDHLZOVAqu9uNvok86P4U3jUG5w9WhrsKjjJAB+Dx/82dHcsqGpacyj
-	 SY1TEDD+eH5gVFfs5fs5nSDQ81q9TOkq1GHVqteHNZn/N9FYlLKNdcz9m7jIxYQ5e4b0Z
-	 AyoA6W+UZhuH2PJwpb2AvvhvaA8tMIigp+yaghZIBKT9dEOiUB7xRwxWnuD4gsGvETFsG
-	 Cthe45T211NrNkTi4edOfJcbLPNnsaFlhxQp9y3SJVx5vK/H3OEJE5ieXDZMDTc/Mjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667748;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
-	b=RionHaNfFqiErRkm/Fw3TqTTwhrVyKPOvW7LkrbBr+W6Ku3iFz5Bd6nWJzHwrjAB5E4U
-	 4it2+ljjZd7rJrGPGMaz5cD7YtRzchIgap1CxtS0SbrItKxPk5q/iFkKp5pK/ke52DF+u
-	 dd1C9wYzOhTVq2X77IdcfT2lrFUS4+iZwNMNF4dT744vSka7HQyl03u68bwkp9bKCxppx
-	 dDrdpH+j40D+9FATcwS1+8BiMSjx6uj2DOxW6fUGs8rOrQqBMgoeNVGU3wPqrC70N9axt
-	 /XBiJFZz+XAdv6sq/SiTKnZPKnXMvVMlcrlof1qmz+QMxsF7epp/VEgQ9f8LNOVDAqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796667847;
+	b=JiUN9DGjmhaWHpf/F0OMuuQ1QMSrfjbDD4GedGGv/QlsnsRKOY/Ax2T5H9L8bbkxSYfN
+	 qfRlvar/xubHGJtsMQmb7QVxEteKxW1OqovpuXe5J1RfPOL6DMXHTegxp8HB3a79F86XG
+	 xO4Cv7ahJdBDcmapNQjmFQ6NM/v6Zd0gVDNTCqlOGEgpFaeiK0tnLyii667cZFRiXzWsV
+	 KgXHShZ8aUGdUpAgBcUbLT9YM8ufdh9IRwra8wCS4dxrENwNBlmt7IIvvaHpPWqk9jCTn
+	 IkmTkdVR+EHm+oCJwngLvSzN5cdWcF1q8PV21mIUT65RqA6w9tS6OCZEj1fq/wzSVlg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+	b=MR6AXZ43liQC7CcB8LrnoAzcDoXHl9xFzQWacFrqPTFrUHHm1ZVqeL888uJRwJOy/vHG
+	 lxWmXx9QHjbjRGY0vYqZw5sAgQDenwwk9D7pNjhbyxjJXsscvtZyOjZzGRp5ZCVyB+UI3
+	 EYc2TvxaTmrD/x7rG/Zw/sPvmnzUHgtH+BrEZMgEoGUoZW/xnekQ5Wl63j45yv7D339aL
+	 RZSpkAyco/PExjX20XaTEBPVUAlntx2Wa1P0j6bWBmuJrahOI5Y634qLKD0KNmlXtKZ3l
+	 3q2I4NdUP0s8EwWVT+z9ymRXjSjx71+N+pelL0p/ttMAr1m4ZoTz75bNp3mBZbWvy2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHQcNsqZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.42
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0E8606A32D;
-	Mon,  7 Dec 2026 18:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0E8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2879F606A688
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2879F606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
-	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796667744;
-	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
-	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
-	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
-	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
-	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
-Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
-Date: Mon, 7 Dec 2026 19:22:21 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHQcNsqZ
+Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7db1b2b94b7so261256137.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:24:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796667846; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AfLxn7fg7+bER0YgckimVcF+XOv25qjyB/mkCLXuZdGvPVR+ZFnGI6qmflvW8gw4uN
+         M/a4ptnlaBHYCUTixGGsSH9e3bbbwKOF7fxdZNPKYAwd0opGLraNB+vuSwlhMECm1m8U
+         xrNYIPFGLdQSH8BWdOlNUzJDKy1U+2e5UJntEvNXkrjfRkrZQv9KiiRFWA/N7DCS4syc
+         qTqxwhGoMPg/wVrr/cx9kXildCH99CYDS0QsvmEL7F6WdFaCj8fpXSKKsI4m/Rt6YqA4
+         SQZqI326F6OmuCu1b0UUFf8bnxnPmOcyle3xNaj0SsD+2QJ9ZM/fuXIg7TJtJmuYE+Nk
+         JG9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+        fh=OA6O+YKl7RrrEyTn6TTX5whT7KlqxferYoqsdo/WgCY=;
+        b=BKbHxRV6ERXtpxhP29kii1bzmCOKLE3DaBeyf5qL4EgIGNVLKxOYZCaSKEU5YBxLNP
+         9q02K+ZEkTAutcutqo3u3XdCJ84FZ6z6/GQKb7XZbEHNm3Z06DVt5dx9ribNN4HrC4GW
+         YHaFKcd0dcEfG7+7lXIWWlZWnWPFkslrZcS99+S3QLf/eBBDqHmyGzG1WL8yVSMHYSz8
+         VVIYFFQ6Mm7JdMZzQZbpGYOUBRifQ8IsgB1YpfBLDU1k+ec7UTY++s1Gc3r7qO1CeF8H
+         PzRQ3lgPsnH0AXTzN4ZRwYqzk1hbpaMQvY+3l4ycWZwrquTr83lQoTaZtpXDTSDKzxN1
+         1DhA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796667846; x=1797272646; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+        b=lHQcNsqZSP1YRg8Zgk2mQogqT6V/1gLtZZjuST/o07iUM8CNKUHjoVtDojpAWZC9ib
+         cb4FC1hxAs0xtuHzZFBbmI4fjd4+PQ6O6CxlwXRBMl2pPGQM64xi4WOSPJW2ij37bQRz
+         RBWpWzobIrf24omzLzLq6eGS5NdlDAkZq/oWKjZCmzJ3TGEauOR2fZY7D/Ahx3ajxvPd
+         BtoiArWLuaLCx9F6sAWMu45PhUmhOS9WfPqgyorogL1YZoIdT55rF6Zrgd5/6d9PtRu7
+         ROi63cn0mcCMjDFvWUpNDsfgA/PJIiW7ecPQuQI9uPbdS4UjITYC1pcorB28KzNAEvH8
+         vbtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667846; x=1797272646;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+        b=J/sVF76uaiNOYNO/Q53I2wlFN6XVIZuWxvBf2ZA9FMj+ifnmMqT8ceLxCk2+jBg1pE
+         nf0JV+h0g4tPL1dTcXJYVUeu1EAalFIRDQsZHeIoXZZgwWfxX5Fbw8JYInqKEuQ2aMli
+         bDgHGDarG03OzRB/WhAMyuIsNhYn7TLv2KUtfKtdij0t+EDLytWNvfUGv1pRJE70NJP9
+         W/efq+YvwIyJXd3PA8Iy8u9xqY00bjeifL+g9sWHfzPwMfc65Tbuv2cZq2qOKNsJ3U5w
+         LBeBmmpbYo74La+kknvoyn7b21AHlMm4EkRlHDVjEoj91FHFiollWsqdmnTMhcH5+Hge
+         hA+A==
+X-Forwarded-Encrypted: i=1; AL+hErHTczl5e1GPtUVvNb4t+1aYQJHcVGj10Ki7u0OhdSypsQb+ArX3enLeV1evR+RqESNmAHg2199MLUdKauc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHfU1LbqUSETxGLhGbNidTTatinm5uOWrQg6CHnkbt6bjuF1iS
+	KpshXFm9qYW95Hoyi9h31KPAEcEyQQcEe9aGQ+BIwZCNuuQwmNaX1q9kYH0RwK+9mgvPuuOJ7Vh
+	NrCRRq6LfulGQ3jRdvZD+v1JatbMFIPU=
+X-Gm-Gg: AZFdTZf5aYqtN3qaZFndWSwi6+lDPD2TjBA0O9P4ZY6eJeYraLCzllQrvZBjItPcuSn
+	ztji7NTYJ2/H9O2kT+A6KATMBeN8bcs3P4aSGV9FiulJci2eziqtEaf7P1aO+LHltf84MndaB1e
+	YCFE5aK3PleeSsThXhG5mJN4/d8WJHvNSHRuNTx6YGzAcbY5bdAAsfgYH7QzD5Noam0iI6/ZzOK
+	3CgAP5SDCD2NdsEpgKUeyBPhW6ZZs0xj2e5XOeDDDdumc54AZnLL5egvfCO/c6sTcjPTndFBaB5
+	E4vqzLfwMMIJQWCaSq3TDT1K6lbsiKzl8JLq4ESDNUvRN0+gwbgqzrJlB0lSyBhQRJO+f9w6W5C
+	T0s2WpM24q73BsKNm7rTuaTjwWsQ2ZGa4waVPdVOS0DcSG4E7GvUDuQVgvS8Evj/pnDBYSyzHcL
+	/vGDnsPRmSMPK3u4WTk64pLF4YgFKqzfjkkUcYWA20J+smdY/0fT6lPSZJd2Oic6dwDj/sTsqk5
+	VI/74bDsUVKhGIV9WHxCp0IrhCVjf0=
+X-Received: by 2002:a05:6102:94c:b0:7d6:5e38:3418 with SMTP id
+ ada2fe7eead31-7daec570ea4mr11633168137.1.1796667845971; Mon, 07 Dec 2026
+ 10:24:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,90 +106,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
- search speedup
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axYg7RGyOhgTTheN@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
-	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
+References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
+ <2026120446-unmanaged-divinely-cd16@gregkh> <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
+In-Reply-To: <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Mon, 7 Dec 2026 11:23:54 -0700
+X-Gm-Features: Aa3M54owDnKuOcGHz97bGij56Be024OMpqmIeUAO24z_jpTpo5jCXs8uvoW4z_M
+Message-ID: <CADvTj4ocX0HKCQP8BRHGw37s7xCQsiVYF2SLBCrPG8F7tQK=MA@mail.gmail.com>
+Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
+	Andy Shevchenko <andy@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Raul E Rangel <rrangel@chromium.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 4, 2026 at 1:12=E2=80=AFPM James Hilliard <james.hilliard1@gmai=
+l.com> wrote:
+>
+> On Fri, Dec 4, 2026 at 3:07=E2=80=AFAM Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > <snip>
+> >
+> > Wait, why are you sending multiple patches for 8250 that are NOT in a
+> > series?  What order are you expecting me to apply these in?
+>
+> I posted them separately because the two series that build on them
+> need different fixes. These independent patches actually do not
+> depend on each other and can be applied in any order.
+>
+> The series that depend on them however do require their listed
+> dependencies to be applied first.
+>
+> >
+> > Here's how they look in my mbox:
+> >
+> >    1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: loc=
+k RX DMA timeout flushing
+> >    6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release=
+ the transmit PM reference on shutdown
+> >    8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calcula=
+te TX length before preparing DMA flow control
+> >   10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account=
+ for partial receive DMA delivery to TTY
+> >   12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check D=
+MA channel configuration errors
+> >   13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent=
+ DMA callbacks from restarting a closing port
+> >   15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear R=
+X trigger callbacks when removing a port
+> >   18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: pres=
+erve BUSY-safe fractional divisor programming
+> >
+> > What's the odds that's the correct order?  (hint, not likely....)
+>
+> The order in your mbox works. I checked the posted patches against
+> tty-next, and any order gives the same result. It's the two later
+> series that need some of these fixes first: DMA cancellation [0] uses
+> six of them, and H616/A523 [1] uses the DW divisor and RX trigger
+> callback fixes.
+>
+> [0] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-cancel-v1-v=
+14-0-b691fec8097d@gmail.com/
+> [1] https://lore.kernel.org/r/20261204-submit-h616-uart-fifo-v1-v10-0-1a9=
+fb4f79635@gmail.com/
+>
+> > Please send these as patch series.  Think about the reciever of your
+> > patches please.
+>
+> I didn't think the individual patches needed an ordering note, since
+> none of the eight conflicts with or depends on another.
+>
+> In general when I'm sending patches where there are dependencies
+> or ordering requirements those will appear in the b4 metadata as
+> prerequisites and/or in a cover letter or patch notes.
+>
+> I didn't put the 8 patches in a series because I didn't want to imply
+> that they depended on each other or imply that they needed to be
+> reviewed/applied together or in a specific order.
 
+Let me know if you still want me to combine these into a series even
+though they should apply just fine in any order individually.
 
-On 12/7/26 04:01, Sergey Senozhatsky wrote:
-> On (26/12/07 11:58), Sergey Senozhatsky wrote:
->> On (26/12/02 18:33), Michal Wilczynski wrote:
->>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
->>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
->>> than x86_64 has general-purpose registers, and tests for an external
->>> dictionary on every candidate, even when none is loaded. On the 4K
->>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
->>> replaces.
->>>
->>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
->>> up the hash chain search without a dictionary": input without a
->>> dictionary gets its own copy of the search, without the external
->>> dictionary branch, which checks the maximum match length on pointers
->>> it already holds. Output is unchanged.
->>>
->>> The pull request is not merged yet. If upstream changes it, this patch
->>> follows; once a release has it, the next re-sync replaces this patch.
->>> Note the change in lz4_deps.h's description of upstream/.
->>>
->>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
->>
->> Worth noting that this and next PRs are not merged upstream yet,
->> as far as I can tell.  Do we want to wait until they are merged?
-> 
-> Ah, #2217 was closed in favor of #2230.  It probably makes sense
-> to not take any un-merged PRs (now and in the future).
-> 
-
-Agreed, the intention is to carry only merged changes, ideally released
-ones (#2230 is merged already, just not released yet).
-
-I carried those patches in v3 so as not to regress zram, as explained in
-the cover letter. v4 will drop 16-18 and take only what upstream has
-merged.
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+>
+> The two series that do depend on the independent patches
+> explicitly list their requirements.
+>
+> >
+> > greg k-h
