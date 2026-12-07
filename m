@@ -1,120 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648973;
-	b=4oi6drH/CjLcOjUSRmWxwHY4KsQjEdjiDmlnyQZe3kVfEYjpwSchMeCwLTI+/0bIlXqq
-	 bF+p3aUX0CFKpyX7oiTGtA5q1heOYgU53ztfPycb7Z/nS4jkrEumAc64fCDMtnNOgnnR+
-	 AmeEPaVjCbcvRbA1D+VzFVinHSi0MYWWtI549Eu+nCYQcm6zzstbVa61B9e89NZhDdxrP
-	 0K+2YXwNf53gwgL6xvWB8rv+EeqjGzoxllNuppUM9ZJ8BUxGcgPUtqQ06d8NvFEKVsxRq
-	 awl7wEHnhtdpPwwrP4dTAp4P0NTmjMGJVWu3w+9XMSEuT+YyocNBq2dxDTlbp4L94pQ==
+	t=1796648987;
+	b=aLEPoDi6B9d3aCTha1n1hev8gTe1pD8HhK/rGHHgR1/Ybg6sl+8B+gJtIo9bULVFSWzH
+	 4t3Wy3BT+wQN7/gUDxESqD9TOKJjxSX5dlSg9dX7cIcWyy/h73AGBrYaQfu2IklLeCXzz
+	 lLeDeRCc7NnxFvJZUkUq5ejqbOWwCITFVrNj5DgeXjDAVswicWaU1zp5rMKm600Zawa/s
+	 5bGlx3Q7Aloo07iR5immJI/jGbwRZf27bVPMWtJJO6gPiUtXMErmp/HkH9GOhAOsSLoWY
+	 oAxIkpYfz+JGORadYNXvAPk66H52bquneoCAd2SzmZHcmDhUhtN5NdgDWZYpJRMwjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648973;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kM/wcXsOrD7AKDXm5j081q+zOOEn3qRH19ByVU+LZac=;
-	b=pZC2j10rrYtj4fRkWp7oKUp5wB9khMxiM22y57yU3pkneCujVaPohvpNDPyejDd05vn1
-	 jaU359HI9fVLigoJ7ffhPopSdrSNcUy3FBIChTaw4sn+jmgEM9HTK5gsqjHfRYemxTcw/
-	 xvbfNO5piLQIXuuddLW14LjbdoaVQXEV5TKwa1q/nPiGmgo9APSeLsEKXTrR1PHGEE2l6
-	 AMDRPKr2YR2SUs9UkNow9Y2Fk6ps4URzUYYQJnNK1VQP2RV/pTWXoMJGRX27JnZeltKv4
-	 Ikqvv2Imr9438e4Lq4Tq4CiBxW+TJXBhA5MlSG2naOvPWMdjIt6D30dugNfSR/xpk4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648987;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=+jatcnAQdcIluzENJ1Oos6vf3QA9QfyNfaHprSCoGJI=;
+	b=XAkusRTll9+t8tNb8c/6DVD/6pN+qUWopqaiuMBXdKzeaNrlUppRNiH2SqTWynwFfhGw
+	 JUvf4yShaxZa19qFEDdPKp0FRK11/Cf+CvMCj/goGZ8A2xh/QfHOZTszwgf5rhhOqonQe
+	 njKA6X4wRFTFMxVWKNeN0sNPn3ar/3wgSpJapp2U3rKss7o6LqMmiL15wwqGCOLZDKZFT
+	 Zn5ewLG16mANIY+K+ZwrnVOn2pGRRTu5rXD36iIKQ0uWnYoGpdRzp/vRMyMDwjTs0+sLB
+	 oVIMoHBhZGyW7WAGCWNLYpx2YbS6+lHXzUKIrnWzznBQGPZ8au2nawor9t+10KZFPiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YV4Pfung;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="vQU/wuBh";
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lZxwstqI;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CB1606A31D;
-	Mon,  7 Dec 2026 13:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CB1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A82606A31F;
+	Mon,  7 Dec 2026 13:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A82606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YV4Pfung;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=vQU/wuBh
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796648958; bh=kM/wcXsOrD7AKDXm5j081q+
-	zOOEn3qRH19ByVU+LZac=; b=YV4PfungT0x7zoq+ywKqRZ+OTnFWsicPHK7jiPf/tI2NcJn5/R
-	YF4Toi16wEb5ZkauSXrPk93YmiVT25fW28Bw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796648958; bh=kM/wcXsOrD7AKDXm5j081q+
-	zOOEn3qRH19ByVU+LZac=; b=vQU/wuBhuEihijOaUSTtvi7RHrZeHtqCVXnqfJwxclZNezCuB1
-	dcRQ4TpUrPVPoZys9bxftptVyVU7/D5tZP8Wh7QV5YdPrXGn4X3KeW8vwEUTCIHsWI+zQ2WiztD
-	qvPI6jcat8ILaUqHJQfzATmjrZMi4xQsO+UONUTUsohcldaV8R4NEGnXMRt67+E7YpETfkdHGxj
-	wZ7LwY6n1lHDyHk6RKLS2Ty11z1wiuixS9+cbrKVw4B9aKUs/492BqUGYQf3tv/53Cp70kDp5sI
-	pjF8LApcyZxWvd4UEpIfFQb3VwiaKPXRVEtazF3RNrKcATemhl6U7R9kBonlz75br8A==;
-Message-Instance: m=1; h=sha256:o4FBZ734qZQV7rIGa8BOmp04bN7aAqjUU/X109Lh
-	oyM=:sG7W9kUnmo/IpdFNwN/1LZTuYSuFNGN+qmrtwfFwMHc=;
-DKIM2-Signature: i=1; m=1; t=1796648958; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
-	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
-	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
-	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
-	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PGtvbnJhZC5keWJjaW9A
-	b3NzLnF1YWxjb21tLmNvbT4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdl
-	ci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1t
-	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5l
-	dGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:4dfBikJ9
-	5Q0kFziPKgbEK3ZtoU6GABhmovXE3HvIjqODyCU8isvp45xP9n4fKNYOghwHxTwwml2gFMe9
-	c2a6Cg==|v2-mldsa44-20261206:mldsa44:4UGZUqkllCIkBVvPZdNI8yLuQgegVCSx3z5O
-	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
-	AAAAAAAAAAAAAAAAAA0ZIzc=|v2-rsa-20261206:rsa-sha256:PhVTlCbmd5MK44N0EYOV
-	+ztB8+3R/ncNJKfXp9kMRqshB/2kqVlIyAI3WukNZc8/D8cZDZzHoYO2speyvrsDtlo5QTU0
-	Qqfrir9fU5DkgPrNvE2ybaumwY/kmwqJlcN7riUWDwJI5RrPK+vc5XiOzFCJaG/c9OvUV4cs
-	duqZt/jugGkVIncIi/b76jn7HsUZlcmjwZQ2GT4Gc+a1Rv+nACRoOf0fkmVyqwIhMXIgXD9B
-	gHZVgXqXn0Wn/LVitqNDW1BKiicfNm8EGMsCQPOOFvNBgYnEmpmY9xNiCgZD/yzH/jpRIILD
-	0hY6o8E5S7Xu79Q7Aqng3mkoWZGOA4KC4g==;
-Message-ID: <b2255c18-7e73-42b9-bf09-50d13d05c2fa@mainlining.org>
-Date: Mon, 7 Dec 2026 16:09:17 +0300
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lZxwstqI
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id F3B4D4E418EA;
+	Mon,  7 Dec 2026 13:09:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C1C93602E2;
+	Mon,  7 Dec 2026 13:09:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6AA2F11EA15E3;
+	Mon, 07 Dec 2026 14:09:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796648980; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=+jatcnAQdcIluzENJ1Oos6vf3QA9QfyNfaHprSCoGJI=;
+	b=lZxwstqIlZg7SUH4WZp/K+qGwQViBSVtw/togL7cbfd9QRon4MwbRqKJj7jYvfZqTpBdfo
+	9g/sjbJQbloS6DoZJQYPDKAPb3jP7jYzXdLiklSdFqlTENje531zXurEurQGYOU2JLO8KX
+	6cDMu1I4qfFshmH09iri8cjzUsbM+kWmC/VxjFZdzFilzp8rELFumCcojtYlGJuQib8Cbe
+	INYA9rXyPeiKJukjUj5Slt0qFIKw3qHeRIGkJZYh78M1dDoIL8a9IXOYjGpziymyA6D7Q9
+	lNc4IRESjpfe19Ws4Kcp+L7Ie/Pp98nmKEQ9Mvv0quAzKgFFeNtKqJk6TPWRBw==
+From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Date: Mon, 07 Dec 2026 14:08:44 +0100
+Subject: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert
+ between mW and uA
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,71 +64,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, Vladimir Lypak <vladimir.lypak@gmail.com>,
- Sireesh Kodali <sireeshkodali1@gmail.com>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
- <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-feat_tps23861-v2-2-56cd36af4767@bootlin.com>
+References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
+In-Reply-To: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
+ devicetree@vger.kernel.org, 
+ "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+X-Mailer: b4 0.16.1-dev-17221
+X-Last-TLS-Session-Version: TLSv1.3
 
+The conversion between power in mW and current in uA for a given
+voltage in uV is done several times in the PSE core and drivers.
 
-07.12.2026 16:08, Konrad Dybcio пишет:
-> On 12/7/26 1:46 PM, Nickolay Goppen wrote:
->> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
->> ---
->>   drivers/net/ipa/Makefile                           |   2 +-
->>   drivers/net/ipa/gsi.c                              | 319 +++++++++++----------
->>   drivers/net/ipa/gsi_reg.c                          |  12 +-
->>   drivers/net/ipa/gsi_reg.h                          |   8 +-
->>   drivers/net/ipa/ipa.h                              |   6 +-
->>   drivers/net/ipa/ipa_cmd.c                          |  78 ++---
->>   drivers/net/ipa/ipa_cmd.h                          |  20 +-
->>   drivers/net/ipa/{gsi.h => ipa_dma.h}               | 183 ++++++++----
->>   .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |  61 ++--
->>   drivers/net/ipa/ipa_endpoint.c                     |  74 ++---
->>   drivers/net/ipa/ipa_endpoint.h                     |   6 +-
->>   drivers/net/ipa/ipa_gsi.c                          |  18 +-
->>   drivers/net/ipa/ipa_gsi.h                          |  12 +-
->>   drivers/net/ipa/ipa_main.c                         |  16 +-
->>   drivers/net/ipa/ipa_mem.c                          |  14 +-
->>   drivers/net/ipa/ipa_power.c                        |   4 +-
->>   drivers/net/ipa/ipa_table.c                        |  28 +-
->>   drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       | 185 ++++++------
->>   drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  89 +++---
->>   19 files changed, 632 insertions(+), 503 deletions(-)
-> A 1000+ lines of diff with no commit message doesn't spark
-> confidence. Please describe follow the obligatory:
->
-> https://docs.kernel.org/process/submitting-patches.html#describe-your-changeslore
->
-> and if possible, split up this commit into smaller, more
-> digestible chunks
-Oh, my bad, forgor to add a description
->
-> Konrad
+Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+conversion code.
+
+Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
+
+Change in v2:
+- Rename helpers
+---
+ drivers/net/pse-pd/pse_core.c | 28 ++++++----------------------
+ include/linux/pse-pd/pse.h    | 34 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+index ae31175921a07..864a7fdc94b21 100644
+--- a/drivers/net/pse-pd/pse_core.c
++++ b/drivers/net/pse-pd/pse_core.c
+@@ -763,8 +763,7 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+ {
+ 	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
+ 	const struct pse_controller_ops *ops;
+-	int id, uV, mW, ret;
+-	s64 tmp_64;
++	int id, mW, ret;
+ 
+ 	ops = pcdev->ops;
+ 	id = rdev_get_id(rdev);
+@@ -785,12 +784,8 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+ 	}
+ 	if (ret < 0)
+ 		goto out;
+-	uV = ret;
+ 
+-	tmp_64 = mW;
+-	tmp_64 *= 1000000000ull;
+-	/* uA = mW * 1000000000 / uV */
+-	ret = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
++	ret = pse_mW_to_uA(mW, ret);
+ 
+ out:
+ 	mutex_unlock(&pcdev->lock);
+@@ -802,8 +797,7 @@ static int pse_pi_set_current_limit(struct regulator_dev *rdev, int min_uA,
+ {
+ 	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
+ 	const struct pse_controller_ops *ops;
+-	int id, mW, ret;
+-	s64 tmp_64;
++	int id, ret;
+ 
+ 	ops = pcdev->ops;
+ 	if (!ops->pi_set_pw_limit || !ops->pi_get_voltage)
+@@ -823,11 +817,7 @@ static int pse_pi_set_current_limit(struct regulator_dev *rdev, int min_uA,
+ 	if (ret < 0)
+ 		goto out;
+ 
+-	tmp_64 = ret;
+-	tmp_64 *= max_uA;
+-	/* mW = uA * uV / 1000000000 */
+-	mW = DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
+-	ret = ops->pi_set_pw_limit(pcdev, id, mW);
++	ret = ops->pi_set_pw_limit(pcdev, id, pse_uA_to_mW(max_uA, ret));
+ out:
+ 	mutex_unlock(&pcdev->lock);
+ 
+@@ -1958,9 +1948,8 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+ 			     struct netlink_ext_ack *extack,
+ 			     const unsigned int pw_limit)
+ {
+-	int uV, uA, ret, previous_pw_allocated = 0;
++	int uA, ret, previous_pw_allocated = 0;
+ 	bool updated;
+-	s64 tmp_64;
+ 
+ 	if (pw_limit > MAX_PI_PW)
+ 		return -ERANGE;
+@@ -1976,12 +1965,7 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+ 			       "Error reading PSE voltage");
+ 		return ret;
+ 	}
+-	uV = ret;
+-
+-	tmp_64 = pw_limit;
+-	tmp_64 *= 1000000000ull;
+-	/* uA = mW * 1000000000 / uV */
+-	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
++	uA = pse_mW_to_uA(pw_limit, ret);
+ 
+ 	/* Update power budget only in software power control case and
+ 	 * if the PI is enabled and has a PD detected.
+diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
+index 17738ffcd224f..db17001bd4636 100644
+--- a/include/linux/pse-pd/pse.h
++++ b/include/linux/pse-pd/pse.h
+@@ -342,6 +342,40 @@ enum pse_budget_eval_strategies {
+ 	PSE_BUDGET_EVAL_STRAT_DYNAMIC	= 1 << 2,
+ };
+ 
++/**
++ * pse_uA_to_mW - Convert current and voltage to power in milliwatts
++ * @uA: current in microamps
++ * @uV: voltage in microvolts
++ *
++ * Return: the power in mW
++ */
++static inline int pse_uA_to_mW(int uA, int uV)
++{
++	s64 tmp_64;
++
++	tmp_64 = uA;
++	tmp_64 *= uV;
++	/* mW = uA * uV / 1000000000 */
++	return DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
++}
++
++/**
++ * pse_mW_to_uA - Convert power and voltage to current in microamps
++ * @mW: power in milliwatts
++ * @uV: voltage in microvolts
++ *
++ * Return: the current in uA
++ */
++static inline int pse_mW_to_uA(int mW, int uV)
++{
++	s64 tmp_64;
++
++	tmp_64 = mW;
++	tmp_64 *= 1000000000ull;
++	/* uA = mW * 1000000000 / uV */
++	return DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
++}
++
+ #if IS_ENABLED(CONFIG_PSE_CONTROLLER)
+ int pse_controller_register(struct pse_controller_dev *pcdev);
+ void pse_controller_unregister(struct pse_controller_dev *pcdev);
 
 -- 
-Best regards,
-Nickolay
+2.43.0
 
