@@ -1,94 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623784;
-	b=b2cwrtsvfSXPQaL6MeRT+6Ty0SMzqLFfnmxDYTiGY9eYA4y9oORjBQqaE1I6pF3kZ7Ha
-	 qZQdfDc+CdtcIhLIgfQfUequD82xwoP4E3SNCLrzexNcJqneLdBG+wq73GkFdWFmbuVnE
-	 rP0a9U72rh84j/xiJafR9DOrMDra9+Lgz4wzIuKtWN5bpa2TC+GbgdyCpfpR/gaz6iju0
-	 GIHv79f8QMou3wp96lJk/u7ZgD+gPDKDokfDOlSYg4HhBKfweyeRzqqxNgtLN04SYsLj4
-	 yxhi2saW/Lpk5N5WqAQ1Hpkg+2cXwBgLz/FFPrVlCxsN1kIZCzknpeVlusblFBY31pQ==
+	t=1796624014;
+	b=Vz2A6+vlCfK2CYxpIVm9iAJO41+IFICMQrvyjbKVJK3bAaWMI/wzH5qAipst9+Ip/w4C
+	 K9k0gEcph/BQI1uz/AYPfxidTKZpVEIVwQqd/NDhc2eoseCkv49TbuBFb/9IVfFc0otI3
+	 r5xVj73zpPwaVjaqmlgDtqiWKM9r6AU5D6qRkuk31lBO4KNmKp2eNYKCA3QAgSFOwdqvK
+	 nVYf8iHHA8sxW/M3OhwQaZOeVpA6lpsBXkXeZoFg2obbL6/ZBvOAElQg6ucdf8aMyYroT
+	 1mn1QJg4thiHB+opH4BS3BKrVD2cCpOL9Oe66Mma/VDWK2S6P9hDCfb/LlkMubEMZDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623784;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AlCYvMIEhTKiQAigYh1uAwdlNp6aYMmgsydhraA+u2w=;
-	b=1wDsUtq4+hqBnoeQm1gNx9k/+Lu6MsB9N6g/HgYxGwvw07m0VO3BmxJgZojixToRwYve
-	 ykC2Llzq5y1CZFtsRQDDaaucoEseD38CT6kOFGA0fAMu8hM8i87pyXkmWaTJ3m+8qhlbv
-	 +b7x5/nKRNlMVUV1gZEq6XWP5R3nQE5t1KIb3gi2VpuuQeOOnGhKHDdBLpNfwPAyJxrQT
-	 sL5vPjLjEtPedGVovLVl3wdbGhPhXGrIR2qWNJjD6//PmFAO5TpKMiZeVP2hWFpGll3nz
-	 C8oAih/JcRFjcdJYJ4u0XPo69Sx6Ug/Oj/9Y2mwxHwzv+7QhfeNSmPcS1nSvru6BrwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624014;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=t0UMvEd1HM7Wi4xpNGB1C/3gXclmxu+5YfeMSN2PU5o=;
+	b=qDp+sLx0APp+h+ylfVU+GbS6BszQzDgO9miSuMWhtvcdiUXYN39/Zs20RCmNODG8to2l
+	 bzwxp3GqBw9YY2bCSlmwmhknEbHkh45g0dyVbm82coxpIn2TAPh14UA3wBvYHyH+8NW4E
+	 8Lz3bAizOjiE50JBGmHpm6v6uL0UKWqJmgZWceDi/NU1mxvwC3ABOtYZu4bl0YSCCaHI9
+	 hlCDjIXvssjjXsN61tqB5dR+HqWvo73xfPKLtjLaa9038cWcn803FgdE3h+5T/xKhj+KL
+	 0kZo4g+A+80Slt1rxbQORcUD0teA65CILJuKWRrqC5jr7z3Tp6mSWXER4+/8ep04FaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEaafXtq;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eVZOuM9z;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589D3606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:09:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9477A606A31F;
+	Mon,  7 Dec 2026 06:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9477A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TEaafXtq
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8dff56e9033so623066b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 22:09:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796623783; x=1797228583; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AlCYvMIEhTKiQAigYh1uAwdlNp6aYMmgsydhraA+u2w=;
-        b=TEaafXtqB2d0Mo2vkhRMBNCzDSniAxPv5zKal3kjr+ksWgIp+P8Kgxu9RmrndRGhQP
-         GzVgtwtUPA45F7QB+rzydlhmFvzNj54TYMFlWUikUw5YgUb776wk3dSANkg2QFN6mpnY
-         pmXM2v+7zVMOKB5QtT6Wl3pIVkEnrJ5jk8YPXDBjToKpL8hZ31TmHdMLX9yrvDa1lu3z
-         A1N3jI7QjCe1yLHMvHbadOfc6yzMQMpHPhRPkRMfJsq9hj7QpvA72IxIJ2WK+bTe+KxQ
-         5q7KQrKH3p9HE+Qy1CF3evVsaIAP5ARva/9eX/7ieL3TVOUI2SsCRW6wD7pNz/A+3opg
-         Tv9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796623783; x=1797228583;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AlCYvMIEhTKiQAigYh1uAwdlNp6aYMmgsydhraA+u2w=;
-        b=wQL0+qhQxhPA+YddqmCrfpXVHnshJJ9oJtzaMX8e5creiAgt9sKTgDLDONNoWuEueL
-         4DTZ5PxJPpx/NY+tjXyc0PM0VBvmwdHwou96vmcIM8SS8jpQT4a5AX8vDu6itz8/Ss5Q
-         n1LftENcLqp+QzX5wwAd9BZAnd6KQw0zS4lxWYYlP2mwgWReQmg2JsQ1IVrO5W08uZ92
-         glbmoogldeWgR671Cr/F+jSIjkzKkdn5RqE2NTE/QuSB+APvHFMyg52KdkR8LfuhGvMF
-         SbEl8HnEmRUm3MvHv20Kt8wHD8JWEML8brX71r6IUbypzpTwW+DiwY/i2T6HheHoSEBD
-         Yysw==
-X-Forwarded-Encrypted: i=1; AL+hErFf3/h4W8fPVj3PTgPu+vAnHAxVdr6skCn6ldYrNpW60JRA9ji0daB87JugqJ2Bz5DNjXdnTZl+MTV8oNU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Dm2BYDzceFA+3a1MJWfLazTLXXlK/UTd1cWoIJ2+wokInv6SJ
-	vq3hPCodxJ4sG048XefH5Fc9iTctExAg+QsHSOtnQhPtpiIWe2KbY6Y/euULKATQ
-X-Gm-Gg: AZFdTZeAXVMpVGDfViPG9+Dq72OEABiGh4uMbZqsPj95AAifxgvHtY/Lz0ITs0ND1Bg
-	nAkxQPacrrcVPRJ31yGTpXPZZnVxEk//hUDlkG5msHY/02mNPc895BKVjQye00hOfkT9KZe2xNf
-	XkVYAdPKV+Vc09mm7GUpAzK2CrxeMh4z8HHFNhVitGCXa0Q6FJS3e4FXuBb/864fpnsGzWtkHct
-	+gTLW6JrJ+CsYaV4njGIa3m1fgMuNNNRs8Fc3GXm5Df31flhPJvSG/eP2JB3j0SFPCcSeNv/pSw
-	uqCUBVN3TMNGY5ZdkRjHpH4TUvgnzR3JbXxk8c4omLHebVJNtxKlitDGkAPmOup4kNJDyWp+x2k
-	tJydRsZEfPLf+GyOgvkuBZQN4XkQObFLwZ5j23R1Py92vbUz92W3oCYimrdX+RPHdZhz7j1rb7M
-	ma1zS74YPVI7v/3pxiOM7S4gRuTcPH7z9PlOU0cXUZKF3gR4CT6JSb5M5URociHi9UeLN7IVrvc
-	DNZpDJzmYPqZ7CJRtEGaoaDR83cM1EWalZ1B3lw8xyFD73CqsalVlaPrY3YvR1UDBTZTeu1CqnY
-	VqHRkw/WMLd3ciNNJEUVLnBg9RPQq1eLDBKD6FX7fqsfnLpO3fQ=
-X-Received: by 2002:a05:6a00:448a:b0:88d:20ff:15c9 with SMTP id d2e1a72fcca58-8de2cd4495dmr8989263b3a.17.1796623783459;
-        Sun, 06 Dec 2026 22:09:43 -0800 (PST)
-Received: from localhost.localdomain ([210.3.201.132])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1e8745081sm832923b3a.33.2026.12.06.22.09.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 22:09:43 -0800 (PST)
-From: Ruoyu Wang <ruoyuw560@gmail.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Cornelia Huck <cohuck@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] virtio_config: initialize destination before reading config space
-Date: Mon,  7 Dec 2026 14:09:38 +0800
-Message-Id: <20261207060938.38533-1-ruoyuw560@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eVZOuM9z
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746UH33297356;
+	Mon, 7 Dec 2026 06:13:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=t0UMvEd1HM7Wi4xpNGB1C/3gXclmxu+5Yfe
+	MSN2PU5o=; b=eVZOuM9zivfYYvzm/2NEH03j4Bh99NA0At8anbz1kALbYI3nB1k
+	OT9m0hPzdMBeqAl0WDL6YSxvqmTWKUHpl6xg8BeYYwBk15VMLdmQZr81pnmJOqhO
+	JCpG9NxxnrtSGr3Ra06WbqGPmlPxHoqlPbRo/DAIUTwIq+A1XkHeWTn2y8bV16eO
+	Wt3yUrOBqwvrMLc25nsAZ5jidS0aTvanWNN0gAfVVFgXrrgisUkJ0YiAJnvSuR/E
+	KlLOoztI0U9ZB9YyoHdWZp2u5lG+AasY+qcPH3e919tiH6gH50yuVMZdInG2PZy1
+	Pxvr/JiU0mY9tJ46zt7MhFRsFuSnwq1fmbA==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwwwbv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 06:13:30 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76Ahkc3018766;
+	Mon, 7 Dec 2026 06:10:43 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pussin-hyd.qualcomm.com [10.147.247.182])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B76Agpm3018757
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 06:10:42 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4706513)
+	id B5F10655; Mon,  7 Dec 2026 11:40:42 +0530 (+0530)
+From: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
+To: krzk@kernel.org
+Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
+Subject: [PATCH v5] devfreq: qcom: bwmon: Reduce zone1 threshold count to 3
+Date: Mon,  7 Dec 2026 11:40:41 +0530
+Message-Id: <20261207061041.2195621-1-pushpendra.singh@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,105 +81,109 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: 7g_Lk5ywwgHlwvFrL0Vi_kgO7bP5HkRw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNCBTYWx0ZWRfX+SYfIJkfbAvC
+ ea+Lv3XCcl8tTr2PYuvvJ5uXPfTIfrB1AOgMw09LDzpC4cUUvRXL6D0fHEzuMydueoRck6KhcJp
+ R5iB2QZydfOgDIDUokVLIqljpbHpK3c=
+X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b164e8a cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8
+ a=4sdLLlmQ8mJc9YImkEQA:9 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNCBTYWx0ZWRfX1srNpDZT1M0d
+ 1ENDvkZOHZSqebCCQwnWlCpwYJfswr8QqtHljh4eUnCcmRd0e37e1PZFEIR8SSMCxSHrpno3aar
+ 2AO/O2XYj0ns0LnpxA3xR6hMBIKrT5DUzIaugNt37ba8IKQ+jp1BtgG9KmhxocYRlRZHhfxasza
+ rbNLLwnDGj6eoR7VZ70sLL+LkLMBnvZEYU0TTDUfGfM/sdUQKRn1MGksekW+8X9PDqIg8ljjoLv
+ ZE6BKl+O8bdQT7ZHCZA8GqE4q7B9hzvaVFFF/ZdQ/fsNlabefaXcIrD4n8Liw4XiTSR8/Du+lTp
+ bf/0bDIGgdTu744rKHHqBB8p5PND3aXrmIPBK1uplFTU4BdJVkj+GR9+RACm8WqhVijiF1/xq3Z
+ mZ/H4ixNfvkK/n6tIbBWXwMg1JfSMThusEg9Fad5XJVHMxC1RS1pQymFQ6vOpmbl5qOMwrvM9gx
+ xsbzOR7D6yFq4zzl92Q==
+X-Proofpoint-ORIG-GUID: 7g_Lk5ywwgHlwvFrL0Vi_kgO7bP5HkRw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070014
 
-struct virtio_config_ops::get() returns void and cannot report a failed
-config space read. Several transports return early without writing the
-caller's buffer in that case, such as virtio_ccw_get_config() when DMA
-allocation or channel I/O fails, vhost_user_get_config() when
-VHOST_USER_PROTOCOL_F_CONFIG is not negotiated or the request fails, and
-rproc_virtio_get() and mlxbf_tmfifo_virtio_get() on out-of-bounds
-accesses.
+Reduce zone1_thres_count from 16 to 3 to allow BWMON to lower the bus
+vote after three sampling windows instead of waiting for 16. With the
+current sampling interval, 16 windows correspond to roughly 64 ms,
+which delays downscaling and keeps the bus at a higher vote longer than
+necessary for workloads with rapidly changing bandwidth requirements.
 
-virtio_cread(), virtio_cread_le() and virtio_cread{8,16,32,64}() read
-into an uninitialized local variable and hand its value to the caller
-regardless. virtio_cread_bytes() leaves the caller's buffer untouched,
-and callers such as virtnet_probe() and virtio_fs_read_tag() pass it an
-uninitialized stack array. Drivers can then act on indeterminate stack
-data depending on CONFIG_INIT_STACK_ALL_*, for example triggering the
-bounds BUG_ON() in virtio_blk's cache_type_show() when writeback holds
-a stack value larger than 1.
+Power and performance were evaluated on SC8480XP (Glymur) using a
+v7.3-rc5 based kernel, comparing zone1_thres_count values of 16 and 3.
+with the following results::
 
-Zero-initialize the scalar read variables and clear the destination
-buffer in virtio_cread_bytes() before invoking ->get(), matching the
-deterministic zero fallback already provided by vduse_vdpa_get_config().
-Successful reads still overwrite the buffer, while failed reads no
-longer expose stale stack contents.
+Usecase                         zone1_cnt=16    zone1_cnt=3       Delta
+YouTube streaming (power)       4126.49 mW      3991.30 mW      -3.28%
+Google Meet audio (power)       3058.79 mW      2929.73 mW      -4.22%
+Speedometer 3.1(perf)           25.8            26.5            +2.7%
+Geekbench 6.5 ST(perf)          3907            3905            -0.1%
+Geekbench 6.5 MT(perf)          18636           18680           +0.2%
 
-This issue was found by a static analysis checker and confirmed by
-manual source review.
+The reduced threshold therefore allows BWMON to react sooner to falling
+bandwidth demand, providing measurable power savings in the tested
+workloads without a meaningful performance regression.
 
-Fixes: 0b90d0622ad2 ("virtio_config: introduce size-based accessors.")
-Signed-off-by: Ruoyu Wang <ruoyuw560@gmail.com>
+Signed-off-by: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
+
+Changes in v5:
+- Update the commit message to specify the target used for validation.
+- Link to v4:
+  https://lore.kernel.org/all/4edb20e7-d0fe-4963-a20a-e5acbaf13f63@oss.qualcomm.com/
+
+Changes in v4:
+- Rework the commit message to clarify why reducing zone1_thres_count
+  improves BWMON downscaling responsiveness.
+- Clarify the empirical selection of 3 compared with lower and higher
+  threshold values.
+- Add power and performance measurements comparing zone1_thres_count=16
+  and zone1_thres_count=3.
+- Link to V3 :
+  https://lore.kernel.org/lkml/14d9e262-c3e6-41b4-a408-3d12185b0d48@oss.qualcomm.com/
+
+Chages in v3:
+- Update commit message
+- Link to v2:
+  https://lore.kernel.org/lkml/d72182bc-f8d4-4314-b2f1-c9242618eb67@quicinc.com/
+
+Changes in v2:
+- Update commit message
+- Link to v1:
+  https://lore.kernel.org/lkml/463eb7c8-00fc-4441-91d1-6e48f6b052c8@quicinc.com
 ---
- include/linux/virtio_config.h | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/soc/qcom/icc-bwmon.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
-index 69f84ea85..5401c2755 100644
---- a/include/linux/virtio_config.h
-+++ b/include/linux/virtio_config.h
-@@ -465,7 +465,7 @@ static inline __virtio64 cpu_to_virtio64(struct virtio_device *vdev, u64 val)
- /* Config space accessors. */
- #define virtio_cread(vdev, structname, member, ptr)			\
- 	do {								\
--		typeof(((structname*)0)->member) virtio_cread_v;	\
-+		typeof(((structname *)0)->member) virtio_cread_v = 0;	\
- 									\
- 		might_sleep();						\
- 		/* Sanity check: must match the member's type */	\
-@@ -529,7 +529,7 @@ static inline __virtio64 cpu_to_virtio64(struct virtio_device *vdev, u64 val)
- /* LE (e.g. modern) Config space accessors. */
- #define virtio_cread_le(vdev, structname, member, ptr)			\
- 	do {								\
--		typeof(((structname*)0)->member) virtio_cread_v;	\
-+		typeof(((structname *)0)->member) virtio_cread_v = 0;	\
- 									\
- 		might_sleep();						\
- 		/* Sanity check: must match the member's type */	\
-@@ -596,12 +596,13 @@ static inline void virtio_cread_bytes(struct virtio_device *vdev,
- 				      unsigned int offset,
- 				      void *buf, size_t len)
- {
-+	memset(buf, 0, len);
- 	__virtio_cread_many(vdev, offset, buf, len, 1);
- }
- 
- static inline u8 virtio_cread8(struct virtio_device *vdev, unsigned int offset)
- {
--	u8 ret;
-+	u8 ret = 0;
- 
- 	might_sleep();
- 	vdev->config->get(vdev, offset, &ret, sizeof(ret));
-@@ -618,7 +619,7 @@ static inline void virtio_cwrite8(struct virtio_device *vdev,
- static inline u16 virtio_cread16(struct virtio_device *vdev,
- 				 unsigned int offset)
- {
--	__virtio16 ret;
-+	__virtio16 ret = 0;
- 
- 	might_sleep();
- 	vdev->config->get(vdev, offset, &ret, sizeof(ret));
-@@ -638,7 +639,7 @@ static inline void virtio_cwrite16(struct virtio_device *vdev,
- static inline u32 virtio_cread32(struct virtio_device *vdev,
- 				 unsigned int offset)
- {
--	__virtio32 ret;
-+	__virtio32 ret = 0;
- 
- 	might_sleep();
- 	vdev->config->get(vdev, offset, &ret, sizeof(ret));
-@@ -658,7 +659,7 @@ static inline void virtio_cwrite32(struct virtio_device *vdev,
- static inline u64 virtio_cread64(struct virtio_device *vdev,
- 				 unsigned int offset)
- {
--	__virtio64 ret;
-+	__virtio64 ret = 0;
- 
- 	__virtio_cread_many(vdev, offset, &ret, 1, sizeof(ret));
- 	return virtio64_to_cpu(vdev, ret);
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/drivers/soc/qcom/icc-bwmon.c b/drivers/soc/qcom/icc-bwmon.c
+index 1ee9f5ce35cd..4cf1bf30d6d2 100644
+--- a/drivers/soc/qcom/icc-bwmon.c
++++ b/drivers/soc/qcom/icc-bwmon.c
+@@ -830,7 +830,7 @@ static const struct icc_bwmon_data msm8998_bwmon_data = {
+ static const struct icc_bwmon_data sdm845_cpu_bwmon_data = {
+ 	.sample_ms = 4,
+ 	.count_unit_kb = 64,
+-	.zone1_thres_count = 16,
++	.zone1_thres_count = 3,
+ 	.zone3_thres_count = 1,
+ 	.quirks = BWMON_HAS_GLOBAL_IRQ,
+ 	.regmap_fields = sdm845_cpu_bwmon_reg_fields,
+@@ -849,7 +849,7 @@ static const struct icc_bwmon_data sdm845_llcc_bwmon_data = {
+ static const struct icc_bwmon_data sc7280_llcc_bwmon_data = {
+ 	.sample_ms = 4,
+ 	.count_unit_kb = 64,
+-	.zone1_thres_count = 16,
++	.zone1_thres_count = 3,
+ 	.zone3_thres_count = 1,
+ 	.quirks = BWMON_NEEDS_FORCE_CLEAR,
+ 	.regmap_fields = sdm845_llcc_bwmon_reg_fields,
 -- 
-2.43.0
+2.34.1
 
