@@ -1,104 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796624803;
-	b=E55hTuZPGPdWKQP6XCGGuCPcIbVG0ReIsgm3M4I1wWQX80++3/H08zk0b9k/Nwb6oHw1
-	 h6hqE46I5/Y2Yk5h8cuDG+DkZQMxGBmChVJFN6jf9/CpL/mnWyRFGCEbKZIxsF2qarbKI
-	 HzAA048U7Qdo3Ei45XBO60ufHWS2alCLsppDGAfMnXUEjIuniE3n910bllIhJV61c0adg
-	 cLYBg61e02oYzTACm4bSwX55CTBc9n5sHVxiKoCosA614P29jhwxDrwWNSle6zMyW3ubf
-	 +Ww+sOmuVA+xyAoHy50XHVBwbzuZvTRV8fnM1hfebSJKyF9cMEtPNlMfNnTcTGAxFPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-	b=wZ3XPGyZ0aNQOPLEJzGWWDDOIXEV2jSsssiVYI8ft3ewOiFeABITfkR9l1PBmoARP2/u
-	 csIwRzxSDk+5k8BTz+Ken13uLVt+Ygh64NDDVCFOMO0tYVRNHPaymqMwtKSXU6cpJgjZn
-	 5LkSo1COAjzmcsR53sBj2oXutlu8QHweSdWkqw7dB3tpwsEFw28oOdioy4t0sqbn4SIdB
-	 P9sHbsQHk4Z9Fccw3akFl/FzFRVXx2kHAUVoliqUboa+DHx/ZM1+/OGU75/rhBIgpk9Wv
-	 RMyvngMDOu60DpQH6mvbdP4b249o43D95tI6iHLIpgbgVBnIUGQpmAYIxsVeoixAY6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG4rP1N3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796624890;
+	b=wj64C8TkhiclIU6LlriHFntwOuTXuqzPfgtB4jgA6vkeWBmTgBH5IWKwW3bDw54Ltwl/
+	 8OcGY418meEUg5sbqhRUBAhhuoW5LtPBJL/+6310f+GSAWVqdONFi/kmmjTAvu2WcGOLK
+	 BEnKGYCeYc69QrM4U7YR38xKuVf2l5MDQrUPl/EaiqvWRfClDUZCBnNBmAAzgv5I7dmUK
+	 FzqvjaDuJebLqbueZNWlyYBaP1bHpcYmIUfxiFnR4TJkSL6xzmR6oSBh/Lujk3V41gylU
+	 LZc19fbRjJJJKeGF831ihawlC1b1HZJ3aLH3CmS5sPurLJQyWGJ1CLp6Z+wHGXJeW6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624890;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MS1E4FGumhDXrinnmk8y9YWnCWMvDorL8pmWpPcLUVs=;
+	b=Z5mWzIWLlOYK67BRlMmeF5oLogpLWinntdRl8dXjiMyO1cjCj60ShNK7WST508AIAUu/
+	 dAi+IDSO+kzmtdnVHCmicScdsRFg4e0FcopH6GQvVMKhyzO4/5L20swXwaqVMMAfjazN0
+	 QrlgZmCkhlamL9/zoG2MYjvKe/7vSs4KeEPlMg35PxvP7b8BbQY4Gb7LAVAooPG3yBpSd
+	 V3tqOdO6Ooqt7tx5accmHO0rHqp8ZrXlNOq9lXIaklv1GYxM3F3UV1TRWAeRrsAwEhCHi
+	 dqb78RKV1zq01Vy91BXUqMBvO1ixHJ9i9PA4w8qcSaVnDHf0MRLqhZk04FZSL9HO+xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=YGDRti5s;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ibHOVRQc;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB516606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB516606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCAB606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCAB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FG4rP1N3
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso29679665e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 22:26:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796624801; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R2qFzs/XIWTqUu9RgBQ2rX7rB3hEf1vlo8QESzVp4g4U7bcl+09XVZzqx8ChPnaeSr
-         BsGlIPbrN7AIdOHpEN+hgr3dm7gh/aJ2UWeoNDzxTsR1NZDwpWQQEPiLujivlY+ds16d
-         uN7vy+nU3FtGAjrml6YwQp5sIiMLu0l/xLi0hXpm+iWnFm5nVVoG+0IU9lbGCKdoU/h4
-         aBAYbTXuuFJwu0a3Lfqb2FXAhYqBN1Auxlrp9lPRGVFq2f6XenbrMR/CqrkOVidF22GB
-         /FUlSLRpg7kh6+wWMTvPTLH0n37+816e1Y7frB6bdyHAohWJh5llV+DOQSvcqgZfNdAu
-         xWPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-        fh=1xvkERrFOCMpLWf6wZiafBWc03VItVXGqtUz5Ns79ys=;
-        b=CUo5GsWDCuGeKvVro7BBzPURVILRoOeNMEkXWzmdPxgqTE/7C6oSFOGpyf3w8/pY5D
-         41AqwpyiPrpfiw4eawkfhFbJmA455fKLy0tHaedlI5HKvnOxzFXwwLfzqaLZmQ0ukSQL
-         MXYxgAtSpRoAgBLXHOhhmkCIjHP718QRNFn3D7vc+FpXqL6Fb3SAsMtHUtCK9ZcXkPk6
-         SItvpSBu0zzwTstYeGl3H1dKT3PpxK906yscDkbUNywJie6Hu920kZqOhupsYfdSs7rA
-         ENR+N0zBSnJVHjMKnTOBxKFYBJLa7E1B305pcAEoPjpGpUDM6thCq5QA/b6HWQqCMEff
-         78Aw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796624801; x=1797229601; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-        b=FG4rP1N3EZeMP8/nm0ft6vtMg+OSvQlLciQJjnmw4IpMz+94uj8eOjD83OplANpYSD
-         dFCvqZxHEHwhT1lyWXAUfURHEmV66Nwt20EbsEekpJRsH+2KKMM3s61uqaLOe0H7CLww
-         TzytIJXmBDoKyy+cMIclnXdAUdZIFy1vd012qvFOncIqLcuZM32yKOuqkUiITzlsIzdQ
-         UqjOG3sep0vtITClkC5pc6iOV+fPKspLnApFv/IWR3t1lqHBrHWg8vwneXARTjsQtjel
-         LCiJbUBTZIJGTVI9nz4ZgcDcIXNi6Khbfn1yl0yQTLdJqSM+eqiP3oxlrMqJq3gitSLQ
-         EDqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796624801; x=1797229601;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fOtYtakMAtAjl3Arv4BiyuBKTzsm509/TrSqB65TFuk=;
-        b=tqp851qQHDKW99zoRVj54jQhSmt4U8+HC0RF1cbQAyPtbxvOd/0OJpR4AiD8QWiNGL
-         //2ZWB82xIlXHj52kU1erBY9aeHd2vNhOjrX1wCE2nlgRD/pyOV6tsnzbV7yXCUGWlK7
-         Gp2jdjfkm2ix2VfZ8afJiNAogJgW3TPWJ5GytxP114WfmAhHujut5ttLc3s939iXvyVb
-         RLNEAmnbWeOI7FBOG+T2IleFga271nLzyTLje+buYpa87bgBGmOqhlQCRWNyZHy6aTb+
-         9vrgUmPgRg/te20qrZlJbTbikP4nr/vtadJWgkzazm1KeapABFun+QmtFD8ctuIH0JRX
-         3fQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaoVaiBdWmslJvLZw5W6Dp0g20mJgyPFIh0zOutSe3FD8GYpQo6JdQANjNy8olZeks/Ngb32eouu12No0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95ugAHpvGXUbNkuYkskgC82voZu21GHJsOOnebLJf4/AFA9CrD
-	CanFHDiJsfAJEKkp72DyBWhlZGNr0knez9erSve+jGYbq7aW0DgD0xKI7ymD/N4CrbNiSc9EAdU
-	ON3n/4VLuXXUbfF7QNTH4ARxyt2Z730DBQGXz
-X-Gm-Gg: AZFdTZd16i53o05NHSEsIwCTH6yCTPkQU6/j/D7AZHPrXsxVcumz3F+EDxJ94xvqWIo
-	3SiZwUSg4fylcXyO8f205cvGF00mbIcmCM9VVxG4ui0E/DWsEwRBbG5uljrigbrrqg6PpDQJLZB
-	Pttb32mpRcGSiZi4TMGb4q2jf9KxHpDbiUpLcaprZX/31PPWgN170VEGPKPyyZrjvv0VWD3D9A0
-	cg507M+vophs2dg0uDXYBbAis17IjoW5B31rIPLwl6YwGkvzUaS2UUGwUZ35MJ41mT2R6ZBMXeV
-	wFD1Hc3Y0UI72VyaWEcEcdMI2ZuSLKZbSRpHjd/9NMU6sG8AHnPDfzjPvMvvvMhxEP9HxwSDPI4
-	J3K65hky5TML7dm1VyIOsky1EpZqfI+uyURcAO7e8xL1XC5pklyFuPDgsMd7Fk//s4B7L9Tb6vO
-	untwpYNqVvISND
-X-Received: by 2002:a05:600c:1993:b0:4a9:2a92:231f with SMTP id
- 5b1f17b1804b1-4bbeb8795e6mr164742965e9.7.1796624801162; Sun, 06 Dec 2026
- 22:26:41 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 6 Dec 2026 22:26:40 -0800
-In-Reply-To: <20261205084813.31396-1-sebastianchlad@gmail.com>
-References: <20261205084813.31396-1-sebastianchlad@gmail.com>
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=YGDRti5s;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=ibHOVRQc
+DKIM2-Signature: i=1; m=1; t=1796624889; d=talkjune.com; mf=PGIxYXVqMmk1
+	aXZld3oyeWp4c3FjNXdjc2huY240ZjRxbHJzcWFjYWFtaG5qZ3d2ZnkzbnFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:RXsaWG1F6jd2foDw03zE28GJy3Ab9Tz+c5XFTIX74gh2AUfcBxV6
+	1xyjiaeqfEWHSHcPYKYmXjlnyHhLQhOloUHC3R7L2RDvJnCoVYXpmF77NOaHRXPerTqXy9Gb
+	WygYM8kEa0j1wtGiOztbjP3Qzs/ntHdEGUuF/tGcCJVDT89svIU1BpDaBUTtDRbDQhXbCCeB
+	H6dxf74jK6wk2B6Ey4Lpgtlbj8Q8yaYeQvTF3g40pp0mkj+SNZ8l1k6uXr0Pb7P0+ydqPyHL
+	HoXbbZP7hl/9R7rZVmMxObe3GUksEr5KX35TUK53QmEF9w1EKTpFwsmUFe2X35yaLPf9Nbvs
+	Jw==;
+Message-Instance: m=1; h=sha256:GRIbjBzB6CF4jsDd8xYGDEB4Ev1myUYWbZwELAGc
+	uEc=:M53/OHo6FlJ7W89OIh3yIKeTeYxkjkZdQhD7h3qBvro=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796624889; x=1797229689; bh=
+	MS1E4FGumhDXrinnmk8y9YWnCWMvDorL8pmWpPcLUVs=; b=YGDRti5sR+RPLOBfOkidhcYQ2XZ
+	1jvCtsD70HEdnDTh4Qk45QPkNBTKPq9elddwAOiw+AGey+LD5y2sc8vBTK3HiPuQqRSQRyWOw4n
+	EeaR4ilmzXIb4gJaMAzjKbhwFYl5iRDObXZoDo4BD0i7GxkoCAes/ChMaNUT1LLLVCTGth3o7om
+	AZIF0+nniUSB3DItpOGmAZjp49oWxrc0PuzOoJp9Hu+5uhlOY+hdlaZ8LJiYuicASw7EJHrt2BY
+	YZmS76QN2RScGZB15cPO9IhM1RBqPNrtj0txmc4hVo7DMSyyo94ty4ZOxu7Sq505gnQol0V3jpg
+	vcEhf9uEOOL7Ing==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796624889; x=1797229689; bh=
+	MS1E4FGumhDXrinnmk8y9YWnCWMvDorL8pmWpPcLUVs=; b=ibHOVRQcvTUNyj5+f52UQ0kfah+
+	7pekuyy+MZZzk2uPT96CO+RlM6JdvIThFaVNHffYZzgqZwgSk3J39IPudCvhlVW2srY4iDyhPAF
+	uYQqCA+eI+lMTbUJmifRQo378wBVW4tz9AEjeR4OTRgKjpZo9oofrj/oeE93/CoKBFHs0QK9jAx
+	dD9xJJ60PoPltOKBT0LEYZrs+seKa2X/EaFoxuL0Qr6+sGe0wivbqdA5ymLfJFsNkPLzlxNZjRd
+	QI1XzLFh442SLGQk92uqRFQjAqRCvXNU48EPJ6AiGreESz6SEneLZXyLAXXC8L9R79NvhkNayPH
+	2v6JhpP/EKLLVDQ==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <LWV1HoSELQM79j71nIE08lV09CG1xKwT4fNy@talkjune.com>
+Date: Mon, 07 Dec 2026 06:28:06 +0000
+Subject: [PATCH 2/3] fs/ntfs3: write total_size in SetNewAttributeSizes
+ replay only if present
+To: "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
+References: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,80 +87,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Sebastian Chlad <sebastianchlad@gmail.com>
-Date: Sun, 6 Dec 2026 22:26:40 -0800
-X-Gm-Features: Aa3M54ooWPyrJ9fki8-vxclxNZcysqwfj5WbOzlMUv1Vi6ROYG3VMIC2kx1MCMA
-Message-ID: <CAJCsO8fEhhuboswkZrxHdvAxkSOKp+gB_N8RGR7dC6utkiW-_Q@mail.gmail.com>
-Subject: [PATCH] rtmutex: Initialize waiter::ww_ctx in rt_mutex_init_waiter()
-To: bigeasy@linutronix.de, peterz@infradead.org, mingo@redhat.com, 
-	will@kernel.org, boqun@kernel.org
-Cc: tglx@kernel.org, longman@redhat.com, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, jwiesner@suse.com, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Ah, sorry, I just noticed that Mathieu Desnoyers has already submitted
-a fix for this issue:
+SetNewAttributeSizes stores total_size whenever the log record carries
+it.  total_size is at offset 0x40 and is only part of the extended
+non-resident header (SIZEOF_NONRESIDENT_EX) that compressed and sparse
+attributes use, while check_attr() accepts any non-resident attribute
+of at least SIZEOF_NONRESIDENT bytes.  For a plain header the store
+lands in the next attribute or, when the attribute is the last one in
+the record, up to four bytes past the end of the MFT record buffer:
 
-https://lists.openwall.net/linux-kernel/2026/11/08/741
+  BUG: KASAN: slab-out-of-bounds in do_action+0x1691/0x2806
+  Write of size 8 at addr 00000000809cebfc by task uml-init/1
+  Call Trace:
+   __asan_store8+0x76/0x78
+   do_action+0x1691/0x2806
+   log_replay+0x5699/0x6256
+   ntfs_loadlog_and_replay+0x228/0x318
+  The buggy address is located 1020 bytes inside of
+   allocated 1024-byte region [00000000809ce800, 00000000809cec00)
 
-It looks like my patch duplicates his work, so please disregard mine.
+Only store total_size when the attribute is large enough to hold it,
+as mi_enum_attr() requires before it reads the field.
 
-Sorry for the noise!
+Found and written with an LLM coding assistant.
 
-On Sat,  5 Dec 2026 09:48:13 +0100, Sebastian Chlad
-<sebastianchlad@gmail.com> wrote:
-> rt_mutex_init_waiter() does not initialize waiter::ww_ctx. Only
-> __rt_mutex_slowlock_locked() sets it after initializing the waiter. The
-> futex PI code uses on-stack waiters in futex_lock_pi() and
-> futex_wait_requeue_pi(), which are set up by rt_mutex_init_waiter()
-> alone, so their ww_ctx holds stale stack contents.
->
-> On PREEMPT_RT, rt_mutex_adjust_prio_chain() relies on ww_ctx in two
-> places:
->
-> - [3] disables deadlock detection when the waiter the walked task is
-> blocked on has a ww_ctx,
-> - [6] converts a detected -EDEADLK into 0 when the original waiter has
-> a ww_ctx.
->
-> With a stale non-NULL ww_ctx the futex PI deadlock detection, which is
-> enforced with RT_MUTEX_FULL_CHAINWALK, silently fails. The caller gets
-> success instead of -EDEADLK and both tasks stay blocked forever.
->
-> This was observed with the LTP ghostlock test (CVE-2026-43499) on a
-> PREEMPT_RT kernel. It sets up a 2-task cycle and requeues the waiter
-> with FUTEX_CMP_REQUEUE_PI onto a PI futex whose owner is blocked on a
-> PI futex held by the waiter. The syscall returns 1 instead of -EDEADLK.
->
-> In this case [3] clears detect_deadlock due to the stale ww_ctx and,
-> as both tasks have the same priority, the walk terminates at the
-> following equal priority check before it can reach the deadlock
-> detection. [6] reads the same stale field and is affected in the same
-> way.
->
-> Initialize ww_ctx to NULL in rt_mutex_init_waiter(). The ww_mutex slow
-> path keeps setting it after the initialization, so its behaviour does
-> not change.
->
-> Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
-> Fixes: a055fcc132d4 ("locking/rtmutex: Return success on deadlock for ww_mutex waiters")
-> Signed-off-by: Sebastian Chlad <sebastianchlad@gmail.com>
-> ---
-> kernel/locking/rtmutex_common.h | 1 +
-> 1 file changed, 1 insertion(+)
->
-> diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-> index c38b7bdea7b3..1f56d40c3e66 100644
-> --- a/kernel/locking/rtmutex_common.h
-> +++ b/kernel/locking/rtmutex_common.h
-> @@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
-> RB_CLEAR_NODE(&waiter->tree.entry);
-> waiter->wake_state = TASK_NORMAL;
-> waiter->task = NULL;
-> + waiter->ww_ctx = NULL;
-> }
->
-> static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
-> --
-> 2.51.0
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+ fs/ntfs3/fslog.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index 6d40dc26df..f2859d0872 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -3561,7 +3561,9 @@ static int do_action(struct ntfs_log *log, struct OPE=
+N_ATTR_ENRTY *oe,
+ 		attr->nres.data_size =3D new_sz->data_size;
+ 		attr->nres.valid_size =3D new_sz->valid_size;
+=20
+-		if (dlen >=3D sizeof(struct NEW_ATTRIBUTE_SIZES))
++		/* total_size is only part of the extended non-resident header. */
++		if (dlen >=3D sizeof(struct NEW_ATTRIBUTE_SIZES) &&
++		    le32_to_cpu(attr->size) >=3D SIZEOF_NONRESIDENT_EX)
+ 			attr->nres.total_size =3D new_sz->total_size;
+=20
+ 		oa2 =3D find_loaded_attr(log, attr, rno_base);
+--=20
+2.53.0
+
+
