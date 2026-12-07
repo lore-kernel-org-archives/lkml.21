@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666006;
-	b=3w7m9zSDi+diOrHFt7s40oKx+p68ProOabTwZfv70vFQoa4NEuw1p5S09JWNzVL+mhXX
-	 7GNXZjI/pel491UUb1HKZpwPF3N5kUacfmCL3Ijcmw5/HM++T6kvhKslp3gwqgxnc+Tv6
-	 f8bPQO5g3cpV9BBKgezG4RRcf9PGRlKMSXfwoWNyvKxeSJBLJeZSu93sh+6h/p5xeIDcy
-	 VKm94VRCdwELDiJt/TxieYBK3zmyIfXOjhAvspK4BddYR/KhEm1+fIcRsheg5PgXXwMRy
-	 X+DN2O0+R6q3KvTJi2SiB+xmA/v2VLjWKoNIF+MpPbMmZ4cXvBvA7mGAgRwBqPBx07w==
+	t=1796666024;
+	b=V3zzKehxhR9uHiOKj50SRBOPznrGL8Nnh6C0CWp4VPszkXODKr2eihQO3s4M3//tSyoa
+	 yp92u85a+WOrWgbfYj1l9H9EqpQfqcn7LAXKCoI4vbx/2008rS3cFw51RUjMvWeT1r6qV
+	 D+nWeS6Kgc168b+9t2me+wczHntvwiPJEAOwFw09u/SJ6jUIaPs2kMhZupz3vPiDUYGUm
+	 UHO+1GzkHbuvWaRu/wcT0kdBEcuzVAZmiRfIuHPQochiYleluv2ErFbBu3LPZy5JWfdV9
+	 XanBfGDtDD/HpaBPXjyCBJRd1zUFvprv3K6PM7ulGBsTru1AeD6vbDmMVwk3XWmchUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666006;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=a5Pd1PdGFJSHKjTHv8eQhsxBtgFOB2972ArzsLhr0BU=;
-	b=18Aoewd7WfHDu6bBitL5YbjzU2hnEKNAGg+L4OukwYjEk9QwD9Kwe+Ha6HvK4+WzUICe
-	 c3hoF/TIP7Nu96wSd5Jmn1AkB2o1QSvEDxEFaK55Ve3LXz5yuwosEtLKmbQm+2two7zdW
-	 UouHtdDLKYXEvHy7jnWANqO9SRT34OBxJWN1XofoWULcwrFAf4yeZt8Ad8BjYE4odaOSe
-	 Slo/6s+G2EwQPgyqARY4lM1zsMX4vuBq3Lnt0EDdi2mlEbYf6ix938rC/tyzaRH6YxwZP
-	 X2UUvq/7vjcFIGe7a5cJa9yThEtNTSWXpcAcfn6K/XfSMfhlszxjIWVCTjAxo1b55mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666024;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=WGRjn7yIEl6m0l8/OaYx4uD2cBYyapHoCB+upAUmG1c=;
+	b=W/wlIH01OXtrIMOSVewmlJF+8gNwvhnY4H4ONOjigLEepjm9JpgVoTqOMbcNzklXGSHq
+	 tPcY64Kb0p90cuj+T1TQBGHfcJk+Lnvhn9ygvqdhxDCqAQlQZjJ2iOtZDsDLnRY7Mct3x
+	 egTE7QNxl8s7/Z5p0yoixq1khxtahVy6sdJ8vytjqP6NJF21SNL8ayHZJ+yVW5mjrcm4p
+	 7ejrpvX1sJGRblCQs6bzqnRP1hKmLLlM058mqZu7zepwKS5GrSGpXtPCGs+vJnCs7Lptg
+	 2Q0FMadi53qB4aeZKAp1EDzZjCSYaUNmE8aaLaLhlRxG48BPMH7h4kUK0OP3D4AgSCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PAObU2va;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=oElQCMAm;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8381D606A31D;
-	Mon,  7 Dec 2026 17:53:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8381D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E9E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:53:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E9E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PAObU2va
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=a5Pd1PdGFJSHKjTHv8eQhsxBtgFOB2972ArzsLhr0BU=; t=1796666005; x=2112026005; 
-	b=PAObU2vaeABrJdWS4q3p5XOzhQ9uxCtVbSW+ESi3/EBxvkznB6M1Cu4sPPw4Hael9/rQEzrXxr5
-	LpHSCXGxZuRPkYpeKLGsAZOKm58aWzOVaMfk5RZtl2cYQXlVU8ge70VPKEfrua0oSUVSIeEYpx6Cs
-	ClC0pQWjnQNdef8pt5bBQvRk7R4caX4ww2TAChcp4dK/gQMd5668v2i3uQEsLE6bTIrc2DYbDVfNJ
-	BHQxxhfqVkyM815PGliSPHXWdKXxLuEf1cjgMEdUfdW7g6ufNBlPu01Kl9M0mJJaQkE1GDyf95mPL
-	N021tkTtGCQpR55+MBG07xYCM8qIpZ0aRXbg==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xactn-000000038YG-30Em;
-	Mon, 07 Dec 2026 18:53:15 +0100
-Message-ID: <fb2c8692-b7ae-457e-8f6c-4bf8291b4b7d@igalia.com>
-Date: Mon, 7 Dec 2026 14:53:21 -0300
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=oElQCMAm
+Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 957BB120A73;
+	Mon,  7 Dec 2026 17:53:29 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id 829B220025;
+	Mon,  7 Dec 2026 17:53:26 +0000 (UTC)
+Date: Mon, 7 Dec 2026 12:53:19 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, LKML <linux-kernel@vger.kernel.org>,
+ sched-ext@lists.linux.dev, Tejun Heo <tj@kernel.org>, David Vernet
+ <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min
+ <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
+ <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Jonathan Corbet
+ <corbet@lwn.net>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha
+ Levin <sashal@kernel.org>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
+ renice under SCX
+Message-ID: <20261207125319.61965ab9@gandalf.local.home>
+In-Reply-To: <axbtv-Pb6v4qvH07@gremlin>
+References: <20261204093507.424049cf@gandalf.local.home>
+	<20261206072525.GA1047183@killaraus.ideasonboard.com>
+	<20261206184055.541468d0@robin>
+	<CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
+	<axZ75jXxF8qStvdo@gremlin>
+	<20261207123009.4973d368@gandalf.local.home>
+	<axbtv-Pb6v4qvH07@gremlin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,114 +72,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [libc-coord] [PATCH v9 04/14] futex: Introduce
- futex_get_robust_lists() and futex_sched_data::robust_lists
-To: Gabriel Ravier <gabravier@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Waiman Long <longman@redhat.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Peter Zijlstra <peterz@infradead.org>, libc-coord@lists.openwall.com,
- Arnd Bergmann <arnd@arndb.de>, Florian Weimer <fweimer@redhat.com>,
- linux-kernel@vger.kernel.org, Ryan Houdek <Sonicadvance1@gmail.com>,
- linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org,
- kernel-dev@igalia.com, Darren Hart <dvhart@infradead.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
- <20261204-tonyk-robust_futex-v9-4-743d68d488b5@igalia.com>
- <4af6f568-77b5-4c6d-9189-c20871bcaf58@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-In-Reply-To: <4af6f568-77b5-4c6d-9189-c20871bcaf58@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 829B220025
+X-Stat-Signature: ftcjimj3n3xz5mihdnmp8btoztz6jujp
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/PBpXKPKZ+vifmit26pjUuN/fvgzWD2J4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=WGRjn7yIEl6m0l8/OaYx4uD2cBYyapHoCB+upAUmG1c=; b=oElQCMAm5tjuHstVMGh6+1CWQiiUVgclMGr6NpzabXkEtPNxEaBRq8xh9CzuNmzcCOpq+cbjR+wlt6hL4BW3YOOWQW+FOOHT0qj5yboqJNDlKKbigDX6Sy8dn/klCaR0zpt/oUbDBuGfa1CfvpKS7eh+RSLxQtxROBfI5+dJx7U=
+X-HE-Tag: 1796666006-195329
+X-HE-Meta: U2FsdGVkX182eRmeZPQVgkNPrbqoXy2xMRYxLCWlks1m+tXaOHq48m3rZuIhZ0jXYQhAszrLQYulq9oL0vnNPRbHpKm2qBmK9LNkso2VFc1vdH/j0Rw1w2c1wn+biJN7E4OtKptzn8kmFJ/0dOtjaH/cWd/MKgiW3A3lmFwvSbdhsgCRxDWLklo1ftJncEF0pbksSX71J2Qh8M4asooF6BQPBlJ8AYw3OzpaFOLkWwCz7Dob3KjEnBvESAYO7iiplhuzlClICDpQKlD/ZkTQwTmaCrVXFDdM+D1dTIl9D6nBJ0vmT8MlLFoiOYNyTnkgE/MWrRX1f7WkSsTCIApYUjXUFX6OlRPS
 
-Em 06/12/2026 12:42, Gabriel Ravier escreveu:
-> On 12/4/26 5:15 PM, André Almeida wrote:
->> Add a new field robust_lists to struct futex_sched_data. This field 
->> stores
->> a pointer to an array of robust list head pointers, to support multi- 
->> lists
->> per task.
->>
->> Create futex_get_robust_lists() to get the robust_lists pointer. If the
->> list is not yet allocated, try to allocate it. The caller is responsible
->> for checking if the allocation failed and if it's a NULL pointer.
->> Allocation is race free giving that this is a per-task data, allocated 
->> from
+On Mon, 7 Dec 2026 17:41:57 +0000
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+
+> > Having people who understand the code and use AI is so much better than
+> > those that do not understand the code. Unfortunately, I think the only way
+> > you really can understand the code is to work with it manually without AI
+> > assistance. It's fine to have AI review your code, but if you are not
+> > making the modifications yourself, you are likely shutting off your brain.  
 > 
-> given that :)
-> 
->> syscall context.
->>
->> futex_sched_data::robust_lists has two reserved indexes:
->> `FUTEX_ROBUST_LIST2_NATIVE_IDX` to store the robust list head pointer for
->> the current syscall set_robust_list() and `FUTEX_ROBUST_LIST2_COMPAT_IDX`
->> for the compat entry point head pointer. Those elements will be used to
->> replace futex_sched_data::{robust_list, robust_list32}.
->>
->> futex_sched_data::robust_lists will be freed in a following commit.
->>
->> Signed-off-by: André Almeida <andrealmeid@igalia.com>
->> ---
->>   include/linux/futex.h       |  1 +
->>   include/linux/futex_types.h |  2 ++
->>   kernel/futex/core.c         | 12 ++++++++++++
->>   kernel/futex/futex.h        |  8 ++++++++
->>   4 files changed, 23 insertions(+)
->>
->> [...]
->>
->> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
->> index bcfa59168911..dc5b6379060e 100644
->> --- a/kernel/futex/core.c
->> +++ b/kernel/futex/core.c
->> @@ -1124,6 +1124,18 @@ static int handle_futex_death(u32 __user 
->> *uaddr, struct task_struct *curr,
->>       return 0;
->>   }
->> +uintptr_t *futex_get_robust_lists(void)
->> +{
->> +    uintptr_t *rl = current->futex.robust_lists;
->> +
->> +    if (!rl) {
->> +        rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), 
->> GFP_KERNEL);
->> +        current->futex.robust_lists = rl;
-> 
-> Weak-ordering architectures like AArch64 or POWER (from another CPU's 
-> get_robust_list, starting on patch 6) can see this pointer before the 
-> zeroing stores, so thus can leak the stale heap contents (from before 
-> kcalloc's stores) straight to userspace.
-> 
-> 
+> Asking smart people to not use tools as they like is silly IMO. And it's an
+> unwinnable arms race to try to identify it, long-term.
 
-Right, good catch. Hopefully rcu can help with that:
+I'm mostly talking about new contributors. I rather have someone
+contributing that has a vested interest in our project. There's way too
+many AI vibe coders that just want to check off a box to have their name in
+the Linux kernel.
 
-uintptr_t *futex_get_robust_lists(void)
-{
-	uintptr_t *rl = current->futex.robust_lists;
+There's no skin in the game from those that send AI fixes for the Linux
+kernel. Sure, if someone with other credentials (like contributing to gcc,
+clang or Rust) were to come in with AI code, I'd be happy to help them. For
+people I've never heard of, I rather have them learn to write code by hand
+than to just feed me their AI output.
 
-	if (rl)
-		return rl;
+I'm talking more of these people that spit out a bunch of patches and use
+my reviews to simply feed their AI bots to do things better. I'm not sure
+the people I'm talking with are even reading what I wrote. That just makes
+me feel sad :-(
 
-	rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
-	if (!rl)
-		return NULL;
-
-	rcu_assign_pointer(current->futex.robust_lists, rl);
-	return rl;
-}
-
-So the assignment happens only when the memory is ready to be read.
-
->> +    }
->> +
->> +    return rl;
->> +}
->> +
->>   /*
->>    * Fetch a robust-list pointer. Bit 0 signals PI futexes:
->>    */
->>
->> [...]
-
+-- Steve
