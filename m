@@ -1,107 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796681724;
-	b=mk2sRVVcT8RcWvbXrFUDcMWnH2RTs6bPJkAjptgGHYVVVtfcraRJejvPRc5QOx2fcx6u
-	 n/E9e3H87VoHYYpfeve4bSkmbeJbps5ZZLabqtHqj7SKeUqDHqnrDigPY7LR1LXc8do0H
-	 GGpDb/1ns+L3tlmk/Gs8QszENeR0QRFkO8AA9dTslb4jmOdNAu3UNUMWQoFeqLndrkEvE
-	 t+3U3LXKE/B2EPCCE7erZyNzRLaJLISeAs4yCCnpGIXtoskV5W+ULD69APgh6PKni4u6O
-	 obsBBnnftdU/+RQku7o/zjIygtbDErbVpak8e8IhprVhTqqb0oCkmOnjIk0irRm3yQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681724;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+uQmrLDSqifH0wjDN2MOfknZ18hGx5DDKYVfXgJyBgg=;
-	b=VInbVnMABZrgaEUcUDxDGWmtIvi3nEiG+blb4fFYaCejUEB0xq0+55G4l+r/PEBgSbiS
-	 03JEnl488J2aoT+piu3z6NcHoTm3Jc01B71ZXtG4L4qleCIyMUfS0m4TnjTuIgu4u0AbL
-	 6XldhPLnjEYKi9cAQ6NzpErIwOpmL5W27KYXgb1exXnEJHF+eRBXkws3Ir6pIjKFEQ3V8
-	 7WuEXjfopcV0iidjr6Dyp16wNFan1zRw2yFySycMkOYcSuRagTEuMW5F9i0RQz5ozo9GA
-	 dSGPXlwyPrsN1bBRled/drMSSToHSkN4t2JzCdLayZO2qNqX0niYLbuN51SZ8yUcw4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iokpp.de;
-	spf=none smtp.mailfrom=iokpp.de;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=LFEDImRc;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=pH6VLCP7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.82])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796681733;
+	b=UM2H8MomsH0Ww/jC5vdlRkjlqwLF3DT2LXBS0PGucZa18cqZllWIbVEzpGH2BD1FIm06
+	 H6TsByRRewKd64yCbyUdZLYfQqg3xYaooQff2h4P07xVmFWMpy0mgsjyZ2lLTWKwUKIcc
+	 ZG+LAXENCAgmhujBRBHuFtTbYVbsiw2AYQdYX8B8U/+G92CUOyS/UFQrqSmKhYhe8D/Uv
+	 ct2THeoi+603nHbpKNnRhTaNtDWkVwxjjNAEMC2+Zim0/DA+DxWyxncbOnJl1F2LFwZhg
+	 XgzJNYSRtKvdNt3BYRBtgbIRmJCgeR4D2HkMdedTo4DnFyf2yQ9O8o2B98IJKI6Vn3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681733;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=W4GGNtJPf8l8OgDO6fGjiGab2wJMZv+V0njnklr7Yb8=;
+	b=et86Y8MzlgcUolf2jlTzBJH67G+6CESZIBDzp8jw2fcOYF3vPQZnUmrw5EUhRZp8z/Xo
+	 uoY4w1upNKTh5V+XrnterQ0kJte261EYFdbyIb0YE158mbSBQ/nNDHPRP7DDpxO2e8Vpa
+	 aGMgV45+Lbz1vNlODGajeK050J4STVo1juLwrRIXF7uT29jeN9CCPaUl+csdjpwODZnHI
+	 TY5pMjVSpsOjoPpeY2X4SGhOLOC9v89LrpuYntAd2YFJtTfLObjyv+Vv6balSQN3imxaF
+	 8LsP/YA5AmgJU4jnJxkPe8R4S1txVqr5tfuvHItWs2GBP6l1iBJLgZyW813W9Lnj0xA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AjxnTdfx;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6221D606A33F;
-	Mon,  7 Dec 2026 22:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6221D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iokpp.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=iokpp.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27C7606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:15:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27C7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=iokpp.de header.i=@iokpp.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=LFEDImRc;
-	dkim=pass header.d=iokpp.de header.i=@iokpp.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=pH6VLCP7
-ARC-Seal: i=1; a=rsa-sha256; t=1796681683; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=tdj8KikfzmQa4a0k4AwcGtMdjXWxqLbkwfuOw+ZSWQXvnGk4c6uglcfPFTEYQpgZD0
-    rtwjNWr6D5O105aB+Ljor8uxwJa4FBBf7dokWSWT6TCOzVxq8vedYPXEwh3A07CS9q3+
-    Yjxaf3FX+px1c9hTxrtfk8EUl+cV7pLZhe+kWR/0BZoituoduxPSNWviC7CXuqOD5Xjb
-    fH5eaUElTW0EzjxR3MzM42M1uwrnzPpZvR+D6GxefBb0YF3/UYUsTxMZMuh7HTC6dszf
-    H9/UFhxWKUuvsb7nWxidIoXawhUExHvhyLKkSqOJHTQnI297BXtxMwzD4Xjy/dGKg8uZ
-    Rw/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796681683;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=+uQmrLDSqifH0wjDN2MOfknZ18hGx5DDKYVfXgJyBgg=;
-    b=VjnKEN0oSa/1ZarrrrHANSjiQxw2frbuqMc2hzMvO/UfJYBokXTtnIt9Hsiwd0HXNx
-    QpqZERWN0pRxgGJGJgWuETk8IERXTuBeic11z+XlGGkXwylyPku2PCHhh1MbmZcG6tGS
-    ghO+gWnDl5UjkTYJX13amEtozAOz/5WHX5pf89WHPxRWiFKW8HVLczkaxAf3HEtcNrxm
-    TuuDmcV0KVxQ4nlpQrpFYzV0TzpsNiofogpfk7lc0gM3QjoZxkXocHe4C2cWz3M598qv
-    X7xCCM5JpldiT12+gg24+nuM4pulz8fBJ9LlMEl3HzJMxHx20Bey1w+RPWJk4EFwZrN9
-    uZAw==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796681683;
-    s=strato-dkim-0002; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=+uQmrLDSqifH0wjDN2MOfknZ18hGx5DDKYVfXgJyBgg=;
-    b=LFEDImRcCLe40/rOK1OYf4NO0h4BjLWVPugL8fVrXOmMpTvId0ZDnI8ydi1CQX11+x
-    zEekj4wxCNKGbm/VrGVs7C6/GyO3js3QLuD8dB2vlHjNfmogvcClGSiQ86wU7x3H1HK1
-    zfMhgvAxvJV8trvHVRB8XRFrr82UoBZ9vWRi6hO20TPSzmxxc8az+GxJNJ3To36QNRKt
-    SnoREGB1xWun0zd0PVmhvB9IRbXlvLOLxp35/8bh7951VX/RmyUxyqUJCoNaDePph/Be
-    ERiQ4bSIgLi6Jo36m463xN8G/y0e9kiheNhyQz8qB6F4O6lcz8IKYq1TDVyeM5FYkWQy
-    SJVw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796681683;
-    s=strato-dkim-0003; d=iokpp.de;
-    h=References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=+uQmrLDSqifH0wjDN2MOfknZ18hGx5DDKYVfXgJyBgg=;
-    b=pH6VLCP70262aYOxOq7KqYV1PQbSRjwV7por51foOuPtK3gVIqzpsolWIARfYx3HrG
-    UYcbNuaYwwOxnBE/s5CA==
-X-RZG-AUTH: ":LmkFe0i9dN8c2t4QQyGBB/NDXvjDB6pBSe9tgBDSDt0V0zNriHg+YfT0rGaTpIu+qOOHzSpF788TLKi6ad1ylsugSEqBqKw="
-Received: from p200300c5872329e6326c119b3fd629b0.dip0.t-ipconnect.de
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id z831ad2B7MEhRc3
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Mon, 7 Dec 2026 23:14:43 +0100 (CET)
-Message-ID: <f682c96a05455bb2c223dc900af6cef4a90e4d77.camel@iokpp.de>
-Subject: Re: [PATCH 1/2] scsi: ufs: core: Factor out TX EQTR preset
- measurement helper
-From: Bean Huo <beanhuo@iokpp.de>
-To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
- <huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, Bart Van
- Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Stanley Jhu
- <stanleyjhu@google.com>,  "James E.J. Bottomley"
- <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
- <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, Peter Wang
- <peter.wang@mediatek.com>,  linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 23:14:42 +0100
-In-Reply-To: <20261204114249.2115343-2-powenkao@google.com>
-References: <20261204114249.2115343-1-powenkao@google.com>
-	 <20261204114249.2115343-2-powenkao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
-User-Agent: Evolution 3.44.4-0ubuntu2.1 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AjxnTdfx
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so954678b3a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:15:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681732; x=1797286532; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W4GGNtJPf8l8OgDO6fGjiGab2wJMZv+V0njnklr7Yb8=;
+        b=AjxnTdfxpmvJ0r5QkIQZj4aCcKsCLfiTORNK5LOpF9wh8hddW4UpV+A864j8mcQS3B
+         LOyYwtbw2ZV/PGuRrmZIL2QaQ5MWJyt4DATLd9De1RLpjPNWJNw+G2qhB4HX1qvfEUK9
+         e3s+hWpYakxl5gH8nHz9zF5QaSWPKdAU/i6dz5cimvSRxeT/elg+OzRXmQrWdfPzRWpp
+         4Et29bYdRPZ8CuGAAg9IRtxxYig0jHFK0SKUXVzfRnYqsl5mpbdRFQ+ls1+HPQBH6Xi+
+         IKjMrBo+5IFx2/DPGAWdUGZ2kfzXui3CRygfREl+FlAq9iwzCCIkRYkc00N5hBPXAfo0
+         4/Tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681732; x=1797286532;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W4GGNtJPf8l8OgDO6fGjiGab2wJMZv+V0njnklr7Yb8=;
+        b=bD7WwOhsyngaJXpuS2i2rhY0a252cjPw/euwcpVqBqNp8nswxhTPSH1N416aPShIWU
+         E5aOb69Nj0r5Ox5jv32FqpNHWh/o3KGA/vQLn7srZMLQaNAJ5eB8hyCFn7e9uk9WxQRt
+         wgb0Lk6+hiKzLHFOP2W6Sh/9yA3KqS8nb/v0s8a4IPAQzbNIIYNmm4tQxIl3x784T6dQ
+         npx77xwyOP5fowoiB9qDJGSeVhhjK/aXoOpFkcYlSw4W+srgB6arTjKS7UD9WVg+swAe
+         4WyymK1nQst5sf5lMnyHjCfnmXdNXHyBWJQtQiA0oTvCTJ5q8r4m6h3pBrbfiQrwnZw2
+         W2rQ==
+X-Forwarded-Encrypted: i=1; AL+hErEC8pfRwqwlNq8PzSpRtnTHMjIpkfM0qv412Byx9l2CEyN1508x6KiKvXMk/MdkPdV+ZEZvk07XxQ8PT3U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQqZ6BUkx8DpKA+BGuCjA2En1IrcNMnhvuxqL42ig8vUao8Zdi
+	gXiFSMsHxqifq0+xoZzoQuAXA4MB3QzdA5GDmFNHu7M82v9ibTa4f2GsqJiSh8JWnO5830jHjpD
+	Xfzh2Ng==
+X-Received: from pjbrr8.prod.google.com ([2002:a17:90b:2b48:b0:3b4:1351:6107])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:5910:b0:3b4:a63:d55c
+ with SMTP id 98e67ed59e1d1-3b5e0652f8bmr10530338a91.30.1796681731980; Mon, 07
+ Dec 2026 14:15:31 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:17 -0800
+In-Reply-To: <20261022021227.295495-1-seanjc@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,38 +78,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261022021227.295495-1-seanjc@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668143390.60479.6392032528441929357.b4-ty@b4>
+Subject: Re: [PATCH] KVM: x86/hyperv: Explicitly reject VP Assist Page reads
+ if cache was clobbered
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Content-Type: text/plain; charset="utf-8"
 
-T24gRnJpLCAyMDI2LTEyLTA0IGF0IDE5OjQyICswODAwLCBQby1XZW4gS2FvIHdyb3RlOgo+ICtz
-dGF0aWMgaW50IHVmc2hjZF9tZWFzdXJlX3R4X2VxdHJfZm9tKHN0cnVjdCB1ZnNfaGJhICpoYmEs
-Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoCBzdHJ1Y3QgdWZzX3BhX2xheWVyX2F0dHIgKnB3cl9tb2RlLAo+
-ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqAgc3RydWN0IHR4X2VxdHJfaXRlciAqaF9pdGVyLAo+ICvCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqAgc3RydWN0IHR4X2VxdHJfaXRlciAqZF9pdGVyKQo+ICt7Cj4gK8KgwqDCoMKgwqDC
-oMKgdTggcHJlc2hvb3QgPSBoX2l0ZXItPmlzX3VwZGF0ZWQgPyBoX2l0ZXItPnByZXNob290IDog
-ZF9pdGVyLQo+ID5wcmVzaG9vdDsKPiArwqDCoMKgwqDCoMKgwqB1OCBkZWVtcGhhc2lzID0gaF9p
-dGVyLT5pc191cGRhdGVkID8gaF9pdGVyLT5kZWVtcGhhc2lzIDogZF9pdGVyLQo+ID5kZWVtcGhh
-c2lzOwo+ICvCoMKgwqDCoMKgwqDCoHUzMiBnZWFyID0gcHdyX21vZGUtPmdlYXJfdHg7Cj4gK8Kg
-wqDCoMKgwqDCoMKgaW50IHJldDsKPiArCj4gK8KgwqDCoMKgwqDCoMKgLyogU3RlcCAzIC0gQXBw
-bHkgVFggRVFUUiBzZXR0aW5ncyAqLwo+ICvCoMKgwqDCoMKgwqDCoHJldCA9IHVmc2hjZF9hcHBs
-eV90eF9lcXRyX3NldHRpbmdzKGhiYSwgcHdyX21vZGUsIGhfaXRlciwgZF9pdGVyKTsKPiArwqDC
-oMKgwqDCoMKgwqBpZiAocmV0KSB7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGRl
-dl9lcnIoaGJhLT5kZXYsICJGYWlsZWQgdG8gYXBwbHkgVFggRVFUUiBzZXR0aW5ncyAoUHJlU2hv
-b3QKPiAldSwgRGVFbXBoYXNpcyAldSk6ICVkXG4iLAo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgcHJlc2hvb3QsIGRlZW1waGFzaXMsIHJldCk7Cj4gK8Kg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHJldHVybiByZXQ7Cj4gK8KgwqDCoMKgwqDCoMKg
-fQo+ICsKPiArwqDCoMKgwqDCoMKgwqAvKiBTdGVwIDQgLSBUcmlnZ2VyIFVJQyBUWCBFUVRSICov
-Cj4gK8KgwqDCoMKgwqDCoMKgcmV0ID0gdWZzaGNkX3VpY190eF9lcXRyKGhiYSwgZ2Vhcik7Cj4g
-K8KgwqDCoMKgwqDCoMKgaWYgKHJldCkgewo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqBkZXZfZXJyKGhiYS0+ZGV2LCAiRmFpbGVkIHRvIHRyaWdnZXIgVUlDIFRYIEVRVFIgZm9yIHRh
-cmdldAo+IGdlYXIgJXU6ICVkXG4iLAo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgZ2VhciwgcmV0KTsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgcmV0dXJuIHJldDsKPiArwqDCoMKgwqDCoMKgwqB9Cj4gKwo+ICvCoMKgwqDCoMKgwqDCoC8q
-IFN0ZXAgNSAtIEdldCBGT00gKi8KwqAKU2luY2UgdGhlc2UgdGhyZWUgc3RlcHMgYXJlIG5vdyBt
-b3ZlZCBpbnRvIHRoaXMgbmV3IGhlbHBlciwgSSB3b3VsZCBkcm9wICJTdGVwCk4iIGZyb20gdGhl
-IGNvbW1lbnRzIGhlcmUgYW5kIGtlZXAgb25seToKCiAgICAgICAgICAvKiBBcHBseSBUWCBFUVRS
-IHNldHRpbmdzICovCiAgICAgICAgICAvKiBUcmlnZ2VyIFVJQyBUWCBFUVRSICovCiAgICAgICAg
-ICAvKiBHZXQgRk9NICovCgpLaW5kIHJlZ2FyZHMsCkJlYW4KICAgICAgICAKCg==
+On Wed, 21 Oct 2026 19:12:27 -0700, Sean Christopherson wrote:
+> Don't try to read the VP Assist Page if the shared PV EOI cache has been
+> reconfigured via KVM's actual PV EOI MSR, as trying to read 624 bytes of
+> info when the cache is setup for only 1 byte will trip the sanity check
+> WARN in kvm_read_guest_offset_cached().  Ideally, KVM wouldn't use shared
+> state to track the VP Assist Page, but in practice no sane guest enables
+> both KVM's PV EOI and Hyper-V's Assist Page at different addresses, i.e.
+> not allowing both to co-exist independently is "fine".
+> 
+> [...]
 
+Applied to kvm-x86 misc, thanks!
+
+[1/1] KVM: x86/hyperv: Explicitly reject VP Assist Page reads if cache was clobbered
+      https://github.com/kvm-x86/linux/commit/44b02da64cb3
+
+--
+https://github.com/kvm-x86/linux/tree/next
