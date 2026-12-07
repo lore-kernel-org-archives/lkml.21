@@ -1,62 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685562;
-	b=Qn1KEmDj5d6TX535EKC+oNXazm+HTVKMkDrJZct9cO2ildmQHPw9hFNNJfv9Rw/u2kjn
-	 5qFJYvddceOp1ygKeADGHK54rmn6+Y8zmO5O5mdIim2kJLZUtjFEFuVzZci9niI5lkxfD
-	 aVnJ033h4VQp4z9i/ynczioyPmBHZXaGUgocnN/M8DB11Fjvz7eTT1rw4/mDsKka9+91I
-	 i8uZhi6UFlDqsUcW7yqA0oplQ4461hUHMSfnso83wOQuRzQuuHW9zuHt59XmQItcaLS8u
-	 J0ZPeFpk8oY28tJM/79TvbNjXHXftyQ0r/DFK3CotCbUAxPhQ4cg1hnmbtpYSGcizQw==
+	t=1796685557;
+	b=iNEBt48frntMAXGnnSZtRMkndq4/CpuX/IFVRSdlM20lA9ijRm08MRNvCghfOf6wOvkt
+	 1T4B6ruE+bYWeWcoE6QOqBbhFhGFD+FXRDiC+zanrFqMjq7nI3Y1yIX0tJneynZPl0JQ7
+	 0DPt0TJ+aLHvxIJHFl5EPLBA6X7S6ZKNVb5S36KnYtdunjVFt56MDVTkloaWmmReB+z76
+	 B6OxHidwOVgVrVvXoVG/gMCHt2cOTjWaIFgyuBW0w0dZnsJUbm1O4QAS8yUeQuDuqtkrI
+	 /w2h/alyvICE18APft9qqFBHi2T5CQXxUfiFlF2SvNK04jiRbDwV3QOV75tOxG4viJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=iqABjFrvScxxsoay0sqf57u84Y6DN79reXerZaxVHdk=;
-	b=R0MtRRg+oLIAZlMJ2WJfZPOWvBKCgYqwu1nwovzIvfUsEkImwnFPcjo1q37KHSGsumoo
-	 OUxe/vPou7F3Whq2Z/IXKNDRLLG8mQbmz9eb4Ed6Zdy/q3MBfkfklUgSe0Ra4IkC/flD0
-	 yFsOaMWfOXK+zdfqafeZ+CKxJTqjHX3znyDvPRgMdeC4yGx9ZoW+aDlNZXkdd6UEQXihL
-	 lvrhC+j9T6Kasi1Ojvy2awPLCSQRcRLVb95IaX8qXwc4Z3aDsOTzfK3hPU3o4fPHxVuhn
-	 thjJQmCNE9buAiqR1AeQIHkxcSu/e0AH/Io17AVD+NmB0niJRKIigwV9UJaRRP/B4xg==
+	bh=Ret+IJTRhenkVGbtCNctYPhfRnNyNacu/sTSDnkpyyo=;
+	b=N4XXby0MSb1yZiVV00L1iX3M0ayTb1hBgiCtZxm4d0rzqpwTDVbWys2Xfd5aYZ9kTa2z
+	 pMbkvQTDGBSMsTYSsCMcthmkbOgJ0oAjaBSx9r2QT8LfBC/kXi4R73JRbqL2iLwmbWx2Q
+	 QyyL7Z0BOSYNS6OXJZsghsMlXGwsn12DuOZOK6JI1cgn7QYr8YRZcYPh4KUrUmQruxp9m
+	 HKhbH2KPisYPFJCG4hKJ8O6XTxloZfyvBRuXnEdC4/crYEPvl1e7N23LKptt+MvMBvGny
+	 gqp50nlk/w9VlAmHuwP2fHJoa52x02f1fCbI74SqXd9bAWsZWh+pEoTUgOt3a6cjCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHMDrXK1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBb622TP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0232E606A32D;
-	Mon,  7 Dec 2026 23:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A808B606A33B;
+	Mon,  7 Dec 2026 23:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHMDrXK1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3921F00A25;
-	Mon,  7 Dec 2026 23:19:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBb622TP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAD61F01559;
+	Mon,  7 Dec 2026 23:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685561;
-	bh=iqABjFrvScxxsoay0sqf57u84Y6DN79reXerZaxVHdk=;
+	s=k20260515; t=1796685557;
+	bh=Ret+IJTRhenkVGbtCNctYPhfRnNyNacu/sTSDnkpyyo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nHMDrXK1S2m0u4ISqNCiDFT+cEWC9y/3qONjPbZqlGZfFVc2EWG2tCXsUH22WlO9z
-	 qRg0TAsecr53BrLtmIbxpmwgf1/+LEd4DnTZTXmUYRva51bqt1Qc5uBcDKKcW7UZla
-	 bd5V9s8icr2dYNITQSzVYCejkKlqDqY0O6zDDlYfTKLcM2e+TR+b1iWwG5kGPcYjAZ
-	 Sbkystn2GzsZMO7TI4hzWT+1tc1YeUP8I+eS7/2ojtehP0P/giecClDgVsoFCHv8t+
-	 Yvy6s5zw0oVcbAxf/jYmYaZxT7tSmVaBdPt4tweMJl7oVnS8dowqI7CMKX5x8kMlhA
-	 Eu1MG3h7TFEyA==
+	b=IBb622TPGeFQXnZ6gLcNVpnbuWmlrvmbfhtRGhS8w9UAKKF+Dutn17xF8GhjBBjlL
+	 70rGqOgfggEkKj8Xpz0DId5zUD4/J99EVaDP+1XoUIx3hU6gFwNCzxVLXUEvpzbv1Q
+	 FqBsId/H8CN4+Nq7NURO6C0MORPBqUwIybJ2DDbkn6ofOHkuBZIwt6YRJa914VTq2U
+	 IN4SGgrFAuo7w4sUtyGh3KbRZvxILHS6VVfy4j/csJom71amAovLqBC6x+HvatSIyb
+	 EYsDLQUQGJs0h4RK3mKb/l05bvyLOuqUfeWTlf3TH53e//Xyg5ApUopeXXoSzfQQCP
+	 nlTLr/b6jXapw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Stanislav Zaikin <zstaseg@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Maxim Storetvedt <mstoretv@cern.ch>
+Cc: lkml@antheas.dev,
+	marcus@nazgul.ch,
+	marijn.suijten@somainline.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: (subset) [PATCH v5 0/3] Add Xiaomi 12 Lite 5G (taoyao) battery support
-Date: Mon,  7 Dec 2026 17:18:55 -0600
-Message-ID: <179668553348.339392.11212682322616496269.b4-ty@b4>
+	abel.vesa@oss.qualcomm.com,
+	johan@kernel.org,
+	konradybcio@kernel.org,
+	kirill@korins.ky
+Subject: Re: (subset) [PATCH v9 0/3] Add initial DTS for Samsung Galaxy Book4 Edge
+Date: Mon,  7 Dec 2026 17:18:50 -0600
+Message-ID: <179668553346.339392.12743589397536273577.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261005164303.1208127-1-zstaseg@gmail.com>
-References: <20261005164303.1208127-1-zstaseg@gmail.com>
+In-Reply-To: <20261122184337.6551-1-mstoretv@cern.ch>
+References: <20261122184337.6551-1-mstoretv@cern.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,25 +74,34 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 05 Oct 2026 18:43:00 +0200, Stanislav Zaikin wrote:
-> Xiaomi 12 Lite 5G (taoyao) has an additional property with ID 12 that
-> breaks the parsing in qcom_battmgr. Fix that by introducing separate
-> maps for lookups properties in both directions.
+On Sun, 22 Nov 2026 19:43:17 +0100, Maxim Storetvedt wrote:
+> This patch introduces devicetrees to support the hamoa Samsung Galaxy Book4
+> Edge, and includes the X1E80100 14-inch SKU and X1E84100 16-inch SKU.
 > 
-> The other approach that I tried is manual shifting properties:
+> It continues the earlier patch series started by Marcus Glocker, and the
+> previously submitted v8 [1].
 > 
-> +	if (battmgr->variant == QCOM_BATTMGR_TAOYAO && prop > BATT_CHG_CTRL_LIM_MAX)
-> +		prop++;
-> ...
-> +		if (battmgr->variant == QCOM_BATTMGR_TAOYAO && property > BATT_CHG_CTRL_LIM_MAX + 1)
-> +			property--;
+> Supported:
+> - Keyboard
+> - Touchpad
+> - USB C (as init by firmware only)
+> - USB A (on 16 inch)
+> - Display
+> - HDMI
+> - WiFi
+> - Bluetooth
+> - ADSP / CDSP
+> - GPU
+> - UFS
+> - Suspend
+> - Touchscreen
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: sm7325-xiaomi-taoyao: switch to device-specific pmic-glink compatible
-      commit: 348979786e230a783a08e98966b5833f2d291cfc
+[3/3] arm64: dts: qcom: Add hamoa Samsung Galaxy Book4 Edge devicetrees
+      commit: 05bfe94e74fc45d6a42266600a6f7861ce1cafa7
 
 Best regards,
 -- 
