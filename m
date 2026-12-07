@@ -1,107 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635726;
-	b=aWosjBq5lGkFNt43hdFZfffr7Oo2TMvsow1Lz495/oB4CXwFdsGgosk+i/zAVKWtZpnA
-	 hMZjFbp4GO7BPRpCfM3GcCpZdft0pBIarUKdzVdKWHeWabJ+9XKfDOl8dddDZ/Qc9yAgj
-	 8vATgYDxrsbtyL9Fmk3Qw/kacexYwsDLoR23an/mqpfx1FdciQksnIrpMQ4V+JNFCTwok
-	 /4sOWMofu5Vturp/C81ZdxDnE+5M1ZckL6fxf/JJ6HSMSPpLgfesd8hpZsbpEY/QL/T7d
-	 tPxpn6FjpGCxgETVOExMK7bfKdXBOTfK6LZnJ3CSMxC+rPvB8o+iOVSNp201WGINDYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635726;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vbFLkaDdcSZBAqv1lkbbH+PFA8bM3sHrPfQlrMrZrUs=;
-	b=knc0f0V03h9ibeJwQh1R6pH/lIQoID1/owCXcb5fj1QitPjUDLXadv27fDZ2WgknrTfa
-	 frO2r6mWwoy9eV5JYRPCik5Ui5TOUF+9kYvSvHUGR8kzXJmQKWDenEb60gknIRHfcnaTo
-	 PXtLzyWGQ/Ju/SrxmK+w9dmSz/X2XBVQXM4GZ+jenJ1QiMsENvXQXlcxueM0BTii/IidM
-	 tEvV4PIKI/+d1+Vg6sSZ3p1mrommmXoF8NdG9ZhOrYwAeWkXZVfoiLxp6qf+NDbGPfClg
-	 yFM1TVnn8No9NLiZTfK5vGzegd5y/CkaZTrGikTB0T1fiVyPR565xFWipBidGPcbUSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AbZ7tTd7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.47
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013047.outbound.protection.outlook.com [52.101.83.47])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE34C606A68A;
-	Mon,  7 Dec 2026 09:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE34C606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635757;
+	b=Rv65L4QBSDOGwMFP0t5E8s/Dp91KJpPWRS7jkGHYhtsEfjyymQXRtz/ESX4+kl3W1jKD
+	 dg8lgBtu5Ez536mxoTzIWc37f7hdKHuj7huKWZeE0XPS3mmWFkQXYR6EJ5xe9tLIZ5aGL
+	 W01SuNH0W0ZOUJ9p1+Zo9C7dvOiFYy3tiJx2snZNMH5pxV3SKlVrPqskO13XFBOTqOfrY
+	 MBpa4Dt4FLXiJ3uMcAhSJ7qy/S5NkBF/IwcPaJu+WMLV5ICUG+MPW+RIpN3xYNksBer3b
+	 ugrb1+oLYXM7nrT5BJHaULMMsYBhnffDfVNCclWv5E9iZbESClbh5r4daV9QuDKzHxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635757;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=vtbT/7oalYEtkZj7M0Xq2pHAobhEegZslCyfHChK97E=;
+	b=Kp++ezq4P++iU0vzi0euUzRmvlyBuIzwE5TZp+cobinJ809NU1uBNV+lCpv2DNRJDTOh
+	 HbIgGhUqDRMOOZqz18k4k/+H+jJ4IA/PQUOSCg3EwfkN5nMufSLGnVU587MB85bHOb+Oo
+	 M9eL9XiIYCStcNDA0qvY7rQW6MNCbwZM/3aLTVh4JYEi6QVruxSqn8DxCQWZvEAwY3FNW
+	 RcfIuQUlB0HEARg+Frx2Pa07QdaUZ/cfdWIyiWbOilpNFGHhzDnZ54QQSN8y2vEW9XOkA
+	 822cavXFIsvY7J1TfJyO1CPqGPyhkCtkXrdkpv78DbiWJ8ao3KCQYofZ6SMN0HZ3JWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BdlK5m35;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A27E7606A6A7
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27E7606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=AbZ7tTd7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pdxBVV2rLwcil5wlyoZ1osFD4OV+0VxD5QUQNtjvG3RugtMPGOXcpL4k082WC+w5aOy2GcuLe1Q8m23RX63Av0NAD5NnoyDO5/eSkcLjIMEEsdBbp4SZlGJfR6EPaaZUWMAOglk9eLvLajuPun2WJJVkdhZAaid6C5vIS4jU70kvb+8MT+toCn4fJod2sS1HvN44QAK8In4X0m1VoGkcNrcdOieaeN8/EE4L8H+s2KwBh2HwNa5CuBv2eNBhvHn5NvuiQCcGbbO5H/mShiAmP+pXTCWbRS0V/qLqZKS5k0pzVse7gvl4leL2zy2u6//KTylcwPDXwZd7HsE3Zd/ecw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vbFLkaDdcSZBAqv1lkbbH+PFA8bM3sHrPfQlrMrZrUs=;
- b=toqPeAAC/nPRQ1vNNM4BMugvFG7KtdsAJSr3k7MU5nYj/EY/liGQ5cBb3Ent4yfgXLsZthldDRXVvNiYbvd8mrtOsoq3fktBk/5099erc+SZLApkhWPXIYODfHFWUdUJCm4aJx0UpXwTdwPki/ttf4xZUgre1x6We6lt0xe9g1kW/+q8bLYyzk4xivECBL5I2Hc435AqcgOmjbX2UVUqCGzw2W2BAococ07p97E4gS30aA65tfgDcMSVzWQND3RO1YzDHbHCMrDZdbt1FsO9kY84CRFiwAeVCLH+uWOJnWWIFqs2E5eOAp53i7Qs9wAtuhxXt0j1NZuFEmWWmhy9gQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vbFLkaDdcSZBAqv1lkbbH+PFA8bM3sHrPfQlrMrZrUs=;
- b=AbZ7tTd70b3XgeGZZl0m/nqSPOHzqacP2uQGaZQstGcI9SY9y03+gvvE2q2Z0cOZpWINSLNbOVlayAMyHBPRpZ0DJmT2+HAWA69ybXW0jeBNLcVbSbE48xyG3xbxPWmZpEIdnn7v+Hr9lY1MaWvK5aawuTmW/xl65fiPhkFgyoU0VfLpsBYv4gl9mnebM/0Qwayw5INyW0gRAMc9TyJevEn/J/07/UJurwt3180fkLMR86vsrznDQASJVWEnS5TZXs3dXgioC5+LZt8qsuIJZWtTylBS3MIZg2KjeqgYZs40UzA7N+othdGgbqZfjaWvJHMFDb5n1tMuJ5JPgKpGDQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com (2603:10a6:2d0::cd)
- by VI0PR04MB874820.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 09:28:40 +0000
-Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- ([fe80::6e42:6ee4:6b13:69cd]) by BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- ([fe80::6e42:6ee4:6b13:69cd%7]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 09:28:40 +0000
-From: xiaoning.wang@oss.nxp.com
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	daniel.baluta@oss.nxp.com,
-	frieder.schrempf@kontron.de,
-	Wei Fang <wei.fang@nxp.com>,
-	Rob Herring <robh@kernel.org>
-Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	imx@lists.linux.dev,
-	devicetree@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BdlK5m35
+Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 1E05F20B7178;
+	Mon,  7 Dec 2026 01:29:14 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1E05F20B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796635754;
+	bh=vtbT/7oalYEtkZj7M0Xq2pHAobhEegZslCyfHChK97E=;
+	h=From:To:Cc:Subject:Date:From;
+	b=BdlK5m35cpx9g59sV8qFQF3VWajygWJPMXaX1ti247VKN+2CrbgT9mfSTYOg/wrhZ
+	 X65jw2HcVxTVeuy/0+X8YPDAlnoci76mF3ZQakAyQRR1MC+CQmKMGfHICi/07wiAT6
+	 NPuB6ZCDpR7bxfDuausD7iR6SW64pAprO9W4ig4I=
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+To: ptsm@linux.microsoft.com,
 	linux-kernel@vger.kernel.org,
-	Clark Wang <xiaoning.wang@nxp.com>
-Subject: [PATCH net-next V3 7/7] ptp: netc: use 133MHz as the default reference clock rate for i.MX952
-Date: Mon,  7 Dec 2026 17:27:35 +0800
-Message-ID: <20261207092735.3028324-8-xiaoning.wang@oss.nxp.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-References: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR01CA0047.apcprd01.prod.exchangelabs.com
- (2603:1096:4:193::10) To BR2PPF9D47B45B4.eurprd04.prod.outlook.com
- (2603:10a6:2d0::cd)
+	cocci@inria.fr,
+	nicolas.palix@imag.fr,
+	Julia.Lawall@inria.fr,
+	srivatsa@csail.mit.edu
+Cc: tglx@kernel.org,
+	peterz@infradead.org
+Subject: [PATCH] scripts/coccinelle: add check for cpuhp state name suffixes
+Date: Mon,  7 Dec 2026 01:29:13 -0800
+Message-ID: <20261207092913.538214-1-ptsm@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,108 +63,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: BR2PPF9D47B45B4:EE_|VI0PR04MB874820:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5346d0d9-171d-4a87-b8d5-c5991de39185
-request-id: 050e471d-a0bf-4d4f-a40b-08df54447ac9
-X-MS-Office365-Filtering-Correlation-Id: 050e471d-a0bf-4d4f-a40b-08df54447ac9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|7416014|1800799024|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	rAKfftkKYYhMLkRg4dcUY0eetnHccUqCTBNS5y2LzE9XlImJczr4zjAClthCe6guVkuUJG+BOT4f2bEbRBDa+L7RL5i0erpTzKTaYUi1e1KqdPaAkjNeROfWFqeIHDxBKZaiBzS0ixKH+aB2Dqfpqd0s6bC6h2fUl3AP3OyzVs5GjzGedN7oQOa9+gCuEyFo4vMExFj0I6UhJ4ZRSO3I9T7MjjMPPdthnqKJVn1jNx78D5T+5NQxTmXX0yTWRlCAven/bCN4tsgtgh11enGYOw/RhVr7L+tM84piWhbMhZUuu6d/FbbBNlvsschCIX51ZL+PztJN9JZy/qJYHZlhPOnPtapOqX4zp6RKaX+0ouvC+iF0GsxFc5kb9ewuQ4tZgBS6lHN54Nu3S0GsHRHcKXpv3REsTLjAB10Kuh9iWaUv7eRNEgxEA6coCOSH68oiRcciMaof8bNsxcNcUBycdTxGsURtktwxJSvXzEDzGDivbOkC/Yvm3KhK90hbtk2dqnaaw07dm0h00BROropHteSiOhIoUbAeQKLEUepDGSlKagwZfpy1HRoBdwpi9z2yhcjGDShJZw5KLtSb0V2BmlaOcLDuUkJjc+203YydcpPoLp+yY1/8z5/jmZH1Pl1rEL0tpzTE3N8StRk+ZQuAzmL5MredgAAklEBgcr6dd/4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(7416014)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dSdFo4g984TaXzrt0YWEHdS0T/oG3man7iDoswDUCDV6ChlPsy4rPWIy1mxb?=
- =?us-ascii?Q?4J/u7Bm/BBiNq4Ma8HFDEB6xoQRhVr8fNHFn7xEJgNHRSMwBgCtRJy3G0kAp?=
- =?us-ascii?Q?eqxfgWbUYFAsEzry2QsyqgsIsBpgGAs5lzbeffmhUYfQHdDhH8VO6CqU+5nM?=
- =?us-ascii?Q?LiKNw1sITxYAn1sc1HQuD3jZU37FKxzcphsQEg+iHUgo8lAg2hvoXxekMQvb?=
- =?us-ascii?Q?BcIFv6cEwf/PfsByem7dnwFGkB0W7nNIu2+1T/gbtiBOXrIWflyVtgmr5mQB?=
- =?us-ascii?Q?cCgVpbmEinXsyD09iV0gQ5IGY3DcE6qH25RIvMVG8aiYTeCx/rxMJ3xi8go7?=
- =?us-ascii?Q?g4tk0iJm0PThNCQPw70bPK7BSDWxDaWN8EXiJzCvP2otnej8Ckc7CN4o99iS?=
- =?us-ascii?Q?A0RnRkQsx6wZaOLpgt/7+W+/0NEjkTjtFlMa4gSD148B5o8mABnwrEZ52PIH?=
- =?us-ascii?Q?iuwn7w1awPmCwJLIcnQ4YiJot65jwQI5PP+iyH0sfcDIk6urBzKT1+7M2nSJ?=
- =?us-ascii?Q?cQFBrKyp0UU67/F0IVx4RLWaZxYHIo6SuXLB6hh+seZIhsbncLnGuaCoFgj0?=
- =?us-ascii?Q?z9HrV4m+9DxVlt1k+uKZKJ3/29I1yUT2ObkfyKIiNJL3tj1y4e0iIccCGUdg?=
- =?us-ascii?Q?XQWn2AulEoMJOSOVwNY6RzdEFsmF4FOFAGoNe2yf+E5cGiVELoXAlq72pkNe?=
- =?us-ascii?Q?ahw19kDVdYqGsvUFwHqPVbk1EgtbAWMQC+tm3NsW30cOPpX58ATr7uq37BtL?=
- =?us-ascii?Q?KJttmk+L8HymqUvzQEg20xPyED8j9Q5mQr+6FclKiBLHHOup9tv/cLz8Gmc/?=
- =?us-ascii?Q?MoAYs3MRDMm4hx57ayNsG4Uuz3e82qab5i2qnAWjWKmJiBGQ9nGM/lhPVcsA?=
- =?us-ascii?Q?0pm5iZ+5rhEgF04fjnhRTHWU9LfRU8jRQO2xQV/n8tPAzeOKMd+8BQk5u+l6?=
- =?us-ascii?Q?EXAQfmS2ib5HrKwSVv2YVix63yNWjJLxMuVYv40s3/VyxsCMzCWIK0GgUigk?=
- =?us-ascii?Q?eZ2C2ITq/l5QBF3ThvJWXTGXF9ikPEXNeiyUdszfVoSUTrHQoz7o29aJ/Rzn?=
- =?us-ascii?Q?4J/pGZACROTU5LGjtULCzfjLsBwskVmFG2ogZ6vmG/KGHIPPWkJiONgqU95V?=
- =?us-ascii?Q?tXPUWVSx0vcQMrOrfHHW7A94zPrbeg0C+yt9e1Zh2a6NFEJ7zdPzHT3+kAL+?=
- =?us-ascii?Q?kmyaviMl4V/8QGfqrLc3YjIm01j3GJF0MxaIwXY+jtOnRmwNB5QUsLPjvIa3?=
- =?us-ascii?Q?MnkAtP3IqnpuY2XOwISvBHwe0HjDTqM+h8VRn6oyHLGsroT/17QO2trGTEx9?=
- =?us-ascii?Q?AlSHtlFNzsX/vQQ22yR0VUMLiCyjCZNFmMxJ68Ryd+FgnOaNiPCiz/qHil5/?=
- =?us-ascii?Q?QOjfVHu5+i/9id5q2cd6HUQAIeyRUlTl4EPYBRNlVO/1W2ggJtz6aovp+9LS?=
- =?us-ascii?Q?WAz7iGWOtK5eNTrJtZouXGapCMA+rtrkZDIq64ILV2JaFls5Y/gY2Es1+lEY?=
- =?us-ascii?Q?Nw4d7YjnuZwpfEMQ8gK4dxZ+F3L1dRUKz1eyFMM9fY0G4aXkbLYtSyRt5Upk?=
- =?us-ascii?Q?569CHSB7I5mirWszT4BhLEyPAfjDLy9Z6tpnwToINw9ZiILPY7eBoMmerwcS?=
- =?us-ascii?Q?FVhfmyadLuhjkqjXivvZYL3XZhgOVHx2wWImtHANA9T5R3yyXbuyF7sv26MM?=
- =?us-ascii?Q?RWeu66qNs2uY5oLe6n376Nrb9LhpeD0NADCugePBx166wmokH2aWtkg5Nmn/?=
- =?us-ascii?Q?DZy6UTU6W1rsoPv0vxEYAth06rFnXWdCZO8itST2CZxWF4mkCQC1?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 050e471d-a0bf-4d4f-a40b-08df54447ac9
-X-MS-Exchange-CrossTenant-AuthSource: BR2PPF9D47B45B4.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:28:40.7019
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yk5ad6l+4XGjLHwq1zDcB4mgN+ymy/CUO8W5aM5bXiBb3bHDJJ5kX0baDJZKZsFdDH+c1HI9xUNzzYCsHnC2Y/wkVWyEatjJ+q1DYKHfQCEA9s12oWWesh0W1botMj3m
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB874820
+Content-Transfer-Encoding: 8bit
 
-From: Clark Wang <xiaoning.wang@nxp.com>
+CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
+/sys/devices/system/cpu/hotplug/states. Several callers pass phase
+suffixes that do not match the cpuhp_state phase they register under.
 
-If the 'clocks' property is not present in the DT node, the NETC system
-clock is selected as the reference clock of the NETC Timer, and the
-driver assumes that its rate is 333MHz. However, the NETC system clock
-of i.MX952 (NETC v4.6) is 133MHz. Therefore, use 133MHz as the default
-reference clock rate for i.MX952.
+Add a Coccinelle report-mode script to flag mismatches between the
+registered enum cpuhp_state and the state name suffix.
 
-Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+There are several cpuhp_setup_state*() callers intentionally use
+descriptive names (such as scs:scs_cache or x86/splitlock) without a
+:<phase> suffix. Flagging every name that lacks a phase suffix produces
+false-positive noise in make coccicheck. So restrict the check to names
+that end with a known phase suffix that conflicts with the registered
+cpuhp_state.
+
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 ---
- drivers/ptp/ptp_netc.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ scripts/coccinelle/api/cpuhp_state_name.cocci | 113 ++++++++++++++++++
+ 1 file changed, 113 insertions(+)
+ create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
 
-diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
-index 1a327a7561e3..1c542cab4a7d 100644
---- a/drivers/ptp/ptp_netc.c
-+++ b/drivers/ptp/ptp_netc.c
-@@ -72,6 +72,7 @@
- #define NETC_GLOBAL_IPBRR0		0xbf8
- #define  IPBRR0_IP_REV			GENMASK(15, 0)
- #define NETC_REV_4_1			0x0401
-+#define NETC_REV_4_6			0x0406
- 
- #define NETC_TMR_FIPER_NUM		3
- #define NETC_TMR_INVALID_CHANNEL	NETC_TMR_FIPER_NUM
-@@ -87,6 +88,7 @@
- #define NETC_TMR_SYSTEM_CLK		1 /* enet_clk_root/2, from CCM */
- #define NETC_TMR_EXT_OSC		2 /* tmr_1588_clk, from IO pins */
- 
-+#define NETC_TMR_SYSCLK_133M		133333333U
- #define NETC_TMR_SYSCLK_333M		333333333U
- 
- enum netc_pp_type {
-@@ -858,7 +860,10 @@ static int netc_timer_get_reference_clk_source(struct netc_timer *priv)
- 
- 	/* Select NETC system clock as the reference clock by default */
- 	priv->clk_select = NETC_TMR_SYSTEM_CLK;
--	priv->clk_freq = NETC_TMR_SYSCLK_333M;
-+	if (priv->revision == NETC_REV_4_6)
-+		priv->clk_freq = NETC_TMR_SYSCLK_133M;
-+	else
-+		priv->clk_freq = NETC_TMR_SYSCLK_333M;
- 
- 	/* Update the clock source of the reference clock if the clock
- 	 * is specified in DT node.
+diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci b/scripts/coccinelle/api/cpuhp_state_name.cocci
+new file mode 100644
+index 000000000000..26c2bd3f16ee
+--- /dev/null
++++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
+@@ -0,0 +1,113 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/// Check that CPU hotplug state names match their cpuhp_state phase.
++//
++// Confidence: Medium
++// Options: --no-includes --include-headers
++
++virtual report
++
++@r1@
++identifier fn =~ "^cpuhp_setup_state(_nocalls)?(_cpuslocked|_multi)?$";
++expression state, label, startup, teardown;
++position p;
++@@
++fn@p(state, label, startup, teardown)
++
++@r2@
++identifier fn =~ "^__cpuhp_setup_state(_cpuslocked)?$";
++expression state, label, invoke, startup, teardown, multi;
++position p;
++@@
++fn@p(state, label, invoke, startup, teardown, multi)
++
++@script:python depends on report@
++state << r1.state;
++label << r1.label;
++startup << r1.startup;
++teardown << r1.teardown;
++p << r1.p;
++@@
++PHASE_SUFFIXES = (
++    ":prepare",
++    ":dead",
++    ":starting",
++    ":dying",
++    ":online",
++    ":offline",
++    ":predown",
++)
++
++s = state.strip()
++n = label.strip()
++if n.startswith('"') and n.endswith('"'):
++    n = n[1:-1]
++    expected = None
++    if s.endswith(("_PREPARE", "_PREP")):
++        expected = (":prepare",)
++    elif s == "CPUHP_BP_PREPARE_DYN":
++        su = startup.strip()
++        td = teardown.strip()
++        if su == "NULL" and td != "NULL":
++            expected = (":dead",)
++        elif su != "NULL":
++            expected = (":prepare",)
++        else:
++            expected = (":prepare", ":dead")
++    elif s.endswith("_DEAD"):
++        expected = (":dead",)
++    elif s.endswith("_STARTING"):
++        expected = (":starting",)
++    elif s.endswith("_DYING"):
++        expected = (":dying",)
++    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
++        expected = (":online",)
++
++    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
++        coccilib.report.print_report(p[0],
++            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
++
++@script:python depends on report@
++state << r2.state;
++label << r2.label;
++startup << r2.startup;
++teardown << r2.teardown;
++p << r2.p;
++@@
++PHASE_SUFFIXES = (
++    ":prepare",
++    ":dead",
++    ":starting",
++    ":dying",
++    ":online",
++    ":offline",
++    ":predown",
++)
++
++s = state.strip()
++n = label.strip()
++if n.startswith('"') and n.endswith('"'):
++    n = n[1:-1]
++    expected = None
++    if s.endswith(("_PREPARE", "_PREP")):
++        expected = (":prepare",)
++    elif s == "CPUHP_BP_PREPARE_DYN":
++        su = startup.strip()
++        td = teardown.strip()
++        if su == "NULL" and td != "NULL":
++            expected = (":dead",)
++        elif su != "NULL":
++            expected = (":prepare",)
++        else:
++            expected = (":prepare", ":dead")
++    elif s.endswith("_DEAD"):
++        expected = (":dead",)
++    elif s.endswith("_STARTING"):
++        expected = (":starting",)
++    elif s.endswith("_DYING"):
++        expected = (":dying",)
++    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
++        expected = (":online",)
++
++    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
++        coccilib.report.print_report(p[0],
++            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
 -- 
-2.43.0
+2.49.0
 
