@@ -1,55 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670087;
-	b=z6KGPNpa6Chx3eX0WqkN7AHHHO39hqBsJPeuS3k9VPvHjqvRr6qgi1ezX2tA47euYGaR
-	 yOCTKnolPEa93c0xVb/SusA6Iyan7uRCd8WGBbZvo5i2FOSemoklsZfLB/Do5sjkXbBxF
-	 RchUhCPbtROqrKXGqzY1TYOooYiSH6dKue3HwHmoCnSCPmQRcjUuEhV3aecxWNQcPDpb8
-	 662EkpcDOEYv/vQc0TEMzBiDT8XkNl8AAT9CQyh7qErZkWBjRMK3IkWrOW6fSsjSQPS9x
-	 //KfHYxTG8+k27yt4XbF9zdX0G00d0EWQpNSVB1ZWguygYDoZKBnzemH5qwcYsyEfRA==
+	t=1796670119;
+	b=PbuA4AG19zRm2sIfI58XAvtVQim9OcHGtcL5zMtSFF8NDdLovIKgfdwIyAY9krD+rz+G
+	 qOjQT0vGFwv9qYFA+A2yEq4sZDfx2+av6Ho5dwh1vvuNiVshlnjan5OSgnOO5eN5SheZp
+	 3NEmeh3PH/v622E7a/T79UlHWx649YrXsr2OF27tKTSeJf9rrP4YLtn1gIsFNSCCCHY13
+	 YVhp5qCV4zw9fcI+cnqG/HfUjhM0ImoAl+CPOkMAfQXBx0gzuhH6kVRgf6j8Cy2ReO8cx
+	 EJ5Ti4jtm3fsJLQAZFgTDekDxZhwyEGJzadcCviu9bN2dOCG1dK0Cblpubd/ROARknQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670087;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TlKh0TTLYbbrxvJJjQfaw6DbMShPMDQX9UDi9I/X+y4=;
-	b=eC2RwSXfd90XSVsP8wEoSLd0L9eeDSi9DHLMUTjN73Lack6bIQLrbRRKleJjZo1ZgNzT
-	 Zu9C92htYKwpdWVjKIU0N+9eh+9nUCDu5KGX2qkpeNqA1CRPrJc6rGH6Dv64nLg0Y1Vds
-	 N0TSkycQ0D/qZIzXGxII+1AAo/AwDaEx2q9B2rcRabrUlPNZvmLAEdTJl4bL+NUhx78hL
-	 wN32yac2XlyXtnN0jtIJHDva9Y5vOSZTbBuZ1ctwwUQQDzRjbcHxUmhNETMJBpTyu6sze
-	 i/miTsvuDtWWV1uc7fG+y1SLXC1htLHcdkn+UQwasGgG8N9rHzLyXn6OMORkt/jckPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670119;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=HUjFMprTNUdyxRWevuYVEaReuUGk3ZdkFmvfFBiV+jY=;
+	b=k7AC28lCLZSVnK3RuHNxKVqe6ruK94Lr185ToQ0gbeerHA6d9Dss2CIVc9zWGwdi1s5o
+	 xEzvG7lVHoeI12ZKx4PoG5WK1niMWWH+q6pnHz7WulVHUGmdHV2J7EscqmrcjVVJ993j8
+	 vcuxzjqoBm6pnk0YFW4UNvjUln8m/nxUrNoCwIgy90KF9tPDR8qCA/h6Codq3DklM5H/y
+	 1aEfGLs+6aX3TmnswtiA+nFhuJ7GLuWyxHt63iRsxNHhDoXVJDw3XAZFi7cmtg6SYsxNA
+	 3WXK2D+/mBlmscdkvIbj1HDhfA/ZtpN4G/8gsL7UqTsqaxBD7uZyP/FtK7dNghsGq4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxi2p8uU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Y/ASBk0M";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322DF606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884CF606A330;
+	Mon,  7 Dec 2026 19:01:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884CF606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxi2p8uU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3FA1F00A06
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:01:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670086;
-	bh=TlKh0TTLYbbrxvJJjQfaw6DbMShPMDQX9UDi9I/X+y4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Vxi2p8uU6XT7kH3TlQbHJ6QURnDOS9nHmr8WXz8hGHia9/NkQS98IxQY7A90JOJyr
-	 AE3vbpyHhlEimF/i/ym+sdFeI2Oy6a4zVtNhVd4wLQeT7HTJ4g2zy/h6iv+tELYjrD
-	 KmDJex0leAX7bwGGCsgFO6Q38zUbBYDnJXvgcCnxczc0lB7mMbfvXHWhhGmkGMHJdF
-	 VxaViWSfUqxec43EGAPOvzbe9ifrniFZ5k4kBS+X2sx0pD/wAP9AJTmSNOC6bjKtkj
-	 Sum5t2ztDwPWZMj4q9JHMlwFaftsZ0uWXU1QOS88Tr2DcGT/w7uYFFTE9D5FeZ6jKN
-	 micnXLLW826og==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b035644debso645031fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:01:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGOK1VFSBVNZncZNpFrK3a+bAwu96nswE5Qh9MnjXR50DewXVU6ORdYLl10xYU+VFJoXaCp135i/slf2jA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGb4NJ9IdDNq+UVTeaZAf4pWIVa+gT0VKMc1WVcRbhrFwrAlt7
-	+ASywZTGQbFEJUN+diX7mHy5QCLOLz+vjx7HtDFRznwYC9+ui+Gs1NpqFb0bXbuXZ3wJ66DuhOn
-	RRZ0VPlL2FdAsUaCl9RzyFMKeR4YZh7I=
-X-Received: by 2002:a05:651c:b2a:b0:3b0:2dc7:6386 with SMTP id
- 38308e7fff4ca-3b02dc7662fmr6886741fa.22.1796670085280; Mon, 07 Dec 2026
- 11:01:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Y/ASBk0M
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a6130d;
+	Tue, 8 Dec 2026 03:01:53 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,85 +48,127 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <axbjAoMbHVuGtNJS@sirena.org.uk>
-In-Reply-To: <axbjAoMbHVuGtNJS@sirena.org.uk>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 7 Dec 2026 20:01:12 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0j8zWzg4cGfn6sesi+XKY8kWDpy27a1BP1b8r2_EpYGiA@mail.gmail.com>
-X-Gm-Features: Aa3M54o7HDVDxypH4wBcnzA7EbIEQM6WfwU67j4CQvoUmLDdUppFXf8JQkIrNDE
-Message-ID: <CAJZ5v0j8zWzg4cGfn6sesi+XKY8kWDpy27a1BP1b8r2_EpYGiA@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the usb tree with the pm tree
-To: Mark Brown <broonie@kernel.org>
-Cc: Greg KH <greg@kroah.com>, Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, "Rafael J. Wysocki" <rafael@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH net] net: smsc9420: init spinlocks before register_netdev()
+Message-Id: <3E0DE29C-0BDD-4170-8860-6D993EA99AAD@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 03:01:43 +0800
+Cc: linux-kernel@vger.kernel.org
+To: Steve Glendinning <steve.glendinning@shawell.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa251e2481303a1kunm0eb0c1211265c1
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTx8dVkIYT0JPShoZHUsYS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
+	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=Y/ASBk0MXccLLM62BKU0h5kHh7LbZV2r0U/7mM6KPi5BmiaxJGbnR4zgK8A+8fY3ONVt0vghIGVrBJN3jC2YSSQgVuvtcd7Phf9xI93crIID8Kv0MGZ4dHhQyC+wRUqaLRZg2pAdbT8vAfot5yeIbuHLwbaxjM8asas8Sn9A3A8=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=HUjFMprTNUdyxRWevuYVEaReuUGk3ZdkFmvfFBiV+jY=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, Dec 7, 2026 at 5:47=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> Hi all,
->
-> Today's linux-next merge of the usb tree got a conflict in:
->
->   drivers/usb/core/usb-acpi.c
->
-> between commits:
->
->   5a8a240aac4e2 ("ACPI: glue: Rename struct acpi_bus_type to acpi_dev_typ=
-e")
->   ae3da129e3ce4 ("ACPI: glue: Change (un)register_acpi_dev_type() to void=
- functions")
->   e0e0122f628b1 ("ACPI: glue: Simplify struct acpi_dev_type and its usage=
-")
->
-> from the pm tree and commit:
->
->   11800e08493b5 ("usb: acpi: Get correct location data for Apple macs")
->
-> from the usb tree.
->
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+smsc9420_probe() calls register_netdev() before it initializes
+pd->int_lock and pd->phy_lock.  register_netdev() releases RTNL
+before it returns, so at that point the interface is visible to user
+space and smsc9420_open() can run on another CPU while probe() has not
+reached the two spin_lock_init() calls yet.  smsc9420_open() takes
+pd->int_lock right away, so it then takes a lock that is still all
+zeroes.
 
-Thanks for taking care of this, the resolution looks good to me.
+With CONFIG_PROVE_LOCKING this is reported, and lockdep disables
+itself:
 
-> diff --cc drivers/usb/core/usb-acpi.c
-> index d12eda1760344,f1462327334ba..0000000000000
-> --- a/drivers/usb/core/usb-acpi.c
-> +++ b/drivers/usb/core/usb-acpi.c
-> @@@ -326,18 -462,8 +462,24 @@@ static struct acpi_device *usb_acpi_fin
->         return usb_acpi_get_companion_for_port(port_dev);
->   }
->
->  -static struct acpi_device *usb_acpi_find_companion(struct device *dev)
->  +static struct acpi_dev_type usb_dev_acpi_dev_type =3D {
->  +      .dev_type =3D &usb_device_type,
->  +      .find_companion =3D usb_acpi_find_companion_for_device,
->  +};
->  +
->  +static struct acpi_dev_type usb_port_acpi_dev_type =3D {
->  +      .dev_type =3D &usb_port_device_type,
->  +      .find_companion =3D usb_acpi_find_companion_for_port,
->  +};
->  +
->  +void usb_acpi_register(void)
->   {
-> ++      acpi_handle xhc1;
-> ++
-> ++      if (x86_apple_machine &&
-> ++          ACPI_SUCCESS(acpi_get_handle(NULL, "\\_SB.PCI0.XHC1", &xhc1))=
-)
-> ++              usb_acpi_apple_detect_ssp(xhc1);
-> ++
->         /*
->          * The USB hierarchy like following:
->          *
+INFO: trying to register non-static key.
+The code is fine but needs lockdep annotation, or maybe
+you didn't initialize this object before use?
+turning off the locking correctness validator.
+Call Trace:
+ <TASK>
+ register_lock_class+0x6ae/0x7a0
+ __lock_acquire+0xa1/0x1c40
+ lock_acquire+0x187/0x2f0
+ _raw_spin_lock_irqsave+0x40/0x60
+ smsc9420_open+0xc8/0xe60 [smsc9420]
+ __dev_open+0x231/0x460
+ __dev_change_flags+0x2e9/0x390
+ netif_change_flags+0x5e/0xc0
+ dev_change_flags+0x64/0x110
+ devinet_ioctl+0x959/0xbe0
+ __x64_sys_ioctl+0xc6/0x110
+ do_syscall_64+0x116/0x5f0
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ </TASK>
+
+Without the lock debugging options a zeroed spinlock acts as unlocked;
+that configuration was not tested.
+
+Found by a static analysis of probe() ordering in network drivers.
+The report was reproduced in a QEMU guest on v7.3 with lockdep: the
+driver was bound to a spare PCI device whose BAR and register page
+were faked by a test module, the probing CPU was held for 1 s after
+register_netdev() returned with a kretprobe, and SIOCSIFFLAGS was
+issued for the new interface from a second CPU as root.  Without the
+hold the window is just pci_set_drvdata() and the two spin_lock_init()
+calls; a tight SIOCSIFFLAGS loop on a second CPU hit it 3 times in
+2620 rebinds (counted on this debug kernel; the initial bind of each
+run is not included).  It was not observed on real hardware.
+Reproducer available on request.
+
+Move both spin_lock_init() calls ahead of register_netdev().
+
+Fixes: 2cb377283f34 ("smsc9420: SMSC LAN9420 10/100 PCI ethernet =
+adapter")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on the same v7.3 debug kernel (KASAN + lockdep), with only this
+change applied to the driver: the report above appeared in 10/10 runs
+with the unmodified driver and in 0/7 runs with it patched, although
+32 to 77 opens reached request_irq() inside the held window in each
+of the patched runs.  Not tested on real LAN9420 hardware; kernel
+selftests were not run.  Rechecked on Linux v7.4-rc6 (master,
+292ac9b693fa) with the unmodified in-tree smsc9420.ko and the same
+test modules as on v7.3: the report above appeared in 3/3 runs with
+the same signature ("INFO: trying to register non-static key.") and
+the same driver frames in the stack.  The register_netdev() /
+spin_lock_init() order is unchanged on master (smsc9420.c L1586,
+L1595/L1596).
+---
+ drivers/net/ethernet/smsc/smsc9420.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/smsc/smsc9420.c =
+b/drivers/net/ethernet/smsc/smsc9420.c
+index 0c97211b6254..6884e32ee513 100644
+--- a/drivers/net/ethernet/smsc/smsc9420.c
++++ b/drivers/net/ethernet/smsc/smsc9420.c
+@@ -1583,6 +1583,9 @@ smsc9420_probe(struct pci_dev *pdev, const struct =
+pci_device_id *id)
+=20
+ 	netif_napi_add(dev, &pd->napi, smsc9420_rx_poll);
+=20
++	spin_lock_init(&pd->int_lock);
++	spin_lock_init(&pd->phy_lock);
++
+ 	result =3D register_netdev(dev);
+ 	if (result) {
+ 		netif_warn(pd, probe, pd->dev, "error %i registering =
+device\n",
+@@ -1592,9 +1595,6 @@ smsc9420_probe(struct pci_dev *pdev, const struct =
+pci_device_id *id)
+=20
+ 	pci_set_drvdata(pdev, dev);
+=20
+-	spin_lock_init(&pd->int_lock);
+-	spin_lock_init(&pd->phy_lock);
+-
+ 	dev_info(&dev->dev, "MAC Address: %pM\n", dev->dev_addr);
+=20
+ 	return 0;
+--=20
+2.43.0
+
