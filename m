@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796605409;
-	b=OYB7diokaB+PNoWUeqvaTrKwNJyNYlbEJQg6YG3gbZln4CgIIB9f++3rk1mlCPye0xdu
-	 7wZHMHm0b6Iw5FLuVnR8xMw7sP5f98AjPlAclXJMKya7Mb0kK6ABjXxlz2XUq8pNYYvbC
-	 6IkAnt3SpanM/OTqbG3h/cJzL2wnCTefh4KgpBzhb9iBwqqkmM9uNqX8SJ3jKNRjJfuq4
-	 UssraLfMEZHxixhEWaT8cFELWB6KtyBzyVs7qksFrT4ze62w4GMiAGZ2iOPIPosLzpf7v
-	 PDphB+i4hiFmfJ8HwLiiz39ysBCHH2/Kv1iyJpoPwxU/inCu1sLdlsCJ28DIcswt2Iw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605409;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aCysqtCV4lMvRDox4p2sjLO7PgJsiJor1QL/SSd97NU=;
-	b=Xa0wW0GoiXnw0h6Gpm9RF02v/ejSGWo1ah+a949gAekfq8GPQx6ZG1SoHExhRUT/6Ssa
-	 pkK+gJv4iFNCpuxDZG5Z0xnZ+3Je4LUtHhgWlHTY76qF1dhVc/zOcwNc3MGtlban+3rHO
-	 Vkf+PVVQDFYeaIfqUFyfOCJDHZYGm76vaKbL2FKsSbmUVZPqs7sMSPoCitkcrdc+iJ/bn
-	 3kGFxsNo73vCW+L0TVC0rstvSOgSyiRdBQQCevvJKHEQUKPD61ADcfMmEFEPQ/6jYqyNJ
-	 Y/EL3lflqsyhyNuykFeEvCdl0BqjRH9uqWg3f3yHEZRX8rr0XMStUHGvIoEQK8r1ADw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpt6gyOr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C170606A31F;
-	Mon,  7 Dec 2026 01:03:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpt6gyOr
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796605408;
-	b=1s0LOn4B8L/WW/ihsSiUrB3OHDhUOT68kuHu1JrSzvYJvKr2NIZu0QaqQgd+Grj6OkO9
-	 37/WnSff5KYCuWasrdrk39x/Th277hdioAVdS5luUJIlNOe4n6T/qiANBKH6UbjnkfWjq
-	 xmx23H/3jnFVH1KMojFAg3N4mItd7oFWlUtmH4nELVcrS8m+F7TxknjL4pS3WZOBt96vK
-	 uti9A3k97izkLbrgOpk6QnD7xcg60JHc+wgZc3eCJiWJgt8t0tFkrfJAI4EbhooPqNrvk
-	 gyzeA11Zgjt7pZTFT27lxjj5vcynLJGXBpfq+F/YhS77pVDJX2KH8UeJrXd+aLPRkkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796605408;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aCysqtCV4lMvRDox4p2sjLO7PgJsiJor1QL/SSd97NU=;
-	b=A0FtLNh+WTNQu8IgLfIFN+GHZGqdZVewP2M7c00oJMWnLEMiPSjTtrHJSawYYihk7vyo
-	 t0kT2YlFZ8G64MXvmaHjc89Y70FPs/19rEJ3gCNlK7YyO4gDP1dWCZX+PB1NxLj34PMh0
-	 vsJv3ZXsxCRqj4tKc1Kut+/+Fia4l+qgpdtDsANQem2bevBLVE22qsuDN/AaZI4lMH6UW
-	 sZmCV1X+rXk8auTKiPMXvvJhU2kF9SjQ6jfvk2vlPvDR7R9FJX8djfsKD0s+JrUXap4A1
-	 EUmyLlcCmLyAWAI6G65nmuahhjL0sKtMMJsDLJC/iZ7IqiazZQbWYhnHJaBlGaVnPWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796605505;
+	b=Eaoatz8I2h8Zq7Sl/HR8AG6M+zEYNmERSNlM8UVowcbjOhvaeSQ3R3m9YaZ5FVvzR5eM
+	 jrKihmtcWZQaFgBZxNxIrJVwxpwsmi9Lnreh5D4z6AwUR5b1kzr6/Ue4K3b+moOzTuMVi
+	 XiWeaiIsPiPuIixTbECzl3mMritKeWY+pzwLf7tAJDOGfkY5YLmmdlyXeMIBU1PZKsCTi
+	 csne1oOMN10yDkfchtDZHGHixX1hFwuqrlRHgsHuIUzDmaeyv+o8EyEi+sCfwptwUysSx
+	 S/4SGF1ug5mSQE5Nx09fzLbpNn2DJXDmvAT6D2APYyt+1GsC7V8kDTzV493/Qg5oylg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605505;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ctcUJmOgpAzNrRbviqxhH2CcC76bQfQvmc+fDjLPQgQ=;
+	b=fRm02nFurd5qyyGHc/2c2aCon932O8E5xvK8nkiR90AEdMXh8UtL8omc96GtJzCutlCR
+	 feAb/EKrtEz0m31bkz8acb3+6dn29eKKu9iyTNtlYa9RCCm8dQhL0hrXaYX3b4AZqMwku
+	 hRxtqZ3tqFn6pLrg5ydd6fGj+HdoZ4LwJfK49d32v6DOAqtEwsEZefBO3nVNckgmRVe+O
+	 EIeXd7C6O5yoGp9Z6MzgGdaakg3Onr/lXim47tD7CA/60IAlPPJrHDeQZg00hd8guzMGV
+	 WLhrSh6QUYlXvP82efK1UwWe/ZvofgfBV+gDneuajWBbp/DKfo+60uXCOvPdJ/6H2xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mqUIZqxt;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6CFA61F00936;
-	Mon,  7 Dec 2026 01:03:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796605408;
-	bh=aCysqtCV4lMvRDox4p2sjLO7PgJsiJor1QL/SSd97NU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Jpt6gyOr0WuApomEdxc+bHgaQCYw+JcInN3H4YxDusYnJoaTOh0FYFuvCPGlsjSjO
-	 dDVNA1FB+Ux1XdN8lTwxFDLB0Q5LuxOSv/USwIU2m09m6bWZnbgM4fgN7t5RiidT8m
-	 hspxDyngbxDpgt1DH97VIyTB7j4q6Q4GFAXrmlkbzdVsKADWMExpNnZgzwFkkhtCY7
-	 Ruyp/LPWmK2Kz6vnyLReceewpCaloFp3bqnKzqD7hnIAABKcGLxL5LPr9h7Lu/5S5i
-	 Yt251nQHPMvfNwxrf62FqrC7WYhYIErMiSmzWrGO14m5S6U9nnWTtfWREVIpJ1NT4z
-	 6N1l0HQGuF6yw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8F7650A02;
-	Mon,  7 Dec 2026 01:03:27 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Sun, 06 Dec 2026 19:03:28 -0600
-Subject: [PATCH] ASoC: SOF: debug: Fix out-of-bounds read in
- sof_dfsentry_read()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F87606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F87606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mqUIZqxt
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so1725321b3a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 17:05:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796605504; x=1797210304; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ctcUJmOgpAzNrRbviqxhH2CcC76bQfQvmc+fDjLPQgQ=;
+        b=mqUIZqxtDLCP3maOBwuh3GZyc0NfEIRd5avm+9+C/iZ/2QRSbSP+2OaJf8a/C/8Ya4
+         vZGHMVVix+/VPhwkFtiDqKwRFLVc6+GuNzwVbrtHVEbkDFbFzFyKAWTX0ktBMkznXhki
+         9hAAxaBjUJ7SXwU1MuWRlwBeUmaXCDgePMuGaQArDsrJgaMuS46AbEmN9pnNMD5OzDvd
+         ZR2MTOjiStS7BH+5JB+6SMDButXtY1flYL0NvdQDXsFAYTGaOwJ5tmjK5IXcDFA2TCoo
+         WEsaL5RIMgddsJ98l1DMIc9gDfsPvqj+j5SSLgVSGk9fBSJYzWbQxBqV9Sylx/cs+qMa
+         wk0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796605504; x=1797210304;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ctcUJmOgpAzNrRbviqxhH2CcC76bQfQvmc+fDjLPQgQ=;
+        b=oiNGXiktUxS1wPV36lFz5z38am6sImRNoh//YiGcowo6zpKw/1M/fICuHpVvFd0nvE
+         0dlqFiC99WWiZw8eIazK/NARxWuaVwfydVi39DzfWQVXBhb2/qG3Dza1NHKNffJjHfcl
+         QXcYrDuBLabiHGAZbtzc5C+FQ4dox/HdDP2AagYpJAdb/Snaqw8lunEkvTV72ixQnnzU
+         ZN9DQw1Z2L2DS51otjirjIDixLQFu3navwtO8QRbhA3A7miG6BcaZ1MY2azV7vhDtZIj
+         q4LzbT/MLGrHzoeGwLZ2TkDJrK7sQDQQbIygsQ8DRAtqdA+lM6fSkj5iLUawRINUdIvB
+         yGWg==
+X-Forwarded-Encrypted: i=1; AL+hErF/nkb4u98R6TTdHTT8DIVwQMQ0Tq/Gu2z6VOQkdZu9mGYs1HoFg2LSHERJcLgaTsp/sVXOZaMwLvPojc0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92i/qPwKYBK2u7mUAgcpPnS1qsjvN7TCClSmt7byz30jouKzie
+	eTHp8ox763+qjlIO9YDztkC85BiY91TuxOZJiETjqWJe4tGk+vlAX4ko
+X-Gm-Gg: AZFdTZfnUCPozLf51oBogeE5o9LgMsNb8cU/YAvhb599BvUDGvUTmfVwTD1etIWR5lq
+	PLCBnQeVVOzktj5+xJfGXBN/kJEA+caFqMCf8bnS5csbdZB00wEv6yN6msmMy5DmoKhAD3jWBSp
+	Bed2ZwcumGDHif/It3o4tovtN3TgnvO+PQKU07YddQyli3nwLvf3KSsEVmwOAe/tsIgzqn8/Grk
+	kQBTNLJoaO7PCaEnPU1Mp9Xnz8t3Y4cU57UO9Drjf6Ny9V0pUr+knK8Skuveg4w+/v7WNRkeuyg
+	LNw2gE1ycoS9x8dKqdMjPpreXvtW76rC/3zWxh6GO4YQapwwfpVE9M/Jnp3BmpO/b79aQvdFFik
+	X0Hj96SDeMZBFslXYG9mC7a0oJ0b1Hdo/XAT1WAHPtab1wxyiKfQlme+KyityqIq49HWfoFiU7H
+	qWck3ADy60O6gYWJAkKpbjg7TIeY9NrO3rfuVojqKCsGhD2Jqydvs/zKYYNpecLsbfyt/PXJxVa
+	ifuYUvcEN8Ql3C1Hn+81qx8Dx2DgAB4A/ldVgV+RPNalD4aq54WIlr4Muaz6ZmiVoM425meZZ8i
+	cSLq0yRpkNBbN1xbjlrChR7AaA==
+X-Received: by 2002:a05:6a00:2907:b0:8b6:5a07:7761 with SMTP id d2e1a72fcca58-8dccdb96733mr8164158b3a.38.1796605504375;
+        Sun, 06 Dec 2026 17:05:04 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1a929f8cdsm678416b3a.14.2026.12.06.17.05.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:05:04 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:04:53 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+	Inochi Amaoto <inochiama@gmail.com>
+Cc: Minas Harutyunyan <hminas@synopsys.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Felipe Balbi <balbi@ti.com>, Paul Zimmerman <paulz@synopsys.com>, 
+	Dinh Nguyen <dinguyen@opensource.altera.com>, "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
+Subject: Re: [PATCH v2 1/3] usb: dwc2: gadget: honor pullup requests in
+ core_connect
+Message-ID: <axYFtYRjhCMj-9gi@inochi.infowork>
+References: <20261111055628.183891-1-inochiama@gmail.com>
+ <20261111055628.183891-2-inochiama@gmail.com>
+ <axMRKl7Cmflc4dmh@vbox>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,102 +102,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-sof-dfsentry-read-v1-1-fec0a49ff734@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAN8FFmsC/yXMTQqDMBBA4avIrDtgAkbpVUoX+ZnoKMQyo6VFv
- HvTdvkt3jtASZgUrs0BQk9WXkuFuTQQJ19GQk7VYFvrjLEDLmEfUdeMKSuVTd4o5BN2vfGxc60
- LsYcaP4Qyv37j2/1v3cNMcfve4Dw/UsDnynoAAAA=
-X-Change-ID: 20261128-kbug-sof-dfsentry-read-571ac5606bc7
-To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Daniel Baluta <daniel.baluta@nxp.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Ranjani Sridharan <ranjani.sridharan@linux.intel.com>, 
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796605407; l=2230;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=h6HIYHznWcGiuIlhIbwLNP7Zt1i5dhFAiDtgw8E8EPE=;
- b=IuRVBMDsIHmogOzx5b6ZA5+ACI7qnGAoiSOnEOICHhBY/9SqSA/SD4U6rB6Y2n2mJW3TKt9P6
- 6oSz0DexdvhDB1rFPQa73BmZ0Gg9I0pyhUzsbTRBh+xcrc9fY83tGae
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axMRKl7Cmflc4dmh@vbox>
 
-From: Weidong Wang <weidongw@illinois.edu>
+On Fri, Dec 04, 2026 at 07:17:30PM +0000, Thinh Nguyen wrote:
+> On Wed, Nov 11, 2026, Inochi Amaoto wrote:
+> > The connector ID work initializes the peripheral controller and calls
+> > dwc2_hsotg_core_connect() even when no gadget driver has requested a
+> > connection. After a host-to-device role change, this clears SFTDISCON
+> > and lets the host enumerate an unconfigured gadget.
+> > 
+> > Check enabled in the connection helper. So the device will keep
+> > disconnect until the controller is ready
+> > 
+> > Fixes: 510ffaa48eac ("usb: dwc2: Initialize the USB core for peripheral mode")
+> 
+> Can we Cc stable?
+> 
+> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> > ---
+> >  drivers/usb/dwc2/gadget.c | 3 ++-
+> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
+> > index 6c8a9f05fff0..5c8e85493289 100644
+> > --- a/drivers/usb/dwc2/gadget.c
+> > +++ b/drivers/usb/dwc2/gadget.c
+> > @@ -3664,7 +3664,8 @@ void dwc2_hsotg_core_disconnect(struct dwc2_hsotg *hsotg)
+> >  void dwc2_hsotg_core_connect(struct dwc2_hsotg *hsotg)
+> >  {
+> >  	/* remove the soft-disconnect and let's go */
+> > -	if (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD))
+> > +	if (hsotg->enabled &&
+> > +	    (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD)))
+> >  		dwc2_clear_bit(hsotg, DCTL, DCTL_SFTDISCON);
+> >  }
+> >  
+> > -- 
+> > 2.56.0
+> > 
+> > 
+> 
+> Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+> 
+> Thanks,
+> Thinh
 
-sof_dfsentry_read() aligns the start position down to four bytes and
-reads through a buffer of ALIGN(count, 4) bytes. For an unaligned start
-an extra u32 is added, but only if pos + size + 4 < dfse->size.
-Otherwise copy_to_user() of count bytes from buf + skip can read up to
-3 bytes past the kzalloc()ed buffer.
+Hi Thinh,
 
-For example, reading 56 bytes at offset 1 of the 60 byte fw_version
-entry gives pos = 0 and size = 56. The check 0 + 56 + 4 < 60 fails and
-bytes 1..56 of a 56 byte buffer are copied.
+Thanks for your tag. Since I think this patch 1 is good to go, can I
+send this separately with Cc stable? Others I guess it needs a hard
+time to fix.
 
-Size the buffer as ALIGN(skip + count, 4), capped to the bytes left in
-the entry.
-
-Found by a static analysis tool.
-
-Fixes: 86b02f71ccf3 ("ASoC: SOF: Add driver debug support.")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): sound/soc/sof/debug.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- sound/soc/sof/debug.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
-
-diff --git a/sound/soc/sof/debug.c b/sound/soc/sof/debug.c
-index c648b9b22d4d..ee4c77577378 100644
---- a/sound/soc/sof/debug.c
-+++ b/sound/soc/sof/debug.c
-@@ -44,15 +44,13 @@ static ssize_t sof_dfsentry_read(struct file *file, char __user *buffer,
- 	/* align io read start to u32 multiple */
- 	pos = ALIGN_DOWN(pos, 4);
- 
--	/* intermediate buffer size must be u32 multiple */
--	size = ALIGN(count, 4);
--
--	/* if start position is unaligned, read extra u32 */
--	if (unlikely(pos != *ppos)) {
--		skip = *ppos - pos;
--		if (pos + size + 4 < dfse->size)
--			size += 4;
--	}
-+	/* bytes to skip in the intermediate buffer if start is unaligned */
-+	skip = *ppos - pos;
-+
-+	/* read u32 multiples, but never beyond the end of the entry */
-+	size = ALIGN(skip + count, 4);
-+	if (size > dfse->size - pos)
-+		size = dfse->size - pos;
- 
- 	buf = kzalloc(size, GFP_KERNEL);
- 	if (!buf)
-
----
-base-commit: b0d43948d45bef795e4769b88179ba598382bc4f
-change-id: 20261128-kbug-sof-dfsentry-read-571ac5606bc7
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
-
+Regards,
+Inochi
