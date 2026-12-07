@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671229;
-	b=hgF6ysnR9Kp1a9CU33wBJXfnBzFZs5IFBF90J57J86cTIFt1WepKir3sw8p52dqGLupT
-	 JS4b7bLPjwQTSVvjC52zhgXNIBWg73AmjCPgONHiELHrOkbilmcwRUwjW0Dsi63a8pUA6
-	 bwvDxgYg73Kofv2i/nvh+RF9aBytjVUVi0+73qnzgYPTSpbSnOBV9iVxgHqXk7pw3Ve8H
-	 D9lMcnZZGB+rFnDRbYDzzIO12mx6Lva4GBW6zX7MHnwGCf3smhDuVMuKh5R9yhThDVxI9
-	 47GRNoAT9qQE/5jFDltYAyb4SXIpkG745Rfh5WbDGiR0a6pyaOpHuriT9wPHioFXG1A==
+	t=1796671227;
+	b=a3dz90Qh4gqdQyjipPilhNaTd5HoXilVnwJ0OLhK9RR4ROcmt7S65SCXyQ55chCZKmn3
+	 cjGpgW0SbLsh+mqiLfzdEjdXVyGlTGVooYN9eEA4PO1hcu775sjEw1FoIlOeh5Xv4t3L5
+	 m8tHFQ4JiCsumM35fTJEPQ8CstC65/g+ReI3MmCBqQvRTU4mlIJGTMbpsuQaWA9DGSEIx
+	 IgxgA51QM7E6tKny4stTliqiTOHwQ6GO7OZm0wbd2KGQGNMwL6nE3FF8bbMEgV6Nq2VOq
+	 Em5GA3h4XolciqYXaK6V7AH+A4DBUAVfSZNV8P6cAhpSOkSre912sM0fBjRQyKc33dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671229;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=99KlPs7sZytlWZsNJ0KxWNv+F9CQg5i8ht3eipCJVms=;
-	b=TjRPs+Wmex20l+6oDQTD6bLtMJUwObQrD8NIcajOlFyzz5VEGZPTmbBolDveUHWnsWDQ
-	 VNCjSgZfF0mpr7Oh4qadbiomvGTivoYBlEj2FElk27LRwKgmVQGLtQCuqCBQ/IizZQEd1
-	 YTy6gVyXnusDo/dxqEDYa4CAtsgWNYjiZfjiHXRIl0jVI0Gll9z6RyMvDdgY2mKS16WAn
-	 f0q4Un1/u6AbDHWPamcuqDQEpLW07Xu/Y1msLFxXDDHL5+P3+O/n0Db5aanA9Ufl6QpTI
-	 TaAGJRQSy+FlabjmZCjJ2fnv44cilHpUnHAIE4jsKKAAFRktetLNBCZWdCBpsNlJy7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671227;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XXrYHEhfyp9HfciBkcYx8lIM7XnO482HhCNZiblmULw=;
+	b=EqbNamNrcFhleiH+DseFpwg6D3bowdJlSWepvt5XbLnOxmtg+MavLtu/URf676YowtRf
+	 qDnDpFjJTF/evitAUJFbAn6T73gz1fP+Ot0vscd89DMJS54KCjQX+DKkuI/+UgVDghi24
+	 po+Woa1jkJ1mdupOtU//0gKAQ3J5XvovT6sDZ8eGkNWNprFF9MUH51uwURCg+RzaP3U0v
+	 CzSy5pEUdB8uERGFmtzFs28CRS6UgJI/7RwHkF3elPjFzdkGsQ1wGPws0nzMC+iheaxbd
+	 XMw+CmM4XaLP4pJtw2Xh/2XqPZapMPANmpPp7GP0+sk2ENbO/YbNjd8SxE/aEKwMMPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTke+fTM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LT8mWH/f";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6454606A339;
-	Mon,  7 Dec 2026 19:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6483606A31D;
+	Mon,  7 Dec 2026 19:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTke+fTM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658801F0093B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT8mWH/f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230061F00A10;
 	Mon,  7 Dec 2026 19:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671229;
-	bh=99KlPs7sZytlWZsNJ0KxWNv+F9CQg5i8ht3eipCJVms=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iTke+fTM+8+feVw0WfVxTPjoQMTIyn0S2NRpkOdiqEiwbnvJXeJ6DKINvGoeKWGKI
-	 DFUzvOt2U6XZnsYqtOlN6Yieizf1X+tnuCkffxq4wk3UFb36kgs+UZswDyH+pRCwCx
-	 bk+DrnMIewYJh6OL0D1kAZCzK4Zk5sEUKfxz3Qjah880rXuNV7+l+6ekb/Tzd9URlG
-	 TNIZj2chq1Ul12CSJ6JOOQbhQFD6+SX+ioGyALE0sTsPnssbwh2XTdaY99brgGId6N
-	 W+HYQkU0A/nswOPxPUiftlPhyignWM/aggvY6uVcCZC8JghhlGEVQ6dItvdP3T4pVy
-	 YDQGDSlbhKm9A==
-Date: Mon, 7 Dec 2026 19:20:23 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	s=k20260515; t=1796671227;
+	bh=XXrYHEhfyp9HfciBkcYx8lIM7XnO482HhCNZiblmULw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LT8mWH/f7yfiBAhBet8zkbXq1LhjwtQwO2E8DqqymQ1e77IpC//6GiW8/v9e9iwMr
+	 Iw+bs01GnOb10GcMi/+qNa2Sjirtz1wNKGyoeeeifi15ImT3DrYi6y71NqXwCYiNBw
+	 Vh5ZJuj2YUUAEsvmLu16srX1TpQk/yEZzXCAFUNBKXei0VHrYjz1TD7TlTUdTSCS+E
+	 Lu5IKETqrpA+0NGoR6NtYLR9gHI1OJdhvAgHqH/KTgyABbqTc/v1HrKWRc2FEeliaV
+	 942b1KwX+MonzkW6YTFUJ5iwEFoOTf+LAGOWLDaizd1NUhkHsYq5+CsCHT2eqcN7fx
+	 lS5EtJhkU6ybA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
 	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: Re: [PATCH v2 1/5] dt-bindings: serial: lantiq,asc: Add Lightning
- Mountain
-Message-ID: <20261207-surprise-tightly-18144f88c5c7@spud>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <20a282c2b349b7fff8e224c24b01161d3025dacb.1796654085.git.daniel@makrotopia.org>
+	Tony Luck <tony.luck@intel.com>,
+	linux-edac@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 11/14] EDAC/versalnet: Guard against NULL mci in remove_one_mc()
+Date: Mon,  7 Dec 2026 19:17:23 +0000
+Message-ID: <20261207191843.1919506-12-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
+References: <20261207191843.1919506-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,27 +63,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="z+C/F0FCgG2hOr6a"
-Content-Disposition: inline
-In-Reply-To: <20a282c2b349b7fff8e224c24b01161d3025dacb.1796654085.git.daniel@makrotopia.org>
+Content-Transfer-Encoding: 8bit
 
---z+C/F0FCgG2hOr6a
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+If a controller slot was skipped or failed during initialisation,
+priv->mci[i] is NULL.  remove_one_mc() dereferences mci->pdev
+unconditionally, causing a NULL pointer dereference during teardown.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Return early from remove_one_mc() when priv->mci[i] is NULL.
 
---z+C/F0FCgG2hOr6a
-Content-Type: application/pgp-signature; name=signature.asc
+Fixes: 62a9fc50e8d9 ("EDAC/versalnet: Refactor memory controller initialization and cleanup")
+Closes: https://sashiko.dev/#/bug/linux-26c5b687-dccc-44fc-80e1-ce4e738063a2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/edac/versalnet_edac.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+index 6f2ade444019..c3d4a8ed0ac3 100644
+--- a/drivers/edac/versalnet_edac.c
++++ b/drivers/edac/versalnet_edac.c
+@@ -781,6 +781,9 @@ static void remove_one_mc(struct mc_priv *priv, int i)
+ 	struct device *dev;
+ 
+ 	mci = priv->mci[i];
++	if (!mci)
++		return;
++
+ 	dev = mci->pdev;
+ 
+ 	edac_mc_del_mc(dev);
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcG9wAKCRB4tDGHoIJi
-0i/IAP9rlP9kvkRn7MwDA8m22kIaOQuIl371rASPEXTPEUWZ7wEA7uPi6Ostw7xG
-XdmMZSiK7oH5XxYc0IRCLTKWPOcAcAY=
-=Xr6r
------END PGP SIGNATURE-----
-
---z+C/F0FCgG2hOr6a--
