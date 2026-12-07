@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671518;
-	b=Z68vOzm7HZH9G5NC16IuYErlh+AyhHxv3ujCRGsDrJd/dZrhBf2yuwYu8TFkALpmKQvO
-	 Ha8JZK3xyxkkCRilex2QPI9H7KXuN8vteoLCJKH+Ibf19u/jXQVPIXbE6596bRzSTYO5D
-	 20XQtBkJpuNYxAfISEvLmC95HIM8fmohFdx3K7flRsAZjRNPsB+Ihm6zoe5VYjmQchDWM
-	 SuhqO2lMjTYLOVnr5c7UcUFpzYaxWOWMqXSblgvJcZt89AovSgFKJ8u6FYTIgwREmw35E
-	 9WvHaNWjt5Rmrd0dDgdrMXOeAaNJaSrGhjWMaOI7fmT7CS6fHAxM+Tq8Nk37Lxag3Ag==
+	t=1796671558;
+	b=hC7fS42NsdYB7yjeVRcDN2vMCv9e/nbfK3aAHTQV+AZ0JemA7I7bB+0xtUJCoa/h+PYW
+	 mFUbCcDKDJEWVIgGg90aEbUrmm49fETxtYLAU26Zj52IXwEXjn8vV1rJiEfFqIDVR3IGO
+	 P6NvG/oOApnepAQYYOdFNxEV7IuwtNWNeVM0+gIpFuwC6RdaLGRV1dIKTC9SLW7YsQYw4
+	 WCTzVdq25wTPcOIpJg2TpFbJy024rYxHTBr35NW9hTso0uE/n1EPpF16QoU5rWI/bh6kl
+	 8fTTZVxc/O6/8jhVcX3P2N4EFiJALagC6hpSYLXaofBBS9Htkk+pTsKVPq72vgDmEHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671558;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OQ7XtdoZQv5GVouW88fy2/tpr8p3bbAUHvnqZtaPXho=;
-	b=LD5q7ReqTg2BXHFe76eNVL/zcpqn5p4F8ja7hAZKK1RQUnFzyoTTp1nqZoktSkblG+6g
-	 sxvPodLivgpo9SHAp4bsd5Mj7MFk2YQA/txHPY1UtOaS/syXWPI8c846dbGC1zXn20SN0
-	 2lVdbgFQOlVPajf12Bw+oT3O5Qk+UgePasdA/moRRhI91G8254cnLpRDRb26SKiRpSYiP
-	 vFtStC2m5RxNgIVoKjU6YJEkV+iJ+36/xqRsOo8KbcyVoCfaiA3XVJ6v8HdhBewd96DSZ
-	 f/cvNnkZXlngh+kMO5JNCoKgwaf17PFZaiJyYbmAC7f6BMxCKqU+cAMgc96fJhWqaQw==
+	bh=aLbPyn6bMPhpx9eP/g08rO90DA3P4GOX0qMbFMJq9v4=;
+	b=OBu2Nwk/yAqelOoTP8lEPNsRyRpX2XXyLP7RFqL3Hk+s2gVzDVXkYDkrBJTv7/RSdZ3C
+	 g58YQAqCYc9c1L1yvbYxFWQYT0mLrfFSZkGrwejWOa+VWSYAhUi+sN+XOXIWrrZ45XLr4
+	 EznoFz0fLgwPH54F3Admwv3K0c6+gKPi9Kgbp226pv7Ky5fQLK/CH4cDbJuHOAQUiGdAn
+	 4XT/PBPu520JUvatJq8gNlKIE8EY35tQqxipATnJ+wl514qqxm/r0dVvKokNNSFprhzGZ
+	 BI4rivjZ4Vq3m3XQRxc8JCr8Cd9paDDxmxiccMLP0xnBtQclj36eVS5yKSxm2Z9IRXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJo8yc6P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52s5AtH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16318606A32F;
-	Mon,  7 Dec 2026 19:25:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E0E606A31D;
+	Mon,  7 Dec 2026 19:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJo8yc6P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861951F0093B;
-	Mon,  7 Dec 2026 19:25:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52s5AtH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC961F0093B;
+	Mon,  7 Dec 2026 19:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671517;
-	bh=OQ7XtdoZQv5GVouW88fy2/tpr8p3bbAUHvnqZtaPXho=;
+	s=k20260515; t=1796671558;
+	bh=aLbPyn6bMPhpx9eP/g08rO90DA3P4GOX0qMbFMJq9v4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LJo8yc6P2lbL3wOCXCFx21wfUFPjmYAnyZ+R6AKw9KJ1STb9MrLNFR/2GjWBoQ6Ab
-	 trh8fZ+5ESOO3nj60GS3Zm9BhSojq0hOEqftt08A/KBwcVfnFv1kyfwMC0jpFujQdl
-	 i/QNrgW2KzWO4HGuCe3scjz2a7lxAbS73Fkj+CmNV/0wte0gEYxgYV9LMX53jt646D
-	 KoioOtdwqW8pD9hxK2PWaG+7nqI89LkUPJ1/1uI/Age5dE74Sz6cjqf6V1O5pQXrN/
-	 4Ft+iPFPd7c+0h8z4St0L40hvBVjLJ54JQQqGnl1PRIQFj7FWZGuTGfYQ5vnay4mrW
-	 eQwLjajJnWEKw==
-Date: Mon, 7 Dec 2026 19:25:13 +0000
-From: Conor Dooley <conor@kernel.org>
-To: aurelie.fontaine@tdk.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: iio: magnetometer: add TDK-Invensense
- ICT-1531x
-Message-ID: <20261207-wistful-richly-31ec85587ae5@spud>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
- <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
+	b=J52s5AtHuJShq6wIYC66N5PKAsk3pBt7fGUrF089bt1NBI/56IubYdqtgf+IeDYQU
+	 73Z53y8jZRs3xim1BeIJX3pCReQm17pfqsyCVMq8PuPVmGMUQW5x+K+VTVTANFwh9h
+	 PlqhgeNmWikMuSjesxduWfIIPT7q1PnKP4AAt5EJ9CfSytfwizmYyhbIHrHRFbtURt
+	 xQcYRFXJ8xdHtCcuw5iWfjc2LyEEck0OyYgEg+0HudE2z5O/5p1sMADPmc0KIPWfOb
+	 tgenVyem1odzveYPvGf79oOtYWkN3fpXhVXv9UkUqdUvO1pIjaVffPwlK86ODeswPv
+	 lWYMKtpWnAKSQ==
+Date: Mon, 7 Dec 2026 19:25:56 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 9/9] mm: zswap: Batched zswap_compress() for storing
+ large folios in batches.
+Message-ID: <axcHf9CgdfA2oxu1@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,156 +60,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="0B/RhXCPYasnU5vV"
-Content-Disposition: inline
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-1-e64942d73e49@tdk.com>
-
---0B/RhXCPYasnU5vV
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
 
-On Mon, Dec 07, 2026 at 03:17:09PM +0100, Aurelie Fontaine via B4 Relay wro=
-te:
-> From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
->=20
-> Add the device tree bindings for TDK Invensense ICT-15318 and ICT-15312
-> 3-axis magnetometer sensors.
->=20
-> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
-> ---
->  .../iio/magnetometer/invensense,ict15318.yaml      | 58 ++++++++++++++++=
-++++++
->  MAINTAINERS                                        |  9 ++++
->  2 files changed, 67 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/magnetometer/invensens=
-e,ict15318.yaml b/Documentation/devicetree/bindings/iio/magnetometer/invens=
-ense,ict15318.yaml
-> new file mode 100644
-> index 000000000000..52bd75bd9921
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/magnetometer/invensense,ict15=
-318.yaml
-> @@ -0,0 +1,58 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/imu/invensense,ict15318.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: InvenSense ICT-1531x Magnetometer Unit
-> +
-> +maintainers:
-> +  - Aurelie Fontaine <aurelie.fontaine@tdk.com>
-> +
-> +description: |
-> +  High Precision 3-axis TMR magnetometer sensor.
-> +
-> +  It has a configurable host interface that supports I3C and I2C serial
-> +  communication.
-> +
-> +  Hardware-based reset coil mechanism reduces and stabilizes offset shift
-> +  in challenging external magnetic environments, while maintaining the l=
-owest
-> +  power consumption.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - invensense,ict15312
-> +      - invensense,ict15318
+On Mon, Nov 30, 2026 at 09:37:11PM -0800, Kanchana P. Sridhar wrote:
+> A new batching implementation of zswap_compress() is provided for
+> compressors that do and do not support batching. This eliminates code
+> duplication and facilitates code maintainability with the introduction
+> of compress batching.
+> 
+> The vectorized implementation of calling the earlier zswap_compress()
+> sequentially, one page at a time in zswap_store_pages(), is replaced
+> with this new version of zswap_compress() that accepts multiple pages to
+> compress as a batch.
+> 
+> When the crypto_acomp is used to set up the per-CPU acomp_ctx
+> during CPU onlining, the compressor's batch_size is obtained by calling:
+> 
+>   crypto_acomp_batch_size(acomp_ctx->acomp)
+> 
+> This is bounded by ZSWAP_MAX_BATCH_SIZE to limit the memory
+> overhead and to reflect the store batch constraint of max # of pages in
+> a batch. The clamped batch_size is stored in the per-CPU
+> acomp_ctx->comp.compr_batch_size.
+> 
+> As noted in previous commits in this series, ZSWAP_MAX_BATCH_SIZE
+> per-CPU compression buffers are available for sequential and batching
+> compression algorithms.
+> 
+> Regardless of compression batching, we always process large folios in
+> batches of ZSWAP_MAX_BATCH_SIZE.
+> 
+> If the compressor does not support batching, each page in the batch is
+> compressed sequentially. For batching compressors, up to
+> acomp_ctx->comp.compr_batch_size pages in the batch are compressed per
+> call to crypto_acomp_compress(). The first phase of zswap_compress()
+> thus only calls crypto_acomp_compress() until all pages in the batch
+> have been compressed. When this finishes, the compressed buffers and
+> compressed lengths for the batch are available in the
+> acomp_ctx->comp.sg_table->sgl scatterlists.
+> 
+> A new zswap_update_entries() then iterates through the (up to)
+> ZSWAP_MAX_BATCH_SIZE SG lists in acomp_ctx->comp.sg_table->sgl,
+> allocates zsmalloc memory and copies all compressed buffers to
+> the compressed pool. All existing functionality on zswap
+> writeback_enabled (or not) fallbacks under various error conditions
+> denoted by the crypto_acomp_compress() return value [compression error
+> is also stored in the individual acomp_ctx->comp.sg_table->sgl
+> sg->lengths in the crypto_acomp_compress() fast path], is essentially
+> preserved.
+> 
+> A significant zswap architectural change is that the batched
+> zswap_compress() incorporates Herbert's suggestion for SG lists to
+> represent the batch's inputs/outputs to interface with the crypto API
+> [1].
+> 
+> The introduction of zswap_update_entries() presents an opportunity to
+> optimize the task of storing a batch of compressed buffers. Subsequent
+> RFC patch series will be submitted to optimize this phase by replacing
+> zsmalloc with the SLUB allocator to improve zswap_store()/zswap_load()
+> latencies.
+> 
+> The batching framework introduced in this series improves zswap_store()
+> latency by a lot.
+> 
+> Validation was done with mm-unstable as of 11-17-2026 and with this
+> patch series.
 
-Please note what differs about these devices that prevents using a
-fallback compatible.
+I said it before, and will say it again. Please drop this patch. I don't
+think the complexity for this is justifiable. The improvement it adds on
+top of the store batching is not worth it in my opinion.
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  vdd-supply:
-> +    description: Regulator that provides power to the sensor
-> +
-> +  mount-matrix:
-> +    description: 3x3 mounting rotation matrix.
-
-Does this not require a ref to iio.yaml?
-
-And probably also a default of some kind (or is that always assumed to
-be identity for mount matrices?), or else made required.
-
-> +
-> +required:
-> +  - compatible
-> +  - reg
-
-Surely the supply is required?
-
-
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    i2c {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        ict15318@1e {
-
-magnetometer@1e
-
-pw-bot: changes-requested
-
-Cheers,
-Conor.
-> +            compatible =3D "invensense,ict15318";
-> +            reg =3D <0x1e>;
-> +            vdd-supply =3D <&vdd>;
-> +            mount-matrix =3D "1", "0", "0",
-> +                           "0", "1", "0",
-> +                           "0", "0", "1";
-> +
-> +        };
-> +    };
-> \ No newline at end of file
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 02015eaec312..cb392c312ec6 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -13995,6 +13995,15 @@ W:	https://invensense.tdk.com/
->  F:	Documentation/devicetree/bindings/iio/imu/invensense,icm45600.yaml
->  F:	drivers/iio/imu/inv_icm45600/
-> =20
-> +INVENSENSE ICT-1531x MAGNETOMETER DRIVER
-> +M:	Aurelie Fontaine <aurelie.fontaine@tdk.com>
-> +L:	linux-iio@vger.kernel.org
-> +S:	Maintained
-> +W:	https://invensense.tdk.com/
-> +F:	Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-> +F:	Documentation/devicetree/bindings/iio/magnetometer/invensense,ict1531=
-x.yaml
-> +F:	drivers/iio/magnetometer/ict1531x/
-> +
->  INVENSENSE MPU-3050 GYROSCOPE DRIVER
->  M:	Linus Walleij <linusw@kernel.org>
->  L:	linux-iio@vger.kernel.org
->=20
-> --=20
-> 2.34.1
->=20
->=20
-
---0B/RhXCPYasnU5vV
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcIGQAKCRB4tDGHoIJi
-0pl9AQCenO7O3SYOzZREePpdxPELJAwFpBYcvg+N/2apEgDylgEA9RWf+U68yEcX
-Kqk8Rxqf2HluHlJDE+N/VW7KqayFXwI=
-=VKUw
------END PGP SIGNATURE-----
-
---0B/RhXCPYasnU5vV--
+You're holding the rest of the series hostage by insisting on combining
+them.
