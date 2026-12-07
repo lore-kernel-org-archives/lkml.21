@@ -1,59 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608421;
-	b=hO/xLD+1HUK5roBssLKdzEb1IxB26E1Rf8scm4G7G1V41s5XKSmrGztnHexLTHGbGF8I
-	 zxTnb6RbDf8/Jvp85MeKlIWPREf4POIMByb4zKRFVPg0Yabu7amJOpRrJH+Jeo/ZnXBWD
-	 IuS2VLOzTFTb3QNqksnu74ihS9jHropW8r40uyAS8eCnR/YEEwG4qTzai2XPymN/tzbv5
-	 YSf7EOph5GzsW6SF+nzTQqz7KiY6dKIkKLobv3gbINEMgwG5rYDotH/GxRSdxp5vzGMzM
-	 QuP82NEHiCv5EMGl35NP7OUF+M9/4Mzyj7+a4emSZqo1KvRmG+HokhT2EUft0O7WIgA==
+	t=1796608462;
+	b=csMIc3xf7HNqGNPC68SOGnk/BNR33jkbkIqjmXr4Jj56enrFTNWrQa6tshCAbOcHUJg/
+	 k1Sntmd8lDBnYsDH4Alakm62QD7md6LoMsgesXRJaznt9KCmq6mloaRSgf5d0ZvhKpJZv
+	 bXIvXlxRsO6SugjkdUsYDkM4jNpdwV7ZfFEj5Rt4IfZPvgUTQou79LUjq6Cd86YN1cH0V
+	 R7bK66Y6LXjmHgG77ksWrRmXzQvqbGKcPzVlkXnKkw+xn9hmlaSZYO12UiMg9H1LwIycq
+	 rY1I7laaKuYEfKP/eJoKFZlklX1DTDzt+uzTlYHUlrJowxoqMCDjbixpcnpoj+1MW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608421;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=O8v8uVci5SkRx42/W6GLABB4yPpxnuNiWcohyw38OtI=;
-	b=5dy7/WuGJVp1QJGKKul3NW5QSmCMqZg84xkn6NlEAJia5QbQGyuRNGTeziZ8zluzcKaz
-	 65RDaQTbsYlGAEGYjSC/FysJsbAoaqI+d4yweOkym9zc6cNZG6lO/VzIz9fMxgx1RinyP
-	 lr45p3zGaA1BGtgx37/XzT8KJQMzZxBEzyGpujIuOPfcbPov0zMhJ2LGygtH+C7wHFSzk
-	 m2tu8wMG8hU9fpX6gzAfzha3BUEqC5cBkRiB+4q13g4IX9uMpi9c+FkSg3AxBsuWZ1H5l
-	 AhFQuDYC2uh26SL50Qag68mgKArMIkM9aJ5/WeviD+ANlF9NMPO3a0z8zhft9Z1Wntw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=sn9k9nl/3eHRVQEK/oZZhh8kNZ7EMGzrCSlAF8EQToA=;
+	b=Nez+FnQiprmb36aipFXB9XZrp3W12os8Aa3eoFwoQR6DZ0gX+bZJxW9aKp4S7WrmaXmn
+	 BK8XUBW3J+cbHHM7pUfuC/rbB3W36Lp3s3hkJO7hUC0H7CDifcw5NvwBM4Qd7a0KaL9Pk
+	 rZlkO2J7vKhzN21GVE5SKNU6knNz7Nx/2/NgetUqMRJGTDjBYqz/vtzlcln7OZdlCWQFx
+	 dNcHmPn9vv2T0TMdq/U/z4k21HkF/dYcmPcGnvoW0g/S0vQWOmMDCGQ6YcynDxzDinHVo
+	 Krm33hXx2mXGY9jGi4UU16oSHpLG7pXH4P4+UGySOa9TH1cseSc3aaPwgdzfOC1bdtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1312B606A69A;
-	Mon,  7 Dec 2026 01:53:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1312B606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYYmcL3f;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF67606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vYYmcL3f
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso23556955e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 17:54:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=O8v8uVci5SkRx42/W6GLABB4yPpxnuNiWc
-	ohyw38OtI=; b=mxC8tqbTzwRv5pz9ZiDG3xJFtOBG3xoT0YbBkZ0iugbGB+jyFn
-	fXDp6vcKMGzPL1Ib7UxaggpNLhBlG2cCjZv63yAAbPOHxepXqctVd2oKm6ShTAIl
-	0WDAG16vg05+CZ/oMAfpzTm+04bKMjNpTcShwOYXVMHB08d/0ZqpwGDds=
-Received: from LAPTOP-ECE3GPS9 (unknown [2408:8670:ae1:0:5fc1:d9bc:99cd:b36a])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmLMaaERZrM2oDAA--.3350S2;
-	Mon, 07 Dec 2026 09:53:31 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: "Vaibhaav Ram T.L" <vaibhaavram.tl@microchip.com>,
-	Kumaravel Thiagarajan <kumaravel.thiagarajan@microchip.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: Re: [PATCH] misc: microchip: pci1xxxx: use a raw spinlock for GPIO IRQs
-Date: Mon,  7 Dec 2026 09:53:29 +0800
-Message-ID: <20261207015330.2041-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.56.0.windows.4
-In-Reply-To: <20261119023624.689-1-23159100078@stu.xidian.edu.cn>
-References: <20261119023624.689-1-23159100078@stu.xidian.edu.cn>
+        d=gmail.com; s=20260707; t=1796608461; x=1797213261; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:subject:cc:to:from:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sn9k9nl/3eHRVQEK/oZZhh8kNZ7EMGzrCSlAF8EQToA=;
+        b=vYYmcL3fXyS8w1ycpR7vnuXLp26WyO7y16lugF+r88NNT3+RhPWO+Vd5Tnz/3hYR7z
+         XKNXeL1678ezjFSUjCGqfiwZM4gLTnLZTqntNp8UsifeiMUbJIk30G43zDVghQr9JgzJ
+         5XtLWCCKvWyE+l88K0fvu6OmP6YLXWbEAlgWeDKwm1T9g4ZiOC1MaCxKgE+0U25Mvh31
+         qdqVopx1KdO6mPPpILZnxD8SBefuPZl1Peu33tlN66CDlvQx0mFk7RHsnXhAj8o1/WzW
+         0L02LCPrT+SPDVqTbOk0Jx5e7AUfgSX79za6hy0a+j+5cafLfSYRqosqe5MOn+zkeAFr
+         /H1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796608461; x=1797213261;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:subject:cc:to:from:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sn9k9nl/3eHRVQEK/oZZhh8kNZ7EMGzrCSlAF8EQToA=;
+        b=GXUxok1HnmpS+sM2EdLrg4kP9Rx3ucGe2ej0O3LlmcdhWDvpwI//a0imYS/j90zZn5
+         2O5fnI+57p6c9/29Q3wts1wCXTDvLpPsUMDd4aB4mFCjUTQb8DMEwnh6CMg8aYI3f9FD
+         CQEEr7j6FdX18zuAyaZKz4DbdKGL/j6QVymoHE03jGcmOuaMg+5cbWBYjtDK9u2weDgZ
+         DABjIYiOf24iLficGRcj/AWkH7c2W25S6q9AyVca0nJsbV46kMX/SWmWoSBmxAGQMEFF
+         9NT4K7zGAbuGSYqMiH8mGxtgRtAkAJEXZs4lfVHcCm2K7k5jnKiNrbEXqt9TLU5SXTiX
+         vlJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFDlfu3VbuR3az2QKHoWDIEq29HH0WQoX3ZaXMidkwPNHqzs3uqGRHQsPzpy3f6Gk0U69hKvxNJuEYSVtc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//Y9dFmgDcJAdALX/3dKIXCGIkL7ReculMEW8aNV2YjjwHnFuG
+	BJk9e2QW3iSZ9BSeEVaB0zApHdlhp4+qhCdbaCGo6qKP6HAnXGXqKklb
+X-Gm-Gg: AZFdTZciW3g5VBjPQ85+uXPjHJXyDg7TK+LTBrqCahktjX4tmG6eotE1o2t3407lKYR
+	IZ2aY/huF+pw1go6+i7m+pe+axya9qFGTuQnwdc7d9dSLMM55oHGmkNNS0ktZfg2vuoJWG5BLMP
+	jfowI1ZFvsPNspyA+BFCa/RDFbxobzlBT/Ze+XKayUmCkFnPve+Dg+xkRpMf7sF1yYbnv27TwR3
+	rvjw2d8VdDqeYWj60EBx5oHNtKU2/17s8NPq8I118gilmR87M85A4XzUP99UcgAQtigmV7+BMXU
+	qY6/7zM2ZUvE+/Sr8KDPHbkc52+cXEWQMg1x0hkSY58tYcjEq58opoQ9VAcZGsTk7Li2rvEJVFA
+	5RmQpS5Qm0OrxzF94KGk7s4CllwI4UZuaQLOpuzHmrY9AIFJSrJQQPH4Yx8FRdc1ADRO6pP0ysJ
+	hOfPdLy5Beczb4C41dtEciGMPcxjC0mhtvLpKaySZFYSii49/cMw9qSkpDAcwiYmtDp6ULOY2n9
+	520b9hBzgSqTKizxRVrSeJ8/Xo8dIugR/tHcItvc2AkanZJ4n186vMSNMdUFysHM6NR09fX9yQV
+	stHrQ9c7/s86mlkBmK21vzs0cH07S5sHxd83kJyogkEgyAsNa4lm0OmH5LhsoXtrqCixgdLoUef
+	VRNkI/dldMCmgY/Y=
+X-Received: by 2002:a05:600c:c104:b0:4bb:e63a:eb62 with SMTP id 5b1f17b1804b1-4bbeb8f592emr145052125e9.30.1796608460566;
+        Sun, 06 Dec 2026 17:54:20 -0800 (PST)
+Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2a0484sm251505245e9.11.2026.12.06.17.54.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:54:20 -0800 (PST)
+Message-ID: <6b1611cc.444c8bd2.3cfe43.745e@mx.google.com>
+X-Google-Original-Message-ID: <axYRyHTeNbkWrDgZ@Ansuel-XPS.>
+Date: Mon, 7 Dec 2026 02:54:16 +0100
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Qingfang Deng <dqfext@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Daniel Golle <daniel@makrotopia.org>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next v7 7/7] net: phy: mediatek: add calibration
+ logic for AN7583
+References: <20261207013537.329845-1-ansuelsmth@gmail.com>
+ <20261207013537.329845-8-ansuelsmth@gmail.com>
+ <CALW65ja+=fk1hcEQn3fqdoywNNGJu5etAYzj5cAu30N2FC6+oQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,33 +114,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBmLMaaERZrM2oDAA--.3350S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j
-	6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
-	0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWl
-	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
-	jcxG0xvY0x0EwIxGrwCY02Avz4vEOx0_KwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262
-	kKe7AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
-	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr4
-	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
-	A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8IdgtUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUACWsVd14wxwAAsu
+In-Reply-To: <CALW65ja+=fk1hcEQn3fqdoywNNGJu5etAYzj5cAu30N2FC6+oQ@mail.gmail.com>
 
-Hi Vaibhaav and Kumaravel,
+On Mon, Dec 07, 2026 at 09:51:03AM +0800, Qingfang Deng wrote:
+> On Mon, Dec 7, 2026 at 9:36 AM Christian Marangi <ansuelsmth@gmail.com> wrote:
+> >
+> > Similar to Airoha AN7581 Switch PHY also the Airoha AN7583 SoC
+> > requires dedicated calibration and tuneup to make EEE correctly work.
+> >
+> > Airoha AN7583 differ from AN7581 by having a dedicated table for
+> > calibration and additional EEE logic tuneup.
+> >
+> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> > ---
+> >  drivers/net/phy/mediatek/airoha-ge-soc.c | 231 ++++++++++++++++++++++-
+> >  drivers/net/phy/mediatek/mtk.h           |   1 +
+> >  2 files changed, 229 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
+> > index 86d675cf80bd..e50eb2957a17 100644
+> > --- a/drivers/net/phy/mediatek/airoha-ge-soc.c
+> > +++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
+> > @@ -160,6 +160,106 @@ static u8 an7581_zcal_to_r45ohm[64] = {
+> >          52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30,  28,  27,  25
+> >  };
+> >
+> > +/*
+> > + * 2 chip revision
+> > + * TXMR or discrete
+> > + * 2 MDI type
+> > + * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
+> > + * 4 PHY
+> > + */
+> > +static int an7583_tx_amp_compensation_tbl[TRANSFORMER_TYPE_MAX][MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4] = {
+> 
+> Nit: You can constify all the arrays, if they are not modified at runtime.
+> 
 
-A gentle ping on the PCI1XXXX GPIO IRQ locking patch I sent on
-November 19. It switches the driver's register lock to raw_spinlock_t
-to address the lockdep warning in the GPIO IRQ callbacks.
+Totally but that adds up to the extra long define ahahah...
 
-Could you take a look when you have a chance? Please let me know if
-any changes are needed.
-
-Thanks,
-Shuo Qin
-
+-- 
+	Ansuel
