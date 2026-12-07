@@ -1,60 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670481;
-	b=N3pX/4zYO0gthO6sTw0VpnwjMnPiDfyQ/kSc2VUjyq7PzUUF0IYpfqB+lfELZj9HQaXQ
-	 cBFiDDR3nStiEc0vM1JeRN4ThfJMzlnUY+u5WoEKsSvuOU5ulCorv4/3k1htIsN2OEMpv
-	 gZYu8v2uzVs/JKhXQ715m/qNzo4vlkjQmqEfRpctVMJAVVoHkXYPhlaJXE7pW9iQjdKAs
-	 CJWAbpSFPDsNmQYnOXvy5EX0e6KWOOhMi6MViMPCqYzMWqwBDQdQScN7OFB8ro+9GC5I1
-	 nJLHWfzkqVdLyR7jOctzOuUJus6SUFLkbSjNOeTEB310Dfd96FGxIDp5k7q3wajmtXw==
+	t=1796670519;
+	b=sJqkLgSdXEGVJo6WLDkyYbpUIfzWpFjuokPK03GxVY0Cqn2GG9oMU725jAilBT6p2Ldg
+	 p8dBS7vuzMxEqEuGZCcTcIheWCtn/XR5FuKONBQdguA7Av8VTujqmKijwhr9+rGdAyi0k
+	 uIzaBg7AlHMvYK7WJMUjp0UaaBq6/9cbRVr+QNRFp+LRKyWuiP1GMwlDqLtNDECKNNiGI
+	 GuRNYTWWux9ODRZElLdTObRbRlvI6nIkLv6ynPm0SJcRKI5HyVSbXqjjXgDHjl4103njK
+	 9Be9J5NHlm2yncmaDuxdlECxCxH4y4slKMOd+g/kgl+X6pBME1oPjAX0yVYtzcA7Nyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670481;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B+10zirDQp0GUlrXNOBQ51ulzQ+8dwh6Ys/J8n4YE14=;
-	b=QpsWPXXwJnWxz5r25YLdM7AvoUBZY0riG9YH8cUAhi7q349P2fSK4x02L28EPpVfZYuL
-	 oQj7eZuN/szdg9LVIfxc5IESNxKzLR2+d//faakYoSxtYhJKIO2XoYCbrnYHLM70sFvNJ
-	 XLGcwNQzNOXzNfjBS39tVSavpodt1pUqv7nPIHDc28E40Rja2CwFfgaxXjrIcqiqyqzGO
-	 whPOH75+/VgFoiK+pizmQU3r0U8IQ+6uBMg95T3yYs49C24SgWoq01OcsKftwEeTwulIf
-	 ASePjNQr3gmUOE/EibI2IXh1aBSUsAYOkPjOdUip+qXcFLjBZ/7fH/GH1lbpb9fSfxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670519;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=L4z7SSECPdZXZX23+EXVvAixLzjzTCMXRAWTvJwNxL0=;
+	b=fgt8spjA8SUfOfVGgzTmTFca/ZLaqCvOga4bbPufZxjGt728EQeYhceTtUpW6kqRUh+t
+	 P4idnpSI0MOV/Sw1uXcX/nkR70ipHv71V1o/lwU3nAzgD2jXshf/E5tY3GtFfWxMhBxQm
+	 rRLmgy+wGdl8RMbazNYc14EIciF+WvRhrLLizVAKHrVmzNcLhFjUf1oUa+0W9LKfnAtEQ
+	 r7LZHhBCdLOfhkcWuQnFEVCaCqwJZIR1681O5ZKHttHXD1S8n3fmSFKO47jrk5OZpaA2l
+	 D7505QOURg1Aq7g62UqRZPOJP8bPxxI7MftjMY2VbvCXao51wbGWbIzPb0EPNw6cGTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AsSpYEy/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9NLQBBR;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F6B606A31D;
-	Mon,  7 Dec 2026 19:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B834606A31D;
+	Mon,  7 Dec 2026 19:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B834606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsSpYEy/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFEB1F0093B;
-	Mon,  7 Dec 2026 19:08:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670480;
-	bh=B+10zirDQp0GUlrXNOBQ51ulzQ+8dwh6Ys/J8n4YE14=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AsSpYEy/2ryBvo9oyAx909InntnnWhMS/CcqgyyKkygFVrDbqUkXquCVyW2nXL3y0
-	 5mpLrLTHpb0cgnZoY6GNBofkFQUkbTp58SOTBUEHwsG97/s+W2Mb0ISVy+fh7owQ3u
-	 6lAedBu/fh3cCLCk0Bkhkb2YF+0rShtAKWaq/2e8FegMvlQMAmDnJn60b9/leTzaFz
-	 cOp+ZvA1lEbnNhKciW8LwMV9EFO5Oi8m1f7gjdvMiE8HmpHXz3BFy/uCp7/mIReCZw
-	 bwiQ1sYbB3I1WQSgwyXrrcI082RYJlv71QFPPSAa3NFoM0ejELoSnlZChIXb5rjF8+
-	 zCFNhOj9Z5YhQ==
-Date: Mon, 7 Dec 2026 13:07:58 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
-	mripard@kernel.org, maarten.lankhorst@linux.intel.com,
-	tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
-	p.zabel@pengutronix.de, krzk+dt@kernel.org, conor+dt@kernel.org,
-	Andre Przywara <andre.przywara@arm.com>,
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 02/11] dt-bindings: display: Add H616 display engine
- compatibles
-Message-ID: <20261207190758.GA2470288-robh@kernel.org>
-References: <20261126214433.3562326-1-jernej.skrabec@gmail.com>
- <20261126214433.3562326-3-jernej.skrabec@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9NLQBBR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796670519; x=1828206519;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=L4z7SSECPdZXZX23+EXVvAixLzjzTCMXRAWTvJwNxL0=;
+  b=H9NLQBBRIZ0vK+2QQtcCoeTbJc5gZCTHjFJg3urt7UfXmudolINlje7q
+   TRcfIIJFtz4junXmb3UQiUPL7gJZ5ncnhRfbwCSnZ2mIzuTRRUvfXjP9S
+   UhE2SrzlDpj7XwD/IGsWgq0FAlQ5w4a43VYlfq1YaOD3K2pmbVWivNohE
+   vO8FhEz5ZOYpljkU70/nJAw8w7WwjwNbZGpnqrXCe7dY4WPRoaxfIb8jR
+   BBDT0hmCyf/nEUsvyw0VL3175DyQkZNCxqGIyTrVUrNZqKxfry6o9zjUm
+   ksdq9YwkNW0QsLXTr690zHhCz18G3UapwQWpTfLQrsmQPd+itn8GfLHMu
+   w==;
+X-CSE-ConnectionGUID: uv5KzHzxQeyLrNoJD8TVPQ==
+X-CSE-MsgGUID: xlIEKZxnQ5CncELt7HEmHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5643738"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5643738"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:08:39 -0800
+X-CSE-ConnectionGUID: nXdzDlhBS5eRp1rEeKcu8w==
+X-CSE-MsgGUID: CSukSdmdQfqdD1uSdTtCKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15159652"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:08:33 -0800
+Date: Mon, 7 Dec 2026 21:08:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Daniel Golle <daniel@makrotopia.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain
+ SoC option
+Message-ID: <axcEL-tTVb2ASwaX@ashevche-desk.local>
+References: <cover.1796654085.git.daniel@makrotopia.org>
+ <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
+ <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
+ <axb9VfA-W4Z1RhK6@ashevche-desk.local>
+ <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,69 +98,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126214433.3562326-3-jernej.skrabec@gmail.com>
+In-Reply-To: <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Nov 26, 2026 at 10:44:24PM +0100, Jernej Skrabec wrote:
-> Allwinner H616 contains a display engine 3.3. It features two mixers and
-> four TCONs (2x LCD, 2x TV). Supported outputs are LCD, LVDS, HDMI and
-> CVBS.
+On Mon, Dec 07, 2026 at 10:47:05AM -0800, Dave Hansen wrote:
+> On 12/7/26 10:39, Andy Shevchenko wrote:
+> > Is the 2026 correct year there? I think we also need a double check on that.
+> > The chip itself is like few years old already if I'm not mistaken.
 > 
-> Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
-> ---
->  .../bus/allwinner,sun50i-a64-de2.yaml         | 20 ++++++++++-
->  .../allwinner,sun4i-a10-display-engine.yaml   |  4 ++-
->  .../display/allwinner,sun4i-a10-tcon.yaml     |  7 ++++
->  .../display/allwinner,sun8i-a83t-dw-hdmi.yaml |  4 +++
->  .../allwinner,sun8i-a83t-hdmi-phy.yaml        |  1 +
->  .../display/allwinner,sun8i-r40-tcon-top.yaml | 33 +++++++++++++++++++
->  6 files changed, 67 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/bus/allwinner,sun50i-a64-de2.yaml b/Documentation/devicetree/bindings/bus/allwinner,sun50i-a64-de2.yaml
-> index 232252e8825e..18ec57448edd 100644
-> --- a/Documentation/devicetree/bindings/bus/allwinner,sun50i-a64-de2.yaml
-> +++ b/Documentation/devicetree/bindings/bus/allwinner,sun50i-a64-de2.yaml
-> @@ -26,6 +26,9 @@ properties:
->        - items:
->            - const: allwinner,sun50i-h6-de3
->            - const: allwinner,sun50i-a64-de2
-> +      - items:
-> +          - const: allwinner,sun50i-h616-de33
-> +          - const: allwinner,sun50i-a64-de2
->  
->    reg:
->      maxItems: 1
-> @@ -49,11 +52,26 @@ patternProperties:
->      additionalProperties: true
->      properties:
->        reg:
-> -        maxItems: 1
-> +        minItems: 1
-> +        maxItems: 2
+> 2026 is just an example from me who knows nothing about this hardware.
+> I'm assuming the experts will fill in actual, real dates.
 
-This should just be dropped because the schema for the node should 
-define how many items.
+Yep, that's exactly what I implied with my previous reply.
 
->      required:
->        - reg
+-- 
+With Best Regards,
+Andy Shevchenko
 
-This actually needs 'compatible' as required so we can be sure a schema 
-is applied for it (or we get an undocumented compatible warning).
 
->  
-> +allOf:
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              const: allwinner,sun50i-h616-de33
-> +    then:
-> +      patternProperties:
-> +        "@[0-9a-f]+$":
-> +          properties:
-> +            reg:
-> +              maxItems: 1
-
-And then this if/then isn't needed.
-
-Rob
