@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683737;
-	b=Iyyr0/++vU5ub3aM4GZjIT7a8bVb0cbqHn7MxC0P4DVYtdNe7mZgnmXG4daqZDcKpVoe
-	 V7J76idIYA2+U+ztfNo2QZMEcf0OJIl6z4S99MOBMDJ85EH/9h6m9OJ8Z4C6oD682p3xn
-	 ezGjbi5t19zE3SkpE2yaWkzDjgj9BHK0HTJvs/1yPX6F21B+qDpz9ucgfdZe/E19zAnYa
-	 X51AlAoPsin0aU4ifX5MrMxlPu2slAQVqs+NL/u0s9W8nfI6C1u+aYzyoNj5HTFARqj2Y
-	 KASd8Zv67ZIWfhml2KRo3M9d0wVWlYagSmtABi9BQsp7IpADcaqKxtejzCbk+P3FnnQ==
+	t=1796683847;
+	b=KTXmnqXZ3bfXNL+u1/ePo4+nX6KJ3l8HBF3ita+Qsoj2OsAWFtuiTkgp6BCrIEh0zU9S
+	 0OQRporbaTy5r6oTELe3M2v1yNs4LrIrEjcOl12VP/u+46U9x0vyEUn9Qao4i+sZI+1kl
+	 UP2fiA6VLROakMjTMA4mQq4n0+aZWr880uG3CoGun7ACCE97q0egrisV4fSIHbiv5sKkt
+	 wyEwMEf+ZKVTGVPJoz3mDWrhRag5FYFD0Zkz62zoeh3ZYismeWFmJb+c4IoPHXyJalYiq
+	 FDy4Ey9EOgJokk3gHUZ+FQaje8X277lvgfP+0UiptAqkH9FdseEXKQqCjXL2esR7qGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m6Hr+uCK1NfGsHHF5yBorOaPU39I+z8v64S2L5bxuCE=;
-	b=qoFnU636P/PC7AOymuy4Lo0JzOBUAa13hhbHxst88uXin17jl+qmmr+FmjpaIbQqJ01y
-	 cJehbsH3ReoBMegt+3ru3GAxMFsyLY/g++Ko6iX7fcnkQ9lAMMmD7lTrSRFk07468PIMU
-	 k6aZi0Dl4f4P9KIhXLPQFV7JFMgvkmP/SyNn7UOSw4GmtKHMPBFVFa0dukLxoTH6WYIqr
-	 D+P2cQ8blamiiRFMUfezdWhGi2XOBquvg0UCN/FLZsefc1lzpA7/mIF6v6wGiR+AGa1wc
-	 2NrWFetkH6sqa41HvWclJhf8fSnr98Bm84S10cbrGeX7s2XZoWRbY1KQ+mylwesH+oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683847;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=REueX+M/AeTSNI6FQPovGk9FbPfMdryywVU/wT9ceVo=;
+	b=Z3Ns8FH7zd2lJIE4hXVjRfCKe+yKlbUBPExlKpDYdxyhhr9YK7Q4UfsrLltchhpj7IND
+	 lUfh5BOOjpPpGqrjFW8JIlpcIasKHopAxR5jDy8addUPnrLAtH8ua6TnZobvAB6MruDJq
+	 H5mWLIooxvQ0EqRHDlmu5h5O7lj4khJDVo7ZAyNbtGHI0LpcWe/cLcBLM/MyPGZ0pVkXR
+	 z1rDJPJcmvQGUtwd2Q2GP2DE+iOZjQn3TIsTZEpAd2lwEBGOejaZ0KWEJDO8Vyt+sBiGT
+	 AZ10DG1UFAXYSvccMEeYdyrCxgKbf7/ahbcZaEVXpbbcZ8h00jVsjL3+a2wPLpGZ1TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4Ur2LLo;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlRxksoX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB4606A682
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDB4606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C39606A31D;
+	Mon,  7 Dec 2026 22:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4Ur2LLo
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b589050416so4091402c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:48:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796683737; x=1797288537; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m6Hr+uCK1NfGsHHF5yBorOaPU39I+z8v64S2L5bxuCE=;
-        b=k4Ur2LLoAVETd4hnj8Z+14UeNGcuWBoU5tMhkx9MqTYc+gPUtP+paAayVFibxZR1Y8
-         pQenIUL/UyW8GZnTz25S6MFKh0ph37zwOgoMoah6YWN0z995rkdfLDLOg1rfClSd0KZv
-         GxCTyJhxWk/EacSvem0ZK+EoA9d1wkxrRUCkI2jIeabIkqeKIONmm9vaNlKXD2VwoANy
-         jX5gZgK1yu4Xba113QLvXLBcoeZMhopNnsx6QAmnJ6KtYz9bmjbKVbGQzgcBL3+rUKoP
-         GiiLtBGOgNrlwGiNEbk50Dd6GmvuwMmY9uWclZdUs2kIqTbnPkykjbir+LMMolFatWe6
-         dmMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796683737; x=1797288537;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m6Hr+uCK1NfGsHHF5yBorOaPU39I+z8v64S2L5bxuCE=;
-        b=oCaS5iO6HTbY0jgWhvg525tE9x3mpVOYnMfyViwZDqka2bkuEZkbB+5438DbCnrvsq
-         /RJ0ikDwNCo44F1YXMxdr8Ja6NfEe3q5MrxWEjGPV3zp6hCiOQXR8Ct+yZCXi9wLFidO
-         ohDcOfRa1W/OWWWNI18qvtGJV4GjiY9pmPV6b/qpPru9voZ/YD/q7jz3a+qpQlMQsizI
-         QhazQerf2VCbSzYzYnxQGBjLv0+eUg+d1Ezmq6+b74QV0HBQPd3OAs6sOSaxdpM3Zdk8
-         x9usqhq01ZZv8T5VdhwV5Ta8prKUyRbD/QRC42lvz4qkqHUKiAMyD13wNZNgYPgeBITB
-         onow==
-X-Forwarded-Encrypted: i=1; AL+hErFUoZzu68NveYw79cigmSEGNnHh1tsGk57lSV74vkN5vg5HHBsMdpjpx973JcoMzXlK/rZ/rBodT1Tio78=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XMKMmlOIjHAc63WANNSB4XaWXEivLQcbc6eAbpaa4kpgsKY8o
-	PBfSdWD7Gum3qqRTiRccMm3CpHBcIfjpogOULRWGks24Yyi/6MsgW0arNSWOjJuh
-X-Gm-Gg: AZFdTZcTOBOzASepUnJYCGjxFfT6DvKgjSUJc0nzWE+TmtqH17citIC5efmJ7ZVAtP0
-	xnn5CFYZ8ezr1nUVtNijVSQyD/9YNhaCh++SLlCa4pvQHuNPOB1krDnkNfMYxxUdnqgzMr3Msxr
-	EDbG67uSqsHQa3XT1tJrJUnQPgdQkAlVPcN8BLQ6zChB3Ltm/gfUQgQ9naXIUzI7HLS09ao1q+H
-	/Cns/1mw9iNCLEi7AME7YynuTJ+pD1oVjF0no2exu3yEdhmy39uWm7i6q+eETudppPq0dmouxBa
-	uuyf6gv0dHukxxjlgkt2pE5JpHG3pplsmnhcgA2L5fFXzY4borE5iUdEuCc+iRSLp+WyfFEtqW6
-	GQFun6vwYDc6mqtDzYBUoDFnL2yKqxUBJWxQ1oWozL/aFkg7zxre+/5aM2t3EhJvVN79pg48VIb
-	AkKdYpqHIjwRx585Gng6BxXsurQnMRYt4QizVewkNgEiT/lAeLgSr3R+MCgwtRDSOwfztB4Swey
-	Xif3wfVkMUnWENXrWaoPhYscBNpwktM9Ws2JRXOUeMltiT08T3ESnsU1sGqTDkDaH23Sqt61jpc
-	ivGNT1a+fi9Dql2SfYg2Tg==
-X-Received: by 2002:a05:7022:6ba0:b0:143:297c:276c with SMTP id a92af1059eb24-1b5d7112baamr17453467c88.33.1796683736485;
-        Mon, 07 Dec 2026 14:48:56 -0800 (PST)
-Received: from localhost.localdomain ([2804:7f0:bf03:902d::31f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm37904033c88.13.2026.12.07.14.48.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:48:55 -0800 (PST)
-From: Augusto Carneiro <gutoohk@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Luka Gejak <luka.gejak@linux.dev>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Augusto Carneiro <gutoohk@gmail.com>
-Subject: [PATCH v2] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Date: Mon,  7 Dec 2026 19:47:55 -0300
-Message-ID: <20261207224755.76296-1-gutoohk@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlRxksoX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147EF1F00936;
+	Mon,  7 Dec 2026 22:50:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796683846;
+	bh=REueX+M/AeTSNI6FQPovGk9FbPfMdryywVU/wT9ceVo=;
+	h=From:To:Cc:Subject:Date;
+	b=LlRxksoXbK55Lq9qW/VImDoJCPDCFmt83odVPIzaELDzj4AF/0pjBJm692K7Xqy/S
+	 hrGj++9JLrsGp7HLbwl+YTmSx4iHEio94YmMUi6/blqKTvJGVftw3yq9XbsHcj0tTH
+	 5ZXZGJ4F3MncFmkjlvMeeXSFCB40h1YTbMYh973SE8czsJwSy5R/ldmxjZ70sl0AOD
+	 Hc3qkjWBr4gGAgYFqjm4BGYdA3BTsAum9eba5XkMmPGY6lVQMFj2ClQWkohcJjmBQ0
+	 S+98qk01lIfaDRew1DgPql2MQ2bYcV0EqAeuhC46OkPrl4z8YWQkXo3yOtG2bV5aZY
+	 0HUGfcZMbHFBA==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/3] perf annotate-data: Cache the per-instruction data type resolution
+Date: Mon,  7 Dec 2026 19:50:33 -0300
+Message-ID: <20261207225036.17062-1-acme@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,68 +66,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the HP Laptop 17-by4xxx (board 881B) with an RTL8821CE, the firmware
-repeatedly fails to leave deep LPS, logging the following every 2-4
-seconds:
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-  rtw88_8821ce 0000:01:00.0: firmware failed to leave lps state
+Hi,
 
-Each failure can briefly stall traffic, which hurts real-time traffic
-such as video calls. On the affected machine about 19,000 of these
-messages were logged in 24 hours, with good signal (-37 dBm on 5 GHz).
+Three patches: patch 3 memoizes the per-instruction data type resolution
+in perf report/annotate, keyed on (dso, ip) - the walk is a function of
+the instruction, not of the sample, and the types it returns live in the
+dso's type tree, so every map of that dso can share one entry.
 
-Setting rtw88_core.disable_lps_deep=y alone makes the errors stop;
-disabling ASPM is not needed. Add a DMI quirk that disables deep LPS on
-this model, matching on the board name as well so that other SKUs on
-the same board are covered.
+Patches 1 and 2 have to come first.  Patch 1 fixes what has been wrong
+in the code-with-type setup of symbol__annotate_fprintf2() since it was
+added: an unchecked NULL map and an ignored map_symbol__get_arch()
+failure.
 
-Tested on an HP Laptop 17-by4xxx (SKU 568B7UA#ABA, board 881B,
-RTL8821CE, firmware 24.11.0) running 7.2.11:
- - default settings: about 288 messages per hour
- - stock driver with rtw88_core.disable_lps_deep=y: no messages in
-   60 minutes of active use
- - this patch with no module options: disable_lps_deep reads Y and
-   disable_aspm reads N after probe, and no messages in 20 minutes
+Patch 2 passes the annotated map_symbol down where the resolution goes
+through &he->ms while the disasm line it is handed belongs to the symbol
+being printed, which is not the same thing in the annotate browser once
+it navigates into a callee.
 
-The problem was diagnosed and this patch prepared with the help of an
-AI coding assistant (Claude Code with Claude Opus 5.5); the submitter
-reviewed and tested it.
+The sashiko bot found that on v1: pre-existing wrong-address resolution,
+and with a cache it stops being a wrong type on screen and becomes one
+replayed for the caller's instruction for the rest of the session.
 
-Signed-off-by: Augusto Carneiro <gutoohk@gmail.com>
----
+- perf annotate: Guard the code-with-type setup in
+  symbol__annotate_fprintf2()
 
-Notes:
-    v2:
-     - Disable only deep LPS; drop the ASPM quirk, which testing showed is
-       not needed (Luka Gejak)
-     - Also match DMI_BOARD_NAME "881B" (Luka Gejak, Ping-Ke Shih)
-    
-    v1: https://lore.kernel.org/linux-wireless/20261204233611.3062683-1-gutoohk@gmail.com/
+- perf annotate: Pass the annotated map_symbol to the data type
+  resolution
 
- drivers/net/wireless/realtek/rtw88/pci.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+- perf annotate-data: Cache the per-instruction data type resolution
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index d612a6b3a..4eba5f5fb 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1810,6 +1810,16 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
- 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
- 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
- 	},
-+	{
-+		.callback = rtw_pci_disable_caps,
-+		.ident = "HP Laptop 17-by4xxx",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 17-by4xxx"),
-+			DMI_MATCH(DMI_BOARD_NAME, "881B"),
-+		},
-+		.driver_data = (void *)BIT(QUIRK_DIS_CAP_LPS_DEEP),
-+	},
- 	{
- 		.callback = rtw_pci_disable_caps,
- 		.ident = "ASUS TUF Gaming A15 FA506II",
+What changed from v2
+(https://lore.kernel.org/r/20261207184316.2232-1-acme@kernel.org):
+
+  - Patch 1 added: the NULL map crash and the ignored
+    map_symbol__get_arch() failure in symbol__annotate_fprintf2(), found
+    by the sashiko bot, split out as a cherry-pickable fix since both
+    are reachable without the rest of the series.
+
+  - Patch 2 (old patch 1) now carries the annotated map_symbol all the
+    way: the debuginfo and the cpumode stayed on he->ms, so a kernel
+    frame dumped from a user hist entry walked the caller's DWARF and
+    searched zero-based per-CPU addresses in user maps (same review).
+
+  - Patch 3 (old patch 2) unchanged.
+
+What changed from v1
+(https://lore.kernel.org/r/20261205130136.5962-1-acme@kernel.org):
+
+  - Patch 2 added, tagged with a Fixes:; the cache keys on the
+    map_symbol passed to it.  The cache code is the blob that was
+    reviewed.
+
+  - Figures measured on this tree: 27.0s to 10.0s for the per-CPU data
+    type report on the 3.9M-sample i7 capture, 7.9s to 7.0s for --sort
+    type.
+
+Output byte-identical to the uncached build on the i7 capture (11,830
+lines for --sort cpu,type, 1,662 for --sort type) and on four
+multi-process captures; the data type, annotate and TUI tests pass with
+and without REFCNT_CHECKING=1.
+
+D, peak RSS 6 MB below what a per-process key needs.isclosure: this
+series was developed with an AI coding assistant.  It read the
+resolution hot path and the annotate browser call chain, wrote the
+cache, the stats replay and the map_symbol plumbing, ran the A/B
+comparisons, the identity checks and the REFCNT_CHECKING=1 build, and
+drafted the response to the review.  I reviewed the code and the
+measurements.
+
+Thanks,
+
+Arnaldo
+
+Arnaldo Carvalho de Melo (3):
+  perf annotate: Guard the code-with-type setup in
+    symbol__annotate_fprintf2()
+  perf annotate: Pass the annotated map_symbol to the data type
+    resolution
+  perf annotate-data: Cache the per-instruction data type resolution
+
+ tools/perf/ui/browsers/annotate.c |   1 +
+ tools/perf/util/annotate.c        | 317 +++++++++++++++++++++++++++---
+ tools/perf/util/annotate.h        |   6 +
+ tools/perf/util/session.c         |   1 +
+ 4 files changed, 299 insertions(+), 26 deletions(-)
+
 -- 
 2.56.0
+
 
