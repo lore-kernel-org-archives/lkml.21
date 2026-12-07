@@ -1,64 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672727;
-	b=VyM93YrjGyabO/aTNMCcwIJF6UwD3GWUQrQumYkvyCYeddaLcDrMWvYRXjFQJgg4rUDI
-	 vMq8IrVulqCLn8QBr4QDknNgTOOtYfE16IOnnfiNe2kgcmdPVg+0PrLYTisHMoGmmxTkj
-	 LWmsQTqg5LDpZAZ3hcVmJfRtR1t8DfsXgpTrN4Yg/WmRzFR3v7UoR603QjVJZzwDoE6SJ
-	 rARn2TnMflxE9PY0FTADNpJD6RpZ23d3e+K+51ml1jkmzUNDtCILsGIOUjRgPWtHwnF42
-	 HUtUstD/XZFRo2aCWbulpmFD6mMHUCtjBiNWGdS1uI+GzQaiRrjOqDPewpO+2S3jrbA==
+	t=1796672829;
+	b=5P9INwi7UJ/iLJJA4wGrvI+32GupdqAmZFneVoXrz5QdUwx63pP7eaogqnD26O/9wces
+	 Kly68c8F2wnLQRrmzHMq1KgA75hpCYBduBKp6LDPUKgp/kUbR7GpvZls04wzl3yXff3Gz
+	 cbEwxlM1+sUzzDFtJ1UdZazsiw7OO/a8KsQSahFyVWngzG1S8eaW0h/WW+V8WwxAdCqej
+	 LdDsBf6wah0QFeaStAT23LzhTXzfkXhGj4QgZFQHqT/EmjbCDftgw/XY18jx+tx20nYDq
+	 e5DfA2gWEQ0L+m8OSf68MPbqIfvlnORq2TYnGTunJSaEuxzrEblcIjwQjv06bOP9iWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672727;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=S7970b16LysBJd5M2aSERIYaInzxGmw4cxirNHdAUiY=;
-	b=jaJeC+YyUW7ZBxTf1lR9pegJWLg7aclj5fuYJ+gNFSdL7WzKixOsH0oC4BePMgMMtNTd
-	 wtB9nZIGy6mncP6QIsa73WN8xKzP0dyO63hkTAL4AcQkFZiiFB4FdO31RVArhFv+BsifU
-	 oDXuLxLyzPHl3XBlvlXU7AdCb89DbGzL2P385Oplr1ghm7TXWaJwSi84x5gSDtS3dTcwi
-	 92M4LyAKnLKfqi8kbG/4PnWmJ2mhvVt++yBF+IOTCTx2BfdQdiebMAjDOSD5ultPg780Q
-	 WlMDIcHsE6ikE4M4GHEONncFmmqZFDmOqRWO109p9+4zGslNzpnCoCLC28TRsqnFtAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672829;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Ht8F5Du0WamPb9bmF7ppmfb3ABUIKVaEDG4slwKQeA4=;
+	b=Pt9KSPf3g/Tuq6OeurkNmahpk945ztcfJgSEAjD+NCADtPiCEBrmv2EwLhcFIRllypsX
+	 5WJOQQzrXubTWdOqkpjLSzW4yMVt6ICQk5e5VJMhj+RptQ2r+e5Xw8y+/YeFJEM//Pmhg
+	 oaEAzv3XYRNyoktSlDWwNAAU8Mqc4e3IfsXt7qGYLSyuCEDwCPEKG1AUdROQ87FQGTJAU
+	 ufXB+Qa2D2dhOyx4HABTy4IiZPiz5DmXzCLTVeteo5UlLR4NK9vqS39Lr5okiEM7y1IHK
+	 ByEtvTS8X2zRSXAP4MOUStmzvv8RpwpVwR2aD5TQGyBZv/xAdhVO1RZRQ/HUKKPxtOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=danielvonmitschke.com;
-	spf=pass smtp.mailfrom=em901383.danielvonmitschke.com;
-	dkim=pass header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=aX3xaN8p;
-	arc=none smtp.remote-ip=158.120.85.99
-Received: from e3i355.smtp2go.com (e3i355.smtp2go.com [158.120.85.99])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WgmJN72Y;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ihLcNosj;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B0A606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:45:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B0A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danielvonmitschke.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em901383.danielvonmitschke.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788FD606A6A0
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788FD606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=danielvonmitschke.com header.i=@danielvonmitschke.com header.a=rsa-sha256 header.s=s901383 header.b=aX3xaN8p
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WgmJN72Y;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ihLcNosj
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVwdd2742250
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 19:47:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Ht8F5Du0WamPb9bmF7ppmfb3ABUIKVaEDG4slwKQeA4=; b=WgmJN72YaTv8vmgw
+	75c4fbwgK7aQn4ysb4UNSEGWCiOur0EonYiEmNBElp6ubbE5dZmEyh4FB6p+C7ul
+	9VglqYWf4tv+bR6Pkwcwb0i8Hf5sDKs8V2nQ3gNro5K5uPw4Ch6l2YeROrrY/LSF
+	f4L63CPCSEO0ghD3f/WroeC87rXthOOprTRGCxt7iWrMwavIxEhF2FZxK06lCe9V
+	gg+RdiOgsue8XBKwGwK/drpkIpePFCcoVfZdEYlogqk53aZbfKK1iVuARxA6Qs2/
+	JKbsQaaDPGYKbyAdmQRTijOuoTYH+4AYkqfdWzwBYPremKeFK2M/Mg7CDnYnYDhG
+	uIM85A==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsjfs2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:47:05 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5383c05fb2fso123881cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=danielvonmitschke.com; i=@danielvonmitschke.com; q=dns/txt;
- s=s901383; t=1796672718; h=from : subject : to : message-id : date :
- list-unsubscribe : list-unsubscribe-post;
- bh=S7970b16LysBJd5M2aSERIYaInzxGmw4cxirNHdAUiY=;
- b=aX3xaN8pAzfpKA2XuGaacALDMQZvq+3u8ZyHsxSfahFKGNmNcurbJIxXlBd89PB5IE94h
- tuwoLqO3wm7wUe0DjAgOp8kPZhB2RGRKT4vgx8vWE1B0AmL8zlLbbYX76F5F9WGLu7nVD3L
- 6Pdkq+UJ65zavOcv+1zsP9yPNtMxFbHaeHjhCvPjhOMxDAkV6Us9Qg+Rqp5Hf7U7IBj5E0u
- JCRJ4uzIZrbf+9dDK7BNlThRN3/JHYDZxM1FFE25NdOqWBTAf9GjAiU9kHRaTVP7sUaHYmb
- tjjDYMaV7UIKkJvN/MkG9IK82JxrxKGCgszd+8nR8Nc69f06v0x/Iplg9JYw==
-Received: from [10.27.245.57] (helo=localhost.localdomain)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA512__CHACHA20_POLY1305:256:X25519)
-	(Exim 4.100.1)
-	(envelope-from <hello@danielvonmitschke.com>)
-	id 1xaeeB-FnQW0hPkZ2S-j4gz;
-	Mon, 07 Dec 2026 19:45:15 +0000
-From: Daniel von Mitschke <hello@danielvonmitschke.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Takashi Sakamoto <takaswie@kernel.org>
-Cc: linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Daniel von Mitschke <hello@danielvonmitschke.com>
-Subject: [PATCH] firewire: sbp2: use coherent DMA for the management ORB login response
-Date: Mon,  7 Dec 2026 20:45:10 +0100
-Message-ID: <20261207194510.2318-1-hello@danielvonmitschke.com>
-X-Mailer: git-send-email 2.54.0
+        d=oss.qualcomm.com; s=google; t=1796672825; x=1797277625; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ht8F5Du0WamPb9bmF7ppmfb3ABUIKVaEDG4slwKQeA4=;
+        b=ihLcNosjTHedN6xH2lzfWZwaNAE/qtHChJf/KEWpr4xG7yKnf80N+iqru3MPaA51T+
+         W1Imn+OTJrQaARA5RTHn7ExR6iaGng8uJf5Qg1w3SaY90oRO+CfeTK0wyic5D4uKwei8
+         BIOCvWNU1TbPyFQOJLWqBFL8974IEyHk9WwTb7GiY0QrpdCqg1jNnyzZ92Gh0lvmhRE7
+         q9UXv3O6eDUGa7GK5jaDzFk9rKYI649itIAD1xP5GNTQNsjRbaEDklc2jT+SYyIdEuQy
+         SdlzRe2+4I3mH3ncpkyJWLEEFkz/prz73F29saXRHBa1K2TkFnFix2YnlkO+EWwCpMc+
+         DGJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796672825; x=1797277625;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ht8F5Du0WamPb9bmF7ppmfb3ABUIKVaEDG4slwKQeA4=;
+        b=owHiwCG2d9fBOGorvsfmeY7Usn2pAMGjh1/afJzoksaM83r+iQjuCG46E+zLHtrkyh
+         OsbskrD9sHZQ7fwNPDXoE+PDcdchkFiAcvDZDC2mr/AX7IqVgh0R/CTBJHKV0TjlVtWA
+         Wn/u6D/xzsM1bUO94jA8nortOdpc3wtdJSrN7M0sSPfoHFjDJ5yBPY6zlmRcpRfjCg1v
+         xSFwgtGSzV6DrFWBR+o6Am3bVRfo/tM9fWQMhMcj5HQT3ZoI0D7/YkguEQWlGYe73Myf
+         mkwdiyXQYHt1KIOa0QM/25cMAGLe5Pj9KrXEOZkI82m8z82Y/UPJp6qlJSuaB6IuWJ5v
+         8Hcw==
+X-Forwarded-Encrypted: i=1; AL+hErGKiEqPN3AzSS+i3c0vJYNnSREEi1X20/RjO/1VmfjwhjmHqbtpZsf1dCm7zHdlr0pQ7AfqCtS1gQ2S9Pw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8y1mI1l6IPC9NUwiPl2ZNZLyxweiM5LDDvrNWAqqVI6aJDyRJB
+	6HmTczUQGXdaiPu3xE4B/kLmjevRIhMT/nqLmcF5GsGtcySvyucb9XOIXt8DDZcof+/vNsE70XN
+	qr+t+q/f08DV+pQaqcawGUYJPdKbGY0x1LUPO37NgvWVegOxiuQUU5zEE3y8E36qqSIs=
+X-Gm-Gg: AZFdTZc3iJ+Wz/1tlug7paB6E6HVR8XAxSc6C7dPyjdxJ8bbJhdV3BosfZlqkEsNrQV
+	ELyFMZ5shu2tGLOYSCWLbHkTaMjx+KHxLqzKWhQ0zvWR97C/LSYU5JgrLVoovaa30Y+p9Mddn2x
+	dySnS0hXBDMU3eMXG5xYrQvrHanfOrL258F1dr8Nyw/S7ujCFuRxrZgikIJLihDfFaBYjnDXqkd
+	V48U/4xmgK3zVv0p+4iVmHV7xXajZ+3e4tdy1WObDSqA4DYllCGMMf1dPLTeBbDIcEoqfKHUxdM
+	4LUCpnSMlzlgGfKOVEYewjqru4JnqSCmUB7rC3iftW2BL2OF/jJrR8+tONh7yhNTF+nFGwf0eoi
+	BE8yChzCfrDtQk4pd623KiZFac6bD32VuuixmiYf4B/AWL4NQunpLZiCf981EAw==
+X-Received: by 2002:a05:622a:314:b0:535:25db:17b1 with SMTP id d75a77b69052e-55e38956e5dmr166570011cf.17.1796672824569;
+        Mon, 07 Dec 2026 11:47:04 -0800 (PST)
+X-Received: by 2002:a05:622a:314:b0:535:25db:17b1 with SMTP id d75a77b69052e-55e38956e5dmr166569581cf.17.1796672824059;
+        Mon, 07 Dec 2026 11:47:04 -0800 (PST)
+Received: from [10.5.0.2] ([187.14.57.86])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3662391dsm99338881cf.4.2026.12.07.11.47.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 11:47:03 -0800 (PST)
+Message-ID: <add89721-bbbb-4967-9bf9-4e8e999bfaeb@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 20:47:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,72 +113,235 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 901383m:901383afVN8WO:901383sMdBUafzE9
-X-smtpcorp-track: fdAb8-JXzyRb.rJ1YvpujBLPk.fm0zogS83TW
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] media: i2c: ov5693: Write format and crop changes
+ to a powered sensor
+To: Marco Ziliani <rylos78@gmail.com>,
+        Daniel Scally <dan.scally@ideasonboard.com>,
+        Sakari Ailus <sakari.ailus@linux.intel.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, Chris Simpson <chris@nilk.net>,
+        Tony Garcia <tony@loafecho.com>, Simon Kruse <simon0x+git@proton.me>,
+        "D. Manresa" <dmanresa@gmail.com>, linux-kernel@vger.kernel.org
+References: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
+ <20261128-ov5693-fixes-v3-2-bcdd169958b6@gmail.com>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Content-Language: en-US, nl
+In-Reply-To: <20261128-ov5693-fixes-v3-2-bcdd169958b6@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2OCBTYWx0ZWRfX79coEtBSofdd
+ xjf3+tQrMBQYtdLdCxu1zoFbooJ92j6LsMs/fU8ucGHahByf0WcQczh+EsGpeHH1FT32rp6lxZ8
+ FJdSTroMySQZgJoZyCFcxVzPUIFkFxg=
+X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b170d39 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=rbVJfw3IrUEB4xn1y9Yb+Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=NEAV23lmAAAA:8 a=pGLkceISAAAA:8 a=kWw8jG_8rrgbT5R2xvIA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-ORIG-GUID: gLziR2Gjxoh-80WbBI4m3056XP-3VBVc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2OCBTYWx0ZWRfX0+ioMhG5lZZU
+ exh25kHVt4k9qSS4AMej8ghJbr8vJHayYXhoBXCtsUpxaYAYklQCEyLko4Nry6YWOk3/t6eO1T6
+ eRqFwWEbLUnYXesjSndO8xlsYe3KQt63Dtzp5BBNClBeDmCcXo+12+zbMjnu2mxfhbmSbm6IfZI
+ ueGsmJtz/Bwqyl8A8bSwWuXzzQRPltLezE1cOB8fMtH+N14qVhY6Ru1r8a+GEEEl8NrQcgmhRvq
+ YbL0AlPFf4C9cwbEXzR/Gn//b2/51oh7jgpIPXFLQGOt8yNgmr4fyvJLrS46SwJM92LsU8pwf34
+ GFgC61MTrj8A9ynlQLhG3R6f+AXvlzaBUarncJ09b5ILAYOkYCcqwQKw2JjIOHPwjlrTQE8Ahj7
+ 1eDncZ9WaXwIl1YgDJTndD5WgdeYc/QUsqL/gJ1iJw97uTVSGEWmhFFxrfO87E7lhgQ9OUxQFGK
+ k25HLj2qujX52VZpRfA==
+X-Proofpoint-GUID: gLziR2Gjxoh-80WbBI4m3056XP-3VBVc
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070068
 
-On systems where DMA is not cache-coherent, logging in to an SBP-2 device
-over a PCIe FireWire controller (observed on the Raspberry Pi 5, BCM2712)
-fails: the management ORB for the login completes, but the login response
-read back by the driver is corrupted. The response carries the command
-block agent base address and the login ID, so with a bad response no
-further ORBs can be sent and the device never becomes usable.
+Hi,
 
-sbp2_send_management_orb() obtains the response buffer by calling
-dma_map_single() on &orb->response, a field embedded in the larger
-kmalloc()'d struct sbp2_management_orb that the CPU accesses while the
-DMA is in flight. On a non-coherent platform this is unsafe:
-&orb->response is not a cache-line exclusive buffer, so the required
-cache maintenance can corrupt the DMA'd-in response.
+On 28-Nov-26 00:11, Marco Ziliani wrote:
+> ov5693_mode_configure() is only called on power-on, from
+> ov5693_sensor_init(). If the sensor stays powered between two streams
+> with different formats, for instance during the runtime PM autosuspend
+> delay or with runtime PM disabled, the registers for the second format
+> are never written and the sensor keeps streaming the first one.
+> 
+> Keep writing the mode registers on power-on, and also write them from
+> set_fmt() and set_selection() on the active state when the sensor is
+> powered. pm_runtime_get_if_active() is used rather than
+> pm_runtime_get_if_in_use() so that a change made during the autosuspend
+> delay is written too.
+> 
+> Writing them while streaming would change the readout under the
+> receiver, so refuse format and crop changes on the active state with
+> -EBUSY while the sensor streams. set_fmt() and set_selection() now take
+> the driver lock for the whole operation.
+> 
+> Fixes: 89aef879cb53 ("media: i2c: Add support for ov5693 sensor")
+> Link: https://github.com/linux-surface/kernel/pull/181
+> Signed-off-by: Marco Ziliani <rylos78@gmail.com>
 
-Allocate the response buffer with dma_alloc_coherent() instead, copy it
-into orb->response once the ORB has completed, and free it. This makes
-login reliable on non-coherent platforms; on cache-coherent platforms
-the behaviour is unchanged.
+I do not believe this is moving in the right direction, this makes
+an already somewhat weird driver even more weird and adds extra
+complication.
 
-Signed-off-by: Daniel von Mitschke <hello@danielvonmitschke.com>
----
- drivers/firewire/sbp2.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Instead IMHO the following should be done to make this driver
+match what other drivers do:
 
-diff --git a/drivers/firewire/sbp2.c b/drivers/firewire/sbp2.c
-index 1a19828114cf76..4b163b356063ce 100644
---- a/drivers/firewire/sbp2.c
-+++ b/drivers/firewire/sbp2.c
-@@ -554,6 +554,7 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
- 	struct sbp2_management_orb *orb;
- 	unsigned int timeout;
- 	int retval = -ENOMEM;
-+	__be32 *resp_coh = NULL;
- 
- 	if (function == SBP2_LOGOUT_REQUEST && fw_device_is_shutdown(device))
- 		return 0;
-@@ -563,10 +564,9 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
- 		return -ENOMEM;
- 
- 	kref_init(&orb->base.kref);
--	orb->response_bus =
--		dma_map_single(device->card->device, &orb->response,
--			       sizeof(orb->response), DMA_FROM_DEVICE);
--	if (dma_mapping_error(device->card->device, orb->response_bus))
-+	resp_coh = dma_alloc_coherent(device->card->device,
-+				      sizeof(orb->response), &orb->response_bus, GFP_NOIO);
-+	if (!resp_coh)
- 		goto fail_mapping_response;
- 
- 	orb->request.response.high = 0;
-@@ -634,8 +634,9 @@ static int sbp2_send_management_orb(struct sbp2_logical_unit *lu, int node_id,
- 	dma_unmap_single(device->card->device, orb->base.request_bus,
- 			 sizeof(orb->request), DMA_TO_DEVICE);
-  fail_mapping_request:
--	dma_unmap_single(device->card->device, orb->response_bus,
--			 sizeof(orb->response), DMA_FROM_DEVICE);
-+	memcpy(orb->response, resp_coh, sizeof(orb->response));
-+	dma_free_coherent(device->card->device, sizeof(orb->response),
-+			  resp_coh, orb->response_bus);
-  fail_mapping_response:
- 	if (response)
- 		memcpy(response, orb->response, sizeof(orb->response));
--- 
-2.54.0
+1. Remove ov5693_sensor_init() from ov5693_sensor_resume()
+
+2. Instead copy the contents of ov5693_sensor_init()
+   into ov5693_s_stream() into the if (enable) {} branch
+   inside the mutex_lock(&ov5693->lock); block
+   (above the __v4l2_ctrl_handler_setup() call).
+
+   With the exception of the ov5693_enable_streaming(false)
+   that can just be dropped since streaming will be enabled
+   immediately after setting the controls anyways and unless
+   the ov5693 defaults to streaming on after reset, which
+   seems unlikely streaming will already be off.
+
+3. ov5693_sensor_init() can now be fully dropped
+
+This moves the ov5693_mode_configure() to stream start when all
+settings are known and can no longer be changed and to a time
+when the sensor is always powered on so no reason to add checks
+for that.
+
+This also brings the ov5693.c code inline with how most
+other sensor drivers handle things and I see no reason why
+the ov5693 code should be special here.
+
+Also this should reduce the line count of the driver a bit
+instead of increasing it as this version of the fix does.
+
+Note I do agree this fixes a real problem I just think
+my suggestion for dealing with this is a better fix.
+
+Regards,
+
+Hans
+
+
+
+
+
+
+> ---
+>  drivers/media/i2c/ov5693.c | 46 +++++++++++++++++++++++++++++++++++++++++-----
+>  1 file changed, 41 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/ov5693.c b/drivers/media/i2c/ov5693.c
+> index d221f7951..3cab73b89 100644
+> --- a/drivers/media/i2c/ov5693.c
+> +++ b/drivers/media/i2c/ov5693.c
+> @@ -168,6 +168,9 @@ struct ov5693_device {
+>  		unsigned int vts;
+>  	} mode;
+>  
+> +	/* Protected by lock */
+> +	bool streaming;
+> +
+>  	struct v4l2_subdev sd;
+>  	struct media_pad pad;
+>  
+> @@ -832,6 +835,27 @@ static int ov5693_get_fmt(struct v4l2_subdev *sd,
+>  	return 0;
+>  }
+>  
+> +/*
+> + * Program a new format or crop rectangle on a powered sensor. A sensor that is
+> + * powered off gets it at the next power-on, from ov5693_sensor_init().
+> + */
+> +static int ov5693_mode_update(struct ov5693_device *ov5693)
+> +{
+> +	int pm, ret;
+> +
+> +	pm = pm_runtime_get_if_active(ov5693->dev);
+> +	if (!pm)
+> +		return 0;
+> +
+> +	ret = ov5693_mode_configure(ov5693);
+> +
+> +	/* A negative value means runtime PM is disabled, with the sensor on */
+> +	if (pm > 0)
+> +		pm_runtime_put(ov5693->dev);
+> +
+> +	return ret;
+> +}
+> +
+>  static int ov5693_set_fmt(struct v4l2_subdev *sd,
+>  			  const struct v4l2_subdev_client_info *ci,
+>  			  struct v4l2_subdev_state *state,
+> @@ -845,6 +869,11 @@ static int ov5693_set_fmt(struct v4l2_subdev *sd,
+>  	unsigned int hblank;
+>  	int exposure_max;
+>  
+> +	guard(mutex)(&ov5693->lock);
+> +
+> +	if (format->which == V4L2_SUBDEV_FORMAT_ACTIVE && ov5693->streaming)
+> +		return -EBUSY;
+> +
+>  	crop = __ov5693_get_pad_crop(ov5693, state, format->pad, format->which);
+>  
+>  	/*
+> @@ -877,8 +906,6 @@ static int ov5693_set_fmt(struct v4l2_subdev *sd,
+>  	if (format->which == V4L2_SUBDEV_FORMAT_TRY)
+>  		return 0;
+>  
+> -	mutex_lock(&ov5693->lock);
+> -
+>  	ov5693->mode.binning_x = hratio > 1;
+>  	ov5693->mode.inc_x_odd = hratio > 1 ? 3 : 1;
+>  	ov5693->mode.binning_y = vratio > 1;
+> @@ -904,8 +931,7 @@ static int ov5693_set_fmt(struct v4l2_subdev *sd,
+>  				 min(ov5693->ctrls.exposure->val,
+>  				     exposure_max));
+>  
+> -	mutex_unlock(&ov5693->lock);
+> -	return 0;
+> +	return ov5693_mode_update(ov5693);
+>  }
+>  
+>  static int ov5693_get_selection(struct v4l2_subdev *sd,
+> @@ -955,6 +981,11 @@ static int ov5693_set_selection(struct v4l2_subdev *sd,
+>  	if (sel->target != V4L2_SEL_TGT_CROP)
+>  		return -EINVAL;
+>  
+> +	guard(mutex)(&ov5693->lock);
+> +
+> +	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE && ov5693->streaming)
+> +		return -EBUSY;
+> +
+>  	/*
+>  	 * Clamp the boundaries of the crop rectangle to the size of the sensor
+>  	 * pixel array. Align to multiples of 2 to ensure Bayer pattern isn't
+> @@ -991,7 +1022,10 @@ static int ov5693_set_selection(struct v4l2_subdev *sd,
+>  	*__crop = rect;
+>  	sel->r = rect;
+>  
+> -	return 0;
+> +	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
+> +		return 0;
+> +
+> +	return ov5693_mode_update(ov5693);
+>  }
+>  
+>  static int ov5693_s_stream(struct v4l2_subdev *sd, int enable)
+> @@ -1012,10 +1046,12 @@ static int ov5693_s_stream(struct v4l2_subdev *sd, int enable)
+>  		}
+>  
+>  		ret = ov5693_enable_streaming(ov5693, true);
+> +		ov5693->streaming = !ret;
+>  		mutex_unlock(&ov5693->lock);
+>  	} else {
+>  		mutex_lock(&ov5693->lock);
+>  		ret = ov5693_enable_streaming(ov5693, false);
+> +		ov5693->streaming = false;
+>  		mutex_unlock(&ov5693->lock);
+>  	}
+>  	if (ret)
+> 
+
