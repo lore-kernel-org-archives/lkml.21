@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626868;
-	b=Igj20Veg1jfNfzHj91TyoSsIUASDWclIHqqy+uiJMP71GDCAdxjCX76M3sZTvbtyzgWs
-	 Qe5bhy4UHtqnc4qsQNDV+ymuTRs0BZgRY9fvCXaDdia/yTYQYPMejRD3yopSMH1srdyVo
-	 uE2Ldbfpu4xK590JXr8mLNZShyJKCXL6WfWQ8TCSnIQSrB+F0Csc3fdJ/Fz2fsSsOwp0T
-	 QMKH3CkF7qD1YJGyJSZ3JciGCBZ1eeGBj07sXzspXv0Jj8eniwI8Kcw48c2SLkH9PuCwz
-	 Q8NigjUyp29UAP8zWtBRI+YLVIgiIsWggjpYyG9HsDgdcHNgXQ9P6MySxI29N9JZQ1A==
+	t=1796626879;
+	b=xjEXsSd6azEtmuOJE69e1AgaCboV5etOTXY9j+uqYPXzRORZzgkUKrvGtucTrF2pKblP
+	 Tdhk9JyhpD1buP6hFMKOWjBVxu3JYCbMlJrIss+bM39AaaX/rRmaqBHfrxjxrHsuWmr8P
+	 5nKrwxZQUCOBuHINo30WAiMJhNpJ0DhHgl3SDrZ72ajdxlap68qKu4jdtLJpxmT2NoNq5
+	 HZrVGqv5HYmkGSvEs8xGaVmQ7M8NUX4+1rMGK7BCFUHFbITLJGGUZyKAS78gssVtOAvbd
+	 x4lFozbZIUlVM5cFsWBZoJ1yyXpYp7PM0LCyMoAgEIrqMOGZPG14wRp1cLZ5/5BTvHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uoDROxqt79IB95T/npT1tP7BjHQrtW1H3BwT+5FBQsA=;
-	b=PyeK3dI8i6lwmiTW4cUyBIkPzP5LWIHVRAwOpwGiH/B/jFa1sdje/Cxr6eQDQepcyEa9
-	 LtgxdmUC/NGBMrX0IFhSgimfIW6CAL0n994m+c7p++qx5ooE+WjdOm+xC6WlXwrtXsG4Y
-	 qBG/5H7Qisx9B7QdiF1yVG3dpOJvmZ5CHiykUOPdDgqz0kln4/w1oFgjjR71nc+MCRGAo
-	 mMbKu1OYk+wserw6r8lPSO79+YPTVpO896gdNNk5vKV5MK5AnfT59XS9AOX3ABRb90DqR
-	 MiuVcWEemcFA+PbYZBfA66jaPa3aEWSLX/V9ZnkgcrQgs3qGxCvnpfVgCQTrC/BEwAw==
+	bh=abNo4ja4urfRNVmWN4HHFXisfHXqMn9Lj5UIZlbUsYA=;
+	b=PQ6Pzg165Je9dxt4TgE6A7VMlg37Wy2ousq2b0JZXbP9AjTQ4u0ADvnOYGZlm54ppx2i
+	 TnCsBMVMmsnM4jTQcWRzRgZFExJk/cN9qjclbq7BsByCejoIRSG2J5VlOsrV0sps32FwG
+	 DgIAuDxUdXBYbUugaMpu0kmiR63Kf5FwPCDNjUa3YPD37N4JVhBkIPgc+tXcdFaI5Wb7T
+	 a0133u11Gi87E6u2jb6q79sFC55s02Se2i+GNiygnZlPKbCwXxMX7RhjQN24lK+xC2eg0
+	 5kGGD8Ysc5fAE7vfC4ipnOCQ7rU4rPL0BYMNjkBvjaK1NA2Aq/t3jZgti6wOxdTp9hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUF+cZsl;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3qLx3pc;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256CC606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256CC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E04606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3E04606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUF+cZsl
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce13249fff8so787611a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:01:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3qLx3pc
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so788239b3a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:01:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796626867; x=1797231667; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796626878; x=1797231678; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uoDROxqt79IB95T/npT1tP7BjHQrtW1H3BwT+5FBQsA=;
-        b=vUF+cZslx3B3x1WAXAwy2Jdsy1UHaP4On9VLbAxOaSOhKx0n+m0YkhiheVmcumz6Fb
-         nMeG/ksSBX319ZlmqFlT0P0ylQ4bI+5UcOM4Ox/ai8Y7DIBR2CRMlyEBnQAePws36YjP
-         sK2JyzaKBRAjlrS+k4Dygdy6Yhz0iGRJwEGW+zIDy2qQwjOko4JEO3uqPOeG6aC37wH3
-         00qPGzrwAKIS4G56rOpr3h7qaB1QRZdh/o9C9aaaPYx5zvDxQa1OEEuGqiFaMNhaTtkR
-         Kmjzrt5DkgBbEAr7OvFlb2YiJ/claLAe8jyHAQtdNG+CjOkjLKggkEiHsPSDgUfNlekL
-         Qcww==
+        bh=abNo4ja4urfRNVmWN4HHFXisfHXqMn9Lj5UIZlbUsYA=;
+        b=A3qLx3pcfngHpVUZNkz3qMa+C29DhXE37FBkpqWdF7sk6dLfO/d0coP4kmvlLj7D5e
+         RzZRJYHXrOTpNCDDb3soi8ja4Nd31HOTOxJ6qXjQmluK2ATj7K4S+q7R0HpRTKcyGz1r
+         AFzNaxe7gEdig/iClXlXWotEtxAzPLinKOiBh07HK25UV4WZce02jygvzXB4eId4VaWS
+         NCSjYlIg/9AjAPhZcNIap5wPh1seG+JhPWcBfoDBK83CHKuZsuYltIAL7tVrvYUJWTYc
+         yjEosWMatiAL7Jclik0FORWQpHcZo3nZrDJN7eluHJUb5tS/faKTUDplJeKWxqZKY9a6
+         anlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796626867; x=1797231667;
+        d=1e100.net; s=20260707; t=1796626878; x=1797231678;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uoDROxqt79IB95T/npT1tP7BjHQrtW1H3BwT+5FBQsA=;
-        b=EeW1iQU3XSlGhZ97xB9S/H53XWzu1Eh7RT7Lg6a57msdaUpyW+TrUqW/qdxrutiwFH
-         CeK4zQSavMqy+xlmjL6poEzrfK0lFMfVQz1wvcYEqpL+QSf877v3m5SndtFM5ijIhVYY
-         t6Etbna0/b6pZFPUAN3leZPsIACnAzDTrRz0C7iOuhuGLVDDPWRrb/jshmQjIEvRE1T+
-         2rb2qn8ZOQ8l50QUj8lkUTIFO+FYnLRLzTCj7K2PilW7dl02OyRiThV2R38+mtdWLdRt
-         N8UYqE/Mq/i6M/AsVhGtVgYqFiAxrnVndRZIK9vm3/LULibKlFzya4fAY48TkCTzWlLO
-         6RMA==
-X-Forwarded-Encrypted: i=1; AL+hErE1/MCYCsi+gmGRym77AgKCK+o749FNm/rVgAfQKZHGCWE8I2PRvRMny2j+cLHU4QkVVlfYuvvc4ESpPwE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TrSmyEtBj2BuxN/B+u+p/CLqAPW1yQM+ic6jO2G1bXVYux9kZ
-	g0jBVJP5SSlDuYMK6yorKOx/9rcmS3Uh3SrUQRnDKTckhV6HV7By946Q
-X-Gm-Gg: AZFdTZedK66QaG8Lx/ZDyBZBO+HkNcYnjrEJ4VTFqgUSTC0nuWVeenqhQNLxk/IYIsy
-	Z6L2u18JLl6KG2ow/8Ta9tmAIMyhZUPimwkW1zPs9yoCdrSqT2dmnxZhRnm9+lLtAs3QwSiFRRK
-	GTHkc61QjaWkF+xoSAD4PZ9srzJ77bqO4zBo46l5PBNg3SzI2rtQVEhqW/jzQBG9gsLdW6rlVlZ
-	qXufGaOu3GWkCI57mXQVMZkPCl7dJcz5nobtlgTcIiMPr2iV4z1hG7G8nKxAxka5I0x3AYaFu5k
-	AP1JIJQzLpXVq0AMMqElkgfdN9zgRNfbzeLwPsPG6+YaEcq/fyRJmdmFJrrdBBBbfIEVEK5TiUU
-	uKhu8gcgriFuetbhDVwVVZUIRf3ZuRMsrMg6kwO96WAa2wPc3njzStfxTf3lKsy7McgdyJ+R05q
-	bdHgsS1a6Dazw8MuIXkZSX7wY0zjKkHZ3UY1q5lLSYX1Y2Vu6+F7WTgvrPqTq0aOxKy5REGuvMk
-	MfuYUFtlDnSh5KeCoTSuhiYFOlGnPODNkBNyDTl2Kvx1pyfoR+whFmR8oDy7fMp5tRhn5pDu9Z9
-	uzIHpxX+MkmfauCDGKzcWYMT1qVvqRwblr8jBggYoyRjVjFLd25zIyOH9du+OLqrQrej49fPVnj
-	Fl0ZuAJ1AgHjrpfDnYRfVko7kmporikmWqYxEVIDi3zKWIA==
-X-Received: by 2002:a05:6a21:9189:b0:3fa:3c72:3ec2 with SMTP id adf61e73a8af0-4155f01507cmr7261236637.2.1796626867222;
-        Sun, 06 Dec 2026 23:01:07 -0800 (PST)
+        bh=abNo4ja4urfRNVmWN4HHFXisfHXqMn9Lj5UIZlbUsYA=;
+        b=udfgL5QWGXapZ3fSe3ZLSuBQKHluyeU6Uf2pH7Y1tcXbAAE5p4q0kOLt73cZrELYAY
+         sn9xVsp5HOAfnfXu6TfMhYgPVfNI6v+YO7ACJ+uDuyhiQ8hDbBZStjfwz2nrBuW/R/l6
+         lgBv+15OOWf9NRROt2rAUgv4e6QsNkPvC3Xqyq3ObWZIXYgM4ot+bM4y22mfdl33lqEu
+         gLk/aUMVGUQEgeMITGcfr60nZod2KHlqPkJ+wZ2n5luiWnJth2WTAwLH5h9CXQPZQBwP
+         8aLAexyWT3ZINnesWlWD/0hLxs6ciOzEeseOe6myHxMuUIWtwOha1dQoV1HwE+F+JNAX
+         Ae1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEhq3UN7L1+3BzTOphEhuCFJCfOUkKe76orGVOqhGANyvIMCHONvSOAvulE5aXCht+JKlG77sPTcYKJZHo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MbFMkYegPKH0NCcZltUZ2cw+i7J3CFbBzcBtLe5usa6Tk55mz
+	xOc7eHWLYbBLTWDQ9a4PrOZKgbcixQ1wZiYyWt77D92GfsGtvqCddAdY
+X-Gm-Gg: AZFdTZdy637gO4yvewy3MZzOSqtV7ZA2m3pmZq2kSqHAeEj9BOmVcWYb0Ct6mIeuewT
+	7Mgch0/0f8/txRD/hH5bdJ1bEYh9MjKSIDI1uFcYoYvhRiXcD8HgFaxIMqGAz6Nct3vmaMg8wxU
+	WKj85Xa2N5USDPyZ7NGIFkZzvCvN/cuo6GTwcMnoFt4yGFU+mVNDB1YpwtyGs+p3mZ3fxtLm6sn
+	J/lth3lpzIKQy9ZiARjmH6PHvPqKtw58gC7aP5OmpoUm31hPa1cQ1su+k+kOn2OuzmyZQgxwMnS
+	kGy6XJhbpVKaam8Jf4+KGMAzu8wujiSFMNng4rHu/lvBsWUu048AwZVu2nwRDXAB1iCG7qsRL+B
+	iVOBHuPTLoW+pjqE0J1gLM3dvB1LWbRsSkExmL/Oaq03f72mSiBo/YXd2ELV1fH1BqFzdrgUtTs
+	AcaflUsofH3R5Ztn9b6aNdZBWN1TIwt5/dqfl2p/0BYcR/qU8HVz9VudSrq6IVGOhGsLvOp4+K4
+	mL40ZRufQ7+tnYwktPiqiR622RCMGIsuf6q6XLwCOsG29UKZ0eqJ9eQUtDCw/Tz2O7Q4Ch9fpQA
+	y3q9C8zAzgX76qehGpKor+Q4rkCI+NsIrpZrw/QkoO4txYWH3RsRSZmtbpIzZj2jFQ/o9YdUVi1
+	v/XrBnpVwnsigbrOimfvrFrFKgqNS3HWiOu2FJFc4MOuw/YI=
+X-Received: by 2002:a05:6a00:ad88:b0:8e2:80ca:5329 with SMTP id d2e1a72fcca58-8e280ca5562mr868582b3a.52.1796626877903;
+        Sun, 06 Dec 2026 23:01:17 -0800 (PST)
 Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce14ac081c7sm1151172a12.29.2026.12.06.23.01.04
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c254asm5301464b3a.23.2026.12.06.23.01.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:01:06 -0800 (PST)
+        Sun, 06 Dec 2026 23:01:17 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
-To: Nas Chung <nas.chung@chipsnmedia.com>,
-	Jackson Lee <jackson.lee@chipsnmedia.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	linux-media@vger.kernel.org,
+To: Wei Fang <wei.fang@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Frank Li <frank.li@nxp.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: chips-media: wave5: protect instances insertion with irq locks
-Date: Mon,  7 Dec 2026 15:01:00 +0800
-Message-Id: <20261207070100.2593211-1-shunsheng1218@gmail.com>
+Subject: [PATCH net 0/2] net: fec: ptp: guard disabled PTP clock and preserve PEROUT reload_period
+Date: Mon,  7 Dec 2026 15:01:08 +0800
+Message-Id: <20261207070110.2593457-1-shunsheng1218@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,94 +106,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dev->instances is walked under dev->irq_spinlock in
-wave5_vpu_handle_irq(), under dev->irq_lock in the IRQ and polling
-threads, and unlinked under both dev->irq_lock and dev->irq_spinlock in
-wave5_vpu_release_device().
+Two small fixes for the FEC PTP clock callbacks:
 
-wave5_vpu_open_dec() and wave5_vpu_open_enc() still hold dev->dev_lock
-around list_add_tail(&inst->list, &dev->instances), leaving insertion
-unprotected against concurrent IRQ walks and instance removal.
+1. Take fep->ptp_clk_mutex and check fep->ptp_clk_on in fec_ptp_adjfine()
+   and the PTP_CLK_REQ_PPS branch of fec_ptp_enable() so ENET/PTP
+   registers are not touched while the interface is down.
+2. Move fep->reload_period = PPS_OUPUT_RELOAD_PERIOD into
+   fec_ptp_enable_pps() after the perout_enable check under
+   fep->tmreg_lock, so a rejected PPS request (-EBUSY) does not
+   overwrite an active PEROUT period.
 
-Take dev->irq_lock and dev->irq_spinlock around list_add_tail() in both
-open paths to match wave5_vpu_release_device().
-
-Fixes: e66ff2b08e4e ("media: chips-media: wave5: Fix Null reference while testing fluster")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Compile-tested with W=1 on x86_64 and arm64.  No physical Wave5 hardware
-is available; tested in x86_64 QEMU (KASAN + DEBUG_LIST + lockdep) with
-wave5-vpu-{dec,enc}.c and wave5-helper.c against in-kernel
-videodev/v4l2-mem2mem under concurrent /dev/video{0,1} open/close and
-IRQ list walks (unpatched hits list_add corruption; patched passes with
-zero warnings).  Scope is limited to open-path list locking.
+No physical i.MX FEC hardware is available; both patches were built with
+W=1 against net (x86_64 and arm64) and tested in x86_64 QEMU (KASAN +
+lockdep) using fec_ptp.c with a mock MMIO buffer and /dev/ptp0 ioctls.
 Assisted by AI (Claude/Gemini); all code and testing reviewed by the author.
 
- drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c | 8 +++++---
- drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c | 8 +++++---
- 2 files changed, 10 insertions(+), 6 deletions(-)
+Yaohan Li (2):
+  net: fec: ptp: guard PPS enable and adjfine when PTP clock is disabled
+  net: fec: ptp: do not overwrite reload_period when PEROUT is active
 
-diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-index 180aac74884e3..274e96dd6a143 100644
---- a/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-+++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c
-@@ -1894,6 +1894,7 @@ static const struct v4l2_m2m_ops wave5_vpu_dec_m2m_ops = {
- static int wave5_vpu_open_dec(struct file *filp)
- {
- 	struct video_device *vdev = video_devdata(filp);
-+	unsigned long flags;
- 	struct vpu_device *dev = video_drvdata(filp);
- 	struct vpu_instance *inst = NULL;
- 	struct v4l2_m2m_ctx *m2m_ctx;
-@@ -1987,13 +1988,14 @@ static int wave5_vpu_open_dec(struct file *filp)
- 	if (inst->dev->product_code != WAVE515_CODE)
- 		wave5_vdi_allocate_sram(inst->dev);
- 
--	ret = mutex_lock_interruptible(&dev->dev_lock);
-+	ret = mutex_lock_interruptible(&dev->irq_lock);
- 	if (ret)
- 		goto cleanup_inst;
- 
-+	spin_lock_irqsave(&dev->irq_spinlock, flags);
- 	list_add_tail(&inst->list, &dev->instances);
--
--	mutex_unlock(&dev->dev_lock);
-+	spin_unlock_irqrestore(&dev->irq_spinlock, flags);
-+	mutex_unlock(&dev->irq_lock);
- 
- 	return 0;
- 
-diff --git a/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c b/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c
-index 34ec681feb166..108fa61f7c830 100644
---- a/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c
-+++ b/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c
-@@ -1586,6 +1586,7 @@ static const struct v4l2_m2m_ops wave5_vpu_enc_m2m_ops = {
- static int wave5_vpu_open_enc(struct file *filp)
- {
- 	struct video_device *vdev = video_devdata(filp);
-+	unsigned long flags;
- 	struct vpu_device *dev = video_drvdata(filp);
- 	struct vpu_instance *inst = NULL;
- 	struct v4l2_ctrl_handler *v4l2_ctrl_hdl;
-@@ -1797,13 +1798,14 @@ static int wave5_vpu_open_enc(struct file *filp)
- 
- 	wave5_vdi_allocate_sram(inst->dev);
- 
--	ret = mutex_lock_interruptible(&dev->dev_lock);
-+	ret = mutex_lock_interruptible(&dev->irq_lock);
- 	if (ret)
- 		goto cleanup_inst;
- 
-+	spin_lock_irqsave(&dev->irq_spinlock, flags);
- 	list_add_tail(&inst->list, &dev->instances);
--
--	mutex_unlock(&dev->dev_lock);
-+	spin_unlock_irqrestore(&dev->irq_spinlock, flags);
-+	mutex_unlock(&dev->irq_lock);
- 
- 	return 0;
- 
+ drivers/net/ethernet/freescale/fec_ptp.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
 -- 
 2.34.1
 
