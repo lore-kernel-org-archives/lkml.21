@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644609;
-	b=uV2j038DOu5OmgugfLCrr62U3yCtf0a3COYgu2NfhIGN/AN/Mo7/95RrP02JR/oI/ZEt
-	 7OMCtmpYcZa6cKBt3ZiW9Mq8bj/RRCm0V43128fo9k8Y9ErDZ9NzqK0qbHZIWP0560JTy
-	 YJFkI+19Dy9nlvayhTLUgXw084My/9zWdErW/rRDf5GQw0VMAXkVipMi1ST/ZQwIKu9wN
-	 ifENSP43yN/3mJOKvQQut/yzqWAmCnNSSPqVua69kXfERCREpBpUV5Cy6G5Z9kwoSr7VT
-	 WoI/AhZL66xoyJHQJAPIvxOJIk1ZFju2lnmsdihgDmzv15bDJEHkF71fuThOcSh3FjA==
+	t=1796644658;
+	b=UqayaopDTTdRHxSjfgEPUsWChzlsY0npaAi2oTE4/jDmoV70pUmYxJsZ6u3HP59HJN8r
+	 o6SmenpT8JCrZxw39A3aaC+ar7gXLnBio0wF6e9EN0fxCWYUmQ1GQmpzpcUXfrkCYCjfR
+	 4Javqby0U1zkFeGa/puiLipx42uSMfORuBkGrLp73YhRRpIpeIh/GtfxkRL2r968qRPG+
+	 +//TTIkjcEXMmYgeSCpmSdggFX8pb4lw2w+JIrRyQvuQ6v2GaPYW0EuISHBim1PYeCMMG
+	 mTuhafei3A+ftQuQBYDY6ybSmKULZcoNH4kgpZ2KQVIeNuX1+tF27qt8NO5Va8jxYgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644609;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
-	b=I6kcKn8SZcPXK/+dK0QJS1a9U9kEdAhCK2LrjChuhGNWobNrNO8uDNG7fvx/cY4QRs/3
-	 3lMGqXDv2A+Gi8SQXoiJZfZ62mJXlM0AXDc2u93flLMP6/h16d/8JMOvNfRUmdEFsiugq
-	 2zumYlBJwr1SSnVPNCiRdu/7eZowBkdpIv/oJTQkIv+zcAJ9+4wtFLregmKDeUXAl2Odg
-	 xPVq4pM/DSFIATHnogHoKEr2oXl5EGZNfmlDNgC+tV1CCdLUz9vRjQQF04g3uXhwyx0cx
-	 hoQpNUTthjeY810pjH/iBauC7ZfgM/ZMpoJOzLn6xhtpdd31wCs96pEGsXvGdgU4NJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644658;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=n6pUdrDx2lyLOyzcxm7RSLehvXOQrnyCBw1lEVS5xsc=;
+	b=cL0qau2h2tPMwThO/+T/vi6+hJQaR6XcHcbsEDkk5cbggQIOBg+zYoiBpIN6eoqJbOWY
+	 ysPdVxsE9GU+3Q/DqCK3GYMqUCFiQSh1ZuHzCaLbB1vJTyFeuvmJX6D0xA5cck0RWMxeF
+	 3twNlVHbXW38zE9SnIqvImB7bvEVjVVV8MhJ990x/+egBZV1FUAq678p2JZSq6t0k34rM
+	 SQB68iFi23JUtfSWXtLaVV6EWfuirdpSevyghTmQoTs9ZS955QR/7NxiD8A2/6YhyYzNg
+	 fZSZMDqRK7AWoCmCeDDViIckTreLnFNj0/MR5VBxtfabNI1gzT+VI2h5QkEVM2Pkknw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i//o3M1N";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pMU9XIc4;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F4B606A31D;
-	Mon,  7 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F4B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D58F606A321;
+	Mon,  7 Dec 2026 11:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D58F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i//o3M1N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796644608; x=1828180608;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
-  b=i//o3M1NuTzz2jTRoidtaL5TuQjrxkJ3sQiL4/rI8Jy7m9jvXivzfVas
-   hTGmu+oVRYDKNfh89lg7andMWgKJ6b2Y2jRLOQYaIcD7Nvlb9gV4VQR0f
-   mfa1Peb3WQthbdZRYEmddgsL5FPGGY66NzGtXfv8gWeT5hy+/K/yESr84
-   TJtWyyta4wuuwGEHNf/fHQy902RQhzZrzXjCCkFb6QPaJ2reShGAi0hwj
-   W66ApMVZDpy7ToGHU0uz2o16Evb4UCvpnsR90f3lzgw8zZnTvPecp6Oev
-   EImhTIyF0IDjUV7Dx9v2T1dvQxVHABE12k4SwIAgBNwLCLv4s3lYVCI9y
-   w==;
-X-CSE-ConnectionGUID: nIEJDsY2SIKenXQGQkkSqQ==
-X-CSE-MsgGUID: HpSV0mtfR3+0vgADFpajMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5561214"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5561214"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:56 -0800
-X-CSE-ConnectionGUID: mcop1nrzTH+dSpErEKllhA==
-X-CSE-MsgGUID: xqwg731qT2CMskQ60HYdcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14944472"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:53 -0800
-Date: Mon, 7 Dec 2026 13:39:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
-	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axabBlp2kJ_nSuip@ashevche-desk.local>
-References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pMU9XIc4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796644655; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=n6pUdrDx2lyLOyzcxm7RSLehvXOQrnyCBw1lEVS5xsc=;
+	b=pMU9XIc4T+362Bo30lrh+ni7OFM7TH/mka+vwEyYdSPaLZLQ2Z9Qknc9AoLiaqd13U/AqvFP+DSuYBPm3hz395E9iovaLrY8NaRVk5qRGGENdVLgRHbUHhHKJcD/itZrdtSnkcPgb3HIFWiPGgWLhAmKl1/GVAHcrbuX4ysw7H8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVptwt_1796644653;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVptwt_1796644653 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 19:57:33 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: guanghuifeng@linux.alibaba.com
+Cc: adrian.larumbe@collabora.com,
+	airlied@gmail.com,
+	alex@shazbot.org,
+	alikernel-developer@linux.alibaba.com,
+	baolu.lu@linux.intel.com,
+	boris.brezillon@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	dwmw2@infradead.org,
+	iommu@lists.linux.dev,
+	jgg@ziepe.ca,
+	joro@8bytes.org,
+	kevin.tian@intel.com,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	liviu.dudau@arm.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	oliver.yang@linux.alibaba.com,
+	robh@kernel.org,
+	robin.murphy@arm.com,
+	shiyu.zsq@linux.alibaba.com,
+	steven.price@arm.com,
+	suravee.suthikulpanit@amd.com,
+	tzimmermann@suse.de,
+	wei.guo.simon@linux.alibaba.com,
+	will@kernel.org,
+	xlpang@linux.alibaba.com
+Subject: [PATCH v4 02/33] iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+Date: Mon,  7 Dec 2026 19:56:20 +0800
+Message-ID: <20261207115651.989223-3-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,58 +88,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
-> 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
-> 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> 
-> Move device_remove_software_node() after platform_device_unregister()
-> so the secondary software node link stays intact until the child
-> driver and any sub-devices have been torn down, while still detaching
-> cell->swnode synchronously before mfd_remove_devices() returns rather
-> than deferring to platform_device_release().
-> 
-> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> acpi_unbind_one() moves the secondary node attached by this device
-> onto dev->fwnode and clears the shared fn->secondary, so the
-> subsequent device_remove_software_node() drops the reference taken in
-> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> so device_remove_software_node() clears the secondary node directly.
+Add the iova_to_phys_length callback to struct io_pgtable_ops alongside
+the existing iova_to_phys. The new callback translates the range
+starting at @iova and ending at @last_iova (inclusive) and reports the
+mapped length through @mapped_length, with the same semantics as
+iommu_domain_ops::iova_to_phys_length.
 
-> This change strictly depends on "driver core: swnode: only release
-> owned secondary software nodes"; without it, reordering leaves a
-> shared ACPI primary node with a dangling fn->secondary
-> (use-after-free on rebind).
+Implement it in the ARM LPAE backend: the page table walk resolves the
+level of the entry translating @iova and returns the block size of that
+level as the mapping granularity. The reported length is measured from
+@iova, including any offset of @iova within the block, to the end of the
+block, clamped to @last_iova. Only a single entry is reported, the IOMMU
+core code continues to accumulate on top of that.
 
-This paragraph is not required inside the commit message and can be
-moved to the comment block after '---' line below.
+Failure to resolve a translation now returns PHYS_ADDR_MAX. The old
+arm_lpae_iova_to_phys is kept as a thin wrapper that calls the new
+function without a length request and converts PHYS_ADDR_MAX back to 0,
+preserving the historical return convention.
 
-...
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+ drivers/iommu/io-pgtable-arm.c | 33 +++++++++++++++++++++++++++++----
+ include/linux/io-pgtable.h     | 13 +++++++++++++
+ 2 files changed, 42 insertions(+), 4 deletions(-)
 
-Thanks, LGTM now,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-
-I also think the best is to route via driver core tree.
-
+diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
+index 476c0e25631a..efad2c873644 100644
+--- a/drivers/iommu/io-pgtable-arm.c
++++ b/drivers/iommu/io-pgtable-arm.c
+@@ -765,8 +765,10 @@ static int visit_iova_to_phys(struct io_pgtable_walk_data *walk_data, int lvl,
+ 	return 0;
+ }
+ 
+-static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
+-					 unsigned long iova)
++static phys_addr_t arm_lpae_iova_to_phys_length(struct io_pgtable_ops *ops,
++						dma_addr_t iova,
++						dma_addr_t last_iova,
++						size_t *mapped_length)
+ {
+ 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
+ 	struct iova_to_phys_data d;
+@@ -776,16 +778,38 @@ static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
+ 		.addr = iova,
+ 		.end = iova + 1,
+ 	};
++	size_t block_size;
+ 	int ret;
+ 
+ 	ret = __arm_lpae_iopte_walk(data, &walk_data, data->pgd, data->start_level);
+ 	if (ret)
+-		return 0;
++		return PHYS_ADDR_MAX;
++
++	/*
++	 * The walk stops at the level of the entry translating @iova, its
++	 * block size is the mapping granularity. Only a single entry is
++	 * reported, the IOMMU core code continues to accumulate on top of
++	 * that.
++	 */
++	block_size = ARM_LPAE_BLOCK_SIZE(d.lvl, data);
++	if (mapped_length) {
++		size_t len = block_size - (iova & (block_size - 1));
++
++		*mapped_length = min(len, iommu_iova_range_len(iova, last_iova));
++	}
+ 
+-	iova &= (ARM_LPAE_BLOCK_SIZE(d.lvl, data) - 1);
++	iova &= (block_size - 1);
+ 	return iopte_to_paddr(d.pte, data) | iova;
+ }
+ 
++static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
++					 unsigned long iova)
++{
++	phys_addr_t phys = arm_lpae_iova_to_phys_length(ops, iova, iova, NULL);
++
++	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
++}
++
+ static int visit_pgtable_walk(struct io_pgtable_walk_data *walk_data, int lvl,
+ 			      arm_lpae_iopte *ptep, size_t size)
+ {
+@@ -982,6 +1006,7 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
+ 		.map_pages	= arm_lpae_map_pages,
+ 		.unmap_pages	= arm_lpae_unmap_pages,
+ 		.iova_to_phys	= arm_lpae_iova_to_phys,
++		.iova_to_phys_length = arm_lpae_iova_to_phys_length,
+ 		.read_and_clear_dirty = arm_lpae_read_and_clear_dirty,
+ 		.pgtable_walk	= arm_lpae_pgtable_walk,
+ 	};
+diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
+index e19872e37e06..91eb3868d2d5 100644
+--- a/include/linux/io-pgtable.h
++++ b/include/linux/io-pgtable.h
+@@ -203,6 +203,16 @@ struct arm_lpae_io_pgtable_walk_data {
+  * @map_pages:    Map a physically contiguous range of pages of the same size.
+  * @unmap_pages:  Unmap a range of virtually contiguous pages of the same size.
+  * @iova_to_phys: Translate iova to physical address.
++ * @iova_to_phys_length: Translate the iova range starting at @iova and ending
++ *			at @last_iova (inclusive) to a physical address, and
++ *			optionally report the mapped length. Returns the physical
++ *			address corresponding to @iova, including any offset of
++ *			@iova within its mapping granularity, or PHYS_ADDR_MAX if
++ *			the translation fails. When @mapped_length is non-NULL it
++ *			is set to the number of bytes starting at @iova that map
++ *			physically contiguously, up to the first physical
++ *			discontiguity or @last_iova, whichever comes first. When
++ *			@mapped_length is NULL only a single entry is translated.
+  * @pgtable_walk: (optional) Perform a page table walk for a given iova.
+  * @read_and_clear_dirty: Record dirty info per IOVA. If an IOVA is dirty,
+  *			  clear its dirty state from the PTE unless the
+@@ -220,6 +230,9 @@ struct io_pgtable_ops {
+ 			      struct iommu_iotlb_gather *gather);
+ 	phys_addr_t (*iova_to_phys)(struct io_pgtable_ops *ops,
+ 				    unsigned long iova);
++	phys_addr_t (*iova_to_phys_length)(struct io_pgtable_ops *ops,
++					   dma_addr_t iova, dma_addr_t last_iova,
++					   size_t *mapped_length);
+ 	int (*pgtable_walk)(struct io_pgtable_ops *ops, unsigned long iova, void *wd);
+ 	int (*read_and_clear_dirty)(struct io_pgtable_ops *ops,
+ 				    unsigned long iova, size_t size,
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.7
 
