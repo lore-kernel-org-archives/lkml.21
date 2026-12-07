@@ -1,79 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677315;
-	b=VSqbvHBhwj57mRCZXzS+c183EYxwDB5UdtkBLQh5CGeawGfJJp13y2s7whpqjRljYHVh
-	 qkT/AyohbCiohQisC07931Cn9ydUWwsGxE8CcNUSB3YHiGeANAORFFYDA5BRD2mG1xti+
-	 X3VZFBj91iLtxRxOXMsZVfzOdoSJ6imOznIAekE5EtZSSVcD9Tp2N6KRHD/0L8IpICrY/
-	 P4AAvfyuoJ358o+Ts3JNvktLyf9pA1/J8nCPsiAO7DbHB0gY1V4JlLOLgfEX63sEc/ErO
-	 hPQnqKJibUbel1E4YQ9lNI6w5jSjNVOm3zi0/hSH183YsLieSALgL4ESC0B3huCutTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677315;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=2Cpx4QKz0ZaMMfmDXegh6a6S/Vh1sJ3ve+AP2G3VblI=;
-	b=o9fssAS3Sc8AEp3MVofTKR/LI59PagE8bfqyHC0WQiRVGRQEVa39/gCx6lZyKXAn2Y7O
-	 jLuMtSRjaR8LyAb+m+h4Jr+cIdf52CUBD65XJErNTiQQ0FGclFlZmoyVPm+LnJB/s7FEj
-	 vfkLnLlbPMAssjUguEiFdyg03jPuPPzZcCMEo/flEDXRGMRid68dQyENdBdSEeKYNMjOc
-	 HGuU4dT1hAwa5wJUjyepU3eqhsdCRdwIPfr3ATygCnaKYjnBQeXv/diT99PyoVlCNsrVH
-	 NR8gC1DogCBuSKmvfQi8rAJ28ijFRNbv9Lr0wNavz8icX1T1UqDjnn8A1PQpZbozqyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=oxFayCeD;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796677328;
+	b=hv90WGLYuj7iIdU9S2EnDIUPwIqh3X5GWXzHVBvDIzNmKbprfn2QNRnYtebDX5G5K16S
+	 +0kEYhqOPPrXSGSnCaPXQ8yfMj+z0yi5jvfpwOcApQgiNyjAO2NH/rjEEJPjXeE0sk2fZ
+	 zt8pGMQLIBzs1COpx+ZwGFNsnXfOCxpY08DHv2asvY40OHcc6H/K/WT4n8uTdf1fDQ0Yu
+	 jz8tfdVwWn101JH09hFLTAvBLeEnH5nwHk9aqAT8RdqYfI/2vPpsRmX+iPhM60HrGM5q1
+	 CtEWJWnFgF46KF48P61Si5lg626jN29nEBfwTqblu6s6L+nKaRHSTx1U6n0UKSU8DaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677328;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tWZ2JhliijSgP5Oo5FaBHq/AcOjmPhuLX1ajInRD2dg=;
+	b=242LpdLes5Fm3W9dQE5ZYsaK9wRtY4q9zNDkS/umhy88CMJrH0gQC/cffV/3aUKQ9cBO
+	 4UhXLjZqBhyDB2Pu8TuhdkNRY3FxsKzEXZG393zgqqiDg5rZHSNDuEGO9TjzwPBf7DZr4
+	 Xoiok/NJrtsLChqDKIbiyyqA3cYXC3mtgPvU1rTCvol/MxVSDurc98BBgVIllwXIa5+59
+	 oDyVPdRobM2aV3Bg0Gi1NJ7TPu1qhFzin2+9EWv2sbdncfS1114ogyHVz9C2AQQAgD+DA
+	 Yk/OePsKJSiNA6Gz88x3LgShWU1+oisnwszM8Vx2Pt8gkGbdsJgEJqrkPWkSIZR5EEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nCpxdPtn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.51
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010051.outbound.protection.outlook.com [52.101.56.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8F6606A338
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8F6606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6774606A31D;
+	Mon,  7 Dec 2026 21:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6774606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=oxFayCeD
-Received: (wp-smtpd smtp.wp.pl 42291 invoked from network); 7 Dec 2026 22:01:50 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796677310; bh=2Cpx4QKz0ZaMMfmDXegh6a6S/Vh1sJ3ve+AP2G3VblI=;
-          h=From:To:Cc:Subject;
-          b=oxFayCeDoYDMim9UBH7pftJiZXm9bVPzTBiIX1RVRtyOsfYawiuw+UwumSo5BtdOq
-           k1ze5I8XSPhqYJRG+RY5U7tvePFd1MuJ2HLkrhi0sRymOywF5jydaXSzDSvqj8vcX1
-           RYu85laHVEzovIlb+OGlgh1qW1q+PIknNcGk+CACa0Ra8srJBuByWC41V/++ecs/bB
-           5ZP196lIu5x1KMWS86Y73dbf6SDjBixv9P/fcM8/kDOLoFbNLeFtXHHsiSe1FrU6M0
-           WdO2GZNwUbvXt/inGEmCRWYFAAzUAY83dXf/RhVYewXOjK1IgzCzgQQ5ta3GtHaFfP
-           ggAx48/0TXgNQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <rostedt@goodmis.org>; 7 Dec 2026 22:01:50 +0100
-Date: Mon, 7 Dec 2026 22:01:50 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: David Laight <david.laight.linux@gmail.com>, deduce@gmail.com,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axcevklltJ7smt4e@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
- <20261207133246.566a3ae9@gandalf.local.home>
- <axcMzCDtSkvU_6Oo@wp.pl>
- <20261207151259.6856a23e@gandalf.local.home>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nCpxdPtn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=C4A1NzvFovJuQkCchLW38+T612JamDoV1gFqiOSo0Qos7ClurqdZPZrMtsvMs+vU7XgdYjhH8SdfdCw35V+EMacS7S4mTccs3SfQHlSlSjE2IaBV2ZwMfO+YzFpNOktiQuXwc3xvo0JFQy8iEq3kw7ZJrWyHrxzQsLu/4k8WL7p4UuZpJTgtJZdComZswQRLRYt5+ZUj4JO7z16hlHlUADAeMQvcTZYQsi6+ijzD5zmrSEcjBoEm/+MPYz3kAB5skXpR9XfoYfrOr6E4/4F7MrqufDh0ZuqDtiJuB/Zy6LADpvuu3/zM6r28IobuaBp/8sFm4DicSs87U7TMvSIfHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tWZ2JhliijSgP5Oo5FaBHq/AcOjmPhuLX1ajInRD2dg=;
+ b=ChSrMNfds7XUMm4dxPVNjOqHoNMMa95rNg2Cyzizy3ygKKmztCKqbVOdmo3suQax1b97J4m+O5G0Ua40MdYoS7+UEOycqqUPITAOWTeSGd7Zo9CMfEH+TT0OdibHHtpM9Gcv0KkOWlyefyD5pvhjvGoBHMk76bhYL+ANlmV40D/an+ALTwKvgiNS4DnbNso72znr0hdv+rgWJnj8ol6W1SRD/MtiaGkBfhccMGxJABJw14edgELLYwxhSdVHPZsmhxVhFgEiH5z9JUc80uzVfe1X0OFHUlqmAAv/xbf4NR7LivePm20aTyc+jErBPEpK2uYWSE/Io1z2JZp27EuXfg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tWZ2JhliijSgP5Oo5FaBHq/AcOjmPhuLX1ajInRD2dg=;
+ b=nCpxdPtndhOYCpkPFl2qoLidxf1kPpb3f7GVimb6SknA2Jv6dfYnBhoS+w0K4jzpZQKw7zlISXP6zHnNeu2g1iGcc9o4ZjmdsV7rB7MzkC7ldABmXp/6jlsJAkZO1DDAFQyIIEPR0AwFKUWoNUjfN4ZPnrDuluGwJUjMVSId4NZaqvVg8wpm2HTxRAD0wLSV9XWjMZIevdDWc/o6fqBVXx3TfBjeNXtWZbDcbdUyDmgAZe+NfuBDjQ05w9LTNdDxVQPera8nCnYvgU/tX1AKjEIDCDrNhkRhoeoyeLBstz7x6lReVYIQoNxHe77iIgq5hOsiSbmDimbArNRqgArxng==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by BL1PR12MB5851.namprd12.prod.outlook.com (2603:10b6:208:396::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 21:02:02 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
+ 21:02:01 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Rong Zhang <i@rong.moe>
+Cc: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	Ilpo =?UTF-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	David Lee <david.lee@trailofbits.com>,
+	James Ye <jye836@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] leds: class: Refuse sysfs writes once unregistration has started
+Date: Mon,  7 Dec 2026 22:01:57 +0100
+Message-ID: <20261207210156.3639516-5-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
+References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com> <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com> <20261207-leds-unregister-v1-1-aambrozewicz@nvidia.com> <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL0P290CA0005.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::16) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,60 +114,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207151259.6856a23e@gandalf.local.home>
-X-WP-MailID: d9bb757d8a8c3446c902cb8c710cf1da
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [gQN0]                               
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|BL1PR12MB5851:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7f3f92a-c74e-4cb8-54b1-08df54a556ec
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261021121427099003|261026121527099003|261102123227099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	xD3+7N3AX2H96KovuLBhf1yS2IFEvdFkZXaakGejOpMPywBxPbPtJYNFK1M4E2P1qRh4TyswSvTGfJQQ2hWsmNy23O7bevkjJwEmQa8WxmhoXQkihKIoYwoL5c9YqBlGiURr9Oyfx2f/zfjrCgGlMaEFQAyV6fFPYc5HwOepgs8zWYItgm0Zn2SwB3Dv3kKCvmFrkvj+B4ikvXcCey9N3WjKCbGe/V29PQ76hAIRx7h3relfBbBWW42JFdDJo1EKZ0vYEQhdKZF/+dpo+T00gQtkMqUx5izfpynvbxZdgApB2Rj10VMOv6Bd2TS1K/c0jjS77Nzf0WW/e3C3wVvkVuIYu4MCLVuItNmiXvHmrzMCyBme1K+34Ke/4nkfZHh7wngACSbp7C7vpUsBqIqBBoOb0IHg7jdQAZaPgaNKOkAlw2U8G5iKF1ATcUyBPfybbMzb3kjWrCs6MeNn3ynjkQp8K8RMn6DO0wF7W5c4KmtQywyJ54mRIaTDJ4WWmobKeWm5OhoSktJK/Uvl/7NNnJ3BDl43odTPTUeitiSBSWBLkbDRV0Vu8hqcOaNOhn8T1AdhRKqj2XiwQfHJt+uVO2tnnAzD5mI585+4kfz7TsHxccVzuzXm07PLpWK2AvRg4h7bl0VaooIuuq+vc5Ndeqeqbmtzh2anPRMwZ+dqnHc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261102123227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Zz0tP8DPeGZApu7FKafG0BscAYR6SgAiAiAYOaqf/xhBtrBpj0nuIzO9c1Mh?=
+ =?us-ascii?Q?p6syUeLnKwhUXuvKpUUIjC+pPLdoqVKGgVPmJKrOjlHGZIIbu0Eg3GTRL59X?=
+ =?us-ascii?Q?q+8O7INcNGBX3lrYhhqAOsmqLExPu6UROiTtQOrwMMhC3vfHdfeNJz9uxQOo?=
+ =?us-ascii?Q?ligu2KQFRjBv1suydGg+V/TYN1k9oqR5OoLjbSLqbLKa/7UQX8hwWDYAzYgs?=
+ =?us-ascii?Q?nW/Je8RjhYv0K+OaXYPmVBXg0h75rPkIWg/SmCWRa/33DlwLVYxcj+L7pncN?=
+ =?us-ascii?Q?ALPIVcQNKsSYuav6fQxkQ0EJXO3fjfXLk2VFphXNW80hr4qZsZuhFn/aNrtH?=
+ =?us-ascii?Q?EzFrihcP8lDPKaaiolNdj50F+j+h3Th+xIhzkXwbsHam+ZEgX/O2XtCHidOF?=
+ =?us-ascii?Q?sRxnfvFNNrG5Eh5YPNIvjUuiuZMkyU9N7liw44/aYVlaFQjJCWydPws56LM2?=
+ =?us-ascii?Q?YLacRyNWD0JdyYsC/6ZMv1uWcYGPStE1uUb/BHVaFc5Fo85mneX555TFfa1o?=
+ =?us-ascii?Q?xUbycmiUZ7MZd36rl4kYUzFrSqmDh/YlDIX7uCu2pYqpqRxR54cHoMztFwT1?=
+ =?us-ascii?Q?AfrG7Xrn53hLZvp3BJFBij7gSEPo69inW/1oqA/FxJtZ3g0rL+qAhj0qhOeA?=
+ =?us-ascii?Q?mR7omvOEkmzMSwZ0mwpBC5im/31TsQIe/7b+BWrSRrIUmAprIvg/zAcamVed?=
+ =?us-ascii?Q?S6ObvmoFAuLyWCe78hE0g9P0h9TeRJhZDyz7Dh//ZILUItQY404m7BEl0ZZf?=
+ =?us-ascii?Q?WIs9DlRmL9BWccXkCMXQ/KQTGR5UKSZMxfzqdIrPRFfPO1LsfIfNG81p8mwa?=
+ =?us-ascii?Q?rjYvsFjiO5QsI6Y4TXmc0PTEXzI2hZpO5mL5PwbZWCIW9+/fZZi0q3hHpJkD?=
+ =?us-ascii?Q?MI4OPrbBwB5gGkypqLdFGW7x8g5csHXwg/6Aa2lNyf54o0rT9Fz/8y1smWWY?=
+ =?us-ascii?Q?3AUH6FH73QdVuvbu284vU+L2ZUEgAy4PFv7+4kYZcrbaw7sRXRjlpmoNk51Y?=
+ =?us-ascii?Q?JqFL/6HNjvhRALTwVl7VTCC+33VV83S+sAXtDxJqnPmuoGbaDb9l+1aT3b1p?=
+ =?us-ascii?Q?sqJ2ZsSZK5780hCDer134cBLjg9N9umdsnFb4gpLSQNFEYr5NLuVC4gYZhk/?=
+ =?us-ascii?Q?ChTVhj5nyYdXogFiR3VkbPuGhQgFXizfAaCYV2NiyucVdCG28PLOx1Xl8jQn?=
+ =?us-ascii?Q?xfBHy5+ORHmRCY73pd9qU8U3n7MhW2AijxqS64BltIuPxOZMyXLMerwPySie?=
+ =?us-ascii?Q?BoNXGCiIbzse+zeVEH9Dfx5HXQSE3jMYf6HETjyck40LlfS3DimbDgMkxchm?=
+ =?us-ascii?Q?7mfIj3T9QxODHdkO0dJ+jokbO3UgXKH7/oevh1nIdcGCJ8Fhm5kKZ2rmLQAV?=
+ =?us-ascii?Q?tUKYRP9lLMIU/T5qS6tNNBUvvkKt35ZfH4Q2iSMumDmx/eyAxmrid7kCqT4R?=
+ =?us-ascii?Q?1yJFITd9JzlFDPIFzTVz9rFZZfJhFnvoYapdDxOj1tJUImp746+Agzk+HYav?=
+ =?us-ascii?Q?qMwn3ZS9YNdeQilUTZMp4U2A09tyHA0AW+1C5TGI8AFGHa8wWhJn3HeZGSGz?=
+ =?us-ascii?Q?YgeYuf0DCASFRa5JrkyxOi3jrdf9tdjeZlll1Aj8jcLvE8m0YbSSg0HXtcvr?=
+ =?us-ascii?Q?j9ZQ6Q9Nji0/YwgZs4u1361XqMBrvGFAtGBiLcGZpaKCR8Qc9hi3k6YFmQZm?=
+ =?us-ascii?Q?ITneaEFYM1TDTG5vDJZqJy0y7x60ptuKuNDRADvfSgxVo2fHsGak1m2xhyM+?=
+ =?us-ascii?Q?TJoe6XbtwQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7f3f92a-c74e-4cb8-54b1-08df54a556ec
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:02:01.7818
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GBk1EbcE+9O6vE1n72KbgTTNFf7p3+z75F8XSmQz1lgTAUdXC9gPbxPWyqCKlsr8A63sOx/6tKoAnqQ7yoQnqA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5851
 
-On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
-> On Mon, 7 Dec 2026 20:45:16 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> 
-> > > Now, I forgot what's the issues to doing sorttable and removing weak
-> > > functions to module code at build time. That would remove the need for this
-> > > patch set.  
-> > 
-> > One possible reason is the build-time overhead. It has to be done for
-> > any build module (or some program has to be run to filter modules
-> > without weak symbols).
-> 
-> That wasn't the reason I had. It needs to do the work at runtime too
-> (sorting the tables). The overhead of this is really small for build time.
-> 
-> > 
-> > What I'm proposing is essentially like:
-> > 
-> > #define __weak		__attribute__((__weak__)) notrace
-> 
-> Yeah, but this then does make it impossible to not trace weak functions
-> that are not overridden. It may not be a big deal for you, but it removes
-> the tracing scope.
+Hi Rong,
 
-Yes, that would make them impossible to trace. But we are talking about
-only ~30 functions. All but four of them either return a default value
-or have an empty body. It might also be possible to make those four
-functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
-that.
+On Tue, Dec 08, 2026 at 12:20:49AM +0800, Rong Zhang wrote:
+> This can be simplified with scoped_guard(), i.e.,
+>
+> 	scoped_guard(mutex, &led_cdev->led_access) {
+> #ifdef CONFIG_LEDS_TRIGGERS
+> 		scoped_guard(rwsem_write, &led_cdev->trigger_lock)
+> #endif
+> 			led_cdev->flags |= LED_UNREGISTERING;
+> 	}
 
-> There's already work to remove notrace from inline, we
+Thanks, that is much shorter. For v2 I plan to use a close variant:
 
-FWICT there are tens of thousands of inline functions, so that is
-indeed a big deal. But weak functions in modules, IMHO, are not.
+	scoped_guard(mutex, &led_cdev->led_access) {
+#ifdef CONFIG_LEDS_TRIGGERS
+		guard(rwsem_write)(&led_cdev->trigger_lock);
+#endif
+		led_cdev->flags |= LED_UNREGISTERING;
+	}
 
-> don't need to add it to something else if there's a better method.
+so that the #ifdef wraps a whole statement rather than the head of one,
+as the scoped_guard() calls under an #ifdef elsewhere in the tree do
+(e.g. sound/core/ump.c).
 
-I hope that method will be simple and fast (no code is the simplest
-and fastest code ;-)
-
-Regards
-Stanislaw
-
-> > [But have to deal with possibility that __weak can be used on data,
-> > so introduce __weak_func define and use it for module weaks functions]
-> > 
-> > This should eliminate the need for handling of weak functions in 
-> > modules, both at build time and at module load time.
-> 
-> -- Steve
+Adrian
