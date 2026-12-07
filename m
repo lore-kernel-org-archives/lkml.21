@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660488;
-	b=GoVlGlNLkUy+1Swm1YCD0o8+kMd4vx4xbanK4F+hQZtP0QjggTsZH6SgNpM6+fjZcB6r
-	 246vu9pfKCJEH9SlgyT8IwSWpAOehu+EWRUBWbo01Y40Zj3frWPMvTwzimG+sVHHDOzE5
-	 4IgfwaCIApZpQoS8YRaHLsZaFA3fY1ua0tfqgjGFGoZFin8NrGMBj0fYDZrSuXiaU9x0O
-	 i6QPxa8J6lr5ke0kWBbnHcaiGrgO+uyOwYy4QUhGDgGBqy/Zm1H3xQFIJkKrL0fJqPVgo
-	 kRVmzcWGswihmu7+0tpIthUtDlWCf+Nue6owkMYlHSLC87AZKYuADtCgpVWSK9drxPg==
+	t=1796660499;
+	b=LxdnQbKFqBiVn+8wUkFVTNj1k9E0QetBYwda11mOVVyAazthl8qPCZek0Xr2tcdU+XhZ
+	 UBUA4QxCsPC1Y/JE0F/Mdm50D97TZfbVvdxfb1r5Tq+LbQ0RAxAmOViOFP+e7tXI5y0X0
+	 xWt1RZEvT9wFflbLfEHKmE1M/bhPg5BXJ6BPgnpg1PJOVej9sEjsEtk86pKvOEbZL/J3P
+	 T9R2MMQvuitlNSeWQuJMDmqcT2bTxlRSS1EHdKlx9Yel3GAEls7+TGwZ8DCotqeETATg1
+	 EOQKt0EBE8ITcS6weRqo3QtnxVViQWZpVcmAmElhw+uU04VBkJRMJy/UdYGYAEtUrUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660488;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8uUg0oK4IuvuyUCAEsCFdOawQHXtJBQBjNNfMJk1tL8=;
-	b=J/lF+KaFWrBxx9IRo77BCSE5xpTC1CiasxK7w5TCHBm4AwEyzXXGPTj0bWU6SxJBRPLs
-	 h41W5m3xhcrbN/BGdgNncaQnjQbsjkEcLqfo+YtPIXXy2wDwxQBqPUcGoIk9A9iqnoS7M
-	 64/Er2URcH0lGcBO0TeXFl+/mdxnH7lrJFf+dKHMp5jG4XtHoDLSLygoR32Raun1pKkOS
-	 sYz+ZZiReqDSImGrrwOGpMdHW9uDAUt9+62LJdNkQQxUwGIZpXL4Bj2FJ1oJK8qOHP+4a
-	 voWix5Mnx2OV3Ov4eQcEOEsB7bvFUpGSjYc1V/S/BEqmD4ZrXp11GcAVz3dN0YzyFTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CM4hWWsU1s/azztoLcKzoku/aeKShJwTfWc5eirYlTY=;
+	b=5ETFYu/Tjp251M+NoDgeYeOzNMFR6f+r2uUZyd/rKNyl0qVsfhBjTixa0FNmpxYmYoZD
+	 w+AcNtk0N/hhAWDW22klONgIz+Zs9YbguC6jF11gFpk1l3+DLUOWhN4ORIbE2h6uAFn6R
+	 KBwCymvVYqbAui87XFSf34yqYdfdNRxFpi+zoPYxQMD5Ql5QY4j8WyeEfJdvxMmL8zP94
+	 Zoy60cGS4U/2+OuhlCW67e4u3n+z4GxUufUt6rgYdZrtdiJTgzx2Pu77/62qMAW1POtpt
+	 Z3GrGcVVzUlBFlpWTKjEOczzqlyaLAoArFBCHqMXdhWnx6eEnbtgTn6SRg5toqCekcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nHqHd3bP;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=TZbTACJw;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D4A606A31D;
-	Mon,  7 Dec 2026 16:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D4A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50CB606A31F;
+	Mon,  7 Dec 2026 16:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nHqHd3bP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796660489; x=1828196489;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8uUg0oK4IuvuyUCAEsCFdOawQHXtJBQBjNNfMJk1tL8=;
-  b=nHqHd3bPawdtahzSmiNQfkpQVjXFwQrC3sEOnSt31ssZFThXn/nk+o9+
-   NLi08ZgbBj5J3+ETHGv3qx8SpynbYGbCqXxzjCi8qW6gpXUZaR8rhf1Ss
-   Gw8SE1kQaKuirhBOpJuabsRlEUCuAemUhW1d/IwPMpPVra7K5v88T3Ca8
-   nkogWqYByY+K0snL8pY2e7RW7MMvsBYgXzOsSqBjs83fQUZ8M1DZtYub/
-   Md8ciyalWUwcBvgNVItYYQemmmwGwD36g/UOdjH/j3dN3xxTnGjIFbE70
-   eV9HCeeQhwaSQ+7m1thJKYxutlnP2J/LLChLRq8rp5GvWnSW+/vYJxNi4
-   g==;
-X-CSE-ConnectionGUID: cA4I5ETBTnulPth2kIns/g==
-X-CSE-MsgGUID: Dh8ut+x9Tp6Bsekn3k67/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5682610"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5682610"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:21:28 -0800
-X-CSE-ConnectionGUID: tPF+ZdXJQS2PRsFiU4UQog==
-X-CSE-MsgGUID: 2r2M+N/qShOeNI+IYi2ZaA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16490232"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:21:26 -0800
-Date: Mon, 7 Dec 2026 18:21:23 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yu-Ti Kuo <yuti@eastwillow.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stefan =?iso-8859-1?Q?Br=FCns?= <stefan.bruens@rwth-aachen.de>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: Re: [PATCH v2 1/2] iio: adc: ina2xx: Fix 32-bit overflow in delay
-Message-ID: <axbdA8NNgGLNQfVZ@ashevche-desk.local>
-References: <20261207141441.7488-1-yuti@eastwillow.dev>
- <20261207141441.7488-2-yuti@eastwillow.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=TZbTACJw
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jjnRQ26JYz1XM0nv;
+	Mon,  7 Dec 2026 16:21:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796660496; x=1799252497; bh=CM4hWWsU1s/azztoLcKzoku/
+	aeKShJwTfWc5eirYlTY=; b=TZbTACJwxJDdecCwc/UW6fAch4mXF41rUE4QQjwQ
+	BDcZVlgyYSVIDN6oI8fyRTeupudjQCzu6YdqIdzMJU2YGDYL6IgOK8Fxy7kk2hn3
+	uXzKNGEIyBRxyGcZyxQ8Ux/f6VDRxOpNgU8dsCBE2JQIk3eAbCgs8RjOkOApWaz9
+	ItSyfGZz/qk/HCQ3QHY6yX3gDjdcQ12usxscatGxiFAOhg0wWzrpQGB4WnU1zV7h
+	iwC0jpzPVNZxjD7QG/43pb+gWu1i4MzaDgHM2YL81eUes0DKyx3BE8qBV/SpRArx
+	OkVsjWRBkPJTv18I8xE5FDQ2YZaSHNhkK8t5Ov1l3DKASw==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id LPYKkyuwERG9; Mon,  7 Dec 2026 16:21:36 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jjnRN254pz1XM0p5;
+	Mon,  7 Dec 2026 16:21:36 +0000 (UTC)
+Message-ID: <3dac7e5a-4ee3-4eee-838e-9daa9f3746e7@acm.org>
+Date: Mon, 7 Dec 2026 08:21:33 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,40 +70,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207141441.7488-2-yuti@eastwillow.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/10] scsi: scsi_dh_rdac: Unlink dh_data from controller
+ list on attach failure
+To: Lee Jones <lee@kernel.org>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+ Hannes Reinecke <hare@kernel.org>, linux-scsi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207105742.2643076-1-lee@kernel.org>
+ <20261207105742.2643076-11-lee@kernel.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261207105742.2643076-11-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 10:14:40PM +0800, Yu-Ti Kuo wrote:
-> In ina2xx_capture_thread(), 1000 * sampling_us can overflow a 32-bit
-> signed int, e.g. on INA226 with 1100 us shunt and 1100 us bus
-> conversion times at 1024x averaging (sampling_us = 2,252,800).
-> 
-> Passing the overflowed result to timespec64_add_ns() sign-extends it
-> to u64, stalling usleep_range() and hanging kthread_stop().
+On 12/7/26 2:56 AM, Lee Jones wrote:
+ >  clean_ctlr:
+ >  	spin_lock(&list_lock);
+ > +	list_del_rcu(&h->node);
+ >  	kref_put(&h->ctlr->kref, release_controller);
+ >  	spin_unlock(&list_lock);
+ > +	synchronize_rcu();
 
-...
+This matches rdac_bus_detach() and looks good to me. However, the
+clean_ctlr path is still broken if get_controller() fails, because
+initialize_controller() discards that error:
 
->  		do {
-> -			timespec64_add_ns(&next, 1000 * sampling_us);
-> +			timespec64_add_ns(&next,
-> +					  (u64)sampling_us * NSEC_PER_USEC);
+	h->ctlr = get_controller(index, array_name, array_id, sdev);
+	if (!h->ctlr)
+		err = SCSI_DH_RES_TEMP_UNAVAIL;
+	else {
+		h->sdev = sdev;
+		list_add_rcu(&h->node, &h->ctlr->dh_list);
+	}
+	spin_unlock(&list_lock);
+	err = SCSI_DH_OK;
 
-It's fine to have this on a single line (83 characters).
+rdac_bus_attach() then continues with h->ctlr == NULL.
+check_ownership() dereferences h->ctlr->dh_list, and if it or
+set_mode_select() fails, clean_ctlr runs list_del_rcu() on a zeroed
+list node that was never added and kref_put() on a NULL controller.
+Please add a patch that moves "err = SCSI_DH_OK" into the else
+branch. With that, clean_ctlr is only reached when h->ctlr is set and
+h->node is on the list.
 
-			timespec64_add_ns(&next, (u64)sampling_us * NSEC_PER_USEC);
+Thanks,
 
->  			delta = timespec64_sub(next, now);
->  			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
-
-You also wanted to have the same multiplier here for the sake of consistency.
-
->  		} while (delay_us <= 0);
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Bart.
