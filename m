@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796653042;
-	b=5c7MUBWHomOjNV/x9UH/msZoSP+TX2HZvMMQGEPvNd/rb45OO7b9Co9QehEw5K18Wf/8
-	 w/w4QMN4/W8L1hJt8rsLI2evBibynAsTqO7ThnMep4bW1pvtFnBMlCl/8PKvIlrSafuDs
-	 57oBo+6ljkwYQSfs4WvwILQesr43N8iZMAROpHKlidfBj/HGRo2yflGRE3R9S6gXJHppm
-	 Y5LcH9dy6MZz/x7w700Fp+zslBJSP+U8jxVidLcx6jGo/hj2lleKK6ClWncnsqOMpAPGz
-	 Cc78O40hQya3cY+SOCB1rBWKCP/1sBwrp3OEV1/1gEWKrqXn6oFImZMi42VTdhzHFgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653042;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jkRa7Bvjkmg1ltPUJY2+zfaSDJfvggdQ9cu+Jn8VGBs=;
-	b=1QvtOdo4etUiFfwlBkhwj1HEIwSQ6qHBu5hOWGXuzaIjeQ6QkGmYCRm6jt/BD5gzUkDR
-	 2heXbdKcI3wOdUeGX+XOxI8av24Hoj/PhjXdRgaNcgYjB6NOqi0LD/BGVw9PcyCh5mDma
-	 Wso/V9YXo9gfeb5DAHUTVTuxfYUoBdxEjvneaVQ4gV9iG8EbNweF192K4ReA//7k6VvH8
-	 YdZk5LHLIYmmOwTpT84KmUMngEsLaJc4XL3mPSTuL7aS7Mm6EOz7So3g+x2onaAEKGCPD
-	 z1hy6mflCMwLmIUojpntWnEOaTQBaxstDBgo/1kSarCABPvDEDPnBRkFaK5TnQWD4sA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ2nbK9L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FC3606A6A6;
-	Mon,  7 Dec 2026 14:17:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ2nbK9L
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796653041;
-	b=mkfD40Q00jR45g6y2A43fvuzxSNX1QGJ78n6p1ExDLsQ/c9sflwDXX6Byjci2jAknxtT
-	 3WxL6UUY3ypv6kxGr8J7KL4/JsaFH6H8sOGY1dQTcOOQr9NRDQRt30nMw3SBa9y90qTFj
-	 +a79NB/imnB7V+IJ6m6KXOxhC/iNx1lx+s83FW7pV0gwIGFlXfC5Uaq7TPjrzYQE6yMRP
-	 vQJioKkWcZK0b//vu5lNiFa77q1hBPK9vspuXZloVP1uBWGZfQ+AYAuFxKmoce/P/Tc6V
-	 Tp3Heut/Rft+ybOROYvHeEAxdCnWv1Mw89nqw9DwrpmWLL70y9jqrgQhTFfI6UDrLrQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796653041;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jkRa7Bvjkmg1ltPUJY2+zfaSDJfvggdQ9cu+Jn8VGBs=;
-	b=jqV5/a9lXiINAcsEmTUc9nXoXACAK2xscaG26iz/mgLCXWIBv6h+EIVZELpAF27RWSOB
-	 Wrcxd3mjkiEE9t7/a81wrZCRrY5/qXxZDqlgSfZCM/AGzk5Xd9xv721l6uxHlfmVJFbav
-	 mhv8aPF4jmvgk16I2ajCbGxalLoDlBCGcKWR+vryp1oBjINVlOfjGn+5inQ7Ey8VY+uPw
-	 FoQDYnYLgY7RV7NfEEVymbDVEaa8Sgc1bKsn4QS2i/iV+aIQJqi4/1cqYt3ArKv5+wT+Q
-	 vZmtTeGrQ0sTVBenGlfcnpYa+kmItBhFhEL09KsxeUGjG/Vxrc4Ru+05ZjjsJf/LkVA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796653061;
+	b=nf3gF3TorOHQdsdKLpjGzw16rIjWbqKRxB9ZUoBaiRGoo376wYKFRfXxRq2Eh5i+ygHy
+	 BOXSIDj4AHmb202OKf6b1qaPTqeSnLkMYg9iIMFNseADFcTlPUMYm8wrlpnBqgq2MsaJ6
+	 Vj9CihWESLpSqvLnpp4hRBANw2/V1vZndb6YE4bnnTzZllxfCSW9HazVTii4W1np0eyfy
+	 QnyxxAxFS83Hw5ak2Hqt5UdzDrT4e72stDvujpZM/I4ra/yBlptGSGN1FHQju4y1Zk8I/
+	 QE8ztM+iPjq35OY9p345s9Q5WiMGGSpyzHAk/l9FM5YVcm8LXm2hC3wiSlXi55nKlng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
+	b=DAcFmlu3plrU/syQfHKX61K5SoXta7PncCtJlFQ0Ax1C5aNvCqhs9kRr65CuwfQAole2
+	 fYzOc09bnNeTDpF14m8IS/AjNZfJhNwlELVVEKZ7uUV+n5T8m48ifmuABI1nRqDGTR8rf
+	 gjmuQ+eqfW0HL0DtkzjvSfnMK3Wbsp3FYg3uUAAPlBQqOAadtnuytC7NMI4IvSKwpfoCo
+	 T90YM1kG4KntcHGGAd111i6bDyFsxQ3STFzEwWmQ9bfPlU1VV0nSJeqnL/JAzTQmDyXHY
+	 kKiyPrtSXm+lVrivF0u36mKOPy8H9sKiRWLsimMxU/gUHWY1Pdfvga9cEWcIAJ3CPYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="qNH/r7Ba";
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EB1A21F00A1D;
-	Mon,  7 Dec 2026 14:17:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653041;
-	bh=jkRa7Bvjkmg1ltPUJY2+zfaSDJfvggdQ9cu+Jn8VGBs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NZ2nbK9Lyzerv1uZKKn7unr615OjkzZhTkCDjqlNZn4nC+DB0EY1oOUtkq4wwzipZ
-	 12LDXWKzsfS3xKJ0Fhmc6NfZRhK6dCGw7j2HcksmbTR7zaZAKFDLCpikVTyDPbwC1F
-	 8IgPCsqf55AL7Hi5MhYa3kFJ5BrfJJBmTJpOyGND+FbYL8UXB7VUBKGV4Gz0Cmv/cO
-	 CIxEHWLWiKoW2v6dQD3jx9mFDchxBel6rWzzgAMhCltgW6BLG/1KCFtRskZwmJhK3q
-	 O96sEMz6CD9S5MNqyHzufLIj/6SDyeap5ZRbHLQki6TR4kCyIqSaD6DjsaI1SDT0NF
-	 s7GOE07XBu5Kg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4210150D86;
-	Mon,  7 Dec 2026 14:17:19 +0000 (UTC)
-From: Aurelie Fontaine via B4 Relay <devnull+aurelie.fontaine.tdk.com@kernel.org>
-Date: Mon, 07 Dec 2026 15:17:13 +0100
-Subject: [PATCH 5/6] Documentation: ABI: testing: add ICT-1531x sysfs
- attribute for magnetic reset
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440E8606A324
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:17:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440E8606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=qNH/r7Ba
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so721061e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:17:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796653059; x=1797257859; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
+        b=qNH/r7Ba+nYifHCcz3wVzxpRV7Dvvuwvw0ALm8XJ2k5j/H1h3tlfTVRDbgu0kOx693
+         D3GxACvoeTO/w1N8m+mQlra4jo7T/I/0w5XPh7ReA8k8M7D/UlSLf29qDu9m6J5EfbQx
+         wGoUnT0saRKONBbjAvCcGB8EhkfvcyoRutF9WjQTeOA7hMy7el+Zro/GWtB1qKs+kfu7
+         cM2y80d4sdg/WBmZh1/NsMGZZteOwIYbkpn/2w379dttjJQ2DVwXdXS6cyCEXnwecIGz
+         TOldyxM25L9+dDxz30hiATdxZ6lwLFj+p5PWAmM92ZFU9FelK/obv32eHtNkFfiz+dGC
+         gZ/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653059; x=1797257859;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
+        b=x+NSmeDmlz+biMpeMN5vb1FgcZp+BW47twmhSq0J/JmxroPlvYioN3Q+gMQyjGUnl4
+         obpKhASXmDjMrXPNMKLr6IZhndCpFSmWRuEFHnCZG3LB8jHJVuDgQIQPMvwUQK7Tl8Wf
+         SWD0Yo5j62Av1zpagOzRIpp9naRlEqB4lYQ5u22cd+Be0+TT8CBgdeYrCBqH83KHnXc4
+         88q6qsICC3thk+m9og+7FkY90t25aDpPXMOCV0NCxwU4x6p4uZJ0M3BFesEI0sscr1Xd
+         A9xRJHN/JOXymZMRS+1LLh/2Na4WB9ae648aOzyHz69qEx/SmxFqFz7++hirsu3za5sS
+         jCWA==
+X-Forwarded-Encrypted: i=1; AL+hErEwtrSWLeTDWApJov6mQJQwKTFAd2CNKdUZ2u+Q/2eGu/Hq8LeS3sfzwqGVYkcRnKC1KOXcNK2QwULo7b4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHfE23XwyYa4LzJ4UncI1iIScKUWPec/xWLYvkgaFklDStXh/g
+	RzexsTWIWczmY+o3jmLLhA7Yh62HxiNt4FuAarRkPOxm0CrhPKEHhnMJD6VhfBsxyUU=
+X-Gm-Gg: AZFdTZdll82rTrHYcyDOG34n037FFNE34O85CthTwCDkmHMzl8rxjN5dlfHFDiOk87K
+	onP4KD3VIPfhiPBJHvvASGmhMLudTITwL9DgghR8UDmIKSBpcxxFZSTiDQgGkqOizkCtIicim0f
+	3YvmqownHUbCvgHlHHdfAUb4N/17MlLYI305uT5uARmW2EWCl7E+9xwC5yCsdbpJyHQCJrQhh4K
+	2S2R+jsF6dIK00LSV5I+1KlU+eZFRxi+9vd/6V9THjil4ClDKgikkMK3oL/TlbiZUPqon6AOf+z
+	qDsNrHjstezFJ+VOsQ/pSoay8HQfse2UnA1rwb44ismH3Ok8MYU8OcOaV71uOyWxjrJ6t1Gqo1u
+	fF2fvi8oQ0Yzed1U4o233Hg5NReqMIGUdk+9WwZtKL8364HMa9EsLZJdE4xLIV3qFT0x3yhNvSL
+	wvydQAM/lqlGhmz1iJd/t+aPqxbOmXydA4pRWBrls0fBczMdO00+Dx2ixOr650d/CrScju9atij
+	cPdwb9S1n4gwnlOoZft+mj1C4v4Q2oqJc26ozStuSl8uQ/YAw4khKAKmjqe9xGR34zcXgYosfwc
+	9K9Q3KEPddP+xkifoy8Q8WtoCAqSqBg7qlyi
+X-Received: by 2002:ac2:4bc4:0:b0:5bf:f39f:cfc1 with SMTP id 2adb3069b0e04-5c386188d30mr2750844e87.31.1796653059255;
+        Mon, 07 Dec 2026 06:17:39 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb97sm37233281fa.35.2026.12.07.06.17.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:17:38 -0800 (PST)
+Date: Mon, 7 Dec 2026 15:17:33 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axa9Zw07B2rlh06m@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,62 +111,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
-References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
-In-Reply-To: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Aurelie Fontaine <aurelie.fontaine@tdk.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796653037; l=1131;
- i=aurelie.fontaine@tdk.com; s=20261207; h=from:subject:message-id;
- bh=PacuGLByeEVxHvtfFSkmBpg1LhVZUbtfi9U08+rSddI=;
- b=FTIhC7S7tmsMlEjBoGSXfFtbBc/e8KSYnT6mu0MJgBt2tENY4eM4YUBTjN1ThJ+yBRmBcRot0
- NaYWHhb/oNlDwAad+2F9Wjad0YHHcbKkMsnBHrRUvZs/f7inqr9Lzpq
-X-Developer-Key: i=aurelie.fontaine@tdk.com; a=ed25519;
- pk=pv0WyxZm5hYkO8AL1UtIgOYL7E6rg8MOBfqHD+5ItyM=
-X-Endpoint-Received: by B4 Relay for aurelie.fontaine@tdk.com/20261207 with
- auth_id=1776
-X-Original-From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
-Reply-To: aurelie.fontaine@tdk.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 
-From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>>> >> +  # A layout of an evidence object that one vendor defines, given by the
+>>> >> +  # device's family.
+>>> >> +  evidence-vendor-format: extension
+>>> >
+>>> >I find this 'standard' 'vendor' distinction confusing. Is this an
+>>> >artifact of the compilation process?
+>>> >
+>>> >This would be more usable if there was one enum but both this yaml and
+>>> >the driver yaml can contribute values to it. If we made an 'extendable
+>>> >enum' then the values could be full 64 bit ID numbers with the tree
+>>> >coding so that the extension works the same way as a op and record?
+>>> >
+>>> >Though I'm a bit nervous about what happens if something in a driver
+>>> >turns into a standard. It would be nice to be able to make the
+>>> >driver's ID promoted to a global ID without changing the ID. That
+>>> >sounds like something the generator could learn to do later I guess.
+>>> 
+>>> I see your point. Bit if we have 64bit enum value what included the
+>>> family id, we still have per-family namespace of enum values. Hard to
+>>> "promote to global id". We would have to have one range of enum values,
+>>> some of which would be driver, some global. How exactly you see this
+>>> happening?
+>>
+>>I would just do the dumb simple thing, if we put something in a driver
+>>and realise later it was really global, then have some syntax like
+>>
+>>  xx:
+>>    - new_global = 0x1212342345
+>
+>Ugh, hate this... Will try to figure something else up.
 
-Add file documenting the TDK Invensense ICT-1531x non-standard api
-named magnetic_reset to trigger a magnetic reset of the sensor.
+I was thinking about this:
 
-Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
----
- Documentation/ABI/testing/sysfs-bus-iio-ict1531x | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Say we have extendable enum values, where child adds values prefixed by
+it's family prefix. It is a bit confusing to see such in userspace, as
+the parent values do not have any prefix. So should we add the family id
+prefixes to *all* enum values according to where it is defined?
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-iio-ict1531x b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-new file mode 100644
-index 000000000000..d70d15d5e365
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
-@@ -0,0 +1,11 @@
-+What:		/sys/bus/iio/devices/iio:deviceX/magnetic_reset
-+KernelVersion:	6.18
-+Contact:	linux-iio@vger.kernel.org
-+Description:
-+		Magnetometer power mode. Setting this attribute will set the
-+		requested power mode to trigger a magnetic reset of the TMR
-+		sensor with a pulsed current.
-+		This mode should be used to get the output data which is
-+		within the datasheet's characteristics at power on and
-+		if FSR is exceeded. This mode should not be set over
-+		+/-1.2 mT in-situ environmental magnetic field.
-\ No newline at end of file
+Also, regarding promotion. How likely is that some vendor-specific thing
+(format, etc) is going to get promoted to something "generic"? I would
+rather think that instead something new will replace it.
 
--- 
-2.34.1
+I think that 2 fields, evidence-format and evidence-vendor-format give
+to the user very clear distinction about what it reads:
+1) evidence-format X -> generic format
+2) evidence-vendor-format A -> vendor/provider specific format
+In unlikely scenario that vendor format A is going to be promoted to
+something generic, X is going to be introduced and both evidence-format
+and evidence-vendor-format can be passed alongside each other? That
+would maintain backwards compatibility.
 
+I would rather like to avoid oddities like mixed enums and promotion.
 
+Makes sense?
+
+[..]
