@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627954;
-	b=FuWbetU2+7aV4rK55vDjdKsxUW0EXgOyrCUExfh54dEhsqv9QYhI6QsEIY779YsKhZxl
-	 DZggz21D46c39lplo2m45e16P/t7pVeqPKZYD9oQO1uvnBO+6sC3t8lfnpB2o3dbid2KA
-	 F/NqGs83de3I8OYOQsAiI8JKZjmmeXy6jNgXn+3yJD7i7tcdMQnmgcOeaOwf4wVYXwPhK
-	 x4YPeTJ0IgfeocabSR8uLNgnEHWdudlWH/BiLQR6+ckGAeHHNt+frbH9nyPTxQwXMhGsf
-	 fZjUeXqMrQtLO5aP3a4I7wxUxHpIOrGOTmqbi4V/dUXdYZG1k2iU0tDfxuDW5x+9fGw==
+	t=1796627990;
+	b=hWju++/Di7Mygp5n7M7wCdY0mGq/npPDtcyEqSBi2pVbPY3L5NaQFP49SibsozmlxlBe
+	 JWQH02QXrzQDm/0yyG/Zl0FqTXGJer1yBjg2zmrE8cx9Plvi5f6F+7qINaTSjJ3/EvXdl
+	 ORneVRvjuRNR8F6WZi0eumCm6mios/CzpqSs2ULQLiAKjeV5wWKYZJEtl+HTwF54xkz1a
+	 Bk7hyae0i9a6NjTIgddcxEzRIJkDc6Nm9/nSH198Vvl/WsxOLKPo2EjmjOaDWt31hfxRC
+	 4wu67eKeI9uZX3IS9F9vOSHjqOuJONW26I8iLxQMPFFODamoBERrMBQ/qYDA+WANNqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627954;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mRSaOJDs9IdP6OrxVACstriVL5K8Zm16omInYTK1aN4=;
-	b=ZWmwOKRV+41LhGzMb7YLYrEIiQuEXKjH64seftjPDwXrWiWWrKzqLh53KMxQxmE6mNLh
-	 6fdzv6NqIa0DZbQeExYaX5OwHv8ACJfrDor1atZWy0Mm1lPA/uaMdwMXQHu8Tr+tzWlvA
-	 doMj+UYXnCmsbWxrpXemJdGmZEGe5Ys5w0bTflLAuJwLcAWAVzYXIRhwCl0lYKqHUlytB
-	 dn7Ewfzk28SZ4Vthbg6rEJR5Rqlqd4um6XeY8P+K0G9uKKup74Me4+jNNP7X2Pe9dOq9E
-	 zh+f1XwDAHPYc8zSsJxdSjcpBtgAmpF00LmmXnfRy9hCWlFaTBzx9ULfW8rOf2SLKyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627990;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=+VZ4QDgDBbelHDcZ0PO02BMGSNX3+w2ZOIWPiP0cj+w=;
+	b=BSv8ZAuwPZUTxn1ovCvnuVj6O6BaNhZT/8EcQ1Ya7tegSWmqGxtG1ROw9lz3QfZla3QU
+	 Tyan9oGPAsLbVMkMqkSNUgqArjPCilkV26P02HsSMsLxIVZ9BNYPsBb28LZF8JdRQYO47
+	 H6ho2nMhlHkeG2A8EYclW5awF87IlF28Mj/Azd9m2qcJu7D4JYNoyXFTiT7ZifEE2Za6f
+	 hzzeuKih5zpUIpaF8NTOSSYkK0NwoxHxP5t3joGNsHnk2a+3uhPy6iJU1jT09UCAKQqJu
+	 qM455CJlUD7jPmkj+h5kZXOG6Ni2tO+B/xh+JTTYngWctJkY3t1taERnz6QsHQxnEmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIyAjzdM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=WSS2jXKz;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CC8606A31D;
-	Mon,  7 Dec 2026 07:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23F7606A31D;
+	Mon,  7 Dec 2026 07:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIyAjzdM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6F61F00936;
-	Mon,  7 Dec 2026 07:19:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796627954;
-	bh=mRSaOJDs9IdP6OrxVACstriVL5K8Zm16omInYTK1aN4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kIyAjzdMqWg2dl1kUuUPUArhp3Ukk9DT8wZdzSDdg1/2xLWAAj5C33YpCiYLW7/f3
-	 iv1U2B7qdYO4hpxwc+ycRpvvzfFQWebI5no9e+PT7cJ/YnbQVWwLQ4EZG1jQkFWCZ2
-	 SXfPUMg56PMYdZzWpBZo6KodE1d1nj2+pTVkwvG+nMnpsBQ3ZOZeCfr8qgsSD/NoUT
-	 XTU0/BFEZBPNOJ8JI9+KaMTLBwTcRDhr6P3HvRoj0/FnUyJf8enV/wRzxn6F4kaoLn
-	 UxKenpRDnrx5ySizy5vFZctW8NNuNiEkMBy+ehttks3qYXN2AFgZxTdfygKrjeKzoC
-	 EMzmgpM7n/Qug==
-Message-ID: <99c3b96a-e7f5-43a7-a682-49c16459a957@kernel.org>
-Date: Mon, 7 Dec 2026 08:19:10 +0100
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=WSS2jXKz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796627987;
+	bh=+VZ4QDgDBbelHDcZ0PO02BMGSNX3+w2ZOIWPiP0cj+w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WSS2jXKzDLVMlhbgnByLtryRyt9z5ck1iwCePASJsLvjHIyx+OYH5dq/u4c2SbBxX
+	 HEAofEZIJ9o85lezDSCC2VL76DWFNycovae5fMr1ps5v8qEDTyMqiOr+4V/FmWyaP+
+	 sq6BTahe4/z4Hcu93FEeye++hJbaRvVSzcBpgMVsoltakMQHzwMWvuS5l3nJgTkkOv
+	 I/SOpS4bx173kJdPCq0MgxyMlPTYxeMXVkvGLL5WwyxsDdsF8ln1dEtsSgjHGg1DDv
+	 WENOw4siG0ORGhW63W1XYjN5t1pkxjW6yZ5XphTMnREucV0tZ+U3TvflZbM+fRhvUh
+	 6+pYxcpSPwwMg==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B530660349;
+	Mon,  7 Dec 2026 15:19:46 +0800 (AWST)
+Message-ID: <333503127ea31e23726731aebaf4f06540c835a3.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v10 2/2] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>, joel@jms.id.au
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	ryan_chen@aspeedtech.com, billy_tsai@aspeedtech.com,
+ tan.siewert@9elements.com, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-aspeed@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, 	openbmc@lists.ozlabs.org, andrew@lunn.ch
+Date: Mon, 07 Dec 2026 17:49:46 +1030
+In-Reply-To: <20261029231339.9497-3-prasanth.padarthi10@gmail.com>
+References: <20261029231339.9497-1-prasanth.padarthi10@gmail.com>
+	 <20261029231339.9497-3-prasanth.padarthi10@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,93 +71,253 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] devfreq: qcom: bwmon: Reduce zone1 threshold count to
- 3
-To: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207061041.2195621-1-pushpendra.singh@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261207061041.2195621-1-pushpendra.singh@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 07:10, Pushpendra Singh wrote:
-> Reduce zone1_thres_count from 16 to 3 to allow BWMON to lower the bus
-> vote after three sampling windows instead of waiting for 16. With the
-> current sampling interval, 16 windows correspond to roughly 64 ms,
-> which delays downscaling and keeps the bus at a higher vote longer than
-> necessary for workloads with rapidly changing bandwidth requirements.
-> 
-> Power and performance were evaluated on SC8480XP (Glymur) using a
-> v7.3-rc5 based kernel, comparing zone1_thres_count values of 16 and 3.
-> with the following results::
-> 
-> Usecase                         zone1_cnt=16    zone1_cnt=3       Delta
-> YouTube streaming (power)       4126.49 mW      3991.30 mW      -3.28%
-> Google Meet audio (power)       3058.79 mW      2929.73 mW      -4.22%
-> Speedometer 3.1(perf)           25.8            26.5            +2.7%
-> Geekbench 6.5 ST(perf)          3907            3905            -0.1%
-> Geekbench 6.5 MT(perf)          18636           18680           +0.2%
-> 
-> The reduced threshold therefore allows BWMON to react sooner to falling
-> bandwidth demand, providing measurable power savings in the tested
-> workloads without a meaningful performance regression.
-> 
-> Signed-off-by: Pushpendra Singh <pushpendra.singh@oss.qualcomm.com>
-> 
+Hi Prasanth,
 
-Missing changelog separator ---.
+On Fri, 2026-10-30 at 04:43 +0530, Prasanth Kumar Padarthi wrote:
+> Add the device tree for the ASRock Rack B650D4U BMC, based on the
+> ASPEED AST2600 SoC.
+>=20
+> Describe the BMC memory, SPI NOR flash layout, UART5 console, GPIO
+> line names, graphics memory, and the EEPROM on I2C7. Use the EEPROM
+> as the NVMEM provider for the MAC0 address and configure MAC0 with
+> an RTL8211F PHY in RGMII-ID mode.
+>=20
+> Enable both ADC engines with 2.5 V internal references and expose
+> the sixteen channels through an IIO-to-hwmon bridge for board
+> voltage monitoring.
+>=20
+> Retain the SoC's serial4 alias for UART5 and select it as stdout,
+> without adding a second serial alias for the same UART.
 
-> Changes in v5:
-> - Update the commit message to specify the target used for validation.
-> - Link to v4:
->   https://lore.kernel.org/all/4edb20e7-d0fe-4963-a20a-e5acbaf13f63@oss.qualcomm.com/
-> 
-Best regards,
-Krzysztof
+Firstly, apologies for providing this feedback when you're already at
+v10, however:
+
+All of what you've written above describes in prose what the patch
+describes in devicetree.
+
+Please rather give an overview of the platform and its use-cases. What
+makes it interesting? What's motivating you to upstream support for it?
+The answers to those questions are much more valuable as they are not
+explained by the devicetree. If there are interesting links to
+marketing material for the platform, then please provide them as Link:
+tags in the trailer.
+
+Andrew
+
+>=20
+> Reviewed-by: Andrew Lunn <andrew@lunn.ch> # MAC0 and MDIO nodes only
+> Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> ---
+> Changes in v10:
+> - Use the inherited serial4/UART5 alias instead of duplicating it as seri=
+al0.
+> - Consolidate root nodes and fix peripheral/ADC property ordering.
+> - Keep ADC settings and MAC0/MDIO semantics unchanged.
+> Changes in v9: enable ADC0/ADC1 and add the ordered IIO-to-hwmon bridge.
+> Earlier history and testing limitations: see the cover letter.
+> Previous series:
+> https://lore.kernel.org/all/20261027034911.99482-1-prasanth.padarthi10@gm=
+ail.com/
+>=20
+> =C2=A0arch/arm/boot/dts/aspeed/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 1 +
+> =C2=A0.../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts=C2=A0 | 169 ++++++++++=
+++++++++
+> =C2=A02 files changed, 170 insertions(+)
+> =C2=A0create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d=
+4u.dts
+>=20
+> diff --git a/arch/arm/boot/dts/aspeed/Makefile b/arch/arm/boot/dts/aspeed=
+/Makefile
+> index 6874b621d..fcb94e62c 100644
+> --- a/arch/arm/boot/dts/aspeed/Makefile
+> +++ b/arch/arm/boot/dts/aspeed/Makefile
+> @@ -10,6 +10,7 @@ dtb-$(CONFIG_ARCH_ASPEED) +=3D \
+> =C2=A0	aspeed-bmc-ampere-mtmitchell.dtb \
+> =C2=A0	aspeed-bmc-arm-stardragon4800-rep2.dtb \
+> =C2=A0	aspeed-bmc-asrock-altrad8.dtb \
+> +	aspeed-bmc-asrock-b650d4u.dtb \
+> =C2=A0	aspeed-bmc-asrock-e3c246d4i.dtb \
+> =C2=A0	aspeed-bmc-asrock-e3c256d4i.dtb \
+> =C2=A0	aspeed-bmc-asrock-paul-ipmi-card.dtb \
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts b/arc=
+h/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+> new file mode 100644
+> index 000000000..522c4d53e
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+> @@ -0,0 +1,169 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/dts-v1/;
+> +
+> +#include "aspeed-g6.dtsi"
+> +
+> +/ {
+> +	compatible =3D "asrock,b650d4u-bmc", "aspeed,ast2600";
+> +	model =3D "ASRock Rack B650D4U BMC";
+> +
+> +	chosen {
+> +		stdout-path =3D "serial4:115200n8";
+> +	};
+> +
+> +	iio-hwmon {
+> +		compatible =3D "iio-hwmon";
+> +		io-channels =3D <&adc0 0>, <&adc0 1>, <&adc0 2>, <&adc0 3>,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <&adc0 4>, <&adc0 5>, <&adc0 6>, <&adc=
+0 7>,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <&adc1 0>, <&adc1 1>, <&adc1 2>, <&adc=
+1 3>,
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <&adc1 4>, <&adc1 5>, <&adc1 6>, <&adc=
+1 7>;
+> +	};
+> +
+> +	memory@80000000 {
+> +		device_type =3D "memory";
+> +		reg =3D <0x80000000 0x20000000>;
+> +	};
+> +
+> +	reserved-memory {
+> +		ranges;
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <1>;
+> +
+> +		gfx_memory: framebuffer {
+> +			compatible =3D "shared-dma-pool";
+> +			alignment =3D <0x01000000>;
+> +			reusable;
+> +			size =3D <0x01000000>;
+> +		};
+> +	};
+> +};
+> +
+> +&adc0 {
+> +	pinctrl-0 =3D <&pinctrl_adc0_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc1_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc2_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc3_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc4_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc5_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc6_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc7_default>;
+> +	pinctrl-names =3D "default";
+> +	aspeed,int-vref-microvolt =3D <2500000>;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&adc1 {
+> +	pinctrl-0 =3D <&pinctrl_adc8_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc9_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc10_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc11_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc12_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc13_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc14_default>,
+> +		=C2=A0=C2=A0=C2=A0 <&pinctrl_adc15_default>;
+> +	pinctrl-names =3D "default";
+> +	aspeed,int-vref-microvolt =3D <2500000>;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&fmc {
+> +	status =3D "okay";
+> +
+> +	flash@0 {
+> +		compatible =3D "jedec,spi-nor";
+> +		reg =3D <0>;
+> +		label =3D "bmc";
+> +		spi-max-frequency =3D <50000000>;
+> +		spi-rx-bus-width =3D <4>;
+> +		m25p,fast-read;
+> +
+> +		status =3D "okay";
+> +
+> +#include "openbmc-flash-layout-64.dtsi"
+> +	};
+> +};
+> +
+> +&gfx {
+> +	memory-region =3D <&gfx_memory>;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&gpio0 {
+> +	gpio-line-names =3D
+> +		/* A0-A7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* B0-B7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* C0-C7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* D0-D7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* E0-E7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* F0-F7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* G0-G7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* H0-H7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* I0-I7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* J0-J7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* K0-K7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* L0-L7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* M0-M7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* N0-N7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* O0-O7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* P0-P7 */=C2=A0=C2=A0=C2=A0=C2=A0 "button-reset-n", "control-reset-n=
+",
+> +				"button-power-n", "control-power-n",
+> +				"button-nmi-n", "control-nmi-n",
+> +				"", "",
+> +		/* Q0-Q7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* R0-R7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* S0-S7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* T0-T7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* U0-U7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* V0-V7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* W0-W7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* X0-X7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* Y0-Y7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "",
+> +		/* Z0-Z7 */=C2=A0=C2=A0=C2=A0=C2=A0 "", "", "", "", "", "", "", "";
+> +};
+> +
+> +&i2c7 {
+> +	status =3D "okay";
+> +
+> +	eeprom@57 {
+> +		compatible =3D "atmel,24c128";
+> +		reg =3D <0x57>;
+> +		pagesize =3D <16>;
+> +
+> +		nvmem-layout {
+> +			compatible =3D "fixed-layout";
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <1>;
+> +
+> +			eth0_macaddress: macaddress@3f80 {
+> +				reg =3D <0x3f80 6>;
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&mac0 {
+> +	nvmem-cells =3D <&eth0_macaddress>;
+> +	nvmem-cell-names =3D "mac-address";
+> +	phy-handle =3D <&ethphy0>;
+> +	phy-mode =3D "rgmii-id";
+> +	pinctrl-0 =3D <&pinctrl_rgmii1_default>;
+> +	pinctrl-names =3D "default";
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&mdio0 {
+> +	status =3D "okay";
+> +
+> +	ethphy0: ethernet-phy@0 {
+> +		compatible =3D "ethernet-phy-ieee802.3-c22";
+> +		reg =3D <0>;
+> +	};
+> +};
+> +
+> +&uart5 {
+> +	status =3D "okay";
+> +};
