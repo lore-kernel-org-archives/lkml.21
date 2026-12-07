@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656449;
-	b=O6EOuLwND1/D1hLICe4L2f40NLDSzSZKiJLdny4AtEENJPVSQtf0bQWwWWmXDIzdvToz
-	 36UE63G5WnNnDFBu4OFdrvxJR/amJohjnN8UeJVfpbw+SCg3nEccRlnYjxhyatH9HWz4g
-	 HAuDyMyqfbE9N1mXj1DhkHdc74f+We5dKGJPdOvg2CSxkkiD63Cq5xk4BIkrre0j2WebV
-	 72MiPYKn0emlUhgj7Wugsf7OlhLr/w/kAO+79djmAP4g9s8lyv09a05bQtgcj8IFozY9E
-	 6zzQmj0wpEANnUpKV6rJd+XkI+OI3ICpSZG0f7aC4uxx9z7owVchdYlFlbDJoPJHTCw==
+	t=1796656452;
+	b=MWx8c43Gq8KipveWPesQ9KeTjMfe3Vf0nsvJqM8LFf2CzI73GCyO9TtGXLm6j6PPdCDK
+	 nqhHWY0ayo8GlocoSzYPjgwzIwe18Tu+y6qaFfU42lR/H6d+RhwVdBh8raImyluICmEt5
+	 MDPRBhMH28stqKXe3L3RUROjDj+oL+Ylq8CdRxJ132vrof1wHhL95pzlBLra+8wyEucPG
+	 unG+y28/Z9Hxh/2Ka4kzxzXpyhWUa7Zg2aUxqlT0Hh1EZ05sRN4w4OG0pA2zG5m7ZEbfa
+	 2vcN4vmTv8R+p+2T9VEr19f83MHi/rC0A2By3FkrH8Lz2TduHomrga2omProOfUtaVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OdFY541Hbqycq7tPizkWQhSMLJLnbo0EUWCVk5Q8ahM=;
-	b=dGowylQ9MurNKJp16SN1HhxnYkFM26v5Be51DN2e+Pg1cOwJjLMa7IFEd5vSSNzWMGy9
-	 0qc/ld4tK9q48YLLLQQeaz0DUmBzHxrLjCnBDRcBMwVjp2+vLRGyTT3Sh+8NtkwQVMYcJ
-	 KsZXZ5nGal+lGbBWwT/hEd36yN4ZIplPMVCL68494jX7MNzR9LJ4r1JSPro8KepKL0mHL
-	 YHEIHrGCgn/51BO3FXAdInd9CfI2AxaLVB7l007ZuYX2mnK+VUDK7F+mk5JyS2bt+HppS
-	 HfeY+lbOr/VdR6XAXvD2xNxCA/2XRtT6bAKMI5Lkmh61IT2fg4LJXaywd532jaQCdxQ==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x1/KE0rWyxyLs9LPZOvLBEiKI8kzOKc0G1N0cOOpu70=;
+	b=Q67c+mSHKB1qrXc10oSZD/XcFxLmefdJBqxPcW151FEywMASQ7Wo7qREYdihCFyMb9Xd
+	 p/tH+tkC5jrEZrz7trBCOZnhbeIKNO8mc4fIcjAOps1M3H5sN4fN7KKLVn+FjDo/diZUe
+	 u1GbUd3bpwgKLMYewpm4sXI0YTXFvro/AGd2QtkCwYi23VSlG5vCkUWk/9DYN4KJLto0L
+	 qndWR9+4PkVOeAcLpouccHlmHeYeID0XYnocpgoe+2Vi9XT1dkKvUTzNy5uuD9xkf0xf6
+	 AKpV0QJxCtTXgm6a08+M4Qi82CwnuMi1bl85IuvW2tCACme5vsMMeChV90bICjNIFJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNIqUwvh;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=06iH5TI1;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7E9606A68E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD7E9606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BA3606A33A
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:14:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32BA3606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNIqUwvh
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so6238626eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:14:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=06iH5TI1
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386c71feeeaso4396397eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:14:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796656447; x=1797261247; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OdFY541Hbqycq7tPizkWQhSMLJLnbo0EUWCVk5Q8ahM=;
-        b=BNIqUwvhILQPiAnxI52OW6eecBaIGvLuxgAM5QhV2cl9bC+VKEWGbcQ7KPWLp40mbD
-         zjLvdkliVMnyIAJcrX239UZ4q0kXojbhPJNHuEYVjigbgIf+Gvuc5Rf4+Uj/XtEXGM+7
-         LtrTMw8i+hnYKB4YdPfM45QPIfTlKsERaWBS25HtWckkymk50dHaPR3DiU2VcY+3qO6n
-         ZvaXoPF1XlSW9klQUbl3tRTgkE1qGgumNJ/q/JCFFuQKk/rpoRXp2akyDpOKJIM9bXxn
-         p2vYAP38/obarjuHUflpbrw5G7VvGfTkP7cILVbelcN+jj920Yey2XVhJn83qblu+faD
-         nDEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796656447; x=1797261247;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796656450; x=1797261250; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OdFY541Hbqycq7tPizkWQhSMLJLnbo0EUWCVk5Q8ahM=;
-        b=kBzLmVu70K79665cnpFhjsN1DoYnBd4x9q3yfvRpNhVuKLZOJ70XXABdsE9C5pCMw+
-         iAd5ITpi6T9efQJuTV+lMY21vj83uVQhuS0ajsL/ZDMln5d2j5ehwBOTcwZwMbFwjsy4
-         wK2Q/yX9CoYRYuFqw06a4HUmnUBrnDMra/OxuvXmvJDgDSDDVTjmB9S5WVsolDAn3Irv
-         Gn9K5ptrkDiX0nu/0ARlEVZPMIjCaQSqPsL6k3lwbwXwH2Cz00E9O+JsnlGgaqw4Biy2
-         8bA67wz5tY2eCF20meT64UpKBa2l+jDzZ72yteYlGOqJK/r4Un1cIkS9YGduIUoOzyf9
-         a3uQ==
-X-Gm-Message-State: AB4q+uHNWKupw9URCvMQOKthZrDcLeb/zBbNhYg59eFPUvE6lCIr7k02
-	/PPWOl3+qbY5LiEM1upnVyyyQJUd3dOZlcSIENiEvPNCAM5TFWExG8PCBTFkpw==
-X-Gm-Gg: AZFdTZfUuH3L5CHZjz7r7hEaoid0Bm6EQbciWjIDyAUzi4cQ9A9GDEbSvRPFmUugWOH
-	W0efYxdeelsaGtYI8gogp44mWEkyyjCEUJzc39m6B5MRM2FofNMagi0OzJMG9bX2BNa+/De3bKb
-	760RbgXR4bEVzsHYhlIJbU5bTsYFRHOa+OVnatIp08GRD/xRNzpA9ZzkJ85NwMZQoQ9xpE3F9GB
-	pUloKAZlgloxfCZbEf39sq4FyXbwJ9kvEvYqICvY0u8mQkybqY1fWXdVd9EnPCfTQojEFMTYudW
-	1fJlBSMzxAADoJgpDgEYrduoyrbjz/0g+J2gitkqbK9VlNP6KVCunoNtsjERXD2iSx5HdHs35Op
-	zah/4Lv3Alo50kVfHHEv+7jaPxU1/FI2B2UoC+Qwp+SZeDz5dWHXZ0onsKxVYv8Jhqqi3U1yzQL
-	wvuCLMUpTQ9SY3tjdOpcQnVWwp0B8IvKq/Bb4Dg92SBOP9wsvesOgV6MS7uiZCkfTzAG323WGQv
-	a4wUGY1OgWAKEYkDRe8wmv5J/qTE+4l9AUPQL51R/a3fXQybFtzT1FSeMT+F7ubz6A1YSMJrnbM
-	n0pOi2LuZgbeUt4buAjtAZcJBU7t4xxHTnVhmrqfHoVjf/ukPsLI6GwU3LYDBSRpQHV/m2jLS7U
-	Xqa2sf+ZXiAhM
-X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-387520d057dmr16328822eec.13.1796656446764;
-        Mon, 07 Dec 2026 07:14:06 -0800 (PST)
+        bh=x1/KE0rWyxyLs9LPZOvLBEiKI8kzOKc0G1N0cOOpu70=;
+        b=06iH5TI13hNisp8WW92a8Dj3r4M9W4RQYTUegIjJ9E1/DFx8FNBfJvU7ymbdykn+KX
+         x10dPGnIfX4utGDJoi1sX6nB3/rKgjY1oXLjtwSGHRbDfteTVTTv08b28cCcVOieTX5l
+         yY74xl9/65by68bb0pG7gNQ/Jf+E1j/mSVNwah00eGfVJ4eRqr+BIlGKDbK5ChCs6ywZ
+         lk1tB0DpdDhNHh5MIHqxsZf9zVFGm4J3aEbNlCUzuYpMoNjAwhmPhv39Yb3ZboDUOAQU
+         6N/yniJpjiFLqFcghXjUuY37pOmEjZIoZGr9/ocEVRDa8kpSoWUznlpWXGjVp0wHZ/hx
+         xyJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796656450; x=1797261250;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x1/KE0rWyxyLs9LPZOvLBEiKI8kzOKc0G1N0cOOpu70=;
+        b=SkK9t468JbPHZSP7H2bKgxpxvNDLpdCsp8bennWiwaOlSbOa7VmAeGovu77Ov5o45w
+         DgllGR3OEBl18EYDvHbW5yvVp67V4EQWiF5ROkrw9sNtE45sBLlv3gDELcB+4dlLsUnr
+         wEVYCqKPzOciFFrKlmtBe2YSeWUyqtksQcB3BIOjWpnDnlRhBI0RJx4kFprPMII5Fm8E
+         T6vWkilqk0cuyltQHXCszrGPF0HChXjKtToBKbKc8aCMbIRbsSN/kFWDPjnl7h6HAv1D
+         F/skO7lZXSIwhTKXYOMe1/deYQRMfmz1Vqnbtk+HwVNBAsuS93mvISPpbixRZDB1w1cj
+         n3ZQ==
+X-Gm-Message-State: AB4q+uHoslWMQ3mUQTxxtQn6u6/hLUWVBSdwD4FFLZZDIH3O9msGsDHI
+	QD1agg54qhw+Abbew0apToqVYUyLZtMfbXy3rdJ9cvuzfDFnsSWDwNTzLak/2g==
+X-Gm-Gg: AZFdTZe5d34HZEnDLxfOi6pAVglWjXhJpR33rXFUIy6qhQNNTHO9FaBjqAak/E/Y7cj
+	Zgc6ylNoR6fMgTGHFiK4OF6PyBF4bFw7hM8m6vhBLpEQtjyyoZrx1KT653v25uFBcDz/Tei/4gd
+	nrjUziXgifG3u+jz6jDJ8F1o0k6DnMI1aiy2Y6Vud+L1rYC3NPpnIEqADPzP3rWNJakKOVM+WIz
+	4ps3jillBvf9QYYlwM2UJFT5n5FwAk01Gqh8xhM4v+KoEvlMNwSi5bo1f742MjpPYIqCFyYJR1v
+	zF0MwlxE56kJqJgPU8X2r2EXfv5kpu44Uts4lxhaneMEVLTI4ykN6iP8pBqcFPyrh+CXTDP3CUk
+	zYhn75Iiz1C57maOoRH5e681lEx5HT5i8/aGRoqAp9CiasvjfzCT53LkRxbGrhu+nbgqzdzn+W9
+	ddOQlZ+pSvmYWeVKxaREDzoFtu0cxqdGcx2RPnOKmZYKdqWrnk1x6JM+RnN+r4OIh8gUcdB8Mey
+	A8NTw8jOXkMN4HdzJ1uH9mEA64fRaZLZSyI38YIKQB7E5Cd5rPCfRoDnMOvSRRVwToq44jOQwqs
+	mlXRAmZqw61e2f09Em8pk48wcWqaP1h4IILu8gtPxL+lAfPnVaPoTeMcc7N+dVRggIa/NBfBNBi
+	ZbDs1u/4r3/CC
+X-Received: by 2002:a05:693c:60d4:b0:387:43db:4d9 with SMTP id 5a478bee46e88-38752174126mr12519927eec.16.1796656449823;
+        Mon, 07 Dec 2026 07:14:09 -0800 (PST)
 Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm45372297eec.23.2026.12.07.07.14.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm42847567eec.20.2026.12.07.07.14.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:14:06 -0800 (PST)
+        Mon, 07 Dec 2026 07:14:09 -0800 (PST)
 From: Lai Jiangshan <jiangshanlai@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Lai Jiangshan <jiangshan.ljs@antgroup.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Mike Rapoport <rppt@kernel.org>,
-	Peter Xu <peterx@redhat.com>
-Subject: [PATCH 0/2] userfaultfd: use one wait queue for faulting tasks
-Date: Mon,  7 Dec 2026 23:13:58 +0800
-Message-Id: <20261207151400.91251-1-jiangshanlai@gmail.com>
+	Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org
+Subject: [PATCH 1/2] userfaultfd: remove the unused waken flag
+Date: Mon,  7 Dec 2026 23:13:59 +0800
+Message-Id: <20261207151400.91251-2-jiangshanlai@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261207151400.91251-1-jiangshanlai@gmail.com>
+References: <20261207151400.91251-1-jiangshanlai@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,33 +105,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-Reading a page-fault message moves its wait entry from the unread queue
-to a second wait queue. If it is the only waiter, a concurrent waker
-can see both queues empty during the move. The wake path uses a sequence
-counter to detect this and retry.
+Commit f9bf352224d7 ("userfaultfd: simplify fault handling") removed
+the loop that checked waken to decide whether to sleep again.
+handle_userfault() now schedules at most once and returns VM_FAULT_RETRY
+so the caller can recheck the fault.
 
-The first patch removes the waken flag. Its last reader went away in
-f9bf352224d7 ("userfaultfd: simplify fault handling").
+That left only the initialization and the store in the wake function.
+Remove the flag, both stores and the comment about ordering the store
+before the wakeup.
 
-The second patch keeps each fault on one wait queue until it is woken
-or withdrawn. A separate list tracks unread messages under the same
-lock. A reader takes the oldest message off that list and leaves the
-wait entry in place. This preserves FIFO delivery and lets the wake path
-check a single queue without refile_seq.
+Cc: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+---
+ mm/userfaultfd.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Lai Jiangshan (2):
-  userfaultfd: remove the unused waken flag
-  userfaultfd: keep unread faults on a separate list
-
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-
- Documentation/admin-guide/mm/userfaultfd.rst |   2 +-
- include/linux/userfaultfd_k.h                |  14 +-
- mm/userfaultfd.c                             | 250 ++++---------------
- 3 files changed, 52 insertions(+), 214 deletions(-)
-
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 65f7399e79b6..086eb9f75481 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -2435,7 +2435,6 @@ struct userfaultfd_wait_queue {
+ 	struct uffd_msg msg;
+ 	wait_queue_entry_t wq;
+ 	struct userfaultfd_ctx *ctx;
+-	bool waken;
+ };
+ 
+ struct userfaultfd_wake_range {
+@@ -2502,11 +2501,6 @@ static int userfaultfd_wake_function(wait_queue_entry_t *wq, unsigned mode,
+ 	if (len && (start > uwq->msg.arg.pagefault.address ||
+ 		    start + len <= uwq->msg.arg.pagefault.address))
+ 		goto out;
+-	WRITE_ONCE(uwq->waken, true);
+-	/*
+-	 * The Program-Order guarantees provided by the scheduler
+-	 * ensure uwq->waken is visible before the task is woken.
+-	 */
+ 	ret = wake_up_state(wq->private, mode);
+ 	if (ret) {
+ 		/*
+@@ -2904,7 +2898,6 @@ vm_fault_t handle_userfault(struct vm_fault *vmf, unsigned long reason)
+ 	uwq.msg = userfault_msg(vmf->address, vmf->real_address, vmf->flags,
+ 				reason, ctx->features);
+ 	uwq.ctx = ctx;
+-	uwq.waken = false;
+ 
+ 	blocking_state = userfaultfd_get_blocking_state(vmf->flags);
+ 
 -- 
 2.39.5 (Apple Git-154)
 
