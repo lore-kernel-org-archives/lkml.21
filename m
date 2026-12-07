@@ -1,119 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664335;
-	b=0oifjbYOVZ2InxwyV4ETcrOHbDQxUTrQzyc1wGepjn9wzTf2GTEkg0clBPxDT1E3awZz
-	 77p8Tot6mvvwlAExlHMEZn6UNCm8zuTV3GlrKrVS/KW7uvNrK+BpoeLnbjiazBhpLD80W
-	 mQO2FVPmHKX94kLx2H6H7PlMpAdGI1uE+92noabTt8oBl13N/8BnG3im/+fN9eD7VGPl0
-	 pa2tE3DamKIRmMmWDB8ExKh1HASg2ker9nq8PxnpiiWnkvL6jIVqI+kOh8uJ6vVFokOO5
-	 qHXPqw6AK3fB4u0+Wo9PvnqgReTgprDXnteJuqEgIdpQ1XwI1cSJWscLyMWjOfPTTiQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664335;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=;
-	b=vhaeAd6UdV5yNZAPQ9NxWefZeVx07M2uyeR+AlVReMb3Qxd0c3AxnuTozoPe4TtDoSzD
-	 9IU3/nT6LJd+rzR1rmMEA7+dL9NDjJDoPrBfLeHUXIlt3KUm6jRfQBwgVLmskvPfIC+QI
-	 G/N5u2J+LC6LJl6/U8wrGaIJ1/x8N1ag/e8QabuZun+lcIDcvmhPx7Qf2PzLkCYPT8T6x
-	 20aestBi2Y0jaxGq75JluzQ1UxfEwzJkNHBeoX8dingimyzsdN1avAc5aCx60Q/3nqRm3
-	 fgUJin1w0XSnXmKeNRvShbuVAV+kFhhb5tDMCE+9iuNXo24W0+LfQ/8iD2Bpw/muH/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796664412;
+	b=o4qrkNFLy570UaNeBSrmeGT5ccFUTAWmHTrsm/VY6rBus30769x0/b/+gHrdiTLJrHU/
+	 1fswF+qbwpW4XlOscTHqYZtn/5msctlV5o/GvuJI267pWDYZRqWvnKEj3gAe+3r9Vq3eM
+	 cOcieaqkKRM/XGeru2tMrSum6kRAB5Yz1TomnfwQZqAqDFgEAIY8Z9fpvZUY7nE7FHTIe
+	 pd1uehrGuH6SeJXRh4Kz0aRF1ZsPpEd8wPR9iisQNfOw0in2E6xvfyYWegoIpdwCF9fkH
+	 hMzgZzoeKuup62XuCUpc7O5KELW38bmqW6gIJfVQAU9Q6yNm08xhEwBZiKzCJcBrf0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664412;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q9GqAgbEniq8l6nAf12VtK7yTKh3JnRpUpLoPKBcbWQ=;
+	b=kL5isQ4pqX59riErEKefNgeGMJMmy9om8SZeOMFv2vI8k3LePCZcFbI324FYIJcdPHZm
+	 n1EOdVBT5bl9SGcaRR20OPY1Jp0yD4U6ZSJZQdxr1C+uCgD/G6Nq92zM3sDFFQvVUdy/N
+	 SLU14s3+oa2NbjiBcTK9vGk+NVK6+7tsSAmLlTnwp7u8CcjmDmmMU4+sRiYIenhab2mm5
+	 5PrTHUZdrHOI3q9kbHC3vhThAYuhMKl4pumXZo6tolwW9vqaWM1FTbKW86Z9pQHBgcF4g
+	 ralAP1i7ofjVk9h5HHjhoEgLeCyrcdPQvotNduGUSnj16vhPoGtVr7rTdU80YG7LOAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQyxHfMd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F3C606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F3C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712F5606A330;
+	Mon,  7 Dec 2026 17:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 348F21400141
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:25:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 12:25:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796664334; x=1796750734; bh=TG+LhFY4M3
-	VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=; b=WAv5UZYMew5rcarXk9amim4pS8
-	sTvCNHl2FzQ7FVeuAhf7w20FfdzjlZL1VJcpTnld21q6NB8kHGbs1FdvsEiSczmg
-	Haqhj89Fm2Pz6pY+M1VATqjsaqOmMNhed2bBoR/xUY3zgvwlsiP4i5kt0mvYUy7c
-	ICxNozP6Qx8utw0fte+mviSVDc42YLKHLihS63Vd/H593212DF9nScKzh8PSWdUU
-	X2AkamMSDEdClMqauhSJj4S1eOTp4wWofvBHPAWFeu8mxvTO33JmcrIaJsbuVCu7
-	Ih6W7vl6c4v0M0EKGaBGYMJyI1tKU7fMqyRg/T+rYP0cgwJ+eQhIoMJORyVw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796664334; x=1796750734; bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D
-	/K52aX+c=; b=yZ++Lop3u2vFIClurWjUNtiM3mU/kLaziCoCu8ZlOGL/sFJc6MR
-	6PPKFyZoIjU2aq+ZE/G8gYdv6npVv9ApBDHHWLBFMeuuj8jFQ5AW2vLeP/shgPwM
-	/IgemiE/e9guJn5qPpqb/KQCFzxa9jhAnhnjDYp6uzCILAiNySNUi0cDFpPGaGc0
-	1nUQoLbARjRdzTwuVikqlX7bEW2dmiFrvZ7vE6OwTV5K07XZ7kzslsNGAIf+sD0/
-	9kIT0txudOnXqu1oee5xuzN/pYfWH4Ufhw0C6H9lFw1HzKgTvo78JSpkBifzHMBe
-	MXv6i46A6aSootrBX3f0bDHKtjdLCC++1Og==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796664334; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:PeiTW6lF0iz5BzM6ZbezS6VqPfjFv2D63pvndC2GGcdFYPa
-	YGY9CrWN9i8Ng5xmqR1Ao9ZNoeI/dJJVVCIdH26nL/3k6NEGbPZdxqmVmcK4RzBj
-	tusX+wGLMoxnCarbrpM+qUt22JTLz/3kdoSJeqTyNSPp4u/rcX4wUFLZT1dW09Zg
-	262UKXWyjpmNaVQv1QTMGYe09497ld5w0DQRYBLmp4zTjETzcBEhuX20AdtKmgGU
-	XzdIzL9zziYcmiflTWOVyLCc4w9t3b0R2UzG4d4kkcReCXW3tPcV0oYOphuVVc23
-	aNVLQezMdgEMjC2ndFw+/wMziKdiMJJlqB/wYKA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:wzlDWOvqpnvuFe8pTeyQryq8LaQuSqOgZCxvtqxR1Hg=:6vSfquV0kKW9QoxuMoDAFhvBq11NEvuEx03Q2wdXOeY=;
-X-ME-Sender: <xms:DuwWa6OiYwH0RkqXvF5HZq7jmTvsthU473UkJuWLRKTJ-GgsrdUUOg>
-    <xme:DuwWa4CsN_Ic2hcwGMkBmLm7Ug0CBdNsQnwOctmPYBZPuG36C7ASLX96E_W15kz5W
-    gVzoObs0hTMKYBDPVC33j8Ok1OopZs8Cefz5S1Bx_s8we0IFQtzG-F6>
-X-ME-Received: <xmr:DuwWa3cwPMA5ltrOaDtP0HOaZ4hvZ0HQiztxDxnCINcP1SCYGGRG1Et1jwbzcHIsfJJs90NyN4Tb6yK32KI>
-X-ME-Proxy-Cause: dmFkZTFiUAsdw7DGzg7Yfu1KNi6QtTYh+Sx7Nf3UlItexHv6V+B4ArBUna76pyd4qltSKp
-    95lCro58lB/N9ACz1zGcHrQm1/PHx+e0TZuC4QWCN7uwBxI0VHJCGTAZ+/j+AQmvLQc4Rm
-    /Me9h0aBsiXSkOiFZz7rWoMt6Qs6H9kGKTG32NAkL0Sy0rhpG4/5idInCQqbBAx3FmnLSt
-    /7lTdNU3hDyUsTMrc3ng0+8yqvJ1Ts7uNXrbDKomEIWBX3PIQGiH0vZ9RlSR92fyYFeqMZ
-    i/ObknTJGSPnEwW9K7VpJ2NBFGgrKPZC+VYw8/1DNctA4K9LwcZAEaxgyrJ58IvjUqoet0
-    Nk2/v7gm1tAwgjLN83W2VMIo9CEfny9m6JuUtet6Gg039AMpVaErWTe7SqA6qdVlV52YOo
-    AwMOarKMNRkzPCW/fLI8GGSWaq31LI32cFpwF09wHprGptcvKQEqc3IKJ1RNn7PP7YMz23
-    Jd9Z5+43iVDnTL0/LTCYxfIC+hGRwzzZftBySdex8SoM9sfdZts7+JLjrdOFFGlwCdBjhT
-    Zor0vduBdAucdt7TrMwBiC9ryAtsV7yJpHoSosSbDMsxRhfdP5HXEjefbbyZe6YbUoiLlg
-    SHZuHOIoPCyQBqnoFwaS/ec9IjYwFEvzWMipdpVNsetIqg4XoYvXhTsPLS3A
-X-ME-Proxy: <xmx:DuwWa3OqyEGDj0hGpSFksMOYg7S_wJWYwxCwOOIlBo6CDFf84N0KkA>
-    <xmx:DuwWa3Jz1k_7U3hD0iIKWbDw5kfHKIbwQMIrn9Sx0MqfS2yetk6KGA>
-    <xmx:DuwWa3KR19PTZSwm-YZAtTLNOut-w_DYiMdq2nnJx2emKj3hpRR_CQ>
-    <xmx:DuwWax6qUFPDmXQsCwyHd4hRPuimc6iUUEfYWsE3yavOf5suVR1Vcw>
-    <xmx:DuwWa1ad8K6EKD4FT7rwJqn8IzpE2ls2j-_mfjY8hfrvyE00t45t_FuY>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 12:25:33 -0500 (EST)
-Date: Mon, 7 Dec 2026 09:25:33 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, 
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yedidya Feldblum <yfeldblum@meta.com>
-Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
- ENOMEM
-Message-ID: <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
-References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQyxHfMd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796664411;
+	b=Nbuz0FRyjFhB/W03scFUwTxqvsbKWwAso6fIOThlX03fX+c5AUyLwVBsoPoPfABkE7uF
+	 EVNyoWeCxeXtd77OINWoiTRHwHuefzSW1LWe7MoVPv88x65Wpu6bGwQa2MMLf2XRu1JVS
+	 pJbF79A0WGhxlMjq6fd6H/cCo7HqmU8V2XeW6pbds3e57A8dVm8SX7rdY+EJf/i0C8pSS
+	 05whRjk5ox50W+DGJBdSDj7eY0vE0iWodBQFKs6PttmnQ8pFjLewaDdl/OwXvZB1iZgBH
+	 q/MyJPhq/e5R52To9ZNFN2kvHB8lOTMKYh62cwP6FW4aQGFYnfi2ZCuwTON1i4Cl9Eg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796664411;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q9GqAgbEniq8l6nAf12VtK7yTKh3JnRpUpLoPKBcbWQ=;
+	b=SbEbn1jncxQeDi8iMSASTKcYTDB9jViJHKKuqYu9kV7pabrZ5rpP/LiCj+/Ac9TvRY5y
+	 tmucbqjq+VSC8/phc8cs52tB6nPO2al4SjLFnQOt8EaKTFD88fMDwjeNwicBViKWr0pCJ
+	 qLO+eDZ7ChX3KNGX9MqS3ZDr1yiWom8PtMnEIZ/F6EsE55vqyDW3CSLJ3Tdvdo+U/pp6T
+	 sVaFs47IA7FbnCQm6/9ci0IG83y9v9gY8WL+/1WRT78Q3zt9oeCnt/g+yGxl0i8EOtBts
+	 7J8q6xIA1+kAkqg042vwkhsDn1SyLArEHsIus9U1wdwiOk8P0k8zZP8+O9by9rddMWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F4211F00A04;
+	Mon,  7 Dec 2026 17:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664411;
+	bh=q9GqAgbEniq8l6nAf12VtK7yTKh3JnRpUpLoPKBcbWQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CQyxHfMdGNG+1quEIxex1J0w/ziFBrv0EeEEasQxVNweIsof4D3UCZ9PX5DAGEnCz
+	 FE6Pcn/u/xJNGP9gJdlGE0NUBmaPkDJsK+n1zNpi4cON+gGIMBjTAZR/086E51GC6m
+	 1DpalDmcn8A0RwmakO1JfJW6r+WlvAQ3aymUgiXwpsfSG/MhgBnaHKWwOM70K8/Lwv
+	 hXh49QjOfVH7cP2LLEYEIv16DXAd9gs6IbMwNZqAp11D9tvs0K6/ux5RLc8Nc/w/11
+	 wnAUrzKzW7qQbpgZ4/vmgUECfdqPgOmmA25GiZvwTmziWTRMvHO9WWC1xeJsZTdslD
+	 JQ7t4O7hmR/fQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9226950E58;
+	Mon,  7 Dec 2026 17:26:50 +0000 (UTC)
+From: Austin Schlegel via B4 Relay <devnull+schlegelas.outlook.com@kernel.org>
+Date: Mon, 07 Dec 2026 12:25:42 -0500
+Subject: [PATCH v4 2/3] serial: tegra: fix TX DMA descriptor use-after-free
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,128 +82,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-serial-tegra-dma-uaf-v4-2-4fdb99d96117@outlook.com>
+References: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
+In-Reply-To: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
+To: Laxman Dewangan <ldewangan@nvidia.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Alan Cox <alan@linux.intel.com>, 
+ Stephen Warren <swarren@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, Austin Schlegel <austin.schlegel@arthrex.com>, 
+ Austin Schlegel <schlegelas@outlook.com>, stable@vger.kernel.org, 
+ Karl Mehltretter <kmehltretter@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796664409; l=3894;
+ i=schlegelas@outlook.com; s=20261001; h=from:subject:message-id;
+ bh=OJBp6aGRbDJfH5MVZi/p9rJ8ec8IQFzrjjhnt49Ap4Q=;
+ b=w2dG9MjLOH+aowfGQXQioqtQhwmSH4+N3oQUuISTfwmvRimPEunbkFLxAqyok+CsMAHuAXW5I
+ a11PivQqbeyBFteHKXss0VOUcuPDEcj7WEueI594xX+2mQ8h+VRS8vm
+X-Developer-Key: i=schlegelas@outlook.com; a=ed25519;
+ pk=ddgmH7VQaSWderjJFy4hDyq+P7hdHupPxQvwnGRBzCs=
+X-Endpoint-Received: by B4 Relay for schlegelas@outlook.com/20261001 with
+ auth_id=1098
+X-Original-From: Austin Schlegel <schlegelas@outlook.com>
+Reply-To: schlegelas@outlook.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 23, 2026 at 10:07:04AM -0800, Juanlu Herrero wrote:
-> Copy fallback can return `-ENOMEM` with an empty freelist even when
-> reusable buffers are queued in the refill ring.
-> 
-> Drain pending returns on an allocation miss and retry once. Drop
-> `alloc_lock` before draining so buffer returns can acquire it.
-> 
-> Link: https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
-> Fixes: bc57c7d36c4c ("io_uring/zcrx: add copy fallback")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Yedidya Feldblum <yfeldblum@meta.com>
-> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> ---
-> Drain queued returns when copy fallback runs out of free buffers.
-> 
-> Testing: premature `-ENOMEM` after reusable returns, 20 liburing trials
-> per arm:
->   7.4-rc1:         20 before, 0 after.
->   7.1.3 backport:  20 before, 0 after.
-> The existing ZCRX suite and regression use loopback `ZCRX_REG_NODEV`.
-> 
-> Regression test:
-> https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
-> ---
->  io_uring/zcrx.c | 39 ++++++++++++++++++++++++++-------------
->  1 file changed, 26 insertions(+), 13 deletions(-)
-> 
-> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-> index 6d7abb1636e7f..35ad924970064 100644
-> --- a/io_uring/zcrx.c
-> +++ b/io_uring/zcrx.c
-> @@ -1517,17 +1517,12 @@ static void zcrx_return_buffers(netmem_ref *netmems, unsigned nr)
->  	}
->  }
->  
-> -static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
-> -			 struct zcrx_ctrl *ctrl)
-> +static void io_zcrx_flush_rq(struct io_zcrx_ifq *zcrx)
->  {
-> -	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
->  	netmem_ref netmems[ZCRX_FLUSH_BATCH];
->  	unsigned total = 0;
->  	unsigned nr;
->  
-> -	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
-> -		return -EINVAL;
-> -
->  	do {
->  		struct zcrx_rq *rq = &zcrx->rq;
->  
-> @@ -1542,7 +1537,17 @@ static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
->  			break;
->  		cond_resched();
->  	} while (nr == ZCRX_FLUSH_BATCH && total < zcrx->rq.nr_entries);
-> +}
-> +
-> +static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
-> +			 struct zcrx_ctrl *ctrl)
-> +{
-> +	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
-> +
-> +	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
-> +		return -EINVAL;
->  
-> +	io_zcrx_flush_rq(zcrx);
->  	return 0;
->  }
->  
-> @@ -1656,20 +1661,28 @@ static struct net_iov *io_alloc_fallback_niov(struct io_zcrx_ifq *ifq)
->  {
->  	struct net_iov *niov = NULL;
->  	unsigned area_idx;
-> +	bool reclaimed = false;
->  
->  	if (!ifq->kern_readable)
->  		return NULL;
->  
-> -	guard(spinlock_bh)(&ifq->alloc_lock);
-> -
-> -	for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
-> -		niov = zcrx_get_free_niov(ifq->areas[area_idx]);
-> -		if (niov) {
-> -			page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
-> -			return niov;
-> +retry:
-> +	scoped_guard(spinlock_bh, &ifq->alloc_lock) {
-> +		for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
-> +			niov = zcrx_get_free_niov(ifq->areas[area_idx]);
-> +			if (niov) {
-> +				page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
-> +				return niov;
-> +			}
->  		}
->  	}
->  
-> +	if (!reclaimed) {
-> +		io_zcrx_flush_rq(ifq);
-> +		reclaimed = true;
-> +		goto retry;
-> +	}
-> +
->  	return NULL;
->  }
->  
-> 
-> ---
-> base-commit: 0659e44ce739ecd856164c75a5325b7959a2921d
-> change-id: 20261120-b4-zcrx-fallback-reclaim-39d7a99f71dd
-> 
-> Best regards,
-> -- 
-> Juanlu Herrero
-> 
+From: Austin Schlegel <schlegelas@outlook.com>
 
-Hi Jens, Pavel,
+tegra_uart_stop_tx() calls dmaengine_terminate_all() and then
+async_tx_ack(tup->tx_dma_desc) on the descriptor that was just
+terminated. With the GPC DMA driver, dmaengine_terminate_all() frees
+the active descriptor immediately, so the ack call that follows
+touches freed memory.
 
-A gentle ping on this patch. Is there any additional testing or info I
-can give to help with the review?
+This is the same use-after-free pattern fixed for the RX path in
+tegra_uart_terminate_rx_dma() ("serial: tegra: fix RX DMA descriptor
+use-after-free"). dmaengine clients must not touch a descriptor once
+dmaengine_terminate_all() has returned.
+
+Move the ack before dmaengine_terminate_all(), while the descriptor
+is still valid.
+
+tegra_uart_flush_buffer() reaches the same freed descriptor by another
+route. It terminates the TX channel but leaves tx_in_progress set to
+TEGRA_UART_TX_DMA, so a later tegra_uart_stop_tx() still sees a DMA
+transfer in flight and acks the descriptor that
+dmaengine_terminate_all() freed. Ack the descriptor before terminating
+there too, and clear tx_in_progress so that nothing touches it
+afterwards. Only clear it for a DMA transfer: a PIO transfer still has
+the THRI interrupt enabled and is finished by the ISR.
+
+Acking before terminating keeps descriptors reusable on APB DMA, which
+only recycles a descriptor once it has been acked.
+
+Found by code inspection while fixing the analogous RX bug and through
+Sashiko automated review (see Link below); not reproduced on hardware,
+since triggering it requires stopping or flushing an in-flight TX DMA
+transfer at the right moment.
+
+The ordering has been wrong since the driver was added; it became a
+use-after-free once serial-tegra could use the GPC DMA driver,
+which frees descriptors on terminate.
+
+Fixes: e9ea096dd225 ("serial: tegra: add serial driver")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/sashiko-outbox-172211@kernel.org/
+Assisted-by: LLM
+Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Austin Schlegel <schlegelas@outlook.com>
+---
+v4:
+ - No code changes.
+ - Added Tested-by from Karl Mehltretter (Tegra210, APB DMA).
+
+v3:
+ - Also fix tegra_uart_flush_buffer(), which terminated the TX channel
+   without clearing tx_in_progress, so a later tegra_uart_stop_tx()
+   acked the freed descriptor (reported by Sashiko review of v2
+   https://lore.kernel.org/all/sashiko-outbox-172211@kernel.org/).
+ - The tegra_uart_tx_dma_complete() race reported in the same review
+   is fixed separately in new patch 3/3.
+
+v2:
+ - Reworded commit: Removed inaccurate flush example
+ - Switched to personal email (v1 sent from austin.schlegel@arthrex.com)
+
+v1: https://lore.kernel.org/all/20261001-tty-linus-v1-2-ecb8576c802d@arthrex.com/
+---
+ drivers/tty/serial/serial-tegra.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/serial/serial-tegra.c b/drivers/tty/serial/serial-tegra.c
+index a23a92cebe0d..c179a09b8fe2 100644
+--- a/drivers/tty/serial/serial-tegra.c
++++ b/drivers/tty/serial/serial-tegra.c
+@@ -639,9 +639,9 @@ static void tegra_uart_stop_tx(struct uart_port *u)
+ 
+ 	dmaengine_pause(tup->tx_dma_chan);
+ 	dmaengine_tx_status(tup->tx_dma_chan, tup->tx_cookie, &state);
++	async_tx_ack(tup->tx_dma_desc);
+ 	dmaengine_terminate_all(tup->tx_dma_chan);
+ 	count = tup->tx_bytes_requested - state.residue;
+-	async_tx_ack(tup->tx_dma_desc);
+ 	uart_xmit_advance(&tup->uport, count);
+ 	tup->tx_in_progress = 0;
+ }
+@@ -1275,8 +1275,14 @@ static void tegra_uart_flush_buffer(struct uart_port *u)
+ 	struct tegra_uart_port *tup = to_tegra_uport(u);
+ 
+ 	tup->tx_bytes = 0;
+-	if (tup->tx_dma_chan)
++	if (tup->tx_dma_chan) {
++		if (tup->tx_in_progress == TEGRA_UART_TX_DMA) {
++			async_tx_ack(tup->tx_dma_desc);
++			tup->tx_in_progress = 0;
++		}
++
+ 		dmaengine_terminate_all(tup->tx_dma_chan);
++	}
+ }
+ 
+ static void tegra_uart_shutdown(struct uart_port *u)
 
 -- 
-Juanlu Herrero
+2.53.0
+
+
