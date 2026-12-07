@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663732;
-	b=pINux2b/jwy14ol2lsCaBkswiXzVMOoTdepB8n9z53DgbVQVfbcKzozATP4PGQ7/QW1k
-	 xX7oK0BezXiUwVt+fCklzKk4ytFhbkh+hIPPQTpUv6TVTvF5tZF5uK5cD20aByJgRuWc0
-	 DzRy7QkwT7VdJ8lfXthFwIBvYlYAEEpvb361BRlAyytvSC98d7qBBeCycDmdWGgkSQ/vX
-	 42AmAF3IUq6q2iS+ZODChPxx9XoVs9k/Box7jlnHf6DCH+cA802x5lZnk5BQ25fGo4VVB
-	 x39OyEDZjTafF200Fv4Ccbdu9aJOwcDGzNj60GNwYw/k8uKvRoLtO9cGs41ObVsrySw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663732;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796663764;
+	b=m00jkJ0h6rF8WheoxRpidkCrYuTNdN0622QXgrq7gNJHvFiHes1lawpLfVtdU3fjhxXv
+	 7SBzF8dTuxTjnmkCrTLStWYZCmeYylSTol4oeXsNznH+OyxSs8IuPlLC/OcjCXU0lgvpI
+	 swgG5xJu4RalaXlsA2D9qBYSkQkt3KXNAZeAW+Gdpad06MlBUTK/VOish7X+OZbFJIvGZ
+	 iv57qWuzKLSFtxfrmVAjTlSvnNYpbu6+L00TgyJXcVBAsi08t7qqJzMUvs/h6VkHSLHiN
+	 FMrUsew53ZndVn4uJTstV9pxGFQDEOE7YwNaVgZcil3bDhTWhpzkAWy3gLsnLHebA5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663764;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
-	b=X7YsJcgG/77iq7vIFIuNDNR2eK590f2WFj7ov+NkwWYxvIVegjSJtQKDOpPz32Md3sPq
-	 Fxra4H04NqUTKxMcs1Uvl81bQW0EYZyqCzak75B+GbEFo5dDg6/v5wZ1+BfOkyUIXuw58
-	 tz93hYL/Hwzu84/0QC/XMnNjHNci1sim1QYQMQTr5gRfNuOQO5Vu1NxsDQYxcxwhYndP8
-	 luhe2F+7S1kPgVwxTKc21pzG0fJ7+LLTTq7wcag6aa7UseWHI4IKfxorQfHx6SFDiqD3M
-	 8RRApyBKHrvBGC0tnpcXGxk+4rpeFym5NdJH/Xt16e4DvU9LKY+UxTAKftCR95Or89Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.unc.edu;
-	spf=pass smtp.mailfrom=cs.unc.edu;
-	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=CBYPLbHF;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
+	b=PHAxa+Fkru7Tli32KWzKfvGy+ufAVtUXjDtoOyyEUsfRM58YIYKMKOFgOkTULO/iC6E6
+	 6mSlumr5a9lLYAOq+MZcCM9RB5WEYot2PnptA8I73LlvjO7Cq9nm+4fmn1uY2EuDNLnSv
+	 eRgDsdxRptgha5gD850W9Ze6Af+kB9uxD2bPU/SEyzNomb+aSSlemrFhFER0y8A+s7j7+
+	 9zI+CdXzzw7Y2SoM2JsSZ7X3aVxoBYerWRx/i1gs5e1pmhImBWI83MqDu95cMm+xJMMcm
+	 m6NF3ne3f4Vlpgy6/z7y1uHzDVp5eJ3UvtOGNhsaHbfysZ3LDYZ4n3vhJm4LmBL7w5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uber.com;
+	spf=fail smtp.mailfrom=uber.com;
+	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=y6MWf7aq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA77F606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA77F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC88606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC88606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=CBYPLbHF
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921e49d62d4so22201826d6.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:15:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=y6MWf7aq
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67df3b1ca06so3644052d50.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:16:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796663763; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W8W/CDlToHkxqAyFWbNSc++mV3Rs+qdcTSeIVrf/uCsyqYHwdpvl3zRzY4IeAgfZU7
+         YMyMZ+1m5UaFwVEsbYRsbU5rtauYZ90MVF7I+NbhMFccaObyPhwPR1AoSmYCutPUn+Xe
+         xQickGiiWGj51IeIoc6Cm06YOVPCV9G4VQj6wiAZE8RIydQKwfVQCsEBmaL1lLqI/SII
+         p+ZG3Zkc5IrARTO1WjVn5j3wB6H1G4HpzZDt1Pbn83USIZu8VpqAHsOFGP68lpMeLq8p
+         vRx3eXJDRy1BqspqrxJ2PP0w8BUKOCOUvItUgnKRg9KggkRdgpwZtyByTmEfeveo4eXC
+         KJ9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
+        fh=KRMHsgl/2FoVZzKnbLlQGoMRpfoQeNUvE1TpK9v23BE=;
+        b=M53SdTmcAiOdmBlnFu+dM2T4jmJgEX6zwv3OXM0+twlit3QYBasE+0ZrbjUoPAYgNC
+         7LWXFkrpd/f5KwB8VV0pzNijWyrPZ7y2C9DgHk1zuvQotlO93FHrN/+RlxLOy8BrD+ul
+         HeHvnWJNYpWonMU6ZW0BGNyAqUKSTZGbqPKbE/zqPQpCTImfJAFrxBMDdqz4AA4g20Mw
+         zU2s7bh1khr2OYy/TLVuAuzRFp03Y6PbvEnwjCSBIFPZEhcUxrZ4SVQn5/3XHApFYso/
+         aUl1EdIsDfp/KcZLzMfnZeUGAUrmvXn7bfk0vRDuUr5PaRZxofl26LXQ+N52PAGARVX+
+         C64w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.unc.edu; s=google; t=1796663730; x=1797268530; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
-        b=CBYPLbHFlO5ccmUoHhzMxFfTHUVp5C5zH5Vq3rACZ5nMwP74j66srFF/mNekuvSGx9
-         U/y1Zmp5eyo52/jUKHxGFaYg3uTvayp6pjSLUq31jG0WQqW50DtDQgILDk4ejkIacvIo
-         ZVl1yikzUfz4Oer2miQSxGVEg73y00UXSpTpzja2E2v0cVYsU5paX88i6Rb7C5oevaPb
-         Y/CakwLgWKjJpEs5h/3DFMmTcVBWCebBrWXMfkpfkAVlxOel8AQUeAj4bhcGBx6+lYb/
-         CctZTIyboc9C29UmOBwQSaDgPPiDqsSmdWQwfV6qTH09mE76NmjQfXtRKcHDifd8iFMF
-         wXpw==
+        d=uber.com; s=google; t=1796663763; x=1797268563; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
+        b=y6MWf7aq02wlQMDDTmYNqJVSFrTPhWCmOmFHW5vGY0zY72TaCvCvCU6QVl0XfEYZX0
+         aO1KbNKgi/3tyjVkbxt5dnStubv0sJmsGOyP/hIRAH3U6svyfG2FBE3rL9bJP9SxmxoF
+         QwjbRDWdBEYoOz9loMRBugaQGZx5SGCp2RsAE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663730; x=1797268530;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
-        b=EG1uEGotbOid680mrlQm9YbUdL6nYrUV7N6fyBVSvBjZZGSZAaGwscG08AUlEGTLXA
-         7UUUNCiKdy4d23YnmJxEfP90Ul9P2GNO64mKBqMzJ+FRJUX7Pn0vpBAreJfp1hPfAc1u
-         ow1VFY/GvnnqaTJoOwgDcuRJmR4F8YY5tRVkwEtFmDZBz6pSHK5zTWJ68uJmvLbLPU/b
-         FV3WfX55l3bt0eUe6pFzfdJSpW3B3IGDQ7/eFPZXqyw76OxK6bCM5fbIdxaL2T7uNFB5
-         pZPJJhjXODq5vP50XE5/So0akkJDGBU7m7Zk7BjBKQV8knqYwvgBjAZzHbikSkljyZaz
-         vsQA==
-X-Forwarded-Encrypted: i=1; AL+hErFCcef5lCEC4zcHcSvg5WQVZk3pbLQ+zaktoFJM5sSs+knLFhE/8r7cUAjc+kzknchgmlmPsZAqDFzz7lk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99VQfyoyS4/Sop3NPV/nnHczAmexfD3QOiA73AOhWygyoYAnSb
-	EqpRN9Nm+HdZ/IFYKfeidwpB1HLkILPQUKh2HYRzLY148RBQ9+TYrv1pd8zdMn/DWg==
-X-Gm-Gg: AZFdTZf517jq3WpaROOyDXBoCNsnRSuw5+iM6q8xwEW0Og6/hSh2GEyoeyyJ4h75g1X
-	zLg/1pQJYvtbUA1hLIfnr092sXLFlgvN3YJID0PaCESxCD1RM5vSXpLq2BvKJX4vcEjZ4e5sxAt
-	1/fmBr/+9qxVtFX7071X7zZ0AtZMPEl2Xzc84pFsqfgIO13maUDh0yoVo/g2Mwq28Yz+QpAqh7F
-	Epso606YI4gE1iMGiIrf9TbbTVw7/Fss9CCf25ckaeALTniC9f1SfCE6AgIEvLnq9+ZCepGtBIq
-	OPjjGWDhtTW9f2UK76ut+79CYj2eEx6xSF07GDBPUIm5FsMeSpd0zrfXADECOWDSFCXjNGYcs1X
-	ow7d4nsQo0hHBUBBt7DnZNloleeN6vW1+wdotT+A3L8a6U1N+ubH2YVq8Gxt7cu3HMeiOH9pOrn
-	MUpf411UJsY+zZ6/GJVFfGY389Oy8wIBjUj/CgaTDctd7F54XFYJWQ4gFFemIuv5VSiI6kzeqvI
-	XoS94flpGQTMGX+5sEaO84ZpcmpDaf1yk4S9Qg46OE5tPEs6HefZU6c76+pvwsFw6jG9ARHsfn6
-	enLm+juqqYvvi9GRgrjLoT9ZVWV8ipvJxlK0TnJN/37NlcRv+DBG3WE3abaYxV+ISWgxUZHMZQ=
-	=
-X-Received: by 2002:a05:620a:880e:b0:949:7497:7c1c with SMTP id af79cd13be357-94a82f1fd13mr1532042785a.60.1796663730446;
-        Mon, 07 Dec 2026 09:15:30 -0800 (PST)
-Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f38b794sm970028985a.6.2026.12.07.09.15.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:15:30 -0800 (PST)
-From: Hengyu Liang <hengyul@cs.unc.edu>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mm/gup: fault in ranges that start at address 0
-Date: Mon,  7 Dec 2026 12:15:26 -0500
-Message-ID: <20261207171526.1621748-1-hengyul@cs.unc.edu>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796663763; x=1797268563;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8j1u6S9NiGSvFxINsUisgOZoCiQbkNHrNrd/GWweZ0Y=;
+        b=hXtcHjr9DxtgSjBcJ2GSP+ijaOdIC1FZL3zJXhzBlZtCbwRl1G7JXwyDrPq4DXIkYw
+         eDJ3Tm5rC0kUCVUzXbjIWyT6lIzzZRN53sarSMZnfae/Vs9x7EcvwzAHJ+TN5wGABBRo
+         X/OgV1JFrR+uasMZkl3zhFgnNYh8i9dNjejnvu45CWGmv1F0iBER4NOSDZ1IlEXBTdKy
+         SkseJd4jT2baCvEGPR52EleyEZv+HiOXTZV03DOxUBF2cqzQudMl5zCu2+VHx9Q3+Itg
+         /QAI95TbJzoaOv8xsRppFxxxghlLizz4m5fTdTAeh0Zqg1OJeeg4Aud67EJzsPTVY1Cq
+         nPbA==
+X-Forwarded-Encrypted: i=1; AL+hErGUbOkOiEU4nzTG6zJJXVodYxUXC04XV8jpXK+2gRnaw7xYr4fyFjfMUJcjwD2kw2k4J4KzMedke3R/5MM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuxS0lgzfO23+8kqf9DYeF066AOtGie82Bf2UPIZG903LyjH+i
+	jttGpg5SOMq+gVNogXYvzMDchv5ScG+VaEDX3fVXcxg8ISi2pYVzkxZhyuldsE0/VIoNsUelLn/
+	FI9SmeLlWEbOkjMm3D2qqQ9y16hKpRBECWba01ukIsA==
+X-Gm-Gg: AZFdTZePrzfGii4nxFG3wM1ALApAq5YbRiwBXG6D+XgJe5GFuCe3WbgDP5MFXaM2qmf
+	pD/ShtpakMlRYzZOhNkx1NDKjaaWh+z30Y3KX9/7GbUAsv5PPwlU1VAGC90JMZ0rSEB5wfMvxDC
+	wVU4uFlcutchKqDMy+b+c0xntDikmASyUbEop/AwTxSp5lClXoAScTnX+gWe0Ua6DD/IlckAvA3
+	X2cp27MyzM1dEn1EnEoLrmtOaf3NU/bCnic+UIeVovpoBxeTZPubVZq08m+B3v/+u1ywdj52Btl
+	oZscfVYl5pAOgPpArvPbAmXJz44eNck1oVWNhV1pLSNVzLKWPzGeG3awGViKx8CZZ141ERVNjAT
+	VWtYGz1CDZKrMmj/S4Mvh1EIqekZRnLeooJV0clmZbzi3pTZ5/55m11azHzmhI9Ubi3r/Bw==
+X-Received: by 2002:a05:690e:4399:b0:679:93e2:2002 with SMTP id
+ 956f58d0204a3-67f724505f3mr3157128d50.80.1796663762637; Mon, 07 Dec 2026
+ 09:16:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,149 +100,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261206190053.3584-1-irogers@google.com> <20261206190053.3584-4-irogers@google.com>
+In-Reply-To: <20261206190053.3584-4-irogers@google.com>
+From: Alireza Haghdoost <haghdoost@uber.com>
+Date: Mon, 7 Dec 2026 09:15:46 -0800
+X-Gm-Features: Aa3M54pWUCKkcqRSlFtvyhxf39LGhP77bJ1xOBersjdo022mNkQH7uEpQlc0MbA
+Message-ID: <CA+w=M=ROmGZGp=xphJx-sb2zbEQdBsjL2au_LgGXDJAPj9ck2g@mail.gmail.com>
+Subject: Re: [PATCH v12 03/12] perf test lazy_load_symbols: Normalize vDSO
+ temp path in report diff
+To: Ian Rogers <irogers@google.com>
+Cc: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
-functions") made the loops of fault_in_readable(), fault_in_writeable()
-and fault_in_safe_writeable() stop when the current address is 0, to
-detect an overflow.
+On Sun, Dec 6, 2026 at 11:00 AM Ian Rogers wrote:
+> When a sample or
+> --children callchain frame hits [vdso], vdso__find_or_create_dso() sets
+> dso__long_name(dso) to a per-invocation mkstemp() path
+> (/tmp/perf-vdso.so-XXXXXX), causing consecutive perf report -vv runs to
+> differ even when both use the eager loader.
 
-However, the loops then do not run at all for a range that starts at
-address 0, and the functions report that nothing was faulted in. As of
-now, a write() from a buffer at address 0 fails with EFAULT when the
-page is mapped but not present yet. Mapping address 0 is uncommon today,
-and usually only root can do it, because of vm.mmap_min_addr.
+Thanks for catching this. I could reproduce it without the patch: in 1
+of 20 recordings of perf test -w thloop, a single sample landed in
+__vdso_time and the eager and lazy reports differed only in the
+/tmp/perf-vdso.so-XXXXXX name.
 
-The issue can be reproduced with this program, run as root:
+One small thing if you respin: I think the function here is
+machine__findnew_vdso(), not vdso__find_or_create_dso().
 
-    #include <fcntl.h>
-    #include <stdio.h>
-    #include <sys/mman.h>
-    #include <unistd.h>
-
-    int main(void)
-    {
-            int fd = open("file", O_WRONLY | O_CREAT, 0644);
-
-            mmap(NULL, 4096, PROT_READ | PROT_WRITE,
-                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
-            printf("%zd\n", write(fd, NULL, 7));
-            return 0;
-    }
-
-Before commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
-functions"), the result is:
-
-    7
-
-After that commit, the result is:
-
-    -1
-
-With this patch, the result is the same as before that commit.
-
-This patch computes the page-aligned end of the range first, 0 if the
-range reaches the top of the address space, and runs the loops until the
-current address reaches it, like before that commit.
-
-Fixes: a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx() functions")
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
----
-v2:
-- Compute the end of the range before the loops instead of stopping at
-  address 0, and drop the old comments (David Hildenbrand).
-- Say that mapping address 0 is uncommon and usually needs root
-  (David Hildenbrand).
-- Drop Cc stable.
-
-v1: https://lore.kernel.org/all/20261125173202.3636133-1-hengyul@cs.unc.edu/
-
- mm/gup.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
-
-diff --git a/mm/gup.c b/mm/gup.c
-index 7605da0e06d8..f9af6034248f 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -2075,16 +2075,20 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- size_t fault_in_writeable(char __user *uaddr, size_t size)
- {
- 	const unsigned long start = (unsigned long)uaddr;
--	const unsigned long end = start + size;
--	unsigned long cur;
-+	unsigned long end, cur;
- 
- 	if (unlikely(size == 0))
- 		return 0;
- 	if (!user_write_access_begin(uaddr, size))
- 		return size;
- 
--	/* Stop once we overflow to 0. */
--	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
-+	/* Page-aligned end of the range, 0 if it reaches the top. */
-+	if (check_add_overflow(start, size, &end))
-+		end = 0;
-+	else
-+		end = PAGE_ALIGN(end);
-+
-+	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
- 		unsafe_put_user(0, (char __user *)cur, out);
- out:
- 	user_write_access_end();
-@@ -2144,17 +2148,21 @@ EXPORT_SYMBOL(fault_in_subpage_writeable);
- size_t fault_in_safe_writeable(const char __user *uaddr, size_t size)
- {
- 	const unsigned long start = (unsigned long)uaddr;
--	const unsigned long end = start + size;
--	unsigned long cur;
-+	unsigned long end, cur;
- 	struct mm_struct *mm = current->mm;
- 	bool unlocked = false;
- 
- 	if (unlikely(size == 0))
- 		return 0;
- 
-+	/* Page-aligned end of the range, 0 if it reaches the top. */
-+	if (check_add_overflow(start, size, &end))
-+		end = 0;
-+	else
-+		end = PAGE_ALIGN(end);
-+
- 	mmap_read_lock(mm);
--	/* Stop once we overflow to 0. */
--	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
-+	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
- 		if (fixup_user_fault(mm, cur, FAULT_FLAG_WRITE, &unlocked))
- 			break;
- 	mmap_read_unlock(mm);
-@@ -2176,8 +2184,7 @@ EXPORT_SYMBOL(fault_in_safe_writeable);
- size_t fault_in_readable(const char __user *uaddr, size_t size)
- {
- 	const unsigned long start = (unsigned long)uaddr;
--	const unsigned long end = start + size;
--	unsigned long cur;
-+	unsigned long end, cur;
- 	volatile char c;
- 
- 	if (unlikely(size == 0))
-@@ -2185,8 +2192,13 @@ size_t fault_in_readable(const char __user *uaddr, size_t size)
- 	if (!user_read_access_begin(uaddr, size))
- 		return size;
- 
--	/* Stop once we overflow to 0. */
--	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
-+	/* Page-aligned end of the range, 0 if it reaches the top. */
-+	if (check_add_overflow(start, size, &end))
-+		end = 0;
-+	else
-+		end = PAGE_ALIGN(end);
-+
-+	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
- 		unsafe_get_user(c, (const char __user *)cur, out);
- out:
- 	user_read_access_end();
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.53.0
-
+Reviewed-by: Alireza Haghdoost <haghdoost@uber.com>
