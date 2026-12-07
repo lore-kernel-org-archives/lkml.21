@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682691;
-	b=BjH7ipbirLilVjt0XQsLceIcm5wGRdr8al4XG7ijFRuK+r/ekgJsHj4zhgDa0xaK1Aj/
-	 ip1QTaIrJFcVmffK2nbiV0CsaKrxip9H2xdjkomHbGuIXfKwCq1hd72gC6UMHccyT1lxE
-	 7j/SxpTvjc5JBjjDCqwGDkQx69etVo3ZalCjUsXSe6TrvHaxeaPQOUfM+ilS046lsGbVZ
-	 zhODwJAZhKHkIIeSEOIp4f2b0/4AToRl2bT/VDCOm50X2M45nMoqwaPOuiJUU5Y6EuKJ4
-	 yYSWF67FyEsTrCy8wqapuqKLNbzAVf0Uwbk+mWlTFbbVXWdJjYz+kxXBTpjVq/9m0Hg==
+	t=1796682695;
+	b=z9waH/i+hsPhD2VmvSLLiCaFhJgFNLcfZrBSVKvKd4kwGFgtP+XbOpMrrEMPO5vjjPYP
+	 Ng8eVacAG/XGggIhpcMs4MsFnnmQUg4t8RQlWzBI4cdHo/nbJqZhYCXL9gnyYNKEJR3LS
+	 r07m7HtbqIeeP1GymefToo0rI+z72eFm1xeFOFa18bhIzCjX/+odvvm/uPLL+kM/NPJek
+	 FMER+p7O29z18Z1FuOov1Nb8b+5WxjQV8A4uwWBJT3MWpxWGLmFfOFXrYCxrLPxGspLiT
+	 Qe7vXHngi7Bp1E1QuDr/pSK59wwd+F2vNeCiKj9Iv6PYFsPTUjoDqS3/4OToOa8BWqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682695;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=h1dMrqNbl9jJ5gRk3u/E8Mpw9YnwIVJabRE0e1izRjI=;
-	b=i1gqzRcARgNrqxvvtKCA4Dh9crCTQalFwLT3ADDZpLkjpgcXkR5L0XO0cXfPPc3WLMl4
-	 b3e07LHh9JUL1DkCt0pvJgsJO7fWaaon7DHeE6ypWpaYKAxcQHsfKeK9Gb8ng61DBC1yD
-	 rTFdbeVlJK7W63UuY1tToJEgtH40Up+VVWRrqUh1FNr30UKip8hTXouKC7X4JSL/WXhyw
-	 qBl6EeUeo3weORoaJx9YXylu5y6sg/BK5ffBgqQI13C8nBdGskPKTY78kBa3nVmb9oU/i
-	 LSijo0j+2DAvi+yCiOhsXYpwYxbHMbaOQyU+BTVEAIBSk9G50zoAwe18qG9EmStoJOA==
+	bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
+	b=vG12JA4H3TzTTGeTqfMWFLO9obZr67bQ3LCIMruVXplU3fMMyTK6gJa/XJOE1LIqguVd
+	 dbmHtpta+ohq4MqNwmu2nvPiYOyKVVMR90dN8VmuvS4D1d7TSgSRztQ0MjAQdjUJMSAAF
+	 sdfyk51cd4rpmdr3+GRpoXZZuvW7H/Fd9fhQVanq7LTN3F7RUUNi/hkvpOb5aUrDhLDCF
+	 o4mK4aO9q280zy6qH7Sl0Fk/GzBkZxR8yYNu7+z5nxKk3lvF52PLuV0dvG3wrUevPukwZ
+	 DHByWfkQrPQWiPV1AC4orzVY9QFeTes60LPyKB8Nc8EPCor2j0I4OtJHp0PyVznY1XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T53Ut0e2;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH75SHXJ;
 	arc=none smtp.remote-ip=209.85.216.72
 Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC04606A68E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC04606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701AE606A33F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 701AE606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T53Ut0e2
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3aed37745bcso218035a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:31:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH75SHXJ
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b63224f15cso2962674a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:31:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796682688; x=1797287488; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796682694; x=1797287494; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h1dMrqNbl9jJ5gRk3u/E8Mpw9YnwIVJabRE0e1izRjI=;
-        b=T53Ut0e2FNuXODAxRXCkHjJ72j8fBaZG3c3rv6j3V9C8qvl89UIZGSiB/7Gpl0yaKG
-         aExAKAiPm18OpOU2OJRjmN61wwL75V1ilBRD6wHCLBLfuSY+4n48ZWmUXbB3JOoYWR4k
-         IlkL/+BJEfKMUgiWI1GwARWb14fkQvPbXvMPmLsaZfEIIwDA8YkxzTgpy1XZ8XaNODmg
-         jBqhG3E2K2/Is38UH3vP+UNnMJNwnz0WtNp9KvFGQjRghqiz+kijc22vGJ4jZC0bE+tC
-         M0tbNpp1S4hr6/T4tlK4EMgR4UMm+nh6has1BFJRjV/EkPCnU4T4LvUk6Sh1YMB+qTWl
-         5kBw==
+        bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
+        b=lH75SHXJRbsDtxZjbtM7c6nqmkMXApJ1pqZYHNbsyG4kuDNUaOmWH8XvMqN99qThMh
+         lAZOX5wbc0WomnRCdAb3qj2J9EYbHlT5oRdS2BMzGl5F/aR6eGZeivIOCmETsi8hbySm
+         pZTd8Q5DX944MYuwC592Ar5HgihIDyXu/65qqYyI/0odfWb0BjK3Wb0kDG6FGHAapcvH
+         EX4HoqSF1yVmRhCJPudlc3SpoupSYwvV0oaWcpWQWWt6Gf8q1kOtsrDCdIsfzwF/UeyE
+         0RDnmrc3wa9//A2GUNOln9ec1lSd96pZT9ur0PO6qwPLXODAptvc4GAXdEOxbAr8sKyA
+         57Aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682688; x=1797287488;
+        d=1e100.net; s=20260707; t=1796682694; x=1797287494;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h1dMrqNbl9jJ5gRk3u/E8Mpw9YnwIVJabRE0e1izRjI=;
-        b=Mc5hmO/z3KQhUqcDrADPrF3rK/c/lbAUM7rRg4ZShb8V4jXBjZR53AhgW6rggGpvAe
-         rY7bpiNW6sgs6tLqOKLTxWDuMYz8FeN8Hb674Du3zmUoMaZGuCF/4qJA5OqyKd4INe+Y
-         FwyHf3BpZrsFxI+Dh4G+N73ioHNDMfZNF3JwhcbmmxoxPK+vMxK8cd1UrBWwCZa0FDF6
-         xAW/lyuMTn/s6yQEXX09Hmexp5sGDZi2TvCVr5+SzwU/xhIoLOogER/YXxrGm/7CnavA
-         kBBGBY+Jt0sIbMZYhU8r5wUlqC2vLkJHHdmPvAThkx9mxwY+PKsZXpxDwokNFDwROfZm
-         QJsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEM+mEhKOdbfY6CezSqourJcQ7/DbO6Pnb7+JveLaYwVHO8jNEge7pLb2EYokiifcZ+MFvuIY0wb21j5c8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENz+/lU6VAoIys3xlTB67IFzSsmU+gRzi0AEhxGGsacjKEYkQX
-	f6LBL+533Dhv7h1Ushc0UvbTLa+LhCHmnSxVYUng4Dp8eJx/ahB1PpZxVHehyVCE4h7hmvrUD38
-	kFr419g==
-X-Received: from pjbsw7.prod.google.com ([2002:a17:90b:2c87:b0:3ab:1bc3:c7e6])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2691:b0:3b1:bd6d:fcc2
- with SMTP id 98e67ed59e1d1-3b84bd8c32dmr487893a91.40.1796682687796; Mon, 07
- Dec 2026 14:31:27 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:55 -0800
-In-Reply-To: <20261030212112.2598640-1-seanjc@google.com>
+        bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
+        b=W3/ycOqztWRsykxlQjU5prMFRYocjuObKIODh4JLiYWbLJgjqtb6vrKPB8zv3XSamA
+         0O6dbjNSQJdsD3uj0gbYR83UJ4EyNJQsq5tTwv0k9XZ6FaOhOKROpVUGekwLxYs1rJfz
+         QWwGHZ4JlicH8PJg7s9jSioq6S5Sqb8OZKTRxJSSGte5lM1Z3/ATOG8UzfcgMQ/tVcAj
+         qyHtiqAnGpQeCHcMJu5AlWeOIuOg6byFPumM2LaTjMrPVyHPU17w3cXKIxzwtXPmbmx5
+         /iVJiR7QeTwD7NYSX5dr3UpgWpM2Kq7ZxfdT3rOVecmnr2HrTxk7ecBYIwbNkWEdwDbn
+         rlCQ==
+X-Forwarded-Encrypted: i=1; AL+hErGCvRc0eoTEVDTGFUXQZD8/u3czQKMQ7I21MhWzdM1UVWJ4Q/lre4EiQbyO4PzLjOpnhk0Bad60O+wtVKE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPQ7pn0rC4H/gL1fzLhQDjShKJ3AAsuKaTokEaxit7vqjLfwyW
+	GD7VkJaIQLeVsYMm9IgYCB+tElK3ei/jzVIuhKy1qXdAGGosDZTAFwjUG9dGYPmls624e88BFAD
+	Em7Un0g==
+X-Received: from pjne2.prod.google.com ([2002:a17:90a:8182:b0:3a5:f1d:43a6])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2f84:b0:3b0:9e42:b67c
+ with SMTP id 98e67ed59e1d1-3b5e069b2b6mr11777828a91.61.1796682693682; Mon, 07
+ Dec 2026 14:31:33 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:57 -0800
+In-Reply-To: <20261028081658.1228484-1-binbin.wu@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,79 +79,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261030212112.2598640-1-seanjc@google.com>
+References: <20261028081658.1228484-1-binbin.wu@linux.intel.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668134346.59863.17112697910076118086.b4-ty@b4>
-Subject: Re: [PATCH v4 00/23] KVM: Fix+harden against bad uaccess using dying VM
+Message-ID: <179668144171.60654.5032182419150192690.b4-ty@b4>
+Subject: Re: [PATCH v6 0/4] KVM: TDX: Validate directly configurable CPUID bits
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jim Mattson <jmattson@google.com>, 
-	James Houghton <jthoughton@google.com>, Chris Mason <mason@kernel.org>
+To: Sean Christopherson <seanjc@google.com>, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+	Binbin Wu <binbin.wu@linux.intel.com>
+Cc: pbonzini@redhat.com, dave.hansen@linux.intel.com, 
+	andrew.cooper3@citrix.com, nik.borisov@suse.com, kas@kernel.org, 
+	rick.p.edgecombe@intel.com, xiaoyao.li@intel.com, chao.gao@intel.com, 
+	tony.lindgren@linux.intel.com, kishen.maloor@intel.com, dedekind1@gmail.com
 Content-Type: text/plain; charset="utf-8"
 
-On Fri, 30 Oct 2026 14:20:48 -0700, Sean Christopherson wrote:
-> Stupid SMM.  Patches 1-3 need to go to 7.4, everything else can and should wait.
+On Wed, 28 Oct 2026 16:16:53 +0800, Binbin Wu wrote:
+> This is a quick respin of the TDX CPUID validation series (v5 [1]) to
+> address Rick's changelog comments [2] and to rebase on top of Sean's TDX
+> CPUID fixes series [3], which this series depends on.  Also, patch 4 now
+> ignores the index for non-indexed CPUID functions when looking up the
+> allowlist, as userspace isn't required to zero it.
 > 
-> Fix a class of bugs (limited to nested VMX, as far as we know) where KVM can
-> corrupt an unrelated process' memory if KVM (attempts to) write to guest memory
-> during VM destruction.  Because current->mm usually isn't kvm->mm when a VM is
-> dying, e.g. because the associated kvm->mm process has already exited, writing
-> to what KVM thinks is guest memory will corrupt the current address space if
-> the associated userspace address happens to be writable in the victim.
+> I think this version is in good shape.  If there are no further concerns,
+> I'd appreciate it if this could be considered for queueing.
 > 
 > [...]
 
-Applied to kvm-x86 uaccess (the first three commits are already in Linus tree,
-typing a comment was easier than dropping them from b4).
+Applied to kvm-x86 vmx, thanks!
 
-[01/23] KVM: Reject user accesses to guest memory if current->mm != kvm->mm
-        https://github.com/kvm-x86/linux/commit/2520694e6048
-[02/23] KVM: nVMX: Don't force a full nested VM-Exit when destroying a vCPU
-        https://github.com/kvm-x86/linux/commit/99872af7b904
-[03/23] KVM: PPC: Flush/zap all memslots on kvm_arch_flush_shadow_all()
-        https://github.com/kvm-x86/linux/commit/93862ef1afdd
-[04/23] KVM: x86: Drop dead check on an existing memslot not having any pages
-        https://github.com/kvm-x86/linux/commit/f6e60ed623a2
-[05/23] KVM: WARN and error out if memslot update encounters existing slot with no pages
-        https://github.com/kvm-x86/linux/commit/5c1403b61eac
-[06/23] KVM: x86: Unmap VMAs for KVM-internal memslots when the memslot is freed
-        https://github.com/kvm-x86/linux/commit/9eeadce672f6
-[07/23] KVM: x86: Delete non-SMM internal memslot if creating SMM memslot fails
-        https://github.com/kvm-x86/linux/commit/478245fbbe15
-[08/23] KVM: x86: Process all address spaces when deleting internal memslot
-        https://github.com/kvm-x86/linux/commit/f1bef10c8192
-[09/23] KVM: x86: Re-queue APICv update request if inhibiting APIC access page fails
-        https://github.com/kvm-x86/linux/commit/8074840c5bb2
-[10/23] KVM: x86: Map a separate VMA for each address space for internal memslots
-        https://github.com/kvm-x86/linux/commit/79d5b8f636aa
-[11/23] KVM: Disallow setting memslots when the VM is being destroyed
-        https://github.com/kvm-x86/linux/commit/83e8d26455db
-[12/23] KVM: Destroy memslots immediately after mmu_notifiers are unregistered
-        https://github.com/kvm-x86/linux/commit/70659bd090ec
-[13/23] KVM: WARN if KVM attempts to do guest-related uaccess with "wrong" process
-        https://github.com/kvm-x86/linux/commit/cb34a4065053
-[14/23] KVM: WARN and reject guest-based uaccess if VM is dying
-        https://github.com/kvm-x86/linux/commit/c1e21d31667c
-[15/23] KVM: Pre-check uaccesses in KVM's APIs to read/write guest memory
-        https://github.com/kvm-x86/linux/commit/9f585edcc052
-[16/23] KVM: VMX: Explicility free vmcs01, not the current VMCS, in vCPU free paths
-        https://github.com/kvm-x86/linux/commit/59853c162463
-[17/23] KVM: nVMX: Don't explicitly VMCLEAR+free() vmcs01's shadow VMCS when freeing vCPU
-        https://github.com/kvm-x86/linux/commit/f936614805cb
-[18/23] KVM: nVMX: Cancel the nested VMX Preemption Timer's hrtimer in free_nested()
-        https://github.com/kvm-x86/linux/commit/5059b273b1f6
-[19/23] KVM: Add lockdep-only APIs to query and assert that a vCPU is unreachable
-        https://github.com/kvm-x86/linux/commit/ff641b735732
-[20/23] KVM: VMX: Explicitly remove dying vCPUs from the PI wakeup list
-        https://github.com/kvm-x86/linux/commit/b043ddba9d76
-[21/23] KVM: nVMX: Don't switch to vmcs01 when freeing a vCPU
-        https://github.com/kvm-x86/linux/commit/d1ad844b2ef5
-[22/23] KVM: nVMX: Don't load+put the vCPU when freeing nested state for a dying vCPU
-        https://github.com/kvm-x86/linux/commit/197d0019b2da
-[23/23] KVM: x86: Rename __x86_set_memory_region() => x86_set_internal_memslot()
-        https://github.com/kvm-x86/linux/commit/26efe7b31b60
+[1/4] KVM: TDX: Track configurable CPUID bits allowed by KVM
+      https://github.com/kvm-x86/linux/commit/9bfd44e712a1
+[2/4] KVM: TDX: Add CORE_CAPABILITIES to the allowlist
+      https://github.com/kvm-x86/linux/commit/55bab3ad2ff0
+[3/4] KVM: TDX: Report only KVM-allowed CPUID bits in KVM_TDX_CAPABILITIES
+      https://github.com/kvm-x86/linux/commit/388881d55050
+[4/4] KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM
+      https://github.com/kvm-x86/linux/commit/7bdbbe4fdda0
 
 --
 https://github.com/kvm-x86/linux/tree/next
