@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796633429;
-	b=nOA5/ylucV1e+RGCTWr4rry6x4OokdNbDn30U0hJS0HiO3nU0ydYQ527vsX5yoxsiYAL
-	 Mug4gI2KexcAWmAjCs4mHWrGImm+Nb0+pxmowSp7ZpUbFXK0eDpUvWmACJRzPL6yd5Rjh
-	 4T6QidX9UF7CLOFoYQDWfoh6dm3DuyUGpnLFpkJcpcvLZ359fZeOh179KUfOTmmJB77en
-	 RmlemwSrhdt4YzBGYD/sR/f4gDVtrXaiRelHSIR49CJrHxuFvMtE5CdgCKCVZOWNUbt/E
-	 WX5qfW6+dSCI6Jo3vILS0/Ezd9TBzvrQP4Zn0N0GFjy6a6ekt1Cj8ZQCrEPSL7Srnug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-	b=3w95To5ifdHXlmeUMNTuc1/ow2E3T31xKOrgKIWJI+DjqdtSpjj2tP0wF498oi+WqciH
-	 UXsJF6KQp5nCkjNO5qjwFh1W1Ec+9QugZZbLKmYtLhPQKv+jvy84yq0NTPG4zqAtaFj91
-	 lbUZ0acvzQvLUxH3eMctPquXsubSVV84cWqhpLqtnsCQfvnczXMOWJRDaGeRpd5xh0Zu9
-	 8Kwx9wDEMhUxET5JFiVnExvom4MpQUtmfdAVRAByyN+cbfqEbsbk0sQDNXBaoRGqgz6P7
-	 8ZahMeG4JOPmtBmMh8UQTZHdzzGngFGOw0EUFc5PtlMBtaRWuwDeRuc7f772A+oXkmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjxCE3qX;
-	arc=fail smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9F0606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF9F0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796633555;
+	b=aBDAWCqmouq9PUFJ6Q5f4FSbo+Bz0GU3TvIwbM/D2I0YZoYZ01xz+83Qz7x7YLC2/Glm
+	 ksvAf1NaSgjDngab2nm8ug7zmq2hgDyWsRBbHY6I4JPxfZ+5ymYfNkaue2N3QxgJmPJ9g
+	 lXf22cuepwbDtOK3nPvW+oPRCNFII/UVbaAod9hzhwmvQZlPFW4nKn3KTjDaUm3WpuzOf
+	 i98YctZsj4qCsfCuSm0mRvnl2Q0+ArEwyD7irGmaOOFFoeHyBQYNoNEM+a5Ym6Z8OGR6w
+	 7YakekG66wYcrkZN0+SDVc0zjE0ZB8Rw602lbArFtkml2JJXXZJicQgQZ+1UupKuSxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633555;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=hDw7gi3qTevH9CrqQY6OlL1IjyQm0H4cTxJ5vNZdNv8=;
+	b=l9brGW3nPSl10kRoKPZBH4ao1lV6a8AON74yp4OgbGDbbZlg86ttuKjzXFgrb6ePXU5S
+	 z7ErUeAVSm+zZX/UVKS0VadtGSj7rKoBw9ZPyzSdmfuwFW+Hq+wIGAYwtz9PRflKGbYk8
+	 g4adttIi9Iu+LXi47UYMmyi6roHmwgFbsk+ZlE8vviSFLbjk6E7J8w3l7PL3BHaqSgmjc
+	 2sWQBPFx5nL6xgpSOEibfVLSw/lX84w17OXZD0V+/84I9XVd/o6tqQqwEC8iQM3QdyX1D
+	 cSuVT9dTdZe9qsBRGFxjRLg/avynXvHMXljGDOuEI3V0ZCgS1L94xzYt4AFeQzpbkAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bCVOXWFk;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED9A9606A31D;
+	Mon,  7 Dec 2026 08:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED9A9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjxCE3qX
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c527383d51eso323371566b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:50:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796633427; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e7rGCZProQMaBfMjQ2XLfp162cSRvRW0xjpY8Zgm6XtS1ak8R+SU0sGdrJJrL/owtE
-         6fj3lS+e7/VCP5xuBlbI7o3+oQsS7eLwdpUyKT7aLh5PBWJnBIw4dqsjqr5pYOP9kp/e
-         bsvEttZ6+uMwGdMXRZqKK8F699DJ/OTtqI6AMWhg7HkJ8fsZrOggKrLe2TcOTBVDOw8l
-         7pFyzaXvzTUbRubOKYMLRSlwibAaDjpFNJlu5G00GhQYENm+nEaMRYf+vRdjijhtye3J
-         Qz69byXmBOSuD/MhBBr5ZOd3FeDurPMSqZ5OAu/l6FhOetFHLX3ER3uffiCi3nB/FVg7
-         Lczg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-        fh=ZSexjogAI5hx5GYlY1NqR78V2Ryr4i8JS9PymXAayXY=;
-        b=nNoI4AX6BhBfZbdgbNSvRCREe6zkalVaMnB9hodzRFEWlgz7zSG+10WccLdYpHRd+g
-         DMkZMLsJrJWt2HA9YaHH1Z8lr/whAierexJFjkC9oX8WBCr/mppD4gIQkNaShOd0Jk7N
-         Dxfms2vblPFjSSovTUR8gNKQjJWKKxjO6dtDwzaCESjSBWeMzwiqzNsbf4ZRbYKYD+yq
-         qLlGegAlG0BE/8gc9+jIy/AqGm80rIU31X70iXxepTTvorf9psutlj9agzWFlZhyLo8n
-         IJOx+fc+y9HWi01y0yTfpr3WghU7sbCPkQT/PA7E0L2af0fT+ipcS7vB66P5nG3h+xXo
-         FJnw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796633427; x=1797238227; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-        b=MjxCE3qXToMJeNG69+xsQgxyTF4VFUlF747rocVHEKVlth2co6hRgnivw/Mc/XOgul
-         cQFaOpP1IAhferhhdv8LQ0lgO2TVstELux9FYyNjvnMVfkYsjqiKN8hczRAFCWvVBnNi
-         TdMd14dq2FZ+kSfRmVb+VBGHk4vPRNIg1PaooWW/qsKqfJiVJkRBUrqzHMot2JeJb9ge
-         3A7C63sBrRwQsXrJS30zcX3xkeV4PbKmHttmLuGrbM/XsRxgWOSuRuJrtfsA9Xl9a2Io
-         vSm2XOttXoMz6PEmr+5u2ICvIsDIzHQQqF0MeOSnWSRieMFx0SRHCqkiHf0HIQFQCPWD
-         yKXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633427; x=1797238227;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-        b=y3Kkv0qfZgPs4/ffrCYZhMTe/csj5e+MHkPtXOypU8FpUnLKwc7UER5xqHUpJXfWCe
-         4+YWkBF8myhH83xhld1wskU/1Jt5gz9lRsO++tlHQHy4TMjonScgzk1x8StTRs0JEc+J
-         5hv8DgUvre105cQcOle0q6Q4SJbToq4Ia6xeE1jtJ6wfedkgfdTO8UZO2xbj1Z8UUZAM
-         1w5IzPKZAEna2dRlM4mFN9adCdEyHujCwdClJkG4MzWFX/3n0Cq7rSeZqitP11C6cCaE
-         /l6AdrT6NgIzFSZjx5sDUCBdrgTaNbjgdS5CNuF2/nTUR80kgW6iEAqrMs59TQ4cSyJi
-         9RpQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4fJcUd1pa/b1MLjVu+ObKnPv7jkbFnK45qZlPHBLFvMUQsVWwTJQDiY7koVG8Ur74/ksOkBhcTTMUEKk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zgs0EOmc0dpEXAeK9qMcXzFwT+8mutlrMQuRzp1ih8GjmVjpb
-	3r7ifpUC8bk0G1dmrFUJ0xDIvIn5D0U4P8C6Z+uPmPFXL16wJfps0mq7+yPgGt1nX+cSVBYs3hR
-	Yed9qAuNeLbtOQhWAJi50ayyhS3FifDA=
-X-Gm-Gg: AZFdTZcjwyVJyau8a7+G689R0pOxF1/2ZtOomOfh59W2svSf5jxTbAZQG0f8biqhdYa
-	UTY43RVL87A6VbsoJ4S3h+qBRwDQY+4dJ82KJExwNvT1I/D4Lhutqa6+M+qNKmEsvDQdgyEQQSn
-	6JA0J0U0mMCxB1UCFUcPy5YhbrEQJBKglWQkoypewFEB6CU5F+3shcG8Gh8HtQGuCGQmocrGYt4
-	jEnnDzIgAEbXfc/72kX/Fu6FKocLC6OsW19QHS5JPeoEsa2zMS9UkxOGN+wRJOw+vF6mLmctw15
-	O4BF4XieTN7GA3J6VxS+wBeZzkh6S1q8+wQP+K6+nn1n+jB6GYTeA2PtGNPWMeac32ZOY8Z9baG
-	UHeJseCXZzPTv8L5IEs8nRaDvOpoKc+kIWjSQG1qGiZ14Fv8ACDM9SstwzJPFNj6VqMpqXiXkRa
-	aMKJzrUaHdrgp5ytcg2VmES4g2OlUS4b7MiQjypR26Tt7JrT/gWDJb/dWapTRl/g/cxNOl9MqqC
-	sw=
-X-Received: by 2002:a17:907:7b94:b0:c51:369a:4263 with SMTP id
- a640c23a62f3a-c5249062439mr847425966b.10.1796633427086; Mon, 07 Dec 2026
- 00:50:27 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bCVOXWFk
+Received: from [10.95.64.55] (unknown [52.172.102.253])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 8D5DD20B7178;
+	Mon,  7 Dec 2026 00:52:29 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8D5DD20B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796633552;
+	bh=hDw7gi3qTevH9CrqQY6OlL1IjyQm0H4cTxJ5vNZdNv8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bCVOXWFkB07Hv7DVpUz2MqBlfn35XmUM18kQ1RUs5ncKlgq/h5IMnArGQ799XNhfj
+	 T1Rh506YR/WhLCofB9MiOnL9x/IKMaIaDNoYZEXozHomfg2EVMwix0h9EZmA7zamDo
+	 8xF+2Wen0jCulIR3y7PvoUGEPVeGWkd5RVFlsHOQ=
+Message-ID: <f47ff465-f923-4a20-b207-437bcf6740df@linux.microsoft.com>
+Date: Mon, 7 Dec 2026 14:22:28 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,77 +53,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com> <20261206-axp192-v7-8-0200fc77da53@gmail.com>
- <axTnsH2GJSzR2I9C@google.com>
-In-Reply-To: <axTnsH2GJSzR2I9C@google.com>
-From: =?UTF-8?B?TcOhdMOpIE1vbG7DoXI=?= <r4nd3l8888@gmail.com>
-Date: Mon, 7 Dec 2026 09:49:50 +0100
-X-Gm-Features: Aa3M54oAQ7GdoW-zSTzUx6t9FAqrsZHYJ51udLBtsbG5ph7K33ufQIOfrdXSafE
-Message-ID: <CAGj8ho2r_pW2Se-NerE9hAyrZ84NmJ3kMouow2s=bUG0ZBN-6g@mail.gmail.com>
-Subject: Re: [PATCH v7 8/9] Input: axp20x-pek: Add AXP192 support
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-input@vger.kernel.org, mfd@lists.linux.dev, 
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Drivers: hv: vmbus: free a channel once when its sysfs
+ setup fails
+To: Julius Bairaktaris <julius@bairaktaris.de>, linux-hyperv@vger.kernel.org
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ kys@microsoft.com, stephen@networkplumber.org, gregkh@linuxfoundation.org,
+ juvazq@linux.microsoft.com, linmq006@gmail.com, linux-kernel@vger.kernel.org
+References: <20261206230514.631151-1-julius@bairaktaris.de>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261206230514.631151-1-julius@bairaktaris.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Yes. The AXP192 cell passes the short-press and long-press interrupts
-under the existing PEK_DBR/PEK_DBF names. So the driver still requests
-both and with press_events_only each of them reports a full
-press/release. If you'd prefer I can give them their own names
-(PEK_SHORT/PEK_LONG) in v8 to make that clearer.
 
-(I'm switching to this address for the series from v8 on.)
 
-Thanks,
-M=C3=A1t=C3=A9
+On 12/7/2026 4:35 AM, Julius Bairaktaris wrote:
+> The channel is freed by the release callback of its kobject, which
+> vmbus_add_channel_kobj() initializes. When kobject_init_and_add() or
+> sysfs_create_group() fails there, it calls kobject_put(), which frees
+> the channel (kfree_rcu()). Its callers then use the channel and free it
+> again: vmbus_add_channel_work() unlinks and unmaps it under
+> channel_mutex and calls free_channel(), which puts the kobject a second
+> time, and vmbus_device_register() unregisters a device whose driver may
+> still close the channel.
+> 
+> On the other error paths of vmbus_add_channel_work(), where the kobject
+> was never initialized, free_channel() puts an uninitialized kobject:
+> the kobject core warns and the channel is never freed.
+> 
+> When vmbus_device_register() fails, putting the device runs
+> vmbus_device_release(), which passes the channel to
+> hv_process_channel_removal(). For a channel the host has not rescinded
+> that hits BUG_ON(!channel->rescind); for one it has, the channel is
+> unlinked and freed there and then again by vmbus_add_channel_work().
+> 
+> Initialize the kobject when the channel is allocated, so that it holds
+> the reference that free_channel() drops on every path, and leave that
+> reference to the caller when adding it fails. Remove the attribute group
+> only from a channel that is in sysfs. Detach the channel from the
+> device before vmbus_device_register() puts it on failure, so that
+> vmbus_add_channel_work() alone frees the channel.
+> 
+> Fixes: c2e5df616e1a ("vmbus: add per-channel sysfs info")
+> Fixes: 8bc69f86328e ("Drivers: hv: vmbus: Fix memory leak in vmbus_add_channel_kobj")
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
-On Sun, 6 Dec 2026 at 05:44, Dmitry Torokhov <dmitry.torokhov@gmail.com> wr=
-ote:
->
-> On Sun, Dec 06, 2026 at 04:09:00AM +0100, Moln=C3=A1r M=C3=A1t=C3=A9 via =
-B4 Relay wrote:
-> > From: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
-> >
-> > The AXP192 has no rising/falling edge interrupts for the power key.
-> > It only raises short-press and long-press events, after the key has
-> > been released. Add an axp192-pek variant that reports each of those as
-> > a complete press, so userspace sees a normal KEY_POWER press/release.
-> >
-> > Set the variant info before the input device is registered, as the
-> > interrupt handler now uses it.
-> >
-> > Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
-> > ---
-> >  drivers/input/misc/axp20x-pek.c | 29 +++++++++++++++++++++++++++--
-> >  1 file changed, 27 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20=
-x-pek.c
-> > index a02cdabcf..739da57ca 100644
-> > --- a/drivers/input/misc/axp20x-pek.c
-> > +++ b/drivers/input/misc/axp20x-pek.c
-> > @@ -35,6 +35,11 @@ struct axp20x_info {
-> >       unsigned int startup_mask;
-> >       const struct axp20x_time *shutdown_time;
-> >       unsigned int shutdown_mask;
-> > +     /*
-> > +      * The PMIC only reports short and long presses after the button =
-is
-> > +      * released, not the edges, so each event is a complete press.
-> > +      */
-> > +     bool press_events_only;
->
-> Does it still register 2 interrupts?
->
-> Thanks.
->
-> --
-> Dmitry
+Sashiko's comments looks genuine to me. You may need to fix these in the
+next version. Meanwhile, please look at this ongoing series as well,
+which has some things common to what you are proposing.
+
+https://lore.kernel.org/all/20261207060510.511998-1-ernis@linux.microsoft.com/
+
+Thanks.
+
+Regards,
+Naman
+
+
+> ---
+> Found while reading the sub channel offer path for a netvsc fix; every
+> path it changes needs an allocation failure (kobject_add(),
+> sysfs_create_group(), kset_create_and_add() or device_register()) to be
+> reached. Built with W=1 (x86_64), clean.
+> 
+> I used Claude (Anthropic) to help write these patches.
+> 
+>   drivers/hv/channel_mgmt.c |  8 +++----
+>   drivers/hv/hyperv_vmbus.h |  2 ++
+>   drivers/hv/vmbus_drv.c    | 49 +++++++++++++++++++++++++--------------
+>   3 files changed, 36 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
+> index c42def04ac417..25814dbeb17d3 100644
+> --- a/drivers/hv/channel_mgmt.c
+> +++ b/drivers/hv/channel_mgmt.c
+> @@ -368,6 +368,8 @@ static struct vmbus_channel *alloc_channel(void)
+>   
+>   	hv_ringbuffer_pre_init(channel);
+>   
+> +	vmbus_init_channel_kobj(channel);
+> +
+>   	return channel;
+>   }
+>   
+> @@ -662,11 +664,7 @@ static void vmbus_process_offer(struct vmbus_channel *newchannel)
+>   		if (newchannel->offermsg.offer.sub_channel_index == 0) {
+>   			mutex_unlock(&vmbus_connection.channel_mutex);
+>   			cpus_read_unlock();
+> -			/*
+> -			 * Don't call free_channel(), because newchannel->kobj
+> -			 * is not initialized yet.
+> -			 */
+> -			kfree(newchannel);
+> +			free_channel(newchannel);
+>   			WARN_ON_ONCE(1);
+>   			return;
+>   		}
+> diff --git a/drivers/hv/hyperv_vmbus.h b/drivers/hv/hyperv_vmbus.h
+> index 33923621a5a3f..9ae5138065df6 100644
+> --- a/drivers/hv/hyperv_vmbus.h
+> +++ b/drivers/hv/hyperv_vmbus.h
+> @@ -413,6 +413,8 @@ int vmbus_add_channel_kobj(struct hv_device *device_obj,
+>   
+>   void vmbus_remove_channel_attr_group(struct vmbus_channel *channel);
+>   
+> +void vmbus_init_channel_kobj(struct vmbus_channel *channel);
+> +
+>   void vmbus_channel_map_relid(struct vmbus_channel *channel);
+>   void vmbus_channel_unmap_relid(struct vmbus_channel *channel);
+>   
+> diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
+> index c8330fffb138c..bfdd942caa88d 100644
+> --- a/drivers/hv/vmbus_drv.c
+> +++ b/drivers/hv/vmbus_drv.c
+> @@ -980,9 +980,12 @@ static void vmbus_device_release(struct device *device)
+>   
+>   	hv_debug_rm_dev_dir(hv_dev);
+>   
+> -	mutex_lock(&vmbus_connection.channel_mutex);
+> -	hv_process_channel_removal(channel);
+> -	mutex_unlock(&vmbus_connection.channel_mutex);
+> +	/* No channel when vmbus_device_register() failed: its caller frees it */
+> +	if (channel) {
+> +		mutex_lock(&vmbus_connection.channel_mutex);
+> +		hv_process_channel_removal(channel);
+> +		mutex_unlock(&vmbus_connection.channel_mutex);
+> +	}
+>   	kfree(hv_dev);
+>   }
+>   
+> @@ -2095,22 +2098,19 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+>   	u32 relid = channel->offermsg.child_relid;
+>   	int ret;
+>   
+> +	/*
+> +	 * The kobject holds the reference that keeps the channel alive, taken
+> +	 * in vmbus_init_channel_kobj(). On failure it stays with the caller,
+> +	 * which frees the channel with free_channel().
+> +	 */
+>   	kobj->kset = dev->channels_kset;
+> -	ret = kobject_init_and_add(kobj, &vmbus_chan_ktype, NULL,
+> -				   "%u", relid);
+> -	if (ret) {
+> -		kobject_put(kobj);
+> +	ret = kobject_add(kobj, NULL, "%u", relid);
+> +	if (ret)
+>   		return ret;
+> -	}
+>   
+>   	ret = sysfs_create_group(kobj, &vmbus_chan_group);
+> -
+>   	if (ret) {
+> -		/*
+> -		 * The calling functions' error handling paths will cleanup the
+> -		 * empty channel directory.
+> -		 */
+> -		kobject_put(kobj);
+> +		kobject_del(kobj);
+>   		dev_err(device, "Unable to set up channel sysfs files\n");
+>   		return ret;
+>   	}
+> @@ -2125,7 +2125,16 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+>    */
+>   void vmbus_remove_channel_attr_group(struct vmbus_channel *channel)
+>   {
+> -	sysfs_remove_group(&channel->kobj, &vmbus_chan_group);
+> +	if (channel->kobj.state_in_sysfs)
+> +		sysfs_remove_group(&channel->kobj, &vmbus_chan_group);
+> +}
+> +
+> +/*
+> + * vmbus_init_channel_kobj - initialize the kobject that owns the channel
+> + */
+> +void vmbus_init_channel_kobj(struct vmbus_channel *channel)
+> +{
+> +	kobject_init(&channel->kobj, &vmbus_chan_ktype);
+>   }
+>   
+>   /*
+> @@ -2179,8 +2188,7 @@ int vmbus_device_register(struct hv_device *child_device_obj)
+>   	ret = device_register(&child_device_obj->device);
+>   	if (ret) {
+>   		pr_err("Unable to register child device\n");
+> -		put_device(&child_device_obj->device);
+> -		return ret;
+> +		goto err_put_device;
+>   	}
+>   
+>   	/*
+> @@ -2218,7 +2226,12 @@ int vmbus_device_register(struct hv_device *child_device_obj)
+>   	kset_unregister(child_device_obj->channels_kset);
+>   
+>   err_dev_unregister:
+> -	device_unregister(&child_device_obj->device);
+> +	device_del(&child_device_obj->device);
+> +
+> +err_put_device:
+> +	/* The caller frees the channel, vmbus_device_release() must not */
+> +	child_device_obj->channel = NULL;
+> +	put_device(&child_device_obj->device);
+>   	return ret;
+>   }
+>   
+> 
+> base-commit: d5b89d55a322b632e2b465b392a4c1d9d338db9c
+
