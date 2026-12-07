@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682889;
-	b=MDbn+Zzbti+IXhgvN13xJlzBCJkR1MSjTgVnotRFdQR4TOREEB/fiizJShgVfSwkfPBI
-	 n1riHmzqH9QJffZKTb1V7HKMs9OGZnfjkxX3ANdhBXOIzBFvqY2wkWlmqEPUzy8R8c93X
-	 UqHvrdmgjdYSukw3y/UHpVA2PeBBOLTqFB6CNGOngEv6do3H/38wxFxReC3uoacNhMiHY
-	 pDb5jCJf0cRymxqE3wFZYUR+VmJk/G+VrImk4s68KAB4MEVwnwbWjzrEne7meFZ0AOM5D
-	 AN94PbUL500of/5C94nnNxK8krcow8ySnlEgQsuq5MxAnrHcvG4Gaqkvmb3tK+q0yBQ==
+	t=1796682895;
+	b=0jgVM2IXgI27yuZx8+XtXjszAoBo3JQDtSMAsMu/72BD/1gqrI8iD7Ln2Nnt43x0wlyb
+	 uYK/YOBupN0Y/a1yfQjPRf3HVGAtUppTu2ai9Z8+jWsIPiSo5HvR72CFveKyWNJ4KdklZ
+	 xueXXkzihJ85wauR0+BZmV42U//DmM3l4fR5+PRHoyOF9J5IG9h44iSKDTqsJpHo3Ry0A
+	 NMlnFM0w+ESB+HBtwtt3gFzNtdeWSDBkxQNbBx13dzPU8EPIj+ZIWOvXexLAvIXqemg0U
+	 6IQlIZD5LszrlbiElTFoeB1NkgE55LDMJQ1dsYqoYwUsrN8N4VgbJbl7f8HNX+Q4rUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682889;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=P27shIKsCiFIby4ursm6F0j00OOfnTqzNv8Gpwn0N+k=;
-	b=hy9wcnPhTmf8NO95NkHANxa32ZLGRo/ajiY0QVwP2J1StNr38ZA8bkUUFIg0AU7hZ6UR
-	 wC3/FSVIN2rpipne7V9IjLJB/BFlsZCAM6Yprj1xhKE3Np/75yHp+IUNkKQ+jLwB1RO9A
-	 62HUCAYNmB3YP0gT9sIObXnKDOgMxQn+TYzkbN0uNNiWZMRWyYKNidbVYHw0C80EeqLIu
-	 qnue6bIUN2tM+3TNKdHyz0F4xWvi6PyhfiQgovX+WqpYsh3BtRSuiEoJ8MCZtQo5/5/Ko
-	 wwt4ddcMs2npdJ0gsy24MJtqc8K5y0pvPPyyVLCeQx8e3Yv8XY/BNITPVEq1/k7Xang==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682895;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1kaSQbNuQhFLmwHZtV616hIbfBfAMddirRMtFfOBRQU=;
+	b=vGiWka2PhA5mUWCc/4DPX3mEyRpRirnVtcBWNbLlzrVZLrGH/757jQ1rD+Q8wDL8zQFV
+	 1ARw36dIABgzS6nFXHI1mwNfK3C1/ScrvzaeoS7iybmaa5cjJzaE3yXPQOdz5YmwepyFE
+	 A+MUDdAc6Hpy037q7/Ap8Xt5cZ5J3iVORQXiYvrTt96TdQ2MuWpAA1Lo+a6bGtm8hv1Dn
+	 swlTj2vVp8KD6Ge5CEdiBA9rMWCFpuLE1HKHzivXPgfdNifP1/X7JGLqSM/I6peonX0Y+
+	 pgbcjzAaUp125XaAb+JRZWGCX5sGSp3VCmIX8G98gh/4LoHIWokxMMxTsKwZ0M3by1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BUhgfhf6;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AA4606A330
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AA4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28265606A338;
+	Mon,  7 Dec 2026 22:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BUhgfhf6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796682890; x=1828218890;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=P27shIKsCiFIby4ursm6F0j00OOfnTqzNv8Gpwn0N+k=;
-  b=BUhgfhf6d/OpkVo8RHRylLNhHHHHNDhbUy2zHqnwPh8Jwi0jT6POjfuS
-   +KWmZrCg4OEz207dT9fWJYeLbYxQOcRflcwH1BJxOqQf1wgO20AZFiV92
-   GfYMTrlOtJdXzS0kR14kZj/kRmOo0+NVN58nOBYK1JAuKQdhplz3kiQ/w
-   HfUNJhbz5/q0vYEUqKJeidRU9TEXfHDAFFxi1LGgT2d1STOPEeRVk3+HC
-   QJjUIJnYVWJOtaoYmEojNtcWTPMwoaL6xd2n7n6jA4GkzRbwe7A/fu0QP
-   vNr7vhLh6eQBTn4Sd3Ix5Y7jGUpkA5TO75fiZCthBX2ZjAZ6kQynjpQbg
-   g==;
-X-CSE-ConnectionGUID: jZlR5i4NQaeZxIq6RV3Dpg==
-X-CSE-MsgGUID: yan40+ilRXCJkEh/w5aeGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5622289"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5622289"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:34:49 -0800
-X-CSE-ConnectionGUID: NR5awwxdS4qYMkVwlb5Ezg==
-X-CSE-MsgGUID: wUPP0WfsQLCBekJEgqwRgg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14693713"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:34:47 -0800
-Date: Tue, 8 Dec 2026 00:34:44 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ian Rogers <irogers@google.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Willy Tarreau <willy@haproxy.com>,
-	Ksenija Stanojevic <ksenija.stanojevic@gmail.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] auxdisplay: Set missing .owner = THIS_MODULE in
- miscdevice fops
-Message-ID: <axc0hGTC-X34AFYD@ashevche-desk.local>
-References: <20261207203004.1294373-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDAUakso
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6305F1F0093B;
+	Mon,  7 Dec 2026 22:34:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682895;
+	bh=1kaSQbNuQhFLmwHZtV616hIbfBfAMddirRMtFfOBRQU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IDAUaksoFhezTyQjUn5lj+ECuE0qt/OEv+6BH6yZPejS8lnCF1gG44pbI46/A9ySP
+	 RCP7sM0IdrpytZ0lzfa8uO3Ok+StNX9lhFt8qjwI9Un0xsNU+fDlO6XGKi5r7W50GT
+	 6wCy81e86k7OzqajV5pK7M3RLJYUDF5e2unC/OjxtMQHAX/8rgJmcG5zpEyK5LFP9m
+	 bBXLosOhjlSFzJB5GjnM3Qd9AeR3yPN4pfAOplwHz6rjmbW9fxVbCaJA9y4ROqveEu
+	 ao0+HQvsxJLmVMOlbh+GS/YgQZDiB+zTxc9Xm3btoeR2G0k97jZ/2HQVzh5ymc1Tk2
+	 fUPxAp1noPFGA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, x86@kernel.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>, linux-trace-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] rethook: split arch_rethook_set_return() out of arch_rethook_prepare()
+Date: Tue, 08 Dec 2026 07:34:49 +0900
+Message-ID: <undine-1796682889471022974-577a3ba78fc15dad@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261207210534.47295-2-evanfengff@gmail.com>
+References: <20261207195038.15302-1-evanfengff@gmail.com> <20261207210534.47295-2-evanfengff@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,40 +58,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207203004.1294373-1-irogers@google.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 12:30:02PM -0800, Ian Rogers wrote:
-> Set missing .owner = THIS_MODULE in the miscdevice file_operations for
-> panel (/dev/keypad) and charlcd (/dev/lcd) so both modules stay pinned
-> while open.
+On Mon,  7 Dec 2026 13:05:33 -0800, Yifan Feng <evanfengff@gmail.com> wrote:
+> arch_rethook_prepare() does two things: it saves the return address and
+> the frame of the probed function in the rethook node, and it replaces
+> the return address with arch_rethook_trampoline.
 > 
-> Found while auditing .owner fields for the __must_init effort queued in
-> driver-core-next for v7.5-rc1 [1]. An AI coding assistant helped audit
-> call sites and Fixes commits; build-tested as modules with LLVM=1
-> (x86_64 allmodconfig) and checkpatch --strict, not runtime-tested on
-> hardware.
+> Move the second step into a new function, arch_rethook_set_return(), on
+> the five architectures that have rethook, and let it store the
+> trampoline address with WRITE_ONCE().  rethook_hook() calls the two
+> functions one after the other, so nothing changes yet.  The next patch
+> links the node between the two calls.
 > 
-> Changes in v2:
-> - Rebased directly onto clean v7.4-rc5 to drop spurious
->   prerequisite-patch-id entries (no external dependencies; thanks Andy).
-> - Tightened commit messages and removed redundant per-patch notes.
-> - Link to v1: https://lore.kernel.org/r/20261206172044.3906249-1-irogers@google.com
+
+Hmm, can you merge [2/3] and [3/3]? To fix this issue we need both,
+and this does not only split but also adding WRITE_ONCE() for ordering
+the operations. Thus it is natural to reorder the __llist_add() too.
+
+Thank you,
+
+> Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+>  arch/loongarch/kernel/rethook.c    |  8 ++++++--
+>  arch/powerpc/kernel/rethook.c      |  8 ++++++--
+>  arch/riscv/kernel/probes/rethook.c |  9 +++++++--
+>  arch/s390/kernel/rethook.c         |  8 ++++++--
+>  arch/x86/kernel/rethook.c          | 10 ++++++++--
+>  include/linux/rethook.h            |  1 +
+>  kernel/trace/rethook.c             |  1 +
+>  7 files changed, 35 insertions(+), 10 deletions(-)
 > 
-> [1] https://lpc.events/event/20/contributions/2392/
-
-...
-
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
-This is -rc5, ideally it should have been based on auxdisplay/for-next
-but I wasn't probably clear, so I took this as is.
+> diff --git a/arch/loongarch/kernel/rethook.c b/arch/loongarch/kernel/rethook.c
+> index db1c5f5024fd..0ae0714d2f46 100644
+> --- a/arch/loongarch/kernel/rethook.c
+> +++ b/arch/loongarch/kernel/rethook.c
+> @@ -18,11 +18,15 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+>  {
+>  	rhn->frame = 0;
+>  	rhn->ret_addr = regs->regs[1];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* replace return addr with trampoline */
+> -	regs->regs[1] = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->regs[1], (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  /* ASM function that handles the rethook must not be probed itself */
+>  NOKPROBE_SYMBOL(arch_rethook_trampoline);
+> diff --git a/arch/powerpc/kernel/rethook.c b/arch/powerpc/kernel/rethook.c
+> index 5f5f47ae82cf..70bbdf055549 100644
+> --- a/arch/powerpc/kernel/rethook.c
+> +++ b/arch/powerpc/kernel/rethook.c
+> @@ -32,11 +32,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  {
+>  	rh->ret_addr = regs->link;
+>  	rh->frame = regs->gpr[1];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* Replace the return addr with trampoline addr */
+> -	regs->link = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->link, (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  /* This is called from rethook_trampoline_handler(). */
+>  void arch_rethook_fixup_return(struct pt_regs *regs, unsigned long orig_ret_address)
+> diff --git a/arch/riscv/kernel/probes/rethook.c b/arch/riscv/kernel/probes/rethook.c
+> index 5c27c1f50989..b69c0dbf4242 100644
+> --- a/arch/riscv/kernel/probes/rethook.c
+> +++ b/arch/riscv/kernel/probes/rethook.c
+> @@ -19,9 +19,14 @@ void arch_rethook_prepare(struct rethook_node *rhn, struct pt_regs *regs, bool m
+>  {
+>  	rhn->ret_addr = regs->ra;
+>  	rhn->frame = regs->s0;
+> +}
+> +
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* replace return addr with trampoline */
+> -	regs->ra = (unsigned long)arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->ra, (unsigned long)arch_rethook_trampoline);
+>  }
+>  
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+> diff --git a/arch/s390/kernel/rethook.c b/arch/s390/kernel/rethook.c
+> index af10e6bdd34e..ce651b66eb4a 100644
+> --- a/arch/s390/kernel/rethook.c
+> +++ b/arch/s390/kernel/rethook.c
+> @@ -7,11 +7,15 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  {
+>  	rh->ret_addr = regs->gprs[14];
+>  	rh->frame = regs->gprs[15];
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+>  
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+>  	/* Replace the return addr with trampoline addr */
+> -	regs->gprs[14] = (unsigned long)&arch_rethook_trampoline;
+> +	WRITE_ONCE(regs->gprs[14], (unsigned long)&arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+>  
+>  void arch_rethook_fixup_return(struct pt_regs *regs,
+>  			       unsigned long correct_ret_addr)
+> diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
+> index 85e2f2d16a90..15ec718d4bea 100644
+> --- a/arch/x86/kernel/rethook.c
+> +++ b/arch/x86/kernel/rethook.c
+> @@ -120,8 +120,14 @@ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mc
+>  
+>  	rh->ret_addr = stack[0];
+>  	rh->frame = regs->sp;
+> +}
+> +NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount)
+> +{
+> +	unsigned long *stack = (unsigned long *)regs->sp;
+>  
+>  	/* Replace the return addr with trampoline addr */
+> -	stack[0] = (unsigned long) arch_rethook_trampoline;
+> +	WRITE_ONCE(stack[0], (unsigned long)arch_rethook_trampoline);
+>  }
+> -NOKPROBE_SYMBOL(arch_rethook_prepare);
+> +NOKPROBE_SYMBOL(arch_rethook_set_return);
+> diff --git a/include/linux/rethook.h b/include/linux/rethook.h
+> index ba60962805f6..bf2f8e38c4ae 100644
+> --- a/include/linux/rethook.h
+> +++ b/include/linux/rethook.h
+> @@ -68,6 +68,7 @@ unsigned long rethook_find_ret_addr(struct task_struct *tsk, unsigned long frame
+>  
+>  /* Arch dependent code must implement arch_* and trampoline code */
+>  void arch_rethook_prepare(struct rethook_node *node, struct pt_regs *regs, bool mcount);
+> +void arch_rethook_set_return(struct pt_regs *regs, bool mcount);
+>  void arch_rethook_trampoline(void);
+>  
+>  /**
+> diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
+> index 87a27f3aa4a6..0ccb4b7c76d7 100644
+> --- a/kernel/trace/rethook.c
+> +++ b/kernel/trace/rethook.c
+> @@ -197,6 +197,7 @@ NOKPROBE_SYMBOL(rethook_try_get);
+>  void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
+>  {
+>  	arch_rethook_prepare(node, regs, mcount);
+> +	arch_rethook_set_return(regs, mcount);
+>  	__llist_add(&node->llist, &current->rethooks);
+>  }
+>  NOKPROBE_SYMBOL(rethook_hook);
+> -- 
+> 2.39.3 (Apple Git-146)
+> 
+>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
