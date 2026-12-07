@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.129.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614512;
-	b=shBnyyY37G3clH3szylHCYpx7i0JJ4/amPKwp15GmdZjnnRP77dtgSCivBpcZcTblurv
-	 OHLf4E4boieEzjZ1MCIf/tJhiCyzhxFBI/CDBu0DJ5cTfwLG3WknGGyZn7wm3YPMk8Zcm
-	 nxwpkfBNElwpGQd/eKaIGrE9YQHO+J8uaiHTZJSNaJu0u1BIz9VS1SN1IwpBc4wV9E8to
-	 nNikHAeHBTgovHQ+suYvS1nT2MBiQga0B9EfOBhLAcQ7+SL9FXT7Iqmn/rE7Ujkebm0Qo
-	 OeUm/SGBDxChwTz/FgX5pwnUhd5rqjGHQKsDPisyTBUqkbv0nH3MHQ/Hv94Gjsg4Wxg==
+	t=1796614522;
+	b=CyA9v4rsaqx12f8OaD3xRrH8jerwWDGPcB7ypJSWoa50cLebZyXHQJD8kY6AHHa4WYug
+	 qQVUd15Fm2msjpR3oT6RZFyrt8cHk9TXQril5sEXKtw+s1poi5VkXA74HjFZUSQjldag9
+	 O2g3SkWlhKK9evH4x/tBHN3WTvgFXURB0pTw8F3F2qKhUtzODrd/2oL+lUeTSulZcsxiv
+	 UarnOf8Ftp2twPWJTpIV2WZ6RbTlqLq1x4UxGoxkEODb1JbCqnXdYScE+AoI5nwGPi/qu
+	 nRGcyKjbxFXKasBa+L3woYia+E8ySN6r6t/D8C7J9d+4KUya3YB3vSZJ35JwVIFnkHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614512;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=dcYip0+LEJcHL0AbQjITV86WqW6f/OK7jbBuFn/9DNs=;
-	b=jTpQ4jYVK1+emju+tHGUVAol2GeqO6ehqoO8uWioV08YdInvb67A8yPtr3lae87+qR0w
-	 4U5Pm0ncx4mJ+PukLa2ZbApHxAkZ8d+WNuRhertYfRqDNyG1NdEAX4aYVvbH787sRC9o8
-	 L+hi4TenCoGHpNtHlt/Bw7schZDySdAGnhyG8nirK6XMPXONIc1TzgXDOCHqq2VQduw/q
-	 5EjkCJlqaC8LRm4PHxBcxkIvgNctJbFxb+YBfBrHcCnhI0bhnVQc5ldB7/cTftt+q+1wm
-	 t19BegBrPm2HhC9CvpV3nDuDkBzoH9eGo7cqUhNn7m3A4rKsiuJIzaDB1mp82s716Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Dsn+RiqffIYqVsjBLNSOcMoAJ+njZsn8QmXErqgosW8=;
+	b=AO+aqzyURlJwXZGb6iA6NUrcU7VnXsa0opGxpYdF5/WqunKs+6wCQlEiaxUAjyNOw9W0
+	 dkww9zWXN9WOYWdeKVH1AcQuoH4ZO66q7bSrnfRFu4S5UP2GUA0kUtAFwCPn0+FI49N6q
+	 sK8hTtW8imgopc9gyDjlffTYvwlvx4lzCLnLmCBFVsSvYVx/C/jdIl/LtdfuFYsG9JRZZ
+	 fLcX86r8lu7ns0MISWlZvU7t0LcFOCnwwyVNc76oRhAJ12SzraHTTISeZAmTVPh+BA2/x
+	 ACv/6sKBAWx8qlRzTdxaPvlvE18bm5vANstIpowKJMwIbLlW5os7Lhw3kZBgilexgsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="ruXczO/q";
-	arc=none smtp.remote-ip=74.6.129.218
-Received: from sonic309-44.consmr.mail.bf2.yahoo.com (sonic309-44.consmr.mail.bf2.yahoo.com [74.6.129.218])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="b9/qldos";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00EA1606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:35:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00EA1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF89606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF89606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ruXczO/q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796614510; bh=dcYip0+LEJcHL0AbQjITV86WqW6f/OK7jbBuFn/9DNs=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=ruXczO/qA1/EEUidAZX8cP5mHJmX4Q93lTjfyq6wXw6musEjz8yMfTZgha1Flw2Fcw0lxPtIE45
- amYhqpV5lwaeAw5I8VI/wl+dhhkLJNqQ74UfulQiJqO6wr6r5G7pdT0VcS5KteUxHK/+ng6JeHl/i
- xJ1OjaimxzhlYKQ/m2oXQElXVZy7s7NHnPni3ChTMl4QY/Rbc0DpHx3QoUeqjOsVtpkhCr5EOqnWQ
- gmgseO/er8WhnddT0UIomFCtKpXosHCzm90qbpB3LE3dKG0XIEdGGD43fyIbFaUTeR7dCM1Cje/+p
- +2uBl15VRwEkMNBJnZkh2BUUQx/usJYSMv/A==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796614510; bh=94mKeBK1uFbDICPLGJeBvfs6h+BFygjpYNmq86TpCMF=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=ThaSTBELgWl2nFAf3lczfH1pTTO
- PtDXWjelzZDat1OxSkCUMZZVLpSJgREO/QLcC93or4eqssLjno9L4LKeecLp+Ku7lAyp1LvvYrcg2
- NS5FtlT5rL6hGzDrw96u+PUtP+7sRpVYNrny3IOLFMQ9wuKVhaNMJU4vHJv1pEy3SVMNouxEmtT35
- 1jDmec9tg+r2mry89X10t68G6IZEDFwZJ4Wlth2regfJh+hpqJ//C+z7lzCFwABSYTWdwi4R/Y11M
- PXZNM4EtppU6tlfRI0dfhjwq+1JQha2XiaKso+evfrHp3h8bnU/LR4XKfu04Jgiiematr/WSx7tZu
- SZp240w==
-X-YMail-OSG: 3qJJ0BoVM1l12gtrJAu2I2JqNPy6GMmQQ1Pm3uQflgeTIMjJk_tAO3qY_fGVGdu
- OOERbux7Q6HPR_t90EPuXgAbu7O0ve70nYjzciSOHLXN2J5YWslW1qh6Fn1f2whJeMagjrtVNTpq
- 4ukYMhv06T80RMkYLiz_A_BK.bOMMgiu9DB.ZcRGv4m6b5iCaBK.ZF5cQMbNn7YLdP.lt6u1C8.M
- A09tlqNFduRrDytZNRucBiVYlPMegunEr2ONfSWmKRLtgXrllGv_FyyhN9ynsCiRIIVJb3C7xH8_
- RIfAgqmmQzV_hBOjANVqTktljkHkdnLfGurJL9lPCFf3.r1lO_XZswQLKd5Xx0SnOIuHzDAS_.I0
- 8pJBFaE68GrCh6QPjk86p_5lRNhnWVt7qjQtqDrYWoXtn7rTqH9ZiP5CuEiPY7uX5.V6H24VKiym
- 3lOk0HHEbz8zBJ7_HwPXNzsvp1RVZHWeHziQoDpxus_uJlxG7lG9BDTManIvXHF_B7RKwwDje1bW
- bcMGwUSeZTEruEupDCowuEXQJEvWTc9rnSlzRrXUFGjIfVCxy0gWhiX.pdX59pW_RmQjZMgEhOVe
- QNnJr2_So539s01lbM2Zq9NvQkmTE6DcmVvcGXyqWz5xn5dPDqy30rA9kEQi55S_Z6zUfRaRbzbs
- otkg7G23mYQtwrvszCcRGZOuieshCKwC0RpoQkilcMSapZrtH5PdHJNwyzcPUzfP8CuDYe4Q36FA
- Cdj6eqON7l5dBesM2pEvW1yRis0q6_IHeICwWM_CvPE4tQUF0WZOJUI2Ir8k5bHh6xlz6SZ7TdS1
- XrHm2BAaN8ibUJZI10JBIUpR5mlufMQJOLm6Ys5vf..3Ql_PZ_YCfRz7MANtitrGWRHJeZPAJw5K
- SxJAj5rnlppA6YKLi9NvhMBg1FnbSB9E_aTo7jV5rdBgJclKYb1hRi7VrYEdwBMS5HrQymOgCpDp
- L.LtUl3mUg15Lyle805txIxicbmHI5_LSY10e6jW7i7RgZPGRb1OexaJieEoJNPg.sWVdECrRujI
- lebhGBpdGqXd06hCXMUgo9zMuhbhzXl9JbjpzndpaLPM7txkmdnBBu4CVykagt_AgZguzqVWAArt
- lv7kquQYOdfwXHc_76S_uVWWrafEzYj..0yYPh4Kep3rr.wy4K6Aski3OwTDZqTav8O7Ee__sjMt
- xLJ9C3oo.Hzkx0MF7V1xeYpaWa7sHLF15nijovstLaGM7Idqmi2DWFYl.SmjveBYq63XaqykUOp3
- fbNqHQlc.7k.LUpWM7eLjgzT4EcF92jyt43fxHizwP.F4HiVPLjA4.dLsmiDNMNY2MZH89Fwk2G_
- 4OAH4zpcKYSv9b5NGiGuL_q1IxXKLuONlbsYBYqId.80TjCxxmBaJvhjcNF2DTBLmyHXFrfqXsW3
- aK6BXrogErmpRRHzLpv8fMAG52iFFsqZv2LSlrm3GZ3nNjbVxbzI5vH94jBFmbny6to.2EOdJXkj
- B9hJ4pzjjaEENp8dsi8KREVcVCIglN157qAvKXEI8_sGnCNHz9cI_iAvTjL6mdFAG_NM4Z2WhZuK
- .Gd901Duto1zmJytlLh0wwMHvXZ.FG5jcQqEjJ3GBni0gn7cJJd6PHq.B1MSGcnsb7UL7YrLUZMc
- YXitaYpAFuXCn2alb3_TDAFr4Gf3AXtq3yZ9SCNa2vf9zynvZ3NVOjMBmn9IC8zlX3d6Rf8bvYti
- BiATBM.ZIwiSZYZQ6nO7yZm.dmJkaRha..MoL02Aqj7V9H9q0UrhXfj.ypaxT1VYR2TiwuLUj0x1
- tnBled8EKaKY9WkOg7_ELy5.WRM_RllyWGPNaQvy_VnJVVdkwFmc.4U7DaE6ySDetMnP0bvfiaOW
- asQXG_ygbTbQ8RmiVsfeFptyB7AAd44XVtcrTwvKNL_EHaGjR9spwYo9z7vtcipD2aRCUue9bm3j
- zX3XSe52hcOA1eCETefZeXeBDOFU4eYpFqjW2w9.NPITDIIIOTgL_hVKdduAi74UBVaCL03SV9iA
- LP0Jo8mj3XOdGoJu.uN6wi5.W9.gX9NBggQIYFKoPIcgH4DZpEiwQDVyQ2JRmqgGmTAzZvHc6b9m
- 8K6HRTqYTvMuW__z1N5qZmbygCETlEb9soINs4QEKIx4TXGz3Tj1RysmAx1r5ZBeMCuDZIVXh9hk
- jMF6bmjh.pylJ98w4HdeVccaghuZg8wzGqXRbotWtBwWtXOBt7fOfXPp4j2KhTxrQ0KGT0IZOIjB
- rQRmYFk048zwN7k7aQivxWtnj9HSg5nf0OxkoZw2LGwFYV5vI8NheM8A9yOnhuuY_Jy4vhAEU8Kh
- phRqZI5iDPN8N2vS9dQg5QdYALe3IQKE3g5TGKw0UNNzlodAg.ilg5ap.YFC7
-X-Sonic-MF: <deaner92@yahoo.com>
-X-Sonic-ID: c3c89909-dc04-4558-b5bc-d8d9be597dc0
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.bf2.yahoo.com with HTTP; Mon, 7 Dec 2026 03:35:10 +0000
-Received: by hermes--production-bf1-8768df57c-22zkk (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 55ee3ba96626f3eb2e173fb2bf3176c4;
-          Mon, 07 Dec 2026 03:33:10 +0000 (UTC)
-Message-ID: <742efe3e-baa2-4ad9-a0b1-ca02424df149@yahoo.com>
-Date: Sun, 6 Dec 2026 22:33:08 -0500
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=b9/qldos
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf36e63so4388516eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:35:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796614521; x=1797219321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Dsn+RiqffIYqVsjBLNSOcMoAJ+njZsn8QmXErqgosW8=;
+        b=b9/qldoshFgeXn5hS7lGQfhF617knbTAXgiKM0yKoWnlrAzREF1xpSUNkwTg6vdLya
+         L4CVnt7rQmQehxroh+NiKJUkkRfJnsSiIY6od5Gn1pzvpLnl7j8zT18wBgVaI5qQMUzc
+         eR8L6DOqX38abUKql6OcQ4QgGZX9DLM4gPD0LzLGBgMuE14/J3O906y+/J9nhvGimOU8
+         7dBgu81njeA8fD1/wqoQ5oJ9dlDzz1J25nqLIlKzBS5u6kf+kA0sodT0ZMuQqokr1kIP
+         kXv3SUp4u8JwoxZ5FNFASWXXoLSQOgB1NYLNAeitYq22r7silFkwyEgoEg2gL/C2gZN8
+         7wgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796614521; x=1797219321;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dsn+RiqffIYqVsjBLNSOcMoAJ+njZsn8QmXErqgosW8=;
+        b=0Gm3E6073B7udBNH3OSwRfSwKXz5O2zQzCjl1FWv0fy/6TQjZVf7NAj298x+lpGEJu
+         PoWZotuNVmvHKzRljfytShfmBxpYlbIZY36zjFoKTADPomL4cos2wkv2n4dAizJvNLQB
+         Ki8A1RRjZMmcAnm8svitqAX8IVhZqYxzHn/V+Cw6JdiBT0F5RW1kzZoxB0/WovjX5wqk
+         +RvQpAC7q9vSBRCGSXPAlGoSeYQcLTZwUdaMSjGOIETFk2HDyfUhIW9isFhexUdkAHeN
+         ETLnbhcH02nEBkpJRcEnPx2KXzY79wOJc6SAo692zJ0uOd29U20D7OvcoM7iE3aitvVf
+         aiog==
+X-Forwarded-Encrypted: i=1; AL+hErEDIAaYFYEX44e9izB6Oy5Ae2gulZY8HoVDaS6iz3eMcKC3756RTx7dsHz9r0N+fHDx87z9VR5Iee2CJcA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2AntQit+n8OZMk4x813xVL7MHI8Ho+8Qs0BGCE53fixjhp+3B
+	jzjtHXfENSrTO+1Ju0dijpwx59Nl9FYYqAfaTHwijMm39bCklXDtRftWqOH3BcWfHprh08Lu/M1
+	QcCgC5Wo=
+X-Gm-Gg: AZFdTZc6882MLrVmtPMJDzTDib5vs+OYxDwExlzQyLScHRa8yrX/y7xwCX+4dlIRpOy
+	EX7dunCmuYDMnZIv6V23ulcMeHs0Ubc/0PFnJTbA/XuufRCv/zCshkHvDrZ++N+PXAEqx89JlKV
+	wsdNWD+2VjRZhJcv+bTC2rPdNSlX88dxLhxPPftM+Up4B30zC04burQIl+F8XhTVzZx1h82YmVU
+	gnKhum+iFdLCwnQN+8ljLNLAELohQDNZRckDbww3jJGvSb8cPLUCp/lwacTr/9xpQ4nGAlXURSe
+	FSuFeC67JTceORdU7C6n5MeZveLJWe9JZE8K34c4RP2LQJQhvddy72pCiYyEaVCPJl/2T7JfbKb
+	7IJcSBgTdg08cdIs/99Doeov3cy+8+9nMjGK1gQPS/X5D5dYQWC2GoZmnYXaq7/h6SL6kcqIjvw
+	BUQD8wajAOnxPO/b9E+/yoNVr5+RX6rInezpWjKToxSNZk8fZcDeuxlLF1ytWzCBHcxB3SpoPy7
+	OxNuFALLIteBX1RmGRuLyBrxJFE2JAvR6SVgyB7xGyr7o9R8Ax5UbJ7HJ/ceEFu5dyoSZ4muuzJ
+	yc10FMZwDVh2bcH9xjQiIDaQdqScW5iRA6l3FifZ0UiNl+4UX//IjBnEyTYGvplytnt/f88psVX
+	6gNyWfWNJ2PsxUadR6yUZAcLwwBXXTZcyTziSzzBUYk0q4zqV
+X-Received: by 2002:a05:7300:828c:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3875216e324mr8925462eec.28.1796614520961;
+        Sun, 06 Dec 2026 19:35:20 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm38829966eec.28.2026.12.06.19.35.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:35:20 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Yang Xiuwei <yangxiuwei@kylinos.cn>, io-uring@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
+References: <20261206042101.2023015-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] io_uring/futex: don't fail a cancelled futexv wait
+ that got woken
+Message-Id: <179661452026.271878.10279056134271378687.b4-ty@b4>
+Date: Sun, 06 Dec 2026 20:35:20 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,49 +100,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Bluetooth: hci_event: Ignore Authentication Complete for
- non-ACL links
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: marcel@holtmann.org, linux-bluetooth@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
-References: <20261130221722.530577-1-deaner92.ref@yahoo.com>
- <20261130221722.530577-1-deaner92@yahoo.com>
- <CABBYNZKvxQxWrwFDS413PDxR1MLP-QdpCi_CUBwoBd9WA6EFkQ@mail.gmail.com>
-Content-Language: en-US
-From: Jeremy Dean Clifton <deaner92@yahoo.com>
-In-Reply-To: <CABBYNZKvxQxWrwFDS413PDxR1MLP-QdpCi_CUBwoBd9WA6EFkQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
-
-On 12/4/26 9:47 AM, Luiz Augusto von Dentz wrote:
- > Hi Jeremy,
- >
- > On Mon, Nov 30, 2026 at 5:19 PM Jeremy Dean Clifton 
-<deaner92@yahoo.com> wrote:
- >> +               bt_dev_err_ratelimited(hdev, "Ignoring 
-Authentication Complete for non-ACL handle 0x%4.4x",
- >> +                                      __le16_to_cpu(ev->handle));
- >
- > Bluetooth code shall still be within 80 columns.
-
-Will fix in v2.
-
- > Netdev sashiko flagged that there are a couple more places where the
- > same logic shall be applied:
- >
- > 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130221722.530577-1-deaner92%40yahoo.com
-
-Thanks. v2 will apply the same link type check to the other BR/EDR-only
-events, in hci_remote_features_evt() and hci_remote_ext_features_evt(),
-through a small helper shared by the three handlers.
-
-The same review also mentions Encryption Change and LE Key Refresh
-Complete. Those events are valid on LE links, so a link type check does
-not apply to them, and I am leaving them out of v2.
+X-Mailer: b4 0.15.2
 
 
-Jeremy
+On Sun, 06 Dec 2026 04:21:01 +0000, Hang Zhengyang wrote:
+> Commit 9a7cbe50dd95 ("io_uring/futex: fail soft links when cancelling a
+> wait") marks the request failed in __io_futex_cancel(). Since
+> commit 7faaa6812aba ("io_uring/futex: ensure partial wakes are
+> appropriately dequeued"), a wakeup of a FUTEX_WAITV can still mark one
+> of its futexes woken after the cancel has claimed the request, and
+> io_futexv_complete() then replaces -ECANCELED with the index of that
+> futex. The request completes with that index but is still marked
+> failed: its links are cancelled, and with IOSQE_CQE_SKIP_SUCCESS the
+> success CQE is posted while the CQEs of the links are not.
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] io_uring/futex: don't fail a cancelled futexv wait that got woken
+      commit: e0a4ecdc750f4bbe70018a6637237c3f97c2f2a8
+
+Best regards,
+-- 
+Jens Axboe
+
+
+
