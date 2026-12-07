@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663362;
-	b=XFZGwArVz57WNx4JSZxdl05RdLyvy02ZX6y8rT7hIStfttIWl6IX225fS9k7Bs8KwGcM
-	 JROnPxuHo3mXX++fwL7N9gBns7mQ9HPpxss0O0yBudSZk5hh0t9c6gRLTjW3R5RahKZxQ
-	 co9zCz1p8oUABab1m/oI9q8GllCsK+0P7aZJCgAcppI3ybJ1/Ww6T2zHP0PHdhELCjTFQ
-	 zM4WlG8u+yFc9uJeBTbDfdM6JqzTo6HFw4xu1M4EP5tWdyFmnXqVlA7wBqH1hWUilJB9/
-	 KhxQX6xR9RNDA74uZ6MNbfF9T/qeGMCx9N+obVhMnIVEGEPDKFfE7zh98cYO0Dg9jjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663362;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
-	b=BlmQwDqcb6iV4mdEU9IsezhRmM3lWjkjcv/k8rVkXGEZ0nqEGcDqEC12Obh8ccUafnI0
-	 J0i/DywFHcbNQ46Zgy8zOJMvEQGGu6tR9Zy+G5ilWBnFUeTs9MaJOyFwyKd+jDg8ggL6F
-	 DAFY15EwVpXI0X3j3iNcXwMRgr1q7WPvVL8P3viD82/40SBFISwGk8Q6RmpZG+e/uAhK6
-	 VSYM4kalzgNQ3SqWwMx63jpw/qwl3U9lN8emBgBe5vAZvteLJGJCGwgm9fDA7fRqk7iZf
-	 w6tyGz8IWOtRobjckFEjjHMBqglEoJ71Qm+J87tTE/80HGgXGYTeVuP1TnFblQW1UsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/im5HYK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796663489;
+	b=sZkSumqcdLesPGpCERQwxzk9RV9krGTfY7PcaLixT+H1GuSypTewsieAiYRYkvod+CZZ
+	 JatlRzOsLR7QtLan0QviFrxWO7fxun25ykz72aAqEr4TMNaV0gSsIE/XAw1pSUrB/nIvH
+	 SofVwgc6qKH1HkSbyQ9lz2fH9S1PoCS9r/0DSBiXuUKS3LuVBB52ZIJd9IvG9C5q6Ojaj
+	 /FNOOlz/Qx8Ewsxcz0OECDh4vIL1UfV1Uw8wEnwJgnesNktOyX2ecLOdFYDF7KCW9/OQo
+	 Cy3NbiRz7jUNf2I3OLZ1ZEO4ZrlP1XboJhBK3Xi+LsqIbs+iTP/x5kntFpJa4T5dxmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663489;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=AvxxFNWv7U7X6CG+u/c+mc3XXs20NX8EOB/py8RNDhQ=;
+	b=sF5k+5YTXWGspT7XZFpYwd5Edal+3+jM0B/NYXct2P2xu/GHpJ2Dg1OGwOr3VwopSwCU
+	 2JaQUqD5LXhaWAee1ODM10cJuyxdGT+iu9l4uD0aNlLimNXF5jSazWU28Ar1TiQ/oboIB
+	 Bf1cVqVXyobF6Ah+SBIvdgML54h5TnMihvwgSYiL6QYgrxylsLuDIGC/mmBMqUFKqb8yg
+	 wEW/jkcor0N3yHVeXh6Fa1vT8zKiy88WCGeJAti10emmognbrfFa48O+h91e5YLN2AJ4x
+	 tpipn5ZcmrjdqPbySvQB1Gttx++3HxOUyAGzMkFsMu3r5MUBrM0QFmMUYY1G8UQQHQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PKMpLRoN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92F3606A31D;
-	Mon,  7 Dec 2026 17:09:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4582606A33A;
+	Mon,  7 Dec 2026 17:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4582606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/im5HYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34CA21F0093B;
-	Mon,  7 Dec 2026 17:09:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663361;
-	bh=HLlF8r4Snasr7sUsefiRmvePDr2wTVImYfsoBZyGaq4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=G/im5HYKvCbH5Zr6zCAKh0upC0CmHrl/C6SSNJt9wEQ4gXpZF2iMewE2dcK/Oj9Sa
-	 I+VaVt8l2ZHDhZF+NXKZanwC/bs1D9BDAF3aaTCLiy9Ebq5M2Eh376ddbOT6BEg+PA
-	 vohjfBDrcO9ja1YQxc82s4fJ2nu6BIQTEcG9nHI1GQiQcv/RuiDTJiezC/IdQ/KKvI
-	 Utf147ITmw1ELYpEIOANp5+7DXyvZC4qLsCryD3hU9E6MELQRvQjB3+yGOBGVXXtH+
-	 iXLseNX+aQc+kIrD08zyt3Vr3ar189o6nlt66OVRRXhqGthAvI64Naj+z1jvmKa9yl
-	 zqBtEYTR9xEwQ==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
- Lee Mann <leepaulmann@gmail.com>
-Cc: Baojun Xu <baojun.xu@ti.com>, Shenghao Ding <shenghao-ding@ti.com>, 
- Niranjan H Y <niranjan.hy@ti.com>, Waldemar Hamm <waldemarhamm@gmail.com>, 
- Thorsten Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev, 
- Antoine Monnet <antoine@montane.tech>, 
- Andrey Golovko <andrey.golovko@gmail.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203221826.32755-1-leepaulmann@gmail.com>
-References: <20261203221826.32755-1-leepaulmann@gmail.com>
-Subject: Re: [PATCH v3] ASoC: tas2783-sdw: restore the stereo split when no
- SDCA function data
-Message-Id: <179665822814.222727.7558352039745699204.b4-ty@b4>
-Date: Mon, 07 Dec 2026 15:43:48 +0000
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PKMpLRoN
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BE02E201F7C;
+	Mon, 07 Dec 2026 18:11:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796663481;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AvxxFNWv7U7X6CG+u/c+mc3XXs20NX8EOB/py8RNDhQ=;
+	b=PKMpLRoN9/MzzFxMZc8ptDYNn/7TZrJsp7TMHK6alNxJk6T6Qw+hkPxo4Yq2YWXorwNTKK
+	lw9WMZJ+uRHcCggkrmGQTg4hb6wM05KIA+Gd1Z/6YNy9wQaQ5EktrAPeHjU3qG6zq/9qDY
+	EXYZYXTfqrvxO+DwXEYMGaw9kcE1gki4ujZXaTXDH+bJM2vdUJqt/OVnZWzbMtRl+vABmg
+	KxztvFF3bY6x3wIcdrbRKwpA5/URAP6/I1XY35VLz6zB8I615jsLh86jC0enWnMwBnOVBB
+	C9n98ICfAWZUU+tGcnf7uPMMmi4pt6LdOI8LHtVztcujOhCzfHLMPQhpnBwdMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796663481;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AvxxFNWv7U7X6CG+u/c+mc3XXs20NX8EOB/py8RNDhQ=;
+	b=Gv+BgigoNOHT4dPZBhSk4lQHQx5s/B2lBLXlLPpZmBqjI5/Z8wKIjxmRrT1eYpBz6wSSHY
+	FfAKyQrtsHtJMr4Y9hFzof3qc6BbyFThwaBvE4NpX6vYdtK4A6XZ5xKtQ14Byrv5oEf35G
+	2LhLJTBdM1y94cDq90Ng64hbI6jCm/Mgzf2bxMyb06EkKrbDXP20/4gkDqwO/XzOOnSi06
+	lXizEqtFB5W6zOVeDB9sv4een9X+16EVRE10HYTmhBG0KAUMD/9y7+QAuMic9B7FmFnMSe
+	BiulMaC5Q052G3OYCdVetw9eTk7AngvmjTVExL/vQ2LRdOThPg7Fz7+gIDadWg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796663481; a=rsa-sha256;
+	cv=none;
+	b=XW3lemrcxeM0Ydlybw7KrADGL5P7DOK3TCEuNosQuaBoALK/zY01rh+/ZZNAPltsxXKFbr
+	FwKyig+UDrlh4lEA8sYj9N/1JsIDxHZIMQMOEjx2UAn67ZZnwPDDEVYteG/BadY0V0yoA7
+	VwX5iwxIqsJyAvfrnMK+yg6DhMp6GOmIUPMmKe1NU1EhTxA3kQjAYykIl7mksQKuZPXexA
+	wL9MF/fRmn1LbyaPVFJOZacFtn+1uVUWERr44P08SwgpjjudO8yeNcukscWKz07CEy+ALq
+	h/x0iZFjxm+3Hpbo2ygBDtkvp/CIgbeKJ+Y1aQiU+0T7nEuqzmH8Mgwmfx744A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+Date: Mon, 7 Dec 2026 18:11:21 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: =?utf-8?B?U3TDqXBoYW5l?= Grosjean via B4 Relay <devnull+s.grosjean.peak-system.fr@kernel.org>
+Cc: Vincent Mailhol <mailhol@kernel.org>, 
+	PEAK-System Linux support <socketcan@peak-system.fr>, Oliver Hartkopp <socketcan@hartkopp.net>, 
+	Andri Yngvason <andri.yngvason@marel.com>, Wolfgang Grandegger <wg@grandegger.com>, 
+	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	=?utf-8?B?U3TDqXBoYW5l?= Grosjean <s.grosjean@peak-system.fr>
+Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is
+ not started
+Message-ID: <20261207-curious-laughing-grasshopper-9834ab-mkl@pengutronix.de>
+References: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr>
+ <20261207-innocent-tuatara-of-fury-873439-mkl@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,46 +91,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
- h=from:subject:message-id; bh=EXwW3M3reLgJipHJiPwkXMEkjIZoqD/h2Qjzp1/XfFE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFXtiWbYjfLrotmfPlfB61zOCr209ZHooI7bG7bJtfe
- tBYecabjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEJ4jhf9h5QQ29tMtSOhv7
- l/ZGud56fSuM78mnhVaeXW5OKzdwGTMydOjzeGi7rju1pHXmhDIfh4x5K2u7lzUt2vUl8hfvGq8
- cZgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tevajlmx3ahpekqa"
+Content-Disposition: inline
+In-Reply-To: <20261207-innocent-tuatara-of-fury-873439-mkl@pengutronix.de>
 
-On Thu, 03 Dec 2026 22:18:26 +0000, Lee Mann wrote:
-> ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
 
-Applied to
+--tevajlmx3ahpekqa
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is
+ not started
+MIME-Version: 1.0
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
+On 07.12.2026 18:01:19, Marc Kleine-Budde wrote:
+> Hey St=C3=A9phane,
+>
+> On 07.12.2026 16:51:56, St=C3=A9phane Grosjean via B4 Relay wrote:
+> > From: St=C3=A9phane Grosjean <s.grosjean@peak-system.fr>
+> >
+> > The PCAN-USB Pro and PCAN-USB FD decoders only check that the channel a
+> > record is for has a device. They still handle the records of a channel
+> > that is set up but not started:
+> >
+> > - since commit fb9ef2260256 ("can: peak_usb: register the netdevs only
+> >   once all channels are set up"), all the channels of an interface are
+> >   set up before any netdev is registered. Once the first netdev is
+> >   registered and opened, its RX URBs may carry a record for a sibling
+> >   whose register_candev() is still running: the decoder then changes the
+> >   state and the statistics of that netdev, or calls can_bus_off() on it,
+> >   while it is being registered;
+>
+> can you prepare, just in case a v10 of your series, where you squash
+> this fix into the problematic patch?
 
-Thanks!
+Seems this patch needs rework. I think I'll postpone your peak_usb fixes
+until sashiko is happy.
 
-[1/1] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-      https://git.kernel.org/broonie/sound/c/5310547c148b
+pr-bot: cr
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Marc
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+--tevajlmx3ahpekqa
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+-----BEGIN PGP SIGNATURE-----
 
-Thanks,
-Mark
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxbotwAKCRDMOmT6rpmt
+0lewAQCsB7/b0RgSTGILhcpoakdyNwae+orvxOJhVXxGiP5pyAD/QP43WuHkDNE+
+5dZnDalIsM8J9F1Jk/r7syS7B3veQwc=
+=NqyQ
+-----END PGP SIGNATURE-----
 
+--tevajlmx3ahpekqa--
