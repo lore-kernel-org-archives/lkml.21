@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626849;
-	b=LSm8aGhAiBRWzTUKkmQzjC8hzfnV2o49AgPEXaCMXjuQPR01ZlmIl8/D44YMhf/4J+Aa
-	 uwqNsTZXtqHpnmN/Ri4IcV5LguxByfDWtB376WstmT1Zk6JfjfeDCyLik7I48lWvPnRg0
-	 rO2E/3q2UGRQPrRKWsJW4LjbTqf+m5lup8WWaQMZEsyIsbYQXb9Hy1SsQGHiETf7HVV/1
-	 8Fh0iwiGhSZQ0hEcDrg68HLdfIPK6dLixPalbD+oW54Tjlm/UiEzTJtdW799dgFHF1AM/
-	 H6ymcQ6SBNo56ZC15BOdeWxmjK1oCXWNwLQgc1WDi0wnycpPMRgACr8qWKfn63d1afw==
+	t=1796626858;
+	b=zCF1z7l8k466gBf0aK4Mp/3mWb6qbSyJTitRoRM6Hj3EV9iaR02UvdYFtQvw7J2Li8rL
+	 y91as3gH1Tt6S4h4iwsYw8Gp8B4YYxYIukPpGop1M23G4Oso/2k7stbxl+OU0LQZuSSbv
+	 79+Nl8yxaDNgGc6AcobNIKQvaKLdLNhUKYCzcYvnm32EJiLB3h+aVn43TE6CPcRrfc2g4
+	 Lf46PaSXuqqgrF2Lz+SfZ+YHe5/i+pbBSuvowwgwNxK8+GCjt2/wYhs5msTB+J1lDFcpE
+	 wzuPfjzqd/zotPvuT72taaaqkAQ67lvSohIz1pR/2dBPsM50Aeoh0dTCgeQkUwPZqBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VOyybVKkfNBGonuj/qSjZ3hUggVDSwx793yGzn4Ak2Y=;
-	b=bi8EDFmN6Yrdso1GRBiSC6V2kN2ie/L15igQFc8zmZ+ZqbWIYLom8XYhj5TAHIpcZVx4
-	 zY0JY1sOR0kU0egBdFbl91r25iSu2EFNlzT8aLxVuzFHiWwetEIf1gRUPu2+SBsMhsx03
-	 eRyN6q5ZilheUInQwR1Fr4MKT/xivEpkuIf6qfw0gUKKS7r79incSFo4R4LCoCqM3mlcj
-	 KAvgHAaY4hhzRG1lb87rsV7dI4v9nwvIXXNrTYZw85k+FsJPCzL+Rx88R2nkiSeKeQ48A
-	 a3LZfGoWFUafO6jpyhDlBI9Tz0HVrytLgXytJXLWvjENFntiUVdqtta1Wm4dQtXUh6Q==
+	bh=ScEQc9p/+QdDSTd3apKOh3Gwh/68Bnntb+opuo3ikqE=;
+	b=qbauc5ew11gHJ6W5+0s0aK5eUQ1iJBs2I9yyjGjhS13pJ0YyGadW5uQzGB+YZ2OUdWns
+	 ZwLuDps18YxAk9XViYZVKFMXV765/bvYPM2qIjx5epNISNXqxAWPsGqgmv6XbWh+KF2VV
+	 z2ORcH50bOFwnGi/co/a0O6GYO8q89wPJdFuLAUCAWorSHXzNCoVs2epkSOQATe9l56+H
+	 XpKuSlaT7Dd3d2zvowezfm6LvADqegMqU7miNQcKUY21ICQLrdmGRUV27pWiE2eLOpDPX
+	 rMMnXUBi9GbtNLH+AwI01ess0ayiGOgK3RrbOS8egmy5TB36K4HBMTIGO+7IDCmQStA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds3cHgk6;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhSUDZuw;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDC2606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDC2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327F9606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327F9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ds3cHgk6
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so243146b3a.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:00:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhSUDZuw
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so1204262a91.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:00:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796626848; x=1797231648; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796626857; x=1797231657; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VOyybVKkfNBGonuj/qSjZ3hUggVDSwx793yGzn4Ak2Y=;
-        b=ds3cHgk6F3vdB6VafPpcxXKSy5sOKcRwCOjv+Qjn3hj9NKIL38bGfFl2zypcYhRR/1
-         5o06wKwioyopjYO6PTu3YaDJ2ayNQcJR9bUYc90kiG9unq3rJu28xvCgohwCXJ5m4uXl
-         qWD9sLzH3GxcAoq9k/cuZ+b3KvdkJJSLs/DpHE4blq4he/I+anoMs/VjuQGHFEzumzgr
-         06yL/sYrv2+PfFCys/X/MX2cWWXLa/u7dW/rPnr5BIg2pXfxbguVq8LRuLiUxyqaUREi
-         gsi3Cksxr8A2RLuin25sc6Gz2GZ8A/1n86tIfbh8+aua/WgKfZx/Js5kAqOUiKX4OC7v
-         16sw==
+        bh=ScEQc9p/+QdDSTd3apKOh3Gwh/68Bnntb+opuo3ikqE=;
+        b=KhSUDZuwjffUeQb3gtoAuHhgp7+h0UfWstRETXF0BQh6/525P4OBmyXTZ6oz3+dwFK
+         plVfagj8jzoPiewiVhNCg83VvYaM8nyFk0TzVwHwttvevsO8NmQ45CG5EnnC49UhO30k
+         Nml6S/43WQnZHUUNrtbBfoNqKTEyJr1PvmyR3VDJnLur0pE7raQaO1+WhhQGiSzZtmoZ
+         zw6vkkNEkA2onS9DIMBtGY3msJAO2XlrmBA58eMdR9OvTm8+/BTrAVKwpD6Tn1YBvemN
+         twGLqMyfuxTFBT5n5QfNJ/4EE5RyZaMNtzvRfLq1HlA77O84H4j6a3OZANpt6xPXtGS/
+         Y1tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796626848; x=1797231648;
+        d=1e100.net; s=20260707; t=1796626857; x=1797231657;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VOyybVKkfNBGonuj/qSjZ3hUggVDSwx793yGzn4Ak2Y=;
-        b=dwj+31FSQh5Uc5foyEjCMtbSCCBT8TsCeLCCM+gHrnZD6nKT+fr4j2+w+592xiOkD8
-         08TPC0ZVC3HVTIto+nam3S1p2k/ImHLmNxJMctwCtXEpDoitWxH4Pp+fNQmVVBGBWu1m
-         uCby/L95213zOteAtSVQx1k4E7CiyqTwEk5t4pzGPJNprdkerhoffMq/a0LfVdh8OA+F
-         Vr0z9fJJql1Vf99y8Pf1dVFX9jW6C10Y+1NnabctYb18bsqRrzCN+2cbEavqvAxKNdiE
-         SURlKp8jJMX/zmRDrvc/GebbIfJhboNoU2akvV6ZSrOfQBFF+qPj46Qy4c1Sq4tEpHrZ
-         /LWg==
-X-Forwarded-Encrypted: i=1; AL+hErEmRkeam/9at4/qAdF3ygipQDkdXqcP2BIYZDICrWIUd726puEI5vd328la8XR3gYqw7Sfcde4T8QIiWzY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kXLFrE2VCtt/1aE3EcYuIt+8YGeaLU6DZrQgitr4N4tqmSE12
-	x+FHTvtJHWDVU9xq+Puij8QJhuCbUOzy21i10p787DXP7o2Ma5AjkqUW
-X-Gm-Gg: AZFdTZeyW4uB+qwRfSEeEfjG5Ryp97qt6/MrhMBKjr8h5pBv4nR2pX9xWQcxKrgPk7i
-	7aasq7Ykz9Dv0UeyAa9HOUUNJloelyjEREv/vbXOl2omUIUpShk80dK7dCQCdi5SLiVhVhb0dwf
-	PKyH66SwWE0TR0/LPag1O6XRjEItACTnUuGSqnWsEtIg3OrOAQbS+BS0d7DaVx/UC7EQ9wzAjmN
-	QA2cFwfojd1hQ2VE2Ks0TCzji3/6VvsL1gZb+GyQSr56PE/QNzuQW7frafrh65h3WmGk1BD30u8
-	9uUfDqyCFhLxyLzbdShshfR32I2vcZThuFls+d/0okDpqi1zGv2IGe/q2oUl7JAbCWSZSDArBX9
-	MaNwX0Gwognvo6ud8gBg0+zHV4UOZPnkFnWgJUUs/I4OQLM6yk31tegC2cY+7xdlv63335LBrwl
-	Kx5p+QR/E9dRQeyHcx6GRt2W9yvmHMqBJGrfclLHFwSN7qiOkxnp6V9EsEpHQLSb9z0dzh9o/Zn
-	1cjnNQVwLqrafPPu0+l39c1LTS0kgp/9RiSAJVMZgg9dfxdLPFnASmubiyr/hD9KUfHxGlt3M8h
-	YwrKPt3stSrA0d8Hh7ueIbU1E/aVS4LkhI/KiEzUxjPBBkFYHyZHvmHtWEkdrHEZ3VOQ3Grytud
-	dXeriABfQ4u474GfxNlX472QKaDjhK4e5LLfdIh+jvCJIzrEm
-X-Received: by 2002:a05:6a00:e05:b0:8e3:c62:3f05 with SMTP id d2e1a72fcca58-8e30c6241c4mr3429b3a.57.1796626847633;
-        Sun, 06 Dec 2026 23:00:47 -0800 (PST)
+        bh=ScEQc9p/+QdDSTd3apKOh3Gwh/68Bnntb+opuo3ikqE=;
+        b=L7abo9ZE9J1IEHObl4nMLukozzblbWZIB/uU/941K0AzyOBFR27bztuY+3UU1Ohnz6
+         4CVgxdob0A/h5dbnDpwGRCq65wy0UFb/FNglufcZ9QoNGLwEJFf/049nAsoeGtHA9+fk
+         HgR16YVPqTK2pqMzr1adM3NHCEq+FHHLrz4II/njW9imltWCqfIhpTOy+jYgqqfXmY2M
+         Zj0YiPYq78KtFOhO6KswseFBjy/Qv9F+Hsp0Aa1+ja/hDTb12lOCVNXivZcb1LqvDa3h
+         ePf8zcr7a5skwH3E1W7NpWO988QEKZBEWN1iccy3xJ6udP5PdI6mleF0f/nhBBGe0UnJ
+         S8dw==
+X-Forwarded-Encrypted: i=1; AL+hErHt4p9kCAAumC8NbDJzr70jNnWVsM2cMZXYNShJuj4d70pzi+NxL7CintexHTa2aIHteJd1j1WPtyHOzsU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNcNGPTrdff1QAhag4NCTrdoSfh9ENYqlBZkwCwPY3Nr+cvcDy
+	A5rphd3pvz1weVe2W3D+6CPL/ned8AoZZfftSw+GuryYcf5tu6geIjMD37bW8xJguyK7Jw==
+X-Gm-Gg: AZFdTZdvD5NW0HbkvnWtbe/tUCAsUn2YfCforMx+TrcJtqzGPR7cJ+ZB8HdfDk3gMdR
+	s/IcuDVwEc74r3lYVSIXR9wVwDfVmvv4ADy38UF8Fhc+Bd1WOB2fkP+h0TrkQEwM7oHkz2WWZ49
+	/8nLu58T5uJOKMBE8hqIRiMlUDkbGnVdbx+AC1RbvrDz1Pz9zpZdwAgPWVGcoy5vB9phg3Jg2U3
+	UTizEFmA7uWBupXzgcY5dH8Jo9cV58sc9aOrFe/6rZdimR6tQE6IKq8ue8hRlNY8hMQtnvQTNnA
+	bx/NF2Q8osAn+YIoi7TfeG3jizS8aTVM+zb6L0zp5z0HmCJsnIQpItYaseR9sQ6XTpYdzqd5FrQ
+	q/O1qJqrN0Lfk+2CMbe680AXtQuWNdELeNP3o4UoAKB9XcCCkettT9N+Sv+Ejn4NhiVZ3mGPfyb
+	BUeSLj9rfKlZ3g5OVbCRgxX0VYrqN+G2MS8eckK69tJzZLSeg7C7l4mXSPZ1fmZ3zCA19yudNtu
+	SHAUSi5gDl1kQBlzH7g7BM8MpbLkUu+7BUJTyWL1L+AFPZj1eWcRjYeR8eO9c2odFGkCrxp9Z/K
+	OAMRntjLcRmfIExFG6uDDnv9411admV+m2hKK+z4amOQNLkhKA8uGEiWVNIWHPbfe8cIcg+6YQp
+	mHE4AdkkFpjZmVj3MRjHm4pzr0+zbLPQ3vG7zCahGfYjlDKbGALIC1JkdfbadcjcGcY4=
+X-Received: by 2002:a17:90b:2dc3:b0:3b4:1336:4f53 with SMTP id 98e67ed59e1d1-3b5e0539987mr7273955a91.1.1796626857144;
+        Sun, 06 Dec 2026 23:00:57 -0800 (PST)
 Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e179664290sm1270459b3a.42.2026.12.06.23.00.45
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b7d30ccec0sm4316085a91.4.2026.12.06.23.00.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:00:47 -0800 (PST)
+        Sun, 06 Dec 2026 23:00:56 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
-To: Dave Penkler <dpenkler@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Adam Crosser <adam.crosser@praetorian.com>,
+To: Nas Chung <nas.chung@chipsnmedia.com>,
+	Jackson Lee <jackson.lee@chipsnmedia.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] gpib: protect descriptor address changes against concurrent IO
-Date: Mon,  7 Dec 2026 15:00:42 +0800
-Message-Id: <20261207070042.2592834-1-shunsheng1218@gmail.com>
+Subject: [PATCH] media: chips-media: wave5: use uninterruptible lock in release
+Date: Mon,  7 Dec 2026 15:00:51 +0800
+Message-Id: <20261207070051.2593032-1-shunsheng1218@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,189 +101,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pad_ioctl() and sad_ioctl() look up the file descriptor without
-file_priv->descriptors_mutex and do not check desc->descriptor_busy.
-Commit d1857f8296dc ("gpib: fix use-after-free in IO ioctl handlers")
-added descriptor_busy to pin descriptors while IO handlers drop
-board->big_gpib_mutex.
+wave5_vpu_release_device() runs from the VFS .release() callback, where
+returning an error is ignored and the call is never retried.  Using
+mutex_lock_interruptible(&inst->dev->irq_lock) lets a pending signal
+(such as SIGKILL during process exit) bail out with -EINTR before
+removing inst from dev->instances and cleaning up the instance, leaking
+it and leaving it linked on dev->instances.
 
-When IBWAIT sleeps in ibwait() after caching a gpib_status_queue pointer
-and releasing board->big_gpib_mutex, a concurrent IBPAD or IBSAD on the
-same handle can drop the old address reference count to zero and free
-that status_queue, causing a use-after-free in wait_satisfied() or
-general_ibstatus().
+Use mutex_lock() instead so a pending signal cannot abort the unlink and
+cleanup path.  Other close_func() error paths are left untouched.
 
-Hold file_priv->descriptors_mutex in pad_ioctl() and sad_ioctl(), return
--EBUSY if descriptor_busy is non-zero for a device descriptor, and finish
-the new/old address refcount update (rolling back the new reference if
-decrementing the old address fails) before updating desc->pad or
-desc->sad.
-
-Fixes: 9dde4559e939 ("staging: gpib: Add GPIB common core driver")
+Fixes: e66ff2b08e4e ("media: chips-media: wave5: Fix Null reference while testing fluster")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 ---
-Compile-tested with W=1 on x86_64 and arm64.  No physical GPIB hardware
-is available; tested in x86_64 QEMU (KASAN + lockdep) using gpib_common.ko
-with a virtual board and /dev/gpib0 ioctls (unpatched triggers KASAN UAF
-in num_status_bytes(); patched returns -EBUSY during active IBWAIT and
-passes refcount fault injection without leaks; an unrelated pre-existing
-gpib0_autospoll __might_sleep warning appears in both runs).
+Compile-tested with W=1 on x86_64 and arm64.  No physical Wave5 hardware
+is available; tested in x86_64 QEMU (KASAN + lockdep) by driving
+wave5-helper.c against in-kernel videodev/v4l2-mem2mem with stubbed VDI
+and sending SIGKILL during /dev/video0 close under irq_lock contention
+(unpatched leaks 1 instance on dev->instances; patched cleans up cleanly).
 Assisted by AI (Claude/Gemini); all code and testing reviewed by the author.
 
- drivers/gpib/common/gpib_os.c | 111 ++++++++++++++++++++++++----------
- 1 file changed, 79 insertions(+), 32 deletions(-)
+ drivers/media/platform/chips-media/wave5/wave5-helper.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/gpib/common/gpib_os.c b/drivers/gpib/common/gpib_os.c
-index 384800e6bf975..f0acb118147d8 100644
---- a/drivers/gpib/common/gpib_os.c
-+++ b/drivers/gpib/common/gpib_os.c
-@@ -1494,33 +1494,56 @@ static int pad_ioctl(struct gpib_board *board, struct gpib_file_private *file_pr
- 	struct gpib_pad_ioctl cmd;
- 	int retval;
- 	struct gpib_descriptor *desc;
-+	unsigned int old_pad;
-+	bool is_board = false;
- 
- 	retval = copy_from_user(&cmd, (void __user *)arg, sizeof(cmd));
- 	if (retval)
- 		return -EFAULT;
- 
-+	mutex_lock(&file_priv->descriptors_mutex);
- 	desc = handle_to_descriptor(file_priv, cmd.handle);
--	if (!desc)
--		return -EINVAL;
-+	if (!desc) {
-+		retval = -EINVAL;
-+		goto out_unlock;
-+	}
- 
--	if (desc->is_board) {
--		retval = ibpad(board, cmd.pad);
--		if (retval < 0)
--			return retval;
--	} else {
--		retval = decrement_open_device_count(board, &board->device_list, desc->pad,
--						     desc->sad);
--		if (retval < 0)
--			return retval;
-+	is_board = desc->is_board;
-+	if (!is_board) {
-+		if (atomic_read(&desc->descriptor_busy)) {
-+			retval = -EBUSY;
-+			goto out_unlock;
-+		}
-+		if (desc->pad != cmd.pad) {
-+			old_pad = desc->pad;
-+			retval = increment_open_device_count(board, &board->device_list,
-+							     cmd.pad, desc->sad);
-+			if (retval < 0)
-+				goto out_unlock;
- 
--		desc->pad = cmd.pad;
-+			retval = decrement_open_device_count(board, &board->device_list,
-+							     old_pad, desc->sad);
-+			if (retval < 0) {
-+				int rollback;
- 
--		retval = increment_open_device_count(board, &board->device_list, desc->pad,
--						     desc->sad);
--		if (retval < 0)
--			return retval;
-+				rollback = decrement_open_device_count(board, &board->device_list,
-+								       cmd.pad, desc->sad);
-+				WARN_ON_ONCE(rollback);
-+				goto out_unlock;
-+			}
-+
-+			desc->pad = cmd.pad;
-+		}
- 	}
- 
-+out_unlock:
-+	mutex_unlock(&file_priv->descriptors_mutex);
-+	if (retval < 0)
-+		return retval;
-+
-+	if (is_board)
-+		return ibpad(board, cmd.pad);
-+
- 	return 0;
- }
- 
-@@ -1530,32 +1553,56 @@ static int sad_ioctl(struct gpib_board *board, struct gpib_file_private *file_pr
- 	struct gpib_sad_ioctl cmd;
- 	int retval;
- 	struct gpib_descriptor *desc;
-+	int old_sad;
-+	bool is_board = false;
- 
- 	retval = copy_from_user(&cmd, (void __user *)arg, sizeof(cmd));
- 	if (retval)
- 		return -EFAULT;
- 
-+	mutex_lock(&file_priv->descriptors_mutex);
- 	desc = handle_to_descriptor(file_priv, cmd.handle);
--	if (!desc)
--		return -EINVAL;
-+	if (!desc) {
-+		retval = -EINVAL;
-+		goto out_unlock;
-+	}
- 
--	if (desc->is_board) {
--		retval = ibsad(board, cmd.sad);
--		if (retval < 0)
--			return retval;
--	} else {
--		retval = decrement_open_device_count(board, &board->device_list, desc->pad,
--						     desc->sad);
--		if (retval < 0)
--			return retval;
-+	is_board = desc->is_board;
-+	if (!is_board) {
-+		if (atomic_read(&desc->descriptor_busy)) {
-+			retval = -EBUSY;
-+			goto out_unlock;
-+		}
-+		if (desc->sad != cmd.sad) {
-+			old_sad = desc->sad;
-+			retval = increment_open_device_count(board, &board->device_list,
-+							     desc->pad, cmd.sad);
-+			if (retval < 0)
-+				goto out_unlock;
- 
--		desc->sad = cmd.sad;
-+			retval = decrement_open_device_count(board, &board->device_list,
-+							     desc->pad, old_sad);
-+			if (retval < 0) {
-+				int rollback;
- 
--		retval = increment_open_device_count(board, &board->device_list, desc->pad,
--						     desc->sad);
--		if (retval < 0)
--			return retval;
-+				rollback = decrement_open_device_count(board, &board->device_list,
-+								       desc->pad, cmd.sad);
-+				WARN_ON_ONCE(rollback);
-+				goto out_unlock;
-+			}
-+
-+			desc->sad = cmd.sad;
-+		}
- 	}
-+
-+out_unlock:
-+	mutex_unlock(&file_priv->descriptors_mutex);
-+	if (retval < 0)
-+		return retval;
-+
-+	if (is_board)
-+		return ibsad(board, cmd.sad);
-+
- 	return 0;
- }
- 
+diff --git a/drivers/media/platform/chips-media/wave5/wave5-helper.c b/drivers/media/platform/chips-media/wave5/wave5-helper.c
+index c3d34be833ff0..035fc04dc0769 100644
+--- a/drivers/media/platform/chips-media/wave5/wave5-helper.c
++++ b/drivers/media/platform/chips-media/wave5/wave5-helper.c
+@@ -81,9 +81,7 @@ int wave5_vpu_release_device(struct file *filp,
+ 	 * in the wave5_vpu_dec_finish_decode.
+ 	 * So the spin lock and mutex were used to protect the list in the release function.
+ 	 */
+-	ret = mutex_lock_interruptible(&inst->dev->irq_lock);
+-	if (ret)
+-		return ret;
++	mutex_lock(&inst->dev->irq_lock);
+ 	spin_lock_irqsave(&inst->dev->irq_spinlock, flags);
+ 	list_del_init(&inst->list);
+ 	spin_unlock_irqrestore(&inst->dev->irq_spinlock, flags);
 -- 
 2.34.1
 
