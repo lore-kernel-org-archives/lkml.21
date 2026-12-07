@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796614600;
-	b=O88+Vl8vDaC9GdgUk0qKLcESKU3eSUWYgjE874sVt90E9dUTCUOzq0qPnmqissbgqBUq
-	 o23nl2zD3taGJBfA++mSSBajjxzjMk5pOh/3yDVih4g3ZbHYp1KXyejJMM6/r/HY0WMN/
-	 t7/ZqQcg0ZwCz/LPbSlyNHhtlvRYHXI3S8EIwehbdOZk+mXxKXMnrsHSERrGBaE9u1iED
-	 lZk0nxS6cUjw+DmgsdEO25Sqe4e5DLm2KNEZHYy+Gx/HCYS72nJsmmXdC/XHHwMTdaa5m
-	 5dgnsAoDwnpQ3wPz3kpt4sTEGsfNRqV22GxYanmpuuacxBoulf5PAWzOJEUASEzDTig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614600;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sjpnoSWoYMElY8LJnCnXLqlBUB3VYTpRL/ubP3/Yth8=;
-	b=qalhfcGluklQm20lnMaLYYQc1aHA4rcwnKujX7lBWnTZWG3ujJw4My4PYcgDT3qEV30S
-	 NdMSGLLQIMCGOCuZ8cExPcBAHaNasc9RbAoLtVWeJbXr6pQE8SkOyxmgwLM5Ysj9jx8Il
-	 cskjgdPBl0rbrrhoaT4ET2zwm4IenTuxGQ0DOLL9xRiNrFzJnqTN3X4V5v+nsVakPgY+G
-	 K87Pto7oXyNyJHxMAWRwZ3a6Pv4/U456Kk1AjDo0EO/SwvqmnYrS4uB84mpQ+jqI6dNIR
-	 LhR86m7PjVnAVaM5rmGBg+DeDyGP91V+hD5sv7f9QBEv4NAdbsTzFAiyZ9mwBO9dnKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nokia.com;
-	spf=fail smtp.mailfrom=nokia.com;
-	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b="AL8/U4VB";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.20
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010020.outbound.protection.outlook.com [52.101.193.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796614606;
+	b=klvLzUdM+qy9IOzyMmtJF1duNT4nVsm+trsCHSjfss7Lyo3aqomRAQDgg9Zx+f9R+O5C
+	 jOqNfVkJ7yF28xXVrHnRc2UJvUeq4XgEuc1Zg4Ii1bxe0reD9gVN2lga7yqVCWi2cPiaP
+	 B1iPJ/RhYAl76ZDdlarkZSn7VdSea3EOiB9tE9DJarZ4M9d3TiYFZPLlM1ySu7p4fkVLK
+	 zzMTWQ6O4cDYTc6g97XoxP9PzB4ciBAFgbigddbts07tLlyQQAN5uM1z2Er4xOGONQLxk
+	 99tjluuSamiTVJv2P8Zw6f2Z4jJ6r3SVUVRMtn67LZyxxPqTkI7hwEDmAUKoEvhNelw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614606;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=3KDuriIMVniGcD8K5BLThz4bpkgKmJ4GOxSevCZhfYA=;
+	b=0icAodLayU1yReSbHp62xyE4agh2i03lwQU/ubDTqq08fKg3yEgit+ogMOCzf+jN4RD9
+	 hnypeA5db5Toz7IfSQh4As+6hC8brkOXtZ7++aZ79RtsaLJnyO6vURZPCnmA+BnVpMqIm
+	 cwqR/r9JZfUbslc3ZD7VYjc4EA4DHRPF9h1y9l3t8iIpuMqv3sCB5VYTW1QK8GMOn0XxT
+	 MvxhamguRREklLSMd9nk1WatofPBr8shCujXgJw3BC4lzvYAYQ43iUNkiHbXze6wjd6Jo
+	 t/WC9b1pHi02buusnFMlL+lIKPfeSU5OPnabF7ZSZT0WvuW8LU3dAgKnG6J3jS3hTkw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLhZuSTf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DE8606A330;
-	Mon,  7 Dec 2026 03:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24DE8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9795606A321;
+	Mon,  7 Dec 2026 03:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=AL8/U4VB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J+RxtaT2T5pg5tU2H2ctv3jpD+qhsIWZCO7i6m8Wyk14I18DeWZfDTjumpx1y8EbKlOgHz2WehwGC62cYoD7X2CyjVHEYuTQr5XXl5CtEf0fug2QzD6Ax60vUDS9ZE+/7q29Yks1toWvMfBCQT4nZVPorIGrI9TPU0WAK8zTCpJWyN6JQ3zOT9wAhUG/FNMYpuyadAUY1ZQ3dDzv2CNv3L8VBDWFH3FUih1DrNtGNK3g6GHVd/TFXHdrkLGVQNmAKpEqkkFs4NjyRtMMuECzV0h0ahKnPx4KYM5HHzVLL0gSXlgCtreKeuvCv5+ta35kqQhB0ah/+L89SdL+b2GMbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sjpnoSWoYMElY8LJnCnXLqlBUB3VYTpRL/ubP3/Yth8=;
- b=MSDGoX7/80ICYWAUxIk6LS9j3HoJFVD1bhEZdR5O1J3pBvqQn3+WXVX2+ECAtmtj1OkKOTtU3bpncIVCVO8I5/zY53C14YWFjCqUHOsj54OExeKtsnsrBCvkAxW3gghO9v7NcqaE7fWLqWghiLc5seZg8DtiSr8akvlGtENj8+1AtylkYoz7IduX4YY6XLRIoKjogHgCWZh+QBk2VQYX7vnqzkgNyEvfV6Y4/zLJjqFK68kVJjDnXGzWHv4plVDgBCDr01ME64LbpIMIHG8HZ+DFnVpY0qf3rlDtze152QCKNm9Jpn5LQTHtsGKGBkdvkUbIBjtQ4EHunkXtAnmjOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sjpnoSWoYMElY8LJnCnXLqlBUB3VYTpRL/ubP3/Yth8=;
- b=AL8/U4VBhxQvALL6eqbyiH/c2L5Z++tevox7+w96vvNg0RTxf/X7fHhoeQHjIC9jPRIgyOxJyYTZaV2ruNTpJyatja42odR4ih+WVZifd9R1sJ9FKnpFgdIQmQyl52tlo8B17zDyQ4dzL9F9KDvxlrCettH27y9wndOrY5d93+msER6tcOtqEXQat72qFMcr0kIxHiImoVOqZWhgzZWs1iyaDP0HWD8GHiTGkqC9do0NYduimnsIrpNgQmt8+BNaNJnSOS1UlSUYbpRyox7rXYzTfnk7SS4Fn59rOq9crMQcM/b0NQa+4F6gm1LG+RuIJlYYrbh+h4fJhYqIpwb5ug==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
- by BL4PR08MB990053.namprd08.prod.outlook.com (2603:10b6:207:302::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 03:36:36 +0000
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 03:36:36 +0000
-From: Anthony Pighin <anthony.pighin@nokia.com>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	x86@kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kLhZuSTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB6C1F00A13;
+	Mon,  7 Dec 2026 03:36:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796614606;
+	bh=3KDuriIMVniGcD8K5BLThz4bpkgKmJ4GOxSevCZhfYA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kLhZuSTfWOEJkciYHNgEnr9p/YDHrhwS9AiUl34eAyTVCntxjivu34hRqR8wwCmxv
+	 mtn3WtRYZi4FEPaDNyjgJ7K5FiS9WVuedlCi5nVpwXX44D/cJOmhD2NAPZgxIrtrEU
+	 qj8KSu9APjsm/oAmYvsKq66LJzOvkM5tO+Wa+xd5brSRw872RFb9WOnMSVtE0bXyiZ
+	 /pG2vCotQN/9CgxWNFi5GfH5cpmrga88Hi5jJ4o1Pb6NcHROsdUePkV7amTp8ID5Vd
+	 ekmHJJsTumov9/vheT9Suq+pEJVK0FkYsnIhkVkuuo9f+CPC01shgz3xfanxanzL3e
+	 dgkyN0vqfk2jw==
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mario Limonciello <superm1@kernel.org>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	stable@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
-Date: Sun,  6 Dec 2026 22:36:33 -0500
-Message-ID: <20261207033633.330924-1-anthony.pighin@nokia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205232144.GA1152559@bhelgaas>
-References: <20261203145647.707695-1-anthony.pighin@nokia.com> <20261203145647.707695-2-anthony.pighin@nokia.com> <20261205232144.GA1152559@bhelgaas>
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH0PR03CA0271.namprd03.prod.outlook.com
- (2603:10b6:610:e6::6) To BN0PR08MB6951.namprd08.prod.outlook.com
- (2603:10b6:408:128::14)
+	linux-gpio@vger.kernel.org,
+	tzungbi@kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v17 2/4] revocable: Add KUnit test cases
+Date: Mon,  7 Dec 2026 11:36:10 +0800
+Message-ID: <20261207033612.161242-3-tzungbi@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207033612.161242-1-tzungbi@kernel.org>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,128 +70,770 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|BL4PR08MB990053:EE_
-X-MS-Office365-Filtering-Correlation-Id: fd9204f6-b2fe-4689-3421-08df54134bd3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261021135927099003;
-X-Microsoft-Antispam-Message-Info:
-	hG5/YxCPufUb/9OEn6N9teZd99i+8QMVnsQXPVeNPHdMZja4mZ0epwEC5ndW4emWWTorAcvQzjYqvkMdKXbP0PCt1rVWmOkiAYUkLUsOsoyo9EZmEVsFdONiuaUVrmA1wbiXx7WyyK/Q0eZ1z+Y69RWaiFWEj6z3j6VRPaf3v2W+aHevgZT0rUY8eWm2UlfQdyEKfBi/CWeIWffIcunSv5rl/ZrDmJrykvNWLJnomLQ4f7poKIA0FO1THGmRSWxWIejAM4br2Ja+L3VKhlELthzNlP68sz5Dy1QotDKVxp+Wzr7i67CpVDwc0U9dUYXoafkJwW5DW44WY9zZAaJQ1nULEhbzSJNGcoN07UlnkknLA+zsJswlwclsTIbn5bbaP5RUXTePYBzu20o8695D/z9AV/LelWFzua5lJi18EWaswx6CxXOrKruaFCWi1G3LaWwXZXgf0IDdYiU6eJer603MQKsSObrcl4uBbxp8GOmdUOMDZKyKGp6LQrpW3jO6UrgIe7yqqJqYTIqvcPZhFI3LmZUuCpSZdxXrHbRsUUx6TDh79Kk7OSWNEvlvNwLo9ifzozfOFYaoUKutytn+cQ1690/Fm1qkW4vJEpc2lZMKXv2NpsSu2bvFb3s84G7li0olgzkwJ9A2Yxsy/svO5lHK2msFTYTMR+l0d2vNeHs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021135927099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dWRdP07qM9jHYYIZuSUPe4hHfZ8tYPM6CJ7yJogNOpitm7qzWKcV4AE/EjlF?=
- =?us-ascii?Q?cv2WSC21Rxp7BRkm7162WkECXiWW5nOFqLE9GZx+Q6Ngz+fCnPrtx3WMxSsr?=
- =?us-ascii?Q?yCzC2Sp5SL9zlK3HiquscFboMHlnphVopn2Zl3Jwqn1a27k4izIJAkBud829?=
- =?us-ascii?Q?4csVRTWOz+uVXkIoZzQQAHS1hCqZA/XdbbrgId7FYmM5BycD6gQGDzY+xino?=
- =?us-ascii?Q?fmGnUnKyPezu34Ee8ZV6krXEdhSmMTHZEtRXPaOKXTACmOe24DL9ubkBa5GE?=
- =?us-ascii?Q?BxEr0EKGcgLxMoPEXM8UTp3DMtLioSVmmmzs49tgmM6CObnC97VrbA3/R5e+?=
- =?us-ascii?Q?l+FuOAQNvCcLFwPySPffaRucUvrNKtXd4BBKhsMvZZ5idSIuu+8C7O6Eq9Vh?=
- =?us-ascii?Q?ZCcVkieoaWewI73V7pCHaailFQ0zSGmNIxsTuK8Ih85JJRD4rkMZFSWdQsBI?=
- =?us-ascii?Q?gTMevewN93yRr1qNDjlizuAtgBvyBPGDwPVGzeV5VuuFx3ooSsmGj/DGSWix?=
- =?us-ascii?Q?6uTB6szdcicNXS7lTaP/BJtKajmf1JWGydAfDDC7ZstcxU6F2PyUHcfpRaSq?=
- =?us-ascii?Q?+YGEkJI85aRuHeSVBNt+tmZ5A3b+kpxle4vEfDAAe7I/F9VLrSSrxJ/2sDoV?=
- =?us-ascii?Q?cokRSyQfLVDEVRNiZLW5ObSrsfnE13hsImroj8+iGv1Zv2/zMRSGujmD4rJ/?=
- =?us-ascii?Q?wGz/RSwH0TQ+Et5WH+5XCS76Dl/9g6vGXI06T0zo4Qu/kg1LlGO3bnn5ZBEk?=
- =?us-ascii?Q?VA8uea7+eEA/ZWqLt2qkJerjESlatjJmprJt10ygYRECLEUOPsXv//lg4avD?=
- =?us-ascii?Q?cnXmvHmVdOd7OoqVtL0MXG3VF1vv42IVoEgu5hW8IYyI5YDBtCG1z7+vbv7v?=
- =?us-ascii?Q?pTDD1D4KSLuRoPE0CaiWhvIs8MGxpzqvBC5EbKQv9irrMTwRriqtJ46CTLTP?=
- =?us-ascii?Q?SQ2H58CpzUGYG0gC8EvahVWcUEIf5o0GwVWWWJPfIzwtWq9T4uviGQBZvhie?=
- =?us-ascii?Q?A5fME8hC+DRt3LzJ5ZC/EoRQRebH0C2eTq3yVw2zng0/K5wlsFkIkUL3BDn0?=
- =?us-ascii?Q?YG+opl17kXQr5SXgrjof2X5D/unImMG0FleRD1H3wmG1KrSsiaWalirjyE3x?=
- =?us-ascii?Q?cm+k3grjDxw/T0xZAWLqDzXRVIby6SuJJ4Mp04OjqKCwLKfpvWXvj/wboWnA?=
- =?us-ascii?Q?Ib51V0/0KPWrydvkQLRme4bx7qgIOkIwJBSFc52KPTxvgn80/PBZqHegJVZS?=
- =?us-ascii?Q?E4Ji8G9K/ox+ibwrPD8AGhOBbV4MU+8qJq0ZhiiZ1RSR+/v68UbYdXGYup7y?=
- =?us-ascii?Q?2n0VaeOazTjqM+McT287kYR9mjaiKd1LvnY4pdgJoMnIwvI8aJCX1ZosyRxg?=
- =?us-ascii?Q?tN1mw3Tk935R9ljg2QdAUA1Fxwdo3rJGBt+N3PEE+tzkjuYeGiVy1lUyX+YO?=
- =?us-ascii?Q?yw6BA2S6i9NQVKmMuRqm5DZamXqO2FPOrMdxw5jc5cKoo31/Qapqnigs4DeY?=
- =?us-ascii?Q?Av1y6asrU1WMNyeTsLmVLsmiobbL6gdY0oHrCMX8p8JEyfpzn0wDZp57qhP2?=
- =?us-ascii?Q?gpDX57uFTN/PdHpUp0dCufqnicmX2rBunBkPhZETc6VVfWeYHZEYn3Hz+Vbf?=
- =?us-ascii?Q?hOCH72qubtNLmMzq1RGTbjGbYjIxFKpuwc4t+Eg94y2nk+IQpW/pTLxI/tKk?=
- =?us-ascii?Q?OUhz/bsyAKUetIp9zivkkZfT1xdzqluWnUg5vQ+EU795E85qN8eNgm9plQBN?=
- =?us-ascii?Q?fxCueL5fSRqbTImGeDq+QxJVTsG5hrs=3D?=
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fd9204f6-b2fe-4689-3421-08df54134bd3
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 03:36:36.6365
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: V0PNXAJh/+1mNj90XPAIy76eGEX+9bM3SJDq9ih9m4c6l9YHIQZD7D7x9sNaAVRqCsbPzO+Q/yEUZPfbr9rxOd2m/DHX6oAsZ+2KBbPVCAk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR08MB990053
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 05:21:44PM -0600, Bjorn Helgaas wrote:
-> On Thu, Dec 03, 2026 at 09:56:46AM -0500, Anthony Pighin wrote:
-> > SysError register in the DPC Extended Capability has inverted enable
-> > bits, so its zero reset value enables System Error reporting of RP PIO
-> > errors on every root port, and the processor may mishandle such a System
-> > Error.
->
-> By "processor may mishandle", I guess you mean Linux doesn't have the
-> code required to recover from it?  Or is there another erratum in how
-> the CPU itself executes whatever the SysError causes?
+Add KUnit test cases for the revocable API.
 
-Sorry, I wasn't clear. It is the processor. The erratum says:
+The test cases cover the following scenarios:
 
-  The DPC Extended Capability RP PIO SysError [...] register incorrectly
-  inverts the sense of its enable bits, so that a bit value of 0b
-  enables the function and a bit value of 1b disables the function. In
-  addition, when enabled an RP PIO System Error may not be handled
-  correctly by the processor resulting in unpredictable system behavior.
+- Basic: Verifies that a consumer can successfully access the resource.
+- Revocation: Verifies that after the provider revokes the resource,
+  the consumer correctly receives a NULL pointer on a subsequent access.
+- Try Access Macro: Same as "Revocation" but uses the macro level
+  helpers.
+- Concurrent Access: Verifies multiple threads can access the resource.
 
-My system hard hangs until the hardware watchdog resets it. A BERT
-record is left for the next boot, and the I/O hub controller's sticky
-SYNCFLOOD_STATUS register is left set.
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
+---
+Test:
+$ ./tools/testing/kunit/kunit.py run \
+        --kconfig_add CONFIG_REVOCABLE_KUNIT_TEST=y \
+        revocable_test
 
-> I guess this config read would be to a device *below* the root port?
-> It should be perfectly fine to do config accesses to a root port even
-> if the link is down.
+$ ./tools/testing/kunit/kunit.py run \
+        --kconfig_add CONFIG_REVOCABLE_KUNIT_TEST=y \
+        --kconfig_add CONFIG_PROVE_LOCKING=y \
+        --kconfig_add CONFIG_DEBUG_KERNEL=y \
+        --kconfig_add CONFIG_DEBUG_INFO=y \
+        --kconfig_add CONFIG_DEBUG_INFO_DWARF5=y \
+        --kconfig_add CONFIG_KASAN=y \
+        --kconfig_add CONFIG_DETECT_HUNG_TASK=y \
+        --kconfig_add CONFIG_DEFAULT_HUNG_TASK_TIMEOUT="10" \
+        --arch=x86_64 \
+        --make_options="C=1 W=1" \
+        revocable_test
+---
+v17:
+- No changes.
 
-Yes. I'll fix the wording.
+v16: https://lore.kernel.org/all/20261201130303.14530-3-tzungbi@kernel.org
+- Verify that revocable_revoke() blocks until active consumers exit in
+  concurrent access tests.
 
-> Maybe this is a clue that the DPC state saved across suspend *should*
-> include this register?  And also the mask and severity registers, as
-> pci_save_aer_state() does?
+v15: https://lore.kernel.org/all/20261102161710.24076-3-tzungbi@kernel.org
+- Clean up kthreads and revocable handles on error paths in concurrent
+  access tests.
 
-That's an interesting idea. I hadn't considered it, but it does seem to
-make for a clearer approach (as you mention below).
+v14: https://lore.kernel.org/all/20261011121246.162759-3-tzungbi@kernel.org
+- Add Tested-by tag.
+- Change revocable API usages accordingly:
+  - revocable_deinit() -> revocable_destroy().
+  - revocable_handle_deinit() -> revocable_handle_destroy().
+  - Adjust expected refcounts as revocable_alloc() holds 1 initial
+    reference and revocable_revoke() no longer drops a reference.
+- Refactor embedded test cases and concurrent access setup to reduce
+  code duplication.
+- Replace msleep() with completion/polling in concurrent access tests.
+- Hold task_struct references with get_task_struct() and stop threads
+  with kthread_stop_put() to prevent Use-After-Free.
 
-> We never write PCI_EXP_DPC_RP_PIO_SYSERROR anywhere else, so I guess
-> we currently run with the default value or whatever firmware put
-> there?
+v13: https://lore.kernel.org/all/20260912123529.7951-3-tzungbi@kernel.org
+- Explicitly indicate "dynamic" vs. "embedded" in test case names.
+- Embedded allocation
+  - Add tests and separate "stack" vs. "heap".
+  - Add tests on macros and concurrent access.
 
-Yes. On my system, all root ports read back zero, so firmware does not
-apply the workaround. I can't guarantee that other firmware doesn't, but
-even then the quirk would simply reapply it. I suppose I could skip the
-quirk if the bits are already set, and that would also remove the
-misleading log.
+v12: https://lore.kernel.org/all/20260908134223.13638-3-tzungbi@kernel.org
+- Rebase onto next-20260907.
+- Fix path in MAINTAINERS: "drivers/base/revocable_test.c" ->
+  "drivers/base/test/revocable-test.c".
 
-> This quirk will disable SysError generation on RP PIO errors
-> regardless of whether CONFIG_PCIE_DPC is set, and regardless of
-> whether firmware has granted DPC ownership to the OS.
->
-> Is that what we want?  If not, I think checking dev->dpc_cap would do
-> this only if CONFIG_PCIE_DPC is set and the OS owns DPC.
+v11: https://lore.kernel.org/all/20260513091043.6766-3-tzungbi@kernel.org
+- Move the test to drivers/base/test/.
+- Add R-b tag.
 
-Good question. I think we should respect ownership. I'll look at how
-dev->dpc_cap gets set, since I haven't looked at that in detail before.
+v10: https://lore.kernel.org/all/20260508105448.31799-3-tzungbi@kernel.org
+- Merge revocable_test_try_access_macro*() cases.
+- Change revocable API usages accordingly.
 
-> I think sashiko is right that we should read/modify/write to preserve
-> the RsvdP bits in the register.
+v9: https://lore.kernel.org/all/20260427135841.96266-3-tzungbi@kernel.org
+- Add test cases for embedded resource provider.
 
-Will do.
+v8: https://lore.kernel.org/all/20260213092307.858908-3-tzungbi@kernel.org
+- Squash:
+  - c259cd7ea3c9 revocable: fix missing module license and description
+  - a243f7fb11fe revocable: Add KUnit test for provider lifetime races
+  - 988357628c2c revocable: Add KUnit test for concurrent access
+- Change accordingly due to its dependency "revocable: Revocable resource
+  management" changes.
 
-> It would also be nice to complain only once at boot-time instead of
-> every resume.  If we save/restore the register across suspend, that
-> should take care of that part and remove the need for the
-> DECLARE_PCI_FIXUP_RESUME_EARLY(), right?
+v7: https://lore.kernel.org/all/20260116080235.350305-3-tzungbi@kernel.org
+- "2025" -> "2026" in copyright.
+- Rename the test name "macro" -> "try_access_macro".
 
-Correct. I'll wait for consensus on the DPC save/restore before changing
-that.
+v6: https://lore.kernel.org/all/20251106152330.11733-3-tzungbi@kernel.org
+- Rename REVOCABLE_TRY_ACCESS_WITH() -> REVOCABLE_TRY_ACCESS_SCOPED().
+- Add tests for new REVOCABLE_TRY_ACCESS_WITH().
 
-Anthony
+v5: https://lore.kernel.org/all/20251016054204.1523139-3-tzungbi@kernel.org
+- No changes.
+
+v4: https://lore.kernel.org/all/20250923075302.591026-3-tzungbi@kernel.org
+- REVOCABLE() -> REVOCABLE_TRY_ACCESS_WITH().
+- revocable_release() -> revocable_withdraw_access().
+
+v3: https://lore.kernel.org/all/20250912081718.3827390-3-tzungbi@kernel.org
+- No changes.
+
+v2: https://lore.kernel.org/all/20250820081645.847919-3-tzungbi@kernel.org
+- New in the series.
+---
+ MAINTAINERS                        |   1 +
+ drivers/base/test/Kconfig          |   5 +
+ drivers/base/test/Makefile         |   2 +
+ drivers/base/test/revocable-test.c | 607 +++++++++++++++++++++++++++++
+ 4 files changed, 615 insertions(+)
+ create mode 100644 drivers/base/test/revocable-test.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7b4fe6131c40..b61c41e78b32 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24386,6 +24386,7 @@ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+ F:	Documentation/driver-api/driver-model/revocable.rst
+ F:	drivers/base/revocable.c
++F:	drivers/base/test/revocable-test.c
+ F:	include/linux/revocable.h
+ 
+ RFKILL
+diff --git a/drivers/base/test/Kconfig b/drivers/base/test/Kconfig
+index 1ecf0791241a..80353db68a4f 100644
+--- a/drivers/base/test/Kconfig
++++ b/drivers/base/test/Kconfig
+@@ -23,3 +23,8 @@ config DRIVER_SWNODE_KUNIT_TEST
+ 	tristate "KUnit Tests for software node fw_devlink links" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
+ 	default KUNIT_ALL_TESTS
++
++config REVOCABLE_KUNIT_TEST
++	tristate "KUnit tests for revocable" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
+diff --git a/drivers/base/test/Makefile b/drivers/base/test/Makefile
+index 9ced7bbd569f..cb74d3fff1ae 100644
+--- a/drivers/base/test/Makefile
++++ b/drivers/base/test/Makefile
+@@ -8,3 +8,5 @@ obj-$(CONFIG_DRIVER_PE_KUNIT_TEST) += property-entry-test.o
+ CFLAGS_property-entry-test.o += $(DISABLE_STRUCTLEAK_PLUGIN)
+ 
+ obj-$(CONFIG_DRIVER_SWNODE_KUNIT_TEST) += swnode-devlink-test.o
++
++obj-$(CONFIG_REVOCABLE_KUNIT_TEST) += revocable-test.o
+diff --git a/drivers/base/test/revocable-test.c b/drivers/base/test/revocable-test.c
+new file mode 100644
+index 000000000000..6ec514ff4c2d
+--- /dev/null
++++ b/drivers/base/test/revocable-test.c
+@@ -0,0 +1,607 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright 2026 Google LLC
++ *
++ * KUnit tests for the revocable API.
++ *
++ * The test cases cover the following scenarios:
++ *
++ * - Basic: Verifies that a consumer can successfully access the resource.
++ *
++ * - Revocation: Verifies that after the provider revokes the resource,
++ *   the consumer correctly receives a NULL pointer on a subsequent access.
++ *
++ * - Try Access Macro: Same as "Revocation" but uses the macro level
++ *   helpers.
++ *
++ * - Concurrent Access: Verifies multiple threads can access the resource.
++ */
++
++#include <kunit/test.h>
++
++#include <linux/completion.h>
++#include <linux/iopoll.h>
++#include <linux/kthread.h>
++#include <linux/refcount.h>
++#include <linux/revocable.h>
++#include <linux/sched/task.h>
++
++static int get_refcount(struct revocable *rev)
++{
++	return refcount_read(&rev->kref.refcount);
++}
++
++static void _revocable_embedded_test_basic(struct kunit *test,
++					   struct revocable *rev)
++{
++	struct revocable_handle rh;
++	void *real_res = (void *)0x12345678, *res;
++	int ret;
++
++	ret = revocable_init(rev, real_res);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, rev->dynamic);
++
++	revocable_handle_init(rev, &rh);
++
++	res = revocable_try_access(&rh);
++	KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++	revocable_withdraw_access(&rh);
++
++	revocable_handle_destroy(&rh);
++	revocable_revoke(rev);
++	revocable_destroy(rev);
++}
++
++static void revocable_embedded_test_basic_stack(struct kunit *test)
++{
++	struct revocable rev;
++
++	_revocable_embedded_test_basic(test, &rev);
++}
++
++static void revocable_embedded_test_basic_heap(struct kunit *test)
++{
++	struct revocable *rev;
++
++	rev = kunit_kzalloc(test, sizeof(*rev), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, rev);
++
++	_revocable_embedded_test_basic(test, rev);
++}
++
++static void revocable_dynamic_test_basic(struct kunit *test)
++{
++	struct revocable *rev;
++	struct revocable_handle rh;
++	void *real_res = (void *)0x12345678, *res;
++
++	rev = revocable_alloc(real_res);
++	KUNIT_ASSERT_NOT_NULL(test, rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	KUNIT_EXPECT_TRUE(test, rev->dynamic);
++
++	revocable_handle_init(rev, &rh);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++
++	res = revocable_try_access(&rh);
++	KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++	revocable_withdraw_access(&rh);
++
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++	revocable_handle_destroy(&rh);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	revocable_revoke(rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	revocable_put(rev);
++}
++
++static void _revocable_embedded_test_revocation(struct kunit *test,
++						struct revocable *rev)
++{
++	struct revocable_handle rh;
++	void *real_res = (void *)0x12345678, *res;
++	int ret;
++
++	ret = revocable_init(rev, real_res);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, rev->dynamic);
++
++	revocable_handle_init(rev, &rh);
++
++	res = revocable_try_access(&rh);
++	KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++	revocable_withdraw_access(&rh);
++
++	revocable_revoke(rev);
++
++	res = revocable_try_access(&rh);
++	KUNIT_EXPECT_PTR_EQ(test, res, NULL);
++	revocable_withdraw_access(&rh);
++
++	revocable_handle_destroy(&rh);
++	revocable_destroy(rev);
++}
++
++static void revocable_embedded_test_revocation_stack(struct kunit *test)
++{
++	struct revocable rev;
++
++	_revocable_embedded_test_revocation(test, &rev);
++}
++
++static void revocable_embedded_test_revocation_heap(struct kunit *test)
++{
++	struct revocable *rev;
++
++	rev = kunit_kzalloc(test, sizeof(*rev), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, rev);
++
++	_revocable_embedded_test_revocation(test, rev);
++}
++
++static void revocable_dynamic_test_revocation(struct kunit *test)
++{
++	struct revocable *rev;
++	struct revocable_handle rh;
++	void *real_res = (void *)0x12345678, *res;
++
++	rev = revocable_alloc(real_res);
++	KUNIT_ASSERT_NOT_NULL(test, rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	KUNIT_EXPECT_TRUE(test, rev->dynamic);
++
++	revocable_handle_init(rev, &rh);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++
++	res = revocable_try_access(&rh);
++	KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++	revocable_withdraw_access(&rh);
++
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++	revocable_revoke(rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++
++	res = revocable_try_access(&rh);
++	KUNIT_EXPECT_PTR_EQ(test, res, NULL);
++	revocable_withdraw_access(&rh);
++
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++	revocable_handle_destroy(&rh);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	revocable_put(rev);
++}
++
++static int call_revocable_try_access_or_return_err(struct revocable *rev)
++{
++	void *res;
++
++	revocable_try_access_or_return_err(rev, res, -ENXIO);
++	return 0;
++}
++
++static int call_revocable_try_access_or_return(struct revocable *rev)
++{
++	void *res;
++
++	revocable_try_access_or_return(rev, res);
++	return 0;
++}
++
++static void call_revocable_try_access_or_return_void(struct kunit *test,
++						     struct revocable *rev)
++{
++	void *res;
++
++	revocable_try_access_or_return_void(rev, res);
++	KUNIT_FAIL(test, "unreachable");
++}
++
++static int call_revocable_try_access_or_return_err_scoped(struct revocable *rev)
++{
++	void *res;
++
++	revocable_try_access_or_return_err_scoped(rev, res, -ENXIO) {}
++	return 0;
++}
++
++static int call_revocable_try_access_or_return_scoped(struct revocable *rev)
++{
++	void *res;
++
++	revocable_try_access_or_return_scoped(rev, res) {}
++	return 0;
++}
++
++static void call_revocable_try_access_or_return_void_scoped(struct kunit *test,
++							    struct revocable *rev)
++{
++	void *res;
++
++	revocable_try_access_or_return_void_scoped(rev, res) {}
++	KUNIT_FAIL(test, "unreachable");
++}
++
++static void revocable_embedded_test_try_access_macro(struct kunit *test)
++{
++	struct revocable rev_on_stack, *rev = &rev_on_stack;
++	void *real_res = (void *)0x12345678, *res;
++	int ret;
++	bool accessed;
++
++	ret = revocable_init(rev, real_res);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, rev->dynamic);
++
++	{
++		revocable_try_access_with(rev, res);
++		KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++	}
++
++	accessed = false;
++	revocable_try_access_with_scoped(rev, res) {
++		KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++		accessed = true;
++	}
++	KUNIT_EXPECT_TRUE(test, accessed);
++
++	revocable_revoke(rev);
++
++	{
++		revocable_try_access_with(rev, res);
++		KUNIT_EXPECT_PTR_EQ(test, res, NULL);
++	}
++
++	accessed = false;
++	revocable_try_access_with_scoped(rev, res) {
++		KUNIT_EXPECT_PTR_EQ(test, res, NULL);
++		accessed = true;
++	}
++	KUNIT_EXPECT_TRUE(test, accessed);
++
++	ret = call_revocable_try_access_or_return_err(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENXIO);
++
++	ret = call_revocable_try_access_or_return(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENODEV);
++
++	call_revocable_try_access_or_return_void(test, rev);
++
++	ret = call_revocable_try_access_or_return_err_scoped(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENXIO);
++
++	ret = call_revocable_try_access_or_return_scoped(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENODEV);
++
++	call_revocable_try_access_or_return_void_scoped(test, rev);
++
++	accessed = false;
++	revocable_try_access_or_skip_scoped(rev, res)
++		accessed = true;
++	KUNIT_EXPECT_FALSE(test, accessed);
++
++	revocable_destroy(rev);
++}
++
++static void revocable_dynamic_test_try_access_macro(struct kunit *test)
++{
++	struct revocable *rev;
++	void *real_res = (void *)0x12345678, *res;
++	int ret;
++	bool accessed;
++
++	rev = revocable_alloc(real_res);
++	KUNIT_ASSERT_NOT_NULL(test, rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	KUNIT_EXPECT_TRUE(test, rev->dynamic);
++
++	{
++		revocable_try_access_with(rev, res);
++		KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++		KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++	}
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++
++	accessed = false;
++	revocable_try_access_with_scoped(rev, res) {
++		KUNIT_EXPECT_PTR_EQ(test, res, real_res);
++		KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++		accessed = true;
++	}
++	KUNIT_EXPECT_TRUE(test, accessed);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++
++	revocable_revoke(rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++
++	{
++		revocable_try_access_with(rev, res);
++		KUNIT_EXPECT_PTR_EQ(test, res, NULL);
++		KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++	}
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++
++	accessed = false;
++	revocable_try_access_with_scoped(rev, res) {
++		KUNIT_EXPECT_PTR_EQ(test, res, NULL);
++		KUNIT_EXPECT_EQ(test, get_refcount(rev), 2);
++		accessed = true;
++	}
++	KUNIT_EXPECT_TRUE(test, accessed);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++
++	ret = call_revocable_try_access_or_return_err(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENXIO);
++
++	ret = call_revocable_try_access_or_return(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENODEV);
++
++	call_revocable_try_access_or_return_void(test, rev);
++
++	ret = call_revocable_try_access_or_return_err_scoped(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENXIO);
++
++	ret = call_revocable_try_access_or_return_scoped(rev);
++	KUNIT_EXPECT_EQ(test, ret, -ENODEV);
++
++	call_revocable_try_access_or_return_void_scoped(test, rev);
++
++	accessed = false;
++	revocable_try_access_or_skip_scoped(rev, res)
++		accessed = true;
++	KUNIT_EXPECT_FALSE(test, accessed);
++
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	revocable_put(rev);
++}
++
++struct test_concurrent_access_context {
++	struct completion started, enter;
++	struct task_struct *thread;
++
++	union {
++		/* Used by test provider. */
++		struct {
++			struct revocable *rev;
++			struct completion exited;
++		};
++
++		/* Used by test consumer. */
++		struct {
++			struct kunit *test;
++			struct completion entered, exit;
++			struct revocable_handle rh;
++			void *expected_res;
++		};
++	};
++};
++
++static int test_concurrent_access_provider(void *data)
++{
++	struct test_concurrent_access_context *ctx = data;
++
++	complete(&ctx->started);
++
++	if (wait_for_completion_interruptible(&ctx->enter))
++		return 0;
++	revocable_revoke(ctx->rev);
++
++	complete(&ctx->exited);
++	return 0;
++}
++
++static int test_concurrent_access_consumer(void *data)
++{
++	struct test_concurrent_access_context *ctx = data;
++	void *res;
++
++	complete(&ctx->started);
++
++	if (wait_for_completion_interruptible(&ctx->enter))
++		return 0;
++	res = revocable_try_access(&ctx->rh);
++	KUNIT_EXPECT_PTR_EQ(ctx->test, res, ctx->expected_res);
++
++	complete(&ctx->entered);
++
++	wait_for_completion_interruptible(&ctx->exit);
++	revocable_withdraw_access(&ctx->rh);
++
++	return 0;
++}
++
++static struct test_concurrent_access_context *
++revocable_test_concurrent_access_prepare(struct kunit *test,
++					 struct revocable *rev, bool dynamic)
++{
++	struct test_concurrent_access_context *ctx;
++	int i, ret;
++
++	ctx = kunit_kmalloc_array(test, 3, sizeof(*ctx), GFP_KERNEL);
++	if (!ctx) {
++		if (dynamic)
++			revocable_put(rev);
++		else
++			revocable_destroy(rev);
++		KUNIT_ASSERT_NOT_NULL(test, ctx);
++	}
++
++	for (i = 0; i < 3; ++i) {
++		init_completion(&ctx[i].started);
++		init_completion(&ctx[i].enter);
++
++		if (i == 0) {
++			ctx[i].rev = rev;
++			init_completion(&ctx[i].exited);
++			ctx[i].thread = kthread_run(
++				test_concurrent_access_provider, ctx + i,
++				"provider%d", i);
++		} else {
++			ctx[i].test = test;
++			init_completion(&ctx[i].entered);
++			init_completion(&ctx[i].exit);
++			revocable_handle_init(rev, &ctx[i].rh);
++			if (dynamic)
++				KUNIT_EXPECT_EQ(test, get_refcount(rev), 1 + i);
++
++			ctx[i].thread = kthread_run(
++				test_concurrent_access_consumer, ctx + i,
++				"consumer%d", i);
++		}
++		if (IS_ERR(ctx[i].thread)) {
++			ret = PTR_ERR(ctx[i].thread);
++			if (i > 0)
++				revocable_handle_destroy(&ctx[i].rh);
++			while (i--) {
++				kthread_stop_put(ctx[i].thread);
++				if (i > 0)
++					revocable_handle_destroy(&ctx[i].rh);
++			}
++			if (dynamic)
++				revocable_put(rev);
++			else
++				revocable_destroy(rev);
++			KUNIT_ASSERT_EQ(test, ret, 0);
++		}
++		get_task_struct(ctx[i].thread);
++
++		wait_for_completion(&ctx[i].started);
++	}
++
++	return ctx;
++}
++
++static void revocable_embedded_test_concurrent_access(struct kunit *test)
++{
++	struct revocable rev_on_stack, *rev = &rev_on_stack;
++	void *real_res = (void *)0x12345678, *res;
++	struct test_concurrent_access_context *ctx;
++	int ret, i;
++
++	ret = revocable_init(rev, real_res);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, rev->dynamic);
++
++	ctx = revocable_test_concurrent_access_prepare(test, rev, false);
++
++	ctx[1].expected_res = real_res;
++	/* consumer1 enters read-side critical section. */
++	complete(&ctx[1].enter);
++	wait_for_completion(&ctx[1].entered);
++
++	/* provider0 revokes the resource. */
++	complete(&ctx[0].enter);
++	ret = read_poll_timeout(rcu_access_pointer, res, !res, 1000, 100000,
++				false, rev->res);
++	if (ret) {
++		for (i = 2; i >= 0; --i) {
++			kthread_stop_put(ctx[i].thread);
++			if (i > 0)
++				revocable_handle_destroy(&ctx[i].rh);
++		}
++		revocable_destroy(rev);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++	}
++	/* provider0 can't exit.  It's waiting for the grace period. */
++	ret = wait_for_completion_timeout(&ctx[0].exited, msecs_to_jiffies(100));
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	ctx[2].expected_res = NULL;
++	/* consumer2 enters read-side critical section. */
++	complete(&ctx[2].enter);
++	wait_for_completion(&ctx[2].entered);
++
++	/* consumer{1,2} exit read-side critical section. */
++	for (i = 1; i < 3; ++i) {
++		complete(&ctx[i].exit);
++		kthread_stop_put(ctx[i].thread);
++		revocable_handle_destroy(&ctx[i].rh);
++	}
++
++	/* provider0 exits as all readers exit their critical section. */
++	kthread_stop_put(ctx[0].thread);
++
++	revocable_destroy(rev);
++}
++
++static void revocable_dynamic_test_concurrent_access(struct kunit *test)
++{
++	struct revocable *rev;
++	void *real_res = (void *)0x12345678, *res;
++	struct test_concurrent_access_context *ctx;
++	int ret, i;
++
++	rev = revocable_alloc(real_res);
++	KUNIT_ASSERT_NOT_NULL(test, rev);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++	KUNIT_EXPECT_TRUE(test, rev->dynamic);
++
++	ctx = revocable_test_concurrent_access_prepare(test, rev, true);
++
++	ctx[1].expected_res = real_res;
++	/* consumer1 enters read-side critical section. */
++	complete(&ctx[1].enter);
++	wait_for_completion(&ctx[1].entered);
++
++	/* provider0 revokes the resource. */
++	complete(&ctx[0].enter);
++	ret = read_poll_timeout(rcu_access_pointer, res, !res, 1000, 100000,
++				false, rev->res);
++	if (ret) {
++		for (i = 2; i >= 0; --i) {
++			kthread_stop_put(ctx[i].thread);
++			if (i > 0)
++				revocable_handle_destroy(&ctx[i].rh);
++		}
++		revocable_put(rev);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++	}
++	/* provider0 can't exit.  It's waiting for the grace period. */
++	ret = wait_for_completion_timeout(&ctx[0].exited, msecs_to_jiffies(100));
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 3);
++
++	ctx[2].expected_res = NULL;
++	/* consumer2 enters read-side critical section. */
++	complete(&ctx[2].enter);
++	wait_for_completion(&ctx[2].entered);
++
++	/* consumer{1,2} exit read-side critical section. */
++	for (i = 1; i < 3; ++i) {
++		complete(&ctx[i].exit);
++		kthread_stop_put(ctx[i].thread);
++		revocable_handle_destroy(&ctx[i].rh);
++	}
++
++	/* provider0 exits as all readers exit their critical section. */
++	kthread_stop_put(ctx[0].thread);
++	KUNIT_EXPECT_EQ(test, get_refcount(rev), 1);
++
++	/* Drop the provider reference. */
++	revocable_put(rev);
++}
++
++static struct kunit_case revocable_test_cases[] = {
++	KUNIT_CASE(revocable_embedded_test_basic_stack),
++	KUNIT_CASE(revocable_embedded_test_basic_heap),
++	KUNIT_CASE(revocable_dynamic_test_basic),
++	KUNIT_CASE(revocable_embedded_test_revocation_stack),
++	KUNIT_CASE(revocable_embedded_test_revocation_heap),
++	KUNIT_CASE(revocable_dynamic_test_revocation),
++	KUNIT_CASE(revocable_embedded_test_try_access_macro),
++	KUNIT_CASE(revocable_dynamic_test_try_access_macro),
++	KUNIT_CASE(revocable_embedded_test_concurrent_access),
++	KUNIT_CASE(revocable_dynamic_test_concurrent_access),
++	{}
++};
++
++static struct kunit_suite revocable_test_suite = {
++	.name = "revocable_test",
++	.test_cases = revocable_test_cases,
++};
++
++kunit_test_suite(revocable_test_suite);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Tzung-Bi Shih <tzungbi@kernel.org>");
++MODULE_DESCRIPTION("KUnit tests for the revocable API");
+-- 
+2.53.0
+
