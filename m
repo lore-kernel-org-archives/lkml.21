@@ -1,117 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679759;
-	b=VtQxapgjLKyDkcbIsfH0s3Z60bMNjFnVwD8bnUiH5ZOpk0PiNJWllfATfJJaIsfXZ12h
-	 AEQp2pXXh1FrOmKLoUqxavFhlYK1pGs5hP51Hdp+/flAATLB+Nn3liEqj3jM2VcmwOEsC
-	 fcPl2G5uSIA674yBjcHmSmAh9OHLvCsB65B4Noe2mde3J/EzMpRurdEncO7XgM5zbNYHm
-	 cYA72oiNyl409mIfq9O50rMpM+vQiwLXN6794aUntQ9RdrH/I0TkcEB+FsFoFEQ9ddEyc
-	 wNKBi9L1MsGer+LgRe83U+Kg4l6yrtd6R+pMc4DQCewjvoPHEvxjmQwmPl9U/DlND/A==
+	t=1796679762;
+	b=anjJxjyE8WVcZ1unDcIDjVUGQDGJHuU1sXrnRo/C1E+fiv2QgVqfdRR2NCptGpsjxkV1
+	 Zo2cYeeZ7/zsSLLxBA/h9RuxtN17eBICe+BwzNjrLISvzKXIpdA/7fZnzIJkOWuyI0pP8
+	 HkMPNWXZzCoYaRtTBS/JvSX31EkRHS1kvUOCfYFl7h6vuE566n7MgzDu3Xf297kUkLsbe
+	 3WRGKQHAFb7ftDSRotwAAin0g8/9b6rvDR5kkgrOoq8a+Jj2aL+cCzubmpdCr0Ry32Bzg
+	 nKvPoIWn2/dGOg8tY7h8Rx4luC+jh8hTuuVOcSkDEKnToM13A2rsLqlgAQkR4jjnUjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679759;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VjuNHtiSIb6Zl6vU212kF9UZCHpKj0NY7D55A5jUpCk=;
-	b=FwB2w81qg+6ovXsaZlgjsi2sFLp9kIRwFYZLcHVuriX8BTqxrb3yDG6Yxd1iAiBvwWfH
-	 h8QcmiOwAuWiwa0467hZPapeSVammpSEMCeD9NeUHSwiTOX4/Wi3jbCDUFAuZeEGNWqZX
-	 1lMLIX6h4WoubBqSy9mLNSwhNRTXiuLTk7O3pMdQkXgeccneqJBd5otejF76ZK+ltw/hK
-	 hn0Xtu/EOLOckpyPAQgYWS+43B728jsVG9zQDMegwkhil7mVyD93ORL9712tU81LaM6p0
-	 sVorZZ3w2GeR1hmpdChkrkR01oz2adWVkw0FyspA5cR2rjW0pxa1IoZlyixdAIQdtFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679762;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=urU9n3wwXosHc8Di9fTlXgXl7WRIMqaPZTxoXF0uh24=;
+	b=pKWqrA9sABX0SCF3xPVm3Sv1YF5a03jzeWtgTmNQeTq6CB+OLP1qjDZw+sH61C0Y23Fv
+	 0wwTprhIP9LaLs+eTMEBsA0Sl9JGnzRj3R6IVL21dODaLlTNTpRYRDEaLu4G7ccmfV7zH
+	 +GihJ71mdZqzu+m+HeXgCnGZmzNEWDeAiQ23VRcsNLopBh0sW+4//JdqB9olxtRV+51xg
+	 9ZHx7AYjJspv/aErqHAHm0NxYPJgeTIg/OpiGvvdE+3FpBUwinI+AFDHk/IQPtjwNnC5N
+	 8gaRC/QR024/7hUXoqOlcZRYnwraiytTolKZtzJ9f9HQhT3u95O0I3iIksWrwJgEuAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCGSSzNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grZk5S1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1001F606A336
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629A1606A336;
+	Mon,  7 Dec 2026 21:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCGSSzNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAD3B1F00A04;
-	Mon,  7 Dec 2026 21:42:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grZk5S1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA401F00A1B;
+	Mon,  7 Dec 2026 21:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679758;
-	bh=VjuNHtiSIb6Zl6vU212kF9UZCHpKj0NY7D55A5jUpCk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jCGSSzNN6ewk2q3oN8SC0X+RvMrc8+31bnEJHoNjUrnRSLNyKQVDMXbcRlUqWfWR3
-	 JaVlY/xMWPHUaq441NulIRQpoFaz6KvTUVeAv+S/OW2ltoTAKOgQhoq9ejHZ0udc1X
-	 nehShG3a8wjSWbcBtS+11ysV8Ufu7tj3X6GCJuqAnl1D6R7PZJbw4h5ru2Uin8hSL8
-	 OoFtzi8uWRjBdQ+bV/U1oW2BQ/lxbdy0idMDEONXQmbeZKQfJZMd/WTuMEYZlTJoDQ
-	 rXL7MHhAL9DImOg7ZWEOB7Z4YjHqk0jWzyGsk2qtFOMzCDQXoRRi9FMmS6iZd1wPNG
-	 GWfw1mBUR2GSQ==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 5E5BD198003A;
-	Mon,  7 Dec 2026 16:42:20 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 16:42:33 -0500
-X-ME-Sender: <xms:OygXax78f8-_3L02xXOIoP4VbSo1II3vqmOlou8eY2imz6bNZVEFOw>
-    <xme:OygXa8UZVnnsLP6JvED8nhlLTUesJkR1D_Z6063R68kerLE78iRiI49ZPqFtxWvVK
-    xPakq0AJyxmFRCXy_hEyt3BGBBu4WXTwD3kekVn76Ei04h6Q-4Kp6h1kg>
-X-ME-Received: <xmr:OygXa3L_LQ3XECJCg2_hsSFMadBD98tulH4sENvHSmKiD99WovDncRIpAQw>
-X-ME-Proxy-Cause: dmFkZTFFJuJ/xzq8ckK14PQCwlh+tEQ5LEJnc7M5xQyoxjZfsy0lQ3RYhCWLoaXSZup3Al
-    +K54130tfAWkkRK9Hw9YCdanRW4k3D7ut6B+ap1glT0yrdvZNyeNrSRiBPqcOu1AHTX2xx
-    8iNTXVPTRfBj3N8+QMj6u3ThjmhXdnt/g5vyXBgInHSxVi2H1eDLfvkBq1dDTaI2zeaQwE
-    IO3DmQUXxMINd9E/x1pfg0j8tpBLS0MNxS7pYFRC2vp8iTIM8A9RZvHOIZHp8ybJNWHsWo
-    KXt8HGRrKsvuFkgtfnJZRi1Rd2waBtMDl+wgc7QS4c7A91kNV9DlNUueGo5FZMIaeONuKx
-    hI5gm/6iTemskVQElWQZoQcKXDuLmD+qVscJz+VlaziXEQ5Lnz0kvHJRzNuU2XB8++B3mj
-    pQNjiAkykaOXWEHh/B9n9rMI6zFsWwhP+5YtMbqku8TMPiEyvPpQTvxlZB1Q372ty56SDM
-    fvbJmPMFnmaasYRB1M2G8KjlDcySuF14HipfvY47oq/kG64Ve/BVB4Z7RyNS+bL0gkqN3G
-    7LgNs4Zw4XGEfrU3oSjO4KVGDjQoYLeNwjrprGNde+4E5I/L7Qqtxgo7A7yKDyS39Lwh2W
-    GOtQRPQ44VGhyrYXXd/skOlNi0orwnFYOz3OvW0VcMtH5N6q1phg/www5fmA
-X-ME-Proxy: <xmx:OygXa1RY59uGvW2yaEpWqGjAAfcSVxVZosZGVlNjw3NjYMYO3RRhHQ>
-    <xmx:OygXaxoeTq0TYRP70vdeAyZg3TLMXoDuUJ43izmIDUnu32D0v-_b9w>
-    <xmx:OygXa5cPtVlRwA2Mo1Oxr6K6Z8XOTGGK8IaWMncClTnYXsaCkHBLrA>
-    <xmx:OygXaxy7C_-ecqsctZMwxH-DF8p0ztrF7peRT9qDtzgMXj-_htDKeg>
-    <xmx:OygXayp5jbDjTpCVx24hkPPQO1i7XLu01BfRV7gYkiH2XI8pTNuOEO_n>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 16:42:14 -0500 (EST)
-Date: Mon, 7 Dec 2026 13:42:14 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, Christian Brauner <brauner@kernel.org>
-Subject: Re: [PATCH v2 06/31] mm/shmem: seal the size of SysV and shared anon
- files
-Message-ID: <axcoJb8YlQQ6ysYQ@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+	s=k20260515; t=1796679762;
+	bh=urU9n3wwXosHc8Di9fTlXgXl7WRIMqaPZTxoXF0uh24=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=grZk5S1wg3pYxcs4J62/cc/nR7UgFEjUU3EKDGb08xicBvlP8VhEgBYHFBA2SGraT
+	 7FsbHJXFS/ezeXUGKSKN2qCJr/uvtvrlNKxcNT811ufu2aofUyHbsL6f2sUc5xXj16
+	 Bl3yII3ZvQDyRr6cF9EErqw+ZU5FwYDczQzdLlX8fvaOaXCCv1kowrldMBXrgEzKAl
+	 SS6PxdBlM2YwHMCZteqe9GNyiWrzP/EozoRUioas3PrVxPFOu5zjoodOHiO3AjiOIQ
+	 97E1seyHrw80uGw7kMLTgH1WYEyIdieMFkVTPoW8fc2y6pMoux52r5SHgs/zEqC79Q
+	 sAl/1b7LSrflQ==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 51901780043;
+	Mon,  7 Dec 2026 16:42:41 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:42:41 -0500
+X-ME-Sender: <xms:USgXayqK8hwRHbx5xUWU2H3cKXMdaRcCR1yP11ychFszxAJJu_rXGg>
+    <xme:USgXa7djreHWUT8fSfFUwDGCtuAUJYYtysbT2yp4tedlHi5J8bRYUvwOxzV64XfiH
+    ooiVc-DsUV2CtoDzfWzI-FW6xh3PK3Bjp7y1eiMo-zR88MbuycZM6s>
+X-ME-Proxy-Cause: dmFkZTGF1CQAIpSbv3ZXJ/iM8zWTV+TzLXu5xqtm1vnM9gy85766zPFMP9C/BZqsOD+S0Q
+    vcvLtPfXd/R5V01tVPLo/CAkNYPrWZlzyo3+eStvvEfTrch8H+kPrIC5zCgRH2OBoOz+QB
+    vv+BH1LskJh/qh9jz0kGWEO0E9LaZQBLKMFYuksjjqRz/vdvrcDcyOff93DiFOHpD00VDK
+    17fR173/mpRbm40ywOzpU87aY8ChV/Cu1AUTv/uYHnWMbB6lDU/I6k5DD9/7mEZOik9GSh
+    byoWKhjk+G/QxfKiQKGYT87EFFyYGQpMaIZJIkjuFRjq6xyV7809t81Wq0HQ5D8j+kHeIP
+    zooyymMhkm+7UhDtcUUqHdJFIzxeAFyRGIzu8tnIn4VXr98SK6OHhKs9RvsBVexyv5FE6H
+    cRSgwI0XyWXvhdmpO+1xYlpmh1PMWGuZv4z4PCufhj8xPxYfFT9Xz4M0o9NYvtIn+q4HHe
+    qEgu/8MLqbyAT+CYKc1brRv+p7uvgVyclWXQajaqFICF+XZeLPI/1lyEFySG9yn5hFI8YM
+    JkES6gy97O0e7mkVnfi4GJB0/iKu11ViD6vEopSqCpP6dRLfT1tT+Zy6QazdjPJs1ZPJ5e
+    DN7RRLD9Q4Zi6s86LjFqqJ/4uwt3mdLRNkC7jO9W4k3mwT3lHbauKp6yzK7Q
+X-ME-Proxy: <xmx:USgXa9yod3eM7m48dHbNhh5e5vNmGTK95Q1HD9dcm2dggt0US3u6CQ>
+    <xmx:USgXa4ufwdFymzG5OsrzIZCxzsMlqH5ciPzSjK4spvq9688s-HsXJQ>
+    <xmx:USgXa2D23DIagqVzPEssufhzRje3Z8lL-ZkeNeUdmQFAbaeFpj6ZJQ>
+    <xmx:USgXa8pVkeZOjTkIywh7D3B4gbzRtv3WF54sSWyML4_3miN_maY0pA>
+    <xmx:USgXa1ZPdyk7nD_lDWF3pYip0lJhSpRDAI1tW1EWEqKf6pSO87kgk8IR>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 2265EF60088; Mon,  7 Dec 2026 16:42:41 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,55 +77,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-6-9aad65727632@kernel.org>
+X-ThreadId: AaFrYcZdFvaR
+Date: Mon, 07 Dec 2026 16:42:20 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: rostedt@goodmis.org, mhiramat@kernel.org, petr.pavlu@suse.com,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261207201254.15208-2-mason@kernel.org>
+In-Reply-To: <20261207201254.15208-1-mason@kernel.org>
+References: <20261207201254.15208-1-mason@kernel.org>
+Subject: [PATCH v2 1/4] module: Remove BUG_ON() from strong_try_module_get()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 01:49:57PM +0100, David Hildenbrand (Arm) wrote:
-> A process can resize the underlying shmem file of a SysV shm segment or of
-> a shared anonymous mapping through /proc/<pid>/map_files.
-> 
-> We account these files by their size when creating them and unaccount
-> them by their size when destroying them, so resizing them can underflow
-> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-> that are charged to neither.
-> 
-> Consequently, an underflowed vm_committed_as lets the whole system commit
-> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-> underflow triggers a WARN_ON_ONCE().
-> 
-> Since commit 77142517990f ("shmem: update memory reservation on truncate")
-> we adjust the commit charge on truncation, but not when writing or
-> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
-> 
-> Let's fix it by sealing these files against growing and shrinking when
-> creating them instead, similar to what is being done for SysV segments on
-> hugetlbfs [1].
-> 
-> Truncating such files and writing or fallocating to them beyond EOF will
-> now fail with EPERM, and F_GET_SEALS will now report these two seals.
-> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-> shouldn't matter, as obtaining an fd for them requires
-> CAP_CHECKPOINT_RESTORE.
-> 
-> It's highly unlikely that any user would rely on this: e.g., CRIU only
-> maps and reads these files through /proc/<pid>/map_files, and only
-> resizes memfds. A search didn't reveal any other relevant cases.
-> 
-> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-> 
-> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-> 
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Acked-by: Christian Brauner <brauner@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+symbol_get() causes a use-after-free if it races with a failed load of
+the symbol's module, and oopses if it races with an unload.
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+find_symbol() skips modules in MODULE_STATE_UNFORMED, but free_module()
+can set that state right afterwards. strong_try_module_get() then hits
+its BUG_ON().
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+If free_module() sets that state right after the BUG_ON() check,
+try_module_get() only fails if refcnt is 0. After a failed load, refcnt
+is still 1, so symbol_get() succeeds:
+
+    symbol lookup                 module load
+    =============                 ===========
+                                  mod->init() fails
+                                  mod->state = MODULE_STATE_GOING
+    symbol_get()
+      find_symbol()
+      strong_try_module_get()
+                                  free_module()
+                                    mod->state = MODULE_STATE_UNFORMED
+        try_module_get()
+    use the symbol
+      /* use after free */
+
+The fix used here is to accept only modules in MODULE_STATE_LIVE.
+
+Fixes: 944a1fa01266 ("module: don't unlink the module until we've removed all exposure.")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ kernel/module/main.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 34e0204ea37c1..56eb3683349e2 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -183,9 +183,11 @@ EXPORT_SYMBOL(unregister_module_notifier);
+  */
+ static inline int strong_try_module_get(struct module *mod)
+ {
+-	BUG_ON(mod && mod->state == MODULE_STATE_UNFORMED);
+ 	if (mod && mod->state == MODULE_STATE_COMING)
+ 		return -EBUSY;
++	/* try_module_get() accepts MODULE_STATE_UNFORMED */
++	if (mod && mod->state != MODULE_STATE_LIVE)
++		return -ENOENT;
+ 	if (try_module_get(mod))
+ 		return 0;
+ 	else
+
