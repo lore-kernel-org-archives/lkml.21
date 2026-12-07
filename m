@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634334;
-	b=2W1MdIbC6TD5cSq1sMrBK3onhMxYMo/916hia/DgOUOvyKKf6EIa+cf+Uduu0bwb4GT2
-	 JWCtrqjKg0zrTvRg6OJOwe9UnoxWHNgWEI74IHUQq5WerWHKjSsCDeYkD2QK1d0mqkKG/
-	 Q7W02dmZ2Du7h2rztL5EklGsAzHwAWMrirZUx0yOKHfO2l/QdGrwVkC2J6r1haVKobJXr
-	 H94EFgUeeFO3D0sVdoD470WZlvtE9JLJ5JWbdyg+uZiBxz1Wy8/kmFrkIzLD9iWIxXary
-	 k70k3+paY21sRLxXs+Q+NF5aiEljMT8w3Irt69P8Owh4k0M91Iu5BvrfBUWrD0SyHNQ==
+	t=1796634476;
+	b=Wqx0jXfdvJstkIAjLcEAA9/PUB0Wt2fVziGEHm/qnJTIJot7jcq+65bmO0UBCtKH94Ig
+	 XHCADaVFvr/YTa4nzbza47NjgIxdzt8qPnrICSi7MtKGIh8gBGYUPziicsqLpT1n8PBqZ
+	 EiIQ/JjDSblK5mN9Ihgi12pEW484rEJWinnvgOUpqHNVp+0Mlrb7afMRdTIv7S/t1JOsb
+	 SxD52XHn2dbo+fAgAOWHemvpo9wWdBY0HSVgOt+1MfyuKyeuusWoqdBkDUqzOo1phrw7U
+	 DNBS1FshegTjlxueUCJsuNLUTzLx25FoQYJMJL44FAIlts4LsK6PcNB5BClOMu/oY5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
-	b=bVi/WaDCTEDvMHbSDcggxteSMDeZQK7Humvr8jTAd6juxMAEdoiPrsu/wVm7xuVXsvbC
-	 sTjsj/B0Xf0zT8/2/kGFbKEA3cgfAz8BzHqOPsi/m0ROEQM472t2KZkmKG/BFWGu/HlA3
-	 27FTdxahkvb4ni6qxkIaeafVngEnGbVBrS/odk1XdifcTYSyWC6Donb/kZO73+beSjIT8
-	 aYxcowVbIFoqJ8BZf8MKe+VrhdQ4YZWAbV8SWH/u/cooPA6aFHE4YuSNULt7eqB3u45SY
-	 uUKrm+c9qiqTQXlqOCe2ZwHcLUnwAqmeCiiJfj3TgpW8eD3V9O+LywnXPdQEjMvUzhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634476;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=S4gzFg/DBdVWZd27gc3hgi8eC2TYyIepZBQ11bQVYLk=;
+	b=hgrYiPd8LiK1GqJKH6yaBKEZY0u9Vy8ItQex0bE5c5CbdJnHe/afJi4YrEVO5UzhoYv2
+	 UzQGYDSaaaGsNwGE1VuSaY3iDN1+lt7qFi73zt9WIvm8wx/z2gfPFGYFQ7trVONsLWxm+
+	 Z2yxjxF3cFFid7+tyTwsId0Y+UHVUUql4u7/udBVvIox9UacAdJCTIb42OVJv/t+y2SLN
+	 Ei8YfztM9DZmHi9GOvbQZp095QrzNil5tyuqN0R64Asx4N4gEbS3RmnGCDjLMTzIqvEpD
+	 wWQ8Yg9Bc0TBaeQf/gaW+GQzkAhxe7apCvKxI3g6cCEUGTqBcRI29aUrtvCXzsfhwJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsOelp4o;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB59606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB59606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsOelp4o
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso2227346f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:05:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796634332; x=1797239132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
-        b=gsOelp4oKwg1MxBy9WpXGBj6OadFaA7W/yQjQubbYASJtJf0Rapj4O1gJ1TIjNTnF+
-         H+sqd/CcwuilipJzKWBZbl4gruYwFTWhDe9UkQnuAva/+a4QftJaw8w/EAA5t6b0q4n9
-         za526/RnBWYk0+AZFzGQ+KHoNTYuh0GMcFA2l2/A90qeXZfqqUi58ZurCjTZcB0/qpw4
-         lq7YcDIX9CBNa0cYKEPXdVx5YEYOIL+51DvBa7XPqVrd6A2mQqfA1Y7VMIPHstq4tr9H
-         ohENA7jy97BgMlCYW6CHBXn+jmYIFxYCs5iEvFGVH9SlarV7HLqBIJYVSogu83N7cjVl
-         eDPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634332; x=1797239132;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4Fx5J4HD8YUEbrMFb/5aaMo0be9kn9sHkRZuAig3rvA=;
-        b=f2IfPhmpgAsH2eBzNTLoCt92RJCvU9pPG6i2mxGebu4KNesFFBbKm5k+0O9KVWxrEL
-         sOdWSaa5EYoDNz7ku/pA6xWoYSnq3XwzXSy+tCcs4JKi+n/UtsS3/nwFXv60hMPZQAIn
-         lFpkE/5yTFedYxNOcFNaiSXMDb7E/Z6tMw16uNF7y4cVB2ij1gam+iVV72luEAKpYm2O
-         UbZBGV9KHXcd23gmnW3HBboSp2W2vu9dV3c9TOgD8hTJ/xUUA9r75IIq+CUi6ey9gvr9
-         jsq8OOS4xIB1NlNF6i2DXvVZeCLsUwPFdqUEqhNaWqQg1h/JMpp6BV92nUVrJnVbiP/i
-         Svnw==
-X-Forwarded-Encrypted: i=1; AL+hErFoGjbgCHKA0IT53jRnR3nRq/e+oRT9yjY/o33EdCDttMFi5InSJECgibA6w5LkjhLlPwNw6rUKeB6hT9M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZ+AtS9CnnUMsVFDX5BQoFeMUJe/14UpKmXPn1iTrE5sjQPWop
-	YsXw4PBpZ8lQ4dFENaqoTylZ0sRqDrihBhEunENyZEYCAEJhZ0LubeR9C6dm9bSxO4HiaQ==
-X-Gm-Gg: AZFdTZeFZnOX4xNkPwzmkaF5AywOxrBfcgSfwfeRLBEQigIoKZi1Pl35npJ5/PjQA0N
-	xVpLIGAs/bMtPHJR9sZPlXtproK3LyE/aUgfk/hIElePpqm+BJ2ugUxGXT+fMeFAjsqKMa8OZ8Q
-	k3fUSBDEUgp6GKwUo6h42xtMthWXNOBk29Qn/0sPweR4Z/lMw523BXZlampKK0y0Lv66y7SzOmF
-	PFjVagaIb5Tpq1FWs4mPuBarFJ/XlwFEm8g5ZUSFsrF+FgIveHkUuOMoIgwGdn/U6rQh5JpDekg
-	TL2YUo+NuZd4ucWh348Fvzs7ZieH8U8bzrETQAVizblfgnWSRu9zWJyBXY9jcHmzrsu60pYZ/ge
-	T9fzrzWLfTD+s4Z2Vv/XcC8vMXn2R8Jjfq7fsc6Xs2d4ZecQQTV7DoheP3Q8cn2W4IYq2F3FG+2
-	b9KwB7uNZce1ttQe6P01EtOBbJsv5ohL8TRXmmfYYzGtOXd5Cwx0TUyMoYKvqKNm3Kp4ULDhGMG
-	t29PvnMyBKYTvrwv087ieT49+z1DqgIxwr96FXxNJ4Xj+5Tj+bVm04vUIGAIEgQ9La/9Wkamt0P
-	wYsZayeYFvkJb2BYWD2QfsPpO2uZ420=
-X-Received: by 2002:a05:6000:d1:b0:4ad:d65:ab13 with SMTP id ffacd0b85a97d-4d1ecced5ccmr14786386f8f.51.1796634332141;
-        Mon, 07 Dec 2026 01:05:32 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c9bsm23367053f8f.3.2026.12.07.01.05.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:05:31 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mairacanal@riseup.net>,
-	=?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>
-Cc: dri-devel@lists.freedesktop.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B369B606A32D;
+	Mon,  7 Dec 2026 09:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B369B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: a9b4fd28f21d11f19a56ed5b684f684d-20261207
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b59458e5-807d-497d-b76f-910ee49efa2b,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:f9e92a04126c570a5feb6aca1905b273,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
+	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_ULS,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a9b4fd28f21d11f19a56ed5b684f684d-20261207
+X-User: wangyibo@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <wangyibo@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 307094967; Mon, 07 Dec 2026 17:07:44 +0800
+From: Wang Yibo <wangyibo@kylinos.cn>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Ming Lei <ming.lei@redhat.com>,
+	David Gow <david@davidgow.net>,
+	Keith Teeple <keithrteeple@gmail.com>,
+	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
-Date: Mon,  7 Dec 2026 10:05:21 +0100
-Message-ID: <20261207090522.12675-1-oaroraetimis@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207084914.8120-1-oaroraetimis@gmail.com>
-References: <20261207084914.8120-1-oaroraetimis@gmail.com>
+Subject: [PATCH v3] lib/sbitmap: test that free() clears alloc_hint and ws
+Date: Mon,  7 Dec 2026 17:07:40 +0800
+Message-Id: <20261207090740.1103541-1-wangyibo@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261203093139.283431-1-wangyibo@kylinos.cn>
+References: <20261203093139.283431-1-wangyibo@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,61 +78,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-block_y * block_pitch can exceed INT_MAX and make the offset negative,
-which reads in front of the buffer. Use size_t for the block pitch and
-the offset.
+Bart Van Assche's commit ddca9a368588 ("sbitmap: Clear alloc_hint and
+ws pointers after freeing") made sbitmap_free() and sbitmap_queue_free()
+clear the pointers they free, so that repeated teardown is safe.  Andrew
+Morton asked for the sbitmap KUnit suite to be updated to cover this.
 
-Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+Extend the suite to check that sbitmap_free() clears alloc_hint and that
+sbitmap_queue_free() clears ws, including a second free of each object
+to pin down the idempotency that the scsi error-cleanup path relies on.
+
+This patch requires ddca9a368588 to be present in the tree.  The
+assertions before the second free make a missing dependency fail cleanly
+rather than passing a stale pointer to free_percpu()/kfree().
+
+Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
+Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
 ---
-v2: drop the redundant casts.
+ lib/tests/sbitmap_kunit.c | 43 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
- drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
-index 6f3ade34fad4..5a1b7c6100a7 100644
---- a/drivers/gpu/drm/vkms/vkms_formats.c
-+++ b/drivers/gpu/drm/vkms/vkms_formats.c
-@@ -32,7 +32,7 @@
-  * With this function, the caller just have to extract the correct pixel from the block.
-  */
- static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
--				 int plane_index, int *offset, int *rem_x, int *rem_y)
-+				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
- {
- 	struct drm_framebuffer *fb = frame_info->fb;
- 	const struct drm_format_info *format = frame_info->fb->format;
-@@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
+diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
+index 284dcb5..c54e904 100644
+--- a/lib/tests/sbitmap_kunit.c
++++ b/lib/tests/sbitmap_kunit.c
+@@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
+ 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
+ 	sbitmap_free(&sb);
++	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
  
- 	int block_x = x / drm_format_info_block_width(format, plane_index);
- 	int block_y = y / drm_format_info_block_height(format, plane_index);
--	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
--										  plane_index);
-+	size_t block_pitch = (size_t)fb->pitches[plane_index] *
-+			     drm_format_info_block_height(format, plane_index);
- 	*rem_x = x % drm_format_info_block_width(format, plane_index);
- 	*rem_y = y % drm_format_info_block_height(format, plane_index);
- 	*offset = fb->offsets[plane_index] +
-@@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
- 			       int x, int y, int plane_index, u8 **addr, int *rem_x,
- 			       int *rem_y)
- {
--	int offset;
-+	size_t offset;
+ 	/* An explicitly requested shift is honoured. */
+ 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
+@@ -285,6 +286,46 @@ static void sbitmap_test_iterate_set(struct kunit *test)
+ 	sbitmap_free(&sb);
+ }
  
- 	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
- 	*addr = (u8 *)frame_info->map[0].vaddr + offset;
-@@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
- static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
- 				   int x, int y, int plane_index, u8 **addr)
- {
--	int offset, rem_x, rem_y;
-+	size_t offset;
-+	int rem_x, rem_y;
++static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
++{
++	struct sbitmap sb;
++
++	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
++						GFP_KERNEL, NUMA_NO_NODE,
++						false, true), 0);
++	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
++
++	sbitmap_free(&sb);
++
++	/*
++	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
++	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
++	 * which is what the scsi error-cleanup path relies on.  Use ASSERT
++	 * before freeing again so that a failure stops the test instead of
++	 * passing a stale pointer to free_percpu().
++	 */
++	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
++	sbitmap_free(&sb);
++	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
++}
++
++static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
++{
++	struct sbitmap_queue sbq;
++
++	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
++						      false, GFP_KERNEL,
++						      NUMA_NO_NODE), 0);
++	KUNIT_EXPECT_TRUE(test, sbq.ws);
++
++	sbitmap_queue_free(&sbq);
++
++	/* Assert before freeing again so a stale ws never reaches kfree(). */
++	KUNIT_ASSERT_NULL(test, sbq.ws);
++	sbitmap_queue_free(&sbq);
++	KUNIT_EXPECT_NULL(test, sbq.ws);
++}
++
+ static struct kunit_case sbitmap_test_cases[] = {
+ 	KUNIT_CASE(sbitmap_test_init),
+ 	KUNIT_CASE(sbitmap_test_calculate_shift),
+@@ -294,6 +335,8 @@ static struct kunit_case sbitmap_test_cases[] = {
+ 	KUNIT_CASE(sbitmap_test_resize),
+ 	KUNIT_CASE(sbitmap_test_set_clear_bit),
+ 	KUNIT_CASE(sbitmap_test_iterate_set),
++	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
++	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
+ 	{}
+ };
  
- 	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
- 					      plane_index) != 1,
 -- 
-2.56.1
+2.25.1
 
