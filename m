@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667686;
-	b=ONunqrKKWp1rbCHduFO/NJOKC7oXWyY4oyWbYMAkGERI4j914asXvDdCcyyBL8W8NCf+
-	 Pl3UuPtGtX7KcvHSgnhqDIAOaIGWLJqsKyLP02HMo6024mZvosJAfcMZY/RBNoMVeE4h7
-	 0jTX7Nke71fALJgEavczJJt5n7JQ3cbMymUFwcdvrmkz+34el5jITiH1t4XSDfuSqmwaZ
-	 b8hac10fZnHnHNV9Nc2E3LTF3VnQWGWPngbYCkk53GCjsoiHcQFepOj2i3yS+3tt2QxVI
-	 NYyAx+K4eCdXTMkhKP/tGOLVlKtRIbXGjfHNKlrZozUpHPYIUEZ2tueoapy1nudOWNQ==
+	t=1796667731;
+	b=3dFFEjt5i+0pWaJ8C9++v5PtKK7SWPhMBnqKwIR4J+8wCklbiNiwXpfamHE0ta7+ACMa
+	 ZkYoBMnyhHGXKKA+gryfHAj5sJb+s5oqS+XuCiLc9oOkcqoHZM0cQp23RuCLW6kmHlh3u
+	 w0vs4bRTafD1XiQNbZPfOtzN/M25hIxg6rECRf47ZIMex8bhDkeLwn7RK5mnklDYquQOr
+	 NIP63nRT5FUIk3/AmbOi4qdkCzbcDwaO9MKg/J89B1BXFTjv2QaBbeCUCY3W0uaUFas6V
+	 ziGq4eMv+T60+10yQf16xBq6wHiwosE4MrAZgJ7btMGgMT7usIHhrD/SBb2DhcnkWCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667686;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=;
-	b=IswHt2TtO9KlkCM2Ez/4ZSC1w4fEvvdBRI5TiLDcwx6SDPXggtQZoMnwcHIk+Y9LKPSw
-	 a/TApZK8QK1qQufFVk8gSeKEtVSnt8pO117Yh1JdcHDAV+iC4YDpOpDjhyG7MiOZzks66
-	 31UAY8zGvHaRrNSUGZGDhIUzeCkL2fAru9ZQAKyn6g9bbC1rEGS1vJXPAb4UjHOcqhMU6
-	 XPAVLav8KF9zySRQAXkCsB86+f5cDfgIjq0eF52T5nNLrOhyOu617u/xn+c4r4uAWVRDM
-	 kJZdaCQ6X78rR1+tt+TEKG2g6GYNUR3oVG0hmKVwoypMDJ8BI6LWDILYDHrp4f7Ap4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667731;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e/lQHSI4jrkr4ePNbF0lR7oVjmsWAMfSvTgrXSalZMw=;
+	b=fHbJSKJGBcGBNvEGHPYm5CeEwnVwquZ9NLVTVmXn6NfL65HvGLMgT1lyztLd3lLpwL3H
+	 WG0Q893Jme/23uhYjgK64SjrTIdBRu/8G9uHVyIhBzAM+RYZiwoDib13nAlymXoTmW9sn
+	 XIVDwXyLi8Zh4kG0wJ8hvZga482PQHcC3l5LLeigOwZXlMPsDUzmylzwjlTHSIaCVD+Vw
+	 nYHE2ejCJU9fJfYlHvVbrRvX3Zp3nkG2O05y/E6dspA3M/7ayGs3U2EvH1ruK0jfn/2+A
+	 3oHrOdXtALOUJAL9sX3A4nKrRLhn1SVTlVpc0b9IMxFXfr14GxGLZAaYkFhJBlP4/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W0CjyXVj;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F052606A32D;
-	Mon,  7 Dec 2026 18:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F052606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2706606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2706606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfAz3gnR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=SIDkq7Vik3kIbTZrPtRxSot957lDRrKrs9dgVRAerz0=; b=TfAz3gnRs1cbQKlH6C063C6PbT
-	uS8InOMd8qVPa5si5+xT2hn9RFbyjm02Pa5jpFcLDs3lqNLxwFPknRqpE3Vctv47BX9p3RtDD/c8E
-	tkSYg7t5xCRdXcuX58zJTsL/bhhBkZWPljpEW0TPjhJkZfgFSTdFkl7su9zb4SkJ55VTBRwSUtM0E
-	wpujhU+1RMzNfzusFVLZjSe2GGfiK6wNFrSsS6YCPGpHjCnvYl7eflXQUDBuvX6jBiBfw9lG+RKQX
-	V+HlTBtn7R3yic5unRXmIOtu05YUK6XPjTjyp0Edjg8W7VQ9XH7IBTmGoGjl+Bfa0/IId3aODF0zT
-	zDHXaghg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadKm-00000006sAi-1Rkk;
-	Mon, 07 Dec 2026 18:21:09 +0000
-Message-ID: <a20d85d3-5e8f-450e-9418-8c6d8d13c486@infradead.org>
-Date: Mon, 7 Dec 2026 10:21:06 -0800
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=W0CjyXVj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796667728; x=1796926928;
+	bh=e/lQHSI4jrkr4ePNbF0lR7oVjmsWAMfSvTgrXSalZMw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=W0CjyXVjdukhjFvJrsy7H/u5IwY0yFjWu96c19ef5g/0TXZGvcMSYYjlNZJq6MLPo
+	 UsxKuGk1eDlzl+J4gzr32boMkPg3mqwFJ2ughYsVuzf5nETcW4LVnbPA2R+Uos9hyj
+	 fLvTmul7YK1ZpPWXtYqFnIq3WSpBY1bHSMQCLFoTRRrocbbWzy4PbUls1cTusiQ4Af
+	 Xa2xNlDX0w/EQVR9h/j9z8HnFdBpnRmiPFnj4ZtxVAX5ecbfz2rGTew0+zfPQDotfY
+	 HFFbEjF1ZdS5VLWcf90imIkFdks0dSMHKddl9wkPl2hF87cadzFiKwD9vm19Uk0Rah
+	 x/YDTzbfWsxYQ==
+Date: Mon, 07 Dec 2026 18:22:05 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v2] crypto: jitter - fix permanent health failure flag using &= instead of |=
+Message-ID: <20261207182130.979842-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 4a1e8df7296c630737716655b006d81be81704a8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,61 +61,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>, corbet@lwn.net,
- skhan@linuxfoundation.org, viro@zeniv.linux.org.uk, brauner@kernel.org,
- jack@suse.cz, mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+jent_read_entropy() is supposed to permanently retire a jitter RNG
+instance once its startup retest confirms a health-test failure
+wasn't transient. The line meant to record that uses &=3D instead of
+|=3D. &=3D can only clear bits already present in health_failure; it
+can't set the permanent bit on its own, which is backward from what
+"mark the permanent error" needs.
 
+In the common case this line runs with only an intermittent bit set,
+so the &=3D clears health_failure to 0 instead of setting the
+permanent bit.
 
-On 12/7/26 6:53 AM, Roberto Sassu wrote:
-> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
-> new file mode 100644
-> index 000000000000..6748cab485d6
-> --- /dev/null
-> +++ b/fs/digest_cache/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0 OR MIT
-> +config INTEGRITY_DIGEST_CACHE
-> +	bool "Integrity Digest Cache"
-> +	select FSNOTIFY
-> +	help
-> +	  This option enables a new component able to maintain a per inode cache
+jent_health_failure() only reports a failure when fips_enabled.
+There, jent_kcapi_random() panics on this same call's -3 return
+before any later call could observe the incorrectly-cleared state,
+so the bug has no observable effect today. It would matter again if
+the panic-on-failure behavior ever changed, or if this code were
+reused by a caller that doesn't panic on -3.
 
-Might as well remove "new"      ^^^
-or do you plan to submit a patch to remove it after 6 months?
+Fixed by using |=3D to set the permanent-failure bits instead of
+clearing everything else.
 
-> +	  of reference digests extracted from digest list files. It allows its
-> +	  users to query a digest for a given inode and to make a decision upon
-> +	  the query result.
-> +
-> +	  Digests can be extracted from supported data formats (e.g. a
-> +	  TLV-based format). Support for more formats can be added through
-> +	  third-party kernel modules.
+Fixes: cf27d9475f37 ("crypto: jitter - use permanent health test storage")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v2:
+ - Corrected the description of this bug's impact.
+   jent_health_failure() only reports a failure in FIPS mode, and
+   jent_kcapi_random() panics on that same -3 return before any
+   later call could see the incorrectly-cleared state, so this
+   doesn't let entropy generation resume from a failed source the
+   way v1 said. (Sashiko's automated review.)
 
--- 
-~Randy
+Verified with a standalone check mirroring the exact bit values
+(JENT_RCT_FAILURE =3D 1, JENT_RCT_FAILURE_PERMANENT =3D 1 << 16, etc.):
+the unpatched line reduces health_failure to 0 starting from an
+intermittent failure; the patched line correctly preserves and sets
+the permanent bits.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ crypto/jitterentropy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/crypto/jitterentropy.c b/crypto/jitterentropy.c
+index b024bff7024a..3f2fe61c25f4 100644
+--- a/crypto/jitterentropy.c
++++ b/crypto/jitterentropy.c
+@@ -628,7 +628,7 @@ int jent_read_entropy(struct rand_data *ec, unsigned ch=
+ar *data,
+ =09=09=09 */
+ =09=09=09if (jent_entropy_init(0, 0, NULL, ec)) {
+ =09=09=09=09/* Mark the permanent error */
+-=09=09=09=09ec->health_failure &=3D
++=09=09=09=09ec->health_failure |=3D
+ =09=09=09=09=09JENT_RCT_FAILURE_PERMANENT |
+ =09=09=09=09=09JENT_APT_FAILURE_PERMANENT;
+ =09=09=09=09return -3;
+--=20
+2.51.2
 
