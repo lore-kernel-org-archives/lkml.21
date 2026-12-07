@@ -1,104 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644760;
-	b=mucsW4a9uXJ7dQQmkLRBr1UXAeENWYK7WekvteAAVhteDDllObHxAw0XUYzsrwS3H3YM
-	 ICD8gFh21CK9Jlsxe1XEW1kPad8Zhud8sdXcXSYN98C5kPbKlhn68v1oN1jVEivZZezGu
-	 W7MGZextrwzmxlOFjFIAorCUSSx1BDt6U+h8LTAPDGuTcPs0i/K1GtayNr4ZKMUpw51dY
-	 lMYvIfA1ELROmUaDqv9Oqhx+EGH+Q1CgAnT7dr2YRPihPoQCm7nMtN1cFstI2wf0bW2Eq
-	 vMQRoX5Jp3ploFNksomtuotCF4ubIKLdPAyJzaDsFUFXRFw2PbaLgmYVbDx+1Hrqz5Q==
+	t=1796644803;
+	b=RSnzyTAMnDyVQdiJrCv/e8YpOYFx/gj185adquu7e1kZuml17x0UXgMsdZzIkzFZLa8T
+	 v7xv3axrvEqktBEqrNJ8pMXE/0griIBMRYVqyAGDOwM3oRFwIw5pDIxatuj8aInnPvlAh
+	 nEtP1Bz7TGEMGaFENBOmHrLfHqtpM01k+w+36pj7LM/ID+aroT/VofgZimcBxKI85ydD0
+	 3uKe0yMvscgnm7f1FTUn7DGVEIf23UaUzv41d3Fk68aof2FE76BFjYvSOtH5GyvdpLUpO
+	 Sur2yFExy8ILIWvishs1ldxFiN+5enO2BmeHrGaChUyWu90xWjRfyilPBSXa8r/ktPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZeuZRwBuwY2pFzczyYfDXpEUHNO95b3a6NPwvbV/U8E=;
-	b=fjXxd5+w2ta6KlzxyqZiqj3//SF5KSHSMOrsRJAp/mpFWpFnaJun1KRCyfBnTKrwvweS
-	 FJ7OffsNEPjSR2jAG29OdSA5T6Rz1RSNcYP7glh2ZWSgogXnGCRpY0YFOLVCVCJuhTXar
-	 2EomctPftzwklJnFkBYTtQmNwFJtU8dxjPOXMRzpuPdYXp5xy1Th3aiBTqTCkR1sbh7fj
-	 HOlY9ceCz4e3iy+orw5lYyqvecFOb92XaPxUCFZuGm4FEacEzwoceBiXviTICPXVfNLzG
-	 vL9KeYjp+EB9955W99scMMngFWU7mBvLvxBXxBxpCqPs3mD41Sg1JDLtSZMyEav1pFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644803;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=YCV2+E8HcwVBTUNHD6kLbBwu8CDW6kT2g3O6cikzIv4=;
+	b=ZlQf2lrPCvYO5rHCFU6otBrpm4QN7QhvTGLkuYfxydUgOqSaiIeAJFU5Ru3ZSXHgXNbT
+	 Rd4jpY021m/FdV/WthcfzP7WpBJZr2b7AxL5ghLBz9HNF9H4Y48IGrROdmKrKPQbyfGOo
+	 Xk/sR9HGXHr9PfztrK/Ucnv//HmK43LdW1KeveJAM1/lxPtJ0Eabf9x0R+ZICPzoJJHJe
+	 mnYntqfR41L54sAFL32JMtzCZE7nZRsxYe9dvhFjdL8XtHzbJmXqFcYWUXZ9TQTm9qcTb
+	 vlXB9eYO9SoJL3OVRzEdnhbw6RtQOs8SIRg0mavanyLSqPlOVVbE3WkaFgOzJr4S0Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="S/ANHBE3";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jxj9o8WS;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DAD1606BB56
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DAD1606BB56
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBA0606A6A1;
+	Mon,  7 Dec 2026 12:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBA0606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=S/ANHBE3
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3874cf7625cso4044847eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:59:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jxj9o8WS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796644760; x=1797249560; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZeuZRwBuwY2pFzczyYfDXpEUHNO95b3a6NPwvbV/U8E=;
-        b=S/ANHBE3NextuSwoHMqq9g81jGbud31aFTg0yWWyN9lb0wMZLLXHJu8qxmguuuc/1T
-         59LVGCbfrXeXJQ2C9o8JTFA5wkFYEL9ly7tKK5QAoHyDfF2RAxuLzVol2nCYUwezdLYa
-         P5UFFbzGTDkpqrIKyrpaXl0hHQR7VAxWsKzSA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644760; x=1797249560;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZeuZRwBuwY2pFzczyYfDXpEUHNO95b3a6NPwvbV/U8E=;
-        b=Qx+5/AwI9KEfANAVfJ69ScwQDh3+wtNQjXfFavY3H359kDgQj4urIqS2eYVSwFho42
-         nTLpXWmxtnAxqQulOUN5KSQaqzbX9VwkUpXs8Iy954p0VwmfTF8MgmQKxoj3t1DC8a9/
-         puTTbk0uvHFVVwGDiKrghsOLW690lsY5qd9MTH11P9XNQj3pJkIJzpkLyoqU/Z9bm6uO
-         kolS1gF7sN6eadvDtvBvdnQikyIoBl33HZuzAUKkGBXJv5pZ9SEOS17xlugOdhXMsiMG
-         +J/F1xGQynWiQqc6uluCBhP3SgFPDV0b75DVmfeoQjZXDDlSEYQePKzmK7F2DizWpxbp
-         +ibQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEOcIO9+mVZGqVOVZPLITsdrNFvlEuw87eNBhfg4V7yiSMxIBWI8W8NGxJagCkRMd0m713SmlG+Fj4Al0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmvpGPyAp4YeEAr9+7wLqc1FXeIFCPhKBeHFWbg9GLnhYK31JW
-	N5UwDxWCh7KTXVgtVzCRVJoRAJoN+F7ITzdfIkk3uXgxW19q743v0TCSr1DUkZWZKw==
-X-Gm-Gg: AZFdTZdwqBYMOLNpDE6sI0hLYsuGBh3syx6CEMWOW8FZof2GP8WZjlpPzkk2dITPa8p
-	U5dE6YgqHNDpaKVU6csCZi4vuCJal9gBPPFpVt71F1UlScLQ3h+KeXm3dJIIx64EurZBeD4vQ8N
-	9newWQWDsq/9XMp6HSDNhgknRakz3iE1Nb0Iu6PYhKYXBl3TuTTOawtqlF2wTkLCPqut6ZjAclY
-	SD4ILLiSLBPBg869dyl5ENNkT85l9qxR9q+h4kFCtLHR+mdIizgrETnwF18rB5APWmMumDITrGT
-	2HPcPbmpPelm1YTAJLE2Tzb2W9RFx7D63r/vTdN8FtvGSEmt7CYs3MqpmoFfowt8EAE7RIEA5tY
-	vdbeabYC+Dn8kiA6ft/V8gaFE9UkOsOtZF1BN2/Kbyqp+SWmlJ2ir1FfEU9a4TETZuvlcfJkmgX
-	oYZZEi0lbqVd9xQCVWssE3tAsBOp2R+n0Ee3DFbXMCjnb3BWhT63kOi1utFFgaIQ1gC/1ZD7iOs
-	xFqPDcxbDBg1nkU2Rvwj9znXbSjKGMUvV2WrHfNYAOvaIzrxLEPxkm6/5JIOsAv4cwwKLBbOWuy
-	cUeaA4hE5Aj4/tfYBWJJ16hm3HF4efLPQukz7KI2oN8xcPUbWcud4j6BX6qMVoQaxqg33LVAFwE
-	GZl9rHhuLQsgnqhfK7GNcvSBVcJCbN399RxGc1FI=
-X-Received: by 2002:a05:7301:da82:b0:387:2c32:61eb with SMTP id 5a478bee46e88-38752188447mr10211178eec.26.1796644759406;
-        Mon, 07 Dec 2026 03:59:19 -0800 (PST)
-Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm42648223eec.1.2026.12.07.03.59.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:59:19 -0800 (PST)
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>
-Cc: Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Nanzhe Zhao <nzzhao@126.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [RFC PATCH v3 5/5] zsmalloc: back off deferred compaction on no-op runs
-Date: Mon,  7 Dec 2026 20:58:42 +0900
-Message-ID: <20261207115852.49249-6-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261207115852.49249-1-senozhatsky@chromium.org>
-References: <20261207115852.49249-1-senozhatsky@chromium.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796644804; x=1828180804;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=YCV2+E8HcwVBTUNHD6kLbBwu8CDW6kT2g3O6cikzIv4=;
+  b=jxj9o8WSthSSZegU+mSwZ6zljxuyvc7wxv2TYkcQ4vugI1Dz87MWXzGE
+   MzajH1pITO64UuMti6DqfZs0NvaqtWNgKk/K4bqSlZSY+AfIfKqj68ejK
+   qT93x2DK9vEFkdIdGWfRQ81nReATxq6M0ET1v+o3g6bxT+N9IczWVnMsi
+   b8hJrK/OpmtLQQuXfzCvD88WV9OTGHzHXN1M3FAHJMBtg1/HY2xMsn3yQ
+   PqdITSiCg/TiNH0Etuum2WBwAUYxPJYi20kPx/mEh2tMmkhUKSG2aeB7B
+   BwSD37oJBl9h/QWUjA5v3zkRcJFVNd48+IwUL3plLEukSh3K+YHcfzw6n
+   A==;
+X-CSE-ConnectionGUID: SBhgtvfuS/qbD9hBYDbLRw==
+X-CSE-MsgGUID: D81JIQpiRbKDfak+nz29GQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5454647"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5454647"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:00:03 -0800
+X-CSE-ConnectionGUID: mUmlv1weR4OJ7/tx400NXg==
+X-CSE-MsgGUID: ZzdiVW8RRS6hmhqZJi5lTQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14728351"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:00:00 -0800
+Date: Mon, 7 Dec 2026 13:59:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: robertijtsma@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
+ light sensor driver
+Message-ID: <axafvRaD8vIEnxzP@ashevche-desk.local>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+ <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,119 +87,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-With a fixed 5s delay, long stretches of below-threshold frees or
-contended compactions that free no pages still wake up the compaction
-worker every 5s.
+On Sun, Dec 06, 2026 at 08:31:03PM +0100, Robert Ijtsma via B4 Relay wrote:
+> 
+> Add an IIO driver for the ams OSRAM TCS3430 ambient light and CIE 1931
+> XYZ tristimulus color sensor (found at I2C address 0x39 on devices such
+> as the Microsoft Surface Pro X).
+> 
+> Unlike the older TAOS RGBC drivers (tcs3414, tcs3472) that use the 0x80
+> COMMAND-bit SMBus protocol and RGBC channels, and unlike the banked
+> MAZeT/JENCOLOR as73211 driver, the TCS3430 uses ams's direct-addressed
+> 0x80..0xdd register map and exposes Z, Y, IR1, and X tristimulus channels.
+> 
+> The driver exposes:
+> - Illuminance (photopic Y channel) with lux/count scale
+> - Modified intensity channels for CIE 1931 X, Y, Z, and IR1 with
+>   per-channel (nW/m^2)/count scales derived from datasheet Figure 8
+> - Per-channel scale and shared integration time controls via the IIO GTS
+>   helper across 1x/4x/16x/64x/128x gain and 50.04/100.08/200.16/400.32 ms
+>   integration time settings
+> - Regulator management and system sleep suspend/resume support
+> 
+> Tested on Microsoft Surface Pro X SQ2 (SC8180X).
 
-Follow mm/compaction.c's defer-shift pattern: exponentially back off
-(5s -> 10s -> 20s -> 40s -> 80s) when fragmentation is below threshold
-or zs_compact() frees nothing (including when another compaction is
-already running), resetting back to 5s once compaction makes progress,
-the pool empties, or the threshold is changed.
+...
 
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
----
- mm/zsmalloc.c | 33 ++++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+> +struct tcs3430_scale_spec {
+> +	int max_scale_int;
+> +	int max_scale_nano;
+> +};
 
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 39ba2d1f051a..cfd9a2e2cb2a 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -43,6 +43,7 @@
- 
- #define ZSPAGE_MAGIC	0x58
- #define ZS_COMPACT_DELAY	(5 * HZ)
-+#define ZS_COMPACT_MAX_DEFER_SHIFT	4U
- 
- /*
-  * This must be power of 2 and greater than or equal to sizeof(link_free).
-@@ -276,6 +277,7 @@ struct zs_pool {
- 	struct work_struct free_work;
- #endif
- 	unsigned int compact_threshold;
-+	unsigned int compact_defer_shift;
- 	struct delayed_work compact_work;
- 	/* protect zspage migration/compaction */
- 	rwlock_t lock;
-@@ -2156,6 +2158,8 @@ static void async_compact_pool(struct work_struct *work)
- 	struct zs_pool *pool = container_of(work, struct zs_pool,
- 					    compact_work.work);
- 	unsigned int threshold = READ_ONCE(pool->compact_threshold);
-+	unsigned int shift = READ_ONCE(pool->compact_defer_shift);
-+	unsigned int next_shift = min(shift + 1, ZS_COMPACT_MAX_DEFER_SHIFT);
- 	unsigned long total_pages;
- 	unsigned long pages_to_free;
- 
-@@ -2163,21 +2167,30 @@ static void async_compact_pool(struct work_struct *work)
- 		return;
- 
- 	total_pages = zs_get_total_pages(pool);
--	if (!total_pages)
--		return;
-+	if (!total_pages) {
-+		next_shift = 0;
-+		goto out;
-+	}
- 
- 	pages_to_free = zs_pool_can_compact(pool);
- 	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
--		return;
-+		goto out;
- 
--	zs_compact(pool);
--	/* Drop any timer armed by concurrent zs_free() while compacting */
-+	if (zs_compact(pool))
-+		next_shift = 0;
-+
-+out:
-+	if (next_shift != shift)
-+		WRITE_ONCE(pool->compact_defer_shift, next_shift);
-+	/* Drop any timer armed by concurrent zs_free() with a stale shift */
- 	cancel_delayed_work(&pool->compact_work);
- }
- 
- static void maybe_schedule_compact(struct zs_pool *pool,
- 				   struct size_class *class)
- {
-+	unsigned long delay;
-+
- 	if (!READ_ONCE(pool->compact_threshold))
- 		return;
- 	if (delayed_work_pending(&pool->compact_work))
-@@ -2185,8 +2198,8 @@ static void maybe_schedule_compact(struct zs_pool *pool,
- 	if (!zs_class_can_compact(class))
- 		return;
- 
--	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
--			   ZS_COMPACT_DELAY);
-+	delay = ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
-+	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
- }
- 
- static void init_deferred_compact(struct zs_pool *pool)
-@@ -2202,7 +2215,7 @@ static void init_deferred_compact(struct zs_pool *pool)
-  *
-  * Deferred compaction runs when reclaimable pages reach @threshold percent
-  * of the pool's allocated pages. Setting @threshold to 0 disables deferred
-- * compaction. Any pending compaction work is cancelled.
-+ * compaction. Any pending compaction work is cancelled and backoff is reset.
-  *
-  * Context: Process context. May sleep.
-  */
-@@ -2212,7 +2225,9 @@ void zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold)
- 		return;
- 
- 	WRITE_ONCE(pool->compact_threshold, threshold);
--	cancel_delayed_work_sync(&pool->compact_work);
-+	disable_delayed_work_sync(&pool->compact_work);
-+	WRITE_ONCE(pool->compact_defer_shift, 0);
-+	enable_delayed_work(&pool->compact_work);
- }
- EXPORT_SYMBOL_GPL(zs_set_compact_threshold);
- 
+Useless. Just use 2D int array directly.
+
+...
+
+> +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> +						     prev_time, val2,
+> +						     &new_gain, &gain_in_range);
+> +	if (ret)
+> +		return ret;
+> +	if (!gain_in_range)
+> +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
+
+Why is it not a problem? new_gain is still supplied below...
+
+> +	time_sel = iio_gts_find_sel_by_int_time(gts, val2);
+> +	if (time_sel < 0)
+> +		return time_sel;
+> +
+> +	gain_sel = iio_gts_find_sel_by_gain(gts, new_gain);
+> +	if (gain_sel < 0)
+> +		return gain_sel;
+> +
+> +	ret = tcs3430_apply_itime(data, time_sel);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return tcs3430_apply_gain(data, gain_sel);
+
+...
+
+> +static int tcs3430_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct tcs3430_data *data;
+> +	struct iio_dev *indio_dev;
+> +	unsigned int dev_id, i;
+
+'i' is local to the loop.
+
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_regulator_get_enable(dev, "vdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
+> +
+> +	data = iio_priv(indio_dev);
+> +	data->regmap = devm_regmap_init_i2c(client, &tcs3430_regmap_config);
+> +	if (IS_ERR(data->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(data->regmap),
+> +				     "failed to initialize regmap\n");
+
+> +	for (i = 0; i < TCS3430_NUM_CHANS; i++) {
+
+	for (unsigned int i = 0; i < TCS3430_NUM_CHANS; i++) {
+
+> +		ret = devm_iio_init_iio_gts(dev,
+> +					    tcs3430_max_scales[i].max_scale_int,
+> +					    tcs3430_max_scales[i].max_scale_nano,
+> +					    tcs3430_gain_sel,
+> +					    ARRAY_SIZE(tcs3430_gain_sel),
+> +					    tcs3430_itime_sel,
+> +					    ARRAY_SIZE(tcs3430_itime_sel),
+> +					    &data->gts[i]);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	data->gain_sel = TCS3430_DEFAULT_GAIN_SEL;
+> +	data->atime = TCS3430_DEFAULT_ATIME_SEL;
+> +	i2c_set_clientdata(client, data);
+> +
+> +	ret = devm_mutex_init(dev, &data->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(data->regmap, TCS3430_REG_ID, &dev_id);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read device ID\n");
+> +	if ((dev_id & TCS3430_ID_MASK) != TCS3430_ID_VAL)
+> +		dev_info(dev, "unexpected part ID 0x%02x\n", dev_id);
+> +
+> +	ret = tcs3430_init_hw(data);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to initialize device\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, tcs3430_power_off, data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "tcs3430";
+> +	indio_dev->info = &tcs3430_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = tcs3430_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(tcs3430_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+With Best Regards,
+Andy Shevchenko
+
 
