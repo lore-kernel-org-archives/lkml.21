@@ -1,67 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671095;
-	b=uoGXwBfzRE++XCrhyUz4tSKd7vOznbWuVWuotaKQ2mf89y0wcefdpfYismMK3YVT8SyF
-	 LOxgy4yaXPuTwpbMCSVDn3gdOx73qQiS8JTCMnNMlOhtajpDtKHI5r4r2VSmsYSyWCaqC
-	 tpJp24nXOY+mAy21BJ8amCqMwvxliI9j4knC9cdGHZqHOctks4L8HKUPI20OfqPoxupQ0
-	 CAgnZ4Na+XBQQ3cwpqVsbVByBkhV5l9004XMt7a0gqZ7BMI8R+hNIW7fasZLV8XKQ91Qg
-	 owS5NugoYvQRCa9igdikUIUQlVabCuJYWcEHFKJeyciExXlS3FoyiD+5fux1McJcHrg==
+	t=1796671103;
+	b=sKmV44rMpc1vaX6QvG2pIPCoiCAaX2dPKqw2mYIsI5TdkhXwcuK1ksuWBcxVRYYEfuYm
+	 Zk1YswtYVtco9q7Ohyance8+BiuuKq6T+FuD9n9Qovlqk3wbTPirbpEuib4Ps81CTDfUg
+	 cZR+3UUMdvq2hMZK5rmSEGxayuMGjqiWl4HAUi2s1eK9hSzJnwCZB6pm72jUsakmPhwPI
+	 QxcUKPs/1Ycz1Zn3UTfeVHziRG+q7ExepzytD9NRDDtMKRteof4SH6QqPxxDoXDPr6M0P
+	 bjL71KMT+eStSVhMW0rNLCziZt6glegRA31O/Sn2FI0jj2vdssxycRIdEW3vFVFu7Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671095;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VzLoB3Wsl7S21yTZ9J4Ry0b1xHF2pD4TW0m0q8KMwdI=;
-	b=oxyY3DZIFU72/DXPObixfYGkbBdpxzvxOGyqrzCAJPvmGzAVjnr0+yZE5cJRSmEuOF26
-	 KUYwJzH6NtVzQy/trQxuFqfRpXe/XVX4iaveRzoEbub9IApBcBnfiqssHp9M7D9NMczxr
-	 xk5B7Lq2LJmTomYTZKBSV89yzgDrsNEuZIZ0nGUerD9riy+nxsWO7axVSkfTRz7EErW5+
-	 ukZpaUnxHCB61f3aDtT8/9n4ivS5IRXhcfZ2RAldMC297P1yOBU+vuhh56Kkx0Y8B2JfF
-	 A7C9Ey+tEVZO/qcQ1wr/2gFW96KFbxZcC2Ngl69sQlXsMfaWyEC/TRvCS4QzROKZNuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e7LIQzyWaY2qSufJP+ZB4coRNYnrWTnWlL2S1n74oCw=;
+	b=4UFfed8kJhKUkPschcOpuCJG4wyjWyIIDv6hHwFbDfpO1guMZ2xa/VT97cb66kVuixY0
+	 vUUHP5NXyvdQR6z3igl+2k9UfLuS5O9efMTlZ5B6xdrBBQ3WkefZnU6ZwAJL1XwezDrT5
+	 T9uSzxILbAO+lYGFrudgU7S7BKXjb5YiCZ/k/YMnudy/h+cnUuoCHy0by1z50aiRIAu/1
+	 bQAAXqfPcoUYRHrnpqwtkcanvDx4NqmuqNGJVE0OYRJ6oIKRbVwx3DGU4rP3UcpYf3Z8b
+	 3VQScEHSubxSyOIg1dsijv6WTkTpYR2eplAhpvGwEKhrHEFOdaTDexW8MeLrX8lCBRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hi9G01Vc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EsDtx2sO;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AD1606A32D;
-	Mon,  7 Dec 2026 19:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AE5606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:18:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AE5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hi9G01Vc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38511F00936;
-	Mon,  7 Dec 2026 19:18:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671094;
-	bh=VzLoB3Wsl7S21yTZ9J4Ry0b1xHF2pD4TW0m0q8KMwdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hi9G01VcERHDxbHqaQZGAl13uw9WiXs+//NQjP/17H7YTxPt+urhZd8rHdALWIJj/
-	 pu0jI4tW1LH2tCo3+w89YyQco2bpPu9WIBbKTWWoEisVlbMqHKpmXraJ5hH9AhQ2Yx
-	 tDV0BgYEnj9W0GBqs30NPbhIKM3vUs5gRkwzBM0d7+yWX2b2jNf3wexd0edeL20VRo
-	 kgl2ohTrBQw8Vs3nU/faPfpI+wZ5hWJbbGbFAd1kW9ReRD6SSeuEKAkyk3AzqcArMM
-	 cMnB/brNAsoFOxvt/5hkIC90ylKj98JTLDiR/nC13dzl+IfCCEgpxW1tmPbnbVp3up
-	 WnX9wZxToZrvg==
-Date: Mon, 7 Dec 2026 19:18:08 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: Re: [PATCH v2 3/5] dt-bindings: x86: Document MaxLinear Lightning
- Mountain
-Message-ID: <20261207-pork-caucasian-fe09c8f68581@spud>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <159bb135295a1b6f004ba81067d20d4ff19b5b9c.1796654085.git.daniel@makrotopia.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EsDtx2sO
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so25942555e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:18:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796671101; x=1797275901; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e7LIQzyWaY2qSufJP+ZB4coRNYnrWTnWlL2S1n74oCw=;
+        b=EsDtx2sOx/xBoLRegl9PCZ00GuE07LVoKqc9pdtCkGAe7QLWpJHBDKtq6tXi6vRwR4
+         9u3i0j7FTo9szXZK41qCLx7AXBGU02LpTZiJV33on8Aw9HVTLjHph4G0uDdgrZdA6Fa9
+         JPw5MHrEUb7EbEgudJaoApRFBgRYNGSwyBm6KLdvcQ+J+MZoPAgrGx2Hy8jOB9gCJ7f5
+         X4bTxGJ1gGn4SMQAVWrLn4pgiiB7fDEr+4xCqt5BKSljGO9sjH0kYdfMnXyJWr7FTDmz
+         jvAVqmIZhQtI4vEhoQupUg1Ykk4deqgwOtvvALHoDlLt2jmDsAhv4AZKSPxILFbZCuPB
+         xltQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671101; x=1797275901;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e7LIQzyWaY2qSufJP+ZB4coRNYnrWTnWlL2S1n74oCw=;
+        b=b9qO1xyeUlQ/b87Ld4rwjspWqL0FYQ1mapnPllW6tmUFpLVyTseqeB1bG9u3qeUkn8
+         k96As4uxhI/jKlZE9F9umAWhby+Vz2Ia8rFiLloCiID+a37+ITqJjJ4js19+SONLs+MK
+         hpFDDwpYACthFPiIJLbp5waF5b56xUczsIG6JR0CkFbwayXVM040sZqGJNkaKQp9X/OJ
+         FMrag5Tf60850VGKTvtGPajKjeoqLX6IObo5Vf2/uwEivI3vaBB3BHO8EOo0KJ6vAYfB
+         fydMOjfcXLbIhXC4ssC5LC7xqSIvZl5PA/EijFDyU1ASnhLE+PX4HLhAo8PTkasYDluu
+         mU7A==
+X-Forwarded-Encrypted: i=1; AL+hErEswmIe+jsNzeZxCDQjFHvMxhTml3Y9kWNcZCZA/zPzTWByNwpYRMgeC5WyGBHg+LRwJHFRbc786MFFb1o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FNFrmZUQRxkJYa1g5l/qc8qje22rB52LxdUYpIJdRb2kexMPZ
+	RDIgOsPe7xDbL1OlVb56ozKhQBRxzBJ/YBxg37g17Vl8lFU2U3XA3rvm
+X-Gm-Gg: AZFdTZfy5WbdWfPrQ8Tc17Ll+Bk6DKuR+ULG50nljmG+OP30vnCiBy9Li3StPAj6/5u
+	amzJpuKwqHQ+UwdnmsFyINUE7oJuNaXBeyt1/K2SE2DB2OEWCOxdp0iCmyW9xeM38qw8w67851P
+	csVrQxYhhRFZ6ezY7o+synLCvq70woOhWHgIIluefzFtuqxZ4BdzqWoz1LNg2WY7K2oLUknbpke
+	CNVjRD+vZYI4OyrOGsZW8RsKf6HUFBDmYWzq+7rQAZgaDHJIsmt9saQFd2awupe+6okumOzbHQ2
+	7c7+GTbPC2a/6E2E7UqCSBQN0/GmtwpeYNfXimF1klHPl7Ce02m95WLniQhRo5uXl/Suv89GIoo
+	Co3BAPFSr/1I4vG+/iARS75alnPLIWtUa47tvgO8YtgSqmaxefAXgdPNhMU/RCQX/U63dN6JIoJ
+	g/IF6D8e/53/f/EnBnGnA9JrLcYZLhp+v+nfG9fCjRegkhbPkMasnogfET4lhs0XzDz/MfXt9ar
+	92K/CdyOjITP+fLSo8S0I32B2oh2+rh8I5mSlVV8fkyNaDrcDpOwnyTk3relPhCsDOHGKOhlwcr
+	D+MXXb1hBJgs8SftSKDVQEWUA3bllCX5/EPZIuNdaQ==
+X-Received: by 2002:a05:600c:4f84:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bbeb8d0df0mr241883875e9.17.1796671101027;
+        Mon, 07 Dec 2026 11:18:21 -0800 (PST)
+Received: from IsoOmenaM3 ([91.136.216.173])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc074551d8sm3035665e9.4.2026.12.07.11.18.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 11:18:20 -0800 (PST)
+From: Mika Tammi <mikatammi@gmail.com>
+To: Lucas Stach <l.stach@pengutronix.de>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	Gert Wollny <gert.wollny@collabora.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	etnaviv@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RESEND] drm/etnaviv: Run the PPU flop reset on the i.MX 8M Plus NPU
+Date: Mon,  7 Dec 2026 20:18:19 +0100
+Message-ID: <20261207191819.58264-1-mikatammi@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,27 +100,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Zldl8ISeuXos3T20"
-Content-Disposition: inline
-In-Reply-To: <159bb135295a1b6f004ba81067d20d4ff19b5b9c.1796654085.git.daniel@makrotopia.org>
+Content-Transfer-Encoding: 8bit
 
---Zldl8ISeuXos3T20
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+The vendor driver runs its flop reset every time it initialises a VIP
+core that lacks one of three hardware fixes (EVIS2_FLOP_RESET_FIX,
+USC_EVICT_CTRL_FIFO_FLOP_RESET_FIX, USC_ASYNC_CP_RTN_FLOP_RESET_FIX in
+its feature database). The NPU of the i.MX 8M Plus (model 0x8000,
+revision 0x8002) lacks the two USC ones, and is not in etnaviv's
+table.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Without the reset, the first job after the NPU has powered up can hang
+it, with its memory controller left busy. With the reset, no hang was
+seen anymore in extensive testing.
 
---Zldl8ISeuXos3T20
-Content-Type: application/pgp-signature; name=signature.asc
+Add the NPU to the table.
 
------BEGIN PGP SIGNATURE-----
+Signed-off-by: Mika Tammi <mikatammi@gmail.com>
+---
+Resend: the first copy, of 2026-12-06, did not reach the lists, as I was
+not subscribed to them then. No changes.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcGcAAKCRB4tDGHoIJi
-0rx8AP9Ui5yC0ctlPjRcujEJnHWkiV7r+CysfQITR5pQfNpJoAD9Hh9pi+iT0S/4
-3Vz5whoFUu/uEV8vv3EFs80K8l2Z4As=
-=acBv
------END PGP SIGNATURE-----
+Claude Fable 5.2 was used in the process.
 
---Zldl8ISeuXos3T20--
+Tested on an i.MX 8M Plus with v7.4-rc5: jobs that hung the NPU as its
+first job after a power-up, about once in a hundred power-ups, did not
+in several thousand power-ups with the patch, and Mesa's Teflon tests
+run through. Reproducers are available on request.
+
+ drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c b/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
+index eb4b253ff..c15878d9a 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_flop_reset.c
+@@ -141,6 +141,11 @@ static const struct etnaviv_flop_reset_entry {
+ 		.chip_model = 0x8000,
+ 		.revision = 0x6205,
+ 	},
++	{
++		/* VIPNano-SI+, the NPU of the i.MX 8M Plus */
++		.chip_model = 0x8000,
++		.revision = 0x8002,
++	},
+ };
+ 
+ bool etnaviv_flop_reset_ppu_require(const struct etnaviv_chip_identity *chip_id)
+-- 
+2.54.0
+
