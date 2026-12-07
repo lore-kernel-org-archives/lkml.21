@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629316;
-	b=iP34MCz9mgb2TGrYLYgeXz58aMjuUGX1tStKe6iEORvUf+ICoFn2YRUXRChah174bzxy
-	 aMgEtmUzF23+E+1zrh4+YBRBMuyYTFW895JyfLV2nDkt/T5zNp9V15izmX7BCHidiihqh
-	 zzXUEeFCvgqCBQGPDPQDLwyap0vyyzaeLmPpI5hgkFQUc8awSJXu85uUvcNMwg+JfAKPY
-	 lfULM7p5vpVYYzkJ19wpdPWiADUV85VZOZnr7DQMZMeEc9Rsg/9gRaoI/ypPLlUNy6eMi
-	 bfSH5MP6i1lX4ZJvhy708QSoswGkCX30f7ewvFLZALrIC9SZRjsrPlIA+XVtTcHamxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629316;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=6H8obH2JdDiKKHOQdINxurAXRZtPDTCp9ngo4pAr/GQ=;
-	b=Cw1+/rDJ1ZfCgO56MWBBLC/jGl2G6J55sqE/9zOhlYxVJLqqRKRqX7QJCdKmtTHXsvXh
-	 +TfedwHanAoVy64Fx3RAYFc9rSPr57KinkEgshrpPQCW3A8lLrNWgCRxmlwfGCdGQH8z0
-	 JrhnS+fS/M/D4X05WTGmWyoP+jDYn7W0QIxGC41whb8AcNxPN0mki4g17zHbA40sWAyvQ
-	 zo92wvdSRpQEFRjrA4KbjPEuEGRz/snnLVYJkZYKkKJrUFm+XnZ0mFkjurPcz+UDLaPVN
-	 8lWuAc8d0dnYkA82HwIUOzZ7FWbQBAJMZdrorQgLEtFP282h4P2h3iG5bXe62IhnxHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCh3hrsX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796629356;
+	b=vA/JkHNslnpx87eh9qRx55BYj8CiTGPabaCG/LGo5uV+anMg3eBHs3lGPXyrNQwm50dS
+	 zOH+bicDRPC7TqsWJ+6B+cL/xEZ7eWw1/AW8VqlXMROs0Alexqn+VBtjYMUs3yWvgwMxZ
+	 Kk0UQ44NahHw17szo1THd8iRduG7R7OjJIPiZAsL0bqXUQ3DeynxfEAO5lXlO7aZw/0KB
+	 fz+3UHS+hQEnOF+lfXOpNLc+O7Lmd44No8pQSSQDZ6rvJUibjlP4xs+I5T76mRbCm99hG
+	 hIFcKmTb4JqFm1N6TZZCPBrZGpeawqZYN70l8LFUnB36IePmgmKrGhk1oRdrEh2+TjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629356;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=bKKZcXlkJ6IPxEn608je6PxqgQIPnXZV65nEQTb/gYo=;
+	b=a2iXPMF6NtzvWDQChjiTTiuZY3eg7al4EYqa1rKuJMnHAIkWIndD/DMV8xZX4hrurpwu
+	 tT06KNNrTS5RgLTkyR20ZSwxOcB3TsznChFNLHsovvKWx7/CY0Thzy7PoFUqRYjvQ7vrv
+	 27qWPP6/VMZVz/emvIQ1M97i7MmZQlF6OfcJkK9EQAaTEtmf/UHjYpzH23R0DKgtVImVE
+	 HuOHBJvL8Xh93QVoBv+uGK9Q4NiPBMLGbtcyT0RPn4B/p1EQ+kr7vVEHpL3qszn5yytNH
+	 qscsOJhQ3WC0Lb8rzoM1zW0sofrMMqanJkh3odmcaJ8kD3z/lcFwPxG9z1B5wWSIdXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=j3yHqdIW;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B0A606A31D;
-	Mon,  7 Dec 2026 07:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE96606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE96606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCh3hrsX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796629315;
-	b=f50UKVlouc0WJq9Mjqj9X72NElvfR3uwU6GwORnGQtgz8KWtT28OQdzN6EO1mtpNKZg/
-	 heam/846wycrkfakT9UYrrFKhtw4MHpyeHKTCDpq5g7Zh2gJU6TYAcEonBlltMXFHr5j1
-	 pEgAe02nP7G8CqX+iXuOkc6AWNgh+L/qUgD4ahrW+9dXaIoKriIvBho7sLwOGEahaROF3
-	 +ecUT5x3aycwIGC8iszNFWkApUJsbSOqBOPCjqZ2DKjyCWpxJDZq7XJHVVqX/LI9bprbJ
-	 KgikZrLC8th8ZH+8UUG3JzckR5TkNKJdv60b9lRyNW7hgcDTlh5LhY7hc7bCOVFEMkA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796629315;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=6H8obH2JdDiKKHOQdINxurAXRZtPDTCp9ngo4pAr/GQ=;
-	b=1YTr5Z+rValV+OBRlbQm6HxMGpNZj6/pNYPSFoBVTmQ/aZbqAdml6tjIZtOOsLAzpDN0
-	 TbK6ecm0yxF8T3K2SOYePCpMX1XlaGDb/fir2j7CUEPdhaGHlWkVHH76alG2GjupGyeZi
-	 jWcgkbw6tmkD2d5BsM5bKik3rmpzCa9r6Nx3yZ5O6Kvv99n7PJvyCtvwI2mlIIPxJ/Jjt
-	 GLx1VkxsV0WkTB5QE4PZJzmGeDDmAnNO6C1HotEt/815PENDKv77WJCPcDnmFL+SjFrWs
-	 8yswj/ciBMRyPCyo2cVJH0H2cHEOrLFmzjucm/rw0g/uxJEgzRuVt9dpl2jH0LVh3lw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A0091F00936;
-	Mon,  7 Dec 2026 07:41:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629315;
-	bh=6H8obH2JdDiKKHOQdINxurAXRZtPDTCp9ngo4pAr/GQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RCh3hrsXit1BeKZN0PhuQ7noZ7grBCnbHseqZOpG5bRpmC7/UUgwxpXcbft942FBj
-	 OAq9cOqlo7oFtIEhdYdjoWhAsL3jSrlnk6dexDa6nrHlVDfjroFpAHOmRPJD7eEAFz
-	 ErLfZB8ivSEqYoOhNP8DD5AJWybBqt6FC56m580pv7zxp4F7wAbrVyZem0/d1hPMl4
-	 fV3N9wfurEqtGvbzjTuQ479Zcr9yTEZqiFbFBB+OprHSBoCXLa2MdtUOVP4KIrbqsE
-	 LVwAy+M8x/i1QbNevntU/SNyY3nZnLd4NaA5hRl2WVaT7XUS27uHAryBgFnzBOSgcu
-	 VjOnH0pMrjZxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6241E50B6E;
-	Mon,  7 Dec 2026 07:41:54 +0000 (UTC)
-From: Golicza Alpar via B4 Relay <devnull+galpar07.proton.me@kernel.org>
-Date: Mon, 07 Dec 2026 09:41:43 +0200
-Subject: [PATCH RESEND] ALSA: usb-audio: Add mixer quirks for Creative
- Sound Blaster Audigy Fx Pro
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=j3yHqdIW
+DKIM2-Signature:  i=1; m=1; t=1796629347;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:Nd1B9q5qtklHn+KKH1KUc4GMBjOB
+   Bk0AbklxYESE8aXV9TSyah7ma5NHgriAUh+7aqe2bhd0F2OWJuBQMTA7xHiSJSUskt3aKnGajso
+   Dw4Bo63vTZ14Nq2aH+20yubw0++ONxqO5hnEgIntGSQcwll+mKCAc6Em/4XdRboPxDvjG4yu3xV
+   WZyqR8MrSD5CFDKM5qei3PjEUHQnFCfBUudGCTaBYrlAWglP2GvQZr/gWXw+0CFwFsgaN7Z7fK/
+   iYyhcB5BEOALkEe8RlFimnC1vXXbBxX/xQHbePfW1ortk5QOk3P/iAYWv5fBCgGLKHWyKMXj+Xh
+   YzK1NrH36FkNkg==;
+Message-Instance:  m=1;
+ h=sha256:
+   3nGFFbNs0unqtu83pukD/kUQdVqZf4TWpBCLx0P1Aus=:
+   vp5JaOt96bGJ6oYMDzeDCl5+emEtkrsATN9vPbiqM+A=,
+  sha512:
+   bgq8rbe0kvupOlj4pVSfDTlvKVuoBF6wsYoYgdWbOalf9jh0Tb9MyLy7XalxGkbVVl59Nu9yjVCUlNM6JK5IjA==:
+   VHdoO0IlbcWdLfFzks+xeWKEtXuvGUrqC4rRyYAzQ1LwbUKMq8NiwjqaIRnBcP2SeAsoUO3j8pZs6Iu6xYvgUQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796629328; x=1797234128; i=markus.elfring@web.de;
+	bh=bKKZcXlkJ6IPxEn608je6PxqgQIPnXZV65nEQTb/gYo=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=j3yHqdIWbSKoLrFxWm0yZlAwV/vqAr6CbtHRhsI7W9okcJcJ/RaE16Up4hn/3t8t
+	 9GTQ7+6INY4l/Re9arD76YoyiNm2iB6ezZ+PCDuUVdExGsEh/lrImD76nmtAkvOWX
+	 RjWZ7Zs4LhO+QKX0uuSSgSBZ0DpQXDEl4YXvBlMMEeG3kQHLpU3oVK6EsKJU7L3w5
+	 PiskkQr3Vh6wUG4AkNcmqsGz9G0QOu6BfQTrm+xsb9UOywDdYh8xM4cyOUBTRGxh/
+	 jVaKymyGEqbRUuNbuMkA0OWli2cINo8QL7avgg07JPpGi2Ev1NIXYavlvNtnydb8i
+	 GCtwZkIfzKJ86xB3lw==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1Mtgyj-1ySAmN1pjb-0183wN; Mon, 07
+ Dec 2026 08:42:08 +0100
+Message-ID: <d04d60bc-43b4-4245-9d8f-14fd8998da6c@web.de>
+Date: Mon, 7 Dec 2026 08:42:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,408 +79,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-audigy-fx-pro-quirk-v1-1-ecfea023d3ac@proton.me>
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Golicza Alpar <galpar07@proton.me>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629313; l=11561;
- i=galpar07@proton.me; s=20261123; h=from:subject:message-id;
- bh=od9WrLZiKKnjqMRbxyZX3Rz8dAL7svN1KR3tR5C4Q/s=;
- b=3kCXSuLt5f9Bi0FOPOEyzi1J/08lWPItdFntiIdJvtn0Pi6u+M1enNm/5Vm3Em6eie3Iri1F5
- x6HJa26CzGDAoNf3Mvx7HXgb+xntCSEYjLNzydYERAKQ6TPV5V1+3+j
-X-Developer-Key: i=galpar07@proton.me; a=ed25519;
- pk=ZMfYwlv1UUzfuCRVN6zqNd9z9RJzAVIVOGK0b23NP9Y=
-X-Endpoint-Received: by B4 Relay for galpar07@proton.me/20261123 with
- auth_id=1615
-X-Original-From: Golicza Alpar <galpar07@proton.me>
-Reply-To: galpar07@proton.me
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+To: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>,
+ dri-devel@lists.freedesktop.org, David Airlie <airlied@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: LKML <linux-kernel@vger.kernel.org>
+References: <20261206-fl2000-upstream-v3-3-b5988e9788c7@gmail.com>
+Subject: Re: [PATCH v3 3/4] drm/fl2000: Add frame streaming
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261206-fl2000-upstream-v3-3-b5988e9788c7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:VWUU0LIJ6iumDGg7kA9TvZ41QFrk962HYZBtoEzhw1iEnQVBX8G
+ OMkpdk0oQle32J6DkQq7zeV13xolwHEXJ73SN+arZp3dY5l4caxRfnRr2m2tCW3NHvOSlwp
+ JFXVHtV0WVYqLXDIOUkrcFtsDynX9N54yBgTMj70ML44wHgw0uJfnajVUhCKWqe7mRnSSy/
+ 0dVVEH9qvnYbioHVYNnSQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:rr8I3YCNaN8=;K10m2UrEcPTxsKBt2SVdeXmXjT3
+ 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
+ 1COAlv8sWR8ivzorhnyG8=
 
-From: Golicza Alpar <galpar07@proton.me>
+=E2=80=A6
+> +++ b/drivers/gpu/drm/fl2000/fl2000_streaming.c
+> @@ -0,0 +1,814 @@
+=E2=80=A6
+> +static void fl2000_stream_data_completion(struct urb *urb)
+> +{
+=E2=80=A6
+> +	spin_lock_irqsave(&stream->list_lock, flags);
+> +	list_move_tail(&cur_sb->list, &stream->render_list);
+> +	spin_unlock_irqrestore(&stream->list_lock, flags);
+=E2=80=A6
 
-The Creative Sound Blaster Audigy Fx Pro (041e:32b7) requires explicit
-retasking for its rear combo output (Speakers/Headphones) and input
-(Line-In/Mic) jacks, and supports a 4-step analog rear mic boost
-(0/+10/+20/+30 dB). Without an explicit retask after a cold boot or
-warm reboot, rear input is not functional.
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(spinlock_irqsave, &stream->list_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/cleanup.h#L=
+325-L328
 
-Add mixer controls for these settings:
-- "Rear Output Mode" (Speakers / Headphones)
-- "Rear Input Mode" (Line-In / Mic)
-- "Rear Mic Boost Volume" (0/+10/+20/+30 dB with TLV scale)
-
-Retask the rear jacks during mixer initialization and restore all three
-controls on resume.
-
-Signed-off-by: Golicza Alpar <galpar07@proton.me>
----
- sound/usb/mixer_quirks.c | 337 +++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 337 insertions(+)
-
-diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-index 4c7d68311f20..2a401a2cb3bd 100644
---- a/sound/usb/mixer_quirks.c
-+++ b/sound/usb/mixer_quirks.c
-@@ -2213,6 +2213,340 @@ static int snd_soundblaster_e1_switch_create(struct usb_mixer_interface *mixer)
- 					  NULL);
- }
- 
-+/*
-+ * Creative Sound Blaster Audigy Fx Pro (041e:32b7)
-+ * Rear combo jack retasking and analog rear mic boost (0/+10/+20/+30 dB).
-+ */
-+#define AUDIGY_FX_PRO_REQ_RETASK	0x6c
-+#define AUDIGY_FX_PRO_REQ_REG_WRITE	0x24
-+#define AUDIGY_FX_PRO_REQ_REG_READ	0x25
-+
-+#define AUDIGY_FX_PRO_IDX_INPUT		0x0001
-+#define AUDIGY_FX_PRO_IDX_OUTPUT	0x000c
-+#define AUDIGY_FX_PRO_REG_OUTPUT_STATE	0xc322
-+#define AUDIGY_FX_PRO_REG_INPUT_STATE	0xc324
-+
-+#define AUDIGY_FX_PRO_REG_MIC_BOOST_HI	0x1700
-+#define AUDIGY_FX_PRO_REG_MIC_BOOST_LO	0x0322
-+#define AUDIGY_FX_PRO_MIC_BOOST_MAX	3
-+#define AUDIGY_FX_PRO_MIC_BOOST_STEP	5
-+
-+#define AUDIGY_FX_PRO_VAL_SPEAKER	0x01
-+#define AUDIGY_FX_PRO_VAL_HEADPHONE	0x02
-+#define AUDIGY_FX_PRO_VAL_LINE_IN	0x12
-+#define AUDIGY_FX_PRO_VAL_MIC		0x13
-+
-+#define AUDIGY_FX_PRO_DESC_SHIFT	8
-+#define AUDIGY_FX_PRO_VAL_MASK		0xff
-+
-+struct audigy_fx_pro_ctl_desc {
-+	const char *name;
-+	const char *const items[2];
-+	u16 retask_index;
-+	u16 state_index;
-+	u8 vals[2];
-+	u8 default_idx;
-+};
-+
-+static const struct audigy_fx_pro_ctl_desc audigy_fx_pro_ctls[] = {
-+	{
-+		.name = "Rear Output Mode",
-+		.items = { "Speakers", "Headphones" },
-+		.retask_index = AUDIGY_FX_PRO_IDX_OUTPUT,
-+		.state_index = AUDIGY_FX_PRO_REG_OUTPUT_STATE,
-+		.vals = {
-+			AUDIGY_FX_PRO_VAL_SPEAKER,
-+			AUDIGY_FX_PRO_VAL_HEADPHONE,
-+		},
-+		.default_idx = 0,
-+	},
-+	{
-+		.name = "Rear Input Mode",
-+		.items = { "Line-In", "Mic" },
-+		.retask_index = AUDIGY_FX_PRO_IDX_INPUT,
-+		.state_index = AUDIGY_FX_PRO_REG_INPUT_STATE,
-+		.vals = {
-+			AUDIGY_FX_PRO_VAL_LINE_IN,
-+			AUDIGY_FX_PRO_VAL_MIC,
-+		},
-+		.default_idx = 1,
-+	},
-+};
-+
-+static int snd_audigy_fx_pro_reg_read_locked(struct snd_usb_audio *chip,
-+					     u16 reg, u8 *val)
-+{
-+	int err;
-+
-+	err = snd_usb_ctl_msg(chip->dev, usb_rcvctrlpipe(chip->dev, 0),
-+			      AUDIGY_FX_PRO_REQ_REG_READ,
-+			      USB_RECIP_DEVICE | USB_TYPE_VENDOR | USB_DIR_IN,
-+			      0, reg, val, sizeof(*val));
-+	if (err < 0)
-+		return err;
-+	return err < 1 ? -EIO : 0;
-+}
-+
-+static int snd_audigy_fx_pro_reg_write_locked(struct snd_usb_audio *chip,
-+					      u16 reg, u8 val)
-+{
-+	int err;
-+
-+	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
-+			      AUDIGY_FX_PRO_REQ_REG_WRITE,
-+			      USB_RECIP_DEVICE | USB_TYPE_VENDOR | USB_DIR_OUT,
-+			      0, reg, &val, sizeof(val));
-+	return err < 0 ? err : 0;
-+}
-+
-+static int snd_audigy_fx_pro_reg_read(struct snd_usb_audio *chip,
-+				      u16 reg, u8 *val)
-+{
-+	CLASS(snd_usb_lock, pm)(chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	return snd_audigy_fx_pro_reg_read_locked(chip, reg, val);
-+}
-+
-+static int snd_audigy_fx_pro_mic_boost_set(struct snd_usb_audio *chip,
-+					   unsigned int level)
-+{
-+	u8 nib = level * AUDIGY_FX_PRO_MIC_BOOST_STEP;
-+	u8 reg = 0;
-+	int err;
-+
-+	CLASS(snd_usb_lock, pm)(chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	/* Preserve unrelated bits in both boost registers via read-modify-write */
-+	err = snd_audigy_fx_pro_reg_read_locked(chip,
-+						AUDIGY_FX_PRO_REG_MIC_BOOST_HI,
-+						&reg);
-+	if (err < 0)
-+		return err;
-+	reg = (reg & 0x0f) | (nib << 4);
-+	err = snd_audigy_fx_pro_reg_write_locked(chip,
-+						 AUDIGY_FX_PRO_REG_MIC_BOOST_HI,
-+						 reg);
-+	if (err < 0)
-+		return err;
-+
-+	err = snd_audigy_fx_pro_reg_read_locked(chip,
-+						AUDIGY_FX_PRO_REG_MIC_BOOST_LO,
-+						&reg);
-+	if (err < 0)
-+		return err;
-+	reg = (reg & 0xf0) | nib;
-+	return snd_audigy_fx_pro_reg_write_locked(chip,
-+						  AUDIGY_FX_PRO_REG_MIC_BOOST_LO,
-+						  reg);
-+}
-+
-+static const DECLARE_TLV_DB_SCALE(audigy_fx_pro_mic_boost_tlv, 0, 1000, 0);
-+
-+static int snd_audigy_fx_pro_mic_boost_info(struct snd_kcontrol *kcontrol,
-+					    struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = 0;
-+	uinfo->value.integer.max = AUDIGY_FX_PRO_MIC_BOOST_MAX;
-+	return 0;
-+}
-+
-+static int snd_audigy_fx_pro_mic_boost_get(struct snd_kcontrol *kcontrol,
-+					   struct snd_ctl_elem_value *ucontrol)
-+{
-+	ucontrol->value.integer.value[0] = kcontrol->private_value;
-+	return 0;
-+}
-+
-+static int snd_audigy_fx_pro_mic_boost_put(struct snd_kcontrol *kcontrol,
-+					   struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct usb_mixer_elem_list *list = snd_kcontrol_chip(kcontrol);
-+	long val = ucontrol->value.integer.value[0];
-+	int err;
-+
-+	if (val < 0 || val > AUDIGY_FX_PRO_MIC_BOOST_MAX)
-+		return -EINVAL;
-+	if ((unsigned long)val == kcontrol->private_value)
-+		return 0;
-+
-+	err = snd_audigy_fx_pro_mic_boost_set(list->mixer->chip, val);
-+	if (err < 0)
-+		return err;
-+
-+	kcontrol->private_value = val;
-+	return 1;
-+}
-+
-+static int snd_audigy_fx_pro_mic_boost_resume(struct usb_mixer_elem_list *list)
-+{
-+	return snd_audigy_fx_pro_mic_boost_set(list->mixer->chip,
-+					       list->kctl->private_value);
-+}
-+
-+static int snd_audigy_fx_pro_retask(struct snd_usb_audio *chip,
-+				    u16 idx, u8 val)
-+{
-+	int err;
-+
-+	CLASS(snd_usb_lock, pm)(chip);
-+	if (pm.err < 0)
-+		return pm.err;
-+
-+	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0),
-+			      AUDIGY_FX_PRO_REQ_RETASK,
-+			      USB_RECIP_DEVICE | USB_TYPE_VENDOR | USB_DIR_OUT,
-+			      0, idx, &val, sizeof(val));
-+	if (err < 0)
-+		return err;
-+
-+	/* Allow the MCU to complete the jack retask before subsequent transfers */
-+	msleep(150);
-+	return 0;
-+}
-+
-+static int snd_audigy_fx_pro_ctl_info(struct snd_kcontrol *kcontrol,
-+				      struct snd_ctl_elem_info *uinfo)
-+{
-+	unsigned int desc_idx = kcontrol->private_value >> AUDIGY_FX_PRO_DESC_SHIFT;
-+	const struct audigy_fx_pro_ctl_desc *desc = &audigy_fx_pro_ctls[desc_idx];
-+
-+	return snd_ctl_enum_info(uinfo, 1, ARRAY_SIZE(desc->items), desc->items);
-+}
-+
-+static int snd_audigy_fx_pro_ctl_get(struct snd_kcontrol *kcontrol,
-+				     struct snd_ctl_elem_value *ucontrol)
-+{
-+	ucontrol->value.enumerated.item[0] =
-+		kcontrol->private_value & AUDIGY_FX_PRO_VAL_MASK;
-+	return 0;
-+}
-+
-+static int snd_audigy_fx_pro_ctl_put(struct snd_kcontrol *kcontrol,
-+				     struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct usb_mixer_elem_list *list = snd_kcontrol_chip(kcontrol);
-+	unsigned int desc_idx = kcontrol->private_value >> AUDIGY_FX_PRO_DESC_SHIFT;
-+	unsigned int cur_val = kcontrol->private_value & AUDIGY_FX_PRO_VAL_MASK;
-+	unsigned int new_val = ucontrol->value.enumerated.item[0];
-+	const struct audigy_fx_pro_ctl_desc *desc = &audigy_fx_pro_ctls[desc_idx];
-+	int err;
-+
-+	if (new_val >= ARRAY_SIZE(desc->items))
-+		return -EINVAL;
-+	if (new_val == cur_val)
-+		return 0;
-+
-+	err = snd_audigy_fx_pro_retask(list->mixer->chip,
-+				       desc->retask_index,
-+				       desc->vals[new_val]);
-+	if (err < 0)
-+		return err;
-+
-+	kcontrol->private_value =
-+		(desc_idx << AUDIGY_FX_PRO_DESC_SHIFT) | new_val;
-+	return 1;
-+}
-+
-+static int snd_audigy_fx_pro_ctl_resume(struct usb_mixer_elem_list *list)
-+{
-+	unsigned long pval = list->kctl->private_value;
-+	unsigned int desc_idx = pval >> AUDIGY_FX_PRO_DESC_SHIFT;
-+	unsigned int val = pval & AUDIGY_FX_PRO_VAL_MASK;
-+	const struct audigy_fx_pro_ctl_desc *desc = &audigy_fx_pro_ctls[desc_idx];
-+
-+	return snd_audigy_fx_pro_retask(list->mixer->chip,
-+					desc->retask_index,
-+					desc->vals[val]);
-+}
-+
-+static int snd_audigy_fx_pro_controls_create(struct usb_mixer_interface *mixer)
-+{
-+	unsigned int i;
-+	int err;
-+
-+	for (i = 0; i < ARRAY_SIZE(audigy_fx_pro_ctls); i++) {
-+		const struct audigy_fx_pro_ctl_desc *desc = &audigy_fx_pro_ctls[i];
-+		struct snd_kcontrol_new knew = {
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = desc->name,
-+			.info = snd_audigy_fx_pro_ctl_info,
-+			.get = snd_audigy_fx_pro_ctl_get,
-+			.put = snd_audigy_fx_pro_ctl_put,
-+		};
-+		unsigned int init_idx;
-+		u8 reg = 0;
-+
-+		err = snd_audigy_fx_pro_reg_read(mixer->chip,
-+						 desc->state_index, &reg);
-+		if (err < 0)
-+			return err;
-+
-+		if (reg == desc->vals[0])
-+			init_idx = 0;
-+		else if (reg == desc->vals[1])
-+			init_idx = 1;
-+		else
-+			init_idx = desc->default_idx;
-+
-+		/*
-+		 * Always apply the retask command on probe: after a cold boot
-+		 * the input state register is uninitialized (0x00), and after
-+		 * a warm reboot the state register may retain its value even
-+		 * though the codec input mux needs an explicit 0x6c retask.
-+		 */
-+		err = snd_audigy_fx_pro_retask(mixer->chip,
-+					       desc->retask_index,
-+					       desc->vals[init_idx]);
-+		if (err < 0)
-+			return err;
-+
-+		knew.private_value = (i << AUDIGY_FX_PRO_DESC_SHIFT) | init_idx;
-+		err = add_single_ctl_with_resume(mixer, 0,
-+						 snd_audigy_fx_pro_ctl_resume,
-+						 &knew, NULL);
-+		if (err < 0)
-+			return err;
-+	}
-+
-+	{
-+		struct snd_kcontrol_new boost_knew = {
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Rear Mic Boost Volume",
-+			.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
-+				  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
-+			.info = snd_audigy_fx_pro_mic_boost_info,
-+			.get = snd_audigy_fx_pro_mic_boost_get,
-+			.put = snd_audigy_fx_pro_mic_boost_put,
-+			.tlv = { .p = audigy_fx_pro_mic_boost_tlv },
-+		};
-+		u8 reg = 0;
-+
-+		err = snd_audigy_fx_pro_reg_read(mixer->chip,
-+						 AUDIGY_FX_PRO_REG_MIC_BOOST_HI,
-+						 &reg);
-+		if (err < 0)
-+			return err;
-+
-+		boost_knew.private_value =
-+			min_t(unsigned int,
-+			      (reg >> 4) / AUDIGY_FX_PRO_MIC_BOOST_STEP,
-+			      AUDIGY_FX_PRO_MIC_BOOST_MAX);
-+		err = add_single_ctl_with_resume(mixer, 0,
-+						 snd_audigy_fx_pro_mic_boost_resume,
-+						 &boost_knew, NULL);
-+		if (err < 0)
-+			return err;
-+	}
-+
-+	return 0;
-+}
-+
- /*
-  * Dell WD15 dock jack detection
-  *
-@@ -4787,6 +5121,9 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- 	case USB_ID(0x041e, 0x323b): /* Creative Sound Blaster E1 */
- 		err = snd_soundblaster_e1_switch_create(mixer);
- 		break;
-+	case USB_ID(0x041e, 0x32b7): /* Creative Sound Blaster Audigy Fx Pro */
-+		err = snd_audigy_fx_pro_controls_create(mixer);
-+		break;
- 	case USB_ID(0x0bda, 0x4014): /* Dell WD15 dock */
- 		err = dell_dock_mixer_create(mixer);
- 		if (err < 0)
-
----
-base-commit: 0dfd513a15573ffa21710f77c2926c3cbb81a7ed
-change-id: 20261123-audigy-fx-pro-quirk-0dfc3108c4b9
-
-Best regards,
--- 
-Golicza Alpar <galpar07@proton.me>
-
-
+Regards,
+Markus
