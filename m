@@ -1,70 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685552;
-	b=OT6l+eGxMXEzKo78aeJJzTMnJKhtD1Th3E6eKzFqwOvViLJrxuKcRntbY0lYMgv0DZ2O
-	 mNuzu9YR0JHaBPtCtAah4UG6OkG0rZgGIdWDAXVF4ENh+whHa15AYTMH5W+72OM9eF2kP
-	 CuxL28G4szQQm1D9zPAKJVElxcRXV/D1FsfoMcCIOp9NmqMn+ojHqfXgQhkwt985DN4pl
-	 i4ayvlJPUpaRmPUuP6ZFvoHEUdLopJNfh331CYxcJkli2nDK5FnNopXupA67gErGXtaVY
-	 hHxeGexatGz7lQU5T1IGn6Sjr5BBHrI9DaS7s+ez8U8NPD6r9BZanHuomVehDS630Yg==
+	t=1796685547;
+	b=LYWE2fBGcV8Y9tk+OvMMkPjJyc8d8KqRJt03xcVOQKDPhNsWlICkB/M+HeAwT7xvfW+8
+	 6qXQ8vo5oKsd1X3kRbCRwlXNJ7mGxXZ6SM/8tEjmJrC25oITf/q4yc6ASxZ4xFizenPeQ
+	 qZ/0UoZkDPudNS+WwC1P2BVvR0ID/6OjMYo5USpNef5Vnp6nea/RMppjp/Ohvr44xqjen
+	 BEyMWXkofDvizguADW87g4kOM2+DhjxgFmrQfh0/pxZs1z8G2vMQzf63HtkvWEZiFpDoX
+	 HhhUdpIZKOQ3xv7ExZ0BarLz1BHRIi2+fjq47mtxeLa7gKijNYsZosGoni0APQwymMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685547;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PDCHO1tQwRdZYNr1qh2QkOZWuJx91NRsBnt6fFdxE4Y=;
-	b=fUfVAKOgNsBQCunZyjh01ouIC57M4/2JD3fd1JxRVj3L/H73p6VhOaDfh5YuAR7yBrWY
-	 LmBdxMaLG+8AT0sbMgkUAVSsDCnnduJx1CpqKFpTTxBUv3qAooIYiXs1l3gFkVHcQY851
-	 uJkRrvW7Z9DtudLAi48mHNgEloYB9AAacN4W0o2nMYM07n4NLX8qSF+hVlf+FpoQ6LAb3
-	 pvmbmPHfaQ2Y4co7PZb5YrNdPmDdMVqPscxJvboWYKb366H2PokodTO2XLyip531hdDV+
-	 xhnRvFGAUhENgkZ3lq2hcKuhYTp6F4ycLBOZ+k6XBcSNfz9ISAhjnvBNgEZZZ/Uj+ow==
+	bh=En0CJNtaEqwqAQDbMKvQnFHk6nIPS8mviHWs/vk8x7I=;
+	b=xBm4ueCvnAj1C35vvIMoKQ+K/xSFlKN4FQYpI7K297sQqv79xhEdPuK4GW/TXtmQ72nD
+	 /VEzwatgQgfhoUcFv7bQ4rrOQldshjwFEmYUMKXND7mgw8mXhs1n8XF6++wcx7dJvvNq3
+	 9fcPLGTFSXOY9woGvUXsJnuTDYhcQTvP55hUS6nnrYL/W7trV/1EWQ2kExaZUY2geDsdu
+	 xrqrq/gpu+lqnsVMLMudI9bWGLSb+ryeCB2u4aZSXmXU/i5vKF/0ERJW4V3PttOSIEfMc
+	 Dal9XptOF03ref6cP4871rx0qF0N7HyydG/lRPWL47d2lWzUwyxSVMHCaKOs5980FXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPSD0mhm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzUspfl+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1456A606A6AB;
-	Mon,  7 Dec 2026 23:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33668606A682;
+	Mon,  7 Dec 2026 23:19:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPSD0mhm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771871F00A25;
-	Mon,  7 Dec 2026 23:19:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzUspfl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ABCF1F00A07;
+	Mon,  7 Dec 2026 23:19:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685551;
-	bh=PDCHO1tQwRdZYNr1qh2QkOZWuJx91NRsBnt6fFdxE4Y=;
+	s=k20260515; t=1796685546;
+	bh=En0CJNtaEqwqAQDbMKvQnFHk6nIPS8mviHWs/vk8x7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FPSD0mhmthwpYvxJqq2ITqKDlRY2rFVRoSzmeOkbFhaJdPNNKs1K07Bifeyj6wuo3
-	 XQG2UXZBTp61SWAfUmGtaZbIIFvAygVnVVd89DxrmaWhRSS6hS3IunbXuaBKhO1A7K
-	 VbV//r5Brd/buhhYkh74k6WAhk1l3FluVUIHbqZksc8Z3YF2kF0g9iYhUkSBC6TYEN
-	 otiVi8A50dMSO72i4MREk0zouASYJlg4SPCPomgNwu7kb2cWbVp2OrmGyjtNgZbExE
-	 mDzktsIl7lwmvii0JCbIT4KJgiAMq/5XYBes2DQ6TVR8qjiTbgnN2aAEEVdXwf/4OT
-	 WBvFZ/rm8Wsuw==
+	b=NzUspfl+SXPe75eZ8Z1EFvhINEh7F6b5oNwJ7A9VOWdj82NLq6q7XAA9ET7R8ARQA
+	 xz4Z93PweJ4HAcINiT1PtBOXJoNTGXnwLDbX1fuzKv3q/XaEVaBeTlmbR4iA4ezA/Y
+	 Gkt8SOFtrGDwpZof5c+wpGojm2C01gbAcrIpIhYzZbTVLEkvW8rLCoLoIEpb0SXlB1
+	 Bjmu29ZxKyCk0SX5MRQ1l/hjkAmay68giU6UbUP4hqRaSJMt2mQNt0Iq6NY3G0jeib
+	 gqoR/LEVgBSGZm1z0Ig8Y0EyIyv/m54UiPgSL3oBTSNNWGeiGg5Bwu++O1K90iLOuv
+	 IhPhxh2Pxffdg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	linux-sound@vger.kernel.org,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
-Date: Mon,  7 Dec 2026 17:18:45 -0600
-Message-ID: <179668553341.339392.4362669196990737277.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop serial stdout-path
+Date: Mon,  7 Dec 2026 17:18:42 -0600
+Message-ID: <179668553327.339392.12175182839131131112.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
-References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
+References: <20261205-wip-obbardc-qcom-t14s-gen7-drop-stdout-path-v1-1-02b7dc78df30@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,20 +71,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 30 Nov 2026 02:20:11 +0100, Gianfranco Mariotti wrote:
-> Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
-> qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
-> switches, DAI format, and 256*fs codec sysclk setup directly to
-> qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
-> compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
-> carrier boards.
+On Sat, 05 Dec 2026 18:51:41 +0000, Christopher Obbard wrote:
+> The ThinkPad T14s Gen 7 sets /chosen/stdout-path to serial0. With no
+> console= on the kernel command line the kernel uses the DT stdout-path
+> as the preferred console so /dev/console becomes ttyMSM0 rather than the
+> framebuffer console.
+> 
+> Userspace that keys off /dev/console then ends up on a UART the user
+> cannot see. The Debian installer, for example, detects a serial console
+> and starts the text frontend on ttyMSM0 instead of the graphical
+> installer. The panel stays at the fbcon banner and the machine looks
+> as if it has hung.
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard compatible
-      commit: 82916ec855fa34b4eb7731f743f1e5c80f9d7f1c
+[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Drop serial stdout-path
+      commit: 0453a175b1d60364fde1f9b95b7f0dd020254dc0
 
 Best regards,
 -- 
