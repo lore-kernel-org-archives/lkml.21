@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.66
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796674236;
-	b=gRboNN1hxf+JH5iYp+1b9gxuiWM/zyj7YetzjsTpoxBcArUPUXD4QQt60FvEGkNxoNY0
-	 +R4e+3lK0fcgDgpkgNhXSaYMBVfIH57c3ZONuL9UsJ4IE3t26+mUl2Cip0a1ZM8bMaOHf
-	 wLbtEUjv7pOXUrKvMV687DvowF4Y+zRYfSttGUp6XoAceqBC4jLRmDCyBBsMA98o0e6kK
-	 viqG1/DtWY1LP/CZQY2wIecTSlO7s5n8Z0LlDeTGh9/SufTGtYtCpoVlhriFtknP56ekC
-	 oQBh9qkJxEwc/KAeSVHfKeu74/b7Zz8lcNb2He8Uh9+758+wkF7X1uaLr/vtxWH0/VA==
+	t=1796674287;
+	b=ZqTvn4kCy3NDzuPMBCD+pLGrPTHMKIITgHjGgu02rgB+WjWCA+yElgsB/hnJQ8x+PPU6
+	 DDp/wHd9IkKy9Jdz0eBxw9I1zvzudrIlx8v8PKPJmUercj5vrL/0+7NVCmZuTa/vaqbZf
+	 iK13TFLLkWGdQaOVIenqfbzZ+BbO3LoxVs94jdjYGfo21siVRJbyhabJgzFR0gcsgMLFa
+	 uEZ8G8359aOmgyPUeJ+XGZQpedK/PBDvKnRmOc7Px9/xqnoLiQYNMieft9yAmek4oEfeW
+	 dAE0boJhw+cpDRquyLqmJvjDLaaZ1Ev1EMSB8yV2Hca239VkcbcFBfdAEa52OZ7uKIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674236;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0dALTckcr/1we6LuDTQrm0U37xpAah2QI1Xv1QhOZGY=;
-	b=13IpHoDmAn7gGcqD5ypw9x7cYZ6KkJ6fZjYjVPMDiaDcJ5BKILoZxgELi6zz2Y4oBOkq
-	 nCGjki4GI87TKFslu7TUf/I42+oggeUZxd7hzjZPtOoIGd4uZMTdssN/upi6pKPTKnZd8
-	 KsHb7yujjKQps5gYgzo/d9aaItCs1QhsxxRT3Nry7lnbbbC0wGAZ23sUKG8kJrEe5uWQC
-	 B/EGM4c3vUenYxPLz2tWQlia8cW2V+8RRr+mXhq/V59C8egcJaJ+abS/6Y2HtfajQQWVH
-	 sUumqk5qrGrAA3BF3vfEdoq7If6iaA+WMk8hjzJXZAxzZk+asZXQPgddy5maHNUH3Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lx8uM5uHNeiO1XiSARs4JVSQxeM1iwOvQ5C/LZRWP/M=;
+	b=aUg1IhJyx2y1WHE6Zzwjw2z17NJKGbF/T4YJ98A3ftz4tTTgIvTYVvfMPSWfGXnTUMgU
+	 d9diS41ASo5K3IX9uvJafOUGlVkzGApAoOGeRaSDVFt/WuyzscSfmVvk5d34xqdW6W7tu
+	 6I53xIWeUkOdPCFNa8KAoVETm6yqYDF6vmkDCJvUdWYDwLuW+8BXBeWbhp4NOs3zSrMOu
+	 IGRkZFmb8NWP7m9vgBMo9GE2rE4f7lp2nejnl8oNgo8VzPiKsFm6movE1yMR4LinAS0JO
+	 CT7E1ItnEzjnzW49P+eE8KmlLDp48fOp0l9Ugty365ZNY90kiImWB6Wv8WWv+ulwY/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kuRLU4LB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.66
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011066.outbound.protection.outlook.com [52.101.65.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM5yibAV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35411606A32F;
-	Mon,  7 Dec 2026 20:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35411606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C587606A330
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C587606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kuRLU4LB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xNhPruVknPIVqIP3rqQ17TJOpPg5vJSUkaa5JensEhp0IGUPP41NRZUmzR1MxHv5x+DLGRQmHEGiSGOHFTl/Nv+tzbRRfqUSV0+p3NeMscf2nbG/R6cnn0AXxesUHTQWrEx+XSlEU9Qxi3saDa5qHHObyMpfIvA/AIbxvU/5TYv7VPu9decs2/jP7XhwVGtXf2b1eYwmn4Rizkwb6Z/DnQh22ojLx9Sc5lska4+1U+4ydxinUk8/LOyDixCc5vo3ySFkINq69JHJW+ktRfDuy01UnRTBq3b1klMFdmA8/Z62LsRlgD5/k8WNuONqxhW46XSvzbH1cgEGEiNmbXt3oQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0dALTckcr/1we6LuDTQrm0U37xpAah2QI1Xv1QhOZGY=;
- b=V6TWzO+AVgc73J63WESGzTQ4P4/A7ktN4tPQlmgqsFgFjjgTEDadqwxxr//r2Ht0bqA1+tbcR1yyFftrJBGexLLOXebfUEWVK60czPPQ21DEHqMYdaWLBonNDNxcDBw/NCo4S14L8hBT44FSDHoOXCmZZLl0yCOj8mMDXEFnAxvXE7NEph1JOozf8ljE8gQIpIwZ2jear21ZtlHuDManUOYXqYc1G7oleiTd3uouocobl5Dih/fnkIM49mKNhBLqVn5ScRccsQYBJrXP1duw7iOX1Cg2rEr8MdJfbDgkhDSs8ALTwITRcoiRt5fLv+7NjBPBstvQYK3m2SyVF2xiig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0dALTckcr/1we6LuDTQrm0U37xpAah2QI1Xv1QhOZGY=;
- b=kuRLU4LBrBeghgJzRtSkuRFaH9Ngmu20sM5uKnUK0pB9x3kxXHcroICR5tMWuaI2/MXbqietITCFqsY4bfD24I1KPrI/y2Y3IVEb1LuUyzfq6DiWYV7ZdXf3k1G0cLYiI1CIzumH6AoWvRba12wUIAJ7TwMH/xVdpcOIYBIhxKrCsnlLwmGCSoFArJyp8sEE694u/Y+E+p5QoVuNqs8CGFUzC0vTBAPDKmDZbt2c1n+nOi5yu845cz3bWHq+K7c0L/g81cB96C4OSGHSE7/YY/528Vq+4uIzBaut710cubh6itAgtz0KA5H7iqT7E3Ek4Hbftp/7jZ5HPBxJ1kKCRg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by CPHPR04MB117587.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 20:10:31 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 20:10:31 +0000
-Date: Mon, 7 Dec 2026 14:10:18 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Stefano Radaelli <stefano.radaelli21@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, pierluigi.p@variscite.com,
-	Stefano Radaelli <stefano.r@variscite.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>,
-	Joseph Guo <qijian.guo@nxp.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Josua Mayer <josua@solid-run.com>,
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	Leonardo Costa <leonardo.costa@toradex.com>,
-	Antoine Gouby <antoine.gouby@toradex.com>,
-	Marek Vasut <marex@nabladev.com>,
-	Qiu Guochang <guochang.qiu@cn.bosch.com>
-Subject: Re: [PATCH v6 04/13] ARM: dts: imx6ul: Add Variscite WM8904 and
- WM8731 support
-Message-ID: <axcSqhUaP5fRWpRp@SMW015318>
-References: <cover.1796660600.git.stefano.r@variscite.com>
- <80fc54d2baabd7acdc26a7a8d4d7bc7d2781a616.1796660600.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <80fc54d2baabd7acdc26a7a8d4d7bc7d2781a616.1796660600.git.stefano.r@variscite.com>
-X-ClientProxiedBy: PH7P220CA0064.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32c::8) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM5yibAV
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1a4443407so20812525ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:11:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796674287; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GFhTO6ErfxGwwD0kuJqTRfGDmq4Oy9r8FcYA/mKTlR4yHMCVuBXk4dodCcvEzYQCfS
+         SS0CPfk4RZ8sbkInlqufWjCU9wvdVc79cdYrEKIHZRZ5nljGp2ABTVqVZ1BlX58WPyMm
+         RU/PUKksCLl6ZBeJTnPjL3+xBdDZlTAnsO/yVLRPuZue8ifLZ5fs+O3ETIUzhVkK/NO9
+         TG/CwLRaArVvsMHkPJOkQ27bb0dwKWtSXT9207p8jYevykXAuQ5wHuKLRsgf6Zeq/cKQ
+         mH2cx7963lJY+X4+eFAa7AkvM+gtOSSLclZbXMVinYVoqktLz8w2D5d2OSE9gKWLFozH
+         5KKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lx8uM5uHNeiO1XiSARs4JVSQxeM1iwOvQ5C/LZRWP/M=;
+        fh=zxXb8QWBymWFwHHsrGkmWeaCJt+i3/qggcWGd3kU4Ic=;
+        b=QA/kUItgYvhxa0r3lAo6R4sQtP2yC+IJH+CD6Hks0y2uajdW7yIlGfAUVM/8+ZGajg
+         jqLQUuvIjN2uh7N/kdGUznn8OCe6bFMQdUZVZh9GGaL/LgFcR2hXO2Tv0f9IF03okBoW
+         Nb7p/HdOWG6K8YCEDtcm8ig2vws9vKpLSH0fTDPqfDRAhS8Nf/QFB2tw1MHHzSV6oJbo
+         6TspHAt/6G1Rkt4NQKymPc6bLjJOVQNaWZOb09aRxO6VeWKPnpuGE4+XszMZ2v0MsWPy
+         fEefxsbdJ08J9lujoPZAMnsg1TpGGS5OGn1ZH8FwUvjUMeR1bN8N29Oj/tgVvB/fr3M0
+         eGZw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796674287; x=1797279087; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lx8uM5uHNeiO1XiSARs4JVSQxeM1iwOvQ5C/LZRWP/M=;
+        b=aM5yibAV7BXKELmyzUhJ2EYHyVsr6peTUd7enuZyIrEKKaZ6WQx/I/Zn1LYK05SbZR
+         Rv8O7Yr6JVanFL5XF9+LDLo4Qst+DCAGUfhuThLK08j/xgL966KKRX+PrfYho1TUvSJ5
+         PbRolozKIJWhYXejGogMKAMyakWabuIRB9t/jQZSYHAn/mbMbhBt+bBJMDe0VkS/M4n5
+         eucH5n1bXFOYZDHH6f2FVr2J1M+1jmiFxQQSxCPFiNrPBXftDHfyoX8arF9CyiDSc/s1
+         JQSL2McPtKlD5jXYyusH2ebJIr0PjcmZy2ucnEpw2qkyVMi0KJ6MdniaKa/bZ0EosmmL
+         O0yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796674287; x=1797279087;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lx8uM5uHNeiO1XiSARs4JVSQxeM1iwOvQ5C/LZRWP/M=;
+        b=N4LhFr0lgEHQ+MMkeURae3HyTKnrBoZVBOwyqAMxoK3yPmui+h2Ae6jlj4XXswubDh
+         tzpNDBXm303mcYS3hSNthvob7EJVKFhyvh64mDPJfT6TRzCPogDm3lpPBPy9bb+yMwDS
+         9VhbcrYSUPLUmdMjrNsFS4rnhy5HNb1sMmYdNE/IMlBNbh/2AEE4Klmg7RhOQBQQFBJN
+         EB7LWGoy96irtv8gB/f7wx65g3MCRnuTbHsj87IEKUArKQTi/Q2rNavs3IqSJeNEF4MI
+         Jc2LGowyV1nm0Yj96k4yvcpN6AcJP2ZVH4TWytiOQXK8wfhrwmddyZSKCXV+EsfxRbtW
+         ZHiQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8bbnAbXYUTpgX+9Wkb44c22A5ApHhAQWblVs6VAFRqQgPmE+RNywdLfaK7DneKpW8dxE2m85nC4skPe0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwoXwfiyPHvbZ8GENOdK9jqHOXItaP7kZ8mpdKfocSjbilgFtN
+	nH92oLQvWXF663P9ry9HrfH3agBzxfY7w1kFM3IcABieDylIECvaCOi4/B2Saqm4L9HoV2/CI1X
+	xagDYKf2u16fKpi9EgAzOYjGWN/z/y+4=
+X-Gm-Gg: AZFdTZdu4rU9k10224P9W7t7VathtBvYXqiTft/xBpKcCXsfEEokXKJ9WkpCGVKdmz0
+	wAEciYtktpb4kNFyaiKFU69QP+W17eTQ21dDzLmkqO7WlzyRl7ZHv9jrxabBCxQMBw1gQ0Rvk+q
+	SZJWzII5cC15SARX5rdNh39W4LuDT9DmhFLOhq7Sbdl1auTw3MTv72WV0D2j2MuZCn4+53oCE3U
+	1r0TYWuO3j1TR6iandxnozUuAcYV/2QRMws3S/p6CbW2sGifKtp06ND0SoYDjkVStZxbBceGXsw
+	VXM92l79HIo5gDYlY9NMsgrZGxFkPW7eX7MhrjojT/5aOWqeMKTfdikTaDhpXyUVlJvVHx0ignw
+	/l9CkwMiwkpTTLWzw8MK6Oauw2dzmKihKuVWnYw==
+X-Received: by 2002:a17:903:2391:b0:2e6:1828:59fa with SMTP id
+ d9443c01a7336-2f1ba13d27emr119371315ad.18.1796674286806; Mon, 07 Dec 2026
+ 12:11:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,384 +104,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|CPHPR04MB117587:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 13e56475-4409-4644-8683-cc3d79e9e37d
-request-id: e7d8945c-4c24-46e4-c6b9-08df549e24c6
-X-MS-Office365-Filtering-Correlation-Id: e7d8945c-4c24-46e4-c6b9-08df549e24c6
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|23010399003|7416014|19092799006|376014|366016|1800799024|4143699003|11063799006|6133799003|261009221227099003|261009223027099003|13003099007|18002099003|22082099003|261026121527099003|56012099006|261026140227099003|10067099003|261102123227099003|261028144727099003|261021123027099003|261022113327099003|261022075727099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
- xvj7BhOZcJRnNmILIwMwtdI7v/ixU4qvw+0piEGGNVhxDzaC6AC/WrVYdv+eK0hr7EPG3FJbsB6jyS6h/Sw+4blZKVZ5lVd5VtVw9hLyjn0sd2Lnq6d5mN9fhbp7UjsPnfAb/KzMguNTHyvj0O8wz6x3yO7p/tepclede8quRQDZPSSGtErequTzZbONQfxL4iGu5ce3n8pbPxwH+Q9ZSEDvFOttdSXWmXfqmHV443s7NNqexNnEu+NkbFkfPu0cAkD4UnGPr8rdcNpGiSCmBmXHccJSWAyZv8xGQHYgD9IcP44F0NjxM0l9RHrf13XRox95Galv2/nS/T3bA2an9Lx1qNyxRoA/LbMs5Ed72wiMp8/4nAsjBqSgdm3t6xqcwFQCxfzs8uohwzOELETA+sZ0a/eflAoGL09wDUuZDQAUwCTFQh2cZDE3gAvcAbQ1e8+iebBVItYl4njUjK438+fN+U8G5ZaqdACvgPpJWmuFWpDqZ9q9D/C26yfg/Z7k2j11bWq+a0cyek7DOdWzPRoNQmw+BD8V36jxXQfpp3e5rF43518qcN0SJ7oqr9H/C1FekokNsxvnuJM5JDFL7avfOwrjWd4KRpECb/NWIHs=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(19092799006)(376014)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261009221227099003)(261009223027099003)(13003099007)(18002099003)(22082099003)(261026121527099003)(56012099006)(261026140227099003)(10067099003)(261102123227099003)(261028144727099003)(261021123027099003)(261022113327099003)(261022075727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?us-ascii?Q?tm9CHG2nRAvKknBRaLT0GETEpzTSQscOYF4jZdhl84UMw0IuuOfkdUsPeLVV?=
- =?us-ascii?Q?wq0krvtcEPh1djFFfaFGFPNV6PssRSn6HfVFG6F+Cuc8Vrpl7UhvJUdmNs9p?=
- =?us-ascii?Q?cTiwg8gMHHogNHubZdxbGxxP9z5MM8nkIbkRaP5GkUckzXbt2RR59AcJs2cE?=
- =?us-ascii?Q?uqoErcPN+b0Y2JeUQpXjJcpeTBT5LDWQSGkgha3pbrLEtOxxSy0DldBV9TQS?=
- =?us-ascii?Q?fseCCeAl5l5SGqJywSKOhRztR5pNvtJ1PHHf0yF0F3OE5NTgnjj4uSD0qLj/?=
- =?us-ascii?Q?30zVQMFrN6AfAadZkxe7onV6MTPn04tC18xqRbp8hOCqeGG6/2uyjQhSvDDV?=
- =?us-ascii?Q?oElAwvpxQ88/++0kvcJCNe58utxOCMJ+7WZxwl5daTmxTGGIBemHezGsQS4Y?=
- =?us-ascii?Q?BMMti7+QisAMAiajoe+Jdy8+kkb2tBGApcbx+d2yH15Z6mZqndiG3MafZMIu?=
- =?us-ascii?Q?Kgu0AWMgDp6Wy+OrdU22fTQHrQdLoty5GiWwjIxOHpaP8EF3vo33fxuFPtTD?=
- =?us-ascii?Q?UvuTaQbkrzL0eZ26QvehDwovH8yUxu1dLYefXhSnXl8hqWyIBcuddkE1et4T?=
- =?us-ascii?Q?F8D3puAyMp2cQy8+pqEEOYc/fbi6iOJwJ4qG3wWeJkoUaX7e9R1XfrLZFSSA?=
- =?us-ascii?Q?K0rOEhfWV9DoEH4y+4KXbWkwQTIyMmMRN/GpXBIea30K9dvNE9/Yfk8j8Zry?=
- =?us-ascii?Q?T5UCjMc6nENaVYZKWicOfVQEM9WMwkwcrQlYgCkWdOTfdutBCerMs8FHMBeW?=
- =?us-ascii?Q?yqHfx/Mv3MtKT5k6LKEcSqHE8hy08VrSBQxjklKeRhHEmx6FIj8zd+BXkr9f?=
- =?us-ascii?Q?/Lp8ES93Y/UfbCH/Xos7P6JaYFzli6/XEE9zkwQdlw17HgXtzfovf5ADyTM8?=
- =?us-ascii?Q?3es/uOasHG089aoi2IT5VxzhdLtGWAFqwIYUsnVSaFVyrmoHSNikEKk+35RK?=
- =?us-ascii?Q?k3NNi7JcKWZeLLmxk7+/pDI1rui49sNv3VPWzw9MzD1OAK/TgbS5A5vbA6aZ?=
- =?us-ascii?Q?IABftVMsroDJBNItSeolH05qkxs5Lxt48ZO0MfXQQhi7sUgxU5rQ9gF8b9Zj?=
- =?us-ascii?Q?bLcoXkXNU6D3cRkIcXrZ9O1l8H6F1+GfhttFDFMpvz6vqTUYSEMhNhlN0oXt?=
- =?us-ascii?Q?vM5E119kckUGn+laBAO3qMCtivfbgPJxGL24Mz9yOEqK2IgdGgpHJdk0gQuY?=
- =?us-ascii?Q?M4d0X/zj8qCWa1mlYDpxNOhlD1Ni6xVm5PIGyPOxzK8rx0NEhGUuc3tO+yRC?=
- =?us-ascii?Q?RUaxBDN0+E65lD16yZFLiCz05C+5xeet0MbTN6+clqvpWIn4nB2GhzQcs1zX?=
- =?us-ascii?Q?gc0TM+4ZCkrNrn8OXItffKpLoAxxPDNnPJ/3Hf4cWf2JPUPAeQzDOlSmWXKK?=
- =?us-ascii?Q?v2Z66tyntsHO+dtG73KeNdVjLlMvzfGbwU0gX+glKdG8hM1L3vQ6V7+tpVYy?=
- =?us-ascii?Q?F378khLk5VOe1LBBO9hqO1+phQwxLVMLYejfFVekI8ZCpAxH7YfCIezWOCb2?=
- =?us-ascii?Q?jr4qJDB7GsUmkAkrRAW1uGtM96ALNuf+8wDXyHOFeH3RW/GuRiPRQc9EI1s2?=
- =?us-ascii?Q?8eaFcMiBZxNWQwi3JGCWwJaA52wlIFZV+DRovIOgApTUV70joEbgig1EyPwN?=
- =?us-ascii?Q?53T+tVBKH7iuz6qrftkw002bjMAtJIFMog1IM4nUabLTH2SyNHDVJ7xHvTkf?=
- =?us-ascii?Q?6x98L+2MG5/pVOBgGLruIDA1GjJAKK939cmO0xHn4ZMuKRE143HGmS/gQQWx?=
- =?us-ascii?Q?nVN7VD9TKIrKDTqca8k6GZ94mqNh/lugylgiGrR3RVIuzmXZpHpy?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e7d8945c-4c24-46e4-c6b9-08df549e24c6
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:10:30.9847
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: blvL4cEr4Mq6NnU9A60O2LLgiraBol7Q/9lMaykF74KTLxKSrBSmbWhF+oPgwTWSSVdAh/q0OOdQbQCG9bTscG9cvNriBtWn+mET1jV6SyLma/3LoRt9FbRX7u+9FOt/
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR04MB117587
+References: <20261118-orangepi-gpu-v2-1-f68676f844eb@gmail.com> <d148927af0eecb9cbe564f53fbccfd9b0980daea.camel@imgtec.com>
+In-Reply-To: <d148927af0eecb9cbe564f53fbccfd9b0980daea.camel@imgtec.com>
+From: Iker Pedrosa <ikerpedrosam@gmail.com>
+Date: Mon, 7 Dec 2026 21:10:00 +0100
+X-Gm-Features: Aa3M54pHgiTKtxZ0j9TSYYUetKOSFmSCrDK3KWZGz_lnsHiaUR_Y9RvVBnQNllA
+Message-ID: <CABdCQ=Mr+omm9wbGOAibk-U3Ceo=cjzn=dm-H09bMjCo0Rot2Q@mail.gmail.com>
+Subject: Re: [PATCH v2] riscv: dts: spacemit: k1: add PowerVR GPU device node
+To: Alessio Belle <Alessio.Belle@imgtec.com>
+Cc: "alex@ghiti.fr" <alex@ghiti.fr>, Luigi Santivetti <Luigi.Santivetti@imgtec.com>, 
+	"robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de" <tzimmermann@suse.de>, 
+	"simona@ffwll.ch" <simona@ffwll.ch>, 
+	"imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>, 
+	"mripard@kernel.org" <mripard@kernel.org>, "pjw@kernel.org" <pjw@kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
+	"maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>, 
+	"troy.mitchell@linux.spacemit.com" <troy.mitchell@linux.spacemit.com>, 
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, "palmer@dabbelt.com" <palmer@dabbelt.com>, 
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "spacemit@lists.linux.dev" <spacemit@lists.linux.dev>, 
+	"dlan@kernel.org" <dlan@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, 
+	"airlied@gmail.com" <airlied@gmail.com>, 
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>, 
+	"aou@eecs.berkeley.edu" <aou@eecs.berkeley.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 07:25:47PM +0100, Stefano Radaelli wrote:
-> From: Stefano Radaelli <stefano.r@variscite.com>
->
-> Configure the VAR-SOM I2C2 codec bus and GPIO recovery. Describe
-> the WM8904 and WM8731 assemblies, including the microphone routing
-> on DART. Select the WM8904 in the four existing Concerto boards.
->
-> Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
-> ---
-> v5->v6:
->  - Move the shared VAR-SOM CPU supplies, 3.3 V ADC reference regulator
->    and I2C2 bus configuration here from the v5 module patch. Set up
->    I2C2 and its GPIO bus recovery alongside the codec that uses it.
->
-> v4->v5:
->  - Reuse imx6ul-var-som-audio.dtsi for SAI2 and its pinctrl, keeping
->    codec-specific clock and routing settings in the codec files.
->  - Add the WM8904 include to the four existing Concerto DTS files in
->    this patch instead of waiting for a later conversion patch.
->
-> v1->v2:
->  - Share the WM8904 description with a DART-specific microphone
->    routing wrapper, and consolidate the identical WM8731 files.
->
->  .../imx/imx6ul-imx6ull-var-dart-wm8904.dtsi   | 17 +++++
->  .../nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi    | 50 ++++++++++++++
->  .../nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi    | 68 +++++++++++++++++++
->  .../dts/nxp/imx/imx6ul-var-som-common.dtsi    | 38 +++++++++++
->  .../nxp/imx/imx6ul-var-som-concerto-full.dts  |  2 +-
->  .../dts/nxp/imx/imx6ul-var-som-concerto.dts   |  2 +-
->  .../nxp/imx/imx6ull-var-som-concerto-full.dts |  2 +-
->  .../dts/nxp/imx/imx6ull-var-som-concerto.dts  |  2 +-
->  8 files changed, 177 insertions(+), 4 deletions(-)
->  create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
->  create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
->  create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
->
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
-> new file mode 100644
-> index 000000000000..236022f3da10
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
-> @@ -0,0 +1,17 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-> + */
-> +
-> +#include "imx6ul-imx6ull-var-wm8904.dtsi"
-> +
-> +&sound_wm8904 {
-> +	simple-audio-card,routing =
-> +		"Headphone Jack", "HPOUTL",
-> +		"Headphone Jack", "HPOUTR",
-> +		"IN1L", "Line In Jack",
-> +		"IN1R", "Line In Jack",
-> +		"IN2L", "Microphone Jack",
-> +		"IN2R", "Microphone Jack",
-> +		"Microphone Jack", "MICBIAS";
-> +};
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
-> new file mode 100644
-> index 000000000000..ed9af0a39714
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
-> @@ -0,0 +1,50 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-> + */
-> +
-> +#include "imx6ul-var-som-audio.dtsi"
-> +
-> +/ {
-> +	sound {
-> +		compatible = "simple-audio-card";
-> +		simple-audio-card,bitclock-master = <&sound_master>;
-> +		simple-audio-card,format = "i2s";
-> +		simple-audio-card,frame-master = <&sound_master>;
-> +		simple-audio-card,name = "wm8731audio";
-> +		simple-audio-card,routing =
-> +			"Headphone Jack", "RHPOUT",
-> +			"Headphone Jack", "LHPOUT",
-> +			"LLINEIN", "Line Jack",
-> +			"RLINEIN", "Line Jack",
-> +			"MICIN", "Mic Bias",
-> +			"Mic Bias", "Mic Jack";
-> +		simple-audio-card,widgets =
-> +			"Headphone", "Headphone Jack",
-> +			"Line", "Line Jack",
-> +			"Microphone", "Mic Jack";
-> +
-> +		sound_master: simple-audio-card,cpu {
-> +			sound-dai = <&sai2>;
-> +		};
-> +
-> +		simple-audio-card,codec {
-> +			sound-dai = <&codec>;
-> +			system-clock-frequency = <12288000>;
-> +		};
-> +	};
-> +};
-> +
-> +&i2c2 {
-> +	codec: audio-codec@1a {
-> +		compatible = "wlf,wm8731";
-> +		reg = <0x1a>;
-> +		#sound-dai-cells = <0>;
-> +		clocks = <&clks IMX6UL_CLK_SAI2>;
-> +		clock-names = "mclk";
-> +		AVDD-supply = <&reg_3p3v>;
-> +		DBVDD-supply = <&reg_3p3v>;
-> +		DCVDD-supply = <&reg_3p3v>;
-> +		HPVDD-supply = <&reg_3p3v>;
-> +	};
-> +};
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
-> new file mode 100644
-> index 000000000000..c95dbf3824af
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
-> @@ -0,0 +1,68 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-> + */
-> +
-> +#include "imx6ul-var-som-audio.dtsi"
-> +
-> +/ {
-> +	sound_wm8904: sound {
-> +		compatible = "simple-audio-card";
-> +		simple-audio-card,bitclock-master = <&sound_master>;
-> +		simple-audio-card,format = "i2s";
-> +		simple-audio-card,frame-master = <&sound_master>;
-> +		simple-audio-card,name = "wm8904audio";
-> +		simple-audio-card,routing =
-> +			"Headphone Jack", "HPOUTL",
-> +			"Headphone Jack", "HPOUTR",
-> +			"IN1L", "Line In Jack",
-> +			"IN1R", "Line In Jack";
-> +		simple-audio-card,widgets =
-> +			"Microphone", "Microphone Jack",
-> +			"Headphone", "Headphone Jack",
-> +			"Line", "Line In Jack";
-> +		simple-audio-card,mclk-fs = <256>;
-> +
-> +		simple-audio-card,cpu {
-> +			sound-dai = <&sai2>;
-> +		};
-> +
-> +		sound_master: simple-audio-card,codec {
-> +			sound-dai = <&codec>;
-> +		};
-> +	};
-> +};
-> +
-> +&i2c2 {
-> +	codec: audio-codec@1a {
-> +		compatible = "wlf,wm8904";
-> +		reg = <0x1a>;
-> +		#sound-dai-cells = <0>;
-> +		clocks = <&clks IMX6UL_CLK_SAI2>;
-> +		clock-names = "mclk";
-> +		AVDD-supply = <&reg_3p3v>;
-> +		CPVDD-supply = <&reg_3p3v>;
-> +		DBVDD-supply = <&reg_3p3v>;
-> +		DCVDD-supply = <&reg_3p3v>;
-> +		MICVDD-supply = <&reg_3p3v>;
-> +		wlf,drc-cfg-names = "default", "peaklimiter", "tradition",
-> +				    "soft", "music";
-> +		/*
-> +		 * Config registers per name, respectively:
-> +		 * KNEE_IP = 0,   KNEE_OP = 0,     HI_COMP = 1,   LO_COMP = 1
-> +		 * KNEE_IP = -24, KNEE_OP = -6,    HI_COMP = 1/4, LO_COMP = 1
-> +		 * KNEE_IP = -42, KNEE_OP = -3,    HI_COMP = 0,   LO_COMP = 1
-> +		 * KNEE_IP = -45, KNEE_OP = -9,    HI_COMP = 1/8, LO_COMP = 1
-> +		 * KNEE_IP = -30, KNEE_OP = -10.5, HI_COMP = 1/4, LO_COMP = 1
-> +		 */
-> +		wlf,drc-cfg-regs = /bits/ 16 <0x01af 0x3248 0x0000 0x0000>,
-> +				   /bits/ 16 <0x04af 0x324b 0x0010 0x0408>,
-> +				   /bits/ 16 <0x04af 0x324b 0x0028 0x0704>,
-> +				   /bits/ 16 <0x04af 0x324b 0x0018 0x078c>,
-> +				   /bits/ 16 <0x04af 0x324b 0x0010 0x050e>;
-> +	};
-> +};
-> +
-> +&sai2 {
-> +	assigned-clock-rates = <0>, <11565177>;
-> +};
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-> index 5600eeaa5854..9aab7c402f2c 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-common.dtsi
-> @@ -5,6 +5,7 @@
->   *
->   * Copyright 2019 Variscite Ltd.
->   * Copyright 2025 Bootlin
-> + * Copyright (C) 2026 Variscite Ltd.
->   */
->
->  #include <dt-bindings/clock/imx6ul-clock.h>
-> @@ -37,6 +38,14 @@ reg_gpio_dvfs: reg-gpio-dvfs {
->  		states = <1300000 0x1
->  			  1400000 0x0>;
->  	};
-> +
-> +	touch_3v3_regulator: regulator-touch-3v3 {
-> +		compatible = "regulator-fixed";
-> +		regulator-name = "touch_3v3_supply";
-> +		regulator-min-microvolt = <3300000>;
-> +		regulator-max-microvolt = <3300000>;
-> +		regulator-always-on;
-> +	};
->  };
+Hi,
 
-Add it at first use touch_3v3_regulator
+El jue, 3 dic 2026 a las 18:15, Alessio Belle
+(<Alessio.Belle@imgtec.com>) escribi=C3=B3:
+> Is this Mesa version < 25.3.0 and if so, any particular reason for using =
+that
+> version (one that still has the -experimental tag)?
 
->
->  &clks {
-> @@ -44,6 +53,21 @@ &clks {
->  	assigned-clock-rates = <786432000>;
->  };
->
-> +&cpu0 {
-> +	arm-supply = <&reg_arm>;
-> +	soc-supply = <&reg_soc>;
-> +};
+Honestly, I don't recall the exact Mesa version I had on my initial test
+setup and I have since reinstalled the system, so I can't check it anymore.
+I likely just wrote `imagination-experimental` out of habit. However, your
+email got me looking into this and I ended up enabling the `imagination`
+driver on Mesa 26.2.8 (most likely it wasn't enabled in my previous setup
+either).
 
-use sperate patch to add cpu0's supply, which is not related wlf codec.
+> Did you only do lower level testing like above, or also tried running com=
+plex
+> applications and possibly Vulkan CTS?
+> Do you have a vulkaninfo --summary to share?
 
+Initially I had only tested the low-level kernel bring-up path. After
+enabling `-Dvulkan-drivers=3Dimagination` on Mesa 26.2.8 for riscv64, I ran
+userspace tests on the board (with `powervr.exp_hw_support=3D1` on the kern=
+el
+side and `PVR_I_WANT_A_BROKEN_VULKAN_DRIVER=3D1` in userspace).
 
-> +
-> +&i2c2 {
-> +	clock-frequency = <100000>;
-> +	pinctrl-names = "default", "gpio";
-> +	pinctrl-0 = <&pinctrl_i2c2>;
-> +	pinctrl-1 = <&pinctrl_i2c2_gpio>;
-> +	scl-gpios = <&gpio4 20 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-> +	sda-gpios = <&gpio4 19 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-> +	status = "okay";
-> +};
-> +
->  &iomuxc {
->  	pinctrl_i2c1: i2c1grp {
->  		fsl,pins = <
-> @@ -52,6 +76,20 @@ MX6UL_PAD_CSI_MCLK__I2C1_SDA		0x4001b8b0
->  		>;
->  	};
->
-> +	pinctrl_i2c2: i2c2-grp {
-> +		fsl,pins = <
-> +			MX6UL_PAD_CSI_HSYNC__I2C2_SCL		0x4001b8b0
-> +			MX6UL_PAD_CSI_VSYNC__I2C2_SDA		0x4001b8b0
-> +		>;
-> +	};
-> +
-> +	pinctrl_i2c2_gpio: i2c2-gpio-grp {
-> +		fsl,pins = <
-> +			MX6UL_PAD_CSI_HSYNC__GPIO4_IO20		0x1b0b0
-> +			MX6UL_PAD_CSI_VSYNC__GPIO4_IO19		0x1b0b0
-> +		>;
-> +	};
-> +
->  	pinctrl_tsc: tscgrp {
->  		fsl,pins = <
->  			MX6UL_PAD_GPIO1_IO01__GPIO1_IO01	0xb0
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-> index 725f34d6b7ee..66c9deaea083 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-> @@ -13,7 +13,7 @@
->  #include "imx6ul-var-som-wifi.dtsi"
->  #include "imx6ul-var-som-enet2.dtsi"
->  #include "imx6ul-var-som-enet1.dtsi"
-> -#include "imx6ul-var-som-audio.dtsi"
-> +#include "imx6ul-imx6ull-var-wm8904.dtsi"
->  #include "imx6ul-var-som-lvds-panel.dtsi"
->
->  / {
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-> index c249e15772b8..4905abf5aa08 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-> @@ -13,7 +13,7 @@
->  #include "imx6ul-var-som-concerto-common.dtsi"
->  #include "imx6ul-var-som-sd.dtsi"
->  #include "imx6ul-var-som-enet2.dtsi"
-> -#include "imx6ul-var-som-audio.dtsi"
-> +#include "imx6ul-imx6ull-var-wm8904.dtsi"
->  #include "imx6ul-var-som-lvds-panel.dtsi"
->
->  / {
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-> index 1b7c1a3383ee..880b72833091 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-> @@ -13,7 +13,7 @@
->  #include "imx6ul-var-som-wifi.dtsi"
->  #include "imx6ul-var-som-enet2.dtsi"
->  #include "imx6ul-var-som-enet1.dtsi"
-> -#include "imx6ul-var-som-audio.dtsi"
-> +#include "imx6ul-imx6ull-var-wm8904.dtsi"
->  #include "imx6ul-var-som-lvds-panel.dtsi"
->
->  / {
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-> index 9c9d16eb1a11..c481839a98a5 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-> @@ -12,7 +12,7 @@
->  #include "imx6ul-var-som-concerto-common.dtsi"
->  #include "imx6ul-var-som-sd.dtsi"
->  #include "imx6ul-var-som-enet2.dtsi"
-> -#include "imx6ul-var-som-audio.dtsi"
-> +#include "imx6ul-imx6ull-var-wm8904.dtsi"
->  #include "imx6ul-var-som-lvds-panel.dtsi"
->
->  / {
-> --
-> 2.47.3
->
->
+I haven't run Vulkan CTS and Wayland WSI swapchain creation currently hits
+a null-pointer dereference in Mesa, so I tested rendering using the
+headless surface
+extension. All benchmark scenes (vertex, texture, shading, effect2d,
+desktop, cube,
+clear) completed cleanly without GPU hangs:
+
+`vulkaninfo --summary` device output:
+
+  Devices:
+  =3D=3D=3D=3D=3D=3D=3D=3D
+  GPU0:
+  apiVersion         =3D 1.2.354
+  driverVersion      =3D 26.2.8
+  vendorID           =3D 0x1010
+  deviceID           =3D 0x36052182
+  deviceType         =3D PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+  deviceName         =3D PowerVR B-Series BXE-2-32 MC1
+  driverID           =3D DRIVER_ID_IMAGINATION_OPEN_SOURCE_MESA
+  driverName         =3D Imagination open-source Mesa driver
+  driverInfo         =3D Mesa 26.2.8
+  conformanceVersion =3D 1.4.3.3
+
+`vkmark --winsys headless --present-mode fifo` results:
+
+  [vertex] device-local=3Dtrue: FPS: 162 FrameTime: 6.173 ms
+  [vertex] device-local=3Dfalse: FPS: 163 FrameTime: 6.135 ms
+  [texture] anisotropy=3D0: FPS: 164 FrameTime: 6.098 ms
+  [texture] anisotropy=3D16: FPS: 163 FrameTime: 6.135 ms
+  [shading] shading=3Dgouraud: FPS: 103 FrameTime: 9.709 ms
+  [shading] shading=3Dblinn-phong-inf: FPS: 77 FrameTime: 12.987 ms
+  [shading] shading=3Dphong: FPS: 55 FrameTime: 18.182 ms
+  [shading] shading=3Dcel: FPS: 55 FrameTime: 18.182 ms
+  [effect2d] kernel=3Dedge: FPS: 55 FrameTime: 18.182 ms
+  [effect2d] kernel=3Dblur: FPS: 29 FrameTime: 34.483 ms
+  [desktop] <default>: FPS: 56 FrameTime: 17.857 ms
+  [cube] <default>: FPS: 344 FrameTime: 2.907 ms
+  [clear] <default>: FPS: 848 FrameTime: 1.179 ms
+  vkmark Score: 174
+
+On a related note: would you be open to a kernel patch adding the
+SpacemiT K1 GPU (BVNC 36.29.52.182) to `PVR_GPU_EXPERIMENTAL` in the
+PowerVR DRM driver?
