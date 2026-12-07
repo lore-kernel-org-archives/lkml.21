@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650698;
-	b=Xa2V53Qpp6bgHTFdiPhAwV4KSRGXidC9vVRUrMt2pNrd7BKShMTEHy6Qyk/i7atkYJP6
-	 uRrll8I5WNg/hVo7QzkmaEchIUS8nONwkyXCyzZhVUa1e117k7AsNM3P8YTRMeveAYfL/
-	 LAgry1JAL1jGRTaSo+g6fHkqX/PmHZTZRjQkJ8ulOW2qQibnMC9oDzcDe7CXc5P4efcJM
-	 5XskpBvgDmhjWfT1GMS97iyln3TwWiE4Q+v/BiiZmK5lR+8FG4UMJt/IsZ6NnVSJOv70s
-	 /uh8NDUU/CDYfvBcZ0Gkse5TYjyuUIBkbfjWbsttQB+oi1hEGo9bf4LnAxLvkynWbjw==
+	t=1796650700;
+	b=khc/I5eYecFHbJ1w3iSQPxd61Sfo+18SnffzM7jeOqDaDppgOV6IJYcSYgfhu7w1lMwH
+	 is1TZgrZP+kPghRd2LnHrAsWDUadoUwH8cosVzv70KMKgTE6Cmy1Z/39Nbg4MsoE15jJW
+	 4mB3fBMIj8OB0fbS0/6e9+KuStiTp0WMljear1Uzlx/my/F1iHAt8n3xDs0zYJmKvsUeL
+	 YmAF5+xXSH1NAg5BLCdT8F9md7Wv5gNggXEOtLJqGgFSa+Y1URhpzYikXUutocfVeZYPd
+	 WehgJ9BylWbRT873c/VH1SWQtgyCp1yOAn+iiVvMG5O6qEbwFblvRv7SHFFXk7sUH7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650700;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h8lSiLXtXZ1pZqJZBadUPNSQr+zfDoCDjw/Y8Qu2swI=;
-	b=SmrcDNivu301ZhHb+fuCe9VJrs2eoIZ19Inf2Sy9zQc0Vm3r0OZWHf4Y3EvMpdsSItnf
-	 QJEpn89EjAS2kLcT1D65Sw7bJANvfl02KiIMsAlwH0roNTQGbgm0Bx1EH+tYNSkP682uP
-	 se4CIOlCOWdoOUkzehN2hJdqal/qX7G6kMggAeThGb/POywT9VBFB+JGjUgbDFttRCpst
-	 IEcg/Mcy+zJkjX7uSkjpvMVjhFL6VzIDb2nfllFhvI/B3WEY3qkFWkYrSXw9e45F9bGO7
-	 QkOq8A97HDD+iW2JIKPM7bzzIFSxeDYNrkmPWwexxPJG+lhgQPmP1KI+cvKnw6jW/6g==
+	bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
+	b=fCUHb8SToDzU52PK5fEhxDNyihTrqxeu/nS00E8NBiK7dggz9TpzvgM8QzDJPcUt1sGs
+	 UjiNYQTmnSsMVw22p+LG4WTirOiyEQvaOLrv6E4ra0e1yi7Khw15pFTl91yfEkjgAax6j
+	 LJoNCegX9LPIMIZt3MCl9UyxrZHkX/vMnxemer9wRH6LYY64O+Ob2cIxiExPCh6ONDjWF
+	 aP7sLM6K+lGRvF9uPBX8kb7pSVO0FL57n/Ri2cl+BDPj7pFBZyC9wg+gxWcEoZZbMeNpt
+	 qITYSiQ1PthvxXeMdDrBk25qKnOgQBn/y8nA06HKvA1V9jc9IIRY2N+tphbOaEz7fxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=readmodwrite.com;
 	spf=none smtp.mailfrom=readmodwrite.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bxd1FH1H;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Byi5t3JO;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA2F606A68E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:38:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA2F606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18417606A685
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18417606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bxd1FH1H
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo2349941f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:38:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Byi5t3JO
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a9be758734so2731878f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:38:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650696; x=1797255496; darn=vger.kernel.org;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796650698; x=1797255498; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h8lSiLXtXZ1pZqJZBadUPNSQr+zfDoCDjw/Y8Qu2swI=;
-        b=bxd1FH1HyF3xqxv0/zkwmVStlnM5vChqQxycPR+EpabBKaBPEPICRPm/GF/1Ag9g3l
-         SE5UqYxq5V5+ilvR2YCPljvTpLMRuEcmfafFdWEeWAkdr8x0LmH9p//vhzETIvdtnRFa
-         HcwjzCBv/bTZAlqBgPIDM0i5kVwBhyPi/Ie8pod3cepfOkCwOrAnxi3Q8lRTEmkwmkAg
-         g4onp7Ow0KvYBeSv9bG0aGi+hYLyy06ZqssY65IiKHVzndCA/CD1OpdnXyUqALLTanPm
-         apgPPXG1+/IEJFltpcOv1PnDNdLzuLaJZCcD8XDtgvG4jpoqV07iSJH2cHUxcJyPncIa
-         rPlg==
+        bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
+        b=Byi5t3JOKy/VMOjwKbkss1ntddpXEP38fmzegBO7ymoFxk/85slO/ChfsSATAw+Hhg
+         u2DRPj9ZbfAI9plbvo33TAYq7ecWTPrySLXY0EL2GLyFePZSQppI+0zgsVQkREckglya
+         +HbXtdTDwSqR3zJvnfqrv//9kv4Q66ZTvLskJFYQujDIEgL37F4N8Mo82IZGCX2g1Oe7
+         LwsNgVTakDvKDVQnCMrGYpJY3cMa8vXJ2mRunKAdFp2Rfh03O43CT1XDvY0KtaYwE/nc
+         p9iEI2qDXS/zFwA9boIgKB1vi/C/+j7GyVg9/to7TVoa4GRrCm3OmpRo3X8Y3KVfKgss
+         8XiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650696; x=1797255496;
+        d=1e100.net; s=20260707; t=1796650698; x=1797255498;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h8lSiLXtXZ1pZqJZBadUPNSQr+zfDoCDjw/Y8Qu2swI=;
-        b=XIMmSIIf4jpjf9w3SJoG5LBjB7jo5InZm9iMFe/KbmWCY77MD33cBeloXH48Kfxjov
-         QnTU2FGnxXI2iX9q8cPBv+VDT3lN8PT+264IZCOavK+gtRbN02k7gCEg1EmstSgkKy1/
-         RkYwKsELCZkbT6aXUexrrL9WlNIL/zz1UBb2iHsD1FGdb54ci/BapoNrakMiN2JyiYuS
-         hVk6pPavymM2y5vW/NHEs/Mg57c0lId2kkU9jfilj5A0RXAfIVal/Zev39icHzqXIK3/
-         0zx2/nwrzpBx6sdc13xJqWFCEw+PUN0WW9VXfE+/cEFn9gHO1rR5MmjiZM/l69mbf0D5
-         sIQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGS7X5hlkjPLhhWi4xlFshlpPr/Hw197a8BHK2nXR2r/lj2Mxn6cK2NP6zyZlofvjALm59/Vyq9N7kUmUQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYh8XkoZ9s6Yv/2oGOSvlYvZZyO272L7eGVYD49m5P/0kffvw/
-	Gy1ztLUtFYwVc8NuQEOjqCyVSQNVgnxw2rE2DQumAvZu76DQxgQenSogHewfFAHqyPw=
-X-Gm-Gg: AZFdTZcWaH4YWk9x69U66joQfw/n022crgL1cMLagm82Z7X2oEdSrPYZUXyEosz7taS
-	xfRPBq8l9t0L+9Ox4SuRNdGz6sxxW7VmVKD3xSjLjp3tG3PZtihhwNrpAMQTTDzqs37lGe3H2tz
-	5P4cRV3v0X/WLnbHr+WIGCOHv/SdMcdsK9tlysmA6c1eU8IQrcgGJCwSwDOlzqwB1pGn91H3evn
-	c6ELVwhN71tmf1/RNlC05G4XvpKMoH8uUnkoehmIWl3wZup2ntT3Acn2aTqmS4W4nB7TSuPpCTi
-	0IiasXBRwtSHeBUOJJcBd00jsgqt0+WC5SMU26J8N5Q2qzOYvN9ZdSxcJfZOnsIFZi6SozvRglU
-	PKiP34UcDRhRKirFdxO+QS0FLE+poR2t0qiXUIeUuKB90P1CSCq0vFpu6IiiHM4Ak1p7wuFYZu5
-	ZAHWv9N68YWTHIYmQiOeN2+Nt0oTUzMTwHGgLSuWSm2w2sJfXt78kEEzlz+K2tWvMYwUwDleOcC
-	R16zYPPJus32RDqzAsHNT9LbW82jdNIrriYzQoB3+kT/DqCxErWNqLqOmg9e/l3FihmBSQZyMnz
-	YnuC5yivunPI8Agwh1zEK99vyIZnxxo=
-X-Received: by 2002:adf:ea41:0:b0:491:e477:6820 with SMTP id ffacd0b85a97d-4d1eb5ed0f4mr16519162f8f.20.1796650696617;
-        Mon, 07 Dec 2026 05:38:16 -0800 (PST)
+        bh=eMKilXOc8iF9aDdrmQW0L2QZLW9z0erSCAgXdVbBET0=;
+        b=fLhiw2bXIuEuwmBqOrHLakpn6TBxP10xpdz2dOJEz/HcbbDUWmCvHPmGgtoQ6Yf8/D
+         +8nmjEowvTy71lU1jgKuF+wmM5wkAGTJGGL+oSQqpnBoEeoX3oTBbqWyuNru/35ZsTX3
+         rUA7yruIbvZlbvnNjKZ0JUkICY/fbNl2zMz80UQB1h0crWw6yse+xpUNvHS86bKjQeIk
+         CDfw3qMv8FzWX5V6C5jRRcLIrv+wh9MAZmQ9hLLDUvKxXyue/Adn2EgTY9sPt6htD91N
+         xX0ZiIqlDF0D6l+RAAlRsAUJYLdvsBwhPl4mOE7MiSA7mqIu7wKZ8UxuWo8a1diueqEI
+         +Wxg==
+X-Forwarded-Encrypted: i=1; AL+hErEKhGEoxNKQ/7t3cx9qRq/jWSWVVyyZdxub0Tvj/OSm6GAGUq7EWTAu636/Y6CsoMAiNFcJoDwEifCSlMg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cwC5iPWaLrKspMQTH6JaNCtCXG9eHC3yFWWfOlXXHXlRqdzL9
+	ok0bFK6eVN3P+wBO78U7YnKuVbhG2/j/lt5GVhlG4buSHMLqIsihTbqkn9jFeZqZNEk=
+X-Gm-Gg: AZFdTZdFp3+MpiAzKYRt4o1N7Ldk74f0YrCxUeX9i2KdXg5O1f11JSlDC9fndHVkKmU
+	iO/8ZkTb54Ozkwykgo3VAE/5NFQYnQPqhQgnRQvRD7a9UXwF+b1NNACkCPmuObqUDRF7Jafc4LO
+	EKZjLfeRCvHv205nBNwdR1lN5Y9/irOJhSOyk8imxuSZc2MVJ4cvXvhkh8RO99/NpYTnUINuMfB
+	BBHppXo0KrJEs7SGE9eOWAv7Mnl4UoCoK/scj0m0kglA1BDBtfSYnIG9q1EGNv0AOfn497IRMq4
+	dinO+jZZfUDJ19S2/BxKgI1C7pBS7QaEWLxeemtyBt24upVC80WX2QYYNusCKkj4yMFP6JFQeFm
+	jzsW9u4MrcA3a07dnuDxtVeYdMNNUk9S+ZLnOSnBZEuWzdk6Lb8HU2dTdcG781NwDjq65y4X+h4
+	jWruzWL2LTLumsYVzs+bzJJ0uCQBgr2s5M8hfFTyJX1mo17SyexhMPwoBgxFqOedlb1B4xtFVow
+	HTo7biBuYvD9ZuJkBzfMwE0WhHaCqhlC+wg3wqdDz2ymCkKASmjWbJbUxi5NTI2ElOdXgZyGFNq
+	5O1mayB81IoXzvq27jFnrSP5V5SzddSRIwxsm3Xq6PsG4ksD0qqy
+X-Received: by 2002:a05:600c:628b:b0:4bb:8711:fee8 with SMTP id 5b1f17b1804b1-4bbeb8d43f9mr206640005e9.20.1796650698414;
+        Mon, 07 Dec 2026 05:38:18 -0800 (PST)
 Received: from matt-Precision-5490.. ([2a09:bac6:37a8:294b::41d:3e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm23850474f8f.15.2026.12.07.05.38.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:38:16 -0800 (PST)
+        Mon, 07 Dec 2026 05:38:17 -0800 (PST)
 From: Matt Fleming <matt@readmodwrite.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Marco Elver <elver@google.com>
@@ -107,9 +107,9 @@ Cc: Alexander Potapenko <glider@google.com>,
 	kasan-dev@googlegroups.com,
 	dri-devel@lists.freedesktop.org,
 	kernel-team@cloudflare.com
-Subject: [PATCH v5 03/10] mm/kmemleak: use stack_depot_fetch_into() for leak reports
-Date: Mon,  7 Dec 2026 13:38:00 +0000
-Message-ID: <20261207133807.3175503-4-matt@readmodwrite.com>
+Subject: [PATCH v5 04/10] kmsan: use stack_depot_fetch_into() for origin reports
+Date: Mon,  7 Dec 2026 13:38:01 +0000
+Message-ID: <20261207133807.3175503-5-matt@readmodwrite.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207133807.3175503-1-matt@readmodwrite.com>
 References: <20261207133807.3175503-1-matt@readmodwrite.com>
@@ -126,40 +126,131 @@ Content-Transfer-Encoding: 8bit
 
 From: Caleb Kan <ckan@cloudflare.com>
 
-kmemleak stores allocation backtraces as persistent stack depot handles.
-With compressed frames, stack_depot_fetch() cannot return a pointer
-to unsigned long stack-record entries, so leak reports would omit the
-saved backtrace.
+KMSAN stores ordinary origin stacks and synthetic alloca and chain origins
+in stack depot and retains the resulting persistent handles. Once a later
+patch stores compressed frames, these handles can refer to records whose
+frames must be decompressed before use, while kmsan_print_origin() still
+relies on the pointer-returning stack_depot_fetch() API.
 
-Use stack_depot_fetch_into() with a MAX_TRACE-sized local array before
-formatting the report. MAX_TRACE matches the save-side limit, so every
-valid kmemleak trace fits without truncation. Preserve frame order and the
-existing report format.
+Use one KMSAN_STACK_DEPTH array to materialize each origin and chained
+stack in turn. Preserve the chain's head and next-origin handles before
+reusing the array for the chained stack. The array covers both the regular
+save limit and the smaller synthetic records.
+
+Pass the scratch array into a common origin-printing helper. Keep local
+storage for standalone kmsan_print_origin() calls, but let kmsan_report()
+reuse its existing stack_entries array after printing the report stack.
+With x86-64 Clang 19, the regular nested report path uses 752 bytes, below
+its 768-byte size before this conversion.
+
+lib/stackdepot.c is uninstrumented, so stack_depot_fetch_into() unpoisons
+the successfully copied range before returning it to KMSAN. Remove the
+now-redundant explicit unpoisoning of chained entries. Origin depth and
+use-after-free metadata remain in the handle's extra bits and are
+unchanged.
+
+Update test_stackdepot_roundtrip() to use caller-owned storage while
+retaining its frame-count and kmsan_check_memory() checks. This verifies
+that the copy-out API returns initialized entries to instrumented callers.
 
 Signed-off-by: Caleb Kan <ckan@cloudflare.com>
 [mfleming: reworded for compressed frames]
 Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
 ---
- mm/kmemleak.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/kmsan/kmsan_test.c |  4 ++--
+ mm/kmsan/report.c     | 28 ++++++++++++++++------------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-index 20c0eb41c873..61ff4a10ce11 100644
---- a/mm/kmemleak.c
-+++ b/mm/kmemleak.c
-@@ -378,10 +378,10 @@ static void __print_unreferenced(struct seq_file *seq,
- 				 bool hex_dump)
+diff --git a/mm/kmsan/kmsan_test.c b/mm/kmsan/kmsan_test.c
+index 31f47cc4dab4..7c04e4b21873 100644
+--- a/mm/kmsan/kmsan_test.c
++++ b/mm/kmsan/kmsan_test.c
+@@ -669,7 +669,7 @@ static void test_long_origin_chain(struct kunit *test)
+  */
+ static void test_stackdepot_roundtrip(struct kunit *test)
  {
- 	int i;
--	unsigned long *entries;
-+	unsigned long entries[MAX_TRACE];
- 	unsigned int nr_entries;
+-	unsigned long src_entries[16], *dst_entries;
++	unsigned long src_entries[16], dst_entries[16];
+ 	unsigned int src_nentries, dst_nentries;
+ 	EXPECTATION_NO_REPORT(expect);
+ 	depot_stack_handle_t handle;
+@@ -680,7 +680,7 @@ static void test_stackdepot_roundtrip(struct kunit *test)
+ 		stack_trace_save(src_entries, ARRAY_SIZE(src_entries), 1);
+ 	handle = stack_depot_save(src_entries, src_nentries, GFP_KERNEL);
+ 	stack_depot_print(handle);
+-	dst_nentries = stack_depot_fetch(handle, &dst_entries);
++	dst_nentries = stack_depot_fetch_into(handle, dst_entries, ARRAY_SIZE(dst_entries));
+ 	KUNIT_EXPECT_TRUE(test, src_nentries == dst_nentries);
  
--	nr_entries = stack_depot_fetch(object->trace_handle, &entries);
-+	nr_entries = stack_depot_fetch_into(object->trace_handle, entries, ARRAY_SIZE(entries));
- 	warn_or_seq_printf(seq, "unreferenced object%s 0x%08lx (size %zu):\n",
- 			   __object_type_str(object),
- 			   object->pointer, object->size);
+ 	kmsan_check_memory((void *)dst_entries,
+diff --git a/mm/kmsan/report.c b/mm/kmsan/report.c
+index d6853ce08954..0770658ba932 100644
+--- a/mm/kmsan/report.c
++++ b/mm/kmsan/report.c
+@@ -83,9 +83,9 @@ static char *pretty_descr(char *descr)
+ 	return report_local_descr;
+ }
+ 
+-void kmsan_print_origin(depot_stack_handle_t origin)
++static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
++					unsigned long *entries)
+ {
+-	unsigned long *entries = NULL, *chained_entries = NULL;
+ 	unsigned int nr_entries, chained_nr_entries, skipnr;
+ 	void *pc1 = NULL, *pc2 = NULL;
+ 	depot_stack_handle_t head;
+@@ -97,7 +97,8 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 		return;
+ 
+ 	while (true) {
+-		nr_entries = stack_depot_fetch(origin, &entries);
++		nr_entries =
++			stack_depot_fetch_into(origin, entries, KMSAN_STACK_DEPTH);
+ 		depth = kmsan_depth_from_eb(stack_depot_get_extra_bits(origin));
+ 		magic = nr_entries ? entries[0] : 0;
+ 		if ((nr_entries == 4) && (magic == KMSAN_ALLOCA_MAGIC_ORIGIN)) {
+@@ -123,14 +124,10 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 			origin = entries[2];
+ 			pr_err("Uninit was stored to memory at:\n");
+ 			chained_nr_entries =
+-				stack_depot_fetch(head, &chained_entries);
+-			kmsan_internal_unpoison_memory(
+-				chained_entries,
+-				chained_nr_entries * sizeof(*chained_entries),
+-				/*checked*/ false);
+-			skipnr = get_stack_skipnr(chained_entries,
+-						  chained_nr_entries);
+-			stack_trace_print(chained_entries + skipnr,
++				stack_depot_fetch_into(head, entries,
++						       KMSAN_STACK_DEPTH);
++			skipnr = get_stack_skipnr(entries, chained_nr_entries);
++			stack_trace_print(entries + skipnr,
+ 					  chained_nr_entries - skipnr, 0);
+ 			pr_err("\n");
+ 			continue;
+@@ -147,6 +144,13 @@ void kmsan_print_origin(depot_stack_handle_t origin)
+ 	}
+ }
+ 
++void kmsan_print_origin(depot_stack_handle_t origin)
++{
++	unsigned long entries[KMSAN_STACK_DEPTH];
++
++	kmsan_print_origin_with_buf(origin, entries);
++}
++
+ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
+ 		  int off_first, int off_last, const void __user *user_addr,
+ 		  enum kmsan_bug_reason reason)
+@@ -193,7 +197,7 @@ void kmsan_report(depot_stack_handle_t origin, void *address, int size,
+ 			  0);
+ 	pr_err("\n");
+ 
+-	kmsan_print_origin(origin);
++	kmsan_print_origin_with_buf(origin, stack_entries);
+ 
+ 	if (size) {
+ 		pr_err("\n");
 -- 
 2.43.0
 
