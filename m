@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638340;
-	b=URjSBeKfETTZ8Wn6eXwBe4pJktHx5YXV/jgZ56YbZL9i2JcqxogwXgHT3IS2F9z5O9CC
-	 UpoYajU3RBZqMyQ1UQTQC1+A0XMZJOE5e5run0S815wmzcekuT/CGFTO7XGciL1iZd1Jx
-	 TKM2+uJYdPDqFB8WrXjnlVIxtBIPB0yZrw+AOTaQG7JU3/jb9kzEDCaoxyGWWkqBRn39q
-	 h+jKsJfkUrZ/xcgQq3brXD8Jdm2h2yGol7jPyMrvB37qvB0Otqb6zb+unXZqV2rHXek5S
-	 Yw9+UreU/cTKkKWyrgVATyk20Pe3PLBQUrn/4ixg/bwf9ZPosLsWzb5uC/iRwwSXozQ==
+	t=1796638401;
+	b=aQoSHLXu4OCIIe+umH8Z8XBAse4774aNCuzLhPFfJz3LRwKZwfnV+YI1wxJYB5ndQq5x
+	 MOG/1cqsy26HCAzOVz93kwFBLpH4U9VOtADQryGl26xsosaC13qUeC3GKuFoOePE3CCED
+	 mmUYln16wUnRnWjGA6Io+EzQaps0yMJaU75+3yOo074o41eOE2ZQ+P5X0DuHZjTn1eM16
+	 a+lFhXCIEQKLiJogQhRNGeCxcBDpixke4mQ5jXUCLoU0H+eYHYBlQ21uSo41z+NG/ICLJ
+	 XBVqeVtnsaADeXRcgndIvhEOUVX/u668gAIiHdjuxPOShRBG7uTan6UcIGfHLVKMwqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638340;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=SE86EP/fLysL059kyLzyeW9kTDOf+fqSA8e0Mwoftaw=;
-	b=iwpfwKV/zF/eiOhdYYSLF0imDfImOs4NgTeqV73Gv4hyseNONI5OdjCB6IKAed8OzaqD
-	 VEEsHzK+Sv4WjBme6VbH1D035QUlUCyx9Crz72PjAMn1u91+0JKBNB8t/RsPZcjXDjjLS
-	 dESwVH2+/dGjkw0mwPetdH3RmR004ehJV2LT0IDVzOh2QOCJxDSZr6sLkVa/LWjIz5MvW
-	 XdfrLuBKk/9dEK2E3JS/SPKvnXjBJmNrX9fkoa+R2vLf8NRR/SoyfdLMTTdckgGCvWxIa
-	 m2aJDo+qfSsqUbuptRqOEK1M29buMxvE/3NUMd6zZOIqnSOFucqlXZ8E0kfwGN9/Q9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638401;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=e0ooANEeTdgOmey8SQGvXuTLgyIX9eeRlqj6NSKeDsI=;
+	b=S0fvOnzyUsk934K3KAdf0OqmKfipGN1oCEKfsHb9r2IQ+xlfdtoTDzXibosGc3ZVk9uv
+	 75hFjj+gc3qpIFIJIi+nj8Y69fgGjum4fvGktHOw1e3rZmV5kD/hIouaLjqWom2fy79+n
+	 0UgZ0k0eSJZGIFiIWKbu4sn9sZxkj7dOhcYs3quo6W+dv9Dg2B3tSALwDR3FUdp9f5tSG
+	 8t3dumfT//rGTnamydpqPjbnMFdm0NKzLMz3PojTq3O6Y7ok4fxkGIqf2WD5HfE31EfSj
+	 8TL06rKJlj+1DvG7BPFPu/gilYCtAhabhu7fV/m/9yF1LuhKOFfzlqK+74pDtIx7IkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T4Ps0V6+;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=nUcjEwvS;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED02B606A31D;
-	Mon,  7 Dec 2026 10:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED02B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88123606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88123606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T4Ps0V6+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=SE86EP/fLysL059kyLzyeW9kTDOf+fqSA8e0Mwoftaw=; b=T4Ps0V6+qKQqFLQiymteqwadft
-	CK9fRJrniWn0sImRoyild2sWdk8DLLUYD8ZV9mFTZ+u9LF3Ylxu0vcC3VCHMD1Zvjt27Biy7+Mavt
-	2Dc0KcdHjum3RdhGG46p+yJZyWnsYhBZTWiP34hjXclvP4A/3XKWNY3l4jAW4DTlFdy11qE0DqaHA
-	fjQQMEs/rJjjMKwJ8Iotmz8L+ZTNJZ7YYk1L26FiL69gwMo66YTPZ6BtNnyuz+0ojFgq5o6HpOy5d
-	QJ9io81ANQTmouum0qUwaBi1KpSvhVETbVB2LwzE421cGpP9P5MgHMsqMR2oxK55Yl1fuad7YrVsa
-	WC5djW7Q==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVhf-00000006kGe-0bWV;
-	Mon, 07 Dec 2026 10:12:15 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A67D6300323; Mon, 07 Dec 2026 11:12:14 +0100 (CET)
-Date: Mon, 7 Dec 2026 11:12:14 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind
- a rethook
-Message-ID: <20261207101214.GJ2668564@noisy.programming.kicks-ass.net>
-References: <20261202001852.71375-1-evanfengff@gmail.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=nUcjEwvS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=e0ooANEeTdgOmey8SQGvXuTLgyIX9eeRlqj6NSKeDsI=; t=1796638400; x=2111998400; 
+	b=nUcjEwvSKmvH7MmWSVaoR7/ZmLM2Gl6qGEVdZyqi/lAAOi0eQ/Evf+FVCqCCDDExLUuZi9oBPfC
+	Ghy3OqfIesEJYONdJ9S535SqCDTLjhe4fEwC5XPYPf767Y7qM6Fz5gsKt2IN3s4gougSmJDP+xqv4
+	Hya7JtEvB/lzl9rT8dP+zTFP9NlBLA8tROabDR8piIkFnpkvkREwCaAQwI5OLNPZA/z/EBdXOB9Xt
+	oAf46xfYEUSxz+uBZHr1q6goY30CevEotV+s0iztRNFMxNKp/CHVbYJmJ0bl1a878gUyUb0Ptk1Ys
+	+DAf8rz69JSPxd3TMLo5TtizeKRERQv7cocA==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <tvrtko.ursulin@igalia.com>)
+	id 1xaViQ-00000002z8N-2VVj;
+	Mon, 07 Dec 2026 11:13:02 +0100
+Message-ID: <e0705ab9-0647-4ce0-aad1-843560a65a12@igalia.com>
+Date: Mon, 7 Dec 2026 10:13:01 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,81 +59,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202001852.71375-1-evanfengff@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/sched: Preserve entity->rq when no schedulers are
+ ready
+To: Li Sheng <wirsbf@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: Philipp Stanner <phasta@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org
+References: <20261206112958.929358-1-wirsbf@gmail.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261206112958.929358-1-wirsbf@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 04:18:52PM -0800, Yifan Feng wrote:
-> unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
-> unwind_recover_rethook() for the original return address. That works
-> when the function graph tracer hooks the return of a function after a
-> kretprobe did: the stack has return_to_handler(), the shadow stack of
-> fgraph has arch_rethook_trampoline() and the rethook node has the
-> original address.
+
+On 06/12/2026 11:29, Li Sheng wrote:
+> Commit 6d602e031103 ("drm/sched: move calling
+> drm_sched_entity_select_rq") moved drm_sched_entity_select_rq() into
+> drm_sched_job_arm() immediately before dereferencing entity->rq->sched.
+> Later, commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
+> initialization and checks") also removed the !entity->rq checks from
+> drm_sched_entity_kill(), drm_sched_entity_flush(), and
+> drm_sched_job_init() under the assumption that entity->rq can never be
+> NULL once an entity is initialized.
 > 
-> When the kretprobe hooks the return last, the stack has
-> arch_rethook_trampoline() and the rethook node has return_to_handler().
-> Nothing translates that address, so the stack trace ends there:
+> However, when drm_sched_entity_select_rq() is called and all
+> schedulers in entity->sched_list have !sched->ready (for example when
+> amdgpu marks rings not ready during reset or teardown),
+> drm_sched_pick_best() returns NULL and drm_sched_entity_select_rq()
+> overwrites entity->rq with NULL. Immediately afterwards,
+> drm_sched_job_arm() dereferences entity->rq->sched unconditionally, and
+> drm_sched_entity_push_job(), drm_sched_entity_kill(),
+> drm_sched_entity_flush(), and drm_sched_entity_wakeup() likewise assume
+> entity->rq is non-NULL.
 > 
->   => rw_verify_area
->   => vfs_read
->   => return_to_handler
+> When drm_sched_pick_best() returns NULL, preserve the existing
+> entity->rq if entity->rq->sched is still in entity->sched_list.
+> Otherwise (for example after drm_sched_entity_modify_sched() replaces
+> entity->sched_list to restrict jobs to a subset of engines), fall back
+> to entity->sched_list[0]->sched_rq[entity->rq_priority] when sched_rq
+> is non-NULL, matching drm_sched_entity_init().
 > 
-> This happens when the kretprobe is registered before the function_graph
-> tracer or an fprobe exit handler is enabled for the same function. It
-> also happens in the other order when the function is reached by a tail
-> call from a traced function, like ksys_read(): the rethook node then
-> has the return_to_handler() of the caller.
-> 
-> Translate the address found in the rethook node with
-> ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
-> gives the rethook trampoline again. Do it in unwind_recover_rethook(),
-> so that the unwinding from pt_regs gets it, too.
-> 
-> Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> Fixes: 6d602e031103 ("drm/sched: move calling drm_sched_entity_select_rq")
+> Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
 > ---
-> v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
-> v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
+> Changes in v2:
+> - Handle the case where entity->rq->sched is no longer in
+>    entity->sched_list after drm_sched_entity_modify_sched() by falling
+>    back to entity->sched_list[0]->sched_rq[entity->rq_priority].
+> - Add Fixes: 6d602e031103 ("drm/sched: move calling
+>    drm_sched_entity_select_rq") for older stable trees.
+> - Drop the drm_sched_job_init() kernel-doc removal so the fix
+>    backports cleanly to stable kernels that still return -ENOENT.
 > 
-> QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
-> Found and written with the help of an AI coding assistant.
+>   drivers/gpu/drm/scheduler/sched_entity.c | 31 +++++++++++++++++++-----
+>   1 file changed, 25 insertions(+), 6 deletions(-)
 > 
->  arch/x86/include/asm/unwind.h | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
-> index 7cede4dc21f0..b12e1556085c 100644
-> --- a/arch/x86/include/asm/unwind.h
-> +++ b/arch/x86/include/asm/unwind.h
-> @@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
->  				     unsigned long addr, unsigned long *addr_p)
->  {
->  #ifdef CONFIG_RETHOOK
-> -	if (is_rethook_trampoline(addr))
-> -		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
-> +	/*
-> +	 * The rethook and the hook of ftrace_graph can sit on top of each
-> +	 * other in any order, and more than once after a tail call. Stop
-> +	 * after 10 rounds in case a lookup keeps giving the trampoline.
-> +	 */
-> +	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
-> +		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
->  					     &state->kr_cur);
-> +		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-> +					     addr, addr_p);
+> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+> index 03e68b410..de9e1e75f 100644
+> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+> @@ -595,14 +595,33 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+>   	}
+>   
+>   	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+> -	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+> -	if (rq != entity->rq) {
+> -		drm_sched_rq_remove_entity(entity->rq, entity);
+> -		entity->rq = rq;
+> +	if (!sched) {
+> +		bool in_list = false;
+> +		unsigned int i;
+> +
+> +		for (i = 0; i < entity->num_sched_list; ++i) {
+> +			if (entity->rq &&
+
+The logic is a bit difficult to follow, like why is entity->rq check in 
+the loop?
+
+But with a cleaned up implementation I think I like the general idea. 
+Basically, if we cannot change the run-queue from to a valid one, don't.
+
+The only net effect is a temporary submit to the old run-queue, if the 
+driver has the racing potential (and only amdgpu does).
+
+For example what if we simply did this instead of the revert:
+
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c 
+b/drivers/gpu/drm/scheduler/sched_entity.c
+index fd59844cb989..8bf4a9847b5b 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -630,7 +630,7 @@ void drm_sched_entity_select_rq(struct 
+drm_sched_entity *entity)
+                 sched = drm_sched_pick_best(entity->sched_list,
+                                             entity->num_sched_list);
+         rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+-       if (rq != entity->rq) {
++       if (rq && rq != entity->rq) {
+                 drm_sched_rq_remove_entity(entity->rq, entity);
+                 entity->rq = rq;
+         }
+
+Doesn't that eliminate all the problems with runtime sched.ready games?
+
+Sure it can end submitting a job to an unready scheduler, but it is a 
+transient. And lets say we revert 2df5efb45425 *and* add an additional 
+guard in drm_sched_entity_push_job() what do we do then? Drop the job 
+silently?
+
+Tvrtko
+
+> +			    entity->sched_list[i] == entity->rq->sched) {
+> +				in_list = true;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (!in_list && entity->num_sched_list &&
+> +		    entity->sched_list[0] && entity->sched_list[0]->sched_rq)
+> +			sched = entity->sched_list[0];
+>   	}
+>   
+> -	if (entity->num_sched_list == 1)
+> -		entity->sched_list = NULL;
+> +	if (sched) {
+> +		rq = sched->sched_rq[entity->rq_priority];
+> +		if (rq != entity->rq) {
+> +			drm_sched_rq_remove_entity(entity->rq, entity);
+> +			entity->rq = rq;
+> +		}
+> +
+> +		if (entity->num_sched_list == 1)
+> +			entity->sched_list = NULL;
 > +	}
->  #endif
->  	return addr;
->  }
+>   
+>   	spin_unlock(&entity->lock);
+>   }
 
-So what is the point of unwind_recover_ret_addr() at this point?
-
-And if the unwinder is supposed to handle all this, why is there a
-'naked' ftrace_graph_ret_addr() in dumpstack.c ?
-
-Thirdly, since this is all conditional on is_rethook_trampoline(), I
-find it very odd we need to go call ftrace_graph_ret_addr(), rather than
-rethook_find_ret_addr() doing it all.
-
-IOW, its a sodding mess, please clean up.
