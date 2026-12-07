@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654431;
-	b=dqh8oUYl2Y3GOiupLavt/BzXteKty9aAyrjfjzzoDr5GmBzERx44SRftvrDMOKVshDtb
-	 n+QVlreT3rCRMUmmfT8Yae0VreOxFsacP+HHf5KcGrhe4jylsHD83waoEv/Ru5UHC/ql8
-	 7T9AMd7s50qgBZYEaWjRV2r8QP1P22L3v0sD8uPQ3dwbVELhL2qAUEv1ks0dP2PtB+NiG
-	 a+Oeyl+8drniNifBuisZiYkI5376+pLP0HnXG07QczHykszK8khVbEXKRR8LDg5n/cSht
-	 EKAZO+4w3vTc75MbZeLPMqmrF0MhI6qY0bIXRpPAIdFvbgX1w3tjo1v1euM7hs0pSyw==
+	t=1796654443;
+	b=SzwcbWMjtCPn2piu4+NPqsAfk+/4G6YH594GDN3SLb7n0ZSX35kv40tKcDs/+t5dCSXE
+	 XIHx9KgJQFEn1qs4F66qPXmNhfMly7qhKM8/7P95jnXJO/9+9ecYLrurRoq3pmfrEENXq
+	 ncvDVFeZymneMZ3W0qhJiP7GpKlbNTRj+x2yM5RvWeAW37vBJHzNBZduHD7c38NmI07I8
+	 Kd/kvvjKUSIw7Z+MM+y4UrpI3/5L30CaJp8BxpyW5yAetVdpE/1LTKtbj9lHlStdy8HSK
+	 aK9rmA2AT5KBRuUCFipuYlOVPN79DJ8LodGEyobXfuGrczIGfvIDSmKenmDwqXhRaug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654443;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
-	b=j58FHW14k1k0Bv5vwV6L7veRsLO0HB2lPXTnxEqmE7WhlmsVxJ93lFHSSA4EaLl+P/9a
-	 NsE3rAvVAjW7TnrLTu8zzwi00I8bWmnj31xYxnxdzvWcTyCLYREkvDTC4NR7+J8WwSWDe
-	 tZPge8pFkXXpINrzO7V1DB1Ef4vU5UvQ6zXc7JSV5vUpXEk8EWH3LnBpzXoOJ/0wH4hT1
-	 RPVelRnRgD2UD6KcjtHXXETO0SMjpM23XIEc4Ic7nBEvA+RdzQEZtBEddF0RFI3aGOhhZ
-	 78XgvRh0DSN9UCcxwlsOxk0lCWphTuJHU+pmHW2z9fFlnzjanhHaSqW21iZyPyHdYgQ==
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+	b=aHxNgkJ6TB1nz/zyNDW/xngTdk9Ivzqh6UJ3U3MDK0SnuH2/Sw5idEb31ELBIU51O9Tt
+	 Lh8Hx0nype7VkiB4l7kHtAr0FWZnxlUkzYxrM6hQP6jR8dHqBi4JYkifwL1Y7dFSHfHBx
+	 TEQhMWwrhz00oKAok9Cm33wMxLe1m8/3yCIzgoRDSLHouwSXQyX3dWyQZP9+h1P97bcUC
+	 nUm0N5kI4ltak6A4pexWfwsw+ejs64k3Hl+Js8+NPS19Sf3B2+dvbQA1RjloJ13M1ZIeH
+	 pHfckiN7AaiCZHRshVi5OYO1U4i5fnKsg208EuKg7rTkyuQnsJceSbBzSrhf1UX6eHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cXuBsN6a;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g+esxEV7;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81F1606A324
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81F1606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D645606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D645606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cXuBsN6a
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b626b43b1dso1992286a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:40:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g+esxEV7
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce1535a5474so793808a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:40:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796654430; x=1797259230; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796654442; x=1797259242; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
-        b=cXuBsN6avnmD/BfarxK1FrgrxZF9eMSjnqq7EbZD0Hbw6Qkejytyiwn+ruhP9VLghO
-         vlM21v9IF0o3dqSzsaQ2wQqtHGCqJ78OpgGCND6h4RLUUe0GM+EtEs0Afu0qj7Nx6pMR
-         IpqhvU6/rrHYomImjuIyrKr3WM28PpzwByN4h8N4aaIWk1S+ALaIceqTYXBClEds4cAB
-         6QHMCNkbpx6hWBq9inyZN8tAgE53iWmoG6FM6HoYxhIEkXIGCK2XGeCkx0prwAfh0qXB
-         60MpU3UaV4iVWKbgKOavBax60mr7akASA44547tI6rReurK6Z5dhk01hxOEUtwPX+o2G
-         YHWA==
+        bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+        b=g+esxEV7sRslI95qi5riE++0rg7EvZV/Fn63ell3h60b1hpep1CrEi7YJ7JXBYYl/T
+         yadqKTM7CafNAyxOm3qPe6AKmP2RqHWuXQz9CICn8O0+fjTemtF6PK9OY/UVoEfmNFpw
+         6LvRtMOj5Iz5ivhK2dkXX7g1aZMV5tm2P037qpGCTYtmbPM8OfudOiBweRhK86lFvOoH
+         VR4DUYsWMARgIfvt+/PUMYIWhICIW5D6hNSdMIvJGYpTzmPKCVkLsflOrEWX4ennVK2X
+         HKnsaDz3etdIGU1PkA8SOjozd1PoJKVaVDnll4cQARxQ1X4iRX75VzCFJEy3upzQz/NS
+         qsiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654430; x=1797259230;
+        d=1e100.net; s=20260707; t=1796654442; x=1797259242;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
-        b=LWbG/R2idKYODjJ/oVxKDG9QcCDeWPmihXAGorWdZNy9pqVsDu3TSTZU44umusB382
-         weO4I/qNc570ymzM3JyqKeD9ZUTWgvHSBPabcshshStEGU85bkGCxnKjUUua8wDkRtXE
-         38J6Bocx3JvIa3JzR0QQ/OhZ+qrxKUzHy2rB66oZMN4vi6++fNWY2Gcmv0fcVmMmbAAR
-         3cSeMOYNGeqn5i/Rp7KMZHmD1zB4J2z4V1VRa2QkLeJ5NyVATO3gG6/scY7hfhtksFLK
-         rhopLHaOwPs1rn9NIJnQdiO2HY23B1a86rj0TBsbf4dor+aOMHnW0GRBE0q1QnAI5Zqx
-         fO+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGqSKAJkdoC8txkJV/JdqekKFtFl37eUJcwYe0lyHuqqXeaYsHznG9FrxMxL8ppyhZNbcRUMXDmq0WoGOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFd6KgaNuzIHHUsvn0DW+WbA2te81YzAjoPp0ZEFyWydKU3qn7n
-	RRWvfMIduaFRB0Ku7+dKABuyt/USY3I//EfRbK+WMtf7Apjn+gc5UXJXfzOLYnfqOecVKp4xkKl
-	xR72VqQ==
-X-Received: from pjqq8.prod.google.com ([2002:a17:90b:5848:b0:3b8:3a6a:1279])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d0d:b0:3a8:337d:228a
- with SMTP id 98e67ed59e1d1-3b5e05491d0mr6177241a91.6.1796654429788; Mon, 07
- Dec 2026 06:40:29 -0800 (PST)
-Date: Mon, 7 Dec 2026 06:40:28 -0800
-In-Reply-To: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
+        bh=u3Lg0Ji222gI+CkxwZR0QVnErUOybpJGYqj4C9Y2Cns=;
+        b=KNIT9rBDbeCqo56XbUjl6JhJTTd1fuMpmzvPcJzg19JwX5eyuEGxoNYBW4GU2RyVkT
+         teCoSQkCs7ti6B4l8JOqmyGRs3ChvIfhDpq4nVuFbmSdHvHE0I4bKcwTcbgQOAJoxm8g
+         S4q3//2ZAXG+e5AlRUc7Q8dAXKzVzv7AIm6b3fO4eY/K96+n20J0/8Y2PRhnUpWgWa9k
+         Ltm456qw97yleZElzch5zp+x7/YVfMdnoWMWnCCWz5w/g8gSU4HNQMQPyyUEqQsC9F+K
+         jD+g79oedJ15KVaH2g2MdI/uOiW6fCqSYCR4Wsxj+uMDNdMYieeGRp0TPwTzzPLSZV5Y
+         6Vbg==
+X-Forwarded-Encrypted: i=1; AL+hErFXr27QQCsugRk9qgv+AbRflQCjKcL+xGWGXxuv5rWBTR7FxcvrdW6akuV3sSpjRzmkXmqxkaKwPOy1Hvk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5SJZXwBXbXe55w/cP8Ngh2myGrnHuRY1UDis0GzGnOiRWc0wl
+	c9aDuyqplWZmKDxUia9eAIGcUoSJ/S2Xv1maeneAK3sEabq2TcSjTpuOqqeAYKgcNtgetUifFyk
+	GZFPgZ59dDDxHxLRQ5V3vJjBUvQ==
+X-Received: from pgcjt10-n2.prod.google.com ([2002:a05:6a02:8b0a:20b0:cd8:baff:81d8])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:9684:b0:417:df56:5b7c with SMTP id adf61e73a8af0-417df565c68mr3864505637.16.1796654442213;
+ Mon, 07 Dec 2026 06:40:42 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:40:35 +0000
+In-Reply-To: <axMgXKkaFfD7OKoG@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,61 +79,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
-Message-ID: <axbFXGqZ-88zqusH@seanjc-mac.roam.internal>
-Subject: Re: [syzbot] [kvm?] [kvm-x86?] WARNING in do_syscall_64 (2)
-From: Sean Christopherson <seanjc@google.com>
-To: syzbot <syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com>
-Cc: bp@alien8.de, dave.hansen@linux.intel.com, dwmw@amazon.co.uk, 
-	hpa@zytor.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	luto@kernel.org, mingo@redhat.com, pbonzini@redhat.com, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="us-ascii"
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <20261202001946.1226273-2-suseendranb@google.com> <axMgXKkaFfD7OKoG@chrisdown.name>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207144037.2079479-1-suseendranb@google.com>
+Subject: Re: [RFC PATCH 01/11] mm/cma: clamp multi-range search to 4G and
+ honor memblock flags
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Andy Lutomirski <luto@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Changyuan Lyu <changyuanl@google.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>, 
+	Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>, 
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026, syzbot wrote:
-> Hello,
-> 
-> syzbot found the following issue on:
-> 
-> HEAD commit:    9437ee8b6cf6 Merge tag 'net-7.4-rc5' of git://git.kernel.o..
-> git tree:       upstream
-> console+strace: https://syzkaller.appspot.com/x/log.txt?x=16ffeb4d580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=a8bb47198c4ead1
-> dashboard link: https://syzkaller.appspot.com/bug?extid=9163f51a35c2f0823135
-> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1285dbbe580000
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137ae2bd580000
-> 
-> Downloadable assets:
-> disk image: https://storage.googleapis.com/syzbot-assets/7b24e324ca74/disk-9437ee8b.raw.xz
-> vmlinux: https://storage.googleapis.com/syzbot-assets/3f8bb1e2fb2c/vmlinux-9437ee8b.xz
-> kernel image: https://storage.googleapis.com/syzbot-assets/88c2abc84445/bzImage-9437ee8b.xz
-> 
-> The issue was bisected by AI to:
-> 
-> commit bbe17c625d6843e9cdf14d81fbece1b0f0c3fb2f
-> Author: David Woodhouse <dwmw@amazon.co.uk>
-> Date:   Wed Jan 11 18:06:49 2023 +0000
-> 
->     KVM: x86/xen: Fix potential deadlock in kvm_xen_update_runstate_guest()
-> 
-> reasoning:      https://syzkaller.appspot.com/ai_job?id=3ddc3aaa-2303-45a1-9faf-ca70dfe8b870
-> 
-> AI-generated root cause summary:
-> In arch/x86/kvm/xen.c, kvm_xen_update_runstate_guest() pairs
-> local_irq_save(flags) and read_trylock(&gpc1->lock) when atomic is true, but
-> releases the lock with read_unlock_irqrestore(&gpc1->lock, flags) on all exit
-> paths. On CONFIG_PREEMPT_RT=y kernels, rwlock_t is a sleeping rwbase_rt lock
-> whose read_unlock_irqrestore() only calls rt_read_unlock() and does not call
-> local_irq_restore(flags), leaving hardware IRQs disabled.
+Hi Chris,
 
-The number of footguns provided by PREEMPT_RT is astonishing.
+Thanks for testing this, catching Mike's 4 GiB fix in mm-new, and
+carrying the pared-down flags fix in your series [1].
 
-This will be fixed by switching to srcu_read_(un)lock_atomic().  I have zero
-interest in taking/providing a minimal fix for XEN emulation on PREEMPT_RT.
+I'll drop this from v1 of the extmem series.
 
-https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
+[1] https://lore.kernel.org/all/d111263f759cdf0ecbe91347784ee3f862f798bd.1796592593.git.chris@chrisdown.name/
 
-> When triggered via ioctl(KVM_XEN_VCPU_SET_ATTR) with RUNSTATE_runnable, the
-> syscall reaches syscall_exit_to_user_mode_work() with IRQs still disabled,
-> triggering the warning.
+Thanks,
+Suseendran
