@@ -1,145 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611225;
-	b=tc1M0WqZZ6By4ivkqyoAZEvF7t58KouRfw/mQurV87F/qcTUTCad2nl/mLKdokuTUC5p
-	 nCuq++FgR/ZbJkWsV5R9Xd1qszuS/JhqAbK58Ef4q/WZcFg+qAK5kz7v54NjkM2zE4E4G
-	 U4Z36MyhFRqkta/p8XdXJ6EpqW9CB7UHilI9cQVx4KCFpk9dBLBO5Xlrf+BH3I54nNTrr
-	 vQl9nlqmO3qLpgherpOlCtjX/pL1DH7rFtFwkIkp2mpPc8HPUxe276GZJKkggEGZcle/9
-	 57ug16s0kdV/Jj5Dzj9lcx8tL7/8qIf3IJhNID0lOrMdI9bi4FU7GflZ/jfMXj+XLIw==
+	t=1796611233;
+	b=S2omdXBgGV+18brmXcXYSvwRr60r3RNedFmfDaCZmc8uqqX3hYrgwCUKdWsZjR+wiBc4
+	 OefJ7Mf1ixL4xoKnVtdzbJ2oLChcLozG59AScambQOG11jHfH5RAVXWCvrA/gWcvsAqfn
+	 jOjmqZFFcPSlP+xKpACZZNWvsiZ+sPGqxE/yAxy8JbocgrgO1WOW5GK2E2H0zBrZPnbdk
+	 Tz8ctVH0TkPI8JYuV9IYz0n799DOsz2V5Ii9sjV4c72irDiFnc8mQW1hQqp9B2HzdV95s
+	 h+NjokVGDDY+81f9cYP3WX/3GnDv4CKCAsD9myO/ln/+evWBr9JpbYnmlRdq5xbmO3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611225;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-	b=JQXMiDSv5mDy7CWwwhyE6yZkI+x/0Iir87+j0WhCHzNo3VIrfR9kZFyX0tISfzAin1j8
-	 aSC+OOapJXRMmTkLd+xfNTrrO8jLQ1a6HVflcsFr1VdUxkfDQJwSlv/k9QvTTrUUnya57
-	 5nt0ozeBN0h12GFRgl3Fh+UaZhdCXk7U4oCQaUzZb93Vj2RxdyAA+62Cc+SNfLhrYjwSr
-	 j0vD+DykA5u6impVOUI4QPJyC0FID9IkVpapgSbie229TUvC3zbfGLBSHyJp+MwsDtIa/
-	 HQuKNWswuAH32TR8HauKVnj81M7OvyM6yIKC75rAJKieaRaislnD3wqB2AMGR0Q/NPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611233;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hh5MCKymAT5GqHqGoI0Gj1SOeeBW8hBLUnYgZw3lTe4=;
+	b=GQZ8R8O+zwynZA32Cj27PwyQpcvcR50NnoqtdESW5f8qGfDZPcUvEpoBzc3R40ipDQAY
+	 cotjLgB/x1993M/W7v09b8+lSqDGhfNyWARyeLUDIfB10STWpfyJzM4aUt4BVQZ00r5PM
+	 SgloMew8J8sqn6Gi/U2qcltMaksvrML/ElGsCh9vgHdRraQdOtctNxES/5Y17+ONxGMEk
+	 Ay83omH5I08t+F0OHkPO/6Yf04lzZtG4ytgAhArXlu1qyGOXYheFnFAbMpgmWa8n4If7L
+	 8HST4KHz3Tve6xH2hV74Rbxn0sxg72FpBdsWddvKoT0vmB49MStNdSF+JgHf2/XIGrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=aTrwdyrT;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=mE8c8f25;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7944606A68A
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7944606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3347F606A33A;
+	Mon,  7 Dec 2026 02:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3347F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=aTrwdyrT
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387504e1934so3000895eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:40:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796611224; x=1797216024; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=aTrwdyrTt75JW4ZoM5fDowB/nI+rFHb1+Y4euBL0756l4KfMK2EumIBHBdUoOU+zV2
-         cy00aV1i6jZO8itBYs4avfOPLwjIYBDYZKCfKO6haWQL2rOGHnW1SUum+hFkICMW2K6x
-         lHmFqTVtCCVwN0YVXpkJtqylKfoEd3IRCbdIWXqOlcd4HwRmSINXDaOiRdd1lbUeFoDq
-         HScIyWPku1m0sTdTjORcAqwnas46FzBWGZdOb+rhqOTjzHXzHeiRyAMqJbOj2++mgRuY
-         1jdNQidPvdfojZvusw3tVWUGi7xbfyvVaC8Vgwbx6UuBxXYci7bDWNmPU3JrECEKUvfp
-         e6ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611224; x=1797216024;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
-        b=CJOxa8oNEBWI1z6EBYFHD4zq4+Fpt+LXDkEsnsZSG+RYLYUWqrQvXDuHzEvs9nBpoA
-         1yvSUobRdjkuRcbpDcPAJt4GCveVYVgGBcqR2oHct0dmqygrM3LubzdItWwVojrmYRJt
-         Gviq/j0Q1ELYAZuH66M/oSq3F5IANJHqzCqAHrfZBfQiUAFdelrWxQDzqvmIE7gtsRSr
-         F49lEqZzU3SmKd9zN7tC7N+UdhyYa49fYqSsizj9KgyQQ+mF4nDbVyaWyrj7coG8mH+7
-         2wqGynJMImhszWcSCIbvq1HFLah3kRxC4ji70WE+2uxSyCbEznWRK6d04CNaovnuSvH+
-         VFow==
-X-Forwarded-Encrypted: i=1; AL+hErHrG0CkKRoeb5ZIxyxH0zPL1Q8QeEKs+RU3VP0pSfNCCUkCMGZ5mHzNRVsOHw6Gmkwn26k4LODmwxs03ck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8rCvJwcF0GzgXo1todrtI1ESDTPjROPRKt8nP1bjCeXA/+REp
-	x5/epSYN1U65dzTUFexIqG1JFjtsxhW9mJXH4kbBvfZz1gCDMUbFXG+Z7uTMHSR+bqA=
-X-Gm-Gg: AZFdTZfh+8QpPM4vbA29XJQtptnQde8noPJS6orKmQGjtZmBG7cfLfBL22arbiARk6g
-	qLDb8o7joUOIpV1sb9cDM3tOKKEv22x57smRl4Zti+6f8N2FISM2lYiCAV1pq6LreN1N2qPE6Xu
-	gOS4XBKJlVyhQvWY8eJANEGS66dFoSr4VJvQrTwraXR7GPjn35TzBUV6N9bF+tEWJBwt/Ib6LCR
-	CqreXEp4kTxWN3Y0bbnUJlJO+ashtJj/mVYJMlVACuejSRTBi5j/A17dU7Uvwu/QVNz1DsD2TUk
-	DovEbVExjy930KkFVr6ZUXzZyX7rmPDCco5H1JnthtrU4OnWCrYHqzNKkKg4yn3uxVFGsnEjlmF
-	VGdqdYnjCtwscuNDMk2diL82YLXSoor8rFspuzbdjm6O5iM4gPTjX9yC4VAZdjn2i7sNt9Pb63Y
-	5vSCk49qteo32YuP8DChP4J/t7PRZXV+TNS9qkV4hL4+Os9e/cMQFqmpGXI7NLnLsMFRBQJfeeo
-	hGQMomVCcHJxzHowgjUHQiqs9QHfmJSuYqeDx1x7lw49NJsv/PP1GtJ41S9/N7nvVwL/jjeuLuv
-	scPSDtmYb5yoYPV1Yx54gEW4+ku8btKEPBTxNtqAd20oG+oSVUeT5sN6nUAzoM4+x/i5pw==
-X-Received: by 2002:a05:7301:705:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38751fbfe04mr9697732eec.3.1796611223640;
-        Sun, 06 Dec 2026 18:40:23 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.245])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.40.06
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:40:23 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v13 10/10] riscv: select HAVE_CMPXCHG_LOCAL
-Date: Mon,  7 Dec 2026 10:35:53 +0800
-Message-Id: <20261207023553.4591-11-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261207023553.4591-1-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=mE8c8f25
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=hh5MCKymAT5GqHqGoI0Gj1SOeeBW8hBLUnYgZw3lTe4=; 
+	b=mE8c8f25GqLN60I6k6OpnBTJpKLGK0vn3C6GKMOBl5SPmqd6hmPEM/K1qymcHHYYWtbqAm2iHKD
+	LXdNnLxJZK5QTzPyf7ysg5weyKj5cpqPRK7J7MCF5P1zZB3PV1KW3GYl6lzfbIF5me+WaJmsPihnQ
+	0CrKjZ/rEL/57zOODzGCTwPJQ89ZAP168mup9DHUAEDtmLjWlFuxCFzVkm2eFNncJoUeDE7nVXHs+
+	YAlPZXqTGDTEZMCI3ehy5okUTd+bAPOzt9ITQoYRmaxlNheuTVsxAPXW7W8J3//5Bg4WK3AnTltO5
+	cHmlmhnsk8A6R9eUzCXmBdkCQDYCGa3Rvs+A==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xaOeP-000000067xy-3Qw7;
+	Mon, 07 Dec 2026 10:40:26 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:40:25 +0800
+Date: Mon, 7 Dec 2026 10:40:25 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: dh - fix missing DH public key validation on
+ non-FIPS kernels
+Message-ID: <axYcmckH3GCilaly@gondor.apana.org.au>
+References: <20261125231954.1857828-1-rc4d5a@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,45 +66,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125231954.1857828-1-rc4d5a@protonmail.com>
 
-Select HAVE_CMPXCHG_LOCAL so mm/vmstat.c and lib/percpu_counter.c can use
-this_cpu_try_cmpxchg() for local counter updates instead of masking
-local interrupts.
+On Wed, Nov 25, 2026 at 11:20:13PM +0000, Ryan Prinz wrote:
+> dh_is_pubkey_valid() returns 0 immediately when fips_enabled is
+> false, so on a non-FIPS kernel dh_compute_value() never checks the
+> peer's public value at all before using it to derive the shared
+> secret.
+> 
+> That gating was added in the Fixes: commit because the function's
+> own range check (2 <= y <= p - 2) used to take a shortcut: it tested
+> y < p instead of y < p - 1, relying on the y^q mod p test further
+> down to reject y == p - 1. That test only runs in FIPS mode, so the
+> range check alone wasn't safe to run unconditionally, and gating the
+> whole function was the simplest way to keep the two consistent.
+> 
+> drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
+> in-band DH-HMAC-CHAP authentication, used by both
+> drivers/nvme/host/auth.c and drivers/nvme/target/auth.c. Forcing the
+> derived session key Ks to a known value lets an attacker who holds a
+> handshake transcript perform an offline brute-force attack against
+> the pre-shared key, which is what the DH exchange is documented to
+> protect against on top of plain CHAP. With bidirectional
+> authentication enabled, an attacker can obtain a transcript by
+> connecting to the target directly and requesting it without valid
+> credentials, exposing the target's authentication key
+> (dhchap_ctrl_secret).
+> 
+> Fixed by computing p - 2 directly and checking against that instead
+> of the y < p shortcut, so the range check is a complete partial
+> validation (SP800-56A section 5.6.2.3.2) on its own and can run
+> before the FIPS gate rather than behind it. The y^q mod p check
+> (SP800-56A section 5.6.2.3.1's additional step for safe-prime groups)
+> is unchanged and stays FIPS-only.
+> 
+> Fixes: f66a211e8c5d ("crypto: dh - Make public key test FIPS-only")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> ---
+> Verified by building crypto/dh.o directly, confirming it compiles
+> cleanly with no new warnings or errors.
+> 
+> Also verified step 1 itself under AddressSanitizer/UBSan outside the
+> kernel, by building lib/crypto/mpi/'s arithmetic files standalone and
+> running the new code against mpi_sub_ui()/mpi_cmp_ui()/mpi_cmp().
+> Using p and b_public from crypto/testmgr.h's dh_tv_template[], y = 0,
+> 1, 2, p-2, p-1, p, and p+1 all produced the expected accept/reject
+> result.
+> 
+> AI Disclosure: An AI assistant was used to assist with the
+> analysis and testing. I have verified the vulnerability, the fix, and
+> the test results myself and take responsibility for this contribution,
+> per Documentation/process/coding-assistants.rst.
+> 
+>  crypto/dh.c | 40 +++++++++++++++++++++++++---------------
+>  1 file changed, 25 insertions(+), 15 deletions(-)
 
-Suggested-by: Davidlohr Bueso <dave@stgolabs.net>
-Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/features/locking/cmpxchg-local/arch-support.txt | 2 +-
- arch/riscv/Kconfig                                            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-index 127e8159adaa6..c9811fb5ddfd4 100644
---- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
-+++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-@@ -20,7 +20,7 @@
-     |    openrisc: | TODO |
-     |      parisc: | TODO |
-     |     powerpc: | TODO |
--    |       riscv: | TODO |
-+    |       riscv: |  ok  |
-     |        s390: |  ok  |
-     |          sh: | TODO |
-     |       sparc: | TODO |
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff3316..11cbc682bd628 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -163,6 +163,7 @@ config RISCV
- 	select HAVE_ARCH_VMAP_STACK if MMU && 64BIT
- 	select HAVE_ASM_MODVERSIONS
- 	select HAVE_BUILDTIME_MCOUNT_SORT
-+	select HAVE_CMPXCHG_LOCAL
- 	select HAVE_CONTEXT_TRACKING_USER
- 	select HAVE_DEBUG_KMEMLEAK
- 	select HAVE_DMA_CONTIGUOUS if MMU
+Patch applied.  Thanks.
 -- 
-2.39.5
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
