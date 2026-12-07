@@ -1,93 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646927;
-	b=4S4VvL0LvfS4oS2PXpLDCRmDENm1xbGiv3fHrC6Pi4twa3TLNheWWbeeNDGKIbTmrd+/
-	 loQqab6DIccv2ZZcIc3IUancOrWrm5JiC5Llm+4dmSqd8pK3u2PQ5rW5cIfYZ7VUrmj4f
-	 gLxfGNfSaOlSBycFG0dNEt6uIRarZm712bk/eGZObgw/G4jLWjOX99jazWRwFMB0buwdj
-	 R6xNvRgQDJFuCwDsCdnHHxOYWnBzdAqDhYaq3xEnJzNbxXGJztFvhVRLOLzYePGcgBYf/
-	 e1NHiVI7TTMtEfvlhKTQk54Y2KP4hUg/tdjk6uJ+9uaahU1z+Vf/ICCGxuzhY80nymw==
+	t=1796646978;
+	b=euuorgm8s8PUlhlIztSnqCW96ObO5hZ2/LMnFpK4zbc93FYeb2EPc7F1EwFRcmxGa8Eq
+	 rnehNA703rdJktVc537xlQaXrj/D+96QAKr9ryEoFiWH3hijsxvjloREv63M94Ie3MOPz
+	 GTPxcWzjLd9dvlHPqmlMSc4bUy6nwddUrXpU6MlOJVd3+ZzaMGKuUTm1H2uCg4Vqh4Oh3
+	 ipnRCYwkzzfQ2fOFXfqvc0SrsUofn+9ej+wFYYLBP/rmQq2fPAhUzuRqzFfdR8RVs51SR
+	 13KYHmORYPtvhGS42Buqt4dCSVJ8PYfT7OCte7EvsfPaAwEk2DTayKKSkPeSpaqXokw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646927;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=O35N3vumZweXNJhuj68R1nlyU8GnH+2TWu0RCqQdays=;
-	b=M+tNoOerjLCpmOA+z8AchMsoWmTUIIUrp8bnuj5Y0Bqu8C7CHdq2b6qJv64iygoZuM8E
-	 yzu662/0VscVvrYKgPgktjPeXpi4MEC/OV4IR3i9Q+hCxSghAFEy1oBu2/umh5eFoziTl
-	 x18C97gavRfbuCyJD8A5SonNJCb806k2EynCSsuJs+yVwAUSNoDBsY3eg1lTAvokX0Niq
-	 IJib8e9p100lZsynWyEHiZMqoiQyPLtSjci7wDYsNorSNqbDou3Bo3d4hTmxkNN694Sqa
-	 sV9xheQGYHlZxKMm6o7RTtbAxeixcL3EUrY75lIYqhKVy7v/jXd3jHkpXaS8id2IDGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646978;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4lnB1qW9RWUPuFs7B/WlCmE/jCIhZyoDA8R7ub2en/k=;
+	b=c/AnKJ0VuUMmsOUtIqS/w6EL2klKwRpmNEy9Acvnbz3Hm7IKVpzblZmTOfih+P8aYOcG
+	 cPdkh6btNXKmKPwB8+FghWOxF6Bb11QoU7GwBtLskn//xSEzm+3OUJ37eCL+sc/Kd+ahd
+	 cH90cFgqGeAlWLU5I1EIZAjOsSNQUK5udUzQHStN0y0DZOS4ybExdVxvZwbLqtuQH459f
+	 4yGSrLDVRheyTqp640MreEz1Uuxvl8KA4YIqRiTynPe8c83Kckmzz4jYEpSdybRaRvFWk
+	 lGue/pALXh/pFSOij0ymda2nA2h4UKPNYFm/Alo1Ex0Vj9EzvW7190PO1CrjurY1z3Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUwLSiQ8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=NL2lLBvv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.32
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013032.outbound.protection.outlook.com [40.107.159.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674EB606A31D;
-	Mon,  7 Dec 2026 12:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF7CF606A32D;
+	Mon,  7 Dec 2026 12:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF7CF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUwLSiQ8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646927;
-	b=QCzvNZnjOpL5JktATZhlf1xm1F3J6OSX4A4PIcx9Jqqpwo0jqo61dE3BU6VFx+1ipxKS
-	 ajEUZcdnXtnx9NxUI4ZXAM4SoMGOrHf3aGoixb6xXQpcaITDbZxEskOV8LLOLcb2oUqO6
-	 a+V6LuxuLAWPwzzG/KXtWUDTbsxTEi81FsHW0fDSLYra03T27Yl/jN/E3Pplj27aavJHi
-	 0D3z4FM4AhIa4vcjxsL96zP+M+PBDBkCBCYC78jXitO+VLTI8F0mz3Vu8SBh84/OwmeoM
-	 EaA0lFYRwl9eHxKuGRNkb86w9Q8IIcjd/1JsvSrtv5z4nNFSiVwg6006mNLvcd0X2OA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646927;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=O35N3vumZweXNJhuj68R1nlyU8GnH+2TWu0RCqQdays=;
-	b=bXUCgo59/IDgL/ZO89xiJyboHgvxrzX4FwBot5Ccxzg2tMFHJfGLHmcY+pu+pNAccCVz
-	 +fa2UtqfPv9VXVKNKpde/G0IHeWtNQHPiwmBoIxevS6MM/6c8tFU+Uqm/IMzRYC0gHGIo
-	 ZJRkYcKM5736a2z4aWAoAKXEOxwYHcpX6hnRz7RJIibD4IiFpKbmPc1/Bhd4EXItnj8yS
-	 4KSGbtUuJ9zF2ABObKRs8tl//B1CezWs9Do+Pzie7BC2M82BnzjR4DkoVcp32MowMsl2u
-	 2duiUe8538EX0/rEhYd8enthy2UAgyFHSnV8oBhZaWd+yc6cYP2Lo1UmKpK2lraZBYw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B88E1F00A2D;
-	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646927;
-	bh=O35N3vumZweXNJhuj68R1nlyU8GnH+2TWu0RCqQdays=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=ZUwLSiQ8nNersklwDZR730xWnOEDA0vwd/M10A5R/8LYDQK5BsXpGHZlG+CRJPo2b
-	 x1YR+OAXhKyU3jIhbxqR4oOkn5DIzcebKGxsFcUdaUZRBUSFmO/nbOa9uaS61zCItD
-	 gWa8lWmeJ5/gSP0zfOb/4gAIMypzpqqNnV4ojfk0/MCk9QkPxF1x6NrEwtbCvkd50n
-	 4c2PBNbdOXsbbPD8dXj/twGg8RElPF1Nw8XqxGp6/jNIgGmRH8+ZRBicZ/c6FqFiZM
-	 ijjuGwj+vEzCXmqCEj6VqwLmmZMyI3sZhGE/p4icmPxeDj0GDCYe0K7/DZKnA88wr+
-	 WYAvswPXqXQyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2EFAB50CE7;
-	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v2 1/2] drm/virtio: fix teardown ordering of workqueues and
- device reset
-Date: Mon, 07 Dec 2026 20:35:20 +0800
-Message-ID: <20261207123519.523-2-luob87709@gmail.com>
-In-Reply-To: <20261207123519.523-1-luob87709@gmail.com>
-References: <20261207123519.523-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=NL2lLBvv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GyqbGbuTu6NczLgaEV8qYSFk9i1lN9/3+4Xh2jEC+ycJ4Npn1vs+dmQKf0ukk58BWpsUx0PNo7icOxquZ56EePLcThZn7UNlcuQlNLEYpNtE7VX8xXi+ZQPPi+LKZpbBnF3UNpYwKTOjXU1i5yptHIGBs2AjlZipLZ25RbOb1G1Ui/6CoK6gTz7Uyjr1rPRuu8fkp0gs6qaqO8kCp5Vj4ZwIeNt+sizc8KQbMu8KNv5rj95TzBOQQgGf6l5TBTTAndqTje0fkQzTAltvsDxVNYvBjEx4m6u53roRDC5Kxy0Xf9y0jy+31RnpAZzgbpWbQTxJ7Ysg1d8YrUE44tdsVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4lnB1qW9RWUPuFs7B/WlCmE/jCIhZyoDA8R7ub2en/k=;
+ b=EtsTcmJvTjqKWjkgBLOxJVqd0ddbF7XTXuGiohFWZ/kszHz/3vp8VyzrgtiS2I/UPEOGx29BstOOhJ1cD/d8MAsMCFY7oOi/PhjPqVZpK8hYolSWo+L1y1NykimJQPsJL+hGK1HyKFLcYPtLbDOHshSw0yDUvOfR2kyBnBQRIHD5EHe/D/iTzdIaZesSSTYFmEw/7516/bDqlIGp3nQLyrCBozyAGwbbLC2U+6cjdaN57lUSvjyXxl2MbZ0iaz++tklX27IL3T2uzUGrGu+QM6qkqPtQFyd5IVPa7OU9ejVoT1/Z4xMzekYywUZ4iXl+oXTzzaZAQwVayRFGC+KOJA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4lnB1qW9RWUPuFs7B/WlCmE/jCIhZyoDA8R7ub2en/k=;
+ b=NL2lLBvvEmLtr7a1GCbiSyjDu1QpzothfY6DS/loLffkGF+yuIi+kkUWK0Ck1Rz0/nSfZML6DfKR6bfCFAyG1Kc1kSFigOIo0EoeXHoaBO8aroqHPpfOASo6pyt79df9+kiW4ig/GQAoihALEt6cvdRX+J/WemXYeC0VpEbdrKwQsE91uh3pQ2JSVJTS4B/A0O6MpiYatJ+HDC4AXFyLQsDHo1nZZxxD1qYOudf55HW9/m1ukvemH1D9Ce3GsiUJU+VspsA7LaHwwyfULS26oHNfeF5QTeJ+Jhbhp4QkSU8+HjMcFNrWypN5OYcrDbSkGJSrflh7adSjEZh9IQmiJw==
+Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5b6::22)
+ by DU0PR10MB6276.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
+ 12:36:14 +0000
+Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::9126:d21d:31c4:1b9f]) by AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::9126:d21d:31c4:1b9f%3]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
+ 12:36:14 +0000
+From: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
+To: "diogo.ivo@bootlin.com" <diogo.ivo@bootlin.com>
+CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-watchdog@vger.kernel.org" <linux-watchdog@vger.kernel.org>,
+	"linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>
+Subject: Re: [PATCH 1/3] watchdog: omap: Remove duplicate start() with
+ early_init
+Thread-Topic: [PATCH 1/3] watchdog: omap: Remove duplicate start() with
+ early_init
+Thread-Index: AQHdhkeLXt1VsSw6LU6xJ2Yvu7xSWg==
+Date: Mon, 7 Dec 2026 12:36:14 +0000
+Message-ID: <0b4e114ed46167d81d05adcf9f10329eda043cd3.camel@siemens.com>
+References: <20260911-omap4-wdt_boot-v1-0-637d778a4a1e@bootlin.com>
+	 <20260911-omap4-wdt_boot-v1-1-637d778a4a1e@bootlin.com>
+In-Reply-To: <20260911-omap4-wdt_boot-v1-1-637d778a4a1e@bootlin.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.60.2 (3.60.2-3.1.fc44) 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+x-ms-traffictypediagnostic: AS8PR10MB6867:EE_|DU0PR10MB6276:EE_
+x-ms-publictraffictype: Email
+client-request-id: 54bd3943-839b-4e00-bfed-3026e674e643
+request-id: 26df210c-63a1-4ff8-64f8-08df545eaea7
+x-ms-office365-filtering-correlation-id: 26df210c-63a1-4ff8-64f8-08df545eaea7
+x-ms-exchange-atpmessageproperties: SA
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|55112099003|38070700021|10067099003|56012099006|261102123227099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261009223027099003|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ d+9cXe0TbTTr7RFkOZ/UCIeWgeko5Z17ViwaNFUKVuzN+3IOS2iVh/w+qFZY9RDoBOQRws6wX1thX/0DqeYxthtOupOyOEVNs0WjIEW4WJwlCs60MwC0RJooBeThJ7SNwgpfSdj8UZCKcodLshSMzaCnyETnbXe1GTVtvH30k8u68UjrOUCPZ3wTAUiD2CEXP11myCP4hTZ9CsIQua42DQYqokmPlLFCxT0xx9p7WM4OrevhPTVdiiNxUQidGmUGODTxWBz3BXlQvb4sfJS7aQvCjDJ50qtWBLej5G+7hQFb0VdZIKj8bSCNfSusKjB9Np5pytqyFIsZEWb/6dHNH6xhXha/ttwNowIjVodmTzg5+1+1B1m+sa6beFKQBd/7i992XUXZbrceb402lkNIBzHW3dWQFVOOKdNSIrksYNYdowstDwB3W0Rd/AhA+DbAy+w8KKQMXDeeaHilqgYSO0SQn5BKU/h5U/xwT9lDFzD/l7KNxhkV7gljh98Ob6EO76Km9DMbEn4ANZ5zwnJwa3hZBO/5xLfJpvLK6PCqh5Y97iK9G5MvATT+oQ7gSgWoB67uQnHPWo3f+7h85vbHnhEh8mTjkuThGB+AFJ7CbEA2VC+1tsRNFvsO2FrQo5YXnjXPeRYtznbz1fF0e7LLcKaaLNUInzUMLx0r+64Vqkw=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(55112099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?Unk5RWZzQ1NnNXI0VkFmUnhFRCtZcEp1ZFNsYm1vVEpyS0l6UXB1ZnZ0NFIr?=
+ =?utf-8?B?ZWlWSVBTL1k1OC81UWZVc2IwakRkdmpNbjltL3BuMDA1alJZQTdNK3lWR0cx?=
+ =?utf-8?B?Q21yM2UxOHZ1VGNTRGl5MFV1bVozbWpnVHlteTNRMmlZWFVhTUM1d1JRc0kz?=
+ =?utf-8?B?d2ZvR0lvbkFPUG5XK2dhVDF3dzJYc1FtaGlSQVZlWmZDd09yV1lYMHh5SGJq?=
+ =?utf-8?B?WlV0eUJrZzk2RWh1UE1JU1lzSDR6QjRBd0xRR29YWlNXS3Mrbmd4WlhXNTRv?=
+ =?utf-8?B?Wms3a0RtdE1iUFpLNjJ2ZkdCdWNPL1UyOTVwV2RNZ1NyY0lSbHNNV1Q0RE1j?=
+ =?utf-8?B?eTJ4b1ZqSTZoUWV6WjRtRGxNTkNrcE9jR0pvYjFpaSt2c01KTW4xWFNaZnhk?=
+ =?utf-8?B?VHd2QWxtYlVSL2RvaFhaSDlxM2F6VE1jVzFIYjNoTXlPTENibTNmcE5jUXZt?=
+ =?utf-8?B?am4vcFBPSldrMThQZnBpeVd4YVdrQmZ6LzNFNUk1UXE3cEJydjFFNytNTm03?=
+ =?utf-8?B?YmlyNWpCN24rMkRhMFVZOHZDZ0JOYlNOM1hWa1VUUW85VWY1eDU5VEZwQW5o?=
+ =?utf-8?B?cnNRWXFyNmwrNUlQU0dsMmxHY294NTNDdlZRbUwxSjh4aE9odFo1MTF2azd0?=
+ =?utf-8?B?OUgxMVBaZ0cvS28xQ052bXNiaU1BYzMzU0N6RHc3TnJjcUxqVFNVWm44Sm1T?=
+ =?utf-8?B?QnpQMG84N2loUmNqS2xYTEZtalRuS3dFd0IwVkIySGJGQUxVWDBwakdQQkds?=
+ =?utf-8?B?K1l3K2d2dHd5bUxPc3FHVmFvUHhHMXBpSjFNK3UyYlFrLy9tZFBlMEJlcWlp?=
+ =?utf-8?B?UnBLVGp1Tjk1dDVDUG5ncDAzQStkb0pTbThCSWZiVW4ySHpxMFY3bndZbGxX?=
+ =?utf-8?B?NUpCUDVPZFFIRFFzZ01VYkNYRURlUy96NUVYbXREL2R2cXVDNHVKNXFhNWJH?=
+ =?utf-8?B?L0I0ZHN6MjJSRUNqQXBvZGNXTzhrQXB0VE9NelBCZjdvejFlODFMT1RMZUlx?=
+ =?utf-8?B?OWFKU0NGSVo5emZOSTl0bjNVVEM0SDZ6ekk0ZnMvalorWCtPVGpNZ3FTK2Nv?=
+ =?utf-8?B?N09xaVFPa01zMktjTlpXamRGRHgxMTlBWmFHQ0VTODgxalJwTU5EWDNOQjd2?=
+ =?utf-8?B?UXJwbXdqQXd3OTJJNTBGSG9kK2d1bTJXN1hmekdOdVUzOHQ4c2FaNXZEMXJz?=
+ =?utf-8?B?Q3dhV0hnN3BKZEcvMjg3NzhENkRBNnFISXJrUVpOdXE2ZTl2eERYeGoxdGZE?=
+ =?utf-8?B?R1Fqa3I2M0JsL1lzUzJqZ3ZzdkRpc2dYOFVIcDNXVEYzZlozNW9FWU12SWIv?=
+ =?utf-8?B?b1BCenJGWGhzWTI2b0h5amFpTW5ZT09xNUZoY3pwaU5JNnVYZ3V0cytRUVlp?=
+ =?utf-8?B?RVF1aHBScy9iWVdNMml3bWRyQnVYYkx4STJvUEVtNEtCc1JrejRPSU54N3pW?=
+ =?utf-8?B?RGFpeUtXaTJPeVAzbzVRd2VKSUR1RVIrN250L0lFaEMyMG1DME5RUitpdjU3?=
+ =?utf-8?B?WmNZTzJpbVNyc1N1NkUwU1oycjF5RjJxQ1NDa0JFQnBuZjVHYzJoYllFT3RI?=
+ =?utf-8?B?dnJKZ1llRXVzREt6TkJJb3hVQ3ZDckpYdmZqY25CZnpJMEdqRjhpMWs1ZWNx?=
+ =?utf-8?B?SEV4aTB2RittV3pCV1paSXBmdGF1SDZ5VVVMMUlpbTdPYVAxWlhhdXRrczVD?=
+ =?utf-8?B?MVdtS3BKSWJHTEx3Y1JrckZhdVVXYk5BY0dSdndETi81T1YrQUNGY3Y2UnhY?=
+ =?utf-8?B?MFpBaTB2eTczcFNTenBlc1ZHS0craXVQMFZxMm5lOTVjdmdXR1htQzhwbWgx?=
+ =?utf-8?B?NmJWdW9lQVVXRnozbkRUeG0xSXlTRDZRbCtwZWZycUl4SXcxYnVMekRFa1F3?=
+ =?utf-8?B?bTVmaUg1TlpBUTNkWFVCcDkrZ2N0bnplMU1FVEpVd0lsRVhtMjFEeUZVUmp4?=
+ =?utf-8?B?VmRYZkcySjY4bU5sYXp3L1h2QXBSSFJZa1BrdjkzMVNnazRVMExuWFhYMG9U?=
+ =?utf-8?B?YW5uUmR5NHg1ckxkS1M5ZDVscW5ZTDBDMFkxbmthU1Z6OWw4Y29JZFBFMk9O?=
+ =?utf-8?B?aG5zbytVUGxxamx2cTFIRklDM091UWsyMjMxeE1mYmFFdStCcTZZQlZsRFhS?=
+ =?utf-8?B?VXZlYVRSRkxid2RhdTY1MEpxUFl3OTRVZ1ZKNmgrRGE0RVIwVHJZL2NIN0Ny?=
+ =?utf-8?B?Q0thSDBWVGxCTmVuK2ZtYVlRK0UwZXdPT0NycHo2MmJjUkw3c1JsaGpESVBQ?=
+ =?utf-8?B?cmVyc2k4ZE44Y0lNZ1RvbG1BV2tpVmhNV2w0TUhxVm13TlEyTnIyYTBqTUw2?=
+ =?utf-8?B?TkQ0L1duVlZmanF6NEJibUFMcGdWNjIyQTNORktGOVFPcWJXWlpyd1ZsUWcy?=
+ =?utf-8?Q?7zmazHdSBidREa4I=3D?=
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-ID: <4D7864890DC61D45A7AE5F6AAF45F06C@EURPRD10.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,231 +161,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646919; l=8696;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=gXVY97OU05NS/lQT8eM95afXLtrVy1weQpLgFt2DDZ4=;
- b=+5DfsMv+oBLWHXMNpukPyN0kgXgMrdOOn9vKmYX1lcnEUNM5sBEirdisJZE2GsWz7Gs2wcmpX
- qrzZ3Vdzok8CRIFlba9kauyvpUuk6lk6ngkKzJS/HuZJ4Y8BsLN6kds
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26df210c-63a1-4ff8-64f8-08df545eaea7
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 12:36:14.3559
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: EjwQngHT+3cD6Pr6qBgKxK5Uo2/1PkwRsDnZWBlXimsdH6bzykBbY54FZx9avCvFyug8c6Q5oiPD9jmEaXQh3hpf8RUk7K2aSMsteFG2pS4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB6276
 
-From: Bin Luo <luob87709@gmail.com>
-
-In virtio_gpu_deinit(), obj_free_work, ctrlq.dequeue_work,
-cursorq.dequeue_work, and config_changed_work are flushed before
-virtio_reset_device() disables device interrupts.  While the device is
-still active, completion interrupts can re-queue ctrlq/cursorq dequeue
-workers after flush_work() returns, allowing
-virtio_gpu_dequeue_ctrl_func() to access vgdev->ctrlq.vq after
-del_vqs() has freed it:
-
-  BUG: KASAN: slab-use-after-free in virtqueue_disable_cb+0x218/0x260
-  Read of size 4 at addr ffff888006f4c648 by task kworker/3:1/54
-  Workqueue: events virtio_gpu_dequeue_ctrl_func
-  Call Trace:
-   virtqueue_disable_cb+0x218/0x260
-   virtio_gpu_dequeue_ctrl_func+0xc6/0xa80
-   process_one_work+0x8cf/0x19c0
-
-  Freed by task 66:
-   kfree+0x308/0x530
-   vp_del_vq.isra.0+0x4d/0x170
-   vp_del_vqs+0x1a8/0x980
-   virtio_gpu_deinit+0x108/0x150
-   virtio_gpu_remove+0x145/0x190
-
-In addition, virtio_gpu_deinit() flushes obj_free_work before
-ctrlq.dequeue_work, even though virtio_gpu_dequeue_ctrl_func()
-schedules obj_free_work via virtio_gpu_array_put_free_delayed().  As a
-result, obj_free_work can still run after virtio_gpu_deinit() calls
-mutex_destroy(&vgdev->obj_restore_lock) or after drm_dev_put() frees
-vgdev:
-
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xce4/0x24d0
-  Workqueue: events virtio_gpu_array_put_free_work
-  Call Trace:
-   virtio_gpu_free_object+0xbd/0x1d0
-   virtio_gpu_array_put_free.part.0+0xd6/0x130
-   virtio_gpu_array_put_free_work+0x106/0x1e0
-
-Similarly, calling mutex_destroy(&vgdev->obj_restore_lock) in
-virtio_gpu_deinit() destroys the mutex while open DRM file descriptors
-can still hold GEM objects; closing the file descriptor later invokes
-virtio_gpu_free_object(), which locks vgdev->obj_restore_lock and calls
-virtio_gpu_notify().
-
-Fix these teardown hazards by:
-- Permanently stopping config_changed_work with disable_work_sync()
-  before virtio_reset_device() in virtio_gpu_deinit() and
-  virtio_gpu_init()'s err_reset_device path (avoiding a 5-second
-  resp_wq stall and post-reset config space accesses), then resetting
-  the device before stopping ctrlq.dequeue_work and
-  cursorq.dequeue_work with disable_work_sync() and flushing
-  obj_free_work before virtio_gpu_reclaim_vbufs() and del_vqs().
-- In virtgpu_freeze(), flushing ctrlq.dequeue_work and obj_free_work
-  and draining ctrlq/cursorq before virtio_reset_device() (so
-  obj_free_work never submits detach/unref commands or waits on fences
-  against a reset device), then cancelling config_changed_work before
-  reset and cancelling ctrlq/cursorq dequeue workers after reset before
-  del_vqs().
-- Managing vgdev->obj_restore_lock with drmm_mutex_init() so it lives
-  until final DRM device release, and guarding virtio_gpu_notify() with
-  drm_dev_enter()/drm_dev_exit() while clearing pending_commands before
-  del_vqs().
-
-Reproduced on v7.4-rc4 in QEMU KVM with virtio-gpu-pci under concurrent
-TRANSFER_TO_HOST_2D traffic and PCI driver unbind/bind with KASAN,
-Lockdep, and DEBUG_OBJECTS enabled, and verified clean across headless,
-KMS/fbdev, and late-fd-close-after-unbind regression runs.
-
-Fixes: edde9fc58e26 ("drm/virtio: Add missing virtqueue reset")
-Fixes: f0c6cef7e717 ("drm/virtio: add worker for object release")
-Fixes: 54a970048296 ("drm/virtio: Add support for saving and restoring virtio_gpu_objects")
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Fixes: 377939b713ca ("drm/virtio: fail init on display-info timeout")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Stop config_changed_work before virtio_reset_device() in
-  virtio_gpu_deinit() and virtio_gpu_init()'s err_reset_device path.
-- In virtgpu_freeze(), flush ctrlq.dequeue_work and obj_free_work and
-  drain ctrlq again before virtio_reset_device() instead of flushing
-  obj_free_work after device reset.
-- Add Fixes tags for 54a970048296, cad6a879a7fb, and 377939b713ca.
-
- drivers/gpu/drm/virtio/virtgpu_drv.c | 21 +++++++++++++++++++--
- drivers/gpu/drm/virtio/virtgpu_kms.c | 20 ++++++++++++++------
- drivers/gpu/drm/virtio/virtgpu_vq.c  |  6 ++++++
- 3 files changed, 39 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff7..e8e1be95c5e0 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -208,10 +208,24 @@ static int virtgpu_freeze(struct virtio_device *vdev)
- 	if (vgdev->hibernated)
- 		virtio_gpu_object_unref_all(vgdev);
- 
--	flush_work(&vgdev->obj_free_work);
-+	flush_work(&vgdev->config_changed_work);
- 	flush_work(&vgdev->ctrlq.dequeue_work);
- 	flush_work(&vgdev->cursorq.dequeue_work);
--	flush_work(&vgdev->config_changed_work);
-+	flush_work(&vgdev->obj_free_work);
-+
-+	error = virtio_gpu_wait_queue(&vgdev->ctrlq, vgdev->ctrlq.vq->num_max);
-+	if (error) {
-+		DRM_ERROR("ctrlq wait failed: %d\n", error);
-+		goto err_resume;
-+	}
-+
-+	/*
-+	 * In-flight ctrlq completions during the wait above can queue
-+	 * obj_free_work, which may submit detach/unref commands to ctrlq.
-+	 * Flush them and drain ctrlq again before resetting the device.
-+	 */
-+	flush_work(&vgdev->ctrlq.dequeue_work);
-+	flush_work(&vgdev->obj_free_work);
- 
- 	error = virtio_gpu_wait_queue(&vgdev->ctrlq, vgdev->ctrlq.vq->num_max);
- 	if (error) {
-@@ -225,7 +239,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
- 		goto err_resume;
- 	}
- 
-+	cancel_work_sync(&vgdev->config_changed_work);
- 	virtio_reset_device(vdev);
-+	cancel_work_sync(&vgdev->ctrlq.dequeue_work);
-+	cancel_work_sync(&vgdev->cursorq.dequeue_work);
- 	vdev->config->del_vqs(vdev);
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a20..24df992c8537 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -201,7 +201,9 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- 	INIT_LIST_HEAD(&vgdev->obj_free_list);
- 	spin_lock_init(&vgdev->obj_free_lock);
- 	INIT_LIST_HEAD(&vgdev->obj_restore_list);
--	mutex_init(&vgdev->obj_restore_lock);
-+	ret = drmm_mutex_init(dev, &vgdev->obj_restore_lock);
-+	if (ret)
-+		goto err_vqs;
- 
- #ifdef __LITTLE_ENDIAN
- 	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_VIRGL))
-@@ -321,7 +323,13 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- 	return 0;
- 
- err_reset_device:
-+	disable_work_sync(&vgdev->config_changed_work);
- 	virtio_reset_device(vgdev->vdev);
-+	disable_work_sync(&vgdev->ctrlq.dequeue_work);
-+	disable_work_sync(&vgdev->cursorq.dequeue_work);
-+	flush_work(&vgdev->obj_free_work);
-+	virtio_gpu_reclaim_vbufs(vgdev);
-+	atomic_set(&vgdev->pending_commands, 0);
- 	virtio_gpu_modeset_fini(vgdev);
- err_scanouts:
- 	virtio_gpu_free_vbufs(vgdev);
-@@ -347,14 +355,14 @@ void virtio_gpu_deinit(struct drm_device *dev)
- 	struct virtio_gpu_device *vgdev = dev->dev_private;
- 
- 	unregister_pm_notifier(&vgdev->pm_nb);
--	flush_work(&vgdev->obj_free_work);
--	flush_work(&vgdev->ctrlq.dequeue_work);
--	flush_work(&vgdev->cursorq.dequeue_work);
--	flush_work(&vgdev->config_changed_work);
-+	disable_work_sync(&vgdev->config_changed_work);
- 	virtio_reset_device(vgdev->vdev);
-+	disable_work_sync(&vgdev->ctrlq.dequeue_work);
-+	disable_work_sync(&vgdev->cursorq.dequeue_work);
-+	flush_work(&vgdev->obj_free_work);
- 	virtio_gpu_reclaim_vbufs(vgdev);
-+	atomic_set(&vgdev->pending_commands, 0);
- 	vgdev->vdev->config->del_vqs(vgdev->vdev);
--	mutex_destroy(&vgdev->obj_restore_lock);
- }
- 
- void virtio_gpu_release(struct drm_device *dev)
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index d99fb9e326e8..0a4b0d86e91d 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -593,10 +593,14 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
- void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
- {
- 	bool notify;
-+	int idx;
- 
- 	if (!atomic_read(&vgdev->pending_commands))
- 		return;
- 
-+	if (!drm_dev_enter(vgdev->ddev, &idx))
-+		return;
-+
- 	spin_lock(&vgdev->ctrlq.qlock);
- 	atomic_set(&vgdev->pending_commands, 0);
- 	notify = virtqueue_kick_prepare(vgdev->ctrlq.vq);
-@@ -604,6 +608,8 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
- 
- 	if (notify)
- 		virtqueue_notify(vgdev->ctrlq.vq);
-+
-+	drm_dev_exit(idx);
- }
- 
- static int virtio_gpu_queue_ctrl_buffer(struct virtio_gpu_device *vgdev,
--- 
-2.43.0
-
-
-
+SGkgRGlvZ28sDQoNCnRoYW5rcyBmb3IgdGhlIHNlcmllcyHCoA0KT24gRnJpLCAyMDI2LTA5LTEx
+IGF0IDExOjE3ICswMjAwLCBEaW9nbyBJdm8gd3JvdGU6DQo+IENvbW1pdCBjZDAwNGQ4Mjk5ZjEg
+KCJ3YXRjaGRvZzogRml4IE9NQVAgd2F0Y2hkb2cgZWFybHkgaGFuZGxpbmciKQ0KPiByZXdvcmtl
+ZCB0aGUgaGFuZGxpbmcgb2YgdGhlIGVhcmx5X2VuYWJsZSBwYXJhbWV0ZXIgYW5kIGFkZGVkIGFu
+DQo+IGV4cGxpY2l0IGNhbGwgdG8gb21hcF93ZHRfc3RhcnQoKSBpbiBjYXNlIHRoYXQgcGFyYW1l
+dGVyIGlzIHRydWUsDQo+IGJ1dCBsZWZ0IHRoZSBjYWxsIHRoYXQgd2FzIHByZXZpb3VzbHkgdGhl
+cmUsIHdoaWNoIGJlY2FtZSBkdXBsaWNhdGUuDQo+IA0KPiBGaXggdGhpcyBieSByZW1vdmluZyB0
+aGUgdW5uZWNlc3NhcnkgZHVwbGljYXRlIGNhbGwuDQo+IA0KPiBTaWduZWQtb2ZmLWJ5OiBEaW9n
+byBJdm8gPGRpb2dvLml2b0Bib290bGluLmNvbT4NCj4gLS0tDQo+ICBkcml2ZXJzL3dhdGNoZG9n
+L29tYXBfd2R0LmMgfCAzIC0tLQ0KPiAgMSBmaWxlIGNoYW5nZWQsIDMgZGVsZXRpb25zKC0pDQo+
+IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy93YXRjaGRvZy9vbWFwX3dkdC5jIGIvZHJpdmVycy93
+YXRjaGRvZy9vbWFwX3dkdC5jDQo+IGluZGV4IDI0ODJhMTk4MmM4Yi4uZTZkODY5ZTM2YzQzIDEw
+MDY0NA0KPiAtLS0gYS9kcml2ZXJzL3dhdGNoZG9nL29tYXBfd2R0LmMNCj4gKysrIGIvZHJpdmVy
+cy93YXRjaGRvZy9vbWFwX3dkdC5jDQo+IEBAIC0yODYsOSArMjg2LDYgQEAgc3RhdGljIGludCBv
+bWFwX3dkdF9wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQ0KPiAgCQlyZWFkbF9y
+ZWxheGVkKHdkZXYtPmJhc2UgKyBPTUFQX1dBVENIRE9HX1JFVikgJiAweEZGLA0KPiAgCQl3ZGV2
+LT53ZG9nLnRpbWVvdXQpOw0KPiAgDQo+IC0JaWYgKGVhcmx5X2VuYWJsZSkNCj4gLQkJb21hcF93
+ZHRfc3RhcnQoJndkZXYtPndkb2cpOw0KPiAtDQo+ICAJcG1fcnVudGltZV9wdXQod2Rldi0+ZGV2
+KTsNCj4gIA0KPiAgCXJldHVybiAwOw0KDQpTbyB0aGlzIHBhcnQgaXMgbm93IGZpeGVkIGJ5IDkz
+MjVlOGMxODUzZQ0KKCJ3YXRjaGRvZzogb21hcDogRml4IGVhcmx5X2VuYWJsZSBoYW5kbGluZyBp
+biBvbWFwX3dkdF9wcm9iZSgpIikgYW5kIGNhbg0KYmUgZHJvcHBlZCBmcm9tIHRoZSByZWJhc2Vk
+IHYyLg0KDQotLSANCkFsZXhhbmRlciBTdmVyZGxpbg0KU2llbWVucyBBRw0Kd3d3LnNpZW1lbnMu
+Y29tDQo=
