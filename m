@@ -1,104 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658837;
-	b=U7hnTHAuwP8aYZeKr/5cwFcqSBWtbbi3OuatAO2Su40IQm5Q/3gtO3E0hIT+mfiGaAc5
-	 SUjmRclhkMMz5z8vP9ZR++Pc8Ojw3ZOoyapoL0JZuvRxiN2ell+VhJ9u4/HIl0bLLqoZS
-	 9JCvMcl3HCxtGnHENBmqvVbZJQIJHTplsD5V40opLFgdBEUBSfsYG0DY2HQov3zpW+bih
-	 Y+0RqYKpJkkmfW+jda9V/n2GWMiI+HTq5ppke3Gt6iPGQ/xtwqGqtbaGJH0C24tdfPHbH
-	 4Phzrdndmv/Rqjma6Bsjs5fRvzKmwYYK7zaApdpzxnM3w4vtB0fh3kTKNd44cMx7WqA==
+	t=1796658844;
+	b=0c+CY+eMeou7SOEHsP8yCMsPTlCdu8geEssSIjWF5zefuHvtm35+wMirJmlIKeFqhDAF
+	 vQHuM09iJxG+v+GoksuIkPZkc+WhEiXkTv12vPjUlJDr7guTKwztD20k1Bj2Y354VcCg7
+	 bjCY21MNC5R/rgX+hr6XeoAVL/9vtoWF+IdoAV7bJYNgP+om5ODmJ8mI9JL7g8cdnjDRR
+	 hbDVwKsQHBneDNa69otIw2ElveIjRHjrWGqzrB8n6Ym0Cw0EnqMm73Touc7lVTEgtABdW
+	 UmAz8+CeLMfwSVKsttjFmJpjf4+kcZaRiP3aHhViWpDCdjl3dkdxkgcJ16hxTHyD28A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658837;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=vAV6CoYDx/tsHCXkNgUvw0Ei8UmdM7PxKebo6cO7nDc=;
-	b=RAudoJTMlnwQU4CHYowkzTrEY74PpEkUbG0CnAEs35sdOANQCSuddGj7QsecwwTQuHvI
-	 oMfJMcZd7Ljz5BDBCaayCAiRKA1Jheju4r9AYwnjp9jeCDMYHYwP4pDFYf7ixqe3TWRtX
-	 QY85FurugFctO1QZhMTP4vkMhRAXRcoLcIydbamtPpC0rvLa6o8GCpnbEsVCyPHg5qUHu
-	 dBbNPCbncYA/QRDEKL9gNeIS/zqimpLo+xqVdhgnKZ9Ug5dFJONmOZLnSbihHUvMLVE47
-	 cw32IHINSu8exfVUQg4GgNWpR82WWtd7aavjtKtPxrb3HJZrvRuys9UGlqhmmaEYavg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=bo5cKuKSmrPkLbWzCDHtL+Gc1MTHgLiZ3yLyuNuG8gE=;
+	b=McOmMdj+OWRy53N7+XgsXw79fY331z7ItI1MXnI9F8FIAs2WhdUH4UJE2m80aHQWlVG2
+	 VfWf2NJIg0KHIECkl5frugUC+Cx4hH5YKKEau5G0lhB1yIXc0yfazpUlaOY1OFPpWjZZI
+	 an22MQIkl2JRse+MsEREcbd7OVJS0+g/hKuSMXiVGDAIfR9a88/EaLCe6veSu2rk5TUSE
+	 rYOuDCoSBaDgNVhuxwomqEKBfQa2B/7OUI/7/NUUMaK8Kws5+7jD3lOzKqakVA5hJnMVJ
+	 aIH11MZg+j9m3aIqC8B6J1cuNeCoc6H7ryqDalDbXFxNqXC8l4G3B2LDT/Cgca369Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zzK6cgs6;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MetaMkEk;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zzK6cgs6;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MetaMkEk;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TlXbq17v;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E53606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E53606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB27A606A31F;
+	Mon,  7 Dec 2026 15:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB27A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zzK6cgs6;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MetaMkEk;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zzK6cgs6;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MetaMkEk
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2990433872;
-	Mon,  7 Dec 2026 15:53:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796658835; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vAV6CoYDx/tsHCXkNgUvw0Ei8UmdM7PxKebo6cO7nDc=;
-	b=zzK6cgs685MREryMSkbX1yrbqZsyf1HheWS1xINgVmwZUYeuez6ucnA8FRnJ2jIPhKIxv/
-	P0/gEFawI5GibMzKStzhFLur/9/y8gIFbzHKOqgyOc1KuGlzT13x92EAVoFZn6miVjDGdI
-	i2gYOLU31oVStyXX5bd2jtsfqk2m1u4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796658835;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vAV6CoYDx/tsHCXkNgUvw0Ei8UmdM7PxKebo6cO7nDc=;
-	b=MetaMkEk/JnL9NZMe4G9S4vz45DlUIiVZG4AyvotFrsVfsh9yXFLXwop86wg5XkAyZcV4Z
-	6kVsoEP+5MD7pUAA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796658835; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vAV6CoYDx/tsHCXkNgUvw0Ei8UmdM7PxKebo6cO7nDc=;
-	b=zzK6cgs685MREryMSkbX1yrbqZsyf1HheWS1xINgVmwZUYeuez6ucnA8FRnJ2jIPhKIxv/
-	P0/gEFawI5GibMzKStzhFLur/9/y8gIFbzHKOqgyOc1KuGlzT13x92EAVoFZn6miVjDGdI
-	i2gYOLU31oVStyXX5bd2jtsfqk2m1u4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796658835;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vAV6CoYDx/tsHCXkNgUvw0Ei8UmdM7PxKebo6cO7nDc=;
-	b=MetaMkEk/JnL9NZMe4G9S4vz45DlUIiVZG4AyvotFrsVfsh9yXFLXwop86wg5XkAyZcV4Z
-	6kVsoEP+5MD7pUAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 023BE134C6;
-	Mon,  7 Dec 2026 15:53:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id E6FVNJLWFmvHPwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 07 Dec 2026 15:53:55 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 80130B0409; Mon, 07 Dec 2026 16:53:50 +0100 (CET)
-Date: Mon, 7 Dec 2026 16:53:50 +0100
-From: Jan Kara <jack@suse.cz>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Jan Kara <jack@suse.cz>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] udf: reject VAT extents on virtual partitions
-Message-ID: <szg2ogpqboyirrsojnl7t5jhzhno5jecodnyqugk45ycbtxkfh@jh2dciz2kfk2>
-References: <179620182404.1864269.501775410872007864@skku.edu>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TlXbq17v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796658844; x=1828194844;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=bo5cKuKSmrPkLbWzCDHtL+Gc1MTHgLiZ3yLyuNuG8gE=;
+  b=TlXbq17vRqovppTpXgcP74xXqn+5IpewaMVMbnEHp+LqnXkYgCu2eL+6
+   YnIPLvNYCFDFMJuppTb4m2eOKHpkEcUZD8nVL1QGZrFK7e4bIcbCXSU60
+   mgJ0oa9LAOVBtooVMUIY+MLY3AIDk2elcTrHRZbGl/8ID2MZgcyj60dVW
+   k/JEY/Q8EXjtXfsh5QsDD1DmR54dRLFSDeQmCLW2094IXoCJWGIFtohJL
+   J8SgXw7oIA5+Ec2pMmrngIcHRYnxT6rlFBLWrg4Ljq/SPRTpfJZievnrd
+   J8pX+l3Fl4OtHnI4AJNSIG2w9+YgxwAIxYjlKWfNSZxOHln9SQmAv5AP/
+   Q==;
+X-CSE-ConnectionGUID: EyGb3XQ1QY+cDLPTiiTFog==
+X-CSE-MsgGUID: dAhNfUfjSiOmKZOpr83gJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5499321"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5499321"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:54:04 -0800
+X-CSE-ConnectionGUID: PFg8c9izTKq08pAU5mZ+Pw==
+X-CSE-MsgGUID: EQEr30jJRLydRlpBcZBnsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14787625"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:53:56 -0800
+Date: Mon, 7 Dec 2026 17:53:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: r4nd3l8888@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-input@vger.kernel.org, mfd@lists.linux.dev,
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+	Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v8 08/10] power: axp20x_battery: Estimate AXP192 capacity
+ from the OCV table
+Message-ID: <axbWkYvJCZeyCjp2@ashevche-desk.local>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,115 +92,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <179620182404.1864269.501775410872007864@skku.edu>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri 04-12-26 01:39:38, Kyuwon Cho wrote:
-> A VAT inode is addressed through a physical partition. Its recorded data
-> extents can still name a virtual partition, however. Translating such an
-> extent reads the VAT itself and recursively re-enters udf_map_block() until
-> the kernel stack overflows.
+On Mon, Dec 07, 2026 at 01:39:28PM +0100, Molnár Máté via B4 Relay wrote:
 > 
-> Reject virtual-partition extents while mapping the VAT inode.
+> The AXP192 has no fuel gauge, so the driver does not report a capacity
+> at all. Userspace then has no idea how full the battery is: UPower, for
+> example, reads 0% and powers the device off as soon as the battery
+> reports discharging.
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> Use the OCV table of the monitored battery, when one is given, to
+> estimate the capacity from the battery voltage. The voltage is corrected
+> for the drop across the battery's internal resistance when the battery
+> info has it. The battery info comes from the power supply core, which
+> keeps it for the lifetime of the power supply.
+> 
+> With the capacity in place the AXP192 reports the same properties as
+> the AXP20x, so drop its own property list.
 
-In principle I agree the problem exists. It isn't a particularly serious
-one and I find the fix is rather narrowly targetted at the case you've
-found but I suspect there can be more possible loopings with partition
-block remappings with things like metadata files etc.
+...
 
-So I think a more robust fix would be to introduce a new inode bitflag
-i_part_mapping and when loading extent start of a file with such flag,
-we validate the target partition type is UDF_TYPE1_MAP15. Finally we'd set
-i_part_mapping for VAT inode and for metadata mapping inode.
+> +/*
+> + * Estimate the capacity from the open circuit voltage for PMICs without a
+> + * fuel gauge, using the OCV table of the monitored battery. The OCV is
+> + * approximated from the battery voltage and current with the battery's
+> + * internal resistance, when it is known.
+> + */
+> +static int axp20x_battery_ocv_capacity(struct power_supply *psy, int *val)
+> +{
+> +	struct power_supply_battery_info *info = psy->battery_info;
 
-								Honza
+I would make a temporary variable
 
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> The reproducers create and mount crafted UDF images whose VAT inode has
-> a recorded extent on its own virtual partition. Mounting either image
-> requires root in the initial namespace. Both the UDF 1.50 and UDF 2.00
-> translation paths recurse until the kernel stack is exhausted.
-> 
-> The decoded UDF 1.50 trace is:
-> 
->   BUG: TASK stack guard page was hit at ffa0000000e87f68
->   RIP: udf_map_block (fs/udf/inode.c:349)
->   Call Trace:
->    udf_bread (fs/udf/inode.c:1252)
->    udf_get_pblock_virt15 (fs/udf/partition.c:79)
->    udf_map_block (fs/udf/inode.c:370)
->    udf_bread (fs/udf/inode.c:1252)
->    udf_get_pblock_virt15 (fs/udf/partition.c:79)
->    udf_map_block (fs/udf/inode.c:370)
->    udf_read_ptagged (fs/udf/misc.c:256)
->    udf_fill_super (fs/udf/super.c:2392)
->    get_tree_bdev_flags (fs/super.c:1821)
-> 
-> The patch was tested on v7.4-rc5 and rebased onto linux-fs commit
-> ffe1e23e5036 ("Pull udf partition freeing fix.").
-> 
->  fs/udf/inode.c | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
-> 
-> diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-> index 8f1f7c3da725..c3a54f32847c 100644
-> --- a/fs/udf/inode.c
-> +++ b/fs/udf/inode.c
-> @@ -369,6 +369,21 @@ static int udf_map_block(struct inode *inode, struct udf_map_rq *map)
->  		if (ret < 0)
->  			goto out_read;
->  		if (ret > 0 && etype == (EXT_RECORDED_ALLOCATED >> 30)) {
-> +			struct udf_sb_info *sbi = UDF_SB(inode->i_sb);
-> +			u16 partition = eloc.partitionReferenceNum;
+	s64 resistance_uOhm = info->factory_internal_resistance_uohm;
+
+> +	union power_supply_propval v, i;
+> +	int ret;
 > +
-> +			if (inode == sbi->s_vat_inode &&
-> +			    partition < sbi->s_partitions &&
-> +			    (sbi->s_partmaps[partition].s_partition_type ==
-> +							UDF_VIRTUAL_MAP15 ||
-> +			     sbi->s_partmaps[partition].s_partition_type ==
-> +							UDF_VIRTUAL_MAP20)) {
-> +				udf_err(inode->i_sb,
-> +					"VAT data extent uses virtual partition %u\n",
-> +					partition);
-> +				ret = -EFSCORRUPTED;
-> +				goto out_read;
-> +			}
->  			map->pblk = udf_get_lb_pblock(inode->i_sb, &eloc,
->  							offset);
->  			map->oflags |= UDF_BLK_MAPPED;
-> -- 
-> 2.43.0
-> 
+> +	if (!info || !info->ocv_table[0])
+> +		return -ENODATA;
+> +
+> +	ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &v);
+> +	if (ret)
+> +		return ret;
+
+> +	if (info->factory_internal_resistance_uohm > 0) {
+
+Can it be negative at all?
+
+	if (resistance_uOhm) {
+
+> +		ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &i);
+> +		if (ret)
+> +			return ret;
+
+> +		v.intval -= div_s64((s64)i.intval * info->factory_internal_resistance_uohm,
+> +				    MICRO);
+
+		v.intval -= div_s64(i.intval * resistance_uOhm, MICRO);
+
+> +	}
+> +
+> +	/* There is no battery temperature reading, assume 20 C */
+
+We are able to use UTF-8, so 20°C
+
+> +	ret = power_supply_batinfo_ocv2cap(info, v.intval, 20);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	*val = ret;
+> +	return 0;
+> +}
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+With Best Regards,
+Andy Shevchenko
+
+
