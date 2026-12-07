@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644688;
-	b=FcMYqWF4DIFNeH9h1Yt3TCwOsStANJ9YVdohr2znmHYlm64NiEBS+5AIcfeJ+QfgJR5o
-	 cI6nOqszrpbIg83dvgtZU+JirsdKdEApd1A5UkPRdvhDbHkuYbmP1pokyq67hpWJ6KHR+
-	 tGz+X4IldIbWnV15sCWt7a2hXSakmIlSE8wzFPSwZyKnZEHTk79SHKrJ4sTskRG+1JKp8
-	 wX4TM9Khw1HwGesyZERXuPT3OSMKtjB9XgV05qy0rbfQBK2T3Oi8liKulUgXZwNbozZ0f
-	 PY6w5dqW8pA0UMCPuKAFztZhEPnyMMrxsNnvTgJeSB7xA6UBmvWpK5kGDsn3RvSO1aw==
+	t=1796644690;
+	b=OmJVFLdeJRUj8d+Y/wb31lXV6Wt9pcQLVngfD2hL3Q+5JRHtbwWoYY/nOQkhcvjw+4tS
+	 qYC92rbXGwZNNzVVXYajc6+RSf3PH/+CvL7arYz56mKq5+jgFTV5YQgsXlaHbImayL+da
+	 rz5kBCcY4NwfqHi73BBW5f2RF56ecsPuvvMXZm909FgTdk+lKhvP47sT2o6Qe+nuVTdJu
+	 iGNwuwRvBd2zrFg/pqQcweNCbNn7tALTYqim5tnsEknw5buPE5S4DX2GaLkC2RuQz9i51
+	 0NCcBml59CGqk22YdUudgEgOqJVF8Pb6M1tBYzDIp6TJG1TK36Y3doG0EcPo1e/dkHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644690;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wksYw1nWKHZuhG8lQrQ+JCc7QXWkWszKjC0D6R67R6w=;
-	b=bZJeElinXyfkucjGOdOchtBoCHseFdwzzHFjEnMJY2/AI26Vk1FnbhGeIunI3H2qwuMg
-	 /TmzCbDIJwisY903EZvfROtXtaeIrs7VznR20xVDvzj6R2/M3hHUCDVvWopXyUmmYk5Mb
-	 Fb2OVgaXwIN0EDB4ciALO9RnjdLbv0xSt8bW0Shm2jm2QgnvY+o/qp0Oug7AaRH9nwGsC
-	 aPaTqv2Dta2Dm4noGLdlYUn0FAPLfjydkFQKu+5bLJ7eOHp61Dh/3VF1GPyQzOsA6a5iW
-	 zVlNMY3fhR4HIYnTGcwvXphoPGgxc9GXN0Y6sV/9JB6v8nuvQiFTKYz5A2W+Skh0LrQ==
+	bh=8ftz9AzdNJx5aX7YCS4swwlDDBEwKvdpAE/nCu2k+zA=;
+	b=uKNpCU5CjNOwsbYDT0y2OSDC5LR1jqpoF92zyb775G2xzslFuuuyOf1b+OeOVhpYFxeO
+	 vnj9ZtZ5ldkQaJWAd+9qLkbpopvCEb8FIf/1uNka8vrnUKsmFoyNp6opKOUvGzSTu+Xj0
+	 1KqK1rPSVacgpS2Ps0LyIxmrqsQTAgkriu6lYd7NnCWqZ61m+mW6UNidIKZaeeznuwV4N
+	 GmVqKY5+VGTCiwfZyJWw3o5kea5uVfHvzEWkAC7ylhZRyAt6zIt0+wSE5vTsUXIF6+9Tb
+	 nA1y0dIRhhsmgkt49P8OFPkd0lCL17CrfBe2lWVG16RrcvtWmrhaN67EAwKzr5lnQBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fHC46HbM;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dh8t9WPf;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC00E606A32D;
-	Mon,  7 Dec 2026 11:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC00E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D17606E451;
+	Mon,  7 Dec 2026 11:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61D17606E451
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fHC46HbM
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=dh8t9WPf
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644685; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=wksYw1nWKHZuhG8lQrQ+JCc7QXWkWszKjC0D6R67R6w=;
-	b=fHC46HbMkcCoP7OexflzB0BuzKGQIcyhYiYBIXkXXSBjeXjAx2g9SzEymgkTLDLRHvwir8KZ9pl1jRaT/WbK912Pl1I9i1OT/Jy+duUd10P0pTnOKjm/BIScxVC8390opbpbrOrVoN8yVblTs3xdBX1FClm3oy9cIwQ5SfBBhC8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R671e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuLF_1796644679;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuLF_1796644679 cluster:ay36)
+	t=1796644686; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=8ftz9AzdNJx5aX7YCS4swwlDDBEwKvdpAE/nCu2k+zA=;
+	b=dh8t9WPfxV7ZycJp4q1cGhyIlcso9FuCaYM1Yf/Fyjebl8BzeW8T4SwHefxRZtnPmi+OFodWVkQuzgjzr2jP9yYCwEIknwjy2d1PwS4rUAPwU4hMrccojHEjeD1yly39fcbWZyDTb8sTv0fWdvdpPasITlZ+WCwi1UeDzxA/4iA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuNT_1796644682;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuNT_1796644682 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:58:00 +0800
+          Mon, 07 Dec 2026 19:58:03 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 28/33] drm/panthor: switch to iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:46 +0800
-Message-ID: <20261207115651.989223-29-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 31/33] iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+Date: Mon,  7 Dec 2026 19:56:49 +0800
+Message-ID: <20261207115651.989223-32-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,40 +90,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Migrate panthor_mmu to use ops->iova_to_phys_length(ops, iova, iova,
-NULL) instead of the deprecated ops->iova_to_phys. Only the translation
-is needed to probe whether a page is still mapped while walking a
-sparsely unmapped region, so pass NULL as mapped_length to skip the
-length accumulation.
-
-The failure indication changed from a zero return to PHYS_ADDR_MAX, the
-loop condition is updated accordingly. The two loop predicates are pure
-and side effect free, so they are reordered to keep the multi line
-condition within the 80 column limit.
+Remove the iova_to_phys wrapper function and .iova_to_phys assignment
+from ARM v7s io-pgtable, as all callers now use iova_to_phys_length.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/gpu/drm/panthor/panthor_mmu.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/iommu/io-pgtable-arm-v7s.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
-index 86d0b8f9e7d7..c434e3bf89da 100644
---- a/drivers/gpu/drm/panthor/panthor_mmu.c
-+++ b/drivers/gpu/drm/panthor/panthor_mmu.c
-@@ -944,8 +944,11 @@ static void panthor_vm_unmap_pages(struct panthor_vm *vm, u64 iova, u64 size)
- 			 * are out-of-sync. This is not supposed to happen, hence the
- 			 * above WARN_ON().
- 			 */
--			while (!ops->iova_to_phys(ops, iova + unmapped_sz) &&
--			       unmapped_sz < pgsize * pgcount)
-+			while (unmapped_sz < pgsize * pgcount &&
-+			       ops->iova_to_phys_length(ops,
-+						       iova + unmapped_sz,
-+						       iova + unmapped_sz,
-+						       NULL) == PHYS_ADDR_MAX)
- 				unmapped_sz += SZ_4K;
+diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
+index 00f3c8f957ad..6cd31997ac58 100644
+--- a/drivers/iommu/io-pgtable-arm-v7s.c
++++ b/drivers/iommu/io-pgtable-arm-v7s.c
+@@ -679,14 +679,6 @@ static phys_addr_t arm_v7s_iova_to_phys_length(struct io_pgtable_ops *ops,
+ 	return iopte_to_paddr(pte, lvl, &data->iop.cfg) | (iova & ~mask);
+ }
  
- 			/* We're passed the point where we can try to fix things,
+-static phys_addr_t arm_v7s_iova_to_phys(struct io_pgtable_ops *ops,
+-					unsigned long iova)
+-{
+-	phys_addr_t phys = arm_v7s_iova_to_phys_length(ops, iova, iova, NULL);
+-
+-	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
+-}
+-
+ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+ 						void *cookie)
+ {
+@@ -736,8 +728,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+ 	data->iop.ops = (struct io_pgtable_ops) {
+ 		.map_pages	= arm_v7s_map_pages,
+ 		.unmap_pages	= arm_v7s_unmap_pages,
+-		.iova_to_phys	= arm_v7s_iova_to_phys,
+-		.iova_to_phys_length = arm_v7s_iova_to_phys_length,
++		.iova_to_phys_length	= arm_v7s_iova_to_phys_length,
+ 	};
+ 
+ 	/* We have to do this early for __arm_v7s_alloc_table to work... */
 -- 
 2.43.7
 
