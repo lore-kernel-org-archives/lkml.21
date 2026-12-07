@@ -1,117 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686816;
-	b=MxyMpb1Qpa66O/PJl2s6SjyOLxFOnhvcd7cRqF4J+X4agW+OYTktUmXnJfBzkZRFW0e6
-	 2qZ89m9RfPq4XqKpsSLMl6cNvzc/KPS5CgKnrFDG2dx/XWt1IXNNcBvkpLUdYTbqhTHbG
-	 eonLRbhFNkbG5kYbYymdbdhznAnbK9ZKhnZVgnKubff/1NfcQIPhbX1XY1a1pdjpSv3r2
-	 Q8HPwfbIWGGawzHivuB59xhPbwEO4xZ5QbzzQUZbwUqEgAMX9DMIi4TQxag7ZKKzS959Z
-	 iubW0dZKO11xst+/9r0KlGAf9nQqMyz7hBcqvLvBM0+13WSxL1prCT6CnLqsehanm1w==
+	t=1796686913;
+	b=nl7CKMw1uQp7ndLwlpkv0saxLDOx3Br0SvCXvEBs1NwW2lkkPntPDiPPsfSYhpodEFLh
+	 z0wH3RLoas0RGPM3cTvbMAKedgmGDkMMC+8Hq33upjtI4i7FlPp4VTWOT8M5CXIUvKcPi
+	 ZfGjgg66qIB10oH/N+vDqFptpm0e6RNgVbHNpPr9NEPJzQPnx1xGLomJfmCqdn1++whtW
+	 jlX5PQMQ63SSL3VM+HjaNB9iAnwOTrH2qYfvte/zVtz3DA6uFlZGd7xqsvwffkmE1Gm6s
+	 wp5Jsb0CnFjalC0LaJjwLN7gdYXogMEsDeup70rz77y2Pne99Z3rhKsnpeeLkGZgfRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686816;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=luCfRq8/wSwlyACMeNGdH1gjy9KraIi2MIPDKAwwUzA=;
-	b=IQMD3K0gs4OHX2xBNFX5jlaHS64VBmPGYY/Lz6A9UKNg0WQyTmRggUsv72pt2RR9DApY
-	 z+hsM/ynz6oXA0TwJVkP+mJyNamhkpLb211L+XKHT72F/EeF0ZnLhZuoay7g78QG9ArWY
-	 S3XKhARmn9dtzBOWqoP/NU4wIm03gQOQRCCfsH/+VsMPHGfAvZfLANiIDeQFnZqOZ6+Bd
-	 b+gFmpt4jmHarIxW3KMJ0MdJVRrkXF/ExED+cR07biHUGWtTYl9xmHzZ3SrBMi+xJrt2n
-	 547xH+Bo+RnYGlyp3JNoSx5Tf+Dc1G+k9GH9JDqBQv62DH3X7c4VhkxB0xjefTRwilQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686913;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/W0n49cgjxck6+8nLLG5bvR9C/cg2KVRk/+kArkFhLA=;
+	b=RMNHAdNEKad5y4N4XOTPtProMJrlVvMb7oOq7xO+2h9Ua/DXIY2lTzZvU5d9bAHbHpMO
+	 S8+s9N/tdApi3h5QxUxDpTQBpg6aqJ+gtBx0jj1dv/1gbuR9huEqg/HcCr+RIazRxUkPc
+	 CQ7LKk6sNeIWSEgzuP/Up99MzBz4fTC24GiM0lJ2Jkb4fm7l9kCSeZw/gLVnmuGq8Kn18
+	 5BaLMjSZcZVv5JIi/YsjSCdNFD+1dPScxFLssAVa6DomJDuHgMWrf/paEP+aE2oje0Ou/
+	 Zi7sYhU0n1OmwKo16jslvXjZkSUSR5zBYa4pBLjjhom0ReTmx/pTuxGjWltE0iiws2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdRlMuQd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="JN9tUx/D";
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D036606A330;
-	Mon,  7 Dec 2026 23:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834D1606A33F;
+	Mon,  7 Dec 2026 23:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834D1606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdRlMuQd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58471F00A04;
-	Mon,  7 Dec 2026 23:40:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686816;
-	bh=luCfRq8/wSwlyACMeNGdH1gjy9KraIi2MIPDKAwwUzA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DdRlMuQdkgCK3SdVCuS6iofhgHBPy+/MIAB2So3lY58ohScR80mF1R1DU3tVjNPq0
-	 1RL0c836TBtxk/kOvbOTtwWBDNa6wXzb4dmhq4y3z9MbFfELKGfZAleihSfaHx5Yef
-	 C7aBJLaCraIdz1hQcFtyL6zK6AW+NnQIb8tQhMVYhBcqmtK3MY21MFwW52mxls80dS
-	 TKHv7akdogDjVxrYYwfY5S3bz6/y1qS4aINsMuEwkdV4l0GWaZJqiozDJrjoF+oCxn
-	 pgLmZoExy6hmPUCM+fPqx4M0QmEbUGb3N8nV4Ai6+J3ZqVCPYe1aNWsEaMcEVOOENK
-	 JUML52vMsrTDA==
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfauth.ams.internal (Postfix) with ESMTP id D1FF2198004A;
-	Mon,  7 Dec 2026 18:39:56 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 18:40:10 -0500
-X-ME-Sender: <xms:zEMXa4CwKzVz2B9lHgxBZd5OWdiWpHUKt9wNIDCS6jmL1NY0Z7WqEQ>
-    <xme:zEMXa1nl2WuSPRRoUgzVnGUDVnfJ2o_y7VNR6qFFdk9vz7VrULHcUCcAUnb6OAMvr
-    TysnymZyIw-yoyVFMrfZ62lYCeR1TLn_0U6fAsAfUWLWvfI_vls5trUTA>
-X-ME-Received: <xmr:zEMXa8EKG_Hprj4JZW5Tf5QFlH8WBCQtvfwJbZ114c2mG1eW3W8Kxw36cKk>
-X-ME-Proxy-Cause: dmFkZTENR5wh5he4GaJoKyluA0BBK89ZSKGBvxt+XdfpwGUMgFvCPCPiCSm9iTcrq6WXkq
-    v5RJaqiU7NHV5ob3V71SeSwgbsoCPXj3rRjTgMuBkGbRpqUDLklW+0fyMvQ1OtmlIV53/F
-    mV3S1fYARkpgyhl+DaM6DY8gqUbxhV3OjVJ5G/N9/T4JoPXnqhcVHd2RtPFc6/f1R0xx8r
-    uPsIZg3xQJp8Q7rm/Q6BNQqu4j9+LBa4rGv+dSbYJsMphe+gdbzkXYXKJ4SEf8HF8WzyRV
-    8gkb/3TndP/8Aw/GkgIc0ahM4BSwaEDHyWdK/U6bjUlEHgmrjSSC4jMHtQquuelR95D4BT
-    b67+btwqxZfsc8GEy+hdSnbETHcyxkf9Z+SC8WksiJSg0PGePOY4R5lSiv4nFZrpast81B
-    ZeWaZ0h4zSyD5BiznCHalnKF1WGWeP46HOuaBQhvkRZoqzTRCcJEaWg4cLdOHDojE71ZEF
-    xCVpV1WyTSuBMydRJS5+IT06ZOh3XQ+Mz8Y4GF5tr3x9QhAJlOVCXNPH3CDkxTjqVAaohY
-    GaCZ922dAeKbZPGXxQ9q0xQ14Gp2JDe6gLglxkjRjY+tX9z5KOBMbwQpulrxk9sOKOR4/c
-    oprwRA12ZnvusmUby2qMzpiNPRKf+DEdbQkd4BjBiShT7VU1uQCfG5MCPAsw
-X-ME-Proxy: <xmx:zEMXa2W6tVW0n0nKeD-5pvw9IBQ--dHUXWSDPfry-lOmNoJ5aCMjCA>
-    <xmx:zEMXa_ztO1mz_mqPf4jDqwJ5WKzKWzKUiroMZqpEeniRHqbDeW7QPg>
-    <xmx:zEMXa_2c6j7zcORdZYSlw1kgO_KIMzmJJMkvHztqO0waVRjSr2bOQg>
-    <xmx:zEMXa4Y163w8gbJ_TVjFE7Rg95LmeiGXyjAREQg-focgJj3fAg_57A>
-    <xmx:zEMXa2wqPpn5cgtoXS21gsLN54qxwQqNAJd1F-j3Sw6obLpcLBALWWfL>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:39:52 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:39:51 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v2 11/31] mm/khugepaged: store new folio before adding it
- to LRU
-Message-ID: <axdDquzqBkk5SNnT@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-11-9aad65727632@kernel.org>
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=JN9tUx/D
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=/W0n49cgjxck6+8nLLG5bvR9C/cg2KVRk/+kArkFhLA=; b=JN9tUx/DnzrSJCo0TrSDlGwi4I
+	MIVdWNtAbi+4L0rxyWD3jQEzwFzRUvkyuoIswbsehwrrFLIyYTWEQAZR8wCumbpyYW/Y/LIC4Za17
+	wW92q9AkU+TGjZ/tYh76BnOsER08Z2vD+7ZKYhoZwjU2TULZlkMGvvyXnOuTXQ21vdx2+vvYRN5J2
+	puTkw4a9esQIlsY72xjS6IXuJ7BOku0t7rHOMB57dJ6UaAlE5X7mhZ0vYZ6Ax+L03ZBnjCJUitRS8
+	tQypHG9wnedILKd1TWDJODkjbSbw+lYsEwPDG02T+0PjNT8A5s2mAlWYCKkDWHrfTi5is+jlrRj8I
+	YsO82VCA==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: linux-rockchip@lists.infradead.org,
+	Abduwaris Nurmemet <daabu@qq.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Subject: Re: [PATCH v2] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+Date: Tue,  8 Dec 2026 00:41:22 +0100
+Message-ID: <179668688580.2247511.5688516650119709749.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
+References: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,52 +68,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-11-9aad65727632@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:50:02PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> collapse_file() adds the new folio to the LRU before adding it to the
-> page cache. If SHM_LOCKed, the folio will be added to the unevictable
-> LRU. A concurrent SHM_UNLOCK walks the page cache to make all folios
-> evictable again, and can miss the new folio:
-> 
->     collapse_file()                  SHM_UNLOCK
->     ===============                  ==========
->     folio_add_lru(new_folio)
->       /* unevictable */
->                                      shmem_unlock_mapping()
->                                        /* misses new_folio */
->     xas_store(&xas, new_folio)
-> 
-> Consequently, if SHM_UNLOCK races with a collapse in a SHM_LOCKed SysV
-> shared memory segment, the new folio can get stranded on the unevictable
-> LRU.
-> 
-> Let's improve it by adding the new folio to the LRU only after adding it
-> to the page cache.
-> 
-> There is a more fundamental race that must be sorted out to fix this
-> completely: check_move_unevictable_folios() skips folios that are not on
-> the LRU without taking the lruvec lock, while lru_add() checks evictability
-> before marking the folio as being on the LRU. That affects all folios that
-> are added to the LRU, and requires a more generic fix.
-> 
-> This has low urgency, as it only strands a folio on the unevictable LRU.
-> No need to CC stable.
-> 
-> Fixes: a2e17cc2efc7 ("mm/khugepaged: maintain page cache uptodate flag")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description and comment ]
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+On Sun, 29 Nov 2026 17:14:38 +0800, Abduwaris Nurmemet wrote:
+> The AP6255 (BCM43455) SDIO Wi-Fi module is wired to VCCIO4, which this
+> board supplies with 1.8 V.  VCCIO3 (eMMC and SPI flash I/O) is also
+> 1.8 V, while VCCIO0, VCCIO1, VCCIO2 and VCCIO5 run at 3.3 V.
+> 
+> Describe those rails on the io-domains node so that the rockchip-iodomain
+> driver programs GRF_SOC_CON0 for the voltages the board actually uses,
+> and add the matching vqmmc-supply to the SDIO controller.  Without this
+> the SoC configures its SDIO pads for a 3.3 V I/O domain although the
+> module runs at 1.8 V; the resulting drive and slew mismatch makes the bus
+> unreliable, and the card either fails to enumerate (mmc2: error -84) or
+> only links up at a very low clock rate.
+> 
+> [...]
 
+Applied, thanks!
+
+[1/1] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+      commit: c0356bf9c11851eb22ad1885221012cd36041ae6
+
+Best regards,
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Heiko Stuebner <heiko@sntech.de>
