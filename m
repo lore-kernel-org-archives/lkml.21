@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.54.195.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658161;
-	b=cqs9Xsn5vGlRA1UGMOUZVx6GQAE4UZLEraBs7bsIuEU5oDaHde302upVG52WSWtQ/hxo
-	 rYautsb693cZRbC3zt0WwAZ+kwTRrnD7SiiL1772AimThsEga2AcyKIvzhHVyXu8bJJyF
-	 BjELD8IDpUMovV83z6u5NpDvTHkIg/SogQ0yGZS75rThHVGXRoe4JqgILIPGxNFnPZiXc
-	 smBgBI2x3oB0ujMze7OYUX2ZJF5gJodlklU1RrvPp7YLmKBEe8AcIGO860OPoGzqoClEZ
-	 GpqTqxfSP+GzRjYWRmkOw/r06wpC5o/pUae/P8Wzv333xXNhpo1YlB1vpWH7dYRSpuQ==
+	t=1796658162;
+	b=ac/WIcgxkk74Bo39G48R553+ynu6TDuzNf1YQjF6mPhAQfskk4Wgkv+CDqnGc6m42jxq
+	 pE017RUxCYCLzbLyqUZIMsOeR5eqgFyTSGomL/Zx3+gcCjcFrYNw4zEAZ6lvfODrZr1p+
+	 qRwqc+XA9Q21OnIDYE6UQ76kpihLocM1yGfhyQZOAX+UZSeTEc0TjDn5fCleFmyI8i7+A
+	 r22WPV1vlgY3Dxi/9Rg8mcpnNWT3iYJBV9V7pjI8UOUxHeUZEznstKtsz9fIv7xTEXq9Z
+	 z56UITp6rZE8Xh4oxPZ6Q+vrOovlqC0Zc0tNi/ywwiRiYvXGMC+wQU+ltqCo9qA1O/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658162;
 	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=XTNxospLMS7yji78LU/XBSSnwaZ3MN8KNuAiGpTyTho=;
-	b=LEQodHjD6bqfGzFbFSFOAitQGbrJZKPYT/pS1grsOjrz1PNhedBpFyC8xw06INjZEqEH
-	 RafWF3hlMgt9u0YhW3jEOiBZuOGe5i5n6p3FEDao1QuwdG4Xzi7q351uXAD5C+kkTf/km
-	 57pNv+MSUIphjWC9xaTVur1lVCNIfGYeGAYaahwQynVzkkCEWwgI9NX4XYnGkQfGR3aPx
-	 B+YO+SIR5tWqSOq4i4MFzzUNhsPCZ6ieK/FtYVNVtPcVQFDNe1AGl8MYjaRvHYviixT1a
-	 rCl5mpAZ5k962VFjiLz2zAxGhdizH6FUJg9dlT7BRhrQXd/yIOh6x9YlQ4+C7RHAwDg==
+	bh=ahn1/dGp0L9vGxV+sFcCtpKjsskch11xP4gspK08ViE=;
+	b=Gel20jAuhEtZPZd/e75acIVQMWwlOmwH8w87WdfKlo9lYD9TsodWUba5IVcV3eQFNNwp
+	 hoJmOlyS99d4F7LVIvJ2FrAuKmJ8BeepuPNqoIh7qoMdq0LUPkkjFuuxz2NaKnBHYx7QL
+	 6xDcMOWuzXWZJqjQFYWYGZOAxdSmVuJ0A/OJ2/H3cPqMLBqQJoEfIJ3ziJpr5XvCoy2nD
+	 sSDoFaGhVU939X1IEN3YPpWr2wQeeTmjwN6CI+5Zc2abaxcGaJNrbtN7OkWZG8HvxMcHp
+	 GbXkNkVAeIgLUWjmQWN+uzPonmvAcasm7JBa5ywxfBm2G4rKVkgjOEqu38AcZMBNI5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=fintech.ru;
 	spf=pass smtp.mailfrom=fintech.ru;
@@ -25,18 +25,18 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from exchange.fintech.ru (exchange.fintech.ru [195.54.195.159])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCB8606A68C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCB8606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0DD606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:42:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B0DD606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fintech.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fintech.ru
 Received: from Ex16-01.fintech.ru (10.0.10.18) by exchange.fintech.ru
  (195.54.195.169) with Microsoft SMTP Server (TLS) id 14.3.498.0; Mon, 7 Dec
- 2026 18:42:33 +0300
+ 2026 18:42:34 +0300
 Received: from localhost (10.0.253.153) by Ex16-01.fintech.ru (10.0.10.18)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2242.4; Mon, 7 Dec 2026
- 18:42:33 +0300
+ 18:42:34 +0300
 From: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
 	<neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
@@ -53,9 +53,9 @@ CC: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
 	<linux-arm-kernel@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
 	<linux-kernel@vger.kernel.org>, <lvc-project@linuxtesting.org>, "Nikita
  Zhandarovich" <n.zhandarovich@fintech.ru>
-Subject: [PATCH v3 3/4] drm/bridge: analogix_dp: Make the platform power_off callback return void
-Date: Mon, 7 Dec 2026 18:42:23 +0300
-Message-ID: <20261207154227.574409-4-n.zhandarovich@fintech.ru>
+Subject: [PATCH v3 4/4] drm/bridge: analogix_dp: Propagate errors from runtime resume
+Date: Mon, 7 Dec 2026 18:42:24 +0300
+Message-ID: <20261207154227.574409-5-n.zhandarovich@fintech.ru>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
 References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
@@ -73,64 +73,81 @@ Content-Type: text/plain
 X-ClientProxiedBy: Ex16-02.fintech.ru (10.0.10.19) To Ex16-01.fintech.ru
  (10.0.10.18)
 
-The Analogix DP core ignores the platform power_off callback's return
-value, and the Rockchip implementation always returns zero.
+Stop controller initialization when platform or PHY power-on fails and
+return the original error to the resume caller. Unwind the platform
+power callback only after it has completed successfully, then release
+the controller clock. Do not call phy_power_off() after a failed
+phy_power_on(), since no successful PHY power reference was acquired.
 
-Change the callback type and rockchip_dp_powerdown() to return void.
-Keep the existing register-write error logging and clock cleanup.
+Also stop and unwind platform power if setting the PHY mode fails.
 
-Suggested-by: Damon Ding <damon.ding@rock-chips.com>
-Link: https://lore.kernel.org/all/ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com/
+Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+Fixes: 2c0883459ed6 ("drm/bridge: analogix_dp: Add support for phy configuration.")
 Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
 ---
-New in v3, added at Damon Ding's request.
+v1 -> v2: Improve on chosen Fixes: tag to mitigate Sashiko's concerns.
 
-Requires Alexandre Marquet's Exynos pipe-clock conversion [1] or
-Marek Szyprowski's alternative [2], which removes the Exynos platform
-power callbacks.
+v2 -> v3: no code changes.
+
+Depends on patches 1, 2, 3 of this series, also on Alexandre Marquet's
+Exynos pipe-clock conversion [1], or Marek Szyprowski's equivalent [2].
+Without [1] or [2], propagating errors from old Exynos power_on() step
+may break AUX access. Neither [1] or [2] is a part of this series on
+purpose - therefore, these 4 patches must only be applied after
+improvement [1] or [2] is committed.
+
+This is an updated version of the patch suggested by "Pengpeng Hou"
+<pengpeng@iscas.ac.cn> in [3]. It takes into account issues brought
+up by Sashiko, specifically, an issue of possible unbalanced clock
+disables. Development used Marquet's v1 conversion; its code is
+unchanged in v2 [1].
 
 [1] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr/
 [2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+[3] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
 
- drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 4 +---
- include/drm/bridge/analogix_dp.h                | 2 +-
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ .../drm/bridge/analogix/analogix_dp_core.c    | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-index 8b24918cea64..d02701f5be73 100644
---- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-@@ -156,7 +156,7 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
- 	return ret;
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index 9d77c1d54a6d..3326b51aaeb5 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
+ 		return ret;
+ 	}
+ 
+-	if (dp->plat_data->power_on)
+-		dp->plat_data->power_on(dp->plat_data);
++	if (dp->plat_data->power_on) {
++		ret = dp->plat_data->power_on(dp->plat_data);
++		if (ret)
++			goto err_disable_clk;
++	}
+ 
+-	phy_set_mode(dp->phy, PHY_MODE_DP);
+-	phy_power_on(dp->phy);
++	ret = phy_set_mode(dp->phy, PHY_MODE_DP);
++	if (ret)
++		goto err_power_off;
++
++	ret = phy_power_on(dp->phy);
++	if (ret)
++		goto err_power_off;
+ 
+ 	analogix_dp_init_dp(dp);
+ 
+ 	return 0;
++
++err_power_off:
++	if (dp->plat_data->power_on && dp->plat_data->power_off)
++		dp->plat_data->power_off(dp->plat_data);
++err_disable_clk:
++	clk_disable_unprepare(dp->clock);
++	return ret;
  }
+ EXPORT_SYMBOL_GPL(analogix_dp_resume);
  
--static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
-+static void rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
- {
- 	struct rockchip_dp_device *dp = pdata_encoder_to_dp(plat_data);
- 	int ret;
-@@ -166,8 +166,6 @@ static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
- 		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
- 
- 	clk_disable_unprepare(dp->pclk);
--
--	return 0;
- }
- 
- static bool
-diff --git a/include/drm/bridge/analogix_dp.h b/include/drm/bridge/analogix_dp.h
-index 6033137b651e..1ddc51d76b16 100644
---- a/include/drm/bridge/analogix_dp.h
-+++ b/include/drm/bridge/analogix_dp.h
-@@ -41,7 +41,7 @@ struct analogix_dp_plat_data {
- 	const struct component_ops *ops;
- 
- 	int (*power_on)(struct analogix_dp_plat_data *);
--	int (*power_off)(struct analogix_dp_plat_data *);
-+	void (*power_off)(struct analogix_dp_plat_data *);
- };
- 
- int analogix_dp_resume(struct analogix_dp_device *dp);
 -- 
 2.43.0
 
