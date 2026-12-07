@@ -1,85 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687572;
-	b=AqzH9zvFJuR8cJrGGwLXEnIoZVY5tRvjqJTHiXincS+6LjAMP7liCNFy+802+5Fq30IX
-	 mEXUzWnh31zKDtM+LgXzRpxzI/h6n/YbAUD5+o69K+ghSmdPlQYNVY9DSmTNwyt/TT40z
-	 huA3aWXdVJktuUAr52C7UEL1HSuSjyb3BzZUadND3IPr13O5/1BWEfAiZWKqZmTGchkiE
-	 tEvWAgp8mxyELyx4pRRru4ZI6Hh4gEb4C9rKo57PH3wiCdvXgq/ORVpyw5t0u8NH6zPoU
-	 4D/m4SPODnPJNWzkYfbpZnNlvRhBhjKdT8mVSsNLjGZNEVfHhUPTJ13zMHrxGHRDtZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687572;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=IeouH2iG0y4LfZrkbii0qYjbNWqdK0+8Krl3RG+LvMs=;
-	b=VQFDc0ZcC+y5NPJvy7UYloV+53ZIa9nMufFN22gOXzn/u7LvU0sotX8mnrL/42pLIb8E
-	 JFZWES/Mu2K252yEGAnVwYn9XivMF9MCkbW6s+5S0P8HfMluSx4i99hzP1HHmn8rQzOJd
-	 01qy3A2RQJ3carI5rs3nwP0vMes/FQxpJMauQFMf8MgX6E1cNJOJNM8vLEX+3Jz1K5N3i
-	 d09dvJ1XcnK+8JKO3tdWiBYxIIasYFRVJGPsn7Ln8QIE0XxkVDkIqp4EL1eCjCXrgigWs
-	 n1Br3igkg7ICTfVxUSEmPZr/ibFgA96XDvHlCgdf8ANJx44MuueKmNyJD+2QqU4kYsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D2ANWA43;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=66.159.255.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796687634;
+	b=yDO2zc1dg4F2ZEx2hjWjFTjwav8RXciW4EvF4qoarpw3VDFF96s0r+O2v/WKE2pBQigD
+	 2/wlG/31saGrg7XEQ8i8oNJAgxWJQ7YIdGNXYazvsA6KzH/nrRFtl/w2COOGeYDeNvCrB
+	 tkO9543emlNLGelb7PGnxv9egoGQvzl23sOPpr4gyejhj0TkWkRpQlgn7WLihqPqZFxpL
+	 jYH7vydC+r8GIf6PxNBbaAl381fkKvzKnL54y8WVydXuhQcPKirsCqdN/kTrxsku7x8a5
+	 /B5RkMaU+yed1+OcJdkWZypt6kOs5fRJukU751LxgzYPaC+gYubqctG7Nl3WAhk92LQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687634;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Reason;
+	bh=xVWH90kJ9MHfhG/so4VIgBJ7CQ6TRbXrmjWXbH+CDoo=;
+	b=dlNNXzZ9rep+ab8on7DMt+UfEPeiz9HO5V3ZJtM6eQEAMYrElp+Qd9l8oauvhyKiu6RV
+	 ns2l9uQgRZPIDtSK+em21sFsmtiOi2VmhRx7WDjZenpI5XhTlWSsQHBM1IC108pcR/LxH
+	 +LetcS1Y48qtO2VLCmc/8QsXIzFJSDKnvN8yhEgpYGwXQxcMIXYRxdINzAUBmz5N/bDiH
+	 pgbhKrm3nMXIuX0YTiksLPmspEDapRn2xfJZDHsdeHxwfu21OCbeWHmrEaIsgu8OybTf1
+	 IOG99RAKjWdfWNOO4M0hhYun23hJ8g6Bfh+Ah7qpeQc/EvGJIovXK7G/TCl4wpouHmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mbzuai.ac.ae;
+	spf=pass smtp.mailfrom=mbzuai.ac.ae;
+	dkim=pass header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=sel1 header.b=ImBiHv77;
+	dkim=pass header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=selector1 header.b=Bdr07+I6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=66.159.255.51
+Received: from mx19-00a35602.pphosted.com (mx19-00a35602.pphosted.com [66.159.255.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A99606A336
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A99606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13904606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13904606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mbzuai.ac.ae
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mbzuai.ac.ae
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D2ANWA43
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796687571; x=1828223571;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=IeouH2iG0y4LfZrkbii0qYjbNWqdK0+8Krl3RG+LvMs=;
-  b=D2ANWA43Pqp9GXmgGnadLjIcFqx4/S8bToSUZZTUUS9R1NmUxiwEQGn2
-   3UAcFGBOqYuw48yfp/FtdaC+/P+Ji6/LprSyNQkhHoqpXsMKFgmlY203O
-   aspQmG5MMvqMy6kbmzQjhZpmC4LmD/rXTdv0kQu4Bar0Hod+K3LrjVY7H
-   recUGaNKhUXlc0QaPVFIwOyrJD7Er8aKbiUKRBTj2yKiQuwyv7zdYWjDz
-   Sz8VXiUu9e4gQGLUblZzDpYNr3+IEkqgY+RWfOd1PHMnqmg2F5pgNC7sM
-   G78N8YZk0+WaSQQQSH5iF+EvfTKhlguWTOg4DiT+eLpSev2zGGy5ZJlzK
-   g==;
-X-CSE-ConnectionGUID: DkJjTCUZQ+2ZmOcthwjB4A==
-X-CSE-MsgGUID: M7ggycc/QOam2ghSpItPMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5508107"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5508107"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:52:50 -0800
-X-CSE-ConnectionGUID: dCN93O8bQ2CoWFhCpxIj1Q==
-X-CSE-MsgGUID: c4W/YqD5S/mO89GwyeGKxA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15215217"
-Received: from unknown (HELO [10.241.243.28]) ([10.241.243.28])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 15:52:51 -0800
-Message-ID: <49399d692c29849e7ebbd6f7ad62b2998a3d1ce1.camel@linux.intel.com>
-Subject: Re: [PATCH] sched/cache: Update nr_running_avg before testing it in
- task_cache_work()
-From: Tim Chen <tim.c.chen@linux.intel.com>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>, Peter Zijlstra
-	 <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Juri Lelli
-	 <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt	
- <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman	
- <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek
- Nayak	 <kprateek.nayak@amd.com>, Chen Yu <yu.c.chen@intel.com>, Chen Yu	
- <chen.yu@linux.dev>, Luo Gengkun <luogengkun2@huawei.com>, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:52:49 -0800
-In-Reply-To: <20261203073737.2470074-1-hang.zhengyang1010@gmail.com>
-References: <20261203073737.2470074-1-hang.zhengyang1010@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.1 (3.58.1-1.fc43) 
+	dkim=pass (2048-bit key, unprotected) header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=sel1 header.b=ImBiHv77;
+	dkim=pass (1024-bit key, unprotected) header.d=mbzuai.ac.ae header.i=@mbzuai.ac.ae header.a=rsa-sha256 header.s=selector1 header.b=Bdr07+I6
+Received: from pps.filterd (m0510869.ppops.net [127.0.0.1])
+	by mx19-00a35602.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NY9rq3896265;
+	Tue, 8 Dec 2026 03:53:24 +0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mbzuai.ac.ae; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=sel1; bh=xVWH90kJ9MHfhG/so4VIgBJ7CQ6
+	TRbXrmjWXbH+CDoo=; b=ImBiHv77WHAUxVjRlOU0jZjMID36uqBbxL/dSTWRc0U
+	qoWr9zrA0d11zSPYZOE31OcN6qOeCqRODRBiZEWOvVw0Vr35izaW+mIT+OjWKxi3
+	JHimJggaL/vrqvB6K7dT5s4b8JrJsLGbxehzLFTKckU2Q2z/6dMJZO2H7ilxWhme
+	wYBimCaq4hH+5vhW1h4KurOQJ03GOEE2W5HiXVnR5mfR0EqEZWWg0z3hS/q9LBkr
+	H9bjGGoRq6WJC8Gm8hvkOXCiLum1H434NpXXM9i+OsKz3aQvcj6RwtrZDDMBC9K1
+	YcnYe1Qh7trljgpkmKXQ5iTsQgfA7xlYYArPuprLXFA==
+Received: from au1p273cu002.outbound.protection.outlook.com (mail-uaecentralazon11020122.outbound.protection.outlook.com [52.101.159.122])
+	by mx19-00a35602.pphosted.com (PPS) with ESMTPS id 4jcv621ch3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 03:53:23 +0400 (ZP4)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZAQKnlrftzBeW//xQJa/CQpBYeNUYTVUf/qY0CMmVkhiyFGlBDrGhFvG7pqXU2+qkMFXh1TiEoDgjCbbLt2drM93pQ2TPTGRzS7GEJXsbY3FyT/RPMk8joJ20CPy0iscUYF4aSfAqYUhXiVM9BQYG3jsKbtWuMTspN5dXBqmOCawkDRzPiOsgM3pOVQU6MYLdLP8pww+FS3NykENyjmnOwRkcDJHsaUZ20KJvxuvkZoxMebxegCVJ9IvyDBSroivDSxGPfKg3kV649jTKLs4xw9iUcai0nzjhBcwk42+5+C6+4IjICu33g5TTHlRJbieTpY4WUUjgwFTu4y7mcJ1/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xVWH90kJ9MHfhG/so4VIgBJ7CQ6TRbXrmjWXbH+CDoo=;
+ b=Npv8fnfVezLCRxbnzOo/cFr/r8c+9NQxgXLmKdAPpacIZCFksJVqb3nh6xwIK1d05f8LguQtHNM41olBD9xrbchuvEIakpIWtI1T7oiXN08MgCze0VVbzdyt1n67wCIqAYdKWlk9ydm0SHl3EBMa5t4dXKIoyNZFB4E2qRXszyVC+TW1hE1GyW4Gw7aWpf0lZ1Z7YV4pZS4dNgmD0ZLci1osWWMh0aPxhx/vknd08OO/WGTr2Dxmr2FCP5e42HxisftZbBOv/KQ2v7myNE1uaW1cfpFoEx3Kv0yAxUsIlXJdHOySL/pmkeuvWZ7o14rSmSsaOMvm9dwcUVEQSx2uhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mbzuai.ac.ae; dmarc=pass action=none header.from=mbzuai.ac.ae;
+ dkim=pass header.d=mbzuai.ac.ae; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mbzuai.ac.ae;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xVWH90kJ9MHfhG/so4VIgBJ7CQ6TRbXrmjWXbH+CDoo=;
+ b=Bdr07+I6LJXl59OTv8DQ3KNe4vhlk8nTWHrlvr9iD60DsfvEbXClWyHWtnCxFIDibpEttTBXUlqdwWs0bfJXt3RwgR9SMaR/tthTlud9fuIe70hcDpwwa/FKqrAGpTLeUFG8QOfzKc+WgsocepV/RqrZqkDuhvZ1G0arj3WJxzA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mbzuai.ac.ae;
+Received: from DX6P273MB2314.AREP273.PROD.OUTLOOK.COM (2603:1086:300:c1::5) by
+ DX1PPFCF1BCDE1C.AREP273.PROD.OUTLOOK.COM (2603:1086:308::1a9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Mon, 7 Dec 2026 23:53:20 +0000
+Received: from DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
+ ([fe80::fe49:7015:de37:9815]) by DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
+ ([fe80::fe49:7015:de37:9815%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 23:53:20 +0000
+From: Cody Wu <cody.wu@mbzuai.ac.ae>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Gao Xiang <xiang@kernel.org>, linux-erofs@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, Cody Wu <cody.wu@mbzuai.ac.ae>
+Subject: [PATCH 0/3] lib/zlib_inflate: sync inflate_fast() with zlib's faster loops
+Date: Mon,  7 Dec 2026 15:52:21 -0800
+Message-ID: <20261207235224.1685-1-cody.wu@mbzuai.ac.ae>
+X-Mailer: git-send-email 2.52.0.windows.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SA9PR03CA0003.namprd03.prod.outlook.com
+ (2603:10b6:806:20::8) To DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
+ (2603:1086:300:c1::5)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,199 +116,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DX6P273MB2314:EE_|DX1PPFCF1BCDE1C:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6ee00048-79d4-4a6e-c05f-08df54bd456a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|786006|366016|376014|52116014|1800799024|11063799006|5023799004|18002099003|3023799007|260925021311599003|260925021911599003|10067099003|56012099006|260925022911599003|261026140227099003|261022115727099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261102123227099003|261021123027099003|261009223027099003|38350700014;
+X-Microsoft-Antispam-Message-Info:
+	npnUcrOiwlRix9euE0Ptkw+zNS4d24kRqH/6w3pVDYJfVGJ8TVyj1+Nzy6fDvyAdM9ZFo1yEQ6NxkpedEYN+dy9iLjce7nIKNy2Kjio3RsJ/98+crtDqSPWI+MICbWOMjWRYf0TjKH+9C8gZaWtW2xq2CQphL9lcDl3+OxriMNl8ZgYJKKkksTKyC6V529ADQfYLpfgsILFV8kCMddAyRUUZgVxWikLS01YBOkAMkF8YgwVD6h54vxEWjzZqZ7i54p1KrPxIF5xN5a8Rpye2S2eGovRabahpI/fIAuyJGk/QSdOh7DmaubFjsWElNavLi5Uw6DZmjrmGhcVCc5jGFRwy9E85LRtiLUDkxdQ0xlWZ6P3r6mE+GU+yA2fhVQdR32B0aYJMU0jrWjqiq0Zgy+XQujsEwifpfoS6vtXwCkOli+lEDMIwiWYSyYLDhxMbclYzQtzS5MszyEWwuvTERm9uIQNU3toS6WUfAbQLCVUx3BlbmX5UWjp40DZhV2kzgOE6p+nmKKE1Mx+aj8rp/748DXPwVzDYSn2AZy7Wtzg0B/bPC+PHZHJfG9cpR8qaa/t/cHx/cndr1nvBxPHcUhSz33e2I6Lml4TUxZlKK5koGUaCJumPABfV+1cj1xLOPEJnfks/HEXqVglhQXghhh08HAcQS0Ofu66qWLkAYo9YzS5qzG+HQfyWtMj85esHFW/7fqi1gq1uk+mLKtSDlvIhv04R1YcMLLrrN2xTaqs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DX6P273MB2314.AREP273.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(786006)(366016)(376014)(52116014)(1800799024)(11063799006)(5023799004)(18002099003)(3023799007)(260925021311599003)(260925021911599003)(10067099003)(56012099006)(260925022911599003)(261026140227099003)(261022115727099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261102123227099003)(261021123027099003)(261009223027099003)(38350700014);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ukUvda+v1NwixFz7JCLaNwMOp2RmWj0lCj/9+GVVCNt7A+8/3kd+q2X/fcpP?=
+ =?us-ascii?Q?t5qHZvXdIUvE/K0vErtkI061lmvDvsID6GssbBQTv+VJEj6yrAIS/4Hf0Gpi?=
+ =?us-ascii?Q?GuFlon/ZFunHdo0dym41SUA1CImi/8/JfEPhffDLPGVBVAwfLXRiMnCRZqNc?=
+ =?us-ascii?Q?Sd1EJvqbNozX08595LCQU8ZE6ERd13XehCJnkeVO2r6PP+xAlQFxSDPHFzul?=
+ =?us-ascii?Q?H3YII450kAV8bQUv6Sg714DP19RiTj3Ls1/YrUaXKMO443+eTh9nTeJwYGVY?=
+ =?us-ascii?Q?bqwuG7reVZxe6CMwm3Htq6XpT/JhapRDNWC+B0vaVsIiEUYpjWwelT65Zc4z?=
+ =?us-ascii?Q?/7JDi/HQGRYmOrI5o8AmIvCdUdJxXRtuiYa0ZPnwRBnTSsb1d167J1ifF7KI?=
+ =?us-ascii?Q?FGrsbfTz3gNYcFoc9C826bznoi+hrwGnYTF5dyBuYvP+aFUvQZYPJaQZ/KSi?=
+ =?us-ascii?Q?B3lMi+95CpRWfB6qQ8cr9FxPCHZWu4Am/uGrTrq53eS8J0UYwgjERU0RsDgd?=
+ =?us-ascii?Q?fA9rf0stYOFk+DTcdk6Fkyxy2cHEsWGdM27jhevsYG3Q3sGBeQrwsLnYQo2f?=
+ =?us-ascii?Q?g/MWSW2Sr/Ogu0FK7EJ/u84oMUPeMSQS6w1151ClWRrYalOLyCcKA5tEc774?=
+ =?us-ascii?Q?pfnCbkzPsM1xVTGBxqhjEWbnCqBuwm46ghoUYzMf8yz0Udt3Wp+uehQsaX9F?=
+ =?us-ascii?Q?rHKgv+FrrZQSz67a+yEeOiN4sSlTqF+8/xa2qiQ3AA1D6fpYplozuevLMbxc?=
+ =?us-ascii?Q?glV/5DcA8lOnWvfHoXNCDUUtC17Gq4nDYVxb089c4eBaTBe/SryTqzkVRjfe?=
+ =?us-ascii?Q?HjhiVvG4ODC3Q1xTWQyaA7ilwylRbHuFzD5CVTG8Gtxt0N9nG41F7lqeH4f5?=
+ =?us-ascii?Q?sY50baA++a399aAqSCDt37Zf5xa8tUAq+MsA08B2h+Vs1xsL98G02BcrSY18?=
+ =?us-ascii?Q?5i7OwuLl3x9L/dpqdO2Whyh5H5D74X77CshpBr+pt2gHyJDQfj3de1VXltFR?=
+ =?us-ascii?Q?6inKFk3Pm4iw1HUvh7/tc5w/4Znic9VvDh9Wi1zZyTpyOQtkkf4hoa2+F4ob?=
+ =?us-ascii?Q?hMsLpRzQn5QHWN47CMs6P/914rQi8jmbCqUTbA3ts8vCAcgxuz7QG0JRky9i?=
+ =?us-ascii?Q?WISkdJC4HRUM4ZlnWHJD8hwwLd+3ROW5yW3L+dnVvDGH9zvzpy0654yg1pPr?=
+ =?us-ascii?Q?KrOv3BlIZdQAK+fBfEi3SzGmzkIdP8XFRj/ea4zvdz2/mcE7DQS6obaa1vbe?=
+ =?us-ascii?Q?FRsE1fIrwQvtyDbzQBUVVL7+KENyN06doryGgyMC0Nq8CxsddC8jaPkcE2oC?=
+ =?us-ascii?Q?0fNZYj+oXyBOb+NmDiEXDG3xS91mCev7KJlA11c0QZlFTmf1u3gdQLYhAG0l?=
+ =?us-ascii?Q?hQg4QPglNnr8u9O8yoRisdJZk68PLw+yf1CJhOgB4bG6yoXNFW/d45pxE3GW?=
+ =?us-ascii?Q?E4NPGFgb9BTGeoSIVAy6R6Re2X/6Gj4Ku8yQzaMK413ZtHRtjWvI+awjT8M9?=
+ =?us-ascii?Q?3Y7QQjQJLKmxXhBTy/IAB0Yr6M+WXkAvyYpr7k1TMtyf5C+r14D9+S6h8KgG?=
+ =?us-ascii?Q?chDQsYPBXSBd2vslg8nlQGAgjsN/tSiOgpaAzh0/XZ1alfenpz3rNYhx3qIv?=
+ =?us-ascii?Q?TrYUusgYtEGY+M2Qlpn0YIWAIlOm9OacB5JFqTN5ezY9HzdSy9xHeIFI2okZ?=
+ =?us-ascii?Q?nmZAcmgLNRVlTF1nQKH5s4AhY5lArbmC4SHzlMOLYLNg7q8OQJDy8poPIi7+?=
+ =?us-ascii?Q?ZlduL1EGzw=3D=3D?=
+X-Exchange-RoutingPolicyChecked:
+	DHV3DubDoa+L0NTHh0OsYrd/Y0UchEcVQBf8tTPrX8QInTHd9c6Z3PVMiK+vnA6RWnJcmyQS1o5kFTlXW8tfVkFLNj63uuYO+hJmQbt7tyDsKRNNLnPAVaPAi5UZihYuKUCbPHMCWUz2bvoZ+/ZlaL6skxFirXQnDu8BA/OxwO1lm5845vEQArytarjtRCbTduHNRGXT7mhtGNNDWbt7T4SZSTU6nzUQNDciTP/dd5ioN836WzuYo7VEMN589XTLrW+d7Ro9Yh//nSB9NLr9k+sFHg3IVlFlSKzNFc6RsJs/pQuD1lOFycDikw89ecfcNCxZRxzb8Ry8H0Rur92rzg==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	SYuf1l0mTNzZhHmVHAY0f4XBffFMTMpJbtVjdKgtj0x0w+3Kw++ctsaGBR1K0skKNVruVAUU7isjVz8q71mjhwmzClhLmUi6IvkrPB7TdCBXVyde5c9DDl/5A8qOgEU9x1CQsPwh09/XmPzTu3PN8/NdHwImA7rT63SjVxX5vCgHej+VlPtbzxqC9/DpcWmN2hu8nbdJ3HwDYKqKqz14b1/H0fIeXW+YWeIOQ0C+77zPeFpy414b1yaWnXaF8qWiAITncECS5TGERn7Z+YmIIldn+++dM+3g5IddJ10keQwoSwyKEUZ8M7TKz1Ltq+Q6tyJ14qqsUkWLFOB+RtVrgKaiVFJbXP/mCmy5lFL8pKdf1Ps85YEPnY6nZnUHgh3LaaBdcY/pgFpeyVQPEexDZhYLY3Xahl18dJmuH9PonLxCB61fzrznscWebZ81cYb9AngQT6vCtKz0oQ4j0ZFv4RETixgcPuobe3cyRy97iig8Sh3QLoXvSMmX0/Zh2dJeo64zIIVOZYDmqY3k5AVb+FvQ2iydCVbQYjWJhnUsXHJb/uJsdUEKK+59Jmx/yJv6TjMbiy0izWpO5U/H2hMxAwmCHE1gV1991r/Oc3tvQzT3fDYtqXvD3EBcr2Yst/5a
+X-OriginatorOrg: mbzuai.ac.ae
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6ee00048-79d4-4a6e-c05f-08df54bd456a
+X-MS-Exchange-CrossTenant-AuthSource: DX6P273MB2314.AREP273.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 23:53:20.6201
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: c93272d3-1b07-4b3d-a3b6-19b34a973915
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +O9IcL2faztnwI+NCWUW2vqdNdmBccudmGCIHV8MhQ7q88xIvLQZwuuipCAxdGcw9hY3GkCAKsjm48iOb7l69g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DX1PPFCF1BCDE1C
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX87PP9hoNmh0u
+ B4yiWo8xtvZknQ/A/x8DgnGwY1davzdqUhPwCrq5FgjxjefeGR5H1oVYislREOxuOmv5y5uXFrF
+ 7AndVwvsQHLh0gojdc199WOyE1XZyuU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4NSBTYWx0ZWRfX86W+8k85Z/QF
+ qOOUmTEIqzq08WSohY86Ur7izcl8tyCDxeh4r3kmKEAvLNjD1sc5we7a05aBlInnz3iGf5b8sNF
+ 5WQ83eOtCv0lmvnclfa5r5Jyz65dmTsnxrL6ptDdXxEyjdijnemV5vaGeJz/pxLI6t4OlChPbG0
+ h6xRqx8UfPKJz1TVdBO59SIC2hpd1rkBw9lfghcQ+t/fh/ckPqG3I1waGdv5trVoeb8bnlhwboH
+ 497WTRC5vcMBihm0idt2/K9l8hcmV+yO4nKRtOlf/HisIqkFm4finDpSpPKiUJPELHp3alPIQ1j
+ wumcAaYeEX89go+AgFAGQxidE9wwZiDl1Qg9VEqy22aE1wehnytHvaK8N8MXzK3ipzK9igblnr8
+ xphKJjFRKH/Su6fgqJh+97d75X8bjHEmmOboDIvnX8OCUZfAuuzsSA3sV5NDx4Yyxk5Wq4Xf+GO
+ AJFsVttf8xxFBhRAmbA==
+X-Proofpoint-GUID: 4aaomSCcOL1AleKmXLMci6-ioFzcX4vc
+X-Authority-Analysis: v=2.4 cv=GYiCDgXL c=1 sm=1 tr=0 ts=6b1746f3 cx=c_pps
+ a=pH+/04ijxwKutgbLOsIcMg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=aQvQCa7QHqIA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=QdMwLR48cosC4d8wL4pC:22 a=1OPiFu0_GU543GzHaBlU:22
+ a=NEAV23lmAAAA:8 a=bG0fINBBxG0jabCFTpUA:9
+X-Proofpoint-ORIG-GUID: 4aaomSCcOL1AleKmXLMci6-ioFzcX4vc
+X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11989
+ signatures=596817
+X-Proofpoint-Spam-Reason: orgsafe
 
-On Thu, 2026-12-03 at 15:37 +0800, Hang Zhengyang wrote:
-> task_cache_work() returns early when invalid_llc_nr() is true, and it
-> updates grp->nr_running_avg only at its end. invalid_llc_nr() also tests
-> that average, so once a burst of threads pushes it over the LLC limit,
-> it is never updated again. The process then loses cache-aware
-> scheduling until it execs or llc_aggr_tolerance is raised, even after
-> it goes back to a few threads.
->=20
-> The early return is meant for single-threaded processes. Split
-> invalid_llc_nr() into llc_single_threaded() and exceed_llc_nr(). Return
-> early only for a single thread, a zero llc_aggr_tolerance or
-> exceed_llc_capacity(), and test exceed_llc_nr() after the scan has
-> updated the average.
->=20
-> Processes over the limit now scan every epoch, and the limit is tested
-> with the current epoch included.
+zlib's development branch has had faster raw inflate since November:
+root tables of 10 and 8 bits for dynamic blocks, and where unaligned loads
+are fast, a first loop in inflate_fast() with a 64-bit bit buffer on 64-bit
+machines, or a 32-bit one on 32-bit machines, that copies matches eight or
+sixteen bytes at a time.  This series brings those changes to
+lib/zlib_inflate, one upstream change per patch.  It speeds up the kernel's
+raw inflate users, such as EROFS, btrfs and squashfs, and the pre-boot
+decompressors of gzip-compressed kernels.  The workspace size does not
+change.
 
-I have also noticed this bug earlier, haven't sent out the patch to fix it.
-Thanks for the reminder. This is my version that's a bit simpler.
+Speed of the whole series in MB/s, before -> after: lib/zlib_inflate built
+in user space with the kernel's flags, one core of an AMD EPYC 9334, raw
+deflate made by zlib at level 6 from the Silesia corpus:
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 5770ae37d1dc..6fcf2ebfbb51 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -2018,8 +2018,8 @@ static void task_cache_work(struct callback_head *wor=
-k)
-                return;
-=20
-        curr_cpu =3D task_cpu(p);
--       if (invalid_llc_nr(grp, p, curr_cpu) ||
--           exceed_llc_capacity(grp, curr_cpu)) {
-+       /* Nothing to aggregate for a single thread, and no scan to pay for=
-. */
-+       if (get_nr_threads(p) <=3D 1) {
-                if (READ_ONCE(grp->cpu) !=3D -1)
-                        WRITE_ONCE(grp->cpu, -1);
-=20
-@@ -2089,6 +2089,20 @@ static void task_cache_work(struct callback_head *wo=
-rk)
-                }
-        }
-=20
-+       /*
-+        * Update nr_running_avg before invalid_llc_nr() reads it, so a gro=
-up
-+        * that was once too wide can regain its preferred LLC when it shri=
-nks.
-+        */
-+       update_avg_scale(&grp->nr_running_avg, nr_running);
-+
-+       if (invalid_llc_nr(grp, p, curr_cpu) ||
-+           exceed_llc_capacity(grp, curr_cpu)) {
-+               if (READ_ONCE(grp->cpu) !=3D -1)
-+                       WRITE_ONCE(grp->cpu, -1);
-+
-+               return;
-+       }
-+
-        if (m_a_occ > (2 * curr_m_a_occ)) {
-                /*
-                 * Avoid switching sched_cache_grp->cpu too fast.
-@@ -2102,8 +2116,6 @@ static void task_cache_work(struct callback_head *wor=
-k)
-                 */
-                WRITE_ONCE(grp->cpu, m_a_cpu);
-        }
--
--       update_avg_scale(&grp->nr_running_avg, nr_running);
- }
+                      whole stream  16K in/64K out  4K in/4K out
+  x86-64, GCC 14.2     486 -> 800     453 -> 704     404 -> 549
+  x86-64, clang 20     476 -> 806     444 -> 707     394 -> 543
+  i386, GCC 11.4       393 -> 618     371 -> 538     335 -> 404
+  i386, clang 20       463 -> 720     432 -> 602     382 -> 424
 
-Tim
+EROFS on x86-64 user-mode Linux, reading the Silesia files with a cold
+page cache, in MB/s (best of 10 to 15 passes):
+
+                                         before  patch 1  series
+  mkfs.erofs -zdeflate                     243      250     304
+  mkfs.erofs -zdeflate,level=9 -C65536     342      356     465
+
+Each patch gives its own numbers and tests.  Every call returns what it
+returned before, with the same output, the same input and output consumed
+and the same message, for valid and damaged streams alike; this was tested
+in lockstep with the unpatched code under ASan and UBSan as x86-64 and
+32-bit x86 code, and under qemu-user on arm64, ppc64le, s390x (big-endian)
+and 32-bit ARM.
+
+Gao Xiang offered to test this for EROFS.  An earlier version of patches
+1 and 2 together, sent to him in November, also ran natively on arm64
+(Apple M5 Pro, Apple clang 21, -mgeneral-regs-only): +50% to +75% for
+whole streams, +36% to +54% in 16K/64K pieces and +10% to +19% in 4K
+pieces.  Not tested: a booted arm64 or 32-bit kernel, and the 32-bit
+powerpc boot wrapper, which the 32-bit loop now reaches but which I could
+not build.
+
+The patches, the tests and the measurements were made with the help of an
+AI coding assistant (Claude Opus 5.5).
+
+zlib commits:
+https://github.com/madler/zlib/commit/22c0866f265d5a20a4d7a30cf4fbe9a49448afe3
+https://github.com/madler/zlib/commit/fc3dc8a7c0cba1550bfeb4b815cac87c8f6fe70a
+https://github.com/madler/zlib/commit/fd3c7155de0e7cae0f129e2fc2fa4d2df07f170d
+https://github.com/madler/zlib/commit/16697f8310ef64707ff25a9c90754ab79431fc6a
+https://github.com/madler/zlib/commit/3491b75ad347a8560027750e25b1fb0c9e3e5d0c
+
+Cody Wu (3):
+  lib/zlib_inflate: use root tables of 10 and 8 bits for dynamic blocks
+  lib/zlib_inflate: speed up inflate_fast() on 64-bit machines
+  lib/zlib_inflate: speed up inflate_fast() on 32-bit machines
+
+ lib/zlib_inflate/inffast.c  | 438 ++++++++++++++++++++++++++++++++++++
+ lib/zlib_inflate/inffast.h  |  14 ++
+ lib/zlib_inflate/inflate.c  |   4 +-
+ lib/zlib_inflate/inftrees.h |  16 +-
+ 4 files changed, 465 insertions(+), 7 deletions(-)
 
 
->=20
-> Fixes: 7b34bb1ca324 ("sched/cache: Skip cache-aware scheduling for single=
--threaded processes")
-> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> ---
->=20
-> Notes:
->     Tested on tip/sched/core 74ce3843347b in KVM guests with debug kernel=
-s.
->     A process runs 16 busy threads for 1.5 s, then keeps 2 busy. I read
->     nr_running_avg and grp->cpu with gdb, two runs each:
->    =20
->       guest                   before                after
->       2 x 8 cores, no SMT     avg 8, cpu -1         avg 2-3, LLC set
->       2 x 8 cores, SMT2       avg 7, cpu -1         avg 4-5, LLC set
->    =20
->     Cost: on a 32-CPU guest, four hackbench -T processes over the limit
->     take 0.665 s before and 0.663 s after (15 runs each), and
->     task_cache_work() is below 0.01% in perf. I could not test a large
->     machine.
->    =20
->     Not changed here: update_avg_scale() rounds each step toward zero, so
->     near the limit the average stays on the side it came from (with SMT2,
->     5 threads after a burst stay excluded). Rounding to the nearest value
->     makes the decision flip often around the limit instead, so that needs
->     hysteresis and a separate patch.
->    =20
->     I used Claude Code to find the issue, write the patch and run the
->     tests. I reviewed the patch.
->=20
->  kernel/sched/fair.c | 36 ++++++++++++++++++++++++++++--------
->  1 file changed, 28 insertions(+), 8 deletions(-)
->=20
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 2d9d3d686261..24cd99ed54aa 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -1492,13 +1492,14 @@ static inline bool fits_llc_nr(u64 nr_threads, un=
-signed int nr_cpus)
->  	return nr_threads * 5 < (u64)nr_cpus * 4;
->  }
-> =20
-> -static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_st=
-ruct *p,
-> -			   int cpu)
-> +static inline bool llc_single_threaded(struct task_struct *p)
->  {
-> -	int scale;
-> +	return get_nr_threads(p) <=3D 1;
-> +}
-> =20
-> -	if (get_nr_threads(p) <=3D 1)
-> -		return true;
-> +static bool exceed_llc_nr(struct sched_cache_group *grp, int cpu)
-> +{
-> +	int scale;
-> =20
->  	/*
->  	 * Scale the number of 'cores' in a LLC by llc_aggr_tolerance
-> @@ -1512,6 +1513,15 @@ static bool invalid_llc_nr(struct sched_cache_grou=
-p *grp, struct task_struct *p,
->  			    scale * per_cpu(sd_llc_size, cpu));
->  }
-> =20
-> +static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_st=
-ruct *p,
-> +			   int cpu)
-> +{
-> +	if (llc_single_threaded(p))
-> +		return true;
-> +
-> +	return exceed_llc_nr(grp, cpu);
-> +}
-> +
->  /*
->   * A task counts in nr_pref_llc_running while it is queued on its prefer=
-red
->   * LLC (pref_llc_queued) and runnable (!sched_delayed), keeping the coun=
-ter in
-> @@ -2018,8 +2028,12 @@ static void task_cache_work(struct callback_head *=
-work)
->  				     READ_ONCE(llc_epoch_period), 1)))
->  		return;
-> =20
-> +	/*
-> +	 * Don't scan for what can't be aggregated anyway. The number of
-> +	 * active threads is only known after the scan, see below.
-> +	 */
->  	curr_cpu =3D task_cpu(p);
-> -	if (invalid_llc_nr(grp, p, curr_cpu) ||
-> +	if (llc_single_threaded(p) || !get_sched_cache_scale(1) ||
->  	    exceed_llc_capacity(grp, curr_cpu)) {
->  		if (READ_ONCE(grp->cpu) !=3D -1)
->  			WRITE_ONCE(grp->cpu, -1);
-> @@ -2095,6 +2109,14 @@ static void task_cache_work(struct callback_head *=
-work)
->  		}
->  	}
-> =20
-> +	update_avg_scale(&grp->nr_running_avg, nr_running);
-> +	if (exceed_llc_nr(grp, curr_cpu)) {
-> +		if (READ_ONCE(grp->cpu) !=3D -1)
-> +			WRITE_ONCE(grp->cpu, -1);
-> +
-> +		return;
-> +	}
-> +
->  	if (m_a_occ > (2 * curr_m_a_occ)) {
->  		/*
->  		 * Avoid switching sched_cache_grp->cpu too fast.
-> @@ -2108,8 +2130,6 @@ static void task_cache_work(struct callback_head *w=
-ork)
->  		 */
->  		WRITE_ONCE(grp->cpu, m_a_cpu);
->  	}
-> -
-> -	update_avg_scale(&grp->nr_running_avg, nr_running);
->  }
-> =20
->  void init_sched_mm(struct task_struct *p)
->=20
-> base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.52.0.windows.1
+
