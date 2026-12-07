@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661931;
-	b=C9gkIGB4cdiCBEh/mQzuQwcmX8wP1BlwOF/3oCvxQzqcr9caAI1PSElda0UtQlA5eHb+
-	 IKZnO1UFypKUc+55i5/vpf0IlWMORfaDgHlkaSz/Wkp9/4cdwsMJdT0CCrSgmt8VxOqcs
-	 Stlc8hfrGn8jvTsqjLlfCzfI7jFwN10eZM6M6wBPHMxdcbGwwMNn/e1yhIMsYikNDZpbG
-	 aGfbUd9EPAej2KB27OqG7xzAOwPJmqwxuEEgoZXVT/F18YiMP8OcHHgsbHeMcbA25gSay
-	 oB8O7I+7K332wWJysLUW3Ly7u5qB15fOefiTc5D7prS9VnQ5dvotFnoOkrPdVzUfECA==
+	t=1796661940;
+	b=x7fOD3BGGcEK3+UXCQ9C0+lqI/mjHkEsS77rrroOg9GC1scav0K81YkJ5gKhC9NmR9Dr
+	 1Uw6WQN39qvEOS4L3eMm9Mkz85dFb9mWXODNqyRijXYBf2lhSJcgNBCCJuEXnt48vTAz5
+	 qRIj5xG6yU0hHneaf0yVIwqh6j4w/E+fHy+5GFpQY+gsiuDPNyjLrHPkE7AGaVgx8YXG1
+	 N4uqZD1Fd95FJjScBEw/nY+MRkjN3USnoZmLwyssmVeAda67uUhacZ6zzagT+c8rPQSi1
+	 2t2Kcj6PbJuS0IfhQDt//CH0XEszD82ykj3Xxb52q1/MW4UfS1H0gfHyj0sTdBE4B7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661931;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=BWt1yRziK9GaekvdUTQd5bwQeP4zhwmJYJIUUHMbmBQ=;
-	b=TgpMaHpr3yELOYlOC38GpMUeJ+nzd7/SHnOFs2Gb28Jhmyc8FAeVPLh9Yq71Rm8c6A3q
-	 3x0ckz2Cl4FAMGVYINl9uoAU+8PT4qZqwUrO54Xj1uVX7OyxUiwjjxgKe/OZFHBkvemBU
-	 9zu7q8fSAnQYp7m5jjVeM4OQ7g9A/mQycz+yjT8fm+93p5b5FEKNTkabHJjhqIEefA9Go
-	 kWpw40NrYDc7J1K28yGH+2O13fYfcNl6/+PgXds/xZrnyEkdrxOhsIe4Pe3d+VrMkE1+o
-	 lpVF0yD4CVMK3tXbjFdezDudNuRNDrYiyO7aCMCVz9N5zb+ZrZnL+A2vMLS8eyEPOhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661940;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hek1smEyb3P8vPjl29hbc+fSkGb9gxg+pUx6sKp5I4U=;
+	b=LYVSzeVACebcwkzbMK9T6IfOmw7C8af9B50Jvr+AJwwjqWIJsnFLQ/Tj5HAZbJYom04o
+	 hsqzkfZwWZ5DFkhmsAKaT7Hm84z1hcgOWC489aVT+4pSYj3CAzIUhM6t5HGCZ3vANg/Sw
+	 MwaXvX+uAF041qKw25lmKzMLN/RqnZPs1e4LMhQOQrO4PYeQs4wOxkqd7wQBpGJQe8gWD
+	 2hCHp9GEFQaFrcBJAqpihmIfNYpQOXlHPfk632rYHM5tOXs+59fEWbQ5nJulnkp2qY6bR
+	 qyHeAckHxXFWeMcU2IUkkrVr6XpV75Hh0Mboal5q/tLoT5veBzXxOXsg29+lvVzKj4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KbfENHFP;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGgqGgVd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360F0606A321;
-	Mon,  7 Dec 2026 16:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 360F0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83442606A324;
+	Mon,  7 Dec 2026 16:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KbfENHFP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796661930; x=1828197930;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BWt1yRziK9GaekvdUTQd5bwQeP4zhwmJYJIUUHMbmBQ=;
-  b=KbfENHFP0NF5NCNJDNmziZGHLMM+sVc16VnZrtYmFQIiM+jFIXGjFtHd
-   t51JfGU34CkvOtoudFQkEwsRlZiKqFYsMsAsx4hHNFqUlHDJsxIkXqpmb
-   1zZnacW+JbxDxmQpVy/WH1ImvHXeOKlz19sn35I9+czHNlt9xbt2NsJng
-   4BTMnGhXdXFNma0r04xwpRdEPxEiRu/p5/OGXIfXqlj8AZaATldtY7g0P
-   m7kurjRVa9ehz6oIeXR6imEtImR5Bm0b01KWlGAX967P/h2JWeUul5RI2
-   lpm6uGs//IkhkpZm/m+vz5yC45mWodBN0A7VOsfrO/C4c67e3OnEbrr+z
-   Q==;
-X-CSE-ConnectionGUID: /L4ueliKSCqueRIL6VZgjQ==
-X-CSE-MsgGUID: OgNPCyxXQCy68bLH3Pg1Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5584791"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5584791"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:45:29 -0800
-X-CSE-ConnectionGUID: WNV9H8u4Rg+rb8hSKTkhow==
-X-CSE-MsgGUID: COaQxgLRTKyt8BXP+p3jjA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15022769"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:45:25 -0800
-Date: Mon, 7 Dec 2026 18:45:22 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH v2 0/5] x86: Initial support for MaxLinear Lightning
- Mountain
-Message-ID: <axbiosoWSsBQtE_Y@ashevche-desk.local>
-References: <cover.1796654085.git.daniel@makrotopia.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGgqGgVd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB3D1F00A12;
+	Mon,  7 Dec 2026 16:45:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796661940;
+	bh=hek1smEyb3P8vPjl29hbc+fSkGb9gxg+pUx6sKp5I4U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=KGgqGgVdNqpXoRheOU2HGgyouCGb1laHFRDqxRW4Y9G8Yra6rIJ+WingSHKv6nQ0P
+	 vPo1YymD0OLxLHsZ4YZQkN59nnuoaciQSci76ha1ODSrmpG/5sXez32xBlMQzDjujc
+	 2YmYhL9kpxV8asrOOUIow1zE5x3PY5V56EXuCX8tnUrkCT3VTo8vEOVskijJSTlOIu
+	 GQm6QEK+wkh7YhAUdusBqUpeXDQWXtmHhObgf/3Yja4jVzSP00DQ8ybog8XbRi6IsQ
+	 QxvJKDIZ99r3B8afV+TDj9+pTK+86eelRNWZyyMXQissYSxvpTN+Xuk0m/zM7B7aXP
+	 lzfKBGrh3Ercg==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Date: Mon, 07 Dec 2026 17:40:52 +0100
+Subject: [PATCH RFT 15/19] pinctrl: tegra: Pass struct device * in clock
+ registration
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,97 +53,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796654085.git.daniel@makrotopia.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-15-c6e928b44ea4@oss.qualcomm.com>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Tan Siewert <tan.siewert@9elements.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Taichi Sugaya <sugaya.taichi@socionext.com>, 
+ Takao Orito <orito.takao@socionext.com>, 
+ =?utf-8?q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+ Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+ Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+ Mengyuan Lou <mengyuanlou@net-swift.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>
+Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev, 
+ netdev@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1659;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=/he73KjKYd5rJspRebQgxus8iQISCbOZUVulVy20yMU=;
+ b=j6nbLYE4eNBGm8uBdM3Mlt1k3shqbfJC0sGGhuGiG9Szv9i/fc5JdevROTaUEc4hAUbdWKf8Y
+ f+0+r64tODVCGAeuAzjKfgS0Mlwviomq1TxteJNkNK7OzE+6MjEiWFn
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-On Mon, Dec 07, 2026 at 02:49:47PM +0000, Daniel Golle wrote:
-> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
-> URX641, are network processors built around Atom Airmont cores. They
-> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
-> device tree to the kernel. Drivers for several of their peripherals
-> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
-> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
-> for any board using them.
-> 
-> This series adds what is needed to boot the MxL25641-HDK-6 reference
-> board (URX641, two cores) into a shell on the serial console:
-> 
->  - the "intel,lgm-asc" compatible, matched by the ASC driver, is
->    documented
->  - the HPET binding is converted to DT schema, so that the new device
->    tree passes dtbs_check without warnings
->  - root node compatibles, a platform Kconfig option and the device
->    trees themselves, in arch/x86/boot/dts
-> 
-> The clock controller only probes with a node which follows its binding
-> once "clk: mxl: Look up the CGU regmap by device node" is applied. That
-> fix was patch 1 of v1 and is now sent to the clk maintainers on its
-> own [1]; the series builds and passes all checks without it.
-> 
-> The x86 device tree code already sets up the local APIC, the I/O APIC,
-> the HPET and the secondary CPU from this device tree, no change is
-> needed there.
-> 
-> As Krzysztof suggested, I would like the series to be merged through
-> the SoC tree, as Documentation/process/maintainer-soc.rst describes
-> for a new platform, and it is based on soc/for-next. Dave, Thomas,
-> Ingo, Borislav: an Acked-by for the Kconfig patch would allow that.
-> 
-> The device trees are in arch/x86/boot/dts, where the dtbs, dtbs_check
-> and dtbs_install targets find them, which Krzysztof named as the
-> preferred place. arch/x86/platform/ce4100/falconfalls.dts stays where
-> it is: nothing builds it today, most of its bindings are still in text
-> form, so moving it would only add dtbs_check warnings for a board I
-> cannot test, and Arnd has raised whether the CE4100 platform should
-> stay at all.
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-And I said that it perhaps good to stay for a while, removal is easy.
-The only problem for maintenance we have is related to serial 8250
-driver as this platform uses a very specific callback quirk. Perhaps
-we can get rid of it without messing up with other code.
+Clock registration functions allow the clocks to be associated with
+their provider, e.g. to track their runtime PM state. Pass the nearby
+struct device ptr to enable that.
 
-> Sebastian, the converted HPET schema names you as its maintainer, as
-> you added the device tree support of x86 and the CE4100 device tree,
-> and I have no CE4100 hardware. Please say if you would rather not be
-> listed there.
-> 
-> Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
-> standard boot protocol and passes the device tree as SETUP_DTB:
-> 
->   tftpboot 0x8000000 mxl25641-hdk-6.dtb
->   tftpboot 0x8200000 bzImage
->   setenv fdtaddr 0x8000000
->   setenv bootargs mem=4G
->   zboot 0x8200000
-> 
-> mem=4G is required with this boot loader, its e820 map reports RAM
-> from 4 GiB to 17 GiB which the board does not have. The console is
-> taken from stdout-path.
-> 
-> Tested on a MxL25641-HDK-6 with v1 on top of next-20261127: boots
-> into a busybox shell from an initramfs with both CPUs online, serial
-> console input and output work, reboot resets the board through the
-> RCU restart handler. v2 changes only the order of properties in one
-> node and drops the clk fix from the series.
-> 
-> Checks run on v2: dt_binding_check and dtbs_check with W=12 and
-> DT_CHECKER_FLAGS=-m, dt-check-style --mode=stricter, yamllint -s with
-> the bindings' .yamllint, dtc with all checks as errors, and
-> checkpatch.pl --strict --codespell, all without findings.
-> 
-> Known limitations, to be addressed separately:
->  - a panic or emergency restart hangs, as
->    native_machine_emergency_restart() never reaches the restart
->    handler of the reset controller
->  - the kernel probes for a CMOS RTC which the SoC does not have, which
->    costs about a second during boot; Andy pointed out that Intel MID
->    has the same issue, and a common solution for both is the plan
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+ drivers/pinctrl/tegra/pinctrl-tegra20.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/pinctrl/tegra/pinctrl-tegra20.c b/drivers/pinctrl/tegra/pinctrl-tegra20.c
+index 1a1758fd7def..da66c0de8c82 100644
+--- a/drivers/pinctrl/tegra/pinctrl-tegra20.c
++++ b/drivers/pinctrl/tegra/pinctrl-tegra20.c
+@@ -2237,15 +2237,16 @@ static const char * const csus_parents[] = {
+ static void tegra20_pinctrl_register_clock_muxes(struct platform_device *pdev)
+ {
+ 	struct tegra_pmx *pmx = platform_get_drvdata(pdev);
++	struct device *dev = &pdev->dev;
+ 
+-	clk_register_mux(NULL, "cdev1_mux", cdev1_parents, 4, 0,
+-			 pmx->regs[1] + 0x8, 2, 2, CLK_MUX_READ_ONLY, NULL);
++	devm_clk_hw_register_mux(dev, "cdev1_mux", cdev1_parents, 4, 0,
++				 pmx->regs[1] + 0x8, 2, 2, CLK_MUX_READ_ONLY, NULL);
+ 
+-	clk_register_mux(NULL, "cdev2_mux", cdev2_parents, 4, 0,
+-			 pmx->regs[1] + 0x8, 4, 2, CLK_MUX_READ_ONLY, NULL);
++	devm_clk_hw_register_mux(dev, "cdev2_mux", cdev2_parents, 4, 0,
++				 pmx->regs[1] + 0x8, 4, 2, CLK_MUX_READ_ONLY, NULL);
+ 
+-	clk_register_mux(NULL, "csus_mux", csus_parents, 4, 0,
+-			 pmx->regs[1] + 0x8, 6, 2, CLK_MUX_READ_ONLY, NULL);
++	devm_clk_hw_register_mux(dev, "csus_mux", csus_parents, 4, 0,
++				 pmx->regs[1] + 0x8, 6, 2, CLK_MUX_READ_ONLY, NULL);
+ }
+ 
+ static int tegra20_pinctrl_probe(struct platform_device *pdev)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
