@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612391;
-	b=aGQEa0BC94h/t+fG8jECP7gNuOUajVcjo/A/uFGwtc3sPTisN4/a/OERbgbIXe2Y0K37
-	 CyS0MgS/s18cMnroNZV+b4N8gf9fl6zwSQiYOAioSFEfCCy4WKmyCgXpCnexYcb3q0HWo
-	 Si4jV3hcy+CP8plEcgmVhsr6Z80LH8Yi8WsKoKtdXC7lJmc/s5u+37XNRSwaLygDeU53m
-	 bZkWCspvl/wgX0EcUaeaudvsBjOLXlNKwDpmj4DCn/qqPoUznbk820I5CSqnHpDj3lkGs
-	 0wvQPLvcCMkGy2LjRA1RI1L+NTFUwZyVnlnYGc3XbgN+aBIiqdTYxloKUCZQBQFN1Fw==
+	t=1796612442;
+	b=zFowGx1EVeo2hh51wy6mVXwjXq2Qb1T7ahJssg6FSiIFSE3V94L8kc/jhWFZfQgSlptj
+	 vMNuZOStvbOSdwjQ0AO1vLDrQEQ+JP9mWRXZik+kty32HMtt+Q+01Ad9kG49Zrt7Wp/Iq
+	 npiVf7G5BilGUDvMJF7v9OV+TQTqPPp2oxypEf+oH25mzkN8ey1m1KrJnr84u2PSJyOwW
+	 Krr87N95JTZEsB9N6zccjVMaEnGh/YPLZjRbwIh40h3q3y49tjEGSMEYjvNDgMQJ2KhFt
+	 AzK5797Vz6XE7R98jOh27OnUoHracBCC/F1fm1PBxwJcZ3xeW9yE+wQ+t39hXu2vtAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612391;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8uTyne5cD0APF49OrAbpD0iaTb/xbft7Up7Hb6sRxlA=;
-	b=FelVLipG8txefpKSLkyXaj1ZN+OHgQ9G6mU90VeHq8JNhk5JI0xy7igMuPbmF7gac1oU
-	 hDHHowZrc94rktV/upMQ3AiR7YQQ7MCnvyj20hlOuTo+XPqt0bvqAOCzHtZaV/erX8906
-	 PwgvcnzlIxllbP7jKFR9RkPC561ROhi5Owsyt/8VQ4KzY/pnhEC6zkGGTwp0O0qN0z7iQ
-	 2OTJDscZmL9BQ3QU6NKufR++XNi84dEUbVrj/1u/Og3nEOwRIGoanVF58/7Y8rEa1B7q1
-	 GXNQUddKxVOy4rbh017kbWcdQvApP1Y93JXYXZv7SBX9mJh2CMbHy5zoNfMGClLYVsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612442;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
+	b=P22eXaFrRAYpNSOoMYBsI0kpIAdS58862XxIK9xC1jq9z/dU98Pnx1CZ5E5IZFYeSu55
+	 DGu04YMkvpUpBUm8CgIOmepO1OcsWwhM0KoK5NVBiIArRbt0tJODSUAEjMRm7Fz9EzDfx
+	 hGzVuLc4eINAnVUqnZE/H9JlxHOjdfjxifasxiwXzsE5pJAUVR5sypT7LbzQpxFS+0KA0
+	 Pzr0BdCeT3eFFcC+VZv2iQRH3emTSvl2QYc55yjRPexL7DCim0f+A7yznNJS8H9cA2Nvt
+	 Q3LRAVJo6BMRDroHrI7zkYFPyJf8AzxoXVcXRnJs/4OmXWcytOaQ+HbFNXSPPvXPTfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZsbjUKay;
-	arc=none smtp.remote-ip=91.218.175.52
-Received: from mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBWjSSa5;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E03606A336
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E03606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4AE606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZsbjUKay
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cx4d8cglzYqrNJkQ28XEyDWKSxLW3YWCBeda5dckeOY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796612388; v=1; x=1797217188;
- b=ZsbjUKay9fEUejrp2DiOGtqqlAPOT7m+dB5r13/XlaT2ASp/pGH/S7BUgKTkB1/ATLnavI7H
- pj0XHiRCd5+thhvNomSTSIeC5LqE1W33ba+zswuaxby5gOGOt3W7agqsehNxmmgmrtHVcpB8BoJ
- TcqUuc8bfq5Ct3d8M+EQLG0o=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3b274e4dd79d956d;
-	Mon, 07 Dec 2026 02:59:48 +0000
-X-Mizu-Trace-ID: 3b274e4dd79d956d
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 10:59:38 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Message-ID: <axYhGg6Op8nFoO9q@fedora>
-References: <20261201173727.90526-1-urezki@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBWjSSa5
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4b467581b98so22915815e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:00:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796612440; x=1797217240; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
+        b=kBWjSSa51eYUBmwTw1asnN26dtYCQj57N2ht/IvhGv9+wVzD9WopPEYi4tHa/RLNKA
+         rmri9NbEE303fdqEkrNgX41YBIQYR96Waw+llm945l5YGkgMDJHeYDqLqL8T+eCT1DM/
+         oI/5L7/1gYidvxM8on3CTaVA6kq8baKBSuXSd12CKBz92fZghjcVU9Hgph5Vu4378wA9
+         FEvG6Vr8oyLcQEohyenXq5TfajtOALQrPXLL3T/Nzrfv10CCavx9FTUHdMeUa9RpSiew
+         grL0CUCX09d7A2O/smuEDcEbJyQMBVimnjTkvQoLgV8zJxlPj4VRselKu8IEdY+q4oNk
+         yf+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796612440; x=1797217240;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SzYelnPzjUWppunZzH2ofOAiYdjM9qaqB+SDg6FtKAw=;
+        b=W4eb+ktLDv6FzatmeeSEkMJ/TRd4WdBHDYjS+9Koz7sqYOYUFvdUBDYU537DtTXBPC
+         igQ/TnVngSVMajgHM6wHcVGy91WZh+Bgxv0kS48gloIy3Ib1UVIoj+xNPQbn1tp4oEFv
+         ymBLJBIjt/LEC2SrQpHiabqFaAIjdgl4lqzA0I8FHc2Q4YlmjwCZIEVX28OwFqyipHOP
+         sQ+9PNXbzQtvZWbQP51nUBjv7cIHQ5DBgZPbCijvUDWXITJSqTA2PiZFmPpywPAN5aLR
+         LNdHTlepffPCO2b1pKnI9K4C/1KybE5CwGK1r/DcDOxZ/vgITmzmG773g1P6wpmNyLtr
+         IaMg==
+X-Forwarded-Encrypted: i=1; AL+hErGPRJSatk1JryM2FegBQT3qwIKyZK/+yy3IdhGS2eojVOsSWrt70v5zZE/TFUbTSm7ZorI4py5Rm8P4sqs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8M/vr/MOBkdYA0zSOFhcwnm7hX75p3wXHGwbajK6qht9MbQFdP
+	uASMKp13sv5sqg/VJTp4UxYcFilDCZFRFwdg6ycA3xePy9pAsdfjfV7a
+X-Gm-Gg: AZFdTZeOuWDTNhCezV8WYOJbbnTdsH2RmEL1i/SkzjZSidqOrgncpTX86SiuZtjdo1C
+	WWPythMiriwO6rArv/tKXKuqh73XWflyx18EXRxln5FxtjapBnPx35Pf+PM2R+fS4ZM5q+f2WzZ
+	ouLlrOZWy+zxBOoKiW3CTeq7VipYL2w1vjIza2HWQgVdUxvfP41z9TRreUibrco9V9hQux4rVqI
+	1KBTYqAPL73XuYQolQ1iddj4jq9UEwpot/etOaSkk8sM0oB4oa7Dn+/OAbZi7b39hLqM388JG+6
+	psrSgXP0NdjYk4DJMDNDv7/wqsTBtcbUMY0hUiZ3FbEk0HAMKmNICl112RvfC1VJaSKFbQa861F
+	IDigOAWOqYIbKGTEvEm4D4gKbszoxf8Z5ogdbJtxHgtXmbzyXh54qT0WSXAkFKd7UyQZODloNlH
+	+Dv2PphwO//K4KFVUypQT8ImW3GHsDpttbVsbUksgECHAgswfPDG4VaHYzELco6SGc5qpvEnZnm
+	In+yL7p6XRRODJoFLwVjmnKBt71VgddOu9GWKkuDoy56Y4DdDJyZYJtkaRb+tR13XjsZ4SHP4Kl
+	dqeAw4byee+kzI6hjcUPeGsGOUCaw/66fB/Sq0mhQEpheS3rAZ5Eu+t+AdSvm+E=
+X-Received: by 2002:a05:600c:628b:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bbeb8dc311mr184683265e9.14.1796612440490;
+        Sun, 06 Dec 2026 19:00:40 -0800 (PST)
+Received: from cachyos-x8664 ([45.90.55.201])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm206779525e9.15.2026.12.06.19.00.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:00:40 -0800 (PST)
+From: Sergio Garcia Macias <sergious234@gmail.com>
+To: tiwai@suse.de
+Cc: damien.dagorn29@gmail.com,
+	dnaim@cachyos.org,
+	habilerenturker@hotmail.com,
+	kailang@realtek.com,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	patryk.dankow@protonmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	zhangheng@kylinos.cn
+Subject: Re: [PATCH 2/2] ALSA: hda/realtek: Add mute LED support for ASUS PM3406CKA
+Date: Mon,  7 Dec 2026 04:00:35 +0100
+Message-ID: <20261207030035.10332-1-sergious234@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <8733v9lk3c.wl-tiwai@suse.de>
+References: <8733v9lk3c.wl-tiwai@suse.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,67 +105,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201173727.90526-1-urezki@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 12/01/26 at 06:37pm, Uladzislau Rezki (Sony) wrote:
-> vmalloc() is not allowed to be invoked from the NMI,
-> hard-irq and softirq contexts because doing so may
-> deadlock on internal locks.
-> 
-> Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
-> on BH disabled context") replaced the deprecated in_interrupt()
-> macro with explicit in_nmi() and in_hardirq() checks, but
-> unintentionally dropped the softirq context check.
-> 
-> Example:
-> 
-> <snip>
-> vzalloc() in a task
->  spin_lock(&vn->busy.lock)
->   <------ Hard irq
->    irq_exit()
->     process softirq on the same CPU
->      vmalloc()
->       spin_lock(&vn->busy.lock)
->        spins forever
-> <snip>
-> 
-> Restore the original context restriction including BH-disabled
-> task context.
-> 
-> Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
-> invalid callers are reported without triggering a BUG.
-> 
-> Cc: David Hildenbrand (Arm) <david@kernel.org>
-> Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
-> Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> ---
->  mm/vmalloc.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
+    Hi Takashi, Patryk,
 
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+    I noticed that patch 1/2 (platform/x86: asus-wmi: Add mute LED support,
+    ASUS_WMI_DEVID_MUTE_LED 0x0004001C) is already in mainline, while this
+    patch 2/2 does not seem to be in sound/hda/codecs/realtek/alc269.c yet.
 
-> 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index a4c22c569b1d..fe5bdb4fde52 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -3258,7 +3258,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
->  	struct vm_struct *area;
->  	unsigned long requested_size = size;
->  
-> -	BUG_ON(in_nmi() || in_hardirq());
-> +	/*
-> +	 * Reject interrupt contexts, including BH-disabled task context.
-> +	 */
-> +	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
-> +		return NULL;
-> +
->  	size = ALIGN(size, 1ul << shift);
->  	if (unlikely(!size))
->  		return NULL;
-> -- 
-> 2.47.3
-> 
+    I backported and tested both patches on Linux 7.3.8 on another ASUS
+    ExpertBook PM3406CKA (Realtek ALC294, subsystem ID 1043:1454 with
+    CS35L41 I2C amps):
+
+    - With only patch 1/2, /sys/class/leds/platform::mute appears with the
+      audio-mute trigger, but does not toggle on speaker mute.
+    - With patch 2/2 applied as well, both the speaker mute LED (F1) and
+      the mic mute LED (F4) toggle in sync with ALSA/PipeWire, and speaker
+      playback via CS35L41 continues working properly.
+
+    Could this patch 2/2 be picked up through the sound tree now that
+    patch 1/2 is already merged?
+
+    Tested-by: Sergio Garcia Macias <sergious234@gmail.com>
