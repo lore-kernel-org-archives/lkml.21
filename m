@@ -1,72 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667889;
-	b=5fio4FD52uaPHgM9+9eLFLPc15uB3iRd73LMmkIBhKjDPeg2e+EQmwaR/INwgazVordH
-	 T2QISBFWaBELrGRPp7vwkuYAnsZP/HRetboNGIobV80EsKrixtSlMjTYB0r88n2GZG75C
-	 SDjkKuQzVLVnri4L2Wve4I9prZJ5+ZT2qUoa6pnh99csMhfiiP9HbomQsXOXtMf25hfRV
-	 MbUFGolnR0ASZ8zcuCxkDfI+WKqWHYeEooKgnVZGRmOkqn41EJmocP2tu4jH5Eq5Qb/Ue
-	 2c+iYHDupsKFWh7HulWQ74Mle6mdMUd/qtRKRIo3/HgHmL2yZDybs3HHZXFIWo3cU0w==
+	t=1796667898;
+	b=XbEA457V4u7vWlUEaJmqVbaDdePBEUW1QtQxsIiqDmzzOydE+XMcKxem5/ksmuk6TWIt
+	 00qPSPaZ2m1tQPJp1nOzkt795vdmhUaent2Nd56ECmYIVH05NiRfgirHK0abHuipZgIZ2
+	 u9dM6T/5j9uhmo1O8GKLGPP/oFxSbMfIwYVUQAHQapbAeHgS99w/0ZNpJiWToyDLw1Oz4
+	 kj7dYpxoV7Jp39XeO85j7FIs+9iqx6r1siSIp3WIXXuEr2qX8QKyuWH3WPaN0MLSQu7Il
+	 R6FlOz/5+NuHOLRCh2qYCTkuRiSAId3Xda3hRENJXUpRkRF5e+iTkNdG8KWqdNcV2Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667898;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5tyNLFz1+xuEAaqvAgYqtqvPXiaYIdgJ83NTy3mC0gE=;
-	b=HC/6XXPBrNPHPHhKBmeH9JJxqNlTecnsU/iuJgCl913eghQdNqNoTn8JUZxaTvztpzVV
-	 dTEO2E/PQLRfpSUryDQ/abWY7DO35+2nZhVeQSBTkViGpkGCOHu49c5JrOBArBwfFymjw
-	 kHrZA7FRl4vDRZ9zszZSJAN5wWveC9BdffDOYSG975QNy8RJcpWN04PIBkGsa06XSWvdQ
-	 S17as10Pe7PtZ40AdY6TxIsbS74M50Rx6uXu9eah0N98RA3iZB7Zm9aAefmJqSvQJXnp3
-	 NHtt32WHHdvTSjhPQRW+/mPY3K+Q/tcOBkNTpLE6dwyyJG3+j2WbnpLVdWWLJ2zXuWg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WaL7LYv9srak05Jhk/UOeqqySj8AzdVgpUYhtZ+UCOs=;
+	b=k3F9MQvxpmhiedWuB8pOJOcfv6jG7BH8O/LbUbgjQtv0NmW/aDobw8plaWuoiijoaQRB
+	 QRT74EYfJm1kXlmAgBc1FvF2hx3qWfzgh3LbGgOrfRe2QeGk0foXLC4Lh/CqBT1S7u9Ek
+	 5OL1PvZkx5WdFd1FY6v5JIbQ9KJQL5gBI8BzOV4TGvHlxPTX8HgBBnx16gZRnHPhFe8R9
+	 Opbly2L5B+zDXh//Z740H3/SWtn18x9tpPouzzmtNuW8G3WHCRXUnZ1P7aF4QN0OXk90P
+	 n4T1Aianc2pjaUhl8OgHwva8a9E+3iDu562MuGW/eRLAGQ290Z/oJfpr3m1ogbukktw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcvBxisi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUd3ZGZp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910CE606A688
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C285D606A689
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:24:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcvBxisi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AF181F00A06;
-	Mon,  7 Dec 2026 18:24:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUd3ZGZp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9741C1F00936;
+	Mon,  7 Dec 2026 18:24:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667889;
-	bh=5tyNLFz1+xuEAaqvAgYqtqvPXiaYIdgJ83NTy3mC0gE=;
-	h=From:To:Cc:Subject:Date;
-	b=AcvBxisisyHGrGYotuc5kje+NXJRbZAsEVkmOj2w0GEuUab6cY0hmW1be/7ZqxJ+A
-	 NJqC1J7alpw15qT5HKlNw0L2hlQ1MOpDXomtgfFWLv99wgLk8YLKLRVzi2Cdib5/IG
-	 yfG5s9FpKlp3qUEv4C7dRXsv5G4CdSkED4IMVEBJf4XOdhDwLK36l8noAqT7RAAbX/
-	 OnaEIK54ReOqZJBOBcevf2IabJcnlJzAkdM8zrbFalWWt+ojasdetZsWMi2weRMbDZ
-	 hoBqtnKmxu1yWJIpRAtHAYBNnK2M9VwvOIWPEvsTiHNgaRRJ+eh6/m70Elh95Azww3
-	 BYwWht7kJNhLQ==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0B45D198004A;
-	Mon,  7 Dec 2026 13:24:44 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 13:24:46 -0500
-X-ME-Sender: <xms:7PkWa5V2ko6vI9FRh1nCnPyOeuquR7yA-SCyogzSC4kdvNyOnaQVzA>
-    <xme:7PkWa42T-PaJwSE-KHUBItYPkHX3v-tmwDpVi4QDc_6GGTn2ihmc5L9uB56KgtErG
-    umgI5N6YnedxDg-YP-XHb8g7V7UARMO_8vtY_cLAc75DD8HcPOr-FvZ>
-X-ME-Received: <xmr:7PkWa4N1wuLDULC4El4ayaZoHNfuap5jbfVxj5BJOHv9uCohEkBlrgxwtxk>
-X-ME-Proxy-Cause: dmFkZTEF+lOazBWB5qjU5CHvcilJ9Hr3jFjWQygJ7aeU3tU4rzpscJcKAOxydNfT1/ifC7
-    PkHg/8wnV7AsMg2pXHNB95qMigfjK8o0eG4eX1DlfFfcR/aql+wZr7aS9+biWyG0b7HWzz
-    kCSetCI4aOq/jrv58xTXxiaFziSAWCiR/wwLolMjWUIersCEnZD9MGaApE/SXvmSAHT/u/
-    0CnhE15d9HsM3X7YOe5cUTsXMZgFjreruDwuST7Q3RbaSFZNe/TmBADWOOeZ46e1EZdAPk
-    soWr/Lus9NHLLrprLILnd6QtWtGZLnTc3cwDWClheKzd7GCXPTTtXazJO94U6Wd6QYjDUk
-    Hv6hWVmDzLm6get+a9thVGNndBjiIb+PLSaFMa1A1lVOrbkqrB/UUocDm73JwAl50CHNjp
-    wPcBIag3+kOak+ZicRLJ2lzjKt6FGO+QXs2ImhyvIQ+PxiMNTc9bBrenxmoNMHix0iBlW7
-    OmEdDsnzp4GySMXIAs17XxvZL57p/jyPmp3VlODn3usHSxZy+M3dpJTMB9GnF/ZGtbSkqo
-    SFDUy0LT27oPoxPDYBocn4cDS9LyxB0gsz4wc3cLmibpkOrefqyBlUCtmZBZoM7lk38gsT
-    /yVBPI8mZEDMLfxQKGGkddkKeH1zDqea0fFr1107K0p4O10cc8OGbr/AVfzg
-X-ME-Proxy: <xmx:7PkWaz2S9a32hR8pwkWkHhNsKYhNVcc-YtoloiEYhvSwZbU2OOeQeA>
-    <xmx:7PkWa31aepwXtNXGmi95f6WJJYgUZ4s0kZGEi-tt8MKXTN0p6pujmg>
-    <xmx:7PkWax8kpDpWuSoTE2kb_RgOv8WrVvtcVoyRN7_BLxWQI26xY5lUqQ>
-    <xmx:7PkWazYi_6eOD891pwABHagbzhMwRZiWRBH7a4rRBAaR3N75DKZlBA>
-    <xmx:7PkWawz_mHGjW6PnlgXeCCQo_7EoMa9mQI7AaAfS6wd7nbcNElw_0BuJ>
+	s=k20260515; t=1796667898;
+	bh=WaL7LYv9srak05Jhk/UOeqqySj8AzdVgpUYhtZ+UCOs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fUd3ZGZpA16k4ViVkaT9FLnbr/EaJAL8ZLTcv8lHc+aULWZ+lXQPI5mPaRn0Wqml2
+	 C9ujd4td+ho5vZMatfUn5gtVkG8fwKHLgmeVt7rv7GkFDn1h9Ilwe2fQEmGh8xZEwZ
+	 UUasrQWX6XN0wkDb77LJMwkOQFICcnu1y6V/AJcMgOSq0G0cq2qj86gGTaJX8n1hQQ
+	 vxVPd2FgD1HknYZOGd3EsPVFw8m4pqqzGJA0L/2vJkJK9Dy5v3bq9kKkDrJ8WPttHC
+	 h2GWCzkX71q/TSmhKmbN95nMDY4bGDBnObE+L/26+rLOKi5qosVG0PSuHX/5fLtWTc
+	 gtKEt2I1w9nUw==
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 933D7198004A;
+	Mon,  7 Dec 2026 13:24:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:24:55 -0500
+X-ME-Sender: <xms:9fkWa2Xbefkwk1FZlGOUBRKUdtfn4aINoixqTpSjyFgynqUimnIX5A>
+    <xme:9fkWax1g0a9Tb1Rv1s_BL33BcGlQN0yaIKiziYzDPJUoDtlrV9sBT1t0Yjlmvksu5
+    CV7WfW6msCkReGRtTgU6D_DH2HnfE6_LY7FGlM2ddkfbXR_TlbLRhHw>
+X-ME-Received: <xmr:9fkWa9PumtN77aFD0T6Vkr067mDv6wa6RPUV2iOl-YhvSWQiQQchotc5-Ac>
+X-ME-Proxy-Cause: dmFkZTE2QLxZ/PufktRNZNWZD78ifO/yCn+N4nTiY3QkGp6NrSl/gu+7Djg26GF5dn/6XB
+    szOVD+vRKodxOL7hfNv/S9/rLJv/kBNIiNpfilAWoSv0U3lFIdLjFafZgl+S+U8JAKusHE
+    GP4CuIg2o85KFVIzyW8c5nQRfe754Npvb4ISIQLbApPvhW4xnqBCy+H7EBG+vhvepzNKLu
+    Iw7eml6YgngdK6qenxKV0fSd/iARrEfkkcbpnxws93pJWOhdB03+9DBV+As+PWqSEkTsa1
+    y0HdHHKdAT4GiJbNkxC3dZgMDAPpGkoMZypjObpO1Vk/zMBdl1SaxOz4bSTnOchZjEkOTt
+    hpxsYwnSN61cNwEJ9T4wKPx0AkTPK0Fm5BejVwVhEjtqQCgFSDsELB1WfU76rU1b2O+S6n
+    ZRJR8oRaDChWjUVJYs9+05CBqMrB2DjMM8kDj51TbnNcuhXwrkfGV71KpnbEnR+1lKmk/o
+    6XCV2TsQAJpjlBq4QEHfZPKPxeBuc3tFHnJQ3kmcnVf/WvgZaAC/NJuJdHETxhGx4J3gUK
+    dbLmoE22uHeDW3UuaxqElUzXD/1/BxU/AgGK1SfkJNkH9f2Jy7e03FkgfkVG327u8j4o+B
+    RPkQhPW4RpCMvwmgNs5zC1J/kkZSIjs/ALKZdYuPo1PDe3X6kyMTpGkXQhPg
+X-ME-Proxy: <xmx:9fkWa00Z3-wfYZ8U_Etru2O2v4dX2XSJz5zgCPMCR86gbH7FYbhYHA>
+    <xmx:9fkWa008AZgdJPjXhc1BichICBXq5uxowhVYGA5p_Wz_SAwbpDie-A>
+    <xmx:9fkWa68psw2zF-uy-f223YdyJiVYypNdEp-CasmFFpik6Nk95iBgEA>
+    <xmx:9fkWa4bgIwVNBlUFHQre3Bg3V_uVOc2n6f7Da45hgDI0VGI798VToA>
+    <xmx:9fkWaxzn-e5V9ALB4VW7VMPJCvn1axD8p_X2TAiFENKH3FpOdYvCPEkF>
 Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 13:24:43 -0500 (EST)
+ 7 Dec 2026 13:24:52 -0500 (EST)
 From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
 To: Vlastimil Babka <vbabka@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
@@ -88,10 +89,12 @@ Cc: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [PATCH 0/4] mm: page_alloc: compaction_capture() fixes
-Date: Mon,  7 Dec 2026 10:24:35 -0800
-Message-ID: <20261207182441.2810512-1-kas@kernel.org>
+Subject: [PATCH 2/4] mm: page_alloc: make compaction_capture() honour ALLOC_NOFRAGMENT
+Date: Mon,  7 Dec 2026 10:24:37 -0800
+Message-ID: <20261207182441.2810512-3-kas@kernel.org>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261207182441.2810512-1-kas@kernel.org>
+References: <20261207182441.2810512-1-kas@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,43 +106,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-compaction_capture() gives a page that compaction frees straight to the
-compacting task.  It skips some of the rules the freelists apply to the
-same request:
+With defrag_mode, slowpath allocations carry ALLOC_NOFRAGMENT until
+reclaim and compaction have failed.  A request below pageblock_order may
+take a page of its own migratetype or claim a whole free block, but not
+steal from another migratetype's block.
 
-  1. It hands out HIGHATOMIC pages.  This is Qi Wu's patch as posted [1],
-     with Dev's Reviewed-by and Qi's reproduction in the changelog.
-  2. Under defrag_mode it ignores ALLOC_NOFRAGMENT, and gives an unmovable
-     request a page from a reclaimable block and the other way around.
-  3. Move change_pageblock_range() up, no functional change.
-  4. It does not convert a whole block it gives to another migratetype,
-     as try_to_claim_block() does.
+compaction_capture() ignores the flag.  Below pageblock_order it refuses
+only movable blocks to non-movable requests, so an unmovable request can
+capture a page from a reclaimable block and the other way around.
 
-Patch 1 stands on its own and carries Cc: stable.  Patch 4 depends on it:
-without it, a HIGHATOMIC block would be converted.
+Under defrag_mode, order-0 unmovable and reclaimable requests compact at
+pageblock_order but capture at order 0.  They take the first page of the
+other type that compaction frees, mostly pages it flushes from the
+per-cpu lists.
 
-Rik, patch 4 also covers what your RFC 5/5 [2] does: a non-movable
-request taking a whole movable block.
+This is the mixing defrag_mode is meant to prevent.  An unmovable page
+in a reclaimable block keeps the block from ever being freed whole.
+With slab churn on a full 16G VM, 9 to 58 pages a minute are captured
+from a block of the other non-movable type.
 
-Based on page_alloc/for-next (3a3f1990c9a4).
+Pass alloc_flags in capture_control and apply the rule of the freelists:
+under ALLOC_NOFRAGMENT, refuse a page below pageblock_order from a block
+of another migratetype.  A whole block is still captured, since the
+freelists would claim it too.
 
-[1] https://lore.kernel.org/all/20261129142350.123923-1-shijing.wuqi@linux.alibaba.com/
-[2] https://lore.kernel.org/all/20261007021250.1665929-6-riel@surriel.com/
+With the check, no such page is captured in the same test.
+compact_stall, compaction failures and throughput stay within run-to-run
+noise.
 
-Kiryl Shutsemau (Meta) (3):
-  mm: page_alloc: make compaction_capture() honour ALLOC_NOFRAGMENT
-  mm: page_alloc: move change_pageblock_range() up
-  mm: page_alloc: convert a whole block taken by compaction_capture()
-
-Qi Wu (1):
-  mm: page_alloc: do not capture HIGHATOMIC pages
-
+Fixes: e3aa7df331bc ("mm: page_alloc: defrag_mode")
+Reported-by: Dev Jain <dev.jain@arm.com>
+Closes: https://lore.kernel.org/all/2ec15e68-5993-4186-bf0a-198a5630cfe9@arm.com/
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+---
  mm/internal.h   |  1 +
- mm/page_alloc.c | 44 +++++++++++++++++++++++++++++++++-----------
- 2 files changed, 34 insertions(+), 11 deletions(-)
+ mm/page_alloc.c | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
 
-
-base-commit: 3a3f1990c9a48692390417564353039996709381
+diff --git a/mm/internal.h b/mm/internal.h
+index 887412565150..b8b16ec8fa0a 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -903,6 +903,7 @@ struct capture_control {
+ 	 * original allocation order so prep_new_page() is consistent.
+ 	 */
+ 	int order;
++	unsigned int alloc_flags;
+ 	struct page *page;
+ };
+ 
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 0d637b993df0..0bc2c81fe8f8 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -739,6 +739,15 @@ compaction_capture(struct capture_control *capc, struct page *page,
+ 	if (migratetype == MIGRATE_HIGHATOMIC)
+ 		return false;
+ 
++	/*
++	 * Under ALLOC_NOFRAGMENT the freelists give a request below
++	 * pageblock_order only its own migratetype, or a whole block to
++	 * claim. Do not hand out what they would refuse.
++	 */
++	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
++	    order < pageblock_order && migratetype != capc->migratetype)
++		return false;
++
+ 	/*
+ 	 * Do not let lower order allocations pollute a movable pageblock
+ 	 * unless compaction is also requesting movable pages.
+@@ -4224,6 +4233,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
+ 		.zone = NULL,
+ 		.migratetype = ac->migratetype,
+ 		.order = order,
++		.alloc_flags = alloc_flags,
+ 		.page = NULL,
+ 	};
+ 	int compact_order = ac->reclaim_compact_order;
 -- 
 2.54.0
 
