@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660941;
-	b=StY6C7USMandxp/xHLe9PM6zs5hy19SWqMmeJ2JKk/4YV8nf1rSTWOc3BRtByCMgvNPK
-	 ItCY7h0CftHrgNXHkMktdAMVuQzmmF1E/2o3q0HG5D+aBcUjBnoLAQWp20wlAJ1Rbdc6C
-	 VaLRxNJ6NYsnT0k525c78Nb8fqQeLFGUPahAUnCXJmFbtyDg+w54346miFrTJTK6k6pNF
-	 Yt8W0Rx6/mXNxQpItwQPtAgvw6AOiyLEQoQMzuTapot3urcon7Ey/AWNlOHFKKpyUvWkb
-	 0T35+eBAICxSA7ae6Jafd2FqOwJ+UH1h9LfqU4LBcOrdEg9tl3URoUHLxe0r49Ec0gw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660941;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Gk5o/OYa83FvDMNgG7T1Xd9Hc11gWrh1+NIpfqXg5co=;
-	b=0lMGBlZb7YZqRlrHyofkCD9cDNgH7a/EChRmDfKaz72oficeBmVecx4XJdhHpiLYgSur
-	 mS8okhYEYHE9FehP/Qb0iocdzmMpP3+2NqpdRb8MPalaXfAl/xbQ/JJhKJkmswlm9gKM6
-	 Aclxa4Yq5iKpY6mJ5VXMBRRz/b6CxXTC7hHSg1hCgo1VTcijZP0nOT6FLMqhp+XaaUR+3
-	 l4NIIX8+D3f0HHb6CdIa319sPVA8Lwi1PHBeKDJKvnxj1nlJ+1xYvdbId4NKwGk9s3ljh
-	 l1qmrnrfZQtdQeIeWQ3hPefRIRCIkLjYjQ+M4rc9gF+i+BXBfje7i7qqYyTOeSrIOCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZzEGMEUO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796660955;
+	b=CWH2BI5xD6CbMFQ/+8Oo6kLea/XUIOX/KWI6HqvnapviF0FWfq/e1MFo96CsI2Vd2oDh
+	 1AgDqeFACWM5/moDF37xzISiB6W4wmOc79BH8kf3bp0KqI34MEjpTTFezLvxAYBE67a8v
+	 adykDeTnuNRbAzppkq8VenPqujMig1O7IuCHjengmchRlwLxNtjqXxWlwx9XyhMxZDGnQ
+	 C2/bdpxqfxefM5f6iOfoxbxFi13u5SC3BOcAg66HSlTUHinPSd6RE835lmAF1jPRtPK0r
+	 5JfhdAQBkw+aOjTLOJBFm0tblmHkVQgqjhEBn6TTnnUOzSNe01nxhzMzUWgKAG1VKMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660955;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=WeaBZARwE5eZg5vKl7frnQZr08kyU2GjmBKsyOwH9pM=;
+	b=gwzk9A7RgfjNH7wO2PHKtVbWC8v1IF8XZ5E5Hl+WOIDZW/vbH2JT5Pbk9ryhyeNPNS/c
+	 O+X8S+haAohqeOITXoySYnewCCxM0AnTl3+J/UrySxaDe4LLOzhCQjW9Lj+DrXNAOs7Nj
+	 vH3ZPPuwYUwyg6wgyvmvGSpCAQmp9Fs6M1ZQ2jy5liS0SzOh121lEqUHXViaQYv0gM0Hb
+	 w8CkkqHFvmepxrmfzacYKXWYvxjKELbNpdkoqJ/KSN8P6SFEgFsi7LJEq/fJ1U19CGMkc
+	 plEVj1aR3lSfv3eBvj0rSZDICLRgyhQIp8PclXTxHS2gjjw98wHa6exOU1m7YZYqH8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=kguS8NAc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=KqdNaF6S;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBF6606A336
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBF6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32586606A322;
+	Mon,  7 Dec 2026 16:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32586606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZzEGMEUO
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae25dcbd81so29018821fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:29:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796660939; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nu6y/s9LA4ZqwY2YTpD670UZBAMu4/u75lXuzQb58H5XuiGTT0l443n8jHfo2/36yE
-         sJrEcXWNJG4gBfbigDok6NY+qBmaj8R2IKyFGBnsqPnyK8ovK7g0rpWXrXuCQ77RPBh2
-         U+12T8SNs6lyQoltHI8j2+Ikq0pi01NG3Zp16zskDzKE+2AeLsucKXI3+0o+NCaJIkoR
-         Hatm0cvapUs8ZTJvIsQxedwvmvzmTpvElxb+dj5qW53256fFYIteBaDVvVew75JAJYNw
-         vJpvmzYHdpOkOsMjfHnGsH9fumu88rzxiZF5Mh5zagRbmVb27MXJVQk9BmyCdkxCUvTH
-         jwwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Gk5o/OYa83FvDMNgG7T1Xd9Hc11gWrh1+NIpfqXg5co=;
-        fh=w4v1LbUJ1BnZbISq6VxvJi6uRWIV+1YTfEOvGkH7D6Q=;
-        b=HH84Hq2tYKbDnSkRTEa+VeSUuOxgzQn4NjAlYKF/prAJ7zOmS8MgCHVm5mmf+Jk0rD
-         lz7IIb+Ahp71iVFsp5XbQ67bAeccoTtE2zgrDxocUgT8ybSj85BPo+JMCoBEbh67v6VO
-         83Ddb5bjDVQgyiRBW30erZSWZFvEA8ZyhmqpC4d9CI/XagkfTQH0Ft3+mIWWgSNg1evB
-         wnfeHFw4p3hVZmbbapZjGTjei4eFfkL6T3KRGesGZPlE3iG5Y803MQk+Tb3FRreDSY8z
-         xDJoEA8guNwuOnEiRHEQg4byyKygzu2Ry4hftDdb6MvgAO1SJil3+gtzt3qbH1b5My2e
-         cz4w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796660939; x=1797265739; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gk5o/OYa83FvDMNgG7T1Xd9Hc11gWrh1+NIpfqXg5co=;
-        b=ZzEGMEUOXlB2o8q/dCEMv0x7nL5JrNuvTWBNRhxdkz+PQmcwa/IGOi3qW6GNT61Xc/
-         CDH/14BJKYkhY5+noCR9d3EYN+IqztY3dnjhrhuiE5OwXbaiHs0qX5CChQiMUop5h0lL
-         71BwypRvYurcuHVj1j51pyRA72/FvUsV6rLy857UIkfFE3Q9EYs7+Vp5kKWtqi6awC2o
-         eDokRndDFRH3X9SpUQSJENdH8tkpdHYr8+sU1qW17B1+3rQr/dwzTGP9G8iJxZfNQXC6
-         xrx1lj+Ci+hixo+oHTRzy13b7pXOR7oBSNMUYCRLZkeRvIeZuqlIkG1TMvx2fCGyGJEf
-         zRVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660939; x=1797265739;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gk5o/OYa83FvDMNgG7T1Xd9Hc11gWrh1+NIpfqXg5co=;
-        b=oi8b5l8Gzcv+dK1nVI95CDDr4EElzlDBxaTIryR/EGmlhFvLg65F1OdN/Mh35yijVw
-         s4ejsMiS60CYklBTswZCPAyFgkC4hN7VoA0aP/hoOhYd6yCI4Q/765hl9LKiMiD2HuTj
-         7/ipYCX0yZ4efxgQegjNeg6OKmnU9pWQ2H/N/1bScBMsOSQnw4aFG32NpSfF6URrOQzf
-         6mu7A4LdrnSN4USPnSkRBO/ED9F4+BF+Rz/PqWhDCi/vY5xMobUPznxwtVSzTugduBDy
-         /y62emn0oYr6mtF+JCBl/CBmDdz924WVcO6fWxfSKcrYUhRklqmIvPbdYqIZmJb125A5
-         J5Dg==
-X-Forwarded-Encrypted: i=1; AL+hErHyHWz7hj9qJ3KEtzJBlPFOu/c/5hBICnXThQpfNOKjc/swEIO8/m4ysBHPdrqtQ2KnKFJiutKjXxF3KSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgqNMFkRDky1+hsx28Y0F6f9iCN/Ykhwh+0XX9RpPlfEnGRbDd
-	6/294iVlhPT6X9CFYuO5M++51+h3xsHkmVojabOLsPUqRCNsH1vM4SRrifzIOazL0nJ23jkXj3K
-	tOKopriOwFvnlQm8BqKY6Hr4ay26+QJU=
-X-Gm-Gg: AZFdTZctvsJhhkuKkAMhEKdjkGy6Yk8Hxn/Y1qc8xIyHEulcyVHeHiOBY4y4ZdT7Cdq
-	xOrtTndqXJq+gqb9Vo+LrytQvT47cvzpfKJFIvTAl3QHuSPMu2pDWCUdRR/8qb7GB3pf7gKU5/c
-	c9WqhQQGVwSmwp9yjkcWR/i4iQnoUfvglr+Rd4KDxh6OM0Z8TvPk3xePimQedg+yVb/hEUBUcNK
-	mtIQfhb2xSbeI0UTnuJcpoTg+ICM5vd1pVP3fxPB4V3vKj/bz4zWZ+IbsADni9xe7QJPzfVv59d
-	GRqr4Z9AtI5aaV+2VDxhFCIS57leHjRo1BM/u19Eq/DgzYTWk4zUli6GOkb0MFgw4p6vTR6B6t6
-	MxAvPOi9q3B3e29x5nImq+H9R+SnURnQRGlE=
-X-Received: by 2002:a05:651c:a152:b0:3a8:380c:9fb6 with SMTP id
- 38308e7fff4ca-3b0044f8906mr25296781fa.28.1796660939263; Mon, 07 Dec 2026
- 08:28:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=kguS8NAc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=KqdNaF6S
+Date: Mon, 07 Dec 2026 16:29:10 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796660952;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WeaBZARwE5eZg5vKl7frnQZr08kyU2GjmBKsyOwH9pM=;
+	b=kguS8NAc6gB6n8SCitW5TUWG+jlrSBuFZP1TgX8PTDSUbFPI3NHEWTHx9R8RpSxR93NqE0
+	AWZdWFZGXi7q4NoRvkPvKbkfn190pAhsSZEygtTn3ztLbSSyQyzhBRsdvxJoLEhsYyFBPF
+	zlnh7ZxG8hfwGcXIeBHTiYzngCv1cu+UvB0CPwbNWKzoLhf6aNbBC78TOzs/D17FOrpzEd
+	z39wKwjnnTU3Kwrhlaf2Mh7exFIaeTZdwjIppZyV4s6rdB0mP1hACXhnKG1BG4+fCf7GD0
+	r+PXhRv9sWXVJISgz8iyXitRlgZfmCwpth5elAUFtOi2GjC54Nig3hDk37h8+A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796660952;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WeaBZARwE5eZg5vKl7frnQZr08kyU2GjmBKsyOwH9pM=;
+	b=KqdNaF6SIeyEchym0yiLl2sYsLaxWzOc7Zj9UGYlNhyaiOty2Noq6h1b4WQxSHuiBGlZ6V
+	Kn8gAZPHDrldBUAw==
+From: "tip-bot2 for Narayana Murty N" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: irq/msi] powerpc/pseries/msi: Release RTAS MSI state with
+ unused device domains
+Cc: Narayana Murty N <nnmlinux@linux.ibm.com>,
+ Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261207104518.55726-6-nnmlinux@linux.ibm.com>
+References: <20261207104518.55726-6-nnmlinux@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,75 +79,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
- <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org> <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
- <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-In-Reply-To: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Date: Mon, 7 Dec 2026 23:28:47 +0700
-X-Gm-Features: Aa3M54rk71W5JCA260aeQiQBd1oEeQKC9kEvUM7WWvgXlFOMagI6YqIiY_qth-s
-Message-ID: <CAO26r3R2NtHBcc-m42XLvhxucXufDne=hd1mS_b8wNbh-=6+UQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Mark Brown <broonie@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Message-ID: <179666095071.2286038.9745329757928265162.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 4 Dec 2026 at 17:01, Joshua Crofts <crofts@kernel.org> wrote:
-> >> How about adding entries to MAINTAINERS for the driver and for the abstraction?
-> >> Would be good for you to get Cc'd on Rust related stuff for IIO.
-> >
-> > Hi Joshua,
-> >
-> > That sounds interesting, and I am available to maintain the Rust IIO
-> > abstractions and the AS5600 driver, though I am not sure where to add
-> > them in MAINTAINERS.
-> >
-> > What do the other IIO maintainers think? Maybe they could give some
-> > guidance on whether these entries should go under the existing IIO entry
-> > or a separate [RUST] section, and whether I should list myself as M: or
-> > R:.
->
-> For the bindings and Rust drivers I'd do something like (only a suggestion):
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 02015eaec312..9f4f09dff554 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12983,6 +12983,12 @@ S:     Maintained
->  F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
->  F:     drivers/iio/multiplexer/iio-mux.c
->
-> +IIO RUST SUPPORT
-> +M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-> +S:     Maintained
-> +F:     drivers/iio/*/*.rs
-> +F:     rust/kernel/iio.rs
-> +
->  IIO SCMI BASED DRIVER
->  M:     Jyoti Bhayana <jbhayana@google.com>
->  L:     linux-iio@vger.kernel.org
-> @@ -13007,6 +13013,7 @@ F:      drivers/iio/
->  F:     drivers/staging/iio/
->  F:     include/dt-bindings/iio/
->  F:     include/linux/iio/
-> +F:     rust/kernel/iio.rs
->  F:     tools/iio/
->
-> Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
+The following commit has been merged into the irq/msi branch of tip:
 
+Commit-ID:     fd2c105d0347f2f06959123106160d25929a9289
+Gitweb:        https://git.kernel.org/tip/fd2c105d0347f2f06959123106160d25929=
+a9289
+Author:        Narayana Murty N <nnmlinux@linux.ibm.com>
+AuthorDate:    Mon, 07 Dec 2026 16:15:21 +05:30
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 07 Dec 2026 17:21:49 +01:00
 
-Thank you for your trust.
-It is an honor for me, and also a great responsibility.
-I'll update MAINTAINERS in v9.
+powerpc/pseries/msi: Release RTAS MSI state with unused device domains
 
-Cheers,
-Coirul
+Before commit daaa574aba6f ("powerpc/pseries/msi: Switch to
+msi_create_parent_irq_domain()"), pSeries released RTAS MSI resources
+from the MSI post-free callback when all vectors were freed.
 
-> Kind regards,
-> Joshua Crofts
+The conversion moved RTAS cleanup to the per-device domain's
+msi_teardown() callback. As PCI/MSI normally retains the device domain
+after MSI/MSI-X vectors are disabled, the firmware configuration can
+remain in place and later allocations can reuse the domain without
+running msi_prepare() again.
+
+Require removal of unused MSI device domains on pSeries. The PCI/MSI
+core then invokes the existing domain teardown on complete vector
+disable or terminal allocation failure, allowing the next allocation
+to prepare RTAS MSI state afresh.
+
+This restores the intended firmware resource lifecycle without changing
+other MSI providers. The issue was investigated with a physical NVMe
+controller assigned to a pSeries guest through VFIO; missing guest
+interrupts and subsequent timeouts were observed in the failing setup.
+
+Fixes: daaa574aba6f ("powerpc/pseries/msi: Switch to msi_create_parent_irq_do=
+main()")
+Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261207104518.55726-6-nnmlinux@linux.ibm.com
+---
+ arch/powerpc/platforms/pseries/msi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/powerpc/platforms/pseries/msi.c b/arch/powerpc/platforms/ps=
+eries/msi.c
+index 8285b9a..736050f 100644
+--- a/arch/powerpc/platforms/pseries/msi.c
++++ b/arch/powerpc/platforms/pseries/msi.c
+@@ -517,7 +517,8 @@ static bool pseries_init_dev_msi_info(struct device *dev,=
+ struct irq_domain *dom
+=20
+ #define PSERIES_PCI_MSI_FLAGS_REQUIRED (MSI_FLAG_USE_DEF_DOM_OPS	| \
+ 					MSI_FLAG_USE_DEF_CHIP_OPS	| \
+-					MSI_FLAG_PCI_MSI_MASK_PARENT)
++					MSI_FLAG_PCI_MSI_MASK_PARENT	| \
++					MSI_FLAG_REMOVE_UNUSED_DOMAIN)
+ #define PSERIES_PCI_MSI_FLAGS_SUPPORTED (MSI_GENERIC_FLAGS_MASK		| \
+ 					 MSI_FLAG_PCI_MSIX		| \
+ 					 MSI_FLAG_MSIX_CONTIGUOUS	| \
