@@ -1,64 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688462;
-	b=E29YmBSRmJNZhc+pEvzP4/wlI4JbxMPfbclNQW0Z51yLs1hu4L7SBTp4BPDecUSXiTIZ
-	 zfK5iEfhd6K7zAo+RSQ7A792U/FeYrxkvo5WUzSPfh3/DGR5Ts9SuH7jtVfJ1rz5Zia37
-	 t2xKBa+rWKSLEzQzJI6LdKV09tw4Xt2wGAvlUzX4DtorlsLh0q3eMlbJjr+G4O6u0nhnX
-	 k+kuL98ocS2Wm43tdfzh/DeDkGTxx2HWNcqfrgid/7kzg3aZokcnx29rVejjKNVPedN0a
-	 +ypVZ6wZHGKHe4c5JtCHzwDZr5jrpavIhECGsqdkkar7L+izQ9oVEkTIP5mBm5YiM8g==
+	t=1796688471;
+	b=djmOhydvJSXRyIXZOECBc4xLyBB3/D2B3dJSColUCBhALwduP6iQ6nPDmBaOXG9CEhVc
+	 LS/0oUdwJ6VHUhSMzUi15glZqkrQ24/Qm1TSgeypRXu41pAPei7BmVc1QKGkNotOWIhZx
+	 4bnE5Y2i4kZbXRRgQdvthYZt6GviGDaRnebDzxDmNsVN/3sRi5wF5JGYRrrKiCdq1OZez
+	 kVkDjiRGRWKKmxr2+M6Pl4W2PPMSZ7mN4N2gnEDoOqppjhCtBAxwsttl62MzgFWEU7wGz
+	 sZqY75Q80gj8Gu8Lli6w+f3vcrfAgwlPs1eXn8FLNWe3fY7ctgdf7N0MePmpwcy+gDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688471;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DQJA/ICmNe2pjkSgYiKsjoZ5kAXaWtKxGPv0SCOaQSY=;
-	b=rG4OUq0ioRr7mZAblRBAa4yTP41t6N4Fqyc7cMpvadnMPk0g1ap6Y3OEFLP76imGGSVv
-	 ZcrIsJk8aIbYT8Yqb5b3ZF2BVPRA0GtnDKFm6VHRBvQTiPK85UYdUKBuWMulOGQxW6knP
-	 kL6aBdsX1zBvX+56kJ9zpmuQa9pqgIID/RLdQOd+/ffw4DRlABpVF8SynNmJA7A/croAD
-	 Wch20Xl2060C+5V/FF1r0yBZ1d/bMw1KUsvrtBwR9u4UZpfM0st7QzVCcYVGFF3RJ769y
-	 2mrLg0bnYVFhZFlUzDwH4Pfb//1JlufKRDNPWKwZuPT0NXCtWvf6t4Ylcjrht6/Tp0w==
+	bh=DkCTt9hro9T0hPk9/YzO28FiUid/igWKJaUGw2Pn8bY=;
+	b=XIHcXNqghYVJfOiWHoOrLJStSpaqpx97zJpDzoLJg95qRXKP1ux3r9kltEPX2f3QQeJ2
+	 UF/iWPd6gOP+4LBXR2B7JHgCwkl67sclnE4Gh2ulNHghB1mH+fN5RfBJulVZ3xpbRSH20
+	 KROcw6tEzK3TlSoUntb46/ydRf1v0iIaaf18Js1O7irjJ0tjturSPy/8nM0v+8irqsx5x
+	 jeLRWOuM2q1v27Fsl5VbiaFvPT8Q2ZV/5hFYbFVPic43q32tloLeHcNbt8Tac7RNFIDMm
+	 qvaSgy95xgSn32bwmTshlxv7VQsSNL3Mw3wM7AQKW7vxc8JUsdaQWzYZjANl3rLnotw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sntech.de;
 	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=qFaeg05H;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="wV72/2xh";
 	arc=none smtp.remote-ip=185.11.138.130
 Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A611F606A31D;
-	Tue,  8 Dec 2026 00:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A611F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F59606A31D;
+	Tue,  8 Dec 2026 00:07:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F59606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=qFaeg05H
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wV72/2xh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=DQJA/ICmNe2pjkSgYiKsjoZ5kAXaWtKxGPv0SCOaQSY=; b=qFaeg05HrucEZuJ1qPV45BxsYt
-	DoSv6oMtRGn9RXm9kZk0B7yFJwRG7o0kojG83M4Kb2qZCDTBKfkH34E2tdeNkDTtC2UGqqrZC/bSx
-	qvq7eoElrgxJt1H3oANpFroLpiH3HQNM3y5ym4NmJX1mRSugyDRs/qYXzbPduOraTBrDkWyIc2FXB
-	HckwZD4WLJXnXEzJ9XaZtewxPfpkjn1qHfkCvJCxpkG0WDO1b5O7hy0hl4Xy10qSLBf7rFX305t2E
-	K5FmugGFSuA+3bXN1Ou18MFsz2fAREIeTEaIwKXPwVJaqH9UrNL05UpayDQe+4IwXmW17h2/CVf/Z
-	gj0+QgIA==;
+	bh=DkCTt9hro9T0hPk9/YzO28FiUid/igWKJaUGw2Pn8bY=; b=wV72/2xhBV4mFCcqJp47nDYH/2
+	XTOmRW1M8pxrwGet93yHCySGkuZwJF6pquZjdNpnQnIp4XIZ8uwL43I0ceZZOsBx5WTSYf86wkh5w
+	Po/1tgmbjW0JL+8dDBhUchY6lOq0K4PWQKOX99P5YJ57c4xUMan5DP31JTZhRFl1U6I2VjR/P4GKh
+	3xLoIlvthknetnDIyveR2z9uuYaHhlKz7tRJ7gGRWiHt2VyxAq20V4oMSlJC3LFFXLhHtOHRyWMyl
+	GXBitgMZkMwQgm4Y7b44mZGrfXNO1ativ812ij6KgaY77AlIABKyHIXZVdcEcR4PYcVEmPBepFZzM
+	xzgwCAZA==;
 From: Heiko Stuebner <heiko@sntech.de>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Sylvain LE FLOCH <vantom@protonmail.ch>
+	Cunhao Lu <1579567540@qq.com>,
+	Chris Morgan <macromorgan@hotmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
 Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] arm64: dts: rockchip: NanoPi Zero2: enable PCIe, fix the microSD sample phase
-Date: Tue,  8 Dec 2026 00:41:33 +0100
-Message-ID: <179668688567.2247511.5792162878962805757.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	kernel@collabora.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 00/11] arm64: dts: rockchip: USB-C DP AltMode support
+Date: Tue,  8 Dec 2026 00:41:32 +0100
+Message-ID: <179668688592.2247511.12156764275960334665.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
-References: <20261205-zero2-dts-v1-0-eb08c4eb5ab3@protonmail.ch>
+In-Reply-To: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
+References: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,22 +75,41 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 05 Dec 2026 22:45:33 +0100, Sylvain LE FLOCH wrote:
-> Two independent changes to the NanoPi Zero2's device tree. Both go in
-> rk3528-nanopi-zero2.dts rather than the shared rk3528-nanopi.dtsi: the
-> M.2 slot is the Zero2's own, and the sample phase depends on how the
-> board routes the microSD lines.
-> 
-> Patch 1 enables the PCIe controller for the M.2 Key-E slot.
+On Fri, 27 Nov 2026 11:51:37 +0100, Sebastian Reichel wrote:
+> The current upstream situation for Rockchip USB-C is quite messy. Many
+> boards got upstreamed using the vendor-style bindings, a missunderstood
+> version of the upstream binding (before it landed upstream), or
+> something weird in between. This fixes the worst offenders to properly
+> describe their USB-C port incl. DP AltMode. Getting DP AltMode working
+> requires three more patch series for the kernel, which do not affect the
+> DT binding (so this series has no dependencies):
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: rockchip: Enable PCIe for the M.2 slot on NanoPi Zero2
-      commit: dcd7267d63f2e54dd86e5794930126ad5d8a4008
-[2/2] arm64: dts: rockchip: Fix the microSD's default sample phase on NanoPi Zero2
-      commit: 263af02de48bfaa9207234fb77f571d9c630b17c
+[01/11] arm64: dts: rockchip: Fix USB-C DP AltMode vdo
+        commit: bae5a2d5c6a546e02ff3612e8c7dad4ed3c3a4d0
+[02/11] arm64: dts: rockchip: Fix USBDP ports for LubanCat 5IO board
+        commit: 54aff360e86cb117704da60e17c3800f17f6c8fe
+[03/11] arm64: dts: rockchip: Fix USBDP ports for Indiedroid Nova
+        commit: 3c42d8c12b4fca492baaf1fc019180b1ebf75c71
+[04/11] arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 EVB1
+        commit: f7f92b0a724819721465f16c99ea6fc25af5d688
+[05/11] arm64: dts: rockchip: Add USB-C DP AltMode for ROCK 5B family
+        commit: 43abd94b4f4c9d39a39b8a95fe271ae1ad9a0109
+[06/11] arm64: dts: rockchip: Add USB-C DP AltMode for ArmSom Sige5
+        commit: d26874f2e73d8dcb2af02e849de0ff91e86fe7bc
+[07/11] arm64: dts: rockchip: Add USB-C DP AltMode for Gameforce Ace
+        commit: 1d59ddfec17add8530a265f13466bb6b33de488a
+[08/11] arm64: dts: rockchip: Add USB-C DP AltMode for RG-Vita-Pro
+        commit: b89c677289c92ce968cc3cf6920dcd003fa2bc1f
+[09/11] arm64: dts: rockchip: Add USB-C DP AltMode for CM5-IO
+        commit: f2332b2f6d62bd8dae7e5ff92b55a052670d8327
+[10/11] arm64: dts: rockchip: Add USB-C DP AltMode for Firefly ITX 3588J
+        commit: 62e8792017da7ce7457a07eef7551d4c4aebad5d
+[11/11] arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 Jaguar
+        commit: 1fe61c1fe3e2cbc365a87eeccb03dcbb9677bb09
 
 Best regards,
 -- 
