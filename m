@@ -1,115 +1,186 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611550;
-	b=MOblZhPt8KJxCKdXocSRshoYlDc+RBez1DTT+YKpivFLQKP8nw7gB6+L4JjB8aYffoLl
-	 4C1JtmVC+ezFV0GXNs2+jpP4amY7wq5krG0XdrRSJGrapdbYuV1wHEPujETG5pX8huUn+
-	 PqyGWvCAdBaOMAfUhGhkcVM/x7KZxVAm/BUggF5MVQbP8GOsd27zXA0psolLp21dHoZub
-	 pYDEsh3IfL+6E1eu+miRghVmVHZN58J4CJ8WRveMwDiBR0xz9THteQET+HH9gjm073pfT
-	 NFY3RxyI/Vb7bFpupWwULzgQXRmmP/MoURSEij+Vy+bNv80Q5A1VApobmvuuRBwYLug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yeo/ivXwKObtjL9NVj8zbkfoF7Y0XFErryLflKmvUl8=;
-	b=fq67Nzq2oG/Apmgqr3VJx2vS++DmlKfXUxx+vrDJoEjcJD6oxWR0u8t8fFDYY6YlM73Y
-	 vO6SCZagI4+3Z+A9VJ+nA/isYL+kMilugZjy76VGfjn5oumv9yT7FkLn6zmeOih5nUXZS
-	 f0sexvBKEum1jkSvd26a9tSbVkuN4QdixLn20sPQoJYBTlJjzXB7lR52GP21vu1sfaLWS
-	 k9or3dEkuf+MFBiMFMcJr3rjkiNjCMIOcxKO1OpGbPm8Hyco8qb1VSEITdEVe0Mv4STup
-	 gqghfY2V11jAZc9wRWfOaMWNxylrxVEEadxTKgYJYQjyRZNlHy37NPnq2R39rsK0ovA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbDTMuHW;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796611828;
+	b=0n4FPG5iJpbYlNPTxbYg+TtSaWWkzvxxeeLxelTjerQFYgbnNi/CT4MvZUdrYF32WgWj
+	 FB10XtiOoMlDRxeiso//kCwqGsQnLuxGbMuQNW2+hldaURxoPsW6o+0sMUrfONdSN2K68
+	 KfoKlR2pTWboZNSH7XacH/oF50FgpABR35Bf1lWAmfy6TvdZQRFD84nHe7IG10QU7lHGz
+	 LV/OO9ELO5Vd6orfI0oPtw/YkKjN3Ent4pVUUEVRl1uFpPMZRp39h/r0yYY356jC57jfE
+	 THAfJ2hGr55Fd4zdfJ6FU+uoTBaIxj54WfwB08rt/KWBuk57Oi/aRDTHI5rh2Viha5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611828;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=zy4zTC3yas/lD+IzZX3ynTrdmkPnCfh4QRUVg09xZm0=;
+	b=UqXW6+oyR9sUN8hbY2wb8OToOvQZP9N8dT9bQaGh9ouAyzupynmaBE7VqW46W70N4S8j
+	 V311+nVnNWDD3jPKlLzSJyVU/1RBs62lFsmDRPP1uIl9zZvwVbemXhV5aPSJNbzDTLH9r
+	 YWKgtmVXMKtMbnQTuZGgehZEd3Ci0gdnlGZdSrenKhmFHOFaahc0pxH2FXJ3cw1pi6ouz
+	 go8a89gcGuh05AL69dA0bgVYBOz/XHjFpUN82C4vWFiiBHeDgH0vluLzeVKfN63WShwig
+	 fGpUvQV7KDGvEexNeiZEfcoaULHVN+qIBv8dIFJvmH8FwS5oXFZj6YVRQCGE0KMFnyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=c+uW1muL;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b="K/D9SOii";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F14606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F14606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241FD606A31F;
+	Mon,  7 Dec 2026 02:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 241FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbDTMuHW
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-89d6bd67045so1486171b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:45:49 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=c+uW1muL;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=K/D9SOii
+X-UUID: f233d3cef1e811f1a7aecdb2598be72c-20261207
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=zy4zTC3yas/lD+IzZX3ynTrdmkPnCfh4QRUVg09xZm0=;
+	b=c+uW1muLnC6WjZ6J6O3sUTVct7ihQPYvZih8MMPb4X6+JPGZA8UjGYNy9iS8ZDFXy5GoUYtJty7arJRU/NwY6hU+ccbIenk98Zcoj45ioWKWICUmwZfzr0UHHNYrcBKTRdda/f1nKX86rucG2LP93yvkoz9w516fI86jeErc9Jo=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:fc74b957-67e1-4ace-805f-8471ab67c4f0,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:9fefd431-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|51|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: f233d3cef1e811f1a7aecdb2598be72c-20261207
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1216237636; Mon, 07 Dec 2026 10:50:22 +0800
+Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
+ mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 10:50:21 +0800
+Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Mon, 7 Dec 2026 10:50:21 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=N0kIVqSU2tD9a+os30YreWMBBTqDW5LyeDnvUoe0ZK5I/TrWL4/QYi0cQPgN5/5yqYvVX1LIWF1Qe/PTajvWvUJzQ9LvW+qtrnm1tOB3qw4ecbuXUYXESBDYViu6gIVFEg7dnzNfJQwpjsEYcxo5gGDyLiX54piN5JSMFyIce7Gnx8QkASTt/F8towsfkMj8CN9aq1OjgKu2Xp1CwDhZh1XLOJsD0zfroXeWIzqWulwY77YuPecbI5IS6p+EmIFW7WJ8+hdj/PZ0EC6gfJ9LylH5XYI8UDhijTjJ9M+YC7bHt8R0Fx8SMTxAeEnsOGmkVmsD7oEutfEhqwG1RS+OzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zy4zTC3yas/lD+IzZX3ynTrdmkPnCfh4QRUVg09xZm0=;
+ b=EYlaPr42b40o2GOmC4ItcQyoDaBvTo/4LTo66t/5PZfNdW1bXVUdMawTpMx1vH4ZLv6NYih/rRgbJz9yYozJ0mhHwRg5PJgYaEurykmTbWti+GCaRmabdYu+y5X8e12feUsDSgVFHbB852UaLEAuFE8R3istvyD/vWDht8UATFp9GUpphM67Deebxb/4gq4njBNUfxSAA80x8XIpaKTkLuOVtTP9Z85RUZZTLU5Wof25T8eamd9dYjzWrdHdHJt0yYsU+OegtAabdpV0hX3AmHg1xQmA4GNDvLF922ehhk5PkNYma4WFPn/YJX9N5uJnJBmZ8WBxsH4L/doVrfUAjg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796611549; x=1797216349; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yeo/ivXwKObtjL9NVj8zbkfoF7Y0XFErryLflKmvUl8=;
-        b=gbDTMuHWHBJgERGyHkNmpmsTD88XX1YazmRPxFyNQx2xUAvA0RRiJKmXEdvYMpLTSI
-         me9Pd2PvmRl872hy62i4Ea7LnjPHYcNHJpkyCPXGXKulOrrK41c4YN2w8s+WiXqvrbji
-         S/v9gr+/R+2HQjJMev544/17T7+AvZvd50KK7zwtBDQreIgOUWdalmOC9ZMqlw7NtABY
-         u/wglH0QEhgu/mWoaEE2sXzczMM/OFqSVUetsxLkrERgXK+lmKtGWL2NKl/JN45hpdRP
-         4Gd6QgEbVITmH0budrTIZZGg8qHLVsImfIML0VA7Ym0FALvBCJBr6vESPItsT3o6B261
-         KNvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611549; x=1797216349;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yeo/ivXwKObtjL9NVj8zbkfoF7Y0XFErryLflKmvUl8=;
-        b=DHWTfQdr49uyeuTjn388gbQRGM5E+3tP19LIaZvdsNRpS8a/Z2ZAK4cGhu9ZIt1Zzn
-         UeUzODx+ytLEQAl1TWTpLX15QMZDvLARsRKNzzB53Dmi+eGeE+tj2zBH6/O1MiHdglMS
-         zEouh6OUxKhAGsMmm1plU9Qxcv+bKq9C4iVCF4b2n26w5h5HSJKVmEM0iyRSKT/X08ew
-         uImonEXRDY3TFCrTQvp4JMfFHSLGwrPVIkyES9h5US27zcip1WUkQW0DFFZd+yyDZlNB
-         mZEY/USoLxb1zqhqZz2hBX7kCvRc1eYBcYootKXOTl7QgSvzdAEBZ0PS3QIqZrPmhsJq
-         EF5Q==
-X-Forwarded-Encrypted: i=1; AL+hErEC0xaMY58CgkYEB1kh2WBJGNUy2vTGRAJTa3JEp6ksMMvO1SalM1rS/FF+fOCpRjc+eK2WUdHYtFwtMl4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jHmUN1mvqQm0KIe8QqbfDUlfxeIhevGADb2TdqomaV4OgHPkP
-	UM6+qqoUEJpHBo06yEP42A5aaBuNN7JN0lRRIP6dGmoc26j3ENPgEu60
-X-Gm-Gg: AZFdTZcH5UPJmUeSD8SSnpjlwJ3w3stiz2Q0NQPzywo+DNpmpZ7UqkdA0n6a0c3UV2c
-	yDaW25scDG/qcAkTH6APc6gxEfZvhk68qG2bWrm6Wy/6wcSG6agBHn6btaOR0luirIdUbDAjRr+
-	4ZEv+zTPZRH7UroKgMawG+AHapefGtYoAeB209V0LZ0PSCrj4uISCS+OXBOKfaBMG2nZ8ZhH5+O
-	B9+Tsb268Vtn3lJbIbH18MM5cDSwkvXF8OeAUjWchfrK2Bv1DUvoQVzgI3bKGrh/9R9QPy/SH1g
-	QjKwO1C6Lens/4ggnLobail6S/ih7vymecFnOEQHWhJ1DIWQjqc12Y+mr7cZ2REMVteINEPACpT
-	+VnsuC2B+tyeRt0r7TXxACJUUW8b2XS9BL/KC2jGYvFc4R8VSX0XnoQkvuu1P7otbyQDu8sJBYR
-	Y16Caa+oW5zfbbl6mE+xA41k9a0c3tPX3NAd1ncC8qcEIpuYdiyL7I0Bxi3EEkZI0bb7tGd3+gL
-	YjPPXs1/I0WQaqWnoHg9DH3/oXtMmg/7crpv7H3fyc+4k4nMBt2iETeeitP2yagBNQMfu5D79TC
-	o+yFW78vcWS4yKah438Hbpfu/iqsdbXHtq/MEJybtMk=
-X-Received: by 2002:a05:6a00:4149:b0:8e1:e58e:75ba with SMTP id d2e1a72fcca58-8e1e58e76afmr1085390b3a.23.1796611548300;
-        Sun, 06 Dec 2026 18:45:48 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e298b5517csm173753b3a.3.2026.12.06.18.45.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:45:47 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:45:35 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 07/19] mm/mglru: frequency guided workingset promotion
- (MGLRU-FG)
-Message-ID: <34630c50-3448-4afd-b69f-fc3ea7d5e20d@gmail.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-7-64f81c876c15@tencent.com>
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zy4zTC3yas/lD+IzZX3ynTrdmkPnCfh4QRUVg09xZm0=;
+ b=K/D9SOiicBjzLcmS/JzFcSQztKjbupmBIF++6UjQiwFF+6AijVRbtqKO3myGkekOehcFOYPKfLuCuZI3exBmaYR0dmngoYQWG4EzeWGBErusB4oN8DwYcF/NI0JqM05y6NdI6M6tv4/rW1z7PT8FmS3kzV6rAqpE5j1RIktdizw=
+Received: from PSAPR03MB6396.apcprd03.prod.outlook.com (2603:1096:301:a3::12)
+ by OSNPR03MB10081.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 02:50:18 +0000
+Received: from PSAPR03MB6396.apcprd03.prod.outlook.com
+ ([fe80::dba:9b76:9fde:3ab1]) by PSAPR03MB6396.apcprd03.prod.outlook.com
+ ([fe80::dba:9b76:9fde:3ab1%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 02:50:18 +0000
+From: =?utf-8?B?S3lyaWUgV3UgKOWQtOaZlyk=?= <Kyrie.Wu@mediatek.com>
+To: "robh@kernel.org" <robh@kernel.org>, "sashiko-reviews@lists.linux.dev"
+	<sashiko-reviews@lists.linux.dev>
+CC: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"media-ci@linuxtv.org" <media-ci@linuxtv.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, =?utf-8?B?S3lyaWUgV3UgKOWQtOaZlyk=?=
+	<Kyrie.Wu@mediatek.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v20 11/15] dt-bindings: media: mediatek,jpeg: Add MT8196
+ decoder SMMU configuration
+Thread-Topic: [PATCH v20 11/15] dt-bindings: media: mediatek,jpeg: Add MT8196
+ decoder SMMU configuration
+Thread-Index: AQHdfKSLxx7fNOPfIkeM49L+w1WUjbc+Uh+AgAwVAoCABor2AA==
+Date: Mon, 7 Dec 2026 02:50:17 +0000
+Message-ID: <6702560b959b310191eadac8942080ada2995b26.camel@mediatek.com>
+References: <20261125061618.2544386-1-kyrie.wu@mediatek.com>
+	 <20261125061618.2544386-12-kyrie.wu@mediatek.com>
+	 <sashiko-outbox-232686@kernel.org>
+	 <20261202225521.GA2031773-robh@kernel.org>
+In-Reply-To: <20261202225521.GA2031773-robh@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: PSAPR03MB6396:EE_|OSNPR03MB10081:EE_
+x-ms-publictraffictype: Email
+client-request-id: 095a6592-15e2-4288-b1c3-bf434433a1c0
+request-id: aaf70f16-34f3-4e98-e99e-08df540cd3da
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|6133799003|3023799007;
+x-microsoft-antispam-message-info: GKb97keWRCmbb+1JwCFqPnWfhdwA37Hk6QKzdFNBgiY09M5p1wil3F+Sj4h+XLyUYrK7BEBqY7wqFy/CSrvyXjgGFvILuCIqR5x0MrwMim0wS900lksWB/FRIdikkN2HcqYVoGidY9VkzKbYP1yBeAAJ0AXw8tcGVIKgxpp3Ss53PJNHZSNZS+8JvBYUz1GaSFDNoQgJJXyF/ekyHRUNAyv0oblXf/rZ/MV+a4Ae+V27k8HOQr86llXtBfVUlE8Hx6XQUOYnoaJmgVcqqeSMvSSY4duC8ztdSy9JgRpavLqzz/2WeP4CihZ9hycRQAX2F865c85JkkzTR/2PfJreEcu51kxnI0ROx8nTABHUD2u09rCTQjwVyVLTdfDYvaSe5t1o7t/Xy7T/2nLb3Gw6O9bEzEnJayEiwrjnGGfpTWvFXti6oJp8fzgPahf/VF6dn0pzR+CvCMegKJ821M3nJUxKDWlCUV5QSAzp150tIeFYtwkMzm+jVxDz+9ZNJ3OuvdJ/sQFM91Cg0PIxT8kl6sQApWkrIEcDGPWzwtPd4uc7RahLPLn8kekZ53qSAigZqhcOhKrTG0MY2RhxDgRk5jjfz4DGdmLajkOgOHoqJ6OiJW9Wew9G2oasGMMWVk01D1wCF8SIRCfjqLlH6KWaShDRbmv9AVc7c9eDuiLpAzg=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?Yy9nVnJxa0FaNkRKcCtrL3NuNjdIc0QxVkJUTW1ZZEd2RlFlaGNsaUtFbWt4?=
+ =?utf-8?B?NkZxdjNNNzhDVzNvRXFzbXpLMFdqYUxURlJybFMrSUtBYkk2R0J5czVTWkta?=
+ =?utf-8?B?UE9qMWdsdkZHdVJ0d0tDTFd5M3hyc1B3UFM3MG5uOCtpMmR0QnhDZXhDT2FQ?=
+ =?utf-8?B?K2NsQUEzdzV0eU9jTUllV1ZwY1VrY01BYzVBTTVsb3hSY2UwNlBEbE8xK2Ni?=
+ =?utf-8?B?alVrTzNNZWtUQTUveFdNa2dMR3EzZ3lSSHA0QUU0M1B6SC9neW1EdzR6Q0tY?=
+ =?utf-8?B?VVUyNjV6U3Urb1JwUm9iUk9CRE5OYzYxZjVyTXBoY0MrQmhSS2czdzBPSXZL?=
+ =?utf-8?B?amVpRVU5MW9raXJxUjNITDJlcjc3dEsxaWc2S05Sb3EyTUNQZnlaYU9oZ2pZ?=
+ =?utf-8?B?UDBDYkJvdmZuWjNDUEhKUndSNDZUaDBnS24yUFJNczQ3YXJUaDZ5dTJ3U3hT?=
+ =?utf-8?B?Ny9BZVBCN3hiSGQxWDhoWkV6VHRDeFZHeWh3U3JuTTV5NnZhMG9JNEVwTW1m?=
+ =?utf-8?B?OURtNGpKYTFFcjdDUFNXVWlaMGV4dE5uR1RLUFZLeTVjYmhPbmpWZFlRSjY3?=
+ =?utf-8?B?UDl5RUhKVkJZQ1dRZmZUNDBJZHBlM2VCOUNMQnNxWm0wUGNDeE10bVRFNFJB?=
+ =?utf-8?B?cWhHVm1OeW1zWWMrTjlCYmMrcFlhaFpoaXExNWJkR1cyNlNwazZhdmU5eHBH?=
+ =?utf-8?B?U1haYWJVZXNOeFNPQVlOQXNiNWxVclFLbFlibWw3YUs0bGNRbzZJNXh4YVdx?=
+ =?utf-8?B?L04zSlZJdk0wbUtTYnZuVWpldU1qaUlnaWZtN1pCcjljZHlHQ0J2RGw2Yzdk?=
+ =?utf-8?B?V3czUGN5QWtTc1d2TUp5WXpNZ3lLdGR3dUNUeTRvKzBqL3E1cnM4bEpaT1Q5?=
+ =?utf-8?B?aWdMTzJLeVJycDlhcldEQlFQWCtiRkFvTzZ5SzdzaHVRSmtVSitPSG12Wkt2?=
+ =?utf-8?B?NTBBa2NoU0MyRWd5QzN0RzZzNlFmNkw2cHlCVDNRTlIyKzZheVl1WGlkODZj?=
+ =?utf-8?B?eHpKM3RnNy9vL0VGVThNVWhQS2ZtbHZlY2loU2FUSTU5c1E4aTRyUUUxYUdt?=
+ =?utf-8?B?MVUrSEhXWHVIYXpBZ1NvQmcvL002ZHdkdk9ZYitTeUlXV2lSckwyc2UvbXY3?=
+ =?utf-8?B?anIrWGNjeVlMand5Q1JGMUJ2MTUvZjJMcTRGK3dpbTFpTGx1dytCSGdxUlpt?=
+ =?utf-8?B?YVpDQU5WQjJ5TWdDWGN4c1IySHJmTHNNU1NNQlExVCtCUUo1bjFYR25ydG56?=
+ =?utf-8?B?NWlXeHFWQ3VKZ2FlRDA1N01FQUlaRzFLcnRMdk9YU3Iwakpzb2MrS3d0dTY5?=
+ =?utf-8?B?ODc5TjdHTUtaYWxOVi8xQ2RqMm1WSnVINHErZG0yNlNFYzJZeHJETGZld0w4?=
+ =?utf-8?B?Q1pOaG0yMTRaZ1NORDZ1K1h2eENyMStRVGIxTk9tTXF1MDI0R1FJYWVFNlRo?=
+ =?utf-8?B?ZnU1MEhPSUJ4SC9Nd21aQlZaRTkxTFBheGJiM1NQMmltdEtUMU9saUZ3V1A3?=
+ =?utf-8?B?SUMwQ0hUejZuT2VYY3Uzc2M2bEZhaG9BQmlpK0FUVnZMUW9lMUlTL3BiT2hU?=
+ =?utf-8?B?U2luUU9WRWRlZTVBNjZ4SXZTMFpwRUFZUGRtUWkrYjdURjZ2b2xnTFJEZmY0?=
+ =?utf-8?B?aEFjaU5CTkJweVpFR1NQWmtuUkpCLzNDdzJmRThRdnZRMjdYc0VXd0UxNUdV?=
+ =?utf-8?B?cFZyY2swNDZUVkhKM1VaUHBJdnJBaDlmR3RwMUtSOGxNTG9oeGhwbXhrUnpX?=
+ =?utf-8?B?Y0tnTGlrcENHZ2JobkorcWNjY1lsMEJhK0FnV0ZySkk0bncrT2JUdmNYdXU5?=
+ =?utf-8?B?NWREVENKK2FSUTNzbExlYUJSTUc2ZERFVnpzRjg0ck1nT01aTmZKZGNVb2F3?=
+ =?utf-8?B?SGVMd25nKzZMTzRKakRad2c2VkVaUy93bTA0alRmeFVkNVFtQUdud3YyQnhw?=
+ =?utf-8?B?Z1dScVBwaWpVUHZidHozUzJkdGI0WlJIT0lIMkxwWUpxc3NDbUhkMFh4U3J5?=
+ =?utf-8?B?R3NMSmw0YjloVmdLdDVsdWZtMmVxM1VHamtDVjdRUjZkYU1YelhJVi9tOExk?=
+ =?utf-8?B?YzJTbGdXVmpzSW9wVHM0WXZ2VjgyUms0OEdwbHdZYXQvcXhZOU9DYWYxZU9l?=
+ =?utf-8?B?SkxNYXNxcTZlSjM2WUV1SlQ5OEtFbVBRU3pGeU55NVdUb3dKTXN5em5GYnRs?=
+ =?utf-8?B?VXplZjVjTnUrbGlUYU56eHJvR3doR0xmZmVobWRoVlFyMkVqYzhFZjBOSzRD?=
+ =?utf-8?B?OWMrYm15TkliNThUZENkVUMzOWd2TXBXQWZaTmlHK3I1bjNLeFg0cSt3TGcx?=
+ =?utf-8?B?a1VKSlBBWUhwbVNNMWpWMHh3ZXd5OTFJUU9vbVdqcmpXMnVIWWsvUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <FE592EAE28065F4ABF59BEDD8CBD34DE@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,126 +190,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-7-64f81c876c15@tencent.com>
+X-Exchange-RoutingPolicyChecked: JNar4F+tVO/R+OYpjkBqZLW4oI9MsDTnNMwcXMKbvFygvILTQaT/QrTFmKH3B30CAUtqEB4hKXJQAL/rH6h9ULSSRKx+iFLURiyMTnl87YLxX6qltQM2wIM4K2aCJjJNtddnXSfgbpH1q3Kac7U1Vu1jOsOhT5eXwY3q8lJljccei3Gw5bvdwL0jZjGM8JZ06CENdOtdpNPavQt4toi0eo9KgFT5Ok7CF7aFuRFZ/m2O+F7HgotrVA0puNWQzYGj5w0xiJJEo21kp2iD4100Yz00fMUFzhuBfRkOluF32DMJJHdgunA/G1taYbsK45MqQb6LauSsgcLNwIgqtvyZ+Q==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PSAPR03MB6396.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aaf70f16-34f3-4e98-e99e-08df540cd3da
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 02:50:17.9582
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: t74sYaS7xV2XizzBTCAs/m0vjKaHUJaiUzO+zockrq3kYZ7HSUCpEAjalWMoqLTC9O6m7qEYyjhytlA8fepVTg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR03MB10081
+X-MTK: N
 
-On Fri, Dec 04, 2026 at 01:02:38AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> Complement MGLRU's eviction-time tier-PID protection with access-time
-> frequency-guided promotion.  Introduce a unified set of helpers based on
-> the referenced (access) count of a folio.
->
-> Like LFU, this uses access frequency to distinguish hotter folios, but it
-> still reclaims by generation: the generation and the bounded refs together
-> form a "logical refs" count.
->
-> Accesses increase refs; refs crossing a threshold trigger promotion, which
-> moves the folio one generation newer and caps its refs at a lower
-> threshold, so a folio in a newer generation with lower refs is hotter than
-> a folio in an older generation with higher refs.  Gen aging then lowers
-> the logical refs without updating every folio.  Accesses from the page
-> table and from file descriptors are balanced with defined rules.
->
-> This limits protection from old hotness at close to no overhead, and
-> enhances MGLRU's ability to distinguish hotness levels over a much larger
-> range.
->
-> A folio's refs still map to a logarithmic tier just like before, but with
-> more formal bit definitions and more finely defined thresholds:
-> LRU_REFS_REFERENCED (1), LRU_REFS_WORKINGSET (2), LRU_REFS_PROTECTED (3),
-> and LRU_REFS_MAX (7).  The PID controller can still operate coherently
-> with the new FG promotion, but the protection ratio is softer (2:3 -> 1:2)
-> since proactive promotion is mostly good enough.  The setpoint now also
-> spans the cumulative mass of the tiers below the candidate instead of tier
-> 0 alone, as the new thresholds are fallback tiers that a folio never falls
-> below.
->
-> By making use of the newly defined thresholds, simplify MGLRU's usage of
-> PG_workingset and PG_referenced: they become the low two bits of the refs
-> count, with the higher bits provided by LRU_REFS_MASK.  This reduces
-> MGLRU's original refs count bit usage by one, since only one extra bit is
-> now needed to record a max referenced count of 7.
->
-> This doesn't affect classical LRU, and it addresses several shortcomings
-> of MGLRU's file-descriptor cache protection:
->
-> - Long feedback loop: protection is only activated after enough re-faults,
->   by which time the hot folios are already evicted, or no longer hot.
->
-> - Limited tier resolution: once the refs count saturated, MGLRU could no
->   longer distinguish hotter folios within a tier.  PG_workingset also
->   forces a folio to stay on tier 3.
->
-> - Eviction hotness reversion: because PID protection activates upon
->   eviction and always targets the LRU tail, it tends to protect cold tail
->   folios at the expense of hotter head folios.  Once the tail folios
->   consume the PID protection budget, head folios lose their protection.
->
-> - Additionally, the PID cannot distinguish the access time of folios that
->   share the same reference count, and there are only 4 tiers.
->
-> To achieve a frequency-guided framework, this commit introduces and
-> reworks the LRU_REFS related helpers and definitions. Most of the work
-> are done by the helpers below, check their inline comments for details.
-> They collect references from different access channels, following the
-> same rule but different context:
->
-> - folio_inc_lru_refs(): Called on any cache access (folio_mark_accessed)
->   or page table access.  This is the main helper: it promotes folios
->   according to their access frequency. This performs lazy promotion.
->
-> - folio_inc_lru_refs_walk(): Used by the PTE walk path during aging and by
->   the batched look-around, both without the LRU lock.  This also performs
->   lazy promotion.
->
-> - folio_inc_lru_refs_isolated(): Used by the rmap check before eviction.
->   The folio is isolated and hence this doesn't perform promotion by
->   itself; the folio will be added back to the right gen upon return
->   according to the refs and PG_active placement hint.
->
-> Refaults restore the saved refs, capped at LRU_REFS_PROTECTED.
-> Fault-driven refaults with prior references also set PG_active, keeping
-> the stronger protection for page table access.
->
-> Consequently the placement hint for newly added file folios also uses
-> LRU_REFS_WORKINGSET instead of PG_referenced, so a folio accessed only
-> once now starts in the oldest generation rather than the second oldest.
-> The previous one-generation grace was an artifact of the fault bias which
-> is well described in the cover letter of this series, and it depended on
-> LRU drain timing.
->
-> PG_workingset and PG_referenced are no longer independent flags under
-> MGLRU, so existing raw folio_test_*() callers need to be adjusted, which
-> is covered by the following commits.
->
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-> Tested-by: Tianyi Chen <hi@tychen.cc>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
->  include/linux/mm_inline.h | 107 +++++++++------
->  include/linux/mmzone.h    | 126 +++++++++++------
->  kernel/bounds.c           |   2 +-
->  mm/folio.c                |  49 +------
->  mm/vmscan.c               | 342 +++++++++++++++++++++++++++++++---------------
->  mm/workingset.c           |  47 ++++---
->  6 files changed, 418 insertions(+), 255 deletions(-)
->
-
-I carefully reviewed each patch, and the overall design is excellent.
-Thank you very much for Kairui's hard work.
-
-I also tested it on my Fedora workstation, and the performance gains
-mentioned in the cover letter (SQLite+grep, FIO, build kernel) can all
-be reproduced normally.
-
-LGTM, Thanks!
-
-Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
-
---
-Cheers,
-Vernon
+T24g5LiJLCAyMDI2LTEyLTAyIGF0IDE2OjU1IC0wNjAwLCBSb2IgSGVycmluZyB3cm90ZToNCj4g
+T24gV2VkLCBOb3YgMjUsIDIwMjYgYXQgMDY6MjU6MDNBTSArMDAwMCwNCj4gc2FzaGlrby1ib3RA
+a2VybmVsLm9yZ8Kgd3JvdGU6DQo+ID4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEg
+U2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMQ0KPiA+IHBvdGVudGlhbA0KPiA+IGlzc3VlIHRvIGNv
+bnNpZGVyOg0KPiA+IC0gW0xvd10gZHQtYmluZGluZ3M6IG1lZGlhOiBzcGxpdCBNVDgxOTYgZGVj
+b2RlciBiaW5kaW5nIGFkZHMNCj4gPiByZXF1aXJlZA0KPiA+IMKgIHByb3BlcnR5IGxhdGUNCj4g
+PiAtLQ0KPiA+IA0KPiA+IGNvbW1pdCA4ZmM3MDBiNTUwOTJmNWY5MGU3N2NlZTgxMmIzYzQ3MDJh
+OWVhYjJiDQo+ID4gQXV0aG9yOiBLeXJpZSBXdSA8a3lyaWUud3VAbWVkaWF0ZWsuY29tPg0KPiA+
+IA0KPiA+IGR0LWJpbmRpbmdzOiBtZWRpYTogbWVkaWF0ZWssanBlZzogQWRkIE1UODE5NiBkZWNv
+ZGVyIFNNTVUNCj4gPiBjb25maWd1cmF0aW9uDQo+ID4gDQo+ID4gVGhpcyBjb21taXQgZG9jdW1l
+bnRzIHRoZSBtZWRpYXRlayxzbW11LWNvbmZpZyBwaGFuZGxlIHByb3BlcnR5IGFuZA0KPiA+IHJl
+cXVpcmVzIGl0IGZvciBtZWRpYXRlayxtdDgxOTYtanBnZGVjLWh3IGRlY29kZXIgY2hpbGQgbm9k
+ZXMuDQo+ID4gDQo+ID4gPiBkaWZmIC0tZ2l0DQo+ID4gPiBhL0RvY3VtZW50YXRpb24vZGV2aWNl
+dHJlZS9iaW5kaW5ncy9tZWRpYS9tZWRpYXRlayxtdDgxOTUtDQo+ID4gPiBqcGVnZGVjLnlhbWwN
+Cj4gPiA+IGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL21lZGlhL21lZGlhdGVr
+LG10ODE5NS0NCj4gPiA+IGpwZWdkZWMueWFtbA0KPiA+ID4gaW5kZXggMjhhOWE5YmZkYmY4OC4u
+YjFkY2NjM2M4OTljNSAxMDA2NDQNCj4gPiA+IC0tLSBhL0RvY3VtZW50YXRpb24vZGV2aWNldHJl
+ZS9iaW5kaW5ncy9tZWRpYS9tZWRpYXRlayxtdDgxOTUtDQo+ID4gPiBqcGVnZGVjLnlhbWwNCj4g
+PiA+ICsrKyBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9tZWRpYS9tZWRpYXRl
+ayxtdDgxOTUtDQo+ID4gPiBqcGVnZGVjLnlhbWwNCj4gPiA+IEBAIC03Myw2ICs3MywyMiBAQCBw
+YXR0ZXJuUHJvcGVydGllczoNCj4gPiA+IMKgwqDCoMKgwqDCoCBwb3dlci1kb21haW5zOg0KPiA+
+ID4gwqDCoMKgwqDCoMKgwqDCoCBtYXhJdGVtczogMQ0KPiA+ID4gwqANCj4gPiA+ICvCoMKgwqDC
+oMKgIG1lZGlhdGVrLHNtbXUtY29uZmlnOg0KPiA+ID4gK8KgwqDCoMKgwqDCoMKgICRyZWY6IC9z
+Y2hlbWFzL3R5cGVzLnlhbWwjL2RlZmluaXRpb25zL3BoYW5kbGUNCj4gPiA+ICvCoMKgwqDCoMKg
+wqDCoCBkZXNjcmlwdGlvbjoNCj4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqAgUGhhbmRsZSB0byB0
+aGUgTVQ4MTk2IEpQRUcgU01NVSBjb25maWd1cmF0aW9uIHN5c2Nvbg0KPiA+ID4gdXNlZCB0bw0K
+PiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoCBwcm9ncmFtIHRoaXMgZGVjb2RlcidzIEdVU0VSX0lE
+IGZpZWxkcy4NCj4gPiA+ICsNCj4gPiA+ICvCoMKgwqAgYWxsT2Y6DQo+ID4gPiArwqDCoMKgwqDC
+oCAtIGlmOg0KPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoCBwcm9wZXJ0aWVzOg0KPiA+ID4gK8Kg
+wqDCoMKgwqDCoMKgwqDCoMKgwqAgY29tcGF0aWJsZToNCj4gPiA+ICvCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoCBjb250YWluczoNCj4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqAgY29uc3Q6IG1lZGlhdGVrLG10ODE5Ni1qcGdkZWMtaHcNCj4gPiA+ICvCoMKgwqDCoMKgwqDC
+oCB0aGVuOg0KPiA+ID4gK8KgwqDCoMKgwqDCoMKgwqDCoCByZXF1aXJlZDoNCj4gPiA+ICvCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgIC0gbWVkaWF0ZWssc21tdS1jb25maWcNCj4gPiANCj4gPiBbU2V2
+ZXJpdHk6IExvd10NCj4gPiBBcyByZXBvcnRlZCBieSBLcnp5c3p0b2YgS296bG93c2tpIG9uIHYx
+OCBbMV0sIHNob3VsZA0KPiA+IG1lZGlhdGVrLHNtbXUtY29uZmlnDQo+ID4gYW5kIGl0cyByZXF1
+aXJlZCBjb25zdHJhaW50IGJlIGZvbGRlZCBpbnRvIHRoZSBlYXJsaWVyIGNvbW1pdA0KPiA+ICJt
+ZWRpYToNCj4gPiBkdC1iaW5kaW5nczogbWVkaWF0ZWssanBlZzogQWRkIG1lZGlhdGVrLCBtdDgx
+OTYtanBnZGVjIGNvbXBhdGlibGUiDQo+ID4gcmF0aGVyDQo+ID4gdGhhbiBpbnRyb2R1Y2luZyBh
+biBpbmNvbXBsZXRlIG1lZGlhdGVrLG10ODE5Ni1qcGdkZWMtaHcgYmluZGluZw0KPiA+IGFuZA0K
+PiA+IGltbWVkaWF0ZWx5IGFkZGluZyBhIHJlcXVpcmVkIHByb3BlcnR5IHRvIGl0IGluIGEgZm9s
+bG93LXVwIHBhdGNoPw0KPiANCj4gUGxlYXNlIGFkZHJlc3MgdGhpcyBjb21tZW50LiBJdCBpcyBj
+b3JyZWN0Lg0KPiANCj4gUm9iDQpIaSBSb2IsDQoNCllvdSBhcmUgcmlnaHQuIEFkZGluZyBtZWRp
+YXRlayxtdDgxOTYtanBnZGVjLWh3IGluIG9uZSBjb21taXQgYW5kIHRoZW4NCnJlcXVpcmluZyBt
+ZWRpYXRlayxzbW11LWNvbmZpZyBmb3IgdGhhdCBzYW1lIGNoaWxkIGluIHRoZSBuZXh0IGNvbW1p
+dA0KbGVhdmVzIGFuIGludGVybWVkaWF0ZSBjb21taXQgd2hlcmUgdGhlIGNoaWxkIGlzIG1hdGNo
+YWJsZSBidXQgaXRzDQptYW5kYXRvcnkgcHJvcGVydHkgaXMgbm90IHlldCBjb25zdHJhaW5lZC4g
+VGhlIGJpbmRpbmcgZm9yIHRoZSBNVDgxOTYNCmRlY29kZXIgc2hvdWxkIGJlIGNvbXBsZXRlIGlu
+IHRoZSBzaW5nbGUgY29tbWl0IHRoYXQgaW50cm9kdWNlcyBpdC4NCg0KSW4gdGhlIG5leHQgdmVy
+c2lvbiBJIHdpbGwgZm9sZCB0aGUgbWVkaWF0ZWssc21tdS1jb25maWcgcHJvcGVydHkgYW5kDQpp
+dHMNCmlmL3RoZW4gcmVxdWlyZWQgY29uc3RyYWludCBpbnRvIHRoZSBkZWNvZGVyIGNvbXBhdGli
+bGUgY29tbWl0LCBzbyB0aGF0DQpvbmUgY29tbWl0IGNvbnRhaW5zIHRoZSBwYXJlbnQvY2hpbGQg
+Y29tcGF0aWJsZSBhZGRpdGlvbnMsIHRoZSBwcm9wZXJ0eQ0KZGVmaW5pdGlvbiBhbmQgdGhlIE1U
+ODE5NiByZXF1aXJlbWVudC4gSSB3aWxsIGRvIHRoZSBzYW1lIGZvciB0aGUNCmVuY29kZXINCmJp
+bmRpbmcsIGZvbGRpbmcgbWVkaWF0ZWssc21tdS1jb25maWcgKGFuZCB0aGUgcmVsYXRlZCBpb21t
+dXMgc3RyZWFtLUlEDQpkZXNjcmlwdGlvbikgaW50byB0aGUgZW5jb2RlciBjb21wYXRpYmxlIGNv
+bW1pdC4NCg0KVGhlIE1UODE5NiBKUEVHIFNNTVUgc3lzY29uIGNvbXBhdGlibGUgaW4gbWZkL3N5
+c2Nvbi55YW1sIHN0YXlzIGFzIGl0cw0Kb3duDQpwYXRjaCBzaW5jZSBpdCBpcyBhIGRpZmZlcmVu
+dCBiaW5kaW5nIGZpbGUuDQoNCkJlY2F1c2UgdGhlIGRlY29kZXIgYW5kIGVuY29kZXIgYmluZGlu
+ZyBjb21taXRzIG5vdyBjYXJyeSB0aGUgbmV3IFNNTVUNCnByb3BlcnR5LCB0aGVpciBzY29wZSBp
+cyBubyBsb25nZXIgdGhlIGNvbXBhdGlibGUtb25seSBjaGFuZ2UgdGhhdCB3YXMNCnJldmlld2Vk
+IGluIHYxOCwgc28gSSB3aWxsIG5vdCBjYXJyeSB0aGUgb2xkIFJldmlld2VkLWJ5IHRhZ3Mgb250
+byB0aGVtDQphbmQgdGhleSB3aWxsIG5lZWQgZnJlc2ggRFQgcmV2aWV3LiBJIHdpbGwgbm90ZSB0
+aGlzIHNjb3BlIGFuZCB0YWcNCmNoYW5nZQ0KaW4gZWFjaCBwYXRjaCBjaGFuZ2Vsb2cgYW5kIGlu
+IHRoZSBjb3ZlciBsZXR0ZXIuDQoNClRoYW5rcyBmb3IgdGhlIHJldmlldy4NCg0KS3lyaWUNCg==
