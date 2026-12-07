@@ -1,133 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.238.5.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667156;
-	b=qq2ztuBbCxvpxpIMYypI6a2unhLcAcMUvU1fKf/kxCXUfkqJSJ2jtTM0i5eq0iM+Olrw
-	 KK6E9K8gA3TkF0oaYI5rIIVpCsD7TNTTShTpPtI5FNpfSQXQ787JHXEQnmDDvh8h14xR/
-	 4MJt1mSvijc3zOO9fMcoWmQuUOgl744gwksK8FDhImLudWi5l28YKNbhTKHB0daCcuB5e
-	 dBUWNNruXD7/B2Jl3SBhdUPLBhTpDN5Bxr4/+gJE/b3X343T8i3yPfj0WYIxdmJLz+prW
-	 6+prbNu7XB6j0kkQG37P9fgaAKY13eKb5Am3xbrO/8HBPWVpwEVLOdvBslVnfCX2IjA==
+	t=1796667188;
+	b=sBmw9Vmi/a6DolCHdAPk2CrvVPk5iCuyuuKfGUVAmwbREAVaJNF9yeBLHNzPSSbiqGfU
+	 8oNkqZ3mWMnT0zpBPTppWEtvKyME49q7ceFiDZB4PcVTc3x/Ftlt4W/vrShas9nkFQbZE
+	 5yXz3V/KxX/lN6KCAmYSV/ZRJ/yuVuEetrL8q7INnafHrxWiLHsYpleheDV83Uji+PPl0
+	 GbHozdGdmvkHjqGSXGvASB499Sroa0td26hWaoEvMcmfgc3ZJ7Vg0NeYZxPUwx07CZY6n
+	 g659KqlGUwHLtYk/b/4Z4Y+OT+wgpWXu7vI7nMl0nG3rbCvCGl5n/WXIKoaAr/O2Ccw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
-	b=USo59/3JmqKAN8nDKe3M73ir0mGp6P/UOo+iMOFFNk3QH6tj6nYkUG9/OZciRPuG/A9a
-	 94GW+fwL/tVmy6b+5DyKGwZmMj618yVh+aPLiGp8bE+KeLKKiRiV7t3MQz3icX2AYVKpJ
-	 MHRjSa7sme7KqITy6FAWcZI7VyLNEOy4RCQ1zhNL2VKII2c9u+tZkPZfCRr4GVFWJLMMj
-	 c+GyhTGz7uTMQyYZAHF5BhSvWjhCfCP9PHJSD8Ms+7284jqoL7nhErBOiuIJitP7I0jEm
-	 nILMFxIXl14iKV7tG2qI/HUYh2Ra340SNHQ8cLkALfz0LDl6NJW/l+v+2hx1IA84gSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667188;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=55BuX3JzdPB221JILCAxZNDVsOgaV4mMZ7tEkCEZ2As=;
+	b=4yx6rBDF9iUm6qXH9rmAIWGhctYlM80XZPniSEqTEiPnPYnteDfHkRwGkdfSpOGd8BUI
+	 2AePddSk0MUTLHVfqxOBibyi6QsSbfDaY7vxBcUCqTJ7HPOWTM9+V+neND2mrsiFYDmXb
+	 /bAnAfTKtruja9e/2mJROB7HF/i+IisyelmTaZ0mczwFI48jhfzni9Qru9tnMD0sdg7gT
+	 I4NzU50vynBnDgenGvYV61T9sf8/M0mKJ0C1a587O6mn6z6p3UvSuSPi/fSq1cvB9fMh1
+	 afIG0KIBNJZOcBH7wCP76AgxF5IXRWaGBFIEZfnctxp0m+P1eLOCP6GmYXtCVS/An1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p34lNu+A;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bitmath.se;
+	spf=pass smtp.mailfrom=bitmath.se;
+	dkim=pass header.d=bitmath.se header.i=@bitmath.se header.a=rsa-sha256 header.s=mail header.b=PML8Hojf;
+	arc=none smtp.remote-ip=62.238.5.112
+Received: from mail.bitmath.se (mail.bitmath.se [62.238.5.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186A2606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:12:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186A2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626A2606A31D;
+	Mon,  7 Dec 2026 18:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmath.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmath.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p34lNu+A
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso29288107b3.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:12:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796667155; x=1797271955; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
-        b=p34lNu+A1Ko8Z6J9+j6w5FvZkrezHgaJLKpqM9OytFNYB0SZYqAMpcG+MDKMa5ONFM
-         EqI34JU29UKJ4Bo0vt7ykVh8GkDeDh3j/pxSfCm17qjiZTVLnlt9cIfH3U8wXN7geXM0
-         0lgQ6ht5wAfjv6HmppnXria4l0IMp2PWolWNkttrSSlUgYDzU401X3aFYssBui+sWaCg
-         aQknaVl2lvsAcCRZ/nHQAbym9NtrVNpH43+zhMZdAgmjAnl4tekiIOyq4QZ6ONVILbEb
-         vE1VgTOJ8jEO+u2cC+YwnCCTtIa+2RltOi32OPz9TS135VJQSVCPG8F4YUZL1rSE0QCY
-         eTTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667155; x=1797271955;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
-        b=BpPtTfebsJ9kUJt7CPs4bX7ZV7u/mUviB0iOKEtPeG/fXVD3zEx/xtjFUF3u3l5DrK
-         CQhnohLc1rXb1Ss2Zo0lLbgsG7j/R3DxVeLUs1NylBM0GRCv3m9lrGr4jON2I0VkGlrj
-         3MtJ3jZE7iejnzRDKwenkftL3K2EPrMXO2wVgeAmvbgP8xe7cTHDuzKS0ezZh8KdTjBu
-         7ymP7m9ovgzAZaFQIC5Ol1pr2LbGbpv6aiqQXP5cmSHSsL6CKzEh7edlSanoTnoJflPX
-         xXQ2GBJnHMqQtR6P3u1zGorJa/mANfnQTyUs0ARnWkTWExTM2I3xBG2bFwC7yRWsGvpx
-         Fn3A==
-X-Forwarded-Encrypted: i=1; AL+hErEw2GXm2wh6jbkd1GJT0IzDRzmM+AL9A7TOzRG2IpNKpUhbgv2dAGBRmIzbtb/2DFFjjlwOvKihJu73WRI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXD6aUjjVXHyXW6LvSZQZ+gd2fOqWzqH9voM7aIoxapsdo2ma8
-	nC+6Nq74tkCI2qwbjgVN8LQXv9uqd4D2cLfzWVGIz/NrFkUBG2KjbBDOs796zj+12UY=
-X-Gm-Gg: AZFdTZcMo9i8uVwH+MSlV8YazknTaPzNpNFjT0tPBNQqTUOhIoU6259W9UCaNfnoosk
-	NteJSdIotUOa8kRh+cyc6njVKI2TehuIkepmf+fB3IvPv5sp7Rg1t6Q1HzwGA0NrXWgMmIgmWIt
-	/n5FmJRXwnP2mB1u3TY1JZ35SFHQWPffmprmHFDm51YOwcdi4tltsXg5Ug94v2EMlZ12Lj9OdzK
-	zSQYqrWNBMuuNWh++xLeJHr+Hxqv1dzVOQI45Us443qE9OhWB/OHFFeUPwCLyj18F1k3OeOAO9X
-	742ixLH91BnMI0zoOvVjoFrc1g+k/UP1eCjx3cyoUo11L8P+af4taUEsl2q86C2RwSzVMCMn2ls
-	59Ir89O4HLcOWEQoN6ucnMc5oFpvmR395ETxOa+xzQaHQ814v2xmVsOLajrqGFwvyT5dDQg0z17
-	WfZ7l3Kr2JvUxe+Jr8J5psvRyA62CjuWMgNES0jccWvhFatngseLR3u5lN0X4qiczTHZyPKSC4S
-	TqhbdNJZNW/YdH1GfPent3m/OoDWcpcPIroBCleAd2xrjz1OcvpxmXawnRpXn2jPRoLxCh9WLxO
-	0xD4kwfGP/q742DRY91J1TWS0D0BSLElvm77e0Z4f8yMW64gzKqIFFklZGVE6bqaanXsIU/pDNp
-	JfAbXEWPsoLF/GGFTzyme/YHErCpb0V006Q1ubkOBupNcCZLldKna1XHyovXiJlWJ6yr3qHAUQ3
-	QOJvfN0Me1WIALDX55pJk=
-X-Received: by 2002:a05:690c:4cbc:b0:8b3:35d2:c49e with SMTP id 00721157ae682-8b660e157d9mr50323387b3.68.1796667155006;
-        Mon, 07 Dec 2026 10:12:35 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:e6ca:1dec:7395:65b5? ([2600:1700:6476:1430:e6ca:1dec:7395:65b5])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b66086625dsm49177707b3.14.2026.12.07.10.12.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:12:34 -0800 (PST)
-Message-ID: <b54c1d943726551072a63dd63a9b490f7b9e5752.camel@dubeyko.com>
-Subject: Re: [PATCH v2] nilfs2: validate segment summary sizes before
- recovery
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Kyuwon Cho
-	 <kyuwon.cho@skku.edu>
-Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 10:12:33 -0800
-In-Reply-To: <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
-References: <179653694340.214440.15590580887677535982@skku.edu>
-	 <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key, unprotected) header.d=bitmath.se header.i=@bitmath.se header.a=rsa-sha256 header.s=mail header.b=PML8Hojf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=bitmath.se; s=mail;
+	t=1796667178; bh=Qr/Oi2OZ6/GOLOE3lZniIi4Kun/3W6oXb9151+Zdvlg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=PML8HojfMx29PdlBmLePzBn1tGxvx+VdMh4v3VZzx4UvhsxZx8+O5+vJ82vLZKcf1
+	 u8Jy5QElca9Pt0dXSCxVw18pK+zUDuOeEEUkaDVCcfvDli1bBGy9XOl4JLYgogrrPl
+	 KLEtNXghSyXDpnSjz7X4llCicxVA9YRhEot89Tr3c0eF1A15C+JXnugCD379519Rai
+	 7l4U5wXS3hLUlmCJAxAMRZjDEftG2PxlAC8gi51zGsgF3E7BDpU6yFNDNU9OMjlALa
+	 8UQGgFcHN/QdTJcDnZVVgIZ3oIUwqr9qZYVMSikTO88DscsuPbfWI7KzAHmNTdOZ6e
+	 pKcjZa/KwyvEg==
+Received: from [192.168.19.13] (h-155-4-132-124.NA.cust.bahnhof.se [155.4.132.124])
+	by mail.bitmath.se (Postfix) with ESMTPSA id 925C13E923;
+	Mon,  7 Dec 2026 18:12:58 +0000 (UTC)
+Message-ID: <3cc8759f-9e54-4daa-8cde-53389737370c@bitmath.se>
+Date: Mon, 7 Dec 2026 19:13:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,54 +56,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH 1/2] Input: mt - give a position to the nearest of several
+ matching slots
+To: admin@tsv-stahl-riesa.de, Henrik Rydberg <rydberg@bitmath.org>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede
+ <hansg@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261207-upstream-input-mt-assign-slots-v1-0-00bda65d2e0b@tsv-stahl-riesa.de>
+ <20261207-upstream-input-mt-assign-slots-v1-1-00bda65d2e0b@tsv-stahl-riesa.de>
+Content-Language: en-US
+From: Henrik Rydberg <rydberg@bitmath.se>
+In-Reply-To: <20261207-upstream-input-mt-assign-slots-v1-1-00bda65d2e0b@tsv-stahl-riesa.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 2026-12-06 at 20:03 +0900, Ryusuke Konishi wrote:
-> On Sun, Dec 6, 2026 at 5:04=E2=80=AFPM Kyuwon Cho wrote:
-> >=20
-> > Recovery trusts ss_bytes as the initial offset into the segment
-> > summary.
-> > A corrupted value larger than the filesystem block size reaches the
-> > BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can
-> > likewise
-> > place the recovered data past the logical segment.
-> >=20
-> > Validate that the header fits in its first block and that the
-> > complete
-> > summary starts after the header and fits in the declared log.
-> > Document why
-> > the lower header-size bound permits the historical format without
-> > ss_cno.
-> >=20
-> > Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
-> > Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> > ---
-> > Changes in v2:
-> > - Fix the NIFLS kernel-doc typo and document the historical ss_cno
-> > lower
-> > =C2=A0 bound before validating the segment summary size, as requested b=
-y
-> > =C2=A0 Ryusuke Konishi.
-> >=20
-> > v1:
-> > https://lore.kernel.org/all/179621427629.2668950.8242567196312880856@sk=
-ku.edu/
-> > Review reply:
-> > https://lore.kernel.org/all/179643157802.1720721.3384841973123776085@sk=
-ku.edu/
-> >=20
-> > The issue was found by an LLM-guided test generator that we are
-> > developing as a research prototype.
-> >=20
-> > A reproducer is available on request.
->=20
-> Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
->=20
-> Hi Viacheslav,
->=20
-> Could you please apply this patch directly to the nilfs2 tree?
->=20
+Hi Patrick,
 
-Applied.
+On 12/7/26 12:19 AM, Patrick Fischer via B4 Relay wrote:
+> From: Patrick Fischer <admin@tsv-stahl-riesa.de>
+>
+> input_mt_assign_slots() reduces the distance matrix and then lets
+> input_mt_set_slots() hand each position to the active slots whose
+> reduced entry is negative. Since commit 73e8a8e777d8 ("Input: MT - make
+> slot assignment work for overcovered solutions") a slot takes at most
+> one position, but nothing stops several slots from taking the same
+> position: each of them overwrites slots[j], so the position ends up in
+> the last matching slot, not in the nearest one.
+>
+> This happens with a finite dmax as soon as one position lies within
+> dmax of two active slots. With a single position the second pass of
+> find_reduced_matrix() works on one-element columns and pulls every
+> entry below mu to -1, so both slots match. Example with dmax = 160: a
+> position 2 px from slot 0 and 111 px from slot 1 is assigned to slot 1,
+> the contact in slot 0 is released and the finger appears to jump.
+>
+> When a position already has a slot, keep the nearer of the two. If the
+> slot being checked loses, it goes on to its next matching position; a
+> slot that is displaced by a nearer one gets no other position and is
+> released.
+>
+> The wrong assignment was found by Claude Code while comparing the
+> contacts of a touchscreen driver in development against its raw frames.
+>
+> Fixes: 73e8a8e777d8 ("Input: MT - make slot assignment work for overcovered solutions")
+> Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
+
+I believe the assignment constraint should be guaranteed by the reduce 
+matrix construction, so it is should be fixed there, rather than at the 
+assignment stage. Let me see if I can reproduce the bug and come up with 
+a suggestion.
 
 Thanks,
-Slava.
+Henrik
+
+> ---
+> Tool use: the change and this message were drafted with Claude Code
+> (Anthropic) and reviewed by me.
+> ---
+>   drivers/input/input-mt.c | 31 +++++++++++++++++++++++++------
+>   1 file changed, 25 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/input/input-mt.c b/drivers/input/input-mt.c
+> index 4fe386fa86af..0a42ba921dd5 100644
+> --- a/drivers/input/input-mt.c
+> +++ b/drivers/input/input-mt.c
+> @@ -421,8 +421,18 @@ static int input_mt_set_matrix(struct input_mt *mt,
+>   	return w - mt->red;
+>   }
+>   
+> +static int input_mt_dist2(const struct input_mt_slot *s,
+> +			  const struct input_mt_pos *p)
+> +{
+> +	int dx = input_mt_get_value(s, ABS_MT_POSITION_X) - p->x;
+> +	int dy = input_mt_get_value(s, ABS_MT_POSITION_Y) - p->y;
+> +
+> +	return dx * dx + dy * dy;
+> +}
+> +
+>   static void input_mt_set_slots(struct input_mt *mt,
+> -			       int *slots, int num_pos)
+> +			       int *slots, const struct input_mt_pos *pos,
+> +			       int num_pos)
+>   {
+>   	struct input_mt_slot *s;
+>   	int *w = mt->red, j;
+> @@ -435,10 +445,19 @@ static void input_mt_set_slots(struct input_mt *mt,
+>   			continue;
+>   
+>   		for (j = 0; j != num_pos; j++) {
+> -			if (w[j] < 0) {
+> -				slots[j] = s - mt->slots;
+> -				break;
+> -			}
+> +			if (w[j] >= 0)
+> +				continue;
+> +			/*
+> +			 * The reduction can leave more than one active slot
+> +			 * matching the same position. Give the position to the
+> +			 * nearest of them; the others are released.
+> +			 */
+> +			if (slots[j] >= 0 &&
+> +			    input_mt_dist2(&mt->slots[slots[j]], &pos[j]) <=
+> +			    input_mt_dist2(s, &pos[j]))
+> +				continue;
+> +			slots[j] = s - mt->slots;
+> +			break;
+>   		}
+>   
+>   		w += num_pos;
+> @@ -492,7 +511,7 @@ int input_mt_assign_slots(struct input_dev *dev, int *slots,
+>   
+>   	nrc = input_mt_set_matrix(mt, pos, num_pos, mu);
+>   	find_reduced_matrix(mt->red, num_pos, nrc / num_pos, nrc, mu);
+> -	input_mt_set_slots(mt, slots, num_pos);
+> +	input_mt_set_slots(mt, slots, pos, num_pos);
+>   
+>   	return 0;
+>   }
+>
+
