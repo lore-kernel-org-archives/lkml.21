@@ -1,90 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638290;
-	b=XXjZSZk1w6LCjDFi+S9qR4wRbExGj2sKBPHlQ+2PpeH52GsxkZaJ8p0TWDI0ihhw6vRT
-	 /p1OSGDWw/YcFitwiPyYB9lQMEUB2ZZMM70HUlgBIdAGGKJY2XJjuyvGmWJiDAZ7kkJJB
-	 7C7nzLt6c5Ss8nLtex8xqlilLxRlyzX1EBqlReh9gpc7zj8kTYOug26kq38li5+ZSaZET
-	 YaPG2Xd1ovlfzvB6JrqnKx6VXxO8r1zXtz5k0AzNiOLzDpJpn8JWXXT+Z3W46ta0agcpC
-	 u6/JpVZxd2+xfCZodgve6zAKbXR0ZbDbI9sEb33HFLM0/wnb+8iyieo9hWSUu/4WbWg==
+	t=1796638304;
+	b=PTESd1HpwSy069npj5H2tcvJ1pozLfBNnh/5FYQDIY88hoMBQumFHqA27L5Tl5JHrV62
+	 6SgNnS0Klo/LtSq6XJLBD4/rOik5iiDR/3NeIsaSU4yjE4v+66ZPa+yyYpauR7SLG06Kx
+	 3CIc2ClyEl5McL+ybo20idbL8dqVNTPGyqe48y4rZXJoFTeV7p34izEAGaFLITlzZgsND
+	 20Y+4mMv0PmlKC89LbNn7XilhPaFsUw/XhTwLlBGCvQXTTE0M/kLQEy5wRnEVFvNIdeYH
+	 AY/6I0RXz+juPKKGB82rgz8ZMRbQt/oSHXbNklyDWbpTKBdkk6r71W7/CkZnu2NSqPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638290;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=mS3hz5MivnIDXfMdZXE29awDtPDvexVhD82wuLYNn5g=;
-	b=p6IarE99F0xskoT/CYkr5h3wkg+bXBlLE/bU4pqbyHtniuJ8EPQPYsrq9NdrbwXTqe8N
-	 prZLONuXnlQJX7Gz9bOjBQ9/1fyETKSMyULxTXqC700gL2JwlxiIsPJiSXGhHdDv/czsW
-	 gY+xcyrd08LR+K5QjT0jEgv9bqF6mdUe1MQT6vf61ilF8WPvFt3UE0j4Rl965hDclbr6C
-	 ecW+thCXVhNKpzesdepJNQ0M4kZqNs0MOuBq/GAleXER50huthnzwJKmFtqY5xca/DSis
-	 iZNR/ZDmu5GAC7Mf/i/hShJpMj2em4oirZu/r3KUh5EkwXzedrJncXbR/07V0t8nRgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638304;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
+	b=CKSP8Rg0i03478Irkvv/9DLKbsVyPSuN8G06ToI8XSCZuukivqFQX1pPnDKG/ipQ/e8l
+	 R/GsN9ibY9hWJw9Z8LLygcltFQ92iILVuXz6CUR590RIXdzz9BHqKVU7LpNxd4JUFMRp9
+	 lOOPj0PhtDbC6grp100CnHK790u4hRQu847hwFa99wzaIhHCivXcMhlRzMjwSYhtNY7tC
+	 nLGWD3NQykjNcLnvgsG8beKAR5aTlpe7CfnjL72bc/u2hwQBi3izJoo93Vcgn9aiNWrsU
+	 GjDUcRjGRZKb248/hE0MP+grriDbjC9ra5FOxWhvAqBLD0A999r98h9KTBUvfKfU2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ON2frIPw;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2D3606A31F;
-	Mon,  7 Dec 2026 10:11:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2D3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB8D606A321;
+	Mon,  7 Dec 2026 10:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ON2frIPw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796638291; x=1828174291;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=mS3hz5MivnIDXfMdZXE29awDtPDvexVhD82wuLYNn5g=;
-  b=ON2frIPwD6bx+IFIHjQsXK4gBHgyQ/XwQYqx3CfhUW/qs1GoAUu5SkGD
-   piEz8v/vUKyapqo38hbGzpLY78ddM2UdJLv3vYQk+qR+EVBwVuk5DYz5w
-   aqP94IfVHrbDzcbenhNcKSpV2k81E/mjbJrl3mw73p1M8/qfSBPM4wJIj
-   Du4dSz2LO+ehA/URLGftRr0V7L+e6fnlaKVkOWYaBUJ45ObVSAzwWcptP
-   y20kUHKhcOrFzn3FPyC6WPHCX/Xq+ZEjxoJws2cmgABDRjSGsipvccChW
-   8VyhxB1VkmSyrtLQY/eW0iJvat0KjR6F83ebZAmyLHrOUOUJE9PsVwH4J
-   g==;
-X-CSE-ConnectionGUID: o/6L4ORyT+6CpAw6HH5l8w==
-X-CSE-MsgGUID: j5WKhfSFQP202uikDk687g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5432961"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5432961"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:11:30 -0800
-X-CSE-ConnectionGUID: H7WnqIrLQW+mKCwQTGCfgg==
-X-CSE-MsgGUID: pNNL+abbQHaZdVtu0gvrFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14810953"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:11:25 -0800
-Date: Mon, 7 Dec 2026 12:11:23 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: matemolnar88@gmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-input@vger.kernel.org,
-	mfd@lists.linux.dev, Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Alex Bee <knaerzche@gmail.com>
-Subject: Re: [PATCH v7 7/9] power: axp20x_battery: Estimate AXP192 capacity
- from the OCV table
-Message-ID: <axaGSyZynh_QVRGO@ashevche-desk.local>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
- <20261206-axp192-v7-7-0200fc77da53@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787671F00936;
+	Mon,  7 Dec 2026 10:11:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638304;
+	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V+SWB4LcodFi53b0zkERZq2k3bqMGoeT/X8DkbZIIXBN1jDHYM58tB7xtI1O6IRVY
+	 mayUWmdS5Ahagkr/Q0bdJVVxCABSxI8vgBY8FEfvojQ5qGb6TKLVMoT5TQWsz79CYu
+	 9Hd5NwDbEhjpU7LCqocSoQChwBEZlNEDDrApI9SiAcUAXPfzi+u22IKV1r6GYZx13w
+	 DCgb4lrga7iHcCd5lApNwyogKz0DQbmk6BpfapvYdNW3b4XDt9qWc0fM3ZUbL7nVYP
+	 RO46ask1FjkITw8SACQX/aRl1bYKWNvbBa9D5x3QVxHT4kTOUeTuR4dQM7cpbFI90a
+	 D4vH83WsBKvxw==
+Date: Mon, 7 Dec 2026 11:11:25 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>
+Cc: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,37 +141,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261206-axp192-v7-7-0200fc77da53@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
 
-On Sun, Dec 06, 2026 at 04:08:59AM +0100, Molnár Máté via B4 Relay wrote:
+Hi Juhyung,
+
+On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> FYI,
 > 
-> The AXP192 has no fuel gauge, so the driver does not report a capacity
-> at all. Userspace then has no idea how full the battery is: UPower, for
-> example, reads 0% and powers the device off as soon as the battery
-> reports discharging.
+> 1. The 'current' macro rename is merged upstream:
+> https://github.com/lz4/lz4/pull/2112
 > 
-> Use the OCV table of the monitored battery, when one is given, to
-> estimate the capacity from the battery voltage. The voltage is corrected
-> for the drop across the battery's internal resistance when the battery
-> info has it. Keep the battery info around for this on PMICs without a
-> fuel gauge instead of releasing it after probe.
+> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> I've been personally running latest LZ4 and encountered this recently while
+> working on Android.
+> 
+> This was fixed upstream via https://github.com/lz4/lz4/pull/2102
+> but not released as a tag yet.
+> 
+> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> stable release. I'm sure he'll cooperate if it's for kernel merge.
 
-...
+Yes, thanks for catching this.
 
-> +		v.intval -= div_s64((s64)i.intval *
-> +				    info->factory_internal_resistance_uohm,
-> +				    1000000);
+LZ4 v1.11.1 codebase is now broken, it should be fixed before
+this series lands into the kernel:
+  either this patchset merges the inplace LZ4 fix or
+  wait for another new LZ4 release tag.
 
-MICRO?
-(from units.h)
+Thanks,
+Gao Xiang
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> 
+> Thanks,
