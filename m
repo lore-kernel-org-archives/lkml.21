@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796647166;
-	b=wQ/nvrLKNsHIBSIMTtgrJjkYNme30p8rMm3jMtYuduZ+5mUlKjSwmscIVfLMYfo/bsWa
-	 X9NZVvt35kr8RmcI5vp9GokCitl4UFDXP30xbfFyoultpsMWHPlsCB9G//+aqgq/Egdo9
-	 IrV75Bv9LjsUDe9QoLXNgF6WIy1QMA8NwtUfL++WvMCvlz4Uf2hB/Rw1foH1NkUyGJRft
-	 mZxZtLmP3Fuag9Zm9vXwkNuQb7dsVlfvs8cag0WsyMtj1oftJ+FFP6XIyBbdfXdgUb1gV
-	 AM63bIeBfXFbFu3+KhKXzLSQZ1Q9HcIzsznUqZacgi/JIibIkA/F75MZruFkm8nRXtg==
+	t=1796647168;
+	b=hmQaMg55BXz4FT06LlZtF8/4mKHxjn6e8OdJT77JocN6VLJh1QiNudfWEGr7Y51UP/Cr
+	 NPfaF9Dd+u/vM8lkZHjaFakAvcWUsMD8v6OpzrndI3zfJ3Q06Ro3v4vITpk48B8vkyLr6
+	 JDko5mpGMoCRZ+1z1Ok5jSWGdp73PtQUe24QD3Z2Z0BU5FyslpNCNzOJ3l5PG/gKswvpD
+	 CfdyBca2a4wHRcpjYnPwnEvhyEjtVXrlWyvFPRvFNFacMXY6EcNhAbkXXOgW7GMnlv100
+	 SLfm+auwMf6WOad299sLU+CIv1eRs1VGwR/y2jk0VPBKtYnP5j7aWd8hOviY926BwGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647168;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	b=VA/VXyAtq6w0oNMdui6sMftatM1wOK0ZtiOQsK1xQzNamK8bFWbFszQCd1hJOHEfufOi
-	 umYbeGjSyuGhS/65iwzV0jWQELf7Q+F53GHNNeFmppKxPU6AuzQlws2XtwW/5ZFfGCirU
-	 qTq6Bl9h0MgqPnIgAs8P0eUd+SzqoT/suMABaN0FGw8jkSWHlQOXhQPSCwbz/bBnzGTlE
-	 QSFxCVIp958DtKf04bmARAgJhm7wx+LTgZ6PzDI+Ml0JCk96NjRLRnfyt4VP2AJ70H/oD
-	 6cNwsUVsEwtSc7lgPOoBeYofkZ3NjlhFT6QtpEIABUBdePjamZ7qRaCnvomSn6JOELg==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2b6Y4NY2Yx0I/hB3GVLpiYczhm9K90vq0yzMaNF/7Uo=;
+	b=WzBgYWiWCU7ylpN5Jeff/SHOh6VahjrNqjUakyuNcyZAT1jECi5pSVtGSQa7EaFGMu4f
+	 SpSsI6wWWaDSZLGjjMoMfs0/4bVj2ACKqV2yb47FsWmdWin5c++k80aNL7MIkGYyBE9JF
+	 DD7pakCPsmhmXnTr0/4PVKVZa7uyVl9dMx0TWsI2iE+SXJWPedq1e0n2XYK0hlzTrNGKg
+	 Q7xz/+Y3qKP5LsGV5PSmBxqGMp5Q8GVgH2/3nWTcGFWhtu5AOUDgzqiQx1LzDYYm/kehy
+	 PjTB/0RCaK/Oy7vHDtaosqw41kJK0yTunijJZoDWDrM+qpIQqiCZh2Gv/XZvUp0L1bg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OChX1N65;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRRt5Gh3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4028C606A6A7;
-	Mon,  7 Dec 2026 12:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5327560A2619;
+	Mon,  7 Dec 2026 12:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OChX1N65
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRRt5Gh3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796647165;
-	b=qF8d2MG8qV/uzQF8C61RicSx6x8RfRMG6OAxx+rdmxmSp0trKZ3dG4MVh6lZkb0OqXSx
-	 asrpZAbgnyQlypXNxKpF5sKONRdUkbfhIS45cgTBh8kQbHJN/6zANzjSDOkr8Fd4kJmah
-	 rRGPbHy6XGcx4Fn34Gfffzuok0IOROpkjazSWfr+lyAKxnf/4Ayrhqy0Eg+3huDEkyiRI
-	 cULC8h3ZCLNqqs5Y7RwS5PogphhGQ83vKL9iiprXPrsKid1/ig2Iw3WBNK+cG2b1LjL3L
-	 IpnLu3BAFOECXWdLweq+YFiT9r3omuj1A7JY0moy+6n3RoQlMmXu9l/038bDdkG+GLg==
+	t=1796647167;
+	b=wEp5r3yRIAlD6+CDykgTTug6jt4qOBd71n0zUpd8cB49W7ICQAQxLjfkFteCNsV4Yo27
+	 fEKlmghdK+bUdRhWORqjd11Xw/qyKAhm+dtagI19C4djL8yCOysOolrXhssfrUD1z9pFR
+	 vqrfA3gBo9s0GcaTndOc1VkQjFMbaVzL5742t3U/PBOGbMEGWRSgoe+ikpcP/kVUPbfrs
+	 p2U0s1PXDp53nNqpSWEAONosLH/KsvBoCtF00g6jFos7NVh6SiQd9EjVXCdmqCjQLOQa7
+	 iWPNVcavfsekaRw2gSIXX4XLtFW2hSbo2PD2I89YGQheMSWiBHSs7Qz6fQiyc0qaYMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796647165;
+	c=relaxed/relaxed; t=1796647167;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	b=AThP5UzcxBcRNgMVpcMY4hcdL9D/cHgnFjS0oNGkIB6SiuRXoDauibq0prYNzf5vZLI0
-	 +Jpt8w920yMv9wW6zHfnUsLcUpvD+lXPh7SedQS91LqaGPMk31aqhhUb2vEie5XEzjUPj
-	 StRQMyIJrQzGXwcBOIRm6H3vd7Ce29zafwiENrylBxM67kAIOSK2Lr0bQxRinQqGxJXkv
-	 cE65TfTrZDg6XOT+rOnaAo4GaN710tYnXRcLLdOFBlGAVKrPGlqc6k1RyqSLscngDt/eC
-	 mJ6KIok4CmlTEET4k+N9Vp4smSYPGu5wZoVIes83cFs9Cn0oHslTA6A+LgBX50lLuUQ==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2b6Y4NY2Yx0I/hB3GVLpiYczhm9K90vq0yzMaNF/7Uo=;
+	b=OiVY8zF+qs5Ne4IRDa1b5QEwD8B8l85RJUyk8zMuCPXT2SIMWjLQL5tYuhh4fBsOlcwZ
+	 Ol/Y5XFAGMdTTfC11uQ9/BAdCUXXl92dfeGR6tel4+jZTEWZX1zkOkhzkMwpXb3KDxfnM
+	 nPbktoLlNMdHT9Dow3wKuDQKlvVw3uRg2RFlvkl0yExi/9ZQ7P5aADNZkFD7jP2K52wso
+	 w4JAOWckdS+sm26CRwMtto5D4irxDAeS57kmv7V1HE71N3rBCGAVjmHwHQIDmKVfZrUtE
+	 NSpAo9ZYhCG5NVKYNbghypUpsz2pFzQla1c77IDlUPdxK0SjWkSPuiL72eIoDMMdf3g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9857F1F00A14;
-	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 56EAD1F00A11;
+	Mon,  7 Dec 2026 12:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647165;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
+	s=k20260515; t=1796647167;
+	bh=2b6Y4NY2Yx0I/hB3GVLpiYczhm9K90vq0yzMaNF/7Uo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OChX1N65pWe2+I8ycZuaQVW/X6fwX5Pm3M/7RUxM0v2e5PxWZSK3kuznnuV5s4YCs
-	 c+ibFF63XAD3ULTb+10h6JZKvBASmHfMYgf2g505/qn/QoCuKS7ub9Cz4EgzdJAhmb
-	 mzoI65nMfFgVf0y2SPQsZfWITjpukkzTlF3Qzunb7cuoSs/bNvsfR7mAO2aqmyYxD7
-	 i4s9SG/q49NkhJsKHC19sTdAD3MC67+4wCQPpLW4zsyO8q43NSk94Zet72z0fK2Iz3
-	 go9k8pSvUMrzLf5x1ubMUFXNbIjoasMTXLQIHXp2DP4OWEz9Bsqru2DgiaK095kEM4
-	 M2pp1ZjfBkThg==
+	b=PRRt5Gh3bwET34pZTvAKxfyWr64lw4TlIuvGsiGmKbikF9bMADiDCiHN0LSOQp8/y
+	 peuES9xmL13NkEGWePNCVV4LmR3AivfAWfPvguv15nd8BM8xiLElaOClWwYGihP0ae
+	 IfVsfwuNXECvvoM7x8WNVghzubCyhy3DZ8oo9r0AfAicWVIk7DLVxb/2gRoh+zHDML
+	 IYNxq7kyR/k9Bo+LEgHWTVyi2G7HIGboVVFj3VSrZcIHsakGlRkJhqYDakqbGoW/Lp
+	 6iReenKfLjLR8T4Rqhf0NBzykJkzGsO2HFbSAKWD262AKz7k0Z5fXiYCo0idX2hpXW
+	 vQ4JH8Ci0aXLw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 23E2450CFA;
+	by lkml.kernel.org (Postfix) with ESMTP id D662650D08;
 	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
 From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+r4nd3l8888.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:39:24 +0100
-Subject: [PATCH v8 04/10] regulator: axp20x: Add support for AXP192
+Date: Mon, 07 Dec 2026 13:39:28 +0100
+Subject: [PATCH v8 08/10] power: axp20x_battery: Estimate AXP192 capacity
+ from the OCV table
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,8 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-axp192-v8-4-26fc6a4890b4@gmail.com>
+Message-Id: <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
 References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
 In-Reply-To: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
@@ -96,198 +96,140 @@ To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-pm@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, 
  Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
- Alex Bee <knaerzche@gmail.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, 
+ Alex Bee <knaerzche@gmail.com>, 
  =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=6306;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=4189;
  i=r4nd3l8888@gmail.com; s=20261206; h=from:subject:message-id;
- bh=6W0JQlhgr+fpfwSABZp12U0NENjFKQ2SuK2CAYeTb/4=;
- b=fe2Nzeh0l6vMFMdkCqqYYTKvuhJUAFFzYLauad4Ax+jlQ9l5M6G7lMqCGef/fuDGsGhFc/Tka
- 9my07Hw/rGDCM3XhweiiM3vcopkaa+PdmmawFNIKOhDU91dqrCP1SdT
+ bh=6xIWUPEHQpMZ0KY44IS8ouNsoaxAX0QLUWCpkbWRR8Y=;
+ b=4aVVnIbSyjuJklWXsgijSAYUQv+gpJv91q73NF0vS1LVO8WtX5ItKCxAPE0C9/gVuwZ9Xp+x0
+ r2Gy6MNqujvBY6keYZJTKGF3JT9dr5RG6ltNIWF0wRJDwb4ntfCjjRP
 X-Developer-Key: i=r4nd3l8888@gmail.com; a=ed25519;
  pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
 X-Endpoint-Received: by B4 Relay for r4nd3l8888@gmail.com/20261206 with
  auth_id=1775
 X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
 Reply-To: r4nd3l8888@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+From: Molnár Máté <r4nd3l8888@gmail.com>
 
-Add support for the AXP192 PMIC.
+The AXP192 has no fuel gauge, so the driver does not report a capacity
+at all. Userspace then has no idea how full the battery is: UPower, for
+example, reads 0% and powers the device off as soon as the battery
+reports discharging.
 
-Acked-by: Mark Brown <broonie@kernel.org>
-Reviewed-by: Andy Shevchenko <andy.shevchenko@gmail.com>
-Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-[Molnár Máté: start the LDO_IO0 range at 1800 mV, it has a 4-bit field]
+Use the OCV table of the monitored battery, when one is given, to
+estimate the capacity from the battery voltage. The voltage is corrected
+for the drop across the battery's internal resistance when the battery
+info has it. The battery info comes from the power supply core, which
+keeps it for the lifetime of the power supply.
+
+With the capacity in place the AXP192 reports the same properties as
+the AXP20x, so drop its own property list.
+
 Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
 ---
- drivers/regulator/axp20x-regulator.c | 100 +++++++++++++++++++++++++++++++----
- 1 file changed, 91 insertions(+), 9 deletions(-)
+ drivers/power/supply/axp20x_battery.c | 62 ++++++++++++++++++++++++++---------
+ 1 file changed, 47 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index 53b1e0499..dd63baf48 100644
---- a/drivers/regulator/axp20x-regulator.c
-+++ b/drivers/regulator/axp20x-regulator.c
-@@ -26,6 +26,29 @@
- #include <linux/regulator/machine.h>
- #include <linux/regulator/of_regulator.h>
+diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
+index 223ad8072..1e150f32b 100644
+--- a/drivers/power/supply/axp20x_battery.c
++++ b/drivers/power/supply/axp20x_battery.c
+@@ -21,6 +21,7 @@
+ #include <linux/err.h>
+ #include <linux/interrupt.h>
+ #include <linux/irq.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -335,6 +336,47 @@ static int axp717_get_constant_charge_current(struct axp20x_batt_ps *axp,
+ 	return 0;
+ }
  
-+#define AXP192_GPIO0_FUNC_MASK		GENMASK(2, 0)
++static int axp20x_battery_get_prop(struct power_supply *psy,
++				   enum power_supply_property psp,
++				   union power_supply_propval *val);
 +
-+#define AXP192_IO_ENABLED		0x02
-+#define AXP192_IO_DISABLED		0x06
++/*
++ * Estimate the capacity from the open circuit voltage for PMICs without a
++ * fuel gauge, using the OCV table of the monitored battery. The OCV is
++ * approximated from the battery voltage and current with the battery's
++ * internal resistance, when it is known.
++ */
++static int axp20x_battery_ocv_capacity(struct power_supply *psy, int *val)
++{
++	struct power_supply_battery_info *info = psy->battery_info;
++	union power_supply_propval v, i;
++	int ret;
 +
-+#define AXP192_WORKMODE_DCDC1_MASK	BIT_MASK(3)
-+#define AXP192_WORKMODE_DCDC2_MASK	BIT_MASK(2)
-+#define AXP192_WORKMODE_DCDC3_MASK	BIT_MASK(1)
++	if (!info || !info->ocv_table[0])
++		return -ENODATA;
 +
-+#define AXP192_DCDC1_V_OUT_MASK		GENMASK(6, 0)
-+#define AXP192_DCDC2_V_OUT_MASK		GENMASK(5, 0)
-+#define AXP192_DCDC3_V_OUT_MASK		GENMASK(6, 0)
-+#define AXP192_LDO2_V_OUT_MASK		GENMASK(7, 4)
-+#define AXP192_LDO3_V_OUT_MASK		GENMASK(3, 0)
-+#define AXP192_LDO_IO0_V_OUT_MASK	GENMASK(7, 4)
++	ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &v);
++	if (ret)
++		return ret;
 +
-+#define AXP192_PWR_OUT_EXTEN_MASK	BIT_MASK(6)
-+#define AXP192_PWR_OUT_DCDC2_MASK	BIT_MASK(4)
-+#define AXP192_PWR_OUT_LDO3_MASK	BIT_MASK(3)
-+#define AXP192_PWR_OUT_LDO2_MASK	BIT_MASK(2)
-+#define AXP192_PWR_OUT_DCDC3_MASK	BIT_MASK(1)
-+#define AXP192_PWR_OUT_DCDC1_MASK	BIT_MASK(0)
++	if (info->factory_internal_resistance_uohm > 0) {
++		ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &i);
++		if (ret)
++			return ret;
 +
- #define AXP20X_GPIO0_FUNC_MASK		GENMASK(3, 0)
- #define AXP20X_GPIO1_FUNC_MASK		GENMASK(3, 0)
- 
-@@ -460,25 +483,32 @@ static int axp20x_set_ramp_delay(struct regulator_dev *rdev, int ramp)
- 
- 	switch (axp20x->variant) {
- 	case AXP209_ID:
--		if (id == AXP20X_DCDC2) {
-+		if (id == AXP20X_LDO3) {
- 			slew_rates = axp209_dcdc2_ldo3_slew_rates;
- 			rate_count = ARRAY_SIZE(axp209_dcdc2_ldo3_slew_rates);
- 			reg = AXP20X_DCDC2_LDO3_V_RAMP;
--			mask = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE_MASK |
--			       AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN_MASK;
-+			mask = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE_MASK |
-+			       AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN_MASK;
- 			enable = (ramp > 0) ?
--				 AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN : 0;
-+				 AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN : 0;
- 			break;
++		v.intval -= div_s64((s64)i.intval * info->factory_internal_resistance_uohm,
++				    MICRO);
++	}
++
++	/* There is no battery temperature reading, assume 20 C */
++	ret = power_supply_batinfo_ocv2cap(info, v.intval, 20);
++	if (ret < 0)
++		return ret;
++
++	*val = ret;
++	return 0;
++}
++
+ static int axp20x_battery_get_prop(struct power_supply *psy,
+ 				   enum power_supply_property psp,
+ 				   union power_supply_propval *val)
+@@ -448,6 +490,9 @@ static int axp20x_battery_get_prop(struct power_supply *psy,
+ 			return 0;
  		}
  
--		if (id == AXP20X_LDO3) {
-+		fallthrough;
++		if (!axp20x_batt->data->has_fg)
++			return axp20x_battery_ocv_capacity(psy, &val->intval);
 +
-+	case AXP192_ID:
-+		/*
-+		 * AXP192 and AXP209 share the same DCDC2 ramp configuration
-+		 */
-+		if ((axp20x->variant == AXP209_ID && id == AXP20X_DCDC2) ||
-+		    (axp20x->variant == AXP192_ID && id == AXP192_DCDC2)) {
- 			slew_rates = axp209_dcdc2_ldo3_slew_rates;
- 			rate_count = ARRAY_SIZE(axp209_dcdc2_ldo3_slew_rates);
- 			reg = AXP20X_DCDC2_LDO3_V_RAMP;
--			mask = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE_MASK |
--			       AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN_MASK;
-+			mask = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE_MASK |
-+			       AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN_MASK;
- 			enable = (ramp > 0) ?
--				 AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN : 0;
-+				 AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN : 0;
- 			break;
- 		}
+ 		ret = regmap_read(axp20x_batt->regmap, AXP20X_FG_RES, &reg);
+ 		if (ret)
+ 			return ret;
+@@ -972,24 +1017,11 @@ static int axp717_battery_prop_writeable(struct power_supply *psy,
+ 	       psp == POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX;
+ }
  
-@@ -500,7 +530,8 @@ static int axp20x_set_ramp_delay(struct regulator_dev *rdev, int ramp)
- 			if (ramp > slew_rates[i])
- 				break;
- 
--			if (id == AXP20X_DCDC2)
-+			if ((axp20x->variant == AXP209_ID && id == AXP20X_DCDC2) ||
-+			    (axp20x->variant == AXP192_ID && id == AXP192_DCDC2))
- 				cfg = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE(i);
- 			else
- 				cfg = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE(i);
-@@ -596,6 +627,29 @@ static const struct regulator_ops axp20x_ops_sw = {
- 	.is_enabled		= regulator_is_enabled_regmap,
- };
- 
-+static const struct regulator_desc axp192_regulators[] = {
-+	AXP_DESC(AXP192, DCDC1, "dcdc1", "vin1", 700, 3500, 25,
-+		 AXP192_DCDC1_V_OUT, AXP192_DCDC1_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC1_MASK),
-+	AXP_DESC(AXP192, DCDC2, "dcdc2", "vin2", 700, 2275, 25,
-+		 AXP192_DCDC2_V_OUT, AXP192_DCDC2_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC2_MASK),
-+	AXP_DESC(AXP192, DCDC3, "dcdc3", "vin3", 700, 3500, 25,
-+		 AXP192_DCDC3_V_OUT, AXP192_DCDC3_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC3_MASK),
-+	AXP_DESC_FIXED(AXP192, LDO1, "ldo1", "acin", 1250),
-+	AXP_DESC(AXP192, LDO2, "ldo2", "ldoin", 1800, 3300, 100,
-+		 AXP192_LDO2_3_V_OUT, AXP192_LDO2_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_LDO2_MASK),
-+	AXP_DESC(AXP192, LDO3, "ldo3", "ldoin", 1800, 3300, 100,
-+		 AXP192_LDO2_3_V_OUT, AXP192_LDO3_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_LDO3_MASK),
-+	AXP_DESC_IO(AXP192, LDO_IO0, "ldo_io0", "ips", 1800, 3300, 100,
-+		    AXP192_LDO_IO0_V_OUT, AXP192_LDO_IO0_V_OUT_MASK,
-+		    AXP192_GPIO0_CTRL, AXP192_GPIO0_FUNC_MASK,
-+		    AXP192_IO_ENABLED, AXP192_IO_DISABLED),
-+};
-+
- static const struct linear_range axp20x_ldo4_ranges[] = {
- 	REGULATOR_LINEAR_RANGE(1250000,
- 			       AXP20X_LDO4_V_OUT_1250mV_START,
-@@ -1314,6 +1368,12 @@ static int axp20x_set_dcdc_freq(struct platform_device *pdev, u32 dcdcfreq)
- 	u32 min, max, def, step;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		min = 900;
-+		max = 2025;
-+		def = 1500;
-+		step = 75;
-+		break;
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		min = 750;
-@@ -1418,6 +1478,24 @@ static int axp20x_set_dcdc_workmode(struct regulator_dev *rdev, int id, u32 work
- 	unsigned int mask;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		switch (id) {
-+		case AXP192_DCDC1:
-+			mask = AXP192_WORKMODE_DCDC1_MASK;
-+			break;
-+		case AXP192_DCDC2:
-+			mask = AXP192_WORKMODE_DCDC2_MASK;
-+			break;
-+		case AXP192_DCDC3:
-+			mask = AXP192_WORKMODE_DCDC3_MASK;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+
-+		workmode <<= ffs(mask) - 1;
-+		break;
-+
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		if ((id != AXP20X_DCDC2) && (id != AXP20X_DCDC3))
-@@ -1568,6 +1646,10 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 	bool drivevbus = false;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		regulators = axp192_regulators;
-+		nregulators = AXP192_REG_ID_MAX;
-+		break;
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		regulators = axp20x_regulators;
+-static enum power_supply_property axp192_battery_props[] = {
+-	POWER_SUPPLY_PROP_PRESENT,
+-	POWER_SUPPLY_PROP_ONLINE,
+-	POWER_SUPPLY_PROP_STATUS,
+-	POWER_SUPPLY_PROP_VOLTAGE_NOW,
+-	POWER_SUPPLY_PROP_CURRENT_NOW,
+-	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT,
+-	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
+-	POWER_SUPPLY_PROP_HEALTH,
+-	POWER_SUPPLY_PROP_VOLTAGE_MAX,
+-	POWER_SUPPLY_PROP_VOLTAGE_MIN,
+-};
+-
+ static const struct power_supply_desc axp192_batt_ps_desc = {
+ 	.name = "axp192-battery",
+ 	.type = POWER_SUPPLY_TYPE_BATTERY,
+-	.properties = axp192_battery_props,
+-	.num_properties = ARRAY_SIZE(axp192_battery_props),
++	.properties = axp20x_battery_props,
++	.num_properties = ARRAY_SIZE(axp20x_battery_props),
+ 	.property_is_writeable = axp20x_battery_prop_writeable,
+ 	.get_property = axp20x_battery_get_prop,
+ 	.set_property = axp20x_battery_set_prop,
 
 -- 
 2.43.0
