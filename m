@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796615495;
-	b=eI0f6I50N964aSLOknqrgaEt3QFMMRemkJAJPJR0BRL2+87QqdCu2yVhIdUGvLmjlVmR
-	 c06LdzHjSKzbTA2e4J16poDO9aiajI+SCCgLrbhFsI2Y1gujKXpCvhyDPioP9vmTCr/qj
-	 EwE4LCpp/oAl2s3ahZrKrgVpjSgqllpDA/BDf5GQ835L6eq6nqtnkANtXNREqdNw9CIKz
-	 FAnA8hQtfnX/WbPDOLZXuD0PWBHmEPxAk5tQrnmIRs+wQXMoBuweu9rr6qkYSbWlqIuqs
-	 w7bve5ZGLJZfk2WsYqPBKhJmseHAS/q3LQiul/0KG6sMnrO0HuVXwVZuMtIzir8AL4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796615495;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796615527;
+	b=fFzYNEKMa7cRB581aIyoi9kZIMkKkas5+8KdKjn3RELlEbJeRwDcskXaGAlgvTLiI2C0
+	 3Hszge6nGaWrcnV3UPSVutFsutwHPzw6YLMfanvzB4ASz6JWaBfgUuXT77vsR5BFmNuCv
+	 lNJUcXYqpDZ4+R3gQuVQ7uk2yE6kRJ7sLv+8cD5EX/sKlk0+GTnGEoeua+BwtPwW1yJX/
+	 U1lou8aP/11eA72SkA5dY5278g9ZKp60iJ+Y1aIi34I7Np+KuKsH6TvfJZlEgaKjZlII+
+	 C9dVOzhRYVQB1uhr5lLSx444Vmj9BGkErockaO57gXhbL8ahgkgk3WXl3W1KRTlKSCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796615527;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=GfIPvxXiTaYAC64wTPpeRU6wAjIEE8yzAoeJWfi1W5o=;
-	b=4n1TTs8cuQITbHgE3ofWxejRKO2E3zGmgQxAupdo/riESosXVmZruHHgZ4MwUkcd6SWG
-	 J3CrX9noF7/tSdwN2mR0r1aL60u5nrPjX07Rlxd4ggJsO6ZFylhxu9iVT8gawcrK3pwX/
-	 3zjNHEL5tw06TkBUIVcfeMkC6uuqmFIlhfEzRKUOy8YIj5OSg73ZYZFjoD+cZNpDJpvWt
-	 Vxfe7n4+Gf3ebqSdVOkLgE8/9N77a/kc0xhghF4b+3nd30ukBiRwkKoed1NR5w1fEyYOv
-	 RuS+y0j8aYiWyprW3lM/isICFm2Lh0jLw52V/rawoqcAsyW1+8cWQ+Szpa3FWGueu+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="gs+p/ML+";
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=8EEBDNwc13DOwnL+rno/pZlcIZMTujnvrnLYC1b3/5g=;
+	b=XJeTsktsU7XkibEq+GjbRXNz5oHT3eEwZXSMVEt7bc8cF7MT1H166JyKvxusiJFYr3MG
+	 1Yo/J0nJYxyLqvOMKeeQf4T6M+MbACrkE9CS6Dvwq2vMVLppVrVY2v/4QDnF2QoXsD0th
+	 2USiyytDZoxBD2n1FZPvtUZt4x2tRDceqy2L8fGb0h8Lsc5Zd6K4FgZQ9k+PRNWWztc3Y
+	 PoDDnvXJe5MswK+3Xo8dOj7h0IpSiHmmaiJjyu0cKOeFwU2fn5cb6KKnKLZtEN7327X3K
+	 u1EZszNYJ2OFQg98Jds98P0XFo9Wrp67ajhGPqunhoj/MMd/uxHpytbtxcDuqJSnm4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yROKSaM1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB89606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB89606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF94606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF94606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gs+p/ML+
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-949dc497896so299301385a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:51:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yROKSaM1
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5329af5fa7so223741066b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:52:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796615525; cv=none;
+        d=google.com; s=arc-20260327;
+        b=POL71Mong+mfgZFiXhLAT9/6Z9rOBy8CwIco6spIXHHeVsO3pysuFmsrgeFcFn7szr
+         M0eyf4UDInZC4ckNun+Y/Ln/e77LtgS1x8oSA5NxY4Ix1ZgN4fu4UAedXmi/pJi4WPGb
+         +hkh6yZeiWpsefJ7J3y2Yct+/H6Bus1T//WxHMaOVPHQO0kCtDZslnTBTPadTl2k1Cl+
+         2Wd+1/owHnS+ASxsc0S6SIVbonAZn3nAbFfp8okHqlZYo63OE/qUjQznGsfA+x33pY0g
+         pXGnfU1iLsywcx4qx3kOui0RQmioFn+mzWKpzdGL70b/kSGakhBaPA9pPArl7rnyKw4c
+         b/Ng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8EEBDNwc13DOwnL+rno/pZlcIZMTujnvrnLYC1b3/5g=;
+        fh=SIZPO/PJ/7kP1YjDX2R2FoaSEHkim0hv/KV6KhYtGP4=;
+        b=Y6IK5xTHRb9fy8ijPIHlz8v0iTeBMk8XYJMHiI5217BUvt4poGFBOEdKbk75C2O2UF
+         SjcOdhZA2+5CLO6VMrehfN/aQrmQatr4P84qDzeOgWBKcJLlRHlggzNc55n11rO+QxX7
+         O28lDO5OX/PSKjDbEz8v7pbY5UUTd2JWBaWyx7on9tv1rJYD4LT3A/SvRe0m4Z7zg2EM
+         cJg0n441VleW1lEi00V5zWoL33Qkl6lOsGfrBSOdLyTpdTQAbrXZXOIuEwav4G7X/9yY
+         ZlJd2E2RWCZm0aJUpIQZzaGmmLLqJROECT5ug92u7tliEBf+FflzZ4z96h6Z0rU3pIGK
+         ChIg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796615493; x=1797220293; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796615525; x=1797220325; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GfIPvxXiTaYAC64wTPpeRU6wAjIEE8yzAoeJWfi1W5o=;
-        b=gs+p/ML+3Jn2mKX94uzAgxR4aHwYeSkQTW/UXYK+4ZAWMbzxGCWY3U5u3gxg3MuvZK
-         ePU4Q4wyCWd1dhE6ko73yjyvjNfXwxwDeqLMnC8MqhbLlaJ6CfkLY+B8rCarMTVaQYwq
-         TtkIYpo1ZaXefdzfdr58NsosbY0+lsKtxgmeP5kKOdDfN0338OvsiitcdalNUDjTCqat
-         8RE8Ffe14uk4NGhkPlHsgYvbJtCmqn/9r5fVMmuDGFD+ECjWcqOmicN5LsConOmsQ3uW
-         1Poi0UuskgS2bsr0yeb6JdvILXsCd6A2BZW8dlCDSY/IJyvZwVoh7DPoWr1d66ihc7J9
-         HmpA==
+        bh=8EEBDNwc13DOwnL+rno/pZlcIZMTujnvrnLYC1b3/5g=;
+        b=yROKSaM1ujPCYD4MgsS0bxpeqxSHctO0jfZ6KqsGoHaTWYUwnsZILA0kOO2hg38jUp
+         2A8+PX3AwqyVsJ+OU7PMXIO76vVCQ5xl8LrFlxxq0UmKToSIabgX8JENfMyObVzk9paq
+         /7CucO6MxrTtt2VaXl9kfkzk+jlC3h+E23FTATScqfZo6ydy9ZzrXCT2wZHPeMsXc+1v
+         zCXwgfbtw3RnBD/VZSJSGtAGLqGyHSQ7TN/A5y5RVHOEksBtmoFLTOPYkzabdcgSKdeJ
+         X2zodM6CEEKfjnjzBQb7PGZ6JGF7oShsV3Y5bU5+LsiH+8jNaMBaSuCJeap+B0XtysFG
+         inlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796615493; x=1797220293;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GfIPvxXiTaYAC64wTPpeRU6wAjIEE8yzAoeJWfi1W5o=;
-        b=0IDFNAT5o66oHXyCVDu+hNP8qQQemBEdqSHxSxspNKuxQe9fmpD/YERqMKIQnkdK91
-         GuMxRRr1DWU1jUs/ZVPpbPznZIa61lny/s/z/MG9nvwgegQTILuaArW3iMtmEHdUywAZ
-         3ZaJ4LonB6FlEsDYgYSTc8Q1WeKldlyLwqdfeV8mzSM7svwDL5QGpnppGJqVYDHj4aoX
-         JkxebRPR69bhIpAhHpz+SJ3R3LKm7HiafBEM9fwLr9Bvtpbb/80VGX+CFM3O52VWO2iN
-         05FierS6DqmC6rUe42PPH046F3bgjy7D+9FMsKn7bcmyAeuxw1aArW8w/XwgXiGgmXQ8
-         Wyjw==
-X-Forwarded-Encrypted: i=1; AL+hErEatlCZkXsS2xhtWd/HPTzK9FSnU58EubO+Ba59PD2XWjcokioXaYfkqDjC520RYBEVHD93vEArAT7yboQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8d880Bn6lxuP9PlzKrDZIUa/H7RyN9cCYmhkBYA3TRKXwve1PJ
-	vbbnTp6FkGLZL+VhpnEDXFxeQ5J6xlmaSifu2Yva7cDPUvR/aUyBnPQPuJ4rNnzUgQEuRodkC5I
-	cuxL1bYIS0g==
-X-Received: from qkhb23.prod.google.com ([2002:a05:620a:4f7:b0:946:957c:ad24])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2607:b0:93e:78b7:fa4e
- with SMTP id af79cd13be357-94a827d84c2mr1298727585a.37.1796615493219; Sun, 06
- Dec 2026 19:51:33 -0800 (PST)
-Date: Sun, 06 Dec 2026 22:51:32 -0500
-In-Reply-To: <20261112075445.3555341-1-piyus@iiitd.ac.in>
+        d=1e100.net; s=20260707; t=1796615525; x=1797220325;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8EEBDNwc13DOwnL+rno/pZlcIZMTujnvrnLYC1b3/5g=;
+        b=SAhhQhaSbR27aY0Ibj2r+w55Uhf/Ot66ljNwtrq0mxIlhAk9W34JrCybaaERoP8a7R
+         WXsIM0Lqsebll+an5FMsAkpg0nrRVn4uMkyu3pxrxUiVxzN51R1YVy444YmOi5cvhopE
+         yrm9XPXwECH80ws36E1cSuwk1FyUWjXQV3oL/GUcaN5OWQGk7CAe/urJeC/zNrFipQqI
+         zV1SdNAlvx33LmNPqrwZb6vX1P9K/TIr1GLcb5dHg7uK/ub49+8PBx9Hba9qHrDePuIl
+         871hdcb10bbUNBpKG62LiQawMRdhK/MoyreXOKwqoFl+OuxIAV6nQipFJxy10w3MV8b7
+         iIXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZXnFnLLYOxkCVajrhtl/g4rjdEzAe38mr3MVdEVYy0ICtaLAqqo07EfsAHXUB2L2xh4JoPa5F/G64ud4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LKrGT72hDpVhB5uVwXHOG4HRDTrXJmHLwSQYY1jUqYIp1ETW+
+	ns/f7TJ4qZCrVBwkVWye9JdRVftra5/OSaLUbUngh9RvhStI9663YXSmeprqekJdGU0cgqdpVZA
+	O6aYFkRwrdkHo/CiI538/Y3vraQkqgM7D9UEB7XH4xIoqTuWiWw==
+X-Gm-Gg: AZFdTZe1vJlF9Rd1S66Kz2I2+vw7i5nYvZh6fFn9217SgOZfL15Rasths2heGlXE2eh
+	7goH9ruH7glZlCGMzvcYMP8c2Ns09O6s5fsRBRi5tVcF/z23WGa6Y8IbEBXPZLJzktqbErXR6a4
+	+BZojb5wBeKczlGfnN9HRWQuQv1qc59iR/EIEu8Jn6Hgau7gu9XOVRBAnFOAQeUIfHAcDztJnQP
+	9jtcNDrObe/X2Na+11P7VX00C5srNmZITG+iPqDnAX8inHB5pvNB9Bj7VFyDt+F+wePrJ2WtV25
+	dl8u0v1ETCj8YeGLkymOgpakGKvEEPqwUvNYyyaKKrEBE55cCVaAdS2oz3r4cPuvtSQhmIMmg+/
+	cHHCbbffqr0+4VWd2omHOdGG/WcCIzjeAXp6fzg==
+X-Received: by 2002:a17:906:c45a:b0:c52:75a6:1640 with SMTP id
+ a640c23a62f3a-c5275a61d78mr312094266b.36.1796615524882; Sun, 06 Dec 2026
+ 19:52:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,144 +102,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261112075445.3555341-1-piyus@iiitd.ac.in>
-Message-ID: <willemb.24906a6726805@google.com>
-Subject: Re: [PATCH net] net/sched: act_csum: bound the IPv6 jumbo payload length
-From: willemb@google.com
-To: Piyus Kedia <piyus@iiitd.ac.in>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	netdev@vger.kernel.org
-Cc: davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	linux-kernel@vger.kernel.org, Piyus Kedia <piyus@iiitd.ac.in>, 
-	Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+References: <20261206045505.4051381-1-r772577952@gmail.com>
+ <20261206052221.GDaxTxDWpaZvC_TQlg@fat_crate.local> <CANypQFZLOLsk0Y+SHmMvnD1gxNJvHa09mpkMqpb+DrVFU0y1oQ@mail.gmail.com>
+ <20261206180811.GAaxWki8-41P9FTJ68@fat_crate.local>
+In-Reply-To: <20261206180811.GAaxWki8-41P9FTJ68@fat_crate.local>
+From: Jiaming Zhang <r772577952@gmail.com>
+Date: Mon, 7 Dec 2026 11:51:26 +0800
+X-Gm-Features: Aa3M54phzB6CGL-hwVBeht87qs40fc3QKvW1DjpLGWzwvy3r-i11_TckiJdSaf0
+Message-ID: <CANypQFY4bPTxMNTQZce-bTeqVmPyeCc59gumuKYMLdQBYp9ZZw@mail.gmail.com>
+Subject: Re: [PATCH] x86/fpu: Disable shadow stack when xstate support is missing
+To: Borislav Petkov <bp@alien8.de>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Eric Biggers <ebiggers@kernel.org>, "Chang S. Bae" <chang.seok.bae@intel.com>, 
+	Andrei Vagin <avagin@google.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Piyus Kedia wrote:
-> tcf_csum_ipv6_hopopts() takes the payload length out of a hop-by-hop
-> jumbo option and stores it unchecked:
+On Sun, Dec 06, 2026 at 10:08:11AM -0800, Borislav Petkov wrote:
+> Can you trigger this on baremetal?
 
-> 	case IPV6_TLV_JUMBO:
-> 		optlen = xh[off + 1] + 2;
-> 		if (optlen != 6 || len < 6 || (off & 3) != 2)
-> 			/* wrong jumbo option length/alignment */
-> 			return 0;
-> 		*pl = ntohl(*(__be32 *)(xh + off + 2));
-
-> tcf_csum_ipv6() then hands ipl = *pl + sizeof(struct ipv6hdr) to the
-> per-protocol handlers as the extent of the packet, so a 32-bit value
-> chosen by whoever built the header reaches the length they read.
-
-> Both guards downstream fail on such a value.  In
-> tcf_csum_skb_nextlayer(), ipl + ntkoff is an unsigned int plus an int, so
-> an ipl just under 2^32 wraps to a small number and pskb_may_pull()
-> succeeds without pulling anything, while ipl < hl stays false precisely
-> because ipl is huge.  tcf_csum_ipv6_udp()'s UDPLITE arm then admits any
-> 16-bit length, since ul <= ipl - ihl compares against ~4.29e9, and
-> csum_partial() reads that many bytes off the end of the skb.  (The plain
-> UDP arm is not affected: it requires ul == ipl - ihl.)
-
-> With payload_len 0xFFFFFFCA, a UDPLITE header claiming 60000 bytes and a
-> 704-byte skb, KASAN reports:
-
->    BUG: KASAN: slab-out-of-bounds in csum_partial+0x103/0x1f0  
-> lib/checksum.c:119
->    Read of size 4 at addr ffff8880259642c0 by task syz-executor/13111
->     tcf_csum_ipv6_udp+0x19e/0x250 net/sched/act_csum.c
->     tcf_csum_ipv6+0x63c/0x780 net/sched/act_csum.c:549
->     tcf_csum_act+0x34d/0x480 net/sched/act_csum.c:601
->     tcf_action_exec+0x109/0x390 net/sched/act_api.c:1161
->     tcf_classify+0x13d/0x440 net/sched/cls_api.c:1875
->     tc_run+0x31a/0x460 net/core/dev.c:4491
->     __dev_queue_xmit+0x1a7e/0x2390 net/core/dev.c:4890
->     ip6_output+0x280/0x400 net/ipv6/ip6_output.c:248
->     rawv6_send_hdrinc+0xb90/0x1170 net/ipv6/raw.c:663
->     rawv6_sendmsg+0x10d3/0x1260 net/ipv6/raw.c:908
->    The buggy address belongs to the object at ffff888025964000
->     which belongs to the cache skbuff_small_head of size 704
->    The buggy address is located 0 bytes to the right of
->     allocated 704-byte region [ffff888025964000, ffff8880259642c0)
-
-> The packet is generated locally through a raw AF_INET6 socket with
-> IPV6_HDRINCL and leaves an Ethernet device, so skb_network_offset() is
-> non-zero and the sum above wraps.  Reaching it needs a clsact qdisc with
-> a csum action carrying TCA_CSUM_UPDATE_FLAG_UDPLITE, which is
-> CAP_NET_ADMIN in the network namespace - reachable by an unprivileged
-> user through a user namespace.  The folded checksum of the out-of-bounds
-> bytes is written into the packet and transmitted.
-
-> Bound the length the way nf_ip6_check_hbh_len() already does for the same
-> option: a jumbogram carries payload_len 0 and more than IPV6_MAXPLEN
-> bytes, and the length it claims must be backed by the skb.  Once *pl is
-> bounded, ipl cannot exceed skb->len, the sum in
-> tcf_csum_skb_nextlayer() no longer wraps, and the UDPLITE comparison is a
-> real bound again.
-
-> Per Documentation/process/generated-content.rst: the out-of-bounds read
-> was found by an AI-driven fuzzing harness, developed
-> jointly by Kapil Vaswani and myself, which exercised the csum action
-> under KASAN on x86_64.  The root-cause analysis, this changelog and the
-> patch were written with the assistance of a large language model,
-> and reviewed by hand; the before/after testing below
-> the --- was run by us.
-
-> Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets  
-> checksums")
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> ---
-> Tested on 7.3.1 with KASAN, in a single-VM qemu rig, same .config and
-> same image before and after; only net/sched/act_csum.o and the relink  
-> differ
-> (kernel build #2 unpatched, #3 patched):
-
->                jumbo length  payload_len   before            after
->    variant A   0xFFFFFFCA    16            KASAN, VM lost    ok, exit 0
->    variant B   0xFFFFFFCA    0             KASAN, VM lost    ok, exit 0
->    control     none (PadN)   16            not run           ok
-
->    before, variant A: Read of size 4 at addr ffff888024cb6340, task 11851
->    before, variant B: Read of size 4 at addr ffff88805fe8e9c0, task 9555
-
-> Both faulting runs reach csum_partial() through the trace above.  After  
-> the
-> patch both programs run to completion with every setup step succeeding and
-> all four sendto() calls accepted, so the packets do travel the egress path
-> and the action simply refuses the length:
-
->    ntkoff=14 pl=0xffffffca ipl=0xfffffff2 ipl+ntkoff=0x00000000 \
->        ipl-ihl=0xffffffc2 ul=60000
-
-> The control is the same program with the jumbo option replaced by a PadN  
-> and
-> a UDP-Lite length of 8, which is inside the packet.  It was run on the
-> patched kernel only, since what it is there to show is that the patch did
-> not break the path: the walker still accepts an ordinary hop-by-hop option
-> and csum_partial() still runs over the 8 bytes the packet really has.   
-> Only
-> an unbacked jumbo length is rejected.
-
-> Reproducer: not included here.  This bug was found with AI assistance,  
-> which
-> Documentation/process/security-bugs.rst says to treat as public; the same
-> paragraph says not to post the reproducer publicly.  It is a short shell
-> script plus a ~40-line C sender, tested, and available on request.
-
-> Conditions it needs: a clsact qdisc with a csum action carrying
-> TCA_CSUM_UPDATE_FLAG_UDPLITE, on an Ethernet-type device, with the packet
-> locally generated so that skb_network_offset() is 14 and the sum in
-> tcf_csum_skb_nextlayer() can wrap.  CAP_NET_ADMIN in the network  
-> namespace,
-> which CONFIG_USER_NS makes reachable by an unprivileged user.
-
->   net/sched/act_csum.c | 25 +++++++++++++++++++++----
->   1 file changed, 21 insertions(+), 4 deletions(-)
-
-Commit f544de87c3ee ("net/sched: act_csum: reject over-long packets
-before adding the offset") has already landed in net and conflicts with
-the tcf_csum_skb_nextlayer() change here. Please rebase on current net
-and repost only what remains needed (targeting net if a concrete bug such
-as pl + sizeof(*ip6h) wrap still triggers, or net-next for stricter RFC
-2675 jumbo validation).
-
-pw-bot: cr
+I think it cannot be triggered on the baremetal (at least mine).  On
+my baremetal CPU, CET_U/CET_S and SHSTK are properly enumerated.  This
+triggers with QEMU < 11.0 on a Linux >= 6.18 KVM host (with "-cpu
+host,migratable=off").  As Eric said, it would be a hypervisor issue.
+Please drop my patch in favor of Eric's series since his patch already
+covers this.
