@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649015;
-	b=U9MA7X9p3RdMHsNSmVIQbI9L+Cxv3oI7QWcZM9kFfTNJUYj9RMZae1/Uaa6Jk3ZCD5dp
-	 k4E4onipLQu25TRr8uKQDYSKfmnV/HPSeAkF4tPZryIURn1FrvIqj/q5TVKoMCs/HEoYY
-	 XDzt9NYIhrHpYl4xuf1AOufiTXFohc9GY1F044ec2PYvB3DYEu+CvdAyafsITQaeNgXUe
-	 NyexGSbCraDdQnur417smIc6uilu1CaKDTFdohlV2Chxtb7olauWYyoNBaS0jKTwBX+bv
-	 8wNfgWIvy9al+ip1aiB5PoLfpYEM3Wsc36MFnX9U15IR7t7/9XhBrdSh598VK4LI3mA==
+	t=1796649132;
+	b=qobdZx9gorOiRfgAMBJXeuWY5P85TRgf91ZjlMmjxIe07QI8RztvZsfeZl0Q94YSk+Cp
+	 2LCYS2oEDXQMYkBCHo1FO3j3M8lmmppR+tG4nljvyqmGTjSZ9CetdLDoglvfSmbyTHN1m
+	 kWyfLoOHgB3hsWxzs9VbAf3scVpdaXVurzSIW6lqMjluDGdKzuMffcmwL+mYES7M/M85f
+	 x5VhvhJZWkwss5h6lUyAmMdDaPAVO2qkLwvmq6PZpEE7lsEPqBw0CAKV7aA3GDl76w2i0
+	 VnA9jJ4N9lUNJCvD0r8Db+RCbRz5cozEOZiJCVk6hdQmuAgLKA1rkx7jMVfVChc+DcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649015;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=dWl/Fgo3ZA58T8Ip6D3aS0UiNUzSlSee0h9uv2kJsKc=;
-	b=od9WFB5uMDzCrIorVLtu8MjDNdZhfGEQC9p+R9kZ2ArGjRNMggO+5b54LUpaVSZF4TcT
-	 lGYBctMWj9QIgGG9CpPGLapbE0AZFQEYe/VYDAvYRNysQU+ZnmGZsWAkgXtEAgCBN9gs7
-	 bDSk8wh7pTBXF3jjjPn2a0QAQ8PZ3l+JCYNt0ec0kbYALOJxa/SISbW1PiuZk7YV6nGQ7
-	 8RtAS/GRlu0foiayAB+YzSv+yJNeoXAWRSCDMCWmxmyFAvcCZm7JxDRavDu03ZzqKaACU
-	 x+6Kbr9HhaqVabWXCXx9Hw9t6T4dy0bmFGB18M1LaemQYXRM4EebcUpI0vmATlWHQ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649132;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wu5VzZ5fIxdj4Xx1FUYESPwVxTpGX+yNXeGa0Xm8qnU=;
+	b=oTnoSYw7rJI7AXSZKVZffZTb3AYLt7hPF8/q+71h+++6MUFTXQcFEvl9TH5D+OrZKFM0
+	 wA+q81HxpZwiakWGjOGeCuW5LnnJt4Mmbsfn2umd1HJs6b8Y6HIaPPw2gpHtqi1g6gxfJ
+	 mQO739veOl0Zah4CjryHSrxgn3l8GJHIr7SWigpdGcjSpFf7EXwJrHMAdw7Mx+oLq2U5w
+	 Sgd+aiQBl3V75c3azn5ZcyJC870QibjiMaHrNVkhNNRciQuUzfM80is9iiDJfdc/sBmck
+	 JMIFAaWz6GTiYL1s258y2/KKVeWmesBjZHjIcDFAK9gAdsTBV9fOFuObLkyw8T71Otw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QvU8Xg5T;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XkmZMvzc;
+	arc=none smtp.remote-ip=91.218.175.213
+Received: from mta0.migadu.com (out-213.mta0.migadu.com [91.218.175.213])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91776606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91776606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E133C606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:12:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E133C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QvU8Xg5T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796649013;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dWl/Fgo3ZA58T8Ip6D3aS0UiNUzSlSee0h9uv2kJsKc=;
-	b=QvU8Xg5T6XEvMn2mUFuLD5vQq1e4zRxHbw19MXeiM0mlmBVLMPV5viESeJVlfi8nulm0K0
-	9kLtCDXAH4VADDMMNzBi+QbdXhkpTcrF1haSBOFxm1kKkBxLSb24bxWV+dADfq8Ln0eTiN
-	SPzMtnwht7JvE/ErneNKhA/n1/CTIwI=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-584-OSF_7TzdPQGO8ChlPUpSmA-1; Mon,
- 7 Dec 2026 13:10:07 +0000
-X-MC-Unique: OSF_7TzdPQGO8ChlPUpSmA-1
-X-Mimecast-MFC-AGG-ID: OSF_7TzdPQGO8ChlPUpSmA_1796649005
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4CF0195C27E;
-	Mon,  7 Dec 2026 13:10:05 +0000 (UTC)
-Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 254E018011F6;
-	Mon,  7 Dec 2026 13:10:04 +0000 (UTC)
-Date: Mon, 7 Dec 2026 08:10:01 -0500
-From: Brian Foster <bfoster@redhat.com>
-To: MingTao Huang <1037827920@qq.com>
-Cc: Dave Chinner <dgc@kernel.org>, Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Chandan Babu R <chandanbabu@kernel.org>,
-	MingTao Huang <mintaohuang@tencent.com>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: fix skipped flushing items not counted in
- xfsaild_push()
-Message-ID: <axawKTDbpCCh0tY1@bfoster>
-References: <aseNtqNcruhTeOEd@bfoster>
- <tencent_9F59CB1636FF5EDB5B6013123A52B613A509@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XkmZMvzc
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0Xd+PpccRNZUXR9406plU7vipLxJqJUgMHttcSwk/8Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796649129; v=1; x=1797253929;
+ b=XkmZMvzca60TOocADnNfzpWHqZLzKdqwlDBsf7Sxgnyr/I4WJpJN9yNTwCmbbz4I2zA+eDLI
+ 2/oBsXY24Jwhi2xTeoWYl7HoRD6aEAb/DRUGzp5eVDc7VFc2sQfPGnUH6jNqlQ1ZAyghBhcpDcv
+ oMmFVJxwXLUfxO9PN+sAEhm4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 80edd5d6865569c5;
+	Mon, 07 Dec 2026 13:12:09 +0000
+X-Mizu-Trace-ID: 80edd5d6865569c5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <30e8fd1a-e4a7-4b6c-bedb-7dd6104c0a2d@linux.dev>
+Date: Mon, 7 Dec 2026 21:11:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,75 +58,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_9F59CB1636FF5EDB5B6013123A52B613A509@qq.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Weijie Yuan <wy@wyuan.org>
+Cc: Boqun Feng <boqun@kernel.org>, alexs@kernel.org, si.yanteng@linux.dev,
+ dzm91@hust.edu.cn, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, paulmck@kernel.org, linux-doc@vger.kernel.org,
+ rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+ <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev> <axZaronCRlHyYms3@wyuan.org>
+ <b52d9a07-0781-4d8a-a849-2654abd11b5d@linux.dev> <axavUfM1wwneirw5@wyuan.org>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <axavUfM1wwneirw5@wyuan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 12:47:23PM +0800, MingTao Huang wrote:
-> Hi Dave and Brian,
-> 
-> Sorry for the long delay in following up. I've been tied up with
-> other work for the past two months and only recently had time to
-> get back to this.
-> 
-> I revisited the vmcore from the original xfsaild soft lockup and
-> found that xfsaild and a stress-ng lockbus worker were running on
-> the two SMT threads of the same physical core at dump time.
-> 
-> The lockbus stressor is part of the mixed workload in our stability
-> suite. It exercises locked atomic operations that cross cache-line
-> boundaries. These split locks can stall memory accesses on other
-> CPUs, and the SMT sibling suffers the most. In our comparison tests,
-> xfsaild used roughly 3-4x as much CPU time per counted AIL push
-> decision when the lockbus worker ran on its SMT sibling as when it
-> ran on a separate physical core.
-> 
-> I reproduced the soft lockup by generating a large batch of
-> metadata with a burst of directory creation and pinning xfsaild
-> and a lockbus worker to the same physical core.
-> 
 
-Thanks for following up and analyzing. Could you post a link or
-reference to the tool you're referring to here, plus whatever general
-commands you used to reproduce?
 
-> The original vmcore showed many AIL items sharing one LSN. As Dave
-> pointed out, the batch cutoff currently requires both count > 1000
-> and an LSN change, so xfsaild can queue a large delwri batch within
-> a single LSN group. In the original vmcore, count reached 5485 in
-> that push. The AIL scan and delwri submission loops have no explicit
-> reschedule points. With our PREEMPT_NONE default, xfsaild can run
-> through both phases without a context switch.
+On 12/7/2026 9:06 PM, Weijie Yuan wrote:
+> On Mon, Dec 07, 2026 at 08:57:56PM +0800, Bruce Song wrote:
 > 
-> My current read is that the same-core lockbus load stretched an
-> already large push enough to keep the watchdog task from being
-> scheduled before the timeout.
+>>> By the way, please remove the following part below while at it, see
+>>> commit 644fa4ac4115 ("docs/zh_CN: remove Translator field in header
+>>> template") as per guidance from Jon Corbet.
+>>
+>> Thank you for sharing this. But I can't find the commit number from
+>> upstream, am I missing somthing?
 > 
-> I'm not sure whether running the lockbus stressor alongside
-> filesystem stress is a meaningful part of Linux stability testing,
-> or whether it mostly creates a pathological load that real systems
-> would not see. Would it make sense to drop it from our mixed
-> stability workload?
+> Ah, it's temporarily only in Alex's tree now:
 > 
-
-This is just my .02 but it sounds to me that it's perhaps a little of
-both. ISTM this has uncovered a (perhaps minor) flaw in the current
-logic by doing something kind of pathological with the fs. This might
-explain why I was able to reproducer minor-ish stalls, but nothing
-really near the level to produce a soft lockup warning.
-
-It's probably something we should look into and improve, but similarly
-probably not something we need to revert or consider a major functional
-bug, at least until somebody hits this with a production workload. If
-that does happen or once somebody has the time to investigate further,
-it would be very helpful to have a standalone reproducer. If the
-reproducer isn't hugely involved or long running it might even be useful
-as an fstest..
-
-Brian
-
-> Thanks,
-> MingTao
+> https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git/commit/?h=docs-next&id=644fa4ac41156cd9724363974bd96f8040dbdd67
 > 
+> We try to make the Chinese-doc related work be based on Alex's tree,
+> to prevent conflicts. Because we usually pass them to Jon Corbet every
+> merge window. So there's some delay compared with mainline, but I think
+> linux-next would include those newly added commits in Alex's tree
+> regularly.
+
+Thank you for the help, Waijie. I will take your suggestion in the next 
+version.
+
+Regards,
+Xiongwei
 
