@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654245;
-	b=TBL0zBMXL4ZzI5jXanlDF1OikwkBCfripfrznkeAMwDntfOH7rNgmFWH2Qys4QbL5TXt
-	 RsNwLk+6z9JyFqy5n+wWN9X2zqX7KpEqNTThTFY42PwH6hE/vHELqSOS7U3popubKmzqP
-	 o25CRkzmN275roNv19EAf5c2tlcCKgfg+ezwfZ8f85EPN77oHmTzetkWLSNOIuFTw24EB
-	 F4JdV5dW1f5HpqiPBqoNPvOYk8TTIjM6V7tZN69JZLzQJeL/FcWS5xHkCW7ntrLBFeov+
-	 HhnWTAGja6iu7Z9OzGBnJcdaGVKaOxDk22hSojl/cbaSPUUR3hk/i2QFfXTxY/ZlOmg==
+	t=1796654255;
+	b=OtTLZQHAmw+RPJfd3PbX5c6NrwKzBw9Hb6uKerjCtbl6Dqe35KswO3Bi7lDodzNJcupB
+	 OWP/X1QiTqDf7UT5v4PyzDmx+GOgHIG/q4unYauJnCGrzVh8e2JaCLRaoHHVEUFW53Hnb
+	 HbG/WaE/4PpH0fTjkHqUTQP1nez/eptC1Blb5cVykntyN4wDzym5c/Cv6Q/jVJqf45KC8
+	 8TimD49LzfAgTUP6hW8fVCxvP+xA11fsDeRlyZ7sAdsgSbE7FWbssjzPUK5y67ps0ASVA
+	 Pl1xk+5ZFHC3qLK/kJZDPXgsquZ1P9+8VRv5Zc9fTsc6XlVviZQecQTRxcxh8E/og9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654245;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yQ49icgBYb6jjrF9gB0JGFTEJHtUTDDNtHyeqO1LGS4=;
-	b=RnDgnVCBC3IaW/hpceQOkKKQfdLYeyfOqnsgSpOTiBajPBU+0wQfGdT5ZKjtu5hvGtAm
-	 /WfX61h7iA/xgAN1FbPlKbGC9RACsS2QapFmvyieCnVM0SWntwco6BV4CJBy6L95DVGS4
-	 ej/OPmH5oYn2K2wGGq1uXEccDLmNf2B/B+gUvX0sLHfk8JbKjczvG64hzV+HU15piwU9D
-	 sh1yr2e1hGgOAFb+CRlqiHsKGXmVcWjOyEeOvmQ7ain1d04TsPzgdTL64Bb/WJ4MyTYdN
-	 fbHCCmubMJ1V+V3eCaBTr+yHc5RAwd7LC+nSbQSJt/jA06VwYRcMq1EG0HQ4jKcEK2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654255;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=kIl/D5GsLMzk0gp3GS12gqfn/dRagLayMN70xpf3/zo=;
+	b=nlWCQ8mpWVBFtHl+t4KTP6+dLHf69XpCe69zBGtI/dbogVorCIP7YJOipxx7M4WtD2Cw
+	 vDo5Byisfzx5bt7skgODuCPyYy9+H5FKEXMYtY+wN1ZcKs4kU+70/18V9RYuQ53EXMauv
+	 zsoCt+IAMh7FFdEbjg6EDlhSRaOperQo1UvztS0IEhXJZFHY7QHu7vkkT3CoMAgI7ODno
+	 +9edmlDi/EDFGCKemjtpQBDeObsB1dyDwlJYYnf1oNfWqZ78Pc1Z6AL6wbRoTP7fcqWCZ
+	 YNjjcVDLLNOhdnlTcP7vAfsnSFe2O5IOIZp/nNHwhxCOLQoMcwwoAC4Yum8zqkA4qvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aFzJcQfP;
-	arc=none smtp.remote-ip=91.218.175.229
-Received: from mta0.migadu.com (out-229.mta0.migadu.com [91.218.175.229])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL+2G3Hi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3288606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3288606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360EF606A33A;
+	Mon,  7 Dec 2026 14:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aFzJcQfP
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=K6hIHgNZ+N2SNjbGDYYkA1IrGBlPkaNJz0xesrVRyaM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796654242; v=1; x=1797259042;
- b=aFzJcQfPSOi4mhDwaf5gp/v3N27bv6aNEiwRolCl5Ehpjdo/UZmZCMjgeVS89sJl39B5ocbW
- OAEMYUSvg3Bu/XPD0NVynsYQOdEijw+ZbraEOeXcAl8pK9gDetetQ2PlzGSJLUI3KdQhO92NEvT
- SAZg+yD9WgEbEmeKaUY7n8XM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id be11a4e4e8cf66c1;
-	Mon, 07 Dec 2026 14:37:22 +0000
-X-Mizu-Trace-ID: be11a4e4e8cf66c1
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v2 3/4] bpf: Add log support for uprobe_multi link_create
-Date: Mon,  7 Dec 2026 22:36:33 +0800
-Message-ID: <20261207143634.40150-4-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207143634.40150-1-leon.hwang@linux.dev>
-References: <20261207143634.40150-1-leon.hwang@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UL+2G3Hi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30C6E1F00A11;
+	Mon,  7 Dec 2026 14:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654254;
+	bh=kIl/D5GsLMzk0gp3GS12gqfn/dRagLayMN70xpf3/zo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=UL+2G3HiTwzVzTi6y4R5TH4Hi4Wh8U4hWYq57Vl/VniywJ4jHOGoXMBvjnxv2W7vV
+	 sxLkjZyxohbXCLXyNGetLtg4tq6OqkX6B2k+3RV29FWRMsxOuAmlNyis6gG321dLgd
+	 +J4nqYTtEjVZhr+v0p0cRGT+2faU8LfTST9PZ/P+FvLcaf0i1j0R7ceZZ85cWreKxz
+	 AMIO9GUQzb+6F6iyQ0Y4Gfqhx7c2cGJKI+QeAC2CptPH94g5ZJ0HT6Aan6KtA7dUF+
+	 I8MQscdEjp3zrtqldeO1hxKntgwwsAiAWQA+8evvpwa+4mss6R7jx7zjQa/lIQlpgi
+	 G2xR8mCj3Wu6w==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 07 Dec 2026 15:36:54 +0100
+Subject: [PATCH RFC v5 1/9] xattr: retry inserting simple xattrs while the
+ hashtable is resized
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,250 +53,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
+References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
+In-Reply-To: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
+To: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>
+Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
+ Christian Brauner <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2978; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=uFdnGXtn+r48jRjRtaiBr+kjfZ6CIse+mjIVFYctIkc=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFsSY/d1ty2a4iyAS74QzQzygrSq1AzR34YOFu
+ banuOKJyjWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxbEmAAKCRCOsFbVPuyx
+ LWofEACXr6C9q14RCux5C97CRLtavMoj75YtGh12PstkWTlgfUxh26tn6xF8iWAkHtbbcIrZO0n
+ qb6ENO9TympnC7p70A//DZrPskQr0INm0PypLC3EcfXp7FsjT/7ffeISeutXOinkasC7sCqfYks
+ yk9LG3W2t1Zn202EjNS+ePCcHhqrblEgy0k8tcYFAWx2mi47ZvS2BrJkTfEfGZsP6sHWtOruNZu
+ yonRMj5stPTUdB3XS7cD9qQOdKEyCMU/d3XDEBj6sM9oyYbzpa7eblK0KgPUDMJyxDERtfuceIr
+ yqyhQQ45OCSu8bIpfnRDdLa6bimcsIRU6WmkXZDA+S/77c9vEBPkxRExueRmkaOuhjUvMkVrXyi
+ j0SOEchouJo47KmAmI1SUlIfPut5RDpL5DNWhVGiJhviLoN4dwXWfKW7lADHggmOxpSeFZWS6sX
+ KWVkoBhGlXCi4JXQuYB0I03VQR/1B6wj3wMRfS55zofo5LUcNqUgJrEn0xMkFDTDl9mrFzu6hEZ
+ p8PWxb5p3TS2lx4NOc+5WylPv4d1RsDbDEUlBf3n+A7Rm6WCgFxOweq+Zjinm93qm1HXjNROlrl
+ spKxzlWvIa4mcmDjA4rEYc9hoIGwM6+5+aqWE7Yz7l0kOesJGI70XWdmVNFwmtIDxbS3lW3CBYw
+ VNsMnvoREafYyWA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-BPF_LINK_CREATE returns -EFAULT when it cannot read an offset, reference
-counter offset, or cookie. Userspace cannot tell which array or entry
-caused the failure from errno alone.
+Setting user.* xattrs on sockets fails with EBUSY when enough processes
+do it at the same time. With 16 processes each setting and removing an
+xattr on its own socket for 10 seconds fsetxattr() failed in 11 of them:
 
-Pass the link_create log through the uprobe multi and session attach
-path. Report invalid target path arguments and identify the failing
-entry when reading probe attributes or registering a uprobe.
+  task 14 iteration 101445: fsetxattr: Device or resource busy
+  task 5 iteration 463913: fsetxattr: Device or resource busy
 
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+Since commit 1e7cd8a53b72 ("simpe_xattr: use per-sb cache") all simple
+xattrs of a superblock live in a single hashtable. For sockfs that's one
+table for all sockets on the system. rhashtable_insert_fast() fails with
+-EBUSY if it races with a resize of the table. When the table it inserts
+into is above 100% load it wants to grow it. But if a concurrent removal
+has brought the table back below 75% by then and another resize is
+still in progress it gives up. Before the switch to a shared table
+writers to a table were serialized so the number of elements couldn't
+change underneath an insertion. Now any user can make other users'
+setxattr() calls fail. Automatic shrinking makes it a lot more likely as
+constant insertions and removals keep the table resizing.
+
+The failure is transient. Retry the insertion just like
+lib/test_rhashtable.c does. All callers can sleep as they allocate the
+xattr with GFP_KERNEL.
+
+Fixes: 1e7cd8a53b72 ("simpe_xattr: use per-sb cache")
+Cc: stable@vger.kernel.org # v7.2+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- include/linux/trace_events.h |  6 ++-
- kernel/bpf/syscall.c         |  2 +-
- kernel/trace/bpf_trace.c     | 77 ++++++++++++++++++++++++++++--------
- 3 files changed, 66 insertions(+), 19 deletions(-)
+ fs/xattr.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index f435bb3cd866..3c684bd9b4bc 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -797,7 +797,8 @@ int bpf_get_perf_event_info(const struct perf_event *event, u32 *prog_id,
- 			    unsigned long *missed);
- int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 				 struct bpf_verifier_log *log);
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog);
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log);
- int bpf_tracing_multi_attach(struct bpf_prog *prog, const union bpf_attr *attr,
- 			     struct bpf_verifier_log *log);
- #else
-@@ -854,7 +855,8 @@ bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 	return -EOPNOTSUPP;
- }
- static inline int
--bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+			     struct bpf_verifier_log *log)
- {
- 	return -EOPNOTSUPP;
- }
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 6102936a19d5..edafa53cfecc 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -6240,7 +6240,7 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_a
- 			ret = bpf_kprobe_multi_link_attach(attr, prog, log);
- 		else if (attr->link_create.attach_type == BPF_TRACE_UPROBE_MULTI ||
- 			 attr->link_create.attach_type == BPF_TRACE_UPROBE_SESSION)
--			ret = bpf_uprobe_multi_link_attach(attr, prog);
-+			ret = bpf_uprobe_multi_link_attach(attr, prog, log);
- 		break;
- 	default:
- 		bpf_log(log, "Invalid prog type.\n");
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index f57e0bece782..4a293a789f53 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3273,23 +3273,30 @@ static u64 bpf_uprobe_multi_cookie(struct bpf_run_ctx *ctx)
- 	return run_ctx->uprobe->cookie;
- }
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 0705801a62cc..9e55a1a0bc8b 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -1313,6 +1313,22 @@ static const struct rhashtable_params simple_xattr_params = {
+ 	.automatic_shrinking = true,
+ };
  
--static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *path)
-+static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *path,
-+				     struct bpf_verifier_log *log)
- {
- 	void __user *upath = u64_to_user_ptr(attr->link_create.uprobe_multi.path);
- 	u32 path_fd = attr->link_create.uprobe_multi.path_fd;
- 	u32 flags = attr->link_create.uprobe_multi.flags;
-+	int ret;
- 
- 	if (flags & BPF_F_UPROBE_MULTI_PATH_FD) {
- 		/*
- 		 * When BPF_F_UPROBE_MULTI_PATH_FD is set, the executable is
- 		 * identified by path_fd, upath must be NULL.
++/*
++ * rhashtable_insert_fast() fails with -EBUSY if it races with a resize of
++ * the table. That's transient so just try again.
++ */
++static int simple_xattr_insert(struct rhashtable *ht, struct simple_xattr *xattr)
++{
++	int err;
++
++	for (;;) {
++		err = rhashtable_insert_fast(ht, &xattr->hash_node, simple_xattr_params);
++		if (err != -EBUSY)
++			return err;
++		cond_resched();
++	}
++}
++
+ /**
+  * simple_xattr_get - get an xattr object
+  * @cache: anchor for the hash table
+@@ -1485,9 +1501,7 @@ struct simple_xattr *simple_xattr_set(struct simple_xattr_cache *cache, struct l
+ 		 * new value simply insert it.
  		 */
--		if (upath)
-+		if (upath) {
-+			bpf_log(log,
-+				"uprobe_multi.path must not be set when BPF_F_UPROBE_MULTI_PATH_FD is set.\n");
- 			return -EINVAL;
-+		}
+ 		if (new_xattr) {
+-			err = rhashtable_insert_fast(ht,
+-						     &new_xattr->hash_node,
+-						     simple_xattr_params);
++			err = simple_xattr_insert(ht, new_xattr);
+ 			if (err)
+ 				return ERR_PTR(err);
  
- 		CLASS(fd, f)(path_fd);
--		if (fd_empty(f))
-+		if (fd_empty(f)) {
-+			bpf_log(log, "Invalid uprobe_multi.path_fd.\n");
- 			return -EBADF;
-+		}
- 		*path = fd_file(f)->f_path;
- 		path_get(path);
- 		return 0;
-@@ -3299,13 +3306,23 @@ static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *pa
- 	 * When BPF_F_UPROBE_MULTI_PATH_FD is not set, the path is resolved
- 	 * relative to the cwd (AT_FDCWD) or absolute using the upath string.
- 	 */
--	if (!upath || path_fd)
-+	if (!upath) {
-+		bpf_log(log, "uprobe_multi.path must be set.\n");
- 		return -EINVAL;
-+	}
-+	if (path_fd) {
-+		bpf_log(log, "uprobe_multi.path_fd must not be set.\n");
-+		return -EINVAL;
-+	}
+@@ -1673,7 +1687,7 @@ int simple_xattr_add(struct simple_xattr_cache *cache, struct list_head *xattrs,
+ 		return PTR_ERR(ht);
  
--	return user_path_at(AT_FDCWD, upath, LOOKUP_FOLLOW, path);
-+	ret = user_path_at(AT_FDCWD, upath, LOOKUP_FOLLOW, path);
-+	if (ret)
-+		bpf_log(log, "Invalid uprobe_multi.path.\n");
-+	return ret;
- }
- 
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log)
- {
- 	struct bpf_uprobe_multi_link *link = NULL;
- 	unsigned long __user *uref_ctr_offsets;
-@@ -3320,19 +3337,26 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	pid_t pid;
- 	int err;
- 
--	/* no support for 32bit archs yet */
--	if (sizeof(u64) != sizeof(void *))
-+	if (sizeof(u64) != sizeof(void *)) {
-+		bpf_log(log, "No support for 32bit archs yet.\n");
- 		return -EOPNOTSUPP;
-+	}
- 
--	if (attr->link_create.flags)
-+	if (attr->link_create.flags) {
-+		bpf_log(log, "flags must be zero.\n");
- 		return -EINVAL;
-+	}
- 
--	if (!is_uprobe_multi(prog))
-+	if (!is_uprobe_multi(prog)) {
-+		bpf_log(log, "expected_attach_type must be uprobe_multi or uprobe_session.\n");
- 		return -EINVAL;
-+	}
- 
- 	flags = attr->link_create.uprobe_multi.flags;
--	if (flags & ~(BPF_F_UPROBE_MULTI_RETURN | BPF_F_UPROBE_MULTI_PATH_FD))
-+	if (flags & ~(BPF_F_UPROBE_MULTI_RETURN | BPF_F_UPROBE_MULTI_PATH_FD)) {
-+		bpf_log(log, "Invalid uprobe_multi.flags.\n");
- 		return -EINVAL;
-+	}
- 
- 	/*
- 	 * offsets and cnt are mandatory,
-@@ -3344,8 +3368,11 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 
- 	if (!uoffsets || !cnt || pid < 0)
- 		return -EINVAL;
--	if (cnt > MAX_UPROBE_MULTI_CNT)
-+	if (cnt > MAX_UPROBE_MULTI_CNT) {
-+		bpf_log(log, "uprobe_multi.cnt %u is larger than limit %u.\n",
-+			cnt, MAX_UPROBE_MULTI_CNT);
- 		return -E2BIG;
-+	}
- 
- 	uref_ctr_offsets = u64_to_user_ptr(attr->link_create.uprobe_multi.ref_ctr_offsets);
- 	ucookies = u64_to_user_ptr(attr->link_create.uprobe_multi.cookies);
-@@ -3356,15 +3383,25 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	 * fails before anything is looked up or allocated.
- 	 */
- 	size = sizeof(*uoffsets) * cnt;
--	if (!access_ok(uoffsets, size) || !access_ok(uref_ctr_offsets, size) ||
--	    !access_ok(ucookies, size))
-+	if (!access_ok(uoffsets, size)) {
-+		bpf_log(log, "offsets access check failed.\n");
- 		return -EFAULT;
-+	}
-+	if (!access_ok(uref_ctr_offsets, size)) {
-+		bpf_log(log, "ref_ctr_offsets access check failed.\n");
-+		return -EFAULT;
-+	}
-+	if (!access_ok(ucookies, size)) {
-+		bpf_log(log, "cookies access check failed.\n");
-+		return -EFAULT;
-+	}
- 
--	err = bpf_uprobe_multi_get_path(attr, &path);
-+	err = bpf_uprobe_multi_get_path(attr, &path, log);
+ 	new_xattr->parent = xattrs;
+-	err = rhashtable_insert_fast(ht, &new_xattr->hash_node, simple_xattr_params);
++	err = simple_xattr_insert(ht, new_xattr);
  	if (err)
  		return err;
  
- 	if (!d_is_reg(path.dentry)) {
-+		bpf_log(log, "Invalid path.\n");
- 		err = -EBADF;
- 		goto error_path_put;
- 	}
-@@ -3374,6 +3411,7 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 		task = get_pid_task(find_vpid(pid), PIDTYPE_TGID);
- 		rcu_read_unlock();
- 		if (!task) {
-+			bpf_log(log, "Invalid uprobe_multi.pid.\n");
- 			err = -ESRCH;
- 			goto error_path_put;
- 		}
-@@ -3389,18 +3427,22 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 
- 	for (i = 0; i < cnt; i++) {
- 		if (get_user(uprobes[i].offset, uoffsets + i)) {
-+			bpf_log(log, "Read offsets[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
- 		if (uprobes[i].offset < 0) {
-+			bpf_log(log, "offsets[%u] must not be negative.\n", i);
- 			err = -EINVAL;
- 			goto error_free;
- 		}
- 		if (uref_ctr_offsets && get_user(uprobes[i].ref_ctr_offset, uref_ctr_offsets + i)) {
-+			bpf_log(log, "Read ref_ctr_offsets[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
- 		if (ucookies && get_user(uprobes[i].cookie, ucookies + i)) {
-+			bpf_log(log, "Read cookies[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
-@@ -3432,6 +3474,7 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 						    uprobes[i].ref_ctr_offset,
- 						    &uprobes[i].consumer);
- 		if (IS_ERR(uprobes[i].uprobe)) {
-+			bpf_log(log, "Register uprobes[%u] failed.\n", i);
- 			err = PTR_ERR(uprobes[i].uprobe);
- 			link->cnt = i;
- 			goto error_unregister;
-@@ -3457,8 +3500,10 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	return err;
- }
- #else /* !CONFIG_UPROBES */
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log)
- {
-+	bpf_log(log, "This kernel does not support uprobes.\n");
- 	return -EOPNOTSUPP;
- }
- static u64 bpf_uprobe_multi_cookie(struct bpf_run_ctx *ctx)
+
 -- 
-2.55.0
+2.53.0
 
