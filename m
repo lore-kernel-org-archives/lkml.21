@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657221;
-	b=kfb3eX6tqzGy+s8XdyDSOOYKPphHxJwJhPux0f8gAT1Kbota/zb2xmVzWnz/78+31BB4
-	 tP8srkvV91vQjKtw6Csiy00CjbnmEbleLUD5TPulYjFyh4D70F9PwbMd5ttAnKIw1ZGPD
-	 RTTpV2nCFHXORdKNjknQ6/pk78ZmGRgQhqORLrF0IefCO7Q5QI4ZINfq9tHZceNrCI/rm
-	 NvZiHqEZHi0xngcgtcr1zeFHHLfeeCrSP2YLcTDxcnj7QfYuDKIigIhMYKSSWj85PwTOt
-	 ZCUw8UiQSK58lkD5NR/OoeW8AtfpfE2Mp4iT9v7TjI1onUops1PpUnApgy4M6An8s6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657221;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657387;
+	b=VXeqZKQGtgiklKBGNXs2UeeMvcRKKAAONcTjKN7ssBVq8Dq/mkwbcClF6DTEPAyNOFbO
+	 Z1CCPx9cMkEifEGr1qll/rpA/8nIalBHwEtu+X3mTsgHFKCwJxPZVFOqhh1gYrywVpipq
+	 tronQOrcmD7+M1szgDfOMD1SITCGSGg9rjbhTyTQulmNEr0zPH7aMozNy6t4aEb1NDoM6
+	 LrcWO27bw1EUllDvHtEE07UqX3DgffVp5pQhghrPLFD5rf3K7kPF+xTVsGYJXoT3A7yui
+	 T+bqpzsObQXPtQPXyH4FBuQHyvaunuWn1LI2eSsojnn97MaM5YrBmZrYupa6maDKX3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657387;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=IAppJ7u+LOoNpTq8+f99VQou2ghuPMbNcf+m2V2JEyU=;
-	b=5IVw++xOgppSXO461isTnH3fRFwuEVlRCPAtDwUAvGv6T6QbH1nPYI4+t778IWWVtyhd
-	 7AVRi8/EVnNV2qelwN6nlpY4S/Y0WnWq3z+Vxtih3tDa17WCgPyDDldsHfA7jmcAWwHh1
-	 lXVPXArPa8CXzpHR0X2q5kUgwcpoQW5OUeuNWbpL1IH2TlX6ReK7r1WW4krBZwv0jHlgb
-	 RFOuHtXSJTk14bMi6W+0x8D2htQTNCoDJJjpixCL/ek6DeblFnGpEnwBY4QPvyqj+IFj7
-	 O9ajzS9/gMJTXDM8ys/57sJgLA4nk4wNBBIbxrn90rUP0SSjUragNnuTZQvNqJlYLYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTHFw7YR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7z4AZ4O4XJ8kcW38Gi6YpFzDqRQ6JolcAuG8xpYraUA=;
+	b=fiZM2TQ3Nv6cisQNyL/8f1mgWdgnMPHP7clnq1zrQrHbwMefmE5pROddQ/QeA523cWZf
+	 zIeiXKvFk0gxEToPespzd1i8VGF+BESdaImUlDzM+TEYS13ETbVfLsWf3y4a2N5eJr3h3
+	 YZaHl2KW/muxW/iG1PD+I5QP+AVUrzfZzp30C5b8wfyGaxE56T0YaFEWLaKGSKkQ8Mzew
+	 4wFqthcTmi5LAZt8T17flglyFb8tVwBjseuqySr5kzZkwvwpTk/Cqnr8LHp4mYrf0PrmJ
+	 1qs6T4qyf68NEgKzSlGp+V+YlZM3wcRv+2n3zIoap01H2ivct3ht2yNw5e0eOmndTJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="gooLH/u+";
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DA8606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DA8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785CA606A696
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:29:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 785CA606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTHFw7YR
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5198302d38so568443566b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:27:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796657220; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kp+mlqlNp3ybdksaHIuQgnwJeIY85hpqvi6hLMD22l/vfbS89xufctOmrJKFAsINo6
-         6Y03PBpOKNu1taV29M0uofJxo1DjGapw6DTRBLv4UgjiWS24ZKYc2Ynaz5CKCY1OwS/U
-         8wvwwX5bqbs04/v6N2qd4gfEBV0Adk2womWJDFqZrPsXHKlf7TNrWxL0/bbqcP7Y0sRn
-         GqB5VJYB7nWLqsWp+b7adxoU1NIfs9HPONBNmOjIU0R//TUfMecRDWJTLtHRkj6W9gZG
-         xlySxh1NY7+YPYiSJZaeV6FuuRNrY/Wzlqg7/xAZDQdlVPaAIDtSdGgbG17QhVPOk9f0
-         tqAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=IAppJ7u+LOoNpTq8+f99VQou2ghuPMbNcf+m2V2JEyU=;
-        fh=BvVyFHrE+zf1ApwdsRQm3NrOSH5MCgorkYswEIJTSvo=;
-        b=eynSvbyExdjeQA3g+9jW/AE8lDEZKfZymtoysKvqNqpxEzJZsRr176i1isNGET7zhQ
-         iBNAxgYNT29L/KcmN3wkdik8YMWOfA6gqMtICuLop1kpZX0Bd3Zv/5Cr4mB+xn952Uqn
-         D9ptXd7seIU/sYHLZbhvFYNWl57cYyc2WSUlIOZ/N+xgAiZ3c6uavB4YrSpCwiRzCB6V
-         BKZm/+NQj8MVjdi/VIKvveztMWJzY/9VCJ5QDBQGPz7RAf6JMmPoedCUCX9FMEbdWGR2
-         f7h+iuv5NrSeceUD0Gve6zJ0JH/oJxsnnj4I+VPCt4FZ/taz8wd64WbNbpQI/OEBfzv7
-         1Ilg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gooLH/u+
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0634667aaso24710595ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:29:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657220; x=1797262020; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IAppJ7u+LOoNpTq8+f99VQou2ghuPMbNcf+m2V2JEyU=;
-        b=lTHFw7YRO/JZaovgeHKopGd+5jiLf8yQPeqlz/OAsgzytrPSCg+/WlJ0IlaPYNtjnT
-         cwjfFTqaNwzYoLIeHnhKFXZ5VwD2WzltGRC8Xx5JxSJ5BF29ydsb8iHREpMK5Zy7P+Qx
-         P5IfX7TO5Cj8SbbPI78mPitQBFw2hLxcbcLniUSOSwcKnOHJY22hzixmktcbU60OL0KN
-         z8iKvTjrvWDO4c/3krbJV0gDV08jh6cQwzUOi5AOHG7Ol2jr3WjGaBn6qvKLNI9TZ84D
-         m1e5Pc5XtJt5i6Y6NKOXH2If75dTegX+y/4YKZjIWS+7Mw1Or7FvrlwbjsUvl0X/mk5L
-         UyWA==
+        d=linaro.org; s=google; t=1796657386; x=1797262186; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7z4AZ4O4XJ8kcW38Gi6YpFzDqRQ6JolcAuG8xpYraUA=;
+        b=gooLH/u+8y1Rmn9vDpiRXjUCvrh8HhdOAVMr0cw4MD9kNyvpNBf/uhBBmf0U4xsqo6
+         TKQD/uidYZV07PWv0eZeDX96MVv111cPVd8vZlAVulxgtGrrjNqBAo8C0uS2qBwR00TH
+         HrPeSzKAAhwZoSWz3wqHneDiv05EfEh8UrIbwk5jPYKNiWZEdaaX/1Cu+RLmGWmyEh0H
+         c9W69Qn/NB2fCEVJb0mE8uA1gBewhQagZt5Cbn/lEcaPbFkJ7sE/0VwGUvBXocQ60J50
+         fu5cAIKnbrfmhfzyDF29BnsMKHcQeFQxObnaNfJLBRhkZ/p6i40glqC+CjFlk8O2YitH
+         0H+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657220; x=1797262020;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IAppJ7u+LOoNpTq8+f99VQou2ghuPMbNcf+m2V2JEyU=;
-        b=hpYr7qu5TUqu/SAliblYzBm15Mr7iHpmWriCQhIL6nh1uqOaZ6ALw5rIWLUGXTfchp
-         IEO3K9/lPunValGC6iLGkG0nKAs86FwZjrQUrgxwFIMw6fjTU3TMwEsk/VhxO/ASHzC3
-         cSCrBioPnG9jjNqiEtX8+8FxAIQM1ZdjaTarnR07HumdNPRtH62mpeVWrAtCzGFgm08k
-         csazZu3aeE2DAaFMBlGk0CRR6fmlMCF8AbiISY9Z3aPl41bA6P9i9ix/sYItrf0pGzWf
-         Jgn9j56ezewGCmtYcNeYzNnzZbpA8M8df5Iiiy+FG2jjH6Dj5A7IEc2xAdhh/GipNHQh
-         yKGw==
-X-Forwarded-Encrypted: i=1; AL+hErH4l04tjt4Jo/vFNwbCwcl0QW4RqblFZx9cGkhl6M41B0YURMr7zxsM661Ru9P4D83NSEZNAGb4Qyzk1EU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NdhTOT59DEDw7+cW1vFs3CBuzRxRhqE+YVXepSePMr7MqovDJ
-	TdXcnTNK1qdlJpWB7wi4Qq1oD4pNOs/PuZG6VsXgOAvh0l/bQ4/tuEXbGkVwchhxc6JE9bDwsQw
-	sF+wVb8weGJgZCxm7Vi9vQIJavfQWIJ4wDyDj
-X-Gm-Gg: AZFdTZesPuyJS7aWq09INb8PoopfGTjOEYPG7bKlU9YktcjN1ov72ceM3B4SKHSaRPb
-	PZLW76olK7PLN+tOJPPEEBI4KiS+JeVK+nkyJGNAPI7LZYIq+W738Z8CYmu2f0VTkIdShxe+LP4
-	39ETG9ykwDUZLgBxeS6My/RrjNAvZ4iOd9xvGyxc/Pf9N7CRB3oHa3hxDTumuP6sJpaE4TWz3uE
-	R+Lojdfmyb2wszF44iuXidfSJ0qoIuAifE44uhWGCp9rj8Vc60B4NUtGe09MHHHEjktNj3mAl2u
-	mAjzPb4bL7T2X7IPoD7jx/HjMKdgnh83KABpZ6UWHcLxCqycMXwaJ8PlM7t4I6OG6mUNhyEnYL9
-	VwFJCHQ2qBCyCUdbiVFyc/wHzyrKKFp/XUKNl+PfeEcikFFpYzd2N28kFO7k=
-X-Received: by 2002:a17:907:790b:b0:c41:960c:8c62 with SMTP id
- a640c23a62f3a-c52625b552amr683441366b.30.1796657219582; Mon, 07 Dec 2026
- 07:26:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796657386; x=1797262186;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7z4AZ4O4XJ8kcW38Gi6YpFzDqRQ6JolcAuG8xpYraUA=;
+        b=NFwPtuUDFUrYXix4ZNLNMfQNgpNq58rT1DKspduX7I19aMEMADdJItdHtaPCAjsIZ6
+         MtBEseRrPUrFP8WrRt88d95nXMXMv4J6Kc4I3Q1yswHOjkfFe7L7JVYJXSV5kiZOF3/g
+         ivtdgGIcziIpRtpdxpKx8Tleks00wfYuQMli4nypOebot7BlpmM7LGpvIHPBqFz0V2vx
+         bwMlYZuP5PwsH+eEqKMG7dnbZXqxG2iiryb7pURrrteCvAQnIwjqgVp8GZqjLEEG6ad/
+         gC+KvtNiYGiB3Bgv4jhk7eGFA5NS9jJo2ZH6eEHuP4cISQKcxk59CHMhRJm+I0gmBnjA
+         Awpw==
+X-Forwarded-Encrypted: i=1; AL+hErHWlfM9pUIwv2k51Vc9jfQZ1CL0UjoR9Mjuq5d1zXzWAo1R0d/Lzdzt2HmFuL53rR7VNVGtmnIfQ1qAq5M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFllB9P/e74vBO7nOPIWPcc0X+dNzpjmnTuo2Lkl2vPXZ4Z1Woy
+	XQS2txvv2+pIyCJj0p3T4ZwFBJ2qLF0h/5DjkfbTsk90ZvXKn+yFj/2RulQ4YNtuVeE=
+X-Gm-Gg: AZFdTZfg0r65CDIOgL/Rcc81wwRp0rDbHef78VoGsM9tVTIw3Cfu6wwTiDgSdhqenim
+	JiTGZcP5WdHqDkyop7TtpnLa+mF2wgyM0rG6kN/08NFdJj2E0OOjveWgE2/HyGFEEWpOfsWTfPY
+	levD/ENg5R1gz9LLrdTr5zY9F1xCM4gFOYKDQzh5RurAHDbHPb943Y1JS+MguQA3IWPQrrXLDuU
+	6lD+d2yUj6j2fjx+tfrNfSuNSJjRpoetDlDhB4e8dNG5TZuuwwfhvhALGvsrv9L2dfLpxUonvlj
+	MZoEOg0Aa0ZqEefbPTjJTZZS6Rre5IEpU4w9B9R2QmD858FuL53D9UYbVVxAEOffwUbASft179t
+	lQIEo7NUpROFsXh4Plz5B40bV3Y1EMMNdVsw0RdjJS8QSsZgOnznkY+rTlJbw4hJmj/tfVb2X2N
+	BiHV+UO+4iUZuecP/LTHVB+YyCZLOiy+/jbEcTAcRGr5s1fPzj030bNOuPPrHmawIrqyWGYOrev
+	oBGWWtNfxpP7RmMzJdXgaqnCiZF1ID/mKuKvxrYlNlqRfS+/IpNYDtgAlpDH1DXxQonJqb+mI1/
+	/yoFEJaiAFaVhqxOz5zZDP6uexccJHE=
+X-Received: by 2002:a17:903:11c7:b0:2ea:10e9:7db6 with SMTP id d9443c01a7336-2f197074f50mr103011805ad.3.1796657385622;
+        Mon, 07 Dec 2026 07:29:45 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:b830:fd4c:1e50:d4f7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm51259395ad.23.2026.12.07.07.29.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:29:45 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:29:43 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Yonghao Zhang <hyz3367@gmail.com>
+Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] remoteproc: core: Guard against a missing stop()
+ in rproc_start()
+Message-ID: <axbQ51BtHBg-JIGG@p14s>
+References: <20261124071409.972-1-hyz3367@gmail.com>
+ <20261124071409.972-3-hyz3367@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,73 +98,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128095254.358131-1-william@wkennington.com>
- <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com> <20261204231358.3790643-1-william@wkennington.com>
-In-Reply-To: <20261204231358.3790643-1-william@wkennington.com>
-From: Tomer Maimon <tmaimon77@gmail.com>
-Date: Mon, 7 Dec 2026 17:26:47 +0200
-X-Gm-Features: Aa3M54qWX0BvWmhNrmk7jw0UzWCRbmL8iofe0VNsLiJG7TnQ248MnLfobqooAyw
-Message-ID: <CAP6Zq1hPUQcZGuwqWm9Sz9rMAU3==yN6J7a+66=OVBcemFzd8w@mail.gmail.com>
-Subject: Re: [PATCH v3] ARM: npcm: Add CPU hotplug callbacks for kexec support
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
-	Benjamin Fair <benjaminfair@google.com>, openbmc@lists.ozlabs.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124071409.972-3-hyz3367@gmail.com>
 
-Hi William,
+On Tue, Nov 24, 2026 at 03:14:07PM +0800, Yonghao Zhang wrote:
+> When the subdevice registration fails after a successful ops->start(),
+> rproc_start() unrolls with an unconditional ops->stop() call: an
+> implementation without stop() turns that error path into a NULL
+> dereference, and there is no other way to undo a start once the
+> processor is up.
+> 
+> Nothing rules that implementation out.  rproc_validate() checks the
+> callbacks against the state a processor registers in: start() for
+> an offline one, attach() for a detached one, which never look at
+> stop(); the only written rule, Documentation/staging/remoteproc.rst
+> ("Every remoteproc implementation should at least provide the ->start
+> and ->stop handlers"), is a should the core does not enforce.  The
+> in-tree implementations all provide both, or neither when they only
+> attach (commit 1168af40b1ad ("remoteproc: k3-r5: Add support for
+> IPC-only mode for all R5Fs")), so none of them can reach the call
+> today.
+> 
+> Skip the rollback call when there is no stop(): with nothing to roll
+> the start back with, the processor stays running and the failure is
+> reported by the boot attempt itself.
+> 
+> Fixes: 7bdc9650f036 ("remoteproc: Introduce subdevices")
+> Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
+> ---
+>  drivers/remoteproc/remoteproc_core.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
 
-Thanks for clarifying that kdump is the main use case and for testing
-v3 on NPCM730.
-Please include the kdump motivation and a short summary of those
-results in the commit message.
+I have applied patch 1 and 2.  I will continue with patch 3 and 4 tomorrow.
 
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-
-Best regards,
-Tomer
-
-
-On Sat, 5 Dec 2026 at 01:14, William A. Kennington III
-<william@wkennington.com> wrote:
->
-> On Thu, Dec 03, 2026 at 08:17:31PM +0200, Tomer Maimon wrote:
-> > Hi William,
-> >
-> > Sorry for the late reply, and thanks for updating the patch.
-> > What workflow are you looking to enable with kexec on NPCM7xx? It
-> > would help to understand where a normal reboot isn't sufficient.
->
-> The primary use case is kdump. Even for crash dumps, kexec -p goes
-> through machine_kexec_prepare(), which fails with -EINVAL on SMP ARM
-> platforms that do not implement CPU hotplug callbacks. A normal reboot
-> loses the crashed kernel's memory state instead of letting a crash
-> kernel boot and save a vmcore.
->
-> We don't need regular kexec over a normal reboot in production; kdump is
-> the real motivation. Rather than resending the old v2 WFI stub (which
-> leaves CPU1 stuck in kernel text and breaks CPU hotplug and full kexec),
-> it turned out to be straightforward to hand CPU1 back to the boot ROM
-> and make full kexec and CPU hotplug work properly.
->
-> > Have you tested repeated CPU1 offline/online cycles and a kexec into a
-> > second kernel that successfully brings CPU1 online?
->
-> Yes, I tested this v3 patch on an NPCM730 board running Linux 7.3.6:
->
-> - CPU1 offline/online: 20 cycles before kexec and 50 cycles after kexec,
->   with 0 failures. On each offline, SCRPAD transitioned to the boot ROM
->   parking address (0xffff0218) and CPU1 came back online cleanly. (An
->   earlier revision of the ROM-parking path also passed 200 cycles under
->   load.)
-> - SMP kexec: loaded the same 7.3.6 kernel with live /sys/firmware/fdt
->   and initrd via kexec -l and ran kexec -e. The second kernel booted
->   cleanly with both CPUs online ("smp: Brought up 1 node, 2 CPUs") and
->   then passed the 50 post-kexec CPU1 hotplug cycles.
-> - kdump: loaded a crash kernel with kexec -p, triggered a panic via
->   sysrq, and captured a vmcore cleanly.
->
-> Thanks,
-> William
+Next time, I please write the changelogs yourself rather than using AI.
+ 
+> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> index b6fe74d34e5c..e44b45510b4e 100644
+> --- a/drivers/remoteproc/remoteproc_core.c
+> +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -1310,7 +1310,10 @@ static int rproc_start(struct rproc *rproc, const struct firmware *fw)
+>  	if (ret) {
+>  		dev_err(dev, "failed to probe subdevices for %s: %d\n",
+>  			rproc->name, ret);
+> -		goto stop_rproc;
+> +		if (rproc->ops->stop)
+> +			goto stop_rproc;
+> +		dev_err(dev, "can't roll %s back: no stop()\n", rproc->name);
+> +		goto unprepare_subdevices;
+>  	}
+>  
+>  	rproc->state = RPROC_RUNNING;
+> -- 
+> 2.34.1
+> 
