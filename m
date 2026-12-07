@@ -1,71 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633331;
-	b=cHZwm/wLVc7iHxBrGcRlikpoLBKyea9RC4vkManGCjiCoBJPU1dojF65TN4Tn8WFRWgD
-	 0Fx96Wsk21H2teDTN1UqicPfUYCMVRomAGjmEMdlqtG3IN24+T/wFEG/pb0cxK/EdEzZu
-	 kPHxVnVkAZUoiAYGnwefQ4ZB49LyH3nakjyQQCE3a3qPtZfpFt2gtequ8RmkbzTZUbFBP
-	 e2nEPUMXlcjGS9DQ1FgwF+wVpH1u0yqGJFrpK3g76Qo+lauecx5D9W6kDzkpaQXJPhs+K
-	 cE8s1n+zPgQ1ScLJYJdbzWyeOalR0CT12dwt6EMcyqSw2doSoHUiYhXBQZTEZAvRMVQ==
+	t=1796633363;
+	b=N8UMII1il0YH6uib20UBu883lZ/KZwg+FBLJoKdDnHo5tD9+cNGQSwDlf66llRI73hXn
+	 8LY2Rtpgw1LRcBxycg9FrbqqRANKxKjpqd5TyYXbyhcPqPGLfP82WN0Je3lahGUyapKBK
+	 44NJYKr7LYKHGoOXIfnPeCNd3TFkv9oe3mYTpqnGZ/nU/CKHp77Ghd9egfW7cqTWfBtaz
+	 EU/TnkbSV6gzL1BXIUR5DYhiEG31FIv5dP7wuetMXPuN8sooeITOZjMFb52Doxm2L1zXE
+	 k2C68/uGhM3jY51naGAJwqg7vOBvITIXNQhrXp6xq+d43Irk++h+8uMLLQJxq4j1bmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633331;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate-ID:X-purgate-type:X-purgate;
-	bh=yjJJRueXrAoacZJ0PcROqlikbNyNlp4S0/PRFNM+ooY=;
-	b=jGz3ys9vngDMBDB7ZKhHRZwcRlHEJdIvik6paimz4EYdm3A9T+s37GsscxLo/yWeefbV
-	 I8eEM7YrAtFvww2n19lteOeSXFch6DzS5xJSvlm6O1P5OFSlQmKas3eLdHu+v4e1M2hOq
-	 SMHg9MyFDrNWLSSnb2x5Ba/QhzIgI0/JBjXDbY7ufV8SMg7ygKAjETltBuIM3ELiI98Mo
-	 2AVW41lxl7j/g42HQxE0YvMq0xtWnLHAeTuMsknXmgLYo+r3lrIn2yal6bzXJwc+64S9x
-	 DbjsX+H2F+lxpS31wjhP3lLcDEGwATPOZwc4G5CukVD/vbjDW0Ng6MvM5KuWS4UXfpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633363;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KzdEh0f/M61/92uxYI5maB5Wvg4rctSfzLCy1QUvNDQ=;
+	b=4rlMeKOE5UNQgQ0rWFs87GWZjhh+wCy8oxN3+r4rEjGglpjAOven+rHqLmeMJ/pPGevp
+	 Kpv+uaLkXlb0YRF3nEy1FcM2vOM2vjPLPJusGH7HSYOw5CZYmaf9q550A7+a5aXuvMkcX
+	 sJQq/Z92xD0AkllQ57XB1/VbNoKpW5F09qFpce3VV/18AujdzQOVgsEQ7OXJvXj2Kj17c
+	 /uYjZ8+B8/Z6ItbsGiO+TaZiAO/Q+zeRUIXQ7H/gGaHoIuMm+IyoPxrCmEZtHdNLWptGm
+	 KYJC2ni/L08W1rCfFNfjbQtNLaH8KhahdwIGFvCplAeASUFuNTjl76Ny993YHth45Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=idtqYfyP;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQZa2WOu;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF00606A321;
-	Mon,  7 Dec 2026 08:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF00606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9682B606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9682B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=idtqYfyP
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6815da45b7=ms@dev.tdt.de>)
-	id 1xaUOs-0000fd-NT; Mon, 07 Dec 2026 09:48:46 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xaUOr-0000dy-U1; Mon, 07 Dec 2026 09:48:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796633324;
-	bh=yjJJRueXrAoacZJ0PcROqlikbNyNlp4S0/PRFNM+ooY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=idtqYfyPsMEsov4uF6UZMbr9bdkSILvmgGZAwrkol0TxjeAYZ4lYJ5U2wOLmByKAa
-	 UNxbkSVr45WxH8GRIfgg/9JtsatGxwoijqjAoVN26TbozQmhHGeGA9qOpJ/juaT+RM
-	 QH8Dm8uVyvOPF4Ym2gqRnhy9mBWvSfN2IENq/74YzZmd1n+Urmhb+CXGAIWkUB3A0W
-	 h779k0HcYwNe6gzKdmpkyycsigkDpnrTSoJto3llTJnONgNTyfO4ooBeYovoamJLQB
-	 TtTwQurivXmZxvvzLy9VH0j383LReV/4ijG2RGQTm6aEtZMlFm0aMfDZ3OgcSMSOPG
-	 CDphY3VzFunfA==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id E2163240047;
-	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id C43B2240045;
-	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id 8FD3E2B657;
-	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Date: Mon, 7 Dec 2026 09:48:38 +0100 (CET)
-Subject: [PATCH net v4 1/2] net/x25: re-check x25->neighbour after
- re-acquiring the socket lock
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQZa2WOu
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so20387295e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:49:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796633361; x=1797238161; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KzdEh0f/M61/92uxYI5maB5Wvg4rctSfzLCy1QUvNDQ=;
+        b=AQZa2WOuIf/oqMY+6zxIUtsfVOvV27u9gSJ0lN0QMDxDSkkx9u9JrqLPZ+8FWIobRo
+         LCIfUoBM8HBP7QafO4oeJ7/vK8xTThusnyadtb1rZ2vat3jZ/QwRGhAEMgwnCg/WIYsr
+         inGFGxRd60PkllVR2/Wst7Gtb6u6qNCpLZ42U1xK/6WENjjI1IK3pBli6XB4gHBkRk4m
+         lipMMbx3kIX7IBsp7zgOzbPcsS0NTyagLWM7/RfCY3Llk90z2uDwZdrbYhkoPZO2ur5R
+         yFSqQxMZGlsmHIWECWwxigTh5auuhBWXgcsC1F2Fgd3AigLJv366RUFvsyLDhXLPvkqz
+         uFtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633361; x=1797238161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KzdEh0f/M61/92uxYI5maB5Wvg4rctSfzLCy1QUvNDQ=;
+        b=Yc3fRQXt8pWUSIGEVxHKugBF63YaDdUoyjw426FCoVU3ZPMQ502uCJ2UY1zFdOdOnP
+         zqFWfxFePbuaz6giZA90ODzyxxN5BTQ+8X/6raGcd4+Y96mZqQBWo6JqxPbB747k6NiO
+         gxRF0p0z2ywYhFR2luodOetkJcrbBttJYdhuw0iPiiuePG+s5jyLXOSydOBPyQoJHHKI
+         7oQcIQzcF+KJcUYRNvjTwi5OHx7yXSH2wmp10ipnoZuhbcICSeZx3+U96P27l6wtxEmy
+         b2JesBbQti/ogD/aK2RoIrTY0um/vFEdRObulNjvXqgwLm66ynX1HOBKVbX4soTXlK1O
+         T2Bw==
+X-Forwarded-Encrypted: i=1; AL+hErHXSBAO4Wphb4Mr8rR4eUEUnoqdYwXqaURDqp1do+jygJDktNndLgrfZ6qIwcWrIT5uCV7R9Ka2okmb7FM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96xRiba5HMJNwac87prlmd9wqfi4EOlG1s/z1tRQa6LG291nwI
+	/W89GMzYW7ZYRlfxMWSlULKEbK4RyOVqmvuay8UmGICg0As8BD0sYory
+X-Gm-Gg: AZFdTZecPEIdQWw8yGwkvDQyI3yqKClkMxZg7mKW+Kb7PyGBKoJn9LsEqmZO7hGjqxu
+	Knn1P3lslYrKUxoQdKnyYD+Xo4fAIr2ccfuBX7PquPFc+g6J46H8IXwYRU6y6hGNHbwWcVErTFX
+	yld6hiijOkd1HXhLs0Qb2Lt2FLzEVZLrSxeMfPjunuhcoKjKhIFiGU/3aTnB84r9nd/BQ6n+OoB
+	XWqVgbu1oX1LdNk/F8/VjbWaehYF3Qj7MSksS9XxXWmzh3dBzNFyXPzGNypTqt/Jd/rkGQ9/DHx
+	Ou8+hl4FCS4ptsd4KXEp/qGxbCAkwc80qIRB/Y6PUlgZ6bTlmevM5flaE6OcUSHH9mqSz5pp7eb
+	rxDOxs4oVjSmXRnPeufc67GTMYrJmh8bQV/vi9Yrc7t45U4WvwZsiRXh3sPPIb6JJ7hJZAkyGpq
+	k4E/OmAov544/BjVNhvT9p95ZviYEmAibwzHWm1vY9BSLiKZZZvPrvXjxvULAjMV13v67dPmzIa
+	dYuRqEU9hnb/KSXkxacofHwdOiGUw+p2lc8/pHuozq4EZOpoZ50Xvkg5nl+yy1CYGs/eu1zSmu4
+	xm02QiyQKdORWzW6nACai9JUibKBs1w=
+X-Received: by 2002:a05:600c:3543:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bbeb8cdd0cmr211636515e9.14.1796633360800;
+        Mon, 07 Dec 2026 00:49:20 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac245sm247120985e9.13.2026.12.07.00.49.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:49:20 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/vkms: widen the packed pixel offset to size_t
+Date: Mon,  7 Dec 2026 09:49:14 +0100
+Message-ID: <20261207084914.8120-1-oaroraetimis@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,132 +101,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de>
-References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-In-Reply-To: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Lin Ma <linma@zju.edu.cn>,
-	Duoming Zhou <duoming@zju.edu.cn>,
-	Xiyu Yang <xiyuyang19@fudan.edu.cn>, Xin Tan <tanxin.ctf@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
-	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633324; l=3996;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=kNtturSVft/BDGJVmKrbNpD5/lSWvw9qiZ1VOKBCmRc=;
- b=2x4tBPEtJ7qhm+0682pzwCIzdn7elNzzPL3OH+S6j0jS5ZKFV/aztWD4PZhSppsuVbIYBu4Wt
- aSdYDv1JyPoAoBN+Jc3VrpEHbAnVwxdvBYmfRkVOQy4VmUc3lg/AVZQ
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate-ID: 151534::1796633326-327FA326-3F8C26D2/0/0
-X-purgate-type: clean
-X-purgate: clean
+Content-Transfer-Encoding: 8bit
 
-x25_sendmsg(), x25_output() and x25_recvmsg() release the socket lock
-while they wait for memory or data, and use x25->neighbour once they
-own the socket again. The call may have been cleared in the meantime:
-x25_disconnect() drops the neighbour reference and sets x25->neighbour
-to NULL, for example when a CLEAR REQUEST from the peer or a link
-failure is processed in softirq context while the socket is not owned.
+block_y * block_pitch can exceed INT_MAX: the core only rejects a
+framebuffer when height * pitch + offset exceeds UINT_MAX. A negative
+offset reads in front of the buffer and can leak it through writeback.
+Reaching it needs a framebuffer larger than 2 GiB.
 
-sock_alloc_send_skb() only notices this if the disconnect happened
-before its error checks. A disconnect during the allocation, or before
-lock_sock() returns, leads to a NULL pointer dereference when
-x25_sendmsg() builds the packet header or in the fragmentation loop of
-x25_output(). In x25_recvmsg(), x25_disconnect() leaves x25->condition
-alone, so if the receiver was busy, x25_check_rbuf() sends an RR
-through x25_write_internal(), which dereferences x25->neighbour too.
+Keep the block pitch and the offset in size_t.
 
-Re-check x25->neighbour after lock_sock(): fail with -ENOTCONN in
-x25_sendmsg() and x25_output(), and skip x25_check_rbuf() in
-x25_recvmsg(), which still returns the data it has dequeued. Fragments
-already queued by x25_output() have been purged by x25_disconnect() at
-that point.
-
-The x25_sendmsg() and x25_output() cases were also pointed out by the
-netdev AI review of an earlier version of the x25_kill_by_neigh() fix.
-Krystian Kaniewski found the x25_recvmsg() case by code inspection and
-reproduced all three in QEMU without modifying the kernel: a second
-thread owns the socket, stalled in a userfaultfd copy, while sendmsg()
-or recvmsg() waits with the lock dropped, and a CLEAR REQUEST from the
-peer goes to the backlog. Without this patch, KASAN reports a NULL
-pointer dereference in x25_sendmsg(), in x25_output() or, called from
-x25_check_rbuf(), in x25_write_internal(). With it, send() fails with
-ENOTCONN and recv() returns the data.
-
-Fixes: 4becb7ee5b3d ("net/x25: Fix x25_neigh refcnt leak when x25 disconnect")
-Reported-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Closes: https://lore.kernel.org/all/02419845-bab8-4e36-9a98-6830761da1b9@gmail.com/
-Link: https://lore.kernel.org/all/179121364205.434549.10310203820251738113@kernel.org/
-Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Tested-by: Shuai Liu <847807867@qq.com>
-Reviewed-by: Shuai Liu <847807867@qq.com>
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- net/x25/af_x25.c  | 10 +++++++++-
- net/x25/x25_out.c |  6 ++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/vkms/vkms_formats.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index 802688d5ad5687850764d0b779c72f039097b3d5..98febf1aa3898711b28d9c624520314a89bfc7cc 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -1174,6 +1174,12 @@ static int x25_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	lock_sock(sk);
- 	if (!skb)
- 		goto out;
-+
-+	/* The call may have been cleared while the socket was unlocked */
-+	rc = -ENOTCONN;
-+	if (!x25->neighbour)
-+		goto out_kfree_skb;
-+
- 	X25_SKB_CB(skb)->flags = msg->msg_flags;
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+index 6f3ade34fad4..72aeed28bb11 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.c
++++ b/drivers/gpu/drm/vkms/vkms_formats.c
+@@ -32,7 +32,7 @@
+  * With this function, the caller just have to extract the correct pixel from the block.
+  */
+ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
+-				 int plane_index, int *offset, int *rem_x, int *rem_y)
++				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
+ {
+ 	struct drm_framebuffer *fb = frame_info->fb;
+ 	const struct drm_format_info *format = frame_info->fb->format;
+@@ -45,13 +45,13 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
  
- 	skb_reserve(skb, X25_MAX_L2_LEN + X25_EXT_MIN_LEN);
-@@ -1359,7 +1365,9 @@ static int x25_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 		msg->msg_namelen = sizeof(*sx25);
- 	}
+ 	int block_x = x / drm_format_info_block_width(format, plane_index);
+ 	int block_y = y / drm_format_info_block_height(format, plane_index);
+-	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
+-										  plane_index);
++	size_t block_pitch = (size_t)fb->pitches[plane_index] *
++			     drm_format_info_block_height(format, plane_index);
+ 	*rem_x = x % drm_format_info_block_width(format, plane_index);
+ 	*rem_y = y % drm_format_info_block_height(format, plane_index);
+ 	*offset = fb->offsets[plane_index] +
+-		  block_y * block_pitch +
+-		  block_x * format->char_per_block[plane_index];
++		  (size_t)block_y * block_pitch +
++		  (size_t)block_x * format->char_per_block[plane_index];
+ }
  
--	x25_check_rbuf(sk);
-+	/* The call may have been cleared while the socket was unlocked */
-+	if (x25->neighbour)
-+		x25_check_rbuf(sk);
- 	rc = copied;
- out_free_dgram:
- 	skb_free_datagram(sk, skb);
-diff --git a/net/x25/x25_out.c b/net/x25/x25_out.c
-index f8922b0e23a4f17c1f5f74aa24806a35325e92dd..d237e1bf28f00526868e3bce2e39397773518442 100644
---- a/net/x25/x25_out.c
-+++ b/net/x25/x25_out.c
-@@ -78,6 +78,12 @@ int x25_output(struct sock *sk, struct sk_buff *skb)
- 				return err;
- 			}
+ /**
+@@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
+ 			       int x, int y, int plane_index, u8 **addr, int *rem_x,
+ 			       int *rem_y)
+ {
+-	int offset;
++	size_t offset;
  
-+			/* The call may have been cleared while unlocked */
-+			if (!x25->neighbour) {
-+				kfree_skb(skbn);
-+				return -ENOTCONN;
-+			}
-+
- 			skb_reserve(skbn, frontlen);
+ 	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
+ 	*addr = (u8 *)frame_info->map[0].vaddr + offset;
+@@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+ static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
+ 				   int x, int y, int plane_index, u8 **addr)
+ {
+-	int offset, rem_x, rem_y;
++	size_t offset;
++	int rem_x, rem_y;
  
- 			len = max_len > skb->len ? skb->len : max_len;
-
+ 	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
+ 					      plane_index) != 1,
 -- 
-2.47.3
+2.56.1
 
