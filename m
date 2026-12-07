@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=154.81.10.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641315;
-	b=CxH7ZnuqvJA3GUi09fLd5OkWMDR9AQ1v31g2dOch8RQygOL7FTx1wao8EMpGsLjkPZlU
-	 IR7H+V+6kpEKHg9PIRKIM36Kmtp7gXmNoO4GIUtyFXuiD7rsyIxL160++Kfmj1JHM/+2Z
-	 /E/U87KjjlMTIiJUcKPWabSHQOnsOfznLbQSSST4aN9pAkXQkV8+0ft3F0BIEzo/ncdAL
-	 YbpHuq0viruc8MLcL0TF2cNgTXzDLnG1OYbfPqN0/hLkekDjP5g3y8jdAydjVi3YeXlV0
-	 zn7eWYEwYYb8SiMMyKJ1tuG0pJS31Zvl+k3nAaGyI2jCmkefgHL0J9qOOuw2tQb65cw==
+	t=1796641316;
+	b=BdMBcuPKh/zonk/o7YfIwa48YNaJXExJG9r+H5+Fh3bq1ftM14oabgX7I0R6l+NpLDzt
+	 PstSXpTfR2g5GIb8mIKY26wORatG15rBupOMkUr9f0zsuZyLl+/cv9xVK4Q2WHQAEYU4s
+	 fuhKo+ORsEUyFTmymRHBEzhKR8kTUqoNfkWUqcZ6Zp6KxWcgq+W60DqQc5sToEd/ZberI
+	 vVugRMtJHBjy5J7LUKadtg/8/WkysBmoY3+X2Kuiy6v796+LdIiEJ5ms8a6kI9qUXLwre
+	 nO+5Q1iN6IENDP332BLKtCN4MBLKjI4WO+xOjeMJZwizn4FMNLAj/t9EWDp5nblCShQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641316;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=Gg3kdOGzr2Dkez0kgLvTIRKpiERPEnIRxqHy1nCckXw=;
-	b=oEw8aDaer43RFpVsO3PvzeNBoHSyevdAaayPl56pRDm1FswJPf9z4jR3rFsqxxxSLDLE
-	 tF6T2EYBafFW/G62pJqnzdkirBJ1zA4skJDg7U6kwZlfhRduIH7Su0uApM7/8XmP62BJx
-	 KNwGJyqiSDWuPfcDaxxH4fiZToekG26vVNOUGzIyxMQzr7SypqJKm1Gs10W0/s87QR4gy
-	 zIV+tuPUFDr0vVt/H3OcxZmsOwdk0QlPLVFt2ZFF4Sz+yxQhiFgGuQwpM5z3WhkS+PzVQ
-	 0CvcVfZtS87I5G01xWu+VK3t6ZHIiSK2+aiRvhI+kjXU34I+eNYy+etJSfOoEGSpy/g==
+	bh=a2vsnJaOT2jFPuNhX+TIeq413D8xy3nuSm7tB3KC3tk=;
+	b=BWiGDSxzLFIugQLmBNm9Fy1zyVbbCBjBNtp8Rn/wUzIxpppjiHp4sudGcz4ak8tlFRwC
+	 /VL+KkCyZtTKui8CgPFxgxYlZZb4Xem03W9xNgF4aeSgc3BQN5hLvYYmQQhwZKeu/gqcP
+	 fD5plXqmtYuNIVWBGLT9mO3+XdRJ22BAQDwR2dkmGsP6eRwKlkake6qmlgMqB/d2YjRHL
+	 ZLzQs1Rk1McumGdAGXFMQ4JIajqIXSd1eI17Ql1jSaE+XJXknfRqvIrgMGTJcJiU1h6Th
+	 Nnw8/CmnLd3iEWS23+q5XfT1zaCR9QAm6cRFkNnnhRMMYeWm7CsPLsliSN4dloxtoHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="FuE4aE/z";
-	arc=none smtp.remote-ip=156.224.83.213
-Received: from mail-m83213.xmail.ntesmail.com (mail-m83213.xmail.ntesmail.com [156.224.83.213])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XLmUD8Fb;
+	arc=none smtp.remote-ip=154.81.10.96
+Received: from mail-m1096.netease.com (mail-m1096.netease.com [154.81.10.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5460B606A69A;
-	Mon,  7 Dec 2026 11:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5460B606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2FB606A6A9;
+	Mon,  7 Dec 2026 11:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C2FB606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=FuE4aE/z
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XLmUD8Fb
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700070f1d;
-	Mon, 7 Dec 2026 19:01:44 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70006f031;
+	Mon, 7 Dec 2026 19:01:45 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Robert Foss <rfoss@kernel.org>,
@@ -66,9 +66,9 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v9 12/21] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-Date: Mon,  7 Dec 2026 19:01:03 +0800
-Message-Id: <20261207110112.2487420-13-damon.ding@rock-chips.com>
+Subject: [PATCH v9 13/21] drm/bridge: analogix_dp: Skip native HPD interrupt ops for GPIO HPD
+Date: Mon,  7 Dec 2026 19:01:04 +0800
+Message-Id: <20261207110112.2487420-14-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207110112.2487420-1-damon.ding@rock-chips.com>
 References: <20261207110112.2487420-1-damon.ding@rock-chips.com>
@@ -82,29 +82,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2502ab08503a8kunm797fa635245f24
+X-HM-Tid: 0aa2502ab58b03a8kunm797fa635245f2c
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTR1NVk1MGEtNHUIdGUgfHlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTU0ZVk5PTUseTEIaSUlPS1YVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=FuE4aE/zVgwqCY8p8EtYCrFNw1PSO6RnWWdZbAW8CmhxsZfI+qZAmt5aaC0A4tujgs3FvhPOCvU9B8FoP9q+uopWEia7Sar5J06Zwn4H9Snqtk/kWKUbJUCcZzlbI1lAM1XofjvqOZDJpUD+cKbUeUTMXQeA8ceBcwT08S4k6FQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Gg3kdOGzr2Dkez0kgLvTIRKpiERPEnIRxqHy1nCckXw=;
+	b=XLmUD8Fb3Z8FI0F0B2BVnJ38+CRd0oL/aysA5UbtWA+mdX904Ku3dLigR3kQuic0HpSkiNVvKgT5Xr8sUUhpt4mYvt+2YfR5sLJX/SYwFLbbxcCy+H25E4SN1VbkENkSYpsEV2az6z5mGsfVH5bn7YPTYFewY0twEW/rt4e7IVU=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=a2vsnJaOT2jFPuNhX+TIeq413D8xy3nuSm7tB3KC3tk=;
 	h=date:mime-version:subject:message-id:from;
 
-The Analogix DP controller provides two sets of interrupt sources for
-hotplug detection: HOTPLUG_CHG for any HPD level change, and the
-PLUG/HPD_LOST pair for connect/disconnect transitions respectively.
+GPIO HPD does not rely on DP controller internal native HPD interrupts.
+Skip native HPD register manipulations to avoid irrelevant operations.
 
-On Rockchip platforms, configure the HPD deglitch filter and use
-HOTPLUG_CHG interrupt for hotplug detection. Other platforms retain the
-original PLUG + HPD_LOST scheme with unchanged deglitch values.
-
-Move the HPD deglitch configuration into analogix_dp_reset() so that
-platform-specific values are set alongside the existing register
-defaults in a single location. Update the threaded IRQ handler to check
-the corresponding interrupt flag based on platform type.
+Move the hpd_gpiod guard to its caller so the helper operates purely on
+the given bitmask, and mute all native HPD interrupts for GPIO mode.
 
 Tested-by: Heiko Stuebner <heiko@sntech.de>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
@@ -113,12 +106,12 @@ Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 ---
 
 Changes in v2:
-- Move ANALOGIX_DP_HPD_DEGLITCH_L/ANALOGIX_DP_HPD_DEGLITCH_H configs to
-  analogix_dp_reset().
+- Adapt to the newly added IRQF_ONESHOT related commit and expand the
+  commit msg.
 
 Changes in v3:
-- Modify the commit msg.
-- Replace macro HPD_IRQ with HPD_IRQ_ALL.
+- Reorganize the branch layout for hpd_gpiod check.
+- Simplify the commit msg.
 
 Changes in v4:
 - Add Tested-by tag.
@@ -126,75 +119,48 @@ Changes in v4:
 Changes in v6:
 - Add Tested-by tag.
 ---
- .../drm/bridge/analogix/analogix_dp_core.c    |  9 ++++++--
- .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 22 ++++++++++++++++---
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 +-
+ drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c  | 7 ++++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 44ccdf496bac..f2ffa30e335f 100644
+index f2ffa30e335f..af855f33cf6f 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -717,13 +717,18 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
- {
- 	struct analogix_dp_device *dp = arg;
- 	u32 irq_type;
-+	bool hpd_detected;
+@@ -720,7 +720,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
+ 	bool hpd_detected;
  
  	irq_type = analogix_dp_get_irq_type(dp);
- 	if (irq_type)
+-	if (irq_type)
++	if (!dp->hpd_gpiod && irq_type)
  		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
  
--	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
--	    irq_type & DP_IRQ_TYPE_HP_CABLE_OUT) {
-+	if (!dp->hpd_gpiod && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-+		hpd_detected = irq_type & DP_IRQ_TYPE_HP_CHANGE;
-+	else
-+		hpd_detected = (irq_type & DP_IRQ_TYPE_HP_CABLE_IN) ||
-+			       (irq_type & DP_IRQ_TYPE_HP_CABLE_OUT);
-+	if (hpd_detected) {
- 		dev_dbg(dp->dev, "Detected cable status changed!\n");
- 		if (dp->drm_dev)
- 			drm_helper_hpd_irq_event(dp->drm_dev);
+ 	if (!dp->hpd_gpiod && analogix_dp_is_rockchip(dp->plat_data->dev_type))
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-index 3aea594373e2..3b7847c2581a 100644
+index 3b7847c2581a..2faeaa835397 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-@@ -160,8 +160,13 @@ void analogix_dp_reset(struct analogix_dp_device *dp)
- 	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
- 	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
- 
--	writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
--	writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-+	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
-+		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-+		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-+	} else {
-+		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-+		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-+	}
- 
- 	writel(0x10, dp->reg_base + ANALOGIX_DP_LINK_DEBUG_CTL);
- 
-@@ -188,7 +193,18 @@ void analogix_dp_config_interrupt(struct analogix_dp_device *dp)
+@@ -193,6 +193,11 @@ void analogix_dp_config_interrupt(struct analogix_dp_device *dp)
  	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_2);
  	writel(0, dp->reg_base + ANALOGIX_DP_COMMON_INT_MASK_3);
  
--	analogix_dp_unmute_hpd_interrupt(dp, HPD_IRQ_ALL);
-+	/*
-+	 * Either HOTPLUG_CHG interrupt or PLUG + HPD_LOST interrupt
-+	 * pair can be used to implement hotplug detection.
-+	 *
-+	 * On Rockchip platforms, configuring HPD deglitch to 2ms and
-+	 * using HOTPLUG_CHG interrupt for hotplug detection is proven
-+	 * as a better solution via engineering verification.
-+	 */
-+	if (analogix_dp_is_rockchip(dp->plat_data->dev_type))
-+		analogix_dp_unmute_hpd_interrupt(dp, DP_IRQ_TYPE_HP_CHANGE);
-+	else
-+		analogix_dp_unmute_hpd_interrupt(dp, HPD_IRQ_ALL);
- }
++	if (dp->hpd_gpiod) {
++		analogix_dp_mute_hpd_interrupt(dp, HPD_IRQ_ALL);
++		return;
++	}
++
+ 	/*
+ 	 * Either HOTPLUG_CHG interrupt or PLUG + HPD_LOST interrupt
+ 	 * pair can be used to implement hotplug detection.
+@@ -415,7 +420,7 @@ void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp, u32 irq
+ {
+ 	u32 reg;
  
- /*
+-	if (dp->hpd_gpiod || !irq_type)
++	if (!irq_type)
+ 		return;
+ 
+ 	reg = analogix_dp_irq_type_to_common_int_sta4(irq_type);
 -- 
 2.34.1
 
