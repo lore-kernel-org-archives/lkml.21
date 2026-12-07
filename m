@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628400;
-	b=e0tJTW1XnfXQVY9rbzeLrv19NfImhcZbSy7tNlf6HsYv3dfTABcBt0VtYESSXOOy6IsC
-	 LFAJlVSbuxfMKDwrut3x4XZr0p52rFKMDCM0pcu9+Drt+1SVV6xLWVHinp0Ps/xVyQa3P
-	 4pUHGIBLSR0j29NgE4OAFG4GcJJcZ5lWVR+SkECVdcR2c3vlrr6OShSWvqseUV0KDloSG
-	 ADzYIEL7ZYxx/CvU22Ifa1OwdUuVqp4sFeX3AIoNAZiy+e+SPZOcgkLuhTcJsXhRWBjgo
-	 mSU8FHdGGXVQW1reUgQ5/SUoH5HLPlt1c2FsbRJzSP2M1DovT9faaHLat2IIS+vY1gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628400;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CYfJDrxKW3MmxfZeU+FZdD9QGh5wmBs68Vms4QFg6VQ=;
-	b=A2a0YwHH6HLGJET9JsaJdD8/ony0ANNLQ9L/KgdYiFR6c/op4xA8ngo0Dc3Up+3HvK2k
-	 W51vk0TPLmmEwnZ8pDPIynIGnWzS53QbMLgyPHhI1JQhJhTIqDwwGZ0tv6gKRjRTSag0V
-	 BmHw/O7O6lcJo7COeFh/aVk5oYXi6VvFA7adxuRUUVopmlAAS4ExsLLxxJbwGDeY+p99n
-	 t/tGGwjNdJI8JeIGMiH2wqOmK2m7fjSnbntUWk+qoJ7fcTliJZnR0r6nc7d6DHMz1Ld4X
-	 4TERbjbMT7Vu5jin2qjBYiYz3sy07zXcmGxSeN004gbcxOvpjAo4BQ6TyCq5XZRH/GQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGR1m1gn;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796628412;
+	b=D+kxh8jYQ1w00dudOvbU6VbZ765BKLH+jfM2XGYfktmInOhBcoCZuITd0FlrBl518Owu
+	 8VtIsVhbSooc87EOTPXx0UZ6caZo35OqezdlmryL+r/iPAYxgE1MAOoMy/UShBwWRVOCS
+	 OAQWXOk0NCKcK7+QHXUA1o8dIiJrm5JbEDy+QRotUopKgeEyNNhT81ru02TL67WQALC8x
+	 LmbhnBazyaGmM9rfK6n3ZT/0v8/J3v8lvYw9sAvB4vK4b+hPWXFrs9Z2kcziJ0CjMZvm0
+	 w2y7LHd7lvjpXe2reL7FaLKO90rmVIVSsPcjuD6hQY5cwfxfMJf9H4ibi+ro7dTmkJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628412;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=1BKVkiXVGpxc4hqAOOSxEDJt8jw+MIf1fzPQq0Fwbec=;
+	b=cC4rnXW8crOs/qH5HJSOKJTIoBk5IjuOsDSUpLu+FTpDv1lEv4Y+p356TodhUT2x0ITU
+	 hU85qh2YpZcPP0UmOQVB/6AlFaI+SPGOcUejFW+wjWRblNsZVlxs3Rz6JZ8z99VIcJgXv
+	 0rnBw3GY7xj8BR7YMRlbnOYeHP4u073YnjGBa6iSyQhdfVtzOWdkGCx25pCh2hKIhSKEX
+	 qxdGklBFiX0+01Ebw0JkrOJBeL80ThfL0JzCnCFmTfMxb1/gpYbaasqhg6Pt4lzKOneKy
+	 rGPjH9nALEH3NdqpGFVY7jx7b+sU/HfohibJW5IZIya7D0hNo/u+0mqsO4DSz+gO9wA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=JWqpX2Kj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6260D606A338;
-	Mon,  7 Dec 2026 07:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6260D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DEA5606A31D;
+	Mon,  7 Dec 2026 07:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DEA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGR1m1gn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796628401; x=1828164401;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CYfJDrxKW3MmxfZeU+FZdD9QGh5wmBs68Vms4QFg6VQ=;
-  b=YGR1m1gn5RtIeFNJnahYa9BGtfInw92FYbF2CYCgAPsJz44p0Ggpu3hP
-   g0ZzPEzBSOaCyZAtY5jiVSHfrsP5fLG4vOmBoX2Zwgy6IwYVInkPA8cF0
-   5VPb/qHTSR57HVWDtBCMlkvLcmYecvIAmnR0+opFj2sMatxo60sWdML/D
-   pOd6UR4C51u5k72rZQH1Tze5GQtMKJQm8C6NCrFbbn+ENr1nglc6KmBwQ
-   DRw4Ymhlk01D20kcWRlMLcjEqhvgDrUMKC5mt0tdPSZE1SV2NQk+aqzr3
-   QAeEva7rVRNbelYAGrRX/FdG10Oa5jaFk+rULP2DoDvTNEzrXwl+KWjgI
-   A==;
-X-CSE-ConnectionGUID: KFc4yyTER/edJN60K22jMQ==
-X-CSE-MsgGUID: E6pJZlPgQmeiFBhkWeMvhg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5418255"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5418255"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:26:40 -0800
-X-CSE-ConnectionGUID: LCQz8iSYTZCoUGFFlLgz9A==
-X-CSE-MsgGUID: kAV/6wXxT12B/QbD2d3NZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15098595"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa009.jf.intel.com with ESMTP; 06 Dec 2026 23:26:37 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id ACC9998; Mon, 07 Dec 2026 08:26:36 +0100 (CET)
-Date: Mon, 7 Dec 2026 08:26:36 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Sanath S <sanath.s@amd.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] thunderbolt: Always generate the USB4 host router UUID
-Message-ID: <20261207072636.GN953667@black.igk.intel.com>
-References: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=JWqpX2Kj
+ARC-Seal: i=1; a=rsa-sha256; t=1796628396; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=c7E7qHDjO/WqsRstn29r+3aj36una0HlIaBZga8HNAsd0ndu/47Tv8sGY1iH4iQiN+UA4MYz9rnP+udWWdgcCVcBdcrU7/HCj3qPmtOrU/39CZIbRTD+Lr5v/K5zZcBZChJNJWUHiaoA5kAEy9kVkhSd1QEMLxrFgA3Oj9PtjMc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796628396; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1BKVkiXVGpxc4hqAOOSxEDJt8jw+MIf1fzPQq0Fwbec=; 
+	b=FVOUxyIi7c1mPYMfC/gqBS0t1ly8SEeTx1oaF0o8mBAC0Ph3Dqf1pyj9TLKj27cYb77E+Pr1g1yTQJZnf+9RkkGsB+STJSxoofLn52zlzEFOxVphuN1h4QFRQIZFnU9o8YZhMUuCRLSUHX6K9s/xgN5V7aCw3RW0pDVJyOdm36M=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=JWqpX2Kj9TXXCndLKp2Eb0iV6nnYyQili2BvOlgArMJXr9fntIDm0hWyCNNJ0sMF5XTnIpmBZQz2H/CcZBbU/vgMWkSzmV4//pXXsVlkojamPaPu1hchnNnUXrNqW3seu7iwuyaYXjeTYCIE2WOAT1taN24x6TJ2dDWTvwzf9q+OFg7NynaEqp7D6riZF/tvRFCjyWeKnDcin2WEfuYjUQDLNPiU1PiJYZQWm9kmya4731lc5hkW6SeeZTssiQ2O+Vxq3XBZ2KTjxvkclFrxvEOgsHMnkLlL4Y58S8VlK72mSgS3/NPSb5VF/mEgJemD605GIceOUyxTL9NEOaUG5g==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=1BKVkiXVGpxc4hqAOOSxEDJt8jw+MIf1fzPQq0Fwbec=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796628392913467.41235263305657;
+	Sun, 6 Dec 2026 23:26:32 -0800 (PST)
+Message-ID: <0d23a9f9a0cedbfce9f774c6db5517df3a83cdf8.camel@icenowy.me>
+Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for other
+ mboxes
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei
+	 <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
+	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	 <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
+Date: Mon, 07 Dec 2026 15:26:28 +0800
+In-Reply-To: <21ba2ae5-743a-40c0-b047-e3e6189c9dfb@kernel.org>
+References: 
+	<20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
+	 <179662345195.586375.8520878504877754859.b4-reply@b4>
+	 <80d760386363bd5b68519484e9542538807b297b.camel@icenowy.me>
+	 <21ba2ae5-743a-40c0-b047-e3e6189c9dfb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,108 +77,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
+X-ZohoMailClient: External
 
-Hi Mario,
+=E5=9C=A8 2026-12-07=E4=B8=80=E7=9A=84 08:24 +0100=EF=BC=8CKrzysztof Kozlow=
+ski=E5=86=99=E9=81=93=EF=BC=9A
+> On 07/12/2026 08:21, Icenowy Zheng wrote:
+> > =E5=9C=A8 2026-12-07=E4=B8=80=E7=9A=84 07:04 +0100=EF=BC=8CKrzysztof Ko=
+zlowski=E5=86=99=E9=81=93=EF=BC=9A
+> > > On 2026-12-04 17:32 +0800, Icenowy Zheng wrote:
+> > > > The TH1520 mailbox has a weird design: for the Nth mailbox, the ove=
+rall
+> > > > interrupt control registers is in the Nth 4K page, and the other 4K
+> > > > pages are 3 individual channels, so mailboxes with different ID beh=
+ave
+> > > > differently.
+> > > >=20
+> > > > As the user manual assigned names for all individual mailboxes, add
+> > > > compatible strings for the previously unsupported mailbox with thei=
+r
+> > > > name at the end of the compatible string. The currently supported f=
+irst
+> > > > mailbox, called C910T, has its compatible string kept unchanged for
+> > > > compatibility.
+> > > >=20
+> > > > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> > > > ---
+> > > >  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml |=
+ 6 +++++-
+> > > >  1 file changed, 5 insertions(+), 1 deletion(-)
+> > > >=20
+> > > > diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520=
+-mbox.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.ya=
+ml
+> > > > index 0971fb97896ef..2d548abe8fd6f 100644
+> > > > --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.y=
+aml
+> > > > +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.y=
+aml
+> > > > @@ -17,7 +17,11 @@ maintainers:
+> > > > =20
+> > > >  properties:
+> > > >    compatible:
+> > > > -    const: thead,th1520-mbox
+> > > > +    enum:
+> > > > +      - thead,th1520-mbox # C910T
+> > > > +      - thead,th1520-mbox-e902
+> > > > +      - thead,th1520-mbox-c906
+> > > > +      - thead,th1520-mbox-c910r
+> > >=20
+> > > Missing users, so this patch is redundant/pointless. See also
+> > > requirements mentioned in submitting patches in DT.
+> >=20
+> > BTW I see nothing requiring a mainlined user when submitting DT binding=
+s,
+> > at least in Documentation/devicetree/bindings/submitting-patches.rst .
+>=20
+> Hm? There is exact paragraph - point 8.
 
-On Fri, Dec 04, 2026 at 03:01:22PM -0600, Mario Limonciello wrote:
-> The software connection manager derives the UUID of a USB4 host router
-> from its UID with the upper two words filled with ones to match what
-> ICM does. The USB4 spec however requires the Domain UUID used in
-> inter-domain communication to be generated according to ISO/IEC 9834-8,
-> and the host router UID is not guaranteed to be unique either.
-> 
-> If the IDs are not unique then when two of these hosts are connected
-> together each side sees its own UUID in the inter-domain UUID response,
-> treats the link as a loop and never bonds the lanes, which caps the
-> host-to-host link at a single lane.
-> 
-> Always generate a random UUID for USB4 host routers instead. ICM never
-> manages USB4 host routers so the ICM compatibility argument does not
-> apply to them. Device routers and non-USB4 host routers (including
-> those managed by ICM) keep their existing UUID so their unique_id stays
-> stable across boots and matches what ICM reports.
-> 
-> As a side effect the host router unique_id in sysfs and the MAC address
-> generated by thunderbolt-net (derived from the local Domain UUID) now
-> change every time a USB4 domain is probed. Update the ABI documentation
-> accordingly.
-> 
-> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> ---
-> Changes in v2:
-> - Only randomize the UUID of USB4 host routers. ICM-managed and other
->   non-USB4 host routers keep their existing UUID (Sashiko)
-> - Document in the sysfs ABI that the USB4 host router unique_id is
->   random and changes every time the domain is probed (Sashiko)
-> - Note in the commit message that the thunderbolt-net MAC address of
->   USB4 hosts now changes on every probe
-> - Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
-> ---
->  Documentation/ABI/testing/sysfs-bus-thunderbolt |  4 ++++
->  drivers/thunderbolt/switch.c                    | 21 +++++++++++++++++----
->  2 files changed, 21 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> index 4c954cb6b5e41..f0f7302613267 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> +++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-> @@ -192,6 +192,10 @@ Description:	This attribute contains unique_id string of this device.
->  		newer hardware) or based on UID from the device DROM.
->  		Can be used to uniquely identify particular device.
->  
-> +		For USB4 host routers this is a randomly generated
-> +		Domain UUID as required by the USB4 specification and
-> +		it changes every time the domain is probed.
-> +
->  What:		/sys/bus/thunderbolt/devices/.../nvm_version
->  Date:		Sep 2017
->  KernelVersion:	4.13
-> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-> index 8899fea713ac2..a693cf123e71b 100644
-> --- a/drivers/thunderbolt/switch.c
-> +++ b/drivers/thunderbolt/switch.c
-> @@ -2873,10 +2873,23 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
->  		return 0;
->  
->  	if (tb_switch_is_usb4(sw)) {
-> -		ret = usb4_switch_read_uid(sw, &sw->uid);
-> -		if (ret)
-> -			return ret;
-> -		uid = true;
-> +		if (!tb_route(sw)) {
-> +			/*
-> +			 * USB4 spec requires the Domain UUID to be
-> +			 * generated according to ISO/IEC 9834-8 so never
-> +			 * derive it from the host router UID.
+Well, "thead,th1520-mbox" is matched by drivers/mailbox/mailbox-th1520.c .
 
-Can you trim the rest of the LLM generated flood? ;-)
+I'm documenting other mailboxes that is practically incompatible with this
+one in this patch.
 
-Otherwise this looks reasonable to me.
+Thanks,
+Icenowy
 
->			 * The UID is
-> +			 * not guaranteed to be unique either (it can be
-> +			 * left unprogrammed) and if two hosts end up with
-> +			 * the same UUID the inter-domain link is mistaken
-> +			 * for a loop and lanes are never bonded.
-> +			 */
-> +			generate_random_uuid((u8 *)uuid);
-> +		} else {
-> +			ret = usb4_switch_read_uid(sw, &sw->uid);
-> +			if (ret)
-> +				return ret;
-> +			uid = true;
-> +		}
->  	} else {
->  		/*
->  		 * The newer controllers include fused UUID as part of
-> 
-> ---
-> base-commit: b8a56745a38d34f9db9723f7d0ef8ab10c0eabc5
-> change-id: 20261203-thunderbolt-fb97fb283a60
-> 
+>=20
 > Best regards,
-> --  
-> Mario Limonciello <mario.limonciello@amd.com>
+> Krzysztof
