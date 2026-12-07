@@ -1,56 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652933;
-	b=khgaf2MHHlvB7V7i50gvtE1X1bnxyQxb/8vdlsctQwUjLe7gapeT1mEszus511ONHC2v
-	 cCoWPQC60tXEo0XUICiRqrs08MF7b5qyOGy7YHTzYT19LgUPUx21N4mIFd6RlWlt5e9cF
-	 rpFy8XSYBi41W1/RAvdJZqtTkulIe50Cd0qfxNJbef2clsJUPfyJLJL16Pa0iuKGi3xR5
-	 h8H0x3ks0u0IGT85rxCxObT60uXmF42bKF2GrzTti4y4QrIKf90vahP5oITqlbuO9GtkI
-	 RXVc2aw4iOS+NzA1Tb57FoI2Rg47t2PPJM2ZDiAR2SJWv6Msi6HnHQ8UvoiylP+2jVg==
+	t=1796652951;
+	b=IHEeyg1C4o0y4cawjeJwpxlKSspgSq8UHHwtTjJu2+2DMCsGqCAw3ptXvQ0TehElHwbb
+	 oNUBZbvnuCcA1Yam4OkIrjiBGaGQLHkHAhN98ZcooGACAjgnPv3l8j5o28aeU9T10aGwZ
+	 4MQW553F/vWjf+qdMQ0ZMz8oV1i0bD14KV7qbFztLzTZESQEw7qsuUCFBhrypVIRElcz1
+	 tjiSrKjTaS/yHIAbG724cAmOwHC6vsiGKh6qo2NuDGeT2MaxLiD4c7dyU3DGKA1fvmh6U
+	 YPz3uwDBJNdb2XZ/RkwoIQEBfQKqWwpIJdgHvNj8ruFlR7eE0vawO6Eh0ZOYTGiOJAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652933;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kA6Od0fHvOvyidtifsmn+KHLL+dDPlSB+txp3KZIOzE=;
-	b=UyJS/OlfK5Nyy5K+4c/7cJtJ8pBkRne6gLx9SQEbmPJICplmmHtL+Kme1ukGlcs+3xG8
-	 BT6y+VN1sTGeRcROG2CZoYOB/h1v8zF0Ct7j3kwLmMiqC0B96n+KNKVIMLM91vCK92tYO
-	 v0T/YBEZkoIvpShSsgTJrIC8vmDQN0HhNBp94OvPLZ64AmP1lIrNU8/fNXz9fH0JIeu1x
-	 F2auvtCYZGdBxZ/eW0nzpCeJlLXezYspeO6ndDdYqqA+/G9xMLPEiyRHgO5F+OjMKQsVl
-	 hGIYbtbY6iKvFCrdghMjiCNAUCa4jYNBTZFmDtTDd8h6drVKImGDMBOpgVXYQNVj9tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652951;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zNszuDuhuVUtkRAQ54wE71CFHs4DJq3W7GogNq0BgWo=;
+	b=43ZbmYjSp8pWFJqbQTJv6kvbc9CdIS4ih5bkfiYfokqHoMYBRqTdapXREfAyrhN507Ie
+	 ksfv/RvcnhjJpwyPkaG1vBei1NRC+hrvws59EOnNm5PE9upILs239ywnC4wleutVGGBfH
+	 1K7aIWbYbnca8n9r6ud/g6u9zWz6PBpkyeb1zEWWtsvMgpr3nDipRBymU4Sa1Zei060+i
+	 z/3HM5Z5GKFaAa49Y08qxhyfNmn5YzIYINCfwVrVsmP0ARwd8lerxmImtIJ9Ca/K4JpW5
+	 m1pog4SGv4gJStNukxstKIv6fDVNZVta6j8tXa9jDRpgPgCIfij7o44LP16JDv1uvNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBqO58v2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=eastwillow.dev;
+	spf=pass smtp.mailfrom=eastwillow.dev;
+	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=TcX01Lcs;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rzgxQPj4;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5E7606A32D;
-	Mon,  7 Dec 2026 14:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C90606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C90606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBqO58v2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2811F1F0093B;
-	Mon,  7 Dec 2026 14:15:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796652932;
-	bh=kA6Od0fHvOvyidtifsmn+KHLL+dDPlSB+txp3KZIOzE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LBqO58v2xn8pWiVMkFGnwf4Hkj1SYUf9UGHhJG3HUM8KmEYzcpaQv366wfD7RFal6
-	 pX17ZeOfrl8W8GsWCx47iikmxMwt/Q9TxQ8pgqXI5gIdY7L+3c+kTpwsv6ZD4cxrzl
-	 Py6Fk2MEVE++7SriH3jQtneoOoolLsEWCTiQ6YXM=
-Date: Mon, 7 Dec 2026 23:15:30 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: au.dang.jx@renesas.com, biju.das.jz@bp.renesas.com,
-	geert+renesas@glider.be, jirislaby@kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, stable@vger.kernel.org,
-	thierry.bultel.yh@bp.renesas.com, wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v3 0/4] Fix transmit handling on SCI/RSCI ports
-Message-ID: <2026120712-strobe-silent-ce53@gregkh>
-References: <20261026-g2ul_sci-v3-0-b3097163edd5@bp.renesas.com>
- <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
- <2026120723-womanless-preorder-da29@gregkh>
- <5b18d542-2fe1-4f8b-a38d-5af86993164a@renesas.com>
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=TcX01Lcs;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rzgxQPj4
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.stl.internal (Postfix) with ESMTP id D8C131300B64
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:15:49 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 09:15:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796652948; x=1796656548; bh=zNszuDuhuV
+	UtkRAQ54wE71CFHs4DJq3W7GogNq0BgWo=; b=TcX01LcsLRAIHCNUFInyADAh2D
+	yL+CJOl7GnutlPJS1bnBGq2canolsIs2UqQuAkEOIM+HqZITFzjlUW7aM+/4WFWz
+	v8AUBsZESpXZnRqoVbWoCO0QiRbHD2nlsVGgvIvK8485R50Rqa2RRbJB3HZ8HGgt
+	Pn66l4pa2QKkwvO5VVfbvbM/elPFQQ9dpQzkcvYZzX9NS70NWG9N+ZRdpOdWsPd1
+	qqfvK1bwr0nNO6HAuUHneoFQBvGZ1GQDBiDZTqgh+dyHCKoE7VzXjdKfPq1b4EPb
+	0ntkRYp8sxovn9o+BflyQSoCPuZHhW6AXeWddEFZ+nv/kj0xFOM85ZW+iU+Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796652948; x=1796656548; bh=zNszuDuhuVUtkRAQ54wE71CFHs4DJq3W7Go
+	gNq0BgWo=; b=rzgxQPj42JQHGSBmaBLccNrWsL2On97oDLns4sz1eFy8MPsD/4v
+	OD/zruMrnUrEJdZkQHDQ+N8B5gv+kkJ2rUGLh8dUyco4Hpc21gR0Xd8QvtTQnxy7
+	O7P5v8RFefPxMtqXnj737ikRsXjlZcY7ZXx1O36GkTYCnZTWj4V2Lo0QvnEDdXqd
+	8AE1V8U0uDyWEPi1LogNLpEvhnbuuYO1EqPmWk0zDi66Kke3urFVQi9pUL8Y7pzR
+	D+Ec5/i4Svi7Yxy6ATtOKSXDvaMtazycXOwCwys8hOMW3Cljmis2Bd9dpQ38vz9+
+	5nhp5wpAUX5Ld9Xzhir1ZK3h6V6pVPzfUCQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796652948; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:XtB7ASiKh9Pyv0cM94D1D4nzJbqi6wYu9UyampkaAp6yUiq
+	7JtKyE0dF69N0MHMlJ+4BeQshuS16vaCjQ//qhCwrF3coU5TKokp/heZ5dSKFym5
+	UErBQUyKn2sPuat68YgS/CBnTwd6RJSdqpXRmANovn+QAMUb1BbUA57d08xYB3/Q
+	0YBYQW3k2ca/0a8XBBYjI2gEZuOrFPGuwmyhGNeSyPZsEqXQoYOZjyXr1fVp4Rh4
+	sAhLf7ONKESHbWrnFbtOj+PIhRNRifIGEP+JQ1Rn2h33RgkyD+jhsS9mJrtLsrYs
+	UQBsp7bkqf/I3qE0OBtPMBLA2oji6TDp8zpfj6g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:0XIpQvye8hbxujWN7jgDvCwI+6220bGpP7PY9OlxHtQ=:31DPwaCiESJHuMdqMuVnK+KNBaDCR3FY0A6DI0VlvSY=;
+X-ME-Sender: <xms:lL8Wa5qLdqC1LizEVqm8qK--xwWe8XA2LWEDEDr4nwfgBH0_Mr9nZg>
+    <xme:lL8Wa1rqxoZst-oi4Y9CZ16b0Lo5I-2Ngtr8zH-plvNdsQQYGjhsWtAJ3vnIrGymW
+    5OF_hOi6yaJdGUug7eDS9OloWhj4MTrzckCWF70Xd1J7U6FfWJZzxYT>
+X-ME-Received: <xmr:lL8Wa80ydVgY5yfDbpSsCTU8u-i256CMGUss1j7eCLwzgM7ihdjs8GXR8nDTbfNpS3TtvaIwAUIZcp7ZnjeJsuap_04ealeLkf2r-qQ>
+X-ME-Proxy-Cause: dmFkZTEOkaHSLV0PDmcT8XBm3eiSVfelU4K8Ods5qFp+rYrtQyJulP2GFx7AvOc57ZsePe
+    ejewXVPK+co3zzJcCHkkZyckt5XHu7Nwduc5pgnCZPqeRYK+Uuy8qlFiWKhKkgx7LA3l/b
+    ZuQMDKFdFuBW/l50K8iVWpfMN7xahc0Shj9hB+UUmgGSD2HyO0ppvbqT36cOrMvEUfYUBO
+    UEGCmGQtnmhu6DJP7Q4SNV2JxET+Xm95fADrLcFOTzNLEQ+6vQu9XbDNxln2ZHsvBjtsuj
+    Ne0GSs0QNTFonQrhSowWpExPoI26fpP63ArZD5O+Ypdzyo3SXDnXErmocoz2GN2T44GFPG
+    MXdKv1ND3OMYpflq+7ykLuGwQ68Z/i4vS1cNKNaEtMlfyU29/2F1wrwu23fk4L+sL4We9V
+    QhNMsyHMqLnGi20mlan30wKmqSRn8nyLilo7A1bUPMLwkRuyUOkQajVHaZt52c9kSwRn8a
+    KLQAsJC3E6S2ACAQDK7MRGy7ssSiMxE5ZOncYvogtG6hCZDNfEhym4vnlX41ifDJw78hrN
+    rWa36/9PBFufhDtefK0ghXNOwmhSoGeL15ztGHlBqx7Gpzzz6wEFv6zlJWVh9OCQFxfIy1
+    uDRMlC8O+TT6ZywB79ggYGOd36H7QPf/3v5v1jhvTTBsKe7mI4iMd4xMe10A
+X-ME-Proxy: <xmx:lL8WazHNPnFyRMN3-hoPQoFnk83cuVimwtRCbBfvlnElEXvARyLWpg>
+    <xmx:lL8Wa3G0Bs5h9lUMU3rH1eCpIrzhxhztCnLCb3VMTAOHMwK5wPyMKQ>
+    <xmx:lL8Wa2462EeMBPYQIqN2IOoQIr-p6kxPcws2BhBUt57GzH2e9x1THg>
+    <xmx:lL8Wa8yJFaSkyHNG8UNgV0F9TAl3wT31ERZ0T10DrS915xvbzG5EJg>
+    <xmx:lL8Wa626_sD7biELQI0RDKljkz5qnFsLiDCGv1-chsqvPaRWK7a8NSC9>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 09:15:45 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: [PATCH v2 0/2] iio: adc: ina2xx: Fix capture thread delay math
+Date: Mon,  7 Dec 2026 22:14:39 +0800
+Message-ID: <20261207141441.7488-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,60 +126,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5b18d542-2fe1-4f8b-a38d-5af86993164a@renesas.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 02:02:01PM +0000, Diogo Ivo wrote:
-> On 12/7/2026 12:22 PM, Greg KH wrote:
-> > On Mon, Dec 07, 2026 at 12:16:39PM +0000, Diogo Ivo wrote:
-> > > Hi Greg,
-> > > 
-> > > > Hi All,
-> > > 
-> > > > This series fixes several transmit problems on the SCI (PORT_SCI) and
-> > > > RSCI ports of the sh-sci driver, seen on Renesas RZ SoCs:
-> > > > 
-> > > >   - Patch 1 removes the code that disables TE at the end of a
-> > > >     transmission on SCI, which the hardware manual does not describe.
-> > > >   - Patch 2 stops the TEI handler from turning the transmitter off
-> > > >     while the xmit kfifo still holds data, which could stall or lose
-> > > >     output. It also covers the TE handling that patch 1 no longer does
-> > > >     in sci_transmit_chars().
-> > > >   - Patch 3 skips the software clear of the TDxE flag on SCI, since
-> > > >     hardware clears it on a TDR write and the extra clear caused a
-> > > >     spurious TXI and a duplicated last character.
-> > > >   - Patch 4 forces a TE toggle when restoring SCSCR in the console
-> > > >     write path on SCI, so the TXI that restarts an interrupted drain is
-> > > >     generated. Without it the RZ/G2UL console can hang during boot.
-> > > > 
-> > > > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> > > 
-> > > I saw that you applied this series to tty-next. However, there is an updated
-> > > version of it which can be found here [1]. You may have missed it because the
-> > > updated series does not strictly contain the patches in this v3, but rather
-> > > adds 3 more with more fixes found in the meantime. This is relevant because
-> > > in the updated series [2] we address Sashiko's comments on Patch 2 of this series,
-> > > both here and in v4 [3], which were found to be relevant and eliminate bugs
-> > > that this version of Patch 2 still has. The updated version of the patch is
-> > > here [4].
-> > > 
-> > > So my question here is what is your preferred approach to solve this? Are
-> > > you keen on replacing Patch 2 in tty-next with the updated version found
-> > > in [1]?
-> > 
-> > I can't replace any patch as I can't rewrite history.  So either I
-> > revert these, and apply something else, or you send a fixup patch?  Your
-> > choice.
-> 
-> And in any case patches 3, 4 and 7 in v5 [1] should still apply cleanly in
-> their current form for you to pick up.
-> 
-> [1]: https://lore.kernel.org/linux-serial/20261117-g2ul_sci-v5-0-30b58ea18923@renesas.com/
+Fix two delay calculation bugs in ina2xx_capture_thread() that can
+stall the capture thread and hang buffer teardown.
 
-That's obviously not going to work, please send just the needed patches
-as a whole series to apply.
+Changes in v2:
+- Split into two patches and shorten commit messages.
+- Explain and add an inline comment for halving short sampling periods.
+- Drop v1 Reviewed-by tag due to splitting the patch.
 
-thanks,
+Link: https://lore.kernel.org/linux-iio/20261201172037.107305-1-yuti@eastwillow.dev/
 
-greg k-h
+Yu-Ti Kuo (2):
+  iio: adc: ina2xx: Fix 32-bit overflow in delay
+  iio: adc: ina2xx: Avoid negative sync poll delay
+
+ drivers/iio/adc/ina2xx-adc.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+
+base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
+-- 
+2.53.0
+
