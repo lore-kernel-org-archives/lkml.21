@@ -1,128 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614181;
-	b=YzjvLUwTfeGM38Vqf0D+fZAXVyocZ6p3/qbHCzfgdggNCHciA8DwqNRmvOa9F2mXnBMi
-	 VGULZ6nL1YLoo1+r0K7woF2FWr9sFgt9F5Ao1TkrxlursE3T52wfFfYJTU6XJ77Pfs4s8
-	 utdoeDlV1JI0w9fB4bQvoeEFTmhsfvTt6z7CpB8wjKV6+JUxQ9VokaVG40dPq+zQ6L05v
-	 SwvHYcvuPsGnX4nsbMRiBvWEewFwGPp5uj/6dR8Dp2iqshf1Oe7acdOUDXG9aD8Szh0Iu
-	 b0aHphfxhgVQKczS+PUamh/DYOR93AqhokjfsDYD+Yve9SIui44O1NwEZvGM/F4onKQ==
+	t=1796614200;
+	b=zoboJRyuRFu+eJN3faFnDwiP0k8DeKdjP6Pm/VKZljeqJlqTdNlEbdvygPgxqXLgPGY/
+	 h+X7OWi+ur+79GBSPlhTFzttwH8H429zehQW/5vTayf+sfYivfLn0WW2Zl+UoYpiV4+MP
+	 28slM6mOwcW1irVmubjrjzGWi7jPYr2PmfHC25cMyE3ecz0em6n1gOMegNZsdJcGWrxZw
+	 9cRxxm1J+lYTVj+nkmAdhgnJkOGZGS0hTWcIX5DkHsR5/6txxT9s1B1hXdNQiQEwESpgz
+	 YRzPk9bj1dqCsukEM6TGH7MsU+5p5u0d/Y00EV8XdszPfe8L0qXyhmSMaC6Vw4H6l4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614181;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=KW1T9AN8RdCykfHIs2Neu+nC07sIsADlvqkAqDW2ZIA=;
-	b=zeG1DAXfkrMrqtBAmnUD4vbNAjntVwWm7rtll2LUc5yNJfiuYxBJ5bYaExLi/MKLvk/G
-	 +wCmzefDvFidqWtSlWaRY8grlKWJZo2kiaAIeOnEppXgSYLbga99vPV3wYK7WYheUFQc5
-	 5wrDTY+oIZJf5iNrDCgn7CUzs49ZArBrTOBJmy8SpNNWw7Z1sLCgBwWaEYeeyn1AqJFa3
-	 QimqH5AxvhLbwoSiS88GHVL1DbEKPn9WKT1BCIcsqTDa34Mtvkf6grs6/O9MLKAtVfgwB
-	 Fb27+To4iOV60G26YeizoTeK3AFryDJOVlvzOfI7ZB6q4QRyIVCQO/VfshBqcvZIYeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614200;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8C3e3v60Wr8BgLi7AkRHtLIUwvPAEmtZtW9wlzaFyMI=;
+	b=Q4EqE33UOMSR5fQFN6kAUp+cUWmCeByeK6JK3q576AGNu6V+ff6afwe1y3hrxV/lZvkX
+	 4Mu5SvigDQg3EOcW+cyovrfeKu8NODLgSb89S/oDZ7SQOoPBk0PT9JKBX5bAGW9fRmQoG
+	 kzJB0OMHvEibJR+o6oX8IB+MXtr85u7Mn2w4eJ+qAuTagSyL6Pm1AakZ2PzozkLe7+MvO
+	 D2q6XKROE4gP74MmwYGmxgZzByFqED+3q5esBvdp5nPLMYvibuLXP4APfuQ2oZpXn8wbR
+	 hIHNcFGLfY6LDiqLNF9GbIgXdNuHRt6vJNUYKMP6ETP5XQ/GSZzQS09A8NFRkSMjjOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=c2PWDzG1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iQies2sv;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z5rZgVYc;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F421606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F421606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456B1606A31F;
+	Mon,  7 Dec 2026 03:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm1 header.b=c2PWDzG1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iQies2sv
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 324AC14001A0
-	for <linux-kernel@vger.kernel.org>; Sun,  6 Dec 2026 22:29:40 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Sun, 06 Dec 2026 22:29:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796614180; x=
-	1796700580; bh=KW1T9AN8RdCykfHIs2Neu+nC07sIsADlvqkAqDW2ZIA=; b=c
-	2PWDzG13v8ExgTPKMLC+xsyCD7bMq16Z/DXVApicFIn1YzLJcjK0g669GJbRsQW7
-	jOiAfq65VTGtb3Wtc9EvNIOrTNOq13UDzHD95kHDvTj02tT/LatnUk182fnLD+mu
-	mVmaD7+WZtoj5vlNrShbvI9vt39ukthnpyr+b58/QM3zUUgqb9LYQDQz61/8ec3+
-	DX/xMAbra4yM1vcsnWy2yKjCITpP7Pri9i5hS8ETCSXKWnt4N9kGbnpJYFTszaby
-	nVefgXEgdkis7B+tFz0Akj8e9X1PetDzIsSux2FzP2V6YhNXlzK7fSn0hpb09Y/h
-	txfJ7dw/kYufhRbEGtTmQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796614180; x=1796700580; bh=K
-	W1T9AN8RdCykfHIs2Neu+nC07sIsADlvqkAqDW2ZIA=; b=iQies2sv33g1hMmXc
-	v1CUy8idyH2kgUTTHRFZOcXzhtgldH+4gXt3HTV+cOagf9MPQs6wTQAMSoCfHMGd
-	eHSzF8CzNaDlOyftqbMhQtCmA3RoxdP/Gkmyew69tkVyecWMs9sx0z7aZDp0Z2+I
-	r0YYZTgEklYRTfTycKewUVY5A6GNcOglWBawae7c4B5FF58V3cOn79Ox5/VKhP1D
-	ykF5y3o0x/BUHZ/p2kdnczqFgIF59xGehpO6zUKU5SoAgSJ4/5YYSzuGJwS4ByoK
-	1/F0JQi57/lZgSO0ELpZvALDIXkl27AKySkCy2HFXo70VA3+bP46QM6BYRiKdKl9
-	7lVPQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796614180; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dsPxuMHwFzi7VwWvlMz9Ud42iHYuDfzr4FKnsG7CN7lg6iW
-	gmxKr41JBfifx+SRsYaQXLK85KeL3XF+YrzgjyHRCtFfeY4qgLnY+SxizUbANjjL
-	mZEmLa78TyV6uDtc41N74doiK7pvIKeGz15zDnvYDc0Ah8OG39EVdihfzBOjWS7i
-	aUMQGH5IB121rcao9etdX7N/t4UOFZUvJuc+0XJjL6f6avFHZ4NAg9bpg/qj4fy4
-	4DjiEtQio0nBxKT2g3cowO5k33cc3Kr9gWPQNDDSrjSMrACfCujH1AcTmhF0JfJo
-	jg4BHZRBxMyQskMePKMxWWx7OFCenLwNz1B3SXQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:n9r+duh5whTiVLnLxnFFPC8xxJhEFI5+clPV06VAwyo=:aW3GBxfqa4JkBLd2+YP3jIz+r8fruy+11rTKbGOCdNg=;
-X-ME-Sender: <xms:IygWaw_4edb6TE9HOh6bfjz-QhBGF0C6I7WndPi6dUVyh-MOpLEfgg>
-    <xme:IygWa7wZFccuR-QR4SShem-zSZ3SOnMOmbpaucEV1KTUIaqDIvr0q_DcjFoaz4Wru
-    3Cess_QlOVsvcdqziyiDZbetlwhFnsxRaxiI1WDwErEpC2SX-dp1zg4>
-X-ME-Received: <xmr:IygWawq1iNZhuENyvjk96lZwDkYmZhXDrbyc4QeyqgzJM0NYFknxSVxwF_JpQp1J>
-X-ME-Proxy-Cause: dmFkZTFolcS2OCgQCetOdrBHZy4Ph6iRpKAjPAP78Ps++9mZlZ6OPuR7ffRmcqGDeoN0Gr
-    EKt+/ukyJUrjsVWhDZJiAofy1GuEFFs0wM6vMmvDCget2UL/G1QivGW8v4zh/YbNZ8XNf5
-    w2kTR+FTagOtZJNTGXQ2Rpicywdzk29Yta0JkDq39IC4XUCNjXp/Lx1J9AyQ6KXLMbBvU7
-    yc0C+t+7RLeYCAAM9irdRFcsVcTCp/V2kGUzYPSnMuCey0i8v8GO4SCeM3cAroZ9mRhUsu
-    H/KXjspb2xtIiTdBd/6I+ZEgr1CpLJ99GCY/khcntd2hwpiU9sE9O99fJfIXK56VNcfghL
-    v1Fxerx/acJ9026PVxmNWkmOg4QPzvr2zW+xN9uqgE31lPI16nOye3/j2I2WgjAYDpEI6E
-    2pwQC6BXh7Mh4bhTzcRF1jvWpeh20YOes5Ks5w6zucKbIOhqAp5u629Ndbv3cqI0PDrhAK
-    2StsFaGUWbGNh2dhFOHh/7viEd55DXbe3LiElBA54POLuWafbn1IclzMWQxwyQrnJUczLN
-    CdEtCbExS8JLlBqkaBsxn8lvXMyvNJDq3D771uSwPtXYeWoH5GKWFeaNF8c9tFzMrXwdcY
-    xcuK+z8F0k6UfT4nm+ZlWag5R2IshcOFkRoSE39rmWo70FSYLEZQQrqxHLSA
-X-ME-Proxy: <xmx:IygWa8qIFpVTqf0LZVFQBeiJ06-cU8EYX1UdRK58j0Tm3nm7QMrmKA>
-    <xmx:IygWawAjdpNXmP5ftGdilhNBtBQSZJHocd09tfdgMG_PK7RfDaz88Q>
-    <xmx:IygWa6v3MPNmjCreSm432XQ41t2R8ZF7eP1DCEiIwsuunx4h09C-HA>
-    <xmx:IygWa_LXe69j8Rf84bAkLfd3aTS9Vjgcu3YHLkBxuZcZXJbiAgJEGg>
-    <xmx:JCgWay2jzJboCbdBr_1HbSUVd7biWy0CUCpfhn5esn18LImKTO9HdAz1>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 22:29:38 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	hyc.lee@gmail.com,
-	lsahlber@redhat.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v4 2/2] ksmbd: refuse to open an append-only file for writing without O_APPEND
-Date: Sun,  6 Dec 2026 21:29:34 -0600
-Message-ID: <20261207032934.2517840-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206155254.47001-3-dennylin0707@gmail.com>
-References: <20261206155254.47001-1-dennylin0707@gmail.com> <20261206155254.47001-3-dennylin0707@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z5rZgVYc
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796614190; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=8C3e3v60Wr8BgLi7AkRHtLIUwvPAEmtZtW9wlzaFyMI=;
+	b=Z5rZgVYcaBPo0kEgK38pLD9Vun7XqaLPlOBkFUOwP9qENS0SSozfp80zj1e6v3FSP9/1lCKNKpiWpSRNi/sZT0viQBPKva14DgV55VsQV/0eRW4CMvRtGHL1KsF7rZ1onEfuswqroAGNVFyzDlK5GGEvZxaqQomPwGjJBYM4E2k=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R971e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGN2wXS_1796614185;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGN2wXS_1796614185 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 11:29:47 +0800
+Date: Mon, 7 Dec 2026 11:29:44 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Cenk =?iso-8859-1?Q?Yilmaz?= <cenk@deepfinresearch.com>,
+	Zhang Peng <zippermonkey@icloud.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
+	Sasha Levin <sasha.levin@oracle.com>,
+	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>,
+	Hugh Dickins <hughd@google.com>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
+ lazyfree folios
+Message-ID: <axYoKCwjbuCTFRfP@U-V2QX163P-2032.local>
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+ <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,18 +91,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
 
-> +		daccess &= ~dropped;
-> +		if (dropped && !(daccess & FILE_READ_DESIRED_ACCESS_LE))
-> +			daccess &= ~FILE_EXECUTE_LE;
+On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
+> When reclaim discards a lazyfree folio, it clears the PTE but delays the
+> TLB flush. Until flushed, mapping a new folio into the now-none PTE
+> can leave some CPUs still reading from the old folio while others
+> already write to the new folio.
+> 
+> This is hard to trigger in practice and would mostly look like a weird
+> use-after-free bug in an allocator that uses MADV_FREE, but it can be
+> reproduced reliably with three threads pinned to different CPUs:
+> 
+> (1) Thread A populates the pages, MADV_FREE's them and then
+>     MADV_PAGEOUT's them.
+> (2) Thread B reads all pages to keep TLB entries cached and verifies the
+>     content of pages published by thread C.
+> (3) Thread C waits until mincore() indicates that a page is no longer
+>     present, writes a new value to it, and publishes it to thread B.
+> 
+> Thread B can then read the old value after the new folio was mapped and
+> the content updated.
+> 
+> One way to handle it would be adding conditional flushes to
+> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
+> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
+> which would mean that these places flush quite frequently on concurrent
+> reclaim.
+> 
+> To perform targeted flushes, we'd have to keep some PTE markers behind,
+> which is also rather nasty and not an easy fix.
+> 
+> So let's not defer the TLB flush for lazyfree folios, which includes
+> folios in VM_DROPPABLE mappings.
+> 
+> To avoid flushing if the folio was redirtied or has additional
+> references, perform all non-deferred TLB flushes only once we know that
+> we won't restore the PTEs, right before removing the rmap.
+> 
+> The downside is that we no longer batch TLB flushes when discarding
+> lazyfree folios, which harms performance, but is the right thing to do
+> for now.
+> 
+> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
+> Cc: stable@vger.kernel.org
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/rmap.c | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 038435994b99a..7459722d22d9f 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  	struct mmu_notifier_range range;
+>  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
+>  	unsigned long nr_pages = 1, end_addr;
+> +	bool flush;
+>  	unsigned long pfn;
+>  	int ptes = 0;
+>  
+> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  
+>  	while (page_vma_mapped_walk(&pvmw)) {
+>  		nr_pages = 1;
+> +		flush = false;
+>  
+>  		/*
+>  		 * If the folio is in an mlock()d vma, we must not swap it out.
+> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  			 * architecture must guarantee that a clear->dirty
+>  			 * transition on a cached TLB entry is written through
+>  			 * and traps if the PTE is unmapped.
+> +			 *
+> +			 * If we don't defer the flush, we flush only once we
+> +			 * know that we won't restore the PTEs below. We never
+> +			 * defer the flush for lazyfree folios: if we discard
+> +			 * them, the PTE will be none, and a page fault could
+> +			 * map a new folio while stale TLB entries still exist.
+>  			 */
+> -			if (should_defer_flush(mm, flags))
+> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
+>  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
+>  			else
+> -				flush_tlb_range(vma, address, end_addr);
+> +				flush = true;
+>  			if (pte_dirty(pteval))
+>  				folio_mark_dirty(folio);
+Dumb question:
+For the arch which doesn't support ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH, coud
+we delay tlb flush after the pte_dirty() check?
 
-Take an append-only file with a stored DACL that gives the user
-FILE_WRITE_DATA, FILE_APPEND_DATA, FILE_EXECUTE, and
-FILE_READ_ATTRIBUTES. Without the patch, an open for MAXIMUM_ALLOWED |
-FILE_EXECUTE is granted all four rights. With the patch, it is granted
-only FILE_READ_ATTRIBUTES. Is the loss of FILE_EXECUTE an intended
-behavioral change?
+My understanding is that the ditry state of folio could be lost if other CPU
+ditry the clean folio through stale TLB entry after the pte_ditry() check but
+before the TLB flush.
 
-Thanks,
-Ian
+Regards
+Yin, Fengwei
