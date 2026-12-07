@@ -1,107 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636048;
-	b=BoslX1G2eZQ/Qmk04jCkXotYM3ogVv0/TG2AwDkpW8vf7C6sEhPTmwkS8qPKQ5e4cwU+
-	 zsqNnS7Rct2aMfipDC0mQ4do1ymrYABYJtDG2IVV9M0JLMiTlw53sMo670WjmfKzckRj8
-	 QhsUbcG2XSezWIlVnrg9k81L4a4ODvsxZJIssMaNOG2kRgq/YBIThOZq+D3ZAdUrYCywR
-	 m+/ZEcD5JP+YFn9waKkuI38S2DA+MErJyR+xPQkk28ZHB38GvM7sBcx9CQqCWjt8yn0Gc
-	 aToSQzulhfgXfkeUQb5WVBpuSLRwlDSKhaiYPqtR7gBTlgSp4bFnhCEDBzcHmXYxJxA==
+	t=1796636045;
+	b=OQdYdo/YVQcoVTVJYspULuy/e6ZYgEbBeeWU2VIokaLqOjU8I2yckw4CAY0f8DY1jquJ
+	 StymaapoA7Ny9S/jWtAZOqZnE91Y1NEg1an67CPaKWkHxmGHB+hDlKgvm5gM3scB1EOTU
+	 mLKZfcA62wETv5451XEzmU/LMmeNez3UThSBnutwscGo7rhfupzLhlgAHtFUTXaDxdbDD
+	 rR9kCv+Eict3XawgsRhX1pOR14M6BRTx55ZEukC7IqqPixvrSIIHEe92xPEEaJ6WmWJ6y
+	 iMtC+T2fVo8kJlDxlLh1R1qwSwszer6cA8P0x5YsC7Ag03eEl3L1NI8FDSsGQfYan2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636048;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 From:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+i6Lt/d6S0ICJTlmFPZKv4k2REzPer7o7GXtqBV6TzA=;
-	b=ZN8uTcACVO9AwctGabqaWHNDqmWtW8GxB5qjgWpNjpQsEEWvRz59fpbQt9F1Ex9uogn/
-	 tbLzUkaxe3dZ2FtOtvGSDriOA+dMfQqQ4shespLJ22ZNupxnS/8QNCwOq31UcNBZWxiZp
-	 Ba4jJqlxS4hDn8rzJy7piuO7VQY9wwo7qSPpg/v46+9jYU1rq2pILv79+gigltty54Mb3
-	 N5IkairZtpnpcTkMKh02FgKdbp1Lkryse9RhhR8XWTwxGSIzU8HcdkphAOzjZ32MP7IFY
-	 e7Qt3dsyYFfPnvMwbytPZD2EA+xTFfTMhdEmifYUMJc+eD7/OV5KatmQ+rjYoAOHdsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636045;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=5bHaHwUjv3lEN3RnHfMywsRVh/rwWz9WNYl2z+PXTr4=;
+	b=SacmUXNAhA6UhOsYlIJ1pcpFVDfCwl8Il59imfoHKbFBY1JalUdOAfIB34L8J+YnPxol
+	 avXm1zQ8aO3hYeSM5RvKmpjIiYTPsPtv6DLKl/05bIuHbN/5xks3QAm71d3ZAo8469rTr
+	 bbW58CUnxMoHdGXp18CViFOQ8C7GjK2F10XaeCuys58glPBUHxJM3pgpwiRW0OuNuViuA
+	 IXeU2gWakhnGYlzczgjx0xxn6u4UjHAYwOPU0jFuT6B/2IbY8vBz0cn2/F6gFmXcAC2L7
+	 ZoSGlNhEZIT0I+T2W1P8hWmhrbgurbs1JhaqXfX5N+8jNkcNAU9tybvs6OBx6zF87/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hBQCENc4;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rn9cffgp;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jFv61hWi;
+	arc=none smtp.remote-ip=95.215.58.149
+Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A061B606A33D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A061B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3041B606A330
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3041B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hBQCENc4;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rn9cffgp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796636047;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+i6Lt/d6S0ICJTlmFPZKv4k2REzPer7o7GXtqBV6TzA=;
-	b=hBQCENc4bvJ35H90o452fX88btR5S6kQk2CWkxQHfyRoTr6fCECf1USgU/Z17nwnbt8aox
-	K/0gahTaSR51XVGzbL+P+U+3MS6+uQjKUwfqtv3cABaEK5KdSQJErIpnP0VYDyylzkw6Hz
-	C5NCLrVIhoTS2CVtrTcWbMKTBKIarcA=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-77-jW7GHVHYOt2pNPzEmiTNWg-1; Mon, 7 Dec 2026 09:34:04 +0000
-X-MC-Unique: jW7GHVHYOt2pNPzEmiTNWg-1
-X-Mimecast-MFC-AGG-ID: jW7GHVHYOt2pNPzEmiTNWg_1796636044
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso2344891f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:34:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796636043; x=1797240843; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+i6Lt/d6S0ICJTlmFPZKv4k2REzPer7o7GXtqBV6TzA=;
-        b=Rn9cffgpcRxTmrA8jjAhcPcCfvX/kS93aXxQnpgJOxKCSDWbRknMMQM6zGhXYFssUi
-         FZcHYr5wloNyEzxrqq4nYd32wtekjfKfTlkK2K8siKz573d0TueogCnvC9isfKy6oaqZ
-         vmWLmrXxJn+GMR1nmk4toH37glSHHH3ykXaDPqin5H/+IvBqHROuZnUHk2Tqu0awNP9Q
-         yNleR3SnafWFB+3FyIX//kJ6I5o6RGnJRjOsIR/EAlFhJpCsZXPwqaekNFx7223xjx+v
-         XsYJtnd1dVh/PRAaY1gFdq06naLHtzOos28oU8hR/4smZNFeAYy45lOXZ0j4FjWvs3y4
-         ivMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796636043; x=1797240843;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+i6Lt/d6S0ICJTlmFPZKv4k2REzPer7o7GXtqBV6TzA=;
-        b=ap8OKLpz40/frvfeXqd20+QBQ3t+Mc+smmHJEsLcEFRAMyQS2BJz4YgM+BHwXpf7Za
-         TODlIk7sTAYG1zXAqNefG4j/+GzEdtBHMgLa2Fj92QktG1uSpRpLVTA48f+tmKDjCGPU
-         atiCuWSRpZpQ8SinX+oEGeO8Wr9fSrWwhvE1PLbq6vOw7MXnieC5n6inpRqL2cMi1VOP
-         pmtFdmQAEF3ZFnIO+OXhQsWmIq9ChmOYm9fur+IGjOFVbPo0U4R28jvEQ8XjWK+UaeYI
-         jGaMtXkVhhExFtwYGp04v+d380mcpRzw4fHHq1ETwuJ6GNigO6tK+Vpdgiufp+dvAKOM
-         K43g==
-X-Forwarded-Encrypted: i=1; AL+hErHbUn9X7oe2Oidh5AE9qLSyLhck1l3hmorTt5m8GdvHqrmOl10EwGKjeRhjczfNiQUMw4TnvTojR+nhPTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnKhIVQioDuHu/cfkNUePToYUnbTz4pdk1fZwWeqK7ENt8z/y5
-	DL0HaND4TVcqNCq/2DBzQ4kBFE7v9oIsLZXzu8EKytQrjqKWuIzMvUD7/4VJx/8yunkqlCRHPdl
-	uZAnpSnQRa9tDKgsOPsiipr+dXL/7AgUPSY/Wld98fNTgoY/TOMbX6ro2IAHdrQX2iw==
-X-Gm-Gg: AZFdTZd/AGpbGQ2xoMY9s/cpv48aHqQE2HkysAcezm0OFLo+TDd08sSzORn9wFMU28J
-	pzQFjd3CPlZoFsWK2dNEbiROdx6xDv4GDVjrYB2hcmYPq7xc06xeHpllCfwJQEqAfUiHR/obww1
-	ouKpuWSmVm0LYlnKRebC2dzs0rvvXGFC41qtvvHkA0/wZuhNK/uG6Kxf9kjLZA9pi999kFoUwW/
-	rxovvv2BxkN8AzkZTAlfVg1qZ4BwnN9ZN6LMlbsEU429kIKevp3YlPdwtzlHx5yFuLwkwwtafLk
-	ayyPn2MDgxRtGup3aGuqS1ILecdSarhcw/BH5tnMFdTeRZekcolGS7IIPXYKDOL/NCm7W73h5Xi
-	no1yyASlR05OxN4Kg0hHLgczkdGqoNQnVKiUb70A8gIeSSDSa0w2zHhB/kuWSlfybOgre9mkXRp
-	EhfY3+REHsWRpc7ZfyiGfQKGqK3oVZpysHf4fCCsJRZ+g=
-X-Received: by 2002:a05:6000:470c:b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4d1ec16d4damr19399026f8f.48.1796636043579;
-        Mon, 07 Dec 2026 01:34:03 -0800 (PST)
-X-Received: by 2002:a05:6000:470c:b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4d1ec16d4damr19398976f8f.48.1796636043143;
-        Mon, 07 Dec 2026 01:34:03 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e3fsm23843142f8f.42.2026.12.07.01.34.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 01:34:02 -0800 (PST)
-Message-ID: <97be4cf3-edad-4028-983e-e7fc2054e780@redhat.com>
-Date: Mon, 7 Dec 2026 10:34:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jFv61hWi
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=e4HlybsiD1B6pqjyF0Rd+MLQolZl2mzATvqak7GLJ6k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796636043; v=1; x=1797240843;
+ b=jFv61hWi8c4dUBfx1K6UaAJkWHlgR0R6icvYiejmej9rdukdLaJg392mU1inyYp2rkm37N0e
+ a1CWOD4tsNs/v+XwoQm4R2QOzDicfIEG2i9X+04p1AaGKnK7IOLPIBXlS34VjOMrPS+/Wvh+eFT
+ av1BfsYK/tS5PVQgnnr18ltQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 4893a26b7b8d4b27;
+	Mon, 07 Dec 2026 09:34:03 +0000
+X-Mizu-Trace-ID: 4893a26b7b8d4b27
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 11:33:57 +0200
+From: Matti Vaittinen <matti.vaittinen@linux.dev>
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Kim Seer Paller <kimseer.paller@analog.com>,
+	Ariana Lazar <ariana.lazar@microchip.com>,
+	Rodrigo Alencar <rodrigo.alencar@analog.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Janani Sunil <janani.sunil@analog.com>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 3/4] iio: dac: rohm-bd79703: Avoid copying chip-data
+Message-ID: <7a39414ab0afba1a8d92a1a307a459a802f9cc04.1796635514.git.mazziesaccount@gmail.com>
+Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,39 +80,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [Linux Kernel Bug] INFO: task hung in ops_undo_list
-From: Paolo Abeni <pabeni@redhat.com>
-To: Jiaming Zhang <r772577952@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>,
- linux-kernel@vger.kernel.org
-References: <CANypQFb9VpwKA2ipZ32fddoehVvn5fBKqMYGOwXPjNQ7j3N_RA@mail.gmail.com>
- <fac2f4e5-e00f-4d71-9588-a34760ca6021@redhat.com>
-Content-Language: en-US
-In-Reply-To: <fac2f4e5-e00f-4d71-9588-a34760ca6021@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="HNDOD2A377bqLowb"
+Content-Disposition: inline
+In-Reply-To: <cover.1796635514.git.mazziesaccount@gmail.com>
 
-On 12/7/26 10:32, Paolo Abeni wrote:
->> b/drivers/net/netdevsim/netdevsim.h
->> index fd5599cd3bb9..550681106290 100644
->> --- a/drivers/net/netdevsim/netdevsim.h
->> +++ b/drivers/net/netdevsim/netdevsim.h
->> @@ -474,6 +474,8 @@ int nsim_setup_tc(struct net_device *dev, enum
->> tc_setup_type type,
->>     void *type_data);
->>
->>   #define NSIM_BUS_DEV_MAX_VFS 4
->> +#define NSIM_BUS_DEV_MAX_PORTS 256
->> +#define NSIM_BUS_DEV_MAX_QUEUES 4096
->>   struct nsim_bus_dev {
->>    struct device dev;
->>    struct list_head list;
-> Please send a formal patch for this, after reading carefully the process
-> documentation.
-Whoops, I've seen your patch after processing this message...
+--HNDOD2A377bqLowb
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-/P
+=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+
+The bd79703 driver data has been divided into a static, chip specific
+data, and to an instance specific data, which can be modified at run-time.
+
+At the moment, only the instance-specific data is usable after probe,
+and only chip-type dependent constant 'num_vfs_chan', is copied to
+instance-specific struct.
+
+Upcoming support for bd7971x family of chips will introduce a need to
+use a few more chip-specific static values at runtime. Copying them to
+dynamic private data struct would get wasteful.
+
+Save some bytes and minimize data copying by storing a pointer to the
+constant, chip-type specific data, instead of copying all the values into
+the instance specific data.
+
+Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+
+---
+Revision history:
+ v1 =3D> :
+ - No changes
+---
+ drivers/iio/dac/rohm-bd79703.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
+index 1d58bc1544a1..b6508e1e1c4f 100644
+--- a/drivers/iio/dac/rohm-bd79703.c
++++ b/drivers/iio/dac/rohm-bd79703.c
+@@ -38,14 +38,6 @@ static const struct regmap_config bd79703_regmap_config =
+=3D {
+ 	.cache_type =3D REGCACHE_MAPLE,
+ };
+=20
+-/* Dynamic driver private data */
+-struct bd79703_data {
+-	struct regmap *regmap;
+-	int vcc_mv;
+-	int vfs_mv;
+-	unsigned int num_vfs_chan;
+-};
+-
+ /* Static, IC type specific data for different variants */
+ struct bd7970x_chip_data {
+ 	const char *name;
+@@ -58,6 +50,14 @@ struct bd7970x_chip_data {
+ 	unsigned int num_vfs_chan;
+ };
+=20
++/* Dynamic driver private data */
++struct bd79703_data {
++	struct regmap *regmap;
++	const struct bd7970x_chip_data *cd;
++	int vcc_mv;
++	int vfs_mv;
++};
++
+ static int bd79703_read_raw(struct iio_dev *idev,
+ 			    struct iio_chan_spec const *chan, int *val,
+ 			    int *val2, long mask)
+@@ -67,7 +67,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
+ 	if (mask !=3D IIO_CHAN_INFO_SCALE)
+ 		return -EINVAL;
+=20
+-	if (data->num_vfs_chan > chan->channel)
++	if (data->cd->num_vfs_chan > chan->channel)
+ 		*val =3D data->vfs_mv;
+ 	else
+ 		*val =3D data->vcc_mv;
+@@ -224,9 +224,10 @@ static int bd79703_probe(struct spi_device *spi)
+ 			return dev_err_probe(dev, ret, "Failed to get Vfs\n");
+=20
+ 		data->vfs_mv =3D ret / 1000;
+-		data->num_vfs_chan =3D cd->num_vfs_chan;
+ 	}
+=20
++	data->cd =3D cd;
++
+ 	idev->channels =3D cd->channels;
+ 	idev->num_channels =3D cd->num_channels;
+ 	idev->modes =3D INDIO_DIRECT_MODE;
+--=20
+2.56.1
+
+
+--HNDOD2A377bqLowb
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsWfYUACgkQeFA3/03a
+ocXVEAgA0/eUsZIizpz9Jb+y64I/On9s/XkNZVQGm6fvfrmYidChDdFqYD3LiAYM
+A6fZQ9VT9+PM9UMJT2Y0GhOyRyV0rEUdSs3LgOKur7kqry+ooLl4CgbxBDLT4MLR
+52KcgdGxRm34Wtk1erYahv4ikJelWJDfBQSMosSzGG/ncyu7K4Wv7QKGSx0h2drp
+HSUBVPoX2pzM9JAyhKQznWhT0/GvEpE95d8f0nbPf9Mx+CX0EqM4nQzXrfAFf5dJ
+M0mTJxgKUGcZnb+HOtiftOfhpesg0vyDzx6IcoU90kUPZc4juI//LJhBTAIMZYqB
+WiMks8izQGBr2eaGqWc+XWExuGk+Zg==
+=G1YP
+-----END PGP SIGNATURE-----
+
+--HNDOD2A377bqLowb--
