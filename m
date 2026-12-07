@@ -1,114 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652597;
-	b=t8d8oEpYdSMvw3ydPjIdgFgTH8nXUFOUStnw65eprnxQQZPJ1E2z+xdWTW+ivxbtfuG/
-	 MSOYH/VG7PpNan8yvZiUcwrGr6GE7QQoAV7X05F6hgqc0EkyqcXZAC5B9CD/zhj06NuHZ
-	 WlijroE0ekWE3TJTfwKxKq1ZAyH+UCcX80buWh3uaK+ydvRWJDIzDaiC6n5EvomdzPsLm
-	 YbJSH71ld2dhsaHKDknJ2kXjyvt61RcAALvyonAXn26EN0/sCsKLZDb8jAIQoEuEbW6ng
-	 8xGXwWJa+XHL6789NTuHTqyQAfC04hVQDR95qOTvgeH/3oY50hkIdwepjOU//ktNiQw==
+	t=1796652595;
+	b=LzSfHQlpxL+5skwj9mDAvBPuRpaFZEtx6SMj/ELUOd5TLO/5GEWnYSiQvzbshvpK4Av1
+	 E7gEHCaHOa99y9pJZmWy+wUwafcFDw9eW0iTXxoSKE35f/Uten5gXgjHRNaoiQ26ccKJb
+	 L8XWhXEYofEqgv78PonNssFFxLC1uGvJDG1Z8EQGMrAoQvpOyAWe++WVO4AMY09RzFXDp
+	 AzCRvJ6A+QTZBknfnv9mQoLPjyQdEVcaDrE0DTyRlLo8wPuw+tND5/Q2ZO4BKCpI6W7f/
+	 9XHGeDR/mWCu5fHC2FDzom6wHnOZHCrAp60Ji7sEg+4CVIrEMfEpsuGFbMmkwdTGaMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
-	b=pISIgBCTjt7zbQ71xqJkhSUQlTSu+HRFQ+ft2PsPCCFj55XjO6KYGiqrYxSbZDRM0nXd
-	 KxuirgPCw1O9rDDI+j34r33I4LxAFW1Yj9jT1Z3u6zqx7SvAl8ddnzT0sw8qcen2HrCpX
-	 HFu1U6cvBc1ldUVMSScKfZl7wHi8hAYHXR5/nn3q4YdTzcxtDAQ9y7nrCuj7PN4vYLrAx
-	 gnmQtH1cIgaWazImgyFIwkr3TS5PeGkOUwDh8BJecxSUq2AU6qPfREZ3zkTk/oMQLcJ0H
-	 OadZ8rZSVywdHjmaZsE7n2G3WfRD3ZP/85sx4wbOD0S7SlmsHrreX5Hlfqeo5QNRS0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652595;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lU209V0SatxIlVgP1CJUbdd+88BpDAW/Bb4ibK/DJ+E=;
+	b=Ib/d9l1rt3poiDlo1SYthoxv7AkBYUNx2+8ZF0AcWINpFykmmfUAPpzQWwvfR6kyK/LO
+	 WAxWQGDpWEZ6bxbHmzYto3P+j5QXCQaRLCeJiNV5WcDxd6ftnxx7bpRckJktyEWPfIp+E
+	 zEqQMTkfAXHSPX5i201tJxpGA+Tk0+p0i/gzyV+cbqbNG/2ca9Z1pjEu5s2tvvlx1Ws4/
+	 HTHuS2viUIf1EA7KLgwUopcOsTIFeGEyY0xMx5YvztsslcQ2+pNxvyGOg13yPGlnsvBdu
+	 qOz8EoCSupyImzetrYyAszwnm+BqaKJRfygI+XWqv++5ksd1nOVdJVicDz0NUCj/MSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FfKGTKCK;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFx2P0b3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0EF4606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0EF4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA8A606A31D;
+	Mon,  7 Dec 2026 14:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FfKGTKCK
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1659249f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:09:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796652595; x=1797257395; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
-        b=FfKGTKCKyqEgEV5q8AI4uGUbZ4r18Ltd7fNiEjyGnt169l1qVoDL5QYQzk9HgO12HB
-         J5sZs9KjAH5fIN7DI3d3Poafl3NzM3+mom//Shfhczg174FA0byYhSobwMYPVO/TFIN1
-         nzLChGWh48l/whB7S1LYzoLzQ60P/El9k8w0i95x2sVadgqGHrNzrG2xXOyka2gMXBMc
-         IdIcRjBM5hrHZ2t8gnlDHjMBl0PBvgcK2lQCwnitcnN4QxS1JcGz84UsfM5lBiF5aXFt
-         /Dn6QiWZ31QCAwmAPh+Mbibo2epBps/0kQgdB4H/cvTgUjs613wMGwmz90UhW3CZJaZB
-         QGEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652595; x=1797257395;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k6ay5iwvKKOVD7N6KrrYeD9gXNge4RgrbYSKPMCyzRA=;
-        b=BYlYYaa7labXhNdg7y3Xmb1YGWJ1CKYQ1vO468AnMfi5upWeEc7iZgnuB9Uj3ZUchw
-         0tmlJRDvcnC/y8s+xHRfBL3paE7V8gebnycTnSm6Cfx0avojFja8RhUPImHgzJhz3dLA
-         7SjA3mexe7h3tFCleHUOdvSyAED5FJDx8eRrneTjpuvYRrXcSc59+/mrLyRJx2jp5Zrp
-         quri0rNqXOgivTrmMg3YqN7CxGXAbpZSJ0ojUaU9E6jRXJIPP4DcOqO+EU1Mhb4Cx3Mt
-         HJIdN2lTIJ0wDedvUjWRynbVhtQguRZQffaoYGoTpyNcZSeLSJlwk6tEbSYfkFJ/ZW54
-         Nwlg==
-X-Forwarded-Encrypted: i=1; AL+hErG1InldDuv7NrYgv/dGg8BEZwUKolpFjoxqlsPTRLPWL/ScOzQE3Y8gMniPZqFO/Y6CmFhiEOCr5RxnCpc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2uvFs9obIWNEEau5HS/4YE2Q6T+4f4uqrpV4cT2Xdpimm1qSe
-	QrnliD9z0NyFWwyh3/OaTcM7moo6OFtvga+U/rgm9g2KH6m2yt+QzvEg/CJBExGuvDc=
-X-Gm-Gg: AZFdTZftmWzuUAzCUJSPjYIGdAo/Dnt65sKZZEDasHNMHXqHTlLbMYY85XE7/XaXyO+
-	9YJXZpLcC64sWr/OuRNR66S9yLpGN7JtrWPz6A4NZKDPk/nHgy1IfuM2/iiHG4y2MQLJVdH3LP9
-	86PwtFEsrUWrh9jlaNuE8l8+jQcfnKKFZXDw3IZs1IOqz6hZfINXaSQCr5RDiD147AUqvBoXwvE
-	4wP8kjJ5zX9Wapef8hyltZSmtTYvtPamj5CVbR0QnENl5vEhPGQhF5xHk5btEbsfrCLRDYpuyO/
-	wZvzQKadbNOuc/ERyqz3OjqOaXyH6lZOnhi8nvKr3Wng+RW+j2Dtw3UcugIvkGM1xXvVJurj8B6
-	c57U6T78LD5/Nb/Dw4XlVfKWiClrEtpQXmXE7y0tcO5KLFOc8XrBbSur1vY2XutHQRaIjK35xju
-	Ni2TsgL/ClLqIoxDss9OFYtJ3tw8hARqfVSCWz/a+603ajvgUnmshlpjeQ9BG3NMnc1ecPQYgYN
-	2jhCppu5LWN/5tXtqUNmO/EtMVAz/MM+UzEuYEnIp4mm/3urIbefHADyJxRP2IIx3WiiVEFSuXv
-	H5movDoIYVRPIWs7Awxrn4/faxK4dcWtWI3Jkl0nDai52t3utA==
-X-Received: by 2002:a5d:64c9:0:b0:4a5:a777:b5d5 with SMTP id ffacd0b85a97d-4d1eb8ccbe9mr21535752f8f.55.1796652595124;
-        Mon, 07 Dec 2026 06:09:55 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm26852038f8f.41.2026.12.07.06.09.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:09:54 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Mon, 7 Dec 2026 15:13:57 +0100
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 06/28] dt-bindings: dma: brcm,bcm2835-dma: Document
- dma-channel-mask and DREQ flags
-Message-ID: <axa_JW8F6yQPeZHX@apocalypse>
-References: <20261123145728.29082-1-andrea.porta@suse.com>
- <20261123145728.29082-7-andrea.porta@suse.com>
- <e2d27b2e-db69-4fac-b7f3-28961a9e094c@gmx.net>
- <awhL0itLEAIsK4HR@apocalypse>
- <ba983cd0-68d7-4184-ab75-d79f2666520c@gmx.net>
- <awnSy5BOabcnj73I@apocalypse>
- <95404e33-369c-4cf3-b9ad-75d6ea8dff18@gmx.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFx2P0b3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59501F0093B;
+	Mon,  7 Dec 2026 14:09:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796652595;
+	bh=lU209V0SatxIlVgP1CJUbdd+88BpDAW/Bb4ibK/DJ+E=;
+	h=From:Subject:Date:To:Cc;
+	b=TFx2P0b3PkigFlSSowwQ7dpLAaPYpiZszltgoECbDq5Xb931v5/vbLpXfRPaged5f
+	 BPYsc5T4jdA9v6RzPebiKb+RNK+uW+qnwAxlPIld6kUp5WNwhiyp5SZqeqieBr2ujX
+	 Ebr1SGcC3ym4ZO+N8MbmYz/webLvewW5XUnaAU2yElCiamNIr7+vtjIXyxn2q4wdr1
+	 KFdTd/I+PFXTEVSRxCwlOxxfxbSXsMI//9dRNkdxVkMDvOfBKOZTBs4r9fKSrX1GEt
+	 MS5a4/YclhAvKLF4LB/a60mwBgU+D832In7LlMzhFAWinR9vvyfx2vLCkYb5dkFmGj
+	 MkOKCq4PCrW3A==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH v2 0/4] landlock: serialize TSYNC without exec_update_lock
+Date: Mon, 07 Dec 2026 15:09:33 +0100
+Message-Id: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,134 +53,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <95404e33-369c-4cf3-b9ad-75d6ea8dff18@gmx.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zXMSw7CMAxF0a1UHuOoBAgSW0EM8nFpaOWguPxUd
+ e8kRQyv9XxmEMqRBE7NDJmeUWLiEnrTgO8tXwljKA261WarW4OvlAccLYcx+QEn+bDHoLv9Ibg
+ dHY2F8nnP1MX3qp4vv5aHu5GfKlUXzgqhy5Z9X08VVX9UraiqE1iWL4eDPG2iAAAA
+X-Change-ID: 20261206-work-landlock-tsync-d2f45db3e76a
+To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5598; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=d6nPfUltKRpKWlPVi8BQOkg+DFFFQakOBbhiCqrJq18=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4mtpeSXx8mLr5NROS2H+zVjoWeuHuutemJ7
+ gLuXb0xNiuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+JgAKCRCOsFbVPuyx
+ LYR/EACnIDNZZ7qK0BPgzyfIxtSrF6jGIy0N8SXr9FvrFad/ntZGLgIpRwiY5xQNxrDKmuqwnD0
+ fGo0mw5gN1PbnAPsm4km98RbruPG4KxAwe9irZ4xnC1Y4jofr2jVdkq99UDsnaISkWB8byoF4wS
+ asIMZ69hFK6eRClXwg2thGGDb+2Od85d5oOjvakaIH05aUzhceVrugc1nrNe+mG5XZ60Bd4HZ42
+ bbjlPtYJBPoSQvom6ihM+v3Sw3O7Ovs/FlHTueVHRUarABHhjJkuQIoxSbbmyMel4CmIQplQBeH
+ rrwgtglqkjnwOF9u04NJEXIcq16F4ncbPeqVSOFNQX2xu/IAcWhIPxBVvIslQHKXjASk1BHQMSL
+ Qg24Zi0RRofY1v5+mITPdM8x6LpSVU3AQF9CGnBub82AdZFPAE1NX9uolWjs385imXMBc0D19WD
+ pW5fqkCfUEXbWNppiUuBL2sEno6aYA8Stb9pbQSB6ZXPfNj+d/9rL11UvY1kSswwJpCUxz72sqC
+ jS0XNu4hqR9IDIHCQ7h9fhtGJhWc0b5kmMMsWn5TITM6JbnyYIZMbdb/YGiQIfJyAAMTqm/8j7b
+ wctxPmqQ7wONgxJ/428LWr/LjNyLrsY7k8cYzi7WbmvpxRF1HYEbeAN3R/83/B21jyGOSSQjEtk
+ MaHFuUekX5RACUw==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Hi Stefan,
+Landlock's TSYNC holds exec_update_lock for writing until every sibling
+thread ran its task work. That can take forever and in the meantime
+every reader of exec_update_lock blocks. The current implementation
+is suboptimal and so is the other proposal as Linus pointed out.
 
-On 22:31 Fri 27 Nov     , Stefan Wahren wrote:
-> Hi Andrea,
-> 
-> Am 27.11.26 um 19:58 schrieb Andrea della Porta:
-> > Hi Stefan,
-> > 
-> > On 19:23 Fri 27 Nov     , Stefan Wahren wrote:
-> > > Hi Andrea,
-> > > 
-> > > Am 26.11.26 um 16:10 schrieb Andrea della Porta:
-> > > > Hi Stefan,
-> > > > 
-> > > > On 18:49 Mon 23 Nov     , Stefan Wahren wrote:
-> > > > > Hi Andrea,
-> > > > > 
-> > > > > Am 23.11.26 um 15:56 schrieb Andrea della Porta:
-> > > > > > The available channels are currently described by the vendor specific
-> > > > > > brcm,dma-channel-mask property, while the generic dma-channel-mask
-> > > > > > property from dma-common.yaml carries exactly the same information.
-> > > > > > Allow the generic property and mark the vendor one as deprecated,
-> > > > > > requiring at least one of them, so that device trees can provide both
-> > > > > > for compatibility with older kernels.
-> > > > > > 
-> > > > > > The single specifier cell is also not limited to the DREQ number: the
-> > > > > > driver interprets some of the upper bits as per-channel flags (AXI
-> > > > > > priorities, wide accesses, burst and write-response handling). Document
-> > > > > > the meaning of those bits.
-> > > > > > 
-> > > > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > > this patch should before the bcm2835-dma patches which modify the dma-cell
-> > > > > behavior.
-> > > > Ack.
-> > > > 
-> > > > > > ---
-> > > > > >     .../bindings/dma/brcm,bcm2835-dma.yaml        | 26 ++++++++++++++++---
-> > > > > >     1 file changed, 23 insertions(+), 3 deletions(-)
-> > > > > > 
-> > > > > > diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
-> > > > > > index c9b9a5490826..f619e395cf0d 100644
-> > > > > > --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
-> > > > > > +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
-> > > > > > @@ -37,15 +37,30 @@ properties:
-> > > > > >         maxItems: 16
-> > > > > >       '#dma-cells':
-> > > > > > -    description: The single cell represents the DREQ number.
-> > > > > > +    description: |
-> > > > > > +      The single cell contains the DREQ number in bits 0-4, optionally
-> > > > > > +      combined with the following per-channel flags:
-> > > > > > +        bits 16-19: AXI priority
-> > > > > > +        bits 20-23: AXI panic priority
-> > > > > > +        bit 24: use wide (128-bit) source reads
-> > > > > > +        bit 25: use wide (128-bit) destination writes
-> > > > > > +        bit 27: do not wait for AXI write responses
-> > > > > > +        bit 28: wait for outstanding writes before signalling completion
-> > > > > > +        bit 29: do not pause the channel when the debug signal is asserted
-> > > > > > +        bit 30: use multi-beat bursts
-> > > > > No strong opinion, but mixing DREQ number with per-channel flags is ugly
-> > > > I agree it isn't pretty, but it is the encoding the downstream DTBs have been
-> > > > using for years. Switching to #dma-cells = <2> (or introducing new exotic properties)
-> > > > would mean supporting both formats in the driver: I'm trying to play nice here in
-> > > > order to not break compatibility with downstream DTBs, which I think should be wise.
-> > > > The header I'll add in v4 with the definitions for these flags at least makes the
-> > > > device trees readable.
-> > > as I said I don't have strong opinion about this.
-> > > 
-> > > Imho adding these configuration bits to the DREQ number was a downstream
-> > > hack. Furthermore providing some kind of compatibility with downstream was
-> > > never intended and cannot be guaranteed.
-> > Fine then, let's move those flags to teh second dma cell.
-> since I'm not a maintainer, maybe we should wait for at least one of them.
+So here's another option. The loser doesn't have to spin. TWA_SIGNAL
+wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
+TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
+out once to run the winner's task work and then go back to sleep until
+the winner is done. That's no different from an execve() that gets
+interrupted in prepare_bprm_creds().
 
-Agreed. Let's wait for an authoritative feedback.
+The whole serialization mechanism doesn't need to be visible outside of
+Landlock. The TSYNC operations in flight are tracked in a small
+hashtable keyed by the signal_struct. The entry lives on the caller's
+stack so there's nothing to allocate.
 
-Thanks,
-Andrea
+I started with the hashed waitqueue Linus suggested. It works but
+thread groups that share a bucket walk each other's losers on every
+wakeup. So the losers queue up on the operation itself and when it ends
+the first one is handed the rest of the queue.
 
-> 
-> Best regards
-> > 
-> > Thanks,
-> > Andrea
-> > 
-> > > Best regards
-> > > > > >         const: 1
-> > > > > > +  dma-channel-mask:
-> > > > > > +    maxItems: 1
-> > > > > > +
-> > > > > I think, the dma-channel-mask stuff should be a separate change.
-> > > > Ack.
-> > > > 
-> > > > Regards,
-> > > > Andrea
-> > > > 
-> > > > > Best regards
-> > > > > >       brcm,dma-channel-mask:
-> > > > > >         $ref: /schemas/types.yaml#/definitions/uint32
-> > > > > > +    deprecated: true
-> > > > > >         description:
-> > > > > >           Bitmask of available DMA channels in ascending order that are
-> > > > > >           not reserved by firmware and are available to the
-> > > > > >           kernel. i.e. first channel corresponds to LSB.
-> > > > > > +      Use the generic dma-channel-mask property instead.
-> > > > > >     unevaluatedProperties: false
-> > > > > > @@ -54,7 +69,12 @@ required:
-> > > > > >       - reg
-> > > > > >       - interrupts
-> > > > > >       - "#dma-cells"
-> > > > > > -  - brcm,dma-channel-mask
-> > > > > > +
-> > > > > > +anyOf:
-> > > > > > +  - required:
-> > > > > > +      - dma-channel-mask
-> > > > > > +  - required:
-> > > > > > +      - brcm,dma-channel-mask
-> > > > > >     examples:
-> > > > > >       - |
-> > > > > > @@ -96,7 +116,7 @@ examples:
-> > > > > >                             "dma14",
-> > > > > >                             "dma-shared-all";
-> > > > > >             #dma-cells = <1>;
-> > > > > > -        brcm,dma-channel-mask = <0x7f35>;
-> > > > > > +        dma-channel-mask = <0x7f35>;
-> > > > > >         };
-> > > > > >     ...
-> 
+I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
+it. So strace -p and friends would wait for a TSYNC that may never
+finish and a debugger that stopped one sibling before attaching to the
+caller deadlocks. And seccomp takes it killably for its own TSYNC so a
+sibling doing that would never run Landlock's task work. So no.
+
+While looking at this I noticed that the siblings wait for the commit in
+TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
+sibling sits in vfork() for long enough. An interrupted caller that has
+to wait for siblings that already dequeued their task work does the
+same. I'm fixing both while at it. There's also a selftest with a
+sibling in vfork().
+
+So I've tested this with lockdep and KASAN kernels against
+(1) mainline
+(2) the other proposal
+(3) a cred_guard_mutex variant
+
+                                |    base     |    v3    | cred_guard_mutex |  This Series    |
+--------------------------------|-------------|----------|------------------|-----------------|
+ root's /proc/<pid>/stat,       |             |          |                  |                 |
+ pidfd_getfd, process_vm_readv  | block 4.5 s | <=0.3 ms | <=0.3 ms         | <=0.3 ms        |
+ during a 5 s TSYNC             |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
+ holds the lock 3 s             | s CPU       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, default fair   | ~950 ms     |          |                  |                 |
+ server                         | spin per    | same     | sleeps           | sleeps          |
+                                | round       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, fair server    | livelock    | livelock | completes        | completes       |
+ off                            |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ hung-task reports              | yes         | yes      | yes              | none            |
+--------------------------------|-------------|----------|------------------|-----------------|
+ debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
+ then attaches to the caller    |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
+ TSYNC                          |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ 5000 threads, 64 concurrent    | 42-45 s     | 46 s     | -                | 2.4 s           |
+ callers                        |             |          |                  |                 |
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Changes in v2:
+- Abort the whole operation when a sibling gets killed unless the
+  calling thread already decided to commit.
+- Queue losers on the operation itself instead of a hashed waitqueue.
+- Close unused pipe ends in the selftest and handle vfork() failure.
+- Link to v1: https://patch.msgid.link/20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner
+
+---
+Christian Brauner (4):
+      landlock: don't sleep uninterruptibly in the TSYNC task work
+      landlock: wait for the TSYNC siblings in TASK_IDLE
+      landlock: serialize TSYNC without exec_update_lock
+      selftests/landlock: add a TSYNC test with a sibling in vfork()
+
+ security/landlock/tsync.c                     | 186 +++++++++++++++++++++++---
+ tools/testing/selftests/landlock/tsync_test.c | 110 +++++++++++++++
+ 2 files changed, 274 insertions(+), 22 deletions(-)
+---
+base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
+change-id: 20261206-work-landlock-tsync-d2f45db3e76a
+
