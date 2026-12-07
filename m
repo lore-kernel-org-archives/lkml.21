@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668174;
-	b=cyQz896sD+YdvW+wIA9QGELuYBw3Gmntdf6gH7pG1u98rg2ZcaoKCW7oP8H0kk843Q05
-	 9AmjIAfYjV8QXUrI1K/UC92cg/aGgJclrS8Z2sJnG9sgIz1FCGRcP39SwojgTd5mB3RTz
-	 wvzm2xBxr+V6680Ta55VfV+PULogJPK9Ea4FIWOeVj3dWYarcGhk6z46mz6eeJ/DXuSuu
-	 ekiKm0XamylPq8yXr3kAGVdAoFsvmOn5O9AnLsNEHDhfsk0P2WvrAHjbn48+3dFZACZUp
-	 CEQ8BnpAbGc7UamsAYqKje5TSb0wEwqIFdcG9KeyvjFUsKW1hybTNlOULDzUBYb7eDw==
+	t=1796668232;
+	b=VdykTM+dL8p+dKr7ZXkRHl/6/UNXErkQisV03pxZSlMw0AC8YzXa38kpSeQS1ewQfpLw
+	 UeTy0u7rFQvWnbKDydokSlRsPHwQgHxjhQNwRWDrzP4lHV2CAzRBau8b3GqBEY9FMX5wI
+	 K0tLtRyJF0tJEsw9qpxYFVr/99vpZwbZxtu9AveYDvUv4dlKXot5tKx5gebzyylyAqtqV
+	 8FS0Qcv7GPMy4anQZKacyD584RlDuAGtr7s5+LvFy2sYAi7brmRCl9oledeCPamxuSGNz
+	 cqj2VRg7RePvK4ESbKGDuA8qihfVfJbTRl032T62VjWHoLaenbVLx7pUCkNzz49EBKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668174;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4x28bgrsT2nzsEWTlRrnJqgbhJXF6msLdFfdq6ijczc=;
-	b=zTaDgHTwc/5JdsnQ8iKQLytha6cxUefR8C+4mqNRujgkh3rVtaxeKkQSYaX3jvNCadvB
-	 3WnHAdkS5ayxfSxZT3/q5WDUR9jHk8QwZGMiSBukantoHZ7biPhJFpWY2HCsgOwUpBVhb
-	 KZVXN0Ea6unS+NoFG5pN+J/gSSicKOd9dubJQwzRmkuPSzNNU08wf+9zX6ee6de4hkS0c
-	 7ZYoz0vTfbVs0reqoxf1wc2KbCeHl9tQKAbEE2DTwLdmpxxVBQd2N+gX+2yKMgVQ+N9p+
-	 W0sLZCSyyTjcmEJXywdsVvjOyNAzQezjlO227/BOTnlYszoNgAm1RJxIQKtyyKBcscA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668232;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9J0x+4fzNqbA0L4VGc5WGhjzrJpSQtAM29QA+bU86xI=;
+	b=Oeb1N2Oued3ATPhyEUhTi2V5xdnfcMF575ZGh6YdguBXo3g1FiPu+rSbmTFFYpaLEVMe
+	 zMVjTHPCM9VcpKubCuNjUZoz/ZvkxWHaYiWW4V2Fk6itFo2HGBua/zjIWFj9ppjxZPfTd
+	 dIw8Ns5tGPuFfAUNYeZ7ixLE7HDTs6LuIEhb7xAXRMXAp0HVducyZKIgIOK2bTRF6db7N
+	 LFBej1eTVqswhsivRRDhJb3wppMVWFDW6VXVe6Cr4/X2LQBe2pWB8f2qVL6MxQfsxWl8g
+	 WJyvx0VxkytSJEkD4CxCmtMeqNeDZp3RxN7vMeWDkFsnbcbmPmAG0ioVmEzEX2i1Jdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1dmRvsq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GtDpVpN3;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5B0606A32F;
-	Mon,  7 Dec 2026 18:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A025606A333
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A025606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1dmRvsq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4191F0093B;
-	Mon,  7 Dec 2026 18:29:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668174;
-	bh=4x28bgrsT2nzsEWTlRrnJqgbhJXF6msLdFfdq6ijczc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T1dmRvsqVCmobbwDNZD2mSeIkdlt0dvfM5QlvSjBMEZJF/10TjvTFQT3WIkLKmQ2p
-	 a3QLRYbMlVd7FMdtqwm8egJItkcCsIM6LqMW6gbwHCkCLzegcyGxL3KREKMVA2yJkG
-	 LtlcWDBAV7poqfyo9SImVnzcMBHSGZW6Lxaq7cjpYD7UNz56SX3tmDFlKUNeQQlu4R
-	 WBLeFrPw3gEVzvWa0q0QJxpxBaUy5KlEid9Ldnc6UKhaojf+ARGjzlwzJFe+W9UvtQ
-	 7fKONJiyOPb241u+rc4Tt5DzR9atc9JJnZd2CMWmatOs7rsNdlUZZQahonpVJPMAr8
-	 rHzC5+AABBiqA==
-Date: Mon, 7 Dec 2026 18:29:29 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: iio: proximity: Add ST STHS34PF80
- infrared sensor
-Message-ID: <20261207-matrix-ascent-9553acd6f460@spud>
-References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
- <20261203005055.26666-2-donggeunyoo.kernel@gmail.com>
- <20261206003823.6fbfa424@jic23-hlaptop>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GtDpVpN3
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso42296645e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:30:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796668230; x=1797273030; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9J0x+4fzNqbA0L4VGc5WGhjzrJpSQtAM29QA+bU86xI=;
+        b=GtDpVpN3S5i0ePH5xKY7v6Nvu+fJcnIkhRtpyVZlasi1/sucDnmZpc0yho/Ma90Iap
+         gYCtbcMbS6L1m/nFUDk5oCVmelz3D7CpXDymZXS28tvKyyAvdzA+brxHj/sfP6zZi8oR
+         B7hBUA/FFiDHazY10CCwQA5mjafoZapuwKjpLuwgMD6TH8fr23wbrkg+Ae9EeSp4PUeF
+         o9Hvx5zUlnBsu1fasTmYngL8zjLU6aiZYHlat72bMcBcWaOm2/nYIsO4fAkTUiypLvIW
+         cl8z9/lBq120aKsZT/cKtJBwxigK9XmoGZRGj+pxPPGJGhChDYGzqg7wjCiss5uG6SVk
+         WaqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796668230; x=1797273030;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9J0x+4fzNqbA0L4VGc5WGhjzrJpSQtAM29QA+bU86xI=;
+        b=N7D91FX7e98vRxczsxBZLQdqRBD3o7xPv2Uoo9jSRo0wz8+wPAjpVb6PuSUvJVE5Rw
+         xwAIGFDNjh8ory4LhVCzKyOUuQ/Auj+qKvZD5paAbg5PfxAUAcQdlYfoyUZKGZnrxpp1
+         khYmx7APcySOa/kgdcwgsq2l9VoaaUJGJKAyTBgH0mowc8W7gm2gzPhLQFGV8uIxlfU7
+         dKX/Fq0nq2Vvg2cYDlbkMFYXDhy8phovJ5sDdGe5dvjw7NkhdYfeEsP+Et3uFG0yCXem
+         syyVo0PvJ06N2Jt7gCHhlwKjLlvquaQ94ksbs6JXBymHMXCtfGLYF+p76R5IeSSOAKsj
+         Waww==
+X-Forwarded-Encrypted: i=1; AL+hErHa5kpJ48I45oB4S6KgSrSb5ARbHpKFaaEgci44/JHexstcHX8AH2drAiA15XkVbOOpimVJH7sBtdw38N0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+RpB80WMKvyfCL5kj2S54DuouV8KyWaw2JTTucnMlL5FgFDg5I
+	959+48+NSP1o6x7+4A1VpJG6zLiEjSs4spsdL76p+put0OIINwKr+lzj
+X-Gm-Gg: AZFdTZdOK1F9e/q2m1Wg7F2j0DKouHN+OrfrPnZisFUq+4CxJRQSu4eN3Ez9dvVTWXd
+	T623lJAUyH/tJLN9IlCg64feCzJHR2lwTf/ybpJIN29ZJDdosuizBi+4HmM7UB/Pa5E6TlInqzH
+	8OTGbNrmRSfsvnxOBcl2eDhZe4hxkhGSNhe07jOKJ98G1ANNcLJW7MjjLxtOWSQHAAvOY+/V9DS
+	8GH6zisBalugUpFlg8NjoQ2qLpefa5Y9bQzHoo2Pts+8btjelff4+NBwg8E5tDBqYG32GptZi1M
+	gkR5Ca0MvtbbQZvNY7YiOvxzkJr0YfW7RIEKPdL0EkFD8eZTRH5imy3oZkTBLwsN2fU1rvbvkZY
+	7G5Rb0cUgVs9gyTFRHNt/LN03VlCxDlwlvuVjoev8NJepwjlOZ2WdFMbX1GYEaM57tKRjLYQkLb
+	SFh7m6iwxG/xJRyhIffmEV9x6fKDwn987YbTFbZjc2vUHY8GJhmZ2CuTuE/1uANwYkFUP/Nngvp
+	h0QBViDVEZEMXMS73kaSBGJf8vb6uyBP9UgLsjf8adm5CsI6Pl6S3SlhYdl1WhVu0DdvmH18Urt
+	OMRymsBReja5qgfIAsd3NF0fAgoYwJiz6nZj0e1aLYOjEuFpBA0tnczz5kDY1ff1
+X-Received: by 2002:a05:600c:4f84:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bbeb84cd78mr230163175e9.7.1796668230329;
+        Mon, 07 Dec 2026 10:30:30 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bf5256sm7886855e9.12.2026.12.07.10.30.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:30:30 -0800 (PST)
+Date: Mon, 7 Dec 2026 18:30:29 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Geert Uytterhoeven" <geert@linux-m68k.org>
+Cc: "Graeme Harker" <graeme.harker@gmail.com>, "Finn Thain"
+ <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and
+ ndelay()
+Message-ID: <20261207183029.02ba4658@pumpkin>
+In-Reply-To: <9327edda-202e-4c89-8231-8cc29d577c9c@app.fastmail.com>
+References: <31cf41a9-a2c2-6ae6-b12e-50e54875d0d1@linux-m68k.org>
+	<20261205082807.1348564-1-graeme.harker@gmail.com>
+	<9327edda-202e-4c89-8231-8cc29d577c9c@app.fastmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,89 +102,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="n3eMIj+eyOPnBk/V"
-Content-Disposition: inline
-In-Reply-To: <20261206003823.6fbfa424@jic23-hlaptop>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---n3eMIj+eyOPnBk/V
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Sun, 06 Dec 2026 20:25:55 +0100
+"Geert Uytterhoeven" <geert@linux-m68k.org> wrote:
 
-On Sun, Dec 06, 2026 at 12:38:23AM +0000, Jonathan Cameron wrote:
-> On Thu,  3 Dec 2026 09:50:54 +0900
-> Donggeun Yoo <donggeunyoo.kernel@gmail.com> wrote:
->=20
-> > The STHS34PF80 is an infrared sensor for presence and motion detection.
-> > It has an I2C and a 3-wire SPI interface, an optional interrupt output
-> > and a single supply, vdd.
-> >=20
-> > Datasheet: https://www.st.com/resource/en/datasheet/sths34pf80.pdf
-> > Assisted-by: LLM
->=20
-> Convention on this changed again recently.  Now just add a note on how
-> you used the LLM, either below the --- or in the cover letter.
-> We no longer want a record in the git log.
->=20
-> > Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-> Other than that, this looks good to me.
+> Hi Graeme,
+> 
+> On Sat, Dec 5, 2026, at 09:28, Graeme Harker wrote:
+> > Finn has measured the patch on his LC 630 (thanks again, Finn) and has
+> > left the remaining choice to you, so here is what I would like to send
+> > as v2, if you are happy with it.
+> >
+> > His numbers bear out the udelay() half: every udelay() is longer than
+> > before and close to what was asked, the remaining 2% shortfall with
+> > interrupts off being calibrate_delay(), which this patch does not touch.
+> >
+> > For ndelay(), the patch is faster than the old code from 100 ns to 4 us
+> > (1.17 against 2.49 us at 100 ns, 5.63 against 6.07 us at 4 us), and
+> > never short, but it has one real flaw: the constant 5 that I copied from
+> > x86 is 16.4% more than 2^32 / 10^9, so long ndelay()s run about 16% long
+> > (46.9 against 39.2 us at 40 us). With his loops_per_jiffy of 107776 the
+> > patch's formula predicts 46.6 us there.  
+> 
+> Taking longer than requested is fine; returning too early is much worse.
+> Simplicity (and similarity to other architectures) is IMO more important.
+> 
+> > For v2 I would keep udelay() as it is and change only the ndelay()
+> > constant, using shifts so that it adds no multiply:
+> >
+> > 	static inline void ndelay(unsigned long nsec)
+> > 	{
+> > 		/* 4 + 1/4 + 1/32 + 1/64 = 4.296875, close to 2^32 / 10^9 */
+> > 		__xdelay(nsec * 4 + (nsec >> 2) + (nsec >> 5) + (nsec >> 6));
+> > 	}
+> >
+> > That is 0.044% over 2^32 / 10^9 rather than 16.4%. The shifts truncate,
+> > so a very short ndelay() can ask for a fraction of a loop less than the
+> > exact figure, under a nanosecond; __delay()'s extra loop covers that.
+> > I have checked the loop counts on the host against the exact figure for
+> > loops_per_jiffy of 17792 (my 68030), 107776 (Finn's LC040) and
+> > 170000000. As before, ndelay() is good up to about 250 ms, where
+> > xloops * 4 overflows.
+> >
+> > Short ndelay()s still pay for the 64-bit multiply in __xdelay(): on the
+> > LC040 ndelay(20) went from 0.40 to 0.61 us. If you would rather avoid
+> > that, the other choice is to drop the ndelay() change altogether and
+> > send v2 as a udelay() fix only.  
+> 
+> Avoiding 64-bit multiplication in short loops is definitely a good
+> thing on m68k.
 
-Commenting here cos I deleted the OP from my mailbox and I am mid
-mass-deletion...
+I'm guessing again :-)
+Can you replace the:
+	for (d = delay * scale; d > 0; d--);
+with:
+	for (d = delay << const_1; d > 0; d -= const_2);
+which replaces the multiply by a shift?
 
-> +properties:
-> +  compatible:
-> +    const: st,sths34pf80
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  drive-open-drain:
-> +    type: boolean
-> +    description:
-> +      The interrupt line will be configured as open drain, which is usef=
-ul if
-> +      several sensors share the same interrupt line.
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  spi-3wire: true
-> +
-> +  spi-max-frequency:
-> +    maximum: 10000000
-> +
-> +  vdd-supply: true
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - vdd-supply
-> +
-> +allOf:
-> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-> +
-> +unevaluatedProperties: false
+David
 
-This looks like it should be additionalProperties: false, because the
-relevant spi-peripheral-props are listed here w/ a true after them. But
-that's a nit really so
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+> 
+> Gr{oetje,eeting}s,
+> 
+>                                                 Geert
+> 
+> --
+> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+> 
+> In personal conversations with technical people, I call myself a hacker. But
+> when I'm talking to journalists I just say "programmer" or something like that.
+>                                                             -- Linus Torvalds
+> 
 
-Cheers,
-Conor.
-
---n3eMIj+eyOPnBk/V
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxb7CQAKCRB4tDGHoIJi
-0qT1AQD9/ctsSuJaiGuWmM2Thh9rBE/m5XZgDhofvI4GxeSr4QEA/PiXKMBtaYoG
-ikuxpA6v5fgU/sM6dduU3C/VzUqJ+A4=
-=fIRV
------END PGP SIGNATURE-----
-
---n3eMIj+eyOPnBk/V--
