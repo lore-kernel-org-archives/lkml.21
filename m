@@ -1,63 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669212;
-	b=36GpgMljYDQHxsnt5UxqOGNkQfeXA3Bi6UqjRxycaLtCqFMMWnK4XWmuQQdYYqRviZ/n
-	 9CCfa1BEKxVXthpr5cTeVYotJuAZ6l/j1KKFseBgTu3v17mFDlkqsidiinjIGbr4GfW6Y
-	 VGN00UXIkZ61jStvnt34xp7C0NJHmjs9Ara0Bma5tKaPaDuGq4owBfHKg+ZaLBAJkEiBk
-	 W7oUVnywjNDYJzc4WfeXeIlKJbjbZNhB96hcyVLoZWztJ9Kv9jtJhdT7InIkyrS1094Sg
-	 qIaJ40HIl1+cJEzWjRZGOwV1VNq5aE+EYZv0NORYJMefrYTrRB7zD6aRBIvdb1bWPgA==
+	t=1796669222;
+	b=eMeUxc6cvz0p+5XGyefWbn27texk+vdkfMPzbaQGDY2O9Y1vOZPrd3lpjspKYjTl33zG
+	 aK+c60RIcqbemqPGKuoqYYqJD44W5LJEO2gbg3G/wkboj9w6A6YOIZUmpJxXwoDeBuXXH
+	 AiP3QseNcTJq089P967+yC+8NRnoGLtysWyiSS7dMo8/ELUX9LtvkP43T4WvB4JlB1NUj
+	 4NSwvtjXqfwf1WPnS9JqvI5UUC3sZsUFHVgi2otbHRRp5yzg9156NKFYq16UUYKkh0Tbm
+	 utmN26G1ed4RX3TWcpHHphlWtjNwdTvTfpXFR03AzULc/Qc07zir8uu4ayNWXYxe/yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669212;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=xmY7WwPHUwG74yF77qIUr/NZq6+hiz6LAk7RY51NrSE=;
-	b=Qt7kbsHOW26tpWLaunVm4e0srkeqcfEkgfJhLlscDasXN6GJjHTSFhtbwF9QN3qCZ9yB
-	 ++UEtuIlusAK+lc0h7sWwurLikjJfpTw8k2QiTi7tGuH6FX5asGmkkZPrbwbyVjzjQfyf
-	 rmzHjkE3x+VrkIGbB5qkkLEKGFZrxp90M0RbJ89o+AX4Hya9IWwftdBpgyinLIrmfTT22
-	 J6KEh57qwxXQPdpDayinjm9xBXeTglTukoAFQUHL5eBQTBxojEK95E4BIT7yTbzXJ7G4e
-	 HDGvvDqHBXrbT/oEYAofdiX9zBAiaEdV4KE9ED2YkfhVIuDP0ZBCn5zXUvnJbsirf7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669222;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=b0YZYxBvnKt+6ylH4H/bIDmS486koD76bcxu53HsZ9Q=;
+	b=Eh3T4Ca/kpjkjrdDy8EgQIt78j0uhcMkpConblMpWN1Ip4ZdC8iNP01PR+7ENtEBs+Ot
+	 dWmHAYymfpvsNWBD14ZR6RQdJi5UCYGnILRQgXV+ZW2c4WAokKijwK/SR4ywh9bqHuzdz
+	 Yp5a/vbZijXPt+6OlEIIp1hhK//vY9/qUV5LrnlpgnHiGnUtj7etLrc1oaZWwLoRKgW88
+	 XXOOkxEShC6OqtUUqZHbj0dfk2bt1jx6EOIK1trvmbbUIDhYKiRvn/2bxc2IQU1s0uI6B
+	 n51a5FbM5rAmJbF4eHcr/jsrHd/Ha0i1/PgBMVbUbtPbSHoBa8qOLePlnL87C359z+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBHyhUFa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WQA0xUM7;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E825606A31D;
-	Mon,  7 Dec 2026 18:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC12606A31D;
+	Mon,  7 Dec 2026 18:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBC12606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBHyhUFa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087DD1F00936;
-	Mon,  7 Dec 2026 18:46:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669212;
-	bh=xmY7WwPHUwG74yF77qIUr/NZq6+hiz6LAk7RY51NrSE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=BBHyhUFacLulrPF5rpR3UsZLsalNnNy+/loGvkOZpfyAjxKQM4eQ7qvxYYqkrrLD5
-	 jm601I5c9yD6/Jnz6aCfKKb7UYMTkYgUMSjreGnBjaGI8f+oX8PXa9rTa+cGYZmZrf
-	 6cWVVCcTpNhp8TOsIe1YU0yuC8KyKoKvdIxLDZVvPbRTUjeaFblTcrxdhGaLx6777T
-	 kakviwMSZxAxLqMjBIxXB0LmQApv4zcgGncmsNxMrNtBnVAxE9/uOEXuI57WtcESZZ
-	 dvBvlQ60iYD7+LZvrpQEnprhSdQRZOORmNs3Endzh3qwCkzJ1osDVmZnlyPUNGnS7Y
-	 TXCoNWVIbl2Ug==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id CA72CCE08D3; Mon,  7 Dec 2026 10:46:51 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:46:51 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Kunwu Chan <kunwu.chan@gmail.com>
-Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com,
-	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org,
-	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org,
-	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org,
-	shuah@kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 05/17] rcutorture: Add selftests for console writer
- progress
-Message-ID: <4bf8cc09-20a9-42af-a04d-b640b785a32d@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
- <20261201161815.1637481-6-kunwu.chan@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WQA0xUM7
+Received: from smtpclient.apple (unknown [219.143.180.254])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a19c83;
+	Tue, 8 Dec 2026 02:46:56 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,109 +48,203 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201161815.1637481-6-kunwu.chan@gmail.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] platform: goldfish: pipe: Fix NULL deref in open() during 
+ probe
+Message-Id: <15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 02:46:45 +0800
+Cc: stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+To: Kees Cook <kees+treewide@kernel.org>,
+ "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
+ Jin Qian <jinqian@android.com>,
+ Yurii Zubrytskyi <zyy@google.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+ Bjorn Helgaas <bhelgaas@google.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa251d496d103a1kunm77b3dec2125d17
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0hCVhodTh4aTEwfSx4eTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=WQA0xUM7NUR050H/DlQ384ttZh4SN5n/4qONyzJGcmqk1yncH4u964NCqJDsafnLJ/IiwxCtmDAmp+dR7i50qv9y/gwV1smQDllKWp9roNNTPHeklxitkm5x/b0v72QkhdGIW9QB89/pToWIO5NzRdR+GZcfD9Kpm8qOq1KcCHE=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=b0YZYxBvnKt+6ylH4H/bIDmS486koD76bcxu53HsZ9Q=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, Dec 02, 2026 at 12:18:03AM +0800, Kunwu Chan wrote:
-> Cover legacy writer-progress detection in parse-console.sh before
-> changing how it compares or interprets counters.
-> 
-> Require each parser invocation to exit successfully, then check the
-> diagnostic generated for that case.  Clear any previous diagnostic so a
-> reused result directory cannot supply a stale expected failure.
-> 
-> Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
-> ---
->  .../bin/parse-console-progress-test.sh        | 72 +++++++++++++++++++
->  1 file changed, 72 insertions(+)
->  create mode 100755 tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-> 
-> diff --git a/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-> new file mode 100755
-> index 000000000000..bc51b598291c
-> --- /dev/null
-> +++ b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-> @@ -0,0 +1,72 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +#
-> +# Check writer progress through parse-console.sh and its diagnostic files.
-> +# Usage: parse-console-progress-test.sh [parse-console.sh [result-directory]]
-> +#
-> +# Author: Kunwu Chan <kunwu.chan@gmail.com>
-> +
-> +set -u
-> +
-> +bindir="$(cd -- "$(dirname -- "$0")" && pwd)"
-> +parser="${1:-$bindir/parse-console.sh}"
-> +if test "$#" -gt 1
-> +then
-> +	t="$2"
-> +	mkdir -p "$t"
-> +else
-> +	t="$(mktemp -d "${TMPDIR-/tmp}/parse-console-progress-test.XXXXXX")" || exit 1
-> +	trap 'rm -rf "$t"' EXIT
-> +fi
-> +mkdir -p "$t/tmp"
-> +t="$(cd -- "$t" && pwd)"
-> +nchecks=0
-> +nfailed=0
-> +
-> +stats () {
-> +	printf '[   %s] srcud-torture: rtc: ffff888012345678 ver: %s tfle: 0 %s\n' \
-> +		"${3:-5.000000}" "$1" "$2"
+goldfish_pipe_device_init() requests the IRQ and calls misc_register()
+before it allocates dev->pipes and dev->buffers, so both are still
+NULL when the interrupt handler can run and /dev/goldfish_pipe can
+be opened.
 
-The point of this is to generate fake console.log data to test the
-torture-tests' console-progress checks?
+If an open() is served while probe is still between misc_register()
+and those allocations, goldfish_pipe_open() finds
+dev->pipes_capacity =3D=3D 0 and dev->pipes =3D=3D NULL.
+get_free_pipe_id_locked() then takes the grow path, where
+kzalloc_objs(*pipes, 0) returns ZERO_SIZE_PTR, and the store
+dev->pipes[id] =3D pipe faults:
 
-							Thanx, Paul
+ BUG: KASAN: null-ptr-deref in goldfish_pipe_open+0x17c/0x3e0
+ Write of size 8 at addr 0000000000000010 by task sh/82
 
-> +}
-> +
-> +check () {
-> +	local name="$1" expected="$2" pattern="${3:-.}" actual status
-> +	local dir="$t/$name"
-> +
-> +	mkdir -p "$dir"
-> +	cat > "$dir/console.log"
-> +	printf 'srcud-torture: End of test: SUCCESS\n' >> "$dir/console.log"
-> +	rm -f -- "$dir/console.log.diags" || exit 1
-> +	# The parser reports these console failures through its diagnostics.
-> +	TORTURE_SUITE=rcu LC_ALL=C TMPDIR="$t/tmp" PATH="$bindir:$PATH" \
-> +		bash "$parser" "$dir/console.log" "$name" > "$dir/output" 2>&1
-> +	status=$?
-> +	printf '%s\n' "$status" > "$dir/exit-status"
-> +	actual=pass
-> +	if test -s "$dir/console.log.diags"
-> +	then
-> +		actual=fail
-> +	fi
-> +	nchecks=$((nchecks + 1))
-> +	if test "$status" -eq 0 && test "$actual" = "$expected" &&
-> +	   { test "$expected" = pass || grep -Eq "$pattern" "$dir/console.log.diags"; }
-> +	then
-> +		echo "ok $nchecks - $name"
-> +	else
-> +		echo "not ok $nchecks - $name (parser exit $status, $actual, expected $expected)"
-> +		cat "$dir/output"
-> +		if test -f "$dir/console.log.diags"
-> +		then
-> +			cat "$dir/console.log.diags"
-> +		fi
-> +		nfailed=$((nfailed + 1))
-> +	fi
-> +}
-> +
-> +check legacy-progress pass < <(stats 106 ''; stats 107 '')
-> +check legacy-stall fail 'GP HANG' < <(stats 106 ''; stats 106 '')
-> +check legacy-regression fail 'BAD SEQ' < <(stats 107 ''; stats 106 '')
-> +check legacy-nonnumeric fail 'BAD SEQ' < <(stats 106 ''; stats broken '')
-> +check legacy-initial-zero fail 'BAD SEQ|GP HANG' < <(stats 0 ''; stats 1 '')
-> +
-> +echo "1..$nchecks"
-> +test "$nfailed" -eq 0
-> -- 
-> 2.43.0
-> 
+ Call Trace:
+  <TASK>
+  goldfish_pipe_open+0x17c/0x3e0 [goldfish_pipe]
+  misc_open+0x1a0/0x1f0
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  do_syscall_64+0x116/0x5f0
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+
+Later in the same window, with dev->pipes_capacity already set but
+dev->pipes or dev->buffers still NULL, the same path reads
+dev->pipes[id] and writes dev->buffers->open_command_params through
+NULL. An open() loop racing the probe reached the dev->pipes[id]
+read without any artificial delay.
+
+misc_open() calls ->open() with misc_mtx held, so the task that faults
+dies with the mutex held: afterwards every open() of a misc device
+blocks, and the driver can no longer be unbound.
+
+Allocate dev->pipes and dev->buffers first, then request the IRQ and
+register the misc device. The interrupt handler reads dev->buffers,
+so the allocation has to precede the IRQ request as well. The error
+paths of devm_request_threaded_irq() and misc_register() now free
+both buffers.
+
+Fixes: 726ea1a8ea96 ("goldfish_pipe: An implementation of more parallel =
+pipe")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+the platform device supplied by a stub module. The probe was stalled
+for 1 s after misc_register() with a kretprobe, and open() on
+/dev/goldfish_pipe was issued from the second CPU during the stall:
+
+- unmodified driver: the oops above, 10/10 runs; with master's file
+  (its devm_kzalloc_obj() line spelled as in v7.3, see below), built
+  as a module the same way: 2/2
+- with this patch applied: no splat, 3/3 runs; open() after probe and
+  unbind behave as without the patch. The module for this was built
+  from the patched goldfish_pipe.c for the v7.3 kernel, with
+  devm_kzalloc_obj() in goldfish_pipe_probe() spelled as in v7.3.
+
+On master (d14d00a5fea1) the patch was compiled as a module with W=3D1
+(no compiler warnings) and checked with checkpatch --strict; it has
+not been run on a master kernel.
+
+On master 292ac9b693fa (v7.4-rc6) the unmodified driver, built as a
+module from that tree, was run with the same stub platform device and
+the same 1 s stall on a v7.4-rc6 kernel: 6/6 runs hit "BUG: KASAN:
+null-ptr-deref in goldfish_pipe_open+0x191/0x3f0 [goldfish_pipe]",
+with the same write of size 8 at address 0x10, and the allocation
+order in goldfish_pipe_device_init() is unchanged.
+
+The reproducer is available privately on request.
+---
+ drivers/platform/goldfish/goldfish_pipe.c | 47 +++++++++++++----------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/platform/goldfish/goldfish_pipe.c =
+b/drivers/platform/goldfish/goldfish_pipe.c
+index e30128e771ca..8e15becc95ab 100644
+--- a/drivers/platform/goldfish/goldfish_pipe.c
++++ b/drivers/platform/goldfish/goldfish_pipe.c
+@@ -805,30 +805,17 @@ static int goldfish_pipe_device_init(struct =
+platform_device *pdev,
+ {
+ 	int err;
+=20
+-	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
+-					goldfish_pipe_interrupt,
+-					goldfish_interrupt_task,
+-					IRQF_SHARED, "goldfish_pipe", =
+dev);
+-	if (err) {
+-		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
+-		return err;
+-	}
+-
+-	init_miscdevice(&dev->miscdev);
+-	err =3D misc_register(&dev->miscdev);
+-	if (err) {
+-		dev_err(&pdev->dev, "unable to register v2 device\n");
+-		return err;
+-	}
+-
++	/*
++	 * goldfish_pipe_open() and goldfish_pipe_interrupt() use these =
+as soon
++	 * as the IRQ is requested and /dev/goldfish_pipe exists, so set =
+them
++	 * up before both.
++	 */
+ 	dev->pdev_dev =3D &pdev->dev;
+ 	dev->first_signalled_pipe =3D NULL;
+ 	dev->pipes_capacity =3D INITIAL_PIPES_CAPACITY;
+ 	dev->pipes =3D kzalloc_objs(*dev->pipes, dev->pipes_capacity);
+-	if (!dev->pipes) {
+-		misc_deregister(&dev->miscdev);
++	if (!dev->pipes)
+ 		return -ENOMEM;
+-	}
+=20
+ 	/*
+ 	 * We're going to pass two buffers, open_command_params and
+@@ -840,10 +827,25 @@ static int goldfish_pipe_device_init(struct =
+platform_device *pdev,
+ 	dev->buffers =3D kmalloc_obj(*dev->buffers);
+ 	if (!dev->buffers) {
+ 		kfree(dev->pipes);
+-		misc_deregister(&dev->miscdev);
+ 		return -ENOMEM;
+ 	}
+=20
++	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
++					goldfish_pipe_interrupt,
++					goldfish_interrupt_task,
++					IRQF_SHARED, "goldfish_pipe", =
+dev);
++	if (err) {
++		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
++		goto err_free_buffers;
++	}
++
++	init_miscdevice(&dev->miscdev);
++	err =3D misc_register(&dev->miscdev);
++	if (err) {
++		dev_err(&pdev->dev, "unable to register v2 device\n");
++		goto err_free_buffers;
++	}
++
+ 	/* Send the buffer addresses to the host */
+ 	write_pa_addr(&dev->buffers->signalled_pipe_buffers,
+ 		      dev->base + PIPE_REG_SIGNAL_BUFFER,
+@@ -858,6 +860,11 @@ static int goldfish_pipe_device_init(struct =
+platform_device *pdev,
+=20
+ 	platform_set_drvdata(pdev, dev);
+ 	return 0;
++
++err_free_buffers:
++	kfree(dev->buffers);
++	kfree(dev->pipes);
++	return err;
+ }
+=20
+ static void goldfish_pipe_device_deinit(struct platform_device *pdev,
+--=20
+2.43.0
+
