@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629598;
-	b=JSdPooIvaRe283OwcDAESLcIvYNo7CBnYu9Vy0jHjLUy+sjuLKqp+1QHNMh2X3jY8imb
-	 BuCuv9OnUZ5aMulhQqSeOXwOuP8eMcrHLlkmqEkcaGrCsdWoBwAufjQKvA/5T0fQ84l1r
-	 EOfucuww029N7SvC3aOYWyrhmtDD7aXI0D9PPiNd1ACFyyoYAiMcSnYsy+2ybDJZYNBCm
-	 xC51u8LSIcnvdRD97KlGBfk8lzfXAfj2oni4vfYeq8Y5phCtPGAFL2DOTrLYSNr63Lenu
-	 1biLPuTQJqAITVr2w6xFwDwzbwHgiGUuezLBv6PpMZejO9qZHdvTBo55Q6dhkbDGJcw==
+	t=1796629614;
+	b=EzYeLcmER1QpDlN3y2ohQSYog10do9hg9uK4gSvKO9ymZr4k53e9d5Rqad6eiamTmAwd
+	 8usGI2wGeCi71KAE62TX3XpD9u5mqyiN/Jh1syhqUcEMAigKr7tv8k86RX8lHRSrFUjB9
+	 aKcjfhd+gJ0wvf08cy//HoRVu1dXc+AQSyDIHO4nCA6LaDl2wAheQfMf6gufBLpAN6+s1
+	 G1LVyKv613HfzIZBfxDklmox4OpTIOvmUVycCRlxAIiQtm5ZVIDuXVBs5ZZL5i4rk6+2S
+	 /J5KtoQLcndDTEEPYhjnDTzdfs4pYxh+SsJU+TIFUo06HFCLQP27YShEJas/UUD+1BQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629598;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
-	bh=bdt39JxbORJc4a6ryG4th3ZJLu9vfwe0W5D9uxyRJdI=;
-	b=FbcYn4TFAxGcCqeQf6bh7sV6btMCQF3zz7HwUl+T1MyTGH7DjBJXNifSnTZ5irWaHYXY
-	 3U/ePXn47I1YwY/eT6g/igRY4GZN2CzPbTo7SGRA+fxEH3vJST46JKF5mGsWXGfXmQJ/P
-	 SwpgDo9dEy/7CxszNOXEnN4CRGBCcrbEuzjwLsY4mAImNEyEHsiIyUN2NOHiClUYmG9o9
-	 XuFWAAT/PR8Fv84NN6ICWKviyiEk49P+ScH4uoEP+PJgs5o/HB/Vm04GD8Tupvaq9blcj
-	 DA46Da2rhgrIdOVJuoaWd6LuUXSW6eIHOZggLd+z0AH6bUTnsresxxoE7NfJlHLNylw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629614;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Pv/yDVZwgKkFKnN5Bmsk4vbavP3QKJl6f2XFw+bAztY=;
+	b=XiPTeqICNYEDq0snNmqN3idgbSt+ka/1qkkjEk7EjNueuw800wV1cGUSlzdf3u9wmcU/
+	 LpuxbhrVCEGNvy5SkfQtWnuZ0TXzIuD/QFbqxXw+APRov+1ptqhg9eCZSVWLTNFCOjBWT
+	 PTJzacTj5uy9xpY4xwZHm6a5BTCNWQ4hLc/6LsAjAjDDYDWDa5yl/vth/ZP8xyqA4aYuV
+	 TKbLFxSj5J4dCYCsUQqp+mPVoq7eHpdwOWJERLl6OqJ2H1PjvA+fczv1MoTWLZSFEAlcL
+	 jSk0kHFTDfUXmvlar03ypUUilBeaUtm4Dp6SxmcYwEZPdCFKlqYYD9i2JgWKe3EgciQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA4u79F1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcWWrcI8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0C4606A682;
+	Mon,  7 Dec 2026 07:46:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcWWrcI8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796629613;
+	b=Z1md5Vh1ilNRf9hKiIPR24fCW7R3YymEvfC5TIlfNooANY61RrZH1Dj2CTbPWnFyLlqP
+	 5hXGc2UlULqEiUsqg9J5bX/MEpy7CbUsmJLyniT/VY+ukA/PyEf+H03y5JE1Oyol12R7I
+	 FTgOTPVvzlWFsmzrVWnVdAF26NFa91N65BZA9apBggGjyYBaHNsAXrNleZ59MZGUH6Rze
+	 kS/jpPBNl/YXflUcJQUoHt0o5IlurXa/bcbR5+MV9mM9JkNqBDQ7xNPxNke6BODrdFMjB
+	 d+OSxvMNhaY6NZffzNE1VBUa14dBOU9yYjuLLRyPQ3ilNi/Jcc0Y1UsaporT3VFtqIA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796629613;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Pv/yDVZwgKkFKnN5Bmsk4vbavP3QKJl6f2XFw+bAztY=;
+	b=mvvO8eRmPmLK+WklnPw937x5lYtaD/o9qGj4WLc/LGxg4Sb2mp1nrXkJPtJxIwagkNT3
+	 jrH/cSq3ZTkm9gEANK0lIGFT1yMLsmVA1/q4JpOeSnaBovQwiUWYPY0g56kg4xdZ1ibQ2
+	 YRtOk8yz7Suwf+/N1n7uSXeV1ubbQfpP7mtFo1Ub8LRSvKGqo29eltVV0h6djhE3QRIV/
+	 LP7nq7/GR5b9J2grE3pM/SMIGFaiV3xfmfJ93flgvvka+zCxuir/jga/3Dqi9fvnzwTS7
+	 VbUcI+SaW1So8t1sX24Y+VJiXxTHZ4lBKmujeGgwKm0bO56Rr26+11p+eVdMkGv1ezg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BA7606A333
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BA7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA4u79F1
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b008db1662so25220661fa.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:46:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796629597; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VbPdT8Eoa/zJ0cBx2eoPi0vdi5uYJfpeyFxI3Ou1b8gY0DTpgghb47FSCeyNsBXrmV
-         l/EMYqo7NTvh7ZVFcPZnuTwY9HgZCJUp1xDex5gPCxGkeMriQv0ylNiZR7RGfXIX3UAH
-         bBvFQ51gUW7r/S7JRI8HBg4XN1jM1XkX5or6C/RzUn0n0/JiJZbZUrps/nXfkZdST5xN
-         IDcd4ZS7y7zLyg8HOsAw1WnNFrtkKm/PYyL37OtdckOoCp1jz66OE2V/5+/F7Fl8dqOR
-         JACP+UAW1W8qTyUNqZ5yugQa6vW9vxNRw44PJJzlM1W376e8F5mtS2W3Yoh+z57hgE02
-         Pv4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=bdt39JxbORJc4a6ryG4th3ZJLu9vfwe0W5D9uxyRJdI=;
-        fh=FeB2e+vNTnLhWpQRnRv8C8tSWC5DYBqtb0mxLnYLMYA=;
-        b=VWO097ZQWNgprpdYrBOQC0EaoMEe6w9JB4nC18Sb+6taAAE+UX4XGBkGH/DWK6SZQM
-         eYKnMwQgcI8e93olTUIskwFi/QeOW+SH7ZsSG8NNpCm/eItVc+Z+aEQaHUUFuAyj3Vxu
-         H64jpNmtFhi81EG8+QpIMymBvNLkrY9Z8PxOS6PShs272RzZNmuyDshP/+aRn6IHGTyH
-         RUb7kulvY/IJvUK//ay928+0zk+L9zoxUT1tU+j+Urn84HUknlEmVZuslKFJdqvFsVw7
-         XHEPz0j4bAMiN/FcXF85JCHQJZ91c/MprWwTzrxzRHYlCIj9aRqTNY9WV93HHE75F4Hw
-         MiCA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796629597; x=1797234397; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:references:in-reply-to:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bdt39JxbORJc4a6ryG4th3ZJLu9vfwe0W5D9uxyRJdI=;
-        b=fA4u79F1ezOxJ3rKvmTkTlDKq7UWFRwdFHHukBFIHtCmVXcv7kSRyFq81T2YoBAraF
-         8TXUwK/gct3RrGA7sTjRw7sFFFLMcqvralFnBUCcHtZRMETE9oPPCdJZENYhTsG1qb2j
-         3kVOOM84Y7HoYxhFwuJZCjVvFbGKejS10hpUGaWxfFHYctnhuSR5vi1nBpV1zz1v3Ajk
-         eeealgnJM3MbNqSepi+U1ikeCDEu/GVUk9xFSIWOKGLh7qgv2VI17T1dc2Jz46nnkvCj
-         XSc5XlxFwxYTbAFuwiLlD8/wHnSUVZx2vDoOsIf5RsdwVHQWYpVO3tMHFBZzuhVlgs+I
-         Rawg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796629597; x=1797234397;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:references:in-reply-to:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bdt39JxbORJc4a6ryG4th3ZJLu9vfwe0W5D9uxyRJdI=;
-        b=eXKWVPNKhA3PzMKR0JHxTyF8UiwmuTDSfnTR7Vt1b/OZonGuPHD/Sr1Fe3msEVhLm0
-         ioM4Teyd7+uj4XAHRKpI+kpFmN3tUSJ+72D7fV5+k3Pt75DeD3d2lJfaORlPjRcZqoUb
-         clQW1nl1zhged6dpgJ+VhUBMlC+VePj+YChSCgSYg+dKZaED6+VLvjOCppx5KpOI8HWG
-         RNCcIE235XD5Oaa7u20Ob8rWq8dW9nP8faAwbtTWVFuEO4AuS9xOiCYrpXw7QMw++os/
-         xG4Cr+aMFDNF8dj846yXsPXiFoUKzh1uR8p7lJu1KYCP9h5pE3UsEaLkgzua6Kr81CKS
-         xgxg==
-X-Forwarded-Encrypted: i=1; AL+hErHvljIL1UrmQljDoBz8gh96V666Nh9UQ9VPOyTZVGhcIeKKh0Ev2TdLS2EoWV0heN4+aoxGTf3jQkxQN6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWSpHIsSIMYgX0fJWEuFIdqwFi2fcicIsOIZL4Ada6G0gshXtZ
-	KMwiz/nFS89wU/n0gHj9BTALVq2bu2S7wdiJK7F8WKuL9vJygzMfb+NUoZL7zsfcKwg8tpk6xFs
-	hnQksXyvPDOlSUZe1Sj6qf/VHbeTF2Hs=
-X-Gm-Gg: AZFdTZfYpSV/2+HbajYl9zZp6UtbpATYFoUgL1WTGhJacLvIPhLfxP59cExI7oX+YF8
-	X13+8KFBtvAk9DVwQbllFHVYi+qIKxDECxYn8AzGQBTSZTqGDqVSjo/WYwk29XzCKmVYGhQsxz5
-	UUpO1vAUvuiMpvUmsVidYN4XBo11GtW0MjRZrpI1euqOaB5S4A3I7tEFvB5udFcmj2lvS+04h43
-	3Tvjl7RK8iTZbGQkmxJCCsG/uKXosWiNV3cvwB8YwRs4pWlbv1DJFHzwOWilkFdLaLfn45Gr9xT
-	guO1MuJCkU2xEy794XUlXn2+R+iHY7UlfQsi1FB9II/YCHOd/9mvy0RZpH3Qf/HdrHRFHHOXOnh
-	YUqBo5ezjhX42dAY4jmLZauROxCWr9F3au6yxsIk67jVqNulk0Xqpj0TJb+4wKNGk4MhzyigoRm
-	/sPNK6gh6GgRoPgYKV
-X-Received: by 2002:a05:651c:514:b0:3a3:61ec:43c7 with SMTP id
- 38308e7fff4ca-3aff0ee68bamr29162941fa.24.1796629596508; Sun, 06 Dec 2026
- 23:46:36 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 23:46:34 -0800
-In-Reply-To: <179661713395.531324.11436943405336457859.b4-reply@b4>
-References: <20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com>
- <20261206-ov7251-strobe-ncont-v4-3-f4562c3cf5b5@gmail.com> <179661713395.531324.11436943405336457859.b4-reply@b4>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8FB661F00A11;
+	Mon,  7 Dec 2026 07:46:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796629613;
+	bh=Pv/yDVZwgKkFKnN5Bmsk4vbavP3QKJl6f2XFw+bAztY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=PcWWrcI831MR5IvOHuJjM+D9JT5m0/MapbAM1qc8QpP+z4QJWwd8p02qyQgr2fTpg
+	 CyBRa57ViGI9+tV+QvHeT5Rh/u5KX1cZO5N+v1Z988AACQZ/NbLGNeJzSsRTGt8B0O
+	 8EgxnOF6579SK4O6CQUaVoEavynO4FMUgQ1tE/S9E87pHLGjvo+wT00XYCID/Ta28f
+	 gsu4q6e/1tV3dk7eEqSkfMjG8txtRk7ozXYBiBJgMf6vmdE8iCI+XkrR0MWu7gbC+Y
+	 634NobLkzZrfhopxbfwV56yy5/zCYVWuD863VvxbkZpY/JW5DA//RSywgd1xDt/f+a
+	 PsCFz9rbmQzCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 16AC350B7A;
+	Mon,  7 Dec 2026 07:46:52 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 08:46:52 +0100
+Subject: [PATCH v5 3/3] media: i2c: ov7251: support non-continuous MIPI
+ clock mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,28 +83,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Sun, 6 Dec 2026 23:46:34 -0800
-X-Gm-Features: Aa3M54owa88us7lbCLb6PNYKKxG83XfD2PYh_LTmbZueXpvloRAq0pLYGb-YYII
-Message-ID: <CAPcTEm8yHf2Rv-98TO_xcgkzQ-FFz3B_GZeP_DUqzfCz-fDLcg@mail.gmail.com>
-Subject: Re: [PATCH v4 3/4] media: dt-bindings: ovti,ov7251: allow clock-noncontinuous
-To: Krzysztof Kozlowski <krzk@kernel.org>, Robert Ijtsma <robertijtsma@gmail.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>, 
-	Daniel Scally <djrscally@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Antoine Pichot <antoine.pichot@gmail.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-ov7251-strobe-ncont-v5-3-74e17dbc55d9@gmail.com>
+References: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
+In-Reply-To: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>, 
+ Daniel Scally <djrscally@gmail.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Antoine Pichot <antoine.pichot@gmail.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629610; l=1906;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=V7dzKtUYg7jc1kWazkf9jvpDE2p1yVALgbO0MPV2ACY=;
+ b=NE8rK0dOECPuTCptdM+68v0L5wZTyVhq0MAqiXODdNirxZdco3exJuC1kFROIp25N+GN+wCtl
+ Ox0za+6IlLMABxU1CfCB1e4qQ8eBh1v2iLPF1a8InkBp4j06kG75Flr
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 05:18:53AM +0100, Krzysztof Kozlowski wrote:
-> It's already there through $ref, no?
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Indeed =E2=80=94 endpoint already references video-interfaces.yaml with
-unevaluatedProperties: false, so clock-noncontinuous is already covered.
-Thanks for catching that; I'll drop patch 3/4 in v5.
+Check V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK from the parsed CSI-2 endpoint
+in ov7251_check_hwcfg() and set BIT(5) (CLOCK_LANE_GATE) in
+OV7251_MIPI_CTRL00 (0x4800) during power-on when non-continuous clock
+mode is configured, allowing the sensor to gate the MIPI clock lane in
+LP-11 idle periods (required by Qualcomm SC8180X CSIPHY).
 
-Best regards,
-Robert
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ drivers/media/i2c/ov7251.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
+index fbb056274ad2..07f444403ced 100644
+--- a/drivers/media/i2c/ov7251.c
++++ b/drivers/media/i2c/ov7251.c
+@@ -82,6 +82,8 @@
+ #define OV7251_TIMING_VTS_REG		0x380e
+ #define OV7251_TIMING_MIN_VTS		1
+ #define OV7251_TIMING_MAX_VTS		0xffff
++#define OV7251_MIPI_CTRL00		0x4800
++#define OV7251_MIPI_CTRL00_CLOCK_LANE_GATE	BIT(5)
+ #define OV7251_INTEGRATION_MARGIN	20
+ 
+ struct reg_value {
+@@ -172,6 +174,7 @@ struct ov7251 {
+ 	u8 timing_format2;
+ 
+ 	bool power_on;
++	bool clock_ncont;
+ 
+ 	struct gpio_desc *enable_gpio;
+ };
+@@ -715,6 +718,19 @@ static int ov7251_set_power_on(struct device *dev)
+ 		goto err_power_off;
+ 	}
+ 
++	if (ov7251->clock_ncont) {
++		u8 val;
++
++		ret = ov7251_read_reg(ov7251, OV7251_MIPI_CTRL00, &val);
++		if (ret < 0)
++			goto err_power_off;
++
++		ret = ov7251_write_reg(ov7251, OV7251_MIPI_CTRL00,
++				       val | OV7251_MIPI_CTRL00_CLOCK_LANE_GATE);
++		if (ret < 0)
++			goto err_power_off;
++	}
++
+ 	return 0;
+ 
+ err_power_off:
+@@ -1310,6 +1326,8 @@ static int ov7251_check_hwcfg(struct ov7251 *ov7251)
+ 	}
+ 
+ 	ov7251->link_freq_idx = j;
++	ov7251->clock_ncont = bus_cfg.bus.mipi_csi2.flags &
++			      V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK;
+ 
+ out_free_bus_cfg:
+ 	v4l2_fwnode_endpoint_free(&bus_cfg);
+
+-- 
+2.56.1
+
+
