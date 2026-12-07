@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629888;
-	b=HNnwBTSX30f/OSAH5fHHKjEWY5eIU79A0RzZExHoiJDHDiPvtETePoOg8HPD+U8bIwh9
-	 eD5+aOf66jOy7+4L8GeXobzGyoBHMMeHPdJBtbtIfKAUatxaXzefLLL4+P8O21/F42Tua
-	 7AKIzXDs0vHRfb8dgI0x2AUxFkHhH/f7uohRprNvr8TItzMtv/yAcm0MXt0KFaA/4ghBX
-	 5gH0O4iD8k54VaaUY2kWXMIrFnRn/nHB3TBJqHNUVGEZEi0aQDMK2/cC12je8J0CFlMkA
-	 pjyyiQ2zbY0lx/LCdAI47VUa+3p0hP44pVpKMNidFfwpff5CWZnRseB+dsUjJn5ypFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629888;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8mFDfE/EIeLKTsF6v/nW9XWBsgBkEB9thV/oQ4rAW0Y=;
-	b=XgCXRgmiXqDw5reO4EPfQ208BqNo1SssgOl+Cp55vbOwEA1znwx0qLIzWS0i3JHfvOc7
-	 06FDBRB7T49DRWfdBl5efKOX9IY47hl+y+atZQy91a6B8a64t1Oqii8NxIz8DnGVooj6J
-	 FfRSlObf26xoXkb949tfT4ODrelU4gHyfawhmIMNKJ35LGjRzdBI7EkAvkAS7mDeHkbQq
-	 78PdiJ6xA/+ieSSqAv6ms67hirDTS9keI1yrXInFCp026DtyWjAKE/0IBJNXDYsBpMks3
-	 LHjR6yoHiBHXrasytmF8GbvZBgIuwhN8Od8khq1VIQVTxpZNrnyhNIIHc0ocd2RaO7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hN/BKPt2";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796629897;
+	b=PfdbyqiVf73nOhjuFi4qFIUZyS+um8Qsq8dQdcTtFxzt7KNfZ+kBi3BtxHg4xbMcy1GW
+	 SQ/e1Zv4wsHSxxgBruR+Byv3OyiMONWQ4sHPwiA726FH3N0G7FaRs/rftS5CPiwPhKrso
+	 /UIYfW0aBBOzDBAhAOzhJxeUFlMadOXfZvddpihuUt0KbJvvtbbZEr+P/tdHGw17PP/oM
+	 V+mJMFt7r9+/ragTJ7/McztVYuhMSmvbh/YYw08f/2BvNyhMYn/VQu8+kLI3rALtjWJiE
+	 6ZOHNGabWSzFqPTaZsvk1sGmYKmmDW4VVvYpQ2iGRqNdeyC/q6Zv5akD/Pa7HQZn2xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629897;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	b=RV3a9+fwZ9v3yRj7Iwi22WDb5n6UTyF2RGiWba5v+T5Gif53Nl3+QgA70H0Wl0/jphWz
+	 wKa1ig6QM1S9fLSyHPK2CwZW7bI53AjfLqA5yuofGixcJhgvgpkdvasoXHzkZ6dy001KH
+	 uzs/AqEKQa8aoa5RtKzASD/M28xhybYEA7x292BKPFiR1UnXNcog0JJ3TXo34LoktM/3J
+	 T7kxm0iKOgZTWjQa/ZKgdYyL3mNQHmboMe0d1MT23JrQABZXcICWbnO1Xglp8aCQy7s2w
+	 nrK7dUscjI8CelHqYiMdLIaRy4cWop9EyqK4vK+Iuj53ee48EstS3JAv03v1UP6jjlw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F627606A333;
-	Mon,  7 Dec 2026 07:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30A606A32F;
+	Mon,  7 Dec 2026 07:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hN/BKPt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23631F0093B;
-	Mon,  7 Dec 2026 07:51:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpgfSYhT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796629897;
+	b=aFj85Y4PjoGMzkyTw94ggaIkRBTAqCwTLrIZjl3u0WzE6ds+52uuWUNmePykPXWSyTFx
+	 TqbHgTze5MdeWan/uVpy8H4V5tlw3W//RU2bUriW/jf6z/93g5q1Gw9lTJkKdWDBoHLRn
+	 mEEc/qyP/Qen3ZAPVhG7Yqxttia0wKxYqJn1eMg/mex3eLfzKPUmv0xZPZGHzVoF1qPyj
+	 Mi/ihIYi0HA1uTM8VEjP4B9NihlqNqs3aTy28+bpWL4YgMh/JI6kQXwts97RvKiQNV+Tj
+	 QJ9qGTlRrTPAmjQDIMX/5VPVNBABn6U8q65LjzPSFFaXiUn71MC0zYMP04bE2X3vjow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796629897;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	b=QrW5H5Gt8lVTWVekcdtDisZzs63KWKBPyYaw00MaQ9jhnsES9gsVgVsJqgcc+V+8ULLO
+	 8zpBVrLS2gxdrmhWvocqAIH/XWlI2rlVNY1CwQixdw2csGRADRAPrJa0FscFaKZncB4+R
+	 E/ie2Aa3FwbB9nSqrsTCiTpChul+e3LifdmOJp04bWeIoIWN3DpBzekOV6ez2SUOXSxfS
+	 zuUDvXlbo5Lv8RHnV336h/qLOgaGmN9d+jCKtrBg39GOtfMYv0PMZLdiA/TNjbNpYGpha
+	 PXrNDmJ36i8dwOYNoCjJJlC0BPAy0JZPVHwCnJ+mzrUorJ1HVZubX9KGN24NjwQfLEw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B82841F0093B;
+	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629888;
-	bh=8mFDfE/EIeLKTsF6v/nW9XWBsgBkEB9thV/oQ4rAW0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hN/BKPt2xg5zD9DjOf4F1DIX1xzAtaiEWQr464C6Oe6aM2aSCzYPX/kCuUSWV+UHi
-	 A7scfm6ngJKlPJkFJTjM+zaDuAK34kFg+VqW69TneYKpPGzbxbYBjbhoA6ligxxMmS
-	 Jr8IGB7WNdSwRE554alrclG1RrXEV2ZtduW2sTtqs8ba0v0INCXJAkD5j596rMIM3F
-	 iDjdbHRF8x2S87NBDB6QhWBoLdHwu+JsZ62JsRK1PQVTDAn4BsWdqreCk2VVR8gS2M
-	 GQZMCOjFKdIQue4s9LPqpXsDpqZiBndjeQFDmcxIAFVFq0T1QVcgjJQv17nG3PUYy6
-	 DuCzAaOPiPRjw==
-Message-ID: <48af74e3-f8f0-411c-8e3a-f5311f5edb78@kernel.org>
-Date: Mon, 7 Dec 2026 08:51:21 +0100
+	s=k20260515; t=1796629897;
+	bh=E9K6czjNn8sZOlY2YoSxZpAfibx7MTF0WWZ03FuxYgA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UpgfSYhTUKvtkkiAheDBrfF1U5AZTuRWxDIZEkdKQbJ/T1oOohfWeusSmDw1ZsDh/
+	 cce+WQpFz6BvpjAUWnC89rUD679ZhS/Ft5l0i1dvoa/5dUbYNHOoTF+780bmXwnyZw
+	 WY7t2E0C4ii+cuSScbZKiZ5E0DpOtFYdXl0s4gEDCOYiTmfWrvXMSViFKxM+c8shpS
+	 iXuDR4KxRlD5Spg4XSk7+IGHndE6meBsOdgcLD17w8veoI32j4OMX91LSjWIfi6eOY
+	 LELtNLis9By7z5VSvERz736V6YaqnwL1yfRPGV9JenjowcqITyDUy6u/tlotDHH9mq
+	 WBgtHwmSjhQ0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4AAAF50B8F;
+	Mon,  7 Dec 2026 07:51:36 +0000 (UTC)
+From: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/2] kprobes, module/kallsyms: speed up large-module
+ symbol lookups
+Date: Mon, 07 Dec 2026 01:51:34 -0600
+Message-Id: <20261207-kprobes-mod-kallsyms-poc-v1-0-0964708222f3@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,80 +84,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
- Ethernet MAC layout
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
- <20261204-nvmem-byte-mask-for-split-macaddr-v5-1-13c12a99383f@oss.qualcomm.com>
- <ff0c4b91-9f49-4531-96e3-f032c9ea850f@kernel.org>
- <CAPTcHHQ41PZfM2J=zegZc6yDNqRX1KPhLKVzWHDncw6LxWhZvA@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <CAPTcHHQ41PZfM2J=zegZc6yDNqRX1KPhLKVzWHDncw6LxWhZvA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBAAf6Xs2YUmgqFeBT/Aa/GQbje69pGQV
+ VFK/92oxxmYWUA5CyvsqwUyP0UlzgXMpgK6+vnCKH1hsLXdGVs7HFKOHStOscfBj6O+J8UUCbf
+ OeTIhNJ4aKHnKHOT1W7dwOh7g/Jf66G5M9+8U1vUDyue+8IEAAAA=
+X-Change-ID: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
+To: Naveen N Rao <naveen@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-modules@vger.kernel.org, Lawrence Lin <deduce@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629894; l=3338;
+ i=deduce@gmail.com; s=default; h=from:subject:message-id;
+ bh=k3cURplXSNgeoU9vCyCISELBq8RGXrAK44O8FEkuisU=;
+ b=SDAAiGNfXY2QYesilitsd0Be37dJFKpJmrzpepi0MIEpKM8aukhy8M3rg+N3uzv6g6Pb3FWpv
+ RbagLBqAxR1CrGFvKMMaDlbmxtcNmRDOWysWucf07jLkFWiIXK3xOwe
+X-Developer-Key: i=deduce@gmail.com; a=ed25519;
+ pk=Ws6hmG/zoco3lMoykbeaYjo9S7a6sDddQY8EALjp9cM=
+X-Endpoint-Received: by B4 Relay for deduce@gmail.com/default with
+ auth_id=1106
+X-Original-From: Lawrence Lin <deduce@gmail.com>
+Reply-To: deduce@gmail.com
 
-On 07/12/2026 08:45, Hongmei Xu wrote:
-> You are right. In v5, nvmem-layout.yaml was missing
->   - $ref: qcom,efuse-eth-mac.yaml
-> in its oneOf list. With select: false and no explicit $ref from
-> nvmem-layout.yaml, the schema was never selected by dt-validate and
-> the example was not actually exercised.
-> 
-> This these will be fixed in the revised series: nvmem-layout.yaml now
-> includes - $ref: qcom,efuse-eth-mac.yaml in its oneOf, following the
-> same pattern as fixed-layout.yaml and the other layout schemas. With
-> that in place, dt_binding_check now passes cleanly.
+Registering kprobes against large modules such as amdgpu (69,780
+symbols on a Ryzen 3 3200U system running Linux 7.3.6) spends most of
+its time linearly scanning mod->kallsyms->symtab. On that machine,
+writing 500 probes to kprobe_events took 3.92 s (7.85 ms/probe) with
+the module prefix and 200 probes took 2.64 s (13.22 ms/probe) without
+it. Each registration can hit module kallsyms through
+trace_kprobe_address(), __within_notrace_func(), _kprobe_addr(),
+within_kprobe_blacklist(), and is_cfi_preamble_symbol().
 
-That's LLM output you pasted. Sorry, no time for such patches.
+Patch 1 returns early from within_kprobe_blacklist() when the target
+address falls in a module that has no blacklist entries. Patch 2 adds a
+lazy RCU index (address and name arrays of u32 symtab indices) to
+core_kallsyms, populated on a workqueue on the first lookup of a live
+module with more than 64 symbols, so module load adds no sorting or
+allocation overhead when symbols are never queried.
+
+On v7.4-rc6 in virtme-ng (4 CPUs, non-LOCKDEP config) with a 32,768
+function module (65,550 kallsyms entries):
+
+  kallsyms microbenchmark (2,000 lookups, warm):
+    kallsyms_lookup_name("bigmod:<sym>"): 318,899 -> 14,292 ns/op (22.3x)
+    kallsyms_lookup_name("<sym>"):        317,457 ->  4,359 ns/op (72.8x)
+    lookup_symbol_name(addr):              64,093 ->    159 ns/op (403.1x)
+    (2,000/2,000 address/name round-trip checks matched)
+
+  kprobe_events registration:
+    cold mod  n=100 :  334.93 ms (3.35 ms/probe) ->  197.22 ms (1.97 ms/probe)
+    warm mod  n=500 : 1488.82 ms (2.98 ms/probe) ->  832.81 ms (1.67 ms/probe)
+    warm mod  n=2000: 6169.39 ms (3.08 ms/probe) -> 3395.00 ms (1.70 ms/probe)
+    warm bare n=500 : 1654.80 ms (3.31 ms/probe) ->  887.35 ms (1.77 ms/probe)
+    rmmod bigmod    : 17.05 to 24.24 ms -> 15.71 to 23.33 ms
+
+Tested with LOCKDEP and PROVE_RCU enabled: ftracetest test.d/kprobe/
+passed 27/27, and 8 insmod/kprobe/rmmod cycles (including immediate rmmod
+after triggering lazy indexing) finished with zero kernel warnings. W=1
+builds cleanly on modified files with MODULES=n and with KALLSYMS=n.
+
+Feedback I would appreciate on this RFC:
+1. Embedding kallsyms_idx_work and kallsyms_idx_state in struct module
+   adds ~40 bytes per loaded module. Would allocating a temporary work
+   wrapper on demand be preferred even though it adds a small GFP_ATOMIC
+   path or falls back when OOM?
+2. Keeping index construction on a work item lets any RCU reader trigger
+   it without sleeping, while a batch sees a brief window of linear
+   lookups until the worker finishes. Is that tradeoff reasonable, or
+   would a synchronous helper for process-context callers make sense?
+
+Signed-off-by: Lawrence Lin <deduce@gmail.com>
+---
+Lawrence Lin (2):
+      kprobes: skip suffix blacklist lookup when module has no blacklist
+      module/kallsyms: lazily index core_kallsyms by address and name
+
+ include/linux/module.h   |   6 ++
+ kernel/kprobes.c         |  14 +++
+ kernel/module/internal.h |   2 +
+ kernel/module/kallsyms.c | 247 ++++++++++++++++++++++++++++++++++++++++++++++-
+ kernel/module/main.c     |   2 +
+ 5 files changed, 270 insertions(+), 1 deletion(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-kprobes-mod-kallsyms-poc-377ac1ff9ac9
 
 Best regards,
-Krzysztof
+--  
+Lawrence Lin <deduce@gmail.com>
+
+
