@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659277;
-	b=LSHLLXzEEJvVzkxGEKxbbjUa4pgv8WTUSF556Mldt2KXg+OEyfHE9cyP9b1eylHEfPus
-	 bLiBdBSuNCfOhMwQWcK9ARGez06lQTAaIOXdBgbuk1gm6fHM0ykDQqSphsX/a5htYfeaL
-	 XAfj2oc2lSw+6kPlHKq7q7j0HrJLeLte84NusOc3U9KDP7Mt3CxGY0XInZ/S2iRFFMx1J
-	 sIPULgdtsckKkc1nf2RG6U180OSakjQKbmSrEx/UBlM5LBl5/pRlVvE2f+RjAZQslstxf
-	 Sp8nPiV1aGzLmDsozs+/7fwpfuRG6iHzXGMe1tbCa+pQaEBUSq2fofNcgyJF/8AqN+g==
+	t=1796659289;
+	b=CKSZCpLhcy8gHb5zo8ALT45UnJq7xn9uu7iWL8GoVv8xFc30864XfNixTnzY23QdXWzs
+	 yrfaOtHn/Y5A+zPrRXMgTDMW9JKjfWRf7u3HwWAh7MpHJ8xleWm5C+KT+fbwi9iddQd7r
+	 4YWAdmaD9G7lkECNb/Pr0ja471XKO6lirVNjRTw+NEIxYrzYJ4gYivgnOUMVIQUiwBO+T
+	 xUhMfSk9DrSg6kV6yRrOUyerQDpReP6EyYEqk335ByG4E20JrZ09PvuTlV2UrvOLylpEZ
+	 soUI7ayUiid/4D+wvRQo34vOknF8t7UsGMsFklhpmwAInj0PgecMghxIWZlzxsFkQew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659277;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=agyswj0mc6U7Eq6a/j4Q9QD/pgH7kqW5DH3PXj/9WDk=;
-	b=If60J+IVlEdtqY5C+MtICuVm2HAEJW/0TAfKH/UuepKCxi4qdk+Z+yImXXRbz+UVTFuu
-	 MhUf3eEzT4ZHYvPwfl6cMb14Vf0kUliX/sXjcw/OwgFRRX+imEFikreJEHZvflntOkAi1
-	 j/D+BQ7kimCAy9IdB/CUtmM3ybfEOSAvUSaD4uq0Ka96tdpBbE0RlBPqkkXk8JumsFzwk
-	 ErM2vh7dblz5xPusjsV2bvtlR+pSrk5AxRPMQ3DpWPJ5gjPlkSQNSGpIzRzrSlBpmvKJf
-	 VsX9cFNMz9ngF1Rwq/w1O1Znixy9NicqmUoRBg4JRIGceeuvKtbaM8OwLVa/tm5TLOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659289;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
+	b=mcq8yXbXLVLyy3/PeXZZJKG5l1z0lwyz8LKXhGZ/elhAar10zQb7XWng5E6/v9GKqIfM
+	 HmnW7HayEk1biep8kMwqGRBTeKekRv6EhC2Qg+qIMNXz5HB96bszM8T/tpf6ObiiT6DjX
+	 y9rjbWuq9b7bfhC80JMmcQYPsAWRDfdEQlLHPHySeWmPky7MLoEhv3l6TXcV3iD4p8xT5
+	 usLzZLskjqVDau00cPErvzz4xN1LvDrsTBcrHjSVuYelN9sTRr7tYfyWPUp7lHEexEwGN
+	 7h769pWPUR+W/kbNidv2M08oiMQ43CDNOFZEANST5gcYeNcigWGsbCbo2ZFn/1nDUkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XDPh2n2X;
-	arc=none smtp.remote-ip=79.135.106.104
-Received: from mail-106104.protonmail.ch (mail-106104.protonmail.ch [79.135.106.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjE3EkJ7;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDDD606A335
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDDD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF1A606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF1A606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XDPh2n2X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796659273; x=1796918473;
-	bh=agyswj0mc6U7Eq6a/j4Q9QD/pgH7kqW5DH3PXj/9WDk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=XDPh2n2XpOEnKAz8sGbm2sB8+UuAQ/oHrVbDi3y0YpiDaXC/PU9ug/eLm4gf7gKgo
-	 6JWQEk++YK5qhobnlMqcOo7kuDUMS4NAMcS8aPSL6g8qClvCfWJI1oRCURc1CZGW3i
-	 N10BMQyX/LmGo+vNkdiY3JTzLUwZnZd70+QhM6duA6JXdmDuEO9+hF12Xc386o2QoI
-	 zVLh+pQT6f4AIXBeaYYR+h7dAP0b4SII5cvI5kcumkWK9zvZBRd47r+QjRX689P+VE
-	 iE89CYvat4N58DHjKcImAF/SwK/wW6NMKKXu3rf+7w3XEe+FUrJ/z+5+KGDsYh6eBW
-	 QaadDMzXpZBcg==
-Date: Mon, 07 Dec 2026 16:01:07 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <mEStaAe060mxlGEykVSPwUbNwvKyYIPJ1D_SaA8YJFSAP7sWV_o7pt7bKjk_-s_y6gMHdbq8u6dECQjigRASsktL8lvxWep5syPEIkfuXoA=@protonmail.com>
-In-Reply-To: <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com> <2DB1AA7A-ED46-4E7B-83CC-3DE5483D0DFB@posteo.de> <24bdde86205142ec5e6b08546a12c297e311126a.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: 8b84b569244aca92bf481379221dfb56bf097f83
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjE3EkJ7
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38190551625so4553310eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:01:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796659288; x=1797264088; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
+        b=GjE3EkJ7oRMAYv1wIyvXHkDSELJc9nyp+PTD/tyDZviOdLal62GqPlrfsXzCAic+Mm
+         sJnGYnYkm+8+KuKHeQ8VgklladHziMFTOzrX5rzdv6yRdw/YHeWs+LaOtUVHhZxFuwXA
+         GMFVF3FwukzY+Eocad423Sr4CA+sT+1PYzdXteGWq7I8SjcWSEfzrRK4y4XsnsJOxUJ8
+         5bpA8fLbt7ixdRqsPMNn9rLI5qELuavEnPst/etQPYZx26Kd+wpwpqtRKJbrxYTRReKm
+         bK5RANhAPtKg5MLPtZgCcxmJz5v7giFeXTN40e3Syjn54Vk147lNZEaJZmDTJXxJVc9T
+         mHTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659288; x=1797264088;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
+        b=RA8vzDZL65m1QqGWHlDubKYhuUsjaXbbXJPeAvwNL1wzMWekRKzPuHYNCX8g4X5cZ5
+         2RdDUx9eX3YVC/ywNt9tnJNNBJ4PeIe6o4kiC9HQHN+k+PfjP1O4cGHfN1iEhbkzb9Om
+         8C+pvTXZb2eG6WG2JVQj+xOG/5Twy+aI7i1DF5E2jUJaIef22jv8XR7OxjadDWaH/Sc5
+         mQyVF9cn6Us/a1BOHJ9mh/WHYN8HPB9rnd5T5mBY1gC2fum0XSKv9OS5JyCosZadtPh3
+         QQXROI5ZQR8PUwAmymlZJfYQGFkZdbJM95xUr64SrlL1ahCzPaBQu5VUIIVBXuQD3OeV
+         y0lQ==
+X-Forwarded-Encrypted: i=1; AL+hErHOj7yoO2gWvktb9tjb68rNcUPmSS41yvO79Q8jEv3l5KiraJ9dj+jpYYbqCLtKPDBsoiYW9W6Kkww/W1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQ6ZUp1e6/3GzbRv7TWgaQjxZg+Sn3HYIuBtQa580rr6cxBWVc
+	OgKC/JnYVtFoLSdo3zQKTn9NvDa39mvOpc1kCsL4L20ZoiqjsGWR+yNczb3Khq+e
+X-Gm-Gg: AZFdTZeUaUvJQoeyTawRU86JtHIS/IeyPQCRohREfUBHwlSLWtVFFmNgNOnTpD6d1Yt
+	E/bg8UpDnBCVMHKCJPMiYHsTyQ6c8AoT+Ox2ykH8LFdhEhMQ+I6plRBKc2GKhqGN/2uRcf5cLKK
+	LAvkf4Kjl68SsK5r3At4Ln2hLN6jMlb5Hg8p3uIZXn5q3EhlidGiWZw60ekEFQUdHGlbdwEldKV
+	kDK0+f7qqKIkIJZcP49g95VLoAl7ls4RYlStLhtoAa7A/ro4FjqEQZAg2Hf2ssHxjhtSHH/C33G
+	xENWpQI+cKIm3Vnb9WBKFFuV2QJSkXZwoYBiFvJASnzfpRebqaga3M4pCVV/0K3BV2YxJu8evtI
+	j8Ig9lm+8BfDsIFNxhqwKY0P5ejgxHp5pmcSHXlpXAno3SfiAod6+m/XEzVsRmgNk3k1wIPpYHO
+	N2qvVNGNl/fIIiFLT8WhxT7kR+AO+lRwJBWjEenf0nwjrmD+vM+JEp8CQ8YpJbt2GtS3OBVdOI4
+	O9A5u8CbGiF1rr30VZOc47vveEDB+7BMvfQ/t4FoOFpp3x2NDMM5vwmOd14vq/9QWLNf92xBeev
+	hczmloWt4OYLjq0r3SFAmM9SzGs=
+X-Received: by 2002:a05:7300:430b:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-387521e1bcemr15389797eec.30.1796659288220;
+        Mon, 07 Dec 2026 08:01:28 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm66980268eec.10.2026.12.07.08.01.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:01:27 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Gautam Menghani <gautam@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com, atrajeev@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
+Date: Mon, 07 Dec 2026 21:30:16 +0530
+Message-ID: <qzftulm7.ritesh.list@gmail.com>
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,63 +92,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-> Hi Tobias and others
->=20
-> Thanks for bisecting it, that matches the Fixes: c376a3456d8b tag in
-> Bart's patches. The hang at a98db518dde2 looks like an intermediate
-> state within that series rather than a separate problem.
->=20
-> To try to summarize where this stands, as I read the thread:
->=20
->   - Root cause: on Haswell with the iGPU enabled, the igfx DRHD has
->     no superpage support but the BIOS leaves CAP.SLLPS set on the
->     default DRHD. Since c376a3456d8b (v6.13) superpages are no longer
->     masked across DRHDs, and since 9b8b84879d4a (v6.17) block I/O
->     produces 2 MiB mappings by default, which exposes it.
->   - Scope: only with the iGPU enabled (Tobias's test with the iGPU
->     disabled is clean).
->   - Workaround: intel_iommu=3Don,sp_off.
->   - Fix: a quirk disabling superpages in that configuration. There
->     are three variants on the list (Bart's capability check,
->     Johnathan's/Tobias's PCI fixup by device ID, =C5=A0imon's), all of
->     which fix Tobias's system.
->=20
-> Remaining steps, as I see them:
->=20
->   1. Lu: pick the preferred variant.
->   2. =C5=A0imon or Bart (Lu asked =C5=A0imon to repost formally): post it=
- as a
->      proper [PATCH] with Fixes: c376a3456d8b, Cc: stable, and the
->      Reported-by/Closes tags for both reports.
->   3. Tobias: confirm the final version on the Haswell system.
->=20
-> I'll check the final version is a no-op on my Coffee Lake system
-> when it's posted, and pick it up for our downstream backports once
-> merged. Otherwise I'll step back and leave the rest to the IOMMU
-> folks.
->=20
-> Regards,
-> Laurence
+Gautam Menghani <gautam@linux.ibm.com> writes:
 
-Hello,
+> The tracepoints for hcall entry/exit currently dump the numeric opcode,
+> which is hard to decipher.
+>
+>  # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+>  # perf script | head -n 2
+>  qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=1136
+>  qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=1148
+>
+> Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
+> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+>
+>  # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+>  # perf script | head -n 2
+>  swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=H_RTAS
+>  swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=H_RTAS retval=0
+>
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 
-Tobias should post it formally since he made the final touches. If he doesn=
-'t want to, I'll be happy to do it. I would feel like stealing his and Jona=
-than's work if I did so otherwise.
 
-Honestly this issue is so dragged (my regression thread is the oldest and i=
-t's like 8 months old) that we don't really need any more confirmations. If=
- the patch works on Tobias's system (I cannot test on mine right now), just=
- send it. It either gets approved or rejected. The patch is very simple and=
- definitely better than what I generated (which was approved by Lu).
+Looks good to me. Please feel free to add:
 
-Please, Tobias, if it works, go for it.
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-Thank you.
+> ---
+> v2:
+> 1. Use a macro with stringify preprocessor directive (Shrikanth)
 
-Best Regards,
-=C5=A0imon Posp=C3=ADchal
+That made it look cleaner.
+
