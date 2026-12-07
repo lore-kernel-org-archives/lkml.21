@@ -1,54 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643628;
-	b=0n6Qgq7Y5IohD53WQ582yvvRXFqI4y+/p9lyLES8XWewviJvkC2zXA/5nKC4an+N5lxe
-	 rGnFHlr1ap4aJmeFSrDl/ReQ3mynT5s8AECCjTsblRz+H1SNyQb0PXl8z2aSBGTU9RP2C
-	 VeS2W51jjQqDGQudGbgWZ9bopOgCV2ma60zr/dxW7MwqmlwJiz4X7CWRgtqnjtc4cpTWZ
-	 RxTb2hP2dsYvvLHZXxxuD/ncb3O/6nK9WN/gHoRIwQ9duITBlM+8vD0jMSH/Cidr2PKie
-	 dkwAGgv6ej61a9zbdOabZ2j/1jmbMqFR3cotEBhrDlR54k+gcULJlhd30y3REktxtFQ==
+	t=1796643633;
+	b=uM0tbXhOs5IHGSmp8AwJLPUzAlG7J1BKS2NLHUWqqOIr8bwOON3VULJuLOO58PIF5FWV
+	 xAMZiBn+qpeicx+P430yT4LFjgV9s8nwb4xhrWJK5sdWQjwujNoarQ8FyyqI8T4i4402U
+	 CD85iBLuk6PbglDOEqfyTKVaLtd0SjVlVdAGM1JTSwMNjhq59iY0ymW9p8wd1FHI6ExW2
+	 g/EPaCCWGwfGsyDyHCvSXdTkfENrDSzDpRaRWay+TSrWpKLhqrF2vS2qKzhlc4PPs2kvB
+	 XMuOwGPzsV7ICfAm399WYlagmUlzdb1gfd0BC0cT8uYrkbA3Usk22dTwcEVEYgij0QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643628;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6CkRP/qS+1egqmBNPdVgo15cSGtBHaB7T2JCe2fJabk=;
-	b=Jn2Z0ajiiHell/gxqY53ttwv5U2PwALfgqK+8HzjeiD9u+FA0QI4WDsWhLEKdiAbaHB1
-	 5LC7PKpKooQ4KF28QX4lL2siwXbDKPTXbyf9gEB8xttI04vfwplGSk5xuCsg7CZAnjnAQ
-	 9Me/Mi1jCgKnAXE3aHdAAw3biy7bvlVWNWboH+PTv39S1iRxY5NV2IVVm/4dAkXzM989x
-	 zGyZkrAfVUywCPDk6Ag8X29QEQu9exYL4I7jyg6Gbw/lIjSePMSq9ov7pF0WCG0OKRatP
-	 ghEHiJhoWdu2SpTgODdHR5xOqPpjFFMSa5iH66ZEEthhnJ6dkHamsuJr6p3HHilINxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643633;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TcyuPGxh4m7k9teQ3veRhS8mlDkX5EogxEEy/rspgQg=;
+	b=5HIfRFs5EqaQAzE0NTcbYUcCJhe+at3MBGp6xZaxQtKlecQ1ocRZx4nJrjIKVwYCdDZ5
+	 vLoAwOlfIKow2xdOo7DC3n5TpKOdnNJX4+Ib2pyMemOnaDxsQoTgiBujm9Xu3V6/mIHmH
+	 3bvjhhsFAN71tEmh+Ncr8M0GkulK1H2AHiYSNBof5JTK/o0ZmwqByF4IDNB6othbLim7p
+	 SURmUsqJdwFYxyzsgBOhOOyZ388Yx52NZGBvQWY+g1aae6lKnGDDorMKRIMoIEPX9SzA6
+	 gSUHdTRoidWRgvAIM0b3fNOZtAvbBeJWcl2bO6VbCDP6IQYKfZ38OGjPPrFSvUJTtKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaMFv3Ft;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbV3Y3kD;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E54606A6A9;
-	Mon,  7 Dec 2026 11:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BC860A262E
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BC860A262E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaMFv3Ft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1271F00A14;
-	Mon,  7 Dec 2026 11:40:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643628;
-	bh=6CkRP/qS+1egqmBNPdVgo15cSGtBHaB7T2JCe2fJabk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JaMFv3Ft3yiT77Pe+omEyMfEed1DV/JiQgoN3genRHVd5UGQq1mMT/t35cRsJX06t
-	 RskPagHs5QXdvtogDuRBi1a1RDNu+3/4ZthPRffRAKVbvnoK+sAVLU0qVHlfUng9ph
-	 iJ9XZoXruCUIk4lWiIktUrVBo59s4hQbRHwL91xt2UBRGw1TDYeWNa6TXUxjL6uAsH
-	 5nnu64Y7KCKQ9PyW+DnRwXPFuv5FKqCiMUqZ8w2oVixDYNaCJGTiBgk593FjW0mFBj
-	 E/8AqAIBxn7DpcseXI4j7+7A10pP9t+Z/xvUs5G5f7ubvLW+HcMSP3XA9UFtUkWyHO
-	 VO0KI7Qk95gZA==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 19/30] MIPS: SGI-IP27: add L1 system controller support
-Date: Mon,  7 Dec 2026 12:39:33 +0100
-Message-ID: <6c4c220a9a22dbe3da48c91fe2a53567b4ea1559.1796598827.git.kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
-References: <cover.1796598827.git.kaloz@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbV3Y3kD
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so2133605a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:40:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796643632; x=1797248432; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TcyuPGxh4m7k9teQ3veRhS8mlDkX5EogxEEy/rspgQg=;
+        b=BbV3Y3kDkc4R+pXnfCYCC09MEFdRmyozuSAMxT5WSy+ZUmlTJlQiR9t4LpPhk9FOFe
+         SxVBf0SAk25HJ398EwtqesTQDL42cVkrmgYC9TpOYmlBhsv62OvPtaU6D6slnDIgv0GY
+         RsBZL2DhRgrks5DXr2AdvJ2PAEup4oWylalyAymNWKbGa8QEfQotiumV+6YdhSobYS7l
+         4GS3D+hoI4BVo3KX47NJcllYzfi/YpP5I0W0vmAWuV5dauHxltJmyUqwI0b/h8/Wl/Bb
+         L4gU+3kqreM2dkE+irCOgCb2IVBPM3o6XaeI6r4hrX1waADHP68qIytL56XQZ2UtaY0H
+         oYUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796643632; x=1797248432;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TcyuPGxh4m7k9teQ3veRhS8mlDkX5EogxEEy/rspgQg=;
+        b=i632X35P/G/Wbz56wb0JKQL72Sc68K+c3r67DQcMmwz+WGmcqF6/lH/eN+gt+1vjKf
+         74A5LE3+MsX+gfcTyhIqUk9s9ZsIpfIO77z3oTr+BwYvTCJ1NtgKumIASLWlaOg8xf61
+         divvoa4ekrgkQYkkDt3LEJ6eFgRSQ1CEjKcjqKxj9f88zDAxuntKmuCaYHI5Yr+C3vXV
+         9XcgYqCc+C4D0yIex1dHr7Vdk8id+FvEOYd8g1RRirrLck4f+uDmt3AyeV5C4v09A9z+
+         bkPAMiA6ueb4yUiR3+p0JGDfQT2rAuCd0ws3Qtj1AdmXDdbswwIp01rKdHGFO05/X8I7
+         OHbg==
+X-Forwarded-Encrypted: i=1; AL+hErFShyWCOYBKDmjOZ5bbR1QZX5fuvr6VR52p8lKiCyI2fieGxr6MAyKmSXuf+vl6gzc3t33Nknso9ga+GXo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjxadwd4CWM6GdcDAUv4rsAOYeVmTxCmKH6uC9keaTx3xvV+M/
+	wEvirFAvaF9347e9FZ67sMW+PdrkB6P26c6e6j5xNoFb3iVnxszgkqvQ
+X-Gm-Gg: AZFdTZd8rXwXCaLWHddbtqbPkcPcisda9rKnQq1N5ZNshtbQJmCQWxhPvx+Rn0nS3sJ
+	MnVOQTZgLIJgn4mTPbbofSma3KdnlkTdqUH7LdhIsD1bAx3ush70g9gIXJcafqkqvBGajcgFoGk
+	+hDSBxNELdpE4DVuuiGWd7lEZ7JmkXj2sLIx3EwDQBbQBslPq5jK0l9wM0JtZ54vZt7Oc7Of3nG
+	ieHjm+amW9zTq6y3qSsW9XtJzWUoiYLDJx5l9nnd5HfYwmSoWzdb16SYvbX4soyyRQYSZDppMRZ
+	4OdRn9Teg2bR4Ce9CWI89+tonZZT4MUjXWhXv9lFB0FD1avRreYUcQgk12NHC8seCgc3Wvn22W6
+	v6WbSIQy3RLZvoJFCFlpuZ996iiJt2pVfHUWOrpXduqy3da8bCuzsTw47MdLKhyjR5Cy+Ibnp7V
+	WPTOcci8ompCpjI3fSL0j2bw/eB+a2017Lesoh2IfDlYfJaRS+gL+yLh7a+ld2xy6FIlHLst4FY
+	Ct8YB4VkwkvhGAmtkv4WlLzj9pk74eClgpcFLq0tN1UxiAnOAGhb05eOSRoKHrc/OQEpxJcHypM
+	l6tQgiCgngkAP1JLVEWTSefNpp3VifDykYJsbc/dDrxFRzLPNcAb6SGq2AzQbXgzt8DWQZJHxnS
+	9MEq5H+HIdRljRrL86RJO5UhYyh3QsyZwBgx/WxJWSYJA
+X-Received: by 2002:a17:90b:2c88:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b5e063ec52mr8750349a91.18.1796643632342;
+        Mon, 07 Dec 2026 03:40:32 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm17178836a91.0.2026.12.07.03.40.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 03:40:32 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Oder Chiou <oder_chiou@realtek.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	u.kleine-koenig@baylibre.com,
+	Arnd Bergmann <arnd@arndb.de>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	amade@asmblr.net,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Chancel Liu <chancel.liu@nxp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Tristan Madani <tristan@talencesecurity.com>,
+	patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 5/5] ASoC: codecs: rt5670: Use devm_pm_runtime_enable()
+Date: Mon,  7 Dec 2026 18:39:26 +0700
+Message-ID: <20261207113926.491450-6-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207113926.491450-1-phucduc.bui@gmail.com>
+References: <20261207113926.491450-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,511 +125,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-IP35-family (Bedrock hub) machines carry an L1 system controller on a
-polled UART with RFC 1662 async-HDLC framing. Add the transport, the
-request/response core and l1_exec_command(); on a Hub every request
-fails with -ENODEV.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Ported from OpenBSD sys/arch/sgi/sgi/l1.c and licensed ISC like it,
-keeping its notice.
+Replace pm_runtime_enable() with devm_pm_runtime_enable()
+and remove the redundant remove callback.
 
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- arch/mips/Kconfig             |   1 +
- arch/mips/include/asm/sn/l1.h |  14 ++
- arch/mips/sgi-ip27/Makefile   |   4 +-
- arch/mips/sgi-ip27/ip27-l1.c  | 434 ++++++++++++++++++++++++++++++++++
- 4 files changed, 451 insertions(+), 2 deletions(-)
- create mode 100644 arch/mips/include/asm/sn/l1.h
- create mode 100644 arch/mips/sgi-ip27/ip27-l1.c
+ sound/soc/codecs/rt5670.c | 23 +++++------------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 818910b84705..723934613df7 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -759,6 +759,7 @@ config SGI_IP27
- 	select FW_ARC64
- 	select ARC_CMDLINE_ONLY
- 	select BOOT_ELF64
-+	select CRC_CCITT
- 	select DEFAULT_SGI_PARTITION
- 	select FORCE_PCI
- 	select SYS_HAS_EARLY_PRINTK
-diff --git a/arch/mips/include/asm/sn/l1.h b/arch/mips/include/asm/sn/l1.h
-new file mode 100644
-index 000000000000..e61935e2fac8
---- /dev/null
-+++ b/arch/mips/include/asm/sn/l1.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Entry points into the SGI L1 system controller driver.
-+ *
-+ * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
-+ */
-+#ifndef __ASM_SN_L1_H
-+#define __ASM_SN_L1_H
-+
-+#include <linux/types.h>
-+
-+int l1_exec_command(const char *cmd);
-+
-+#endif /* __ASM_SN_L1_H */
-diff --git a/arch/mips/sgi-ip27/Makefile b/arch/mips/sgi-ip27/Makefile
-index 9877fcc512b1..4b6aa641ccc6 100644
---- a/arch/mips/sgi-ip27/Makefile
-+++ b/arch/mips/sgi-ip27/Makefile
-@@ -4,8 +4,8 @@
- #
+diff --git a/sound/soc/codecs/rt5670.c b/sound/soc/codecs/rt5670.c
+index c34e7c590c85..98fb43f04a3f 100644
+--- a/sound/soc/codecs/rt5670.c
++++ b/sound/soc/codecs/rt5670.c
+@@ -3315,25 +3315,13 @@ static int rt5670_i2c_probe(struct i2c_client *i2c)
  
- obj-y	:= ip27-berr.o ip27-irq.o ip27-init.o ip27-klconfig.o \
--	   ip27-klnuma.o ip27-memory.o ip27-nmi.o ip27-reset.o ip27-timer.o \
--	   ip27-xtalk.o
-+	   ip27-klnuma.o ip27-l1.o ip27-memory.o ip27-nmi.o ip27-reset.o \
-+	   ip27-timer.o ip27-xtalk.o
+ 	}
  
- obj-$(CONFIG_EARLY_PRINTK)	+= ip27-console.o
- obj-$(CONFIG_SMP)		+= ip27-smp.o
-diff --git a/arch/mips/sgi-ip27/ip27-l1.c b/arch/mips/sgi-ip27/ip27-l1.c
-new file mode 100644
-index 000000000000..c8d63e2745d3
---- /dev/null
-+++ b/arch/mips/sgi-ip27/ip27-l1.c
-@@ -0,0 +1,434 @@
-+// SPDX-License-Identifier: ISC
-+/*
-+ * Copyright (C) 2026 Imre Kaloz <kaloz@kernel.org>
-+ *
-+ * SGI L1 system controller communication, ported from OpenBSD/sgi's
-+ * l1.c:
-+ *
-+ * Copyright (c) 2009 Miodrag Vallat.
-+ *
-+ * Permission to use, copy, modify, and distribute this software for any
-+ * purpose with or without fee is hereby granted, provided that the above
-+ * copyright notice and this permission notice appear in all copies.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-+ *
-+ * The L1 is the IP35-family (Bedrock hub) system controller, reached
-+ * over a polled UART with async-HDLC (PPP) framing. Every request fails
-+ * with -ENODEV on an IP27 (Hub) machine.
-+ */
-+#include <linux/kernel.h>
-+#include <linux/errno.h>
-+#include <linux/panic.h>
-+#include <linux/serial_reg.h>
-+#include <linux/spinlock.h>
-+#include <linux/stdarg.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+#include <linux/crc-ccitt.h>
-+#include <linux/io.h>
-+
-+#include <asm/sn/addrs.h>
-+#include <asm/sn/agent.h>
-+#include <asm/sn/l1.h>
-+#include <asm/sn/types.h>
-+
-+/* packet types */
-+#define L1PKT_REQUEST		0x00
-+#define L1PKT_RESPONSE		0x20
-+
-+/* packet subchannels */
-+#define L1CH_MISC		0x10	/* available for operating system */
-+
-+/* argument encoding */
-+#define L1_ARG_INT		0x00	/* followed by 32 bit BE value */
-+#define L1_ARG_ASCII		0x01	/* followed by NUL terminated string */
-+#define L1_ARG_BINARY		0x80	/* length in low 7 bits */
-+
-+/* command types and destination addresses */
-+#define L1_ADDRESS(type, addr)	(((type) << 28) | (addr))
-+
-+#define L1_TYPE_L1		0x00
-+
-+#define L1_ADDRESS_RACK_LOCAL	0x3ff
-+#define L1_ADDRESS_RACK_SHIFT	18
-+#define L1_ADDRESS_BAY_LOCAL	0x3f
-+#define L1_ADDRESS_BAY_SHIFT	12
-+
-+#define L1_ADDRESS_LOCAL \
-+	((L1_ADDRESS_RACK_LOCAL << L1_ADDRESS_RACK_SHIFT) | \
-+	 (L1_ADDRESS_BAY_LOCAL << L1_ADDRESS_BAY_SHIFT))
-+
-+#define L1_TASK_COMMAND		0x03
-+
-+/* response codes */
-+#define L1_RESP_OK		((u32)0)
-+#define L1_RESP_NXDATA		((u32)-0x68)
-+#define L1_RESP_INVAL		((u32)-0x6b)
-+
-+/* L1_TASK_COMMAND requests */
-+#define L1_REQ_EXEC_CMD		0x0000	/* interpret plaintext command */
-+
-+/* Async-HDLC framing bytes; linux/ppp_defs.h would drag in skbuff.h. */
-+#define L1_FLAG			0x7e
-+#define L1_ESC			0x7d
-+#define L1_TRANS		0x20
-+#define L1_FCS_INIT		0xffff
-+#define L1_FCS_GOOD		0xf0b8
-+
-+/* A raw iteration count, not a time bound: this can run before jiffies. */
-+#define L1_POLL_ITERATIONS	1000000
-+
-+/*
-+ * The L1 UART sits in the HSPEC "local register" window, reached
-+ * through the "remote HSPEC" indirection even for the local node.
-+ */
-+#define L1_RHSPEC_OFFSET	0x20000000	/* remote-HSPEC indirection */
-+#define L1_LREG_OFFSET		0x10000000	/* local register window */
-+#define L1_UART_REG(r)		(L1_LREG_OFFSET + 0x80 + ((r) << 3))
-+
-+#define L1_UART_ADDRESS(nasid, r) \
-+	((u64 *)(NODE_HSPEC_BASE(nasid) + L1_RHSPEC_OFFSET + L1_UART_REG(r)))
-+
-+static int l1_serial_getc(nasid_t nasid)
-+{
-+	unsigned int n;
-+	u64 lsr;
-+
-+	for (n = L1_POLL_ITERATIONS; n != 0; n--) {
-+		lsr = __raw_readq(L1_UART_ADDRESS(nasid, UART_LSR));
-+		if (lsr & UART_LSR_DR)
-+			break;
-+		cpu_relax();
-+	}
-+	if (n == 0)
-+		return -ETIMEDOUT;
-+
-+	return __raw_readq(L1_UART_ADDRESS(nasid, UART_RX)) & 0xff;
-+}
-+
-+static int l1_serial_putc(nasid_t nasid, u8 val)
-+{
-+	unsigned int n;
-+	u64 lsr;
-+
-+	for (n = L1_POLL_ITERATIONS; n != 0; n--) {
-+		lsr = __raw_readq(L1_UART_ADDRESS(nasid, UART_LSR));
-+		if (lsr & UART_LSR_THRE)
-+			break;
-+		cpu_relax();
-+	}
-+	if (n == 0)
-+		return -ETIMEDOUT;
-+
-+	__raw_writeq(val, L1_UART_ADDRESS(nasid, UART_TX));
-+	return 0;
-+}
-+
-+static int l1_serial_ppp_write(nasid_t nasid, u16 *crc, u8 data, bool escape)
-+{
-+	int rc;
-+
-+	if (crc)
-+		*crc = crc_ccitt_byte(*crc, data);
-+
-+	if (escape && (data == L1_FLAG || data == L1_ESC)) {
-+		rc = l1_serial_putc(nasid, L1_ESC);
-+		if (rc)
-+			return rc;
-+		data ^= L1_TRANS;
-+	}
-+
-+	return l1_serial_putc(nasid, data);
-+}
-+
-+static int l1_packet_put(nasid_t nasid, const u8 *packet, size_t len)
-+{
-+	u16 crc = L1_FCS_INIT;
-+	int rc;
-+
-+	rc = l1_serial_ppp_write(nasid, NULL, L1_FLAG, false);
-+	if (rc)
-+		return rc;
-+
-+	while (len-- != 0) {
-+		rc = l1_serial_ppp_write(nasid, &crc, *packet++, true);
-+		if (rc)
-+			return rc;
-+	}
-+
-+	crc ^= L1_FCS_INIT;
-+	rc = l1_serial_ppp_write(nasid, NULL, crc & 0xff, true);
-+	if (rc)
-+		return rc;
-+	rc = l1_serial_ppp_write(nasid, NULL, (crc >> 8) & 0xff, true);
-+	if (rc)
-+		return rc;
-+
-+	return l1_serial_ppp_write(nasid, NULL, L1_FLAG, false);
-+}
-+
-+static int l1_packet_get(nasid_t nasid, u8 *buf, size_t buflen, size_t *rlen)
-+{
-+	u16 crc;
-+	size_t rcvlen;
-+	int data;
-+
-+	for (;;) {
-+		data = l1_serial_getc(nasid);
-+		if (data < 0)
-+			return data;
-+		if (data == L1_FLAG)
-+			break;
-+	}
-+
-+	rcvlen = 0;
-+	crc = L1_FCS_INIT;
-+	for (;;) {
-+		data = l1_serial_getc(nasid);
-+		if (data < 0)
-+			return data;
-+		if (data == L1_FLAG)	/* end of packet */
-+			break;
-+		if (data == L1_ESC) {
-+			data = l1_serial_getc(nasid);
-+			if (data < 0)
-+				return data;
-+			data ^= L1_TRANS;
-+		}
-+		if (rcvlen < buflen)
-+			buf[rcvlen] = data;
-+		rcvlen++;
-+		crc = crc_ccitt_byte(crc, data);
-+	}
-+
-+	if (rcvlen > buflen)
-+		return -EMSGSIZE;	/* did not fit the buffer */
-+	if (rcvlen < 2)
-+		return -EBADMSG;	/* short packet */
-+
-+	rcvlen -= 2;			/* crc bytes */
-+	if (crc != L1_FCS_GOOD)
-+		return -EBADMSG;	/* CRC error */
-+
-+	*rlen = rcvlen;
-+	return 0;
-+}
-+
-+/*
-+ * Returns the would-be length even when the buffer is too small, and
-+ * SIZE_MAX for an unknown argument type.
-+ */
-+static size_t l1_command_build(u8 *buf, size_t buflen, u32 address,
-+			       u16 request, int nargs, va_list ap)
-+{
-+	u32 data;
-+	size_t len = 0;
-+	int argtype;
-+	const char *str;
-+
-+	if (buflen >= 1) {
-+		*buf++ = L1PKT_REQUEST | L1CH_MISC;
-+		buflen--;
-+	}
-+	len++;
-+
-+	if (buflen >= 4) {
-+		put_unaligned_be32(address, buf);
-+		buf += 4;
-+		buflen -= 4;
-+	}
-+	len += 4;
-+
-+	if (buflen >= 2) {
-+		put_unaligned_be16(request, buf);
-+		buf += 2;
-+		buflen -= 2;
-+	}
-+	len += 2;
-+
-+	if (buflen >= 1) {
-+		*buf++ = nargs;
-+		buflen--;
-+	}
-+	len++;
-+
-+	while (nargs-- != 0) {
-+		argtype = va_arg(ap, int);
-+		switch (argtype) {
-+		case L1_ARG_INT:
-+			data = va_arg(ap, u32);
-+			if (buflen >= 5) {
-+				*buf++ = L1_ARG_INT;
-+				put_unaligned_be32(data, buf);
-+				buf += 4;
-+				buflen -= 5;
-+			}
-+			len += 5;
-+			break;
-+		case L1_ARG_ASCII:
-+			str = va_arg(ap, const char *);
-+			data = strlen(str);
-+			if (buflen >= data + 2) {
-+				*buf++ = L1_ARG_ASCII;
-+				memcpy(buf, str, data + 1);
-+				buf += data + 1;
-+				buflen -= data + 2;
-+			}
-+			len += data + 2;
-+			break;
-+		case L1_ARG_BINARY:
-+			data = (u32)va_arg(ap, size_t);	/* size */
-+			str = va_arg(ap, const char *);	/* data */
-+			if (buflen >= 1 + data) {
-+				*buf++ = L1_ARG_BINARY | data;
-+				memcpy(buf, str, data);
-+				buf += data;
-+				buflen -= data + 1;
-+			}
-+			len += data + 1;
-+			break;
-+		default:
-+			WARN_ON_ONCE(1);
-+			return SIZE_MAX;
-+		}
-+	}
-+
-+	return len;
-+}
-+
-+/* The L1 multiplexes unsolicited event and console traffic onto one wire. */
-+static int l1_receive_response(nasid_t nasid, u8 *pkt, size_t *pktlen)
-+{
-+	size_t rcvlen;
-+	int rc;
-+
-+	for (;;) {
-+		rc = l1_packet_get(nasid, pkt, *pktlen, &rcvlen);
-+		if (rc == -ETIMEDOUT)
-+			return rc;
-+		if (rc)		/* bad packet */
-+			continue;
-+		if (pkt[0] != (L1PKT_RESPONSE | L1CH_MISC))
-+			continue;
-+
-+		*pktlen = rcvlen;
-+		return 0;
-+	}
-+}
-+
-+static int l1_response_to_errno(u32 response)
-+{
-+	switch (response) {
-+	case L1_RESP_OK:
-+		return 0;
-+	case L1_RESP_INVAL:
-+		return -EINVAL;
-+	case L1_RESP_NXDATA:
-+		return -ENXIO;
-+	default:
-+		return -EIO;
-+	}
-+}
-+
-+/*
-+ * One request and its response are a single transaction on the wire, and
-+ * each request carries all its arguments, so the lock covers one at a time.
-+ */
-+static DEFINE_SPINLOCK(l1_lock);
-+
-+/*
-+ * Interrupts stay off while the lock is held, so smp_send_stop() cannot
-+ * stop its holder before it lets go; reset and poweroff can wait for it.
-+ * After a panic the holder may be stopped for good, or be the panicking
-+ * CPU itself, and the panicking CPU goes to the wire without the lock.
-+ */
-+static bool l1_lock_irqsave(unsigned long *flags)
-+{
-+	if (panic_in_progress())
-+		return spin_trylock_irqsave(&l1_lock, *flags);
-+
-+	spin_lock_irqsave(&l1_lock, *flags);
-+	return true;
-+}
-+
-+/*
-+ * Run one request/response exchange in pkt, which has to be large enough
-+ * for both; returns the response's argument count.
-+ */
-+static int l1_transact(nasid_t nasid, u8 *pkt, size_t pktsize, u32 address,
-+		       u16 request, u8 **rargs, size_t *rarglen, int nargs, ...)
-+{
-+	unsigned long flags;
-+	va_list ap;
-+	size_t pktlen;
-+	bool locked;
-+	int rc;
-+
-+	if (!system_is_ip35)
-+		return -ENODEV;
-+
-+	va_start(ap, nargs);
-+	pktlen = l1_command_build(pkt, pktsize, address, request, nargs, ap);
-+	va_end(ap);
-+	if (pktlen > pktsize)
-+		return -ENOMEM;
-+
-+	locked = l1_lock_irqsave(&flags);
-+
-+	rc = l1_packet_put(nasid, pkt, pktlen);
-+	if (!rc) {
-+		pktlen = pktsize;
-+		rc = l1_receive_response(nasid, pkt, &pktlen);
-+	}
-+
-+	if (locked)
-+		spin_unlock_irqrestore(&l1_lock, flags);
-+
-+	if (rc)
-+		return rc;
-+
-+	if (pktlen < 6)
-+		return -EIO;
-+
-+	rc = l1_response_to_errno(get_unaligned_be32(&pkt[1]));
-+	if (rc)
-+		return rc;
-+
-+	if (rargs) {
-+		*rargs = pkt + 6;
-+		*rarglen = pktlen - 6;
-+	}
-+
-+	return pkt[5];
-+}
-+
-+/*
-+ * Send a plaintext command to the L1's own console command parser, the
-+ * same strings a human types at the L1 console. Such a command can reset
-+ * the Hub, or cut power to it, before the L1 answers, so an error here
-+ * means "no response", never "retry".
-+ */
-+int l1_exec_command(const char *cmd)
-+{
-+	u32 address = L1_ADDRESS(L1_TYPE_L1,
-+				 L1_ADDRESS_LOCAL | L1_TASK_COMMAND);
-+	u8 pkt[64 + 64];	/* command and response packet buffer */
-+	int rc;
-+
-+	rc = l1_transact(get_nasid(), pkt, sizeof(pkt), address,
-+			 L1_REQ_EXEC_CMD, NULL, NULL, 1,
-+			 L1_ARG_ASCII, cmd);
-+	if (rc < 0)
-+		return rc;
-+
-+	/* nothing is expected back besides the response code */
-+	return rc == 0 ? 0 : -EIO;
-+}
+-	pm_runtime_enable(&i2c->dev);
++	ret = devm_pm_runtime_enable(&i2c->dev);
++	if (ret)
++		return ret;
+ 	pm_request_idle(&i2c->dev);
+ 
+-	ret = devm_snd_soc_register_component(&i2c->dev,
+-			&soc_component_dev_rt5670,
+-			rt5670_dai, ARRAY_SIZE(rt5670_dai));
+-	if (ret < 0)
+-		goto err;
+-
+-	return 0;
+-err:
+-	pm_runtime_disable(&i2c->dev);
+-
+-	return ret;
+-}
+-
+-static void rt5670_i2c_remove(struct i2c_client *i2c)
+-{
+-	pm_runtime_disable(&i2c->dev);
++	return devm_snd_soc_register_component(&i2c->dev, &soc_component_dev_rt5670,
++					       rt5670_dai, ARRAY_SIZE(rt5670_dai));
+ }
+ 
+ static struct i2c_driver rt5670_i2c_driver = {
+@@ -3342,7 +3330,6 @@ static struct i2c_driver rt5670_i2c_driver = {
+ 		.acpi_match_table = ACPI_PTR(rt5670_acpi_match),
+ 	},
+ 	.probe    = rt5670_i2c_probe,
+-	.remove   = rt5670_i2c_remove,
+ 	.id_table = rt5670_i2c_id,
+ };
+ 
 -- 
-2.47.3
+2.43.0
 
