@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662181;
-	b=jnracBmiS8//RX7UsVbH0kZLboXDRf6JRlF7lJEH5gGyFfaL/tjRCjriLiwWYrLIiDe+
-	 42hLiT4Ku15diUNNG7W2vMjQwvqxnCKj5yNTTY9Eybo/YKEqRPuTitERk8d9+yTTsrATk
-	 FH6I6PjPldnoAsRGBh0fzw4CLRmWa0Xmmn1hkHsfvD4jWZXhlYg3buqcgEYaAE5MKlmVa
-	 +ArgB0KaPmOKkEa72Xoi81JptpOpCkgYg+bUC5usOnsrWPIC/AmbL8izo4JxhyJMRojOM
-	 rbBdrqiQb7/fno282pSont5l7s8eBNqpYpcSLIgVjjO5rWKC4VGwErAGpjVYXwRMjwQ==
+	t=1796662203;
+	b=wI/e1oXJdgkIxvOglFwxO09K2o6XctPBcwgcs7YHI4SZY7Ta6NVoXLEkSpBSTZ2PsIe1
+	 eP3swITmbX3+71zpcz94PCc+9ibyAuLPutQ+6wRQaUfoQgwzygpLU7d4mYElCcGbhN9zu
+	 P5BXKS4Nc2GMJdfB3tOmGrnG2KdWZkVLfTXFHa+DQzCQKGzcbvQSLMiwCz/01G2TOyYgv
+	 T/6rQSKJyKYtY9tZp4x4DkTx1JFDi90xSHpAepKB5+Bgbe3Ev2idGvgedW2SSTimJulNM
+	 qIwJWFOuTkwdhe3qtgGPgEvZ3O9/OOnotOIWBCF6Wumx50mMiMN2jNC1hwSyA/ZKKRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662181;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
-	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
-	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
-	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
-	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
-	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
-	bh=BiPvhAYGj44ffbTGGe6tscF7No2H0ra3r0IsceP3ll8=;
-	b=Jtn30vQ3hxq2QJBkwZWB0fv76CSGlmzHv9nKsX1oGPZLpq2II3+ORVS2gh/7gGRAKW7z
-	 SzCxJ9wQP/43JhikbWao6zIDgWoRtxSruH/Tcq2BHs83pQd4LmYf5CoRa2AJAxKP26Anj
-	 S3E8Lb6LlO26ERKXfQzv4xjHoZCfpIvk96tDIt8O+kbyhWVy7n3iJhKQ/xZQ07BftcxiM
-	 /P7RhjjZZHffo3inyWeyQlbq4MnDXmpe8BS91hbkx+YBEaTugXEGHGCTzTNL4Qhu6KyDt
-	 SF+XmuciLvg5jvTiKEYycFfP0Z0jT9G431hv2v7CWWE56oQFMXYf9WXb2XsxC4DGhbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662203;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	b=ZXMNIcpB0Y8J0RH4JwRpbXzkIEjODRScio1WcNbKhbvfverOgBq1EebTcZk0Sp/0xqea
+	 4otDS9zTMPsJbB4WT0oYOYcY4eM9zy0A95TCwFQFsj525UU63fCTAiSq7FjzH75TdWkq4
+	 ZAW/ly73+CGL9i7HqOzVd+Yz5o+ASUXgIK4gon4zQpzlPwNCydZ69MRvJa2KvvuqqW1Ir
+	 K0AIjSe6iegCzlYBGPW/wy6TtWSykvAr0e+yl9oYvLYUQS7CK+s+iQbziRrYe+YXWrogl
+	 JUjyyk2rPe+yboOm/Lz+ADaMOEMsnGD9Hj27ik6MlufAGVa63GCP9++9akPeCQgXVRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=astralinux.ru;
-	spf=pass smtp.mailfrom=astralinux.ru;
-	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=DyG6LoVu;
-	arc=none smtp.remote-ip=37.230.196.243
-Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E54606A322;
-	Mon,  7 Dec 2026 16:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E54606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DE772606A321;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=DyG6LoVu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
-	s=mail; t=1796662178;
-	bh=G0+VigUFjhenJu79ZmFR5GWtMMinXaEIZhigW9/+cr8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DyG6LoVu0dBFEBBmEUhgjc3NWIErhqAJoq88cU821Ptjml6f9bOjlCVi5O7rb63k7
-	 nxtBNvJOvmRO6c/E5zeUKhq+sFrAR/WH+UKmHCwWsXEUA6e22KubXuWzg/DrQ7Dhi9
-	 kJ0HVJZGVeA3zl6ZFEIpxPkPoKyMZ52ZlLoT3uUi+TRWXWCxcM6Sdz3XRy94RVlJm0
-	 ZhZYzh9CvhmbJzWlHt9TRRXe8h2L8h70l6I2m0dqka1zCPFgKsImbyw2qDgUmpCu5a
-	 J7XYn0V3If0h35aMfWy3SycoafcIBmuDsq8b/nknxy1NpYSHbWBDDdRANT8U2fPyf1
-	 fU4fhijFWKUYQ==
-Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
-	by mail-gw01.astralinux.ru (Postfix) with ESMTP id AD97E26229;
-	Mon,  7 Dec 2026 19:49:38 +0300 (MSK)
-Received: from mail.astralinux.ru (unknown [10.205.207.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 19:49:36 +0300 (MSK)
-Received: from DESKTOP-D46TNHI (unknown [10.198.23.253])
-	by mail.astralinux.ru (Postfix) with ESMTPA id 4jjp3h1Ks5zdM2;
-	Mon, 07 Dec 2026 19:49:36 +0300 (MSK)
-From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH 6.1 1/2] crypto: ecdsa - Harden against integer overflows in DIV_ROUND_UP()
-Date: Mon,  7 Dec 2026 19:49:07 +0300
-Message-ID: <20261207164913.893-2-mdmitrichenko@astralinux.ru>
-X-Mailer: git-send-email 2.54.0.windows.1
-In-Reply-To: <20261207164913.893-1-mdmitrichenko@astralinux.ru>
-References: <20261207164913.893-1-mdmitrichenko@astralinux.ru>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+RrHxYq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 45FEC1F0093B;
+	Mon,  7 Dec 2026 16:50:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662203;
+	bh=GuFADAX54CiKM6Wx2nDVZIMr5CavPX+EVGnTAkiAwm0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=C+RrHxYqiHoh8NEWBQ3WFnYmLHnR13wohQ+RlP0LMNygGGvXlWnusKpUwE0fjZNl2
+	 TlNW1HieRGm+EsgRTgd1rRIcXA4+nrNFSiCEbMUkTqZOvGi2fT+CPS16RBRmA3gtFi
+	 AhC8fEFDKW1/ShSoZeQuceFhvSsTTGf5OItOBfT5KRldnzQfMpDOzLYlSbctd0HeRw
+	 xncWAGkz3dRsQgHmH4SvuXgxa/kYr3V4/9NjuxqMtZP5qMBCqfRaxwY3AcaJ1e7jlI
+	 6vQyX7j0eKQvnT3dOFWqVj5Z/+IKjKpfqCMumf4sfFq//wIk1Rrz0M/IPMedRjafOu
+	 etUYZksYNsxPQ==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, HONG Yifan <elsk@google.com>
+Cc: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ Masahiro Yamada <masahiroy@kernel.org>, Richard Weinberger <richard@nod.at>, 
+ Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, linux-kbuild@vger.kernel.org, 
+ linux-um@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261204232102.1380500-1-elsk@google.com>
+References: <20261204232102.1380500-1-elsk@google.com>
+Subject: Re: [PATCH] kbuild: avoid recursive make headers when HEADER_ARCH
+ is set
+Message-Id: <179666028251.634644.11000162281106441279.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:18:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,76 +63,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-KSMG-AntiPhishing: NotDetected, bases: 2026/12/07 16:03:00
-X-KSMG-AntiSpam-Auth: dkim=none
-X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
-X-KSMG-AntiSpam-Info: LuaCore: 137 0.3.137 b38bf689564ab3736c649271a1585df5cebd87d6, {date_rfc_vio_soft_silent}, {Tracking_uf_ne_domains}, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;mail.astralinux.ru:7.1.1;astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;lore.kernel.org:7.1.1, FromAlignment: s
-X-KSMG-AntiSpam-Interceptor-Info: scan successful
-X-KSMG-AntiSpam-Lua-Profiles: 208216 [Dec 07 2026]
-X-KSMG-AntiSpam-Method: none
-X-KSMG-AntiSpam-Rate: 0
-X-KSMG-AntiSpam-Status: not_detected
-X-KSMG-AntiSpam-Version: 6.1.1.29
-X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/07 14:09:00 #29052452
-X-KSMG-AntiVirus-Status: NotDetected, skipped
-X-KSMG-LinksScanning: NotDetected, bases: 2026/12/07 16:03:00
-X-KSMG-Message-Action: skipped
-X-KSMG-Rule-ID: 1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=736; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=55VE46ndIiNHYhjsUznvKi7Tn79UOrtkJ9kuKJxB6rY=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrFtw9H1CoHIGZQuRSkaF5HuQATAxJQy6N9wFIE
+ DrlHPPjfpiJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxbcPQAKCRAHUgpwFiYS
+ aco2EACeqY7S0jqbkCFm8bkNw6C4egWheS1GHY+0aVPtzY8uF9RrDtU+1d5qaXi/iBLJnXTfdrC
+ vBmBdX15kJx/E+Ekj5qgd0La6kT/8VQfuxwJmASniu80MRb+v73CVE6I6BBIQX7TiPjHkrGL+S8
+ U/5Co4XAsSoMLBCwF10zMCdLgWPzeL+Qg1t9XW5rdIMHqlJxAM2TbqXJgXbsx9zh5g5PTLB06cH
+ NY13d8qKy69Wt4MUxJ0FY4V0nVLoC1TB/4kvFFMU9jF3dvYjzfdGgUj3Bmzs6Ik9cZHuaL9RiWP
+ N6PikvlFGKePGSCT43GpVqrj/42LRG3SU3LpbZd6EaS2Fb5Sed9i/MxepWQ9IvdJ4eI+HEkm4jQ
+ z2Yie7Yk0bp3s2V4liZmE1BbtDxR0KtxCFmDsOt3DAJu1E7NBdYfLomWtoepJjJgrfRLGZk739n
+ s6btiTUMwU2ywNL1Lm+9YNA9HI8Igf0y3CxrU3w0NcNqYYJazjD1Ef4/QF/sxdH2jE9PuP1DosX
+ xIdln99NrYtSEEp+82Tvyzm8B8Ha2fyBhD210rjp7+NLsQ/kQWonwzUoQk3yG7zO1/vMuIYzkeG
+ 428EJVie2k7fLoCRuMkurLjANXAh67pMADmHv5DdRNFNY5cKXYx4YtG6wnC3ia9nJ29MzMwxDW3
+ HSBvWU3yS3clDsQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-From: Lukas Wunner <lukas@wunner.de>
+On Fri, 04 Dec 2026 23:21:02 +0000, HONG Yifan wrote:
+> kbuild: avoid recursive make headers when HEADER_ARCH is set
 
-commit b16510a530d1e6ab9683f04f8fb34f2e0f538275 upstream.
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
 
-Herbert notes that DIV_ROUND_UP() may overflow unnecessarily if an ecdsa
-implementation's ->key_size() callback returns an unusually large value.
-Herbert instead suggests (for a division by 8):
+[1/1] kbuild: avoid recursive make headers when HEADER_ARCH is set
+      https://git.kernel.org/kbuild/c/5c07d041
 
-  X / 8 + !!(X & 7)
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
 
-Based on this formula, introduce a generic DIV_ROUND_UP_POW2() macro and
-use it in lieu of DIV_ROUND_UP() for ->key_size() return values.
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
 
-Additionally, use the macro in ecc_digits_from_bytes(), whose "nbytes"
-parameter is a ->key_size() return value in some instances, or a
-user-specified ASN.1 length in the case of ecdsa_get_signature_rs().
-
-Link: https://lore.kernel.org/r/Z3iElsILmoSu6FuC@gondor.apana.org.au/
-Signed-off-by: Lukas Wunner <lukas@wunner.de>
-Signed-off-by: Lukas Wunner <lukas@wunner.de>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-Stable-dep-of: fb3e566cafc3 ("minix: avoid overflow in bitmap block count calculation")
-[mdmitrichenko: Only backport DIV_ROUND_UP_POW2() in math.h. The crypto
- changes use ecc_digits_from_bytes(), ecdsa-p1363.c and ecdsa-x962.c,
- which are absent in 6.1.]
-Signed-off-by: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
----
- include/linux/math.h | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/include/linux/math.h b/include/linux/math.h
-index 439b8f0b9ebd3201b48cfe82c134e379d398dc3d..a0f943e145eb41a207ab1b6696863e34dbb6c9e0 100644
---- a/include/linux/math.h
-+++ b/include/linux/math.h
-@@ -34,6 +34,18 @@
-  */
- #define round_down(x, y) ((x) & ~__round_mask(x, y))
- 
-+/**
-+ * DIV_ROUND_UP_POW2 - divide and round up
-+ * @n: numerator
-+ * @d: denominator (must be a power of 2)
-+ *
-+ * Divides @n by @d and rounds up to next multiple of @d (which must be a power
-+ * of 2). Avoids integer overflows that may occur with __KERNEL_DIV_ROUND_UP().
-+ * Performance is roughly equivalent to __KERNEL_DIV_ROUND_UP().
-+ */
-+#define DIV_ROUND_UP_POW2(n, d) \
-+	((n) / (d) + !!((n) & ((d) - 1)))
-+
- #define DIV_ROUND_UP __KERNEL_DIV_ROUND_UP
- 
- #define DIV_ROUND_DOWN_ULL(ll, d) \
+Best regards,
 -- 
-2.43.0
+Nicolas
+
 
