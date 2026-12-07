@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617521;
-	b=5YGsFfKQ9psOIDOOzjLIooxMNSvgSu7t/aA9z970aDcMscijCaxPTuK705vOw/VikekH
-	 X1jtYUa8kEQm5rfdZqUTAVhvDiQAS74OJJdGSeLi4Aq3OnejZSFi/nircTGlsyhjmqT9P
-	 g4c/KFPbiSHIKgCcn+pXNkQls8SuhvLoXS11aoz5RkfBx/19QPzEMf2WPOCapqFhwPpgP
-	 7iuZrOIvvP8IUtf0ePQDCs0hbTC23xBbjnP5EzJ3BIz1BBadZtYoY5ovQh1i6p0FINsr/
-	 CXIvvbH30ZxO+0wW4Ae4YGmkZYJlzuBUJmWaqeULfFi///HVkB6zDU0RGID/TvvhIiw==
+	t=1796617524;
+	b=XAuRjVQpFJyKIqHxtghmopkivti3/PtCpiKICcQT5/sfciQHQtE8Q7SlhCNd0SdpRPx7
+	 3DxwxwFcBYxyyoILn5dDQptw5vy+z39acxKlUOi4UPvcuryNYk/pTNWSKdbvBsVu9eOvg
+	 7dOmD8HEeHRshv/VGadB5eNpKSIFxXyfqJqpB22kybuFCD8mr5NlyWWLzoDLyk4jJhwW9
+	 Vs7gct50sQPihtAL0KrQdti8NJlouiGww2VgGuFGT+8CalqUH8lvlNS6W24Hy0W9rZhDp
+	 X+N82ellbezLrUzN1/lkoGX0jSIJwgvLi1PRM+6M9VtXrop2LnkyoBxJ7RSEcrW1jxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617524;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:
 	 In-Reply-To:References:From:Subject:To:Cc:MIME-Version:Content-Type:
 	 Content-Disposition:User-Agent;
-	bh=kTYR6VyJd4vImVok0XpaT77PP29iNyagkCXVODz01gE=;
-	b=DYsNkJ2BLfGlW4ysRP4/OVxU68jFNBSAX65otWJTbLhmLf5idgGbpFHcJRWP5S3MywMl
-	 3zC/UAeGtPni2QJz1Bz6jTerP8pVDYwZ3x1GjcgsPNGThi8DsRDFHlJtfNu8Oev/ay8S1
-	 skcD7aq8LTvBeaS49+/weIWCp4Jzzd7Wr3RW0WmrdiPGYoa4zoP6KWVAnz+Hgj9G/UD5I
-	 kX3On0+dfrcptiYpiKm+Zfc2oMr0YD5zPCJjQDeE2pGV3s+VZJINeJ7m+U78GMhsSR4DF
-	 GSzfhHsPzzXk5dusw9k5hWp92VEsW9S6fda7qgZBTHFLBMH8yD+5e8fBN0iESi8iSjg==
+	bh=VxVYl2lTLJonmtOYQ2mAx3jKVtoKQbnC7VSuCOZpyWA=;
+	b=u6ULInW6/3NAJnzob2ZIZq/Kae2QWDTkKrC4KDJezljOSHQ46O7wS5Xt9gvlVoEVsIfg
+	 cvvOWGhStCkEXg46jX0kAzSkfJazC5lc1XhPit78N0eCt7qecEC16xk5PHtEC9I3RApvj
+	 QHfPxaqOxFTMJS5IVGYshc8CY3Rfa6WHyya9/VbTSIqdbsT39sUjKGjyMfmVjJdOimOyQ
+	 EYqaCKy6rV1QzbEEae3ZjyDE4hgFF83BYkU4TGX1O77dfnXfjhPxgDsgqkUOFAK73GPQc
+	 evysSy5RDFblu0uRqoX/BGeaSN15lRE8dvVDCZiDxlufdMKl1uNxKt+ylarIFIUQmIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MDbX+GoC;
-	arc=none smtp.remote-ip=74.125.224.130
-Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=vRFoecUc;
+	arc=none smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15653606A684
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15653606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ED3606A332
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:25:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03ED3606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=MDbX+GoC
-Received: by mail-yx2-f2.google.com with SMTP id 956f58d0204a3-67ec6215f4bso1236188d50.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:25:20 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=vRFoecUc
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db6d4054eso2635053d50.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:25:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796617520; x=1797222320; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796617523; x=1797222323; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=kTYR6VyJd4vImVok0XpaT77PP29iNyagkCXVODz01gE=;
-        b=MDbX+GoCGmSw4c8U/7ICw9o7gPeP+OgsZCdxl7GWq68gXJCh61Y9hbfvqcMssVWHfF
-         HUOs3F1tlHJhO5+xmMsUlCqjRLhvCECZj6QdVqAWh8ji1NP/IU3o7ntpehEw5Q7YQv/3
-         DPoPw2XqLHc45hoED4NPv3dq9mk8N8vU/jSX4=
+        bh=VxVYl2lTLJonmtOYQ2mAx3jKVtoKQbnC7VSuCOZpyWA=;
+        b=vRFoecUc0bQhAbknK7ifXusdULDMGTKRmECDpLwk5Ge7csMzjCibsFgtb/2uuZ1Fyv
+         B44wPCD5ZUZOGWt6Vs6NC1suHW6gqF/MeX9Q577FjKhg7XWtmWX3eaoNQOY4YlomgRfg
+         0Kb9KvLjseLmmg58v3MnockTGaAgc7NsADPII=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617520; x=1797222320;
+        d=1e100.net; s=20260707; t=1796617523; x=1797222323;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kTYR6VyJd4vImVok0XpaT77PP29iNyagkCXVODz01gE=;
-        b=PZ9WUgmR0OnPng74gqjd5WcoCn8IrfpRz4/T8KSrn+7WxXt1OOxGSJroVDw1R1EKla
-         DHEKv9HTivGoaA9YhLb+Z1qQMha84if26hY2hpDMZq5anmYWf0kJ5TziIjrr0Xm7tqMd
-         jr8/hfb/4y2KfG1zol8F9XJ3OYQWgH+rWhnp1IC97dLsAr6fKMIHfsdm4uSXnWFl+bpj
-         h/Ka/a7w+nXSpNEv7Nncf1nV4XpSCMcGPaDD5dwp3FlDXMlOc0ps1bjF3U0SndVKoXRq
-         KGZbd3ic88ez+3FeDHovNJ5XTCH690Vt6ihoVdyEsLewctOpZPR6NZNYced1m6FuhPht
-         DAsw==
-X-Gm-Message-State: AB4q+uEVmyuMSVtH6VApaEQ8JUZ7kXni5dFAKRciAd6UotmsjXDaEWwv
-	3021upFPHA2cvedAg98Q0sCr7R+8QMxMdHtNQI7SGd+gWIavJSlfZwM6wSQDsEp/CG0=
-X-Gm-Gg: AZFdTZdTCtBsd5X0gGN9If1el8x00tuWDq3s/J0CPjSfJCWvxU/pCK4IwU3w1XIjt8j
-	jPg/4mkfieSIltNEMHtph6+ixZMMYqONpqiZYO9i+k8Cqv3U7Vx6z6GGF+nm+fNcLZIwsZRMR6d
-	xSNTDaeWyI8efuOwUWHVj2cUC05au2E/WPTnW0rpreuOzZVZZqOpEZPzc5px2ex+We7VrODaUdn
-	BkwjWrrM+twrGVGc1LkZmBI9vQhpj+/HQPlD6UBSU5z/C06P9prE4SwNXMw3t6kWyBFmt+zAxKo
-	pBvtqtMNtIGEaWHFi8eYi6J5H+x6CMQ3HthacWVwCUbZtR1DN8SQLS8Dv3cQJ9H4z5HxRpiBJPn
-	wU7pU5aO3ZPf6mPeFaUF+DdS4QyEtqjz43KiSL7UPk7N2ExdrHRC8hyvvmEXmJH5wWRh4rIpXOM
-	BR9r/kxcV9laptEyqwKxjC1AB5vU3NTJmiawDEsla6hXwBGyovHxPKzXtrhtgZYtyikY4pMLqRZ
-	jT2xz48cPbQ7A3WiRdw2yqbrgoY4NOdWvIo/lu/MrTUkFaU3ar+5G1cHTQZEjI6DggObu+L98ro
-	ixy486VW3OM04oYq50MHfRPfYy6Fz2kRicz/vgTLCxspqCkVx7t76twYHGKPPB6kqWqdp5Mx1oq
-	WB+O7kJ6hGhrYMRX17oSGLQq8ImgQ4wJd3ZpbJUcp2vkqIECuFxrna0eK7MztX8Gf+3h4iWuk7k
-	m3TQbHsUguuzVRN1zw7oKN90HWChpbThMFV5Wcny5aC52VjBH/u0OVaL4hNY02EaDMn5esPpZb9
-	o/sx4xLARQypIfPuHJFDHw=
-X-Received: by 2002:a05:690e:4146:b0:67b:e544:7adf with SMTP id 956f58d0204a3-67f724426abmr3103636d50.104.1796617520032;
-        Sun, 06 Dec 2026 20:25:20 -0800 (PST)
+        bh=VxVYl2lTLJonmtOYQ2mAx3jKVtoKQbnC7VSuCOZpyWA=;
+        b=JSpkJ2Rw8VgGIrtVo5kzHGPvQZ8pv6ne0t/n5Q78z/WxAftLyFN0JfXT+b25lD5amt
+         cE11Vy/RwSftOBU9shKAAlOSjMpn5olWmhG3kQh/+UQT0FQl08Lppmk39dB0N4CHoaZn
+         kxhe7B6qcNZ648vyLuoHW5Z15ixPaDRfHXYJDAe2NQ3w0TjNCXTY6hmCYqPTJXZWRqdZ
+         Ge3NAvqN3TRER9o/ncDB2oB4vYbxYn0D+ya4NsWNdPXjHftRJIm1OSS2OPlwg6TAwwbr
+         1jNwJySogIoAWUzvK6NaUxKx6Y3QhX4ClhwGo8Bsxk4aaR665aZVgyxEZ53ekEkmPhEw
+         bS9A==
+X-Gm-Message-State: AB4q+uHhV2xMV3DI21P6WNdE1bG/fc0ADmxEVFrQ5T//uvt1JvISnrfl
+	YImV0gTATZXTUC9n9fE/f+0AO6zwc3F08kICwJdU8EIu89wL8n+7ucg9i2sCPYPBc6c=
+X-Gm-Gg: AZFdTZcdMZJumBTnO4c6tpH6X6hnPRBl9R4qUzy4ow0jZ528Z+T/2J6BRGxpE5Q1wox
+	nDD0fKiImIpsgJs0ZPlBr44CfoKmvAyMyODJ8Gb8hKqlGoaUP/T2CWGmCeChRewRHfDqBAH3u6B
+	0bsNsTdwIMPQToTfL7Aprd09cml02OQr8G796qm+7CRymLeLg6zkLB7EPqLdM7X0y4l4K+baikN
+	fe2Yz/v7tS4Qb8o3ttWkFB+odpUBBits0yT4UxjvQEDwb7UbXPI78PR1v4vr5hs9xNalxmbn+Gz
+	NwzQ+tW1cLFt1lPt1W3lyDTPpY3+x/vhOVQ+GLU1X2HkBofXUNGvLajff1FeL6pW2wxp08bYAEM
+	rI1I2FFi+bfJq6pvLQW0cOPYlNQe0B5FJlYtLoymyucNLFNxLGRXwTKesRCrcWWiWkzGnzjtuQE
+	1XchVrJ9CBUbCQHKsDZdfJXid1cLTAYpzVWne2D+7o4HA6v1w/lW+HDQK7QzwdFXcx9PCk990ci
+	Bn0fA+XMDIwgT+GzdysWIykHI//IMK9O+kZk+6AS2FgTGlACs7Y8TEmNKcqnZkEGlOQEvTZF6fD
+	L8+NarkHymfl/9ho6yLzvUXPQ88ExbhYCECzT5CvBsFTbLdve83+fxXWUxVkomN+N5MEgsY7Zfs
+	qevufTDq3CBgCocKD076Lr0Bws0WO3Up53ClvLxDUi7JOtjte+F1nRB06ITHc1uqQ46PosXsbqX
+	d9S/Qd3hX//0Q3UZTJKGDyvErRWPIV9sWdYriCG7FlQg2j3p5BRRbZDDQLFo4GSNKyuPNG41+kc
+	3gAxEAYNdpCtn9U4S6ytnARfq/28LqduBz8uHCRtYW3
+X-Received: by 2002:a05:690e:1449:b0:67d:e499:b2ab with SMTP id 956f58d0204a3-67f6f35d82bmr4428241d50.71.1796617523147;
+        Sun, 06 Dec 2026 20:25:23 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67efe960420sm4061264d50.0.2026.12.06.20.25.17
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2da22sm4336202d50.23.2026.12.06.20.25.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:25:18 -0800 (PST)
-Date: Sun, 06 Dec 2026 20:25:15 -0800
-Message-ID: <1d31d23ffb33cc05170d84dcc2d688233f86b2d4.1796617059.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 20:25:21 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:25:18 -0800
+Message-ID: <94ea2351bc9fef9ac069d6b842f14af4597b627c.1796617059.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v9 07/18] printk: Iterate registered consoles for delay
- suppression decisions
+Subject: [PATCH v9 08/18] printk: Add synchronisation for concurrent console
+ state changes
 To: Petr Mladek <pmladek@suse.com>
 Cc: linux-kernel@vger.kernel.org,
     Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -112,104 +112,79 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-The printk_delay() function applies boot_delay and printk_delay_msec
-delays when messages are printed. Currently it decides whether to skip
-the delay by checking if the message would be suppressed based on the
-global console_loglevel only.
+The syslog actions SYSLOG_ACTION_CONSOLE_OFF and
+SYSLOG_ACTION_CONSOLE_ON currently run without any locking. This creates
+a race condition if two processes attempt to toggle the console state
+simultaneously.
 
-With per-console loglevels, different consoles can have different
-filtering thresholds, so the global loglevel alone gets this wrong in
-both directions. A message which the global loglevel suppresses is not
-delayed even when a console with a higher loglevel of its own prints it.
-A message which the global loglevel lets through is delayed even when
-every console filters it out. We should delay if and only if at least
-one console will actually print the message.
+This race has existed for donkey's years, and it can already lose the
+saved loglevel, as shown below. Upcoming changes will introduce a second
+piece of state (saved_ignore_per_console_loglevel) to be saved and
+restored, which would be lost in the same way.
 
-Introduce suppress_message_printing_everywhere() which iterates over all
-registered consoles and checks whether the message would be suppressed
-on all of them. The delay is now skipped only if the message would not
-be printed anywhere.
+Here is a demonstration:
 
-As with the check it replaces, this only takes effect for callers which
-pass the loglevel to vprintk_emit(). printk() and pr_*() pass
-LOGLEVEL_DEFAULT, which no console's loglevel suppresses, so they are
-still delayed whatever the consoles would print.
+ CPU 0 (SYSLOG_ACTION_CONSOLE_OFF)        CPU 1 (SYSLOG_ACTION_CONSOLE_ON)
+ ---------------------------------        --------------------------------
+ // saved_console_loglevel is DEFAULT
+ if (saved == DEFAULT) (True)
+   saved = console_loglevel (7)
+                                          // Race triggers here
+                                          if (saved != DEFAULT) (True)
+                                            loglevel = saved (7)
+                                            saved = DEFAULT
+   // CPU 0 continues, unaware saved
+   // was just reset by CPU 1
+   loglevel = minimum_console_loglevel (1)
 
-This has two side effects. The check comes before we look at whether any
-delay is configured, so every message now takes the console SRCU read
-lock and checks consoles until it finds one which would print it. For
-printk() and pr_*() that is the first console. The whole list is only
-walked for a message with an explicit level which every console
-suppresses, or which only a console late in the list prints. I have a
-plan to move printk_delay() into the console flush paths separately [0],
-which would make the walk unnecessary and cover printk() as well. Also,
-a message is suppressed everywhere while no console is registered, so
-messages which are stored before the first console registers are no
-longer delayed.
+The result is that the console is now set to the minimum loglevel, but
+saved_console_loglevel is LOGLEVEL_DEFAULT. A subsequent CONSOLE_ON call
+will see saved == LOGLEVEL_DEFAULT and thus refuse to restore the
+original loglevel. The console is effectively stuck in quiet mode until
+manually reset via sysctl. Oh dear.
 
-Link: https://lore.kernel.org/all/aTrjHxZN_RpSw9lK@pathway/ [0]
+SYSLOG_ACTION_CONSOLE_LEVEL also writes console_loglevel and resets
+saved_console_loglevel without the lock, so it can still interleave with
+CONSOLE_OFF in the same way. It gets the lock in a later patch, which
+reworks that case to restore ignore_per_console_loglevel as well.
+
+SYSLOG_ACTION_CONSOLE_OFF and SYSLOG_ACTION_CONSOLE_ON are only reached
+through the syslog() syscall, so they run in user context. That context
+is allowed to sleep, so acquiring a mutex there is safe. We also already
+make use of syslog_lock in SYSLOG_ACTION_SIZE_UNREAD and
+SYSLOG_ACTION_READ, so this is consistent.
+
 Reviewed-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- kernel/printk/printk.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ kernel/printk/printk.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 98d1a0e36606..b2cbbbe5fa43 100644
+index b2cbbbe5fa43..df51a4fbf9c4 100644
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -1374,6 +1374,41 @@ static bool suppress_message_printing(int level, int con_eff_level)
- 	return (level >= con_eff_level && !ignore_loglevel);
- }
- 
-+/**
-+ * suppress_message_printing_everywhere - Check if message is suppressed on all consoles
-+ *
-+ * @level:	The loglevel of the message to check
-+ *
-+ * Iterates over all registered consoles and determines whether the message
-+ * would be suppressed on every one of them based on their effective loglevels.
-+ *
-+ * This is used by printk_delay() to avoid applying delays for messages that
-+ * no console will actually print.
-+ *
-+ * Return: true if the message would be suppressed on all consoles, false if
-+ * at least one console would print it
-+ */
-+static bool suppress_message_printing_everywhere(int level)
-+{
-+	bool suppress_everywhere = true;
-+	struct console *con;
-+	int cookie;
-+
-+	cookie = console_srcu_read_lock();
-+
-+	for_each_console_srcu(con) {
-+		int con_level = console_srcu_read_loglevel(con);
-+
-+		if (!suppress_message_printing(level, console_effective_loglevel(con_level))) {
-+			suppress_everywhere = false;
-+			break;
-+		}
-+	}
-+	console_srcu_read_unlock(cookie);
-+
-+	return suppress_everywhere;
-+}
-+
- #ifdef CONFIG_BOOT_PRINTK_DELAY
- 
- static int boot_delay; /* msecs delay after each printk during bootup */
-@@ -2208,7 +2243,8 @@ static inline void printk_delay(int level)
- 	 * A forced message, such as the sysrq header, is always printed, so
- 	 * it must be delayed.
- 	 */
--	if (!is_printk_force_console() && suppress_message_printing(level, console_loglevel))
-+	if (!is_printk_force_console() &&
-+	    suppress_message_printing_everywhere(level))
- 		return;
- 
- 	boot_delay_msec();
+@@ -1900,16 +1900,20 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 		break;
+ 	/* Disable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_OFF:
++		mutex_lock(&syslog_lock);
+ 		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+ 			saved_console_loglevel = console_loglevel;
+ 		console_loglevel = minimum_console_loglevel;
++		mutex_unlock(&syslog_lock);
+ 		break;
+ 	/* Enable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_ON:
++		mutex_lock(&syslog_lock);
+ 		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+ 			console_loglevel = saved_console_loglevel;
+ 			saved_console_loglevel = LOGLEVEL_DEFAULT;
+ 		}
++		mutex_unlock(&syslog_lock);
+ 		break;
+ 	/* Set level of messages printed to console */
+ 	case SYSLOG_ACTION_CONSOLE_LEVEL:
 -- 
 2.56.1
 
