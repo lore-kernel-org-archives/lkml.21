@@ -1,61 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606347;
-	b=MsQ+mZw1gLSur5dCbWLXvDdyGBeQXYSRAQ0L5/o3znNpmQFAs5g88uNb/BtBXed3Jh9L
-	 fjLav2piDapWQDeMp8vmHlctVianc7wxizvKZmiIG4ASL/wwHAUVkXTy5r9lusJ0NhDjY
-	 kGfUEzxSc3pcuBNJo8I5fvjUW5KGUKLpaDcKQetRoQzB0kJQ9QucCK8Xl1XqMw8hX9YdF
-	 mFtCgzoXvElm+PzcOEizHKmCNmFM+XbbcMZUXYLIkp8XxL+lKYLm/rPPfaVjwciANt68U
-	 rZGbDpJ4w8+QB34u0BLqYW9LATom9qxj8osMrvBBThONZoopMx5WmoqShGuCpa9dCxQ==
+	t=1796606420;
+	b=DgsBxdjUhuu/XoODtgtAMMqKgmApVoOGrWAOuJMQQ9lJs1+D6sz34XtoUVn0bpGnvyuu
+	 nfh6MmZuA7TipwVSY/UoXabCWFk6fh5sdASaAheZ7hQ5L9Ax6X6jCVyY+UuRwzziUFWN/
+	 oLFPaxV+xQAirHZXDXCwaG0ZIFNhA1/MfD4HNtrCrAwUmVgyf+zNhc3rHDYQGbxAN8kaG
+	 h2LYoriImuvxikSKQ8cIHPw2hMXtLrkOg2HTR2FmRL0c8i5UYChiYsei55+iCNbLgl0Xt
+	 D4wi9JKShQGndRfz0O5vzwE0Egn23vRwzwvHmvuHq0nxDQzZCTZZ970UugTulCeXCJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606347;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E4v5pMbnGSY5XuB04iKbQ7Rbo64k4xPB2msaggCTQkM=;
-	b=AkyL4x6EFbwAN8FUX3YPQbBq6Exz26+n79v0dT17CVhkLBduLgvHtExO3La7pJ619EEB
-	 o8PAMvZVJGpiecqqIGhjsKf+q2k4TsKYY8mIloR9Vhu6+qdzS6j4yD1kbdRZ9MZbQRwZU
-	 WLFPFEVCtqx6MOuT1s60tyIBr6sAex0c6VM9895pzkmhlWzMh6tc+MtXV4FV0Eb7izcss
-	 p+JJVKmhJ5LRFvZ8BM4dHUCG0cXpqzY24kv5KJ5p3/AbZn7NM7GxzCvJ3kXPuot6xvGHk
-	 QjNH4v+h5PgpOf+RiUUkDk6fTwMsinauunKiETNkkH16lzP6E7tFHEos0/ApJMYjzcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606420;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=38ZYj8Wyja/UFHgtJeD1C9Od7iFMPlWeyVfq2J5vX9I=;
+	b=D3RD74Qua8nnuXhoEcHV+zRcrseMc/YBqK6zlwwrN4ABhRDerYm4KCVRj1v4hc4e1dkB
+	 fMUFEFUTXhjbfy1QPrIcqmBvbeXtiR92lrgiTDusBYP5CUAC2B3O8bMohxcSgZ9ES9Bsj
+	 RTm4ZvKYmsXYcSvGMizR7TgYXpcfK/NO3SQYooDQhtSFH37Z1VaL9rk75mOEOO5NBb9Ff
+	 FzYUEmJ1cbfT8I8wnZyWl1ckF8/QmqHgJiMJwKfaEjXsNxl6iyCWige3GkAsrvy5TdDEg
+	 va4uL7Epsrn+Om5pULxNBNPJJdwgzfFtZzvYZ8JUTHBxwBPjaFACSJYSxNx/aPlmMVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA0KrMsS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Wk9C2+TD;
+	arc=none smtp.remote-ip=156.224.83.230
+Received: from mail-m83230.xmail.ntesmail.com (mail-m83230.xmail.ntesmail.com [156.224.83.230])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B900606A680;
-	Mon,  7 Dec 2026 01:19:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B1C606A31F;
+	Mon,  7 Dec 2026 01:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B1C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA0KrMsS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05511F00A11;
-	Mon,  7 Dec 2026 01:19:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796606347;
-	bh=E4v5pMbnGSY5XuB04iKbQ7Rbo64k4xPB2msaggCTQkM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kA0KrMsSOFlCWJqW+pWSVWGJ4dqoztkKeJK3RMVjqyyrmy9Yo2MAHQp45tPYt9FB8
-	 gSY6eLtWgu6Azu5bLnkshfsR5R1I7mkFdnQmLewCsidDHeKZ3K6Ot0X0TrPK4O54Qk
-	 nxwZqW2O4IpY8FOS2g5NzRpgQJel6eErJq5A40LY/Y3u8bOWfz1ETt4KFKBcnklaaL
-	 G4FuOf9NObHq+RK5+ZO3deQzzrH1etfsAwrjfLeFBon27o6bOZKjGUimtcMfvj42BR
-	 5+JDlFWmD8NC75eP7zXyzsyer/kVspC4K0Fqsl55XFiAoONVUdfTeOeVE9qY7giaTg
-	 q7Gv/tEu5Lugg==
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Frank.Li@oss.nxp.com
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	vkoul@kernel.org
-Subject: Re: [PATCH 1/1] soc: fuse-tegra20: replace chan->device->dev with dmaengine_get_provider_device()
-Date: Mon,  7 Dec 2026 02:18:57 +0100
-Message-ID: <20261207011858.887248-2-thierry.reding@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261103215701.1818638-1-Frank.Li@oss.nxp.com>
-References: <20261103215701.1818638-1-Frank.Li@oss.nxp.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Wk9C2+TD
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fe948dd1;
+	Mon, 7 Dec 2026 09:20:07 +0800 (GMT+08:00)
+Message-ID: <2e9ed775-293e-4b65-98ee-5b7b1634cc95@rock-chips.com>
+Date: Mon, 7 Dec 2026 09:20:04 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,24 +48,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/5] drm/rockchip: lvds: Add RK3128 support
+To: matemolnar88@gmail.com
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Albert Esteve <aesteve@redhat.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-4-09543f8e1e9f@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24e1633dc03a7kunm4690fa0b41a389
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSU1OVktDHktLSx5MHRgdSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Wk9C2+TDDrQAHBHeWCi46DhtPF6VYwnWNToUFxI9ML3jenlxTnGE0AL04jLIXRXuOYK9eo44oKSelYgTrYMrGeqwv00ibl7yeeq7Nh070nRzKbomaPcDT0IkmTuYsuTB2zaBxq/cIO9f0RsUu/H3HXB+gBCh4NI2/0BpuxQ9shQ=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=38ZYj8Wyja/UFHgtJeD1C9Od7iFMPlWeyVfq2J5vX9I=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Thierry Reding <treding@nvidia.com>
+Hi, 
 
-On Tue, 03 Nov 2026 16:56:57 -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
+On 12/6/2026 11:08 AM, Molnár Máté via B4 Relay wrote:
+> From: Molnár Máté <matemolnar88@gmail.com>
 > 
-> Use the dmaengine_get_provider_device() API instead of directly
-> accessing chan->device->dev to get the DMA provider device.
+> The RK3126/RK3128 LVDS transmitter works like the PX30 one: the
+> serializer is part of the shared MIPI/LVDS Inno D-PHY, and the LVDS
+> mode, P2S, MSB select and data format bits live in GRF_LVDS_CON0. There
+> is only one VOP, so there is no source select. The register layout comes
+> from the Rockchip 4.4 BSP rk3126_lvds_enable().
 > 
-> No functional change. Prepare make to struct dma_device private to the DMA
-> engine.
+> Move the D-PHY setup out of px30_lvds_probe() into a helper and use it
+> as the RK3128 probe function.
 > 
-> [...]
+> Tested on a Denver TAQ-10162 tablet (RK3126, 1024x600 LVDS panel).
+> 
+> Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_lvds.c | 73 +++++++++++++++++++++++++++-----
+>  drivers/gpu/drm/rockchip/rockchip_lvds.h |  6 +++
+>  2 files changed, 69 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.c b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> index 231258974..a187e1caf 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.c
+> @@ -422,6 +422,43 @@ struct drm_encoder_helper_funcs px30_lvds_encoder_helper_funcs = {
+>  	.atomic_check = rockchip_lvds_encoder_atomic_check,
+>  };
+>  
+> +/*
+> + * RK3126/RK3128: the LVDS serializer sits in the shared MIPI/LVDS Inno D-PHY
+> + * and its mode bits are in GRF_LVDS_CON0. There is a single VOP, so there is
+> + * no source select.
+> + */
 
-Applied, thanks!
+Drop this comment.
 
-[1/1] soc: fuse-tegra20: replace chan->device->dev with dmaengine_get_provider_device()
-      commit: 2634720d330d
+> +static void rk3128_lvds_encoder_enable(struct drm_encoder *encoder)
+> +{
+> +	struct rockchip_lvds *lvds = encoder_to_lvds(encoder);
+> +	int ret;
+> +
+> +	ret = pm_runtime_resume_and_get(lvds->dev);
+> +	if (ret < 0) {
+> +		DRM_DEV_ERROR(lvds->dev, "failed to get pm runtime: %d\n", ret);
+> +		return;
+> +	}
+> +
+> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
+> +		     RK3128_LVDS_P2S_EN(1) | RK3128_LVDS_MODE_EN(1) |
+> +		     RK3128_LVDS_MSBSEL(1) | RK3128_LVDS_FORMAT(lvds->format));
+> +}
+> +
+> +static void rk3128_lvds_encoder_disable(struct drm_encoder *encoder)
+> +{
+> +	struct rockchip_lvds *lvds = encoder_to_lvds(encoder);
+> +
+> +	regmap_write(lvds->grf, RK3128_GRF_LVDS_CON0,
+> +		     RK3128_LVDS_P2S_EN(0) | RK3128_LVDS_MODE_EN(0));
+> +	pm_runtime_put(lvds->dev);
+> +}
+> +
+> +static const
+> +struct drm_encoder_helper_funcs rk3128_lvds_encoder_helper_funcs = {
+> +	.enable = rk3128_lvds_encoder_enable,
+> +	.disable = rk3128_lvds_encoder_disable,
+> +	.atomic_check = rockchip_lvds_encoder_atomic_check,
+> +};
+> +
+>  static int rk3288_lvds_probe(struct platform_device *pdev,
+>  			     struct rockchip_lvds *lvds)
+>  {
+> @@ -456,19 +493,11 @@ static int rk3288_lvds_probe(struct platform_device *pdev,
+>  	return 0;
+>  }
+>  
+> -static int px30_lvds_probe(struct platform_device *pdev,
+> -			   struct rockchip_lvds *lvds)
+> +static int rockchip_lvds_dphy_init(struct platform_device *pdev,
+> +				   struct rockchip_lvds *lvds)
+>  {
+>  	int ret;
+>  
+> -	/* MSB */
+> -	ret =  regmap_update_bits(lvds->grf, PX30_LVDS_GRF_PD_VO_CON1,
+> -				  PX30_LVDS_MSBSEL(1),
+> -				  PX30_LVDS_MSBSEL(1));
+> -	if (ret)
+> -		return ret;
+> -
+> -	/* PHY */
+>  	lvds->dphy = devm_phy_get(&pdev->dev, "dphy");
+>  	if (IS_ERR(lvds->dphy))
+>  		return PTR_ERR(lvds->dphy);
+> @@ -484,6 +513,26 @@ static int px30_lvds_probe(struct platform_device *pdev,
+>  	return phy_power_on(lvds->dphy);
+>  }
+>  
+> +static int px30_lvds_probe(struct platform_device *pdev,
+> +			   struct rockchip_lvds *lvds)
+> +{
+> +	int ret;
+> +
+> +	/* MSB */
+> +	ret =  regmap_update_bits(lvds->grf, PX30_LVDS_GRF_PD_VO_CON1,
+> +				  PX30_LVDS_MSBSEL(1),
+> +				  PX30_LVDS_MSBSEL(1));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return rockchip_lvds_dphy_init(pdev, lvds);
+> +}
+> +
+> +static const struct rockchip_lvds_soc_data rk3128_lvds_data = {
+> +	.probe = rockchip_lvds_dphy_init,
+> +	.helper_funcs = &rk3128_lvds_encoder_helper_funcs,
+> +};
+> +
+>  static const struct rockchip_lvds_soc_data rk3288_lvds_data = {
+>  	.probe = rk3288_lvds_probe,
+>  	.helper_funcs = &rk3288_lvds_encoder_helper_funcs,
+> @@ -495,6 +544,10 @@ static const struct rockchip_lvds_soc_data px30_lvds_data = {
+>  };
+>  
+>  static const struct of_device_id rockchip_lvds_dt_ids[] = {
+> +	{
+> +		.compatible = "rockchip,rk3128-lvds",
+> +		.data = &rk3128_lvds_data
+> +	},
+>  	{
+>  		.compatible = "rockchip,rk3288-lvds",
+>  		.data = &rk3288_lvds_data
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_lvds.h b/drivers/gpu/drm/rockchip/rockchip_lvds.h
+> index 2d92447d8..1a2d639cb 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_lvds.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_lvds.h
+> @@ -109,6 +109,12 @@
+>  #define LVDS_VESA_18				2
+>  #define LVDS_JEIDA_18				3
+>  
+> +#define RK3128_GRF_LVDS_CON0			0x150
+> +#define   RK3128_LVDS_P2S_EN(val)		FIELD_PREP_WM16(BIT(9), (val))
+> +#define   RK3128_LVDS_MODE_EN(val)		FIELD_PREP_WM16(BIT(6), (val))
+> +#define   RK3128_LVDS_MSBSEL(val)		FIELD_PREP_WM16(BIT(3), (val))
+> +#define   RK3128_LVDS_FORMAT(val)		FIELD_PREP_WM16(GENMASK(2, 1), (val))
+> +
+>  #define PX30_LVDS_GRF_PD_VO_CON0		0x434
+>  #define   PX30_LVDS_TIE_CLKS(val)		FIELD_PREP_WM16(BIT(8), (val))
+>  #define   PX30_LVDS_INVERT_CLKS(val)		FIELD_PREP_WM16(BIT(9), (val))
+> 
 
-Branch: for-7.5/soc
+-- 
+Best, 
+Chaoyi
+
