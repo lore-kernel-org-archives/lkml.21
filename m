@@ -1,88 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636026;
-	b=jAv11nJ7xskUUmXuuILqbivZAscFj7vaX4NKNsCawuF8XiWCOw4Or8/8BYpGkL60Gw3e
-	 /VHiE8Jtl6T+W9WVuE1vQbGvExLTQCwrlAKFbcRZ8qEbMkpFA5O9jyTtE3BpMR08Y3XaZ
-	 UQdvuG1dW+Smw0lAq9qVik3l//PLbQ3pGvx7IBPMRUgJVQwuTVNLakJ/uH4ELW9P1dbjJ
-	 b6xBhhGv72rNkN32jctCXASF1wSj0Jpzb0FtXqKuB4BvcQ6E0y/onPnU9unPdAPJYqvEB
-	 rzyfgyS/jMcNTLyiauk9B5k7wSvUmn80RGHKGKpsIC5o75pvao8l/d36A62TXcEtkXQ==
+	t=1796636027;
+	b=r5UDJrgQm6I9mWNIbcLQRvru2dXKRNmtOkP4McAV11iiCR4ahp3TWP4KPfe9MHY9l29z
+	 5cg+ekgbrDr7O0+Sb4YeZrSAjvRqByJVJl0Ke/nUCMECVSJh1z/Czbddohe8mB8nHPXHu
+	 ocGr2EDXJMML3PTvlIY8igwD0iv8e+UNoa2YeWtqRRguAHu/kWqVl2P6ej7C8sw0lgwK5
+	 kmQFy9kotfveLHmgyibn5lkkBh9KH8oOdMkOQZK06iuHFnZtTM39N/HSjao67CVhYdGdn
+	 U3hHaTeEAmX5iRQ+FbvCA/kH5MZtbV1AWZvlWsNH46Z0WD/128EnatmSO63y+QOFk9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636026;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=OCksvkc/PoYZ7f6cZJuy8ExXWUI/n9c2ErEBDdEuhDA=;
-	b=x9gai1d2uKYd+cJrFWkxOko1yUWq43Y0iYMh8T/c8bCSORj4BBERx3y/5eqPb61nUdAa
-	 uye4uayIQVEU37EXODapHxxrCtpZCLH4br3isHt2usANI3gtySypl3P/+h2GU2MlbdUUl
-	 LkKrrk4wWVYZh47HUY3nFKi7wp0JHxVy273pmg7I5vaQbSGopxZ2J97ajw+Kn5z0HT9WY
-	 ZakgTqgiNyn/TLt4oorz+nahI8tJ+nqXSLqcKg32ybp/Bb+plNdA8c2NMLqfqUt3lRAK6
-	 1hncm7jprCXkrGKLmhEQTLB8/AesqNjtt3rXZmW7exEPAkHEUu8WOt77h3AyB0AwmnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636027;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=sdk3td5DiLKeKfMvFKrBB6Rs1IKkuDMx4vmotoIKIA0=;
+	b=kBpAx8VTzQgEmtj7C7q6fQ8vhVHk57d9AICMIRQyihkpmfVJfh3GAk3qTxDkoSGS5fAI
+	 HofnLfyatrjq8Ku6E91cvWfS5gTz1dPMWbKRYCWJNbsuh1QUOc4am70SLoBYy8rmkojrz
+	 zqm2Bc6MeIMIsdgwb1+MgO8mRBSUP9EjOXRfIFOSg+cNN9+eDKn7kwhFYMTefK4kJm0Vm
+	 SFGruvDcA8FJEgX0RRhipvf12qaC4hHfk8Wd/9j275Fyw+gY1n9tH/tNyB0lMV8z/Z2B1
+	 e1hOaVmGIq0JJSZ+p2RFAcuvbsHkgjsMdIKNhYs6SxvOPBoR9m+Ni2xcPxsV0W2n3Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKkblmyb;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=SW2N2PZi;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F305606A6B4;
-	Mon,  7 Dec 2026 09:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F305606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53D8606A322;
+	Mon,  7 Dec 2026 09:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A53D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKkblmyb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796636026; x=1828172026;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OCksvkc/PoYZ7f6cZJuy8ExXWUI/n9c2ErEBDdEuhDA=;
-  b=NKkblmybKwsI4qjl0cR6L9sXkHReF55j6c+7gSn/uLE2n4I0jKSnRZ+B
-   4SwWYY68O4HGJFHKL5KT2pcqBUXD+DgeffBlROi8T70+rk9hEUdAfdy3V
-   PY5+Ht0X7pk2T9XuPcC9Fww67gs9hiW3oLndqmGubKnFDPXJRGHtISzuI
-   nD0/n8R9R6PJrVhxzA4GInTpQ4bVdrZ/my408UaiV7FTTR3DKesV2qCGc
-   oYjFdNDAXKTel9uTiVjG9VYFpv4HAobg4KMy7uV4ywIziPeXPUEAeg8nx
-   +x7dNYjNnfw/BSEi/nA2JmsfAtcPifrRWmdPA80HdiZ8GIHokKlZeTG2e
-   g==;
-X-CSE-ConnectionGUID: JJoRAM8aTN6PGf4gFJzi/g==
-X-CSE-MsgGUID: Zwwz+WKxQTWwhRUHFODXfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5481438"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5481438"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:33:46 -0800
-X-CSE-ConnectionGUID: mYRQL2lVSYijsuLTvBQf8g==
-X-CSE-MsgGUID: DLyOs7jQRDyD713n63STxg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="16286834"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:33:42 -0800
-Date: Mon, 7 Dec 2026 11:33:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: zl020895 <zl020895@163.com>
-Cc: Michael Walle <mwalle@kernel.org>, longzhao@ambarella.com,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH v15 03/14] gpio: regmap: remove gpiochip before
- tearing down irqchip
-Message-ID: <axZ9dDUaHErJQ_jk@ashevche-desk.local>
-References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
- <20261118-cv75-gpio-v15-3-e3c563673fe1@ambarella.com>
- <av6n3oNVl2pyeLBK@ashevche-desk.local>
- <58bc2391.8c7d.1a2178371d0.Coremail.zl020895@163.com>
- <DN54QQWONZY2.188GEUWLPOSOS@kernel.org>
- <axKnbV-Uew_7pRgX@ashevche-desk.local>
- <778fc2ff.4103.1a24ec740c6.Coremail.zl020895@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=SW2N2PZi
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jjcNd1XX5zLlxR;
+	Mon, 07 Dec 2026 10:33:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796636017;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sdk3td5DiLKeKfMvFKrBB6Rs1IKkuDMx4vmotoIKIA0=;
+	b=SW2N2PZi7pzv3qgbeD0pN3PUG+lOwx5+R8pNa5tVOsIlUko1ZhXnpHWHuT/wvDkxKCGGtL
+	mtcUh5oO5veCqWswkoTyIbAcZzCghCyNPimci43tf0nnUM2M7/Mxq4JXnWz3Znx0501FWu
+	yWNK9Mao/un6tUIUx3RdDKX4o45M2o2pecEmrzwza4YclV98e+TI38glQ2qX6MxE3VsePw
+	9rJXAzTr4v8uCQ+bCfe+5ZrAbFBHRY4RPTuafj/u81Br16VDiVpS2Zmv3jOb5AAOhheGSF
+	X1Z98gPYgRHDeKclBZHIZbQNQmpMyLaJnCn+s97w1VQvxXJPp8s8tOktSIlfmw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+	Beniamino Galvani <bgalvani@redhat.com>,
+	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
+	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
+	Alberto Leiva Popper <ydahhrk@gmail.com>,
+	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
+	ipv6@lists.monostack.org
+Subject: [RFC net-next v3 03/15] netfilter: preserve IPv6 refragmentation state across reassembly
+Date: Mon,  7 Dec 2026 10:33:09 +0100
+Message-ID: <828f59576aa3676d691ede9339db44da2f17fd57.1796635693.git.ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
+References: <cover.1796635693.git.ralf@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,58 +94,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <778fc2ff.4103.1a24ec740c6.Coremail.zl020895@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jjcNd1XX5zLlxR
 
-On Mon, Dec 07, 2026 at 12:33:30PM +0800, zl020895 wrote:
-> At 2026-12-04 19:43:41, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com> wrote:
-> >On Thu, Nov 26, 2026 at 01:09:34PM +0100, Michael Walle wrote:
-> >> On Thu Nov 26, 2026 at 12:00 PM CET, zl020895 wrote:
-> >> > At 2026-11-19 15:40:14, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com> wrote:
-> >> >>So, AFAIR Michael rose the question that this patch makes the unregister flow
-> >> >>not reverse symmetrical to the register one. I took a look at this and I can
-> >> >>say that this is a bit twisted. The pure creation part is independent, but
-> >> >>to function it requires GPIO chip to be instantiated. So, yeah, this patch
-> >> >>is a bit controversial. Let me see what we can do here.
-> >> > Hi Andy,
-> >> >
-> >> > Any conclusion on the unregister ordering in 03/14? I have a v16 ready
-> >> > (Sashiko IRQ-defer fix). OK to send v16 as-is, or should I wait for your proposal
-> >> > on the teardown order?
-> >> 
-> >> FWIW, I'm working on a cleanup and a fix for
-> >> https://lore.kernel.org/r/20261123040142.48880-1-joseph@telaak.dev
-> >> 
-> >> This might also help with your case.
-> >> 
-> >> I hope I'll have something ready later today.
-> >
-> >Thanks! Indeed, that looks awesome. I suggest Ambarella people to incorporate
-> >what Michael does into your tree and give a good test. And if works as
-> >expected, rebase patches based on Michael's series.
-> 
-> Hi Andy, Michael,
-> 
-> Thanks for the nice solution.
-> 
-> I already tested Michael's v2 on Ambarella CV75 with gpio-pl061
-> converted to the new create/remove_irq_domain contract: unbind/bind
-> stress and gpio-hammer both look fine. I will rebase our GPIO series
-> on top of his once it settles.
-> 
-> I had planned to reply with a Tested-by, but my @ambarella.com
-> address appends a confidentiality footer by default, so it is not
-> suitable for list mail. That is why I always use this @163.com
-> address for replies. I am checking with IT whether that can be
-> removed.
+IPv6 conntrack reassembly records the largest received fragment in
+frag_max_size, so that output never emits fragments bigger than the
+ones that arrived. When every fragment was built by the local stack and
+marked with IP6SKB_FRAG_SOURCE, that size only reflects an earlier
+local decision, not a path constraint.
 
-You can use @163.com address for the tag, as we know that it's you.
+Remember whether all queued fragments carry the flag. If they do,
+restore it on the reassembled packet and leave frag_max_size unset, so
+IPv6 output fragments the datagram for its actual route. The new field
+fits in existing padding of struct frag_queue.
 
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+---
+ include/net/ipv6_frag.h                 |  2 ++
+ net/ipv6/netfilter/nf_conntrack_reasm.c | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/include/net/ipv6_frag.h b/include/net/ipv6_frag.h
+index 41d9fc6965f9..df0a6309b342 100644
+--- a/include/net/ipv6_frag.h
++++ b/include/net/ipv6_frag.h
+@@ -26,6 +26,7 @@ struct frag_queue {
+ 	int			iif;
+ 	__u16			nhoffset;
+ 	u8			ecn;
++	bool			frag_source;
+ };
+ 
+ #if IS_ENABLED(CONFIG_IPV6)
+@@ -36,6 +37,7 @@ static inline void ip6frag_init(struct inet_frag_queue *q, const void *a)
+ 
+ 	q->key.v6 = *key;
+ 	fq->ecn = 0;
++	fq->frag_source = true;
+ }
+ 
+ static inline u32 ip6frag_key_hashfn(const void *data, u32 len, u32 seed)
+diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
+index 019f6669015d..55e45ffbc3e6 100644
+--- a/net/ipv6/netfilter/nf_conntrack_reasm.c
++++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
+@@ -272,6 +272,8 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
+ 	fq->q.tstamp_type = skb->tstamp_type;
+ 	fq->q.meat += skb->len;
+ 	fq->ecn |= ecn;
++	/* a single fragment from elsewhere clears it for the whole datagram */
++	fq->frag_source &= !!(IP6CB(skb)->flags & IP6SKB_FRAG_SOURCE);
+ 	if (payload_len > fq->q.max_size)
+ 		fq->q.max_size = payload_len;
+ 	add_frag_mem_limit(fq->q.fqdir, skb->truesize);
+@@ -363,8 +365,16 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
+ 	skb->dev = dev;
+ 	ipv6_hdr(skb)->payload_len = htons(payload_len);
+ 	ipv6_change_dsfield(ipv6_hdr(skb), 0xff, ecn);
+-	IP6CB(skb)->frag_max_size = sizeof(struct ipv6hdr) + fq->q.max_size;
+ 	IP6CB(skb)->flags |= IP6SKB_FRAGMENTED;
++	if (fq->frag_source) {
++		/* use the output route MTU instead of the old fragment size */
++		IP6CB(skb)->frag_max_size = 0;
++		IP6CB(skb)->flags |= IP6SKB_FRAG_SOURCE;
++	} else {
++		IP6CB(skb)->frag_max_size = sizeof(struct ipv6hdr) +
++					      fq->q.max_size;
++		IP6CB(skb)->flags &= ~IP6SKB_FRAG_SOURCE;
++	}
+ 
+ 	/* Yes, and fold redundant checksum back. 8) */
+ 	if (skb->ip_summed == CHECKSUM_COMPLETE)
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
