@@ -1,89 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637389;
-	b=ECplzlhhc1zhG8zMO9TS6ipprOIJllmADPmgleb3aM24BChy2Q0qi01i9NtfUtk0jEOs
-	 CHjqNlKk3PtGbez7useuQ7oOQ1OkZ2cubf/mxo8K81EUBH2sNGkvFwzGUkA7IRn9zp0rT
-	 aZ33dZnvg3ASAXtk3JJ4qIDOZqxEFYWPj9spHwePTbIE8+8Z8JsgCQcVzFqmeDS4+dSvH
-	 ZU/g6ZyaDwVHSJ8Bh8vvSlBkxUV06vIvdzVoF5mMvZz429ezkR29vAD+UtZITcni5R3Oi
-	 J7i9QLqLJhMeFe+2em4rMgWxtdAvspR9l7aTbKtilkg+fUiUYymvTfdIwctMRjzywmQ==
+	t=1796637392;
+	b=JPLzS1iKKbmzfE8d354icAfvTU4VVHlDzBbtkg6K2cDJG/7sLnDWdP1N2hPUFKFpqdoC
+	 q04pEGk5BcK89lu0jE7trUARHtNm+TraMgbxmqhd1sJKmcO6GUM35rExDh0sedYduZltg
+	 GYvBisNVkkoMe54u9nMYkJeOXLZsbR4UF+Ty/5cBipT8b7yiYiJB0ukqEotXRybaOYU/R
+	 HF52wXncq4P+tJWp+XOHweoftkbN21UvUMKHK/mEak9792kVbLw+QE+EDVHidlWajwMms
+	 kekmHkHIqq+CjlFaTSmUDHiHFPHVr0z1+Vvv7hJUciXoOQdW4IWWQOWQtQkxtvCVg+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6caIUrXGmBd0S+qqxxX2oGXHRmpkSCRQH4F31I/WiNE=;
-	b=Y+FVLk0faeEtV5TFjlxZrhFKETS7AdCH+QrXq8Y71yxBCkGqILpXqPTmUE4j2CUZOk0c
-	 dCnMNkvfTpsVHYepEmjrGJlCZTAFw/p0ZlGBp5+Q7ywz8BR3MF+kzCP0+LItttWzS13Ud
-	 GIfJb93oJYGU4csYRykfDM2FO/HBSN23Tu3vFAzkwKWfcN0PO39IJWcAH4D5q8O8IsL60
-	 Y6+NTK1+tzJVW/2ycKdbUuUL/CGnga0dTJmciE6zyX3IkLREyzKHU4EfR5MK7yHUt76zh
-	 KATnQbECqZInqf8PQS2w1nic9PbJkorDVtnc1J1NPt8cWHlx3ARJurYabab0t3pqUUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637392;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=XPA8ElgpFwc2n2FJqy59V4dvpvElwyjo66ulTYxJSl0=;
+	b=G0QkN02fGVplNfILmbv9zhkvsJM+uHDSNaWiP/buQX5OeQs8WTIDsFjolFYGBFHDufyd
+	 aTDblvRxoT1Ar95fRGYa+8Pb00pWp1M3Ie5QIsQT+sNX7Kydf4ndpC/TszwpdmB/PHj/T
+	 5FV+qKph+Jf4w+d2WLRqTPRuqKoQbWSQjbgFXVLoyf6Ntexkc0inL2JeWeFwTI2eg6vhK
+	 BUGf3UF6QX1pFamnR7/Z486uyiXcMTuG3hp/VHELYMD24upnEHtL4Yxdq2mFJvDMNMSDj
+	 JjvljsFgywJKQRSGHlwdu2qJBE7IU4JCB5sxKAQ7xyggphliCQ6VY5WI9te2/XRJ/oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbOEnnMd;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HLtupiVT;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FF6606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:56:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765F6606A330;
+	Mon,  7 Dec 2026 09:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765F6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbOEnnMd
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so321103b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:56:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796637388; x=1797242188; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6caIUrXGmBd0S+qqxxX2oGXHRmpkSCRQH4F31I/WiNE=;
-        b=JbOEnnMdETQFqkyNRRUHGjKTDKfe2IErWyxi+k2usOHNowgUMYXorj9WvyiwCmeAF7
-         WIWFUJjx6R2ATcx7fmctyDHuQnonXRxCZZdvurvNgvqwk9bb+c4vO6ID7oKqNwWgkfbw
-         JVIl4acX6rk10MgGVkrAiZPVZK/ccG1SrpEpJeH/Ww9ttuVk88fT+3UmCPlS3l5xD6SX
-         8MQ3RHTjP805DTUvTAWD0LXQHkvyxySI2/kOAt+CPgsDXssYpmH/GhPwBykLtcImwTG8
-         Zn15CIlfXfcsc4g9uIIGx2xzUwmB9lKPfweyGhN0NTvEYdnFWbkfJPN5W1v4ENB37Mfi
-         lsaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796637388; x=1797242188;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6caIUrXGmBd0S+qqxxX2oGXHRmpkSCRQH4F31I/WiNE=;
-        b=SU327ruyqGZqMPJQiqjv410o3BE0YBF3Ba26UaEh1+6Q+phW2qOVRANIIuvkluhmQj
-         /tENKKdCJ4NU7HF69qZceFCAJlR6YGH7W6Tep2xsKQD5BVQuDcb7TzAaoEQDa9zgIr9V
-         ti7Hajs/NzPFfGNmTlSwYM9QHtqowMN+SidobLtoSHIaUER3dh7ChVIYvy92Pdf9zudK
-         Qvl4LBXrzJ3ys8vPgkHUXNSEJ+cwu7JI4gYfz7wTte93PODf9uXWpCQfzynb22w9msoT
-         vqTkNqLlRqTI4xoOZQbd+lKA7X0zFr0fI563YmqGtjxi3BeR5Bxfva64hh38Iz8bHQJQ
-         /A6w==
-X-Forwarded-Encrypted: i=1; AL+hErEExGsqoWD8W2FzxnlV3fNUcZVgAQQhVqbI1DxPbqKdPZ006nfSi4sB7PO4Nb3X26+9moLDTSzQZOiMZ5E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JVTrJpW5BRsj+zIiC9wy1GyprpAPZTNARDUlOPrgw2sj/UUGA
-	mUrKZ/v/xQ4dghv37FMvEXMHvQp7XbtZSewaSlafyV/jC/Vbpe6tNZmKwMCiLQ==
-X-Gm-Gg: AZFdTZcBFSBqeFvX25+2skHYRt784VYwHReENphGFva3GQlHVZEP7NbPzLGr85ezupL
-	SnDXWdPC7WeF/d39cVsKXrn7hFWGEc08TgRrDRuLrZZfIyRJBjri+NkUq0YKrOU7K7UV7sdSDZS
-	aWpVl674nvLOlRVngn18Zfi7kL79k9jAyQLFa4o0z7+5jA1Tl6rRS93qlecrgObwiXW37OK6Mkf
-	6vN4ZpoJlpYV9564nI3HpapNNThISxFfTMYPBMwbJkADcIV/hPCuMvLAPZhmH84QZ73ZJb9Au3G
-	l/or8pvYBy54SHqsuaZZv8ao+RELwGiVAXB3Exa8CbqAlBegCkKIsHj+hggsAoBpX/EEzBoT93n
-	Rg8PE6YJs1dGwjjtrukT+HXNRs/i4UEFUvCy53HZSaPdJplslT3C1MI9xMhlkIxQQh5Ps/Eiaax
-	nOe3I0m0DRpmVLh6ePRFepJSWovgAg1JViy/s5GsX4DQtbxylmYT54PPUJCtVCpI4jOLrDwsrqK
-	atRXQsHKsVBlAgcVVSTFQ1veg5CTRzKEZdEyj7qcMFNEh2WNTk8NZMnGVbvVYt5q8ewdKLR+Xyg
-	hzEj7IZ24pUwnXUsFJHJW7xoKks8QublQ1PUZNMO9A9r
-X-Received: by 2002:a05:6a00:aa08:b0:8e1:40a4:f0f6 with SMTP id d2e1a72fcca58-8e140a517c1mr3190549b3a.31.1796637388192;
-        Mon, 07 Dec 2026 01:56:28 -0800 (PST)
-Received: from spi_pic32_v3_final.eml ([177.2.22.192])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13391da3sm5610896b3a.43.2026.12.07.01.56.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:56:27 -0800 (PST)
-From: Wang Haoran <haoranwangsec@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] spi: pic32-sqi: guard against empty BD list in pic32_sqi_one_message()
-Date: Mon, 07 Dec 2026 17:56:21 +0800
-Message-ID: <179663738118.15136.12114142617536965279@gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HLtupiVT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=XPA8ElgpFwc2n2FJqy59V4dvpvElwyjo66ulTYxJSl0=; b=HLtupiVT2UUNoLkcDtrtvpGdSj
+	uAeEZqu985EyO26s0+QeUfS5+gM/cJSSJABH9oDvYjcEpdMbQrHs5NZ0Tfbiegp2lClSgYbu3jkdW
+	YZLFRBzFoxloXPgY3Q8LgdP5UltXGyZv0kCaJY+0gSpt1/COK2ix+WJHmc8SxuDCMFAjzI6TQ8bJv
+	z14pq8/r8dJXxXzmwoMB9QkHsj5Fpsms/EeOWDs7SCIJxrWQuZmXKwf5KyZnYm5jcEIl+N8Q62WNs
+	X0XXYxzJT2LDo7P0I6buF5uNFrvqs0ca74MmbNUNsA/Ld4lqLyKCXB/HWMcxkiSHkuepIdU1QHvwg
+	42C3XRXw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaVSI-00000005sxE-479h;
+	Mon, 07 Dec 2026 09:56:23 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8BF0A300323; Mon, 07 Dec 2026 10:56:20 +0100 (CET)
+Date: Mon, 7 Dec 2026 10:56:20 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] uprobes: Fix UPROBE_COPY_INSN ordering and
+ breakpoint removal
+Message-ID: <20261207095620.GI2668564@noisy.programming.kicks-ass.net>
+References: <179636410109.1272823.4239028800411906863.stgit@mhiramat.c.googlers.com>
+ <20261205000123.GQ2883950@noisy.programming.kicks-ass.net>
+ <undine-1796463508258332281-3fedcc702673a312@undined.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,54 +77,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <undine-1796463508258332281-3fedcc702673a312@undined.local>
 
-pic32_sqi_one_message() calls list_last_entry() and list_first_entry()
-on sqi->bd_list_used. These return a wild pointer instead of NULL when
-the list is empty.
+On Sat, Dec 05, 2026 at 06:38:28PM +0900, Masami Hiramatsu (Google) wrote:
+> On Sat, 5 Dec 2026 01:01:23 +0100, Peter Zijlstra <peterz@infradead.org> wrote:
+> > On Fri, Dec 04, 2026 at 03:01:41PM +0900, Masami Hiramatsu (Google) wrote:
+> > > Hi,
+> > > 
+> > > This is v2 of the series fixing two bugs around UPROBE_COPY_INSN handling
+> > > in kernel/events/uprobes.c (both reported by Sashiko).
+> > > 
+> > > The previous version is here:
+> > >  https://lore.kernel.org/all/179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com/
+> > > 
+> > > Changes in v2:
+> > >  - [1/2] Switch from test_bit() + smp_rmb() / smp_wmb() to
+> > >    test_bit_acquire() paired with smp_mb__before_atomic() + set_bit()
+> > >    in prepare_uprobe() and handle_swbp(), as suggested by Oleg.
+> > >  - [2/2] Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before checking
+> > >    UPROBE_COPY_INSN so filtered-out uprobes do not leave MMF_HAS_UPROBES
+> > >    stuck on mm (reported by Sashiko AI review), and use
+> > >    test_bit_acquire() as suggested by Oleg.
+> > > 
+> > > 1. prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN,
+> > >    with a memory barrier before set_bit(UPROBE_COPY_INSN, &uprobe->flags),
+> > >    but the lockless fast path returns 0 without a paired acquire barrier.
+> > >    On weakly-ordered architectures, a concurrent caller can observe
+> > >    UPROBE_COPY_INSN set while reading stale uprobe->arch fields (such as
+> > >    auprobe->bpinsn in ARM's set_swbp()). Patch 1 uses test_bit_acquire()
+> > >    paired with smp_mb__before_atomic() + set_bit() in prepare_uprobe()
+> > >    and converts handle_swbp() for consistency.
+> > > 
+> > > 2. remove_breakpoint() unconditionally calls set_orig_insn(&uprobe->arch,
+> > >    ...) without checking UPROBE_COPY_INSN. If prepare_uprobe() previously
+> > >    failed or never ran, uprobe->arch.insn remains zero-initialized or
+> > >    unvalidated, and error cleanup, unregistration, or
+> > >    uprobe_apply(..., false) can overwrite an existing third-party
+> > >    software breakpoint (such as GDB) with zeroes. Patch 2 sets
+> > >    MMF_RECALC_UPROBES first and then returns early if
+> > >    test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) is false.
+> > > 
+> > > Both patches are based on v7.4-rc5.
+> > > 
+> > > Thank you,
+> > > 
+> > > Masami Hiramatsu (Google) (2):
+> > >   uprobes: Add missing read memory barrier in prepare_uprobe()
+> > >   uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+> > > 
+> > >  kernel/events/uprobes.c | 34 ++++++++++++++++++++++++----------
+> > >  1 file changed, 24 insertions(+), 10 deletions(-)
+> > 
+> > Thanks!
+> 
+> Peter, can you give me your Ack, or will you pick these in -tip tree?
 
-The SPI core accepts a transfer that has neither tx_buf nor rx_buf.
-Such transfers queue no buffer descriptor, leaving the BD list empty,
-so the wild pointer is dereferenced. Bail out with -EINVAL when the
-list is empty, setting msg->status like the timeout path below does.
-
-This issue was found by static analysis. It has not been triggered at
-runtime.
-
-Fixes: 3270ac230f660 ("spi: pic32-sqi: add SPI driver for PIC32 SQI controller.")
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
-Signed-off-by: Li Ximo <lixicaicai@gmail.com>
----
-v1: https://lore.kernel.org/r/20261026115219.3528114-1-lixicaicai@gmail.com
-v2: set msg->status on the error path as the timeout path does, and
-correct the description of how the empty list is reached (the core
-rejects transfer-less messages but accepts buffer-less transfers), per
-Mark Brown's review.
-v3: add the submitter's Signed-off-by, as Mark Brown requested.
-
- drivers/spi/spi-pic32-sqi.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/spi/spi-pic32-sqi.c b/drivers/spi/spi-pic32-sqi.c
-index 35f0c60a31d6..33cd0ab63181 100644
---- a/drivers/spi/spi-pic32-sqi.c
-+++ b/drivers/spi/spi-pic32-sqi.c
-@@ -392,6 +392,17 @@ static int pic32_sqi_one_message(struct spi_controller *host,
- 		}
- 	}
- 
-+	/*
-+	 * A message whose transfers all have neither tx_buf nor rx_buf
-+	 * leaves the BD list empty. Fail the message like the timeout
-+	 * path does, before chaining the BDs.
-+	 */
-+	if (list_empty(&sqi->bd_list_used)) {
-+		ret = -EINVAL;
-+		msg->status = ret;
-+		goto xfer_out;
-+	}
-+
- 	/* BDs are prepared and chained. Now mark LAST_BD, CS_DEASSERT at last
- 	 * element of the list.
- 	 */
+I had queued them for tip and just pushed them out. Hope that works for
+you.
