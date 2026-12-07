@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.111.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659244;
-	b=Cc9XOAnF8YgYFpzGM0bVxvSyB9vTtC9v4yqDrPOeP+lUrASP/BCN+iQhQm1dQXB0ubTf
-	 4tGEd5w701eVVb8iuCncZTFXz1kXUEQGr/ibYBOhmc/dUUJZatp7xF3s/76i+9R99PYq2
-	 zAw/KSWCpkBFVlQQt59wu/I+08BlLQmCtWrx9LhJng1Yb+3c0uzn2/uZMn9eCYLOwbkDw
-	 09oT7GBbOZFpYGxUOz/H0XdObrSKeSq9bIEsNjgFAOqPjW6BxVyT45OedlkbxK8jzcnso
-	 a8GnhOdexa4TS4CkN2XK+V2WSZ3nPEgO9qJgCs7OnwB9vMXhJ/lS44ha2r0p6mxB1gQ==
+	t=1796659247;
+	b=BMrzJx4g2wF9Tk0Ra/2LJLKn/SXLFPrrpgwUNYgvpzhWgEkoWJHR/7HluMw7kZ+U/e10
+	 RcllNRW9C67zLfPffnYZN5gRMjNtaoW22lWRrNUaiyOAJaejNK4VVQJZ6H9ZOCrYfk0Vp
+	 q91mSfhOxBaBmEjyVK4otOSYHQ4YqgDhJikSP8g11HlaN5KhCr6ANu9FeVVv9ALcwzY3k
+	 Q5hMBTwA9JabjdQWvEjSDKJ7OjPQM9b0d2sn8zgbcG/mmX9Q2C8u7YFFP+1V6vvAcATCp
+	 v7bMhfvAIEESzINivyDhSIaysHUpcTqMbbKELEKKQVy4dXwT0eG29wh8Pr7ivWm2qnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659244;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=B+FS6VJ6x/SSZ6DZht4waJEbE5usjDruig5C9X1hzl0=;
-	b=eo2ha9uDbGWDM/HKGz9ceRlhquRH8rqzqfCcUw4a2nyYhvJiR0Cuo3HpcsVLcfv8/al9
-	 JF2XOStgcZIqP1NUvw2FJEVP2zOAusnVrV9BDqSRelqPSj/ZVJ2s5zNC2O7nVlFtbXtY5
-	 JtM+yNv9PPVIaPQea0r6Zt5iM4eUjC3Pm7z6p5gLYX4VXfLpXpPSHYeZuGlzaNr6UGMM/
-	 55O95WtxQORu3NmKbyCoo6q8VZDfxB14tH8DrmlQ7GLeKTR/p47PsundTUmUPQqBRmOOR
-	 TTpTQYZ4kgBQGVbKB9zPfXavWRwUXeLtzCGgHo3sHNhlp5gPrbhEYVg0nNBnlxabbjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Infomaniak-Routing;
+	bh=YQSkIOa9KLeg/BGdWeZdJOG7pnQN3BuzcLP8EVD/cGk=;
+	b=uEe54UD5buKPx4g6MXIpw6PN/N0EPfD2HW/NtrFMwIrzar8708Mpair0hBLgSz0sxoPn
+	 3ramJpLht2DZD7/KxldmUXFtfTWaQIDnxK35JA9tz7k7GL4Ik7I0KFtrt8nqgtQ5s9TuI
+	 Yis9p1gy+7ZvXHWjPirQ+Kf0bJRIZPX3yJ1hb5Pk33xvty/cgn9JfLeCHTIzLXmMXsESk
+	 g1V64kiTqvRsAm33ULxd73HOSWZPaF/9EilOpIXBALDq2PYNRb760DsU+qy+oO8S/Npuo
+	 OuqnsfCESOInjaSkcmOmP/19ppsrNh2vg80SqKgk95pICIwOG83pZupWD6kCg90mfxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toradex.com;
-	spf=pass smtp.mailfrom=toradex.com;
-	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=cxcH2LHk;
-	arc=none smtp.remote-ip=194.104.111.113
-Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.111.113])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=fuo3onmH;
+	arc=none smtp.remote-ip=83.166.143.168
+Received: from smtp-8fa8.mail.infomaniak.ch (smtp-8fa8.mail.infomaniak.ch [83.166.143.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E730A606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:00:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E730A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC2C606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDC2C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=cxcH2LHk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
-	t=1796659236;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B+FS6VJ6x/SSZ6DZht4waJEbE5usjDruig5C9X1hzl0=;
-	b=cxcH2LHk7tLzYo992jNdzLvljInZKFB0Y86w9bbOE7RLeycB7a6+CC79u/wdfBmoYcqL5Q
-	kauX16YwcykGMmYR92ICj/7eBoZ51GflinbKqxMd0kWzi1otMESdnckLpJgwzQzEGtv2wO
-	0G5vKK0r0kcyKgq/OrwbVez8pL3zsUI=
-X-MC-Rep: binary re single
-Received: from GVAP278CU002.outbound.protection.outlook.com
- (mail-switzerlandwestazon11020113.outbound.protection.outlook.com
- [52.101.188.113]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- de-mta-86--cEqfiNlNz-WcQ2Nx4xbZQ-1; Mon, 7 Dec 2026 16:00:30 +0000
-X-MC-Unique: -cEqfiNlNz-WcQ2Nx4xbZQ-1
-X-Mimecast-MFC-AGG-ID: -cEqfiNlNz-WcQ2Nx4xbZQ_1796659230
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
- GV0P278MB0034.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:1c::13) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 16:00:28 +0000
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:00:28 +0000
-Date: Mon, 7 Dec 2026 17:00:26 +0100
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Francesco Dolcini <francesco@dolcini.it>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, linux-bsp@toradex.com,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin
- comments
-Message-ID: <axbYGhtltvvXr8PD@francesco-nb>
-References: <20261207141340.300206-1-francesco@dolcini.it>
- <axbTU2Emyb7dJFzs@SMW015318>
-In-Reply-To: <axbTU2Emyb7dJFzs@SMW015318>
-X-ClientProxiedBy: ZR0P278CA0057.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:21::8) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:2e::8)
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=fuo3onmH
+Received: from smtp-3-0001.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246c])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjmz86fPjz3XXr;
+	Mon,  7 Dec 2026 17:00:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796659236;
+	bh=YQSkIOa9KLeg/BGdWeZdJOG7pnQN3BuzcLP8EVD/cGk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fuo3onmHERjarG7VqtzM856dRl8BUsRUBWsP5IlYSFyo7dQy0RFlf/SQodEcP4sGO
+	 xP0TG20gTZNMCyHGm8iFU6huGxnTunwMNMj+MMaZMoJiNmv326/oAeofqynIOEZB0B
+	 2TgusvXLTx/vMctmDKWCdHYYUQmiV6w2NLQKWXHs=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjmz70zpwzRMb;
+	Mon,  7 Dec 2026 17:00:35 +0100 (CET)
+Date: Mon, 7 Dec 2026 17:00:28 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, Jann Horn <jannh@google.com>
+Subject: Re: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the
+ TSYNC task work
+Message-ID: <20261207.poc0IaL1Johp@digikod.net>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+ <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,82 +66,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GV0P278MB0034:EE_
-X-MS-Office365-Filtering-Correlation-Id: c0645e98-bd23-4c65-887c-08df547b3648
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|7416014|376014|23010399003|1800799024|4143699003|261021121427099003|22082099003|18002099003|3023799007|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003
-X-Microsoft-Antispam-Message-Info: VM4I628NsKIFgqxc07j4QMedtMmtTn9T5bRXebi0beJ+W/2QTPQn68k2RLS3vQ9h0MuVWgJi3rK2jCZPSJRTwGy1/wJgG1X7Nrouz0H8Tn/xqrCqnSVklf5Q40hEvoszjZYAPJRkHrwIhcH50GE5GPpTjmmaeTy4zxvX91eckB6AIx3p1ggGQ1BvCNbeHgo84beiMJLbUyzJwI0LKYaRuY0G6uqUDUVf78Hnd6oVoIAr3zGCZLLUelIsGCpAL3UAy4gLFaOx1nr5OqHnojpxATc3xZHhCyKzFU6prLNuzwHhKILqfzelfb/A3k6m985K++ONT0JsZjnAw5hDUTwEf66vCeAJVU8PDQblpMi2xCECLy+2kAmCgubnSPCEhQz5NdywA1aYPheq4ORD4W4t1w/1lYYjX1+e7J/AiU1epkXrV0R/g6Fc+bgoim51EsALZHXb/1+IOPa4xviU4ejD0j6OpsCdMgK6e72SsFypmUDNmh+ZrXY8LA0cJgLw0pb/dtP9tt09mm8EsDEwg0LCLcEiTOmXxPcQNlKMZHswg72QujXr9r6lQtha2y/RRcA9xEaKGtF977cCYJDDWR+NPf6WOm0K1FOkgmaa805DUriYASWVSmLtC44TlUBK/aogthMP3skYoyYZGCzrRX4Opa7pLEj81nZdzSmCWaTnGGk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(4143699003)(261021121427099003)(22082099003)(18002099003)(3023799007)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8iAE7rBjLUYKNFc63kij0qR/aS78OTbNqiwPv7W30MxWB3Eske+V9zPjZvIn?=
- =?us-ascii?Q?GD5jkUUeLz0GTZW60Iv+wVLSJb7P+9fb5PD39xGeFoS744VKyLlyJtuucaF3?=
- =?us-ascii?Q?IDucbnMM4UCF68iskJyryJ6/i9/cXJSsZlMrNIrsI8DYoMLLhUA5cGzgtLhm?=
- =?us-ascii?Q?A58QB3wG1gTc0hwU5XNZ9ToVDzW4QmRNGYViL6tV8OKFRm3b74eEH1FlSBV7?=
- =?us-ascii?Q?MSTIZugnW5zzE6hirkfvCgv+TK63FKCPd0EsoCrrdtSDJFEs7I0jylFgmwR0?=
- =?us-ascii?Q?eIgqBQHVozBmgYpDIG92W5bV8cMdqr2o6Aa5ei6d4rQ4UukxhgeadMJUovj7?=
- =?us-ascii?Q?DWLvYGO29tBaJdWxRyoCOikPzwpra8Zz6xpjfAv8jcvOC3X5rP5l3q6M8L4r?=
- =?us-ascii?Q?cx3iVNEG0bXaELlyRgRG9+Tgq6TXKzLqcZLzP+8TVFqkcVIOB3w8VxzjszdL?=
- =?us-ascii?Q?mO7Ln5vB4PZT4MvcT5vLkhBrOHeNBTuRZjrHL24orXx270INLOS+ZqlWSZcn?=
- =?us-ascii?Q?2FSVj8WUgDKz7B6zyUAVH0hmYuWsZTPgCXfPqPy1LGhqYba7lp2jtASKn6bm?=
- =?us-ascii?Q?Kc8GTMfzLtfrNhuNTzkSdVkx0yJ7SMPeKdGfpn4xMbTBig0Z2ini2irU4kEa?=
- =?us-ascii?Q?kr265OY9Wc/yXOG/vIBGMb5/8iman0VC9j5nVr+QZP8cWq98ypaxaCFCSRQy?=
- =?us-ascii?Q?lTbN46+Fo4a0HIdZVTgzhXYQdgufYAW5Xmk9k0VwGviDplnZB5sQq88okju+?=
- =?us-ascii?Q?0Z6Q+6grFhLlKWG6FI98WnSpEMjR3iElNgOboFMLCVBg+I6MtXnuSUduuU60?=
- =?us-ascii?Q?uKndUNG0XI/DrZB9GKcbtlN8jfg2wXRZvPvbhdydZu9O/doOAgZbFjc/O17h?=
- =?us-ascii?Q?/C6T/I/8y2Tg9RXlP1e4vXAKvKNTd8OsXHY4Y43d3OxF8hRfrXcbKL4RwRZu?=
- =?us-ascii?Q?XUaxQn1PRe4KxT6ScRVL2xf+mrvV3+Vbko32hFyr1yGvyEl04uKLgVtnHQ36?=
- =?us-ascii?Q?lvk6uxAtRGD9hR4tyQjFMYLEadmZy4XZUMDK/BBfQ/BG71KcqA2mVUQ6rIrL?=
- =?us-ascii?Q?kYXQSTQlFkGJRvcz+u1GsPmhxq/wtT0I8ECmYUc+LhPMrpPZQYMoKwTZRL6i?=
- =?us-ascii?Q?TOdkzBmf6SK6ODKv5yKEFZq9uPgu7qDeIhgIpiGD62tV9ciy7EggGQQLMcVP?=
- =?us-ascii?Q?QavAnaILO7enxibwkrokZe+c0nBZO69uq3xg9Z2JrNWyBzmtMZEyAMPi8Mr4?=
- =?us-ascii?Q?+N99fan8TsilBBlFHPgOLqOBMct9yQxxI5C955EMVMtLhvZa0PKgE4Epb5q4?=
- =?us-ascii?Q?hnmaHPLmYvwtbvqMMCRQyP7yXzeB+ggYqSOUo6H4Pj52Q6tfkpUxYQWovBdt?=
- =?us-ascii?Q?HIL26cojejk/D7Y+GG6KxI+a0zQSexYKmNQRpkm6j4iMXw0ZcAeMTL18jXZN?=
- =?us-ascii?Q?uSQ+Y2Ul+E79AH7pJkXogB2pY5drTQSOwBUEnW88gG5DSQsEkIcQcnp2VJAR?=
- =?us-ascii?Q?3lrec2EsrXSDLYN7aR0W5zzYS5325+PW0ImzZ/e+72/7Sj/kzGvWhmd5lgqB?=
- =?us-ascii?Q?qg8PkvHuEysPg0e+yn+E6izRsDeqlmsIjeqfw7UfeMJW6mVSPkIPtQ4TrvRX?=
- =?us-ascii?Q?j5EUrG5XSiM8b8bAwQosD5f2Dm9mdfYriH/I0yz+3/RJN10FUJzIJpN9resb?=
- =?us-ascii?Q?qD7Xj3K69EHGM4GFUm47cbLaaiewJir4yyH6bGJvjvtLcL5yQ4FF+uy1kra0?=
- =?us-ascii?Q?0ka9BXB4Fv4EP5BE5qanzqpY9fIGIX4=3D?=
-X-Exchange-RoutingPolicyChecked: iyexembAH/mWj2zcw4lZ8NbS84gPUZdB73zn1YoxcLb3H/ST8Db5s+1NzJJaKnY1ZkFnal5Sol6Qs4Y0i0qCtEbmJjmFLCcQJ6wLl+uKo2z5P/ixT6cGjYFETMHTiqKTenBTZ7soZDCHD8/CQThSOQqMT1NzSsDaIwRljbCe8ahVlG69rZ8Kua2ejhKSbNVSHEf2hny/AVObTrgEUhIpvODV0xl5eIo6xyOa2WA7NiPa8W3dAufR6K10EPalqX8GppXN7IBj6YvJYZz96HjZ9UadxRMRaYqn2333j7HH/m5YCrsvaeqt5J9nYXX56KBiYyRNFQfKqzI+x9CH+s/vOg==
-X-OriginatorOrg: toradex.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c0645e98-bd23-4c65-887c-08df547b3648
-X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:00:28.0300
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: I+P7wiHYrnqy6AlDSk/VRLAVaPUEETEC+10A4fUD8Akvwv21ss9xUW6eR3Nm+eyAzE84mv2tJqjYEn6Dkytv9RZyudWyFxucRqGH0Mcil9k=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV0P278MB0034
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: W_j9PCYybkOtlM1asKdUE2BCDfDivghl89kzohbSZWA_1796659230
-X-Mimecast-Originator: toradex.com
-Content-Type: text/plain; charset=WINDOWS-1252
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
+X-Infomaniak-Routing: alpha
 
-On Mon, Dec 07, 2026 at 09:40:03AM -0600, Frank Li wrote:
-> On Mon, Dec 07, 2026 at 03:13:38PM +0100, Francesco Dolcini wrote:
-> > From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> >
-> > The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
-> >
-> > UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
-> > UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIM=
-M
-> > 25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
-> > gpio-line-names already match this.
-> >
-> > Fixes: 12c8aa9b8d41 ("ARM: dts: imx7-colibri: add clarifying comments")
->=20
-> I think it needn't fixes tag because it is not user visiual issue.
+Thanks for these patches, they look good.
 
-Ack. Do you want a v2, or do you remove the tag yourself when you apply
-it?
+On Mon, Dec 07, 2026 at 03:09:34PM +0100, Christian Brauner wrote:
+> Once a sibling prepared its credentials in restrict_one_thread() it
+> waits for the calling thread to tell it to commit or abort and it does
+> so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
+> every other sibling prepared as well. A single sibling that sleeps in
+> vfork() keeps all of them waiting for as long as the vfork() child
+> likes.
+> 
+> The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
+> scheduled for hung_task_timeout_secs. So an unprivileged task can
+> produce hung task warnings at will and panic the machine if
+> kernel.hung_task_panic is set:
+> 
+>   INFO: task P-S1:183 blocked for more than 5 seconds.
+>   Call Trace:
+>    <TASK>
+>    __schedule+0x1694/0x4b10
+>    schedule+0xe0/0x2e0
+>    schedule_timeout+0x1ab/0x290
+>    wait_for_completion+0x199/0x3b0
+>    restrict_one_thread_callback+0x451/0xab0
+>    task_work_run+0x12c/0x240
+>    get_signal+0x1ab/0x1e80
+>    arch_do_signal_or_restart+0xc8/0x700
+>    exit_to_user_mode_loop+0xd8/0x560
+>    do_syscall_64+0x412/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> Wait killably instead. A fatal signal kills the calling thread as well
+> but the sibling can't just abort its credentials and bail. The calling
+> thread wouldn't notice and would still commit everyone else. So let the
+> calling thread record its decision in preparation_error before it tells
+> the siblings and never change preparation_error once it's set. A killed
+> sibling then aborts the whole operation unless the calling thread
+> already decided to commit. In that case it commits as well.
+> 
+> Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
+>  1 file changed, 28 insertions(+), 15 deletions(-)
+> 
+> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+> index cfa73a2a67ca..948acf679b70 100644
+> --- a/security/landlock/tsync.c
+> +++ b/security/landlock/tsync.c
+> @@ -36,7 +36,11 @@ struct tsync_shared_context {
+>  	/* True if sibling tasks need to set the no_new_privs flag. */
+>  	bool set_no_new_privs;
+>  
+> -	/* An error encountered in preparation step, or 0. */
+> +	/*
+> +	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
+> +	 * first error that a sibling or the calling thread ran into.  It is
+> +	 * only ever changed from 0, so whoever gets there first decides.
+> +	 */
+>  	atomic_t preparation_error;
+>  
+>  	/*
+> @@ -59,6 +63,9 @@ struct tsync_shared_context {
+>  	struct completion all_finished;
+>  };
+>  
+> +/* The calling thread decided to commit, see tsync_shared_context. */
+> +#define TSYNC_COMMIT 1
+> +
+>  struct tsync_work {
+>  	struct callback_head work;
+>  	struct task_struct *task;
+> @@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  {
+>  	const struct landlock_domain *new_dom =
+>  		landlock_cred(ctx->new_cred)->domain;
+> -	int err;
+>  	struct cred *cred = NULL;
+>  
+>  	if (current_cred() == ctx->old_cred) {
+> @@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  		cred = prepare_creds();
+>  
+>  		if (!cred) {
+> -			atomic_set(&ctx->preparation_error, -ENOMEM);
+> +			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
+>  
+>  			/*
+>  			 * Even on error, we need to adhere to the protocol and
+> @@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+>  		complete_all(&ctx->all_prepared);
+>  
+>  	/*
+> -	 * Wait for signal from calling thread that it's safe to read the
+> -	 * preparation error now and we are ready to commit (or abort).
+> +	 * Wait for the calling thread to decide whether we commit or abort.
+> +	 *
+> +	 * A sibling that doesn't get to run its task work holds this up for
+> +	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
+> +	 * kills the calling thread as well, so abort the whole operation
+> +	 * unless the calling thread already decided to commit it.
+>  	 */
+> -	wait_for_completion(&ctx->ready_to_commit);
+> +	if (wait_for_completion_killable(&ctx->ready_to_commit))
+> +		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
 
-Francesco
+What about using TASK_IDLE for the sibling's decision wait, as in patch
+2 for the caller's final drain?
 
+  wait_for_completion_state(&ctx->ready_to_commit, TASK_IDLE);
+
+That avoids hung-task reports without changing the existing
+commit-or-abort protocol.  A killable sibling wait can end earlier, but
+the caller still has to drain the callbacks, so it doesn't necessarily
+make the process exit sooner.  That drops the new decision arbitration
+and avoids the sibling originated restart issue Sashiko pointed out.
+
+
+>  
+> -	/* Abort the commit if any of the other threads had an error. */
+> -	err = atomic_read(&ctx->preparation_error);
+> -	if (err) {
+> +	/* Abort unless the calling thread decided to commit. */
+> +	if (atomic_read(&ctx->preparation_error) != TSYNC_COMMIT) {
+>  		abort_creds(cred);
+>  		goto out;
+>  	}
+> @@ -560,7 +570,7 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  		err = tsync_works_grow_by(&works, newly_discovered_threads,
+>  					  GFP_KERNEL_ACCOUNT);
+>  		if (err) {
+> -			atomic_set(&shared_ctx.preparation_error, err);
+> +			atomic_cmpxchg(&shared_ctx.preparation_error, 0, err);
+>  			break;
+>  		}
+>  
+> @@ -595,8 +605,8 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  				 * In case of interruption, we need to retry
+>  				 * the system call.
+>  				 */
+> -				atomic_set(&shared_ctx.preparation_error,
+> -					   -ERESTARTNOINTR);
+> +				atomic_cmpxchg(&shared_ctx.preparation_error,
+> +					       0, -ERESTARTNOINTR);
+>  
+>  				/*
+>  				 * Opportunistic improvement: try to cancel task
+> @@ -621,9 +631,12 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  
+>  	/*
+>  	 * We now have either (a) all sibling threads blocking and in "prepared"
+> -	 * state in the task work, or (b) the preparation error is set. Ask all
+> -	 * threads to commit (or abort).
+> +	 * state in the task work, or (b) the preparation error is set. Decide
+> +	 * and ask all threads to commit (or abort).  A sibling that gets killed
+> +	 * while it waits for this aborts the operation only if it gets there
+> +	 * first.
+>  	 */
+> +	err = atomic_cmpxchg(&shared_ctx.preparation_error, 0, TSYNC_COMMIT);
+>  	complete_all(&shared_ctx.ready_to_commit);
+>  
+>  	/*
+> @@ -635,5 +648,5 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+>  
+>  	tsync_works_release(&works);
+>  	up_write(&current->signal->exec_update_lock);
+> -	return atomic_read(&shared_ctx.preparation_error);
+> +	return err;
+>  }
+> 
+> -- 
+> 2.53.0
+> 
+> 
