@@ -1,57 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657611;
-	b=cws30kE77uy+G3tP/Gii3IpTQ2MyZw48KSyeU0LPJ/BxmPhn/be1rXO+/PGkrwAqi1gu
-	 +sXKv1Qr1cgcWKgKIX5HajRHsif7ZZRqXJxz8T6n3LZfYkCsf+tu/+Ik2oHey9WX4dbh3
-	 HJIeSdYbPQ/PmP81nWudfsjhTSX+1DNQEdeJt9fynn4+7g1uGqInTK8MzsFom2y6CN6pD
-	 3WrT5eCC1x908KmQJ4V+0DkLticpvQTsmxH1AA+MSGfA765/MFmZ35Spx+bNYXWO9xykg
-	 F6KAdGyW8OVX451Uyu8/Uo1AykVmPIv5ESAtOKqOd4Tw5Q1sCEcPB9v/Qsffvkm9vTg==
+	t=1796657607;
+	b=U2Q9g5LH4U910Bx3l5V8OcZLCGz2VSziNZjVOlTEPrZLVMYZx02AwPi6rgWaTnlAmXJ5
+	 1ECtH79uvmTxAqVyeSE+zzdKak2t0aQLZ0CgwB7G2Tjjub/RC+oij5yFR3iz7+X2cW/SJ
+	 bvDYaOh2nzpD2gGeuT79NJGnloQwOWpy6L3XwMILfNlRs3FDiCk2vJ+0KWCu8kgw/6Nf8
+	 80nJMWLD8FwX10i90SvSylFiRNlRaIRDR6c4e7SBXkHVjTqUDNLZnrSVyywRdt4fkSwTZ
+	 eJ7u7tsmOjS/OB3JBqBuCToy8QP6aPM4w+Ae0XZS49bRUY8CR2sOXlTvzZ9f+qE/fOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657611;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=k6NgThxxPk75thNQSVuaWMN6PEryn0mItECBpQmWFHY=;
-	b=CcdCNFDu3brHGTvHFnW2zvHLTArG212+CCRghXskUOGYOge3tcNAIAFr+S3z+yFz1Lys
-	 iHdYvR8flqZW33qI1NHnEV1bFqpXext2PwLvdI8Gh6etCg9i61iH/dhWBOZBtUFtcpBYL
-	 2IQBdMWbd+WWAXjsW1FJrUqUr+POrbbWGrc6TZ7IXW1U08wsT4WKRn5w2dwt203iIAD+K
-	 nkMGrMdDZCxRTAXYoTbQDuo789Rpetw75i087f4qFuYlMY+uiVsMceU8g5+44p/9XB9k9
-	 BpYWc8Mg60PRewvHspf8QMLWp+v9QVc3ScwQ18rmUO4FR3epqRnIRw9zKB476nU+K/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657607;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
+	b=YOq7ckFt6aqsY91tkG6lzuMgjtmOinO97zPep699gyFps/DikXsEQhk/0I+ta7xP/TvB
+	 s/BXOkgHJcjfOSjwPJMTe6PBIa76GOJ8s5JTfx1yLOSrKnvHEZa5Fi90mfnVElmpa7PLi
+	 iOMLwsOTYcsCfNXEHF6tJ9Elve6YErQS5xq97DRvedmITux7h39TrjfYu57Eq++qbLND4
+	 UYua0g5d0To0BzoFRpdgQW5udhRPUp+6IY8+YzjlTv/QJNJtEUYRsGpfc46zvNlA8IP8c
+	 B1yDgTWd6xKhH5ZpOv7L6/IbYz6Z3jHGMbqoxPU6f0nkU8+CMneTHPg+0LaSGuqCB+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="HIw/wwRC";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7Xb3oC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1171D606A68E;
-	Mon,  7 Dec 2026 15:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1171D606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AEB606A684;
+	Mon,  7 Dec 2026 15:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HIw/wwRC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=k6
-	NgThxxPk75thNQSVuaWMN6PEryn0mItECBpQmWFHY=; b=HIw/wwRCeEQ+rE3YjU
-	uaWbLNTfDTmr9RqWI3PCYvdF3IsCTDrbwRNhSs7v04f6azCqgBNIyxGFp8eA4jWB
-	aP47WBNCyslw7StrqsCG9SqXJ7SgE2l4fUcCKYoiV5aD9mwjk+Diz/8hCvzZySz2
-	z6/18cuVEjN7DkRQaMII9/GBw=
-Received: from niu-virtual-machine.. (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3P+eh0RZr0rUzOA--.26969S2;
-	Mon, 07 Dec 2026 23:32:57 +0800 (CST)
-From: niu xiaolong <n482525715@163.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Bartosz Golaszewski <bgolaszewski@baylibre.com>,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	niu xiaolong <n482525715@163.com>
-Subject: [PATCH 0/3] rtc: rx8010: alarm fixes
-Date: Mon,  7 Dec 2026 23:32:44 +0800
-Message-Id: <20261207153247.8939-1-n482525715@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7Xb3oC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99CC11F00936;
+	Mon,  7 Dec 2026 15:33:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796657607;
+	bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ko7Xb3oCmcEBYqoqjCGf2D6SL9XZNKHA+geEWkc6Ucy9/RDnwipwZnD53ax91Giid
+	 h7S+BTn4WM/YUICmEptiHCCYQwp1hDawF7ssPzHg32USMVDCQS8PqRtDuIrFZ5N27g
+	 eSSNxFrH+BuVBa+eiydb7e0zXusQLXvXz0OLU3Aol8Ba48PXUbtfG0Phg6w+2p7byj
+	 GEzLtGeJtdLc6Y25g2zihh2lL9NKYy19v97hbxXt2uJKy5EslRdrVQJZoiCBZ9hVD7
+	 MX9wvBBtd4MaFGapRrdLTUH/1s4HpKuM6eHWJgKDbfvaxiHLg/S1NAVDWXGSnYRLJY
+	 KMs+73+aPjVZQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,62 +48,121 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P+eh0RZr0rUzOA--.26969S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw1fArW8CF45Cry3Aw45GFg_yoW8uFy8pF
-	W3Wa4Dtw1vywnIva4kWF47GryYvanrAay5GF1xt34fAF1IqrykAr9xta40kFsxurs7Wa4Y
-	g3ZrWa4Skry5ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JjfF4_UUUUU=
-X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC+wn+YWsW0amBuwAA3S
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 16:33:17 +0100
+Message-Id: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+In-Reply-To: <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
 
-While bringing up RTC alarm on an RK3568 board with an RX8010SJ, I
-found the following problems in the alarm path of the driver:
+On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>> +/// The registration of a VFIO PCI variant device.
+>> +///
+>> +/// Owns both the VFIO device reference and the registration data, tyin=
+g
+>> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
+istered
+>> +/// on construction and unregistered when the `Registration` is dropped=
+.
+>> +pub struct Registration<'a, T: Operations> {
+>> +    dev: ARef<Device<T>>,
+>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
 
-1. Since the regmap conversion, WADA is cleared instead of set, so the
-   day of the month written to ALWDAY is treated as a weekday mask.
-2. Enabling the alarm also enables the update interrupt (UIE), so an
-   armed alarm causes an interrupt every second.
-3. The alarm has minute resolution, but the core is not told about it.
-   Alarms with a non-zero tm_sec can be lost.
+This should just be T::RegistrationData<'a> and Registration should be
+#[pin_data].
 
-Testing:
-Compile-tested on rtc-next (v7.4-rc6 base) with CONFIG_RTC_DRV_RX8010=m
-and W=1 with no warnings.
+>> +impl<'a, T: Operations> Registration<'a, T> {
+>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its =
+callback data.
+>> +    ///
+>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not m=
+anage DMA ownership, or if
+>> +    /// it provides an SR-IOV configuration callback, which this abstra=
+ction does not support.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The returned `Registration` must be stored in the bus device pr=
+ivate data of the driver
+>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped w=
+hile that driver is being
+>> +    /// unbound from `pdev`, or when its probe fails.
+>> +    pub unsafe fn new(
+>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
 
-For hardware verification on an RK3568 board with an Epson RX8010SJ
-(i2c-5, 0x32), the mainline driver (before and after this series) was
-backported to an out-of-tree module on the board's vendor 4.19 kernel.
-Setting the RTC to Wed 2026-12-02 12:00:00 CST (04:00:00 UTC, weekday
-bit3 = 0x08) and arming a 2-minute alarm (ALWDAY = 0x02, which does not
-match Wednesday when interpreted as a weekday mask):
+This could also be a generic error E.
 
-- Before patches:
-  Immediately after arming: ALWDAY(0x1a)=0x02, EXT(0x1d)=0x04 (WADA=0),
-  FLAG(0x1e)=0x20, CTRL(0x1f)=0x28 (AIE|UIE).
-  After 130s (past alarm time): FLAG(0x1e)=0x20 (AF=0, alarm missed).
+>> +    ) -> Result<Self> {
 
-- After patches 1-2:
-  Immediately after arming: ALWDAY(0x1a)=0x02, EXT(0x1d)=0x0c (WADA=1),
-  FLAG(0x1e)=0x20, CTRL(0x1f)=0x08 (AIE only, UIE=0).
-  After 130s (past alarm time): FLAG(0x1e)=0x28 (AF=1, alarm fired).
+This should return impl PinInit<Self, Error> where Error: From<E>.
 
-Patch 3 (RTC_FEATURE_ALARM_RES_MINUTE) was compile-tested on rtc-next
-and verified against drivers/rtc/interface.c, as the board's 4.19 core
-does not have the RTC_FEATURE_ALARM_RES_MINUTE feature flag.
+>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_conf=
+igure() {
+>> +            return Err(EINVAL);
+>> +        }
+>> +
+>> +        let dev =3D Device::<T>::new(pdev)?;
+>> +
+>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin_=
+init(reg_data, GFP_KERNEL)?;
+>
+> Eh, why does this need to be boxed? Actually, why do we need to allocate
+> separately at all? Couldn't `Device` just hold the registration data by i=
+tself
+> instead of having to hold a pointer?
 
-Note on tooling: The issues were identified and hardware-tested by the
-author; an AI coding assistant was used to help draft and polish the
-English commit messages and cover letter.
+Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do ac=
+cess
+T::RegistrationData via Registration (see below), plus the registration dat=
+a's
+lifetime is better represented by Registration having explicit ownership.
 
-niu xiaolong (3):
-  rtc: rx8010: select day-of-month alarm mode again
-  rtc: rx8010: don't enable the update interrupt for the alarm
-  rtc: rx8010: report minute alarm resolution
-
- drivers/rtc/rtc-rx8010.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
--- 
-2.34.1
-
+>> +    /// Prepare the variant driver's state for a PCI reset.
+>> +    pub fn reset_prepare(&self) {
+>> +        T::reset_prepare(&self.reg_data);
+>> +    }
+>> +
+>> +    /// Complete the variant driver's state update after a PCI reset.
+>> +    pub fn reset_done(&self) -> Result {
+>> +        T::reset_done(&self.reg_data)
+>> +    }
+>> +
+>> +    /// Signal the VFIO error interrupt and return the PCI recovery res=
+ult.
+>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>> +        // SAFETY: This owner keeps the initialized VFIO core device al=
+ive.
+>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detecte=
+d(self.dev.as_raw()) };
+>> +        // The VFIO PCI core only returns results `pci::ErsResult` repr=
+esents.
+>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::None=
+)
+>> +    }
+>> +}
