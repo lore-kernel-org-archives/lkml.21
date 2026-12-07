@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668083;
-	b=4Hu9mSfrU3/MZZ3rdCJAJnQFmClkIgBNdDe1avWDXfR5ELn2OOHlFJX2+FGdvbHjykNA
-	 M2drFABfzTQgAxnr7Lkw0eOO0nYcz51mzVkobtEzv5mY0jOwvNZ9m2ySROlq1HEzCxOHz
-	 21eRmFxi1es+2hoXdTcxWN8WvIJqh8ihX7WxMdBk7dXzYs6agdYTDBjE8WXpor3CSxriM
-	 Wzr/EtdsjbwwSngwMs/3bt8289gueqozgIe1xlxTkrXTncHu9G4PLWG/eNBrMQXV7i0rr
-	 Eph3t1jGBzTwDvmv8BF682zyURvbkwNYNSc1Idcs1fS3hCrIibVLW9qMiNzggnxGf0g==
+	t=1796668157;
+	b=RZrVwW/ovhLw2aWLHW9lI2VSHZ/ddV1z6N2qIci2cj0zVM3/hVAdah2mEsuL68OeXep9
+	 +Ewz2MoUaU5Ri6nN8fBn38b8QKpP/KS1ACJjcgM4aOlU901/ie+cLFrMn/70+l/a9bnNC
+	 34QXaeuqpYJAjpcBZ5323J5+hTJmTIgwgmbIeVe2ZuP9sasDuAC2wpez72xAvrcbOE2jh
+	 wbjsI2dLNHgtl1SxPlSo7DjIS+SOwsJqZF9m0K2Zvvi9DCTB2Q/1plkjLT3f8T7iMD4+c
+	 g5n5zUNOJW0RcixvhnM6+SD4CF0mXcgC4kEfGHIhmIjKpbcpotj6mhf+OFroGJzbqAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668083;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JzcwwnteXtyQ/OBJVEyZD4FIfWLeNGCGyUJobsC9wbI=;
-	b=nzrVEKMDQCng8sKcn3IPLo5XDiqNOHcxJOOZoAw81lPA1yBrjFCukD35ziod9ZhD62X8
-	 Chdsiy7R1ZzwSft2Yqj2hXrNeriTqL0yqmO1YWnd2jji12LYOMHmpv5Ntx/adyNFkHQ7Q
-	 c6tmAaTgBE0zi3/nGW/74of/JwyecjyRYrm3lFg+y8tHVEpldJiJ4gkmoc5sv1Ibur2rm
-	 7E1IgGPEkkKAP1fkp/7HnwefDX/E5tsYKbeU2wwXwxkDTZSWzwOel+f1zXb53pVn0Yv23
-	 y440iztMcAbdXYoT/STHdCCpGB5p3TTqFS+euUeoS6klYO5Jtn2bv5Gh2jTq5a+hknQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668157;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7wLsImbQRFtwPhliVXE5TauestNY5wasfA49fvkArkY=;
+	b=M0YPPKL9GUCYODeFNYLGZ73mhHAXNotAHWLaBPwnA9memll3FdCs+PNWhoNS6F+0sM7P
+	 Re+8TJxi6ZwR7P7IQ+fSmoIrLwJBuIa5QiGQGm3SZB4mPHdU5ffqp2MCPP1tg19f1S7KV
+	 mRGo2sYG6cEyZTB7tbi0su26haddQ2A2I76znJe93+tyR6x7IY5Lx8pKYs3dEoqPIlrcn
+	 wrjJvIDsrs2nNFx/YYb2nFCMfqiIfAln4jFUCs/65Wmv8bI2DWA4D4vH6Wk5r6JLU3vnf
+	 SMKOuMwLdASj/1xxlR0/0hyZElysGbeLyqiyI8v1Antvrhzxp691lE9SYMRDhe7cjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 600E8606A31D;
-	Mon,  7 Dec 2026 18:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 600E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODSo+869;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E648606A32F;
+	Mon,  7 Dec 2026 18:29:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
-	Mon,  7 Dec 2026 10:27:58 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
-	Mon,  7 Dec 2026 10:27:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
-	 WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
-	 Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
-Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
-Date: Mon, 7 Dec 2026 18:27:52 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODSo+869
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A30E1F00936;
+	Mon,  7 Dec 2026 18:29:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668157;
+	bh=7wLsImbQRFtwPhliVXE5TauestNY5wasfA49fvkArkY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ODSo+8694U1sIt2xg6OGlKqVoBfTCoUnXY7qI3WfhZ69JPTm+FV2pGKgzLbLzpHhz
+	 Q6Us9LSMPtWbB+ZWzDZhE/wrGLa5fhKpgogufwe91mQy47ukGJCK5ah/r33Je9+h1f
+	 iPSWlJzl+WT12zlrdFjTgcgoMNSt5I43EEgjQinwpcfyD2/6O1LBtI06UU5vUY22K6
+	 JXL8PeL7+QpjJUnA1/Ch6NVlSjqilOmfX5pNTsSU5Hx7gpuyfilSgunu4nbTX6qETV
+	 dGBKWWnlahFwWbfcsy+Il0UpRtPrHr4R3nwpMvRIdcBOhdWyLTB1pphx4YUuOToPho
+	 aBQuVQJeLVMCA==
+Date: Mon, 7 Dec 2026 18:29:15 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the
+ zswap_entry.
+Message-ID: <axb6gMP7W6ZCgrXS@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,197 +60,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
- oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
- steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
 
-On 07/12/2026 11:56 am, Guanghui Feng wrote:
-> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-> that returns both the physical address and the length of the maximal
-> physically contiguous mapping starting at a given IOVA, bounded by a
-> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-> traverse large IOVA ranges by actual mapping granularity instead of
-> fixed PAGE_SIZE steps.
-> 
-> The core IOMMU layer accumulates across entries for drivers that only
-> report single-entry lengths, so callers always get the maximal
-> contiguous range from a single call.
+On Mon, Nov 30, 2026 at 09:37:07PM -0800, Kanchana P. Sridhar wrote:
 
-I can't say I'm much of a fan of churning all the drivers with a fiddly 
-interface which only helps one very specific usage, which most of those 
-drivers will never do anyway...
+Please drop the '.' at the end of the subject.
 
-We already have the pgtable_walk interface in io-pgtable, so why not 
-just generalise that up to the IOMMU API level, and have VFIO accumulate 
-physical ranges with its own callback? Pagetable traversal in general 
-has plenty of potential use-cases - in principle even the exiting 
-read_and_clear_dirty op, except in that case the callback also has to be 
-provided by the pagetable format itself. Plus if you want to make an 
-efficiency argument around reducing the number of IOMMU API calls, then 
-surely having the ability to accumulate multiple physical ranges within 
-a single walk call, without having to restart walking each time, and 
-then make just one combined unmap at the end, is the ultimate?
+> When storing a folio in zswap, save the folio's node id in the zswap
+> entry instead of relying on the zswap_entry being allocated on the same
+> node. This enables optimizations such as batch allocation of zswap
+> entries for large folios using kmem_cache_alloc_bulk() that does not
+> support specifying a node id.
+> 
+> Accordingly, replace the SLUB allocation in zswap_entry_cache_alloc() to
+> be node-agnostic.
+> 
+> The size of the zswap_entry remains unchanged as 'referenced' is lumped
+> in with the 'length' (as it doesn't need a full unsigned int anyway).
+> A build time assertion checks for the zswap_entry's 'length' bitfield
+> being large enough to represent PAGE_SIZE, which can be 256KB on some
+> architectures.
+> 
+> Suggested-by: Nhat Pham <nphamcs@gmail.com>
+> Suggested-by: Yosry Ahmed <yosry.ahmed@linux.dev>
+> Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
+> Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+> ---
+>  mm/zswap.c | 33 ++++++++++++++++++---------------
+>  1 file changed, 18 insertions(+), 15 deletions(-)
+> 
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index 9ee20b576eff..cdca497ef8db 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -181,6 +181,7 @@ struct zswap_pool {
+>   */
+>  #define ZSWAP_FIRST_POOL_ID 1
+>  #define ZSWAP_MAX_POOL_ID U8_MAX
+> +#define ZSWAP_MAX_COMPR_LENGTH_SHIFT 19U
 
-It would be an op that drivers could optionally implement _instead_ of 
-iova_to_phys (since a generic iova_to_phys implementation based on it 
-would obviously be trivial), so initially you'd only need to bother with 
-the VFIO-relevant drivers, but I could see a complete conversion of all 
-the other "embedded" drivers being of some potential benefit to 
-iommu-dma too.
+Why SHIFT? I think BITS is clearer? ZSWAP_COMPRESSED_LENGTH_BITS?
 
-Thanks,
-Robin.
+>  static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
+>  static struct zswap_pool __rcu *zswap_current_pool;
+>  
+> @@ -207,15 +208,19 @@ static struct shrinker *zswap_shrinker;
+>   *              logic if referenced is unset. See comments in the shrinker
+>   *              section for context.
+>   * pool_idx - id of the zswap_pool that the entry's data is in.
+> + * nid - NUMA node id of the original page of this zswap entry.
+>   * handle - zsmalloc allocation handle that stores the compressed page data
+>   * objcg - the obj_cgroup that the compressed memory is charged to
+>   * lru - handle to the pool's lru used to evict pages.
+>   */
+>  struct zswap_entry {
+>  	swp_entry_t swpentry;
+> -	unsigned int length;
+> -	bool referenced;
+> -	u8 pool_idx;
+> +	struct {
+> +		unsigned int length:ZSWAP_MAX_COMPR_LENGTH_SHIFT;
+> +		bool referenced:1U;
+> +		u8 pool_idx;
+> +	};
 
-> Key design decisions per review feedback:
-> - New callback takes an inclusive last_iova endpoint parameter
-> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
->    preserves the legacy 0-on-failure semantic
-> - generic_pt walker stops at physical discontiguity (like unmap)
-> - phys includes intra-granule offset; length measured from iova
-> - iommufd uses batch_add_pfn_num() with u32 segment clamping
-> - cond_resched() in the core accumulation loop
-> - Zero-length from a backend is treated as a driver bug (fail closed)
-> 
-> Patches 01-05: Core API, io-pgtable backends, generic_pt
-> Patches 06-23: Per-driver implementations (18 drivers)
-> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
-> Patches 29-33: Remove deprecated wrappers and old ops members
-> 
-> Changes from v3:
-> - API now takes last_iova endpoint (per JGG review)
-> - Core accumulates across entries for non-iommupt drivers
-> - generic_pt walk restructured to stop at discontiguity
-> - phys carries intra-granule offset; length accounts for alignment
-> - Added iommu_iova_range_len() helper for safe inclusive range calc
-> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
-> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
-> - iommufd reader normalizes PA by page_offset after translation
-> - VFIO replay paths converted (no more open-coded merge loops)
-> - iopt_get_phys() converted to single-call
-> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
-> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
-> - KUnit tests added (unaligned/discontig/clamp/unmapped)
-> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
-> - generic_pt scan bounded by last_iova (endpoint early-stop)
-> - BCM2712 top-level leaf no longer triggers false assertion
-> - Legacy ops fallback in first commit for bisectability
-> - commit messages updated to match actual implementation
-> 
-> Changes from v2:
-> - generic_pt accumulates contiguous entries (per JGG)
-> - vfio/iommufd split into independent patches
-> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
-> - Old iova_to_phys removal patches appended (29-32)
-> 
-> Changes from v1:
-> - Error return changed from 0 to PHYS_ADDR_MAX
-> - Invalid domain detection via ops (not domain->type)
-> - iommu_iova_to_phys() becomes thin wrapper
-> - generic_pt uses log2_to_int()
-> - One patch per driver
-> 
-> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
-> - KUnit iommufd_iova_to_phys_length: 4/4 pass
-> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
-> - iommufd_fail_nth: 8/8 pass (fault injection active)
-> - dmesg WARNING/BUG from IOMMU: 0
-> - lockdep violations (PROVE_LOCKING=y): 0
-> - checkpatch --strict: 0 errors, 0 warnings
-> 
-> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
-> 
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> 
-> Guanghui Feng (33):
->    iommu: introduce iova_to_phys_length in iommu_domain_ops
->    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
->    iommu/generic_pt: implement iova_to_phys_length
->    iommu/arm-smmu-v3: implement iova_to_phys_length
->    iommu/arm-smmu: implement iova_to_phys_length
->    iommu/qcom_iommu: implement iova_to_phys_length
->    iommu/apple-dart: implement iova_to_phys_length
->    iommu/ipmmu-vmsa: implement iova_to_phys_length
->    iommu/mtk_iommu: implement iova_to_phys_length
->    iommu/exynos: implement iova_to_phys_length
->    iommu/fsl_pamu: implement iova_to_phys_length
->    iommu/msm: implement iova_to_phys_length
->    iommu/mtk_v1: implement iova_to_phys_length
->    iommu/omap: implement iova_to_phys_length
->    iommu/rockchip: implement iova_to_phys_length
->    iommu/s390: implement iova_to_phys_length
->    iommu/sprd: implement iova_to_phys_length
->    iommu/sun50i: implement iova_to_phys_length
->    iommu/tegra-smmu: implement iova_to_phys_length
->    iommu/virtio: implement iova_to_phys_length
->    iommu/vsi-iommu: implement iova_to_phys_length
->    vfio: use iova_to_phys_length for efficient unmap and replay
->    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
->    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
->    drm/panfrost: switch to iova_to_phys_length
->    drm/panthor: switch to iova_to_phys_length
->    iommu/io-pgtable: selftests switch to iova_to_phys_length
->    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
->    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
-> 
->   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
->   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
->   drivers/iommu/apple-dart.c                    |  24 +-
->   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
->   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
->   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
->   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
->   drivers/iommu/exynos-iommu.c                  |  27 +-
->   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
->   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
->   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
->   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
->   drivers/iommu/io-pgtable-arm.c                |  26 +-
->   drivers/iommu/io-pgtable-dart.c               |  25 +-
->   drivers/iommu/iommu.c                         | 128 ++++++++-
->   drivers/iommu/iommufd/Kconfig                 |  13 +
->   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
->   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
->   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
->   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
->   drivers/iommu/msm_iommu.c                     |  33 ++-
->   drivers/iommu/mtk_iommu.c                     |  26 +-
->   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
->   drivers/iommu/omap-iommu.c                    |  44 +++-
->   drivers/iommu/rockchip-iommu.c                |  19 +-
->   drivers/iommu/s390-iommu.c                    |  31 ++-
->   drivers/iommu/sprd-iommu.c                    |  27 +-
->   drivers/iommu/sun50i-iommu.c                  |  26 +-
->   drivers/iommu/tegra-smmu.c                    |  22 +-
->   drivers/iommu/virtio-iommu.c                  |  19 +-
->   drivers/iommu/vsi-iommu.c                     |  26 +-
->   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
->   include/linux/generic_pt/iommu.h              |  13 +-
->   include/linux/io-pgtable.h                    |  16 +-
->   include/linux/iommu.h                         |  58 ++++-
->   35 files changed, 1218 insertions(+), 298 deletions(-)
-> 
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+Why do we need an anonymous struct here?
 
+> +	int nid;
+>  	struct zs_handle handle;
+>  	struct obj_cgroup *objcg;
+>  	struct list_head lru;
+> @@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val,
+>  * lru functions
+>  **********************************/
+>  
+> -static inline int entry_to_nid(struct zswap_entry *entry)
+> -{
+> -	return page_to_nid(virt_to_page(entry));
+> -}
+> -
+>  static void zswap_lru_add(struct zswap_entry *entry)
+>  {
+> -	int nid = entry_to_nid(entry);
+>  	struct mem_cgroup *memcg;
+>  
+>  	/*
+> @@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *entry)
+>  	rcu_read_lock();
+>  	memcg = obj_cgroup_memcg(entry->objcg);
+>  	/* will always succeed */
+> -	list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
+> +	list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+>  	rcu_read_unlock();
+>  }
+>  
+>  static void zswap_lru_del(struct zswap_entry *entry)
+>  {
+> -	int nid = entry_to_nid(entry);
+>  	struct mem_cgroup *memcg;
+>  
+>  	rcu_read_lock();
+>  	memcg = obj_cgroup_memcg(entry->objcg);
+>  	/* will always succeed */
+> -	list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
+> +	list_lru_del(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+>  	rcu_read_unlock();
+>  }
+>  
+> @@ -764,10 +762,11 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg)
+>  **********************************/
+>  static struct kmem_cache *zswap_entry_cache;
+>  
+> -static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp, int nid)
+> +static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp)
+>  {
+>  	struct zswap_entry *entry;
+> -	entry = kmem_cache_alloc_node(zswap_entry_cache, gfp, nid);
+> +
+> +	entry = kmem_cache_alloc(zswap_entry_cache, gfp);
+>  	if (!entry)
+>  		return NULL;
+>  	zs_handle_init(&entry->handle);
+> @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio, long index,
+>  {
+>  	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
+>  	struct zswap_entry *entry, *old;
+> +	int nid = folio_nid(folio);
+>  
+>  	/* allocate entry */
+> -	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
+> +	entry = zswap_entry_cache_alloc(GFP_KERNEL);
+>  	if (!entry) {
+>  		zswap_reject_kmemcache_fail++;
+>  		return false;
+> @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+>  	 * to an unrelated live pool.
+>  	 */
+>  	entry->pool_idx = pool->idx;
+> +	entry->nid = nid;
+
+nid is only used here AFAICT, so just call folio_nid() here.
+
+>  
+>  	old = xa_store(swap_zswap_tree(page_swpentry),
+>  		       swp_offset(page_swpentry),
+> @@ -1928,6 +1929,8 @@ static int zswap_setup(void)
+>  	struct zswap_pool *pool;
+>  	int ret;
+>  
+> +	BUILD_BUG_ON(ZSWAP_MAX_COMPR_LENGTH_SHIFT <= PAGE_SHIFT);
+
+It's probably clearer if we put this where the entry length is assigned?
+Or use a static assert right after the zswap_entry definition?
+
+> +
+>  	zswap_entry_cache = KMEM_CACHE(zswap_entry, 0);
+>  	if (!zswap_entry_cache) {
+>  		pr_err("entry cache creation failed\n");
+> -- 
+> 2.39.5
+> 
