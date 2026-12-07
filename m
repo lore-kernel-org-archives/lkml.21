@@ -1,70 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626666;
-	b=nS+0NkxHyS/FfiIcbSKXmBcsdi5uGHgt3j8ar8XZZ2i8NiRVsrmXhTTib/GD1Jn1i50I
-	 MezCc26N2Rch5vgJJLsvvVLFtZy6p55AEUESiSYnJYrvplkGIf7HSMowxIe62v38d9YKz
-	 sCeTeCplK8I0qGK2AOhbaa+2/6Q67ZJFsPxaIdjkcfv7LhicPagHWkLfS1OjLn7qsTZQn
-	 w5jMtm3om/6036ZRGvkV7Hhx6GfwdGyZpRgCSMjr4Sv0NIRDLN31FUf0pCihuhzqXageG
-	 q9CqZ+VOvy310nFYQzwn37gTpPHzI1A5BVy2qGYvcHj6FHDd6EAHJJsuruVLvQ6y5tg==
+	t=1796626687;
+	b=Y5MyyGvhkhu35wkR91tL54VYMLIUl0W7KpQmjqHv04x2Rl8vgzi13Tvsej2mQlcfxblP
+	 KIEefbL8xjVj7od96NhKy3J2jb+MMjuVa0XCy4Cc7fqHp/GL69c7mJTC2eYLDbfarmkz8
+	 a+/D/uVaHjkhBMvz4lgCzOajgvJmZdIjbgJWD4d68F94tb9wVhOb30xNuoqSuohejr6Cd
+	 Rc75syQlzoCRO7CjKiW9Ev5T+UIDZu3JRAHHoLgwVbNc3zFynWV8bgoW6iB3520jsmC/p
+	 W1bc8xgapeMI1res8y7Yt7bGZeInoIwFMpdiH/eUF3SHEG/1r+bR1OedJjY6W6YIMiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626666;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=LL15P8xtGJxhsf114H9yVzaoO4dJ6ISuD4ebsPCYLnM=;
-	b=Ge1fhTlM+cCljZ7Ph6xJY1+3ELTcxE79vVNyKdboGG8ZhPp+jmtTskXKygTZ0y6sCWDu
-	 AAAomDlU/ytVTBSFlUJfY1UR6AquZDg+YUvYhB9wfC1fqLzjlW4uqoJ49kLTpRFlMtZao
-	 esQn+DIAKdGvr3NS6ONGqjvTxP/8RHr/+sm1Q83VCbeVpXu8S7H6mL/CcMaeeahOU+wga
-	 Uobi0d76DiWsD/2DJceKLk6ZwzOpV2QwgfrtAy9OKOmrdf6dSDfHQzKMup+7N4+Q4n9u5
-	 SrLVyoO2T8fZTwaKZOzO+Y2jbzE9xTsmEd0GzGIBYtmDssy3rvSDzaOFXri0amCL8cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626687;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=T4X/dnLhcyzhXYRVeKUV/vSezc71VlfUYf4qbSqylw4=;
+	b=Y5HJWHcxETXlFjVHqiLkxTZjdCKAy0QXd0oT1P0D6StW18qO2ykPaGZEOqZ7448ZObNh
+	 UkU5b4jaLqcmdtBl6d6dsmVkXlUxdFexaoAny91SBmn92D+pHxEQzD19LfS5vLCz/QKbx
+	 T2lpCec1mQNx43l7QQcWdSGhSu0cywlFc8TQODYL5q77jTJ28d6idbKoyNwPVFzGQZqej
+	 eC/6Lw8uhw0rQmBMNlYOwMt1cVXUBEM6zfovylpf9wbLIlg/htu50gJG2zFfsevttChG9
+	 BA3mq77zSDmHSYRf6T/FqQXt8i9w7e1lL2YaZ2L2ggJtDUaWwMXx7G45f0TeUQKWQyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ewGu86tW;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey4+pN4p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F689606A31D;
-	Mon,  7 Dec 2026 06:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F689606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA311606A31D;
+	Mon,  7 Dec 2026 06:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ewGu86tW
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjXwk6QRKzKqQp;
-	Mon, 07 Dec 2026 07:57:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796626662;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LL15P8xtGJxhsf114H9yVzaoO4dJ6ISuD4ebsPCYLnM=;
-	b=ewGu86tWcOLHBXVDVISTUifPJfFqUFU08GNoXzrI3g+KSxSWBnJbyrPBZeJs+WWJwQOlNP
-	bnhT9waTwoFQYakJApdiXD/0oGSM+gYYG4QF+5ioirU2S9OsVUQbS14r2HdvK3Wuzlzd9D
-	86esulU06jDgM0/3eKlhxVkG9e8Pafcl8/1KFbnZm7Ya9IPn+1h7GdHBMvoj+Wehtw3G1o
-	WvB54CmtADbYoY3GC6f11dPmdF8g3NlHyK1lrZTyS22kbF4TzUrLYl9PvNs1SAfq4/xXs3
-	o4VbNhf5MpuN9NzCS7mHDHAdvw1BLyM8HCjcSx8oI1LHN0MZQ9p43cRm2cRQVQ==
-Date: Sun, 6 Dec 2026 22:57:42 -0800 (PST)
-From: vdso@mailbox.org
-To: Mukesh R <mrathor@linux.microsoft.com>
-Cc: haiyangz@microsoft.com, linux-hyperv@vger.kernel.org, wei.liu@kernel.org,
-	decui@microsoft.com, mhkelley58@gmail.com,
-	linux-kernel@vger.kernel.org, kameroncarr@linux.microsoft.com
-Message-ID: <472177804.152401.1796626662453@app.mailbox.org>
-In-Reply-To: <632435437.63501.1796458861988@app.mailbox.org>
-References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
- <20261204025836.3855312-4-mrathor@linux.microsoft.com>
- <632435437.63501.1796458861988@app.mailbox.org>
-Subject: Re: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw
- confidential VMs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey4+pN4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CC11F0093B;
+	Mon,  7 Dec 2026 06:57:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796626687;
+	bh=T4X/dnLhcyzhXYRVeKUV/vSezc71VlfUYf4qbSqylw4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Ey4+pN4pWiP/VNcsJQCxiDMV1fTDHfv4gatZTCkhxeO/bNZfwPPcWOjUXcremKi7v
+	 k+hd4d1wUUxa3mjbDJO5F/gf720tFa9vtE16Qmlw4WJF2jMFU/DIsppGX/tWbyaYGy
+	 0zUp9YkQ2390vxVuFRpJAxho8XTqINbXFJEFEYJ01BEfbJG0NGcvcaIzfLGjgGcsxV
+	 uEpxugvKAv3Usz92OkUtOre7Q8kBP246Y4y/ZlHfEMZ3NNAONDhEsb8wU3wbDV3No1
+	 vLV6jjYGIlAUVcx8XLkJZ1Xb774Ow/Z3e8+ayp3S9wg+UcayOeUVWBIMix+78NZX8J
+	 da6LFZoJPNwFg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
+ through sysfs
+In-Reply-To: <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
+Date: Mon, 07 Dec 2026 12:27:52 +0530
+Message-ID: <yq5a33s9pogf.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,29 +93,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-META: ryziwuk15axqzsdnd9tt9u1acygzjjpn
-X-MBO-RS-ID: f97e759960bcde505e8
+Content-Type: text/plain
 
+Leon Romanovsky <leon@kernel.org> writes:
 
-> 
-> LGTM.
-> 
-> For the series,
-> Signed-off-by: Roman Kisel <vdso@mailbox.org>
-> 
+> From: Leon Romanovsky <leonro@nvidia.com>
 
-I meant to say:
+ [ ... 249 lines skipped ... ] 
 
-For the series,
-Reviewed-by: Roman Kisel <vdso@mailbox.org>
+> +static ssize_t trust_policy_store(struct device *dev,
+> +				  const struct device_attribute *attr,
+> +				  const char *buf, size_t count)
+> +{
+> +	int policy, ret;
+> +
+> +	policy = sysfs_match_string(device_trust_policy_names, buf);
+> +	if (policy < 0)
+> +		return policy;
+> +
+> +	ret = device_trust_set_policy(dev, policy);
+> +
+> +	return ret ? ret : count;
+> +}
+> +static DEVICE_ATTR_RW(trust_policy);
+> +
 
-Sorry about that :)
+Should we have a bus-level callback here? For example, for a PCI device
+in a confidential-computing guest, the callback could reject a
+transition to the fully trusted state unless the device has been
+accepted through TDISP and is in the TDISP_RUN state.
 
-Cheers,
-Roman
+-aneesh
