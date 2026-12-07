@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670957;
-	b=Y+osfStBT0VoMvaIkeN/RqqQguspRVsHOUuev7NGRQk7Dvn+4A29H5BPqeP4hxQPRms8
-	 27BGN4D5UEgzn6xazMwO7Y808bhmUEVqnPp8YjdFWr1B0jGXpN3Ajfde0RUmmVnYAGrlR
-	 rP8yh9seU9/ukm5CwgVKmz/bHV6sLOBP2+GclhJdWGTPU+i1lRgxqMVytTRF/OkdAfp7T
-	 Fjqe6QJ0jsGFCMYMUnXVCW7mmTE9P+797V8NT27t79TOFddaVjt9gBkneCMJnuCis33r6
-	 prEGMzoxr7RQheSY6dY74R8HGBD9s7bNZkkCtct5epE4Xs9ezWdmh7HhCNL3z63lMfQ==
+	t=1796670987;
+	b=YX+Cr30QliYzLwd4APhKYTtco1gv47BBRelwpmFEmenY4Q82lXuhpI+FOByN4yKgLGUu
+	 q45mxyItOVzmeNyiURbeWEsHsaPD3a0F5nTo3U9iGcfhnblRms4ArPHkz2I/ryWXZJqKD
+	 tq6mJOcRnMtPYU5TY+zTeIPlHCLzSLfBal/xrqvnBVTl9Ge0AtZgODxzpBQjbsawPBPPp
+	 R9HuaWLrr5Ux66BdTuFGrlVv3s4DKUZT4hx+YJcJd6gz327MEK6oqovTgko0/0lepSH4k
+	 sud16i6w0th5y62f+hHfaV1qm54MbQgGFDPp1JKZS4b+z/aQSHvZcAosF9yW6RfTkig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670957;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670987;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=G5oS/r0j4sY0vxzaayyn3hWG+kFgmB3/Z1KZ+QTHWgM=;
-	b=IwoukD4X7VqBOF7QAeUEJryetyAU4+PHQOfw15S1u72SokakPUlHtYek62jJPXZGjY5R
-	 o4eR3AfviWJAu4Z+uaTOI0l0cwSkq2s6MbCp9TDJFYqA1EaMMILp8jdNecrO28CT5Uw84
-	 sMNdhP3vS+65MgQufzfDwJ2V5WV2vFj0OEv7pDMAI6g6aQerHJby97u2QBgm9uTFlM9iW
-	 BsyTAWolOqgHsDsDgqFjbo9FyQcGi5NOK0ejIFyGWHlr/bGrhDG/wkMgGtkOWoCv9qxyP
-	 z8cKuJn+bBkYjBkV0WXVLsQ0hyuDb3n4G1UYfJ4LUAuV8kIg31S/uHUvkW37cbcmGaQ==
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=gTjYJz/LY9RI/KDxf9pyV1vPwV7zC0gamb9bnLclD7Q=;
+	b=yFYYsg9eJ38KGZuvOFsXiP/SEy7rACM27F9OSNbXtGRTwZaFhg7GvWLSskFZnLBOOfuK
+	 KpJIXh8brUCqzd6bCOqZIsgL12N/Zu7QtYfwNeJ1RS57ZxcKfOTJJuBblUnSs7lr0L2YV
+	 2PKAvwKoysd7ebSCYbHPFjJn5nBVhQ8z2hoRg9W2c3Q/L8H2OnUXjDRt6nGJ/zY8MgtRQ
+	 bc/ZHR4dTk+dWhkBt7Q5BkSPsglgn0TP3zoCjKHzbW3xirFRtqb6l5ZTYiHAH4eNROrqc
+	 YE7hYSmA7Vnc1sJ/mggVQ4l1goL/EblHLK8RsWYxpplvG51fSKSAUNa2nbMyWuwq1bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HakMcm5d;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U6ZFHZ8X;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524AB606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:15:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362CB606A31D;
+	Mon,  7 Dec 2026 19:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=HakMcm5d
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=G5oS/r0j4sY0vxzaayyn3hWG+kFgmB3/Z1KZ+QTHWgM=; b=HakMcm5dug+N3fTEBTxHYoRXFV
-	zprwOyx74Xjh0I4p86olOskNLlXNT4IJcRGw2fip5CT+xcqzjGoep3hO8V5WM1yUgCUyNHyubnLxO
-	yiy5HvSIWjwKauu19ik/kt93M7eEY8hZECSjFRGv7/hwZCG1ni0+2jUv3wlC/hguMXL3lCiSIffSz
-	m/jOE8qs9eVJDwOCmtEzFZ6x7IuGH30/VXKF1LiKzxbhQmL9/hkEx6IKAzf8G9M5SkSANjoDAIZb8
-	Oa0KSzI0jqydMjAN2kG9V2lWNK9I7RqPgbxZcxA9RHMDKls/07BgXRNhJtchojwXWqeVa+cMOK+Oz
-	U6YaKSMg==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaeBm-00000007R67-0ycf;
-	Mon, 07 Dec 2026 19:15:54 +0000
-Date: Mon, 7 Dec 2026 19:15:54 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Shivank Garg <shivankg@amd.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] mm: remove unused vmstat and folio refcount
- helpers
-Message-ID: <axcF6uT1__eUMPHp@casper.infradead.org>
-References: <20261111-unused-sym-core-v2-0-3edc7fb8581f@amd.com>
- <179456369702.3609.11370807693107108517.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=U6ZFHZ8X
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUv2l1381739;
+	Mon, 7 Dec 2026 19:16:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=gTjYJz/LY9RI/KDxf9pyV1vPwV7zC0
+	gamb9bnLclD7Q=; b=U6ZFHZ8XJvXPG5aoWXr6sSrTkP5UY4QxBS9p/1WMr5vebg
+	YWFuQ5UvxqDOJ8A6BFHTbA/GLBQq+LTxj159H0nAFVbk2KBUTmExOUqwQFrFxv6/
+	nnn13D5+5fiwh1JqfIhO50MEfa/w3EXITxxrYEr+sA9sdRnB0cmOs5cxOx87zQtQ
+	XMCni0Viut8Oj2iUFw0XYeN70ipZ9YCKh7h/rGv9rijmSxacFSpZDTf+XqV+wV1x
+	oRZ6waT6EONenQFFIxa3Rr948otDG8Ygx6ivzRKYKc/f3odXqgrhC0OeUu1s3g7c
+	Ac5JwH2HfmtsXNSYQNKNUyl0F72WZU4/ZX54KfYg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7fjkf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 19:16:13 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JDg8S1649542;
+	Mon, 7 Dec 2026 19:16:13 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gxr0v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 19:16:13 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7JGBHf20579026
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 19:16:11 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6282D5805A;
+	Mon,  7 Dec 2026 19:16:11 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8E91758056;
+	Mon,  7 Dec 2026 19:16:09 +0000 (GMT)
+Received: from osiris (unknown [9.111.68.44])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 19:16:09 +0000 (GMT)
+Date: Mon, 7 Dec 2026 20:16:07 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+        Muhammad Usama Anjum <usama.anjum@arm.com>, linux-s390@vger.kernel.org,
+        linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+        kasan-dev@googlegroups.com
+Subject: Re: [PATCH v8 11/15] s390: Distinguish hardware and software PTEs
+Message-ID: <20261207191607.40922Dde-hca@linux.ibm.com>
+References: <cover.1791365932.git.agordeev@linux.ibm.com>
+ <c22ed0a2d9ff0f4fff69a17332a377c460d993dc.1791365932.git.agordeev@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,24 +99,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179456369702.3609.11370807693107108517.b4-ty@b4>
+In-Reply-To: <c22ed0a2d9ff0f4fff69a17332a377c460d993dc.1791365932.git.agordeev@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX+xrttb/iDeP0
+ 7p9RD13IhN9Bntiqs+t4Nb1W0SCkulFNSvBWnsmuPX9ddLYD1/GPWb0iJs6OSLIDvQahuU6mfbY
+ fLFwhfEz8VVuQn6YLk+za2cFQOmiPLQ/dDNYe8aczvnQEMfPZjCXef0DMcnK/p8lhedHIw2byO4
+ aRVFBlPnrDGFVRO9boM3+aL4OV2Mw3tm0zMZA3WO+FfhVd6kl3wGAGJ4SPcu/X/StTQX/hIWqyG
+ +RI7w1bYHBl8sBEtJFWI1pHii6CYh563dpuRakEk3PVbZPYYk5xu5IAlBoMyR6crJO5QmKbJJJE
+ 3mpsxhFdTsOuz1d/B6DuGXsIOi+3KaEiH9nC3t7dRMbi6VFuf+zPLWI92biLeJqDERFW6592NYX
+ WdOLcFVnRtrYREyRC9RjXkxWL3Sbr6q6w7/vjJzA1zYAGPI81GKmFGGGuqEwgeuPb5nxhlNQw1c
+ oOnyM/IFjLVY+tfxmMQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX5JUmysFcE/sS
+ 4PaKCWDCY7EJ17asT/UxcxkqHdBEe/I0a1ot2KRO+HRSAkG19bF74yIWaphRooeBJvNG82er0i/
+ jAJzuKt/MOSWRPGXkxP5vD1on+UOcOY=
+X-Proofpoint-GUID: uNDEdPr3Of7IcP04ulVnW5yZfR0qMgMH
+X-Proofpoint-ORIG-GUID: 2ydca_LE9_d4fd8Fqhn7fHJP81-Sapmf
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1705fe cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=hb9I6o-M548R8r6-sdEA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070065
 
-On Fri, Nov 13, 2026 at 10:54:57AM +0100, David Hildenbrand wrote:
-> On Wed, 11 Nov 2026 03:34:32 +0000, Shivank Garg wrote:
-> > This series removes ten static inline helpers from
-> > include/linux/vmstat.h and include/linux/page_ref.h that have no users
-> > left anywhere in the tree.
-> > 
-> > I found them with the kunused scripts [1], which I wrote with LLM's help.
-> > The v1 cover letter [2] has more details on the scripts and how LLM was
-> > used.
-> > 
-> > [...]
+On Wed, Oct 07, 2026 at 01:41:54PM +0200, Alexander Gordeev wrote:
+> This is s390 version of ARM64 commit XXXXXXXXXXXX ("arm64:
+> distinguish HW PTE pointers from SW PTE value pointers").
 > 
-> Applied, thanks!
+> It distinguishes hardware and software PTEs, introduces hw_pte_t
+> type for hardware PTEs, while software PTEs still use pte_t type
+> and enables ARCH_HAS_HW_PTE_T configuration for s390.
+> 
+> Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+> ---
+>  arch/s390/Kconfig                    |  1 +
+>  arch/s390/boot/startup.c             |  2 +-
+>  arch/s390/boot/vmem.c                | 17 ++++-----
+>  arch/s390/include/asm/gmap_helpers.h |  2 +-
+>  arch/s390/include/asm/hugetlb.h      | 18 +++++-----
+>  arch/s390/include/asm/maccess.h      |  2 +-
+>  arch/s390/include/asm/page.h         |  3 +-
+>  arch/s390/include/asm/pgalloc.h      |  6 ++--
+>  arch/s390/include/asm/pgtable.h      | 54 +++++++++++++++-------------
+>  arch/s390/kernel/uv.c                |  4 +--
+>  arch/s390/kvm/s390/pv.c              |  2 +-
+>  arch/s390/mm/gmap_helpers.c          | 18 +++++-----
+>  arch/s390/mm/hugetlbpage.c           | 20 +++++------
+>  arch/s390/mm/maccess.c               |  2 +-
+>  arch/s390/mm/pageattr.c              | 10 +++---
+>  arch/s390/mm/pgtable.c               | 26 +++++++-------
+>  arch/s390/mm/vmem.c                  | 26 +++++++-------
+>  17 files changed, 112 insertions(+), 101 deletions(-)
 
-Please drop these patches; they are misguided.
+...
 
-For example, folio_ref_dec_and_test() being unused is an indicator that
-the callers should be converted from page_ref_dec_and_test() to
-folio_ref_dec_and_test().
+> -static inline void set_pte(pte_t *ptep, pte_t pte)
+> +static inline void set_pte(hw_pte_t *ptep, pte_t pte)
+>  {
+> +	hw_pte_t hwpte = (hw_pte_t) { (pte) };
+> +
+>  	if (pte_present(pte))
+>  		pte = clear_pte_bit(pte, __pgprot(_PAGE_UNUSED));
+> -	WRITE_ONCE(*ptep, pte);
+> +	WRITE_ONCE(*ptep, hwpte);
+>  }
+
+This looks odd to me: with this we end up with a hw_pte_t on the stack
+(and it is the only one tree-wide). Shouldn't this rather be something
+like this:
+
+static inline void set_pte(hw_pte_t *ptep, pte_t pte)
+{
+	if (pte_present(pte))
+		pte = clear_pte_bit(pte, __pgprot(_PAGE_UNUSED));
+	WRITE_ONCE(ptep->__pte, pte);
+}
+
+...which would avoid that? I guess this sort of layering violation
+should be ok for the only primitive which actually does write to
+hw_pte_t pointer.
