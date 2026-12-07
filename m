@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681816;
-	b=BWwd2AvnuKjMquZoxVZHE/Uhss0Ng+bEN+aTzKpzlYzW1eQYuze+Xrn1KZssA8qD5pNS
-	 C9siQLGGid/RWfmM6tk6nqjJ1Hipv8Hsyt3r1drIavqw8837WNapMG81g1nzzj9hW2q2H
-	 MjH3Lq9dqD2+kFqbv9wNoAZZEQx1B3v1gD6EpjlfV61VUI3vO75NBCmucVG2WCgmESn9i
-	 z7R6BAPiwsuP65bQPakb8bTof5+S7tpzlN74OLtqFeMsVXB4R99OcHIjOTfDZG1m57Zp8
-	 RvDwun6k0HtRnHQAo6KCgtz8v4V2H44j+0NIsSILeBkT+xjEDO/d+0OFdzHoySelQiQ==
+	t=1796681821;
+	b=2U+pBsoklQMLdrEpSepzgGEgVR6LlJVKUKq1IIyInl8afJQACmnbYiL44T5WHtqSidOa
+	 pTWPvyllG6rMbqtVU82zqigfWUaoxlDp94433ZgOwrhALPDWkefZCGcLue+gYLjk9uAJZ
+	 2PJq5kW8hAt/lRoDhYTrWmFwf51UVvn4/iYtXOYtFCYUatD85zZ0bGGiG+y41j8SUtmMG
+	 Jz3wBiiRqmthyRgeCB6AhxhbpMOWnLSAoJjaVSi2ikqzKMI7HHduOCg2pyZVisJdmsaXE
+	 hftJE4Gec7MYhDJXK8cHbLTDC99l/Fjca+OJixc7Ddfvbk6FZ1UxSpTVUuogQAVyxjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681821;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
-	b=ezJR6jhv5f1MSZdYsuKu+YEsxQLBoWzajinCgivyzeM4cFkZvYKoi2lUeVXA2q4ybUgL
-	 h8ex8ZPkqVvk58cDaNJD8SazfEiyfLEEIK2q9RVsieoPU3IO4EMGGj8S54PNArIESeghD
-	 AhA2aoSyuFeXqezDLWyECyWBs+002HaTTgxQyis5SyeVoMx9Z7m65ejI4LBEtsVeelLYe
-	 YLVoeLEDiiILHOprPO1sPJKaoJ9YCluAyd4vIahDChnrlRXW0k6zFx+gepb4E3H94tmgY
-	 zusdnvUv211VPjNJtWfbo1mwFf+b+seRg/0M/hzDAY/NVzFIGYGe0b7i6Fkqt2H4CSw==
+	bh=9/zGYsQcaSTPoXKEtRzHnOIsbRrpFEwLyYapy2IlnZg=;
+	b=lqXHg5Z4lx2ZJER4/Iva+bEUDmZmv8oKC0ni5RxX6spY5Ei/qTmZh0qzvEDGGhOEoUQq
+	 78k0gUT9nFaBgTxrjnHoX33RXp0tI4jQx1VVMN3WFYNfkrn1g53Y/iCsXAlmjIoP6m2wG
+	 JJPKcOQysGpOZJ1TUtM5WnPDqDsUNy5tdWWxzUZ74ZZQyZ8prrW83NARCQbDdaJfK8VwI
+	 kIcHYpQ2+M1gmauy3TkcS/Nk1gbBUegbsFf8cIaVfwaT5vpd/wyAx1DjRy7qJLdQ9cZBz
+	 iVbthbLfrcs46dyz6Feh1MGrqoa8qjL+v9vi3Nj76cNs2f722dCQwxNGWGzaWtrBEeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fxRbx8r7;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QkGsJcS8;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1DD1606A33B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1DD1606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658AF606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658AF606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fxRbx8r7
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f033dc37cfso37997115ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:16:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QkGsJcS8
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so5456419a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:17:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681815; x=1797286615; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796681821; x=1797286621; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
-        b=fxRbx8r7tqgzymjLxJyRn79aUxJmYPfQ0X3tGmIEI6x/uw3fcNDy5I4T29grEUWm9g
-         oCZQmPwqGlOjrVd377AGvHuBjbf2GnEyjyLdm06BuHzvBu9DDl/oCDM2YdGqLqK3fZTH
-         jQRF4HgnIfIc9Kjmj3Q/04eHhef26Atq08MDHZgk5SCyX1jMBogevxD+bbwDzm/+5nA2
-         QC6mB5nOWmqcZdUFDbqug/yxwiKlsLp/ZgIS91PxhXfOGfgTlMofYchRKfNsQHloNq6X
-         +7ZLbbfSNwVpeJRdhiA0K8xYMKkHGj3+M2K251/E4o8J/SmyWP9N5biIT674traWh4if
-         QVBA==
+        bh=9/zGYsQcaSTPoXKEtRzHnOIsbRrpFEwLyYapy2IlnZg=;
+        b=QkGsJcS87/LfcsMqnrRIm/YHYB2xy9a4U12CO6CNtnEPNr3dvtWiYfooMsbU95uknR
+         KWi0nGqxQPMtd/rhRQxeQjx5xb6osiyLsnWJ64+PjxyyzJJBqxORIXaIblss6YD2QvkU
+         RM6mlTCBmx4ZhMkjAmqGMvZykEezzlCxJ9zOD/4+bjPHsqMBI83pYXDS0DL31hto7lw+
+         +8N9NKWhZ4BD07he4r3yH4A+179aAueXss9eTaVdrdvLwj1oQ7yLNroL2HDjsMcxhHTf
+         ATQUKCdRvHugCU3dDY8NADkyrGJlMjN33ClRqleRn3lzlndNai6BmrVexM8FqMMJp/fB
+         ZeCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681815; x=1797286615;
+        d=1e100.net; s=20260707; t=1796681821; x=1797286621;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
-        b=2vMxZYUcvP2YMuFh6b70c4eUsEc0Tp/isAEGP6I1CqFz2IjpR66wgb8qOqdF2hridR
-         DAAcAcyzBLdcMJNPeVhsNB/TwsVPTO/FP5TY1hWfS5UFu7qf9ynVEFnAKrgN3NP6GPhs
-         2UUj6azCtNQvMGJdI77aDM4FVSrsepjcHL/hrD8vBvibJ9oaNNOONWtk3kl8AMKHBSep
-         xzroSVPAEZCzemX4UwcqW7p9lqntR62q1CUKUViHe9b0Aem0KOUdab3CBdtxfWaJcZZi
-         XNzJJWGfoKdqPP1XtZqNOB24FT29IoaLK9IM+prPf0/UppHoUkwqbdE2W39xPmFSSiXG
-         rzzw==
-X-Forwarded-Encrypted: i=1; AL+hErGS2lF5Wb89mUKfLDcOyUcoviW6iZWblvgs8B8tSnDzpLnO5K+Zp+z4TtavjQ/vWAb+RX6WATI1H0YNeYE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqsOzLMjkMerC7DZ6u3r3MTEmrg2uAX8+z+miO4kUIAe9pnWSD
-	goEdEEzL/p4M0Drw56i5p/6GpnBN//OkwgK8KlK6DoKGyVS6Gwvr3vtQWcJ3IjjCqQmCFmmz9wI
-	HbOrqSQ==
-X-Received: from pllj7.prod.google.com ([2002:a17:902:7587:b0:2ed:5073:70bd])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:cece:b0:2ed:379:1592
- with SMTP id d9443c01a7336-2f1ba1a1933mr124129225ad.26.1796681814912; Mon, 07
- Dec 2026 14:16:54 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:22 -0800
-In-Reply-To: <20261015201940.1655956-1-sohil.mehta@intel.com>
+        bh=9/zGYsQcaSTPoXKEtRzHnOIsbRrpFEwLyYapy2IlnZg=;
+        b=l5o+B5p1aZCt/IcQXmljClDsM5gQw+rk84KNqzmudah9tgvhRM1/3eE20N/SCmoCS/
+         Sm/5TQPb0qG4N/4eO5kt86+lXUD/emKbArtF6ZvlyjyDYolI5mLYI/EzdZxYJoBm5heZ
+         7nDpM5WG816bmJe90OfD+ytAFJa/0NbsfvOmUd/Sqc6BBAydj4jIHEuja+jMIx8OIDxl
+         iyiXc4gbUutQFSb/ilbmQmYzehWuh25OEKpS5MO9ZaF8uHZrAzO42ghQbZLbaCapeMY1
+         ylQjAlr7dECKnk4p/PWotfgq88nPWJRMxrpZIOJuACpSmQ1LvIetmCZi3a/5XW5BHx4/
+         YfPg==
+X-Forwarded-Encrypted: i=1; AL+hErHVlylsfKJnVpE3aG9jrnTn3PtqGd3V1uySCxJIFLnhVv5fark8rMFgYgtLwm+USHVPCzmNJEfNuV0iepA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmVqUamg2mIeOsAPEpXLICDHpLbI3lr6BSiwFHqAptfTyig/tP
+	MvGGP1dh1kiBsNPpBYkat1KsYnLNE4/7ykMCRGAet4mUa0jUUyX6D7eDZSsiNltLIfPAVb1XUrA
+	ceprZNA==
+X-Received: from pjbmu1.prod.google.com ([2002:a17:90b:3881:b0:3b3:a2d4:ce8])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:584f:b0:3b1:ae88:5c31
+ with SMTP id 98e67ed59e1d1-3b5e0692f56mr11018509a91.43.1796681820606; Mon, 07
+ Dec 2026 14:17:00 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:24 -0800
+In-Reply-To: <20261202052754.3170526-1-yosry@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,54 +79,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261015201940.1655956-1-sohil.mehta@intel.com>
+References: <20261202052754.3170526-1-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668142252.60286.15571359851341338255.b4-ty@b4>
-Subject: Re: [PATCH v5 0/6] KVM: x86: Add LASS virtualization support
+Message-ID: <179668115317.58077.4920571211552349159.b4-ty@b4>
+Subject: Re: [PATCH v2 0/4] KVM: x86/pmu: Always defer PMU reprogramming on
+ nested transitions
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, x86@kernel.org, 
-	Sohil Mehta <sohil.mehta@intel.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H . Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>, Binbin Wu <binbin.wu@linux.intel.com>, 
-	Peter Zijlstra <peterz@infradead.org>, "Chang S . Bae" <chang.seok.bae@intel.com>, 
-	Kai Huang <kai.huang@intel.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Chao Gao <chao.gao@intel.com>, Yosry Ahmed <yosry@kernel.org>, 
-	Claudio Imbrenda <imbrenda@linux.ibm.com>, David Matlack <dmatlack@google.com>, 
-	Bala-Vignesh-Reddy <reddybalavignesh9979@gmail.com>, Kishen Maloor <kishen.maloor@intel.com>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Farrah Chen <farrah.chen@intel.com>, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+To: Sean Christopherson <seanjc@google.com>, Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-On Thu, 15 Oct 2026 13:19:34 -0700, Sohil Mehta wrote:
-> Linear Address Space Separation (LASS) is a security feature that blocks
-> accesses across the user/kernel boundary based on bit 63 of the linear
-> address alone, before any page walk is performed. Host support for LASS
-> has been merged [1][2]. This series adds the KVM virtualization support.
+On Wed, 02 Dec 2026 05:27:50 +0000, Yosry Ahmed wrote:
+> When Host-Only/Guest-Only bits handling was added [1], we went back and
+> forth between deferring PMU reprogramming vs doing it synchronously.
 > 
-> Patches
-> -------
-> I am posting a refreshed version because kvm-x86/next has advanced and some
-> patches needed to be rebased. v5 contains only a couple of minor changes.
-> Overall, the series is ready for maintainer review (and potential inclusion
-> in the next cycle).
+> Deferring all reprogramming is incorrect, because on mode changes (e.g.
+> VMRUN or WRMSR(EFER.SVME)), this would only update the to-be-emulated
+> PMCs after the instruction is emulated, which would count the
+> instruction in the previous mode. Real AMD hardware counts instructions
+> in the mode they retire in.
 > 
 > [...]
 
 Applied to kvm-x86 misc, thanks!
 
-[1/6] KVM: x86: Add an emulator flag to differentiate branch targets from fetches
-      https://github.com/kvm-x86/linux/commit/1baef42d4cfd
-[2/6] KVM: x86: Use linear_read_system() to read the TSS I/O bitmap
-      https://github.com/kvm-x86/linux/commit/da9607dbb194
-[3/6] KVM: x86: Add LASS violation checks during instruction emulation
-      https://github.com/kvm-x86/linux/commit/a183dc1b29e0
-[4/6] KVM: VMX: Implement LASS violation check
-      https://github.com/kvm-x86/linux/commit/dfb113cda3fb
-[5/6] KVM: x86: Virtualize LASS and advertise support to userspace
-      https://github.com/kvm-x86/linux/commit/ec1d9da39d95
-[6/6] KVM: selftests: Extend set_sregs_test to cover LASS
-      https://github.com/kvm-x86/linux/commit/90df48ba78b6
+[1/4] KVM: x86: Acquire SRCU read lock in KVM_SET_SREGS[2]
+      https://github.com/kvm-x86/linux/commit/516ae3c94a8f
+[2/4] KVM: x86/pmu: Recalc PMC emulation when deferring counter reprogramming
+      https://github.com/kvm-x86/linux/commit/a75219a80cbd
+[3/4] KVM: x86/pmu: Always defer PMU reprogramming on SVM nested transitions
+      https://github.com/kvm-x86/linux/commit/a91966fe9f2b
+[4/4] KVM: selftests: Set EFER.SVME via KVM_SET_SREGS in svm_pmu_host_guest_test
+      https://github.com/kvm-x86/linux/commit/a4802359fd74
 
 --
 https://github.com/kvm-x86/linux/tree/next
