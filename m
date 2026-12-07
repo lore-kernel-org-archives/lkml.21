@@ -1,131 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650646;
-	b=4Myn8duwnBzazH7Swsy4dDyM1p+DumYeo4RH4b7KDTgmnlxAQZsQBnl7Vhjx0MkBiE2K
-	 kPNmKGTfjIHFuTNboritqn8V8JIBXYA1yqsjgwKqwxXRCGUnqlJ3sUjQhzhLkcKYkSHbD
-	 QJ+M0YSIgW41PruTYjodqDw5FLM2C8JeTeJAxJyrB6EwhAeEZFAN3hRGg6k05SNG8mPSe
-	 axfVoPrnuyISPDdhD3ewxQ/7ZdqwtSuTjCi5hT1jKW069J6dVpM7FKQNbNjA8UNWUk1qK
-	 VVkukL4w2zNZZDKH1knK/GRsRjAJ+1lhT6SOHNVdOF0S9TSrlJp1feV7PQUXi4GlCwA==
+	t=1796650672;
+	b=h1b+is1W5qb2Mvt5RSRmkj33ME1uSZC+TehGffjYGlawX080ClnItMs5BfRtITHXS95Q
+	 dlh1wBqgifE8NTG1AjsskFoI2G/fafshkdY5H5brpm+hwIUXwonbJV9FD4Drjm3uuLopJ
+	 GRZ3o052VmX9+EJB8R3pjkdT+dADVYIEJtF7jNfEPEd1etVvOSNIw8OEZ3n6cavmUExh2
+	 QZIVhMtTMi8EkjqoRVBdUmYesIiBKXGfhWIYoWX5EizZC/+1duzVqNPu7+dBh3+86owTi
+	 X/eNyP9rIYN3Sbv82FU13A+JisgTtiB/PK739HNYAf2wSwqeC9vHGh8KhV07xBEodcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-	b=5t0CpNVnbGJOCV1pRKHYdUAbt8++/+YPdxj0uiFNIARSw5SGNSgq5NcrYHcTALNH8Eeh
-	 +9WpAbs4JKllQ8L4HiNZn2xtGr39Ma64FjIUX9qAgnOO89eIOwCPedI0LE9VcoMXimV9+
-	 gsxwYvtKgMYhRGFgB5TPZvG10zIVQDacqagUg/C4vKp81InHTtX0sirscsJEyva/+gbVe
-	 5T17AJkp1sboD2V/tO4kHXxUTmGs0/fDD8UJAckT0HDbXH/lYp/rbWH47zPFdeEDMHiqi
-	 TxMHmqDjH7+w85+N3aSBJK+hVuWk8tJHaYhtpI2pQOHGF3XqnQXz4/mjjH0wkt1D5nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650672;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=94WYwKpKr/MWcRBdxNw61kr7nwIp5IM0V9kf6wqUNd8=;
+	b=b1XdNCI+bvOSG22iEqaAbkGY9V0hGzRj49EeTAwFGeDbrEz2IsAYdRTS0hBMr5gQO4Sl
+	 9Cvpw6uen28fLFNFneL1lUahTcWvBBRn6P83udtKhqTnQhp83jPPSiz2iw3nf50rpZedk
+	 J5WVPJk9Et5Qhmz0cQTTb4wtGc+Z6doFzWMJMwTyl4Q0bJXEHVhmIv4Cf3IKODaTO2sDv
+	 sXxAx4HVS7esuHqEHj2JrrEvIR012tGXQqjuD8uSWEqQgq92kO+bWnLnJo0VGEJPUsVWC
+	 5xkRdzzIxCMbzdPsDpJA4bV8iIEpdmkFfWWwQB9vIfSEvvKwPgY/iYYC/k8fXPTrXrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfAKOr+X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EE5606A330
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85EE5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C73606A31D;
+	Mon,  7 Dec 2026 13:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921cf98f9e4so18801136d6.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
-         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
-         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
-         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
-         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
-         YYmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=11my9ok/XzTWRhhuFLdKO8NXuLpEm66FkzUkxwODv+VFjsqFfvPhKP17zubsNMfyqY
-         H2iXkSPdhJ1tVgyd71tPejyHgcd0Kx1r1z5EuxaHnif6Na2tfu66kByFfSCHimUnhIP1
-         yR2cn63WSgNWtCx/2NCxDCyeqoAlWdJstjkkddrjha4XKvV13SUlTEGwrFnNj/bA/10Y
-         M/CtVyNYJZme1Ks+WVIFC8fiddoyNevdnUFyPDQHyPnWWy8OXWGi1sTL22OWH8JB4PlK
-         u3NCLKcJHO3D2kxVbstxvHYsCRvV25+pHM0MVI+IgdctUbN2S8aVSnSSop4utWcX2AMm
-         x3eg==
-X-Forwarded-Encrypted: i=1; AL+hErHMB6FbIUn46VKyKM5vXJJsvlrCYQzM/nQrNSocLpuW2yFMfIsoPgbzHOXzaGXP1X5dIM5ff+mz7TxnKtE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6mE/IiUPS5CAa2NsA+/vPJwvXq0DdrVEhLhRFMq1LbVN2KSEz
-	FPcPgKh+OOohVIoIm+t9fOAEDFs00NJ1SSv/wN9gBhRhwERg2nn4LO1pg0QRwqggX64=
-X-Gm-Gg: AZFdTZcflf23QYODG+7YPtq7+tjyVlD5CML3A2KNsd4fgG4HBPK9hJYK0YEN4sa6XWE
-	pLDW3J2oOwBbxsCYWpF35IxDULG92tORL5d+d/eBa5CPivIfeNekKxrlWrJrV+4H343OF8kTd1c
-	OsF69S0oz0tl2rpDVACWdL7qh3WvkAFFbbicD8fOp5cz4l/kYiybv9B4glL+KN4Hw8NdRqEzim7
-	6M+4o0nWL6QO1fV5KDvIW9r1pmYLPWoX0BmLBcpy4nX9IVajdMzXvBvQ3Jj3durM7GbNvdgEMeu
-	5BSTw7yLs3rWrR08gxNIqBRjJacrQaGw1dz7+wRWnMOWqC4v9bA3vUxIRYTGsQDWtKNwHSqZdNB
-	kUFdhwLZulDEv9sBvKuullY2K+CzvXLYbfa+lKYweE49kzb3rIi8l6BtQQJjeJc7hU6TgsBBeVU
-	dm15natKuGZNmN3uM5g9WyhaBn0za4+LBCw0QgzhAHbsYir9DSIKBMBwgxavr3ocsKGhCU7kZ6N
-	subj+1kC+eT0GZ7znPlakxZJ8TuU68rnUtaDOLJZXjlhYvRKqk63GCXju7olgl5Fe16GE4Xojxc
-	g03huilBRhUsMwyDgFrQwz2ILQ/spUWT+iJ6NscosS83BK0CMLVQSNG0Qjvaj3NopDBBwNvcyCu
-	yck1OlICv2vjGAssp+dE4Watb0BuZCpU=
-X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
-        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYuC-0000000HZtm-0vp5;
-	Mon, 07 Dec 2026 09:37:24 -0400
-Date: Mon, 7 Dec 2026 09:37:24 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-Message-ID: <20261207133724.GM1074888@ziepe.ca>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
- <yq5a33s9pogf.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfAKOr+X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9201F00A07;
+	Mon,  7 Dec 2026 13:37:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796650672;
+	bh=94WYwKpKr/MWcRBdxNw61kr7nwIp5IM0V9kf6wqUNd8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dfAKOr+XMpGMJzKnQNKmAv8Lk25a9h7KnwhA06XBFrTVvJjNwWTEhIyjqdt2oy3Ea
+	 SQAB6glFXTSvWke7Z/VaR1wgn1jZZvEWgDuonCvyCBLosattRTa2yHBfmaXnslw90I
+	 bovL6j80+vY75byqOb21FCEH1/N1oA8XqGUAqC7VJfk90d4uzZFzcbm/qG+ez5cfMD
+	 cnyCSL+5yN9IMn13mUvAuLy6YTEPlpdqCIAvfbGCD/PEuEE6GHh/mtN9uX4QSzPLZi
+	 WeERFB9S6h06xdIV03/vhHHOGaAEQr7dkPkontZ33xbALMdO/rtHM7kk9HrA2VIgJF
+	 dgWqpUhRivOLw==
+Date: Mon, 7 Dec 2026 13:37:24 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usama.arif@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/mincore: check each page's own swap slot in a large
+ shmem entry
+Message-ID: <axa2X6pE4bNgAqWk@gremlin>
+References: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
+ <20261206202147.45452ba4fe03ab0cd5464718@linux-foundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,45 +66,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
+In-Reply-To: <20261206202147.45452ba4fe03ab0cd5464718@linux-foundation.org>
 
-On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
-> Leon Romanovsky <leon@kernel.org> writes:
-> 
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> 
->  [ ... 249 lines skipped ... ] 
-> 
-> > +static ssize_t trust_policy_store(struct device *dev,
-> > +				  const struct device_attribute *attr,
-> > +				  const char *buf, size_t count)
-> > +{
-> > +	int policy, ret;
-> > +
-> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> > +	if (policy < 0)
-> > +		return policy;
-> > +
-> > +	ret = device_trust_set_policy(dev, policy);
-> > +
-> > +	return ret ? ret : count;
-> > +}
-> > +static DEVICE_ATTR_RW(trust_policy);
-> > +
-> 
-> Should we have a bus-level callback here? For example, for a PCI device
-> in a confidential-computing guest, the callback could reject a
-> transition to the fully trusted state unless the device has been
-> accepted through TDISP and is in the TDISP_RUN state.
+On Sun, Dec 06, 2026 at 08:21:47PM -0800, Andrew Morton wrote:
+> Your fix lgtm, thanks.  I prepared and tested a 4-patch series:
+>
+> 1: add selftesting for 2
+> 2: add selftesting for 4
+> 3: your fix
+> 4: fix MADV_WILLNEED
+>
+> I like the selftest to precede the fix to make the fix more easily
+> demonstrable.  This does create a tiny bisection hole but nobody will
+> care.
+>
+> The MADV_WILLNEED fix is somewhat partial - it brings in the memory as
+> order-0 folios, which is current behavior.  A later optimization could
+> make MADV_WILLNEED use larger folios.
+>
+> I'll send those out now - please review.
 
-Why?
+I don't see anything? :P I guess got delayed?
 
-It is a weird choice, but there is no technical reason to prevent a
-user from selecting that configuration.
-
-Realistically there won't often be a difference between adversarial
-and full in a CC VM unless there is special driver support. There is
-rarely a vIOMMU in a CC VM, and we already have forced swiotlb
-protections.
-
-Jason
+--
+Cheers, Lorenzo
