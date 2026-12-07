@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.255.230.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653342;
-	b=r4MwvQUGqDdhuA9jDKK3xvVshz1Q24qDx1IfqQmwwE0CBjYDz/nPcwiizN6LPjBazcfS
-	 ClA/V08+GpvCdfgfxbIX9AdyMLgxcUoTSPU11LfhQnl3t/SpTCRFaOj0P8tGtX7tBtlJY
-	 fcC7wD+Ak8P4p+EzNHrN47AwxMqvPy5k75tg1LYbKyFzjttt9Va0vm9NX1VixX7O4CmlK
-	 FOPbjHIo58WkAXSsGGvrAgpXTnv3fX0UJM3hwEfLnH3+9lPYhThj8STClcrbkLmnLRRM7
-	 1IcbWmBnoMl3dBALCklW4tKvoF8jrqd4oh/elIP+IyHTqS8JmpsBunKBbyGggBzmtEw==
+	t=1796653405;
+	b=gIaAOZCe+9b2D+/1KbHGP6JilCcK4KtI9KGFjk9dTvptp13/ZKDl3C2DyHsE6uKAPiyW
+	 j+VmScfnZ9GF2Ekuryr87j+ZBTe3K/DXPs9asOoe30m+c5JN1sbgCKuZkqhSCzTVFosbj
+	 J92JrY7QwDuJETJY+nILMBaswG+k/JJWgp3dusrIDG07LxCDylrh81ldcNxbpMZ4DBI4V
+	 CzLis0si0CtJaiUrv5tlmykXpnzgFDHlsKBo8uZpvF88GST9EGua12DMP1E+lzzlY2Wco
+	 uQ1ZnY6UaqvoZ0FNjoabnc48WN7lTwM5dyCDwz6M+t2Hn5G3z/jSyE25gdPwJIUIziQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653405;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=vBRmj/j9PauYTCbPNV7xIcR1xoh7vn73IqCz91EpUF4=;
-	b=LenOmrxIFMzJ91Uqm/epEUkLioc5NrDHuvERgFhaviS4wHaBGHdIRYCsM+cC5PayiSX+
-	 iEmQ7/sDm8Rd8Dm3KfSYh2ssdzkgfDA6xURLfi+W2DjY6kCHGDNvC7H/dvOesG+qL6qnB
-	 1KkOUNtPQdsfiHICyqXRvj32HNx2Vqgq+q0M9JI8omtx2lmgZMj5LhBQyt7L9wpKKvmVE
-	 H1SNcKjtRsDMUAV+R2c3x9+gAX62hwueZn+yWIqNokQ2SUcHMt13qF9Uc//pI690eZxgX
-	 MY74DsvtNox0vVB2fac1+vmQNKK/nlSwjwKoEMuwbhNl3zo1Q1DTZGJkb0GbRHJQ+0w==
+	 In-Reply-To:X-Bounce-Cookie;
+	bh=CmURsmbxB3YHgfvym3vibNlYd3C3CuYXKVT+d+z3O0M=;
+	b=tuCEx8QZESXsoN0Rk1kJiB8UbO+MAZ1deOrxivKZitvSZEoqQ5/Dhx2u70dCBm0APFv4
+	 bm0f+Wk9RFGzg89agJbOcd5bBlSAA6aYlbrmEwvcPdm3fXQdxaXoMlr2VKDBPmFxv2Jli
+	 CEreD3Bk/kiADKOAoeUncbeejR51DWzCEYWPrvA3iLmgVZH/0TBXuFI6aIWcjdZMzqc6f
+	 gPo4HM2tnSMG2qMoXA7e8V1rGMxzrfkj0yNELQtKG4z4x3IhY6Rl7I1KJbuTS4UmBHWbo
+	 qvZ3xWAfn9geaXibL1+2f9lodJ6h2T5PpNfyI3LbdVyQvLuhhnIrRTAmyRybINxoHlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ;
-	arc=none smtp.remote-ip=212.27.42.1
-Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [212.27.42.1])
+	dmarc=pass header.from=ucw.cz;
+	spf=pass smtp.mailfrom=ucw.cz;
+	dkim=pass header.d=ucw.cz header.i=@ucw.cz header.a=rsa-sha256 header.s=gen1 header.b=NTCrMjx0;
+	arc=none smtp.remote-ip=46.255.230.98
+Received: from jabberwock.ucw.cz (jabberwock.ucw.cz [46.255.230.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF513606A31F;
-	Mon,  7 Dec 2026 14:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF513606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B8C606A31D;
+	Mon,  7 Dec 2026 14:23:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B8C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucw.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucw.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ
-Received: from L30177.local (unknown [213.36.132.10])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp1-g21.free.fr (Postfix) with ESMTPSA id F140FB0054E;
-	Mon,  7 Dec 2026 15:21:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796653332;
-	bh=iaor0DSltC0wI1AJkDiC0b/oMP6EuVcdRFV6jMNZQ7o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H5SaVjCZSUsj2n5nPrU0SXVA2MTdZtSi34UsNXY4KmDTkbGKNiHPlvV/9xuOUBwGz
-	 KfHkJodT7qKaZmoLY4mkbf1rfWFRhl0rH5H5xJJn9fThjF1uO2rFnL1lO46CMr5Tzp
-	 Lm3Gcbb1ZL6E3FFqEcchguH7jbWNfYhFHlJ8jP+qjtFqzHdyRqq0BmfoWgV1MPmavE
-	 O3MMNw8x0csEpY0Htog4fQ3IxP5SvaxWl/zisFSLLAf9A1SU91PK5HstHBQACrxfmN
-	 m3Rf9FW0m5ddkHSYezFvrT6Dq8ynx+DOYh7nuKNOZzgqigKKSsivADkt2+rASRgf2k
-	 +cqSONExSFpNQ==
-Date: Mon, 7 Dec 2026 15:21:57 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Wensheng Wang <wenswang@yeah.net>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, devicetree@vger.kernel.org,
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: add MPQ8746 driver
-Message-ID: <axbBBe9pDFuN5ndu@L30177.local>
-References: <20261207084012.1430605-1-wenswang@yeah.net>
- <20261207084202.1430938-1-wenswang@yeah.net>
- <20261207084202.1430938-2-wenswang@yeah.net>
+	dkim=pass (1024-bit key, unprotected) header.d=ucw.cz header.i=@ucw.cz header.a=rsa-sha256 header.s=gen1 header.b=NTCrMjx0
+Received: from ucw.cz (unknown [91.219.245.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: vojtech)
+	by jabberwock.ucw.cz (Postfix) with ESMTPSA id 2A30C32925A;
+	Mon, 07 Dec 2026 15:23:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ucw.cz; s=gen1;
+	t=1796653394;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CmURsmbxB3YHgfvym3vibNlYd3C3CuYXKVT+d+z3O0M=;
+	b=NTCrMjx0+yRpbR1JIQlhgFBgzR3tSfw4HLg5NAJ7vwvpm93N4j0RjC4k+zbTpksL4GOQy7
+	dHeTf4FZLQzaXE0oiV36JOiqDgpB8E5ENSLb5gBI6NQHfL/LkEcP6obU6vNaVJIOsRuclV
+	x6LldZcNF0p4EUWLrUM4L0cbLIH6k0Q=
+Date: Mon, 7 Dec 2026 15:23:12 +0100
+From: Vojtech Pavlik <vojtech@ucw.cz>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/8] Input: adi - bounds checking fixes and driver
+ cleanups
+Message-ID: <axbBUOiHAO_73f3u@ucw.cz>
+References: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,41 +67,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207084202.1430938-2-wenswang@yeah.net>
+In-Reply-To: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
+X-Bounce-Cookie: It's a lemon tree, dear Watson!
 
-Hi,
+Yes, those all are cleanups that make sense.
 
-On Mon, Dec 07, 2026 at 04:42:02PM +0800, wenswang@yeah.net wrote:
-> +#define MPQ8746_VIN_OV_UINT	8
-> +#define MPQ8746_IOUT_OC_UINT	16
+On Sun, Nov 29, 2026 at 09:42:37PM -0800, Dmitry Torokhov wrote:
+> This series fixes packet bounds checking and ID packet validation in the
+> Logitech ADI joystick driver, followed by a few follow-up cleanups.
+> 
+> The first three patches fix the off-by-one packet buffer write in
+> adi_read_packet(), bound the two-stream merge in adi_move_bits(), and
+> consolidate the parallel model tables into a descriptor array so
+> adi_id_decode() can reject underflowing or out-of-range axis, pad, and
+> button counts. The remaining patches switch to explicit fixed-width types
+> and const tables, simplify device name formatting by dropping the
+> temporary buffer and dynamic format string, convert remaining warnings to
+> dev_warn(), adopt BIT() and GENMASK() for bitmasks and bit checks, and
+> clean up coding style across the driver.
+> 
+> Thanks.
+> 
+> Dmitry Torokhov (8):
+>   Input: adi - fix out-of-bounds write in adi_read_packet()
+>   Input: adi - bound two-stream packet merge in adi_move_bits()
+>   Input: adi - validate ID packet axis and button counts
+>   Input: adi - use explicit fixed-width types and const tables
+>   Input: adi - simplify device name formatting
+>   Input: adi - use dev_warn() in adi_id_decode()
+>   Input: adi - use BIT() and GENMASK() for bitmasks and bit checks
+>   Input: adi - clean up formatting
+> 
+>  drivers/input/joystick/adi.c | 301 +++++++++++++++++++++++++----------
+>  1 file changed, 214 insertions(+), 87 deletions(-)
+> 
+> -- 
+> 2.56.1.839.g22a8290db9-goog
+> 
 
-typo: _UNIT instead of _UINT ?
-
-[...]
-
-> +	if (FIELD_GET(GENMASK(6, 5), ret))
-> +		data->vout_scale = 100;
-> +	else
-> +		data->vout_scale = 125;
-
-Is the register map of the MPQ8746 the one of the MPQ8785 ?
-
-The VIN, IOUT and temperature coefficients give the same 25mV, 62.5mA
-and 1C per LSB as mpq8785_info, and these two VOUT scales are the ones
-mpq8785_identify() selects. The MPQ8785 datasheet also has
-VIN_OV_*_LIMIT at 200mV per LSB and IOUT_OC_*_LIMIT at 1A per LSB, the
-8 and 16 factors used here.
-
-If so, could the MPQ8746 be a new entry of mpq8785.c instead of a new
-driver ?
-
-[...]
-
-> +static struct pmbus_driver_info mpq8746_info = {
-
-It is only copied into data->info in mpq8746_probe(): could it be const-ified ?
-
-Thank you,
-  Vincent
+-- 
+Vojtech Pavlik
