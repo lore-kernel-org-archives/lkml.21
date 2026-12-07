@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652444;
-	b=XugTNqGHpFPyl03a1gw6orSDYWyCDF8toVMh/NJ1aqIe58TNi44WvU95mdP6Dt+m6slw
-	 xvUvMkPTXwpSq7sG8gfl5J2EdG7xdUZfwHnTwAmaKvhLGKhtk6XRh33HODe1o4ceA0/O+
-	 4ApHp2oIcPGRI8Fs7SYK2K3R71vlk4S8A7YvyJ/0gKco+vLEA1aNDyL60Ts4sr1BVZw3F
-	 dRDubKsnU6FEgKZqdhXKzxcbcthUtnQxNfQvb9kscP13wxXk04aRU5+gJ0g8LCww22mWZ
-	 OkbBrhVZWU6AFh4Cdd1jruqrD8pi4qwhAgSMAr/ZX6OxwRF9JZkDBSLKOQxkg2IlHKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652444;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qAfOQm1M2RgSKzxeVyUzaKrinyFjZa9E0byFHaZKHc4=;
-	b=waZoM9qxw8qWPArfWjDRuseqsKy0dlvqhWKNUE7d+5AQjVi4yQrsC1M9mf3ZJor6UGLS
-	 P2+9IK92OMt8IQ4WiB/406rHCDHDdjRCVBwFe0Iq84Wns/HtgLtpBYAfQAtcFkr1FQ3LG
-	 NWtUn+t5+vH/M9ngsEDY0P+hfSHTMJoljhsMcDu6aimT7bHLzTryvlRQHov0F9kY3kj4h
-	 HxWqJ+xTdbegSmfUCXcxExc4VDekY+IL+cd5blHQQNIXBdXJUAhpF/qDmHPp8CuEG0MHG
-	 Y8mWA2hom2vb1z5hcO09HMfDwK6JA8bk91NHmwoT+W7pFf153hnkDDYAz9AtJaJN9Jw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iuqk34WX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B39606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:07:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iuqk34WX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796652444;
-	b=gg2skcif5nhNdFng/B2ZW+vlKiZ8qoepu4oCfqKYoQIO+PpeNwukarYJth7ItXis/3KS
-	 535bSfEzPY9DNW5fftHbDNeBjUj91Bej/Yg7EDHBuYaiSD8nQHVo3oCt3RyTLwCOFbWJi
-	 w4gf6536AKN3aFttV4ZzcbvLt6/LQJf7yfb0sXg4L8oPlGeKA1a9uiWMmM4/zVRk1iW2Z
-	 6GtlGL6x0qYt4rXr59Y1/U9B5K3oFYmKITI9b+yiR5f3F21tYe8qcWjJ/XuIZf3N6r7qN
-	 GmudjyxCSgzGPH2mL6I614jSik7JdORltT0FlBQe1O0+pCCSEN5E+sH3q/l7ABHD1EQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796652444;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qAfOQm1M2RgSKzxeVyUzaKrinyFjZa9E0byFHaZKHc4=;
-	b=MLfHyGbJya/9J/m9tbyWkoAqGgYrNrNMxhWVijqmtS6n+EfUFCE6l2dM/zjL2fZTKRRS
-	 h7gPIkBiLRWsAp7Qg6SP6dYTjMJzVdws2TZsi/MsMm1a1rR+3GWXMWkpjCBR/94Awq4Tx
-	 cZQkgBlBUOa/yrGXZUfuhyDBBiYBP2ROSZ2Gt8Dr0nndTWvl82/5pKfQKmvH/t4ldJX58
-	 xBHoajaJY6jIadUsP36xAuBYdbKFFjXaxl/5KppFQ8tj7zNt6hhjI7plOm5hyvwZ7qM27
-	 4sBu781je0TCCmDe3/1hymU5uRVV1Dz/2vya6aX5+QeH5Ql99Yij7uMDMn+ESoqIvBg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796652450;
+	b=ae8BtUPGqN0famgHBDVyzNa+i/lxIGPzKnGxj8PbFGOJxsJ9V4buf+alHhrXWovqgHdv
+	 00QfP9QPenXXEcGHw+cPBN/bh9H1XVWHrUwTXEfckAtHTXJJjfkpdRGGice1eyqXb1ev4
+	 6sOkdSX2gMiR9C3bHwM5vBlH/dWkXw6cK6QwzVkk3ZIbfm4ogeZ8If9Uzh1L9knyHD8oD
+	 Yq7C7Aqu4ty0RGcokHZTfT/IlnpmdYlIoVz4WTNc34hjzzagvQXG7ghDeEAARfRKEhkJV
+	 Mt3pcYic3wIEdHYDdpYcg2rm5Y07zycMawkr3m85cljXacquSliGCgsKMHBZKDt7gtw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652450;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CLPOfGAqFZtcYW8PmqCtedsyNEF0pWYxvxHIAB3vHpI=;
+	b=KgvLzgIxt6t6o7h7Li7kfCEbN2IPMV1HaG3+2jz6SXolpkUIh4WS08NsbP6yhpNdJ5yH
+	 mSlq55PxPo/3zaZROv7uAhju15ut/kZZk2qlNUI4NLFtYbrySH6yfBcnPwzUAyBBfLAAP
+	 4sdvPLAooE65b3W5eddKmrHJAqLcKvkwqA/AmpLqV3iFTsYWxY6QaRLKn9uxWtwI53wFF
+	 4ctG3l5wN/0FkiH/nbWyRNR+6ZGWNEW60KbMwH4muZ8K/bEbcVWDdSiRcLrZ9Z0d06yNR
+	 Ajh3VtudHWexh4uA3zF0Zpz8XzW405WLCHG7gDPVnBEIsdZT6hmSX+PbnT2t5/Nx98A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HGjQdLdX;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DEC711F0093B;
-	Mon,  7 Dec 2026 14:07:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652444;
-	bh=qAfOQm1M2RgSKzxeVyUzaKrinyFjZa9E0byFHaZKHc4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Iuqk34WXUfOImg+VhgPpeLDkUqxCQYwklJ/S6CocVStGkoqyt6m1EMWUUd9GtpcGR
-	 RJWcCQF410sC+QrCSyZBHnFgp9LEeTc2OeBcEBkM6k9h+PeseceRM54BQbyGdFp7D2
-	 IQuTyUym3lyWyaDY5cuQnrFg6+gvF8sR3jweuPmSKgowrb3NNqLZPZH9aW85aPu+Yb
-	 X+nPrcsbCThkKZK36E12W2k/4mm17/SasAE14U3+qi6nYf3jmwgfn5N+HyLxw+gPzZ
-	 iJ3jazihldTFwr0QveebPJkUI1Md57919HEhiRiWRfBwKBVo9HCoUlJDgOhoNRQX7z
-	 Cl6F2pB7xK6zw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 42F2B50D42;
-	Mon,  7 Dec 2026 14:07:23 +0000 (UTC)
-From: Jakub Ludera via B4 Relay <devnull+jakub_ludera.tuta.io@kernel.org>
-Date: Mon, 07 Dec 2026 03:59:19 +0100
-Subject: [PATCH v2] drm/nouveau/hwmon: propagate error codes from sensor
- readbacks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30210606A31D;
+	Mon,  7 Dec 2026 14:07:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30210606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HGjQdLdX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=CLPOfGAqFZtcYW8PmqCtedsyNEF0pWYxvxHIAB3vHpI=; b=HGjQdLdXAjiC0wIfMb7baUdDho
+	dE87Bb9ZfYdSpC/id63S57p1LqAGwwhMPOBO2MN6WiGX/8+r84qf1h1y4AAO3vQRjXqVcPeW16Msx
+	zfZ59HGCNdItQjcsyluBAcbRRCN8e4hIORwQVGJ8FN/V+kvOhvLue9prR/FdQ31OBhDATKjUhkezN
+	iOSqUuhopFv6TPOTtbZv4vWX6FNFbfRhLa5cQHp78PMNEpMOyfNApZ+TqetB82YWn2+rKjps3MV4o
+	etqd8UlFyUgirqKFpCiVrK0L3Z63b5YK5kvakjC0+zfI0elbBmZPiRAWC1gJ29uhBZoLBhTQRxhib
+	788KdIvA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaZN4-0000000GScF-1aaz;
+	Mon, 07 Dec 2026 14:07:14 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8B406300178; Mon, 07 Dec 2026 15:07:12 +0100 (CET)
+Date: Mon, 7 Dec 2026 15:07:12 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+Cc: Oancea Catalin <john3@mailbox.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org, shicenci@gmail.com,
+	Ravi Bangoria <ravi.bangoria@amd.com>
+Subject: Re: [PATCH v5 0/8] perf/x86: Handle overflows of counters stopped by
+ a throttle
+Message-ID: <20261207140712.GQ2668564@noisy.programming.kicks-ass.net>
+References: <20261205133221.3294-1-john3@mailbox.org>
+ <20261207120612.GO2668564@noisy.programming.kicks-ass.net>
+ <3e78efc4-0732-4532-943c-34d92e66a003@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,165 +81,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-hwmon-propagate-errors-v2-1-9e2244403140@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0JmbQ0doagr72FYFBhgTKTNtKCGc
- HcBD+DyJe+/P0MgYQpwTWYQmjiwG1bAQwJ1b4eOFDcrA6ZoNKaF6l9PNygvztvORlIk4iSoJs/
- xlNkUazKwjr1Qy+89fC9/HMbqQXXcapvRc4hOPvvzpDfv78mklVbnypgML7owbXWLY7RHdlAuy
- /IF1SRwpcwAAAA=
-X-Change-ID: 20261207-hwmon-propagate-errors-d55234a02ce6
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Oscar Salvador <osalvador.vilardaga@gmail.com>, 
- Martin Peres <martin.peres@free.fr>, Ben Skeggs <bskeggs@redhat.com>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Jakub Ludera <jakub_ludera@tuta.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796612359; l=4790;
- i=jakub_ludera@tuta.io; s=20261205; h=from:subject:message-id;
- bh=opQ2p0MlTA4fa6ydC27Y3j2PTOK2ccCy5NcPzmlmRO8=;
- b=nGrYViy9RzKq8zYC1SmH0C2IJQc988NhN/EypjnhB66oG2G9ilCnQZjFlrxIIv5gjsJ/kTLsg
- GVz5Y4c6PitAc6KPmprrynhtt5DyFxB5E+iQu6im4R4iXRvVTxaohSD
-X-Developer-Key: i=jakub_ludera@tuta.io; a=ed25519;
- pk=PUqucmFLe292OYjR65M4jI5TnRJKljObf0+4MHb+N7c=
-X-Endpoint-Received: by B4 Relay for jakub_ludera@tuta.io/20261205 with
- auth_id=1760
-X-Original-From: Jakub Ludera <jakub_ludera@tuta.io>
-Reply-To: jakub_ludera@tuta.io
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3e78efc4-0732-4532-943c-34d92e66a003@linux.intel.com>
 
-From: Jakub Ludera <jakub_ludera@tuta.io>
+On Mon, Dec 07, 2026 at 09:57:56PM +0800, Mi, Dapeng wrote:
+> 
+> On 12/7/2026 8:06 PM, Peter Zijlstra wrote:
+> > On Sat, Dec 05, 2026 at 03:32:13PM +0200, Oancea Catalin wrote:
+> >> Since 9734e25fbf5a ("perf: Fix the throttle logic for a group") a
+> >> throttle stops the whole group, from inside the PMU interrupt handler.
+> >> The x86 handlers test cpuc->active_mask while they walk the counters,
+> >> so they skip a group member which was just stopped, also when its
+> >> overflow is pending in the same interrupt:
+> >>
+> >>  - amd_pmu_v2_handle_irq() warns "New overflows for inactive PMCs";
+> >>  - x86_pmu_handle_irq() notices the overflow in a later NMI, or never;
+> >>  - handle_pmi_common() does not set the period up again, and the event
+> >>    stops sampling until it is scheduled in again.
+> >> knc_pmu_handle_irq(), p4_pmu_handle_irq() and zhaoxin_pmu_handle_irq()
+> >> have the same loop. I have no such hardware and did not change them.
+> > What about all the !x86 hardware drivers? I'm guessing many of them also
+> > have the exact same problem.
+> >
+> > This seems to suggest we need something better -- something that works
+> > irrespective of the drivers. The whole purpose of 9734.. was to move
+> > common behaviour out of the drivers and make sure they all do the same
+> > thing. You're adding stuff back into the drivers. And worse, not fixing
+> > drivers you know are affected.
+> >
+> > Does something like so work?
+> >
+> > ---
+> > diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+> > index b52348eca6ef..934cefcb2049 100644
+> > --- a/include/linux/perf_event.h
+> > +++ b/include/linux/perf_event.h
+> > @@ -875,6 +875,7 @@ struct perf_event {
+> >  	unsigned int			pending_wakeup;
+> >  	unsigned int			pending_kill;
+> >  	unsigned int			pending_disable;
+> > +	unsigned int			pending_throttle;
+> >  	unsigned long			pending_addr;	/* SIGTRAP */
+> >  	struct irq_work			pending_irq;
+> >  	struct irq_work			pending_disable_irq;
+> > diff --git a/kernel/events/core.c b/kernel/events/core.c
+> > index 365fe0e38ae4..194e8ab55fd0 100644
+> > --- a/kernel/events/core.c
+> > +++ b/kernel/events/core.c
+> > @@ -2809,6 +2809,9 @@ static void perf_event_throttle(struct perf_event *event)
+> >  	if (event->state != PERF_EVENT_STATE_ACTIVE)
+> >  		return;
+> >  
+> > +	if (event->hw.interrupts == MAX_INTERRUPTS)
+> > +		return;
+> > +
+> >  	event->hw.interrupts = MAX_INTERRUPTS;
+> >  	event->pmu->stop(event, 0);
+> >  	if (event == event->group_leader)
+> > @@ -2827,10 +2830,15 @@ static void perf_event_unthrottle_group(struct perf_event *event, bool skip_star
+> >  static void perf_event_throttle_group(struct perf_event *event)
+> >  {
+> >  	struct perf_event *sibling, *leader = event->group_leader;
+> > +	struct pmu *pmu = leader->pmu_ctx->pmu;
+> > +
+> > +	perf_pmu_disable(pmu);
+> >  
+> >  	perf_event_throttle(leader);
+> >  	for_each_sibling_event(sibling, leader)
+> >  		perf_event_throttle(sibling);
+> > +
+> > +	perf_pmu_enable(pmu);
+> >  }
+> >  
+> >  static int
+> > @@ -7706,7 +7714,12 @@ static void __perf_pending_disable(struct perf_event *event)
+> >  		if (event->pending_disable) {
+> >  			event->pending_disable = 0;
+> >  			perf_event_disable_local(event);
+> > +
+> > +		} else if (event->pending_throttle) {
+> > +			perf_event_throttle_group(event);
+> > +
+> >  		}
+> > +		event->pending_throttle = 0;
+> >  		return;
+> >  	}
+> >  
+> > @@ -10786,7 +10799,8 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
+> >  	if (unlikely(throttle && hwc->interrupts >= max_samples_per_tick)) {
+> >  		__this_cpu_inc(perf_throttled_count);
+> >  		tick_dep_set_cpu(smp_processor_id(), TICK_DEP_BIT_PERF_EVENTS);
+> > -		perf_event_throttle_group(event);
+> > +		event->pending_throttle = 1;
+> > +		irq_work_queue(&event->pending_disable_irq);
+> >  		ret = 1;
+> >  	}
+> >  
+> 
+> This eliminates the race between NMI and IRQ. It should work in most of
+> cases. But there could be a risk that the event group never gets really
+> throttled. In theory, If the event has a very small sample period, like
+> cycles event with very small period, 1 or 2, the PMI could be triggered
+> continuously and then the irqwork may never have a chance to run and
+> eventually the perf_event_throttle_group() would never be called.
+> 
 
-The nvkm sensor readback helpers (nvkm_therm_temp_get(),
-nvkm_therm_fan_sense(), nvkm_volt_get(), therm->fan_get(), and
-nvkm_iccsense_read_all()) all return negative errno values on failure.
-
-Currently, nouveau_temp_read() and nouveau_in_read() store the negative
-error code directly into *val while still returning 0, and the fan,
-PWM, and power read callbacks assign the negative return value to *val
-without checking for errors. As a result, userspace receives bogus
-negative sensor readings instead of a proper sysfs read error.
-
-Check for negative return values across all sensor input readbacks and
-propagate the error code directly to the hwmon core.
-
-Fixes: bfb96e4c344e ("drm/nouveau/hwmon: Remove old code, add .write/.read operations")
-Signed-off-by: Jakub Ludera <jakub_ludera@tuta.io>
----
-Changes in v2:
-- Guard against out-of-range negative overflow values (< -MAX_ERRNO) from
-  nvkm_iccsense_read_all() in nouveau_power_read().
-- Add Fixes: tag for commit bfb96e4c344e.
-- Link to v1: https://patch.msgid.link/20261207-hwmon-propagate-errors-v1-1-8b66429176fb@tuta.io
----
- drivers/gpu/drm/nouveau/nouveau_hwmon.c | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nouveau_hwmon.c b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-index 726397ab035d..cf20b0514516 100644
---- a/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_hwmon.c
-@@ -25,6 +25,7 @@
- #ifdef CONFIG_ACPI
- #include <linux/acpi.h>
- #endif
-+#include <linux/err.h>
- #include <linux/power_supply.h>
- #include <linux/hwmon.h>
- #include <linux/hwmon-sysfs.h>
-@@ -378,7 +379,9 @@ nouveau_temp_read(struct device *dev, u32 attr, int channel, long *val)
- 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
- 			return -EINVAL;
- 		ret = nvkm_therm_temp_get(therm);
--		*val = ret < 0 ? ret : (ret * 1000);
-+		if (ret < 0)
-+			return ret;
-+		*val = ret * 1000;
- 		break;
- 	case hwmon_temp_max:
- 		*val = therm->attr_get(therm, NVKM_THERM_ATTR_THRS_DOWN_CLK)
-@@ -417,6 +420,7 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
- 	struct drm_device *drm_dev = dev_get_drvdata(dev);
- 	struct nouveau_drm *drm = nouveau_drm(drm_dev);
- 	struct nvkm_therm *therm = nvxx_therm(drm);
-+	int ret;
- 
- 	if (!therm)
- 		return -EOPNOTSUPP;
-@@ -425,7 +429,10 @@ nouveau_fan_read(struct device *dev, u32 attr, int channel, long *val)
- 	case hwmon_fan_input:
- 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
- 			return -EINVAL;
--		*val = nvkm_therm_fan_sense(therm);
-+		ret = nvkm_therm_fan_sense(therm);
-+		if (ret < 0)
-+			return ret;
-+		*val = ret;
- 		break;
- 	default:
- 		return -EOPNOTSUPP;
-@@ -450,7 +457,9 @@ nouveau_in_read(struct device *dev, u32 attr, int channel, long *val)
- 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
- 			return -EINVAL;
- 		ret = nvkm_volt_get(volt);
--		*val = ret < 0 ? ret : (ret / 1000);
-+		if (ret < 0)
-+			return ret;
-+		*val = ret / 1000;
- 		break;
- 	case hwmon_in_min:
- 		*val = volt->min_uv > 0 ? (volt->min_uv / 1000) : -ENODEV;
-@@ -471,6 +480,7 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
- 	struct drm_device *drm_dev = dev_get_drvdata(dev);
- 	struct nouveau_drm *drm = nouveau_drm(drm_dev);
- 	struct nvkm_therm *therm = nvxx_therm(drm);
-+	int ret;
- 
- 	if (!therm || !therm->attr_get || !therm->fan_get)
- 		return -EOPNOTSUPP;
-@@ -482,7 +492,10 @@ nouveau_pwm_read(struct device *dev, u32 attr, int channel, long *val)
- 	case hwmon_pwm_input:
- 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
- 			return -EINVAL;
--		*val = therm->fan_get(therm);
-+		ret = therm->fan_get(therm);
-+		if (ret < 0)
-+			return ret;
-+		*val = ret;
- 		break;
- 	default:
- 		return -EOPNOTSUPP;
-@@ -497,6 +510,7 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
- 	struct drm_device *drm_dev = dev_get_drvdata(dev);
- 	struct nouveau_drm *drm = nouveau_drm(drm_dev);
- 	struct nvkm_iccsense *iccsense = nvxx_iccsense(drm);
-+	int ret;
- 
- 	if (!iccsense)
- 		return -EOPNOTSUPP;
-@@ -505,7 +519,12 @@ nouveau_power_read(struct device *dev, u32 attr, int channel, long *val)
- 	case hwmon_power_input:
- 		if (drm_dev->switch_power_state != DRM_SWITCH_POWER_ON)
- 			return -EINVAL;
--		*val = nvkm_iccsense_read_all(iccsense);
-+		ret = nvkm_iccsense_read_all(iccsense);
-+		if (ret < -MAX_ERRNO)
-+			return -EIO;
-+		if (ret < 0)
-+			return ret;
-+		*val = ret;
- 		break;
- 	case hwmon_power_max:
- 		*val = iccsense->power_w_max;
-
----
-base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
-change-id: 20261207-hwmon-propagate-errors-d55234a02ce6
-
-Best regards,
---  
-Jakub Ludera <jakub_ludera@tuta.io>
-
-
+Right; the only way to close that hole is to add a notifier/callback
+list to the end of every PMI handler. Which means touching every single
+driver again.
