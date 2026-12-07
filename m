@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653656;
-	b=E645BJl12sTcetBv9f6Cyv+UmnZpWwafF7LkbL9Wk4Mq2JLRBL+Q9XjLY5hCed44Kpvg
-	 RyzuXu2Kx350+u9Y5lNjckz/vFxYUDCcSZ1rTjQP+0WBWDVOCDB9uX3wJe9R5g9rpiznf
-	 GfjYSpi788wvQza5Fm5N+lhErFaMn7BLXpWeAoxPnSWeXBZqq4oJ9DV0rERESVViNoFjA
-	 yk7PGP9EHbdcau84tLDPiybEqadEj7AmMc+WvB4rGYzoixaGeF5TXmPTtOhfao35Pm/ct
-	 Jm95PD3pcVHmBjZmaQnj2sB681wanZlYkIKDVJs50X1eeRo2bwQDEdeaIqEYrJaz7hQ==
+	t=1796653657;
+	b=fctkAx1VdLuiwL6Eo+bE3ObsbA9ZGaxF+GcCMNR41wNiQWuhP5GUlYZcq3XhOU3BjFeV
+	 DRQt/mhoBbACsp3UnPpMO3eFHsVbdO08rPbmEN+jN0Ao33joPOTom4DvvI2khqs+nIOgE
+	 AIZ+80dLBlub9HCCVreZ7ZJRL+uMJI7lATM7BR7vVXshqlDfmfWJFGCN86BsWz4/eTp7B
+	 5QbnxypJKCGagCzChpqHZTv3vNI31SS7DrCEIPht+imZ1VjEPjN7ft9TpPsJLJqWyJug0
+	 rRVWwdVdbUsSPZV4FOjiQhFB4ZEH/eWzeIlUWShnoDQew/NkE8Zs4PiZWMOePx1ziZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=A6bvZ51HdU8AXB+p2bfvKM7mJpUuDSwAF4//T2OUkIg=;
-	b=TiZFqTwTTsOKUfwq+UROXgQdCLYC/OoLf1ZQ5QekhdQEi/i5FP+aD/Pi0BU3lDih5T+0
-	 MfaXHNCBx7A5UEaFyOlwWw3Tit0vzyHxazXPcorJWBE2bRWJWbzs/YfNXh752CgpJwlGj
-	 eXZi1EZ0MVihwNY2slqQyR1fgyv/AEZIwHCkJaXrE+B5yLaM7NxkxDyAGksGgMHsYuduf
-	 dmpI2Dotg8zzwacZhNXrBOV60Nd+mfmEpsHLDh5ymT01rcLZM0OtasSxYZLSw36W+DyZm
-	 x6xlUDlINAPaVy0MljeZXYUFqlyP1WuxxFjl7JE0TkasrKDOfIqy7DH/SaUEHoiHpYA==
+	bh=qDSSSOqPEJWEQK9ltCC6prvlvSOKMv320zAgWxMkShU=;
+	b=VxbFWGsUj1mci8cRTafm5IYeJEP3C9jsmYpdielThw26CrXYQ2xzjOQIwU8+6xtn/GFE
+	 RAgBlxWeZVBFkaNXLRdzvdjE/q7Wdm7RHtGWU/Kuqce4C66+Mmd2QQ8hs4tMpuJmCPcMS
+	 CFqzc5Lh1bYVrf5TVL1NrIxeFCWLNMIW1NgXCOzV+K7ffENHlfRIAnQmMQyQsaylWi+Do
+	 Jnjn2Lmuit2mhf/38/VuDTrE32+ut8cBNd12HNQCaDWYRfL2tGlssgR/r/PQWJxc9K/jo
+	 ccqdpyl+qvOOzlO3pNtrqG2vXX78NN5srOMinnVfmhCPwWYpstwnM8dOIga8hmtnCjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oKuM2N7z;
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NuQEWAqq;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A836A606A68D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A836A606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6D0606A339
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:27:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB6D0606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oKuM2N7z
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0af48c18so2464650f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:27:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NuQEWAqq
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4a68703d177so2009593f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:27:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796653654; x=1797258454; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796653655; x=1797258455; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A6bvZ51HdU8AXB+p2bfvKM7mJpUuDSwAF4//T2OUkIg=;
-        b=oKuM2N7zi5/gUi8lDRKfCQDL5ABMO+Gmr+C9wqtqMfo/oBlNqFfIx74nPfL7o4lt/X
-         j7URg8da7QVFiub5A6Dm5tMB74KeKrCYL2AVHQIMqDGd4vY220vjtxf6HXxhA2QZNsUQ
-         1eRPK8/l2Iwn6kDoJQu8OF0pT/hzYDAgduE323pZEnGdkc/ELVJIr4QdI6m/LTKQyOJY
-         zgQgZvJX5l7rTi7JaXK3DqCJpRdDAL6ju33KdMqBmre7coUjoRwZC/BJ/Qidl7G4qSf2
-         Jswmw0hM3Y98Nbs39B/r46XjHx87UeyeqOXD3BAJC/ILddbcg64Qn2eWbblmeNPfdFyn
-         yghA==
+        bh=qDSSSOqPEJWEQK9ltCC6prvlvSOKMv320zAgWxMkShU=;
+        b=NuQEWAqqX1qjXt4d0acG/y/EwauozUDsqRtKgQnQLBt5O5CriBHVHaR59ZyOdZAxJM
+         5lYfK9i/NUmT+WKv7HjrA7+YA8HOERq1V8S/s7U7ms+g0JU2mTpGZ0EFtbkPp2HS/Mgm
+         vOFdn4R0JyPpR/9EZi0kmxt/EpmfovGpCcegNtgEwbVw8/8p6V9vNWOjA2sz9dY130so
+         G6VKZ4ElvYQ6k+JZQQWb9zfUnLMWTT2H8m//8aYKdMWz8l3bOWlXT23bSPHAgeKia1QY
+         YR9OylBshkw0Qgh5DUriwSjDlKpbZBN+I9zQw9UZnEHiDWIvyveeUopD9rk/y2vNeGLv
+         GOrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653654; x=1797258454;
+        d=1e100.net; s=20260707; t=1796653655; x=1797258455;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A6bvZ51HdU8AXB+p2bfvKM7mJpUuDSwAF4//T2OUkIg=;
-        b=Hrkq/MkJg4JkqYFcYaymVL+AI8MqHwicRCTyILIbOp9J5RpuKwTuoYeC2NecfkhaRG
-         z55lPUS6DPyGcVJ0pCIHHiIosWMyJ1TurmUtdHKHS2vAgXlt5cmg8aXhkd1Gpxu4CQeg
-         RHun2FISIHbDOn8O2ZFunIf6AZnun1aNOuFDgfxyXIunhun/r8haAA215ZuGgaxXXHSJ
-         1iRNJw6vso+nXt6PjFrcIvHzzuL+u4kYP7aEWyMiyGAIGJ8qcMhX6d8D+qzFa+SkjXIn
-         1qahBxUSjh8wGJgxxRoFlUHMxvsRM903WHc/dQ5ROdC7bcgc4vlCJgltCiYzYa3jUpkO
-         Lokw==
-X-Forwarded-Encrypted: i=1; AL+hErHcB6bHfGuVJZpHKd06qwiIZVbeNsfymUm8NFBuo0/QEcoUM93NKdNyUuv7FZh/9q4Ws5j9QG7hi5as/g0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVeUV0izU6hHuzFARHiJeaK5ICvBHsVy90IbGc0HwmauKucZ7W
-	V20kBFk0KoYUKopVHBXqYCf5jb58Pkil79Bs+qpXkuk5DmftS4GVcgCDcdVnGy8wKEgBGaewmOm
-	T0Ed0pKvlRPDSnjQCL4k8mDswAv6Mzg==
-X-Received: from wrbfk13.prod.google.com ([2002:a05:6000:270d:b0:4ac:edb9:f05b])
+        bh=qDSSSOqPEJWEQK9ltCC6prvlvSOKMv320zAgWxMkShU=;
+        b=mHtq0EgLVqRCM14FOLXmzVkZZvQqKY8Ra0pd5821Im1f+moN2MAa3KCMkUp+hgSixR
+         zf8vt7BY4UAGDDZL8UgwKPyrPLnuMWfXkW2RL5OwDI0Bk+hmY32sLcQPtGRlhS7vRrgP
+         3izKoLqqMBSh9WAjulVvsyT6sdVhfBSLA5KBDlZPImHFCjIA+632SRX0bde1cy8W41ss
+         UuFXaIvNsONW0XqP/0CVFnXSu5nF979uHwOAP/Xrzy8utmZuG1C2bs5g1MMQiZwgDmKy
+         IPDT18lvS6L7rjqP/T19jwyD7J/FuEMuSkPxJbLedwe2AjhxAWcsxDfgwKmb+dHnTmD5
+         WOmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQR45gGz2gT2lTFaUoJUc/3E181XLfw4AyiG8mhLA4yUlzhqEA71qk9MUhbVXeUWyoJ7RCokwmNBYD/Mc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdNyKBN/TTj14ZulvKx+sP5cD88lJcvLFNlnMMHLc3KRTWPHmA
+	qEuhlcQbXF583bi2J+hkEHbkpvMWzJEtMOm+zGsRUL4UGniNDk3cI5OfGzv5niW1lMBlcA+LWmn
+	QtbUZ76wWMHdgyeU9kWrtWwDkvd/pqQ==
+X-Received: from wrpq18.prod.google.com ([2002:adf:f792:0:b0:4b8:5e5b:92ea])
  (user=jprusakowski job=prod-delivery.src-stubby-dispatcher) by
- 2002:adf:ea86:0:b0:48d:f996:1814 with SMTP id ffacd0b85a97d-4d1ec81dedfmr18445950f8f.57.1796653653685;
- Mon, 07 Dec 2026 06:27:33 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:27:22 +0000
+ 2002:a05:6000:4804:b0:4a9:cbb5:803f with SMTP id ffacd0b85a97d-4d1e9d09d09mr18228265f8f.37.1796653654939;
+ Mon, 07 Dec 2026 06:27:34 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:27:23 +0000
 In-Reply-To: <20261207142723.4099745-1-jprusakowski@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,78 +81,408 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207142723.4099745-1-jprusakowski@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207142723.4099745-5-jprusakowski@google.com>
-Subject: [PATCH 4/5] f2fs: only reserve blocks when preallocating for a direct write
+Message-ID: <20261207142723.4099745-6-jprusakowski@google.com>
+Subject: [PATCH 5/5] f2fs: update block addresses of direct writes at I/O completion
 From: Jan Prusakowski <jprusakowski@google.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
 Cc: Christoph Hellwig <hch@infradead.org>, Eric Biggers <ebiggers@google.com>, 
 	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-For a direct write that appends to the file, f2fs_preallocate_blocks()
-allocates the blocks in advance, and makes the node blocks refer to them,
-before any data is written.
+A direct write that allocates blocks, i.e. one that fills a hole, extends
+the file, or writes out of place in LFS mode, makes the node blocks refer
+to the new blocks in f2fs_map_blocks(), before the data is written. If
+the write then fails, e.g. with an I/O error, or if the system goes down
+after a checkpoint was written but before the data reached the device,
+the file refers to blocks that were never written and exposes their stale
+content. generic/250 and generic/252 detect the former.
 
-The blocks of a direct write are going to be allocated when they are
-mapped for the I/O, so that the node blocks can be updated when it has
-completed. f2fs_iomap_begin() already does that for the blocks that were
-not preallocated, e.g. for the holes inside the file, and for all blocks
-in LFS mode. Let f2fs_preallocate_blocks() only reserve the blocks, like
-it does for a buffered write: the space for the whole write is still
-reserved before it starts. As before, the blocks past EOF that the write
-doesn't reach are truncated.
+Undoing the block address updates when the write fails can't help with
+the latter. Don't let the node blocks refer to a block before it was
+written instead, like the file systems that have unwritten extents do.
+
+Let f2fs_map_blocks() only reserve in-flight blocks for a direct write,
+and remember them for the write. A hole becomes NEW_ADDR first, which
+reads as zeroes like the blocks that fallocate() reserves, so that
+nothing new is needed on disk for a block that was not written yet.
+Such a mapping is passed to iomap as IOMAP_UNWRITTEN, which makes iomap
+complete the write in process context, and f2fs_dio_write_end_io() then
+makes the node blocks refer to the blocks that were written, and gives
+up the others. A failed write thus leaves the old data, or blocks that
+read as zeroes, behind. As before, the blocks that it reserved past EOF
+are truncated.
+
+A mapping can end before the last block that was reserved for it, if
+that block is not contiguous with the blocks before it. The next mapping
+finds it in the blocks that the write remembers. This replaces
+m_last_pblk, which commit f0a7adfedcc8 ("f2fs: don't break allocation
+when crossing contiguous sections") added for the out-of-place writes in
+LFS mode.
+
+As a reader can't see the blocks of a direct write before they were
+written anymore, f2fs_file_read_iter() doesn't have to wait for the
+direct writes in LFS mode, which commit 0cac51185e65 ("f2fs: fix to avoid
+racing in between read and OPU dio write") added for the writes that it
+could cover.
 
 Suggested-by: Christoph Hellwig <hch@infradead.org>
 Assisted-by: LLM
 Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
 ---
- fs/f2fs/file.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ fs/f2fs/data.c | 179 ++++++++++++++++++++++++++++++++++++++++++-------
+ fs/f2fs/f2fs.h |   8 ++-
+ fs/f2fs/file.c |  15 ++---
+ 3 files changed, 168 insertions(+), 34 deletions(-)
 
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 17749b6c0384..813601e25f9a 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -5742,7 +5742,6 @@ static int f2fs_preallocate_blocks(struct kiocb *iocb, struct iov_iter *iter,
- 	const loff_t pos = iocb->ki_pos;
- 	const size_t count = iov_iter_count(iter);
- 	struct f2fs_map_blocks map = {};
--	int flag;
- 	int ret;
- 
- 	/* If it will be an out-of-place direct write, don't bother. */
-@@ -5796,21 +5795,22 @@ static int f2fs_preallocate_blocks(struct kiocb *iocb, struct iov_iter *iter,
- 
- 	if (!IS_DEVICE_ALIASING(inode))
- 		map.m_may_create = true;
--	if (dio) {
--		map.m_seg_type = f2fs_rw_hint_to_seg_type(sbi,
--						inode->i_write_hint);
--		flag = F2FS_GET_BLOCK_PRE_DIO;
--	} else {
--		map.m_seg_type = NO_CHECK_TYPE;
--		flag = F2FS_GET_BLOCK_PRE_AIO;
--	}
-+	map.m_seg_type = NO_CHECK_TYPE;
- 
--	ret = f2fs_map_blocks(inode, &map, flag);
-+	/*
-+	 * The blocks are only reserved, also for a direct write: the blocks it
-+	 * writes to are allocated by f2fs_iomap_begin(), and the node blocks
-+	 * refer to them once they were written.
-+	 */
-+	ret = f2fs_map_blocks(inode, &map, F2FS_GET_BLOCK_PRE_AIO);
- 	/* -ENOSPC|-EDQUOT are fine to report the number of allocated blocks. */
- 	if (ret < 0 && !((ret == -ENOSPC || ret == -EDQUOT) && map.m_len > 0))
- 		return ret;
- 	if (ret == 0)
- 		set_inode_flag(inode, FI_PREALLOCATED_ALL);
-+	/* Truncate the blocks that the direct write doesn't reach. */
-+	if (dio && map.m_len > 0)
-+		file_need_truncate(inode);
- 	return map.m_len;
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 12d562cfb5b0..c9117ade6a54 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -1983,6 +1983,119 @@ static int __allocate_data_block(struct dnode_of_data *dn, int seg_type)
+ 	return 0;
  }
  
++/*
++ * Return the block that the direct write already reserved for @fofs, if any:
++ * a mapping can end before the last block that was reserved for it.
++ */
++static block_t f2fs_dio_reserved_blkaddr(struct f2fs_dio_ctx *dio, pgoff_t fofs)
++{
++	struct f2fs_dio_extent *ext;
++
++	if (!dio || !dio->dw)
++		return NULL_ADDR;
++
++	/* A write only moves forward, so such blocks are in the last extents. */
++	list_for_each_entry_reverse(ext, &dio->dw->extents, list) {
++		if (fofs >= ext->fofs + ext->len)
++			break;
++		if (fofs >= ext->fofs)
++			return ext->blkaddr + (fofs - ext->fofs);
++	}
++	return NULL_ADDR;
++}
++
++/*
++ * Reserve a block for a direct write to the file offset @fofs, without making
++ * the node block refer to it: a hole becomes NEW_ADDR, which reads as zeroes
++ * like the blocks reserved by fallocate(), and the block to write to is only
++ * an in-flight one. f2fs_finish_dio_write() commits it once it was written.
++ */
++static int f2fs_reserve_dio_block(struct dnode_of_data *dn,
++				struct f2fs_map_blocks *map, pgoff_t fofs)
++{
++	struct inode *inode = dn->inode;
++	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
++	struct f2fs_dio_ctx *dio = map->m_dio;
++	struct f2fs_dio_write *dw;
++	struct f2fs_dio_extent *ext, *last;
++	struct f2fs_summary sum;
++	struct node_info ni;
++	block_t blkaddr;
++	int err;
++
++	if (WARN_ON_ONCE(!dio))
++		return -EIO;
++
++	if (unlikely(is_inode_flag_set(inode, FI_NO_ALLOC)))
++		return -EPERM;
++
++	err = f2fs_get_node_info(sbi, dn->nid, &ni, false);
++	if (err)
++		return err;
++
++	ext = kmalloc_obj(*ext, GFP_NOFS);
++	if (!ext)
++		return -ENOMEM;
++
++	dw = dio->dw;
++	if (!dw) {
++		dw = kmalloc_obj(*dw, GFP_NOFS);
++		if (!dw) {
++			err = -ENOMEM;
++			goto out_free;
++		}
++		dw->iocb = dio->iocb;
++		INIT_LIST_HEAD(&dw->extents);
++
++		spin_lock(&sbi->dio_write_lock);
++		hash_add(sbi->dio_writes, &dw->node,
++					(unsigned long)dw->iocb);
++		spin_unlock(&sbi->dio_write_lock);
++		dio->dw = dw;
++	}
++
++	if (f2fs_data_blkaddr(dn) == NULL_ADDR) {
++		err = f2fs_reserve_new_block(dn);
++		if (err)
++			goto out_free;
++		/*
++		 * If the write doesn't reach it, a block reserved past EOF
++		 * is truncated, unless that would also drop the blocks that
++		 * fallocate() reserved there.
++		 */
++		if (!file_keep_isize(inode) &&
++		    fofs >= F2FS_BLK_ALIGN(sbi, i_size_read(inode)))
++			file_need_truncate(inode);
++	}
++
++	set_summary(&sum, dn->nid, dn->ofs_in_node, ni.version);
++	err = f2fs_reserve_data_block(sbi, &blkaddr, &sum, map->m_seg_type,
++									NULL);
++	if (err)
++		goto out_free;
++
++	last = list_last_entry_or_null(&dw->extents, struct f2fs_dio_extent,
++									list);
++	if (last && last->fofs + last->len == fofs &&
++	    last->blkaddr + last->len == blkaddr) {
++		last->len++;
++		kfree(ext);
++	} else {
++		ext->fofs = fofs;
++		ext->blkaddr = blkaddr;
++		ext->len = 1;
++		list_add_tail(&ext->list, &dw->extents);
++	}
++
++	/* The address to map, the node block is not changed. */
++	dn->data_blkaddr = blkaddr;
++	return 0;
++
++out_free:
++	kfree(ext);
++	return err;
++}
++
+ /*
+  * Make the node blocks of @inode refer to the @len in-flight blocks from
+  * @blkaddr on, which were written for the file offset @fofs on, and make them
+@@ -2230,14 +2343,10 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 	unsigned int start_pgofs;
+ 	int bidx = 0;
+ 	bool is_hole;
+-	bool lfs_dio_write;
+ 
+ 	if (!maxblocks)
+ 		return 0;
+ 
+-	lfs_dio_write = (flag == F2FS_GET_BLOCK_DIO && f2fs_lfs_mode(sbi) &&
+-				map->m_may_create);
+-
+ 	if (!map->m_may_create && f2fs_map_blocks_cached(inode, map, flag)) {
+ 		struct extent_info ei;
+ 
+@@ -2306,10 +2415,25 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 		goto sync_out;
+ 	}
+ 
++	/*
++	 * The direct write may already have reserved the block, for a previous
++	 * mapping that ended before it.
++	 */
++	if (flag == F2FS_GET_BLOCK_DIO && map->m_may_create) {
++		block_t reserved = f2fs_dio_reserved_blkaddr(map->m_dio, pgofs);
++
++		if (reserved != NULL_ADDR) {
++			blkaddr = reserved;
++			is_hole = false;
++			map->m_flags |= F2FS_MAP_NEW;
++			goto map_block;
++		}
++	}
++
+ 	/* use out-place-update for direct IO under LFS mode */
+ 	if (map->m_may_create && (is_hole ||
+ 		(flag == F2FS_GET_BLOCK_DIO && f2fs_lfs_mode(sbi) &&
+-		!f2fs_is_pinned_file(inode) && map->m_last_pblk != blkaddr))) {
++		!f2fs_is_pinned_file(inode)))) {
+ 		if (unlikely(f2fs_cp_error(sbi))) {
+ 			err = -EIO;
+ 			goto sync_out;
+@@ -2323,14 +2447,18 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 			}
+ 			break;
+ 		case F2FS_GET_BLOCK_PRE_DIO:
+-		case F2FS_GET_BLOCK_DIO:
+ 			err = __allocate_data_block(&dn, map->m_seg_type);
+ 			if (err)
+ 				goto sync_out;
+-			if (flag == F2FS_GET_BLOCK_PRE_DIO)
+-				file_need_truncate(inode);
++			file_need_truncate(inode);
+ 			set_inode_flag(inode, FI_APPEND_WRITE);
+ 			break;
++		case F2FS_GET_BLOCK_DIO:
++			/* The node block is updated after the write. */
++			err = f2fs_reserve_dio_block(&dn, map, pgofs);
++			if (err)
++				goto sync_out;
++			break;
+ 		default:
+ 			WARN_ON_ONCE(1);
+ 			err = -EIO;
+@@ -2338,7 +2466,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 		}
+ 
+ 		blkaddr = dn.data_blkaddr;
+-		if (is_hole)
++		if (is_hole || flag == F2FS_GET_BLOCK_DIO)
+ 			map->m_flags |= F2FS_MAP_NEW;
+ 	} else if (is_hole) {
+ 		if (f2fs_compressed_file(inode) &&
+@@ -2375,6 +2503,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 		}
+ 	}
+ 
++map_block:
+ 	if (flag == F2FS_GET_BLOCK_PRE_AIO)
+ 		goto skip;
+ 
+@@ -2394,15 +2523,10 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 
+ 		if (map->m_multidev_dio)
+ 			map->m_bdev = FDEV(bidx).bdev;
+-
+-		if (lfs_dio_write)
+-			map->m_last_pblk = NULL_ADDR;
+ 	} else if (map_is_mergeable(sbi, map, blkaddr, flag, bidx, ofs)) {
+ 		ofs++;
+ 		map->m_len++;
+ 	} else {
+-		if (lfs_dio_write && !f2fs_is_pinned_file(inode))
+-			map->m_last_pblk = blkaddr;
+ 		goto sync_out;
+ 	}
+ 
+@@ -6637,17 +6761,19 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 	map.m_next_blkofs = &next_blkofs;
+ 	map.m_seg_type = f2fs_rw_hint_to_seg_type(F2FS_I_SB(inode),
+ 						inode->i_write_hint);
+-	if (flags & IOMAP_WRITE && iomap->private) {
+-		map.m_last_pblk = (unsigned long)iomap->private;
+-		iomap->private = NULL;
+-	}
++	if (flags & IOMAP_WRITE)
++		map.m_dio = container_of(iomap, struct iomap_iter,
++							iomap)->private;
+ 
+ 	/*
+ 	 * If the blocks being overwritten are already allocated,
+-	 * f2fs_map_lock and f2fs_balance_fs are not necessary.
++	 * f2fs_map_lock and f2fs_balance_fs are not necessary. A block that
++	 * the write already reserved, for a mapping that ended before it, is
++	 * not: the node block doesn't refer to it yet.
+ 	 */
+ 	if ((flags & IOMAP_WRITE) &&
+-		!__f2fs_overwrite_io(inode, offset, length, true))
++	    (f2fs_dio_reserved_blkaddr(map.m_dio, map.m_lblk) != NULL_ADDR ||
++	     !__f2fs_overwrite_io(inode, offset, length, true)))
+ 		map.m_may_create = true;
+ 
+ 	err = f2fs_map_blocks(inode, &map, F2FS_GET_BLOCK_DIO);
+@@ -6675,13 +6801,18 @@ static int f2fs_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 			return -EINVAL;
+ 
+ 		iomap->length = F2FS_BLK_TO_BYTES(sbi, map.m_len);
+-		iomap->type = IOMAP_MAPPED;
++		/*
++		 * The blocks reserved for a direct write are unwritten: the
++		 * node blocks don't refer to them, and reads don't see them,
++		 * until f2fs_dio_write_end_io() has committed them.
++		 */
++		if (map.m_flags & F2FS_MAP_NEW)
++			iomap->type = IOMAP_UNWRITTEN;
++		else
++			iomap->type = IOMAP_MAPPED;
+ 		iomap->flags |= IOMAP_F_MERGED;
+ 		iomap->bdev = map.m_bdev;
+ 		iomap->addr = F2FS_BLK_TO_BYTES(sbi, map.m_pblk);
+-
+-		if (flags & IOMAP_WRITE && map.m_last_pblk)
+-			iomap->private = (void *)map.m_last_pblk;
+ 	} else {
+ 		if (flags & IOMAP_WRITE)
+ 			return -ENOTBLK;
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index 4331d460f475..f3f1621a8d42 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -850,13 +850,19 @@ struct f2fs_dio_write {
+ 	struct list_head extents;	/* in ascending file offset order */
+ };
+ 
++/* passed by f2fs_dio_write_iter() to f2fs_iomap_begin() */
++struct f2fs_dio_ctx {
++	struct kiocb *iocb;
++	struct f2fs_dio_write *dw;	/* allocated with the first extent */
++};
++
+ struct f2fs_map_blocks {
+ 	struct block_device *m_bdev;	/* for multi-device dio */
+ 	block_t m_pblk;
+ 	block_t m_lblk;
+ 	unsigned int m_len;
+ 	unsigned int m_flags;
+-	unsigned long m_last_pblk;	/* last allocated block, only used for DIO in LFS mode */
++	struct f2fs_dio_ctx *m_dio;	/* direct write to reserve blocks for */
+ 	pgoff_t *m_next_blkofs;		/* point next possible non-hole blkofs */
+ 	pgoff_t *m_next_extent;		/* point to next possible extent */
+ 	int m_seg_type;
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 813601e25f9a..e03bdfe649b9 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -5658,12 +5658,6 @@ static ssize_t f2fs_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 
+ 	dio = f2fs_should_use_dio(inode, iocb, to);
+ 
+-	/* In LFS mode, if there is inflight dio, wait for its completion */
+-	if (f2fs_lfs_mode(F2FS_I_SB(inode)) &&
+-	    get_nr_caches(F2FS_I_SB(inode), F2FS_DIO_WRITE) &&
+-		(!f2fs_is_pinned_file(inode) || !dio))
+-		inode_dio_wait(inode);
+-
+ 	if (dio) {
+ 		ret = f2fs_dio_read_iter(iocb, to);
+ 	} else {
+@@ -5895,7 +5889,8 @@ static void f2fs_dio_write_submit_io(const struct iomap_iter *iter,
+ {
+ 	struct inode *inode = iter->inode;
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+-	struct kiocb *iocb = iter->private;
++	struct f2fs_dio_ctx *dio_ctx = iter->private;
++	struct kiocb *iocb = dio_ctx->iocb;
+ 	enum log_type type = f2fs_rw_hint_to_seg_type(sbi, inode->i_write_hint);
+ 	enum temp_type temp = f2fs_get_segment_temp(sbi, type);
+ 
+@@ -5950,6 +5945,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+ 	const bool do_opu = f2fs_lfs_mode(sbi);
+ 	const loff_t pos = iocb->ki_pos;
+ 	const ssize_t count = iov_iter_count(from);
++	struct f2fs_dio_ctx dio_ctx = { .iocb = iocb };
+ 	unsigned int dio_flags;
+ 	struct iomap_dio *dio;
+ 	ssize_t ret;
+@@ -5998,7 +5994,7 @@ static ssize_t f2fs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+ 	if (pos + count > inode->i_size)
+ 		dio_flags |= IOMAP_DIO_FORCE_WAIT;
+ 	dio = __iomap_dio_rw(iocb, from, &f2fs_iomap_ops,
+-			     &f2fs_iomap_dio_write_ops, dio_flags, iocb, 0);
++			     &f2fs_iomap_dio_write_ops, dio_flags, &dio_ctx, 0);
+ 	if (IS_ERR_OR_NULL(dio)) {
+ 		ret = PTR_ERR_OR_ZERO(dio);
+ 		if (ret == -ENOTBLK)
+@@ -6167,7 +6163,8 @@ static ssize_t f2fs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	}
+ 
+ 	/* Don't leave any preallocated blocks around past i_size. */
+-	if (preallocated && i_size_read(inode) < target_size) {
++	if ((preallocated || file_should_truncate(inode)) &&
++	    i_size_read(inode) < target_size) {
+ 		f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 		if (!f2fs_truncate(inode))
 -- 
 2.56.1.915.g69d5ec7298-goog
 
