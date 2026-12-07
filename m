@@ -1,97 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667119;
-	b=FX9isySGKtCTcfS6Y3QXqlUxulbM3iubF+2PScJJgfqNoZwDpkHi7DtWImpljskdhieW
-	 LwQrJNYZHj/Qc4Xlb7c1M+lJCg30LJoYzCMobbs/haYqI4B/KavfsSDUp84wYyTNn3dMQ
-	 nc1BIkrKr1kZAY0amuHBYavoWQ5ceo4CHvTNzXWiV+87IS2/ngt3dmv10FjUqUCL63kbN
-	 cXUPBrW6m/wR+RdSz2XL/BJWkfGIZwuCMb/KDdcLKwodPW3KMUfxB/r0x8KamsA4+3kS1
-	 qPSwmX8s2M7Am+Adddi8rqg9JOPZ9xh8wLVEc6nIrCPyoA27CeD5lTJjljYK4RoU7vA==
+	t=1796667156;
+	b=qq2ztuBbCxvpxpIMYypI6a2unhLcAcMUvU1fKf/kxCXUfkqJSJ2jtTM0i5eq0iM+Olrw
+	 KK6E9K8gA3TkF0oaYI5rIIVpCsD7TNTTShTpPtI5FNpfSQXQ787JHXEQnmDDvh8h14xR/
+	 4MJt1mSvijc3zOO9fMcoWmQuUOgl744gwksK8FDhImLudWi5l28YKNbhTKHB0daCcuB5e
+	 dBUWNNruXD7/B2Jl3SBhdUPLBhTpDN5Bxr4/+gJE/b3X343T8i3yPfj0WYIxdmJLz+prW
+	 6+prbNu7XB6j0kkQG37P9fgaAKY13eKb5Am3xbrO/8HBPWVpwEVLOdvBslVnfCX2IjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667156;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=AcFfhPS/Gbp9EIaPBLFRZYFVtEpwzbP5zLtgFNrF0m4=;
-	b=TkUBOlNwulCG7vImnkxAEk9l452eCVYmthRykVpKHyA/LNce2P+mSo+JRfad6j8gxHNS
-	 Ij1s7g3MykSDLYdbo1Gk/jUhGzRxQ0fL6nDgDkpht9QinNBEfTRbvfCnqcZbVTFC1ujMM
-	 Z6bgMHF9G5wDZPizEwPUVtxjMOZA3gJZKudzSJiIrN6E6ZQo4zf3Rr4P+TKmnDlZgMBd+
-	 gGUBowAymYJlbyLVWY2nIfQcrwqWBRO/Dy4qYjE9HEMiNFAnP4ViKCbnd5kdvh9Pu2COw
-	 dH+9X+21QQXBzspXItTWRYfIxFN9veKe2hgr8GM6VNwPuo+fLzV5GsptRfC6Sqkg9dg==
+	bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
+	b=USo59/3JmqKAN8nDKe3M73ir0mGp6P/UOo+iMOFFNk3QH6tj6nYkUG9/OZciRPuG/A9a
+	 94GW+fwL/tVmy6b+5DyKGwZmMj618yVh+aPLiGp8bE+KeLKKiRiV7t3MQz3icX2AYVKpJ
+	 MHRjSa7sme7KqITy6FAWcZI7VyLNEOy4RCQ1zhNL2VKII2c9u+tZkPZfCRr4GVFWJLMMj
+	 c+GyhTGz7uTMQyYZAHF5BhSvWjhCfCP9PHJSD8Ms+7284jqoL7nhErBOiuIJitP7I0jEm
+	 nILMFxIXl14iKV7tG2qI/HUYh2Ra340SNHQ8cLkALfz0LDl6NJW/l+v+2hx1IA84gSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=dubeyko.com;
 	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DGH8WLWM;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p34lNu+A;
 	arc=none smtp.remote-ip=209.85.128.171
 Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E35606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E35606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186A2606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186A2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DGH8WLWM
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b51389f58cso37698707b3.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:11:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=p34lNu+A
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso29288107b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:12:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796667118; x=1797271918; darn=vger.kernel.org;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796667155; x=1797271955; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AcFfhPS/Gbp9EIaPBLFRZYFVtEpwzbP5zLtgFNrF0m4=;
-        b=DGH8WLWM5CafZld7TQkgmRvrOHUTgoYehRJNvxFkKxKy7/3fbgaR0m3TcAt7wik/pT
-         1kDqTTAjEfixcn5VhppmB1NNreMFjFmO7IubuqajDaMgXsRrLnqmoU3ms8mCXCfRgA8X
-         63fUk9pU7H6oxHeFCcgvWzfLzodm3Jzoye6gq5B7iHi0JkcoZ2p47jwbw4IZZ6k1ucZN
-         gtT7nhKKz911vciVRT8pL0F7CoNo5pL1CkALisWIkiW5wOuPLGsI/KqzEv9ozfw6tu+v
-         N9KSZyVBV/+PeP9lC5GlDEGcdCb8fSgm4CwOmDe0kPXNrKSXYV0LkemzDa7rIRceNsV8
-         n3sA==
+        bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
+        b=p34lNu+A1Ko8Z6J9+j6w5FvZkrezHgaJLKpqM9OytFNYB0SZYqAMpcG+MDKMa5ONFM
+         EqI34JU29UKJ4Bo0vt7ykVh8GkDeDh3j/pxSfCm17qjiZTVLnlt9cIfH3U8wXN7geXM0
+         0lgQ6ht5wAfjv6HmppnXria4l0IMp2PWolWNkttrSSlUgYDzU401X3aFYssBui+sWaCg
+         aQknaVl2lvsAcCRZ/nHQAbym9NtrVNpH43+zhMZdAgmjAnl4tekiIOyq4QZ6ONVILbEb
+         vE1VgTOJ8jEO+u2cC+YwnCCTtIa+2RltOi32OPz9TS135VJQSVCPG8F4YUZL1rSE0QCY
+         eTTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667118; x=1797271918;
+        d=1e100.net; s=20260707; t=1796667155; x=1797271955;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=AcFfhPS/Gbp9EIaPBLFRZYFVtEpwzbP5zLtgFNrF0m4=;
-        b=rIOyUIqgMbQPL5a+VQfN6PyCevF6DFFxIRn45WvSNZr/iy7mgfKAp+dZ9vSWW9ZrWB
-         9fQKpX1+V/tHJFKmAGHwE0C558HFafTk7OBsF+4zk4fH+q3plfYvke9KYc8nUQhrqSt+
-         Kc2AhrAy2EkiYULrgLYVx/6ijWzTLoKWvjGu+fcmklEoZFT+SmQyUBqa4RuqDEVCRzcv
-         Pdc3h/8JjwQLTytJQX29Ay1F8Tgxcp4Zw4lPCgLmGf8AzpgM1oiH9D7rrL0UlsNL+LL/
-         YvbSLAU9YAXnKYt9VkvwLl3025dCZgzggttVaA74yohfkAoEjsdm4vD/yINMB3aIsJOM
-         FmWw==
-X-Forwarded-Encrypted: i=1; AL+hErEWOFYwphquGP2T6hZdMKxeV9wbs9qYHb13dfk/QwzZ77P+Jpf9Ecvf1GqwgVKLTqt7RYKaNznxvsZO9Jw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMu46O318QzK7Aqb7RATLIOSwUfs93V7+go4hG1Qs4P6FxWpM8
-	Xt/lhJS4VJU9wtaM2y60gqjNNZBOM7ozv0F6bPgpBIBkGDSepFwLNt6CEPWuCbqtD8k=
-X-Gm-Gg: AZFdTZcuRSE13O084wHFYvjvzIWwz1GbmAomJCXzgAKmaxUe6Q1ShJFVtGokSTXmk/v
-	arzKZizHQmLNcSOgfgZMbHrADAcR8qdTN6nWDjOcTTbFyNpx8xjA0Syd0hOoBHlZwOtGo+aYb/E
-	3u3cgI/oIgcQzowXmq2OVlR3TdJx0l45OjyCuMmN42+mgrjNEm2/J4HSgaTQiPAbGT0teGtPQww
-	LonhMC3+NPHIlHR2XqK/54O+ohM55XFcWGt88txFZiexg9IjvWNkTXxwBEv2fDt3wy6XNDnPMzH
-	uVFMNeurafRwMckqyQNp9G5gefSXHXNsYJZjhoEIY0Of3BhRM+jCA+gfO2duEHsz8YDRhZH1LP0
-	HkQ0Q+oPn40uXb1Oiy2DoaeRU94S+sr029jUREi3+KXf4hyjPtpO02rSg9cLV931QRmQmmRC2G3
-	g4qlV9YDBTe08Y2BOReI7s30GeNix7rVmSuHiQ588g1aJhDgWhqyctI5sWwjyCNXPTZ6vYZ3SnB
-	HD+gx4V1Jw1TfEeZzyIs+29bnNgaDHTHTiz3lMM324GAneS3P8ANfCfVMiZj/d4xRSq7TLcOzsC
-	zqax7GNw5QPsiEbECgiV0mqHk5qGy8ZS22mY6+kLOjmxg3HCTZ2nlAOikDyDr1Ing6yfcUxylA8
-	FmXfix7jx2iJGGL5lq/D/sm1E4g1+HZT7p4I396W0YsPowVJebIof0OUgQWEAVynjllZTuREoqO
-	i9XePghImP8HGUHV6RKL1g
-X-Received: by 2002:a05:690c:6884:b0:8b0:ea29:c543 with SMTP id 00721157ae682-8b659da7b84mr40749797b3.10.1796667117927;
-        Mon, 07 Dec 2026 10:11:57 -0800 (PST)
+        bh=981TqxsptzLhALWz1Q8UuyJv0YK2HMEGqY68ZVmYGOg=;
+        b=BpPtTfebsJ9kUJt7CPs4bX7ZV7u/mUviB0iOKEtPeG/fXVD3zEx/xtjFUF3u3l5DrK
+         CQhnohLc1rXb1Ss2Zo0lLbgsG7j/R3DxVeLUs1NylBM0GRCv3m9lrGr4jON2I0VkGlrj
+         3MtJ3jZE7iejnzRDKwenkftL3K2EPrMXO2wVgeAmvbgP8xe7cTHDuzKS0ezZh8KdTjBu
+         7ymP7m9ovgzAZaFQIC5Ol1pr2LbGbpv6aiqQXP5cmSHSsL6CKzEh7edlSanoTnoJflPX
+         xXQ2GBJnHMqQtR6P3u1zGorJa/mANfnQTyUs0ARnWkTWExTM2I3xBG2bFwC7yRWsGvpx
+         Fn3A==
+X-Forwarded-Encrypted: i=1; AL+hErEw2GXm2wh6jbkd1GJT0IzDRzmM+AL9A7TOzRG2IpNKpUhbgv2dAGBRmIzbtb/2DFFjjlwOvKihJu73WRI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXD6aUjjVXHyXW6LvSZQZ+gd2fOqWzqH9voM7aIoxapsdo2ma8
+	nC+6Nq74tkCI2qwbjgVN8LQXv9uqd4D2cLfzWVGIz/NrFkUBG2KjbBDOs796zj+12UY=
+X-Gm-Gg: AZFdTZcMo9i8uVwH+MSlV8YazknTaPzNpNFjT0tPBNQqTUOhIoU6259W9UCaNfnoosk
+	NteJSdIotUOa8kRh+cyc6njVKI2TehuIkepmf+fB3IvPv5sp7Rg1t6Q1HzwGA0NrXWgMmIgmWIt
+	/n5FmJRXwnP2mB1u3TY1JZ35SFHQWPffmprmHFDm51YOwcdi4tltsXg5Ug94v2EMlZ12Lj9OdzK
+	zSQYqrWNBMuuNWh++xLeJHr+Hxqv1dzVOQI45Us443qE9OhWB/OHFFeUPwCLyj18F1k3OeOAO9X
+	742ixLH91BnMI0zoOvVjoFrc1g+k/UP1eCjx3cyoUo11L8P+af4taUEsl2q86C2RwSzVMCMn2ls
+	59Ir89O4HLcOWEQoN6ucnMc5oFpvmR395ETxOa+xzQaHQ814v2xmVsOLajrqGFwvyT5dDQg0z17
+	WfZ7l3Kr2JvUxe+Jr8J5psvRyA62CjuWMgNES0jccWvhFatngseLR3u5lN0X4qiczTHZyPKSC4S
+	TqhbdNJZNW/YdH1GfPent3m/OoDWcpcPIroBCleAd2xrjz1OcvpxmXawnRpXn2jPRoLxCh9WLxO
+	0xD4kwfGP/q742DRY91J1TWS0D0BSLElvm77e0Z4f8yMW64gzKqIFFklZGVE6bqaanXsIU/pDNp
+	JfAbXEWPsoLF/GGFTzyme/YHErCpb0V006Q1ubkOBupNcCZLldKna1XHyovXiJlWJ6yr3qHAUQ3
+	QOJvfN0Me1WIALDX55pJk=
+X-Received: by 2002:a05:690c:4cbc:b0:8b3:35d2:c49e with SMTP id 00721157ae682-8b660e157d9mr50323387b3.68.1796667155006;
+        Mon, 07 Dec 2026 10:12:35 -0800 (PST)
 Received: from ?IPv6:2600:1700:6476:1430:e6ca:1dec:7395:65b5? ([2600:1700:6476:1430:e6ca:1dec:7395:65b5])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b707847ed7sm26378057b3.15.2026.12.07.10.11.56
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b66086625dsm49177707b3.14.2026.12.07.10.12.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:11:57 -0800 (PST)
-Message-ID: <981c72b298f1aecc88f49f355e40e85f6915ab1f.camel@dubeyko.com>
-Subject: Re: [PATCH] nilfs2: keep the current mount options on remount
+        Mon, 07 Dec 2026 10:12:34 -0800 (PST)
+Message-ID: <b54c1d943726551072a63dd63a9b490f7b9e5752.camel@dubeyko.com>
+Subject: Re: [PATCH v2] nilfs2: validate segment summary sizes before
+ recovery
 From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Yifan Feng
-	 <evanfengff@gmail.com>
-Cc: Eric Sandeen <sandeen@redhat.com>, linux-nilfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 10:11:56 -0800
-In-Reply-To: <CAKFNMonUvNxL1x+ESDAk4j9J5hH7QQC3eni4gvbhP-E+yZvQTw@mail.gmail.com>
-References: <20261205032840.96219-1-evanfengff@gmail.com>
-	 <CAKFNMonUvNxL1x+ESDAk4j9J5hH7QQC3eni4gvbhP-E+yZvQTw@mail.gmail.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Kyuwon Cho
+	 <kyuwon.cho@skku.edu>
+Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 10:12:33 -0800
+In-Reply-To: <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
+References: <179653694340.214440.15590580887677535982@skku.edu>
+	 <CAKFNMo=x9wOcaaU=onYGB9JsCt2kboNXLT4BtOhgbdfQ5=7eFw@mail.gmail.com>
 Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
  keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
  zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
@@ -138,99 +138,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sun, 2026-12-06 at 01:55 +0900, Ryusuke Konishi wrote:
-> On Sat, Dec 5, 2026 at 12:28=E2=80=AFPM Yifan Feng wrote:
+On Sun, 2026-12-06 at 20:03 +0900, Ryusuke Konishi wrote:
+> On Sun, Dec 6, 2026 at 5:04=E2=80=AFPM Kyuwon Cho wrote:
 > >=20
-> > nilfs_init_fs_context() fills every new context with the default
-> > options, and nilfs_reconfigure() installs them as they are.=C2=A0 So a
-> > remount that does not repeat nobarrier, errors=3D, order=3Dstrict and
-> > discard resets them:
+> > Recovery trusts ss_bytes as the initial offset into the segment
+> > summary.
+> > A corrupted value larger than the filesystem block size reaches the
+> > BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can
+> > likewise
+> > place the recovered data past the logical segment.
 > >=20
-> > =C2=A0 # mount -t nilfs2 -o nobarrier,discard /dev/vda /mnt
-> > =C2=A0 # findmnt -no OPTIONS /mnt
-> > =C2=A0 rw,relatime,nobarrier,discard
-> > =C2=A0 # mount -o remount,noatime /dev/vda /mnt
-> > =C2=A0 # findmnt -no OPTIONS /mnt
-> > =C2=A0 rw,noatime
+> > Validate that the header fits in its first block and that the
+> > complete
+> > summary starts after the header and fits in the declared log.
+> > Document why
+> > the lower header-size bound permits the historical format without
+> > ss_cno.
 > >=20
-> > mount(8) hides this when it is given the mount point only, because
-> > it
-> > then passes the current options again.=C2=A0 Before the conversion to
-> > the
-> > mount API a remount changed only the options that it named.
-> >=20
-> > For a remount, start from the options in use.
-> >=20
-> > Fixes: 36defdd9d7c6 ("nilfs2: convert to use the new mount API")
-> > Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> > Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
+> > Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 > > ---
-> > On the for-next branch of nilfs2.git. Tested in QEMU with mount(2),
-> > mount(8) and fspick()/fsconfig(); with nobarrier the flush requests
-> > were counted before and after each remount.
-> > Found and written with the help of an AI coding assistant.
+> > Changes in v2:
+> > - Fix the NIFLS kernel-doc typo and document the historical ss_cno
+> > lower
+> > =C2=A0 bound before validating the segment summary size, as requested b=
+y
+> > =C2=A0 Ryusuke Konishi.
 > >=20
-> > =C2=A0fs/nilfs2/super.c | 8 +++++++-
-> > =C2=A01 file changed, 7 insertions(+), 1 deletion(-)
+> > v1:
+> > https://lore.kernel.org/all/179621427629.2668950.8242567196312880856@sk=
+ku.edu/
+> > Review reply:
+> > https://lore.kernel.org/all/179643157802.1720721.3384841973123776085@sk=
+ku.edu/
 > >=20
-> > diff --git a/fs/nilfs2/super.c b/fs/nilfs2/super.c
-> > index ddad1e4f55ce..a4e17d6ee8d7 100644
-> > --- a/fs/nilfs2/super.c
-> > +++ b/fs/nilfs2/super.c
-> > @@ -1286,12 +1286,18 @@ static const struct fs_context_operations
-> > nilfs_context_ops =3D {
-> > =C2=A0static int nilfs_init_fs_context(struct fs_context *fc)
-> > =C2=A0{
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct nilfs_fs_context *ctx=
-;
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct the_nilfs *nilfs;
+> > The issue was found by an LLM-guided test generator that we are
+> > developing as a research prototype.
 > >=20
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ctx =3D kzalloc_obj(*ctx);
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!ctx)
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 return -ENOMEM;
-> >=20
-> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ctx->ns_mount_opt =3D NILFS_MOUNT=
-_ERRORS_RO |
-> > NILFS_MOUNT_BARRIER;
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (fc->purpose =3D=3D FS_CONTEXT=
-_FOR_RECONFIGURE) {
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 nilfs =3D fc->root->d_sb->s_fs_info;
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 ctx->ns_mount_opt =3D nilfs->ns_mount_opt;
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 } else {
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 ctx->ns_mount_opt =3D NILFS_MOUNT_ERRORS_RO |
-> > NILFS_MOUNT_BARRIER;
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fc->fs_private =3D ctx;
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fc->ops =3D &nilfs_context_o=
-ps;
-> >=20
-> >=20
-> > base-commit: 499a46e4a0f0ff642d5fe2a53bb04a0de64cfe74
-> > --
-> > 2.39.3 (Apple Git-146)
-> >=20
->=20
-> Hi Yifan,
->=20
-> Thank you for catching this regression and sending the fix!=C2=A0 It was =
-a
-> bit surprising to realize that this behavior had been broken since
-> the
-> mount API conversion.
->=20
-> I also ran tests across several kernel versions to see what was
-> happening, and confirmed both the regression after the mount API
-> conversion and that this patch restores the original mount option
-> behavior on remount.
+> > A reproducer is available on request.
 >=20
 > Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
 >=20
-> Viacheslav, could you please apply this patch directly to your tree
-> with Cc: stable@vger.kernel.org=C2=A0added?
+> Hi Viacheslav,
 >=20
+> Could you please apply this patch directly to the nilfs2 tree?
 >=20
 
 Applied.
