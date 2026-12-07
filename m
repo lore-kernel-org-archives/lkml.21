@@ -1,67 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631715;
-	b=ZSAe9biGHIHNy1Z2OneXEF2QUnfgIxjYLBNhMDz88uyNfDYJ162HQ/mzmvPjkg3RNdHz
-	 A4Z7bGVImLH5gDnFjq+1sBop5SkSfyeo/9qBAJMoJHZrbQN3z/u+3oO9yw3jEx+5weANJ
-	 sKVHcC4/BBQyBNVyQerLthkYYBOJiseQIcCDt62gG94NpnmpUvPnHsSaj/+ZaYZ1oauQL
-	 o1jJPUDIp9BKJNKTZuHMj50wDhgw0RAbygrwjsxAhNSpBdhW6WCVMKcAXGNJ0z/X7/qE6
-	 9KDzk9B77IoxFIJaYdBRTksF6zPXcrwDOZ9yHNHviG6etDE+bwhL5WeP8mwhDM/KLtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631715;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=j4Xigas6z8/SaLUOdoDcIxvGCmpWW6tlR3XIXeOiXOI=;
-	b=UaEkgbiN3Bofvsuz2NCRySVC6xO8d4m29JxYCWfbNT7D1OZXyCNx4I27schFDgOUQ0Qg
-	 mWkfyAnsipfojA6QkAshAMp4SPvCkRVH+04y715L8ljKd4eSxulBHjNa4/sAJFV3zv8oO
-	 mABje8GywfYyph5uIWwtgyhnqOsQYbXlksmhO7fmSr84TT1aXvcYWY+oIqqckbhg1un6h
-	 EGy4WfSwIC+ooIEHBIEXFC1JHTVTI3pIedz6Cta56oaSp+1tWusb/Hh0q0MXU31L8N1Ja
-	 DsMOkMTBgHvm+mv7OWWkqr+kkVukf1yyMcpJa49qwWzrjlTin587ezzwvPnTq57HjAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="Lqnk/e+3";
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796631832;
+	b=1XA4zbMJMj5hf5TM6tQMETwqg6jMac/Q2j8vbfjFGXTKjoP2/qQneD2vU/l3Wt0SmftW
+	 kssGeLOAJAXrxo/9xYxcLzSANJss0ffi1f0jaPDCSoxtoSRl9fKpXH4nm5df/sNstsKP9
+	 bQdrTxwrd175byu/qPLt7mGdpDrQovuFQ9imRp8ucMUQVhbRbxd9bbldzy1I6leKIWBv4
+	 ZzVf3+DWvCUUh9BGagjHwtYvExp0af4KubrKtP0709RpXNhc2CY8MJQAth6KOAHFiROyi
+	 tEN4h0KmbE10ig2es3BZj9UZQnAE/8PR8pFLV6fvrHrW0chQ4BZ4A1r3ZDzSAhX92Dw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631832;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=x0rQGjE5h6mWVPv8+n6ep6Gx+mYsvV86+wRqxp6RYms=;
+	b=hnBUakj9ZnxAGpAYlqy4j33+pywulemEb96QJTzxyt4FgJHmWriimZXDcDfqdshb/IHF
+	 QAu9Vvz9IL3n/m8iYG/waYpSlPAP796H/YQHiBAElz3UkkpNRnop0D35Lws9FBTpVHpnv
+	 IEEhvepzkjn+I16J2YTXk8nRzbvcqtyxC4CZGuT0UOOlqJI8/OTia51NFmfXnCjXob79P
+	 j7wY4LM5daBQCWc1l96TqXtgOOHJQ9eoXRvoF92qcxgicJRegnP0s1gPkzVV+qCoLPuVR
+	 LkH0fPM01/Flofv9tu+FeJMcRMWfIXpJCHSNXk6iB84n/fnCUhp+NEPEu/2fYdt/csA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLYbvIWC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47F3606A32D;
+	Mon,  7 Dec 2026 08:23:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLYbvIWC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796631832;
+	b=sfZRWICV3RdZXD7JflU2u9bOQJTEmcUybhRx2FwvlsPCGoxHLd/BFLWJWkMe7XC3zY2j
+	 mc3kqVAA752R9rWo14BhRDz3Z4IsHByBLU6Qn1rWZ0jLfFtmd++t45J7LrHOSaE9cPzkT
+	 xrmCZ3EVALWUjPs9FmxmvoJUmTzsGZYJDA8dUNV0C++08/U8YRhzr4pUonDyYHXYJGfJ6
+	 2tYNh692r6rTEthoPdcfcIXl1uHpOIEL6QmJ089i8kUbN/98Eed4F7mcxB0UMdlS5Bg2X
+	 bVI+e/vB0JPmtFr+B8WkhsrsAno+uPSf3elKjmD4Za8wnXvPu+1FDlZTQs3HJQLvj7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796631832;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=x0rQGjE5h6mWVPv8+n6ep6Gx+mYsvV86+wRqxp6RYms=;
+	b=em6/C/ojFCe9QOdkjPzOxObzKMxOjBTsLgiaWeRLC5SuOgD45rSaPdZYmvvmu+PgPCYQ
+	 KJwjk3zM1O+/z486tuLMQkrw4kg3pPTxgOeeYkF40R3D+zcLNcByqodsUw7ZqLoVsyLX/
+	 eZt0kEFP94Ih6V+7QvHccq0Wnva0Q6wuv0LvOFlkqSazGuJzjVxzbueIWffddFeA7BRz6
+	 +emf1Oujx6dx4ng8ms777mS4+qXun2IRawrwooJkF91ATW4U16OSPJ/swayy6QV0TSPd/
+	 qgrrQQrkZdDy5Sb8SVGYXkXlGqixarjOBbWPHRgLgEUHcV2GzDi7y0Aqz6+vQjjfOgA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201CD606A31D;
-	Mon,  7 Dec 2026 08:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 201CD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Lqnk/e+3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=j4
-	Xigas6z8/SaLUOdoDcIxvGCmpWW6tlR3XIXeOiXOI=; b=Lqnk/e+3exIqBSZaWZ
-	2EWyNMzRX1Hui5gSxy1Wpe39ainv4+jbEa1/IOGKygc4fIaiPVWawuUZOrpqLjmW
-	4EGAZzNYnKkRs8LkgK4unVhyhUySnCe8yuBBXhIGMpWSx2qmSfuc1dtDBHJUeKk9
-	QaJdjmV5d1flWWVG4CG8p3Qcg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f6xjbBZr8Q2FEA--.51195S3;
-	Mon, 07 Dec 2026 16:20:54 +0800 (CST)
-From: Linkui Xiao <xiaolinkui@126.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linkui Xiao <xiaolinkui@kylinos.cn>
-Subject: [PATCH net 1/2] vlan: fix MTU propagation over macsec
-Date: Mon,  7 Dec 2026 16:20:49 +0800
-Message-Id: <20261207082050.1768398-2-xiaolinkui@126.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261207082050.1768398-1-xiaolinkui@126.com>
-References: <20261207082050.1768398-1-xiaolinkui@126.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0258B1F00A07;
+	Mon,  7 Dec 2026 08:23:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796631832;
+	bh=x0rQGjE5h6mWVPv8+n6ep6Gx+mYsvV86+wRqxp6RYms=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=jLYbvIWCjiMOmV1u8g/Omr+IP5c9iRrAT2rvlis+nv8bYR0lOP57iVfXH42Zbfdre
+	 ild/lpMlsJEY7P5wfth9dwZvKC2CSgx/3IFhbsZW1zWo9cWgzbjnQu0zMGiVIUtuVF
+	 V0/pghqBVLLiEpNM5xdkiXgVHj0eRw25gKbq1UU1gBCpXZNFQ7QLjnFdYhthbgD+Vd
+	 YBzeoXP+/KZtvfOXnZUBt0pr+iDDA+KtC9pqYxOtgTp+l3CORr6sciwkYcOiOUkFB0
+	 A/WIg/uVYJTL9flVXrZR7zni7GnVoB17RZhIRVGaz7x3m9spJGym0ZKk69wyNbHg05
+	 QAsdda2lHE8oQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 85C9450BA8;
+	Mon,  7 Dec 2026 08:23:51 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: jikos@kernel.org, bentiss@kernel.org
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] HID: microsoft: disable ff_worker on device removal
+Date: Mon, 07 Dec 2026 16:23:47 +0800
+Message-ID: <20261207082347.529-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,119 +88,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3f6xjbBZr8Q2FEA--.51195S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw15Gr4xJr43ur13Xr13urg_yoWrJw4xpa
-	yUKFy3KrWkta4SkFyxtw48Wr1Fqa1xJws5Ar9Iyw4rC345JF93WrW0gFnxGFyUXFWkAay5
-	JrZF9r1UWF4DCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uga9-UUUUU=
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBqQeUa2sWbGe71QAA3J
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796631827; l=3113;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=YKaRalq30QO0h01WCs+aeMiZsBhlleHcepUHJQkkJ9w=;
+ b=Oz/xwLvUJiuUvHQboTZzkgaSQdeH+uYZFsiieEA0fOZ8IdAKK/PqeLFXbHT71pMtXNpiPa3QX
+ WLRvLRX7UVkDQsuw4p1BYXHxWuDLwrK+rSZm62u2awGKdHLrAdpZVKI
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-From: Linkui Xiao <xiaolinkui@kylinos.cn>
+From: Bin Luo <luob87709@gmail.com>
 
-A VLAN over macsec can use at most real_dev->mtu - VLAN_HLEN bytes,
-because macsec cannot offload the VLAN header. vlan_newlink() and
-vlan_dev_change_mtu() enforce this limit, but the automatic MTU shrink
-propagation does not: vlan_device_event() only schedules VLAN_WORK_MTU
-when vlandev->mtu > dev->mtu, and vlan_dev_work() clamps to
-real_dev->mtu. For a macsec lower device that target is rejected by
-vlan_dev_change_mtu() with -ERANGE, the error is ignored, and the VLAN
-device keeps an MTU that the lower device can no longer carry,
-blackholing full-size packets:
+For Xbox One S and other MS_QUIRK_FF controllers, ms_play_effect()
+schedules ms->ff_worker on system_wq to send XB1S force-feedback output
+reports via hid_hw_output_report(), referencing ms->hdev and
+ms->output_report_dmabuf (both managed by devres on hdev->dev).
 
-  ip link add lower0 type dummy
-  ip link set lower0 up mtu 1500
-  ip link add link lower0 name macsec0 type macsec encrypt off
-  ip link set macsec0 up
-  ip link add link macsec0 name vlan10 type vlan id 10
-  ip link set vlan10 up
-  ip link set lower0 mtu 1400
-  # macsec0 clamps to 1368, vlan10 stays at 1464 instead of 1364
+However, ms_remove() only calls hid_hw_stop(hdev) and never cancels or
+disables ms->ff_worker. Even worse, hid_hw_stop() unregisters the input
+device, causing ff-memless (ml_ff_flush()) to invoke ms_play_effect()
+to stop active rumble effects and re-schedule ms->ff_worker right during
+teardown. Once ms_remove() returns, devres frees ms->output_report_dmabuf
+and struct ms_data while ms->ff_worker may still be pending or running,
+leading to a use-after-free in ms_ff_worker().
 
-Compute the effective limit in both paths, mirroring
-vlan_dev_change_mtu(). macsec has min_mtu 0, so the lower device MTU
-can legitimately end up at or below VLAN_HLEN: saturate the subtraction
-at 0 to avoid the unsigned wrap-around, and skip the clamp when the
-result is 0. There is no meaningful MTU to clamp to once the lower
-device cannot carry even a VLAN header, so leave the device alone
-rather than setting a degenerate zero MTU. Warn if netif_set_mtu()
-fails (a notifier veto or -ENODEV) instead of dropping the error
-silently.
+Initialize ms->hdev and ms->ff_worker unconditionally in ms_probe(),
+and call disable_work_sync(&ms->ff_worker) in ms_remove() before
+hid_hw_stop() (as well as on the hid_hw_start() failure path in
+ms_probe()) so any in-flight worker finishes while the transport is
+still live and subsequent ms_play_effect() calls during hid_hw_stop()
+cannot re-queue it.
 
-This issue was found and the fix developed with the help of an AI
-code review agent (Codex CLI), and confirmed with the reproducer
-above.
+Tested in QEMU KVM with KASAN, LOCKDEP, and DEBUG_OBJECTS_WORK enabled
+using a virtual Bluetooth Xbox One S controller (0005:045E:02FD) via
+/dev/uhid: 15 cycles verifying UHID_OUTPUT FF report ID 3 delivery and
+magnitudes, plus 15 cycles destroying the UHID device while FF_RUMBLE
+effects and evdev handles are active, all passing with zero KASAN,
+ODEBUG, or Lockdep warnings.
 
-Tested with the reproducer on v7.4-rc1 in a VM:
-
-  initial: lower0=1500 macsec0=1468 vlan10=1464
-  after lower0 mtu 1400: macsec0=1368 vlan10=1364 (allowed max 1364)
-
-The next patch adds a selftest covering this scenario and the case
-where the macsec MTU drops below VLAN_HLEN.
-
-Fixes: 18d3df3eab23 ("vlan: use a valid default mtu value for vlan over macsec")
-Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+Fixes: 73c5b254c365 ("HID: microsoft: Add rumble support for Xbox One S controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- net/8021q/vlan.c     | 10 ++++++++--
- net/8021q/vlan_dev.c | 17 +++++++++++++++--
- 2 files changed, 23 insertions(+), 4 deletions(-)
+ drivers/hid/hid-microsoft.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
-index ec9a7cc8afc7..5eba03831ce3 100644
---- a/net/8021q/vlan.c
-+++ b/net/8021q/vlan.c
-@@ -415,14 +415,20 @@ static int vlan_device_event(struct notifier_block *unused, unsigned long event,
- 		}
- 		break;
+diff --git a/drivers/hid/hid-microsoft.c b/drivers/hid/hid-microsoft.c
+index 111111111111..222222222222 100644
+--- a/drivers/hid/hid-microsoft.c
++++ b/drivers/hid/hid-microsoft.c
+@@ -334,9 +334,6 @@ static int ms_input_configured(struct hid_device *hdev, struct hid_input *hidinp
+ 	if (!list_is_first(&hidinput->list, &hdev->inputs))
+ 		return 0;
  
--	case NETDEV_CHANGEMTU:
-+	case NETDEV_CHANGEMTU: {
-+		unsigned int max_mtu = dev->mtu;
-+
-+		if (netif_reduces_vlan_mtu(dev))
-+			max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
-+
- 		vlan_group_for_each_dev(grp, i, vlandev) {
--			if (vlandev->mtu <= dev->mtu)
-+			if (vlandev->mtu <= max_mtu)
- 				continue;
+-	ms->hdev = hdev;
+-	INIT_WORK(&ms->ff_worker, ms_ff_worker);
+-
+ 	ms->output_report_dmabuf = devm_kzalloc_obj(&hdev->dev,
+ 						    struct xb1s_ff_report);
+ 	if (ms->output_report_dmabuf == NULL)
+@@ -357,6 +354,8 @@ static int ms_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		return -ENOMEM;
  
- 			netdev_work_sched(vlandev, VLAN_WORK_MTU);
- 		}
- 		break;
-+	}
+ 	ms->quirks = quirks;
++	ms->hdev = hdev;
++	INIT_WORK(&ms->ff_worker, ms_ff_worker);
  
- 	case NETDEV_FEAT_CHANGE:
- 		vlan_group_for_each_dev(grp, i, vlandev)
-diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-index 401ae08f16f4..640bdcef938b 100644
---- a/net/8021q/vlan_dev.c
-+++ b/net/8021q/vlan_dev.c
-@@ -1096,8 +1096,21 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
- 		}
+ 	hid_set_drvdata(hdev, ms);
+ 
+@@ -375,14 +374,19 @@ static int ms_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT | ((quirks & MS_HIDINPUT) ?
+ 				HID_CONNECT_HIDINPUT_FORCE : 0));
+ 	if (ret) {
++		disable_work_sync(&ms->ff_worker);
+ 		hid_err(hdev, "hw start failed\n");
+ 		return ret;
  	}
  
--	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
--		netif_set_mtu(vlandev, real_dev->mtu);
-+	if (events & VLAN_WORK_MTU) {
-+		unsigned int max_mtu = real_dev->mtu;
-+		int err;
+ 	return 0;
+ }
 +
-+		if (netif_reduces_vlan_mtu(real_dev))
-+			max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
+ static void ms_remove(struct hid_device *hdev)
+ {
++	struct ms_data *ms = hid_get_drvdata(hdev);
 +
-+		if (max_mtu && vlandev->mtu > max_mtu) {
-+			err = netif_set_mtu(vlandev, max_mtu);
-+			if (err)
-+				netdev_warn(vlandev,
-+					    "failed to clamp MTU to %u: %pe\n",
-+					    max_mtu, ERR_PTR(err));
-+		}
-+	}
++	disable_work_sync(&ms->ff_worker);
+ 	hid_hw_stop(hdev);
+ }
  
- 	if (events & VLAN_WORK_FEATURES)
- 		vlan_transfer_features(real_dev, vlandev);
 -- 
-2.25.1
+2.43.0
+
 
