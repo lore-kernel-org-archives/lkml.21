@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663111;
-	b=oRiGUjiicJj+RkdQD6c6r651o0u7Y0bVngTtGxGdqeot28uWxNw5R/ntlCazMdm5gjzw
-	 EuKvBgLdVEDeI9VQ8PqbR+R67EXhO3dN5Zne3v8822lQdtaVfsRqLuAr7dTLZajG8pW54
-	 qw71jGnI7g3lwkuYe0BJBfu6XhsPh9ILGjTuENW24Vge1hTN/NU0UvcTRw7vc9P36qWsw
-	 Me8HlRl3uLbcu5aAijeSRIrAVEfrqBo3YkovJQsLZbGqLUI5CE23kW0tbQn7rk4oxO1Dd
-	 n14NNu8OxQ3fN9T9oGLVvj4TYqriRyA69qgOaS4xwbkyEvvcVWSvIEEdAPQqYKVkItg==
+	t=1796663189;
+	b=cLRQ9CBhIHeIVxzVlv0apKbNehD1z6jmaq1VkC2qbOSMJr/GpU5TmG52IjM5erOJkSmp
+	 B5QKyCBRgUZDimY57XE56H7/Ye8lc+Yqif2n4X1hWOMY6jEGA1JqZrbwSckmRLPbwj2Kp
+	 stcUEExFSDPI5ox2BYhtNXaMTNfa1N9R+pduK6aBXRe61Ajh71SJg39XyTRacnf1ZJtJu
+	 ZQs0x365wTtaSUEhvY3L6J9J55CL38BYGlCh9UHoU0TeX3wIuPeGVj2ouMMr27EJPv2cm
+	 WOA9obcz64TvoR9ViAhOEfG9UL7V/kEW5qhV740sq64gcGniNsLCn/7EEfEbshLuPzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663111;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=DlXSQG9ch7WN9eDbHFtKdNwOiQkgBeGJ5dHB8eduTfk=;
-	b=lfGMo+ghclXWij5g3kMEu+8xHnNvyk73aLq9CvzFQJV/pUWsDFRxYJQWECVMEIbyzVfP
-	 yN5uUBnKlqxxtyNboRxPTZO7JQzliVEVx36NdBK8rfsN5VG12T1WJ3VITF/NXBiDhVwbX
-	 l9HsyVBaj/Rh/0fx8m0Y/0DppwsLLZnjUsHerFAhL+IPD7uOaeXbRCsGY7NHMIQAJj87R
-	 U82hhY+crSdVSkaz75Z5jAHuiJy80vY972JK3RoTuTx11ijwcnFWsCS/UitsVM4QUodjz
-	 KMG004+EDzyZsDUFRTxBvAE56LFdS/44RwETzItGwSLz8NIGWSpJybxJPt3mZIpuIQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663189;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=kcVemmIT8ZCTFBMOwCxFJTY9WxrDnb6UcAvMWvV4g7c=;
+	b=eafnrjw0NVIzGS9LjSxAuJJ0ZEahpgy3ArS1sJ8QERqSUrlPBOW4WfXGNVlmwVfkhGZH
+	 0q3OxtR0C5hzcKwhQmtB9dvVvFAYCk6lxNELRydsnU3QD6ed5Bi303m6mBHdSxSQJtUKq
+	 O9VlwjUmaaTb1mSz8Hn8/gqaltiYhvzXH9QcP1vhtwHVmh3PCZ08AQG7qW6Bk9rAipZfc
+	 5LeCrtuZBcN+JwRgik4UOFAz/JESdGeNN6eAcyIr9ojlDs7bmc7JEIbhmQ/jwXy9ikgc5
+	 SHQ0VJle8ymx41XPizVZANCcmbYZx11WHQV4lmFgC8rJn2FxK8dym7lRhBuAL5/rehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1GWbrdqK;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E641B606A31F;
-	Mon,  7 Dec 2026 17:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E641B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NUZlKCcQ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 975A6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975A6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1GWbrdqK
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 44FFC4E418F5;
-	Mon,  7 Dec 2026 17:05:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1277960435;
-	Mon,  7 Dec 2026 17:05:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ABC5811EA15EB;
-	Mon, 07 Dec 2026 18:05:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796663108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=DlXSQG9ch7WN9eDbHFtKdNwOiQkgBeGJ5dHB8eduTfk=;
-	b=1GWbrdqKpqkZHLdkKy1XTPzRvER4BfcmsHdKtppuYK9zpUl9kaiCPs+3x2Lf0sBgFvqyh2
-	0YnfXTfrbLJZNFX/V/T3AH69zvcqW7dFzXRK/CQ07LcobBf+3VJedgw2h35mov54nVjbKs
-	h2W3/lTxVtnjqx+N97Zn72U1NyGkpHqRFloItpOGpVbZjNYjxqvoz47eAt1XORr5Rj8/Nr
-	Em2hGZ1yy1fTqNO6puRxlR7gpnL+glfXLonzCfFT7oI+EA2PepkxRviaYxnt3YfZBZp22n
-	cFiKLC1pfkgg79u0zNRB+FikPVV6qke+s3/Gyo4oN0xzcCKrc75sbk3PSc9Ptg==
-Message-ID: <d7233cae-fa5d-4464-8d71-01e5cb45c478@bootlin.com>
-Date: Mon, 7 Dec 2026 18:05:07 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NUZlKCcQ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 426091476;
+	Mon,  7 Dec 2026 09:06:24 -0800 (PST)
+Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4E88D3F7B4;
+	Mon,  7 Dec 2026 09:06:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796663187; bh=Om/T3GWaoo0+pC39TF10jninnuL5q/aL+uINJ08cFfw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NUZlKCcQCeyK6Ae5iIKzyhVmA0W1A4s9ycTSRMK9LEi+M75fk09XLsTZpGXvGYH3N
+	 cj4sm0NCZr2+mtg6SvkQbyIAs+ezntdyA/Wzwq8Ew/jQ/Sf2PJUOKnlwrCUUrv9/d4
+	 Ah14jIbPQAtU4P1ZqW92fJ+7ZQzQ+J5P2PaEwymk=
+Message-ID: <fb92024c-ec80-45ec-b6dc-742cfa1abd64@arm.com>
+Date: Mon, 7 Dec 2026 17:06:23 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,35 +54,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mfd: cgbc-core: Add support for conga-PA7
-To: markus.haberlander@rosenberger.com, Lee Jones <lee@kernel.org>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
+Subject: Re: [PATCH] arm_mpam: resctrl: reset a CPU's default PARTID/PMG when
+ it comes online
+To: Fenghua Yu <fenghuay@nvidia.com>, James Morse <james.morse@arm.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Will Deacon <will@kernel.org>,
+ Dave Martin <Dave.Martin@arm.com>, Catalin Marinas
+ <catalin.marinas@arm.com>, Kevin Huang <kevinhuan@nvidia.com>,
+ Shaopeng Tan <tan.shaopeng@fujitsu.com>, Richard Cheng <icheng@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261207155635.28851-1-fenghuay@nvidia.com>
 Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261207155635.28851-1-fenghuay@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/2/26 5:06 PM, Markus Haberlander via B4 Relay wrote:
-> From: Markus Haberlander <markus.haberlander@rosenberger.com>
-> 
-> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
-> the conga-SA7 SMARC module. Its board controller is of the same
-> generation and is accessed through the same I/O ports, so the existing
-> driver works with it once the board is matched.
-> 
-> Match the board vendor and name.
-> 
-> Tested on a conga-PA7 (board revision A.2, BIOS PA70R026): the core
-> driver loads through its DMI alias and adds its GPIO, I2C and hwmon
-> cells.
-> 
-> Cc: stable@vger.kernel.org # 6.13.x
-> Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
-Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+Hi Fenghua,
 
--- 
-Best Regards,
-Thomas Richard
+On 07/12/2026 15:56, Fenghua Yu wrote:
+> The per-CPU default PARTID/PMG survives CPU offline, and
+> mpam_thread_switch() installs it for a default-group task. resctrl puts
+> an onlined CPU in the default group, but mpam_resctrl_online_cpu() never
+> resets the per-CPU value, so a CPU offlined from a group with a bandwidth
+> limit comes back in the default group still applying the old group's
+> PARTID. A default-group task on it stays throttled until the CPU is
+> explicitly reassigned.
+
+Oops
+
+> 
+> Reset the CPU to the default group's closid/rmid from the arch online
+> hook before resctrl_online_cpu(), as x86 does with clear_closid_rmid()
+> in resctrl_arch_online_cpu().
+> 
+> Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
+> ---
+>  drivers/resctrl/mpam_resctrl.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+> index 5468367776e2..63d3846b4e3a 100644
+> --- a/drivers/resctrl/mpam_resctrl.c
+> +++ b/drivers/resctrl/mpam_resctrl.c
+> @@ -1803,6 +1803,16 @@ int mpam_resctrl_online_cpu(unsigned int cpu)
+>  		}
+>  	}
+>  
+> +	/*
+> +	 * The per-CPU default PARTID/PMG outlives CPU offline and is what
+> +	 * mpam_thread_switch() installs for a default-group task. resctrl
+> +	 * puts an onlined CPU in the default group, so give the CPU the
+> +	 * default group's values too. Otherwise it keeps the policy of the
+> +	 * group it was in when it went offline.
+> +	 */
+> +	resctrl_arch_set_cpu_default_closid_rmid(cpu, RESCTRL_RESERVED_CLOSID,
+> +						 RESCTRL_RESERVED_RMID);
+
+Why did you choose to fix this in the architecture code? To me it seems that, whilst this is an MPAM
+specific bug, the policy of a CPU coming back online in the default group is a cross-architectural
+concern that should be managed from resctrl. How about calling
+resctrl_arch_set_cpu_default_closid_rmid() from resctrl_online_cpu() and dropping the arch specific
+handling in x86?
+
+Thanks,
+
+Ben
+
+> +
+>  	resctrl_online_cpu(cpu);
+>  
+>  	return 0;
+
