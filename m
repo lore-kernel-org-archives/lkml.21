@@ -1,172 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796655536;
-	b=QYgZA+fK4gA/zSz8iGukV5iZB/Ot0c0GcDNKTrhZOLbbLX2YmPpHV3Fa4UyQEiSNPXpb
-	 l9YxjaxNVR4tE1VS8z7fGVPkBE78O41A26eoTZdTEjIOPdDgTiaR14uV/+p8+/RzCXd5o
-	 Q/waKwyrvMLrQ+4VqE7vWikutLPCphdl1+MIdFR/ZJp4Vf0+zw2IjyUlCVX93vqS7B4cn
-	 FMxkY2IfQJa+xrctaFnWcKDDYb7TBmBIAZ6ydvANoWT4ekzI/ZFj5wmjwQwVB3gIKQKKD
-	 epxhxfJTAOEc8/hl2HMsEQVr/gdDIOgVtIcm6QqONOOp9PY2j/nsu0eDxt39HkAvNgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655536;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=T+Iv0V9wF9471giH3yi4zGUOVSKoiEIOX6E41gJN9z0=;
-	b=5D25qNYTiaZlptd6ZlbnDVIxJl976w+33am81td5HZV5eiyvAXHXyEYHbi2+VX1SvkcK
-	 c2YrNDX4BeJUDLr8rtrk+o8AXwhHQ9ahVS8kspXVFV36pX8NZE2o1sxBQ70Q2FbF7AGL8
-	 Q0r3rIebPhIqAJAFESEvIyzXZ2dplB6wC+gNV1NM5vPN/D/1LQCmNHyXwVQZIgFMzB1t7
-	 drph6Ana8tLltMnaubXXKGlazru1828luewqKKBdIcbZlT6VBJZ78zbCp2fSpYzUGsJ6B
-	 3ruFjHu/eI9PCPG85qldXjzoy4KE11Sjw8Q0jQE1KmTye4GgHcgqkX3OMlNq6kRWGnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rCvx9GtK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.69
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011069.outbound.protection.outlook.com [52.101.52.69])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796655577;
+	b=D0hQ5bVVYjO1bZ8LxxvFHAnbrTE4Z1/8MSKne+Z/AycPwJ/7KS0h6qqzZq48lI8fOkgG
+	 8Wk2mSsitFF4mx/o7U02snJMK+wJGerT8bJ8QAIDUEGWyeB2dclrwaywvBTQnXxWykNht
+	 whhyN9sqZIX5+FpoDm7Jhlxv+ODo7jf6hYzkCaXTbEt+SpXbKLPkXcPUm9A/VEEj2sdA7
+	 esXaA8UQ6o8YYTJbbE5B8zdFE7cXzcv3U4WXoxcismaeOtffd3Z4mjWHPq0iGK51A88K/
+	 jXwH6V0rgf7BogX45i1n0Us5Sxmi5/Fa3YR2PwyRo6mWZg1c1imojoKrDcQBXofiyPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655577;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=EsgZgaVxvOd+DbLsY2uWB+E/5zXPX3r0o6/DS3HPF4A=;
+	b=uZAxwI2BwRb17ZK3FYo1W4ttkO/SNckszrV2Lf8xL+9+8PqW/LrU8N2G4+WJpq3nX27p
+	 AAm7M7V47b6bddgPoE2GG1RRjH7RR4rX2Er42UCSAlkuRuEzyI3qTKhDciJFRgYuygPI8
+	 bfGlw2Odx6vpArQQnQBetnBSsDnNh1I0RxD/88wtoRZQMIFIwOelVBdWmgYvD9zUBo1gy
+	 7ulhP19BjqyViTNJKDwIdXLSvGF7qxM/pheW66Y9DVNj6dkFgRPLKQ1ByNA93VX/Tih11
+	 cs4i6HXvHjOr8hCeCVWweVxc//vDJmVMrwt/hk1DnCOi7EFRLNsUGkWWWTB2gWnuvQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.23
+Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EBA606A680;
-	Mon,  7 Dec 2026 14:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1EBA606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rCvx9GtK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P+g/7AFUwYyQ0iFe+a+3SsgTB4dM3kHkOd0cssNUAabN27okPQ/rHEZK8wodsPYxtENDz/zk4xNn2H5dMB6S/XPm+K4XI0Bibdv7Jrg35Az5mvaaGcQAQObQg19xzv7K+hAbRww4UfndgXsB6zhOleHakPfD9ODJeUPTf67Jva1MS8QesGCz8QowmSDDjZf4+JSfnK3YZpPwWhI5+D2+QYVf3MJ4myyHB8lrW6LAsMoaWkpH1aYXiviMJCTLoYVByOKNUARFKPUtcvxTQsl/+kZmbkw0WiEYqgCcIVdV6nJONRbIDm8dHcee7+PhlX4dEgL22MmDTJ0miGzvdvZJGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=T+Iv0V9wF9471giH3yi4zGUOVSKoiEIOX6E41gJN9z0=;
- b=CpbInmUQwddujBtdO/Fu5nXQ2l6Tbwzcmgx5c+8YGfvvTTO6cGLkOgKB55oH18KO+P+lY95PzeoAbEcscMmG+lc1HWlM4yVQINaQWMPJ96bpTTBsxXatCw2YdFLHNDMkyNrfiTKxu5nhmWomEgXndTwfgj636D1RdAz32VyaWY09z1bn02IH29yVkfeH6dINDuCuXYu1RSqnY5pMFassaQqQN0/o8Q3TYqBg7vo4XFNAnsAwZ+rCCamyhscZj/bsqXPZESwo0wyVk2M8EZ23dhJAalSi3kLuZdRC9HH0SqzEjEM35pmFg8ghGSVRryHa4sQnHQagoG6DX3Tfl8CljQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=T+Iv0V9wF9471giH3yi4zGUOVSKoiEIOX6E41gJN9z0=;
- b=rCvx9GtK1VLe4FjCdHGqkysPh9J/EpaLdNjlWb9QMUyHwwy2PAXwCOOc0Y+r+CmRUPcY5Y7LlaAVxzIQAmnYP5Y2OFYGLD7ervKa6cIS1HPJGFp+2dppcmdUjCK8axnuF9iDQHtJ3D1nLvGfirsz502ScmYMl5MYYvoISQRFL86LVaO4nVsBkr40O0OaJKcuddnFk4v+6KjQ4F27SQ5Jqj9nSE9y2KlQ/Y8DlLE4NPdye9duZtmY1SdC3wJRCLmZ1jPnqlscrPDbDcqtotjBVtKYHiw6mTZm63oqlMsc4gf5hfJWLPl4Ijpu6LNP1qgN9akmuJbwzToKVPci4YidoQ==
-Received: from DS5PPF266051432.namprd12.prod.outlook.com
- (2603:10b6:f:fc00::648) by DM4PR12MB8473.namprd12.prod.outlook.com
- (2603:10b6:8:183::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:58:44 +0000
-Received: from DS5PPF266051432.namprd12.prod.outlook.com
- ([fe80::5515:4955:eee1:6c57]) by DS5PPF266051432.namprd12.prod.outlook.com
- ([fe80::5515:4955:eee1:6c57%8]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 14:58:44 +0000
-From: Cosmin Ratiu <cratiu@nvidia.com>
-To: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "acassen@corp.free.fr" <acassen@corp.free.fr>, Tariq
- Toukan <tariqt@nvidia.com>, "davem@davemloft.net" <davem@davemloft.net>,
-	"sd@queasysnail.net" <sd@queasysnail.net>, "willemb@google.com"
-	<willemb@google.com>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "kuba@kernel.org"
-	<kuba@kernel.org>
-CC: "parri.andrea@gmail.com" <parri.andrea@gmail.com>, "doruk@0sec.ai"
-	<doruk@0sec.ai>, Boris Pismenny <borisp@nvidia.com>, "daniel.zahka@gmail.com"
-	<daniel.zahka@gmail.com>, Jianbo Liu <jianbol@nvidia.com>,
-	"davem@davem-thinkpadp1gen8.ibmlond.csb"
-	<davem@davem-thinkpadp1gen8.ibmlond.csb>, "ralf@mandelbit.com"
-	<ralf@mandelbit.com>, "leon@kernel.org" <leon@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"joasantonio108@gmail.com" <joasantonio108@gmail.com>,
-	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>, Dragos Tatulea
-	<dtatulea@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
-	"lcy8047@gmail.com" <lcy8047@gmail.com>, Mark Bloch <mbloch@nvidia.com>,
-	"horms@kernel.org" <horms@kernel.org>, Saeed Mahameed <saeedm@nvidia.com>,
-	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>, Gal Pressman
-	<gal@nvidia.com>, Patrisious Haddad <phaddad@nvidia.com>
-Subject: Re: [PATCH net-next V5 1/7] net/mlx5e: Generalize TC <-> IPsec mutual
- exclusion
-Thread-Topic: [PATCH net-next V5 1/7] net/mlx5e: Generalize TC <-> IPsec
- mutual exclusion
-Thread-Index: AQHdf/nL6kXx/J9wfkmVzXaFrYZxi7dPI/eAgAKS+wA=
-Date: Mon, 7 Dec 2026 14:58:44 +0000
-Message-ID: <64935ec449f56b584c3c0a968b13fd019291b51c.camel@nvidia.com>
-References: <20261129120331.1910180-1-tariqt@nvidia.com>
-	 <20261129120331.1910180-2-tariqt@nvidia.com>
-	 <fa2825eb-5e1e-4028-8a2d-8e877449d4d4@corp.free.fr>
-In-Reply-To: <fa2825eb-5e1e-4028-8a2d-8e877449d4d4@corp.free.fr>
-Reply-To: Cosmin Ratiu <cratiu@nvidia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS5PPF266051432:EE_|DM4PR12MB8473:EE_
-x-ms-office365-filtering-correlation-id: aa352c2a-6325-4cca-332c-08df54729708
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|18002099003|22082099003|921020|38070700021|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021135927099003|11063799006|4143699003|3023799007|41080700001;
-x-microsoft-antispam-message-info:
- x3b7/Kmdrc+bkQBKoleFPQ/JHv3FvnLNcxPCgV49bii0EzpN7MN9mEkul6f3cssI4mfqYRd4D+4+TcYihxDlFREsTOB+1d5UEr//c4DtZPkwjG+gJQRSZ4RGTKBOw44sk6raoZo6A4cgbAFl+BBa38unJR5bhb+puyZkPAKgNtQ68JeDM58lNVfYjAflbCv3oOP+yDiFWa337NT2kGiEsaSiQUPMdKjo+sgf0kNxKqudLxEXBNlHUr198CW7HR0ll74spZkBPqa0BVKlavfuBcDY237N/VwH0x7CXgrlVxRWkDzeRFe3mdAK1UBMdE/14WqPViYx9OAXCBz2JCH+5n+T3Ad12BGYqbAPRMHK9bYWQZzD0r3Nqe2YyV4CwyBcoVumA/YSVXAEfF+Ij+LdTy7SPYWAag/IofO8VDeT8ZU39YtmIw7Bp+GFmSrgBHY26pr7RcjiNkW8XH8sKO0dU/xKd0KFOffQ5EYrXMQlhiaq2ZHgfz/tR2Gtox21xO/PFdBTSPi0RPJNDDAaZlSIzkAOgB9bN5uyeiQRhi+27KdaJYcK4Lcvfog04BVp5WRa5Gg2S5guzJIFpvcu1PUamS+RzND5GrY0wd3PZMSmVu0DvNpsCHGMjT/zMMWRehL1IUTPW9iPw+qWOwvsEv24QP3oxf7MZx0ZBNLJjPQ3CgjPk+AF8YATk4lg9qa51gB61GAAZ7+1mHWT269xE/73PPnX/JOzpwL5lBZZa0jtDsgRPZmxXqdv6ijx9xkIWHh8mmBP+g0mCjgeCc6Br4T3hg==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS5PPF266051432.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(18002099003)(22082099003)(921020)(38070700021)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021135927099003)(11063799006)(4143699003)(3023799007)(41080700001);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?YzAycEpYTzZGb3U0bG9vQk1rMjZtbG5yL01nQWxXVjhpU0puZnFURWlnb2Zl?=
- =?utf-8?B?V3Mwb0VlbzlwYzlDNUZZeTFxd21DbUlVM2hSWEU2SCtMa2Z0VUwra0xDMzJF?=
- =?utf-8?B?Q1JVV1gwNWNwOXhvRVF2V01lc0drb1lPcWk0WXVZQUhtL0RLWEFlbU9YcmlQ?=
- =?utf-8?B?T3d3dm1tMEJ2dlQ3SGVBYXpkYXBRTEFWTHRpYnlyUVRiTlRuTTcwYytxZ2lh?=
- =?utf-8?B?Yi9ISDRYTHV6MlNzY0ppRWNzaytTNDlKMVVwWE9QLzNoWGQxYzFVUlZ1NWRi?=
- =?utf-8?B?c0FQMmc4akkzYzFzMzNOSHBtNDBvS05vMTFkWmZrdmR2R2ErM3BTVjFsYkJC?=
- =?utf-8?B?K2YzdENPa3Z0NHlCbTNSYXM2RGxVdVdwdU52b2J6THRXZmVEU2NudWxoTkM4?=
- =?utf-8?B?ZjNYQjI0Q2xPSGNpRTFkU3BOUlhVM3NHUGh4V20yNUxTUlBKWGthWUphK2pn?=
- =?utf-8?B?elJkRW9LdDVYay9SUTJ5czB1YjU1TENoL0hBRUwwMVpxWE9ENm15NlRqUllN?=
- =?utf-8?B?S0JyMW1TNGxNUUN5MmZESkxqNnRqWENSaTRpamtwcVNKWGFocmRzZWpOMXVW?=
- =?utf-8?B?RzlRNDlTN2lKTUdnakZnNjM5d3lNdHJjQkxHZ3NPd2lOTFhsRWhLbktXWnRZ?=
- =?utf-8?B?dE9lUzhvMXJYY0x0Sms2R1dtWTN4Y0wrUmQzc1hVZ2J2V3JLZlJ1RXV3MjNC?=
- =?utf-8?B?R0htRm4wRFBFZTZqQUk2N1g4alF5NTh1ZHlPVmRDWnZzWHk3eWJMNmVmMVd6?=
- =?utf-8?B?N2JScU9wUDduMEJaN3h1UU9hcGVHMTF2d2kzMGpTMVdqRWkwMzFSbUpjNkpt?=
- =?utf-8?B?Y3hsQTgzOE5wSVFOUjBNY20wazBDSHllbllqT2YrQnpEQWpGNTkrcmxPeS81?=
- =?utf-8?B?VHpUUzZuZFRhZDFyNzZTTnVPQnBYWVd0cmtEVTFnZFpObEJnSWVUU3JZc3hV?=
- =?utf-8?B?WE9ucGhXeGNBbGgvbUhweXZ6YS9qdUVmT0FiTStpZmhqTGFMUVV5dTk1bm9j?=
- =?utf-8?B?VVMvQWdZTlo1aS9Ddk9PZGY0elJaQWZwMldTb21EZVFRSW9sOG1NVEZJaUk0?=
- =?utf-8?B?U3hpWkNKNnBYYk5oK0NhZmIySFM4aVpka1d3QkNvZEF4aXIwTXZiRkJDT0VK?=
- =?utf-8?B?ZmJCOGFKanRyMkt3ZXk0Wnp1ZHl3MHJRVFBaL2VaSHlJdDVwQ29SOG45amI0?=
- =?utf-8?B?WGRhL3EwTU84ZVliVlQ1U1d5bGN2dk1jTmpHZENDdjR6RnNjM0ZTcjRnM0tE?=
- =?utf-8?B?ckkvanpZWXY3SW1kY0IxQU9iZFkrVEhvQTcyMloxYzM0b3NQNVlJY2VQQmw0?=
- =?utf-8?B?b0pYR3FYd3FvZEpzMU9wS2t3REhVTUdML1FneEtvcGpiRFlZTkZqN1MrZzVL?=
- =?utf-8?B?Zmt6YUJQSy9yemR1T0RVQ2FJanJQOGxPeFNYSjY1Rlk3clV1aHhaem5tU1Q1?=
- =?utf-8?B?dVcyU1ZML0o5akcyYm15TWhFa3g3QUY0SXNZcmF6d2doK2pjMEZ6QmM0QjZO?=
- =?utf-8?B?cVNvc0dPaE9scmk0KzQwempTdDIxNzlQc1plSXlVNmJTZFRBNkowZWdVYVpz?=
- =?utf-8?B?Z0FnQ0lucStLY0ZBdjVKR0xQMk9lcGxVZVprcFk4YTRtaHhIS1pkalZvVHRN?=
- =?utf-8?B?OXdoZStVRkJRbmNEQVNYb2FEMWVTYkViOHZZaEY4VzVVM3hMY1NuS0JQdnpK?=
- =?utf-8?B?SStOVXRtT1dKdDBMNVdpOU1pS1lJRTlLQm9JNTBDUUxGUkNMUzFmV29YK0JB?=
- =?utf-8?B?T2R2ZGNTWHNMRUc4dlZ6NXhHdnJKTVh2RWU4WTk0RnpJMkFKQXRiQUtqYitw?=
- =?utf-8?B?Rkp3L3JSNGg3NlIyMGRSbjNLSTVaYU10QUREQjNrL1kxNjhEaGE3N05lOTE1?=
- =?utf-8?B?MHU0RVBSZzNsd1V0ZytGU2c0eXIwemNPbDJ0d3NCS0VsR0l1WHFmZVNhdndm?=
- =?utf-8?B?Wlo2THlDV3l5Y3VUbVQ1SVVuM0FjZ3A4MTUvMDBxSVREa0hHbmx1TWsrTGt2?=
- =?utf-8?B?MnlzbktsV1I1aWNkR2JrSVNIUWNGc3FqOEZ4c1k3VzZLd3BEVnZwU3pUY2sw?=
- =?utf-8?B?RXJLZ3diZzdUQmZSSkFqSXBzL0RqZ2lybzV5TE5QQjZrNVZocDhVU3dpUzRQ?=
- =?utf-8?B?V0tyMW1zcW5NWE5FcTF4NlBOWUN6Q3FFZlFGcDI0RERVOGxZekc5Ri96dWV3?=
- =?utf-8?B?bGF5dkJBYnRXL2gxKytIay9tTDVOVTB3YXZIYWxRT2p4bURKMnViNlo0dk5Y?=
- =?utf-8?B?aU9uT3ZzcjhOQ0NsWnhJYmd1dFViVGRTVVRnZGhGMTlIQ09XV2Zud1JweFo3?=
- =?utf-8?B?WlhDeU1yN2hZeTRNQXJ3YnFVSTJjcXA5RkNHdG1RazNJYjdLSzlIdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <87AD2EDDD8C9574FA7B66A75BD7C732A@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2283C606A333;
+	Mon,  7 Dec 2026 14:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2283C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjlbR2W82z1HCL6;
+	Mon,  7 Dec 2026 22:58:27 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id AE0D940009;
+	Mon,  7 Dec 2026 22:59:28 +0800 (CST)
+Received: from huaweicloud.com (unknown [10.204.63.22])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0D2lWW4yRZrKgYDAA--.2440S2;
+	Mon, 07 Dec 2026 15:59:28 +0100 (CET)
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	mcgrof@kernel.org,
+	petr.pavlu@suse.com,
+	da.gomez@kernel.org,
+	samitolvanen@google.com,
+	atomlin@atomlin.com,
+	akpm@linux-foundation.org,
+	wufan@kernel.org,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	zohar@linux.ibm.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com,
+	zbyszek@in.waw.pl,
+	hch@lst.de,
+	mjg59@srcf.ucam.org,
+	pmatilai@redhat.com,
+	jannh@google.com,
+	dhowells@redhat.com,
+	jikos@kernel.org,
+	mkoutny@suse.com,
+	petr.vorel@gmail.com,
+	lennart@poettering.net,
+	kgold@linux.ibm.com,
+	linux@weissschuh.net,
+	Roberto Sassu <roberto.sassu@huawei.com>
+Subject: [PATCH v7 09/20] digest_cache: Allow registration of digest list parsers
+Date: Mon,  7 Dec 2026 15:53:11 +0100
+Message-ID: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -176,57 +104,521 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS5PPF266051432.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aa352c2a-6325-4cca-332c-08df54729708
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 14:58:44.6146
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 19jScbXEA2HIQOCziqjLTTlwZmvRvdJ8K5Hazs3Rk1ZkRW6PqpXQLbHEwilVqCWt9lXAWqTipT+y+29bWRrwwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB8473
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:2hC2B0D2lWW4yRZrKgYDAA--.2440S2
+X-Coremail-Antispam: 1UD129KBjvAXoWfGr4xAryxJF43WFWUXry7ZFb_yoW8Xw1DWo
+	Za9F4UWw18u3429F1kCF1xAay3W39Yqw1rAr93WrW5Z3W8Ary5J3ZrCa1UXayUJr48GrZx
+	Ar1xXw4UJa1rJr93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUY37kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6x
+	kF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02
+	F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVW8JVWxJwAm72CE4I
+	kC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7Cj
+	xVAaw2AFwI0_Wrv_ZF1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
+	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
+	6rWY6r4UJwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI
+	8IcVCY1x0267AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
+	87Iv67AKxVWxJVW8Jr1lIxAIcVC2z280aVCY1x0267AKxVW0oVCq3bIYCTnIWIevJa73Uj
+	IFyTuYvjxUa1xRDUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAGDWsWKetcmgACsy
 
-T24gU3VuLCAyMDI2LTEyLTA2IGF0IDAwOjQwICswMTAwLCBBbGV4YW5kcmUgQ2Fzc2VuIHdyb3Rl
-Og0KPiANCj4gDQo+IE9uIDExLzI5LzI2IDEzOjAzLCBUYXJpcSBUb3VrYW4gd3JvdGU6DQo+ID4g
-VGhpcyBtZWFucyB0aGF0IFRDIG9mZmxvYWQgd2lsbCBub3QgYmUgYWJsZSB0byBjb2V4aXN0IHdp
-dGggYW55IG9mDQo+ID4gdGhlIGN1cnJlbnRseSBpbXBsZW1lbnRlZCBhY2NlbCBwcm90b2NvbHMg
-KElQc2VjLCBNQUNzZWMsIFBTUCkuDQo+IA0KPiBUaGlzIGV4Y2x1c2lvbiBraWxscyBvZmZsb2Fk
-ZWQgZmxvd2VyIG9uIGEgZGV2aWNlIHdpdGggSVBzZWMgcGFja2V0IA0KPiBvZmZsb2FkLiBJdCBm
-b3JjZXMgYW4gSVBzZWNHVyB0byBmb3J3YXJkIGV2ZXJ5IGRlY3J5cHRlZCBwYWNrZXQgb24NCj4g
-dGhlIA0KPiBDUFUgd2hpbGUgdGhlIEhXIGNhbiBkbyB0aGUgam9iLiAoaXQga2lsbHMgdGhlIHVz
-ZS1jYXNlIG9mIElQc2VjR1cNCj4gd2l0aCANCj4gZnVsbCBIVyBkYXRhLXBhdGgpLg0KDQpUaGUg
-SVBzZWM8LT5UQyBleGNsdXNpb24gZXhpc3RlZCBzaW5jZSBjb21taXQgYzhlMzUwZTYyZmM1ICgi
-bmV0L21seDVlOg0KTWFrZSBUQyBhbmQgSVBzZWMgb2ZmbG9hZHMgbXV0dWFsbHkgZXhjbHVzaXZl
-IG9uIGEgbmV0ZGV2IikgaW4gSnVseQ0KMjAyMy4gVGhlIHJlYXNvbiBnaXZlbiB0aGVyZSB3YXMg
-ZGlmZmVyZW50IG9yZGVyaW5nIG9mIG9mZmxvYWRzIGluIE5JQw0KUlggbW9kZSwgYnV0IHRoZSBy
-ZXN0cmljdGlvbiB3YXMgaW1wbGVtZW50ZWQgZm9yIGJvdGggc3dpdGNoZGV2IGFuZA0KbGVnYWN5
-IG1vZGVzLg0KDQpUaGlzIHBhdGNoIGV4dGVuZHMgdGhhdCBtZWNoYW5pc20gdG8gYWxzbyBjb3Zl
-ciBJUHNlYyBjcnlwdG8gb2ZmbG9hZA0KYW5kIFBTUCAoYm90aCBpbiBsZWdhY3kgbW9kZSksIGZv
-ciBkaWZmZXJlbnQgcmVhc29uczogYWNjZWwgcHJvdG9jb2xzDQooSVBzZWMvUFNQL01BQ3NlYykg
-d2lsbCBub3cgdXNlIGZsb3dfdGFnIHRvIGNhcnJ5IHRoZSBvZmZsb2FkIG1hcmtlcg0Kd2hpY2gg
-Y29uZmxpY3RzIHdpdGggdGhlIFRDIG9mZmxvYWQncyB1c2FnZSBvZiBmbG93X3RhZyB0byBjYXJy
-eSB0aGUgVEMNCm1hcmssIGV2ZW4gd2hlbiAwLiBVbmZvcnR1bmF0ZWx5IHRoZXJlJ3Mgbm8gcGFy
-dGlhbCB3cml0ZSB0byBmbG93X3RhZywNCm9ubHkgYSBmdWxsIHdyaXRlLCBzbyBsYXN0IHN0ZWVy
-aW5nIHJ1bGUgd2hpY2ggc2V0cyBpdCB3aW5zLiBGb3IgdGhhdA0KcmVhc29uLCBUQyBhbmQgYWNj
-ZWwgcHJvdG9jb2xzIGNhbm5vdCBjb2V4aXN0IGluIHRoZSBOSUNfUlggZG9tYWluLg0KDQpCdXQg
-aWYgeW91IGxvb2sgY2xvc2VseSwgaW4gc3dpdGNoZGV2IG1vZGUsIHRoZSBmbG93X3RhZyBpc24n
-dCBzZXQgYnkNCklQc2VjICh0aGVyZSdzIGEgcnggIT0gaXBzZWMtPnJ4X2VzdyBpbiBwYXRjaCA2
-IG9mIHRoaXMgc2VyaWVzKSwNCnRoZXJlJ3Mgbm8gUFNQIG5vciBNQUNzZWMgaW4gc3dpdGNoZGV2
-IG1vZGUsIHNvIHRoZSBvcmlnaW5hbA0KcmVzdHJpY3Rpb24gY291bGQgYmUgcmVsYXhlZCB0byBh
-bGxvdyBJUHNlYyBhbmQgVEMgdG8gY29leGlzdCBpbiB0aGUNCkZEQiBkb21haW4uDQoNCkJ1dCB0
-aGF0IGlzIGEgc2VwYXJhdGUgY2hhbmdlLiBZb3UgYXJlIHdlbGNvbWUgdG8gc3VibWl0IHRob3Nl
-IHBhdGNoZXMNCmlmIHlvdSB3YW50LCBJIGNhbiBoZWxwIHJldmlld2luZyB0aGVtLiBCdXQgcGxl
-YXNlIGRvbid0IG1ha2UgcnVsZQ0KYmVoYXZpb3IgY29uZGl0aW9uYWwgZnJvbSBza2lwX3N3IC0g
-dHJlYXQgdGhhdCBhcyBhbiBvcHRpbWl6YXRpb24sIG5vdA0KYXMgYSBjb25kaXRpb24gZm9yIGNo
-YW5naW5nIGJlaGF2aW9yLg0KDQpDb3NtaW4uDQoNCj4gQ291bGQgYSBza2lwX3N3IEZEQiBydWxl
-IG9uIHRoZSB1cGxpbmsgcmVwcmVzZW50b3IgYmUgYWNjZXB0ZWQgbmV4dA0KPiB0byANCj4gcGFj
-a2V0IG9mZmxvYWQgU0EgPw0KPiANCj4gKDEpIFRoZSBvcmRlciBtYXRjaGVzIHNvZnR3YXJlLiBU
-aGUgRkRCIHJ1bnMgSVBzZWMgUlggYmVmb3JlIFRDLiBXaXRoDQo+IHBhY2tldCBvZmZsb2FkIGEg
-c29mdHdhcmUgZmlsdGVyIG9uIHRoZSB1cGxpbmsgcmVwcmVzZW50b3IgYWxzbyBzZWUNCj4gdGhl
-IA0KPiBkZWNyeXB0ZWQgcGFja2V0Lg0KPiANCj4gKDIpIHNraXBfc3cgaW5zdGFsbHMgdGhlIHJ1
-bGUgaW4gaGFyZHdhcmUgb25seSAoZXhwbGljaXQgc2V0dGluZykNCj4gDQo+ICgzKSBWRiByZXBy
-ZXNlbnRvciBhbmQgdHVubmVsIGRldmljZSBydWxlcyBhcmUgYWxyZWFkeSBhY2NlcHRlZCBpbg0K
-PiB0aGF0IA0KPiBGREIgb25jZSB0aGUgU0EgYXJlIGluc3RhbGxlZC4NCj4gDQo+IEkgY2FuIHNl
-bmQgcGF0Y2hlcyBydW5uaW5nIGhlcmUgZm9yIGl0Lg0KPiANCj4gLS0gQWxleGFuZHJlDQoNCg==
+From: Roberto Sassu <roberto.sassu@huawei.com>
+
+Allow kernel modules to register/deregister new digest list parsers,
+respectively through digest_cache_register_parser() and
+digest_cache_unregister_parser().
+
+Those functions pass the new digest_list_parser structure holding the
+linked list pointers, the parser name and a parsing function with the new
+type parser_func.
+
+Introduce digest_cache_parse_digest_list(), which determines the desired
+parser from the file name, looks up the parser among the registered ones
+with lookup_get_parser() (with retry, after trying to load it from a kernel
+module), calls the parser-specific function along with the digest list data
+read by the kernel, and finally releases the kernel module reference with
+put_parser().
+
+Parsers must only process the digest list data passed by the Integrity
+Digest Cache, and must not access the filesystem (e.g. by calling
+kernel_read_file()).
+
+The expected digest list file name format is:
+
+[<seq num>-]<digest list format>-<digest list name>
+
+<seq num>- is an optional prefix to impose in which order digest lists in
+a directory should be parsed.
+
+Introduce load_parser() to allow a process with CAP_SYS_MODULE to find and
+load a kernel module containing a parser for the requested digest list
+format (compressed kernel modules are supported). Kernel modules are
+searched in /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers in
+the init mount namespace, and the files must be regular files.
+load_parser() tries both the file name with the compress suffix, and
+without if the file is not found.
+
+load_parser() calls ksys_finit_module() to load a kernel module directly
+from the kernel. request_module() cannot be used at this point, since the
+reference digests of modprobe and the linked libraries (required for IMA
+appraisal) might not be yet available, resulting in modprobe execution
+being denied.
+
+When load_parser() opens the kernel module, recursion into the Integrity
+Digest Cache is avoided by opening the file descriptor with the
+digest_cache_cred credentials obtained at initialization time.
+
+If the process does not have CAP_SYS_MODULE, the digest cache creation
+fails with the transient error -EAGAIN, so that creation can be attempted
+again with a process with enough privileges.
+
+Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+---
+ fs/digest_cache/Kconfig      |   7 +-
+ fs/digest_cache/Makefile     |   2 +-
+ fs/digest_cache/internal.h   |   4 +
+ fs/digest_cache/parsers.c    | 308 +++++++++++++++++++++++++++++++++++
+ include/linux/digest_cache.h |  42 +++++
+ 5 files changed, 361 insertions(+), 2 deletions(-)
+ create mode 100644 fs/digest_cache/parsers.c
+
+diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+index 0bb3611cf220..61571afd9939 100644
+--- a/fs/digest_cache/Kconfig
++++ b/fs/digest_cache/Kconfig
+@@ -2,6 +2,7 @@
+ config INTEGRITY_DIGEST_CACHE
+ 	bool "Integrity Digest Cache"
+ 	select FSNOTIFY
++	select MODULE_DECOMPRESS if MODULE_COMPRESS
+ 	help
+ 	  This option enables a new component able to maintain a per inode cache
+ 	  of reference digests extracted from digest list files. It allows its
+@@ -10,7 +11,11 @@ config INTEGRITY_DIGEST_CACHE
+ 
+ 	  Digests can be extracted from supported data formats (e.g. a
+ 	  TLV-based format). Support for more formats can be added through
+-	  third-party kernel modules.
++	  third-party kernel modules, named <format>.ko and installed in
++	  /lib/modules/<kernel ver>/kernel/fs/digest_cache/parsers, either
++	  compressed with the configured algorithm, or uncompressed
++	  (e.g. make M=<dir> INSTALL_MOD_DIR=kernel/fs/digest_cache/parsers
++	  modules_install).
+ 
+ config DIGEST_CACHE_DEFAULT_PATH
+ 	string "Default path of the digest lists"
+diff --git a/fs/digest_cache/Makefile b/fs/digest_cache/Makefile
+index 77c2015dd47e..86dcb472fd97 100644
+--- a/fs/digest_cache/Makefile
++++ b/fs/digest_cache/Makefile
+@@ -4,4 +4,4 @@
+ 
+ obj-$(CONFIG_INTEGRITY_DIGEST_CACHE) += digest_cache.o
+ 
+-digest_cache-y := main.o new.o sysfs.o htable.o
++digest_cache-y := main.o new.o sysfs.o htable.o parsers.o
+diff --git a/fs/digest_cache/internal.h b/fs/digest_cache/internal.h
+index 89a241e88b6d..dbbf05677e2c 100644
+--- a/fs/digest_cache/internal.h
++++ b/fs/digest_cache/internal.h
+@@ -200,4 +200,8 @@ int __init digest_cache_sysfs_init(void);
+ /* htable.c */
+ void digest_cache_htable_free(struct digest_cache *digest_cache);
+ 
++/* parsers.c */
++int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
++				   const u8 *data, size_t data_len);
++
+ #endif /* _DIGEST_CACHE_INTERNAL_H */
+diff --git a/fs/digest_cache/parsers.c b/fs/digest_cache/parsers.c
+new file mode 100644
+index 000000000000..1726f447e794
+--- /dev/null
++++ b/fs/digest_cache/parsers.c
+@@ -0,0 +1,308 @@
++// SPDX-License-Identifier: GPL-2.0 OR MIT
++/*
++ * Copyright (C) 2024-2026 Huawei Technologies Duesseldorf GmbH
++ *
++ * Author: Roberto Sassu <roberto.sassu@huawei.com>
++ *
++ * Implement the code to register digest list parsers.
++ */
++
++#define pr_fmt(fmt) "digest_cache: "fmt
++#include <linux/namei.h>
++#include <uapi/linux/module.h>
++#include <linux/capability.h>
++#include <linux/user_namespace.h>
++#include <linux/syscalls.h>
++#include <linux/vmalloc.h>
++#include <linux/fs_struct.h>
++#include <linux/init_task.h>
++#include <generated/utsrelease.h>
++
++#include "internal.h"
++
++#define PARSERS_DIR \
++	"/lib/modules/" UTS_RELEASE "/kernel/fs/digest_cache/parsers"
++
++static DEFINE_RWLOCK(parsers_rwlock);
++static LIST_HEAD(parsers);
++
++/**
++ * load_parser - Load kernel module containing a parser
++ * @name: Name of the parser to load
++ * @name_len: Length of @name
++ *
++ * This function opens a kernel module file in
++ * /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers (tries both
++ * with the compress suffix and without), and executes ksys_finit_module() to
++ * load the kernel module. After kernel module initialization, the parser
++ * should be found in the linked list of parsers.
++ *
++ * Return: Zero if kernel module is loaded, a negative value otherwise.
++ */
++static int load_parser(const char *name, size_t name_len)
++{
++	const char *compress_suffix = "";
++	char *parser_path;
++	struct file *file;
++	struct path path;
++	int ret = 0, flags = 0;
++
++	/* Must be kept in sync with kernel/module/Kconfig. */
++	if (IS_ENABLED(CONFIG_MODULE_COMPRESS_GZIP))
++		compress_suffix = ".gz";
++	else if (IS_ENABLED(CONFIG_MODULE_COMPRESS_XZ))
++		compress_suffix = ".xz";
++	else if (IS_ENABLED(CONFIG_MODULE_COMPRESS_ZSTD))
++		compress_suffix = ".zst";
++
++	if (strlen(compress_suffix))
++		flags |= MODULE_INIT_COMPRESSED_FILE;
++
++	parser_path = kasprintf(GFP_KERNEL, "%s/%.*s.ko%s", PARSERS_DIR,
++				(int)name_len, name, compress_suffix);
++	if (!parser_path)
++		return -ENOMEM;
++
++	scoped_with_init_fs()
++		ret = kern_path(parser_path, 0, &path);
++	if (ret == -ENOENT && flags) {
++		parser_path[strlen(parser_path) -
++			    strlen(compress_suffix)] = '\0';
++		scoped_with_init_fs()
++			ret = kern_path(parser_path, 0, &path);
++		if (!ret)
++			flags &= ~MODULE_INIT_COMPRESSED_FILE;
++	}
++
++	if (ret < 0) {
++		pr_debug("Cannot access %s\n", parser_path);
++		goto out;
++	}
++
++	if (!S_ISREG(d_backing_inode(path.dentry)->i_mode)) {
++		ret = -EINVAL;
++		goto out_path;
++	}
++
++	/* No recursion, digest_cache_get() rejects fds opened by us. */
++	file = kernel_file_open(&path, O_RDONLY, digest_cache_cred);
++	if (IS_ERR(file)) {
++		pr_debug("Cannot open %s\n", parser_path);
++		ret = PTR_ERR(file);
++		goto out_path;
++	}
++
++	ret = ksys_finit_module(file, "", flags);
++	if (ret < 0)
++		pr_debug("Cannot load module %s\n", parser_path);
++
++	fput(file);
++out_path:
++	path_put(&path);
++out:
++	kfree(parser_path);
++	return ret;
++}
++
++/**
++ * lookup_get_parser - Lookup and get parser among registered ones
++ * @name: Name of the parser to search
++ * @name_len: Length of @name
++ *
++ * This function searches a parser among the registered ones, and returns it
++ * to the caller, after incrementing the kernel module reference count.
++ *
++ * Must be called with parsers_rwlock held for reading.
++ *
++ * Return: A parser structure if parser is found and available, NULL otherwise.
++ */
++static struct digest_list_parser *lookup_get_parser(const char *name,
++						    size_t name_len)
++{
++	struct digest_list_parser *entry, *found = NULL;
++
++	list_for_each_entry(entry, &parsers, list) {
++		if (name_len == strlen(entry->name) &&
++		    !strncmp(entry->name, name, name_len) &&
++		    try_module_get(entry->owner)) {
++			found = entry;
++			break;
++		}
++	}
++
++	return found;
++}
++
++/**
++ * put_parser - Put parser
++ * @parser: Parser to put
++ *
++ * This function decreases the kernel module reference count.
++ */
++static void put_parser(struct digest_list_parser *parser)
++{
++	module_put(parser->owner);
++}
++
++/**
++ * digest_cache_parse_digest_list - Parse a digest list
++ * @digest_cache: Digest cache
++ * @data: Data to parse
++ * @data_len: Length of @data
++ *
++ * This function selects a parser for a digest list depending on its file name,
++ * and calls the appropriate parsing function. It expects the file name to be
++ * in the format: [<seq num>-]<digest list format>-<digest list name>.
++ * <seq num>- is optional.
++ *
++ * Return: Zero on success, a negative value otherwise.
++ */
++int digest_cache_parse_digest_list(struct digest_cache *digest_cache,
++				   const u8 *data, size_t data_len)
++{
++	char *filename, *format, *next_sep;
++	struct digest_list_parser *parser;
++	char *path_str = digest_cache->path_str;
++	size_t format_len;
++	bool retried = false, mod_capable = false;
++	int ret = -EINVAL;
++
++	filename = strrchr(path_str, '/');
++	if (!filename)
++		return ret;
++
++	/*
++	 * Since no digest list parser name starts with a digit (forbidden),
++	 * this is a reliable way to detect if <seq num> has been prepended to
++	 * the digest list file name.
++	 */
++	for (format = ++filename; *format >= '0' && *format <= '9'; format++)
++		;
++
++	if (format != filename) {
++		if (*format != '-')
++			return ret;
++
++		format++;
++	}
++
++	next_sep = strchr(format, '-');
++	if (!next_sep)
++		return ret;
++
++	format_len = next_sep - format;
++	if (!format_len) {
++		pr_debug("Format length must be greater than zero\n");
++		return ret;
++	}
++
++	pr_debug("Parsing %s, format: %.*s, size: %zd\n", path_str,
++		 (int)format_len, format, data_len);
++retry:
++	read_lock(&parsers_rwlock);
++	parser = lookup_get_parser(format, format_len);
++	read_unlock(&parsers_rwlock);
++
++	if (!parser && !retried) {
++		mod_capable = ns_capable_noaudit(&init_user_ns, CAP_SYS_MODULE);
++		if (mod_capable) {
++			ret = load_parser(format, format_len);
++			if (ret < 0 && ret != -EEXIST)
++				return ret;
++
++			retried = true;
++			goto retry;
++		}
++	}
++
++	if (!parser) {
++		pr_debug("Digest list parser %.*s not found%s\n",
++			 (int)format_len, format,
++			 mod_capable ? "" : " (cannot load module)");
++		return mod_capable ? -ENOENT : -EAGAIN;
++	}
++
++	ret = parser->func(digest_cache, data, data_len);
++	put_parser(parser);
++
++	return ret;
++}
++
++/**
++ * digest_cache_parser_name_valid - Check if the parser name is valid
++ * @name: Parser name
++ * @name_len: Length of @name
++ *
++ * This function checks if the passed parser name is valid.
++ *
++ * Return: True if the passed parser name is valid, false otherwise.
++ */
++static bool digest_cache_parser_name_valid(const char *name,
++					   unsigned int name_len)
++{
++	if ((name[0] >= '0' && name[0] <= '9') || strchr(name, '-')) {
++		pr_debug("Digest list parser name \'%s\' cannot start with a digit and cannot contain '-'\n",
++			 name);
++		return false;
++	}
++
++	if (name_len >= PARSER_MAX_NAME_LENGTH) {
++		pr_debug("Parser name \'%s\' too long, current: %u, max: %d\n",
++			 name, name_len, PARSER_MAX_NAME_LENGTH);
++		return false;
++	}
++
++	return true;
++}
++
++/**
++ * digest_cache_register_parser - Register new parser
++ * @parser: Parser structure to register
++ *
++ * This function searches the parser name among the registered ones and, if not
++ * found, appends the parser to the linked list of parsers.
++ *
++ * Return: Zero on success, a negative value otherwise.
++ */
++int digest_cache_register_parser(struct digest_list_parser *parser)
++{
++	unsigned int name_len = strlen(parser->name);
++	struct digest_list_parser *p;
++	int ret = 0;
++
++	if (!digest_cache_parser_name_valid(parser->name, name_len))
++		return -EINVAL;
++
++	write_lock(&parsers_rwlock);
++	p = lookup_get_parser(parser->name, name_len);
++	if (p) {
++		put_parser(p);
++		ret = -EEXIST;
++		goto out;
++	}
++
++	list_add_tail(&parser->list, &parsers);
++out:
++	pr_debug("Digest list parser \'%s\' %s registered\n", parser->name,
++		 (ret < 0) ? "cannot be" : "successfully");
++	write_unlock(&parsers_rwlock);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(digest_cache_register_parser);
++
++/**
++ * digest_cache_unregister_parser - Unregister parser
++ * @parser: Parser structure to unregister
++ *
++ * This function removes the passed parser from the linked list of parsers.
++ */
++void digest_cache_unregister_parser(struct digest_list_parser *parser)
++{
++	write_lock(&parsers_rwlock);
++	list_del(&parser->list);
++	write_unlock(&parsers_rwlock);
++
++	pr_debug("Digest list parser \'%s\' successfully unregistered\n",
++		 parser->name);
++}
++EXPORT_SYMBOL_GPL(digest_cache_unregister_parser);
+diff --git a/include/linux/digest_cache.h b/include/linux/digest_cache.h
+index 9d6faf3199e7..cd5c1dc9f26b 100644
+--- a/include/linux/digest_cache.h
++++ b/include/linux/digest_cache.h
+@@ -13,6 +13,8 @@
+ #include <linux/fs.h>
+ #include <crypto/hash_info.h>
+ 
++#define PARSER_MAX_NAME_LENGTH 64
++
+ struct digest_cache;
+ 
+ /**
+@@ -29,6 +31,33 @@ enum digest_cache_types {
+ 	DIGEST_CACHE_TYPE__LAST
+ };
+ 
++/**
++ * typedef parser_func - Function to parse digest lists
++ * @digest_cache: Digest cache digests are added to
++ * @data: Digest list data
++ * @data_len: Length of @data
++ *
++ * Define a function type to parse digest lists.
++ */
++typedef int (*parser_func)(struct digest_cache *digest_cache, const u8 *data,
++			   size_t data_len);
++
++/**
++ * struct digest_list_parser - Structure to parse digest lists
++ * @list: Linked list
++ * @owner: Kernel module owning the parser
++ * @name: Parser name (must match the format in the digest list file name)
++ * @func: Function pointer for parsing
++ *
++ * This structure stores a function pointer to parse a digest list.
++ */
++struct digest_list_parser {
++	struct list_head list;
++	struct module *owner;
++	const char *name;
++	parser_func func;
++};
++
+ #ifdef CONFIG_INTEGRITY_DIGEST_CACHE
+ /* Debug API */
+ struct digest_cache *digest_cache_get(struct file *file_user);
+@@ -56,6 +85,8 @@ digest_cache_htable_lookup(struct file *file_user,
+ 			   struct digest_cache *digest_cache,
+ 			   const u8 *digest, enum hash_algo algo,
+ 			   enum digest_cache_types type);
++int digest_cache_register_parser(struct digest_list_parser *parser);
++void digest_cache_unregister_parser(struct digest_list_parser *parser);
+ 
+ #else
+ 
+@@ -113,5 +144,16 @@ digest_cache_htable_lookup(struct file *file_user,
+ 	return NULL;
+ }
+ 
++static inline int
++digest_cache_register_parser(struct digest_list_parser *parser)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline void
++digest_cache_unregister_parser(struct digest_list_parser *parser)
++{
++}
++
+ #endif /* CONFIG_INTEGRITY_DIGEST_CACHE */
+ #endif /* _LINUX_DIGEST_CACHE_H */
+-- 
+2.43.0
+
