@@ -1,45 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620699;
-	b=W1CWbfwU0x2EhetTUPfL3cGiFVHSlkLS+eZA5mW8iyy/zXeoqMhgF6kOGfi6LpP0HFi0
-	 BqHXN4K5BKb6ydoyuPLtAFhVLeWemvmsyMqT7FTYaGgSLKZvEqDVSYqnRyN3CZ0RaNgsr
-	 Ignhpesu92tTllrYvAKsl2wvxhhHj1Yy36xuF7R2lImKcekmSVjhtDY8GaLn2afqQ7D9Z
-	 9wHKUnPixFc6vAeBBt4LgOLCwNAZR8YonwJBJiCNXt+gsA1GRVp/dpJKkXDvjOE5yhXgj
-	 ukNTYLVhgPa+1uLpqQi0Df/D1eYRl+2LaLhoJ4Rw3QHboXaeYpF0pFFvsmSqYO17P+g==
+	t=1796620703;
+	b=LWrkuenwzJebDj0RkiXEtcAsiBgnyhP5Q9UT4G3bqeWodAF2fdP8DHlOn4IZAJ8QWPXi
+	 gS0QfaJ6k9YK8ZIGTCwlYtJbhfdC55d/ljC2vz/p/diBxZ6rmVcK+Wpp87uFpHcQ6R+Y1
+	 jdiewLiCMXY+tkTVpfho2AI8ili3nWtzvMn9tg3SqlIBCFFx/ixogXc2ViFJg129lSOND
+	 E47CSAfu7v+FcZ/G2EdO+q3xYqxBJ+NteeWUMyk+poIeGY7T1l7JW8AAJl3hHzdCUpm9k
+	 n/SAm6Ha1T0a1DQOkc3LHDYKhRZyCnvif5zbNbc8Uyc/xQNuoDhXbjnNo7EiDuLvlgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620699;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=86Uf17xh+ctEVc5/TOdB6o6EHem3O6ADMaiZ0C/Im0Y=;
-	b=p18GZwyUPWpoz55GenuQdFos4TW+/TM314WHYnDt27Rmp/cfyv3b8wKvw9S0Z/Qwc0dF
-	 eSlDQKe6Gu6kmqJEK1dWqgZSRhsThI9dtQ7hSmx8ADj9tkqK/FmShq9bRGABuT+ufkBow
-	 qsLgXiLhsD057D+FdmrZtXziGtV5mrAmj8VU3e/l22blD7zCN+X7ybgfhjjJvHdRCT7Wh
-	 or1tQzfB/qpn/HMC7YiRl+yTlwkFd7qxs5cPbm3Fh9HnteGL6eOtjnhdpdfPQs8BjK5vK
-	 iu827LzbU5NZF5pv58abvqJcLJzrsfddMeeW0feN2tupPkBBLOSVFWip4OczwinsDOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620703;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Afqdk1axBV6XYH+cU6eHWGtvkvJ3DiKP/bRiVvPYgsY=;
+	b=fNp6I41rUdZDgiltljsdseWWZUO5+Gv9FzcRlJewXK/rPunxpWRXd+vl3odKHQxLwD+L
+	 rhYKtSEnXl7SNJGtLQZwkfb8WPuazPeO3i1sqoStqjpxyIMGkuNAM5m4DSF9SRlKp0vF2
+	 RvQJXLEbVQrBEpYugI+i9kvEMfgCFKan1MZC/LiXugpbpJNJMrdhKtkn8n8Hh4AYG/QFz
+	 n7p8JQnt/4qjU7kd0CZOthaQmtxAQH0g+mK813BSLfdqHD1GOPR93eKsAZCTyMrV3BdMJ
+	 HPtOuqkcU8gnh7de1XFL0bG9wnIRK6O5/gELrqIPRL0gedEmMokhcmRnWUEThghuGgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoXOf8qC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c23ko0Ev;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eb84842O;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB13606A337;
-	Mon,  7 Dec 2026 05:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C452D606A68D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:18:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C452D606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoXOf8qC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BE9B1F00936;
-	Mon,  7 Dec 2026 05:18:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620699;
-	bh=86Uf17xh+ctEVc5/TOdB6o6EHem3O6ADMaiZ0C/Im0Y=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=LoXOf8qC7knGRs6Sf464khOIZHGQOKzePP41Tmqgz0yh+yaLbrkyc6EyfY4z1JxvU
-	 U5cNOuxICGtFPC57KSuUHm0Zqwyv31Fgcro98FMQQvt1fn6sT5/JGM6kyiiQdSRqKO
-	 drQeJlWyQ5nCLSsUVFJO+YLh87HjYcYhNig7ps6WoAl1iqE44VRzHzMQMXIxy5/Ian
-	 +ajQgGi56vrGs8lga/FSvQGdJHFGDauKLx62Q07KswcwR8NHf75x+ORL6L6EXDYzEw
-	 2NK3FHi+v5VWYCub5sG9LYcAn5PUwco12abumL+yX0OkWgrPJkDuwf1te2PDMBqfy0
-	 jeKePSoClUuFA==
-Content-Type: multipart/mixed; boundary="===============0459904714036010888=="
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c23ko0Ev;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eb84842O
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746EI1546183
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 05:18:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Afqdk1axBV6XYH+cU6eHWGtvkvJ3DiKP/bRiVvPYgsY=; b=c23ko0Ev6+77g7vu
+	Xn4y2U6RjqIPlbdBldN+aJtlsu32V1xVNeIjEjAC8f6a5+Zi12h7QmRQKyH0MmFC
+	P3FD6tqpd5cNMtLsxAQIYT+tLepvrauHdsvC8/W/LRaxbmLiE3YxCKu1urCA5R5f
+	uYBGNNjpiYXEYsAXqBrypXSSJVaMZRQ6lPKL223mpN07PqiI3oOCLaposjLMw6Dc
+	/7T/OFDxd526fj0s+w/AH9FsfbFZEAieyzGquMavFd5yX5LsuoYciZHBcwPIf3pr
+	Zpj2TE46yfaZA/ptSl4ilO+M/vSLEp+65rM9L6yw6oRIrtPZtj4Bi+GpfwsvKGwW
+	/I5Bnw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvwn9d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:18:21 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so2041059a91.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 21:18:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796620701; x=1797225501; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Afqdk1axBV6XYH+cU6eHWGtvkvJ3DiKP/bRiVvPYgsY=;
+        b=eb84842Ooks61nn7ASniLefM3qlmtzocap3Du2KfjhD3afUsb2Y5KIRTf6MQtlFFCE
+         y4m1m1zgOlty/ldPxXM05osqxiyJKTurkqeDIdKS84Ui8Ebkz/+0Jb98W9iaygH5kU39
+         8taf1Z+dPkDr7MfuQbuP2fqFBWZoHRAmci/nu1XfVq7DDxwF5uosM25aM2c+At++Wqeq
+         QEzCbsE68rtyAtiVLCpJaSiY6UdXOAFiy6qAj2GEVXf5tR58Ir9abankujW0sjuo5pvn
+         HokReicsnHNnZYaEcinCjADjE9XriOeWiwHtCDUajG9vZ7qQkmGPnHZ/OBaH06ZkGZ3a
+         d79g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796620701; x=1797225501;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Afqdk1axBV6XYH+cU6eHWGtvkvJ3DiKP/bRiVvPYgsY=;
+        b=WWdwA7MC7ezSQTzRIjbg08VIDWDbMfyQV8LtvP7KeJ6CSftgHcIFEVRIgpHPll1pYw
+         bcJu0LKzJY2eDtyKwWg58pRPPUMBo0LsYUhwpPLeqwpFeKDmJZlYRUtdTDT/hMCC5mRs
+         JJHtbZJ0VqjE67cVwvrKalocRsOGVMSSbHYJpqQQ2iVENGhMTMnAVKMV6mSKPbPKXRXP
+         NRZ/7RXRol1pZ9bPzf4mSmHoLYbgLDy2qVAi6Cp5REcu1G/jjYSTFlubptUTg0Ub9/p4
+         ZVt2Xr6SbCb4gZF9vE6gM1qO831v6gPKu6NdOJ6+7eEyCt+6pwAA3lQL8ywzmJEsGBFF
+         COVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgwR5O8bwMHK8I3g11CHHGHgHp7t9OmN/Js5TZ4w6/NpssJoV7daNep+0BJRIxQyYMLnnVonfQqNi0ugM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyDNnqpC8y1a4Y0tobzdoq4NCKoBdMsd4b+7lBVqeJP66Ffpvh
+	KJ+U38if+tejJGd7ikzdSNCQmhhCv4cTnkFWfieIkFJ4LoJ1T8zooZSWA0jTfx4cXvO0gbQIOkk
+	4eYAD2p4PAH2DkxBSJvUJvu9kUSk+8eyZiWZUuU3VJ4c/xAhu14u3CzQQu0twRYsAH04=
+X-Gm-Gg: AZFdTZdh+Vs/c8VM8su/ZBXn+DmmIp+kkpu9rui+Br613FOUXl4lkzxFvRc2duASqkU
+	ucTnHj6Qq1nj7NlsIpyhFjQuQuzQRprOuSDocdJW7eZfs2H7RWbEKSWqKGjQvxG0OZ6v3Uk9pOz
+	MFCV5FFuk/EeJ0oS17zg64fRvkwbGmCUDAMHEJ0X0dfZwzO5W+evioJYDFRh5DxcSOcr9W5zGd6
+	jMLnjyfvKK8HmlYBSS3DumCM5Mpr8j9/RWgk5wQPXnQhMacJ9xoFNS7jfPEK+GW7ml3vK7EzDXh
+	lBb1y7rvATxH06QqKf5YNGFTkfFzoC3cZ4yLwOpYdlZmkmZ+CMpaARHsYSPdEv5/E0vHEaKBk5d
+	UjEwgBy0HZryOACVsuBo9ZhjTb9LygapBMiwfTobPZiOu2UK76N4D7+msP2Iexm/TM49jUFs1b+
+	1D3h/2
+X-Received: by 2002:a17:90b:39b0:b0:3b4:fea3:180 with SMTP id 98e67ed59e1d1-3b5e06004bbmr8452597a91.11.1796620700594;
+        Sun, 06 Dec 2026 21:18:20 -0800 (PST)
+X-Received: by 2002:a17:90b:39b0:b0:3b4:fea3:180 with SMTP id 98e67ed59e1d1-3b5e06004bbmr8452576a91.11.1796620700138;
+        Sun, 06 Dec 2026 21:18:20 -0800 (PST)
+Received: from [10.206.101.98] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660719esm6688004a91.1.2026.12.06.21.18.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:18:19 -0800 (PST)
+Message-ID: <0b0f0c01-4436-44c1-b0cb-bb6a93ce76c9@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 10:48:14 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,121 +116,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <714c82d75771305167df71ec145d04c0aa7b6e6cbbe2b76f30882e9325bfb04a@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-23-jarkko@kernel.org>
-References: <20261207044042.3902629-23-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 22/29] fs: Support FSCONFIG_SET_RUNFD in fsconfig()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:18:12 +0000 (UTC)
-
---===============0459904714036010888==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux
+ for DP alt mode
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
+ <8105d2d6-df33-4e93-b882-2b6ce210d678@kernel.org>
+Content-Language: en-US
+From: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+In-Reply-To: <8105d2d6-df33-4e93-b882-2b6ce210d678@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-
-> fs: Support FSCONFIG_SET_RUNFD in fsconfig()
-
-TL;DR:
-- Possible wrong behaviour: run-bound ramfs/tmpfs root may be owned by an
-  unmapped id, so root of the run can't use it
-- devpts uid/gid mapping check affects all contexts, undocumented
-
-> diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-> --- a/fs/devpts/inode.c
-> +++ b/fs/devpts/inode.c
-
-[ ... ]
-
-> @@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
->  
->  	switch (opt) {
->  	case Opt_uid:
-> +		if (!kuid_has_mapping(fc->user_ns, result.uid))
-> +			return invalf(fc, "Invalid uid");
->  		opts->uid = result.uid;
->  		opts->setuid = 1;
->  		break;
->  	case Opt_gid:
-> +		if (!kgid_has_mapping(fc->user_ns, result.gid))
-> +			return invalf(fc, "Invalid gid");
->  		opts->gid = result.gid;
->  		opts->setgid = 1;
->  		break;
-
-This isn't a bug, but this mapping check applies to every devpts context,
-not only run-bound ones, and the commit message only mentions the
-run-specific devpts changes (pty_reserve and ptmx ownership).
-
-fs_param_is_uid() maps the value through the parsing task's namespace:
-
-    uid = make_kuid(current_user_ns(), result->uint_32);
-
-while the new check tests that kuid against fc->user_ns.  These differ
-when the configuring task is not in the context's user namespace, for
-example a remount through mount(2) from an ancestor namespace:
-
-    do_remount()
-      fs_context_for_reconfigure()      /* fc->user_ns = sb->s_user_ns */
-      parse_monolithic_mount_data()
-        ... devpts_parse_param()        /* kuid from current_user_ns() */
-
-If host root remounts a container's devpts (s_user_ns maps 0 -> 100000)
-with "gid=5", this used to succeed through devpts_reconfigure() and now
-fails with -EINVAL "Invalid gid".
-
-shmem_parse_one() already does the same check, so this may be intended.
-Should the changelog mention it, or should it go in a separate patch?
-
-[ ... ]
-
-> diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
-> --- a/fs/ramfs/inode.c
-> +++ b/fs/ramfs/inode.c
-> @@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
->  	.init_fs_context = ramfs_init_fs_context,
->  	.parameters	= ramfs_fs_parameters,
->  	.kill_sb	= ramfs_kill_sb,
-> -	.fs_flags	= FS_USERNS_MOUNT,
-> +	.fs_flags	= FS_USERNS_MOUNT | FS_RUNFD_MOUNT,
->  };
-
-Can the root directory of a run-bound ramfs end up owned by an id that is
-unmapped in the run?
-
-ramfs_fill_super() calls ramfs_get_inode(sb, NULL, S_IFDIR | mode, 0), which
-uses inode_init_owner(&nop_mnt_idmap, ...), so i_uid/i_gid come from
-current_fsuid()/current_fsgid() of whoever runs FSCONFIG_CMD_CREATE, i.e.
-the external manager.  The default mode is RAMFS_DEFAULT_MODE (0755), and
-ramfs_parse_param() accepts only mode=, so uid=/gid= cannot change it.
-
-The commit message says the manager's fsuid may be unmapped in the run, and
-mknod_ptmx() handles that for devpts by switching to make_kuid(sb->s_user_ns, 0)
-when fc->run_bound is set.  For ramfs there is no equivalent.  If the manager
-is host root with a 0->100000 mapping in the run, or an unprivileged manager
-whose subuid map omits its own uid, the root directory appears in the run as
-overflowuid:overflowgid with mode 0755.
-
-Root of the run then cannot create entries in it, since generic_permission()
-falls back to capable_wrt_inode_uidgid(CAP_DAC_OVERRIDE) and
-privileged_wrt_inode_uidgid() fails for an unmapped inode uid/gid.  It also
-cannot chown() or chmod() the directory.
-
-With CONFIG_SHMEM tmpfs the same thing happens, since shmem_init_fs_context()
-sets ctx->uid = current_fsuid() and fsconfig_set_run() re-runs it as the
-manager, although the 1777 default mode and the uid=/gid= options make it
-less severe there.
-
-Should the run-bound case for ramfs/tmpfs also default the root owner to
-root of the run when it is mapped, as devpts now does for ptmx?  If not,
-should the limitation be documented?
+X-Proofpoint-GUID: I1-qcq-BivmPnfFvjYkImGPl04SgU5t0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX0+u+PGp19O4U
+ CipRwPonxABdKXMLtlbXR3eZkYCIUhAUAmOpPEUY11qTzabjwzGElWpVLNaA951eKNrqk0nxbO0
+ ULalC9fp3dDsFw1t9TjT20hpB3IKpnVFDVCXLLJFzeV5tT0H8FIHs9mPkeEKhLSKbROVNyYT3cj
+ SUDpryxZL87CCtiHZbCvHWKnayzrDxvlw4qoVm/FBb9hqVGMLK1cLvV8N3bB8NDVn8b4vEJi52p
+ NfIutnGBkMXaVohNH2G4F0p7jvQRtz3YAQw16iW6UWrIIOQrD9cSja3a2MnWg8J/FJsdJpMfRuF
+ eLfVq5q5WW2OCEDozV0Hm37A0USQKRUj/zZBipEuHHUl6dL/WIJ6/YBrBWVtnbTXzm+goaD5581
+ DeRQ2Kfgt9kurFufLcegNBjhubfm04Pc1DmnXGr4f6BmCJXmK4nXDIArEjYlkdT7FnQtZMljNoi
+ XVPOQ76CA+wpRyFVvpQ==
+X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b16419d cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=tXzYU7Qj_R8c76flJmIA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-ORIG-GUID: I1-qcq-BivmPnfFvjYkImGPl04SgU5t0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfXwkoimhPV5P7Q
+ yXSnvTz75WtvpP2TQQCHw7IHRKwwQlUY7zS8/hfxaJS8nEN8PUxphpgYTbtD2CVUjati6aTAtH7
+ /Y/POj5XXlbK7LYdtN1kRvmkDyrHdVw=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070011
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+On 05-12-2026 08:36 pm, Krzysztof Kozlowski wrote:
+> On 12/11/2026 11:18, Balaji Kalkonda wrote:
+>> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
+>> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
+>> it. Without a physical path for AUX, every DPCD probe times out and
+>> the display never comes up:
+>>
+>>   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
+>>   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
+>>   [drm:msm_dp_bridge_detect [msm]] failed to read caps
+>>   [drm:msm_dp_bridge_detect [msm]] aux not connected
+>>
+>> Add the wcd_usbss typec-mux node on i2c3, along with its supply and
+>> reset line, and wire its SBU endpoint to a new port on the pmic-glink
+>> connector. This gives the AUX/SBU signals a physical path from the
+>> USB-C connector through the mux to the DP PHY.
+>>
+>> Fixes: 193fd5f1aadf ("arm64: dts: qcom: eliza-mtp: Enable DisplayPort on USB")
+>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> v1 which was reviewed DID NOT have a Fixes tag. Why did you add it after
+> review?
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============0459904714036010888==--
+Hi Krzysztof,
+While reviewing eliza-mtp, I noticed that the DisplayPort node was already enabled, so I initially assumed DP support had been fully enabled. However, DP was not functional on hardware, and I observed repeated AUX timeout and "aux not connected" errors.
+
+Further investigation showed that the WCD9390 USB-SS mux node was missing from the DTS. After adding the mux and the required connections, DisplayPort came up successfully. Based on that finding, I submitted this fix upstream.
+
+The Fixes tag was intended to reference the commit that enabled DP over USB-C, but I inadvertently omitted it from v1 and added it in v2.
+
+Hi @jorn,
+If you would prefer not to have the Fixes tag, I can send a v3 with it removed.
+
+Thanks,
+Balaji
+
+>
+> Best regards,
+> Krzysztof
