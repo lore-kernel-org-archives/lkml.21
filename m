@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642410;
-	b=btF1folEvnIjJpTLxKmSdJ9qRkhMrtJ5tMi7LhgNojow5jF3f3VrqhlKdTr0Ux0Frzh1
-	 318ULB4xdAROSX3+KvVlISuaSx9RxHnUjtQ/v/k08aY/5QoaXD30s+m3zFzlBBEjlsUtd
-	 lImDAT7Cy5W7ZWnEa51OabVov32f92uWUlv5OnhEbUgfmA+I4qVAvjd1TCiqZNWDbcEmv
-	 aYa6pUeiiRRVaLm8+yuU7CM3oflZjjImLYKWsFipshOR1sNewzjxOke1T6LQTsUnHWJtb
-	 5K73kJxwOZ7K+1TVrFbtx+SghfL18Bqk7O5x8m+blCLx+8BKqhPgb8DcNsSrofqbo2g==
+	t=1796642416;
+	b=xjjySZKt2qxV+n6rIVoatSxF8P6GPOxk73hwiLr4aQgvXkIUVfVq0mXLQVtYiCwhJ2/k
+	 mrw53oBcbltMRYmM7TOB/qrlGY//lASbbjyG+GLY5+4SF0L9d2xE9JAmrpn2jy3ncY2aF
+	 jCt3X/Oqdo0OijhSNsrrmaUwHVoFeyFl3TVFbvkWBCJMZLaFYkPcF1QQWihsUcOcIGF6/
+	 84gAhbOOEObwQ91+iEoH/LaxRi7viiHe0pRJWXZzJAj9UKoeqk7fducLIMgrtdzxkqdDO
+	 ObcbPlbLiJC2y12vjsXU+rIXm5mGIbhU0flmVty+1C0SwN+aMiA/Sv1jc69E3QVzszQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642410;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=whvXAvnvPk/2bSCW98qDIL5OEE1hQ2k90VrA8fn4W9U=;
-	b=AxDDzF0pWplp/sZVl6c2lM2IRA+xz18Tt+GApVrraFT3xGeSPaa4rdfrCYe4bYzLXgCU
-	 ZNdvPgkpYM9YCT3vnFlgRE12sEL3kkCpFoQ6rXF+5NV01XQQ7EbDRzIm4ECbsrWUyex6j
-	 leaCS8lCZq4dQc31VfKQdRw3CMRzvIr46Pe+6rKdiKF/XyrCzKpcbcrEyO55BdCAq0fI3
-	 TKn/JKYmqhjBmxpxXl1xPtrORZ4FFBCa4mJ/+gH5ja4oOJn35eeZZb/qOj/V+hLUCmqjq
-	 /1VcvZdI18mA3D9gYTrT+DhT0J2bmmX+T0VpZgQBBxPdVoVeYTCTkL7H1+2RIqGFz/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642416;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=uAmE8mi4itkTns6mcOmbaj3ksLt40uivotv8KobUKyY=;
+	b=trC9Jm/Qhef0qm3SuRQb4a8fVJBAFO7bliO8bSuxGLVoEQ+K1M5PCZGvSspmrXydgPQ+
+	 0bckPvDFWLSQg/VTYDx7+hCNjBKXetbqZwAtD49xPBTpit1xETfqVA/GnbZgy7Abwdu+e
+	 c6a5sEmgYPz6kyZz2BsKDZEdUP/S30CePUuYZWDlXEaEdid0pAVth+4/ahWFjakA0DqXK
+	 ArVvs7+Ej0DKFtO7s35djrZ67FNWuuzcmYL382dvLt+w/hEPRyPKq2t/sZwPkAxWpMSmx
+	 FUAPwRoAvFgBF/ieiYnO06X35Gty2Vg2J0DKqLYPjvB7M8yyIxse/Jvc2qlWdqodxNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=thorsis.com;
-	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=dqIGLfbj;
-	arc=none smtp.remote-ip=217.92.40.78
-Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRD7E4GJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB8B606A330;
-	Mon,  7 Dec 2026 11:20:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB8B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFE6606A31F;
+	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=dqIGLfbj
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B79251497BB9;
-	Mon, 07 Dec 2026 12:20:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796642415; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=whvXAvnvPk/2bSCW98qDIL5OEE1hQ2k90VrA8fn4W9U=;
-	b=dqIGLfbjAlPUP7sTnXBKk3dv8uPZO7xoz+vOi3gR3N3UHhlfR6ybIbhRvKyEOGu4ikCWj+
-	5hE0Ikcjeyf6OiaacUp0KjWNJ8l2JjHqfd/V16xbiTxTE+iP7AD11QE9KMsBrH+1/Zpz1g
-	DBf88HshK9YxrlSO/5o4R3UjYLi5aSAM9/aPo2r4qaKSceNUp5wt3BRytDKHj/qTWijk9S
-	qBNtVqYGSluXj9X+hfIxj+yqTOfmHVacU1i/b72YFMCxy5W/y7pF4R3ArI7ufAHefks1D0
-	fRR/bHk2LhqK+LVujzw2h32IMnJ0Fah567XmDiw2bK6YdPXmT8hcV8RFxylV4A==
-From: Alexander Dahl <ada@thorsis.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Ryan Wanner <ryan.wanner@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 13/16] ARM: dts: microchip: sama7g5: Add OTPC clocks
-Date: Mon,  7 Dec 2026 10:15:39 +0100
-Message-ID: <20261207091603.37152-14-ada@thorsis.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
-References: <20261207091603.37152-1-ada@thorsis.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRD7E4GJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AB31F00936;
+	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796642416;
+	bh=uAmE8mi4itkTns6mcOmbaj3ksLt40uivotv8KobUKyY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=HRD7E4GJbCy+uSgx0fHWcVuhDP+K2xaIhXv8iSX9VHipdYQa2kBJrK2j7ldBLjig6
+	 SDgixXMEgqj6Nkm4Tr1vQu3Y9+qRD/GxYrcGPkySR7hRVJ+o8r8HD5JxvtasZ2IxUD
+	 bx9BjI5DFJcwqbhT5PgfA1pDdp9luGOM8zzucldq/3wk9hPXjWTZiiCho5SFdM3DHo
+	 bn+/cZ6aT6vZyfmk0wKZCr8r72c7gNuy60WLT5sN/993fgT1FWPq4bcK0SKnkdJU3t
+	 vvkeiHphqk4A2sWpAERCGhg6cEVzwMkmUFtuDuzZoNTzfhkhctqQuWGLp3H6znHO6Q
+	 eaz33+lmIp/Aw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D13808236;
+	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,54 +54,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Subject: Re: [PATCH net-next v5 0/6] net: stmmac: dwmac-sun8i: Fix the EPHY
+ and
+ MDIO mux ordering
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179664241464.3586378.8310956802309636817.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 11:20:14 +0000
+References: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
+In-Reply-To: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, p.zabel@pengutronix.de,
+ linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-stm32@st-md-mailman.stormreply.com, linux-kernel@vger.kernel.org
 
-These clocks should be enabled, datasheet says:
+Hello:
 
-> The OTPC is clocked through the Power Management Controller (PMC).
-> The user must power on the main RC oscillator and enable the
-> peripheral clock of the OTPC prior to reading or writing the OTP
-> memory.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Earlier discussions suggest, MCK0 must be enabled, too.  MCK0 is parent
-of peripheral otpc_clk, so this is done implicitly.
+On Sat, 28 Nov 2026 17:36:59 +0000 you wrote:
+> Chen-Yu Tsai pointed out that the probe error path and remove() put the
+> EPHY clock and reset before sun8i_dwmac_exit() uses them (patch 1).
+> Sashiko and Maxime Chevallier pointed out that the EPHY lookup and the
+> mux registration run after register_netdev(), and Maxime suggested
+> registering the mux in the MDIO setup (patches 2, 5 and 6). Patch 2
+> replaces "Defer probe when the EPHY clock is not ready" [1]. Patches 3
+> and 4 make the stmmac probe error path, which a mux failure now takes,
+> undo runtime PM and the resets as remove() does. Patch 4 also asserts
+> the resets only after the MDIO bus is gone, so mdio_exit() runs with
+> the MAC out of reset.
+> 
+> [...]
 
-Required by new binding.
+Here is the summary with links:
+  - [net-next,v5,1/6] net: stmmac: dwmac-sun8i: Put the EPHY clock and reset after the MAC
+    https://git.kernel.org/netdev/net-next/c/b842e3e88a5a
+  - [net-next,v5,2/6] net: stmmac: dwmac-sun8i: Get the EPHY clock and reset before the MAC probe
+    https://git.kernel.org/netdev/net-next/c/5a4c05fc5951
+  - [net-next,v5,3/6] net: stmmac: Balance runtime PM when the probe fails
+    https://git.kernel.org/netdev/net-next/c/629dffe918d9
+  - [net-next,v5,4/6] net: stmmac: Assert the resets after unregistering the MDIO bus
+    https://git.kernel.org/netdev/net-next/c/820aa9645ec5
+  - [net-next,v5,5/6] net: stmmac: Add MDIO init and exit platform hooks
+    https://git.kernel.org/netdev/net-next/c/8e6b1d3194a4
+  - [net-next,v5,6/6] net: stmmac: dwmac-sun8i: Register the MDIO mux in the MDIO setup
+    https://git.kernel.org/netdev/net-next/c/8c030d8e6901
 
-Link: https://lore.kernel.org/linux-clk/ec34efc2-2051-4b8a-b5d8-6e2fd5e08c28@microchip.com/T/#u
-Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
-Signed-off-by: Alexander Dahl <ada@thorsis.com>
----
-
-Notes:
-    v5:
-    - Add Reviewed-by (thanks Claudiu)
-    - Amend commit message with binding requirement
-    
-    v4:
-    - no changes
-    
-    v3:
-    - Removed clock-names, not part of bindings anymore, and not used by driver
-    
-    v2:
-    - new patch, not present in v1
-
- arch/arm/boot/dts/microchip/sama7g5.dtsi | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm/boot/dts/microchip/sama7g5.dtsi b/arch/arm/boot/dts/microchip/sama7g5.dtsi
-index b8296391fc696..30193f3bf9775 100644
---- a/arch/arm/boot/dts/microchip/sama7g5.dtsi
-+++ b/arch/arm/boot/dts/microchip/sama7g5.dtsi
-@@ -1036,6 +1036,7 @@ otpc: efuse@e8c00000 {
- 			reg = <0xe8c00000 0x100>;
- 			#address-cells = <1>;
- 			#size-cells = <1>;
-+			clocks = <&pmc PMC_TYPE_CORE SAMA7G5_PMC_MAIN_RC>, <&pmc PMC_TYPE_PERIPHERAL 67>;
- 
- 			temperature_calib: calib@1 {
- 				reg = <OTP_PKT(1) 76>;
+You are awesome, thank you!
 -- 
-2.47.3
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
