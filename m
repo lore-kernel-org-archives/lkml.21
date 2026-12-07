@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670080;
-	b=YPMu1+QqWsTIdVD7yilrUWSzR/vO/o0Q5svqymajSK7PaNF+u3hfPECvdCg28uxH1P5T
-	 GANHAZMEhVjjb079TMM4ie1+UJGj7eBPQg9fcSnmeG1iiKBHw9OQ9W0HnVKwRTukvxNKU
-	 wTPQ4Mwl0+Mi+QsNyYyMuLZzKjY/2NrEleGJIMqEi5MRaClzfZeWxXQiN8OzaATVAJMz7
-	 jh8Aof7QTfigBbk/38rOpFVzx+1e9LaTtmacvgIb6wxbt8hH2VKL1WwV1UTI38HdFWLL+
-	 f4qLjk2uNK2sVJD+kPkGyu+m3yeFhtEgt4D/WhfhdSYMspIp8Gq5LH6syjID20fSvHg==
+	t=1796670087;
+	b=z6KGPNpa6Chx3eX0WqkN7AHHHO39hqBsJPeuS3k9VPvHjqvRr6qgi1ezX2tA47euYGaR
+	 yOCTKnolPEa93c0xVb/SusA6Iyan7uRCd8WGBbZvo5i2FOSemoklsZfLB/Do5sjkXbBxF
+	 RchUhCPbtROqrKXGqzY1TYOooYiSH6dKue3HwHmoCnSCPmQRcjUuEhV3aecxWNQcPDpb8
+	 662EkpcDOEYv/vQc0TEMzBiDT8XkNl8AAT9CQyh7qErZkWBjRMK3IkWrOW6fSsjSQPS9x
+	 //KfHYxTG8+k27yt4XbF9zdX0G00d0EWQpNSVB1ZWguygYDoZKBnzemH5qwcYsyEfRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670080;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Fb3ZT5speJ3gH2RkV02c3GTlbUdM4oTgpbWYdqd975Q=;
-	b=rLYVIwWyKeaSz/LotLxPTfahiF8SzXK8uvRnkm2I1lCCz1bgbH0qniun1TQ1qnLqtwm/
-	 fkdG6dv//jWlVRxkk1bg+h0giSiZOxTCIKE0uHcfkhqXX5SBI0BDMX499i+n7BYuytOC9
-	 t56O94iYdPoWGOtWgYtlOAuu+tLJNgbTGnfsmNFZgibbduKtE4l2568ZO5SAQQ2ZqZf8c
-	 k48APwXR/tF5d9z3/P2Cinv2C+vcrhSKEjPhRrSU1+t6CUMOtHy2OeiWs82zmXXxefhqr
-	 Fm+WyDVk/XC3eo3Q6JkgHgkHeU/IKasU8fvZCXto9UqxgdsguhRjtgilR6Sf6GdFvoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670087;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TlKh0TTLYbbrxvJJjQfaw6DbMShPMDQX9UDi9I/X+y4=;
+	b=eC2RwSXfd90XSVsP8wEoSLd0L9eeDSi9DHLMUTjN73Lack6bIQLrbRRKleJjZo1ZgNzT
+	 Zu9C92htYKwpdWVjKIU0N+9eh+9nUCDu5KGX2qkpeNqA1CRPrJc6rGH6Dv64nLg0Y1Vds
+	 N0TSkycQ0D/qZIzXGxII+1AAo/AwDaEx2q9B2rcRabrUlPNZvmLAEdTJl4bL+NUhx78hL
+	 wN32yac2XlyXtnN0jtIJHDva9Y5vOSZTbBuZ1ctwwUQQDzRjbcHxUmhNETMJBpTyu6sze
+	 i/miTsvuDtWWV1uc7fG+y1SLXC1htLHcdkn+UQwasGgG8N9rHzLyXn6OMORkt/jckPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byfO1ZY8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxi2p8uU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D92D606A338;
-	Mon,  7 Dec 2026 19:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322DF606A334
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byfO1ZY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049111F00A04;
-	Mon,  7 Dec 2026 19:01:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxi2p8uU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3FA1F00A06
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:01:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670080;
-	bh=Fb3ZT5speJ3gH2RkV02c3GTlbUdM4oTgpbWYdqd975Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=byfO1ZY8v4rdw5tbmwAuIcbNlPhJhuChz4IL+Uu8JEzIqreIOIrMviz4f1WiX8TDV
-	 +V9ouo0QrteTwgbBIL5U7hWf7OIk5R9b0CElOQdbY+lglKWsdgT3Y0rcSfIdA2aQQ6
-	 ccfrHe6uFOdcBuHx78zeWEcqMkHJpZRZGoHcF+4fWDRmcRN6zdBRHn2yIwzo2U+PC0
-	 SOv5ZQ3iapk9+GzMaMHMZHywV3jEDUXnfu3xCn53cclTeqrhmCIlLOpYd1NPNNvwlM
-	 VkhiDM7pVoBkHaYFJpbUnKxXyOK/QYfUqdv6wh6X7TVIGzSQjGwQzvv+J8OtvhBgvW
-	 rg6jlvongUK8g==
-Date: Mon, 7 Dec 2026 13:01:18 -0600
-From: Rob Herring <robh@kernel.org>
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
- trivial-gpio and add diodes,pi4ioe5v6408
-Message-ID: <20261207190118.GA2455568-robh@kernel.org>
-References: <20261126180315.98034-1-gianfranco.mariotti94@gmail.com>
- <20261126180315.98034-3-gianfranco.mariotti94@gmail.com>
+	s=k20260515; t=1796670086;
+	bh=TlKh0TTLYbbrxvJJjQfaw6DbMShPMDQX9UDi9I/X+y4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Vxi2p8uU6XT7kH3TlQbHJ6QURnDOS9nHmr8WXz8hGHia9/NkQS98IxQY7A90JOJyr
+	 AE3vbpyHhlEimF/i/ym+sdFeI2Oy6a4zVtNhVd4wLQeT7HTJ4g2zy/h6iv+tELYjrD
+	 KmDJex0leAX7bwGGCsgFO6Q38zUbBYDnJXvgcCnxczc0lB7mMbfvXHWhhGmkGMHJdF
+	 VxaViWSfUqxec43EGAPOvzbe9ifrniFZ5k4kBS+X2sx0pD/wAP9AJTmSNOC6bjKtkj
+	 Sum5t2ztDwPWZMj4q9JHMlwFaftsZ0uWXU1QOS88Tr2DcGT/w7uYFFTE9D5FeZ6jKN
+	 micnXLLW826og==
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b035644debso645031fa.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:01:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGOK1VFSBVNZncZNpFrK3a+bAwu96nswE5Qh9MnjXR50DewXVU6ORdYLl10xYU+VFJoXaCp135i/slf2jA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGb4NJ9IdDNq+UVTeaZAf4pWIVa+gT0VKMc1WVcRbhrFwrAlt7
+	+ASywZTGQbFEJUN+diX7mHy5QCLOLz+vjx7HtDFRznwYC9+ui+Gs1NpqFb0bXbuXZ3wJ66DuhOn
+	RRZ0VPlL2FdAsUaCl9RzyFMKeR4YZh7I=
+X-Received: by 2002:a05:651c:b2a:b0:3b0:2dc7:6386 with SMTP id
+ 38308e7fff4ca-3b02dc7662fmr6886741fa.22.1796670085280; Mon, 07 Dec 2026
+ 11:01:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,150 +59,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126180315.98034-3-gianfranco.mariotti94@gmail.com>
+References: <axbjAoMbHVuGtNJS@sirena.org.uk>
+In-Reply-To: <axbjAoMbHVuGtNJS@sirena.org.uk>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 7 Dec 2026 20:01:12 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j8zWzg4cGfn6sesi+XKY8kWDpy27a1BP1b8r2_EpYGiA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7HDVDxypH4wBcnzA7EbIEQM6WfwU67j4CQvoUmLDdUppFXf8JQkIrNDE
+Message-ID: <CAJZ5v0j8zWzg4cGfn6sesi+XKY8kWDpy27a1BP1b8r2_EpYGiA@mail.gmail.com>
+Subject: Re: linux-next: manual merge of the usb tree with the pm tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Greg KH <greg@kroah.com>, Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	Linux Next Mailing List <linux-next@vger.kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, "Rafael J. Wysocki" <rafael@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 07:03:12PM +0100, Gianfranco Mariotti wrote:
-> The Fairchild FXL6408 and its pin- and register-compatible second source
-> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
-> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
-> interrupt output.
-> 
-> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
-> to document reset-gpios, power supplies, and interrupt controller
-> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
-> fcs,fxl6408.
-> 
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-> ---
->  .../devicetree/bindings/gpio/fcs,fxl6408.yaml | 97 +++++++++++++++++++
->  .../bindings/gpio/trivial-gpio.yaml           |  1 -
->  2 files changed, 97 insertions(+), 1 deletion(-)
->  create mode 100644 Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-> new file mode 100644
-> index 0000000000000..5977aa026ec14
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/gpio/fcs,fxl6408.yaml
-> @@ -0,0 +1,97 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/gpio/fcs,fxl6408.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Fairchild FXL6408 I2C GPIO Expander
-> +
-> +maintainers:
-> +  - Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - const: diodes,pi4ioe5v6408
-> +          - const: fcs,fxl6408
-> +      - const: fcs,fxl6408
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#gpio-cells":
-> +    const: 2
-> +
-> +  gpio-controller: true
-> +
-> +  gpio-line-names:
-> +    minItems: 1
-> +    maxItems: 8
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  interrupt-controller: true
-> +
-> +  "#interrupt-cells":
-> +    const: 2
-> +
-> +  reset-gpios:
-> +    maxItems: 1
-> +    description: Active-low GPIO connected to the RESET pin.
-> +
-> +  vcc-supply:
-> +    description: I2C-bus interface power supply (VCC / VDD(I2C_bus)).
-> +
-> +  vddio-supply:
-> +    description: GPIO port power supply (VDDIO / VDD(P)).
-> +
-> +  wakeup-source: true
-> +
-> +dependencies:
-> +  interrupt-controller: [ interrupts ]
-> +  "#interrupt-cells": [ interrupt-controller ]
+On Mon, Dec 7, 2026 at 5:47=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
+e:
+>
+> Hi all,
+>
+> Today's linux-next merge of the usb tree got a conflict in:
+>
+>   drivers/usb/core/usb-acpi.c
+>
+> between commits:
+>
+>   5a8a240aac4e2 ("ACPI: glue: Rename struct acpi_bus_type to acpi_dev_typ=
+e")
+>   ae3da129e3ce4 ("ACPI: glue: Change (un)register_acpi_dev_type() to void=
+ functions")
+>   e0e0122f628b1 ("ACPI: glue: Simplify struct acpi_dev_type and its usage=
+")
+>
+> from the pm tree and commit:
+>
+>   11800e08493b5 ("usb: acpi: Get correct location data for Apple macs")
+>
+> from the usb tree.
+>
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-The core schema enforces this. Drop.
+Thanks for taking care of this, the resolution looks good to me.
 
-> +  wakeup-source: [ interrupts ]
-> +
-> +patternProperties:
-> +  "^(hog-[0-9]+|.+-hog(-[0-9]+)?)$":
-
-Please pick 1 of the 2 naming conventions. The 1st one would be my 
-preference.
-
-> +    type: object
-> +    required:
-> +      - gpio-hog
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - gpio-controller
-> +  - "#gpio-cells"
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        gpio@43 {
-> +            compatible = "diodes,pi4ioe5v6408", "fcs,fxl6408";
-> +            reg = <0x43>;
-> +            gpio-controller;
-> +            #gpio-cells = <2>;
-> +            interrupt-parent = <&gpio1>;
-> +            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
-> +            interrupt-controller;
-> +            #interrupt-cells = <2>;
-> +            reset-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;
-> +            vcc-supply = <&reg_1v8>;
-> +            vddio-supply = <&reg_3v3>;
-> +            gpio-line-names = "Wi-Fi_W_DISABLE", "Wi-Fi_WKUP_WLAN",
-> +                              "PWR_EN_+V3.3_WiFi_N", "PCIe_REF_CLK_EN",
-> +                              "USB_RESET_N", "USB_BYPASS_N", "Wi-Fi_PDn",
-> +                              "Wi-Fi_WKUP_BT";
-> +        };
-> +    };
-> diff --git a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-> index fe9b14a72d698..aca42dd1ad20a 100644
-> --- a/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-> +++ b/Documentation/devicetree/bindings/gpio/trivial-gpio.yaml
-> @@ -21,7 +21,6 @@ properties:
->            - cirrus,ep7209-gpio
->            - cznic,moxtet-gpio
->            - dlg,slg7xl45106
-> -          - fcs,fxl6408
->            - fsl,ls1046aqds-fpga-gpio-stat-pres2
->            - fsl,lx2160ardb-fpga-gpio-sfp
->            - gateworks,pld-gpio
-> -- 
-> 2.25.1
-> 
+> diff --cc drivers/usb/core/usb-acpi.c
+> index d12eda1760344,f1462327334ba..0000000000000
+> --- a/drivers/usb/core/usb-acpi.c
+> +++ b/drivers/usb/core/usb-acpi.c
+> @@@ -326,18 -462,8 +462,24 @@@ static struct acpi_device *usb_acpi_fin
+>         return usb_acpi_get_companion_for_port(port_dev);
+>   }
+>
+>  -static struct acpi_device *usb_acpi_find_companion(struct device *dev)
+>  +static struct acpi_dev_type usb_dev_acpi_dev_type =3D {
+>  +      .dev_type =3D &usb_device_type,
+>  +      .find_companion =3D usb_acpi_find_companion_for_device,
+>  +};
+>  +
+>  +static struct acpi_dev_type usb_port_acpi_dev_type =3D {
+>  +      .dev_type =3D &usb_port_device_type,
+>  +      .find_companion =3D usb_acpi_find_companion_for_port,
+>  +};
+>  +
+>  +void usb_acpi_register(void)
+>   {
+> ++      acpi_handle xhc1;
+> ++
+> ++      if (x86_apple_machine &&
+> ++          ACPI_SUCCESS(acpi_get_handle(NULL, "\\_SB.PCI0.XHC1", &xhc1))=
+)
+> ++              usb_acpi_apple_detect_ssp(xhc1);
+> ++
+>         /*
+>          * The USB hierarchy like following:
+>          *
