@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.247
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621385;
-	b=M4XcRKuBTqMhQy93EQO0qs+jUVAn53qrDsuwGPGjCCr7tciiXeZBSXmIP1wPL1M8O8ur
-	 H81TfLykGprR8ZiHpXTQalYYnzAtCMkTdU5TVRQKa/B8VCED+tvzFb89n8jYi1IGA51oO
-	 qW+h+Z5lbzRkQXEOO5cFHdOdGeuwyyLqhEKiuTvGCPAdr+XabxeZwv4To+h10ccKDAPWz
-	 5oRoiZeKP53w7b1Gm4y802gDBLkzh1CMH1ky9G3k5TldBrjSGfH1pmaN4C6ToOvUzOdSa
-	 0/uWd+1xrBimeW3KwoJCYTKE0Aj/QiY5WP8+bXzkGXRI688hrb7ZMCZYnzfmf0oH8uA==
+	t=1796621393;
+	b=bx4fbt33DijBB+PE3OfXL2v8YXOaRN00fCVNoOijdp+33cwMHHAjrooTwpFirLUdOzOJ
+	 KhqyNrcprPMZrt5RwNcYkVotgaMggtEtZsS7ZhseZx10F/hzpSmH51XxRWSiYS21t+cO7
+	 E/QqcQFbY4yZ/bHX9kHQa101lIMCMo3a+2kZFBX44b97PF2KQN8eQXebqZwaUfzdeyhbX
+	 cqd23/GMTwNZYungaYBLS2g3GilSNHf54h9+P0R3W/bessX1fdWRR1lXFvv8kymWfzktn
+	 LTbvMgSVw79DF1dy4RzsLWUkKn76v9YM0NLgI6PQol+5GIcDxYid/K8erd+GkXvzWQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621393;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2YK3U/ttpCsU+maJlXkSdqcwejMz0NZAjazd9ambac4=;
-	b=5eK+J3p3YkZQyUSJ5j18YtSilP1LAZTVswHFxIsPCDoTkdDPT5xPtpoFbFB2FCBPZnja
-	 /TdnS+Mz9IYthgpMJM+HSmMm/QFhdlS2U+0zh4XyroWpGR57n9V6MXm9dYdx1EW4DtG9Q
-	 hTaXBg7QmTISEu67e7ixFKfqufGuSRHaCcxKjae/lHRoM/rNaUTayhW9gOUxCr67p5uHL
-	 CiPsd4FRFP1hzHTvYpKKusBJMb0TJcWK13I9UsWXH6qRhIMP03XSA2BWkhZfzgpJOVC5C
-	 M5bC2UTOLxYaafE8PljbqRsjGeh6egaPxPF7EdTuRq0WtpW6P1Qk3htz8YbNHNvbx5g==
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SwiQL/uCQ+pH37dmf4AzOFMW9zPpSk7VgJ3rDWfF33w=;
+	b=nPQvvT6UxTZYHHzR+1SUb8G+a0Ag+EUCQb3RG1evpbI7prRo43FihPmSBHclO45Z7+zL
+	 hWkkSZFrpCusbg816XEI5gR/HDjdUQKfJ7u2EWQsAowHfhI64XUz7B6OAWG/gRFCOblAh
+	 DY4yg70AU906outKy0P16CQfT/Vl4UPorJrC7xkLaXsk6+WJaBzBT2JB8xZ5QUcIGTh1M
+	 sYtDiWzt2TDYWsaea5eEV+W5iH29Ax04XAVhJqQw1VPMdi0WbwPSt5oRmVh14rj1sFwvj
+	 qsubmURgIG/C0PXbH90ZS+ALcCOlsmYdxaC9QBBIlBiSyfZ9YBjVwXrT0HbvE4t71Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAUSsxdd;
-	arc=none smtp.remote-ip=95.215.58.247
-Received: from mta1.migadu.com (out-247.mta1.migadu.com [95.215.58.247])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg;
+	arc=none smtp.remote-ip=95.215.58.2
+Received: from mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10878606A698
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10878606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA98F606A33E
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA98F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAUSsxdd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RP4E5+Lg
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JScpg5MiwjljtRyA1mr3wvuHnwmrrtZq/bdWG2a+nsE=;
+DKIM-Signature: a=rsa-sha256; bh=z2cna9215al9gAgJK0hq2tF4/vHkonF+6nLrZRmb6d4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796621382; v=1; x=1797226182;
- b=dAUSsxdde7lYaJy387UgZEcwlcFsGOt9HJJFdMfNqzMKpLhxCKgOSgVPU96DrOKNy5xSqBqN
- zsIDMTVizXIN9NsCkfDlcz1PkZyDwXHqll8FwV6ctSdLplQXseahMx+xcdQKO1pUPmDmly0Neca
- +8uWLZEZMIiyTKJfpC7+JJKg=
+ t=1796621390; v=1; x=1797226190;
+ b=RP4E5+LglcoANyMLseIc0QSDtJN9qJueODjCkEVw93BCu8R0LfgtO1BivB7ffsM4ziogJBJd
+ jnzxjMy1KVc36QpLfC6oscZcFbMhf3OXJyJDZtKDOtksAEiFuX4rup2t3iAlGjE14UmSvj2Igz0
+ WCnVHNEaBuQTUoN7Tx5jZGz0=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e291fa56b66f7a09;
-	Mon, 07 Dec 2026 05:29:42 +0000
-X-Mizu-Trace-ID: e291fa56b66f7a09
+Received: by smtp.migadu.com with ESMTPS id 289531459884309f;
+	Mon, 07 Dec 2026 05:29:50 +0000
+X-Mizu-Trace-ID: 289531459884309f
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <f6bb9d43-b54c-4bd3-8c99-08695540fe32@linux.dev>
-Date: Mon, 7 Dec 2026 13:29:35 +0800
+Message-ID: <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
+Date: Mon, 7 Dec 2026 13:29:43 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,93 +59,251 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] rv: Represent uninitialised and dying DA monitors
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
- Steven Rostedt <rostedt@goodmis.org>, Nam Cao <namcao@linutronix.de>,
- linux-trace-kernel@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-References: <20261201073453.56226-2-gmonaco@redhat.com>
- <085b03b4-ec33-4032-a50c-9774d4205d6e@linux.dev>
- <8c22154d094f05c36e2907d16b3ef9931e406ecc.camel@redhat.com>
-Content-Language: en-US
-From: Wen Yang <wen.yang@linux.dev>
-In-Reply-To: <8c22154d094f05c36e2907d16b3ef9931e406ecc.camel@redhat.com>
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+To: Boqun Feng <boqun@kernel.org>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn, wy@wyuan.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+From: Bruce Song <xiongwei.song@linux.dev>
+In-Reply-To: <axL7XucP1RB7eOAR@tardis.local>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 
 
-On 12/3/26 22:19, Gabriele Monaco wrote:
-> On Thu, 2026-12-03 at 02:15 +0800, Wen Yang wrote:
->> Hi Gabriele,
+On 12/5/2026 1:41 AM, Boqun Feng wrote:
+> On Thu, Nov 26, 2026 at 09:28:01PM +0800, xiongwei.song@linux.dev wrote:
+>> From: Xiongwei Song <xiongwei.song@linux.dev>
 >>
->> Thanks, this is exactly what we need.
->> We v9 series will rebase on top of it.
+>> Translate .../RCU/whatisRCU.rst into Chinese.
 >>
->> One question: started now guards the timer instead of monitoring, which
->> was published with release/acquire. Should it follow the same pattern?
+>> Update the translation through commit b3eb16109ae1
+>> ("doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU")
 >>
->> 	...
->> 	smp_store_release(&da_mon->started, true);
->> 	return smp_load_acquire(&da_mon->started);
->>
->> Reviewed-by: Wen Yang <wen.yang@linux.dev>
->>
+>> Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
 > 
-> Hi Wen,
+> Thanks for the patch! A few comments below
 > 
-> thanks for the review.
+> [...]
 > 
-> I'm still ruminating on this solution.
-> Certainly we need release/acquire semantics here too.
+>> +synchronize_rcu()
+>> +^^^^^^^^^^^^^^^^^
+>> +	void synchronize_rcu(void);
+>> +
+>> +	这个时间原语标记了更新者代码的结束和回收者代码的开始。它通过阻塞
+>> +	直到所有之前存在的RCU读端临界区在所有的CPU上都已完成来实现这个功
+>> +	能。需要注意的是synchronize_rcu()不需要等待任何后续的RCU读端临界
+>> +	区执行完成。例如，考虑下面事件序列::
+>> +
+>> +	         CPU 0                  CPU 1                 CPU 2
+>> +	     ----------------- ------------------------- ---------------
+>> +	 1.  rcu_read_lock()
+>> +	 2.                    enters synchronize_rcu()
+>> +	 3.                                               rcu_read_lock()
+>> +	 4.  rcu_read_unlock()
+>> +	 5.                     exits synchronize_rcu()
+>> +	 6.                                              rcu_read_unlock()
+>> +
+>> +	再重复一次，synchronize_rcu()只等待正在执行的RCU读端临界区完成，
+>> +	不一定会等待任何再synchronize_rcu()被调用之后的临界区。
+>> +
+>> +	当然，在最后一个之前存在的RCU读端临界区执行完成后，synchronize_rcu()
+>> +	不需要**立即**返回。首先，可能会出现调度延迟。其次，为了改进效率
+>> +	很多RCU实现批量处理请求，这可以导致synchronize_rcu()进一步延迟。
+>> +
+>> +	由于synchronize_rcu()是需要知道读者执行完成了的API，所以它的实现
+>> +	是RCU的关键。为了使RCU在除了读密集场景之外的场景是有用的，
+>> +	synchronize_rcu()的开销必须非常小。
+>> +
+>> +	API call_rcu()是synchronize_rcu()的异步回调形式，会在以后的章节用
+>> +	更多的细节描述。它注册一个函数和参数，在所有正在执行的RCU读端临界
+>> +	区完成以后调用，而不是进行阻塞。这个变种在不允许阻塞或者更新端性
+>> +	能极其重要的情况下非常有用。
+>> +
+>> +	然而，不应该轻易地使用call_rcu()，因为synchronize_rcu()通常使代码
 > 
-> I'm a bit in doubt with the other reader of started: ha_monitor_init_env()
+> 轻易 -> 随意
+
+Pesonally, I think 轻易 is better here because "lightly" in this 
+circumstance basically means "轻率地，随便地，不慎重地", while 随意doesn't have 
+this meaning. Could you please share some detials of why you think 随意 is 
+proper?
+
 > 
-> Here I'm trying to fix another potential race that runs double initialisation by
-> using the same started flag.
-> I got paranoid about it, but I now believe that if there cannot be concurrent
-> start events for the same monitors, this patch should solve that too.
+>> +	更简洁。另外，synchronize_rcu()有一个非常好的特性，如果宽限期被延
+>> +	迟了，它可以自动限制更新速率。这个特性使系统在面对拒绝服务攻击的
+>> +	时候有很好的 恢复力。使用call_rcu()的代码为了获取同样效果的恢复力，
+>> +	应该也限制更新速率。可以查看checklist.rst以了解限制更新速率的方法。
+>> +
+>> +rcu_assign_pointer()
+>> +^^^^^^^^^^^^^^^^^^^^
+>> +	void rcu_assign_pointer(p, typeof(p) v);
+>> +
+>> +	是的，rcu_assign_pointer()**是**一个宏，不过，如果能以这种方式声明
+>> +	函数会很酷。（已经有一些添加重载函数到C语言中的讨论，谁知道会怎样
+>> +	呢？）
+>> +
+>> +	更新者使用这个空间宏给RCU保护的指针赋一个新的值，这是为了使更新者
+>> +	和读者可以安全的通信有关值的更改。这是一个空间宏（相对时间而言）。
+>> +	它不求右值，但是它提供一个指定的编译或者CPU架构所要求的任何编译器
+>> +	指令和内存屏障指令。它的序列特性是一个存储-发布操作，也就是在发布
+>> +	这个指针到那个数据结构的存储操作之前，任何被用于初始化这个数据结
+>> +	构的加载和存储操作都是排好顺序的。
+>> +
+>> +	也许同样重要的是，rcu_assign_pointer()用于记录（1）哪一个指针被RCU
+>> +	保护和（2）一个给定的数据结构可以被其他CPU访问的时间点。尽管说了这
+>> +	么多，rcu_assign_pointer()大多数情况下通过_rcu关键字修饰的链表操作
+>> +	原语被间接使用，比如list_add_rcu()。
+>> +
+>> +rcu_dereference()
+>> +^^^^^^^^^^^^^^^^^
+>> +	typeof(p) rcu_dereference(p);
+>> +
+>> +	就像rcu_assign_pointer()，rcu_dereference()必须被实现为一个宏。
+>> +
+>> +	读者使用这个空间rcu_dereference()宏获取一个RCU保护的指针，它返回一
+>> +	个可以被安全解引用地值。注意rcu_dereference()宏不解引用这个指针，
+>> +	而是它保护对指针以后的解引用。它也为指定的CPU架构执行任何需要的内
+>> +	存屏障指令。当前，只有Alpha架构需要在rcu_dereference()内部执行内存
+>> +	屏障。在其他CPU架构中，它编译为易失性加载操作。然而，没有主流的C编
 > 
-> That's already an assumption we have, though I probably need to make it more
-> explicit in a comment.
+> Instead of translating it, I would prefer keeping the English word
+> "volatile" here, mainly because it's a C key word and the concept is
+> better expressed in the formal of the key word instead of a translation.
+> Make sense?
+
+Ok, I will keep the English word.
+
 > 
-> Thoughts?
+>> +	译器遵守地址依赖，所以rcu_dereference()使用volatile转换，结合
+>> +	rcu_dereference.rst中所列出的代码准则，阻止当前的编译器打乱这些依赖。
+>> +
+>> +	通常的编码做法是使用rcu_dereference()拷贝一个RCU保护的指针到一个本
+>> +	地变量，然后解引用这个本地变量，如下所示::
+>> +
+>> +		p = rcu_dereference(head.next);
+>> +		return p->data;
+>> +
+>> +	然而，这个场景中，有人可能很轻易的把这两个步骤结合到下面的表达式中::
+>> +
+>> +		return rcu_dereference(head.next)->data;
+>> +
+>> +	如果你正在获取一个RCU保护的数据结构中的多个成员，使用本地变量会更好。
+>> +	重复调用rcu_dereference()看起来不怎么好看，如果有更新发生，不保证在
+>> +	一个读端临界区中会返回同样的指针，以及在Alpha架构CPU上带来不必要的
+>> +	开销。
+>> +
+>> +	注意，rcu_dereference()宏返回的值只在当前RCU读端临界区的范围内有效 [1]_。
+>> +	例如，下面的用法是不合法的::
+>> +
+>> +		rcu_read_lock();
+>> +		p = rcu_dereference(head.next);
+>> +		rcu_read_unlock();
+>> +		x = p->address; /* BUG!!! */
+>> +		rcu_read_lock();
+>> +		y = p->data;	/* BUG!!! */
+>> +		rcu_read_unlock();
+>> +
+>> +	持有一个引用从一个RCU读端临界区到另一个是非法的，就像持有一个引用从
+>> +	一个基于锁的临界区到另一个临界区一样。相似地，在临界区外使用在临界区
+>> +	内获取的引用也是非法的，就像在正常的基于锁的临界区这么做是非法的一样。
+>> +
+>> +	和rcu_assign_pointer()一样，rcu_dereference()一个重要的功能是记录哪
+>> +	些指针是被RCU保护的，特别是标记一个可能随时发生变化的指针，包括调用
+>> +	rcu_dereference()后立即发生改变的情况。并且，像rcu_assign_pointer()
+>> +	一样，通常不直接调用rcu_dereference()，而是通过关键字_rcu修饰的链表
+>> +	操作原语调用，例如，list_for_each_entry_rcu() [2]_。
+>> +
+>> +..	[1] 变种rcu_dereference_protected()可以被用于RCU读端临界区外面，只
+>> +	要被更新端代码获取的锁保护就可以。这个变种避免了锁依赖警告，这种警
+>> +	告当调用rcu_dereference()却没有rcu_read_lock()保护的时候会发生。使
+>> +	用rcu_dereference_protected()也有一个优势，它允许使用rcu_dereference()
+>> +	所禁止的 编译器优化。rcu_dereference_protected()变种接收一个锁依赖
+>> +	表达式，用于指出调用者必须获取哪些锁。如果没有提供所指示的保护，锁
+>> +	依赖会发出警告。查看Design/Requirements/Requirements.rst和API的代码
+>> +	注释以获取更多的细节和使用样例。
+>> +
+>> +..	[2] 如果更新端代码和RCU读者都使用list_for_each_entry_rcu()实例，那
+>> +	么可以在参数列表中添加额外的锁依赖表达式。例如，提供一个附加的
+>> +	“lock_is_held(&mylock)”参数，RCU锁依赖代码只会在这个实例在RCU读端临
+>> +	界区之外调用，并且没有mylock的保护下发出警告。
+>> +
+>> +下面的图表展示了每个API怎样在读者、更新者以及回收者之间通信。
+>> +::
+>> +
+>> +
+>> +	    rcu_assign_pointer()
+>> +	                            +--------+
+>> +	    +---------------------->| reader |---------+
+>> +	    |                       +--------+         |
+>> +	    |                           |              |
+>> +	    |                           |              | Protect:
+>> +	    |                           |              | rcu_read_lock()
+>> +	    |                           |              | rcu_read_unlock()
+>> +	    |        rcu_dereference()  |              |
+>> +	    +---------+                 |              |
+>> +	    | updater |<----------------+              |
+>> +	    +---------+                                V
+>> +	    |                                    +-----------+
+>> +	    +----------------------------------->| reclaimer |
+>> +	                                         +-----------+
+>> +	      Defer:
+>> +	      synchronize_rcu() & call_rcu()
+>> +
+>> +
+>> +RCU基础设施观察rcu_read_lock()、rcu_read_unlock()、synchronize_rcu()和
+>> +call_rcu()调用的时间序列，这是为了决定（1）什么时候synchronize_rcu()调
+>> +用可以返回到它的调用者（2）什么时候call_rcu()所传递的回调可以被调用。
+>> +RCU基础设施高效的实现大量的使用了批处理以分摊开销到对应API的多次调用中。
+>> +rcu_assign_pointer()和rcu_dereference()调用通过对上面讨论的RCU保护的指
+>> +针存储和加载传递空间变化。
+>> +
+>> +在Linux内核中至少有3中RCU使用模式。上面的图示展示了最常用的一种。在更新
+>> +端，rcu_assign_pointer()、synchronize_rcu()和call_rcu()原语的使用对3中
+>> +模式来说是一样的。然而对于数据保护（在读端），使用的原语取决于使用模式：
+>> +
+>> +a.	rcu_read_lock() / rcu_read_unlock()
+>> +	rcu_dereference()
+>> +
+>> +b.	rcu_read_lock_bh() / rcu_read_unlock_bh()
+>> +	local_bh_disable() / local_bh_enable()
+>> +	rcu_dereference_bh()
+>> +
+>> +c.	rcu_read_lock_sched() / rcu_read_unlock_sched()
+>> +	preempt_disable() / preempt_enable()
+>> +	local_irq_save() / local_irq_restore()
+>> +	硬中断入口 / 硬中断出口
+>> +	NMI入口 / NMI出口
+>> +	rcu_dereference_sched()
+>> +
+>> +这三种模式使用场景如下：
+>> +
+>> +a.	RCU应用于通常的数据结构。
+>> +
+>> +b.	RCU应用于可能遭受远程拒绝服务攻击的网络数据结构。
+>> +
+>> +c.	RCU应用于调度器和中断/NMI-处理程序任务。
+>> +
+>> +再一次强调，大多数使用场景会是(a)。(b)和(c)对专门的使用场景来说很重要，
+>> +但相对没那么常用。SRCU、RCU-任务、RCU-任务-粗鲁以及RCU-任务-跟踪在它们
 > 
+> Again, I would prefer not translating "任务", "粗鲁" and "跟踪" but keep
+> their English form.
 
-Hi Gabriele,
+I will keep the Enlgish form. To be honest, I was not sure which form 
+was better.
 
-The flags are the right shape, and my reviewed-by stands for that part.
-Mapping onto Sashiko's report:
+Thank you for the review, Boqun. I will send v4.
 
-- release/acauire: as you said, needed.
+Regards,
+Xiongwei
 
-- The timer callback: Karl's nomiss stress test showed it reports on any
-expiry, so a timer armed before a reset can fire into the next session,
-and its trailing reset drops the fresh one.  I would leave your init_env 
-as is -- the setup guard is fine -- and validate where the report happens:
-
-     time_ns = ha_get_ns();
-     if (ha_verify_invariants(has_monn, curr_state,EVENT_NONE, 
-curr_state,time_ns))
-         return;
-
-Every HA monitor already implements it, and the invariant is checked on
-transitions too, so a real timeout is still caught when the state is
-left at the latest. init_env can stay exactly as you have it, and this
-also covers the initial-state false positive Sashiko flagged.
-
-- The assumption: yes, no concurrent start on one monitor holds for
-stall, nomiss and tlob.
-
-- Sashiko's TOCTOU: it is object lifetime, not timer init. The 4/14 in
-tlob's v8 series covers it (the free-path patch you reviewed, plus
-rcu_barrier());
-
-
-Thanks,
-Wen
-
-
-
-	
+> 
+> Regards,
+> Boqun
 
