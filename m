@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796681477;
-	b=CBkDv3SL9EWwfq2B0eeeD7g7LVgv8u9OrEgDNCKBmO9EQovw7l7LTHnfOU3ncKSDGplH
-	 RPxI7AUV0Vzdts0O9m9U22ByQzJ16np+hchud8FYFvqVfQVd3HdbAOjKWE4UtYOrk3cYA
-	 idobWK0TMIDkNGc7D3LvLq3sWgu5AtCsd85Nosb7T0CJdgb08YycZ3DccKv0c3qZP5l2j
-	 +Kiy72cjMgflAnbfuxN7dFee0oMEf0Min93PvUU+098qQYXePN/wZE9Y9E61QG7C9uGB2
-	 ic/F/TtVlvp4So7Ysim+mbFKeV0qT8gnGVAC1kZvGBeHE+iMHvXJK3134h2LZLPZkHg==
+	b=fZ+gGRe7JxWbm6objl6LVjChe7aGN5HC+4AaytQOjP3L5JNGwNKwsGC1oDRreRDbpvVe
+	 YV3/XN5Tv2hHKCbtSPI/KCp5daY8L0TdIFcFLWcECOyEdWx3kBgzOOsjiYGk+1DT4Pk8X
+	 19aOE+BcMsjwyR7IpGE2Y52USNyJIkOj96g8M6JtrsOpApdCqGnnUF+DYD7rWqXne1QS9
+	 K6TlLBb7FOfQ7peozT7DPL1n1hQdLUNQXJ9vuLzyY0elSBanjyBct7+pGllr8H9FDeiuL
+	 4gW0xfF/dly4hLXev1CpTTqngYQwEzDEg8rOPWzsw5uoSiWcolsJGc7yDHm/FYRhXGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796681477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tk8fnKhGlk6CwHJzxlr29axS5Jxgu0Mrc1+RKqyS+2k=;
-	b=OUyqmPrbcsq59+jH+BsUr3bOI8f7OkMEy0W18XZD6xTXLkHlKnLiIv2i6pqsCbdOapzm
-	 dvtvYk8F/Co5d2QFWb3fGnj17CtypB0NlRQA6B6WgArzrPASOOw8Qcn9gDgS2yERtGwaJ
-	 azhvyVea2zxCEJF12Do25Di2vxxHqljRnj4hGYjxs/BtVI/8+NUUmT7gr+QUOVTdOaBnM
-	 /Qd2Vv04PQQD0puR5hjazBtuXdOcxSHufpfa7waK0svFqp3FNcikShmeOouu24SipoMA/
-	 nJjRFeAKUC11d1XflPSQgqF5HX6WskXMPeUh8TP0eYqa0nyKwQy1pDUQaladd59LrCw==
+	bh=dwBklAeSADh9QEnJmqP1RGLWM9HfpekJuK7jAQZmSrY=;
+	b=0ks3P2thxof18XC52D1r5bg6DtzUfHACmVvTyxudZ2Qt2vkEfwKSZQCMe6IQmbImVenS
+	 shAFgHiLjqaypPwXPzjq7IXTtIIfc58sEq0K2h7vxmLKa6UtVZ6KffzxuUpkr0/i08/nd
+	 SUhx4XlbtSPJ2HMHAw/R+zwrMNlW+tV35RD2DOsgIX0r8aCiP1VJc5Gjh0rTzh6YuF5ip
+	 oG+wNoSsVcd5hMtA5a+8Kc4SDJfOSM3+Huv6yWJx7SOfYZnppAoCowGW0PLT6fOjMrO72
+	 bIC86zL4Sgj8szSfmUu1YqhHhcxT2KlhmEfkJmXfAVGcE+FmVzKrX3bXWcPTftjDdWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=udYMiCX7;
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RX76X1mK;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7F5606A6AF
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F7F5606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384FC606A6B9
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 384FC606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=udYMiCX7
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71ad5f20016so2395215eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:11:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RX76X1mK
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-8629c7cc36eso2361701a34.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:11:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796681475; x=1797286275; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796681476; x=1797286276; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tk8fnKhGlk6CwHJzxlr29axS5Jxgu0Mrc1+RKqyS+2k=;
-        b=udYMiCX7fpUa36IfjaZ9tzEiDlLeHns5NMwErtit1FH5PKGYdeFCQySrfbZDbAQ0FS
-         vzlRVyKe8QEtd84c96xOMmUCcqVf4PaK3U82G/i93Cg/AJep+tUtzlMrCIcLmd/qwyUV
-         Yg37Mi7MEdYBYxupIq/V/VInYvvc8TdC5z2CT2TJ/viYbv13Kmcz+t4vfyoam5u8jHhC
-         41yPG53uWSg5W8/mb6gyGW0U0zItN4cC9GgrDyn4m4ElcUsnKIVUHjrVXexrMaKWK97e
-         5qPi6OxMVc/+QxersuwT2d/H8c8jZlWCjcCn53p/1bqt1O29XJJRw4k7mljI0IAjvSil
-         WD7g==
+        bh=dwBklAeSADh9QEnJmqP1RGLWM9HfpekJuK7jAQZmSrY=;
+        b=RX76X1mKiNaiYl2faxmPlA90oqGqQYWxmUdCLdbHK82UELy6E2kFi1XMnuS1F2LRxc
+         2wx8LSa+VMWmw2ZZXIgjqLubtA+ffhMKTR+Y2+fBIR9UKBHBwFgcZH4OMyM0vxBWcX9z
+         ob9V7eNevoU0igqMua79g00vNbmyP5vWGUNybaOcYI640d3Bpd+QGYvf/aKc1qpx+vfp
+         6VcFdnrtB2gbUwzbZI7cvyuTkKFn6fD8MKAcQJj5mkjxc4vhI5m01n2tf4FkRKvegSLS
+         TZWVIIYgsRrC03R6LcFk5APgFUugrq35Gk6JGmD17PBrKuS9RaLK25B6QTjLO0nqQa2D
+         rfKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681475; x=1797286275;
+        d=1e100.net; s=20260707; t=1796681476; x=1797286276;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tk8fnKhGlk6CwHJzxlr29axS5Jxgu0Mrc1+RKqyS+2k=;
-        b=UhbnytjPw83F+++PaTLD691JVd27wLjgtL8gSfCaDGsGjxKi6YbIhR/H8V6G0JpjgB
-         HNIDSS8sqHeF3+FFILThHnfjlGsHIS7DyXpQwmtQzx/tm9+sdfmWV8DUFiBcL+oKvLGf
-         5WYVBdJsTfp8jqrh0xXEbTtQElrVuUYj/cKW9rg2GPAcEpqgqALlcBXlGFkiMFhpmseK
-         36OzuudOkgOCBMywATXDkWdy5ZjK2XMmnNEc1cBPvnrBcZJ4BxrM+wPfC0B4930bZPPb
-         nFxhFw1igmMoyxyzBtnoFhAYGOMlbhoiURcjj/XH5eM7h40KUGCaj9tA0Ci1xO0M1fWH
-         pqNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJ+G1FF7PTU4txSxl0LAv172njPDH9zfvluI6ZOt2uDNNdFM9LbRyZU74qlfFyTXdw+GnUIn7KZZvKK24=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/isgLcfi8mK5MMIMyXA3hi/VFoHko1FUbcBbOg2zHYAwuN7x6U
-	POEHFJJh2JZoctyQIMKYOzYCh+Nu3B+NRhKKOkQRaLm+7r9+gzHZAWlX
-X-Gm-Gg: AZFdTZfnEInXMMe3zLqnuzruM9K9baNKkFQizKyw0mqbLe1GNPGdceuOzvbRCZw1Yvm
-	mLFamXm7rnoGA+IB1I92w1xevD8RzzMyx/NzehQl2zoRwtxaow1zhEcjsr9j2OyHRxNQGOSHMMH
-	gz+iqjC9x9BOpJBXc7l4F7nirdUEnFciSLNYYKTm2Oc8NBk4hk0rEScWwvNtL4Em51IXu6JQADg
-	S7Rfio6kdwBx+kLce0W3yuXQX8c5p8bjJU902f+qLBajUwAEkfoDwoBd0nmwWLe/BGXfwIy2v8O
-	Qh36U30prx13L7VogSvlKlMHfoOaBzrAC3GMfabpJUYOczFxhkIE0Qccd23ny2iZl/wMEaRjVAd
-	mPGl0F2RF1VoQBgTLuncbpzQud/21V/u337tObtIVuCUwertwtsFuuQG8UjSmBs4lDOAuWwZDMD
-	HhWsM1QvjfdH2wB2wjFmbkOgJqRCCrIjIf4BTrV3IdyZJYSYMmAr6jwNsa4nctql5w3yf96TxdY
-	z2x1/5tAdctKsiHRgXD56rRazb6xK2oPTTCYwSZkf3Rm+5U3Fs9U9oBSTjQudsizaF/eq7mug1H
-	vKDKH4CwRQ4os/OfTU6+DnqS4PKnUwgDlsGZJIBvX8IEopI5u3/9kBO9ZtcTQBfOGQe0uyXBAmM
-	CdgPlcCJVjuR1qxqoDyErb3xgF53UeD74gzCgVUdnK2P+6NwBaZH/JCovGiroTCpUnY/BtuvlWV
-	onG4NmEeFZ8mqPlpWUEWLtZbQIw4+OnW9Y7W0oOxKnWYTCWaBN3js/dDw=
-X-Received: by 2002:a05:6820:f003:b0:71b:cd75:ea0b with SMTP id 006d021491bc7-71bf1acf6bdmr9714598eaf.5.1796681475157;
-        Mon, 07 Dec 2026 14:11:15 -0800 (PST)
+        bh=dwBklAeSADh9QEnJmqP1RGLWM9HfpekJuK7jAQZmSrY=;
+        b=2aEIuvKDr84Ja0005bba2I5WzW5Duu40qu3JzXIyVh7L7fklE8U4yzA6VrVTgNqBZ2
+         CcdXBb+KTYuBrjG7DbS502MDAwJkzOPNOtGIeMCXVLroAdjU1v3F4EoLmquZyi3SDK3G
+         QwG78KfWHDkuFcjAMpWVsXrvc6ODxwLHp5K8R7ZNoQgSXjVEqK3eqhxc9ZApAYr63CZd
+         OFlDZ8fRe8U8vEaLE7YCo/mpGzPYuXNArFrVcd/VfWCLdgl8n6AXtwPZ+by0UJcjTc4K
+         5KQr3Nr+vv+6ZB7aqICioy4tl8EJL7qlq3Z2CLGnMj/DpcQQgWgRJui7nfO0ChXcpmVD
+         GeAg==
+X-Forwarded-Encrypted: i=1; AL+hErGk90v+SGTJd6iRk2NPUBRns8CZIzMVopwAeO5pwhnhJQ9FWaJMBK1GaKqTnUnUpwREH1Bx/jjC9moZCpk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9u1yQiszaUo6F9CzJBdGV5jYTL38dOVD5vGtIQ3m3AIC+svRZE
+	TXiBvFNQNjPEkiDbDH7f3nzz7Fej0oixVt58p3lMw5i4tomEJ78qui0M
+X-Gm-Gg: AZFdTZe6g89HQwSq/cZXWSFETOktv+YNUwAD0QH4dsFOvkl7cOV2zAXkO4bUjyuIS2u
+	JdtFB/HP3Tdr2JBFagpdNafx78zOuXe/vqRn+UPinNhttR+uuEFlJ2w3PdHXq2B35oVUU2cmMLw
+	ovS3XHFzXCCE65LQwxMAnvWTHwfOkRErGHRWlkn+baz7YfCFQfsoHDYa2hvkCiVtzJb2eXO2Dwo
+	8FQg9rSVN15xTk1VrhOUt60WUkXRfOXf66XqvKP+lmOsOl1DyU/5u8K95C1UgCNfNbBFHeiHWha
+	Dh/JqRqYazcwW/wW32Yg+YjMka1fifK1S6gAl2r8JLg748NFJFKYWUcGPm+ArxXd0Q0tYnQ3Pap
+	Ygvlplt5Jsi3coi8ACMKG+rmnKC7tvv6Eu4o7ujxrKRcGhK2YKY7v3VhAEKU0aiOpdpk46DAzOI
+	Y35aSFTEhL6N6h8v/iXPMBRad9eDGxAjU1wBNGKTWojU/eZlBIz5mKgJ0l+f/EpTulaTihVxx1l
+	xg2uL2Hqf/D52HEHk1ZtPTvg5hM6Xl3zs3SfuBFETOQdtLUQ9wm0ED+rAo6SpAZnNpFjJqHmLWp
+	+uy5R51VMMbyXBj5ZCBClQDhmVKe0+99xiLwLbOcJAnIIaanOErXogg9rmStMo72eXFh5e3Aeo0
+	bY/tkWki7l8NiNdwDeqaDP0mjA7xDna0obCY+AaiKOJ4nKIzz2iUau6JgRZWFmSQdAwKhC3woO7
+	LACS5xTVLkHJlzcp9oQZ3mQGxIz8iCzNSXh6voPBJDNWy0rnd5i+QoPE+ZSz28/1of6ElhCZKFs
+	m73
+X-Received: by 2002:a05:6830:90b:b0:819:1804:d208 with SMTP id 46e09a7af769-863f89eb5cemr10858521a34.13.1796681476092;
+        Mon, 07 Dec 2026 14:11:16 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm11751763a34.18.2026.12.07.14.11.14
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313e75sm11751763a34.18.2026.12.07.14.11.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:11:14 -0800 (PST)
+        Mon, 07 Dec 2026 14:11:15 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 15:11:02 -0700
-Subject: [PATCH v4 2/7] nvmem: core: bound sysfs reads to the cell contents
+Date: Mon, 07 Dec 2026 15:11:03 -0700
+Subject: [PATCH v4 3/7] nvmem: reference cell entries independently of
+ their provider list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-nvmem-provider-lifetime-v1-v4-2-97f75ffaee6d@gmail.com>
+Message-Id: <20261207-submit-nvmem-provider-lifetime-v1-v4-3-97f75ffaee6d@gmail.com>
 References: <20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com>
 In-Reply-To: <20261207-submit-nvmem-provider-lifetime-v1-v4-0-97f75ffaee6d@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -108,76 +110,138 @@ Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Miquel Raynal <miquel.raynal@bootlin.com>, 
  Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
- linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable@vger.kernel.org
+ linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-A U-Boot environment variable with an empty value can expose a
-zero-length NVMEM cell. For a binary attribute with size zero, sysfs
-leaves the read bounds to the driver. At a nonzero offset the cell
-reader subtracts the offset from zero and can copy beyond the buffer
-instead of returning EOF.
+Cell handles currently borrow entries from the provider list. Give each
+list entry a reference and acquire another during lookup, before releasing
+nvmem_mutex. Return that reference when the consumer releases its handle
+or handle allocation fails.
 
-Use memory_read_from_buffer() to check the offset before subtracting it
-and limit each read to the remaining bytes. Return EOF for an empty
-cell without reading the provider.
+This separates cell metadata lifetime from list membership, so a cell can
+be unpublished while existing consumers retain its description.
 
-Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
-Cc: stable@vger.kernel.org
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- drivers/nvmem/core.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ drivers/nvmem/core.c | 35 +++++++++++++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 6f51805deced..fa00a03f6534 100644
+index fa00a03f6534..0f35795e7b4c 100644
 --- a/drivers/nvmem/core.c
 +++ b/drivers/nvmem/core.c
-@@ -20,6 +20,7 @@
- #include <linux/gpio/consumer.h>
- #include <linux/of.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
+@@ -29,6 +29,7 @@
+ #define FLAG_COMPAT		BIT(0)
+ #define FLAG_REGISTERED		BIT(1)
+ struct nvmem_cell_entry {
++	struct kref		refcnt;
+ 	const char		*name;
+ 	int			offset;
+ 	size_t			raw_len;
+@@ -56,6 +57,8 @@ static LIST_HEAD(nvmem_lookup_list);
  
- #include "internals.h"
+ SRCU_NOTIFIER_HEAD_STATIC(nvmem_notifier);
  
-@@ -369,8 +370,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
- {
- 	struct nvmem_cell_entry *entry;
- 	struct nvmem_cell *cell = NULL;
--	size_t cell_sz, read_len;
-+	size_t cell_sz;
- 	void *content;
-+	ssize_t ret;
++static void nvmem_cell_entry_put(struct nvmem_cell_entry *cell);
 +
-+	if (!attr->size)
-+		return 0;
+ static int nvmem_access_chunk(struct nvmem_device *nvmem,
+ 			      const struct nvmem_operations *ops,
+ 			      unsigned int offset, void *val, size_t bytes, bool write)
+@@ -577,22 +580,30 @@ static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
  
- 	entry = attr->private;
- 	cell = nvmem_create_cell(entry, entry->name, 0);
-@@ -382,19 +387,18 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
+ #endif /* CONFIG_NVMEM_SYSFS */
  
- 	content = nvmem_cell_read(cell, &cell_sz);
- 	if (IS_ERR(content)) {
--		read_len = PTR_ERR(content);
-+		ret = PTR_ERR(content);
- 		goto destroy_cell;
- 	}
- 
--	read_len = min_t(unsigned int, cell_sz - pos, count);
--	memcpy(buf, content + pos, read_len);
-+	ret = memory_read_from_buffer(buf, count, &pos, content, cell_sz);
- 	kfree(content);
- 
- destroy_cell:
- 	kfree_const(cell->id);
+-static void nvmem_cell_entry_drop(struct nvmem_cell_entry *cell)
++static void nvmem_cell_entry_release(struct kref *ref)
+ {
+-	srcu_notifier_call_chain(&nvmem_notifier, NVMEM_CELL_REMOVE, cell);
+-	scoped_guard(mutex, &nvmem_mutex)
+-		list_del(&cell->node);
++	struct nvmem_cell_entry *cell = container_of(ref, struct nvmem_cell_entry, refcnt);
++
+ 	of_node_put(cell->np);
+ 	kfree_const(cell->name);
  	kfree(cell);
- 
--	return read_len;
-+	return ret;
  }
  
- /* default read/write permissions */
++static void nvmem_cell_entry_put(struct nvmem_cell_entry *cell)
++{
++	kref_put(&cell->refcnt, nvmem_cell_entry_release);
++}
++
+ static void nvmem_device_remove_all_cells(const struct nvmem_device *nvmem)
+ {
+ 	struct nvmem_cell_entry *cell, *p;
+ 
+-	list_for_each_entry_safe(cell, p, &nvmem->cells, node)
+-		nvmem_cell_entry_drop(cell);
++	list_for_each_entry_safe(cell, p, &nvmem->cells, node) {
++		srcu_notifier_call_chain(&nvmem_notifier, NVMEM_CELL_REMOVE, cell);
++		scoped_guard(mutex, &nvmem_mutex)
++			list_del(&cell->node);
++		nvmem_cell_entry_put(cell);
++	}
+ }
+ 
+ static void nvmem_release(struct device *dev)
+@@ -619,6 +630,7 @@ static int nvmem_cell_entry_add(struct nvmem_cell_entry *cell)
+ 	scoped_guard(mutex, &nvmem_mutex) {
+ 		if (!rcu_access_pointer(cell->nvmem->ops))
+ 			return -ENODEV;
++		kref_init(&cell->refcnt);
+ 		list_add_tail(&cell->node, &cell->nvmem->cells);
+ 	}
+ 	srcu_notifier_call_chain(&nvmem_notifier, NVMEM_CELL_ADD, cell);
+@@ -786,6 +798,7 @@ nvmem_find_cell_entry_by_name(struct nvmem_device *nvmem, const char *cell_id)
+ 	list_for_each_entry(iter, &nvmem->cells, node) {
+ 		if (strcmp(cell_id, iter->name) == 0) {
+ 			cell = iter;
++			kref_get(&cell->refcnt);
+ 			break;
+ 		}
+ 	}
+@@ -1437,8 +1450,10 @@ nvmem_cell_get_from_lookup(struct device *dev, const char *con_id)
+ 				cell = ERR_PTR(-ENOENT);
+ 			} else {
+ 				cell = nvmem_create_cell(cell_entry, con_id, 0);
+-				if (IS_ERR(cell))
++				if (IS_ERR(cell)) {
++					nvmem_cell_entry_put(cell_entry);
+ 					nvmem_device_put(nvmem);
++				}
+ 			}
+ 			break;
+ 		}
+@@ -1462,8 +1477,10 @@ nvmem_find_cell_entry_by_node(struct nvmem_device *nvmem, struct device_node *np
+ 	guard(mutex)(&nvmem_mutex);
+ 
+ 	list_for_each_entry(cell, &nvmem->cells, node) {
+-		if (np == cell->np)
++		if (np == cell->np) {
++			kref_get(&cell->refcnt);
+ 			return cell;
++		}
+ 	}
+ 
+ 	return NULL;
+@@ -1562,6 +1579,7 @@ struct nvmem_cell *of_nvmem_cell_get(struct device_node *np, const char *id)
+ 	cell = nvmem_create_cell(cell_entry, id, cell_index);
+ 	if (IS_ERR(cell)) {
+ 		nvmem_layout_module_put(nvmem);
++		nvmem_cell_entry_put(cell_entry);
+ 		nvmem_device_put(nvmem);
+ 	}
+ 
+@@ -1675,6 +1693,7 @@ void nvmem_cell_put(struct nvmem_cell *cell)
+ 	if (cell->id)
+ 		kfree_const(cell->id);
+ 
++	nvmem_cell_entry_put(cell->entry);
+ 	kfree(cell);
+ 	nvmem_layout_module_put(nvmem);
+ 	nvmem_device_put(nvmem);
 
 -- 
 2.53.0
