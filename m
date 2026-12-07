@@ -1,65 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670851;
-	b=IUGH0uKQPro4R3T7CRkreAfGJHsvW2Ie7NbSZhBvL2oJrcKvX6QhMor3pH3wGz0MZRkO
-	 dZ77hDzlHj61K531XXjqL8Lbkvz6i/dx4fBhZYAwxjaCfpMbKkSDY+CzYWA1+drCbORMR
-	 BYH3mGqNn9WeTwKawQK7uL1ff3j3SQuNRih2dHIWyYlw6cb13mgO8N7dRMR0NbT9g+zVg
-	 DG6JAiOHYhb/Rfhrrz+WkhRMnS/RXNxlnYXMjO5ese/lGxRWM5xFSiRIT4DBZMd3jRPh1
-	 +ZlTRJx/pXI6nSQsu8WTyrQp0Lfo4Rfh6vSC76nL7hwJAxeXr5Xhho5S7ufAvUpBGsg==
+	t=1796670922;
+	b=tJaAHYg71o/NKrzKVuByFwAI/SDlT9po1MPf91Iu8FlXouVFCqUX4PDEdEIJXz5heEp9
+	 iARLlqI3RPPKP38eus2pvBksAkwKrFGo5IzJiSINb8eEncNeGTFNnUJYoD68eQRPZ7ScU
+	 Iz6GrvpEXVc//C67v45CiFw6mTN9vEqgOINtDTRRSH320PvYSv7nrmOmYoJ8ANC9x0d8F
+	 vFYkmTWp2VhuzRbcOIQ4Im/kqMck5mSMOdAqt2DmbgqIU5E6YEEJV2eYtNZ4TEarZazOp
+	 YtPQ7LCD6IV1n7Hoze/1rBpUM3W79Js9m3KRfSuVFlkbXW37znUxZbA3rDNr7JWThTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670851;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AlFdwA2//DxY5ACfaDuO3nGjH7f/LEcRphlUtgiGRa8=;
-	b=uUykD9HqhcYsSBBdX9wyFPbEpxwiNrx8OGvxDE5MMSo3N1nYquWXEdZ7TaEVif89vVG5
-	 KWegMCkZOJFam+Jnftt5PN4FVZp3AKXIqXSGlm9gPf/gsqUawSRv+IgYgpojx+TxHF2PR
-	 3yNFTJzNXFiZa3Ow0KVhiUXT1zSLuL+fJDNkxHFEMyFT+z0Tj5ektzl0yWxcTYHdi4huj
-	 96/YTEehruvnSsDP1u4FX99fZJTAJkEo92iANwHrtZ/6XohsV8XeCNkz1iGbYlr9lEJeM
-	 E3Gjxugtjftx0YJQ84991/qo0v1cC3GsdtJyzqSkR0hbSKIX6Ni9mKQCFOVWZNuIHjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670922;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
+	b=NrH+/eCZipzaF11LCZUxcLQAsG5cWnkNQ7xBtUSfvC+Mz68NBr15Gb6FRsgE0OaG/8+f
+	 OVGOXhRv59E6u7Sj0KhNFApWMN/9caFH1PpDeI+5wY7/G/5AY/0UMFkXrl7+wjGHXjtkx
+	 uz91dMl0OOHmbVTfA8udroz1G/Ua6YuIylZh1veFXpxr0zmN/to0qMHPfJR6o1dcYlThH
+	 64kFKoJ28Gw1hAA4ecyAN8g9t+/pEhxVYYndu2Bkb+uJKegU/MqGiKDEoDG7/U/vkubi8
+	 M5Ky7Wc7A+Tx5tzn3t3mlWI5QavHQhe/xav0ISIf4ynISa+zCs3Cj/eU+4yXLei/3pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6FR+9k8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIVTS1tN;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60839606A680;
-	Mon,  7 Dec 2026 19:14:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A59606A335
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A59606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6FR+9k8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67391F00A22;
-	Mon,  7 Dec 2026 19:14:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670851;
-	bh=AlFdwA2//DxY5ACfaDuO3nGjH7f/LEcRphlUtgiGRa8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k6FR+9k8PwW5kvy3Uy17bdFl7ptaBokwHV6tO3kPoKWMp49dYzcEIooRvRpdM4t/Q
-	 FH1/ROfi3RXELl0RzHzfoNqOsK/5BUMl5cf5/9jTU5Uao9+PA1b/8oz8Q3aJuIXVgJ
-	 JKZQ5ZxCbgKM+EN6FTnHRGl7EHiZ4fREEHBlOshcOcPYLZIAuluC2NhH1UaB4NapiU
-	 LrdlUZeRHVy2YzXWusVllxrP1VOM22Kq1kjvpCOXm10eg8Yk9ODI1ycgxp++dt9kPc
-	 jVC3Q8KWGACcL1+pMeKYV6/ZxgSScQJY8S64k5iFfi21/QoOO+pFt42RBnloW0Z+S9
-	 1m/7KHWlLoY0Q==
-Date: Mon, 7 Dec 2026 19:14:05 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alexandre Mergnat <amergnat@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org,
-	Moudy Ho <moudy.ho@mediatek.com>
-Subject: Re: [PATCH v2 1/3] dt-bindings: power: mt8196-gpufreq: Add
- #thermal-sensor-cells
-Message-ID: <20261207-single-uncorrupt-bc3025ee6d8c@spud>
-References: <20261207-mtk-mfg-thermal-v2-0-794816882aa8@baylibre.com>
- <20261207-mtk-mfg-thermal-v2-1-794816882aa8@baylibre.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIVTS1tN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796670921;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
+	b=IIVTS1tNNTAN8XYAa/Hv1UnquqTKvQ9pww+tfBl+o5et39vi1zpQYEtGA2UWMymeKoSbwL
+	8zkXChhNbmdPf34aSZMotQhcEIwiVMGoqcKdUsgjb7WM0s9cZI3VEalxMuq5YZRfsntjN/
+	67LgGPzVmCn8VZRkMTZJe3ZpshtX4EM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-494-rc64_aA2PG2mbCfFPBGXYw-1; Mon,
+ 7 Dec 2026 19:15:17 +0000
+X-MC-Unique: rc64_aA2PG2mbCfFPBGXYw-1
+X-Mimecast-MFC-AGG-ID: rc64_aA2PG2mbCfFPBGXYw_1796670915
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 35C63195398E;
+	Mon,  7 Dec 2026 19:15:15 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6B4E6300039F;
+	Mon,  7 Dec 2026 19:15:14 +0000 (UTC)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,28 +67,168 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Y4WxZJgFPh29A6rI"
-Content-Disposition: inline
-In-Reply-To: <20261207-mtk-mfg-thermal-v2-1-794816882aa8@baylibre.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 07 Dec 2026 16:15:12 -0300
+Message-Id: <DNEQOMVKHU9J.37F7A8L1H5C5M@redhat.com>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
+Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
+ pkcs7_get_digest()
+Cc: <linux-kernel@vger.kernel.org>, <keyrings@vger.kernel.org>,
+ <roberto.sassu@huawei.com>, <dhowells@redhat.com>, "Eric Biggers"
+ <ebiggers@kernel.org>, <bauerman@linux.ibm.com>, <stable@vger.kernel.org>,
+ <linux-crypto@vger.kernel.org>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-3-bmeneg@redhat.com>
+ <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
---Y4WxZJgFPh29A6rI
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Mon Dec 7, 2026 at 12:02 PM -03, Mimi Zohar wrote:
+> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+>
+> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+>> When generating an appended module signature with authenticated attribut=
+es,
+>> allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the fil=
+e
+>> content digest in sig->m and then check it against the messageDigest
+>> attribute, later on it overwrites sig->m with a copy of the whole
+>> attributes set, setting sig->m_size to its length and returning it to th=
+e
+>> caller.
+>>
+>> As consequence, a caller like IMA always fails on its binary blacklist
+>> check because it's, possibly, comparing a file digest (blacklisted diges=
+t)
+>> against the authenticated attributes data (computed and stored at sig->m=
+).
+>> On such case, return the messageDigest attribute instead.
+>>
+>> Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever diges=
+tion it wants itself")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>
+> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
+> signature covers a structure containing the hash algorithm and the file d=
+ata
+> hash, and IMA includes that hash in the measurement list.  Here the signa=
+ture
+> covers the authenticated attributes, and messageDigest, with sig->hash_al=
+go, is
+> the file data hash.  It belongs in the d-modsig template field, not only =
+in the
+> blacklist check.  More on that in 5/8.
+>
+> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also,=
+ sign-
+> file only generates authenticated attributes for ML-DSA with OpenSSL < 4,=
+ but
+> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wordi=
+ng
+> change would avoid confusion.
+>
+> This leaves pure ML-DSA, without authenticated attributes.  The signature=
+ is
+> over the file data itself, so the PKCS#7 message contains no file data ha=
+sh, and
+> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has =
+no
+> digest to return, which IMA needs for both the blacklist check and the d-=
+modsig
+> template field.
+>
 
---Y4WxZJgFPh29A6rI
-Content-Type: application/pgp-signature; name=signature.asc
+I'm going to update the description to include the additional context.
+
+>> ---
+>>  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
+>>  1 file changed, 11 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_k=
+eys/pkcs7_verify.c
+>> index 356570b6d6aa..db3f6d080ccf 100644
+>> --- a/crypto/asymmetric_keys/pkcs7_verify.c
+>> +++ b/crypto/asymmetric_keys/pkcs7_verify.c
+>> @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, =
+const u8 **buf, u32 *len,
+>>  	ret =3D pkcs7_digest(pkcs7, sinfo);
+>>  	if (ret)
+>>  		return ret;
+>> -	if (!sinfo->sig->m_free) {
+>> +
+>> +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
+>> +	 * the data directly.
+>> +	 */
+>
+> This comment is confusing.  When there are authenticated attributes, sig-=
+>m no
+> longer holds the file data hash, but the signed attributes. The file data=
+ hash
+> is the messageDigest attribute, which is why it's returned directly.
+>
+> Please update the comment.
+>
+
+Sure.
+
+>> +	if (sinfo->authattrs) {
+>> +		*buf =3D sinfo->msgdigest;
+>> +		*len =3D sinfo->msgdigest_len;
+>> +	} else if (sinfo->sig->m_free) {
+>> +		*buf =3D sinfo->sig->m;
+>> +		*len =3D sinfo->sig->m_size;
+>> +	} else {
+>>  		pr_notice_once("%s: No digest available\n", __func__);
+>>  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+>>  				 * intermediate digest. */
+>
+> Eric, David: could you explain what this TODO is intended to address?
+>
+>>  	}
+>>
+>> -	*buf =3D sinfo->sig->m;
+>> -	*len =3D sinfo->sig->m_size;
+>> -
+>>  	i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+>>  			 sinfo->sig->hash_algo);
+>>  	if (i >=3D 0)
+>
+> thanks,
+>
+> Mimi
+
+
+
+
+
+--
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
+
+
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
+Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcFfQAKCRB4tDGHoIJi
-0kUYAP9nyuJep+VfOlT0a8+8K/gu/GgHpzKwgOJKgN6RIcPaEgEA8Ov214f+pdEa
-3yjUZPNynQ6nB9IpA6oNM8UDjMMmMQU=
-=Fztb
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsXBcASHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDQS4IALCTBj3hyQFGug/Vn1RWrnfAS0DI/hP1
+Lcih6bkPklm5JhPIcKDfLmu4sVq/di5dteJUvW6Ihi6GefANtFY1xgi5DUWJjn/J
+gziOO9oTg06Z1r2FrdW1mIKyxz0UikkkDIcjmZsfejb2GFveIGTYp7+DjKMsaSZ+
+ev9RepRydKE4UM2edwLr+Sazf0bA/ZhD5+eootKgd2Mk5DFyeObDnMr9DJimmktQ
+iUxJv+VjmrkM2jJ7fnQrIIuyfX/d2jN0S10HUj1G2f6ebBfCkbT56mfY0CKUmlbJ
+lEqllLcgTKXxslcPOxRaeR4EqX14A7lw2e4KINbcZMnStwDcxjF7vC4=
+=I9VU
 -----END PGP SIGNATURE-----
 
---Y4WxZJgFPh29A6rI--
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998--
+
