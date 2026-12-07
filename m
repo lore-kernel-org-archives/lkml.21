@@ -1,47 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667096;
-	b=ztjazWAsL06RuR0u+tCyTBOEs2frkjEzOxpTmGp48mQxVk16s6jxGhyKm/j+bORDz3ND
-	 ddIAw209noLxQEjpegUqHyJTuF/UWJ70rooY4jy2l62f3bBb7L+2JdSGM1KVNn9hFnYHP
-	 SHp514/Tujex2xK+dx28baWho7MmcVRaqw9MRc9x/tOtBttKQinrsFfZd4s0NdKxmTABa
-	 qEKYzEuJCBMsIvOMNGa1a6s61EV/RvVFoAcEB1u8oYuSD/lXi8CNPVjFEzagjDD9M4GVU
-	 51lxWgvqncxrafnvSuts0NH5+DHEYEXCkLAQWZt3sQ5/lfj9R9X7lkgiH9CgmgfP/fA==
+	t=1796667103;
+	b=ZKjJpQabcCw+czRsAHsC8s8Y3EI5pA7wLVJ56fADxu+4sSz3gJbPmUXROkgLznalAaeR
+	 h+4qFtXhZvkmGC+5utOudR4sxzR7k7mzjCIZ8fEes2g1stA8x/23erJsOcIFWddAlEVms
+	 gvGipMuSHUqa8w2gAlKBh+bu4mZlhL2oGnHi9dz3fUEj4YgoUl49qwqIQY/LQrqcsFWkX
+	 KDKKJXYywz6sZsrtSSUFL2q3A2YSGXgz6Dpb/s1AvUl5IXHbOW12dPpnPT0vLj+nqW5yb
+	 HiZ9tHxP6VXa1HXlchKjSMOb0QadZPEfgRvGeT0TI/BUCj1JJKL1b1kDEBB6Udx0PxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667096;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pe2tKswntKMFQEGKltWrSewfyNrkKsiZ4kPlg+TN3Yo=;
-	b=C+4XtVUV9Yru+K7rrGZ7ot2KpL/AuChfCJn0Lf3QxzurP+wP51aMibHahZcbE/x13HGD
-	 CElN2aM2D6m3KQW9+7uQ3ZktFPLP6cbIMTQW8iycQ9LeBvWxDlCe2dy50JB7EWaBWmJ+r
-	 Jbh9sTWRWGbzxnpbEkcyVcOXaCtx2sdE+0SEjemIkYAuBX6wQfjoZYmihYfnVg3bun+lV
-	 1GLMBKVO859zJnLY0uS6juDCYYK8+df4mpad7EvWECt4MPbPk6EApyqQT7PxqCn3Xau4k
-	 FjHF7kqy1Zdszv8FViWjKJfeRsItFqxJmDjEQMM/XTX9Jh8ogiWdq6ErqLV9Rh9ssMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=izN3IiE9RcVAZ+PRPX+ZVfPlP/mjfQJWMCVoIGgGmLY=;
+	b=U3FBKD0lJgC4loRmy1szj81KErE0K8iOBqVrMjZ5573FWpBsKz63OjKFQQkaflQ4Lkbv
+	 ay2WIUMyvUKvKnENh8LtKgGjvZn7Xdu0VQm0LDxG5mNfR7mISYMxSbr1eHgL/XNPjiohz
+	 +pN8t22x8a0WOsAfSfxghYtWvV1Thhf8960A3SYVCrRMDByqjbkZr5WWfGB9LSHVH6YfU
+	 1RbMCZAVGeYMsRPQFtQmMebrftKsZO2kPTDYDzQ/WmriWA3J5GtZ3n+MzKIYbwOd0UlVx
+	 Ody6X8YU/IU4nlFp0EYWYXE98Ol76c61vVD2zX2DAHhDMhY1grZz4yTquvyK0i/4avA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILlqyowJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Q0sby5vQ;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFFF606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDDC606A330
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:11:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDDC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILlqyowJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5179E1F00936;
-	Mon,  7 Dec 2026 18:11:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667096;
-	bh=pe2tKswntKMFQEGKltWrSewfyNrkKsiZ4kPlg+TN3Yo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ILlqyowJ+p9PL1QYTny4W4VkdpLBnGmu7TeE1xuL4OQ3+lufI9BX/YBrLMJYNgf9G
-	 pT0yRy/khMsXoND+Z+0Xmmc3y95wPUgCYCljCPQnVulRKzbPMyjpqoH37utVp8bkfX
-	 p8rImUsOdy3yuUxELpAoWDq8r6Hf+b3enzIaNJcGpBW2bwYF0jLVvpivuuVWf7/Vvc
-	 PKGOhthHyFQhJasJP+PaxZy9Cptj+ZBGw+GbOfo4FKP4UmbzZa1Oa8Id+4i+4T720d
-	 R0MFLK5yR3+xrGBgQW8/vRBhTSH4OoPfkf+W6D+hPmbl84oC9M+qVZJAb7448myIgC
-	 +Y3/8a4/fFv+w==
-Message-ID: <af2e0283-bb7a-43cf-814f-b8d1f3eae247@kernel.org>
-Date: Mon, 7 Dec 2026 19:11:31 +0100
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Q0sby5vQ
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb606491faso22031635e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:11:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796667100; x=1797271900; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=izN3IiE9RcVAZ+PRPX+ZVfPlP/mjfQJWMCVoIGgGmLY=;
+        b=Q0sby5vQzcrAt2RR2YioBXC8cYmMinHsg/Ipx28kvEUZwprUCZxpzrtItgmDGcLxiR
+         DRbzUiqjBYdGz0CIMfhZEt/e6d1bDVsoKb12p0kekmBfpEuaI3Kx1NBFExIpyqHum1I7
+         G+VCQhNKOooZsvFhqwFFsjeV6ymyT1FURrDCg2W9LNy1xCabht2zS72uAVTfrFJrryV/
+         /xBlfyL5WlJkPGMbjO1HJeU1G4VMCrsTLaXzvxpntaoFFW71AZ3UKrJgtAGEhwYwJ/Ot
+         e2gA1wj8oNEnAvN9qNP0evO4OthwvtjL/x1ApqnK48MwwZuLuIzUHVTbt/l8oaelK5/G
+         XzTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667100; x=1797271900;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=izN3IiE9RcVAZ+PRPX+ZVfPlP/mjfQJWMCVoIGgGmLY=;
+        b=0ycxwEyQbFIU5ZJxE4Y6Tj/JT6zkgslhM2Xs9R4LOIjXUkw9IRH4+ERddfBXznv2w3
+         qWsi2X3eLTS/wR9GjhNXBPobF1uScEUxs9wYv7WpJ4pyhalkVohEiJJb2tSWQKFEpqww
+         ilqOY6w2uAo9YobjZF5pWNhP+MkMO9e4nit1nHp4TQ7NcsNt2M5Toyu5VVv5eRYY+LSX
+         sIhwiwuzE5nUyPx9iLa/dkei2+TkqXriUMswFEUVvwuJU/g6o/IzVBVCj4Hf3ljOPxFq
+         7RmIHWslKgU7UJ5VCQalwf31zfq9Oft5UApac6FVP8KiOx0dw6cVI+1YgVqadpogv/ak
+         Z1pw==
+X-Forwarded-Encrypted: i=1; AL+hErF7GpYwUFLd2Ldos+xQyFdYbiQ53Ukqr2d0WX4m+OWKALgqufxIWhQFluGcUjEgzFUxxsX+vgByLPgKy20=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SLbtea9KFHQ7dha94wyH9Zf9bOsZJ2mXNa/TCY/nMmcbTz1wf
+	2nQzizg1g2WtjtWTRSYKWNo8zM3DYByBpxLVMI+OrNtsUpd+f1FbuQZJjgsOlYxqUiY=
+X-Gm-Gg: AZFdTZdDayGB4TXsVGW7t3kSPaGgEPzKtHu3vlL+y29//S+nx182wxeDiO5C/JoyYOv
+	fl0QpXczdcqodE8tT/CEoK8UKBnCP1NRH3w52s/nxicRa3JBJrovKFZcBi4UlW1wXCnLehaavy6
+	MwKTzN9UVPL5IG+X9F9INQrin26G1zc1OtL1NeZ6ucjpB+Xw5Ug2/++rJV38twoIdefuGIAM/rp
+	gJz77ZfvrWvqxpg0cxUBuKW8e3NyziM++2QdmhzXQZ26xC/QgKUitlDYKkk6BVayfNz+LboCjZe
+	8CK6Xe5z8xFZU4bAByi36i0Fa0i4YJ04t2PUIpf2/vwwvf7Aek/9ljlVmtn0UGLa3NQOmAsPNq8
+	YG/BMlf6UfVq4c/riWn1SWu6Kvt4m4yOBshaoNLu8/VHoEdYZnssPejAXfepqAT8jSLhjL261L4
+	WR1mZP+5CnSaYtdRvfxXXbdztk3V/tZwdU4P17onBP1pAqp0b5livqV65GUzKuzkDSX8eSITR3u
+	swsWmQF7WQw8aSU+gq17eU1qnQ5OqZ437/6aD5IxEfJFzKqcIcAFcS6xw9dofyth4VaviN+vYdv
+	Vw/zIiK5TOR4a+MPx2oA6oHqDJE3V+YifOejRBARon/NFtdfBldwKhPjZE3MIrT+4ztnSFNWCpP
+	US646bjtQOSIZRfmkIUVrsMByhxUuA6PydhITcIHRVS2UmbIxGuQBZ6XjCkkWvrAU5Nm0nTe9Iu
+	RyFs9SHgLqkeGJy7G0GTy+zpK6kA==
+X-Received: by 2002:a05:600c:8b48:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bbeb6ee379mr259407765e9.2.1796667100530;
+        Mon, 07 Dec 2026 10:11:40 -0800 (PST)
+Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm8921675e9.12.2026.12.07.10.11.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:11:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,120 +89,143 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: fault in ranges that start at address 0
-To: Hengyu Liang <hengyul@cs.unc.edu>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Baoquan He <baoquan.he@linux.dev>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261207171526.1621748-1-hengyul@cs.unc.edu>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261207171526.1621748-1-hengyul@cs.unc.edu>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 07 Dec 2026 18:11:39 +0000
+Message-Id: <DNEPBYTHMCUT.1MHINXXD4EL0M@linaro.org>
+Cc: "Christian Loehle" <christian.loehle@arm.com>,
+ <linux-samsung-soc@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-pm@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add
+ .get_trend()
+From: "Alexey Klimov" <alexey.klimov@linaro.org>
+To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>, "Krzysztof Kozlowski"
+ <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>, "Alim
+ Akhtar" <alim.akhtar@samsung.com>, "Bartlomiej Zolnierkiewicz"
+ <bzolnier@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Daniel
+ Lezcano" <daniel.lezcano@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>,
+ "Lukasz Luba" <lukasz.luba@arm.com>, "Alexey Klimov"
+ <alexey.klimov@linaro.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+ <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
+In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
 
-On 12/7/26 18:15, Hengyu Liang wrote:
-> Commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
-> functions") made the loops of fault_in_readable(), fault_in_writeable()
-> and fault_in_safe_writeable() stop when the current address is 0, to
-> detect an overflow.
-> 
-> However, the loops then do not run at all for a range that starts at
-> address 0, and the functions report that nothing was faulted in. As of
-> now, a write() from a buffer at address 0 fails with EFAULT when the
-> page is mapped but not present yet. Mapping address 0 is uncommon today,
-> and usually only root can do it, because of vm.mmap_min_addr.
-> 
-> The issue can be reproduced with this program, run as root:
-> 
->     #include <fcntl.h>
->     #include <stdio.h>
->     #include <sys/mman.h>
->     #include <unistd.h>
-> 
->     int main(void)
->     {
->             int fd = open("file", O_WRONLY | O_CREAT, 0644);
-> 
->             mmap(NULL, 4096, PROT_READ | PROT_WRITE,
->                  MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
->             printf("%zd\n", write(fd, NULL, 7));
->             return 0;
->     }
-> 
-> Before commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
-> functions"), the result is:
-> 
->     7
-> 
-> After that commit, the result is:
-> 
->     -1
-> 
-> With this patch, the result is the same as before that commit.
-> 
-> This patch computes the page-aligned end of the range first, 0 if the
-> range reaches the top of the address space, and runs the loops until the
-> current address reaches it, like before that commit.
-> 
-> Fixes: a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx() functions")
-> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
+> While a passive trip of a CPU zone is crossed, the falling comparator
+> is parked and the thermal core only samples the zone at its passive
+> polling period and when the zone reaches high. Because cluster
+> temperatures swing by 15 K or more within 15 ms (heating under load or
+> hardware-throttling at the hot trip), the core's two-sample trend lags
+> the zone and step_wise lets the big cluster run into the hot trip,
+> where the hardware throttles it.
+>
+> Add .get_trend() to report rising at or above the trip and dropping
+> below it, caching the last .get_temp() reading under tz->lock.
+>
+> Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
+> cell, measured without
+> "thermal/drivers/samsung: acpm-tmu: honour low if unpolled". That patch
+> never arms the falling comparator with the trips used here, so it does
+> not change these runs. Columns are TMU interrupts, peak temperature of
+> the big cluster zone and the throughput of a busy loop on the two
+> Cortex-X1 cores in million iterations per second.
+>
+> Both Cortex-X1 cores loaded for 8 s:
+>
+>           step_wise                    power_allocator
+>   before  85-232 101-102 =C2=B0C 0.87-1.10  28 82-83 =C2=B0C 0.50-0.51
+>   after   4-6    98-100 =C2=B0C  1.03-1.06  28 83-85 =C2=B0C 0.46-0.49
+>
+> All eight cores loaded for 60 s under step_wise:
+>
+>   before  3700-4450 104-105 =C2=B0C 0.64-0.66
+>   after   9-95      100-101 =C2=B0C 0.72-0.77
+
+So, the advantage of adding this implementation of ->get_trend() is
+the lower temperatures, lesser number of irqs while maintaining the
+same or better throughput (except for power_allocator case),
+right?
+This should be added to commit description clearly.
+
+
+> "arm64: dts: exynos: gs101: tune CPU thermal zones" tunes DT polling and
+> sustainable-power for power_allocator.
+>
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 > ---
+>  drivers/thermal/samsung/acpm-tmu.c | 25 ++++++++++++++++++++++++-
+>  1 file changed, 24 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung=
+/acpm-tmu.c
+> index 6331bec60b43..c6dd81d529cb 100644
+> --- a/drivers/thermal/samsung/acpm-tmu.c
+> +++ b/drivers/thermal/samsung/acpm-tmu.c
+> @@ -80,9 +80,10 @@ struct acpm_tmu_sensor {
+>  	enum thermal_device_mode mode;
+>  	bool enabled;
+>  	int fall_low; /* -INT_MAX while FALL[0] is parked */
+> -	/* Last requested window, protected by the thermal zone lock */
+> +	/* Protected by the thermal zone lock */
+>  	int low;
+>  	int high;
+> +	int temp;
+>  };
+> =20
+>  struct acpm_tmu_priv {
+> @@ -235,6 +236,26 @@ static int acpm_tmu_get_temp(struct thermal_zone_dev=
+ice *tz, int *temp)
+>  		return ret;
+> =20
+>  	*temp =3D acpm_temp * MILLIDEGREE_PER_DEGREE;
+> +	sensor->temp =3D *temp;
+> +
+> +	return 0;
+> +}
+> +
+> +static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
+> +			      const struct thermal_trip *trip,
+> +			      enum thermal_trend *trend)
+> +{
+> +	struct acpm_tmu_sensor *sensor =3D thermal_zone_device_priv(tz);
+> +
+> +	if (sensor->temp =3D=3D THERMAL_TEMP_INVALID)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * Cluster temperatures swing faster than polling can track, so a
+> +	 * two-sample delta is unreliable.
+> +	 */
+> +	*trend =3D sensor->temp >=3D trip->temperature ? THERMAL_TREND_RAISING =
+:
+> +						      THERMAL_TREND_DROPPING;
 
-We could have had a helper to centralize the new handling instead of repeating
-it three times, but to me that's still ok.
 
+1. Why THERMAL_TREND_STABLE is not used? Is it because you want to push
+the temp down below trip temperature explicitly?
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+2. Example. If in physical reality the previous temperature is 82 C
+(let's say two second ago), the sensor->temp read one second ago contains
+81 C and trip temperature is 80 C, then this func will write
+THERMAL_TREND_RAISING, however in reality it very much could be
+THERMAL_TREND_DROPPING.
+Why THERMAL_TREND_RAISING is used for such case?
 
--- 
-Cheers,
+3. FWIW, if you have base addr of TMU block, you can try to find registers,
+if they are present, for direct reads, that track so-called PAST
+temperatures. Their names might be P(0~15)_PAST_TEMP0_1 and so on.
+You can get up to 15 previous temperatures. I am afraid that some dancing
+with calibration and trim data might be needed to get meaningful data out
+of that.
 
-David
+Is it worth to use them for getting the trend?
+Or maybe ACPM has a call for this?
+
+Thanks,
+Alexey
+
