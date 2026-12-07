@@ -1,45 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669617;
-	b=dPdKe81epBg0AT7O4F4u45yqy06D7Z1J4NZBIPjsqx+TroZVlGVmkjujnYrPUvjdUjWI
-	 K+RVJo3LZDKgACV+R9zUmfh/1yeFg8NSHjjePviRLt6WsSC6SIjwKFn+Kf8i8I7Y869BQ
-	 3Dfce6iR9RP/f0reCMSKpwDpvvmkVW/JM0h5xRQA9S73lsc0qsR4vIZRS7X8w/J3qHdzQ
-	 M8Pj26Z6idTxvv2blm3wkKCX8K3iGnrk3EJt3j9HByFRk2Bs8z6/iPLgHluqFoDSIV9Nc
-	 6A2zwfNZVTdTWONUO+ANBYfHsJDwJLaR30rWrqjftSwd0viuBdQmkynjWf36qQsI8gg==
+	t=1796669677;
+	b=EotGx72kyVLVR7j4UcfdAsMhkcvxRkiljOk6NykNojUI5GHmftm8IQRcGgvKUDQT67sL
+	 qcrWQ+EZLwvdQIjADMaI5Dbae3BN75BHj5N+l6a1CE6DFwpmS2F/fABFSa6ElEbtHSsBF
+	 o/vbpOCk7CCHQj2u9ZaIiMe8JFFhjBiku/ozhpbfkC+lgLIqgJK/K8FwGXNWgdBE0v+KW
+	 Dr9Qtp3F4eY5EISAnHXnoewqtj5yXe1IZQaEei92krnrinA8QRxd1lHw7omnaUWQ9Ea4f
+	 xrYE+3vxo1dZsTfN5dOl3ivnYRUMdeZ/4QjJcwO3s8bPC1q260qYpvPcI3VSvDuv6iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669617;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=uNqi/vlIPpRVnpuUJND3kdc7gCtolhBflgwPr4Kz2Rs=;
-	b=DfR+rVBs7edS274kaRfI3n5OmCEt6b4I8DvGQPDPASfNc3aWYwOxCOROGzUNhfpMMOVi
-	 LMIyc4J2HQmaWgAwXPhZFSWg4ct5lMiK1LebzgV4aLmza3YVxeTpBSqnzHIpxEKYUtwc+
-	 eccgXMSRp/kwxlL+Qh0u2NtyQLa10Ho6ubvFWyTjNqi0+mJgs8tSLCs8ARtO6KxoO7Y4N
-	 iI1PZqR89Pez5l6gnZJ1O8H+v3mBZigOF5Lo5/O8RrRo2yx+37nf0JeA7vH228EhaJPSX
-	 q9XP5hdX67oZcKARdDRRq817InszivI7EhwXHZzSggqnq9dszJNHe+saQs9JGxXFFkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669677;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
+	b=Snd7KXh3sPWRNSiCkr/rbUmzHs0LwpnBaXC1BoUtOuCMKvUodU9WNpFpE3xYgkatub8/
+	 RkRUf9pwUXMSxeWupMHDyTqV9nV3vsacSqfk7+bAk8N4pR/2Z+X3flmVvVBIsvuoPsxOy
+	 kQwtJqTQJss7m3L0WAX863+g7eThPQafWHxrdzNaSAkrRnRxRzzJdUqtAS4syOZzbyOir
+	 EucesLwzerrFwlebj7vQxsw3FdcfyOW3WZ0ZUntsjyCCw8SFHNKEH+E8iPxBJDw9Za+Bx
+	 l6WRqnZ8FloXbSiwqcdI5rJJi210VAFn2nT5zkeoB40V3TNzLt7dI2kZCth0EUz7xLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NbQVk+Yc;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CkIn4+5N;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558E6606A31D;
-	Mon,  7 Dec 2026 18:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5085606A33B
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5085606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NbQVk+Yc
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a38d23;
-	Tue, 8 Dec 2026 02:53:32 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CkIn4+5N
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1553645b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:54:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796669676; x=1797274476; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
+        b=CkIn4+5NFRmaBiY59YHThVGK7rnCFI+c3hSLHn3JxDDXmYB4Qlhl5QF/za2ZGm0U0j
+         +wdEJcy41elTYLSLRNgtuwDJpX6SlK958ImmH1Gy/4Qy3qtETZNPyQdr6Rb8Uv7RQ1Sk
+         eIANoSwuW1rdsackkMV5kDjUa6IpO8lyrncJLZoLDKhiEhr4mLDz+TQMj1mDLFbqB0E8
+         hQIy320lgFdOHW4MhE3qA+0O47t8OPOlOa8lfC3a/qgh2JIF1NCozCCzi7TbGctdXrmK
+         UlEz8SprkGV924joqwPnLzL7M5FOctNMrIqJeZydWeOtZBrqLvyLRbhgYxG+SaQfVWxl
+         22Aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796669676; x=1797274476;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
+        b=x1n/55VhqJmhBNBLqA3yi0l0ATtuUXy8io0/nCWI8fa37G22SFfNUzeTqLRj1kY9pr
+         r+qkn1M23uSRLT45e/DlsfSsDe8SHU2URsgZGVogMrB/CFpEnt7UeN3n8hnPZHJJIx7c
+         MwvcF5pkdy4ReFwO7eAFJYwzZfE6CKBuSLEFQJRZfT7JUUIMMtXC+UBHfyAEfa48ZNVh
+         imwxz9NapPOqJ91tiKLyoMkSlkfHI7NoiDm403q4zPvkv7HfuWAe7Y07IjzK8dyjS3aO
+         wTmNa/FAqL+FjISD9bjFnUOZ8UxECUrbmHscNwpMh5YRqNhuoYf5E51BIzc05G4G8E+4
+         uy3A==
+X-Forwarded-Encrypted: i=1; AL+hErEdtaAsq+W0SagGVIiNBH35l5rRkVixygS9G1XVCC6yEuUHl1OU/TriALa5wUDbI6VunB/nMu6LAruOXTk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Mey81UdsYmygBC/gRyQ4k9ECkcLXT6sU/+t/HUg16UYjj+WeY
+	OjtikrG213r0oFlMDU2wyxtn4Tox4uCgDIDqMuA9G39oarMPHBkHFxFPB38L/Ec20A==
+X-Gm-Gg: AZFdTZdENgdnjZoLTtjLnIEnxJbF7gNKvplaPWonNUff6mcLZvopCTnG+TYGt7R/6Qr
+	jN/2gydnpWWXlKhG/pEiOjju7KOOAdpIeJQbWY3jmfA7x5XF1dcpfjzMlqEzNf5AIjtw5vyLylp
+	B9Vmgt7GolQEe8lc/YMPF61qXS8UT7yIqEheV5HyVsReMJneBy0CmNgi6uLdpDf4lRAk0hDaoZr
+	TofbxXO+HN3aA/FWaQjHbSglJgla1ESlzZNDmlJopToms9RxcdQE56cssFbL4HmNiwLct7/YWAw
+	RIKVbH66gTDZZQC/MMS/yRvMOJO9tWTA1EkPOqDRu3OVWaTrpcpUd8qjdxJH4XAZwgsSmuGZR4+
+	8VOLUtMDGSMZ6f2GOoOqv9JQTEh4NXmOGJbTV1MlC+PxeO8mQXxpgcl6/XMmOYsqxr8LqseQxLz
+	MjpuGPApv5v/IppuC+9+3qKav5UZSxoGFrWLpe3WCUhuijAT2Hn9THqSebCEAV4ApN23VZ/Z6nr
+	zyTEo/e4+/b+DURtNIiyqQZVYtGWIeS82tZiWxeFEAI0J9NTVjc9ZNiQvK3cHE+4yrFKBQLh8IQ
+	yyAymgZ2KVVc1vVPZ8CKlEqCuekZd1G9JYytzXT56/tfkOyLxu019MEbqXmK6P1b
+X-Received: by 2002:a05:6a00:a213:b0:881:158b:ea8c with SMTP id d2e1a72fcca58-8de2d915297mr10046361b3a.26.1796669675252;
+        Mon, 07 Dec 2026 10:54:35 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12abdcbdsm6478790b3a.31.2026.12.07.10.54.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:54:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,122 +87,164 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] coda: init vc_mutex before register_chrdev()
-Message-Id: <18302B6B-381B-4F3A-96F0-AD42DD743F1B@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:53:21 +0800
-Cc: codalist@coda.cs.cmu.edu,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Jan Harkes <jaharkes@cs.cmu.edu>,
- coda@cs.cmu.edu
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251daa02203a1kunm82ed55b81260e5
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQhhDVhhNGU0aHU9OGUlISVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
-	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=NbQVk+Ycd6l3GAE/vd7SkTCDLmLbCt9PAexLGjDJVaOorPc7NYBA/ut1NTVHNrMgUEbSRfZFilXQ/Cca0h6p6t1tHcQm1oCehmFgFnMKn7iSoE2nAnUNMHdqCacU8GkjUPA50g+8wwpHykzpAucqkejMnlBE4xysiY+0FqDZ1TY=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=uNqi/vlIPpRVnpuUJND3kdc7gCtolhBflgwPr4Kz2Rs=;
-	h=date:mime-version:subject:message-id:from;
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 10:54:33 -0800
+Message-Id: <DNEQ8TOH2D0W.BLLHFV01LIKM@google.com>
+Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
+ Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
+ "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
+ <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
+ <vipinsh@google.com>
+Subject: Re: [PATCH v2 04/17] PCI: Save PCIe state in the saved capability
+ store
+From: "David Matlack" <dmatlack@google.com>
+To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-5-dmatlack@google.com> <axSAst7RrbhjpzKg@wunner.de>
+In-Reply-To: <axSAst7RrbhjpzKg@wunner.de>
 
-init_coda_psdev() calls register_chrdev() before it runs mutex_init()
-on coda_comms[].vc_mutex.  coda_comms is a zero-filled static array,
-so once register_chrdev() has returned, an open() of a device node
-with that major number reaches coda_psdev_open(), which locks
-vcp->vc_mutex while that mutex is still all zero.  The module's own
-/dev/cfsN nodes are created in the same loop, after their
-mutex_init(), so reaching the window takes a node that is already
-there: someone with CAP_MKNOD creates a major-67 node, coda is
-loaded, and an open() that lands in the window hits the lock.
+On Sat Dec 5, 2026 at 1:22 PM PST, Lukas Wunner wrote:
+> On Fri, Nov 06, 2026 at 12:42:05AM +0000, David Matlack wrote:
+>> +static void pci_reserve_pcie_state(struct pci_dev *dev)
+>> +{
+>> +	unsigned int i;
+>> +	int rc;
+>> +
+>> +	if (!pci_is_pcie(dev))
+>> +		return;
+>> +
+>> +	for (i =3D 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
+>> +		unsigned int off =3D dev->pcie_cap + pcie_saved_regs[i];
+>> +
+>> +		rc =3D pci_reserve_saved_cap(dev, off, sizeof(u16));
+>> +		if (rc) {
+>> +			pci_err(dev, "unable to reserve PCI Express save state (%pe)\n",
+>> +				ERR_PTR(rc));
+>> +			return;
+>> +		}
+>> +	}
+>>  }
+>
+> The code comment in pci_reserve_saved_cap() says that in the
+> "off + len > PCI_CFG_SPACE_EXP_SIZE" case, the function fails
+> "silently", but here it fails with an error message?
+>
+> The other two error cases in pci_reserve_saved_cap() are both
+> caused by programming errors which result in a WARN splat.
+> An additional error message probably doesn't add much value.
+>
+> So maybe get rid of the error message?
 
-With CONFIG_DEBUG_MUTEXES the first lock in that window trips the
-magic check in __mutex_lock().  The check runs through
-DEBUG_LOCKS_WARN_ON(), which also switches lock debugging off for the
-rest of the boot.  One WARNING is printed, then the open completes.
-Trace from a v7.3 KASAN/lockdep test kernel with an unmodified coda
-module:
+I'll drop the error messages from all of the per-capability reserve
+helpers.
 
- DEBUG_LOCKS_WARN_ON(lock->magic !=3D lock)
- WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500
- CPU: 1 UID: 0 PID: 88 Comm: coda_open_loop Not tainted 7.3.0 #1 =
-PREEMPT(lazy)
- RIP: 0010:__mutex_lock+0xa49/0x1500
- Call Trace:
-  <TASK>
-  coda_psdev_open+0x75/0x1a0 [coda]
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  </TASK>
+The comment was meant to say that the store fails quietly and leaves
+reporting to the caller, but a capability name doesn't add much. In v3
+the store will print a single warning itself, with the offending offset,
+the first time a device describes a register past the end of its config
+space. And with the bitmap allocated in v3, an allocation failure will
+be reported once during device setup rather than by every capability.
 
-Without debug options nothing checks the mutex, and a zero-filled
-struct mutex already has owner =3D=3D 0, an unlocked wait_lock and no
-waiter, which is what mutex_init() sets up, so a single open()
-completes silently.  With CONFIG_DEBUG_SPINLOCK alone the zeroed
-wait_lock can trip the spinlock magic check when a contending open()
-gets as far as wait_lock in the slow path (from code reading; only
-the debug kernel was run).
+>> @@ -1873,14 +1891,13 @@ static void pci_restore_pcie_state(struct pci_de=
+v *dev)
+>>  	 */
+>>  	pci_bridge_reconfigure_ltr(dev);
+>> =20
+>> -	cap =3D (u16 *)&save_state->cap.data[0];
+>> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
+>> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
+>> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
+>> -	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
+>> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
+>> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
+>> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
+>> +	for (i =3D 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
+>> +		u16 reg =3D pcie_saved_regs[i];
+>> +		u16 val;
+>> +
+>> +		if (pci_read_saved_cap_word(dev, dev->pcie_cap + reg, &val))
+>> +			pcie_capability_write_word(dev, reg, val);
+>> +	}
+>>  }
+>
+> The API would be more fun to use if the return value wouldn't have
+> to be checked, e.g. if the following was possible:
+>
+> 	pcie_capability_write_word(dev, reg,
+> 				   pci_read_saved_cap_word(dev,
+> 							   dev->pcie_cap + reg);
+>
+> Or alternatively:
+>
+> 	val =3D pci_read_saved_cap_word(dev, dev->pcie_cap + reg);
+> 	pcie_capability_write_word(dev, reg, val);
+>
+> Naively, one would assume that the purpose of the if-condition is to
+> check whether the word has actually been saved before.  But that's
+> not what the if-condition does.  It once again checks for programming
+> errors or a nonsensical location of the PCIe Capability.  Perhaps
+> it's okay to just return 0 in that case and emit a WARN splat
+> (or fail silently for the nonsensical location).
 
-Initialize the vc_mutex locks first, so that no open() can reach them
-before they are set up.  The /dev/cfsN nodes are still created after
-class_create(), as before.
+The if-condition also covers the case where the store couldn't be
+allocated, where returning 0 would mean writing zeros to Device Control,
+Link Control, etc. on restore. But that's better handled once per
+function than once per register.
 
-Fixes: da47c19e5c74 ("Coda: replace BKL with mutex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+So in v3 the get accessors will return the value, and the few callers
+that write a saved value back (PCIe, L1SS, VC and the Device Control
+update in pcie_set_mps()) will check a new pci_saved_config_available()
+once up front. Trying to get a value that was never reserved, or getting
+one when the store isn't available, will WARN since both indicate a
+kernel bug.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
-CONFIG_DEBUG_MUTEXES=3Dy, with the unmodified coda module: an open()
-between __register_chrdev() and mutex_init() produced the WARNING
-above in 4/4 runs of a tight open()/close() loop on a second CPU and
-in 3/3 runs with the window stretched to 1 s by a kretprobe test
-module.  With this patch applied the same two tests gave no WARNING
-(4/4 and 2/2 runs), and open()/close() of /dev/cfs0..4 after a normal
-module load is unchanged.  fs/coda/psdev.c is identical on v7.3 and
-on master d14d00a5fea1, where the module builds without warnings
-with this patch (not run there).  Retested on v7.4-rc6
-(292ac9b693fa): the unmodified coda module from that tree still
-reproduces the same WARNING in 3/3 boots, with the same
-DEBUG_LOCKS_WARN_ON signature at kernel/locking/mutex.c:625.
-A reproducer is available on
-request.
----
- fs/coda/psdev.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Eventually I'd like to fail creating the pci_dev if allocating the
+saved state fails, at which point pci_saved_config_available() can go
+away too.
 
-diff --git a/fs/coda/psdev.c b/fs/coda/psdev.c
-index 3c3148588491..d12006c05ed1 100644
---- a/fs/coda/psdev.c
-+++ b/fs/coda/psdev.c
-@@ -356,6 +356,9 @@ static const struct file_operations coda_psdev_fops =
-=3D {
- static int __init init_coda_psdev(void)
- {
- 	int i, err =3D 0;
-+
-+	for (i =3D 0; i < MAX_CODADEVS; i++)
-+		mutex_init(&coda_comms[i].vc_mutex);
- 	if (register_chrdev(CODA_PSDEV_MAJOR, "coda", &coda_psdev_fops)) =
-{
- 		pr_err("%s: unable to get major %d\n",
- 		       __func__, CODA_PSDEV_MAJOR);
-@@ -367,7 +370,6 @@ static int __init init_coda_psdev(void)
- 		goto out_chrdev;
- 	}	=09
- 	for (i =3D 0; i < MAX_CODADEVS; i++) {
--		mutex_init(&(&coda_comms[i])->vc_mutex);
- 		device_create(coda_psdev_class, NULL,
- 			      MKDEV(CODA_PSDEV_MAJOR, i), NULL, "cfs%d", =
-i);
- 	}
+>> +++ b/drivers/pci/quirks.c
+>> @@ -5561,27 +5556,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev=
+ *pdev)
+>>  		ret =3D pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
+>>  		if ((ret !=3D PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
+>>  			pdev->cfg_size =3D PCI_CFG_SPACE_SIZE;
+>> -
+>> -		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
+>> -			return;
+>> -
+>> -		/* Save PCIe cap */
+>> -		state =3D kzalloc(sizeof(*state) + size, GFP_KERNEL);
+>> -		if (!state)
+>> -			return;
+>> -
+>> -		state->cap.cap_nr =3D PCI_CAP_ID_EXP;
+>> -		state->cap.cap_extended =3D 0;
+>> -		state->cap.size =3D size;
+>> -		cap =3D (u16 *)&state->cap.data[0];
+>> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
+>> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
+>> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
+>> -		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
+>> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
+>> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
+>> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
+>> -		hlist_add_head(&state->next, &pdev->saved_cap_space);
+>>  	}
+>>  }
+>
+> Took me a while to understand why these lines are no longer needed
+> (the explanation is buried in the commit message) but this is a neat
+> simplification.  Same for the ASPM changes.
 
+Thanks. I'll move the explanation into its own paragraph near the top of
+the commit message in v3, here and in the ASPM patches.
