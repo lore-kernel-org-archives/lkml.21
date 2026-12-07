@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618049;
-	b=wBEU7L2F7zHUPrPpvgP8IVgfVWpDegngeWdcozvEvjrsC5gJQky68OFYox5BlJ6RXJgN
-	 8ytH7KS0A4Tz91UeCJzjTv4rGas2ldXVa5X+hAWq0FTKSP/fL+jWdF9m09H7cqtcNVAXK
-	 CcvYtjS7AlHSzPf3I6MLSo3shQKxZF13caiVoOkl/8QxP5uQzfTObNvoF0SnLdaykeIrX
-	 0sVn6ZB294lEwrebGyE+GQM3HikfADCr1LICZEDwZa/S1f4eafU7LVKFZ1o3ddo8XRIWT
-	 PnXIZh7OcVshJvEydSnLdJUaDiwxEaNX+TAxzRyxC8ce6Ss8q2ZP9pgs8Kpvx3AirtQ==
+	t=1796618046;
+	b=qlfFt1pgecXa2Hx78way26vxGRkmfk1tGvdvBDDjtsN8SOY/vXaq3ioSX6J9UfWD33Oi
+	 bWiOa0z1jV7ozMofW8s1JGQzMp+BlRst/urMVakyfNZw6SOhUhLduP9Jn6ktMgbJi2mcP
+	 DGqtX6OlAu63ADlyNAmAfc+YLrKLUSLlo8lrDWBQJIbaLKufVq/9zulG8X5ChZNekfW7m
+	 q2Azu3zG1Wz3pBqovjmm9xhXkEjrlZcRLawD2ErESXR3Wk+Xg4KKSuGfkiB9Deop/zhPy
+	 ugLr7C4Z7qzYBlBmaMLJpZiRlp3lv1ub7iPZMbQJmFy13DAJw4MSb79KH6K4ojhsGfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4otg6Gn8n2Dql3BDSZV29l3v0L06DuBv9PvB6qLGz0E=;
-	b=hlAOQkyhcnGzB6nF47F7G69CoVVuVhN2NNmmVdNT8EN45oI4XnCPQYVjrIdF8to+JzL1
-	 lHtpkwg3hu+olxaMdAHU0EOiINJLSEniN8NYV805R9KwsGwVu4w0h9yudIXRNoegbbbgf
-	 SOrfZSrGDm1J+miBiI5WzoWGIlXlyvsMGkEt+yCZ23RSnZ8Uk0nYrpetXyJ0JbvvV6z9r
-	 t7yVvgi+4ji9VSgVWwveMBr9z3ARMy/53mmbtlao3GxACr3qS9Kir3KG/EiP3Bb4/GFfa
-	 M1V7dCcEBL7Rwn44tr0yRM7ghtSBbxo3krQ0ilGwW/315JO21FYxbsLYwKQ3+DlSZQg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=5qzKr05U0HUiMJBtUZfJLupPLl3jJW4pPqKtTxQ3Vpc=;
+	b=jNfAR16Ep8hVPsCHYoBtBSLe9gPi9deOmW1uXFwoWC3q5dgvrQFZpXRt/9rI0JTlQc8C
+	 SpvaMc23NijEn6rlb6WOFAY5wyASaNwPkNPo88I1qcgd5PmvmcJsY0l5S0f4EZ9EbWmrm
+	 IX00+brDkwvbRxk6OZVm5M71G4wcXchykxX6Adp4KWD1Jqi7qC+GxfJ+q6XQZah1LiUy0
+	 busdCgVqwjYtZrnu6NEjLZxa38z/xU/5wZsPBZsZT7oevtlyq3v8RIUO1jNmYEpwbTGMm
+	 Ja6kJv0RyDiJY3MkRZWxTwVvvd9o98fOUpUnifO+8LEGX1p43qRrOE5Bg4sdrtx+XWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZGpBDfP;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dmarc=none header.from=dilger.ca;
+	spf=pass smtp.mailfrom=dilger.ca;
+	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rJygboBY;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88283606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88283606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3032606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3032606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZGpBDfP
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-387568f8f14so2954973eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:34:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rJygboBY
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04e3bf46dso26139675ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:34:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618049; x=1797222849; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4otg6Gn8n2Dql3BDSZV29l3v0L06DuBv9PvB6qLGz0E=;
-        b=mZGpBDfPvPPN+639AP+wDz9jYXvFADzyKx+qTQ+7ZzgpB2ZuxovxNPgZDb8AHlt7gr
-         z/MgSIS/PRQTNIoQDQcNGaQc4hg62B6UjRi2vnRbIpA9nH6Jiqhgm+xcrysy/YZmv48A
-         vetzXEc9uhNYAzvnjBaYukZdf2VBpENTY+QBC+n/JGQI130BiDq49VRP24LGqIUviIFB
-         dxXSOjeHZpNe4RwHjpGukaEAZroCSrdb22Qo02oxt7BTBvrJb6O6FJH8wp7Xgr9v0jC4
-         h7oQiKbCr+mo7uxBrjxpo9PSoXpPmCUMN+bIu4v7QJY16mm7B3PBw6TgG0C/zmTuloF2
-         gQ0w==
+        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1796618045; x=1797222845; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5qzKr05U0HUiMJBtUZfJLupPLl3jJW4pPqKtTxQ3Vpc=;
+        b=rJygboBYjlhjNURxwkgqpCNDsY9X0/2suSaZEFj4ISieklbr6QV9H7cY8Hj6n1Pl0h
+         WMwrwKZO566H8giZ3fX9M26AIv7Oy4Ee36+Asz8bNzJzIKu1fiH/xrxs7Hv0sPfRvlW7
+         J7wU1FMknznW+o04LbWggCWpWK8ZO3zdv+xthCL+ivEsbVOHox/wuL6GyD858Xmr6+mZ
+         FCyF65Uua6o0bWMJpHJ9xlO4/rNwmIWW3BoJiXzOqNP+BBZoKM7IAYHx7lnWebZUZZPl
+         7tu/hKDbH+MC4OFB05bRHL0XwuinWrNo63t788dELLF9LGN10VuFI5rh3gM+Lzil6bpd
+         AaWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618049; x=1797222849;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4otg6Gn8n2Dql3BDSZV29l3v0L06DuBv9PvB6qLGz0E=;
-        b=xVGKJj0Pq3rFnmBf8C+W1n8C8LBxOtli0PTOvf+3qWD5VpERJbxQnYqBBPAeuo4Dz9
-         dKQw0WUiM4kbP3nyQrOjLcpfbvJ7rhmXYKcheUsDM7xeRXOrEHaQDOoyF9q3bn94w+Q8
-         C09U/ROwFaHDb631L161tXalafo1XYHBOP20hJZxlQouKGosEDDKV/0LFQSnrKYpfSsd
-         VAm8iNOdxBn5g9UOPI67QPA3Sd5BnTR47sWWWo+fbjZ6cLpCgb+8PB0k8VUYiUQSBwCl
-         Zc4SjfHm6qN2f5Rk0sQeIt/fsWOZhgK12HyAjv3f24YrukrQkN3sX3ko0s0bdv3YoEOz
-         6F+A==
-X-Forwarded-Encrypted: i=1; AL+hErEIfQF6INvnBiOyjZLenzbUNuPPli8/Z4MANN53AykyHH4Ibvu9kzBwj+q3+tYvFTQwOxq9xm/QGSsPB5M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYg0QVML13tPrSQ/tP0O3WZf9j80O4fg/iTuJ2QeAfffRhwg85
-	/2t5ZMY/8kTUGIdAyVLje9/BNFgSMLIbMVUkfaqvFHuHm2Qq7Fr0F+Ed9SMUWkpYGAyCDCshaFa
-	Ow3qDOhHUOA==
-X-Received: from dybnl5.prod.google.com ([2002:a05:7300:cf85:b0:386:c57e:ee36])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:20c9:10b0:386:b26b:d67a
- with SMTP id 5a478bee46e88-38756aa4c35mr7593090eec.12.1796618048492; Sun, 06
- Dec 2026 20:34:08 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:32:58 -0800
-In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796618045; x=1797222845;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5qzKr05U0HUiMJBtUZfJLupPLl3jJW4pPqKtTxQ3Vpc=;
+        b=le71dbqCWQuH+Kog4Xjhpq7KaJBkY+1zr70kVYXYGGzpIvvCmszYrVybtM1cAUV7Y0
+         734IAG2wuyUTgvMu99HYJ6Aw7qXwfDgAwwYF6awnrDVtDcwbQG3q63EbaVUdZvGFx2Yb
+         HAFe6ZpKy8FF/EVVzz71LJsHJOHJugoj0pSvfTHzK8UwWX/1ssxR4RgiDdj5uZTKRb4G
+         8Alxco/IObZVrNRgItnx1u9UaKcuhkn38TsaqkUivn/tPdd52WAZl8Ceh6VAyHVUJph7
+         m16BnChZhh8tIT3wY6TcHYwV7RaMtfs9eHn/CBGl8RUxJjH3dfZ0YG8omqEQlHuxMzIA
+         bIcA==
+X-Forwarded-Encrypted: i=1; AL+hErGmfyHjZ9NWZRVgVg6hpAoyoCha0YuHQnblJAdY3HFIl6JqYnJix2qtfZs7cfpMNLL9ljvCdEohLKhKmnM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrzkCSDpr5yGoO029wRqkoOOjwVSQDpYOlU2WI67rmDjQArrnK
+	RGxGeS0KE26w8EOmfRC6/7FtguF/KDq7EF6FaKT62CR7CRcqEYOqNQ3ZbVjUTJKF1kE=
+X-Gm-Gg: AZFdTZfiOdtJBmbqgIj8n8rPdF/u7Yq9Dn9mpaYciBcMSThvV06j2cJWQBLEdsL3a5a
+	0CAtU42QSNgOdZ5/9zxS8DUS6QTmNlxTVanJtuyNAxkmHpm19Ct7AVcIgsDAMLBbxCRfitateUH
+	Dh3i6pMJxXSyYX8Xezjhdc4GQtsDV9RoRGeDk8z8y6RU/iWVyrVS1F3DZn1tlKBfiO3d7x1xTnB
+	7JqRkmO+5isWgHqxxoE3rHvyucgbQmyKcFoKBKQIgQ4vkMxKyYBe+BfwoWdcB0nuCkBzmG5ekzm
+	S7RDzr+OoORR4mAYCLI2kQv1e7wkhFCQLRptjTgoI/wq3YB0fdipst8IDEP+A0gydllFN2VTh/7
+	rc0Cj/vW5FuZLFgcZ0pV3BaCRAiydN/iZIU4CfSoz1YOwG59K3JVGxc2qQ8mhJJra+XH7xJ/dFx
+	emvIyuHMksH8MuzMwWl8B3mC2wjcQbqxOKfloFzfyCTFEg5RQm9FjG+ID0qOumsPAXHWuJl5vjm
+	8h7LPzpu4N6/ZAEPjONUIHxdYmBoePlssPV1+e/ylQECsp6zy8vLsl5Y41pOLqSdlho8U6Srsq7
+	nQMsckwLJpZ8T71lMEqnQVIGkAS6E9P00GtnkwuD2SC6vGVelKkFvK/14BxhSPOvEpcSg1f+k5v
+	3yjVjzxE=
+X-Received: by 2002:a17:902:e80d:b0:2ed:916:2a98 with SMTP id d9443c01a7336-2f1ba1dcd50mr101718135ad.45.1796618044682;
+        Sun, 06 Dec 2026 20:34:04 -0800 (PST)
+Received: from smtpclient.apple (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c186sm41829305ad.31.2026.12.06.20.34.03
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 06 Dec 2026 20:34:03 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,153 +90,153 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207043316.1158103-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-16-irogers@google.com>
-Subject: [PATCH v4 15/32] perf test: Make the CPUID matching test architecture independent
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.3\))
+Subject: Re: [PATCH] ext4: bound dot and dotdot of dx_root by the dirent tail
+From: Andreas Dilger <adilger@dilger.ca>
+In-Reply-To: <20261206125921.1326009-1-piyus@iiitd.ac.in>
+Date: Sun, 6 Dec 2026 22:33:52 -0600
+Cc: Theodore Ts'o <tytso@mit.edu>,
+ linux-ext4@vger.kernel.org,
+ Baokun Li <libaokun@linux.alibaba.com>,
+ Jan Kara <jack@suse.cz>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Zhang Yi <yi.zhang@huawei.com>,
+ "Darrick J . Wong" <djwong@kernel.org>,
+ linux-kernel@vger.kernel.org,
+ Kapil Vaswani <kapil@presceralabs.ai>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <4F02173F-EEF2-4A74-9558-1649AC421C56@dilger.ca>
+References: <ext4-dx-root-dotdot.20261206@iiitd.ac.in>
+ <20261206125921.1326009-1-piyus@iiitd.ac.in>
+To: Piyus Kedia <piyus@iiitd.ac.in>
+X-Mailer: Apple Mail (2.3864.700.51.1.3)
 
-The arm64 CPUID matching test called strcmp_cpuid_str(), whose arm64
-MIDR comparison was only built for arm64. Now that strcmp_cpuid_str()
-is given the ELF machine of the CPUIDs and all of its comparisons are
-in util/header.c, the test can run on every architecture.
+On Dec 6, 2026, at 06:59, Piyus Kedia <piyus@iiitd.ac.in> wrote:
+>=20
+> make_indexed_dir() moves out of block 0 everything between the end of
+> the '..' entry, which it takes at its fixed offset, and the start of
+> the dirent tail:
+>=20
+> fde =3D &root->dotdot;
+> de =3D (struct ext4_dir_entry_2 *)((char *)fde +
+> ext4_rec_len_from_disk(fde->rec_len, blocksize));
+> len =3D ((char *) root) + (blocksize - csum_size) - (char *) de;
+> ...
+> memcpy(data2, de, len);
+> memset(de, 0, len); /* wipe old data */
+>=20
+> ext4_check_dx_root() only rejects a '..' that reaches the end of the
+> block.  With metadata_csum the entries end csum_size (12) bytes
+> earlier, so a '..' that ends inside the tail passes, and len, an
+> unsigned int, wraps: '..'.rec_len 1004 in a 1 KiB block gives
+> 0xfffffffc.  The walk that runs just before, ext4_find_dest_de() from
+> add_dirent_to_buf(), checks each entry against the tail, but it steps
+> from '.' by '.'.rec_len, which ext4_check_dx_root() also bounds only =
+by
+> the block end, and a '.' of rec_len 24 steps over '..'.  A crafted
+> image with such a block 0, and a create whose name does not fit:
+>=20
+>  BUG: KASAN: slab-out-of-bounds in make_indexed_dir =
+(fs/ext4/namei.c:2114)
+>  Read of size 4294967292 at addr ffff888045ea03f8 by task =
+syz-executor/9604
+>   __asan_memcpy (mm/kasan/shadow.c:105)
+>   make_indexed_dir (fs/ext4/namei.c:2114)
+>   __ext4_add_entry (fs/ext4/namei.c:2283)
+>   ext4_add_nondir (fs/ext4/namei.c:2320 fs/ext4/namei.c:2643)
+>   ext4_create (fs/ext4/namei.c:2689)
+>=20
+> KASAN skips the copy it reports, but reports only once, and the
+> memset() is then carried out: it zeroes memory from the directory
+> block onwards until the kernel crashes.  Without KASAN the memcpy()
+> runs first, for the same length, into the new block's buffer.
+>=20
+> The bound came with the "invalid rec_len for '..'" check in
+> make_indexed_dir(), before there was a dirent tail.  The commit named
+> below made len stop at the tail and left the check at the block end;
+> commit 50ea741def58 ("ext4: check dot and dotdot of dx_root before
+> making dir indexed") moved the check into ext4_check_dx_root() as it
+> was.
+>=20
+> Bound '.' and '..' by the start of the tail when the filesystem has
+> metadata_csum, as the walk does; len is then at least 1.  This also
+> rejects a '..' that ends exactly at the tail (len 0), which otherwise
+> ends in the WARN_ON_ONCE(split =3D=3D 0) in do_split().  A directory =
+the
+> kernel wrote does not get to make_indexed_dir() with either: its '.' =
+is
+> 12 bytes long, so the walk checks '..', and a '..' reaching the tail
+> would have had room for the new name.
+>=20
+> We found this with a syzkaller-based fuzzing harness driven by an AI =
+tool.
+>=20
+> Fixes: b0336e8d2108 ("ext4: calculate and verify checksums of =
+directory leaf blocks")
+> Closes: =
+https://lore.kernel.org/r/ext4-dx-root-dotdot.20261206@iiitd.ac.in/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
-Move the test from arch/arm64/tests to tests, as a "CPUID matching"
-suite with an "arm64 MIDR" test case.
+Reviewed-by: Andreas Dilger <adilger@dilger.ca>
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/arch/arm64/include/arch-tests.h     |  1 -
- tools/perf/arch/arm64/tests/Build              |  1 -
- tools/perf/arch/arm64/tests/arch-tests.c       |  4 ----
- tools/perf/tests/Build                         |  1 +
- tools/perf/tests/builtin-test.c                |  1 +
- .../perf/{arch/arm64 => }/tests/cpuid-match.c  | 18 ++++++++++++++----
- tools/perf/tests/tests.h                       |  1 +
- 7 files changed, 17 insertions(+), 10 deletions(-)
- rename tools/perf/{arch/arm64 => }/tests/cpuid-match.c (74%)
+> ---
+> Tested on ksmbd-for-next (d70570cf8003), whose fs/ext4 is identical to
+> mainline master (9437ee8b6cf6) and to ext4/dev (aceadbccd428), with
+> KASAN, the same config before and after.  A 1 KiB-block filesystem
+> with metadata_csum, made fresh for every run, a one-block directory
+> with '.'.rec_len 24 and the '..'.rec_len below in its block 0, then a
+> create that does not fit:
+>=20
+>  before   '..' 1004: KASAN read of 4294967292 bytes in
+>           make_indexed_dir() (:2114) in 6 of 6 boots (the fuzzer's
+>           program once); with KASAN's single report the memset()
+>           then ran and the kernel panicked (4 of 4); '..' 1000:
+>           WARNING in do_split() (1 of 1)
+>  after    no report and no warning in 3 boots, each running the
+>           fuzzer's program, ours twice and '..' 1000: the create
+>           fails with EUCLEAN and "Corrupt dir, invalid rec_len for
+>           '..'"
+>  control  both rec_lens as written: both kernels index the
+>           directory and create the file
+>=20
+> Before v6.11 the check is in make_indexed_dir() itself (50ea741def58
+> moved it into ext4_check_dx_root()); stable trees without that commit
+> need the same bound there.
+>=20
+> fs/ext4/namei.c | 7 +++++++
+> 1 file changed, 7 insertions(+)
+>=20
+> diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+> index b2753daad49f..5f96e87f49a2 100644
+> --- a/fs/ext4/namei.c
+> +++ b/fs/ext4/namei.c
+> @@ -2017,6 +2017,13 @@ static bool ext4_check_dx_root(struct inode =
+*dir, struct dx_root
+>  	unsigned int blocksize =3D dir->i_sb->s_blocksize;
+>  	char *blockend =3D (char *)root + dir->i_sb->s_blocksize;
+>=20
+> +	/*
+> +	 * make_indexed_dir() moves out what follows '..' up to the =
+dirent
+> +	 * tail, so '.' and '..' have to end before the tail starts.
+> +	 */
+> +	if (ext4_has_feature_metadata_csum(dir->i_sb))
+> +		blockend -=3D sizeof(struct ext4_dir_entry_tail);
+> +
+>  	fde =3D &root->dot;
+>  	if (unlikely(fde->name_len !=3D 1)) {
+>  		error_msg =3D "invalid name_len for '.'";
+> --=20
+> 2.34.1
+>=20
 
-diff --git a/tools/perf/arch/arm64/include/arch-tests.h b/tools/perf/arch/arm64/include/arch-tests.h
-index 474d7cf5afbd..2b3834a5ddbb 100644
---- a/tools/perf/arch/arm64/include/arch-tests.h
-+++ b/tools/perf/arch/arm64/include/arch-tests.h
-@@ -4,7 +4,6 @@
- 
- struct test_suite;
- 
--int test__cpuid_match(struct test_suite *test, int subtest);
- extern struct test_suite *arch_tests[];
- 
- #endif
-diff --git a/tools/perf/arch/arm64/tests/Build b/tools/perf/arch/arm64/tests/Build
-index d44c9de92d42..bd15c6bbc1b2 100644
---- a/tools/perf/arch/arm64/tests/Build
-+++ b/tools/perf/arch/arm64/tests/Build
-@@ -2,4 +2,3 @@ perf-test-y += regs_load.o
- perf-test-$(CONFIG_DWARF_UNWIND) += dwarf-unwind.o
- 
- perf-test-y += arch-tests.o
--perf-test-y += cpuid-match.o
-diff --git a/tools/perf/arch/arm64/tests/arch-tests.c b/tools/perf/arch/arm64/tests/arch-tests.c
-index 74932e72c727..ad16b4f8f63e 100644
---- a/tools/perf/arch/arm64/tests/arch-tests.c
-+++ b/tools/perf/arch/arm64/tests/arch-tests.c
-@@ -3,13 +3,9 @@
- #include "tests/tests.h"
- #include "arch-tests.h"
- 
--
--DEFINE_SUITE("arm64 CPUID matching", cpuid_match);
--
- struct test_suite *arch_tests[] = {
- #ifdef HAVE_DWARF_UNWIND_SUPPORT
- 	&suite__dwarf_unwind,
- #endif
--	&suite__cpuid_match,
- 	NULL,
- };
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index a95ca6cbcb6d..23f6a8fbadd1 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -45,6 +45,7 @@ perf-test-y += stat.o
- perf-test-y += event_update.o
- perf-test-y += event-times.o
- perf-test-y += expr.o
-+perf-test-y += cpuid-match.o
- perf-test-y += backward-ring-buffer.o
- perf-test-y += sdt.o
- perf-test-y += is_printable_array.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index f88e4ad8a319..667dff6b7c8a 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -194,6 +194,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__subcmd_help,
- 	&suite__kallsyms_split,
- 	&suite__namespaces,
-+	&suite__cpuid_match,
- 	NULL,
- };
- 
-diff --git a/tools/perf/arch/arm64/tests/cpuid-match.c b/tools/perf/tests/cpuid-match.c
-similarity index 74%
-rename from tools/perf/arch/arm64/tests/cpuid-match.c
-rename to tools/perf/tests/cpuid-match.c
-index b073ac33ea9b..83e2ca39a853 100644
---- a/tools/perf/arch/arm64/tests/cpuid-match.c
-+++ b/tools/perf/tests/cpuid-match.c
-@@ -1,13 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
- #include <elf.h>
-+#include <stddef.h>
- 
--#include "arch-tests.h"
--#include "tests/tests.h"
-+#include "tests.h"
- #include "util/header.h"
- 
--int test__cpuid_match(struct test_suite *test __maybe_unused,
--			     int subtest __maybe_unused)
-+static int test__cpuid_match_arm64(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
- {
- 	/* midr with no leading zeros matches */
- 	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410fd0c0"))
-@@ -36,3 +36,13 @@ int test__cpuid_match(struct test_suite *test __maybe_unused,
- 
- 	return 0;
- }
-+
-+static struct test_case tests__cpuid_match[] = {
-+	TEST_CASE("arm64 MIDR", cpuid_match_arm64),
-+	{ .name = NULL, }
-+};
-+
-+struct test_suite suite__cpuid_match = {
-+	.desc = "CPUID matching",
-+	.test_cases = tests__cpuid_match,
-+};
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index c0fb260d3f2f..281cccbfaec2 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -205,6 +205,7 @@ DECLARE_SUITE(uncore_event_sorting);
- DECLARE_SUITE(subcmd_help);
- DECLARE_SUITE(kallsyms_split);
- DECLARE_SUITE(namespaces);
-+DECLARE_SUITE(cpuid_match);
- 
- /*
-  * PowerPC and S390 do not support creation of instruction breakpoints using the
--- 
-2.56.1.915.g69d5ec7298-goog
+
+Cheers, Andreas
+
+
+
+
 
