@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796637334;
-	b=RajFx49LgMS5z2dtHN5/4VTdWIOmlGhW48n1132h1oO8M7KZWjvvt9zQHkXFOQw5GH1A
-	 VuRHAvCdaldXXVXZIZrMmdgIGB9vcCGEYcEdgMRGaMsKbDb8zjMwSDUPDjcYdJhch23GP
-	 BMgTKPwCeRWariv2m4TeI8du5KbV4kz7XK/y1aCvHq4s2Sl6RopYnSkYdK+FQ0b8Fv+d5
-	 MP8SeyXczDZOnBzrje5ECfQ5/iFkZoOSIXhz4+HI+i9iQa8dJCqw+WM8aYgFbYOdN6Vu/
-	 93yEvigo8cwf/yqj162UnhI+pSQDdaC5i4jPhhFqu66vCz+DslYDOCa2N5DhqTTYY2A==
+	t=1796637335;
+	b=JsOXx2BKz0wpiHeIioXLUv2DTEqxjjAX4ReL3i0/lIAbXnF62vYfh9zNUraZCpybTcXD
+	 EYgenIt0yjfLwe+g2r8F0i3TStCWhiFjMATAm8atEsDwtoqqVFphHuz0BeRtwlJuFk2qF
+	 khmkjynP7NK3ZaAbOB9FLHnw//pnKWsVQeFcUGTqh7S2ikWE3/CgYEAENY0/rmbl4EwaA
+	 Xf0Rev9jr01rvDkDCV3Jh8bi0O1BWVvIuDX6DC9XRSBFmDfhwP4tNI0IkzyP3lQe7L7Dc
+	 PTwLk43Ra9zU5h862ClM4tXQxUv4srRL8P8Bu+/EcDZAtzpSVlZjZ+L/DP1CbeEzx7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637334;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ittRb/X6oNvtXpwd+sY3AUQEaafTLe3to8tCOz6Ejj4=;
-	b=rZcnmvgc5YSGW0zzBfBpDt001ROf2lAn2vrv2bIyQTZKDH1e/9Kc7bGtC267wdepcSgT
-	 HQQFhzKF+kPBG6GmZxQJjd16Sx0WTmuTVjcxJPsgX7+3syxgmuy9wY0B+LbR+AhNj/lmX
-	 t+3BhU4KqYl4TWZ21F/VTYIqXP2G856xJtxeH5tVoIxk0wgTNkG6HypIcD4F+M6keWDGY
-	 qPVeShWhgbxo7iLP+2A/zQY17ce9c0pK13HArTC6tmayqP+hZ53fv6CRzqvomgnT3HoIB
-	 aXD7yYBxqxi0iYceBcmrDeQ8H+nensBzb8uTsMoxV4YZSYawY766tt61xs3ODcf/T6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637335;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wcD8aSLf3U42ZByHIJf2pif2ZSxuPbjZY+HKhC0rveU=;
+	b=nv241db+c2TSLger3lQ4My7iPpd6uNM0oFVuR2WdO6QYurGhdo5aF+ohiRs+InbLvMBc
+	 ciIbZCUEzmYJBBwtuSzvHwZp6gAwxu0tQXn8nKOr0YBdakBehOWFp42Kz41LMHgkv0dVX
+	 guGj/EQleJcxvxlZeyXnFsE5E8/QxfyHLS/jDUkQ+EBq13rDq8rFF1JDrZ3cpkLtApIBi
+	 bSQMJzrPzbQlN3s3AOn9aj5U/6A0T9opzUrwZgI0NSwV16oRjVOItapki322fWDvIazZ2
+	 7MxnhHMz4uMba1bCRhkH52KGghx3FjPO0cMprc9bfY5OOqNXeVeLCYqKXaoFLj9NFJg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osM39o3V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IO6aL2O9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C827606A31D;
-	Mon,  7 Dec 2026 09:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFA3606A332;
+	Mon,  7 Dec 2026 09:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osM39o3V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IO6aL2O9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796637333;
-	b=uwIPf8Hu/F9ZsALqpsMOzHHOfi33NOoxtlCQ7LpARVhKo3oV5X8lCc9sl0gs9Fj+SIUI
-	 UtSnfHRnQhIEWA3fvr3/I6BBro+RbsK+a/kptqh+mofZ3iojs79SecZeFbHGD7P+U26PT
-	 PvtHJHiIx58ahy4XaCk+gnc+tZvbDsyv0sZZa07so1LfwPRzSpOdV9qoGFPAgMlzwdloH
-	 oH1vWJKMkX0PRYdUywUrpAqBjSDq0VnXqVNtr52zA2DiIw7mRy5Vbr7LOx6QSZLU8+G+j
-	 c2iUQTaXiVCMOzYNOXVpYfBao4xmGK0lSeeK2MQFp8KwHhW2bU+zJH6T4Dr5lO5usog==
+	t=1796637335;
+	b=VGBLNy/XzcTQ5x6i3ZoFBOsDDxuWttOGJ2RnOEVXLB69cJ3AcPN94/JxjAFkP8+GBORa
+	 5cPEr03h11c0gJKdSSzafESduzHosmF+vZ58LqoEK2lFGkyVtIA8qeDN9zhvirXUM0rxF
+	 PRdFCn+/s9DzMczQ0Ikk5UXZR6de8zic2oC79gSCBO4vnMF1f4Kel5kj+5ibfgAcHjTLE
+	 5P2uyExtMJMN+o/0cY7BIV0cGGcaQIcO+1VNo5WqbeS3pKTOdqLQXWDYqjH7hJtssTUuF
+	 2+3ctUWAs17R8/mmKmPUO1Ff9F1xy/36o9148AnkSBdA6jNIEj6MPmvZ9uOPeyZDftw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796637333;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ittRb/X6oNvtXpwd+sY3AUQEaafTLe3to8tCOz6Ejj4=;
-	b=JKijts639Sr05tIwFwkjOUdcAgSSfgsmeRktopr7T8R6yfxpNkHQYEbGQoUXi583auRY
-	 fMGJZ7XpLpyneCxjrK++u/RIMjviNQmy7fqnWV/udDQhhoLjZqr1gIvY1ftkqnpceNLoM
-	 8iPJjXxGl94zQlMGzmLxZEPzuO7qd+vxpy6CDGQQUKjOonf3WBfec/v930IxnL718QNng
-	 eOmbNKExQpAuJ+z03sA6gxvRhfqzakh/4kg24JaGynAM4cOIhuKWrZqr7DMu3dfKtZueJ
-	 z8dynCDytdKoM7SCqaKSgheNXOzjs0D52aOZ9Cz+NErroj2mgaFLhOYUYivycA9nsdQ==
+	c=relaxed/relaxed; t=1796637335;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wcD8aSLf3U42ZByHIJf2pif2ZSxuPbjZY+HKhC0rveU=;
+	b=HsZPVOs8Vty5DaXDOSP1OJErPkq556tC2oGDQIv7a+ZzY8c+prLBZsvCTy7Mwc7Ssira
+	 wbA3TsjrVCP50iNINpBb+kM6rE6dPXXSVtitPK1rKqzmHBr2Pb6jt44NZdaeDpDAovVMj
+	 cNXFvdPLA6NRe3v/BJVhZcEjEzhm2bDoAXJG2FTWF5Hkk3BBKBOQwiZoE9bCrSHuakika
+	 68TAt1aHYqe0PMeEXch3qK1WTT/wm6JPODBFx3pXjrk/DQKStsx4AUpx79sJjSzwLx7/2
+	 kZXJzAKQV9j6B1QPdoICA8omFrU8PCwJTax0vtYBPY9hm8Dq3V/miBKE3EzDXt1FJng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2F4801F00A07;
-	Mon,  7 Dec 2026 09:55:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B4D561F0093B;
+	Mon,  7 Dec 2026 09:55:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637333;
-	bh=ittRb/X6oNvtXpwd+sY3AUQEaafTLe3to8tCOz6Ejj4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=osM39o3V5s2lZp9Wcv/+ooROZUyEjdR3GMo6lchpaJPIqyCAUQeE1zU1dhIx4FH1x
-	 uK5JO+kxqbRrhVJq/pQAZbjFolbdX/TKRf3EVsjPPk4tlBnP/XRM43KM4LPHMXShry
-	 lMRYywvZpS4bauN4aXrN4bXWXHOUhxzYxNnZi9EQi9WiVvwE3igAATR6Ke9bIWou6G
-	 /FZ52lXhFxgCCyjTr/3ULbRGO9i2QodkivV4ol0KRHufyyxX+JRY5VVXuEtVjKoSem
-	 zSx7DsX7e5TMikuzPokc85mKSrcPuaYhqWRzC8iGvjvKfas5xyqdXqU5J4l3CNqlIp
-	 0MKrUgqrowZRQ==
+	s=k20260515; t=1796637335;
+	bh=wcD8aSLf3U42ZByHIJf2pif2ZSxuPbjZY+HKhC0rveU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IO6aL2O9XkG/759E8iAZ6gbVepSmrmaVTsbwJkfdYMsrZIBCe5hKs0ATqgNLLIEKs
+	 EoJRMBlO35zDgxe0db05KdEz4uREYmT91v3YSpBGGzX3IB9LQM9TWEhb85Tfr9+qj5
+	 D6KwreIyNZXQmoC49gNLsHFOWk2RDNKh0VIeeYHyoXce4uS/DDR4iOW93WfXiusdol
+	 mAKCRZEXPNCyt/eS0hnBDagpDL4wXj5D5sAys2gLuYdOzobTp0sO4TZI+zbkIkWoZi
+	 N+MNevUl9Ji+CnjoA4l1t9d35SfvwK5QbDX+Uv7YWyoy74wbeVWxYeWcO+NBMOmz1Y
+	 CbssC+iJWDJ8g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B01F950C32;
-	Mon,  7 Dec 2026 09:55:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 42ACF50C39;
+	Mon,  7 Dec 2026 09:55:34 +0000 (UTC)
 From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Subject: [PATCH v2 0/3] mmc: cqe: Improve CQHCI error logging and recovery
- reset handling
-Date: Mon, 07 Dec 2026 09:55:28 +0000
-Message-Id: <20261207-cqe-recovery-fix-v2-0-e5fe843058aa@chromium.org>
+Date: Mon, 07 Dec 2026 09:55:31 +0000
+Subject: [PATCH v2 3/3] mmc: block: Reset card before final CQE recovery
+ retry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,87 +84,85 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJCCFmsC/32NQQ6CMBBFr0Jm7Zi2aSpx5T0MC2kHOguoTrGRE
- O5u5QAu30v++xtkEqYM12YDocKZ01zBnBrw8TGPhBwqg1HGaaM0+hehkE+FZMWBP9j3wTpl7aV
- VGursKVT1kbx3lSPnJcl6PBT9s39iRaNCq2zfBuOG4P3NR0kTv6dzkhG6fd+/gk9aBLMAAAA=
-X-Change-ID: 20261201-cqe-recovery-fix-bbd460447801
+Message-Id: <20261207-cqe-recovery-fix-v2-3-e5fe843058aa@chromium.org>
+References: <20261207-cqe-recovery-fix-v2-0-e5fe843058aa@chromium.org>
+In-Reply-To: <20261207-cqe-recovery-fix-v2-0-e5fe843058aa@chromium.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, 
  Ritesh Harjani <ritesh.list@gmail.com>, Ulf Hansson <ulfh@kernel.org>
 Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Athira Palliprath <palliprath@chromium.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637331; l=2730;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637331; l=2108;
  i=palliprath@chromium.org; h=from:subject:message-id;
- bh=azdRCXKJJZjhRJtLuY3zxN0fT/oMR5xSCx1Xj0b5KG0=;
- b=cN4B8/qTNoSK+9vY7aPccUiVoPUf1KEMh0A+VqI7TXFEK4JNyklAndlh70B+ip5NlOl1kBHEu
- ctocJk4jKkXCeXDsEqjtJXccOlR4IjY6tY1nz2WYmZeHCsikJGht/Ds
+ bh=TssmgbBHFGGCOeX6x94hK+tlLVj/MbKuxJl50m/eUL0=;
+ b=mHomIGvL4syEDFjZLsFI0ehHBo6lQJQC7jNxyikF5Ao6pSzBVq29VLMV2TjeCwSChJZK3F+Ea
+ pCbh6/1OzVxC6T+qf4QonFmb4oOwSJ1U70tYTC4ZqXNBWBGjLzHEvVQ
 X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
  pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
 X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
  auth_id=1651
 X-Original-From: Athira Palliprath <palliprath@chromium.org>
 Reply-To: palliprath@chromium.org
+Content-Transfer-Encoding: 7bit
 
-This 3-patch series addresses diagnostics and recovery gaps in the eMMC
-CQE / CQHCI error handling path observed in field crash logs:
+From: Athira Palliprath <palliprath@chromium.org>
 
-1. cqhci_error_irq() currently logs status/cmd_error/data_error/TERRI
-   only at pr_debug() level and never reads CQHCI_CRI or CQHCI_CRA,
-   making bus CRC errors, host timeouts, and card NAND ECC errors
-   indistinguishable in production crash logs.
-2. cqhci_recovery_finish() discards failures from its final cqhci_halt()
-   and cqhci_clear_all_tasks() calls, leaving CQHCI wedged when CMD48
-   succeeds.
-3. Unlike non-CQE recovery, CQE never performs mmc_blk_reset() before a
-   failing request's final retry as long as CMD48 (which ignores CRC)
-   succeeds.
+Unlike non-CQE mmc_blk_mq_rw_recovery(), which explicitly performs
+mmc_blk_reset() before the final retry, CQE recovery retries
+MMC_CQE_RETRIES times and ends the request with BLK_STS_IOERR without
+ever calling mmc_hw_reset() as long as CMD48 (which ignores CRC)
+succeeds.
 
-Patch 1 logs the error IRQ details along with CQHCI_CRI and CQHCI_CRA
-via pr_err_ratelimited() once per recovery trigger.
-
-Patch 2 changes struct mmc_cqe_ops::cqe_recovery_finish() to return int
-so final halt/task-clear failures propagate -EIO to mmc_cqe_recovery().
-
-Patch 3 triggers mmc_blk_reset() before dispatching a failing request's
-final CQE retry.
+Mark mq->cqe_reset_needed in mmc_blk_cqe_complete_rq() when a failing
+request is requeued for its final retry during CQE recovery, so
+mmc_blk_cqe_recovery() executes mmc_blk_reset() before dispatching the
+last attempt.
 
 Signed-off-by: Athira Palliprath <palliprath@chromium.org>
 ---
-Changes in v2:
-- Patch 1: Document why debugfs err_stats is not sufficient for panic /
-  pstore crash logs, drop the redundant pr_debug() and CQHCI_IS_RED
-  branch, and inline cqhci_readl() for CQHCI_CRI/CQHCI_CRA into a single
-  pr_err_ratelimited() call (Adrian Hunter).
-- Split v1 patch 2 into separate patches 2 and 3 (Adrian Hunter).
-- Patch 2: Rename local `ret` to `finish_err` and use
-  `return err ?: finish_err;` in mmc_cqe_recovery(); order local
-  declarations by descending line length in cqhci_recovery_finish()
-  (Adrian Hunter).
-- Patch 3: Rename `cqe_recovery_reset` to `cqe_reset_needed` and remove
-  the unnecessary pre-clear before mmc_cqe_recovery() (Adrian Hunter).
-- Drop bouncing address quic_asutoshd@quicinc.com from To:.
-- Link to v1: https://lore.kernel.org/r/20261201-cqe-recovery-fix-v1-0-404b8d26fdcc@chromium.org
+ drivers/mmc/core/block.c | 6 +++++-
+ drivers/mmc/core/queue.h | 1 +
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
----
-Athira Palliprath (3):
-      mmc: cqhci: Log error IRQ details and card R1 status on recovery
-      mmc: cqe: Propagate error from cqe_recovery_finish()
-      mmc: block: Reset card before final CQE recovery retry
+diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
+index a02bb2fee..f6efec29a 100644
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -1545,6 +1545,8 @@ static void mmc_blk_cqe_complete_rq(struct mmc_queue *mq, struct request *req)
+ 	if (err) {
+ 		if (mqrq->retries++ < MMC_CQE_RETRIES) {
+ 			mqrq->flags |= MQRQ_XFER_SINGLE_BLOCK;
++			if (mq->in_recovery && mqrq->retries == MMC_CQE_RETRIES)
++				mq->cqe_reset_needed = true;
+ 			blk_mq_requeue_request(req, true);
+ 		} else {
+ 			blk_mq_end_request(req, BLK_STS_IOERR);
+@@ -1586,8 +1588,10 @@ void mmc_blk_cqe_recovery(struct mmc_queue *mq)
+ 	pr_debug("%s: CQE recovery start\n", mmc_hostname(host));
+ 
+ 	err = mmc_cqe_recovery(host);
+-	if (err)
++	if (err || mq->cqe_reset_needed) {
++		mq->cqe_reset_needed = false;
+ 		mmc_blk_reset(mq->blkdata, host, MMC_BLK_CQE_RECOVERY);
++	}
+ 	mmc_blk_reset_success(mq->blkdata, MMC_BLK_CQE_RECOVERY);
+ 
+ 	pr_debug("%s: CQE recovery done\n", mmc_hostname(host));
+diff --git a/drivers/mmc/core/queue.h b/drivers/mmc/core/queue.h
+index dd7211e3a..8745f5baf 100644
+--- a/drivers/mmc/core/queue.h
++++ b/drivers/mmc/core/queue.h
+@@ -87,6 +87,7 @@ struct mmc_queue {
+ 	bool			busy;
+ 	bool			recovery_needed;
+ 	bool			in_recovery;
++	bool			cqe_reset_needed;
+ 	bool			rw_wait;
+ 	bool			waiting;
+ 	struct work_struct	recovery_work;
 
- drivers/mmc/core/block.c      |  6 +++++-
- drivers/mmc/core/core.c       |  8 ++++----
- drivers/mmc/core/queue.h      |  1 +
- drivers/mmc/host/cqhci-core.c | 20 +++++++++++++-------
- drivers/mmc/host/mmc_hsq.c    |  4 +++-
- include/linux/mmc/host.h      |  2 +-
- 6 files changed, 27 insertions(+), 14 deletions(-)
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261201-cqe-recovery-fix-bbd460447801
-
-Best regards,
 -- 
-Athira Palliprath <palliprath@chromium.org>
+2.56.1.915.g69d5ec7298-goog
 
 
