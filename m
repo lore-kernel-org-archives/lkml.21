@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657992;
-	b=BVMwuHovKPmxcZIJ4qyn+rvPT5jkSXyCgkjeyawfL8JoWUxCgRtHEtH168skTCFWFLi6
-	 sLWpud/uDxxuiyzXMliOVawPK6sYbJY/SAP36pwo1/4E5bCNRr1BDj9lkggFCJgER7Nyv
-	 AOMVLCrGkUvxekV/PGgQy3ftTUGXj1TBQVQ84oj/mL1U7QRXKLlkmA+iJYM4/q5hoJp0y
-	 k1PQiaECJeDNIE92DsHQCHQOj96XptIqOnsEOvoifNSBir2jAM+H70HyCKo/Lysf4547F
-	 7cctiYq66w0S1ZcnlwsY0xjy9/UC7T4kG4uqtZQUiYK99UhIB1eDxl3+nKU66cZXQ+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657992;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
-	b=Nz1s3LPA620wZElIK8YKGqf/X+ftvXVswMnV7wkpln8Vw3L1nJ8zWP3campDjJOXICig
-	 wG99JewIVWLpc+xfCt++1v9fiXTQeAm6XJnG4ffj8zvHvn7p642Mi7/fMK4tgDkBkLjJc
-	 qc6gRgZo2Aq+bTfyno1f24S3MoOqPQg7ryxzPVjtooSuttDfQJVM89NuzRE2y6ESzpbOM
-	 z/5njBZr0UxER8U3V797ReMwzjWH4aMfqxBQdYkoP/RvnS4QdvL9GfUjmHqanZbm5U/55
-	 TJiBKjs5JeW7iAotq2oQ0AiIP1XnGv108PmsFkrWmgzQdZt/RU4uxGgUOgU7h8yC1wQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796658018;
+	b=mm6stUaGZhQ5nkU/jAJ/k3AdRYPg7x521morwsrVqrfSNN+5bop+KdAr3jz0nvkIZxL/
+	 4NMZRN7qiH89E56KJKf0B4ehzLXR4aXADQsRCflmILkDF9o/H9fi577tcSF/WIX6sy1c8
+	 pjuWxWUZn2K8hyXAJvQYpYFykzpoie5TIixz6+RNk/UnnbVY2kRe9KNdWi+6nfltr+Zl4
+	 qAOEBLRtitpkUKZV/amv4Z5BxsLVOntZ2PfTHI6N5D1724TSSpkS+gOTUjFPOW17kQo4P
+	 wHUh8Xp//yl1T2JP1DFXYMSoaJjBef/BfGDsht7PbuN9IDyOmjT1O5LZq+YSCa5xdBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658018;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6SSskTDmggRsnS+vvxRS6ZgBoz1Jva9vDC6eZW06G/Q=;
+	b=AAg35Q/jIK/ymtt2JBE3KZQuHHWmQRnF9YLYQgwEr7b6ua4JjN1rgKA5iYbv+WNA87UF
+	 KHjyYDVJp1dPz3aq77ZWjyPlQWl9vYZ3jY6V55d86+j8DkLrZoIBJY1rGdgkbvWPE14Ft
+	 Rx7+tLCInEolnoW9x94x2kFYx85ctZh97poTA+wy08KbirLEsOlRuNh2XRQcQsI+60BVn
+	 ijJoC5u9HAnIDyMFOAxxBoUiQFfUZd31+0LwN5mc+dE34WspQGG6Hdp3j28bMCXFlYH7w
+	 EQaG6T8dSR2Ul+lVsZ6BxOLttNwry/bEvE/hdKVzbVbPT4QQ5v0sFP6WFivRY6cJpmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ckxg0pam;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.7
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011007.outbound.protection.outlook.com [52.101.65.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE72C606A33D;
-	Mon,  7 Dec 2026 15:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE72C606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6971A606A31F;
+	Mon,  7 Dec 2026 15:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6971A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hKI7JRoL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796657991; x=1828193991;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/ungpw197PV0WRGxuYy+qecqQ8XXb3qdA9IIu5GbPB4=;
-  b=hKI7JRoLTKmT4j+PjIkZh3W8ONA/3XKBPl7C1mGOisRg2UXHCjYwz8lv
-   vqsUrLqvM0l8FfdUj0H+zmSK9ducWcNSNZ6/Jdt4dLkiwKliRLde8eWAC
-   v8QTUm783PbBbK8IbA5y6dA3dYC6UNV3q9YkNafl0Dk+7x8oqvhiIt+2R
-   htVBcwOnJCjsJNV6Qzy7svmY85wDGSTWohownkGogMwfV8nK7FzS/V/KV
-   sg/yT+Wx7K+E6jQ8SVUD8isIYddkyRflEUdE3uCiVeveinzw0wOVQWDHu
-   YEk/xsyztqsgbdEkjUGQaw8YYH9GNhg+baPFhWDf13b9WvFK9tupYpx+K
-   Q==;
-X-CSE-ConnectionGUID: nUW5KheOS3iTc98ty3RIIg==
-X-CSE-MsgGUID: yguJ1TDaTW+dsHCelYjpCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576625"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5576625"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:39:50 -0800
-X-CSE-ConnectionGUID: JD+vCHAHRsetfsWGDv06NQ==
-X-CSE-MsgGUID: 4ZaOJOvZQx2y4kO6FeM0vA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14587138"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 07 Dec 2026 07:39:43 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaaoV-00000001puc-1Ft9;
-	Mon, 07 Dec 2026 15:39:39 +0000
-Date: Mon, 7 Dec 2026 23:39:37 +0800
-From: kernel test robot <lkp@intel.com>
-To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
-	Justinien Bouron <jbouron@amazon.com>,
-	Nam Cao <namcao@linutronix.de>, Peter Xu <peterx@redhat.com>
-Subject: Re: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-Message-ID: <20261207232920.VE8AQ6qm-lkp@intel.com>
-References: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ckxg0pam
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YP26P+ProUmyOC/+CWsRFcZmJeXtSyOnaUrh4+6zxLGV3CgAjGKP86Kf6Wkg1Mc2l8YGTsQfNxUbMiIRr3qfpzLNyMa2Xce47Eu4XjHptGxnrXrS3XcYHF0KYHrFzARq0TzSegk4rZuWp0eL1rEI+l0yo2rrRyKRLk6OUN1uPGX7it+yCPQ65nYCWwg6nIlpjRBE3s9Y9Sc2QM53jDuZjOjVJf6jLZyvo0o1NHmQjS00DG17k/Ye12WprTQbbGoAwVmKNVs9w+94idtZAGUuet/t6y7Ba5RZUqlwNnauHXZq5fG+bnhYngvoRy7PvrIVCUFP+4qzFxo1TTNJ4QcjVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6SSskTDmggRsnS+vvxRS6ZgBoz1Jva9vDC6eZW06G/Q=;
+ b=wA6Ciw3gyZKOT4RM7GHA/Ie/Yux5FqTKDNsMA+hmFzAvVHXaQ/h66G8oC/kLAYFU1JSWL13rk4t2/n4fE6yNQndha/r2OOmkAFMgjmRLrcdlhf5fsEawVLD0Mr8I/E2qKKXYgRxOspwxppgqU/0RCWBr5kAmme5ah/LkRkAiVtaPiB1+7wkvylanxe8Ge9l4e+xiUe8GvwjuCMtC1eRapgvbMrBg7X+zwxr2pJlT9bFI7o0KZC44NPhn6v29G+AFWu2q4ilH1Bxt5+cjmBsK08QhYZ+XuIuhEZFBFIN5lDSAf4NrnZM0tuEC9bKVu3AEjMKWBRRbRryON6y4gVjLTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6SSskTDmggRsnS+vvxRS6ZgBoz1Jva9vDC6eZW06G/Q=;
+ b=Ckxg0pam5EEcUVDERM3WnE/X6khOKcSniT19OTQFVkDDJcfwbyDRb5EXZzxwIVi4hFBHke9ayxul2DfhJCoNop4Xtv3b16VgCohVqPOwUfumPcGqlVPzChWpX9/isNT/HscUaAm8zSSr+nycDGnDy5c04FQcjdBAYnA7nip70g1iRikvOSS2csvInJS6vaAb5eES9Vma4muBpJ5uOlf+SKBB/Og4+QMGXY215B6WgqUrEzRxErdEdW+cKdjrPdvxXLiMtHyOlYlqqgc9ZgIdyTsHnWb28HUVjQKWm4x3iQk15DS5Xf/vSgVmakvZWH4+MV4iNUkIctzkGUCaHNPOkg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA6PR04MB11986.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 15:40:14 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:40:13 +0000
+Date: Mon, 7 Dec 2026 09:40:03 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-bsp@toradex.com,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ARM: dts: imx7-colibri: fix UART_A CTS/RTS SODIMM pin
+ comments
+Message-ID: <axbTU2Emyb7dJFzs@SMW015318>
+References: <20261207141340.300206-1-francesco@dolcini.it>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207141340.300206-1-francesco@dolcini.it>
+X-ClientProxiedBy: PH0PR07CA0095.namprd07.prod.outlook.com
+ (2603:10b6:510:4::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,73 +102,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao@linutronix.de>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA6PR04MB11986:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 22c4a3a4-ff59-4ec1-8061-532a6bc29a8f
+request-id: 29bd9a74-35e8-4f4e-07c1-08df5478629a
+X-MS-Office365-Filtering-Correlation-Id: 29bd9a74-35e8-4f4e-07c1-08df5478629a
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|19092799006|366016|23010399003|10067099003|56012099006|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|18002099003|22082099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	yuOMqbXvl2j0vPOVn4IRob6WEx1/7hwN0SDf9JQKnlIKfmHv7pPwr/EW1N4dCQcQE6q5VUv+1aQf/YK8w17qe7dhJXCxS3V4B2PZNWKyxmJY/jEYlu8AG5A0ZSQo+d+qDqscX0H2XnjUkHtrMEVS3X6n4jd0O+NlHHtygrnLUBLt1e0AA2piQi9MABQKU/5eb2Gz5c14IhWGx5jZGcH2FiY9OtrB7ra/0U/1jVtT3muJPspkDmWPSrAtDIUksm7QkmX6LWkwOi7+krUKMQ/mu6p2Zp/Lqxz7G58GcI2rl965qWkq9T44GMlCeGpP4abQWzQ9r3z4K4RYHqclXbuVPqj7EvofeVXs2XZFL7yO1rHYgFqmH/0FelPqEm59Pzb03FrRVJyN1VEEypnMqqC0svAKy+C1NQpzeT4TjPr8VS6mup6o/wFngjnsrBemf87TG139sncE2pNfhIYweM6GK3MMEjUD6EDR4qVRjdUib5W+IGkDBld2X7/WCVyq2yBVeFUN00JfVXSbghp6jsE/GiZl6SWBIQDBx1X8XFDYpjIFR8WQ39MyGOWqx9f3iosQgsxMTFJkCw4/Sss29uQghGW07j2/GlM2j6h3Ay/zYhQcM1PpBTIrh7CxpRIaBTsqJd0+75cy6ii+bpGCqFMtgw+LEsxJ7yTuYRegs3WYANc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(19092799006)(366016)(23010399003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?g5OcA8h3yMNaznGqM1an0X4eTst7grj+WA3EsEzRJz14h/zvyVtPMZvIx3Yv?=
+ =?us-ascii?Q?sC4txdBLvC+PidYwitppR2m0FtNmf65lBw+JKyIsdOmm8KCnzrk+fAhOx8kf?=
+ =?us-ascii?Q?ynACDmu9wnb08RmK4nHj7OVbnpaPIEs9JEUOeC1fPyNSI2KFdvUgef/Skkwf?=
+ =?us-ascii?Q?cjG91jbhUqx60wh9xuIxn7JI82VLcNZ866/Ugj7y/BJntg3o/NPqqrNdQKAR?=
+ =?us-ascii?Q?PwWaO+1gOYfiKEBvOUrvnZM7EDhJiK2ySKYPezWsClisM+oz/56rvLTIsjz0?=
+ =?us-ascii?Q?5cEY9jJ+uwLGLA+GgBZBSURwNYwSLKjPeTPgZ9+uOX59NgjDxUpm9om9k5UV?=
+ =?us-ascii?Q?P0BctQqNhrmfnbMn8MBLmqToVYUtn9lKYxG46NG7LP5mhrIgooNITtlmI72G?=
+ =?us-ascii?Q?EgCwWf7QopmSchk2utrL3w96ZRj9mb7oU5MLOTx5JhaE5bVsYsS0GAIx/6Bc?=
+ =?us-ascii?Q?ZUxuRyfyzzqvcqao705Of/nFuBSbaRELenoj7hm1na2rPu1i94P5LdNT+vkS?=
+ =?us-ascii?Q?28UTFZpmUdqihn30CnYwaaILN3/4MxGE3BqLeol+TE10GShgTILOjlffYCj1?=
+ =?us-ascii?Q?xA3ZwDEfh6yScixl8oOQjk43zOLGOu8hmYXq+1yWDJym9OT9kThxhisGCDdb?=
+ =?us-ascii?Q?XOxS5bNhgI0oNjZIrjViep6p2Yx1hyeg7Qw0O3ivg99S4WdcdOQuQ8AHKwGY?=
+ =?us-ascii?Q?Vk3r4qxflf6qxDhZahPNpzapeOxn+GHPKfZXfwMrpSgv9Ka9AClKKA/zSB9Q?=
+ =?us-ascii?Q?RgjBDzIUg2kh4g2NTQJCiMOyKwpwrxwCNiUj4CcJ3rpgtxe8NU0pM6neQHfv?=
+ =?us-ascii?Q?bMmsFGwdlx+3DTPMULfEtJgGUYCraFFiwJACeU9acrhA+z7oAMSfTC5IJJCz?=
+ =?us-ascii?Q?KoD2ubru8OJo6+z2hgnY+W6287CoH/inYPQOGmB1gUQQXe8/pmWdoxHK6tD6?=
+ =?us-ascii?Q?5MZXajZryGVkY3aYhCYn5qoARxk1LlhHGtbefipoj+V+HNAPwfNAMJJcRHgs?=
+ =?us-ascii?Q?yYPxBFAJPHTwJVUQ0ANLA9+eD73E1mLI02uzDWEPW6DFa2vLyiEda03WNnJI?=
+ =?us-ascii?Q?VwvyyC2S+parGhJk51V6YxCHnhdlprpCSqGG09/u/6+t6oScaTv/X4NjpqYC?=
+ =?us-ascii?Q?ILupMTwLWFxRm1ik/8oIqTH7y27reu/nOKgXs2oS2q8Uc3G1lEoyJtzbyTev?=
+ =?us-ascii?Q?5uQIUD+RekzxPzAVHXcz6ZjEbqKrAeQ+uiYdmdK40X5grUvLDuW/38QcPWqw?=
+ =?us-ascii?Q?bNyLhcbpkh7q4gSylpTyN9pSbTaNM/n5zB+uxn9Lon7YcxjZfu86iW53OiUd?=
+ =?us-ascii?Q?uw8FarF5hfSvuDSuVIVz9Gx+0WKr9ah/evkD6Kfbo3Sy6moP/cuApUXUcK5H?=
+ =?us-ascii?Q?dAfxsK/Zjb9VGsXSlAHuCOaJdAjkwEBqX+v8XdwgYjfTu/RIQpDt5oLkcdTI?=
+ =?us-ascii?Q?i+n5dIXDYN5YilhrZ9p145NjHBpemXin6DSx5Azp5vAgTUZtvqqx/BIVtqhn?=
+ =?us-ascii?Q?o8PcJTI/hblFzmC3GHgmv+aCFCDOoleTKKXekaPbL0H3jL99CARgpxGImyPY?=
+ =?us-ascii?Q?7mhWf/Qr23+gxTjlTQ+Uod4PqhwuYV1Pys6uqCJgo4GlgqieaCa9ipMGB9DT?=
+ =?us-ascii?Q?IYHLKUFx2FzyrAq0nqrOZkC2RC42Ida2fyWDyM9wNt1Kl9XOHpQONMvOmXdp?=
+ =?us-ascii?Q?BwmN8dcS3AoZSbvHvsgeJMdhEsvbpxIC3Kb5EOh1WJ+Q1F1Y51JsWFt8spe/?=
+ =?us-ascii?Q?j0AETEMPPWNex/ln/lKewXDn5dPPscpGsm91AfscWB48dbt4tIup?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 29bd9a74-35e8-4f4e-07c1-08df5478629a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:40:13.9179
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6rO78d1RjYyCM43GAjiXjXSeBEbn/l0T/oy1NDKMVU5rWUZL3OWVKe0QR/mXPcB3TKZirMzA+qchi6/f/ozqH1We1woDzavICK/wMeiz2LdpGMbli2asE9KRF1aaCW6Y
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR04MB11986
 
-Hi Nam,
+On Mon, Dec 07, 2026 at 03:13:38PM +0100, Francesco Dolcini wrote:
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
+>
+> The pinctrl_uart1 comments have SODIMM 25 and SODIMM 27 swapped.
+>
+> UART_A RTS is on SODIMM 27, connected to ball D8 (SAI2_TXC, muxed as
+> UART1_DTE_CTS, which is the output in DTE mode). UART_A CTS is on SODIMM
+> 25, connected to ball D9 (SAI2_TXFS, muxed as UART1_DTE_RTS). The gpio6
+> gpio-line-names already match this.
+>
+> Fixes: 12c8aa9b8d41 ("ARM: dts: imx7-colibri: add clarifying comments")
 
-kernel test robot noticed the following build errors:
+I think it needn't fixes tag because it is not user visiual issue.
 
-[auto build test ERROR on tip/x86/mm]
-[also build test ERROR on mm-core/for-next vgupta-arc/for-curr arm64/for-next/core deller-parisc/for-next powerpc/next powerpc/fixes s390/features jcmvbkbc-xtensa/xtensa-for-next linus/master geert-m68k/for-next geert-m68k/for-linus v7.4-rc6 next-20261204]
-[cannot apply to vgupta-arc/for-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Frank
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Nam-Cao/mm-Generalize-PERF_COUNT_SW_PAGE_FAULTS/20261207-110059
-base:   tip/x86/mm
-patch link:    https://lore.kernel.org/r/0d47a1d6d9954299803b3a2f2a60cd4cbc0c94d2.1796634200.git.namcao%40linutronix.de
-patch subject: [PATCH 1/2] mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207232920.VE8AQ6qm-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@intel.com/
-
-All error/warnings (new ones prefixed by >>):
-
->> arch/arm/mm/fault.c:124:46: error: call to undeclared function 'str_write_read'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-         |                                                            ^
->> arch/arm/mm/fault.c:124:32: warning: pointer/integer type mismatch in conditional expression ('char *' and 'int') [-Wconditional-type-mismatch]
-     124 |                  msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-         |                                              ^ ~~~~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/printk.h:534:35: note: expanded from macro 'pr_alert'
-     534 |         printk(KERN_ALERT pr_fmt(fmt), ##__VA_ARGS__)
-         |                                          ^~~~~~~~~~~
-   include/linux/printk.h:511:60: note: expanded from macro 'printk'
-     511 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
-         |                                                            ^~~~~~~~~~~
-   include/linux/printk.h:483:19: note: expanded from macro 'printk_index_wrap'
-     483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
-         |                                 ^~~~~~~~~~~
-   1 warning and 1 error generated.
-
-
-vim +/str_write_read +124 arch/arm/mm/fault.c
-
-3c341b217414d1 Wang Kefeng       2021-12-03  116  
-2e707106fac7f8 Wang Kefeng       2021-09-22  117  static void die_kernel_fault(const char *msg, struct mm_struct *mm,
-2e707106fac7f8 Wang Kefeng       2021-09-22  118  			     unsigned long addr, unsigned int fsr,
-2e707106fac7f8 Wang Kefeng       2021-09-22  119  			     struct pt_regs *regs)
-2e707106fac7f8 Wang Kefeng       2021-09-22  120  {
-2e707106fac7f8 Wang Kefeng       2021-09-22  121  	bust_spinlocks(1);
-2e707106fac7f8 Wang Kefeng       2021-09-22  122  	pr_alert("8<--- cut here ---\n");
-b40b84b120f5cb Wang Kefeng       2022-10-11  123  	pr_alert("Unable to handle kernel %s at virtual address %08lx when %s\n",
-fb0e5f266ebc86 Kuninori Morimoto 2025-08-07 @124  		 msg, addr, fsr & FSR_LNX_PF ? "execute" : str_write_read(fsr & FSR_WRITE));
-2e707106fac7f8 Wang Kefeng       2021-09-22  125  
-2e707106fac7f8 Wang Kefeng       2021-09-22  126  	show_pte(KERN_ALERT, mm, addr);
-2e707106fac7f8 Wang Kefeng       2021-09-22  127  	die("Oops", regs, fsr);
-2e707106fac7f8 Wang Kefeng       2021-09-22  128  	bust_spinlocks(0);
-0e25498f8cd43c Eric W. Biederman 2021-06-28  129  	make_task_dead(SIGKILL);
-2e707106fac7f8 Wang Kefeng       2021-09-22  130  }
-2e707106fac7f8 Wang Kefeng       2021-09-22  131  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+> ---
+>  arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+> index bd66745312a0..ad192d6701aa 100644
+> --- a/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+> +++ b/arch/arm/boot/dts/nxp/imx/imx7-colibri.dtsi
+> @@ -943,8 +943,8 @@ MX7D_PAD_GPIO1_IO11__PWM4_OUT		0x79 /* SODIMM 67 */
+>
+>  	pinctrl_uart1: uart1grp {
+>  		fsl,pins = <
+> -			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 25 */
+> -			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 27 */
+> +			MX7D_PAD_SAI2_TX_BCLK__UART1_DTE_CTS	0x79 /* SODIMM 27 */
+> +			MX7D_PAD_SAI2_TX_SYNC__UART1_DTE_RTS	0x79 /* SODIMM 25 */
+>  			MX7D_PAD_UART1_RX_DATA__UART1_DTE_TX	0x79 /* SODIMM 35 */
+>  			MX7D_PAD_UART1_TX_DATA__UART1_DTE_RX	0x79 /* SODIMM 33 */
+>  		>;
+> --
+> 2.47.3
+>
+>
