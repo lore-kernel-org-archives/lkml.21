@@ -1,62 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633131;
-	b=YTeltMrRaXof/y+EKyy448D7GgDrd27RvPJ5N5PGy3uSmzZaQWQjeWn/UTxSJN0wPnXQ
-	 fiBZn0BxwHv7bE3CDPXPUNa3E/bEncDieGVaFBWeBnk+eY8lO4I81cHTiavt3yoFIJ6xj
-	 beNMs9UeKyOTxY4NkcKOmZNAkUgqhOowzSUp+Ox4njVCX2RcYoJYE7JhbRZmlVCpNyC4M
-	 TJZr3j71ElwHSA3ZvVUZF2qYqaFVJZ/G6pvCBd3VPq/gJsFMBQdrzbe39isnAZuaVnAdQ
-	 AAXt1hI0C0srTzEIC7pp5m04kYDmrEfvunpp6yCXdmrBvxQUer0NngQsZXvycFvDWRw==
+	t=1796633193;
+	b=4qFO+7RRhStwm4vl3DSljT0gfCvHoKJBULtz+Noji6m21GQ7pLhtyHxovs/KS2FlexhX
+	 QagbNnR5oXUmZ9yJCPmaTBKLN3CiWBiXdui+xk5FrLMy5zuncSmhqtM0SdnnJwBZC+SNG
+	 6lOhlY+4eZpmPHDZCPQ1ykDFpPb2qttaDSqJWNnqytcORtS1GCEnY7nt1pv0zdmTY6YwP
+	 mF0FgDgheAHSUm8Za52Inb8fD5TRmvF/niBFcW/ffApw4WU2E1BNWt0euCkytc8VHQNw5
+	 c1oDpAL7Y1C1QRKJr/MtNDemac7N8VK6kTljbgtowAJF9RyyCDx1ayvhvjqkyir7WaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633131;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wN8nHfQx1tvor92w/wKFnpWY3CZGpTs0HFb9sRuwRJY=;
-	b=Z7Y92yZL40Na59wNGUK2+0TEaOv0OA0+hgK0pBt4FZjFqqXp5FEEljsFqEXydOGWjCXO
-	 2wEqPrkCjXn7Esd1e3TTZXjqkLPFUSN1bqaZjgPail5Y7cnyTKU3qwZ+uJJOkm6RYKc9Q
-	 36trYKYyWsXc2qtykL9D0RDMHbBWOFmjuXMWzcRwf2LO2N2dlenb1H9G18DIBeNGneG0O
-	 TYyOxij5bcjorNeqIAh6oWTw0IvvKlouZsAuE4aBstYRUVG7LrGzYriqYMz+wUz9UJe21
-	 uOCMFyQqQKNefe3kMpBBUEoaN4arblYUUyyUkSmLRqEdDa86Fjty0c0Uy55ojl1HvSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633193;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mqGaITuom9YHN37HDDA/IgbhzzcV73FYYjl7XQL+Hy0=;
+	b=SX/1Gpo8aWge3JMtCfb5TKy5WHdh7Fwqt2c9O1sDU/F8LvyAiJT7iWtGEHC2AYNf++x0
+	 s427z7zHYrqin2wSoz6PiKXoBnmZRBQrNOPnLyQdQhmPzKhZSD1a01OX0/zAfiEi9Y3pf
+	 L/kuPPAHSF6OvMffR4+9FU8VuNZZR4VHsRe4Jl4YvoP/GB18Vqk6lSlWiEyuyXmJL3Fwp
+	 z+tuszgx4eXo56crRzITYd64/8QxIH1hShwftrCnFUgugsNP+WrXdYQ+176t5zx7dqPSW
+	 hDjqZXXC7yfO1Uad/ie5zFhWUuXrVXCBqoY05mAfVdpXkOklf8I+rGMVuBxTkFN0LNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CqJe+u9G;
-	arc=none smtp.remote-ip=91.218.175.151
-Received: from mta0.migadu.com (out-151.mta0.migadu.com [91.218.175.151])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vPb/srjN";
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCCC606A332
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCCC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2E3606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:46:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2E3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CqJe+u9G
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=U4e40SKd0DZfDRi49mJfFDL7qyU2QLQm0iUhjCGYVKI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796633128; v=1; x=1797237928;
- b=CqJe+u9GYdnBlse7NX1dzlftDy4FInrbyuA4xKlRwERZ0wog4uxGplSENeQUHTtzoutR+2dU
- 0lHXB0s+ngBS4GcWpT5ok8jh8AI1LG+tSEW63k+x8qUQu7TPoVO3Lm2xgfz1JVGAiQLApGUD3wV
- f4fSVY2aiv3478LXP2nYS+eA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 6cb5baf9202e15d6;
-	Mon, 07 Dec 2026 08:45:26 +0000
-X-Mizu-Trace-ID: 6cb5baf9202e15d6
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 16:45:16 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Tim Menninger <tmenninger@everpuredata.com>
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] selftests: fib_nexthops: Reset rc before the no
- valid neighbor tests
-Message-ID: <axZyHMpvjvy_9WuA@fedora>
-References: <20261206154325.791727-1-tmenninger@everpuredata.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPb/srjN
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1216062a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:46:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796633192; x=1797237992; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mqGaITuom9YHN37HDDA/IgbhzzcV73FYYjl7XQL+Hy0=;
+        b=vPb/srjN1tONg4dUPAW20kr4dAqYlvMpl47HN2CGM+JUnwvU1Tv4cbe01+bhJtDog/
+         2kozR4ePU3FYk1r0K/F9pDAdH3uYNeJIan6tAVxqMol2nzvHPeWubWsosDBlNPXe67ij
+         aisf0DHoCF/V1SWgsTi4K7AqRLc71TChkEJd9pSXAIrNCBGeBWtwtnLFbvx64FFbXwnL
+         ih87EEQhisjQgKRzcIcSITKFtjkncFwvvSpKNlRzGqORzyRy7nWkzs/pZHHhqr/9WNVy
+         1DveQd3bdfR+vvAJ641ZgD0DJq++TwCOAZOfvcWNK+LeJ7xmjbD6Bw1Ev1/LVsjGPKgp
+         rivA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633192; x=1797237992;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mqGaITuom9YHN37HDDA/IgbhzzcV73FYYjl7XQL+Hy0=;
+        b=hEE6chZA/vxW6TUFJmbNWNOzbj4pKCNGzBfjQIlX3CMGIcxH7Gij0rRjOQwS+RY15q
+         s7Q337CYz0EVhBJm7RVBGEpH1sMZ3TaeBsgsbtGAG3DSUJc3u1EF5mfJdxz2JlZyxWys
+         ApnhCzcUgd49JO6vdfPdS7Mq+0vGV8jhJBKQVsSSC54jwY98+VidLYj4Lo395bxjv1qG
+         LBGUJeeiSoVhUN6Kbkf8zb60f5tv/j3axLVErPQEnRq2GkwiJYm2ft7ElJ4O+9ATttrn
+         S+qVTGSKy6eA+njAn/TX7CV7NDVD16vl3vnzbv2rdFPFHHOoswafQNmiLhdS/kL+uWSh
+         QMlg==
+X-Forwarded-Encrypted: i=1; AL+hErHI9DjfJg5J23dct2DfWVWpObqL+B83pu8jyRnTLJYg3GrxQfnmHI/wsVXh1g5vDJ8E06vshkVPlzW51Ms=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8PQoT9R9OruCA2xKUqRwDSWXytnVShCgsKMAX81rhq43NyTRK
+	9g4+1y/UU6FUdQYbFIPkcgr9IeX0ccFHW7vHvgYEVTp7L8T3CgZtnJo=
+X-Gm-Gg: AZFdTZd4lKWGkLQwnp60Mnl+eaZepmxFn6AIqIJC38AQMpWjnQtxAK9DaRBW2D3P4Aj
+	cLnnRYMnU2xt03X6V/lL3kz59HyMXXaeZEdxuyti6W4gw3KMlraxnF2MduJywPPUAVxtWbpRg1W
+	fqsF8Xi448NnIAtwwqMTrl7RZEuaXaLRxv8udoW5k27tRMdxPWovnmUIPjv5p5UIyCl9/mGvE0h
+	Yzgf64MG7GXa+etBo41oHADXIdork/nAHco5c+t4i/owywL9ufgNaV9DJxsRMlTVtvswMFMRZ73
+	4e3IgXExYV+Q9Ax9rGdl2LZ0wVnbdWG2y0dtec0ofxWo5WvI35My8YfVI5rimbrQtOUvrUBgZpq
+	SCYeRknVf4FWtAiygFPSvL5lkppDFf5exAUSzhRQnP/O6xHCa/Ep+MhzLM/haXfvxId+EWJZMBr
+	Xv6q/aa1pC6z0Z7Au1uIQb8h0yJevqcI4cOXSDGWFn01QphpVWQTybPZk4c1zo+Px6V2AnZiad+
+	6kNhR0euq8+etJZg5t9pRiG9TX8nc4Pz2J5hiyH6lw4EZ30TZPOpxaHvuSKw9C6NjH2h9c0yFfT
+	ihdqQct42vUvNqYSNvgCbWxrSFvSHpWUC8hjR/KLAw6LOwfD4dGXMaWZ1fJdvD+VvjsV
+X-Received: by 2002:a17:90b:4488:b0:3b4:fa3:36de with SMTP id 98e67ed59e1d1-3b5e063a901mr9442701a91.51.1796633192431;
+        Mon, 07 Dec 2026 00:46:32 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:54f0:ba43:f96b:efc9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc37998sm16103674a91.10.2026.12.07.00.46.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 00:46:32 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Revert "ASoC: cpcap: use the platform OF node setter"
+Date: Mon,  7 Dec 2026 16:46:24 +0800
+Message-ID: <20261204-cpcap-revert-7c77abb58d64-yigejiang86@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,52 +99,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206154325.791727-1-tmenninger@everpuredata.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Tim,
-On Sun, Dec 06, 2026 at 03:43:25PM +0000, Tim Menninger wrote:
-> The "Multipath selection with no valid neighbor" tests in
-> ipv4_mpath_select() and ipv6_mpath_select() don't set rc themselves,
-> so they report the result of the test before them. Reset rc first.
-> 
-> Fixes: c7e95bbda822 ("selftests: net: Add test cases for nexthop groups with invalid neighbors")
-> Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
-> ---
->  tools/testing/selftests/net/fib_nexthops.sh | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
-> index adbec51917eb..264ac202d188 100755
-> --- a/tools/testing/selftests/net/fib_nexthops.sh
-> +++ b/tools/testing/selftests/net/fib_nexthops.sh
-> @@ -814,6 +814,7 @@ ipv4_mpath_select()
->  	done
->  	log_test $rc 0 "Use valid neighbor during multipath selection"
->  
-> +	rc=0
->  	run_cmd "$IP neigh add 172.16.1.2 dev veth1 nud incomplete"
->  	run_cmd "$IP neigh add 172.16.2.2 dev veth3 nud incomplete"
->  	run_cmd "$IP route get 172.16.101.1"
-> @@ -867,6 +868,7 @@ ipv6_mpath_select()
->  	done
->  	log_test $rc 0 "Use valid neighbor during multipath selection"
->  
-> +	rc=0
->  	run_cmd "$IP neigh add 2001:db8:91::2 dev veth1 nud incomplete"
->  	run_cmd "$IP neigh add 2001:db8:92::2 dev veth3 nud incomplete"
->  	run_cmd "$IP route get 2001:db8:101::1"
-> -- 
-> 2.53.0
-> 
+This reverts commit df67373b0eec5a614b4139974e53f6b61181b47d.
 
-Each run_cmd will reset "rc". The later checking only make sure the
-system works good.
+This is the fw_devlink problem Mark raised on the as3722 version of the
+change. The cpcap-codec MFD cell is registered without a firmware node,
+so the fwnode set from probe() never gets fwnode->dev, and the
+audio-codec node's supplier links (the PMIC, and VAUDIO on the Tegra 20
+Motorola boards) are never resolved. Every probe after the first then
+fails with -EPROBE_DEFER: the codec cannot be rebound, and a first
+probe that defers never succeeds. Reproduced in QEMU.
 
-        run_cmd "$IP route get 172.16.101.1"
-        # if we did not crash, success
-        log_test $rc 0 "Multipath selection with no valid neighbor"
+The reference the commit fixed is on a base DT node that is never
+freed, so reverting has no observable cost.
 
-Thanks
-Hangbin
+Link: https://lore.kernel.org/r/179406780591.3424803.16395424488807885604.b4-review@b4
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+ sound/soc/codecs/cpcap.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/codecs/cpcap.c b/sound/soc/codecs/cpcap.c
+index 6a11fcea6e6e..d3348fee0aaa 100644
+--- a/sound/soc/codecs/cpcap.c
++++ b/sound/soc/codecs/cpcap.c
+@@ -1754,14 +1754,14 @@ static const struct snd_soc_component_driver soc_codec_dev_cpcap = {
+ 
+ static int cpcap_codec_probe(struct platform_device *pdev)
+ {
+-	struct device_node *codec_node __free(device_node) =
++	struct device_node *codec_node =
+ 		of_get_child_by_name(pdev->dev.parent->of_node, "audio-codec");
+ 	struct cpcap_audio *cpcap;
+ 
+ 	if (!codec_node)
+ 		return -ENODEV;
+ 
+-	platform_device_set_of_node(pdev, codec_node);
++	pdev->dev.of_node = codec_node;
+ 
+ 	cpcap = devm_kzalloc_obj(&pdev->dev, *cpcap);
+ 	if (!cpcap)
+
+base-commit: 072ee043228e0ccfbc3f92764f416eaf870179e9
+-- 
+2.50.1 (Apple Git-155)
+
