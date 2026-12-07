@@ -1,117 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685820;
-	b=PEWXmBF2ALKPz37ajwZBsVCNmUPA5WG6Dc3WSQnfGvWB/DvUXaTYtpup6KJTXwAqNmxP
-	 H+SPcj6MsOrzDN8WndRmHbFZQ7QHG5cEGDWKnJUBcyE+w3qWl8rohyLNGkWXZ7tWIs+0i
-	 RM5UbWeIYshDLB6PWVXBxyznTyXbD00uNJe1g0zA9ytZg7QpI+OcOcTcNsvrAC5mHUM+I
-	 B3wXzY1M+MRFaCQdEB/uy1qSMhFAlhG8YaH1HQtgk+IXhXvQQPoBI8xkAOypa9Xn0IOD+
-	 dt4OFs+vXp7mX+gSFHxRm8JPkU/G/wIttuGddnBnEu/SYqXF6/DVVYNJTQ6Hgx5Aaag==
+	t=1796685853;
+	b=sANXX1mR1oLwss6nVvyRZCfw+tPDALgfBCBxcYQzb54Fnh328kiuC/vrIjQINZrUUwIC
+	 10UavO6OKT9c8dVhw9f7651IL8rb99KC7x1b8w2GPHMG9kqsDHm1Nxd6BySjC2mEKOC18
+	 hHsn5gpdALnwFLdSEK/uIgwNKqfvsjh9NFF1xZ0Aopqn2q9WS6IDaCNigQBsfEe+AaEBH
+	 v5pvXKzThhATkXPnVC/proc3WO611tKsIGgLKGyOnFdEh0cpEcaDlBoDb4UsQkojC3kUV
+	 S0Ghzi/WgrbTmY1Jv/cNUN9C1Lj+kvupEVkq2B88OrLZkD6BP/Ym33Ucod+oCmPcHzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685820;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=INTPKoGx7O1GSZQ4aWWWiNriiRJueP5AFKkrQuKsja0=;
-	b=hAXNwZ/1+sTXP/XMOWWIzERHnszaV6taaxd0PL4O0tdg4X9YmBuJ1X2marmwxq7Lzs0/
-	 clJTgkjCO6Xc9Qa+VwSS/K+3gUfsLG4JTiFMeUTakVWER15yXjTOSMkjerREKRA2iAu9p
-	 GIFScQ0ZLg6mWeb7pUyGteK5MEK4ahT1EW9IsxBaelQxzVK08v1lxfoHRRNfF4PMOYejx
-	 8szCZ7RzOiU5JTaOq7jR+/qlH46vwGoexUfsOSQEWEuI5MNvdytOM1TrPb1lLDPrDdwFZ
-	 9mpcnR/8NiLThczHVb/X2zjiX1sVtDQ7XS13kklD9EUWXBTLG/qhybjSPWCZDV0xhGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685853;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=3NHz2K9eAO5+CgRLbjuAlJTV5KJb8Qx3/fzx9wWv4ic=;
+	b=LG1+wOWokj0UUyX7+KHb1ztDz1oboJNFPnjmiG0eDBnxiiMf3K9uFl9bIK/lXVysRUPP
+	 dVCZx6ckU4GaBmyi18a4LhXsvwiPoZDKem3X+odMNc+Cb/FpRj94iTZC1KWnnAqFf1U0L
+	 H8V95Nv5eevM8LjT2zP9I80mLJDmmWVINpqOO68U3TgOYGh6xJRjZpGewzbl4AlGf4Put
+	 jMd0M2IlcrcRLii6YWNxFSjANi91L8TgEzxVODy8AAt18CofnzWNxHlVV/zS+GaxWe7H4
+	 LKUTD7jXgiFUpYJKmf6wCropgxf+jHklERxnd7vBVlLZqmNJWrsgBDhmcSqHxngH/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8XvoZAh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3QqahF6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327BC606A334;
-	Mon,  7 Dec 2026 23:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3574F606A31D;
+	Mon,  7 Dec 2026 23:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8XvoZAh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779BC1F00936;
-	Mon,  7 Dec 2026 23:23:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3QqahF6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20351F00936;
+	Mon,  7 Dec 2026 23:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685820;
-	bh=INTPKoGx7O1GSZQ4aWWWiNriiRJueP5AFKkrQuKsja0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q8XvoZAhf6CCuLOyp3dLPaR+Vszrr4KBb7cCfSTqOjQZk8lm0KU0chvI+h+yjCa9V
-	 6gQqomTmLp2+nXhxGRxsfdpJztsrWKeR2kahfzf8Sy4W2U13ZYOBq++gRC5M+fFtJX
-	 0ef2+xOmxF6jO6RHD4+j27WptXE+7rztMPSY3nwgHxHaH2uvuiUUxj5uD/nxh4o40a
-	 3QKLhRqCEMrquvwwqy8Dn7TTnPFWtTHnsv+YDqShXf7KbeRLVs1b6r5ByU2ApSP05D
-	 911hdnPN04xgztxetZQT/RQmJvUE4mnTa3sn7yvujZSbiFvnzsaqXQq+KXVhhp0o4W
-	 qG+p6VyuRhXyw==
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 2F69B198003A;
-	Mon,  7 Dec 2026 18:23:20 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Mon, 07 Dec 2026 18:23:33 -0500
-X-ME-Sender: <xms:5z8XaxQZnbmLaNjLGYJmVRZMn4j19NFahrVI-tO75EG6UPo5NN6kJA>
-    <xme:5z8Xa8W5VwTFVilvzly7zLCFpG6BSz26755vFqvyU-TqVw5XvaVRzpHC9q3PVmHzc
-    2_tqATtHIDI6vQu5pyjO7aJHXGr7hnm2XmSJgrVFEsqbmKzWAc_cQzM>
-X-ME-Received: <xmr:5z8Xa-DjiXVCTn4Pjn_GGnDAA602PCCNLYMFnYK2h9xo3FCblsOORw7qxls>
-X-ME-Proxy-Cause: dmFkZTEwyDDINFhHiGYLwON/oO7xGjQtvMO5RwjpZh/Qf9ETSJEW2LsWP2o5I9lBg/qymX
-    qzuUjQ9hc8K+BXDNqvGT/DoT+xUB41j5MT42UyC8ixBhlW1OjmdB15xfvL4jcTuhYzQ6CQ
-    5gucGuRLGzXUBMqvtwAOD1jjZx/zoBF3r+gGMGjIjIfI5FQPoqOkYmQqOQXGRqyyssN1SF
-    k5old62QHh2X1c3p0KQYJSA80oiSE0YpwrOIeO5FMntxpoYNejaEwWoRVY64VQ2g9i79ck
-    Ncl6h4xjepVYFKcfqy8GrMAnQsFT/BV8nCjSCsrvHDyMvQza3zr3WQIZajVRzKvAakUfCg
-    O4P5dCdf9Lk6CFJhMqYEn9AEs0wH6CuOjtBGIz/nGkL2XHsWed+e1mTBTf3RWlV7xsNIrr
-    6TobmfQnLwT5j7BNVQxTzMnOaW95fra9jbB9Vy5xz2s3RG3g4jagm00kq5dCwF6fhF73+c
-    /r73IUVjZzYrSq46nH2y76+5MeXDeweZRRNbcVu6dkGUnK86yPf3MVNOj3BZ8jcpv64i+j
-    PghzOgd53NMuOsayGuet6+g//DYWF5hvlfUL10pRIrUqqEp31l0HLDR4CWenyrQDnEYnBu
-    E97h1ZCJFxPLlLU7+tVfdQXct7e2tw+1su/C5q2M7jyKvXsyrICnZve4yt9w
-X-ME-Proxy: <xmx:5z8Xa_FOs7GT0OrhslDCS-djAwdcdcx46I695nr7ZtL-1oq1GqsCug>
-    <xmx:5z8Xa2dLKhlbID7WtfKjKBPLWQqh5Zsc4feTO0E_9ESVOKKopS43Jw>
-    <xmx:5z8XazGvtnhdfKM9_UYZ5KhdDbTUVM3EwCJRe8twZ4Mw88XpPE2azQ>
-    <xmx:5z8Xa2KAyZqm8GBha3rgtUCbmuClF93UPEQd3sqKr0lBOxz2CnBdgw>
-    <xmx:5z8Xa4sjOhfACOWcnJHSAilUDs6LKKsXy7lgm-j3OTwzBF8V4uxV2H8p>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 18:23:16 -0500 (EST)
-Date: Mon, 7 Dec 2026 15:23:15 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v2 08/31] mm/khugepaged: flush file after unlocking
- folios in collapse_file()
-Message-ID: <axc_0sALCYNmLMDh@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-8-9aad65727632@kernel.org>
+	s=k20260515; t=1796685852;
+	bh=3NHz2K9eAO5+CgRLbjuAlJTV5KJb8Qx3/fzx9wWv4ic=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=T3QqahF6M+3TQAi/YwNy9jLLvuJuMAQdHxydeFQRABKrcHXvQE4BX63LLjG1HJOkc
+	 /h1mNyvJZ5uyC1T4nGdfs/e19ID0gsmLiy5QPwfjLspCnt6La0zCVk3QVWrrWhZ53s
+	 FD4LObcCW8zIhOuBbi+hlyzHAnP7QkRLr6j9ZffhbshzvUdqqoyeEQij4d6cllezty
+	 dbHdW2+NTBcydjuII+aiP8otZY2oKljHgPUZXyZOvbu+KwXREY+IVHjIYWUIkzxP9G
+	 0T/FxxaJAcftMRaetgkvJm2hsmpc09p3AinBdZwug0wy/EsZHr7jLhlEnNSpZqMRce
+	 alZfI66SnR+9g==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>, Frank Li <Frank.Li@nxp.com>, Zhipeng Wang
+ <zhipeng.wang_1@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam
+ <festevam@gmail.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Fabien Dessenne
+ <fabien.dessenne@st.com>, Marc Zyngier <maz@kernel.org>
+Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ linux-stm32@st-md-mailman.stormreply.com, Radu Rendec <radu@rendec.net>
+Subject: Re: [PATCH 1/5] genirq/irqdomain: Add flag to dispose of all irq
+ mappings on remove
+In-Reply-To: <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
+References: <20261206-irq-rm-mappings-v1-0-47f61a6ef487@rendec.net>
+ <20261206-irq-rm-mappings-v1-1-47f61a6ef487@rendec.net>
+Date: Tue, 08 Dec 2026 00:24:09 +0100
+Message-ID: <87cxrck73a.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,43 +65,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-8-9aad65727632@kernel.org>
+Content-Type: text/plain
 
-On Fri, Dec 04, 2026 at 01:49:59PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> collapse_file() calls filemap_flush() when it encounters a dirty folio in
-> a file that is not open for writing. At that point, source folios earlier
-> in the range are still locked. The writable-open check is racy: a writer
-> can open the file after the check.
-> 
-> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-> takes a journal handle before locking folios, and a journal commit blocks
-> new handles while waiting for existing handles to be released.
-> 
-> Consequently, we can deadlock: collapse_file() waits for a handle, the
-> commit waits for extent movement to finish, and extent movement waits for
-> a source folio lock.
-> 
-> Let's fix it by deferring filemap_flush() until rollback has unlocked all
-> source folios.
-> 
-> This has medium urgency, as it can deadlock ext4 in some scenarios.
-> 
-> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; simplify comments and description ]
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Sun, Dec 06 2026 at 16:43, Radu Rendec wrote:
+> +/*
+> + * Remove all irq mappings in the domain.
+> + *
+> + * Currently this is supported only for linear domains. Iterating over a tree
+> + * domain's irq mappings is not trivial because RCU read locking is not enough
+> + * for radix tree iterators; proper synchronization would require locking
+> + * domain->root->mutex, but it's already locked inside irq_dispose_mapping().
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+I'm not convinced that this is the right approach and I think it starts
+at the wrong end by tackling a seemingly easy to address issue without
+actually solving it.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+There is a whole pile of life time problems:
+
+   1) Interdomain
+
+      Nothing prevents that a parent domain is removed before all child
+      domain depending on it have been torn down.
+
+   2) Mappings
+
+      Nothing prevents that a domain is removed before all mappings have
+      been torn down.
+
+   3) Interrupts
+
+      Nothing prevents that a mapping is removed before a requested
+      interrupt has been torn down or a "reference" on the interrupt
+      number have been discarded.
+
+There exist some workarounds all over the tree, but none of them covers
+everything and they are pretty much ad-hoc and just scratching the itch
+of the day. Just grep for 'try_module_get()' in interrupt domain
+providing drivers.
+
+#1) We made a big mistake when we implemented hierarchical interrupt
+    domains that we didn't mandate a 'owner' field which the core code
+    uses to take a reference on the parent.
+
+    That can be mostly mitigated by adding a 'owner' field to struct
+    irq_domain and:
+
+      - Taking a reference in irq_domain_instantiate()
+
+      - Adding '.owner = THIS_MODULE' to the inline wrappers which call
+        irq_domain_instantiate()
+
+      - Adding '.owner = THIS_MODULE' to the few places which call
+        irq_domain_instantiate() directly with a parent:
+           
+           drivers/gpio/gpio-axiado-sgpio.c
+           drivers/gpio/gpio-rtd1625.c
+           drivers/irqchip/irq-lan966x-oic.c
+
+    Mostly, because it does not cover:
+
+      - irq_domain_create_simple() and irq_domain_create_legacy()
+
+        Which is a trivial problem to solve
+
+      - The gpio interrupt domains cannot be covered without touching a
+        boat load of code, but there is for sure a solution for that.
+
+    But that needs to be solved to be able to enforce sanity checks.
+
+#2) Nobody thought about removable interrupt domains back in the days :)
+
+    Though with #1 solved this becomes feasible at least for a lot of
+    code. Legacy code which does manual association instead of going
+    through the more modern allocation interfaces is not going to be
+    covered by that.
+
+    Though that might cause a boat load of imbalance problems down the
+    road.
+
+    To solve that we might have to think about disabling legacy
+    interfaces for architectures which use modern allocation schemes and
+    then leave the lazy architectures behind and let them keep the
+    pieces when a domain with active mappings is removed.
+
+    That's not trivial as there are legacy users even on modernized
+    architectures, but I think that's not a huge problem space.
+
+#3 That's the worst problem of all
+
+   There are just too many ways to "acquire" an interrupt number and
+   keep a "reference" on it.
+
+   But the main and modern interfaces should be sane enough to enforce a
+   map()/unmap() operation.
+
+   Interrupt descriptors have a owner field, but that's pretty useless
+   too if you look at the callers of __irq_alloc_descs().
+
+   Especially irq_domain_alloc_descs() makes exactly zero sense...
+
+I have no idea yet how we get there, but starting with #1 gives us at
+least something to work with.
+
+Thanks for looking into this!
+
+       tglx
+
+
+
+           
