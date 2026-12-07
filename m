@@ -1,45 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683380;
-	b=gai8QyuybUAbjDxgucbQo1x1quv0/4cEJdQW7d4wLl8MjQVfI2x+o0LXqE6bWrR4tkgi
-	 vSzmGjzR7DKbe2H8ysy5hMPU5S4hUeWhRkVv+G8dfZo2wLqRbrM2IKHy2X3cPvEgW7aRB
-	 qtj/BmMaltWzb7ykxoI3erXpmFcGGJ7ceVGJsux5y38n6d9XqrP59zbn6u59NkjLeJqA2
-	 vCviA/WgPcE7GJLWVYR8cvLHUiZRfxlEEtEFO+kM1ZQavzzleFSjGRVC/9tFmGpoOK11D
-	 CWAy7M/pyPNkyarVowTU3/ZfaBWl96Ncq9stBRQ1lDvo6afJtxS7+I9ge3AzWRSolNQ==
+	t=1796683441;
+	b=gMDYRCdr+/ONkyovC8SCC1Y0Zk9YaCWirHE/XuWdYgsIXf24Uk7DXIzjkZbrtp91kDKv
+	 1+3VK92P8D+gTIdX+9476IZPxLI2oZENNJ7Q4XAQZhox0ftcftVUGkFHIzKrMnok6GUco
+	 gB6lLi2v9CXhll4OwwQ4TcglZgv98MkhHz8jVfjTgNSYV/JvJgYMRrvrHXYhe2LtBCW9A
+	 cgbwtriKUp2kZWHkM3Nx269zJvadFiAt5TI1jG8Za9IGsKsPtjyowyuNOtLfmzUdseJ3L
+	 +cnaaXyDT/CVJf7e2f9s6aH+Ts2gF1L5YdOlm7bAY/N01GTWPEuCKCbO9Ap0r4rmJsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683380;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
-	b=cSc6ugnxkDe2paFNWdCqoGMMntMBExwBachD+vrf/TRdXCWFyqc5roLZPMjMepouzzBq
-	 rXHcDZI6ztITnuSNaQF03pYktu/Ng1uJd14Lg0JzYGWOzCM2pmPX+LhNW1xKcdTQF/WDJ
-	 +BvLYOXR9vLNxcTHpGjf23ITSYyN7g0y63DCkcioJmF569+fFMmVtvYUC0/t3jVOfR5/o
-	 ZG/3CZ4D1qs2xW2eNdKt2tj9BELiua2QCBR7voLXzNHi3FKvaCiU9/+/hUJ16aW1CHa+U
-	 0TnY45M0715G76glDjkMYx35YKM64t4ZM3HsAjHYd68RvUDczz7QdfNLQEZ6AaTmVqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6quJkshfgBqBMo8uw262P7qDoIfprpncVJhQUW9/aNY=;
+	b=ADYNnpU8cGb/Rj2qgR8i7LkaWZS+FBon0+uqaT7gE151pM7FCJVxl+T9+Rv35hDsKYPi
+	 g9P61Db8kA95BbUd14uC5VwWimejIF+Ct7gu8VI827LqVCtg5w8n3ZhkwG4WQv7Or5u9B
+	 V5y0+/7q6J2UaRyV2KsvaO71sFsc1ZVUioPXKUX+68N3GMbaC/vkIfjbV2DEqXKUroYHk
+	 Cl96O9FiAzY2ib61fcwf7N8v2fdh5xboUtJoGo8T2xeKNVS6nzGHOIKJPuFnGutHqLa97
+	 Zr562Fae1UZklkebN0DJoJ+CkG+6kOofEm3yyp0ewR8hiaWReRFHAWu48bR42sCAZ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l4pzwlox;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7AF606A31D;
-	Mon,  7 Dec 2026 22:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D29F606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D29F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCRgvtb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64E21F00936;
-	Mon,  7 Dec 2026 22:42:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683380;
-	bh=xGntNIHGy/lwDdTOWOGiAxS9FqdkTACUOW1fkAQQ9pM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BCRgvtb84IUNsUAqHu5Jq0nkl5jk83QdvOB5OCB0jNGZI/147QMPfx135WFfZNHES
-	 k0bpL9LAjqKs4zwaaMBnr0VLKMUt6mWkGSUwRNag/K5tFRktsFWkhcy/5eYOy928+w
-	 gl6aHdDzFsOxn99xuTtYFTKReumgjH2m4qug3hWbrEQ6yL7/Fg5KVCREzNgWdVp3qm
-	 vuZY9wXF7MexVlmDTsS7XyWbDStCaVHXgpIzi+jKg0a1pydzCAlMHluudwU5wrl4pE
-	 8ntVryPoD9bsAYG91H2xB1mrA4ucFmQL5lKu0Zp3iM4uMMIL/cJk96Ra4VLrKFqsea
-	 s50dCXzE7Tlqg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l4pzwlox
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso729699b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:44:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796683440; x=1797288240; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6quJkshfgBqBMo8uw262P7qDoIfprpncVJhQUW9/aNY=;
+        b=l4pzwloxXKXvGXjZv0+bAxHUfI4psEd+mjMkXuqAXWhpQHk8CD/Gj6rpoy8u/tRp78
+         lnRhXo9U4PJAHVMhTw/XdEzKQnrzbmQbmSMlNFupJBV1nzPiBnZ+EJkPRYCFS2rt4Qx8
+         8YHJ7BoRxsRmXfiX/cGAmh/7Nv29EJQix3Wu2Xjnra5Ze3gL3VWwFZQ40OPCB1aIvtlY
+         PhKmikP/0ipSAN4oaExU5C3LLi3rzZOA0d6ybr5X+hJ+tv9XNVp0cftdgmbHzlJr90lQ
+         mcGPMPEdKrmJiggqD9MHqaIsvVZbS3rwSfjXh+Z8a0Kbw5mBZiMXIt+3ICt51/7WdVL8
+         lpWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796683440; x=1797288240;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6quJkshfgBqBMo8uw262P7qDoIfprpncVJhQUW9/aNY=;
+        b=1K/yKKRdi3oAmgoJcR9y0y/mZKtft0wPoTwi0DXv1sRIQxYzOo0pCjtBmWxr1NGF8P
+         3qi77G61YSR+lW1Knaku9KunteJOrKNL4nN7ncF2SLpNps1zafhW9kXjgG5QZYMPjlav
+         zbRJR+GoRjERHm/pWhZm9o98OlISLu4ylwbNIac356Sx+6Qeb7xtSzT9BwF6nf25rPmp
+         P18zoMneTfSOIElGcq2D7Tkfr8a5V+UhgrKjOgiGeHsqquB2P4mVu9p0vql2A2PN7SJS
+         RrCa68fNQlKNc8SU9w5ONHbE/NkrNTqcgbvY7j0oehZqHFkQtzqA6Sy9gUOmPxlz0I6p
+         HZNg==
+X-Forwarded-Encrypted: i=1; AL+hErHdzeZcfkr5eFBTmw1pDFqkcE/pQY7fv5ELz+Pgp9fNiUgZS2RjQnISCzv7rgdcx4uz58HR+nH7iRH5wXM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDlpii5S9XSvpb7hNlXXDJmMtYj9gkV/Zjc5VpWwrx7sakiEUI
+	gn5NeCBcN/8eYeMHoo2GL97T64Bg79+iNKiea8z/x3IqXGGTwaja4H/Z
+X-Gm-Gg: AZFdTZem4iPRbYQxSpmt3O9Kqn5+a4sdarR7yxTwqOVXpUeuXNZjPioqHxOdklSngQD
+	dk8I5phhm0V82IuGtwZtQx1hUKmKZ/YrPihz8IzVS4BZKUV4ha77JM3MgA3ge0+1icYvThrCZf7
+	Ozpd+Tf+7y3ESqB300qbM5u1Tka0DYDOt4KCo8z+uobJiScVX/+w5rx9jUkL9HzEE6poCY3PBtY
+	5iH0o/rOSvsDbaYM1zn9H6gq8ja486cKjYgODn8xqGro3p+tImbyf5eYFTYXVZtR/tkJpbddXWG
+	p3lVRnzStQjZDan8BgHWi/l70r+CZcw8x2OUkXHlonm+JnkHUqS23K4BkJToKeHxTR+sh+7f1G+
+	4YRZq69YZGiG5afBIyjGsX7dnz4597WhOYdQQ6Q71m6H3RLD4R+3T0V41hyvSF/NIeOfXSF5f1o
+	N/5ZT3lsk/tnlS9+Bp3TUDIk6G2HPRfv8AakBewxgqNS1Vg2cQtp8OfTICJatun0tCh8oL/3qGx
+	E2zNDxuu/la776yrj7SIX8yF2B+sGyKpMETBYjcqbPGlZQjt5PNDd2oXVlY4A4cTSjKNpLQ6SCd
+	GmeX2ehV+soMgMmm9TRQN0gtrbY=
+X-Received: by 2002:a17:90b:2742:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b5e0539de3mr10735493a91.5.1796683439663;
+        Mon, 07 Dec 2026 14:43:59 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f26daf8sm246457a91.0.2026.12.07.14.43.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 14:43:59 -0800 (PST)
+Date: Tue, 8 Dec 2026 06:43:49 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+	Inochi Amaoto <inochiama@gmail.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+	Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>, 
+	Aurelien Jarno <aurelien@aurel32.net>, Jingoo Han <jingoohan1@gmail.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>, 
+	Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Marek Vasut <marek.vasut+renesas@mailbox.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Randolph Lin <randolph@andestech.com>, 
+	Senchuan Zhang <zhangsenchuan@eswincomputing.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+	Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
+	Alex Elder <elder@riscstar.com>, Sarah Emery <sarah.emery@canonical.com>, 
+	Emil Renner Berthing <emil.renner.berthing@canonical.com>
+Subject: Re: [PATCH v8 6/6] PCI: spacemit-k1: Add Spacemit K3 PCIe host
+ controller support
+Message-ID: <axcznXjFmOUU4OAr@inochi.infowork>
+References: <20261125041523.242588-1-inochiama@gmail.com>
+ <20261125041523.242588-7-inochiama@gmail.com>
+ <b57c0048-ee09-488e-a918-fdaf9bc4aef3@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,260 +119,293 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
-From: Brian Masney <masneyb@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
-References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
- <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
-Date: Mon, 07 Dec 2026 17:42:53 -0500
-Message-Id: <179668337328.43109.6911296838204536087.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7021; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=a9ajQGVeAYX5WGTNIGCepgb034njl8eTRX9Ap8/BIDU=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFzfJufnid6Ksl8vXN3D+5zaUvj8yefuaI9YG1qRejm
- o/2Ll93pKOUhUGMi0FWTJFlSa5RQUTqKtt7dzRZYOawMoEMYeDiFICJ9MxgZJgU35l79IffV2fV
- KqmCI467nhr72HPt/eUiFc5dtXOeYBcjw/zVFjp3mDf1b/U5xmpau9dT2X9mZtqWC6/0tnkvMvm
- lxw0A
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b57c0048-ee09-488e-a918-fdaf9bc4aef3@canonical.com>
 
-Hi Fil,
-
-> Register the APB, CPU and AXI clocks from the boot strap and the three
-> PCIe gates through one provider on the global syscon. Timers require
-> the APB rate before platform device registration.
+On Mon, Dec 07, 2026 at 10:03:34PM +0100, Heinrich Schuchardt wrote:
+> On 11/25/26 05:15, Inochi Amaoto wrote:
+> > The PCIe controller on Spacemit K3 is almost a standard Synopsys
+> > DesignWare PCIe IP with extra link and reset control. Unlike
+> > the PCIe controller on K1, this controller supports external MSI
+> > interrupt controller and can use multiple PHYs at the same time.
+> > 
+> > For PCIe controller on Spacemit K3, each controller can have
+> > multiple phys for many lanes in one port. Each phy can provide
+> > 1/2 lanes, depends on the APMU configuration. This driver does
+> > not care about the APMU configuration and only consume the phy
+> > phandles in the device tree.
 > 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  drivers/clk/Kconfig      |   9 +++
->  drivers/clk/Makefile     |   1 +
->  drivers/clk/clk-cs7542.c | 161 +++++++++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 171 insertions(+)
->
-> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
-> index 97db129f184e..1922c91e4b3e 100644
-> --- a/drivers/clk/Kconfig
-> +++ b/drivers/clk/Kconfig
-> @@ -58,6 +58,15 @@ config LMK04832
->  	  Say yes here to build support for Texas Instruments' LMK04832 Ultra
->  	  Low-Noise JESD204B Compliant Clock Jitter Cleaner With Dual Loop PLLs
->  
-> +config COMMON_CLK_CS7542
-> +	bool "Cortina Systems CS7542 clocks"
-> +	depends on OF && HAS_IOMEM
+> Hello Inochi,
+> 
+> You leave the APMU configuration as a fixed value in the device tree
+> (spacemit,apmu on the combo PHY). I think the best configuration can
+> be inferred by reading a GPIO. SpacemiT's own software does that for
+> the K3 generically: the vendor kernel has optional spacemit,bifurcation
+> and spacemit,device-detect GPIO properties on the PCIe ports, EDK II
+> has a DeviceDetectGpio per port, and U-Boot has spacemit,device-detect.
+> A board only has to wire the GPIO.
+> 
 
-Which platform is this on? Is there an existing corresponding ARCH_XXX
-defined? Please please add COMPILE_TEST like so:
+Hi Heinrich,
 
-    depends on <ARCH_XXX> || COMPILE_TEST
+Setting APMU to a fixed value is the thing that provides a fixed
+PHY topology for PCIe driver. Actually, deciding this topology
+is not the responsibility for the PCIe driver but the one for the
+PHY.
 
-Also I see APPLE_NCO below, so this doesn't appear to be sorted.
+So this is the question is, since the PHY is designed to handle this,
+the design of vendor kernel that uses the GPIO detector in PCIe driver
+is a mixed and weird way. So even in a early stage, this function is
+dropped for both PCIe driver and PHY driver to keep the implementation
+clean.
 
-> +	select MFD_SYSCON
-> +	help
-> +	  Read the boot straps to provide the APB, CPU and AXI clocks.
-> +	  Also provide the three PCIe clock gates. The APB clock is needed
-> +	  by the timers before platform devices probe.
-> +
->  config COMMON_CLK_APPLE_NCO
->  	tristate "Clock driver for Apple SoC NCOs"
->  	depends on ARCH_APPLE || COMPILE_TEST
-> diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-> index 99377a13ebc5..06bc2589338b 100644
-> --- a/drivers/clk/Makefile
-> +++ b/drivers/clk/Makefile
-> @@ -63,6 +63,7 @@ obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
->  obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
->  obj-$(CONFIG_COMMON_CLK_BM1880)		+= clk-bm1880.o
->  obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
-> +obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
+As a result, I think it should be the function for the U-boot, or
+mostly the responsibility of UEFI firmware. I think dlan may have a
+right to push the vendor for such an improvement. And this is more
+like the modern system like x86 PC. both of them are handled by the
+UEFI firmware, not the kernel.
 
-Please keep the list sorted.
+Regards,
+Inochi
 
->  obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
->  obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
->  obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
-> diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
-> new file mode 100644
-> index 000000000000..643bfaf8456f
-> --- /dev/null
-> +++ b/drivers/clk/clk-cs7542.c
-> @@ -0,0 +1,161 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Cortina Systems CS7542 global clocks. */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/clk-provider.h>
-> +#include <linux/err.h>
-> +#include <linux/init.h>
-> +#include <linux/mfd/syscon.h>
-> +#include <linux/of.h>
-> +#include <linux/printk.h>
-> +#include <linux/regmap.h>
-> +#include <linux/slab.h>
-> +
-> +#include <dt-bindings/clock/cortina,cs7542-clock.h>
-> +
-> +#define CS7542_GLOBAL_STRAP	0x0c
-> +#define CS7542_STRAP_SPEED	GENMASK(3, 1)
-> +#define CS7542_NUM_FIXED_CLKS	3
-> +#define CS7542_NUM_CLKS		6
-> +
-> +/* Rates from the GPL vendor kernel's get_platform_clk(). */
-> +static const unsigned long cs7542_rates[][CS7542_NUM_FIXED_CLKS] = {
-> +	/* APB, CPU, AXI */
-> +	{ 100000000, 400000000, 133333333 },
-> +	{ 100000000, 600000000, 150000000 },
-> +	{ 100000000, 700000000, 140000000 },
-> +	{ 100000000, 800000000, 160000000 },
-> +	{ 100000000, 900000000, 150000000 },
-> +	{ 150000000, 750000000, 150000000 },
-> +	{ 170000000, 850000000, 141666667 },
-> +};
-
-Please model these clocks as an actual tree, rather than having a
-hardcoded rate table. More on this below.
-
-> +
-> +static const char * const cs7542_clock_names[] = {
-> +	[CS7542_CLK_APB] = "cs7542-apb",
-> +	[CS7542_CLK_CPU] = "cs7542-cpu",
-> +	[CS7542_CLK_AXI] = "cs7542-axi",
-> +	[CS7542_CLK_PCIE0] = "cs7542-pcie0",
-> +	[CS7542_CLK_PCIE1] = "cs7542-pcie1",
-> +	[CS7542_CLK_PCIE2] = "cs7542-pcie2",
-> +};
-> +
-> +#define CS7542_PORTS	3
-> +#define GLOBAL_CONFIG	0x10
-
-Prefix with CS7542_
-
-> +
-> +struct cs7542_gate {
-> +	struct clk_hw hw;
-> +	struct regmap *map;
-> +	u32 mask;
-> +};
-> +
-> +struct cs7542_clocks {
-> +	struct cs7542_gate gates[CS7542_PORTS];
-> +	struct clk_hw_onecell_data *clks;
-> +};
-> +
-> +static int cs7542_gate_prepare(struct clk_hw *hw)
-> +{
-> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
-> +
-> +	return regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, gate->mask);
-> +}
-> +
-> +static void cs7542_gate_unprepare(struct clk_hw *hw)
-> +{
-> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
-> +
-> +	regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, 0);
-> +}
-> +
-> +static int cs7542_gate_is_prepared(struct clk_hw *hw)
-> +{
-> +	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
-> +
-> +	return regmap_test_bits(gate->map, GLOBAL_CONFIG, gate->mask) > 0;
-> +}
-> +
-> +static const struct clk_ops cs7542_gate_ops = {
-> +	.prepare = cs7542_gate_prepare,
-> +	.unprepare = cs7542_gate_unprepare,
-> +	.is_prepared = cs7542_gate_is_prepared,
-
-Since this is MMIO-based, you should use enable instead of prepare.
-
-> +};
-> +
-> +static void __init cs7542_clk_init(struct device_node *np)
-> +{
-> +	struct cs7542_clocks *ctl;
-> +	struct regmap *map;
-> +	unsigned int strap, speed;
-> +	int i, j, ret;
-
-Reverse Christmas tree.
-
-> +
-> +	map = syscon_node_to_regmap(np);
-> +	if (IS_ERR(map)) {
-> +		pr_err("%pOF: cannot get global regmap: %ld\n", np, PTR_ERR(map));
-> +		return;
-> +	}
-> +
-> +	ret = regmap_read(map, CS7542_GLOBAL_STRAP, &strap);
-> +	if (ret) {
-> +		pr_err("%pOF: cannot read clock strap: %d\n", np, ret);
-> +		return;
-> +	}
-> +
-> +	speed = FIELD_GET(CS7542_STRAP_SPEED, strap);
-> +	if (speed >= ARRAY_SIZE(cs7542_rates)) {
-> +		pr_err("%pOF: unsupported clock strap %u\n", np, speed);
-> +		return;
-> +	}
-> +
-> +	ctl = kzalloc(sizeof(*ctl), GFP_KERNEL);
-> +	if (!ctl)
-> +		return;
-> +	ctl->clks = kzalloc_flex(*ctl->clks, hws, CS7542_NUM_CLKS);
-> +	if (!ctl->clks) {
-> +		kfree(ctl);
-> +		return;
-> +	}
-> +	ctl->clks->num = CS7542_NUM_CLKS;
-> +
-> +	for (i = 0; i < CS7542_NUM_FIXED_CLKS; i++) {
-> +		ctl->clks->hws[i] = clk_hw_register_fixed_rate(NULL,
-> +							       cs7542_clock_names[i], NULL,
-> +							       0, cs7542_rates[speed][i]);
-> +		if (IS_ERR(ctl->clks->hws[i])) {
-> +			ret = PTR_ERR(ctl->clks->hws[i]);
-> +			goto err_unregister_fixed;
-> +		}
-> +	}
-> +
-> +	for (j = 0; j < CS7542_PORTS; j++) {
-> +		struct cs7542_gate *gate = &ctl->gates[j];
-> +		struct clk_init_data init = {
-> +			.name = cs7542_clock_names[CS7542_CLK_PCIE0 + j],
-> +			.ops = &cs7542_gate_ops,
-
-Where's the parents?
-
-> +		};
-> +
-> +		/* Gate-only controls: no source frequency is assumed. */
-
-Because there is no parent.
-
-> +		gate->map = map;
-> +		gate->mask = BIT(10 + 2 * j);
-> +		gate->hw.init = &init;
-> +		ret = clk_hw_register(NULL, &gate->hw);
-
-Only register the system timer from __init, and do the rest from a
-platform device.
-
-Brian
-
--- 
-Brian Masney <masneyb@kernel.org>
+> The K3 Pico-ITX is an example. It has an M.2 M-key 2280 slot and an M.2
+> B-key 2242/2230 slot. Two lane switches (U22, U26) route SoC phy1
+> either to M-key lanes 2/3 or to the B-key socket. Their select is the
+> net MUX_SEL33. It is pulled up by SR141 and goes to B-key pin 21, CFG0,
+> so it changes when a B-key module is inserted. The table on the same
+> sheet lists MUX_SEL 1 as M-key x4 and MUX_SEL 0 as M-key x2 plus B-key
+> x2. MUX_SEL33 also drives the gate of Q1 (2N7002K), which inverts it.
+> Its drain is the net MUX_CPU_M2B2, pulled up to MAIN_VCC1V8 by SR43,
+> which goes to the SoC pad GPIO[4]_89 (gpiochip2 line 25). That pad
+> reads high when a B-key module is present and low when the socket is
+> empty. That single read tells which layout to use: low means
+> spacemit,apmu = 0x11 (Port A x4, no Port B), high means 0x19
+> (Port A x2 plus Port B x2).
+> 
+> These are my results with Ubuntu's 7.3.0-10-generic kernel which is
+> based on a prior version of this series.
+> 
+>   M-key   B-key   GPIO   apmu   result
+>   ------  ------  -----  -----  ----------------------------------
+>   970EVO  -       low    0x11   drive on Port A, link x4
+>   970EVO  -       low    0x19   Port A "Device not found", drive
+>                                 on Port B
+>   -       SN520   high   0x11   drive on Port A, link x2
+>   -       SN520   high   0x19   Port A "Device not found", drive
+>                                 on Port B, link x2
+>   970EVO  SN520   high   0x11   only the SN520 enumerates
+>   970EVO  SN520   high   0x19   both enumerate, x2 each
+> 
+> GPIO is the level of GPIO[4]_89 (net MUX_CPU_M2B2, gpiochip2 line 25).
+> 970EVO is a Samsung 970 EVO 2280, SN520 is a WD SN520 2242.
+> 
+> The firmware does not help to set the value. SpacemiT's EDK II and
+> U-Boot both implement EFI_DT_FIXUP_PROTOCOL, but don't update
+> PCIe nodes.
+> 
+> I guess the bifurcation logic should be implemented in a follow up series.
+> 
+> Best regards
+> 
+> Heinrich
+> 
+> > 
+> > Add driver to support PCIe controller on Spacemit K3 PCIe.
+> > 
+> > Link: https://spacemit.com/community/document/info?lang=en&nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/14_connectivity/pcie.md
+> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> > Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> > ---
+> >   drivers/pci/controller/dwc/Kconfig            |   4 +-
+> >   drivers/pci/controller/dwc/pcie-spacemit-k1.c | 137 ++++++++++++++++++
+> >   2 files changed, 139 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/dwc/Kconfig
+> > index 0a0d56fcf0ac..b936672fa306 100644
+> > --- a/drivers/pci/controller/dwc/Kconfig
+> > +++ b/drivers/pci/controller/dwc/Kconfig
+> > @@ -443,7 +443,7 @@ config PCIE_SOPHGO_DW
+> >   	  Sophgo SoCs.
+> >   config PCIE_SPACEMIT_K1
+> > -	tristate "SpacemiT K1 PCIe controller (host mode)"
+> > +	tristate "SpacemiT PCIe controller (host mode)"
+> >   	depends on ARCH_SPACEMIT || COMPILE_TEST
+> >   	depends on HAS_IOMEM
+> >   	select PCIE_DW_HOST
+> > @@ -451,7 +451,7 @@ config PCIE_SPACEMIT_K1
+> >   	default ARCH_SPACEMIT
+> >   	help
+> >   	  Enables support for the DesignWare based PCIe controller in
+> > -	  the SpacemiT K1 SoC operating in host mode.  Three controllers
+> > +	  the SpacemiT SoC operating in host mode. Three controllers
+> >   	  are available on the K1 SoC; the first of these shares a PHY
+> >   	  with a USB 3.0 host controller (one or the other can be used).
+> > diff --git a/drivers/pci/controller/dwc/pcie-spacemit-k1.c b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> > index f20c74eca73e..9fd0c946bc59 100644
+> > --- a/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> > +++ b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> > @@ -31,8 +31,18 @@
+> >   #define SMLH_LINK_UP			BIT(1)
+> >   #define RDLH_LINK_UP			BIT(12)
+> > +#define INTR_STATUS				0x0010
+> > +
+> >   #define INTR_ENABLE				0x0014
+> >   #define MSI_CTRL_INT			BIT(11)
+> > +#define RDLH_LINK_UP_INT		BIT(20)
+> > +
+> > +#define K3_PHY_AHB_IRQSTATUS_INTX		0x0008
+> > +
+> > +#define K3_ADDR_INTR_STATUS1			0x0018
+> > +
+> > +#define K3_CACHE_MSTR_AWCACHE_MODE	GENMASK(14, 11)
+> > +#define K3_CACHE_MSTR_AWCACHE_BEHAVIOR	0xf
+> >   /* Some controls require APMU regmap access */
+> >   #define SYSCON_APMU			"spacemit,apmu"
+> > @@ -47,6 +57,9 @@
+> >   #define PCIE_CONTROL_LOGIC			0x0004
+> >   #define PCIE_SOFT_RESET			BIT(0)
+> > +#define PCIE_PERSTN_OE			BIT(24)
+> > +#define PCIE_PERSTN_OUT			BIT(25)
+> > +#define PCIE_IGNORE_PERSTN		BIT(31)
+> >   struct k1_pcie;
+> > @@ -318,6 +331,121 @@ static int k1_pcie_parse_port(struct k1_pcie *k1)
+> >   	return ret;
+> >   }
+> > +static int k3_pcie_init(struct dw_pcie_rp *pp)
+> > +{
+> > +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> > +	struct k1_pcie *k1 = to_k1_pcie(pci);
+> > +	u32 reset_ctrl = k1->pmu_off + PCIE_CLK_RESET_CONTROL;
+> > +	u32 val;
+> > +	int ret;
+> > +
+> > +	regmap_clear_bits(k1->pmu, reset_ctrl, LTSSM_EN);
+> > +
+> > +	k1_pcie_toggle_soft_reset(k1);
+> > +
+> > +	/* K3: Set IGNORE_PERSTN and drive PERSTN_OE high (assert reset) */
+> > +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> > +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE |
+> > +			   PCIE_PERSTN_OUT,
+> > +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE);
+> > +
+> > +	ret = k1_pcie_enable_resources(k1);
+> > +	if (ret)
+> > +		goto failed_resources;
+> > +
+> > +	regmap_set_bits(k1->pmu, reset_ctrl, PCIE_AUX_PWR_DET);
+> > +	regmap_clear_bits(k1->pmu, reset_ctrl, APP_HOLD_PHY_RST);
+> > +
+> > +	ret = phy_bulk_init(k1->phy_count, k1->phys);
+> > +	if (ret)
+> > +		goto failed_phy_init;
+> > +
+> > +	ret = phy_bulk_power_on(k1->phy_count, k1->phys);
+> > +	if (ret)
+> > +		goto failed_phy_power_on;
+> > +
+> > +	msleep(PCIE_T_PVPERL_MS);
+> > +
+> > +	regmap_set_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> > +			PCIE_PERSTN_OUT | PCIE_PERSTN_OE);
+> > +
+> > +	val = dw_pcie_readl_dbi(pci, GEN3_EQ_CTRL);
+> > +	val = u32_replace_bits(val, BIT(7), GEN3_EQ_CTRL_PSET_REQ_VEC);
+> > +	dw_pcie_writel_dbi(pci, GEN3_EQ_CTRL, val);
+> > +
+> > +	k1_pcie_set_device_id(k1);
+> > +
+> > +	/* Finally, as a workaround, disable ASPM L1 */
+> > +	k1_pcie_disable_aspm_l1(k1);
+> > +
+> > +	return 0;
+> > +
+> > +failed_phy_power_on:
+> > +	phy_bulk_exit(k1->phy_count, k1->phys);
+> > +failed_phy_init:
+> > +	k1_pcie_disable_resources(k1);
+> > +failed_resources:
+> > +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> > +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
+> > +
+> > +	return ret;
+> > +}
+> > +
+> > +static void k3_pcie_deinit(struct dw_pcie_rp *pp)
+> > +{
+> > +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> > +	struct k1_pcie *k1 = to_k1_pcie(pci);
+> > +
+> > +	/* Assert fundamental reset (drive PERST# low) */
+> > +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> > +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
+> > +
+> > +	phy_bulk_power_off(k1->phy_count, k1->phys);
+> > +	phy_bulk_exit(k1->phy_count, k1->phys);
+> > +
+> > +	k1_pcie_disable_resources(k1);
+> > +}
+> > +
+> > +static int k3_pcie_msi_host_init(struct dw_pcie_rp *pp)
+> > +{
+> > +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> > +	u32 val;
+> > +
+> > +	dw_pcie_dbi_ro_wr_en(pci);
+> > +
+> > +	/* For IMSIC interrupt */
+> > +	val = dw_pcie_readl_dbi(pci, COHERENCY_CTRL3);
+> > +	val = u32_replace_bits(val, K3_CACHE_MSTR_AWCACHE_BEHAVIOR,
+> > +			       K3_CACHE_MSTR_AWCACHE_MODE);
+> > +	dw_pcie_writel_dbi(pci, COHERENCY_CTRL3, val);
+> > +
+> > +	dw_pcie_dbi_ro_wr_dis(pci);
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static const struct dw_pcie_host_ops k3_pcie_host_ops = {
+> > +	.init		= k3_pcie_init,
+> > +	.deinit		= k3_pcie_deinit,
+> > +	.msi_init	= k3_pcie_msi_host_init,
+> > +};
+> > +
+> > +static int k3_pcie_parse_port(struct k1_pcie *k1)
+> > +{
+> > +	u32 status0, status1, status2;
+> > +
+> > +	/* Clear the status registers */
+> > +	status0 = readl_relaxed(k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
+> > +	status1 = readl_relaxed(k1->link + INTR_STATUS);
+> > +	status2 = readl_relaxed(k1->link + K3_ADDR_INTR_STATUS1);
+> > +
+> > +	writel_relaxed(status0, k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
+> > +	writel_relaxed(status1, k1->link + INTR_STATUS);
+> > +	writel_relaxed(status2, k1->link + K3_ADDR_INTR_STATUS1);
+> > +
+> > +	return k1_pcie_parse_port(k1);
+> > +}
+> > +
+> >   static int k1_pcie_probe(struct platform_device *pdev)
+> >   {
+> >   	const struct k1_pcie_device_data *data;
+> > @@ -395,8 +523,17 @@ static const struct k1_pcie_device_data k1_pcie_device_data = {
+> >   	.device_id	= PCI_DEVICE_ID_SPACEMIT_K1,
+> >   };
+> > +static const struct k1_pcie_device_data k3_pcie_device_data = {
+> > +	.host_ops	= &k3_pcie_host_ops,
+> > +	.ops		= &k1_pcie_ops,
+> > +	.parse_port	= k3_pcie_parse_port,
+> > +	.max_phy_count	= 6,
+> > +	.device_id	= PCI_DEVICE_ID_SPACEMIT_K3,
+> > +};
+> > +
+> >   static const struct of_device_id k1_pcie_of_match_table[] = {
+> >   	{ .compatible = "spacemit,k1-pcie", .data = &k1_pcie_device_data },
+> > +	{ .compatible = "spacemit,k3-pcie", .data = &k3_pcie_device_data },
+> >   	{ }
+> >   };
+> >   MODULE_DEVICE_TABLE(of, k1_pcie_of_match_table);
+> 
