@@ -1,83 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631014;
-	b=q5Ob4URzRQpPJwrwL+8cuZHdnfkXYugxvAKdJWlpO2XnRvOE04g4/bvkO6Cr9JoU3+Pw
-	 LexPp0jGwdf2dviFa9JM+Q7VYFJ778CRZpwgjvQduarQWy7oMg6jfYeVyR7C9cDa7Z9C8
-	 7JoZNAC3kWjC7+u89xBMnMpcTMcfi5JMXpUMvBCDYFsWDBAaAPnzTkJa/ALFghIDw/nK1
-	 XP6rv4FMP3MDg0aeknEmD297cMMGUHIn8t664xuS5gPJ3PtVtarQQBc70ySGxiHAnSf3M
-	 2E1XC9UcdTs8yBSrD6ypQV5iKcolYysGwdrAsUGLpJf2Zx4vjgg/zy9x3ix7hUBISeA==
+	t=1796631044;
+	b=Pv4xmhk3UP5GrSQB6dAzOqoRld5wMR+/KJVEhrT1lgA7dd7EttmKygq1BIe5cgARFfjK
+	 /ZybJiMx3TfwxYdeXoyDwWldh+Q499c4TFwhmzWxBljBXImNatXM9QXL76LGGfafv7urT
+	 1E7oXjna4uDQfKbieYmozWhWJGwjpUYSuoRz0Ch75ANRjkGDssZrHOwyKQ4NDUGLEeQhw
+	 AkfWVwnmaKp3i76fQ+zQLWHUDfrRvxa3qucGuacd2iz+GkHY4WyIU6Kq7HhZaFzsRiPKL
+	 thQG2H+86aLpdsq4lKCAtVIv4mU4/h35PCJRpXv4faDEu6lenF+iH8zlLU5Up4x0I/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631014;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ixpPTKuHrwhKikjfyfnllx6ySbKGIc7VlQzYPYG1GRU=;
-	b=PwQSAVEy3J9sHViraTsHctd2znP5+5uaAissSuBeTZKu8mS5OrPLsLlE200mz24kc4qc
-	 IYa+U6TGXcM4+3VOOw4WDFor51+oEq3g9EtYTCp6ffepFMzsl4x6HLsn3ZsfL7vathTWX
-	 erCRPElRboIEcV4DysmX7BWFZzFPwy/viJI6G/B4fxlKPmmn1BH/fbILaMKu4YL1F5Fip
-	 YD/Q3ZFeunRVkdZ7k24YI+on4PqWdK8cBDvfZU4ueFjj+3aqRoNjo9duHQbQxC2LojdX6
-	 pyTjKxbld36MLvOQuiwUOR/CARKe2k1iUv6Sf4tMU/SZ378gf3HDZvdGCqcy4w0214Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631044;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=;
+	b=Q4fDWK0laR/Z3tAsuYim+5OcNysOAa0DRSMZCBaHpbZ5J0OX/tvRnbRjxfiAGzCGFY+G
+	 QUhXsdyb/uX1mkQh0EP6Y9K6WFCca1BlwD+CwSBCgd9hgkPrGgC3rgwFNgM8qGHEi+6jo
+	 E7XI4rLPD4BvJqrc2klZh9wHa9oRdM5/+gBKY/3J0m4d3zHjdQlOp5kgjczoLuKMy5Y4c
+	 R7kE/47TYvbZr+BV5oU76JzzFVsN6vAtTLuHDDfuKDJlaNO7orY3t5u3AxYH+6O1dFBZR
+	 +qrwayvZAteS7A0JGy2Mk6iWU+58fG0iXMgZmQM/42V5fQqE/XL/3yakt4WIlANy3ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=i7yZLZGO;
-	arc=none smtp.remote-ip=92.121.32.55
-Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GyxyhwaN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y8WFR6gF;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9851606A337;
-	Mon,  7 Dec 2026 08:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9851606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9604A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9604A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=i7yZLZGO
-Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id 406846000492;
-	Mon,  7 Dec 2026 09:10:12 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TYwWcP5UREum; Mon,  7 Dec 2026 09:10:10 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id 905416000486;
-	Mon,  7 Dec 2026 09:10:10 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 905416000486
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1796631010;
-	bh=ixpPTKuHrwhKikjfyfnllx6ySbKGIc7VlQzYPYG1GRU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=i7yZLZGOXhUNMpGzpPyYx8dLzyZ6h7NeJT1+mwaGWrjxx2I9ipehm0QThe4LBmFMO
-	 NNHvmcMS6HTI6xVq6JU8pdVSXydNhrsXkngwcW0bgcW6+erRDNUwvEuLbj+GF+bGe8
-	 isDLr10pNJ50F72P284MVvMRaiHfK6q/BkHgCN6KHMCbY6epFU2Y3sVVVkxmhSkpfe
-	 1CMZjFtZd+jZBNdSaPp6zLe8PkrJsKgNqbyS4KEYlQoOkLePbQpBm1oVxGXfJKjCgu
-	 1t2TnIufzwG+J0vCjrxMD0LDCP95B2XlHTq6FMZ3giFKbweuhG6sSCz2eEt7lW4Cie
-	 puXJnJMLwfyrQ==
-Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2E98F1800226;
-	Mon,  7 Dec 2026 16:10:09 +0800 (+08)
-From: Lakshay Piplani <lakshay.piplani@nxp.com>
-To: alexandre.belloni@bootlin.com,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	potin.lai.pt@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org
-Cc: pankit.garg@nxp.com,
-	vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Lakshay Piplani <lakshay.piplani@nxp.com>,
-	Daniel Aguirre <daniel.aguirre@nxp.com>,
-	Changhuang Liang <changhuang.liang@starfivetech.com>
-Subject: [PATCH v12 2/2] rtc: Add NXP PCF85053 driver support
-Date: Mon,  7 Dec 2026 13:40:03 +0530
-Message-Id: <20261207081003.2902219-2-lakshay.piplani@nxp.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261207081003.2902219-1-lakshay.piplani@nxp.com>
-References: <20261207081003.2902219-1-lakshay.piplani@nxp.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GyxyhwaN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y8WFR6gF
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76kJn51027452
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 08:10:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=; b=GyxyhwaN0ymCZwsf
+	OmfWfdctG/rHrYqaE1jWic29DiNR5vjvIHDhIMhMOEU+0rjOl8UIeKUN9M1x5uOr
+	WAV014Jh2v8mgix+3KqJy01WyvelLmjCcwDazo1bOi8jdPaq0+WERmXaQfPA9aFk
+	dWfgytIFkLV2pxWVbHjpaVpoHNwWEr+ZWUzDF1Gl4mwlN1B8rZBUFMhb5vyTr3eO
+	ksIU0Ahj2boydptgTzVEzNGGuoj39CqLCqguGdqLFpBghFuQIuC723pAgs3hVvBF
+	LTkc63sYCaAgUoZdl+588H1s9STFNkj0fwkb5sX8MvLxRxLOLCQovFy7YkAmfk/j
+	/2x8jA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshpbsr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:10:42 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so4786148a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:10:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796631042; x=1797235842; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=;
+        b=Y8WFR6gFMU6hN+F6rja/W8KWCHNBb8kB3gkhLY2Sp2PxX4BxSpKfbc0ZR3thoajXW0
+         ozvK9ujDmCuk9Hi4dGa20xaM39IlUBQwYEZQkhtlHXtmnUtv2J1nRMm8pJ0uPPTnu5bP
+         JnjMhgFo070qZr55vATCjsjT671mFjWQW0yYcTcqxlBJd0zJwoJIMCqs1n8Vb2BG0Czc
+         Zudzn+iHQQC26aNupWUiE8PaFTNAMEphAFWloO5q3dn/dZFB9DWhAB6LBMugcUuepnBa
+         6MnCpSnefaX94bmNld1pDjJrmlIKr65f6OY8+KBxgEYWZOkTLPX9qtS0R6NeX1QzPZCb
+         Pv2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796631042; x=1797235842;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zQ9ylq99eNsipPkhKcr9b6F62OnKmrGEwqQP8eIBtUI=;
+        b=SYdpMf2ESFsrrnzL/jd4hF42Wj49tkuPkY7JK8lrgQ0T1D8zuGOVPEaf9GSmroWs6k
+         nFn93EUy7iKBFWPgp5qKT9mhmmwsPduIq6yYT+pHUGnhTnVy/6r9rR6+e56yYflBCsn7
+         8ppA5lIffwAnWVFPjJnhCVAenWXEtiRjlKSKgUmBCfM5oVYuvKXVn55NAMKH3fqwwaQ0
+         iDFFtbAAnX4duUXi130rYjuYwHM8aDr885HeL2pnzKgyIOhAzJ71gGEE0x0VMeA7tnYR
+         zNFgMJAEy3yk+t6VXI7E2b00ZDwnICLCcmTmwMmF9q4NjuZwVRCSwDh69wJx5AoIgfU1
+         xDOw==
+X-Forwarded-Encrypted: i=1; AL+hErEdbxINy8iMqS48jNqq1WfGuKm5OttHijoOHSU4Bv4/VHJlZS76MfHGjRMrZSfDAA1RGbS820qr0eF6MZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEI9RD+iO1HmeAMDh4dNVgKM7PnEjTTEycP1PBa2lZS/8eCHf0w
+	ZQE5SHafGXiMkwQk4ljMutXIoCQgzP2fq9xeCPL4QBymeg05+NCWLI3jXSi+Q0+xNUaYBFBfmiK
+	PCl62xyFDAsHE2H7SwwdIT2606Zswzn0iZPkkJaSD3mjcTDuUJwRjZsdwIWtCpofgqCo=
+X-Gm-Gg: AZFdTZe2nnlr6eGxfJBUtDk95c+ZozrXlkQ6WGOTdHc5SqIt8TnhkY0yXHag22Ylh8N
+	JPUe56Il1sVSBGmq6qzyvjNcF2MZLSCMQIjCu7RZsWk1jfvY8mecN7TEoALuOsXyPJCr3UlZj9p
+	YLlKBJPyD6YaoiQpZ+WN78SS8U0ZIwTV7SGeeGBzFCb7wzRSTJlZ0NsmXXA3OSZTS2mXif0i1Z5
+	EL1FijDE3CrxzpY+Sy4aZS0hHvt9Kg4v8N/DWunGsVmOKw8+qa/2CpQjBNfxgNU75g884MV6DA+
+	jK+M9F7geRFQY6wrntndH1PJVx/MnJA5f3fcMTTOvtMT18acaF3jcTs9G2iHmO9fX20Itv5XXnX
+	6Z4GyHlYT+Q4hqP+3wti3aPDW+I1cz84r3ZLZpiVaN045C1JyK585hUQvWMHEBNm4FlA1AxkPmb
+	aOU46aaHH3gp8shLXLF/yr2psMcXuxtjTfCrFEj6D94HY=
+X-Received: by 2002:a17:90b:4a48:b0:3ac:4291:f569 with SMTP id 98e67ed59e1d1-3b5e053b0bcmr9083540a91.8.1796631041779;
+        Mon, 07 Dec 2026 00:10:41 -0800 (PST)
+X-Received: by 2002:a17:90b:4a48:b0:3ac:4291:f569 with SMTP id 98e67ed59e1d1-3b5e053b0bcmr9083524a91.8.1796631041247;
+        Mon, 07 Dec 2026 00:10:41 -0800 (PST)
+Received: from [10.133.33.7] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm15568061a91.11.2026.12.07.00.10.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 00:10:40 -0800 (PST)
+Message-ID: <dbbdb945-0e64-45ae-9327-9d19d2a80076@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 16:10:36 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,1011 +114,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next v5 00/12] wifi: ath10k: fix recovery and WEDGED
+ failure handling
+To: Kang Yang <kang.yang@oss.qualcomm.com>,
+        Jeff Johnson
+ <jjohnson@kernel.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+        linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+References: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX2FSQhREvPSnq
+ KGIiVVvxhzbm2ccGdW7RJv27f9hTbTkUnnw73GuneEKNIoCJXJaUQXxK9XWN9kRVd9AlOOsEoL6
+ gpYegG6G8PJVIqdzQxZucxXCL08rMow=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX3HqA8vqTWoqb
+ b0OZbSMQgp1xHd98erwqRQ5Q5e9GpBMiFHXVNO6pOCG4aL87cE6fdKVVgiTfxTpXP9iFTQ+mZ+t
+ 6fEfD7TqEe5Ni09hAGPwk5k05j5aIccb/b9ZLyEih+f8Ep0DYB+9hTXTzXcnuVFXPFwagoqxC8Z
+ KJJGUaHwetWwTE8q4R6mF+bApdT6T/jNPCKbi4lUK9Y+peY0VQ4MF6qK1ZQoIAJjUrD63m0wG4G
+ i2Zo+z+bMuTRFf/wkG0v+ObDjpPl3eTFo+5frHOzI1uI9rpLPSvGHRKrvtJZ3VWvwcqzxT+6/ij
+ bsqIrt196Pqrn9SP7Um2RRw+IYTzqO76dngXD41j5kW3lUvjyohkIRYqlmvdmsyo5halX+/dkO7
+ IRcORe1kc2oQTHnjYqmpiE6JNqFo1WWSBi0Dajys67poxICAg8JmxY63LN146grL7eU5kbD2Qzu
+ mc7LWhTKxf2M3rbytow==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b166a02 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=JfrnYn6hAAAA:8 a=KmDZYeaBWni3bfZtPJ4A:9
+ a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-ORIG-GUID: P0V8HxOT-OsRfPLnb9sJNpHDfCDmSE6U
+X-Proofpoint-GUID: P0V8HxOT-OsRfPLnb9sJNpHDfCDmSE6U
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070022
 
-PCF85053 is i2c based RTC which supports timer and calendar
-functionality.
 
-Features supported:
-1. Read/Write time
-2. Get/Set Alarm
-3. Wakeup Source
-4. Generate up to 32768Hz clock output
-5. Primary/Secondary i2c bus
 
-Signed-off-by: Daniel Aguirre <daniel.aguirre@nxp.com>
-Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-Tested-by: Changhuang Liang <changhuang.liang@starfivetech.com>
----
-V11 -> V12: - Leave time-register write ownership (TWO) with the secondary
-	      interface by default, including when no firmware node is
-	      present.
-	    - Temporarily claim write ownership in set_time() when updating
-	      time through the primary interface and attempt to release it
-	      on success and failure
-	    - Drop nxp,write-access handling and the unused write-ownership
-	      helper functions.
-	    - Simplify firmware node and interface handling.
-V10 -> V11: - When no firmware node is present, default to a standalone primary
-              interface and claim time-register write ownership, allowing devices
-              instantiated through the I2C new_device interface to probe and set
-              time.
-            - Use device_property_*() for the interface and write-ownership
-              properties.
-V9 -> V10: - Move the PCF85053 MAINTAINERS entry from the binding patch.
-           - No driver functional changes.
-V8 -> V9: - Select REGMAP_I2C; avoid RMW on write-0-to-clear status flags.
-          - Fix alarm IRQ enable/flag sequencing; disable unused OFIE/CIE sources.
-          - Limit alarms to the 24-hour window; handle alarm don't-care values.
-          - Restrict alarm IRQ handling to the primary interface.
-          - Handle CLKOUT ownership via XCLK; register provider only with #clock-cells.
-          - Use managed wake IRQ handling.
-V7 -> V8: - read_time(): evaluate the status register and return -EINVAL when the
-            OF (oscillator fail) or RTCF flag is set, instead of ignoring it and
-            using a corrupted time.
-          - set_time()/set_alarm(): stop forcing 24h/binary mode; format values to
-            match the mode the device is currently configured for, avoiding
-            corruption of the running clock and the read-only secondary interface.
-          - set_time(): read-modify-write the interleaved time/alarm block so a
-            previously configured alarm is preserved instead of being cleared.
-          - Clear OF/RTCF after a valid set_time() and add an RTC_VL_CLR ioctl so the
-            RTC no longer reports data permanently invalid after a power loss.
-          - clkout: use devm_clk_hw_register()/devm_of_clk_add_hw_provider() so the
-            clock provider is removed on unbind/probe failure, fixing the leak and
-            potential use-after-free.
-V6 -> V7: - Addressed minor cleanups from review: use dev_get_drvdata()/dev_set_drvdata()
-            consistently, fix alarm IRQ dev_id handling, and switch to devm_device_init_wakeup().
-          - Simplified time/alarm programming by forcing 24h + binary mode in hardware,
-            dropping complex 12h/BCD handling in setters.
-          - Documented the 2000-2099 supported year range, explaining how the 00-99 year
-            register maps to leap-year behavior in the device.
-V5 -> V6: no changes
-V4 -> V5: no changes
-V3 -> V4: - Handle multi-host ownership explicitly using primary/secondary bus hadling.
-          - Probe no longer changes any CTRL bits unconditionally and do not clear ST/AF/OF
-            avoiding lost interrupts or silent mode changes.
-          - Read/Set time & alarm now respect HF(12/24h) and DM(BCD/BIN) converting
-            hour fields correctly for all combinations.
-          - Minor changes: drop noisy warnings, tidy error paths/comments.
-V2 -> V3: Add MAINTAINERS file changes to this patch
-V1 -> V2: no changes
- MAINTAINERS                |   8 +
- drivers/rtc/Kconfig        |  11 +
- drivers/rtc/Makefile       |   1 +
- drivers/rtc/rtc-pcf85053.c | 870 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 890 insertions(+)
- create mode 100644 drivers/rtc/rtc-pcf85053.c
+On 12/2/2026 2:09 PM, Kang Yang wrote:
+> Recovery failures can consume significant time before the
+> driver eventually gives up and enters ATH10K_STATE_WEDGED.
+> 
+> This series fixes several issues in the recovery and WEDGED
+> failure-handling paths, including recovery detection,
+> recovery time bounding, waiter release, and PCIe error
+> handling.
+> 
+> Several patches fix specific bugs and therefore carry Fixes
+> tags. The remaining patches address closely related issues in
+> the same recovery path because the fixes alone do not fully
+> resolve the reported failures.
+> 
+> Taken together, the series ensures that recovery either
+> succeeds or transitions to ATH10K_STATE_WEDGED within a
+> bounded amount of time, avoids unnecessary waits after
+> recovery has failed, and reduces the likelihood of watchdog
+> timeouts on affected platforms.
+> 
+> Google has reported this class of failures for an extended
+> period, with more than 4000 observed crashes over the last
+> month.
+> 
+> ---
+> v5:
+> - patch 2: in ath10k_reconfig_complete(), move
+>   cancel_delayed_work_sync() and the pending_recovery reset
+>   in front of the ATH10K_STATE_RESTARTED check so the monitor
+>   cancellation always pairs with the reset and the final state
+>   is read after the monitor can no longer run.
+> - patch 5: introduce ath10k_peer_delete_start() that wraps
+>   reinit_completion(&ar->peer_delete_done) and
+>   ath10k_wmi_peer_delete(), and use it from all three
+>   peer-delete call sites so the reinit-before-send pattern
+>   lives in one place.
+> - patch 9: trim the verbose comment next to
+>   ath10k_sdio_disable_intrs() down to "Prevent IRQ storm.".
+> - patch 11 (new): move irqs_disabled_comp into struct
+>   ath10k_sdio so a late complete() from wr_async_work or
+>   ath10k_sdio_drop_wr_async_reqs() cannot write to a dead
+>   stack frame after wait_for_completion_timeout() has
+>   expired.
+> - reformat the series' multi-line block comments to the
+>   "/*" alone on the first line kernel style.
+> 
+> v4:
+> - patch 1: also clear pending_recovery and cancel the monitor when
+>   ath10k_core_restart() has nothing to restart (OFF state), and arm
+>   the monitor before queueing restart_work.
+> - patch 2 (new): the monitor never restarts restart_work, so its
+>   periodic re-arming and fail_cont_count only measured elapsed time.
+>   Replace them with a single one-shot deadline and drop fail_cont_count
+>   and ATH10K_RECOVERY_MAX_FAIL_COUNT. The time allowed for recovery
+>   stays at 20 seconds.
+> - patch 3 (new): shorten the recovery timeout from 20 to 10 seconds.
+>   This replaces the old patch 4 ("bound recovery time before entering
+>   WEDGED") and its recovery_start_jiffies based 15-second deadline,
+>   which a single timeout makes unnecessary.
+> - patch 4, 7: adapt to the one-shot monitor, no functional change.
+> - patch 9: reword the commit message to match the order of the
+>   calls.
+> - patch 10: fix the function name in the commit message.
+> - patch 11: describe the change in skb ownership in
+>   ath10k_sdio_hif_stop() in the commit message.
+> 
+> v3:
+> - rebase onto the latest ath-next.
+> - patch 1: fold the old patch 5 ("check the recovery deadline on its own
+>   timeline") into this patch, so the recovery monitor is a self-rearming
+>   delayed work from the start; move recovery_start_jiffies to patch 4.
+> - patch 4: reword the commit message; recovery_start_jiffies is now
+>   introduced here, where it is first used.
+> - patch 8 (new): on SDIO, mask the target interrupts and start recovery
+>   when an invalid HTC bundle count is read from the lookahead, to stop
+>   the SDIO IRQ storm.
+> - patch 9 (new): reject scan requests while the device is not running.
+> - patch 10 (new): sdio: drop pending async writes and stop the sleep timer
+>   and work across power cycles, so stale requests cannot touch the bus
+>   after power up.
+> 
+> v2:
+> - patch 3: also wake wow.wakeup_completed, peer_stats_info_complete and
+>   wmi.radar_confirm on WEDGED; reinit peer_delete_done before each
+>   peer delete command.
+> - patch 5: remove the early-return time_after() branch from the monitor;
+>   in ath10k_reconfig_complete(), cancel the monitor with
+>   cancel_delayed_work_sync() before clearing fail_cont_count and
+>   pending_recovery.
+> - add SDIO Test-on tag.
+> 
+> To: Jeff Johnson <jjohnson@kernel.org>
+> To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+> Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+> Cc: linux-wireless@vger.kernel.org
+> Cc: ath10k@lists.infradead.org
+> Cc: linux-kernel@vger.kernel.org
+> Signed-off-by: Kang Yang <kang.yang@oss.qualcomm.com>
+> 
+> ---
+> Kang Yang (12):
+>       wifi: ath10k: fix SDIO aux workqueue starvation in recovery detection
+>       wifi: ath10k: replace the recovery failure count with a single deadline
+>       wifi: ath10k: shorten the recovery timeout to 10 seconds
+>       wifi: ath10k: wake blocked waiters when entering WEDGED state
+>       wifi: ath10k: also wake remaining blocked waiters
+>       wifi: ath10k: hard-block the radio when entering WEDGED state
+>       wifi: ath10k: remove now-unused driver_recovery completion
+>       wifi: ath10k: trigger recovery on PCIe MMIO wake-up failures
+>       wifi: ath10k: trigger recovery on corrupted HTC bundle lookahead
+>       wifi: ath10k: reject scan requests while the device is not running
+>       wifi: ath10k: move sdio irqs_disabled completion off the stack
+>       wifi: ath10k: drop async writes and sleep timer across power cycles
+> 
+>  drivers/net/wireless/ath/ath10k/core.c | 111 ++++++++++++++++++---------------
+>  drivers/net/wireless/ath/ath10k/core.h |   9 +--
+>  drivers/net/wireless/ath/ath10k/mac.c  |  37 +++++++----
+>  drivers/net/wireless/ath/ath10k/pci.c  |  24 +++++++
+>  drivers/net/wireless/ath/ath10k/sdio.c |  85 +++++++++++++++++--------
+>  drivers/net/wireless/ath/ath10k/sdio.h |   1 +
+>  drivers/net/wireless/ath/ath10k/snoc.c |   8 +--
+>  7 files changed, 178 insertions(+), 97 deletions(-)
+> ---
+> base-commit: 1983b40acfcb3c3464b291c85977290a785bcfdc
+> change-id: 20261119-recovery-v4-de5f5df13e9f
+> 
+> Best regards,
+> --  
+> Kang Yang <kang.yang@oss.qualcomm.com>
+> 
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..c1885ffe6d25 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20335,6 +20335,14 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
- F:	drivers/extcon/extcon-ptn5150.c
- 
-+NXP RTC PCF85053 DRIVER
-+M:	Pankit Garg <pankit.garg@nxp.com>
-+M:	Lakshay Piplani <lakshay.piplani@nxp.com>
-+L:	linux-rtc@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-+F:	drivers/rtc/rtc-pcf85053.c
-+
- NXP SGTL5000 DRIVER
- M:	Fabio Estevam <festevam@gmail.com>
- L:	linux-sound@vger.kernel.org
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230edfd..0c952a764c36 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -1031,6 +1031,17 @@ config RTC_DRV_PCF85063
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-pcf85063.
- 
-+config RTC_DRV_PCF85053
-+	tristate "NXP PCF85053"
-+	depends on OF && I2C
-+	select REGMAP_I2C
-+	help
-+	  If you say yes here you get support for the NXP PCF85053 I2C Bootable CPU RTC
-+	  chip.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called rtc-pcf85053.
-+
- config RTC_DRV_RV3029C2
- 	tristate "Micro Crystal RV3029/3049"
- 	depends on RTC_I2C_AND_SPI
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc2416..bd5f5534caaa 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -131,6 +131,7 @@ obj-$(CONFIG_RTC_DRV_PALMAS)	+= rtc-palmas.o
- obj-$(CONFIG_RTC_DRV_PCF2123)	+= rtc-pcf2123.o
- obj-$(CONFIG_RTC_DRV_PCF2127)	+= rtc-pcf2127.o
- obj-$(CONFIG_RTC_DRV_PCF85063)	+= rtc-pcf85063.o
-+obj-$(CONFIG_RTC_DRV_PCF85053)	+= rtc-pcf85053.o
- obj-$(CONFIG_RTC_DRV_PCF8523)	+= rtc-pcf8523.o
- obj-$(CONFIG_RTC_DRV_PCF85363)	+= rtc-pcf85363.o
- obj-$(CONFIG_RTC_DRV_PCF8563)	+= rtc-pcf8563.o
-diff --git a/drivers/rtc/rtc-pcf85053.c b/drivers/rtc/rtc-pcf85053.c
-new file mode 100644
-index 000000000000..fa1d97fc2f32
---- /dev/null
-+++ b/drivers/rtc/rtc-pcf85053.c
-@@ -0,0 +1,870 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright 2025-2026 NXP
-+
-+#include <linux/bcd.h>
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/property.h>
-+#include <linux/rtc.h>
-+#include <linux/slab.h>
-+#include <linux/pm_wakeirq.h>
-+#include <linux/regmap.h>
-+
-+#define PCF85053_REG_SC		0x00 /* seconds */
-+#define PCF85053_REG_SCA	0x01 /* alarm */
-+#define PCF85053_REG_MN		0x02 /* minutes */
-+#define PCF85053_REG_MNA	0x03 /* alarm */
-+#define PCF85053_REG_HR		0x04 /* hour */
-+#define PCF85053_REG_HRA	0x05 /* alarm */
-+#define PCF85053_REG_DW		0x06 /* day of week */
-+#define PCF85053_REG_DM		0x07 /* day of month */
-+#define PCF85053_REG_MO		0x08 /* month */
-+#define PCF85053_REG_YR		0x09 /* year */
-+#define PCF85053_REG_CTRL	0x0A /* timer control */
-+#define PCF85053_REG_ST		0x0B /* status */
-+#define PCF85053_REG_CLKO	0x0C /* clock out */
-+#define PCF85053_REG_ACC	0x14 /* xclk access */
-+
-+#define PCF85053_BIT_AF		BIT(7)
-+#define PCF85053_BIT_ST		BIT(7)
-+#define PCF85053_BIT_DM		BIT(6)
-+#define PCF85053_BIT_HF		BIT(5)
-+#define PCF85053_BIT_DSM	BIT(4)
-+#define PCF85053_BIT_AIE	BIT(3)
-+#define PCF85053_BIT_OFIE	BIT(2)
-+#define PCF85053_BIT_CIE	BIT(1)
-+#define PCF85053_BIT_TWO	BIT(0)
-+#define PCF85053_BIT_XCLK	BIT(7)
-+
-+#define PCF85053_REG_CLKO_F_MASK	0x03 /* Frequency mask */
-+#define PCF85053_REG_CLKO_CKE	0x80 /* clock out enabled */
-+#define PCF85053_BIT_OF	BIT(6)
-+#define PCF85053_BIT_RTCF	BIT(5)
-+#define PCF85053_BIT_CIF	BIT(4)
-+
-+#define PCF85053_HR_PM	BIT(7)
-+#define PCF85053_HR_24H_MASK	GENMASK(5, 0)
-+
-+/*
-+ * Writing 0xC0-0xFF to an alarm register (SCA/MNA/HRA) marks that field as a
-+ * "don't care" so it is excluded from the alarm match, e.g. for periodic
-+ * alarms (datasheet 7.3). Every value in that range has the top two bits set,
-+ * so test for those bits.
-+ */
-+#define PCF85053_ALARM_DONT_CARE_BITS	GENMASK(7, 6)
-+
-+struct pcf85053_config {
-+	const struct regmap_config regmap;
-+	unsigned has_alarms:1;
-+};
-+
-+struct pcf85053 {
-+	struct rtc_device *rtc;
-+	struct regmap	*regmap;
-+#ifdef CONFIG_COMMON_CLK
-+	struct clk_hw clkout_hw;
-+#endif
-+	bool is_primary;
-+};
-+
-+/*
-+ * AF/OF/RTCF/CIF are write-0-to-clear. Write 1 to every flag except the ones
-+ * being cleared; a read-modify-write could drop a flag asserted between the
-+ * read and the write. BVL[2:0] are read-only and the reserved bit is 0.
-+ */
-+static int pcf85053_clear_status(struct regmap *regmap, u8 clr)
-+{
-+	u8 keep = PCF85053_BIT_AF | PCF85053_BIT_OF |
-+		  PCF85053_BIT_RTCF | PCF85053_BIT_CIF;
-+
-+	return regmap_write(regmap, PCF85053_REG_ST, keep & ~clr);
-+}
-+
-+static int pcf85053_set_aie(struct regmap *regmap, bool enable)
-+{
-+	return regmap_update_bits(regmap, PCF85053_REG_CTRL,
-+				  PCF85053_BIT_AIE,
-+				  enable ? PCF85053_BIT_AIE : 0);
-+}
-+
-+static int pcf85053_get_alarm_mode(struct device *dev,
-+				   unsigned char *alarm_enable, unsigned char *alarm_flag)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int val;
-+	int err;
-+
-+	if (alarm_enable) {
-+		err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &val);
-+		if (err)
-+			return err;
-+
-+		*alarm_enable = !!(val & PCF85053_BIT_AIE);
-+	}
-+
-+	if (alarm_flag) {
-+		err = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &val);
-+		if (err)
-+			return err;
-+
-+		*alarm_flag = !!(val & PCF85053_BIT_AF);
-+	}
-+
-+	return 0;
-+}
-+
-+static irqreturn_t pcf85053_irq(int irq, void *dev_id)
-+{
-+	struct device *dev = dev_id;
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int st;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &st);
-+	if (err || !(st & PCF85053_BIT_AF))
-+		return IRQ_NONE;
-+
-+	/*
-+	 * The alarm matches every day; disable AIE to make it one-shot. Mask
-+	 * the interrupt before clearing AF so there is no window where AF is
-+	 * cleared but AIE is still able to re-assert the line.
-+	 */
-+	err = pcf85053_set_aie(pcf85053->regmap, false);
-+	if (err)
-+		dev_err_ratelimited(dev, "failed to disable alarm interrupt\n");
-+
-+	/* Clear AF to release the interrupt line. */
-+	err = pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-+	if (err) {
-+		dev_err_ratelimited(dev, "failed to clear alarm flag\n");
-+		return IRQ_HANDLED;
-+	}
-+
-+	rtc_update_irq(pcf85053->rtc, 1, RTC_IRQF | RTC_AF);
-+	return IRQ_HANDLED;
-+}
-+
-+static int pcf85053_rtc_read_time(struct device *dev, struct rtc_time *tm)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int ctrl, st, h12;
-+	bool is_24h, is_bin;
-+	u8 regs[10], hr;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &st);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * The stored time cannot be trusted when the clock is stopped (ST is
-+	 * set), when the oscillator has failed since the last valid time (OF is
-+	 * set on power-up or oscillator failure), or when the device lost power
-+	 * entirely (RTCF is set). None of these flags are cleared automatically,
-+	 * so treat any of them as an invalid time.
-+	 */
-+	if ((ctrl & PCF85053_BIT_ST) ||
-+	    (st & (PCF85053_BIT_OF | PCF85053_BIT_RTCF)))
-+		return -EINVAL;
-+
-+	err = regmap_bulk_read(pcf85053->regmap, PCF85053_REG_SC, regs, sizeof(regs));
-+	if (err)
-+		return err;
-+
-+	if (ctrl & PCF85053_BIT_DM) {
-+		tm->tm_sec = regs[PCF85053_REG_SC] & 0x7F;
-+		tm->tm_min = regs[PCF85053_REG_MN] & 0x7F;
-+		tm->tm_mday = regs[PCF85053_REG_DM] & 0x3F;
-+		tm->tm_mon = (regs[PCF85053_REG_MO] & 0x1F) - 1;
-+		tm->tm_year = regs[PCF85053_REG_YR] + 100;
-+	} else {
-+		tm->tm_sec = bcd2bin(regs[PCF85053_REG_SC] & 0x7F);
-+		tm->tm_min = bcd2bin(regs[PCF85053_REG_MN] & 0x7F);
-+		tm->tm_mday = bcd2bin(regs[PCF85053_REG_DM] & 0x3F);
-+		tm->tm_mon = bcd2bin(regs[PCF85053_REG_MO] & 0x1F) - 1;
-+		tm->tm_year = bcd2bin(regs[PCF85053_REG_YR]) + 100;
-+	}
-+	/* Hardware weekday is 1-7 (Sunday=1); Linux tm_wday is 0-6. */
-+	tm->tm_wday = (regs[PCF85053_REG_DW] & 0x07) - 1;
-+
-+	hr = regs[PCF85053_REG_HR];
-+	is_24h = ctrl & PCF85053_BIT_HF;
-+	is_bin = ctrl & PCF85053_BIT_DM;
-+
-+	if (is_24h) {
-+		tm->tm_hour = is_bin
-+		? (hr & PCF85053_HR_24H_MASK)
-+		: bcd2bin(hr & PCF85053_HR_24H_MASK);
-+	} else {
-+		h12 = is_bin ? (hr & PCF85053_HR_24H_MASK)
-+			     : bcd2bin(hr & PCF85053_HR_24H_MASK);
-+
-+		tm->tm_hour = (h12 == 12) ? ((hr & PCF85053_HR_PM) ? 12 : 0) :
-+			       ((hr & PCF85053_HR_PM) ? h12 + 12 : h12);
-+	}
-+
-+	return 0;
-+}
-+
-+/* Encode a value into the current data mode: binary when DM=1, BCD otherwise. */
-+static inline u8 pcf85053_encode_val(u8 val, bool is_bin)
-+{
-+	return is_bin ? val : bin2bcd(val);
-+}
-+
-+/*
-+ * Encode an hour (0-23) into the current hour format: stored directly in
-+ * 24-hour mode, or mapped to 1-12 with the PM flag (BIT7) in 12-hour mode.
-+ */
-+static u8 pcf85053_encode_hour(int hour, bool is_24h, bool is_bin)
-+{
-+	u8 h12, val;
-+
-+	if (is_24h) {
-+		val = hour & PCF85053_HR_24H_MASK;
-+		return is_bin ? val : bin2bcd(val);
-+	}
-+
-+	if (hour == 0) {
-+		h12 = 12;		/* 12 AM */
-+		val = 0;
-+	} else if (hour < 12) {
-+		h12 = hour;		/* 1-11 AM */
-+		val = 0;
-+	} else if (hour == 12) {
-+		h12 = 12;		/* 12 PM */
-+		val = PCF85053_HR_PM;
-+	} else {
-+		h12 = hour - 12;	/* 1-11 PM */
-+		val = PCF85053_HR_PM;
-+	}
-+
-+	val |= is_bin ? h12 : bin2bcd(h12);
-+	return val;
-+}
-+
-+static int pcf85053_rtc_set_time(struct device *dev, struct rtc_time *tm)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	bool is_24h, is_bin;
-+	unsigned int ctrl;
-+	int err, ret;
-+	u8 buf[10];
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * TWO selects which interface may write the time registers: the
-+	 * primary while TWO=1, the secondary while TWO=0. Only the primary can
-+	 * change TWO, and it holds it only while updating the time below.
-+	 * Report a secondary write attempted while TWO=1 instead of letting the
-+	 * read-only registers silently drop it. This is a best-effort check; it
-+	 * cannot catch the primary claiming TWO after CTRL was read.
-+	 */
-+	if (!pcf85053->is_primary && (ctrl & PCF85053_BIT_TWO))
-+		return -EACCES;
-+
-+	/*
-+	 * Format the values to match the hour format (HF) and data mode (DM)
-+	 * the device is already configured for, rather than forcing those bits.
-+	 * The secondary interface cannot write the control register, and
-+	 * changing HF or DM without converting the stored values would make the
-+	 * hardware reinterpret the existing time.
-+	 */
-+	is_24h = !!(ctrl & PCF85053_BIT_HF);
-+	is_bin = !!(ctrl & PCF85053_BIT_DM);
-+
-+	/*
-+	 * The datasheet requires seconds through years to be transferred in
-+	 * one I2C access. Alarm registers are interleaved at 01h, 03h and 05h,
-+	 * so read the whole block first and write those bytes back unchanged.
-+	 */
-+	err = regmap_bulk_read(pcf85053->regmap, PCF85053_REG_SC, buf, sizeof(buf));
-+	if (err)
-+		return err;
-+
-+	buf[0] = pcf85053_encode_val(tm->tm_sec, is_bin) & 0x7F;
-+	buf[2] = pcf85053_encode_val(tm->tm_min, is_bin) & 0x7F;
-+	buf[4] = pcf85053_encode_hour(tm->tm_hour, is_24h, is_bin);
-+	/* Hardware weekday is 1-7 (Sunday=1); Linux tm_wday is 0-6. */
-+	buf[6] = (tm->tm_wday + 1) & 0x07;
-+	buf[7] = pcf85053_encode_val(tm->tm_mday, is_bin) & 0x3F;
-+	buf[8] = pcf85053_encode_val(tm->tm_mon + 1, is_bin) & 0x1F;
-+	buf[9] = pcf85053_encode_val(tm->tm_year - 100, is_bin);
-+
-+	if (!pcf85053->is_primary)
-+		return regmap_bulk_write(pcf85053->regmap, PCF85053_REG_SC, buf, sizeof(buf));
-+
-+	/*
-+	 * Claim time-register write ownership and stop the time counters
-+	 * while the new time is loaded.
-+	 */
-+	err = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+				 PCF85053_BIT_TWO | PCF85053_BIT_ST,
-+				 PCF85053_BIT_TWO | PCF85053_BIT_ST);
-+	if (!err)
-+		err = regmap_bulk_write(pcf85053->regmap, PCF85053_REG_SC, buf, sizeof(buf));
-+
-+	/*
-+	 * Always try to restart the time counters and hand write ownership
-+	 * back to the secondary interface, also when claiming or writing
-+	 * failed. Leave the validity flags untouched on failure.
-+	 */
-+	ret = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+				 PCF85053_BIT_TWO | PCF85053_BIT_ST, 0);
-+	if (err)
-+		return err;
-+	if (ret)
-+		return ret;
-+
-+	/* ST=1 sets OF, so clear the validity flags after releasing ST. */
-+	return pcf85053_clear_status(pcf85053->regmap,
-+				     PCF85053_BIT_OF | PCF85053_BIT_RTCF);
-+}
-+
-+/* See PCF85053_ALARM_DONT_CARE_BITS: both top bits set means "don't care". */
-+static bool pcf85053_alarm_is_dont_care(u8 val)
-+{
-+	return (val & PCF85053_ALARM_DONT_CARE_BITS) == PCF85053_ALARM_DONT_CARE_BITS;
-+}
-+
-+static int pcf85053_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *tm)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int ctrl, h12;
-+	bool is_24h, is_bin, pm;
-+	u8 buf[5];
-+	u8 hr;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	err = regmap_bulk_read(pcf85053->regmap, PCF85053_REG_SCA, buf, sizeof(buf));
-+	if (err)
-+		return err;
-+
-+	is_24h = !!(ctrl & PCF85053_BIT_HF);
-+	is_bin = !!(ctrl & PCF85053_BIT_DM);
-+
-+	/*
-+	 * Report don't-care fields as -1; the RTC core fills those in from the
-+	 * current time, so it never tries to interpret the wildcard encoding as
-+	 * a real value.
-+	 */
-+	if (pcf85053_alarm_is_dont_care(buf[0])) /* SCA */
-+		tm->time.tm_sec = -1;
-+	else
-+		tm->time.tm_sec = is_bin ? (buf[0] & 0x7F) : bcd2bin(buf[0] & 0x7F);
-+
-+	if (pcf85053_alarm_is_dont_care(buf[2])) /* MNA */
-+		tm->time.tm_min = -1;
-+	else
-+		tm->time.tm_min = is_bin ? (buf[2] & 0x7F) : bcd2bin(buf[2] & 0x7F);
-+
-+	hr = buf[4];
-+
-+	if (pcf85053_alarm_is_dont_care(hr)) {
-+		tm->time.tm_hour = -1;
-+	} else if (is_24h) {
-+		tm->time.tm_hour = is_bin
-+		? (hr & PCF85053_HR_24H_MASK)
-+		: bcd2bin(hr & PCF85053_HR_24H_MASK);
-+	} else {
-+		pm = !!(hr & PCF85053_HR_PM);
-+
-+		if (is_bin)
-+			h12 = (hr & PCF85053_HR_24H_MASK);
-+		else
-+			h12 = (bcd2bin(hr & PCF85053_HR_24H_MASK));
-+
-+		if (h12 == 12)
-+			h12 = 0;
-+		tm->time.tm_hour = pm ? (h12 + 12) : h12;
-+	}
-+
-+	return pcf85053_get_alarm_mode(dev, &tm->enabled, &tm->pending);
-+}
-+
-+static int pcf85053_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *tm)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	bool is_24h, is_bin;
-+	struct rtc_time now_tm;
-+	time64_t now, later;
-+	unsigned int ctrl;
-+	u8 sec, min, hr;
-+	int err;
-+
-+	/* Secondary has read-only access to the alarm registers. */
-+	if (!pcf85053->is_primary)
-+		return -EACCES;
-+
-+	/* The alarm matches only HH:MM:SS, so reject requests beyond 24 hours. */
-+	later = rtc_tm_to_time64(&tm->time);
-+
-+	err = pcf85053_rtc_read_time(dev, &now_tm);
-+	if (err)
-+		return err;
-+
-+	now = rtc_tm_to_time64(&now_tm);
-+
-+	if (later <= now)
-+		return -EINVAL;
-+
-+	if (later - now > pcf85053->rtc->alarm_offset_max)
-+		return -ERANGE;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * Format the alarm values to match the hour format (HF) and data mode
-+	 * (DM) the device is already configured for, rather than forcing those
-+	 * bits. Changing HF or DM without converting the stored time would
-+	 * corrupt the running clock.
-+	 */
-+	is_24h = !!(ctrl & PCF85053_BIT_HF);
-+	is_bin = !!(ctrl & PCF85053_BIT_DM);
-+
-+	/*
-+	 * Disable AIE, program the alarm, clear any match that occurred while
-+	 * programming, then set AIE to the requested state. Clearing AF after
-+	 * the writes (not before) ensures a stale/transient match cannot leave
-+	 * AF asserted once the interrupt is enabled.
-+	 */
-+	err = pcf85053_set_aie(pcf85053->regmap, false);
-+	if (err)
-+		return err;
-+
-+	sec = pcf85053_encode_val(tm->time.tm_sec, is_bin) & 0x7F;
-+	min = pcf85053_encode_val(tm->time.tm_min, is_bin) & 0x7F;
-+	hr  = pcf85053_encode_hour(tm->time.tm_hour, is_24h, is_bin);
-+
-+	err = regmap_write(pcf85053->regmap, PCF85053_REG_SCA, sec);
-+	if (err)
-+		return err;
-+
-+	err = regmap_write(pcf85053->regmap, PCF85053_REG_MNA, min);
-+	if (err)
-+		return err;
-+
-+	err = regmap_write(pcf85053->regmap, PCF85053_REG_HRA, hr);
-+	if (err)
-+		return err;
-+
-+	err = pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-+	if (err)
-+		return err;
-+
-+	return pcf85053_set_aie(pcf85053->regmap, tm->enabled);
-+}
-+
-+static int pcf85053_irq_enable(struct device *dev, unsigned int enabled)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	int err;
-+
-+	/* Only the primary interface may write the control/status registers. */
-+	if (!pcf85053->is_primary)
-+		return -EACCES;
-+
-+	dev_dbg(dev, "%s: alarm enable=%d\n", __func__, enabled);
-+
-+	if (!enabled)
-+		return pcf85053_set_aie(pcf85053->regmap, false);
-+
-+	err = pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-+	if (err)
-+		return err;
-+
-+	return pcf85053_set_aie(pcf85053->regmap, true);
-+}
-+
-+static int pcf85053_ioctl(struct device *dev, unsigned int cmd, unsigned long arg)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int val = 0, vl_status = 0;
-+	int status;
-+
-+	switch (cmd) {
-+	case RTC_VL_READ:
-+		status = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &val);
-+		if (status)
-+			return status;
-+
-+		if (val & (PCF85053_BIT_OF | PCF85053_BIT_RTCF))
-+			vl_status |= RTC_VL_DATA_INVALID;
-+
-+		return put_user(vl_status, (unsigned int __user *)arg);
-+
-+	case RTC_VL_CLR:
-+		/* Only the primary interface may write the status register. */
-+		if (!pcf85053->is_primary)
-+			return -EACCES;
-+
-+		return pcf85053_clear_status(pcf85053->regmap,
-+					     PCF85053_BIT_OF | PCF85053_BIT_RTCF);
-+
-+	default:
-+		return -ENOIOCTLCMD;
-+	}
-+}
-+
-+#ifdef CONFIG_COMMON_CLK
-+/*
-+ * Handling of the clkout
-+ */
-+
-+#define clkout_hw_to_pcf85053(_hw) container_of(_hw, struct pcf85053, clkout_hw)
-+
-+static const int clkout_rates[] = {
-+	32768,
-+	1024,
-+	32,
-+	1,
-+};
-+
-+/*
-+ * XCLK selects the CLKOUT owner: primary has write access when XCLK=1,
-+ * secondary when XCLK=0. Only the primary can change XCLK, so it claims
-+ * ownership; the secondary may proceed only while XCLK=0.
-+ */
-+static int pcf85053_clkout_write_access(struct pcf85053 *pcf85053)
-+{
-+	unsigned int acc;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_ACC, &acc);
-+	if (err)
-+		return err;
-+
-+	if (pcf85053->is_primary) {
-+		if (acc & PCF85053_BIT_XCLK)
-+			return 0;
-+
-+		return regmap_update_bits(pcf85053->regmap, PCF85053_REG_ACC,
-+					  PCF85053_BIT_XCLK, PCF85053_BIT_XCLK);
-+	}
-+
-+	return (acc & PCF85053_BIT_XCLK) ? -EACCES : 0;
-+}
-+
-+static unsigned long pcf85053_clkout_recalc_rate(struct clk_hw *hw,
-+						 unsigned long parent_rate)
-+{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return 0;
-+
-+	val &= PCF85053_REG_CLKO_F_MASK;
-+	return clkout_rates[val];
-+}
-+
-+static int pcf85053_clkout_determine_rate(struct clk_hw *hw,
-+					  struct clk_rate_request *req)
-+{
-+	int i;
-+	unsigned long best = 0;
-+
-+	for (i = 0; i < ARRAY_SIZE(clkout_rates); i++) {
-+		if (clkout_rates[i] <= req->rate) {
-+			best = clkout_rates[i];
-+			break;
-+		}
-+	}
-+	if (!best)
-+		best = clkout_rates[ARRAY_SIZE(clkout_rates) - 1];
-+
-+	req->rate = best;
-+	return 0;
-+}
-+
-+static int pcf85053_clkout_set_rate(struct clk_hw *hw, unsigned long rate,
-+				    unsigned long parent_rate)
-+{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err, i;
-+
-+	err = pcf85053_clkout_write_access(pcf85053);
-+	if (err)
-+		return err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return err;
-+
-+	for (i = 0; i < ARRAY_SIZE(clkout_rates); i++)
-+		if (clkout_rates[i] == rate) {
-+			val &= ~PCF85053_REG_CLKO_F_MASK;
-+			val |= i;
-+			return regmap_write(pcf85053->regmap, PCF85053_REG_CLKO, val);
-+		}
-+
-+	return -EINVAL;
-+}
-+
-+static int pcf85053_clkout_control(struct clk_hw *hw, bool enable)
-+{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err;
-+
-+	err = pcf85053_clkout_write_access(pcf85053);
-+	if (err)
-+		return err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return err;
-+
-+	if (enable)
-+		val |= PCF85053_REG_CLKO_CKE;
-+	else
-+		val &= ~PCF85053_REG_CLKO_CKE;
-+
-+	return regmap_write(pcf85053->regmap, PCF85053_REG_CLKO, val);
-+}
-+
-+static int pcf85053_clkout_prepare(struct clk_hw *hw)
-+{
-+	return pcf85053_clkout_control(hw, 1);
-+}
-+
-+static void pcf85053_clkout_unprepare(struct clk_hw *hw)
-+{
-+	pcf85053_clkout_control(hw, 0);
-+}
-+
-+static int pcf85053_clkout_is_prepared(struct clk_hw *hw)
-+{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return err;
-+
-+	return !!(val & PCF85053_REG_CLKO_CKE);
-+}
-+
-+static const struct clk_ops pcf85053_clkout_ops = {
-+	.prepare = pcf85053_clkout_prepare,
-+	.unprepare = pcf85053_clkout_unprepare,
-+	.is_prepared = pcf85053_clkout_is_prepared,
-+	.recalc_rate = pcf85053_clkout_recalc_rate,
-+	.determine_rate = pcf85053_clkout_determine_rate,
-+	.set_rate = pcf85053_clkout_set_rate,
-+};
-+
-+static int pcf85053_clkout_register_clk(struct pcf85053 *pcf85053)
-+{
-+	struct device *dev = pcf85053->rtc->dev.parent;
-+	struct device_node *node = dev->of_node;
-+	struct clk_init_data init = {};
-+	int err;
-+
-+	/*
-+	 * Only expose CLKOUT as a clock provider when the device tree opts in
-+	 * with #clock-cells; otherwise there is nothing to register.
-+	 */
-+	if (!device_property_present(dev, "#clock-cells"))
-+		return 0;
-+
-+	init.name = "pcf85053-clkout";
-+	init.ops = &pcf85053_clkout_ops;
-+	init.flags = 0;
-+	init.parent_names = NULL;
-+	init.num_parents = 0;
-+	pcf85053->clkout_hw.init = &init;
-+
-+	/* optional override of the clockname */
-+	of_property_read_string(node, "clock-output-names", &init.name);
-+
-+	err = devm_clk_hw_register(dev, &pcf85053->clkout_hw);
-+	if (err)
-+		return err;
-+
-+	/* devres-managed so the provider is removed on unbind/probe failure. */
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
-+					   &pcf85053->clkout_hw);
-+}
-+#endif
-+
-+static const struct rtc_class_ops pcf85053_rtc_ops = {
-+	.read_time	= pcf85053_rtc_read_time,
-+	.set_time	= pcf85053_rtc_set_time,
-+	.read_alarm	= pcf85053_rtc_read_alarm,
-+	.set_alarm	= pcf85053_rtc_set_alarm,
-+	.alarm_irq_enable = pcf85053_irq_enable,
-+	.ioctl		= pcf85053_ioctl,
-+};
-+
-+static const struct pcf85053_config config_pcf85053 = {
-+	.regmap = {
-+		.reg_bits = 8,
-+		.val_bits = 8,
-+		.max_register = 0x1D,
-+	},
-+	.has_alarms = 1,
-+};
-+
-+static int pcf85053_probe(struct i2c_client *client)
-+{
-+	const struct pcf85053_config *config;
-+	struct device *dev = &client->dev;
-+	const char *iface = NULL;
-+	struct pcf85053 *pcf85053;
-+	int err;
-+
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
-+		return -ENODEV;
-+
-+	pcf85053 = devm_kzalloc(dev, sizeof(struct pcf85053),
-+				GFP_KERNEL);
-+	if (!pcf85053)
-+		return -ENOMEM;
-+
-+	config = i2c_get_match_data(client);
-+	if (!config)
-+		return -ENODEV;
-+
-+	pcf85053->regmap = devm_regmap_init_i2c(client, &config->regmap);
-+	if (IS_ERR(pcf85053->regmap))
-+		return PTR_ERR(pcf85053->regmap);
-+
-+	dev_set_drvdata(dev, pcf85053);
-+
-+	pcf85053->is_primary = true;
-+
-+	if (dev_fwnode(dev)) {
-+		err = device_property_read_string(dev, "nxp,interface", &iface);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "Failed to read nxp,interface\n");
-+
-+		if (!strcmp(iface, "secondary"))
-+			pcf85053->is_primary = false;
-+		else if (strcmp(iface, "primary"))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "Invalid value for nxp,interface: %s\n",
-+					     iface);
-+	}
-+
-+	/*
-+	 * Leave time-register write ownership with the secondary interface by
-+	 * default; set_time() claims it only while the primary updates the time.
-+	 */
-+	if (pcf85053->is_primary) {
-+		err = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+					 PCF85053_BIT_TWO, 0);
-+		if (err)
-+			return err;
-+	}
-+
-+	pcf85053->rtc = devm_rtc_allocate_device(dev);
-+	if (IS_ERR(pcf85053->rtc))
-+		return PTR_ERR(pcf85053->rtc);
-+
-+	/*
-+	 * The year register is 00-99 with (year % 4) leap-year logic, so map
-+	 * it to 2000-2099 to keep leap years correct.
-+	 */
-+	pcf85053->rtc->ops = &pcf85053_rtc_ops;
-+	pcf85053->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
-+	pcf85053->rtc->range_max = RTC_TIMESTAMP_END_2099;
-+	/*
-+	 * The alarm has second, minute and hour fields but no date, so it can
-+	 * only match within a 24-hour window. Bound the offset so the core
-+	 * rejects requests further out instead of silently arming an alarm
-+	 * within the next day.
-+	 */
-+	pcf85053->rtc->alarm_offset_max = 24 * 60 * 60;
-+	clear_bit(RTC_FEATURE_UPDATE_INTERRUPT, pcf85053->rtc->features);
-+	clear_bit(RTC_FEATURE_ALARM, pcf85053->rtc->features);
-+
-+	if (config->has_alarms && pcf85053->is_primary && client->irq > 0) {
-+		/*
-+		 * ALRT is shared by the alarm (AIE), oscillator-fail (OFIE) and
-+		 * RTC-clear (CIE) sources. This driver only services the alarm,
-+		 * so disable the other two; otherwise ALRT could stay asserted
-+		 * with AF=0 and the handler could not clear it.
-+		 */
-+		err = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+					 PCF85053_BIT_OFIE | PCF85053_BIT_CIE, 0);
-+		if (err)
-+			return err;
-+
-+		err = devm_request_threaded_irq(dev, client->irq,
-+						NULL, pcf85053_irq,
-+						IRQF_ONESHOT,
-+						"pcf85053", dev);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "unable to request IRQ %d\n",
-+					     client->irq);
-+
-+		set_bit(RTC_FEATURE_ALARM, pcf85053->rtc->features);
-+		err = devm_device_init_wakeup(dev);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "failed to initialize wakeup\n");
-+		err = devm_pm_set_wake_irq(dev, client->irq);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "failed to set wake IRQ\n");
-+	}
-+
-+#ifdef CONFIG_COMMON_CLK
-+	err = pcf85053_clkout_register_clk(pcf85053);
-+	if (err)
-+		return err;
-+#endif
-+
-+	return devm_rtc_register_device(pcf85053->rtc);
-+}
-+
-+static const struct i2c_device_id pcf85053_id[] = {
-+	{ "pcf85053", .driver_data = (kernel_ulong_t)&config_pcf85053 },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pcf85053_id);
-+
-+static const struct of_device_id pcf85053_of_match[] = {
-+	{ .compatible = "nxp,pcf85053", .data = &config_pcf85053 },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, pcf85053_of_match);
-+
-+static struct i2c_driver pcf85053_driver = {
-+	.driver		= {
-+		.name	= "rtc-pcf85053",
-+		.of_match_table = of_match_ptr(pcf85053_of_match),
-+	},
-+	.probe		= pcf85053_probe,
-+	.id_table	= pcf85053_id,
-+};
-+
-+module_i2c_driver(pcf85053_driver);
-+
-+MODULE_AUTHOR("Pankit Garg <pankit.garg@nxp.com>");
-+MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
-+MODULE_DESCRIPTION("NXP pcf85053 RTC driver");
-+MODULE_LICENSE("GPL");
--- 
-2.25.1
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
