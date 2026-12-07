@@ -1,82 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640070;
-	b=z3eNNzT1dMEI0q36hL7dIsdvCFj0D29/wVJJ3723gfgHd9DEyeDoV/VUfIQnQ0ugUneE
-	 6AjIwnBNtzeLZONhZ6bxTZ/MOjVOzcKSzH6+t+Ndv2zQcbV6J8ieECiy6/pIY0BrC3B/J
-	 /8tTmtO/kfCYBhAMfSsEIL9Ecn/PsAGm51991BsTwvnoeGrOGZUvOZND7F/WYD8EmF7lX
-	 V6yeBDlCFPx+org7QwTaNhEjW2RCcK+nDe0GAvrZYxUMm0HVAuuj3ISuV9pkylIMJcScq
-	 sZzcngoIvNU7tnrrdT0bUzGjHSZffkShEFwbf9RvsvfgnvWT72Bt2Uh+8hZk4m3WQPw==
+	t=1796640119;
+	b=gSIvyL9vDuCweeV8LJhK9aFMh8uv3JnB996AQTPMRAkvJVf3MchNGwUZKYkyaIOyyh1Y
+	 zVstba3HC+yiQ5L41+OLDPKC/sqmLNbILpLMLSHho/GumJagF2jqV0Yzce8mAhLh5ci5S
+	 T7Il6fO+C4ho3iBsuVATMliEc9Td6z/NezFeEvrgdP6nvvTs6k2A7f6eWl0BCyO2zbRwo
+	 FaiTdvX0+j318UXAgOvRPoMs8HTOloEbPnw2IIygoSCSv4MupZfggZpxek/1t0Ncz4zPx
+	 2czkMvN7wmAOIH1W6EVS8VDR4H7bGnDwPSzgZ4okwt6gwpBjkq9tmYiEQz0QvwSH0pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640070;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l6UQx2iRPdMHYfNEoW/SR0a1f7G7EDPV4HKqA3IMko0=;
-	b=Vmc4juKVKL0ld6jGAYaH3aPiOm6EFZL1mnE+M+Y1KYamyfHSrPvKTbBCbUM5hqaOgbeJ
-	 98We8NAEpDhXIX1Qs5kC2VMEP4xlM0M4S1RJnzObSaYZcVJWXY/muaKLxHqk5qpfAl6Z/
-	 kuLRDIOqgZUro+ccW28ayGAHrxHqG0+usXvVZwJCuR/WOgP81XKsUNu/D3d1eIg7wabc5
-	 icf5llwbfxO5dZdcB0M2IIov5THpX2X85/7PX9VDk2rsQEOEarEc0dikivL8dkQkaekUp
-	 uvynjiCZ6CCaW+wgSFHuMOdtdFPm0ltRnGKLfjcEolsrX4deltvl2inHXgLJofPJglg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640119;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=Jpb7JUBtj5KiPNKtbZmodDOIaQvzOwWIDVm5bPwXjiw=;
+	b=ock82Brx+xVSG9how2NDiec3NW/s0NPXKWyu2mmgsJxQd2KjNZxFGijSt7NhxEGp8MX1
+	 3GakGTCXGhuE6nUF85uOT4MQjricLWH8iyUAI+8o61LlugV9c6P2kbCSwx0CIP6ebNXyf
+	 q/MUtyjYlI4lLcsvkPvi5WtYC9gKV4yvQrp94STgcVx+usknsGvHrTeo/sXm28qtbOhAf
+	 jwByDFJq0vblFSW3hkqiiYcCGz7PBo4Ke2QQC0MNYewIOMmeR4Sn1U+x/kYCxgxWWdzYD
+	 flkIO0BRZKCqw9ooBGc/wzvbEwWvjHKEa2EMyu2j7ANaRYFJlmaDD6Y8J1HIgY0u/BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=f9tYOnRU;
-	arc=none smtp.remote-ip=92.121.32.55
-Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="w/VhVEiS";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qOOalxjc;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B081B606A31F;
-	Mon,  7 Dec 2026 10:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B081B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354BA606A31D;
+	Mon,  7 Dec 2026 10:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=f9tYOnRU
-Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id 4AF1160000BB;
-	Mon,  7 Dec 2026 11:41:08 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HjQsY5IT_8zN; Mon,  7 Dec 2026 11:41:06 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id 77B9F60000B7;
-	Mon,  7 Dec 2026 11:41:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 77B9F60000B7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1796640066;
-	bh=l6UQx2iRPdMHYfNEoW/SR0a1f7G7EDPV4HKqA3IMko0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=f9tYOnRUggtrdo5tupi6xr07v8oovK/PYfg7cVtTEvru2i4RK/DWDAejTvu2xXcCp
-	 q29a5+PyQDVULAFbsy+1Qzd48erfHW1/WF/WqSLPCwXN2fylCgN+F2/sxCL/mJ07Oj
-	 Gmj1VVQUp669tpWEWEM6+PNwhOxG/XyMlQY0492fjo2SVIGanGmOnidk4erw1+owBr
-	 EG5ftbxBaQHfD7fmARVD9K4Gh3XtaCDa2sOdf13O0kyDhmOSsT4K+VN+OdbwY8VAMd
-	 gLv11zWsrp1mwHMuApuU27ZBeXTLS82qf3GutKt7idU5P9HYCsqJO6oHO6FUMgmfcR
-	 /ORm0H2weCBjQ==
-Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2B64718000B6;
-	Mon,  7 Dec 2026 18:41:05 +0800 (+08)
-From: Lakshay Piplani <lakshay.piplani@nxp.com>
-To: alexandre.belloni@bootlin.com,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	potin.lai.pt@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org
-Cc: pankit.garg@nxp.com,
-	vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Lakshay Piplani <lakshay.piplani@nxp.com>,
-	Daniel Aguirre <daniel.aguirre@nxp.com>
-Subject: [PATCH v13 2/2] rtc: Add NXP PCF85053 driver support
-Date: Mon,  7 Dec 2026 16:11:01 +0530
-Message-Id: <20261207104101.3113844-2-lakshay.piplani@nxp.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
-References: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=w/VhVEiS;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qOOalxjc
+Date: Mon, 07 Dec 2026 10:41:54 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796640116;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Jpb7JUBtj5KiPNKtbZmodDOIaQvzOwWIDVm5bPwXjiw=;
+	b=w/VhVEiS+g1/MKlWj8EzZmDfGltg3LTvRN2zvat0dUv+mIu8L9NOtWqdTfDPwN5n/rNPm6
+	AuH3YnB7Nwl3Z8pQ+oFqVuTKpoaNkPuynpdDpNbXZvY7SwbyJfKvmq3KnHP941YzRvWS66
+	ofcDHWzycaAmQK2eP+Sw9mE21XCTb2sUSQB2zRvrJTqvAoW9avI2PFM4sxQDeRUe7AXTg/
+	OJtCJwCb3OYAgWlY23Kg4hQDzdWeSmBs48/fJfEikSBOWyMl4o7x0grA3muYECiWVZoVA2
+	CAqcczDVIF+09qKFmzMIlr/WcSIYqpp72wz0fbYxoFyn9z7GdZ/Jwn0hzad3Gw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796640116;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Jpb7JUBtj5KiPNKtbZmodDOIaQvzOwWIDVm5bPwXjiw=;
+	b=qOOalxjc2zOF6JTjg5woPxb9vXOArfkocOaiQ5h6QOPMnzmR07vQHvxKdWQY0lTXdPNz2K
+	eklNF/6XSLYOpADg==
+From: "tip-bot2 for Mathieu Desnoyers" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: sched/core] selftests/sched: Add a test of SCHED_DEADLINE
+ policy round trips
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: =?utf-8?q?=3C2ee0d22a646c32fe0068af82cb32c0d293c169d4=2E1795115?=
+ =?utf-8?q?075=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
+References: =?utf-8?q?=3C2ee0d22a646c32fe0068af82cb32c0d293c169d4=2E17951150?=
+ =?utf-8?q?75=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,1068 +81,1284 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <179664011483.2286038.17194487389502022935.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-PCF85053 is i2c based RTC which supports timer and calendar
-functionality.
+The following commit has been merged into the sched/core branch of tip:
 
-Features supported:
-1. Read/Write time
-2. Get/Set Alarm
-3. Wakeup Source
-4. Generate up to 32768Hz clock output
-5. Primary/Secondary i2c bus
+Commit-ID:     eca747bcdfcb489a4cae2a40aa36cb30e7ab086f
+Gitweb:        https://git.kernel.org/tip/eca747bcdfcb489a4cae2a40aa36cb30e7a=
+b086f
+Author:        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+AuthorDate:    Thu, 19 Nov 2026 14:07:13 -05:00
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Mon, 07 Dec 2026 11:33:04 +01:00
 
-Signed-off-by: Daniel Aguirre <daniel.aguirre@nxp.com>
-Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+selftests/sched: Add a test of SCHED_DEADLINE policy round trips
+
+No selftest runs a SCHED_DEADLINE task.
+
+Add deadline_switch_test, with five cases:
+- throttled_round_trip: a task of 10ms every 2s spins, so it is
+  throttled in every period. Right after a throttle, the test switches
+  it to SCHED_OTHER. The test switches it back 200us after its
+  deadline, between its replenishment timer and its 0-lag time. It must
+  then run again.
+- asleep_round_trip: a task of 9ms every 10ms runs 0.2ms, then sleeps
+  50ms. While it sleeps past its 0-lag time, the test switches it to
+  SCHED_OTHER and back. A leak at each round trip fills the root
+  domain, and the switch back fails with EBUSY.
+- sysrq_normalize: sysrq-n takes a deadline task out of the class.
+  Another task must then still enter SCHED_DEADLINE.
+- sysrq_boosted_owner: sysrq-n takes a SCHED_OTHER task out of the
+  deadline class while a deadline waiter boosts it. After the unlock,
+  the task enters SCHED_DEADLINE at 10ms every 100ms. It must not run
+  more than its runtime in its first period.
+- sysrq_running_owner: a SCHED_OTHER task spins alone on a CPU, with a
+  lock held. A deadline waiter of 100us every 1ms boosts it. The test
+  starts 2048 sleeping SCHED_FIFO threads, then fires sysrq-n. Every
+  thread must end, and the owner must no longer be boosted.
+
+The cases need CAP_SYS_NICE, and skip without it. asleep_round_trip
+also skips without admission control, when sched_rt_runtime_us is -1.
+sysrq-n changes the policy of every real-time user task. So the three
+sysrq cases run only with DEADLINE_TEST_SYSRQ set. They also need root
+and CONFIG_MAGIC_SYSRQ. The two owner cases run only if
+sysrq_normalize passed.
+
+On a kernel with the bugs, asleep_round_trip and sysrq_normalize keep
+new tasks out of SCHED_DEADLINE. So they run last, followed only by
+the two owner cases.
+
+On v7.4-rc2, in 8-CPU VMs, three of the five cases fail:
+- throttled_round_trip. "sched/deadline: Do not lose a throttled task
+  switched out and back" fixes it.
+- asleep_round_trip. "sched/deadline: Release the bandwidth of a task
+  that leaves the class asleep" fixes it.
+- sysrq_normalize. "sched: Take cpuset_mutex for a deadline policy
+  change only with pi" fixes it.
+
+sysrq_boosted_owner tests "sched: Let a task boosted by a deadline
+waiter change its policy". Without the sysrq-n part of that fix, the
+owner ran 99-100ms of its first period, in 4 runs of 4. With it, it ran
+10-11ms.
+
+sysrq_running_owner tests "sched/deadline: Do not replenish a boost
+from cleared parameters". With the early return of that fix disabled,
+the guest locked up in 3 runs of 3.
+
+With the whole series, the five cases pass, with and without
+PREEMPT_RT.
+
+The test goes in a new selftest target, sched/deadline.
+
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Link: https://patch.msgid.link/2ee0d22a646c32fe0068af82cb32c0d293c169d4.17951=
+15075.git.mathieu.desnoyers@efficios.com
 ---
-V12 -> V13: - Avoid duplicate wake IRQ registration when wakeup is already
-	      configured by the I2C core.
-            - Return -ETIME instead of -EINVAL for expired alarms.
-            - Return 0 on register read failure in clkout_is_prepared().
-            - Remove RTC_VL_CLR support to prevent clearing data-invalid
-	      flags without setting a valid time.
-            - Enable the alarm IRQ only after RTC registration and disable
-	      it before RTC unregistration.
-            - Serialize the threaded IRQ handler with RTC operations and
-	      notify the RTC core even if clearing AF fails.
-            - Move the Kconfig entry into the I2C RTC drivers section, drop
-	      the OF dependency and remove of_match_ptr().
-            - Skip CLKOUT provider registration when no OF node is present.
-            - Fix alphabetical ordering in the Makefile.
-            - Use named initializers in the I2C device ID table.
-            - Drop Tested-by from Changhuang Liang due to functional changes.
-V11 -> V12: - Leave time-register write ownership (TWO) with the secondary
-	      interface by default, including when no firmware node is
-	      present.
-	    - Temporarily claim write ownership in set_time() when updating
-	      time through the primary interface and attempt to release it
-	      on success and failure
-	    - Drop nxp,write-access handling and the unused write-ownership
-	      helper functions.
-	    - Simplify firmware node and interface handling.
-V10 -> V11: - When no firmware node is present, default to a standalone primary
-              interface and claim time-register write ownership, allowing devices
-              instantiated through the I2C new_device interface to probe and set
-              time.
-            - Use device_property_*() for the interface and write-ownership
-              properties.
-V9 -> V10: - Move the PCF85053 MAINTAINERS entry from the binding patch.
-           - No driver functional changes.
-V8 -> V9: - Select REGMAP_I2C; avoid RMW on write-0-to-clear status flags.
-          - Fix alarm IRQ enable/flag sequencing; disable unused OFIE/CIE sources.
-          - Limit alarms to the 24-hour window; handle alarm don't-care values.
-          - Restrict alarm IRQ handling to the primary interface.
-          - Handle CLKOUT ownership via XCLK; register provider only with #clock-cells.
-          - Use managed wake IRQ handling.
-V7 -> V8: - read_time(): evaluate the status register and return -EINVAL when the
-            OF (oscillator fail) or RTCF flag is set, instead of ignoring it and
-            using a corrupted time.
-          - set_time()/set_alarm(): stop forcing 24h/binary mode; format values to
-            match the mode the device is currently configured for, avoiding
-            corruption of the running clock and the read-only secondary interface.
-          - set_time(): read-modify-write the interleaved time/alarm block so a
-            previously configured alarm is preserved instead of being cleared.
-          - Clear OF/RTCF after a valid set_time() and add an RTC_VL_CLR ioctl so the
-            RTC no longer reports data permanently invalid after a power loss.
-          - clkout: use devm_clk_hw_register()/devm_of_clk_add_hw_provider() so the
-            clock provider is removed on unbind/probe failure, fixing the leak and
-            potential use-after-free.
-V6 -> V7: - Addressed minor cleanups from review: use dev_get_drvdata()/dev_set_drvdata()
-            consistently, fix alarm IRQ dev_id handling, and switch to devm_device_init_wakeup().
-          - Simplified time/alarm programming by forcing 24h + binary mode in hardware,
-            dropping complex 12h/BCD handling in setters.
-          - Documented the 2000-2099 supported year range, explaining how the 00-99 year
-            register maps to leap-year behavior in the device.
-V5 -> V6: no changes
-V4 -> V5: no changes
-V3 -> V4: - Handle multi-host ownership explicitly using primary/secondary bus hadling.
-          - Probe no longer changes any CTRL bits unconditionally and do not clear ST/AF/OF
-            avoiding lost interrupts or silent mode changes.
-          - Read/Set time & alarm now respect HF(12/24h) and DM(BCD/BIN) converting
-            hour fields correctly for all combinations.
-          - Minor changes: drop noisy warnings, tidy error paths/comments.
-V2 -> V3: Add MAINTAINERS file changes to this patch
-V1 -> V2: no changes
- MAINTAINERS                |   8 +
- drivers/rtc/Kconfig        |  10 +
- drivers/rtc/Makefile       |   1 +
- drivers/rtc/rtc-pcf85053.c | 913 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 932 insertions(+)
- create mode 100644 drivers/rtc/rtc-pcf85053.c
+ tools/testing/selftests/Makefile                              |    1 +-
+ tools/testing/selftests/sched/deadline/.gitignore             |    1 +-
+ tools/testing/selftests/sched/deadline/Makefile               |    8 +-
+ tools/testing/selftests/sched/deadline/config                 |    1 +-
+ tools/testing/selftests/sched/deadline/deadline_switch_test.c | 1115 +++++++=
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 1126 insertions(+)
+ create mode 100644 tools/testing/selftests/sched/deadline/.gitignore
+ create mode 100644 tools/testing/selftests/sched/deadline/Makefile
+ create mode 100644 tools/testing/selftests/sched/deadline/config
+ create mode 100644 tools/testing/selftests/sched/deadline/deadline_switch_te=
+st.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..c1885ffe6d25 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20335,6 +20335,14 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
- F:	drivers/extcon/extcon-ptn5150.c
- 
-+NXP RTC PCF85053 DRIVER
-+M:	Pankit Garg <pankit.garg@nxp.com>
-+M:	Lakshay Piplani <lakshay.piplani@nxp.com>
-+L:	linux-rtc@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
-+F:	drivers/rtc/rtc-pcf85053.c
-+
- NXP SGTL5000 DRIVER
- M:	Fabio Estevam <festevam@gmail.com>
- L:	linux-sound@vger.kernel.org
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230edfd..cdebde0da2e2 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -513,6 +513,16 @@ config RTC_DRV_X1205
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-x1205.
- 
-+config RTC_DRV_PCF85053
-+	tristate "NXP PCF85053"
-+	select REGMAP_I2C
-+	help
-+	  If you say yes here you get support for the NXP PCF85053 I2C Bootable CPU RTC
-+	  chip.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called rtc-pcf85053.
-+
- config RTC_DRV_PCF8523
- 	tristate "NXP PCF8523"
- 	select REGMAP_I2C
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc2416..222ef913d5f1 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -130,6 +130,7 @@ obj-$(CONFIG_RTC_DRV_OPTEE)	+= rtc-optee.o
- obj-$(CONFIG_RTC_DRV_PALMAS)	+= rtc-palmas.o
- obj-$(CONFIG_RTC_DRV_PCF2123)	+= rtc-pcf2123.o
- obj-$(CONFIG_RTC_DRV_PCF2127)	+= rtc-pcf2127.o
-+obj-$(CONFIG_RTC_DRV_PCF85053)	+= rtc-pcf85053.o
- obj-$(CONFIG_RTC_DRV_PCF85063)	+= rtc-pcf85063.o
- obj-$(CONFIG_RTC_DRV_PCF8523)	+= rtc-pcf8523.o
- obj-$(CONFIG_RTC_DRV_PCF85363)	+= rtc-pcf85363.o
-diff --git a/drivers/rtc/rtc-pcf85053.c b/drivers/rtc/rtc-pcf85053.c
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makef=
+ile
+index 07c3719..35b0c5e 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -120,6 +120,7 @@ TARGETS +=3D rlimits
+ TARGETS +=3D rseq
+ TARGETS +=3D rtc
+ TARGETS +=3D rust
++TARGETS +=3D sched/deadline
+ TARGETS +=3D sched_ext
+ TARGETS +=3D seccomp
+ TARGETS +=3D sgx
+diff --git a/tools/testing/selftests/sched/deadline/.gitignore b/tools/testin=
+g/selftests/sched/deadline/.gitignore
 new file mode 100644
-index 000000000000..eea4c56c9d55
+index 0000000..9f203c4
 --- /dev/null
-+++ b/drivers/rtc/rtc-pcf85053.c
-@@ -0,0 +1,913 @@
++++ b/tools/testing/selftests/sched/deadline/.gitignore
+@@ -0,0 +1 @@
++deadline_switch_test
+diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/=
+selftests/sched/deadline/Makefile
+new file mode 100644
+index 0000000..3f4dc1e
+--- /dev/null
++++ b/tools/testing/selftests/sched/deadline/Makefile
+@@ -0,0 +1,8 @@
++# SPDX-License-Identifier: GPL-2.0+
++
++CFLAGS +=3D -O2 -Wall -g -I./ $(KHDR_INCLUDES)
++LDLIBS +=3D -lpthread
++
++TEST_GEN_PROGS :=3D deadline_switch_test
++
++include ../../lib.mk
+diff --git a/tools/testing/selftests/sched/deadline/config b/tools/testing/se=
+lftests/sched/deadline/config
+new file mode 100644
+index 0000000..3a3a728
+--- /dev/null
++++ b/tools/testing/selftests/sched/deadline/config
+@@ -0,0 +1 @@
++CONFIG_MAGIC_SYSRQ=3Dy
+diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/=
+tools/testing/selftests/sched/deadline/deadline_switch_test.c
+new file mode 100644
+index 0000000..40c7c6b
+--- /dev/null
++++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
+@@ -0,0 +1,1115 @@
 +// SPDX-License-Identifier: GPL-2.0
-+// Copyright 2025-2026 NXP
-+
-+#include <linux/bcd.h>
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/interrupt.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/property.h>
-+#include <linux/rtc.h>
-+#include <linux/slab.h>
-+#include <linux/pm_wakeirq.h>
-+#include <linux/regmap.h>
-+
-+#define PCF85053_REG_SC		0x00 /* seconds */
-+#define PCF85053_REG_SCA	0x01 /* alarm */
-+#define PCF85053_REG_MN		0x02 /* minutes */
-+#define PCF85053_REG_MNA	0x03 /* alarm */
-+#define PCF85053_REG_HR		0x04 /* hour */
-+#define PCF85053_REG_HRA	0x05 /* alarm */
-+#define PCF85053_REG_DW		0x06 /* day of week */
-+#define PCF85053_REG_DM		0x07 /* day of month */
-+#define PCF85053_REG_MO		0x08 /* month */
-+#define PCF85053_REG_YR		0x09 /* year */
-+#define PCF85053_REG_CTRL	0x0A /* timer control */
-+#define PCF85053_REG_ST		0x0B /* status */
-+#define PCF85053_REG_CLKO	0x0C /* clock out */
-+#define PCF85053_REG_ACC	0x14 /* xclk access */
-+
-+#define PCF85053_BIT_AF		BIT(7)
-+#define PCF85053_BIT_ST		BIT(7)
-+#define PCF85053_BIT_DM		BIT(6)
-+#define PCF85053_BIT_HF		BIT(5)
-+#define PCF85053_BIT_DSM	BIT(4)
-+#define PCF85053_BIT_AIE	BIT(3)
-+#define PCF85053_BIT_OFIE	BIT(2)
-+#define PCF85053_BIT_CIE	BIT(1)
-+#define PCF85053_BIT_TWO	BIT(0)
-+#define PCF85053_BIT_XCLK	BIT(7)
-+
-+#define PCF85053_REG_CLKO_F_MASK	0x03 /* Frequency mask */
-+#define PCF85053_REG_CLKO_CKE	0x80 /* clock out enabled */
-+#define PCF85053_BIT_OF	BIT(6)
-+#define PCF85053_BIT_RTCF	BIT(5)
-+#define PCF85053_BIT_CIF	BIT(4)
-+
-+#define PCF85053_HR_PM	BIT(7)
-+#define PCF85053_HR_24H_MASK	GENMASK(5, 0)
-+
 +/*
-+ * Writing 0xC0-0xFF to an alarm register (SCA/MNA/HRA) marks that field as a
-+ * "don't care" so it is excluded from the alarm match, e.g. for periodic
-+ * alarms (datasheet 7.3). Every value in that range has the top two bits set,
-+ * so test for those bits.
++ * Test SCHED_DEADLINE tasks that switch to SCHED_OTHER and back:
++ *
++ * - throttled_round_trip: the test switches a throttled task to
++ *   SCHED_OTHER. The task's replenishment timer fires while it is out of
++ *   SCHED_DEADLINE. The test switches it back after its deadline, before
++ *   its 0-lag time. The task must run again.
++ * - asleep_round_trip: a task is switched out and back while it sleeps
++ *   past its 0-lag time. Its bandwidth must leave the root domain when it
++ *   leaves SCHED_DEADLINE. Otherwise each switch back adds it again, and
++ *   sched_setattr() soon fails with EBUSY.
++ * - sysrq_normalize: sysrq-n takes a deadline task out of the class.
++ *   Another task must then still enter SCHED_DEADLINE.
++ * - sysrq_boosted_owner: a deadline waiter boosts a sleeping SCHED_OTHER
++ *   owner into the deadline class. sysrq-n must end the boost. When the
++ *   owner later calls sched_setattr() to enter SCHED_DEADLINE, it must be
++ *   throttled at its own runtime.
++ * - sysrq_running_owner: a deadline waiter boosts a running SCHED_OTHER
++ *   owner. sysrq-n clears the waiter's parameters before it ends the
++ *   boost. The owner must keep running until then.
 + */
-+#define PCF85053_ALARM_DONT_CARE_BITS	GENMASK(7, 6)
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <pthread.h>
++#include <sched.h>
++#include <semaphore.h>
++#include <signal.h>
++#include <stdatomic.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <sys/prctl.h>
++#include <sys/syscall.h>
++#include <sys/sysinfo.h>
++#include <sys/wait.h>
++#include <time.h>
++#include <unistd.h>
 +
-+struct pcf85053_config {
-+	const struct regmap_config regmap;
-+	unsigned has_alarms:1;
-+};
++#include "../../kselftest.h"
 +
-+struct pcf85053 {
-+	struct rtc_device *rtc;
-+	struct regmap	*regmap;
-+#ifdef CONFIG_COMMON_CLK
-+	struct clk_hw clkout_hw;
++#ifndef SCHED_DEADLINE
++#define SCHED_DEADLINE	6
 +#endif
-+	bool is_primary;
++
++#define NSEC_PER_USEC	1000ULL
++#define NSEC_PER_MSEC	1000000ULL
++#define NSEC_PER_SEC	1000000000ULL
++
++struct dl_attr {
++	uint32_t size;
++	uint32_t sched_policy;
++	uint64_t sched_flags;
++	int32_t sched_nice;
++	uint32_t sched_priority;
++	uint64_t sched_runtime;
++	uint64_t sched_deadline;
++	uint64_t sched_period;
 +};
 +
-+/*
-+ * AF/OF/RTCF/CIF are write-0-to-clear. Write 1 to every flag except the ones
-+ * being cleared; a read-modify-write could drop a flag asserted between the
-+ * read and the write. BVL[2:0] are read-only and the reserved bit is 0.
-+ */
-+static int pcf85053_clear_status(struct regmap *regmap, u8 clr)
-+{
-+	u8 keep = PCF85053_BIT_AF | PCF85053_BIT_OF |
-+		  PCF85053_BIT_RTCF | PCF85053_BIT_CIF;
++/* Written by the child, read by the parent. */
++struct shared {
++	uint64_t stamp;		/* last time the child ran */
++	uint64_t run_start;	/* when it last resumed after a throttle */
++	uint64_t runs;		/* resumptions after a throttle */
++	uint64_t sleeps;	/* sleeps begun */
++};
 +
-+	return regmap_write(regmap, PCF85053_REG_ST, keep & ~clr);
++static uint64_t now_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
 +}
 +
-+static int pcf85053_set_aie(struct regmap *regmap, bool enable)
++static void sleep_ns(uint64_t ns)
 +{
-+	return regmap_update_bits(regmap, PCF85053_REG_CTRL,
-+				  PCF85053_BIT_AIE,
-+				  enable ? PCF85053_BIT_AIE : 0);
++	struct timespec ts =3D { .tv_sec =3D ns / NSEC_PER_SEC, .tv_nsec =3D ns % N=
+SEC_PER_SEC };
++
++	while (nanosleep(&ts, &ts) && errno =3D=3D EINTR)
++		;
 +}
 +
-+static int pcf85053_get_alarm_mode(struct device *dev,
-+				   unsigned char *alarm_enable, unsigned char *alarm_flag)
++static void sleep_until(uint64_t t)
 +{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int val;
-+	int err;
++	struct timespec ts =3D { .tv_sec =3D t / NSEC_PER_SEC, .tv_nsec =3D t % NSE=
+C_PER_SEC };
 +
-+	if (alarm_enable) {
-+		err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &val);
-+		if (err)
-+			return err;
-+
-+		*alarm_enable = !!(val & PCF85053_BIT_AIE);
-+	}
-+
-+	if (alarm_flag) {
-+		err = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &val);
-+		if (err)
-+			return err;
-+
-+		*alarm_flag = !!(val & PCF85053_BIT_AF);
-+	}
-+
-+	return 0;
++	while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) =3D=3D EI=
+NTR)
++		;
 +}
 +
-+static irqreturn_t pcf85053_irq(int irq, void *dev_id)
++static int set_deadline(pid_t pid, uint64_t runtime, uint64_t period)
 +{
-+	struct device *dev = dev_id;
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int st;
-+	int err;
++	struct dl_attr attr =3D {
++		.size =3D sizeof(attr),
++		.sched_policy =3D SCHED_DEADLINE,
++		.sched_runtime =3D runtime,
++		.sched_deadline =3D period,
++		.sched_period =3D period,
++	};
 +
-+	/*
-+	 * Serialize with alarm programming so a new alarm armed by the RTC
-+	 * core cannot be disabled by this handler.
-+	 */
-+	guard(rtc_ops)(pcf85053->rtc);
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &st);
-+	if (err || !(st & PCF85053_BIT_AF))
-+		return IRQ_NONE;
-+
-+	/*
-+	 * The alarm matches every day; disable AIE to make it one-shot. Mask
-+	 * the interrupt before clearing AF so there is no window where AF is
-+	 * cleared but AIE is still able to re-assert the line.
-+	 */
-+	err = pcf85053_set_aie(pcf85053->regmap, false);
-+	if (err)
-+		dev_err_ratelimited(dev, "failed to disable alarm interrupt\n");
-+
-+	/*
-+	 * Clear AF to release the interrupt line. Notify the RTC core even if
-+	 * this fails: AIE is already disabled, and the core must still run its
-+	 * timer work to reprogram any queued alarm.
-+	 */
-+	err = pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-+	if (err)
-+		dev_err_ratelimited(dev, "failed to clear alarm flag\n");
-+
-+	rtc_update_irq(pcf85053->rtc, 1, RTC_IRQF | RTC_AF);
-+	return IRQ_HANDLED;
++	return syscall(__NR_sched_setattr, pid, &attr, 0) ? -errno : 0;
 +}
 +
-+static int pcf85053_rtc_read_time(struct device *dev, struct rtc_time *tm)
++static int set_other(pid_t pid)
 +{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int ctrl, st, h12;
-+	bool is_24h, is_bin;
-+	u8 regs[10], hr;
-+	int err;
++	struct sched_param sp =3D { .sched_priority =3D 0 };
 +
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &st);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * The stored time cannot be trusted when the clock is stopped (ST is
-+	 * set), when the oscillator has failed since the last valid time (OF is
-+	 * set on power-up or oscillator failure), or when the device lost power
-+	 * entirely (RTCF is set). None of these flags are cleared automatically,
-+	 * so treat any of them as an invalid time.
-+	 */
-+	if ((ctrl & PCF85053_BIT_ST) ||
-+	    (st & (PCF85053_BIT_OF | PCF85053_BIT_RTCF)))
-+		return -EINVAL;
-+
-+	err = regmap_bulk_read(pcf85053->regmap, PCF85053_REG_SC, regs, sizeof(regs));
-+	if (err)
-+		return err;
-+
-+	if (ctrl & PCF85053_BIT_DM) {
-+		tm->tm_sec = regs[PCF85053_REG_SC] & 0x7F;
-+		tm->tm_min = regs[PCF85053_REG_MN] & 0x7F;
-+		tm->tm_mday = regs[PCF85053_REG_DM] & 0x3F;
-+		tm->tm_mon = (regs[PCF85053_REG_MO] & 0x1F) - 1;
-+		tm->tm_year = regs[PCF85053_REG_YR] + 100;
-+	} else {
-+		tm->tm_sec = bcd2bin(regs[PCF85053_REG_SC] & 0x7F);
-+		tm->tm_min = bcd2bin(regs[PCF85053_REG_MN] & 0x7F);
-+		tm->tm_mday = bcd2bin(regs[PCF85053_REG_DM] & 0x3F);
-+		tm->tm_mon = bcd2bin(regs[PCF85053_REG_MO] & 0x1F) - 1;
-+		tm->tm_year = bcd2bin(regs[PCF85053_REG_YR]) + 100;
-+	}
-+	/* Hardware weekday is 1-7 (Sunday=1); Linux tm_wday is 0-6. */
-+	tm->tm_wday = (regs[PCF85053_REG_DW] & 0x07) - 1;
-+
-+	hr = regs[PCF85053_REG_HR];
-+	is_24h = ctrl & PCF85053_BIT_HF;
-+	is_bin = ctrl & PCF85053_BIT_DM;
-+
-+	if (is_24h) {
-+		tm->tm_hour = is_bin
-+		? (hr & PCF85053_HR_24H_MASK)
-+		: bcd2bin(hr & PCF85053_HR_24H_MASK);
-+	} else {
-+		h12 = is_bin ? (hr & PCF85053_HR_24H_MASK)
-+			     : bcd2bin(hr & PCF85053_HR_24H_MASK);
-+
-+		tm->tm_hour = (h12 == 12) ? ((hr & PCF85053_HR_PM) ? 12 : 0) :
-+			       ((hr & PCF85053_HR_PM) ? h12 + 12 : h12);
-+	}
-+
-+	return 0;
++	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
 +}
 +
-+/* Encode a value into the current data mode: binary when DM=1, BCD otherwise. */
-+static inline u8 pcf85053_encode_val(u8 val, bool is_bin)
-+{
-+	return is_bin ? val : bin2bcd(val);
-+}
++static struct shared *sh;
 +
 +/*
-+ * Encode an hour (0-23) into the current hour format: stored directly in
-+ * 24-hour mode, or mapped to 1-12 with the PM flag (BIT7) in 12-hour mode.
++ * Fork a child that is killed when the test dies, so that it cannot keep
++ * its bandwidth. Return what fork() returns.
 + */
-+static u8 pcf85053_encode_hour(int hour, bool is_24h, bool is_bin)
++static pid_t fork_child(void)
 +{
-+	u8 h12, val;
++	pid_t parent =3D getpid();
++	pid_t pid =3D fork();
 +
-+	if (is_24h) {
-+		val = hour & PCF85053_HR_24H_MASK;
-+		return is_bin ? val : bin2bcd(val);
-+	}
-+
-+	if (hour == 0) {
-+		h12 = 12;		/* 12 AM */
-+		val = 0;
-+	} else if (hour < 12) {
-+		h12 = hour;		/* 1-11 AM */
-+		val = 0;
-+	} else if (hour == 12) {
-+		h12 = 12;		/* 12 PM */
-+		val = PCF85053_HR_PM;
-+	} else {
-+		h12 = hour - 12;	/* 1-11 PM */
-+		val = PCF85053_HR_PM;
-+	}
-+
-+	val |= is_bin ? h12 : bin2bcd(h12);
-+	return val;
++	if (!pid && (prctl(PR_SET_PDEATHSIG, SIGKILL) || getppid() !=3D parent))
++		_exit(KSFT_FAIL);
++	return pid;
 +}
 +
-+static int pcf85053_rtc_set_time(struct device *dev, struct rtc_time *tm)
++static void reap(pid_t pid)
 +{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	bool is_24h, is_bin;
-+	unsigned int ctrl;
-+	int err, ret;
-+	u8 buf[10];
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * TWO selects which interface may write the time registers: the
-+	 * primary while TWO=1, the secondary while TWO=0. Only the primary can
-+	 * change TWO, and it holds it only while updating the time below.
-+	 * Report a secondary write attempted while TWO=1 instead of letting the
-+	 * read-only registers silently drop it. This is a best-effort check; it
-+	 * cannot catch the primary claiming TWO after CTRL was read.
-+	 */
-+	if (!pcf85053->is_primary && (ctrl & PCF85053_BIT_TWO))
-+		return -EACCES;
-+
-+	/*
-+	 * Format the values to match the hour format (HF) and data mode (DM)
-+	 * the device is already configured for, rather than forcing those bits.
-+	 * The secondary interface cannot write the control register, and
-+	 * changing HF or DM without converting the stored values would make the
-+	 * hardware reinterpret the existing time.
-+	 */
-+	is_24h = !!(ctrl & PCF85053_BIT_HF);
-+	is_bin = !!(ctrl & PCF85053_BIT_DM);
-+
-+	/*
-+	 * The datasheet requires seconds through years to be transferred in
-+	 * one I2C access. Alarm registers are interleaved at 01h, 03h and 05h,
-+	 * so read the whole block first and write those bytes back unchanged.
-+	 */
-+	err = regmap_bulk_read(pcf85053->regmap, PCF85053_REG_SC, buf, sizeof(buf));
-+	if (err)
-+		return err;
-+
-+	buf[0] = pcf85053_encode_val(tm->tm_sec, is_bin) & 0x7F;
-+	buf[2] = pcf85053_encode_val(tm->tm_min, is_bin) & 0x7F;
-+	buf[4] = pcf85053_encode_hour(tm->tm_hour, is_24h, is_bin);
-+	/* Hardware weekday is 1-7 (Sunday=1); Linux tm_wday is 0-6. */
-+	buf[6] = (tm->tm_wday + 1) & 0x07;
-+	buf[7] = pcf85053_encode_val(tm->tm_mday, is_bin) & 0x3F;
-+	buf[8] = pcf85053_encode_val(tm->tm_mon + 1, is_bin) & 0x1F;
-+	buf[9] = pcf85053_encode_val(tm->tm_year - 100, is_bin);
-+
-+	if (!pcf85053->is_primary)
-+		return regmap_bulk_write(pcf85053->regmap, PCF85053_REG_SC, buf, sizeof(buf));
-+
-+	/*
-+	 * Claim time-register write ownership and stop the time counters
-+	 * while the new time is loaded.
-+	 */
-+	err = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+				 PCF85053_BIT_TWO | PCF85053_BIT_ST,
-+				 PCF85053_BIT_TWO | PCF85053_BIT_ST);
-+	if (!err)
-+		err = regmap_bulk_write(pcf85053->regmap, PCF85053_REG_SC, buf, sizeof(buf));
-+
-+	/*
-+	 * Always try to restart the time counters and hand write ownership
-+	 * back to the secondary interface, also when claiming or writing
-+	 * failed. Leave the validity flags untouched on failure.
-+	 */
-+	ret = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+				 PCF85053_BIT_TWO | PCF85053_BIT_ST, 0);
-+	if (err)
-+		return err;
-+	if (ret)
-+		return ret;
-+
-+	/* ST=1 sets OF, so clear the validity flags after releasing ST. */
-+	return pcf85053_clear_status(pcf85053->regmap,
-+				     PCF85053_BIT_OF | PCF85053_BIT_RTCF);
-+}
-+
-+/* See PCF85053_ALARM_DONT_CARE_BITS: both top bits set means "don't care". */
-+static bool pcf85053_alarm_is_dont_care(u8 val)
-+{
-+	return (val & PCF85053_ALARM_DONT_CARE_BITS) == PCF85053_ALARM_DONT_CARE_BITS;
-+}
-+
-+static int pcf85053_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *tm)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int ctrl, h12;
-+	bool is_24h, is_bin, pm;
-+	u8 buf[5];
-+	u8 hr;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	err = regmap_bulk_read(pcf85053->regmap, PCF85053_REG_SCA, buf, sizeof(buf));
-+	if (err)
-+		return err;
-+
-+	is_24h = !!(ctrl & PCF85053_BIT_HF);
-+	is_bin = !!(ctrl & PCF85053_BIT_DM);
-+
-+	/*
-+	 * Report don't-care fields as -1; the RTC core fills those in from the
-+	 * current time, so it never tries to interpret the wildcard encoding as
-+	 * a real value.
-+	 */
-+	if (pcf85053_alarm_is_dont_care(buf[0])) /* SCA */
-+		tm->time.tm_sec = -1;
-+	else
-+		tm->time.tm_sec = is_bin ? (buf[0] & 0x7F) : bcd2bin(buf[0] & 0x7F);
-+
-+	if (pcf85053_alarm_is_dont_care(buf[2])) /* MNA */
-+		tm->time.tm_min = -1;
-+	else
-+		tm->time.tm_min = is_bin ? (buf[2] & 0x7F) : bcd2bin(buf[2] & 0x7F);
-+
-+	hr = buf[4];
-+
-+	if (pcf85053_alarm_is_dont_care(hr)) {
-+		tm->time.tm_hour = -1;
-+	} else if (is_24h) {
-+		tm->time.tm_hour = is_bin
-+		? (hr & PCF85053_HR_24H_MASK)
-+		: bcd2bin(hr & PCF85053_HR_24H_MASK);
-+	} else {
-+		pm = !!(hr & PCF85053_HR_PM);
-+
-+		if (is_bin)
-+			h12 = (hr & PCF85053_HR_24H_MASK);
-+		else
-+			h12 = (bcd2bin(hr & PCF85053_HR_24H_MASK));
-+
-+		if (h12 == 12)
-+			h12 = 0;
-+		tm->time.tm_hour = pm ? (h12 + 12) : h12;
-+	}
-+
-+	return pcf85053_get_alarm_mode(dev, &tm->enabled, &tm->pending);
-+}
-+
-+static int pcf85053_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *tm)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	bool is_24h, is_bin;
-+	struct rtc_time now_tm;
-+	time64_t now, later;
-+	unsigned int ctrl;
-+	u8 sec, min, hr;
-+	int err;
-+
-+	/* Secondary has read-only access to the alarm registers. */
-+	if (!pcf85053->is_primary)
-+		return -EACCES;
-+
-+	/* The alarm matches only HH:MM:SS, so reject requests beyond 24 hours. */
-+	later = rtc_tm_to_time64(&tm->time);
-+
-+	err = pcf85053_rtc_read_time(dev, &now_tm);
-+	if (err)
-+		return err;
-+
-+	now = rtc_tm_to_time64(&now_tm);
-+
-+	if (later <= now)
-+		return -ETIME;
-+
-+	if (later - now > pcf85053->rtc->alarm_offset_max)
-+		return -ERANGE;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CTRL, &ctrl);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * Format the alarm values to match the hour format (HF) and data mode
-+	 * (DM) the device is already configured for, rather than forcing those
-+	 * bits. Changing HF or DM without converting the stored time would
-+	 * corrupt the running clock.
-+	 */
-+	is_24h = !!(ctrl & PCF85053_BIT_HF);
-+	is_bin = !!(ctrl & PCF85053_BIT_DM);
-+
-+	/*
-+	 * Disable AIE, program the alarm, clear any match that occurred while
-+	 * programming, then set AIE to the requested state. Clearing AF after
-+	 * the writes (not before) ensures a stale/transient match cannot leave
-+	 * AF asserted once the interrupt is enabled.
-+	 */
-+	err = pcf85053_set_aie(pcf85053->regmap, false);
-+	if (err)
-+		return err;
-+
-+	sec = pcf85053_encode_val(tm->time.tm_sec, is_bin) & 0x7F;
-+	min = pcf85053_encode_val(tm->time.tm_min, is_bin) & 0x7F;
-+	hr  = pcf85053_encode_hour(tm->time.tm_hour, is_24h, is_bin);
-+
-+	err = regmap_write(pcf85053->regmap, PCF85053_REG_SCA, sec);
-+	if (err)
-+		return err;
-+
-+	err = regmap_write(pcf85053->regmap, PCF85053_REG_MNA, min);
-+	if (err)
-+		return err;
-+
-+	err = regmap_write(pcf85053->regmap, PCF85053_REG_HRA, hr);
-+	if (err)
-+		return err;
-+
-+	err = pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-+	if (err)
-+		return err;
-+
-+	return pcf85053_set_aie(pcf85053->regmap, tm->enabled);
-+}
-+
-+static int pcf85053_irq_enable(struct device *dev, unsigned int enabled)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	int err;
-+
-+	/* Only the primary interface may write the control/status registers. */
-+	if (!pcf85053->is_primary)
-+		return -EACCES;
-+
-+	dev_dbg(dev, "%s: alarm enable=%d\n", __func__, enabled);
-+
-+	if (!enabled)
-+		return pcf85053_set_aie(pcf85053->regmap, false);
-+
-+	err = pcf85053_clear_status(pcf85053->regmap, PCF85053_BIT_AF);
-+	if (err)
-+		return err;
-+
-+	return pcf85053_set_aie(pcf85053->regmap, true);
-+}
-+
-+static int pcf85053_ioctl(struct device *dev, unsigned int cmd, unsigned long arg)
-+{
-+	struct pcf85053 *pcf85053 = dev_get_drvdata(dev);
-+	unsigned int val = 0, vl_status = 0;
 +	int status;
 +
-+	switch (cmd) {
-+	case RTC_VL_READ:
-+		status = regmap_read(pcf85053->regmap, PCF85053_REG_ST, &val);
-+		if (status)
-+			return status;
-+
-+		if (val & (PCF85053_BIT_OF | PCF85053_BIT_RTCF))
-+			vl_status |= RTC_VL_DATA_INVALID;
-+
-+		return put_user(vl_status, (unsigned int __user *)arg);
-+
-+	default:
-+		return -ENOIOCTLCMD;
++	if (pid <=3D 0)
++		return;
++	if (kill(pid, SIGKILL) && errno !=3D ESRCH)
++		ksft_print_msg("kill %d: %s\n", pid, strerror(errno));
++	/*
++	 * A deadline task left throttled for good never runs, even to die.
++	 * Switched to SCHED_OTHER, it runs and dies. Ignore the result: the
++	 * task may be dead already.
++	 */
++	set_other(pid);
++	while (waitpid(pid, &status, 0) !=3D pid) {
++		if (errno =3D=3D EINTR)
++			continue;
++		ksft_print_msg("waitpid %d: %s\n", pid, strerror(errno));
++		break;
 +	}
 +}
 +
-+#ifdef CONFIG_COMMON_CLK
 +/*
-+ * Handling of the clkout
++ * Report a child that died before the end of its case. Return KSFT_SKIP
++ * if it could not enter SCHED_DEADLINE, and KSFT_FAIL otherwise.
 + */
-+
-+#define clkout_hw_to_pcf85053(_hw) container_of(_hw, struct pcf85053, clkout_hw)
-+
-+static const int clkout_rates[] = {
-+	32768,
-+	1024,
-+	32,
-+	1,
-+};
-+
-+/*
-+ * XCLK selects the CLKOUT owner: primary has write access when XCLK=1,
-+ * secondary when XCLK=0. Only the primary can change XCLK, so it claims
-+ * ownership; the secondary may proceed only while XCLK=0.
-+ */
-+static int pcf85053_clkout_write_access(struct pcf85053 *pcf85053)
++static int gone(int status)
 +{
-+	unsigned int acc;
-+	int err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_ACC, &acc);
-+	if (err)
-+		return err;
-+
-+	if (pcf85053->is_primary) {
-+		if (acc & PCF85053_BIT_XCLK)
-+			return 0;
-+
-+		return regmap_update_bits(pcf85053->regmap, PCF85053_REG_ACC,
-+					  PCF85053_BIT_XCLK, PCF85053_BIT_XCLK);
++	if (WIFEXITED(status) && WEXITSTATUS(status) =3D=3D KSFT_SKIP) {
++		ksft_print_msg("SCHED_DEADLINE refused\n");
++		return KSFT_SKIP;
 +	}
-+
-+	return (acc & PCF85053_BIT_XCLK) ? -EACCES : 0;
++	if (WIFSIGNALED(status))
++		ksft_print_msg("the task died of signal %d\n", WTERMSIG(status));
++	else
++		ksft_print_msg("the task exited with %d\n", WEXITSTATUS(status));
++	return KSFT_FAIL;
 +}
 +
-+static unsigned long pcf85053_clkout_recalc_rate(struct clk_hw *hw,
-+						 unsigned long parent_rate)
++/*
++ * Spin, so that the task uses up its runtime and is throttled in every
++ * period. Record in sh when it runs, and when it resumes after a
++ * throttle. A throttle stops the task for most of its 2s period. A gap
++ * of 1s or less, such as a preemption, is not a throttle.
++ */
++static void spinner(void)
 +{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err;
++	uint64_t last =3D now_ns();
 +
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return 0;
++	for (;;) {
++		uint64_t t =3D now_ns();
 +
-+	val &= PCF85053_REG_CLKO_F_MASK;
-+	return clkout_rates[val];
++		if (t - last > NSEC_PER_SEC) {
++			__atomic_store_n(&sh->run_start, t, __ATOMIC_RELAXED);
++			__atomic_fetch_add(&sh->runs, 1, __ATOMIC_RELEASE);
++		}
++		__atomic_store_n(&sh->stamp, t, __ATOMIC_RELEASE);
++		last =3D t;
++	}
 +}
 +
-+static int pcf85053_clkout_determine_rate(struct clk_hw *hw,
-+					  struct clk_rate_request *req)
++/*
++ * Return the runtime @pid has left, from dl.runtime in /proc/<pid>/sched.
++ * It is below zero for a throttled task: the task overran by that much.
++ * Return 1 if it cannot be read.
++ */
++static long long dl_runtime_left(pid_t pid)
 +{
-+	int i;
-+	unsigned long best = 0;
++	char path[64], line[256];
++	long long left =3D 1;
++	FILE *f;
 +
-+	for (i = 0; i < ARRAY_SIZE(clkout_rates); i++) {
-+		if (clkout_rates[i] <= req->rate) {
-+			best = clkout_rates[i];
++	snprintf(path, sizeof(path), "/proc/%d/sched", pid);
++	f =3D fopen(path, "r");
++	if (!f)
++		return 1;
++	while (fgets(line, sizeof(line), f)) {
++		char *val =3D strchr(line, ':');
++
++		if (!strncmp(line, "dl.runtime", 10) && val) {
++			left =3D atoll(val + 1);
 +			break;
 +		}
 +	}
-+	if (!best)
-+		best = clkout_rates[ARRAY_SIZE(clkout_rates) - 1];
++	fclose(f);
++	return left;
++}
 +
-+	req->rate = best;
++#define LOST_RUNTIME	(10 * NSEC_PER_MSEC)
++#define LOST_PERIOD	(2 * NSEC_PER_SEC)
++#define LOST_MARGIN	(200 * NSEC_PER_USEC)
++
++/*
++ * The child is a deadline task of 10ms every 2s, and spins. Three times,
++ * the parent does this:
++ * - Wait until the child resumes at a replenishment, at time r, and is
++ *   throttled again.
++ * - Switch it to SCHED_OTHER.
++ * - Sleep until r + LOST_PERIOD + LOST_MARGIN. r + LOST_PERIOD is the
++ *   child's deadline. Its replenishment timer fires there, on a task out
++ *   of SCHED_DEADLINE.
++ * - Switch it back to SCHED_DEADLINE.
++ * - Check that it runs again within 1.5 periods.
++ *
++ * The switch back must come before the 0-lag time. The 0-lag time is after
++ * the deadline by the overrun times period/runtime, which is 200 here.
++ * The overrun is how far the task ran past its runtime before the kernel
++ * throttled it. The parent reads it from /proc. A round whose switch back
++ * comes after the 0-lag time tests nothing, and does not count. The check
++ * keeps half of LOST_MARGIN as a margin. The case is skipped if no round
++ * counts. If the overrun cannot be read, every round counts.
++ */
++static int test_throttled_round_trip(void)
++{
++	int attempt, ret =3D KSFT_PASS, err, counted =3D 0;
++	pid_t pid;
++
++	memset(sh, 0, sizeof(*sh));
++	pid =3D fork_child();
++	if (pid < 0) {
++		ksft_print_msg("fork: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	if (!pid) {
++		if (set_deadline(0, LOST_RUNTIME, LOST_PERIOD))
++			_exit(KSFT_SKIP);
++		spinner();
++	}
++	for (attempt =3D 0; attempt < 3 && ret =3D=3D KSFT_PASS; attempt++) {
++		uint64_t runs, r, s, t;
++		long long left;
++
++		/*
++		 * Wait until the task resumes at a replenishment, at time r.
++		 * Then wait until it stops running: it is throttled.
++		 */
++		runs =3D __atomic_load_n(&sh->runs, __ATOMIC_ACQUIRE);
++		t =3D now_ns();
++		while (__atomic_load_n(&sh->runs, __ATOMIC_ACQUIRE) =3D=3D runs) {
++			if (now_ns() - t > 3 * LOST_PERIOD) {
++				int status;
++
++				if (waitpid(pid, &status, WNOHANG) =3D=3D pid)
++					return gone(status);
++				ksft_print_msg("the task did not resume within 3 periods\n");
++				reap(pid);
++				return KSFT_FAIL;
++			}
++			sleep_ns(NSEC_PER_MSEC);
++		}
++		r =3D __atomic_load_n(&sh->run_start, __ATOMIC_RELAXED);
++		do {
++			s =3D __atomic_load_n(&sh->stamp, __ATOMIC_ACQUIRE);
++			sleep_ns(2 * NSEC_PER_MSEC);
++		} while (__atomic_load_n(&sh->stamp, __ATOMIC_ACQUIRE) !=3D s);
++		/*
++		 * The task is throttled until r + LOST_PERIOD. Switch it out
++		 * now, and back LOST_MARGIN after that.
++		 */
++		left =3D dl_runtime_left(pid);
++		err =3D set_other(pid);
++		if (!err) {
++			sleep_until(r + LOST_PERIOD + LOST_MARGIN);
++			err =3D set_deadline(pid, LOST_RUNTIME, LOST_PERIOD);
++			t =3D now_ns();
++		}
++		if (err) {
++			ksft_print_msg("policy switch: %s\n", strerror(-err));
++			ret =3D KSFT_FAIL;
++			break;
++		}
++		/* The deadline is at most r + LOST_PERIOD: r is read after it. */
++		if (left > 0 ||
++		    t + LOST_MARGIN / 2 <
++		    r + LOST_PERIOD + (uint64_t)-left * (LOST_PERIOD / LOST_RUNTIME))
++			counted++;
++		else
++			ksft_print_msg("an overrun of %lld ns: switched back after the 0-lag time=
+\n",
++				       -left);
++		sleep_ns(10 * NSEC_PER_MSEC);
++		s =3D __atomic_load_n(&sh->stamp, __ATOMIC_ACQUIRE);
++		t =3D now_ns();
++		while (__atomic_load_n(&sh->stamp, __ATOMIC_ACQUIRE) =3D=3D s &&
++		       now_ns() - t < LOST_PERIOD + LOST_PERIOD / 2)
++			sleep_ns(NSEC_PER_MSEC);
++		if (__atomic_load_n(&sh->stamp, __ATOMIC_ACQUIRE) =3D=3D s) {
++			ksft_print_msg("throttled, switched out and back: never ran again\n");
++			ret =3D KSFT_FAIL;
++		}
++	}
++	reap(pid);
++	if (ret =3D=3D KSFT_PASS && !counted)
++		ret =3D KSFT_SKIP;
++	return ret;
++}
++
++#define LEAK_RUNTIME	(9 * NSEC_PER_MSEC)
++#define LEAK_PERIOD	(10 * NSEC_PER_MSEC)
++
++/* Run 0.2ms, then sleep 50ms, forever. Count the sleeps in sh. */
++static void sleeper(void)
++{
++	for (;;) {
++		uint64_t end =3D now_ns() + 200 * NSEC_PER_USEC;
++
++		while (now_ns() < end)
++			;
++		__atomic_fetch_add(&sh->sleeps, 1, __ATOMIC_RELEASE);
++		sleep_ns(50 * NSEC_PER_MSEC);
++	}
++}
++
++/*
++ * Switch a sleeping task out of SCHED_DEADLINE and back, over and over.
++ * The task has 90% of a CPU. If each round trip leaks it, the root domain
++ * is full after about as many round trips as it has CPUs.
++ */
++static int test_asleep_round_trip(void)
++{
++	int i, trips =3D get_nprocs() * 10 / 9 + 3, ret =3D KSFT_PASS, err;
++	pid_t pid;
++	FILE *f;
++
++	f =3D fopen("/proc/sys/kernel/sched_rt_runtime_us", "r");
++	if (f) {
++		long rt =3D 0;
++
++		if (fscanf(f, "%ld", &rt) =3D=3D 1 && rt < 0) {
++			fclose(f);
++			ksft_print_msg("no admission control: a leak cannot be seen\n");
++			return KSFT_SKIP;
++		}
++		fclose(f);
++	}
++	memset(sh, 0, sizeof(*sh));
++	pid =3D fork_child();
++	if (pid < 0) {
++		ksft_print_msg("fork: %s\n", strerror(errno));
++		return KSFT_FAIL;
++	}
++	if (!pid) {
++		if (set_deadline(0, LEAK_RUNTIME, LEAK_PERIOD))
++			_exit(KSFT_SKIP);
++		sleeper();
++	}
++	for (i =3D 0; i < trips; i++) {
++		uint64_t sleeps =3D __atomic_load_n(&sh->sleeps, __ATOMIC_ACQUIRE);
++		uint64_t t =3D now_ns();
++
++		while (__atomic_load_n(&sh->sleeps, __ATOMIC_ACQUIRE) =3D=3D sleeps) {
++			if (now_ns() - t > NSEC_PER_SEC) {
++				int status;
++
++				if (waitpid(pid, &status, WNOHANG) =3D=3D pid)
++					return gone(status);
++				ksft_print_msg("the task did not run within 1s\n");
++				reap(pid);
++				return KSFT_FAIL;
++			}
++			sleep_ns(NSEC_PER_MSEC);
++		}
++		/*
++		 * Wait 5ms. The task is still asleep, and past its 0-lag
++		 * time.
++		 */
++		sleep_ns(5 * NSEC_PER_MSEC);
++		err =3D set_other(pid);
++		if (!err)
++			err =3D set_deadline(pid, LEAK_RUNTIME, LEAK_PERIOD);
++		if (err) {
++			ksft_print_msg("switch back refused after %d of %d round trips: %s\n",
++				       i, trips, strerror(-err));
++			ret =3D KSFT_FAIL;
++			break;
++		}
++	}
++	reap(pid);
++	return ret;
++}
++
++/*
++ * Take a deadline task out of the class with sysrq-n. Then check that
++ * another task can still enter SCHED_DEADLINE.
++ *
++ * sysrq-n calls __sched_setscheduler() on every real-time and deadline
++ * user task, under tasklist_lock, to make it SCHED_OTHER. On a kernel
++ * with the bug, that call takes cpuset_mutex for a deadline task and
++ * never releases it. No task can enter SCHED_DEADLINE after that.
++ *
++ * sysrq-n changes the whole system. So the sysrq cases run last, and only
++ * with DEADLINE_TEST_SYSRQ set.
++ */
++static int test_sysrq_normalize(void)
++{
++	int fd, status, ret =3D KSFT_PASS;
++	pid_t pid, prober, w;
++	uint64_t t;
++
++	if (!getenv("DEADLINE_TEST_SYSRQ")) {
++		ksft_print_msg("sysrq-n renices every real-time task: set DEADLINE_TEST_SY=
+SRQ=3D1\n");
++		return KSFT_SKIP;
++	}
++	fd =3D open("/proc/sysrq-trigger", O_WRONLY);
++	if (fd < 0) {
++		ksft_print_msg("/proc/sysrq-trigger: %s\n", strerror(errno));
++		return KSFT_SKIP;
++	}
++	pid =3D fork_child();
++	if (pid < 0) {
++		ksft_print_msg("fork: %s\n", strerror(errno));
++		close(fd);
++		return KSFT_FAIL;
++	}
++	if (!pid) {
++		if (set_deadline(0, LOST_RUNTIME, LOST_PERIOD))
++			_exit(KSFT_SKIP);
++		for (;;)
++			pause();
++	}
++	t =3D now_ns();
++	while (sched_getscheduler(pid) !=3D SCHED_DEADLINE) {
++		if (waitpid(pid, &status, WNOHANG) =3D=3D pid) {
++			close(fd);
++			return gone(status);
++		}
++		if (now_ns() - t > NSEC_PER_SEC) {
++			ksft_print_msg("the task did not enter SCHED_DEADLINE within 1s\n");
++			close(fd);
++			reap(pid);
++			return KSFT_FAIL;
++		}
++		sleep_ns(NSEC_PER_MSEC);
++	}
++	if (write(fd, "n", 1) !=3D 1) {
++		ksft_print_msg("sysrq-n: %s\n", strerror(errno));
++		close(fd);
++		reap(pid);
++		return KSFT_SKIP;
++	}
++	close(fd);
++	t =3D now_ns();
++	while (sched_getscheduler(pid) !=3D SCHED_OTHER && now_ns() - t < NSEC_PER_=
+SEC)
++		sleep_ns(NSEC_PER_MSEC);
++	if (sched_getscheduler(pid) !=3D SCHED_OTHER) {
++		ksft_print_msg("still SCHED_DEADLINE after sysrq-n\n");
++		ret =3D KSFT_FAIL;
++	}
++	/* A new task must still enter SCHED_DEADLINE within 5s. */
++	prober =3D fork_child();
++	if (prober < 0) {
++		ksft_print_msg("fork: %s\n", strerror(errno));
++		reap(pid);
++		return KSFT_FAIL;
++	}
++	if (!prober)
++		_exit(set_deadline(0, LOST_RUNTIME, LOST_PERIOD) ? 1 : 0);
++	t =3D now_ns();
++	while ((w =3D waitpid(prober, &status, WNOHANG)) =3D=3D 0) {
++		if (now_ns() - t > 5 * NSEC_PER_SEC) {
++			ksft_print_msg("SCHED_DEADLINE admission blocked after sysrq-n\n");
++			reap(pid);
++			/*
++			 * The prober is blocked on a mutex. Do not wait for
++			 * it.
++			 */
++			return KSFT_FAIL;
++		}
++		sleep_ns(NSEC_PER_MSEC);
++	}
++	if (w !=3D prober) {
++		ksft_print_msg("waitpid %d: %s\n", prober, strerror(errno));
++		ret =3D KSFT_FAIL;
++	} else if (!WIFEXITED(status) || WEXITSTATUS(status)) {
++		ksft_print_msg("SCHED_DEADLINE refused after sysrq-n\n");
++		ret =3D KSFT_FAIL;
++	}
++	reap(pid);
++	return ret;
++}
++
++/* The priority /proc shows for a deadline task, or a task boosted by one. */
++#define DL_TASK_PRIO	(-101)
++
++static pthread_mutex_t pi_lock;
++static sem_t owner_locked, owner_go;
++static pid_t owner_tid;
++static int owner_ms;		/* the owner's CPU time in its first period */
++
++static uint64_t thread_time_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
++	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++}
++
++/*
++ * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
++ * timeout or an error.
++ */
++static int sem_wait_for(sem_t *s, int ms)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_REALTIME, &ts);
++	ts.tv_nsec +=3D (long)(ms % 1000) * 1000000L;
++	ts.tv_sec +=3D ms / 1000 + ts.tv_nsec / 1000000000L;
++	ts.tv_nsec %=3D 1000000000L;
++	while (sem_timedwait(s, &ts)) {
++		if (errno !=3D EINTR)
++			return -1;
++	}
 +	return 0;
 +}
 +
-+static int pcf85053_clkout_set_rate(struct clk_hw *hw, unsigned long rate,
-+				    unsigned long parent_rate)
++/* Return the priority @tid runs at, from /proc, or 0. */
++static int prio_of(pid_t tid)
 +{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err, i;
++	char path[64], buf[1024], *p;
++	ssize_t n;
++	int fd, i;
 +
-+	err = pcf85053_clkout_write_access(pcf85053);
-+	if (err)
-+		return err;
-+
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return err;
-+
-+	for (i = 0; i < ARRAY_SIZE(clkout_rates); i++)
-+		if (clkout_rates[i] == rate) {
-+			val &= ~PCF85053_REG_CLKO_F_MASK;
-+			val |= i;
-+			return regmap_write(pcf85053->regmap, PCF85053_REG_CLKO, val);
-+		}
-+
-+	return -EINVAL;
++	snprintf(path, sizeof(path), "/proc/%d/stat", tid);
++	fd =3D open(path, O_RDONLY);
++	if (fd < 0)
++		return 0;
++	n =3D read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (n <=3D 0)
++		return 0;
++	buf[n] =3D 0;
++	/* The priority is field 18, the 16th after the command name. */
++	p =3D strrchr(buf, ')');
++	for (i =3D 0; p && i < 16; i++)
++		p =3D strchr(p + 1, ' ');
++	return p ? atoi(p + 1) : 0;
 +}
 +
-+static int pcf85053_clkout_control(struct clk_hw *hw, bool enable)
++/* Join @t. Return -1 if the join fails or @t returned an error. */
++static int join(pthread_t t)
 +{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
++	void *res;
++	int err =3D pthread_join(t, &res);
++
++	if (err)
++		ksft_print_msg("pthread_join: %s\n", strerror(err));
++	return err || res ? -1 : 0;
++}
++
++/*
++ * Run as the owner thread. Take pi_lock, post owner_locked, and sleep on
++ * owner_go while holding the lock. A deadline waiter boosts the owner
++ * during that sleep. Then drop the lock, become a deadline task of 10ms
++ * every 100ms, and spin for 100ms. Store the CPU time used, in ms, in
++ * owner_ms. Return NULL, or 1 on an error.
++ */
++static void *sleeping_owner(void *arg)
++{
++	uint64_t t0, cpu0;
 +	int err;
 +
-+	err = pcf85053_clkout_write_access(pcf85053);
-+	if (err)
-+		return err;
++	owner_tid =3D syscall(SYS_gettid);
++	err =3D pthread_mutex_lock(&pi_lock);
++	if (err) {
++		ksft_print_msg("the owner cannot take the lock: %s\n", strerror(err));
++		return (void *)1;
++	}
++	sem_post(&owner_locked);
++	while (sem_wait(&owner_go) && errno =3D=3D EINTR)
++		;
++	err =3D pthread_mutex_unlock(&pi_lock);
++	if (err) {
++		ksft_print_msg("the owner cannot unlock: %s\n", strerror(err));
++		return (void *)1;
++	}
++	err =3D set_deadline(0, 10 * NSEC_PER_MSEC, 100 * NSEC_PER_MSEC);
++	if (err) {
++		ksft_print_msg("the owner refused as a deadline task: %s\n", strerror(-err=
+));
++		return (void *)1;
++	}
++	t0 =3D now_ns();
++	cpu0 =3D thread_time_ns();
++	while (now_ns() - t0 < 100 * NSEC_PER_MSEC)
++		;
++	owner_ms =3D (thread_time_ns() - cpu0) / NSEC_PER_MSEC;
++	set_other(0);
++	return NULL;
++}
 +
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return err;
++/*
++ * The waiter thread: become a deadline task of 5ms every 50ms, and wait
++ * up to 300ms for pi_lock. The owner holds the lock all along. Return
++ * NULL if the wait timed out, or 1.
++ */
++static void *boosting_waiter(void *arg)
++{
++	struct timespec ts;
++	int err;
 +
-+	if (enable)
-+		val |= PCF85053_REG_CLKO_CKE;
++	err =3D set_deadline(0, 5 * NSEC_PER_MSEC, 50 * NSEC_PER_MSEC);
++	if (err) {
++		ksft_print_msg("the waiter refused as a deadline task: %s\n", strerror(-er=
+r));
++		return (void *)1;
++	}
++	clock_gettime(CLOCK_REALTIME, &ts);
++	ts.tv_nsec +=3D 300 * 1000000L;
++	ts.tv_sec +=3D ts.tv_nsec / 1000000000L;
++	ts.tv_nsec %=3D 1000000000L;
++	err =3D pthread_mutex_timedlock(&pi_lock, &ts);
++	if (!err)
++		pthread_mutex_unlock(&pi_lock);
++	set_other(0);			/* sysrq-n may have done it */
++	if (err !=3D ETIMEDOUT) {
++		ksft_print_msg("the waiter of the lock: %s, not a timeout\n",
++			       err ? strerror(err) : "got it");
++		return (void *)1;
++	}
++	return NULL;
++}
++
++/*
++ * Check that sysrq-n ends the boost of a SCHED_OTHER lock owner.
++ *
++ * M is the main thread, O the owner, W the waiter. All three start as
++ * SCHED_OTHER. pi_lock is a priority inheritance mutex.
++ *
++ *   M                           O                          W
++ *   start O
++ *                               lock pi_lock
++ *                               post owner_locked
++ *                               sleep on owner_go
++ *   start W
++ *                                                          sched_setattr():
++ *                                                            deadline,
++ *                                                            5ms every 50ms
++ *                                                          timedlock pi_loc=
+k,
++ *                                                            300ms: boosts O
++ *   see O at deadline priority
++ *   write "n" to sysrq-trigger:
++ *     O and W leave the class
++ *                                                          timedlock times =
+out:
++ *                                                            deboosts O
++ *   join W
++ *   post owner_go
++ *                               unlock pi_lock
++ *                               sched_setattr(): deadline,
++ *                                 10ms every 100ms
++ *                               spin 100ms, measure
++ *                                 CPU time
++ *   join O
++ *
++ * sysrq-n takes O out of the deadline class without a chain walk. The
++ * boost must end there. On a kernel with the bug it does not, and the
++ * deboost at W's timeout sees no change of priority, so it leaves the
++ * boost too. O would then enter SCHED_DEADLINE as a boosted task, and
++ * never be throttled. O must get about 10ms of CPU time in its 100ms. The
++ * case fails above 20ms.
++ *
++ * O sleeps while it is boosted, on purpose. A boosted task runs on its
++ * waiter's parameters. sysrq-n takes W out of the class too, and W's
++ * parameters can then be cleared. On a kernel that refills the runtime
++ * from cleared parameters, a running O would loop in
++ * replenish_dl_entity().
++ *
++ * Run the case only if sysrq_normalize passed. @normalized is its result.
++ * Otherwise sysrq-n may leave cpuset_mutex held, and O would block in
++ * sched_setattr().
++ */
++static int test_sysrq_boosted_owner(int normalized)
++{
++	int fd, err, ret =3D KSFT_PASS;
++	pthread_mutexattr_t a;
++	pthread_t o, w;
++	uint64_t t;
++
++	if (!getenv("DEADLINE_TEST_SYSRQ")) {
++		ksft_print_msg("sysrq-n renices every real-time task: set DEADLINE_TEST_SY=
+SRQ=3D1\n");
++		return KSFT_SKIP;
++	}
++	if (normalized !=3D KSFT_PASS) {
++		ksft_print_msg("sysrq_normalize did not pass: sched_setattr() may block\n"=
+);
++		return KSFT_SKIP;
++	}
++	fd =3D open("/proc/sysrq-trigger", O_WRONLY);
++	if (fd < 0) {
++		ksft_print_msg("/proc/sysrq-trigger: %s\n", strerror(errno));
++		return KSFT_SKIP;
++	}
++	err =3D pthread_mutexattr_init(&a);
++	if (!err) {
++		err =3D pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT);
++		if (!err)
++			err =3D pthread_mutex_init(&pi_lock, &a);
++		pthread_mutexattr_destroy(&a);
++	}
++	if (err) {
++		ksft_print_msg("no priority inheritance mutex: %s\n", strerror(err));
++		close(fd);
++		return KSFT_SKIP;
++	}
++	if (sem_init(&owner_locked, 0, 0) || sem_init(&owner_go, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		ret =3D KSFT_FAIL;
++		goto out;
++	}
++	owner_ms =3D -1;
++	if (pthread_create(&o, NULL, sleeping_owner, NULL)) {
++		ksft_print_msg("the owner thread could not start\n");
++		ret =3D KSFT_FAIL;
++		goto out_sem;
++	}
++	if (sem_wait_for(&owner_locked, 5000)) {
++		ksft_print_msg("the owner never took the lock\n");
++		sem_post(&owner_go);	/* in case it gets there late */
++		join(o);
++		ret =3D KSFT_FAIL;
++		goto out_sem;
++	}
++	if (pthread_create(&w, NULL, boosting_waiter, NULL)) {
++		ksft_print_msg("the waiter thread could not start\n");
++		ret =3D KSFT_FAIL;
++		goto unlock;
++	}
++	t =3D now_ns();
++	while (prio_of(owner_tid) !=3D DL_TASK_PRIO && now_ns() - t < 200 * NSEC_PE=
+R_MSEC)
++		sleep_ns(NSEC_PER_MSEC);
++	if (prio_of(owner_tid) !=3D DL_TASK_PRIO) {
++		ksft_print_msg("the waiter never boosted the owner\n");
++		ret =3D KSFT_FAIL;
++	} else if (write(fd, "n", 1) !=3D 1) {
++		ksft_print_msg("sysrq-n: %s\n", strerror(errno));
++		ret =3D KSFT_SKIP;
++	}
++	if (join(w))
++		ret =3D KSFT_FAIL;	/* the waiter said why */
++unlock:
++	sem_post(&owner_go);
++	if (join(o)) {
++		ret =3D KSFT_FAIL;	/* the owner said why */
++	} else if (ret =3D=3D KSFT_PASS && owner_ms > 20) {
++		ksft_print_msg("the owner ran %d ms of its first 100: the boost outlived s=
+ysrq-n\n",
++			       owner_ms);
++		ret =3D KSFT_FAIL;
++	}
++out_sem:
++	sem_destroy(&owner_go);
++	sem_destroy(&owner_locked);
++out:
++	close(fd);
++	pthread_mutex_destroy(&pi_lock);
++	return ret;
++}
++
++#define FILLERS		2048
++#define FILLER_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_ST=
+ACK_MIN)
++
++static atomic_int running_stop;
++static sem_t filler_ready, waiter_go;
++static int filler_pipe[2];
++static int running_cpu;
++
++/*
++ * Run as a filler thread: become SCHED_FIFO, and sleep until the write end
++ * of filler_pipe is closed. Return NULL, or 1 on an error.
++ */
++static void *filler(void *arg)
++{
++	struct sched_param sp =3D { .sched_priority =3D 1 };
++	int err =3D sched_setscheduler(0, SCHED_FIFO, &sp) ? errno : 0;
++	char c;
++
++	sem_post(&filler_ready);
++	if (err)
++		return (void *)1;
++	while (read(filler_pipe[0], &c, 1) < 0 && errno =3D=3D EINTR)
++		;
++	return NULL;
++}
++
++/*
++ * Run as the owner thread O of sysrq_running_owner, on running_cpu only.
++ * Take pi_lock and post owner_locked. Spin until running_stop is set, or
++ * for 5s. Then unlock. Return NULL, or 1 on an error.
++ */
++static void *running_owner(void *arg)
++{
++	uint64_t t0;
++	cpu_set_t one;
++	int err;
++
++	owner_tid =3D syscall(SYS_gettid);
++	CPU_ZERO(&one);
++	CPU_SET(running_cpu, &one);
++	if (sched_setaffinity(0, sizeof(one), &one)) {
++		ksft_print_msg("the owner cannot run on CPU %d: %s\n", running_cpu,
++			       strerror(errno));
++		sem_post(&owner_locked);
++		return (void *)1;
++	}
++	err =3D pthread_mutex_lock(&pi_lock);
++	if (err) {
++		ksft_print_msg("the owner cannot take the lock: %s\n", strerror(err));
++		sem_post(&owner_locked);
++		return (void *)1;
++	}
++	sem_post(&owner_locked);
++	t0 =3D now_ns();
++	while (!atomic_load(&running_stop) && now_ns() - t0 < 5 * NSEC_PER_SEC)
++		;
++	err =3D pthread_mutex_unlock(&pi_lock);
++	if (err) {
++		ksft_print_msg("the owner cannot unlock: %s\n", strerror(err));
++		return (void *)1;
++	}
++	return NULL;
++}
++
++/*
++ * Run as the waiter thread W of sysrq_running_owner. Wait for waiter_go.
++ * Then become a deadline task of 100us every 1ms, and wait for pi_lock.
++ * Return NULL once it got the lock, or 1.
++ */
++static void *running_waiter(void *arg)
++{
++	int err;
++
++	while (sem_wait(&waiter_go) && errno =3D=3D EINTR)
++		;
++	err =3D set_deadline(0, 100 * NSEC_PER_USEC, NSEC_PER_MSEC);
++	if (err) {
++		ksft_print_msg("the waiter refused as a deadline task: %s\n", strerror(-er=
+r));
++		return (void *)1;
++	}
++	err =3D pthread_mutex_lock(&pi_lock);
++	if (!err)
++		pthread_mutex_unlock(&pi_lock);
++	set_other(0);			/* sysrq-n did it already */
++	if (err) {
++		ksft_print_msg("the waiter cannot take the lock: %s\n", strerror(err));
++		return (void *)1;
++	}
++	return NULL;
++}
++
++/*
++ * Check that a boosted owner that runs survives the clearing of its
++ * donor's parameters.
++ *
++ * M is the main thread, O the owner, W the waiter. pi_lock is a priority
++ * inheritance mutex. O runs alone on the last CPU. M and the fillers run
++ * on the other CPUs. The fillers are 2048 sleeping SCHED_FIFO threads,
++ * created after W and before O.
++ *
++ *   M                           O                          W
++ *   start W, the fillers, O
++ *                               lock pi_lock
++ *                               post owner_locked
++ *                               spin
++ *   post waiter_go
++ *                                                          sched_setattr():
++ *                                                            deadline,
++ *                                                            100us every 1ms
++ *                                                          lock pi_lock:
++ *                                                            boosts O
++ *                               runs on W's runtime,
++ *                                 refilled as it runs out
++ *   see O at deadline priority
++ *   sleep 20ms
++ *   write "n" to sysrq-trigger:
++ *     W leaves the class.
++ *     Its parameters are
++ *     cleared.
++ *     Then the fillers leave
++ *     their class, one by one.
++ *                               refills from W's cleared
++ *                                 parameters
++ *     Then O leaves the class.
++ *   see O not boosted
++ *   set running_stop
++ *                               unlock pi_lock
++ *                                                          take pi_lock, un=
+lock
++ *   join O and W
++ *   end the fillers
++ *
++ * sysrq-n changes the tasks in the order of the task list, with no chain
++ * walk. The fillers keep O boosted from cleared parameters for a few ms.
++ * O refills its runtime in that time. On a kernel with the bug, that
++ * refill loops forever with O's rq lock held. sysrq-n then waits forever
++ * for that lock. The case passes if every thread ends.
++ *
++ * Run the case only if sysrq_normalize passed. @normalized is its result.
++ */
++static int test_sysrq_running_owner(int normalized)
++{
++	int fd, err, i, started =3D 0, ret =3D KSFT_PASS;
++	pthread_t o, w, *fill =3D NULL;
++	cpu_set_t old, others;
++	pthread_mutexattr_t a;
++	pthread_attr_t fa;
++	uint64_t t;
++
++	if (!getenv("DEADLINE_TEST_SYSRQ")) {
++		ksft_print_msg("sysrq-n renices every real-time task: set DEADLINE_TEST_SY=
+SRQ=3D1\n");
++		return KSFT_SKIP;
++	}
++	if (normalized !=3D KSFT_PASS) {
++		ksft_print_msg("sysrq_normalize did not pass: sched_setattr() may block\n"=
+);
++		return KSFT_SKIP;
++	}
++	if (get_nprocs() < 2 || sched_getaffinity(0, sizeof(old), &old)) {
++		ksft_print_msg("needs 2 CPUs\n");
++		return KSFT_SKIP;
++	}
++	for (running_cpu =3D CPU_SETSIZE - 1; running_cpu >=3D 0; running_cpu--)
++		if (CPU_ISSET(running_cpu, &old))
++			break;
++	others =3D old;
++	CPU_CLR(running_cpu, &others);
++	if (!CPU_COUNT(&others)) {
++		ksft_print_msg("needs 2 CPUs\n");
++		return KSFT_SKIP;
++	}
++	fd =3D open("/proc/sysrq-trigger", O_WRONLY);
++	if (fd < 0) {
++		ksft_print_msg("/proc/sysrq-trigger: %s\n", strerror(errno));
++		return KSFT_SKIP;
++	}
++	err =3D pthread_mutexattr_init(&a);
++	if (!err) {
++		err =3D pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT);
++		if (!err)
++			err =3D pthread_mutex_init(&pi_lock, &a);
++		pthread_mutexattr_destroy(&a);
++	}
++	if (err) {
++		ksft_print_msg("no priority inheritance mutex: %s\n", strerror(err));
++		close(fd);
++		return KSFT_SKIP;
++	}
++	fill =3D calloc(FILLERS, sizeof(*fill));
++	if (!fill || pipe(filler_pipe)) {
++		ksft_print_msg("setup: %s\n", strerror(errno));
++		ret =3D KSFT_FAIL;
++		goto out_free;
++	}
++	if (sem_init(&owner_locked, 0, 0) || sem_init(&filler_ready, 0, 0) ||
++	    sem_init(&waiter_go, 0, 0)) {
++		ksft_print_msg("sem_init: %s\n", strerror(errno));
++		close(filler_pipe[1]);
++		ret =3D KSFT_FAIL;
++		goto out_pipe;
++	}
++	err =3D pthread_attr_init(&fa);
++	if (!err) {
++		err =3D pthread_attr_setstacksize(&fa, FILLER_STACK);
++		if (err)
++			pthread_attr_destroy(&fa);
++	}
++	if (err) {
++		ksft_print_msg("filler stack of %zu bytes: %s\n", (size_t)FILLER_STACK,
++			       strerror(err));
++		close(filler_pipe[1]);
++		ret =3D KSFT_FAIL;
++		goto out_sem;
++	}
++	running_stop =3D 0;
++	/* W, then the fillers, then O: the order of the task list */
++	if (pthread_create(&w, NULL, running_waiter, NULL)) {
++		ksft_print_msg("the waiter thread could not start\n");
++		ret =3D KSFT_FAIL;
++		goto out;
++	}
++	/*
++	 * Keep M and the fillers off O's CPU. W keeps every CPU: a deadline
++	 * task must be allowed on its whole root domain.
++	 */
++	if (sched_setaffinity(0, sizeof(others), &others)) {
++		ksft_print_msg("sched_setaffinity: %s\n", strerror(errno));
++		sem_post(&waiter_go);
++		ret =3D KSFT_FAIL;
++		goto join_w;
++	}
++	for (started =3D 0; started < FILLERS; started++) {
++		if (pthread_create(&fill[started], &fa, filler, NULL)) {
++			ksft_print_msg("filler %d could not start\n", started);
++			ret =3D KSFT_FAIL;
++			break;
++		}
++	}
++	for (i =3D 0; i < started; i++)
++		if (sem_wait_for(&filler_ready, 5000))
++			ret =3D KSFT_FAIL;
++	if (ret !=3D KSFT_PASS) {
++		sem_post(&waiter_go);
++		goto join_w;
++	}
++	if (pthread_create(&o, NULL, running_owner, NULL)) {
++		ksft_print_msg("the owner thread could not start\n");
++		sem_post(&waiter_go);
++		ret =3D KSFT_FAIL;
++		goto join_w;
++	}
++	if (sem_wait_for(&owner_locked, 5000)) {
++		ksft_print_msg("the owner never took the lock\n");
++		ret =3D KSFT_FAIL;
++	}
++	sem_post(&waiter_go);
++	t =3D now_ns();
++	while (ret =3D=3D KSFT_PASS && prio_of(owner_tid) !=3D DL_TASK_PRIO &&
++	       now_ns() - t < 200 * NSEC_PER_MSEC)
++		sleep_ns(NSEC_PER_MSEC);
++	if (ret =3D=3D KSFT_PASS && prio_of(owner_tid) !=3D DL_TASK_PRIO) {
++		ksft_print_msg("the waiter never boosted the owner\n");
++		ret =3D KSFT_FAIL;
++	}
++	if (ret =3D=3D KSFT_PASS) {
++		sleep_ns(20 * NSEC_PER_MSEC);
++		if (write(fd, "n", 1) !=3D 1) {
++			ksft_print_msg("sysrq-n: %s\n", strerror(errno));
++			ret =3D KSFT_SKIP;
++		} else if (prio_of(owner_tid) =3D=3D DL_TASK_PRIO) {
++			ksft_print_msg("the owner is still boosted after sysrq-n\n");
++			ret =3D KSFT_FAIL;
++		}
++	}
++	running_stop =3D 1;
++	if (join(o))
++		ret =3D KSFT_FAIL;	/* the owner said why */
++join_w:
++	if (join(w))
++		ret =3D KSFT_FAIL;	/* the waiter said why */
++out:
++	close(filler_pipe[1]);
++	for (i =3D 0; i < started; i++)
++		if (join(fill[i]))
++			ret =3D KSFT_FAIL;
++	sched_setaffinity(0, sizeof(old), &old);
++	pthread_attr_destroy(&fa);
++out_sem:
++	sem_destroy(&waiter_go);
++	sem_destroy(&filler_ready);
++	sem_destroy(&owner_locked);
++out_pipe:
++	close(filler_pipe[0]);
++out_free:
++	free(fill);
++	close(fd);
++	pthread_mutex_destroy(&pi_lock);
++	return ret;
++}
++
++static void report(const char *name, int ret)
++{
++	if (ret =3D=3D KSFT_PASS)
++		ksft_test_result_pass("%s\n", name);
++	else if (ret =3D=3D KSFT_SKIP)
++		ksft_test_result_skip("%s\n", name);
 +	else
-+		val &= ~PCF85053_REG_CLKO_CKE;
-+
-+	return regmap_write(pcf85053->regmap, PCF85053_REG_CLKO, val);
++		ksft_test_result_fail("%s\n", name);
 +}
 +
-+static int pcf85053_clkout_prepare(struct clk_hw *hw)
++int main(void)
 +{
-+	return pcf85053_clkout_control(hw, 1);
-+}
++	int ret;
 +
-+static void pcf85053_clkout_unprepare(struct clk_hw *hw)
-+{
-+	pcf85053_clkout_control(hw, 0);
-+}
-+
-+static int pcf85053_clkout_is_prepared(struct clk_hw *hw)
-+{
-+	struct pcf85053 *pcf85053 = clkout_hw_to_pcf85053(hw);
-+	unsigned int val = 0;
-+	int err;
-+
++	sh =3D mmap(NULL, sizeof(*sh), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANO=
+NYMOUS, -1, 0);
++	if (sh =3D=3D MAP_FAILED)
++		ksft_exit_fail_msg("mmap: %s\n", strerror(errno));
++	ksft_print_header();
++	ksft_set_plan(5);
 +	/*
-+	 * The clock framework treats the return value as a bool, so report
-+	 * "not prepared" on a read failure rather than a truthy errno.
++	 * Keep this order. On a kernel with the bugs, asleep_round_trip fills
++	 * the root domain, and sysrq_normalize blocks every later admission.
++	 * So sysrq_boosted_owner runs only if sysrq_normalize passed.
 +	 */
-+	err = regmap_read(pcf85053->regmap, PCF85053_REG_CLKO, &val);
-+	if (err)
-+		return 0;
-+
-+	return !!(val & PCF85053_REG_CLKO_CKE);
++	report("throttled_round_trip", test_throttled_round_trip());
++	report("asleep_round_trip", test_asleep_round_trip());
++	ret =3D test_sysrq_normalize();
++	report("sysrq_normalize", ret);
++	report("sysrq_boosted_owner", test_sysrq_boosted_owner(ret));
++	report("sysrq_running_owner", test_sysrq_running_owner(ret));
++	ksft_finished();
 +}
-+
-+static const struct clk_ops pcf85053_clkout_ops = {
-+	.prepare = pcf85053_clkout_prepare,
-+	.unprepare = pcf85053_clkout_unprepare,
-+	.is_prepared = pcf85053_clkout_is_prepared,
-+	.recalc_rate = pcf85053_clkout_recalc_rate,
-+	.determine_rate = pcf85053_clkout_determine_rate,
-+	.set_rate = pcf85053_clkout_set_rate,
-+};
-+
-+static int pcf85053_clkout_register_clk(struct pcf85053 *pcf85053)
-+{
-+	struct device *dev = pcf85053->rtc->dev.parent;
-+	struct device_node *node = dev->of_node;
-+	struct clk_init_data init = {};
-+	int err;
-+
-+	/*
-+	 * Only expose CLKOUT as a clock provider when the device tree opts in
-+	 * with #clock-cells; otherwise there is nothing to register.
-+	 */
-+	if (!node || !device_property_present(dev, "#clock-cells"))
-+		return 0;
-+
-+	init.name = "pcf85053-clkout";
-+	init.ops = &pcf85053_clkout_ops;
-+	init.flags = 0;
-+	init.parent_names = NULL;
-+	init.num_parents = 0;
-+	pcf85053->clkout_hw.init = &init;
-+
-+	/* optional override of the clockname */
-+	of_property_read_string(node, "clock-output-names", &init.name);
-+
-+	err = devm_clk_hw_register(dev, &pcf85053->clkout_hw);
-+	if (err)
-+		return err;
-+
-+	/* devres-managed so the provider is removed on unbind/probe failure. */
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
-+					   &pcf85053->clkout_hw);
-+}
-+#endif
-+
-+static const struct rtc_class_ops pcf85053_rtc_ops = {
-+	.read_time	= pcf85053_rtc_read_time,
-+	.set_time	= pcf85053_rtc_set_time,
-+	.read_alarm	= pcf85053_rtc_read_alarm,
-+	.set_alarm	= pcf85053_rtc_set_alarm,
-+	.alarm_irq_enable = pcf85053_irq_enable,
-+	.ioctl		= pcf85053_ioctl,
-+};
-+
-+static const struct pcf85053_config config_pcf85053 = {
-+	.regmap = {
-+		.reg_bits = 8,
-+		.val_bits = 8,
-+		.max_register = 0x1D,
-+	},
-+	.has_alarms = 1,
-+};
-+
-+static void pcf85053_disable_irq(void *data)
-+{
-+	struct i2c_client *client = data;
-+
-+	disable_irq(client->irq);
-+}
-+
-+static int pcf85053_probe(struct i2c_client *client)
-+{
-+	const struct pcf85053_config *config;
-+	struct device *dev = &client->dev;
-+	const char *iface = NULL;
-+	struct pcf85053 *pcf85053;
-+	int err;
-+
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
-+		return -ENODEV;
-+
-+	pcf85053 = devm_kzalloc(dev, sizeof(struct pcf85053),
-+				GFP_KERNEL);
-+	if (!pcf85053)
-+		return -ENOMEM;
-+
-+	config = i2c_get_match_data(client);
-+	if (!config)
-+		return -ENODEV;
-+
-+	pcf85053->regmap = devm_regmap_init_i2c(client, &config->regmap);
-+	if (IS_ERR(pcf85053->regmap))
-+		return PTR_ERR(pcf85053->regmap);
-+
-+	dev_set_drvdata(dev, pcf85053);
-+
-+	pcf85053->is_primary = true;
-+
-+	if (dev_fwnode(dev)) {
-+		err = device_property_read_string(dev, "nxp,interface", &iface);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "Failed to read nxp,interface\n");
-+
-+		if (!strcmp(iface, "secondary"))
-+			pcf85053->is_primary = false;
-+		else if (strcmp(iface, "primary"))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "Invalid value for nxp,interface: %s\n",
-+					     iface);
-+	}
-+
-+	/*
-+	 * Leave time-register write ownership with the secondary interface by
-+	 * default; set_time() claims it only while the primary updates the time.
-+	 */
-+	if (pcf85053->is_primary) {
-+		err = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+					 PCF85053_BIT_TWO, 0);
-+		if (err)
-+			return err;
-+	}
-+
-+	pcf85053->rtc = devm_rtc_allocate_device(dev);
-+	if (IS_ERR(pcf85053->rtc))
-+		return PTR_ERR(pcf85053->rtc);
-+
-+	/*
-+	 * The year register is 00-99 with (year % 4) leap-year logic, so map
-+	 * it to 2000-2099 to keep leap years correct.
-+	 */
-+	pcf85053->rtc->ops = &pcf85053_rtc_ops;
-+	pcf85053->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
-+	pcf85053->rtc->range_max = RTC_TIMESTAMP_END_2099;
-+	/*
-+	 * The alarm has second, minute and hour fields but no date, so it can
-+	 * only match within a 24-hour window. Bound the offset so the core
-+	 * rejects requests further out instead of silently arming an alarm
-+	 * within the next day.
-+	 */
-+	pcf85053->rtc->alarm_offset_max = 24 * 60 * 60;
-+	clear_bit(RTC_FEATURE_UPDATE_INTERRUPT, pcf85053->rtc->features);
-+	clear_bit(RTC_FEATURE_ALARM, pcf85053->rtc->features);
-+
-+	if (config->has_alarms && pcf85053->is_primary && client->irq > 0) {
-+		/*
-+		 * ALRT is shared by the alarm (AIE), oscillator-fail (OFIE) and
-+		 * RTC-clear (CIE) sources. This driver only services the alarm,
-+		 * so disable the other two; otherwise ALRT could stay asserted
-+		 * with AF=0 and the handler could not clear it.
-+		 */
-+		err = regmap_update_bits(pcf85053->regmap, PCF85053_REG_CTRL,
-+					 PCF85053_BIT_OFIE | PCF85053_BIT_CIE, 0);
-+		if (err)
-+			return err;
-+
-+		/*
-+		 * Keep the IRQ disabled until the RTC device is registered, so a
-+		 * pending alarm cannot be handled while the RTC core is still
-+		 * reading and arming the initial alarm.
-+		 */
-+		err = devm_request_threaded_irq(dev, client->irq,
-+						NULL, pcf85053_irq,
-+						IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+						"pcf85053", dev);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "unable to request IRQ %d\n",
-+					     client->irq);
-+
-+		set_bit(RTC_FEATURE_ALARM, pcf85053->rtc->features);
-+
-+		/*
-+		 * The I2C core already sets up wakeup and the wake IRQ when the
-+		 * firmware node has "wakeup-source"; doing it again would fail
-+		 * with -EEXIST.
-+		 */
-+		if (!device_can_wakeup(dev)) {
-+			err = devm_device_init_wakeup(dev);
-+			if (err)
-+				return dev_err_probe(dev, err,
-+						     "failed to initialize wakeup\n");
-+
-+			err = devm_pm_set_wake_irq(dev, client->irq);
-+			if (err)
-+				return dev_err_probe(dev, err,
-+						     "failed to set wake IRQ\n");
-+		}
-+	}
-+
-+#ifdef CONFIG_COMMON_CLK
-+	err = pcf85053_clkout_register_clk(pcf85053);
-+	if (err)
-+		return err;
-+#endif
-+
-+	err = devm_rtc_register_device(pcf85053->rtc);
-+	if (err)
-+		return err;
-+
-+	if (test_bit(RTC_FEATURE_ALARM, pcf85053->rtc->features)) {
-+		/*
-+		 * Register the disable action before enabling the IRQ, so the
-+		 * IRQ stays disabled if this fails. On unbind, devres runs it
-+		 * before the RTC device is unregistered.
-+		 */
-+		err = devm_add_action(dev, pcf85053_disable_irq, client);
-+		if (err)
-+			return err;
-+
-+		enable_irq(client->irq);
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct i2c_device_id pcf85053_id[] = {
-+	{ .name = "pcf85053", .driver_data = (kernel_ulong_t)&config_pcf85053 },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pcf85053_id);
-+
-+static const struct of_device_id pcf85053_of_match[] = {
-+	{ .compatible = "nxp,pcf85053", .data = &config_pcf85053 },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, pcf85053_of_match);
-+
-+static struct i2c_driver pcf85053_driver = {
-+	.driver		= {
-+		.name	= "rtc-pcf85053",
-+		.of_match_table = pcf85053_of_match,
-+	},
-+	.probe		= pcf85053_probe,
-+	.id_table	= pcf85053_id,
-+};
-+
-+module_i2c_driver(pcf85053_driver);
-+
-+MODULE_AUTHOR("Pankit Garg <pankit.garg@nxp.com>");
-+MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
-+MODULE_DESCRIPTION("NXP pcf85053 RTC driver");
-+MODULE_LICENSE("GPL");
--- 
-2.25.1
-
