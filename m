@@ -1,98 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605505;
-	b=Eaoatz8I2h8Zq7Sl/HR8AG6M+zEYNmERSNlM8UVowcbjOhvaeSQ3R3m9YaZ5FVvzR5eM
-	 jrKihmtcWZQaFgBZxNxIrJVwxpwsmi9Lnreh5D4z6AwUR5b1kzr6/Ue4K3b+moOzTuMVi
-	 XiWeaiIsPiPuIixTbECzl3mMritKeWY+pzwLf7tAJDOGfkY5YLmmdlyXeMIBU1PZKsCTi
-	 csne1oOMN10yDkfchtDZHGHixX1hFwuqrlRHgsHuIUzDmaeyv+o8EyEi+sCfwptwUysSx
-	 S/4SGF1ug5mSQE5Nx09fzLbpNn2DJXDmvAT6D2APYyt+1GsC7V8kDTzV493/Qg5oylg==
+	t=1796605534;
+	b=Txi6lKoFA579fo69QqI4hG6MwLxkZvoZgU+eJveXRn8ZphYtXR6YSi7Mpg/fw/DhJ3Sy
+	 DFaSAS4gGMDgbZ1k/snxVPVFcTEsny5mekdYA6AtL0tHEnGuR241XgokR9nhPfgoEa4B4
+	 pKPVADbOcXs+Wc2m9gI89SY9V54nk5SU90zTd7uQV+S1+/X9Kz/0DQLsykkLh8L95xMtq
+	 5ijGrTlbDeEU534FoMLLD54HQkStWUWqM9t759cmvazIw/Si2AZlPaLz/cuf1+q636NWV
+	 LbbEnM+TQAiF1KnvbTh6wcGmt9K4CD62VgCHCQoirORs95lxk5+CjzEMzCDc69//54A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605505;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ctcUJmOgpAzNrRbviqxhH2CcC76bQfQvmc+fDjLPQgQ=;
-	b=fRm02nFurd5qyyGHc/2c2aCon932O8E5xvK8nkiR90AEdMXh8UtL8omc96GtJzCutlCR
-	 feAb/EKrtEz0m31bkz8acb3+6dn29eKKu9iyTNtlYa9RCCm8dQhL0hrXaYX3b4AZqMwku
-	 hRxtqZ3tqFn6pLrg5ydd6fGj+HdoZ4LwJfK49d32v6DOAqtEwsEZefBO3nVNckgmRVe+O
-	 EIeXd7C6O5yoGp9Z6MzgGdaakg3Onr/lXim47tD7CA/60IAlPPJrHDeQZg00hd8guzMGV
-	 WLhrSh6QUYlXvP82efK1UwWe/ZvofgfBV+gDneuajWBbp/DKfo+60uXCOvPdJ/6H2xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605534;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k0Hu2vPhf0vgAJTk7iHi6GaPdr7rli4BSDVCo/xcZTk=;
+	b=3QLjDBPG4yvpmS0w/347PSjbjnHDU9KyrLB6JQY1dlXR8CWbjtkgbRPkuNLNiAJi63kM
+	 zMQ9FrUnq9DF7tj4S1q79v1SCuQLwRQejBolJwxWMKblygkbNtnZ3V6Oov9fa2nY2qSv8
+	 82R5WBjJzmtGv9oeNmDDJtY6mg0iGaZ28bAJh4CY1B8usTWEbCPElQrnR0t8XXc0LHAnN
+	 NiTn8f6UUvrwM7Gz5I9utp8PiDiMWZPrA/EYiZ7kE1uGYhT2ebu2zTI676U19821xJGFc
+	 PyPjzd3bAnrHB7w8bYBrLgACno6WieLQpcHN5x5c1ivp8nZpl7f2wiJO9ZxV4/isWHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mqUIZqxt;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="tNEDpo/M";
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F87606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F87606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A854606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:05:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A854606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mqUIZqxt
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so1725321b3a.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 17:05:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796605504; x=1797210304; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ctcUJmOgpAzNrRbviqxhH2CcC76bQfQvmc+fDjLPQgQ=;
-        b=mqUIZqxtDLCP3maOBwuh3GZyc0NfEIRd5avm+9+C/iZ/2QRSbSP+2OaJf8a/C/8Ya4
-         vZGHMVVix+/VPhwkFtiDqKwRFLVc6+GuNzwVbrtHVEbkDFbFzFyKAWTX0ktBMkznXhki
-         9hAAxaBjUJ7SXwU1MuWRlwBeUmaXCDgePMuGaQArDsrJgaMuS46AbEmN9pnNMD5OzDvd
-         ZR2MTOjiStS7BH+5JB+6SMDButXtY1flYL0NvdQDXsFAYTGaOwJ5tmjK5IXcDFA2TCoo
-         WEsaL5RIMgddsJ98l1DMIc9gDfsPvqj+j5SSLgVSGk9fBSJYzWbQxBqV9Sylx/cs+qMa
-         wk0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796605504; x=1797210304;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ctcUJmOgpAzNrRbviqxhH2CcC76bQfQvmc+fDjLPQgQ=;
-        b=oiNGXiktUxS1wPV36lFz5z38am6sImRNoh//YiGcowo6zpKw/1M/fICuHpVvFd0nvE
-         0dlqFiC99WWiZw8eIazK/NARxWuaVwfydVi39DzfWQVXBhb2/qG3Dza1NHKNffJjHfcl
-         QXcYrDuBLabiHGAZbtzc5C+FQ4dox/HdDP2AagYpJAdb/Snaqw8lunEkvTV72ixQnnzU
-         ZN9DQw1Z2L2DS51otjirjIDixLQFu3navwtO8QRbhA3A7miG6BcaZ1MY2azV7vhDtZIj
-         q4LzbT/MLGrHzoeGwLZ2TkDJrK7sQDQQbIygsQ8DRAtqdA+lM6fSkj5iLUawRINUdIvB
-         yGWg==
-X-Forwarded-Encrypted: i=1; AL+hErF/nkb4u98R6TTdHTT8DIVwQMQ0Tq/Gu2z6VOQkdZu9mGYs1HoFg2LSHERJcLgaTsp/sVXOZaMwLvPojc0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z92i/qPwKYBK2u7mUAgcpPnS1qsjvN7TCClSmt7byz30jouKzie
-	eTHp8ox763+qjlIO9YDztkC85BiY91TuxOZJiETjqWJe4tGk+vlAX4ko
-X-Gm-Gg: AZFdTZfnUCPozLf51oBogeE5o9LgMsNb8cU/YAvhb599BvUDGvUTmfVwTD1etIWR5lq
-	PLCBnQeVVOzktj5+xJfGXBN/kJEA+caFqMCf8bnS5csbdZB00wEv6yN6msmMy5DmoKhAD3jWBSp
-	Bed2ZwcumGDHif/It3o4tovtN3TgnvO+PQKU07YddQyli3nwLvf3KSsEVmwOAe/tsIgzqn8/Grk
-	kQBTNLJoaO7PCaEnPU1Mp9Xnz8t3Y4cU57UO9Drjf6Ny9V0pUr+knK8Skuveg4w+/v7WNRkeuyg
-	LNw2gE1ycoS9x8dKqdMjPpreXvtW76rC/3zWxh6GO4YQapwwfpVE9M/Jnp3BmpO/b79aQvdFFik
-	X0Hj96SDeMZBFslXYG9mC7a0oJ0b1Hdo/XAT1WAHPtab1wxyiKfQlme+KyityqIq49HWfoFiU7H
-	qWck3ADy60O6gYWJAkKpbjg7TIeY9NrO3rfuVojqKCsGhD2Jqydvs/zKYYNpecLsbfyt/PXJxVa
-	ifuYUvcEN8Ql3C1Hn+81qx8Dx2DgAB4A/ldVgV+RPNalD4aq54WIlr4Muaz6ZmiVoM425meZZ8i
-	cSLq0yRpkNBbN1xbjlrChR7AaA==
-X-Received: by 2002:a05:6a00:2907:b0:8b6:5a07:7761 with SMTP id d2e1a72fcca58-8dccdb96733mr8164158b3a.38.1796605504375;
-        Sun, 06 Dec 2026 17:05:04 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1a929f8cdsm678416b3a.14.2026.12.06.17.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:05:04 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:04:53 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
-	Inochi Amaoto <inochiama@gmail.com>
-Cc: Minas Harutyunyan <hminas@synopsys.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Felipe Balbi <balbi@ti.com>, Paul Zimmerman <paulz@synopsys.com>, 
-	Dinh Nguyen <dinguyen@opensource.altera.com>, "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
-Subject: Re: [PATCH v2 1/3] usb: dwc2: gadget: honor pullup requests in
- core_connect
-Message-ID: <axYFtYRjhCMj-9gi@inochi.infowork>
-References: <20261111055628.183891-1-inochiama@gmail.com>
- <20261111055628.183891-2-inochiama@gmail.com>
- <axMRKl7Cmflc4dmh@vbox>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tNEDpo/M
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796605525; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=k0Hu2vPhf0vgAJTk7iHi6GaPdr7rli4BSDVCo/xcZTk=;
+	b=tNEDpo/MxNVhe6VCY8kGlrVIXhgFgRxJNwnvA+JOAmL1rQERT8xKdNmxyZZ+zIrpE2+x5h3V1x7StH51U3R3+MGZSqyEl/BfzpmfCP+Aj+n6xuRTrOgePAsAYZTWQuDbYjih1uJ7KSB39YLr8UvlWZsn3kxa9SIFPlGJCe4EB1Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=42;SR=0;TI=SMTPD_---0XGMmlRm_1796605513;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGMmlRm_1796605513 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 09:05:23 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: Shivank Garg <shivankg@amd.com>
+Cc: david.laight.linux@gmail.com,
+	torvalds@linuxfoundation.org,
+	ying.huang@linux.alibaba.com,
+	Hrushikesh.Salunke@amd.com,
+	usama.arif@linux.dev,
+	ryan.roberts@arm.com,
+	david@kernel.org,
+	mhocko@suse.com,
+	pfalcato@suse.de,
+	tglx@kernel.org,
+	rientjes@google.com,
+	lance.yang@linux.dev,
+	peterz@infradead.org,
+	liam@infradead.org,
+	linux-kernel@vger.kernel.org,
+	catalin.marinas@arm.com,
+	bharata@amd.com,
+	tianruidong@linux.alibaba.com,
+	x86@kernel.org,
+	bp@alien8.de,
+	rppt@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	dev.jain@arm.com,
+	surenb@google.com,
+	nhuhuan@google.com,
+	will@kernel.org,
+	hpa@zytor.com,
+	mingo@redhat.com,
+	nico.pache@linux.dev,
+	baohua@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	ziy@nvidia.com,
+	vbabka@kernel.org,
+	tejavojjala@google.com,
+	ankur.a.arora@oracle.com,
+	linux-mm@kvack.org,
+	akpm@linux-foundation.org,
+	kas@kernel.org,
+	dave.hansen@linux.intel.com,
+	ljs@kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH v4 1/6] mm/highmem: introduce copy_mc_can_batch() and __copy_mc_pages()
+Date: Mon,  7 Dec 2026 09:05:11 +0800
+Message-ID: <20261207010511.4091411-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <d070009c356f7c7093555f1950efff19197285bb.camel@amd.com>
+References: <20261201-batpagecopy-v4-1-dd82a573e573@amd.com> <20261204034522.302814-1-jiangtianfeng@linux.alibaba.com> <d070009c356f7c7093555f1950efff19197285bb.camel@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,58 +100,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axMRKl7Cmflc4dmh@vbox>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 07:17:30PM +0000, Thinh Nguyen wrote:
-> On Wed, Nov 11, 2026, Inochi Amaoto wrote:
-> > The connector ID work initializes the peripheral controller and calls
-> > dwc2_hsotg_core_connect() even when no gadget driver has requested a
-> > connection. After a host-to-device role change, this clears SFTDISCON
-> > and lets the host enumerate an unconfigured gadget.
-> > 
-> > Check enabled in the connection helper. So the device will keep
-> > disconnect until the controller is ready
-> > 
-> > Fixes: 510ffaa48eac ("usb: dwc2: Initialize the USB core for peripheral mode")
-> 
-> Can we Cc stable?
-> 
-> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-> > ---
-> >  drivers/usb/dwc2/gadget.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-> > index 6c8a9f05fff0..5c8e85493289 100644
-> > --- a/drivers/usb/dwc2/gadget.c
-> > +++ b/drivers/usb/dwc2/gadget.c
-> > @@ -3664,7 +3664,8 @@ void dwc2_hsotg_core_disconnect(struct dwc2_hsotg *hsotg)
-> >  void dwc2_hsotg_core_connect(struct dwc2_hsotg *hsotg)
-> >  {
-> >  	/* remove the soft-disconnect and let's go */
-> > -	if (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD))
-> > +	if (hsotg->enabled &&
-> > +	    (!hsotg->role_sw || (dwc2_readl(hsotg, GOTGCTL) & GOTGCTL_BSESVLD)))
-> >  		dwc2_clear_bit(hsotg, DCTL, DCTL_SFTDISCON);
-> >  }
-> >  
-> > -- 
-> > 2.56.0
-> > 
-> > 
-> 
-> Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-> 
-> Thanks,
-> Thinh
+Hi Shivank,
 
-Hi Thinh,
+Thanks. Reusing __HAVE_ARCH_COPY_MC{_USER}_HIGHPAGE is cleaner than a
+new Kconfig symbol, and I am happy to go with your version.
 
-Thanks for your tag. Since I think this patch 1 is good to go, can I
-send this separately with Cc stable? Others I guess it needs a hard
-time to fix.
+Checked against the arm64 series:
 
-Regards,
-Inochi
+  https://lore.kernel.org/all/20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com/
+
+  - 6/9 "arm64: support copy_mc_[user]_highpage()" defines both
+    macros in arch/arm64/include/asm/page.h, under
+    #ifdef CONFIG_ARCH_HAS_COPY_MC. Nothing else in the tree defines
+    them, so x86-64 and ppc64 keep the fast path with no change, as
+    you said.
+
+  - The same 6/9 also adds the #ifndef __HAVE_ARCH_COPY_MC_HIGHPAGE
+    and #ifndef __HAVE_ARCH_COPY_MC_USER_HIGHPAGE guards around the
+    generic copy_mc_highpage() and copy_mc_user_highpage() in
+    include/linux/highmem.h, and it is the patch that selects
+    ARCH_HAS_COPY_MC on arm64. So the macro, the guards and the
+    Kconfig select arrive together; there is no window where arm64
+    has ARCH_HAS_COPY_MC but not the macros.
+
+  - With those guards in place there is no reverse gap either: an
+    architecture that provides its own copy_mc_highpage() has to
+    define __HAVE_ARCH_COPY_MC_HIGHPAGE, otherwise the generic static
+    inline and the arch version are both defined and the build
+    fails.
+
+  - include/linux/highmem.h reaches arch/arm64/include/asm/page.h
+    through linux/mm.h, so the macros are visible at the point where
+    copy_mc_can_batch() would live in the same header.
+
+One thing to be aware of: the test asks whether an arch helper
+exists, not whether it carries extra semantics, so an architecture
+whose copy_mc_highpage() is a plain raw-copy wrapper would lose the
+fast path unnecessarily. Conservative, and fine by me.
+
+The arm64 series still needs a respin on my side. That respin keeps
+the arch-specific per-page helpers, so copy_mc_can_batch() returns
+false on arm64.
+
+Thanks,
+Jiangtian
