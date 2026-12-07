@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666690;
-	b=iuNoppQEVFyXHm3Gjz3q00xJcrMIgPtdEW5JM1ajp+1Jh9+3qo4WUEzwOs6JTdoBtU3D
-	 xbBBV9KSFvRzwJmM2TNbL69yCGq4+qUmeNgEZM40285yg36yXBP2jsEuIX13G6v6dlQfZ
-	 vpq9gzHrWaft6y8CRBjhNGqEfmXPC8OCGL5cPqCf8oUe4gSkzOZ2BDOsrpvZDM9FeiRdn
-	 fzYTB9wyPzR1sapc1SFge7Fqtlb9IcBHExhccn5ln0ZnrtRmR3JjVxEtABGsg8vZCfaBW
-	 yShSshe2p21nHCee2l8UU3Ba36k2FA3zdts+wruYJ5CZrZ8zfDVqIUBACoannulWO+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666690;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nzDbamppzY/+CR2y49I3WBKz0e01x3iYyzFxE1n2qCM=;
-	b=tHi/aLQGrW5yWn27fpB35PVxTyFjmcIz3Rk+zNlqy2PLjYgdeQYdTQxItDdfh0F9cuf3
-	 PSH9GI5+j9u6Ib3I1uBTu/T3PowVDw0L6LOHar2BbdWZyLjjcWTBUmSiA9urhFRaTScL/
-	 PsKamwCLQY76CDgo92I5Idvm3bGHL6aseBzI4KFJee6GzshNeTlNXzRNk85REuKWrlnL9
-	 SrWaiwFSQWkEfjLc2agqy7xEYLt7/SZtl3TjAXqLrBbiZWhMY0aNJeadn80HfSO4+l8Qw
-	 XtPNEr2maCzx6oYwt0tBBrG8hKWzVsn3h2cPROyGg81xpTpxM7oD3dRcsAFuF1+1qPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4anUZES;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796666695;
+	b=19OV9VfPutkrq0r/OA7gKn5+QNfkiHtTq1bB8Xckou+U33vzeuhgUFw+aqdQNc0sOsjm
+	 4v3ghUA5BiR4TzN9yK7tbe38+Rrh5xfW9UFvwTkncwIKVH9gc6Sbs7Ku3OsVJkTxu5jFj
+	 qjMbkyaoNdErLRWZ+MGOWDfcsKrH/FQpUgbXUiC2lDglzgCNhj6DDyN5XH6jcQ5+VWnr2
+	 UG6ancNagUVFekvqfUwPGAr1/EjAGUvZ3ObnB8+Sxclp3JYv78ZvRhjN9SxwL/3WHCl1I
+	 nzqFjLuRQUV32ydT6yF9BF/1oO+FCWrAieMsAYhPf8H6yEQoGGGPP6epQ+HtbIBnItA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666695;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
+	b=SQbrDF20xsasxipxH4+2rderX/1PErbyHQL+WSC62pa314N31S+m2/Dj21JlBmMhfM9b
+	 KgQkIP/lI2rlKKhr5MClR+fSXH5AduGIrlx4zQqeIZLeh+D4o5LJcM+Oet7cadm7aZKia
+	 JIIMDF33ODFR59a86Ti6JieyWKqVIxBnt1aQOp8zXqqyq0Z2x3D2wlE9XVhB6c3YFrH2o
+	 3Zvq/xMrrpB0NCa+OYHEKMCGOfpjqvUawHA7wpoXtezzk6M+CC47xVSEwqCwx2UcG8GuS
+	 Vo5H/uEwh8qlTdvvrZq//5Jf5G8Dppu9nWlcBxmV2p7V4/dIYqyVpWOwAxoVbIyWL6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f10XA2Hv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA50C606A680;
-	Mon,  7 Dec 2026 18:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37EE606A68E;
+	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4anUZES
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0530F1F00936;
-	Mon,  7 Dec 2026 18:04:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f10XA2Hv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796666695;
+	b=H5XvMtOtcT+S8K7HUfilfj2i+mDoCNxzavzy9tlWTm+VquX3cCbKKJkV/phJv2rzJlMH
+	 w82t1m4DUReSd+gYXFkknG+KB+l5U6CZiv8ApcPnuGHqEgVgoa6vfCldECRe40kTqb4aU
+	 Q/jZYxMAjm9tWi77zAopLdSOC8iWz5B/We9yD7a9MQNLzpOpZPbLTVKs9R5TgPvb1dHAr
+	 g/hQGumGZDELfEsU9SRIL1R73Efdwz/cxUwfZSBVY6ApJec/zjAv4ws0qpz+j3e9eUDJS
+	 TUtyXvQb2PcUidGKLBBIOJ5563jERDlOmj/q5VV3Vzq7lwIbaBZtLZ6FZBJvnhjOWEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796666695;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
+	b=Z321TwkcgMswvL/gUk+zjZZbFhZTABAdlUdlmFudoRA2/v+gWC+O0l1zjIPZNNHn1T/S
+	 vhaq0YZ7tAooDviwndYHymN/E8aZ8znB/3YMYKltatoNLEvv5wwT1+U9Qloml5jX9rBhq
+	 OiciTVjCmcPRhOSRe8oXXYKpK/QaMfZHn1w0ferlrpCQsWSMC+t7DKmUGKf8/Gm7fhrkR
+	 HtZjbWaCyQROfnHkeJLjyniTNqHAbQaLKQewwL3zUG16W3dDDA4h72kOyLby8z2MmnPDl
+	 gLZZ6FsxP8gwKDA2uX67YIDuNui33MeEcR6H3spftXju2u3f9cucTxTYA/IDPHL/i9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D1BD1F00A17;
+	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666690;
-	bh=nzDbamppzY/+CR2y49I3WBKz0e01x3iYyzFxE1n2qCM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=l4anUZEScyW6EiOwpk0lHu21uVbOddOAIox9fCdwccxaav1nAW+onZFV3cBe96BdR
-	 O/hGKHk0PqS6OJ7vr35dIkw+lFFbxzZnxn+HXYl1+vezwQxPd12pYu2o+H/fD9meRr
-	 YKlG530VcXgJSHSQZ0MbEc9mfRYPtK4Bc9BLifrHUz8AQAaT83HfoGpRJffSVdkTjm
-	 EIL3QBsfzoT8397UwVQGlS1drzwSz7I8QHfXBRo4l2EtupQUhWla4TS3RkW1M/Y/5c
-	 WLHda8ckPIQcqpuxetzYYw62xdvTznGPkLCjTyyWTAeNHxKfmrb8aUzr4t9RuMjjcE
-	 tOfSz7CtOEKbA==
-Date: Mon, 7 Dec 2026 12:04:48 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/VGA: Serialize per-file resource counters and
- target publication
-Message-ID: <20261207180448.GA1342164@bhelgaas>
+	s=k20260515; t=1796666695;
+	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f10XA2HvlV1Qc7C0m69eRIZNbSOuFsIJmVYbZjkJ/Z885ixUeFAXw2KX1aoqnp6d/
+	 VJfatENlvca9M1KVIzHa6mGfIBQutT9qbHpfMix+QKVqoneLxPFv6mdcmE7uLedCgQ
+	 LoU5F/TJ7wDBcMiJnQ/RspJR72pQ849mCzVjQNSq4jowdH5cjHp82hz8fHq4MrpWOd
+	 k1abKrr13h4TBb78wUKSg0DrNcNpt1r8LAjQXcvFDsnmm/PKcYFF7FiW5WtY7SyUqz
+	 tf0XG4cz8zQIOPZA9Puns1T239NE0hxBy6N79UEPqdg0gBezbKb5Yj8NPo2a8b6t0F
+	 Vqdc2wAkFtZvg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 90EDB50E52;
+	Mon,  7 Dec 2026 18:04:54 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 07 Dec 2026 18:04:52 +0000
+Subject: [PATCH] arm64: dts: amlogic: meson-g12b-odroid-n2: use FAST_READ
+ for the SPI NOR
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,238 +83,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206161608.55780-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAEP1FmsC/x3MwQqDMAyA4VeRnA20mXS4VxkeoqYulyrJGELx3
+ Vc8fof/r+BiKg6vroLJT1330hD7DpYPl01Q12agQClSeOI8YCH0Q7Hshpn9iya84jgknjNFHpc
+ HtPowyXre5/d0XX88q58jaQAAAA==
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1433; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=SgvZJYRBt5btlzQS+F8nTAp3uClZhYdts9Q2y7VxPaA=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNliX121CjIqAnd3sggkMG47/u/qsRfXE8+9YpixK67ZW
+ TjFZT9/RykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZiI/StGhj7FbUWCx+W2rrzK
+ tfj0jf93Kj6eubbg5RPeDbbSbNqT+qMYGZYv7LJbaD7rtavWTtWw8PJd12/NsJm3u13tm3kh43L
+ PjSwA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 12:16:08AM +0800, Zhao Gongyi wrote:
-> Concurrent unlocks on the same file can both pass the zero check and
-> underflow a resource counter. On close, vga_arb_release() can then loop
-> over the inflated count with interrupts disabled. Syzkaller reported an
-> RCU stall in this loop:
-> 
->   __sanitizer_cov_trace_pc+0xc/0x70
->   vga_arb_release+0x1a2/0x330
-> 
-> Use priv->lock to serialize counter updates, including the zero checks
-> and decrements in unlock. Drop vga_user_lock after unlinking the file,
-> since final release has exclusive access to its counters.
-> 
-> Initialize the card slot and publish priv->target under the same lock
-> so slot initialization cannot race with counter updates. Keep the old
-> target if the card table is full. In unlock, read the target and find
-> its slot in the same critical section as the counter update. Take a
-> target snapshot under priv->lock for read, lock, trylock and decodes.
-> Keep the VGA arbiter calls outside the per-file lock.
-> 
-> Fixes: deb2d2ecd43d ("PCI/GPU: implement VGA arbitration on Linux")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+From: Igor Velkov <iav@iav.lv>
 
-Applied to pci/vga for v7.5, thank you!
+The MX25U6435F is rated for 104 MHz with FAST_READ (0Bh) but 50 MHz
+with READ (03h). The node asks for 104 MHz without m25p,fast-read, so
+the SPI NOR core reads with 03h above its rating: on ODROID-N2+ at
+111 MHz, 36 of 50 4 KiB blocks read back wrong.
 
-> ---
-> Changes in v2:
-> - Register the card slot under priv->lock before publishing the target.
-> - Use priv->lock for target snapshots and the unlock slot lookup.
-> 
-> v1: https://lore.kernel.org/r/20261205131649.84007-1-zhaogongyi@bytedance.com
-> v1 review: https://lore.kernel.org/r/sashiko-outbox-251576@kernel.org
-> 
-> Testing on fe6ff8d5d675: the RCU stall was observed in 4/4 baseline runs
-> and 0/4 runs with v2.
-> 
->  drivers/pci/vgaarb.c | 47 ++++++++++++++++++++++++++++++++++----------
->  1 file changed, 37 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-> index 3e58b2c05c8546cacc00ba8b881f625c195e0c83..b2beba560fe1a52cad1ce551037c2ebd12013212 100644
-> --- a/drivers/pci/vgaarb.c
-> +++ b/drivers/pci/vgaarb.c
-> @@ -1085,11 +1085,14 @@ static ssize_t vga_arb_read(struct file *file, char __user *buf,
->  	if (lbuf == NULL)
->  		return -ENOMEM;
->  
-> +	/* Snapshot the target before taking vga_lock. */
-> +	spin_lock_irqsave(&priv->lock, flags);
-> +	pdev = priv->target;
-> +	spin_unlock_irqrestore(&priv->lock, flags);
-> +
->  	/* Protect vga_list */
->  	spin_lock_irqsave(&vga_lock, flags);
->  
-> -	/* If we are targeting the default, use it */
-> -	pdev = priv->target;
->  	if (pdev == NULL || pdev == PCI_INVALID_CARD) {
->  		spin_unlock_irqrestore(&vga_lock, flags);
->  		len = sprintf(lbuf, "invalid");
-> @@ -1140,6 +1143,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  	struct vga_arb_private *priv = file->private_data;
->  	struct vga_arb_user_card *uc = NULL;
->  	struct pci_dev *pdev;
-> +	unsigned long flags;
->  
->  	unsigned int io_state;
->  
-> @@ -1172,8 +1176,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			goto done;
->  		}
->  
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		if (!pdev) {
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
-> @@ -1185,6 +1192,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  		}
->  
->  		/* Update the client's locks lists */
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		for (i = 0; i < MAX_USER_CARDS; i++) {
->  			if (priv->cards[i].pdev == pdev) {
->  				if (io_state & VGA_RSRC_LEGACY_IO)
-> @@ -1194,6 +1202,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  				break;
->  			}
->  		}
-> +		spin_unlock_irqrestore(&priv->lock, flags);
->  
->  		ret_val = count;
->  		goto done;
-> @@ -1219,8 +1228,10 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			  */
->  		}
->  
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		if (!pdev) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
-> @@ -1230,26 +1241,30 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  		}
->  
->  		if (!uc) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -EINVAL;
->  			goto done;
->  		}
->  
->  		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt == 0) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -EINVAL;
->  			goto done;
->  		}
->  
->  		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt == 0) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -EINVAL;
->  			goto done;
->  		}
->  
-> -		vga_put(pdev, io_state);
-> -
->  		if (io_state & VGA_RSRC_LEGACY_IO)
->  			uc->io_cnt--;
->  		if (io_state & VGA_RSRC_LEGACY_MEM)
->  			uc->mem_cnt--;
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		vga_put(pdev, io_state);
->  
->  		ret_val = count;
->  		goto done;
-> @@ -1270,14 +1285,18 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  		   }
->  		 */
->  
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		if (!pdev) {
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
->  
->  		if (vga_tryget(pdev, io_state)) {
->  			/* Update the client's locks lists... */
-> +			spin_lock_irqsave(&priv->lock, flags);
->  			for (i = 0; i < MAX_USER_CARDS; i++) {
->  				if (priv->cards[i].pdev == pdev) {
->  					if (io_state & VGA_RSRC_LEGACY_IO)
-> @@ -1287,6 +1306,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  					break;
->  				}
->  			}
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = count;
->  			goto done;
->  		} else {
-> @@ -1336,7 +1356,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			goto done;
->  		}
->  
-> -		priv->target = pdev;
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		for (i = 0; i < MAX_USER_CARDS; i++) {
->  			if (priv->cards[i].pdev == pdev)
->  				break;
-> @@ -1348,6 +1368,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			}
->  		}
->  		if (i == MAX_USER_CARDS) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			vgaarb_dbg(&pdev->dev, "maximum user cards (%d) number reached, ignoring this one!\n",
->  				MAX_USER_CARDS);
->  			pci_dev_put(pdev);
-> @@ -1355,6 +1376,8 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			ret_val =  -ENOMEM;
->  			goto done;
->  		}
-> +		priv->target = pdev;
-> +		spin_unlock_irqrestore(&priv->lock, flags);
->  
->  		ret_val = count;
->  		pci_dev_put(pdev);
-> @@ -1370,8 +1393,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			ret_val = -EPROTO;
->  			goto done;
->  		}
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		if (!pdev) {
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
-> @@ -1432,6 +1458,8 @@ static int vga_arb_release(struct inode *inode, struct file *file)
->  
->  	spin_lock_irqsave(&vga_user_lock, flags);
->  	list_del(&priv->list);
-> +	spin_unlock_irqrestore(&vga_user_lock, flags);
-> +
->  	for (i = 0; i < MAX_USER_CARDS; i++) {
->  		uc = &priv->cards[i];
->  		if (uc->pdev == NULL)
-> @@ -1443,7 +1471,6 @@ static int vga_arb_release(struct inode *inode, struct file *file)
->  		while (uc->mem_cnt--)
->  			vga_put(uc->pdev, VGA_RSRC_LEGACY_MEM);
->  	}
-> -	spin_unlock_irqrestore(&vga_user_lock, flags);
->  
->  	kfree(priv);
->  
-> 
-> base-commit: 85a0cf7926b9e6883cbc515b8b5f77090d3b1889
-> -- 
-> 2.39.5 (Apple Git-154)
+Set m25p,fast-read. 0Bh read 200 of 200 blocks correctly at both
+111 MHz and 74 MHz, the rate spifc picks once its divider rounds up.
+
+Fixes: a084eaf3096c ("arm64: dts: meson-g12b-odroid-n2: add SPIFC controller node")
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Tested with an overlay enabling spifc (eMMC at 4 bits, SW1 at SPI).
+Divider fix: e547ac8cabe6, spi for-7.5. 03h at 74 MHz also passed but
+exceeds its 50 MHz rating.
+---
+ arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+index edb7ed6b0ec0..ada12e5ae0c3 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+@@ -300,6 +300,7 @@ mx25u64: flash@0 {
+ 		compatible = "mxicy,mx25u6435f", "jedec,spi-nor";
+ 		reg = <0>;
+ 		spi-max-frequency = <104000000>;
++		m25p,fast-read;
+ 	};
+ };
+ 
+
+---
+base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+change-id: 20261207-b4-n2-spi-nor-fast-read-946abf21a9c3
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
