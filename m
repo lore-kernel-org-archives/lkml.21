@@ -1,95 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614652;
-	b=iUttKks2qB3NsB/gJ2g68Pvj5nAsvI9LpgUpzvcXtw6FrSgm1+IOivfgCdNDlP5e8Rvn
-	 hSViAqZ3SNq40HwDYKRxWIKUCwulrLSSedlIWWDVBuEdHUVxAnmM6fz2L4N3gSON3E4uZ
-	 Nb4n6fFOwSA6ei++uHLjglW03rkE3D0XWgjz/GihFHpOE+CeygTyeDF2iLvGTKV+2B88r
-	 /zxqLuA/Vo1bl5RSAMK8JOFRsIXJww//QOGjbjRuIZ2bF/TwK3yOPdL61AZ+zr5DoR/7n
-	 j2XMmFAxWSOw7nN5tlDhfDaUbW+IiQnVM2J1H3DT+obKKWFiFixlJc9OSuz+qaO38QQ==
+	t=1796614655;
+	b=ZzpUnhu76i0YvzRheBq1CvNOPnJK30jY9cArKk/AWNsIEab34gKMd5m2WOoBN+2cAuwe
+	 C0f8V5X9cGI3UEqw/Q7ThaPBYUxtZVkup2UPAVo2nRvO+aIUqj2O7RMdyJUgBvEBUY+Kj
+	 95y1vZIOBKM6gE6v0BTZjEpwNtCDYb//Kp6CrYMHU+oas94+d77CNRHC6ywGDDWayhwR0
+	 dDGAEq7B6pmOKz1NE1nmO32iIc+XDBheF6pwK9YS1IzTk3X2uVz7ER2kYzR0/E//fah1J
+	 hfAFFiOk81lQf8SeJeQtFP0o+orB2PhvjLEFQF/eDIUTdGI1Vi1fWhf0TbVfsKdWxhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614652;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=J/+sb9fHkoun+FR8h9Y7dhjQ+XB0iPSN+iZFwXs6S/Y=;
-	b=WNa6Lv8XaJTIf6K8FsZkkVOmIjhfSKA4Zy+Cy/6vf5elmr3Uyoa4+HUe54Tj6XspXDBS
-	 cilWmBWBOOqNFf8NbqeTcpwc7LjA4xNBRx6QD5tOTkknOWKAB0cAlzpiDAhzUEtt86tFz
-	 dy7N8TY6Xv2SpD3TztDm4xFqFY8A8IdIh4Qjo7BH6cDn/AqknWle7TFQAryfyJ9cU4oaq
-	 +L3SdL+uLsCAXDl8PRcpULAARLuzuOHzJnL10KiOcQojDMjxaXwlpy+ujV6YkEZcmgtHq
-	 qwQpywZm7ucYLwUMAXYlYhaNg0koFDs808I4SzE+HvIQAP5W0FP6dMr72LUYlf6mDWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614655;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=/1vThSOx4XLVrcC/4wu8y2K0OZKAC5918Fc2SLC/Lf4=;
+	b=tHM9RAk6xPY+bTcK2Ep3P+RNzSDI563BtX/Bl79t66BpCCM7+TTiZ/1nliOl91sSHY/h
+	 TlBitLniFvhyyAj6z/S0l5zI5kokUf8cJR3PqXdHvBf3oi8AVdUih+9Evd8DngPe8LFpW
+	 wPHqBqUMZRWj3gXgi8vuQMCwbn4/lBZJfte5NaiVsHpZZcCiCwOJoC7QqVqXCS9ioQEmB
+	 6LeZwKzUgKOC00GJjKjzKnIy0G2ccLYBeoNe6iddVS2xnQRpDZFV5UZgvzjVjhQS+haLY
+	 b41aSj8lDVhNRNARJEaAH91cpqxK+KEyH4mIwzSEXibQUEl2sSzh0WqvtjK8OwuNE+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JhcEuHLm;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom;
+	arc=none smtp.remote-ip=91.218.175.75
+Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B27A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B27A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1F8606A33A
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1F8606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JhcEuHLm
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so4114546eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:37:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796614651; x=1797219451; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=J/+sb9fHkoun+FR8h9Y7dhjQ+XB0iPSN+iZFwXs6S/Y=;
-        b=JhcEuHLmZM4NMTCNq9LEccxzuv/LZR6YzwNHjFLB8GqsIW0L4Qma0GA5SnxqWJLcBY
-         IsRDZn5fIjzMvmzPwlQBO41e9jdJwTebeSomfaoYL2607qA9yXwVbhDQbP07pvUFOz/V
-         959t3GVnuU71WdWvLm4nQSbaa6it0M1Qm1J0mNApTq2rOIwn79gIcveOi3aeIJFkJA7H
-         o2CH6N8urdBBfLRivyGa0oQQsSU1h2qPxQgVlUzyfjG5N4rfzfy16hKcISx0IsWLP2j+
-         +fWRqzGi3fUoupUvS+00JvTsWoCtWdabTbUne+HHbwLY/HMm6RYtjQcAmFRKJUyGznfB
-         /DKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796614651; x=1797219451;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J/+sb9fHkoun+FR8h9Y7dhjQ+XB0iPSN+iZFwXs6S/Y=;
-        b=O50J4W5f77s+3aU50giNfXoLplcO0MoRruGufFtLyx5xfUG+L4lwDPa++msPEDu2K/
-         fXhl4/uAY8Flb7VaPDkyMmSULUQZ3o2FVvJYUxMpTWYyEckCwmnEjm95O8o9uhYc49rz
-         sxPp9sXi3T3czvSNXK0t7yFOUSiT+xe3U9BsAtKd0jKuSQX8WHJY1UJ98GbVndELqQAO
-         fcXaN+WehRYrEHC13qA1pVycDCxlb93FBoGdpM8XjyjfG6xz17eoSRuINj85Qkg5Vuij
-         GKtd3QNxeHFBSiTfOF6MtZVrKEyv7lFQ+v2xGIU1eXru6o8MrI5lv2rpHMisuR7eHbkE
-         5NiA==
-X-Forwarded-Encrypted: i=1; AL+hErHa6SAIJ6NnfpFTtIPGvKFhgZngrLN19lGlDJ0B9suzA6lfrduvpuNFOMfLMVSkQ4ZhTfv/fu0m219s+DQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuEYdbR7sq/yn4/3ozHI+RYR7jRYc2X+e5H3Bc09CpzxqguLPc
-	C9zGcRF3WbSUZb2PBPAgsauvUbcxLBvlD3QER4PWa2oyZoK42F5HS6dMvYMOPyS/Bp4=
-X-Gm-Gg: AZFdTZd35gzNiJPqiz0mF9R+ns3pPAAGoRUoW+JrFOgArdytZT1ggDBKBTkiONNIWWo
-	/DOSN5hIXkT+JtrLOeukBsvFdC4/cIcB0cYW0cYVw1hF5NbulzZszo7MCaLAmWNxD+c7cobJg3G
-	0zaoZGIKvkoyHBPsxrMA17u6pbPbqwjEyS1XkzUD7bgrI8SNZ4k6O8j63o2mbPkCpUt/7FN5knH
-	Qd663J214sBpS3OX2v/F9Qt24Nbz4UsECNKecVw7/CILPIMz47hISS81yol3K/3C3qvLh2q9tA/
-	rTuYtMvw6DgVB/WmReFoAVPAuBpM/AzHOo0K5nJjLXhKKbxdf9QGbcEK3RN/hI8W97KDknx0qYZ
-	OkUatGVZ7tEjBM4Ts8kqmzT6534WjnLlGDsiv6DPD/h80mMA1zlWbzSeVT7muiGFsJBbJudcrCO
-	pk8OP9mmMhp5rjUqCuH06AYVHuo933pEO1lmcrFsfinBLI2czTZzVRUcV36aTfVKPSDzmLRF00D
-	UZQMy3qBMcr25APnTV1gNhrepp4Q1YJhwtoD+/jMa6RVwW0KqW8/OiVp9BvSTkZAL+4tJs+rBDT
-	PE+YP7y3bSt927VuEJ1KlU+WEl2vYRiqyuTlruIeT/d2E1ufeyuX7WTXWse4KJbMQ3iCD1XftWq
-	0h4VtAk8mAwQFYrYT7D0h9pXgBJBYSiw3MPUkDMTm0razTHDH
-X-Received: by 2002:a05:693c:8857:b0:386:aaac:7017 with SMTP id 5a478bee46e88-387521d5939mr9516715eec.26.1796614651513;
-        Sun, 06 Dec 2026 19:37:31 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm35246777eec.9.2026.12.06.19.37.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:37:31 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Norman Maurer <norman_maurer@apple.com>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261206042127.2023162-1-hang.zhengyang1010@gmail.com>
-References: <20261206042127.2023162-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH] io_uring/net: cap a non-bundle multishot recv at the
- remaining limit
-Message-Id: <179661465087.273376.9652218976777955574.b4-ty@b4>
-Date: Sun, 06 Dec 2026 20:37:30 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cyVYewom
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jyrOPPFKqgdisOESOzBX5+EAJzh/6abyITbkjzlexOQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796614652; v=1; x=1797219452;
+ b=cyVYewom2zT/pVxhyMOHz18403CLvWdTS2H79Xka+w1UkwuEKNBuU04o/IeYiYU/zFHiHdFH
+ uBDLMN2SVyp+94yXxfcA7fU6Xqv+bgfT5Dvbtyh/OXe9+bQ2PGNCuYiqeTFY9Hji0b8ZK0n5ekr
+ FW0bzH/k8lGmeGXtcp7LnmNE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9e84dbd0b18d7a20;
+	Mon, 07 Dec 2026 03:37:31 +0000
+X-Mizu-Trace-ID: 9e84dbd0b18d7a20
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,31 +56,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 07 Dec 2026 03:37:31 +0000
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: quoted-printable
+From: "Siratul Islam" <siratul.islam@linux.dev>
+Message-ID: <c47783d1a90f3a762b1a1cdb0b0a5c471096c326@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH 2/2] iio: proximity: Add driver for ST STHS34PF80
+To: "Jonathan Cameron" <jic23@kernel.org>
+Cc: "Donggeun Yoo" <donggeunyoo.kernel@gmail.com>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ "=?utf-8?B?TnVub1PDoQ==?=" <nuno.sa@analog.com>, "Andy Shevchenko"
+ <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261206221257.566c5d33@jic23-hlaptop>
+References: <20261203005055.26666-1-donggeunyoo.kernel@gmail.com>
+ <20261203005055.26666-3-donggeunyoo.kernel@gmail.com>
+ <3D4803A8-74A3-400C-BD19-5F8EC604CDE8@linux.dev>
+ <20261206221257.566c5d33@jic23-hlaptop>
+
+December 7, 2026 at 4:12 AM, "Jonathan Cameron" <jic23@kernel.org> wrote:
 
 
-On Sun, 06 Dec 2026 04:21:27 +0000, Hang Zhengyang wrote:
-> For IORING_OP_RECV with IORING_RECV_MULTISHOT, sqe->optlen limits the
-> total number of bytes the request receives. The bundle path caps each
-> receive at what is left of the limit. The non-bundle path receives up
-> to sqe->len bytes into the selected buffer, or up to the buffer size if
-> sqe->len is 0 or larger, so the last receive can go over the limit by
-> almost a whole buffer. With sqe->len 0, a limit of 100, 4096-byte
-> provided buffers and 8192 bytes queued, the request posts one 4096-byte
-> CQE.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] io_uring/net: cap a non-bundle multishot recv at the remaining limit
-      commit: b5d802b5bcca3350851e18b3c1a1442affee24e3
-
+>=20
+>=20On Mon, 7 Dec 2026 02:01:16 +0600
+> Siratul Islam <siratul.islam@linux.dev> wrote:
+>=20
+>=20>=20
+>=20> On Dec 3, 2026, at 6:50 AM, Donggeun Yoo <donggeunyoo.kernel@gmail.=
+com> wrote:
+> >=20=20
+...
+>=20>  Assisted-by: LLM
+> >  Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+> >  ---=20
+>=20>  ...
+> >  +
+> >  + ret =3D regmap_read(regmap, STHS34PF80_REG_WHO_AM_I, &whoami);
+> >  + if (ret)
+> >  + return dev_err_probe(dev, ret, "Failed to read WHO_AM_I\n");
+> >  +
+> >  + if (whoami !=3D STHS34PF80_WHO_AM_I_VAL)
+> >  + dev_info(dev, "Unknown WHO_AM_I: 0x%02x\n", whoami);=20
+>=20>  How about say here something more conventional like unknown "devic=
+e id"=20
+>=20>  instead of naming the register? Users would have to look into data=
+sheets=20
+>=20>  to know what's "WHO_AM_I".
+> >  This is also, I think, serious enough to at least deserve a "dev_war=
+n" instead of "dev_info"#
+> >=20
+>=20Nope. dev_info() is the most this should print. If we are hitting thi=
+s we
+> mostly assume that is down to a new part that is fully compatible (up
+> to the WHO_AM_I) and hence using a fallback compatible in DT.
+>=20
+>=20The print is just there in case that isn't the case.
+Ah that makes sense. Thanks for pointing it out!
+>=20
+>=20Thanks,
+>=20
+>=20Jonathan
+>=20
+>=20>=20
+>=20> +=20
+>=20>  ...
+> >  +
+> >  +MODULE_AUTHOR("Donggeun Yoo <donggeunyoo.kernel@gmail.com>");
+> >  +MODULE_DESCRIPTION("STMicroelectronics STHS34PF80 presence and moti=
+on sensor driver");
+> >  +MODULE_LICENSE("GPL");
+> >  --=20
+> >  2.53.0
+> >=20=20
+>=20>=20=20
+>=20>  Best regards,
+> >  Sirat
+> >
+>
 Best regards,
--- 
-Jens Axboe
-
-
-
+Sirat
