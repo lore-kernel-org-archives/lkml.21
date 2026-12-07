@@ -1,101 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796618275;
-	b=n0DDgFIoiTs6nlnmkTF8vhzXXnXNuJquufqi73MmJc/spMX16pk0Y9EoyGGEDBqyU3c3
-	 yMdVGkLavlEA+Jt/XvalQ2WhyQXnmQew4HxoZZ7+Cnk7q2I2oMvJxCUBrQHjMT2Vkac4a
-	 CGXqIFpe9T5agPoDCiYZG1dVfvkLmUgKYkwpOkhVmuy/RJyWKVFfWLOMStfIBSWFKhKCm
-	 pNwF3jRwSXgGoFAZdl90qdTuMO0XmmlQKUGlChkdT64IvYb0sUYthIZPcZdfHZ88iRpdS
-	 4KOf5Ipv0NMq3rdwNr6sr4h5yli2Zlb3zK6yt/J6oAMgLFka68+K+tzwiC/ZzQqpTzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618275;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RxwmzRKIgBGUKOCRQOsB20Evc+qLDJxkeMnyqDpHpds=;
-	b=2xWNFQUlht48LEb0PnB+S6um1sNpGnOhkrPwApkjr/jaJDruVgoYtfYv+xkoAuaEcOMk
-	 Q/ZxoRfSSmZI7xeww5Rs7wao0kLl/o6reXvBD254ov20x1zZMDGEewgUbzRcZkRO520tT
-	 hVFnKTY7QLvd+avachnAWTwI7YqN+dkNEnLEJDbdkleYo0iXbxqsdJSm2T+RyWJ+Lr5Ix
-	 AoxEvO/vBMBAwP9v/aek66lXsEVAt23zNa3IS+F+piqVdN1tRO/5camV47m3HWVYxRr00
-	 qBTr/YJpiyFokCHjNYUb5RHBmdq0S6hHbGvW20qfZpJ9QkBncJ+DhCxpbZMFE5At+5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eyjs3SmJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.45
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011045.outbound.protection.outlook.com [52.101.57.45])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796618457;
+	b=pKdjTA/MwSxh1jCFGiBEL/19hXM4I32AFTb/pFZAeML4kBOLi3f4cQHzvLEVlUaHagFr
+	 axANQQ39LSssJOO1mteq45K9tmT7tZyWHGSrxKqC8eTztf0Mh1LELuDBZEPZ/w7Knny+S
+	 EyeoM16GG8+BhEGH5XxOFrnjr6fCMwm9pPCxm4cQsbI7gVQdayzM2kyReeZKnE8e5B/pq
+	 mWRDmQVbwSLoI5NORrBmiSMXoZ22CDVNloNpoomrgHAtQciJ/bG9TX/PQNm70dGP+7nDc
+	 NfQTMuswMXtDFuIM/DE2JP1ROw3rDzSsPibTN+Bo/SowAzTyqzKg7NVb5a83P6n2S1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618457;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+VPAYwBR8A/Lfz76650+thyvd2caq400mT6UWTlmnqk=;
+	b=wmAaHyeQPg75et+q3jKPqPh+W1vybf18BLtQM8b1g4/aU4MDk5NGazHZJejOUlZ+02xh
+	 5+XZAhHYvYmLcw8r5k22p/DkzbY6nYwNCIDrq5eXTr3hlaUA3A2VY0lGZe4HYd5hxaT9F
+	 yz3sypQbps1m38SIZmA5dVfYn9P9liofMBO6KASi74edmRdx/n1LbH9V+t1WHX9/a1LbF
+	 ngcbUdvSvOHvhQbQ4t6d/UqxTE2B9+2h+lvkgVMoTk4oPRzsbXieKaUQTzzqQgWZiKsVd
+	 OSbD6V9DrcOl+hW1+jWHiU/2BFapun2G54V2IiSvf6n9a6yQxIwmkldtCLvkEgImzvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQZqza+T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46AE2606A321;
-	Mon,  7 Dec 2026 04:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46AE2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 903C4606A31D;
+	Mon,  7 Dec 2026 04:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eyjs3SmJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YHFNoYSBvcXiYmY7HYpNAqlXb+3Pa8zhreNESCJzZcU5joJs2eVI84D2I7J1pz8z7k1ToHFOgNFreUFQ11g3uCWkU/3vAqHhr3ILHJFf+PJuuIVpLya8xsxhuK9UlsU+VCFnEwpoOfTcSssPLntJiQGItBvw1V5fqTiHop84ESIvHNkibQoDzGRKR6IlMLZJroQ8LcSz6zTq1VzRzYGSvvOw1upSXSj1t9uRpZnuoYgCrEm0cxbYN6Gvy/NCJD+1FaLUDueVbygSge95XJemH7SDA7bQd9c8oY+NKPRBloy1m2m+I9tN0z6231AIqFl3P0sIYhfDwEXJY0HpJ1ynwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RxwmzRKIgBGUKOCRQOsB20Evc+qLDJxkeMnyqDpHpds=;
- b=Ht+xgzBIBVRwwsSK9FZ7JrmVmPgQITrXNxtwW3AJyMy50ZFXcq1Pyr3IETVVFmD2gqIgbXOQfLMW9z8fHpWlioO1a13HS9Ivf6pi37do7wKbxru9rg8WCJnnGv2KOHt+xD9rgpQ2mUsQsZeV6bSBlxLQXqhAdvxeFMWLBtcFCarKuzw8Jz3DhRCt3QFpSCBaK9z9T9dZS1Eti0p591wIjm9YR5ycpFiNhYW+VuGQFNcdpBkPhn4VPvgZFecCkJVhEgYwT623uuLG+s2lj3z/Fx8Au0jl7lI6P8b0r7uxw5Ezv2lro3FujyZwEfRazDJ6t6MW3JsXZil8Ib7zcfZsEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RxwmzRKIgBGUKOCRQOsB20Evc+qLDJxkeMnyqDpHpds=;
- b=eyjs3SmJ/oeXaYtvpO5/VajXwjtyxKFiK32QxEalgbT83y/mqtpyz3FDIIvoAXO2Y9slhBPJt/hIEfyd3vCCCJSOhP0YYG+PVH52cswgnZQEaPeIACs+Cww/9cH2BKWAUet3Mn33hPV3ipsf6fTM1+b414v21HoJgXDrrtVSsBJwYviuRpEs6th/8wR0FaGEJBXjKG/omqCnIH9AZEjPZNz/sK9qg1cVWq0wf2ur+RPqdjd17Aa6h+ATRNGkAR5++CPwaiv9adNW0mzgm0AnqrZNCkCh/+IRWfrj3lc3hGvL6+b/E4JEaGFNVTTmWMXJsk+pPukRrphiwsbAJkPing==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SJ1PR12MB6314.namprd12.prod.outlook.com (2603:10b6:a03:457::9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Mon, 7 Dec 2026 04:37:46 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 04:37:46 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:37:42 +0900
-Message-Id: <DNE80RJCBTWR.2JIED8FLXWGHZ@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Benno Lossin"
- <lossin@kernel.org>, "Gary Guo" <gary@garyguo.net>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 4/5] gpu: nova-core: gsp: cmdq: consume elements of
- unknown NVDM type
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
- <20261204-r000-followups-v1-4-17164ae87e31@nvidia.com>
-In-Reply-To: <20261204-r000-followups-v1-4-17164ae87e31@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0333.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:38e::19) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQZqza+T
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4FC041F0093B;
+	Mon,  7 Dec 2026 04:40:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796618457;
+	bh=+VPAYwBR8A/Lfz76650+thyvd2caq400mT6UWTlmnqk=;
+	h=From:To:Cc:Subject:Date;
+	b=oQZqza+THz34FfizrhxW6Jl0+8kwUA1n214DD0lUa/5Od8ctNl67WMD2b/XwKEMOE
+	 nwa6ae185VUj3yEbVJYcApI79MkLz0oY4aZdocnJ8gUZDQvvh2Xt9jY6QcZ6b6zsOO
+	 8GNteDKvzpHuQzl1eRMLGGyrSiLGu6v//judzw7sB8aw9h6YPdGsP+frJHS1vvu1A4
+	 k1wjK2ZPcSzTjPOAKgyliMALHavI3GRCju+tbS1PJRTbme2KqPCsp4B399C2nT7te5
+	 1TMeq5c+yuv4zPoo7M7y2G4oNGdC+P2H5VnSNlF7o/Um0O2dwRZ715ONwAeWUdlWVV
+	 R7JBPkvxZ4IBA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v11 00/29] runfd: Staged namespace execution
+Date: Mon,  7 Dec 2026 06:40:13 +0200
+Message-ID: <20261207044042.3902629-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,225 +130,626 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SJ1PR12MB6314:EE_
-X-MS-Office365-Filtering-Correlation-Id: f1ba4cc9-87fd-4be0-744d-08df541bd727
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|366016|23010399003|7416014|376014|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022113327099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|10067099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	OS8jrXCiod9hVZbAm3qKa7vgnknXKreBc7hoQTLPwAoACyVkBoJOugohvXens1mlp1En9XIuz89XEKNMmeTWr53hTol78sQlcrl2Uc58wEaltQnIWlQFvQI+y91QL0ud4KFfSsfz9uSG2ihwHXqdEolPCm69JGFcT1pZVpXJMbswjGQtH1HQKpquHQBiigjGRE7wend9B//maa6Ml5VMjaeT1/SALu6TAveBrCPXnO16VsuRiF6fKR4SpNaKjU4NQK7oQJZhuJOewN4z/bqMG3pHTJIPBsaxjCdoMo4O4M47EjxZsjbhLXIjbt8Wi5NlOqJpm+VDWrTO4alSv6SsF0ItHuu7G6qhZ9jsuYDDN+WE9/iPuMZZbK1Ctm5gjdBQMvcsOoylZ8+lftMs4tM0XBwjR+nzX5Mf8bF/tQ4xHfIt33akDI81f7Igfl13niPZyjCIFlyAsFlx8vB0dOratgA05JndkDgTolHfWUtq3mLg6r8/Mz4PWSeqtZaVDtO/uTXtrvLDH6qXuXCreA50mmCI8FGAZkcL62wjiSDIVcZTDXqskq56kXYUzGaJaAsAcqccUsxhgXoLrt78E9VBZFjGiiqcIciPfl4FruVx1qas+f/Fq4BrKHuMKsfZSlU7D6dEpWItGPiHBIfE639CJsTRtw82IkB86bW5ZRZLzQI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(366016)(23010399003)(7416014)(376014)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MHFFLzRwYjNBWjdvbFZRc3BlZHlOcUFMZ082b0RPRlV1anZnSDR4c01mZm8w?=
- =?utf-8?B?VmlpNkRvWW1jQlNsZlVLZVVDcDUvLytMbXU4WXNlcC9GYTVjR0M5ZHd1cnRu?=
- =?utf-8?B?d0J2UzB6QjVKS0Q2R0NKVkxvelcwVUVQdmNsL04rOHdtZXFZSThXcDRmc2lX?=
- =?utf-8?B?U003YWxjZWZ3cHdKQmRySnMwT2VXeDl2MHZRUW9sa3I5M3BnYzZ0S2tZd1Nn?=
- =?utf-8?B?T2NVc2hnclF4TnQrN21nMytkMERWcWsyMzFtcWRRVnA5VytVS2loZXFJR2x5?=
- =?utf-8?B?bll2L1g5V2pOalFOYlQwQ3pxT1I0VXBDQzU2aytiMFY5OTJzcytiUS9wRlU2?=
- =?utf-8?B?Y1N1YkFaSXdHTjVtTHJKc01OL2IxQkNpczJtUUJmcmJqNnpBM04rODBnR3VF?=
- =?utf-8?B?YzF4dmM5VmVqdmVIVUNPcXEzUVNCaFZXUVduU1JvZWc1RkJrRUloeXJiOHNa?=
- =?utf-8?B?RnJKSVptbmVJS2JOVzNNVmIzSDdRWE5ZK0dwTTMvY3VOdXA4ZGk4ZUZSQ0V1?=
- =?utf-8?B?WkJHNDF3K0paYm1BSUR0MHNta0s5cDQ5TnpmTFZYb2pUZmcxdjB4OHg4NHAz?=
- =?utf-8?B?Z0psMUdrb2xFWkFpMFpyV3RSdExmbVo2a3duNGZPc1dXMFhmUE5EUWxYbGYw?=
- =?utf-8?B?bUJMUUpuQldpNEFNZ0lONXpuNFB6cGRjeUZKb1dEbXpXcG54Q0NxdTdZdkky?=
- =?utf-8?B?SXM5bTRBb01EVWV3VFNSWnpEVSthYk42Mnd1aEIzakF6cXh6andRN0p0TGxU?=
- =?utf-8?B?QTJ0MDJnT2prb1RzdGtWcElEVDBOUnB3TVpoeHRKM1Z3TjZhMUtoUWgva3hF?=
- =?utf-8?B?NHhSWXlxQzBPa3BjRzVERGZaNDRaOHVoS3pQZklOVGJycG01WURhelRPMThD?=
- =?utf-8?B?dVlITzV4MTdqVm00VUNEd2tWaXBtWFNHYjZNWE1aOHNLZGs1RkFqb1hxbVJU?=
- =?utf-8?B?a24vRFBVRFgxeERtY3pTdCttMnc0eFBDSUFHRHB0N1pqeHY2TVJMOWxVNkdR?=
- =?utf-8?B?b013MHpocThMWkFkY2ZrTmlJNTBoMnJ1Y2hJYWdxYk96ZzRpNTQ3L1VoZTly?=
- =?utf-8?B?anB4ZUJ0bVdEc0QvRkZCejhnMGd4cGxQOFRnR1RiYnE0czBkaGhNQ1ZsN2lx?=
- =?utf-8?B?bEk3ZE12eEtuRzdxTjJaTWNUMXphQ3cxNjVkc0poalpBUGN1VnhQME9qNDdK?=
- =?utf-8?B?NndUZ1Z5VUJQL1NLZVBCYnRxOWpjVmdhMmk0L0RqS1BOV3FBVUJmSmlac2Yr?=
- =?utf-8?B?ZkJTZTN3TWhBc2tLODJKSDBIWGdGbktha01UV3U1WFpxbUdqdTRXcmRsZ0V1?=
- =?utf-8?B?UnNSRUg3Mk9vaXZmb0lVTTRsWUdqcnNTMHFJSGRadGVtN05jZ2RoUE1pamFw?=
- =?utf-8?B?UDJ2clY3TTN0aW5GV2QvakNkZW80SnZ4RWZnV2RoZDdheFNkY284T0NkcFJ5?=
- =?utf-8?B?R3A3elVOR2NOZlNjVGRseG9teTNyUDVYS3RFdjdEemk4ejB2SHpDS0doWUJj?=
- =?utf-8?B?M2NxbXRIM1RIVWVCUG9EMEZCdUoxYkdWVlY2Zy91Q3FObFBLeGxJMDQ1OWZ6?=
- =?utf-8?B?M3JrMTFDTVkycjNMalpONm16TkdGRG0wekc4ZXlpVmV6ZWFqUW5YSzR0OXoy?=
- =?utf-8?B?SVM3WktYbGwrWm9VVXhDUzFNR1piV3JQZzhsSGhIaytHR29DWDIycnpib2RK?=
- =?utf-8?B?TGsvM0pxemJzTUdyVWhmeGtSL1dpNmtrZldod1hwblg0SFFqVnN3WlNQWHky?=
- =?utf-8?B?QjdvRVpKZmFVM0doRkxlVlkrdHhZZGxsak11UUhMOUg4dWQzeG9YcEpyMmh5?=
- =?utf-8?B?ektyZ1RjRmJNdXA5WU9SNW05NFd1U2djMG1FMkRqQmZwNkQraFdlUkV0NzMz?=
- =?utf-8?B?ZGFJS2RwNC84RklyL3ZsL1o2RDl3OHJKQ1Bqa0NLeUdybHJXQWJQYjVPWXpZ?=
- =?utf-8?B?S1Q3bS9GRENSRnFMd2ViRk8yVHMyMjYrbW5CcWlDNmJOWk80YlkrNUlEMUtX?=
- =?utf-8?B?SzI0YlcyeGdoNEtMc01RL09SY3JORFA3Y3RUOGpHaVRUSlZjUExXYXczTWRp?=
- =?utf-8?B?TCtpWFZtZmNlZlh1VjRISVhzdmhnaHA4b2FHTEVobHdNZ1loNXk0TXpaOFlU?=
- =?utf-8?B?UTNvelBEWWllNnpDejhUejJaMHRNM2ZjdnAxQUM2UTIvcE5EaFRIWVA1c05L?=
- =?utf-8?B?d0NHbk1Wb3J5OGg0ZytQbENrakhYRTVlc1MzL1V6ZXFmWlYvK081YTJBZDEx?=
- =?utf-8?B?OWhmL1BNUmJqbUxPdndOVE13RTJpNGcxZTJuamhYUm4xNGtXblhwYkN6a2wx?=
- =?utf-8?B?ejRxRzgwMnhqS2xpV2E0a0JpRHBHVlo2RWpTZHJKaTdFSWxTWVBRNWJDOUJx?=
- =?utf-8?Q?OJjyxjplPjvM70hR3qAKJzAMXge+GVTnbkzm0tDkOwWdg?=
-X-MS-Exchange-AntiSpam-MessageData-1: QlPYuSIGQCI6qA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f1ba4cc9-87fd-4be0-744d-08df541bd727
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:37:46.3024
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XnH4BYQaR8uNZEt30kjUsD0WpRIZjAOyMy27R2vtfgBAGcJ/DjkhGNnr7q5y+wFvF8yTdTzaMTOspwdHW6Inkw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6314
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
-> An element whose framing is valid but whose NVDM type is neither RPC nor
-> GMC currently fails the receive with EIO and stays at the head of the
-> queue, which stalls it for good.
->
-> Its length is known, so log it and move past it instead, as OpenRM does.
->
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  Documentation/gpu/nova/core/interrupts.rst |  8 ++++----
->  drivers/gpu/nova-core/gsp/cmdq.rs          | 24 ++++++++++++------------
->  drivers/gpu/nova-core/gsp/fw.rs            |  5 +++++
->  3 files changed, 21 insertions(+), 16 deletions(-)
->
-> diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/g=
-pu/nova/core/interrupts.rst
-> index a155c0532cfc..bb3509f636a3 100644
-> --- a/Documentation/gpu/nova/core/interrupts.rst
-> +++ b/Documentation/gpu/nova/core/interrupts.rst
-> @@ -581,16 +581,16 @@ reply or an unsolicited event:
-> =20
->  GMC replies match on command ID and sequence number, and GMC events arri=
-ving
->  during a wait go to the caller's handler; unclaimed replies and unknown =
-command
-> -IDs are logged at warning level, and other GMC events are dropped.
-> +IDs are logged at warning level, and other GMC events are dropped. Eleme=
-nts of
-> +unsupported NVDM types are also logged at warning level and dropped.
-> =20
->  A command's reply must carry the RPC sequence number that nova-core wrot=
-e into
->  the command, as well as its function code to be considered a reply to th=
-at
->  command. An unsolicited event answers no command, so a caller awaiting o=
-ne
->  matches on the function code alone.
-> =20
-> -The read pointer advances past every valid element, whether it matched o=
-r was
-> -an event. An element that fails framing or message-header validation, or
-> -carries an unsupported NVDM type, stays at the queue head and every late=
-r
-> +The read pointer advances past every element that passes framing and
-> +message-header validation; otherwise it stays at the queue head and ever=
-y later
->  receive fails with ``EIO`` until the device is reset.
-> =20
->  The polling path and the IRQ thread both read the queue under the comman=
-d-queue
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gs=
-p/cmdq.rs
-> index f6bede6a77e7..f526558d4d59 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-> @@ -57,7 +57,10 @@
->          GSP_PAGE_SHIFT,
->          GSP_PAGE_SIZE, //
->      },
-> -    mctp::NvdmType,
-> +    mctp::{
-> +        NvdmHeader,
-> +        NvdmType, //
-> +    },
->      num, //
->  };
-> =20
-> @@ -432,6 +435,8 @@ enum GspParsedMessage<'a> {
->      Rpc(rpc::RpcMessage<'a>),
->      /// A [GMC message](gmc::GmcMessage).
->      Gmc(gmc::GmcMessage<'a>),
-> +    /// A message of a type that the queue does not use.
-> +    Other(NvdmHeader),
->  }
-> =20
->  impl GspParsedMessage<'_> {
-> @@ -440,6 +445,9 @@ fn log(&self, dev: &device::Device) {
->          match self {
->              GspParsedMessage::Rpc(rpc) =3D> rpc.log(dev),
->              GspParsedMessage::Gmc(gmc) =3D> gmc.log(dev),
-> +            GspParsedMessage::Other(nvdm_header) =3D> {
-> +                dev_warn!(dev, "GSP receive: ignoring {:?}\n", nvdm_head=
-er);
-> +            }
+OVERVIEW
+========
 
-Actually AFAICT openrm doesn't warn here, it just silently ignores. Here
-we have some un-ratelimited warning, plus the same for unknown GMC and
-RPC messages (see gmc.rs:log). It's expected that future FW versions can
-add new e.g. GMC message types, and the FW stability guarantees should
-mean that additive things like a new MCTP message type, or new GMC
-message kind should not be required to handle for things to still work.
+Earlier work, David Howells' container objects [1] and more recently
+Cells [9], models the container itself as a kernel object. This series
+looks at the same problem from the launch side: how one execution is
+prepared and started, and what is guaranteed while that happens. Both
+views have merit, and they may well end up complementing each other.
 
-So I am worried that this means we may end up doing a lot of logspam
-warnings when a newer FW adds some new message (both here, but also in
-the GmcMessage::log fn etc). For now I think it's ok but may be worth
-considering rate limiting, or dropping this to dbg, or something. WDYT?
+My own starting point was SGX, where it helps to separate preparing a
+payload from launching it. runfd applies the same idea to namespaces: it
+describes one run, from setup to the exit of its init, rather than the
+container as a whole.
 
-This is a preexisting issue so ok to do in a follow-up.
+runfd does not sit inside an existing subsystem. It only calls into
+namespaces, mounts and process creation, or is called back by them, so it
+leaves their design and policy decisions where they are.
 
->          }
->      }
->  }
-> @@ -645,9 +653,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<GspM=
-essage<'_>> {
->      /// # Errors
->      ///
->      /// - `ETIMEDOUT` if `timeout` has elapsed before any message become=
-s available.
-> -    /// - `EIO` if a message fails framing validation, or carries an NVD=
-M type that the queue does
-> -    ///   not use. In this case, the read pointer does not advance and t=
-he queue is stalled. This
-> -    ///   is a fatal error.
-> +    /// - `EIO` if a message fails framing validation. In this case, the=
- read pointer does not
-> +    ///   advance and the queue is stalled. This is a fatal error.
->      ///
->      /// If an error is returned, then `f` has not been called.
->      ///
-> @@ -669,14 +676,7 @@ fn consume_element<R>(
->              Ok(NvdmType::GmcApi) =3D> {
->                  GspParsedMessage::Gmc(gmc::GmcMessage::parse(self.dev, m=
-essage)?)
->              }
-> -            nvdm_type =3D> {
-> -                dev_err!(
-> -                    &self.dev,
-> -                    "GSP receive: unexpected NVDM type {:?}\n",
-> -                    nvdm_type
-> -                );
-> -                return Err(EIO);
-> -            }
-> +            _ =3D> GspParsedMessage::Other(message.header.nvdm_header())=
-,
->          };
-> =20
->          let res =3D f(message);
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index a576fc86708c..5fd8cff209df 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -665,6 +665,11 @@ pub(crate) fn element_count(&self) -> u32 {
->          self.mctp_payload_size.div_ceil(cv!(GSP_PAGE_SIZE))
->      }
-> =20
-> +    /// Returns the NVDM header of the message following this header.
-> +    pub(crate) fn nvdm_header(&self) -> NvdmHeader {
-> +        self.nvdm_header
-> +    }
-> +
+MOTIVATION
+==========
 
-If we add this, the below `nvdm_type` seems a little redundant since you
-can access through NvdmHeader, plus it's only used once.
+Setting up a container today means changing the state of a process that
+is already running inside the new namespaces. That makes the setup harder
+to reason about and to secure.
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+The primitives for namespaces, credentials, and mounts were designed to be
+invoked from inside the process being isolated, one step at a time.
+
+Container runtimes and sandboxes (runc, systemd-nspawn, bubblewrap, etc.)
+work around this with short-lived helper processes, which they coordinate
+over pipes or socket pairs.
+
+While a helper waits, the parent process performs the setup steps:
+
+1. Writes /proc/<pid>/uid_map and /proc/<pid>/gid_map.
+2. Clones the host's mount table, then tears it down again with
+   pivot_root(), and forks once more before PID 1 can call execve().
+
+   runc is a harder case, because the Go runtime is always multi-threaded.
+   That rules out calling unshare(CLONE_NEWUSER | CLONE_NEWNS) or
+   setns(CLONE_NEWUSER) directly from Go, so runc relies on a C
+   trampoline.
+
+In other words, the environment is assembled while the process that will
+run in it already exists, and the current syscall API offers no simple way
+to do it beforehand.
+
+This also complicates authenticated measurement: a measurement of one
+setup step does not describe the final environment.
+
+APPROACH
+========
+
+If the difficulty is that an isolated process has to set up its own
+environment from the inside while already running, one alternative is to
+invert the sequence: build the execution environment from the outside
+while it is still inert, and start a process only once setup is complete.
+
+Building on David Howells' earlier work [1], this series introduces runfd:
+an anonymous-inode control descriptor that splits namespace setup and
+process execution into distinct build and live phases. The kernel provides
+the launch mechanism for one container run, not a container model. OCI
+runtimes still decide what to run and how to configure it.
+
+Calling runfd() allocates a fresh user namespace together with a detached
+set of mount, PID, UTS, IPC, network, cgroup, and (where enabled) time
+namespaces. The mount namespace starts empty (CLONE_EMPTY_MNTNS) rather
+than cloning the caller's mount table, and no task exists inside any of the
+new namespaces during the build phase (RUNFD_NEW).
+
+Because the caller's own credentials, root directory, and thread group are
+never mutated during construction, even a multi-threaded runtime such as Go
+can drive the entire setup directly over file descriptors without helper
+processes or C trampolines. Rather than introducing a parallel namespace
+API, runfd plugs into existing descriptor-based syscalls for ID mapping,
+filesystem configuration, mount placement, process creation, waiting, and
+signaling.
+
+SOLUTION
+========
+
+The standalone primitives at the front of the series (patches 01-08) make
+both user namespaces and mount namespaces configurable via nsfs file
+descriptors without a paused child task. They do not depend on runfd and
+also work for mounting into a running container without entering it.
+Patches 09-13 prepare credentials, nsproxy and the LSM namespace hooks,
+and patches 14-29 tie everything together around the run lifecycle.
+
+The snippets below omit error handling. The run states, the rules and
+errors of each syscall for a run, and a complete runnable example are in
+Documentation/userspace-api/runfd.rst.
+
+1. Allocating namespaces and programming ID maps
+------------------------------------------------
+
+A manager begins by calling runfd(), which returns a close-on-exec
+control descriptor in RUNFD_NEW. RUNFD_AUTOKILL, the only creation flag,
+kills init on final close. While in this build phase, the manager can
+substitute existing cgroup, IPC, UTS, network, or time namespaces with
+RUNFD_SHARE_NSFD, or obtain nsfs descriptors for member namespaces with
+RUNFD_GET_NSFD.
+
+Instead of formatting text into /proc/<pid>/uid_map and gid_map while a
+helper blocks on a pipe, the NS_SET_IDMAP ioctl installs UID, GID, and
+project ID extents on the user namespace descriptor, validating all
+requested maps before installing any. The caller
+can request USERNS_SETGROUPS_ALLOWED when installing a GID map:
+
+    run_fd = runfd(RUNFD_AUTOKILL);
+    userns_fd = ioctl(run_fd, RUNFD_GET_NSFD, CLONE_NEWUSER);
+    mntns_fd  = ioctl(run_fd, RUNFD_GET_NSFD, CLONE_NEWNS);
+
+    struct userns_idmap_extent ext = {
+            .first = 0,
+            .lower_first = 1000,
+            .count = 1,
+    };
+    struct userns_idmap map = {
+            .nr_uid_extents = 1,
+            .nr_gid_extents = 1,
+            .uid_extents = (__u64)(uintptr_t)&ext,
+            .gid_extents = (__u64)(uintptr_t)&ext,
+    };
+
+    ioctl(userns_fd, NS_SET_IDMAP, &map);
+
+Parent ID ranges are authorized against the ioctl caller, allowing an
+unprivileged runtime to pass userns_fd over SCM_RIGHTS to a privileged
+mapping helper without keeping an embryonic child alive.
+
+2. Assembling the mount tree without pivot_root()
+-------------------------------------------------
+
+With ID mappings in place, superblocks can be instantiated directly inside
+the run's user, network, PID (proc), and IPC (mqueue) namespaces by
+binding a mount-API context via FSCONFIG_SET_RUNFD before any parameters.
+Filesystems opt into unprivileged delegation with FS_RUNFD_MOUNT (tmpfs,
+ramfs, devpts, proc, and mqueue) or FS_USERNS_DELEGATABLE.
+
+To populate the empty mount namespace without entering it, move_mount()
+learns two flags: MOVE_MOUNT_T_MNTNS resolves to_dfd as a mount namespace
+descriptor (attaching "/" onto its nullfs root once, and resolving
+relative paths beneath that root thereafter), and MOVE_MOUNT_CLONE
+recursively bind-clones a source tree without requiring OPEN_TREE_CLONE or
+CAP_SYS_ADMIN in the caller's mount namespace. CAP_SYS_ADMIN is checked
+in the target mount namespace's owning user namespace:
+
+    fs_fd = fsopen("tmpfs", FSOPEN_CLOEXEC);
+    fsconfig(fs_fd, FSCONFIG_SET_RUNFD, NULL, NULL, run_fd);
+    fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
+    root_fd = fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
+
+    mkdirat(root_fd, "usr", 0755);
+    move_mount(root_fd, "", mntns_fd, "/",
+               MOVE_MOUNT_F_EMPTY_PATH | MOVE_MOUNT_T_MNTNS);
+    move_mount(AT_FDCWD, "/usr", mntns_fd, "usr",
+               MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE);
+
+Mounts crossing user namespace boundaries are locked with MNT_LOCKED, and
+AppArmor mediates MOVE_MOUNT_CLONE as MS_BIND | MS_REC. The same
+MOVE_MOUNT_T_MNTNS path remains available after boot for live mount
+hotplug, which workloads can observe via fanotify(FAN_MNT_ATTACH) and
+statmount().
+
+3. Spawning PID 1 and supervising the lifecycle
+-----------------------------------------------
+
+Once "/" has been installed, clone3() with CLONE_INTO_RUNFD spawns the
+first child directly into the configured environment as PID 1,
+transitioning the descriptor from RUNFD_NEW through RUNFD_STARTING to
+RUNFD_RUNNING; a failed first fork restores RUNFD_NEW. clone3() is kept
+because it creates PID 1 directly in the prepared namespaces and root,
+without adding a separate task configuration and start API:
+
+    struct clone_args args = {
+            .flags = CLONE_INTO_RUNFD,
+            .exit_signal = SIGCHLD,
+            .runfd = run_fd,
+    };
+
+    pid = clone3(&args, sizeof(args));
+    if (pid == 0)
+            execve("/sbin/init", argv, envp);
+
+    waitid(P_RUNFD, run_fd, &info, WEXITED);
+    waitpid(pid, &status, 0);
+
+Subsequent CLONE_INTO_RUNFD calls join the running PID namespace directly
+for management or diagnostic sessions. To prevent half-transitioned task
+state, the only companion flags accepted are CLONE_VFORK, CLONE_PIDFD,
+CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP, CLONE_CLEAR_SIGHAND,
+CLONE_INTO_CGROUP and CLONE_NNP; when the caller originates outside the
+target user namespace, exec_state->user_ns stays anchored in that outer
+namespace with dumpability reset to suid_dumpable until execve(), blocking
+member tasks from tracing the child or reading /proc/<pid>/{exe,mem,fd}.
+
+At runtime, pidfd_send_signal() checks each member thread group separately,
+so success can mean partial delivery. poll() reports EPOLLHUP once PID 1
+exits and the PID namespace is reaped (RUNFD_DEAD), and waitid(P_RUNFD)
+reads init's exit status without consuming it, so the parent still reaps
+init. Parents outside the run must reap later children without first
+waiting for teardown, or use CLONE_AUTOREAP for them.
+
+LSM mediation uses runfd_alloc and runfd_clone, both available as
+sleepable BPF LSM hooks. The common namespace_use hook covers sharing and
+entry for namespaces the caller has not joined, including Landlock
+restrictions. Signal delivery uses the existing task_kill hook for each
+recipient.
+
+RETROFITTING AN EXISTING RUNTIME
+================================
+
+I used Debian VMs for testing as it is interesting to see the behaviour
+in a stock Linux distribution.
+
+An existing namespace manager already knows which IDs to map, where to put
+mounts, and what to execute. runfd changes only how it does the setup: the
+manager prepares one run from the outside, then starts PID 1. A new
+runtime is an option, not a prerequisite.
+
+I tested the same rootless bubblewrap binary [3] in two x86-64 QEMU/KVM
+guests, as UID/GID 1000 with no effective capabilities. On a runfd kernel
+and on a stock kernel without runfd, it mounted procfs and ran the same
+shell command successfully:
+
+    bwrap --unshare-user --unshare-pid --ro-bind /bin /bin \
+        --ro-bind /lib /lib --ro-bind /lib64 /lib64 --proc /proc \
+        /bin/sh -ec 'test -r /proc/self/status; echo bubblewrap-guest'
+
+On runfd, bubblewrap assembled the mount tree from the outside with
+fsopen(), FSCONFIG_SET_RUNFD, fsmount() and MOVE_MOUNT_T_MNTNS. The trace
+shows no uid_map, setgroups or gid_map opens and no namespace setup child:
+one clone3(CLONE_INTO_RUNFD) creates bubblewrap's PID 1, then one fork
+runs the payload. This port still holds PID 1 behind a socket until the
+remaining mount operations finish. On stock, the runfd probe returned
+ENOSYS; one namespace setup child opened uid_map, setgroups and gid_map,
+issued legacy mount calls and pivoted twice, then forked the payload. The
+total child count was the same for this workload; what changed was where
+setup ran. This is a setup-path comparison, not a latency claim.
+
+RELATION TO CELLS
+=================
+
+Cells [9] proposes a container as one kernel object. runfd is smaller in
+scope: a managed clone3() for one execution, with an allowlist of
+namespaces shared with the host. I built a proof of concept on the Cells
+patches up to PIDFD_EMPTY [10]. PIDNS_EMPTY alone only places a process in
+a PID namespace; it still needs a call that creates the process, joins the
+rest of the run and starts it on the prepared root. Either clone3() is
+extended or a new kind of object is added.
+
+The two need not compete. A primitive like runfd covers existing runtimes
+that already use namespaces, and a container object like Cells could build
+on it for software written for new capabilities.
+
+EARLIER VFS REVIEW
+==================
+
+Al Viro noted that an empty mount namespace breaks assumptions about never
+reaching its absolute root [7]. This series uses mainline's nullfs-rooted
+CLONE_EMPTY_MNTNS. The special destination "/" is covered once; later paths
+are resolved relative to the live root with LOOKUP_IN_ROOT. That lookup is
+not performed under namespace_lock(). The attach path takes the mountpoint
+and namespace locks, rechecks that the destination is in the target mount
+namespace and rejects aliases of its root.
+
+Viro also asked how cross-namespace mounting fits attach_recursive_mnt()
+and its security rules [8]. The operation checks CAP_SYS_ADMIN in the user
+namespace owning the target mount namespace, applies mount_too_revealing()
+to foreign mounts, checks nsfs loops against the destination, and passes
+flags to security_move_mount(). AppArmor treats MOVE_MOUNT_CLONE as a
+recursive bind. attach_recursive_mnt() runs under namespace_lock(), takes
+mount_lock for the commit, and locks foreign copies there, including
+MNT_LOCKED on a foreign root when it has no expiry-list entry. This is
+separate from the path lookup and its confinement.
+
+RESOURCES
+=========
+
+[1] https://lwn.net/Articles/780364/
+[2] https://github.com/jarkkojs/systemd/tree/main
+[3] https://github.com/jarkkojs/bubblewrap/tree/main
+[4] https://github.com/jarkkojs/podman/tree/main
+[5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/
+[6] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+[7] https://lore.kernel.org/all/20190217001152.GR2217@ZenIV.linux.org.uk/
+[8] https://lore.kernel.org/all/20190217001440.GS2217@ZenIV.linux.org.uk/
+[9] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
+[10] https://lore.kernel.org/all/axYge9SX8wyIr1Bn@kernel.org/
+
+CHANGES
+=======
+
+v11:
+- Rename CLONE_INTO_RUN, FSCONFIG_SET_RUN and FS_RUN_MOUNT to
+  CLONE_INTO_RUNFD, FSCONFIG_SET_RUNFD and FS_RUNFD_MOUNT, rename the
+  RUNFD_INIT and RUNFD_FORKING states to RUNFD_NEW and RUNFD_STARTING, and
+  replace ->set_run() with the fs_context ->set_ns() operation.
+- Replace the run sharing, entry and signal LSM hooks with the common
+  namespace_use hook and per-recipient task_kill, keep runfd_alloc and
+  runfd_clone, drop the unused per-run security blob, convert Landlock to
+  namespace_use, and call namespace_free without a security blob.
+- Check only the caller's capability in NS_SET_IDMAP and validate all
+  requested maps before installing any (bpf-ci).
+- Restore mainline procfs gid= handling on mount and remount, take the
+  devpts ptmx owner from the mount's user namespace, and explain the mqueue
+  reconfigure change in its changelog (bpf-ci).
+- Share the PID namespace teardown check in pidns_is_adding(), recheck
+  after PID allocation in fork, and walk ancestors only when crossing a PID
+  namespace boundary (bpf-ci).
+- Simplify the pidfd_send_signal() error tally, take the lock in
+  mnt_already_visible(), drop AppArmor PATH_TARGET_MNTNS, add
+  mnt_ns_get_root() kernel-doc, stop holding the run fd across
+  waitid(P_RUNFD), and drop a stray BPF include (bpf-ci).
+- Move non-runfd material out of runfd.rst; document when a run-bound
+  mount can be attached, fsconfig phase errors, partial signal delivery
+  and the reaping rules, and add a runnable example to the userspace API
+  manual.
+- Fix changelogs that claimed no functional change or used old ioctl names
+  (bpf-ci).
+
+v10:
+- Reduced to *SINGLE* new syscall.
+- Rename nsexec_open() to runfd() and update the related interface names.
+- Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+  namespace descriptor.
+- Drop the in-tree nsexec selftests and package the standalone ucells
+  runner in the Buildroot runfd image.
+- Include the runfd kernel-doc in the userspace API manual and register
+  the ioctl range in a separate patch.
+
+v9:
+- The main theme is the refactorization of userland_open() into nsexec()
+  and rewriting the cover letter to be focused on execution rather than
+  data structures, as latter should be only consequence of the former.
+- Rewrite the kselftest as a seed-replayable model-based fuzzer.
+- Rename userland to nsexec across syscalls, ioctls, clone3(), waitid(),
+  fsconfig(), LSM hooks, documentation, selftests, and MAINTAINERS.
+- Rename USERLAND_KILL_ON_CLOSE to NSEXEC_AUTOKILL and drop
+  USERLAND_CLOEXEC in favor of unconditional O_CLOEXEC on nsexec_open().
+- Recheck CAP_SYS_ADMIN on fc->user_ns after ->set_nsexec(), gate
+  FSCONFIG_SET_NSEXEC on CONFIG_NSEXEC, preserve proc and mqueue
+  namespaces on FS_CONTEXT_FOR_RECONFIGURE, and validate proc gid= against
+  fc->user_ns via fsparam_gid().
+- NOTE: Despite the patch set size grows, the feature size does not,
+  which is about 2400 lines added and 260 removed. This patch set is
+  dominated by the Python test suite (for a good reason).
+
+v8:
+- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
+  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
+  namespace restrictions on userland entry and sharing (Sashiko).
+- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
+  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
+  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
+  exec_state->user_ns originates outside the target user namespace
+  (Sashiko, Askar Safin).
+- Fix sys_userns_set_idmap() kernel-doc range syntax and document
+  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
+  (Sashiko, Askar Safin).
+- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
+  isolate /tmp mount propagation when running as root, and derive the
+  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
+
+v7:
+- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
+  across bootstrap retries, defer fsmount() may_mount() on
+  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
+- Move userland.rst prose into modular kernel-doc comments, document
+  ->set_userland() in mount_api.rst, and harden selftests/userland for
+  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
+
+v6:
+- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
+  with waitid(P_USERLAND) and pidfd_send_signal(), and add
+  USERLAND_SHARE_NSFD plus security_userland_share().
+- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
+  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
+  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
+
+v5:
+- Split standalone fd-based user and mount namespace setup ahead of core
+  control object patches, and add userns_set_idmap() (Andy Lutomirski)
+  plus MOVE_MOUNT_CLONE.
+
+v4:
+- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
+  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
+  Python (Sashiko).
+
+v3:
+- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
+  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
+  configuration (Andy Lutomirski, Sashiko).
+
+v2:
+- Rely on user_namespace ownership for setns() isolation and replace
+  rootns_enter() with clone3() entry (Andy Lutomirski).
+
+VERSIONS
+========
+
+v10: https://lore.kernel.org/linux-fsdevel/20261205032633.1702772-1-jarkko@kernel.org/
+v9: https://lore.kernel.org/linux-fsdevel/20261201031002.593830-1-jarkko@kernel.org/
+v8: https://lore.kernel.org/linux-fsdevel/20261128235808.2369970-1-jarkko@kernel.org/
+v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
+v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
+v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
+v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
+v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
+v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
+v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
+
+Cc: bpf@vger.kernel.org
+Cc: containers@lists.linux.dev
+Cc: linux-api@vger.kernel.org
+Cc: linux-arch@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Aleksa Sarai <aleksa@amutable.com>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ben Segall <bsegall@google.com>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
+Cc: "Günther Noack" <gnoack@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jeff Layton <jlayton@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Lennart Poettering <lennart@poettering.net>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Matt Bobrowski <matt@bobrowski.net>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: "Mickaël Salaün" <mic@digikod.net>
+Cc: Mickaël Salaün <mic@digikod.net>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Neal Gompa <neal@gompa.dev>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Serge Hallyn <sergeh@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Song Liu <song@kernel.org>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yonghong Song <yonghong.song@linux.dev>
+Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+
+Jarkko Sakkinen (29):
+  userns: Factor out idmap validation and commit helpers
+  userns: Add NS_SET_IDMAP ioctl
+  mount: Add mnt_ns_get_root()
+  mount: Enforce mount_too_revealing() for foreign mntns
+  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+  security: Pass flags to security_move_mount()
+  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
+  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+  userns: Factor out install_user_ns_cred()
+  nsproxy: Expose create_new_namespaces()
+  security: Add namespace_use hook
+  landlock: Use the common namespace use hook
+  security: Call namespace_free hook without a security blob
+  runfd: Add core infrastructure
+  runfd: Track init lifecycle via copy_process() and pid_namespace
+  runfd: Add runfd() system call
+  runfd: Add RUNFD_GET_NSFD ioctl
+  runfd: Add RUNFD_SHARE_NSFD ioctl
+  exit: Support P_RUNFD in waitid()
+  signal: Support run fds in pidfd_send_signal()
+  fork: Support CLONE_INTO_RUNFD in clone3()
+  fs: Support FSCONFIG_SET_RUNFD in fsconfig()
+  proc: Implement ->set_ns() fs_context operation
+  ipc/mqueue: Implement ->set_ns() fs_context operation
+  security: Mediate run creation and entry
+  arch: Wire up runfd() system call
+  ioctl: Register the runfd ioctl range
+  docs: Include runfd kernel-doc in the userspace API manual
+  MAINTAINERS: Add entry for RUNFD
+
+ Documentation/filesystems/mount_api.rst       |  34 +-
+ Documentation/userspace-api/index.rst         |   1 +
+ .../userspace-api/ioctl/ioctl-number.rst      |   1 +
+ Documentation/userspace-api/runfd-example.c   | 128 +++
+ Documentation/userspace-api/runfd.rst         | 336 +++++++
+ MAINTAINERS                                   |  10 +
+ arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
+ arch/arm/tools/syscall.tbl                    |   1 +
+ arch/arm64/tools/syscall_32.tbl               |   1 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
+ arch/s390/kernel/syscalls/syscall.tbl         |   1 +
+ arch/sh/kernel/syscalls/syscall.tbl           |   1 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
+ fs/devpts/inode.c                             |  22 +-
+ fs/filesystems.c                              |  15 +
+ fs/fs_context.c                               |  21 +-
+ fs/fsopen.c                                   | 125 ++-
+ fs/internal.h                                 |   7 +-
+ fs/namespace.c                                | 391 ++++++--
+ fs/nsfs.c                                     |   9 +
+ fs/pnode.c                                    |  39 +-
+ fs/pnode.h                                    |   3 +-
+ fs/proc/root.c                                |  38 +-
+ fs/ramfs/inode.c                              |   2 +-
+ include/linux/cred.h                          |   3 +-
+ include/linux/fs.h                            |   1 +
+ include/linux/fs_context.h                    |   6 +
+ include/linux/lsm_hook_defs.h                 |   8 +-
+ include/linux/mnt_namespace.h                 |   2 +
+ include/linux/nsfs.h                          |   1 +
+ include/linux/nsproxy.h                       |   7 +-
+ include/linux/pid_namespace.h                 |  14 +
+ include/linux/runfd.h                         |  79 ++
+ include/linux/sched/task.h                    |   8 +
+ include/linux/security.h                      |  31 +-
+ include/linux/syscalls.h                      |   1 +
+ include/linux/user_namespace.h                |  22 +-
+ include/uapi/asm-generic/unistd.h             |   6 +-
+ include/uapi/linux/mount.h                    |   5 +-
+ include/uapi/linux/nsfs.h                     |  49 +
+ include/uapi/linux/runfd.h                    |  56 ++
+ include/uapi/linux/sched.h                    |   5 +
+ include/uapi/linux/wait.h                     |   1 +
+ init/Kconfig                                  |  10 +
+ ipc/mqueue.c                                  |  26 +-
+ kernel/Makefile                               |   2 +
+ kernel/bpf/bpf_lsm.c                          |   8 +
+ kernel/cred.c                                 |  19 +-
+ kernel/exit.c                                 |   4 +
+ kernel/fork.c                                 |  85 +-
+ kernel/nsproxy.c                              |  14 +-
+ kernel/pid_namespace.c                        |   2 +
+ kernel/runfd.c                                | 880 ++++++++++++++++++
+ kernel/signal.c                               |   4 +
+ kernel/sys_ni.c                               |   3 +
+ kernel/user_namespace.c                       | 440 ++++++---
+ mm/shmem.c                                    |   5 +-
+ scripts/syscall.tbl                           |   1 +
+ security/apparmor/include/mount.h             |   2 +-
+ security/apparmor/lsm.c                       |   4 +-
+ security/apparmor/mount.c                     |  20 +-
+ security/landlock/fs.c                        |   3 +-
+ security/landlock/ns.c                        |  14 +-
+ security/security.c                           |  60 +-
+ security/selinux/hooks.c                      |   2 +-
+ tools/include/uapi/asm-generic/unistd.h       |   6 +-
+ .../perf/arch/arm/entry/syscalls/syscall.tbl  |   1 +
+ .../arch/mips/entry/syscalls/syscall_n64.tbl  |   1 +
+ .../arch/powerpc/entry/syscalls/syscall.tbl   |   1 +
+ .../perf/arch/s390/entry/syscalls/syscall.tbl |   1 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl |   1 +
+ .../arch/sparc/entry/syscalls/syscall.tbl     |   1 +
+ .../arch/x86/entry/syscalls/syscall_32.tbl    |   1 +
+ .../arch/x86/entry/syscalls/syscall_64.tbl    |   1 +
+ .../arch/xtensa/entry/syscalls/syscall.tbl    |   1 +
+ tools/scripts/syscall.tbl                     |   1 +
+ tools/testing/selftests/landlock/ns_test.c    |   7 +-
+ 86 files changed, 2870 insertions(+), 264 deletions(-)
+ create mode 100644 Documentation/userspace-api/runfd-example.c
+ create mode 100644 Documentation/userspace-api/runfd.rst
+ create mode 100644 include/linux/runfd.h
+ create mode 100644 include/uapi/linux/runfd.h
+ create mode 100644 kernel/runfd.c
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+--
+2.47.3
+
