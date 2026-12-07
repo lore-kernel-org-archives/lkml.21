@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796610880;
-	b=ewO+boMHgxNWMtX/ovFpuIBxWe6Rap8KYPgou8t8TrYowcxsacYxXnITPaflYfEhhSs0
-	 +GEYfwY616uvNoAT/Y/DWEbQn99Cdsc5ut2q0a1N2qpwXjL+EPOH5ScIiHS0GJagHQ7iW
-	 EjgLetzt2IBPFNh8bDl0Bo1Wx6OLgSRXbsWg/gDqEJZ3Q798CQ3AfEOfyKcxa5WJmpKtS
-	 RcrKpS9cD2fsXLyPsAeRKf/8KEVgfbc3ZgVEpnH3hNrWeEfEpKc8ftHFT0yb9XH59+Pkj
-	 MTIYGZBcSvu9Ywc1LNoPhyPUKesMy3rrjzcp8lLeY6WhxiTifMmWWM5V8DANEyGKQ1g==
+	t=1796610877;
+	b=0l8u9R4/ZFLYWwea9Zav06b1Yeyx8c2BxFA4qb05B+cL3GEG9d2iploiE2mUOizpSsnB
+	 AVwTcJb04JaENgGGnIESXQxBVk5axqt9gFit/ITz3xVMapz22ZzL6n14evhAbUMTvDaBm
+	 0AIfr0v+MljN3UgwpWrdS2HSBx1D0r41hw38z0tv4QvB9UK5IW09qKY7CVlsYXKqrfjKg
+	 vc+tM9Vl0UjsNmF4Bz9DYFxH9lOZhy7+wHZoCWXXu4JXYP4+ZmBiYdA8wTwB9HSLEn66C
+	 mK6NgEpaDshFv0ZngY39gBDwYAlzm0LbsPDdfIqHsGGcip0knrS+xQFdXy40FOjYOGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610880;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jN9czKaFhJcx4soYX7QwwxM0DnPSeywc9eQMzz89xBs=;
-	b=21kDbd1ad0zZXiYMchrSs4TOHzIoHfa0d/IutY6ZIjK61Ynf+QkyHgVrDUt1+M/XXCyN
-	 SFZ8S9AjOwkZwO0YFyoNkO0KxgQcQ9vnxORYF+hf6WBUzaySLpahbHc+nB+FZw++PPSC5
-	 cyJ1XpZZYp1omKY8TuDDHDMLSaP+L92KTLIofnwKXBdAy8Mq3eNB7daOpAdjpOCuaLe0q
-	 MaMyH2lms9LLQN89qGiMnyZpXnFhYqXLqzZJ5szOBUS/1F9scBQDDlY81qIJliq1NovA0
-	 LYWoHAZ6BDsSakuLj1Zw+LHuxBR7VluHGdWbEyXkwqxJnttdegGV0sBjNC7d0fOe7+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610877;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=6yfejmbtcn9Jlxs0t/7AFjFj+RRmfGzCDG46zLPscQ4=;
+	b=B817SPp2M+HKKAdZMPcdV4tqq4kYlliKAMZzwg0ByDRRTAAzJsDePfkukOnD8uJtfvp1
+	 Rb8xetHtiWmWN9eVpsAvFJ40SCuVRNzNG4tNDbG/lT79bJz/0i1Fec42RYjG5uk1QcQUr
+	 KGevIOOZEZNpHrLKBbdd5g/WtlcUocisU3+l7GmngX5ZHu9xR9kFPSJp9n6rhyYryyDlP
+	 pTEzG1/5zbQKoOYcB0jJaizDZB/ZJFxr0C0LdelNZLliDuuXmpVHRVyXmqTNofdhslMpC
+	 j3oislY7yvgzOS+cNzCMa/3dgVrdSRxyPKqtiu6GspG/r8u+N9KvtLcxa2AY4HNqeRw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OiC+TO8/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHa9Bge+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AC4606A69F;
-	Mon,  7 Dec 2026 02:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20261606A31F;
+	Mon,  7 Dec 2026 02:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OiC+TO8/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHa9Bge+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796610880;
-	b=PpPx6d3Ttt2KqsjlelSO29mPREdu//2HR2gUNdjUmloJop3kA2PIpw0EMVGEkmRmQVqn
-	 pzkq/MgnP8Li/Q92pjsPNonWR1/P2hUydRDTDyvWsdjzB4YyyQ/j1vCsQn371jx8kh3LG
-	 Pjm2stJMnADtQQL27NxUMVGtUumZkE24SLqYSw/mNsp7QWcsnpRyU3zKgv0ITL4XpRhN6
-	 Pkr6tF7+bLGHyuXzaCKn0eKwv6RzvIN9/2GfES1q7kvOjyXAJogdqTe6UhFRLTBzjyiZ1
-	 V9u35RVaDwlYJHIySj9qdh4eGuBGKFzKeZpFJCvtql8uJjCV/ONO8vQynle6OsXCO8w==
+	t=1796610877;
+	b=AZj7PNlcYyBhgnTbf5Z9y6AY0FoD8d7dRbA90XL+h6MZHDgDth5gN/nonv5GM7JjS6fD
+	 WgCuMDjYKv5G5MkCMJ9AviC/AB4TKwSiNy9ClH6uygKjI44L3s6SaasvvBnHuy1yvaEmM
+	 KD505456uPZdzBB4tKpNkquvatbVBdi+J2wslegq+oCDR7qgtW/+n691wp4ogfvObV4tK
+	 a4fWSnlOr5Zn5LhlLEjzpUD2HlhB3RFk6hCnlpxYgFSH0Eh5y0iAZUy3rSQUfb8h70JzC
+	 jmx+J4jLw9YKuEBUsgwkVGmkzKFOrZAMHe+zMddpGs50fByLg7ObsJPo6Ql4aj0tl6g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796610880;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jN9czKaFhJcx4soYX7QwwxM0DnPSeywc9eQMzz89xBs=;
-	b=0E+VvoOIqPvVW2RMrN2dmWDs8m6wvmw3HriWyOr7vGKqImZjFlPukbU1fjjzOW4MQwZX
-	 iw/9P8zl7fmJy8llhRWUxM9lXG3jxrMH42m0Vcqshh2xPMIxXrLgbVWfLuCYomxB15mTC
-	 zSojNow/uxISAq26zJjd5b6I2vg0Bx1cQeEa3O9Yz8vBRnoHo/SwoML/QosF6BeuaG2L8
-	 EKvn3nnPairgyMmEJdFI+tbNLYGIT7IMD/hAHRTaxzT0fhvJXMjYz7bYIJi2fXgmy+PSX
-	 auEc9XrVeleoDA+Z987Qck0JhHvBeb8h+BNwD2BiW3PdMRmp8hPKHhWLLTa/hEPMy1Q==
+	c=relaxed/relaxed; t=1796610877;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6yfejmbtcn9Jlxs0t/7AFjFj+RRmfGzCDG46zLPscQ4=;
+	b=oSEM0Ic4Bru7gqavzxr7tnTzr4d+Stp4/s2BO+ZhRmMvpNL/nGp2W/gn7QWuFyf0NFZZ
+	 nKuTGmp8Owo4+40UmMAeJ32uqQFNTQuev/RToHAl3F0jT0vlbf6GCxtBao1hO2JkQZr9n
+	 LgniqSiiN6MBIzSMS8+iefKSb0Oggd1RF3kXJ7r9irw/MYhK83f18TTqyf7XFHg2yOZR6
+	 N6oJyQ71rUXBQVAM9ljN33oE7UgYkdtgjTTIrfMsRNXDQ/iR4nQf3oTBYxgh//4t51Cam
+	 UY6MdohmBTmi9wNsnL6FXI/Vt6GTmhUML207xtJ9U6HW/VvdLbZwuuLOrEtE0T1nEaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 45ACE1F00A18;
-	Mon,  7 Dec 2026 02:34:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6B2E51F00936;
+	Mon,  7 Dec 2026 02:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796610880;
-	bh=jN9czKaFhJcx4soYX7QwwxM0DnPSeywc9eQMzz89xBs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OiC+TO8/J7mCkjS7Us77liKn9VfweSHirhFDaqhjutGgOitRzoljHR3+5ttSqB5o/
-	 QdRW9pfDEqp7UUvaIe44Y7P69ygviktu+N12JAzuKKtD2QWoA3q6BLTgWHAEvGE3E+
-	 AB4RuCWuOn6x2LI8MwA+KCbqToUdIyEehspXmpZm0iRHk/Pt2tWXyWAj8NHDZdpX0p
-	 DGpIyYf04MQribuGEPiDn6oWm6D4iQ7T+NuoVTN1vdxjGXtUDTu0dFuzhA3eAYsBRD
-	 +/XQhsXyILewn7tHDhgLxuxe50zpRHJ7AVCZC30l8nH90sNudpvBco2xcdtPBF0Ray
-	 N1cVDGC2C/qnA==
+	s=k20260515; t=1796610876;
+	bh=6yfejmbtcn9Jlxs0t/7AFjFj+RRmfGzCDG46zLPscQ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dHa9Bge+/y8BfPBMylOXRk0v88PkWLGzx89nDJXsWuPGb+L9mkg532VLTTTLRMsBF
+	 OnPXbMmgznNa5fasE74apoy3arH0qqvQCVUL3DLkSR+Lvk7d6TmdLD4gktaUbHbF/D
+	 mbh7iac2tTMYr+bLrNDe93IOC6A9IPUmPfXvrjtq8SyBoRWWGojgVSDkqFO5QOQWC1
+	 R4mWTXc3n5MJfX/S0JARKIiPRQuomzQab/Fd8ybKTkDjgtT7I5uhK3632aHcqRqnV2
+	 1AWTyjRqyflXr1s3eWVRuCrEij1asVB2FHkuGjF2w1STpuD80sZeXloqtXRcBvlOQV
+	 tjIziBA1OeXyw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A1ECA50A78;
-	Mon,  7 Dec 2026 02:34:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C1A1150A5A;
+	Mon,  7 Dec 2026 02:34:35 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 11:34:09 +0900
-Subject: [PATCH v34 09/16] ALSA: virtio: wait through signals for PCM
- teardown
+Subject: [PATCH v34 00/16] ALSA: virtio: preserve PCM progress
+Date: Mon, 07 Dec 2026 11:34:00 +0900
+Message-Id: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +84,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-fix-virtio-snd-recovery-final-v34-9-819b5b30b259@gmail.com>
-References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
-In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5WOMQ7CMAxFr4IyY9TUKVAm7oEY0tRQI0iQUyIQ6
+ t1JYGGE8T99P/+niiRMUW1mTyWUOHLwOaCZz5QbrD8ScJ+Bqqt6qbVGOPAdEsvIAaLvQciFRPL
+ I3NszmEpbs+6aBldrlR1XoXzwfrDbf3K8dSdyY5GWRmcjQSfWu6GgGG7ZeggCnu5jKQwcxyCP9
+ 8SEdTH9uibXoQJDbdOuWkJdu+3xYvm8cOGiypyE+J8Ps0+jbdHYviFH375pml4MedTXUAEAAA=
+ =
+X-Change-ID: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 To: linux-sound@vger.kernel.org, 
  Anton Yakovlev <anton.yakovlev@opensynergy.com>, 
  Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
@@ -96,122 +100,82 @@ Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com,
  linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
  Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610871; l=4589;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610869; l=3405;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=JQUk5KSjyjyaKtf9DZAj0lKWmLZ20p79f4IhblDp8t8=;
- b=fsQEjLRTnWypIqL8IBQclycpWcb7LEzyJAKb1rmcRAWoaN87V/CQdxr8du0jMer5RZNhxGTI9
- BBXAVF6+8S2CKZtsG4XwretyId40p3zkH2kReIGa/Lo1oljqnXZbY48
+ bh=H4+Fwi1cunQZqk1O6uHF/oviDcU71hGHdfGUzbB+dGg=;
+ b=9DFe5ZxyIHV2s1AIRpnwonPr/lPmn5Hy+t1f+0NSLtBqfF/ZZfdwITZ9q9W95IdVkjTUf4Po+
+ Ud41Y3DvVmTA1kmVcZgbsDtKNDTH4wV4788jnMJusaYQwYF1LTM5Wob
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
  auth_id=1508
 X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
 Reply-To: mynameisjune111@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Joonho Lee <mynameisjune111@gmail.com>
+This series keeps capture and playback accounting consistent across
+short transfers, PCM control failures and recovery.
 
-A signal can end the interruptible wait while a STOP or RELEASE request
-is still pending. A later teardown may then submit another RELEASE
-before the first request completes.
+v34 drops the prepare_complete callback and the linked-buffer locking
+patch. The latter is covered by bedefcbb8a08 on sound.git for-next.
+Virtio-snd handles prepare failures in the driver.
 
-Keep both waits non-interruptible and use the existing message timeout.
-Other control requests remain interruptible. Device reset still cancels
-the pending request and wakes the waiter.
+I tested linked duplex with JACK2 on ARM64 QEMU. Start and stop worked.
+With a playback re-prepare error injected before START, capture started
+briefly and ALSA stopped it when playback rejected START. JACK received
+-EPIPE. Relaunching JACK on the same VM restored capture and playback.
 
-Keep timeout and wait results in the types returned by the kernel wait
-APIs.
+I also tested RW and MMAP with a physical microphone on macOS VZ.
+First open and reopen captured audio on all four boots. The first
+second of each initial capture was silent. No START timeout occurred.
 
-Fixes: 9d45e514da88 ("ALSA: virtio: handling control messages")
+v33: https://lore.kernel.org/linux-sound/20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com/
+Prepare rollback: https://lore.kernel.org/linux-sound/87pkvhtq07.wl-tiwai@suse.de/
+
 Assisted-by: LLM
-Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+
 ---
- sound/virtio/virtio_ctl_msg.c | 19 ++++++++++++++++---
- sound/virtio/virtio_ctl_msg.h |  3 +++
- sound/virtio/virtio_pcm_ops.c | 10 +++++-----
- 3 files changed, 24 insertions(+), 8 deletions(-)
+Joonho Lee (16):
+      ALSA: pcm: mark stop-threshold accesses for capture policy sampling
+      ALSA: pcm: report partial progress under the stream lock
+      ALSA: pcm: add an optional reset operation under the stream lock
+      ALSA: virtio: propagate playback send failures through ACK
+      ALSA: virtio: Recover PCM state after a failed start
+      ALSA: virtio: Retain queued messages through device reset
+      ALSA: virtio: bound PCM transfers and retain DMA buffers
+      ALSA: virtio: Keep control payloads alive through DMA completion
+      ALSA: virtio: wait through signals for PCM teardown
+      ALSA: virtio: use request-owned capture and serialize recovery
+      ALSA: virtio: prioritize capture period work
+      docs: describe virtio-sound capture options
+      ALSA: virtio: reject invalid playback completions
+      ALSA: pcm: add an explicit application pointer to indirect playback transfer
+      ALSA: virtio: preserve playback progress across pause and buffer access
+      ALSA: virtio: settle PCM control state from late replies
 
-diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
-index 07df43f923f55..7de20c3da9c2e 100644
---- a/sound/virtio/virtio_ctl_msg.c
-+++ b/sound/virtio/virtio_ctl_msg.c
-@@ -265,7 +265,7 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- {
- 	struct virtio_device *vdev = snd->vdev;
- 	struct virtio_snd_queue *queue = virtsnd_control_queue(snd);
--	unsigned int js = msecs_to_jiffies(virtsnd_msg_timeout_ms);
-+	unsigned long js = msecs_to_jiffies(virtsnd_msg_timeout_ms);
- 	struct virtio_snd_hdr *request = virtsnd_ctl_msg_request(msg);
- 	struct virtio_snd_hdr *response = virtsnd_ctl_msg_response(msg);
- 	unsigned int nouts = 0;
-@@ -273,7 +273,7 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- 	struct scatterlist *psgs[4];
- 	bool notify = false;
- 	unsigned long flags;
--	int rc;
-+	long rc;
- 
- 	virtsnd_ctl_msg_ref(msg);
- 	/* This reference stays with the queue until completion or teardown. */
-@@ -314,7 +314,20 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
- 		 */
- 		virtsnd_ctl_msg_unref(msg);
- 	} else if (!nowait) {
--		rc = wait_for_completion_interruptible_timeout(&msg->notify, js);
-+		/*
-+		 * Teardown must observe completion even with a pending signal.
-+		 * Otherwise a subsequent open can retry RELEASE while the device
-+		 * is still processing the previous teardown request.
-+		 */
-+		switch (le32_to_cpu(request->code)) {
-+		case VIRTIO_SND_R_PCM_STOP:
-+		case VIRTIO_SND_R_PCM_RELEASE:
-+			rc = wait_for_completion_timeout(&msg->notify, js);
-+			break;
-+		default:
-+			rc = wait_for_completion_interruptible_timeout(&msg->notify, js);
-+			break;
-+		}
- 		if (!rc) {
- 			dev_err(&vdev->dev,
- 				"control message (0x%08x) timeout\n",
-diff --git a/sound/virtio/virtio_ctl_msg.h b/sound/virtio/virtio_ctl_msg.h
-index f867b9b9233d4..d84f0740fcb00 100644
---- a/sound/virtio/virtio_ctl_msg.h
-+++ b/sound/virtio/virtio_ctl_msg.h
-@@ -47,6 +47,9 @@ int virtsnd_ctl_msg_send(struct virtio_snd *snd, struct virtio_snd_msg *msg,
-  * The msg_timeout_ms module parameter defines the message completion timeout.
-  * If the message is not completed within this time, the function will return an
-  * error.
-+ * PCM STOP and RELEASE wait through pending signals within this timeout.
-+ * Other requests remain interruptible. Device reset cancels and wakes either
-+ * kind of waiter.
-  *
-  * Context: Any context that permits to sleep.
-  * Return: 0 on success, -errno on failure.
-diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-index 0bc7768340c20..26b17febf818a 100644
---- a/sound/virtio/virtio_pcm_ops.c
-+++ b/sound/virtio/virtio_pcm_ops.c
-@@ -20,11 +20,11 @@
-  *   (RELEASE command in the ops->sync_stop()) and the ops->hw_free() has been
-  *   called.
-  *
-- *   When the substream stops, the ops->sync_stop() waits until the device has
-- *   completed all pending messages. This wait can be interrupted either by a
-- *   signal or due to a timeout. In this case, the device can still access
-- *   messages even after calling ops->hw_free(). It can also issue an interrupt,
-- *   and the interrupt handler will also try to access message structures.
-+ *   When the substream stops, ops->sync_stop() stops and releases the device
-+ *   as required, then waits for pending messages. A failed control request or
-+ *   timed-out flush can leave the device able to access messages after
-+ *   ops->hw_free(). It can also issue an interrupt, and the interrupt handler
-+ *   will also try to access message structures.
-  *   The messages retain references to the PCM buffer pages until they are
-  *   freed, so late DMA does not target pages released by ALSA.
-  *
+ Documentation/admin-guide/kernel-parameters.txt |   14 +
+ Documentation/sound/alsa-configuration.rst      |   36 +
+ include/sound/pcm-indirect.h                    |   24 +-
+ include/sound/pcm.h                             |   22 +
+ sound/core/oss/pcm_oss.c                        |    2 +-
+ sound/core/pcm.c                                |    3 +-
+ sound/core/pcm_lib.c                            |   69 +-
+ sound/core/pcm_native.c                         |   50 +-
+ sound/virtio/virtio_card.c                      |  159 +-
+ sound/virtio/virtio_card.h                      |    6 +
+ sound/virtio/virtio_ctl_msg.c                   |  433 ++++-
+ sound/virtio/virtio_ctl_msg.h                   |   40 +-
+ sound/virtio/virtio_kctl.c                      |  109 +-
+ sound/virtio/virtio_pcm.c                       |  105 +-
+ sound/virtio/virtio_pcm.h                       |  194 +-
+ sound/virtio/virtio_pcm_msg.c                   |  821 ++++++++-
+ sound/virtio/virtio_pcm_ops.c                   | 2202 +++++++++++++++++++++--
+ 17 files changed, 3938 insertions(+), 351 deletions(-)
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 
--- 
-Git-157)
+Best regards,
+--  
+Joonho Lee <mynameisjune111@gmail.com>
 
 
