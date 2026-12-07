@@ -1,120 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667320;
-	b=yEjLatPqEKjwIuyR5uWB3EIC3j8bJeGkK3Zae3DAdXh/BmmdlWPh6Co4YXzcMyzOyGtP
-	 cQgM8SpuJWo/TB4f4Hn6Uw65PHQvnsGZm6i43W1no7Uk8RUqgcQpk8HQiQbo7k/x3/6+V
-	 5dh/7CvGO0NWhQmdA6l+qJGYTOTrQjvdjyGEmV0YBDKEptNq8Q3ltbcsy4JLu0axZlFKZ
-	 mCGIUrYRd2E8tvF8wbK2+3q85Jl3S8GbdIdMSoM2/DWKOag7ZA78ax23lXcvAM7bPCqnY
-	 TB962K8ZIh8P7Nb72HuNA1rARVvYFYQtvvLlXKULyIW2Tr2mNNeqIE3xI8M/N/Uterg==
+	t=1796667319;
+	b=U8l+/thIRG07zWlfwQqwnxxY2LZWFU6H4V2uWuRkgY5ox85H3FtJqhPfqW9Ed2NMtYYf
+	 kNvfSbwiXB8w2zRO07mCYXdO5kZX1cskjAzhYTSC6udwNkqQQpKtqIQ3HASZcQx5W8QSH
+	 2tLILtvMrj6L8GqwrNKCtd7BoBB5YxREHh2SBTnq6wL4HeLfNR3qaKWn0upazdvLkAmRg
+	 H4rPHzFVdsEj/f2m5zxjxrngWrATa6A0pC5QF3koyuPXDhVEuLgK29yiXT0FAnlLtApWv
+	 YZ0nSdodnNQapJouKaxYTIF0JO2hftOAC90W5xVYwT7TnYN+oh2UZltIfKEq7U+84ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667320;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=VUA7DsNFDVN8P+GpfatsfsHpYULcCMwspwAkrhlSU1M=;
-	b=TzFcmpoJr3pSYuC7C+hNWWlNfK0Ri5PtobdJYPuchHxkqZv9eoEJaE2FUtpKNQx1o3Uu
-	 82IHYU5Syy7ZrrIK5yKUuwggmVkJsu2ivL2urMh9xVog+K/S8g/MS/otVsUWWh27gPepS
-	 8rmDJsAg7GHS6n0cYYsjHDqBL2evziu7a4VJcluaVs6at9AcuLZAnnuBOI03RZPqani9W
-	 5Z8kWaTgCFclrbFQ5n3lmdDPSQ1vrOTjybWBisg4aNo9cSvHzFaboVz3qa3lytweSZRFl
-	 KefHKk/MXPaVF4f1Zhmq2q7k7syg1Mil9p6RLFBI3xZ5FNu2TXBoqfdvl6oVRpdxG3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer;
+	bh=nWd/rCfyNO4BO+pKQlcHeCc5OH0RPaML28PeW4OTuUw=;
+	b=hR62hdeTZRDzq6cRq4pchUYGjHCexzqzIpDiLz5UpRgoYmFHZhMQQFQZu5V1f9C8/7pn
+	 OmEdVHQ2ldP0X7n2uMQYA6Wygo3WmxhMLU1VZdgQGjEE+c3ZXk+PrIgWWU01rPv18ET73
+	 vBTF6uPe6EpdtKLGBHzAwOGYjDTRDaORlYBPmgO/8Gv7N2pPRZ18cVGXHaylUHUEd9fS+
+	 7daBIeE/c/OFA5suyVCg2o72/QC0dMIBD5GTKBrd7laqsyKKWKduCAz6PDHXmqTaeTSgY
+	 q1e0r/a0VOqjS/XwpwW7rFMftfmXXPRBsQVG3GeA98t3Gu+WD78Ek6jSU0VAPL7qLtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LjSVrP9M;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uELIKIYl;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117AA606A335
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:15:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 117AA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A26606A336
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A26606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LjSVrP9M
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso2195505a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:15:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uELIKIYl
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93f22a8515eso301972585a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:15:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796667317; x=1797272117; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nWd/rCfyNO4BO+pKQlcHeCc5OH0RPaML28PeW4OTuUw=;
+        b=uELIKIYlHgJoAZoughXMOU0bIO9cTFfLT+9VtltGFKlaCXBxI/BQLAzg3MotodvlNl
+         hOVhkWTAJKFxXg7cUPqiRuPYyxii0U2jr4hV91wfezorBMDf2wPk/hcgIFztMfMmeqcp
+         lMF5KBanYJN32NYAcVBYOkpdnx87X4lKl0jcE//5bVMwQrWdcmxBlcuQjZlcqMONeFk+
+         ZY7xDZuopwu0X38FKRHV5cn8/p3C6/geAsIBnFpJCh6b4dBBllL6x3sOcryOe/X2KSNG
+         z8mA3XkPoelzLp1zwlRA+f9d4105a40iNiD0FZrfzJbLApq9UBDY2ljuXDVPI74+unks
+         LMNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667319; x=1797272119;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+        d=1e100.net; s=20260707; t=1796667317; x=1797272117;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VUA7DsNFDVN8P+GpfatsfsHpYULcCMwspwAkrhlSU1M=;
-        b=c+Vru5Mb1duIj1k/6dRfGcE6wudvvdziSOtzwx3v3LfStiZjOJK8T/WgnEwUASA+Dd
-         2nKaSCMi3UXCDjq1fsXWc3pc0vuTTxGxxjDM1tBUMuXFr6JFpPHyKYE+oxmeV2lMNdcZ
-         lWuLdWM6ymAgbG8KouIJiwInQ3syNtjfsTTVn/NI0MTzUzZSUSv+rvr0XJr75FCrAB37
-         Bgq+05bznHkP7p5ViRPpxqWQ9sFS2djYxYgV+grqOvfDzjDsnP7k34lGZ6aLcZXXhU/A
-         Eh0Jjlt0w6Ad3jqE6w4mcskQGDM4KGkcKBksrcgrm76AEOfhdSv2jBE0TfehgJkt8NxG
-         Gjig==
-X-Forwarded-Encrypted: i=1; AL+hErGOh557TdwUQ9cz5jeTCYr/syCgMrSPX4ijXwL8RFWI8HIShrhUmotwNRYs4oXyjunhC/RevKOt/ZsknVE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxPEo3eVS6Gwe5hAhk7jFkVTA11mDBO1EJ1eHPbs7fuIGc4LtB
-	VNiIFgsVcxWy7CdBLEa0uEE9Vpvcr0CtZTA4SoCvncVwRL6/70u0BWSGzbC2c4QSB+wXO+oVTgm
-	ti9GKh969PQJCnVZT8XIVyY9pzE8paKGNHNgJkb/gErnaEBUxuiC9FxK+kSWAU4YuEIgpJcwgr2
-	SOZw1I6Qg8ZqdPlGNdjiz37Tj/yK/3h+7FlJ2VtNG5VsEtjqJb9A5BYVHjeOPwESnJ4MiTdhg1B
-	wJ5TtdNxf/5RxKLCQ7Qoz1R
-X-Gm-Gg: AZFdTZfiZ/Cmtf5diP4OKlz/1xVDwVV3M40Y/86cDz9ftiztgozIUAliyPABmtaUsUJ
-	ALXl+wEFvCYhkgEH5nP5mAZMaheoKJJ/dvdZzZDqspOPO2zqsJB6nYo5iYh75k0a0rYuEovZVXE
-	nz6Y0XGMebVOndviozwdhfz2H/JUoTo/SC3tRuWQ3mZTB4XA422bO+sM0uIt4ft1QHA9fZQ2H6Q
-	d3tjLQHRFYGjfr9kSwjZJyJrrj0+QxeLQWxLsSdLHpFc1+UIdcToyoJfSHTRhmqZ1/rLoRFraQU
-	pedxvywasr+l34YyJuZU6A+UpDDFYhKStN0IsIan0IfvzZcuzlmE5ugzx49vNY/SIKuKAopVZjJ
-	Q7RmMvkgYtOqabXed9cFbeHj3hnm0CLubW0bHKQoCn8F7NdAahLSlY8EQR0rfhwQCcxgF04sIkC
-	71tlbPUPHYw3DpTilh5YmV0tJle5fenj4Yh4HboOAdLr4=
-X-Received: by 2002:a17:90b:1c87:b0:3b1:832b:bb3d with SMTP id 98e67ed59e1d1-3b5e06a76c1mr10427067a91.57.1796667318915;
-        Mon, 07 Dec 2026 10:15:18 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84bd267b1sm144192a91.4.2026.12.07.10.15.18
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:15:18 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5a5c05993so3031460a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:15:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796667317; x=1797272117; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VUA7DsNFDVN8P+GpfatsfsHpYULcCMwspwAkrhlSU1M=;
-        b=LjSVrP9Mc8gLkdPIO1Up2VftagJgD/8aFDNYaIMcfkn9mErogieeCmoKUAknkyxiQo
-         ILzyR7EoaEIsnwaVo4hkZp30tgodOStsIDvzEKm2Pl+AXdIv8jk45ClxI4mXRCq+uwMJ
-         smD9LbC1sPq4NbqjlW1CIcnto9eh4Lwr4mlEo=
-X-Forwarded-Encrypted: i=1; AL+hErHuy7V5Q/nC442Q5Gm9KEY54INfqcwo3HacmF5BDN7+kR3BWrPjqg8LetjMDnDjjszs3NxABXWnyqop9R0=@vger.kernel.org
-X-Received: by 2002:a17:90b:4b86:b0:3b3:b621:4026 with SMTP id 98e67ed59e1d1-3b5e047c31emr10996395a91.0.1796667317107;
-        Mon, 07 Dec 2026 10:15:17 -0800 (PST)
-X-Received: by 2002:a17:90b:4b86:b0:3b3:b621:4026 with SMTP id 98e67ed59e1d1-3b5e047c31emr10996358a91.0.1796667316454;
+        bh=nWd/rCfyNO4BO+pKQlcHeCc5OH0RPaML28PeW4OTuUw=;
+        b=g02F83nBuIqjzzVBaBzHFYZpAstE8WkHmjw2w5FsA3ccHR7U+3kj4scLPBakD0JtH0
+         utdGLnbeGcy/uG/zMWgRQr4w+Cch9pKZGggpmK7Dz7kheHpuv+XC+g/9IxGRBKnhTtNc
+         m9Y4hHvPnvzCwObd+uGvAntu4DDRIwlvDAY1HZhH1kbsiZdhrCmkLG3jPxsyYvJT9cAn
+         /1XWXam7h9PUqaDN7GylbhbxgkvOplj+wgW8a2qwmYmsNh1tOPzWx8QCCHL+5K5S9wrR
+         h+vfQo0dEWt/AaTG7MkEgWodoyc8Y2c1Pm4voTV36rzOn1z5dy8VqZhxGXvoRZ/k6BUw
+         s5aQ==
+X-Gm-Message-State: APuU4Z/FUKSCXfPYOMPAyoKv9UKmpJcwc8tKWQSz6gBYAgmk8lp8JqqN
+	WxEZTMDy34vnrDuE1u8eYCtzaMILDcX/IXDCYl9AfvpIgX0eukdyZyjCtSszjAEu8qo=
+X-Gm-Gg: AZFdTZesYRUTY5hs021VhTPFbixWgaBng4fDv0oqt29lTS19FXzq3kAXa57yFAKpjlb
+	g+RJD25wKCBPrmrdXJ76+d+6oy2GzeSlvvkA1FHacX4KeHM1HCk5PSuqtxX5Mq3fCu9NbbgmzIW
+	jNbBrsOU1XNpzPC9s8uBg7HHdjYp2wwkWc5IXqstfnWVlvgt86Ojjb3khxULsiFDVOP+pa403aD
+	/AygsLKO6wSd97qiycWw4di+gRRRlfVCp9VEo1dOD+ANFL2RWZJ9k+C1SNb6gPrhV8+AElZUZZe
+	7ZNhwNU9EChugJAYZ1saQwiUVLrpEzQFc5kSl9OLeDKpDTAlVshgRTrcXOGrKbm32gcEjOfsyl+
+	Ta2OuUZYgyb6pPQSIGx7bG1agOPsGrI69+BADj7ihHt1mRX8dZbeZpccu9Nkc6RtpYF5qZzzP8/
+	QZi6/mxBpbTgRx6o3O8LJTWCgIhRUUS+zKvFfF8kqr6pnTKrIQeeplWBCC0KqiyOGpJXYfCg/a5
+	5H7PRk4MNdhyLgx5wg9RwtbUWtBMz6BrcVn22Tu8tH5ydxz9VNqM88hpuGbViwkiJHTPpspe5qO
+	dxgVRea3ZAXZsxm8OjAhVKzdVElz6twF2ahirIxQ0i+o8GdLcrfglXEk/CO++O3zONYLONXgzcw
+	xGlJIUZc=
+X-Received: by 2002:a05:620a:618b:b0:947:8354:c694 with SMTP id af79cd13be357-94a82df5783mr1643579585a.49.1796667316959;
         Mon, 07 Dec 2026 10:15:16 -0800 (PST)
-Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdf185bsm320267a91.16.2026.12.07.10.15.14
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f49f2c5sm977321185a.17.2026.12.07.10.15.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:15:15 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: bcm-kernel-feedback-list@broadcom.com,
-	Sander Speetjens <sander.speetjens@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Peter Robinson <pbrobinson@gmail.com>
-Subject: Re: [PATCH v7 3/3] hwmon: add Raspberry Pi PMIC driver
-Date: Mon,  7 Dec 2026 10:15:14 -0800
-Message-ID: <20261207181514.768432-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
-References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com> <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
+        Mon, 07 Dec 2026 10:15:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,31 +88,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 07/11] ACPI: NUMA: switch acpi_map_pxm_to_node to
+ runtime nodemask length
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yury Norov <yury.norov@gmail.com>
+In-Reply-To: <20261127230128.111933-8-ynorov@nvidia.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-8-ynorov@nvidia.com>
+Date: Mon, 07 Dec 2026 13:15:10 -0500
+Message-Id: <179666731037.2841792.15795392216532420375.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-From: Florian Fainelli <f.fainelli@gmail.com>
-
-On Tue, 01 Dec 2026 20:40:53 +0100, Sander Speetjens <sander.speetjens@gmail.com> wrote:
-> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
-> The PMIC exposes voltages, currents and temperatures exclusively
-> through the VideoCore firmware mailbox interface (property
-> 0x0003009f).
+On 2026-11-27 18:01 -0500, Yury Norov wrote:
+> In preparation for switching nodemask API to runtime nr_node_ids,
+> update the boundary checking condition.
 > 
-> Requires a sufficiently recent Raspberry Pi firmware that
-> implements the structured PMIC ADC property.
-> 
-> The driver:
-> - is instantiated at runtime by the raspberrypi-firmware driver
->   (same pattern as the Pi 5 RTC driver)
-> - reads all channels in a single batch mailbox call
-> - uses a short refresh-on-read cache
-> - exposes the sensors via the standard hwmon sysfs interface
-> 
-> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
-> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
+>  drivers/acpi/numa/srat.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/acpi/numa/srat.c b/drivers/acpi/numa/srat.c
+> index f5616830f5a9..d7acb2e973a3 100644
+> --- a/drivers/acpi/numa/srat.c
+> +++ b/drivers/acpi/numa/srat.c
+> @@ -74,7 +74,7 @@ int acpi_map_pxm_to_node(int pxm)
+>  
+>  	if (node == NUMA_NO_NODE) {
+>  		node = first_unset_node(nodes_found_map);
+> -		if (node >= MAX_NUMNODES)
+> +		if (node >= nr_node_ids)
+>  			return NUMA_NO_NODE;
+>  		__acpi_map_pxm_to_node(pxm, node);
+>  		node_set(node, nodes_found_map);
 
-Applied to https://github.com/Broadcom/stblinux/commits/drivers/next, thanks!
---
-Florian
+This code is used during __init to actually fill the nr_node_ids map,
+which makes this confusing if you don't know nr_node_ids=MAX_NUMNODES
+during __init.
+
+That would have been helpful in the changelog.
+
+I doubt we'll ever allow adding a new PXM at runtime, so this is fine,
+but please update the changelog to reflect this nuance.
+
+This is another example of "subtle changes" that aren't laid out in the
+changelogs. I agree with Lorenzo that these changelogs are incomplete.
+
+-- 
+~Gregory
+
