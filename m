@@ -1,148 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668711;
-	b=k4zMfzV/Sorjeh6WiRDQSNRbIo/0gKar6z/X147qlWNGBe7CNmXS4aw1kqKFiazpNVeO
-	 hC8atPAJFNkZyjvxHtxCKCHrjVXthKt0RBvRJat2dye2VwRIlhO7cI0dYAZdJozGM+JE6
-	 L3JFNkIbOGfTCYVHvDAhHSQeDNfH8l4T5cxTIFDzCk311xm5jC1HWDfgOjGEmTdJMXkW/
-	 9xEqsKoyslw46ujBguweKm1E9aZOnOwoew+ENUP/Myb8y/94JNEk6PSjyDNCMuyOt2d8A
-	 hq7TgmVsMSHiWnIFmui+K+8RPRBu5GE6YrCNQZ570RYyM/TFYu0uLdsJdFte5uexDJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668711;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=eMhDRj82R3O8oMr11l9ffoSWnnv6jK29IU6Xshmsk+g=;
-	b=fGZkwi0SvWh0sc8vm4R1JOVHuCL5BWd/+BXj3ZBjG0KlxqCmEwhXdtJLQbcxfHKBv7ri
-	 D0f1sYAXEy6YeTCdbfGZKlYB36BtuijRAffNVrfEpHWU5tuq0vMbWQzrTVjugqnoXGket
-	 3WaNPLR7IebuQJMPhYg4RBmomOQ7Fr25KXCuGAi1IyZIcYGKR4AGT3upwYlMunbf61yhf
-	 Br7TXXzfH6RHgF0AzooNBzkPaY1U0WJoPsKsDkILz0u7X37yju1YDH2eBhqH0uL/HwOM/
-	 4qCJg+jzlJ3rP0Rfvnvle59FoHTS542K/dMZCbUGqauKRTIntsngAqR6A9mpLtqTqQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATp8jvOZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DQQgIa6L;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796668718;
+	b=03tQggV6feABtU10i+OpebOykMw/SunK6NzJ0NsavqGV+6DGEn009UGtO2eouQbmwexn
+	 h1WFDyWCE77qMEbbqwBHW5pwzPWiN8cxlKT9tHex+uWNhPlmIRbzz3/ROtxelnDUNIsfB
+	 mItP7/axv8jlqyHsPgMyjHfL2b2sp4UcMjbjIg06FuJf3E85VHl1pfUfKZdSOURb5J2Jo
+	 GV197V0XiREvwN7Xr8GQY7ma5odo2xeiYUkgB2YzQNFc4Rzv8JDjT7z1z0ylz/VP59Q9O
+	 zs0DCFhxteCIGIKmT43qaZhNAcq2nELBoMch/5reWo/Eu055a48DpOA+AyaZGGgRvwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668718;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=XyhjsgRFr9xGbY+qNSQcb0q1vhocyl9gVYDiYBRu+KU=;
+	b=GQmrZdJop9Z44Ux5eDX84+R/IhjkwAIUNMqNfQI+Dqg9ktNddbUoPxR6KN2jOPPaIb0y
+	 LYaq+GA19asG3eU4ap9e7bI78rSarbdYJ1BQIQhJmEarodUNoodP+XD8/V5FmL+zTYZAI
+	 TlOaemXk0/jATQlpkSKBaqXin2qxSNf8e7Bp8hTyyXxAjuVGmIcCRcYm4JRBia24j4V9D
+	 W5/XJTE/vSbm/BqXK+6J6PNa/IId9sUTn6X5ymjAGFOyOHdi0JQV35WI0YDBCcDh4PG0g
+	 xTKzc9DWlRKCj8/VT4xRSS6D/0aDncBN7PaWLUfOR24v0hIdWDIIJJDHJh8YBClSunA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QqSbFPXW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.27
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013027.outbound.protection.outlook.com [40.93.196.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB5C606A335
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB5C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FFD606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FFD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATp8jvOZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DQQgIa6L
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GV83A405823
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 18:38:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	eMhDRj82R3O8oMr11l9ffoSWnnv6jK29IU6Xshmsk+g=; b=ATp8jvOZQyZhpOvP
-	1ouf8fhZbehzyZd+5vXynDpq6YnnnBl8lUrhhPi2R3cP+rZ8ZOvH9eWZtkUB+G66
-	mq3acjXK8xMOj/8sNx5TQmOK6dYth2JYMVCJdJ278LgSZOlKCwWt6GxHP5UJX65x
-	+9995BHIAW+8PdNyekEPul87c9DW1Ea6GRMxG833DRjNj9IWI2E//QysF/Tay+fA
-	AJFUU0aH43fGUhM3aNn5guIfdGK/cTLS8ioEJqRheJHIBg+GKptqCPvU4eXgild5
-	HuXi8GTl6qr9g9LyRhFWCLdIftMpv3b2sxnUgU2HqEIUw8wK8YNXvjnwBk9w8rJs
-	1RPjHA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduewa0j1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:38:29 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so3342867a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:38:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796668709; x=1797273509; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=eMhDRj82R3O8oMr11l9ffoSWnnv6jK29IU6Xshmsk+g=;
-        b=DQQgIa6LwmihrqTpFRNjdpAonVuH2FWuZKTNck3i/nkUtfA0H6CcIbBaqct9qGBaH2
-         zRwA8Jcv4LgnaQOu3N61Mc1NNn3PSHlvMrSeAkusALyoblKcjUiqTPBPtp+32ct0oF2b
-         Nb/8ct3j7acZ6eayvsQHUskrD9xXVCWX0GikiYgQ/HlPOkNt+b7HTf6//Gi+yDeCMcyG
-         YeDnBKTN+RHXqoxbPsP1fC4ZfvRZA5wCFPiicB1nZEOXdbpQoUUziOVfbZwTEjkd46t0
-         2/wYOko1iXMUR2WaElwpPtB8BE/9+VNqotPnNsGAfiMD+7PXVkhziL1bgG73O/f+oSqT
-         v5pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668709; x=1797273509;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eMhDRj82R3O8oMr11l9ffoSWnnv6jK29IU6Xshmsk+g=;
-        b=E/mymKc0UraaAhtKR9wY+M7P0AWn2liK9Z7O0kPBZ1/W4A8jdozYqpRsek8nkJKjvu
-         vC+fTBUb9cY0PFWhoWIBW5mdUlIdV6Jbw4hUatqG2ADbAzhlhv+HlTGNPrthYJcPUACb
-         tZlu4zmEFNk4EeKCBU1JVW9WizmNGFfKPnXWlIfsu/L+6zWWnThrHmcKHlNHNqHu2aJz
-         R8uEwcDFdKJFEfaIlcvhGjrt01DFL3XdD0GOsLmY78eezwyq+8gWQ5L6I5sZsNlndkjY
-         Du/zVdiZmaw6JxTYHgrd2s7pUnJ6yBzrpBTvQcxPm9/nHSX+/IRA8nATt7l3KZLYoQ4K
-         9VRA==
-X-Forwarded-Encrypted: i=1; AL+hErFy6iO5cGfwk7yGUOKRmjlSdperzotuWiWyEl5GexrUqXL7bn1CCpG72sGU8Az/LvLMWKIGGvEi+fQKj0A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMKD8alEyB6Xec5yqmiFla18AehnZ6IdN5+SpvxftcX5kWjsfG
-	U2ifHvLiV21LXDWibh6F44AFwgJOreQtiaICBmTv9DxwHuNE974K11MO8WCFsOaVAJifkZ91P+Y
-	N1sajTEoLB6vYEHxoxUlu9PVjHr2CozfyK/5EstDD3x5cNbadRyT3FO3DRvRF3TZZlfg=
-X-Gm-Gg: AZFdTZeS+KD5Os1GpYBsy038c5wYfmmOC1oYRvEex9IiZziwUqqCmGpQbadz82fOlEv
-	tcSFH0IboLdI3V/gZv2l4xyYN0kXiOatjMoHf3Clc3hOeg7uXjqDvB+QhwNiikcIJm5OqskSSUv
-	BZ8oqsVAsjlX1WUm3JZAXvHqS6sb7bZ23elo8aXgv8PUFFGwmLmRxDByf4TvdIHLq0jqlmrH5Dy
-	LmUcFqwmqG3PjExnN0vfXI1f+mE9d8y6Dz/wVxhuyfc8JhjGUwOcz6fG/v/6J/FXF6LXoF4Negn
-	3kgV7/1je4v2y5WCAH0eZYcWqNxOkCGvp7Bz2SS3d2rrFXieO4JFLUGy7efN7j9zDWgi/fvYnFW
-	gG4rUx/+IDQvNV+gmQNethR2hjEHQFk0zKLydY1fW3H4CzmZg8+pxPYvkOtmUhqLltFOifjYT
-X-Received: by 2002:a17:90a:d607:b0:3a6:f1d2:57f3 with SMTP id 98e67ed59e1d1-3b5e064a30dmr9652438a91.58.1796668708436;
-        Mon, 07 Dec 2026 10:38:28 -0800 (PST)
-X-Received: by 2002:a17:90a:d607:b0:3a6:f1d2:57f3 with SMTP id 98e67ed59e1d1-3b5e064a30dmr9652399a91.58.1796668707790;
-        Mon, 07 Dec 2026 10:38:27 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd044bbsm443316a91.1.2026.12.07.10.38.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:38:27 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:38:22 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-        Catalin Marinas
- <catalin.marinas@arm.com>,
-        Marc Zyngier <maz@kernel.org>, Will Deacon
- <will@kernel.org>,
-        James Morse <james.morse@arm.com>,
-        Oliver Upton
- <oliver.upton@linux.dev>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey Gouly <joey.gouly@arm.com>,
-        Alexandru
- Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall
- <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni
- <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun
- <alpergun@google.com>,
-        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-        Emi
- Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju
- <enju.kohei@fujitsu.com>
-Subject: Re: [PATCH v6 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-Message-ID: <20261207103822.000047da@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-6-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-6-steven.price@arm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QqSbFPXW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HfIuHfszCyA3jyIWshA7ueXuF0zc2R/O9ZbE2jj5geVraMo0s4C2COyMJwxnkgKuCd10PVBRlTWNk87aqAaBPTYvgKb+xDW9HSI5rz6W4qAEe8eEVINW6qTr6T27ht2HeovOWK0DUNzxmMSZAuZL0RcGQbaWzP5JwCl1cqhhYM5+FDzzeLaVbC1rCJN+v5XR7RhUc6bZI+Sji21cd02X/dFhS9NLjAuWwgpdA7gwHQTsXnMemX01tMjVhxAUDdx3vcU9arbutQ++HMNHdqfWMk9N4rNfb/ViBFPnOpfn1petkU+Q1H+tgajLvhRmTFGFApfBC91kA3CFax1I96H7gQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XyhjsgRFr9xGbY+qNSQcb0q1vhocyl9gVYDiYBRu+KU=;
+ b=hWLANVfe0+NesGJ5Zqzg08wvoA3FOsuru/pLhdesNH/NTg+S/XQvua7u/Ik3RJuWnUhC6/j7quHxgGih2TQkYRIRsao6+cZGPXK6waspn5j151XLJ8CHRVqYYLPNp+ZcGYORGgxLiksW8Jtqt48fF7dUcKW4MZZwyLulvFFJrrCdOez6E5uQUj9Jp2AednURN07De64Hxc6lM7Hp50+057W4GHlrX+4ny2EklvOap4/6Ev/258JlnexSAxC4y00JQ60u9JZmS8mvK5gyYvxr67nEBD1q0XuxzSBIKulzJqqS2Lh6jU3NN5X4MPvxzwqPddAFfpqblT8jP3SplTQZTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XyhjsgRFr9xGbY+qNSQcb0q1vhocyl9gVYDiYBRu+KU=;
+ b=QqSbFPXW3zBqnffxAPFIcI5eRvatuGWRQ2dsgeFGiQTVivExcqk+tp5d1Zp9SXbo+Tp2zQDurrv4iGJEhRzCL0fFJUAyM45ZJ2kyc9c72izp741Mj1gB0A393m6wq3zQaV5nyNcu3Dk56eQocXzKRyGXRf1vEm8Et9ayk0npjNtMBaJAV3slvsCZFxXAnvxSBSmc9UMZwwXphgOKyzDiiBnxKlVlp3aH1iMQfuA06vEMVIrNTBVqjdJvYokYQSIw9VjTSPRnAZv0PQ1CwGKE1l2B+lXUQ/s29gQ66d9eooP8HqaTTEZFpDB38dvp58CfxIa9B9yhdPTn+ow+yvSk2w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by SA1PR12MB6948.namprd12.prod.outlook.com (2603:10b6:806:24f::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 18:38:31 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 18:38:28 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Kyle Zeng <kylebot@openai.com>, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>, Peter Xu <peterx@redhat.com>
+Subject: Re: [PATCH v2 9/9] userfaultfd: avoid transient none PMDs during
+ UFFDIO_MOVE
+Date: Mon, 07 Dec 2026 13:38:26 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <3D58FD8D-2F4F-454D-951B-F257640898C0@nvidia.com>
+In-Reply-To: <axKxBT81SLDf5ngA@gremlin>
+References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-9-3d4c746e8839@nvidia.com>
+ <axKxBT81SLDf5ngA@gremlin>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL1PR13CA0232.namprd13.prod.outlook.com
+ (2603:10b6:208:2bf::27) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,423 +110,206 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NCBTYWx0ZWRfX657iqC2I0M3x
- SfNikB9BVdkEN543cHJwnZr1xvR9rZ0tjTn6pQkZ1i3qdfvXCzHKWm6+47RgpvnD58tiZmyFOZv
- zpszfTcrp2+9M3AtQkclZui5ItErvPh/GWTE0Qmge2CAHIJRmXYFdnFn+wR8y7uvB7YXWSWwMcW
- oB8Oh/gD3noGr/oK0KDS5GnJnEHxpCJWONXrg0YdJqXUKrxu4zwSyckghHkE2OKP0eAqD45xn+r
- ixJFKj8FwZtHjHpi2v/Wu8fS3kaar5eE/PTm9yWuSw0rEXnBVNdFvbwMUmHFs8PXPBt20EE4Wz+
- CZlPVZcUkWQ9BubiQgZ+akjEsd4ane55UQPod0h13R199kLlDBgvplL2wwfoI+8JZ5Ltz7nQ25Q
- /KpmKiAXQuT0LfmW+yPAXcAkqIPmtd2j680EPBeOot8K8QPXwLYU/wnG+SRiAXaYioRR8PCBlGw
- th3NHP4HvnXzkusmbhQ==
-X-Proofpoint-ORIG-GUID: iM6GX68qyxqjkHQZiS8t4eiAKDtS5cYt
-X-Proofpoint-GUID: iM6GX68qyxqjkHQZiS8t4eiAKDtS5cYt
-X-Authority-Analysis: v=2.4 cv=EYhd0/mC c=1 sm=1 tr=0 ts=6b16fd25 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=MiJlxzab_nicHLfaxw8A:9 a=CjuIK1q_8ugA:10
- a=rl5im9kqc5Lf4LNbBjHf:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NCBTYWx0ZWRfXxhm5L78iyLOS
- MI0iMUfD8p7DqtoAYLYV9PM0ziflJWFcPdMC3pTxQOG5J60BEVO1gsN1PH0/PnohFfkUN6mh3XV
- mvr3riXoPGrXQ3AL4BxtjWkPzZjCN3U=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 priorityscore=1501 adultscore=0 impostorscore=0
- bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070064
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SA1PR12MB6948:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6df6c34d-5ae9-4c83-9732-08df549148c3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261021123027099003|261021135927099003|261021121427099003|261022105027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	hoCLP8IWUZ4+1iWf7Ro/SVuFnxzOtbJbfPRqmKPiMuoiDGOIv8H7D1EZSo3+2bGOyrhxWuURJVGh7QG9BVIzvEgTyfxxo41YmTAjof6iZRkOGKzwAvlQQ4/FqtIjYju4HsCUVG5zMqk1mIB7QSeWWxusTIHegwV9RJ6RkD8RUwGW2WiYHkUS3eQQt7QTcRtEUwp2KZYq4zDefe1SXO6FAO1lBxVD/hyXI2fKMFeMAMXDptdSQfH5rFUmBLlIC4bano3S7dBevp2xjkko2ixbOiHBQxVdB4XxApCe2k9tOCcDH5UW+8YUAQ/L4uoI3BIC/uqtpcMyQrbdkLr0OdL4HyfeD4Drb1t50iMp2z7U9vcOI/OnaXCDl3JAKbKK3/W72EAo6YrNOXFKg6UXMgGn3jOVAItwKzpCWPoaCfjwyI7ju179IoSDdKpCIBcuQUfYtvubYJ5OfiIixZNkOpDi8TcIsPkkuYB3gL55y67upy4GJk/CDq0tsRaNsU35rIaxyhzSzFxn+YO3xHQGO6URn3244XEvQCtR0xGJgMCQ44cQFfab65B9yMZ+koknOlIhS54Y6yN7v1I/vfpe5YPg41Jy1uQXZBdt5LryFi93aTc7XNSNb/sxKkhCRZkjpwbrx5F4s8ilICkKlGWouZeIP7ELQyaigEZcuEvoi3mms1U=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021135927099003)(261021121427099003)(261022105027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YnlMUXNEUW5sQVNSOUxINWRQUkF1aGVCa0UyUHhoT0QvTjhINmlISGpoSVht?=
+ =?utf-8?B?ckc4a1ovSWZrWGF5MDNMeW5IeXFRdExzM2kyMjMvRWhFN0lOYTh2d005ZUpm?=
+ =?utf-8?B?Y05NQUJUYmZQMStpSlltNU80L3diZHhRMHNZU1czSkJIS3BpdTFKUTBnaTgy?=
+ =?utf-8?B?UkJUc3ZxcUpOaVdKWjBudTF3RmsrYVU0SWxvL1NwTjNDOVV2YXdydjNWUmRv?=
+ =?utf-8?B?amVGSktKbDFLRzNDKzkyTmNWRHJRV25XcS9ZdWxOaW0yL0VvazMxZjcrMEhu?=
+ =?utf-8?B?M21UV05ERCtRaE1mVmZyOVlqcHNCbmVBamROcHdIdVBwS1JwZFM0eU5DNUJh?=
+ =?utf-8?B?ZVp2aTJkWTJ2V1RhR3BBak8xdzFTU2tuWDJNODJ1QVk5ejduK0NXdFJyMWsz?=
+ =?utf-8?B?d2k3dDl2Z2ZSWXdrUytYNWFZOGlHemtaQThNdmRVaGxMMW8zeU9FYXhleDVq?=
+ =?utf-8?B?b2QyQWdYYXdENjRCNEZZZW9JUytkMG5YaHhIb3lEVWxySlVKLytOc1VQYVBE?=
+ =?utf-8?B?MGRrRkZ6REdYUXVvQWppOUN0aXNleXp1ZENKRHZ5UTBXRmQxcllZVWxpS2xw?=
+ =?utf-8?B?QTg1Z1VLSFoxdEYwVXVtOWZNUzFUWkhoRTR6QlQ5OEhtMUNEbTlMUTdJWHRD?=
+ =?utf-8?B?YUZFWFE5Q01RdUVnSllKR1JCTmZyaXNiWUh5dHJ4UGZvKzRwZUJOWGVZYndi?=
+ =?utf-8?B?ZzJVbVp5MGV6Zi9UT0JIZVBWeTJWbmNCclY2dFdsQmd4b0M4UnNvMERUZmd6?=
+ =?utf-8?B?elRSMHZSdXlMN3RiZHR0c1ByWkJhajZNNGt3eTBEQUwxM1VjczRSMm5PLytx?=
+ =?utf-8?B?QW1JVXZWcDNjV3VCM2NwYXMxZU51QVdZcWtQb3hwbWlHWDZqMlNNMmVtY1Qx?=
+ =?utf-8?B?d1RsYTd2QU93MTBuU05EdDNOeG9Idm9DNGk5dlNzR0VpQXN2OWtvZUcwTGNL?=
+ =?utf-8?B?dVUwYkpQZ3hETXBBT1A2bXZkL0Z5QTVJU2kvVjhQR0F0NWd2M3BZdm90UTRV?=
+ =?utf-8?B?dmNDQzlyRlVhUjkzV3pFT3FxbnBnNElOaGNkdWZmSCtVMFVCMkVyd25ycGtJ?=
+ =?utf-8?B?RGVuajR6Q2h6WVZ1SjhpQjdhMW5VU1BjM0hPRzlia3Fac3d4VWNRUm9PVWFO?=
+ =?utf-8?B?K1BmaVplb2pzRHoxenk0eGJ5dVNSSXJTRVZGb2FaTFE5MmZLVlJ6R3phRWJW?=
+ =?utf-8?B?MzVVUWFHTldGQ3NUbmQ3TTh5MTNsQk9OZVhOcUJ2Mms5Z0RqbG84RUtJc3dz?=
+ =?utf-8?B?SnNvK3M0RkhHOUttLzFZU0JFQThscldsLy9qcUpMaENvSk1ZODQ0RmZ1NXBQ?=
+ =?utf-8?B?QzRONGx1aEc4dTdrQnlNb0xYaU1xTWZETWIySFZIMGVWb2RCQ24rbHp2bzFY?=
+ =?utf-8?B?K3IzM1E1YUF1K041MTVmRlZENHgwQzV5UGdKNGV6aGJjNzZIRVR4ZkM0K0pr?=
+ =?utf-8?B?cDZRZTJhMjNRQ2VwQ1pneTdLRUJUTGdWaTQwdFpMQi9oYStuWXpibDVjSFgw?=
+ =?utf-8?B?RzRlVHM2YVdiU1pFcjJyVFVUODBvM05vRldWc2VGTWlIVk9uVGIzYTBYZjlr?=
+ =?utf-8?B?VUhTQUZhWUErSTlQZDQxY3VZT3gyOTM1NmdUeFhGeVIrVTBIQUk5UkRORmFU?=
+ =?utf-8?B?QWU4NTlmVGI2d1pjeVh6Z2JCNFMzam1JYmtUVTAwSmdhZFVIVGRnMG1jWkp1?=
+ =?utf-8?B?RWdtQ2hzM25zZ0RpdERDNDR3M1lxU2F1cHpGaTZWSWsrZ1paSkdYTHRSWkVa?=
+ =?utf-8?B?S1ozZ2pTaHh2VXBGZUFMNjJZMUd0MmRLZ0xJcEk2blIvSXFJRGF1QXdzN1Vo?=
+ =?utf-8?B?NC9TeWR2azZmUks0WFQ5T3hoU0pLRHU1SzlkRGxOeVdTZk41Z0ljQzdQZkRk?=
+ =?utf-8?B?UUJaK1VUMGd0RDJHWFNPZFhZOUt4VGowc203THduQkxXUklzVmczNVE4Ykkv?=
+ =?utf-8?B?T0FaT05OWXhWRklQeTBMNnBsa2tOQ21aMDVYN2VlMlAvU3lBRWZySDE0Ny84?=
+ =?utf-8?B?Zko5VXZGbE1qZVNCS2JFa3ZsenUrSVBTRlVld2dhL2hya3ArQUNnVzEwS2NT?=
+ =?utf-8?B?TjVudFFDcFhFL1UyaVlCT1hqc2RlMS9qNnlIWjZRVEhyK0dVWndTWXZlWnpT?=
+ =?utf-8?B?OFNtNisxWjY0U1RIMTNuSkdQYVRFUjZsVU1EL0JQVzdCYzVScWEwZEtKQ3h0?=
+ =?utf-8?B?a2VUejdXakx1SDhHWjJ4czNlRFBXUHMwbURuNFNXNE5zLy9yWUthUFlLcnNr?=
+ =?utf-8?B?VU9UNGpJOHVFblYxM0ZWbTRXMjNsRlBqWlpEK1loc2RSYm9wYWtiMFBzYnk4?=
+ =?utf-8?Q?svyHRIpzUekKfHaQiZ?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6df6c34d-5ae9-4c83-9732-08df549148c3
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:38:27.9255
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VfnF98tJnjLJg9O3otqZrp8Us+iL06hZCC/HAwouPtqxtjJcVzGDqHlPs7QdiU4d
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6948
 
-On Fri,  4 Dec 2026 11:57:12 +0000
-Steven Price <steven.price@arm.com> wrote:
+On 4 Dec 2026, at 7:52, Lorenzo Stoakes (ARM) wrote:
 
-> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
-> memory operations. REC exit handling and guest requested RIPAS changes
-> follow in the vCPU series.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
+> On Thu, Dec 03, 2026 at 11:17:57PM -0500, Zi Yan wrote:
+>> UFFDIO_MOVE under the page table lock clears a PMD, checks if the folio =
+is
+>> DMA pinned, and restores it if that is the case. A concurrent zap can sk=
+ip
+>> a none PMD without taking the page table lock. Since UFFDIO_MOVE holds t=
+he
+>> VMA or mmap read lock, those taking the read lock can race with it, e.g.=
+,
+>> MADV_DONTNEED. In the MADV_DONTNEED case, the affected memory can be
+>> neither discarded nor zeroed.
+>>
+>> Fix it by invalidating the PMD with pmdp_invalidate() instead. Also add
+>> smp_mb() between pmdp_invalidate() and reading folio pincount to pair wi=
+th
+>> GUP-fast.
+>>
+>> Fixes: adef440691bab ("userfaultfd: UFFDIO_MOVE uABI")
+>
+> No Cc: stable, on purpose?
 
-A few code style suggestions inline.  It's in a pretty good state, but if
-you are respinning anyway, then some of these would give ever so slightly
-easier to read code.
+Without it, a MADV_DONTNEED memory does not get discarded nor zeroed,
+so it is not a big deal.
 
-With or without it is good enough I think.
+>
+>> Signed-off-by: Zi Yan <ziy@nvidia.com>
+>
+> With nits addressed, LGTM, so:
+>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>
+>> To: David Hildenbrand <david@kernel.org>
+>> To: Zi Yan <ziy@nvidia.com>
+>> To: Andrew Morton <akpm@linux-foundation.org>
+>> To: Andrea Arcangeli <aarcange@redhat.com>
+>> To: Suren Baghdasaryan <surenb@google.com>
+>> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+>> Cc: "Liam R. Howlett" <liam@infradead.org>
+>> Cc: Nico Pache <nico.pache@linux.dev>
+>> Cc: Ryan Roberts <ryan.roberts@arm.com>
+>> Cc: Dev Jain <dev.jain@arm.com>
+>> Cc: Barry Song <baohua@kernel.org>
+>> Cc: Lance Yang <lance.yang@linux.dev>
+>> Cc: Usama Arif <usama.arif@linux.dev>
+>> Cc: Kiryl Shutsemau <kas@kernel.org>
+>> Cc: Peter Xu <peterx@redhat.com>
+>> Cc: linux-mm@kvack.org
+>> Cc: linux-kernel@vger.kernel.org
+>> ---
+>>  mm/huge_memory.c | 13 ++++++++++++-
+>>  1 file changed, 12 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>> index 72322bb86ff4f..6a9635c7e0b48 100644
+>> --- a/mm/huge_memory.c
+>> +++ b/mm/huge_memory.c
+>> @@ -2993,7 +2993,17 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd=
+_t *dst_pmd, pmd_t *src_pmd, pm
+>>  			goto unlock_ptls;
+>>  		}
+>>
+>> -		src_pmdval =3D pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
+>> +		/*
+>> +		 * Invalidate the PMD so that a concurrent zap does not skip it
+>> +		 * in case a restore is needed afterwards.
+>> +		 */
+>
+> OK had to read it a few times to get it - it being cleared would result i=
+n zap
+> skipping it (+ thus not blocking on PMD PTL) + potentially a restore woul=
+d then
+> leave an unzapped entry.
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+I might be trimming too much the context.
+
+>
+> Maybe slightly rephrase like:
+>
+> 	/*
+> 	 * A concurrent zap skips none entries without taking the PTL, so
+> 	 * invalidate rather than clear. The zap then blocks on the PTL until
+> 	 * the move has either completed or been aborted and the entry restored.
+> 	 */
+
+Will use it. Thanks.
+
+>
+>> +		src_pmdval =3D pmdp_invalidate(src_vma, src_addr, src_pmd);
+>> +		/*
+>> +		 * Syncing against concurrent GUP-fast:
+>> +		 * - invalidate PMD; barrier; read pincount
+>> +		 * - inc pincount; barrier; read PMD
+>
+> Worth saying specifically 'pairs with' and the relevant function by conve=
+ntion.
+
+Sure, will add =E2=80=9Cpairs with try_grab_folio_fast()=E2=80=9D, although=
+ this one
+only pairs with FOLL_PIN path=E2=80=99s smp_mb__after_atomic(), whereas
+patch 7 pairs with both FOLL_GET=E2=80=99s atomic_add_unless() and FOLL_PIN
+one. That might be the excessive details we do not want to include.
 
 
-> 
-> ---
-> Changes since v5:
-> - Move RTT destruction into the following patch so creation and
->   invalidation helpers precede teardown. Allow private unmap to top up
->   its cache after dropping mmu_lock, then retry the RTT walk.
-> 
-> Changes since v4:
-> - Drop RTT folding during unmap.
-> - Avoid cache topups during shared unmap; use atomic RTT splits and
->   fall back to unmapping the whole block if a split fails.
-> 
-> Changes since v3:
-> - Use the VTCR-derived Realm start level for RTT operations.
-> 
-> Changes since v2:
-> - Use a local MMU cache during notifier invalidation, handle
->   failed RTT splits, and validate RMI levels and cache state.
-> 
-> Changes since v1:
-> - Rework RTT creation and folding around missing or existing RTTs.
->   Use a shared RMI block-size helper and handle alignment, partial
->   progress and errors in range operations.
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index 6a8bff1d8d46..ee16f5364b9a 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
+>
+>> +		 */
+>> +		smp_mb();
+>
+> Real nitty but maybe newline here to highlight that you have a fence here=
+ :)
+
+Sure. I can add it. Furthermore, I am going to add a help like Lance
+suggested in other email.
+>
+>>  		/* Folio got pinned from under us. Put it back and fail the move. */
+>>  		if (folio_maybe_dma_pinned(src_folio)) {
+>>  			set_pmd_at(mm, src_addr, src_pmd, src_pmdval);
+>> @@ -3004,6 +3014,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_=
+t *dst_pmd, pmd_t *src_pmd, pm
+>>  		folio_move_anon_rmap(src_folio, dst_vma);
+>>  		src_folio->index =3D linear_anon_page_index(dst_vma, dst_addr);
+>>
+>> +		pmdp_huge_get_and_clear(mm, src_addr, src_pmd);
+>>  		_dst_pmd =3D folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
+>>  		/* Follow mremap() behavior and treat the entry dirty after the move =
+*/
+>>  		_dst_pmd =3D pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
+>>
+>> --
+>> 2.53.0
+>>
+>
+> --
+> Cheers, Lorenzo
 
 
-> +
-> +static int realm_create_rtt_levels(struct realm *realm,
-> +				   unsigned long ipa,
-> +				   int level,
-> +				   int max_level,
-> +				   struct kvm_mmu_memory_cache *mc)
-
-This code is a little random on argument wrapping. Might be worth deciding
-on a style and sticking to it a little more closely.
-Trivial though so up to you whether to bother.
-
-> +{
-> +	long ret = 0;
-> +	phys_addr_t rtt = PHYS_ADDR_MAX;
-> +
-> +	while (level++ < max_level) {
-> +		if (rtt == PHYS_ADDR_MAX)
-> +			rtt = alloc_rtt(mc);
-> +		if (rtt == PHYS_ADDR_MAX)
-> +			return -ENOMEM;
-> +
-> +		ret = realm_rtt_create(realm, ipa, level, rtt);
-> +		if (ret < 0)
-> +			break;
-> +
-> +		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT &&
-> +		    RMI_RESULT_DATA_LEVEL(ret) == level - 1) {
-> +			/* The RTT already exists, reuse the granule at the next level. */
-> +			ret = 0;
-
-I'd be tempted to do this slightly differently to avoid the 'I'm fine reset the error code'
-that is going on here. With an extra return code variable for the one that is
-a long rather than an int.
-
-		result = realm_rtt_create(realm, ipa, level, rtt);
-		if (result < 0) {
-			ret = result;
-			break;
-		}
-
-		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT &&
-		    RMI_RESULT_DATA_LEVEL(ret) == level - 1) {
-			/* The RTT already exists, reuse the granule at the next level. */
-			continue;
-		}
-
-		
-
-		
-> +			continue;
-> +		}
-> +
-> +		if (ret) {
-> +			WARN(1, "Failed to create RTT at level %d: %ld\n",
-> +			     level, ret);
-> +			ret = -ENXIO;
-> +			break;
-> +		}
-> +		rtt = PHYS_ADDR_MAX;
-> +	}
-> +
-> +	if (rtt != PHYS_ADDR_MAX)
-> +		free_rtt(rtt);
-> +
-> +	return ret;
-> +}
-> +
-> +static int realm_unmap_cache_topup(struct kvm *kvm,
-> +				   struct kvm_mmu_memory_cache *mc,
-> +				   unsigned int needed, bool *lock_dropped)
-> +{
-> +	int ret;
-> +
-> +	*lock_dropped = false;
-
-Why not set that in the if?   Maybe this code gets modified later and
-this makes more sense, but right now it seems like confining it
-to path where we return with it set to this would be cleaner.
-
-> +	if (kvm_mmu_memory_cache_nr_free_objects(mc) >= needed)
-> +		return 0;
-> +
-> +	lockdep_assert_held_write(&kvm->mmu_lock);
-> +	write_unlock(&kvm->mmu_lock);
-> +	ret = __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed);
-> +	write_lock(&kvm->mmu_lock);
-> +
-> +	*lock_dropped = true;
-> +	return ret;
-> +}
-> +
-> +static void realm_unmap_shared_range(struct kvm *kvm,
-> +				     unsigned long start,
-> +				     unsigned long end,
-> +				     bool may_block,
-> +				     struct kvm_mmu_memory_cache *mc)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +	unsigned long rd = realm->rd_phys;
-> +	unsigned long next_addr, addr;
-> +	unsigned long shared_bit = BIT(realm->ia_bits - 1);
-> +
-> +	if (start >= end)
-> +		return;
-> +
-> +	/*
-> +	 * Callers may pass either an IPA range or its shared alias. Add the
-> +	 * shared bit only for the former. Use addition so an exclusive end at
-> +	 * shared_bit advances to the end of the IPA space.
-> +	 */
-> +	if (start < shared_bit) {
-> +		start += shared_bit;
-> +		end += shared_bit;
-> +	}
-> +
-> +	for (addr = start; addr < end; addr = next_addr) {
-> +		long ret;
-> +
-> +		ret = rmi_rtt_unprot_unmap(rd, addr, end, RMI_ADDR_TYPE_NONE,
-
-Similar comment on rd not adding much to the one below.
-
-> +					   0, &next_addr, NULL, NULL);
-> +		if (WARN_ON(ret < 0))
-> +			return;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			break;
-> +		case RMI_ERROR_RTT: {
-> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
-> +			int level = find_map_level(realm, addr, end);
-> +
-> +			if (WARN_ON(err_level < realm->start_level ||
-> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
-> +				return;
-> +
-> +			if (err_level >= level) {
-> +				/* Nothing present, so skip */
-> +				next_addr = ALIGN(addr + 1,
-> +						  kvm_granule_size(err_level));
-> +				break;
-> +			}
-> +
-> +			ret = realm_create_rtt_levels(realm, addr, err_level,
-> +						      level, mc);
-> +			if (!ret) {
-
-Possibly similar comment to below, though in this case what is good and what
-is bad is less obvious. I'd still keep to handling the function call failed
-out of line pattern though.
-
-> +				/* Retry with the RTT levels in place. */
-> +				next_addr = addr;
-> +				break;
-> +			}
-> +			WARN_ON(ret != -ENOMEM);
-> +
-> +			/* Splitting failed; unmap the entire existing block. */
-> +			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-> +			end = max(end, next_addr + kvm_granule_size(err_level));
-> +			break;
-> +		}
-> +		default:
-> +			WARN_ON(1);
-> +			return;
-> +		}
-> +
-> +		if (may_block)
-> +			cond_resched_rwlock_write(&kvm->mmu_lock);
-> +	}
-> +}
-> +
-> +static void realm_unmap_private_range(struct kvm *kvm,
-> +				      unsigned long start,
-> +				      unsigned long end,
-> +				      bool may_block,
-> +				      struct kvm_mmu_memory_cache *mc)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +	unsigned long rd = realm->rd_phys;
-> +	unsigned long next_addr, addr;
-> +	bool try_topup = may_block;
-> +	long ret;
-> +
-> +	for (addr = start; addr < end; addr = next_addr) {
-
-Given kernel is starting to move with the times you could do
-
-	for (unsigned long addr = start; addr < end; addr = next_addr) {
-
-to make the loop variable scope explicit.
-Doesn't buy you that much in this particular case so up to you.
-
-> +		unsigned long out_range;
-> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
-> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
-> +
-> +		ret = rmi_rtt_data_unmap(rd, addr, end, flags, 0,
-> +					 &next_addr, &out_range, NULL);
-Maybe it changes in later patches, but if not I'd do
-
-		ret = rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
-
-as the local variable rd isn't adding much.  Not important though.
-
-> +		if (WARN_ON(ret < 0))
-> +			return;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			ret = undelegate_range_desc(out_range);
-> +			if (WARN_ON(ret))
-> +				return;
-> +			break;
-> +		case RMI_ERROR_RTT: {
-> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
-> +			int level = find_map_level(realm, addr, end);
-> +
-> +			if (WARN_ON(err_level < realm->start_level ||
-> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
-> +				return;
-> +
-> +			if (err_level >= level) {
-> +				/* Nothing present, so skip this RTT entry. */
-> +				next_addr = ALIGN(addr + 1,
-> +						  kvm_granule_size(err_level));
-
-It is new code, if the relevant maintainers aren't fussy I'd go a bit longer to
-have code like this on one line.  Trivial though so up to you.
-
-> +				break;
-> +			}
-> +
-> +			if (try_topup) {
-> +				bool lock_dropped;
-> +
-> +				if (realm_unmap_cache_topup(kvm, mc,
-> +							    level - err_level,
-> +							    &lock_dropped))
-> +					try_topup = false;
-> +				if (lock_dropped) {
-> +					/* Retry the RTT walk with mmu_lock held. */
-> +					next_addr = addr;
-> +					break;
-> +				}
-> +			}
-> +
-> +			ret = realm_create_rtt_levels(realm, addr, err_level,
-> +						      level, mc);
-> +			if (!ret) {
-
-Whilst I can see you did this for line length, I'd have just gone long and kept
-the good path inline and bad path out of line. Mixing if (ret) and if (!ret)
-adds some to the review complexity a tiny bit.
-
-			if (ret) {
-				/* A failed split cannot leave the backing pages mapped. */
-				KVM_BUG_ON(1, kvm);
-				next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-				end = max(end, next_addr + kvm_granule_size(err_level));
-				break;
-			}
-
-			next_addr = addr;
-			break;
-
-> +				next_addr = addr;
-> +				break;
-> +			}
-> +
-> +			/* A failed split cannot leave the backing pages mapped. */
-> +			KVM_BUG_ON(1, kvm);
-> +			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
-> +			end = max(end, next_addr + kvm_granule_size(err_level));
-> +			break;
-> +		}
-> +		default:
-> +			WARN_ON(1);
-> +			return;
-> +		}
-> +
-> +		if (may_block)
-> +			cond_resched_rwlock_write(&kvm->mmu_lock);
-> +	}
-> +}
-
-> diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
-> index 77255a90e0a6..a9f42c9a4f79 100644
-> --- a/drivers/firmware/arm_rmm/rmi.c
-> +++ b/drivers/firmware/arm_rmm/rmi.c
-> @@ -11,7 +11,6 @@
->  #include <linux/slab.h>
->  
->  #include <asm/memory.h>
-> -#include <asm/pgtable-hwdef.h>
->  
->  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
->  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
-> @@ -183,15 +182,6 @@ int rmi_free_delegated_page(phys_addr_t phys)
->  }
->  EXPORT_SYMBOL_GPL(rmi_free_delegated_page);
->  
-> -/*
-> - * Convert the RmiAddrBlockSize to actual size. This is used in RmiDonateReq
-> - * and RmiAddrRangeDesc*.
-> - */
-> -static unsigned long rmi_addr_block_size_to_bytes(unsigned long block_size_fld)
-> -{
-> -	return BIT(ARM64_HW_PGTABLE_LEVEL_SHIFT(3 - block_size_fld));
-> -}
-
-I suppose it doesn't matter that much as it's small but I'd have
-preferred code move in a separate patch from more substantial changes.
-I know not everyone agrees with that approach to splitting patches though
-and its not my bit of the tree to be fussy about this!
-
-> -
->  /*
->   * free_addr_range: Free memory described by the address range entry, which may
->   *		    be partially consumed by RMM.
-> diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
-> index a84e50ac851c..1a885f1017df 100644
-> --- a/include/linux/arm-rmi-cmds.h
-> +++ b/include/linux/arm-rmi-cmds.h
-> @@ -13,8 +13,16 @@
->  #include <linux/string.h>
->  #include <linux/types.h>
->  
-> +#include <asm/pgtable-hwdef.h>
-> +
->  #define RMI_MAX_ADDR_LIST	256
->  
-> +/* Convert the block size used by RmiDonateReq and RmiAddrRangeDesc. */
-> +static inline unsigned long rmi_addr_block_size_to_bytes(unsigned long block_size)
-> +{
-> +	return BIT(ARM64_HW_PGTABLE_LEVEL_SHIFT(3 - block_size));
-> +}
-> +
->  struct rmi_sro_state {
->  	struct arm_smccc_1_2_regs regs;
->  	int addr_count;
-
+Best Regards,
+Yan, Zi
