@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640144;
-	b=JU2dLJoFj2r6aeydBEB3DMrjQmoyuGMfX3n5bjuivnly6iAArGI6tGDJKpvIOFvfjv0x
-	 WmkEsJr3uxd4POTfprHln7OBWBZfa4+BgQMbXaSInDD0mwXOO3utViemr7qmFlraAOBz7
-	 KXg6XUM80q2TgSQshRtkG1YxlEVMLfjMubxTggUwfpk8KujIYnBnamhR3JCZDrK5CMOpW
-	 rFLbiMDleDHImeSX/tO9/uE8BXpBudSdSiwvo3cC9A0YmXoGrCJKKR1WhTvB8Si1Qc2uV
-	 d3S4Iq4IESyEHa6dstzuvZShcEPbRwiHPKskv7D2fKQT3sbacE/TQebVqn/JJaxJFZA==
+	t=1796640157;
+	b=ipQJzIrND1DIb3Pl3NgR8gr6ghjBdHcGkBmgcioESNWBRsWwu7N6G4GJMCVrKtZ9epLc
+	 dJO/7ELRFosuxrXMOTxDQJvx5LrDl4MCEF6cjK4Ysu4RCIzq/EdHb4QlsuR/QXHxLlwqV
+	 p9zdleUP6R8zZlUCDoqEjcb6G5UTI3HzCBNkl0vCUrN4QNM1H+1DTw4UaJRfoHKCMeXVY
+	 06K4J2GFHUZQTwjzaqruwj/dkiDJnzLUyXohM/XNYkGwdcAGMbaHFa+YYyPFK8KwvmPSL
+	 QJ8aJGdYGoUwTHbJVf+fnWMXEc61rOjAUzGGnVti6DcgKDGLg7nlY6tD7ajNNGzZTFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640144;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+n76FaFUBlO0M3qD13yvqV1PBqmvVWXdpmtruEQaLn0=;
-	b=ukbogAy2UocGhlQzFJdV3yXS3RYB2cvZmq6WXhSZSxApA1mD68uJWUQQrw9HFyagFMdo
-	 67adSEEqC5xebNpaynML8U9/JPmYddEc/mVnqGmazH376swRKAK1eeGKpmOZDZJ6mu/4L
-	 SQDvo1c4a4EnEPV7vaPjdWbXTim3a9qk7wM0Acpvk6p3zPyK4Xlq/jUcnn2A/MjEN9oR+
-	 q3DajYe/WoIm8Fo/xzYl/uAb5eSy0gtVBd1glnUJlF0otBLcPd3MGAiqtt5AE/EGCPojM
-	 YD97ohVdYG4LvKTWE9PPVg1KT7kYaUxntxJUzJWp6/6JLIUL4KiHdaR1TGZBys2YUCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640157;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RoNOE9NxVfYqYaR3hN4DjcJ0NngiAGTvKlxCKfN60j0=;
+	b=qx9i2bsUd6xR0ayJjWLvst9Qymf8unpVF6xqhW9R4iNZKkms0LnfiAsfJ23dAeOeHgxW
+	 J0e7qr1m22S92E1rEbBL5FyngksrsMXiRMfHNOTRsB8D1JSXUr7sXe+6YLz/BSNQjMpI5
+	 bMdm6yT0cl3AYkqcBqmGO4h0hwomCDoRO+BU89DwY/bI+Wrsi0EVxAgYQPSMe7pXsjO3x
+	 GoAOR3tfdppaVijWzAtOHtJ31jGBNscJJledMyVI7GT0HmLGjA+Edf3+A4OZQoOK6Ymux
+	 H+gODyJxbXJI8agvE28NRgmQ0aP0U3Bm/rqRoiQU4Dc5ShugW68YF2GrAL+pW9zSORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sl9kzY+p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xibmaVxY;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE0D606A687;
-	Mon,  7 Dec 2026 10:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB95606A31D;
+	Mon,  7 Dec 2026 10:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sl9kzY+p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983681F00A18;
-	Mon,  7 Dec 2026 10:42:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640143;
-	bh=+n76FaFUBlO0M3qD13yvqV1PBqmvVWXdpmtruEQaLn0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sl9kzY+pJUXkl3luNQW1rOKB6Bcyh47yXSJfiE4wkY9qEDfm1i5yvG+pVUGYIPLsR
-	 07mLMk4XKaSRFWZnYIoigkEK/X5FDyRb2m8S3e+cfzzx68GL+D9i+DP/bp8wmAXxub
-	 csYFtezkab6SwO4sF4i8wltg9tvm+U6VF7wSMTgCMSgSEYopXDtDNxvCu7pRcuwbHn
-	 Nq3vsjZvevfMnq6vPYxaAGmFH122l1F2VC7J1Qek0amoDnEWEXHtAVpg5tgVJ/Ma7W
-	 /PEjCEwFA3VL6w1aVfNN2KUsQZ5Ihwkc36RTrfiZo03tqElrUXQJKXSR/vPXHGMrgB
-	 PsMYMe2239Unw==
-Date: Mon, 7 Dec 2026 10:42:16 +0000
-From: Lee Jones <lee@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-kernel@vger.kernel.org,
-	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Aaron Plattner <aplattner@nvidia.com>,
-	Adam Thomson <DLG-Adam.Thomson.Opensource@dm.renesas.com>,
-	Al Stone <al.stone@linaro.org>, Alan Cox <alan@lxorguk.ukuu.org.uk>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Cavium Inc <support@cavium.com>,
-	David Daney <ddaney@caviumnetworks.com>, Fu Wei <fu.wei@linaro.org>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	linux-watchdog@vger.kernel.org,
-	Mariusz Wojtasik <mariusz.wojtasik@diasemi.com>,
-	Nancy Yuen <yuenn@google.com>, openbmc@lists.ozlabs.org,
-	Patrick Venture <venture@google.com>,
-	Primoz Fiser <primoz.fiser@norik.com>,
-	Serge Semin <Sergey.Semin@baikalelectronics.ru>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Suravee Suthikulpanit <Suravee.Suthikulpanit@amd.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Timur Tabi <timur@codeaurora.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH 0/6] watchdog: Fix High issues reported by Sashiko
-Message-ID: <20261207104216.GF12361@kernel.org>
-References: <20261203173039.1142495-1-lee@kernel.org>
- <e6d3eee3-dca0-4927-80ab-065c9cbb614b@roeck-us.net>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xibmaVxY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796640157; x=1828176157;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=N+pVAPdzM1lpB6tAq1IMU09Aty9RwTUEphvQH72h3JE=;
+  b=xibmaVxYy4fe71YMFo6B2PU3ZSFsalAieseDYKdV5TVRsawJVg2LZ5mH
+   a1Llx5ywSzB8yFYy3EaeNF5jYCC7qQSKqWz/UMc9WMIBL19acAhfYILos
+   YzKmOhCajqODAjKlfALVdzfl6zZSTp5laqzxUACmcYbMF47eZZARZBrMl
+   16ervt7wn1B52Ky31bm4JKuYi+CoUKFn+fJBzUNdLO5r1XQxY+RxdYag2
+   fssWdBkel25TysWBNLnGmiUfJmMz1a/7L4dH/IamHyBOsmUkk2Yyh3Gcp
+   xJqkoDyA2w65oZzBs83Yy9L5cs3TjlAlKaoM+BJDV61bRI27020SmM2Uq
+   A==;
+X-CSE-ConnectionGUID: AmrMDDmqRdeSMs1ugzOIug==
+X-CSE-MsgGUID: v7UXU5tpRa6CVNwo7o1uEA==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="66555778"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:42:36 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 7 Dec 2026 03:42:35 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 03:42:33 -0700
+Date: Mon, 7 Dec 2026 11:42:32 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Ziheng Wei <zihengw03@163.com>
+CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
+ . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH net] net: lan966x: defer vcap deinit until after ports
+ and debugfs teardown
+Message-ID: <20261207104232.qwu2ux4ygueycawg@DEN-DL-M70577.microsemi.net>
+References: <20261205074426.84167-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,41 +83,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <e6d3eee3-dca0-4927-80ab-065c9cbb614b@roeck-us.net>
+In-Reply-To: <20261205074426.84167-1-zihengw03@163.com>
 
-On Thu, 03 Dec 2026, Guenter Roeck wrote:
+> In lan966x_remove(), lan966x_vcap_deinit() destroys ctrl->lock and frees
+> lan966x->vcap_ctrl before lan966x_cleanup_ports() unregisters the netdevs
+> and before debugfs_remove_recursive() tears down the vcap debugfs entries.
+> Unregistering a port with active TC flower rules, or concurrent TC, PTP,
+> or debugfs accesses, can dereference the freed vcap_ctrl pointer.
+> 
+> Move lan966x_vcap_deinit() after lan966x_cleanup_ports(),
+> lan966x_ptp_deinit(), and debugfs_remove_recursive(), and clear
+> lan966x->vcap_ctrl before freeing it.
+> 
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> 
+> Fixes: b053122532d7 ("net: lan966x: Add initial VCAP")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-> Hi Lee,
-> 
-> On 12/3/26 09:30, Lee Jones wrote:
-> > These issues were reported by Sashiko.
-> > 
-> ...
-> > Lee Jones (6):
-> >    watchdog: da9063: Stop ping worker on system suspend
-> >    watchdog: dw_wdt: Guard shared IRQ handler during system suspend and
-> >      resume
-> >    watchdog: npcm: Enable clock before checking running state in probe
-> 
-> Applied
-> 
-> >    watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
-> 
-> Applied
-> 
-> >    watchdog: octeon-wdt: Serialise countdown and IRQ state with raw
-> >      spinlock
-> >    watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms
-> >      calculation
-> 
-> Applied
-> 
-> The others (#1, #2, and #5) have Sashiko review feedback which we'll either
-> have to address or declare to be inconsequential.
+Hi Ziheng,
 
-I'll take a look.  Thank you.
+Thanks for the patch.
 
--- 
-Lee Jones
+The init/deinit/remove path of lan966x has several problems, and the
+vcap teardown order is only one of them. Fixing it properly needs a
+rework of the whole path rather than moving a single call, and I have
+already started on that work.
+
+So I would rather not take single fixes in this area for now.
+
+pw-bot: reject
