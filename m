@@ -1,94 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681590;
-	b=OcEdXqj7k1rtQ4GNvnlWOSN+d/CjXgErZvYAaF8iMtSZCgezA9qZBcfFStnheLYDsx0a
-	 S5UYR7D1OjuwzzYIKE7A14aYelTR5i6tyj8hHgb8jmwsG2GnZHSsZJr1BUKSwYF4xSoy7
-	 1VBKB6yeyCdL1e907xSg1N+EcaEW+YOb/BJzDivUbni319nrJYsohBdS+j+8kcKJXXp6L
-	 TIpU0rsmLd5whCxR8lBTyKIKh+BGQZAVd5+BB7XOVGr+3f6nRkb8Bos0cU0BeyxnKv6uN
-	 qbL133gb10NIjF5GQCKeWGZK0WZiAoEiNpGiiHqhmxQtPy2p1KzZxTC5x4WLpQ9kANA==
+	t=1796681594;
+	b=r6PqGE6XbNXGjrtg1sF0Jw0dcZlMU/EaBejT/pbPzYa+EkXZC5MdVhRcQFB+3N+KBajp
+	 lRXVFqwvePtQOEyqHSvb8Zv0ElqoW6S9KxZu1yPOdtT9iSTJq9a5zgITLNfs8yCcLySKg
+	 f1wNrGnkQ+o0DtD7nyrniUuZ60GtK+th67ga3x7aCRWWznU8ycg+9032vS6g6mZAHEk7u
+	 GaWPlPQsaisMrpeF6Llo7ZNns1XzOg3xsB3rX+kwfob6NZUUE6Ee4RjC7SIMDsW7WA90w
+	 A5gRHXZOC222+jRGqVmeE+dWfEEp/SuSSSFPEfy7xbF9gK0T+1axobhQVajk4kMe5ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681590;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HlpDI3vOQ+hIVTrUKPMQgXUaRW6p2orhhsJyKg/5h7Q=;
-	b=yiOBACokX3fgvj+bBZMEkYPLCPm0b0K+LdMiEFDbA/UmKpZ3vntSCSKbUxgRolZW4jDk
-	 Ipkk3kB3EzjWOD1EJkOfwojsRWYGOYvyqWjcZqaxAb664u1gDnqKGLtB4qsdkMmdJYsDb
-	 r61OThxoaTn6wrb9c2KOKCsCB9ToCKZIX7lzkhBBWk/DsvRSQEG3XJGdP+JmXVzrMKiOB
-	 iT5d2iV9tR1bzQnBQGzB+WUvLSLsHnCyRwlnd2clvcn7l4mVzGS90aox0XpT0HE3+JgDz
-	 SNkTQnt7NpRe6x75yBEo0yCC21Rtj7fzYuTrnXa+YyplRMyz2gDG4RJk4HPOs0aBn4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=7O10CRhWtOhHxZS0/RhyOawXoDvxTGbrY0jfNSakU/U=;
+	b=NnIUTuK1lP75wzkJQAezFkpXyPBX777r4U7P66EYyuKli0J+UbLk+DFH/Zxv17ggFl+E
+	 Sad1NGK/qrAeFl5nEEKBH9BhNSqB1teQ4cr4N1+r9ietV6n2hdL7EksgsBw5ReIK4HVuU
+	 hSgw6yc1MCnZa2j4BzXDP1NcdNIX6E7EUBlayFTpzIQVERg+FHer3UP5NmkuZSr39V6yE
+	 3xTgb4jrZJbabsTu2KsHs0G2Ov1EfuPG+FIj92VPDaB1bdTV4KpxNQdvudEuPkZ0buu9I
+	 KYrT4Yc2sOc73aIUMtIOmVTtHpcrFAa63a/n8D1R3N6sMGqYhv7tHhdsVmVPR832qMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l4yd1Lm3;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Sd8czA/C";
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A527C606A334;
-	Mon,  7 Dec 2026 22:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A527C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D07606A334
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D07606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l4yd1Lm3
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JV0UR3015997;
-	Mon, 7 Dec 2026 22:12:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=HlpDI3
-	vOQ+hIVTrUKPMQgXUaRW6p2orhhsJyKg/5h7Q=; b=l4yd1Lm3m8kFJ3Od2YmjaJ
-	l+fzvRjdWdgq4duuHd1nyO5IeNmtlLoJDwGFWjKrfaOIY4GLFbRikeahlY+kq97O
-	pCHfBP2GnYAtbNthEj4HO5bjXbT82oX7fSZggAC3feq0IRe3H413DMCtHy9Xvp8D
-	9Wt6S0bOv9Sa+x/l8jCQ0uzTZ1psLm5oSBC3DKJlpi5BKVSxCCTlRXeICQeEX6gI
-	hst6hulKN/xIRj/LN1kwOCi01ZjjI/ZO+xngCDvOSiDrN6naXcpF3f8uzns77iyM
-	DIS50UXJeiDEux79olHgFx1fNkACAwI0sPDHfWYSLlVNJOJxIsm/sq6hPyjur4UA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92cay8a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 22:12:46 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7LbqOU3029576;
-	Mon, 7 Dec 2026 22:12:45 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxqrfs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 22:12:45 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7MCiY48979370
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 22:12:44 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5FA5658064;
-	Mon,  7 Dec 2026 22:12:44 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BBF3E5805A;
-	Mon,  7 Dec 2026 22:12:43 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.17.198])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 22:12:43 +0000 (GMT)
-Message-ID: <eb6209c23ee1b127b17901f53884ffe901bb1e7a.camel@linux.ibm.com>
-Subject: Re: [RFC PATCH 5/8] ima: record data-signing algorithms by name in
- 'd-modsig'
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-        roberto.sassu@huawei.com, dhowells@redhat.com, bauerman@linux.ibm.com
-In-Reply-To: <DNETKLTF7K1T.17L08VPJ14O3G@redhat.com>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
-	 <20261127025912.1383750-6-bmeneg@redhat.com>
-	 <5fa765fb2576f4e06195f888c86afe226d103582.camel@linux.ibm.com>
-	 <DNETKLTF7K1T.17L08VPJ14O3G@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:12:43 -0500
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sd8czA/C
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso141834a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:13:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681593; x=1797286393; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7O10CRhWtOhHxZS0/RhyOawXoDvxTGbrY0jfNSakU/U=;
+        b=Sd8czA/CQmglFuLaSIM/YpfmStMh5YGp65YibHqIR1iNRHuppDdVRpy+laE9y/WS/V
+         JKljLFSbG+CUhRmjiacBIlk6nMqKTKl4DVlTIHzef9iRWYk1hK52PGBnONnGvadJO6oG
+         +2pczg2VNRDefz3wTwdSQv2cm+cskPCleKLD9eBmrhgFp+qAjN6S+6gFumMHFOL7Unb+
+         55VRgx9uS/YlJbaV+lOgmHxLd++opBjXedwkUeiyRku9gmt9n0OA7/7EVFxZkRCE0GOQ
+         xUOaHYGjWygxGRenuI3iBejMF3ZVfEFzMGYo1i60F7FDPBXDnYgoa5kDegRcsLkuNrF3
+         Pgfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681593; x=1797286393;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7O10CRhWtOhHxZS0/RhyOawXoDvxTGbrY0jfNSakU/U=;
+        b=myQoFADZ2UU3X4UZrzBiAxU6/ORTjmTB2EW/t+QYrB8nzq+Hb7Z9Qgf9WfTXflb6MY
+         lusY7POiKCyaJdFxzaGrlE85cQYMlKKDsgUv2LNOHPQHv9Fqx9ma0LWSSiDQblejUaoK
+         9eLELx3AnGdXSLnus1yQkl/OkooFaMQDgydmft8EsybqGz4q+DsUuntNhTQ6NRMyHqoh
+         9Qk63WsvNdFzAS3w1BMksGl2ROt+y9Eyb2ZGfjHMq1LVwIk4F4OJYTV8YRNc8XKg8kp6
+         DAusm4RK0tzvSRP3kdMmLaPpoTxcF05rZNPSgNHQYTQ/l0IvmX+BaiOuHthG/dI9Zuvn
+         qk1g==
+X-Forwarded-Encrypted: i=1; AL+hErEcmeutvVEU9Ry4D8deYiJjmWWQsT7VFmQbJPtepv3esWeeRcnKWEYVbUDO4vOHtkwm0YwUnPmjQBy5oec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQdcyF5iBavlNXwj2n7Whn0dH6iNMHO5XZFfO23FEdhYfMw81B
+	2tqoJ1WmvI+3HG+u3prGwiApa52909U7gl3NcWBovpvRzY/k/Lrvc6jQD9g8gll07sZ8d3ke+pA
+	GW8NVFw==
+X-Received: from pjbqe16.prod.google.com ([2002:a17:90b:4f90:b0:3b4:3183:3616])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3c86:b0:3b3:fc1f:a5c4
+ with SMTP id 98e67ed59e1d1-3b5e06924d6mr10230884a91.20.1796681593332; Mon, 07
+ Dec 2026 14:13:13 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:09 -0800
+In-Reply-To: <20261123153238.1036972-1-smish149@asu.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,140 +78,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b172f5e cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=e5_un94kkh0ag6WtW_8A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: qWFCRgWOzFNTDCjPZ4z02iekKPdX0jVD
-X-Proofpoint-GUID: qWFCRgWOzFNTDCjPZ4z02iekKPdX0jVD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX2KRoA6h4oPNW
- x7okAZJ+0LTNC2o3BXbpA3HFdAZcfNVSd3Ay2DLGd3b+d1QiFlZvQMPgGx60c8uny+YqEeI2Wn0
- Big8OLgIctN66J0csTvJIQevt2/qBpw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX8h+t+HdtOACL
- 4G9OeJI35WIYM8sBkliiiLhI1oowppxywYn7Oecd4CYxd8xGbZHKcgbEPnc8spcZm2AaoOYA+bd
- r6b5Crz56nwHsGs5VQalrUdhzNeOnGI448hG2651ptECP5pYmoa6REkNdz8byasLMNQ9F0asP9P
- R6kbU6DSMgu1m1D2bKG7KU+Wz6Y9/2gWKmnOVqz9A+HkIuIe4c4uzfB15xSE2R/z5+8KehpIxXU
- kN/7hF0JOk8G5bz+GN7/C8zVF0f0lI0b0UklHZ1fcQBKwf8OMm/pfSKGBqUNVRCJbnPZfALmxeQ
- K6DsDpJPwPlW++i+f1rcQ8+nl6OINRU95VDlzbKQtaMH5hcxXamDyZ+vvParlZhe5aAk6AmBYA1
- u0sP2lwiPb8jQ44/nLRmnuX8VxvsUVK36u/OMYOzUtTAPFG+u46C+4JDY1Y9UzAwF2jm78PRnJj
- yCglW3Bq/HKyA00vrIw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
- clxscore=1015 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070077
+Mime-Version: 1.0
+References: <20261123153238.1036972-1-smish149@asu.edu>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668107999.57624.13231543640297473648.b4-ty@b4>
+Subject: Re: [PATCH 0/2] KVM: Fix lost dirty ring entries when a vCPU is preempted
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Siddharth Mishra <smish149@asu.edu>
+Cc: Shuah Khan <shuah@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	James Houghton <jthoughton@google.com>, David Woodhouse <dwmw2@infradead.org>, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Mon, 2026-12-07 at 18:31 -0300, Bruno Meneguele wrote:
-> On Mon Dec 7, 2026 at 12:03 PM -03, Mimi Zohar wrote:
-[...]
+On Mon, 23 Nov 2026 08:32:36 -0700, Siddharth Mishra wrote:
+> A push to a vCPU's dirty ring can be interrupted by another push to the
+> same ring when the vCPU task is preempted, which leaves one entry
+> unwritten and makes userspace stop harvesting the ring.  Patch 1 fixes
+> kvm_dirty_ring_push(), patch 2 adds a regression test.
+> 
+> Found while fuzzing. An AI tool helped with the analysis and the patches.
+> 
+> [...]
 
-> > > @@ -451,6 +454,44 @@ int ima_eventdigest_ngv2_init(struct ima_event_d=
-ata *event_data,
-> > >  =09=09=09=09=09   field_data);
-> > >  }
-> > >=20
-> > > +/*
-> > > + * ima_modsig_digest_entry - encode the content digest of one modsig=
- signer
-> > > + * @modsig: the appended signature
-> > > + * @index: zero-based index of the signer
-> > > + * @entry: output buffer
-> > > + *
-> > > + * The entry has the DATA_FMT_DIGEST_WITH_ALGO format. A signer whos=
-e algorithm
-> > > + * signs the data directly (eg. ML-DSA) is recorded by the name of t=
-hat
-> > > + * algorithm instead, with empty digest (eg. "mldsa65:"), regardless=
- of
-> > > + * authenticated attributes being present or not.
-> > > + *
-> > > + * Return: the entry length on success, a negative error code otherw=
-ise.
-> > > + */
-> > > +static int ima_modsig_digest_entry(const struct modsig *modsig,
-> > > +=09=09=09=09   unsigned int index, u8 *entry)
-> > > +{
-> > > +=09const char *sig_algo;
-> > > +=09enum hash_algo algo;
-> > > +=09const u8 *digest;
-> > > +=09u32 size;
-> > > +=09int len, rc;
-> > > +
-> > > +=09rc =3D ima_get_modsig_digest(modsig, index, &algo, &digest, &size=
-,
-> > > +=09=09=09=09   &sig_algo);
-> > > +=09if (rc)
-> > > +=09=09return rc;
-> > > +
-> > > +=09if (sig_algo)
-> > > +=09=09return sprintf(entry, "%s:", sig_algo) + 1;
-> > > +
-> > > +=09if (algo >=3D HASH_ALGO__LAST || !size || size > IMA_MAX_DIGEST_S=
-IZE)
-> > > +=09=09return -EINVAL;
-> >=20
-> > Please test the digest first, so that a signer with authenticated
-> > attributes is recorded as <hash algo>:<digest>.  The signature algorith=
-m
-> > name would be used only when there is no digest.
-> >=20
->=20
-> My goal was to keep what verifiers can rely on today: a d-modsig value th=
-at can
-> be matched directly against the modsig's signature block.
->=20
-> With direct data algorithms, the signature covers the whole AuthAttrs blo=
-ck, not
-> messageDigest alone, so a verifier checking the signature has to use that=
- block
-> anyway and messageDigest in d-modsig doesn't really help much. Verifiers =
-that
-> today rely on a "sha512:<digest>" value as the signed content hash would =
-have to
-> start looking at modsig first.
->=20
-> In other words, with this patch as-is, "<hash_algo>:<digest>" always mean=
-s the
-> signature covers that digest, while "<sig_algo>:" means the verifier need=
-s to do
-> additional work with the modsig field. Recording messageDigest makes
-> "<hash_algo>:<digest>" mean either one, depending on the signer's algorit=
-hm and
-> the OpenSSL version used with sign-file.
->=20
-> That said, I see the parallel with sigv3 and if you prefer d-modsig to al=
-ways
-> hold the content digest when there is one, I'm fine changing it, and I'll=
- add to
-> IMA-templates doc that the signature may cover it through the authenticat=
-ed
-> attributes.
+Applied the fix to kvm-x86 generic.  I don't have bandwidth to review the
+selftest right now, and it's non-trivial (I'm not entirely sure I even want
+to carry it long term).
 
-'d-modsig' is documented as the digest of the file without the appended mod=
-sig,
-and it's what a verifier uses to validate the appended signature from the
-measurement list, since 'd-ng' includes the signature.  With authenticated
-attributes, the digest contained in the modsig is the messageDigest attribu=
-te,
-so that is what 'd-modsig' should hold.  A verifier can then check that it
-matches the attribute and that the signature covers the attributes.  It is =
-also
-the hash that 8/8 checks against the blacklist, so the value measured shoul=
-d be
-the one that gets blacklisted.
+Thanks!
 
-Yes, please record the digest whenever there is one, and document in IMA-
-templates.rst that the signature may cover it through the authenticated
-attributes.
+[1/2] KVM: Disable preemption while pushing to the dirty ring
+      https://github.com/kvm-x86/linux/commit/8edb2a45c382
 
-thanks,
-
-Mimi
->=20
+--
+https://github.com/kvm-x86/linux/tree/next
