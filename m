@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603667;
-	b=Fe3A2rZE1k+5xf29Qeit4azc/G6cMiRbRXsIb4H+X3/Jof8kpnEfPZzVFyhWG1TQUIsd
-	 pQqRfodPNvn6VkC/e5i8o/RtDIuKS2WzKEkfVCr2Gbiil2ZLmQpXiqPZp04aM3wKpk1tu
-	 ZKgRV4iTh0PjIw42XrMQuNSfbE3GU2lBiJNqe4C82FTR1HPlYqNwi0z2E6AXt6EvUB6cz
-	 nMHzPFjAtvyTq9LVyQE0ow6e90RUSNM9vNwqXvfm7FjP4gKCmYZ1w0nA/O3KtefV50oUa
-	 H0dwY+btYvhaO0KTYJCM1J+Vn5h/fGDOYzd2vC9T41XnWleqiIhVUBR+tEW/G5rVzYA==
+	t=1796603672;
+	b=l/AwJbbV/YHMTNIxsfEQ73eioALNkDQhkcwpcLp50pDMuAira1rbfJsVixp37eD7P2AV
+	 uSkAoK3KXG4TxE66fqz/FuKJ5FCIYkTWCvEEf0hkHUz5+wwE4XeF6w29LpUu+GeB5863X
+	 vfrVm9F25d5dt6iMcUCiAflCJ5vBMs8gzB5oOjnC7RHBLasQJPgzdfqWlvjGDE6Jq4br5
+	 oDdWEJNNRWtAJhc5ASQO2H6ueL/qoeS4JYSJ0V4lw2P0tGNAWkwIHqtWlb9Lxvo2/qhtB
+	 YSIBMoo8WoWAODfHuLzw2zT1vkDlUuTw4nhgXaV2Jaikp/azUBkX0J8wt8CefUo2biQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=gTVSWLBzoTBAm24+cA6/GdFL474cmIj/th3tznjzGu0=;
-	b=Fi7ykBLWMlxpWJ1ysPuGMEXdHKlvaQ2cr6tJwY71+nFbkuPyaqBSyPknYKYUFxcPybhS
-	 9lSPXZqlinGnpV4wT+XxuzyqKUn7GIWHFWjA18PPncpdbEQMPTgl5o6UGtlinQ6KyWGEj
-	 lsyNjpqxztLO5zXgSOSnhsoVKiveNyy/VF3tUheA8ZMpzTGiQpl17+D66YF+7fFKharnn
-	 D0Fq7qfE4JL5mTsS/MXzixnsucpMVCdx47BrMwtdvR/BDJEafsgXJMiJYkCF4rbzM3u80
-	 DcF0NnzDHDtBSPqdX5+b1uHmarcV80vkyyWxaeY4I5lpT9awie5tT/11GIC7E+oUXHA==
+	bh=+qCmMK8/IQP+rtlEZ0pmMtreNxllvejs0VvLj12GqxU=;
+	b=Rs99I7ysjGjnAy0+SqmCYQu12Nk3eMXNtK4+SnV7Ohb0MncqD1S9eIBGIDshGy+bh/ll
+	 jCP5ahWCU1xS/ueK7zhZ5NuJ61Zy372vS3ixLbmP3HKwRUM1c1fKjRcx3giuobWtF6CHl
+	 L0o4KcW4v5nCLgc/pEFxHvnUx1VBQrqtsGx5iJlWDz+1Zab8ynoaHU9pl0VXGOmJIMVEf
+	 Z1uuDqKb5A4XDCIYxT2I61Tf/6p40FS6uVKMXlbeUhB0DZuPefNGUNkSoGHzaQ+n9jmy8
+	 B5NSUiSCbzBYKKqskqoeiUDHLAjJIXx57v2qM2xjopBTbv3hcVg+Z/FzTOn+grh6Q7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gGaezspL;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ix11tOUp;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69913606A333
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69913606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87305606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 00:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87305606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gGaezspL
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-847e2926d94so5397485a34.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 16:34:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ix11tOUp
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38751f8cc15so7960593eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 16:34:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796603666; x=1797208466; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796603671; x=1797208471; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gTVSWLBzoTBAm24+cA6/GdFL474cmIj/th3tznjzGu0=;
-        b=gGaezspLSd7tYFiKUPnVO5iXTa+/hI61ZMxRGawM6oPtHAN0Wn0HXgw+G4e8wJdfnd
-         UgVeQ0X7G3Ysk3expQhD7cKAMWgTdHKYV6zkI3T34NlGDKfgW6IQ4qhBXxVctOJDIZGJ
-         EAcg/xdp9ZsrxvQVjdm7fSwcUt1sbKNS+CqjdeuKkr882m7AlteU0q1mldAS/ZHg7XyP
-         RuPngGpXjo9anKqC2wqtvfZ3Vr6+zVzz4ocZPMPw0sjgOT35xzyWLBwTO9XmU1eIeXwJ
-         dDBq+P7zFA8A5/eUJ4Ti8AISX0Q8y6FQmwuUNz1Zg7963P8pt2WCt3NOibcrSQSkXGqb
-         mVgw==
+        bh=+qCmMK8/IQP+rtlEZ0pmMtreNxllvejs0VvLj12GqxU=;
+        b=Ix11tOUpqSITyh46QU0QNBX+nTINYSceaYiNK0+9P3PmW2JmbJKOd3QaR43b43Fph3
+         EndtwS8j+FENCxjs95GXMu4dEjz83VJY4wt5NAjFGNLGIVGpn0gkuCscEtoiClILhMb0
+         eUNdAh4DlZCAgR+qv3ksQ9F8KRQj4DgKGFYOTAa9wti5CQ6L1v8+AgFost5+9F5v16mM
+         AxwGacAyhihShvfVJ9WCw58OE7s7ZSPE2GNyV8DaHHOESf/UmPNeZx6bXwQe3UxiTfVt
+         NwGbHCw8bGAj2C3uWL+11pW64bijbio5oyDk0txzqiS9riHo75jfUJW4fFo6sRnvnMDG
+         8WsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603666; x=1797208466;
+        d=1e100.net; s=20260707; t=1796603671; x=1797208471;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gTVSWLBzoTBAm24+cA6/GdFL474cmIj/th3tznjzGu0=;
-        b=P2ldIbSqp5jDmUO/0+pmUAWP3xMx7GoR1eryPtRlIcuuPt2qXE+IG9bcPn/lz3UE/C
-         zFGOYhK8hRCjXNYY1AU46QozJRDJXu5xYHFyniSpLUyN/EWHH8ivH5tQ2gPqedgyzrG7
-         WQPnANbk7UZwgaHL4if5oEOrIstXQT0yPddKosuJkZ7iJwtxHZ9ew4EcxjZcunbfSwe0
-         7UjsM8loxOQS2HWA/Fi1MMRny9RbXu7Fg59UlMlT05Dq4hPiIai0HSFfL3vHyoRGbM1z
-         Gz7HC1w36UJ8yrSc+oObBZEi87WYFDTtMVGIj/fcQSI0Ba7mEIcfT6tUjLlOs8iEhigH
-         0aaA==
-X-Forwarded-Encrypted: i=1; AL+hErFYCeNEY+cDp/AnB3EPg63SwgA741jrIrQdsJ/Y8ccdXvDRSLhRKoNivrFqTZ1ATbdwkCc7hPusQbJPOj4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFb5UgH+h7XuxDToV4Mf16hI1Hk4fn6pBNX2rW7/B/yGNlxncYy
-	mNNpSMmy1ot3yi/UFZhcZMCN13hntG/8bssc8sHuU32Xx76pPX+cBTQ6OahRyNi97j9VLZyv1Hi
-	wFQPFRS7s3A==
-X-Received: from oatm22-n2.prod.google.com ([2002:a05:687c:4496:20b0:49e:13a7:3e26])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6871:5d03:b0:4ae:20:440a
- with SMTP id 586e51a60fabf-4e3d67ff2camr7330961fac.26.1796603666207; Sun, 06
- Dec 2026 16:34:26 -0800 (PST)
-Date: Sun,  6 Dec 2026 16:34:24 -0800
-In-Reply-To: <CAD++jL=SqWovFNEjtqeEFjOx3g_1P6fK947swLtJC2O2zV-=Mw@mail.gmail.com>
+        bh=+qCmMK8/IQP+rtlEZ0pmMtreNxllvejs0VvLj12GqxU=;
+        b=jsCctnR3vd7E8Spn8OPAlAkqocb+P53O5UbPsK013DsOBcMnbn89Sn7xl6l8kUp+Sm
+         AvBblYcMH121FvkKC6KELJJRbVXHKJggcJHTevZYIduF+eXNa8v/Gp9VWH35yXbAu4eG
+         8Ei0Tf7tG8Rvx1dNCc7JQi/7n6OmmO/HOmOyNj6zJJ3CzZl4w51LucFOs9mWfSlzMU5l
+         r211V4NuLNxFpylx2bcRs3cF9AJwQFj4EHwtIw6KN4bk57fba6mcEu1FsBm16TyoAKDr
+         +yJ1sneJYNgqwKKQoXxQeX09k5LPU+78SSqt+tMT/ErcFgF9x2EJntgSso7R5OS+BkGN
+         i0lQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZKPs5h5QKzBjQIneu3Id+PluCHiA8WJUxoFpQGLk+5FF5ePVe45fgydX8kB63qjEJLlxym45tJdWc5Mo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgu8BjpXOuIBOms0y0IMiA47yaCwgR3GjUh0X3PCd7uZ710vY3
+	xYMR1eYgVrP9k8axKex9xz1p4mST8FBkZomXLqs46pvF5OFyQFILbSMLHA4SqzmcyohCZQ0419l
+	UFjbSK4JOSQ==
+X-Received: from dybho21.prod.google.com ([2002:a05:7300:c695:b0:384:e0d0:f88e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:7183:b0:386:b6e2:9fa1
+ with SMTP id 5a478bee46e88-387521ff696mr9960630eec.34.1796603671252; Sun, 06
+ Dec 2026 16:34:31 -0800 (PST)
+Date: Sun,  6 Dec 2026 16:34:26 -0800
+In-Reply-To: <20261206172225.3911047-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,24 +79,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261206172221.3910807-1-irogers@google.com> <CAD++jL=SqWovFNEjtqeEFjOx3g_1P6fK947swLtJC2O2zV-=Mw@mail.gmail.com>
+References: <20261206172225.3911047-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207003424.551225-1-irogers@google.com>
-Subject: Re: [PATCH] power: supply: ab8500_fg: Put kobject and wait for
- release on sysfs exit
+Message-ID: <20261207003426.551341-1-irogers@google.com>
+Subject: Re: [PATCH] soc: hisilicon: kunpeng_hccs: Wait for kobject release on unregister
 From: Ian Rogers <irogers@google.com>
-To: Linus Walleij <linusw@kernel.org>, Sebastian Reichel <sre@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Huisong Li <lihuisong@huawei.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Linus,
-
-Thanks for the review! Please hold off on applying this -- Danilo and
-Greg asked that the kobj_type::release follow-ups wait until v7.5-rc1
-to avoid conflicts with driver-core-next, and Greg also raised concerns
-about using wait_for_completion() for kobject teardown without testing
-on hardware [1]. I'm withdrawing this for now and will revisit a cleaner
-approach after v7.5-rc1.
+Please drop this patch. As Greg pointed out on a sibling patch [1],
+using a completion in a module's kobject release callback has a
+module-unload race under CONFIG_DEBUG_KOBJECT_RELEASE, and these
+kobj_type::release follow-ups should wait until after v7.5-rc1 anyway.
 
 [1] https://lore.kernel.org/r/2026120729-grooving-gesture-e2b1@gregkh
 
