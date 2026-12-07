@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669971;
-	b=MLZTwMn9c1HuYfNtoBt8ApaZCTYJkWcl75EE1vbYB2TA2CN5tZz1tPpoUkb3XtyTcOVG
-	 8mKqsogRgKiiy6KYtN9JEtr1ZnbQUp9A6UVClrzw+tq/72WEFyZVm/L1rMCuuvo4Pr49c
-	 CaRMPLtiM4qpZpX/4E25fvQPi6xN9y8GnUPaBbkBW+TooYovk37tBaj3IZclCGlX0tthI
-	 wKjr8sJAaHhhKZ34zqjHlaqeXxzQxSfxZk0Qyu1XCSVRaJYWc7SLp78qUycqwYb9zEg41
-	 OfFFi9tJhW8Yh6YTFrEjSuT2gqQVhdSdvirBgts0LNx/B0Gn1bduSsHLLllY7Bkz6Gw==
+	t=1796669991;
+	b=JPHbZZFiDG54qpsAQqDW/L+Nsdpgsxr6vKOQ6reHv8UCfH73nMbMzjFTqwSuaHv4AkMt
+	 3PH5vWwSwHvDuGvU5JHOF5VDX8G3CuFNeLzPGIbcluiHjsXq6eyc24DmxSf9bv0EcRMhE
+	 MmRpouMDBO7+JekDlRs67iZZFxJKCipdkFRpe3IkicOwk4RDNMqtAGXsFqowrZ0gtJYDc
+	 1xShdnO1UvyNnaBP58MJeehPWwS1Gv8LcSlRBoRIn5WLZiYs3GE3VRCeMAJ65qgyQjDI0
+	 tJopDKw3ujBVQmYh9A6vPPAgdXILO0MUduVc1YcOoQiUMfmW8BmEWr2K4Z+1hHY4etQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669971;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=xZlVGOCYfueD4zUKvp0j582nKgTUlxifNbGL6uTMQ+o=;
-	b=nqPoqRC8V3qa182PM1L0rghGN8tFieIvY7OHhdMnlRmDAE+S0Zf85CGuf0h/a21CP1z0
-	 vm6ysB5JnKIL1JU1rvKal+TLhJnJ3yTakqd1ZMryHbLdRpHWDqQ80ZqL8iz2ijMZTNXi+
-	 sso0oll8aFREKy4xB0NNCWN39c131E891+Fnkt4cN/cLkzsBg76LuOCGVogOcl/Xegct1
-	 J9HfN2m05+W5qO8/wikurerQ8RZOnPos47SQ6mMiOpmizwrVnx0c0Dqf/ymDgkyvk+cWO
-	 nCYVR2Ty+9qFQg++B2PKPk3hjWr1H7cyXUc+eICEBb1oTb9NgXHdVKgljntI4iHIKyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669991;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=M6vfeAwrYevyaEQodMfvO6kxYocgsvgFlV7myaVP7wE=;
+	b=SyP94JMQR9VV1RypGVx/DfVOqR2NHrUSM1y5+8WUTQsYfc39EtnJT7NQxZiPgLKqKWlA
+	 7kmbBYNsbZTKT7PcIBTmuvQDzHuyF1xEvvUEV+PqPcx/AFX05SzqxcoAaNQ9wHDAzlBKv
+	 bgyl/KFKEQ/R9xMwFThg23bBtbRXQzYcxoG++7JbF2pUNqx5/5/cNjzINk4/AqysJdc63
+	 BaZc2u8IyicVrFGmJua8AafEOtPY1Xblb6raLTRoGaDCe3ViTOA2yGIwv+xtssgfhmhfa
+	 F3O0eVozXHjtFa429RPcLU3+gKk+QRzud8mVZ+BlcCw67rLeyLpRz52mYj2Ox4O36ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B+TZB9cE;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpFiblnh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E02606A31D;
-	Mon,  7 Dec 2026 18:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E02606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66429606A32D;
+	Mon,  7 Dec 2026 18:59:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B+TZB9cE
-Received: from smtpclient.apple (unknown [219.143.180.254])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a5534d;
-	Tue, 8 Dec 2026 02:59:26 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpFiblnh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAF3E1F00936;
+	Mon,  7 Dec 2026 18:59:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669991;
+	bh=M6vfeAwrYevyaEQodMfvO6kxYocgsvgFlV7myaVP7wE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EpFiblnhjY/T7ZmHFGAxsB7GutGDeUeoxaXDLcpdvIH5c4p3RIrW77rKP6gMBPgJ4
+	 2PjtjzUFz/9cygN6muSfK/J5UkEA2M0OZEstiQts6a6EgweTvOEoTeL7FNO6p/HGJj
+	 rOTgtIZfg2lj++w/tqf2nKuQDlOGCJmUSGyXi0TIoYzkF5KRe5Mv+e+oHFYlF9Ef5H
+	 pa6n0D/0SoLIz7OoqrTyBogfExF9E4TGavQKKqO1eEzRWiCsspdQwt6hQpgtA3Zh3F
+	 iiSaum3Or4xZiIP185R2nzhNvCO5siaCALs9wqT+VWIJ2Q8f2sG8neyJ7336sFvTT7
+	 3krVMlxA8FP/g==
+Date: Mon, 7 Dec 2026 18:59:45 +0000
+From: Conor Dooley <conor@kernel.org>
+To: gaohan@iscas.ac.cn
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Inochi Amaoto <inochiama@outlook.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Han Gao <rabenda.cn@gmail.com>, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH 2/4] dt-bindings: interrupt-controller:
+ thead,c900-aclint-sswi: Add T-HEAD TH1520
+Message-ID: <20261207-smirk-amigo-e06a4eaef447@spud>
+References: <20261207-th1520-aclint-v1-0-44c738580a61@iscas.ac.cn>
+ <20261207-th1520-aclint-v1-2-44c738580a61@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,122 +67,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] mmc: alcor: init cmd_mutex and timeout_work before requesting
- the IRQ
-Message-Id: <55847919-D1CB-4154-B484-85DF557A8553@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:59:15 +0800
-Cc: linux-kernel@vger.kernel.org
-To: Ulf Hansson <ulfh@kernel.org>,
- Pan Chuang <panchuang@vivo.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- linux-mmc@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251e0068a03a1kunmf21879b8126442
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0gaVkJDQh9PTEIaSB0fHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=B+TZB9cEkY+7mHXFA5RFW5y2pDaEglAgjV4CX+wwz4Xozzgp5k3wIXJinH3Q2KtKDDqSbVUR7oekAAE5IcR49Yf9VoJyNnWQpI6DAIK2caMuDQKwKLz8gO+V8oYcJXYptt3aGPbgt3XRQ4Nm17Wg6O7a0aHimq9gU01t172zsIw=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=xZlVGOCYfueD4zUKvp0j582nKgTUlxifNbGL6uTMQ+o=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="U0vUA6Wtd6FmwP/q"
+Content-Disposition: inline
+In-Reply-To: <20261207-th1520-aclint-v1-2-44c738580a61@iscas.ac.cn>
 
-alcor_pci_sdmmc_drv_probe() requests the threaded IRQ before it
-initialises the mutex the irq thread takes and the work initialised next
-to it: devm_request_threaded_irq() comes first (alcor.c:1102),
-mutex_init(&host->cmd_mutex) and INIT_DELAYED_WORK(&host->timeout_work,
-alcor_timeout_timer) only afterwards (alcor.c:1108-1109). host is the
-private area of the mmc_host allocated by devm_mmc_alloc_host()
-(alcor.c:1087), which is zero-filled, so cmd_mutex has never been
-initialised in between.
+--U0vUA6Wtd6FmwP/q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The IRQ is shared (IRQF_SHARED) and the action is linked before
-devm_request_threaded_irq() returns. If an interrupt is delivered in =
-this
-window and alcor_irq() returns IRQ_WAKE_THREAD, alcor_irq_thread() runs,
-and its first statement is mutex_lock(&host->cmd_mutex) (alcor.c:576) on
-that zeroed mutex. With CONFIG_DEBUG_MUTEXES=3Dy this is reported during
-probe():
+On Mon, Dec 07, 2026 at 12:44:21AM +0800, Han Gao via B4 Relay wrote:
+> From: Han Gao <gaohan@iscas.ac.cn>
+>=20
+> The T-HEAD TH1520 CLINT uses the C900 ACLINT layout. Its SSWI is at
+> offset 0xc000. The SSWI raises supervisor software interrupts when
+> firmware sets MXSTATUS.CLINTEE. Add a TH1520 compatible.
 
-  DEBUG_LOCKS_WARN_ON(lock->magic !=3D lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, =
-CPU#1: irq/26-alcor_sd/80
-  CPU: 1 UID: 0 PID: 80 Comm: irq/26-alcor_sd Tainted: G           O     =
-   7.3.0 #1 PREEMPT(lazy)
-  RIP: 0010:__mutex_lock+0xa49/0x1500
-  Call Trace:
-   <TASK>
-   alcor_irq_thread+0x28/0x640 [alcor]
-   irq_thread_fn+0x45/0xb0
-   irq_thread+0x275/0x470
-   kthread+0x1dc/0x220
-   ret_from_fork+0x3ca/0x530
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
+FWIW, most of this information is not helpful as it sounds like
+differences. Only the first and last sentences really are needed.
 
-after which lock debugging is disabled for the rest of the boot
-(debug_locks_off()). With CONFIG_DEBUG_MUTEXES=3Dn and
-CONFIG_DEBUG_LOCK_ALLOC=3Dn the fast path in __mutex_trylock_fast() only
-tests lock->owner; an all-zero mutex reads as unlocked and the =
-lock/unlock
-pair completes without a diagnostic.
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 
-Initialise both before the interrupt is requested. timeout_work is not
-reached from alcor_irq_thread(); it is initialised next to cmd_mutex and
-moves with it. If devm_request_threaded_irq() fails there is nothing to
-undo, as before.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Fixes: c5413ad815a6 ("mmc: add new Alcor Micro Cardreader SD/MMC =
-driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+Cheers,
+Conor.
 
-Tested on v7.3 (x86_64, CONFIG_DEBUG_MUTEXES=3Dy, =
-CONFIG_PROVE_LOCKING=3Dy)
-with alcor built as a module and no AU6601 hardware: a stub registers =
-the
-alcor_sdmmc platform device with a fake register block and raises the
-interrupt while probe() is between devm_request_threaded_irq() and
-mutex_init() (window widened to 1 s with a kretprobe). Before: the
-WARNING above in 9/9 boots. After: the WARNING in 0/6 boots. An
-interrupt with a zero INT_STATUS (alcor_irq() returns IRQ_NONE) gives no
-warning either way. No new build warnings. Not compiled on master.
-A reproducer is available privately on request. The unmodified driver =
-still
-reproduces on v7.4-rc6 (master 292ac9b693fa): 3/3 boots show the same
-DEBUG_LOCKS_WARN_ON with the stack at alcor_irq_thread+0x28/0x640 =
-[alcor].
----
- drivers/mmc/host/alcor.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ---
+>  .../devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml=
+ | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/interrupt-controller/thead=
+,c900-aclint-sswi.yaml b/Documentation/devicetree/bindings/interrupt-contro=
+ller/thead,c900-aclint-sswi.yaml
+> index 0b34ed5b4639..fab444437d6a 100644
+> --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-a=
+clint-sswi.yaml
+> +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-a=
+clint-sswi.yaml
+> @@ -30,6 +30,7 @@ properties:
+>        - items:
+>            - enum:
+>                - sophgo,sg2044-aclint-sswi
+> +              - thead,th1520-aclint-sswi
+>            - const: thead,c900-aclint-sswi
+>        - items:
+>            - enum:
+>=20
+> --=20
+> 2.55.0
+>=20
+>=20
 
-diff --git a/drivers/mmc/host/alcor.c b/drivers/mmc/host/alcor.c
-index 45528909a758..892a62a19593 100644
---- a/drivers/mmc/host/alcor.c
-+++ b/drivers/mmc/host/alcor.c
-@@ -1099,15 +1099,15 @@ static int alcor_pci_sdmmc_drv_probe(struct =
-platform_device *pdev)
- 	alcor_write32(priv, 0, AU6601_REG_INT_ENABLE);
- 	alcor_write32(priv, 0, AU6601_MS_INT_ENABLE);
-=20
-+	mutex_init(&host->cmd_mutex);
-+	INIT_DELAYED_WORK(&host->timeout_work, alcor_timeout_timer);
-+
- 	ret =3D devm_request_threaded_irq(&pdev->dev, priv->irq,
- 			alcor_irq, alcor_irq_thread, IRQF_SHARED,
- 			DRV_NAME_ALCOR_PCI_SDMMC, host);
- 	if (ret)
- 		return ret;
-=20
--	mutex_init(&host->cmd_mutex);
--	INIT_DELAYED_WORK(&host->timeout_work, alcor_timeout_timer);
--
- 	alcor_init_mmc(host);
- 	alcor_hw_init(host);
-=20
---=20
-2.43.0
+--U0vUA6Wtd6FmwP/q
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcCIQAKCRB4tDGHoIJi
+0iLZAP9DFRkNDU3JtQ+DrfrckzQtJciY09uI+FKRPTEgJQx+XQD8Dt4uLiIqRRjj
+k7t1f7e5hNq++SO0bf3/xJeThabMjwE=
+=qeiO
+-----END PGP SIGNATURE-----
+
+--U0vUA6Wtd6FmwP/q--
