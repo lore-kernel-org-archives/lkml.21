@@ -1,55 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669469;
-	b=WJ93TwvP/g01qWIDt8//xDUMW4QkkmcvW3+KvnaSogYrCvVtErXLV6khsowPL4h8iGih
-	 Bax+CXx/pLaFMN/UwtsXqvS0736w8RD5yUFfwphXGuAccg0d49gh9zPM4DDHbAPhGN5iK
-	 U+jYhLpcU2Zb6qwBa1JBU8vyCi4mohenk4JRY8xApsMwkZe60+8U2mG5cKgZdfu6691Fl
-	 puNYxQk5+t1Dt+05vT+VnvWpqfLqFprMVQKRNiY+e6NSkfMkT42SDBb25qlhoBAKG55bw
-	 WvIbGpWETgVYofs8dNo3QDafrdIjRP33ZiYbOO7d1CtC6Zx2l04MbbjMcOVQ/RD/P8w==
+	t=1796669492;
+	b=WUFcz3fRTLL3j9rsCNSUf/1RR8IDriQkOJFrkDtYF61ymiZ3JjMANO86S+YOmjknM23F
+	 J+6pAQgQj1/J1HS1xVLpYKw03D/vvZ4CqkbD//c6PIxWlFG2RYRkz5BagsXze0uuQRG5b
+	 E0e2qn9ynR+ZLTl0LnYwHo4QRDI9JD/UOv0/4OJPscLPvQz4sEF1ZcE8suNSdJPH/71w3
+	 o6sWL9C60/lB2yufOSEHmYvfaa+2/p8kFn123NcU+qL7jnsP0gglDhtm5KKdwu8Ib9qh9
+	 0npAfGq7qQ/xkTjVQJoQ30Qfa6nudk9xuCN28LYhE7lNL5k/fRALfFA5e1UYzcc6N2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669469;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QXNXQ3iQ7+9jbOtkMI2PUfNy9m7QyA7f3E3XXxaC1cw=;
-	b=jdgIV/ljxqGW3pLNf+WSmGv3GnN7tfZE6nASV2ZNjHoYO8kTtOsOi+li2HWx/Tg9H/Db
-	 p6POrWMVTh/jKmmf+IaLikrYCbmSAb2mQK6CnxpX9JyOCiq9wU8JfPMW360SF0xhJvNva
-	 7B57vAwVfDQIajJnt1/QeWHRY3pDxcIAMeFsg7THndHR1HKwzAu7J2XZT0tJX4Ckf0kMv
-	 l9tqWQDFS9Z30/Sg9GkiWy9BguQ96Yiqdj/0SDrZ1rIGEDaPrGnTtwnlXsrnwodLtHR+b
-	 cF1iqXcD85DkB/4q2x9ZJZBMxYzzNjUrEW8IAPnrmW0nT3EjrsbWLYpn5icVMhRrZsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669492;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=/F0hrwwgnIrl8jy+pj3mfdnySTRKxvbuKocj4SCnHYI=;
+	b=WcfcMy2aaxxDQeRtGmOQUJssJJau3k6XEtjvQBmTU8duD07ty7Us/5VW4IYDVwxoTrPN
+	 butqqw7fXoCbW7b3wmyT6cefx3ZCbM6FwITQvcUmviTD6Vg+9V4pXWrsSYzGieyKDZvqK
+	 tLa1S31n4T5tlyPbLQv8OvTd7YElfAF3Ut1UH9jC60RLtYMW6WSfhXHc7XCcp/HWy0rof
+	 hrXmMNIzrDrYSpbvAOZY7qjlv12wU7fxZ9aZTzkxRy5WNPjEkbvk5Ye1QdtxgcbqwZz2a
+	 J9dWCE4fJ4G5DhoCFxm5jLo8uGE8oZpv2DCd2sg1rmPczVU9m76beaI+PJ/DodhE3uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnjJr7hb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HgUXLCTb;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872FD606A330
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:51:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7812D606A31D;
+	Mon,  7 Dec 2026 18:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7812D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnjJr7hb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC791F0093B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:51:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669469;
-	bh=QXNXQ3iQ7+9jbOtkMI2PUfNy9m7QyA7f3E3XXxaC1cw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WnjJr7hbLp2ptzF/8L2O1xDFWcADqG4NbsydjRip0IAC7vTqZObXydYHm2+oUo8YJ
-	 to1+f2DTTQ60ZDyWR7ekCpAaVvL47zr/2z5+L7iTwZiHITvkGPhGpzxYIx0mwytdHn
-	 fi55UMiB764PZuson7Phtx8iDNeGLNdPeKZrow09L474fHCycFZxqeXEnJq3gxyVpR
-	 y+7Oy7o+D8RD+HKwTMkh6GviUIJ/gCukSHJ/9K01u674iFAPzPgEkp9u9QAb3A0Vzf
-	 LAlYFdtZ5gxmpb6m9JcZRDu+t6UHuJ64MPb9M3CrEm3RRR7SUkYhDpKpH+nq73A1VN
-	 tfa7hVJEf/h6A==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so891883e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:51:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF0PQ8khnR5V86sfYZTmeliH1euWigrghjLiD5+YgxFKDTdTkCBi/3vDRStp/CKFxgLnF+mljvubnszdTE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAFKcQs6WbQ9pgoWhDxOdz+k2LSPn4Uxve+yZACfjYgrheUau3
-	Az7ivYivNxistxmQy1AkaJu1xyb2aRgOJKfnxS1sjG23VFd6KEH1ilhDLWQtMSs5dXg0JMqc91c
-	cTr5DZwf/bHWeJWwzDO1vk2LkI6m8Yes=
-X-Received: by 2002:a05:6512:124a:b0:5bf:aa60:26ac with SMTP id
- 2adb3069b0e04-5c3861e745cmr2525144e87.67.1796669467542; Mon, 07 Dec 2026
- 10:51:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HgUXLCTb
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a2ea58;
+	Tue, 8 Dec 2026 02:51:27 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,130 +48,148 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
- <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com> <87zeuj6edz.fsf@beagleboard.org>
-In-Reply-To: <87zeuj6edz.fsf@beagleboard.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 7 Dec 2026 19:50:55 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iWgKCiAiwan7S0E_Wr-SGQTfvmNoa1awMBwD9e1sv39Q@mail.gmail.com>
-X-Gm-Features: Aa3M54r4UuSvyIkBel-fHcfbEf3SXXm00VsEkafp2JiRlT7V3TPMgK1V1yR1sug
-Message-ID: <CAJZ5v0iWgKCiAiwan7S0E_Wr-SGQTfvmNoa1awMBwD9e1sv39Q@mail.gmail.com>
-Subject: Re: [PATCH v2] ACPI: power: Evaluate power resource _ON methods exclusively
-To: Ayush Singh <ayush@beagleboard.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] power: supply: cw2015: Allocate battery info before 
+ registering
+Message-Id: <A8F16B4F-D0F0-4A5A-A48E-B247AD6C8BDB@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 02:51:16 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Sebastian Reichel <sre@kernel.org>,
+ Tobias Schramm <t.schramm@manjaro.org>,
+ Linus Walleij <linusw@kernel.org>,
+ linux-pm@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa251d8b86a03a1kunmd82a1ec8125fba
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHkMZVhlCSUJDH0JCGkhNQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
+	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=HgUXLCTbQMpWgmb5NgsrkwDemNa7T02VG/4Ct6gUDhwwbmQ+OiRQoEs2aUNyQNLzxVGqGhR0vfTmcFTrTVZP4EnT1LqGc7sfjb/a1bh/bG4QmXpDbYpS/zDmSWhTMURWK/JGsM61vL2W1sjo+9yQiVIu89JC/wEAdXe5ZfpVqco=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=/F0hrwwgnIrl8jy+pj3mfdnySTRKxvbuKocj4SCnHYI=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sat, Dec 5, 2026 at 2:33=E2=80=AFPM Ayush Singh <ayush@beagleboard.org> =
-wrote:
->
-> "Rafael J. Wysocki (Intel)" <rafael@kernel.org> writes:
->
-> > On Thu, Nov 26, 2026 at 6:21=E2=80=AFPM Ayush Singh <ayush@beagleboard.=
-org> wrote:
-> >>
-> >> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive i=
-n
-> >> the second M.2 slot is frequently lost after resuming from s2idle:
-> >>
-> >>   pcieport 0000:00:02.1: broken device, retraining non-functional down=
-stream link at 2.5GT/s
-> >>   pcieport 0000:00:02.1: retraining failed
-> >>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 ms=
-ec
-> >>   nvme nvme1: Disabling device after reset failure: -19
-> >>
-> >> The _ON methods of the two M.2 slots' power resources update a clock
-> >> control register shared by both slots without any locking, and sleep i=
-n
-> >> the middle of the update. Since the root ports are resumed
-> >> asynchronously, the two methods can run concurrently, and one of them
-> >> can undo the other's change, leaving that slot's reference clock
-> >> disabled. Its link then never trains.
-> >>
-> >> The same symptom has been reported on the closely related IdeaPad Pro =
-5
-> >> 14AKP10 (83JL) [0], which likely has the same problem and should be
-> >> fixed by this as well.
-> >>
-> >> Evaluate power resource _ON methods one at a time using the
-> >> acpi_evaluate_object_exclusive() helper. With this, 20/20
-> >> s2idle cycles succeeded, versus failure within 1-2 cycles before.
-> >> Also tested in normal laptop usage for a few days.
-> >>
-> >> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
-> >>
-> >> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
-> >> Assisted-by: claude-opus-5-5
-> >> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
-> >> ---
-> >> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
-> >> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
-> >> every s2idle resume, while the drive in the other M.2 slot (GP10) alwa=
-ys
-> >> comes back. Updating to the latest BIOS did not help, and neither did
-> >> disabling SSD power management via kernel parameters or recovering the
-> >> device from userspace.
-> >>
-> >> The "broken device, retraining non-functional downstream link at
-> >> 2.5GT/s" / "retraining failed" messages come from the Target Speed qui=
-rk
-> >> reacting to a link that cannot train at all. The actual cause is a rac=
-e
-> >> between the two slots' power resource _ON methods in firmware, which
-> >> can leave one slot's reference clock disabled, as described in the
-> >> patch. I can share the relevant AML and debug logs if useful.
-> >>
-> >> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
-> >> within 1-2 cycles without the patch. I have also done normal daily use
-> >> testing outside of synthetic suspend.
-> >>
-> >> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
-> >> the same root port [0].
-> >>
-> >> As suggested, we now use acpi_evaluate_object_exclusive
-> >> unconditionally.
-> >>
-> >> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
-> >> ---
-> >> Changes in v2:
-> >> - Switch to using acpi_evaluate_object_exclusive() unconditionally
-> >> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef431=
-90b1@beagleboard.org
-> >> ---
-> >>  drivers/acpi/power.c | 2 +-
-> >>  1 file changed, 1 insertion(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
-> >> index 23a4e207a01e..82c8af6f8c7a 100644
-> >> --- a/drivers/acpi/power.c
-> >> +++ b/drivers/acpi/power.c
-> >> @@ -368,7 +368,7 @@ static int __acpi_power_on(struct acpi_power_resou=
-rce *resource)
-> >>         struct acpi_power_dependent_device *dep;
-> >>         acpi_status status =3D AE_OK;
-> >>
-> >> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
-> >> +       status =3D acpi_evaluate_object_exclusive(handle, "_ON", NULL,=
- NULL);
-> >>         if (ACPI_FAILURE(status)) {
-> >>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
-> >>                 return -ENODEV;
-> >>
-> >> ---
-> >
-> > Unfortunately, this doesn't work for reasons explained by Sashiko:
-> >
-> > https://sashiko.dev/#/patchset/20261126-ssd-fix-v2-1-32c91f6532e3%40bea=
-gleboard.org
-> >
-> > So after all, using a separate lock around _ON and _OFF evaluation is
-> > a better approach.
->
-> In patch v1, I was only serializing _ON. At least in my particular case,
-> there was no problem related to _OFF methods. Do you want both serialized=
-?
+cw_bat_probe() registers the power supply before cw_bat->battery is set.
+The pointer is only assigned afterwards, by =
+power_supply_get_battery_info()
+or by the devm_kzalloc_obj() fallback, but the sysfs attributes are =
+already
+readable once devm_power_supply_register() has returned, and
+cw_battery_get_property() dereferences cw_bat->battery for charge_full,
+charge_full_design, charge_now and current_now without a NULL check.
 
-Yes, as per Sashiko's comments, it's better to serialize them both.
+A read of one of these attributes that overlaps probe() oopses:
+
+    BUG: KASAN: null-ptr-deref in cw_battery_get_property+0x236/0x300 =
+[cw2015_battery]
+    Read of size 4 at addr 0000000000000008 by task reader/93
+    CPU: 1 UID: 1000 PID: 93 Comm: reader Not tainted 7.3.0 #1 =
+PREEMPT(lazy)
+    Call Trace:
+     <TASK>
+     cw_battery_get_property+0x236/0x300 [cw2015_battery]
+     power_supply_format_property+0x165/0x520
+     dev_attr_show+0x3b/0x90
+     sysfs_kf_seq_show+0x129/0x1b0
+     seq_read_iter+0x2a3/0x7d0
+     vfs_read+0x40c/0x5b0
+     ksys_read+0xc9/0x160
+     do_syscall_64+0x116/0x5f0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
+    BUG: kernel NULL pointer dereference, address: 0000000000000008
+    Oops: 0000 [#1] SMP KASAN NOPTI
+
+The same read racing with unbind hits freed memory instead: the fallback
+allocation is a devres of the parent device that is registered after the
+power supply, so it is released before the power supply is unregistered =
+and
+its attributes are removed (KASAN: slab-use-after-free in the same
+function).
+
+Allocate the empty battery info before registering the power supply, so
+that cw_bat->battery stays valid for as long as the attributes exist.  =
+If
+power_supply_get_battery_info() succeeds it replaces the pointer with =
+the
+parsed information, and the unused empty allocation is released with the
+other device-managed resources.
+
+Fixes: 25fd330370ac ("power: supply_core: Pass pointer to battery info")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on v7.3 with KASAN and lockdep (x86_64 QEMU, 2 CPUs, driver bound
+to an i2c-stub device), with this change ported to that tree
+(devm_kzalloc() instead of devm_kzalloc_obj()).  Before: a read of
+charge_full overlapping probe() oopses in 15/15 runs on the unmodified
+driver, 6 of them with no help and 9 with the probe thread held for 1 s
+by an out-of-tree kretprobe test module, also as an unprivileged user; a
+read racing unbind hits freed memory (3/3).  After: 40 bind/unbind =
+rounds
+under the same readers without any report, the attributes read as =
+before,
+unbind and rebind work.  No new compiler warnings on v7.3 and master,
+checkpatch --strict is clean.  The unmodified driver still reproduces on
+v7.4-rc6 (292ac9b693fa): 4/4 runs show the same signature (KASAN
+null-ptr-deref in cw_battery_get_property+0x236/0x300 [cw2015_battery],
+followed by Oops 0000); the driver module was taken unmodified from that
+tree and loaded with i2c-stub, with a kprobe_widen module holding the
+probe thread for 1000 ms.  A reproducer is available privately on
+request.
+---
+ drivers/power/supply/cw2015_battery.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/power/supply/cw2015_battery.c =
+b/drivers/power/supply/cw2015_battery.c
+index 9fab56756dcf..bb826edac249 100644
+--- a/drivers/power/supply/cw2015_battery.c
++++ b/drivers/power/supply/cw2015_battery.c
+@@ -672,6 +672,17 @@ static int cw_bat_probe(struct i2c_client *client)
+ 	psy_cfg.drv_data =3D cw_bat;
+ 	psy_cfg.fwnode =3D dev_fwnode(cw_bat->dev);
+=20
++	/*
++	 * Allocate an empty battery info before registering the power
++	 * supply: once it is registered, .get_property() can be called =
+via
++	 * sysfs and it dereferences cw_bat->battery.  If
++	 * power_supply_get_battery_info() succeeds, it replaces the =
+pointer
++	 * with the parsed information.
++	 */
++	cw_bat->battery =3D devm_kzalloc_obj(&client->dev, =
+*cw_bat->battery);
++	if (!cw_bat->battery)
++		return -ENOMEM;
++
+ 	cw_bat->rk_bat =3D devm_power_supply_register(&client->dev,
+ 						    &cw2015_bat_desc,
+ 						    &psy_cfg);
+@@ -683,15 +694,9 @@ static int cw_bat_probe(struct i2c_client *client)
+ 	}
+=20
+ 	ret =3D power_supply_get_battery_info(cw_bat->rk_bat, =
+&cw_bat->battery);
+-	if (ret) {
+-		/* Allocate an empty battery */
+-		cw_bat->battery =3D devm_kzalloc_obj(&client->dev,
+-						   *cw_bat->battery);
+-		if (!cw_bat->battery)
+-			return -ENOMEM;
++	if (ret)
+ 		dev_warn(cw_bat->dev,
+ 			 "No monitored battery, some properties will be =
+missing\n");
+-	}
+=20
+ 	cw_bat->battery_workqueue =3D =
+devm_alloc_ordered_workqueue(&client->dev,
+ 								 =
+"rk_battery", 0);
+--=20
+2.43.0
+
