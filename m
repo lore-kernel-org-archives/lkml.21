@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649771;
-	b=sXshyKjzrWTSzmmwVjIEzlWBrYZvnEPetpTq6kHJe63U23EbTkKOEsUr6qyHbs0Aw4zW
-	 cj+zT4LIEZ5YXz9DIFGNGznSCcn4nKhvMxazk55nppiRTvGXk6AF9j4rClbWBzWHkJtmH
-	 pIETAU9qbbITwKZPTUC5LFuUpAW41ERwgSJM1zkGaRHCo+T6FTkh+mogZhRYdRiuF5A+L
-	 fnuE/zTiAkQD+FAVn0FzXUdTpKQEDvnMurV0jqQ11AM/YxXyLGk0mDRjuivzf4qcVJDmt
-	 MCuCX4OCpDp+Nn11/vKZBxQwQMQcqetDa2hXK46jAElbKOoXXBlL/SI4pvYr4XOqRHA==
+	t=1796649774;
+	b=S64eIav9cKa1xzQI8KUPB1bI53Vd6ZTOo2RC/X4Z0bdInDHTTK4UT3UwNPmBL8VGYRCS
+	 d0V2M4jkY6GPB4WIVphCBqyN8bHfNe4SkIDHbxBZtNLZe6C7S6N1neL7RnLbbPF495vmx
+	 MItZ8l99VsPxvTWbeFbNSp4FRL/ULTqn1u0GnooGK4AT+qnLKFmi6+UdJOFi+fovGSqXH
+	 ji/+E2Iu7XG82YrSztTS1Q94EAc8T2gQNWDyFirMHEdQliPlX9jri31Qtorpdw1hysEaH
+	 aoe0kt5yi650DghI/kkmL8TdfctAYuYyPFN1aVSiGQmeh5hEroDiSUd3aTDWtfoitFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649771;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=0xppM1pFMV8lSpYvNQsgKPfv7Ej2zAfTgR9UXS0mNcg=;
-	b=pWQqd5Z2uRFd6iQ6t1dh+0m4rdt4aUS56ovjFXedEHtRgmfkdMqeIebLEn3wofPAQiW+
-	 Gr+uBz/1I2Q7qPF7O51ACPkwCKr7HLjnhQJssxveaJRm3Sk7QMNpoIQQJS8bAfOVjmgyA
-	 dRa71l/evRBSGxn4rnKSt0+eb6onbVdr2KpJFytozS+Ux9Mg0dVEXKY1XT7A5TUhHl8wg
-	 5HYMvT/Mm7T2WU61ybSoj91DVnyINPSNiSn3XedPhu5Gswo2Ox3eP+vh4I1CmEOICLLYU
-	 ZkI55+aBoeY/IBgNK2fsPAh92yjvzsoc3XBGhsw8MiGZN0WQqvXvTLLc6U2+P90uRig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649774;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
+	b=b4ArHCKCFyfM1jxLqJj0JDUlRF2wpdXYpuYZEtzFSTnmL53i2saEa192v/UTfVGmeUk5
+	 lSA1x9oozIV3i1E+xBfVglsLmA+vKQlYlf0m0j7eUdEqacb5NZaItk/Q3Nn+GFY3WpSxM
+	 Tt9dkx/cxS3r0ru6Fi9waWm5/nTktFpmEsJUw7Rl2hEwCzZ5pUSRcUUn0SWXv8St7L1yo
+	 UiYWgm3kKxdyXLHKJRAiIVtazguZJwKeKRYONKBUlT54kaK4lKJQTlpAqJiUV9PWwxmDo
+	 QgkElmblZmkBFRXoYwuBTQpMd5CuYQAXWb2cS6pKjNG0P57DV10qgmo/zOrTUt+WBBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28AB2606A33B;
-	Mon,  7 Dec 2026 13:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28AB2606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD9606A695;
+	Mon,  7 Dec 2026 13:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 613576123D;
-	Mon,  7 Dec 2026 13:22:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796649769; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=0xppM1pFMV8lSpYvNQsgKPfv7Ej2zAfTgR9UXS0mNcg=;
-	b=p0mFYbLVmmGa1lXhqDKOmr3Js7Q6dsWljFWvG6LEixNYI2L/G9IxxkexJeiM0EOtfn7NW7
-	phZPwsBlGuU0n9BdY9FVN1OWz5qswkOSCTC98IjViBnSNnGPld18H+ozVbu4lM/DFI9jTq
-	y8IqKOTmY9D0y4EHl2MYhHbaRS6Nb7s=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796649769; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=0xppM1pFMV8lSpYvNQsgKPfv7Ej2zAfTgR9UXS0mNcg=;
-	b=p0mFYbLVmmGa1lXhqDKOmr3Js7Q6dsWljFWvG6LEixNYI2L/G9IxxkexJeiM0EOtfn7NW7
-	phZPwsBlGuU0n9BdY9FVN1OWz5qswkOSCTC98IjViBnSNnGPld18H+ozVbu4lM/DFI9jTq
-	y8IqKOTmY9D0y4EHl2MYhHbaRS6Nb7s=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F37A913A22;
-	Mon,  7 Dec 2026 13:22:48 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id QeW/MyizFmvuJwAAD6G6ig
-	(envelope-from <jgross@suse.com>); Mon, 07 Dec 2026 13:22:48 +0000
-Message-ID: <1579443d-d87c-4b5a-82ba-3e5715491b71@suse.com>
-Date: Mon, 7 Dec 2026 14:22:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3Rrx+D0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888571F0093B;
+	Mon,  7 Dec 2026 13:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649774;
+	bh=rcbGhf7crtX/Howq1rrVgd4yC30bTn4t2dtsyCtPKic=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=o3Rrx+D0X93u4cvHcJ+lNulatNUqzGKWOjrs/YcxPaGzvRfwTDAAUJFngZ0zHZIPI
+	 N95TIIIWE1iKUjOl6e1toTct8YBPIxH7HWmIdRGhrCWxc7XRLcBIrjr4s9qsAz2AF8
+	 7b0pjisSQv97LQLuoGazAZk+RJOlZZwxqFAVn3K3MgVgCEMoH9X8CRefbQwOn9T0XV
+	 0BraX4IBtig3dqRRDRfP0jqCFrD75u9ZL5ZyOyi0uusxW6+vcDaR02tOOWuoc3qlnx
+	 AWid2J7OjA4zj3D8tiGUfp8m5BVDU/hCMoVZntF8mn/hprCZ3QvCjl3EQqTyy7GPbP
+	 H0AUB4arNAiaw==
+Date: Mon, 7 Dec 2026 14:22:51 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Chris Scott <gilroyscott1970@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
+ mailbox messages
+Message-ID: <axazK1i6rGKqvSIs@lore-desk>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+ <20261207120955.88611-4-gilroyscott1970@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,143 +64,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/blkback: Fix memory leak in xen_blkif_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, roger@xenproject.org,
- axboe@kernel.dk, jeremy.fitzhardinge@citrix.com, konrad.wilk@oracle.com
-Cc: xen-devel@lists.xenproject.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261117131114.1393829-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117131114.1393829-1-haoxiang_li2024@163.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------HqegLdjbh5B73gXZLnrMcrll"
-X-Spamd-Result: default: False [-9.84 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	NEURAL_SPAM_LONG(3.45)[0.986];
-	BAYES_HAM(-3.00)[99.99%];
-	SIGNED_PGP(-2.00)[];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FREEMAIL_TO(0.00)[163.com,xenproject.org,kernel.dk,citrix.com,oracle.com];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	HAS_ATTACHMENT(0.00)[]
-X-Spam-Score: -9.84
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="G6e5JVxcjqrH2MyU"
+Content-Disposition: inline
+In-Reply-To: <20261207120955.88611-4-gilroyscott1970@gmail.com>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------HqegLdjbh5B73gXZLnrMcrll
-Content-Type: multipart/mixed; boundary="------------96sMLGyZCy26rAgxE0gphgty";
- protected-headers="v1"; hp="clear"
-Message-ID: <1579443d-d87c-4b5a-82ba-3e5715491b71@suse.com>
-Date: Mon, 7 Dec 2026 14:22:48 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/blkback: Fix memory leak in xen_blkif_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, roger@xenproject.org,
- axboe@kernel.dk, jeremy.fitzhardinge@citrix.com, konrad.wilk@oracle.com
-Cc: xen-devel@lists.xenproject.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261117131114.1393829-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117131114.1393829-1-haoxiang_li2024@163.com>
+--G6e5JVxcjqrH2MyU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
---------------96sMLGyZCy26rAgxE0gphgty
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+> From: Daniel Pawlik <pawlik.dan@gmail.com>
+>=20
+> airoha_npu_send_msg() maps the caller's kzalloc() buffer with
+> DMA_BIDIRECTIONAL. These buffers are small and not cacheline aligned,
+> so on arm64 the mapping bounces through swiotlb. On a 2 GiB EN7581
+> board the default swiotlb pool sits above 0xc0000000 (0xff6cf000 on
+> W1700K), outside the 0x80000000-0xbfffffff window the NPU can address;
+> higher addresses alias the lower 1 GiB. On W1700K + MT7996 this makes
+> WLAN_FUNC_GET_WAIT_NPU_VERSION read back 0.0 and mt76 does not bind
+> NPU offload.
+>=20
+> Allocate one coherent buffer per NPU core at probe and reuse it under
+> the per-core mailbox lock. With the previous patch it comes from the
+> NPU DMA pool, inside the window. airoha_npu_send_msg() is also called
+> from PPE foe_commit under spin_lock_bh(), which rules out a per-message
+> GFP_ATOMIC coherent allocation.
+>=20
+> Add __airoha_npu_send_msg() with an optional reply buffer so only
+> callers that consume the NPU response copy it back: GET callers copy
+> the trailing response payload and airoha_npu_ppe_stats_setup() the
+> whole message. SET-only callers, including the PPE foe_commit hot
+> path, skip the copy.
+>=20
+> The original version of this patch was written with Cursor (composer-2);
+> it was rebased onto net-next and its commit message rewritten with
+> Claude (Anthropic).
+>=20
+> Link: https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.=
+com
+> Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
+> Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+> [chris: airoha_npu_send_msg() no longer copies the reply back;
+>  airoha_npu_ppe_stats_setup() asks for it explicitly]
+> Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
 
-T24gMTcuMTEuMjYgMTQ6MTEsIEhhb3hpYW5nIExpIHdyb3RlOg0KPiBJZiB4ZW5fYmxraWZf
-eGVuYnVzX2luaXQoKSBmYWlscywgeGVuX2Jsa2lmX2luaXQoKSByZXR1cm5zIHdpdGhvdXQN
-Cj4gZGVzdHJveWluZyB0aGUgc2xhYiBjYWNoZSBjcmVhdGVkIGJ5IHhlbl9ibGtpZl9pbnRl
-cmZhY2VfaW5pdCgpLg0KPiANCj4gQ2FsbCB4ZW5fYmxraWZfaW50ZXJmYWNlX2ZpbmkoKSBv
-biB0aGlzIGVycm9yIHBhdGguDQo+IA0KPiBGaXhlczogODc3MGIyNjgzZjlmICgiRml4IGNv
-bXBpbGUgd2FybmluZ3M6IGlnbm9yaW5nIHJldHVybiB2YWx1ZSBvZiAneGVuYnVzX3JlZ2lz
-dGVyX2JhY2tlbmQnIC4uIikNCj4gU2lnbmVkLW9mZi1ieTogSGFveGlhbmcgTGkgPGhhb3hp
-YW5nX2xpMjAyNEAxNjMuY29tPg0KUmV2aWV3ZWQtYnk6IEp1ZXJnZW4gR3Jvc3MgPGpncm9z
-c0BzdXNlLmNvbT4NCg0KDQpKdWVyZ2VuDQo=
+Hi Daniel and Chris,
 
---------------96sMLGyZCy26rAgxE0gphgty--
+I guess this patch is fine, just a couple of nits inline. Fixing them:
 
---------------HqegLdjbh5B73gXZLnrMcrll
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+
+> ---
+>  drivers/net/ethernet/airoha/airoha_npu.c  | 70 +++++++++++++++++------
+>  include/linux/soc/airoha/airoha_offload.h |  3 +
+>  2 files changed, 54 insertions(+), 19 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
+net/airoha/airoha_npu.c
+> index 00f4e30550..93bd223775 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -24,6 +24,12 @@
+>  #define NPU_EN7581_FIRMWARE_RV32_MAX_SIZE	0x200000
+>  #define NPU_EN7581_FIRMWARE_DATA_MAX_SIZE	0x10000
+>  #define NPU_DUMP_SIZE				512
+> +/*
+> + * Mailbox DMA payload size. Covers sizeof(struct ppe_mbox_data) (28) and
+> + * WLAN TLV messages (header + payload); largest in-tree WLAN payload to=
+day
+> + * is 16 bytes (INODE_TXRX_REG_ADDR). Keep headroom for future commands.
+> + */
+> +#define AIROHA_NPU_MBOX_SIZE			256
+> =20
+>  #define REG_NPU_LOCAL_SRAM		0x0
+> =20
+> @@ -161,23 +167,32 @@ struct wlan_mbox_data {
+>  	DECLARE_FLEX_ARRAY(u8, d);
+>  };
+> =20
+> -static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> -			       void *p, int size)
+> +static int __airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> +				 const void *data, int len, void *reply,
+> +				 u16 reply_len)
+>  {
+> -	u16 core =3D 0; /* FIXME */
+> -	u32 val, offset =3D core << 4;
+> -	dma_addr_t dma_addr;
+> +	struct airoha_npu_core *core =3D &npu->cores[0]; /* FIXME: core */
+> +	u32 val, offset =3D 0;
+>  	int ret;
+> =20
+> -	dma_addr =3D dma_map_single(npu->dev, p, size, DMA_BIDIRECTIONAL);
+> -	ret =3D dma_mapping_error(npu->dev, dma_addr);
+> -	if (ret)
+> -		return ret;
+> +	if (len > AIROHA_NPU_MBOX_SIZE)
+> +		return -EINVAL;
+> =20
+> -	spin_lock_bh(&npu->cores[core].lock);
+> +	if (reply && reply_len > len)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * The NPU only reaches DRAM at 0x80000000-0xbfffffff; a streaming
+> +	 * mapping of the caller buffer may bounce through swiotlb outside
+> +	 * that window. Use the probe-time coherent buffer, which comes from
+> +	 * the NPU DMA pool when one is declared.
+> +	 */
+> +	spin_lock_bh(&core->lock);
+> =20
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
+> +	memcpy(core->buf, data, len);
+> +
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, core->addr);
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, len);
+>  	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+>  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+>  	val =3D FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
+> @@ -190,13 +205,21 @@ static int airoha_npu_send_msg(struct airoha_npu *n=
+pu, int func_id,
+>  	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) !=3D NPU_MBOX_SUCCESS)
+>  		ret =3D -EINVAL;
+> =20
+> -	spin_unlock_bh(&npu->cores[core].lock);
+> +	/* Copy the trailing reply_len bytes of the response. */
+> +	if (!ret && reply)
+> +		memcpy(reply, core->buf + len - reply_len, reply_len);
+> =20
+> -	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
+> +	spin_unlock_bh(&core->lock);
+> =20
+>  	return ret;
+>  }
+> =20
+> +static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+> +			       void *data, int len)
+> +{
+> +	return __airoha_npu_send_msg(npu, func_id, data, len, NULL, 0);
+> +}
+> +
+>  static int airoha_npu_load_firmware(struct device *dev, void __iomem *ad=
+dr,
+>  				    const char *fw_name, int fw_max_size)
+>  {
+> @@ -445,8 +468,9 @@ static int airoha_npu_ppe_stats_setup(struct airoha_n=
+pu *npu,
+>  	ppe_data->func_id =3D PPE_FUNC_SET_WAIT_FLOW_STATS_SETUP;
+>  	ppe_data->stats_info.foe_stats_addr =3D foe_stats_addr;
+> =20
+> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+> -				  sizeof(*ppe_data));
+> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_PPE, ppe_data,
+> +				    sizeof(*ppe_data), ppe_data,
+> +				    sizeof(*ppe_data));
+
+why do you need to use __airoha_npu_send_msg() here? I do not think you are
+waiting for a reply. I think you can just use airoha_npu_send_msg(). Am I
+missiing something?
+
+>  	if (err)
+>  		goto out;
+> =20
+> @@ -500,9 +524,8 @@ static int airoha_npu_wlan_msg_get(struct airoha_npu =
+*npu, int ifindex,
+>  	wlan_data->func_type =3D NPU_OP_GET;
+>  	wlan_data->func_id =3D func_id;
+> =20
+> -	err =3D airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
+> -	if (!err)
+> -		memcpy(data, wlan_data->d, data_len);
+> +	err =3D __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
+> +				    data, data_len);
+>  	kfree(wlan_data);
+> =20
+>  	return err;
+> @@ -801,6 +824,15 @@ static int airoha_npu_probe(struct platform_device *=
+pdev)
+>  	if (err)
+>  		return err;
+> =20
+> +	for (i =3D 0; i < ARRAY_SIZE(npu->cores); i++) {
+> +		struct airoha_npu_core *core =3D &npu->cores[i];
+> +
+> +		core->buf =3D dmam_alloc_coherent(dev, AIROHA_NPU_MBOX_SIZE,
+> +						&core->addr, GFP_KERNEL);
+> +		if (!core->buf)
+> +			return -ENOMEM;
+
+can you just move it in the for loop above? Maybe you need to move even
+dma_set_mask_and_coherent() but I guess that's fine.
+
+> +	}
+> +
+>  	err =3D airoha_npu_run_firmware(dev, base, &res);
+>  	if (err)
+>  		return err;
+> diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/so=
+c/airoha/airoha_offload.h
+> index 7589fccfee..16a988ad74 100644
+> --- a/include/linux/soc/airoha/airoha_offload.h
+> +++ b/include/linux/soc/airoha/airoha_offload.h
+> @@ -173,6 +173,9 @@ struct airoha_npu {
+>  		/* protect concurrent npu memory accesses */
+>  		spinlock_t lock;
+>  		struct work_struct wdt_work;
+> +		/* Coherent bounce buffer for mailbox cmd/rsp */
+> +		void *buf;
+> +		dma_addr_t addr;
+>  	} cores[NPU_NUM_CORES];
+> =20
+>  	int irqs[NPU_NUM_IRQ];
+> --=20
+> 2.53.0
+>=20
+
+--G6e5JVxcjqrH2MyU
+Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsWsygFAwAAAAAACgkQsN6d1ii/Ey+N
-Dgf/TVx2RfoCgR06iQ2H/2Euz8+7wF+piB+j6i/TTVIXprwiUakvwMzXtcIJjUdbdRxUj5Xlqp1f
-3Hp/YP+EYVLR2DnxaHkfkIe96Fh4juDzHxnkArr7ma8p3fZDNw/XfLuczxLAqxfLEDVHStp9Vf/Y
-MO2S4cwvB4OEbR/e+gL8lgjCtceQXQ1Ivf5tSiu0q8c4DM50W75Gz6rJUMzYOh9hZFYJ9vKBt7Hj
-fS639BFKPzlFLJgvXYP0PnTXJtSQbWGaIOkp646C2iYqdnm1SwDvp+/idEozGO5EFiaceGc0hU4f
-nGtpTJwdKxffw4yWAmzxVELW+wpixadBr5phnk0PCA==
-=CN+z
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxazKwAKCRA6cBh0uS2t
+rECcAQDYMyIRd1PpphGCD3mK31OTOS1x8ZNDWImtE7w2lG2WaQEAhcF1e3FRK8/g
+PHTN8yoB6wOrufGajU4S+fYvYx3rYww=
+=QTN3
 -----END PGP SIGNATURE-----
 
---------------HqegLdjbh5B73gXZLnrMcrll--
+--G6e5JVxcjqrH2MyU--
