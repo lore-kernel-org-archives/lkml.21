@@ -1,111 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634248;
-	b=3wzWBvrmyFBbqDzIAsBffBMHJNZY62QTMnuBxGpZVN0aIThY0BPQZpNsifB7SMEWAU8N
-	 flIOPixoG440oEO5jhfZMB1MMtAw9ZQgXhntiCpBoBs1aVwvyKeMqgJQ4IzXdUVeOMJvp
-	 qYkQ2JWve/zCcE5S6zKwNU7h06X1w0XrGT/3m+Q/afr2yhWe48WXXCuS4ek6YZl7Plrr4
-	 9Dw5DFhW3q996Ngzi7VsHpkqCCS3HcrvUM9KNYpEczW9NEMbFLb+WvbT0xePeDrhC1CxA
-	 XPRehERJyc1faxIi8sFwDDKdGFHSGWaQcZ8hFy+92mLQsHA1hVcwV5A5DCJcX/xtDFQ==
+	t=1796634275;
+	b=k5iVzbyCVQNFWbi/O+QwBpiTagfOFzhbSt7oPEtBxS6Ubn7G+ZQCKcArx2ZX/QzumarE
+	 LmFWFLzS/t71hz/+4yvTCNutstZMzwQPYmOhHRHh15Sx2DKdVgtE4s2wM5bQ3WPBMnLW6
+	 +zp8jRsXv/bzU2TFnKHHmswb5ApA6TLdL4Avbp1+8b2/40gBDZ2ggvisHocsl4nfSzQHR
+	 tjhdKm8xS75AKLl82tyHX7mpmZipctoFRZA0YB9ijpMXzlsnO509kbA3Qcyz4GxxMZKkX
+	 foTbeKxH4Ci33aMGmenHM1LCXcgWUoKFhiN+Fe0dcHOXtUIcijnMtgZkDUZB8cpVfSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634248;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=;
-	b=ZHQ0mB19RQRqymAVWCPngGbxNwTg45lb/0Ul487RUbaLd3dTozK9daNGNpgQnRYifXC2
-	 3UWrR+Hj0xB1iNomlmyzeEmvZ+ULaQI0RA4LDlnFys90iH26LSdnJ10D14bzaRFGuBl/y
-	 nfkQNvcOJWcJP92fJqswMr1WBZloMx+8lrlrG+k5mpjUToMhL8ZTtf5OeutMgAmA8Q4vY
-	 ZL2PKaJ5x8XCwtR+ppGoG5HMlUBWfDvUsEQ8kses/Q4CZV+oEAgfwZn7Mq3gwkPFj4BU3
-	 7LTWD2meG2Q/0rukJDJFIdbuNXiA1PCVIXzpEZHGQ0QecYNgaQuPDfNCjCa8yDTfz9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iLKMrwSr+/HHIJexj4JY6NVKy7OD6DtkdjXx7IbsfUs=;
+	b=bkYjjz7VZ4VZK5hq0DD7FRr9wOa8P4y1Nt5g8bppNrO28bjinLEf+h25lLrDzBz2o/3M
+	 o3czARRKfO4IXLYxv1QRVNrkGcwERlTXW8PxclbU4ZBGosipiDDy7CA01EquTaGFyuiSl
+	 AjuhMUvn1YCmZQeQPYd3LBkaz18QfnLb+tMbPhCEI7AeiPhPHh7mKAh6W3puUSd+W3ma+
+	 I39z+yldV4D/q+dPNuP2hKm8WIlipBEirX4IjPydhCQih/vF29zD59WeAYkS8trPGx4cV
+	 rMM4UrUCBK2aDD4PVPwkIlJe0InJNXdyPQQ7VyV91JOOdLxXrxv5ASQiigRBs3eaPIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JimAC5mv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hYluw9eL;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYQrmt7X;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639F9606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639F9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11134606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11134606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JimAC5mv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hYluw9eL
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k1XT2373455
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 09:04:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=; b=JimAC5mvZssZBp9I
-	YRnr7BwUYY+uDyFS0wB/m5ulvhQfocPCEXjx22lZ4mPXvCAbJao65Yg2RVGfF0vU
-	MtqpRfZP8icje9fbacFofjzQ1EhAir3ZyO3LHmBAaJsi9tkh/bs+MUFQxbinJif3
-	XPNq1Z+2OntsDh3KxSK4JM8ruD4D5SSHOmGBSMjnV6vzO+MTCmE682J9xHY5mJCA
-	JG5EKyYOeya/kQUuvZPkGbCrCqH32L5eR8EICck0GuLuieICPFCBtObO/OFpKhSg
-	vHxjfbLZfMWu4K6idJ2bqaBWnReo9FWr3xh5CvBgvojXiaDnPNQ23tn7d2iy+prC
-	lggBQw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnj6mbd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:04:07 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-53630cded29so5559411cf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:04:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYQrmt7X
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso35541515e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:04:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796634247; x=1797239047; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=;
-        b=hYluw9eLFHzf7VB5/tgUavOr76N6rFfho5lTLY/6HoMK4kzWjCQgzU8R+wi8QHzK88
-         f6BdZQpzO+tzc0lqdSJE6e3ZNXSBQ5VKsGaAH49aOGGducHt8R16sFtNmfhq6EOfyOMx
-         qEzFiUHhwtnxCy014Ko5Gb/DCxzi6kJNMPNb8xTlrRcUMOOaB3dDuH9cymdGBsP7LTAM
-         AzDdas7sBRPpS7853a1VSYJvPEmKCPlNEp/xQdkmBnmBaNAAqmr7PnSoOGaBo909wbiB
-         Mz+SqAWX3poLBhSfpGYStMRCATZAc0mUbS8D2SHhjTGxh2OOSHHfYArnwphV8yip8WUX
-         QrNw==
+        d=gmail.com; s=20260707; t=1796634273; x=1797239073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iLKMrwSr+/HHIJexj4JY6NVKy7OD6DtkdjXx7IbsfUs=;
+        b=UYQrmt7XWikRihlCqJHDJ9SHR0Mk1cTzVAuifFK9O0/jGb8uENHUWL5xKnV68JhbQf
+         Mx3agREE9tDsIB6JgV/tN22ricFN7qVF9ifAB1yekxaczrcopG3PB3SDfkjbgNT06+/S
+         x9ob0gfoHE3GpNb/vZz2c5qxelJrTyfYKGgo1GwiA9fPsE91onUXJZo3gFgLgRA2zB0s
+         v0NtiUjAxPkK77MGCiXEhy0u/1COYL6l6HgtyTndF5m5Ooa2Vn5n6iP+HOt9j14y7sG0
+         gkbIOyR1/oocCePmFk3QZ6tAuLsYw4T3EfeyTO9uTTDsk7EetbAJmCoU/4iOIZO1PLdl
+         /Zqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634247; x=1797239047;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796634273; x=1797239073;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4BZ327qa83s6YxXg5GNKsh0vQjxo2CpkAP90Mtshd6E=;
-        b=rP69Dki91errD2xq3B9zUrNcATt1TGG80YdejL0aDMN7v22EdHkN4jx0xUaU41O6pU
-         lgG0yZmAT6Nw1lMGmptjnfZy7+iEPfSWUP0QbhH17yR3YsJJdCkjOfbHLkEnX/5CwYJ5
-         8rroSvkFqWRyXqsMh4sZNqQJlKflPz3FfsZFck2aMr7v2y5iN0u01owQYgFqDyGG0KB4
-         Y2km7fTHJ9Q10fbkfA0aw6VTiaqlwFX0tgCIYZZwJA13JFmrrz8V2hWHSMJrnoRB/+Rp
-         UH8Eqa8E1CGWm4QZ3aeQYEyBas+XQFoQ9+k9n9u7Krc1oCZPo1zB6nPpwagy2glIsN3k
-         BcFQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlOnHSsynLoxIJrd8FYNEQ7AD0RD5qVLs6nQK1joot7vQG2RtLWTwdl7G+RvHu5xVfN4LI12E8bN4NebQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uWm3bGIPo6RO35x/bv8JPd6XcrxmToUgAymSsbVbchDK68Yvb
-	CtRk4sB3mO6GIl4cLr4NnSpbrIn/nBX2CF6sT4sy2B1CvepbUmawok4oYPyxfdj9WD6x21AtMUR
-	8yPGhFnpEELi06pMd6HdEMnxCZflCxDieUVlbugE3QpVZw9Y3ZqviqeeXWXur1eGd6+8=
-X-Gm-Gg: AZFdTZcOeNPlfY5kz88KrqWc7UxjwfACpTPn4h6ABEetI+2551CzqgdI0lFXF6EmEIn
-	j7qUxJ8EWlKuh6HcyRvhmL4KctPb/ZVKtROLm8rzeT3WJJ5R6UljB57Y6TKXZXFPNFPGNbaepPg
-	cPZP0LJPKg3yhOC6SYjfxWvtyJVH3eVl4095qW5gmOEr4tJGl1JOm+g/SWu5SLF8SxBqO8G/zVa
-	VTMKHolMuocdpHHZTEDlNav3/6U87XVHFcXH+UoJjJX8Yft4sypDWaGs2GnvYgbaes0BKzOF8tw
-	OzWheblDN7AAd4/cEmhzTzBTNbJTYqNgyc70OaIRKGqbAiIlXyMM4prax3AHi7Sr58gcc7O3LQs
-	A4aGt0W5zVfyyhb3kDQ+YZ6g7hu1AoxJaW+a3ZYOGg9n0I54uiMXzuMNseBixYhmbQecmvA==
-X-Received: by 2002:a05:622a:7614:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e46508cdfmr115428181cf.5.1796634246549;
-        Mon, 07 Dec 2026 01:04:06 -0800 (PST)
-X-Received: by 2002:a05:622a:7614:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e46508cdfmr115427971cf.5.1796634246168;
-        Mon, 07 Dec 2026 01:04:06 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64bf15sm407322366b.75.2026.12.07.01.04.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 01:04:05 -0800 (PST)
-Message-ID: <20b83406-51b6-4c83-b3ea-325c6aca0f81@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 10:04:02 +0100
+        bh=iLKMrwSr+/HHIJexj4JY6NVKy7OD6DtkdjXx7IbsfUs=;
+        b=RbSOU++Mjbqjj59DQrVzja+zNzlZPD+4XwSXibuPaWoKPVqKArPEbYhZRCkobYOowN
+         YBlPcj97a80ZdS8KsSkFfipiPfNlUdD1Y0ZffOUUSpZmaFe4xbfKKk8alZeKRSFgAQuW
+         WHAYoAVqZrChS0a3Y+CPMchNJZjY4ybu1OfH4kTvF0hCKvBTge0+ocUv8+Ocx/FXttjF
+         w18MNqp4NS9AfIVEH/5rrB+v+P98grib9nHbzVccVYo5GORWBnw8nI35sqdPPpXLDy4z
+         ttvK9yMKIiCeif0ZaNAXpUXCKptCnprtBQWrSlhc4ZJtHzdw1bVS3z/ze3s5EDkZSiMS
+         aCjw==
+X-Forwarded-Encrypted: i=1; AL+hErGpiJtJ0bBvjFFv3QNsbfuamm1jZSa0OrGRW/oltxt+ljiWD+driNKUJUgyTU4gmlrKeMkufhxiGc6vQEM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZV2VXUQcQpfciWOYr5wdWoVA6Wsm7PuN6Uuqcvu8CASo5nCKj
+	mmsRUqs/ia87m1NGdgAs4i8CCUJXjfOJ7Gi7NpyiVSO+CGzS/w7PopNf
+X-Gm-Gg: AZFdTZcNaO0bybiUsWQsmuL5rJJCHpwQKuMd/Yh9VbwHfS9/bv80ZieKrv4EHfQXxKd
+	7hTr7wwvjZea+G91xMOZUKwcqXFA+0RGh7GCSj2THb8mSuU8MHfh3NnOjXRIKAfZw0WJpHZQupq
+	dOOcOMMAOFXT9kdrFYccNxuAzWIazFr4lXHg5pIkHuJXYtrT6+l/U6Re4A+GqZZUZE1rsem8Roj
+	dVh5OqvWr98cUCw6iRV8ONRgkt1BBzLD28iaCYtOSBb6qWl+zh0Qa0QYGIbRFZcD0u3ARgZjyiD
+	yaOIo3OqM8uG3txGhLQk9f52ZPOv4IUOQoSp4podtFzHfhDtpjpPd6AIRML5ww3RI1WyugucR/c
+	hXt0NlgZoc+8L5fVQGDKrpahNfPKG8T2vOniUvVHg/YrxfkZFH8S6vyY1T6oD4WgcpIYGqAoMkZ
+	DBjeTMxpvJkslT2L5xD198qRrWo8OVZg8AaH5O3AaU7jmVFu64NLj54GFBzTuWjyiYF5plJjuR8
+	LqryNzfRwC2qYdvqCtKQc9qjVLwltvXD/m2FfW1aW7pKjlppIkPxnLOERfO+zDpcNvJlnORRIsR
+	Te9cyL+RYZ7PYkZGUcpXHUCdYGnHHb1s3Gs=
+X-Received: by 2002:a05:600c:1f8c:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bbeb8ae8cemr217388805e9.13.1796634273149;
+        Mon, 07 Dec 2026 01:04:33 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm114249265e9.4.2026.12.07.01.04.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:04:32 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH rtw-next v2] wifi: rtw88: raise the TBTT hold time while beaconing
+Date: Mon,  7 Dec 2026 10:04:31 +0100
+Message-ID: <20261207090431.3520796-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,58 +96,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] drm/msm: Add an helper to trigger recovery
-To: Anna Maniscalco <anna.maniscalco2000@gmail.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Jessica Zhang <jesszhan0024@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261205-preemption_aware_hangcheck-v4-0-1df0153b07c2@gmail.com>
- <20261205-preemption_aware_hangcheck-v4-1-1df0153b07c2@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261205-preemption_aware_hangcheck-v4-1-1df0153b07c2@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfXwYdkikciJbpi
- z+7PLQNxxpoUDkh0tiTLNUf2ZJntdkam1DTGE2bxoD83vFgztuqScm3kgjmcQ1+vaDhREoN2gjk
- ivr9SPb/dsf0v0n04rI6Rg92dODTkNU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNSBTYWx0ZWRfX+jHzyunbrZ2q
- Kyzri3ttCrucMPaUvy8uUMveReHPEzyKIAir9+WILZLWKpYTUv7z8mkx/XTyjV01iICmuMjosxB
- 1dV/Ki4HfSUKNXUKcPWUVb2E8GOWwLVANjSZbbwtfA8l8yfydzvYQDOEaGpjDZcMQ5uEctOvy3X
- R5ODPW3ub5Kj3lfG6Sag8YIb7SOIgnc6Z99fmNpIE81VlP6t74/yLZJFGDA9BN/PMSQqK8Bsp7n
- am9nkGUbc0TOypWcbssFucmDRcJGlvZrYwiNH54hnO4x/KsfAYtgHPcJen7FQR9T9XFsYuKv3r2
- axbMSO2fKmrUL3xS+HuOZlnyS8lIm6hnReRRSfelzD5AWp1frB7uLv2zDH+zaR1e4GcMKuqll3L
- 1U8JMK0t00odCwzJQL/N05a9Y1NoiDM3kl9z5Y11aIazSIvE4o2ALgq3pV6eKidOLOUXt4YH1Pn
- KNfWvONUUexwRgwoRUQ==
-X-Proofpoint-ORIG-GUID: xMLbK0GrMCWE31kqoEB6A1JSrN677oy8
-X-Authority-Analysis: v=2.4 cv=LJbz05W9 c=1 sm=1 tr=0 ts=6b167687 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=sl4EHQDnAjwbOHLJTqEA:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-GUID: xMLbK0GrMCWE31kqoEB6A1JSrN677oy8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 phishscore=0 spamscore=0 suspectscore=0
- impostorscore=0 bulkscore=0 clxscore=1015 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070025
+Content-Transfer-Encoding: 8bit
 
-On 12/5/26 5:01 PM, Anna Maniscalco wrote:
-> Move the code to reset the timer and queue recovery to an helper to make
-> a subsequent change cleaner.
-> ---
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-No s-o-b?
+A beacon that cannot start within the TBTT hold time (3.2 ms) is not
+sent: next to a neighbour's 6.8 ms beacon an RTL8822BU AP lost 387 of
+2210 beacons, 26 with 8.2 ms. Hold 8.2 ms while beaconing, at most a
+quarter of the interval, and keep CSA downloads clear of the hold.
 
-Konrad
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
+v2: hold capped at a quarter of the interval, 0x064 during a scan;
+CSA guard is the hold plus 1.8 ms instead of 5 ms; rebased on rtw-next
+
+Neighbour beacon (1 Mb/s, 829 bytes) starting -6..+2 ms around our
+TBTT, 300 s runs, and full CSA countdowns (count 5, 30 min), 0x064 vs
+the new hold:
+
+          lost beacons           full countdowns
+  8822BU  387/2210 -> 26/2164    95/117 -> 104/120
+  8821CU  170/738  -> 12/730     64/108 ->  91/115
+  8822CE  149/752  -> 64/733     (third AP 3.4 ms after our TBTT)
+
+Hold read back right at 15-100 TU, after a stop and a FW recovery.
+
+RFC: https://lore.kernel.org/linux-wireless/20261119102953.4035731-1-mehmet.fide@gmail.com/
+
+ drivers/net/wireless/realtek/rtw88/fw.c       | 12 ++++++---
+ drivers/net/wireless/realtek/rtw88/mac80211.c |  6 ++++-
+ drivers/net/wireless/realtek/rtw88/main.c     | 27 +++++++++++++++++++
+ drivers/net/wireless/realtek/rtw88/main.h     |  2 ++
+ drivers/net/wireless/realtek/rtw88/reg.h      |  4 +++
+ 5 files changed, 47 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
+index f13c68e622e7..a0b3ef0af321 100644
+--- a/drivers/net/wireless/realtek/rtw88/fw.c
++++ b/drivers/net/wireless/realtek/rtw88/fw.c
+@@ -1817,7 +1817,7 @@ bool rtw_fw_csa_active(struct rtw_dev *rtwdev)
+ }
+ 
+ #define RTW_CSA_TBTT_MARGIN_US	10000
+-#define RTW_CSA_TBTT_AFTER_US	5000
++#define RTW_CSA_BCN_AIRTIME_US	1800
+ 
+ static u64 rtw_fw_read_tsf(struct rtw_dev *rtwdev)
+ {
+@@ -1839,9 +1839,15 @@ static u32 rtw_fw_csa_margin(u32 interval)
+ 	return min_t(u32, RTW_CSA_TBTT_MARGIN_US, interval / 4);
+ }
+ 
++static u32 rtw_fw_csa_guard(u32 interval)
++{
++	return rtw_tbtt_hold_us(interval) + RTW_CSA_BCN_AIRTIME_US;
++}
++
+ static u32 rtw_fw_csa_after(u32 interval)
+ {
+-	return max_t(u32, rtw_fw_csa_margin(interval), RTW_CSA_TBTT_AFTER_US);
++	return max_t(u32, rtw_fw_csa_margin(interval),
++		     rtw_fw_csa_guard(interval));
+ }
+ 
+ static u32 rtw_fw_csa_hold(struct rtw_dev *rtwdev, u32 interval)
+@@ -1849,7 +1855,7 @@ static u32 rtw_fw_csa_hold(struct rtw_dev *rtwdev, u32 interval)
+ 	u32 rem;
+ 
+ 	div_u64_rem(rtw_fw_read_tsf(rtwdev), interval, &rem);
+-	if (rem < RTW_CSA_TBTT_AFTER_US)
++	if (rem < rtw_fw_csa_guard(interval))
+ 		return rtw_fw_csa_after(interval) - rem;
+ 	if (interval - rem < rtw_fw_csa_margin(interval))
+ 		return interval - rem + rtw_fw_csa_after(interval);
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index e2fe5e303bae..c094d5716d8a 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -460,9 +460,12 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
+ 			coex_stat->wl_beacon_interval = conf->beacon_int;
+ 		else if ((vif->type == NL80211_IFTYPE_AP ||
+ 			  vif->type == NL80211_IFTYPE_ADHOC) &&
+-			 rtwvif->port == RTW_PORT_0)
++			 rtwvif->port == RTW_PORT_0) {
+ 			rtw_write16(rtwdev, REG_MBSSID_BCN_SPACE,
+ 				    conf->beacon_int);
++			if (conf->enable_beacon)
++				rtw_core_set_tbtt_hold(rtwdev, true);
++		}
+ 	}
+ 
+ 	if (changed & BSS_CHANGED_BEACON) {
+@@ -484,6 +487,7 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
+ 		else
+ 			rtw_write32_clr(rtwdev, REG_FWHW_TXQ_CTRL,
+ 					BIT_EN_BCNQ_DL);
++		rtw_core_set_tbtt_hold(rtwdev, conf->enable_beacon);
+ 		if (!conf->enable_beacon)
+ 			rtw_fw_csa_stop(rtwdev, vif);
+ 		else if (conf->csa_active)
+diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
+index e0aee595e470..6c142b4f2672 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.c
++++ b/drivers/net/wireless/realtek/rtw88/main.c
+@@ -2484,17 +2484,44 @@ bool rtw_core_check_sta_active(struct rtw_dev *rtwdev)
+ 	return false;
+ }
+ 
++static u32 rtw_tbtt_hold_time(u32 interval)
++{
++	return clamp_t(u32, interval / 4 / TBTT_HOLD_TIME_UNIT_US,
++		       TBTT_HOLD_TIME_STOP_BCN, TBTT_HOLD_TIME_BCN);
++}
++
++u32 rtw_tbtt_hold_us(u32 interval)
++{
++	return rtw_tbtt_hold_time(interval) * TBTT_HOLD_TIME_UNIT_US;
++}
++
++void rtw_core_set_tbtt_hold(struct rtw_dev *rtwdev, bool beaconing)
++{
++	u32 hold = TBTT_HOLD_TIME_STOP_BCN;
++	u16 bcn_int;
++
++	if (beaconing) {
++		bcn_int = rtw_read16(rtwdev, REG_MBSSID_BCN_SPACE);
++		hold = rtw_tbtt_hold_time(ieee80211_tu_to_usec(bcn_int));
++	}
++
++	rtw_write32_mask(rtwdev, REG_TBTT_PROHIBIT, BIT_MASK_TBTT_HOLD_TIME_AP,
++			 hold);
++}
++
+ void rtw_core_enable_beacon(struct rtw_dev *rtwdev, bool enable)
+ {
+ 	if (!rtwdev->ap_active)
+ 		return;
+ 
+ 	if (enable) {
++		rtw_core_set_tbtt_hold(rtwdev, true);
+ 		rtw_write32_set(rtwdev, REG_BCN_CTRL, BIT_EN_BCN_FUNCTION);
+ 		rtw_write8_clr(rtwdev, REG_TXPAUSE, BIT_HIGH_QUEUE);
+ 	} else {
+ 		rtw_write32_clr(rtwdev, REG_BCN_CTRL, BIT_EN_BCN_FUNCTION);
+ 		rtw_write8_set(rtwdev, REG_TXPAUSE, BIT_HIGH_QUEUE);
++		rtw_core_set_tbtt_hold(rtwdev, false);
+ 	}
+ }
+ 
+diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
+index f10733ddfd76..35eb5eedb2d9 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.h
++++ b/drivers/net/wireless/realtek/rtw88/main.h
+@@ -2305,6 +2305,8 @@ void rtw_update_channel(struct rtw_dev *rtwdev, u8 center_channel,
+ 			enum rtw_bandwidth bandwidth);
+ void rtw_core_port_switch(struct rtw_dev *rtwdev, struct ieee80211_vif *vif);
+ bool rtw_core_check_sta_active(struct rtw_dev *rtwdev);
++u32 rtw_tbtt_hold_us(u32 interval);
++void rtw_core_set_tbtt_hold(struct rtw_dev *rtwdev, bool beaconing);
+ void rtw_core_enable_beacon(struct rtw_dev *rtwdev, bool enable);
+ void rtw_set_ampdu_factor(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
+ 			  struct ieee80211_bss_conf *bss_conf);
+diff --git a/drivers/net/wireless/realtek/rtw88/reg.h b/drivers/net/wireless/realtek/rtw88/reg.h
+index fc717ff603e3..bf870947dfe2 100644
+--- a/drivers/net/wireless/realtek/rtw88/reg.h
++++ b/drivers/net/wireless/realtek/rtw88/reg.h
+@@ -492,6 +492,10 @@
+ #define BIT_DIS_STBC_CFE	BIT(8)
+ #define REG_TBTT_PROHIBIT	0x0540
+ #define BIT_SHIFT_TBTT_HOLD_TIME_AP 8
++#define BIT_MASK_TBTT_HOLD_TIME_AP GENMASK(19, 8)
++#define TBTT_HOLD_TIME_UNIT_US	32
++#define TBTT_HOLD_TIME_STOP_BCN	0x064
++#define TBTT_HOLD_TIME_BCN	0x0ff
+ #define REG_RD_NAV_NXT		0x0544
+ #define REG_NAV_PROT_LEN	0x0546
+ #define REG_BCN_CTRL		0x0550
+-- 
+2.56.0
+
