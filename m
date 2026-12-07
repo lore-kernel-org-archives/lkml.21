@@ -1,73 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656788;
-	b=HxIOJmPpx82Ngca/uEI1LwgYgqcVZbln/ZnqN+Tc4KQ1n2cqYsoumda3kTuzmeT5y3uV
-	 5MOOzi+a7mt+tilryh+PEivX2zm6qeI2vrvsevENzMircEvym+AT7L05Hje7aXk2WScT3
-	 Jf+c1a5u8TZ9FBf2l1sU5g3HYt28j6acVSS9KuwEibi2r1nLv+6anNOprRTlVlGbmO+B1
-	 xlYJoa2itQaBUFdN00K3D5A2bGaDzEfX69nHsV7AMs9OnAwX72GMjpqUoZCncs33AOXnu
-	 CYN+ktxUs+PEklGPkFVG9U1Mgnhkrp5s2/l/nxoaW84QTSN4ur0HneH+qeI81eHL66w==
+	t=1796656896;
+	b=5MzI3/21vp4KDJEc87ajDXbhT6Jn9XIWdL9Eiy7meReeeYbq5S3hPl0QXLrPMHARIUW2
+	 adpe/4SrDWwtjv+be8J8dV8GXvdaqdqNe3hauP6QURddqOR7gmxBKGu4SaC2ZQYPMBO9T
+	 lINi4GjzhUQBmzGbeHZzUMRsefsr/9rYASm9j9UCCCPTUICg5iJ8NKecy5CB6Ye1ylMjV
+	 JjL+p7XjxRFum2VEOEPvh+DOBh8oeIRYUxGbKfzRPI/in8nye2lMexStV4VwRVzTvJF1w
+	 VwZIkZ4MkGoKeq8oO/sIX/sF+yZFSUfpXGZVi/PCP7HyAMt7RWv1r4AJ5guoz+IZJLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656788;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dwI61Xz3VVKtwgPQWcoqlbVUvcwOZAYo5NvmmUeWwqk=;
-	b=HfP5RaC6uDbCErBr0tdJ7ykei51RURqaWFWvpQ12Z5fqHRgq00pTuIn1lxkuvOBhN/xe
-	 +IKIDvUqZ1e2QDhMj1wbw5ceFxj/O2b0WhjI+e87iRGU94KHgfnjV8Oyc10Sxh+0E8ZfN
-	 DTjBJ9ojWBMahVEZqeJZT4PBfmAGxHQiVcOhDUL+E4Skflb6bW/vTQ8bBQWnEnZWL1qik
-	 RGgXU122wkTI+HQOLIUoeczB/8EZNb4nxV2IIb+eLGkKiVFpcnElRf1zNn/fxcDZx8mvn
-	 01WolHURECKCfBbF3kjDtQ8bj2VI2lBZK0lJVvPUhxdMoB8IWtwZI+lokmsM3xDPeHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656896;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=nnhvOuuBl3wPUbuCx2IvqLrKS7OEtX3oy6vg8OH6vW4=;
+	b=cWCmiBO2/NBKTBAEVN6IJuG76lhVaWZJg4cNYo/Vzk6+Si8RdoYYVWPs+ARLzv/S7Nfs
+	 auwAWq1gZRX2TCbfycodlYCrqPWp0w5H5xu9aCTIsKFYj8MolbXkPOilxyb6S5ff1kEd5
+	 tjq/v21ZZETEIDOX6BxUOjVIGeCRAIy+5B7OLrBwV7P6a8ZO73l/yPrObb8wHcx8YFrTT
+	 hCzzWa7JEYctFP8m9vSO37aae8UmmjAn20IYbQTwZ0jo/VkIcc+n57XdfvM6iXct9LNbd
+	 7femWFP6A3HGuXZPOJggbamCQ6/hvQnulkHt3RMS4ke5SOg1KFKD+DgXfOOExpkHkWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLRtieww;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y3wzJtfN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="Ra9kx/jW";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFD8606A336;
-	Mon,  7 Dec 2026 15:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FB3606A68E
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:21:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FB3606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLRtieww
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3861F00936;
-	Mon,  7 Dec 2026 15:19:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656787;
-	bh=dwI61Xz3VVKtwgPQWcoqlbVUvcwOZAYo5NvmmUeWwqk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=MLRtieww9cBVJtMtuMI8PEtjzGqHZpq0+Hx0N448XOH0/P8ZdfAL5H9sE9l/mF5Xv
-	 rEOKrPtW4303U4gUNBqDNJ/Pzk/KiP10rQkncCkYUCWKYnd7mqZtiE/V4MIE0xjgKQ
-	 RAE5q/J3pP5ZhskoGPOIMkILepZQ7NAoZKtRbcmdfDKmxXaiERf4n8e24Dy/jZ9C3A
-	 n4UdjM9acWjjfAjYXPf5tKKTcjTL9tbvQWiNSU9dRReAsc4XckmjGZiamyE0z3JXRp
-	 xfm+QKDtAu7pxf3rXvlTy3AhEaz2dUNb/81/fh78+F0VsY+iMrcdJNXe0M2EyMAsVu
-	 2UnpnpN4FzO0g==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 1C233198005A;
-	Mon,  7 Dec 2026 10:19:45 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:19:45 -0500
-X-ME-Sender: <xms:js4WayrfdNbi069z7qn_r2sFhTZT7kcB_15zDvh7xgiplrt3Pn9yNA>
-    <xme:js4Wa7eUiVLHoxp0Z6EBr0v2rGVd0wAh9bO5SctCrYO1_COXKiYUgz9lYupfxgJgf
-    yhHfE_0HN75Cfo8y7rjjNMzS7FKqYo74Q1qv7vj95DQyJtEef8Lu7Bf>
-X-ME-Proxy-Cause: dmFkZTEKOZKKfMGUzRGfG+p7oNipVP5ZitXL31DcmfGtuhiRTN1hOdvO2xFIa/98MfdZqn
-    AjFVEuok0RHon4rZkzRBCXm2fX3FkSsaFrJUSzAJb1wx1W180FkXTi+1gH0Q4Mz1uDS+ik
-    aegyoHOZdmHyG+8Sjfm71rMxsUFp3y3QhrwZZV/by83LDT8jmamBdScLVdLNSHATmjemfw
-    YZF3xm/rcazm5Ddd5gWQSvZG9oX9VNHASlYZ1bQK6pHw48h9LrzqM8LonCtQk6bfOIKGeg
-    /b76nnUsFRLo2RVvPD71WQcTplgapJZzKzoECP501qd4E32EfdjrVCEdoEhndghur8FhTb
-    992akedI1afY3D3eAN+MkZIHh/zbf/pfcwrF1DOJ1fcP25hgOeCAOg4skX63kvpNWmC99H
-    LR4gcx8tsXXK2qTCeY3JMey5Bo8UDVuDkhc2CdeN8Fn86pi83gYYoMgEX+v5NRQAdJpgLv
-    EqGzOMiQTaKrs69hIi3lMFN/TE/LfbEZcb7UuUd/+rQH9Uu/ovwABrXM9j6clEEZJ6IfpE
-    OCFW2bnPLWqUvTBXP6erile0uvT6o/XumeCbhpGWv1oO25ooMxt7QKLNcijK8qTimNogCg
-    IahMrwzcGo+ijU3BS0Ly1+mzjLVonqFS0bWHcLiH3a1J6HuYtNyH6RwLmj4A
-X-ME-Proxy: <xmx:kc4Wa9Dqz0G1eL4GbeEe0fMg_movxVEI_kWVwWafNiysWWBg8QR6Jg>
-    <xmx:kc4Wa2Oz48yR3-0dW4W6AY6NMjAb73O80jTmzKA120hwvQ1jlBhONQ>
-    <xmx:kc4Wa_MFIhZg1tgi2JPYJPbZlfRhK2VffZqFDIdwvnxi_wqgmmsQCA>
-    <xmx:kc4Wayt2AdGZh3AwVaR5k4GCVyqsVyvNugKyn6dWlpnJITBmQ6IjZA>
-    <xmx:kc4Wa88RDdKjD96KGvrrPWRW8tJ3BVBtitTjQ2kS1CyzCAqvRKDTvAIy>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id ECD59F80093; Mon,  7 Dec 2026 10:19:41 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y3wzJtfN;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Ra9kx/jW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796656889;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nnhvOuuBl3wPUbuCx2IvqLrKS7OEtX3oy6vg8OH6vW4=;
+	b=Y3wzJtfNjwRv6nMF05i1a8y1I46SotBoPJfA52RbaaEWMhIRD/jnXGB5wjqLVE2YQNIYvQ
+	HiRPPoaPcxeEXdO4ZQMS8JglygeOPUKIe+lMgsl8bIU2GjJadQDrJNfZac02J7RmhI8mqd
+	yi11g70a1vJHeuF+l3EfHNBW64uaQEY=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-489-3lRP3bGdMMqMwJaH4NOxAg-1; Mon, 7 Dec 2026 15:21:26 +0000
+X-MC-Unique: 3lRP3bGdMMqMwJaH4NOxAg-1
+X-Mimecast-MFC-AGG-ID: 3lRP3bGdMMqMwJaH4NOxAg_1796656885
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4923b9fdd43so2598948f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:21:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796656885; x=1797261685; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nnhvOuuBl3wPUbuCx2IvqLrKS7OEtX3oy6vg8OH6vW4=;
+        b=Ra9kx/jWqxpT4KYQDWUvzRzEnhjVJp6Tz+qUT51WFeaXFkVjV5n+i21L5scOXRVXAy
+         RwxwOyY4i7trMl3TMTMAlaXzOE2xcJXSUM9hXwv8EkPP2RrdR6NspJVMovsmLpeExZ3V
+         zQGFAjFhzMDT405es11UA+2JensfwemRr3zl2TojJeB+zDjH8OzxYW2BLcpIzkKJQwiZ
+         6ut3m04r3Jnc4zziP/nk+QNEMYWTmcXBIySm4D/l07F6ZiTodGOK7tI/IQpliDXy01w3
+         LLDK0VskK0AI5GOZvQbb8MVDfXMOkcHbqXYgYZt+oS5XLf1c6J/aYzGNtau/QRxOehKn
+         i+Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796656885; x=1797261685;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nnhvOuuBl3wPUbuCx2IvqLrKS7OEtX3oy6vg8OH6vW4=;
+        b=fOY/DC7llVJH0u/bCKmmeV+tRsyycME7lFQffYaTn6K1BFbNY650t7swR4cuFEiHeL
+         Z8QYpijDT67P1Q0ZiRkkiwioTbxPSqb0b6UyuTn+o1d1qUpHtbEokpLDzhRF2jdeMF9K
+         iO/uoaX+rjFEq4K2QIXv5ENvdBotvUMfDb8fV+UR70doAX7tHy9kkvvSZ0NPKvzcdE0K
+         JwRmUOSs684PD4ix2GrovC6qn4AJNpcG3fHkYZPlGz9PIs64F01w36Z0GhNnsOquhHKt
+         K1PsDdw+ZKwFpeoyHu7Ek3fjRWHxWbuaC92BNl7UsPeEGhpm0ni1OdtvV2/MnW2Gt3Ex
+         NaUg==
+X-Forwarded-Encrypted: i=1; AL+hErHb68mjkvzoXzuj0aXAmAASkvdMkJdXNky/I87HcdyilZlfIQRHpHQYhMH/ei14+aEUosId2ke63421nfI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQPuJpnZXdSUhuMuVEgzogVJCNl8kqHHcV/V4aObRbbFkmDL2j
+	d/6UzJ5jaOg5swjKM+f9tJ+/SoH2lwJTCKku6GuV1btg6/JHNGKeJAe8IYYKJHOSipPMAfiSPYK
+	JyOE5GJdMaBlewGnVbEMGqQYOMfgTqyAHnAgGJutwJ3QErUTJPIxxvMR13djLM0NI7DWDIFJLrw
+	==
+X-Gm-Gg: AZFdTZfNYeuxfjbMY7zGKMhomZt/06wuiNUftQz2lQOtZJFA0AYrPEFs4nlQsmHKjsD
+	3uvuT9RI+O2XhkIB/DO8TYUk9CD/6xWTKw8d07XRC0veA4st3j/u3R1i6lTllxyVwu5hZIm+1Qw
+	d8UAV6mFEm6nSzSL1Rpk+8yrJ9r6ivfw1zRk/l4uV0+3uaS3i3KNRgZm3oJqmrenaDb/Z0gChz6
+	4AWSJnn924ueJJg8TYW4wzIDtlBy5gLDnP7vC485EOgJ3xUumXTjIqafn+4qnqdux3+/5U2+DfE
+	lpA/xZ8vT20mmGhW9/rkv6C1sJ5U/ByLggUoNXz9j1erv7oZHBeAn1jNPshm8lp012vIkkk0CFs
+	FkiBxSL8akx3p0XMyBo6wEN4GwZdx3HHJaj2WYB8uXO+U6hK8dAcnv76ew7eaQRPPfZ1sl8yMgL
+	kxNPQPo/wWP6oNiYQv4EDEekSo1rk5W2riDQ==
+X-Received: by 2002:a05:6000:298d:20b0:4bc:9b4e:62ac with SMTP id ffacd0b85a97d-4d1ec355a7cmr15586307f8f.49.1796656885280;
+        Mon, 07 Dec 2026 07:21:25 -0800 (PST)
+X-Received: by 2002:a05:6000:298d:20b0:4bc:9b4e:62ac with SMTP id ffacd0b85a97d-4d1ec355a7cmr15586260f8f.49.1796656884769;
+        Mon, 07 Dec 2026 07:21:24 -0800 (PST)
+Received: from vschneid-thinkpadt14sgen2i.remote.csb (213-44-135-146.abo.bbox.fr. [213.44.135.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dc5e609a9csm3149703f8f.58.2026.12.07.07.21.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:21:24 -0800 (PST)
+From: Valentin Schneider <vschneid@redhat.com>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, Ingo Molnar
+ <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli
+ <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
+ <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
+ <mgorman@suse.de>, K Prateek Nayak <kprateek.nayak@amd.com>, Tim Chen
+ <tim.c.chen@linux.intel.com>, Barry Song <baohua@kernel.org>, "Gautham R.
+ Shenoy" <gautham.shenoy@amd.com>, linux-kernel@vger.kernel.org
+Cc: Barry Song <song.bao.hua@hisilicon.com>, Yicong Yang
+ <yangyicong@hisilicon.com>, Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Subject: Re: [PATCH] sched/topology: Fix sd_share_id of CPUs without a
+ cluster domain
+In-Reply-To: <20261204145254.145557-1-keisuke.nishimura@inria.fr>
+References: <20261204145254.145557-1-keisuke.nishimura@inria.fr>
+Date: Mon, 07 Dec 2026 16:21:23 +0100
+Message-ID: <xhsmh8q21rua4.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,68 +124,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 16:19:20 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H . Peter Anvin" <hpa@zytor.com>, "Mike Rapoport" <rppt@kernel.org>,
- "Tom Lendacky" <thomas.lendacky@amd.com>,
- "Rick Edgecombe" <rick.p.edgecombe@intel.com>,
- "Pankaj Gupta" <pankaj.gupta@amd.com>, linux-efi@vger.kernel.org,
- linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
- kernel-team@meta.com, stable@vger.kernel.org
-Message-Id: <f7fdb01a-5dcc-4d60-beec-9ba4f5517ad5@app.fastmail.com>
-In-Reply-To: <awggd5bP1Yg7qgRQ@shutemov.name>
-References: <20261125173338.1250080-1-kas@kernel.org>
- <2c075daa-978b-4efc-bb36-736909ec5ff6@app.fastmail.com>
- <awggd5bP1Yg7qgRQ@shutemov.name>
-Subject: Re: [PATCH] x86/efi: Handle EFI_UNACCEPTED_MEMORY in do_add_efi_memmap()
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-
-
-On Thu, 26 Nov 2026, at 13:06, Kiryl Shutsemau (Meta) wrote:
-> On Thu, Nov 26, 2026 at 12:29:30PM +0100, Ard Biesheuvel wrote:
->> 
->> 
->> On Wed, 25 Nov 2026, at 18:33, Kiryl Shutsemau (Meta) wrote:
->> > The EFI stub reports unaccepted memory to the kernel as E820 RAM.
->> > do_add_efi_memmap() has no case for EFI_UNACCEPTED_MEMORY and adds the
->> > same range again as E820_TYPE_RESERVED. e820__update_table() resolves
->> > the overlap in favour of the reserved type, so the kernel never uses
->> > the range.
->> >
->> > do_add_efi_memmap() runs when soft reservation is enabled and the
->> > firmware marks any conventional memory EFI_MEMORY_SP; that takes no
->> > command-line option. It also runs with the add_efi_memmap boot
->> > parameter. A TDX or SEV-SNP guest booted either way loses the memory the
->> > firmware left unaccepted, and it does not show up in MemTotal.
->> >
->> > Add unaccepted memory as RAM, as the stub does. Without
->> > CONFIG_UNACCEPTED_MEMORY the kernel cannot accept it, so keep it
->> > reserved there.
->> >
->> > Fixes: 745e3ed85f71 ("efi/libstub: Implement support for unaccepted memory")
->> > Reported-by: Mike Rapoport <rppt@kernel.org>
->> > Cc: stable@vger.kernel.org
->> > Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
->> > ---
->> > Build-tested only, with and without CONFIG_UNACCEPTED_MEMORY.
->> >
->> >  arch/x86/platform/efi/efi.c | 6 ++++++
->> >  1 file changed, 6 insertions(+)
->> >
->> 
->> Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
->> 
->> I can take this via efi/urgent if desired.
+On 04/12/26 15:52, Keisuke Nishimura wrote:
+> When two CPUs have the same sd_share_id, the CPUs should share their
+> resources. If a CPU has no cluster domain, the id falls back to the
+> first CPU in the LLC. This id is only used by cpus_share_resources(),
+> whose callers check sched_cluster_active first. The current
+> implementation has two issues.
 >
-> It is not urgent on my part. It can wait the next merge window, unless
-> someone else needs it now.
+> First, if a CPU has no cluster domain but there are clusters in the
+> same LLC, the id may be the same as that of one of those clusters.
+> Consider the situation (CPU 7 is isolated/offline):
+>
+>   CPU                    0   1   2   3   4   5   6   7
+>   L2 (hardware)         [------][------][------][------]
+>   cluster domain        [------][------][------]
+>   LLC domain            [--------------------------]
+>   sd_share_id (current)  0   0   2   2   4   4   0
+>   sd_share_id (patch)    0   0   2   2   4   4   6
+>
+> Second, if the L2 cache of a CPU is shared only by SMT siblings, the CPU
+> uses the first CPU in the LLC as sd_share_id, because the cluster domain
+> degenerates into the SMT domain. Then, cpus_share_resources() returns
+> true for two CPUs that do not share an L2.
+> Consider the situation (e.g., Alder Lake):
+>
+>   CPU                    0   1   2   3   4   5   6   7
+>   L2 (hardware)         [------][------][--------------]
+>   SMT domain            [------][------]
+>   cluster domain                        [--------------]
+>   LLC domain            [------------------------------]
+>   sd_share_id (current)  0   0   0   0   4   4   4   4
+>   sd_share_id (patch)    0   0   2   2   4   4   4   4
 >
 
-I've queued this up for v7.5
+So I think *not* degeneration the CLUSTER domain wouldn't really be
+useful/wanted, but what about computing sd_share_id before degeneration?
+
+I can't recall for which issue that was but this isn't the first time I
+ponder about pre-degeneration computation of topology stuff.
+
+> Fix the two issues by using:
+>  - the first CPU in the cluster, if available,
+>  - the first CPU in the SMT, if available,
+>  - its own CPU ID.
+>
+> The ids on non-cluster machines change too, but should not change the
+> behavior. This is because cpus_share_resources() is not called there.
+>
+> This issue was found through random testing on QEMU. I used coding
+> agents to help write this patch.
+>
+
+Do you have some sort of topology generator for QEMU? I've been meaning to
+publish something about debugging topologies via QEMU for ages and have
+been sitting on a small repo with useful topology descriptions, but kinda
+missed the CLUSTER train and it'd be nice to steal some CLUSTER topologies
+for that:
+
+https://github.com/valschneider/numacyclopedia
+
+(I started this for NUMA topologies but it's relevant for any topology
+debugging really)
+
+Anywho, besides pre-degeneration computation musing, this LGTM.
+
+> @@ -720,13 +719,15 @@ static void update_top_cache_domain(int cpu)
+>       rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
+>
+>       sd = lowest_flag_domain(cpu, SD_CLUSTER);
+> +	if (!sd)
+> +		sd = lowest_flag_domain(cpu, SD_SHARE_CPUCAPACITY);
+> +
+
+AIUI you want this to be the highest domain with SD_SHARE_CPUCAPACITY below
+the CLUSTER topology level; which is pretty much always SMT and I don't see
+this changing anytime soon, but again makes me wonder about the
+pre-degeneration computation.
+
+>       if (sd)
+>               id = cpumask_first(sched_domain_span(sd));
+>
+>       /*
+> -	 * This assignment should be placed after the sd_llc_id as
+> -	 * we want this id equals to cluster id on cluster machines
+> -	 * but equals to LLC id on non-Cluster machines.
+> +	 * The first CPU of the cluster domain, or of the SMT domain
+> +	 * without one, or the CPU itself.
+>        */
+>       per_cpu(sd_share_id, cpu) = id;
+>
+> --
+> 2.34.1
