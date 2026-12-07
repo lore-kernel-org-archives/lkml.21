@@ -1,105 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796649489;
-	b=QXP5VvoUXzCQHjma1gLzjlLOMzQmkkklHqsyb4ZibNt8uA7MTP8OtnVh78Pb8DaZ87QX
-	 BjgBSWpUA9NeETpodFe96Odx4fy6eDanruV4Wx5E1VKjDlnJRX1ZrtXzoDX5kL5MM5+ds
-	 xiVlZxUiablI4sFcw4HUJZjNhy6cDafz7/VPPHRzIOZqDIuPotyC54zFxtTntRo3gRFJd
-	 7ngdxBAL+lzoqpiDdsn/Q8YSztSdB8+/bAMrxEoZZ3/uAyFPCPrWIfc4ACr5CdJP0fz7d
-	 ILDFbRG3Ao4u1u//90ogtycHIJuFTh0hgUJVg66r//HEK0NlQ8NL5Fsoek2s7tXhzjg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796649512;
+	b=F8hSFsA9h9Nry3Q/xRvj1uVcnIXuqkv1k5F46PeJY82PS1R7dEN1Eusdd/uurwiWM55x
+	 YSNekoYPm7/4H1TlQuncFobINjWWe6c6RGKTi4dYX25eUrfaT0NeRPiwCAPdfzw1LO37s
+	 Z+NGLE3NbqLHDBZlAdK0hVKfom/xzEnbwEhvfg3TIJMcCoWkVzroNQoSW1cwFaBvW4Rc/
+	 iP74w7on0+nI1z4bdDxyf+gS0ePNqsnfeV7ggkanMuVVkEbmivhVnhiDQWVv1T+zLZufg
+	 bIuez8k78VuCc6OvhSniFxyziP71hGapiclNk0p603/ODF1b4DTTflqUvIUzM6XItmA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=gCO122a8TBIXMldCYgWfMtLPTyAEwrDZmI7kT3o+fsE=;
-	b=4OEjnjWhKk6SPNx4TL3Snm6O2MIf6jXWF0j8Q+DLeNV2ufKYhD9jE2p13yOxrCEPIxbq
-	 3CRn3szMIB1nyS7oywPIKwueaOunqoav9nQOT4MoJrfk41dd5cCmn1Jb0voMMhJ3XL6JW
-	 YYQycXoETZNkE1gvXS11q8EP6E8wfkH9wmhogkiRAHeNhuzT0Zgll+leZNYdRA1gOmNUV
-	 q9Qi0Pkmp/2n+fGEhsPfE3HrNSBAf5TqabYRWaHwyf+vp5xx3b5iDRaWcVR+0Tbaw9HFs
-	 DI6u42tjvQa1Hx6AKTaKuOyecqIB86hZBjc5X8OayRglUfLeTmel/30+hMrpqKRit4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649512;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9OziKzl67HGDX1Jv4vWoEQAhDmzg+/Ami4KDqmVtkTQ=;
+	b=wj63dc3GTe1OCnGBHoZkCN/Ny9o7ZqaQP+cxLnbTc1K7GjBivEkCi3DMoHHDK9VolrKe
+	 o5pbAF20fLt54OIgVCwZsMa2iX2M9SEiqLkl1Y8jJnNgim2Tm3vJhluKzEnctyFuTH0zL
+	 MkXZSh8HCFjXfzv1a4V5HsE7xtzFcddpitPVn3MvmeD6J/6i2oaERWbZrbcF0LwhEm9LS
+	 jqx5adOJYAagqGWBOP+IvPIkU05gi9qx4MkFvBdyGupoE7SRHcF061SjNOsiKRJRwWl8A
+	 qrrWvOQk1WutfrsX5ryDH3bR/ItFlmKVN1BO/ckfGnrW0k4xZUDWnL5xFc1w0kQgpnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bAEg6DfB;
-	arc=fail smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+usJ2tG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E2F606A322;
+	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+usJ2tG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796649512;
+	b=RgwzGdT82TOONXBiMPZOWUh3axICsDPSaFn2QqTAe74U6xm1qOJYplE2+kD3a0x820Vi
+	 pXqdNyg8eckjE8nxsfamabI7056tx6dBYF5nj+1dpphPaqriNybSfDnwZjFLDmxmmXDoY
+	 9Ni43r0kbyttYvrCJSLwL8GJnaSKtmtlRFOeYgk3EH0ojOo+QX8k5MedYIAnI9kMo2xp1
+	 IjfaojpoXvBu9hGuxzXniK3SAFzsukaZ2pQLIOFCdj1CHGXrkTCXyWUO4xfFqCURvnQ0F
+	 66MO8xYqnZchGefuYi+nK/N+RNKVc7KnHWW7PNGlIdYg1+jf2H/Th5QvOvtQSNq5+ag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796649512;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9OziKzl67HGDX1Jv4vWoEQAhDmzg+/Ami4KDqmVtkTQ=;
+	b=2Zbv7oYh2aN0F9WufQVBFjlKfBdmNCiOwLK2Ku9gHvwIbeM59BkeRMSHq9WV61Bpi0fB
+	 RAaZ/5JjQ8Ap+P43XAOBSjvFYtQkRb+7cXhJFYd+tx7bLp68Nj/IHywdsCP05diZZ5k1G
+	 v3W+RplH7vPEAXN0oqADbD0HaKZ7eVnGWeaD+QOUwmPSE8ybFTJZgefaq3Ba5BrvqyxcK
+	 JDbGuexU73Rct0FOBNlHRKwWacpWbcHLZ2HJR6Xel1QCv1MzJRk+ZezmVZtK9HqCA5O3C
+	 eG0++PNZiXLM+HR7P3HyesLkfwZ+1vh1zoKwMc09lU3ZX0C5DiAdOIUfj86W29UVqYg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4BF606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4BF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bAEg6DfB
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so22990211fa.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:18:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796649487; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sPXHdNbbsus42U95ftG8Ozcj+kEjf0dF67CdhPtFsurX18f4SFhWDqNLZCQboJekQe
-         IUmsP2tyJGbiBj/jUdH6IHeXJLRw4BfUusq8qItEDDeo3M3H/sUAi1e9jKqUjp21/O8O
-         DH2Jho1eljgcYCLI1hJKNOCG3SCyQqTcH1yRLOFLlBYspL7eQ3LgUZf21/VOYdxIc5Yk
-         8aviVl1i0xqhICmdJkwHVP/t5wf0rNEAjnobz04ZHwLsa/UqbbhRfo2Rgry2f7Twv6Wr
-         SMDoA5xaOG+XxZFAjgTL7k0Pwb++CitzC3hTuoemsmQcCVbVatbI5WcgkcnfPzdUtW49
-         2ndA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=gCO122a8TBIXMldCYgWfMtLPTyAEwrDZmI7kT3o+fsE=;
-        fh=3EptEjjFs9UcwkF80zBrLYUtzC5oCbhmLbIf8ryWZcc=;
-        b=TekTcxjsGf1YLJvgvCYp6d0Z15/Jwxenq4RIFUQAcU/DiI53tTMv3DvT2scopjN3ud
-         VbnpWcBVXg/LG6uO760DUq6TfTDX22JhFMo7mOJFhWPb0LRQgRz3buQQc4vhDTolbzxN
-         e3ibPjWO5hybLYbO5WeyB3PMtPSd6ZvCX9Mgk/boFrwhBmZNWD/czrUn022WGf8/+Yxq
-         cjQHQEvWCWla8V3kBwP13K0SC16mgBTahWsjrvS9zWmQqiLK4U4rhtiN5ThXwRCRdLNV
-         Q+m/eA7qDGjUK6qWdAQBeP4+hPDVTO8gv+18ly9aQoj1N3RcvOCpoDLA9J8NUq6Re3yX
-         DONA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796649487; x=1797254287; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gCO122a8TBIXMldCYgWfMtLPTyAEwrDZmI7kT3o+fsE=;
-        b=bAEg6DfBJmZVk4gC54FlCvOZvlsMHMmOCbCUuMWdqEnL1xmqDHIztDZgke/DhFJuuU
-         iWZpHV/yLQbcUKuUa9vnKsgiT+I3kYCWI47BZCD3msUwGAVV/htMuRzn/UP1ceq4ue5T
-         o/TnKIB2dvAtA+OwoHW7+zBUbrbGbK2beAaGmqa3vW57MwHlT+F+zba6Zqcz8OH9EuPi
-         6/AydL82XFxkvaU0CTmA/H4o6n8DSA55XJ03DVmEilYRoXeEqgJAh3QkNjuxOXtjMeDP
-         im4vqBWN3dQF4gEed9OmWypmcrNm6+fzG4ltfOCARz4H/o0jeNV1WEOOa4zEoUOr5bmB
-         ZNNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796649487; x=1797254287;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gCO122a8TBIXMldCYgWfMtLPTyAEwrDZmI7kT3o+fsE=;
-        b=QO2tt5qNW7kB2nhsVUWc/O3WLEI0Fy14hZuye3gbbf5+J5xnv4qha1MFruiO58Ybgl
-         yLt3V+yn91I5ScqqtIgrY/zNhGN/1yMFIGbcrFuHlYg1yEHjop494vkIb1ZQPb5UohLx
-         +zHywMRETlxS11s9rWI7UN5zZfI9d5N8MAYOjb2nyIiRVgisiC1tbeoE838i1ZEKg3uN
-         TQfcwx/YqO9bo9tQIC7RWNIQ8y0RrGYUbEtBR2OizVvNiuZ//9EqTRU1zBQcBP89wanG
-         uS3CVE4FYos7U7BWAYwNUd81NWnRABDWQanVjbWRj6eU5Exxb8CXC7ZkUCX07HE3yPZA
-         xZMw==
-X-Forwarded-Encrypted: i=1; AL+hErHj4zZtNQ4Jzv3NvjBeHiGL3bfeRay6TslK6m3ccsJp3fFh0yAwXPk2RAjqkSK0u/UyMCK1ZK/sErl1zU0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjH5WLZC2ZknPalhyeIO7hYxl7MUYU3U7bDBS7z+c/JeKfKWCO
-	Ycakkye2cixfV0NlpnWalR1Q9jvXAo5h0pCTG+WJ/Zx7PwaAAcAwRc6zo4YQCvSe0PYiOb2LMOb
-	b0t8vUPsfqOf9z9LEuTqNNEgYYazSTZY3Ox6VhNY=
-X-Gm-Gg: AZFdTZf5HVnD2VWzYUTF5/1gIzI+rzF2jvTBdpWuRYqg0cM5W7Be+otw1+DlbDjrMO9
-	gYq/XKJTM6pFAAaqh4VNLjwUgu7w/lTIfbOcEKJOllrsh6hbt/SE45Q1WwkusFBOVub5V/s3nKu
-	FlhlDMGJGO267R4rQq0uTvB/R88IlmvfAnplePjZlx+k0JLHsTVHlNM4fMyL8w7c0+pppDgO69o
-	Oq8zS6cAuqPnz2jQpU3gnthQzHrIG1bHGYNyHYu8TPf5/ifNUgvqDF+D8cPR0x8W4MJW5p5OBVA
-	J7qMP3zcwlUTvkEDrAeu1XngsV1gjcWQWAGFdNwtPTVp4xbTpP8hHITu5n0JwrWsiYUDOgnlX29
-	A6wrAqYtEQgl+t4vM969K7Z/qedhGv0cxUh9/EXZaEIxr3MsrJaQQzoO+nngrRe3cZkvCI86eQV
-	CureMDUCgswCz6JIa2IglZc9aKRd5y9ymmoFloNw==
-X-Received: by 2002:a05:651c:111b:b0:3a6:636b:63c5 with SMTP id
- 38308e7fff4ca-3b00445caefmr19888681fa.16.1796649486894; Mon, 07 Dec 2026
- 05:18:06 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 7 Dec 2026 08:18:05 -0500
-In-Reply-To: <axafvRaD8vIEnxzP@ashevche-desk.local>
-References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
- <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com> <axafvRaD8vIEnxzP@ashevche-desk.local>
+	by smtp.kernel.org (Postfix) with ESMTPS id D28A01F00936;
+	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649512;
+	bh=9OziKzl67HGDX1Jv4vWoEQAhDmzg+/Ami4KDqmVtkTQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=m+usJ2tGioLhFthHDHDUqScoiH3TA7lwbxuxlyh920eMF0NOfPodNWgfd7cO9eleL
+	 bgfR1aik1vsIUNocYUg1vZWQ9wqsFCzhxa85IA1oz5UVyh+oV/4IFFAZTBZJX5dDOU
+	 busWNVtDDP/268Y7J/HjOW+6MFVhjIqNq5aUUpikhAZliF/JK0kFQ1bdCoIG0/e6Jc
+	 iomF/Mf9kMb+3III+jd8Tcly38CpgxXAw93UtowZRq70ntZ4f+rex4TTn7xepXZRui
+	 gFLlpfLPJslpQZo5c5YfQkVo7RSuEHCs3bpvAMczZJhDMq34/22Qeyp1AY2ZWLlI1Z
+	 /U588HQlYtbMg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 61EBE50D1F;
+	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] arm64: dts: qcom: sc8180x: add Camera Control
+ Interface (CCI) support
+Date: Mon, 07 Dec 2026 14:18:29 +0100
+Message-Id: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,47 +84,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Mon, 7 Dec 2026 08:18:05 -0500
-X-Gm-Features: Aa3M54oNXZBUwqKQpGZPpmzm21-dLlpIlVLyoKbctejnNgYkp_Hw2yleQhpnQx8
-Message-ID: <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
-Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-To: Andy Shevchenko <andriy.shevchenko@intel.com>, robertijtsma@gmail.com, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matti Vaittinen <mazziesaccount@gmail.com>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU1boYAr72FYlHGEMQKmxQZDu
+ Lstbl2+5P33V/DkmDycsxUcBfY8jRH0IQPs7diR4Ftk0FIbpWUpPFaqkotAZGFqtJRLc7J5BXH
+ xcnTnZa9dmx/7d/sgnFMiGT37eXKf/S6o5P0vByWkILRtoaWti7q8dIPl5xGnAZpt276s4qAru
+ AAAAA==
+X-Change-ID: 20261207-sc8180x-cci-69cae4063a48
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649510; l=1512;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=b7X+zzW24CCAgg5edvX/sd0kCJx4v14hnuxayUT9pPQ=;
+ b=cnt2l/nja3Orq2QmRVHQpPMXviqbKTaTEvleH8IsEHqHkK4l7nYWyXZ+qXIzCSRB+9iCxTzjt
+ njMEBBWYDgTANzyUCWPtW/ExNI7VifzsZ+Z5Eza3xof+ikfP0oXwWBw
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
 
-On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
-> > +struct tcs3430_scale_spec {
-> > +	int max_scale_int;
-> > +	int max_scale_nano;
-> > +};
->
-> Useless. Just use 2D int array directly.
+Document the qcom,sc8180x-cci compatible under the CCI v2 Devicetree
+schema and add the two disabled CCI I2C controllers (cci0 at 0x0ac4a000
+and cci1 at 0x0ac4b000) along with their TLMM pin states to
+sc8180x.dtsi.
 
-Will do in v6.
+camcc-sc8180x is already present in mainline sc8180x.dtsi and wires the
+internal RCG parent clocks in the clock controller driver, so the CCI
+nodes consume the three leaf branch clocks (camnoc_axi, cpas_ahb, and
+cci).
 
-> > +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
-> > +						     prev_time, val2,
-> > +						     &new_gain, &gain_in_range);
-> > +	if (ret)
-> > +		return ret;
-> > +	if (!gain_in_range)
-> > +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
->
-> Why is it not a problem? new_gain is still supplied below...
+Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
+and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
+OV5693 camera sensors.
 
-When the ideal gain needed to keep the scale constant at a longer
-integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
-sets gain_in_range = false and clamps new_gain to the minimum supported
-hardware gain (1x) so the integration-time change still succeeds without
-saturating. I'll add a brief comment and clarify the dev_dbg() message in
-v6 (and move 'i' into the for-loop header in probe).
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+Changes in v2:
+- Collect Vladimir Zapolskiy's Reviewed-by on patch 1/2.
+- Use bias-disable instead of bias-pull-up on default CCI pin states
+  (Loic Poulain).
+- Clarify in patch 2/2 commit message that CCI2 and CCI3 are omitted
+  pending hardware verification.
+- Link to v1: https://patch.msgid.link/20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com
+
+---
+Robert Ijtsma (2):
+      dt-bindings: i2c: qcom-cci: document qcom,sc8180x-cci
+      arm64: dts: qcom: sc8180x: add CCI nodes
+
+ .../devicetree/bindings/i2c/qcom,i2c-cci.yaml      |   2 +
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi              | 140 +++++++++++++++++++++
+ 2 files changed, 142 insertions(+)
+---
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261207-sc8180x-cci-69cae4063a48
 
 Best regards,
-Robert
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
+
+
