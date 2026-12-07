@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635509;
-	b=rNcJdOzK3/WLK2JQskPoxZtcuazogxH9PuIEicuX6eHAsWCLMkHtOJ3gAGe4ycUWAN11
-	 s1SdczDmbFUEhnzvv2ignQQboCjg9MlQQ7Ea38xiqvP/7WyfXYh4Jhd1XkputYlV4EO+V
-	 NYDx7KM8Y/SDktem3gdkIEurxS8EOwkooxnm+0ca3chKxidpfwycDey//CoiWhIm5yup1
-	 a4r3X9ul3ShQJOJcKi0+WAdrxLgpj7GExktrZo/RSAGvjkfOcH2MuNE0fzlO2rn/iB4la
-	 5ijVfgCeCeKlqB2TtctCSEp1Q+DqCsBQUx3jh/IXVHbt8Y9YUPqd2ojJA/2gXrXWzTw==
+	t=1796635510;
+	b=vPYQz+G6+65U9fSUvbQnhYuB/qN+JbVHFhbDSInWjtwFOWQ4MrY8FjkwP66hCuYhdQfh
+	 RtHEH/1Vg89TzZV4eevhgw2NBk+39lzbGcRwGn8hQY2PwauPcE1As6bp8fC2cwmLqyOWa
+	 hXPMuolBzgkFj5eA4WuSTKtAea2KquE2hvki4QxGGIDeHIg19bLImzFayJ3CXhETNFWxl
+	 FZ8hB6S+JwvPtRaPFqoDTRDrNMss+CmUi7OhV9hi5nWDpqvdBlnAgg+4lmKURZAmGp3EQ
+	 C0Cc0cU+JOMzaqDxrKRMUJv5D0hyBp60OSQ7MHHY6Z4F3GT2lqakpxW9q7iOn2wZ2wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=/yU9bps965ObDG3gGh2RbxqkIWsRhx/VX9pf6XAECCo=;
-	b=hXNu47FB9N646HIa7QDPmC8/IYgcBrBVbTSaHFrBBRGhWxsUR6GNEmiODSl2GZ2Ir3gW
-	 m6Z3PklWoom66pm5ZNyrAc5JcJw2qfbFFYLh1iGSTmwKZ5qhJWZ74urN0t4Uh0HRO7o5y
-	 /EhwJpgAj65elcYO56/EbJGNVAB2W410gPyKVMSRn0mJ/NXF5/jtTiECncbqFbn8UwRTf
-	 BbNXKcKnzK9kCFt7q2nUXFii8A97/Ks556xzZ2sg5ExMBWz7JIqPYgG+EaYqcLL+BrQcB
-	 6PWop0pjc9SOMRebb0ZJwkxMSvnfdIJ3t/0u7EA+6GFMuQMKn+tM6Fov4fPnhzT+oXg==
+	bh=z76wh9tU8DjR23Yfgeb3+h7ONDaQnR56y70KsS10H2k=;
+	b=JtAFf54j3ppgR9q7AyNsGe0tkhYF9ZBdoPslrLUC28Q1GlFY0PmKB1kkwvOW6kxcf7Z3
+	 6+g3bKlTD+Wubka2dsFsL54F04n2tqcLJGG1BKtWR+NIRKEZrxcwG8xyQFhEAAfm0fDco
+	 vRYc5OWjUbWpg4+K6wbJ7IsqnHuHaXgcgbvyd//Tx6xHXeeW4r6Qo2pzQ4x7zKFly01Oq
+	 +2liICUwiBPgpyGqbbuqXI7oBNPqUpJaPjRKV14XUFv2kKraPhDADCR2BFd5Mvzu4CwL+
+	 tm1fdiNMRvRTNrv/vvqaRf7ciV/UaiY5YJZFy3Cg06avtMFrpag7efGawhbsE0+Ln9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RPBC3klK;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=DjMR6xR2;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A207A606A695
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A207A606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F493606A6B6
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:25:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F493606A6B6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RPBC3klK
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso19813795e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:25:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=DjMR6xR2
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so25444375e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:25:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796635507; x=1797240307; darn=vger.kernel.org;
+        d=flipper.net; s=google; t=1796635509; x=1797240309; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/yU9bps965ObDG3gGh2RbxqkIWsRhx/VX9pf6XAECCo=;
-        b=RPBC3klKSatMQ87QG1Ql2Ux9t5dRFvsvwgOoa9sYo8j3fYb4jd7kNewx61fXjsomsM
-         vmBBv9zrxUDGXZSzz40jbTu+Wi8F28Qv3ZASIPX6ZWWlmXtNAG3tYiy51zd7oeoRM6iu
-         AQJEHflDCJBX4T9JaBy5+qC4Sq+pjr6IHet+iMOQdlIsGN2ub/18zMeL8rz1WYq7gIJc
-         ZJ6ZuWyVcyUeK6Z+77+3eWfO7ZAzeJp+nY+qn8oacz1UiDvdvTlIQr3t322pcuXx9PwD
-         JThP/ze/euSQY5zVg905+JBLuoMh4W3o+QbhRya/Yea8dMZyxDKqyVKu9opf6iacMYjw
-         FCuQ==
+        bh=z76wh9tU8DjR23Yfgeb3+h7ONDaQnR56y70KsS10H2k=;
+        b=DjMR6xR2J1Jjeb+wfwhHODyeMXytD2UzmxSL31i/WNQxLXSSmHeH/I5KhndZkKt/Td
+         7JJChJq6sCD0peWyNT5V0ZXR3I/AK1lFwI0sZhWhYNpop5d4t+SiaPpg55Ind0VlqFcY
+         2BSuXlu8mFAy251Nl8j/V5L5rK5alZ6D7X87/GTNZacBIzzm5/szkahYvVUvLiImATXV
+         Vxcl6L6OosB05cGQ9Od+2iNLGBWnwjTWWtTWpmhLiyVqJWaiT/UJ+Nlf8wKqRBZ9fS5Y
+         xl2XWmZd5ms266m8vvUtXtD9q/42Mpulc8Oo38CWV2T6W+V7qcgluW4lkitaQst10QpE
+         KKVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635507; x=1797240307;
+        d=1e100.net; s=20260707; t=1796635509; x=1797240309;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/yU9bps965ObDG3gGh2RbxqkIWsRhx/VX9pf6XAECCo=;
-        b=EqVSV4IiiHSRrOI6O/HLU2b1MF3BoElhi9CIZ7ujOzRSSMF8mk5luDm30PIEMsn6U+
-         ObhzW3kW2KCRjK753hp7LjO0Q/ehCQLgjLq3UP1TKp1PSdwP6KOsRW+cpiIL71e1/DcX
-         G0VXoyuM8aMNMH24m8/f5lDUO5VId7PlSt7RHNBP4tZ9bBy9a0H2fStKkFCiU/O8nL3n
-         Kw1S1TmW2F0+gUfuezO0Nvg6WFw++NqW073jsEs6U4oWt8hKZ4uU7vE2W3V1zhmmenfr
-         io8gAh0HB+EiPqGtIVID2AET+oUJTJ8xnP2FQbYddxJNufLaSCb59yHo+znk08iAfpL/
-         02EA==
-X-Forwarded-Encrypted: i=1; AL+hErGnUy0FN48vY4Xv8FgSCMSCj+MSqI1FgWNHa0+U+Vlaa/FYNy/P73eOhyBcu3mVpl2iXARGgQfcWl+oHIM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RlFnZl7sdrXvqW67MoWdNCKot1lBNVl5uMPZuVBXy1+jkbx+E
-	skCJE1/c06BjJ0Nl+GqzJK6tcHJwls+X6aQT2aJR1eu3CjgpCRwWLH2bTUcS1xHZWbA=
-X-Gm-Gg: AZFdTZeS1uD6YnpY+TUAmtpaMHlu7z4vLZZCreFbg+6GfavZgfg92bUad9zwYUsSTnj
-	js0RkEpgNtdp7TM6W4o2j3r182EqdiPVwziNrRJwDToQbka7oCVdIv/hVn+e7RPKR6YHAppgWWQ
-	Kq9AvaSdqGV3sZHfflij4zCkRsvtEpZRROFn1KXo7IxJ9QFxl1ypqpJ3lnk4hnT1OYsNtBrvorv
-	wE7S0XhNliIb3MG5K/QnyWIP///xC6DDTqieCY7ZW8JUFL96Wd7UpZ0mBFEGFcYC8HTbouOHiAn
-	VbKICpLZ5KeiRKZSL8vLEe9KgVXQ75/YAVRZBa5V2vrs1ESHUGkO45kRpwQJ6+ekEvfbT07tZhD
-	/k6nHTmMF1vh/FMoP9ElK5c9Hgo5UuRDeGQJqqzcKF3nXiVrs5QpOYnbKHx9gmw0IX/wokcMHs0
-	9pyowVeg2hRY3yVYJ4rMjyiaNjV2B3IcusWLZqs+LRsD45IWh6GxnxmdTow/mclIvU8i6Jzn98y
-	zNkUc8kIkrduEa5EEO0XB3DxV18KuJZW0WRTdPaidCgMpkJjWiK9fwOF0nj7h9cBi9FG6+tkhCW
-	yVynocM6et4F63FVqVnlUXBHT05OH5wwf2gqGQNPvtR6+2MWFeWQPlz0ZWTVczNhGkM6I9gS9vw
-	pBndzGJYq
-X-Received: by 2002:a05:600d:101:b0:4b7:6b96:e431 with SMTP id 5b1f17b1804b1-4bbeb8eb4aemr113674945e9.28.1796635507089;
-        Mon, 07 Dec 2026 01:25:07 -0800 (PST)
+        bh=z76wh9tU8DjR23Yfgeb3+h7ONDaQnR56y70KsS10H2k=;
+        b=gijH3gMCNRWwMs+ZyHk+3zbEreqWVm20vpL15AmpGbbC0at1fyPuT1YFKBk/kFrrqR
+         LX0g2ziLiMokabNJCzFSRKSZv/VKuO+JJEIYHVheFjmA7o8NUGkgpU7RHTCB7eTuLGu+
+         g0gJeNmmxf1gzDyUdWSzKhevEM5/AFHedviQEtPDksYVIoc3vKZOpg7cW6uUPc7uuOAG
+         s0qAeJut8yQFWi9cVrurnY1zSdWgzvF4tM3gDJO9kSZd9Q3o2OgFfwtW44cd+vz3QXCV
+         ZenyMcSzen7eTgq9v8tM4cbwo7GIY0cANd6jceAwWG4Wg2tNNp1NVrC/p4cO6bAg5um/
+         nk1w==
+X-Forwarded-Encrypted: i=1; AL+hErHW77Y84qniMB/y+rkYOi2ZtwgJq8DFlwChzTl4Wg+8zxxvZ9rfBDUmmZ8iIhutFLWTw91Z6m02GtG6LL4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iUcSvrwApkzy5kgqjMalQblLLG5+HD/wKnTWf5qzra0A/0VYk
+	odf29kzdA7OJPYpxw9XdhG1tKZHuoSmYL4XTrvyizchJ6AzCA/vZCZzMKtcvtSqOfGw=
+X-Gm-Gg: AZFdTZebv2HttEh955UrS5lz8HPsfIEWG1eqO6VvnS1zSlPtdubdpswa3DDjw/mWp9H
+	BjoBmtDKxAhcWuXYrfAuC79GUDxhZkTf8OgfcXGwWFXSNw90vQWacGJXPeCpN2GhlJuW/2Vct5x
+	4wJbzZxOQ0tsF2Ec81A/ou+e1XCAxHVPoiPnUiAgC+IQrtjy8lyZS+B5648Rp1FE9LaXxjOuEP0
+	oiEunH1tyci7lUdnbmLmChkHw2s8+hOiWfafa4BdUXQwdV9Li/FE1lbs8Ne/wOnTwBN4fL89CoX
+	+QjRrrf0pVh+gvaa8gh3ySt25mRw/005p1JIR3K6R6sqlkb1lWlFSKbbw37zMMW8JZR1S7adJ5j
+	n7kA2JVBqlOYKCvePqgTci6oSy35ErocytA5axKgpWDCH7BP0sbHc/SbPrcv1YojQxcVbOV3SlO
+	y4nfL6nMqU21hMVOtA5x5UUbPKczwDxG8VUtTpJZE3+2zVyAfA9ekz4U9LZquB/HTxjAuCCCU+Q
+	tLzStUh2cJM7zq+y2Nofpg6xMpR0FC+O3T6rZAjxQScDJPkziFulhjksqYlM5xKY9rLQmCg0qRo
+	gjm4MgZI8H7sk8nKsAc385PbX1fXmljCJ1a0tM2/5Sg/HqxY/XOnodfWNvPQTo1hjlxvBehT1yU
+	AohSNZ0X+
+X-Received: by 2002:a05:600c:3544:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bbeb8bf416mr198161905e9.5.1796635508935;
+        Mon, 07 Dec 2026 01:25:08 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm647058565e9.11.2026.12.07.01.25.05
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm647058565e9.11.2026.12.07.01.25.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:25:06 -0800 (PST)
+        Mon, 07 Dec 2026 01:25:08 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 07 Dec 2026 13:24:45 +0400
-Subject: [PATCH v2 1/3] dt-bindings: power: supply: battery: Add a charging
- temperature range
+Date: Mon, 07 Dec 2026 13:24:46 +0400
+Subject: [PATCH v2 2/3] power: supply: core: Read the charging temperature
+ range and alert settings
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
+Message-Id: <20261207-battery-charge-temp-range-v2-2-63894c48af54@flipper.net>
 References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
 In-Reply-To: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -105,118 +105,109 @@ To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
 Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5027; i=alchark@flipper.net;
- h=from:subject:message-id; bh=6hIG8Dhrk2VtKwexINMTuuskd2xJDGDqqOeiwWOUZwM=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWSLVRdJsrrfvKfN/d40tb0gYdX+27lsG+f1h877MyNkS
- ch05b/HOiayMIhxMViKKbLM/bbEdqoR36xdHh5fYeawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyMdYx0jBi5OAZjqt8qMDK0nTRpvpd9sY51psTly3pVvWeemWSqfl2nmvsK3voul+QPD/4qNJ8/
- r32oWZXJRvHvmToqLlEzA+k3Jr2dw7XmS+eHdZxYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5169; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=gqIVS6DLTChLUG3ELm3xQvMzAYpVKKq+pHvHTWS0bkQ=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWSLVRdda5gqye+Qsjz7SeAbM3Nlq2s3/gpeiGn7XrMxf
+ KrbBruAjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKZ62XRGht7MgKV3Cr99VPb/cmD6rL3bj/Iu4el2SX0bwvez9+8ZhwCGv1KbBHn
+ 21dhbaBVe+v0xb+PRz91Su+bahJy88Spt3bWlR9gB
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-Describe batteries rated for separate charging and discharging
-temperature ranges, such as 0-45C for charging and -20-60C for
-discharging, often with a reduced charge current near the ends of the
-charging range: operating-range-celsius holds a single range, and
-existing users read it both as the limit for any use of the battery and
-as the limit for charging.
-
-Add charge-range-celsius for the charging range, falling back to
-operating-range-celsius when absent, and state that
-operating-range-celsius covers discharging. Add the charge current and
-voltage to use between alert-celsius and the charging range limits, to
-describe a reduced charge rate near those limits and none beyond them.
-
-A missing half of an alert charge current and voltage pair falls back to
-the matching constant-charge-* setting. alert-celsius is expected to fully
-fall inside charge-range-celsius, but when it does not,
-charge-range-celsius takes precedence to ensure no charge occurs outside
-the allowed range.
+Read charge-range-celsius into new temp_charge_min and temp_charge_max
+fields, falling back to the operating range when it is absent, so that
+a charger can stop charging outside a narrower range while the battery
+stays in use. Read the alert-*-temp-charge-* properties into the
+existing alert_*_temp_charge_* fields, which no firmware description
+could set before, and document them as applying between the alert and
+charging limits.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- .../devicetree/bindings/power/supply/battery.yaml  | 44 +++++++++++++++++++++-
- 1 file changed, 42 insertions(+), 2 deletions(-)
+ drivers/power/supply/power_supply_core.c | 16 ++++++++++++++++
+ include/linux/power_supply.h             | 16 ++++++++++++----
+ 2 files changed, 28 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/power/supply/battery.yaml b/Documentation/devicetree/bindings/power/supply/battery.yaml
-index 9575ee1491bb..6c034609621f 100644
---- a/Documentation/devicetree/bindings/power/supply/battery.yaml
-+++ b/Documentation/devicetree/bindings/power/supply/battery.yaml
-@@ -111,11 +111,20 @@ properties:
-       for each of the battery capacity lookup table.
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 0ef0758f2117..c4d827eab596 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -853,6 +853,14 @@ int power_supply_get_battery_info(struct power_supply *psy,
+ 			     &info->constant_charge_voltage_max_uv);
+ 	fwnode_property_read_u32(fwnode, "factory-internal-resistance-micro-ohms",
+ 			     &info->factory_internal_resistance_uohm);
++	fwnode_property_read_u32(fwnode, "alert-low-temp-charge-current-microamp",
++			     &info->alert_low_temp_charge_current_ua);
++	fwnode_property_read_u32(fwnode, "alert-low-temp-charge-voltage-microvolt",
++			     &info->alert_low_temp_charge_voltage_uv);
++	fwnode_property_read_u32(fwnode, "alert-high-temp-charge-current-microamp",
++			     &info->alert_high_temp_charge_current_ua);
++	fwnode_property_read_u32(fwnode, "alert-high-temp-charge-voltage-microvolt",
++			     &info->alert_high_temp_charge_voltage_uv);
  
-   operating-range-celsius:
--    description: operating temperature range of a battery
-+    description: operating temperature range of a battery, in which it can be
-+      discharged. Charging may be further restricted by charge-range-celsius.
-     items:
-       - description: minimum temperature at which battery can operate
-       - description: maximum temperature at which battery can operate
+ 	if (!fwnode_property_read_u32_array(fwnode, "ambient-celsius",
+ 					    min_max, ARRAY_SIZE(min_max))) {
+@@ -869,6 +877,14 @@ int power_supply_get_battery_info(struct power_supply *psy,
+ 		info->temp_min = min_max[0];
+ 		info->temp_max = min_max[1];
+ 	}
++	if (!fwnode_property_read_u32_array(fwnode, "charge-range-celsius",
++					    min_max, ARRAY_SIZE(min_max))) {
++		info->temp_charge_min = min_max[0];
++		info->temp_charge_max = min_max[1];
++	} else {
++		info->temp_charge_min = info->temp_min;
++		info->temp_charge_max = info->temp_max;
++	}
  
-+  charge-range-celsius:
-+    description: temperature range in which the battery can be charged, within
-+      operating-range-celsius. If absent, the battery can be charged in all of
-+      operating-range-celsius. Outside this range the battery is not charged.
-+    items:
-+      - description: minimum temperature at which battery can be charged
-+      - description: maximum temperature at which battery can be charged
-+
-   ambient-celsius:
-     description: safe range of ambient temperature
-     items:
-@@ -123,11 +132,39 @@ properties:
-       - description: alert when ambient temperature is higher than this value
- 
-   alert-celsius:
--    description: safe range of battery temperature
-+    description: safe range of battery temperature. Where a limit of this
-+      range lies within charge-range-celsius, the battery is charged
-+      between the two limits with the alert-low-temp-charge-* or
-+      alert-high-temp-charge-* settings. Each of those that is absent falls
-+      back to the corresponding constant-charge-* setting.
-     items:
-       - description: alert when battery temperature is lower than this value
-       - description: alert when battery temperature is higher than this value
- 
-+  alert-low-temp-charge-current-microamp:
-+    description: charge current in place of
-+      constant-charge-current-max-microamp, while the battery temperature is
-+      between the lower limits of charge-range-celsius and alert-celsius
-+    minimum: 1
-+
-+  alert-low-temp-charge-voltage-microvolt:
-+    description: charge voltage in place of
-+      constant-charge-voltage-max-microvolt, while the battery temperature is
-+      between the lower limits of charge-range-celsius and alert-celsius
-+    minimum: 1
-+
-+  alert-high-temp-charge-current-microamp:
-+    description: charge current in place of
-+      constant-charge-current-max-microamp, while the battery temperature is
-+      between the upper limits of alert-celsius and charge-range-celsius
-+    minimum: 1
-+
-+  alert-high-temp-charge-voltage-microvolt:
-+    description: charge voltage in place of
-+      constant-charge-voltage-max-microvolt, while the battery temperature is
-+      between the upper limits of alert-celsius and charge-range-celsius
-+    minimum: 1
-+
-   # The volt-drop* -properties describe voltage-drop for a battery, described
-   # as VDROP in:
-   # https://patentimages.storage.googleapis.com/6c/f5/17/c1d901c220f6a9/US20150032394A1.pdf
-@@ -200,8 +237,11 @@ examples:
-         ocv-capacity-table-2 = <4250000 100>, <4200000 95>, <4185000 90>;
-         resistance-temp-table = <20 100>, <10 90>, <0 80>, <(-10) 60>;
-         operating-range-celsius = <(-30) 50>;
-+        charge-range-celsius = <0 45>;
-         ambient-celsius = <(-5) 50>;
-         alert-celsius = <0 40>;
-+        alert-high-temp-charge-current-microamp = <450000>;
-+        alert-high-temp-charge-voltage-microvolt = <4100000>;
-       };
- 
-       charger@11 {
+ 	len = fwnode_property_count_u32(fwnode, "ocv-capacity-celsius");
+ 	if (len < 0 && len != -EINVAL) {
+diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+index 254a1c4101cd..5f5b147e377b 100644
+--- a/include/linux/power_supply.h
++++ b/include/linux/power_supply.h
+@@ -571,15 +571,15 @@ struct power_supply_maintenance_charge_table {
+  *   maintenance_charge.
+  * @alert_low_temp_charge_current_ua: The charging current to use if the battery
+  *   enters low alert temperature, i.e. if the internal temperature is between
+- *   temp_alert_min and temp_min. No matter the charging phase, this
++ *   temp_charge_min and temp_alert_min. No matter the charging phase, this
+  *   and alert_high_temp_charge_voltage_uv will be applied.
+  * @alert_low_temp_charge_voltage_uv: Same as alert_low_temp_charge_current_ua,
+  *   but for the charging voltage.
+  * @alert_high_temp_charge_current_ua: The charging current to use if the
+  *   battery enters high alert temperature, i.e. if the internal temperature is
+- *   between temp_alert_max and temp_max. No matter the charging phase, this
+- *   and alert_high_temp_charge_voltage_uv will be applied, usually lowering
+- *   the charging current as an evasive manouver.
++ *   between temp_alert_max and temp_charge_max. No matter the charging phase,
++ *   this and alert_high_temp_charge_voltage_uv will be applied, usually
++ *   lowering the charging current as an evasive manouver.
+  * @alert_high_temp_charge_voltage_uv: Same as
+  *   alert_high_temp_charge_current_ua, but for the charging voltage.
+  * @factory_internal_resistance_uohm: the internal resistance of the battery
+@@ -615,6 +615,12 @@ struct power_supply_maintenance_charge_table {
+  * @temp_max: the battery will go outside of operating conditions when
+  *   the internal temperature goes above this temperature in degrees Celsius.
+  *   Normally this means the system should shut down.
++ * @temp_charge_min: the battery must not be charged when the internal
++ *   temperature is below this temperature in degrees Celsius. Defaults to
++ *   temp_min.
++ * @temp_charge_max: the battery must not be charged when the internal
++ *   temperature is above this temperature in degrees Celsius. Defaults to
++ *   temp_max.
+  * @ocv_table: for each entry in ocv_temp there is a corresponding entry in
+  *   ocv_table and a size for each entry in ocv_table_size. These arrays
+  *   determine the capacity in percent in relation to the voltage in microvolts
+@@ -838,6 +844,8 @@ struct power_supply_battery_info {
+ 	int temp_alert_max;
+ 	int temp_min;
+ 	int temp_max;
++	int temp_charge_min;
++	int temp_charge_max;
+ 	const struct power_supply_battery_ocv_table *ocv_table[POWER_SUPPLY_OCV_TEMP_MAX];
+ 	int ocv_table_size[POWER_SUPPLY_OCV_TEMP_MAX];
+ 	const struct power_supply_resistance_temp_table *resist_table;
 
 -- 
 2.56.1
