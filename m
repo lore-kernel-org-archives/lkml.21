@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659040;
-	b=q9ukfPd2AOnjASIMGeUxeCLKSowrWOBwl78q6CsuSBZUxJkDJ7RJpz0x3uf+PQolwtbI
-	 jjVOPsjh0PA00EEG/PfOV4EtI0bIZ+HUU6LQTw69ZcjY+dgw66EPsJf3CQ73Xlamk0QL9
-	 5qf/4rbXDIGwnz/WQpzXFp6D5Il97LM8P4cbqmDoapQxaehpANEQxrpnE5Vcg/0L0llVJ
-	 RO32ulnLDbJJ8raEfZL80T+F8+biedUa/ACH9/VX96JBfX0N0r3+wE40Mog85KzyxW6OV
-	 poV0Jjq+CK/rd80V91N1KeDo89P32k8ddrLQ32lZ5MkTWDOQ4eyNUlpwpy/zy+vY0CA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659040;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Message-ID:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Priority:
-	 Importance:X-Mailer:X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=BsTD96YZY8eQSlWn/ZOMCtjKtFQWT39Ha9DXlkZ4TPw=;
-	b=EUE897rQ3PkCjFW7qllD/Cm1jClx7fO84pzS8AroGrvw87fXkC1e+i5mB3Jn5YFHCvHZ
-	 Whglr+eCMmkMqBFu5SYmYLAZHwQ+Yl9NRLUmZBqOM2EjfmlVx8gkk4jKENceN0IgF5p1f
-	 qrdExHpvGoE481OI4g1wKEjPKu2p74oUV6tzbmvtNk5ZW4yltqbdiDd1LiWQpErPEyhMr
-	 H9iOCJONd96Jlj/cdkdY4ZnXhJzTkTYYL5mZdi3/5Yc5E/X0BncsL7d2k4uRSuWIeNUzA
-	 MuYH61YGsCQ39Cia5MiuQUkSoG9SFv9pPaX+PbNWvBOAxMLDUEYquiKMNkgJAyv1QMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZzKd+hph;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796659042;
+	b=B8dH7tW7z2rBWhvGcKj9kkRGeUmuJ7ZzC5QFPhRQ2pXkEPpOxXntkHC/4cIxi+5yTcp8
+	 oYBd4kgfkHnJ/d8dxtl+2OEBLAU4I+lTuiyHwJwHXd0ursdxJ5LhUzhRCW2blC26drcyc
+	 VtwmjPfYHg6gb6g0fZ+ggJmP6sBn0NUYgDTRrcjO9h4/Je19GIcyspskFA4EjVqpsJudw
+	 WjpZMnBFqJU3CNMgBxg80M15EfTmaZ7mfcPNLY7e6Wi47eGh9nEvSRtKSDJbl57lQ4R1u
+	 dRNQry6UJ2GK9D3VO62+RGdwc01b/77toKNEgBFNCJ5sJwJL9Sus4BhRPjAJj1PL3Xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659042;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OSzOdiBjwwre0jy8tSC2MpEc3v6bS11C1VUeOGmCaeM=;
+	b=4RCz8rP57wwC4z7dpATUhKQULKSKBIIuEqMovMHOwpb6EQTpsk9onpmkeSiaNfJZJcMa
+	 yOz7AvRyYa35jo3+Qw2mc+ZI1wbCCz2/QQsadZ2997AzOJWMiiACyZd+LlHLOi8ICCDkI
+	 bLcQklqj0DAGIf53MvZuo8nUMh3xH+EEX8Df3JZi1EMvqEi3n+nwEpezCDEqo+sYsnfNX
+	 yehID+ugWhAlfO6Ie2WGmvfcFnZrB34jxDnqC8K4kybagBQkpgQit280FrIrZnAoh5gPt
+	 3fRSdGvEtBRudsIv72Wat5LV2FN6fgunn+HrV6Fmuu8bWsxhjpeuEHYlv2CcR3LlLQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PtJErJ2k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.60
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012060.outbound.protection.outlook.com [40.93.195.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A503C606A31D;
-	Mon,  7 Dec 2026 15:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A503C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 684BE606A337
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 684BE606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZzKd+hph
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjmvH4294zKnBR;
-	Mon, 07 Dec 2026 16:57:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796659035;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=BsTD96YZY8eQSlWn/ZOMCtjKtFQWT39Ha9DXlkZ4TPw=;
-	b=ZzKd+hph2s6dn4lq2AByUg08EsfU+UqaRDgKPkuMiwhpVZky3sOHZrluoXT/UuDrYybVq8
-	9ndoLxX6H19aRCpy8x1vcBqRvi+JzgLPu0RI7JwW+TRRCfsidnotRIs/ng8XMcrSiLkVnm
-	qKiODuMVG0WewYPIk9eem10VsGKE/iozJr4Qkugj/dZEIp5jildEbdl4ukW6Z03arXy3/c
-	rQXuZ9pZf8tjOh9iHJ/Zd8eQazJNns9r8fpf8hllFJqy6ViVfgYNa8hLor+v6qBm/vRhnh
-	Clt7FRSAE+ZGsGHGiKsNdUbILX0S6onq6rsB1lIJOK4HgcRA/3nJq+ztMFb/6w==
-Date: Mon, 7 Dec 2026 07:57:14 -0800 (PST)
-From: vdso@mailbox.org
-To: "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Message-ID: <1822306419.236191.1796659034996@app.mailbox.org>
-Subject: Experiment: Build a C compiler to learn what the kernel needs of
- one
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PtJErJ2k
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VFNkh9ay44V0UxDqxOwHZa4587fzDgaZOFYy5DgDN585LgcCoejNA5pN2AfvGhfHmzQhYNK+fCbYRXUr1nJtErBvdP2mkMPJF3ElU2aZAtN5LPVpW1+xv5knWdeJkVP4MSBuZDlDd8jBNMAzoDBvsAu9wDN6F6st/szlPKar/fUJ4J8Xu8QYqS0wYrVqv5QUWbxOiz1OpXLhINSLd3AJW8gIWHQ0XVoNHUgaVIrNvt2HwYfk2K+uoVKn9co5heDO8KoROlpOEIF/Qg1Iqq85GvLfiA3S8tSqJOrc7DwH++CU54t4diGsOIc5r6/WbAtrISTk8VNahuSEhiy6/qHfCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OSzOdiBjwwre0jy8tSC2MpEc3v6bS11C1VUeOGmCaeM=;
+ b=x89vEecTZitQjI+oJHvL5xuw+swRBPRJIye2yGQ9k0Peof+J9cHe4Zv+fU88d4PNBL01+jd02sHildHDgRR27XukL2k4R9v2WLFh4slVy8yA7rRmQWvdJ912i2HqCy2OOEeOfCef6/Pmx93PtzqrFKbrDXW8/JLVfwxZwZv6TzwWVJonknafJIfKrAaZ6i1njayQF5gxYKnFtLIFrZNR8e/79TspJiCql830v8rZ6al7K3EIdd5ZnPwjHCP00kgHnGbEa6TAJaEmgomWHS0pyBPnu89uSGbIJxed/pj87YS8k+qhQwwEYYvmbjLxZNye7ZMJi8pRNAErJ36rCvajKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OSzOdiBjwwre0jy8tSC2MpEc3v6bS11C1VUeOGmCaeM=;
+ b=PtJErJ2kFIwHVi2I724uoDEn5IN7scHed5EgIdGQBA1a8KhsgU2CqdJqSMRaNfA+703wihVXpM737QHIX8A8iW0ztozrVixJK5tOm7RnYRRTHRQtQzOSNf92plBTWrcLrOuiEmHfYV6YW7w6MyKAhKHFd3U0sEU54531di/YBSmfVfRjALqFwFcbANE11qw4qf2IBhp40YblyHK+T/ZqPBPGm7zWlY3Je1IhCCUmiziBxlPYJnVW/7AyFyRlj5BBEvo7ie8KK5oJ0ENKMMNRL3sRltaL0wRVcYNobWaH+91RG985q16nGsvNQVkWyPCpAc//Bckg51GydrWGgyPyzw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by PH7PR12MB9256.namprd12.prod.outlook.com (2603:10b6:510:2fe::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 15:57:02 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:57:02 +0000
+From: Fenghua Yu <fenghuay@nvidia.com>
+To: Ben Horgan <ben.horgan@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Will Deacon <will@kernel.org>,
+	Dave Martin <Dave.Martin@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Kevin Huang <kevinhuan@nvidia.com>,
+	Shaopeng Tan <tan.shaopeng@fujitsu.com>,
+	Richard Cheng <icheng@nvidia.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Fenghua Yu <fenghuay@nvidia.com>
+Subject: [PATCH] arm_mpam: resctrl: reset a CPU's default PARTID/PMG when it comes online
+Date: Mon,  7 Dec 2026 07:56:35 -0800
+Message-ID: <20261207155635.28851-1-fenghuay@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BYAPR01CA0054.prod.exchangelabs.com (2603:10b6:a03:94::46)
+ To DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,224 +102,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-META: iuwdwyqmwtrye95fs6yz1es5454o9zef
-X-MBO-RS-ID: 6d69cb85f22c85b8263
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|PH7PR12MB9256:EE_
+X-MS-Office365-Filtering-Correlation-Id: b382a278-2249-4ffc-c44e-08df547abb63
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|56012099006|261021121427099003|261026121527099003|261009223027099003|261102123227099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	9aAYyECTg1ExSoCR+7XViVURvUSZcHs2eZuNjlBj79TrUoezRu6Fqn0QSV3rydEcuPAKoglkdujLB/79wLow6xjYY71DErCp//Io+JQcX6NsGTqFmSZ3UehFZ+iAANrOgJv4r14WeeRcPWyG9a9T2+hct+T6LfFLBd6O+KO4OqHtcMqJnSXL5ZXyPR5GJoYqkUCvb9lBgMHX7097QsmoVa3UnR1rWdi1guuEKfE5XGVtoNt85h56X74dj6oK83LqLFseImvgDlA8kr5IqInMnErG2mLESSinvUhxgakAtEh7tS2qJ4ZE8kdle8+4zUD4tnWdGgR66+Yx2CUgis/HS/9Dz7lzVOAKxGQnXgwCOMTjJGutUDOiqrdhJHdVNjbor4IEGGQCuUC0vonD+PAOH6CDP4x9wphRCDN6J5OpHvZDy6P/2qhUA9zOIdvNYI2FqvrHHGw6HZpz2GkBZWzMeJxdjELeA536WXnYWh+VYuOL6TjgO4ZyIKmrfGZavUZ1YxRK8h/ZAXXVBlZJWjKZSVOLYDM2Hd9n0WB9dMU+go8Z38DeocnK4N//aWga8Bng45bvxd/F3P+/X1ZfWZq4m0WL693zh5G+fW5NExQF3J9UBIDnD2de89bG1AO8WcEnWvUi1EpmGhDU97gYT1CuJ7vrlkyWuNZZVkblVMDqVus=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(261021121427099003)(261026121527099003)(261009223027099003)(261102123227099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?/8Www9UZ+7IOWT7LykmomjxXFERZBj0U8ZKBNVMQk+evsJMlSGzZj3MUrT8O?=
+ =?us-ascii?Q?HaDIYDvp10zLI6f/WPEPs6ozz6bYtGMnjfdxV418KYlxhimo/WvxK63UJj+5?=
+ =?us-ascii?Q?yAyUcRTFZ4fIppXTewM0lhO1sO7SXyxWCJgq1brQGZRd/fmix7jUBwJDd7+Z?=
+ =?us-ascii?Q?2glHRc/7p2ZBlLqu0fe6Lz+GTecmww8h3xU7gxR7S8e47Pk9bUocuAITpM6V?=
+ =?us-ascii?Q?C6Ut2tsXFubxj/BULr6edqEMHTuf+ls0VTFPdiDAfs55nYTYIQL/bqD56a8w?=
+ =?us-ascii?Q?FhNFep4X0bODxLaWdJq7nRw4oYktnrHPQlPg8/fuVHzJrRU0fGNIiodVBUTV?=
+ =?us-ascii?Q?uVGWiF3I99quy0cX+kLVcqHPnmrBcHAeKewXoxE3UUF7XHs3JfZDqVq2wjXJ?=
+ =?us-ascii?Q?AKoUFC89qemxUptbzKMhz4yY/grvHarK6GPohNanYZfpyZ6mqz9Q4FYobuLL?=
+ =?us-ascii?Q?QyktILxZaTsDHsUXPRntJ1MPw9CD/PTzzaWXd+H4iyvfmdDelZO7syiCuUHd?=
+ =?us-ascii?Q?O/63eSwKbraXaUhVYVuMbw0ois1zYyAfBjEpb44Y/ZxfqQqDOpkc834PVtKC?=
+ =?us-ascii?Q?CHYoSoSZ2zsyKe4lcoweQwJ875/hIVc7m5SPJ0QauwvQYd0BIRukyW7hEsgY?=
+ =?us-ascii?Q?M0hqmfb+dzxISbMwGglT2zvGvA8cNs2lnu6W4fJZuEI9+a13UIlggldYHirJ?=
+ =?us-ascii?Q?QniauLqtOGVXwwh8MkXOfAW1wW9pgQ014qp4CMt8TWBWT38/ZY6reJUTyNwU?=
+ =?us-ascii?Q?Ez31ORCs/Ulxi2GG+Y7apa/gQ853t1Xfz3kW9QogJxc6f3hplkg81twJEmeq?=
+ =?us-ascii?Q?5I19NRAksqqn0q9lbS06pFMC0BrXObZWjoCoF7l3uW/GLCJU/Btsyg/eaNDt?=
+ =?us-ascii?Q?32AYrRfvQLv9uTazIVxHWgJvct+fI16bUjXLsZiBosymyDj0c8ENOD4i7f73?=
+ =?us-ascii?Q?Wt1gEKJyejMS+pohcCEwUkZamqsaNjunLaxhkBzYjx5mb2rQ1DQYeLH1WAjk?=
+ =?us-ascii?Q?CWKbzsy58EgxTCqXs89/tslujQdossTkVso5XlRyL42tqt04n/bmReOENqfB?=
+ =?us-ascii?Q?h6wp36Ils9muOwbWV7x20y+ToPpQm6IB4w9QAtvTtnnJe01wfTJO4E9D2ku0?=
+ =?us-ascii?Q?jtVMcHs1HQFkxNLXXBowbetLekXoo0kt1abAKmiS85i66lXZ0q8dRTxXB6gy?=
+ =?us-ascii?Q?EstgjhEAyRBvv52nrVpSmiYDhlLtw7UkDKirai2yoYn43pfklc4MtmI95BcG?=
+ =?us-ascii?Q?PQO/9EVUWvirKXv8jbIN1Hvr6Ope9xQR9skHn7tpG60CDc1PWupzcWZ5fTRo?=
+ =?us-ascii?Q?UQ2CrTAaVyyDq4YTVLp3OG0FRhsqDdFQu0JK0mK3Pvx1w7BG/YGfg40Gu7a4?=
+ =?us-ascii?Q?o7ZQgHtSFChuWGnW1BBdHFuK9m/UZ8QC6bJ/7E40CL9NootO3ZUJFM1GXhZD?=
+ =?us-ascii?Q?E0GsnuB6bj2EgOLlfDv7I/riFVrbFOu88eQ42Gs+qBcioWhzblk+cPDVe8p/?=
+ =?us-ascii?Q?OyF/vX5thQiksftog3mDa1O0OMds2rvnzmXgjf2kxeZyoCXVmNm7zRN3Umw7?=
+ =?us-ascii?Q?B0p+0vozqo1ONmeur88FpWyI9T7D3V36SWAOnZoy0aFSa2HBl21G8cuxyz6h?=
+ =?us-ascii?Q?Hu/kcn7gBTLRhBh0uu86urcrv073kUL5fr3B49FoqsNHAhh5XcD715JeJY+u?=
+ =?us-ascii?Q?AG93esMz1IbOIseEe1P44A2SwJg0lWcszhURqYmwEhGXohl8nXkxKFgpQZYp?=
+ =?us-ascii?Q?spjSCr1JCA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b382a278-2249-4ffc-c44e-08df547abb63
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:57:01.8111
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xfUv/8JeEkvby4UPf77cF7g0zUN5N/pbpvZYLGz35JoanOcDv4cwwgIGRKA2OE/k50MXKCQS41YmB9kVKxjpqg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9256
 
-Hi all,
+The per-CPU default PARTID/PMG survives CPU offline, and
+mpam_thread_switch() installs it for a default-group task. resctrl puts
+an onlined CPU in the default group, but mpam_resctrl_online_cpu() never
+resets the per-CPU value, so a CPU offlined from a group with a bandwidth
+limit comes back in the default group still applying the old group's
+PARTID. A default-group task on it stays throttled until the CPU is
+explicitly reassigned.
 
-Since February, I ran an experiment of building a "from-scratch"
-C17 cross-compiler (dubbed badc, with its own preprocessor, assembler
-and linker).
+Reset the CPU to the default group's closid/rmid from the arch online
+hook before resctrl_online_cpu(), as x86 does with clear_closid_rmid()
+in resctrl_arch_online_cpu().
 
-Now it can run Linux kernel and modules (7.2 and 7.3 at least) on my
-Dell XPS-8930 and macMini M2. Also it passes the Phoronix Test Suite
-and self-tests.
+Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
+---
+ drivers/resctrl/mpam_resctrl.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Along the way, while making badc compile, assemble, link, and boot
-unmodified upstream Linux on x86-64 and arm64, I learned quite a bit of
-what the kernel expects from a toolchain. The kernel documentation does say
-that in general terms, and I thought folks over here might be interested to
-read more. It's hard to say for me if any of these details deserve to be
-added to the kernel documentation due to some compiler-building parlance or
-arch specifics that would creep in and change all the time, and perhaps
-that's not the right place.
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 5468367776e2..63d3846b4e3a 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -1803,6 +1803,16 @@ int mpam_resctrl_online_cpu(unsigned int cpu)
+ 		}
+ 	}
+ 
++	/*
++	 * The per-CPU default PARTID/PMG outlives CPU offline and is what
++	 * mpam_thread_switch() installs for a default-group task. resctrl
++	 * puts an onlined CPU in the default group, so give the CPU the
++	 * default group's values too. Otherwise it keeps the policy of the
++	 * group it was in when it went offline.
++	 */
++	resctrl_arch_set_cpu_default_closid_rmid(cpu, RESCTRL_RESERVED_CLOSID,
++						 RESCTRL_RESERVED_RMID);
++
+ 	resctrl_online_cpu(cpu);
+ 
+ 	return 0;
+-- 
+2.43.0
 
-One related point - or previous art if you will - would be Claude's C
-Compiler (CCC). Its frontend worked well and parsed the GNU extensions the
-kernel requires. I bet Claude saw many expositions of C frontends, and that
-is not the hard part by any measure. The backend, however, was
-underwhelming: CCC's -O2 was reportedly slower than gcc's -O0, and it still
-leaned on gcc for the 16-bit real-mode code and on GNU binutils to assemble
-and link the kernel. Also it booted only into BusyBox under QEMU from what
-I've gathered, i.e. not much stressing thekernel. No wonder here, too, I think -
-compiler backends are on a different level of hard when they have to
-optimize. The Linux kernel (as any kernel should) requires that, e.g.
-making sure spills don't blow past the stack limits, or that frame layouts
-in certain places match what the machine expects. The compiler backend is
-where theory meets the real machine :)
-
-Anyway, what exactly does the toolchain have to do in the backend when
-building the kernel? Could step through/trace gcc or clang, right. Yet in
-this new age of "wishing" software into existence there is another way,
-which I took to understand for myself the terrors and wonders of the new
-world.
-
-The compiler design and milestones were planned by me (I have professional
-experience in the field). The CI harness, pre-push gate, and early bring-up
-debugging (and some time after, too) were me as well. The bulk of the
-compiler implementation and tests were written by coding agents under my
-direction. Instead of tuning prompts for single-issue scores, most of the
-engineering work went into constructing progressively stronger external
-oracles and enforcing worktree governance around the agents. Kernel work
-started in July. An all-badc 64-bit C build booted a week later,
-a badc-linked image booted in 20 days, and installable Ubuntu/Fedora packages
-booted in 6 weeks on real hardware which I had lying around and mostly
-collecting dust.
-
-Where it stands on Linux 7.2.9 (unmodified tree)
-================================================
-
-On defconfig:
-  - x86-64: 2,942 C units, 74 .S units, 11 links by badc (0 fallback,
-    0 gas, 0 GNU ld, 0 undefined refs, 0 objtool warnings, 0 badc
-    diagnostics); 4/4 boots pass across drawn KASLR offsets under
-    badc-built QEMU 11.1.2.
-  - arm64:  4,283 C units, 71 .S units, 9 links by badc (0 fallback,
-    0 gas, 0 GNU ld, 0 undefined refs); 4/4 boots pass across pinned and
-    drawn KASLR seeds.
-  - Perf guard: an extra boot unpacks a 250 MB checksummed zstd initramfs
-    (2.61 s x86-64, 2.33 s arm64 on local KVM boxes) to catch silent
-    codegen regressions like an inliner bug that made the emitted code
-    slower and broke systemd once (timeout).
-
-Distro configs:
-  - Ubuntu 26.04 (deb) and Fedora 44 (rpm) on both arches
-    (102,173 C units, 59,393 links across the four configs) install into
-    stock cloud images and boot to systemd multi-user untainted. They
-    have also booted on physical hardware.
-
-Correctness:
-  - DWARF/ABI parity: a 1-in-8 strided replay against gcc 13.3 across
-    904 defconfig units compared 5,466 of 5,517 gcc-emitted structs and
-    unions (99.1%) with 0 layout differences and 0 member-type diffs.
-  - In-kernel checks: crypto known-answer tests, kunit, and
-    lib/test_fortify built and run on the badc-built kernel.
-
-What the kernel actually needed
-===============================
-
-Not much of the _hard work_ came from the C language and its extensions
-required by the kernel. Across 71 defects cataloged from kernel bring-up,
-only 16 (22.5%) failed at compile time. The remaining ones compiled fine
-and surfaced only later:
-
-  - Compile:               16 (22.5%)  syntax, attributes, diagnostics, SSA
-  - Link / objtool / etc.: 20 (28.2%)  undefined refs, linker scripts, ORC
-  - VM boot:               21 (29.6%)  oops, panic, hang, wrong ABI/layout
-  - Userspace / HW / test: 14 (19.7%)  systemd, ext4, crypto KAT, double
-                                       faults on real hardware
-
-Almost all of the real pain:
-
-1. Linking depends on gcc -O2 optimization.
-   Build-time assertions (__compiletime_assert_*, __scoped_seqlock_bug)
-   and IS_ENABLED() branches turn dead-code elimination into part of the
-   language contract. Reaching 0 undefined references needed a concrete
-   set of mid-end (optimization) passes working together:
-
-     * inlining (honoring always_inline, bounded by -fconserve-stack)
-     * deferred __builtin_constant_p (evaluated after inlining)
-     * SCCP and post-inline dead-branch / unreachable-block elimination
-     * dominator-tree range analysis carrying bounds across reloads
-     * post-inline interprocedural constant and parameter-range
-       propagation
-     * SROA (scalar promotion of address-taken aggregates), store-to-load
-       forwarding, and load promotion past a later address escape
-     * literal string comparison folding and inline constant-size
-       memcpy/memset/memmove
-
-   A concrete example from 7.2.8 mm/swap_state.c (with THP off) would be
-   eliminating the call to vma_thp_gfp_mask() inside a non-inlined static
-   helper. In essence, it required four passes in sequence (inline stubs ->
-   post-inline branch fold -> post-inline IPA constant propagation ->
-   callee branch fold). What's more fun, over-aggressive folding breaks
-   builds as well: folding an out-of-range shift flipped
-   __builtin_constant_p inside FIELD_PREP and kept a BUILD_BUG assertion
-   alive.
-
-2. A few header extensions gate a lot of the tree.
-   As an example from x86-64, __seg_gs per-CPU lvalues stopped 1,624 of
-   1,933 units on the first sweep. And qspinlock.h inline-asm constraints
-   stopped 1,831/1,933; aligned > 16 stopped 1,257/1,345 arm64 units;
-   __label__ stopped 536. Past those choke points, the GNU C surface was
-   modest.
-
-3. Downstream consumers expect undocumented binutils/gcc conventions.
-   Valid ELF is not enough. objtool required zero data in .text,
-   STT_SECTION relocations for local labels (otherwise sorttable fails
-   with no ORC tables), never moving the return address in prologues,
-   saving callee-saved regs in prologues rather than around inline asm,
-   retpolines on indirect branches, and endbr64 on address-taken entries.
-   In retpoline.S, vmlinux.lds asserts exact ITS thunk sizes, forcing
-   gas-identical branch relaxation.
-
-4. Machine limits turn into correctness invariants.
-   Below are some more bugs the project ran into, in the spirit of telling
-   war stories:
-
-     * 16 KiB kernel stacks required lots of efforts. Lowering was inflating
-       the stack frames, and making the kernel fault and double-fault under
-       significant load.
-       Graph-coloring register allocation on SSA, stack-slot lifetime
-       coalescing across inlined locals, -Wframe-larger-than=,
-       -fconserve-stack, and direct register binding for inline asm
-       closed that class.
-     * Inliner slowdown breaking boot: an arm64 inliner cost bug made the
-       emitted kernel 1.5 to 4.4x slower, pushing boot past systemd's unit
-       timeouts (which is what motivated the 250 MB zstd unpack check).
-     * Section placement: placing string literals in .data instead of
-       .rodata passed minimal boots, then corrupted the heap under systemd
-       via kfree_const().
-     * DWARF and BTF: under CONFIG_DEBUG_INFO_BTF, pahole aborted when
-       parameter DIEs were emitted out of declaration order and broke
-       sched_ext/io_uring struct_ops when cast-only BTF_TYPE_EMIT() types
-       lacked DIEs.
-     * FORTIFY_SOURCE: getting __builtin_object_size subobject narrowing
-       wrong escaped every VM boot and tainted ath10k on physical hardware.
-     * Late hardware, SMP, and crypto surprises: missing 0x66 under .code16
-       in verify_cpu.S left 3 of 4 CPUs offline; wrong crc32 REX.W broke
-       ext4 superblocks; wrong NEON lowering failed only the AEGIS-128 KAT;
-       and arm64 KASLR exposed bugs triggering on roughly 2 boots out of 3.
-
-Caveats / Disclaimer
-====================
-
-This isn't compiler research work, just engineering. The compiler uses
-well-known algorithms and gets pretty good mileage out of them. Capability-wise,
-it's well beyond the hobby compiler space and it is rigorously tested. Yet from
-the practical side of things, a curious dude and the relentless Claude
-throwing together more than half a million lines of code shouldn't be your
-production compiler suppliers.
-
-Current limitations:
-  - Requires a thin CC/LD shim: badc advertises __GNUC__ 4.3.0 (below
-    scripts/cc-version.sh's 8.1 floor), and host gcc still builds host
-    tools and answers Kconfig probes.
-  - 28 x86-64 -m16/-m32 C units (boot setup, real-mode wakeup, compat
-    vDSO) remain with gcc (badc has no 16-bit and 32-bit C code generator
-    but can assemble 16-bit and 32-bit assembly).
-  - Builds pass KCFLAGS=-Wno-error.
-  - No KASAN, KCSAN, -fzero-call-used-regs=, or -fmacro-prefix-map= yet
-    (quite a bit of UBSan is implemented).
-  - v3 microarch on x86_64 and ARM64 v8.4
-
-Thanks
-======
-
-I put "from-scratch" above in quotes as one can really slice and dice the
-definition of that. The project has given me the feeling of standing on the
-shoulders of giants who themselves stand on the shoulders of giants, and
-the vast distance between calculating a planet's orbit with RK4 on paper by
-hand vs running an app on a smartphone and spinning the whole solar system
-whichever way you want with a touch. It is both empowering and humbling -
-thank you, Everyone.
-
-Links
-=====
-
-  Compiler repo:  https://github.com/kromych/badc
-  Project site:   https://badc.dev
-  Perf tracking:  https://badc.dev/performance
-  Playground:     https://badc.dev/playground
-  Data on the Phoronix Test Suite:
-                  https://github.com/kromych/badc/issues/1376
-
---
-Cheers,
-Roman Kisel <vdso@mailbox.org>
