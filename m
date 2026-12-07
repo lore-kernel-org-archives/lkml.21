@@ -1,74 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625240;
-	b=dpK4d1Q3H9EF7kIBH4xy8vtuyPdKbAzuCFTZWShTyRPzdOpcyBboIxjdtYXEp4qtaPOi
-	 WC9dceX6+NDE6o6r63a3VfMaKLecjmRkrvxrSqWRyfQo4D4+4v32vi8fkyshLgAjlZ3u2
-	 EB8TABjurYKelCLRE0/1cs9Feoa7OwwJ4Ke1owwcVfq1+JM+xk54DR+5kLRwLHE/zvyzT
-	 tJgobJomMBkvns3kbQpNn4ADeRRMxk34VJ9MwRJXmCcW/P/4G6Bk3TdqwTUfKv9Ji9KYU
-	 XJ4ZMSz//iGBzrwY+CMNgmK+PXmCbFBN3vwk5J5AgcJjWLPktDAPmY25/pJLWEbBKIQ==
+	t=1796625253;
+	b=hJH+dty1+laMyXhldZVjSkoUBaTlzPy1a0oxiLEgwRrsBV+DI+dPXvQAZvY6bggIxpMy
+	 T7rUhTv4cAype/J9tkMaFAI5AOKp4DnW+izRaQRpTFloIEs14zU0g5nta4P/IZUiyUuNv
+	 Crmo+ivD2Cm1YSywYNYV2o4T60WBW0sO8QjCvduZjMiwDDJq336+y1CnmBSMuoVvTln67
+	 J1UjBKzlrXeSGm+wQ7PAti+FPpRaLIzYG4EIgm0GsAzVRZhIqxsZ3NRlM84lwpoOV/RDW
+	 KkU8u/LPJ0zdaT6EF4a1iJqQ14DWdY9ZvNfFoayUSK/05Uf30sdB9JvaKR/Og8cKbOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625240;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=xmmqsdcRiBzHgt9LTa4of1L+xfpgf32IwAFwwjYVphg=;
-	b=Jws1TDhrMkB7/or43CzZCK0XS5dVLqTHqXMRS4WizcHiksR2pN6+p38Q0AYC6tzCOvCx
-	 EhX/bkD4S7rZtV8bhsiZ8qLSI5twvpjF7NQ5B3XCeNAV/juhCDYLFbIADGEU6pOQWf/AT
-	 4+G10f3Mhn+Ku1mmfCwS9DJrXYQTKefJ7ichuawWf6g5oiud0lgJwItLobDHxPgCI9Bde
-	 DrLWe4v/M6OarCkOuFbsGSuHbqQ3PA6k4Q9ZayC+WG1PneI+DRgCOXkMopgDkBAeasuyl
-	 fecZsmrZ16RT0knHy9tRa6/QtTR+uU/ytSNJyoXGiMyEKTudKLN3okRmz+xTuq2XrbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625253;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=4r8DgA5Kaupd3ieGrRBTZJiw6ttyDMPxKrOIBvhwm6A=;
+	b=uW2VgS7X4qy5umekNIfKmgUGbZkAUnqcMXZnhrYCRSHbswfmNCYC0W6pzFzbC3nswb17
+	 Tvi41K/c6JbPHWcZOxywW+Et44Y+sqJ3LFLdNYAno4zMzwogcMoxnw3iaOoOoXuFZ+KUj
+	 SnxNpJpRObOryQ+OvJcRlKEg0I/QKxmSSKIIS/gCes53FZj7/wkOVPIgQqPxKxwF2xLII
+	 wAlAJ6gyxPtkNBRGW/mMXikkMoaBZI2wLfWFxLNq2yM47V0/LJhJtW9QK3mqv7zYLmzT2
+	 NCiMnK6y8CzgSvZL5u/Wa68+tWmngJT0ZDXYTa58hfBiOsA6JCFYzDnG3yiMyPKrutQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DHq9jcbA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oiPwJbbT;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=GHDIpbWy;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D77606A31D;
-	Mon,  7 Dec 2026 06:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D77606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B195606A31F;
+	Mon,  7 Dec 2026 06:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B195606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DHq9jcbA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oiPwJbbT
-Date: Mon, 07 Dec 2026 06:33:56 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796625238;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xmmqsdcRiBzHgt9LTa4of1L+xfpgf32IwAFwwjYVphg=;
-	b=DHq9jcbAcy3REWqgchzlU4g103dbJvX2DJ/kIyzBL1BivORe6KRnkSmAwZl23dIqTvktHT
-	AQiEvb/HO0/rW5lnPe5TbwVEARVSthwHzMW/To8s5qQ01Crk7vLoScUb/1kac/foS1A8b/
-	tYh46DA7Wy6YuEhlLCNS2Y7Ajz5immfJAuxN4UTQMYpua9grKj5T6ocp3z2ixjHRU50cqb
-	4qdUQur1+SPS/+nYiOGYUT1wLkTjgK7EqXM47OgC05QGzuI3JGmNmTW6WRC1MlRk8oZqWi
-	46/d8hR5T1HOkz5YjzP8l9f0niTcEUIVCKFaxql22a4UsVIwiTVMwP89ALVfvQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796625238;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xmmqsdcRiBzHgt9LTa4of1L+xfpgf32IwAFwwjYVphg=;
-	b=oiPwJbbTkoXxR8SLc9IDX1FYt0ybGPK+qwPiYsjvCTFkDUWKWbQZj8ccfd26N7n1cxAr1b
-	q4xpYIGJUFHVfkAA==
-From: "tip-bot2 for Borislav Petkov (AMD)" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: x86/bugs] x86/cpu: Mark CPUs with BTB context tagging as not
- affected by VMSCAPE
-Cc: "Borislav Petkov (AMD)" <bp@alien8.de>, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261203172111.737288-1-bp@kernel.org>
-References: <20261203172111.737288-1-bp@kernel.org>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=GHDIpbWy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796625250;
+	bh=4r8DgA5Kaupd3ieGrRBTZJiw6ttyDMPxKrOIBvhwm6A=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=GHDIpbWyOwETIT7wVxQFtAHZetvxjS4+scCQvk6zni5OSvyZrBNO1UjeeYZCS8box
+	 p0cLAA+vOFjGudRZa1ORJPIzNy+XP4pQ2bsFjkJ2Z45kvj7mtQeWk0xHsQwBz3BkRE
+	 OYhEjlAQsalUOQi/uZUisVB3DP4mtWUl/Co1ol7f3wXEfwMTmlFvsLahgoOf85pfFp
+	 TvVC548+aNMJ3LX2ts1oMxVXjxch8FkdcTnLFYOFhg8B+fobp+xU2yuRIO3EotdfmG
+	 CVNeN8FOaDgFn2iBGtfeTjWf4Ji6UXfDKhodbJ9ejBgKLF8VbUvyrE3FqzR3LbnqJ5
+	 A2Eu16x2enh0A==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 5F3E86062C;
+	Mon,  7 Dec 2026 14:34:09 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, patrick@stwcx.xyz, 
+ Eric Yang <eric.yang.wiwynn@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+ Sean He <sean.he.wiwynn@gmail.com>
+In-Reply-To: <20261111-yv4-remove-ff-nodes-v2-1-aab5516c4305@gmail.com>
+References: <20261111-yv4-remove-ff-nodes-v2-1-aab5516c4305@gmail.com>
+Subject: Re: [PATCH v2] ARM: dts: aspeed: yosemite4: Remove Floating Falls
+ board nodes
+Message-Id: <179662524933.3299811.248528778541356983.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:04:09 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,52 +70,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179662523627.2286038.16402402655356395788.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-The following commit has been merged into the x86/bugs branch of tip:
+On Wed, 11 Nov 2026 10:04:03 +0000, Eric Yang wrote:
+> The Floating Falls (FF) board connects to the Sentinel Dome through a
+> connector and carries a PCA9537 GPIO expander at address 0x49 and a FRU
+> EEPROM at address 0x50 on each slot I2C bus. No system currently in use
+> has an FF board, and its connector on the Sentinel Dome is not populated,
+> so these addresses never acknowledge: the pca953x driver fails to probe
+> the eight PCA9537 nodes on every boot and the at24 driver does not bind
+> to the eight EEPROM nodes. Remove the nodes so that the devicetree
+> matches the actual hardware.
+> 
+> [...]
 
-Commit-ID:     e4e26d3aaf03b361447cefa1cf4ef0bb08fffdf8
-Gitweb:        https://git.kernel.org/tip/e4e26d3aaf03b361447cefa1cf4ef0bb08f=
-ffdf8
-Author:        Borislav Petkov (AMD) <bp@alien8.de>
-AuthorDate:    Thu, 03 Dec 2026 09:21:11 -08:00
-Committer:     Borislav Petkov (AMD) <bp@alien8.de>
-CommitterDate: Sun, 06 Dec 2026 22:16:28 -08:00
+Thanks, I've applied this to the BMC tree.
 
-x86/cpu: Mark CPUs with BTB context tagging as not affected by VMSCAPE
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
-CPUs like Zen6 which tag guest/host BTB contexts are not affected by
-VMSCAPE - guest BTB entries are never used by host code (including
-host user-space VMMs).
-
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Link: https://patch.msgid.link/20261203172111.737288-1-bp@kernel.org
----
- arch/x86/kernel/cpu/common.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 7e4eb70..7d05686 100644
---- a/arch/x86/kernel/cpu/common.c
-+++ b/arch/x86/kernel/cpu/common.c
-@@ -1617,9 +1617,12 @@ static void __init cpu_set_bug_bits(struct cpuinfo_x86=
- *c)
- 	/*
- 	 * Set the bug only on bare-metal. A nested hypervisor should already be
- 	 * deploying IBPB to isolate itself from nested guests.
-+	 *
-+	 * A CPU with BTB context tagging is not affected either.
- 	 */
- 	if (cpu_matches(cpu_vuln_blacklist, VMSCAPE) &&
--	    !boot_cpu_has(X86_FEATURE_HYPERVISOR))
-+	    !boot_cpu_has(X86_FEATURE_HYPERVISOR) &&
-+	    !boot_cpu_has(X86_FEATURE_BTB_CTX_ISOLATION))
- 		setup_force_cpu_bug(X86_BUG_VMSCAPE);
-=20
- 	if (cpu_matches(cpu_vuln_whitelist, NO_MELTDOWN))
