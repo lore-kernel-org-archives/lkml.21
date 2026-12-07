@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665977;
-	b=Xy+qyQcGXFQCF2bpBsZeXhOLnSEBuYk2Ez5KLkrsxeXpqTSgqRmrgGwVggtrvZzjCrCM
-	 /cyOoaBr8WSNyZ8Qqom+ScFmW5Jn9npOvs8vd7x38Z03nrknve/5N35yWTdnJjWdLmP04
-	 i/ZWE5vQCBVofUTa515Mc5J+WriUJz8I1cf2t8iVEdLLSI8WG7tT8MU5Epu0rFaq6NclM
-	 pzzCweT5OmwgKMCD2B6lrY/4+rWi42KWbrUa5GZf+zoiUs4w6S7U6/me8rGzfxdAq68wj
-	 IPoi4qsxKK3fL5VFD8TYwwaC+sEy1NLlfxowtWFGM5AnPLSRpXAMpg5MKKLpnmktyPg==
+	t=1796666006;
+	b=3w7m9zSDi+diOrHFt7s40oKx+p68ProOabTwZfv70vFQoa4NEuw1p5S09JWNzVL+mhXX
+	 7GNXZjI/pel491UUb1HKZpwPF3N5kUacfmCL3Ijcmw5/HM++T6kvhKslp3gwqgxnc+Tv6
+	 f8bPQO5g3cpV9BBKgezG4RRcf9PGRlKMSXfwoWNyvKxeSJBLJeZSu93sh+6h/p5xeIDcy
+	 VKm94VRCdwELDiJt/TxieYBK3zmyIfXOjhAvspK4BddYR/KhEm1+fIcRsheg5PgXXwMRy
+	 X+DN2O0+R6q3KvTJi2SiB+xmA/v2VLjWKoNIF+MpPbMmZ4cXvBvA7mGAgRwBqPBx07w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665977;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NKTJSrZMqjMeRfO2Ymh/8t/peO5tWTRpeoEfUiQs4+o=;
-	b=q63Ya+yuJl33VGUpWf99g+fsikC1hJGCbybBMC7RkjnTZCHJ2ZJBVCVPgj7rj6JxY5Cx
-	 p8tWn888yfIQ389Tx6FOynsf/aAvVvBbou7JGjs/yRudzh8ERPdheL6pwj9PG7PRHQWIJ
-	 F/bPcEG2B1a7RhrSjW7BAqpRTdINkUsPvQJJpKp3ayFIvJZ82yzkrpPYXJcLkQ6je2Yeo
-	 mkxCq1C6wMGO1p13xJcc5kJbNljFrxCg4JbvgxcqxwEzDuoSSqrr9qRalXwLLzs4EuE+Z
-	 XrM3Lb+atBWY4Ej9zsecEQOzmlbfFzjZO6mK+Xg7ut3VREkNbaPlU5+KM0u2s3i5WFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666006;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=a5Pd1PdGFJSHKjTHv8eQhsxBtgFOB2972ArzsLhr0BU=;
+	b=18Aoewd7WfHDu6bBitL5YbjzU2hnEKNAGg+L4OukwYjEk9QwD9Kwe+Ha6HvK4+WzUICe
+	 c3hoF/TIP7Nu96wSd5Jmn1AkB2o1QSvEDxEFaK55Ve3LXz5yuwosEtLKmbQm+2two7zdW
+	 UouHtdDLKYXEvHy7jnWANqO9SRT34OBxJWN1XofoWULcwrFAf4yeZt8Ad8BjYE4odaOSe
+	 Slo/6s+G2EwQPgyqARY4lM1zsMX4vuBq3Lnt0EDdi2mlEbYf6ix938rC/tyzaRH6YxwZP
+	 X2UUvq/7vjcFIGe7a5cJa9yThEtNTSWXpcAcfn6K/XfSMfhlszxjIWVCTjAxo1b55mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NigBG41u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PAObU2va;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12BB606A31D;
-	Mon,  7 Dec 2026 17:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8381D606A31D;
+	Mon,  7 Dec 2026 17:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8381D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NigBG41u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82B41F00A04;
-	Mon,  7 Dec 2026 17:52:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665976;
-	bh=NKTJSrZMqjMeRfO2Ymh/8t/peO5tWTRpeoEfUiQs4+o=;
-	h=From:To:Cc:Subject:Date;
-	b=NigBG41u9W8Im4fnQJgYpM2hcUAwOaxT9u9BjsyB8vWUte70GG2Fgm5DqvphxY1ro
-	 b9o8jlJUA9FCyErtcgvvw9RfU9WCwUOeKpC/VHc8EIPOGjo+wa49OmvGSU6lQGQ8um
-	 hq6pN+/Lp7IKp9Aosu6O4MFWuEtZZtzSCAqRXCWVFybb6iNmy/EokPtygeCq55ZxWu
-	 YDQ6XipkAg65bVOGLqEMBEtnGKLB1kxpJry6Ry2IbA8doSXUYjW5oG/Lvtud69eiqK
-	 R8510Bdp6ZtLq9N3+x6UatI0i5AWtMQ9/WomtEry1gtpfOz3MKZtOw4hSW4hHdhPqC
-	 ilc/GvBruSqdQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Jorge Lopez <jorge.lopez2@hp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	Rong Zhang <i@rong.moe>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: [PATCH 00/10] platform/x86: Fix 10 critical and high bugs across x86 platform drivers
-Date: Mon,  7 Dec 2026 17:42:47 +0000
-Message-ID: <20261207175250.1097664-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PAObU2va
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=a5Pd1PdGFJSHKjTHv8eQhsxBtgFOB2972ArzsLhr0BU=; t=1796666005; x=2112026005; 
+	b=PAObU2vaeABrJdWS4q3p5XOzhQ9uxCtVbSW+ESi3/EBxvkznB6M1Cu4sPPw4Hael9/rQEzrXxr5
+	LpHSCXGxZuRPkYpeKLGsAZOKm58aWzOVaMfk5RZtl2cYQXlVU8ge70VPKEfrua0oSUVSIeEYpx6Cs
+	ClC0pQWjnQNdef8pt5bBQvRk7R4caX4ww2TAChcp4dK/gQMd5668v2i3uQEsLE6bTIrc2DYbDVfNJ
+	BHQxxhfqVkyM815PGliSPHXWdKXxLuEf1cjgMEdUfdW7g6ufNBlPu01Kl9M0mJJaQkE1GDyf95mPL
+	N021tkTtGCQpR55+MBG07xYCM8qIpZ0aRXbg==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xactn-000000038YG-30Em;
+	Mon, 07 Dec 2026 18:53:15 +0100
+Message-ID: <fb2c8692-b7ae-457e-8f6c-4bf8291b4b7d@igalia.com>
+Date: Mon, 7 Dec 2026 14:53:21 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,68 +59,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [libc-coord] [PATCH v9 04/14] futex: Introduce
+ futex_get_robust_lists() and futex_sched_data::robust_lists
+To: Gabriel Ravier <gabravier@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Waiman Long <longman@redhat.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Peter Zijlstra <peterz@infradead.org>, libc-coord@lists.openwall.com,
+ Arnd Bergmann <arnd@arndb.de>, Florian Weimer <fweimer@redhat.com>,
+ linux-kernel@vger.kernel.org, Ryan Houdek <Sonicadvance1@gmail.com>,
+ linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org,
+ kernel-dev@igalia.com, Darren Hart <dvhart@infradead.org>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+ <20261204-tonyk-robust_futex-v9-4-743d68d488b5@igalia.com>
+ <4af6f568-77b5-4c6d-9189-c20871bcaf58@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+In-Reply-To: <4af6f568-77b5-4c6d-9189-c20871bcaf58@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+Em 06/12/2026 12:42, Gabriel Ravier escreveu:
+> On 12/4/26 5:15 PM, André Almeida wrote:
+>> Add a new field robust_lists to struct futex_sched_data. This field 
+>> stores
+>> a pointer to an array of robust list head pointers, to support multi- 
+>> lists
+>> per task.
+>>
+>> Create futex_get_robust_lists() to get the robust_lists pointer. If the
+>> list is not yet allocated, try to allocate it. The caller is responsible
+>> for checking if the allocation failed and if it's a NULL pointer.
+>> Allocation is race free giving that this is a per-task data, allocated 
+>> from
+> 
+> given that :)
+> 
+>> syscall context.
+>>
+>> futex_sched_data::robust_lists has two reserved indexes:
+>> `FUTEX_ROBUST_LIST2_NATIVE_IDX` to store the robust list head pointer for
+>> the current syscall set_robust_list() and `FUTEX_ROBUST_LIST2_COMPAT_IDX`
+>> for the compat entry point head pointer. Those elements will be used to
+>> replace futex_sched_data::{robust_list, robust_list32}.
+>>
+>> futex_sched_data::robust_lists will be freed in a following commit.
+>>
+>> Signed-off-by: André Almeida <andrealmeid@igalia.com>
+>> ---
+>>   include/linux/futex.h       |  1 +
+>>   include/linux/futex_types.h |  2 ++
+>>   kernel/futex/core.c         | 12 ++++++++++++
+>>   kernel/futex/futex.h        |  8 ++++++++
+>>   4 files changed, 23 insertions(+)
+>>
+>> [...]
+>>
+>> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+>> index bcfa59168911..dc5b6379060e 100644
+>> --- a/kernel/futex/core.c
+>> +++ b/kernel/futex/core.c
+>> @@ -1124,6 +1124,18 @@ static int handle_futex_death(u32 __user 
+>> *uaddr, struct task_struct *curr,
+>>       return 0;
+>>   }
+>> +uintptr_t *futex_get_robust_lists(void)
+>> +{
+>> +    uintptr_t *rl = current->futex.robust_lists;
+>> +
+>> +    if (!rl) {
+>> +        rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), 
+>> GFP_KERNEL);
+>> +        current->futex.robust_lists = rl;
+> 
+> Weak-ordering architectures like AArch64 or POWER (from another CPU's 
+> get_robust_list, starting on patch 6) can see this pointer before the 
+> zeroing stores, so thus can leak the stale heap contents (from before 
+> kcalloc's stores) straight to userspace.
+> 
+> 
 
-This series addresses ten critical and high issues across amd-pmc,
-hp-bioscfg, lenovo-yogabook, and x86-android-tablets, grouped by
-driver.  The fixes cover devres teardown ordering, SMU command error
-checks, BIOS attribute error propagation, integer overflow, sysfs
-kobject lifecycle, ACPI buffer alignment, IRQ request and release
-ordering, and tablet error-path reference leaks.
+Right, good catch. Hopefully rcu can help with that:
 
-Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: "Thomas Weißschuh" <linux@weissschuh.net>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>
-Cc: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Cc: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: Muhammad Bilal <meatuni001@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org
-Cc: Rong Zhang <i@rong.moe>
-Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+uintptr_t *futex_get_robust_lists(void)
+{
+	uintptr_t *rl = current->futex.robust_lists;
 
-Lee Jones (10):
-  platform/x86/amd: pmc: Release devres group before pci_dev_put()
-  platform/x86/amd: pmc: Check SMU command errors when fetching DRAM
-    address
-  platform/x86: hp-bioscfg: Propagate negative instance ID on attribute
-    store
-  platform/x86: hp-bioscfg: Avoid integer overflow in
-    audit_log_entries_show()
-  platform/x86: hp-bioscfg: Store sysfs kobj only after
-    sysfs_create_group()
-  platform/x86: hp-bioscfg: Account for alignment padding in
-    hp_get_integer_from_buffer()
-  platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
-  platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
-  platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev
-    on error
-  platform/x86: x86-android-tablets: Put local pinctrl on error in
-    Lenovo codec init
+	if (rl)
+		return rl;
 
- drivers/platform/x86/amd/pmc/mp2_stb.c        |  4 ++--
- drivers/platform/x86/amd/pmc/pmc.c            | 11 +++++++++--
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  |  8 +++++---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  2 ++
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  2 ++
- .../x86/hp/hp-bioscfg/spmobj-attributes.c     | 11 ++++++++---
- .../x86/hp/hp-bioscfg/surestart-attributes.c  | 17 +++++++++++++----
- drivers/platform/x86/lenovo/yogabook.c        | 19 ++++++++-----------
- .../platform/x86/x86-android-tablets/core.c   | 12 ++++++++----
- .../platform/x86/x86-android-tablets/lenovo.c |  2 +-
- 10 files changed, 58 insertions(+), 30 deletions(-)
+	rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
+	if (!rl)
+		return NULL;
 
--- 
-2.56.1.915.g69d5ec7298-goog
+	rcu_assign_pointer(current->futex.robust_lists, rl);
+	return rl;
+}
+
+So the assignment happens only when the memory is ready to be read.
+
+>> +    }
+>> +
+>> +    return rl;
+>> +}
+>> +
+>>   /*
+>>    * Fetch a robust-list pointer. Bit 0 signals PI futexes:
+>>    */
+>>
+>> [...]
 
