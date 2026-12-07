@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673002;
-	b=HUUH+6T6BP7g+nkOgyEzgiEK9XagNayrAfVrmUt9yPvYLFhqUvucFGNPHetXiSNmxytD
-	 LNGAXBLLKOyqXgDU2HErhk63YZDl0QROjCa/s+XaAP70fHIl5Iz2iz9AFYydBuOXVC4c4
-	 nUwJMetj7XAu1vW6ZqljLUwk1cmQlUwzkIGGcHXsKP8O3twUgagTRjwz8qdGl9fwuN8GT
-	 Qc4f+rmMXOT3mO6oWAvv6kktDfi5F9+/PNFzvWLs3HulxFFfZe78VHgzY/P/BPdeDUBIU
-	 H+JEoZMrocFqVPOXU2NDiM9cbGddjKXRoDTT/Ux9JKrmAoIGqkCgSYkmd9gE/kSBoqg==
+	t=1796673010;
+	b=zCMAinZoDtkVM/wR1BMp/ozquOgT+VbY+BKWgWBIt6wgbGi6IXyMadpU2Xd7L0bHdanJ
+	 JXKWPox0IvNtTiU7Eq+7lrdur2Oea9rzCV/63ccIO5ylTUfrc0kAt2rr2badH3aDpcwIp
+	 yp2HdO/GXiFZ9EHVMQnWLGNbeSQR6ohTVVB3oNaHF0D5bAYLIaVDnrrFszAdtasszLUv0
+	 wmbY/cdO0X1bDfIfS7gPFJKB/78TZkgb9Jt0oc04Z0i9krIzsHac+BNUKBjuzb5HSInNf
+	 aboh3sBoNS0Oq/FZzonbLEUd5ZXR90XnZmtT6t46LUMNTHzd4tSRaoaBPRPJVcxMGLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673002;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sTbKvivl6gD6rczFrBHhu9E5K1DMKjbE+TX5wackh/E=;
-	b=xMDq2t/PGU9v1tJFxq+/SZvwxX0HYiihpiZDQNUJWXyCeJ+NoWI1ldDz3zrMFSqBG80a
-	 GY/xAW6PEEkDR+HtXRJEd7yFEDTAFmWT+OXo9J/UlQUpHptKnh7S56sfNPA3FJur4/MTM
-	 lfQZlJ/n2s3E4z14ogECtGzTfLeBsnBkSh3LFPrSM5jP6/61HsfTWdygn5hcHqBa9eUMY
-	 NH1FHdSm8f85rEQZFj32C6fxW0Gd58LCh0Cu7BIZcdaFchSmLk9GCtgGt0uqjz6nY/Fb7
-	 lAHbse4okkgEsFHCsjEs1L2IqXESn3OMZrKtYnEeGdvAl4/D0YCF3XnQpSown+a7b9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673010;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Message-ID:
+	 In-Reply-To:References:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ThZ54yPczSWkoooaaen1lyS6vMnjCdhCSvPOl3gHXaE=;
+	b=p2Kr1MD9KGLOcFlG4i34L6XiztUalhX9t+lQSgoentryA/ZtbihjwczITLnAwkOmRKGf
+	 wwMtn7oaRElREUxx3Qx3j3a30veRhhy0lgD9cglcqUpdXTubcbx5S0l4fDJ0IlUlG63Wa
+	 vSdktK+am+ROkVAyOXtN4xGXIsurxm7CdTDcO44zAupxIqRNULu4E1y5DajfCClA9VCaR
+	 TJ6JneR5GMhOo12zuJmhazuHKQ51YKwMc3gea+8TplW+CaKLOUvIjoQEHRJN2HCx8TEgP
+	 2jaDqp27hyQPQDr3K9WG6Knjh07rHhlKSsLphZ3ipIBjNAi8vs3mV/JHjzefcSy53uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcfIbDHq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=aclaesson.com;
+	spf=pass smtp.mailfrom=aclaesson.com;
+	dkim=pass header.d=aclaesson.com header.i=@aclaesson.com header.a=rsa-sha256 header.s=protonmail2 header.b=FKrZXtCm;
+	arc=none smtp.remote-ip=185.70.43.171
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA7C606A31C;
-	Mon,  7 Dec 2026 19:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B895B606A333
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B895B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aclaesson.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aclaesson.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcfIbDHq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75261F00936;
-	Mon,  7 Dec 2026 19:50:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673001;
-	bh=sTbKvivl6gD6rczFrBHhu9E5K1DMKjbE+TX5wackh/E=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=ZcfIbDHq3uwoJyrr2mS0KWiCAD1+oJk8u52rmJaqPmJ9BFZ+kD4pLpgWi2ruJKoP4
-	 vYXAhXpqa089DVmg+OWzRDNtib8IOaqHYjczrK1XiZwGgUy909Ig80Zg/pXIuTNnjV
-	 fpuIWqelyAKwgeedjeOOHIpbSt3bHGFJ7sbnEf7XqS0AE4KJHBujxvnhzl8pM3EaWE
-	 vvxfXIucRPuLk1DrJZ28QQj3lKqV6YsK9LdrGaTNx2KgMGWWFpSF5uNLTebaRFlQFX
-	 v/ff6HjneA7Ygw8jgJGymIEHCcxb1LJ/8x/u48v4uXQDMQDlsIih770L6nhI9Hf5pc
-	 uB/odAJyGo/8Q==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 77FA3CE08D3; Mon,  7 Dec 2026 11:50:01 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:50:01 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcu: simplify rcu_sr_normal_gp_init()
-Message-ID: <e2d6cd87-f8f6-4fed-9f7c-06c3455da9eb@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261202164928.327410-1-bradley.morgan@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=aclaesson.com header.i=@aclaesson.com header.a=rsa-sha256 header.s=protonmail2 header.b=FKrZXtCm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aclaesson.com;
+	s=protonmail2; t=1796673002; x=1796932202;
+	bh=ThZ54yPczSWkoooaaen1lyS6vMnjCdhCSvPOl3gHXaE=;
+	h=From:Date:Message-ID:In-Reply-To:References:To:Cc:Subject:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=FKrZXtCm0d8kiH5djjmQ+Js4zJt9AMFZBZE5o6LZWmc27/KSk2kM7A96flM1Ml9Mx
+	 hGe1ITPdZodrB0QC4izBYB98rV8uigwxbmT7MVKkmrigiFvypjM5kjNtiyrXzQ8Ktp
+	 vDL3bXb2smpb8CcpfSJ93PBd4AiDrwyXoxWEbaYyAKSPaVZ1CJ8wun5fPWx+XmcHTP
+	 16yaPR9ojVJRw1bKOQ5palQx43QxSonT+kCcyJLf+/2n1m1uGBIgXG0pXm83fDi/c7
+	 mw4Jm17hpZub+MmKSrrfoX9yTZ9yDXU45w7z8cXDBlxgroSs9yc+d3htG5+jyfZ6YG
+	 xN+rr2tjkNACA==
+X-Pm-Submission-Id: 4jjt3q4zn6z2ScmL
+From: Andreas Claesson <andreas@aclaesson.com>
+Date: Mon, 07 Dec 2026 19:49:58 +0000
+Message-ID: <179667299819.849650.14310097680122964499@aclaesson.com>
+In-Reply-To: <20261207190257.3215720-1-icb@fastmail.org>
+References: <20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com>
+ <20261207190257.3215720-1-icb@fastmail.org>
+To: Ian Bridges <icb@fastmail.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>,
+ ChenXiaoSong <chenxiaosong@chenxiaosong.com>, linux-cifs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] ksmbd: build a response when the connection state
+ stops a request
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,79 +68,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202164928.327410-1-bradley.morgan@linux.dev>
 
-On Wed, Dec 02, 2026 at 04:49:28PM +0000, Bradley Morgan wrote:
-> rcu_sr_normal_gp_init() has a start_new_poll variable that is always
-> false on the first return, is set to true only when
-> rcu_sr_get_wait_head() fails, and is false again at the end. The
-> variable buys nothing, so return the constants directly.
-> 
-> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+On Mon, Dec 07, 2026 at 01:02:57PM -0600, Ian Bridges wrote:
+> work->sess is NULL for a single SESSION_SETUP, so this block does not
+> handle it. A signed single SESSION_SETUP gets an unsigned response, and
+> an encrypted single SESSION_SETUP is answered without encryption. Is
+> that intended?
 
-Good simplification, but this change loses the hint as to what the
-return value from rcu_sr_normal_gp_init() means.  I added a sentence to
-the header comment as shown in the updated patch below.  Does that work
-for you?
+Hi Ian,
 
-							Thanx, Paul
+You are right, and it is not intended. smb2_check_user_session()
+attaches no session for a SESSION_SETUP, so a single SESSION_SETUP
+skips that block: a signed one gets an unsigned response, and an
+encrypted one is answered in plaintext, because the encryption step
+needs work->sess. Both sentences of the commit message are wrong for
+this case. Sashiko's review of v4 reports the same two cases and three
+more points on credits and on how the session state is read.
 
-------------------------------------------------------------------------
+Namjae, before I send a v5: every version has added cases to this
+function, and the reviews still find more. A much smaller fix would be
+to send no response at all when the connection state stops a request:
+set work->send_no_response and return SERVER_HANDLER_ABORT. A single
+request got no response before this patch either, and it needs no
+signing or credit handling. The cost is that the responses to the
+earlier commands of a compound are dropped as well.
 
-commit bd3077e798e3587ef9aa91c6d8122ca2f0e08064
-Author: Bradley Morgan <bradley.morgan@linux.dev>
-Date:   Wed Dec 2 16:49:28 2026 +0000
+Would you prefer that, or should I fix the open points in the current
+approach?
 
-    rcu: simplify rcu_sr_normal_gp_init()
-    
-    rcu_sr_normal_gp_init() has a start_new_poll variable that is always
-    false on the first return, is set to true only when
-    rcu_sr_get_wait_head() fails, and is false again at the end. The
-    variable buys nothing, so return the constants directly.
-    
-    Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
-    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-
-diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index 35bfaea4ca953..defcd435ba36f 100644
---- a/kernel/rcu/tree.c
-+++ b/kernel/rcu/tree.c
-@@ -1770,23 +1770,22 @@ static void rcu_sr_normal_gp_cleanup(void)
- }
- 
- /*
-- * Helper function for rcu_gp_init().
-+ * Helper function for rcu_gp_init().  Returns true if a new polled
-+ * grace period should be started.
-  */
- static bool rcu_sr_normal_gp_init(void)
- {
- 	struct llist_node *first;
- 	struct llist_node *wait_head;
--	bool start_new_poll = false;
- 
- 	first = READ_ONCE(rcu_state.srs_next.first);
- 	if (!first || rcu_sr_is_wait_head(first))
--		return start_new_poll;
-+		return false;
- 
- 	wait_head = rcu_sr_get_wait_head();
- 	if (!wait_head) {
- 		// Kick another GP to retry.
--		start_new_poll = true;
--		return start_new_poll;
-+		return true;
- 	}
- 
- 	/* Inject a wait-dummy-node. */
-@@ -1801,7 +1800,7 @@ static bool rcu_sr_normal_gp_init(void)
- 	rcu_state.srs_wait_tail = wait_head;
- 	ASSERT_EXCLUSIVE_WRITER(rcu_state.srs_wait_tail);
- 
--	return start_new_poll;
-+	return false;
- }
- 
- static void rcu_sr_normal_add_req(struct rcu_synchronize *rs)
+Thanks,
+Andreas
