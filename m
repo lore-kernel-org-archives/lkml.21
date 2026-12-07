@@ -1,128 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796684385;
-	b=wSkVZX6WDZKWNIxSpmFc6LNXl01+chOmFpHh4nOn0KjwZ3tirUQsx8u6KnrPazFKXWId
-	 dFkG6cL87ywYrhP+PEFUrK9iXWrUyWEdL10FNgq2eu2mo6yIDVFQXfYHwNEE/ckgR6RZ0
-	 kKfnPJHA6Q7MnE2y0xpS9EJJTkpv4//lYcBEhhOsjVRu21WUmLtT1kuqhwyob9y0F26I1
-	 j0+pC1d1njqWAbKuNF3POwglredCOCKSh1bkiqxQzG387IA2VDTl6jEZd+XMVWnoWPcDT
-	 XR51hm7vCBdKwWZnuubqS+5m/mF1dOkBzkPxdVv0zdso5Jwf33g0vv1vSEeAZnAiURA==
+	t=1796684585;
+	b=ds3yEHIy8Vwr5OfS/8uK4AV8REQv8QYiJHZb1XzusqcNW9qSCiDO3KGY7DOgdw/s9+Rw
+	 vfYOxzxLzXhTzo2k0XgDhrWuWmFEoJwvES5mds4UFrSS6KNseDsGywKpBzBWJ/eGzx+8N
+	 V4Sp2Wl/ZO84ceTzFp8c5aRRRz8ZpeHlM1Y6JHjlxY79DqLH4lxVH96OlOu8etTgPkZAB
+	 /Q5EtEiTykTli7ZSEWYvg8MEPfx2uzu1oD1QLsWWQQQI6p8Pc2dFSfDDT8BF7aUe20lfX
+	 KBvYLJrTF8VUrNSIKVAlONVKcdEnBSjpwMtL75RBpSJE5pFG+OqIR/mhv7+bljkql1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684385;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=ah1b06vyLJ+YjNyrJdWPfqh/mixdohDobr6SeVeioy4=;
-	b=WZyzIAJBqnvBbQDjrEgnymGLHjR+6mIVdxns5TiyrK3WzbMaKgTH+CFXpTBsXl1DWggP
-	 TV0V83h1fQPgVqZQ3sUEMznbQoHo4WaIhfAT3WAhPW//J8F78k+cisKYUdqBb68hdZiRS
-	 SG7SoX/HLzovDTg+AE9xDV88YPa898k2Q7vBXNJK1aXTlW19I0LJO134riiX6FcYx2zY4
-	 X83ehlioV6TIE5J3qDB6snoSEryEpRusiU9LLmIhlpcY9e+XkgvjQC0NenHb5cq8PVuA/
-	 NeDX9rH6p/ggYOGtreG7WyxTakJk+ZC+JIQ5YOxR1MAHz3reDQLuKHARklOCm+83LRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684585;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TKEka5l/IF4UJEC6N/xC1bfDjvZyifpqJ2twzF0QUfQ=;
+	b=XbRFsCA/ZRMmvi/iD91sQFnFufE7+ax1St9kKwk7RvXBMs2diZmvx3w6VYhtaMxjLfX1
+	 Q20W2EN2WkpRAj5PrXFNFtrn0XR7m8QSVo6vBKrcGjt+fDyog1A+CCFLtNeQyh0TZ10GN
+	 sEjVp7TyLFVTe3VswdGemYm1Syni8ldvZwmGd97egyQ/uVm1BigXOCOfH1dcP4HcrB2kQ
+	 RATDJa01J8yFqvhSYWik73bbyartsk86enNnv4SXPqQ3DgT4WKwsgN0i8GO8zDXB94T/n
+	 bHV2ixlxQdhzghk/9Y85Ds2mRKQXPZahW4LB01m3K3ap0BC7MLg10Dg07O5K1ioeaNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YUtIPsYo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DwFlD/ri";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D52606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:59:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D52606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF390606A33B;
+	Mon,  7 Dec 2026 23:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YUtIPsYo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796684385; x=1828220385;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=PZYS0Iksh1RbVLgsFcFaOmfBPMiEF4BZgjlwxkrxNNU=;
-  b=YUtIPsYoPba8XVVKIiH8TtqeA79w2sPG9CA3/1S4MwUWQOnsZz/zMcAn
-   ZMn0lyks3OZUjSUhAli5YwbRo90SM7rYsDSObmUAvw6fgozYaxAiR64oa
-   QRP3zK4RzaJB4dbjDy/1gG1ik3NhJvhIm/Welg9O7riCWW1jjHBlnQKUu
-   GmTmqBEDY42/RPqSu9fipP3EkZTyFMNujxJAJumyWYt5uGU5HDxEMWYGX
-   /tOx7ARxeWBtW5Vp45Pvf8cEDVLmpWizQawEPApcTUzFagc4romVeCKmF
-   /VD8Ft/c6nN4zmf4L/Xk5tRdSNNEo4AV5PidaH+2kwwoUo53+tjiiQBcQ
-   w==;
-X-CSE-ConnectionGUID: vBEULPJaSnadkDHW0ZevWg==
-X-CSE-MsgGUID: I1oDmIyFQ+y1XzA5bEAw/A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="214543"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="214543"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:59:44 -0800
-X-CSE-ConnectionGUID: TeVcsFpGQSyr7tEkCaP1TA==
-X-CSE-MsgGUID: jRGHuI0aRBiqLGI71sTz0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6280556"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:59:44 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 14:59:43 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 14:59:43 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.42) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 14:59:43 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SIH1wdR00M9cGcu/+/aYsrJ36KU8BlPDl6CiI647o/LIiFlzHCgIW5H08fgnnvsQyAfXXUCELn3jonxdJ9z15noUcuOvBSpGMy/M1kceSqly33aQd8o7FDtk7LOEsWGSDC+0tXb5MhYi1Ng4F87/BRAxSRP+AAa/Hcuz2xI4TQuJ/JUzF+f1FL+x8lQIlBS8MZePNWhzeqC6OhFvp1odT6K3DBJuDPgF5SjoFVrbXySZgPX8Uopwt9KFmUPylWMXfMORgiH+CXL5J2JrOVhsgB0GE4/+PU5Fpo6gvnJE7trIsv+kfmD14jj4oZQuhNbq98RFDORJJUxrcplnM0ah0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ah1b06vyLJ+YjNyrJdWPfqh/mixdohDobr6SeVeioy4=;
- b=GZgYJUG4cVJy9rC86FOjA6sUgVp3SjcIzy3F/GklT/Ih+h57/fcxkaW3ulYW5P2E7X79tUOOy8ssoerNyGmEXOH/9tbBrZ9hlntuhZdqR7ABM5KafNfH331BO2iptXiCvdTcRnNPOpldxVjIfXdhdSA47UCag3o7nHqGfjpJMj7uC0957cii9YKjf9PdvJcQo0tkXkefyLPcZFOETSn5p7Lh7RPIJD9wwc3PdcDcQLaRmxu6Q2u7L1iVGrAJ0rSeSlpdTtKk1Ace92mzg3XDv28cYjZR/ufoZohehq4O4tAv4gRS1S4ksf2xK12bWfFhdRgvnHsKAgOKirilPhktoA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB4792.namprd11.prod.outlook.com (2603:10b6:510:32::11)
- by SA3PR11MB7626.namprd11.prod.outlook.com (2603:10b6:806:307::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 22:59:38 +0000
-Received: from PH0PR11MB4792.namprd11.prod.outlook.com
- ([fe80::fec9:8db4:c768:8289]) by PH0PR11MB4792.namprd11.prod.outlook.com
- ([fe80::fec9:8db4:c768:8289%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 22:59:38 +0000
-Date: Mon, 7 Dec 2026 14:59:36 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Li Sheng <wirsbf@gmail.com>
-CC: <intel-xe@lists.freedesktop.org>, <thomas.hellstrom@linux.intel.com>,
-	<rodrigo.vivi@intel.com>, <dri-devel@lists.freedesktop.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] drm/xe: Lock BO in xe_bo_dma_unmap_pinned()
-Message-ID: <axc6WAW5RZz4nY+1@gsse-cloud1.jf.intel.com>
-References: <20261206034613.558542-1-wirsbf@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206034613.558542-1-wirsbf@gmail.com>
-X-ClientProxiedBy: SJ0PR13CA0106.namprd13.prod.outlook.com
- (2603:10b6:a03:2c5::21) To PH0PR11MB4792.namprd11.prod.outlook.com
- (2603:10b6:510:32::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwFlD/ri
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796684584;
+	b=D1ZOkW1Cx/gKypAgtWVKYCODdr+fIiRFNVv6VY/JDN5Y/ZAsJXC8jeCCBqQT8vClB8+8
+	 +FT1vcPjhjWtdsHTCe42GFU6raGUM7v9DnyHRd4TjjNxGpWrkC23+0xH6WeXM9N4HNtKd
+	 ArtDQz9iYHg/O/4h9FjJI2EX/GYTC2ApPTgT0TGwOg0Q3nwgfH0UlY8/zxa5Vpx/GiKpR
+	 w9jCrEQS7l9jqS9N8xrIO6RSqI3CZ8vkxa4urTBEWuANzsNFQqALjBTINVCfQZeg+/VOF
+	 /PYTV6wWDZ/Hh58I0W58XQlydtMuwsxRD7o+Ax3jbS6KHP6x8kAjwdghW72Kbv+sDXQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796684584;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TKEka5l/IF4UJEC6N/xC1bfDjvZyifpqJ2twzF0QUfQ=;
+	b=22+CTZ9lTeVLQ2ZhA1dKvQPW8XvdeRtIO1feKOTN872cihlJGvRBMAMA+22grDpCxZdu
+	 zzZ/TZ6eSb+JMGQMrY6fU2L8j82P5czm7vP8HfRWb/Waf1ySof8YosdAzd5eG68DUBRli
+	 32Ll+k/gMT+owvxS9VZuZSOOqqU4qSzj07X7E2Z3obT/EsISIw6MLMqBIFcVBABkgK96U
+	 z+HOpyYvk/hSWp5xpS+/gU4fBlsCM1KYbwCL7mLlYNic54W/0DqejwsM4F+8AJmZ3Emqh
+	 fxAYqg1wpq3L4m+9Tqk0KU7u8VO0HYJZnN8NNHtPSu5CW48NNiI2DSU3nwY1P7vdsGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 063441F00A10;
+	Mon,  7 Dec 2026 23:03:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796684584;
+	bh=TKEka5l/IF4UJEC6N/xC1bfDjvZyifpqJ2twzF0QUfQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DwFlD/rixFZEsmhBk2BpBggR4cUxlyWzX/u5EXFb2hrk49aUhWg43avhBtDLsc+gn
+	 LXNTF9szMvT6hQ8tnm/5e2Gv9lsf/tDmVwF13UNiyR+Izfe1JeEJdoeHREzTh0ZyUx
+	 TkbYWYO+OeKlV2d9NZ3zVQWy6K/rRLO3jh/qImk/JS2bxy/s/hNaywwFlAxH4TPDoT
+	 151S2rwjw4blesT5jffd8+XeTvteKw1iQ2EE51RPQ+/TRq3MW7RvwRi99Gu3MvB30u
+	 +92oXfTfHIcIgh5zmOTvBVAjNayKPY8DOTDhV55cYeFcasN6wzM97d4sk1ahnJboxt
+	 nX/Q2gFvcvVJA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 887D350F8B;
+	Mon,  7 Dec 2026 23:03:03 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Mon, 07 Dec 2026 22:59:54 +0000
+Subject: [PATCH 4/8] libceph: skip only the rest of a revoked message on
+ msgr1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,121 +83,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB4792:EE_|SA3PR11MB7626:EE_
-X-MS-Office365-Filtering-Correlation-Id: e86e5b22-af1d-4412-ec3e-08df54b5c509
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|5023799004|6133799003|22082099003|18002099003|56012099006|261026140227099003|261026121527099003|261028144727099003|10067099003|261021123027099003|261009223027099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: OHue7r/sr6xJcRZr/KOO7xpYHVfqaUOOHkGFjglCBy7b/EiCkgk+LrsTcxaJFRkXinQV8JY/niS/Ws0Aus2LTfBf4br75XIYKls/KnUi4Ani3HAyddeOHx1TD0+XHNev07nnIzCyb7lLiF/4MP7MjUFKu5VFFtmY0WsxYJJOVjNH0A7ZzXRJWoCCmI5Ft7UcaT9wRBYo9zQgyH2zZ+MJjXPgZNTfYA1MGUWL7nhY7K1dycTTJDyVDHHFmG7TcBGknnhRVN+xvhEHJzPLWNIxM4ZhXwfQd0IkZm7pFhzdXAPCW/dit4ON/9oWKEzJtDJRZ233iy/S+7xKqvWj/PNhdyulZblOXLU1Mo1VCvRXD4goX+fHTYt2OEdAk147dxAnu5uCJgl2sEK769wu91J9o68DI+ZngXXmJP/vo6wJ1+EHdeYAz+XY5aa+Av44RMqPj9TDAQEmlM9Apd2Bca5229oikoZDLJ1IlvazX61rOjyDsPVuFnIb7zTlY/26ShkyTAAJPI8uYbAmql+heujRHI5rDqGIm0z5QfJIWae4xIWoJS2uTnBzTdo1hLc5cVjX49ylrEsafhMO2zbf+jZwxorHp6oshe76X578CYXfeU00bSaj9QJqjA3BtueNqqBG
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB4792.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(5023799004)(6133799003)(22082099003)(18002099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003)(261021123027099003)(261009223027099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?acoiJ0Ybt8mkkRJ0HeQL952ZX9lVYu55gONVOCeI+9opAoa+m8fFd6kEFwy9?=
- =?us-ascii?Q?gh5I3fCmdUhERlo0N9AU/haVbCEPuZx3Glm8BU4YmwItg6Q28QJ8r/yrGst6?=
- =?us-ascii?Q?N5eTPGCSOThbf/fIhvmIrggIOoNpide5xqsMqkp3Gmhc6pJjibfXIXuzx8Vh?=
- =?us-ascii?Q?BmdHx7776pAe953GcG4Uykn6sCQfEXxHIwhZ1Xzw31U4ccoyT6T90lQ52Yjp?=
- =?us-ascii?Q?yNorLwpqlPvLZTsa+mjaBvPJ0Yh3zN/VUtZyXviILgjt00Cq/r+3CkY81a4Q?=
- =?us-ascii?Q?nVwIMzomvFCnuIGV1xG/7qkKhAcj37nP647Y6u5iowM6hm5yYagCvFMM8A7U?=
- =?us-ascii?Q?CbRTJi1AX8i5ZkP3h07ltvHZXG9nQljJgpItPKYLioYrLoUqPJktCV/iCVwR?=
- =?us-ascii?Q?qxguSi0guLc6T/eTjenSO9xULdIXUAI/y+9v/fzsovAf7Il4P1R5AKijKPi9?=
- =?us-ascii?Q?s6tLtTVX6gj/G1A74eFzS98fBUcS/IUyIqtOCOJGw7+KPO2cHQAKxHxXR8ln?=
- =?us-ascii?Q?XGWe3afEtu0xAKaKHbOwsIG93jgrUxZX66Wkl/JDH2Bd0zXpbxCdz/R78VGM?=
- =?us-ascii?Q?bkDvlnLXHDw5gRj0PLZbN1/NMDmp17eUE03rMMPqIuFHQVNAc+zc4u2VT4U2?=
- =?us-ascii?Q?ffmXjf4ZGDsGYUmy/kJDpx795ZDSiWxgTS+WgC7NhVCN6isHdN/qDBYDE42E?=
- =?us-ascii?Q?Pgy8tXfxLk/vx5W6VaSE75shmXGlok96ljFWCfiGCLPped30qE1lHUXeHV/o?=
- =?us-ascii?Q?7vc/ndWtzYpuUjg3MRgFgNkiBNxkLYtZ/Ph8AJ9lm+eJ2itEfSAbDsgEaD1x?=
- =?us-ascii?Q?9bHQM9nCfB3vCLrEiOdL9hx67qwb+PB29T06NytJPeP1Qql6MboDq/ZcVbiz?=
- =?us-ascii?Q?EvgFMnCICnXd4BC6Fn3DscRH5IU2m5sAX/ubYrBMNvbsU+3NyTFEUuKc4eOK?=
- =?us-ascii?Q?/UsWWaDu88lEKLNe+uEalUjSC7FhYPhSY3Nj3Sqd6iY6mxzEySjFLW6UT9X/?=
- =?us-ascii?Q?7uTXuvZu4i9+RxWGiMIYf1qkJOErHrLKOGPin66gtkuYZQ45+7DD3EnfFcsX?=
- =?us-ascii?Q?xXcXkkjvN9JGkU59xhE+H315KV1nPZX5wvGOQPcBuwK8DZCFBKnIsRoHmkBW?=
- =?us-ascii?Q?YcXyPkmDEIRiJYaRGfHqooSKj5nVM+qGR2zOSJHVzJBMyNg59702NuKuUlM+?=
- =?us-ascii?Q?sTnX9g/tSQofd2JQ9RJ0V6ek1FYUD8kvBo81QaY09fXYWUGmkzS71E9XtWXt?=
- =?us-ascii?Q?i0cEZPmq7c9OP+MOQGa3esFFyLFVMkyYRN4iswpMxYf0HertK9M5+fG8kH33?=
- =?us-ascii?Q?/L7duUqUUL/81Emk5OI/ixnYbK9Gi5XU5yZAtZwDFkS01NDKWW28yUTe33s1?=
- =?us-ascii?Q?tUBIv9O/71PDRS06IP8tfcvY9/PIFqovsP9ND1jOdpzfVUcZHlM6Y6LxWvtc?=
- =?us-ascii?Q?nWBsMzafqFQfqe+cXxjYeT34NdSglUu4rkZGhku5u9dlOODo3aTpm6gujplK?=
- =?us-ascii?Q?ZVNuu+LwiHpToJZGZgfRb26mUnNQfdAXnm/J2hdR4fBR32H4CRhWhb+hLtT8?=
- =?us-ascii?Q?nIZavAQax/usPbETJVuwm+xOWvKh++CvRQUZ0TxkN6TtrOoD7Dp3uRUhTxj6?=
- =?us-ascii?Q?V8juiq+idDvBzbNkJ5uY1+Oa89VZNpieAOt9WWQOw//e+X0BSks5UsvZwYl9?=
- =?us-ascii?Q?WJ/LFqyHuZtz9F9RXzLee5b6Alex7bH2uemGF6BykqQ/lPlVUWdeDFA5b3pD?=
- =?us-ascii?Q?XBCHTbGrnQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: TfO59WOc84J3i3HcC8R9+6IpV1EMWGr4b7QuiZArWcwlLMP/3IohJWkBZ0OQIqdLxeSVa+HWgduWMXk8AdwcnqTf6NtFBU3d306nz0AjVzU34rxvrJZwJxFfXF8YsqchbGb34kVIJUywT22fQKzsWUCSmk32nOIpkeqBx5d/2S7gTsrDTT33fFoSSLL8Aj/g9NDExh5USjuvYaU4iNaYwUzBR5DugFhYhAqH+6LleTYrQv26K6fcfmdINIlBXJfGQnkHNMhUFILiTWrTlCXoD0o8OTyxMDZwTxHo2rDHV/11n8Z4VoshubjpPuwHLwbWOqvc6rQ/M0jJscMG5h53gg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e86e5b22-af1d-4412-ec3e-08df54b5c509
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB4792.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 22:59:38.4034
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 26TCo1z9C7SoLwIYyyQ4yXTk9NIvc2eAtwKRP1Hw94IAbZEKFTTespNcaJTAq8IQxVRvoL9Y1R7cYc8dJQjAJw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB7626
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-libceph-revoke-fixes-v1-4-9afe8acaf610@uk.ibm.com>
+References: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com>
+In-Reply-To: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Milind Changire <mchangir@redhat.com>, 
+ Chris J Arges <carges@cloudflare.com>, 
+ Andrew DeMaria <ademaria@cloudflare.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796684581; l=5210;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=wkR+XHL5+Ia8icu6cHe/YPvWwOFPk9I9vRj1MT4aH14=;
+ b=+u6m486gBGol8CJichDyUK3AgCxTJgdZGIRkidZVB0UxkVbnbGNNBzsQNQY96jrjscTOgnfGH
+ +uZCPScNxcZCPZvdKTJ5+3xltuVs8PwrdMz7kF5AMYjx9ue5zKTZvi3
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 06, 2026 at 11:46:13AM +0800, Li Sheng wrote:
-> xe_bo_dma_unmap_pinned() is invoked via xe_bo_apply_to_pinned() during
-> PCI device removal (xe_bo_pci_dev_remove_pinned()) and driver teardown
-> (xe_bo_pinned_fini()). xe_bo_apply_to_pinned() drops xe->pinned.lock
-> before calling the callback without holding the BO reservation lock, so
-> every other xe_bo_*_pinned() callback acquires the BO lock internally.
-> 
-> xe_bo_dma_unmap_pinned() omits xe_bo_lock():
-> 
-> - For pinned external BOs on xe->pinned.late.external (pinned via
->   xe_dma_buf_pin() -> xe_bo_pin_external()), reading ttm_bo->ttm and
->   freeing xe_tt->sg without the BO lock races with concurrent TTM
->   unpopulate/destroy paths (xe_ttm_tt_unpopulate() -> xe_tt_unmap_sg()
->   and xe_ttm_tt_destroy()), leading to double-unmap, double-free of
->   xe_tt->sg, or use-after-free of tt.
-> - In the ttm_bo_type_sg branch, calling dma_buf_unmap_sgt() without
->   holding the BO reservation lock (aliasing import_attach->dmabuf->resv)
->   violates dma_resv_assert_held().
-> 
-> Acquire xe_bo_lock(bo, false) before reading ttm_bo->ttm and unlock
-> afterwards, matching xe_bo_restore_pinned() and
-> xe_bo_notifier_unprepare_pinned().
-> 
-> Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-Thanks for the patch and this is correct but we have this fixed here:
+ceph_con_v1_revoke_incoming() skips what it takes to be left of the
+message: in_base_pos less the lengths of the header, front, middle,
+data and footer.  But in_base_pos counts the header and the footer only;
+the front and the middle are counted in their kvecs, the data in its
+cursor.  A message revoked after any of its front has come is skipped
+by all of its front, middle and data again: the connection reads its
+next tag from the middle of a later frame and faults, or, if the OSD
+has no more to send, waits for bytes to skip, keepalive acks included,
+until the session is reset.  A revoke during the footer skips the whole
+message once more.
 
-https://patchwork.freedesktop.org/patch/776140/?series=180217&rev=3
+Count the bytes of a message's data that have been read, as a sparse
+read's pieces have no cursor that would tell, and skip what is left of
+the front, middle, data and footer.  Use sizeof_footer(): a peer without
+MSG_AUTH sends the old footer.
 
-We get a fixed merge soon.
+Found and fixed with the help of Claude Code, an AI coding assistant.
 
-Matt
+Fixes: 0d59ab81c3d3 ("ceph: keep reserved replies on the request structure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ include/linux/ceph/messenger.h |  1 +
+ net/ceph/messenger_v1.c        | 36 +++++++++++++++++++++++++++---------
+ 2 files changed, 28 insertions(+), 9 deletions(-)
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
-> ---
->  drivers/gpu/drm/xe/xe_bo.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> index c89b39b50..febfda241 100644
-> --- a/drivers/gpu/drm/xe/xe_bo.c
-> +++ b/drivers/gpu/drm/xe/xe_bo.c
-> @@ -1878,7 +1878,10 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
->  int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
->  {
->  	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-> -	struct ttm_tt *tt = ttm_bo->ttm;
-> +	struct ttm_tt *tt;
-> +
-> +	xe_bo_lock(bo, false);
-> +	tt = ttm_bo->ttm;
->  
->  	if (tt) {
->  		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
-> @@ -1897,6 +1900,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
->  			xe_tt->sg = NULL;
->  		}
->  	}
-> +	xe_bo_unlock(bo);
->  
->  	return 0;
->  }
-> -- 
-> 2.56.1
-> 
+diff --git a/include/linux/ceph/messenger.h b/include/linux/ceph/messenger.h
+index 89302b71ece4..47abfe624be6 100644
+--- a/include/linux/ceph/messenger.h
++++ b/include/linux/ceph/messenger.h
+@@ -342,6 +342,7 @@ struct ceph_connection_v1_info {
+ 	struct ceph_msg_connect_reply in_reply;
+ 
+ 	int in_base_pos;     /* bytes read */
++	int in_data_recvd;   /* bytes of the message's data read */
+ 
+ 	/* sparse reads */
+ 	struct kvec in_sr_kvec; /* current location to receive into */
+diff --git a/net/ceph/messenger_v1.c b/net/ceph/messenger_v1.c
+index 056fa3cd63f1..97834245321f 100644
+--- a/net/ceph/messenger_v1.c
++++ b/net/ceph/messenger_v1.c
+@@ -628,6 +628,7 @@ static int prepare_read_message(struct ceph_connection *con)
+ 	lockdep_assert_held(&con->mutex);
+ 	BUG_ON(con->in_msg != NULL);
+ 	con->v1.in_base_pos = 0;
++	con->v1.in_data_recvd = 0;
+ 	/* a revoked message or a fault may have left a sparse read's chunk */
+ 	memset(&con->v1.in_sr_kvec, 0, sizeof(con->v1.in_sr_kvec));
+ 	con->v1.in_sr_len = 0;
+@@ -1076,6 +1077,7 @@ static int read_partial_sparse_msg_extent(struct ceph_connection *con, u32 *crc)
+ 		ret = ceph_tcp_recvpage(con->sock, rpage, (int)off, len);
+ 		if (ret <= 0)
+ 			return ret;
++		con->v1.in_data_recvd += ret;
+ 		*crc = ceph_crc32c_page(*crc, rpage, off, ret);
+ 		ceph_msg_data_advance(cursor, (size_t)ret);
+ 		cursor->sr_resid -= ret;
+@@ -1098,13 +1100,18 @@ static int read_partial_sparse_msg_data(struct ceph_connection *con)
+ 		crc = con->in_data_crc;
+ 
+ 	while (cursor->total_resid) {
+-		if (con->v1.in_sr_kvec.iov_base)
++		if (con->v1.in_sr_kvec.iov_base) {
++			size_t got = con->v1.in_sr_kvec.iov_len;
++
+ 			ret = read_partial_message_chunk(con,
+ 							 &con->v1.in_sr_kvec,
+ 							 con->v1.in_sr_len,
+ 							 &crc);
+-		else if (cursor->sr_resid > 0)
++			con->v1.in_data_recvd += con->v1.in_sr_kvec.iov_len -
++						 got;
++		} else if (cursor->sr_resid > 0) {
+ 			ret = read_partial_sparse_msg_extent(con, &crc);
++		}
+ 		if (ret <= 0)
+ 			break;
+ 
+@@ -1153,6 +1160,7 @@ static int read_partial_msg_data(struct ceph_connection *con)
+ 			return ret;
+ 		}
+ 
++		con->v1.in_data_recvd += ret;
+ 		if (do_datacrc)
+ 			crc = ceph_crc32c_page(crc, page, page_offset, ret);
+ 		ceph_msg_data_advance(cursor, (size_t)ret);
+@@ -1195,6 +1203,7 @@ static int read_partial_msg_data_bounce(struct ceph_connection *con)
+ 			return ret;
+ 		}
+ 
++		con->v1.in_data_recvd += ret;
+ 		crc = crc32c(crc, page_address(con->bounce_page), ret);
+ 		memcpy_to_page(page, off, page_address(con->bounce_page), ret);
+ 
+@@ -1674,19 +1683,28 @@ void ceph_con_v1_revoke(struct ceph_connection *con, struct ceph_msg *msg)
+ 
+ void ceph_con_v1_revoke_incoming(struct ceph_connection *con)
+ {
++	struct ceph_msg *m = con->in_msg;
+ 	unsigned int front_len = le32_to_cpu(con->v1.in_hdr.front_len);
+ 	unsigned int middle_len = le32_to_cpu(con->v1.in_hdr.middle_len);
+ 	unsigned int data_len = le32_to_cpu(con->v1.in_hdr.data_len);
++	int hdr_len = sizeof(struct ceph_msg_header);
++	int left;
+ 
+ 	lockdep_assert_held(&con->mutex);
+ 
+-	/* skip rest of message */
+-	con->v1.in_base_pos = con->v1.in_base_pos -
+-			sizeof(struct ceph_msg_header) -
+-			front_len -
+-			middle_len -
+-			data_len -
+-			sizeof(struct ceph_msg_footer);
++	/*
++	 * Skip the rest of the message.  in_base_pos counts the header and
++	 * the footer only: the front, the middle and the data are counted
++	 * where they are read.
++	 */
++	if (con->v1.in_base_pos > hdr_len) {
++		left = sizeof_footer(con) - (con->v1.in_base_pos - hdr_len);
++	} else {
++		left = front_len - m->front.iov_len +
++		       middle_len - (m->middle ? m->middle->vec.iov_len : 0) +
++		       data_len - con->v1.in_data_recvd + sizeof_footer(con);
++	}
++	con->v1.in_base_pos = -left;
+ 
+ 	con->v1.in_tag = CEPH_MSGR_TAG_READY;
+ 	con->in_seq++;
+
+-- 
+Git-155)
+
+
