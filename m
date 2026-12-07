@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796622511;
-	b=KdlEaTwd+Casc4poGgy5YDxqhmg3qqbpHXm23YnHve1rngGClOmQfxSR4qnoSqbRZ1sT
-	 GT4RMesDRBDDngXJ96iQ3onGmkriiZ7OFp37o+otCGRR3NPpiJHBAuEWm/JGIkQTOKm4f
-	 OLtn04WUk1Mi6OQXR92grVARVga1l/yCdG9rThcWVQ3JZn8MPviRrTeHeGszJdJZnLl9B
-	 mvMUNPi56JSmaMUbVG2OuyOJuTFWRpcTXp3RA3pqg7DSaa/tS0AfAgBtphMK6dre/azDa
-	 rZ+KukSOcw6Fe9nfZkuJ0QCR+lRFTzXW5f247mNENEotXs+gOIhQp+mnuCfzRh4vHlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622511;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wM7bHMr9YQh99yom0FOoFtgCBJ6ZUNTIxavlPqPMc3k=;
-	b=3VR4XHjzbn4JOYmv6qkw5DfQTPLmiXLH/azHMr2qtijATBxKhxXSrkI3WnkmakdWHubH
-	 w0n4xnZqzuE5JbxjWtrtQ9O+a/XxfJ9LymEeUlsZo27mdLtsR/VWBI0RiZbExOwGBH7Ys
-	 OJLDfNN/t3PR0c92uHkPYXQmpPhrOmm26pmkYpHFFjlydhpV/PPl0UEHSXslMPVTp7ChN
-	 SYyZ1i6cAQOz/1172oAVsYEVeVt9JttgxIv0A4JxB/YvrCz6r65CU5bZaPdF/eO2KSS6u
-	 youAPKRmQMLf1JC08b8iuP4pN05VVvGw6Za5PYNiq49cQwWN6X3q/LBEVKpN1NLe70g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4WPZ3BFW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.37
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010037.outbound.protection.outlook.com [52.101.56.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B99606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B99606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796622526;
+	b=qMBAAPOkfWWw+1Lb8Qrs2AZ+emPZwMxFDYKYWmNCSaDqkCMDvwS9YfiQbcey2c+tJJce
+	 GAjr3FBzGxJw+2J8fWMQXrjjWVIclaJXNQPAS8ZcwO4Mo8TS72/z+WSDmuFfvxGxrgNCD
+	 DO8pm7eHBy5c2OOueDO1HTPcdnlz1hbNKAG7zFd/1wCEqXPB0jj/cwimyQxOBL4vnPO0w
+	 iYjJ6NfAkZbiqLlQV9SVlJMFtLlQDdTKVZb+H/6jz8JHz5ud4FSrMRYTkhn4BjDdqoV1v
+	 BTpQhLuS7dr619d0b1NkMQUv5KzoJzntFKU7lBoOWngaVIKT2xOwka+Wo6KU/dlkttA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622526;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=j0+TwDGWTb3ywMo6/MhLYCkQ9kum9qYK3XXXlHz49GA=;
+	b=C9+BA9SPPkK7a+WhREeROnnTde53psRj80rqYBOd+c2PEmP4odDuSGEoDc0RU5m0+wkg
+	 zwSw3xBUzTG+3ao3TnQOFMc73Kpc8w7BtNhxJuEGdXNhsXTPscx6DD66mVKldUzGsU+bU
+	 ka0GP65ZUjjcNFP0CXrhxbqY1uICWR7f+MQ3tudbbUqpE4NlHx4xn3szUsatO4STkxb3H
+	 sde5KYmctoTe1bUUp6ojVeHz6ORo+Py7CrWgpT+2EYKfUwTsgLIDcpEgwOdMnhY2QC5YX
+	 PqB7IF5sPxYMJtjXtGb4dRI+yuvaKcQZXxLC4MjK5xjamo0Xo+lrFVK7pCjdkODMKcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=m0ivYsdg;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A634606A31D;
+	Mon,  7 Dec 2026 05:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A634606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4WPZ3BFW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kX+leChQNtMdV5McDslCX2jCyPdXrO/4ulS9KG6vaZ50UAAnaw4FACqFUSB2RlrUaN3dXFF8mR4tEDnSJG2899IBofMuNyXIz8SVm5YVhOfemsGQA4mxXHKl5xVVi4SsT0jLCLMZ4OURuRF+mag+nhJ7mjlJNP/kwmrXSPdKuWNOG/t6pDpcmJHkfseOqZSfr/4zPgADPUudtGOKyCu52WMAg8HaYrOP6z+b3A8ZotH4dvKk8dOeEsfi1ncN58g7lD5nJcXw4aTWqJ6rwQnyZIrHgjB0jCOtLyP/YHDTv9CrEbK4gQJBjQGaCoMDGzLcUHisetcI2NV/d5w0ROm/Qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wM7bHMr9YQh99yom0FOoFtgCBJ6ZUNTIxavlPqPMc3k=;
- b=KHcRJpXb4K66a/SUV50iiqqk2QmftaSTPY8clq7wkPm/+Zyxt46iOwNUhFbWAo2EsXfdWDhu6y6VecVWbOxR6nEF3L8UmK0dm3IRIoryiSkqK6t7WfkYD6rtaQF6EDe68wFNdBYBeByi2RiJu89bpB7eGetl3A6dQJzmEKzdg0xqjrVC37/aZ8xls7STvpr9mW/cEtcpINW2aPurJ7ZRvj1AJnbwdrqy0oRp7lp2C7byZuxFeliZnv62grCuyldA+Zf6shgW9KRjDmQYWidB7VJrsAcGEoMU9AXcgO74FtVWuNrCwUqlXbIT1fjQI//azOvNLxz2hBJZwabp3WUX/g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wM7bHMr9YQh99yom0FOoFtgCBJ6ZUNTIxavlPqPMc3k=;
- b=4WPZ3BFWRfzO0CG92RP/xeyywnMiRYMyuUElaTjB6loCKTd4F7Ddwpmk6sz1KfZWuncggViP/oRQ8Q7uTZq2tj8C89jcX9Lg8y2pFsEH8hWBuT3FjSjgxgF3lkjwWjnzuvAVDol8aN/8C3OERKeyg+Qd7pEidbT5QlypIGIJkJs=
-Received: from CY5PR15CA0151.namprd15.prod.outlook.com (2603:10b6:930:67::19)
- by IA0PR12MB8648.namprd12.prod.outlook.com (2603:10b6:208:486::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 05:48:26 +0000
-Received: from CY5PEPF00000E88.namprd05.prod.outlook.com
- (2603:10b6:930:67:cafe::9b) by CY5PR15CA0151.outlook.office365.com
- (2603:10b6:930:67::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 05:48:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CY5PEPF00000E88.mail.protection.outlook.com (10.167.247.187) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 05:48:26 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
- 2026 23:48:25 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
- 2026 23:48:25 -0600
-Received: from [192.168.0.152] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 6 Dec 2026 23:48:21 -0600
-Message-ID: <680788a8-064f-4a3c-ac31-b8706219f77e@amd.com>
-Date: Mon, 7 Dec 2026 11:18:21 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=m0ivYsdg
+Received: from kali.mshome.net (unknown [4.213.232.16])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 27CD320B7179;
+	Sun,  6 Dec 2026 21:48:38 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 27CD320B7179
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796622523;
+	bh=j0+TwDGWTb3ywMo6/MhLYCkQ9kum9qYK3XXXlHz49GA=;
+	h=From:To:Subject:Date:From;
+	b=m0ivYsdg6NLpTNXJkTtONw8Sl0DDqalzX0YbBbsttPpJ3kRZAz/NCXow7nhNch2yB
+	 6OX4Sua1xpQc6C4tvcUtC4xGMSVo0PtsB9+BpFmqkXmEQ6HLKYeeBD/WPpIWiQwQKS
+	 MuUfw5QXzHqvXxyzArh2ptvdlssFQTCMTeBsQ2R8=
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	kotaranov@microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	gargaditya@linux.microsoft.com,
+	mawasthi@linux.microsoft.com,
+	leitao@debian.org,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH net-next v2] net: mana: Add CQE polling as first level TX timeout recovery
+Date: Sun,  6 Dec 2026 23:48:20 -0600
+Message-ID: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,217 +73,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
-To: <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>
-CC: <jic23@kernel.org>, <gourry@gourry.net>, <rientjes@google.com>,
-	<weixugc@google.com>, <ying.huang@linux.alibaba.com>, <dave@stgolabs.net>,
-	<yiannis@zptcorp.com>, <kinseyho@google.com>, <joshua.hahnjy@gmail.com>,
-	<yuanchu@google.com>, <linyongting@bytedance.com>
-References: <20261207054318.416224-1-bharata@amd.com>
-Content-Language: en-US
-From: Bharata B Rao <bharata@amd.com>
-In-Reply-To: <20261207054318.416224-1-bharata@amd.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E88:EE_|IA0PR12MB8648:EE_
-X-MS-Office365-Filtering-Correlation-Id: fe38806e-dfa1-45ed-eaa9-08df5425b671
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|5023799004|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	qMlCNmFkiSTfBAPPBkFA4loXxuX687/US7gJo+hZiXFJXMURRMbP8MjtLGtY848OCSxX3Mx/8J3kndyRMXoR7twarqG+tWipqNSqxwHDX4MAi/Qhl0nWCS97nbniCWTgzPz1ocrzI4NXTSYQcpMBk0oBogvDGB03RnqtCEfAN9ovV96uwHeHBPS51Q6k/twVq/oyb14BgyWzPSqEIP4zRJJFOXp5yRxARxkYbmeutnABPjuFRDwGAc/N3YOTJEehG8bDcVuXeDPOzn2TERRZ2rFFFBWTRaTtEOdZsMTrtT/KpBsc6QYNSA4GsUhVjGTUaCtKWPZygfP/2t03QcJzrhdIP/vqO+81OBPOmiULFLYW8QegHNzW5cLr/H8enTRRMXmZ/+68gEPlnWm/OQ4PYyUdKhu8KK6uSXbtsT65uJ2h4ndn7wUTqZ3USteRlxk6PrQmC6k4IngEbi1il8pJx9BL13ulqMNQA+7iXL3pRBq35ZgYTPqJY3CroJ1B2WIwsaR4YGfyUlGqc6BZGLhFIfIZM+S2vryRzKr0Y1GdOPCwCwNTyv7S/OxwrBcIx7PKhQazaODMVa5Z8+JoGKweo6XY86zT6yKFIBcdtPF+rFORT5E9J9Jja1f6iocUQRF6EgXrpxFVo5XKeDgsctOaQKCC+IMn2bbbYyIvrNfTlfwx/2LVkIUgVhSvTTFjHl8Yd4CSr5DGM0jDPKibiQ8zfQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	vJgKcYoOSIazxqFcIo+lORWDR03zzBr2kz5pbIoonuzFHKdL3VEJ15FzOwSJeLjbDB+YC9z4cQOeLy07f4JbI5NQ/PdGy43u55YjULjX22r3POtZZko8UDqPb1pI4CDP7LdY2j3KmMI4d4NxO4NQ4yPuI+y1Q86ouvpKje4aEW7LUnJzrrlNkpQIfapBu8U9jTWIEmSBDPBgTwB+vZ7rd1ig7I9Ny20nkP9c8Gi+EI3ZDE43TfG36LGQVRnAgLH5YxbI/EwHPzPgjZS76e14ff27Sc3wI5soyW719qJ5j7BoX3JuvXso0qkEg4TQPwnyBUqdPwBP62JpL9n5iWCSpDObvBRaRcpqwinSW3+ss90XpAYzdt+nXER6icdsdlBKoLRtbFnaYnh4IgAkfeoizStVpCnlRRmTfvrZapV7a7StjdZ8YXSzOqVydq1/9P7Z
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:48:26.0458
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fe38806e-dfa1-45ed-eaa9-08df5425b671
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E88.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8648
+Content-Transfer-Encoding: 8bit
 
-On 07-Dec-26 11:13 AM, Bharata B Rao wrote:
-> Test results summary
-> ====================
-> All runs are on an AMD EPYC system with two DRAM nodes and one CXL
-> node, comparing NUMAB2 on the base kernel (sync, migration in the
-> hint fault) against async-mig (kmigrated, default batch of 64).
-> Detailed results for each benchmark follow as separate replies.
-Redis GET latency: NUMAB0 vs NUMAB2 (sync) vs async-mig b=1 / b=64
-=====================================================================
+The current mana_tx_timeout() handler unconditionally schedules a full
+port queue reset (detach/attach) whenever the TX watchdog fires. This is
+unnecessary for transient stall scenarios where the TX completions are
+already in the TX CQ and only the notification for that CQ did not reach
+the driver, for example, because the CQ was not re-armed.
 
-Machine:  AMD EPYC 9756, nodes 0/1 DRAM (with CPUs), node 2 CXL
-          (memory only, lower tier).
-Kernels:  7.4.0-rc3-base+      hint fault migrates the folio itself
-          7.4.0-rc3-asyn-mig+  hint fault records the PFN, kmigrated2
-                               promotes; kmigrated_batch_nr 1 or 64,
-                               kmigrated_sleep_ms 100 (default)
-          All other NUMA balancing tunables at defaults.
+Implement a graduated recovery approach: on a queue's first TX timeout
+(or when its previous timeout was more than 2 * watchdog_timeo ago, 30
+seconds for MANA), schedule NAPI on the stalled queue's TX CQ. This
+triggers mana_poll_tx_cq() through the normal NAPI path, processing any
+pending completions and recovering the queue without a queue reset.
+This polling drains TX CQ once, but does not recover lost MSI-X
+on parent EQ.
 
-Workload
---------
-redis-server 8.8 (jemalloc, io-threads 1) on CPU 64 (node 1), memory
-policy MPOL_BIND nodes 1,2 with MPOL_F_NUMA_BALANCING. 62.2M keys with
-1 KiB values are loaded with numa_balancing=0 (77 GB used_memory,
-81 GB RSS), then the whole process is moved to the CXL node with
-migratepages. numa_balancing is set to 0 or 2 when the measurement
-starts. Node 1 has ~256 GB free, so every lower-tier hint fault is a
-promotion candidate (no hot threshold, no demotion).
+If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
+of the previous one, or in case multiple queues are stalled, escalate to
+existing port-level detach/attach reset as the CQE poll did not recover
+the queue.
 
-Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
-over the whole dataset, 8 connections x 12,500 req/s = 100K GET/s
-fixed, pipeline 1, 900 s. Redis is ~35% busy at this rate, so the
-server is not saturated.
+Add a tx_timeout_cqe_poll ethtool counter for the number of CQ polls.
 
-Two pageable-memory variants:
-  4K   redis default (disable-thp yes): 20.3M base pages
-  THP  THP=always, disable-thp no: 39.7K 2 MiB folios (100% of anon)
+Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
+---
+Changes in v2:
+- Track last_tx_timeout per queue and use 2 * watchdog_timeo instead of
+  2 minutes.
+- Escalate to port reset when multiple TX queues are stalled.
+- Clarify commit message on per-CQ notification vs lost EQ MSI-X.
 
-Metrics and where they come from:
-  client  memtier's own latency output (round trip over loopback).
-          Whole-run p50-p99.99 and max are memtier's standard
-          figures. Promotion-phase ranges are derived: 30 s windows
-          built from the per-second percentiles in memtier's JSON
-          time series (request-weighted mean of each second's value).
-  server  Redis's built-in latency tracking (INFO latencystats) and
-          INFO commandstats for GET. These are standard Redis
-          metrics, but they are cumulative. The benchmark dumps them
-          and runs CONFIG RESETSTAT every 10 s, so each 10 s window
-          has exact percentiles; "worst window" and the whole-run
-          totals are derived from those windows. The figure is GET
-          execution time: a page fault taken while executing GET is
-          included; work outside a command (e.g. task_numa_work on
-          return to user) is not.
-  CPU     redis main thread utime+stime (/proc/PID/task/PID/stat)
-          divided by memtier's request count. Network syscalls
-          included.
+v1: https://lore.kernel.org/all/20261112105752.978446-1-sahilchandna@linux.microsoft.com/
 
-Fault timing comes from a separate run per config with fentry/fexit
-probes on the redis main thread (handle_mm_fault,
-migrate_misplaced_folio, migration_entry_wait, task_numa_work) and on
-promote_misplaced_memcg_folios (kmigrated). One run per config.
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 60 +++++++++++++++++--
+ .../ethernet/microsoft/mana/mana_ethtool.c    |  2 +
+ include/net/mana/mana.h                       |  2 +
+ 3 files changed, 60 insertions(+), 4 deletions(-)
 
-Results, 4K pages
------------------
-Whole 900 s run:
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a..7c08a49ae9f4 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -959,11 +959,37 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
+ 	return err;
+ }
 
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  delivered GET/s             100.0K   99.73K   99.91K   99.91K
-  pages promoted              0        20.07M   20.06M   20.07M
-  GiB in DRAM at 360 s        0        66.5     65.8     66.2
-  client p50 (us)             31       31       31       23
-  client p99 (us)             47       55       47       47
-  client p99.9 (us)           55       79       63       55
-  client p99.99 (us)          71       535      95       79
-  server GET time (s)         142.9    126.4    109.5    110.4
-  server GET mean (us)        1.60     1.42     1.23     1.24
-  server p99.99, worst
-    10 s window (us)          17       366      15       18
-  redis CPU per GET (us)      3.79     3.65     3.43     3.47
-  - last 300 s (us)           3.79     3.22     3.16     3.20
++static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
++{
++	struct mana_port_context *apc = netdev_priv(netdev);
++	bool queue_stalled = false;
++	struct netdev_queue *nq;
++	unsigned int i;
++
++	for (i = 0; i < apc->num_queues; i++) {
++		nq = netdev_get_tx_queue(netdev, i);
++
++		if (!netif_xmit_stopped(nq) ||
++		    !time_after(jiffies, READ_ONCE(nq->trans_start) +
++					 netdev->watchdog_timeo))
++			continue;
++
++		if (queue_stalled)
++			return true;
++
++		queue_stalled = true;
++	}
++
++	return false;
++}
++
+ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ {
+ 	struct mana_port_context *apc = netdev_priv(netdev);
+ 	struct mana_context *ac = apc->ac;
+ 	struct gdma_context *gc = ac->gdma_dev->gdma_context;
++	struct mana_tx_qp *tx_qp;
++	unsigned long last;
 
-Promotion phase (first 300 s, 20-89K hint faults/s). Ranges are over
-30 s windows; client values are the request-weighted mean of
-memtier's per-second percentiles:
+ 	/* Debug knob for bringup/qualification: when set, log the timeout and
+ 	 * skip the reset so the failing state is preserved for telemetry.
+@@ -980,11 +1006,37 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ 	if (test_bit(GC_IN_SERVICE, &gc->flags))
+ 		return;
 
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  client p99.9 (us)           49-55    170-359  58-64    54-59
-  client p99 (us)             47       47-63    47-55    43-53
-  server GET mean (us)        1.60     1.55-2.65 1.30-1.95 1.31-2.06
+-	/* Note: If there are pending queue reset work for this port(apc),
+-	 * subsequent request queued up from here are ignored. This is because
+-	 * we are using the same work instance per port(apc).
++	if (!apc->port_is_up)
++		return;
++
++	tx_qp = apc->tx_qp[txqueue];
++	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
++	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
++
++	/* If more than one queue is stalled or if particular queue has been
++	 * stalled again in less than 2 * timeout, progress to port level
++	 * reset recovery.
++	 */
++	if (mana_tx_multi_queue_stalled(netdev) ||
++	    (last && time_before_eq(jiffies, last +
++	     2 * netdev->watchdog_timeo))) {
++		/* Note: If there are pending queue reset work for this
++		 * port(apc), subsequent request queued up from here are
++		 * ignored. This is because we are using the same work
++		 * instance per port(apc).
++		 */
++		queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
++		return;
++	}
++
++	/* First time timeout, or the previous one was 2 * timeout ago: try
++	 * to recover by polling the TX CQ for completions before escalating to
++	 * a port level reset.
+ 	 */
+-	queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
++	apc->eth_stats.tx_timeout_cqe_poll++;
++	netdev_info(netdev,
++		    "TX timeout on queue %u: polling TX CQ\n", txqueue);
++	napi_schedule(&tx_qp->tx_cq.napi);
+ }
 
-Redis main thread, fault probe runs:
+ static int mana_shaper_set(struct net_shaper_binding *binding,
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
+index 96aabf7a8f08..5de2f2ae3969 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
+@@ -22,6 +22,8 @@ static const struct mana_stats_desc mana_eth_stats[] = {
+ 				       tx_linear_pkt_cnt)},
+ 	{"rx_cqe_unknown_type", offsetof(struct mana_ethtool_stats,
+ 					rx_cqe_unknown_type)},
++	{"tx_timeout_cqe_poll", offsetof(struct mana_ethtool_stats,
++					tx_timeout_cqe_poll)},
+ };
 
-                                       base     async
-                                       NUMAB2   b=64
-  page faults                          20.56M   20.07M
-  time in page faults (s)              42.45    15.71
-    - in migrate_misplaced_folio (s)   30.47    -
-  mean fault (us)                      2.06     0.78
-  faults > 131 us                      10,058   0
-  migration-entry waits                0        26 (1 ms total)
-  task_numa_work time (s)              6.71     4.21
-  kmigrated2 batches / time (s)        -        326,847 / 25.89
+ static const struct mana_stats_desc mana_hc_stats[] = {
+diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+index 84afc4199e87..2e72cfc3ff8a 100644
+--- a/include/net/mana/mana.h
++++ b/include/net/mana/mana.h
+@@ -148,6 +148,7 @@ struct mana_txq {
+ 	bool napi_initialized;
 
-Results, THP
-------------
-Whole 900 s run:
+ 	struct mana_stats_tx stats;
++	unsigned long last_tx_timeout;
+ };
 
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  delivered GET/s             100.0K   100.0K   100.0K   100.0K
-  THP migrated                0        39,370   39,367   39,368
-  client p50 (us)             31       23       23       23
-  client p99 (us)             47       47       47       47
-  client p99.9 (us)           55       159      55       55
-  client p99.99 (us)          71       287      87       87
-  client max (us)             511      911      303      319
-  server GET time (s)         119.6    66.5     61.7     61.7
-  server GET mean (us)        1.34     0.75     0.69     0.69
-  server p99.9, worst
-    10 s window (us)          4        126.5    4        4
-  redis CPU per GET (us)      3.50     3.00     2.95     2.93
-  - last 300 s (us)           3.50     2.93     2.92     2.91
-
-Promotion phase (first 90 s, ~450 PMD hint faults/s, ~230K pages/s):
-
-                              base     base     async    async
-                              NUMAB0   NUMAB2   b=64     b=1
-  client p99 (us)             47       148-165  45-47    46-47
-  client p99.9 (us)           56       256-287  61-62    60-61
-  server p99.9 (us)           4        125-127  3-4      3-4
-
-Redis main thread, fault probe runs:
-
-                                       base     async
-                                       NUMAB2   b=64
-  page faults                          80,089   41,784
-  time in page faults (s)              4.87     0.04
-    - in migrate_misplaced_folio (s)   4.80     -
-  in-fault THP migrations              40,644   0
-  mean in-fault migration (us)         118      -
-  migration-entry waits                0        2
-  kmigrated2 batches / time (s)        -        2,761 / 5.60
-
-Observations
-------------
-1. Promotion helps this workload. Once promoted, GET executes in
-   ~1.2 us instead of 1.60 us (4K) and 0.66 us instead of 1.34 us (THP)
-
-2. With sync promotion the promotion phase raises tail latency, and
-   async-mig removes that. Async-mig keeps all three at NUMAB0 levels
-   (server p99.9 3-4 us, client p99 ~46 us, p99.9 ~61 us).
-
-3. The work moves off the latency-critical thread; at this
-   concurrency it is not reduced. At 4K, redis spends 42.5 s in page
-   faults on base and 15.7 s on async, and kmigrated2 spends 25.9 s.
-   The sum is about the same as base (1.29 us per page in kmigrated
-   vs 1.52 us in the fault). With one faulting thread there is no
-   fault-path contention to remove.
-
-4. b=1 and b=64 perform the same here. Redis is single threaded and
-   touches a page under migration very rarely (26 migration-entry
-   waits in 20M promotions at b=64, 2 with THP). So the larger unmap
-   window of a 64-folio batch costs nothing measurable.
-
-Caveats
--------
-- One run per config. p99.99 and max are single-run values.
-- Probe runs add fentry/fexit cost per fault. Absolute fault times are
-  slightly high on both kernels, and latency figures are from the
-  runs without probes.
-- No memory pressure: node 1 never fills, so demotion, the hot
-  threshold and the promotion rate limit are not exercised.
+ /* skb data and frags dma mappings */
+@@ -452,6 +453,7 @@ struct mana_tx_qp {
+ struct mana_ethtool_stats {
+ 	u64 stop_queue;
+ 	u64 wake_queue;
++	u64 tx_timeout_cqe_poll;
+ 	u64 tx_cqe_err;
+ 	u64 tx_cqe_unknown_type;
+ 	u64 tx_linear_pkt_cnt;
+--
+2.53.0
 
