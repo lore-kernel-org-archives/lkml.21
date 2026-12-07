@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639786;
-	b=uK3Z7TbzgHwN+TmsIhnIWmdFU1Edk0McqIkr9laPr4z0jZGZ7siUhzTSuwrPLArpKOFx
-	 MKfFcW2UJNdVpchNhTkbFTrtGZp2KeSm+ZyKDU2nS1KhBZQdFh5jHB4Y3Q6jVtp2ZmNa0
-	 Zb4R63LWgH4OyOqrLYOKRH9CpoakmRofzNsGIWvz99TfpMTxzCYZ1aLbquWe7j8zT134+
-	 mnpff8gY2HNWtFijuUB4+nxXdTIF7X14wFzeY3KvRKlf3SCl0qrBp7zIG2WIoHyTSt1zW
-	 Yxq3AeJnB3s6vvL5VIiakWItsWU/Ahh56m0iLN8AuhhZJAo7zugXJCEF5X9HpkruhbA==
+	t=1796639880;
+	b=e5v3LCbzVDoGQTVyXwJXU2FyRZ6fpVF7j3fmPTFtOcQ+l9px+TS8Dz9j785TpgDEqdUM
+	 VyIJkmMhpBeXIDASz+Pwsk2c1OoKjE0SuPfR8OpfpaSnqq3MuTQ7LToCOyoS66Xq5Gddm
+	 C7vKmXV8GXlSMSI+jcMqNkcR2UIiqquQNFC+lloXlA+muK/ncn/spE3wuVFOwMHXrZRlc
+	 Z0fdeiOySmh2HA1dk43vYhfU8LcRpwxeY1Wujx3Del4C9vcxI+2IiXJPw6GuTQy/mqy+e
+	 xHc6Qor7k7eVcK/N4l837i74X17Fd18ELGxRCl3hN3P4BBQgVZolXMGK/Tnt6XBgpOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639786;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:To:Subject:CC:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=EWF31UNewNgJEgpwmnUzQsYqIOLcIxZzXXsiOiVqfws=;
-	b=AEpgtKfl3f1OeHgQZSgwBETZJqQZM2sFbwJcNhQUMU6H61CQ1HAUAB2zoHHVfTiwAZXT
-	 UIto6OHSu2ZB4dhQZRKzfHk1fCBrk2O1MqdPvhXW6sKtS33WrcerhtVtAw/YTo3VQz8jU
-	 sMt5oAWv9Z6OUu6nWVLb94spCQONB8hWwacKjI+B9Qq1LkTXNE1Tv6Ke5kWB+qKLuy40/
-	 Dvr4z0PyxlECejVF8/JESgXsHN35iY3f9ULJ/ehDD3ImrzDdt0HC3Je9rElExkhafHXgP
-	 GyyRg6WKPLUxdwQ6Heg9IMv7+ftLrP4tN6m1zvg6oMu58Rz5v4PAGxuj0hZ5PaEZ02w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639880;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GnR9RoxonUczvip9V5V2SKVVKmWFQ1RweCAZ06gbAms=;
+	b=oxUMVMRcTJBvc2CWyobHPCQnxMh1j+2DFv9FWufHRKloi1qmyB9tAoJG3xk57kXg2siN
+	 CqLWw3xZpxT/BVfJnRaonT7LMWdYm9K4ioHQI1qZZSIqSZIK9QO40xhnZpUZW3LWg7A4U
+	 ST+n9Uws9aSLYNEUyq2ASKklTwNOxylT0trbf8EK2DQuJq4CyadgKnEAyhG66WC58OSID
+	 foMdUzIMH+QsvyocyiJGi5+jAK7OeMXxUywM+Ff7Q8E7EGvAuNkojenSqU8Vq4ueEFC/V
+	 4ojOwepdg6O+O3hvqilxGA51XNgN7ZpCwwU8Oz7HCP9lVOkWcinYotFusR5fs42oAHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0TGRXeBJ;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gjpqLoO/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4BE606A326;
-	Mon,  7 Dec 2026 10:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4BE606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E5A606A321;
+	Mon,  7 Dec 2026 10:38:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0TGRXeBJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796639786; x=1828175786;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   to:subject:cc:from:references:in-reply-to;
-  bh=OrFZu6RVughQLNWKMLvVHUOk6B4nvCWdmOfroz4Meu4=;
-  b=0TGRXeBJRhHDakqXM3KzX+kupKAnPqQDqCR7nTCt+h7JmkoP4isOSUvN
-   9elIkivr8Ou45mxXe/Hy3jSR3YpRMRsC4Lns6OQlgv/AkB9NWcW7Trvqo
-   FGN2P/qYTkiGSzfFkKhL8BG8OIkkBSW2ek8zuARGiOdRx0SA67tuFqeQC
-   l3awRYYFsdTBrGEfxXnleCjp8kKZ8E5fyYhf+zhqXNUToJHfvGSLkWfRa
-   UWeSG/vNg/U2VSINPcwOVQIA4W5N5rE3+sPruJSnyhnBzjuxcSYyJqB64
-   IZJudV3V5FADXsPL0ifc5eYB3lYKHTqs6KGHyRT9uNK2KqmQYR0ZiIU8D
-   w==;
-X-CSE-ConnectionGUID: 1wD3Aj4vTw+jhOrpAwtOyA==
-X-CSE-MsgGUID: YQytC4xsRAWW1pe2WFmefA==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="67553680"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:36:25 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 7 Dec 2026 03:36:24 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 7 Dec 2026 03:36:24 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjpqLoO/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5EC1F0093B;
+	Mon,  7 Dec 2026 10:37:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796639880;
+	bh=GnR9RoxonUczvip9V5V2SKVVKmWFQ1RweCAZ06gbAms=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gjpqLoO/tvvMesQIMldPfCrx15fN5LvEDccnZ3UylooimZqFomxrpCIErNsEV6LeL
+	 i/2RR/0kyzMUJ0VWBFBf1vuNXc3gZ4GAbdzeM6FWWvnBgTDMoVtB1MjKa+RbrFNSCi
+	 ely2V5iDwhwqlrqwFNNojdhKnTqrXbDpA3WCv3DXFLA7+t+QNx7zh3d/yv4wnR+GW7
+	 PIVwaYbWdzC5ot1s0BWeasH1WWiwrVCwCUe2ZjHVfn3RU9dt8VyjJkXFazd4ABwYmF
+	 iirOhbaDWfQ11R5fQD0UU6kvi16h5w1rMhWfpiAyLRFyjPdJPs3UYUWexfKElphQtM
+	 v12D3C31QRASg==
+Date: Mon, 7 Dec 2026 10:37:56 +0000
+From: Lee Jones <lee@kernel.org>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Anton Vorontsov <cbou@mail.ru>, Ian Molton <spyro@f2s.com>,
+	Rhyland Klein <rklein@nvidia.com>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 06/10] power: supply: core: Pack supplied_from densely
+ and bound writes
+Message-ID: <20261207103756.GE12361@kernel.org>
+References: <20261203161316.319090-1-lee@kernel.org>
+ <20261203161316.319090-7-lee@kernel.org>
+ <axTVfs1IignOsho9@venus>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,51 +60,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 7 Dec 2026 11:36:22 +0100
-Message-ID: <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>, Colin Foster
-	<colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
-	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
- Cochran" <richardcochran@gmail.com>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x
- switch family
-CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com> <2863005.mvXUDI8C0e@steina-w>
-In-Reply-To: <2863005.mvXUDI8C0e@steina-w>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axTVfs1IignOsho9@venus>
 
-Hi Alexander,
+On Sun, 06 Dec 2026, Sebastian Reichel wrote:
 
-On Mon Dec 7, 2026 at 8:37 AM CET, Alexander Stein wrote:
+> Hi,
+> 
+> On Thu, Dec 03, 2026 at 04:12:27PM +0000, Lee Jones wrote:
+> > __power_supply_populate_supplied_from() stores matched supplier names at
+> > the sparse firmware reference index (i - 1) while independently
+> > incrementing psy->num_supplies.  If an earlier referenced supply
+> > unregisters concurrently, psy->supplied_from[0] remains NULL while
+> > psy->num_supplies is non-zero, causing __power_supply_is_supplied_by()
+> > to dereference NULL in strcmp().  Furthermore, multiple supplies sharing
+> > the same fwnode can increment num_supplies past the allocated array.
+> > 
+> > Pass the allocated slot count to power_supply_populate_supplied_from(),
+> > pack entries densely at psy->supplied_from[psy->num_supplies++], and
+> > stop before exceeding the allocation.
+> > 
+> > Fixes: f6e0b081fb30 ("power_supply: Populate supplied_from hierarchy from the device tree")
+> > Closes: https://sashiko.dev/#/bug/linux-a0295e92-ec18-42a6-9e66-60792792613b
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> 
+> This one conflicts with the following patch:
+> 
+> https://patch.msgid.link/20261126-psy-core-supplier-fixes-v1-1-33de6aa53cd8@linaro.org
 
-[...]
+Thanks.  I'll look into it.
 
->> +  reg:
->> +    maxItems: 1
->> +
->> +  "#address-cells":
->> +    const: 1
->> +
->> +  "#size-cells":
->> +    const: 1
->
-> These switches have a nRESET pin. Should a 'reset-gpios' property added h=
-ere as well?
-
-The chips do have an nRESET pin. On the boards I have, nRESET is driven
-by a reset supervisor on the board reset line, so I cannot test driving
-it from a host GPIO.
-
-I can add an optional reset-gpios, even without driver support. Support
-in the driver can follow when tested, so the delay after releasing
-nRESET before the first SPI access is verified.
-
-Thanks,
-Emil
+-- 
+Lee Jones
