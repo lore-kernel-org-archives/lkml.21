@@ -1,78 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796658415;
-	b=ryiS7mnPXVuerbnK+cg5XAjwsWTPE+nCM9/Vc6DzE5fgerl4i9Bn3a8Tj3gVEF0R+gXI
-	 3K6pPa9mDh8a9ReKvbdLuc4Q5LU7XOBOJN097xGj3v0bXCipQyXTT0Mf4RqAT/QYotMKO
-	 la0BvfeTBRT4mXUFV4wADbZWYXHOup8fJuUkHydq3PqRrilRQ0GpfSf1sjzWza+aNO6jM
-	 vTbseNSu/JHRWhM/bZ8jiaY+Ye0HCz5bDygMZ5GrcfX0Tfk1Kk9NtRhiB4JdJxF5xvi4p
-	 AeF/KpHfhHbR9zZpUK1+Bt3VQKBtGk5NdBV/m5gfYPXo/DAz9OZ0e4dZlUwfTY5kfyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658415;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
-	b=ITcZ3gjNQ7/m3vI9xVMLOmbae4k++nGzLqyO8ptvajfP3+XYtCZe/7VvmdoTcxgqJlND
-	 pg5vrAi3j331AeiA7TLjNMU2J0UdOn7UH26uUVpVbn7KxyXBpwPCmXHK0vLpZ0Skstfpz
-	 y2GRO4uGSgPHQ7QRXgiKNog/et17t3ATmQTAuyUNddrF4/+qO/YTNfBw/vIWSnh0ODfMi
-	 o39uUrNdrNTzE/heug6QTpa9PjfjSex9NvIQ9oCEBASqVRjUo6kwwzQMjA/uTfpX3YvAE
-	 NcZU3z9OGLh9YBiDe0qGva+A5lTeNpXL19RAu5ZDaUjwAWE75uGs8F7sER/kL/b/z/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3dD9jxs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEAA606A31D;
-	Mon,  7 Dec 2026 15:46:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3dD9jxs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796658415;
-	b=bXv5ySRg/LpSKhq5l3WJLgLcxFX39OlgoF3J05ZkDV1LdcL+TxeZFq0SaXXahIgzGGOS
-	 KWJoCvezAsxLm8Sm7wzx7EujydvwBCgq9D8rxQFcfdCfH87CZI6YAW4x2zeHW36hiFsTl
-	 osFC9VztiN1MxFNgHkymK7YAU1icpqZUOx7u5HJc+29/4XrFXieK0XShLO2g6jF0hHUKl
-	 DnDerGaq6Hw2D3zgNYFxNap10JH83pobGW9LETxMHKGSVXvD7fy4jep1JiKBMHNWTPNr6
-	 RRQFhLHfhfm/WxHbAZTzF1RDWTGw/3A2Ma2EILzZQr3KPOB1m+k5j3pfRN/ZxLMdqbA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796658415;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
-	b=iSMMmXFkLZO/ndhZM8d9eHWXzaG9rzUQpFCpLyG/1NuuoQifejFznZZ/UnnH6zlfNTJK
-	 LCRvlDNCeIlJ/OGQrVIXBVZGcH2Zv6V0boFcN/zyjM+TDSQU5UcQ/Im13pydazzWjLobd
-	 58R5X1VA0U4Q9ZhxLtyfavetBC50sBsZvf0F8KsvHRlpLhHKdQAHxL73OddUdelX1ePS7
-	 uq81z+Um8iI631p5h0L8RuQQuS1q10Jwg12XiYk5UETfvi1bd59jPRFwaWCVovtcI7m7Z
-	 7Gc4v1rYDghHxlsbXrZ8Bzy0l1GOkChFgmUqXhJY7ao5zYypLB9tzQBC3nYYRrmYibg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796658438;
+	b=VwXpRVUvVWBvfLdorsNafojHwNNHAWcbu7IPHN/G3Uj6l8N9pTciw38LWsSSQUHnyGEd
+	 gAkOrUwrbnntXlAUa4vRPKgprJCSKD8vukNPocmC+xoqOctctrj8ywvsJBqIKF8k4yyHU
+	 sWUPcOXkp5HdRgQ26yqdc5dOGjsu3Gwf4TyBperjrfnOs6z+UKEbahLjLiyv7HkYSdtjA
+	 XBpqUgvNx7lgfokEYmg9t1n6DvJE3zYP1jNyv7yaGpwZkx1uBSfvIpaLakTMTznzfmeH7
+	 szlGl1BqxXtt6Zs2YBWWS6h6Nn8XlHpId1w8cj9UPSsu8Gv9TTj4AtaGjsh058+NQEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
+	b=oaUDjjSAe7dpUis2hu+zN9EesgMn8NdSBNXB2gAOE7TjPdBV6cTEIbzZ2vvtnJx27L8X
+	 O6zvqrNZpSG01hRdgn1TxEUgshaXANvIATBI7whoKwR94FbBDMm2ZN5iluYA9De/6xIym
+	 /hktatKSjk5q0SG9ZiLgt975hP4bpuu4LHtIfgu32bK0Kez7wGbGABu5kPzyhNc+Otegn
+	 Sa9uQEn0nv1ySFsUMBA61IP/42tu/eGhAL1FiyO4Z7TLlRUDLJgwq+AgXaRc0xW1f88Eu
+	 oObmAXVYBZtEvY94a3W4ocvZfnirCWMUD8zPvJKMxvqcDugZA5hOgQldffMyYKU8g5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=rEVmE4pQ;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8780A1F00A07;
-	Mon,  7 Dec 2026 15:46:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658415;
-	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=U3dD9jxsKLxC3aeg/ooDy2zZwPKucEKJv/K/fCvxTbwBZnGyB+8zRIXwq3d7UPLyY
-	 0xtuHmSIEwnWXX4EPp+AmJy3pi+oQmNyVoUnQV+pC62Ol3QmlqZuobapEcjem9mQh2
-	 UmK/BCmjtI3onAlEiJNLQLMRjt3J+bFNO4qde/neKxese1uMkKGfPHm6BxZnDVx2iP
-	 zt9fiDSmh8AjydiknrDzG95e2SbEKLZ8k1XWl0qh84sXL6q6kQxgBcEBkJOi5D73dE
-	 zAFGUNxEL5pB1Hig/+syZExoX/FhcltL8kGDHJ17qBXrvhViarkAGOCJhNbPRuh4wr
-	 f6FJJMxQXJBkg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DBDBF50DBA;
-	Mon,  7 Dec 2026 15:46:53 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 15:46:53 +0000
-Subject: [PATCH] i2c: sh_mobile: Disable runtime PM on probe failure
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DC2606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DC2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=rEVmE4pQ
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so31811735e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:47:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796658435; x=1797263235; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
+        b=rEVmE4pQjTyjwO0PX869eS5X6sQMvKWJLuGtQ6uOsLpuzUn/hptwoSaGaCT+TNdn3G
+         e2FIfLV5/bzrjq90lKpEq3sAaLVXI+JVYW4E+RFPsj+pEX/UoKNIEbBpIJDJuokPm+D4
+         MM81C+80SqJbRBP850x2yaFL9eiDwfT4+oY4ov9E0JuaWu4hgf5dMIagZtuDaUIvgIvZ
+         5b9mCJy1pJhmmYuZ9feFhrhiuFN19YvxRGXmebrrb2axTlLplZ2sUxrXeFvvGoWH7Z3Z
+         kNJrvQ7Mh+544F+1E0+j5fkbczkXZRgjcLO6L5dYC0bO5rEADBO6xzmrmxTApex9HbiC
+         q5vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796658435; x=1797263235;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tkzb6jhc054yOb4dtExpC/bZKQ4z6FFDWFFHSAg3h0s=;
+        b=gWAQd/577p8yfMtlzt/vUWH10Yl1WkKGvW/+2dJQ6Fo9Y75RtdpAWKpLatpFm9sy8l
+         S5qns338e8TahOr5BB/EV01UXZLzNvfIPb8ca8gIbCCvbiQEdgHbIjEiB0vEkZ+ndt7h
+         nJYlmLMuWj9ahfqToIgK9rOU2BdxvJGyVEYML5b5dHP3ciQIuOlFzXWIyKQaMPdMb4wV
+         PXxP8hZZydaKyy+BjQp3x81s4pRgPKpOdzrg/+wSdPyrrA6NvZ//03bhzn13LfTN12o8
+         xhi9NSkDUeu2BvPSTjShLMTsa5VGmozd2zEf01aunjdTLqHCauc8eqO9ADQLW0BULmEK
+         +lzA==
+X-Forwarded-Encrypted: i=1; AL+hErGKWS4aJo/vv5kH96yCrbw4g48WOekoRXQumsLQ9JbDKE5mnbKvVum48oR1otqIdxN/cFuQ+Yw/2xz7ZLQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cYwhT4WGab9ntPnxlviIJDmv14efjOpagNExJuNclT5jOli9z
+	GKnu2c9SSDaExYONYESN7TsXcJSQpZejs0vH4O1HsfifyncGepkODeHBI862Z99iKKE=
+X-Gm-Gg: AZFdTZfRwCtedapFQSYR+NDZhIiADr4Mk17oK7kCrOrWiY2RfvSAPx7uWkDur28Pu1g
+	KYfEKsDJXirSGSt+g4XdZBB3Q7DFr4y9ASenB0LkGOA917srIsWxR8qVe3xTQjTVNOuEl/ff0YI
+	DpF7bswWoiFjm9FzbESRAN/ZdWgGJdVEjVoozAFxG6HiUwsxUZwov006ZSQa7s2VWPSNp8pFyJE
+	19a+E1cx/TUJIUEIVd8fGtGO3YjzoeDkA0I1JoFGCUpgi9xBbdlmZPgJncYudp4BP9rJ6J/NRgp
+	ucEJuwnVpDXSRFDl31ykL09b4pwfV5E552v6awHlQ9ikMuyGzqZ9AmFV4EWc49SJxGqv99qqNAe
+	DRtKZWucWZ2bpImJSuh2LOwRGKaSaX6suRSzY6eoSyCwsHm3vIIAGhJQOqXND8JFRELYlFEPJX5
+	3tM+U+ZvGmlinvVEaBUOYVL7pgnOyfbY9rWkWnOVObWCV2lyxHboUxnjECDBOtal93yZDSURpgz
+	r/qJCn233crHjA4AgHDsPCFpYBSIebXDsgJ023gQxOwH8agn9fS2lYRQIQOY0icFou/19XG6uYy
+	A/kF/jJSxyqAwZeI5mH3WMeIj/t5nZNcsIRH
+X-Received: by 2002:a05:600c:3544:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bbeb8bf40bmr222652735e9.6.1796658435586;
+        Mon, 07 Dec 2026 07:47:15 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17c68f0sm141516405e9.3.2026.12.07.07.47.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:47:15 -0800 (PST)
+Date: Mon, 7 Dec 2026 16:47:10 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axbOhaGYLd6J3q6o@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axKOsolwxcVp0oxE@FV6GYCPJ69>
+ <axL5AoaIN8KYeaT8@intel.com>
+ <axa5KNdTgiGop9RV@FV6GYCPJ69>
+ <20261207135522.GA4186851@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,77 +115,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-sh-mobile-i2c-v1-1-3095369181f3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAOzUFmsC/yXMyw5AMBCF4VeRWWvSVqJ4FbHQGoy4pYNIxLsrl
- l9Ozn8BoydkKKILPB7EtMwBKo7A9fXcoaAmGLTUqdLSCO7FtFgaw6CdUCZPGpNJxNxA+KweWzq
- /Xln95t0O6LY3Avf9AE1RQ/RxAAAA
-X-Change-ID: 20261207-sh-mobile-i2c-1793d780ee97
-To: wsa+renesas@sang-engineering.com, andi.shyti@kernel.org
-Cc: linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796658412; l=1609;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=MM4L9/0TkmYf/Fy6a9LuhRbwyMxV6S/qwjsVgKzCrzQ=;
- b=8lOv4K+ClsBq1/97b0QKyOoME59BgJsJYOlPBadUM2Hi5J5qjdX6e9JC7HgwEuL1h5OT7GGm5
- Y6Bu+mMxdNdB7U8wdITwYbFNjAMxw83ZBzPRzieFt26Md+u45CTrLMY
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207135522.GA4186851@nvidia.com>
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Mon, Dec 07, 2026 at 02:55:22PM +0100, jgg@nvidia.com wrote:
+>On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
+>> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
+>> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
+>> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> >> 
+>> >> [..]
+>> >> 
+>> >> >>> >The comment should be improved to define what consitutes a 'format'. I
+>> >> >>> >was advocating that the format should define enough to check the
+>> >> >>> >signature and the challenge universally.
+>> >> >>> >
+>> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>> >> >>> >
+>> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>> >> >>> >challenge and uses the CWT packaging which defines how the signature
+>> >> >>> >is placed.
+>> >> >>> >
+>> >> >>> >I think ARM uses this format too, IDK what AMD uses.
+>> >> >>> >
+>> >> >>> >The EAT itself should have information inside that describes the
+>> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>> >> >>> 
+>> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
+>> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
+>> >> >>
+>> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
+>> >> >>supposed to be self describing so userspace should be able to
+>> >> >>understand what it is after looking inside it.
+>> >> >
+>> >> >Okay.
+>> >> 
+>> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
+>> >> find this anywhere. Could someone from Intel jump in and point me to
+>> >> where this is claimed? Peter?
+>> >
+>> >Hi Jiri,
+>> >
+>> >The public documentation is not out yet. Intel should publish something
+>> >in the near future. The DICE-based quotes will be in the CWT EAT format,
+>> >but I think the exact details are still in the works.
+>> 
+>> Okay, thanks for confirmation. I will make this a generic cwt-eat format
+>> then.
+>
+>But just to be really clear, use of the cwt-eat format would require
+>that the eat be self-describing, ideally in a consistent way.
+>
+>IIRC there is a standard locator in the EAT that you should be using.
+>
+>I'd really be happy to see drivers come with dumps of what are in
+>their tokens before we allow them to use these generic
+>interfaces. Just so we know it is being done properly. Maybe that is
+>too much of a dream..
 
-sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
-setup and before i2c_add_numbered_adapter(). Both can fail, for example
-the setup returns -EINVAL when the timing can't be met. These error paths
-return without pm_runtime_disable(). This leaves runtime PM enabled
-after the failed probe. If the device is probed again,
-pm_runtime_enable() warns that it is unbalanced.
+Okay, I'm starting to be a bit clueless about how exactly to lay this
+out. I used AI to decode the CCA and TDX DICE samples. Here are the
+layouts at the same level of detail:
 
-Call pm_runtime_disable() on both error paths, as remove() does.
+Arm CCA, delegated mode [1][2]:
 
-Found with a static analysis tool and checked by hand.
+    CBOR tag 907: CCA evidence collection
+      map key 44234: Platform evidence
+        [263, byte string containing CBOR]
+          CBOR tag 18: COSE_Sign1
+            headers, Platform claims (including eat_profile), signature
+      map key 44241: Realm evidence
+        [263, byte string containing CBOR]
+          CBOR tag 18: COSE_Sign1
+            headers, Realm claims (including eat_profile), signature
 
-Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested on arm64 (W=1). I don't have the hardware.
----
- drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+44234 and 44241 are map keys, not CBOR tags. 263 is the content-format
+number for application/eat+cwt. Both members are CWT EATs, even though
+neither has the optional CWT tag 61 [3]. The Platform token binds the
+Realm signing key, so the verifier needs both. In CCA direct mode,
+the Realm member is a bound claims set, not a second signed token.
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce..c34c969c2fee 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -911,8 +911,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	}
- 
- 	pm_runtime_put_sync(&dev->dev);
--	if (ret)
-+	if (ret) {
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
-+	}
- 
- 	/* Init DMA */
- 	sg_init_table(&pd->sg, 1);
-@@ -939,6 +941,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	ret = i2c_add_numbered_adapter(adap);
- 	if (ret < 0) {
- 		sh_mobile_i2c_release_dma(pd);
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
- 	}
- 
+Intel TDX, DICE [4][5]:
 
+    CBOR tag 61: CWT
+      CBOR tag 18: COSE_Sign1
+        protected header: signing algorithm
+        unprotected header: X.509 certificate bag (x5bag, label 32)
+        signed claims: eat_profile, REPORTDATA, measurements
+        signature
 
+This is one CWT EAT. The nine certificates in the sample are carried
+in its header; they are not additional EATs. The sample carries the
+challenge binding in REPORTDATA (claim -212), not eat_nonce (10).
 
+Intel TDX, legacy DCAP [6]:
 
+    Intel binary Quote (no CBOR tags)
+      versioned header
+      TD measurements and REPORTDATA
+      quote signature and certification data
+
+The distinction is at the outermost level: CCA returns a collection
+containing CWT EATs, TDX DICE returns a single CWT EAT, and legacy
+TDX returns a binary Quote. So each needs to be treated differently.
+
+Any ideas?
+
+[1] Arm CCA token draft, top-level wrapper:
+https://datatracker.ietf.org/doc/html/draft-ffm-rats-cca-token-05#section-4.1
+
+[2] CCA sample:
+https://github.com/TrustedFirmware-M/tf-m-tools/blob/2508bc0da2e6e71ffc44700185743a3b7bf8d439/iat-verifier/tests/data/cca_example_token.cbor
+
+[3] RFC 8392, optional CWT tag:
+https://www.rfc-editor.org/rfc/rfc8392.html#section-6
+
+[4] TDX DICE sample:
+https://github.com/google/go-tdx-guest/blob/e38a164ba10ea0d4f8ec5411e121fca73c8c47e7/testing/testdata/quote_sample_dice.dat
+
+[5] Intel TDX Module Extension for Quoting, Table 3.8:
+https://cdrdv2-public.intel.com/874303/Intel-TDX-Module-Extension-for-Quoting-Service-874303-0001-26022026.pdf#page=19
+
+[6] Intel TDX DCAP Quote format:
+https://download.01.org/intel-sgx/latest/dcap-latest/linux/docs/Intel_TDX_DCAP_Quoting_Library_API.pdf#page=39
