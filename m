@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673589;
-	b=JSQJ/1g9t8p8r5H4YKaoQC7Yr1zCfSMbEEl50S5+b7eGI8RQfXVM2NH2JrAhtcrUGxrH
-	 XoRL1u1LktN3nKQts6DGjDYI3QdpzfQcIAa9sGklobZzQ4jh5H/qkGfA7Fv8EiqpM2iFU
-	 R86lWsax8DZkjzvbLTbgzMkOYjuSMkuC/YJs9OtYCfnLGq0pvD3+CrNYwm9j/EKqHx/p8
-	 a5Nw+oRhXugPAuMK1DUDNnfFo+CV+LFm97RO0qxAzfMJINH0eksU7FXCvWhG66iA7//2r
-	 7gJyJiGXL+mgZef8lgYzC/GB+njoqHoGI/IbhfIstaRhlRvmUx/B10i3yrOJjFtgpQA==
+	t=1796673600;
+	b=Of7yxX1fv4X+lQ4Mzv2xSNYaTN5mqtZGCOVmTW7WUFT61bIzVCSIp9bAwzUehj1WFZqw
+	 5vgxJdF9VfHRGGwErvZZrBgmZ3qvAlLIMXBhItIn8CTJHz5PDMXWJFGz/13n/TT1TRWfi
+	 RFxp0/rDVPD8Cc0NgaxvERtbq84+6r1U2hyZg+bn4iDQoDI9+4JYp+OVSblaFEuXPfO8h
+	 rKGbQWzEYuuIOG5Fv/hbGcmS3UG0YBiG3rfy8kks0IvBlaTp0vHd2tvt9Ru25+m7b17iC
+	 zAkf/eY8RWWwEI5dX+yu4qi0IRjvi+M4txUuianuW0LccGJBxgcGRjtYJDx9qE6R4Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673589;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R5Xr9LF0xklQhQ4vFxvmObo4Uw69sCGDuvuBLaFK9zw=;
-	b=hYciinm2VzQkylBfVmTuEhqn3IIF5Lxg61T5wekeTYrRrgzemzF+BNZ7pBauBCQOtIkB
-	 6ueL1M9fXFh1cJCTJOQocWrEVLq6G55A3X5OVdiRkhCawVVxyzK701QVCRn4WgDSrYWTR
-	 N+Q9rap03DPgwV/f8SYrS+fO2Phrz5sey0EycvOkGsvjG8ggsHQ69fcr5VuTPlf3JDyXG
-	 BgNM/EjUEFRoN2yd+AwZ/WibgxX2IHp8xkCOGw/9WeHzUhrik8oeKKSW9NOuS9dQqQNSc
-	 VPIoNJDn6/yrA829YWmhVsdmL9HtpxUuwbfcKpFD9N7q6FsQq8FZSRVupiQbOdk40Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673600;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bB5G+wmZ2g6T6v4Jxv062+feP+hcbBE9CfGzx9ynjvA=;
+	b=CR/K1IU4Kyov/gLGs+0FQOA/J2NDZt5Vtju9cJJDLfzS9N3WiJr6jFfREhg65zLgIs6k
+	 ZopioZXvXu1B4+Rbx4kdjv+9QtV1XxyLDhRAFarmlRb+5EK8M3+bSTMe6Z5/RM22wttj3
+	 NjPb0fzAPBHRIouXTK5oQGJAGdn+JcC7TwA0K/pUjubZgqeBIqT+aBLIxj2U6FSpTS+nm
+	 3gulHiPqBFBisH0GOFwtVpEjBJDCaiWj5N7I8hOJij6qZH1LtHg0+nV6HGfrmDj9o5Qc2
+	 mn+sMrTnOGNTNaNnlUVwTr0SQwb2meHfyFGkKqPGT+Xx7VwAb9JH68nVlmm4Nav5OKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=A1gaUCPQ;
-	arc=none smtp.remote-ip=109.224.244.121
-Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCRGFI5s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C86606A31C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C86606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E757E606A31C;
+	Mon,  7 Dec 2026 19:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=A1gaUCPQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796673586; x=1796932786;
-	bh=R5Xr9LF0xklQhQ4vFxvmObo4Uw69sCGDuvuBLaFK9zw=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=A1gaUCPQ5LdmVwL0U0lSDyAw8F7gvMg5SxdA2CjOWq/oKpkEQC0I5ggTB8CDE4wrC
-	 GCxa7m8quMFs9HXbarEW82xHdk1lglAUKGJ7de3bndvnULOok6MUEBLE7QB8Dj2ovA
-	 TKdeRu8H5/nEpclyHRd2pvb9ZR03VuRd0mshzKyj3l1zfSNxUGpw4R6YjvV01bOxX/
-	 SEY9NDm0+7RJwiHkaEnnUQipWDfx6NN6wpmej3p0m+Q59EHv9wfQwcX3H2MT2mvdRb
-	 HY1QXg0I60uq3O4EcvNSCyZLH0uH890+8S5FVItNZh8N2dPJbOvTc68kVLFLodNRHH
-	 z8I/XTE6z3BHg==
-Date: Mon, 07 Dec 2026 19:59:40 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
-Message-ID: <20261207195918.993511-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 93904ddb9039f3aafb0556a1d75e0210bb6d62db
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCRGFI5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C0D1F00A11;
+	Mon,  7 Dec 2026 19:59:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673599;
+	bh=bB5G+wmZ2g6T6v4Jxv062+feP+hcbBE9CfGzx9ynjvA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fCRGFI5scUtgUFQ6OM4snFtS4lrYiJwFHui23nim5SVI/k15EZYPsZQos0T/onw5t
+	 w7+CytfTHsibs237OwwJVC9RAHelzzXUtY+fe+02qaHyhnShepUffV2YfrR2D3cP3T
+	 1TnowSIz8IbqJej/cDt8rVJHExAtBw6ErlpYiEeUCc514xc6IYLIy+0nsoH6+NZkS1
+	 LgGjgAg4UeT6Be6QU/s4Q1j7pyX7IZiTHDX22gAt/8jbJL444s9V8LXZBZHQHXcRQt
+	 GwdMJNSEv8PAPy7PYakK0aVnf53mKTJaGR8z+G/J4gMrd4W9Xowu7QY+1rakBkg8Ep
+	 jz5a4++B61H+g==
+Date: Mon, 7 Dec 2026 19:59:57 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Gu Bowen <gubowen5@huawei.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>,
+	Ignat Korchagin <ignat@linux.win>, linux-crypto@vger.kernel.org,
+	keyrings@vger.kernel.org, Stefan Berger <stefanb@linux.ibm.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Tianjia Zhang <tianjia.zhang@linux.alibaba.com>,
+	linux-kernel@vger.kernel.org, Lu Jialin <lujialin4@huawei.com>
+Subject: Re: [PATCH RFC 0/3] Resurrect SM2 on the crypto_sig API
+Message-ID: <20261207195957.GB1010416@google.com>
+References: <20261207085825.2864756-1-gubowen5@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,12 +65,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207085825.2864756-1-gubowen5@huawei.com>
 
-Please disregard this patch. Already fixed by commit 84e9490f10e8
-("crypto: drbg - Don't use uninitialized stack data"). Sorry for the
-noise.
+On Mon, Dec 07, 2026 at 04:58:21PM +0800, Gu Bowen wrote:
+> this series resurrects SM2
 
-Ryan
+With everyone else currently rushing to migrate away from 256-bit
+elliptic curve cryptography due to the upcoming cryptanalytic results,
+this is an awkward time to be adding a new 256-bit elliptic curve
+algorithm!  It seems that SM2 is likely to be affected just like the
+others.
 
+That's in addition to the usual issues with adding redundant
+country-specific algorithms.  Implementing ECC algorithms correctly is
+notoriously very difficult (and indeed, this patchset seems to have a
+lot of bugs).  It's a huge burden on the kernel community to have to
+maintain this stuff.
+
+So my vote is a strong no.
+
+- Eric
