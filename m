@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669108;
-	b=JqntmRaW0GHJ1QDXYQlTEcFu0ZFw4MpYt7puE8A/6Rs+dLbCb05zPxbOnqahgrPdz7Iv
-	 LPb4oef8kwWJrAvgXJN59t8vX6FiAfUBqZID3CipYVUeHClDJMRvGcpXPR7FsISLxzvA3
-	 0hyKTmm1edqpYT8Ino1X05C068a0yFxJCzrNO8/F0yydFGKuie/RU5/41T5PjLnvrN0jp
-	 UyZ2p8gZy8FngS/2EZ+UxDW8K/QvHhKYwH3RpIKzduO5xpvxheAx1CBrmGh3H6Q88Ku5F
-	 VsTLSsjUgsfwGTBwvUkA5xPeLgO2KuhAADsDZD7M2w1vK3InoO2eQp998dfTJ2rp5wA==
+	t=1796669117;
+	b=pT9vUxwxRkz5FDuj2cpZqzEeM/lELWdCSW24LXVzqEIgWMHrDbj9OYm8OoG6/v3wDvo6
+	 r80AJgLcHqwNKsWq+ouFAbUbj5Uz7uQB9XfS1Q+u8rdLmN++bupa9NG2w+/GY42a0TtgT
+	 EPNOUMuiH35Dsux2eiJWJsCWrHn+w8Twozo6bMOGxz52u6u6Cwt8+owxTFOb3YJXYxiPR
+	 dphIH6KEkP0YYXKAGUMVHuUstDWV1BJ5oada3aYRM27vt4j7AWayVnAHwN49bYfNv2so4
+	 62k6CDm6zXkiZgkbRf/sGaFqAq4JOPpigBBcl4+foZklnsDFwaUFjoWh45PhH8x9IrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669108;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
-	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
-	 References;
-	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
-	b=P0EQfdIBdhbWvtos41p06eioLw7zmuO21yKHwpwZ4KiYcLkFaoVdoEPbxlbn/221TUY0
-	 IGDd+dYgrvkuunkm9VQQeU2Z74aRdulGi478xYIl7571n2fBgzG1gGGrABzLopXc2OsTU
-	 s4fdYR8qeViTL1Gy/+yzgPUdWuSBTPhfX2XoZihFZzHjmXQt/F24Yn7s5Z7adzHAHPdQK
-	 7KRuRkjzvm9O3daqDpETaOfRvi2NPp3K6Jwv5WpN3LIW+b7U1uqp07xq6tF7TxsJQ4e4x
-	 pSC5VPL7HrmYxbCNCuBopzfTu8Lz/qfuVIJzffN2oTsk0P16SH/YR3OK+OVN5DRj3yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669117;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=NAyl4W1YOxtYPWBqcTPJEDb0uLrEr5TSG48TVoRZqmQ=;
+	b=DmKBQNq5VY5C6F8N9q0bbIKFsb4nuNbPHIDrYKZcKsqAJKrIR3EeczLppdUVj/n+r1gd
+	 agKIOC2mGHyI9RY+8z4njBuQKTvrcs5Nyhri1sWK8Bms5v/8Yc4XONhQR3bRaOMkhcr9P
+	 phZNoSgAJJlNVJU0XsifqpEazyaO3fbHxKs4YYpHzD4xfKuaTgRzfe6gWrBBSEjurT0yz
+	 3tSzKx6+aVj7+A3UPiDEv+pebFzCZVoq16dWaBZnxNVMKprTYzfOCkMjPiDgc4FHD1FKK
+	 7moUVlpNBvVIMH7/2hIXAyY+Z+ORgSHIP2h/Io0QzLXWJsxlzPKufKUalCwedgco0Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="hLU/9Gt+";
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5ufgqL4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99223606A335;
-	Mon,  7 Dec 2026 18:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99223606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2851D606A338;
+	Mon,  7 Dec 2026 18:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hLU/9Gt+
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M;
-	Mon,  7 Dec 2026 18:44:58 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796669098;
-	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
-	h=Date:Subject:To:From:In-Reply-To:References:From;
-	b=hLU/9Gt+X96NX8QeCa4Z1K/Pc3cyhdGqgD/UN4ugaAyXcRFz1JtCxcNQZ+dyHpK42
-	 qye7/AUaFGR1OmqewKwpDPDn5ot28nNx3V+w/B0s+RUQ5ZgawcbtbjvzthWQATTTQi
-	 8unVf02Kz5JbeSeqYix1K/gmAjGbFnySJ+bF1bII=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051~vDQZurmxb0347303473eucas1p1k;
-	Mon,  7 Dec 2026 18:44:57 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207184455eusmtip294d12ec101bf5394be837ad1cbe736ed~vDQX5aHzA0619806198eusmtip2j;
-	Mon,  7 Dec 2026 18:44:55 +0000 (GMT)
-Message-ID: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
-Date: Mon, 7 Dec 2026 19:44:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D5ufgqL4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B20B1F00A11;
+	Mon,  7 Dec 2026 18:45:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669116;
+	bh=NAyl4W1YOxtYPWBqcTPJEDb0uLrEr5TSG48TVoRZqmQ=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=D5ufgqL4KGWAjG2WxoU021tXpXQxNrobcdbGHTS1Km81SnHe3kCIvQ30U21wfbAf0
+	 XD7UBq9Mr2ZLFW+dYrEYD8hA9yzYDnRFXjxKhH832L+dUhB3yLal2RNzO2tysHHc5p
+	 opTKiJa6/5ZCCh/FsIaTcCb8rdk49OWIZA4h5vRR7WFMHn2p+LfEJzSE+jL5yjyOng
+	 6EfW+V3QsHe+5VmcTa7jADDx2/FF633memG8ymWFxTVveiTnHyX3iWXqY1ahuBX75i
+	 hl5umDNn16sTF+rVhIe9GIbgzEk4R59HraLCSxT2S4rzr6xKq3p8mOLc/A1UhUUTSk
+	 +27IbHRgyGGkg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 4CE14CE08D3; Mon,  7 Dec 2026 10:45:16 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:45:16 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Kunwu Chan <kunwu.chan@gmail.com>
+Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com,
+	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org,
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org,
+	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org,
+	shuah@kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 03/17] srcu: Try idle expedited GPs in the caller
+Message-ID: <3586a02b-90b6-4327-a7a1-b570e4b9bf99@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+ <20261201161815.1637481-4-kunwu.chan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,99 +66,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
- vendor it instead
-To: Juhyung Park <qkrwngud825@gmail.com>, Yann Collet
-	<yann.collet.73@gmail.com>, Nathan Chancellor <nathan@kernel.org>, Nick
-	Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, Richard Henderson
-	<richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, Magnus
-	Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, Thomas
-	Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
-	Morton <akpm@linux-foundation.org>, linux-doc@vger.kernel.org,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-s390@vger.kernel.org, Herbert Xu
-	<herbert@gondor.apana.org.au>, Jonathan Corbet <corbet@lwn.net>, David
-	Laight <david.laight.linux@gmail.com>, Eric Biggers <ebiggers@kernel.org>,
-	Gao Xiang <xiang@kernel.org>, "S. Biplab Raut" <Biplab.Raut@amd.com>,
-	linux-block@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, Nick Terrell <terrelln@meta.com>,
-	linux-parisc@vger.kernel.org, linux-mips@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-alpha@vger.kernel.org, linux-erofs@lists.ozlabs.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
-References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
-	<axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201161815.1637481-4-kunwu.chan@gmail.com>
 
-
-
-On 12/7/26 11:11, Gao Xiang wrote:
-> Hi Juhyung,
+On Wed, Dec 02, 2026 at 12:18:01AM +0800, Kunwu Chan wrote:
+> Avoid the completion callback round trip for expedited GPs that can
+> finish in the caller. If the cookie is already complete after taking
+> the locks, return. When starting a GP, scan each retired rank once
+> and use normal GP completion. The fastpath preserves the guarantee
+> that a cookie obtained before synchronize_srcu_expedited() polls
+> complete after it returns.
 > 
-> On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
->> FYI,
->>
->> 1. The 'current' macro rename is merged upstream:
->> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
->>
->> 2. Latest LZ4 tag causes EROFS decompression corruption.
->> I've been personally running latest LZ4 and encountered this recently while
->> working on Android.
->>
->> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
->> but not released as a tag yet.
->>
->> Once other merge concerns are resolved, might wanna ask Yann to drop a
->> stable release. I'm sure he'll cooperate if it's for kernel merge.
+> Disable preemption before taking either mutex. On a scan miss, queue
+> irq_work before unlocking because the fallback callback may need a
+> later GP.
 > 
-> Yes, thanks for catching this.
+> Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+
+This generally looks good, but could you please take a look at Sashiko's
+feedback for this patch?
+
+https://sashiko.dev/#/patchset/20261201161815.1637481-1-kunwu.chan%40gmail.com
+
+							Thanx, Paul
+
+> ---
+>  kernel/rcu/srcutree.c | 113 +++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 112 insertions(+), 1 deletion(-)
 > 
-> LZ4 v1.11.1 codebase is now broken, it should be fixed before
-> this series lands into the kernel:
->   either this patchset merges the inplace LZ4 fix or
->   wait for another new LZ4 release tag.
+> diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+> index 16b1a6b677e1..d7773825e814 100644
+> --- a/kernel/rcu/srcutree.c
+> +++ b/kernel/rcu/srcutree.c
+> @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(struct srcu_struct *ssp, int idx, u
+>  	return sum;
+>  }
+>  
+> +/*
+> + * Check the inactive rank once under srcu_gp_mutex. Retirement limits
+> + * late increments for the wrap bound in srcu_readers_active_idx_check().
+> + * Reject SLOWGP even without PROVE_RCU.
+> + */
+> +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
+> +{
+> +	int idx = !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
+> +	unsigned long rdm;
+> +	unsigned long unlocks;
+> +
+> +	lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
+> +	unlocks = srcu_readers_unlock_idx(ssp, idx, &rdm);
+> +	if (rdm & SRCU_READ_FLAVOR_SLOWGP)
+> +		return false;
+> +	smp_mb(); /* A, pairs with the readers' B and C. */
+> +	return srcu_readers_lock_idx(ssp, idx, false, unlocks);
+> +}
+> +
+>  /*
+>   * Return true if the number of pre-existing readers is determined to
+>   * be zero.
+> @@ -1693,8 +1712,96 @@ void call_srcu(struct srcu_struct *ssp, struct rcu_head *rhp,
+>  EXPORT_SYMBOL_GPL(call_srcu);
+>  
+>  /*
+> - * Helper function for synchronize_srcu() and synchronize_srcu_expedited().
+> + * Try one reader-free GP without waiting for mutexes or readers.
+> + * Take both mutexes before GP start to exclude an older callback tail.
+> + * Disable preemption across both mutexes to keep the GP moving.
+>   */
+> +static bool srcu_expedited_fastpath(struct srcu_struct *ssp)
+> +{
+> +	unsigned long cookie, flags;
+> +	int cpu;
+> +	int ss_state;
+> +	struct srcu_usage *sup = ssp->srcu_sup;
+> +
+> +	if (!srcu_init_done || rcu_scheduler_active != RCU_SCHEDULER_RUNNING ||
+> +	    (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
+> +		return false;
+> +
+> +	/* Pending callbacks are a hint to use the worker. */
+> +	for_each_possible_cpu(cpu)
+> +		if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
+> +			return false;
+> +
+> +	/* Reader hint. Ordered scans follow GP start. */
+> +	if (srcu_readers_active(ssp))
+> +		return false;
+> +	cookie = get_state_synchronize_srcu(ssp);
+> +
+> +	preempt_disable();
+> +	if (!mutex_trylock(&sup->srcu_gp_mutex))
+> +		goto out_preempt;
+> +	if (!mutex_trylock(&sup->srcu_cb_mutex))
+> +		goto out_gp;
+> +	raw_spin_lock_irqsave_rcu_node(sup, flags);
+> +	if (poll_state_synchronize_srcu(ssp, cookie)) {
+> +		raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> +		mutex_unlock(&sup->srcu_cb_mutex);
+> +		mutex_unlock(&sup->srcu_gp_mutex);
+> +		preempt_enable();
+> +		return true;
+> +	}
+> +
+> +	ss_state = smp_load_acquire(&sup->srcu_size_state); /* See init_srcu_struct_nodes(). */
+> +	/* Keep per-CPU sequence maintenance in the normal driver. */
+> +	if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) != SRCU_STATE_IDLE ||
+> +	    ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
+> +	    !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
+> +	    (ss_state != SRCU_SIZE_SMALL && ss_state != SRCU_SIZE_BIG)) {
+> +		raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> +		goto out_cb;
+> +	}
+> +
+> +	smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funnel_gp_start(). */
+> +	WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
+> +	srcu_gp_start(ssp);
+> +	raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> +
+> +	/* Match the scan and flip order in srcu_advance_state(). */
+> +	if (!srcu_readers_inactive_check(ssp))
+> +		goto out_reschedule;
+> +
+> +	srcu_flip(ssp);
+> +	raw_spin_lock_irqsave_rcu_node(sup, flags);
+> +	rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
+> +	sup->srcu_n_exp_nodelay = 0;
+> +	raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> +
+> +	if (!srcu_readers_inactive_check(ssp))
+> +		goto out_reschedule;
+> +
+> +	/*
+> +	 * Contention can set ALLOC during a SMALL GP. Both states queue
+> +	 * callbacks on the boot CPU. Leave allocation to the worker.
+> +	 */
+> +	__srcu_gp_end(ssp, false, ss_state);
+> +	preempt_enable();
+> +	return poll_state_synchronize_srcu(ssp, cookie);
+> +
+> +out_reschedule:
+> +	/*
+> +	 * Hand off this GP before unlocking. The caller's callback
+> +	 * may need another GP.
+> +	 */
+> +	irq_work_queue(&sup->irq_work);
+> +out_cb:
+> +	mutex_unlock(&sup->srcu_cb_mutex);
+> +out_gp:
+> +	mutex_unlock(&sup->srcu_gp_mutex);
+> +out_preempt:
+> +	preempt_enable();
+> +	return false;
+> +}
+> +
+>  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+>  {
+>  	struct rcu_synchronize rcu;
+> @@ -1716,6 +1823,10 @@ static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+>  	}
+>  	might_sleep();
+>  	check_init_srcu_struct(ssp, false);
+> +
+> +	if (!do_norm && srcu_expedited_fastpath(ssp))
+> +		return;
+> +
+>  	init_completion(&rcu.completion);
+>  	init_rcu_head_on_stack(&rcu.head);
+>  	__call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> -- 
+> 2.43.0
 > 
-> Thanks,
-> Gao Xiang
-> 
->>
->> Thanks,
-> 
-
-Hi Gao, Juhyung,                                                                                                                                                                                                               
-Thanks for looking. v3 already carries that fix as patch 11 sets
-LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
-
-Agreed it is cleaner to take it from upstream though. #2104, #2112 and
-#2230 are all merged, so v4 will pick those upstream commits and drop
-the override. I've also asked Yann for a release with them in previously
-closed #2230 PR thread [1].
-
-Gao, could you have a look at patch 11?
-
-[1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
