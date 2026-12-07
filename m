@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.54.195.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658142;
-	b=tUTbd23KIPqHmyArmgv9UGB6Wb9RSsngk8zZxewusAjjxMJlTNYizco3F+srJmgglHP8
-	 j11mOloGRUltmLuR1c2NEaS+Vi12qT0LhnlMaobl1nqFqpNfHFAAMJmcDm0x7iGsEIEAw
-	 Z1UXDc8uifaaIUp8/T3YJkp9yXJjUsf+oJj8ck7J7QO+EejEr9zVtgEaUBR1SIDtulVJj
-	 KIToWe0PwTxET2Mng30GMMDu3aSMKl2EUBPLKJ054zclPUBHsLbf44oSv0vK3Cch4bMe/
-	 fO55FYKrvPc2o0kyRUQxJzFsE9+gVejtuPnh7bI3F62khT8u6HUagzRwkkaPDFgQPnA==
+	t=1796658159;
+	b=2cjhygti/4ghyPUTsYKoCe4+qtGTwN+EPvkyJeXDdanXWLKRrhakD2ghju/hea3rNIMa
+	 co1veZ1CbGOflZX1Olxz6G5284zds3BIzix7UujLWgnwE9/f7/XotgNMnlcm3HqebyQko
+	 Xgck3tXyx43lJzIqY8upFzAB+voWh4F3SbO9YF3xD/eprSZekZI6buaCuqhIBc5rtUum+
+	 XnaOmCrF8JtLrHQvxH1DHyEC4h5/kFScQ+GEhOQJ1MYkXc3sCtW6m4qRggROihDcU6oVf
+	 bEFKPUZPFU0kyNB0duFt7vQOUsLYYjc/FNPcq0F+N7JopqKcUvkR1uBjAZFgrLFxDcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658142;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vVut2unLgAx07kgKHS85raczb7qEREdo2/z+BNJ4gK0=;
-	b=BrX/Cfcuy89MhEDWNHCpnmk1JHz7upn/nJpXD5XXhjt4GAiKgcuZzIaFE9ObQWRru+9r
-	 U6kRKVUCgV97n3VH0Qgw7z40eL30tu1ghqzvicymzJNz2Ukam8Fmy57FZwrlaBKiJP65e
-	 Bjo6+DnrauMgNH2Vk+6IxcTpqzwnAt425juifG+puZetgpaDVxY86mSzTSc5AEXhJiAp1
-	 FKF8Qx2b4q3VtS+YDaTwey194KsBqxwpzGPGQf8uuB4pKLLkec7eXPcVQ5nRb8VaeopPt
-	 c+ThkTVwz0JoPiJzJevwfqGZb5TQ6XrcdmLsBHPT8jPqV0sm/M7JkRLoW5wJrHCFTOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658159;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=2VuhmBHOo2E6zjQ8Y2oPe0lDcZuPcEZRZMvJJiq4Y9E=;
+	b=VeVsWsI4yhX/ynQ6ivl2+rFlfDAdKhdb2gj1evXj23mXxwxi6ZDvcykEt/G+W0aNp44B
+	 37sNO6Rd2QNthbunp1O/UJJZ7fFetXJJla5sh5bZeyZ3AQ8JwJhTdLIoU97+e+UwcEJps
+	 y0IFdbzOUzNLAnq2QSEtG65iaqG3Jh3begB8el256LA9NQN20+whfvmcV67uIf/b87IL0
+	 zQI/DuM28jct8AfhYDTeJuIHRv7FHj0OTOJ4AzcDXe+SqKd2gJqkwTIDA6U3/iWmaipQm
+	 M7AMyPHYix+SqSHjP8yCrxjZ1wKiuySaFLs/LU3sJahn8UuWAcLJiuzTFMUhUc7l3eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pardini.net;
-	spf=pass smtp.mailfrom=pardini.net;
-	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=dlnZv6vw;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=fintech.ru;
+	spf=pass smtp.mailfrom=fintech.ru;
+	arc=none smtp.remote-ip=195.54.195.159
+Received: from exchange.fintech.ru (exchange.fintech.ru [195.54.195.159])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B79E606A337
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:42:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B79E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=dlnZv6vw
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5552e47aaaso168036266b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:42:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1796658140; x=1797262940; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vVut2unLgAx07kgKHS85raczb7qEREdo2/z+BNJ4gK0=;
-        b=dlnZv6vw1P62WO4x9kZoVqbYzMbRxvcmLXjtlIF+uO/hzKxUvAMz89JGO9FUYi1M3J
-         7y15d1RV+tXijGexvXUD6BmR2PiqjgJ9+AT+aT6Ba42RSoGkLunAopI5PYRDirGpoYY8
-         3ByR7xOfept9dwHMEtyVrd27/JhGobC5mVHp1DFZR7XPt6HUuh6wQwzPpyKYyWFisED2
-         9ouaJnI11yIhH07ggHgfHAYw8hNwgFhFBk+O9vd/gSHIqoVoECoPZ3sRnJucIPNLXxJq
-         jVZ3HDqwI7eKFPZbqmN50t3FnlGlfOQgs6U+K4ZnIeg6GE/bEK63zxlTfF9j2p/GFP63
-         jznw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658140; x=1797262940;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vVut2unLgAx07kgKHS85raczb7qEREdo2/z+BNJ4gK0=;
-        b=Ed7cDVBy/J1skrHgtALhovdb6Tdars6bNeRoF0gGkgWqd2RWRJMZR/v/C0tp9TfqIO
-         7ZGbLO2mxdTDov/MbCiz1kGOveINbbtA0L82DJYUcnhApeEaLA8RW7htcfNZbeMAbYCT
-         txOcvZo+0AOhvV8g7/B/qii8CGuDFVInZCTqTadZ+eZEGp+e1JvRKIke7uu7KklMnnOW
-         0A4aBTlHRRfFUdEC750AXHrHVS2kTnpW440Qk+yFQeh5SutDzEO3hA8iTt62dOieHD2a
-         m223qPoeM9ZLklbWTj/sx5PyQbhd6ncwktDMmhhYmXpZhJ8esOLWYw4s5aSpM9witWEn
-         QsRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGAolAV+vdvlmcaoj7581vw0RhQNn2MCl+TEa895N2Z9th3ygtFB9x6ssF9Z8UYe4NAcxCcKGbk+bqybIs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JfA8f6TZeb39bGNE/gr9IFjXjChUTMB6xUlbrE9881Gd+aG3E
-	QamLi8HPn2UFT3aNVcNFjZCdyxu90teGCGCK+L6ASXqzocAvtXPDHpK2WBFlK3rJYA==
-X-Gm-Gg: AZFdTZeM9HedKUkQrJY86uUT+l88kMRCUgv/Hw66ZocvbwGPK3lnMug+ZWuNSwe7KAK
-	P8YCHvAS0jHdsxgu2nWcHalTvuG6Opqh+S9HAdYqol0NcjNl1R7p0y67WWzvibm4bM3GfrvcPO9
-	TEQsANknIGb9pFTXB+ZiNi+/hISG78WU2tUch9gk+BH8cf4Pgw5fItUyRHM/zBk7pyHjUHIW/dc
-	+qeifLGH7Du6e1DXhcIVyKC2Tyd3z+7wLQrX+wtqpQZ21uLITAx4t/jqJAzUKGX3vSNyLMgcTtF
-	l7/RX7Z+Qd5STe/lLl/nx1lG5BMPEEUxsOem4lYl2HVQKNa70Li+gpH3JsT2PZ598MoTc0UKN7V
-	HpJZJ7F6Qo6XzM2ICajM1LgdmM9mw98/HIjo/ArEMM9r93TxIzwQgdDXeMbragkdxfnENzPh/ws
-	bXhXEEnRdpIeXLtBQCTafx3Lcl7Lpbj9uqEn4F/Pt85ZIHdGHK4XqbgVF3eWFDl1aepYe4BCs+F
-	InBDPG2jaHTHtUu9bzAOCaXpQdrucFoA+OEOUesn3VMcOwgssajTAUw0/+4gTcLaKOVypcBKyL/
-	ch0fiqJya7MdhtEoFJGh/Z6vcdTkR7mBO4SI6pyg4z8S4XZSCACsMkPPP13NvkGXHGN7q+R7z3N
-	X3pVaRJGrcecpZtFUGNyy7a7SM/8dimLSXrBq+BNcopKVvstElgfEQ0PKvZzVBK4wShzYt6BOFj
-	oW
-X-Received: by 2002:a17:907:3ea1:b0:c41:21ef:26ef with SMTP id a640c23a62f3a-c5262204ddemr647915166b.20.1796658140552;
-        Mon, 07 Dec 2026 07:42:20 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:414c:d22b:ed46:6cc1? (2a02-a466-4d7a-0-414c-d22b-ed46-6cc1.fixed6.kpn.net. [2a02:a466:4d7a:0:414c:d22b:ed46:6cc1])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64e0fcsm428765566b.82.2026.12.07.07.42.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 07:42:20 -0800 (PST)
-Message-ID: <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-Date: Mon, 7 Dec 2026 16:42:19 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FEB606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15FEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fintech.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fintech.ru
+Received: from Ex16-01.fintech.ru (10.0.10.18) by exchange.fintech.ru
+ (195.54.195.169) with Microsoft SMTP Server (TLS) id 14.3.498.0; Mon, 7 Dec
+ 2026 18:42:30 +0300
+Received: from localhost (10.0.253.153) by Ex16-01.fintech.ru (10.0.10.18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2242.4; Mon, 7 Dec 2026
+ 18:42:29 +0300
+From: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+To: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
+CC: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+	<jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
+	<luca.ceresoli@bootlin.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Damon Ding <damon.ding@rock-chips.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sandy Huang
+	<hjc@rock-chips.com>, =?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>, Alexandre Marquet <tb@a-marquet.fr>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, <linux-rockchip@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>, <dri-devel@lists.freedesktop.org>,
+	<linux-kernel@vger.kernel.org>, <lvc-project@linuxtesting.org>
+Subject: [PATCH v3 0/4] drm: analogix_dp: Handle runtime resume failures
+Date: Mon, 7 Dec 2026 18:42:20 +0300
+Message-ID: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,82 +64,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <20261206-rk3588-mixtile-blade3-v1-3-49e5e73f3968@pardini.net>
- <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Ex16-02.fintech.ru (10.0.10.19) To Ex16-01.fintech.ru
+ (10.0.10.18)
 
-Hi Shawn, thanks for the review.
+This series addresses the unchecked return from phy_power_on() in
+analogix_dp_resume(). The driver currently continues controller
+initialization and reports a successful resume even if PHY power-on
+fails. Patch 4 checks platform power-on and PHY setup errors and returns
+them after unwinding the resources acquired by the resume attempt.
 
-On 07/12/2026 10:41, Shawn Lin wrote:
-> 在 2026/12/07 星期一 1:38, Ricardo Pardini via B4 Relay 写道:
->> From: Ricardo Pardini <ricardo@pardini.net>
-> ...
->> +
->> +&sdhci {
->> +    bus-width = <8>;
->> +    no-sd;
->> +    no-sdio;
->> +    non-removable;
->> +    mmc-hs200-1_8v;
-> 
-> This is redundant, as the sdhci driver already reads the supported bus
-> speeds from the capability register, except for HS400.
+Propagating these errors safely requires two preparatory fixes. The
+bridge setup and AUX paths currently ignore runtime-resume failures and
+may still access hardware after a failed resume. Patch 1 checks resume
+in those paths and avoids retaining a PM usage reference when it fails.
 
-Indeed; this was meant as a "HS400 doesn't work" marker from a while ago. 
-I forgot about it until your review.
-The vendor kernel (6.1-rkr7.2) works with HS400.
+On Rockchip, the platform power_on() callback leaves pclk enabled if
+setting eDP mode fails. Patch 2 fixes this partial rollback, allowing
+patch 4 to return a platform power-on error without invoking power_off()
+after an unsuccessful power_on().
 
-So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6a94) 
-changed the RK3588 HS400 TX DLL tap from 0xA to 0x9. 
-That was only a few months before the mainline port, which has 0xA to this day.
+At Damon Ding's suggestion [11], patch 3 changes the platform power_off()
+callback to return void. The core ignores its return value, and the
+Rockchip implementation always returns zero. Its existing error logging
+and clock cleanup are preserved.
 
-I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for HS400.
+Patch 4 depends on patches 1 through 3. Patches 3 and 4 also depend on
+the Exynos pipe-clock conversion posted by Alexandre Marquet [1]
+(used in the development of this series, now v2 in [10]), or Marek
+Szyprowski's alternative [2]. Both move the pipe clock to encoder
+enable/disable and remove the platform power callbacks. Neither Exynos
+patch is included in this four-patch series; only one of the two
+alternatives is required.
 
-Do you think I should submit a separate mmc series for those (0x9 by default,
-allow for DT override)? I suspect it might help with other boards too, eg,
-Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-Sebastian/Collabora has the same (added him to Cc: here).
+Important note on related work: patch 1 overlaps with the analog-init
+cleanups [3][4] and may require include-block adjustments when combined
+with [5][6]. The bridge-detect PM fix [7] is complementary to this
+series. Also, patch 4 builds on Pengpeng Hou's earlier proposal [8] and
+addresses the platform power-on and unbalanced-clock-cleanup concern
+raised in its review [9].
 
-Either way, I'll drop the mmc-hs200-1_8v from v2.
+AI assistance: Codex was used to analyse the error paths, help draft the
+changes and commit messages, and prepare this cover letter.
 
-> 
->> +    status = "okay";
->> +};
->> +
->> +&sdmmc {
->> +    broken-cd;
-> 
-> no detect pin?
-> 
-Me and Kevin Zhuang spent some time on it, as I knew you'd ask. 
-I tried to explain it on the cover page:
+[1] https://lore.kernel.org/all/20261027-drm-misc-next-manta-auxbus-v1-2-3a45c3cf531d@a-marquet.fr/
+[2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+[3] https://lore.kernel.org/all/20261120083302.3719465-1-m.szyprowski@samsung.com/
+[4] https://lore.kernel.org/all/20261111094845.1673-1-laixiangwu@cmss.chinamobile.com/
+[5] https://lore.kernel.org/all/20261113082305.541652-1-damon.ding@rock-chips.com/
+[6] https://lore.kernel.org/all/20261111164243.77775-2-blum@kernel.org/
+[7] https://lore.kernel.org/all/20261119103742.1161858-1-m.szyprowski@samsung.com/
+[8] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
+[9] https://lore.kernel.org/all/20260828092624.9054B1F000E9@smtp.kernel.org/
+[10] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr/
+[11] https://lore.kernel.org/all/ef8e2289-4118-4437-9822-d5d141021cc9@rock-chips.com/
 
-  The microSD slot uses broken-cd (polling) and no cd-gpios. The
-  socket's card detect is a separate mechanical spring contact, and it's
-  unreliable. The SDMMC_DET_L wiring itself is fine (GPIO0_A4, external
-  100K pull-up, [1] page 24).
+v1 -> v2: Use a better Fixes: tag in patch 3. Also, use goto-based error
+pathing instead in patch 2 to avoid repeating calls.
 
-Would you rather I added a comment to the DT, or to the DT commit message? 
+v2 -> v3: Add patch 3 to make the platform power_off() callback return
+void, as requested by Damon Ding. Renumber the previous patch 3 as
+patch 4 and update the dependency descriptions and references to
+Marquet's Exynos conversion. No code changes to the existing patches.
 
-We've also considered including the cd-gpios + pinctrl _together_ with
-broken-cd, but that seemed strange (and the driver would ignore cd-gpios
-if broken-cd is set).
+Nikita Zhandarovich (4):
+  drm/bridge: analogix_dp: Check runtime resume before accessing
+    hardware
+  drm/rockchip: analogix_dp: Disable pclk if setting eDP mode fails
+  drm/bridge: analogix_dp: Make the platform power_off callback return
+    void
+  drm/bridge: analogix_dp: Propagate errors from runtime resume
 
-Thanks again for the review,
-Ricardo
+ .../drm/bridge/analogix/analogix_dp_core.c    | 36 +++++++++++++++----
+ .../gpu/drm/rockchip/analogix_dp-rockchip.c   | 15 ++++----
+ include/drm/bridge/analogix_dp.h              |  2 +-
+ 3 files changed, 39 insertions(+), 14 deletions(-)
+
+-- 
+2.43.0
 
