@@ -1,45 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617320;
-	b=uhkmDNslg/VsaBSKC6Dtw/5zhCyUqLG9EYYBKiVEpbkUwhKP6t/bVdog9Ht2ZIyZ87YQ
-	 UhlDRWC1fqMWcd36xuj0BdHaGluKfqDTjHnREawuCAhQnOf9XENZ3iP0klp/D1uYYDIxW
-	 +GvegmhBKOnYmWm7lGZg3tDLIORPpisGeZJbsI0NCC0LhILK+cCNHjZMTkNCyxZoAik6k
-	 5XyebD8glNmoNEndde8Nxn+YtZiw/zrCHCgo9iOYMZUF5eZqgosJu5MZ5nidg4JSh3rmG
-	 Y9mHXF380ih5OJ1z2ISP8tg3J5dz9y7PoI3kBLEPcng+EFzi0X+c7YXgIkYyTr8XQ6g==
+	t=1796617396;
+	b=44gOQnCLPdvF1pZkwCv6GoTuWPuMhsOSJiZc/o6ZdsGZIPsoK0qTA4ceYsFRDijnBm/4
+	 LYV3bE0KyLiVZKPstrXi/xB/w5tjiJtM0wYROAjEuexv2isacmQumiGxsONU/a42bDr9d
+	 2qQ2VZHr05i6wBiFmHCab6ZcEb2DKM2wQj9jmYwk/fkFCxxcHuKkSeo9Joe/cv2UDIIKT
+	 dn8FBtnxSr4qMLidwtYIAvhtIccaDQpD88dg+dlwzS/+3KlQU7HHxvqc3jUdj/PJqD5f6
+	 iNlxmKLy7+v7utxX3W7uMgkNJiGwyT1bvY6hPx6Jwuwo0rIEPsVYk5fj37k+mwk90ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617320;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=Gvkp9apB7bGSrr+A8ydDasHA4Sfjg5mgWa2Qki6GLA8=;
-	b=nZ8wuczJXGT0Kl+HfepnXPzDtjwgSzrQaPL3EkyYCZ7mVQxT3UmQwqExkbr0HNwN3p+H
-	 U+4qt3+ItfoIDqwJO562VbFqsGd8mb/SwXIwz/7Gmkxhgv1IAK7yYPc5YIgfIpr4cLHG5
-	 ///rrTOCoZM1QOf5fT7xqkXgTV/SQe5xeiedGwQA/w5IygpDb113xQgbavSeVnqKDnQfM
-	 65AujxqTEcsA+8YTijlqS1gaaoQl43yKmXYzF3mb7FQHLDXpiy4dKGgGoWpFH631U2pi8
-	 VdchqhxG03MoseXFJGM8EwdPJ50dPssPJn8qujHGFr8COHVEOz1qPjvGO4JFJyWMbxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617396;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=4undgCqriwwo46Zvz4jX+nAiYI3pV3sA/DHN9Atmh+U=;
+	b=HEmYBckxxNxDTpZ82WXVM+N8J8rFQ8natKilo36SmIk2NmVw2yK/SZaSMlwMPoi6Uhyz
+	 bZA0iiWw52IHN1sQAhD1/E8+QRn5u4KZBaGrhxd7oK76FzbfKoQlxEot9JRFIPjWl+zFc
+	 2D30zFaffPQHJByM/TEf15oPvIG9CKxKIbAcjSvKOyV+I0ESjY9i676PM3OOY5Cg1lDa2
+	 A1A9UTuFhcy75NPT3v+fRPzmkYMr8v95CUpk1+SKLyYkaDGlevXhiIzenl8PAPrwc9ePs
+	 geCIHTYbChG83feV9lpfiIHuJBDll5Qlbvs/4dJetOPo6yp/cPAAph8ic7mjjNfOldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pw7KC8o7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=TWBGSX4e;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753C1606A31F;
-	Mon,  7 Dec 2026 04:22:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F3A606A31D;
+	Mon,  7 Dec 2026 04:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F3A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pw7KC8o7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350221F00936;
-	Mon,  7 Dec 2026 04:21:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617320;
-	bh=Gvkp9apB7bGSrr+A8ydDasHA4Sfjg5mgWa2Qki6GLA8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Pw7KC8o7gJK4osQYgyOAKWJY0ahbTHi7GaxuNYAB34HZgEYf2OeZtKnn6QoPuDpUL
-	 iFjZT84f0E/VgzEL7d1lj+1fx9dm06KZ/d+DNxdItRDFunhlxTE+KBxmlqKFLzeQ2E
-	 L7KivIfEnz9Rzgk9pf+21yejQn15R/R7coIoLxhwm6lyJfL4OG07EcAkgz2pKPtJYu
-	 FEaHnJqR4WfqkKrTz9/ee155gR5UG+KRsTelGDAz5OHs61JViAG0x4kNUEviZLCKXr
-	 l9ml2WGOmwZQh5x4cZT066JGDl8qDgqWFfb7snmRljoI5Goyzl22q8g96hvIXK7LVu
-	 9YdnQ7PVYBstQ==
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=TWBGSX4e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796617393;
+	bh=4undgCqriwwo46Zvz4jX+nAiYI3pV3sA/DHN9Atmh+U=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=TWBGSX4eNRQ/1Aac3fn/geJHgzN1MBSONHwtVNvXuG3yPIdeNoMJ9uyYE4qZ/CdU6
+	 NoD3Arh8StDZM1f0mgnPRbuhmu2NsPIJVAa/yKxM8H0UFe1aoVbPuBEdWgGMV1+u/8
+	 ElR5aMX3bOx1sVcJeN6weEkN4lBEBTbHHm4gfyrqBYtONdIB/hkdkIP50B4rpJOjU8
+	 mELnkW3yzoHJ8FF1BZwPEXgqjb/cBq5wQfJkwZAuG4U2dgN0XIUGv//7ltgVq+RjPV
+	 HhohB0Nn4rb1ZgJkStGYcGdaMIk1NVprSMt0pqo07oV3BboWJmwwPkKmYmYkC7kcwK
+	 1xgolaWQ2j+hQ==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 8810E611FA;
+	Mon,  7 Dec 2026 12:23:11 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Joel Stanley <joel@jms.id.au>, Jacky Huang <jackyhuang@nvidia.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, Andrew Lunn <andrew@lunn.ch>, 
+ devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ openbmc@lists.ozlabs.org
+In-Reply-To: <cover.1795081735.git.jackyhuang@nvidia.com>
+References: <cover.1795081735.git.jackyhuang@nvidia.com>
+Subject: Re: [PATCH v4 0/2] ARM: dts: aspeed: Add NVIDIA MGX Vera C2 BMC
+ support
+Message-Id: <179661739145.3140003.16232196206215175150.b4-ty@b4>
+Date: Mon, 07 Dec 2026 14:53:11 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,35 +71,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: rockchip: Add Seeed Studio
- reComputer RK3576 Dev Kit
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ricardo Pardini <ricardo@pardini.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Zhangqun Ming <north_sea@qq.com>, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261205-rk3576-recomputer-devkit-v3-1-eafd1788c36c@pardini.net>
-References: <20261205-rk3576-recomputer-devkit-v3-0-eafd1788c36c@pardini.net>
- <20261205-rk3576-recomputer-devkit-v3-1-eafd1788c36c@pardini.net>
-Date: Mon, 07 Dec 2026 05:21:56 +0100
-Message-Id: <179661731642.531324.17225552130314049375.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-Mailer: b4 0.16.0
 
-On 2026-12-05 18:44 +0100, Ricardo Pardini wrote:
-> Add the board compatible for the Seeed Studio reComputer RK3576 Dev Kit,
-> a development kit based on the Rockchip RK3576 SoC.
+On Thu, 19 Nov 2026 19:16:39 +0900, Jacky Huang wrote:
+> NVIDIA MGX Vera C2 is a dual-socket, air-cooled 2U server reference
+> platform based on NVIDIA Vera CPUs. It provides a reference design
+> for partners to build and customize Vera-based servers using the
+> MGX modular architecture.
 > 
-> Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
-> ---
->  Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
+> This series adds the board compatible and device tree for the
+> platform's AST2600 BMC.
+> 
+> [...]
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
+Thanks, I've applied this to the BMC tree.
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Andrew Jeffery <andrew@codeconstruct.com.au>
+
