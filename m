@@ -1,135 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662981;
-	b=AsknFtwSW9hJgRNUz0iq8eOCTZbE2CYMg6925Zow4fnsvQ2ngHFIo7ZYbIYN+CLIxnQU
-	 kfVX1wKx1mEECoqw6GeDEwAp1aKARRKf9AmlD9SZLZ52K7iTO0VcOlkZMoXRalYu/rCpp
-	 UTkt85g4o7C4wbWawG1LiIv/yAOgsBC0WkJgGOw9DTDTVw45MRg5xckcGdvoC2bg4AhS1
-	 xomO7XJZXWiyuH1I4ZiSxni/k+ZmWdCioBrxagdNchENZVv/NKqutXTcJLGoUi1Cgqew7
-	 SB2zIJZT01HmsSTu+rszSaK19lQ8T0XVADgVVzM8Jz+ytMPz9Gvb0u295p9gKqJfeFg==
+	t=1796663037;
+	b=Tz3GP+Qp7QlFXSz5ZGqlUhCgI+5AaYJJxUyGa1siyCNJ1ggnzSvJhpDJ+B63ul016VUN
+	 yx4uJzeJ4UQeRqmRfz1K4U/zxiS8b/Z6Ynftoidwebzy5/ed8y0fsx9UBsLC43Yf4cjUN
+	 +sWeSNvbQ5We7Jm5S15IeMT8IbzsMXCfM30DCW99b9nuEyKzpV8P30XNL99p3AqRGIAS+
+	 CAPN+8pIB9iJM8/xV4nAwGDvK1kDsmF9xbfeyT/cRN8AP445qetkRqM7Lu+K54E5nozAN
+	 2JnkK8JWU6+swjAeEEJ75iI5I1XyKkThSRRfabhF5RdZsb4GapQtsXVdep2eFeDD42g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662981;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=j+FbMVnXf9T7n+mHNKoghLjGsxeSi+IkIjNVxje7HlY=;
-	b=JrVhUJwr+Ln/OTk4EvB0tnI385UlOuAb+XMpiWn8JfJJCx+ZpwNVo11cQQpYp/+Hi+2V
-	 SI9tGUJLS3id22JlqFq8xjz/7MuzjiKvPL7ja1xKtMFjYzmGW19tL40wFATL1HM+yudQG
-	 75+6Hhp1cSDpEB6Wr+CXFDptAhvYfSrMNfNt/qxbeF30QO7l6Zhlrvm/IMq16clm/yWd8
-	 /PmR3IQ3U6+Ei/c9V2PTaTcXCSYIzFbH8Ev6P+FhfyzJHG63LutxbXaP2AyBliiULxdYb
-	 g0kOJlfz2zmTsae1i+/ZQodnEPVXt99I4+yfFCWS4SZnro0PpRdYhbrxiJe0ZXBkYrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663037;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iwoDpTyTRcVtKK+K4HN2GZ8/+4cW8o3obUzYzl5782w=;
+	b=4XZ1iKX/m0Sf4/V50M3/sSXrBislSD45d01kQo0n9LMy9V1b4tdb3mXb53s2//TtA+Sf
+	 IjdgzaU0lEtaUNA/Lf7Pezfhtkh/cpT3o8fX3XF1BQzOEE9XUPurkgHRWrfrJjOOhqjuq
+	 EcjNaloQ0ApHjHLNE5dkdXLDnfNKuw3Q6cq3/Ag3mJInoad7cQckLTHNWOL7MAA33RAK7
+	 zepW+rP0uRi1QvqN0gwVKUrCGDWuE1qxnHTpPocrnNAT2nhHcyucn+MJF3FWEAK6W6hYF
+	 IZsvjT8P3czqoiWBTdBaHXSJMQC5ucpkB9F0jnuzqqGRwFz8lYjko8YpQMgBjHrYM+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="duL/zbSV";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SVhsVzAJ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pk0QWxs9;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1FE606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:03:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1FE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2829A606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:03:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2829A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=duL/zbSV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SVhsVzAJ
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVhuO1656355
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 17:02:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	j+FbMVnXf9T7n+mHNKoghLjGsxeSi+IkIjNVxje7HlY=; b=duL/zbSV2ySxntpZ
-	EBVSRsMHoxuAHiCMuuXM789Rth70BnugTi2uEIrzy0TSlZZ2BTAU0EV5+gTM5EPH
-	6O0aTp0UCZK8A7S9cT5hDBffDGKQDf33xq6UhvjVqaZYh3xCPctesJAOTG9zD+KF
-	6rCrRkJbmnIcZ2SpkK11im2KPsADCHrNUhLDCzs9pUYxVkBblvTibpcCvlX6pq73
-	J2yL3+fcbro4jPd5eyGfMMTeVVQSijP2pl0EVXe7doIUmEHAsYqF0XrLWWQCwxUO
-	cIfcBRYomLOKTvpiT5eAiKeOcd3+eA0Kjhzff/wFMsqktyQiwlsgc4lyZT3HFC5Y
-	gijR+Q==
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdqt9jpf6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 17:02:59 +0000 (GMT)
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8255327a28fso4529545a34.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:02:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pk0QWxs9
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so3866561eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:03:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796662978; x=1797267778; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=j+FbMVnXf9T7n+mHNKoghLjGsxeSi+IkIjNVxje7HlY=;
-        b=SVhsVzAJtZejT+IO0OeRUceTnWT5PCoJwjm1+K+J1MqvoL6Iqw1IlsUndyQjK1xee8
-         1MHpBghezcsSmQYAanO3BAis/sCPJLbvq9oeMwSwCAz2XyV2Oi7iYlCtrtlyZhYsgszV
-         4CTBEuC9A80qg20H6MarrADTkJ5dsV3IQ7He0muCigOp3WpzgBMQ2Fv0eIW6yYAqapHm
-         Flvv7DRtSJz2jSmGM5cvBKMl1wkH48BdkEB5ETh1ediskfyrgWSU90s7H7zW6VnE4Jg4
-         wcmmNlRcxuj5SpUO3G3BV0A9T78BpC9HGLsc0TJbwXhe8QgA0ur3vL2HueAmRIAjfWT9
-         9raA==
+        d=gmail.com; s=20260707; t=1796663036; x=1797267836; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iwoDpTyTRcVtKK+K4HN2GZ8/+4cW8o3obUzYzl5782w=;
+        b=Pk0QWxs9hJ1i0BUbacI0mp0xKqjkLwA5Jc6WuixWLvq33womtRrymv22VDMscV9zCK
+         9wcy7uCGj9WKWNIGt08XZzCBEuH+7coJeOhI9RaPC096+qx2maVoEYlcsKArbKCDY3oG
+         2nsNpVuSMybMahMA9Zno42Wqf6wWDZyhsCJ3yeX0YaTWJWoLlNxnf51t7Wg1q2uX/0xr
+         Mo/oR5Jr8ETQP8m1sMzUfnXJgI7nunUqmOQejwCqP1GplU4sqfrlMSwln895lxwK8mE7
+         +7e9piGBCUR27bNJzMflJlxMcQ3EavjgGlpKOBX5w5GfV0+wL27CEP5BziYlaWPgPBbq
+         IwMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662978; x=1797267778;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j+FbMVnXf9T7n+mHNKoghLjGsxeSi+IkIjNVxje7HlY=;
-        b=Xruu11MKhV5wBR24GdzC2no10tJdev+YoFOW2rtUdkpfA7fQvVk4cGP+xd8y8Vm+Yf
-         M/lN+e2YQhuiY/dUd639DMhxnnmD8D3fgZUx/Rhttmn69QDFrGkOq7Yv41bvBTBCKFw3
-         Xc5i89wPGg74n/PBoLm6h77b4K+iy2cj1ggPkfNdaotkvY5BICIIgvJZ8wHdDA6IYm9K
-         S1xKqA4ElRPTcQsTSvcRfabNcseyKwllvkscs1dFRu/olXtsQ/Lh5vToTYa0H0mGC/V8
-         8xjBKnElCkilaCPYZmYYoLA8GTCFIuDgv3bjWr0bStbgFX4IQABpqEysgSaLjqpdlSET
-         CCTg==
-X-Forwarded-Encrypted: i=1; AL+hErGzq7SiKitasv1WPoeaKagzrM2pZe83neJxIesLdhYKfYi67D/Pr7Y1b+rf5yIJy/i5KhjbxSLmPesNpng=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FqR5QApmIgXVe79YPxyAbgHNgBpucPIz6qTCboP5mU6YEdJxG
-	sVwHFziUisYT/Pb55OG3WNpdGZ//sffINk7koULEjVeXLCZrfPVlNOGVNHTZD497zmkUmGk1dKF
-	gSJy9SUpckJjl00i+lChXCGSQ0WaBeF5I7U5jLW4GyGPH/ozEqIjh+90vN6eyWF3LR0Y=
-X-Gm-Gg: AZFdTZeUdkORVpRokHoNv7euYeFIKT4VWmwHWK9TsN/bEynxpk87hEAuyMEPdfib4qi
-	wt3GFQSIcytRlDwACI+nDA9eQj7cIEUNf/uzqVQ5zJounAPED9mAnHDYEArH/WQfsjop3iDkvks
-	xry56Db4DsSCBJcgF1EKWdMPaJzU/Wx0k9owNh0iy/9H6p1b61m2pJoLvcPKpiDtvqbAi5ilI1T
-	zKnysjU5XQSlGcl8ujxokFdXosKu5TJi1NB4Q/DMgMshxWXs4Emjl4UvjSCcndBoP0nkEZ5X0ny
-	Jjf8FDFGF0kwYCZ/VH3WM6eDud5s8i4nSB73b75FpKjeNXCC5NiWDKsNQt5WRDc57jnBGlC3z4n
-	qlpmwGJLH5/FKE6YAIVW0bzoPxD9mjZCncnZv/DJpAyXuctvJDU55uYF1Yz9TR9/eaximLdi7
-X-Received: by 2002:a05:6830:2705:b0:862:bbbc:364 with SMTP id 46e09a7af769-863f8a090dcmr10743337a34.25.1796662978369;
-        Mon, 07 Dec 2026 09:02:58 -0800 (PST)
-X-Received: by 2002:a05:6830:2705:b0:862:bbbc:364 with SMTP id 46e09a7af769-863f8a090dcmr10743281a34.25.1796662977856;
-        Mon, 07 Dec 2026 09:02:57 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8312e24sm11460946a34.17.2026.12.07.09.02.56
+        d=1e100.net; s=20260707; t=1796663036; x=1797267836;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iwoDpTyTRcVtKK+K4HN2GZ8/+4cW8o3obUzYzl5782w=;
+        b=bsm9NzXQaWR7SnyRYORqZULYY3xZHLtSFZdv9vM1adpogivo2c+EWAIXABndva8I0l
+         PPMG4S1JJvaqyUqJSl7WbTfK4BGpn29dnZIb2qmEHDwjb/Hp72DB2du0NoBb0b6LLYzG
+         +IX1D6TnZLr3Qd/QaLe1jHzIHqxVQcGn9vFLtyQBZVAfUqiubgiBMV6sRSqztP6/SKBq
+         7LRNQ2PMBBe+gNWT6NA0WQR6UdtN6iDckwV8qs1c7sbF1Sm6HtxcqC0/DyltPNBUgzlr
+         dmIHSlyoZVnTNDz9mAD/v+DEzb8eXtS5dcPUa3Ijo6doztcOBTy34+vEc0/aaT29ZZ9r
+         MHeQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnxdvka9dBKDus0UwvnxGuSRnUtcrm6pG2sx/EKYQg6GzSEWy7/dfnxWoMZLUjwC3VIVCinE0Zkn6hMKw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEgHz5quzims+593ZIq4fy7sClrXmbNF5gLkc6ZBRXlcnLmsDj
+	aGPYEJxUGdEdvZ3DDKkILQFOL6NQKUjAbn2gkMPp+MLfv52gUHgTlBLKgGOY+w==
+X-Gm-Gg: AZFdTZfh++5BR8xS95AowgNKy2rday4/gbWc7ZNJ5sS7+osGDpClrQC4xsgRaoAmJv3
+	jjxXScz/xEL8oRnS1TS9DfRtgk8uyq2m5RNNXYWP2k9X8elU9rxEbfzGoiqbp3Azakm7a8bd4As
+	oLsmwoY3LDmfaIe3nI1eXi2pOtgoqFc8LecZV8/o6SdrNHD56cosmYGG+wZt8421V9abM6ZhtPK
+	neX/Ggke3hCphYVSiw/XeaJ3JLZh8fFj5Q0x5nDFHHVfg9Y4pevcAn0IjC6aVMtXJOi5PUTTIkm
+	R1Ej+IxMpmaFRW1PTR7Rg7dhY6tkX6pV/AQBTedOL1KgYR2GXdevcm07mFEAjM4vMLfXh1Kk/yH
+	zah20sQyKvNW2w+8fUoiL9lPEugE21I3Rtw0GKELTBqtmQv/jF0vsF4Byz/l/AGFuqAWuhinDDa
+	wS/PdIdoOxCJkCbz3TkSAGmgeXEVtXS+Nyw4XB8hHAQW9BMpdWGNmoaWBYRP9H+lIHQxD2VxJvv
+	kqCendV+yg5kOIVwbg+r8iL0mEsiILr5LR3liThrC6r9QDb3hQAAYNyOmdPNK+JEc8U6tm3XGhr
+	l4tZjvXsj+gBqdXErlMsXQsqsfPYOVvGi3VtFVTUbNCd9H/u8Pre
+X-Received: by 2002:a05:7301:2022:b0:387:307c:faa2 with SMTP id 5a478bee46e88-3875219f397mr11220595eec.38.1796663035773;
+        Mon, 07 Dec 2026 09:03:55 -0800 (PST)
+Received: from ubuntu ([110.9.142.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm66347611eec.7.2026.12.07.09.03.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:02:57 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:02:52 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        Lorenzo Pieralisi
- <lpieralisi@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Suzuki
- Poulose <suzuki.poulose@arm.com>,
-        Steven Price <steven.price@arm.com>,
-        Sami
- Mujawar <sami.mujawar@arm.com>,
-        "Aneesh Kumar K.V"
- <aneesh.kumar@kernel.org>,
-        GONG Ruiqi <gongruiqi1@huawei.com>, Jason
- Gunthorpe <jgg@ziepe.ca>,
-        Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v2 0/6] firmware: arm_firme: introduce FIRME support
- for host attestation
-Message-ID: <20261207090252.000015c4@oss.qualcomm.com>
-In-Reply-To: <axL0blLOaEtoika5@FV6GYCPJ69>
-References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
-	<20261202141657.000002ba@oss.qualcomm.com>
-	<axGd1rT5M64jXE0M@e129823.arm.com>
-	<axL0blLOaEtoika5@FV6GYCPJ69>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        Mon, 07 Dec 2026 09:03:55 -0800 (PST)
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Harry Yoo <harry@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Hao Li <hao.li@linux.dev>,
+	"Jose A . Perez de Azpillaga" <azpijr@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	Michal Hocko <mhocko@suse.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>
+Subject: [PATCH v2 0/4] mm/slub: two small cleanups and a small fix
+Date: Tue,  8 Dec 2026 02:03:01 +0900
+Message-ID: <20261207170310.2766044-1-ekffu200098@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,160 +103,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX/y1DNFqNXCC2
- vPt9vG8Y/yLrhirKYRjxxK3uYeZp/nHtImztZVbjb9vIlaQo/o9C6/v6Lqy1VLwQcsy6yveWS3E
- +rGOdEePnMNIF0iuf3lQudlJ1WOHPW0pahuc9hAW9dPSmwllK5/FPhx7OdRjk8oArjHtr/UlLiM
- J+ujMZ8l83nxTFGT1IjwMSahhnQB2YDIVfSxpl1nOSGj+yuJTZNWUZWvtYGSRycC8ML9QHty3LX
- o2TsDZwcYYc0l24c6E0yEePbiFHO0NXACMlLV+v5EITUhbY7r5aV1BZ7Fg9PzEk/wg8H3YKQ54t
- x0amKQJ0GAzsLfAyt3eJUWnrb1Oaa5CXHkIyvCYPyu/cSng/3LNvGGVtamKDqsANnxet1w7KOmD
- wYe3WytDo/k1/jm16fQam0wUZI6hJeKn5694snuW03BxlY5sFAj10KaPfKHS5dwVpxyjVjkksBs
- nEsjij1HMYs2dXf6Ihw==
-X-Proofpoint-ORIG-GUID: GSQOo7WsTsBpPZYHF9Yxv-6A9mBGvTW_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX5Gmu50M4+rmk
- Y4mYHDe1zh8y9/cEbon8fNaS9wBdRoSPgRb1aAjT4hhMhVoNRrsNLSUlPcp0hz/T8mZsB/tulOU
- w/nnnIWtAB1QtdnoxjF0I5VXE0N5ID4=
-X-Authority-Analysis: v=2.4 cv=eoBKXYpX c=1 sm=1 tr=0 ts=6b16e6c3 cx=c_pps
- a=+3WqYijBVYhDct2f5Fivkw==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=7CQSdrXTAAAA:8 a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=JfrnYn6hAAAA:8
- a=i0EeH86SAAAA:8 a=9jRdOu3wAAAA:8 a=NxiFQ4YVfFGro_XjMJUA:9 a=CjuIK1q_8ugA:10
- a=eYe2g0i6gJ5uXG_o6N4q:22 a=a-qgeE7W1pNrGK8U0ZQC:22 a=1CNFftbPRP8L7MoqJWF3:22
- a=ZE6KLimJVUuLrTuGpvhn:22
-X-Proofpoint-GUID: GSQOo7WsTsBpPZYHF9Yxv-6A9mBGvTW_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0
- spamscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070057
+Content-Transfer-Encoding: 8bit
 
-On Fri, 4 Dec 2026 18:14:26 +0100
-Jiri Pirko <jiri@resnulli.us> wrote:
+Hello,
 
-> Thu, Dec 03, 2026 at 05:50:30PM +0100, yeoreum.yun@arm.com wrote:
-> >Hi Jonathan
-> >  
-> >>   
-> >> > This RFC patch series introduces the arm_firme, which provides
-> >> > the common APIs used to firme service driver implementation.
-> >> > each firme service driver would be implmented based on the smccc-bus
-> >> > with common APIs and add firme attestation provider with smccc driver.  
-> >> 
-> >> Hi Yeoreum,
-> >> 
-> >> For an RFC I like to see something that tells me why you don't consider
-> >> it ready to merge.  Is it spec isn't finalized, or your have questions?
-> >> 
-> >> If questions I would expect to either see them here, or a statement that
-> >> they are in 'patch X'.
-> >> 
-> >> If you are just being nervous about reception hence RFC then don't be!
-> >> Lots of series evolve a lot after the author first posts them - that's
-> >> the normal process, but it isn't what RFC is meant for.
-> >> 
-> >> Thanks,  
-> >
-> >This is because of attestation platform from Jiri isn't yet merged.  
-> 
-> Right. FYI, I'm not aiming at this release cycle. Will send RFCv3 of my
-> stuff next week. Then I would like to get v1/X merged early during
-> the next cycle.
-> 
+While reading the slab code, I found two small cleanups and a small fix.
 
-Don't mark it RFC.  List the dependency on Jiri's series.
-Ideally with the magic format that b4 generates and sashiko copes with.
+Patch 1 removes the always-true check in calculate_sizes().
 
-RFC is not normally used just because something else needs to merge first.
-It's a big 'don't read this' sign for busy reviewers!
+Patch 2 uses kmem_cache_alloc() in bootstrap() instead of
+kmem_cache_zalloc().
 
-Given I haven't seen the proposed spec changes Jason mentioned, at very
-least any merge would need tags from him to say that any changes are such
-that we can do backwards compatibility ok.  Even then I'd be doubtful
-if we don't have a few more folk who have seen them joining the discussion.
-Obviously a new spec revision that people are happier with would be great.
+Patch 3 copies only the requested size in kvrealloc() instead of
+ksize(p) bytes.
 
-Jonathan
-> 
-> >Though spec is currently 1.0-alp-v4, It's ready to merge.
-> >
-> >Thanks.
-> >  
-> >>   
-> >> > 
-> >> > This patch based on arm64/for-next/smccc-bus and attestation branch [1-3].
-> >> > 
-> >> > To: linux-kernel@vger.kernel.org
-> >> > To: linux-arm-kernel@lists.infradead.org
-> >> > Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> >> > Cc: Catalin Marinas <catalin.marinas@arm.com>
-> >> > Cc: Suzuki Poulose <suzuki.poulose@arm.com>
-> >> > Cc: Steven Price <steven.price@arm.com>
-> >> > Cc: Sami Mujawar <sami.mujawar@arm.com>
-> >> > Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-> >> > Cc: Jiri Pirko <jiri@resnulli.us>
-> >> > Cc: GONG Ruiqi <gongruiqi1@huawei.com>
-> >> > Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> >> > Cc: Mark Brown <broonie@kernel.org>
-> >> > 
-> >> > Link: [0] https://support.arm.com/documentation/den0149/latest
-> >> > Link: [1] https://github.com/jpirko/linux_mlxsw/tree/wip_attestation_all_2
-> >> > Link: [2] https://lore.kernel.org/all/20261113155515.2510194-1-jiri@resnulli.us/
-> >> > Link: [3] https://lore.kernel.org/all/20261113160838.2512652-1-jiri@resnulli.us/
-> >> > ---
-> >> > Changes in RFCv2:
-> >> > - rebase on the attestation infrastructure.
-> >> > - librarise arm_firme.c from firme driver.
-> >> > - add firme attestation provider.
-> >> > - Link to RFCv1: https://lore.kernel.org/r/20261019-firme_interface-v1-0-27895c9cebaa@arm.com
-> >> > 
-> >> > ---
-> >> > Yeoreum Yun (6):
-> >> >       firmware: arm-smccc: introduce match function
-> >> >       firmware: arm_firme: introduce arm_firme
-> >> >       Documentation/ctlv: introduce ctlv-attestation-firme family
-> >> >       ctlv: add auto-generated files for ctlv-attestation-firme
-> >> >       attestation: providers: introduce FIRME attestation provider
-> >> >       selftest: attestation: add firme_attestation_test selftest
-> >> > 
-> >> >  Documentation/ctlv/abi/ctlv-attestation-firme.yaml |   19 +
-> >> >  Documentation/ctlv/abi/families.registry.yaml      |    1 +
-> >> >  Documentation/ctlv/families.yaml                   |    1 +
-> >> >  Documentation/ctlv/generated-files.yaml            |   11 +
-> >> >  .../ctlv/specs/ctlv-attestation-firme.yaml         |   20 +
-> >> >  drivers/attestation/Kconfig                        |    9 +
-> >> >  drivers/attestation/Makefile                       |    5 +
-> >> >  .../generated/ctlv_attestation_firme_gen.c         |   64 +
-> >> >  .../generated/ctlv_attestation_firme_gen.h         |   40 +
-> >> >  drivers/attestation/providers/firme.c              |  292 ++++
-> >> >  drivers/firmware/Kconfig                           |   36 +
-> >> >  drivers/firmware/Makefile                          |    1 +
-> >> >  drivers/firmware/arm_firme.c                       |  275 ++++
-> >> >  drivers/firmware/smccc/bus.c                       |   24 +-
-> >> >  drivers/firmware/smccc/smccc.c                     |    3 +-
-> >> >  include/linux/arm-smccc-bus.h                      |    5 +-
-> >> >  include/linux/arm-smccc.h                          |    1 +
-> >> >  include/linux/arm_firme.h                          |  261 ++++
-> >> >  include/uapi/ctlv/ctlv_attestation_firme_gen.h     |   34 +
-> >> >  include/uapi/ctlv/ctlv_families_gen.h              |    1 +
-> >> >  tools/testing/selftests/attestation/.gitignore     |    1 +
-> >> >  tools/testing/selftests/attestation/Makefile       |   10 +-
-> >> >  .../attestation/ctlv_attestation_firme_user_gen.c  | 1547 ++++++++++++++++++++
-> >> >  .../attestation/ctlv_attestation_firme_user_gen.h  |   47 +
-> >> >  .../selftests/attestation/firme_attestation_test.c |  232 +++
-> >> >  25 files changed, 2928 insertions(+), 12 deletions(-)
-> >> > ---
-> >> > base-commit: 7ff5e548abbc2312431d4eea9ad283347963a6e2
-> >> > change-id: 20260729-firme_interface-75616c45a203
-> >> > 
-> >> > Best regards,  
-> >>   
-> >
-> >-- 
-> >Sincerely,
-> >Yeoreum Yun  
+Patch 4 adds a test case for patch 3.
+
+These are *really* not urgent, so it is totally okay to respond after
+the firefighting is over.
+
+---
+Changes from v1 [1]
+- factor out realloc_orig_size() from __do_krealloc() and use it in
+  kvrealloc() (patch 3)
+- add unit test (patch 4) 
+- add reviewed-by tag by Jose to patch 1 and 2
+
+[1] https://lore.kernel.org/all/20261201165256.1286791-1-ekffu200098@gmail.com/
+
+Sang-Heon Jeon (4):
+  mm/slub: remove always-true check in calculate_sizes()
+  mm/slub: use kmem_cache_alloc() in bootstrap()
+  mm/slub: copy only the requested size in kvrealloc()
+  lib/tests/slub_kunit: add a test case for kvrealloc()
+
+ lib/tests/slub_kunit.c | 27 ++++++++++++++++++
+ mm/slub.c              | 64 +++++++++++++++++++++++++-----------------
+ 2 files changed, 65 insertions(+), 26 deletions(-)
+
+
+base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
+-- 
+2.53.0
 
