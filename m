@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660110;
-	b=tslSFHy7PsXx/ICLAQjv+3N+2t1+n6iYtfUQpIYQNqKq7+kedSjLnEzkt15jxybdsWg9
-	 IafAdzFdK8kPSfzJ1fUuC8jGpysS27IBnC3vFYqcqYNXzMJYY6wWBf2vdAw+1Vv9WZ6WG
-	 ZvIGks1Vn2wWV1TXhq6t73EVODlAQVVZMliR7QdN0ZQXD1QiA1lSrpXB73SXpPnzxvpuN
-	 eHFjQORMNZJiDgLBbGsBR/2PgZK4nJulvRy8v4evfs+j6PRiy9yMUqVEXWGrQsNNkHIrj
-	 cCdFUkTkV49SIqklpRcTuoD1v4HCe4eRtV9SKpl6RCtN3N8KWkiEGUY0kAxk1TQJ+mA==
+	t=1796660140;
+	b=A9osvx43axprO3oDPmYSsXiV5qFaiR4ZMFcbLu/lthDx0c/EpOua4Re+fS5XVAC2/lUh
+	 iDvUCuJVH1OpYPmXZUHL/4r26Y0REJH5+oBmcuAsxBDBu4RQqhXXG4f48DPGliWp49oDM
+	 vwv2oC4k0ccOcwIs6yqcoQzv+N8c6iV4ReAQ/RMVH0fKe0r6NuFO9Y9TWSG2ByhKdGP2e
+	 iB2pa+EakFcihukp3puvcufi4H3THOAvS/WW1OrWzBL0el7SHz0LXM3TV4lM4sKHhEFIg
+	 i24Mj+7V3FxjOv6dMfmJKPgziT4MwfJvnKLIta2q6OymAUFU1ahGKy23VfecXjBWdtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660110;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-	b=vrEsw3l/A4hFz4/6I3CiOKvpKwkUDN6q5GIxn4MsuD2DWOz0goJktqHSViGf4OXhECT7
-	 e6oNttUpKRYzmeQjOTeo69YSl9hRwHnnI8OALKdvZRM8OvyOHqy/q1gRJrN1eMzjh11oN
-	 udWAJ6oLwO+yqO/+70mLuFFYYaYuSyxmtjlntoP1jhucSmzrz0sUHjs76H4dfkn+TeV7A
-	 UY0KzsKrphhTxXb8FRXGwB473q2MneJeyfwfqGAgGwt+K/I2loZ0fcKCSwrTOmRAjy0N1
-	 5jJkv83R+b41fyaYVefc/V56NB6QTKGyRUk4xQQSsR8EcOy0gQMv5f21RzZ4NtOZYuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660140;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=BmaA4v6ZG6zOv9YNgWLi/v0HnZDTkTEhrorINztXOzI=;
+	b=R2qCiXl1d/vu9YzjmPehmOjufJiuI+xZ1rmFcIQgeE2YfJnhv09VLDDDMKO6gDAk+bud
+	 WecswBGBleXGwPrhNfH8PERCkDAGVZGu66zs7fScl3iQNhOWRImnPFmgIrjX2hDyit5Yk
+	 IpAycPJ7v7m3M2VKWYiXPW8Zywho5aYnL7Xi4Z1OvOV00sqXYZa8OClciky0hd2sCI2JU
+	 wMTvLIXl17Mmll57vUiekmL82PgqHq6K0RaOacWqJnApx90KWXrJGrA1alaYzwAPhbBBr
+	 6tDI7550CZH5IarOsxwphD32mulkeZz8TW1GALGJMTx/omxMY6PdjJy23xy751SU12g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Us6B17wB;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBCC606A33E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:15:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDBCC606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4169A606A322;
+	Mon,  7 Dec 2026 16:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4169A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-92123971d1bso33069446d6.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:15:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Us6B17wB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796660109; x=1797264909; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-        b=BgP3+oP0GENjUqjqaTKc+skJI0UCg09bF5KXkKD6f+W2vjLklNYX8uNyVnWGz4gbgm
-         aL8b3qMMD36eGqe+ycz8y2YORra/B9nu+cMplJtQdTvaZSFjKpc/3PCrqxRaWOcPlF6v
-         5airbn5GjGnaKb/jAd7yyz/vTl2UXWATGWY1iRukwimTXeT0EODyGyi5Ze03vk9KQ2p+
-         abbkYhw9zOiqdc6JSSuOI7YBWBJJ6iamhd2DrOaSd0xlFTOLp7KKqeeZEV+zYv5kEJ5N
-         Px0clS+TBKOhPuWB0XYsM6TaNGlZ62ZOG8CnKAtuhYINKa5FGp0J+LkYIC5RZez71voy
-         mTUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660109; x=1797264909;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-        b=GaQiNirMYwt7bnn1fWR1X3+jQM/iM8DEGWtHGf2Q4+xtopcAnDBzVXGC1gu7H39dCO
-         QIJlwZ0SpxKTyIsJyIMLCmnJHxz6yHna3OePtIRMTBkVoFUxd9jbGx8C4FylF0f3LOjD
-         FBQ/YWjuBR2yP9Me1o20tHm4LWZ4m4IYzGFunqL/dqiCosoXbAbYFWQJ1i9XFt/2rPTs
-         mhAFX0pSFQnGdD5bvkNVUDgpXeq64TIMppERXOxtYS3vQgurZPsYeHKyXzMzJsT29/r9
-         ocs4tlXngq4crytAXxdHH0MJgMYA2c44Qih3+hXlkypLCOtdO5hmKvhYTaQ3fXVDBrs+
-         BUyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFr046nkuD1jI303s/UYurH/RrmyvPwEbPXkblhsV0Lc4BnvAgOXmg/iTWjQkH5s6IRwQpE5hIps16n82A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqsa8RXi1SDFLSRl5NfK2e/cSC9VGl0D+2A9rt/GrylAOaUOF8
-	YwX7GRBfQ/ZfM1eqJee/Y8DaBmAL3ExJLtXioOyXBmLK3Aqi0U5rAKX6imHuBRZwOuY=
-X-Gm-Gg: AZFdTZdQZOCIkKnhTVfx3i1TeAGTs/mEqfrftEsPI20KlfLoTMa9razV0lsGDl/kZLC
-	IUpEtV1aKmzy/aXljpDVKTCUdiCYj0yC8HWr1/UzxPNChsxi9r3PZB4uFtIToqQhuBepcrSW4Vs
-	GBbNuIWbIiPL6+zS1NIcar1THXTnoOWxXPJutICExo6uR42uymNptMhLCCGh5yubaC5EYCTO4v2
-	wZwlmiSRsQSi2fp2ENyj3Njeajw+qRAOGBdhfrriDHEdI6J0KSramHp30DI3YLukcTm6qKx4JEm
-	Drab76nb5oCsrcHMykxPYuW33tE97dX9IAbyAZuYOYG8UL6qr7EQjEFHstQHslZm2HeZ/hmI2uf
-	B9Jhu9qZAHhKB51MuoNa5YSsKKPmpeBw+SvVkj6gRQRBeNbIxj2ld8AQWEIpXcq0xL7td46jdTi
-	lWIShqm+dXE7bUPJlNXnWd5cCAxkwOaqg+Cu+BAFzhW4YmqjDjRCShs9qi2EdQq6pKnu+oTbAZz
-	7sJZUSqETxG2REmnb8gfjwjUaCNoSnnL4TSvHMjdt9rBpUXcwbmpJQUVwNAY3VCIuyiVHPMVNCS
-	mOgSK6osHyGIXc7jwP56T4A=
-X-Received: by 2002:ad4:5c4d:0:b0:921:de4a:f696 with SMTP id 6a1803df08f44-921e244f227mr169254056d6.10.1796660108438;
-        Mon, 07 Dec 2026 08:15:08 -0800 (PST)
-Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a93b2sm91707636d6.38.2026.12.07.08.15.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:15:07 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xabMp-00000000M7u-1ILk;
-	Mon, 07 Dec 2026 12:15:07 -0400
-Date: Mon, 7 Dec 2026 12:15:07 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <20261207161507.GP1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660141; x=1828196141;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BmaA4v6ZG6zOv9YNgWLi/v0HnZDTkTEhrorINztXOzI=;
+  b=Us6B17wBNfGk3iQumozasDO2SydLTyU487bfzA7lHs+mVyqBKF94c//o
+   /omILRKRc+6glt5JadssifsJw7WlbUpP92MCco47zUvtzVYlGkCJbrFpG
+   YzPn73OgvMma2grUAyJsE4W+2569qHEDq09ublXDjEsRlSFIVrMElHvwY
+   V7VON2OJWEPbk7VdOByzhe602fXS1Gg4IwDdu+Rc/FLaPuk4Jh4pSn2V1
+   7ARL5PCx5slKfbvL6ZRw4uMoZcWd6p2bvYGdM65ckm9k2PDd0GBS9RpuL
+   qcchXVZBhW+ucTu5runsYKIoWtA9IuDtYuuaCmZLOnVm8YwAVJ2/kMFNl
+   Q==;
+X-CSE-ConnectionGUID: iuZoNk+EQy+OvmPcHC6a/A==
+X-CSE-MsgGUID: zYGr3mjtTEuCg3W+lRL+lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5652596"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5652596"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:15:40 -0800
+X-CSE-ConnectionGUID: ZTAlwGIeQnG2qd0ES4eCOA==
+X-CSE-MsgGUID: TUBLkXLiR16CNbGFq7okXg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14792180"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:15:37 -0800
+Date: Mon, 7 Dec 2026 18:15:34 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Robert IJtsma <robertijtsma@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
+ light sensor driver
+Message-ID: <axbbpqhi7GNlwPtV@ashevche-desk.local>
+References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
+ <20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
+ <axafvRaD8vIEnxzP@ashevche-desk.local>
+ <CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
+ <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,25 +91,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+In-Reply-To: <3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
-> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
-> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
-> >> From: Jiri Pirko <jiri@nvidia.com>
+On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
+> On 07/12/2026 15:18, Robert IJtsma wrote:
+> > On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:
+
+...
+
+> > > > +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
+> > > > +						     prev_time, val2,
+> > > > +						     &new_gain, &gain_in_range);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +	if (!gain_in_range)
+> > > > +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);
+> > > 
+> > > Why is it not a problem? new_gain is still supplied below...
+> > 
+> > When the ideal gain needed to keep the scale constant at a longer
+> > integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
+> > sets gain_in_range = false and clamps new_gain to the minimum supported
+> > hardware gain (1x) so the integration-time change still succeeds without
+> > saturating. I'll add a brief comment and clarify the dev_dbg() message in
+> > v6 (and move 'i' into the for-loop header in probe).
 > 
-> [..]
-> 
-> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
-> >  name rather than 'ccel').
-> 
-> I renamed "ccel" format to "tcg-event-log"
+> I think you're using this API for the exact purpose it was written for. I
+> see this exactly same usage pattern in all drivers using it. I don't think
+> there is anything exceptional here. Hence, I am not sure it warrants a
+> comment. (Not against one though, assuming people see it worthy. It's just a
+> bit 'meh' to me, if we end up replicating the same comment in all drivers
+> using this API. Especially so, because it seems to me this is the sole
+> purpose it exists.)
 
-I'm not sure this is fully best, tcg-event-log is a data format
+Means that API is not ideal. Or this debug message is confusing and should not
+be put in the first place.
 
-but ccel/acpi/dtrm are who created the log, and userspace does need to
-know that, I think.
+Taking your comment, Matti, I tend to suggest dropping the debug message
+altogether. If we ever need that, the GTS APIs should do that for all users
+(if it's considered helpful).
 
-Maybe tcg-event-logs is a new class and the format is the ccel ?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Jason
+
