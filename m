@@ -1,88 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630713;
-	b=khCGMnV7OpwwX7AcjrtWQJq9YGEacfjD63jX7jbWG7mDp+AGrbBGQFjPC+ZcupRqu3Ta
-	 2bmRLv6CeoBr46/37z1JJpEffdwT1sBrvgnQKafKTuXurIViEPyKoqyPfVYDqz5BHk/Nw
-	 GaIgbOGN3LcyQTHZ+PSMD2wY40hO/mt363VKS2OQxGd8vfXTyUbB8yFvcf7lkaq36KlpH
-	 D+oRY+P738wN7XbuuOsgDMEbk4R1KGh1JCKt1MXpuUkVUZy4jei12RJyitztnAwVmUuJ3
-	 mzc1qqGSt7TM76i2PH3y5B+fABshwm0oAlksfhpZwnN0nEjkRdeNEg0RwMS0p5sGo8g==
+	t=1796630813;
+	b=W+hadV2BclGYtGi8jS2suqYQotfF71r/AG5hLO8EXt+UROUx1VKE3AUwi6kEsEk1eFlg
+	 bQs9KmSUC+Gaeg2BL1zc6jBsoUkKyF02+e9iAdPSB4ilIR0aYIUF89k9TSmJUdDwKQaCa
+	 rMVyhvjcDVZm5715LSKxIL0Tq/IbbvbHJr1zOBtEkXE0vFtQ49OagZp7nUysp4D2YCiu0
+	 yICzlO7YetgKXSFDTGJDscFxglzBZSyjohfcpt48wgMdlA1kRDWxCrnD29rSbVGY6+5fe
+	 Hteomu+DMiqmnRgr/MPNdUiWpqCF/ii1vFKp4jDpX3biqlETWFMV+6AGj+bguMrr7dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630713;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JS+bzXCqPfLefkTgrh5FHZzG3bXiBKx61D9ODu0AeCM=;
-	b=fM1kub8zZUPhfWzD5Zi36Ec5dy2Uex/nq5J+Ckm0Nbsjtdz66lxiw/jf8TEOuSeCCla4
-	 kI2/CFouTZNmXkH9zxt6VPjenryexPyVujuO9LXHQr28/nbsIuDS3gNHUnD5m9OlkCjSi
-	 9yrggjQLUOdRZC7s6iXD2+pVHrKzmcdIy3UHHS2UnPKYA7YHNvdAMdkGOyxFQrdiRlZT7
-	 9AyI8k5UwNqLlpq/0eyd+5ifCLm4D4x8soRZB1Q6t8ggpZD6IUUP0eBz6fU1b37q3assp
-	 ACsTkiS9GVF407OnsSXiSdoqsVONK1StCF8C8sNrW+gq3clnyGBYYhFG1erQXHaf4RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630813;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Date:From:To:Cc:Subject:
+	 Organization:In-Reply-To:References:Message-ID:X-Sender:User-Agent:
+	 X-Spam-Status:X-Spam-Checker-Version:Content-Transfer-Encoding:
+	 X-purgate-ID:X-purgate:X-purgate-type;
+	bh=eJ695fbK11enYmYIxGMux7UjwKKjIIFgtBnW7e3U6ZM=;
+	b=EpVeKCKQbtlI+HSml9UdPbbAT/vHh5zfhmYwHBQIjpvBsgwDibPWP3GDc0c2vLyOtyu8
+	 p5kR2WAI/rPjh4wpH/QsN2xQcIfHkjrfn5PrQFuRS85T1lTQun6+2OFRmpAQpxZ8xqHsg
+	 gYcn1NLxl3KBgVK0FVCjuByIjtXUMmQuvJTj8emS/18m6Cd0m6BT2QgfUH9FsvwawbRuB
+	 aPlz7PzKbGDGeWB6tQG1mwDbcxeqMdRTOdlnmId0PNsfVrUZoulGELfm1Kt4fJygMrfbb
+	 kqiAGJa1UOT3Oaliow+GUY7W4wlkPiwYrRSKL2E4W828CgbkBh5WUqM+nCvk/lLFtxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dHEX1RfY;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=jGr2QPV6;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C23C606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C23C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CB8606A31D;
+	Mon,  7 Dec 2026 08:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dHEX1RfY
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c397630d1fso49981e87.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:05:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796630712; x=1797235512; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JS+bzXCqPfLefkTgrh5FHZzG3bXiBKx61D9ODu0AeCM=;
-        b=dHEX1RfY9Bgh7ZP2pkIzfMDDPVfLeocft8fUY360rKuTeI7/tAQE7eaqeEbA3dD1V3
-         einrM9Xdw73Em1I9Y4/L94JX87cW6mp9e5vJUMa0i7yhvnhABX733mhyPwPmJUickdFi
-         P0eGoFi7ryj6DZYpz+xCPSPytdnbQ+hPM5T8MCbM/p4g2nr/G3gUWicoDlWSmkH4ar/g
-         Qt9lW6JrBvMlh1fFX0X1HpMXdKDMrf7izdrlep/2EaeRxmS9ze/Gc521NiBzfaxnu8GW
-         uIwmCNk3pIF9ta+FxDFvrCmpyPHBgk1YQzjSSozWnZHDNfKi7xuRnab+BZHbx8Qd/NGB
-         rLAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796630712; x=1797235512;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JS+bzXCqPfLefkTgrh5FHZzG3bXiBKx61D9ODu0AeCM=;
-        b=F4rjlR5fYx80fqC06w7ndwe+gR0GYjzZwWouLEj6a7Qo7v82kXc4a0txui561r7nOf
-         R18dfpUrNZ6DuMNUQPqlLHkoMT5J4lBfj27BJ7py38AFnk6GETfRVRr/Pp+ob4lkWISu
-         kU2fPPdLrngs0qdVDegZaQ9nvSV6hcNO9e8Nm+xgSvM8Q0kZtoCfRx7wqiYOQ/svYoN0
-         1PPfaGyliVkR07b3EiDwQEIr1Co9jfLdqlHLcThBcks5JAsYPNm1KJ8+ketq/QDoENTT
-         ThCdY+OHWswUpJiW3lTHCE7ye93qTqNIwOY5MrVsxRVMJyofPdobBGfWd1tIopZxUyEq
-         g5FQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtlLMC7swVYQ0NC7SMVKFZ3I6FKLmtXow/og7IqvVYPonerY/n+AKuMNQgBVuBB1J9lljBC34l4e8kVMc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEw1l0bFPqfxhgF5qGIGYEyq8lZz7caOHYZNNfz1zXhXIfZ0PdG
-	KxradWVTRg/BvievIUJtABQF1SP1Yx8vZDA2pI2KSIczwBpu0OdAee2GIheJxtSiIolQQwI6nzz
-	ptednE3c=
-X-Gm-Gg: AZFdTZcKctB27d2IEr2BZ3XOp0Sr+oo6gNS7SH/ah6PtbBGYI9IXQGeKjDV6tYw+vdP
-	KrTJmHxzEL3GVzwpNtEMta8WIV8JpCCBf8dPsQB98OPTQlP/JApNPGiVLN+4Hv/U3CCOZ3K93xE
-	15reyLQoDct51Pwwtl+BztvfLLoY3bnIGU0VPlWtZV0Um4z+btVcH5mUhpennrlQsIK33Y7gqPm
-	v5tzSN34tF4j8d1h36NpE7pyy9BJ0LQ/HobEb0wVBD89uB0zPXwOjUy94WPOur2M6ejRA35cItc
-	majwnGT1lRHZ/HcSYoz2o4YxtALJjfIFBAZgpnAXWk2LWqwJdENv3AU4bHNQp/rfrd3NKWUyFjF
-	2Taj4RofW0H109s6xf6SlOzG8JebifUgsnBc8lxieOSedfWABkbiJ+iiiG6i5QJFZKKcVnOxw43
-	ChOGVqrL+WF+3YWJ1CIJjQ5jhNad3pjPefld0y7TTKijk96H3XX1S+B5GS2xCdVM/lxq7SZxzoG
-	Qghi81i93M+IWF7+bTQuhW4YAj2k+GfIw0yUxW92jfNy8pdJBQ9BayDs7+4nrTaziSCkWOiYTnc
-	wFXKKi+pUrqn8NKrZpB+6B4ukucmCUWey6hbrjJ+OKT5hfHgrRPqn2NT0a9Jd0NWZK54Rr5M2da
-	aF3ViXw==
-X-Received: by 2002:a05:6512:3159:b0:5c3:8f67:419d with SMTP id 2adb3069b0e04-5c38f674372mr973630e87.3.1796630711693;
-        Mon, 07 Dec 2026 00:05:11 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b01f9bb0c9sm14325501fa.24.2026.12.07.00.05.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:05:11 -0800 (PST)
-Message-ID: <73159022-cc6e-4603-952e-f1cce41acc36@linaro.org>
-Date: Mon, 7 Dec 2026 10:05:05 +0200
+	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=jGr2QPV6
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=6815da45b7=ms@dev.tdt.de>)
+	id 1xaTk9-0000Ho-F7; Mon, 07 Dec 2026 09:06:41 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xaTk8-0007i5-0K; Mon, 07 Dec 2026 09:06:40 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796630799;
+	bh=eJ695fbK11enYmYIxGMux7UjwKKjIIFgtBnW7e3U6ZM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=jGr2QPV6CuF0wJ4uBKXqC3Jk9PAxUjeqdEUGFFRjZDG42jsk/2wKH4JI8Ndh2BcCS
+	 r/9pJFm2SzfuqLHKnQ0f4USaui+ZxBYHk9kLFsclDtNdMW0RZ38g2TqzzE5TopsdGB
+	 dld/3np5w1qVbJ4B49jB3taYkpDeEOcgkdtajVuB+HbzV1d4c4KT2KHDtHbDBdanR9
+	 mIPihznGSvXCWBb3kCxrKPqjNMQvGWdM1On93Wl2NZk1eezwENxilxsbVfWOt1z/td
+	 wvUfuQ06kdgHlII/ejkt0M0zcEpqFPu2Vuv8bIleG1R46xTlRyMjU8tFtGjDh9HwFq
+	 zDppa+nEJlbeg==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 472AB240041;
+	Mon,  7 Dec 2026 09:06:39 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 2A393240036;
+	Mon,  7 Dec 2026 09:06:39 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id C47A82B640;
+	Mon,  7 Dec 2026 09:06:38 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,65 +71,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: qcom: camss: depend on COMMON_CLK
-To: Sasha Levin <sashal@kernel.org>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Atanas Filipov <atanas.filipov@oss.qualcomm.com>,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207002900.2387449-1-sashal@kernel.org>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261207002900.2387449-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 7 Dec 2026 09:06:38 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	linma@zju.edu.cn, duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn,
+	tanxin.ctf@gmail.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+	rostedt@goodmis.org, linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org, ngocthang2710.1999@gmail.com,
+	847807867@qq.com, krystianmkaniewski@gmail.com,
+	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
+	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Organization: TDT AG
+In-Reply-To: <179645102314.3146.15283327188436489540@kernel.org>
+References: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+ <179645102314.3146.15283327188436489540@kernel.org>
+Message-ID: <bef3c01d05b24f91c604971757687a8b@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+Content-Transfer-Encoding: quoted-printable
+X-purgate-ID: 151534::1796630800-FBFFD325-09CCC032/0/0
+X-purgate: clean
+X-purgate-type: clean
 
-On 12/7/26 02:29, Sasha Levin wrote:
-> Commit b3c9799138d8 ("media: qcom: camss: share VFE clock sources by the
-> highest rate") made the VFE code call clk_set_rate_range() and
-> clk_drop_range(). Only the common clock framework implements
-> clk_set_rate_range(), but with COMPILE_TEST the driver can also be
-> enabled on platforms that have their own clk implementation, such as sh,
-> m68k ColdFire and MIPS BCM63xx. There <linux/clk.h> declares the
-> function and nothing defines it, so the kernel fails to link:
-> 
->    ld.lld: error: undefined symbol: clk_set_rate_range
-> 
-> Depend on COMMON_CLK, as commit 8771b7f31b7f ("media: bcm2835-unicam:
-> Depend on COMMON_CLK") did for clk_set_min_rate(). ARCH_QCOM always has
-> COMMON_CLK, so this only limits compile testing.
-> 
-> Fixes: b3c9799138d8 ("media: qcom: camss: share VFE clock sources by the highest rate")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261129024745.kWnbfDxS-lkp@intel.com/
-> Closes: https://lore.kernel.org/r/20261204094159.dLbRDDa4-lkp@intel.com/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
-> Reproduced with clang on MIPS bcm63xx_defconfig plus COMPILE_TEST and
-> VIDEO_QCOM_CAMSS=y. With the patch the option is no longer offered
-> there; arm64 defconfig and x86_64 allmodconfig still enable the driver.
-> 
->   drivers/media/platform/qcom/camss/Kconfig | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/media/platform/qcom/camss/Kconfig b/drivers/media/platform/qcom/camss/Kconfig
-> index 0ba39ec7fac76..c79a08f5db1c7 100644
-> --- a/drivers/media/platform/qcom/camss/Kconfig
-> +++ b/drivers/media/platform/qcom/camss/Kconfig
-> @@ -3,6 +3,7 @@ config VIDEO_QCOM_CAMSS
->   	depends on V4L_PLATFORM_DRIVERS
->   	depends on VIDEO_DEV
->   	depends on (ARCH_QCOM && IOMMU_DMA) || COMPILE_TEST
-> +	depends on COMMON_CLK
->   	select MEDIA_CONTROLLER
->   	select VIDEO_V4L2_SUBDEV_API
->   	select VIDEOBUF2_DMA_CONTIG
-> 
+On Sat, 05 Dec 2026 07:10:23 +0100, netdev-bot wrote:
+> - [High] This is fixed later in the series, so the baseline decision is
+>   false.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Right. These windows exist without this series as well, as a CLEAR
+REQUEST from the peer can clear the call while the socket lock is
+dropped, and the next patch closes them. This patch adds another way
+into them through x25_release_cb(). v4 will put the re-check fix
+first, so that no commit in the series leaves them open.
 
--- 
-Best wishes,
-Vladimir
+> - [Low] The commit message relies on an ordering: "clear the flag only
+>   after x25_disconnect() has reset the LCI".
+
+Valid, and not only on weakly ordered architectures: a lookup can read
+the old LCI and neighbour before x25_disconnect() and the flag after
+clear_bit(). v4 will clear the flag under write_lock_bh(&x25_list_lock),
+so that a lookup either still sees the flag or already sees the reset
+LCI and neighbour.
+
+> - [High] This problem wasn't introduced by this patch, but the patch ad=
+ds
+>   a comment and commit-message claim that it is solved: "Process contex=
+t=E2=80=A6
+
+Agreed. The sweep only covers the sockets that use the neighbour when
+the device goes down. The case of a socket that x25_connect() attaches
+just before x25_route_device_down() runs is pre-existing, as the
+neighbour holds no reference on its device; I'll fix that separately.
+v4 will change the comment and the commit message so that they claim no
+more than that.
+
+pw-bot: changes-requested
