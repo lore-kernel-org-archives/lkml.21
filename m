@@ -1,110 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635450;
-	b=KVhgQKfN3GwqAORh4/X8Za+GuA2qB4ePe989NjRr0Zq0F9HX6PrwPlGdmfq6MkTD+HUX
-	 /MZKH91OjuDjW3WV4iQBsXRJ9WxhF2WU1z8Yo0GSfHF5urL7FMJdtYgbITeTQRy02yySt
-	 c/BFoHd/wgXK6xHM+vC/bmdXrTSK2ca/Gv/ncfhICyqgF1T805VpTeKSusTRr8jgRJQFy
-	 5rYC9nXvEVuYtSrl7B1t2j57ty3gSkeXKOMqyWqKCF5cxVwHjPGGiUvnEjuxFr+Pn19ks
-	 gy6g8jYOcXoPPlQ6MXly55ZMX2fjOTlWxAEdHCSTIRKN4TFoYt7f/Wm9NG8xfvc/5XA==
+	t=1796635471;
+	b=Wa7+dbHyV23lC5NgbTVBrHsSheEIDDOE7zOb8k2P5QFxRQoOLau+nUb0XxdkL45RRdNE
+	 baOPAXE13a0C6XQq6FxYJyDcOpFxRdeyhYj0pKJnK5MHVVD6ON5jCiCdvrk/xVD6kIEb+
+	 N+wIK07xp9f1G/QUkM1hAWlNr9NnQfO3s01UfFx+sayd/zC7xy9EL1lURRJ5artaJrt/j
+	 W4A0+Gh/Ej+2a55A3pehH77DTi5fexqxMv+54At7zQdlbr+HdvgkRqrlpngqk6PtEPX9S
+	 ZBnTieq00nwuXfmwIUqReUe5yoV4p+C+6jx8ed23+/Ne8vIxJVZXRR3btIKfEegE2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LxhVZmQ5SqtSJJmE9xmQ4IntCyjuAQnEldtYG8xXbsU=;
-	b=mWAJu9l7yFR5pIYxllWIknuZqMNWYpLPTdPExr4nLgIB60iPtbYhsriBSpb5Am0x9jl8
-	 yO9jR0LMY1C4YWY7PkpkLpCl7chCBcCMbhLCBgZ7Ok3I3wUBdQZKMpD/iShTMAPjJLUx9
-	 Vd1LkPa0uXOr1KYMMzuBEBjBwjF8sxR3ODQBMkv/rliJekxGWyxZJNifWcT2w2lFNkRuw
-	 OjmKS54INQmhWJFTWxvQevpAIpXZZPIOc8PF7AnKpfhdDc13+p3ne2QglOo3j8g0S/L5R
-	 utu75a8xvfOO8twrVI7FUJpObfP5p2or8zfjHOxkOyT7ApX8DagGQYOJT9np6MHT10w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635471;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=wLp7en7QShPf/8detfS0oxmvkP5sXx1nFDG0k+5ENJmyYIAdEmBvFkrTt5pa4NHmytpY
+	 cxGJK0AWcL651G7/cFl/cFv8DD3I1cjjKBCF86aKgSUcAbphT/OLeLDB4K3SwkeXJOShR
+	 zi6rYyrG0Y0ZqGCjMxJDiNBiXUSfLCgupYAyXCkkT/fhbyo5zmbTH2JhzAb0pIM2JMDQ+
+	 Oj7CbCidAOkEpWrehR2qRVt2ejpiFD2+7vyYKVAfB00jIWtCgFhnSI6RVzBJkrKHVae/Q
+	 MOXSBXpvMJYSjjH7uBsnGIWex/3BEGNhLPyrlHrUioA2o6oaphBbY0ejUdZ2lumfzlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="EC/Oq+3c";
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U2e+8ZbJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mk4W8zj3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HGpTShK3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9dV43iWG;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCEF6606A338
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCEF6606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484D1606A31D;
+	Mon,  7 Dec 2026 09:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=EC/Oq+3c
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so3330971a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:24:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796635448; x=1797240248; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LxhVZmQ5SqtSJJmE9xmQ4IntCyjuAQnEldtYG8xXbsU=;
-        b=EC/Oq+3cicaZCo/+ZiydP6Dp8BUPVG5Ah2Ih9Tugb39ZYVyrmHsg5vfnmTXIv/Azsg
-         p2DuB8B/GtnKNZKJDSxQGdz/px6w1Az7WRtM+TVz+obLawtFywqHB9C7ZXTcxG1yi/EM
-         8OKOe94mFFRc/0pft/St1qqfr8XaPuTrQis1TxYEgYqz8kWsEzqNQy+jWLDaginIzRa+
-         L+frXO2WaP0v2EUfGXs/KkjHJDfHUdlxj7EsDge3hLyjilJC33/+NsihIVrxVPLJwLhX
-         X0VuVx4wwTCkwu6D3oYLrYU2sVGawxt3x2yrBhZKoHpLMh9QLxKk8QW/eEVVjDAXnswK
-         dAuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635448; x=1797240248;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LxhVZmQ5SqtSJJmE9xmQ4IntCyjuAQnEldtYG8xXbsU=;
-        b=JSeBJn/4UWddcu9fgAIbdgNxGBhj49LfGhU2jsvNntMPRKm42VMyvgA4iWAr2F7Q0E
-         kkOE+FN1WsLfJCho52+PPpxEov/vRB+67yOZTXP4Hvv2QYin1sFSEDb/bqyovjFoafZa
-         kHDD9QEzZPyAY2srfWhYtY7IWO4HTlbBI5d0PI2LpXOHShvZNW1k4BbaZRZvYkUlnUSS
-         uErSjgXbKNCYzInxh3lii+2aZbRaqImGajCqk9+ziT8BAIA+YmOYdGmeX5xM/MINO8gj
-         dpe5hRSO71ptN996r5qSxtjvKeoU1MefmziSaAfs3H5ZGQEjCGRRi1CdLUwI8kBrdE4g
-         dTzA==
-X-Forwarded-Encrypted: i=1; AL+hErHxHFXHPn5IJd54sYgDDwnsyaIk8hlKGG6QT98wd5EyHUsGtsjpn0/ByWeNopejc2CW2M+lRaPfjn+qJww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+inW0Gdek0hNZl6XrsC/RzzKQJdYQof2HhHT6Rc8CH0iNgU6W
-	jFmG/2esZQavvVqfnTbUoZiAv+6lH1yN7mVumOkF43A6A/9M20JYd2au0EnGM5wvGA==
-X-Gm-Gg: AZFdTZcUZXK0E/EDR1fOJ085lQ/CZwO7Ws4J7RphWQsMrk9NZhOFLiI75UH9suoXtqY
-	fAI/i+WnYcFfIV0s4pLBhPjhFIFCV9dID+NsX3eVxQ28IVrM8Kf3dwbVj0q68dSyjUWNaBPO/nf
-	O4M2Av+LQy+I0ACah3RwJ4GL20iGQug2RyEtQ+uhW6pvmVExHKyVLRYfOQo0YIwQkYL3+DtgBZ3
-	Ij7ylOWivzK0naMpU7ST0DJolYowYKJvcpE8LXdtnlq4I9w5U35CgBmZBsdvSl4WGeGZoxuJqLB
-	gqnTht3bH+PeXByj8w690p0Upsgo56vjjppjKnxPJ2gIweTYjsaCmu+d3IwO7mGiipXt+grpQuc
-	8jiEjJNsnaXPrhAlOsoD2FCg3vmXM6h3BmS0MzFIJgP6P5I6IW4f82VQ22U5gBaT0BBgGqLnZBg
-	OYvan+TJQz9tPmL5Me3Zr2cloBGEOoNmV1wYoU9nyPFhwkLD0Oa9jgmKUgnhIl5/ISEPaUqlWuZ
-	L08u0skqzrXS1to6uVFVjxkMMYP+/BuT4SuSo18l6KkdM996CTSbcjJwnnArKaj/Mga9+Pq1lgW
-	OUaEobEgUlAaCjcdbeFnbo0BPFuAwdMf4vZiTvTSbTd4CwTQwxDUY4LL906GWaln6w+Dd1XTl/r
-	QocTsit+IRoD7VLPpzXjWCMjpH4ZJ2QAdl0gy1WZk7L65OGWeCUL0hJSupE7fTembCjZoNLQ8VJ
-	1bDIkIj2fuD/wRb1moV/VobQmJ/A0Z7T8/Rz7Yd6FWth6yyNswir8JLbERZ+DYv35Gdq1VRTeE9
-	VtuJR4kaSj8+pzwK2xikvdS9Kr3hbVpBdCnoyu4E5Wttk1IbHFHga4258wF9fT3uATdcWnmWNov
-	kMrrH0VLyLU=
-X-Received: by 2002:a05:6402:370e:b0:6b6:eefc:ae7a with SMTP id 4fb4d7f45d1cf-6bcc04e6078mr4674721a12.4.1796635448149;
-        Mon, 07 Dec 2026 01:24:08 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfba586sm2949125a12.15.2026.12.07.01.24.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:24:07 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U2e+8ZbJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mk4W8zj3;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HGpTShK3;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9dV43iWG
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2A6EA3F457;
+	Mon,  7 Dec 2026 09:18:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796635123; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=U2e+8ZbJbaLzk+uvcy6HVoy7JfpFgy5Cp2yh9Rv6eA8Wy3EtDeSCUff7PlN1Hwa3cMtXVF
+	wLX0XTKFt7OeajhHmd54b8Gx4rlKvwS4fgsptACA5goygctP4bsmt9KeMEb52+vnyIbuFk
+	o0koklB/gAP2LUXDepQpWPyB+mgPOm0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796635123;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=mk4W8zj3n6lw0nWjU2w85fTXsul+mrUdK3xonfKIibuXBfhwm0wE/C9DNZl7Ns5CpxUbOY
+	FDhUchNQkKs6b8Ag==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796635122; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=HGpTShK36FHPaT+/5qyDC8aKrsWUaf5psdmXLEoeqlxL4KwFFkErOiv6BPvLE5Pf67MKLi
+	S8YfclZOeebHJTFTisUZW2LY5FM6S7P/sUCLLecbCpYSPtAKhW/fg2Tl/ChCzaHGmzKoYC
+	gYWu55tu1J1zejaU++POQCySarRwzew=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796635122;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
+	b=9dV43iWGWbMzGAXjsuLuqudIxIErv3RMt9mmu8oKTsaKnKOhGtdT6aZiplkf0LFqFssrOC
+	zqaPCQfd5y+k4zAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC2451352B;
+	Mon,  7 Dec 2026 09:18:41 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id W3zFIvF5FmvcJgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 09:18:41 +0000
+Date: Mon, 07 Dec 2026 10:18:41 +0100
+Message-ID: <87pkvdqwi6.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: ivan@novikov.lv
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Felix Fietkau <nbd@nbd.name>,
-	Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Lee Jones <lee@kernel.org>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	P Praneesh <praneesh.p@oss.qualcomm.com>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next v2 1/3] wifi: mac80211: count the segments of a received GSO frame
-Date: Mon,  7 Dec 2026 10:24:02 +0100
-Message-ID: <20261207092404.3302929-2-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207092404.3302929-1-julius@bairaktaris.de>
-References: <20261207092404.3302929-1-julius@bairaktaris.de>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: hda/realtek: Fix headset mic and buttons on Acer Predator PT315-53
+In-Reply-To: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
+References: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,149 +111,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,novikov.lv:email]
+X-Spam-Score: -12.30
 
-A driver with rx decap offload may merge consecutive in-order TCP frames
-of one station into a GSO frame before it hands it over, as GRO would
-on the netdev. ieee80211_rx_8023() counts every frame it takes as one:
-one packet, fragment and MSDU of the station, one packet of the netdev,
-and the bytes of the merged frame, which carries the headers of its
-first segment only. The counters then report fewer frames and bytes
-than the station sent.
+On Fri, 04 Dec 2026 05:27:49 +0100,
+Ivan Novikov via B4 Relay wrote:
+> 
+> From: Ivan Novikov <ivan@novikov.lv>
+> 
+> The Acer Predator Triton 300 PT315-53 (ALC295, SSID 1025:1540) leaves
+> the combo jack mic pin (0x19) unconfigured in the BIOS, so a TRRS
+> headset plugged into the combo jack has no working microphone.
+> 
+> Configuring 0x19 as a headset mic is not enough on its own: the pin's
+> presence detect only reports a plugged mic once the jack has been put
+> into headset mode, and the driver switches the jack to headset mode
+> only while the headset mic is the selected input.  With auto-mic
+> enabled the internal mic therefore always wins and the jack stays in
+> headphone mode, which records nothing but noise.
+> 
+> Expose 0x19 as an always-present headset mic, disable auto-mic so the
+> input is chosen by the user (selecting the headset mic switches the
+> jack mode and runs the CTIA/OMTP detection), and enable the headset
+> key detection so the inline volume buttons work.
+> 
+> Tested with a 4-pole CTIA IEM headset: the mic records with headset
+> mode active, volume up/down keys are reported, and the internal mic
+> keeps working when selected.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ivan Novikov <ivan@novikov.lv>
+> ---
+> ALC2XX_FIXUP_HEADSET_MIC, used for several Acer Nitro models with the
+> same codec, is not enough on this machine: it configures the pin but
+> never switches the combo jack into headset mode, so the mic records
+> only noise.  The new fixup follows alc287_fixup_legion_16iax10h_aw88399(),
+> which combines alc_fixup_headset_mode_no_hp_mic(), alc_fixup_headset_jack()
+> and suppress_auto_mic in the same way.
+> ---
+>  sound/hda/codecs/realtek/alc269.c | 31 +++++++++++++++++++++++++++++++
+>  1 file changed, 31 insertions(+)
+> 
+> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+> index a4b433387..30c09842d 100644
+> --- a/sound/hda/codecs/realtek/alc269.c
+> +++ b/sound/hda/codecs/realtek/alc269.c
+> @@ -3993,6 +3993,30 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
+>  	}
+>  }
+>  
+> +/*
+> + * Acer Predator PT315-53: the BIOS leaves the combo jack mic (0x19) unconfigured.
+> + * Its presence detect only works once the jack is switched to headset mode, which
+> + * the driver does only while the headset mic is the selected input, so auto-mic can
+> + * never pick it.  Expose it as an always-present headset mic with manual input
+> + * selection (selecting it switches the jack mode), and enable the inline buttons.
+> + */
 
-Count a TCP GSO frame as its gso_segs frames, and its bytes as those of
-the frames it was merged from: its length plus the headers, up to the
-end of the TCP header, of every segment after the first. Any other
-frame counts as before.
+Could you reduce the comments to a more concise one?
+If it's given by AI, instruct so.
 
-A merged frame to another station of the same interface takes the
-internal forward of ieee80211_rx_8023(), which sets ETH_P_802_3 as the
-protocol and the network header on the MAC header. The segmentation of
-the frame on the way out then fails: skb_mac_gso_segment() finds no
-handler for the protocol, and a driver that segments in hardware reads
-the IP header at offset 0. Give a GSO frame the protocol of its
-Ethernet header and its network header behind it; any other frame is
-forwarded as before.
+> @@ -9136,6 +9166,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+>  	{.id = ALC285_FIXUP_HP_GPIO_AMP_INIT, .name = "alc285-hp-amp-init"},
+>  	{.id = ALC236_FIXUP_LENOVO_INV_DMIC, .name = "alc236-fixup-lenovo-inv-mic"},
+>  	{.id = ALC2XX_FIXUP_HEADSET_MIC, .name = "alc2xx-fixup-headset-mic"},
+> +	{.id = ALC295_FIXUP_ACER_HEADSET_JACK, .name = "alc295-acer-headset-jack"},
+>  	{.id = ALC245_FIXUP_BASS_HP_DAC, .name = "alc245-fixup-bass-hp-dac"},
+>  	{.id = ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO, .name = "alc256-honor-mrb-xxx-m1020-audio"},
+>  	{.id = ALC287_FIXUP_LENOVO_LEGION_AW88399, .name = "alc287-lenovo-legion-aw88399"},
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2: no change since the RFC.
+We don't need a new model string unless it's inevitably required.
+Usually user can apply the existing quirk with ID alias XXXX:YYYY,
+instead.
 
- net/mac80211/rx.c | 61 +++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 54 insertions(+), 7 deletions(-)
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index a2356cd176914..69e7114517825 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -19,6 +19,7 @@
- #include <linux/export.h>
- #include <linux/kcov.h>
- #include <linux/bitops.h>
-+#include <linux/tcp.h>
- #include <kunit/visibility.h>
- #include <net/mac80211.h>
- #include <net/ieee80211_radiotap.h>
-@@ -4946,6 +4947,33 @@ void ieee80211_check_fast_rx_iface(struct ieee80211_sub_if_data *sdata)
- 	__ieee80211_check_fast_rx_iface(sdata);
- }
- 
-+/*
-+ * The frames a received 802.3 frame stands for: one, or the segments of a TCP
-+ * GSO frame that the driver merged from consecutive frames of a stream, each
-+ * of which carried the headers the merged one has. @extra is set to the bytes
-+ * of those headers the merged frame no longer carries.
-+ */
-+static unsigned int ieee80211_rx_8023_segs(struct sk_buff *skb,
-+					   unsigned int *extra)
-+{
-+	unsigned int segs, hdrlen;
-+
-+	*extra = 0;
-+	if (!skb_is_gso(skb) || !skb_is_gso_tcp(skb) ||
-+	    !skb_transport_header_was_set(skb))
-+		return 1;
-+
-+	hdrlen = skb_transport_offset(skb) + sizeof(struct tcphdr);
-+	if (skb_headlen(skb) < hdrlen)
-+		return 1;
-+
-+	segs = max_t(unsigned int, skb_shinfo(skb)->gso_segs, 1);
-+	hdrlen += tcp_hdrlen(skb) - sizeof(struct tcphdr);
-+	*extra = (segs - 1) * hdrlen;
-+
-+	return segs;
-+}
-+
- static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 			      struct ieee80211_fast_rx *fast_rx,
- 			      int orig_len)
-@@ -4956,6 +4984,8 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 	struct sk_buff *skb = rx->skb;
- 	void *sa = skb->data + ETH_ALEN;
- 	void *da = skb->data;
-+	struct pcpu_sw_netstats *tstats;
-+	unsigned int segs, extra;
- 
- 	if (WARN_ON_ONCE(!link_sta)) {
- 		dev_kfree_skb(rx->skb);
-@@ -4995,12 +5025,17 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 	stats->last_rx = jiffies;
- 	stats->last_rate = sta_stats_encode_rate(status);
- 
--	stats->fragments++;
--	stats->packets++;
-+	segs = ieee80211_rx_8023_segs(skb, &extra);
-+	stats->fragments += segs;
-+	stats->packets += segs;
- 
- 	skb->dev = fast_rx->dev;
- 
--	dev_sw_netstats_rx_add(fast_rx->dev, skb->len);
-+	tstats = this_cpu_ptr(fast_rx->dev->tstats);
-+	u64_stats_update_begin(&tstats->syncp);
-+	u64_stats_add(&tstats->rx_packets, segs);
-+	u64_stats_add(&tstats->rx_bytes, skb->len + extra);
-+	u64_stats_update_end(&tstats->syncp);
- 
- 	/* The seqno index has the same property as needed
- 	 * for the rx_msdu field, i.e. it is IEEE80211_NUM_TIDS
-@@ -5008,8 +5043,8 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 	 * frame, so count MSDUs.
- 	 */
- 	u64_stats_update_begin(&stats->syncp);
--	u64_stats_inc(&stats->msdu[rx->seqno_idx]);
--	u64_stats_add(&stats->bytes, orig_len);
-+	u64_stats_add(&stats->msdu[rx->seqno_idx], segs);
-+	u64_stats_add(&stats->bytes, orig_len + extra);
- 	u64_stats_update_end(&stats->syncp);
- 
- 	if (fast_rx->internal_forward) {
-@@ -5029,9 +5064,21 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 			 * reclassifying the frame (see cfg80211_classify8021d).
- 			 */
- 			xmit_skb->priority += 256;
--			xmit_skb->protocol = htons(ETH_P_802_3);
--			skb_reset_network_header(xmit_skb);
- 			skb_reset_mac_header(xmit_skb);
-+			/*
-+			 * A GSO frame is cut into its segments on the way
-+			 * out, which needs the protocol and network header
-+			 * it was merged with: with ETH_P_802_3 and the
-+			 * network header on the MAC header, the segmentation
-+			 * finds no IP header.
-+			 */
-+			if (skb_is_gso(xmit_skb)) {
-+				xmit_skb->protocol = eth_hdr(xmit_skb)->h_proto;
-+				skb_set_network_header(xmit_skb, ETH_HLEN);
-+			} else {
-+				xmit_skb->protocol = htons(ETH_P_802_3);
-+				skb_reset_network_header(xmit_skb);
-+			}
- 			dev_queue_xmit(xmit_skb);
- 		}
- 
--- 
-2.53.0
+thanks,
 
+Takashi
