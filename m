@@ -1,64 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796659907;
-	b=VtEI8I7+p2NS7rQQwNbdIvtvlBSoTR6gAZkgFDoOql0hBecaz243p4tfQAEJTOE4ATib
-	 GvbxxqRyNGqDbNiOve9zE+bwAe214+xqwTPSv1LNr5FexOuEN07Zb2ZQOQUt5u48tXVWR
-	 av5yMn/NjqatJsudD6wsvqT9ds7noCvfXPF4z0L1isxTAdYPh+h9M2hRYamGDebKEk43d
-	 fSQoLSay/hPnvMBsh6BrUOMM7azr05eem2Ad7dhOGDGFmeSaV+uY4Lkjl1AkPwq+nscoX
-	 l1yMvTqMCLv+SnaXUEJxwWX5osyJDUv+cRWINGYXuIoMjab8xfxenJrGceIFdXEclxA==
+	b=q4DfbTDWdbiU0Zqm5EVmC5/aJ6Ijr6wCuWhvo4jUbZnd+aP0HEuWII11+NOrP9Ujr1Qs
+	 TnCjek38qH8a8pFIXzIwjsL7suUv2tLoysXt8ktvcj57nVVomjJt9yIqqVZLFqQGJAMkm
+	 oGbkljjiq6QJHiaFfvLKjSxEZYkvjBACoVKM+wwAmDz6nFdnVMr8/qs7xH6Drfhw/3oOG
+	 hC3xnF7FiJpZNUmr7vGZlWwUn0gd4wxUP9Zsn4+SomuiNvfQ+g7TZYIwRvC1pWJwYIwea
+	 4JnUcWd9l7nd75gWQkr5a9y3SS56TEtKi6Fc1enERPF+hN/B6N+I5W1Za030aCKC7bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796659907;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=G5w8hk5UZpviJFEWdQK6ODKV8nOtnxOMIf23qdZ92NM=;
-	b=xeoGaaSHdESFNKKVx0RN+DgM0IWwA6/kalBZjcMZS/Rl7OMmYtt7AKVNtgcZ7pZyykKK
-	 ttwfGqXjykQwwB4rlXpeoopkq5NzdSd77q3EGzah1oAzWUizAsSvWVt/PPd9jmSIqrblO
-	 HRSMPJMBnRoMtbT+Oi82X9k30b7BWVhxzJQU21V1trQnP+ROxzl50xEvt0uW/iYsM0Wfe
-	 zaAg5CA3Hh4AgllqFSxKNpyvOF/UjEYtwXiA+Sf+bTNKJsNwoXcF+p0WlcBb+UvhbNmUZ
-	 uXn6DqPbav4UNAmB8i7Pb3nmyF8Y5rORiPJVrIGienQViHuiIjpX08NjebJp4OFQa9w==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=0f80v41kGzDz6ww3dhajhC9FIw7j9bxuFg69AGSDJFY=;
+	b=A375G31DearmhYMvMTjsMnqizvAPTaI3VPr/G5pBsQ9gxrfNLzORv+BBOzgoR7Ep5A4+
+	 Uct1tp66/4Gm7XnujmkNJE4YjcsrqoInWxTgJTXjro38o173L9/g+nLmRoGvTNTy2K6Z/
+	 y6+LM74BtQoyfme4WlawxGdKUF1t14ytb/FOTLsts6cjd38gYue6scj5b+UJ1JPzYi1Nk
+	 EwHIEjI8QWLSPd5UAF5H8Ap/lv7azP+yFOE81FEd30wy/E38cKIFfNM3jthkZ3hVJVSnp
+	 OU/pDt1xzWwqvwI5jDDhk/7pWUHdJlP0uhNSMIPT3bglxlDBjKwlsAygYzAOmm4QGCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xoDdI89V;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oJN7wQym;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=czJbKZ0e;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EC4606CC73;
-	Mon,  7 Dec 2026 16:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EC4606CC73
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA2D606CC6E
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA2D606CC6E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xoDdI89V;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=oJN7wQym
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659905;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G5w8hk5UZpviJFEWdQK6ODKV8nOtnxOMIf23qdZ92NM=;
-	b=xoDdI89VK3vZcSLrZc0gMpnf6EDq71XWXU0OFw5SpujxzkQFuF8O4LDn1VynLESv4Q0IoK
-	4ukRErGQlOTzKMTZ6XqOqdQNPvvjW5GHbtJFTAYheGYVTZyhcCltGK3XtdRiYQBwqeNqJu
-	isFHZ6TQY2SVqxs56YytoJS5jQdqjV7TsF35h3KGNDYAxIAWYPZycsjIf8xOeNzmZjKl5N
-	g3IH4a1DyFYXdAGjILxQnQGeO/H1fcmRRQTma962twalVKtGF1Mao5xlHSG9etr287Wg9s
-	hJUzJKgRMukTnxAe0uDUkIqOcFFfUPTeJaeGdYhENSSnroT3qqlHcRLdvj17kA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659905;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G5w8hk5UZpviJFEWdQK6ODKV8nOtnxOMIf23qdZ92NM=;
-	b=oJN7wQymPNadooSdrmCPFcNg+4JWw7j0xDr00c++cbPyNDEpyoINnveQnvZxPuTfkGTH9a
-	2w74a+5hqHHSIIAQ==
-Date: Mon, 07 Dec 2026 17:10:32 +0100
-Subject: [PATCH 31/40] hrtimer: Add support for auxiliary clocks
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=czJbKZ0e
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso40837565e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796659905; x=1797264705; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0f80v41kGzDz6ww3dhajhC9FIw7j9bxuFg69AGSDJFY=;
+        b=czJbKZ0efvYdldhpAVkBFhYsu0PtEOjMorfqHpczBAXhCxR448EM3+/iVuAITXo0jQ
+         xn0YPS8s40FU1wPj0WPlo8HEcxk7WlZmZVNDPOvRoTqndzq4mjILXsJSsb5q5r4ZhhT8
+         dqBou1gGk/1yy8RnSy9JTvKXs/FSdwtDIrHAClQ6NauIjU4YwEDCmWRg5i8diek48+3p
+         KLDROWulRn0w5MnowNhR9AX5bzQy49u/0e7U/qFJ0gYsfSjpwFJMy8HeCYpiVyKuq2pb
+         X76P/GX8gLcVOaCvYwE07TtMl9Q5PpvkGwpkIN86DfGmcrhHWX4AUTW7CQUCs5U378xR
+         Rxew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659905; x=1797264705;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0f80v41kGzDz6ww3dhajhC9FIw7j9bxuFg69AGSDJFY=;
+        b=vNdRzd3/iodHdPxx2zu4K0uL74l8UgCg5BSwfNLZ3NoiieulFR7T3/orq08Z9F7rft
+         HPKi7OmtgnDNXAXlxjvqMMivsBJpojz2An4IFePwDFEWulWfZLbLVYF0zXuU2FkSchns
+         uHC8HQEE5AshJaibWxhP4I+1smTqWsw6JujaTjI2YElfTUu2Yr3N7vyTian08ohwmoVA
+         67aTtvn9MYC+OonIt77MS6CLBowZQ9kituvZcrxypDPz5zrImk9WFEhowYI9hKNNpHIl
+         ib+N5VJbq8BcRqQKYI5IhDqS9c+VEoQT90fKJ0CnjX6EOJzBla+S8gQ5E5VQDBcCwTZO
+         ezmg==
+X-Forwarded-Encrypted: i=1; AL+hErEZcjIXiFl5MXRzMiP0vl7QJ4A65ZZcvReFnlv8l/ok/ih97w/25btAYznxrfMECCQ7mc+BiD/1VQx6wps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6/y06Xf6Hy26RgSkOoM4JmuallelnASDTYND/NJQiUyanpobo
+	4JlnHTwJgpgtLnZX4yW62isbgMyBI9XITFqh7X69VWlWsyHCWap+aKvPN0PqCLep3p0=
+X-Gm-Gg: AZFdTZdFVUbKfsCW/uI3curb/cwHqeCF4kAt6MpW8fQHAGeaS0dV9P/Z5CZEHqsVFml
+	BkRqlZlsyRMOaacax7LWdfwKC0RaA1pib6rzTsqLH3gcKmup/pNr+3i0up+E2BZM2axcIeFVLck
+	TgAI+CSxK75yETSdOHv7MPvTcWkzHalqVHt5R9YMsmKV2Xa2P56MlH1LzDcg4wMkt8JTAQ/HLel
+	1t4SanBRZLvaOvH6ucXVcnx8Q3ytnpU3Cyf2vVv6KVi0JiE846uKQcNJ3LdkzRvaF2aasDA0iHd
+	YdLOrXlo2IK96cJy3W7zCWbjln+gtJ1GRpFU0yc5USdy8/DypeK9MbsB1qnvEKUnXFUrwAw3Rmz
+	dt/u+Q4e4VfQHHrZUj2BulgWthp0JvTHxMTT++6o7frIHBbOVjPH5QZHpW7ROHWa84WA57Jt6FB
+	LvfMwZIPHlw3A9kCE5yofu84BY18u+ArLAhQ4P1NUveG3e+lizTnIPnv51iZUSwKkFgBQTsuwYR
+	igdGFqXrK68xfkbpxgKCR1cqOc78yvZYSApsJBvZTcZ3MXjNBhhGIgMdDnovyARBUiSL585/wEd
+	Ypiu5u2paP8fx/YzZbZJc+59dQuisI5/nEhphYSMhStFWKrwe3M=
+X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr214696205e9.26.1796659904733;
+        Mon, 07 Dec 2026 08:11:44 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:11:44 -0800 (PST)
+From: Guillaume La Roque <glaroque@baylibre.com>
+Subject: [PATCH v5 00/11] drm/meson: add a second RGB plane on G12A
+Date: Mon, 07 Dec 2026 17:10:44 +0100
+Message-Id: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,300 +93,123 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-31-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Anna-Maria Behnsen <anna-maria@linutronix.de>, 
- Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@kernel.org>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
- Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=9612;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=5AMV8F6ktPJqlNPzaDWV0K7qtRr6iIrso7+mOG3/wbg=;
- b=9L2pE5qkNt1fgnZRoClfgEHgJD3Hek4uz/fXZ1TJ4PO30M61plAyNoVUzw+jYzn5BtaHYQdgz
- EOJpLKF4KAHDyK26Sxx9mlw3LXTu9pFCrsepiIX6RqqvPzVkROnLQNM
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIzaFmsC/4XQ3U4DIRAF4FdpuBaFAXa3XvkejRf8TLsYFxrYk
+ jbNvrtQNRq3iXccMnw5w5VkTB4zed5cScLis4+hBvWwIXbU4YDUu5oJMOg4B0knzDHQAwdNY3Z
+ AQRo+aGE5swOpr44J9/58E3evnzmfzBvauTFtwuiM1CQd7NiuXJro5LN9+j7QgOe5DY4+zzFdb
+ t0Kb+BXDcFWNQqnjGq9HUAwZoHhi9GXd28SPto4kdakwA8BTKwJqMSgpVa9E4DA7hDiH0JUAuy
+ +73rYGuXUHUL+Jtb/WWRbxAnVCcmccd0fYlmWD45c7aS1AQAA
+X-Change-ID: 20261124-meson-g12a-osd2-24b18a3c10c8
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Jourdan <mjourdan@baylibre.com>, 
+ Chris Wilson <chris@chris-wilson.co.uk>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
+ Guillaume La Roque <glaroque@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=4204;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=7/jd2EXE2ZhmYjhtNYxlWoZaXGCzRkgZ2zjJY6ybf/Y=;
+ b=4+EqG/kqsPUakWO03/3+8QrcnKT6QcUTOUfLxAtJYdOSf81Ljtjnd1O4mO5yCDYQS2vuAOU/Y
+ 4kt5EB1rrfUC+ESYufvEXwUzIW8yCLzJwT4Ix2J/VQFeL6dIi+iLOo1
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 
-Extend the hrtimer subsystem to also handle auxiliary clocks if those
-are enabled.
+VD1 only accepts YUV buffers. Add OSD2 as a second RGB plane on G12A,
+G12B and SM1.
 
-These hrtimers will be used to implement clock_nanosleep() for
-auxiliary clocks in a later patch.
+OSD2 supports linear 32-bit RGB buffers, alpha blending and clipping.
+Scaling, AFBC and interlaced output are not supported.
 
-In contrast to the regular clocks, auxiliary clocks can be disabled at
-runtime. Queued timers for disabled clocks will be aborted.
+Tested on VIM3 with modetest and atomic KMS tests: 1080p, 720p, clipping,
+framebuffer offsets, alpha and enable/disable cycles. Canvas pitch limits
+and devices-only suspend/resume also pass. On v2, a green 100x100 OSD2
+plane at (1000,600) was checked against a border drawn by the primary
+plane.
 
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+Runtime testing is limited to VIM3 (G12B); G12A and SM1 are untested.
+
+Based on drm-misc-next at b5a1ab58fb65.
+Built for arm64 with Clang and W=1.
+
 ---
- include/linux/hrtimer_bases.h |  31 +++++++++++-
- kernel/time/hrtimer.c         | 114 ++++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 141 insertions(+), 4 deletions(-)
+Changes in v5:
+- Sashiko found an early canvas release on unbind (patch 9) and a clipping
+  overflow at INT_MIN (patch 10) during local runs.
+- Check OSD1 address alignment even when the plane is fully clipped.
+- Check the AFBC offset and size at framebuffer creation. Use the
+  superblock-aligned height for the G12A decoder.
+- Send the flip event after the OSD and VD1 updates. Keep the old
+  framebuffer until that flip completes.
+- Stop ENCI on CVBS disable.
+- Set up the OSD2 canvas before enabling the plane.
+- Link to v4: https://patch.msgid.link/20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com
 
-diff --git a/include/linux/hrtimer_bases.h b/include/linux/hrtimer_bases.h
-index ec51c877c338..620e3786cb3c 100644
---- a/include/linux/hrtimer_bases.h
-+++ b/include/linux/hrtimer_bases.h
-@@ -25,6 +25,7 @@
-  * @running:		pointer to the currently running hrtimer
-  * @active:		red black tree root node for the active timers
-  * @offset:		Pointer to the offset of this clock to the monotonic base.
-+ * @aux_mono_conv:	Conversion parameters between CLOCK_AUX and CLOCK_MONOTONIC.
-  */
- struct hrtimer_clock_base {
- 	struct hrtimer_cpu_base		*cpu_base;
-@@ -34,7 +35,10 @@ struct hrtimer_clock_base {
- 	ktime_t				expires_next;
- 	struct hrtimer			*running;
- 	struct timerqueue_linked_head	active;
--	const ktime_t			*offset;
-+	union {
-+		const ktime_t			*offset;
-+		const struct tk_aux_mono_conv	*aux_mono_conv;
-+	};
- } __hrtimer_clock_base_align;
- 
- enum hrtimer_base_type {
-@@ -42,13 +46,38 @@ enum hrtimer_base_type {
- 	HRTIMER_BASE_REALTIME,
- 	HRTIMER_BASE_BOOTTIME,
- 	HRTIMER_BASE_TAI,
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+	HRTIMER_BASE_AUX0,
-+	HRTIMER_BASE_AUX1,
-+	HRTIMER_BASE_AUX2,
-+	HRTIMER_BASE_AUX3,
-+	HRTIMER_BASE_AUX4,
-+	HRTIMER_BASE_AUX5,
-+	HRTIMER_BASE_AUX6,
-+	HRTIMER_BASE_AUX7,
-+#endif
- 	HRTIMER_BASE_MONOTONIC_SOFT,
- 	HRTIMER_BASE_REALTIME_SOFT,
- 	HRTIMER_BASE_BOOTTIME_SOFT,
- 	HRTIMER_BASE_TAI_SOFT,
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+	HRTIMER_BASE_AUX0_SOFT,
-+	HRTIMER_BASE_AUX1_SOFT,
-+	HRTIMER_BASE_AUX2_SOFT,
-+	HRTIMER_BASE_AUX3_SOFT,
-+	HRTIMER_BASE_AUX4_SOFT,
-+	HRTIMER_BASE_AUX5_SOFT,
-+	HRTIMER_BASE_AUX6_SOFT,
-+	HRTIMER_BASE_AUX7_SOFT,
-+#endif
- 	HRTIMER_MAX_CLOCK_BASES
- };
- 
-+#ifndef CONFIG_POSIX_AUX_CLOCKS
-+/* Unresolvable dummy symbols */
-+extern int HRTIMER_BASE_AUX0, HRTIMER_BASE_AUX0_SOFT;
-+#endif
-+
- /**
-  * struct hrtimer_cpu_base - the per cpu clock bases
-  * @lock:			lock protecting the base and associated clock bases and timers
-diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
-index a03b03488a38..60b7c5d5d0a0 100644
---- a/kernel/time/hrtimer.c
-+++ b/kernel/time/hrtimer.c
-@@ -89,6 +89,18 @@
- #define HRTIMER_ACTIVE_SOFT	(HRTIMER_ACTIVE_HARD << MASK_SHIFT)
- #define HRTIMER_ACTIVE_ALL	(HRTIMER_ACTIVE_SOFT | HRTIMER_ACTIVE_HARD)
- 
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+#define HRTIMER_ACTIVE_SYSTEM	(BIT(HRTIMER_BASE_MONOTONIC) | BIT(HRTIMER_BASE_MONOTONIC_SOFT) | \
-+				 BIT(HRTIMER_BASE_REALTIME) | BIT(HRTIMER_BASE_REALTIME_SOFT) |   \
-+				 BIT(HRTIMER_BASE_BOOTTIME) | BIT(HRTIMER_BASE_BOOTTIME_SOFT) |   \
-+				 BIT(HRTIMER_BASE_TAI) | BIT(HRTIMER_BASE_TAI_SOFT))
-+#define HRTIMER_ACTIVE_AUX	(GENMASK(HRTIMER_BASE_AUX7, HRTIMER_BASE_AUX0) | \
-+				 GENMASK(HRTIMER_BASE_AUX7_SOFT, HRTIMER_BASE_AUX0_SOFT))
-+#else
-+#define HRTIMER_ACTIVE_SYSTEM	(~0)
-+#define HRTIMER_ACTIVE_AUX	0
-+#endif
-+
- static void retrigger_next_event(void *arg);
- static ktime_t __hrtimer_cb_get_time(clockid_t clock_id);
- 
-@@ -112,14 +124,38 @@ DEFINE_PER_CPU(struct hrtimer_cpu_base, hrtimer_bases) =
- 		BASE_INIT(HRTIMER_BASE_REALTIME,	CLOCK_REALTIME),
- 		BASE_INIT(HRTIMER_BASE_BOOTTIME,	CLOCK_BOOTTIME),
- 		BASE_INIT(HRTIMER_BASE_TAI,		CLOCK_TAI),
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+		BASE_INIT(HRTIMER_BASE_AUX0,		CLOCK_AUX + 0),
-+		BASE_INIT(HRTIMER_BASE_AUX1,		CLOCK_AUX + 1),
-+		BASE_INIT(HRTIMER_BASE_AUX2,		CLOCK_AUX + 2),
-+		BASE_INIT(HRTIMER_BASE_AUX3,		CLOCK_AUX + 3),
-+		BASE_INIT(HRTIMER_BASE_AUX4,		CLOCK_AUX + 4),
-+		BASE_INIT(HRTIMER_BASE_AUX5,		CLOCK_AUX + 5),
-+		BASE_INIT(HRTIMER_BASE_AUX6,		CLOCK_AUX + 6),
-+		BASE_INIT(HRTIMER_BASE_AUX7,		CLOCK_AUX + 7),
-+#endif /* CONFIG_POSIX_AUX_CLOCKS */
- 		BASE_INIT(HRTIMER_BASE_MONOTONIC_SOFT,	CLOCK_MONOTONIC),
- 		BASE_INIT(HRTIMER_BASE_REALTIME_SOFT,	CLOCK_REALTIME),
- 		BASE_INIT(HRTIMER_BASE_BOOTTIME_SOFT,	CLOCK_BOOTTIME),
- 		BASE_INIT(HRTIMER_BASE_TAI_SOFT,	CLOCK_TAI),
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+		BASE_INIT(HRTIMER_BASE_AUX0_SOFT,	CLOCK_AUX + 0),
-+		BASE_INIT(HRTIMER_BASE_AUX1_SOFT,	CLOCK_AUX + 1),
-+		BASE_INIT(HRTIMER_BASE_AUX2_SOFT,	CLOCK_AUX + 2),
-+		BASE_INIT(HRTIMER_BASE_AUX3_SOFT,	CLOCK_AUX + 3),
-+		BASE_INIT(HRTIMER_BASE_AUX4_SOFT,	CLOCK_AUX + 4),
-+		BASE_INIT(HRTIMER_BASE_AUX5_SOFT,	CLOCK_AUX + 5),
-+		BASE_INIT(HRTIMER_BASE_AUX6_SOFT,	CLOCK_AUX + 6),
-+		BASE_INIT(HRTIMER_BASE_AUX7_SOFT,	CLOCK_AUX + 7),
-+#endif /* CONFIG_POSIX_AUX_CLOCKS */
- 	},
- 	.csd = CSD_INIT(retrigger_next_event, NULL)
- };
- 
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+static_assert(HRTIMER_BASE_MONOTONIC_SOFT - HRTIMER_BASE_AUX0 == MAX_AUX_CLOCKS);
-+#endif
-+
- static inline bool hrtimer_base_is_online(struct hrtimer_cpu_base *base)
- {
- 	if (!IS_ENABLED(CONFIG_HOTPLUG_CPU))
-@@ -134,9 +170,20 @@ bool hrtimer_clock_base_has_active_disabled(const struct hrtimer_cpu_base *base)
- 	return hrtimer_cpubase_disabled_bases(base) & base->active_bases;
- }
- 
-+static __always_inline bool hrtimer_base_is_aux_clock(const struct hrtimer_clock_base *base)
-+{
-+	return clockid_is_aux_clock(base->clockid);
-+}
-+
- static ktime_t hrtimer_expires_to_monotonic(const struct hrtimer_clock_base *base, ktime_t t)
- {
--	return ktime_sub(t, *base->offset);
-+	if (likely(!hrtimer_base_is_aux_clock(base)))
-+		return ktime_sub(t, *base->offset);
-+
-+	/* Disabled auxiliary clocks should have been handled by the caller. */
-+	WARN_ON_ONCE(hrtimer_base_is_disabled(base));
-+
-+	return ktime_aux_to_mono(base->aux_mono_conv, t);
- }
- 
- #ifdef CONFIG_HIGH_RES_TIMERS
-@@ -697,11 +744,29 @@ static ktime_t hrtimer_update_next_event(struct hrtimer_cpu_base *cpu_base)
- 	return expires_next;
- }
- 
-+static inline void hrtimer_update_disabled_bases(struct hrtimer_cpu_base *base)
-+{
-+#ifdef CONFIG_POSIX_AUX_CLOCKS
-+	unsigned int enabled_bases;
-+
-+	enabled_bases = base->tk_offsets.conv_aux_valid[0];
-+	enabled_bases = enabled_bases << HRTIMER_BASE_AUX0 |
-+			enabled_bases << HRTIMER_BASE_AUX0_SOFT;
-+
-+	base->disabled_bases = ~enabled_bases & HRTIMER_ACTIVE_AUX;
-+#endif
-+}
-+
- static inline ktime_t hrtimer_update_base(struct hrtimer_cpu_base *base)
- {
-+	ktime_t now;
-+
- 	lockdep_assert_held(&base->lock);
- 
--	return ktime_get_update_offsets_now(&base->tk_offsets);
-+	now = ktime_get_update_offsets_now(&base->tk_offsets);
-+	hrtimer_update_disabled_bases(base);
-+
-+	return now;
- }
- 
- /*
-@@ -1908,6 +1973,11 @@ static inline int hrtimer_clockid_to_base(clockid_t clock_id)
- 		return HRTIMER_BASE_BOOTTIME;
- 	case CLOCK_TAI:
- 		return HRTIMER_BASE_TAI;
-+	case CLOCK_AUX ... CLOCK_AUX_LAST:
-+		if (!IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS))
-+			break;
-+
-+		return HRTIMER_BASE_AUX0 + clock_id - CLOCK_AUX;
- 	}
- 
- 	WARN(1, "Invalid clockid %d. Using MONOTONIC\n", clock_id);
-@@ -1925,6 +1995,20 @@ static ktime_t __hrtimer_cb_get_time(clockid_t clock_id)
- 		return ktime_get_boottime();
- 	case CLOCK_TAI:
- 		return ktime_get_clocktai();
-+	case CLOCK_AUX ... CLOCK_AUX_LAST:
-+		if (!IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS))
-+			break;
-+
-+		ktime_t kt;
-+
-+		if (ktime_get_aux(clock_id, &kt))
-+			return kt;
-+
-+		/*
-+		 * Timers for disabled clocks expire instantly.
-+		 * Make sure that their expiration is in the past.
-+		 */
-+		return KTIME_MAX;
- 	}
- 
- 	WARN(1, "Invalid clockid %d. Using MONOTONIC\n", clock_id);
-@@ -2171,12 +2255,33 @@ static void hrtimer_run_base(struct hrtimer_cpu_base *cpu_base, struct hrtimer_c
- static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now,
- 				 unsigned long flags, unsigned int active_mask)
- {
--	unsigned int active = cpu_base->active_bases & active_mask;
- 	struct hrtimer_clock_base *base;
-+	unsigned int active;
- 
-+	active = cpu_base->active_bases & active_mask & HRTIMER_ACTIVE_SYSTEM;
- 	for_each_active_base(base, cpu_base, active)
- 		hrtimer_run_base(cpu_base, base, ktime_add(now, *base->offset), flags, active_mask,
- 				 /* is_aborted= */ false);
-+
-+	if (!IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS))
-+		return;
-+
-+	active_mask &= HRTIMER_ACTIVE_AUX;
-+
-+	active = cpu_base->active_bases & ~hrtimer_cpubase_disabled_bases(cpu_base) & active_mask;
-+	for_each_active_base(base, cpu_base, active) {
-+		ktime_t basenow = ktime_mono_to_aux(base->aux_mono_conv, now);
-+
-+		hrtimer_run_base(cpu_base, base, basenow, flags, active_mask,
-+				 /* is_aborted= */ false);
-+	}
-+
-+	active = cpu_base->active_bases & hrtimer_cpubase_disabled_bases(cpu_base) & active_mask;
-+	for_each_active_base(base, cpu_base, active) {
-+		/* Force all timers to expire */
-+		hrtimer_run_base(cpu_base, base, KTIME_MAX, flags, active_mask,
-+				 /* is_aborted= */ true);
-+	}
- }
- 
- static __latent_entropy void hrtimer_run_softirq(void)
-@@ -2602,6 +2707,9 @@ static void hrtimer_clock_base_setup_offset(const struct hrtimer_cpu_base *cpu_b
- 	else if (base->clockid == CLOCK_TAI)
- 		base->offset = &cpu_base->tk_offsets.offs_tai;
- 
-+	else if (hrtimer_base_is_aux_clock(base))
-+		base->aux_mono_conv = &cpu_base->tk_offsets.conv_aux[base->clockid - CLOCK_AUX];
-+
- 	else
- 		WARN_ON(1);
- }
+Changes in v4:
+- Reject unaligned OSD1 framebuffer offsets.
+- Publish page-flip events with the pending updates and clear pending
+  OSD1 updates when the plane is disabled.
+- Link to v3: https://patch.msgid.link/20261203-meson-g12a-osd2-v3-0-2cf76729b5d5@baylibre.com
 
--- 
-2.56.1
+Changes in v3:
+- Rebase onto drm-misc-next.
+- Link to v2: https://patch.msgid.link/20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com
+
+Changes in v2:
+- Address Neil's comments and add his Reviewed-by tags.
+- Keep the AFBC preparation in the OSD2 patch.
+- Lock the legacy CRTC disable path against the IRQ.
+- Split out the OSD1 pending-update fix, which also applies to older SoCs.
+- Bypass the OSD2 RGB-to-YUV matrix on DSI.
+- Flush OSD2 only when its plane is part of the atomic commit.
+- Document the DIN0/DIN3 bypass paths and check an offset overlay on VIM3.
+- Link to v1: https://patch.msgid.link/20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com
+
+---
+Guillaume La Roque (11):
+      drm/meson: honor framebuffer offsets for the primary plane
+      drm/meson: isolate primary plane scaler setup
+      drm/meson: keep RGB scanout state per OSD
+      drm/meson: parameterize the G12A OSD color matrix setup
+      drm/meson: handle primary plane zpos allocation failure
+      drm/meson: select RGB plane registers by OSD index
+      drm/meson: serialize OSD state updates with the IRQ
+      drm/meson: publish pending plane updates with the flip event
+      drm/meson: release canvas slots after stopping scanout
+      drm/rect: avoid overflow when clipping distant rectangles
+      drm/meson: add a linear RGB overlay on G12A OSD2
+
+ drivers/gpu/drm/drm_gem_framebuffer_helper.c | 116 ++++----
+ drivers/gpu/drm/drm_rect.c                   |  19 +-
+ drivers/gpu/drm/meson/meson_crtc.c           | 200 +++++++++----
+ drivers/gpu/drm/meson/meson_drv.c            | 134 ++++++++-
+ drivers/gpu/drm/meson/meson_drv.h            |  46 ++-
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c   |   3 +
+ drivers/gpu/drm/meson/meson_encoder_dsi.c    |   2 +
+ drivers/gpu/drm/meson/meson_osd_afbcd.c      |  36 +--
+ drivers/gpu/drm/meson/meson_overlay.c        |   5 +-
+ drivers/gpu/drm/meson/meson_plane.c          | 418 +++++++++++++++++----------
+ drivers/gpu/drm/meson/meson_plane.h          |   2 +-
+ drivers/gpu/drm/meson/meson_registers.h      |   5 +
+ drivers/gpu/drm/meson/meson_viu.c            |  57 ++--
+ drivers/gpu/drm/meson/meson_vpp.c            |   3 +-
+ drivers/gpu/drm/tests/drm_rect_test.c        |  29 ++
+ include/drm/drm_gem_framebuffer_helper.h     |   3 +
+ 16 files changed, 743 insertions(+), 335 deletions(-)
+---
+base-commit: 215a33db83473a5e9826301b7648084d1568092d
+base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+change-id: 20261124-meson-g12a-osd2-24b18a3c10c8
+
+Best regards,
+--  
+Guillaume La Roque <glaroque@baylibre.com>
 
