@@ -1,111 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677575;
-	b=PE2rxwl1pBbEdTes3hXLwU+pkpchCeUKvjY2/W1vCSjUp8ul4oc/B46ri0Pr8SnpTTiY
-	 FeM89QOGWVDgfX00CNDbChJfXNlpxuXwaxG34Ytez45v41VDVdR/gSxvvDgXnzkjrCR9S
-	 SRrmmcaMtdGn3kcErgG+lu8YJIRacP8sw+9NBEwRQvwEmg3kZhoWv7er2XaNrx+tI803B
-	 hHJIRnANUDsDolNmNUxhh/BI8QbhmdAmK8P20Uhduf2sD4BtcpI9FPq3Q7sOB3y0Hb+VQ
-	 tsDfMH2SVeWCPq7Ny5YYZEJ6OFN6WM/vyiCqPiS/mA6Jbge+oJZYIAMkV5jRkyH1Cvw==
+	t=1796677584;
+	b=lwuIwUxnL+ZfpRXCiK6b5JkxPqZygAOztQPzZ2nwGc7L+TT8cKuLu+f/dgWG3mp7UExN
+	 EsHZ8tnfAn2Sr9k7BXDTepfnqT7rh3mL0zb84Nkp2HCqL+VL5+AEghhF2wwvXhTf439eW
+	 FQhtc3f7d8Aeboe5UMkR0nqUIrDvKX6RET/Dip8y/tVzp7lHdv4AzCZjK2KcPUw3PXN8t
+	 ZxLKUkslPtshmzEt+oMhOPogsG8Lx+KmEbv4Vnh1q5dI1duYkYi8d5IXKWwFhgp4zYxmG
+	 ag+49Bsux1IRXz1RWtc/wLOu0TapBPx8nCRM58gTgGySBTV5O9Jh/XH6ZHe2Ng+1rZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677584;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XWEnN7t/qpf5LrwwKlGgvFYk9/eCzGzMJwGNAXU6Ei8=;
-	b=MVxVfcTiPuLeRZFWqWYsftKW+tCvNQungRLk2fEoHGXd0WTuDBNBa1nG4y3W3HLxTUzk
-	 7e1pC89bV7wgOynDTslslwOse8xQ0VJhZqx6bfds2AGP0kSRFClhDYP6i8/tE9OWX6KiW
-	 ldqBYOGUkX85Kt0BJGMsecy5XwHvuWVlfHKJykzUb3MaT2HNcEfcytDHGLL10bLr2OHPj
-	 9qs/aL7bTw5SxbvQdcZm6n9F9UAK1ILASbnXFKw1Krm/OmvXKrM/1sCmnVtKhxyC+bHZA
-	 s7+wgXnXs6FQjc5mQOwhk+a+g3/Bu2X019aoYgLwC2XZfjsZB3OSUDMLKS0Uo3de+yQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=8HW+zXJ61z8Ss6UxC+EKeJz3bQSlq2Aj0yMwMGa2h30=;
+	b=CVzoiqE+LKwHSvWAlKUrKmiWPMHW7Xx8yGbeYrBo05vQy0TK/TFMjouWnK5dq2eZcaDI
+	 gDcZ2gHjrvGsw7qjmZ3NhOtJIMggSZVQAFBVlpEj1krhvdJr+sEs63kn0J0hvpGF0/o8K
+	 5nCT7GX4DP5pyv5Ppbq57o+k41Ye/2NUlsPTukOyWFZv+GHR0vj4GUEnkct+Zv7CtuO6H
+	 u/pzksZHmkk6Fb0zJXqC75QjPKEn8FZU7tz+gQhxz0xa4lolzLE7ybtlN7XOI1V541MbI
+	 XmAhujfvVOq9NGFbIUmTK8EWz5q45XzOGuYfyZDcSO4h9IaAFalDCO7uCD8P/HdHZiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjUd6c4K;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NNhyq7A3;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B713606A338
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:06:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B713606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91022606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91022606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjUd6c4K
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55d360ca878so28938461cf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:06:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NNhyq7A3
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so2445ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:06:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677573; x=1797282373; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XWEnN7t/qpf5LrwwKlGgvFYk9/eCzGzMJwGNAXU6Ei8=;
-        b=EjUd6c4K5w/1C6nW1Js6DZslhgyCC+JNv6R3zszbYLzOAKfQDP5332FvsqWCOm7ppD
-         bLHYSb3a2cwy9kXK84B8OeRblF1ffRhCS0/6jd29UL3vqR3Soi+h5agpL8mjaqyccq4a
-         G8AswH3CDrajH6CF7jUjB8T5phXk0FipOlxyymf1RN69Mn+ykfUuYUxx81KS09MwirNg
-         RKYRlclPmaeSxGAtUo54EB+No6ZwCbmgbNFDUylLkYtZPlcDirWwaiagvuJbdTMxykM2
-         hOj2dvBkvH8jYOOs2kXhXzLWalvljUztwzIvvG8oxYP/+XtbnKg1sAZYIFlwlkKCTtjw
-         Xbfw==
+        d=google.com; s=20260707; t=1796677583; x=1797282383; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8HW+zXJ61z8Ss6UxC+EKeJz3bQSlq2Aj0yMwMGa2h30=;
+        b=NNhyq7A3lvLTsrInaiv10vMEv2gtZvAtKgzJZNNPt05NZjWnLep3/HNrEga4LZpYtX
+         5SizxX68lV3W0NTfgcpUNyvQtMYBb0SU7A3iQ28l27dpI7NkdadgkY1tUvcuFPoPa5FH
+         tGsOzlAN9qZblx+YrPURikge0m6cXxMa97b8TCrdSECUVs+YKP+FfFyv16VKuEI2g5HL
+         deV1Kbwu5Bao6wEjVgC6fptQF+ld2SKuKvdyjgYCr2WsVcuinEhzbXOwTcp25MieKxKI
+         yGzsxYSMXztMthAfvBKAvWSiQ2B2nH+b31OHiVRC0pjds73X8SKfEJW5Vb8BWbrZz1Nd
+         pMSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677573; x=1797282373;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XWEnN7t/qpf5LrwwKlGgvFYk9/eCzGzMJwGNAXU6Ei8=;
-        b=QjExkqdgHgQn1x7WooOj8AqJNrB9ZW5Q5vucjbIdhwOpD7YCXvaVZEIGfg6zcHvzFp
-         M9UZly8ij7d61Zwe/OI8WIcqtapIFD6kpVZQ1jQztsF5lxheVEhZ5Tk3UwH3t20I+YYa
-         1BKEuwVtcnjYWmXSEedU7FYERMG2pJiD3tYpwuKirl7wNc4zmjwnCDMxD9Bo6bT2y83/
-         i1m9Jr69mmKN+GtKRJaxsmhPwgpINqJDgvHEge6l0Dg0AIdQSD6RmEjIWcjSCsarGAo6
-         DS4b82pvgw8ngZuFrTexG3kBQQaHZJRIXcVUJQCx/2WEMJyUtT+Bd8hDGiZndzJ5VOYr
-         VYhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCMtdlTZN/dkTFXEVD6/mCwHT/SGhmZ+vQ0D2sghO068igJmmE8qO6ewFT7m/svozv7nU23Cr/nC+a1lw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OYXdPIE1iHImuY/nj+xkulOj65SvASDyzLHBgMR9eXJ37hz8E
-	A2xsKRKJn+o5reQrKdVjxOqOibi9FjT8KjnR8ts1KoHY8qHmAgqZ9tR6
-X-Gm-Gg: AZFdTZevJqFM9SWPG/F9wEW6j/eN/m/VodS5Xq0cFMeiuJPwYedhuZhL3c7p1JBqdC6
-	3p3URGdlh5HWQnH3WkL+w07tbhgp0q7pxFbVyQVSqgcwQnX6LwqnCTgwljFFaOyMHZrnz9ND6vP
-	SyIaO1aCLnlDQj6tSLBsYCfjWvKc0X2UG/psGovZ9IcxKsBpzt72p/jXLYjeyj1SF6KvVLFynkW
-	XZn8eb+7gIUrrm3gdZbnOYc70Wiq2mIhHowFk1CPBvLTagy/wkUP8ib9iV2QGn6ZpI0VDMZ95fz
-	Y6Dly1mJEwnMK9OBn2HSp3uvmIhWUqyzWh/0FoqFLt0wwE+H7tP0Xf6pidKxXZ+uYVkrDMvzFZg
-	aGEHDdEgR/lfeRBcBIfVtakUBCJscsryE2jCEs+YL9SYGCqBy3z9dS4uGF9HGMMmsT9jmr2XFyo
-	nz5udZc1mYY/xjPXCro+35ThbQFGCPGsrcsibM7uhsPAb5xYpGg+pSjTMrNLNAA3pXYeb1ga/Av
-	n+1A1PmgkjG6XfBHcdz0r7uuZA/z1559GFjoTWNPTY1u9xcCrt4ao4eUJQOAhw0BIUD3kmRSr3F
-	UtvPw5+OhMZeVvQkyR+MtBWeEZLzIJ79UNMU+hqwC3UOTq7uaa7SZWRiPWMXs29Y2e4g0pqNjGi
-	pBeOitNQw91FqHTNTcugRs2D/yX5APKf0bs2zser46G56hdZEUil6lXu49qWx
-X-Received: by 2002:a05:622a:58cf:b0:55e:30df:da8d with SMTP id d75a77b69052e-55e38d623e8mr163583701cf.35.1796677573430;
-        Mon, 07 Dec 2026 13:06:13 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e2de8sm99716846d6.3.2026.12.07.13.06.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 13:06:13 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	x86@kernel.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v2 3/3] rethook: link the node before replacing the return address
-Date: Mon,  7 Dec 2026 13:05:34 -0800
-Message-Id: <20261207210534.47295-3-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261207195038.15302-1-evanfengff@gmail.com>
-References: <20261207195038.15302-1-evanfengff@gmail.com>
+        d=1e100.net; s=20260707; t=1796677583; x=1797282383;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8HW+zXJ61z8Ss6UxC+EKeJz3bQSlq2Aj0yMwMGa2h30=;
+        b=X0OpjNQ0Rn512i9uTC9/rXNxruT4NWjKNEpwsbrDB2s1mEeLklEyiW6mhzqEyI+srt
+         kRKDpOasuyhw+aSUyprzUF9DnIvuTdloK9mnE/QxE/4vTB1SqqNb2rrfZwxhXSNNsLoE
+         HAulYFpNmHfGYKQ+wQh53ytmxYuKAnQPdeWNSQ1+UVcA55SX5K11jlGqmFAuC9rbiXep
+         AIiWpRNkDtp5aiYdM3wkqySlw63o9IDBkM83RC5CMrs1qZhScK3LErtdhEHtWk3Ma13/
+         hvMz9TdtXzdm6JEqpLI8/Un2AURdvTx4aEAXFIO0pmwGdooCDs0X6p1cjQ5jxDEjgjJ/
+         EYdw==
+X-Forwarded-Encrypted: i=1; AL+hErFYZylJkBl1FJ9S5wk7DiR3cnrKv/oxoFopL6cbsWoIiaEXd9BTMi1T0Gp80rUJnY0Uq7a8+C2YQkIvH6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXbOcGZSyMdt5BimnOGGOSwpAvT0j0bkKwkxzwtgIGQiTh3eD2
+	46D0mnXjxWB0Y/Oy8d1DkiDa02TM7hzJAKh6LFlPucDyBOJ+0ask0C9K9iddxdJ8DQ==
+X-Gm-Gg: AZFdTZfTcNv1MB3SxPWCgzOaFyb1HO9cnESmKf/oKZikabjMXLXxGR+Q4iX647awCof
+	nI2IHAH5EUSK0+JlGw9zTXEVB2XQ29ipWheDzJTxlm9xEYqSzLuPSCpHZAEEy1+ePlZBuqGggzt
+	8+ilbAXnJMy0AxIJDuP7hngOwPUBEpi4tyBx1wDBgy4s6+xDl9OlqoShBN5MqrG1eimMEB8hNaY
+	eSqtD2zw6f2EPxm762a3I58BymtztP08+qFRYXl1mniZ3w95mKS0/e09YJA5TrF3YbKywTJBR0w
+	8ClMdAeIuC0/3dWovE1egKPSXqwUIGlHe6xwvHFUSiixwWI+a7GnOHQY+isgeYEnK8CjROqFfQG
+	V+MHNmq/YN5KJXQ5ECR6FwoATHf9kE440vpdnYMKLWUEU2PUA4z1OYCpn64ovf7+RFC/gkFBDYg
+	ywxUcGkvZvuG6lv5TOAmF9BGUxuBzwqLn8IHQhnD5NMMrsLobNW8WFPJzc6qGIbXIr7NH+S9BYg
+	A7Xp2DHvR7BdFKKm+K511qubwE2+YvLwXJ1ahOJZnhBEVOSPkFMQDRHDmjPJXjJPRVMpUjhywN3
+	9/tLLhtogG0561SfHbtmHHKhafLg5qLpvzCFS2cCJfcEEQciOHG9OIUrVRkfh7JunoTuYMq2vgg
+	42/6INke44EuWNCuEKKFh
+X-Received: by 2002:a17:903:2f44:b0:2f1:b8a0:2230 with SMTP id d9443c01a7336-2f401e9f1e4mr110915ad.28.1796677582365;
+        Mon, 07 Dec 2026 13:06:22 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3ec89f21fsm10612155ad.71.2026.12.07.13.06.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:06:21 -0800 (PST)
+Date: Mon, 7 Dec 2026 21:06:18 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>, 
+	Pranjal Shrivastava <praan@google.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
+	Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma <vipinsh@google.com>, 
+	Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>, 
+	John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 17/18] iommufd: Add APIs to preserve/unpreserve a vfio
+ cdev
+Message-ID: <axcRF0m4koViZF6K@google.com>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-18-skhawaja@google.com>
+ <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,42 +108,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
 
-rethook_hook() replaces the return address of the probed function with
-arch_rethook_trampoline, and only then adds the node to
-current->rethooks.
+On Sat, Dec 05, 2026 at 10:19:13AM +0800, Baolu Lu wrote:
+>On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
+>>Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
+>>the APIs exported by the IOMMU core to preserve/unpreserve device.
+>>
+>>The LUO token of the preserved iommufd is fetched and returned back to
+>>the caller as that can be used during restore to get the restored
+>>iommufd.
+>>
+>>Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+>>Reviewed-by: Pranjal Shrivastava <praan@google.com>
+>>---
+>>  drivers/iommu/iommufd/device.c          | 154 ++++++++++++++++++++++++
+>>  drivers/iommu/iommufd/iommufd_private.h |   3 +
+>>  drivers/iommu/iommufd/liveupdate.c      |  26 ++++
+>>  include/linux/iommufd.h                 |  27 +++++
+>>  4 files changed, 210 insertions(+)
+>>
+>>diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+>>index 1b0bdf57ac8a..ebfc96445f71 100644
+>>--- a/drivers/iommu/iommufd/device.c
+>>+++ b/drivers/iommu/iommufd/device.c
+>>@@ -2,6 +2,7 @@
+>>  /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
+>>   */
+>>  #include <linux/iommu.h>
+>>+#include <linux/iommu-liveupdate.h>
+>>  #include <linux/iommufd.h>
+>>  #include <linux/pci-ats.h>
+>>  #include <linux/slab.h>
+>>@@ -686,6 +687,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
+>>  	int rc;
+>>  	mutex_lock(&igroup->lock);
+>>+	if (iommufd_device_is_preserved(idev)) {
+>>+		rc = -EBUSY;
+>>+		goto err_unlock;
+>>+	}
+>>  	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
+>>  			    XA_ZERO_ENTRY, GFP_KERNEL);
+>>@@ -869,6 +874,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
+>>  	int rc;
+>>  	mutex_lock(&igroup->lock);
+>>+	if (iommufd_device_is_preserved(idev)) {
+>>+		rc = -EBUSY;
+>>+		goto err_unlock;
+>>+	}
+>>  	attach = xa_load(&igroup->pasid_attach, pasid);
+>>  	if (!attach) {
+>>@@ -1135,6 +1144,9 @@ void iommufd_device_detach(struct iommufd_device *idev, ioasid_t pasid)
+>>  {
+>>  	struct iommufd_hw_pagetable *hwpt;
+>>+	if (pasid == IOMMU_NO_PASID)
+>>+		iommufd_device_unpreserve(idev);
+>
+>Could you add a comment explaining why detaching IOMMU_NO_PASID silently
+>unpreserves the device?
+>
+>>+
+>>  	hwpt = iommufd_hw_pagetable_detach(idev, pasid);
+>
+>This also races with iommufd_device_preserve(). igroup->lock is dropped
+>between iommufd_device_unpreserve() and iommufd_hw_pagetable_detach(),
+>so a concurrent iommufd_device_preserve() can slip into that window, see
+>the device still attached, and succeed. The device then ends up detached
+>while still marked as preserved.
 
-A stack unwinder that runs in between, from an interrupt or an NMI,
-finds the trampoline address on the stack but no node for it.
-rethook_find_ret_addr() returns 0 and the stack trace ends at the
-probed function.
+In the normal case the preservation is only triggered by vfio, which
+holds the dev_set lock and doesn't allow detach while the device is
+preserved. This is here only to do the cleanup if the preservation was
+triggered by the selftest.
 
-Fill the node in, add it to the list with __llist_add_ordered(), and
-only then replace the return address.  An unwinder asks for the node
-only when it finds the trampoline address, and by then the node is on
-the list.
+To make it robust, I will move this into the hwpt detach function and
+call iommufd_device_unpreserve_locked(), a locked variant, in there. I
+will also add a comment there as you mentioned above.
+>
+>>  	if (!hwpt)
+>>  		return;
+>>@@ -1749,3 +1761,145 @@ int iommufd_get_hw_info(struct iommufd_ucmd *ucmd)
+>>  	iommufd_put_object(ucmd->ictx, &idev->obj);
+>>  	return rc;
+>>  }
+>>+
+>>+#ifdef CONFIG_IOMMU_LIVEUPDATE
+>>+static bool _iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
+>>+{
+>>+	struct iommufd_group *igroup = idev->igroup;
+>>+	unsigned long start = IOMMU_NO_PASID;
+>>+
+>>+	if (xa_find_after(&igroup->pasid_attach, &start, UINT_MAX, XA_PRESENT))
+>>+		return true;
+>>+
+>>+	return false;
+>
+>Nit: this can simply be
+>
+>        return xa_find_after(...) != NULL;
+>
+>?
 
-Fixes: 54ecbe6f1ed5 ("rethook: Add a generic return hook")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
- kernel/trace/rethook.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Agreed. I will update this.
+>
+>Also, how about dropping the leading underscore. There is no non-
+>underscore version of this helper.
 
-diff --git a/kernel/trace/rethook.c b/kernel/trace/rethook.c
-index 0ccb4b7c76d7..99649c9b4b3b 100644
---- a/kernel/trace/rethook.c
-+++ b/kernel/trace/rethook.c
-@@ -197,8 +197,8 @@ NOKPROBE_SYMBOL(rethook_try_get);
- void rethook_hook(struct rethook_node *node, struct pt_regs *regs, bool mcount)
- {
- 	arch_rethook_prepare(node, regs, mcount);
-+	__llist_add_ordered(&node->llist, &current->rethooks);
- 	arch_rethook_set_return(regs, mcount);
--	__llist_add(&node->llist, &current->rethooks);
- }
- NOKPROBE_SYMBOL(rethook_hook);
- 
--- 
-2.39.3 (Apple Git-146)
+Will update this also.
+>
+>>+}
+>>+
+>>+/**
+>>+ * iommufd_device_preserve() - Preserve an iommufd device across live update
+>>+ * @s: Live update session
+>>+ * @idev: Target iommufd device
+>>+ * @iommufd_tokenp: Pointer to store outgoing iommufd token
+>>+ *
+>>+ * Return: 0 on success, or negative error code.
+>>+ */
+>>+int iommufd_device_preserve(struct liveupdate_session *s,
+>>+			    struct iommufd_device *idev,
+>>+			    u64 *iommufd_tokenp)
+>>+{
+>>+	struct iommufd_hwpt_paging *hwpt_paging;
+>>+	struct iommufd_hw_pagetable *hwpt;
+>>+	struct iommufd_attach *attach;
+>>+	struct iommufd_group *igroup;
+>>+	int ret;
+>>+
+>>+	if (!idev)
+>>+		return -EINVAL;
+>>+
+>>+	if (iommufd_device_is_noiommu(idev))
+>>+		return -EOPNOTSUPP;
+>>+
+>>+	igroup = idev->igroup;
+>>+	mutex_lock(&igroup->lock);
+>>+	if (idev->liveupdate_preserved) {
+>>+		ret = -EBUSY;
+>>+		goto out;
+>>+	}
+>>+
+>>+	if (_iommufd_device_has_pasid_attachments(idev)) {
+>>+		ret = -EOPNOTSUPP;
+>>+		goto out;
+>>+	}
+>>+
+>>+	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+>>+	if (!attach) {
+>>+		ret = -ENOENT;
+>>+		goto out;
+>>+	}
+>>+
+>>+	if (!xa_load(&attach->device_array, idev->obj.id)) {
+>>+		ret = -ENOENT;
+>>+		goto out;
+>>+	}
+>>+
+>>+	hwpt = attach->hwpt;
+>>+	if (!hwpt_is_paging(hwpt)) {
+>>+		ret = -EOPNOTSUPP;
+>>+		goto out;
+>>+	}
+>>+
+>>+	hwpt_paging = to_hwpt_paging(hwpt);
+>>+	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
+>>+	if (ret)
+>>+		goto out;
+>>+
+>>+	if (!hwpt_paging->liveupdate_preserved) {
+>>+		ret = -EINVAL;
+>>+		goto out;
+>>+	}
+>>+
+>>+	ret = iommu_preserve_device(hwpt_paging->common.domain,
+>>+				    idev->dev,
+>>+				    *iommufd_tokenp);
+>>+
+>>+	if (!ret)
+>>+		idev->liveupdate_preserved = true;
+>>+out:
+>>+	mutex_unlock(&igroup->lock);
+>>+	return ret;
+>>+}
+>>+EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
+>>+
+>>+/**
+>>+ * iommufd_device_unpreserve() - Unpreserve an iommufd device
+>>+ * @idev: Target iommufd device
+>>+ */
+>>+void iommufd_device_unpreserve(struct iommufd_device *idev)
+>>+{
+>>+	struct iommufd_hwpt_paging *hwpt_paging;
+>>+	struct iommufd_hw_pagetable *hwpt;
+>>+	struct iommufd_attach *attach;
+>>+	struct iommufd_group *igroup;
+>>+
+>>+	if (!idev)
+>>+		return;
+>>+
+>>+	igroup = idev->igroup;
+>>+	mutex_lock(&igroup->lock);
+>>+	if (!idev->liveupdate_preserved)
+>>+		goto out;
+>>+
+>>+	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+>>+	if (!attach) {
+>>+		WARN(1, "IOMMU_NO_PASID attachment not found");
+>>+		goto out;
+>>+	}
+>>+
+>>+	hwpt = attach->hwpt;
+>>+	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
+>>+		goto out;
+>>+
+>>+	hwpt_paging = to_hwpt_paging(hwpt);
+>>+	if (!hwpt_paging->liveupdate_preserved) {
+>>+		WARN(1, "Attached domain is not preserved");
+>>+		goto out;
+>>+	}
+>>+
+>>+	iommu_unpreserve_device(idev->dev);
+>>+	idev->liveupdate_preserved = false;
+>>+out:
+>>+	mutex_unlock(&igroup->lock);
+>>+}
+>>+EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
+>>+
+>>+/**
+>>+ * iommufd_device_is_preserved() - Check if an iommufd device is preserved
+>>+ * @idev: Target iommufd device
+>>+ *
+>>+ * Return: true if preserved, false otherwise.
+>>+ */
+>>+bool iommufd_device_is_preserved(struct iommufd_device *idev)
+>>+{
+>>+	return idev && idev->liveupdate_preserved;
+>>+}
+>>+EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
+>>+#endif
+>
+>[...]
+>
+>>diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+>>index 3087f5b2def8..1ad2a21cfcdf 100644
+>>--- a/include/linux/iommufd.h
+>>+++ b/include/linux/iommufd.h
+>>@@ -9,6 +9,7 @@
+>>  #include <linux/err.h>
+>>  #include <linux/errno.h>
+>>  #include <linux/iommu.h>
+>>+#include <linux/liveupdate.h>
+>
+>Nit: Would a forward declaration of "struct liveupdate_session;" be
+>enough here? There seems to be no need to pull liveupdate.h into every
+>user of linux/iommufd.h.
 
+Agreed. Will update this.
+>
+>>  #include <linux/refcount.h>
+>>  #include <linux/types.h>
+>>  #include <linux/xarray.h>
+>>@@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
+>>  int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
+>>  int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
+>>  int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
+>>+
+>>+#ifdef CONFIG_IOMMU_LIVEUPDATE
+>>+int iommufd_device_preserve(struct liveupdate_session *s,
+>>+			    struct iommufd_device *idev,
+>>+			    u64 *iommufd_tokenp);
+>>+void iommufd_device_unpreserve(struct iommufd_device *idev);
+>>+bool iommufd_device_is_preserved(struct iommufd_device *idev);
+>>+#endif
+>>  #else /* !CONFIG_IOMMUFD */
+>>  static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
+>>  {
+>>@@ -399,4 +408,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
+>>  {
+>>  	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
+>>  }
+>>+
+>>+#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
+>>+static inline int iommufd_device_preserve(struct liveupdate_session *s,
+>>+					  struct iommufd_device *idev,
+>>+					  u64 *iommufd_tokenp)
+>>+{
+>>+	return -EOPNOTSUPP;
+>>+}
+>>+
+>>+static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
+>>+{
+>>+}
+>>+
+>>+static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
+>>+{
+>>+	return false;
+>>+}
+>>+#endif
+>>  #endif
+>
+>Thanks,
+>baolu
+
+Thanks,
+Sami
