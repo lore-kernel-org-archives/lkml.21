@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646176;
-	b=Vp/l7FfpKC3jDwGBUPsZRcoIY7crHqLtrsYKkOhtDgPPgXzezN780IjjU3w9god15Ekf
-	 Q0EDf7tJ11yu5fnxinDK9D5cEfY/Veow2DVaCzFzvVXQEufwYzQu0DB4/69u9oHYDqzRD
-	 oBJb7Z5oi8EO2a5aNc0J2d/tupntEwEj9RjhCYdOKr02IwdSfoEwJ3/D6+nSDaz/9mj7P
-	 NXVfF5h9vfRE9LLWFlwgh7jGtUMjgw7HtO5cHVsba+iPJcoTMXDRT0PRzEvgfRsvkZBL1
-	 cbegpmfGIiEj9wWKB4gJtdtS2IHQAYOY4xYSsP87JMZEvvUt/qnndik1pBc2pqF/Ctg==
+	t=1796646275;
+	b=zCbRgcjTSkS/qEc36+wUff6q4Ej5hFbfYxOt6phUkxR2pGhk5GsYbhNB2/msuNWJjJwK
+	 Dsej5qgpWelUcVFW12Krw+rHzS3V0Lo4n9A7xVsZN/CkmB1a9aITvYTwxccb9prXQ4Zji
+	 UpQmx6nZrej3cWrN2AlqWhB42Ry0KC8sEycRxiQ0KMYKaMgGdUlWgD3CNOrWlUaN9k7LH
+	 k8N5r16aBXZ51SxMBskmlvtGIn9fHAwt2pqpX12wruDiNA5TFSnh8Gv6iB2kv5JZOowpn
+	 KDZUXEg0gn7G7vGum2D9Dido5XnnTtxEparcaY7lvvyUyHlfoR8X+d+tT3DwVjFJA+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646176;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rDWme+dEKiGRvdttNDyTWrqBeuOjV4nNr0xy8Mvi9DA=;
-	b=jfwoWNl5QmcyfZIpt0beAirpf6J8oZirosYDH2qS+/FWo3Y5ZRIQl/R2Jmc3Ke6sBPrL
-	 hsxdW7qNDq2MZ90aWwOGwNHA9mvY9IEofenuxpFs0gQbOxzG+zDkOyJwD7/7T6wKE/vWG
-	 H2Dje8HWoMzaXu2gzxuk0w759HohXooNEre3LZ8CKTxiK1KupQrH+l9M/nDsni16ST4RH
-	 pBGdy8LmcVk/pbtFp2nmd/940hJPMhxUiBIHbzwHAHuiRdCpTQ4JiUJhHDfqxQx8h7kb5
-	 h8nHCStQIpdYdQl+aJ/wd+ST6CIfNkXSC04Cn/f9NAi4NKpkEFXBy5TrupjWdKs514w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646275;
+	h=DMARC-Filter:DKIM-Signature:Subject:Message-Id:
+	 Content-Transfer-Encoding:X-Lms-Return-Path:To:Date:X-Original-From:
+	 In-Reply-To:Content-Type:Cc:Mime-Version:References:X-Mailer:From;
+	bh=9bTkNqGmGHNoEh/oxAoodN+R5tvvEVJfiDYLU4oLA4A=;
+	b=TDyJaH0er+MBTsj+Ej70bllP4ZWZTUsifKygQXzhdegySu1r6NMaoGdYe0UmFoO7u1OL
+	 LoM35eIf2HQaWK4QG3dWPSdJeIW+4UmQuJMadcqeyGbKYPV0MfE02tl7Ar24BiaOP5N/N
+	 iH8rAiQgwYyLl6F41ySS7jlwq+TXaph8uVCW2rL2mtQwUYW/izNQeqJCZwx4dUo3iiAY8
+	 ZUDyp2FgHMZ0eWw6oHiKowLgzQPOP527PkH6nwVn9PNdjkLo3GS6TdSQxB9qGvPCriTdj
+	 YWJbjxbk6Zf9k1CcJqyc9Oycl8M+OyJ74xMzz+k5OT8vPsCEd9W60jLd7AVkRXcW0GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub0JIGZB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AFIHXmsm;
+	arc=none smtp.remote-ip=209.127.231.112
+Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5AC606A685;
-	Mon,  7 Dec 2026 12:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC4C606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC4C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub0JIGZB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F541F00A12;
-	Mon,  7 Dec 2026 12:22:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796646176;
-	bh=rDWme+dEKiGRvdttNDyTWrqBeuOjV4nNr0xy8Mvi9DA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ub0JIGZB6YUqFbHUoLPKoB+R5X/TQOLaiJkXEPwQfQJN5TJaHfJmF/v31VDgZmbGr
-	 HQV9MjNAHxRRt4zc0NLO6SFl8EfRQ6kbrd+9pxh8Gv+q29zAdCiEd03bIeoHiukhHt
-	 jHcbaZv+8mn9yu2wmeTGy9fGfNa7wg5uXrQxrPus=
-Date: Mon, 7 Dec 2026 21:22:54 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: au.dang.jx@renesas.com, biju.das.jz@bp.renesas.com,
-	geert+renesas@glider.be, jirislaby@kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, stable@vger.kernel.org,
-	thierry.bultel.yh@bp.renesas.com, wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v3 0/4] Fix transmit handling on SCI/RSCI ports
-Message-ID: <2026120723-womanless-preorder-da29@gregkh>
-References: <20261026-g2ul_sci-v3-0-b3097163edd5@bp.renesas.com>
- <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AFIHXmsm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796646268; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=9bTkNqGmGHNoEh/oxAoodN+R5tvvEVJfiDYLU4oLA4A=;
+ b=AFIHXmsm83Wk/2+IWsbtnrepPIEEtWcrMLIwPsCeIyd0yDGKUz9n0487GZXbqgxs0Rk2rh
+ tL8maS6AEyn4+Vnj0XuZM3A5rzk+zmk1VtcYv6mEBiuIm9/iEnFKz9wxRHkLYqUrX/pmXY
+ jewCIGxo9FvYfV1VQ4JYS3Oo42yiLvIA30ahX3YogkIhpWjnbplKVW5HHNutK0Dh0K+89U
+ 1PSyxCU1UR8fDsgQUdWUnEG+DMy62iGMBkDIqMofTNmZj649xVC2t8ywi+vtDqwMoSKyEc
+ QLnSzwuSvx/VNM9btn+shkOC/BylhLf6nCATLR9WBk9rrNlY0nW5MfP8P4A6/A==
+Subject: Re: [PATCH] hung_task: avoid losing hung blocker stack on budget exhaustion
+Message-Id: <20261207122422.23923-1-zhujia.zj@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b16a57a+7a2b9a+vger.kernel.org+zhujia.zj@bytedance.com>
+To: "Lance Yang" <lance.yang@linux.dev>
+Date: Mon,  7 Dec 2026 20:24:22 +0800
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+In-Reply-To: <20261207083438.84769-1-lance.yang@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Masami Hiramatsu" <mhiramat@kernel.org>, 
+	"Petr Mladek" <pmladek@suse.com>, 
+	"Sergey Senozhatsky" <senozhatsky@chromium.org>, 
+	"Aaron Tomlin" <atomlin@atomlin.com>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,51 +66,114 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
+Mime-Version: 1.0
+References: <20261207051706.25100-1-zhujia.zj@bytedance.com> <20261207083438.84769-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
 
-On Mon, Dec 07, 2026 at 12:16:39PM +0000, Diogo Ivo wrote:
-> Hi Greg,
-> 
-> > Hi All,
-> 
-> > This series fixes several transmit problems on the SCI (PORT_SCI) and
-> > RSCI ports of the sh-sci driver, seen on Renesas RZ SoCs:
-> > 
-> >  - Patch 1 removes the code that disables TE at the end of a
-> >    transmission on SCI, which the hardware manual does not describe.
-> >  - Patch 2 stops the TEI handler from turning the transmitter off
-> >    while the xmit kfifo still holds data, which could stall or lose
-> >    output. It also covers the TE handling that patch 1 no longer does
-> >    in sci_transmit_chars().
-> >  - Patch 3 skips the software clear of the TDxE flag on SCI, since
-> >    hardware clears it on a TDR write and the extra clear caused a
-> >    spurious TXI and a duplicated last character.
-> >  - Patch 4 forces a TE toggle when restoring SCSCR in the console
-> >    write path on SCI, so the TXI that restarts an interrupted drain is
-> >    generated. Without it the RZ/G2UL console can hang during boot.
-> > 
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> 
-> I saw that you applied this series to tty-next. However, there is an updated
-> version of it which can be found here [1]. You may have missed it because the
-> updated series does not strictly contain the patches in this v3, but rather
-> adds 3 more with more fixes found in the meantime. This is relevant because
-> in the updated series [2] we address Sashiko's comments on Patch 2 of this series,
-> both here and in v4 [3], which were found to be relevant and eliminate bugs
-> that this version of Patch 2 still has. The updated version of the patch is
-> here [4].
-> 
-> So my question here is what is your preferred approach to solve this? Are
-> you keen on replacing Patch 2 in tty-next with the updated version found
-> in [1]?
+Hi Lance,
 
-I can't replace any patch as I can't rewrite history.  So either I
-revert these, and apply something else, or you send a fixup patch?  Your
-choice.
+On Mon, Dec 07, 2026 at 04:34:38PM +0800, Lance Yang wrote:
+> I'd expect such cases to be fairly rare ... A blocker has to be hung as
+> well, and we have to run out of budget before reaching it.
+>
+> If you're worried about missing those stacks, why not just set
+> hung_task_warnings to -1 or a sufficiently large value?
+>
+> I wouldn't expect to see hung tasks all that often anyway. When khungtaskd
+> fires, something is already wrong and needs looking into, regardless of
+> budget.
 
-thanks,
+In our production fleet, tuning hung_task_warnings up does not really
+have a sweet spot, and khungtaskd's dmesg output is often the only
+surviving first-scene artifact:
 
-greg k-h
+1. No safe "sufficiently large" budget on serial consoles:
+   Production servers typically run with 115200-baud serial consoles
+   (ttyS0) for out-of-band log collection. When a hot lock stalls, we
+   routinely see hundreds to several thousand tasks pile up in D state
+   on the same lock (e.g., 3,000-7,000 waiters on a directory i_rwsem
+   or cgroup_mutex, pushing load average > 3,000). Any budget small
+   enough to keep 115200-baud serial responsive (10, 30, or 50) is still
+   exhausted by pre-existing waiters before reaching a newly spawned
+   owner near the tail of init_task.tasks, whereas a value large enough
+   to reach the tail (thousands or -1) means minutes of continuous
+   serial printk traffic, heavy console lock contention, and wrapping
+   the dmesg ring buffer (wiping out earlier storage/FS clues). Keeping
+   a small per-episode budget like 10 -- as reinforced by the recent
+   budget auto-reset and summary-line series -- is essential in
+   production.
+
+2. Why post-hoc live inspection cannot replace the initial report:
+   We cannot enable hung_task_panic=1 across a fleet (a transient
+   storage stall would trigger mass reboot storms). When khungtaskd
+   fires, either the contended lock itself (cgroup_mutex, rtnl_mutex, or
+   rootfs i_rwsem) blocks SSH and management agents so live login is
+   impossible, or the stall clears after a few minutes and the holder
+   exits before an automated collector arrives. Often the 10 budgeted
+   khungtaskd reports in dmesg are the only record from the incident
+   window.
+
+3. Why a hung owner sitting after 10+ waiters is common rather than rare:
+   copy_process() appends new tasks to the tail of init_task.tasks, so
+   long-lived daemons and worker pools (PID 1 systemd, containerd,
+   kubelet, monitoring and storage agents) sit near the head, while the
+   task that grabs a lock and stalls in D state is very often a newly
+   forked short-lived child (runc/mount helpers, job workers) or a
+   dynamically spawned kworker near the tail. We hit this repeatedly in:
+   - directory inode->i_rwsem convoys (a newly spawned worker doing
+     mkdir/unlink/open(O_CREAT) holds i_rwsem and stalls in jbd2
+     transaction wait / wait_on_buffer / wbt_wait, while dozens to
+     thousands of pre-existing threads queue behind it in stat/lookup/
+     chown);
+   - cgroup_mutex stalls during container creation/teardown (blocked on
+     kernfs_rwsem or writeback), where long-lived node agents ahead in
+     the list consume all 10 warning slots;
+   - global rtnl_mutex or bdev open_mutex fan-outs when a newly invoked
+     ethtool/sysfs query or partition rescan blocks in D state on a
+     wedged device command.
+   In all of these, the 10 budgeted reports show identical waiter
+   stacks; debug_show_blocker() logs "likely owned by task X:PID", and
+   1440648c0fee skips X's stack -- leaving the owner PID in dmesg with
+   zero call trace of what X was actually stuck on.
+
+> As for blocker dedup, I haven't seen a simple way to do it. Adding a
+> cache, extra task references and per-scan cleanup feels like too much
+> code for what it buys us ...
+
+Fair point -- pinning task_struct pointers with get_task_struct() and
+cleaning them up after rcu_read_unlock() was overkill for best-effort
+per-scan log deduplication.
+
+Since we never dereference the recorded entries, we can just record
+plain pid_t values in a small static array inside debug_show_blocker()
+and reset the index (nr_dumped_pids = 0) at the start of each scan:
+
+	#define HUNG_TASK_DUMPED_MAX 32
+	static pid_t dumped_pids[HUNG_TASK_DUMPED_MAX];
+	static unsigned int nr_dumped_pids;
+
+	static bool hung_task_record_dumped(pid_t pid)
+	{
+		unsigned int i;
+
+		for (i = 0; i < nr_dumped_pids; i++) {
+			if (dumped_pids[i] == pid)
+				return false;
+		}
+		if (nr_dumped_pids < HUNG_TASK_DUMPED_MAX)
+			dumped_pids[nr_dumped_pids++] = pid;
+
+		return true;
+	}
+
+That drops all get_task_struct()/put_task_struct() handling, eliminates
+the post-scan cleanup path, and shrinks the helper logic to ~20 lines,
+while still capturing a hung blocker on first sight (including 2-hop
+chains and mixed waitqueue + lock stalls) and deduplicating non-hung
+blockers (such as TASK_KILLABLE FUSE/NFS or io_schedule_timeout owners).
+
+Does this lighter pid_t approach look reasonable to you for v2?
+
+Thanks,
+Jia
