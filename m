@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607784;
-	b=L5t7P0GkJXGiEB61Ymf11l2p99TG0huwEjO+gGCzBkH4MwOtwj6eU0/sXM+83ivd8o2l
-	 T3SDOLxuV8iXfUdr1FD56gmADhCmcfL46bvB5nHn3zegJM2vHkmq+eHwWyykZYtiLJ9cB
-	 MQqpNhO+6t9+fU1BSq312sdU9Fxbrmo+oHo+SblV5TwonFXN/sn6m/YFlOvpQhkFs0lgP
-	 mODYzvh9dA+oRZP+sJWjFKBNRSPvsGYw2Zmk6Dr1Zx+fzOk3T+fFCWh8S6VCloRX/Afwd
-	 mSILdHEsEhGR1oGimuiZRQxTGUY4GJXRoHG6ZB/hpDavQx9OAhhe2UIFrCorDD2s6rQ==
+	t=1796608013;
+	b=xveGWhw7qum+wjXWs3pRV8o8ugETRoILgU9MuItJZnGgJwc4VfMYQFHOtiGhBs1mme8V
+	 b9NN3YKKIAt0f5pp7C9POnLG9Hgzb/w3FWpRSVOwXusqNHsFzud9ZxM3sG97FWXevpxwf
+	 bQo7hcROWkmD8EdexZRPPbnQsROYYIAcrBmyvPO21OdcJ+/gbhiqeRH1nzuMW3tpEJMsl
+	 LnO5T7hSrWVKFBKlmxmMLeACYA4dJ7LRZAVRNlYFNfFcUAS/42DbfqfDSTCZAT2pn5tAd
+	 T5tw6rG3/6YxZBO2pRkY5+bEBYmhJOK4WNt5/GHdZbM+K8akrO6sogxwYnBOTA2Bqyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
-	b=5U793PIA7bai0VEDz2hS/m2gLQ5jymD6qvmu0EvvMMUPWY4C3WhZClfKFuA/3E7YnQtl
-	 6l833DYMtPCelLn40uv64vhhg9cpTCcqW0OFSnE1Je6GTqauorUbRJkT8VGmpnuHctDc/
-	 9cr04zYwZMaSbg6N1Cg+5plWPVWocTrHEhay3GwOjvAI5L+UWP0uC9F0OcK95JYZjjSWI
-	 Oovw4/8ImMe5hz0ASCo2aiIiU8ojeT483CRTHgt8UC5jFxkO030TTHz4JN7eDEKkuNb2h
-	 CZT8c//M8f4d8nzkU0cwZtOZXWZ7bczCxqpvFtDKyVxGuq3XuiE6Ti1c0MnJTWTzOzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608013;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1rjIZtJ08/OMbRqB+ayySwjGMFRV9sSDHPIcuSQh0yI=;
+	b=MnPwCmuOakT6fx9XqQGIueztdXuDM+JR9gU9XhuYyV0XQy1qbcfF9V9PLrD8+jRgxILW
+	 BFSjyqs8hi5WU6fFOpkWC8fub8l/+KHEPRTRrlFCjei1bJpKaofKJojNYNDl3RO78RsJ2
+	 sEgsL9FOrOUG3EoC2zvnVNPksQqSdxZaR87taqQ8iQ18eG4OdqC7dLoOTIZuuHl1ZHCub
+	 CRNfytybPZeCtVLurGiXTqCdeRux7zgMGZpksU5JIvL57XYDtKDhX8Tk+7dJRqVq/VqMW
+	 qr0qYlzqe7p7YEn62wQRJENZRF0mbUmxigox8er0R60xUppc15qjInocpXk3+2krGXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jpr3Qxof;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3F1F606A31F;
-	Mon,  7 Dec 2026 01:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342D7606A321;
+	Mon,  7 Dec 2026 01:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 342D7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A93A21F00A07;
-	Mon,  7 Dec 2026 01:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796607784;
-	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D3064MKkgPrEAlaU2So2JiUk69TfMN1bBMHEof6LAqC0TnRV6SRO2NUFkzPHm/6CG
-	 k+0VElheCEIZJXsZXkDOf0t+t5FfXI1QUFevRMOJH/ptr5BxNT15EBBnLkYkMFtOCG
-	 gp8xf5YZeJ+97Dyd8farctGmHZe0uy3InEin3O+BQWTGFPatn8AfEz4UI+XRj/8gqw
-	 zQ+S7KdtBbv3DI7n7/Xx5iLrh88ZAMWw7XGjkmwZn1jsXrSPsq8DW+G/iX02z3oOdg
-	 PuV63RYj4/DFCOURYqZ6JMaci0BXkxLq0G6c1htaq0+FZVPBZ/iAYiENWRq+OXIzQT
-	 hc1/OXOc0+Vlg==
-Date: Mon, 7 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 10/18] tpm: Export tpm2_create_primary()
-Message-ID: <axYPJFZOm2Rb-LHi@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261128215621.2253928-11-jarkko@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jpr3Qxof
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796608004; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=1rjIZtJ08/OMbRqB+ayySwjGMFRV9sSDHPIcuSQh0yI=;
+	b=jpr3Qxof7SePhvmulyVRQ988ntmIkVfeDid4ZyJQEZZ6ZQHdItxyX0yZLvljnevj6hY9ETFm0jCQodmM4wO1cdKCzoLnoLRQELHnqcweboIqz+1XAxc6RC2tgbxoMkAQHa8GYIbMYkAJQqgOKECWnvpqSR/Mnzbt9c8Qp6r+ny8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGMmzGg_1796608002;
+Received: from 30.221.146.93(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGMmzGg_1796608002 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 09:46:43 +0800
+Message-ID: <8fc91b14-a873-4a21-b721-66d474344cfc@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 09:46:42 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,28 +53,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128215621.2253928-11-jarkko@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: release system inodes when loading system_dir
+ fails
+To: Jiaming Zhang <r772577952@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261205142347.3563105-1-r772577952@gmail.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261205142347.3563105-1-r772577952@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 28, 2026 at 11:56:12PM +0200, Jarkko Sakkinen wrote:
-> Move tpm2_create_primary() outside CONFIG_TCG_TPM2_HMAC and export it for
-> callers such as trusted keys.
+
+
+On 12/5/26 10:23 PM, Jiaming Zhang wrote:
+> During mount, ocfs2_initialize_super() loads the root directory, system
+> directory, and global system inodes via ocfs2_init_global_system_inodes().
+> Since commit a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job
+> before return error"), it assumes none stay loaded if that helper fails,
+> jumping to out_dlm_out past ocfs2_release_system_inodes():
 > 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 	status = ocfs2_init_global_system_inodes(osb);
+> 	if (status < 0) {
+> 		mlog_errno(status);
+> 		goto out_dlm_out;
+> 	}
+> 
+> In ocfs2_init_global_system_inodes(), ocfs2_iget() first loads the root
+> inode at s_root_blkno, hashes it in the VFS inode cache under (sb, i_ino),
+> and saves it in osb->root_inode.  If ocfs2_iget() then fails on a corrupt
+> or unreadable s_system_dir_blkno block, the function jumps to bail without
+> calling ocfs2_release_system_inodes(), never passing root_inode to iput().
+> 
+> Because the mount fails before sb->s_root is set, generic_shutdown_super()
+> skips its sb->s_root teardown and busy-inode poisoning, freeing sb while
+> osb->root_inode stays hashed.  When a later mount reuses that super_block
+> address, iget_locked() on the same inode number returns the stale OCFS2
+> inode attached to the new filesystem's superblock.
+> 
+> VFS operations on that file then run OCFS2 callbacks against the new
+> filesystem's s_fs_info, corrupting foreign superblock memory or crashing
+> the kernel (for example, openat() hits spinlock bad magic and an oops in
+> ocfs2_permission() when locking osb->osb_lock).  Triggering this requires
+> CAP_SYS_ADMIN to mount a corrupted OCFS2 volume and a second filesystem.
+> 
+> Call ocfs2_release_system_inodes() when loading s_system_dir_blkno fails
+> in ocfs2_init_global_system_inodes(), matching the cleanup in the global
+> system inode loop below so failed calls leave no system inodes behind.
+> 
+> Fixes: a8a986db6493 ("ocfs2: ocfs2_initialize_super does cleanup job before return error")
+> Closes: https://lore.kernel.org/lkml/CANypQFYAkHt6ARjeVAEb7pBeAroaHhqVm_1BL6gqQdKV4rAv1Q@mail.gmail.com/
+> Cc: stable@vger.kernel.org
+> Assisted-by: Antigravity:Gemini
+> Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
 
-I investigated policy blob loading and PoC'd implementation.
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-I used tpm2-policy-language and tpm2-tpmkey Rust crates as my main
-reference while implementing the PoC, and they are my own
-implementations from the past.
+> ---
+>  fs/ocfs2/super.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/fs/ocfs2/super.c b/fs/ocfs2/super.c
+> index d2021405d408..1a8ff5d0f560 100644
+> --- a/fs/ocfs2/super.c
+> +++ b/fs/ocfs2/super.c
+> @@ -449,6 +449,7 @@ static int ocfs2_init_global_system_inodes(struct ocfs2_super *osb)
+>  
+>  	new = ocfs2_iget(osb, osb->system_dir_blkno, OCFS2_FI_FLAG_SYSFILE, 0);
+>  	if (IS_ERR(new)) {
+> +		ocfs2_release_system_inodes(osb);
+>  		status = PTR_ERR(new);
+>  		mlog_errno(status);
+>  		goto bail;
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
-As probably obvious, the PoC implementation supports only a proper
-subset from all TPM2 policy commands.
-
-It requires patch 01-10 from this patch set (up to this patch).
-
-They don't carry the weight of existential proof as it is already
-a feature that is half-exposed but not fully finished.
-
-Br, Jarkko
