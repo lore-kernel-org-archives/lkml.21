@@ -1,63 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625305;
-	b=vfAeJW4X2Py6oo6qLX3gegVAzIW1OXfUadoHp2FQMNfIPCOE+GPio+B2h5tVu9NUvp5q
-	 xOjZs8H0T3CHLEWTgIATXUfxoVUO0xy5X9RCNv6VszZPIHi3YQqg5VZ3uJ9oF2ExcU3Rv
-	 4Fkn76re4obYLxYLnGzvTpt669l4a7oHflMEgpl6vrySUcs7tUCdmCiOJJzYyoK+O7nH6
-	 l+nmrbQ+ukb69AH0YSqXH6rMbC+jg8m8c8or/6eDnyT7bVY/XLdOxbS7/xl7m/uaNm80U
-	 IvP7mkfHAJ4pCpCDTeZ14AcvxnpjDkwV+7JFneoEd+oE13torxCmJfbkwfRkat0HsIQ==
+	t=1796625329;
+	b=PT1PTVr+b30n5qQ1vnP9cEsjvQK+pm+BDwPxqCszLlYU8wSuumvANHgpyCW1YEYy9I/n
+	 Q0qibf49Aoizc3Na3zeBquRIEJZjWO8pMFFRivYNceVfGw4wHNll/NB/oglfsuwfkGPFA
+	 fiFg4uEZXiq9IkZ+JcsPluXRNfFdCyUf0HBQkGhJWjGMfXrsW5rqnybGNfPm003hVQH78
+	 bQPjQPjYw+gk4Jw318JUQR46if3JGdp1kgZePNnzT09BnCbZ+RWkEyoSmlQoA4WSEmFSu
+	 FkYjEvAouv+rKwI4LRpRKgap/CleA2HQFo7O0415Vgy1X79CCe11YX6liBVLEhwJkGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625305;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=oHPBSqkrCy2GhG3VGjgv9SNMmr/1cWTGBk+oodZ/bZw=;
-	b=pTo+/lOIxHbbi7TTQL1kNg/JG54GcZg67dewhq4BH+HeEfA/Pb/gvJE93waF2j+6J/NQ
-	 64QRWrlLcHncVKoq06mFARFqcwIbDNQpVBOfYebD/2QOcCHfLmunHMzPYi2qn+8X4Dz1L
-	 KfwtrApVWg7YcX+x+Zr9mUJphwlkZFtk6y6fBpoRRz86cXIvrpGWJbRr+70yeRT/orp0q
-	 rbodeR/Rs3ylHNlbz3kEaYSonM1Bq48Mj3RFu5SjJcPShqnf/KpN3ahUrbjYoY/Hsh0pw
-	 jHHhUprDUOzjgWun5zQeGq3sYA3+YjBYA+OqaWC6zKsKeCeLDdlruIzxzYaDVbbtNZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oQ/o50HcYj1tPv8Itc7NTWjqLmgrg4EOXJoXW++5hBs=;
+	b=UhmpBTNoQQaDttl6DTIwTF/tOXM31+PuNhBTt1SRhzXS8gw05Hp5Zcjfzoqvs22pgb2q
+	 vbw2qXyS6/KBKTkvpcgiVsqWHqKgz/rUrJCGJFMKti/mohPVvcD/G2AWVKeWkO6rjisvr
+	 9sBstdb5Xef/Wjf6KjskmPzhqu1e8BeZ6qwsLNZ8MFgXuSracWMip+KTnhK5J6rhKhRkA
+	 sbtPrtXVVRH60dn8ME9AQgVyFNOANBkwfTUsn1gJHNSlYXKq0HKxZEC9IGWf4ilWPND2m
+	 ewDwpWTxkLwLO89e3Mn+x29u9FW0Tk7QxmiE5oc21DfRx9P3MEX5mrDX+KuBzFOLb2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=c4H5Oaav;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OfXAUg/6";
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53D0606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A53D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491CB606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=c4H5Oaav
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xaSJP-0001pb-Bh; Mon, 07 Dec 2026 01:34:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
-	references; bh=oHPBSqkrCy2GhG3VGjgv9SNMmr/1cWTGBk+oodZ/bZw=; b=c4H5OaavGvII36
-	68Dd9ZrbSNEin+cHq5y9x5zVsYgXwSPihlzaDjUeq1G4mMD7aGiFD87aJLA0Eyaeb5KYdaFKU5XyX
-	Y9RyYhL34uzES3/smNcmS3YHBH29Ab116ZF57A1ARdz7vaRnDcLfC/2twe16MFH3tOSpVoWOc7KAW
-	RToiLdyvd7ze2PlqpbAp5e58ftxJDRM0Te/JUPEU7aFZeQcbWFdx8NohtW/BLabmaHojfCdEFPH3t
-	Mx+3ZCr44hyKQZuQdiKUnaTtYJVJvewDN565VJRJt02Xa/q/HrO51Sn1ILcFWjDqHnWuQtgQ/8Hbs
-	DPihaVBYnRcQ74RWerLQ==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Rob Clark <robin.clark@oss.qualcomm.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH v4] drm/fb-helper: Keep blanked outputs off across restore,
- hotplug and pan
-Date: Mon, 07 Dec 2026 12:04:38 +0530
-Message-ID: <87y0a1vbsx.fsf@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OfXAUg/6
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso1300770eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 22:35:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796625327; x=1797230127; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oQ/o50HcYj1tPv8Itc7NTWjqLmgrg4EOXJoXW++5hBs=;
+        b=OfXAUg/6ch4H5cdz6ixVcDfnVg4hCs1ilcz+I9WBGsTcHHqXANTe6BO4iRqK4taf4s
+         HKc+0V0EBPTaH2WCpLZP5bA7uRCGtatdIrXG4ZBoBk0VcGG6rgry3qhe9lBLoHzK9Cbt
+         xI3m1EN3ejJ7Hd/IMYnVGGS1dS2KvdS0NDKB43gJ3svkNxDmWRDq1cft1iAynJVpxY3F
+         F+898MtWRuxC5s3lJplJ9ma9pIuXiM7vxLY+GdMMvfqW1Acq+zFbYsojxFLY0njQJsWz
+         jWAdmKUeS8HNEGnKQ9/sdXEQdGovrszKcGO9t8MoY9+k5cNEB0obdjCLHPqn8YlF9nze
+         uNzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796625327; x=1797230127;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oQ/o50HcYj1tPv8Itc7NTWjqLmgrg4EOXJoXW++5hBs=;
+        b=fEaSNwn8f9cD/rPjcnslGhidZ2SpnfrhYpNwtvMmO9n1iSe5tPLXodbmlgwMFVLGTZ
+         d4w+pw30bEZnxArJOnriNHBhhuYR18xQ8ih8/4kpESRZFS/e/Xt6vYdDbjeZuZkNLBAx
+         IPmWJX+EOhA2KfJCswVL6N6I6sSR+TekN1nzVZCSwhpRJ/VXagR7bGHx93X70hVasLyf
+         K8wEEZp1LSA4Qyw46dRy0rmcPVe1NmPjVhBo0NFZBxncc/a1uS6wUi76ZPycAE0rzJlw
+         QC3XFxpl221b+4YCpZlOP+BeVw97CXJWYOtWBZlMNSoV5jSgw8n8ymV3e6vm9Fdtq1F6
+         CXtA==
+X-Forwarded-Encrypted: i=1; AL+hErH6wov/i4zE17S3Q1NiCgV8yj8awEy0Z8CfQdLHpM8I8u3Kd3MUoZmH8c+MRSGHwSeRiBK+yEQvci1Tshw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIgvFOttQm4tJiC7Am7C8u2T2ml/BtVLpb55N+dUyaJyPVYuXF
+	x5wuNVTLhwKDBAJfNW//pL2To4561CNhv01PzlDPtLEyCzFjxA370/13
+X-Gm-Gg: AZFdTZf/T7amMOiNP7+RA3v5qcNNjAC2GmUdtIdLcb/b/BNtOh0gFF6QOSOSZXlVIW2
+	6WTEpGKDx+0bbT/hF1/8L/vaxkky4MLzBD0EikgNIIR7mZ4MUrai7t9mUf1F49HrdO3sGxWovEk
+	5mygfG+7jWDo0IBIeXde8eScONOuO+nuMuR4720wqTUS8PHU6cilbwFtLinDgrFhgdqIcZIXrrc
+	DHzIAYgUEMKIwtymnrM3nFme8dYCRBzzOp+ZXUR/BepVLquKMxItogpNldxW1ZF1jNqx4UOWVQf
+	xqSjCfVWLqKDQKETGjqoyUqzSW4Vz39v3F/r/s40r5tGubey/Ky35UR/rBgvh9KcCpU0DJV7to4
+	kIB8xVOKYh4PlmHkQ7Lj5rwlXsFbNbh4yunQfoxaq2ceNmgWQpYZiVFfh2LBKvDmQNsc0HTc30o
+	ILH0m22xnGYme9WwkfXmNKcezbysiskuAKBPYJhgqDuM2BiF6KxXcIHoDpbWW6u3/rRSM+VfYVK
+	a+pjO9YA7usQfGlInHH/cAy9NUJZITd2M6IJzmbM/4vVaK3IbEF/i/fxrlqtmlIKs0zfOT9HuP1
+	sGVsvD7yv1xLtQQUplCWEYGZ5d6G92/vyxOxwo++zGvVe41/ktw5NNfQ25kS6TudR/1v4GcULWy
+	299USnvo=
+X-Received: by 2002:a05:7301:c009:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38751fc4070mr9096860eec.1.1796625327264;
+        Sun, 06 Dec 2026 22:35:27 -0800 (PST)
+Received: from zihui.lxd ([137.132.212.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm42889309eec.19.2026.12.06.22.35.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 22:35:26 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] KVM: nVMX: Add missing guest-state checks on nested VM-Enter
+Date: Mon,  7 Dec 2026 06:35:19 +0000
+Message-ID: <20261207063522.3605425-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,293 +98,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-When fbcon blanks the console, drm_fb_helper_blank() commits the fbdev
-client's modeset with the CRTCs inactive. Three events commit that
-modeset again with the CRTCs active: a restore, which drm_lastclose()
-runs when the device's last user closes it, a hotplug event, which ends
-in one, and a pan: fbcon pans on a switch between text consoles, which
-leaves the console blanked, and fb_set_var() after each mode set. fbcon
-isn't told and still counts the console as blanked, so it doesn't blank
-it again, and consoleblank's timer, which runs only while the console
-is unblanked, doesn't restart. The display stays on until a key is
-pressed.
+Three guest-state checks from SDM Vol. 3C (rev. 093) 29.3.1 are missing
+from nested_vmx_check_guest_state().
 
-Opening and closing the DRM device, as fwupd does to read the screen
-size, plugging in a display or running chvt is enough. On a laptop
-serving headless with its lid closed, the internal panel then stays lit
-indefinitely.
+Patch 1 adds the canonical check of the guest's IA32_S_CET. The CET
+consistency checks were meant to cover it but treat S_CET like SSP. The
+hardware still checks the value on VM-Enter of vmcs02, since KVM loads
+it unchanged, so this only moves the failure to the consistency checks.
 
-Remember the DPMS mode of the last blank request in the fb helper, and
-have unforced restores on atomic drivers commit in that mode through
-drm_client_modeset_dpms(), so the outputs of a blanked fbdev stay off
-until it is unblanked. The mode is remembered even when a DRM master
-makes the request's commit fail, since fbcon counts the console blanked
-or unblanked all the same, and the next restore applies it.
+Patches 2 and 3 add the HLT checks: SS.DPL must be 0, and only some
+events may be injected. Here the hardware cannot help, because KVM
+emulates the HLT state of L2 and never loads vmcs12's activity state
+into vmcs02, so L1 currently gets a successful VM-Enter where the
+architecture requires a VM-Entry failure. The injected-event check is
+the TODO suggested in [1]. The v3 series [2] adds other activity-state
+checks to the same function, so these patches may need a trivial rebase
+on top of it. A 2019 patch [3] had similar HLT checks and was not
+merged.
 
-Have a hotplug event restore unforced, rather than through
-drm_fb_helper_set_par(), which forces the restore while
-FB_ACTIVATE_KD_TEXT is set in info->var.activate: fbcon clears it only
-when it next draws, so a switch to text mode while fbcon is suspended
-leaves it set, and a forced restore lights blanked outputs.
+Changes in v2:
+- Patch 1: check IA32_S_CET for canonicality in
+  nested_vmx_check_cet_state_common() and drop the host's separate
+  check, which it makes redundant (Sashiko).
+- Patch 3: check the injected event only when a nested run is pending,
+  so that KVM_SET_NESTED_STATE does not reject an L2 that executed HLT
+  after an injected exception (Sashiko).
+- Patch 2: unchanged.
 
-Pans on a blanked fbdev check the new offsets with
-drm_client_modeset_check(), so offsets a CRTC can't show are still
-refused, then skip their commit and leave the offsets to the next one,
-such as the unblank's. Committing them with the CRTCs inactive would
-take a variant of drm_client_modeset_dpms() for callers that hold the
-master lock, as drm_fb_helper_pan_display() does.
+All three are compile-tested only (x86_64 defconfig with KVM_INTEL, W=1,
+no warnings, each patch built on its own). No machine with VMX was
+available, so none of them was run, and there are no kvm-unit-tests for
+these cases yet.
 
-Forced restores still light the outputs, and set the remembered mode to
-on so that the restores and pans after them keep the outputs lit: fbcon
-forces one when switching back to text mode and unblanks right after,
-an unblank that can't commit while the previous DRM master, such as
-Xorg, still holds the device, and sysrq forces one to show the console.
+v1: https://lore.kernel.org/all/20261203053449.25917-1-youzih27@gmail.com/
 
-Legacy drivers keep committing with the outputs on, since their DPMS
-only sets the connectors' DPMS property and wouldn't apply a
-configuration that a hotplug changed.
+Assisted-by: Claude:claude-opus-5-5
 
-Claude Code (Claude Opus 5.5) found the cause and wrote this patch and
-its description, in a session I started to find out why a blanked
-laptop panel stayed lit.
+[1] https://lore.kernel.org/all/atqDVkHjdJ2iF9Uv@google.com/
+[2] https://lore.kernel.org/all/20261022215146.233479-1-amirmohammad.eftekhar@cispa.de/
+[3] https://lore.kernel.org/all/20190819214650.41991-3-nikita.leshchenko@oracle.com/
 
-Fixes: bbb1e52402b2 ("drm/fb-helper: atomic restore_fbdev_mode()..")
-Signed-off-by: Anush Veeranala <j@gnu.org>
----
+Zihui Guo (3):
+  KVM: nVMX: Check that the guest's IA32_S_CET is canonical on VM-Enter
+  KVM: nVMX: Reject nested VM-Enter to HLT with a non-zero SS.DPL
+  KVM: nVMX: Check the event injected into the HLT state on nested
+    VM-Enter
 
-Notes:
-    Changes in v4:
-    - Check a blanked pan's offsets with drm_client_modeset_check(), which
-      Sashiko's review of v3 found missing: v3 accepted offsets a CRTC
-      can't show, which with heads of different sizes made the unblank's
-      commit fail and left the outputs off on an unblanked console.
-    - Have a hotplug event restore unforced, rather than through
-      drm_fb_helper_set_par(), as the same review suggested: a
-      FB_ACTIVATE_KD_TEXT left in info->var.activate by a switch to text
-      mode while fbcon is suspended forced the restore, which lit blanked
-      outputs. Not reproduced: it needs that switch during a resume.
-    
-    Changes in v3:
-    - Keep blanked outputs off across pans too, which Sashiko's review of
-      v2 found lit them: fbcon pans on a switch between text consoles,
-      which leaves the console blanked, and fb_set_var() after each mode
-      set. A pan on a blanked fbdev now skips its commit, and the next
-      commit, such as the unblank's, applies its offsets.
-    - Name pans in the subject.
-    
-    Changes in v2:
-    - Set the remembered mode to on at forced restores, which Sashiko's
-      review of v1 found missing. v1 kept the last blank's mode, so a
-      restore after a forced one turned the outputs off again: at once,
-      the delayed hotplug that sysrq's restore runs, and, after an
-      FBIOBLANK in graphics mode, which fbcon ignores, the device's close
-      that followed the switch back to text mode, on a console that
-      counted itself unblanked.
-    - Comment why a request's mode is remembered when its commit fails.
-      Remembering it only on success, as the review also suggested, lit
-      the outputs at the close after a blank refused while a program held
-      the device, on a blanked console, and left them off at the close
-      after an unblank refused the same way, on an unblanked one.
-    
-    v3: https://lore.kernel.org/r/877bhm3wyi.fsf@gnu.org
-    v2: https://lore.kernel.org/r/87fqwbit6c.fsf@gnu.org
-    v1: https://lore.kernel.org/r/875wx7rfwp.fsf@gnu.org
-    
-    I tested this on drm-misc-next at b5a1ab58fb65 in QEMU 10.0.13 with
-    its qxl display, consoleblank=6, and PREEMPT, PROVE_LOCKING and
-    DEBUG_ATOMIC_SLEEP on. A program running as init read each CRTC's
-    active from debugfs's atomic state, and the console's blank with
-    TIOCL_BLANKEDSCREEN, after each step. Writing "on" to a connector's
-    status in sysfs stood in for plugging in a display, and the program
-    holding the device open, as its first opener and so its DRM master,
-    for a compositor or fwupd. It switched consoles with VT_ACTIVATE, as
-    chvt does.
-    
-      outputs after                                       before  v3   v4
-      the console blanked                                 off     off  off
-      the device's last user closed it                    on      off  off
-      a display was plugged in                            on      off  off
-      an unblank, as a keypress does                      on      on   on
-      a switch to KD_GRAPHICS and back to KD_TEXT with
-      the device held, as Xorg exits, then its close      on      on   on
-      another display was plugged in, blanked again       on      off  off
-      a blank with the device held, then its close        on      off  off
-      an unblank with the device held, then its close     on      on   on
-      FBIOBLANK in KD_GRAPHICS with the device held,
-      back to KD_TEXT, then its close                     on      on   on
-      a display plugged in with the device held, its
-      master dropped, then sysrq v                        on      on   on
-      a switch to VT 2, blanked again                     on      off  off
-      the device's last user closed it                    on      off  off
-      a switch back to VT 1                               on      off  off
-      FBIOPAN_DISPLAY on /dev/fb0, blanked again          on      off  off
-      FBIOPUT_VSCREENINFO on /dev/fb0, blanked again      on      off  off
-    
-    In a second boot, with a 1024x768 and an 800x600 head, as
-    video=Virtual-1:1024x768 video=Virtual-2:800x600e sets them, so that
-    xres is 800 and xres_virtual 1024:
-    
-                                                 before    v3    v4
-      the console blanked                        off       off   off
-      FBIOPAN_DISPLAY to xoffset 224, returning  -ENOSPC   0     -ENOSPC
-      the outputs after it                       off       off   off
-      the outputs after an unblank               on        off   on
-    
-    "Off" means every CRTC's active was 0, "on" that every enabled CRTC's
-    was 1. The console counted itself unblanked after the unblanks and the
-    switches back to KD_TEXT, and blanked after every other row, the sysrq
-    row included, on all three. After each unblank, the CRTCs of the
-    displays plugged in while blanked were on as well. Each kernel logged
-    the same three warnings at boot, none from DRM, and no others. Not
-    tested: legacy (non-atomic) drivers, which this leaves unchanged, and
-    real hardware.
-    
-    To reproduce from a serial console or SSH, as a keypress on the
-    console unblanks it, once the console has blanked:
-    
-      grep active= /sys/kernel/debug/dri/0/state   # active=0
-      : <> /dev/dri/card0                          # open and close it
-      grep active= /sys/kernel/debug/dri/0/state   # active=1
-    
-    Once it has blanked again, chvt to another text console does the same.
-    
-    Claude Code also wrote the program I tested with.
+ arch/x86/kvm/vmx/nested.c | 52 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 44 insertions(+), 8 deletions(-)
 
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 51 ++++++++++++++++++++--
- include/drm/clients/drm_fbdev_helper.h     | 12 +++++
- 2 files changed, 60 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 415764ee0..d1e505977 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -105,6 +105,22 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
- 		 * racing here, see drm_fb_helper_set_par().
- 		 */
- 		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+		/*
-+		 * Forced restores light the outputs, blanked or not: fbcon
-+		 * forces one when switching back to text mode and then
-+		 * unblanks, and sysrq forces one to show the console. Later
-+		 * restores, such as the delayed hotplug's below, keep them on.
-+		 */
-+		fb_helper->dpms_mode = DRM_MODE_DPMS_ON;
-+	} else if (fb_helper->dpms_mode != DRM_MODE_DPMS_ON &&
-+		   drm_drv_uses_atomic_modeset(fb_helper->dev)) {
-+		/*
-+		 * Keep blanked outputs off. Legacy DPMS doesn't commit the
-+		 * configuration, so legacy drivers keep committing it with the
-+		 * outputs on.
-+		 */
-+		ret = drm_client_modeset_dpms(&fb_helper->client,
-+					      fb_helper->dpms_mode);
- 	} else {
- 		ret = drm_client_modeset_commit(&fb_helper->client);
- 	}
-@@ -130,7 +146,9 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
-  *
-  * This helper should be called from fbdev emulation's &drm_client_funcs.restore
-  * callback. It ensures that the user isn't greeted with a black screen when the
-- * userspace compositor releases the display device.
-+ * userspace compositor releases the display device. If fbdev is blanked, the
-+ * outputs stay off unless @force is set, which turns them on until the next
-+ * blank request.
-  *
-  * Returns:
-  * 0 on success, or a negative errno code otherwise.
-@@ -146,6 +164,12 @@ static void drm_fb_helper_dpms(struct fb_info *info, int dpms_mode)
- 	struct drm_fb_helper *fb_helper = info->par;
- 
- 	mutex_lock(&fb_helper->lock);
-+	/*
-+	 * Record the mode even when a DRM master makes the commit fail: fbcon
-+	 * counts the console blanked or unblanked all the same, and the next
-+	 * restore applies it.
-+	 */
-+	fb_helper->dpms_mode = dpms_mode;
- 	drm_client_modeset_dpms(&fb_helper->client, dpms_mode);
- 	mutex_unlock(&fb_helper->lock);
- }
-@@ -372,6 +396,7 @@ void drm_fb_helper_prepare(struct drm_device *dev, struct drm_fb_helper *helper,
- 	helper->funcs = funcs;
- 	helper->dev = dev;
- 	helper->preferred_bpp = preferred_bpp;
-+	helper->dpms_mode = DRM_MODE_DPMS_ON;
- }
- EXPORT_SYMBOL(drm_fb_helper_prepare);
- 
-@@ -1251,7 +1276,17 @@ static int pan_display_atomic(struct fb_var_screeninfo *var,
- 	dy = var->yoffset - info->var.yoffset;
- 	pan_set(fb_helper, dx, dy);
- 
--	ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	/*
-+	 * Keep blanked outputs off: the next commit, such as the one that
-+	 * unblanks them, applies the new offsets. Check them now, so that
-+	 * offsets a CRTC can't show are refused here, as a commit refuses
-+	 * them, rather than making that commit fail and leaving the outputs
-+	 * off.
-+	 */
-+	if (fb_helper->dpms_mode == DRM_MODE_DPMS_ON)
-+		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	else
-+		ret = drm_client_modeset_check(&fb_helper->client);
- 	if (!ret) {
- 		info->var.xoffset = var->xoffset;
- 		info->var.yoffset = var->yoffset;
-@@ -1293,6 +1328,9 @@ static int pan_display_legacy(struct fb_var_screeninfo *var,
-  * drm_fb_helper_pan_display - implementation for &fb_ops.fb_pan_display
-  * @var: updated screen information
-  * @info: fbdev registered by the helper
-+ *
-+ * On atomic drivers, the outputs of a blanked fbdev stay off, and the new
-+ * offsets take effect with the next commit, such as the one that unblanks it.
-  */
- int drm_fb_helper_pan_display(struct fb_var_screeninfo *var,
- 			      struct fb_info *info)
-@@ -1826,7 +1864,14 @@ int drm_fb_helper_hotplug_event(struct drm_fb_helper *fb_helper)
- 	drm_setup_crtcs_fb(fb_helper);
- 	mutex_unlock(&fb_helper->lock);
- 
--	drm_fb_helper_set_par(fb_helper->info);
-+	/*
-+	 * Not drm_fb_helper_set_par(), which forces the restore while
-+	 * FB_ACTIVATE_KD_TEXT is set in info->var.activate. fbcon clears it
-+	 * only when it next draws, so a switch to text mode while fbcon is
-+	 * suspended leaves it set, and a forced restore lights blanked
-+	 * outputs.
-+	 */
-+	__drm_fb_helper_restore_fbdev_mode_unlocked(fb_helper, false);
- 
- 	return 0;
- }
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 7575aaf34..95349ee4c 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -187,6 +187,18 @@ struct drm_fb_helper {
- 	 */
- 	bool deferred_setup;
- 
-+	/**
-+	 * @dpms_mode:
-+	 *
-+	 * DPMS mode of the last blank request, or %DRM_MODE_DPMS_ON after a
-+	 * forced restore. On atomic drivers, pans and restores that aren't
-+	 * forced keep the outputs in this mode, as nothing tells fbcon that
-+	 * they turned them on.
-+	 *
-+	 * Protected by @lock.
-+	 */
-+	int dpms_mode;
-+
- 	/**
- 	 * @preferred_bpp:
- 	 *
-
-base-commit: b5a1ab58fb6535064d79c26f3d53936e88769339
+base-commit: cbe54fc3462b3949ab27b9ae81fb9ddb509040c7
 -- 
-2.47.3
+2.43.0
 
