@@ -1,107 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796632714;
-	b=FyfeSP9btVU4b7XvNRAEUoaJVqtDlxKHhOC9x6LWziF6si80SphjlaaH8mGpBG3iJPLS
-	 M3fZyUHMEFnYFK12ZjDlej9vUek1AJmvrr9WxuxP0Gdxx6wsdG9bGzoXe8YD6WvzYuRgn
-	 oLUe1C/BCOpKxNTY7n5xIpmsAj1r2QfIgtMo5X2haL1B0V5OfK7Vn11Y1p4Y017juaqdm
-	 A6mTjsTgB5/1h1bQ4snZ+UaxAx+hULTxGD0ddOwpZdLIkN87BdWXyj5goQdrjMvYzNUbz
-	 ebmNS3idVTxNJoyvJirq9mDkg6DHyX7rF/M6MxalYmI74GWxkLb6Jq5iz55qeVGBjgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632714;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BuE3qP4qYWUeZI4hXMHfF3yk/vBa+pvRQWFcd3uP2QM=;
-	b=w95fO1FlKTEymI5L7Rd/80CYzp0kyr+ZDJcNU+zK3GAyJffMj6SD0wkKGrKIK7VnhsI6
-	 s9LS1bKU85/0LZJmRFbGs6JsHCukFzRh5Oh8T4BPjC65v853NmlRiiqQVOiXFjWX8nyjH
-	 jQX59A8Ed3qn2+vPCYlBP0f+h/0wgbxlmGqHsThmoQQZXPzkpnIY+Rmro6rZg8PV28bZ4
-	 LvBILNi/A3TRn0BqZZPo5Aw3DB7uZzORyaBjqTUKC5BVFAWyNuFXLeqcSLMVTC2kdYK6Q
-	 0unvfFCvOjUkdPJM48/mpTDs7MOu8JxtvC4ZTOBeARQnecXA3eG8yPCPUJovUQN2tyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=BN4b5CBr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.66
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013066.outbound.protection.outlook.com [52.101.83.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.126
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796632709;
+	b=KpaUY8SQr6RgvZKkAQblFNkAYg7fcZpwLZX7k15fXdTWzmv+qm2GO4L2K1MPUH4DHDA5
+	 /vrxHvOFgXbZgdRJdK16jHG/qcEMme5nxGpHffSbclruyT5OjVXEsWLcIEZdZuU83ql9P
+	 u0lqu37quKG9QDWFhZOrImYMhKxU7HFFi21IXgVQ/3jscJJlEeKTNQRX/MhvZX6T0Gu3Y
+	 wJH0lvEhZX5PbMx7cW9YSOnBIZVghvCFGtMbtQRaZGuZcfUPrHV1EMrD30MK81/brKcIP
+	 kK4e5j9EbpaU+fOXBtJ+6400gzGkwvlcfPuTIplXpVIKoLCd7f9O7X1Ey9LIBxn2M7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632709;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nDck784xEtlI5chd5ttHBkrJl1FG0j4yzKWCV0TacaA=;
+	b=OPMGrdMbQC+zw7MSVSqHo4wiocHWxw+8t3sytf2gnDhTisOtOsOL0pja1ZCT1pc5sMcW
+	 mg+u5n3WKgGtj365SCcGr49kG/hapPbzefk/u2AZyffnUPHlfT+UCW7+sQ3tpYa+cHqRJ
+	 yzFIr0VTsLttpMPaJYe6NAn0dAgeaz/Ty/0Kev7ydp/ms4ygoJ8RaCHXDsI85TQDZViza
+	 p3nsSzbJ0frm/xO4sLkPJhM6yqRFidJhmFKkwXoNPsEj0pm15+aOyg2LyUuGlQM5inBrv
+	 PXMlyONmJB2p9dcHlMPsU4XBtMd9ISzBxJLLpgCV0QcQaJcMFdrMNKX3N70zcx2hIpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrWntTDG;
+	arc=none smtp.remote-ip=95.215.58.126
+Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC71860A2600;
-	Mon,  7 Dec 2026 08:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC71860A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A8D606A687
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A8D606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=BN4b5CBr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iwWAMP/yII6K2vZRdER5qfB8J/8jpeSwf6651QSUZnVu+LtvrUrBVmJ/PR0rYrTPQTR29W/oKEt90s5Tok9nX9mbZD1TAzTxohnlRb9N2gnCBXG7KSBo1qtaLSJLtpQodt7nUMBOB/gX8P2lmIq5O8MxDCc8QY9pzzehOmAcbIg+o9ABaSpFwsLmu5vD0G8OL9DJ84D2en5lT1hGZ2YhRPDOxgx/i9JALxa2kwamYgOajAlGwjg6+e3E8pH1XtDR3ojKp2fBKhfGBRJrbvo9IU4AQ7MmqbdCe+ZOc5ZiBHp4gZKO7k0jwryUYDqwmcJ2TNO6cnT3WeuO4dMHM6WW0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BuE3qP4qYWUeZI4hXMHfF3yk/vBa+pvRQWFcd3uP2QM=;
- b=sXBAagRTx+/Bzjddg9aClxvwW478uXkzf4N+cNAizKlyfEp3qwsWQvuvhgdWVbw1SNNEtHd+nkuyeRWEo2JgRyZsTHX0HIvRIBVzNpkcyWbjnLdIefJOxJJX/gGfwv5/ap7whIbI26o3x7FdLxraA7CWgwFxxVcQOQiQjXD3sdgphJTeTLBOLDBUN1qJfxT5Lmrp9VxvqT8BC9vUyFXmXNAYAy4j9DW0wCTK0chyBABTngNnlEqeMxccAvl01QgjXXY6U70/Mwwj0cb8QzVU7POSoN6ckIw3N28FR+Xv3G+gv/89vpF0U/9AJZSoEBs+esdLu/Q3catJExWWlszsew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
- dkim=pass header.d=axis.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BuE3qP4qYWUeZI4hXMHfF3yk/vBa+pvRQWFcd3uP2QM=;
- b=BN4b5CBrdSUG3BaMTGKYE4zqi6957acVux9YuOZMLsMleUg1N7t0J00AFVq3tA9WpUqwNlj9Wy48EzdZ/32FaGZJ6UfLPSIpF/gqGzKSErHY+u+dunZQ7RrS3AVqedAXq3pV6gFWcEwpD35E3O8sLVHGaDkxvkd6WL5/bpwl06U=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axis.com;
-Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
- by DB9PR02MB7100.eurprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 08:38:29 +0000
-Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
- ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
- ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:38:29 +0000
-From: Henrik Grimler <henrik.grimler@axis.com>
-Date: Mon, 07 Dec 2026 09:36:32 +0100
-Subject: [PATCH 19/22] ARM: dts: samsung: exynos3250-monk: align multiline
- properties
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-exynos-arm-cleanup2-v1-19-d703c6e16ec3@grimler.se>
-References: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
-In-Reply-To: <20261207-exynos-arm-cleanup2-v1-0-d703c6e16ec3@grimler.se>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: kernel@axis.com, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=903; i=henrik@grimler.se;
- h=from:subject:message-id; bh=xwH6YmOXVKqOJiqwLxoOg8guly1cij24QnDxNIjaT7M=;
- b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrFnBKL1dYxZs5pYozHGa+w8Pk7MXT1tAWUPiM8
- nIHOpPJCiWJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxZwSgAKCRCwB25JC3Fh
- a6aDB/9MHJm9uumhNetzV7DpiKWmh3hbasLlWO8SIsphBkzjVJkArYa6smHt1SflJJh4VAQ9VFe
- dkQlg4fYAkM8Zu3N7xMi9Z+A0JYPDdMJQjfaIB9b0aPh46gO9pS/sjDvEpLw4x77xpejJFwbl4C
- O8fCfuwt6GXjVF23jjjNnSJwuKc9kLp13S3LxAN+J4Dzx8SYE2GqjCUqb0yCXQ1S6EMuPeW6Cum
- Lf3BU1G4KDjspG5nAc9HMZNSbAr4KcBLP8laL0Z+uAvJDA0cb0YB5KicpUQ45ebjlDfPtMVKtuS
- H53vvRXC7P9Wbw8ejjIN7dJbEuhli+QWy8bQWPAmNcFw7UjW
-X-Developer-Key: i=henrik@grimler.se; a=openpgp;
- fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
-X-ClientProxiedBy: OS6P279CA0039.NORP279.PROD.OUTLOOK.COM
- (2603:10a6:e10:32::16) To PR3PR02MB6107.eurprd02.prod.outlook.com
- (2603:10a6:102:69::13)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VrWntTDG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JIfN+E31/qpowAWFTtuX7rhpOvuZ7ZxMuYcsZPk/sXU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796632706; v=1; x=1797237506;
+ b=VrWntTDGWCVr2LnGyeAakeoZ4WocgBIZ6Xi04DNB9puvhTVX5fcbZY4ym3WM31Z3rYGP0zRr
+ pGp+xNfOu3bs87Mqj7WEoQG7Tc0prjQt9MQDq7j0gDk/6CnSKlLHs/IlRYHPvgUInsvNjMMbbYV
+ F59dilcHEGl49MPpJiOeTPKU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id dc486c61dbe89b1d;
+	Mon, 07 Dec 2026 08:38:26 +0000
+X-Mizu-Trace-ID: dc486c61dbe89b1d
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 16:38:16 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Ridong Chen <ridong.chen@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
+Subject: Re: [PATCH] mm/mglru: prefetch the previous folio in scan_folios()
+Message-ID: <axZweKmW_SibQgp9@fedora>
+References: <20261207071321.3788560-1-ridong.chen@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,96 +72,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|DB9PR02MB7100:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d9661e61-f97c-46ce-a6e7-ef263ece9220
-request-id: c4561863-d88e-4641-309b-08df543d77bc
-X-MS-Office365-Filtering-Correlation-Id: c4561863-d88e-4641-309b-08df543d77bc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|23010399003|366016|1800799024|376014|10067099003|56012099006|261021123027099003|261021121427099003|261009223027099003|261102123227099003|22082099003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	3J4sgXvpCPkV/cV6Q4DPP9jWpmS5ZAziOpQ8QgtmahsP0EcdYqRflCsmvgXn9OWPCcdGWoqJm5pT4iibyL5ypSGrU0SwMPkrdvB71MEHAMydHj8i3r3p+Vob7dp/QwJsiwctFi9b/GbGE9TBx0c202Hwp9+RKXXurW9Nnu4oRvLHwZvhv/wrEbNxJXsx5UwI1afmHWs633MYZllYqDhhQ80qu66ld2dYIBa9aPsUYaPoamUis680jRKPZBMTd4ILXMPJliSV6TSos5F/KYekc5+FfItBgb9dK8t+m7/ZAeEO5L1JGGUyICOv9YuH+T6z3z3uAkrEoO8Ipj0282zCxvrRIG2VkqUAQpsAJ/Daq6YGzPg2143JqtIpFPdMePc2vw+rxcymx225SFFDcEZUV75ie/pnF9iuWJTn4RWmPt+zDYdQgi3GNGZA0kgw/656UxEhptv9zsEgdqxKmtSpoQ/iuAMoCOvOfHKeZGiTainh5lLb/KrFUpOJKkyyaWV19zR+bPkPbd0Y2B4+uhXWxPGX5NtJjzlDxBgVcUInYAoxjC2U5kzWo8idw/whieQmCixQGBWA5QhwNbHRlEVwL8oBNchNlDHRCxoTU8cU3JmIVKom3BJ2qg7Qlln/vnC9Bf4SlssrQSDfb6GAZppZsvx+Xb9h2p42tUbZozrzFkk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(1800799024)(376014)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cXowbFg4T0N1cDBRNEhNSEQ0NEQxUFY2NUpsWGhqb1FjRkQzdjF5RUNZV2Nt?=
- =?utf-8?B?NGNjZldIeTFUVnhRbU12R2pnWFRZNnRxdDlubmxaVk5tSTJXWisrUjJUTlAr?=
- =?utf-8?B?dlZOQTdQZ3J1ZjF5OVlEd0VHZFljN01SOWFZYjZoS0NjSFU3Mk9od09neGdO?=
- =?utf-8?B?MHRma0RURllKbGNLOXVueHN1ZEhzcmY1OGVFVDVlWGxSN1dwem1VeFhzK0xt?=
- =?utf-8?B?bDhWV1dITkErVXdUczJTbXdlQzdqdlFvS0Q1VDVZZXgyM3BabUJNS3c4UHJX?=
- =?utf-8?B?dGI5b0pFZDhYcXg3enNLa0s3VmNRZHhWNzVtSTFtYVZCOXk2WUc3L2Nld0lh?=
- =?utf-8?B?VGlNOUl1VFZDNjBrRU81anROMjdNcWZhZlU0NEdiOEdwNll1Tyt1WGVtVlh2?=
- =?utf-8?B?U2l2YUZqakk5bEVhVjlSL1I3Z1dLOTBhZHVzVVZhVFYwM1dqV0pqcnIrcWNz?=
- =?utf-8?B?bkZqSkNGTmRQbUVuY09HaGxjRzhnSlF4eTltWHhobWUvckdESGRYaGxXNnBo?=
- =?utf-8?B?Y0dWbDFmR0txNkdhWEZyajRSd3p0Y1c0UmJ0RkNYVTZ5TEZiNmJKbnF3OURy?=
- =?utf-8?B?WGpqVk9kQ1pqNjRxTmc5ZkcxT1JCak1temtlNTBHNE1Oc1BwMWdRUUZOVU5v?=
- =?utf-8?B?T2xENUREU0pOWXRQWW92c005NnVYbEVBWG83Ny9vdHo2K2pnTHJlTy9tZTRx?=
- =?utf-8?B?eHhXSFlQejlXRmpaNjFPd1IrdmFGRTgrVTY3L1J2RXR3WXl3b3R2Uy82TjJ4?=
- =?utf-8?B?RUY4YUVEa3M2NFJWZmxlK0dyRkhJRVhRTWVFWlpoOTlVMEJCWHVobEtPdTFq?=
- =?utf-8?B?b3ZGdDdXMWFIK2JYYlpCMzAwalZWRHRKSkZSS0tUZENLOWZLWnhOVURZSnFG?=
- =?utf-8?B?dmpjSVJHMTMrNVRTQnlqMzZKajJDS3IwTVFZZFc2ZFA2dnIwU3hJUENQZGUv?=
- =?utf-8?B?VU1leS9nQkF2SGZqZm5NSjZ1aGQrR2dqVmhZYWJqV3NQOC9NajBKcEVUeXFN?=
- =?utf-8?B?N3Z3ZEgrVU95dGZ3R0Y1ZzJ4Yk45eFRLemtLa1RRb2JGakJWVU9ES1YzTitw?=
- =?utf-8?B?MkQvQ09EVy93OGdmT0dQTE1aMzJ5a2dkWXVQRnhpSWZJSm43bGdtUVJjbVd1?=
- =?utf-8?B?RVNMNHlYQTFQYjdZWjFEc2J2cWlnRnpTWmRwUkFnU1VRcU5iS29wWFdYbUMx?=
- =?utf-8?B?dFR1RzlyZFlNenhsYzZDd213MTYyS0I4U1pudjN5TUl3S0hWWDN0ZkNMakFK?=
- =?utf-8?B?SVU2QVRyWTVzUFlMMWRJbXFPVnFzMjhocjFVa2pnZGsvSENkNU9BMW1ZWVBB?=
- =?utf-8?B?THRXR3h4K0tqbHpkTzB5WW1xaE9mejRTeWk1NEk5b3pUeG5qUXNkbkVyNThi?=
- =?utf-8?B?Q3FlQW81RC9IWk1WUXVKNWdvSVlvbTE2WUlNQ1VBYldsbUJuZGhlZkVDSkN4?=
- =?utf-8?B?ZE9KOXMyNEhVRVhRUkw0RTdFYVRUTUpQQXU0L0d1ZGVLQWhDbU96VTQvcEtX?=
- =?utf-8?B?OS9HU0Z5M3FVejhpVTRNMEZmeTIwYllaWHRFbU9RYmlacUo4cytnMklCa2pQ?=
- =?utf-8?B?OWFTQ0tCdUNneGRFRlE5V1EyZEo3eTZYTDJPL3Ztc1pURHgvVFV2RTZTZkNI?=
- =?utf-8?B?ZGpWYkFtZTVrcnY5RDFEaTN3ZGRUaHRkSkZVNXh2WG1zL2wvWHl5U3M5WURB?=
- =?utf-8?B?RDlYVjN6Z1orN01MSWNBVVp5VkhjN1g0N0MwYTlvZHhVaFNkLzBiOUZVdy9Q?=
- =?utf-8?B?VW9RUzM1Skd1VmEyRk81N3dEclk0RjdzaTVmTlQyTE4vNS8zeElhcUQ5Qnho?=
- =?utf-8?B?clh2cFRSdDBpZFo5V1RzeTl4cXpMVFQyMEpOWi9FSlBrWjhadUpWNnJ5YnpF?=
- =?utf-8?B?TjFxSWsrdlhkbmhwMDRWNnNnRjdwUjl3VWtnM1VqNTZEWEtTOXBnWm02VTJh?=
- =?utf-8?B?YUNQVmZ0RWQ1cUdQY0x5K28zdVhyak0vL3d6amtyMFR5dTdmcjFNRXNDTjRK?=
- =?utf-8?B?Zk5pWkliR3hZZzZ5Vmg5SFlnSUJuVDV6MWg5aitvZVowVWNJRHplRXU2UStW?=
- =?utf-8?B?V09pY0tXclBKekxud21iZTdRdm9vb3IyTzF4NHYwc3I0QjUyNktpMm91Tk5z?=
- =?utf-8?B?R0tBRUczVkF1RWpYdk1RVlRONk4vMkdQbnU1dEpiUkg4bTFnbXhKOFdKVVBo?=
- =?utf-8?B?WlNPeFhRcHlLMzVZdTFpTjk3LzJxYXZabldEdEo3UTZReHJqcWM2MzUyR1JJ?=
- =?utf-8?B?eHp2VWYrL2tPWmR6VVZmMzNpTW9IY1YrUkNGejBrT3BJY2J3enhXRU9SdEdI?=
- =?utf-8?B?RHJiSS9mSzdTMi93OXRkaXF5SkNxa1RrV2dZbHpjaWlTRzlhZkFGQT09?=
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4561863-d88e-4641-309b-08df543d77bc
-X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:38:29.0843
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +BvzhxSw6WfF0SGj4reU37XzLa3FwzWGL4LK6YpsLwBzzDYAB3DqaecGwJ6ljoR+EB1blcMKLDhBcBYAAzpS5w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR02MB7100
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207071321.3788560-1-ridong.chen@linux.dev>
 
-Multiline properties should be aligned to the first " or <. Fixes
-warnings from dt-check-style in strict mode like:
+On 12/07/26 at 03:13pm, Ridong Chen wrote:
+> From: Ridong Chen <chenridong@xiaomi.com>
+> 
+> isolate_lru_folios() and inc_min_seq() prefetch the next folio on the
+> list while walking it, but scan_folios() does not. scan_folios() runs
+> under the lruvec lock, so the cache miss on each folio's flags and lru
+> fields is paid while the lock is held.
+> 
+> Prefetch the next folio, like isolate_lru_folios() does. scan_folios()
+> takes folios from the tail, so the next one is the previous entry on
+> the list.
+> 
+> When many tasks reclaim from the same memcg, they serialize on the
+> lruvec lock, so shortening the critical section also shortens the wait
+> of the other reclaimers. That is why the gain grows with the number of
+> threads.
+> 
+> Test: random 4K pread() on files 3x the memcg limit, one thread per CPU,
+> all threads in one memcg, base and patched interleaved in one boot.
+> 
+> On an arm64 tablet with 8 CPUs, reads per second per thread (5 rounds):
+> 
+>   threads    base     prefetch
+>      1     180688      +1.5%
+>      2     189663      +2.0%
+>      4     181787      +3.2%
+>      6     168018      +3.8%
+>      8     146523      +6.1%
+> 
+> On x86 (i7-13700HX), 3 rounds:
+> 
+> 1. Single thread, toplev:
+> 
+>                   base    prefetch
+>   Memory_Bound    37.0%   35.8%
+>     DRAM_Bound    14.1%   13.6%
+> 
+> The difference is within noise. perf stat shows the prefetch does cut
+> misses, per 1000 reads:
+> 
+>                       base      prefetch
+>   L2 miss loads        9621       9151    -4.9%
+>   L3 miss loads        3512       3201    -8.8%
+>   stalls_l2_miss    1005849     949796    -5.6%
+>   stalls_l3_miss     721517     671991    -6.9%
+>   cycles            5171345    5155932    -0.3%
+> 
+> The saved cycles are only about 1% of the total, so single-thread
+> throughput doesn't change.
+> 
+> 2. Multiple threads, perf lock contention on the lruvec lock:
+> 
+>   threads   avg wait            max wait
+>      8      17.7 -> 15.7us      76 ->  68us
+>     16      52.0 -> 39.5us     200 -> 163us
+>     24     116.4 -> 87.9us     332 -> 252us
+> 
+> The number of contentions stays about the same, but each wait gets
+> shorter, so the gain comes from the lock being held for less time.
+> 
+> 3. Throughput:
+> 
+>   threads     1      8      16      24
+>             +0.6%  +1.9%  +8.4%  +15.5%
+> 
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+> This was patch 2/2 of the RFC series "mm/mglru: shorten the lru_lock
+> hold time in scan_folios()" [1]. As Barry suggested, it is now sent on
+> its own, with the topdown and lock contention data added.
+> 
+> [1] https://lore.kernel.org/linux-mm/ac71b91d-22ed-4209-abcf-1476dd0837d6@linux.dev/
+> 
+>  mm/vmscan.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 3db55735b862..9ab20368df2d 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -5146,6 +5146,8 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+>  			struct folio *folio = lru_to_folio(head);
+>  			int delta = folio_nr_pages(folio);
+>  
+> +			prefetchw_prev_lru_folio(folio, head);
+> +
 
-  samsung/exynos3250-monk.dts:210: [continuation-alignment] continuation should align to column 46 (to < or ")
+LGTM,
 
-Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
----
- arch/arm/boot/dts/samsung/exynos3250-monk.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
 
-diff --git a/arch/arm/boot/dts/samsung/exynos3250-monk.dts b/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-index d59ed46614bd..8367e7a8e042 100644
---- a/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-+++ b/arch/arm/boot/dts/samsung/exynos3250-monk.dts
-@@ -207,7 +207,7 @@ s2mps14_osc: clocks {
- 			compatible = "samsung,s2mps14-clk";
- 			#clock-cells = <1>;
- 			clock-output-names = "s2mps14_ap", "unused",
--				"s2mps14_bt";
-+					     "s2mps14_bt";
- 		};
- 
- 		regulators {
-
--- 
-2.43.0
-
+>  			VM_WARN_ON_ONCE_FOLIO(folio_test_unevictable(folio), folio);
+>  			VM_WARN_ON_ONCE_FOLIO(folio_test_active(folio), folio);
+>  			VM_WARN_ON_ONCE_FOLIO(folio_is_file_lru(folio) != type, folio);
+> 
+> base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
+> -- 
+> 2.34.1
+> 
