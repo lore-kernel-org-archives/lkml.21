@@ -1,76 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685550;
-	b=PxSDwKE8enlXPcrZZBO5438WXidPPQ5q2QpieBauZ/Gbuv4J6dXOsLsS/8uVw9kxm5Jy
-	 69BJIli8OldMXLbuDXjB3fE2vQz5D4vEuEdKs7UVD3j7sg48arcGfsP8iUwIcfWYAnyra
-	 Gu9wF9nHQCSqNu21JpZI1LMZ/GXZYPpHa4WZGrOgVx1WMAPWr8pJI0Dps/xCZm7BhefVw
-	 7CBVjI0MH5e1eFVbwqTmWilSStdLnVIexmfykd2Z9BrKvgNiSwWEs4bJrOc/6x8tCOFz2
-	 1uyjnxtTBIvRz1ySMXtci2j7TPGy7pVezB/HTaQmstZoxpOsJUUZnS21w1wwXH+wHXQ==
+	t=1796685552;
+	b=OT6l+eGxMXEzKo78aeJJzTMnJKhtD1Th3E6eKzFqwOvViLJrxuKcRntbY0lYMgv0DZ2O
+	 mNuzu9YR0JHaBPtCtAah4UG6OkG0rZgGIdWDAXVF4ENh+whHa15AYTMH5W+72OM9eF2kP
+	 CuxL28G4szQQm1D9zPAKJVElxcRXV/D1FsfoMcCIOp9NmqMn+ojHqfXgQhkwt985DN4pl
+	 i4ayvlJPUpaRmPUuP6ZFvoHEUdLopJNfh331CYxcJkli2nDK5FnNopXupA67gErGXtaVY
+	 hHxeGexatGz7lQU5T1IGn6Sjr5BBHrI9DaS7s+ez8U8NPD6r9BZanHuomVehDS630Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3ehIG4Jj/dBVBCq/Tu1Quj0dDNgNL0uD2vhGnH35+d8=;
-	b=zAogMLkJRaLOy2XRnuYSuG8zMQsfas/HJtOa96wIKTCzh4RGG26NO5dfJKyqMh5jamkR
-	 mRDXjm/MqO/RwWU3HtvPCoPQiTYLuqcWkHcX2zkewsatFXxsUK/kWOITn1o7J657/Ihnz
-	 0X+FJs3PwrkL0LsfsZEaFGEVI+PdiOzQ/RqTVw2B7Bx4kVRIoGl6c1fZ0JqbV77+ifu0t
-	 1LWOub+CBBFXSfMN8bmS137zQoM8mPoksgA1yKWgiajlehm/koy12PBsaDGYEVqoGTKbc
-	 hUS4OpOPoYkoVxBf2Hs4+5XjjhCRb5w5bYIBDY+U1B+a5DDByIEgIfVkNUd/51b31AQ==
+	bh=PDCHO1tQwRdZYNr1qh2QkOZWuJx91NRsBnt6fFdxE4Y=;
+	b=fUfVAKOgNsBQCunZyjh01ouIC57M4/2JD3fd1JxRVj3L/H73p6VhOaDfh5YuAR7yBrWY
+	 LmBdxMaLG+8AT0sbMgkUAVSsDCnnduJx1CpqKFpTTxBUv3qAooIYiXs1l3gFkVHcQY851
+	 uJkRrvW7Z9DtudLAi48mHNgEloYB9AAacN4W0o2nMYM07n4NLX8qSF+hVlf+FpoQ6LAb3
+	 pvmbmPHfaQ2Y4co7PZb5YrNdPmDdMVqPscxJvboWYKb366H2PokodTO2XLyip531hdDV+
+	 xhnRvFGAUhENgkZ3lq2hcKuhYTp6F4ycLBOZ+k6XBcSNfz9ISAhjnvBNgEZZZ/Uj+ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ0lMqo0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPSD0mhm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629A5606A6A1;
-	Mon,  7 Dec 2026 23:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1456A606A6AB;
+	Mon,  7 Dec 2026 23:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZ0lMqo0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6FA21F00A17;
-	Mon,  7 Dec 2026 23:19:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPSD0mhm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771871F00A25;
+	Mon,  7 Dec 2026 23:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685550;
-	bh=3ehIG4Jj/dBVBCq/Tu1Quj0dDNgNL0uD2vhGnH35+d8=;
+	s=k20260515; t=1796685551;
+	bh=PDCHO1tQwRdZYNr1qh2QkOZWuJx91NRsBnt6fFdxE4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NZ0lMqo0FBw87wdtg6sMA+ELRZEsI4spZGJ540Stwpef73mq230tBF2rnfFCQdkoE
-	 xIqO42DtUSmeVFap5j10qA80mYgk+f8d57CrM6thAASWjeuBHCAqEHWtdUfOQEBshW
-	 GcixUM0OJG5gCQyrYDGwCDajtj2UhM2TGpgioblmBZ4E3fxykCiT5SytFV4Lg6Lh4Y
-	 qiGYzupGooJ2fUzNmQNqYhLvAk1bdlsFf0XMuocLNuOEaYnOBvy0A8OGfDQlmNhSqS
-	 Ctg/Rp56/Yi+bABrw3RB1MIauHlyAVYYIcJrvRvrso87ovv2iRBMx8fyfjvozUX3jx
-	 fbx4KWC1cSDzw==
+	b=FPSD0mhmthwpYvxJqq2ITqKDlRY2rFVRoSzmeOkbFhaJdPNNKs1K07Bifeyj6wuo3
+	 XQG2UXZBTp61SWAfUmGtaZbIIFvAygVnVVd89DxrmaWhRSS6hS3IunbXuaBKhO1A7K
+	 VbV//r5Brd/buhhYkh74k6WAhk1l3FluVUIHbqZksc8Z3YF2kF0g9iYhUkSBC6TYEN
+	 otiVi8A50dMSO72i4MREk0zouASYJlg4SPCPomgNwu7kb2cWbVp2OrmGyjtNgZbExE
+	 mDzktsIl7lwmvii0JCbIT4KJgiAMq/5XYBes2DQ6TVR8qjiTbgnN2aAEEVdXwf/4OT
+	 WBvFZ/rm8Wsuw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Dzmitry Sankouski <dsankouski@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
 	Abel Vesa <abelvesa@kernel.org>,
-	David Heidelberg <david@ixit.cz>
-Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Petr Vorel <petr.vorel@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v5 0/9] Pixel 3 XL display panel support
-Date: Mon,  7 Dec 2026 17:18:44 -0600
-Message-ID: <179668553359.339392.2601417347695723913.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
+Date: Mon,  7 Dec 2026 17:18:45 -0600
+Message-ID: <179668553341.339392.4362669196990737277.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
-References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,21 +78,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 01 Dec 2026 11:06:57 +0100, David Heidelberg wrote:
-> Introduce Samsung AMB630QY01 (Google Pixel 3 XL) panel.
-> 
-> Includes refactoring and improvements to the S6E3HA8 DDIC which is also
-> used by Samsung S9 (Korea version).
-> 
-> Patches 7 and 9 switch to the new compatibles, so they must not reach
-> the qcom tree before the driver patches land.
+On Mon, 30 Nov 2026 02:20:11 +0100, Gianfranco Mariotti wrote:
+> Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
+> qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
+> switches, DAI format, and 256*fs codec sysclk setup directly to
+> qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
+> compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
+> carrier boards.
 > 
 > [...]
 
 Applied, thanks!
 
-[9/9] arm64: dts: qcom: sdm845-google-crosshatch: Add display panel
-      commit: a7d4ee57906286476f45b136e247df4d2e60f071
+[3/3] arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard compatible
+      commit: 82916ec855fa34b4eb7731f743f1e5c80f9d7f1c
 
 Best regards,
 -- 
