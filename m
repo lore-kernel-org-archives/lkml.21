@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657613;
-	b=Jwu1nSvT6ge9TgpRMW5xnEicy7iA7NddgZa9BT9L7RWtWwzsPooU7o7aKns1XWsUP0cD
-	 DW6QURsUP8rxEUe1t5evT+m3xwz0xJGgNkL/7aBB6r6eAnKL8ZoCHfOy/xskPaCCrTV8W
-	 Oi0bSaG00eoKNmKR+DodRszCRaR39y74WD1/kvhWGD6aUiP5ahXTRoFSeNMesjGTwJeCK
-	 pWTun3ItvL/gogNhkj4vjy23XrtlSKbyVKKsG1z+SrrBpp2EqAjD1y52b9tkbM9XkbSJb
-	 c7w1DoxlYXO4XOmqA1E5Co+3icYqatwmR6PrUYWKOIoUOU8YYIQq/1GHVhelWrjMM8Q==
+	t=1796657612;
+	b=TaxXjV9E61GnhONcADKbPO+65wKcct5vVbfWuCnKWwCEGgs400bCXvdMRA5CizsyhcNF
+	 Z78aMjsRTwTPzK8QDfiG/b0CKL+AXszMnBj4CqUvFzzZjtOhH+Csb9JKCsia/zdv2WsB0
+	 RkjM+p+d0k9iPr/Jvm+GjY96J1fCsD7lsHG9glSv9w0+YW/xcQQ9bncPWzBbbgkRsIkCt
+	 3uiAgFYlAyZAqLWkVABu1SNEc3VeInyM946+COCd5h7rymtzr+oJtzvLxt7uSSUo9ci5j
+	 bJFNuciRwk8kkDC7p3M0sry69Eea/0uP3BxVaLlQfO+ykjWaydhVkjnO09et+elvwnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657612;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Qm0K6oY6eGhu/q66VOJdCaT6v/4K2397VnU79DBvyFg=;
-	b=3mLZrnY9y4DinyMOvKSWGuekHV4TT9mtQbmLdtVOY3Dtm2pQaxxK29vNs682fCiLC/+k
-	 TI6UnvYzDTqyMZb84jjeAZgfsQp72TM4R8vKfQTBiSazsulbhxZQLcmyIulq2fk69tyBD
-	 3EEx8i3ITINb/AgqUnRYrm5phrbBaIgpJoOq5ZQDGHC6bnxwpoisZVtZs8uNFlCiBpTcw
-	 Grktoora+wF98ZcSo2h5Br4T+5xAjz5uI39S1k6hDTDep3iNSK7Eymc8uaEGrg6DSH+dc
-	 15SE+Ipns1rqUpg+u7sZ9ZwDb59XDF1pPlekcLyoxRx7odjWjZYUAYovtMVYhvTebMA==
+	bh=HaId8WnTNzIuLRio+R00MWQcwVfnCp0Bu6RCBxwRjm4=;
+	b=Nz5eTHCTjbR7QyAqbzIhPBQyF41PAaQz+j2JWMyRaXdNMv8gXFw+4ILfyyT8hbHFFEP6
+	 7Ku0HAX8GmDfjsaT7B/+LmjuC+/UEyW9MvccNl8sNBmIuUNqljHXgkGDqD8e6qkTzLZaY
+	 f+4jFfvXP/Yomk4e/1QVnvnj3WiF+hE0gJLKByEtYoKNqmpbK01FHzfZuXa8BoVYcYek4
+	 BpQ7j3GVCo9rCq6DBQfYhAYHeY+ddZ9YDgz+IetzGDdT4rYdYftwnT3HdKWtKcwvEE0gF
+	 v0ONhwb9I0N1fHLkao6vbnohd4BfigSz29V6LWHkSoYHn7TrXUueZSgNLJqQ5s3OCDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pfy+G30u;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XQi+mvAY;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067C0606A68F;
-	Mon,  7 Dec 2026 15:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 067C0606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94770606A33D;
+	Mon,  7 Dec 2026 15:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94770606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pfy+G30u
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XQi+mvAY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Qm
-	0K6oY6eGhu/q66VOJdCaT6v/4K2397VnU79DBvyFg=; b=Pfy+G30uPDRgpWulYG
-	NRsjVA0gWvy+93dJ5tkAn+ETQ9aXF7eAff/J8lWxc79s4t5kWICsMwe/b3omSN7P
-	8Z17AHQDBfeiuK6vMI0NBpeED8OOiaV/fMBmcDhfdR07r/eAxpqujUnpD+yO0kT0
-	ucyerAE3UnthD49Jo865Lt6AA=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ha
+	Id8WnTNzIuLRio+R00MWQcwVfnCp0Bu6RCBxwRjm4=; b=XQi+mvAYGt2nA9y8sW
+	ddNQZ3sO5kb2S7O+iG283dE0To4Wghr6ohc+mjh32dh8DNv5qjJCSro90SXrvyF/
+	z60Wyw/uxnYkk9Uv72ls/rNFrGX+p/RnFNjnK9DP0ofRLo7XrDLK4atEGT/bGmq1
+	NMST4HTHKQM1O62qMdWRupaOk=
 Received: from niu-virtual-machine.. (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3P+eh0RZr0rUzOA--.26969S5;
-	Mon, 07 Dec 2026 23:33:09 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3P+eh0RZr0rUzOA--.26969S4;
+	Mon, 07 Dec 2026 23:33:05 +0800 (CST)
 From: niu xiaolong <n482525715@163.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Cc: Bartosz Golaszewski <bgolaszewski@baylibre.com>,
 	linux-rtc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	niu xiaolong <n482525715@163.com>
-Subject: [PATCH 3/3] rtc: rx8010: report minute alarm resolution
-Date: Mon,  7 Dec 2026 23:32:47 +0800
-Message-Id: <20261207153247.8939-4-n482525715@163.com>
+Subject: [PATCH 2/3] rtc: rx8010: don't enable the update interrupt for the alarm
+Date: Mon,  7 Dec 2026 23:32:46 +0800
+Message-Id: <20261207153247.8939-3-n482525715@163.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207153247.8939-1-n482525715@163.com>
 References: <20261207153247.8939-1-n482525715@163.com>
@@ -65,46 +65,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3P+eh0RZr0rUzOA--.26969S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1kXr4DGr4xJFyrAFy7KFg_yoW8GFW7pF
-	Z3AryDCr1kKr4Iqws5Kry7WFy5t3WxCay7GF18C3yFv3WrJrWkArn2kF4Ika17GrW8K3Z3
-	WF15Xas3Ka4UuFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU09akUUUUU=
-X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC3xYCZGsW0ba4DAAA3B
+X-CM-TRANSID:_____wD3P+eh0RZr0rUzOA--.26969S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFykWrWfXF4DWFWfKF4xtFb_yoW8WFW8pa
+	93Ar1qvws2qr4kXw4kuFykWr45J3WxAFW7Gr1kC3yY9w1fAr1kAFyDAFZ7KF4fCrZ5GrsF
+	9F1xt3Z3Cr17uFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU6byAUUUUU=
+X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4BIBY2sW0bIskQAA3z
 
-The RX8010 alarm only compares minutes, hours and the day, and
-rx8010_set_alarm() drops tm_sec. Without RTC_FEATURE_ALARM_RES_MINUTE
-the RTC core keeps the exact expiry time of the alarm timer.
+When the alarm timer is enabled, rx8010_set_alarm() and
+rx8010_alarm_irq_enable() set UIE in addition to AIE. With UIE set the
+RTC also asserts /IRQ on every update event (every second with the
+default USEL setting), so an armed alarm comes with a periodic update
+interrupt that is reported to the RTC core as RTC_UF. On a system that
+uses the RTC as a wakeup source this ends the suspend after at most one
+second instead of at the requested alarm time.
 
-Take an alarm requested for 10:00:30 at 10:00:20. The driver programs
-10:00, but that minute has already started, so the hardware does not
-match it until the next day. Even when the hardware alarm does fire at
-the start of the minute, the core timer has not expired yet; the core
-re-arms the same minute, which has already passed, and the alarm is
-lost.
-
-Set RTC_FEATURE_ALARM_RES_MINUTE so that rtc_set_alarm() rounds the
-expiry down to the minute and the core detects the alarm time that has
-already passed, as is done for other RTCs with minute alarm resolution
-such as rtc-pcf8563 and rtc-rx8025.
+UIE is already handled separately through uie_rtctimer. For the alarm
+timer, set only AIE, as rtc-rv8803 does.
 
 Signed-off-by: niu xiaolong <n482525715@163.com>
 ---
- drivers/rtc/rtc-rx8010.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/rtc/rtc-rx8010.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/rtc/rtc-rx8010.c b/drivers/rtc/rtc-rx8010.c
-index e7e6f995f..d436dde94 100644
+index 019c8d73a..e7e6f995f 100644
 --- a/drivers/rtc/rtc-rx8010.c
 +++ b/drivers/rtc/rtc-rx8010.c
-@@ -409,6 +409,7 @@ static int rx8010_probe(struct i2c_client *client)
- 	}
+@@ -287,8 +287,7 @@ static int rx8010_set_alarm(struct device *dev, struct rtc_wkalrm *t)
+ 		if (rx8010->rtc->uie_rtctimer.enabled)
+ 			rx8010->ctrlreg |= RX8010_CTRL_UIE;
+ 		if (rx8010->rtc->aie_timer.enabled)
+-			rx8010->ctrlreg |=
+-				(RX8010_CTRL_AIE | RX8010_CTRL_UIE);
++			rx8010->ctrlreg |= RX8010_CTRL_AIE;
  
- 	rx8010->rtc->ops = &rx8010_rtc_ops;
-+	set_bit(RTC_FEATURE_ALARM_RES_MINUTE, rx8010->rtc->features);
- 	rx8010->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
- 	rx8010->rtc->range_max = RTC_TIMESTAMP_END_2099;
- 
+ 		err = regmap_write(rx8010->regs, RX8010_CTRL, rx8010->ctrlreg);
+ 		if (err)
+@@ -311,7 +310,7 @@ static int rx8010_alarm_irq_enable(struct device *dev,
+ 		if (rx8010->rtc->uie_rtctimer.enabled)
+ 			ctrl |= RX8010_CTRL_UIE;
+ 		if (rx8010->rtc->aie_timer.enabled)
+-			ctrl |= (RX8010_CTRL_AIE | RX8010_CTRL_UIE);
++			ctrl |= RX8010_CTRL_AIE;
+ 	} else {
+ 		if (!rx8010->rtc->uie_rtctimer.enabled)
+ 			ctrl &= ~RX8010_CTRL_UIE;
 -- 
 2.34.1
 
