@@ -1,75 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796612390;
-	b=CDW7t3TbkT31ie9WHbDZcKwr+sOdhPHWLb+rYSyLXknM+XaJ1kyiG136K0TwQKpCVUer
-	 UTGvwlNaAr9uydzZ0uO5q6RyRrNzBVG9f/Ga1468qPduwxHAe0IX47pFFCP1brb9zmWgo
-	 5Si+1drc+5jn9bOlva1DqAgEKLehcv1m82EcFQIVDxKURv+DEWLe2Ik1w7itU33AFFlRB
-	 IYWxicI6245XiKPz/vD/EHfsr53++cncX9QIhmbDULHeIQgl2eZIJCfGQ3O3wUBgWz8ZQ
-	 EvCixowE37tsEgBZfu3QrkKhDHWZFhwvlzVxGziTQSeoCIKZB7fn9LOgel5z6/OdRwQ==
+	b=CUz+XMPhDbQ82696U3nEYHL1kfJxgGn7yClQb6C5t0Y1kVTa2r/4pLf0NNsHUVk3NpFm
+	 QH0GMnZcTMrfs7rf7rBb9BfyeFlE2/MCP5yehj76l8DOh0mhC+Kg44A9Z+pFhgi7wuS4Q
+	 tBEGKa0w60tm92QdnQ47hEyLnkhCMDM09s494Uez+BtCuPFTmzTjpgs3aLeqsNcNMa37D
+	 T5iWiWsl3MRMlww4zugFE+PCHO8955is1cQIb0oIhYEqWyO1tRVxiH9x/IvshVfZKSAj6
+	 D91M9AzEI9/910tQc16qCrtj4vsV8Z/DZRc5apN+TD7hc3YzlNhYh3uwT4bDGU+861Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796612390;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=niKMuSZbhTH1u8h+cpCWYpNyholZtQ++Olpfv9HcVws=;
-	b=jASMAxW61ExEE3CdRXJCae0WvSobM6cQPR6M3iT+dxGzW9wAQsX9FuoKhc6+CLQrbaFW
-	 SGXTRBmogZwzTFUcTbX9JbgzELKPBEdseiHSr4NRJ8XqPAU5JU+PixHOGtmUiZk2dwm1j
-	 AivwLyuDn4Q5rjhXpH68AADTIOGW2RN9VsxXk+FkP+/IDv0eHwgw1UHgQIvyc5A3dFWTx
-	 Rh58LPti6vuMUwVLmf+WsKk/Ewia92bfwe8ApbOPawEdAEWjBWarv12BWBb+t03bkH+B5
-	 jCOK1izzZ0QlpNrdxNezLGldbmHQtm03pIteNaMtFp1W/ptSFidk4XAm5o5DGYwJrKg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+QMZIcfVqNWENJVnipNWjwNRqW9+QI4RVQ2FSbcGLfI=;
+	b=A2hBDJZup3+lkClbvMlPEzdAmMj+Jwys8uMhBaCq7cmGTfy7pvferly1bLODT8TQ8Mo6
+	 yzR5z8hY2p+TzoaxdN66cCJbAr4obmy2k/iLiFMOcPIt7yrJuY8CFb3SOdfkogDr76gcA
+	 r9mRikNFN0H+JtYvNL7HtWT/k2Vzg9CxBOeIU64s5ObEtYe8xEvzdaDyyQ9KPh5/1p5Y/
+	 SLnxFslAsFXNgRElyfBCpcG68kdfHWooymp9Xd3tsZdhhPqzuJTW58DnOqmigz/GFMXCf
+	 f53At3/6aUiRdHpduUpnX1W4v8Qq1rm8g5z5MaJCaHzV3X/MTOjQtWsKoMiLGvglWSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dJ4comWy;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dmarc=pass header.from=docker.com;
+	spf=pass smtp.mailfrom=docker.com;
+	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b="YHEAG/cI";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CDC606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE02606A324
 	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CDC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE02606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dJ4comWy
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b588e4bd7fso3549029c88.0
+	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=YHEAG/cI
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso25030155e9.1
         for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:59:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796612389; x=1797217189; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=niKMuSZbhTH1u8h+cpCWYpNyholZtQ++Olpfv9HcVws=;
-        b=dJ4comWyBmvtQkZE1eaNcANtz+XehhEcx3T3LCwvR2WMMfMXqnXfI80EgLCOx+oNXX
-         D5uV71v7kF2hg/eUBeHX4Nn6SSFKwqZOPymjxqhG+pODVhLVcjbPP827ru+3yKAbxyt6
-         yE28h8Z6Tom+ah6kElGIuCrWkT8A3a8gxYYdotMh7QqYh0XdzLAQN4ADGbW6kM//Wx3b
-         zEp3+4zr4tdauQKXWrQocxkCz4ZlIKkIa4jcaFkCldCed2pk0MjsxSrSXQbhmOd3YdVG
-         j6hsWdNMfUUxyFFA534nHrBEp63UCA3rln+8n+3ReysRvZxF7E5Au3CZHyHOJA4Wejsb
-         +gDQ==
+        d=docker.com; s=google; t=1796612388; x=1797217188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+QMZIcfVqNWENJVnipNWjwNRqW9+QI4RVQ2FSbcGLfI=;
+        b=YHEAG/cIDUqQxsumKAn8L2yU20Fqan2UJTvtyo/kkgOprA/3u4Z98OnvqP86WQau0W
+         eBzOh4KaVvyoyQF8nqNnNqbNH8faw7MPnDtRLfLG/xBtPaS3dIC3s2OT3s0DQxTIzM3M
+         FwS9SRkqaFweLM+mLrS+LkotVZS3tSo+hvIin6jrquQUrHhwQV1iI/XWrdZ1DD9ErnvW
+         sJqZzBKohRS5mu9b5IN4LB8ProNRrF6YYn0SH+9aTyBZT9uicP5P0M4QGXaTxNPr13cQ
+         5NMVPKJy/GxzbmRmey2i1N8/xkD0WEoEoS1k04bDceobJ03dyE1tDkmlvKp59vbdsq8S
+         i/eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612389; x=1797217189;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796612388; x=1797217188;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=niKMuSZbhTH1u8h+cpCWYpNyholZtQ++Olpfv9HcVws=;
-        b=sCP2v8QBBBuYd6+0/r5phTqstZVxZssDJIGi8je4zxGxUvhNuTaq7imwR+FhkyyG0f
-         hLbcPSBVKEamlXayKuN/+6241+w3kBeRXozFo5UoVHtuk7HWyRzRl7tPAwcNbJf5mIn/
-         2qxJO90oLhNY7PQhvZUPMKQUU8ze8Sy5xNUi0BDJ7zhKOlTCt91OndkD3DoFbb29Inaa
-         D6biqAloJCGev9TVfGmKlBCkA3yeKDOGEsNITP0HQi7tLRtG5y6vpQiiJsEyIGu/8otu
-         I/o/SwYqd/jys075+vnn3a2hXgfZelmtxU3D6ZmujR498AHbb3UqeulTSDl+CxQZbiVn
-         NRiw==
-X-Forwarded-Encrypted: i=1; AL+hErFs+sFZT6V9PHHat6Yx9o1voqIxcpqKVDPdMsMxaEpmoL55kvvPeZt+lf40ZTmoIvQpf5bQ4oBUtnalFQY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z877htTCYX13glYmeXtr8jzXwwRf9N5Ag4LycAy6hdE43xrd4YD
-	fLMz670RPo/qbVYhVbL6BmP0Fe6NWfoBTZla5nYGFsfUAMsDO/41nL1Db40/gu3chyqdzIWoecY
-	xoSYOHmjtSw==
-X-Received: from dlgp34-n1.prod.google.com ([2002:a05:7022:b162:10b0:1b5:b713:6bba])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4346:b0:1b3:beea:eee5
- with SMTP id a92af1059eb24-1b5d705ed11mr7739200c88.1.1796612388491; Sun, 06
- Dec 2026 18:59:48 -0800 (PST)
-Date: Sun,  6 Dec 2026 18:58:12 -0800
-In-Reply-To: <20261207025812.925633-1-irogers@google.com>
+        bh=+QMZIcfVqNWENJVnipNWjwNRqW9+QI4RVQ2FSbcGLfI=;
+        b=kaKoGuo6ya9sSW+hIS+XUvCWjemRjobrNPi0HrTJaG04SYjXHj1iOvABI3Q/ecoRSz
+         lUxSnsyWbq59z+0ANLvS3RpQYCspf2SN1uL+tOh4cEv6l0DhucOs9VW0S0311tWpxcPp
+         ZZ34zum4NbWmAkBRzYDwfecVzJDERsJkYGj7thc5mMHNyhCPRHhtmrEF5ntANr2R9yaf
+         vhDpeN9tWzzdXjbWkqocRclosejZPwFLE/cOBgdh1rwvBHsqatYzqPZMp0jaGtxxFffV
+         WPBCf9cwuGQmsmKyTM6Y/jWxXKG0ZxXAdKlVFAfUPeTsleiQQMizFpz5cHppBUxYdGH0
+         Gm+w==
+X-Gm-Message-State: APuU4Z9wscQt5pEs8FQcxY6dJkrXEJWWZhUvJxeb4cd+VI9V1T1N7uVF
+	NFteY8PdapxsF3C7LDPBPp4NrxXxN0DxLvoVCetm4maASldqUINYew4P8w9CWzHWyX4=
+X-Gm-Gg: AZFdTZcF6/6N32vOSdW07RHHnLIuKhuB+SRJj9vHEE2v2MpKYTzTU0dqR/fqtSReSS3
+	KMo7FlksBJD7/NI+Io7GZyyEiJLwLWfq08DiNI5JmYwVjDbNGf/K7fuSLRKMPKctr8Eypkci2Dv
+	XUgHRitda6vZLsMfEJk5o+uPm0mtpeHsiUsUlBWtd9XCFUrvHAvZU1JMOZg0ELHGKeJnitpp5Mp
+	Qix/wuS+krgD4dSmOJpmFj7z5gkpKycNdEHS00iADgmgzKkxXoyAQrYTy110IB9sE8NeDAC/eBP
+	+JdcJHAOv0ESua+KZc5UXdvBzS4OLfH/bQKdlruY07SbF8miezCXIIVqMK++7qFeniILDfPLYqE
+	Odr8klrMrxNoeln1GRj3cYuQPtxpuIBaMTYPQPnv0Mx4igVuxMPOA1tzc7CaYMCvS46ASVeM9Fu
+	IAVredd39pGMu+iMSWgebCu3+tSicNVVCYg+UDJFXpl0KIcmgcRZ0Ct3z0g93c3KuKwRZ8hY4M6
+	PChe1aKRF24VB+58/qdvC4g18tJNilFJKyQ9CqQcYU+eA0M8IxVp1OTP6phbOrkPMl20ARDxgoK
+	H1igUuu4o0wEwXW9sfHKvZ4pZpmMTPB0o3/VNWN67i8U
+X-Received: by 2002:a05:600c:45c3:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bbeb8512b3mr167866375e9.11.1796612388361;
+        Sun, 06 Dec 2026 18:59:48 -0800 (PST)
+Received: from F7R9GP321C ([212.144.246.212])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm19672138f8f.46.2026.12.06.18.59.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 18:59:47 -0800 (PST)
+From: Gao Xiang <xiang.gao@docker.com>
+To: linux-erofs@lists.ozlabs.org
+Cc: LKML <linux-kernel@vger.kernel.org>,
+	YanXin Li <fadouse@pm.me>,
+	stable@vger.kernel.org,
+	Gao Xiang <xiang.gao@docker.com>
+Subject: [PATCH v3] erofs: validate fsoffset alignment and fix metadata reads
+Date: Mon,  7 Dec 2026 03:59:43 +0100
+Message-ID: <20261207025943.46870-1-xiang.gao@docker.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,119 +93,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207025812.925633-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207025812.925633-17-irogers@google.com>
-Subject: [PATCH v2 16/16] perf test: Remove perftool-testsuite drivers
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	Jakub Brnak <jbrnak@redhat.com>, Veronika Molnarova <vmolnaro@redhat.com>, 
-	Michael Petlan <mpetlan@redhat.com>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Jakub Brnak <jbrnak@redhat.com>
+From: YanXin Li <fadouse@pm.me>
 
-The perf test harness now groups shell test subdirectories into
-structured test suites, and all base_probe and base_report scripts are
-self-contained with their own temporary run directories, privilege
-checks, and sample recording helpers.
+For block-backed mounts, fsoffset is validated too late, allowing
+out-of-bounds reads of the superblock, its checksum and compression
+configurations.  Metadata copies also ignore the backing offset.
 
-Remove the perftool-testsuite_probe.sh and perftool-testsuite_report.sh
-wrapper drivers together with the condition skipping base_ directories so
-the component test cases are discovered and executed natively by perf
-test.
+On a 4 KiB-page kernel with Generic KASAN, reproduce by placing a
+1 KiB-block image after a 3072-byte prefix in a loop backing file.
+With /dev/loopN exposing the whole file, run:
 
-Signed-off-by: Michael Petlan <mpetlan@redhat.com>
-Co-developed-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Veronika Molnarova <vmolnaro@redhat.com>
-Signed-off-by: Jakub Brnak <jbrnak@redhat.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
+  mount -t erofs -o fsoffset=3072 /dev/loopN /mnt
+
+The superblock falls in the next page, past the mapped page:
+
+  BUG: KASAN: use-after-free in erofs_fc_fill_super+0x2b04/0x36c0
+  Read of size 4 at addr ffff88800f8c1000 by task test_erofs_fsof/102
+  ...
+  erofs_fc_fill_super
+  get_tree_bdev_flags
+  erofs_fc_get_tree
+  vfs_get_tree
+  fc_mount
+  path_mount
+  __x64_sys_mount
+
+Fix this by validating sector alignment upfront, mapping the superblock
+at its actual offset, checking block alignment before checksumming and
+including the backing offset when bounding metadata copies.
+
+Reject fsoffset=4095 and fsoffset=2048 for 4 KiB-block images with -EINVAL
+before unsafe accesses.  Keep supporting fsoffset=3072 for 1 KiB-block
+images and fsoffset=2048 for 2 KiB-block images with compression configs.
+
+Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: YanXin Li <fadouse@pm.me>
+[ Gao Xiang: adjust the logic a bit and refine the commit message. ]
+Signed-off-by: Gao Xiang <xiang.gao@docker.com>
 ---
- .../tests/shell/perftool-testsuite_probe.sh   | 24 -------------------
- .../tests/shell/perftool-testsuite_report.sh  | 23 ------------------
- tools/perf/tests/tests-scripts.c              |  3 ---
- 3 files changed, 50 deletions(-)
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_probe.sh
- delete mode 100755 tools/perf/tests/shell/perftool-testsuite_report.sh
+v3:
+ - don't use PAGE_SIZE since erofs_bread() can handle it correctly
 
-diff --git a/tools/perf/tests/shell/perftool-testsuite_probe.sh b/tools/perf/tests/shell/perftool-testsuite_probe.sh
-deleted file mode 100755
-index 3863df16c19b..000000000000
---- a/tools/perf/tests/shell/perftool-testsuite_probe.sh
-+++ /dev/null
-@@ -1,24 +0,0 @@
--#!/bin/bash
--# perftool-testsuite_probe (exclusive)
--# SPDX-License-Identifier: GPL-2.0
--
--[ "$(id -u)" = 0 ] || exit 2
--test -d "$(dirname "$0")/base_probe" || exit 2
--cd "$(dirname "$0")/base_probe" || exit 2
--status=0
--
--PERFSUITE_RUN_DIR=$(mktemp -d /tmp/"$(basename "$0" .sh)".XXX)
--export PERFSUITE_RUN_DIR
--
--for testcase in setup.sh test_*; do                  # skip setup.sh if not present or not executable
--     test -x "$testcase" || continue
--     ./"$testcase"
--     (( status += $? ))
--done
--
--if ! [ "$PERFTEST_KEEP_LOGS" = "y" ]; then
--	rm -rf "$PERFSUITE_RUN_DIR"
--fi
--
--test $status -ne 0 && exit 1
--exit 0
-diff --git a/tools/perf/tests/shell/perftool-testsuite_report.sh b/tools/perf/tests/shell/perftool-testsuite_report.sh
-deleted file mode 100755
-index a8cf75b4e77e..000000000000
---- a/tools/perf/tests/shell/perftool-testsuite_report.sh
-+++ /dev/null
-@@ -1,23 +0,0 @@
--#!/bin/bash
--# perftool-testsuite_report (exclusive)
--# SPDX-License-Identifier: GPL-2.0
--
--test -d "$(dirname "$0")/base_report" || exit 2
--cd "$(dirname "$0")/base_report" || exit 2
--status=0
--
--PERFSUITE_RUN_DIR=$(mktemp -d /tmp/"$(basename "$0" .sh)".XXX)
--export PERFSUITE_RUN_DIR
--
--for testcase in setup.sh test_*; do                  # skip setup.sh if not present or not executable
--     test -x "$testcase" || continue
--     ./"$testcase"
--     (( status += $? ))
--done
--
--if ! [ "$PERFTEST_KEEP_LOGS" = "y" ]; then
--	rm -rf "$PERFSUITE_RUN_DIR"
--fi
--
--test $status -ne 0 && exit 1
--exit 0
-diff --git a/tools/perf/tests/tests-scripts.c b/tools/perf/tests/tests-scripts.c
-index a1f112994234..f53670e2b806 100644
---- a/tools/perf/tests/tests-scripts.c
-+++ b/tools/perf/tests/tests-scripts.c
-@@ -524,9 +524,6 @@ static void append_suites_in_dir(int dir_fd,
- 		if (!is_directory_fd(dir_fd, ent))
- 			continue;
+ fs/erofs/super.c | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
+
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index ce05557bd998..8b292ce1299e 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -38,9 +38,9 @@ void _erofs_printk(struct super_block *sb, const char *fmt, ...)
+ 	va_end(args);
+ }
  
--		if (strncmp(ent->d_name, "base_", 5) == 0)
--			continue; /* Skip scripts that have a separate driver. */
--
- 		/* Scan subdir for test cases */
- 		fd = openat(dir_fd, ent->d_name, O_PATH);
- 		if (fd < 0)
+-static int erofs_superblock_csum_verify(struct super_block *sb, void *sbdata)
++static int erofs_superblock_csum_verify(struct super_block *sb,
++					struct erofs_super_block *dsb)
+ {
+-	struct erofs_super_block *dsb = sbdata + EROFS_SUPER_OFFSET;
+ 	u32 len = 1 << EROFS_SB(sb)->blkszbits, crc;
+ 
+ 	if (len > EROFS_SUPER_OFFSET)
+@@ -109,8 +109,8 @@ void *erofs_read_metadata(struct super_block *sb, struct erofs_buf *buf,
+ 	*lengthp = len;
+ 
+ 	for (i = 0; i < len; i += cnt) {
+-		cnt = min_t(int, sb->s_blocksize - erofs_blkoff(sb, *offset),
+-			    len - i);
++		cnt = min_t(int, len - i, sb->s_blocksize -
++				erofs_blkoff(sb, buf->off + *offset));
+ 		ptr = erofs_bread(buf, *offset, true);
+ 		if (IS_ERR(ptr)) {
+ 			kfree(buffer);
+@@ -252,16 +252,14 @@ static int erofs_read_superblock(struct super_block *sb)
+ 	struct erofs_sb_info *sbi = EROFS_SB(sb);
+ 	struct erofs_buf buf = __EROFS_BUF_INITIALIZER;
+ 	struct erofs_super_block *dsb;
+-	void *data;
+ 	int ret;
+ 
+-	data = erofs_read_metabuf(&buf, sb, 0, false);
+-	if (IS_ERR(data)) {
++	dsb = erofs_read_metabuf(&buf, sb, EROFS_SUPER_OFFSET, false);
++	if (IS_ERR(dsb)) {
+ 		erofs_err(sb, "cannot read erofs superblock");
+-		return PTR_ERR(data);
++		return PTR_ERR(dsb);
+ 	}
+ 
+-	dsb = (struct erofs_super_block *)(data + EROFS_SUPER_OFFSET);
+ 	ret = -EINVAL;
+ 	if (le32_to_cpu(dsb->magic) != EROFS_SUPER_MAGIC_V1) {
+ 		erofs_err(sb, "cannot find valid erofs superblock");
+@@ -273,6 +271,11 @@ static int erofs_read_superblock(struct super_block *sb)
+ 		erofs_err(sb, "blkszbits %u isn't supported", sbi->blkszbits);
+ 		goto out;
+ 	}
++	if (sbi->dif0.fsoff & ((1UL << sbi->blkszbits) - 1)) {
++		erofs_err(sb, "fsoffset %llu is not aligned to block size %lu",
++			  sbi->dif0.fsoff, 1UL << sbi->blkszbits);
++		goto out;
++	}
+ 	if (dsb->dirblkbits) {
+ 		erofs_err(sb, "dirblkbits %u isn't supported", dsb->dirblkbits);
+ 		goto out;
+@@ -280,7 +283,7 @@ static int erofs_read_superblock(struct super_block *sb)
+ 
+ 	sbi->feature_compat = le32_to_cpu(dsb->feature_compat);
+ 	if (erofs_sb_has_sb_chksum(sbi)) {
+-		ret = erofs_superblock_csum_verify(sb, data);
++		ret = erofs_superblock_csum_verify(sb, dsb);
+ 		if (ret)
+ 			goto out;
+ 	}
+@@ -553,6 +556,9 @@ static int erofs_fc_parse_param(struct fs_context *fc,
+ 			clear_opt(&sbi->opt, DIRECT_IO);
+ 		break;
+ 	case Opt_fsoffset:
++		if (result.uint_64 & (SECTOR_SIZE - 1))
++			return invalfc(fc, "fsoffset %llu is not " __stringify(SECTOR_SIZE) "-byte aligned",
++				       result.uint_64);
+ 		sbi->dif0.fsoff = result.uint_64;
+ 		break;
+ 	case Opt_inode_share:
+@@ -741,9 +747,6 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+ 			return -EINVAL;
+ 		}
+ 	}
+-	if (sbi->dif0.fsoff & (sb->s_blocksize - 1))
+-		return invalfc(fc, "fsoffset %llu is not aligned to block size %lu",
+-			       sbi->dif0.fsoff, sb->s_blocksize);
+ 
+ 	if (test_opt(&sbi->opt, DAX_ALWAYS) && sbi->blkszbits != PAGE_SHIFT) {
+ 		erofs_info(sb, "unsupported blocksize for DAX");
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.54.0 (Apple Git-157)
 
