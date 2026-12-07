@@ -1,114 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796667307;
-	b=VD3k33Bjka5/yg0U2H/HwCTaT3+M8qvzz/Do0M+jb0h3x+TQfp8nJ3+9wLqpdayE1Myb
-	 p/RE0plqMMvnF+QWed6V1vS3Ub+MLN6N1YvTeKmiHU0Rvmspksns7VzIUHsnJsK2DHjzR
-	 QqLR+B4j4/+RV3l7TKa0AYbHM+lSmgDasUh3P0mrOKE0Ro9tIkZ5KaPKYNYuaKuyj6Pds
-	 p+nvryFut5Rm3Z9aRpGnODzzH3FJq003DP2uHlr9jZ0N1V+AQ2c6DH0dHqLXdw1OxNdDW
-	 bsADpoQxegP9RY7ZEfFUqpsH1RHanjyA6WV3zrYDhL1QknTxV2yk/jP5WsKg/01KuBg==
+	b=i23nFfDNK/sIxiSU7ruSLN10/dVIcXsJ8fLtvD1rBsXLllHE0yyOknG2hFNmJ/Ne+311
+	 sVVhTSaAs+W0HcwDnelOAKX3aW/GtPSTx098jd0g0S7HCM9uAECpUqHpt6UXluvH/qh1i
+	 WDUxF41JPz3fX2CnaIHL9TEawTJZB7BRlombazWhVTIYllZK/5xm6QjUF8MX4FWRe+JIx
+	 BO6ChotNAcSmzH7VyoI/WZe7KvKn0hDzUEE0sHaJrefAixYXeYZDiiPmD2Bs3hSvV0YlJ
+	 8gkLXWEt8bbBxaLP6pObmT4PSw9A+Mv2sWdVW3eCCwQQxypnVZYZkNzmpUxQYizB5tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796667307;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OxwwvMH5pconr/0JwZabKuJQNtSs2mDkRObtpyiPIgc=;
-	b=zJfQF5eXAYeHITAYvzU5Fblw2B0beLmNe66dsfWA8t/Mhg9l/bGy1N3tkGNIEumYdgMl
-	 ne6U6E26ZJJ1y42xJkbJMtEMCv2251TGq8Y8zW19yZRSEp6zIkIRM3M4n2oOGaWi7up4I
-	 DmceigF5dCEYLux7cy6R5kAKy8FmzXpdvAe8qvFmgTxkjsim2M6MenJaL9vikJ+HCQZkQ
-	 GO4GFmT8l/Hy1+k0ga9HRe4wf8+M66UqMH2nI5Ut59F5wjWvdh5nRTmTqmzyDMHPSZDKJ
-	 o4frIgJlsEM5O67Ko7VgNvCj8moQMOKAk1oLLHcXXEpJBo7fZs2OzDWZFC9SKEeM7Hw==
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=L0Cxt9fW5b7XO4JV8OlrkxeSwyjMH3XfLh7siTPKQ5g=;
+	b=fL5N1RXAyLw/TRBT6b59Dn2S7cTEJv23d9l4xzhrudHDPW1C55LQA8baRhj357gjkA3X
+	 4qvIIuWd6aoj7h6WefXPjTqcmloxBsB7dPuxl/DM2T0L2LWFWIS05H/zcutL0/L700KQE
+	 3DJPOljJWGEf+DECR0f0ZzeXQ1D1C+k8EH0TPCu+VHobU0Km4l0QQPPaijG+TzsvC4GMp
+	 llSM4fs4THnfb1Bo8K4UzE3mvR2nkh7IPijGttHNmFFPm/36zpQo3T36d2MwFCXYYYOob
+	 kGyxEkxyXTWpG42WgPTtHdRJBAzLYAOPGK3rYpBciUV1p6kGmkOlyo+2wdo3979gqGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=efo+aHV7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0d+cYQJN;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dmarc=pass header.from=yandex.com;
+	spf=pass smtp.mailfrom=yandex.com;
+	dkim=pass header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=XFAxDf4Q;
+	arc=none smtp.remote-ip=93.77.172.69
+Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7B7606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:15:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB7B7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE01E606A338;
+	Mon,  7 Dec 2026 18:15:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE01E606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=efo+aHV7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0d+cYQJN
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id 06E49EC046D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:15:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:15:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm3; t=1796667306; x=1796753706; bh=Ox
-	wwvMH5pconr/0JwZabKuJQNtSs2mDkRObtpyiPIgc=; b=efo+aHV7BFFPx1WvrD
-	m6uYQB43LU7vDuiiUjNW93+lK7ySbJoW10pIfGPdpkIJ2Nm08Z6hSm3eYVlq30eE
-	AJhDGYwpcPjzNA3mPBDrtNpkrb1CftsjJz8XhwddpicNYmdNZOboCqEFBJ1lUYIf
-	9LjzEgL6200B3Jn9giHhbcs/ATCSNtFZqTtc8n1vIxdnaTvklFvuG5/qQJVD4Mit
-	yCCnULGPjYZgmLdJxe50Hl8MKixV+UCEIPVlU5VKnMl49Gpf6xb/2zg9CW4wYbMb
-	YS/q0OD2SmAzsXIT4lIwRTNvyKv+65wfgBmpwb557TTrbh07pHPtluhKr8wEygsb
-	TT4w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796667306; x=1796753706; bh=OxwwvMH5pconr/0JwZabKuJQNtSs
-	2mDkRObtpyiPIgc=; b=0d+cYQJN7PGQNOfl4WiNzXBaP0w2D0sA8S3Ly2NIoP04
-	7Td81iXC5cBjaguzX6aY38nlJd7LkoaveAnRdq2WcHMbV7ETzELgtOJ5GtmBruCI
-	zLBnbbeGzVUolPF5qAVSEcZkTjkGe1kFmwqZGvh0E/xMDXPiKx/GZEVXZD/mfBz8
-	Jb8k4U8Oi1LAW1GBzkLSDg90pAKGWybA8Ozztkq9gk6x/E7ijOYSR3HjIvh+X0/F
-	hou9MT8/e6wAN98uv8DaUrxdyHUzGTAO64KWd5clvEugWxTVyJhOJhhmgKC456Ba
-	tScE1+ZwupxMxCyvDg3j6eicmwZFSQ1EUQ+dy6dt5Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796667306; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:vnzXuSNpX1I4qIbY0JbOwrflo7+UMS1dVcqTLB6r8lfStWF
-	Cd1yI/DeMf0mKQdSO1ywHYGbSMo9EJYgnY8GZq2xY+bdbk8Vg6yXyDQPtj+OKY1B
-	rAFESWOD9gwHMfqHMAr/MYyqp1BAe7JJLkamn1uFxgumh8q4i0Kp96E6En//EkxZ
-	TCPLQxmzjCJsld3kN/qlbYbTdrizkwTIlQ33xKftuIu9AlpLpRGEWIF1dRnPZ7TY
-	Z3HmRtK40/596KBqvd+o+YwbqbDmHR/DI0PNlfH7H6htcwsmTCUUBL+9T1gGgI8G
-	LVc29KK2WBXAV7oqpQ4NU9n9i9AqcEbTpcwKjvQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:AP4IGQW2GcBFt7DAQVGjjx4T9C75szrMCtOJAOpGTaQ=:48Jq04K7DB//jK79qb1Lz7tKaxnc/eBy7jiQ1aaOkeA=;
-X-ME-Sender: <xms:qfcWa8qh8-m_LRTaJ45gMjI4Gr8tYCQXQ683zc1IT3cEWh4Pzowzog>
-    <xme:qfcWa-pcB7Oc90dLXDObqfxPV31ORy0NihIE2XBLEooemdS1BDxGPB2Z-ZeFj-yuT
-    IBg-SIxX-fETBHwEjFXQrjSKUv0o3WvKFsKxCXh_tnFn4cPM1V4dSo>
-X-ME-Received: <xmr:qfcWazYcGO5wjo2bOaF41UBLZySv-VX9PaY8CoFSx2dVF6MDl9O3FmOFcwneXV_9jbcsMqsa0rtC909PzIxzVjBdiJu2MeQ>
-X-ME-Proxy-Cause: dmFkZTFxLlrzgLI6MWSH2sIKR2CwfZaMA/gj85gsboFE7o1eMd/zHRx1wQRmzKkqDxeFZA
-    Ax2N8M/9awaxW+MX/ghozk2XexG3Mkt2kVxtjsvWPRFJAJ6nkU/5sz33cnN97Xotl0HWn8
-    kjsrAeOuYgyjX9nU5LhC2GwbXa0K0C8sJqSqhEdo+xFehvwfSQbyErQteb8woqj4wGPfAJ
-    hVPGFpe9IjPik8wodBRa81lQpTrETG0IKWwf062h2tRHmaiXzmWDQlAHuE422lzoaJOjKK
-    eliRiAojUUUqs4YcrXIAtFPYk4Bte9NOmHXBKY8NRRz3lnncKiR4Ghk3kKfmjXcq+pqJUf
-    MfxZPOEJDAs9hy7yg1k5NGCPUNj20FLOfCPHyU8Ym75pRN1oEzjJcab9xTZCJmuJ5tFDqL
-    XFBnvIKZt/HYztv2JPDSChr5RKEraxifwYZnDVHKbFJfWTIwbH+tbyp+/wofDSiASsejMG
-    BHfnU+VCkBVnRGBeah5+OCT23i8wuKBw25f07N0P6H/cojFWUxBu5oH09U8m5RO5NV+etU
-    mqAaTkg7hPME/6zztnDWpEvPxroeg9MMvQ/LSyp14uVxwcYqrLDmHvmkCtJTakZWuNoXsv
-    O5DMG1p4MRKZqEw9JfIyqlTYyoSdSocgR+qBLQBaDQ6LA8hOH0es0rGsJtZg
-X-ME-Proxy: <xmx:qfcWa09nGBJfmpqqTmJVLqQ18zEHx4GYHjlAN8NRBIrHH0REC15HHA>
-    <xmx:qfcWa5nLJucH6ORLfQOuxTzLIXG_BFcjGN6PCkPszD1xfHl-Eh8Z9w>
-    <xmx:qfcWa5zbCLMW6cuSzWmzAmn2m-ifaSoIdSlEkwTXXCbtmAdjVjGovg>
-    <xmx:qfcWaz7ZY2309d-0M-nQrOg_oEUno-_aNpwICmGuRdHBdeKRZnMCEw>
-    <xmx:qvcWa15KSvPsHIb0CmOCzqPCuwP0wOPQhXd7JnWQimFm1M05KjZtLLEl>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 13:15:04 -0500 (EST)
-From: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Date: Mon, 07 Dec 2026 19:14:48 +0100
-Subject: [PATCH] media: rcar-csi2: Stop CSI-2 Rx after Tx
+	dkim=pass (1024-bit key) header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=XFAxDf4Q
+Received: from mail-nwsmtp-smtp-production-main-27 (mail-nwsmtp-smtp-production-main-27.yp-c.yandex.net)
+	by forward105e.mail.yandex.net (postfix) with ESMTPS id F0ACBC00E3;
+	Mon, 07 Dec 2026 21:14:57 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-27 with ESMTPSA id fEVX6A1Xba60-ggmV964i;
+	Mon, 07 Dec 2026 21:14:57 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.com; s=mail;
+	t=1796667297; bh=L0Cxt9fW5b7XO4JV8OlrkxeSwyjMH3XfLh7siTPKQ5g=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=XFAxDf4QyQ/9dQ+NRiFVXF26ZjNREU7kvXBeCfGLNDDqOu6IlgKRPnHKaDHVUleu2
+	 OOTqK2IW8g1LjLXkAwqCRDzyPvNGcRtG3oVg5wv8I18VFAZLaTfGz3FZME9MXdOrOl
+	 x7Jzpq6PP8UB74WsBxcXBFqkNoc5WIpORTgBN4fo=
+Authentication-Results: mail-nwsmtp-smtp-production-main-27; dkim=pass header.i=@yandex.com
+From: Alex <xnderv@yandex.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Martin Roukala <martin.roukala@mupuf.org>,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Alex <xnderv@yandex.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 2/2] drm/nouveau/therm/gf119: mask update bit in fan PWM duty readback
+Date: Mon,  7 Dec 2026 21:14:38 +0300
+Message-ID: <20261207181439.45501-2-xnderv@yandex.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207181439.45501-1-xnderv@yandex.com>
+References: <20261207181439.45501-1-xnderv@yandex.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,79 +70,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-csi-stop-v1-1-1c43ffa7c612@ragnatech.se>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrE1Ci4WriIXWlLHQpoNIxN0Vy
- y/537tAKDIJtNkFkQ4W9mtCmWdg52GdCHlMBlWoplRFjVYYZfMBHWljnR5cpQ2kPERyfH5XXf9
- bdrOQ3d493PcDU2DiPGwAAAA=
-X-Change-ID: 20261205-csi-stop-fe3bcf3af43b
-To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1400;
- i=niklas.soderlund+renesas@ragnatech.se; h=from:subject:message-id;
- bh=48Jq04K7DB//jK79qb1Lz7tKaxnc/eBy7jiQ1aaOkeA=;
- b=owEBbQKS/ZANAwAKAQm0/3kE+U0kAcsmYgBrFvehTajYZn1vgPOH01mhmt+JecqARt28a9NbN
- ZtOqDOAEkuJAjMEAAEKAB0WIQRwy9J0OLNPX3a0+3gJtP95BPlNJAUCaxb3oQAKCRAJtP95BPlN
- JLUJD/9a+OjxnZBw5omp/fsW0pWFdjiXlXiJnF4uzPCwgNy0dddjkShkScDUuuq9bJHzQQ4aT4j
- jMts+IGaaEu+ScPIGL/IAnJb96cBD8rkF5LNvkAoEpI/dlG/CyI+mv6ce5qmifC33FcxCOpjKlb
- KlC+rERIwzBeDszgnwEpKb3LuT3x8LHVjJKnWrrQqVvO7iDP1VGbIjpyirQGQa+OtqyFpqTizD/
- SjMvcVnS/3uasJ3duNrDj/NhoBpAQ+NzeiDisVQDnb18D9TEFt4FQQ9nmu+LON/4m1imQAn8LNF
- Bf7X+l3XaTJQn8dAHH6klWXm+IeD93JVIlxmNUuZy5MM6FZ2jtOm/0OMQO62YPZ7F++kE0eVFKE
- 9cRIF8Q2oEcZGqrKv3BsxQzS0Hy6c/dnsl8MH1ru+sYnIFHGajmZEa2xXNX24hN1lGT8Ya37Ds4
- VR797V6GnsYQo9d1qAZIN/kyAfpRDJEFEMO11KSHsywx7flkF4ekKqMSnSvKwF9mK3W+ZlPmqti
- 2AkB9HlZSgxuuwvPZGXYy05K2/92rNE9dBOr9LXbq09vvOVz8jcRWQbiFS3Y8S2aDWVZ/7Ykzte
- o/SQhzTvhAxF9za8EiFmn6lwHl7j4KK3+fY5pyDWem0isZ4rcQLT3rGudRryjuxzgI7P65hXSvj
- 1uZoOKQ+gcfqPUQ==
-X-Developer-Key: i=niklas.soderlund+renesas@ragnatech.se; a=openpgp;
- fpr=9976695FE98693307BF360A2F1591ABD9588DA5F
 
-When stopping the video stream the datasheet states the video source
-should be stopped before the CSI-2 receiver. Move the call to stop the
-CSI-2 receiver after v4l2_subdev_disable_streams() which stops the video
-source
+gf119_fan_pwm_set() writes the fan duty cycle to 0xe118 with bit 31
+set, the same way nv50_fan_pwm_set() does, and gf119_fan_pwm_get()
+returns the register unmasked.  If the bit still reads as set shortly
+after a write, the duty cycle comes back as 0x8000xxxx,
+nvkm_fanpwm_get() computes a fan speed of 0% from it (duty * 100 wraps
+around in u32), and nvkm_fan_update() steps the fan up from 3%.
 
-Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+Mask bit 31 when reading the duty cycle back, as the PTHERM path of the
+same function and gm107_fan_pwm_get() already do for their registers.
+
+Fixes: bc79202f4c8f ("nvd0/therm: implement more appropriate pwm fan control functions")
+Cc: stable@vger.kernel.org
+Acked-by: Martin Roukala <martin.roukala@mupuf.org>
+Signed-off-by: Alex <xnderv@yandex.com>
 ---
- drivers/media/platform/renesas/rcar-csi2.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+v3: split into one patch per file, as Danilo asked; the sentence on the
+AI assistance moved from the commit message to these notes; code
+unchanged.  Martin's Acked-by was given on the combined patch and is
+kept on both halves.
+v2: https://lore.kernel.org/nouveau/20261029130012.21738-1-xnderv@yandex.com/
+v1: https://lore.kernel.org/all/20261025101640.49779-1-xnderv@yandex.com/
 
-diff --git a/drivers/media/platform/renesas/rcar-csi2.c b/drivers/media/platform/renesas/rcar-csi2.c
-index 4851fe649d8a..a289b9e433e0 100644
---- a/drivers/media/platform/renesas/rcar-csi2.c
-+++ b/drivers/media/platform/renesas/rcar-csi2.c
-@@ -1940,14 +1940,14 @@ static int rcsi2_disable_streams(struct v4l2_subdev *sd,
- 						       RCAR_CSI2_SINK,
- 						       &source_streams_mask);
- 
-+	ret = v4l2_subdev_disable_streams(priv->remote, priv->remote_pad,
-+					  sink_streams);
-+	if (ret)
-+		return ret;
-+
- 	if (priv->enabled_sink_streams_mask == sink_streams)
- 		rcsi2_stop(priv);
- 
--	ret = v4l2_subdev_disable_streams(priv->remote, priv->remote_pad,
--					  sink_streams);
--	if (ret)
--		return ret;
--
- 	priv->enabled_sink_streams_mask &= ~sink_streams;
- 
- 	return 0;
+Found with the help of an AI assistant (Claude); reviewed and tested by me.
 
----
-base-commit: 52fec895d81d2b587f1b2c43e661509c1276096d
-change-id: 20261205-csi-stop-fe3bcf3af43b
+Testing: not tested on GF119 or later hardware.  The effect was observed
+and the same change tested on a GeForce GTX 560 Ti (GF114), which uses
+nv50_fan_pwm_get() (patch 1/2); this hunk changes the same register in
+the same way.  Builds without warnings.
 
-Best regards,
---  
-Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+ drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
+index 684aff7..f56e763 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/gf119.c
+@@ -74,7 +74,11 @@ gf119_fan_pwm_get(struct nvkm_therm *therm, int line, u32 *divs, u32 *duty)
+ 	else if (indx < 2) {
+ 		if (nvkm_rd32(device, 0x00d610 + (line * 0x04)) & 0x00000040) {
+ 			*divs = nvkm_rd32(device, 0x00e114 + (indx * 8));
+-			*duty = nvkm_rd32(device, 0x00e118 + (indx * 8));
++			/*
++			 * Bit 31 is the update trigger set by pwm_set();
++			 * it can still read back as set after a write.
++			 */
++			*duty = nvkm_rd32(device, 0x00e118 + (indx * 8)) & 0x7fffffff;
+ 			return 0;
+ 		}
+ 	} else if (indx == 2) {
+-- 
+2.53.0
 
