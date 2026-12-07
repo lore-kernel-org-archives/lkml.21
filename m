@@ -1,111 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662451;
-	b=1/NBThcKE6Q6lNuD6UAl8nkuggB786bPSed25WxDAbB2nvetHc586lvo59ygQ+uAER7D
-	 bgqp7+AZLXndaoawyqmdAwhJjAXDfdGSe0CzGEuab3b4lIkj4D6+339WvoFq52n6sFoPg
-	 CU+ky4i2hR7r8DtmKwI+NOaDGot+YznZlqcQlNhKHT2Pr3lwARNIMLG295sj6DldPYrwW
-	 fzDJnNy1y3vRmy0+IQVgcR699cpj3HGZOxXnDN13PoSU5yB38X4ClqW3GAzuE4WiiTet8
-	 E6/j70NqejQE6NXu5pzvfVTuMkFniuZ5eBTq3IvAIcyEaL+lcfJoSa9p1gGLrGcFA5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662451;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
-	b=GxxRZ5AQLEhuoZj3jb/EkQea5LyqMY00pSYrMH8NZiyuIW5PKzvgOFRXireEZEXPUqxx
-	 gSnDipVZEHd+BvXCjjfhq00MHB5KMkdVgOdiX/hewdXRb2s3deSdnDRss3TatDY9uYnUA
-	 tokjDpYW8fNtKVXOnF7ybY4bc9xUu1LkLj0E3VYAsAMPDypPnwxsCZkfv2mPcEYn3FRsQ
-	 kjg3wnwh+SCbqBL3tXmUhXB9G+rkCr0k9DOAHGYnSeA+Kc6w7VJXWU6nJZkP7DvzhYWiM
-	 w8QzuhYQ9CrftUbbCpOzhXffrddfi+j2pCb/o1D8zCgN2l9VJFd6Yr5wqvU+YUllaYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796662519;
+	b=jHLv5qSVjbdLxHqBQNCavBsCTJzMAQwt4H2XWY5P0yziKFDmoePrDSNa8I41bAg07s42
+	 aPqLII1gmzF1S1SY41c46DJR5IrLcZdgeuef9x0wbOFBgtaL8xquuyhRTgUlggZx/GRXv
+	 dq4y9OqfPyw+5v5YyOVfoO/hNoYWlVP/3lzHAQv+i20RltIOscGcyWKBE/zXI+VM2w6zU
+	 2p89yGZUrRkSS7fkaLI1zscYm3u7GH12ls62X/nCcH4bR99kFmVWRP4KQ90G0N10ziCq0
+	 BX4VHzBEtclHZymqZdabADsSp6EcRBbiK+Y3HCR6541azjLbZG5P5kMorCaWpd/5k4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662519;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
+	b=5kIjzz+Ih0IgRsq1uMMAU9Xq1bni1Uh7oByt4ZIlhn+C30/utoHlR5PaM2FmLItTNL6B
+	 wSRUO3Vop9TqwKm0dhWXxDaE0kjyijxBqg2Vc4vRMpLmN5UnYK8qDCYEELarPp8nCgqkD
+	 h8PEyu5mkrf04eDK8HVMLGT/T9JLDeScBvZT9F9oaSzThMDd1wpECc01tTx+mIHiV7Rf5
+	 Ni+LuPPPOr/ppHrEl7bECLm+ZjxpJpdg+3OADXfgw/A5rjsQJl1Oej+DLoNYue3im4quC
+	 NrKz+XLgOMGuLH/XLk93Tcjy0FQ7++0uHvg7mysHOnhbFSmtoJyoB5U9sp005gnHGtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OkMag5is;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.44
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013044.outbound.protection.outlook.com [40.93.201.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DCC606A324
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:54:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6DCC606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318B7606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ATcxor9l;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gAy6RAYr
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GVatV3645660
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 16:54:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=; b=ATcxor9lwJGwZK9J
-	2nxzcyv+dP7beJkZ4gF2Zz98Nu/g9vYL8Dh9AgkEW9yt7393XBGk/CrvZsbo4ZDZ
-	UujqqL/AsF3Trr8w2x7qdNHVDHXrm8876Une3I5hZZoK+l7ezdp7c58kHTSVe7xk
-	oRn/Wm59Rgz5uj1WrcmeYCyLo+GOWR6o4wTbIG0OMof8wt78DKswb4qFKQ2/4Lbn
-	f34kD18nBzLRT7q5FNDyHyCtgRi1dAL7cY3R3RFtTzir6oYshDZq+MtSlitRjqS1
-	S0IJSisY9/zSVumS4xnE/MNwS3CR5AXi8F+SDck6WS/K0BAPwcLjYKTJxdY1Bxl9
-	YVipTw==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf41d2y-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:54:10 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5476f5bd009so8350541cf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:54:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796662448; x=1797267248; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
-        b=gAy6RAYrSUyq1BPhCaqegSAgSttD8/KQlXUTzBcDnwS6wRww1jHpNOJBbt4zpwGvl6
-         KIkHN30xPhUiQzXJtWRoIt4pbLaFwWIa+GjNyW+kdXpKwKspHyMWaj0Xwa3DXUcdjTqR
-         IYOrHSwQuwF3bD8ZaZBfK9dMg9HvoB+ea5/SfnOX3GbD+RjyaYnMSTCP3Eu+q5/TIdQH
-         c6P67VM7B6ny5aOGVSys3Bhqu6KZ74lmJNIEk07avE0gMQGasAk7JILc2jja4NYGadcP
-         Qao5oubgLncTbDANnuWt88WkaTSAEsmqnK5SSsvWtpCVzuiUeAK0+tacboPXPBn/mpsy
-         us6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662448; x=1797267248;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EPZP25CcVyK81cxdCSnoANAee80esnyQ9D4xirlBDaU=;
-        b=q1knPsfITXwTJXVUNdV/21QUArMN6ssS4V2IuwUxtxLLD91+AXk/Ppz6vfvOKg+P5S
-         +HgsKsDgpZ2ZKrhTwEVNMRwaceZjRCYGhZptRsmbpU4tNcpDOUq2ByaDImdPTumt0sCA
-         Pqj9OVRvV1EkUTTtfTz1Wr/57QkoI5MqVqJKiV0jFH9PaRDoJcajC61cLTiy42DZAEoh
-         NdsGbr18T2uu4/iqQ/XjnpCuz3+6UWGoI4d+Jpt0O4i4kvF1byuTdx5Fu8zzBUfzlcW3
-         FlemhNFMOgvfJVygKJ03qDiaRxrKDD7ZeIRaOH1RpzLvhLmjKiUyAcDr+/N+i2aPUonE
-         YRSA==
-X-Forwarded-Encrypted: i=1; AL+hErE1/AtzNNScbxMXDHUm+qYBEg/2QRmAkPzAfvvvEkDh5DSIMTNi/UIVmw2Sl7xl10bDVTHyOVl0p4Ju7uk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aNMzk0ZZB4wfZITbaAt7StKezPWU2qK4Rj0FR7WuX+1v+BBpc
-	j868bVSdn+S4wwERSuEH22VF3uSBxok2SwHM5eg6YSXoBMQrvcbYJrLCbfeoEvPMsXb6+2G3Bac
-	2LDGVw5m/cGYAOmOL7kGRA/CkiQ7VUup7lqxH8gZTEvvL1yz/e1vrxCqIkjWVsY0tE/I=
-X-Gm-Gg: AZFdTZeUTgmDlKv9b+CeATat2CcoCacshIgeC/4MgvvJspsKf4Eua2YCLlnS6A8wsK/
-	HvASG2klHID72mnBI8PTxApTjb+bghdqT8NfeMp/IgsZSmQko1qdzwnIHsDFVF4mC/TbcV0P7Qy
-	A0BVantC2Isgs0kgRYy7nhVPuM6YdMll4xAU9LNCna1XPYUa3nL7zDmU7pyaZRguxzsPAu3Z7HK
-	gZfFPRBXWByKDxY2lSk8ItsjKQTf67aCrKtK/VZf5s8dqhtinmcXTvJwsfjXVmY8NnU49hQHJbb
-	CEwDEVsUc8AsAyC6KtiImT9Hk0FGfTXZGaNC/JTlDZ2tEaCm8bt7s8Vm74BC0q36Zl9GENst6sF
-	JRNIXPt0syF0mgilI3NDsBGA+oEbgl3GUoBCGtIXFtzajc0rFyu8x6Vuh15iltphj5c2xCA==
-X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96206101cf.3.1796662448148;
-        Mon, 07 Dec 2026 08:54:08 -0800 (PST)
-X-Received: by 2002:a05:622a:a8d3:10b0:54a:a0ae:795b with SMTP id d75a77b69052e-55e4b39da7emr96205721cf.3.1796662447680;
-        Mon, 07 Dec 2026 08:54:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c526c34fe9asm387456466b.57.2026.12.07.08.54.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 08:54:06 -0800 (PST)
-Message-ID: <f2da193f-4dbc-4c22-964e-7855349537a3@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 17:54:03 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OkMag5is
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hlfmB7HTIW9jxcBOUb8OhA3oeXO6TzgN+wsOL8YwEYilOkz7wwMmp7+N10lsyJ3trvMcgHqILk8fVZ4l8Pgw+WyTz/ZKrfVS4mEn2g/RUO48J4Iiz5QObQv2RKdXoZ1P7Zu/YXAZDgOsSJ+UpScF0bJb+Mt/NslxcvV2OqiG+TrRD4IC0DhrZT/Be00QkWFVzDd1nQzfZ/Mx8QJ+qZlN22qcrXv/c167Xkvigdb2ajmLbeL8BW49jpj/XlHXCPF4OHHkpDqAheEpqWIQcLHs3h6QpX8q3PgY8MBPCXS4DCbzKAWNmHr5AUKLhz+TI1N7r2/eL0GHZS9rDo5i3rXlNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
+ b=uiU7MKyhopKeyskZciNaSonW/Xs1TLH0d3EXjgLmd1nNrpozqWW9vZGFOWynsMiZWD67u7aBCjYQA3aVQLPk9CEvJW+CdpSNLFxvsikbr+ATY0M2YVm2sOJ2lllALTj9pqiNNPhTn4QZnVX8BvKtfOg0onueUiSKHwWsoHr6Z1tVJJ7HUV2asTBokflqQBAos5xPvpgQlKiF0AgLFciM82kta1yiSdxG+EtOZWOPsZJEtvscjZ339h6WnMUcjkne63GfF8MkkffxPMYwMezwpvBGpgb0+KVXwydlBENef2X9JDMwaXQcNNOaBNa30+UI5NBEdCnQkRWVWxYWl+qn0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fpGIo0XpPgDJVBbXADbJ4jn30cYSvFSONkDChvBo+i0=;
+ b=OkMag5isjQEjtU/ePvKTKHNNe9V28lwzvcAlwv4h6HAGj5t45+heCzaRPVZIQhDs9qbCVGmQpWmKQZy1B0DoSavGV4HhRtNCQp0PQsM/64PUdguULEcKm/7jgnCiiFpfu2GPUjvqflWhl6tKWlrjNYQC4GosQiaWWbNxOHrPqOrFi4reF5XYL5+jUcrgfseFEfbMH93F87KSHUi8lnr2JIo//md/oCO3HQ6ZfxSE8P4uwGOV7OnO0JvqbeGQd1NdShOY4pRX3vyVslCGwqHcZyQ+iJZ1NsRcDU94zrT5BDCkhuWjLzk28aNLBY1Oce+WcLH/oFD5t56uK5UK18zeog==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by SJ1PR12MB6074.namprd12.prod.outlook.com (2603:10b6:a03:45f::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 16:55:14 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 16:55:14 +0000
+From: Fenghua Yu <fenghuay@nvidia.com>
+To: Reinette Chatre <reinette.chatre@intel.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Ben Horgan <ben.horgan@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Babu Moger <babu.moger@amd.com>,
+	Drew Fustini <fustini@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Dave Martin <Dave.Martin@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Kevin Huang <kevinhuan@nvidia.com>,
+	Shaopeng Tan <tan.shaopeng@fujitsu.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	Matt Ochs <mochs@nvidia.com>
+Cc: linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Fenghua Yu <fenghuay@nvidia.com>
+Subject: [PATCH RFC] resctrl: refresh forked task's closid/rmid when it is published
+Date: Mon,  7 Dec 2026 08:55:01 -0800
+Message-ID: <20261207165501.38342-1-fenghuay@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ2PR07CA0007.namprd07.prod.outlook.com
+ (2603:10b6:a03:505::12) To DS4PR12MB033229.namprd12.prod.outlook.com
+ (2603:10b6:8:50c::24)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,92 +108,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC DNM 09/15] thunderbolt: nhi: Resume the domain if the
- NHI suspend op fails
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Andreas Noever <andreas.noever@gmail.com>,
-        Mika Westerberg <westeri@kernel.org>,
-        Yehezkel Bernat
- <YehezkelShB@gmail.com>,
-        Mario Limonciello <mario.limonciello@amd.com>,
-        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
-References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
- <20261124-topic-next-20261116-fsm-mvp-v1-9-a9b45c69cd38@oss.qualcomm.com>
- <20261201074451.GT953667@black.igk.intel.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201074451.GT953667@black.igk.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: kZv34RTxy_2jPkOQWbyqJUpehDneHYSi
-X-Proofpoint-GUID: kZv34RTxy_2jPkOQWbyqJUpehDneHYSi
-X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b16e4b2 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=zsFhGrHt0Tu_1ruGWhUA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX3LA3EJZHR9r1
- nbbm2IXuRoWVlZisMa9pQ+5uNrD775hqo6GDZGk6BVz6SUwNz53BumMg+ccCpaSg4mEV5EHUb9z
- cR08UN438zRRB5OC2cvnHW97V1yCQKw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX0ZXRMTggWbcX
- jNvwd7h7VJrgFBWzcnHKIn5EwfvKcejXE2qyuajf1Eg2oAdiFB/pjVq4/hcofwN5YfJUNSbdZj1
- PhXhTD0e3hQhrWAB3ppfpK6i8Qd1f1/8NLkUnyOrGVDUnfmUZFf4+UoYS3bIRvtp8oJRsnyrbBg
- nW9siH85g9otWNK4P84lKizOb3jdF/cuH8ndaa2Z4XHntQh7WdjIM9R5GbcATDJY84pkpGu6yVY
- SPTC7SbMSfESqrLyId88jMb8eH5p8L6ijSWiHdFXBUP0zvisAwn8RW9GJciznmierzhgbfthtgi
- jXW9QEttDFvgpGqikHqWTGeMlFkzrUEO7iBamDcGD/9r7ELbrmkpbQwHODbWQDWwtSIHBMKU81w
- oeZSwrsUmawnCK5bjUatzSzdM57bFhB+pjKPeddz8hEO9Koll9lQK5IxaQVgy/ZYvnhsJuUPT4E
- xsDvJA7r3GAvbcNFUNw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070057
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|SJ1PR12MB6074:EE_
+X-MS-Office365-Filtering-Correlation-Id: 97b64b54-54ee-438d-4952-08df5482dd32
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|18002099003|921020|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|261021121427099003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	Q7FSTT03Tb81Rjy5er2+oMBMjAqlJ++QecxWUVvFLxPeDX7IP8gZBDTjbRB+ytcp7X4VNZQqTAecChc0EwN7MhtEdXiJn8WFWi1mkuicTUW4usCNHKp3OLoTVtunsSgVZ2sgQQWvPTBdPGOHgGzCMM1Ztv45VonAa5urJDhVqHpqKMiJF63IcGs79cnftLS1QpRfol4EnDUDojz9ND9WwLa/zwQ7eATZDJLrDRppLbazX+fgzu2peu4VAtGLOOyk0u6EJredXmdYjqz0+UGmlK2Xpb3AVFuAfRM2nD4LucKi+7vI/w8K+cZVPwkWNZI0TsmafqIUm0ZBmWwt7HPTOevkCyoAeOl5jL0O918AgRAren7UjB/hLqcBDMX7gRWAlF5gPzLIxbv1r9wacSQBx9m0UrjN5hcRNbCpjNPKSPejaKQOD+GPQY5Nwag5f8Mu3CG9kIeyKbdLaXswEvoZE+yHvdtui8UvyiFC2Zyx7T6fY7jLwLweP2CUll+IbUADXO6Ezur59ovJo/a7K3DKWzONYdZ7Tp9AHfSG1ZCR2Lh1IUB8O7zPR4+GuvlDJNEfd/N8nng7iASjaeNeYn930Zk6keTLJFTfL4qjCnX6rXPqz0KL3LgDpcWIAEplAPnMmXf/+f81vtREoM/QmRGJWTfNNYdifbVmjnhzYP9V75Dv9hPfbUART347ZxX4a+6DzPXgIDUxCudb23DT3va0qw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(18002099003)(921020)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(261021121427099003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?jGUZr9HFeYo7+EbRzbpnvdLSJ/+wTJ+y3276yEn4SzSfhPxaXQ8G0ucnhnzY?=
+ =?us-ascii?Q?t9xsn612SYUCF6sAyYfYny4itf0bO9h3RUbDDC4TakllKza2kPFKejxWjxYF?=
+ =?us-ascii?Q?I1PW+T6lkDd6c/oaMC1dHAQmPAxQkqhkAe9GYRWE7Zdh2RsaBo9JtIj0NoaS?=
+ =?us-ascii?Q?Zu1HCoqNZld4/pAYzYmjm4J9LvKtsDFsjV+lIao1Luuh/Fl4qTcFkxN1J+Xx?=
+ =?us-ascii?Q?OiYxAOiKX8a8qhsbcOYI/wC6pDOmIFaDADcgCq65Y9G/AfbCb6Ewhoi1d7nE?=
+ =?us-ascii?Q?aCuKHAOLSV7KTjr43fxYKa1FMtsHjp+kGKMIAI2Rz2COKnyF8nJnD+c/pgSS?=
+ =?us-ascii?Q?cp1EpTozE19Sx+SCfmJN7AcEuc5HBp1o/jGUsrqMAsJ+lVxy2xEkTlrRBN83?=
+ =?us-ascii?Q?p4hk5dQL+2nxIR9H/6wSktZU421Nu7ulKGIyprVr8X2eay3rlDSfAUtegjOL?=
+ =?us-ascii?Q?itTBLK8qNZX0seKYHexLVG/innn06J7JHB99ppN1ufXgS9hsZgJGwYMFWtbK?=
+ =?us-ascii?Q?sz2jkeLuK3EFRZqNA8XmkayJv/Sen5k3af5eB0apUlD9cNL/I0yPj/86Huxn?=
+ =?us-ascii?Q?sK9zngekxTPqpvuFSw1/oSu5wStEHDGvMofnbK4jTzqCxW6WxIkAi7ByM79g?=
+ =?us-ascii?Q?OIG0naXgjEwxv+50XNSymN0BCJpoH/HgGIM15hsXBYWwLaRtkiHK4+VefXS5?=
+ =?us-ascii?Q?pxbGjJWCGAMc5X8ZdtMM6mOyCFEpamtd7BmFLPz8xfhyQUtO+ZqU9xo2Nq3A?=
+ =?us-ascii?Q?g1eE9E9oiZsXLpdNEEj6R61+kd5WXRDmaKHO29s4JfT1QDTeu0IYlSUh1YLk?=
+ =?us-ascii?Q?hzdZ3c3ZYzRyQTMmxgQW43GWMQYK+nr4tp3tA+kGg9LLKJTTWXpFcgFVEcjx?=
+ =?us-ascii?Q?V1/m0YARAAUTFL7onexZnzLaqgAkJ1/PnCG77+y/GIs3kEyflnzy0EXLdQlo?=
+ =?us-ascii?Q?Du/wlNeUOxouLEOKXYu0H2ed0deu8KLvFRsmVbY4kjoUs6IRPyrYOGYi5ske?=
+ =?us-ascii?Q?5mZaMRd00W605vxfcmz3+tyExfCDwTXKP4Av64ObmcXZUNw8urIQjvsVcb8x?=
+ =?us-ascii?Q?tzy6RSnWjaiwfL+TkjRaCep0C3mFXueBC/ubxgRhGPZ6q7YsZ555vgjwE2Lh?=
+ =?us-ascii?Q?XcA+/ZbOsb7DQ6PBnpbrluG8m0EuWQN9id5BdrrP2lhafWpJPdZixjaLHKzI?=
+ =?us-ascii?Q?yuQxfqFuCC6Cp7+l71zpuJSfc4prGQ37Xc5yCTh0xtS/f5K+28hO9AJgaWiV?=
+ =?us-ascii?Q?vMKefNm2VujOxU3AwKSaP+5QPOX9thms83rZ3QuVo6zUSP7nr5wDZTIE9CLe?=
+ =?us-ascii?Q?gew2dqNY29dtpmsO/OpTdkl4Ah1maz4W5/7iN3Wa0jY7NHuApLoivkBSa0v/?=
+ =?us-ascii?Q?YxJagtyjvXrTirzhP6XR9GzmAo7QVEqVte40mZ4IBNy+Yi0JGx1ofb6v0B8u?=
+ =?us-ascii?Q?zPw6AvM0o+d5Ck0pnat+ciuvV772QaBinQ/01DfK+R8x3c7oE/ZbLMw2V9ns?=
+ =?us-ascii?Q?AZzdhemqW1Ygd0AU5S7WGSg/9fbmV/4RSYd/vJIdjNsCjHlu8BDWqziB2Ln4?=
+ =?us-ascii?Q?DzBRzQkvPLUvKVaL0LM5pG8SM4lYAmyPnQn7+fDDHauIKL+DlX4VtB8uEKun?=
+ =?us-ascii?Q?WWwBqVoCPzxpF52LquzoHgEpVpYO/u/3HFuWRKjpNre2w/CZgDGth9fKzo8n?=
+ =?us-ascii?Q?aSDl1bRAXvO+bhyoesU6gjQTfouKq3pBLJxFcx1molo4VTMfkQlGnezVOflN?=
+ =?us-ascii?Q?99JAJVmA9g=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 97b64b54-54ee-438d-4952-08df5482dd32
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:55:14.4929
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: m3AUQ/URgI035NiG9tlq+KHDoGBk3uOKTTPt9Q/CyqnlDeq0T3hjy35KT5UEo/D72Hb3RQTYma2hCzwb/6ww7g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6074
 
-On 12/1/26 8:44 AM, Mika Westerberg wrote:
-> Hi,
-> 
-> On Tue, Nov 24, 2026 at 09:01:38PM +0100, Konrad Dybcio wrote:
->> nhi_suspend_noirq() and nhi_runtime_suspend() suspend the domain first
->> and then call the NHI specific suspend op. If that op fails, the error
->> is returned with the domain still suspended. The control channel is
->> stopped and the switches are marked as suspended, but the PM core
-> 
-> routers
-> 
-> Note once the domain sleep is started, there is no way going back until it
-> enters sleep.
-> 
->> treats the device as active: it does not call resume_noirq for a device
->> whose suspend_noirq failed, nor runtime_resume after a failed
->> runtime_suspend. Nothing ever resumes the domain. Hotplug and config
->> space accesses stop working, and the next runtime suspend attempt
->> suspends an already suspended domain.
->>
->> This happens on Qualcomm USB4 routers whenever the router firmware does
->> not acknowledge the sleep request in time. The op then returns -EBUSY
->> with the router still up.
-> 
-> Is there a reason why the firmware does not ack it in time?
+Removing a resctrl control group while its tasks fork can leave a live
+child carrying the deleted group's CLOSID. Once rmdir succeeds the child
+cannot be read back (its membership lookup fails with ENOENT), and when
+a later group reuses that CLOSID the child silently shows up in the new
+group's tasks file without any task-assignment write.
 
-Mostly PEBKAC. I think we can drop it.
+copy_process() calls dup_task_struct() to copy the parent, including its
+resctrl closid/rmid (PARTID/PMG on arm64), well before the child is made
+visible under the tasklist_lock write lock. rdt_move_group_tasks() walks
+the visible tasks under a tasklist_lock read lock, so a child copied
+before the rmdir scan but published afterwards is missed by the move,
+and keeps an identifier that rmdir then frees.
 
-Konrad
+Add resctrl_arch_task_fork() and call it right after the write lock is
+taken, re-copying the parent's current closid/rmid into the child. The
+resctrl scan and the publishing of the child now exclude each other:
+either the scan ran first and has already moved the parent, so the child
+inherits the new group, or the child is published first and the scan
+sees and moves it.
+
+Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
+---
+ arch/arm64/include/asm/mpam.h    | 13 +++++++++++++
+ arch/arm64/include/asm/resctrl.h |  7 +++++++
+ arch/x86/include/asm/resctrl.h   | 13 +++++++++++++
+ include/linux/resctrl.h          |  3 +++
+ kernel/fork.c                    | 11 +++++++++++
+ 5 files changed, 47 insertions(+)
+
+diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
+index 70d396e7b6da..e63a450ae7bc 100644
+--- a/arch/arm64/include/asm/mpam.h
++++ b/arch/arm64/include/asm/mpam.h
+@@ -63,6 +63,19 @@ static inline void mpam_set_task_partid_pmg(struct task_struct *tsk,
+ 	WRITE_ONCE(task_thread_info(tsk)->mpam_partid_pmg, regval);
+ }
+ 
++/*
++ * dup_task_struct() copies the parent's PARTID/PMG into the child well before
++ * the child is visible to resctrl's task walks. Called under the tasklist_lock
++ * write lock that publishes the child, so a concurrent resctrl group move or
++ * removal has either already updated the parent or will see the child.
++ */
++static inline void mpam_fork_sync(struct task_struct *child,
++				  struct task_struct *parent)
++{
++	WRITE_ONCE(task_thread_info(child)->mpam_partid_pmg,
++		   mpam_get_regval(parent));
++}
++
+ static inline void mpam_thread_switch(struct task_struct *tsk)
+ {
+ 	u64 oldregval;
+diff --git a/arch/arm64/include/asm/resctrl.h b/arch/arm64/include/asm/resctrl.h
+index b506e95cf6e3..8db103f31030 100644
+--- a/arch/arm64/include/asm/resctrl.h
++++ b/arch/arm64/include/asm/resctrl.h
+@@ -1,2 +1,9 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ #include <linux/arm_mpam.h>
++
++#include <asm/mpam.h>
++
++static inline void resctrl_arch_task_fork(struct task_struct *child)
++{
++	mpam_fork_sync(child, current);
++}
+diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
+index 8f6edcdcfd87..862f92b0258f 100644
+--- a/arch/x86/include/asm/resctrl.h
++++ b/arch/x86/include/asm/resctrl.h
+@@ -153,6 +153,18 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
+ 	WRITE_ONCE(tsk->rmid, rmid);
+ }
+ 
++/*
++ * dup_task_struct() copies the parent's closid/rmid into the child well before
++ * the child is visible to resctrl's task walks. Called under the tasklist_lock
++ * write lock that publishes the child, so a concurrent resctrl group move or
++ * removal has either already updated the parent or will see the child.
++ */
++static inline void resctrl_arch_task_fork(struct task_struct *child)
++{
++	resctrl_arch_set_closid_rmid(child, READ_ONCE(current->closid),
++				     READ_ONCE(current->rmid));
++}
++
+ static inline bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
+ {
+ 	return READ_ONCE(tsk->closid) == closid;
+@@ -199,6 +211,7 @@ void resctrl_cpu_detect(struct cpuinfo_x86 *c);
+ #else
+ 
+ static inline void resctrl_arch_sched_in(struct task_struct *tsk) {}
++static inline void resctrl_arch_task_fork(struct task_struct *child) {}
+ static inline void resctrl_cpu_detect(struct cpuinfo_x86 *c) {}
+ 
+ #endif /* CONFIG_X86_CPU_RESCTRL */
+diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+index 10dfdca7f4bf..811c2aab510c 100644
+--- a/include/linux/resctrl.h
++++ b/include/linux/resctrl.h
+@@ -10,6 +10,9 @@
+ 
+ #ifdef CONFIG_ARCH_HAS_CPU_RESCTRL
+ #include <asm/resctrl.h>
++#else
++struct task_struct;
++static inline void resctrl_arch_task_fork(struct task_struct *child) { }
+ #endif
+ 
+ /* CLOSID, RMID value used by the default control group */
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f2611..be4c2d3a46bc 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -64,6 +64,7 @@
+ #include <linux/task_io_accounting_ops.h>
+ #include <linux/rcupdate.h>
+ #include <linux/ptrace.h>
++#include <linux/resctrl.h>
+ #include <linux/mount.h>
+ #include <linux/audit.h>
+ #include <linux/memcontrol.h>
+@@ -2466,6 +2467,16 @@ __latent_entropy struct task_struct *copy_process(
+ 	 */
+ 	write_lock_irq(&tasklist_lock);
+ 
++	/*
++	 * dup_task_struct() copied the parent's resctrl closid/rmid long ago.
++	 * resctrl moves tasks between groups (and removes groups) under a
++	 * tasklist_lock read lock, but only sees tasks that are already
++	 * visible. A group removed after the copy but before this point would
++	 * leave the child with a stale, possibly reused, closid. Refresh it
++	 * now; once the child is published resctrl will find it itself.
++	 */
++	resctrl_arch_task_fork(p);
++
+ 	/* CLONE_PARENT re-uses the old parent */
+ 	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
+ 		p->real_parent = current->real_parent;
+-- 
+2.43.0
+
