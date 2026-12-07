@@ -1,91 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658052;
-	b=hfw/P4XdA5OX48bc/hPrY+mlLfr3ZArRZ/eOHhCIISzxa9G4C3W6CHSGoKUj9GKGlCId
-	 eAcbAdJIGZBVN19KGtMyhfmwHgGHv/2WBYUY9yxF1LW9hOqykkkD5rLA8lnyA9yjVtvNy
-	 /F0MOY+5Mb+9tCdG7gUjcgELcm88AzM6L/P3tIXz9LFnykV4A78l5XGslL4G9eb2SX2/z
-	 8hfTT8UbXdzRBj4gC0RUPfTYDzzMN4RUndl+d5rApkeNshIaO3vbLG5FXQeU+0zbvtqFt
-	 MXe6qrKKUl4EZbWpr9jh2eRZIGXg6+M51CIE5xFjGk7ydyRFftYc7EXrofTH4m9Q2dw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
-	b=BJcyRDJ7x97byocIY9D5NCSZoVllebqFAhL5WBIhkYzqBWyqf+PNzFUWIvHtH3B2iQKJ
-	 JiKaj3UKwlLe/WF1lLI+kuAwKhUOom/Th57LanDL936p5xQCZ8gD10rKGDNy/Khalbkw7
-	 hSooZScY5AdyKaaPZCvmQZyX5xsg7D8ZyDhhzxr9ED25looHAevYrj4Vr0efAkk92ltci
-	 Zuc5i214JGSYAzuTvy7lIw59wBS7tjDmrnHxcfu+D/yYet9gr7/TVjA6JOOXDGatyRdsr
-	 doltXL6Lc32jlV1hkVgW54vvoJRRHvrl6Ccv5iMFGkNTnZ+BUENSpSimv6xDBjZXICA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E6eCRv6X;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.89
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796658048;
+	b=ckXR5Tjezklsqty9JqpLKWTexLhbPRASC5HKiSvuMYS/zUZ9w+y0486Ey7lK6za9vWO1
+	 dpoR81UXqHpwF1hjW9dVXIW0VyhOzgrNlzg8LhQWmaVrOmourbszcP8KEsG1g8VHq/t+A
+	 z/p+kBeBHiHLnd7OwAJDTO3leROu6u+nLpreudwzSBlRCh6FkrTXw0XlfcA+pNZJHnakB
+	 Y9pfVN8F8II7ITAgosHNsluZ6ophoAtwuS5f1x6JiiNJEQZdVK8fuk8WGm2IIfTDhT1/V
+	 hBQknQkS8lpggIGlNFQ6TUYNI5B56ZssHwLhLqYfSwEqni0u4Hvz2HtVxRZ5hrWY3oQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658048;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4n67MfhmLtnrfXvnoTgfyG1zG6AofBgGA9mrxGAEYXs=;
+	b=0L78hDVvlA4i84Ba7wx7HBzTVsPFHjxk/Si5NryTLyADu6gfq4tQsmXsIJc5HPt41AX/
+	 yDM8KQM1UZuQ24eTdlOF/EYVL9cCABL5tGH05vNQthYrRWt0dCDt6O7NjSQyyui2mmYIR
+	 HjQaa9YibKWJ3v0/en0wslnosoAVrDQK/XBjnWUd8tRvIdunZfWCuoaCKGBDpHNYr53J1
+	 gp+kZyk8lotIovRM9+rlU3ad90r/f+WQuuj7DTBRy6Fb/2pZbfVQDtMDg1up2lp6h5fGL
+	 rD6CJ6v+p54l7kPTMhOod3OsFgj6ZnwGOMNS5mbPboPODnOTrA1wayHqhXPvWOeTTJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LI2eHCVt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.89
+Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020089.outbound.protection.outlook.com [52.101.196.89])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1FF606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE1FF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C5E606A31F;
+	Mon,  7 Dec 2026 15:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C5E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E6eCRv6X
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0426a65e0so20162145ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:40:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796658051; x=1797262851; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
-        b=E6eCRv6Xt3Isi6hxm3Q2QoyaaQrNyePxCb8+HM1aJtuizCkWs6umIxHFLlTvrXjrvy
-         VR2LjeuGHdNBkKuG97KuBanmiIdgcPyrMu6NrYQXBY4gtE12K1KdZh/xhYRPiT9cjJyG
-         QeXZHdFtrINHQ+bob2fmR2Snb1rC88kmO4LXLpg9GoZwmISvTX//SgB/biqcp2voYfNs
-         ZIXZ3Z3rn113NvVUZlgH5bjDD2dTxeqmXzvcrybLhQLkiO7MxLiroSnsoKBL1YyzECQX
-         ZrbWTYdfGx/boJOwgwUb7MDMVVDH23lFbG3EXYiHLtZnsH090tYBi2em66IVkkujjTZV
-         TeDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658051; x=1797262851;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L/p+o3H7sv063pzpspRl8lAGqan637rVxxHIW2/M9fU=;
-        b=ZdLGv/4Hw77fa9kjZNDBrsrnEvC8m/RIY2ZDI/hdMM1BCl6q52tRO5g+B5behFQZwx
-         7Yeg7Qk128LkR+SSTha+B59L7PbUv1SNrCEQX21VWcooKFqui84FLcOKXUJLueWCcAdx
-         S73CwSjyw3Dh8ZquYxbVkJf5Aikeo9Yq4PEgr8weDHUyc1Nicya92E34aknuZJrusfg7
-         Sea10vXnlO/1uPPMSebqr2S3WgJYkc7PNDw11X1PK1d91e82b6wSqAjeIMM26WIrvrj1
-         PDL+MQQ8+R9rHDO23T1QPc8KWfUoHBS2gRhtJ6hEgfw5Azq1Kgwcd81LBpmT9aonvBsz
-         AVZA==
-X-Forwarded-Encrypted: i=1; AL+hErFTx5YRXTeEhib9/yLpHWEc000NTMmQMKIEdwgJdOxeIv6ljU22fMdc/cbQuihQ+br0QJ/XXcvpvtHrJJg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHc/V++ICeHyqnbr2w7XY5E9hxBOnMuTa9N6jr2/6W/1Gd+5bee
-	A0IvYynRQUw3Reb9MHsMtuc1ruVdRM06Rfy7NYFBkRk3wFKm+Cd2tV7D
-X-Gm-Gg: AZFdTZfEZcYcMs9XRlOivMLTk0qpMOVRF+7i+UwLPJ/PzxBH7jYK+VoSrXfs9aZaINu
-	r++JF3A8DgEPHRmUYlqvwLZIPXLLruuOBwdrPk/F15M9N7HBmKv1hWoMNQYCKfIPiPKP5tr9wg4
-	rriyvL4kM8Z73wSriLnq2KdaDRQSJuRGFgpXLoQulaAkW23Vw0FWjFgNaJqPLtWQE2iTpJs/8NN
-	zO6CvM2KvfWmctvBXixVmsiEssLAwhcAVW7/BfP9fMWV9gS/NvpXSHKPR+Yloqa6lur127OEjKA
-	Yo6kVXG6VwLWlN/hhun917ndadTw9Zr0lp5vRb1Bu+ajJHQfBkoZ95F7QXQkSanZMFBTlOWzZ4+
-	EtJyvP+TEg1fQUak9viefdusKWZngrlJRBJwFct2nYKEFdLqV7sKzm4ZuDhiqGEb6Vsh4cFktbR
-	1DGY4MLYPbBG6FD56kPmHnpD+iihTYtORRTC9gppPwS2dbPnYxqjeW/+yOTckF09dMzbc8Md6MP
-	M+MJichiqQamsMbzZHO/eZJy6imDXH+e4g+UPn2SdXLaM0LdtPH40hn+XTFqYHrxcx1kSeTwS5w
-	Y0YT5mjb6gkSnFIc2VDQ5DdZrIUo/OyWkSicqvEA
-X-Received: by 2002:a17:903:18a:b0:2f1:7196:7ef2 with SMTP id d9443c01a7336-2f1ba1a879dmr100630695ad.67.1796658050948;
-        Mon, 07 Dec 2026 07:40:50 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa33sm52850985ad.13.2026.12.07.07.40.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:40:50 -0800 (PST)
-Subject: [PATCH iwl-net] ice: map 200G PHY types to a media type
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 15:40:44 +0000
-Message-ID: <179665804477.1184304.5098156870738807181@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LI2eHCVt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yWK34X1bKDjesizpF066j3YbB5OpmmoR/hbKJM/PXUldWbcP2RhR8elAMPe1J0b5+LFrxcdVeJxqC08JcL0im1c+C8ABnPzkzx2hQNYL3kIcblP3f+dz/4MTX9QNWpuLL05BzclOg40PJKaWn+yT+c9H2V/HOG0au4PCJUQMsJOdFkAljhb80v4hfrKYYPoWxKKOSpcaK8ILijuo3589GuKJqNLHyR8hjf4EdbWUye53NZvBeN/dDaqE2mTNsfX4SOlkK933gCgJpVtKJYW0xhqQEsnMAAKBuTaEnSThzPpnTqwb2bSAsGCtXmMIrQGq3QoF5/gYnMaGZ70qEK5NOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4n67MfhmLtnrfXvnoTgfyG1zG6AofBgGA9mrxGAEYXs=;
+ b=wAV4gNLmXaSC+fcAaNUZtv8iUVgqeIBnliQr9oTBfFUTmi6mP5Yeu9NOKZRt2QTPJWO4nNPLAvDOYFAgVmTepIugH/kUSCixiXA/QQ+wh4yQ1CbFV/SLzacnTYeuEFqc5fHOYZv8jTYLB7FARuRBZUkhQpTHoy2DYF0QhSKP3onaToEO7gGW+9BDMb/gGCWLwOoZuHOs1rWQrNw9TQDXMv9b+8vqbwe43PqcYiIs2VUeP0GjfPkAnnAqkVgyrHqBrjKYrX+Nu4OF6pc2szP7yXPw7Oj9XLhY+EhoVG/UcyY2h2W/JbqpYjGyTEc3SUAS9TH9C465Mjp7ZWCWsxosPw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4n67MfhmLtnrfXvnoTgfyG1zG6AofBgGA9mrxGAEYXs=;
+ b=LI2eHCVteKcSizBH8PPjgHQvyEaW3B+YpFua38xU1Dvqe8TZGNitEsI/hj4HhPLn47qsSeZkJf1vGrfs+uEm4B34HAH6EW71XctEnHJFFsKE4Nfwe6MhUDzWc1nT0OSJdfOUUafvDv14HU53I3z/O1Kro6PPcsJC5+xHPdOWm+U=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO2P265MB3547.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1b5::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 15:40:43 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:40:43 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 15:40:41 +0000
+Message-Id: <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Danilo Krummrich" <dakr@kernel.org>, "Gary Guo" <gary@garyguo.net>
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+X-Mailer: aerc 0.22.0
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+ <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+In-Reply-To: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+X-ClientProxiedBy: LO4P123CA0540.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:319::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,67 +114,176 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB3547:EE_
+X-MS-Office365-Filtering-Correlation-Id: 26c86577-5e70-4b0a-9c63-08df547873f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|376014|7416014|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	tSxf0DejPj+flkbk0fCsHUkJ5MxKftwstav6s7kIhfbDyLo/5CpeYB1YoLj/u0w0GnGDlrJEIU8zCy6HZPUUnSZvJMp9jkWtjsClQOXp2VtFgiC75OaJ3soTmljWowPwo5erRRoz3aFZlJOZWRagIrOwKTx6cY/PbgNBR61yKS6PbynPtKIeeI3iNrpmfj1G9k/gsY9PudLXjwUWEdludMgoO2UPklG+XRCJVZlXlYOXdMgscNK6EsZjr2dZtYWNwfi8Ld7IOnPMsuSta3kZewfj4DrNp6B8LyYSYlPVN6XbBOfpySbU5XlrV/9ZyCT1OMwU9fskjQsrPj+hIE4xIjBYD/jSfltaJDZZDxVxlIaN/PSF4fSU3CdJWG2yGs9D2cIeeMdII+EAwH+oVIvYaugxoTcBnQAptA33lAEEN3/folmRSDUwq/A+adrYskAlDlfT3QS+PywHVu2zA7Pvt8u9Xuko82Ez8hcj0bR2VfsqfS5AwNT3+pO7MOvt6RRlM29HbnFDudD6EGLk5wj4S+FK1kkpAoiKiAwq6iYQ1sh0s6vYJMESdOg/eVFUzPbm2JCZTBfy0tP/gAsaPypvK1MTmjVr5wG29/CDVAKm7oVG7m7YdQhTVPxRYZRFTZxBjZrBG7VuK0NifInQfQsBeb+R7YFt6Lwv/VqCSGEgJA0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(4143699003)(6133799003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OWZMNm5pU3g4OTFoS3UxbzhEOUVJSnQwODVSWVJ6NndTK0EvL2sxVGVaK3dM?=
+ =?utf-8?B?d1BybDQzN05LWmgvdlFVRWtrTUJIZTNSdHdOZi8yL2dqU2xtOVZGR1VNcFpI?=
+ =?utf-8?B?clFjVzF4UHJJOFJNR1ZORWdLNzMyN1hZZDI5dkRzclk4NDY2Q3VpeE9Kb2kx?=
+ =?utf-8?B?Y1F3TjZNVURHK2dJQ1NYeEtUS1crWWYreUhOWFdsQUxTa0tRYUFqR0VJeWhi?=
+ =?utf-8?B?Q2N0MitpK0xaUEhobjhsRUgwbHp3dytZMmkyOGRWNVBzZTZNM29DRk45Qzl0?=
+ =?utf-8?B?dWdTL0haQmlibXQ2VEhNTll2ZmZweE5hOGIxSnFiekRSS2dCYzRhM2dqd25D?=
+ =?utf-8?B?eFE4SDlBQ2NmRzdKS1RldW5vemNMMTQ3VnlwQVV2VU9VeXpWVDAvVnhkd29Q?=
+ =?utf-8?B?MGg2MnEvZWxlcHNVT2NTb2dyV0pwTGZmWkRybGFlU0F1NXdQQ3pMSU91WUtL?=
+ =?utf-8?B?aG9rNmxhbnJtUnFrK2E2U3JIRjdtRStzSHdWOUVNWjNiQmg5THJDd2luR0c3?=
+ =?utf-8?B?YkZ2OXk1Nm5MT3Urc1FDQ2xxMzE0YTVuUDc0QUZBT0djTW92cm52L0JDcXEr?=
+ =?utf-8?B?dFZPamZnQWMvUVJEU0JMV3NzanQzUUt3N2IxUXBINmZScTRCdUNTOE5nZkhm?=
+ =?utf-8?B?d3JrdXNUUkJBM29INkI1bEVQVFR4VG53cTR1NVVuOWZnUUtHTHhMNUxpcEFF?=
+ =?utf-8?B?aS8wQ2VkZVJFN3FXZS8zWmhXRUNPUEhENllTd3ZRK1RhdFc3YzNUNWFYUENK?=
+ =?utf-8?B?b0xYcGxhcnNPVXBsWkNYM29TLzJqT282RGl5NkQxNFhBNkVUTGkwZ0RQdnVY?=
+ =?utf-8?B?c3N1Uk1na2lLU3UrcVpuOWRib1dCN1N2YndaOU9kc0VPaWhsZVYwRGxMaS9i?=
+ =?utf-8?B?cnpMcGZ3N0NWMjNRaTZUc1hXV0pKMkNIKzhseFNDaXJQMmxhRm5rQ1p0TU92?=
+ =?utf-8?B?c21jM0lNMVVGcXh5dGVYOXhJalRnbWM0T1ZzaklXeUJtMzd1d1EzVHdIMFVK?=
+ =?utf-8?B?Mkltb0hxVWl1TDB5cWRpVWNCbWhlbk1xTnIwYjNOcmRLVFg1OWkxd09jZ3V0?=
+ =?utf-8?B?SnZWc2E0ME1ScWRtRlNZNjBKNmhsdTRsS1doTzBPNlkrdE1WaFZ1TnN4cGxO?=
+ =?utf-8?B?Y0V0aEZQekkzK2JTMU41VUxTbFI1WEdxelJId0ZlZWlqUnRoUEM1VmNuSTR6?=
+ =?utf-8?B?Nm14SmpzeDRyL2ZGR0pjcnVSck9YOEZFUWhaOHh6Q0JtNk8rc21ESDd1TnIr?=
+ =?utf-8?B?Z09pTnZ4dFVxeEZUV3hBUG9pQ2xSRFpIYmlVU2xEak93WkRuQXZGVEVxLzd0?=
+ =?utf-8?B?b2ZIelZ4VmRXZGFOeXV4bWIxMHE5ZklGZjBCTmtFaEovQTk3SnFlR1pBdll5?=
+ =?utf-8?B?Q0ExZXIxQzloU29sNEFudmxWTlRtWU9lMXM2VDNvZWhIdVRmb3hGd2xiQnlX?=
+ =?utf-8?B?NGZBVFdpVzNsVy85cVNUSW42UVZKaEtsYXVxSlJCVWlCK2hHS3BEVXlvUlQ0?=
+ =?utf-8?B?RG5qZkE2R0dubWRuUjczTGg4OHE3K2VkbVVHcEtiUWRZRUdCOTdGMHV2Tndo?=
+ =?utf-8?B?bE8vdkJPTXkvc205YnlaZXh5RlZNLzhKZDdLdjB2NHlsOGZXZlU5SEZLcFpL?=
+ =?utf-8?B?aTZaeGlST3gwem41YkdheWdnVmR5TmRmRkp3SEN4ZVlxRnhBTHZNaWZkUDlt?=
+ =?utf-8?B?YkpGL2RFbEpqYTkwV3RIVXBQRkhhOGtJTFZGZ3Iwb3FiMXh2R2pCR3JZekFv?=
+ =?utf-8?B?VWJjMVZseDFVbkpMSktIUmFtWWp0Ky9Ec2xJN3A5anFUQnhuOXNqWUtqOGQ0?=
+ =?utf-8?B?d0NBVFRoLzBEWnQzUWVuWmZmS1VieWZDdVF3VEJ2aXljOGdOR2dUVnlhSUZ5?=
+ =?utf-8?B?VytQQ2Q1ODJmekNzWUJXcWFnN1JZUjNHYU91d1FERnM4WHI3eTlDYzZUTDhZ?=
+ =?utf-8?B?NnBwMlovd1I5SnhVdkdmcFAvVGYwOC8yd2NiWjZlMm4zWFI2MEw2Y0Y0VWRQ?=
+ =?utf-8?B?dTY2b0hWRlpWSGtaV0owRzJFcXFIcXJub3NhcDNHOEpFcjArQW52VVladUlu?=
+ =?utf-8?B?Vlg4aTBTVkJmd2ZQTkdkVE1VMWNSTk1RRGpxZzdCak1PdFRsY1NJRmRvWU5t?=
+ =?utf-8?B?M0Fnd3pGL2J6SnJTTkZuc2VPVzljeFlZa3N6UC8wWno2NFFiemlYU2gzRXdW?=
+ =?utf-8?B?cmpMeUhNSHdXdkp3bU0vTExodmtxM1p1WUQ3RzIrbVJvMXN3MGtVQVJqVjBm?=
+ =?utf-8?B?RHNJRHg3K3FON2NDZWpjSjZIT2xzdkErMDBRT29iMkdZNE5tSTk1Zmc1WXNC?=
+ =?utf-8?B?TVpBN0czMVRhMERSZFA4YlI1V1c2MG91YkErTGRzQUNTd0NwWFV0Zz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26c86577-5e70-4b0a-9c63-08df547873f3
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:40:43.0608
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lgXENtvFQY6aiuPazl7onYM4umO7poSSbWWbqLkDr4TXfDNiJ4ed0+O2dbksUWVmNmmUzmE+8rdsib7QoC/aHw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB3547
 
-ice_get_media_type() translates the PHY type reported by firmware into
-pi->phy.media_type. Commit 24407a01e57c ("ice: Add 200G speed/phy type
-use") added the 200G phy_type_high bits (ICE_PHY_TYPE_HIGH_200G_*), but
-did not add them to the phy_type_high switch here, so every 200G PHY
-type falls through to ICE_MEDIA_UNKNOWN.
+On Mon Dec 7, 2026 at 3:33 PM GMT, Danilo Krummrich wrote:
+> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+>> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>>> +/// The registration of a VFIO PCI variant device.
+>>> +///
+>>> +/// Owns both the VFIO device reference and the registration data, tyi=
+ng
+>>> +/// resource lifetimes to the PCI binding scope `'a`. The device is re=
+gistered
+>>> +/// on construction and unregistered when the `Registration` is droppe=
+d.
+>>> +pub struct Registration<'a, T: Operations> {
+>>> +    dev: ARef<Device<T>>,
+>>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
+>
+> This should just be T::RegistrationData<'a> and Registration should be
+> #[pin_data].
+>
+>>> +impl<'a, T: Operations> Registration<'a, T> {
+>>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its=
+ callback data.
+>>> +    ///
+>>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not =
+manage DMA ownership, or if
+>>> +    /// it provides an SR-IOV configuration callback, which this abstr=
+action does not support.
+>>> +    ///
+>>> +    /// # Safety
+>>> +    ///
+>>> +    /// The returned `Registration` must be stored in the bus device p=
+rivate data of the driver
+>>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped =
+while that driver is being
+>>> +    /// unbound from `pdev`, or when its probe fails.
+>>> +    pub unsafe fn new(
+>>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
+>
+> This could also be a generic error E.
+>
+>>> +    ) -> Result<Self> {
+>
+> This should return impl PinInit<Self, Error> where Error: From<E>.
+>
+>>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_con=
+figure() {
+>>> +            return Err(EINVAL);
+>>> +        }
+>>> +
+>>> +        let dev =3D Device::<T>::new(pdev)?;
+>>> +
+>>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin=
+_init(reg_data, GFP_KERNEL)?;
+>>
+>> Eh, why does this need to be boxed? Actually, why do we need to allocate
+>> separately at all? Couldn't `Device` just hold the registration data by =
+itself
+>> instead of having to hold a pointer?
+>
+> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do =
+access
+> T::RegistrationData via Registration (see below),
 
-On an E830 port with a 200G link, phy_type_low is 0 and phy_type_high
-holds one of the 200G bits, so the media type becomes unknown. As a
-result ice_get_link_ksettings() reports PORT_OTHER without a media link
-mode, and ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
-up, so the speed and advertised modes cannot be changed.
+If it's part of the device we could also access it via the device.
 
-Map the 200G PHY types the same way as their 100G counterparts: CR4 as
-DA, KR4 as backplane, SR4/FR4/LR4/DR4 and AUI4 AOC/ACC as fiber, and
-AUI4 as DA or backplane depending on whether a cage is present. This is
-the same omission that commit 2a6d8f2de222 ("ice: fix 200G PHY types to
-link speed mapping") fixed for the link speed translation.
+> plus the registration data's
+> lifetime is better represented by Registration having explicit ownership.
 
-Fixes: 24407a01e57c ("ice: Add 200G speed/phy type use")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-    
-    Similar fixes:
-    - 2a6d8f2de222 ("ice: fix 200G PHY types to link speed mapping"): the
-      same 200G types were missing from the link speed translation added by
-      the same commit.
-    - c1eb3b6b6868 ("ice: Report AOC PHY Types as Fiber"): AOC PHY types were
-      missing from this same switch and reported as unknown.
-    
- drivers/net/ethernet/intel/ice/ice_common.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+True, but we also don't have unpublishing methods so the `Device` will alwa=
+ys
+have a reference to the registration data, so whether having a dangling
+reference in the `Device` or having already-dropped-data in `Device` doesn'=
+t
+look like a big difference to me.
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
-index 90e01eb49ea2..ce51f74f2535 100644
---- a/drivers/net/ethernet/intel/ice/ice_common.c
-+++ b/drivers/net/ethernet/intel/ice/ice_common.c
-@@ -605,14 +605,23 @@ static enum ice_media_type ice_get_media_type(struct ice_port_info *pi)
- 		switch (hw_link_info->phy_type_high) {
- 		case ICE_PHY_TYPE_HIGH_100G_AUI2:
- 		case ICE_PHY_TYPE_HIGH_100G_CAUI2:
-+		case ICE_PHY_TYPE_HIGH_200G_AUI4:
- 			if (ice_is_media_cage_present(pi))
- 				return ICE_MEDIA_DA;
- 			fallthrough;
- 		case ICE_PHY_TYPE_HIGH_100GBASE_KR2_PAM4:
-+		case ICE_PHY_TYPE_HIGH_200G_KR4_PAM4:
- 			return ICE_MEDIA_BACKPLANE;
- 		case ICE_PHY_TYPE_HIGH_100G_CAUI2_AOC_ACC:
- 		case ICE_PHY_TYPE_HIGH_100G_AUI2_AOC_ACC:
-+		case ICE_PHY_TYPE_HIGH_200G_SR4:
-+		case ICE_PHY_TYPE_HIGH_200G_FR4:
-+		case ICE_PHY_TYPE_HIGH_200G_LR4:
-+		case ICE_PHY_TYPE_HIGH_200G_DR4:
-+		case ICE_PHY_TYPE_HIGH_200G_AUI4_AOC_ACC:
- 			return ICE_MEDIA_FIBER;
-+		case ICE_PHY_TYPE_HIGH_200G_CR4_PAM4:
-+			return ICE_MEDIA_DA;
- 		}
- 	}
- 	return ICE_MEDIA_UNKNOWN;
--- 
-2.43.0
+The only mechanism that prevents `DeviceBase::open` from touching
+`RegistrationData` is the assumption(?) that it won't be called after
+unregistration?
+
+Best,
+Gary
+
+>
+>>> +    /// Prepare the variant driver's state for a PCI reset.
+>>> +    pub fn reset_prepare(&self) {
+>>> +        T::reset_prepare(&self.reg_data);
+>>> +    }
+>>> +
+>>> +    /// Complete the variant driver's state update after a PCI reset.
+>>> +    pub fn reset_done(&self) -> Result {
+>>> +        T::reset_done(&self.reg_data)
+>>> +    }
+>>> +
+>>> +    /// Signal the VFIO error interrupt and return the PCI recovery re=
+sult.
+>>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>>> +        // SAFETY: This owner keeps the initialized VFIO core device a=
+live.
+>>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detect=
+ed(self.dev.as_raw()) };
+>>> +        // The VFIO PCI core only returns results `pci::ErsResult` rep=
+resents.
+>>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::Non=
+e)
+>>> +    }
+>>> +}
+
 
