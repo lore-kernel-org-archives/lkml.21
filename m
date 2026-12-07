@@ -1,146 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611080;
-	b=lG7PYxeCgShuvMOFW9i05npRaaNHHqMV3EtzeTLLcF+1luxHSaZQzFuE2oPYb+XmQxzS
-	 s19GamGeO55wDQ6PO+iKw+oW0xNlWlqf7AFWr4+t7mB4NX2csLFQo5AodjR8xaEPFRy1D
-	 vSS51k1DTQKVTE9B/WuTqumYPAVaguaBNB7omZPfgw0fZ7fpOuJ7oYs/HYwsqNRWg4OJU
-	 E9hUtdnjlGA+izTwFsEx5xLHNIMwb7HbaCh1FkE0JDwlmenAoXYmgupPJSVTwrQLxYyGt
-	 uMVmQiaJgMCzuE03q5iCGuvk2HpNp35eQG+C8yCUZ9RgHjwRnWSsbdYm+57H9nRQscg==
+	t=1796611089;
+	b=1z6LuUGPyFRaPZd2PMPR8moiBtD8AzAkYC0DApYI1tYGzdLc7q3ToMhiZUBIwcJl0wPz
+	 7CFuUreKUeavdxYjKnwa9NRdLL0MErQGgHVjF0nJTpkYz24V8j5M6m0+1keUfGDeqih1M
+	 o3B4FBXRwdD80IUI/TNxKRtzNYTilwutiD7hXKH/q5zSTsrCOIxUnAnLLY/e9dknvkKI2
+	 /7C1XJgMfl9j5jSdkAlBTkdMzjpttFwjZQl7yIm0fiHfYmbgL5bjqzjHrbrYsfbbcorSx
+	 jXn77U3OsoYLh/qzxy4EUmxFNgwN8/mgWveEo8TUGN2CX3hTN7HsrwdoOmqLTnpiiaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=f9ipNOFCeCY8lpJ9taZk7NVbHKTAw6+TdJMPxeadMKE=;
-	b=eqaMfcwbJ9ctrGe5HPgc1tiHwKsb6ydrWqeVj2XBHLQKkS/YR58MZ7WMXF1eSaptPGYe
-	 ukRV+2Lhgla+YW9uuhgWO7zbUmu9zzxWPYgxfiFpwzx3310hzVlASoZ5k6aod53URH96L
-	 DnuUzI7pMltIO2aPvJdXaYje59Z3Fqb+0kLPZV8A/QLbGa0jJ+tF4EbIDcmyqW1SgiLPr
-	 MFfxaagNLT4HDMGAfP+Gi2L4dAz4HF9Tn1a3ySKT/FAkukct3cQ2vKnw8Xq2tIqj9wU+R
-	 7HN6jstYHlqI+UQpxU7ZX/ZAMHNOqhiQEZyiuTBMKWPr0VPaA2fLU6hcddoqvhh+zSA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LpLNIOfwu1r/EyeUsOCCua5fCxevhgEoxUaZ7RsqjG8=;
+	b=yx5h6FRHud7GYHboE+Wzs9V0IvAsj0To2F4I/wyzXy3zSbQZBktJ9W02jxp7uM0CU18S
+	 3tIfSJr94IsGTBMamymZ6816b1PVSVchIOwfoF3+Ymjq1rNzEQDpyKQeW3XN2yj22HgUq
+	 RSH6kSbF1e3GgBsE0XmDQA15ha6c7z4mrHsTYEhb+BqK6RHUoWTYT/GD1aLRHqFNAiTnm
+	 lrySsgDiySBmusRPUnk0fJ6ZGH76GK/Q8W4EwZetY/paR4T3YPGIXKhsZMZ/8P1+0X1uE
+	 +dtwCnw9Wa+ZTdjJXDDM5ElI3RrllFJhHLjT0Fg7TVVC5yBkGYpbEVT2NQP4TDP95KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dv6ikg0w;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CZnG/Wn9";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14C3606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14C3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1349C606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1349C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dv6ikg0w
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so4064154eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:37:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZnG/Wn9
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce14634f546so264149a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:38:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796611079; x=1797215879; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=f9ipNOFCeCY8lpJ9taZk7NVbHKTAw6+TdJMPxeadMKE=;
-        b=dv6ikg0wcF86xcyV6ryVYx88wOq1ApQcPM5cf8PAspyW8Sijqv7sDZtHlYdwNHLQZy
-         d6lKvcWY7xqwYmgbnP8VeWuRCaF4L+avEKqZ0d8E8MjxCRxQm466+9tlODQ0T8a+zHgW
-         rIyZb+RIbGdFpbnPnFVf0TtyrNRgwfgg3KQDELvuFCLcgB5thuoV9F3o1FwxURgRj6p7
-         oiHcwDEQx3nWw3YXYGMs11FidcguP+lv2E9i8sPmC/Cijf74slDFdc9J/4sT5NrDOsK+
-         nefqBF2Z78xclpsRGzkLDw6usWbmx4YYhBhl28LMAFkKRBf2HiU5hJVGcOOjx04xqL20
-         FjnA==
+        d=gmail.com; s=20260707; t=1796611088; x=1797215888; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LpLNIOfwu1r/EyeUsOCCua5fCxevhgEoxUaZ7RsqjG8=;
+        b=CZnG/Wn9ySH2KllOMBQClyDA+cWuy65PCCZkfZu+VpGww2CJqjHYUPVvllcI5E0nvv
+         9KP4Z2pO/83ef0tkptRlwdbqj4SLDzZTKXtrMLwJR6RwzhnVyWBcpUsN4lQl06e8dXlT
+         AGhaboRy20D8K/DiFx0ajrmHS4WW5Q9TCVRo0xvJe0D84FJG2ADoivbtvpruUjthqAsS
+         LSQ3kiughHKjKt7RUvthhfmupz5LQW3MS6WYoApD5aAKgLT6pheNLyk12VPjjMwuReSe
+         PT3TobbQiK0ouUvGJIo4CjIVAq8H5Ts6NmV0YjgIGxYEI+Al1zwanyJTmAhfXDszOP5E
+         M6Lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611079; x=1797215879;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=f9ipNOFCeCY8lpJ9taZk7NVbHKTAw6+TdJMPxeadMKE=;
-        b=IqPXRPiTJd4q05o1BIFPBefJ9FQEihXk9V6ajOOmq8RFiLvTS9dpdb2DxmtCrAARMI
-         kjsaKoQL736LQXFXhy0dprW9svaIsT/mpZcXMP0fQ6wG5Osob2OnPFl1zMX6pm/5W0pv
-         tXuC4fbVX33ZKFIs0+C41mooB7F6iFgejEm0F/kczpIFcpzOmMGXU6E+vSVb+KePVTC9
-         o5g0QzkRqtQldy4dPgFzXQoKLkxvWiQKP0kB0aqYvlaHcgW/nwMrggSMr/9is8Z+E088
-         HEjh4HXG1WXSMlUO43Sd+VsB46Ru/tvTWc+i1dbF6fjQzvfmBl3NjQkse2C5INstZ6/j
-         wgkA==
-X-Forwarded-Encrypted: i=1; AL+hErGJYW2Q0HazshAd59Wn4rmwuJW699bs3GK6txTzsnYmDyGM85cUg9vlV8fIGwHEVdh65gDh9bUxNeI/F0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpDRoVfGdDLf+LjBL6AuLT8B+eLaCGNYNcNm5B9alxPLG0Bvzb
-	gmp+CxAcjvXXF51jQFYT2AfArhGHd92J+ZqkC9k1t3/TpMi5b+k7nCAauTGEHXwu3B8=
-X-Gm-Gg: AZFdTZfdLPiFiGpoHAUidOCcjy+0zIt4chdltaqfP3HU/wZsdaYWNOp6J1VUUiz+pVd
-	ulnPJNOopmzFSp+6pH/PJiMWFZaD/FqdryqS35nKqGeTR+uAfEf9Es41qdhpN7G/EsXJ5OPWB0q
-	P43fNEREgOd/Q/++NhxKZM26M/9VXKOqvdMDo+eB4sgykjqn4lGOXgMUVmOTKNXzpp/OBPwQcKk
-	h50hJDTx8h25V8I9IHpHLI4RAQ9lbXkSxZJMSyWQpBcRYN6YnavO7zF7PlcRs9SDicFj41xok/t
-	b9t04raNO+lZ7XXtWHSZyBGbKtJfe+zq/ZpvJxh1QXGp9+KDxhERwQLrj8zaWN2RxZfCAc3X2/5
-	39Vhc6ozzc4zeLVJK4quWrVfMAWP0O6jikUdgLZq5c+CqhQ5q5GiniPKBX4zW6YxAhbpMLcqbAL
-	DoaPAdfsnSWsCA6h+ra8WieU8HdY4ffYPvuZzGeXgqe9T1mHIiHMyejERDuORgXxrA99ZGd1Mby
-	vjzI8Mq0fB8W0JhStDaiTiF2+M9Y9eE4tvPX+LV2TiyXsjO4zpR3i8q08NZ3Mp71QzwhQ7zZc6Y
-	iRKDG4WGTC74SRtuJ7tAqRoybVqS76wSox24BOu2BOF2CM5o1fUXnLjePn0NTHMDGNL8s/CZCPV
-	nYz8trQ9L+SYtIg==
-X-Received: by 2002:a05:693c:65cf:b0:36d:4560:dd38 with SMTP id 5a478bee46e88-3875220da8fmr8863750eec.37.1796611078787;
-        Sun, 06 Dec 2026 18:37:58 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.245])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36386314eec.27.2026.12.06.18.37.43
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 18:37:58 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
+        d=1e100.net; s=20260707; t=1796611088; x=1797215888;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LpLNIOfwu1r/EyeUsOCCua5fCxevhgEoxUaZ7RsqjG8=;
+        b=D3TbWMTcDPYsbUecOmCqgN84x3xR5TJMcpNXhUtAOut/brCmV68qrFUFoF73xbAAF7
+         kZmaahdctbfd3I9QUbro2Y2Ih+DCuVastj/tVAmRTbUdC9FqzFfLE+ET+z6RIjTBbn/9
+         5fb+N5ORCpE6SdY+kz1QPONBGCjuK6Fm4ipxSHzlkujhejtr7ZdBwcP6VoCJ7zjy5fgX
+         pU9wH+F3GRfl0lE1bibvVerY5aM+Xk3mQdhqbF71yBZhmXsvlbtYTp55prXaf3c1AbCY
+         cemZjuIZLCBg55FUaPUtDJ3MGs2RibWmo9A3EGYq2ZRt/S8Dl7s2Hr1oiBcm/VgcdYHv
+         C4JA==
+X-Forwarded-Encrypted: i=1; AL+hErE9RPId4gW5ojCZqPBR6ZecOUynqZpimyOpjsgLfrhYtQ/K4p2vuJzQK9+eaqkqaHCjpOXPSCCXdFAbRsw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExGBL0lOpwVRb+MWROmQ6YOG4O2HSFH9MSWqdr+SQq+ZLDDOJ/
+	W+on69sSjyPyv82VoOA4sc828e5LbzsWSrzBITwZnmyEelAKG51M6DqW
+X-Gm-Gg: AZFdTZdkmmud6smItbbJGOmNXkRnKepCtL1ar1FlGC44BEMSFYQEZoFoO+xrgcQoK6T
+	L5bsh7EBzG88LnyC8SHeNTCiCupDEP5ko3XoH29dqGzRmBpmBUWWnhTec0XQAlugvkFsMURL1vb
+	zH5VMBWk1Amu5w8tvAzyYqPPrmm+D7Jn4djGH9Ybl56xoQNl5ztn9EA0kqyI/cShIhyIvlduNkL
+	29NsfXRoeYgdu2b7z+epi84ogOGUB+pjB5/QEO2zx0XkLkM+Sl4gnjebKGXDZ9hOusAHf9ElB4l
+	zHz3p3gZ74D1ID2hrbZSaRFkOE6zGqX7Ol1W2LMP5FNgn6ikMouKR1OIMg6iVeiOdXMQaU+Q14E
+	So5FWyhgw1pgdi2JvM5XU/AyelELBEZ3daUWt2aoHEMPZNPwK4IPFsIWtuaKcKjv3JFFR/fPQPY
+	AtQwhesbRWsocS8QQwwjtRu36bZmqyV/fPAwKzmP2sedpbvQXZrOxZBSiPR9ZRzIjPqaXZG5IXA
+	nENx6mZvS6r8kck4Aixq+brMwCltBNn1bD1FJqJIh+Dwca5Rh+C2QuoxcS4V0ELhRot8A0UjS7u
+	vbFdkYLLEL6xwoC2uy/JchqsPSPGAdRfTw==
+X-Received: by 2002:a17:90b:134f:b0:3b4:2eb:d9cf with SMTP id 98e67ed59e1d1-3b5e063da1emr7652326a91.19.1796611088144;
+        Sun, 06 Dec 2026 18:38:08 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6321a2ffdsm5019935a91.0.2026.12.06.18.38.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:38:07 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: miquel.raynal@bootlin.com,
+	richard@nod.at,
+	vigneshr@ti.com
+Cc: tudor.ambarus@linaro.org,
+	kyungmin.park@samsung.com,
+	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v13 01/10] riscv: store percpu offset into thread_info
-Date: Mon,  7 Dec 2026 10:35:44 +0800
-Message-Id: <20261207023553.4591-2-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261207023553.4591-1-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+	Ping Li <leeonion.muyu@gmail.com>
+Subject: [PATCH v5 0/4] mtdchar: per-device bounce buffer policy
+Date: Mon,  7 Dec 2026 10:37:57 +0800
+Message-Id: <20261207023801.1784434-1-leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,216 +101,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RISC-V currently derives the current per-CPU offset from the CPU number
-and __per_cpu_offset[]. Cache it in thread_info so per-CPU accesses can
-load the offset directly.
+This series implements a per-device bounce buffer allocation policy:
+low-level drivers decide whether they may receive non-linear-map
+buffers, and a helper applies the allocation policy accordingly.
+The design follows the discussion with Miquel [1][2], and the
+previous revision of this series is at [3].
 
-Initialize the cached offset for the boot and secondary CPUs, and
-propagate it across context switches. Set it before each secondary CPU
-startup, including parallel bringup and CPU hotplug.
+Patch 1 introduces mtd->allows_vmalloc_bufs (defaults to false,
+partitions inherit it from their master) and mtd_alloc_buf()/
+mtd_free_buf().  By default buffers come from mtd_kmalloc_up_to(),
+which shrinks the size under fragmentation.  Drivers that can
+handle non-linear-map buffers may set the flag to get
+kvmalloc()'s vmalloc fallback instead, so a large read()/write()
+no longer degrades into many small mtd_read()/mtd_write() calls.
 
-Link: https://lists.riscv.org/g/tech-privileged/topic/risc_v_tech_arch_review/113437553?page=2
-Link: https://lore.kernel.org/r/20260826012457.ig3rfmji7vywf6kc@offworld
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/riscv/include/asm/asm.h         |  6 +-----
- arch/riscv/include/asm/percpu.h      | 16 ++++++++++++++++
- arch/riscv/include/asm/switch_to.h   |  9 +++++++++
- arch/riscv/include/asm/thread_info.h |  5 ++++-
- arch/riscv/kernel/asm-offsets.c      |  4 +++-
- arch/riscv/kernel/smpboot.c          | 10 +++++++++-
- arch/riscv/net/bpf_jit_comp64.c      | 15 ++-------------
- 7 files changed, 44 insertions(+), 21 deletions(-)
- create mode 100644 arch/riscv/include/asm/percpu.h
+Patch 2 fixes a pre-existing bug found while re-reviewing v3:
+the bounce buffer size is taken from the unclamped count, so a
+read() near the end of a device allocates far more than the
+actual transfer.
 
-diff --git a/arch/riscv/include/asm/asm.h b/arch/riscv/include/asm/asm.h
-index b8bf842d4c136..06ac38f733b0a 100644
---- a/arch/riscv/include/asm/asm.h
-+++ b/arch/riscv/include/asm/asm.h
-@@ -92,11 +92,7 @@
- 
- #ifdef CONFIG_SMP
- .macro asm_per_cpu dst sym tmp
--	lw    \tmp, TASK_TI_CPU_NUM(tp)
--	slli  \tmp, \tmp, RISCV_LGPTR
--	la    \dst, __per_cpu_offset
--	add   \dst, \dst, \tmp
--	REG_L \tmp, 0(\dst)
-+	REG_L \tmp, TASK_TI_PCPU_OFFSET(tp)
- 	la    \dst, \sym
- 	add   \dst, \dst, \tmp
- .endm
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-new file mode 100644
-index 0000000000000..bbb88a42b48f8
---- /dev/null
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -0,0 +1,16 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#ifndef __ASM_PERCPU_H
-+#define __ASM_PERCPU_H
-+
-+#include <linux/thread_info.h>
-+
-+#include <asm/current.h>
-+
-+#ifdef CONFIG_SMP
-+#define __my_cpu_offset (((struct thread_info *)current)->pcpu_offset)
-+#endif
-+
-+#include <asm-generic/percpu.h>
-+
-+#endif /* __ASM_PERCPU_H */
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 970f89935f0ee..1b11c79847610 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -107,6 +107,14 @@ static inline void __switch_to_envcfg(struct task_struct *next)
- 			:: "r" (next->thread.envcfg) : "memory");
- }
- 
-+static inline void __switch_to_pcpu_offset(struct task_struct *prev,
-+					   struct task_struct *next)
-+{
-+#ifdef CONFIG_SMP
-+	next->thread_info.pcpu_offset = prev->thread_info.pcpu_offset;
-+#endif
-+}
-+
- extern struct task_struct *__switch_to(struct task_struct *,
- 				       struct task_struct *);
- 
-@@ -143,6 +151,7 @@ do {							\
- 	if (switch_to_should_flush_icache(__next))	\
- 		local_flush_icache_all();		\
- 	__switch_to_envcfg(__next);			\
-+	__switch_to_pcpu_offset(__prev, __next);		\
- 	((last) = __switch_to(__prev, __next));		\
- } while (0)
- 
-diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/asm/thread_info.h
-index 55019fdfa9eca..523e95c1eedb8 100644
---- a/arch/riscv/include/asm/thread_info.h
-+++ b/arch/riscv/include/asm/thread_info.h
-@@ -53,6 +53,7 @@
- struct thread_info {
- 	unsigned long		flags;		/* low level flags */
- 	int                     preempt_count;  /* 0=>preemptible, <0=>BUG */
-+	int			cpu;
- 	/*
- 	 * These stack pointers are overwritten on every system call or
- 	 * exception.  SP is also saved to the stack it can be recovered when
-@@ -60,8 +61,10 @@ struct thread_info {
- 	 */
- 	long			kernel_sp;	/* Kernel stack pointer */
- 	long			user_sp;	/* User stack pointer */
--	int			cpu;
- 	unsigned long		syscall_work;	/* SYSCALL_WORK_ flags */
-+#ifdef CONFIG_SMP
-+	unsigned long		pcpu_offset;
-+#endif
- #ifdef CONFIG_SHADOW_CALL_STACK
- 	void			*scs_base;
- 	void			*scs_sp;
-diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-offsets.c
-index a75f0cfea1e9f..50fdfe75eaf78 100644
---- a/arch/riscv/kernel/asm-offsets.c
-+++ b/arch/riscv/kernel/asm-offsets.c
-@@ -38,6 +38,9 @@ void asm_offsets(void)
- 	OFFSET(TASK_THREAD_SUM, task_struct, thread.sum);
- 
- 	OFFSET(TASK_TI_CPU, task_struct, thread_info.cpu);
-+#ifdef CONFIG_SMP
-+	OFFSET(TASK_TI_PCPU_OFFSET, task_struct, thread_info.pcpu_offset);
-+#endif
- 	OFFSET(TASK_TI_PREEMPT_COUNT, task_struct, thread_info.preempt_count);
- 	OFFSET(TASK_TI_KERNEL_SP, task_struct, thread_info.kernel_sp);
- 	OFFSET(TASK_TI_USER_SP, task_struct, thread_info.user_sp);
-@@ -50,7 +53,6 @@ void asm_offsets(void)
- 	OFFSET(TASK_TI_A2, task_struct, thread_info.a2);
- #endif
- 
--	OFFSET(TASK_TI_CPU_NUM, task_struct, thread_info.cpu);
- #ifdef CONFIG_RISCV_USER_CFI
- 	OFFSET(TASK_TI_CFI_STATE, task_struct, thread_info.user_cfi_state);
- 	OFFSET(TASK_TI_USER_SSP, task_struct, thread_info.user_cfi_state.user_shdw_stk);
-diff --git a/arch/riscv/kernel/smpboot.c b/arch/riscv/kernel/smpboot.c
-index 6436cf1fac067..a40f0c47a238d 100644
---- a/arch/riscv/kernel/smpboot.c
-+++ b/arch/riscv/kernel/smpboot.c
-@@ -177,6 +177,10 @@ void __init setup_smp(void)
- 
- static int start_secondary_cpu(int cpu, struct task_struct *tidle)
- {
-+	/* The idle task is reused across CPU hotplug. */
-+	tidle->thread_info.cpu = cpu;
-+	tidle->thread_info.pcpu_offset = per_cpu_offset(cpu);
-+
- 	if (cpu_ops->cpu_start)
- 		return cpu_ops->cpu_start(cpu, tidle);
- 
-@@ -192,7 +196,6 @@ int arch_cpuhp_kick_ap_alive(unsigned int cpu, struct task_struct *tidle)
- int __cpu_up(unsigned int cpu, struct task_struct *tidle)
- {
- 	int ret;
--	tidle->thread_info.cpu = cpu;
- 
- 	ret = start_secondary_cpu(cpu, tidle);
- 	if (!ret) {
-@@ -210,6 +213,11 @@ int __cpu_up(unsigned int cpu, struct task_struct *tidle)
- }
- #endif
- 
-+void __init smp_prepare_boot_cpu(void)
-+{
-+	__my_cpu_offset = per_cpu_offset(smp_processor_id());
-+}
-+
- void __init smp_cpus_done(unsigned int max_cpus)
- {
- }
-diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index 7d15617aee1ba..b7b2429f31be4 100644
---- a/arch/riscv/net/bpf_jit_comp64.c
-+++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -12,7 +12,6 @@
- #include <linux/smp.h>
- #include <asm/text-patching.h>
- #include <asm/cfi.h>
--#include <asm/percpu.h>
- #include "bpf_jit.h"
- 
- /*
-@@ -1553,15 +1552,8 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
- 			if (rd != rs)
- 				emit_mv(rd, rs, ctx);
- #ifdef CONFIG_SMP
--			/* Load current CPU number in T1 */
--			emit_lw(RV_REG_T1, offsetof(struct thread_info, cpu),
-+			emit_ld(RV_REG_T1, offsetof(struct thread_info, pcpu_offset),
- 				RV_REG_TP, ctx);
--			/* Load address of __per_cpu_offset array in T2 */
--			emit_addr(RV_REG_T2, (u64)&__per_cpu_offset, extra_pass, ctx);
--			/* Get address of __per_cpu_offset[cpu] in T1 */
--			emit_sh3add(RV_REG_T1, RV_REG_T1, RV_REG_T2, ctx);
--			/* Load __per_cpu_offset[cpu] in T1 */
--			emit_ld(RV_REG_T1, 0, RV_REG_T1, ctx);
- 			/* Add the offset to Rd */
- 			emit_add(rd, rd, RV_REG_T1, ctx);
- #endif
-@@ -2228,10 +2220,7 @@ static void emit_priv_stack_frame(struct rv_jit_context *ctx)
- 	fp += round_up(ctx->prog->aux->stack_depth, STACK_ALIGN);
- 	emit_imm(RV_REG_S5, fp, ctx);
- #ifdef CONFIG_SMP
--	emit_lw(RV_REG_T1, offsetof(struct thread_info, cpu), RV_REG_TP, ctx);
--	emit_imm(RV_REG_T2, (u64)__per_cpu_offset, ctx);
--	emit_sh3add(RV_REG_T1, RV_REG_T1, RV_REG_T2, ctx);
--	emit_ld(RV_REG_T1, 0, RV_REG_T1, ctx);
-+	emit_ld(RV_REG_T1, offsetof(struct thread_info, pcpu_offset), RV_REG_TP, ctx);
- 	emit_add(RV_REG_S5, RV_REG_S5, RV_REG_T1, ctx);
- #endif
- }
+Patch 3 converts mtdchar_read()/mtdchar_write() to the helper.
+
+Patch 4 is the first user: rpc-if copies data with the CPU
+(memcpy_fromio), so vmalloc'd buffers are safe to hand over;
+am654-hbmc, whose DMA fast path a vmalloc'd buffer would
+bypass, keeps the default behaviour.  This conversion is
+compile-tested only.
+
+Changes in v5 (from the sashiko-bot review of v4):
+- Add __GFP_NOWARN to the kvmalloc() call so an expected
+  -ENOMEM does not splatter the log.
+- Route !CONFIG_MMU systems through mtd_kmalloc_up_to():
+  without an MMU the vmalloc fallback is just another
+  contiguous allocation, so the opt-in would only lose the
+  shrinking backoff there.
+- Drop the KMALLOC_MAX_SIZE clamp: it silently shrank large
+  requests, contradicting the no-degradation contract, and
+  scaled up to 512 MiB on 64 KiB page systems.  Requests are
+  already bounded by what the device has left, and kvmalloc()
+  refuses crazy sizes on its own.
+- Correct the Fixes tag of the clamp patch (the bug dates
+  back to 3e45cf5e85a4, not to 2.6.12) and drop the inaccurate
+  vmalloc space mention from its commit message.
+- Fix the kernel-doc "Return:" section marker.
+
+Changes in v4:
+- Add __GFP_NORETRY to the kvmalloc() call to avoid the OOM
+  killer.
+- Fix the unclamped bounce buffer size as a separate patch.
+- Restrict the hyperbus opt-in to rpc-if only, instead of opting
+  in both controllers from the core.
+- Drop the onenand samsung opt-in (its DMA path only serves
+  aligned, single-page accesses, so a vmalloc'd buffer would
+  hurt performance for unaligned transfers).
+- Re-run the platform tests on v4: the opt-in still delivers
+  the full-size transfer in one piece under heavy
+  fragmentation, matching the v3 numbers.
+
+[1] https://lore.kernel.org/linux-mtd/875wxtf8uy.fsf@bootlin.com/
+[2] https://lore.kernel.org/linux-mtd/87ecbyk5wo.fsf@bootlin.com/
+[3] https://lore.kernel.org/linux-mtd/20261204091640.444442-1-leeonion.muyu@gmail.com/
+
+Ping Li (4):
+  mtd: core: add per-device bounce buffer allocation helper
+  mtd: mtdchar: clamp bounce buffer size to the remaining transfer
+  mtd: mtdchar: use mtd_alloc_buf() for the read/write bounce buffers
+  mtd: hyperbus: rpc-if: accept vmalloc'd bounce buffers
+
+ drivers/mtd/hyperbus/hyperbus-core.c |  1 +
+ drivers/mtd/hyperbus/rpc-if.c        |  1 +
+ drivers/mtd/mtdchar.c                | 30 +++++++++---------
+ drivers/mtd/mtdcore.c               | 47 ++++++++++++++++++++++++++++
+ drivers/mtd/mtdpart.c               |  1 +
+ include/linux/mtd/hyperbus.h         |  2 ++
+ include/linux/mtd/mtd.h              |  9 ++++++
+ 7 files changed, 77 insertions(+), 14 deletions(-)
+
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.39.5
-
+2.34.1
