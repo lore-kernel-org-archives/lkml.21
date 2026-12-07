@@ -1,103 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663048;
-	b=pJwrzLmI1dv3jXRsXxv7CstjDvpraRRZPJPe8scN7UD30qk8aLoQklGKvfqs4/0wuRzG
-	 Ga3AXWJvPpLsCRDmDwt1ouRdZaVSZGlN1W3gR8iYTcL34eOWNGI6zynVb0zb30mqDmPKo
-	 4X5k/fpmllFpydwnZIun+54Y1afHc5vnU/fAxOevKVulHkmDCFTok93FxiXKuypzOo5Yx
-	 RWkvSe6kUqLj8Yt5gX7BfANyYlYIrQRLigbiaBeLq+qtqifn0aCO27EijEEHf/9xUAeTw
-	 Ft5v9FJChP9ZzJZCXnTtHbVKgoW8TQaUBvkkhSVzxFjSCs4aNwOv7HOQWa5inRYPngQ==
+	t=1796663072;
+	b=g61WkT+uXaMU3L4BRF0EO4P/+tsIlh1Av7L0667lUPEsih8f+elFr9RIlkwfSqlvyT+s
+	 r+g0NO0qZMDe+4/8UMMoLJDOTAjJD6RzLRtIKqIVDHZ6LFQ+ZK380USC+6J9wqVHo1jb1
+	 5AfiNBQ95mjUQkZEvbIYVIBh0EJaMAiAhvV//NItI2orjNc11akrZhs5pGHny3yN2ffMZ
+	 EtrQijPRCvlighbbBp1YhXcqx4BNBYAiwqJTg3KrMQMAbQ+EqNKswlRHoNh3BE2HiZAN0
+	 kGGrX3CQzXRzvGs9Bk1nBZ7NfzCyVjPFv0qApxc1BcSEf1uPlD3H/lgQnz70U/a1IXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663048;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WX9iKjMXdYsfMvQCCZxlwstAYdN49FXMBZP/WmTQzZc=;
-	b=YrsXIdcSXz3obAvMUEK81N9ydEEeOx44ZBXGTzbKhvD3sp78/CvnOhYMH2gV18f8SezF
-	 T7SZxqQYIAjD6y8BYZFP/tHVxjtPZitm8AgMfaqjwm2iJCbPj2j388kxUoCyYaHOqIdsY
-	 M992UabSSMpq+fF0k1N+ki9y39DvGT4rFvRh2Hx+iMu+zdlzHsi7enlSD9jaVuOYjxCOg
-	 qDXRvDimdwDHaq4xAFiH0+5QELCppHYgS+DY0dcGiuKPIfduiraDoyVoowQJupFvZIERU
-	 cNFECW0y9OOMzGRw+/sfXsRr+Z1/kg0NmPQEyE5Tq0061MVVLJaZ9fmlnhct/zvaf9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663072;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
+	b=SXwdRZsFuZTQIZJRVqMY1GVF23lC8JG6N+n/vm8NrtxbAqGdCeumu1RC87C9EQh3bZWz
+	 IZu//NLUv8qhgyuZ0HA0rTiNxqEmtwdMgRcLAdmgzVgBnFQEX+sxu88J9xlC0lG0i2MEM
+	 APvmlv4JTy3jLLmB9hro+RlPVL1MsXmWCL9Mal68ty+orNyajecUp56zAZn1qXKSLmZP9
+	 LECAuBPqdeAg3ETqtezThc9Yrzn41aXC08sOZCQ+TI2QOYoa9lfeSFsaUdR2z9dR+O5Am
+	 o1icCV0FSfLltQ/5BwL6y6JAQZEep+UF9s+Xir7vECg0fJZBNZXe9SczvBlsv8l07sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxgb7GNw;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tr/LTw7f";
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49032606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49032606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14D8606A321;
+	Mon,  7 Dec 2026 17:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14D8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxgb7GNw
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so3866925eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:04:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tr/LTw7f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663047; x=1797267847; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WX9iKjMXdYsfMvQCCZxlwstAYdN49FXMBZP/WmTQzZc=;
-        b=rxgb7GNwYOl+hljFHY8H2WEyE9kEklAeP/ZDo51fAVx4KkFu6vflCHLp5v0ygRv0EV
-         1iaUkvWNMQFCfERK3WpGHmilfrG7YyyDKaUf7qz94rjc5IS4FHnC6RFf6mEq59VyDqRi
-         J3VJdcRUbiA8rpXx9hBMfzy8rksTsx82V4ONnhF9SsLrGE6CdRQhz5A5NpsoCXIi5Fv0
-         /Z0MCT2TIcgQNNGj9LD+G5pNQaZbEuk+CpaTxelhuch5O518pk9FACXN1k1nqMXspvId
-         nIW+zX+voj5mKCQ2cuyxP5wJZbzMooBVbTjrCAaSobXfhGorGmWM9UG97wpWF2ilEQrl
-         WyzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663047; x=1797267847;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WX9iKjMXdYsfMvQCCZxlwstAYdN49FXMBZP/WmTQzZc=;
-        b=VquGTBrkrFCD/pTtrNpWfZNUkaREZ6TwwAEQ6i9WxHJ4UL91RrrD9/0TQ22cqraJ1P
-         +s47Od5S84h9dGzUdPNxEpPny4VBAVXC/ZKQ89za7+As6wgN2vLFHUBQL8e3r1o29fwh
-         0PzgEmGR+5uCJD2dlA0cLw840DNYtiGHmJryz9KkLX1Of+S7wESipvAiymfn+AhXsBI1
-         /9A5oim9g24JQk1J93JXEokfxOhDCE2xpY+Eicd07uuKcjKloahLWeNZCfVy2Wg5eIbl
-         9KjwQ+TI1gFQJr47wHzdCZ+CWAz4RH40NL70HPVAlzDvCD1MK2nTn/yYEHo6VyYJzTT5
-         OtLw==
-X-Forwarded-Encrypted: i=1; AL+hErF47qrwSmmH/hP1h9ilLcoFH3j306vRofrZTk7PONld5SB1iQjfvq3efzaWl3Iv6x3bzigNkX2DdVEXEsU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+w3aJLOccPV8eOTGB9IuQzBFonHnNsjlYEoHilybOUFVsRTZ+7
-	y3WKGdIh7anOG8GyMzWO8fZxGe8Q7hkx4/YBB8TfjwrxLrslJwCt6vGO
-X-Gm-Gg: AZFdTZf6P086727b5Eyaw5ur8uZraYOs+Ez7pqx1RIviUTbces615Qqqh/YiW5WEz/i
-	Et3f823w28tf/TtZpYN6ubAWpbxTRdTkBb6QJa+8lsc6vpwmTZLaEmEqkAH+CwvaSQx0Q/TyvvP
-	NEbEIeJugJIinfC50OSWSoq/dk1pV+e09GgH9I8vRFg6NHhUbutd6syPTo8ZNBpmGduLvjSY7I7
-	lpnIWIqc1jdSe5viG305rjxZ5ix2WM9ordTYChiIsekMWYFdUSKpDrQic24OO7ue4OYbKEmcDD1
-	ft/yMRYtEYe+f3YIfgeCbWocqJPo0j8zO/zcmXe/5tEQRW6FaW/RZRun+TqlrlO/s0fO4Tw6w2r
-	iv3Lo9zVAkyPYaAsGdKi8w2Lca30ZYreNPGYTbMQVoaVN8E/IgAenLBrNKofWHbdxprxtRd5lzZ
-	h1o80x4+8EIEL0Lz0t7zjOFAvJzrmwHF8VryIuC9rVAHLmf2D7efDkIu3sdtsoZyuiYS2bLDCjL
-	CQEUiPPjPfCI2JL2x0/i5TssJ0KVbfzdNWIdR3Gs/ADsmSzjrgueQlZt4NnsxRq/J3n4BXDecRJ
-	EFNBUaPJ/OdfQPUYQRMApdBvOT456nchZJmcD5AU7vMwucBBuSUxKnn1lqdzSqpLT0e4oqv/mVY
-	=
-X-Received: by 2002:a05:7300:d084:b0:369:21a:dcca with SMTP id 5a478bee46e88-387520dbfe2mr10832853eec.10.1796663047014;
-        Mon, 07 Dec 2026 09:04:07 -0800 (PST)
-Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm66347611eec.7.2026.12.07.09.04.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:04:06 -0800 (PST)
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Harry Yoo <harry@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Hao Li <hao.li@linux.dev>,
-	"Jose A . Perez de Azpillaga" <azpijr@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	Michal Hocko <mhocko@suse.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: [PATCH v2 4/4] lib/tests/slub_kunit: add a test case for kvrealloc()
-Date: Tue,  8 Dec 2026 02:03:05 +0900
-Message-ID: <20261207170310.2766044-5-ekffu200098@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207170310.2766044-1-ekffu200098@gmail.com>
-References: <20261207170310.2766044-1-ekffu200098@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796663072; x=1828199072;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
+  b=Tr/LTw7fqd82q3c8RkqhEUfoW5S8NY4GvZBSkQSADUjvsS3QziE/b26u
+   YS23qO80IIwpXkNAHypFRDmGlOsaOlvNdZbfN9lvx+qKK5hCxf/mBthsn
+   OHm/XJcWC+0rVWieFW9KO+8/brdxc5JkqJBxPdX2hkJXkEVSYQS/iAHJo
+   j4P4JZXa1dp6x3JHslk79NIN9uo9ibmmyVaxDilSSLNa7P19gOEPzz2aG
+   M+SyCjKwEvs2kryQaKfQ4E6KdiQV4V6O0FFS6++uxwJpUC00067X7C86a
+   5FCaGkfN34Iz3tywFp9M0KZxBYXwFIHozdm2HsLU7vTrFBMM/zm1XCVpO
+   w==;
+X-CSE-ConnectionGUID: 63IHNrd9SzuJapXsgz3yFw==
+X-CSE-MsgGUID: xmbp3Wq0SQCmvPV2Oh/dvw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5587225"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5587225"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:30 -0800
+X-CSE-ConnectionGUID: NfqFSi6kTQC/tRPKcqbcGQ==
+X-CSE-MsgGUID: MVyeJrdgR1ChdIW+ElPIHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14855967"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:17 -0800
+Date: Mon, 7 Dec 2026 19:04:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
+ registration
+Message-ID: <axbnD3-T2KRrQ0m6@ashevche-desk.local>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,61 +128,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Add a test case that kvrealloc() zeroes the bytes beyond the requested
-size when it falls back to kvmalloc() with __GFP_ZERO.
+On Mon, Dec 07, 2026 at 05:40:50PM +0100, Konrad Dybcio wrote:
+> 
+> Clock registration functions allow the clocks to be associated with
+> their provider, e.g. to track their runtime PM state. Pass the nearby
+> struct device ptr to enable that.
 
-Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
----
- lib/tests/slub_kunit.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+lpss->dev is physical device, so this looks correct to me.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
-index 40427f7edf4c..acbb53e1255b 100644
---- a/lib/tests/slub_kunit.c
-+++ b/lib/tests/slub_kunit.c
-@@ -324,6 +324,32 @@ static void test_krealloc_redzone_zeroing(struct kunit *test)
- 	kmem_cache_destroy(s);
- }
- 
-+static void test_kvrealloc_zeroing(struct kunit *test)
-+{
-+	struct kmem_cache *s = test_kmem_cache_create("TestSlub_kvrealloc", 64,
-+				SLAB_KMALLOC|SLAB_STORE_USER);
-+	void *pin;
-+	u8 *p;
-+	int i;
-+
-+	migrate_disable();
-+	pin = kmem_cache_alloc(s, GFP_KERNEL);
-+	p = alloc_hooks(__kmalloc_cache_noprof(s, GFP_KERNEL, 64));
-+	memset(p, 0xff, 64);
-+	kfree(p);
-+
-+	p = alloc_hooks(__kmalloc_cache_noprof(s, GFP_KERNEL | __GFP_ZERO, 48));
-+	migrate_enable();
-+
-+	p = kvrealloc(p, KMALLOC_MAX_SIZE + 1, GFP_KERNEL | __GFP_ZERO);
-+	for (i = 48; i < 64; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], 0);
-+
-+	kvfree(p);
-+	kmem_cache_free(s, pin);
-+	kmem_cache_destroy(s);
-+}
-+
- #if defined(CONFIG_PERF_EVENTS) || (defined(CONFIG_KPROBES) && defined(CONFIG_SMP))
- #define NR_ITERATIONS 1000
- #define NR_OBJECTS 1000
-@@ -517,6 +543,7 @@ static struct kunit_case test_cases[] = {
- 	KUNIT_CASE(test_kfree_rcu_wq_destroy),
- 	KUNIT_CASE(test_leak_destroy),
- 	KUNIT_CASE(test_krealloc_redzone_zeroing),
-+	KUNIT_CASE(test_kvrealloc_zeroing),
- #ifdef CONFIG_PERF_EVENTS
- 	KUNIT_CASE_SLOW(test_kmalloc_nolock_and_friends_perf),
- #endif
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
