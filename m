@@ -1,67 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660105;
-	b=yOgv6hH3DQ6eVFAC7YPiOEfXX1YBDRg/1C02uduUwLaN6Y3rumht4vmFz5IuP76O6b1g
-	 A7dkJLdTZUskIsTOzGVuqWv0wbmRthN1GMOidum8EB1NZTwxM39Hxtk4l6OwB1A07ljE8
-	 IihhWz46eeo/vmkleSCaAvw31s5CbLQIfyg4SidYA0M2A93pIquMGiTWzoFlk3sL2diMD
-	 +mdqDGUN8Jf8glLttw4pjkat9IoPJIWxlNyeDvxYYrFOYWo8HZ3rRqPuwb+IzjIShxV+d
-	 U6clvZNl/pd87ugXDLMpatOyQr1xCfegKdgKMW0vMEiJEunHY8LiWmXON6FxmL59Caw==
+	t=1796660107;
+	b=oDtUf//2ZQOzOvM4Bsx65GaY+ae9GlueEBXpQdzR6SmuWGBRj1mFBPKrNniqz8mOixrC
+	 1UxpaNibrskKc+RXNhyW3ZF8nRYWwfmYblnNXJRqdIcn8P/MOnVb7/+ppGIQL88zcGXYL
+	 JBXJXTirgiHgy7NJiX0IDpeoLGdYo5KdadbNwS8IsXo6Ahrq99EXWKnwZFtAEQDoYC7Hc
+	 wobRI05/cmVsrwA+YaD2vRfoTwFw8PSLM3XVUclXhbVdxexCPRyYlVuMbY/3/jEXLrSDR
+	 S1rRyrzroKgpf8b2jgMgdUZWGGEOOBrS4YSg4decfFIyqs8AnQAUDPRY4+gTSsUdI5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660107;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UEyT5RcmB9HIUt6MaQfrlDkMWfIfrzM27wG6HeidBl0=;
-	b=jg2wDsA1DWosjoF2mk0TcfGVVMSIGMIBSHOShdLicWPSY4rBYXU43wmm12bKwUwtsVbF
-	 R0YK/DNBOo5LhwByZDiZX9cL3OESTHPHBmr1Y352u45kuJrtcBCdZuKbFlvniH37JFlD7
-	 5GkCZjIFL8RbBsWMOVw+G6CLISJ9Z01rnsbX3QZhqTYqCGrqx5sxNKv9cHFULQH6VbcwN
-	 ZqqrpBez7Qj9EdD6bCbLluPmlKiLoNvtJ1BoMIT/+bLNBftUkzTzP1E/j5vdtKjkj9L3t
-	 lfC4q5aQp/ZbxDwqZoiJFuSVRVCGv0WVJYd0SDlDMgSL25NemvxheaFS+HrrIZQ5BJg==
+	bh=AGWdt3nuqCIVBxgVlxJ4oDTWLc3FRMKffY+aoK0wuDU=;
+	b=OaUq/0bFuhGU1txazHI4bDNdoG8N5LsnGGJV0Jpld0zQ70yDBMHWolcWTB65ur8EU0G5
+	 5c+vR/kuqVIuOg1yndQ3KrL4U3hZnddK5d2rHPMBH+1efqHfF6V5wae/NTgpfNbaSU2gI
+	 C71o6ZkeXXwhE2syUXDr1sYJKawpNUopyXD9JGCfbmsd1jH4b2k1bpKFojy4qw688L2IE
+	 R6TZHfaGm+CRS+Ojn/SzifpAGvOc6fBH+mr09DHYhSLAhypjdfhes8ZSj7Yjh2Wm8Pz5D
+	 W9CiuZFKi6wv6bxTS+G4VBA1/A27bnbf5qAVLwaTKBUz9vo+/x8ec3GxVawnWc7Shnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dxcf00tG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAGgNTE7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22FE606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2095606A337;
+	Mon,  7 Dec 2026 16:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dxcf00tG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E434B1F00A07;
-	Mon,  7 Dec 2026 16:15:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAGgNTE7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3FF41F00936;
+	Mon,  7 Dec 2026 16:15:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660104;
-	bh=UEyT5RcmB9HIUt6MaQfrlDkMWfIfrzM27wG6HeidBl0=;
+	s=k20260515; t=1796660107;
+	bh=AGWdt3nuqCIVBxgVlxJ4oDTWLc3FRMKffY+aoK0wuDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dxcf00tGy8SDJq682m13qKrb458+HvBLk7pBZF/odQEJofgRKKgDm4WBSOd83S23G
-	 +3rYzDVCM8caMv7cidpFz8h2WiUiYt4oqsp21ipO7RNtHZYsJevkQ6eCdMlXW3w6B+
-	 8NiLMq1DAd1kUGx5m8XcXYI3X0NgCLWvpWJPYbNlvNLfA45UF/hCRXiwTueFkmjvqC
-	 PUEYGPQR2jaOMpelvViXdZmTMBokkypRM/dklvi+mSwuW7E59MbUJQNm3s2wuJWVYn
-	 BTg+wGSpadwwIfQUhdGz5+9E9UaGzneIClpfDdgnm2o9kgiPPlV5A/TIyz8YfaMc3p
-	 Qr3CsdIXG5QoQ==
+	b=YAGgNTE7/XRQ0tgXldPg2FTaqiGMESz1iNG+tueNb/bu+Ecg0wCRoAfBILAKsgkAX
+	 rvOOxG7yueh43dW86KhagMzLBLJh3DVfiiysBBl/wf5kG7JyWVRkXsLhhYezURupuE
+	 DelriyJnuz+GQX/Ohj/S2/FSDRRyI0kgtAjLxwXxlYMvILL5wWK59WN75NIs3wW1rv
+	 1DNGtjO482iva/CbYRSM0dq9MobBrj44gIy4sxg+Zm3YwGuywIc1/KhaLOCInEhRnq
+	 2U2BU6YPfvobozNwUBwIm6sFN3B4dz0X5oL0z7Wks66TyQrVhyVTeR5fxNZvxuNwh9
+	 /nfT81kjBl8bQ==
 From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
 Cc: kernel-team@meta.com,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Breno Leitao <leitao@debian.org>,
 	Hao Li <hao.li@linux.dev>,
+	Kees Cook <kees@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Chris Down <chris@chrisdown.name>,
+	Koichiro Den <koichiro.den@gmail.com>,
 	Christoph Lameter <cl@gentwo.org>,
 	David Rientjes <rientjes@google.com>,
 	Roman Gushchin <roman.gushchin@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+527fed49e5b988882c9a@syzkaller.appspotmail.com,
-	syzbot+4d078516add5f4f12cea@syzkaller.appspotmail.com
-Subject: Re: [PATCH v2] mm/slub: don't let kmemleak report rcu sheaves
-Date: Mon,  7 Dec 2026 16:14:58 +0000
-Message-ID: <179666007834.2350166.56771120146200553.b4-ty@b4>
+	sashiko-bot@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm, slab: guarantee kmalloc alignment for kmem_buckets_alloc()
+Date: Mon,  7 Dec 2026 16:14:59 +0000
+Message-ID: <179666007836.2350166.17512974612604935081.b4-ty@b4>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261123152313.359601-1-ngocthang2710.1999@gmail.com>
-References: <20261123152313.359601-1-ngocthang2710.1999@gmail.com>
+In-Reply-To: <20261204-buckets-align-fix-v1-1-1526f39fde03@kernel.org>
+References: <20261204-buckets-align-fix-v1-1-1526f39fde03@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,26 +73,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Mon, 23 Nov 2026 22:23:13 +0700, Nguyen Ngoc Thang wrote:
-> kmemleak reports sheaves as leaked:
+On Fri, 04 Dec 2026 18:17:19 +0100, Vlastimil Babka (SUSE) wrote:
+> Sashiko report for my patch suggested that it broke
+> __assume_kmalloc_alignment for kmem_buckets_alloc_node_track_caller().
+> However it seems to me that's already the case for kmem_buckets_alloc()
+> which does have this annotation but indeed the buckets are created with
+> no special alignment.
 > 
->   unreferenced object 0xffff8881009d4e00 (size 512):
->     hex dump (first 32 bytes):
->       b0 7e 81 2d 81 88 ff ff 60 bd b3 81 ff ff ff ff
->       00 12 04 00 81 88 ff ff 3c 00 00 00 00 00 00 00
->     backtrace:
->       __alloc_empty_sheaf mm/slub.c:2854 [inline]
->       alloc_empty_sheaf mm/slub.c:2874 [inline]
->       __pcs_replace_full_main+0xf7/0x330 mm/slub.c:6094
->       free_to_pcs mm/slub.c:6147 [inline]
->       kfree+0x353/0x390 mm/slub.c:6923
+> Since kmem_buckets work like a private kmalloc() array of caches, it
+> makes sense that they provide the same alignment guarantees, which
+> actually goes beyond ARCH_KMALLOC_MINALIGN guaranteed by
+> __assume_kmalloc_alignment.
 > 
 > [...]
 
 Applied to mm/slab.git slab/for-next, thanks!
 
-[1/1] mm/slub: don't let kmemleak report rcu sheaves
-      commit: 9d776af4833ace38e43e120ab077db8895493fc4
+[1/1] mm, slab: guarantee kmalloc alignment for kmem_buckets_alloc()
+      commit: 36530e70a1fa3ef9858220d921e125e01b657788
 
 -- 
 Cheers,
