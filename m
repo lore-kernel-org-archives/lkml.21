@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621323;
-	b=tduVCvXYpSeIcMUzeVtohh+5ZjQE9smLCKzd5e7gw/xBXyzPZ53RhSCDQaHklO6SN0u3
-	 3DqUkyfbS7UqWfacVJFjlTKD2LomBtZyRnS4ev6IP57eluPJ4aIoMDI7tGVdXZZQ6Rt++
-	 WEdrSJn3bCmzAzIoumdGdWO75xnLePFHIS7yhVBJt8cFkLA3mBI8DCQ4caXvoXXNgWc8P
-	 oqXXIzU78Y/Gg4/af0wRZmj9fYsRhNPldu6/Ol1ltggD08vcvm6iI+O8bZE9zXpR6bMdu
-	 q25p70c6vaShgVTiQPXEGeTGpApdsZmnLdT8tVbQPTyykMr6mtcfieZlrZVxoU36Z0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621323;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	b=vDw4K5hYz7MVR0JgsOvfu023knQtrRqKpxJPAz6I15OHx7KwikWwqVAYJSbgOPQyeaHr
-	 iyVKtM3TxVB/XDeHCFbKQfQEM51M9qXXVHmi9IbxZNtilg9KFOKvvh51J7LT2A6Fjw0fg
-	 Grs+0JWnBAyiMpnAueY33T1Z01hTMqHjutPf0W9kaAKBKWWDWK05mQdHXmwZqvwVH7Zfb
-	 1puf9eXpER5i1k/QiE8GrgHLkBeWaDvzBcRQ4e6Xk1vI1Q0xpR9NWtj2Q6NnjDjiV7oyK
-	 VRHVhe2OVzuMhuW25/ZfVVsbj+CyCq+Y9j3bYQBP9HL+lZX/o5QBWau6X+4/lvIroLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gti6E/ge";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.71
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796621378;
+	b=0eWW+2OVCMh9QpDKmRqc0TTcS1tcHUMWNiYv9MJvksr90OmP0Pd1vYtMajZ3RS4dVMsw
+	 3hTWkv+o+pFh0n1ozO57/oQH8ZcIwP/CveSV88lXnYMAzkBhJWDjBafwhG4qjt/WTTvTi
+	 Mjbwx5EUgXH5bkgYV01D6g0+pUK10IPlxgWaOePPZMGI7vscNgK5YeCQAVbfRg7qG3ulP
+	 qhCIJOZo0hNkldjS2M9i9tYKoiAoWLdMTUvThHTXlnUGmlHDee67T8z76ui9H8xFlZ0en
+	 iQnjPVbX+9o5C1sC9/2VjK0whwmf6byHHcW6Tq1JUx/f70yG0p/VOrcRS0y6AIu+UsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621378;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=i0RVpk0YU8HV3rBX6ad79DiKYv3fo8BescszhWCxpZs=;
+	b=rWtHMfxtR4HNHMiQEDEHDpGJkwutb3lpCerphLJYOl/ikwzFZv5SxJCFxAsiEZvkgBDg
+	 rGKpdcsE9bsIQoZKSGC5iJKbDxCDC2pw2qqXnG9ZXpD6Iz8MhmewmNG6UlKeafa1paaIZ
+	 3GoiZSTJqQuhBh5S8y4CMabFF0dl2URWVvPfdl+daboyhxHpM4nC1/iKmvYHgTdykxUKJ
+	 yL4uA1d5G+okn3dRwJaKD5652i1kqjWUbbMY3QaEoGiLMeeBYtoeOuU7pDQMNPQGODxbj
+	 BCFoBsIt+K1VLmCZXmBoloR+jmntgq+HuVilpAufs/vuBwCv+hZNkZNM/Uv/h5oR+Yg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lrpzoYyp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.71
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013071.outbound.protection.outlook.com [40.93.196.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C16A606A31D;
-	Mon,  7 Dec 2026 05:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A035606A33F;
+	Mon,  7 Dec 2026 05:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A035606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gti6E/ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9731F0093B;
-	Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621323;
-	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gti6E/ge2X1yAfhpbNe+2mA0vUJ5J6chgt03YPUN5eEY5q+4mY91M/KPefEWx7xQC
-	 ZiP+PNQU1V1KB7/q+30onLgisOhlrzeuBGwt7bcRuV3iHbB0H/VjZofNK22cv9tTaf
-	 6nMwprX5J4WpvNvZihW0ABp0v+1jFipb4nlLURiAbdY7vNLAiqZ+eZuSsRqCKDukZ3
-	 DqQtbxU2dMuHzFN6+se5ylX4ufrB6TSyQRq6eU0GMhanR8eXB17dbc5F1p0czhHn/u
-	 EPZDIdhqLafqqSzVy7/4NYM58bXZLgeVFCoMOWnZMVm+fbFRPpxFe+GxeHHuAnlQwh
-	 j6suSeLeXMIzQ==
-Content-Type: multipart/mixed; boundary="===============2141725060935679485=="
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=lrpzoYyp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JqQpKkMUpnlwiRqckA5MMRNpYT84C7g9wJQupTOqu5JA2kBCPBSYpJ7WVqwLXc0bjuNFLBe2IftRJ/7z2jLzqYlPxNCC27ZxexzdV0sOhzjphvKjv5g6iyysprVZOH8eKU9QyZDrGhE++QJn6ravB6GIastdFvn5dY6zdADYeTolza9wGuqN1YjQW7G/bXEEnwR8xJ4/FCcI5WXhaVEATc6hLv/DzXApO3GM86ogVEwkjv4dGGyzN8zjj90IiV3e7RMNv4YKvk024yX08Mvr3szIk7zVpeop1rvV4E7hgnmAc2vjghj1IbB7DbT2p/byYIM6pnm6SUJlf/FloPDQVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=i0RVpk0YU8HV3rBX6ad79DiKYv3fo8BescszhWCxpZs=;
+ b=jJuJrw7j7XiL8MGKOU9970AVAIPHikmtWokfyDSmSAAD0i9HyHYjGGMP9kR2RLR9U3X4M21k2J2QvmOuap4AmfT1s608aAmhViqMjs5z37ALBvdvj+ETGnZv/WpTVEMi2haj2g9jjRmJv0+V0yQighraKnbigIJ76dzMvGnWCm3zhghWgj20YRXzp38odxomTnRuEXXX0Kksxb/X01dwnW1g2VKt8u58RAQ4IDNXHPT8s/uqnxCL0XCzS7OTtC31pi9OaHwEn4+sTLFRDMtoy7cBxm1lzCkdEkL9AnpsAIN81ae3Agsy3AlUKYhrP0iiuklxCft7KMLPI7UiOkfAtg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=i0RVpk0YU8HV3rBX6ad79DiKYv3fo8BescszhWCxpZs=;
+ b=lrpzoYypKBs6xWwOkUKwhbVIs3pNZ42xp2Aq29SDxEfAIleIiwSGWY5vM37cwoEDF/T3gVErjCYPfNJNw1MsT/X3/m6sqKLkRDHD1fkWahkvPk9ffyHwPEgWyG04GSHjVx0hehp5UkG7j2//crn0cw+WaV2jjNlljM91tSteg9ZQk7S4PZd6pDneWRVKlgj/hvWHPzoEBwzm6anw5ZmzSy/rqIw/xllCVazu5YSpSsDWTAbEYr42WcJCVpgXtAUkwO4OLAnj74xok7XHkkogLy2BPshka1Ltx/NgXlpuMMeMhRGb0+RqoSXb3fDlliKjW4FVuaZqe1V9fzKU+p14Dg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ DS2PR12MB9637.namprd12.prod.outlook.com (2603:10b6:8:27b::15) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.13; Mon, 7 Dec 2026 05:29:30 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 05:29:30 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 14:29:26 +0900
+Message-Id: <DNE94DDQMTCC.AN7CTITP65WM@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 5/5] gpu: nova-core: gsp: boot: ignore events that are
+ not load-and-execute
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Benno Lossin"
+ <lossin@kernel.org>, "Gary Guo" <gary@garyguo.net>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
+ <20261204-r000-followups-v1-5-17164ae87e31@nvidia.com>
+In-Reply-To: <20261204-r000-followups-v1-5-17164ae87e31@nvidia.com>
+X-ClientProxiedBy: TY4P286CA0078.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:36d::19) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,79 +105,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c1d63fa94ef4dce1fd56e8d0dacd860b023aded5c04292b4c98556d77e4ca515@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
-References: <20261207044042.3902629-6-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DS2PR12MB9637:EE_
+X-MS-Office365-Filtering-Correlation-Id: 55ae87cd-8c38-4ed1-1054-08df54231140
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|10070799003|23010399003|10067099003|56012099006|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|22082099003|18002099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	lqi2bHnPWFvMTFk++vPfh86scTSeEbaHvYIZeYnkKNXJtcL1zCcwwTb6NeW/1gcULadtSwUUYxagI/NdZMt8zo+4rHkVBGTmOmUjq/tUzkUKZfGL2Wm0qeXmyorlY0d5ampxoeoloSwE+zYTjEoYhcOWNXQ9NAYXChNTfBXoa94hgmRIOt2WjHre2ELyNb1ERFsG4lfxpk8J/7VhhZIn/9O6EpBcilkrgZ/2db8ZrtX1AFWSXTD1shRt00Upo3QlZEDhDtqSVpT7vl+gmOh6ad6f2LUj9MD34hs60bOVk4d2V8+3YRGQy8kCikjMZ5fJPGeSfaTp9nro7kg8HXVORUESOO03oIlJbPFET+y6fwOixRrdzbTEHrxlcyIQau25ZKvr9QkMG3fiv0QDjoG0S0f0HPUugm27Ooduc7nkxIKP20HOpCE0ZE1aCwvdW9qTGWoTvr8xQCoSLSHecQ6GkvwHM/PnragHm76tBQIRmIFP6qaqkFYUvVXIyOlfdhwPLrAoPKKbcrLXXs8pk0+eDUyPEIljO7HFNriDh7faYwQzKoBQFH9cuka4lPYzno+PIqD7hdrUJkmWeUL4hC92fVuOd77WZ21emFhuP4LmhzdG5a7ZmkbOPHI9RZ8ZlmmRoK1TLk28Xisay2jXU2TJ/skWc7abBlCE7xAx/MaDuVU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(10070799003)(23010399003)(10067099003)(56012099006)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z2lYcVZTWjBxT2hUUjdxVSsybUtWUDRwSGoxNS9vQ3QrTDRIaEsva0VDbnNa?=
+ =?utf-8?B?Y0E0bnlmdldoVGtsU3J4QkJ1ZFJhcVNDYU0vbEcwaDFmMFlRc0NhN05udHZV?=
+ =?utf-8?B?eUxJTitSRE9ZUTNRR2sxa3dsdVFBRHdVSHZVSzl3aHhRTndUWiswemd3OTh2?=
+ =?utf-8?B?YmJXR2ZxeWRuSGp5Y2QydnB1dWs1dDZ2cm9VVXg4L2hQRlFHZU1EaUkxK1Nl?=
+ =?utf-8?B?WE8va1JzbVgzaHI5V0NzMUhmemwyZDdvaStnS1kwVHVSMVgvMjVSMnVmK2RO?=
+ =?utf-8?B?ZW4za1Z6WC9lbDBDaXBELytGN29hSmZabklMdTBmMTZFNVdlZDJnV2pkN2ZG?=
+ =?utf-8?B?aldQWG4ydDUrRWlvYlhmYlkxQTBlZ0lUTnFQUkg5MHk1d0pTY3UrRHBmNHBo?=
+ =?utf-8?B?cWt3Nlg3NWdtY1NoZWVnK3JGRkoxUlRUQTNDYndtZEVDd2cvOUk5UWxyMzk2?=
+ =?utf-8?B?emZwNTM0c0hxbm1FZVhwazlUSFhIY0JjZml3b3pzbGx2aHcwSW82b3ZyTEJJ?=
+ =?utf-8?B?QmllQUphVlk2SWRUR3UwUnJ5MzNtcVRlaUNyQXdsTzcwcWN5QkppOXlwN2E5?=
+ =?utf-8?B?aTdpM0FHZitoZFNHeUtJV01UeTlLdUgyQml6QVVZeXJwTW1oL2t3dDhBdm9r?=
+ =?utf-8?B?ajc1dk05YVNkaE9Ha3dRZGpHWFJjWDVTNlF1SGJBbkl0SlU4cVlXckx5eUxu?=
+ =?utf-8?B?TEVZNDJHUnY5YVo1aldqQzViUHVFY1l6bUo5aEx3WkM4WUZwZWp0WWcxVThI?=
+ =?utf-8?B?Z1E0Wi8vdWZOdGp4eG0wQUhZbjQyNU5VMi9PZlJjREdDWFFwa2huWHU2QnBz?=
+ =?utf-8?B?cW0ybitzRVk0L2ZQbncxUnZMQzZEZGZxdFZEU2VlVlB1SUI5eVUzS1BJSFVv?=
+ =?utf-8?B?YTFNY2ZrNTgrUUUwMzYreDFkZ1JibTU2RE1McFdpTlRzYUIyWGFCVTVlNWN1?=
+ =?utf-8?B?dWFUWk1mbjU4aWZIVmk1K2pkUzdqWlNSVHlzTWZhOFA1aXNOaEo5MytKVEh5?=
+ =?utf-8?B?YUl3ckxMYktiZkhkWW9rc1FmWWhNMjJHbWRLZTY4Mmg4cnlUWjRnZldqTmta?=
+ =?utf-8?B?T0NsT0Z0SFkyVDV5TTRLU1RxOVFyV1VpeU9RRERtREdzS0FzU3kwM0tSbEx1?=
+ =?utf-8?B?L2hHU0twM2IvUGJDWG5KdUd6YUpRT2lSQU84N3RVM29LMGQzcWNGZ1NIWlBN?=
+ =?utf-8?B?UmFucWx4Y2VuQnJIYnR6SThoaGxPdUdSWnpFUUxoTCtyMFpES3ZHaC9mRFVY?=
+ =?utf-8?B?RVdyaHFLTGcyL3JhbEpuSDNoNGMxL3Y2eU1iUUtvOGhiT1plRHVJeEJ6UW4r?=
+ =?utf-8?B?RzNQcmhLNmxJY2dMdGREZU5jQ3NyRUVJck4rMjk5cCtKRVd4UWdKRFJVYkNE?=
+ =?utf-8?B?UlZvaU9EamNjTzNjcXArS1Q4ZlU2NE5OblBoZDdlazRHR2NrbVdxdkxNcDhH?=
+ =?utf-8?B?R0VZM3d5R2U5OTNDbk1ydFZoR2kvMm9KRUhlcy9VbXFzMHBvQUVWN1NBenVC?=
+ =?utf-8?B?L0djVXVGalRZMlhMT3laRXkzVHRYKzNaMGEzcVpJS1hvNS9vUmhnNGxDUURD?=
+ =?utf-8?B?L1l1aC9icmJoUUdadFZycVlNNXlqSjRLeDgyTzBMVjlTL3dDZHVWcUFRd25S?=
+ =?utf-8?B?SUxreCs0c3hNY3BSQjVLbmJCdFBLTHh3ZC92Vk1BcFpRcU8zYlpGRkJ6b1Jz?=
+ =?utf-8?B?Ujd6MDFvOURDdkJ3bG1RaUhkaXJiZDh0d2QrS0laNXN1dWx0Q0VNeGh4RWJB?=
+ =?utf-8?B?TDNoZDJKZGdxdEZybzh0MHI3TnF0ZWxXSmRMOW50dk95MVFUWUpsM3RmQldV?=
+ =?utf-8?B?UmJJdXI5MDkxRHhMR0NrMjhYODl1ZzFTYzF6VEROQnVwSXllYmIwSkk1ZG5q?=
+ =?utf-8?B?eG11UTBSOUdqSmt5NUpnWG9iY2dLb3hIMXVWNGhSUXdvZGp1UTNmVzJtQ0dL?=
+ =?utf-8?B?aFpzOGFLcFVObmZOY1QvTmF6OWdGaHRad0FVMGRrVGFIcnFBNk5rbXJpTmV3?=
+ =?utf-8?B?b1RHQ2ZjT3BqQ3FvZFZKd2t4bXZLVW1DTDNYMmxlN3Jtc1F3ekNyMmhtNC9k?=
+ =?utf-8?B?Q0ZkSjRnV25ZOGxKdnd2VElGMlNPNkQrcDJXT2RnNmNHYjZGQzBWU0JmaG1O?=
+ =?utf-8?B?RnRLMDNsMjdOOC9jak9hQTJXUVVOL2hQbHZWQ3RGUFZ4d1NaRGlBUHpnYzFl?=
+ =?utf-8?B?VlYzUm11L2VJTk9OeUhDNGt5WmFYV0pTR0l3VUVkWktVMU1qMEs0TzhBeVlG?=
+ =?utf-8?B?K1dXOWRPS3dFZC9NeFRhbHVTOXlReHMxRmVhMGJiaWRrV2Nkb3JlSXBTT0sw?=
+ =?utf-8?B?T29RRVg2TDQ5cDRZN0tDQ1Z2UVVhKzRjR2lzV0R2R1VPN0hTNGQyT1o0cDNP?=
+ =?utf-8?Q?WFcqys+C6VY/83qfLqMEwLNoQ1oh/gU69kq+8YfpRB3Lc?=
+X-MS-Exchange-AntiSpam-MessageData-1: teWRk9Itg10J8w==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 55ae87cd-8c38-4ed1-1054-08df54231140
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:29:30.2147
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SqGwOJIprbpaRvnbhlCPAdaCfhWQYwDnlt/W4zjhR/5PePuxvr5KQcQEfF8CJzH25I7IKJglIMenBGAEB8fb/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9637
 
---===============2141725060935679485==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
+> Every GMC event received while waiting for the GSP_INIT reply currently
+> goes to the load-and-execute dispatcher, which rejects anything else
+> with EINVAL. An unrelated event thus fails the boot, where OpenRM
+> carries on.
+>
+> Rename the dispatcher to try_handle_load_exec_event() and return None on
+> unrelated events so boot() logs and ignores them instead. A failing
+> load-and-execute handler remains fatal, as it leaves the GSP halted.
+>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp/boot.rs      |  6 +++++-
+>  drivers/gpu/nova-core/gsp/cmdq/gmc.rs  |  2 +-
+>  drivers/gpu/nova-core/gsp/load_exec.rs | 20 +++++++++-----------
+>  3 files changed, 15 insertions(+), 13 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
+p/boot.rs
+> index 763dbe1f8fdb..1f5a6682b768 100644
+> --- a/drivers/gpu/nova-core/gsp/boot.rs
+> +++ b/drivers/gpu/nova-core/gsp/boot.rs
+> @@ -92,7 +92,11 @@ pub(crate) fn boot(
+>          let static_info =3D self
+>              .cmdq
+>              .send_gmc_command(GspInit::new(pdev, chipset, ctx.vgpu.state=
+())?, |event| {
+> -                ctx.handle_load_exec_event(libos_dma_address, bootloader=
+_app_version, event)
+> +                ctx.try_handle_load_exec_event(libos_dma_address, bootlo=
+ader_app_version, event)
+> +                    .unwrap_or_else(|| {
+> +                        event.log(dev);
+> +                        Ok(())
+> +                    })
 
-> mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-
-TL;DR: The "root can be installed only once" claim for MOVE_MOUNT_T_MNTNS "/"
-may not hold: a task in the namespace can umount the root with MNT_DETACH,
-letting a second root be installed. Fix the docs or add real one-shot state?
-
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-
-[ ... ]
-
-> +/**
-> + * move_mount_mntns - move a mount tree into a target mount namespace
-[ ... ]
-> + * Attach a detached anonymous mount tree to the mount namespace referred to
-> + * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
-> + * on top of the nullfs root of an empty mount namespace, which can happen only
-> + * once. Otherwise @to_pathname must be relative and is resolved beneath the
-> + * live root of the target mount namespace.
-
-The kernel-doc says installing "/" "can happen only once", and the commit
-message says the root is attached "at most once".  Is that enforced?
-
-The only check is in do_move_mount():
-
->  		if (flags & MNT_TREE_MNTNS_INIT) {
->  			if (mp.parent != target_mnt_ns->root)
->  				return -EBUSY;
-
-This only tests whether the nullfs root is covered right now.  Nothing
-records that a root was installed before, and nothing prevents the installed
-root from being removed.
-
-Consider this sequence.  A manager installs tree R on an empty namespace T
-with move_mount(..., T_fd, "/", MOVE_MOUNT_T_MNTNS).  When the source user
-namespace is inside T's owning user namespace, attach_recursive_mnt() leaves
-R unlocked, since child_user_ns == user_ns and cross_child_src is false.
-
-A task in T with CAP_SYS_ADMIN over T->user_ns can then call
-umount2("/", MNT_DETACH).  can_umount() and do_umount() accept this:
-check_mnt() passes, MNT_LOCKED is not set, mnt_has_parent(R) is true because
-the parent is nullfs, and MNT_DETACH skips the do_umount_root() special case.
-
-The nullfs root of T is now uncovered, so a second MOVE_MOUNT_T_MNTNS "/"
-call passes the mp.parent == target_mnt_ns->root test and installs another
-root.
-
-Should the comment and the commit message say that the root can be installed
-only while nothing covers the nullfs root?  Otherwise, does the code need
-real one-shot state?  The follow-up commit 1042982e4602 ("mount: Support
-MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS") keeps the same wording, so the
-series does not address this.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============2141725060935679485==--
+What if we just call event.log() in `await_gmc_reply` before calling
+`on_event`? Then we don't need to handle this here, we don't need to
+widen visibility of `log` and we don't need to make
+`handle_load_exec_event` return Option (just have it return Ok(()) for
+unrelated events). Because `log` only logs for weird/error states like
+unmatched response / unknown id. If we can maintain the invariant that
+it's ok to call `log` on correct messages and that it won't print
+anything in that case, then I think it's simpler this way.
