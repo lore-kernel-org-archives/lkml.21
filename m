@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620637;
-	b=CFPivepDM7PNyOcITnuPpiwVsA6YXdtuf7Y5xyz5R99n8j0Pz0J47TfVwHm6RJU3QYeC
-	 u5X3GzHD+oxm7NVrPRG+WzUcu/mAKuze99Fd51foe747DAqSv6tftEEGqY2g2AkpJnWXq
-	 PPiBgl2ZVUJV7jXLnfnBpv7z+Q010l0a2xODH6/ekQsoIZQ31ZB/AHkIWXr0pwkBPp2FL
-	 VpDBrot62IRBHDhpGBISHZP5gIZZ3cGN5mHogOXpfuqpasKzymkewQ98r2lL/bm0jsCw/
-	 jAsx0wRy1LmEl+vPQ/BtBkxE5kscsH4s4VkZ2zN5ToO7Ssefix9i7ym24z0RYE3cxGw==
+	t=1796620666;
+	b=fVyh3++rYrcSQQpnPpkC2FjXmvYUAUP/11URS3/9DsnwQG3UhNF6ztm3UX9oSfWcSoR0
+	 xbpuimf4oLI0/pHNL70qQPER/kv/1kkjMNYQLtTgfKBnQD2Vya+p7vRnB3zdOto25O1gA
+	 xYmp7vTTKrEyEsmTzTIDjpwhbQNnOrNbG1chaBQwUj2lJskA4UAhiIGdB5SpiQysfJOa/
+	 f1hSihe3lgEXVEWzS6QjCRpWPi3yChkuGI/Pmorc6paus4DdEfWsIiLC2NPSovcPDOmYR
+	 vDZXTXyBS04Rhjd/eIGx3us3Jz/hWDkARrkmfyhacGtyUcMvxpgGO/pWu1TuPiZxeyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620637;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:From:
-	 Content-Transfer-Encoding:X-Original-From:Subject:Message-Id:X-Mailer:
-	 Cc:Mime-Version:X-Lms-Return-Path:To:Date;
-	bh=Q/5bsfWTKQNSM7+1CKxFmQngwmJ6DUlX6BwY0WVDkgs=;
-	b=aq4axfbgC0e08gHh+UoYY9GMcuDWYmC+MqfScMCz2WeBlz2zSQhbK2FyOFgcCnCg5ZLC
-	 MaA6NGQtR78YE0DVe/TRqizoEbHxpnJp1K4i2xcEft+Ni5mPwEUYshOhUHpmfICBtMOSD
-	 AIcy6aiMDXIkr1cTzpJ3EQZBSXs8KkcvXhoF+7d8kJJuHPx0qnM7bWasuaffAiwg01uM8
-	 j0cwljI1WVK1z2JapEikTiM8KhzdKBIQXZYGllvy7SB5H7cHpwWMyQK7pbH5QrBeDKi/9
-	 6r1GyIzO7EAgmL2i3H3dds2TWNfq98sjM0MF50+PQF5Bc6eXPx3Ulqr4O5G9OosFU9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620666;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=DbHdGY2IBZbnH0WPsUE+U8DhVtrabKiWtwZ6LBe/u+8=;
+	b=lyzdS2P6eAtMUPPM+mtBSGeyZOAx6v/HHqV7ZlrrxsYN9E21y0Onh7B7Nt/PEJ494dtt
+	 X2d5f9YXVDoVz0Uku8a6+l9b3YS78fxBV7D7ENLxfv/xz+FEvybOtRsqunEEx2s+AjkDZ
+	 a8WKoEDd7xN1E6mJfmPmhaY6A3WfgXM5/F2MOQ7nZ+Xq7LjCW+rz9aQfvBy4eFYlTVkWS
+	 lunqd8vkj80zq0QoJUmsL3to59VKPGn4D40XzTiru6GFZn5+QoLARVi4QpxmyOw5SvE5a
+	 6fJgGJC1dU4OrEFxQqiHr3UoDwRPomUP4kcp8nnj9n0bMegEIMRV/B5IfdGDSDH1+Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CSeTscTa;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJcPesGG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7A4606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C7A4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A93606A31D;
+	Mon,  7 Dec 2026 05:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CSeTscTa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796620631; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Q/5bsfWTKQNSM7+1CKxFmQngwmJ6DUlX6BwY0WVDkgs=;
- b=CSeTscTaVHVXK1y/xaKPn2Xl/pCgwWUqpo7lmRLfwYdLWVGs5tLu5UUHIDJLMN8sUiWTIQ
- fgpiB4tY9COqzTlH9Dku29oQtPKoN6RVXYMWX6pujWCqTLs0mw2RusxGmp7u33sPlHaI/P
- hj1vCz4KhWFVpY1wzoeZ5u//dZdOdJRzn68MFG1YTkueleBFtQpHvngOVABVaZGaFPEDCM
- fGFN1QVR5uqTgMNFyLEbR45dWbfqNDZTzm0dF+ifcLdx0AGP1l/DK7lEEPlKsmQ1JgrvCA
- CWc09LzRuFsrWw/qRBw9ZBytwYKoWzY/jPPnuCtTDh5KKIUVrCHO48276/8IFQ==
-Content-Type: text/plain; charset=UTF-8
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-Subject: [PATCH] hung_task: avoid losing hung blocker stack on budget exhaustion
-Message-Id: <20261207051706.25100-1-zhujia.zj@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Cc: "Masami Hiramatsu" <mhiramat@kernel.org>, 
-	"Petr Mladek" <pmladek@suse.com>, 
-	"Sergey Senozhatsky" <senozhatsky@chromium.org>, 
-	"Aaron Tomlin" <atomlin@atomlin.com>, <linux-kernel@vger.kernel.org>, 
-	"Jia Zhu" <zhujia.zj@bytedance.com>, <stable@vger.kernel.org>
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJcPesGG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA431F00936;
+	Mon,  7 Dec 2026 05:17:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796620666;
+	bh=DbHdGY2IBZbnH0WPsUE+U8DhVtrabKiWtwZ6LBe/u+8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=gJcPesGGVNlBtsu/jiVIJ9h1DbAJS27SPSw/xQtGy2Y1jmH3HgBCAxSXdWGIHhwKE
+	 Ah24yKeVY12R1UoPd7Z/1GbBZGGufDRVMRbQDeyeV7+cZlaQD0YoNzaxtP4k95AeDb
+	 u2igoB1nHdm3Bp9almg3yNgq/utRAFfvPDgkBP2IGPfIaCjS70jQ79xanWg+kkTWlN
+	 aU53TeRL8UMTbyGCeaYMZcMl1NpWxLHMRtkTpATos9Zda65tAM0ZhsJJTezz2hZ7sJ
+	 GHZbyBCyzo5T7hmiZjO9doTsD4e7NgiSJRn3LnwSMKpp3HexnzAc6D2jrqN8SW2vvV
+	 ITQU/EMJYz4JA==
+Content-Type: multipart/mixed; boundary="===============1078793865402974142=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,168 +48,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b164155+c61e2d+vger.kernel.org+zhujia.zj@bytedance.com>
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Lance Yang" <lance.yang@linux.dev>
-Date: Mon,  7 Dec 2026 13:17:06 +0800
+MIME-Version: 1.0
+Message-Id: <deccdfe7fb23e403e7300eedf562c01e3f8600781bf4caf51ea9ab18e0b43f7b@mail.kernel.org>
+In-Reply-To: <20261207044042.3902629-26-jarkko@kernel.org>
+References: <20261207044042.3902629-26-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v11 25/29] security: Mediate run creation and entry
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 05:17:39 +0000 (UTC)
 
-Commit 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-skips dumping the lock owner's stack in debug_show_blocker() when
-task_is_hung() is true, assuming the outer scan will dump it later. If
-the hung_task_warnings budget runs out before the outer scan reaches the
-owner, its call trace is never printed (and remains suppressed while the
-stall persists). This happens both when remaining budget is 1 and under
-the default budget of 10, since copy_process() appends new tasks to the
-tail of init_task.tasks, placing long-lived waiters ahead of a newly
-spawned owner (e.g. holding cgroup_mutex, s_umount, or i_rwsem).
+--===============1078793865402974142==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Fix this by tracking tasks already dumped during the current scan in a
-fixed-size array of task_struct pointers (pinned with get_task_struct()
-across rcu_lock_break() and released after rcu_read_unlock()). Keep
-logging every waiter-to-owner line and dump the owner on first sight
-instead of calling task_is_hung(), while keeping formal hung-task
-reports (including a hung owner's own report and next-hop blocker if
-budget remains) and warning budget accounting unchanged, falling back to
-duplicate blocker dumps if the array fills.
+> security: Mediate run creation and entry
 
-This also avoids repeatedly dumping the same non-hung owner (such as an
-owner sleeping interruptibly or killably in FUSE/NFS requests, woken
-periodically in writeback waits, or CFS-throttled) and avoids updating
-last_switch_count and last_switch_time outside the outer scan.
+TL;DR: Nit only: the runfd_put()/runfd_free() split and err_put rename in
+kernel/runfd.c may be unnecessary for the new LSM hooks; consider a separate
+patch or explain it in the changelog.
 
-Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
+> @@ -98,11 +98,8 @@ struct run {
+>  	enum runfd_state	state;
+>  };
+>  
+> -static void runfd_put(struct run *c)
+> +static void runfd_free(struct run *c)
+>  {
+> -	if (!c || !refcount_dec_and_test(&c->usage))
+> -		return;
+> -
+>  	if (c->ns)
+>  		put_nsproxy(c->ns);
+>  	if (c->init_pid)
+> @@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
+>  	kfree(c);
+>  }
+>  
+> +static void runfd_put(struct run *c)
+> +{
+> +	if (!c || !refcount_dec_and_test(&c->usage))
+> +		return;
+> +
+> +	runfd_free(c);
+> +}
+
+[ ... ]
+
+> -err_put:
+> -	runfd_put(c);
+> +err_free:
+> +	runfd_free(c);
+>  	return ERR_PTR(ret);
+>  }
+
+this isn't a bug, but is the runfd_put()/runfd_free() split and the
+err_put -> err_free rename needed for the new hook?
+
+The old err_put path appears to handle a security_runfd_alloc() failure the
+same way.  Could the refactor go in its own patch, or could the changelog
+say why it is here?
+
+
 ---
- kernel/hung_task.c | 73 +++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 65 insertions(+), 8 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-index b8554aedc589b..d55523c985f04 100644
---- a/kernel/hung_task.c
-+++ b/kernel/hung_task.c
-@@ -146,7 +146,48 @@ static bool task_is_hung(struct task_struct *t, unsigned long timeout)
- }
- 
- #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
--static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+/*
-+ * Per-scan cache of tasks whose stack trace has already been dumped.
-+ * Default hung_task_warnings is 10 (each dumping the hung task and at
-+ * most one direct blocker), so 32 slots cover typical configurations
-+ * without dynamic allocation. Accessed only by khungtaskd.
-+ */
-+#define HUNG_TASK_DUMPED_MAX 32
-+
-+static struct task_struct *dumped_tasks[HUNG_TASK_DUMPED_MAX];
-+static unsigned int nr_dumped_tasks;
-+
-+static bool hung_task_already_dumped(const struct task_struct *t)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < nr_dumped_tasks; i++) {
-+		if (dumped_tasks[i] == t)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static void hung_task_record_dumped(struct task_struct *t)
-+{
-+	if (hung_task_already_dumped(t) ||
-+	    nr_dumped_tasks >= HUNG_TASK_DUMPED_MAX)
-+		return;
-+
-+	get_task_struct(t);
-+	dumped_tasks[nr_dumped_tasks++] = t;
-+}
-+
-+static void hung_task_clear_dumped(void)
-+{
-+	while (nr_dumped_tasks > 0) {
-+		nr_dumped_tasks--;
-+		put_task_struct(dumped_tasks[nr_dumped_tasks]);
-+		dumped_tasks[nr_dumped_tasks] = NULL;
-+	}
-+}
-+
-+static void debug_show_blocker(struct task_struct *task)
- {
- 	struct task_struct *g, *t;
- 	unsigned long owner, blocker, blocker_type;
-@@ -223,14 +264,29 @@ static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
- 			       t->pid, rwsem_blocked_by);
- 			break;
- 		}
--		/* Avoid duplicated task dump, skip if the task is also hung. */
--		if (!task_is_hung(t, timeout))
-+		/*
-+		 * Dump the blocker's stack once per scan so that a hung
-+		 * blocker is still captured if the warning budget runs out
-+		 * before the outer scan reaches it, while avoiding repeated
-+		 * dumps when multiple waiters share the same blocker.
-+		 */
-+		if (!hung_task_already_dumped(t)) {
- 			sched_show_task(t);
-+			hung_task_record_dumped(t);
-+		}
- 		return;
- 	}
- }
- #else
--static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static inline void debug_show_blocker(struct task_struct *task)
-+{
-+}
-+
-+static inline void hung_task_record_dumped(struct task_struct *t)
-+{
-+}
-+
-+static inline void hung_task_clear_dumped(void)
- {
- }
- #endif
-@@ -238,13 +294,12 @@ static inline void debug_show_blocker(struct task_struct *task, unsigned long ti
- /**
-  * hung_task_info - Print diagnostic details for a hung task
-  * @t: Pointer to the detected hung task.
-- * @timeout: Timeout threshold for detecting hung tasks
-  * @this_round_count: Count of hung tasks detected in the current iteration
-  *
-  * Print structured information about the specified hung task, if warnings
-  * are enabled or if the panic batch threshold is exceeded.
-  */
--static void hung_task_info(struct task_struct *t, unsigned long timeout,
-+static void hung_task_info(struct task_struct *t,
- 			   unsigned long this_round_count)
- {
- 	trace_sched_process_hang(t);
-@@ -274,7 +329,8 @@ static void hung_task_info(struct task_struct *t, unsigned long timeout,
- 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
- 			" disables this message.\n");
- 		sched_show_task(t);
--		debug_show_blocker(t, timeout);
-+		hung_task_record_dumped(t);
-+		debug_show_blocker(t);
- 
- 		if (!hung_task_warnings_budget && !hung_task_call_panic)
- 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-@@ -351,11 +407,12 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
- 			 */
- 			atomic_long_inc(&sysctl_hung_task_detect_count);
- 			this_round_count++;
--			hung_task_info(t, timeout, this_round_count);
-+			hung_task_info(t, this_round_count);
- 		}
- 	}
-  unlock:
- 	rcu_read_unlock();
-+	hung_task_clear_dumped();
- 
- 	if (!this_round_count) {
- 		hung_task_warnings_budget =
--- 
-2.39.5 (Apple Git-154)
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
+--===============1078793865402974142==--
