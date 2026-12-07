@@ -1,151 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673184;
-	b=qbFBB+/TB8iD92GPckn3oB9gDlLUWgaxjv+42RY/s+GkHEUrVoGPC2OBJSLe5nk3gnjf
-	 T7JGL/Tm9ciYoJjFxr63753MVR9FH8ODdrrQ5DlTMWhEttN1rHaAwUzuo/eVv1q1xpRNH
-	 e67moR/dcEK0BdKGt9D4yUI7Uyepe6jW/1Tz69M+Vemk5GiNdvjoElymCG+UFYtsVmFVG
-	 OUOLd4haXvE8BC34J+oCnzNfhlb4b/S8jcBHHG2GgZR4DRjfmZv/a+hDW4oHYmXcji9aR
-	 tgBZ//P32JLxRU1Ajc9Jvf31kSPMJKstz1EF9yIixvBPlv+/PBwimYnY0wvHaEU2qjA==
+	t=1796673197;
+	b=u9Fx67dspngnUNRDu5+0W/3Li/dZJgmgw0z6qZV1+5yRIs7abmFLlTuqu45Nssy9dFEP
+	 mLRaJRpep/vucp4Om3RNq75ALqFo8vu+ckXGSa1IvbRTepSBxkRsz4DwiSYVPgSatpQxL
+	 VkJGumZtLLlbmO3oSyFB6oxkuz6VFNg01yT9MvxQjA5qPoAL4nBTxYywQJwMIb8koRl9j
+	 mvhYgR1PgYi6icFtJhyXVRf5M83lCdz9h16akxUulIGEOP+egqmxcXYFU3O3LliMj9zTJ
+	 IfZKt8D6/UvRRorgJh2DSGv2jBgjXBpR/8rHbDar1tSgSQkfTGMvsj/xVIAsVdkcmNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673184;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=;
-	b=Gx1/IlsjkkO0ahXCUMlbMwuYZQgUJfbZzXDB5lAaP4eGxFBi+JyPLpCEfuu9uMm0cAnk
-	 rB8hBZGKjlgUokvfK45U0dvP9ow78ixGO5Aki6tf26eVRyqy+bp+G9rQgteIR7GT3xR6h
-	 lA3HS8ystUQN0h6mN4QtcXljzZwHxIHr+bgfUoMEfC67l1wB1J1RjXjKToLLhD/KJAbvs
-	 ETwaeqYcscDIMTapnDcd9g0L/fnERFVUTHbHaD+fKC2/4UL+cyBRzzXPnGbSE9VDJgttD
-	 jKG8nTI23emDirpMZEB0H5o/KmtWhKRkaJvKF18D+VieGr/9AMLyd1hrKLROm9pZXhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uDHITpsqbYV/mCtzEA4STvRI1vMcc/s8me9WRme8OFc=;
+	b=fKK9brl6AycXbYAc+kZbxCVYEt/NPp6iP3hPi9jKlG4Y76x4KyXXHWbaBMNWn/5eGhng
+	 sDNYA/2HixHc699kYTM0pfnd8qzjoyvJPsYZHzAigjkQykzi4tMnT79Gpnwl3u3ktsqtm
+	 g4cnGM3V7Luz+GvSkevii8gvertb7MyWMf6WLOLv9LuWJiA8XJQGjIkAmUnjdgZxmJ8mu
+	 KWfBibi0r/dEyTLnN+IgFZaPIx/+ZXv0VkNYUJ8jLBjDwSHwag7cvhGxGliWfcvQSx0VF
+	 ZeBwSaG4CJDiLx/wYOKx3nIfsLOwWXu6cBMvixXQRk7K75M8fmQe0xNyGFti5i+CBpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BIsd4VHL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ro0wdRpQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDZxIoqT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3B4606A31C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3B4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD72D606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BIsd4VHL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ro0wdRpQ
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWEKP472554
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 19:53:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=; b=BIsd4VHLe4YZ7vwy
-	fFy13orJ+tjfml3NYGdljI+6WBszX5hiJIa3GSxjZT1JGy5N7yTe2Tu//Yd5VHGq
-	eBrcOtQg/LiztXEiDzVohqksonVA0rBIE4vyY/7yakUEepv0k06TLNEOEJbPKCLd
-	VNJRTIYK4MZwHn2IQF+nscVPrmFhqH4mt8Fzc99phXXa7KqRX/m6keb2KNTaOR9q
-	C8AyxUl5WOwIyy4OaajuXx7ys8t/GeZAtyTkpNAfxcFiAmmbj7Q4XRo/uOWLk3Jg
-	K+Gm9KDXPDY8wpaoemX11yAZDAD3bAbKBrjxGhQHZQbX8a22fsD04nfPukM0bUqm
-	vR07BQ==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh2cds-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:53:02 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5fad69bso3695150c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:53:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796673182; x=1797277982; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=;
-        b=Ro0wdRpQCMMUbxCH9mFle2IRhciG1UZL3AOuSqUHupG89/hM2n9s+AnPUGDpKOrXWd
-         gWuyzlbgvimlqto3TxDZQgry3JYk+RSbLE10TwL1KS/sG8k7go0IHD3a3JniCwQyJNwZ
-         Ph/TEfwo5BaNfBjJGHIJzfnfN+Gsg3JEm3UvHQP89LuBiMS18lOX/nR6qUQm0eLjY3VR
-         Dbobz20TNOZZqvVdgBCoFkqI+H/PDQ6F1IPC01Wn/vlMW+oeGgSIr3fCtqNwzPLmFFip
-         9BxX8mj4vM9Cp7+YtdpL3utTW1Gx0eQdftWMktZ9h0G4CKvGP19siEZ36Ps29hA6HaQf
-         3GYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796673182; x=1797277982;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=;
-        b=A5BodlRx/uHxFZ9XbBT447nhXwKHMLUHQdqTpB6BGevPC4OlBbqYhU3NNsLoqngWx7
-         COJfUH0Zx+trA2xzJHwNapWDSb3fF99GzuruU4OwBWnX9a6ANvB/8tADo++XdQDcV0uw
-         o7DZYjvNrn4+dOrqxT+17j3NFwt/5GnsSAJU0FdSPgHIkjKc6/p6v4iezYKo4OBxc35K
-         1Ux18uT4nnSuvdekqqn3RUhNsL7XoO9XrGW69YWNUG250ULuXmHMvAFRXoFxb2DKki5H
-         aHEmphf/zJRhQZLoCfwdiGdj3P/v8uA0AMqlas+evh9iZidB6a/uoGrNwF2mN24Ao+fj
-         Er9g==
-X-Forwarded-Encrypted: i=1; AL+hErHLGDmjTZT6AgWZ3KXobUlh30+rAX9/xbqE7C2T0Og2UYLdOPGHf5qujHjvipcIPWDjuNvC51L2CPr9VJU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kVQ55iyjTO2S7EXyncOB5EyxrqH2vv0EAo2NiVDdTrZfR8B+E
-	G1Qn8+N1U/MNQV//DjdTwIJunoNRZEsWHq675M/zRyNYNeTIyNI7SuvrTkt2okeACDlU3aqXQ97
-	K24D6h5TN6zB1W39g/fu99DDnLarm4ozazKDk5FBBNjGBrtrfJr+RN/AAffR06ZE1144=
-X-Gm-Gg: AZFdTZe+FILOfVt2ff+r6df2MD6awAbpUQLyfjcxUv9R18rha8LhQ9quunxLVuFG17o
-	Mp9YJu2uelYBhVDkIPV/NRUqtzdVVItfXUWxVK2qju43nCfllya7Io7BEIX9/jq8pu0On72xlbQ
-	I8XXjc5NYbga/keVwxnOiLWE1DNQbLgKFqQ0/m8N9W3nzw10LoD5eJ11gB5eZeu9PLBxBewLSyj
-	tjP2gY2h/kyz1OryKy9ulmWv+OFnkjmY69u7eMamSyV6dhCh2CSD7u10oBHeEnJ3/mR88gfttbp
-	uQuk4uALVXBlWD2cPPn5DuqEP6Gzfl58iAaqfNwd/h5XSJrgXTmzkRpZxYEwwwo4riLFiB21fEf
-	/RH6hoDBRj63BRiaAJfparjPTGOroNVC8SC4GxzNZtWJdOOXh2p7l/tiuIjEQ5hgNWC7y7j4U
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr10895490c88.34.1796673181632;
-        Mon, 07 Dec 2026 11:53:01 -0800 (PST)
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr10895449c88.34.1796673180896;
-        Mon, 07 Dec 2026 11:53:00 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm36981763c88.2.2026.12.07.11.52.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:53:00 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:52:51 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Steven Price <steven.price@arm.com>, WeiLin.Chang@arm.com
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-        Suzuki K Poulose
- <suzuki.poulose@arm.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Marc
- Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
-        James Morse
- <james.morse@arm.com>,
-        Oliver Upton <oliver.upton@linux.dev>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey Gouly <joey.gouly@arm.com>,
-        Alexandru
- Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall
- <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni
- <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun
- <alpergun@google.com>,
-        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-        Emi
- Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju
- <enju.kohei@fujitsu.com>, abhishek.gupta@oss.qualcomm.com,
-        Venkata Rao
- Kakani <venkata.kakani@oss.qualcomm.com>
-Subject: Re: [PATCH v6 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Message-ID: <20261207115251.00007d88@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-12-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-12-steven.price@arm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDZxIoqT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9781F00A17;
+	Mon,  7 Dec 2026 19:53:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673197;
+	bh=uDHITpsqbYV/mCtzEA4STvRI1vMcc/s8me9WRme8OFc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SDZxIoqTj45YINVW0arTRgISk/gxJm8aOF5FhIzCHRA8g8js6CMhLPPrXARR0VJ5F
+	 CxtBYSG/x46XpVjYjLdLOvvko/OnnYbT0e2qsqfELoVQ6OXUBRsT06bKl4GcR7346H
+	 SrI+3/ZYGBRheUJ+jzAr77deAYo0c9AyVh+se8JwUhVhgGKe+j22MUifX9SWsJvP84
+	 RNEQ9QPys4infGj34DlxjGDTJMAgmsJRz41uOedugq0OXrqngJRHgcAiS9DPiHfXUp
+	 z+J0QCm97hpL6QIEkB47YDXZS6DCldnzZd5qdDuOHCkrtvIFLdkCSvcqwpXSN9fVhb
+	 cO7oN05pa01vA==
+Date: Mon, 7 Dec 2026 19:53:05 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+	Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+Message-ID: <axcDUOjhaLGK3-0c@gremlin>
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+ <axHNXbFRzigP0e5I@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -155,68 +81,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: PFcp4SpFdUTgPTfOnn3MV_1zMHhEdYUK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2OSBTYWx0ZWRfX79RjOw/2m3KB
- C7uJnKsZQ57IlIDT9g8Rz0/kDskaSYWQZdkOJc8R83wObNRfrwWiJQMli1ok5+rQezx2IqRQdKe
- /h8U1+Xzfce/SvP2BY1hdIjnUKE1RD4=
-X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b170e9e cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=aDL7SARVeSkY3_eHlVQA:9 a=CjuIK1q_8ugA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2OSBTYWx0ZWRfXzc0xU3+Apsm1
- CVoltkT4FsnvwXLUUHmQEZoDjEyWd+0CDYb+dcprm5TNbTUJshIfmxRilznts1qzF0OVDfqbRZ0
- kM6c6yxvHiMAhdm36/1xD0fkH1rNPYlheuFF+2h2SReRJ1X7atBmhgF+kPaZmtMYSW+D0IOWEA8
- YLEPZ9zUdjiOgS+cuxURcr7h84ziG9MHXe+5wtLI07/cvxiELBsjNv+UOW/BzrmI6r62PL0rGuL
- mnpT299i79uC1VMyh2Kh0BPy+UxNWRBxcTH7uATGav9J/+Y3r+GyTx9UE4REl176VVFm7Z22lcU
- 4V/cjGQ5oP/pPlahV0wLjpEhhXRAT/igEId9azWKyGbSkijnkTcMrgUuyxxAn0nf6aHE7u7TOYP
- F9rgwgBuAjPaUmf7iEIm+zrqs9TyBctV9sVjP9YmuYAsf0KAtvwGoiRYHDPDgy+0rTsQmDpKGtb
- 6N339IDno7g0GP4zbxw==
-X-Proofpoint-ORIG-GUID: PFcp4SpFdUTgPTfOnn3MV_1zMHhEdYUK
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070069
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axHNXbFRzigP0e5I@linux.dev>
 
-On Fri,  4 Dec 2026 11:57:18 +0000
-Steven Price <steven.price@arm.com> wrote:
+On Thu, Dec 03, 2026 at 12:14:12PM -0800, Shakeel Butt wrote:
+> Please drop this patch as Roman will continue to help in maintaining memcg.
 
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> Register the Realm stage-2 MMU operations now that the RMM mapping
-> and unmapping helpers are available. Route unmapping through the
-> RMM, and use the Realm-specific fault handler for Realm memory faults.
-> 
-> The RMM handles TLB invalidation when stage-2 mappings change, so
-> the host has no separate TLB flush to perform. Realm stage-2 does
-> not support access flags, including for shared IPAs.
-> 
-> Realm teardown destroys non-root RTTs through RMI, so the Realm
-> stage-2 destruction callback frees only the root RTT pages.
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Hi Shakeel, sorry for taking so long to get back to you on this.
 
+As per other responses, this is really only about bandwidth.
 
-Anyhow, I'd been meaning to find time to look at this set for a while
-but am glad to say it looks to be in a pretty good state.
+16 responses over the year and 4 over the past 6 months, for a component
+this busy, suggests the bandwidth isn't there at the moment.
 
-Hopefully others agree and next cycle we can all move on to the next one
-patch set.
+As David said ([0]) there's no shame whatsoever in this, we're just trying
+to ensure MAINTAINERS reflects those with the time available to do the
+work:
 
-I checked with my colleagues earlier who confirmed we've been testing several
-versions of this series. Hopefully they should confirm with an appropriate
-tested-by tag. You can take this as an informal 'looks good' to us in
-the meantime!
+	"A maintainer that is unable to keep up with the responsibilities, for whatever
+	reason, is in fact no longer maintaining that code.
 
-Jonathan
+	...
 
+	It happens to the best of us and there is nothing shameful about that.
+
+	But that person will be listed in the file and contributors will have the
+	expectation that people listed as M will actually take ownership of their entry
+	for code submissions, reported fixes, high level guidance, conflict resolution,
+	community work ...
+
+	This gets even more important as we delegate more responsibility to MM component
+	maintainers."
+
+So I think it's a question of whether this is likely to change - Roman, do
+you expect to have more bandwidth for memcg maintainership moving forwards?
+If not, would an R: entry be a better reflection of things?
+
+Thanks, Lorenzo
+
+[0]: https://lore.kernel.org/all/2c8b1e97-8b22-458a-a84b-2e7e012bac03@kernel.org/
