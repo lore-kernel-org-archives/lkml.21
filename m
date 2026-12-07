@@ -1,79 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796630549;
-	b=bCbVwTuFWZ45vU+oGRBuVWAI1HYokZKhmXyzXTLfk0JlJv/9fNoIS4a4bWUBesOVN+9V
-	 RH9krOQwtz+zOEWYHyRuOjn1ta0eMG2ahQbyqd3q1zrm6HRNWDFTefV9Lc5TcSUuQdAxS
-	 RsMsxg96NqmrmyojhGCjmc/7KekhE9QTovWQFEAMjgo/72D6zGf8Y4sF8N1GmCKuZpEvF
-	 vLXrx9ofZ5i9aSGQHhi/RJ/7tJbxOB1A1aFDD3ZFps6kd/nVSNSehauLDj+i0mwPuflWs
-	 eawOof31N/gyGIbcZxvUec5nJf+x5Ky29pseqPbRKogwcTCGDMNUcIQMs5y8PqTI7iQ==
+	t=1796630553;
+	b=MLXM7fqZCD8EgCFmsBX/9quv6STt0XUlA6HE3khTGFtRuRaNjxyHVJXpy7hDkJMC6OSU
+	 vXTmpoW5AOEFT7w9Qm8T+57zwoDsCb0kXZKNd0lHha1r/QpB98PYs+msQd53W/RWL8Fic
+	 +G7MkK2GEQh7WATMFlcf9b4kZvt7lV7huiumKSCOG/fKNg5Vok1twgMcEIsTT4y0ZU1SE
+	 npx8mbYGCB1vnMrrEc3cscTKRp58CJtftLWmEkVNEgS0RUmJdYMrpYo63TPnIvmxUKH9x
+	 e8ZmkcMuPuny5/b+uKo9i3Bjnm3ZBoMT/OkxQdSkKHypm9HaazA2csqrmd9MmS5D7MA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630549;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dXMPGVoCjrLNJgr1UoCTcWOx/BQAM+VVDJP0IIimlU=;
-	b=0LipsoohoqIH3zY2kGJ2HzHKFRNOQ9oOm524yhyHmLs3LzjiQDxrqeGGyE4MbZ8PpB/H
-	 ZBrIdFBkLlGqo1xYINQi+BNkGpr9+Lz5ku9HYGhKw2qswRgXVXs09rFm7nDSVJcd6L5f0
-	 RnXbbA/Upe8Zf5ZPPlGU8Xlys5P2y5JubdTMaSP47eiTbQ68xByuQ0LcA012AuVdCGEU/
-	 DM4MeHHaRU0BTh13OEd/dhhfdV69jvZ4xbf69055a/Nx9jqrkdiruH6NeS16whTTxDXqt
-	 Ej3RtF5QOxg80ER/gNmqya4WgTq/mYLWFQlbnvaiQ+aRgY5VkR0XIcB8eae50jovn7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630553;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info;
+	bh=G4BVSsDzi/TrRWM0MMLIglAChQk3vFFUcbJ/+FYqkHE=;
+	b=MMgybEyDRwCSE/EuMCQgQnle+tH25eaHYkaVFc0yOWa7Q+1lnh9KgZTiGSv4YDwo03uf
+	 VoUKeA1fn9YfMye6Zb5eFj1wl++upGFXTnSvDxYVuNMusE3Vo4ZVU8vMC+ZBxSTv2NDre
+	 MDbzKstky5HppK51lsV+IJyMDOM2rkvFny0Gg2x9eTgCJjJ+K1Oah+F4SrPwioOA3jx9y
+	 zM+DitkgQglzJbabSy/IfuEeeNRPndV4WhouDL7vBMJXF74PTEBCJG+h2Zju2cIR0LgFL
+	 tRXIVtDErv8mJxmYc7GTdU01OlRhmZIEYNrkuFnQ7hVUgLQ3hje5shGOYIYSlTV2hIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyzUHdw1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0379606A321;
-	Mon,  7 Dec 2026 08:02:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyzUHdw1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796630548;
-	b=GANvIE/1GTiq6l9NOIZ9bBfmbn5JN8WJGWsSL9QQ+Ri6ntzaAOXkAtc96H9LyMDDBU5C
-	 DnXVZLN8ErT52HTLBzhI2DlI2yhCbcU5Ie79xFgcoct4NrWaIz2Rz/Azz9i4eVMQiJl5R
-	 w5h8hE0XRHl7UXLiraMXix63CEdsZOSem4q1hXHxga2g3YPFLkfqfSVolYqLzhV2lWiZr
-	 R4mUvBkzsbjrkVXLciLiPg99J6p9qc7hAPZ1ksjYa4jGz8ySNRhk11zB3k0732RabVYGJ
-	 dzro2QUNBx+mFv0TYNqMzc6ok0uDL8QBD6yF0oBiwr2hWSQvQqnN5XjRUKljTbJY6Rg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796630548;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dXMPGVoCjrLNJgr1UoCTcWOx/BQAM+VVDJP0IIimlU=;
-	b=tQre/p7sSncfiD08G76e+zN97CgKDbA0TyNMJNep4PmQHIPMlKi99tT0IXQ37h4ChJOa
-	 BPBWx8q44Ce/p+NbbC7KI9sBHNxdlysry98WrWxDUDPqNcuyFHc45qmK65QLnFRBcktHX
-	 DXz4dsF4N0vM9vWCO9/Cn/1ddwVlZYIs52WooFWG3XYhLt3Y5r6vXO3IdtWEUD8FaZyqv
-	 fTeSY0rRaWxQGuUb3XkxBqUb8zxZ9JeJlts+1HC5Iz7q3OlzHHFP4pr5K+tLaIa2p+MF8
-	 +OX5RoTWJ7D8b5MYgkse68HTzjf3GwzDNQ5P3kQVJS6lh3TbONqGfm6s5s0IeqlI9Ug==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b="BIJ/unlZ";
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=D0tXGEKC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5A0621F00A11;
-	Mon,  7 Dec 2026 08:02:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796630548;
-	bh=9dXMPGVoCjrLNJgr1UoCTcWOx/BQAM+VVDJP0IIimlU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kyzUHdw1WH0c1Shlt0FtkUqF5g1YmFoKJ5846X3nRU73/MTXjPdGdYrtWJWejmXxP
-	 LTRIVXRvJN0dcB1ouMQV6jvWWnXz6zFAK4P2oRXZGv0rdLa2P3QuVceNzdkHMIltO0
-	 KLbxaWQ6/T6ocEyOpQN4Q5QZgyRvBn0LjyuQRuvdWV/16v7ck/l9+J0+/QdiFIRFW9
-	 GPzx0AQNK1zVcNNM9TSF57NSbOFtq3Qjhzj1MulgUGILj9Pfq/L6hyk2WWyt59FSW/
-	 jbKnbHWLz2AeUC9aUbfkyQ0qma0T3Rk/LllH5Oi+rQSTD40jmqD7rpoQg82CIu6RpI
-	 dEW8iu/r2daJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE2EC50BA4;
-	Mon,  7 Dec 2026 08:02:26 +0000 (UTC)
-From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
-Date: Mon, 07 Dec 2026 08:02:26 +0000
-Subject: [PATCH v4] ksmbd: build a response when the connection state stops
- a request
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06F6606A33A
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06F6606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=BIJ/unlZ;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=D0tXGEKC
+Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6NubjP416663;
+	Mon, 7 Dec 2026 08:02:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	corp-2026-11-19; bh=G4BVSsDzi/TrRWM0MMLIglAChQk3vFFUcbJ/+FYqkHE=; b=
+	BIJ/unlZX7VGG8I8a1fHe0SY9O2fDGaVWRsz29lg0/QZSt3OCfFNY5r7ZGCRPPxd
+	f8afg8QVA68/8tcG1zeNe1fNOnbuufHck09DTUIo49YAr54qZ/58fCi7OkQzj3Qw
+	Fb96Dpcisy+BZ80T1MtmM2PGwST+eOT5YvUblUvvTPsfHkmPCpAcmrzkCHhfu7Ik
+	hyAkiLCWtzvt1RFPbQw8+mPDSzxvK3dw7YuRq/elNPg0WGO3SlbsbFCOiKRxcF95
+	GqE3VPvYZ2xFLYGlQfLJ1Nw6Zh7ZW85ntt2AaaFMoi0XeaCSq171B3ekhvFJ5ULk
+	SQNdkajwQs6KPzZpw0STDg==
+Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jc91a9c4g-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+	Mon, 07 Dec 2026 08:02:21 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B77HWqG290996;
+	Mon, 7 Dec 2026 08:02:21 GMT
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013048.outbound.protection.outlook.com [40.93.201.48])
+	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jdr9jbv7u-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Mon, 07 Dec 2026 08:02:21 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BErGU7PR9xlH73PFa0E3mWUGZVbD92aNKkkQsgFWyvqiI3VdBYy2NaWm7x9DJ9hk6t30q51VnRmHXI4ZZBb0geevtAt4inw69iVSSAj45qy7Im6xNSkpO72KSZGgiEeKKhedbSEejfPomg6WLIdp4fvkZWALhBu1vS4BRe81nFsG0xm2hM30oLinGGJ0xspWanbJDgmU6TWxEUqywaMkqV7kKj7NHDPe5vWOXo/sRNWFh4Sjwa/wf3z9b6TufH0UDF5OPgIXzFpPCmhmGrjj2TJEVmi6TwwpGySgskRyLwtIzNnulPdxBcarFCaugbf5Dvr4dJrMJbjvwNNZVB4iMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=G4BVSsDzi/TrRWM0MMLIglAChQk3vFFUcbJ/+FYqkHE=;
+ b=khsf4qzzFUVgCGuLAXK+A77qVZHcoSTVw0N+WMYf5OlMtQYlRK7mdDuTvDNDHCBFGA3urWbOyHdBqCZuYXuV8c5ecX/lIYJl+tsgekdlFz6dAzbeIkGeAW5qJiuMJHY1j6A0Qfi+HSOV0Y4dGKAV26jeS58GYxO2Kz8yMQV1FPfDNSHqexdWkQqMCBfrOx9yh6ZUiBomXe8qtWiXX2KawE2RlHFuerHwBWCGhbFLHryc7QqqaFrOm3N1cQ1MjAvFNDhvDKGtjsxg6iQIg9as4OgHDhtg0bW0s34iLn3d6CNUzJ1Y7DYURFqTq0+Vm+AfAA1XMaqv54/uyCsoeJpDaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=G4BVSsDzi/TrRWM0MMLIglAChQk3vFFUcbJ/+FYqkHE=;
+ b=D0tXGEKC5oT68lvnBVW5Dezpgz9p7bLvtxC/bMpaS+6hX4k4bQQExrJZ3iav/blFYleIDwsupTUEoqEgyEMkihCXxbMjpwUr+VIrlxLjioNu5u+AMHlYoT19dFF3cMYbExS0/pBx2sGAz32VBEulyeZNM7MRHirlCAPXie1K04c=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from DM4PR10MB7505.namprd10.prod.outlook.com (2603:10b6:8:18a::7) by
+ CC6PR10MB411082.namprd10.prod.outlook.com (2603:10b6:170:200::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 08:02:18 +0000
+Received: from DM4PR10MB7505.namprd10.prod.outlook.com
+ ([fe80::f14:5389:d117:967c]) by DM4PR10MB7505.namprd10.prod.outlook.com
+ ([fe80::f14:5389:d117:967c%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 08:02:18 +0000
+From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
+To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+        Joseph Qi <joseph.qi@linux.alibaba.com>,
+        Heming Zhao <heming.zhao@suse.com>
+Cc: ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+        sashiko-reviews@lists.linux.dev
+Subject: [PATCH v5 09/12] ocfs2: reject overlapping entries in xattr blocks
+Date: Mon,  7 Dec 2026 13:31:20 +0530
+Message-ID: <6f25be851a2c02c9dbd997d9c83d6195172186f4.1796629656.git.siddh.raman.pant@oracle.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796629656.git.siddh.raman.pant@oracle.com>
+References: <cover.1796629656.git.siddh.raman.pant@oracle.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PN4P287CA0010.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:26a::14) To DM4PR10MB7505.namprd10.prod.outlook.com
+ (2603:10b6:8:18a::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,365 +131,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com>
-X-B4-Tracking: v=1; b=H4sIABFoFmsC/4XNQQ7CIBQE0KsY1mLgU2x15T2MCwpfRS0Yfm00T
- e8urRsTNS4nmXnTM8Lkkdh61rOEnScfQw7FfMbs0YQDcu9yZiBgKUFIfqamdtzGEDi1pkWe6Mp
- VCXtX6WVpULA8vSbc+/vEbnevTLf6hLYdrbFx9NTG9Jh+Ozn2/lx0kku+MqpyujS1cHpj7MUgU
- QwLGxs23nTwDsEPCDIktEYHK1CFc98g9Q4VPyCVoVooVLaSZaE+oGEYni5tck1gAQAA
-X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ian Bridges <icb@fastmail.org>, linux-cifs@vger.kernel.org, 
- Tom Talpey <tom@talpey.com>, linux-kernel@vger.kernel.org, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796630546; l=13661;
- i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
- bh=W4Roy/j/ASxd3gmfY6r5yHcmMYhOUnkZQp64r+JyipY=;
- b=j+s5HSa6mfPRNkS9L9U/OO96liAWh+SAmoLQ9D67XxyyHMIDcIR2VtzJH/xlyd51tUQ7zWhJe
- GsnPx5HD9uyBul0SpjcX5UyxJ8R+b8V0mQDTe5a/QEcXYw2qHVy5cW3
-X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
- pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
-X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
- auth_id=1465
-X-Original-From: Andreas Claesson <andreas@aclaesson.com>
-Reply-To: andreas@aclaesson.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR10MB7505:EE_|CC6PR10MB411082:EE_
+X-MS-Office365-Filtering-Correlation-Id: d4fef5c2-5f02-45dc-82f9-08df5438698a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|10070799003|376014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261009223027099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	E4zC9fIx2r7MYqcs85a1I5l1GBQ1f1Unc7Fmc6ETMX03gWnlRJsJPRC+LeJT9H7PRi+xgOw9gnlHNMYMBeNjPhCsSnFXP3YduWFquL7vV2EX85MD/8gCuzVL+VrXUjUcEVv+BHJvqh1J0EFHpkzPR+Q91OFeiZtPCcrwgzjiN6iA+zjgR/wt2ZNJbp8grOeMx7P1x5dPV3r/69uw+VvpREMzaPYY0QsHcjU9jR2M8pz4xf00UAMhUzWOHTnUf/JoupyiCLWbR8S1qwqamXbKhm0+W+A9NEHarrROWz2D/ANK/FfBxIXjHAtZJV4pSGN08NEjPuFltANNs5U9cTcKLmml1jNY+j0HWBebRITLdBdEt1ifRbS18CXMsYMuuVWvbsaVI5oWeHMO0O9Hx6+0dWGIuDBfZ/LxGQxzcVqha3i3j4JA7Yg0K6mO9vEKjQ0VVt8DxNyL6mzcIAzgNWY1tJnu9VSaIyOGwJ70q5WOBmkJD/cpEig45FVf00iEuUsAI0UUmQjiE1V3hIBvcfCG0+lQ0IM7tjaY0TdpyM+A/MOOQ7Z9w99NqqFm8JDZIdKo4LL5Bb0yjqsk/vg7r1jKqIe63/7cCaVaYDeAzmo4fB0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ldANb0QrHbBVafqs0tZQN9/r68+0eShhK7Gmx0x4U1MVnIRjR4ejgut+lS3m?=
+ =?us-ascii?Q?EWyG4y8ogi3O0AqGEtI5FKKfCnMLXhZXsCwsam8ecWJteDb817EU/jiTd9EW?=
+ =?us-ascii?Q?bRuUWbNpMAUy9xBjCrxO47kQ6skcFztEEdbO1YkuoBhNV0nEx/bQYpNhu4LJ?=
+ =?us-ascii?Q?zOakS/fMP7Mvd/3+rOMAS4B2DMqhNK52w3iDv2i6FsJozPwsxg42mvf6fVSd?=
+ =?us-ascii?Q?rdr4PpKPSlSlYRICMDeD1JtmCrlzyV7OMzGuT8sOkNcG3z4+Q+iLuW/+SoyV?=
+ =?us-ascii?Q?bJ7cCfCeqkBinNY0VCU76JWNhWoAndEcYBNIb5CnphIBuGHInEj0NKlbuz3h?=
+ =?us-ascii?Q?fAZjwnJ0OH4EVFduKBVwIqWLUoqxP0xV3XuecdwH0Yg3ylvG5fvdZlmmcpy6?=
+ =?us-ascii?Q?3gnrGHH8HJLAT6SdECLfUhYO+DPnUqkqS7AzFZL6vKKuvtEmUWHKdNblD3NJ?=
+ =?us-ascii?Q?jZU17avKdYSAc6wvvMqHYRtgC9JGK6XSSYWrXQuGuMAEvKKZ+ugwGTDH2YBZ?=
+ =?us-ascii?Q?JAFWt9hvC+L798oaTWpGsf9DbCtUYyv7dDjDsg6oL5N/NOFDaJrFsXtgpDCc?=
+ =?us-ascii?Q?6ga8JgEjfOXlLfvj+MXi9hdsHoGU1elXynf9S76pwTSmtl10gKQyQ4uzISck?=
+ =?us-ascii?Q?kkQRAsReSpW4QbKjzJXgq8LXVCtGXLKXcD3u4a4f6zXaFXjoXXyKrC1IAvoI?=
+ =?us-ascii?Q?3Xyqso+zQYyBtH99/EdPWBZh3xw0IRuzYxEs7SEiS7tlvThdEzyWQURG/A5R?=
+ =?us-ascii?Q?HFb156aOdOC1qwg7OBahTgWCtDCCYcddfw3JYFjjkHlX1fY/TC5DogFejhTb?=
+ =?us-ascii?Q?PWKbcuiKC/peEiZ6Cv5GYsuiegfG0DwvmaVa1sOv2NeFhrW7alCoibFyQ1mo?=
+ =?us-ascii?Q?T10ItMVu5/G27tnbzt5mhopeLx04J91AznDAJ4yPBPptVVLa5VRtDOQO1NKK?=
+ =?us-ascii?Q?IaZ5OPDfL58JLZ5ZRZaM7yfCjrE+JJVffseGJsWF2cY+fyhOGaMUj6J/9U5g?=
+ =?us-ascii?Q?XZ3brG0hithGD9rJKmSL15MSnrbfNmOQVGbIUT6o1nPymK8nULVe+UrIF4te?=
+ =?us-ascii?Q?kc/mS4DstDr1YNMAjGfnVmuImaMuIIPTtx2ONQFXpVth4aq4rTLdK1vJxsYs?=
+ =?us-ascii?Q?+BSv7ak8udMlLyw27YPt4NjdOiGyOune0HAAgbagV0k0GkKc0KtjtUx1pNJd?=
+ =?us-ascii?Q?f93nMhqJfX43CicxekZeesp+6fpMr4miIrSXWdm2vN1svOiJdlSFwv1RMV4m?=
+ =?us-ascii?Q?REnL2AbE+dc+vnbBs0TCs+2+sfJR9BGKDp5G3dj5RwXoclopcoOxf1LTTh52?=
+ =?us-ascii?Q?/sZSPlyXqI2CE9PsBgx/0DUQ/z3eyl5KXdeX6eAHZLw+NZQrSO3tkFj6h9dr?=
+ =?us-ascii?Q?zsM5tDgRau1RM3565HJAS4CIz8ONHTilhXX0Sk4GsaZDZe5bXl2ECIo+lDkF?=
+ =?us-ascii?Q?eku8uc+jzzO1TQjvSrOy1DBl6fPgf6V1JcP7h82YHHXdNYskG5CtIXRKfF8m?=
+ =?us-ascii?Q?NnPSwBVCj8SyNahTNRZ/YklUsTlV7N47rV6o6TtYiPDg4bRVc4vnM2jK/f9b?=
+ =?us-ascii?Q?O0VvHgSe2m7raZkcoR3k9rqikH5g1lz0JkJbcLzJFHxNk9ft3Zs/8iprBioV?=
+ =?us-ascii?Q?Cnp6YT8jCscnPMooqzuzMWqbZ3sS7hjWUD+ZrIg20Z3GinG1fWcUu2Lywu0m?=
+ =?us-ascii?Q?fGPesu57A7DL5xOMLwAf3f7+RFxOtZ1Z0YB2GMvgn34PvQc5lA/WlAPC9YHo?=
+ =?us-ascii?Q?UzCgdvTcTAN5RGDZmyiZgaU3N9bvdj3YP/wYfP4CKfp2irfNI758zw6d7V3p?=
+X-MS-Exchange-AntiSpam-MessageData-1: oAK45noUjfLjUMi+scEGnWSIIz6dH9n75g8=
+X-Exchange-RoutingPolicyChecked:
+	F6Am/SCr/q6R8BtNwE0cneEKLskNfVv4xuIuDsvfgm0kpeHCXtilAfiBqmDVUlp0lzL6C6eOBirn6rRVlHJ7kFtbBRZ/nCTX3RWLqA0WU83raSQTxHLbxmRoiW/PiYwBB5qrWMmpAcFE0GGrMiamwAhog4S3qOhELGK1Ro5vfWx/UpAu3YeCyguQdOGpgi5o1PyKWIsJjNp2bYrEK1zP/Hcg0NOQs1BKpLW9gLFcl/w0a6MpfMdzScvcrOKfRnJeBKouPEcUBeXRvvHGoCKjCmENQHj68in2N2jHhEOiuwioGF7x7GLACmZsm7f1inTusTRpIMbWxdWm+fVuIFVZUQ==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	B9K4ZxJ/xaUKkXJJqRRp9voGPBHmhK4+HvxDrW9nR3y6OnMi2mRfV/mm2jI99n4SoxaxXbVKdCFxaWucSlTt6v0IJ0uYWs+OMrvlPsZpi24/aBaxpKsFl/mwYbf3pMsVHipd/YODJ0Mci8UKpZG4W5rl98JXCYrt4ppFPQxB3OEkEUObJBb9lfHhzxx8phm9rRyECvwyesYETsoqxVZtPhhMg+GDPNSpy3H9lhZ+4IWOezSB5zMiD/ZPXv2lb7dfEXQma5BQVfRvpFXjCEe47jCN2DiGij9yQT0vI4QEfe2FZgU26NKpwUZBWLj0N/SmYM29ggegSww63d81M24yBlMeUCjA8R5Cbskmy4egqwl4yhtAnkIunAzsh/juPX2Rbd2rBH5ls47WO2ThryL1jU1rIQ2rrqvu4rIjV13Kn7jWN56J8eRv77fsgAKDQj3jBoj1lagl6Igd5S6thx7uqfxSFz+s94llgJ7sKuwLVpD3SjWMPTQD9PqCPKM7XW5T5+/6WgZueNWacfQ7JdmBeNUW4BY+m8PawIjfy8d/0zm28FGSLbb86Jncv/WhgepeaO2KpjHVitcAn4xDWFazYsSyhKctP70sNml2fLHy8S4=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4fef5c2-5f02-45dc-82f9-08df5438698a
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB7505.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:02:17.9350
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fGmA0/12vYS9U+xjcIcSMFNZ69NpX7tdIcKO7ov9SlOcEhhBTpZg4xzHEieHFGGONYz47QeMS/iWr9vcwOXrVe2oX2bobYiGCimIU7tfvmU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CC6PR10MB411082
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 suspectscore=0 adultscore=0
+ mlxlogscore=999 lowpriorityscore=0 mlxscore=0 classifier=spam adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
+X-Proofpoint-GUID: bhd9dAlh_kniy-OjHskk6TKpWj4VRR_7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXyl+jbjp+tsbG
+ EO1Lpx4yWRCyeI69BX2EA7UdVCU700mnJLeRpYF9Nt44lGqFYskonMA7bnoPQAtJ4vSWeqj4u+q
+ f7AiC7NrGDIa9XbPLRAVVidglovr2Y3qoTX/z8phsyh8EecPlFOCrMkEtHZ3cOsI3lHUJyG9GkD
+ 6rVMMUu3ZAX0L3Ne89bGDz9JT8TRuWFo+lFhk6V9Rgnpmno9EFY2lHQp4PjMxsHh4FdRG+1wwzA
+ /c3JgABgi5XfaoNGKek61gKn5cXMZOaUnHDIZB8XQuwcuDJuobsCa+GMRcS28PqaJbwv8nYe3Pz
+ CE875w+J7MMQf2/gPahpZ/clCVxa2m0yV4Rx8EQGnbKYe4icenrkFdrXHOHXuI3XVm9b7x6rtDA
+ Q4ZbN0oh/p0gnXnzUdu+2n/69b+1V/pXx5Ov8/0ogO48e1hwdmCPltQUWABlmvvJf933DO/1JnC
+ DNuli56Yd5eU6mnaMsQ==
+X-Proofpoint-ORIG-GUID: bhd9dAlh_kniy-OjHskk6TKpWj4VRR_7
+X-Authority-Analysis: v=2.4 cv=eYCo7LEH c=1 sm=1 tr=0 ts=6b16680e cx=c_pps
+ a=OOZaFjgC48PWsiFpTAqLcw==:117 a=OOZaFjgC48PWsiFpTAqLcw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=x4eqshVgHu-cdnggieHk:22 a=c92rfblmAAAA:8 a=yPCof4ZbAAAA:8 a=VwQbUJbxAAAA:8
+ a=pbSqLvHT-G6i_ixpkasA:9 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX5R/Lh94c29nq
+ tcssF7Vxiw6sed8tLsVsIUckf7s2Ec1NAq4NqzHY9F5pZP275z0mpWOIWcmPWGcGn0bLk6H9emI
+ AvX0DyHCHNsp86LiFLW6puXVVX6/G833XC7pjJ9OvtxqkBwCA9Hk
 
-From: Andreas Claesson <andreas@aclaesson.com>
+ocfs2_validate_xattr_entries_flat() checks each entry in isolation.
+If two name/value pairs overlap, removing one can shift the other's
+name past the end of the block. Copying the cached block into a
+bucket carries the bad offset into the next name comparison.
 
-__process_request() does not run a request when the connection is
-exiting or needs to reconnect. check_conn_state() then writes
-STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-through a struct smb_hdr, which is the SMB1 header, and
-__process_request() returns SERVER_HANDLER_CONTINUE, so
-__handle_ksmbd_work() goes on to set the credits and to decide whether
-to sign the response.
+Use a bitmap to track the storage occupied by each pair, including
+alignment padding and space for an external value root. Reject a pair
+that overlaps another before compaction can move it.
 
-Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-check_conn_state() does not pin one.
+A Sashiko review of another patch exposed this missing overlap check.
 
-For a single request nothing is sent. On a session that does not
-require signing nothing is signed either, because the command value
-that is passed to is_sign_req() has not been read yet and is still
-zero, which smb2_is_sign_req() takes for a NEGOTIATE.
-
-For a later command of a compound, that value is still the one of the
-previous command, so a signed compound is signed. The status is not in
-the response of that command either: with the SMB1 layout it overwrites
-part of StructureSize, CreditCharge and the low byte of Status in the
-header of the first response. The signing code then does not find the
-response it is asked to sign:
-
-  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
-  Workqueue: ksmbd-io handle_ksmbd_work
-  Call Trace:
-   smb3_set_sign_rsp+0x2ba/0x510
-   handle_ksmbd_work+0x10a2/0x27a0
-
-A client with a session can trigger this. One connection sends a signed
-compound of a LOCK that blocks and a NEGOTIATE. A second connection
-then sends a SESSION_SETUP with the PreviousSessionId of that session.
-destroy_previous_session() marks the first connection as
-KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-the connection of the compound, which sets it exiting, has the same
-effect on the command after the blocked LOCK.
-
-Build the response with the set_rsp_status() operation, which writes
-the status into the response of the current command and pins an error
-response, and return SERVER_HANDLER_ABORT, as the other early error
-paths of __process_request() do. This skips the credit and signing
-steps of __handle_ksmbd_work(), which must not run for a request whose
-MessageId, CreditCharge and signature have not been checked.
-
-If the request is signed, validate it and check its signature against
-its session, which must be valid and the one named in the request.
-Validation uses the MessageId, so such a request is charged and granted
-credits like any other, and its response is signed.
-
-Otherwise the request is not charged and the response is not signed. It
-carries the credits that the earlier commands of a compound were
-granted. A single request that is signed, or whose session requires
-signing, gets no response. A later command of a compound is still
-answered: the previous response already points to it. An encrypted
-request is answered encrypted, as before.
-
-Move the handling of the last response of a compound out of
-is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-be used here before signing.
-
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Assisted-by: Claude:claude-mythos-5-2
-Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
+Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261204152650.349289-1-siddh.raman.pant@oracle.com?part=1
+Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 ---
-Found with syzkaller, using local descriptions for ksmbd.
+ fs/ocfs2/xattr.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
-reproducer from the commit message and variants of it.
-
-Without the patch: the warning above, and only the LOCK response is
-sent, with status 0xc00000c0 instead of 0xc000007e.
-
-With the patch: no warning. The LOCK response (0xc000007e) is followed
-by one STATUS_CONNECTION_DISCONNECTED response:
-
-- NEGOTIATE, also with a wrong signature or a CreditCharge of 65535:
-  not signed, 64 credits (those of the LOCK)
-- ECHO with a valid signature: signed, the signature verifies, 128
-  credits (those of the LOCK and its own)
-- ECHO with a wrong signature: not signed, 64 credits
-
-A single request only gets here if it is already queued when the state
-changes, so it was tested with a kernel that delays every ECHO by 1.5 s
-in __handle_ksmbd_work() (test only):
-
-- signed ECHO: signed, the signature verifies, 64 credits
-- ECHO with a wrong signature: no response
-- unsigned ECHO: not signed, 0 credits
-- unsigned ECHO on a session that requires signing: no response
-
-Correction to v3: the NEGOTIATE "on a session that requires signing"
-did not test that. The session had negotiated encryption, which clears
-sess->sign. Without encryption the reproducer does not reach this path,
-so the case is tested for a single request only.
-
-Not tested: a failure to pin the error response, and a signed request
-on a session that is still in progress.
-
-Namjae, one point differs from what you asked for: a later command of a
-compound that cannot be authenticated is still answered, unsigned. The
-previous response already has NextCommand set, and send_no_response
-would drop the earlier responses too. ksmbd_sign_expired_rsp() leaves a
-chained error response unsigned in the same way. If you prefer to drop
-the whole compound response, I will change it.
-
-Ian, I did not carry your tags, because the code changed.
----
-Changes in v4 (all from the Sashiko review of v3):
-- Charge a validated request and grant its credits as usual. Validation
-  uses its MessageId, so v3 left total_credits out of step with the
-  sequence window.
-- Sign only for a valid session that is the one named in the request.
-- Stop when the error response could not be pinned.
-- Link to v3: https://patch.msgid.link/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com
-
-Changes in v3:
-- Do not charge the stopped request, and return the credits that the
-  earlier commands of a compound were granted in its response (Namjae).
-- Sign the response if the request is signed, after the request has
-  been validated and its signature checked. Send no response to a
-  single request that cannot be authenticated (Namjae).
-- Move the handling of the last response of a compound from
-  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
-  for the response to the stopped request.
-- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
-
-Changes in v2:
-- Stop processing the work after the error response is built, so that
-  the credit and signing steps do not run for a request that was not
-  verified. v1 signed the response to a stopped command without checking
-  its signature, and pinned the error response twice when the credit
-  step failed. Both were found by the Sashiko review and confirmed by
-  Ian Bridges.
-- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
----
- fs/smb/server/server.c  | 75 +++++++++++++++++++++++++++++++++++++++++--------
- fs/smb/server/smb2pdu.c | 45 ++++++++++++++++++-----------
- fs/smb/server/smb2pdu.h |  1 +
- 3 files changed, 93 insertions(+), 28 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 962f12e969ba..fda824ba3224 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
+diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+index e68462808568..ea978142c0f8 100644
+--- a/fs/ocfs2/xattr.c
++++ b/fs/ocfs2/xattr.c
+@@ -9,6 +9,7 @@
+  * Copyright (C) 2001-2003 Andreas Gruenbacher, <agruen@suse.de>
   */
- static inline int check_conn_state(struct ksmbd_work *work)
+ 
++#include <linux/bitmap.h>
+ #include <linux/capability.h>
+ #include <linux/fs.h>
+ #include <linux/types.h>
+@@ -1173,15 +1174,16 @@ static int ocfs2_validate_xattr_entries_flat(struct super_block *sb, u64 blkno,
+ 					     struct ocfs2_xattr_header *xh,
+ 					     size_t region_size)
  {
--	struct smb_hdr *rsp_hdr;
--
--	if (ksmbd_conn_exiting(work->conn) ||
--	    ksmbd_conn_need_reconnect(work->conn)) {
--		rsp_hdr = smb_get_msg(work->response_buf);
--		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
--		return 1;
--	}
--	return 0;
-+	return ksmbd_conn_exiting(work->conn) ||
-+	       ksmbd_conn_need_reconnect(work->conn);
- }
++	DECLARE_BITMAP(used, OCFS2_MAX_BLOCKSIZE / OCFS2_XATTR_ALIGN) = {};
+ 	u16 xattr_count = le16_to_cpu(xh->xh_count);
+ 	size_t entries_limit = region_size;
+ 	size_t nv_limit = region_size;
+ 	size_t max_entries;
+ 	int i, ret;
  
- /*
-@@ -167,6 +160,64 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
+-	if (region_size < sizeof(*xh))
++	if (region_size < sizeof(*xh) || region_size > OCFS2_MAX_BLOCKSIZE)
+ 		return ocfs2_error(sb,
+-				   "Invalid xattr in block %llu: region size %zu is too small\n",
++				   "Invalid xattr in block %llu: invalid region size %zu\n",
+ 				   (unsigned long long)blkno, region_size);
  
-+/*
-+ * The connection state stops this request before it is validated. Answer
-+ * it with STATUS_CONNECTION_DISCONNECTED.
-+ *
-+ * If the request is signed, it is validated and its signature is checked
-+ * against its session, which must be valid. Then the request has used its
-+ * MessageId, so it is charged and granted credits like any other request,
-+ * and the response is signed.
-+ *
-+ * Otherwise the request is not charged and the response is not signed. The
-+ * response ends the work, so it carries the credits that the earlier
-+ * commands of a compound were granted. A single request that is signed, or
-+ * whose session requires signing, gets no response. A later command of a
-+ * compound is still answered: the previous response already points to a
-+ * next one, and dropping the message would also drop the responses to the
-+ * commands before it.
-+ */
-+static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-+{
-+	struct ksmbd_conn *conn = work->conn;
-+	struct smb2_hdr *hdr;
-+	bool verified = false;
-+
-+	if (work->sess && !work->encrypted && conn->ops->is_sign_req) {
-+		bool signed_req;
-+		u64 sess_id;
-+
-+		hdr = ksmbd_req_buf_next(work);
-+		sess_id = le64_to_cpu(hdr->SessionId);
-+		signed_req = conn->ops->is_sign_req(work,
-+						    conn->ops->get_cmd_val(work));
-+		if (signed_req &&
-+		    work->sess->state == SMB2_SESSION_VALID &&
-+		    (sess_id == work->sess->id || sess_id == ULLONG_MAX) &&
-+		    !ksmbd_verify_smb_message(work) &&
-+		    conn->ops->check_sign_req(work)) {
-+			verified = true;
-+		} else if ((signed_req || work->sess->sign) &&
-+			   !work->next_smb2_rcv_hdr_off) {
-+			work->send_no_response = 1;
-+			return;
-+		}
-+	}
-+
-+	conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-+	if (work->send_no_response || !conn->ops->set_rsp_credits)
-+		return;
-+
-+	if (verified && ksmbd_set_failed_rsp_credits(work))
-+		verified = false;
-+
-+	smb2_end_compound_rsp(work);
-+	hdr = ksmbd_resp_buf_curr(work);
-+	hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-+	if (verified)
-+		conn->ops->set_sign_rsp(work);
-+}
-+
- #define SERVER_HANDLER_CONTINUE		0
- #define SERVER_HANDLER_ABORT		1
+ 	max_entries = (entries_limit - sizeof(*xh)) /
+@@ -1196,7 +1198,7 @@ static int ocfs2_validate_xattr_entries_flat(struct super_block *sb, u64 blkno,
+ 	for (i = 0; i < xattr_count; i++) {
+ 		struct ocfs2_xattr_entry *xe = &xh->xh_entries[i];
+ 		size_t name_offset = le16_to_cpu(xe->xe_name_offset);
+-		size_t value_offset, value_size;
++		size_t value_offset, value_size, first, end;
  
-@@ -178,8 +229,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 	bool signed_req;
- 	int ret;
+ 		ret = ocfs2_validate_xattr_entry(sb, blkno, xe);
+ 		if (ret)
+@@ -1227,6 +1229,16 @@ static int ocfs2_validate_xattr_entries_flat(struct super_block *sb, u64 blkno,
+ 					   "Invalid xattr in block %llu: entry %d value is out of bounds\n",
+ 					   (unsigned long long)blkno, i);
  
--	if (check_conn_state(work))
--		return SERVER_HANDLER_CONTINUE;
-+	if (check_conn_state(work)) {
-+		ksmbd_conn_state_rsp(work);
-+		return SERVER_HANDLER_ABORT;
-+	}
- 
- 	if (ksmbd_verify_smb_message(work)) {
- 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 89aad1acb370..75045b3db8d5 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -676,6 +676,32 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- 	return true;
- }
- 
-+/**
-+ * smb2_end_compound_rsp() - finish the last response of a compound
-+ * @work:	smb work containing the response buffer
-+ *
-+ * The response that was built last is the last one of a compound, also when
-+ * the compound ends early. Align it to 8 bytes and make it the current
-+ * response, which is the one the caller signs. A single response is left as
-+ * it is.
-+ */
-+void smb2_end_compound_rsp(struct ksmbd_work *work)
-+{
-+	unsigned int len;
++		first = name_offset / OCFS2_XATTR_ALIGN;
++		end = (value_offset + value_size) / OCFS2_XATTR_ALIGN;
 +
-+	if (!work->next_smb2_rcv_hdr_off)
-+		return;
++		if (find_next_bit(used, end, first) < end)
++			return ocfs2_error(sb,
++					   "Invalid xattr in block %llu: entry %d overlaps another entry\n",
++					   (unsigned long long)blkno, i);
 +
-+	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
-+	len = len - get_rfc1002_len(work->response_buf);
-+	if (len) {
-+		ksmbd_debug(SMB, "padding len %u\n", len);
-+		work->iov[work->iov_idx].iov_len += len;
-+		inc_rfc1001_len(work->response_buf, len);
-+	}
-+	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
-+}
++		bitmap_set(used, first, end - first);
 +
- /**
-  * is_chained_smb2_message() - check for chained command
-  * @work:	smb work containing smb request buffer
-@@ -685,7 +711,7 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- bool is_chained_smb2_message(struct ksmbd_work *work)
- {
- 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
--	unsigned int len, next_cmd;
-+	unsigned int next_cmd;
- 
- 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
- 		return false;
-@@ -727,22 +753,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 	}
- 
- last_rsp:
--	if (work->next_smb2_rcv_hdr_off) {
--		/*
--		 * This is the last response of a compound, also when the
--		 * compound ends early because the next command does not fit.
--		 * Align it to 8 bytes and make it the current response, which
--		 * is the one the caller signs.
--		 */
--		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
--		len = len - get_rfc1002_len(work->response_buf);
--		if (len) {
--			ksmbd_debug(SMB, "padding len %u\n", len);
--			work->iov[work->iov_idx].iov_len += len;
--			inc_rfc1001_len(work->response_buf, len);
--		}
--		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
--	}
-+	smb2_end_compound_rsp(work);
- 	return false;
- }
- 
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 3edd7747b96f..d454f9813b97 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
- bool smb2_check_compound_fid(struct ksmbd_work *work);
- int smb2_allocate_rsp_buf(struct ksmbd_work *work);
- bool is_chained_smb2_message(struct ksmbd_work *work);
-+void smb2_end_compound_rsp(struct ksmbd_work *work);
- int init_smb2_neg_rsp(struct ksmbd_work *work);
- void smb2_set_err_rsp(struct ksmbd_work *work);
- int smb2_check_user_session(struct ksmbd_work *work);
-
----
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
-change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-
-Best regards,
---  
-Andreas Claesson <andreas@aclaesson.com>
-
+ 		ret = ocfs2_validate_xattr_value_root(sb, blkno, xe,
+ 						      (void *)xh + value_offset);
+ 		if (ret)
+-- 
+2.53.0
 
