@@ -1,94 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662566;
-	b=ANWXbS0viE5gNg63e6WdtGuSwvdPP3SNUss/tBjpJ/Y1GkcgDat0VtPQAKqjCXVYNXMC
-	 HynayXpoKQsEqnMJb7HaqaXV9OjkcNNoX81WXkXERWLTMRIREjST5tvAKeT3pQl4qyWHK
-	 n0O5h8HnIhfDmAva1y9xNkCWeQRzzx6UGTHOaVrFslhGUUtQeTx6iGmzq0aMXnrDfMfN/
-	 6JN5QZfnXtN+KEx4viIvb+y7aGRLep9kxyFFnXLGxA+lo5lPaB7C+NdzPXMkQXNTBawL0
-	 PY35bFAuyv6FuqEpIhOqeX02fC01wM71fQmSxGk50adKhrbAcTopvWMdEw6PRDw/Q2g==
+	t=1796662578;
+	b=acsOj+mHkDwGwe4YCxamT8jVJHc9fnS3mIlkPnAW5vNNBJ6K4JBA3KwG7Wy52L3QLdUo
+	 1WTvACCvm5Qr5hSv4/5LIiNBIh6un2Hx54tJEI7UC+fPovzLUO76Kd0AQuSQiIxfV7nmG
+	 whH4TvYiwVdLgMYSUQMXbkDSp5aNDipHpBonbpCXRKMoJFPoYpP6NjRwfkToH9N+ByS/e
+	 bPGg9OYNxi4BotW2JowOzG8txRmirLhen3OT0VIe0T8bVUZbtwh1vJRyBP4Q1t37F8mKe
+	 lrotSMpP9O2gCviLufqFYi38uxwvoq5Z1goxQdPoQY74EOWRHkA0RRRmD6KVs48px9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eAhgIJpsD/Zgu0KwFSjqCXHWVjIcthjIQXdCxL1i5SY=;
-	b=orGpSOPuG7V/ArgREL3I6v8jy8ETexocdU4iUsZ6+O9zMPWoYDD1a28joekL3RnEvKcG
-	 nMWebX7Tz8vWCpkmeQ0NDtJu3GxIy8SwqJHxBJFTfGyQGm9uF2NCSrKt7byPJGIKVn+th
-	 e1jvChMHpOVqsl7CAcg7UKB2UDxj54d9PTIB6uOMwofWJuH02kr8ke38Y2RphkaxDbETa
-	 K6Zs2okEm0zF6fZ9OUzcXOj1shpx5ErRJ3ogRlcbp3LGwZFNXieL9xypvQvFgtsi5fKD6
-	 PeTLBDbYVoTJEZpB/eHVrjBESPIBmoEkIFcvEzFybAALqB8K9doFfuC4ildR63AkeEg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=HLAgc3GLf7QElPu4sZwicVa3tP+LYbNS6v1FEg8+HlY=;
+	b=rlwVOmisi6kZRu8hg0N494mLFCLiM5r8e7jTbStd9/cqOJ3cJmwca19N/D9/d0hYlEfs
+	 60b15TAwqC4NUbtVX+Vh0bEAvv6E2vWKQWhEfo7g0B4C5gY8OjjXufl2bsDQyt728eU0m
+	 yDkXTz8hxg1CGCePJlAG6563A8iTVjJXeQsaMP/z0pEeluv6hiNZQraXhWJDvy5fcM+n/
+	 AFSJ0lqPFdiGIloDkX9lAACg8zuN5jzRm3YAZGtJOjtJDqSMidnYRX9LPTO7WyMQeA7Ik
+	 aJvyuxHfVPiCGqfpo7mOvzyjDLwij9mVKFl2vtPMHC4ndkUwH3/t+3K2dBXI95GmmTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcRkyIGj;
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BU9n4FKY;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BF5606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BF5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7632606A335
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7632606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcRkyIGj
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f03b268ea7so292169e0c.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:56:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BU9n4FKY
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2112012f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:56:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662564; x=1797267364; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eAhgIJpsD/Zgu0KwFSjqCXHWVjIcthjIQXdCxL1i5SY=;
-        b=dcRkyIGjZelWjVDBotwwdRkWsZv3vvcX7ytQhFAGP5IGVcAIgDf7QajYOJ+ok85uSr
-         oHgK3iQvXLJPoDBdY6a2pUD8e7uG+1jVhh/phHJ/X7F6lz1+hCho2glf0u6sJXSpsgj+
-         s4Mgy+2U6puoKmpzZJUeeotr+Kil0dMZ2hElynZ4L9ClmYJ0OV+5DxrDOeVzqBa2rtns
-         jrWI48J/3P5XTalIO6D8GUXPGbIodx/SJuaEJS7wBwi7UFPiFAmIFzyNH8YMd9gIfoY6
-         nVsywE6oeeNsKqqHVddRW2VcRhFF9rR4NCRvqGj/m1mS17CbG+b6SCi6bESvHY3ZDLP5
-         O8ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662564; x=1797267364;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796662576; x=1797267376; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eAhgIJpsD/Zgu0KwFSjqCXHWVjIcthjIQXdCxL1i5SY=;
-        b=1Ibkr7sOVfvPRcHrCdi12TKyVcN83XFzyhfdF26GF9V+c8PjPQ2gvteWK6aKTX91K2
-         MYVcSESpmwI0LTDiFHSZDibDh35B1Q3f63Q1uEcOsEijgA6b+QFx62V8nlVKsHh7/SfP
-         Arcyi/hd9a1s7wzMeqeotHr22dkfdl2H20iJzj/9UCoB6oVRcT3RMHpkPR3QFYYV60T/
-         P2bLvp0XgH5lTb5R3Muw6Bg3P7/rg7/VELmGeC/9x2iAg1Hg8LI3e4qyGpbsAF3UzvP+
-         ZrgNt/LR/gCEDMugkN9Cf8QFi25B+vzoxsaA+cHSKiz/y4WoEjouTRF1Iv45nz4/kUg0
-         GhjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEF2e6Dm+WkquKRG/LFDonFIfdSdy9bil09Q4A883/le8ei7n07KLhQd9YVc2ZJzGQqGpGx5vpTwmG80Sg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWeEflJ7UKDqZwyhc5Yi5HcPHsRI9rk6S3sQivm2LbX1h/bbEC
-	Rbhf5BSlHiRwV87dcRNDBbRfTq6Y0NElEkrn+4rsu15C87rF+tFKOTw5
-X-Gm-Gg: AZFdTZcUENICtYQO30aJCvDT3Jp8jaf8ss+/iqg7FnMd0/n1dTHuSeXby98QjrCOwBn
-	rr3QR3SF2O0DtbRYGWJOQF2XTskkJFeqR9za4luvzuY2SHwR+xuadCiUKe3d8pKmKlX9GXf+irb
-	nZ+s+nTZLFE6Cca83KYA0LNc8xuz4+It60mFRIizEgvzdPTeg5Ucj2EDUO176UkgSNzMgLm77T5
-	lh5dPYQBALOLjLOXybBOQtfByVAWljEGjLPKMM9D01KgEo71DlYj46p3CMM4xKnexkLOwZNY/cP
-	aMmu8r29dgprMp/c+h/nU+rS/7d6w7GYkAgol8o5IdRFwg6o9Bm2Gxz3iGL0YkXFUITY67t4Mtj
-	q6g3SojZzRxZmuWolun48PZa6KCzdNGoxMNMsvt6mZzAR9G4Ekprj/fvnEQ3tL+CJqFNys/Jxg/
-	wPk40tHPtH02Okz0QIvg1dA4kq84/mU78RtTzO2mZ96cdN6BVh1T6gkNFGqOtML149gOZGWlqif
-	vsYOmQ8T0ZBP2YePYXPXnhgLUgnrnFTLeyqKR6cbjFPZQU5AfSD+DOVThm52f2BNpr/UretIWq2
-	MPfYibPhfTK9pQeYbnkpPocvDQ/UoiBkwWlzRGzFpY4mPgXmxghXKEbGX7OyYr0YGPrbf2y5e7r
-	9JM2tgTr3COOowJ3WHKcqzGHAV4ncUNw=
-X-Received: by 2002:a05:6122:4204:b0:5ea:d1c4:7cbe with SMTP id 71dfb90a1353d-5f01d103ee9mr9227266e0c.23.1796662563849;
-        Mon, 07 Dec 2026 08:56:03 -0800 (PST)
-Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf4d6sm6195567e0c.10.2026.12.07.08.56.02
+        bh=HLAgc3GLf7QElPu4sZwicVa3tP+LYbNS6v1FEg8+HlY=;
+        b=BU9n4FKYzFoxw/19XinDsndlLSw02vgSrrD0vEROHKKlrmrGwS5RsIHLB6WKwmmP5t
+         49aPq95E2Ri44tyoXIwdcDgffMoDhyzebFOJxvXFB2vMDWDqkxuEGdGCi/bXjaPugDej
+         y2Dv4KTsunnq1sWmQTknXVjjLgn9QsDdR8jFP08JTpqQIQC0/u1ch6g2KPJnbmCuQ//H
+         MZfQz/W8kRqw7kbK7Oo5GCUwg/8f+OQltOuegJHClGw3/kb4QVCeElWr4aVSkFa83kXO
+         gWzuyLXlMP8DVzGkzT3FqygtY8Ccp/SIb2MXCPOEQYQ/AfeEod2O2S2ljO8Znqy3TD7Q
+         afHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662576; x=1797267376;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HLAgc3GLf7QElPu4sZwicVa3tP+LYbNS6v1FEg8+HlY=;
+        b=BAY6Lvi8Jg3/I+TlsmXIMXsxMjNNtJm/qSZXpqA8MTEOsFvllSjeIm7pQiMc5g0GpM
+         Tf/CCG923B22eKE0j3ePnVlZKhle3GH/twQ5Yg5Bv2SOAKaeBnT0Jm/F69xwrY7xV3jN
+         rwZ87QVjvjkS6PoK8mB4sNBhY96SFdQ6C1EWlJxyd8Xhq4GW1r6eRZAyzGQWvMUvkRaM
+         onLeKMVeT/NmCMZII5j+SlpNIgDyXhNmUiw9aFZ+gu2qy6pRm8JonoXn84hxGcWed1XJ
+         GyfsjERzuDgloUHzk6EMFsgmSyLlJuTMRGnsk+nXlNOGWC10BjniiLQf7y7zbqCDL/JR
+         nQdQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8yubslpkF8gRsyA6tE+O8zClNolI+WOr1Zz7+cK0ZLkumtpZePTTSngWVQ5eoERbrvBO1iumuT2Xl5WI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGreSjXM7VgFRuHtEITPNAC6aENpbal9kVggWFMaHYT1338ro+h
+	ss68cqnyJVvh0xr/XDdEmn2ZcYx64OQoKvm5CV7SJECvvs5qp0atYMrt
+X-Gm-Gg: AZFdTZfdmQp1Em5MyaXrEPXlDyXPX2cZ2KSwN1IyoK/hYisGajyb8hdecniZ8W6QGNW
+	GUVM0I73Epzbs0TpFWSVJ+RUYinKpo3HharfytqpFN+reJSpLSxIJXugOMSTfFVItSILjW2mv2x
+	mMokCzliyuLFpwtcs0U72tsRHpXEfQwukD0BTVXKWiImp2docz7mez7o+bDq5eVRX7phVe6wuHV
+	DtbDiy5tuxyCHSidzD6QuCHil80WrkKjxVy3oUqb8JenePrGCUVwoOV59FYk98Mn5BqCehfu74Y
+	Zk+Oj4HgZ4+g4IMRvVm0DP3OKQO4evw+PxSTlN9MZP4PjavFTfNLW3AOo9B1d94R6to1ObKetpm
+	9cZgyv1luCqmpo6pkmne7O4bALjLg/A2vooLSjahBN6V1jn0rdjcOgF8KOE/hwQLEE25n8yEA90
+	iKfDo5pY6+ICxpJ/mptzcNGjqV/f6nvYHzBT3ypnC8YHqjtAhmb23Fn9Cg4GF94HQBW6v6dQC8h
+	UqD53d0lVRqPmXAm7ntEs8XjK9innokApqkm9Z32VFxP+O3MCrfgIaqoanyk1AUcypEXliQyW69
+	mJfzV5b2rEoeQ7+2X/92HoJpPF703TLV2/mQ9ZevGVc/s2FU8N6yi6gu7LxJQ9aGwDlFopuf
+X-Received: by 2002:a05:6000:384:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4d1eae4563bmr20661832f8f.45.1796662576268;
+        Mon, 07 Dec 2026 08:56:16 -0800 (PST)
+Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:03 -0800 (PST)
-From: J Sangster <jdsangster24@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	J Sangster <jdsangster24@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-Date: Mon,  7 Dec 2026 12:55:48 -0400
-Message-ID: <20261207165548.334403-1-jdsangster24@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 07 Dec 2026 08:56:15 -0800 (PST)
+From: Alexander Letuchiy <asalde.le1@gmail.com>
+Date: Mon, 07 Dec 2026 19:55:53 +0300
+Subject: [PATCH 05/19] clk: mediatek: Add MT6895 apmixedsys clock support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,85 +91,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-clk-mt6895-v1-5-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ mfd@lists.linux.dev, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
-unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
-when the bmMixerControls bitmap doesn't fit in the descriptor.  The
-error propagates to the feature unit that takes the mixer as its
-source: parse_audio_feature_unit() returns before building any control,
-so the whole output path loses its volume and mute.  Before that
-commit, the parser stopped at the overflow and returned 0, and the
-units after the mixer got their controls.
+Add the driver for the MT6895 apmixedsys PLLs. univpll, mmpll, tvdpll
+and imgpll are shared with other masters and are voted through the
+hardware voter.
 
-The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
-such mixer units, 36 and 42: 3 input pins, 2 output channels and
-bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
-requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
-and FU 30 (Speaker OT 22).  Since the backport of the commit above
-(v7.3.6) the card logs
+MFD_SYSCON is selected because the hardware voter is looked up as a
+syscon.
 
-  usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
-  usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
-
-and has no playback volume or mute at all.
-
-Treat a missing or too short bitmap like a mixer without programmable
-controls: parse the sources, but create no mixer controls, so the
-bitmap is never read.  Unlike the parser before the commit above,
-which stopped at the first input pin, all sources are parsed now, so
-the feature units on the other input pins (on the AE-X, the mic
-monitor mute/volume units 35/38/41/44) get controls as well.  The
-limit of 256 matrix entries stays a hard error.
-
-Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: J Sangster <jdsangster24@gmail.com>
+Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
-Tested on a Sound Blaster AE-X: v7.3.6 sound/usb reproduces the missing
-Speaker/Headphone volume and mute; with this patch they are back and work
-(volume steps and mute measured through an analog loopback).
+ drivers/clk/mediatek/Kconfig                 |  10 +++
+ drivers/clk/mediatek/Makefile                |   1 +
+ drivers/clk/mediatek/clk-mt6895-apmixedsys.c | 128 +++++++++++++++++++++++++++
+ 3 files changed, 139 insertions(+)
 
- sound/usb/mixer.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index 37850f34c..84a689eb5 100644
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -2539,15 +2539,29 @@ static int parse_audio_mixer_unit_v2(struct mixer_build *state, int unitid,
- 	struct usb_audio_term iterm;
- 	int pin, och, err;
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index def289c1d8c1..8ea40f08a24f 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -373,6 +373,16 @@ config COMMON_CLK_MT6797_VENCSYS
+ 	help
+ 	  This driver supports MediaTek MT6797 vencsys clocks.
  
--	if (input_pins * num_outs > 256 ||
--	    mixer_bitmap_overflow(desc, state->mixer->protocol,
--				  input_pins, num_outs)) {
-+	if (input_pins * num_outs > 256) {
- 		usb_audio_err(state->chip,
- 			      "invalid channels for MIXER UNIT %d: input=%d, output=%d\n",
- 			      unitid, input_pins, num_outs);
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * Some devices have no or a too short bmMixerControls bitmap.
-+	 * Failing here would drop the controls of the units that take
-+	 * this mixer as their source (e.g. the output volume), too, so
-+	 * treat it as a mixer without programmable controls: parse the
-+	 * sources, but don't create mixer controls.
-+	 */
-+	if (num_outs &&
-+	    mixer_bitmap_overflow(desc, state->mixer->protocol,
-+				  input_pins, num_outs)) {
-+		usb_audio_info(state->chip,
-+			       "MIXER UNIT %d: bmMixerControls too short (input=%d, output=%d), no mixer controls\n",
-+			       unitid, input_pins, num_outs);
-+		num_outs = 0;
++config COMMON_CLK_MT6895
++	tristate "Clock driver for MediaTek MT6895"
++	depends on ARM64 || COMPILE_TEST
++	select COMMON_CLK_MEDIATEK
++	select MFD_SYSCON
++	select REGMAP_MMIO
++	default ARCH_MEDIATEK
++	help
++	  This driver supports MediaTek MT6895 basic clocks.
++
+ config COMMON_CLK_MT7622
+ 	tristate "Clock driver for MediaTek MT7622"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
+diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
+index a0bba466bb93..5e66dae32a41 100644
+--- a/drivers/clk/mediatek/Makefile
++++ b/drivers/clk/mediatek/Makefile
+@@ -34,6 +34,7 @@ obj-$(CONFIG_COMMON_CLK_MT6797_IMGSYS) += clk-mt6797-img.o
+ obj-$(CONFIG_COMMON_CLK_MT6797_MMSYS) += clk-mt6797-mm.o
+ obj-$(CONFIG_COMMON_CLK_MT6797_VDECSYS) += clk-mt6797-vdec.o
+ obj-$(CONFIG_COMMON_CLK_MT6797_VENCSYS) += clk-mt6797-venc.o
++obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o
+ obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
+ obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
+ obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
+diff --git a/drivers/clk/mediatek/clk-mt6895-apmixedsys.c b/drivers/clk/mediatek/clk-mt6895-apmixedsys.c
+new file mode 100644
+index 000000000000..753650e17fda
+--- /dev/null
++++ b/drivers/clk/mediatek/clk-mt6895-apmixedsys.c
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2021 MediaTek Inc.
++ * Author: Ren-Ting Wang <ren-ting.wang@mediatek.com>
++ * Copyright (c) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
++ */
++
++#include <dt-bindings/clock/mediatek,mt6895-clock.h>
++
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++#include "clk-mtk.h"
++#include "clk-pll.h"
++
++#define MT6895_PLL_FMAX		(3800UL * MHZ)
++#define MT6895_PLL_FMIN		(1500UL * MHZ)
++#define MT6895_INTEGER_BITS	8
++
++/* PLL voting registers in the hardware voter */
++static const struct mtk_pll_hwv_regs pll_hwv_regs = {
++	.set_ofs = 0x190,
++	.clr_ofs = 0x194,
++	.done_ofs = 0x140c,
++	.set_sta_ofs = 0x1464,
++	.clr_sta_ofs = 0x1468,
++};
++
++#define PLL_FULL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
++		 _rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,		\
++		 _tuner_reg, _tuner_en_reg, _tuner_en_bit,		\
++		 _pcw_reg, _pcw_shift, _ops, _hwv_regs, _hwv_bit) {	\
++		.id = _id,						\
++		.name = _name,						\
++		.reg = _reg,						\
++		.pwr_reg = _pwr_reg,					\
++		.en_mask = _en_mask,					\
++		.flags = _flags,					\
++		.rst_bar_mask = _rst_bar_mask,				\
++		.fmax = MT6895_PLL_FMAX,				\
++		.fmin = MT6895_PLL_FMIN,				\
++		.pcwbits = _pcwbits,					\
++		.pcwibits = MT6895_INTEGER_BITS,			\
++		.pd_reg = _pd_reg,					\
++		.pd_shift = _pd_shift,					\
++		.tuner_reg = _tuner_reg,				\
++		.tuner_en_reg = _tuner_en_reg,				\
++		.tuner_en_bit = _tuner_en_bit,				\
++		.pcw_reg = _pcw_reg,					\
++		.pcw_shift = _pcw_shift,				\
++		.ops = _ops,						\
++		.hwv_regs = _hwv_regs,					\
++		.hwv_bit = _hwv_bit,					\
 +	}
 +
- 	for (pin = 0; pin < input_pins; pin++) {
- 		err = parse_audio_unit(state, desc->baSourceID[pin]);
- 		if (err < 0)
++#define PLL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
++	    _rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,		\
++	    _tuner_reg, _tuner_en_reg, _tuner_en_bit,			\
++	    _pcw_reg, _pcw_shift)					\
++		PLL_FULL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,	\
++			 _rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,	\
++			 _tuner_reg, _tuner_en_reg, _tuner_en_bit,	\
++			 _pcw_reg, _pcw_shift, NULL, NULL, 0)
++
++#define PLL_HWV(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
++		_rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,		\
++		_tuner_reg, _tuner_en_reg, _tuner_en_bit,		\
++		_pcw_reg, _pcw_shift, _hwv_bit)				\
++		PLL_FULL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,	\
++			 _rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,	\
++			 _tuner_reg, _tuner_en_reg, _tuner_en_bit,	\
++			 _pcw_reg, _pcw_shift, &mtk_pll_hwv_ops,	\
++			 &pll_hwv_regs, _hwv_bit)
++
++static const struct mtk_pll_data plls[] = {
++	PLL(CLK_APMIXED_ARMPLL_LL, "armpll_ll", 0x208, 0x214, 0, PLL_AO, BIT(0),
++	    22, 0x20c, 24, 0, 0, 0, 0x20c, 0),
++	PLL(CLK_APMIXED_ARMPLL_BL, "armpll_bl", 0x218, 0x224, 0, PLL_AO, BIT(0),
++	    22, 0x21c, 24, 0, 0, 0, 0x21c, 0),
++	PLL(CLK_APMIXED_ARMPLL_B, "armpll_b", 0x228, 0x234, 0, PLL_AO, BIT(0),
++	    22, 0x22c, 24, 0, 0, 0, 0x22c, 0),
++	PLL(CLK_APMIXED_CCIPLL, "ccipll", 0x238, 0x244, 0, PLL_AO, BIT(0),
++	    22, 0x23c, 24, 0, 0, 0, 0x23c, 0),
++	PLL(CLK_APMIXED_MAINPLL, "mainpll", 0x350, 0x35c, 0xff000000,
++	    HAVE_RST_BAR | PLL_AO, BIT(23), 22, 0x354, 24, 0, 0, 0, 0x354, 0),
++	PLL_HWV(CLK_APMIXED_UNIVPLL, "univpll", 0x308, 0x314, 0xff000000,
++		HAVE_RST_BAR, BIT(23), 22, 0x30c, 24, 0, 0, 0, 0x30c, 0, 5),
++	PLL(CLK_APMIXED_MSDCPLL, "msdcpll", 0x360, 0x36c, 0, 0, BIT(0),
++	    22, 0x364, 24, 0, 0, 0, 0x364, 0),
++	PLL_HWV(CLK_APMIXED_MMPLL, "mmpll", 0x3a0, 0x3ac, 0xff000000,
++		HAVE_RST_BAR, BIT(23), 22, 0x3a4, 24, 0, 0, 0, 0x3a4, 0, 7),
++	PLL(CLK_APMIXED_ADSPPLL, "adsppll", 0x380, 0x38c, 0, 0, BIT(0),
++	    22, 0x384, 24, 0, 0, 0, 0x384, 0),
++	PLL_HWV(CLK_APMIXED_TVDPLL, "tvdpll", 0x248, 0x254, 0, 0, BIT(0),
++		22, 0x24c, 24, 0, 0, 0, 0x24c, 0, 9),
++	PLL(CLK_APMIXED_APLL1, "apll1", 0x328, 0x338, 0, 0, BIT(0), 32,
++	    0x32c, 24, 0x40, 0xc, 0, 0x330, 0),
++	PLL(CLK_APMIXED_APLL2, "apll2", 0x33c, 0x34c, 0, 0, BIT(0), 32,
++	    0x340, 24, 0x44, 0xc, 5, 0x344, 0),
++	PLL(CLK_APMIXED_MPLL, "mpll", 0x390, 0x39c, 0, PLL_AO, BIT(0),
++	    22, 0x394, 24, 0, 0, 0, 0x394, 0),
++	PLL_HWV(CLK_APMIXED_IMGPLL, "imgpll", 0x370, 0x37c, 0, 0, BIT(0),
++		22, 0x374, 24, 0, 0, 0, 0x374, 0, 13),
++};
++
++static const struct mtk_clk_desc apmixed_desc = {
++	.plls = plls,
++	.num_plls = ARRAY_SIZE(plls),
++};
++
++static const struct of_device_id of_match_clk_mt6895_apmixed[] = {
++	{ .compatible = "mediatek,mt6895-apmixedsys", .data = &apmixed_desc },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_apmixed);
++
++static struct platform_driver clk_mt6895_apmixed_drv = {
++	.probe = mtk_clk_simple_probe,
++	.remove = mtk_clk_simple_remove,
++	.driver = {
++		.name = "clk-mt6895-apmixed",
++		.of_match_table = of_match_clk_mt6895_apmixed,
++	},
++};
++module_platform_driver(clk_mt6895_apmixed_drv);
++
++MODULE_DESCRIPTION("MediaTek MT6895 apmixedsys clocks driver");
++MODULE_LICENSE("GPL");
+
 -- 
 2.56.1
 
