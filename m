@@ -1,123 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796612667;
-	b=v6fRd9aQuFqD2PzJ+w4x96sfAup7aoJCwKoX1eHWcgyxIIPguu8GT2zhtKs6RdSK13Qk
-	 MGu3Xf3jy8LfeOmKnZ3xpnf3NcTPlDFgxHcgHMdGgSgANaEbJf8ETxVVM1B0XhJxeYVCy
-	 cgZe11r2m1vp4NvdVAp+prUROETsId8Bls5385nGEK7pH8Z13JOx4+AJ0b+vGkezUfEDE
-	 lIEhblsbW2OGhuWwyGQHnieuFcLxDPbgzQEd53wGLCFTaRge/us4K1inNkoeP64cqHI95
-	 p2wJ+EwzVrXeK12dfwr/I91n5evn3yAjkfo5npXoQk0dr6qEvNgYf0xX5Bl4j97WY1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612667;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=cK+Fm5Ac1bOflVTChKeDbj8OkSlvJt37+yLV43idSdo=;
-	b=cJiXfHzHzo+GmW4xTlgpVrht0DqJ46D4nqQHzGctqC6HyJJwockviF/2tHC5OeFDHxTj
-	 1sBzW1OD8DcOmWZgucfLugR2oZ1z9631lmHweb9oleBF5Su29CLRxsIxUwbPTuLcddiRu
-	 epDFow1ofNNw5I5KNjV+rSIx1kD45+0ww4P6vJZPv6kHJ1Z+aFCF93DH4LhzR3rguwnOk
-	 71+9K82XQAsXGQuv7XVwlfB9UOss4Ixf979TzNmIjveD4uDISkfA23wP3dOiHKOyx13qC
-	 kx7ET0J/iRD0wjM8fVg+6AWuov3cibBOVsRg7RNkXCKpnouqeeZDS0kmutTaJJya7wA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OJBeQkFT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VW0cRQUa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796612728;
+	b=rBnXSihJWPVjewUtll1S926h9GuEfp1s2IWZ5l1Ip/ZiiAY4+i6HiK5BEXV+PWWj4bxZ
+	 JT5D/6vki2RGWWmZYstFppdlZRL/amuSr70hIW5+RJYqrey3gNUAoE04diQ97figdVfwA
+	 NxgMmdjemN10+CVahsu8Y3rWVtGSrRqk4kJGLkXw6M6zpo2v6mNuZqU9/Rn+OahN38pVj
+	 IQr4xssZKoqftEp50XPtGXywgi0mbuuPC0mv8tG7afFBtti+in2hzU3fZcBiTIoVmHu5E
+	 FvYheAehbLQuyIPgwI6Rirr+iHoc+4f3mkmlOxxGfA2sOtWNEnSAUJ+ST2ikGGmLFKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612728;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wyI59UQ90R9FfAlzjxtrZgoAPTio4dc5j/Xcv5e+Bbk=;
+	b=XX2BqkW1GH1K2ApVZz0X6pCTpIfFhe94A6SkLzXbiDwmW/WfOIt3Cna3nIc6N0GobkaR
+	 ACKe0fJiMJZ0tcNUFoM0teccAHb6GdPS13BXYiw3M1NVn/bGqz+Ngg0lHnJxL+gWNAN2V
+	 GSPmJS5Gq+VeYf5voHKtd6uIvz8Aa4gEBBayJJoZXwp4sl6r9tGcZOcESKPy76iam3OIX
+	 6zcTMtcdthw0kD/2u52APx8BEzoxSY28TvGwm/vV82VAME+rLFxGXmPe1axhQsMgQKmMS
+	 Dx+8OJAGYBPaEPYmo2VP/287vVphMrCVWkIu5yFJmYS/uCelX040E5UrYmY2oTBitBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mAfKBgDM;
+	arc=none smtp.remote-ip=95.215.58.106
+Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3A8606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F3A8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2708606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:05:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2708606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OJBeQkFT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VW0cRQUa
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B706vQw1665034
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 03:04:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cK+Fm5Ac1bOflVTChKeDbj8OkSlvJt37+yLV43idSdo=; b=OJBeQkFTfB3nqbim
-	qY2rTBEcbRjBUVjg5eUK85pUCLq1yde39tK6j0fSl2EvHmw5wzXfIJfrPnyQoSQd
-	WK9f1/Wl6cY02EFthI/NNRO+Y/8nKMTYhaCFVs9VQACj9xlJ/rph+iPBpFT372jS
-	8tAnzVjyKZCpxOp037xMvvgXUdHlvBNeO71IzcDQzgLZGkJJmKbWMBi7ZesZ7iMF
-	uuZg0DNivJWDnf8F5IuJHd26bkZpQoEl8VvVWC5x9q8CDgWUNN/+/4HVNxAgvFNM
-	5/G0iNSrLOClaIs03kuDy2cIfvSdjgRiBVih2cPEqMfPm7b9dmhUVDT9sZnwkr1h
-	VMmMsg==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjtn8v4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:04:19 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67d98b79858so4709036d50.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:04:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796612659; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jTyd/ZU/fM2y3zuP6Rq9FQtdCxokHidKeDtSGdBwoQAyh282Ec7DdO3HVnDT5cpMm7
-         arferaza9QCKr5ZbhmIshsUgvA5X2WbSC4yQOM3i9aFhlcgbkcTBRhMRASMGGgComY/w
-         EzUY0bM1ZCQAguOOTmwuROETO+Klg5WD6XMjvnrJhJlCyPczCy//Bn/Q3QkpuiFsy+ef
-         1z7yNP8Ho7FTPtfqt8WO3aJ76f/MorN9HUNcUT9gSLnf6kI6GvH43UjVwj0Qm7ETC08G
-         +DRKoDMyw3z+ObnG4OVInObEaI0dT43M+0S6XUiNz9rnO9kbs4bueGEe5TZIgHu2PQkx
-         uOKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cK+Fm5Ac1bOflVTChKeDbj8OkSlvJt37+yLV43idSdo=;
-        fh=DoiQ7zXAC3w7i/3a49UfCS9VXjOeofPWqC3wDiIkb4U=;
-        b=pYS0uFiFdx+qO/37gkVhcqKXL3Pj0wTcpGUI2dA0EdkijNacQpKZW+r1u8uMC6+kQG
-         o4ilKxPk4JqAKZYZ+wabzhQj0LhcKFV6TUFUH8T7qqiixpjn8v03i0np3L1ysbp0xuU1
-         ShrVLbaAzx3MDlfN8BZpe/XF9UavMBJ6i1jU6OJ73OYIvyNSYthRhwRCW4L9v4CwPujf
-         01xCKs5p6j/fuddQJ9jhpC/j6YdK7zU7LfNpRql6N+a248p1Kiiln1JP4DcfLvKCk0i2
-         X85iTBTs2LDqUeG+boRFaFmZOx+a7jTfM8lt7RggczFJ1buERxWwNxjAfi837uDTK4yv
-         gq/Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796612659; x=1797217459; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cK+Fm5Ac1bOflVTChKeDbj8OkSlvJt37+yLV43idSdo=;
-        b=VW0cRQUaJRlPJ095ynxY5w1R4T5MvLW8m3A7RQN6sIx9Q0h5G8EDLojz+v++EtUmPF
-         eK4PoW/tvwrShwG5N2U3QB1n3hFrviLhdsIqE4OCeuVQuJjqJhdmTxDRtYFnkzP4KUQF
-         YW8NshN4Ijs/YoPmAR2vOkPR3sZfXOhVPiKEEyr2oSy8n+JsoLDhupreJlW61q9RHwkk
-         +JCtBw9UV6NZMjmNtCgwAPUjE/le4Mf/KpVt7s/cF/2M6f28zIcOsGo5JHaXp3lq7QXW
-         idwpb5EH9XtpO0zH43fFJjOVNhJOVhw+c5egFBZrkMuobtOpwDE5p1TqdnlhHVstrMYr
-         Q4IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612659; x=1797217459;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cK+Fm5Ac1bOflVTChKeDbj8OkSlvJt37+yLV43idSdo=;
-        b=SgVCKN1ElnKN2bruJLuoRBv655lvmfXfO3ISYXvhUSIASYHCtY+jpcvXh2XBh6ZsSl
-         omlX3Bkn18S8dg78rsOuL6t5ZUYwPtQCnf88foon+eWww4JQCyD0Es/yT7kDBSaHzUJM
-         kLJAXYVaFtPiZz5K1n2qE1Rk/vSdGebrF3T3FlP1XaKZV29ofLRp26c25bgSTqrHlc+p
-         VXefKvpUzsDKzhVT3EYA65naJITGzlzpCPxmgmH4JDPOYDjtGlOuepRywXoW2wZMZ2PI
-         iF6dJ6L3lR609cmln02Rrd+nPSsduOoQcVmGr8B9tKC22uCcGJqT4yLJPSGumCARdE4P
-         zZwA==
-X-Forwarded-Encrypted: i=1; AL+hErHsD9LlYQ4UcIyyOj3dFo87Uf6cBAhh7ziatD9eTGkfxS9shuoHN4OmTBO4SXzlvtByy7ciHa+lghX4S/0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtRHiFZpmltm8WGm7uupuG84FeXsSH/hOTRqMOXCBXPlDigvpt
-	8Cr7mGIKYXUX0pY1dKrjtiLu+JSmGra0ZpZ6Qw1E5ScO4JXmWamDVq90/ajnePcafTxfkqZHakP
-	PaFo3We583M61Piznvz6yO67YR16PybGmeB4ihIeYnLGPh3QLXGnl8JnTnPiu+Gv03qPR60ifcO
-	t3TNWbVYrTdslaxX1lRNNeuTCK2UdlGxKUTXAGG8IlFw==
-X-Gm-Gg: AZFdTZfJ4sg4HLMnVQe1KM/7AmhZKhVu6FSm4BEkYKVkQ7nAmuXEvk5OAq8WZ1IKzQX
-	fTQBxKv6sqz/hYC4TaKCtlNAjPmcBgH5I60NYMz4D7CwpQHX1J010ivQx/WRI3JOzqYesUPrlSJ
-	sY7t7GNpvycMGT+Sq2Ubx2zf1XdvngXSBkHOXHsorQYJn8I8rpvXS6Dnt/0g==
-X-Received: by 2002:a05:690e:168d:b0:67d:bd3b:3b63 with SMTP id 956f58d0204a3-67f6ec69ddcmr5379685d50.30.1796612659101;
-        Sun, 06 Dec 2026 19:04:19 -0800 (PST)
-X-Received: by 2002:a05:690e:168d:b0:67d:bd3b:3b63 with SMTP id
- 956f58d0204a3-67f6ec69ddcmr5379672d50.30.1796612658666; Sun, 06 Dec 2026
- 19:04:18 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mAfKBgDM
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3X9b1xhK3YfYefD1Ct+oVar6e5H6IP9H3qA6fggq1qs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796612724; v=1; x=1797217524;
+ b=mAfKBgDMXg0GALaL+C3fWCUSMscRoVGgIF26Jy75Z4FOhfphd7I7uv6b4SH1wCT2d5Fq51e9
+ t8gXu9YQXYvLjkZLtlAKTIiVCDMRYYBUjouAHuJn/MkW2KFnpyqWzfxI/THH/nZigciv819I9m1
+ mUmY3hOIhJzEMtNo6n+uKRxg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 377810e92453f7b8;
+	Mon, 07 Dec 2026 03:05:23 +0000
+X-Mizu-Trace-ID: 377810e92453f7b8
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v7 00/13] cpuset: rework local partition logic
+Date: Mon,  7 Dec 2026 11:04:56 +0800
+Message-Id: <20261207030509.3673785-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,66 +69,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
- <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
- <455ce07b-e640-4b2b-a4ae-8701801d1148@kernel.org>
-In-Reply-To: <455ce07b-e640-4b2b-a4ae-8701801d1148@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 11:04:06 +0800
-X-Gm-Features: Aa3M54pNmhDWJ1d2LrXxT3O6250neePMF6uq9NHvZ7k6jR1X_PjNGu8lndKM4JE
-Message-ID: <CAPTcHHRcKVb3AiZ7t26S97LdqmRxVWm2g=C=UVmECCbEF-=kqA@mail.gmail.com>
-Subject: Re: [PATCH v5 4/5] arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAwNiBTYWx0ZWRfX/vewTMYvRq97
- 1UWIh+pzlsPG3YFE4Sb2w4wDgiZKTyTTzWcHSi62EDElKB81I/Ln9AMnX3TqnkANzxXG00LBYv0
- 5NCixc3IpopiGj57j/3/VsWUGZjdnxAPcQF3VGUUEuZpgbuvQAuXWY8+XTtQLx1NKH5dLV3YY21
- 3zxT+T5Iw3z/uWYYm5XvC98CwW7J1Xz3txG0hEefxTqNLxQpneXDSCwRQTpb7JSMbrAasbqD6TR
- Pgvkapyl7Mq7Tippl2q3uQrmFjfv/BC87rlbdI1sbQ+GGS5EZW0qhqr4M09d8ekSNdpjxUR9QZL
- Yl91XBpXzaW+6qKqNeLvc3DtZwiZYMKSbcAB0yfrKUEcWQTuGich+I0RWSa+mnIyiHaZeJBia0I
- 3mBtSYPBUG25yMx0Wlf48CyM5pyLUzSDp7tH1oMWOPj7SbnbGV2rw9qcWJm7xPa9r7CmeY3Kf5a
- evc6w9WhlLRg5UgGndA==
-X-Proofpoint-GUID: 7sB-ovIJTaJ7uOkIwMPvcSFNa1r-UxOk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAwNiBTYWx0ZWRfX5r1HglCZtGtn
- hKrCGlQDKrEHLVCPUkR3oeKkLFR1mDuFmgzUrzFhMIiOaT9lilblOTtldBUkoTzs2U3HqEspn94
- noXB3AwrQ+JUKDjoUaotX5EX6tuxPCk=
-X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b162233 cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=Rujftm9LrHweBS1kcrIA:9
- a=QEXdDO2ut3YA:10 a=nd2WpGr1bMy9NW-iytEl:22
-X-Proofpoint-ORIG-GUID: 7sB-ovIJTaJ7uOkIwMPvcSFNa1r-UxOk
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_07,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070006
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 11:19=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
->
-> On 04/12/2026 07:22, Hongmei Xu wrote:
-> > Enable the Qualcomm eFuse Ethernet MAC address NVMEM layout driver for
-> > arm64 builds.
-> >
->
-> Why?
->
->
-> Best regards,
-> Krzysztof
+From: Ridong Chen <chenridong@xiaomi.com>
 
-this commit messge is misleading, will change it properly. The aim is
-to enable the newly added NVMEM_LAYOUT_QCOM_ETH_MAC driver.
+This is v7 of the cpuset local partition rework [1], which I started
+while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
+preparatory changes at the start of the series have been posted
+separately, last as [2], and merged into cgroup. This version is based
+on cgroup/for-7.5 and only has the part that consolidates the partition
+state changes into common helpers, the remaining parts will follow.
 
-Best Regards,
-Hongmei Xu
+The partition state of a cpuset is currently changed in many places, and
+local and remote partitions are handled by different code.
+update_parent_effective_cpumask() alone handles five partcmd_* commands
+for local partitions, while the remote partition helpers open code the
+same updates of partition_root_state, prs_err, effective_xcpus,
+subpartitions_cpus and isolated_cpus.
+
+The idea is to have one set of common helpers to enable, disable and
+update a partition. Local and remote partitions only do their own
+validation and then call these helpers, and all partition related
+state is set or changed only inside them. After this series:
+
+     update_prstate()        update_cpumask()
+     update_cpumasks_hier()  cpuset_hotplug_update_tasks()
+                          |
+          +---------------+---------------+
+          |                               |
+          v                               v
+  +-------------------+         +--------------------+
+  |  local partition  |         |  remote partition  |
+  |                   |         |                    |
+  | validate_local_   |         | remote_partition_  |
+  |     partition()   |         |     enable()       |
+  | local_partition_  |         | remote_cpus_       |
+  |     enable()      |         |     update()       |
+  |     update()      |         |                    |
+  +-------------------+         +--------------------+
+          |                               |
+          +---------------+---------------+
+                          |
+                          v
+  +------------------------------------------------+
+  |  partition_enable()                            |
+  |  partition_disable()                           |
+  |  partition_update()                            |
+  +------------------------------------------------+
+                          |
+                          |  partition state, only changed here
+                          v
+  +------------------------------------------------+
+  |  cpuset:  partition_root_state, prs_err,       |
+  |           remote_partition, effective_xcpus,   |
+  |           exclusive_cpus                       |
+  |  global:  subpartitions_cpus, isolated_cpus    |
+  +------------------------------------------------+
+
+  partition_enable()  - make a cpuset a valid partition root, or switch
+                        a valid partition between root and isolated
+  partition_disable() - make a partition a member or invalid, give its
+                        CPUs back to the parent and propagate the change
+  partition_update()  - update the exclusive CPUs of a valid partition
+
+A partition is disabled with partition_disable() directly, for both
+local and remote partitions, as giving the CPUs back to the parent needs
+no partition specific handling.
+
+With this, every caller follows the same pattern (validate, then
+enable/disable/update), and it is much easier to see where and why a
+partition state changes.
+
+Patches 1-3 introduce the common helpers and patches 4-6 use them for
+remote partitions. Patches 7-12 add validate_local_partition(),
+local_partition_enable() and local_partition_update() and convert the
+local partition paths, including the hotplug path, to them. Patch 13
+removes update_parent_effective_cpumask() and the partition_cmd enum.
+
+The series is meant to be functionally equivalent, except that a valid
+local partition updated by its parent or by hotplug is now validated
+with the same rules as on the other paths, and the failure reason of
+an invalid partition is kept more accurately. For example,
+PERR_CPUSEMPTY of a partition with empty cpuset.cpus and
+cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS when its
+parent changes.
+
+The remaining parts of the rework, e.g. validate_remote_partition(),
+removing the partition field updates left outside the helpers and
+simplifying update_prstate(), will be posted as a follow-up series.
+
+test_cpuset_prs.sh passes with this series applied, with no boot option,
+with isolcpus=10-11 and with nohz_full=8-11.
+
+Changes in v7:
+  - Rebase onto the latest cgroup/for-7.5.
+  - Split v6 patch 11 into adding and using local_partition_update().
+  - Address the review comments from Sashiko, Waiman and Guopeng.
+  - Link to v6: https://lore.kernel.org/all/20261129024431.2485721-1-ridong.chen@linux.dev/
+
+Changes in v6:
+  - Rebase onto cgroup/for-7.5.
+  - Address the review comments from Sashiko and Guopeng.
+  - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
+
+Changes in v5:
+  - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
+    patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
+  - Call partition_disable() directly, instead of local_ and
+    remote_partition_disable().
+  - Add validate_local_partition() in a separate patch.
+  - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
+  - Add __maybe_unused to unused helpers (Guopeng).
+  - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+
+[1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+[2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
+
+Ridong Chen (13):
+  cpuset: introduce partition_enable()
+  cpuset: introduce partition_disable()
+  cpuset: introduce partition_update()
+  cpuset: use partition_enable() for remote partition enablement
+  cpuset: use partition_disable() for remote partition disablement
+  cpuset: use partition_update() for remote partition update
+  cpuset: introduce validate_local_partition()
+  cpuset: introduce local_partition_enable()
+  cpuset: use partition_disable() for local partition disablement
+  cpuset: use partition_disable() to invalidate local partition
+  cpuset: introduce local_partition_update()
+  cpuset: use local_partition_update() to update local partition
+  cpuset: remove update_parent_effective_cpumask
+
+ kernel/cgroup/cpuset.c | 831 +++++++++++++++++++----------------------
+ 1 file changed, 377 insertions(+), 454 deletions(-)
+
+
+base-commit: d2184674694f407e88b378f1f99b88d20e01d9da
+-- 
+2.34.1
+
