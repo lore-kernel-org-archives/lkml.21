@@ -1,49 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663676;
-	b=YetlxhZCTNuSpYuPf5cfAKFa+VHJmfNjImxWVroZ8gnWcLGCW82CsHkGKH07x+VuW6kw
-	 Ya0S4y9bJprc+xv3FoUqMcwtlZW9RY5DgKEMY5I6eUiPtdq6I6vf/lgwT0ycvmpkevVJC
-	 Wixco1RM3QFju6ZMgVNfYfupg/iL2T0pQJ8Fy5iFiDGw4jdlP8Jg9Nly2fZLQJ6CGdXBk
-	 bpRM4RauBrYS9OHxqvMUlKWs8WjdDm48zciuJVSgsp9X8xdm419PH94yRHaZElhO1bCRr
-	 8XMTi+KEas+9VW5kI9vntawvyLIjzjOS8DvPxVuS3pZ/71F/qz88AGijJ/j71XQpzrg==
+	t=1796663732;
+	b=pINux2b/jwy14ol2lsCaBkswiXzVMOoTdepB8n9z53DgbVQVfbcKzozATP4PGQ7/QW1k
+	 xX7oK0BezXiUwVt+fCklzKk4ytFhbkh+hIPPQTpUv6TVTvF5tZF5uK5cD20aByJgRuWc0
+	 DzRy7QkwT7VdJ8lfXthFwIBvYlYAEEpvb361BRlAyytvSC98d7qBBeCycDmdWGgkSQ/vX
+	 42AmAF3IUq6q2iS+ZODChPxx9XoVs9k/Box7jlnHf6DCH+cA802x5lZnk5BQ25fGo4VVB
+	 x39OyEDZjTafF200Fv4Ccbdu9aJOwcDGzNj60GNwYw/k8uKvRoLtO9cGs41ObVsrySw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663676;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=I1orW2wAn4ggT0jOA2F+jMyh5qCFD7MCnVP/DWq+uyU=;
-	b=eBkdmsJYK4Iv86hsPMIaMbX9w5h8fhdxkw8m2EUQJ5q9rEY/lO4vY1xPWVYY7Xee3zlq
-	 WG4UyObpNltmj1vhx/5ibB7+XjJZMLKcdqWtraz6RDgV2SMzqNKYeFCfRCb+2N4HYZllh
-	 643/elkNIvuETWzlsUifD3iBIAlaNQTXit6cO8F+SvNjok+xoy2LN4Vcs0vnmAayk2wWE
-	 gqITGyFYbVTvos7BBO10Rjrkjrw8Bnl/Q5Lj55or9ucHcA+u8n8p3glF/c1+lEKNhsyMC
-	 4IllOjaAD23seK7tF4wsBeIW8/m7VMlo8kNCMObz89dmR4C+EeHD2u6/f1pCLQGx+kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
+	b=X7YsJcgG/77iq7vIFIuNDNR2eK590f2WFj7ov+NkwWYxvIVegjSJtQKDOpPz32Md3sPq
+	 Fxra4H04NqUTKxMcs1Uvl81bQW0EYZyqCzak75B+GbEFo5dDg6/v5wZ1+BfOkyUIXuw58
+	 tz93hYL/Hwzu84/0QC/XMnNjHNci1sim1QYQMQTr5gRfNuOQO5Vu1NxsDQYxcxwhYndP8
+	 luhe2F+7S1kPgVwxTKc21pzG0fJ7+LLTTq7wcag6aa7UseWHI4IKfxorQfHx6SFDiqD3M
+	 8RRApyBKHrvBGC0tnpcXGxk+4rpeFym5NdJH/Xt16e4DvU9LKY+UxTAKftCR95Or89Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=H3O3LXv7;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7EF2F606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF2F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=cs.unc.edu;
+	spf=pass smtp.mailfrom=cs.unc.edu;
+	dkim=pass header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=CBYPLbHF;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA77F606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA77F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cs.unc.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.unc.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=H3O3LXv7
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 898AE1476;
-	Mon,  7 Dec 2026 09:14:31 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3DD433F7B4;
-	Mon,  7 Dec 2026 09:14:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796663674; bh=XKztULbklMXiG+dM/4Y559Q1v2mrs5OFpvACbrQ45CI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=H3O3LXv7J3hoUqM3/LxDNfAbPf/2qktqK/rf/Q6lscQ7iQVZwfUR7jArOhyUA1R38
-	 wIxEX46hf/hcNbeQGJcw3UWhkCaVYPomNhGSf9e3NwT6aicK3XZO+uoCMy61Lh287M
-	 LAFaBXrmd1rkgYTMq6C+rshtfcvUnKFcB5WGSXyE=
-Message-ID: <7dab041e-3d9a-4933-a17e-119ab3884236@arm.com>
-Date: Mon, 7 Dec 2026 17:14:30 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=cs.unc.edu header.i=@cs.unc.edu header.a=rsa-sha256 header.s=google header.b=CBYPLbHF
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921e49d62d4so22201826d6.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:15:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cs.unc.edu; s=google; t=1796663730; x=1797268530; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
+        b=CBYPLbHFlO5ccmUoHhzMxFfTHUVp5C5zH5Vq3rACZ5nMwP74j66srFF/mNekuvSGx9
+         U/y1Zmp5eyo52/jUKHxGFaYg3uTvayp6pjSLUq31jG0WQqW50DtDQgILDk4ejkIacvIo
+         ZVl1yikzUfz4Oer2miQSxGVEg73y00UXSpTpzja2E2v0cVYsU5paX88i6Rb7C5oevaPb
+         Y/CakwLgWKjJpEs5h/3DFMmTcVBWCebBrWXMfkpfkAVlxOel8AQUeAj4bhcGBx6+lYb/
+         CctZTIyboc9C29UmOBwQSaDgPPiDqsSmdWQwfV6qTH09mE76NmjQfXtRKcHDifd8iFMF
+         wXpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663730; x=1797268530;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pa0La+wyijMEEHxoVA8jr87KVYoL7wtl5qYxamjmTKo=;
+        b=EG1uEGotbOid680mrlQm9YbUdL6nYrUV7N6fyBVSvBjZZGSZAaGwscG08AUlEGTLXA
+         7UUUNCiKdy4d23YnmJxEfP90Ul9P2GNO64mKBqMzJ+FRJUX7Pn0vpBAreJfp1hPfAc1u
+         ow1VFY/GvnnqaTJoOwgDcuRJmR4F8YY5tRVkwEtFmDZBz6pSHK5zTWJ68uJmvLbLPU/b
+         FV3WfX55l3bt0eUe6pFzfdJSpW3B3IGDQ7/eFPZXqyw76OxK6bCM5fbIdxaL2T7uNFB5
+         pZPJJhjXODq5vP50XE5/So0akkJDGBU7m7Zk7BjBKQV8knqYwvgBjAZzHbikSkljyZaz
+         vsQA==
+X-Forwarded-Encrypted: i=1; AL+hErFCcef5lCEC4zcHcSvg5WQVZk3pbLQ+zaktoFJM5sSs+knLFhE/8r7cUAjc+kzknchgmlmPsZAqDFzz7lk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99VQfyoyS4/Sop3NPV/nnHczAmexfD3QOiA73AOhWygyoYAnSb
+	EqpRN9Nm+HdZ/IFYKfeidwpB1HLkILPQUKh2HYRzLY148RBQ9+TYrv1pd8zdMn/DWg==
+X-Gm-Gg: AZFdTZf517jq3WpaROOyDXBoCNsnRSuw5+iM6q8xwEW0Og6/hSh2GEyoeyyJ4h75g1X
+	zLg/1pQJYvtbUA1hLIfnr092sXLFlgvN3YJID0PaCESxCD1RM5vSXpLq2BvKJX4vcEjZ4e5sxAt
+	1/fmBr/+9qxVtFX7071X7zZ0AtZMPEl2Xzc84pFsqfgIO13maUDh0yoVo/g2Mwq28Yz+QpAqh7F
+	Epso606YI4gE1iMGiIrf9TbbTVw7/Fss9CCf25ckaeALTniC9f1SfCE6AgIEvLnq9+ZCepGtBIq
+	OPjjGWDhtTW9f2UK76ut+79CYj2eEx6xSF07GDBPUIm5FsMeSpd0zrfXADECOWDSFCXjNGYcs1X
+	ow7d4nsQo0hHBUBBt7DnZNloleeN6vW1+wdotT+A3L8a6U1N+ubH2YVq8Gxt7cu3HMeiOH9pOrn
+	MUpf411UJsY+zZ6/GJVFfGY389Oy8wIBjUj/CgaTDctd7F54XFYJWQ4gFFemIuv5VSiI6kzeqvI
+	XoS94flpGQTMGX+5sEaO84ZpcmpDaf1yk4S9Qg46OE5tPEs6HefZU6c76+pvwsFw6jG9ARHsfn6
+	enLm+juqqYvvi9GRgrjLoT9ZVWV8ipvJxlK0TnJN/37NlcRv+DBG3WE3abaYxV+ISWgxUZHMZQ=
+	=
+X-Received: by 2002:a05:620a:880e:b0:949:7497:7c1c with SMTP id af79cd13be357-94a82f1fd13mr1532042785a.60.1796663730446;
+        Mon, 07 Dec 2026 09:15:30 -0800 (PST)
+Received: from cobra01.cs.unc.edu (cobra01.cs.unc.edu. [152.2.130.143])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f38b794sm970028985a.6.2026.12.07.09.15.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:15:30 -0800 (PST)
+From: Hengyu Liang <hengyul@cs.unc.edu>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: Baoquan He <baoquan.he@linux.dev>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] mm/gup: fault in ranges that start at address 0
+Date: Mon,  7 Dec 2026 12:15:26 -0500
+Message-ID: <20261207171526.1621748-1-hengyul@cs.unc.edu>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,177 +100,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] resctrl: refresh forked task's closid/rmid when it is
- published
-To: Fenghua Yu <fenghuay@nvidia.com>,
- Reinette Chatre <reinette.chatre@intel.com>, Tony Luck
- <tony.luck@intel.com>, James Morse <james.morse@arm.com>,
- Babu Moger <babu.moger@amd.com>, Drew Fustini <fustini@kernel.org>,
- Will Deacon <will@kernel.org>, Dave Martin <Dave.Martin@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Kevin Huang
- <kevinhuan@nvidia.com>, Shaopeng Tan <tan.shaopeng@fujitsu.com>,
- Richard Cheng <icheng@nvidia.com>, Matt Ochs <mochs@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261207165501.38342-1-fenghuay@nvidia.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261207165501.38342-1-fenghuay@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Fenghua,
+Commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
+functions") made the loops of fault_in_readable(), fault_in_writeable()
+and fault_in_safe_writeable() stop when the current address is 0, to
+detect an overflow.
 
-On 07/12/2026 16:55, Fenghua Yu wrote:
-> Removing a resctrl control group while its tasks fork can leave a live
-> child carrying the deleted group's CLOSID. Once rmdir succeeds the child
-> cannot be read back (its membership lookup fails with ENOENT), and when
-> a later group reuses that CLOSID the child silently shows up in the new
-> group's tasks file without any task-assignment write.
+However, the loops then do not run at all for a range that starts at
+address 0, and the functions report that nothing was faulted in. As of
+now, a write() from a buffer at address 0 fails with EFAULT when the
+page is mapped but not present yet. Mapping address 0 is uncommon today,
+and usually only root can do it, because of vm.mmap_min_addr.
 
-This sounds familiar. Does this series[1] address the same bug?
+The issue can be reproduced with this program, run as root:
 
-[1] https://lore.kernel.org/lkml/cover.1796411500.git.reinette.chatre@intel.com/
+    #include <fcntl.h>
+    #include <stdio.h>
+    #include <sys/mman.h>
+    #include <unistd.h>
 
-Thanks,
+    int main(void)
+    {
+            int fd = open("file", O_WRONLY | O_CREAT, 0644);
 
-Ben
+            mmap(NULL, 4096, PROT_READ | PROT_WRITE,
+                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
+            printf("%zd\n", write(fd, NULL, 7));
+            return 0;
+    }
 
-> 
-> copy_process() calls dup_task_struct() to copy the parent, including its
-> resctrl closid/rmid (PARTID/PMG on arm64), well before the child is made
-> visible under the tasklist_lock write lock. rdt_move_group_tasks() walks
-> the visible tasks under a tasklist_lock read lock, so a child copied
-> before the rmdir scan but published afterwards is missed by the move,
-> and keeps an identifier that rmdir then frees.
-> 
-> Add resctrl_arch_task_fork() and call it right after the write lock is
-> taken, re-copying the parent's current closid/rmid into the child. The
-> resctrl scan and the publishing of the child now exclude each other:
-> either the scan ran first and has already moved the parent, so the child
-> inherits the new group, or the child is published first and the scan
-> sees and moves it.
-> 
-> Signed-off-by: Fenghua Yu <fenghuay@nvidia.com>
-> ---
->  arch/arm64/include/asm/mpam.h    | 13 +++++++++++++
->  arch/arm64/include/asm/resctrl.h |  7 +++++++
->  arch/x86/include/asm/resctrl.h   | 13 +++++++++++++
->  include/linux/resctrl.h          |  3 +++
->  kernel/fork.c                    | 11 +++++++++++
->  5 files changed, 47 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
-> index 70d396e7b6da..e63a450ae7bc 100644
-> --- a/arch/arm64/include/asm/mpam.h
-> +++ b/arch/arm64/include/asm/mpam.h
-> @@ -63,6 +63,19 @@ static inline void mpam_set_task_partid_pmg(struct task_struct *tsk,
->  	WRITE_ONCE(task_thread_info(tsk)->mpam_partid_pmg, regval);
->  }
->  
-> +/*
-> + * dup_task_struct() copies the parent's PARTID/PMG into the child well before
-> + * the child is visible to resctrl's task walks. Called under the tasklist_lock
-> + * write lock that publishes the child, so a concurrent resctrl group move or
-> + * removal has either already updated the parent or will see the child.
-> + */
-> +static inline void mpam_fork_sync(struct task_struct *child,
-> +				  struct task_struct *parent)
-> +{
-> +	WRITE_ONCE(task_thread_info(child)->mpam_partid_pmg,
-> +		   mpam_get_regval(parent));
-> +}
-> +
->  static inline void mpam_thread_switch(struct task_struct *tsk)
->  {
->  	u64 oldregval;
-> diff --git a/arch/arm64/include/asm/resctrl.h b/arch/arm64/include/asm/resctrl.h
-> index b506e95cf6e3..8db103f31030 100644
-> --- a/arch/arm64/include/asm/resctrl.h
-> +++ b/arch/arm64/include/asm/resctrl.h
-> @@ -1,2 +1,9 @@
->  /* SPDX-License-Identifier: GPL-2.0 */
->  #include <linux/arm_mpam.h>
-> +
-> +#include <asm/mpam.h>
-> +
-> +static inline void resctrl_arch_task_fork(struct task_struct *child)
-> +{
-> +	mpam_fork_sync(child, current);
-> +}
-> diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
-> index 8f6edcdcfd87..862f92b0258f 100644
-> --- a/arch/x86/include/asm/resctrl.h
-> +++ b/arch/x86/include/asm/resctrl.h
-> @@ -153,6 +153,18 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
->  	WRITE_ONCE(tsk->rmid, rmid);
->  }
->  
-> +/*
-> + * dup_task_struct() copies the parent's closid/rmid into the child well before
-> + * the child is visible to resctrl's task walks. Called under the tasklist_lock
-> + * write lock that publishes the child, so a concurrent resctrl group move or
-> + * removal has either already updated the parent or will see the child.
-> + */
-> +static inline void resctrl_arch_task_fork(struct task_struct *child)
-> +{
-> +	resctrl_arch_set_closid_rmid(child, READ_ONCE(current->closid),
-> +				     READ_ONCE(current->rmid));
-> +}
-> +
->  static inline bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
->  {
->  	return READ_ONCE(tsk->closid) == closid;
-> @@ -199,6 +211,7 @@ void resctrl_cpu_detect(struct cpuinfo_x86 *c);
->  #else
->  
->  static inline void resctrl_arch_sched_in(struct task_struct *tsk) {}
-> +static inline void resctrl_arch_task_fork(struct task_struct *child) {}
->  static inline void resctrl_cpu_detect(struct cpuinfo_x86 *c) {}
->  
->  #endif /* CONFIG_X86_CPU_RESCTRL */
-> diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-> index 10dfdca7f4bf..811c2aab510c 100644
-> --- a/include/linux/resctrl.h
-> +++ b/include/linux/resctrl.h
-> @@ -10,6 +10,9 @@
->  
->  #ifdef CONFIG_ARCH_HAS_CPU_RESCTRL
->  #include <asm/resctrl.h>
-> +#else
-> +struct task_struct;
-> +static inline void resctrl_arch_task_fork(struct task_struct *child) { }
->  #endif
->  
->  /* CLOSID, RMID value used by the default control group */
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 6d7ca36f2611..be4c2d3a46bc 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -64,6 +64,7 @@
->  #include <linux/task_io_accounting_ops.h>
->  #include <linux/rcupdate.h>
->  #include <linux/ptrace.h>
-> +#include <linux/resctrl.h>
->  #include <linux/mount.h>
->  #include <linux/audit.h>
->  #include <linux/memcontrol.h>
-> @@ -2466,6 +2467,16 @@ __latent_entropy struct task_struct *copy_process(
->  	 */
->  	write_lock_irq(&tasklist_lock);
->  
-> +	/*
-> +	 * dup_task_struct() copied the parent's resctrl closid/rmid long ago.
-> +	 * resctrl moves tasks between groups (and removes groups) under a
-> +	 * tasklist_lock read lock, but only sees tasks that are already
-> +	 * visible. A group removed after the copy but before this point would
-> +	 * leave the child with a stale, possibly reused, closid. Refresh it
-> +	 * now; once the child is published resctrl will find it itself.
-> +	 */
-> +	resctrl_arch_task_fork(p);
-> +
->  	/* CLONE_PARENT re-uses the old parent */
->  	if (clone_flags & (CLONE_PARENT|CLONE_THREAD)) {
->  		p->real_parent = current->real_parent;
+Before commit a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx()
+functions"), the result is:
+
+    7
+
+After that commit, the result is:
+
+    -1
+
+With this patch, the result is the same as before that commit.
+
+This patch computes the page-aligned end of the range first, 0 if the
+range reaches the top of the address space, and runs the loops until the
+current address reaches it, like before that commit.
+
+Fixes: a7797e74bd39 ("mm/gup: clean up codes in fault_in_xxx() functions")
+Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+---
+v2:
+- Compute the end of the range before the loops instead of stopping at
+  address 0, and drop the old comments (David Hildenbrand).
+- Say that mapping address 0 is uncommon and usually needs root
+  (David Hildenbrand).
+- Drop Cc stable.
+
+v1: https://lore.kernel.org/all/20261125173202.3636133-1-hengyul@cs.unc.edu/
+
+ mm/gup.c | 36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/mm/gup.c b/mm/gup.c
+index 7605da0e06d8..f9af6034248f 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -2075,16 +2075,20 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ size_t fault_in_writeable(char __user *uaddr, size_t size)
+ {
+ 	const unsigned long start = (unsigned long)uaddr;
+-	const unsigned long end = start + size;
+-	unsigned long cur;
++	unsigned long end, cur;
+ 
+ 	if (unlikely(size == 0))
+ 		return 0;
+ 	if (!user_write_access_begin(uaddr, size))
+ 		return size;
+ 
+-	/* Stop once we overflow to 0. */
+-	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
++	/* Page-aligned end of the range, 0 if it reaches the top. */
++	if (check_add_overflow(start, size, &end))
++		end = 0;
++	else
++		end = PAGE_ALIGN(end);
++
++	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
+ 		unsafe_put_user(0, (char __user *)cur, out);
+ out:
+ 	user_write_access_end();
+@@ -2144,17 +2148,21 @@ EXPORT_SYMBOL(fault_in_subpage_writeable);
+ size_t fault_in_safe_writeable(const char __user *uaddr, size_t size)
+ {
+ 	const unsigned long start = (unsigned long)uaddr;
+-	const unsigned long end = start + size;
+-	unsigned long cur;
++	unsigned long end, cur;
+ 	struct mm_struct *mm = current->mm;
+ 	bool unlocked = false;
+ 
+ 	if (unlikely(size == 0))
+ 		return 0;
+ 
++	/* Page-aligned end of the range, 0 if it reaches the top. */
++	if (check_add_overflow(start, size, &end))
++		end = 0;
++	else
++		end = PAGE_ALIGN(end);
++
+ 	mmap_read_lock(mm);
+-	/* Stop once we overflow to 0. */
+-	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
++	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
+ 		if (fixup_user_fault(mm, cur, FAULT_FLAG_WRITE, &unlocked))
+ 			break;
+ 	mmap_read_unlock(mm);
+@@ -2176,8 +2184,7 @@ EXPORT_SYMBOL(fault_in_safe_writeable);
+ size_t fault_in_readable(const char __user *uaddr, size_t size)
+ {
+ 	const unsigned long start = (unsigned long)uaddr;
+-	const unsigned long end = start + size;
+-	unsigned long cur;
++	unsigned long end, cur;
+ 	volatile char c;
+ 
+ 	if (unlikely(size == 0))
+@@ -2185,8 +2192,13 @@ size_t fault_in_readable(const char __user *uaddr, size_t size)
+ 	if (!user_read_access_begin(uaddr, size))
+ 		return size;
+ 
+-	/* Stop once we overflow to 0. */
+-	for (cur = start; cur && cur < end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
++	/* Page-aligned end of the range, 0 if it reaches the top. */
++	if (check_add_overflow(start, size, &end))
++		end = 0;
++	else
++		end = PAGE_ALIGN(end);
++
++	for (cur = start; cur != end; cur = PAGE_ALIGN_DOWN(cur + PAGE_SIZE))
+ 		unsafe_get_user(c, (const char __user *)cur, out);
+ out:
+ 	user_read_access_end();
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.53.0
 
