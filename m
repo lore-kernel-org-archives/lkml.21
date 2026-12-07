@@ -1,66 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685557;
-	b=iNEBt48frntMAXGnnSZtRMkndq4/CpuX/IFVRSdlM20lA9ijRm08MRNvCghfOf6wOvkt
-	 1T4B6ruE+bYWeWcoE6QOqBbhFhGFD+FXRDiC+zanrFqMjq7nI3Y1yIX0tJneynZPl0JQ7
-	 0DPt0TJ+aLHvxIJHFl5EPLBA6X7S6ZKNVb5S36KnYtdunjVFt56MDVTkloaWmmReB+z76
-	 B6OxHidwOVgVrVvXoVG/gMCHt2cOTjWaIFgyuBW0w0dZnsJUbm1O4QAS8yUeQuDuqtkrI
-	 /w2h/alyvICE18APft9qqFBHi2T5CQXxUfiFlF2SvNK04jiRbDwV3QOV75tOxG4viJg==
+	t=1796685560;
+	b=EjHkWQlCQMgj6wP6iAB4NwPwq3gK8sx9yHK/7PR9yCwpBC1ZsWJLJTgxPGuufXShrI2U
+	 V4nHDDYmSTkoAqZsK3MMqb9TGKjTMnVjq0HNbuHfyb09GqN9zVPqe3oL3k06e2nDYT4MH
+	 p22v9IRid0Z/gy+t5g8VXUS3zVIFqoSzazj5hxVaLT/xPOj0zFD4pRMX9+XaIlu5PDQmi
+	 L3SfFlmUM48hNqW7WqiZuiD4FwPJ2nrUS9R5Lw4pRo6WAi6agvJ7UwBu/A7ofJJ8X7V7B
+	 WKsLYxymWtOpAXu0CpLiwmQpR+Rhk5gb/QLYubb+Xb7LFlyhB/WMlP/3Vj6EDMhXe9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685557;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685560;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ret+IJTRhenkVGbtCNctYPhfRnNyNacu/sTSDnkpyyo=;
-	b=N4XXby0MSb1yZiVV00L1iX3M0ayTb1hBgiCtZxm4d0rzqpwTDVbWys2Xfd5aYZ9kTa2z
-	 pMbkvQTDGBSMsTYSsCMcthmkbOgJ0oAjaBSx9r2QT8LfBC/kXi4R73JRbqL2iLwmbWx2Q
-	 QyyL7Z0BOSYNS6OXJZsghsMlXGwsn12DuOZOK6JI1cgn7QYr8YRZcYPh4KUrUmQruxp9m
-	 HKhbH2KPisYPFJCG4hKJ8O6XTxloZfyvBRuXnEdC4/crYEPvl1e7N23LKptt+MvMBvGny
-	 gqp50nlk/w9VlAmHuwP2fHJoa52x02f1fCbI74SqXd9bAWsZWh+pEoTUgOt3a6cjCGA==
+	bh=7XCGl+qBAEvnoTVni+9vroHFlCI5CPt51lRoItqpjYw=;
+	b=1C9jZiRasYMCtwP9Lf6IOEMMDkLzICw3wj32VR9n5vO1fFTTvnrMF0n8EFjl0vi+1mt0
+	 0006jGixxejp6oYtORiMOwb3fBG/baKT/EMRIBYpeyAV7mzf0Yp+W8TTfcLRpTEuTcjw9
+	 7Q4tWgFmM06Y24gNi+5THaIyyG49TIPeRSo7fk/Bndkb16j/ZVggrupmo77FJZwQ8+niC
+	 AZvHU+ksvG38w5MliPytp9q9ELltCQGodf64TvgD79bjfonTe5F4zZoyiARUYJZIp0voY
+	 H2G12QTj73ERSZDntjDEgVc5n2WyM6S/yZNcIPvYqsyfQJK/rOyeQ+QxtaHMHk4FNZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBb622TP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnUiF2In;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A808B606A33B;
-	Mon,  7 Dec 2026 23:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208EF606A6B3;
+	Mon,  7 Dec 2026 23:19:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBb622TP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAD61F01559;
-	Mon,  7 Dec 2026 23:19:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnUiF2In
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DADFD1F00A1C;
+	Mon,  7 Dec 2026 23:19:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685557;
-	bh=Ret+IJTRhenkVGbtCNctYPhfRnNyNacu/sTSDnkpyyo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IBb622TPGeFQXnZ6gLcNVpnbuWmlrvmbfhtRGhS8w9UAKKF+Dutn17xF8GhjBBjlL
-	 70rGqOgfggEkKj8Xpz0DId5zUD4/J99EVaDP+1XoUIx3hU6gFwNCzxVLXUEvpzbv1Q
-	 FqBsId/H8CN4+Nq7NURO6C0MORPBqUwIybJ2DDbkn6ofOHkuBZIwt6YRJa914VTq2U
-	 IN4SGgrFAuo7w4sUtyGh3KbRZvxILHS6VVfy4j/csJom71amAovLqBC6x+HvatSIyb
-	 EYsDLQUQGJs0h4RK3mKb/l05bvyLOuqUfeWTlf3TH53e//Xyg5ApUopeXXoSzfQQCP
-	 nlTLr/b6jXapw==
+	s=k20260515; t=1796685560;
+	bh=7XCGl+qBAEvnoTVni+9vroHFlCI5CPt51lRoItqpjYw=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=dnUiF2InXR1cBRjvPTg2zoRcNApVpqwSi+SDLbprfQNg3J7pSk5bA/udnzFd/MxT0
+	 MHcYngMkcFFwLJVOGtRm+E958O+7IX/hfrE7IM7+RebzlsAgtSEa/+AtSOiDlSPf6k
+	 w0TcHvUcWwNTInKOFw6pRd5KV0PcMoZ6yCnbYgC1XMi29dm2afA16AA1/p+L05FAoS
+	 GCbVYkh5lvuYnyWahcgYsjdFYtqkGbTLAE8+zRR4Bf/1m6/ycbS+fox9FjqSo6Gm3C
+	 zX8MsbwUAWHcs0BZ2S8K3iNVuM2vy5d68wWde1919AfYYzGQ1vqGQPd17fhA0iSsBZ
+	 4HBMpQ7azMijw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: robh@kernel.org,
+To: abelvesa@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	Maxim Storetvedt <mstoretv@cern.ch>
-Cc: lkml@antheas.dev,
-	marcus@nazgul.ch,
-	marijn.suijten@somainline.org,
+	konradybcio@kernel.org,
+	taniya.das@oss.qualcomm.com,
+	ansuelsmth@gmail.com,
+	john@phrozen.org,
 	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	abel.vesa@oss.qualcomm.com,
-	johan@kernel.org,
-	konradybcio@kernel.org,
-	kirill@korins.ky
-Subject: Re: (subset) [PATCH v9 0/3] Add initial DTS for Samsung Galaxy Book4 Edge
-Date: Mon,  7 Dec 2026 17:18:50 -0600
-Message-ID: <179668553346.339392.12743589397536273577.b4-ty@b4>
+	Robert Marko <robimarko@gmail.com>
+Subject: Re: (subset) [PATCH v2 1/4] clk: qcom: ipq-cmn-pll: Correct IPQ8074 NSS NoC rate
+Date: Mon,  7 Dec 2026 17:18:53 -0600
+Message-ID: <179668553351.339392.5621770535039925824.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261122184337.6551-1-mstoretv@cern.ch>
-References: <20261122184337.6551-1-mstoretv@cern.ch>
+In-Reply-To: <20261026120920.1667982-1-robimarko@gmail.com>
+References: <20261026120920.1667982-1-robimarko@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,34 +76,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 22 Nov 2026 19:43:17 +0100, Maxim Storetvedt wrote:
-> This patch introduces devicetrees to support the hamoa Samsung Galaxy Book4
-> Edge, and includes the X1E80100 14-inch SKU and X1E84100 16-inch SKU.
+On Mon, 26 Oct 2026 13:08:12 +0100, Robert Marko wrote:
+> The IPQ8074 NSS NoC bias output feeds the GCC NSS NoC clock without
+> a divider.
 > 
-> It continues the earlier patch series started by Marcus Glocker, and the
-> previously submitted v8 [1].
-> 
-> Supported:
-> - Keyboard
-> - Touchpad
-> - USB C (as init by firmware only)
-> - USB A (on 16 inch)
-> - Display
-> - HDMI
-> - WiFi
-> - Bluetooth
-> - ADSP / CDSP
-> - GPU
-> - UFS
-> - Suspend
-> - Touchscreen
+> GCC and SSDK (Qualcomm vendor switch driver from SDK) both configure that
+> clock for 461.5 MHz, while the CMN PLL driver reports its parent at
+> 416.5 MHz.
 > 
 > [...]
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: Add hamoa Samsung Galaxy Book4 Edge devicetrees
-      commit: 05bfe94e74fc45d6a42266600a6f7861ce1cafa7
+[4/4] arm64: dts: qcom: ipq8074: Add CMN PLL
+      commit: 359e172b746bbdc60805003d3062500642ae7d80
 
 Best regards,
 -- 
