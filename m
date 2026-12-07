@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618001;
-	b=ahUR3uiR6LL3ui/gn5VCZI5hTMYCKVDFhOkSbeqjfNQHs6V8/mExT+PZgtzEX1WRqZh6
-	 6VNtFxAwB9IRxjo8b+Ho8C0RgpYKTeLQQu06bGIeioGJuyYiKc8m8PD8MOoKhC/ioMXKf
-	 OV5PyWn7LD8cC6/ahYD2EItWA9mADnQf4mmBHaLnn1X4q+bT6B7Ull7ReV9bbtwTwlsE8
-	 NbrYoXPvq5cNosOr/S66U+xKrxoQ7UKpks1RivUBaHLZshE8Z+K6HTRyd0rrCfDxro3/3
-	 vastP2oYD2NSO/VucVEZcNpsEMdoeW0NtQEfD215XqlxMZV411sY+Gz4JiGXZNx/UtQ==
+	t=1796618004;
+	b=KZ357D4TGzrV0jQWwpCN3Kt/jXoK3QldFz1+fEQsmCZO3xHaqgJmlKKTmFhQNpPO+w5K
+	 XhgCZDtHqyU1AVjSTyRZVxrrUrGxOQGouFcwimH3edtH96fGNiTwOYvD3deOtB3htep8U
+	 OApMbLYT2GdDDSAfdQxvUv70qZun/kPscAOlTrDag8dstTe7m4XRl1Nwc3mLMJQQOfUBB
+	 VSIgBCUsCIMBt+NnoaQ9H+OrRWSF2bkHy2eM94Bhvoo3dVerI+gt1sZ1qU7om6baumA3v
+	 Uc21qaN0twjEkZdcvfYGBsLwqA6Pe5TZVSVpQ3H24N0IndBa6tkSzE1Qw7cTFnE77sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=KXth5nHOUGkCzvmYDHrAkobmLw/C/RwhTXSqtSOi33Q=;
-	b=d8Ur8jNx364Iyq3IqRxPyGEr6v34f6hckKtbFoxG8Rc1foeREeWLZXbBoaQHR8Hf0vYa
-	 rUrb8OtIsR+C2/KHIT2G3ejQIZsaV3f/jdSP+jOCAQ9W4Y91+w3jXnRRA09Ydsb0zrWPN
-	 oXQP236x7MhW7FwlZ5t6Wd6IORGhKNK7MGo1hQAFA4vCL+qe1N17YFs5FBRUBPm3FYxwi
-	 30ZZXj+qcOG71nQhoNjDOFZ24gUhh4gvuAbEaRZY8oCPhTCd3aW3l+qMpO+h0uJvkrj/y
-	 JvskOVwQ026PXDOSyWdSNDlj1ymPpFdAkqchCEKsLZ25SA4yg8o7KmKALHZtfWeSkZw==
+	bh=4ROxYPXqWXcqj+/7ssP9Qioi0YLYKaqyqy4tj8H3aks=;
+	b=p34obpRAJq6Ys3E22Tpbkra+v4vuFq2t88FXtJA14GuWlA+oC3Wc4Fu9SKo0IeU7ts9Q
+	 ksM+QQ28nmCyY3s08kQnZvDR3XpSN6ETCbOfw05yUK2XaCKu4Z/4T66l7j0DChpOC/qPQ
+	 4ZJHNLSmb7SEmvpgXT5h2hFZsD+rw2nOUzX/ixVDgWzaVpSZ66uS4W3sFiwqR5utnaTj8
+	 LcOiFHccsTlHa5hCScP9NgVuXX2TWqsntO5pPSyrx7Lg+swwFKm69czMmz8ULiKf1lEBO
+	 c+n8ZFSS9mEyhQFnNmSyjqB9/4xB/Ie3bRhHRdkaynVrCC3sXKaly9NkyeOhG9fnOgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YzmSP5W7;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AEz0Dmoh;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A203E606A336
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A203E606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB8B606A684
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:33:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB8B606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YzmSP5W7
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso4748087eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:33:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AEz0Dmoh
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cbf700ddccso1750368b6e.0
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:33:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618000; x=1797222800; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618003; x=1797222803; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KXth5nHOUGkCzvmYDHrAkobmLw/C/RwhTXSqtSOi33Q=;
-        b=YzmSP5W7PbvoFFE+YfbV5b47dhVgBlMNv4JsTxjvMJB2aO7H5NEcnADngYvkOzyMhZ
-         EaJi5mt9b6OBsDiSOo21YSvsjbRl5fAt1UTeGlWQM7QQSYZGx7bbRkQXWvng/S3/ffli
-         w7dMGrsbU9ZyRNUB7y0ULGfUvGkP/OUrgkcnnib/BV8P/XVZhegRC9SI3vEqAW+1RSzz
-         OYB3U7ziRp56SZo2YuCdKLXPn9GM2zPzL81ItmafKat7KX1OLsDL++8qnUTTsayYtzB2
-         HVELv5UaopllWp68PTA0YkaBVV+3k3PYsEx0Qd7bquyQyhm4jJLib1o9kADuvG+rs9jm
-         PQdA==
+        bh=4ROxYPXqWXcqj+/7ssP9Qioi0YLYKaqyqy4tj8H3aks=;
+        b=AEz0Dmohs1QTIKnzi8dEpw+xDAY54rKrux5wnsHfbH3M4MjrZvJZCXCVbPcDB6ZhkZ
+         pacrRlaND0cNcjQHN5jSUcBUDmVrlhaOiw4bI513i+KEB3fWh3CHAxZlDhewIaOCvHJ1
+         +GEexysJM0UV+F+lFtCRFDUD7v43HzOxbZ/vveK2GH95lGzQRQBzDujjGvHFFy4YJnVk
+         dlrXy5tzTzz2qqrakGphNqS8dnMaoKWrlpHhnqe/ITQLhDFh56nedlstJZgWkyl0Gsab
+         yNtJpWP14vgWQI9pBcDu4OSPNVJDTHgwL+CibxtUpwom2FowJV8HHGn9cSePLow4Tx4J
+         0Z8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618000; x=1797222800;
+        d=1e100.net; s=20260707; t=1796618003; x=1797222803;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KXth5nHOUGkCzvmYDHrAkobmLw/C/RwhTXSqtSOi33Q=;
-        b=yxHyXe19yQQWlMIXHmsKr1CgZYPxE4qe4fm8QXVZP2hSXVqNZBtFELVL5tsI7D+Kko
-         r+N+634L3X+2wuSwonTNumOgerCejb1mvh5lOT70LwRfFMaVnEPV7oVSpAiPSWerIXrM
-         4S/0BzQ+laZJRs6yRV0h4pmLOahqSqfAAdWbwXobv0zwHv37JX+DfQNakeEzIL9o5gBJ
-         i16apYtEalLeLhNrIAMFp3um8ZcTZ1DQ4dpGHsjmRe9cVqg6bg6qLwg52Ggk2WDuvF8s
-         2sX0myZ5sa//pcM1lBpHAe+ohqgo/cX+ABRRMgyjrSDa88t45wmDH4HRUWIutwvDDBiz
-         kIdw==
-X-Forwarded-Encrypted: i=1; AL+hErEk0u50TNtyE2y7YVzxle9B0ZwLRn4rsOArcy6ZaU58yDV2N1LnWnylpGofHCwGGgNuMaAn6gJSVeoSr9g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTfI4GN6pq9AWujv1vTjCpsHIsVRYcC9kTt7ixDwFNFSN2X0Yc
-	L+9NK4JaguXOdZlxffeScgIdZi6bUOJxcWJ4rCoaL2nfO8OK7dpuB+GaHvfGdH3U5sQR9tCdjXj
-	wrQ6z9NgmpA==
-X-Received: from dycqz9.prod.google.com ([2002:a05:7301:df49:b0:381:935d:2548])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:65cf:b0:36d:4560:dd38
- with SMTP id 5a478bee46e88-3875220da8fmr9082070eec.37.1796617999449; Sun, 06
- Dec 2026 20:33:19 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:32:44 -0800
+        bh=4ROxYPXqWXcqj+/7ssP9Qioi0YLYKaqyqy4tj8H3aks=;
+        b=cdgQXnU+4udNcgQi/VzaWcdbDkdcdwXqWwV3DIwBEi06GuDPtWRUc8xBQFT/xxuF/l
+         kYUOLODqB8oO4hQHo5G0+cM9jZi+bHHh8KfvkvJ9nr6bSNSA3ZjzHcB902KWefiaafzl
+         dtTpjtv9AeMGesOSc/LLX8qS65Kg2T6znBQDSXrq7K/3nYbJJKenOhjlGI9qi7XBbyd8
+         TMYHhRYGxp4/w4kd8rjMWOvQCsh65vBW/9GnaTxV/kQTz5+QCwAJvoBhUjo9Gg1Vgw/Z
+         1heD1z6FHem0+NuqAYplg81QRFUKF8Y5tDdLiVn4uBRbA3FhZJ9aVVwgiYafVMpIbeRy
+         zOHg==
+X-Forwarded-Encrypted: i=1; AL+hErEwb7B7rMLWD7k0N4f7ZZRBectQF2fsl0y15v6TeyWTqAg+3rYXRUWJdiuXpsIpZuh1uWznTMwH3EIyAhU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Fss8lG6Mp/YhRxqvR2KTLFHA4/JNRn5TRdslEeYxz4nz/t3ad
+	rPFLR2MV9Csaf3gXoGodTps9DZ+IE1A3C8xr7ynLYptSeKrTSk4f7e9RSiNVo8gvvIninIyAEyo
+	kPlYu68WRjw==
+X-Received: from oixq6-n2.prod.google.com ([2002:a05:6809:246:20b0:567:ffa4:ced0])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:23ce:b0:55b:f88d:6e8b
+ with SMTP id 5614622812f47-57f205d2b8emr8507447b6e.13.1796618002486; Sun, 06
+ Dec 2026 20:33:22 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:32:45 -0800
 In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043316.1158103-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-2-irogers@google.com>
-Subject: [PATCH v4 01/32] perf pmus: Don't skip core PMUs as duplicates
+Message-ID: <20261207043316.1158103-3-irogers@google.com>
+Subject: [PATCH v4 02/32] perf script: Fix metrics computed from samples
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -91,71 +91,156 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-perf_pmus__scan_skip_duplicates() skips a PMU whose name, without a
-numeric suffix, matches the previous PMU's. This is intended for uncore
-PMUs, such as uncore_cha_0 and uncore_cha_1, that have the same events.
-The check was also applied to core PMUs, but core PMUs of heterogeneous
-systems may differ only by such a suffix while having different events.
-For example, ARM ACPI systems with two kinds of core name their PMUs
-armv8_pmuv3_0 and armv8_pmuv3_1, and devicetree systems may name them
-armv8_cortex_a53 and armv8_cortex_a57 where "a53" and "a57" are hex
-suffixes. Only the first core PMU was listed by "perf list" and the
-events of the other core PMUs were missing.
+perf script -F metric computes metrics from the sum of sample periods of
+the events, but the computed values were wrong and the output was
+garbled:
 
-Before, on such a system, "perf list" and "perf list --unit=<pmu>" only
-showed the events of the first core PMU, the scan having skipped the
-others. After, the events of every core PMU are shown, as on Intel
-hybrid systems with cpu_core and cpu_atom PMUs. Uncore PMU deduplication
-is unchanged and pmu_deduped_name_len() already avoided removing the
-suffix of core PMU names when printing events. Similarly avoid removing
-the suffix of core PMU names in the raw event encodings that "perf list"
-shows for each PMU, so that each core PMU's encoding is shown with its
-own name.
+ - perf_stat_process_counter() replaces each count with its delta from
+   the previous raw count. As counts were left as deltas, the next sample
+   computed negative deltas for the counts of all CPUs and threads other
+   than the sample's. Restore the counts to the running totals after
+   processing.
 
-Fixes: cd4e1efbbc40 ("perf pmus: Skip duplicate PMUs and don't print list suffix by default")
+ - Metrics for all events were displayed after every sample. Only display
+   the metrics associated with the sampled event.
+
+ - The new_line callback started a metric line that the next metric
+   started again. Each metric starts its own line, so make it a no-op.
+
+ - The metric value was written to stdout rather than the event's output
+   file.
+
+For example, with whitespace reduced:
+
+  $ perf record -e '{cpu_core/instructions/,cpu_core/cycles/}:S' -a sleep 1
+  $ perf script -F comm,cpu,event,period,metric
+
+Before:
+
+  perf [001]  2206 cpu_core/cycles/:
+  perf [001] metric: 42972.00 tma_info_inst_mix_instructions
+  perf [001] metric: perf [001] metric: 1.20 tma_info_thread_cpi
+  perf [001] metric: perf [001] metric: 0.83 tma_info_thread_ipc
+  perf [001] metric: 51762.00 tma_info_thread_clks
+  perf [001]   804 cpu_core/instructions/:
+  perf [001] metric: 18446744073709549568.00 tma_info_inst_mix_instructions
+
+After:
+
+  perf [001]  2206 cpu_core/cycles/:
+  perf [001] metric: 67668.00 tma_info_thread_clks
+  perf [001]   804 cpu_core/instructions/:
+  perf [001] metric: 46758.00 tma_info_inst_mix_instructions
+  perf [001] metric:     1.45 tma_info_thread_cpi
+  perf [001] metric:     0.69 tma_info_thread_ipc
+
+Before, the cpu_core/cycles/ sample is followed by the metrics of both
+events, such as tma_info_inst_mix_instructions that only uses the
+instructions event, rather than just tma_info_thread_clks. The CPI and
+IPC lines repeat the "perf [001] metric:" prefix as script_new_line()
+started a line that script_print_metric() started again. The following
+cpu_core/instructions/ sample shows tma_info_inst_mix_instructions as
+18446744073709549568, a negative delta, as the counts of the other CPUs
+were left as deltas by the previous sample. The same deltas made the
+before tma_info_thread_clks value of 51762 too small.
+
+After, each sample is followed only by the metrics of the sampled event,
+one per line, and the metric values are computed from the running totals
+of the sample periods of all CPUs.
+
+Fixes: 4bd1bef8bba2 ("perf script: Allow computing 'perf stat' style metrics")
+Fixes: 3622990efaab ("perf script: Change metric format to use json metrics")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/pmus.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ tools/perf/builtin-script.c | 29 +++++++++++++----------------
+ tools/perf/util/stat.c      |  2 +-
+ tools/perf/util/stat.h      |  1 +
+ 3 files changed, 15 insertions(+), 17 deletions(-)
 
-diff --git a/tools/perf/util/pmus.c b/tools/perf/util/pmus.c
-index 8d3238fd23f1..03d79ec5037f 100644
---- a/tools/perf/util/pmus.c
-+++ b/tools/perf/util/pmus.c
-@@ -488,15 +488,14 @@ static struct perf_pmu *perf_pmus__scan_skip_duplicates(struct perf_pmu *pmu)
- 		last_pmu_name_len = pmu_name_len_no_suffix(pmu->name ?: "");
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 88aaf9cfd132..81de08fd7eec 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -2340,18 +2340,14 @@ static void script_print_metric(struct perf_stat_config *config __maybe_unused,
+ 	if (color)
+ 		color_fprintf(mctx->fp, color, fmt, val);
+ 	else
+-		printf(fmt, val);
++		fprintf(mctx->fp, fmt, val);
+ 	fprintf(mctx->fp, " %s\n", unit);
+ }
  
- 	if (use_core_pmus) {
--		list_for_each_entry_continue(pmu, &core_pmus, list) {
--			int pmu_name_len = pmu_name_len_no_suffix(pmu->name ?: "");
+ static void script_new_line(struct perf_stat_config *config __maybe_unused,
+-			    void *ctx)
++			    void *ctx __maybe_unused)
+ {
+-	struct metric_ctx *mctx = ctx;
 -
--			if (last_pmu_name_len == pmu_name_len &&
--			    !strncmp(last_pmu_name, pmu->name ?: "", pmu_name_len))
--				continue;
--
-+		/*
-+		 * Core PMUs, such as armv8_cortex_a53 and armv8_cortex_a57,
-+		 * may differ only by a suffix but have different events, so
-+		 * they are never duplicates.
-+		 */
-+		list_for_each_entry_continue(pmu, &core_pmus, list)
- 			return pmu;
+-	perf_sample__fprintf_start(NULL, mctx->sample, mctx->thread, mctx->evsel,
+-				   PERF_RECORD_SAMPLE, mctx->fp);
+-	fputs("\tmetric: ", mctx->fp);
++	/* Each metric is printed on its own line by script_print_metric(). */
+ }
+ 
+ struct script_find_metrics_args {
+@@ -2524,7 +2520,6 @@ static void perf_sample__fprint_metric(struct thread *thread,
+ 	};
+ 	struct perf_counts_values *count, *old_count;
+ 	int cpu_map_idx, thread_map_idx, aggr_idx;
+-	struct evsel *pos;
+ 
+ 	if (!init_metrics) {
+ 		/* One time initialization of stat_config and metric data. */
+@@ -2593,14 +2588,16 @@ static void perf_sample__fprint_metric(struct thread *thread,
+ 	/* Update the aggregated stats. */
+ 	perf_stat_process_counter(&stat_config, evsel);
+ 
+-	/* Display all metrics. */
+-	evlist__for_each_entry(evsel->evlist, pos) {
+-		cpu_aggr_map__for_each_idx(aggr_idx, stat_config.aggr_map) {
+-			perf_stat__print_shadow_stats(&stat_config, pos,
+-						aggr_idx,
+-						&ctx);
 -		}
+-	}
++	/*
++	 * Processing the counter replaced the counts with deltas from the
++	 * previous raw counts. Restore the running totals so that only the
++	 * next sample's period is added to the aggregated stats.
++	 */
++	evsel__copy_prev_raw_counts(evsel);
 +
- 		pmu = NULL;
- 		pmu = list_prepare_entry(pmu, &other_pmus, list);
- 	}
-@@ -785,7 +784,9 @@ void perf_pmus__print_raw_pmu_events(const struct print_callbacks *print_cb, voi
- 			.long_string = STRBUF_INIT,
- 			.num_formats = 0,
- 		};
--		int len = pmu_name_len_no_suffix(pmu->name);
-+		/* Core PMUs aren't duplicates so keep their suffix. */
-+		int len = pmu->is_core ? (int)strlen(pmu->name)
-+				       : (int)pmu_name_len_no_suffix(pmu->name);
- 		const char *desc = "(see 'man perf-list' or 'man perf-record' on how to encode it)";
++	/* Display the metrics associated with the sampled event. */
++	cpu_aggr_map__for_each_idx(aggr_idx, stat_config.aggr_map)
++		perf_stat__print_shadow_stats(&stat_config, evsel, aggr_idx, &ctx);
+ }
  
- 		if (!pmu->is_core)
+ static bool show_event(struct perf_sample *sample,
+diff --git a/tools/perf/util/stat.c b/tools/perf/util/stat.c
+index 2f3dce698d1f..4f4e60f42eb0 100644
+--- a/tools/perf/util/stat.c
++++ b/tools/perf/util/stat.c
+@@ -248,7 +248,7 @@ void evlist__reset_prev_raw_counts(struct evlist *evlist)
+ 		evsel__reset_prev_raw_counts(evsel);
+ }
+ 
+-static void evsel__copy_prev_raw_counts(struct evsel *evsel)
++void evsel__copy_prev_raw_counts(struct evsel *evsel)
+ {
+ 	int nthreads = perf_thread_map__nr(evsel->core.threads);
+ 
+diff --git a/tools/perf/util/stat.h b/tools/perf/util/stat.h
+index e3598037a6aa..797660de4207 100644
+--- a/tools/perf/util/stat.h
++++ b/tools/perf/util/stat.h
+@@ -177,6 +177,7 @@ int evlist__alloc_stats(struct perf_stat_config *config,
+ void evlist__free_stats(struct evlist *evlist);
+ void evlist__reset_stats(struct evlist *evlist);
+ void evlist__reset_prev_raw_counts(struct evlist *evlist);
++void evsel__copy_prev_raw_counts(struct evsel *evsel);
+ void evlist__copy_prev_raw_counts(struct evlist *evlist);
+ void evlist__save_aggr_prev_raw_counts(struct evlist *evlist);
+ 
 -- 
 2.56.1.915.g69d5ec7298-goog
 
