@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612345;
-	b=Gg0IHUaPxrJn5mKJKdxXRPYqi237y9fS+ihFWHRmnKx/kFvC4gmRoq2cs1ssPSFqR/Uj
-	 JQnfIcZ3F2S6oAlE1EZj3WFPOAyqVOC1xQmBYedz1q7B1BsshF/nU+Fbs0NsjzH9JKbb0
-	 sopP6AtOT8HjS6MIu0sfrV1RoNnow3Glk/MPd89+fUidTonAliK1ZJCYi3ZtZAzJIW5v+
-	 fpptWwKOYUB4neJsYkPoaVLIt7tS+JDuAgYK5fkWOwvFkS53Oboan7EF8CMoydPNnzzh2
-	 NFWQDKYNaGJEHtM99osdATcr4Or8KQ39tn0RIHgZPoGCDqEYEXErOO1mNYnhy7DjoAg==
+	t=1796612348;
+	b=CgjiTO7TWSPcXZW2NxTVIy4IopmevXPjN5NIft9/AkY/bV3EBiPrG3AICsVoCUXkwasf
+	 XhEY/NfKWeqBxOfrYw5IIC8CCmWrn+mUF+bpR8WvzXxmOKOAkz3m7XuM/5cWzdjG5FZRO
+	 oeXwVxTyw4YC07RzxP06hMmDtO+4RZFyB26mBINDPe/CICFGCj1qPvZL13TnoOnLM3zUf
+	 tZktWxHhStcUrWnw+WBgsfksu3Y5W60R6zyZKEsRShVz2PQYVb1Fc/ghEk107vxw9wY9I
+	 +rIrIc3qAQLipHHbMVka3mA/hyqhG+fiI14oFpYu+jyCWzGHF9kykHdjv7Wy84DKGjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612348;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=fOBcMYuLawUbTYDSRk4eXtElCi/Mv6tDEe5arANc0Cs=;
-	b=R3ZHdSEAwUN5Quks3Ftusp56+a0s6WyrJCngYtklnM0/WMEzxzuScJ4RURR/E2ZHCKzJ
-	 CRtS0mEYJYDXxKwFf5w9Sl5nSIqST/D1t1fFfV5Li8QJUHgJvslKpTDluvY5lpfQduGSa
-	 HTPOl+ODHb9JrAjo9vfF5XvZDjHoB9GQ7fKidBCF/HnfQjJs//XBcR7usQ2a416qRG53b
-	 5VDPWQLBDsehxGw0Belz59bLFWyN4VPvmIcQsQAdsMf2mvMjvzvGuKxNJHjrP+Qvr+Jcc
-	 Ga8SYKSuVLLwt3SThaSRsN9Y1swkcbazYX9hNxorjeYLYVYLy3MwMQlceolW1IaSH1w==
+	bh=ofM/5ustGUVVLb0Embx9sB0bKWCvxSmWwfp4cttJpq0=;
+	b=lfZ1sUyEp6PRTh+Fg9iEldYBiIhFO7dzU8+h4e457ElQPFpYvjFnWK75qYuqtzkSWi1q
+	 yS2DqhuUM44KQG4H/71SF+jjBhliyAnJLkxnogzyljWVGmFee6eCO5BJIUFBU+65ETQhi
+	 2B6SCdWXpdptdAXfRAIAU9kvPHcow/VkiL5EuDRdqh/BEQQgukRItgtabkbDzrBLi2l0U
+	 XvsHuxmH89Q5xvwYR/+/e/LhRzD6q9TppqR9c9OsL//0ypKxO3jJczt4N981cdIyW8+mn
+	 prE5OoBUcVg48atM2ONf1hUocQvitApULJHWPYPBUGFsFwiuvFCLQ+BpdwSiTFyVL4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JJ+D6tXj;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OFJJ2V2+;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B76606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B76606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E989A606A33C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E989A606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JJ+D6tXj
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5b37993ecso10542319c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:59:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OFJJ2V2+
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso4222355eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:59:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796612344; x=1797217144; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796612347; x=1797217147; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fOBcMYuLawUbTYDSRk4eXtElCi/Mv6tDEe5arANc0Cs=;
-        b=JJ+D6tXjHHVLvxX7JQBT6ymJ3xplGwlzDilcNg+J+8lBqxvHqC3NaYRUeAAr8VixYG
-         o2ymaH9a0XXXkX2EKWHs9li0/XDqn/71YNXqiVEXlNPIkLLoEJ+rvwdiE7YSrT5BCAAf
-         dbLOo2LKFTkxdjgXyId5ABBp0IZj5VDvC8ybXSlMbfe6bUgkz8fSSiRfuPhaYTyMd46e
-         2jFaGjyRRA5RhjuIxD4W+lwWgOSwUfP6NkxLrQ6YcytmkE/cmvejIcvVfJDTWLmL1UQU
-         2tnfDUAjyo/+vPkw8xH+V6FYl5llYPTYaIUEAmY5IzN+f8mRpdsc7cXXY229OKsD2IDz
-         4BkA==
+        bh=ofM/5ustGUVVLb0Embx9sB0bKWCvxSmWwfp4cttJpq0=;
+        b=OFJJ2V2+JjO+9C8piolS+ppOvTGE8Joga9qXlbF/0oSMUu/ZmSPMnwEaYJvqauHlIB
+         VrcWgFLWX7CpepnxOAdzjqMpDsFa2SZYDpDosdZwgnYSt8eb1StufTTkquo7zYXXz9WB
+         FP+PDkzS1/s+6Z/kMXRsvFO/JAMEfQQ9DkA3/voO+5EJpJXrqYMUSWGM9vHyhqyYzWUD
+         5PfviLGkwwuuv1bo1Iy8fzPPqtoAB5EQPRVHvOKiH/k3aSl0aSMWuofGctj0UftbXgBQ
+         lyhXlKSpMyi7fq96BhFmaqsmYMF2Yp4KI509XZgtypyPGywgTKzWdgHf4mGrkFiMEWV6
+         nsAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612344; x=1797217144;
+        d=1e100.net; s=20260707; t=1796612347; x=1797217147;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fOBcMYuLawUbTYDSRk4eXtElCi/Mv6tDEe5arANc0Cs=;
-        b=HXOSZkcnC+7gZeZZFdsINj7q/YHTDTWY+Jz4Dnem5PQ8JtACSpwBrQe/8behMKNG74
-         P88PyVUm14eGo97xeqLEfQTsJcy+Hv/nev/Xydn68dtTWRbBSfblnXS55T9MXKQqH6j/
-         sGtzTz36EKh+31pll2FGoJ8WN6680PRXcRkfP6kK1/VqAIIqP7PCYZDpe0iihkh4bkE0
-         zQJtQ4J2Kuuza+29wHFiRnEWk0MAAOcPJQLIht2nSasaKuyhfM3hCwqQWMVDo/wQtAVp
-         QVaST3dtCxgvvzbN4hCcrttYed0mLTpcyx6j1Ae0tOlw2rxE0z7afEER76mBuB9l+f20
-         Hn/w==
-X-Forwarded-Encrypted: i=1; AL+hErEdPrNDrjBfvwM1Ux+gK5fHPbZO4R7nCDHoAWRAHcuZFBI3Wv883KEmTHeUV1NCZK4vsB7r2DjHkjNFABM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z945WDBzg7Wz2rqPMJSuXbxkJrYhEHGRJ6Zda1VuipRwgLkf1D1
-	f5ri3yBSX2s7E2HbvaJ8DVb5/cI/q5xt1XYsi4thYOMyxLSc82Mx1Lpn2qzks/mc9Dsv7Nyxb4b
-	TSJkGvvh4Zg==
-X-Received: from dlgw8-n2.prod.google.com ([2002:a05:701a:cc88:20b0:1b2:3bcd:9068])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4585:10b0:1b3:a22c:7f37
- with SMTP id a92af1059eb24-1b5d7114935mr8783151c88.39.1796612344296; Sun, 06
- Dec 2026 18:59:04 -0800 (PST)
-Date: Sun,  6 Dec 2026 18:58:03 -0800
+        bh=ofM/5ustGUVVLb0Embx9sB0bKWCvxSmWwfp4cttJpq0=;
+        b=kxd8LxUlkcFfM8DdSV9I4wdnJkoPACfs6zF/wimH/snJsK5bX3/lSKfh2Rq2OKijJw
+         zIdnXZ9O2x1LjN57uidOaWKc91c0cNaZGFM5ZRFCmdDiFoowSeFDd17xt7ymui16+IT1
+         1777N7MPGekPkUh2gdt2rxGS7XtuTULpDL0BmdV79jM84oTvtwbSsiaSLp1xf+hr1BGb
+         lV/f/DDWAW7oW3VoTzuKc3AA3hcZTWfvGzoFIic0Zu+3KzO6qGaRfn5EGcvITtvplpNE
+         nmcIb5FjAr/4uSj6o3WRdOpDc/iNahjJTNxD0u3hAgD9VIx8K329/Rp+ePje8+Aa0kp9
+         19yQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIg0vJHbZ2Hx7r6rYqFIYVdzLm8dB5x5g6PSwCcAj6A1hdHbkKUtUd17q+whn/4c8vos//TaFPwf970xs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+aCDPwDmekrjg78gJbZFzue8KJBCRU9eYRQYQo5iFBXJnLbx0
+	3/seEimy4jD2osBQYKy1sTKu/oG+hGF0PDI7A8QX7dtHzxfjcsy9Bf+42bljjVkYx+oiiEe64oh
+	eUOJH3u0ZZw==
+X-Received: from dyvp26.prod.google.com ([2002:a05:693c:885a:b0:386:2134:b328])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ac82:b0:386:b621:d8ec
+ with SMTP id 5a478bee46e88-3875218f90fmr11777035eec.19.1796612346679; Sun, 06
+ Dec 2026 18:59:06 -0800 (PST)
+Date: Sun,  6 Dec 2026 18:58:04 -0800
 In-Reply-To: <20261207025812.925633-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207025812.925633-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207025812.925633-8-irogers@google.com>
-Subject: [PATCH v2 07/16] perf test: Lower mlock budget skip messages to pr_debug3
+Message-ID: <20261207025812.925633-9-irogers@google.com>
+Subject: [PATCH v2 08/16] perf test: Match subtest descriptions in perf test list
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -93,41 +93,66 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When running "perf test -v" as root (or with CAP_IPC_LOCK /
-perf_event_paranoid <= -1), printing "Not taking turns using the perf
-mlock budget: nothing can exhaust it" at pr_debug() level adds noise to
--v output without being actionable.
+__cmd_test() and perf_test__count_mlock_budget() match filter arguments
+against both the suite description and each individual subtest
+description, whereas perf_test__list() only checks the suite description.
+As a result, 'perf test list' and 'perf test requisites' print nothing
+for queries that match only a subtest description (e.g.
+'perf test list "Read samples"' or, once shell subdirectories become
+multi-case suites, 'perf test list "abort entry"'), even though
+'perf test' executes those subtests.
 
-Lower the mlock budget skip messages in perf_test__setup_mlock_budget()
-from pr_debug() to pr_debug3() so they are only shown at -vvv.
+Update perf_test__list() to check subtest descriptions when the suite
+description does not match, printing the suite header and only the
+matching subtests, keeping 'list' and 'requisites' consistent with test
+execution.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/builtin-test.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/perf/tests/builtin-test.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index f88e4ad8a319..c416d21fa235 100644
+index c416d21fa235..98f2a6bd902b 100644
 --- a/tools/perf/tests/builtin-test.c
 +++ b/tools/perf/tests/builtin-test.c
-@@ -2306,7 +2306,7 @@ static void perf_test__setup_mlock_budget(struct test_suite **suites, int argc,
+@@ -1949,9 +1949,22 @@ static int perf_test__list(FILE *fp, struct test_suite **suites, int argc, const
  
- 	/* Nothing can be denied the budget, nothing to take turns for. */
- 	if (!perf_test__mlock_budget_exhaustible()) {
--		pr_debug("Not taking turns using the perf mlock budget: nothing can exhaust it\n");
-+		pr_debug3("Not taking turns using the perf mlock budget: nothing can exhaust it\n");
- 		return;
- 	}
+ 	for (struct test_suite **t = suites; *t; t++, curr_suite++) {
+ 		int curr_test_case;
++		bool suite_matched = perf_test__matches(test_description(*t, -1),
++							curr_suite, argc, argv);
  
-@@ -2332,7 +2332,7 @@ static void perf_test__setup_mlock_budget(struct test_suite **suites, int argc,
- 	if (!mutex_init_pshared_robust(&mlock_budget->lock)) {
- 		munmap(mlock_budget, size);
- 		mlock_budget = NULL;
--		pr_debug("Not taking turns using the perf mlock budget\n");
-+		pr_debug3("Not taking turns using the perf mlock budget\n");
- 	}
- }
+-		if (!perf_test__matches(test_description(*t, -1), curr_suite, argc, argv))
+-			continue;
++		if (!suite_matched) {
++			bool skip = true;
++
++			test_suite__for_each_test_case(*t, curr_test_case) {
++				if (perf_test__matches(test_description(*t, curr_test_case),
++						       curr_suite, argc, argv)) {
++					skip = false;
++					break;
++				}
++			}
++			if (skip)
++				continue;
++		}
  
+ 		fprintf(fp, "%3d: %s", curr_suite + 1, test_description(*t, -1));
+ 		if (list_requisites)
+@@ -1962,6 +1975,11 @@ static int perf_test__list(FILE *fp, struct test_suite **suites, int argc, const
+ 			continue;
+ 
+ 		test_suite__for_each_test_case(*t, curr_test_case) {
++			if (!suite_matched &&
++			    !perf_test__matches(test_description(*t, curr_test_case),
++						curr_suite, argc, argv))
++				continue;
++
+ 			fprintf(fp, "%3d.%1d: %s", curr_suite + 1, curr_test_case + 1,
+ 				test_description(*t, curr_test_case));
+ 			if (list_requisites)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
