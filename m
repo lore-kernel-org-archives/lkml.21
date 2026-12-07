@@ -1,129 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796658646;
-	b=zgNw0T1Z5/qPN5FUY6RO0emMvcsTxy7S4dFOiVcCaFXmzAIlYMdJCBKDqY2jCtuR2nXz
-	 I9FWFL04N5YU1QqNLpbc7c/VxN8jt9oUuOh0owR/MyMa1z6CkO2Gd7xsrrLkLOUohAnXd
-	 5GVEgW2kbIBnUG5mjdpMNXcV4C3v7PAKnLM2V9aCuDNnFzGhhSn9ozv+9MiUF5oeS6dHl
-	 62RWmVM4HlVT7/1ugwnTbhm+K4rHrZdhALQfjoWLaHjCvJv5cqA2t3px1V/WV+Nye7TAt
-	 KG/aZWovBSDhMHnchp5Uz/3P4qvwTh7FJjJoa1CqI4McBQruFJLsGZNuaiv2mAkI9OQ==
+	t=1796658672;
+	b=HTKMGw3YJlHiqI3g6bYkPwRFZMz95Ad1T2IXXk6BsZIANYHpfBvDbpauG4DuEv2zkjAt
+	 XGlKz7XUc8i12o6u6gUd5nbCmM85G1a+JgbKEiZxEJ1R7yc0zHG9oIbePeTkGUWBPCWnT
+	 Eqrhw5e3EGao8qX/4VTh7AyB56kBSR+gCrymyhl1ZCmPH82mZsONulHUTis2grZm+MDxR
+	 aIVMehQKXocJ36m7Id2CRLyGJljelVTxfUef/xawX4XVkMoNLEQq0a9tExnfDjGOVhE0i
+	 u+Y7+r/iQ1fjrjOQTC8963NMYlvH8nXwXVYZGJXD0cCI9JBxBTtRo4Zs0Y/y7DRnIQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658646;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658672;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=FoQFuy93mFiXeuQk6qxveyrugZGXLzQTbV16TxioC10=;
-	b=JHGDlcf3cLk3YEUfZ2uY2w4uTlQqAOpI1FxqeghtYLB0dh5MPV4T7jdTbZRyLOIgH7UL
-	 iroTrLgdm1a4Ek+zdkNU0zSY0Qte+4QFMoQ5uzFOUmui4WUxLlOGNRkkDU/Wr7zBB/rs4
-	 MFn7zbbNu3cO9IYVLG9d6nSrWGIFVmtgvy2p2zBHk6o4ac4NFwd6fxGySjumTmTX3N4um
-	 v6BPGcLIrXhalXK4jDksvKVrbFxa4OOx2RAamYY31wTaa2csR65Sd0BfO70CVIEgt8CiQ
-	 dUYpqJ1nl1ABcl5Gy9u90Bw2vjWa0yq3rBFHC4es2OCLo7YuJ9VLkKd+BY7E3vDgslQ==
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/sQltl1zQXOg7P/ssQ68EiwL7gRpu7YSIJC96LJbJK0=;
+	b=pgXwbTcjgAdkdrlQhP/tY46Uk7xKpQKuVlrFtvHEirpysthF9IbbZBGG6CvgsdPRf8iY
+	 PltCC0uMtIVYUH8ARhXmULVU6BF+FTrM62IXQMuCwUK3tlRvhIFHLAgXDhAgGw351FEJz
+	 lS6NqM/XA1jG6CqUJsvxD9Z1rs1Kde5oNfixFX+TkKvbn97ySL4aMQHKkF02ncMqWdhO5
+	 U/okBwV/LAkP3oJ2mkEwo45oDmBZYyg6R4it8ESSN2HZ1nKxqeJZ4aqHjO8itVJM+iPqQ
+	 Zl3i+lzP0UJH0DKHC+klsNlnL6qn4iVVXuGMUEb2m3NCqB8EDfADheoXL5Ncrvi1bSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ORVdtgsU;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b="E1/rh7OE";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=BZ3RU6vg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.75
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012075.outbound.protection.outlook.com [52.103.11.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB8E606A31D;
-	Mon,  7 Dec 2026 15:50:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBCE606A324;
+	Mon,  7 Dec 2026 15:51:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBCE606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ORVdtgsU;
-	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=E1/rh7OE
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7Ff8jb708915;
-	Mon, 7 Dec 2026 09:50:26 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=FoQFuy93mFiXeuQk6qxveyrugZGXLzQTbV16TxioC
-	10=; b=ORVdtgsUkuZx/itYUCmCttsVYlcxPvYVGS+x2UFv9cgVfQxnkJD8sspaH
-	EHiVb5H2eZJImU9P1tmiZ6lNNhBmv5UIgcvROSjWxb7XH/7kdT1cK+MmfHgAO0bE
-	EucIMZyWjfcgU9tp7vnjHjPOMRC9ZzPQpJDehiO3bkvBc0FbDj33JWA5jsz0gpPx
-	WLp1VLfWd4EYQT/DCHxDXIalzQFwFlrSKxL6aq05kcws5i5TRUGkkaslQJBx7r1/
-	INvyorf/wzvm9kVKBSDgtXXBPjfdkcxoyGu+zBUWOmKFaYdU10KTL8uErY2zN5LV
-	e8M7srPfIvfXrviCnBrQn40pBe0Xw==
-Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012015.outbound.protection.outlook.com [40.107.200.15])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jd2v9edqc-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 09:50:26 -0600 (CST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=BZ3RU6vg
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KODNcX2ESITQFnwtbcCmMXSzj2z5ZHBanBL5AhyuJOsCm6KGExjgM4o1DttsrPs4SWUcN8W7zzMSJFjIansS9CtugnWx4wG064J9VXF4iMnaJfiClABO8e9N6QyxEHHbxkM49lAF6tTsofDOmVE2Sd9y/MCPSkS3vrvjg4PVslvltQAYhbZnGfNR1iRES6zIyxD85GL/uU1Y+pFW5NKCXaX9vz7Lp2nF1zYIMn3LSKPN31NN7RuSV424uiqQzvdlJo+2pFG42f18kpF/kd2EWgpto3kazT9J/moH62ysheTfTRX3j6OPFOhYFSLCbMBSRDmZVg84Zq8hP5baPm9nSQ==
+ b=wkFi5zGNOYhxo+6xqgq0/p2LRa9DtGXKHwwSNSI0Dfz7LiKl+BPH9pQF8cFUCkL4xyr7lJjlGqB/S6hU9fPp4RHxYMF33AIeFATSDRRATjD/63g+XQuTWUtJbGgVsGRLWkrmcwwzSWRfULHr5bFV+IxtX1UP9VAnHQi5QX5zlDryovVAtfeypZr46xnplhOm3h3nbkWwNEUhfzIuuMOM63r6vWrpxRzBb8ppoR1QXis6EhTbL/fCjz53kY4VJ0XmEdQuuoLarrZCRe2bZ+qfkleXJUj0qn7B9Z7ztPt9wQfb7BHI1/DKiQDJkM6oKZqQsnIqsuk4JKFG7pBwfU1Asw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FoQFuy93mFiXeuQk6qxveyrugZGXLzQTbV16TxioC10=;
- b=fSY1sLrCV8SdLXuyZYtWbmy4iq+NjOeO1wxAfrPe8Up/DDlJ+33vUTF70cwMSxTovGWtfN2E1dNIdmO80wfXbf2EdKSmcNevCwDlOxvjSih1cAsxgibRupm7lKjntxMMkV86e33WZ4T/PPq/gV2rZnQ/TMiMwNb5+ZctveVxxPrD+k1R5ERlaegPrJ7OoDJq36TUQ/HFqBo/hRGjUMEkLzsl+N3spzcHlwG/WiGqBKZ8l/E2iWDBSUWRnAsHBEgK1VTT/Ptabg7CkkHsZ2bQPcKrZXA5GJO+Cf+B4daa3WZgR8J06tbtVzHTMa2hy5w+XlZIkEtII/ibexTQ1GWlGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.195) smtp.rcpttodomain=valla.it smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=/sQltl1zQXOg7P/ssQ68EiwL7gRpu7YSIJC96LJbJK0=;
+ b=r0KyCaz7AJZhIfgwQm0NfLsNu5SN8LWnwCuNXaWHL0JuKJ+r2gEQdSVUZqQ5MiOZ0DwrbhYFPXivc9juyIuzQUiUwoQgAS2w3bEkUjt6Ep4QiE57h2Iy8SQgsWkHTrLa89oCdZ04oNY70RgjR8ZiE1FFAjZQdG0h/bhxVMenTUFbp+qsdpT8Fq5xj+toYH5T3Q0WxATcL6jKp7Zlj/bh7VrgfbLdipDt4I/TSGTHxOduMum73rp4SNfKUyhH0XQtVlL+6dzNWWnAWfZBZFqgX246Jv1F14gOY9UwW6mZkRDZS+vMeZz/Lyb9vS/F0JLzIZG3nFfbI7yzcxo80LNWLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FoQFuy93mFiXeuQk6qxveyrugZGXLzQTbV16TxioC10=;
- b=E1/rh7OEMl4JY+zMjD/jKBaX0TBnjrKJnfuVLO9PaRp9xKSFJVlaYR7tZZcjcZ9ddsF9b+DdE3z/6UfwkP8EspoImCYPYR8pJ122oOompUHXz2z6PYBOdA28CvBpHgSZ4BTzaU1bzM/sdq/tnb8Rd2l9ObpydGgr2sdIo9i2jgM=
-Received: from SJ0PR07CA0022.namprd07.prod.outlook.com (2603:10b6:a03:414::24)
- by SA3PR10MB7043.namprd10.prod.outlook.com (2603:10b6:806:313::16) with
+ bh=/sQltl1zQXOg7P/ssQ68EiwL7gRpu7YSIJC96LJbJK0=;
+ b=BZ3RU6vgT7Kk1kVAh/dn97YGGD77Nxskj86SrU+N2A+uTC7Je+jbXR4V7awKt0tlj7mJGXxle0CIsFT2ejfk9Anyc6hrPKL4PqxT8ft9iJ4Bv7OxgEY6DJuPHw+F10P0JAoH3uFAWT9QRj/06Ln+7AkiOx0Muse6ASrjdndGK9q6iQDxhdRS6EaD963ZaTjhP4GKsH0M3JPOg5xpPA3756TtRcY5q8aIlJfshFMCASQvoDZH5kmy8mZvDxTRkDcCYejRnbyFSQjId0m0uDL+VxycWDXrOT3BWPDmSOdIa1J7uqLO9zhcDjXyk5LIopCg02GuYZVGbQItnHgWWOwnig==
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
+ by DS6PR05MB008814.namprd05.prod.outlook.com (2603:10b6:8:4a6::24) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:50:24 +0000
-Received: from MWH0EPF000C6193.namprd02.prod.outlook.com
- (2603:10b6:a03:414:cafe::18) by SJ0PR07CA0022.outlook.office365.com
- (2603:10b6:a03:414::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 15:50:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
-Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- MWH0EPF000C6193.mail.protection.outlook.com (10.167.249.107) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 15:50:22 +0000
-Received: from DFLE204.ent.ti.com (10.64.6.62) by flwvzet201.ext.ti.com
- (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 09:49:43 -0600
-Received: from DFLE209.ent.ti.com (10.64.6.67) by DFLE204.ent.ti.com
- (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 09:49:43 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE209.ent.ti.com
- (10.64.6.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 7 Dec 2026 09:49:43 -0600
-Received: from [10.249.33.173] ([10.249.33.173])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B7Fnh892486825;
-	Mon, 7 Dec 2026 09:49:43 -0600
-Message-ID: <f7978974-fb4a-4833-8b73-9bc8bd5a5f8f@ti.com>
-Date: Mon, 7 Dec 2026 09:49:42 -0600
+ 2026 15:51:10 +0000
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:51:10 +0000
+From: Yingjie Wang <x-professor@outlook.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Viacheslav Dubeyko
+	<slava@dubeyko.com>
+CC: "linux-nilfs@vger.kernel.org" <linux-nilfs@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Yingjie Wang
+	<x-professor@outlook.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: [PATCH] nilfs2: wait for sysfs kobject release before freeing
+ containers
+Thread-Topic: [PATCH] nilfs2: wait for sysfs kobject release before freeing
+ containers
+Thread-Index: AQHdhmLHRUa8DiuqL0uDTSFJvEG3Bw==
+Date: Mon, 7 Dec 2026 15:51:10 +0000
+Message-ID: <20261207155107.3474802-1-x-professor@outlook.com>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|DS6PR05MB008814:EE_
+x-ms-office365-filtering-correlation-id: 5077d1a8-ee7a-4951-95f2-08df5479e9f2
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24021099003|39105399006|4140399003|25010399006|38102599003|41001999006|5062599005|19110799012|31061999003|15080799012|8060799015|8062599012|22141099003|24121999003|22091999003|12091999003|40105399003|26121999007|102099032|440099028|3412199025|1710799026;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?cCb9sBJtuUQXysgcNX8XPRdTXbulv4vrFnRicfELJL9tvrWjLZnv3/dTYe?=
+ =?iso-8859-1?Q?8iWdAEi2F25rJhLxxif4UF0Kl0NPdpNPxIsR1syEc1GKQrPCwgqceUa2g0?=
+ =?iso-8859-1?Q?UU0C7rBduvOXrUV77jmZJuQkcDqa3HwyQPmtcEoL5r/4NHjtq5VSL85q1i?=
+ =?iso-8859-1?Q?oAgTKXSQy2geSoRx4rxmxSm2Rh9ResdOlFZ2uazMdO45qHtmbShbGNXJV2?=
+ =?iso-8859-1?Q?3GZS0wPsBT7jLZknVfORezfwIT4rphpCqIPLeYLjfxYI0tkb5PY4tYyXW2?=
+ =?iso-8859-1?Q?8IBuI2iqg5YM5YiSrIBYlmaUkgnkUZ8/caNeA7jABwLaUURLL5bWGTSjCp?=
+ =?iso-8859-1?Q?BXckb7Gv3mLMtF+BHaE75oOruP71OCK8EFtr3sECioo079LlT4WtqaZ6HW?=
+ =?iso-8859-1?Q?xKRLfVJjjn/Yzuv3iZnTfaNiITXE5N7wgn4CFPxOrVgI2+cxOEwFYHwD3o?=
+ =?iso-8859-1?Q?h8Y2FMG17Sf6vx/Yp8JwXMpB0LkTcMxUhHxDLlx9jUiRi5kmsaN8eKhjOH?=
+ =?iso-8859-1?Q?O/LeuDk9AC19/o1FDAO6+0xqd6LNfifrZNwBje/PSriaNK0WxTwn4U5jx6?=
+ =?iso-8859-1?Q?kZDQJmpsSHXveou+Bkks60xhzW3IO+nm/GmIvXUpWGCtoW3ep3XGn1nMAr?=
+ =?iso-8859-1?Q?V5fvs7pk0X/UKpUqCDCRGRzpP34/pbnvOeNO51GIVf20IBlzgAZz9Nr8zD?=
+ =?iso-8859-1?Q?FJiKIuGO+Zi7hkuNy6kL+cGOpTsh+9fGLX6/fJ4MAznzuOuI8MZv6TEWTs?=
+ =?iso-8859-1?Q?ZoA7zrEdsIH/5xEGkNjLumyeOBLs0AvhO8Ank+adinAZTHhbRCf2m++M2J?=
+ =?iso-8859-1?Q?rKVfw8R4zZEckkxDBax5atUXK9ifMbDOxvQPlYhaNk6oued4UovbtBtCjD?=
+ =?iso-8859-1?Q?pASKaMVTvu230zXpS4xqZflb3YVGn0o1nOm+tjAf3+zM3j0MIYOVpfBEuV?=
+ =?iso-8859-1?Q?Df22qG+qh5NS1g6a5l3qwjMNfZQNy0mfIp3OGD4xPB12eBZbBDepXBtM/4?=
+ =?iso-8859-1?Q?HBLhI6AQ1BOCimpXsB9hJvTQPPmnT3MFiNS8MUqXJjjAEF/zJeJ8gW8z8J?=
+ =?iso-8859-1?Q?66kILh/A/FLlhgy1FyTFO+Ds9pwHzj1vb2OrcCKkcH0UeyPBVICqUoZNWA?=
+ =?iso-8859-1?Q?6woQfteWEPWBjg+sQjbNVGZrO8kpWslAFOA3q4LSU2XOat6u3N/eHaram1?=
+ =?iso-8859-1?Q?F8BN/wcw5mT1YEohxBCNBPPEEyovT0Ojd8z8dB00u9CQtAJNYXWnMw1kAr?=
+ =?iso-8859-1?Q?q6Sg8NtrbyWUtRE0+twQ=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?dLWeS8zDE4Bu4uMgjkAMjOrXujd3iL/t+V/1QBUmoh0e4pfvYVeTmz8mSN?=
+ =?iso-8859-1?Q?qFeqRiFcB1KpKF3dbgj+RwuczL+WX+Y+HblV2oMEqUZjHGPFyY8jI8BesZ?=
+ =?iso-8859-1?Q?jSA9yJ8ZDmcKAurb7YgrJiwI/lqfq5jJeVJT7xry2Q1v436X2VHAaZWTdo?=
+ =?iso-8859-1?Q?s+MM1mM/LD+L0Z+a30RpIV2mlqqIuYlKqoBp7v8xQgHcc+PClIPMIFtykt?=
+ =?iso-8859-1?Q?NgS+hcMgzRte/6FFfiZ7FaJW6VW/5mdY/MnNpBNqwuYJEyfeOq0Xzi9vrY?=
+ =?iso-8859-1?Q?YtlBV3dqhrofEFdAy+eQauQN7O9XMMVaqUXErIfGDCZ6TOrENKs/X+T6Wc?=
+ =?iso-8859-1?Q?A9qzng5l84LAL2y3KRPsA0iok29VSWX4e4odTqdyMWJDEvbcyMRFzgoZ+s?=
+ =?iso-8859-1?Q?Wt695s/C63kCF2R1wnoVfZumaW8DtEBCu0GYlz7kjFfF5AYBRxQRU3MTQs?=
+ =?iso-8859-1?Q?qRr44/0i4uWthQF5kqzR3XxhVU1hFM7Tjt+D01dCx6mrKXMBrx3SOJcav+?=
+ =?iso-8859-1?Q?aNYlCrjQfu5SHYH2egD76z94ZA5W9LCJwyCjnndZ2II/PywlVkF9cpCd0C?=
+ =?iso-8859-1?Q?fGLfVJ4d4s+vJBZDdmahduy7ZwISh66Yb5rAJ5KDBKVQopgTB6/scP83VA?=
+ =?iso-8859-1?Q?mwYNz77D9omHFfK6FNZSp9XHoKfvNcShZCaEhdyfW7pXeivWRriFpVSKQc?=
+ =?iso-8859-1?Q?0FRr7SnO0cyY3EGpL+Ej78g1LjzwvjRiw7uIS+pP8cOt+NQYL+wC5bDF+Y?=
+ =?iso-8859-1?Q?50tVyrWOERt7Ix3r+DMRMsqdQon5FQ1NTT4jWHbc7yd0aUHUW33/033lKF?=
+ =?iso-8859-1?Q?3+6/T4ijZLGD01Y41DmLSMvh72EdGDGIcDPeEm9XiuHJ4+tgqP0gcL4XnZ?=
+ =?iso-8859-1?Q?KrCnSZagwXNHVoMm8MdeTbfo74HfYFBn0DOLQhf0Y2PhWzMZVypw/oJ0BB?=
+ =?iso-8859-1?Q?+qDFKKCjE3dtrIj/AmnltVjaaCrqpHVXykMa+rKBRh6be0vbirzRPt99c+?=
+ =?iso-8859-1?Q?x+JNvShRiwByRL9Qt4nM1EsQkZHHZFC6DHZ3gN5wT7KUfQanp6CM1AcvRL?=
+ =?iso-8859-1?Q?ra4zKe18vjgEG00MjFKD3SKVL9nv8K7CfTaZcmA9pF0IizJMg7GMUOZyPG?=
+ =?iso-8859-1?Q?0AKXl54FbbQ38RRcrUDLZvXCDC4fnmGspB3vDfy2DRb0u75pqOQT8fJLJk?=
+ =?iso-8859-1?Q?9fXR5RsylrGx/YYsJZtj94Qc73gMYN3mR2Tgm9xfvDw4hoh7UdCnJdEZLU?=
+ =?iso-8859-1?Q?yeSwkJqdwweqkTPn7rFR9jPvcMvTQYUvGW1Wj1tgjCIOfyd3OsPQTtKesY?=
+ =?iso-8859-1?Q?VKYYdZCZLGTa2kRUkrKyZo7rkhKuMcddBF1qBANq/iDQZyl1pER3EepJ0c?=
+ =?iso-8859-1?Q?diKqBpANZXXxYL3QL0o8k9myk1hh5jolsJBbBh4yW07dY3kQmCzBK308rV?=
+ =?iso-8859-1?Q?tk1LAzDL6ShhiIHg?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,148 +152,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] remoteproc: k3: Report a remote crash to the
- remoteproc core
-To: Chrispine Tinega <dev@chrispinetinega.com>,
-        Bjorn Andersson
-	<andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>
-CC: <linux-remoteproc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Francesco Valla <francesco@valla.it>
-References: <20261122221755.88160-1-dev@chrispinetinega.com>
- <20261122221755.88160-2-dev@chrispinetinega.com>
-Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <20261122221755.88160-2-dev@chrispinetinega.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000C6193:EE_|SA3PR10MB7043:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3d679a05-de82-417a-aeb4-08df5479cdd3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|82310400026|36860700016|23010399003|4143699003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261021121427099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	MDA8xtDe6VLjhJMqlLv0omYcD9e9tz5iWX7J3JrEZfEMsfvyTffnGfM4clvMOyvB4a2YQMBNkZD9GdOIeKyhopVm6t8rZthSHrrSm9uHwBcerOHZhqMuFauDs339AmmjnIC01tZMjzazPBG3PF9ea50zU1MVZRwXjfBW7u6dhHUevkgBG6kYoWe1nit0UZM/Hd8MNCUGRrT5HgqC1sZkUIb0QwSAiHFZpNVV7CPTCv4BgZVg8dBMMtoij4Q5Og554s47+f5qXqj4ieS2KBhAE7qtfp061iJimzqD3TXiFWBDwEHh3MRA/d48YyOtNVefpCudtbfh0s5t2+Dlmf7FbOwkmpiWG9G2xUCIsLcUT9g5KWu+LW3cQKmbhlnWv1UUmDgqe29sW9T4v3PlEvRPoxAkCvAuSsBNJuvLEt74U3we0pfQXYg0PbNVqjhRcywDKHE797Q5KFT5X0Bdy5w88F5PxzuQB+xN+sj/qYq6dWOwCtTh+9ToqiqfjG9S42Ea2BjkbGh6cSlu8qyXYvbZLkUSJzdid9YqpTYc98rG/Zz6BZBmwlTt/acZX0Tf4Wc0PvO5MMKzl25VwnfmvkQiU4ZwV2bNe452Gg7YVtztwq0/PR1QvyrRTx0Lxviz1z+6J9t5jHTNRcf23sYpSMYfkbkmcbsFwrZtnnVIIuejryexIf1b5TApZ5adTxwRkEmzV9OxiKHbq2ZE1RnGWyC3uw==
-X-Forefront-Antispam-Report:
-	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	3WKbPM8N3WMWgBObnoyuqaTxiKDJwj6FBSaNqzXk4aDkbk7jf5qDhHnHG2AgousTQWQ636w5Xy5udMYLykpgwzQz2QvFjJzbVp7pklLBKCPt9bhzH99L6o1KBktAfOKWSHV+mPkzm+mCNvctqNIk5/3qPs4hM9z84kDGRJP9p0ymPlH6VkOqUCQnopGLFO72jnTlct3lDTf0qzfDGMaMXPBL5EvD0qmhPcCB88tHz4mkI5hrxVuA4j/Z7deKrQz0EgerjIvrccU+lXiepQPpl6PQaMAXDmfK4H9QWBEcHCcZqBjAbjxchcgBBI9BJpP90TMwIlhG8dvoHUsKvDvp7CywMF7ufbaG1nYu8b4EIjMtc9j3ngCmxqQbyFG8h6YAl7pgPxd5RHR07UVBKeLLIwAdjmCz05Ac6ekAo81wb6ylHKWbSS3/AlqdNAzkJvXI
-X-Exchange-RoutingPolicyChecked:
-	IS0GrWC1id67SFJ6Rm/tQCKQAi5LriUeVWFHFnAjP90rkelqFKO8c6Ti4nQy1bg4MkJgqH3rJY6H7jaonxe6ZQRsryHTXp4Frd9si4SmnvtJEli7PQ7KWu28pbtxoh99s1t/OTgqnPtX9sgvnA2Y+EjGPgzBPn9UJy8epyMeWZPeWviVdS3T9usX6hcivtofaIEo4Ntsk2A95JfkZEyygtKobtkA0Syxo+Jk3P4w4p+dXbP+vVAef0zcrxFa5rrNsbW44LkYB9eOkruqD0IhjhdZ+ERAyjEH12aQi62JliOG5kZqYvseCgTkj1Py5cem1O5SlMBu0wnaKEvjm2zLpA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:50:22.9828
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5077d1a8-ee7a-4951-95f2-08df5479e9f2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 15:51:10.2642
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d679a05-de82-417a-aeb4-08df5479cdd3
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MWH0EPF000C6193.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR10MB7043
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX8olg8w6RpIzW
- 7I3KrULK/+Zs3kbDdHfMbTbVBWs7O9BYckcVruux79W7kQ4NzewCxTOnW+aBuAhW/pV0Aq+0owH
- 4nhM/g2OM27YQ0tSl7bDMkJrfypnkkI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MyBTYWx0ZWRfX4xr5A/SahuAp
- dwnnRMZ2AbQRrPPl8XaXZS4d1gw0f4HJU4lsoGaJAt4MJb+/0goFgzz/8yx76z79efMlCWd+9bm
- 00sT6HE/YUdKMcKql6OefTnhx2I1d3rdt/zAPt71dk4AHk/nIXYrln2UYd4F/ibiefoit4DxsBR
- p+QGOkWCff5hydnUlQu2xxXCaXGchdpVjTXbQoV+sWCAZGnTJjtIYgdjfo08kxOtNm1zaR2ljgz
- SClV/dV1zlT5Q9Bk/ncKw1IOHCGtaQ5nU0BHuNNR1pydXFgavn92ecHdPIS0qbP0TrYTFCUOMwy
- ueI1WiSRndN3YUnIXez9JaV201IIuGVT0b9RS2oyIXcw8GK6NkGB1L14MXrrBTGKiNDXEuvpFgs
- 2VxEeJWS5fWZA1YdTeG3DaLR3yaGztwQNPMO3Bt+blG8M00u9Jm2di8l3xEyGJE2HgPMRGmqcDc
- Qkbjn5WFOK0bHdW6SJw==
-X-Authority-Analysis: v=2.4 cv=dsxOmFg4 c=1 sm=1 tr=0 ts=6b16d5c2 cx=c_pps
- a=CD2IJdD5qp8L8UJuiUkm2w==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=fPAWb5peG099m5CrUpKH:22 a=W3nyKcdgAAAA:8 a=sozttTNsAAAA:8
- a=oiAYR7Jfoywl7QR2eVoA:9 a=QEXdDO2ut3YA:10 a=a2NxYGiWEDmhr8eO8MAa:22
-X-Proofpoint-ORIG-GUID: d7u5yg3f_QydCiNafFfTzTBQGPfzJLrG
-X-Proofpoint-GUID: d7u5yg3f_QydCiNafFfTzTBQGPfzJLrG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 impostorscore=0 bulkscore=0 clxscore=1011
- malwarescore=0 spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070053
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR05MB008814
 
-On 11/22/26 4:17 PM, Chrispine Tinega wrote:
-> A K3 remote core that faults can send RP_MBOX_CRASH over the mailbox,
-> but k3_rproc_mbox_callback() only logs it. The remoteproc core never
-> learns of the crash, so its recovery never runs, the crash is not
-> counted, and the core stays halted with every rpmsg channel to it dead.
-> 
-> Call rproc_report_crash(), which may be called from atomic context, when
-> the core is RPROC_RUNNING, that is when Linux booted it. The core then
-> moves to RPROC_CRASHED and the crash is counted. Where the driver leaves
-> recovery enabled, recovery stops the core and boots it again. Where
-> recovery is disabled, the core can still be stopped and started again
-> through sysfs.
-> 
-> In any other state, keep only logging the crash:
-> 
-> - An IPC-only core, RPROC_DETACHED or RPROC_ATTACHED, was not booted
->    by Linux. Once marked crashed, rproc_detach() refuses it, and the
->    drivers' remove paths skip the detach and leak its resources. The R5F
->    has no start or stop ops in this mode at all.
-> - Each K3 driver requests its mailbox before devm_rproc_add(). A crash
->    queued then would not be cancelled if probe failed, and the work
->    would run on a freed rproc. The state is never RPROC_RUNNING there.
-> 
-> Recovery on its own cannot yet restart an R5F: the reset the R5F needs
-> before it starts again is applied in its unprepare() op, which sysfs
-> stop calls and recovery does not. The R5F driver keeps recovery
-> disabled, so this does not change what happens there.
-> 
-> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
-> ---
-
-Acked-by: Andrew Davis <afd@ti.com>
-
-> Changes in v3:
-> - Guard rproc_report_crash() with rproc->state == RPROC_RUNNING and keep
->    the dev_err() print in other states, so IPC-only cores do not lose
->    detach and a crash queued before devm_rproc_add() cannot run after a
->    failed probe. (Sashiko review, pointed out by Francesco)
-> 
-> Changes in v2:
-> - Drop the dev_err(). rproc_report_crash() already logs the crash
->    and names the core. (Francesco)
-> - Say in the commit message that recovery cannot yet restart an R5F.
->    (Francesco)
-> 
->   drivers/remoteproc/ti_k3_common.c | 12 +++++++++---
->   1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/remoteproc/ti_k3_common.c b/drivers/remoteproc/ti_k3_common.c
-> index 4b6da3363..29ca51861 100644
-> --- a/drivers/remoteproc/ti_k3_common.c
-> +++ b/drivers/remoteproc/ti_k3_common.c
-> @@ -61,10 +61,16 @@ void k3_rproc_mbox_callback(struct mbox_client *client, void *data)
->   	switch (msg) {
->   	case RP_MBOX_CRASH:
->   		/*
-> -		 * remoteproc detected an exception, but error recovery is not
-> -		 * supported. So, just log this for now
-> +		 * Report only a crash of a core that Linux booted. Once the
-> +		 * remoteproc core marks an IPC-only core crashed, it can no
-> +		 * longer detach from it. The state is never RPROC_RUNNING
-> +		 * before devm_rproc_add(), so a failed probe cannot leave
-> +		 * crash work queued.
->   		 */
-> -		dev_err(dev, "K3 rproc %s crashed\n", rproc->name);
-> +		if (rproc->state == RPROC_RUNNING)
-> +			rproc_report_crash(rproc, RPROC_FATAL_ERROR);
-> +		else
-> +			dev_err(dev, "K3 rproc %s crashed\n", rproc->name);
->   		break;
->   	case RP_MBOX_ECHO_REPLY:
->   		dev_info(dev, "received echo reply from %s\n", rproc->name);
-
+nilfs_sysfs_delete_device_group() drops the five per-device sysfs=0A=
+subgroups and the device kobject with kobject_put() and immediately frees=
+=0A=
+nilfs->ns_dev_subgroups, after which nilfs_put_super() frees the_nilfs=0A=
+via destroy_nilfs().  kobject_put() does not guarantee that the=0A=
+kobject's release callback has finished before returning: with=0A=
+CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_cleanup() is deferred via a=
+=0A=
+delayed_work embedded in the kobject, and the release callbacks=0A=
+(nilfs_*_attr_release() -> complete()) write to completion structures=0A=
+embedded in the containers being freed.=0A=
+=0A=
+As a result, unmounting a nilfs2 filesystem with=0A=
+CONFIG_DEBUG_KOBJECT_RELEASE=3Dy triggers a slab-use-after-free when the=0A=
+embedded timers or release callbacks fire after the containers are freed:=
+=0A=
+=0A=
+  BUG: KASAN: slab-use-after-free in __run_timers+0xae4/0xb10=0A=
+  Write of size 8 at addr ffff888104ae5590 by task swapper/0/0=0A=
+  ...=0A=
+  Allocated by task 83:=0A=
+   nilfs_sysfs_create_device_group+0x7f/0x830=0A=
+   load_nilfs+0x74a/0x1310=0A=
+   nilfs_get_tree+0x7b8/0xf80=0A=
+  Freed by task 86:=0A=
+   kfree+0x160/0x5c0=0A=
+   nilfs_put_super+0x8b/0x1b0=0A=
+   generic_shutdown_super+0x168/0x4b0=0A=
+=0A=
+The same race exists in the creation error paths: a failed=0A=
+nilfs_sysfs_create_*_group() calls kobject_put() and returns, after which=
+=0A=
+cleanup_dev_kobject calls kobject_put(&nilfs->ns_dev_kobj) and=0A=
+immediately frees nilfs->ns_dev_subgroups.=0A=
+=0A=
+Wait for the corresponding completion after each kobject_put() before=0A=
+freeing the containing structure, matching commit 2cb947450e0e ("nilfs2:=0A=
+fix checkpoint root lifetime on sysfs errors"), which added the same=0A=
+waits to the snapshot kobject helpers.=0A=
+=0A=
+Fixes: dd70edbde262 ("nilfs2: integrate sysfs support into driver")=0A=
+Cc: stable@vger.kernel.org=0A=
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
+---=0A=
+ fs/nilfs2/sysfs.c | 8 +++++++-=0A=
+ 1 file changed, 7 insertions(+), 1 deletion(-)=0A=
+=0A=
+diff --git a/fs/nilfs2/sysfs.c b/fs/nilfs2/sysfs.c=0A=
+index 5bb74a45ad..50876541bd 100644=0A=
+--- a/fs/nilfs2/sysfs.c=0A=
++++ b/fs/nilfs2/sysfs.c=0A=
+@@ -78,13 +78,17 @@ static int nilfs_sysfs_create_##name##_group(struct the=
+_nilfs *nilfs) \=0A=
+ 	init_completion(kobj_unregister); \=0A=
+ 	err =3D kobject_init_and_add(kobj, &nilfs_##name##_ktype, parent, \=0A=
+ 				    #name); \=0A=
+-	if (err) \=0A=
++	if (err) { \=0A=
+ 		kobject_put(kobj); \=0A=
++		wait_for_completion(kobj_unregister); \=0A=
++	} \=0A=
+ 	return err; \=0A=
+ } \=0A=
+ static void nilfs_sysfs_delete_##name##_group(struct the_nilfs *nilfs) \=
+=0A=
+ { \=0A=
+ 	kobject_put(&nilfs->ns_##parent_name##_subgroups->sg_##name##_kobj); \=0A=
++	wait_for_completion(&nilfs->ns_##parent_name##_subgroups-> \=0A=
++			    sg_##name##_kobj_unregister); \=0A=
+ }=0A=
+ =0A=
+ /************************************************************************=
+=0A=
+@@ -1055,6 +1059,7 @@ int nilfs_sysfs_create_device_group(struct super_bloc=
+k *sb)=0A=
+ =0A=
+ cleanup_dev_kobject:=0A=
+ 	kobject_put(&nilfs->ns_dev_kobj);=0A=
++	wait_for_completion(&nilfs->ns_dev_kobj_unregister);=0A=
+ 	kfree(nilfs->ns_dev_subgroups);=0A=
+ =0A=
+ failed_create_device_group:=0A=
+@@ -1070,6 +1075,7 @@ void nilfs_sysfs_delete_device_group(struct the_nilfs=
+ *nilfs)=0A=
+ 	nilfs_sysfs_delete_segctor_group(nilfs);=0A=
+ 	kobject_del(&nilfs->ns_dev_kobj);=0A=
+ 	kobject_put(&nilfs->ns_dev_kobj);=0A=
++	wait_for_completion(&nilfs->ns_dev_kobj_unregister);=0A=
+ 	kfree(nilfs->ns_dev_subgroups);=0A=
+ }=0A=
+ =0A=
+=0A=
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5=0A=
+-- =0A=
+2.43.0=0A=
+=0A=
