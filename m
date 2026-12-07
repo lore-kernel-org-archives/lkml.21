@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796644563;
-	b=vahyvPOCDOhsAzZ9pHzp/GAqJvoLvYsgBnQNOrGw4k8YRMuMgYfHnHKIOekQd7mpw2jq
-	 ufB7nWQlIXteMyyJjvII3tBn1CTAoq8GkxMc4Ay+Ye5j7lfiRwfcDTnQzDiOJRPLihwpl
-	 nfAeUd+r43v9x7mBFgS5rTiU8r1lDF8VQYmwvCYoq3FtYMJbiKd5lujgvOC6n5vs9oy4j
-	 phGXZbJfY3HE+RKJonQby5Su4PjotSwNqVmWRBFwe2ICDOKOrH+oTswSqoWAfvfQySPSU
-	 35x0CY0GmtVqvOtz9JiCN8yi7B9+Ps4V74cs9FD9iV1Q5D3zbQuSUaTjSpKnGYwkVOQ==
+	b=K8eu0F9GPaCaZbKJbFATWBUecG/5Bsx+Vz66YqIIXCi4VuONb3hHbqeFvAienXPW04e9
+	 7PH1UiH1aM2kBbqwx51pdlB3XGRHlD5fX31ZF9M/1o8IqNlEqhsN+r9L1iaXhDCkvl3eD
+	 0b1Mf59DJIglBcreW/wvewXeymnuPGQ1kXpU3nA1RMm7shHa57oSzEvUsCYE0PF1xhUsF
+	 4PmX1J82MW5BjK76Nwud4cqRKXJbg7s1WrY4slJDVZyL+OamJN2+ViJy/mBIu0I2+MKxf
+	 IWgOU43uE/AjbRXwbT1wNwG7uZwKd/XoiSmZu1yxV5283w5FdkEZLIIHzmLeRfTiE5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796644563;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=wFIN9IPuowAM4W7A+aNVOzNsl08DHQ+y9KHnOZa15aQ=;
-	b=wqw9vsUBNnknU+JpnLnYWVlPNcvTzceS4mH+QPsPcd6VoK1Aj6eW9OFAtmPbIRHjz7DW
-	 P4RfvntL4vTaRZlXEh42w/YmtPWN85z6gzFQK8Y/yjogInhj0FSKdOfWIcTlxMtahMCq6
-	 R1UYyOrwJf+dnyEQcRvwLiDLzzLiM8Z8Zrp4sXdLQgO19dCdy8ZRVWp7L83jaTx8Mtw9+
-	 bdiPHeEvlIIROFsUc7zk9quR4YASSxt8Kc3jbtsrlxlYLAFIMs68LLCtEx8lWInFFwHGl
-	 soeSaNwWuPFTjSonRa+l0m8Dac9NyekGtvoE4F19pRpmELAuuONc8DSsQWVMqY1paWw==
+	bh=y7/JOhMBkpeB1qsdTck8E34AVJfBdyMPfIbYkwAAr8c=;
+	b=Iznpiw4rNLfdgyFh0PJiDSmEp9v35FCxFoYeBZodDkNG89BuZEzTjo3GrHV02znpzE1x
+	 uI6Vgmz8GZ/fVsRPNvgpEfqX08VSLsHzhiKh00ZdPRcvvKOVreeoW4oMoj73iUfKgaPBL
+	 mQWQhS2FBN51eUIHctDc3ly2TIhN4G993EYH8/mPynlzpXsrqTlTBXyXwhoZE7TE7CJUN
+	 WEpQSeIjDhUJO9rhSj0g/dl2A+FTtNQQE4mEqO8Tw51p744IyI4VIt53yNxeQCYAhQ/l4
+	 vHwd7q3MZNjCNXUNyQxXUdsbI7cW/FMMCNBTJco0AqvGhN2HXn4jd2OpkJLHHWMKIMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Pjy/YOCQ";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fgn1vHOS;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF35606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E05606A326;
 	Mon,  7 Dec 2026 11:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF35606A324
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E05606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pjy/YOCQ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fgn1vHOS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=wF
-	IN9IPuowAM4W7A+aNVOzNsl08DHQ+y9KHnOZa15aQ=; b=Pjy/YOCQMS6+QT6cml
-	+iLNkd8nwAqiBKFxsdK9SD6AvldpvGJjQAiBrrLm5u60x648+FIaZ8x+I+k1R2IS
-	V9oBOt735AE8bMf92dFKNOmb//vPVARanjsgd8JF5CFkNDsVtzQJqUYd29t+0Pn6
-	7mJb2mt0p/hfcnxSdoE5lVdj8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=y7
+	/JOhMBkpeB1qsdTck8E34AVJfBdyMPfIbYkwAAr8c=; b=fgn1vHOSGy9I5xkm2w
+	ogImqkNbXLPgKPybGAO21ITzp4khhobs4417I2Y4TDZHso/JrcreoO2bjRuG0i0X
+	xgYUTZYtL7gCq0R91JTGUrcrDeCid143Zm7lefePqLrQ+xvcjfOjCueFiChZdlq5
+	hco0PYsZSo2HiqX3JhYcWF+NI=
 Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S6;
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S7;
 	Mon, 07 Dec 2026 19:55:25 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
@@ -53,9 +53,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/8] x86/PCI: Avoid ECAM when allocating MMIO
-Date: Mon,  7 Dec 2026 19:55:00 +0800
-Message-ID: <20261207115504.1682865-5-hsyysy@163.com>
+Subject: [PATCH v2 5/8] x86/PCI: Warn when BARs overlap ECAM
+Date: Mon,  7 Dec 2026 19:55:01 +0800
+Message-ID: <20261207115504.1682865-6-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
 References: <20261207115504.1682865-1-hsyysy@163.com>
@@ -69,370 +69,145 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S6
-X-Coremail-Antispam: 1Uf129KBjvJXoW3KF4kCFy5CF17AF43AFyxKrg_yoWkCw17pF
-	Wfuay5Gr45Xr13Wan5Jr18CF4ruana9FW5JFW3Gwn3Za13CFySqr17ta4j9F9xCrWvgFyY
-	vFZ0vrWUGF4DJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlNtsUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q0zZ2sWnq2-xQAA3A
+X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S7
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1kCrW7tw47Zw47KFyrXrb_yoWrZFy7pF
+	ySkan8Kr45Xr1fWrsxJ3W8Zrs5uayv9FW5Jw13Gwn3ZwsxAry7Xr1Uta4jgry3XrWqqFyY
+	qFZ0vrWUGF4DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlLvNUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7g4zZ2sWnq7LTwAA39
 
-ECAM space is accessed with MMIO loads and stores, so it must never be
-assigned to a device as a BAR: a BAR that overlaps ECAM aliases
-configuration space accesses and corrupts both.
+insert_resource() nests a resource that is completely contained in ECAM
+under cfg->res and returns success, so checking the result of
+insert_resource_conflict() misses the most interesting case: a BAR that
+firmware programmed inside ECAM.  It also reports empty bridge windows
+that merely contain ECAM.
 
-Firmware is expected to reserve ECAM in E820 or in an ACPI PNP0C01/
-PNP0C02 motherboard resource, and Linux additionally inserts a "PCI
-ECAM" resource into iomem_resource.  None of that is reliable:
+Walk the PCI device list at late_initcall and report standard, ROM and
+SR-IOV VF BARs whose ranges overlap an ECAM region.  A single device
+walk compares each BAR against all snapshotted ECAM ranges.
 
-  - Since commit 199f968f1484 ("x86/pci: Skip early E820 check for
-    ECAM region"), Linux deliberately accepts ECAM regions that
-    firmware did not describe in E820.
+Treat a BAR that is already linked as valid even if PCI core has not
+cleared IORESOURCE_UNSET yet, and keep an unlinked fixed BAR that
+pci_claim_resource() failed to claim.  Skip unlinked zero-based, unset,
+or disabled resources.  Read dev->resource[] under
+pci_rescan_remove_lock() and device_lock(), so PCIe hotplug reallocation
+and sysfs BAR resize cannot expose a transient range.
 
-  - Since commit 0ae084d5a674 ("x86/PCI: Disable E820 reserved region
-    clipping starting in 2023"), the clipping (added by 4dc2287c1805,
-    "x86: avoid E820 regions when allocating address space") is skipped
-    entirely on machines with a 2023+ BIOS.
-
-  - pci_mmcfg_late_insert_resources() inserts the ECAM resource at
-    late_initcall level, after pci_assign_unassigned_resources()
-    (fs_initcall) has already assigned addresses to BARs that firmware
-    left unassigned.
-
-On an AMD platform, this let pci_assign_unassigned_resources() place a
-32-bit device BAR inside the ECAM window, where it overlaps the
-configuration space aperture.  The overlap corrupted configuration
-space accesses and made the device unusable.
-
-Implement pcibios_alloc_resource() to split the requested allocation
-range around ECAM and the other reservations that the allocator would
-clip (E820 entries when pci_use_e820 is set, and the BIOS ROM area),
-then try every free subrange.  Splitting everything at once is
-important: letting allocate_resource() apply its one-sided E820 clip to
-each ECAM-free subrange separately can discard space that overlaps
-neither E820 nor ECAM.  The allocator can now use the space on both
-sides of an aperture and checks alignment separately for each side.
-Splitting the [min, max] range also covers a root window that is itself
-partly or completely inside ECAM.
-
-Derive the ECAM range from address, start_bus and end_bus instead of
-cfg->res.  mcfg_ioremap() uses those fields to size the mapping;
-cfg->res.end can be left larger by pci_mmcfg_check_end_bus_number(), and
-release_child_resources() can reset cfg->res during a hotplug
-reallocation round.
-
-Hold pci_mmcfg_lock while allocating, and in
-pci_mmcfg_late_insert_resources() as well, so allocation cannot race
-with a region being published by pci_mmconfig_insert().
-
-When a host bridge hot-add wants to enable a new aperture, reject it if
-any valid BAR overlaps it.  This includes a BAR that contains the new
-aperture as well as fixed BARs that remain active without being claimed;
-both directions would otherwise be accepted by
-insert_resource_conflict().  Unlinked zero-based, unset, or disabled
-resources are ignored so an unprogrammed BAR does not block a valid
-aperture.
-
-This only constrains new allocations.  Firmware-assigned BARs keep their
-addresses, and the decision whether ECAM is usable at all is unchanged,
-so platforms that rely on accepting an unreserved ECAM region keep
-working.
+Snapshot the ECAM ranges under pci_mmcfg_lock, so a concurrent host
+bridge hot-add cannot push an existing region out of the array.  Derive
+the range from address, start_bus and end_bus like the allocator does,
+so a stale cfg->res.end or a cfg->res reset by
+release_child_resources() does not change what is reported.
 
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- arch/x86/pci/mmconfig-shared.c | 242 ++++++++++++++++++++++++++++++++-
- 1 file changed, 239 insertions(+), 3 deletions(-)
+ arch/x86/pci/mmconfig-shared.c | 93 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
 
 diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index 41cf6ffbc..115a1e5ca 100644
+index 115a1e5ca..c693ccb9b 100644
 --- a/arch/x86/pci/mmconfig-shared.c
 +++ b/arch/x86/pci/mmconfig-shared.c
-@@ -654,6 +654,25 @@ static int __init pci_parse_mcfg(struct acpi_table_header *header)
- 	return 0;
+@@ -1028,6 +1028,99 @@ static bool pcibios_bar_overlaps(const struct resource *ecam)
+ 	return false;
  }
  
-+/*
-+ * Return the address range covered by @cfg.  Do not use cfg->res here:
-+ * pci_mmcfg_check_end_bus_number() can leave res.end larger than the
-+ * range Linux actually maps, and release_child_resources() can reset
-+ * res.start/end after a hotplug reallocation.  mcfg_ioremap() derives
-+ * the mapped range from address, start_bus and end_bus, so use those.
-+ */
-+static bool pcibios_ecam_range(struct pci_mmcfg_region *cfg,
-+			       u64 *start, u64 *end)
-+{
-+	if (cfg->end_bus < cfg->start_bus)
-+		return false;
-+
-+	*start = cfg->address + PCI_MMCFG_BUS_OFFSET(cfg->start_bus);
-+	*end = *start +
-+	       PCI_MMCFG_BUS_OFFSET(cfg->end_bus - cfg->start_bus + 1) - 1;
-+	return true;
-+}
-+
- #ifdef CONFIG_ACPI_APEI
- extern int (*arch_apei_filter_addr)(int (*func)(__u64 start, __u64 size,
- 				     void *data), void *data);
-@@ -781,14 +800,17 @@ static int __init pci_mmcfg_late_insert_resources(void)
- 	/*
- 	 * Attempt to insert the mmcfg resources but not with the busy flag
- 	 * marked so it won't cause request errors when __request_region is
--	 * called.
-+	 * called.  Serialize with BAR allocation so the allocator cannot
-+	 * scan the list and then miss a resource that is being inserted.
- 	 */
-+	mutex_lock(&pci_mmcfg_lock);
- 	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
- 		if (!cfg->res.parent) {
- 			pr_debug("%s() insert %pR\n", __func__, &cfg->res);
- 			insert_resource(&iomem_resource, &cfg->res);
- 		}
- 	}
-+	mutex_unlock(&pci_mmcfg_lock);
- 
- 	return 0;
- }
-@@ -800,6 +822,212 @@ static int __init pci_mmcfg_late_insert_resources(void)
-  */
- late_initcall(pci_mmcfg_late_insert_resources);
- 
-+static bool pcibios_ecam_in_range(resource_size_t min, resource_size_t max)
-+{
-+	struct pci_mmcfg_region *cfg;
-+	bool found = false;
-+
-+	rcu_read_lock();
-+	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list) {
-+		u64 start, end;
-+
-+		if (!pcibios_ecam_range(cfg, &start, &end))
-+			continue;
-+		if (end >= min && start <= max) {
-+			found = true;
-+			break;
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	return found;
-+}
-+
-+/*
-+ * Find the lowest address >= start that must not be used for MMIO.
-+ * Besides ECAM, mirror what arch_remove_reservations() would clip from
-+ * the candidate range: E820 entries (when pci_use_e820 is set) and the
-+ * BIOS ROM area.  Splitting around all of them at once avoids applying
-+ * the one-sided E820 clip again to each ECAM-free subrange, which would
-+ * otherwise throw away space that overlaps neither E820 nor ECAM.
-+ */
-+static bool pcibios_next_reserved(u64 start, u64 max, u64 *res_start,
-+				  u64 *res_end)
-+{
-+	struct pci_mmcfg_region *cfg;
-+	bool found = false;
-+	u64 s, e;
-+	int i;
-+
-+	rcu_read_lock();
-+	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list) {
-+		if (!pcibios_ecam_range(cfg, &s, &e))
-+			continue;
-+		if (e < start || s > max)
-+			continue;
-+		if (!found || s < *res_start) {
-+			*res_start = s;
-+			*res_end = e;
-+			found = true;
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	if (pci_use_e820) {
-+		for (i = 0; i < e820_table->nr_entries; i++) {
-+			struct e820_entry *entry = &e820_table->entries[i];
-+
-+			if (!entry->size)
-+				continue;
-+			s = entry->addr;
-+			e = entry->addr + entry->size - 1;
-+			if (e < start || s > max)
-+				continue;
-+			if (!found || s < *res_start) {
-+				*res_start = s;
-+				*res_end = e;
-+				found = true;
-+			}
-+		}
-+	}
-+
-+	if (BIOS_ROM_END >= start && BIOS_ROM_BASE <= max &&
-+	    (!found || BIOS_ROM_BASE < *res_start)) {
-+		*res_start = BIOS_ROM_BASE;
-+		*res_end = BIOS_ROM_END;
-+		found = true;
-+	}
-+
-+	return found;
-+}
-+
-+/*
-+ * ECAM space is accessed with MMIO loads and stores, so it must never be
-+ * assigned to a device as a BAR.  Split the requested range around ECAM
-+ * and every other reservation that the allocator would clip, and try
-+ * each free subrange.  The allocator still gets to use the space on both
-+ * sides of an aperture, and alignment is checked separately per side.
-+ *
-+ * This also covers a root window that is itself (partly) inside ECAM:
-+ * splitting the requested [min, max] range does not depend on where
-+ * ECAM sits in the resource tree.
-+ */
-+static int pcibios_alloc_resource_locked(struct resource *root,
-+					 struct resource *res,
-+					 resource_size_t size,
-+					 resource_size_t min,
-+					 resource_size_t max,
-+					 resource_size_t align,
-+					 resource_alignf alignf,
-+					 void *alignf_data)
-+{
-+	resource_size_t start = min;
-+
-+	if (!(res->flags & IORESOURCE_MEM) ||
-+	    !pcibios_ecam_in_range(min, max))
-+		goto fallback;
-+
-+	for (;;) {
-+		u64 hit_start = 0, hit_end = 0;
-+		int ret;
-+
-+		if (start > max)
-+			return -ENOMEM;
-+
-+		if (!pcibios_next_reserved(start, max, &hit_start, &hit_end))
-+			goto fallback;
-+
-+		/* Try the space before this reservation first */
-+		if (hit_start > start) {
-+			ret = allocate_resource(root, res, size, start,
-+						min_t(u64, hit_start - 1, max),
-+						align, alignf, alignf_data);
-+			if (!ret)
-+				return 0;
-+		}
-+
-+		/* Skip this reservation and try the space after it */
-+		if (hit_end >= max)
-+			return -ENOMEM;
-+		start = hit_end + 1;
-+	}
-+
-+fallback:
-+	return allocate_resource(root, res, size, start, max,
-+				 align, alignf, alignf_data);
-+}
-+
-+int pcibios_alloc_resource(struct resource *root, struct resource *res,
-+			   resource_size_t size, resource_size_t min,
-+			   resource_size_t max, resource_size_t align,
-+			   resource_alignf alignf, void *alignf_data)
-+{
-+	int ret;
-+
-+	if (!(res->flags & IORESOURCE_MEM))
-+		return allocate_resource(root, res, size, min, max, align,
-+					 alignf, alignf_data);
-+
-+	/*
-+	 * Serialize with pci_mmconfig_insert()/delete(): the former
-+	 * inserts the ECAM resource into the tree before it publishes the
-+	 * region on pci_mmcfg_list, so allocating without the lock could
-+	 * race with a newly published region.
-+	 */
-+	mutex_lock(&pci_mmcfg_lock);
-+	ret = pcibios_alloc_resource_locked(root, res, size, min, max,
-+					    align, alignf, alignf_data);
-+	mutex_unlock(&pci_mmcfg_lock);
-+
-+	return ret;
-+}
-+
-+static bool pcibios_bar_valid(const struct resource *res)
-+{
-+	if (!(res->flags & IORESOURCE_MEM) || res->end < res->start)
-+		return false;
-+
-+	if (!res->start)
-+		return false;
-+
-+	/*
-+	 * An unlinked fixed BAR can remain active after pci_claim_resource()
-+	 * failed; keep it even though it has IORESOURCE_UNSET set.  Other
-+	 * unlinked resources are either unprogrammed or not in use yet.
-+	 */
-+	if (!res->parent && !(res->flags & IORESOURCE_PCI_FIXED) &&
-+	    (res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED)))
-+		return false;
-+
-+	return true;
-+}
-+
-+/*
-+ * Check whether any valid BAR overlaps the new aperture.  This catches
-+ * both a BAR inside ECAM and ECAM inside a larger BAR; the latter would
-+ * otherwise be nested below that BAR by insert_resource_conflict().
-+ */
-+static bool pcibios_bar_overlaps(const struct resource *ecam)
++static void __init pcibios_check_bar_overlaps(const struct resource *ecam,
++					      int n)
 +{
 +	struct pci_dev *dev = NULL;
-+	int i;
++	int i, j;
 +
++	/*
++	 * PCIe hotplug reallocates resources under pci_rescan_remove_lock
++	 * without taking device_lock() for every BAR write.
++	 */
++	pci_lock_rescan_remove();
 +	for_each_pci_dev(dev) {
++		device_lock(&dev->dev);
++		/*
++		 * Check the standard BARs, the ROM BAR and the SR-IOV VF
++		 * BAR resources.  Bridge windows are not reported: they
++		 * legitimately cover ECAM, and a BAR is what aliases
++		 * configuration space accesses.
++		 */
 +		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
 +			const struct resource *res = &dev->resource[i];
 +
 +			if (!pcibios_bar_valid(res))
 +				continue;
-+			if (resource_overlaps(res, ecam)) {
-+				pci_dev_put(dev);
-+				return true;
++
++			for (j = 0; j < n; j++) {
++				if (!resource_overlaps(res, &ecam[j]))
++					continue;
++
++				pci_warn(dev, "resource %d %pR overlaps ECAM %pR; configuration space access may be corrupted\n",
++					 i, res, &ecam[j]);
 +			}
 +		}
++		device_unlock(&dev->dev);
++	}
++	pci_unlock_rescan_remove();
++}
++
++/*
++ * Report BARs that ended up inside ECAM.  insert_resource() nests a
++ * resource that is completely contained in ECAM under cfg->res and
++ * returns success, so looking at the insertion result alone misses the
++ * most interesting case.  Walk the device list instead and report the
++ * actual BARs; this also avoids reporting empty bridge windows that
++ * merely contain ECAM.
++ *
++ * Snapshot the ECAM ranges while holding pci_mmcfg_lock, then walk the
++ * devices under device_lock.  Use the same address/start_bus/end_bus
++ * range as the allocator: cfg->res can be stale or reset by a hotplug
++ * reallocation round.
++ */
++static int __init pcibios_check_ecam_overlaps(void)
++{
++	struct pci_mmcfg_region *cfg;
++	struct resource *ecam;
++	int n = 0, i = 0;
++	u64 start, end;
++
++	mutex_lock(&pci_mmcfg_lock);
++	list_for_each_entry(cfg, &pci_mmcfg_list, list)
++		n++;
++	if (!n) {
++		mutex_unlock(&pci_mmcfg_lock);
++		return 0;
 +	}
 +
-+	return false;
++	ecam = kcalloc(n, sizeof(*ecam), GFP_KERNEL);
++	if (!ecam) {
++		mutex_unlock(&pci_mmcfg_lock);
++		return 0;
++	}
++
++	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
++		if (!pcibios_ecam_range(cfg, &start, &end))
++			continue;
++		if ((u64)(resource_size_t)start != start ||
++		    (u64)(resource_size_t)end != end)
++			continue;
++		ecam[i].start = (resource_size_t)start;
++		ecam[i].end = (resource_size_t)end;
++		ecam[i].flags = IORESOURCE_MEM;
++		i++;
++	}
++	mutex_unlock(&pci_mmcfg_lock);
++
++	if (i)
++		pcibios_check_bar_overlaps(ecam, i);
++
++	kfree(ecam);
++	return 0;
 +}
++late_initcall(pcibios_check_ecam_overlaps);
 +
  /* Add ECAM information for host bridges */
  int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
  			phys_addr_t addr)
-@@ -844,9 +1072,12 @@ int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
- 	} else if (!pci_mmcfg_reserved(dev, cfg, 0)) {
- 		dev_warn(dev, FW_BUG "ECAM %pR isn't reserved\n",
- 			 &cfg->res);
-+	} else if (pcibios_bar_overlaps(&cfg->res)) {
-+		dev_warn(dev, "ECAM %pR overlaps an assigned BAR; not using ECAM\n",
-+			 &cfg->res);
- 	} else {
- 		/* Insert resource if it's not in boot stage */
--		if (pci_mmcfg_running_state)
-+		if (pci_mmcfg_running_state && !cfg->res.parent)
- 			tmp = insert_resource_conflict(&iomem_resource,
- 						       &cfg->res);
- 
-@@ -865,8 +1096,13 @@ int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
- 	}
- 
- 	if (cfg) {
-+		/*
-+		 * remove_resource() reparents any children back to cfg's
-+		 * parent, unlike release_resource() which would leave them
-+		 * pointing at freed cfg.
-+		 */
- 		if (cfg->res.parent)
--			release_resource(&cfg->res);
-+			remove_resource(&cfg->res);
- 		kfree(cfg);
- 	}
- 
 -- 
 2.56.1
 
