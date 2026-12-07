@@ -1,45 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646549;
-	b=yPdzh6WgbM+6SA4hg4H5xJzyDNZ4aNhdqtJ3L9CmAJbGau2hRSKGpx0XzHY2iEVmavpw
-	 2mwHQ/9kLPleEbp3pI+jls5ZTyUo9K2azG5Htg24cA7wmVy9a6gOk7BF5yAAnsy0Q74V8
-	 0ihWq0kJkxWXovBiHoHWuW2ey9mCcAZTz1XdSyOIGBq/9hhtnCps93IEoIfHuldThNWAx
-	 UP8mi3B337NxCO83O0nXCu2TvRlU5o/qn3+KSW2IV9J/goC1VAr7yr+MuXPi+S7ecSB3g
-	 ZUpniiz/iJ01O0+4cfqObfP2cyP1kahgs8j/dpymOmD0FK+KhYzuUX81TIyiM6vVu7Q==
+	t=1796646556;
+	b=RGh5e0sGhC31bQk12gwn2bZn/sGskEIKMVi51LyibllGeaussURV77WAeXviAziJl1n2
+	 YnNubSsloHLRf2lkHK01M/RcOlpDGQGPTq86vxrEsM7Jw9QG2B4Gi80BB7zIsfTNjS/YE
+	 sNyREqXtnz0R9uVfaGWL3hqya1Lk2AIawqR/BYIIUEWHTDZCF0xJJWzveWMUSWrIg4P1W
+	 1z7zeJyvoqw1EvJe9sXqz6DwQLRpXIzYs+r5bSb4WesOc8inSArKXbGBlY5cUHfSnchEA
+	 IwOMlMz7eiOusHZRjnrE7K8O0/KDwlKd7Ezw/+lwqEsh08dtvmJPj9BCTXoacjd6yiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646549;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=nzzbbbKdJIRpVzxdDIq5kq/7IUfyP6IiNavhpjbNukg=;
-	b=oZZHdBKFdqsvIGhco4CIIQZ7dGksivbIyqBAIN6uqxBDlwfOXDvKPPVSfN4yha4RBG3b
-	 9ucHUSTTk7eSuwQf+Zjl6RRvX0UU6Nr6kwyHW/o/IQpiWOmvLTsZQDHVvXDM74osVWTGH
-	 6IY4LCk0IfZuljALoA/L4dm9cZ+g2h/iuFsqe6GV0hXHUSvYvaLg4x9oFw2tQiCpcdGUm
-	 vFJGwCIFJW+2s4rCrMiKUGZF8CxifKbsSuePTvGbKv8zeNuWZ7VXjwXBHrmh6D9njOxyV
-	 Fnu2FGsbH93XSOMMJjQSePHLA7T1B6gtztiAByszjmcHMfdhW8LWUmICzMDI+WqWLlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q8WFwRFkh/tqQvwJHHln1vePGop6SbMBAfgQW0UcCDc=;
+	b=hsrubEts7pgJ4KOQa4jKBk3emf5NJdhCztN37QL/pQZ87fjMWcHEzgPErgwSTJ00PPhy
+	 8Yv7Ws1RmO0/PWadZk8RrirAtIFmCM5gGR+uyurmX2NlCqWMO2RzQEd/Xh+JZIL1a4eHo
+	 LuXpb7ua+fAi8X5hk74wiktioiw7uQBPX6v1nEo+AxX6TIqZBjrMNiwGopTWIL8t1rgel
+	 7tzLHAzc9o/canwSb8iriHpAz1c94LMJF1kd10ITLWlHhjnNZCM3r0RlFYoErdfa9Yq5u
+	 4WHqof/RmYV6UviTIu7OG3GxZnn6rRbrM2vjEWQftiCo5bW4i70sl5O03cgQebDO4OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uif2euSL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFTcvyFX;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E23606A31F;
-	Mon,  7 Dec 2026 12:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E28606A339
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E28606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uif2euSL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AB1D1F00936;
-	Mon,  7 Dec 2026 12:29:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646549;
-	bh=nzzbbbKdJIRpVzxdDIq5kq/7IUfyP6IiNavhpjbNukg=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Uif2euSL5bTu7CaSfBsImBNbSKun+n8aua/52ySes3uh0QYftx159TEchBH5BJz4m
-	 uUdfESM8nZr9oMjwCO3Il0NUVEN9j5rCtkcXdca/i+CJ0sU25vvxOFWShnEspDmiN/
-	 CyF65w0ZGu0iCFtNUgJxjOoOq7lZ+qz4wt1Surjo/oH39iorPi/v1gE8IEhTy2OSn5
-	 AS6Ia6RE56jzN79cD9Va546G2JgeGKpT8QmkFUvIXV0IX796dOuEf2NrBiTTbMY7+V
-	 q4MUAj//v20cNIOCktm2fnInGms3LaYAAS1gzTWL9z6CFqpJFCDf2LSPImGULV7yup
-	 7qewucXNaH73w==
-Content-Type: multipart/mixed; boundary="===============0649974405587126731=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFTcvyFX
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso3422716e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:29:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796646554; x=1797251354; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q8WFwRFkh/tqQvwJHHln1vePGop6SbMBAfgQW0UcCDc=;
+        b=lFTcvyFXUJ2gYo4hA3JPyCDUFoCA+1JrOhQFFV4Cwz4cWlHNhX3k6gV4AJn5Ozv2EA
+         Ty7BOD+QuS1tOsrcFOdWjYvRMxekqe67d+hJa6JPkW5cInfDDePHDFm1mamB4tLgF7zm
+         JtOLKa0rI3u19q4r7396cKWgWlDC49p03bzheMpARWhwFmNWgEMoA/vIs3dFBkbgfwqR
+         XfIOsMbzpRtafnCPDjdX+OZxlXUlhyzHWFXL1RIhZQa75XYS6DWS53PjpmUkqNJ8BaLu
+         93jK1EbR1K9pk+N+c+Bu6jgbHylAVcWOz0k1bQbg8ASGzE23IQwga80BhfAV1ViD920m
+         E7SA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646554; x=1797251354;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q8WFwRFkh/tqQvwJHHln1vePGop6SbMBAfgQW0UcCDc=;
+        b=YD7nD6Wj7cp7TSvJpOUZffKpGvwP3LkGFNnf3kjWut5+mTLR13/tWWiVeftXURMaSI
+         fiNYzBthDmKyBYfZPSnEo24mLSSxai6M8fW//dPtEQVHx7PL5T2r1WL/cIzCrHZ2yAH2
+         dlK1AvrZy6LlfkcXD4T6aUBZhYKjIIV0sciR3PgSV0jQAOYodXpZyu5D2BXBKH24PYgk
+         0b+I7cBFp17ObB/pywSeXKv3HrRCJPen8uaH5q+07NRE82DBbjsZSKPcRv7Bl9eae1gh
+         biIJ/Ad6aDkJjViSYGNes/Q+Yle/a7LQOUPxvKAOnu3vj6iXtW6yhk7dwYGucG1MMuUd
+         0e4g==
+X-Forwarded-Encrypted: i=1; AL+hErEB//fEYPl/Z5rRgyZY25f62/Z4ckYm3hOjOSA+BOp/cQ69l1JCAJNTWrs1uuM7w+XQy8HvxqoG1e99IuM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7I7g2TvxN4NSMf5EwOdKC9DyM7dDV8mpgyFQYuHFjki18b/So
+	xWQUI37VVxWRbsXHBWlyko0x7IRCKuXGfGeE1gGSqKm6E51NVQ4IijHb
+X-Gm-Gg: AZFdTZepNR7nKfFDg2bwSWsJX4zwrmknrzsJ3sE+iSs7m+68Q2vFoylfHCDAw6iVGS1
+	QnEpjRxhxs2P6hjZZvboeaoEbMg6ZwVrak0STTuZzYZgh6+7P6+NF0rD0z0qPi800VXF3SXXkB6
+	he/11dm1K3e7uh2SK5f8KuyVphDF/nef3iH7kICiVdra4okY3FVbEbrwJCV5FLgHBh2SFo0c69C
+	+pyuzsC/1BSI6pi4Hn3l6gD+uqJgA3L8CJRVkkfemWQvBgJkoJqDtgmeNLhz6ZsH6qy4KtL0y/9
+	cjZIBQhVaRO8OMDN5yya7NtgFoF8sJTdgsd9OaamgZynG5LmGswlq5ZqHK1B1RsYEdZ7nDxiAxs
+	ARPUkR7Bg5+wDngNRRhU+S8l+Hum2wg/AYDzRH4QNq/vtyQGWu0sXQTcTrEPCVCn10F5Y/ChV1S
+	9WIHHXCUdaeZ7et8aGhgF2qyFP7ghZH3Tun4QFZxuWA3juNwas9aW/tmn2InNiGZFuptQIV0uy/
+	n0TM6wb3CXNugcFumO3iKAkmybbUU01XFzPGLVKX1toEh3WklwElvQz1S2yXHZRl02RxDzuTdPT
+	DslU1XWXTiEC1pKg5RvsYxkfTeo/h0B9C0SvwFRilWLuP0eHQmKz6OrrPrwFqpeRqbKtEeozZfo
+	lVh6bUMg/
+X-Received: by 2002:a05:6512:224d:b0:5c1:5bf9:83fa with SMTP id 2adb3069b0e04-5c38616f224mr2566909e87.35.1796646554365;
+        Mon, 07 Dec 2026 04:29:14 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3a223e439sm450876e87.0.2026.12.07.04.29.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:29:13 -0800 (PST)
+Message-ID: <e6077e77-1fce-4316-8704-06fb04a84071@gmail.com>
+Date: Mon, 7 Dec 2026 14:29:12 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,83 +93,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <573ebf123f0e01aa76873ffe6827ec6f8f2b509ffe33894039298f85528a3472@mail.kernel.org>
-In-Reply-To: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
-References: <20261207-libbpf-weak-typed-ksyms-no-vmlinux-btf-v2-2-92ae7ea3ed1a@condado.dev>
-Subject: Re: [PATCH bpf-next v2 2/3] libbpf: Load objects with weak typed ksyms on kernels without BTF
-From: bot+bpf-ci@kernel.org
-To: gg@condado.dev,bpf@vger.kernel.org
-Cc: andrii@kernel.org,eddyz87@gmail.com,ihor.solodrai@linux.dev,ast@kernel.org,daniel@iogearbox.net,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,wusamuel@google.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,linux-kernel@vger.kernel.org,tweek@google.com,gg@condado.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 12:29:07 +0000 (UTC)
-
---===============0649974405587126731==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kim Seer Paller <kimseer.paller@analog.com>,
+ Ariana Lazar <ariana.lazar@microchip.com>,
+ Rodrigo Alencar <rodrigo.alencar@analog.com>,
+ Joshua Crofts <joshua.crofts1@gmail.com>,
+ Janani Sunil <janani.sunil@analog.com>,
+ Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+ <axaU_7h35oD_UNG_@ashevche-desk.local>
+ <297b742b-3a91-4733-ad27-9e1321195bca@gmail.com>
+ <axahl_Ad1Ren2Ytz@ashevche-desk.local>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <axahl_Ad1Ren2Ytz@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-> libbpf: Load objects with weak typed ksyms on kernels without BTF
+On 07/12/2026 14:07, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 01:48:08PM +0200, Matti Vaittinen wrote:
+>> On 07/12/2026 13:14, Andy Shevchenko wrote:
+>>> On Mon, Dec 07, 2026 at 11:34:10AM +0200, Matti Vaittinen wrote:
+> 
+> ...
+> 
+>>>>    config BD79703
+>>>> -	tristate "ROHM Semiconductor BD79703 DAC driver"
+>>>> +	tristate "ROHM Semiconductor BD797xx DAC driver"
+>>>
+>>> This...
+>>>
+>>>> - * BD79703 ROHM Digital to Analog converter
+>>>> + * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+>>>
+>>> ...this...
+>>>
+>>>> -MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
+>>>> +MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+>>>
+>>> ...and this have three (!) different texts. Please, unify to have
+>>> the same or very similar one.
+>>
+>> I suppose I can do this, although my personal opinion is that this is again
+>> a _very_ silly requirement. I am wondering what artificial problem this
+>> solves...
+> 
+> It solves these:
+> - whenever we change one text, we may see that there is another that most
+> likely needs an update
+> - grep on the tristate makes it easier to find the driver without parsing
+> Makefile
+> - the same information in the `modinfo` makes user easily to see if the
+> module at the config is the same that is mentioned in the module description.
 
-TL;DR: Possible error-code change in libbpf: if vmlinux BTF fails to load for
-typed ksyms (e.g. unreadable file), resolve_externs() may now return -EINVAL
-instead of the real error, contradicting the commit message.
+Thanks for the explanation. I don't think I agree with the first bullet 
+though.
 
-> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> --- a/tools/lib/bpf/libbpf.c
-> +++ b/tools/lib/bpf/libbpf.c
+For the second one, I think it is valid to some extent. I am not at all 
+worried that people seeing:
 
-[ ... ]
+tristate "ROHM Semiconductor BD797xx DAC driver"
 
-> @@ -9972,6 +9962,14 @@ static int bpf_object__resolve_ksyms_btf_id(struct bpf_object *obj)
->  	struct extern_desc *ext;
->  	int i, err;
->  
-> +	/*
-> +	 * No kernel BTF: typed ksyms stay unresolved, the caller rejects
-> +	 * strong ones.
-> +	 */
-> +	err = bpf_object__load_vmlinux_btf(obj, true);
-> +	if (err)
-> +		return err == -ESRCH ? 0 : err;
-> +
+and
 
-The commit message says "Any other error loading kernel BTF stays fatal."
-Is the original error code still what bpf_object__load() returns here?
+Driver for the ROHM BD79703 and similar Digital to Analog converters.
 
-The caller discards the code:
+or
 
-bpf_object__resolve_externs() {
-    ...
-	if (need_vmlinux_btf) {
-		err = bpf_object__resolve_ksyms_btf_id(obj);
-		if (err)
-			return -EINVAL;
-	}
-    ...
-}
+Driver for ROHM BD79703 DAC et al.
 
-Before this patch, obj_needs_vmlinux_btf() returned true for a typed ksym,
-and a failure came from bpf_object__load_vmlinux_btf(obj, false) in
-bpf_object_prepare(), with its error code reaching bpf_object__load()
-unchanged.
+couldn't very easily see they are a match. I still think same part 
+number should be usable for grep. For example doing:
 
-Consider an object whose only need for kernel BTF is typed ksyms, with
-/sys/kernel/btf/vmlinux present but unreadable.  btf__load_vmlinux_btf()
-would return something like -EACCES or -ENOMEM, but bpf_object__load()
-now returns -EINVAL.  The pr_warn() messages still show the real cause,
-but callers testing the returned code see -EINVAL.
+grep -RIn tristate |grep <part-from-source-or-modinfo>
 
-Could resolve_externs() propagate the error from
-bpf_object__resolve_ksyms_btf_id() instead of returning -EINVAL, or load
-vmlinux BTF before calling it and return that error unchanged?
+would ideally produce a match. So, while I don't agree with the "should 
+be very similar" -requirement, I do agree that it'd be nice to have 
+similar part number in all of these.
 
->  	for (i = 0; i < obj->nr_extern; i++) {
->  		ext = &obj->externs[i];
->  		if (ext->type != EXT_KSYM || !ext->ksym.type_id)
+> I do not (obbiously) consider this "_very_ silly" requirement.
+> I would refrain from using 'silly' too often, I think you implied
+> 'insignificant' which I even *might* agree with (to some extent).
 
+I really meant that _I_ consider this silly. I also explained why I 
+think so below.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+>> Furthermore and in general, the requirements for a first line of a header
+>> comment is completely different from the requirements for a single line of
+>> help-text, that is also baked into a binary. Also, requirements for the
+>> first line of a config text is different from the above mentioned
+>> requirements. Finally, even if the text serve same type of purpose, the
+>> purpose is still different for each of them. Hence, it is just natural they
+>> _can_ be different, and it would be better if we didn't invent yet another
+>> "general rule of thumb", just for the sake of inventing it. That'll actually
+>> degrade the outcome.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47817642260
---===============0649974405587126731==--
+TLDR; I will do some rewording so that same part-number can be found 
+from the KConfig tristate, file header and modinfo. I'll wait for a 
+couple of days to see if others have anything to add before respinning. 
+I'll add a dt-binding fix-up patch to next version as well (to reject 
+the vfs-supply on parts not having the VFS-pin).
+
+Oh, thanks for the review.
+
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
