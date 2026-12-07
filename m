@@ -1,89 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664600;
-	b=ZWchTobEUIfevBD2SyS0zNGHZJ37qZ0iYDcpRT2PppBmWreOvLiUDCui2/YwyIdOqS0v
-	 mDfbgv0mEKcUEaLkssjKGeHb6Oxj2eyYsJmqFwNwnN8OxND7UOyiWOIwNssGg0a2MAKhP
-	 ubp5zj11ajb9qEwWOxuEXoK2QSIqNui0e+lcVu02r7HjyV9ysRg/Ol7occpfOT9Nwaya4
-	 pdQQEWicTcLbhGZrZPLaj+hL8ZWg1DRPnswPdlHgYtWyzl3Z3LnmTHVSPwbnJdMxYeBSJ
-	 v7dJyb/NCgcgc5xaCgwFMH8m3sLqcSpaBWwd8rQaRBaOGVVJNf7r5VNto18lrOu/hpA==
+	t=1796664604;
+	b=A2NS3X+e6NrUYks1+Ohtg1fWkxbJT5NP2vM8KNC4/akJjw5fsLSAjq5gzCIdgQnGOHjW
+	 ZnbOfNjpzTKBX9V2ucWzBetnxqfpVUwmptFr/RKWtvIIqceVTacT9tCmY7zEilYpWBxPl
+	 MijG0ya/v5Q415b/+RECIW6bI5SFPBjuVYJgnnJ0PiITnuEs0YWb/+H43LGe12XnzK94G
+	 AzHCCV7euvBHZkxkgWDzKR+LoJOpEyafPUcY+PREGP9Pg9f3lfjks3/x08WGYB+FwPARw
+	 FC5pKnmFJPIZ2oeJC3effllbKg5g5pzsP0QzRk5H93UPSWGXSdN2npBOmmbcu+W8p5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sVDSxy8m6CmIg2rsuwjROa2FjasVCEQHKK1tQkP91xE=;
-	b=QlgT4eIJ+t8fFghZr8n2+uL+N3CuSnCf5RS7BGZWqK23Qk0/whnmuIetWHbsRFELmPbK
-	 q/l3B7MsyWmQeX9XivDC8jr5I/gJSSErddd8IesJQW1Ja3FqCon5kG6tfgzcPQdx0eJid
-	 tPMAV+x1NI8QdS6JW42RgBOj4PVxWcYiAOBEipIQ7byGnmvNUgM05SUiRVKx9u0e9+740
-	 usigxZGIlSRMWUNmuALTRo1Jy8UT/P9+IeSy3/tmTwnA5ouFKLm9mm8d0vWgqNGsSOG0N
-	 aIwMaIloT47RtPJjb3cOfpsP8+OqGKnYhocmz3sI3UG++t/YowfVX53DkybHogw0nQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664604;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JTpf+e3N8RX59saSU4iPS91NygK5eKe5OCUGLlFWAMQ=;
+	b=vuzNdqQiVirRPiT80bJb8YUvJcd+4Nr+U58ctnXsKLEli5SwasrXxl7BFii+GUvAR8CC
+	 q2tr8Qhzt4TseTS6qVT89DaanQoh6uva7B0KEc1Zs60snohrzOZsDUh9TtGjFZ5wA9s9U
+	 KVwyxTOJV7vc53kzAyLTjNUkuRJwMo1jr+GV1+ukUhn8E81n/drfkYW6bhizcOgE8+2oO
+	 fVa1g2G5Bbi0CDyGRkSi0pFijE8u1u1B/2CM29d5WHJPrpuWf4BIIjsVYjlUmqkFHpsbV
+	 +5YcEYyZVVn0oYAacxBL5Snn2JYZCRLbSzeSJT/m7SQH1KexoxEiGFjTQeB2xArKERA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=etO7zzUv;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhoRnq5A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07230606A337
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07230606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB36606A31D;
+	Mon,  7 Dec 2026 17:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=etO7zzUv
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386ab9ab619so5721335eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:29:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796664599; x=1797269399; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sVDSxy8m6CmIg2rsuwjROa2FjasVCEQHKK1tQkP91xE=;
-        b=etO7zzUvrX5IZYGSUft2ZbZOqiVJceGpfd+qAi3JFLj5e5kUEy0RdhoxQQAGHGml9I
-         gu2ylqfSDAvMT+ViwcaYN5X+d9wNdHmTqru9jHWogmwbY8F7iHw1/tYn7qnT84l9Q8eG
-         xF4QEdzVZxOCQRtfizxjmYmu2f1mSQeopn7L9PgSgvIsNJjqxOVQqN6RV1UhwyLat5qz
-         ttkux9I1JPG3xylpxFANk9ElPU4IBBSa1902TYOwSH6eSlXbeWHlN7sPjzBffgW7B+xm
-         9Gpi00QV1ABb6R2PUseM4F+0jb2YwicZm/yPQ4wropqa7y37OgHm+xnKkFVYlBYALLWZ
-         NXBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796664599; x=1797269399;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sVDSxy8m6CmIg2rsuwjROa2FjasVCEQHKK1tQkP91xE=;
-        b=ADooaoq8NjcxqzFkhJlULo9HxFcC7/spwZKb3AInHeS7F+YGHaZl1Cvw3fL/2UvLS/
-         ScCvzSiimrczwtMkFAffMWTX+CYmUzkHXbNxgtJtnM6N+Fcdnijw+uCT0aFEGOUtCNm2
-         jvTbY5HgpT5VOylhPdS3dmtKusSi+24UEP4E3W4oRrqEv7ZyKD7chJpR8fl6tKQsON1v
-         YDQUBwknsZRy0+izjJJxrMPT/Imo5VmBtUmMZTOKccD00xS/Eq8gd1qCKrpAZeJjNgVt
-         nhmyQ84Nw58AoGOg+LWlMBOWICM87KnFIB9mf6puBGj9RzbFSAupzIExocfCJuGK2v2p
-         BrMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNrtjqZbWR6yerB4CzZCbWKxSyuv7/cgE4CVf02sQj2HvLfrc2CrKbR23/omp9Rul+O4J5e/ZcUkvM+18=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bCg2ZARfd75GbfKYcWSnREERCO6nPcs//izvf4GiL+W9u2qBP
-	+yKttEtLgFDbzbMf/1+m8Q2nW+5ZQXsVZL2ctFuM18E4b72mQadWoOMt5V8TQzG72Qo=
-X-Gm-Gg: AZFdTZeeLrJMAurVm2V2qLuwgnou4q0fSesU8fAuKPAPFdpTo4w4XvmPi+wsa5VMyFH
-	vCYQ7fFDcGQPqwrFk1cBOTCTfz8JwIGTPl9PVSaO9690XXVqftbGSBiKn+eZcg7cqkh82YQOoaf
-	OW90bHUTbiHp5Y/r3Qkb04sh+0dskQZUMpzB7YPDVVcj+g3X8F4ot3ORnZd0+ugQvX88xpr2iHF
-	gX54oVFymZmL/Dm5zlyNmUIs9WUstaJCB29Yzf6n1NmXE8Pyp8F0eJIUqy0mutClFmlEYh8qXv1
-	4w2zmicgd0+4AdKtHi8uSv/rl10wSdDbYWSEVVMrGsXEmCBvAQsPi6I+52TSDxVFU+EdQH4UuHS
-	ArTaGtkzuRwzQX4yi19dE4wflHTswuDJgfyMYInectMxH11U3CwR80VyG6nJJOwhM1cjp4yBf93
-	GwF5OYxMG8jgjJLC5hfe7QKDbDQJgV89Zm9fMzqRm6HFiUub1p7qgpoaL/229f6F2scx4qt7DIG
-	X6eWPYg6laUrEEE6IY7iBwdjyU4+8z8MCvjTWbcwrIJOIsljgBMZJ7+MYuop7wjvZexPkgfSpuy
-	YvELX1H6wihFyunCniZs5qOMjzFiLrQ+911IznVX4cmB2sBwRV8TksxHxTCXYBXk3wV6zOVa/4j
-	nAJvVV+fkahC3BGSqJ9MhFKznUaJXAQNuw255VOGoUU/yDQ8=
-X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr11774813eec.38.1796664598954;
-        Mon, 07 Dec 2026 09:29:58 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm46203745eec.23.2026.12.07.09.29.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 09:29:58 -0800 (PST)
-Message-ID: <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
-Date: Mon, 7 Dec 2026 10:29:57 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhoRnq5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4A41F00A04;
+	Mon,  7 Dec 2026 17:29:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664604;
+	bh=JTpf+e3N8RX59saSU4iPS91NygK5eKe5OCUGLlFWAMQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=JhoRnq5A0UazOt+trIyYI0ZaxaIzRSpgNvL6H1KdZH+MyZnyWhz9P/89iniKRydM/
+	 6dlrJWWqgw7MSm54DcLOSMJmzyg9pYwPH5829NiQ3Y+T3he5EiWTt4xubRdDWyYiYu
+	 WtWrFARQquxi7PmAB2U3hraSgiskFi5a4DhXnUe5Rw2gpXH0rwoIrVEXRCMgYMc8gT
+	 cLCEPaDuMW3FUnng0iof8jn4AryoM9ZqMy0IbTr4cZTfZPsA2pE6qmEoXbrLY9904R
+	 T4FyRFTOc5mVU1fVqBqMtlWrxvKBeg1KO6jYcqCL8c1FN3hGDcmpqY5rI14/d09zpD
+	 TgulfXJlrxV3g==
+From: Mark Brown <broonie@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Xin Ji <xji@analogixsemi.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+ Riccardo Mereu <r.mereu.kernel@arduino.cc>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+Subject: Re: (subset) [PATCH 0/6] arm64: qcom: Arduino UNO Q: DisplayPort
+ audio playback
+Message-Id: <179665163293.222727.694134321355181882.b4-ty@b4>
+Date: Mon, 07 Dec 2026 13:53:52 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,30 +74,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
- ENOMEM
-To: Juanlu Herrero <juanlu@fastmail.com>,
- Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yedidya Feldblum <yfeldblum@meta.com>
-References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
- <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=fDyBGCNG0X4UiVVzrEx//bc7DTXru4Tdh0fUdX5KIA0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF3oq29ScxC6x+XXB32zW9a++lJyyNkLko7if5YaH1m
+ +mNJ4MFOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRo9cY/qe+NZf6uTWCVfdR
+ xrz3yy5ffjXPVqDjc+ma9t+n7M5wBd9nZFh3xDZ994F6wXc1jT9vuQtkdPyu7f9RmLx+3vbov9k
+ imxkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 12/7/26 10:25 AM, Juanlu Herrero wrote:
-> Hi Jens, Pavel,
+On Tue, 01 Dec 2026 14:12:03 +0100, Riccardo Mereu wrote:
+> arm64: qcom: Arduino UNO Q: DisplayPort audio playback
 > 
-> A gentle ping on this patch. Is there any additional testing or info I
-> can give to help with the review?
+> The Arduino UNO Q (QRB2210) drives DisplayPort over its USB-C port
+> through an ANX7625 bridge. The bridge takes audio on an I2S input wired
+> to the LPASS Secondary MI2S interface. This series adds DP audio
+> playback on top of the sound card support for the board that is already
+> in linux-next.
+> 
+> [...]
 
-Queued up now! Fixes looked wrong to me, I changed it to:
+Applied to
 
-Fixes: 825f2764919f ("io_uring/zcrx: implement device-less mode for zcrx")
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
--- 
-Jens Axboe
+Thanks!
+
+[1/6] ASoC: qcom: common: setup fe dais before be dais
+      https://git.kernel.org/broonie/sound/c/ead74c6ae651
+[2/6] ASoC: codecs: pm4125: add compander channels to the RX channel table
+      https://git.kernel.org/broonie/sound/c/48c6e14ddc33
+[3/6] ASoC: qcom: sm8250: support 32-bit MI2S slots
+      https://git.kernel.org/broonie/sound/c/a31ce44872ab
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
