@@ -1,75 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=222.66.158.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609789;
-	b=2Xb30gkS4SmcaEp4oWxqon6tkZjUfHgIPHHZVOEKz8ujZFlcnnBB2bCh11KV2+f6+XXF
-	 imm69EAYBNBbyBN0msKLosfUcPslwec1s6ev2nDThnizjRtUtIMzHk86A2IZUhj/GI9Z9
-	 ugR50O2ben+g4bSiIPMtNXn5sM1xbkDrH/2FoWWSlCpgPx3stUnLXmTmqwq/RUuAYOVep
-	 KBCA54KpsVdOfvwHr8K9oflgyAWdYycXMcE0sPX0NL1FUubtL1MzbmXl0thllga6XUkPI
-	 rfuVbS5k2h7+8immi6N+9hEDUjRiiwmRZfcS0x5eYTsIZ7v4+qRY+ha/srgjIxRIfqg==
+	t=1796609868;
+	b=hcYJVcJX2JxW6ZguClmciMzzxtJWM7CwBfsti/mvp1ycnP+tQTIQFhNdvsMwYZnP4/kT
+	 MgM1NnAuxi3PAizOb5Bcl4FTicfJ1uFoeuFXHjvp0hZdq0/t7ZFy8AyvxmZi/vvgS6ldk
+	 JWoyHPu6mNXkbF6IexbGN70GzivK8DmmShcBdEC0Uxz9n8qiLHPRpaFxRR/KHem7y35gy
+	 zuR/7NXyqNYn7hvYNIzNqAieJctyHSS0E+Cuk/qTzVIyLa81L+Sf38LrH1SZrz3X+Q8KZ
+	 C5OxmGoCVq547Kxda0hkYEH3Wsw4UncM7L7CrC4PhTqk2fDQZfNyjOZYVPyXjrDD1kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609789;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-MAIL:
-	 DKIM-Signature;
-	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
-	b=NZbq7tfA/+f011vsSdL5azQ/JsUyf1wTnHVH2tB1Fah9+QXeDC+k4bqOcVqBr1X5tykp
-	 JTuLwZtGnRT17SQcnuJ8UuNVEItxjNhI2kjK3XzREq0YxE4COOjWwkcV1Ce28TcTiNigg
-	 asA6j/aFy+PnxoPu87KLo+j6c7aBy6J3Dgk4wh20ZjqYbb01irJ86FNEYHSNkW9ppyZva
-	 INGANITYUsOal5O+zOVnzr83LtJfdaiLXbUbDDtLhEyECskAlSV/yypSxcedtLE30LLLF
-	 bMBze/ruZXP+C0ixRE+jhjt59Zc+5xhWO8kvETw1sKBruwowNSJ6kYC+7g7c1tMvGuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
+	b=cLJmwGnG20I9rTSV6U5eNSewgMBQsuQljtea/JnxHu/C65nj08mfF7Du0VwH+pULPN4y
+	 bflj88fl4P2fZxxveyFSV2lbHPIj0hjA43AKqT0tOR/T21m0y+AoblGq4ZRSf4n4TguKs
+	 TRnFo65N3KGvsn5iNnNSgUWPhvsreTrdDOIJNqGIEHM+XdPBVMv+j9CA6JNLv5xTmca22
+	 iDDqxx3QFBZktYrzrdATI4J8TtDuIEdNU1fZGjJmRm40eekhymvNj3WtBcjeoiZtuvtQr
+	 AkOWW2FDjWu7q8bCzLwBdxDLvRNEORXpYC0N6/IBJWPkhKfSp+6YcgNfogmQ9sYF1JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=unisoc.com;
-	spf=pass smtp.mailfrom=unisoc.com;
-	dkim=pass header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg;
-	arc=none smtp.remote-ip=222.66.158.135
-Received: from SHSQR01.spreadtrum.com (unknown [222.66.158.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE3F606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE3F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=unisoc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=unisoc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F0A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=unisoc.com header.i=@unisoc.com header.a=rsa-sha256 header.s=default header.b=SMSvh8wg
-Received: from dlp.unisoc.com ([10.29.3.83])
-	by SHSQR01.spreadtrum.com with ESMTPS id 6B72Fugv062487
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Mon, 7 Dec 2026 10:15:56 +0800 (+08)
-	(envelope-from Ziwei.Dai@unisoc.com)
-Received: from SHDLP.spreadtrum.com (BJMBX01.spreadtrum.com [10.0.64.7])
-	by dlp.unisoc.com (SkyGuard) with ESMTPS id 4jjQgD5P6gz1VVh;
-	Mon,  7 Dec 2026 10:15:36 +0800 (CST)
-Received: from bj04576pcu008.spreadtrum.com (10.0.77.159) by
- BJMBX01.spreadtrum.com (10.0.64.7) with Microsoft SMTP Server (TLS) id
- 15.0.1497.48; Mon, 7 Dec 2026 10:15:53 +0800
-From: Ziwei Dai <ziwei.dai@unisoc.com>
-To: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-CC: "Paul E . McKenney" <paulmck@kernel.org>,
-        Frederic Weisbecker
-	<frederic@kernel.org>,
-        Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-        Joel
- Fernandes <joelagnelf@nvidia.com>,
-        Josh Triplett <josh@joshtriplett.org>,
-        Boqun Feng <boqun.feng@kernel.org>,
-        Uladzislau Rezki <urezki@gmail.com>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo
- Molnar <mingo@redhat.com>,
-        Will Deacon <will@kernel.org>, Waiman Long
-	<longman@redhat.com>,
-        Lai Jiangshan <jiangshanlai@gmail.com>,
-        Zqiang
-	<qiang.zhang@linux.dev>, <lina.yang@unisoc.com>
-Subject: [PATCH v2] rcu: Stop re-initializing ->boost_mtx on every boost cycle
-Date: Mon, 7 Dec 2026 10:15:43 +0800
-Message-ID: <20261207021544.402879-1-ziwei.dai@unisoc.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tmo05u5F
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso1719714a91.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:17:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796609867; x=1797214667; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
+        b=Tmo05u5F/g2+wn4L0J6xwgFbw9WEeEKJv+0hZ9KhgQgapTXzpIzdA4U2vbGLSqKjZb
+         WstuNT88tWPQ/BKW8fqLaeRqz49KZLIfS86Sy51pfchl6j0Paqn3Vrk8NDrBDMk1y/y5
+         EGG3UmT0PrMMcG/DYuLJuvutwoCd4Xh+xc3FlZv6y1Z3dz4IWWIqTpT+GUXg6RgiSyiX
+         rsZzNlDyJ/sim5c8PBOQtxB5mslz48BcHxNpn44HmPgrlwB596H2tnuiLbfE9HxVTjX1
+         cL9XL5pnrBZsPbVLa0uyEXnxZ0iEU20UxpQGNjq+dE9HMJmFwklxXjoh+1O4tIR6Zizl
+         ztMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796609867; x=1797214667;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nx+EFSDn24E2qs0TB0JkHa/AMej8TkBpznr+RnI05j0=;
+        b=19SIwkJVfs1t572vI+lZM/56a3895W119O9JUi+NwEExtzewXyCT7MB6LEBoOxNUHH
+         0NRbkU/NZASDcajSlvLSWTfpJYvWHWJAVu3zxONPWDN/K1KxcY1OTC/m1oHSUCokZ/pV
+         beMua2Fh5KPvzWbASVt9j0vDQ7w5xfcGcAMWE8lyd5+HTjxCTFEUU2GJTRGSOQTZfnhg
+         mXQF0P9R3lfogpWmk3SLAPJiDGn+gIqwYyJ22H0EeBY5s2ZHJ0MrFvXHVxOpJGwQNouQ
+         6PR2CzCu2a8680rvzGMJj5LhSLvtq3WCJ0KV5iqoUP4r5fKlkHk0U7Hrwm8KX0Ir7/1E
+         kRbw==
+X-Forwarded-Encrypted: i=1; AL+hErG+0UZ/RVZfxcuYLir/YIBfwKlZgNEVhxpe8PmX69kLzBaAB6zdzSKvVstujUd/L6HD6c2hLQaKpejKxpk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsRk3Gn+q65RXvl0sd1Z/Y1iXkYlqRGaOZb/l4jjaFLeh1Nc3K
+	WPX71fnOSSqdwt5i/Tm9kmDTP3X61wNvJcrs7Rc+VUqP+N/5DfF20K3D
+X-Gm-Gg: AZFdTZfdzrWT4qHfyovZ7V1Zl5MieMjzyOOHj1ZcW8kLwXjESpzeQ2MuxITj0sCS2wf
+	bzdmCwdOqyO1rR2nH+8xot3iETeX6QyoZAhc8244IUiHfKxZM2PwFfin5b5of1a8kujobGUXzrR
+	EUh7xjHp37LhQL/zbVrIOJqY2aJ283W5/J1DnRHGpj1ggZHHd0NKBV9nT3uJDIZQQaRU4N6L2jE
+	nUbY51gvTpskVBigS1i/U3ulfsBkIqP9Chynmp6Z2GBRE30iznJzZrnwY6eO6S7XfdUQU/Xz7ri
+	xmGCUJ2AKjHVbUREhv/khqgLkAQCVWLO1sW05hxcvpAaSYDQF6+YXOEfIK19BPaW9NrxRqDl+yW
+	AOcQlBpm2smv8U9JXNRxS2ByVPF8nEh83+0L7NVIJBfLfIInD7MvDrX/n1tZogWIbT9DHMw38X6
+	9yLzuAQvRURMQ2ZjDs3YwEuAomtTZViXklz4nm4ooaTh5LhtmR8IIiTEG/KNCET8s0XdpLwb6W/
+	FaMkB1AUwrPN56T7Ihvd2ZIuRAVscmeNJuJpt0qc97IoUnmbm3hYcn4kfd85iGkvFyAQAfZJa6T
+	Oo1lax11rp5ZvFQNg1vR3RXjmxF2AXLSsCHVNiAKeoxv
+X-Received: by 2002:a17:90b:3c87:b0:3b4:1877:8d31 with SMTP id 98e67ed59e1d1-3b5e06a52d3mr8152745a91.55.1796609867166;
+        Sun, 06 Dec 2026 18:17:47 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm20376805a91.8.2026.12.06.18.17.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:17:46 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:17:32 +0800
+From: Vernon Yang <vernon2gm@gmail.com>
+To: kasong@tencent.com
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
+	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
+	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v8 10/19] mm/mglru, gup: mark folios referenced via a
+ fast helper
+Message-ID: <315f48c8-a85f-473f-bdf2-455d8dccfbfd@gmail.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,210 +119,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHCAS03.spreadtrum.com (10.0.1.207) To
- BJMBX01.spreadtrum.com (10.0.64.7)
-X-MAIL:SHSQR01.spreadtrum.com 6B72Fugv062487
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=unisoc.com;
-	s=default; t=1796609777;
-	bh=Z0nveKj47q3YuXpK/EIr3oYdhOrlYbwVYHXnTxjmUBY=;
-	h=From:To:CC:Subject:Date;
-	b=SMSvh8wgqRENqaYg0dmxW1zApjerrLYK61WqQcK/QUAKmrxKNfozdrLiKhGW2La0+
-	 s5brhfo2du31skwcynfxt3mxMxO+Zkczv9aWmC4BdRNG0l+dl88WT3hIDR8kTtMpM2
-	 7QWGp5pkbFPwS9fOMYAIUmmB8XuJP6xb7Wsb9CQ4mp2cCrlZcX1bj7HN8TG3FgSdCe
-	 dYgr/l4ZDNJpVVmSEhEpYnMm9m/KTi/3K+32ejIRLh4O3pB+g9hyCzItTCHLN2tY5F
-	 chRvN4syXQc6ctze0bhZC1dITV/6vVtR60mmDYYjmVwTa80FuSBoNyLn+ln4gheLEf
-	 sJDX3zVPmwb+A==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-mglru-fg-v8-10-64f81c876c15@tencent.com>
 
-rcu_boost() calls rt_mutex_init_proxy_locked() on the permanently
-embedded rcu_node::boost_mtx at the beginning of every boost cycle.
-That helper runs __rt_mutex_base_init(), which rewrites lock->wait_lock
-via raw_spin_lock_init().
+On Fri, Dec 04, 2026 at 01:02:41AM +0800, Kairui Song via B4 Relay wrote:
+> From: Kairui Song <kasong@tencent.com>
+>
+> Introduce folio_inc_lru_refs_fast(): raise refs from 0 to
+> LRU_REFS_REFERENCED via cmpxchg, or just set PG_referenced for the
+> classical LRU as before. No counter update or promotion is needed,
+> nonzero MGLRU refs are left unchanged.
+>
+> The classical path is taken for a folio that is off the gen lists while
+> MGLRU is off, not on lru_gen_enabled() alone: while MGLRU is being
+> turned off, a folio can still be on a gen list after the static key
+> flips, and setting PG_referenced there would bump its refs count.
+>
+> That check uses lru_get_gen_flags(), so move the helper out of the
+> CONFIG_LRU_GEN block, it is now built with the option off, where
+> LRU_GEN_WIDTH is 0 and LRU_GEN_MASK is zero. Keep the decoded value in
+> an int so the subtraction of the offset-by-one encoding cannot fold to
+> ULONG_MAX before it happens to avoid -Woverflow error with CONFIG_WERROR.
+>
+> This helper only aims to be fast, it exists so the gup fast path can
+> stay a fast path: folio_set_referenced() would corrupt the MGLRU refs
+> count, of which PG_referenced is bit 0, and folio_inc_lru_refs() is too
+> heavy, while this one only raises the count to LRU_REFS_REFERENCED and
+> never moves the folio to another generation, so a cmpxchg is all it
+> needs. The new helper doesn't account for refs above LRU_REFS_REFERENCED
+> but that's fine for now as GUP never used that or anything similar for
+> CLRU either.
+>
+> Convert the gup fast-path sites. No behavior change for classical LRU,
+> no regression for MGLRU either. Just prepare for the following changes
+> by providing a helper that follows the new convention.
+>
+> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> Link: https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
+> Signed-off-by: Kairui Song <kasong@tencent.com>
+> ---
+>  include/linux/mm_inline.h | 58 ++++++++++++++++++++++++++++++++++-------------
+>  mm/gup.c                  |  6 ++---
+>  2 files changed, 45 insertions(+), 19 deletions(-)
+>
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index e88229aeb641..0f3d1fe0e0f6 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -127,6 +127,22 @@ static __always_inline enum lru_list folio_lru_list(const struct folio *folio)
+>  #define MIN_SEQ_UNBOUNDED	0UL
+>  #define MAX_SEQ_UNBOUNDED	ULONG_MAX
+>
+> +/**
+> + * lru_get_gen_flags - Return the LRU generation number from folio flags.
+> + * @flags: folio flags
+> + *
+> + * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
+> + * -1 if the flags indicate the folio is off the list (e.g., isolated).
+> + */
+> +static inline int lru_get_gen_flags(unsigned long flags)
+> +{
+> +	int gen = (int)((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF);
+> +
+> +	/* The gen is stored offset by one, so zero means off-list */
+> +	VM_WARN_ON_ONCE(gen > MAX_NR_GENS);
+> +	return gen - 1;
+> +}
+> +
+>  #ifdef CONFIG_LRU_GEN
+>
+>  static inline bool lru_gen_switching(void)
+> @@ -190,22 +206,6 @@ static inline void lru_set_gen_flags(unsigned long *flags, int gen)
+>  	*flags |= (gen + 1UL) << LRU_GEN_PGOFF;
+>  }
+>
+> -/**
+> - * lru_get_gen_flags - Return the LRU generation number from folio flags.
+> - * @flags: folio flags
+> - *
+> - * Returns: A number between 0 and (MAX_NR_GENS - 1), inclusive. Returns
+> - * -1 if the flags indicate the folio is off the list (e.g., isolated).
+> - */
+> -static inline int lru_get_gen_flags(unsigned long flags)
+> -{
+> -	int gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
+> -
+> -	/* Exclude the legal -1 from the unsigned MAX_NR_GENS comparison */
+> -	VM_WARN_ON_ONCE(gen != -1 && gen >= MAX_NR_GENS);
+> -	return gen;
+> -}
+> -
+>  static inline int folio_lru_gen(const struct folio *folio)
+>  {
+>  	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
+> @@ -493,6 +493,32 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
+>  }
+>  #endif /* CONFIG_LRU_GEN */
+>
+> +/**
+> + * folio_inc_lru_refs_fast - Bump folio refs count without promotion.
+> + * @folio: the folio
+> + *
+> + * Raise refs from 0 to LRU_REFS_REFERENCED and leave hotter folios
+> + * untouched. For a folio off the gen lists with MGLRU off, a plain
+> + * PG_referenced set. This replaces folio_set_referenced(), which corrupts
+> + * the MGLRU refs count, for paths that must stay cheap like GUP-fast: no
+> + * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
+> + * everywhere else.
+> + */
+> +static inline void folio_inc_lru_refs_fast(struct folio *folio)
+> +{
+> +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> +
+> +	do {
+> +		if (old_flags & BIT(PG_referenced))
+> +			break;
+> +		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
+> +			if (old_flags & LRU_REFS_FLAGS)
+> +				break;
+> +		}
+> +		new_flags = old_flags | BIT(PG_referenced);
+> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> +}
+> +
 
-The rewritten spinlock may still be in use by the task that was
-boosted in the previous cycle.  That task releases ->boost_mtx with
-rt_mutex_futex_unlock() from rcu_preempt_deferred_qs_irqrestore(),
-and it does so *after* raw_spin_unlock_irqrestore_rcu_node().
-rnp->lock therefore does not serialize that release against the next
-round's re-initialization, contrary to what the comment in rcu_boost()
-claims.
+LGTM, Thanks!
 
-Nothing else serializes the two, either.  rt_mutex_futex_unlock()
-clears ->owner under ->wait_lock, and only then releases ->wait_lock.
-As soon as ->owner is NULL, the rt_mutex_lock()/rt_mutex_unlock() pair
-of the boost kthread takes the fast path, which does not touch
-->wait_lock at all.  The kthread can thus complete that pair, return
-from rcu_boost(), enter rcu_boost() again and re-initialize
-->boost_mtx while the previous owner is still inside the wait_lock
-critical section of its rt_mutex_futex_unlock().
+Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
 
-When this happens, the non-atomic rewrite lands on a spinlock that
-another CPU currently holds.  On ARM32, which uses ticket spinlocks,
-this was observed on a 32-bit ARM system with CONFIG_DEBUG_SPINLOCK=y
-during a reboot stress test (the RCU boost code there is identical to
-mainline) as a lock word going from 0x00010000 (next=1, owner=0:
-held) to 0x00010001 (next=1, owner=1: free) while the real holder was
-still inside the critical section: the re-initialization clears the
-lock word, the unlock of the previous holder increments the owner
-ticket, and the next acquisition of the boost kthread then "succeeds"
-on a lock word with owner == next.  The unlock of the boost kthread
-fails
-
-	SPIN_BUG_ON(!raw_spin_is_locked(lock), lock, "already unlocked");
-
-in debug_spin_unlock() and panics:
-
-  BUG: spinlock already unlocked on CPU#1, rcub/0/22
-  lock: rcu_state+0x6c/0x880, .magic: dead4ead, .owner: rcub/0/22, .owner_cpu: 1
-
-On architectures using qspinlocks the tail/pending encoding of a
-queued waiter is lost instead, so the failure is expected to be less
-obvious there (a hang or silent corruption rather than a clean BUG()).
-
-Fix it by initializing ->boost_mtx exactly once, in
-rcu_spawn_one_boost_kthread(), before the boost kthread is published
-via ->boost_kthread_task and hence before any rcu_boost() can run.
-Each boost cycle now only transfers ownership through the new
-rt_mutex_boost_set_owner(), which is rt_mutex_init_proxy_locked() minus
-the destructive re-initialization.
-
-This is safe because the waiters tree is always empty at the start of a
-boost cycle: rcu_boost() is only called by the single per-rcu_node
-boost kthread, which completes its rt_mutex_lock()/rt_mutex_unlock()
-pair before returning.  A WARN_ON_ONCE() documents and checks that
-invariant.
-
-Fixes: 02a7c234e540 ("rcu: Suppress lockdep false-positive ->boost_mtx complaints")
-Reported-by: Houtang Zhang <houtang.zhang@unisoc.com>
-Signed-off-by: Ziwei Dai <ziwei.dai@unisoc.com>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
----
-
-v2:
- - Add the missing __must_hold(&lock->wait_lock) annotation to
-   rt_mutex_boost_set_owner(), mirroring rt_mutex_init_proxy_locked(),
-   to fix the clang -Wthread-safety-analysis warning reported by the
-   kernel test robot.
- - Fix the kernel-doc "bad line" warning: the summary continuation line
-   was missing its " *" prefix. Reflow the summary onto a single line.
- - Collect Paul's Reviewed-by. No functional change.
-
- kernel/locking/rtmutex_api.c    | 34 +++++++++++++++++++++++++++++++++
- kernel/locking/rtmutex_common.h |  3 +++
- kernel/rcu/tree_plugin.h        | 29 +++++++++++++++++++++++++++-
- 3 files changed, 65 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
-index eb18b094473c..7c0a1ca7df59 100644
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -294,6 +294,40 @@ void __sched rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
- 	rt_mutex_set_owner(lock, proxy_owner);
- }
- 
-+/**
-+ * rt_mutex_boost_set_owner - set the owner of an already-initialized rt_mutex
-+ * @lock:		the rt_mutex, which must have been initialized already
-+ * @proxy_owner:	the task to set as owner
-+ *
-+ * No locking. Caller has to do serializing itself.
-+ *
-+ * Counterpart of rt_mutex_init_proxy_locked() for RCU priority boosting,
-+ * which reuses a single, permanently embedded rt_mutex
-+ * (rcu_node::boost_mtx) for every boost cycle.  This performs exactly the
-+ * same owner assignment, but deliberately does *not* re-initialize @lock
-+ * and therefore does not rewrite lock->wait_lock.
-+ *
-+ * Re-initializing ->wait_lock is not possible once the mutex is in use.
-+ * The task which was boosted in the previous cycle releases ->boost_mtx
-+ * via rt_mutex_futex_unlock(), and it does so without holding the rcu_node
-+ * lock.  The ->owner = NULL store in that path happens while ->wait_lock
-+ * is held, so the fast path of rt_mutex_lock() can already succeed at
-+ * that point.  Rewriting ->wait_lock from the boost kthread in this
-+ * window lands on a spinlock which the other CPU still holds, which
-+ * corrupts the lock word (on ARM32 ticket spinlocks the previous holder
-+ * then trips "BUG: spinlock already unlocked") or, worse, lets two CPUs
-+ * run inside the wait_lock protected section at the same time.
-+ *
-+ * Callers must initialize @lock once, up front, and use this function for
-+ * every subsequent ownership transfer.  @lock must be free and have no
-+ * waiters queued when this is called.
-+ */
-+void __sched rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
-+				      struct task_struct *proxy_owner)
-+{
-+	rt_mutex_set_owner(lock, proxy_owner);
-+}
-+
- /**
-  * rt_mutex_proxy_unlock - release a lock on behalf of owner
-  *
-diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-index c38b7bdea7b3..1d8565f91585 100644
---- a/kernel/locking/rtmutex_common.h
-+++ b/kernel/locking/rtmutex_common.h
-@@ -81,6 +81,9 @@ struct rt_wake_q_head {
- extern void rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
- 				       struct task_struct *proxy_owner)
- 	__must_hold(&lock->wait_lock);
-+extern void rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
-+				     struct task_struct *proxy_owner)
-+	__must_hold(&lock->wait_lock);
- 
- extern void rt_mutex_proxy_unlock(struct rt_mutex_base *lock)
- 	__must_hold(&lock->wait_lock);
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index ae5d21bae7bc..11f5acf544f1 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -1222,9 +1222,22 @@ static int rcu_boost(struct rcu_node *rnp)
- 	 * rnp->lock also resolves races between our priority boosting
- 	 * and task t's exiting its outermost RCU read-side critical
- 	 * section.
-+	 *
-+	 * But rnp->lock does not cover the release of ->boost_mtx itself:
-+	 * the task boosted in the previous cycle drops it with
-+	 * rt_mutex_futex_unlock() *after* it has dropped rnp->lock, so that
-+	 * release can still be in flight here.  Never re-initialize
-+	 * ->boost_mtx, as that would rewrite ->wait_lock while the other CPU
-+	 * might still hold it.  ->boost_mtx was initialized once by
-+	 * rcu_spawn_one_boost_kthread(), so only transfer the ownership.
-+	 *
-+	 * The waiters tree must be empty here: rcu_boost() is only ever
-+	 * called by this rcu_node's single boost kthread, which completes
-+	 * its rt_mutex_lock()/rt_mutex_unlock() pair before returning.
- 	 */
- 	t = container_of(tb, struct task_struct, rcu_node_entry);
--	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, t);
-+	WARN_ON_ONCE(!RB_EMPTY_ROOT(&rnp->boost_mtx.rtmutex.waiters.rb_root));
-+	rt_mutex_boost_set_owner(&rnp->boost_mtx.rtmutex, t);
- 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
- 	/* Lock only for side effect: boosts task t's priority. */
- 	rt_mutex_lock(&rnp->boost_mtx);
-@@ -1334,6 +1347,20 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
- 	if (WARN_ON_ONCE(IS_ERR(t)))
- 		return;
- 
-+	/*
-+	 * Initialize ->boost_mtx exactly once, here, before it is made
-+	 * reachable through ->boost_kthread_task and therefore before the
-+	 * first rcu_boost() can run.  Passing a NULL proxy owner leaves the
-+	 * mutex unlocked and unowned, and applies the same lockdep class to
-+	 * ->wait_lock that rt_mutex_init_proxy_locked() used to re-apply on
-+	 * every boost cycle.
-+	 *
-+	 * rcu_boost() only transfers the ownership of ->boost_mtx from now
-+	 * on, so that ->wait_lock is never rewritten while the task boosted
-+	 * in the previous cycle may still be inside rt_mutex_futex_unlock().
-+	 */
-+	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, NULL);
-+
- 	raw_spin_lock_irqsave_rcu_node(rnp, flags);
- 	rnp->boost_kthread_task = t;
- 	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
-
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
--- 
-2.43.0
-
+--
+Cheers,
+Vernon
