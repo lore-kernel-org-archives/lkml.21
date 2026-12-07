@@ -1,63 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659287;
-	b=nIcfxDirlYEu4j+toJ1ubNVuyl5bAykHBfCEzEnhW5s7pHq9tyRb5MUAI/6kndmsIzHR
-	 3JdC/ThNE+CrB0XLvAMzIZFd3TAWxoMZo0p6djJnirvEBrGzB9Vh+8sgNBB42ieDGePtD
-	 59Iij76GhAss8/mFnzChEe6FOCo2YIA09/ExWM3HDxDOKs5LOOHQNfLPpCw0YVRIeiM2P
-	 zIi4jTgXVbeAzu+DVUf4jySf6JuThBOPme+OGpzydrg2aF8Gn7hNiGLu6OLuYKI/g9S9D
-	 gUcouOAhQh0vR8T6Mv4vvyYpw61zm0yz1ksxACb/D+fvOq8aS1yBqeYlsdi1CxFPWdQ==
+	t=1796659357;
+	b=CTX5WcdGP/UO7RKA5LRC2THMGqfFO5ngLFienzlzNqh+vZT8fyI9APfkepUEUK2tjx+6
+	 5y8a24kWUj9bAAI8D5o1DMOundi5ryadNfyEwNmPR31cX7Rk3UjqWtP9zNBpjZmRTFNQU
+	 mQn4Yj7MfMRUBucac0Z7U9huEhSpfpj1fsULnBlSoYkE/GMQQRvYaLtjzFYcTEQP7ULFN
+	 GtoU5dtWe8AATF8HG1HSBlvJGNgk6cM9LRuikB9O4QR0rUcE9qBLQ7+zu1FL91qVHk+qG
+	 AntSZ/s8KLhsjp13+wmz/G4bN3U97HQANBhseYvPxtylaANjSlOqs/Y/8A8+IJDWKJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659287;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=FbEmLegihIUPTfWZG5rbFYvSRISqJKkOf2kACu0ADcY=;
-	b=ErnfKOudZGBCZjXkPWlpq9+W1qOOn6jUj66qbizeL605K4wjmMIylADXxQJbOQOUNvRR
-	 pTEp15k1LJrPWWAEoXU84EVYbUYYE+lW/3tuTuVlOPsb4/UAmQKrdhf6Xq0R8r4FdfMoI
-	 MWTNmN2k5uFCwxCWQy1cH6IXauAxLHr3MEiCeUucMNxFzRRXdri0o2AF3M9cGLvpqrpo+
-	 W0/7Uwo7cyZEg7kag1wdH+i86ogYPIEOBvsWsLtc8aU1KimSmNYApnKTDcrRZ1etcMQxm
-	 k+6ZPyt7W2ffc49wIGfJvRQwgqVyVUKNln3tEBc2Hm74i6F51fd+s4707tYssHiWFeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659357;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=izkUWBla/OrLEjCHHasuhjtEt5siQtUNmagsiliWyDg=;
+	b=CWzUmidypf8tWHGHOEFs8g6gVXBcwbdCImTVz9ljxrriuaXcM+BjdcndFCC3zufnWE8s
+	 xjHvpJCnOXVGn1fh5pi2w8/7dRDLGdnTtE3wM/BucHxyiMzEhNe3H+Sw19pXcF8z9++RB
+	 gNRfzaQOm3JZ/mpyJQgwNtaNteWmxFXGLd5REYdQanqtYQeWs+dTUDO0jDdVURUpZ+p5t
+	 0bdUsFphNvhD0Vq1sIevhB+H/eIOpju+c25Qp5b3NSp+QWDInHMkp2YnTRfE7l+vbX36R
+	 j8YabU5DplwJPaQLZWBCRWE6Rk2DaDD8LdVVrxmw1V4AWNnfi2Pp25nZIUPioQNRW1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=x09LD4Nu;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e7qZjTi+;
+	arc=none smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E5E606A322;
-	Mon,  7 Dec 2026 16:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0462606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0462606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=x09LD4Nu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=FbEmLegihIUPTfWZG5rbFYvSRISqJKkOf2kACu0ADcY=; b=x09LD4NuONP4afLKA69tJm5lSe
-	fD8AHeTnw2IaPAUkzEETlj6jooTj4LO1J1PgwvVewwxfcgdTIdoxJ3ViqjULnt4EFyzDJkbG1tlUK
-	tF9h2W/RSuGMmnvdod+PbPs5cNMC6svumtq9r8hyPyQyNDfOJpMIItVhOrKBqNem2NJkFVu6R/3eV
-	3BrY73lQZoKS6FmuKDb8VZkQcrx03aP8/dOcnrTTotSv3Bo4jHcjprvpK+bU84/khkzMUDsddQZ3y
-	dvT1aPhOTXo1rEU2wh/yPSHoxezELvZR7TL6MIXCzHrLq4I5v/MvIQ4W3quRU5zS0zRO7/USS3U2+
-	BqLU4QbA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Shawn Lin <shawn.lin@rock-chips.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Ricardo Pardini <ricardo@pardini.net>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Kevin Zhuang <kevin.zhuang@focalcrest.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [PATCH 3/4] arm64: dts: rockchip: Add Mixtile Blade 3
-Date: Mon, 07 Dec 2026 17:01:11 +0100
-Message-ID: <8IeTV-QQQyyjx-y6fVOHOA@sntech.de>
-In-Reply-To: <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
-References:
- <20261206-rk3588-mixtile-blade3-v1-0-49e5e73f3968@pardini.net>
- <90471fd0-37eb-4d5f-ae81-297077ef5db5@rock-chips.com>
- <0543a8a1-b303-4268-8545-5fb0494b7f12@pardini.net>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e7qZjTi+
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so583677e87.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:02:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796659355; x=1797264155; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=izkUWBla/OrLEjCHHasuhjtEt5siQtUNmagsiliWyDg=;
+        b=e7qZjTi+2Iuigu53mLPXiQoHoU27/5LqwsPLE1iQNGHIJ8SgrMFsY3KW7LI2Gyp3ee
+         CcVt+7vMTYJCrQ1RKkAVIBxMcZwVLRk3FV67W76leCKMlGLHYKUi4sviC4Zs5LXhsH4M
+         HsFn1JY7PWuixDxdO8vFbTTyCODiklwbVanouaVYTQ/Sh4PYuNoc4NGCsrWWQHFWbTkp
+         JEqPFCZQmlBG9xDK6RnURChRZnIsPuOmMlStk/WoiOTu0rPi6RyQ+tqaAi4ZMO1owv5m
+         x8btoDgSV1OGHs7Dr6I9+RYnW0X0Tg+ANhHL59e74fcOnRI5m8XYjTQTiXseuNRUb2iQ
+         LWbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659355; x=1797264155;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=izkUWBla/OrLEjCHHasuhjtEt5siQtUNmagsiliWyDg=;
+        b=JO1vnORlP3NXKEodIfVF10/Q5l6O34rPb+BAXBJw4SBM7GKyjWyrSv0ARzu4XcLZLY
+         dCMTUuU9WE4TODtWtuKeyqPj48lfKEfRDoY1BWnNPy3Au2mZTstHA6yRBsCPOQ8pnnMW
+         8VX5uoglhNdw6jCnDNXWIwQrIrR/wbELuwDPEOYPzndbC8ZyQKVr2Warv4nt8XjKzWt1
+         l4CC0TeoAgkcnIYyzcL6Xd0DjF5zymT0rvn/DaECdX0IP7u67q8Gt7rim2jHoS415bkp
+         SIdM3jlp4LWxK6zX1a+zXOM9jOGIkfGMunWOTJA9TrETHeWWhw/yuwPCzfxTss9kKgy7
+         9EEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGO5DyrfIW75QUBbfbSy1H8NefYRzDr3QyQi8u5fWSU9OSdeJZXWMoSSiU7fnbdVOm8EAWijFabiGucgSo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESArzyWLBsPpCSU4SQD/+CxpWB5ELrfedvHeX4S8f2oyhbeAUf
+	pb5tO1fp/PMd/XywnahSGJVfMVtvw6+evAUxBiRbF6BLvYoKWh5DGXm29CdJcLGpCZ0=
+X-Gm-Gg: AZFdTZeFdj0Lvfdx0TxAeK4n0+UujXHBMvhODJ0hM4N/KJLeHV4/XLiXm1f/TmJfgVG
+	HvyqyYhB57dK5T6+OIQ501bINU+m1b0NhC9IOGxJDrmqqt0frK4x5vubE+fYsQ2doyvGCFqE06O
+	6q4hJy7CNXL1H547sAhV6XogK2MgLq63AAtuMtyUzLCTf4ZhikQrX6Jnr44V9uVukfY9ZNttyRQ
+	jujUxSgyFPTiuJMsCqszY2WNaGAkBAOENe6OOoiFDVvx3U33L4dNXICStGmRwsli+ODTIPVJBUQ
+	kXrvwXPBHV+AjszhDYFg8j4PwBltzaJjyMzJvALA4xxpJrepyAY6Ls/ZhTCkfkd4ho9InFNp2jL
+	hTWNM8+PClVw3bKXBmJuPYlUHkI2XCRt097GjjgU5E0cdjPNRBc2xAzB88XApPUEvNvRnoEpLRy
+	IUU83E1Mdfn6Mq10jl4zTFYlbem3F313JKyu6/kRa27joseRTN+U1EUaxcZ4/9LdG52sjIzNJNo
+	bbpiPh34x8vKRPgpSEvoPAGkcDt4oarRrbO7b0STuIWp9mkcEN7vTu5opK90TR8aiUgImzK41yc
+	AF1kw6PXLUnATROhWTIu1P6qwaBIWdem6FbE
+X-Received: by 2002:a05:6512:308e:b0:5c3:a100:52f7 with SMTP id 2adb3069b0e04-5c3a100538bmr730786e87.48.1796659354908;
+        Mon, 07 Dec 2026 08:02:34 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm1757398e87.77.2026.12.07.08.02.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:02:34 -0800 (PST)
+Date: Mon, 7 Dec 2026 17:02:30 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,62 +107,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axXPfQwlEwKsXy0-@kernel.org>
 
-Hi Ricardo,
+Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+>On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+>> From: Jiri Pirko <jiri@nvidia.com>
 
-Am Montag, 7. Dezember 2026, 16:42:19 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Ricardo Pardini:
-> Hi Shawn, thanks for the review.
->=20
-> On 07/12/2026 10:41, Shawn Lin wrote:
-> > =E5=9C=A8 2026/12/07 =E6=98=9F=E6=9C=9F=E4=B8=80 1:38, Ricardo Pardini =
-via B4 Relay =E5=86=99=E9=81=93:
-> >> From: Ricardo Pardini <ricardo@pardini.net>
-> > ...
-> >> +
-> >> +&sdhci {
-> >> +    bus-width =3D <8>;
-> >> +    no-sd;
-> >> +    no-sdio;
-> >> +    non-removable;
-> >> +    mmc-hs200-1_8v;
-> >=20
-> > This is redundant, as the sdhci driver already reads the supported bus
-> > speeds from the capability register, except for HS400.
->=20
-> Indeed; this was meant as a "HS400 doesn't work" marker from a while ago.=
-=20
-> I forgot about it until your review.
-> The vendor kernel (6.1-rkr7.2) works with HS400.
->=20
-> So I investigated a bit; in the vendor kernel, Yifeng Zhao (in ed08d01ec6=
-a94)=20
-> changed the RK3588 HS400 TX DLL tap from 0xA to 0x9.=20
-> That was only a few months before the mainline port, which has 0xA to thi=
-s day.
->=20
-> I've just tested, and on Blade 3, HS400 works fine with 0x9 in mainline.
-> Unfortunately, the driver ignores rockchip,txclk-tapnum DT property for H=
-S400.
->=20
-> Do you think I should submit a separate mmc series for those (0x9 by defa=
-ult,
-> allow for DT override)? I suspect it might help with other boards too, eg,
-> Armbian has downgrade-to-HS200 patches for Rock 5B and ITX, and I think
-> Sebastian/Collabora has the same (added him to Cc: here).
+[..]
 
-The difficult part is, to not bleed controller internals into the DT.
-Similar to the gmac's tx_delay+rx_delay values, the "tap" value seems to
-denote "delay element number"s of some unspecified unit.
-(and the gmac delays get flak for that exact reason)
+>- event-log: firmware TCG2 log (base spec should use a generic TCG2
+>  name rather than 'ccel').
 
-So for the DT you'd need a value with some sort of unit that you then
-could convert into that register value. Just having "random" settings
-of "0xa" or "0x9" in the DT won't fly.
+I renamed "ccel" format to "tcg-event-log"
 
-
-Heiko
-
+[..]
 
