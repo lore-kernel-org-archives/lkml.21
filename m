@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796629613;
-	b=Fl+7UazcpjTRLkmnWgnGT5s0H9jurVL4vt7ZPz5w1hsL9o+8GW3Y5Ar8JFUm+s/t8yuD
-	 42aMVWYJglc17Tag7sTT7tiBGJjS7GrkFHl+vJCqLLYKSFxJje94yd9H6ih2Xo8kESEie
-	 RM3tQJ3Hq3w3IJU641ohZCDFpY5aqRYVgvfCj4UDa3+RwxWm7cx+hpyS8oULx8uR8T62h
-	 djG4sp50/vioQ88GsTT4aPYtuxZ8hhvAcvjRNsdEHj2evU4ni2UQt9r5WLStOyN/aCVVh
-	 aLHT1d4Xt+09wbF4O1NE6MmTA7pic9WhEYrWfYeXiagtxMWQGoAPjSJ9GD8yn+aoXPw==
+	b=SPoCNEXqzIl6KVyCVpAKCVA+bQLr/cjB1hdS2vwvJvpbwza3+LfkO5PmQd0QGHpVdEd9
+	 Dfd0a69+ss3kxfTTTGAxhV+0Bynv2p9LA59fWaZOOtfmCg17B5GootH+lR2kS/EaQvJf5
+	 AKCqaZMneUQxNbgMSSUzE6wErqLUu+MpOb4jiluKM/8/l17Q+RDW9nezXYr89gz2ofa3Y
+	 /dvOgrCOCw8z+Qz2ugfX1c4LO6HobNJ/Be6eNBdLzbW5zrYumV2oMwHClwKTk3z+zDdWu
+	 2Zrx0qliJtq1ZQESMNnhJDbqodwjgdLZ0n6ms7TPvPPxroD4BCNQIK+piZ/RPlmUd6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796629613;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LERRzHFl+e9Mr6iGpD3i3AmBA42HtOFyUaiUsvMeAgM=;
-	b=hDS9FKw6ctJW7ol/rnYVIb3fwBh07nLjmH0zkI5BAr6ZGvFfa4aa+cKUGOf3kiV5Es5Q
-	 NapU5A6BFN6mrQa1bVuzbwLZqV9m/LsGFt9EW74OdjdxDRBSOQq/gUgjnY/ebFzvbBS4l
-	 utAbaN+vRrR25dMDEUp2gNd8UXn6QgVKennx/3Je8BKxKgbLM1NmRnun7OsFCdawh9B4U
-	 Sb7ZoATE3QItRDgXoL7Fz/OTDvSp+BXiDem25+I5wIZX/GvSi+kWueSkGYevoHrqUctkV
-	 SJ7Pm8VLRYU1nb3Q9i11saLwDCPpSa2lEsl16yOYBcTy+W0rTErL8Qm2jXYpZRSgZPw==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
+	b=NVtOBzIP5p103qDuc+7HWnHc0SHtU2KI75eZIRbGFugRQOM6vJVFHhys/qtwTKDJv7T5
+	 JcTlCvcYtFhvr+5PVNi90t1a5QPl5cWZW50sRzCZixcVmaeKLXzv/pnGDggXdNd8iTso5
+	 +IORQLWCM4LCfWW/fuFZtcFrEsjIB3SnLJSwNFWX/gw+YiNhTI+ozXvC8tmEqKTMrgI2J
+	 DOP2t7s26t1T47VIJ+CsC90A3VcgKy+lnEsXAE+vIPGDxTVPYJWIJzh6pY9GysediAgDq
+	 JQJKCt2ejj5eGTqyNd8FD/qOcF48g4n4AjhK8InqjNk2tP5lntkmbU+VtREJBDZAdmw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1OxVtkp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndv6AULb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76183606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D601606A32F;
 	Mon,  7 Dec 2026 07:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1OxVtkp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndv6AULb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796629613;
-	b=mEONJWN3LfNBkr9AQVr6kbZ3llwJmInEaKI2yxgE1bzkpBruKgXQYDBJbEMsvn2taco3
-	 P3nerHAg/48PbuKd+YyuSYbaO8BS5WSBvIzyqVnhvycoP/2jhI8qITWrwUTD+O4KQf5ZV
-	 RFdodTdqPy6NydE0HVdNR3xqRfqvkpfoZ3oDsdeaDwR7BSOWQxcAdZHo5X4vp2/KxKdRp
-	 HS4mSH5qv0w/gCDPc0b3F/d+lIYE1dZQsjXMCHFCRqZA3kdeY9aCj2OnisYysiYXFAv8p
-	 Q/Ob8Aij3i223nx4vdrRvncSGekynUSdDRx2FfeilsYV/d0dsJ1SodalkDtBjVfPhgQ==
+	b=dd8nb8InoO9IlHc9QO2zzfavodXmNmEPRqwUd1IK3nCRtx9ddDvnEqGpMtLQWa+DyxOH
+	 UsafRY9EyGBjL6A/9Ww8SNS77qMDP50SEg4bum4kcvMs+uaCbIj5HrxPCKH40osF5zEkQ
+	 jgPSWXQCv2Ytdfw6FQI8C0RXcm/U0HbMRW2l1vDNuz+qYd5eqivx4WzdA7YZ9LpmZkOSI
+	 NBiuhKIhZZlhdS07QN0lO+ti1y8sZsMO7EfzZYbV9SWtQn9v8IukHlCatdR/CsWG0EBOz
+	 tcFBIZB2BPZHhA5IeKt/FfO8lrr+4MU1Gthij/wsJohL+to2NfgZ0IS9racm1IY5Now==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796629613;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LERRzHFl+e9Mr6iGpD3i3AmBA42HtOFyUaiUsvMeAgM=;
-	b=iICuVzta8UnjJIS61HHYNRYYuhYLA01MTOhjTxoQVhGYrU5jiNX6cYa0lta6jKH6JluU
-	 OpHqSI2QJ6i+/9sdRwuaYfkM5c0Z8ILgEObkotjzTVgneHO6oMWJEYPEpt5cK4GP76deP
-	 eSzW5j/dI4LWd2e700UU5Ikoi41qbMvE+gh2bJZCFfk9N4ZuZmlM9AG/8kJFvyHF9yW2U
-	 5JX0IhInb14zGfQyb6jQ7LoFNBlRPiezxS2RS9RRsWCAoII5RAWgY55dFcQJI3NmIWChX
-	 0lws6JofUVQKRnts8YPKl4quxXTMdexcPnefai2fWwEYH/Cxvx23gw92ay+3cmtKoaw==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
+	b=JhF8QIZRk1LF5QHQ7xhrjzAfTkDEYVdZgYKOuz/bnfAI9rf7OkUJgqaHCauVXUjFYXIT
+	 x1D/U4L9QBGQs6q8dAZTB6hlj4n8dqVgBE5dQhclSUxDTk1+87MPQh4XwDn5kuqcLSdoK
+	 o9PrKGIt14GX1bTYs0uY4tAx6Kh6Rn8Y2HYqpZ011NCHD11FaFFN/VfFIn9NV2P/F3/pK
+	 KGOWdEVP2vroVXK75070a6wEZ1uTDmpg6BjtX427kyXfn+GfcgVWOIl0anoubW0gUetXo
+	 kp6wx/Sj35yUjUGO75BrNPesppmF3udhtqI4flXXsB7BsQdsy8jaz1GPD0aRQfhHxog==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6259E1F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 308C41F00936;
 	Mon,  7 Dec 2026 07:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796629613;
-	bh=LERRzHFl+e9Mr6iGpD3i3AmBA42HtOFyUaiUsvMeAgM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=J1OxVtkppnwWf6J8fCsO/AHlVpxkDvtrx3IHZMfuIE9eJmSmPPdZZgk1R6utgqPFa
-	 L1dRhjAQXgTPLUjurJAPTk4+f5lLCB7zryCbKeoskhHuR/dDRDdne7Z7flxHEIz0z0
-	 OhpCyYOkmhnCPedIQnsW+LBwIj3wqC1UBp1p7FRgiKc4W3OuifHW1B9Dbc/635haya
-	 d6DaNiPjLz58Lkxt/5OoJuzIB6zWwuPvPfy2LollFZH1bxS2vyAw5Q5LcjRi8k7XNQ
-	 ApDN3Q300PlHPwjWiLs2pVkwSpMYJ1HOG+RbQ0jaY8VIRc3OpHV76Jp0noQaCEKqRn
-	 hFDppzE2jE4lg==
+	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ndv6AULbbZw6XV6adIwAEISpPNZyLNzF/dblL+fEgO59NdfviD1jRhMhoIJEg1tQD
+	 c48d5wgZr0eTK4J+V7woZgN6t08mcM9gzO4b0ZTAr90VMnDbpyAFVDmOGD0T6IyJ2P
+	 aAmbuK/CXaWI26VWg4+jbwHlQ6trHYup2Prd6/lBUOrQZbndHtJd94lmYVfacsQWKe
+	 Wb35bL/0fjs+pLR9pK0OS4vZu3T7wCvw/67XY5SiAWRtLhaoyttA2kQaDE3gQN2rof
+	 WMMSzH20URtlv7iIp4hKD9XiQGovJIDnlnmTvp+bj3thvrbrlQvV0jartEObsUdTt+
+	 2pJsB0Rnt/MwQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE27350B76;
+	by lkml.kernel.org (Postfix) with ESMTP id 7FD3E50B6E;
 	Mon,  7 Dec 2026 07:46:51 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 08:46:51 +0100
-Subject: [PATCH v5 2/3] media: i2c: ov7251: use
- pm_runtime_put_autosuspend()
+Subject: [PATCH v5 0/3] media: i2c: ov7251: software reset settle,
+ autosuspend, and non-continuous clock
+Date: Mon, 07 Dec 2026 08:46:49 +0100
+Message-Id: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-ov7251-strobe-ncont-v5-2-74e17dbc55d9@gmail.com>
-References: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
-In-Reply-To: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33OTU7DMBAF4KtUXmNkj3/pinsgFvFk0hrRGNnBA
+ lW5O3ZZEFURyye9+d5cWaEcqbDj4coy1VhimlswDweG52E+EY9jywwEWCnB8VQdGMnLklMgPmO
+ aFy69By2DMSoQa5cfmab4dVNfXn9z+QxvhEuneuMcy5Ly9222yt77f6FKLjjSNHi0KECE59Nli
+ O+PmC6sL1TYGn7fgGY8afAhBKu0o3tDbQwl9g3V/0An7DgKctLeG/rPAGH3Dd2MSRsLqHAywWy
+ NdV1/AGFLgzSUAQAA
+X-Change-ID: 20261127-ov7251-strobe-ncont-188241b553be
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>, 
@@ -97,69 +102,88 @@ Cc: Antoine Pichot <antoine.pichot@gmail.com>,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629610; l=1610;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629610; l=3267;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=avwoi5PNftvuCCK6hbFfirhWxzIg8G0e59sOUjthrO4=;
- b=sfQb/L4q4/UVPe46vvvndzsasOpAVTxaR2WEe8qBz3w46YVPU+ABVms6E9tR/jCqEPLzMKnxp
- 7z50jXcRimkCAYpo0dg0AJfmz7Da4B05OmPcWMkLXqL+jCrrIyCvWEt
+ bh=HBy59svexxcr8EZM1O/KjG66LOypuNV68rxxCiH2nUQ=;
+ b=QYVstTT4EuhugKZ8vEW5En9CKlGuleBg1usbsfdgfek/ZvhLfCcGkBV6w2Ko4smEZVGO458RU
+ i5mv8ZvzKK2CigK4c+CmC8JYkYHpERRHgzXqHZFMIrTnLUAANDGdEUQ
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+This series adds three small fixes and Qualcomm SC8180X enablement
+changes for the OmniVision OV7251 sensor driver, rebased on top of
+Antoine Pichot's v3 OV7251 series [1]:
 
-ov7251_probe() configures runtime PM autosuspend with a 1000 ms delay,
-but ov7251_s_ctrl() and ov7251_s_stream() call pm_runtime_put(),
-immediately powering down the sensor on stream stop or control writes
-instead of keeping it in software standby across the autosuspend window.
+1. Issue software reset (0x0103 = 0x01) explicitly in
+   ov7251_set_power_on() and sleep via fsleep(5 * USEC_PER_MSEC) before
+   writing ov7251_global_init_setting[] so the sensor settles before the
+   common register block is programmed.
+2. Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
+   ov7251_s_stream() so the 1000 ms autosuspend window configured in
+   probe is actually honored across stream restarts (preserving the
+   common register state introduced in [1]).
+3. Support V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK by setting
+   CLOCK_LANE_GATE (BIT(5)) in OV7251_MIPI_CTRL00 (0x4800) during
+   power-on when requested by the CSI-2 endpoint.
 
-Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
-ov7251_s_stream().
+[1] https://lore.kernel.org/linux-media/20261113024059.1087031-1-antoine.pichot@gmail.com/
 
-Fixes: 207f4162f1c9 ("media: i2c: Add pm_runtime support to ov7251")
-Tested-by: Antoine Pichot <antoine.pichot@gmail.com> # Surface Book 2 (IPU3)
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- drivers/media/i2c/ov7251.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes in v5:
+- Drop patch 3/4 ("media: dt-bindings: ovti,ov7251: allow
+  clock-noncontinuous"); the endpoint schema in ovti,ov7251.yaml already
+  references video-interfaces.yaml with unevaluatedProperties: false
+  (Krzysztof Kozlowski).
+- Link to v4: https://patch.msgid.link/20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com
 
-diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
-index b3de3f727df3..fbb056274ad2 100644
---- a/drivers/media/i2c/ov7251.c
-+++ b/drivers/media/i2c/ov7251.c
-@@ -906,7 +906,7 @@ static int ov7251_s_ctrl(struct v4l2_ctrl *ctrl)
- 		break;
- 	}
- 
--	pm_runtime_put(ov7251->dev);
-+	pm_runtime_put_autosuspend(ov7251->dev);
- 
- 	return ret;
- }
-@@ -1154,14 +1154,14 @@ static int ov7251_s_stream(struct v4l2_subdev *subdev, int enable)
- 	} else {
- 		ret = ov7251_write_reg(ov7251, OV7251_SC_MODE_SELECT,
- 				       OV7251_SC_MODE_SELECT_SW_STANDBY);
--		pm_runtime_put(ov7251->dev);
-+		pm_runtime_put_autosuspend(ov7251->dev);
- 	}
- 
- 	v4l2_subdev_unlock_state(state);
- 	return ret;
- 
- err_power_down:
--	pm_runtime_put(ov7251->dev);
-+	pm_runtime_put_autosuspend(ov7251->dev);
- 	v4l2_subdev_unlock_state(state);
- 	return ret;
- }
+Changes in v4:
+- Use fsleep(5 * USEC_PER_MSEC) with <linux/time.h> instead of
+  usleep_range(5000, 10000) in patch 1/4 (Andy Shevchenko).
+- Collect Andy Shevchenko's Reviewed-by tag on code patches 1/4, 2/4,
+  and 4/4.
+- Link to v3: https://patch.msgid.link/20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com
 
--- 
-2.56.1
+Changes in v3:
+- Add patch 3/4 documenting clock-noncontinuous on the ovti,ov7251
+  CSI-2 endpoint binding (Sakari Ailus).
+- Collect Antoine Pichot's Tested-by tag on patch 2/4.
+- Link to v2: https://patch.msgid.link/20261128-ov7251-strobe-ncont-v2-0-9428bbb6347e@gmail.com
+
+Based-on: 20261113024059.1087031-1-antoine.pichot@gmail.com
+
+Changes in v2:
+- Rebase onto Antoine Pichot's v3 OV7251 series and drop patch 4/4
+  (V4L2_CID_FLASH_STROBE_OE) in favor of Antoine's strobe control patch
+  (Antoine Pichot).
+- Move the software reset (0x0103 = 0x01) out of
+  ov7251_global_init_setting[] and wait 5-10 ms before writing the
+  global init table rather than after it (Antoine Pichot).
+- Drop redundant pm_runtime_mark_last_busy() calls before
+  pm_runtime_put_autosuspend() and point Fixes tag at commit
+  207f4162f1c9 (Antoine Pichot).
+- Program OV7251_MIPI_CTRL00 non-continuous clock gating once per
+  power-on alongside the global init registers.
+- Link to v1: https://patch.msgid.link/20261127-ov7251-strobe-ncont-v1-0-cefa8c6c020b@gmail.com
+
+---
+Robert Ijtsma (3):
+      media: i2c: ov7251: wait for software reset before global init
+      media: i2c: ov7251: use pm_runtime_put_autosuspend()
+      media: i2c: ov7251: support non-continuous MIPI clock mode
+
+ drivers/media/i2c/ov7251.c | 46 ++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
+---
+base-commit: 299860c8390892ac175e8d3e13aa5b086c735dd1
+change-id: 20261127-ov7251-strobe-ncont-188241b553be
+
+Best regards,
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
 
 
