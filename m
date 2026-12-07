@@ -1,103 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796667514;
-	b=FPP73ES0PXv3txjYjbRqbOXDZUnDhZ3NSLu560niKnLkQolkSziDXaBwfCI+smIDpTEI
-	 htoWP358JyXMpcAu17ooMXZGPTfoK79tDupFFffXIQxIPDiZ25iHBlaAE1j7/8LY6ZfWb
-	 i/c3uXcI7wozX4qPrQFOqyL0uWya+fmBBm7LNTk6RE+aIYQqVEyx53SxVE4ywpXoE/sxi
-	 umEJp1KmBEfcmYrZBICkB4EGw/qnLJDbB3Y18JLSPfV7sog5DJDrIhHcEXyG4dA9f8bpE
-	 OxSbKebbbo64uHhzdLuxjrBRLrsRrbAI3lBApha9mCFyzkxngOv2qAacsOPcjdOaFMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667514;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kluli6mCaNSpFYEa148aKn9MAZNbkt59groldMl/fxg=;
-	b=JQlmIfMT8DtJPkMt5S5CPfmbV5tfDAKoxUafXjnsvd+7LWOKCLa3/8MxW7pfxqa0Dh4d
-	 48dfRqZh8k7Ysi/rL38V8C39fSl5z3sFJ8ME1Hic6m2BrjqeqKPDQOSuRRfKJHLVcfGFS
-	 gkiohFNWbZUlvCLFMBiTKF5OEMrJTQ032wcaKQoLoHu51DyfQ1X5Tv0p2aW++zbDrG5pV
-	 0hVXFk0l9LqRPSDYmDjtEYdS2Z/IhcxKAsuZ+fK1mifDJR2A/7mi90dtdzA2lUVvG3Pmp
-	 dFo+RvQfcwWbNvXOljO6Nh4URFpuT4WOUmPUlMFRL4nQ1UCAHyvDGW9ISSBNNsd105A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qFv44MPe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.4
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010004.outbound.protection.outlook.com [52.101.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796667543;
+	b=azXz4kmqlWAM2jtMv+QIZSGUNeApkebKdcp9xDZ7wSHV27wNiP5lreXYFKPFTT06RMIx
+	 a0Ulx4Sa6pCuL61hxqLRcjgwf+5i3wNOK4G+rEi5FpYYmW9y8+EqFqo7kaJtCnGi8dhAW
+	 vbXOKG5maTayf0hNMw0PB4aTJGm2BHBuUcOsmB3Eoo7R/l5Rfp+pF1nchZcTPvOjJTyC0
+	 btYqMs5oPeD7i49+Ht875K36jZvCd0efxL3ujKnpskh3pMxsQLyHdGqH0VGpsAYBbAXmw
+	 y6Ma3oAAiYqNCEQtdbkq1HAV1w/mlV020F4XDbZvO7iFJgKL83Hm3Ix4BEv8EvpGT3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667543;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jIv259afGAO0YKgrx+usxudskotihCTYgJDmhcU67es=;
+	b=V3wP1SEH06Di2GOOCMZ/i34WoZv26+Zttvv3yQV4pjL0bn2RyhvUQrkPzlZcHws4kWN3
+	 wcBuNF/VPQzomwvH1B0427daIJCEOWNFvlQ0y92GT7fbEMYb37hrm26yNSwe9keRo7Mc1
+	 g2/eT2pNdD0MqcmxWbtiAp5vDqreAr7rshR9x1eHhiz+jS6uDJK0H246N//9gZ7qAEy4o
+	 jGfMDxD/2RuVCNpzmfMxeBEFQisJPwnYeeqZEWpHIYO0Ye+tyVtORafln4+ewnXCG0QiG
+	 qxlT8QtbUKvjHsaW0RiKgOXh/j1TkOea9X4ikdc9aTZB0a8bkC4gSMY9+5j/Fyg0SuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k6SS1xzF;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF80606A6B9;
-	Mon,  7 Dec 2026 18:18:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF80606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68371606A68E;
+	Mon,  7 Dec 2026 18:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68371606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qFv44MPe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V191LSCet/0KkABnSzmeSA2QNQJfZIJUlFD/mUoqPEEITsnZyx25sVEHaWFFOAN/xOCdZiKpBklw7tx5jQ2PtqNsiUjpgdNKjx6QDKC6BehZadi3zIgxGFrTvmelZYR51Ltsw7js0TS19g33hKrK+b8MlIjCpv/wFNImMSPwphgm7JYgexXwR4URhi+DynBC7W+scyBthM9gkIO+Ag+Bz/3iTZfUZEXTEotZCIHkF8EhGuJJY7J8a3o++0tbsDPNK4HZgXRRHsHNYRRUBwH65n0XQd3oODXAQaP2YFEpl1e1sD70AfTo+0pXK98ByQen77jmjGwHIEuza4P3WrZXvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kluli6mCaNSpFYEa148aKn9MAZNbkt59groldMl/fxg=;
- b=j6/fIK/JZZDpXT1n75YW4zl3Jh66kZqeEBFIqQF55HGP+ohLhfLq/ukEpDjY8Fkyi/ekCk2O2WeN4d0LBJLIODlAqEdIwCrE7nR9g23lumfTBP+twviZEetL71SKem6nofVM0ZZteenmwk/18csOI0pH2aBcwmmbxL7VYrG67E7TpXZqr27QnED39lIv0Fnv1AZeVxNp+dYfb+8oVokq+ljfoKWefIs385fOMdBRADZJpfMQMeCb4Y5Z724qzE/MciNe0iEB8aaaEo/oK64k9ore5iIpLK57WPN385THb4bqIu7moblvD+hWcc/9x2roKxiy9NjfJsmG/8/lqyAFFw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kluli6mCaNSpFYEa148aKn9MAZNbkt59groldMl/fxg=;
- b=qFv44MPeF40AIpxJX3FGRwJ8U1SMjMCG3n8kO0Ll0gL+rk6OK35Dn6YFvc6FfceNVrYSjYeWu0cGsaFKjJb4+32/58yvRfY7y8W27IFNlL+mOt/h5Y4xhBMDeo9rNjXkMwIXXuHZ1IvzWvukR5DqR8alaDeK1qq+ar8E8lktt8s=
-Received: from CH0PR03CA0290.namprd03.prod.outlook.com (2603:10b6:610:e6::25)
- by DS3PR12MB637004.namprd12.prod.outlook.com (2603:10b6:8:43f::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 7 Dec
- 2026 18:18:22 +0000
-Received: from BN3PEPF0000B36F.namprd21.prod.outlook.com
- (2603:10b6:610:e6:cafe::1d) by CH0PR03CA0290.outlook.office365.com
- (2603:10b6:610:e6::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 18:18:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN3PEPF0000B36F.mail.protection.outlook.com (10.167.243.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Mon, 7 Dec 2026 18:18:21 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:18:20 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:18:19 -0600
-Received: from xhdsneeli40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 12:18:14 -0600
-From: Srinivas Neeli <srinivas.neeli@amd.com>
-Date: Mon, 7 Dec 2026 23:47:38 +0530
-Subject: [RFC PATCH net-next 4/4] net: xilinx: tsn: add TSS stream
- configuration handling
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k6SS1xzF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796667540; x=1828203540;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=jIv259afGAO0YKgrx+usxudskotihCTYgJDmhcU67es=;
+  b=k6SS1xzF//TMMOlVJ49WvJPh8YI8aS0fBwbqdX9nXK2vK02A8K+geMG7
+   qMr2RpTr71DqYvg+1Ros0EhI+ofig7xIR4Pcu9N8rri22j20YJ2/arWAn
+   nyvl12Am6FEQ19Sscl5pms4HTbNfMfnyHbKrg5oUcuO0tiIqJiuML4C+a
+   rfU2//BHNktx4bkki26pJEXPaxcMrxVUwWxFMRs3c4wY+ACO5Q5arG6pL
+   CoJl3Ivxk1EAePPBmoh86wV1LLdcqvOmM2TeKPEXP5EqYkLSKypdmOWi/
+   riM0Sgf8szZDd7NQ24wryTR2a00IYaj+Xh34yimFgLtQ0lK2qjJfO5GxQ
+   A==;
+X-CSE-ConnectionGUID: fVoLcnYWQG+OaK2nf9L1uw==
+X-CSE-MsgGUID: HfsennCeTk+JQoG3YnZQuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5491898"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5491898"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:18:59 -0800
+X-CSE-ConnectionGUID: oY6PQnMQQueC+yZcf+CRNw==
+X-CSE-MsgGUID: +zKPzjnUQC+kee9/SYKy/w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16759485"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa013.fm.intel.com with ESMTP; 07 Dec 2026 10:18:55 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id C659298; Mon, 07 Dec 2026 19:18:53 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Ajay Neeli <ajay.neeli@amd.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Josua Mayer <josua@solid-run.com>,
+	Enrico Zanda <e.zanda1@gmail.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	linux-i2c@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	imx@lists.linux.dev,
+	openbmc@lists.ozlabs.org,
+	linux-omap@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Cc: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Richard <thomas.richard@bootlin.com>,
+	Jochen Friedrich <jochen@scram.de>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Nirujogi Pratap <pratap.nirujogi@amd.com>,
+	Bin Du <bin.du@amd.com>,
+	Paul Cercueil <paul@crapouillou.net>,
+	Stefan Roese <sr@denx.de>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Peter Korsgaard <peter@korsgaard.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Vignesh R <vigneshr@ti.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in the drivers
+Date: Mon,  7 Dec 2026 18:46:35 +0100
+Message-ID: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,652 +143,942 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-4-a984b1f35bbf@amd.com>
-References: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
-In-Reply-To: <20261207-tss_hwonly_vlan_prio_rfc_child-v1-0-a984b1f35bbf@amd.com>
-To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Jamal Hadi Salim
-	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Nagadheeraj Rottela
-	<nagadheeraj.rottela@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "Rob
- Herring" <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>,
-	<neelisrinivas18@gmail.com>
-CC: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	Srinivas Neeli <srinivas.neeli@amd.com>, <git@amd.com>
-X-Mailer: b4 0.16.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF0000B36F:EE_|DS3PR12MB637004:EE_
-X-MS-Office365-Filtering-Correlation-Id: 636ec6f3-fae4-4bf4-751d-08df548e7a18
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|376014|82310400026|7416014|22082099003|18002099003|921020|56012099006|261026140227099003|261022115727099003|261026121527099003|261102123227099003|261026130827099003|261022075727099003|261021135927099003|261021123027099003|261022105027099003|261021130227099003|261021121427099003|261026135527099003|261021133027099003|261022113327099003|261028144727099003|10067099003|261009221227099003|261009223327099003|261009221727099003|261009220027099003|11063799006|6133799003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	5xEbtH2woLxCyYsIberaWG9pUfpykH+ttyQ/mGsgX2nBD5IYi1LYT7ja75jXFsf/muGXYcHeR/qUrRd5e01U5uW6FfRxhy4E9lsT8/w5dm+MVid5/gk31GKy3YJO+mHv/trh9vO8eIdkbyJ3m/Sd0tDrrhnbKIz/avkHG0+2Z3iVLJ8y/w29ZRCVo+nEcfQ6SM9FAEDzGw4AT8I2t8yc8Jt3Cs5tqUFyXpV3m/ZUIKk/wBfhek/B8ZNnJWpJvJY8UXxYaCD6YAqp5I1jA6Y+yIlQ1e/HTia33mPuaEN9tpzyhgkYT/Naf97z3Fr5maFgPBL9eEja6kh973QmVuXqTGUe1RpYQgWS9jqHl3Sm5VptP1NZPcZieXiQrF+NA2Bh+9gPZ6V01158ZGLkP/Te6sJAyfqRYAknrIVeMQqLZ4ZanKCZRK3Jcil55duPJQV8DKUVt0h6kx8H446qz2b16bpgzOJ/IgYl5U555OnKsYCGEPhXgkqB5HuGdE3R+5YeX/GiQq8OLRn0n2Ewgo7cy0uuKxKR5HHNKGhNnT2tdJgP9NC3Y+CwAqM4htnFJG1Tb7de7M2sl8aIe/E+cayXfmKuFH77zfG+IbrRDwZobbB2FrnYvZ4NLRIGHXAqRSdpvPVw44cCaWlZDhogon7YMqf6HbdBYNqnfI4EVhVkp1K7eBSshYUwjN7P7J6Z8GZwpV6oFRklOeT0pMESsdIObAuGe9iJ9RbGGH4mAjeewyECXlR2A4G4azRJrQTAC83C
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(82310400026)(7416014)(22082099003)(18002099003)(921020)(56012099006)(261026140227099003)(261022115727099003)(261026121527099003)(261102123227099003)(261026130827099003)(261022075727099003)(261021135927099003)(261021123027099003)(261022105027099003)(261021130227099003)(261021121427099003)(261026135527099003)(261021133027099003)(261022113327099003)(261028144727099003)(10067099003)(261009221227099003)(261009223327099003)(261009221727099003)(261009220027099003)(11063799006)(6133799003)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	4gWtrv8dhQ7EV74XS90UqL5FT5Zf0O/n/MwJ5GTagoOAAjcyMD0b6zyQY3hpvmdQWO2Pza7xfPbdafDceq5eqCR6eyHy3tO6ddcfEHrnzKkaccOx2s1QFdKHrwM7SQ1A9Nsjnf8/aNNeDPysUJHQB45olBeYplpLnBvFyWQ2gmV8dI3ra3vn2xcuXFVJtQl7vunnU6rNX5YzYgvmP6ZGeeZC37JAltfUNT1RpHaMQBwxlYjrZrzwXSq/iNnAdHTgZZ5ZiW2IwaKg0z26+qH++E96ka9MqZH715GdNcTQikVi5mOOUaX2K+Z/YT0Xg+K9LGLqFwlQ9XWhzdvXyGvBa0DM6mV+qJNdSm9e9X+vBIJZBwoovhzeumVFekqyKPR9NrT+Y9r3UK8mvBLVsMRoIMnWTp1u6e9oCOHnUmEDICTlz0t5+sCWELnglPJvbVHu
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:18:21.9988
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 636ec6f3-fae4-4bf4-751d-08df548e7a18
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF0000B36F.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR12MB637004
+Content-Transfer-Encoding: 8bit
 
-Add endpoint TC callbacks that translate recurring per-stream scheduling
-requests into TADMA stream configuration.
+The drivers may use predefined constants where it is appropriate.
+Some of them are already using these under slightly different names.
+We will convert them later to use newly introduced defines.
 
-Advertise NETIF_F_HW_TC as a fixed enabled capability when a TADMA engine
-is present.
+While at it, replace the kernel.h with units.h.
 
-Register an unshared clsact egress block and dispatch chain-zero flower
-replace and destroy requests. TSS streams are hardware only, so require
-skip_sw. Accept exact destination-MAC, 802.1Q VLAN-ID and VLAN priority
-matches with a single TSS action. The destination MAC and VLAN ID
-identify the stream. The VLAN priority selects its traffic class: endpoint
-TX queue N feeds priority queue N, so the priority selects the TX queue
-and, through it, the TADMA output. Reject priorities whose queue is not
-backed by TADMA. Extract the TimeAwareOffset, MaxFramesPerInterval and
-Interval parameters from the TSS entry.
-
-Validate the 1-4 frame limit, 8 ns timing alignment and available
-stream/fetch-entry capacity. Use classifier cookies and priorities to
-resolve stream ownership, preserve stable stream IDs on replacement and
-locate streams for deletion. Flower keeps keys unique per priority, so a
-filter with the same priority and VLAN priority can only replace the
-current owner. Reject any other claim on a scheduled stream identity.
-Require a common interval and distinct offsets across configured streams.
-
-Prepare stream updates in a temporary configuration table, then encode
-the proposed schedule as SFM entries in software memory.
-Order fetch entries by offset without renumbering stream IDs, convert
-the offset to 8 ns ticks and encode the frame count as count minus one.
-Keep the interval as metadata for the external PTP-synchronized Qbv
-cycle. TADMA has no cycle-period register.
-
-This patch implements the configuration path only. Hardware activation
-remains a placeholder that returns -EOPNOTSUPP with an extack message.
-
-Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c    |  41 +++
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.c | 360 +++++++++++++++++++++
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.h |  41 +++
- 3 files changed, 442 insertions(+)
+ drivers/i2c/busses/i2c-altera.c            |  4 ++--
+ drivers/i2c/busses/i2c-at91-master.c       |  5 +++--
+ drivers/i2c/busses/i2c-axxia.c             |  4 ++--
+ drivers/i2c/busses/i2c-cadence.c           |  5 +++--
+ drivers/i2c/busses/i2c-cgbc.c              | 21 ++++++++++----------
+ drivers/i2c/busses/i2c-cpm.c               |  4 ++--
+ drivers/i2c/busses/i2c-davinci.c           | 12 +++++------
+ drivers/i2c/busses/i2c-designware-amdisp.c |  5 +++--
+ drivers/i2c/busses/i2c-designware-pcidrv.c |  8 ++++----
+ drivers/i2c/busses/i2c-eg20t.c             |  6 +++---
+ drivers/i2c/busses/i2c-img-scb.c           | 14 ++++++-------
+ drivers/i2c/busses/i2c-jz4780.c            |  4 ++--
+ drivers/i2c/busses/i2c-mt7621.c            |  3 ++-
+ drivers/i2c/busses/i2c-mxs.c               | 23 +++++++++++-----------
+ drivers/i2c/busses/i2c-npcm7xx.c           |  6 +++---
+ drivers/i2c/busses/i2c-ocores.c            | 14 ++++++-------
+ drivers/i2c/busses/i2c-omap.c              |  3 ++-
+ drivers/i2c/busses/i2c-rk3x.c              | 18 ++++++++---------
+ drivers/i2c/busses/i2c-s3c2410.c           |  6 +++---
+ drivers/i2c/busses/i2c-sh7760.c            |  5 +++--
+ drivers/i2c/busses/i2c-sh_mobile.c         |  6 +++---
+ drivers/i2c/busses/i2c-stm32f4.c           |  6 +++---
+ drivers/i2c/busses/i2c-synquacer.c         | 13 ++++++------
+ drivers/i2c/busses/i2c-xiic.c              |  4 ++--
+ 24 files changed, 102 insertions(+), 97 deletions(-)
 
-diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-index 7d131c6de240..e712563fb7dc 100644
---- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-+++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-@@ -30,7 +30,9 @@
+diff --git a/drivers/i2c/busses/i2c-altera.c b/drivers/i2c/busses/i2c-altera.c
+index 0174805ff822..8733a57fe1b9 100644
+--- a/drivers/i2c/busses/i2c-altera.c
++++ b/drivers/i2c/busses/i2c-altera.c
+@@ -12,8 +12,8 @@
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/platform_device.h>
++#include <linux/units.h>
  
- #include <net/dsa.h>
- #include <net/dst_metadata.h>
-+#include <net/flow_offload.h>
- #include <net/netdev_queues.h>
-+#include <net/pkt_cls.h>
+ #define ALTR_I2C_TFR_CMD	0x00	/* Transfer Command register */
+ #define     ALTR_I2C_TFR_CMD_STA	BIT(9)	/* send START before byte */
+@@ -137,7 +137,7 @@ static inline void altr_i2c_stop(struct altr_i2c_dev *idev)
+ static void altr_i2c_init(struct altr_i2c_dev *idev)
+ {
+ 	u32 divisor = clk_get_rate(idev->i2c_clk) / idev->bus_clk_rate;
+-	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / 1000000;
++	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / HZ_PER_MHZ;
+ 	u32 tmp = (ALTR_I2C_THRESHOLD << ALTR_I2C_CTRL_RXT_SHFT) |
+ 		  (ALTR_I2C_THRESHOLD << ALTR_I2C_CTRL_TCT_SHFT);
+ 	u32 t_high, t_low;
+diff --git a/drivers/i2c/busses/i2c-at91-master.c b/drivers/i2c/busses/i2c-at91-master.c
+index 24f45a1d00c1..c5480f7356ee 100644
+--- a/drivers/i2c/busses/i2c-at91-master.c
++++ b/drivers/i2c/busses/i2c-at91-master.c
+@@ -27,6 +27,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/string_choices.h>
++#include <linux/units.h>
  
- #include "xilinx_tsn.h"
- #include "xilinx_tsn_tadma.h"
-@@ -552,11 +554,47 @@ static u16 ep_select_queue(struct net_device *ndev, struct sk_buff *skb,
- 	return ep->mcdma_txq[queue % ep->num_mcdma_tx];
+ #include "i2c-at91.h"
+ 
+@@ -93,7 +94,7 @@ static void at91_calc_twi_clock(struct at91_twi_dev *dev)
+ 		 * hold.
+ 		 */
+ 		hold = DIV_ROUND_UP(t->sda_hold_ns
+-				    * (clk_get_rate(dev->clk) / 1000), 1000000);
++				    * (clk_get_rate(dev->clk) / HZ_PER_KHZ), 1000000);
+ 		hold -= 3;
+ 		if (hold < 0)
+ 			hold = 0;
+@@ -111,7 +112,7 @@ static void at91_calc_twi_clock(struct at91_twi_dev *dev)
+ 		 * peripheral clocks
+ 		 */
+ 		filter_width = DIV_ROUND_UP(t->digital_filter_width_ns
+-				* (clk_get_rate(dev->clk) / 1000), 1000000);
++					    * (clk_get_rate(dev->clk) / HZ_PER_KHZ), 1000000);
+ 		if (filter_width > AT91_TWI_FILTR_THRES_MAX) {
+ 			dev_warn(dev->dev,
+ 				"Filter threshold set to its maximum value (%d instead of %d)\n",
+diff --git a/drivers/i2c/busses/i2c-axxia.c b/drivers/i2c/busses/i2c-axxia.c
+index d1744c0ae7bb..d29a8ee0bd4e 100644
+--- a/drivers/i2c/busses/i2c-axxia.c
++++ b/drivers/i2c/busses/i2c-axxia.c
+@@ -16,8 +16,8 @@
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/platform_device.h>
++#include <linux/units.h>
+ 
+ #define SCL_WAIT_TIMEOUT_NS 25000000
+ #define I2C_XFER_TIMEOUT    (msecs_to_jiffies(250))
+@@ -178,7 +178,7 @@ static u32 ns_to_clk(u64 ns, u32 clk_mhz)
+ static int axxia_i2c_init(struct axxia_i2c_dev *idev)
+ {
+ 	u32 divisor = clk_get_rate(idev->i2c_clk) / idev->bus_clk_rate;
+-	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / 1000000;
++	u32 clk_mhz = clk_get_rate(idev->i2c_clk) / HZ_PER_MHZ;
+ 	u32 t_setup;
+ 	u32 t_high, t_low;
+ 	u32 tmo_clk;
+diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
+index 0c6887da47d1..401618b02412 100644
+--- a/drivers/i2c/busses/i2c-cadence.c
++++ b/drivers/i2c/busses/i2c-cadence.c
+@@ -17,6 +17,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/reset.h>
++#include <linux/units.h>
+ 
+ /* Register offsets for the I2C device. */
+ #define CDNS_I2C_CR_OFFSET		0x00 /* Control Register, RW */
+@@ -1601,8 +1602,8 @@ static int cdns_i2c_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		goto err_clk_notifier_unregister;
+ 
+-	dev_info(&pdev->dev, "%u kHz mmio %08lx irq %d\n",
+-		 id->i2c_clk / 1000, (unsigned long)r_mem->start, irq);
++	dev_info(&pdev->dev, "%lu kHz %pR irq %d\n",
++		 id->i2c_clk / HZ_PER_KHZ, r_mem, irq);
+ 
+ 	return 0;
+ 
+diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
+index 164be9b99eb3..5f599637275d 100644
+--- a/drivers/i2c/busses/i2c-cgbc.c
++++ b/drivers/i2c/busses/i2c-cgbc.c
+@@ -11,6 +11,7 @@
+ #include <linux/mfd/cgbc.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
++#include <linux/units.h>
+ 
+ #define CGBC_I2C_PRIMARY_BUS_ID	0
+ #define CGBC_I2C_PM_BUS_ID	4
+@@ -35,8 +36,8 @@
+  * 1kHz is not functional (minimal working freq is 50kHz).
+  * So use these values as limits.
+  */
+-#define CGBC_I2C_FREQ_MIN_HZ	50000	/* 50 kHz */
+-#define CGBC_I2C_FREQ_MAX_HZ	1000000 /* 1 MHz */
++#define CGBC_I2C_FREQ_MIN_HZ	(50 * HZ_PER_KHZ)	/* 50 kHz */
++#define CGBC_I2C_FREQ_MAX_HZ	(1 * HZ_PER_MHZ)	/* 1 MHz */
+ 
+ #define CGBC_I2C_FREQ_UNIT_1KHZ		0x40
+ #define CGBC_I2C_FREQ_UNIT_10KHZ	0x80
+@@ -90,12 +91,12 @@ static u8 cgbc_i2c_freq_to_reg(unsigned int bus_frequency)
+ {
+ 	u8 reg;
+ 
+-	if (bus_frequency <= 10000)
+-		reg = CGBC_I2C_FREQ_UNIT_1KHZ | (bus_frequency / 1000);
+-	else if (bus_frequency <= 100000)
+-		reg = CGBC_I2C_FREQ_UNIT_10KHZ | (bus_frequency / 10000);
++	if (bus_frequency <= (10 * HZ_PER_KHZ))
++		reg = CGBC_I2C_FREQ_UNIT_1KHZ | (bus_frequency / (1 * HZ_PER_KHZ));
++	else if (bus_frequency <= (100 * HZ_PER_KHZ))
++		reg = CGBC_I2C_FREQ_UNIT_10KHZ | (bus_frequency / (10 * HZ_PER_KHZ));
+ 	else
+-		reg = CGBC_I2C_FREQ_UNIT_100KHZ | (bus_frequency / 100000);
++		reg = CGBC_I2C_FREQ_UNIT_100KHZ | (bus_frequency / (100 * HZ_PER_KHZ));
+ 
+ 	return reg;
+ }
+@@ -106,11 +107,11 @@ static unsigned int cgbc_i2c_reg_to_freq(u8 reg)
+ 	u8 unit = reg & CGBC_I2C_FREQ_UNIT_MASK;
+ 
+ 	if (unit == CGBC_I2C_FREQ_UNIT_100KHZ)
+-		return freq * 100000;
++		return freq * 100 * HZ_PER_KHZ;
+ 	else if (unit == CGBC_I2C_FREQ_UNIT_10KHZ)
+-		return freq * 10000;
++		return freq * 10 * HZ_PER_KHZ;
+ 	else
+-		return freq * 1000;
++		return freq * 1 * HZ_PER_KHZ;
  }
  
-+static LIST_HEAD(ep_tc_block_cb_list);
+ static int cgbc_i2c_get_status(struct i2c_adapter *adap)
+diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
+index 2cb6a233d313..21037dcc694d 100644
+--- a/drivers/i2c/busses/i2c-cpm.c
++++ b/drivers/i2c/busses/i2c-cpm.c
+@@ -16,7 +16,6 @@
+  * (C) 2007,2008 Jochen Friedrich <jochen@scram.de>
+  */
+ 
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/delay.h>
+ #include <linux/slab.h>
+@@ -30,6 +29,7 @@
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/platform_device.h>
++#include <linux/units.h>
+ #include <sysdev/fsl_soc.h>
+ #include <asm/cpm.h>
+ 
+@@ -504,7 +504,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	if (data && len == 4)
+ 		cpm->freq = *data;
+ 	else
+-		cpm->freq = 60000; /* use 60kHz i2c clock by default */
++		cpm->freq = 60 * HZ_PER_KHZ; /* use 60kHz i2c clock by default */
+ 
+ 	/*
+ 	 * Allocate space for CPM_MAXBD transmit and receive buffer
+diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
+index 34f5f99dfd62..3eebe5e52f42 100644
+--- a/drivers/i2c/busses/i2c-davinci.c
++++ b/drivers/i2c/busses/i2c-davinci.c
+@@ -21,13 +21,13 @@
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
++#include <linux/units.h>
+ 
+ /* ----- global defines ----------------------------------------------- */
+ 
+@@ -199,17 +199,17 @@ static void i2c_davinci_calc_clk_dividers(struct davinci_i2c_dev *dev)
+ 	 * bigger is the margin, providing more reliable communication.
+ 	 * So we better target for 12MHz.
+ 	 */
+-	psc = (input_clock / 12000000) - 1;
+-	if ((input_clock / (psc + 1)) > 12000000)
++	psc = (input_clock / (12 * HZ_PER_MHZ)) - 1;
++	if ((input_clock / (psc + 1)) > (12 * HZ_PER_MHZ))
+ 		psc++;	/* better to run under spec than over */
+ 	d = (psc >= 2) ? 5 : 7 - psc;
+ 
+ 	if (device_is_compatible(dev->dev, "ti,keystone-i2c"))
+ 		d = 6;
+ 
+-	clk = ((input_clock / (psc + 1)) / (dev->bus_freq * 1000));
++	clk = ((input_clock / (psc + 1)) / (dev->bus_freq * HZ_PER_KHZ));
+ 	/* Avoid driving the bus too fast because of rounding errors above */
+-	if (input_clock / (psc + 1) / clk > dev->bus_freq * 1000)
++	if (input_clock / (psc + 1) / clk > dev->bus_freq * HZ_PER_KHZ)
+ 		clk++;
+ 	/*
+ 	 * According to I2C-BUS Spec 2.1, in FAST-MODE LOW period should be at
+@@ -760,7 +760,7 @@ static int davinci_i2c_probe(struct platform_device *pdev)
+ 	if (r)
+ 		prop = I2C_MAX_STANDARD_MODE_FREQ;
+ 
+-	dev->bus_freq = prop / 1000;
++	dev->bus_freq = prop / HZ_PER_KHZ;
+ 
+ 	dev->has_pfunc = device_property_present(&pdev->dev, "ti,has-pfunc");
+ 
+diff --git a/drivers/i2c/busses/i2c-designware-amdisp.c b/drivers/i2c/busses/i2c-designware-amdisp.c
+index 401e8087867c..dcc7dab04c3b 100644
+--- a/drivers/i2c/busses/i2c-designware-amdisp.c
++++ b/drivers/i2c/busses/i2c-designware-amdisp.c
+@@ -9,12 +9,13 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
++#include <linux/units.h>
 +
-+static int ep_setup_tc_block_cb(enum tc_setup_type type, void *type_data,
-+				void *cb_priv)
-+{
-+	struct xlnx_tsn_ep *ep = cb_priv;
-+	struct flow_cls_offload *f = type_data;
-+
-+	if (type != TC_SETUP_CLSFLOWER)
-+		return -EOPNOTSUPP;
-+	if (f->command != FLOW_CLS_DESTROY && !tc_can_offload(ep->ndev))
-+		return -EOPNOTSUPP;
-+	return xlnx_tsn_tadma_setup_clsflower(ep->tadma, f);
-+}
-+
-+static int ep_setup_tc(struct net_device *ndev, enum tc_setup_type type,
-+		       void *type_data)
-+{
-+	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
-+	struct flow_block_offload *f = type_data;
-+
-+	if (type != TC_SETUP_BLOCK || !ep->tadma)
-+		return -EOPNOTSUPP;
-+	if (f->binder_type != FLOW_BLOCK_BINDER_TYPE_CLSACT_EGRESS) {
-+		NL_SET_ERR_MSG_MOD(f->extack, "TADMA supports only clsact egress blocks");
-+		return -EOPNOTSUPP;
-+	}
-+	if (f->command == FLOW_BLOCK_BIND && f->block_shared) {
-+		NL_SET_ERR_MSG_MOD(f->extack, "TADMA does not support shared blocks");
-+		return -EOPNOTSUPP;
-+	}
-+	return flow_block_cb_setup_simple(f, &ep_tc_block_cb_list,
-+					  ep_setup_tc_block_cb, ep, ep, false);
-+}
-+
- static const struct net_device_ops ep_netdev_ops = {
- 	.ndo_open		= ep_open,
- 	.ndo_stop		= ep_stop,
- 	.ndo_start_xmit		= ep_start_xmit,
- 	.ndo_select_queue	= ep_select_queue,
-+	.ndo_setup_tc		= ep_setup_tc,
- 	.ndo_validate_addr	= eth_validate_addr,
- 	.ndo_set_mac_address	= eth_mac_addr,
- };
-@@ -1167,6 +1205,9 @@ static int xlnx_tsn_ep_probe(struct platform_device *pdev)
+ #include <linux/soc/amd/isp4_misc.h>
+ 
+ #include "i2c-designware-core.h"
+ 
+ #define DRV_NAME		"amd_isp_i2c_designware"
+-#define AMD_ISP_I2C_INPUT_CLK	100 /* Mhz */
+ 
+ static void amd_isp_dw_i2c_plat_pm_cleanup(struct dw_i2c_dev *i2c_dev)
+ {
+@@ -23,7 +24,7 @@ static void amd_isp_dw_i2c_plat_pm_cleanup(struct dw_i2c_dev *i2c_dev)
+ 
+ static inline u32 amd_isp_dw_i2c_get_clk_rate(struct dw_i2c_dev *i2c_dev)
+ {
+-	return AMD_ISP_I2C_INPUT_CLK * 1000;
++	return 100 * KHZ_PER_MHZ;
+ }
+ 
+ static int amd_isp_dw_i2c_plat_probe(struct platform_device *pdev)
+diff --git a/drivers/i2c/busses/i2c-designware-pcidrv.c b/drivers/i2c/busses/i2c-designware-pcidrv.c
+index ce9b5afad95d..d941c0db7e15 100644
+--- a/drivers/i2c/busses/i2c-designware-pcidrv.c
++++ b/drivers/i2c/busses/i2c-designware-pcidrv.c
+@@ -15,7 +15,6 @@
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/pm.h>
+@@ -23,6 +22,7 @@
+ #include <linux/power_supply.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
++#include <linux/units.h>
+ 
+ #include "i2c-designware-core.h"
+ #include "i2c-ccgx-ucsi.h"
+@@ -97,7 +97,7 @@ static struct dw_scl_sda_cfg navi_amd_config = {
+ 
+ static u32 mfld_get_clk_rate_khz(struct dw_i2c_dev *dev)
+ {
+-	return 25000;
++	return 25 * KHZ_PER_MHZ;
+ }
+ 
+ static int mfld_setup(struct pci_dev *pdev, struct dw_pci_controller *c)
+@@ -142,12 +142,12 @@ static int mrfld_setup(struct pci_dev *pdev, struct dw_pci_controller *c)
+ 
+ static u32 ehl_get_clk_rate_khz(struct dw_i2c_dev *dev)
+ {
+-	return 100000;
++	return 100 * KHZ_PER_MHZ;
+ }
+ 
+ static u32 navi_amd_get_clk_rate_khz(struct dw_i2c_dev *dev)
+ {
+-	return 100000;
++	return 100 * KHZ_PER_MHZ;
+ }
+ 
+ static int navi_amd_setup(struct pci_dev *pdev, struct dw_pci_controller *c)
+diff --git a/drivers/i2c/busses/i2c-eg20t.c b/drivers/i2c/busses/i2c-eg20t.c
+index 8c67ab4f2aad..9e14ee99685f 100644
+--- a/drivers/i2c/busses/i2c-eg20t.c
++++ b/drivers/i2c/busses/i2c-eg20t.c
+@@ -4,7 +4,6 @@
+  */
+ 
+ #include <linux/module.h>
+-#include <linux/kernel.h>
+ #include <linux/delay.h>
+ #include <linux/errno.h>
+ #include <linux/i2c.h>
+@@ -17,10 +16,11 @@
+ #include <linux/mutex.h>
+ #include <linux/ktime.h>
+ #include <linux/slab.h>
++#include <linux/units.h>
+ 
+ #define PCH_EVENT_SET	0	/* I2C Interrupt Event Set Status */
+ #define PCH_EVENT_NONE	1	/* I2C Interrupt Event Clear Status */
+-#define PCH_MAX_CLK		100000	/* Maximum Clock speed in MHz */
++#define PCH_MAX_CLK	(100 * KHZ_PER_MHZ)	/* Maximum Clock speed in kHz */
+ #define PCH_BUFFER_MODE_ENABLE	0x0002	/* flag for Buffer mode enable */
+ #define PCH_EEPROM_SW_RST_MODE_ENABLE	0x0008	/* EEPROM SW RST enable flag */
+ 
+@@ -159,7 +159,7 @@ struct adapter_info {
+ 
+ 
+ static int pch_i2c_speed = 100; /* I2C bus speed in Kbps */
+-static int pch_clk = 50000;	/* specifies I2C clock speed in KHz */
++static int pch_clk = 50 * KHZ_PER_MHZ;	/* specifies I2C clock speed in KHz */
+ static wait_queue_head_t pch_event;
+ static DEFINE_MUTEX(pch_mutex);
+ 
+diff --git a/drivers/i2c/busses/i2c-img-scb.c b/drivers/i2c/busses/i2c-img-scb.c
+index 9d2ee449a40b..7b2a8800757f 100644
+--- a/drivers/i2c/busses/i2c-img-scb.c
++++ b/drivers/i2c/busses/i2c-img-scb.c
+@@ -75,13 +75,13 @@
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/slab.h>
+ #include <linux/timer.h>
++#include <linux/units.h>
+ 
+ /* Register offsets */
+ 
+@@ -1188,8 +1188,8 @@ static int img_i2c_init(struct img_i2c *i2c)
+ 		i2c->bitrate = timing.max_bitrate;
+ 	}
+ 
+-	bitrate_khz = i2c->bitrate / 1000;
+-	clk_khz = clk_get_rate(i2c->scb_clk) / 1000;
++	bitrate_khz = i2c->bitrate / HZ_PER_KHZ;
++	clk_khz = clk_get_rate(i2c->scb_clk) / HZ_PER_KHZ;
+ 
+ 	/* Find the prescale that would give us that inc (approx delay = 0) */
+ 	prescale = SCB_OPT_INC * clk_khz / (256 * 16 * bitrate_khz);
+@@ -1207,16 +1207,16 @@ static int img_i2c_init(struct img_i2c *i2c)
+ 	 * If it's between the 20-40 MHz range, there's no need to divide
+ 	 * the clock to get a filter.
+ 	 */
+-	if (clk_khz < 20000) {
++	if (clk_khz < (20 * KHZ_PER_MHZ)) {
+ 		filt = SCB_FILT_DISABLE;
+-	} else if (clk_khz < 40000) {
++	} else if (clk_khz < (40 * KHZ_PER_MHZ)) {
+ 		filt = SCB_FILT_BYPASS;
+ 	} else {
+ 		/* Calculate filter clock */
+-		filt = (64000 / ((clk_khz / 1000) * SCB_FILT_GLITCH));
++		filt = (64000 / ((clk_khz / KHZ_PER_MHZ) * SCB_FILT_GLITCH));
+ 
+ 		/* Scale up if needed */
+-		if (64000 % ((clk_khz / 1000) * SCB_FILT_GLITCH))
++		if (64000 % ((clk_khz / KHZ_PER_MHZ) * SCB_FILT_GLITCH))
+ 			inc++;
+ 
+ 		if (filt > SCB_FILT_INC_MASK)
+diff --git a/drivers/i2c/busses/i2c-jz4780.c b/drivers/i2c/busses/i2c-jz4780.c
+index f771c6025b4b..ab33487a9cfc 100644
+--- a/drivers/i2c/busses/i2c-jz4780.c
++++ b/drivers/i2c/busses/i2c-jz4780.c
+@@ -16,13 +16,13 @@
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/time.h>
++#include <linux/units.h>
+ 
+ #define JZ4780_I2C_CTRL		0x00
+ #define JZ4780_I2C_TAR		0x04
+@@ -806,7 +806,7 @@ static int jz4780_i2c_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	i2c->speed = clk_freq / 1000;
++	i2c->speed = clk_freq / HZ_PER_KHZ;
+ 	if (i2c->speed == 0) {
+ 		ret = -EINVAL;
+ 		dev_err(&pdev->dev, "clock-frequency minimum is 1000\n");
+diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
+index e4fd2709fcbe..3a7d8a58c481 100644
+--- a/drivers/i2c/busses/i2c-mt7621.c
++++ b/drivers/i2c/busses/i2c-mt7621.c
+@@ -19,6 +19,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
++#include <linux/units.h>
+ 
+ #define REG_SM0CFG2_REG		0x28
+ #define REG_SM0CTL0_REG		0x40
+@@ -335,7 +336,7 @@ static int mtk_i2c_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	dev_info(&pdev->dev, "clock %u kHz\n", i2c->bus_freq / 1000);
++	dev_info(&pdev->dev, "clock %lu kHz\n", i2c->bus_freq / HZ_PER_KHZ);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
+index 12447e625d09..29528280d922 100644
+--- a/drivers/i2c/busses/i2c-mxs.c
++++ b/drivers/i2c/busses/i2c-mxs.c
+@@ -25,6 +25,7 @@
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
+ #include <linux/dma/mxs-dma.h>
++#include <linux/units.h>
+ 
+ #define DRIVER_NAME "mxs-i2c"
+ 
+@@ -705,7 +706,7 @@ static const struct i2c_adapter_quirks mxs_i2c_quirks = {
+ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
+ {
+ 	/* The I2C block clock runs at 24MHz */
+-	const uint32_t clk = 24000000;
++	const uint32_t clk = 24 * HZ_PER_MHZ;
+ 	uint32_t divider;
+ 	uint16_t high_count, low_count, rcv_count, xmit_count;
+ 	uint32_t bus_free, leadin;
+@@ -720,9 +721,9 @@ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
+ 		 */
+ 		divider = 25;
+ 		dev_warn(dev,
+-			"Speed too high (%u.%03u kHz), using %u.%03u kHz\n",
+-			speed / 1000, speed % 1000,
+-			clk / divider / 1000, clk / divider % 1000);
++			"Speed too high (%lu.%03lu kHz), using %lu.%03lu kHz\n",
++			speed / HZ_PER_KHZ, speed % HZ_PER_KHZ,
++			clk / divider / HZ_PER_KHZ, clk / divider % HZ_PER_KHZ);
+ 	} else if (divider > 1897) {
+ 		/*
+ 		 * limit the divider, so that max(low_count, high_count)
+@@ -730,9 +731,9 @@ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
+ 		 */
+ 		divider = 1897;
+ 		dev_warn(dev,
+-			"Speed too low (%u.%03u kHz), using %u.%03u kHz\n",
+-			speed / 1000, speed % 1000,
+-			clk / divider / 1000, clk / divider % 1000);
++			"Speed too low (%lu.%03lu kHz), using %lu.%03lu kHz\n",
++			speed / HZ_PER_KHZ, speed % HZ_PER_KHZ,
++			clk / divider / HZ_PER_KHZ, clk / divider % HZ_PER_KHZ);
+ 	}
+ 
+ 	/*
+@@ -753,14 +754,14 @@ static void mxs_i2c_derive_timing(struct mxs_i2c_dev *i2c, uint32_t speed)
+ 		/* fast mode */
+ 		low_count = DIV_ROUND_CLOSEST(divider * 13, (13 + 6));
+ 		high_count = DIV_ROUND_CLOSEST(divider * 6, (13 + 6));
+-		leadin = DIV_ROUND_UP(600 * (clk / 1000000), 1000);
+-		bus_free = DIV_ROUND_UP(1300 * (clk / 1000000), 1000);
++		leadin = DIV_ROUND_UP(600 * (clk / HZ_PER_MHZ), 1000);
++		bus_free = DIV_ROUND_UP(1300 * (clk / HZ_PER_MHZ), 1000);
+ 	} else {
+ 		/* normal mode */
+ 		low_count = DIV_ROUND_CLOSEST(divider * 47, (47 + 40));
+ 		high_count = DIV_ROUND_CLOSEST(divider * 40, (47 + 40));
+-		leadin = DIV_ROUND_UP(4700 * (clk / 1000000), 1000);
+-		bus_free = DIV_ROUND_UP(4700 * (clk / 1000000), 1000);
++		leadin = DIV_ROUND_UP(4700 * (clk / HZ_PER_MHZ), 1000);
++		bus_free = DIV_ROUND_UP(4700 * (clk / HZ_PER_MHZ), 1000);
+ 	}
+ 	rcv_count = high_count * 3 / 8;
+ 	xmit_count = low_count * 3 / 8;
+diff --git a/drivers/i2c/busses/i2c-npcm7xx.c b/drivers/i2c/busses/i2c-npcm7xx.c
+index 8e75795aa3fe..acc4f51792d1 100644
+--- a/drivers/i2c/busses/i2c-npcm7xx.c
++++ b/drivers/i2c/busses/i2c-npcm7xx.c
+@@ -13,12 +13,12 @@
+ #include <linux/iopoll.h>
+ #include <linux/irq.h>
+ #include <linux/jiffies.h>
+-#include <linux/kernel.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/regmap.h>
++#include <linux/units.h>
+ 
+ enum i2c_mode {
+ 	I2C_MASTER,
+@@ -260,8 +260,8 @@ static const int npcm_i2caddr[I2C_NUM_OWN_ADDR] = {
+ #define SCLFRQ_7_TO_8			GENMASK(8, 7)
+ 
+ /* supported clk settings. values in Hz. */
+-#define I2C_FREQ_MIN_HZ			10000
+-#define I2C_FREQ_MAX_HZ			I2C_MAX_FAST_MODE_PLUS_FREQ
++#define I2C_FREQ_MIN_HZ			(10 * HZ_PER_KHZ)
++#define I2C_FREQ_MAX_HZ			(100 * HZ_PER_KHZ)
+ 
+ struct smb_timing_t {
+ 	u32 core_clk;
+diff --git a/drivers/i2c/busses/i2c-ocores.c b/drivers/i2c/busses/i2c-ocores.c
+index 2c87a77f4d58..860e3fd3b585 100644
+--- a/drivers/i2c/busses/i2c-ocores.c
++++ b/drivers/i2c/busses/i2c-ocores.c
+@@ -12,12 +12,12 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/errno.h>
+ #include <linux/platform_device.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
++#include <linux/units.h>
+ #include <linux/wait.h>
+ #include <linux/platform_data/i2c-ocores.h>
+ #include <linux/slab.h>
+@@ -540,9 +540,9 @@ static int ocores_i2c_of_probe(struct platform_device *pdev,
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(i2c->clk),
+ 				     "devm_clk_get_optional_enabled failed\n");
+ 
+-	i2c->ip_clock_khz = clk_get_rate(i2c->clk) / 1000;
++	i2c->ip_clock_khz = clk_get_rate(i2c->clk) / HZ_PER_KHZ;
+ 	if (clock_frequency_present)
+-		i2c->bus_clock_khz = clock_frequency / 1000;
++		i2c->bus_clock_khz = clock_frequency / HZ_PER_KHZ;
+ 	if (i2c->ip_clock_khz == 0) {
+ 		if (of_property_read_u32(np, "opencores,ip-clock-frequency",
+ 						&val)) {
+@@ -551,13 +551,13 @@ static int ocores_i2c_of_probe(struct platform_device *pdev,
+ 					"Missing required parameter 'opencores,ip-clock-frequency'\n");
+ 				return -ENODEV;
+ 			}
+-			i2c->ip_clock_khz = clock_frequency / 1000;
++			i2c->ip_clock_khz = clock_frequency / HZ_PER_KHZ;
+ 			dev_warn(&pdev->dev,
+ 				 "Deprecated usage of the 'clock-frequency' property, please update to 'opencores,ip-clock-frequency'\n");
+ 		} else {
+-			i2c->ip_clock_khz = val / 1000;
++			i2c->ip_clock_khz = val / HZ_PER_KHZ;
+ 			if (clock_frequency_present)
+-				i2c->bus_clock_khz = clock_frequency / 1000;
++				i2c->bus_clock_khz = clock_frequency / HZ_PER_KHZ;
  		}
  	}
  
-+	if (ep->tadma)
-+		ndev->features |= NETIF_F_HW_TC;
-+
- 	ret = of_get_mac_address(dev->of_node, mac_addr);
- 	if (ret == -EPROBE_DEFER) {
- 		goto err_release_chans;
-diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.c
-index 1a196ff66195..36c20862cf15 100644
---- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.c
-+++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.c
-@@ -15,12 +15,17 @@
- #include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/dma-mapping.h>
-+#include <linux/etherdevice.h>
-+#include <linux/if_vlan.h>
- #include <linux/io.h>
- #include <linux/netdevice.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/slab.h>
-+#include <linux/spinlock.h>
-+
-+#include <net/flow_offload.h>
- 
- #include "xilinx_tsn_tadma.h"
- 
-@@ -30,6 +35,12 @@ struct xtadma_sfm_entry {
- 	u32 cfg;
- };
- 
-+/* Per-stream configuration state. */
-+struct xtadma_stream {
-+	struct xlnx_tsn_tadma_stream_cfg cfg;
-+	bool valid;
-+};
-+
- /* ALM address/length entry, mirrors the two hardware words. */
- struct xtadma_alm_entry {
- 	u32 addr;
-@@ -49,6 +60,11 @@ struct xtadma_alm_entry {
-  * @num_buffers: DDR buffers per stream (ALM ring depth)
-  * @queue_mask: bitmask of TADMA hardware queues present (BIT(qno))
-  * @qno_txq: TADMA hardware queue number -> Linux TX queue index
-+ * @config_lock: serializes classifier configuration changes
-+ * @streams: installed configurations, published only after activation
-+ * @candidate: proposed stream table for validation and encoding
-+ * @sfm_order: SFM slot ordering independent of stable stream IDs
-+ * @sfm: software buffer containing encoded Stream Fetch Memory entries
-  */
- struct xlnx_tsn_tadma {
- 	struct device *dev;
-@@ -64,8 +80,339 @@ struct xlnx_tsn_tadma {
- 
- 	u32 queue_mask;
- 	int qno_txq[TSN_TADMA_NUM_QUEUES];
-+	spinlock_t config_lock; /* protects the stream table and staging */
-+	struct xtadma_stream *streams;
-+	struct xtadma_stream *candidate;
-+	u32 *sfm_order;
-+	struct xtadma_sfm_entry *sfm;
- };
- 
-+static u32 xtadma_stream_count(struct xlnx_tsn_tadma *td,
-+			       const struct xtadma_stream *table)
-+{
-+	u32 sid, count = 0;
-+
-+	for (sid = 0; sid < td->num_streams; sid++)
-+		count += table[sid].valid;
-+	return count;
-+}
-+
-+static int xtadma_queue_no(struct xlnx_tsn_tadma *td, u16 txq)
-+{
-+	int qno;
-+
-+	for (qno = 0; qno < TSN_TADMA_NUM_QUEUES; qno++)
-+		if ((td->queue_mask & BIT(qno)) && td->qno_txq[qno] == txq)
-+			return qno;
-+	return -EINVAL;
-+}
-+
-+/* Build the SFM image without touching registers or packet ownership. */
-+static int xtadma_build_schedule(struct xlnx_tsn_tadma *td)
-+{
-+	u32 sid, i, n = 0;
-+	int qno;
-+
-+	memset(td->sfm, 0, td->num_entries * sizeof(*td->sfm));
-+	for (sid = 0; sid < td->num_streams; sid++) {
-+		if (!td->candidate[sid].valid)
-+			continue;
-+		if (n == td->num_entries)
-+			return -ENOSPC;
-+		i = n++;
-+		while (i && td->candidate[td->sfm_order[i - 1]].cfg.time_aware_offset >
-+		       td->candidate[sid].cfg.time_aware_offset) {
-+			td->sfm_order[i] = td->sfm_order[i - 1];
-+			i--;
-+		}
-+		td->sfm_order[i] = sid;
-+	}
-+	for (i = 0; i < n; i++) {
-+		const struct xlnx_tsn_tadma_stream_cfg *cfg;
-+
-+		sid = td->sfm_order[i];
-+		cfg = &td->candidate[sid].cfg;
-+		qno = xtadma_queue_no(td, cfg->txq);
-+		if (qno < 0)
-+			return qno;
-+		td->sfm[i].tticks = cfg->time_aware_offset / XTADMA_STR_TIME_NS_PER_TICK;
-+		td->sfm[i].cfg = XTADMA_STR_ENTRY_VALID |
-+			FIELD_PREP(XTADMA_STR_ID_MASK, sid) |
-+			FIELD_PREP(XTADMA_STR_QUEUE_MASK, qno) |
-+			FIELD_PREP(XTADMA_STR_NUM_FRM_MASK, cfg->max_frames - 1);
-+	}
-+	/* Interval belongs to the external PTP-synchronized Qbv cycle. */
-+	return 0;
-+}
-+
-+/*
-+ * Hardware activation requires TX-ring draining, SFM programming and
-+ * rollback on failure. These runtime operations are not implemented.
-+ */
-+static int xtadma_activate_schedule(struct xlnx_tsn_tadma *td,
-+				    struct netlink_ext_ack *extack)
-+{
-+	NL_SET_ERR_MSG_MOD(extack,
-+			   "TADMA configuration-only RFC: runtime activation is omitted");
-+	return -EOPNOTSUPP;
-+}
-+
-+static int xtadma_reprogram(struct xlnx_tsn_tadma *td,
-+			    struct netlink_ext_ack *extack)
-+{
-+	int ret;
-+
-+	ret = xtadma_build_schedule(td);
-+	if (ret)
-+		return ret;
-+	return xtadma_activate_schedule(td, extack);
-+}
-+
-+int xlnx_tsn_tadma_replace_stream(struct xlnx_tsn_tadma *td,
-+				  const struct xlnx_tsn_tadma_stream_cfg *cfg,
-+				  struct netlink_ext_ack *extack)
-+{
-+	unsigned long flags;
-+	int sid = -1, free_sid = -1, cookie_sid = -1, ret = 0;
-+	u32 i;
-+
-+	if (cfg->vid > VLAN_VID_MASK || xtadma_queue_no(td, cfg->txq) < 0 ||
-+	    !cfg->max_frames || cfg->max_frames > FIELD_MAX(XTADMA_STR_NUM_FRM_MASK) + 1 ||
-+	    !cfg->interval || cfg->time_aware_offset >= cfg->interval ||
-+	    cfg->time_aware_offset > XTADMA_STR_TIME_TICKS_MASK * XTADMA_STR_TIME_NS_PER_TICK ||
-+	    cfg->time_aware_offset % XTADMA_STR_TIME_NS_PER_TICK ||
-+	    cfg->interval % XTADMA_STR_TIME_NS_PER_TICK) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "TADMA requires a mapped queue, 1-4 frames and 8 ns aligned timing");
-+		return -EINVAL;
-+	}
-+	spin_lock_irqsave(&td->config_lock, flags);
-+	for (i = 0; i < td->num_streams; i++) {
-+		const struct xtadma_stream *s = &td->streams[i];
-+
-+		if (!s->valid) {
-+			if (free_sid < 0)
-+				free_sid = i;
-+			continue;
-+		}
-+		if (s->cfg.cookie == cfg->cookie)
-+			cookie_sid = i;
-+		if (s->cfg.vid == cfg->vid && ether_addr_equal(s->cfg.dmac, cfg->dmac))
-+			sid = i;
-+	}
-+	/*
-+	 * Flower keeps keys unique per priority, so another filter with the
-+	 * same priority and VLAN priority can only be its replacement. A
-+	 * different priority or VLAN priority is a second classifier claiming
-+	 * a stream identity that is already scheduled.
-+	 */
-+	if ((sid >= 0 && td->streams[sid].cfg.cookie != cfg->cookie &&
-+	     (td->streams[sid].cfg.priority != cfg->priority ||
-+	      td->streams[sid].cfg.pcp != cfg->pcp)) ||
-+	    (sid >= 0 && cookie_sid >= 0 && sid != cookie_sid)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "TADMA stream identity is already owned by another classifier");
-+		ret = -EEXIST;
-+		goto out;
-+	}
-+	if (sid < 0)
-+		sid = cookie_sid >= 0 ? cookie_sid : free_sid;
-+	if (sid < 0 || (!td->streams[sid].valid &&
-+			xtadma_stream_count(td, td->streams) >= td->num_entries)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "TADMA stream or fetch-entry capacity exhausted");
-+		ret = -ENOSPC;
-+		goto out;
-+	}
-+	for (i = 0; i < td->num_streams; i++) {
-+		const struct xtadma_stream *s = &td->streams[i];
-+
-+		if (!s->valid || i == sid)
-+			continue;
-+		if (s->cfg.interval != cfg->interval ||
-+		    s->cfg.time_aware_offset == cfg->time_aware_offset) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "TADMA streams require one interval and unique offsets");
-+			ret = -EINVAL;
-+			goto out;
-+		}
-+	}
-+	if (td->streams[sid].valid) {
-+		const struct xlnx_tsn_tadma_stream_cfg *old = &td->streams[sid].cfg;
-+
-+		if (old->vid == cfg->vid && ether_addr_equal(old->dmac, cfg->dmac) &&
-+		    old->pcp == cfg->pcp && old->txq == cfg->txq &&
-+		    old->max_frames == cfg->max_frames &&
-+		    old->time_aware_offset == cfg->time_aware_offset &&
-+		    old->interval == cfg->interval) {
-+			td->streams[sid].cfg = *cfg;
-+			goto out;
-+		}
-+	}
-+	memcpy(td->candidate, td->streams, td->num_streams * sizeof(*td->streams));
-+	td->candidate[sid].cfg = *cfg;
-+	td->candidate[sid].valid = true;
-+	ret = xtadma_reprogram(td, extack);
-+	if (!ret)
-+		memcpy(td->streams, td->candidate, td->num_streams * sizeof(*td->streams));
-+out:
-+	spin_unlock_irqrestore(&td->config_lock, flags);
-+	return ret;
-+}
-+
-+int xlnx_tsn_tadma_destroy_stream(struct xlnx_tsn_tadma *td,
-+				  unsigned long cookie, struct netlink_ext_ack *extack)
-+{
-+	unsigned long flags;
-+	int ret = 0;
-+	u32 sid;
-+
-+	spin_lock_irqsave(&td->config_lock, flags);
-+	for (sid = 0; sid < td->num_streams; sid++)
-+		if (td->streams[sid].valid && td->streams[sid].cfg.cookie == cookie)
-+			break;
-+	if (sid == td->num_streams)
-+		goto out;
-+	memcpy(td->candidate, td->streams, td->num_streams * sizeof(*td->streams));
-+	td->candidate[sid] = (struct xtadma_stream) {};
-+	ret = xtadma_reprogram(td, extack);
-+	/* Release the deleted classifier cookie. No DMA buffers are owned. */
-+	memcpy(td->streams, td->candidate, td->num_streams * sizeof(*td->streams));
-+out:
-+	spin_unlock_irqrestore(&td->config_lock, flags);
-+	return ret;
-+}
-+
-+static int xtadma_parse_match(struct flow_rule *rule,
-+			      struct xlnx_tsn_tadma_stream_cfg *cfg,
-+			      struct netlink_ext_ack *extack)
-+{
-+	const u64 supported = BIT_ULL(FLOW_DISSECTOR_KEY_CONTROL) |
-+			      BIT_ULL(FLOW_DISSECTOR_KEY_BASIC) |
-+			      BIT_ULL(FLOW_DISSECTOR_KEY_ETH_ADDRS) |
-+			      BIT_ULL(FLOW_DISSECTOR_KEY_VLAN);
-+	struct flow_match_eth_addrs eth;
-+	struct flow_match_vlan vlan;
-+
-+	if (rule->match.dissector->used_keys & ~supported) {
-+		NL_SET_ERR_MSG_MOD(extack, "TADMA supports only destination MAC and VLAN matches");
-+		return -EOPNOTSUPP;
-+	}
-+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_CONTROL)) {
-+		struct flow_match_control control;
-+
-+		flow_rule_match_control(rule, &control);
-+		if (memchr_inv(control.mask, 0, sizeof(*control.mask))) {
-+			NL_SET_ERR_MSG_MOD(extack, "TADMA does not support control-key matches");
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_BASIC)) {
-+		struct flow_match_basic basic;
-+
-+		flow_rule_match_basic(rule, &basic);
-+		if (basic.mask->n_proto || basic.mask->ip_proto) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "TADMA does not support payload EtherType or IP protocol matches");
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+	if (!flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_ETH_ADDRS) ||
-+	    !flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_VLAN)) {
-+		NL_SET_ERR_MSG_MOD(extack, "TADMA requires exact destination MAC and VLAN matches");
-+		return -EINVAL;
-+	}
-+	flow_rule_match_eth_addrs(rule, &eth);
-+	flow_rule_match_vlan(rule, &vlan);
-+	if (!is_broadcast_ether_addr(eth.mask->dst) ||
-+	    !is_zero_ether_addr(eth.mask->src) ||
-+	    vlan.mask->vlan_id != VLAN_VID_MASK ||
-+	    vlan.mask->vlan_priority != (VLAN_PRIO_MASK >> VLAN_PRIO_SHIFT) ||
-+	    vlan.mask->vlan_dei || vlan.mask->vlan_eth_type ||
-+	    vlan.mask->vlan_tpid != cpu_to_be16(0xffff) ||
-+	    vlan.key->vlan_tpid != htons(ETH_P_8021Q)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "TADMA requires exact destination MAC, 802.1Q VID and priority matches");
-+		return -EOPNOTSUPP;
-+	}
-+	ether_addr_copy(cfg->dmac, eth.key->dst);
-+	cfg->vid = vlan.key->vlan_id;
-+	cfg->pcp = vlan.key->vlan_priority;
-+	return 0;
-+}
-+
-+static int xtadma_setup_replace(struct xlnx_tsn_tadma *td,
-+				struct flow_cls_offload *f)
-+{
-+	struct netlink_ext_ack *extack = f->common.extack;
-+	struct flow_rule *rule = flow_cls_offload_flow_rule(f);
-+	struct xlnx_tsn_tadma_stream_cfg cfg = {
-+		.cookie = f->cookie,
-+		.priority = f->common.prio,
-+	};
-+	const struct flow_action_entry *tss;
-+	int ret;
-+
-+	if (!f->common.skip_sw) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "TADMA streams are hardware only, use skip_sw");
-+		return -EOPNOTSUPP;
-+	}
-+	if (f->common.protocol != htons(ETH_P_8021Q) || f->classid) {
-+		NL_SET_ERR_MSG_MOD(extack, "TADMA requires protocol 802.1Q without a classid");
-+		return -EOPNOTSUPP;
-+	}
-+	if (rule->action.num_entries != 1 ||
-+	    rule->action.entries[0].id != FLOW_ACTION_TSS) {
-+		NL_SET_ERR_MSG_MOD(extack, "TADMA requires a single TSS action");
-+		return -EOPNOTSUPP;
-+	}
-+	tss = &rule->action.entries[0];
-+	/* This consumer does not provide per-action hardware statistics. */
-+	if (!(tss->hw_stats & FLOW_ACTION_HW_STATS_DISABLED) &&
-+	    (tss->hw_stats & FLOW_ACTION_HW_STATS_ANY) != FLOW_ACTION_HW_STATS_ANY)
-+		goto unsupported_stats;
-+	ret = xtadma_parse_match(rule, &cfg, extack);
-+	if (ret)
-+		return ret;
-+	/*
-+	 * Endpoint TX queue N feeds priority queue N, so the VLAN priority
-+	 * of the stream selects its queue and, through it, the TADMA output.
-+	 */
-+	cfg.txq = cfg.pcp;
-+	if (xtadma_queue_no(td, cfg.txq) < 0) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack,
-+				       "VLAN priority %u does not map to a TADMA queue",
-+				       cfg.pcp);
-+		return -EOPNOTSUPP;
-+	}
-+	cfg.time_aware_offset = tss->tss.time_aware_offset;
-+	cfg.max_frames = tss->tss.max_frames;
-+	cfg.interval = tss->tss.interval;
-+	return xlnx_tsn_tadma_replace_stream(td, &cfg, extack);
-+
-+unsupported_stats:
-+	NL_SET_ERR_MSG_MOD(extack, "TADMA does not support per-action hardware statistics");
-+	return -EOPNOTSUPP;
-+}
-+
-+int xlnx_tsn_tadma_setup_clsflower(struct xlnx_tsn_tadma *td,
-+				   struct flow_cls_offload *f)
-+{
-+	if (f->common.chain_index) {
-+		NL_SET_ERR_MSG_MOD(f->common.extack, "TADMA supports only chain zero");
-+		return -EOPNOTSUPP;
-+	}
-+	switch (f->command) {
-+	case FLOW_CLS_REPLACE:
-+		return xtadma_setup_replace(td, f);
-+	case FLOW_CLS_DESTROY:
-+		return xlnx_tsn_tadma_destroy_stream(td, f->cookie, f->common.extack);
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
- static void xtadma_clk_put(void *clk)
- {
- 	clk_put(clk);
-@@ -153,6 +500,7 @@ struct xlnx_tsn_tadma *xlnx_tsn_tadma_probe(struct device *dev,
- 
- 	td->dev = dev;
- 	td->ndev = ndev;
-+	spin_lock_init(&td->config_lock);
- 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40));
+@@ -752,7 +752,7 @@ static int ocores_i2c_resume(struct device *dev)
+ 	ret = clk_prepare_enable(i2c->clk);
  	if (ret)
- 		goto err_put;
-@@ -225,6 +573,18 @@ struct xlnx_tsn_tadma *xlnx_tsn_tadma_probe(struct device *dev,
- 		goto err_put;
- 	}
+ 		return dev_err_probe(dev, ret, "clk_prepare_enable failed\n");
+-	rate = clk_get_rate(i2c->clk) / 1000;
++	rate = clk_get_rate(i2c->clk) / HZ_PER_KHZ;
+ 	if (rate)
+ 		i2c->ip_clock_khz = rate;
+ 	ret = ocores_init(dev, i2c);
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 6a577db3cb64..69e1b31f52ea 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -31,6 +31,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/property.h>
++#include <linux/units.h>
  
-+	td->streams = devm_kcalloc(dev, td->num_streams,
-+				   sizeof(*td->streams), GFP_KERNEL);
-+	td->candidate = devm_kcalloc(dev, td->num_streams,
-+				     sizeof(*td->candidate), GFP_KERNEL);
-+	td->sfm_order = devm_kcalloc(dev, td->num_streams,
-+				     sizeof(*td->sfm_order), GFP_KERNEL);
-+	td->sfm = devm_kcalloc(dev, td->num_entries, sizeof(*td->sfm), GFP_KERNEL);
-+	if (!td->streams || !td->candidate || !td->sfm_order || !td->sfm) {
-+		ret = -ENOMEM;
-+		goto err_put;
-+	}
-+
- 	td->irq = of_irq_get(np, 0);
- 	if (td->irq <= 0) {
- 		ret = td->irq ?: -EINVAL;
-diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.h b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.h
-index 59f65f69a3ae..89de6e29905c 100644
---- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.h
-+++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_tadma.h
-@@ -14,6 +14,7 @@
- #define _XILINX_TSN_TADMA_H
+ /* I2C controller revisions */
+ #define OMAP_I2C_OMAP1_REV_2		0x20
+@@ -1371,7 +1372,7 @@ omap_i2c_probe(struct platform_device *pdev)
  
- #include <linux/bits.h>
-+#include <linux/if_ether.h>
- #include <linux/types.h>
+ 		of_property_read_u32(node, "clock-frequency", &freq);
+ 		/* convert DT freq value in Hz into kHz for speed */
+-		omap->speed = freq / 1000;
++		omap->speed = freq / HZ_PER_KHZ;
+ 	} else if (pdata != NULL) {
+ 		omap->speed = pdata->clkrate;
+ 		omap->flags = pdata->flags;
+diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+index 9ec3beced9f9..a9a6f8617f27 100644
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -6,7 +6,6 @@
+  * based on the patches by Rockchip Inc.
+  */
  
- /* Register / memory windows (byte offsets from the TADMA reg base). */
-@@ -26,6 +27,11 @@
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+@@ -78,7 +77,6 @@ enum {
  
- /* Stream fetch memory entry (two 32-bit words: tticks, cfg). */
- #define XTADMA_STR_ID_MASK		GENMASK(7, 0)
-+#define XTADMA_STR_TIME_TICKS_MASK	GENMASK(26, 0)
-+#define XTADMA_STR_TIME_NS_PER_TICK	8
-+#define XTADMA_STR_NUM_FRM_MASK		GENMASK(17, 16)
-+#define XTADMA_STR_QUEUE_MASK		GENMASK(21, 20)
-+#define XTADMA_STR_ENTRY_VALID		BIT(31)
- 
- /*
-  * TADMA hardware queue numbers encoded in the SFM entry.
-@@ -40,9 +46,36 @@ enum xtadma_qno {
- /* Number of TADMA hardware output queues. */
- #define TSN_TADMA_NUM_QUEUES		3
- 
-+/**
-+ * struct xlnx_tsn_tadma_stream_cfg - one per-stream scheduling request
-+ * @dmac: exact destination MAC address
-+ * @vid: exact IEEE 802.1Q VLAN ID
-+ * @pcp: exact IEEE 802.1Q priority code point, selects the traffic class
-+ * @txq: Linux TX queue derived from @pcp, selecting a physical TADMA
-+ *	 output
-+ * @time_aware_offset: fetch time in nanoseconds relative to the external cycle
-+ * @max_frames: frames fetched by each scheduled entry
-+ * @interval: period of the external TSN cycle, in nanoseconds
-+ * @priority: classifier priority owning this stream identity
-+ * @cookie: opaque classifier instance identifier
-+ */
-+struct xlnx_tsn_tadma_stream_cfg {
-+	u8 dmac[ETH_ALEN];
-+	u16 vid;
-+	u8 pcp;
-+	u16 txq;
-+	u32 time_aware_offset;
-+	u32 max_frames;
-+	u64 interval;
-+	u32 priority;
-+	unsigned long cookie;
-+};
-+
- struct device;
- struct net_device;
- struct xlnx_tsn_tadma;
-+struct netlink_ext_ack;
-+struct flow_cls_offload;
+ /* Constants */
+ #define WAIT_TIMEOUT      1000 /* ms */
+-#define DEFAULT_SCL_RATE  (100 * 1000) /* Hz */
  
  /**
-  * struct xlnx_tsn_tadma_qcfg - one TADMA-backed TX queue
-@@ -59,4 +92,12 @@ struct xlnx_tsn_tadma *xlnx_tsn_tadma_probe(struct device *dev,
- 					    const struct xlnx_tsn_tadma_qcfg *qcfg,
- 					    unsigned int num_queues);
+  * struct i2c_spec_values - I2C specification values for various modes
+@@ -587,8 +585,8 @@ static int rk3x_i2c_v0_calc_timings(unsigned long clk_rate,
+ 		t->bus_freq_hz = I2C_MAX_FAST_MODE_FREQ;
  
-+int xlnx_tsn_tadma_replace_stream(struct xlnx_tsn_tadma *td,
-+				  const struct xlnx_tsn_tadma_stream_cfg *cfg,
-+				  struct netlink_ext_ack *extack);
-+int xlnx_tsn_tadma_destroy_stream(struct xlnx_tsn_tadma *td,
-+				  unsigned long cookie, struct netlink_ext_ack *extack);
-+int xlnx_tsn_tadma_setup_clsflower(struct xlnx_tsn_tadma *td,
-+				   struct flow_cls_offload *f);
+ 	/* prevent scl_rate_khz from becoming 0 */
+-	if (WARN_ON(t->bus_freq_hz < 1000))
+-		t->bus_freq_hz = 1000;
++	if (WARN_ON(t->bus_freq_hz < (1 * HZ_PER_KHZ)))
++		t->bus_freq_hz = 1 * HZ_PER_KHZ;
+ 
+ 	/*
+ 	 * min_low_ns:  The minimum number of ns we need to hold low to
+@@ -624,8 +622,8 @@ static int rk3x_i2c_v0_calc_timings(unsigned long clk_rate,
+ 	min_total_ns = min_low_ns + min_high_ns;
+ 
+ 	/* Adjust to avoid overflow */
+-	clk_rate_khz = DIV_ROUND_UP(clk_rate, 1000);
+-	scl_rate_khz = t->bus_freq_hz / 1000;
++	clk_rate_khz = DIV_ROUND_UP(clk_rate, HZ_PER_KHZ);
++	scl_rate_khz = t->bus_freq_hz / HZ_PER_KHZ;
+ 
+ 	/*
+ 	 * We need the total div to be >= this number
+@@ -766,8 +764,8 @@ static int rk3x_i2c_v1_calc_timings(unsigned long clk_rate,
+ 		t->bus_freq_hz = I2C_MAX_FAST_MODE_PLUS_FREQ;
+ 
+ 	/* prevent scl_rate_khz from becoming 0 */
+-	if (WARN_ON(t->bus_freq_hz < 1000))
+-		t->bus_freq_hz = 1000;
++	if (WARN_ON(t->bus_freq_hz < (1 * HZ_PER_KHZ)))
++		t->bus_freq_hz = 1 * HZ_PER_KHZ;
+ 
+ 	/*
+ 	 * min_low_ns: The minimum number of ns we need to hold low to
+@@ -778,8 +776,8 @@ static int rk3x_i2c_v1_calc_timings(unsigned long clk_rate,
+ 	spec = rk3x_i2c_get_spec(t->bus_freq_hz);
+ 
+ 	/* calculate min-divh and min-divl */
+-	clk_rate_khz = DIV_ROUND_UP(clk_rate, 1000);
+-	scl_rate_khz = t->bus_freq_hz / 1000;
++	clk_rate_khz = DIV_ROUND_UP(clk_rate, HZ_PER_KHZ);
++	scl_rate_khz = t->bus_freq_hz / HZ_PER_KHZ;
+ 	min_total_div = DIV_ROUND_UP(clk_rate_khz, scl_rate_khz * 8);
+ 
+ 	min_high_ns = t->scl_rise_ns + spec->min_high_ns;
+diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
+index 35583d7f34a7..596696c205fb 100644
+--- a/drivers/i2c/busses/i2c-s3c2410.c
++++ b/drivers/i2c/busses/i2c-s3c2410.c
+@@ -7,7 +7,6 @@
+  * S3C2410 I2C Controller
+ */
+ 
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ 
+ #include <linux/i2c.h>
+@@ -28,6 +27,7 @@
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/regmap.h>
++#include <linux/units.h>
+ 
+ #include <asm/irq.h>
+ 
+@@ -852,13 +852,13 @@ static int s3c24xx_i2c_clockrate(struct s3c24xx_i2c *i2c, unsigned int *got)
+ 	int freq;
+ 
+ 	i2c->clkrate = clkin;
+-	clkin /= 1000;	/* clkin now in KHz */
++	clkin /= HZ_PER_KHZ;	/* clkin now in KHz */
+ 
+ 	dev_dbg(i2c->dev, "pdata desired frequency %lu\n", pdata->frequency);
+ 
+ 	target_frequency = pdata->frequency ?: I2C_MAX_STANDARD_MODE_FREQ;
+ 
+-	target_frequency /= 1000; /* Target frequency now in KHz */
++	target_frequency /= HZ_PER_KHZ; /* Target frequency now in KHz */
+ 
+ 	freq = s3c24xx_i2c_calcdivisor(clkin, target_frequency, &div1, &divs);
+ 
+diff --git a/drivers/i2c/busses/i2c-sh7760.c b/drivers/i2c/busses/i2c-sh7760.c
+index ba0cbb36ab15..33658ca4f522 100644
+--- a/drivers/i2c/busses/i2c-sh7760.c
++++ b/drivers/i2c/busses/i2c-sh7760.c
+@@ -17,6 +17,7 @@
+ #include <linux/slab.h>
+ #include <linux/io.h>
+ #include <linux/module.h>
++#include <linux/units.h>
+ 
+ #include <asm/clock.h>
+ #include <asm/i2c-sh7760.h>
+@@ -408,7 +409,7 @@ static int calc_CCR(unsigned long scl_hz)
+ 	scgdm = cdfm = m1 = 0;
+ 	for (cdf = 3; cdf >= 0; cdf--) {
+ 		iclk = mck / (1 + cdf);
+-		if (iclk >= 20000000)
++		if (iclk >= (20 * HZ_PER_MHZ))
+ 			continue;
+ 		scgds = ((iclk / scl_hz) - 20) >> 3;
+ 		for (scgd = scgds; (scgd < 63) && scgd <= scgds + 1; scgd++) {
+@@ -496,7 +497,7 @@ static int sh7760_i2c_probe(struct platform_device *pdev)
+ 	OUT32(id, I2CFCR, FCR_RFRST | FCR_TFRST);
+ 	OUT32(id, I2CFSR, 0);
+ 
+-	ret = calc_CCR(pd->speed_khz * 1000);
++	ret = calc_CCR(pd->speed_khz * HZ_PER_KHZ);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "invalid SCL clock: %dkHz\n",
+ 			pd->speed_khz);
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 0d10742a8ec0..42b1e77b15ad 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -18,13 +18,13 @@
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/slab.h>
+ #include <linux/string_choices.h>
++#include <linux/units.h>
+ 
+ /* Transmit operation:                                                      */
+ /*                                                                          */
+@@ -267,8 +267,6 @@ static int sh_mobile_i2c_init(struct sh_mobile_i2c_data *pd)
+ 	unsigned long i2c_clk_khz;
+ 	u32 tHIGH, tLOW, tf;
+ 
+-	i2c_clk_khz = clk_get_rate(pd->clk) / 1000 / pd->clks_per_count;
+-
+ 	if (pd->bus_speed == I2C_MAX_STANDARD_MODE_FREQ) {
+ 		tLOW	= 47;	/* tLOW = 4.7 us */
+ 		tHIGH	= 40;	/* tHD;STA = tHIGH = 4.0 us */
+@@ -283,6 +281,8 @@ static int sh_mobile_i2c_init(struct sh_mobile_i2c_data *pd)
+ 		return -EINVAL;
+ 	}
+ 
++	i2c_clk_khz = clk_get_rate(pd->clk) / HZ_PER_KHZ / pd->clks_per_count;
 +
- #endif /* _XILINX_TSN_TADMA_H */
-
+ 	pd->iccl = sh_mobile_i2c_iccl(i2c_clk_khz, tLOW, tf);
+ 	pd->icch = sh_mobile_i2c_icch(i2c_clk_khz, tHIGH, tf);
+ 
+diff --git a/drivers/i2c/busses/i2c-stm32f4.c b/drivers/i2c/busses/i2c-stm32f4.c
+index 48c95e09e86e..898f3dd4ebf9 100644
+--- a/drivers/i2c/busses/i2c-stm32f4.c
++++ b/drivers/i2c/busses/i2c-stm32f4.c
+@@ -27,6 +27,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
++#include <linux/units.h>
+ 
+ #include "i2c-stm32.h"
+ 
+@@ -91,7 +92,6 @@
+ #define STM32F4_I2C_MIN_STANDARD_FREQ	2U
+ #define STM32F4_I2C_MIN_FAST_FREQ	6U
+ #define STM32F4_I2C_MAX_FREQ		46U
+-#define HZ_TO_MHZ			1000000
+ 
+ /**
+  * struct stm32f4_i2c_msg - client specific data
+@@ -154,7 +154,7 @@ static int stm32f4_i2c_set_periph_clk_freq(struct stm32f4_i2c_dev *i2c_dev)
+ 	u32 cr2 = 0;
+ 
+ 	i2c_dev->parent_rate = clk_get_rate(i2c_dev->clk);
+-	freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_TO_MHZ);
++	freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_PER_MHZ);
+ 
+ 	if (i2c_dev->speed == STM32_I2C_SPEED_STANDARD) {
+ 		/*
+@@ -186,7 +186,7 @@ static int stm32f4_i2c_set_periph_clk_freq(struct stm32f4_i2c_dev *i2c_dev)
+ 
+ static void stm32f4_i2c_set_rise_time(struct stm32f4_i2c_dev *i2c_dev)
+ {
+-	u32 freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_TO_MHZ);
++	u32 freq = DIV_ROUND_UP(i2c_dev->parent_rate, HZ_PER_MHZ);
+ 	u32 trise;
+ 
+ 	/*
+diff --git a/drivers/i2c/busses/i2c-synquacer.c b/drivers/i2c/busses/i2c-synquacer.c
+index b34dd9b5c793..da4a1e1b7eb0 100644
+--- a/drivers/i2c/busses/i2c-synquacer.c
++++ b/drivers/i2c/busses/i2c-synquacer.c
+@@ -12,7 +12,6 @@
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/sched.h>
+@@ -64,7 +63,7 @@
+ #define SYNQUACER_I2C_BC2R_SDAS		BIT(5)	// SDA Status
+ 
+ /* PCLK frequency */
+-#define SYNQUACER_I2C_BUS_CLK_FR(rate)	(((rate) / 20000000) + 1)
++#define SYNQUACER_I2C_BUS_CLK_FR(rate)	(((rate) / (20 * HZ_PER_MHZ)) + 1)
+ 
+ /* STANDARD MODE frequency */
+ #define SYNQUACER_I2C_CLK_MASTER_STD(rate)			\
+@@ -73,7 +72,7 @@
+ #define SYNQUACER_I2C_CLK_MASTER_FAST(rate)			\
+ 	DIV_ROUND_UP((DIV_ROUND_UP((rate), I2C_MAX_FAST_MODE_FREQ) - 2) * 2, 3)
+ 
+-/* (clkrate <= 18000000) */
++/* (clkrate <= 18 MHz) */
+ /* calculate the value of CS bits in CCR register on standard mode */
+ #define SYNQUACER_I2C_CCR_CS_STD_MAX_18M(rate)			\
+ 	   ((SYNQUACER_I2C_CLK_MASTER_STD(rate) - 65)		\
+@@ -90,7 +89,7 @@
+ /* calculate the value of CS bits in CSR register on fast mode */
+ #define SYNQUACER_I2C_CSR_CS_FAST_MAX_18M(rate)		0x00
+ 
+-/* (clkrate > 18000000) */
++/* (clkrate > 18 MHz) */
+ /* calculate the value of CS bits in CCR register on standard mode */
+ #define SYNQUACER_I2C_CCR_CS_STD_MIN_18M(rate)			\
+ 	   ((SYNQUACER_I2C_CLK_MASTER_STD(rate) - 1)		\
+@@ -112,11 +111,11 @@
+ 					& SYNQUACER_I2C_CSR_CS_MASK)
+ 
+ /* min I2C clock frequency 14M */
+-#define SYNQUACER_I2C_MIN_CLK_RATE	(14 * 1000000)
++#define SYNQUACER_I2C_MIN_CLK_RATE	(14 * HZ_PER_MHZ)
+ /* max I2C clock frequency 200M */
+-#define SYNQUACER_I2C_MAX_CLK_RATE	(200 * 1000000)
++#define SYNQUACER_I2C_MAX_CLK_RATE	(200 * HZ_PER_MHZ)
+ /* I2C clock frequency 18M */
+-#define SYNQUACER_I2C_CLK_RATE_18M	(18 * 1000000)
++#define SYNQUACER_I2C_CLK_RATE_18M	(18 * HZ_PER_MHZ)
+ 
+ #define SYNQUACER_I2C_SPEED_FM		400	// Fast Mode
+ #define SYNQUACER_I2C_SPEED_SM		100	// Standard Mode
+diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
+index ab7916745ad3..edc8d4a64270 100644
+--- a/drivers/i2c/busses/i2c-xiic.c
++++ b/drivers/i2c/busses/i2c-xiic.c
+@@ -15,7 +15,6 @@
+ /* Supports:
+  * Xilinx IIC
+  */
+-#include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/errno.h>
+ #include <linux/err.h>
+@@ -31,6 +30,7 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/iopoll.h>
+ #include <linux/spinlock.h>
++#include <linux/units.h>
+ 
+ #define DRIVER_NAME "xiic-i2c"
+ #define DYNAMIC_MODE_READ_BROKEN_BIT	BIT(0)
+@@ -421,7 +421,7 @@ static int xiic_setclk(struct xiic_i2c *i2c)
+ 	if (!i2c->i2c_clk || !i2c->input_clk)
+ 		return 0;
+ 
+-	clk_in_mhz = DIV_ROUND_UP(i2c->input_clk, 1000000);
++	clk_in_mhz = DIV_ROUND_UP(i2c->input_clk, HZ_PER_MHZ);
+ 
+ 	switch (i2c->i2c_clk) {
+ 	case I2C_MAX_FAST_MODE_PLUS_FREQ:
 -- 
-2.43.0
+2.50.1
 
