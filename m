@@ -1,86 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677409;
-	b=k51oEo12y5j7PzvaR3BBevh33uCr+w8LwOGm0pJi3kW74TR2QMF+3Jgg5QjUNnCHINVz
-	 D7pPWBPf0LtQ3Kj67Al31hjvJxJxE/A+Sbk2KIBNuu/I7iVpEW5OfqwY42nynGkcfWICh
-	 Jh2OTQpW0uuSAcHQCYrrjbRkq0i843iWMVGz/6NtfYBXXF6/AsfGAzl/OaS9iWTMB83OW
-	 GoG7vGH7wL+3PM0cVyXkDbusBJJ9zd5cyb2hPBgk0zvrUFwhWyr+5k0Vq+3Z0m7zsT/9z
-	 rmOtAcvP6POy4N8B2aIdCDZTPborwrPOw2qrSBXkNPYVB1Z5WKdTJv+V98/ty9tQrcQ==
+	t=1796677428;
+	b=Un8mdUCZ86IczONVAJeDsn1xm9KyT89hpEuCAtJgViro8KBP0Xjm9lOVFZY4s4izWZwT
+	 aLmS/hY2cdUgY54P9ZRSosrfp+eglO6xHkNM4MY5Ci81zmuOKcjNHnsl+asZaTBELxfH3
+	 2flkRGHDwoZ273p4PmxXs6+/OROHs+2G4dH7rZ7liVADGQ5wYdWDHTS6EsG40B58+OeKy
+	 fCM9SvV+vM4N/IwPtSbL0+alkgPHBXBWq+eHbW6r6l57DgujcbZyn8s80WllUAyFw8ky1
+	 3QH/f+ECJBwpmpgSKvTqy6fEHO3/kJvWI1eIfzecl+nlNu9QDMJqOCNMOlf0zzOIYwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677409;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
-	b=eposw5qS6t0xWlBsf6ZR06Wn1og7pwPbEFZcBoAAC8I2+Y8ZijfDayHW3HVfOjuk3kHB
-	 3emBH0cIMXedFyN4z8CNFIhznILQmfE2whVF4bQGh8yy1gvHrGqFSG1DwtJ+pqlJPHpRG
-	 gKaU707x2nEWYU1vCVs+O3d3qO1et/XgAwAoav/vJd+Tee25kHWD7dUFFP6xJDdq8zdJG
-	 WC3momULUfFAGdyT1iaftXqH8B/kZ1uK6k33M0GWYyRzsN5anYeMrx39DozdzImkNYdhP
-	 gVxXKBFi8KGJqoDutf4o5AOHcokUObb4IRb9csQNDAYG/5Q0GEJUyweAHeP25hxpypQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677428;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
+	b=4+Y7Un3P/OwSLpEu2ZNMdedFDzhrwh+HoGeRrCxC1jiaq88ynFoedkEuNKi3TDjtEb9M
+	 xx46VCmMkHv42sQiQKfJnRJlaMwUPIJMJgBFnu2QguBwRuNCuOsN+s5pISmiSVLdP1epb
+	 38IKzvLjhX/K8/CeAlPL3ArrL7xTa7Ees7/n4C8Zbswd+1EdIKHG0p4dteqsZcRfaERyG
+	 rptf5duS/zRdIBtsS4mSbB0k/fBK0Q5CBb4kLZvK3U5fzhK2zKVonb36tloKJnnmB+gZV
+	 IyKvLBXlbq/At0LsJPPP2+kZaRsurReD+Jtw6hsoGuwwDiaRMf8+sit67g8+TKvQDlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HADCxobW;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FF3606A335;
-	Mon,  7 Dec 2026 21:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FF3606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF67606A32D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF67606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZOrOgm6z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796677407; x=1828213407;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ByWa6BjHhfezKUhxyzETfCA9M6d8iGq8XwT4MGizmjo=;
-  b=ZOrOgm6zJHxb8GgjMRGzB0aHyB+C0FK1CRhnOX76U4o06vR8LIRU3gB9
-   aW9+HcUupOddPxuYg7/f3s6NvEgcOvVwmq9Bt8CRRYrPU6ZQW9dDEfwBl
-   QqBfyPRM3F1Vo77bVOGI+4IYEGXD2mfBW8IMp7V4HSfzEmaLYNfliA8JN
-   tF829CPM+hvurs7PqvuRpGrOhVoBobZEkd7CnRH7Si9nvJ83I6+xV9Xjk
-   l1Kwp8HCYb8NutGoB3pXfGjb3zs9usFpKFYZ4ACA5BuypajEguRq/T0qX
-   jhPN1gbehTl9/W3CqV5PlUM7j5AN39ht/sgvHzPX1NqAtDX4d4KWWyybD
-   g==;
-X-CSE-ConnectionGUID: 6729X2zpRr+CKLT6TNabbw==
-X-CSE-MsgGUID: yZ5KSia9RIeFxRFGVo/SUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5521149"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5521149"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:03:26 -0800
-X-CSE-ConnectionGUID: hvyCd9JkRvKTdSfrxhndzA==
-X-CSE-MsgGUID: nJ/oWDraReyB/mYzkMHCvQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16447060"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 13:03:23 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xafrk-00000001qYP-0tVi;
-	Mon, 07 Dec 2026 21:03:20 +0000
-Date: Tue, 8 Dec 2026 05:02:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
-	Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
-	Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: Re: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
- v2.02a controller
-Message-ID: <20261208045849.5RsQL3fE-lkp@intel.com>
-References: <20261207085728.190151-3-prakriti@synopsys.com>
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HADCxobW
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 2AB7B41154
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:03:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796677419;
+	bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type;
+	b=HADCxobWYpJP+VaOQC3zJCJpy9XZyD+glQL/786eh/mtG7afFkorkrKfXQrA4JIk5
+	 tTFipeklFop4j9cW7lyk/XhPdOsdc4YDWtIkT0dCfzjS7AqnU8Ebl0Dg3Rbw29+vWD
+	 KN4cfOwwS4eYHHZTqnYvTZAOt+TkScIGoEdpFF2LY4TEoZ9LheI1xrMrgsWiT8U+hw
+	 3dKHZhkXNT30Dnpqk/z5kBXh+KuMMU6bkALkIuCxh9XH5XjdN6CwArQWe35vGDrTfN
+	 zUA+Jya6273iuhLTK5wDwxoTbt9GSJ6B86BXxyrswWc5KZ88c/px3thAxMWsi0KYUH
+	 pBCgDZ1S+4hV6Pf0kdz4FzjzG/Vmsd1HzG4LhhH+oSOcEtTOfONoSJbMW1wnd43u7M
+	 bJe8zO15y3j2Y2G6sXtSrvyswOzKterFp7N3EGk9pjRR5PnCpmJqS+TR1GqfeDWcrd
+	 +zQX9ckJRhkmZBnQYnC9ftQJjXayfkMG4jIaa/PTjmWrZ+31CJ1oiXSOPqYA35WHaR
+	 h8KAxbRp8Wy8ysusJqv1NNi2rRymDpczWaesz/TcMMxEXh0KByKkFMexP5+RghnYNN
+	 s4W+1swUEvXK0x3YvEQzJFBkaRmk92+OwaxVc409LOMO3UDq2ivktzf87SDxeF08df
+	 3crNGLl2m3NEHbpmh1h5eRWo=
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e0af48c18so2708486f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:03:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677419; x=1797282219;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
+        b=AjiXDy0D+0nNPjDFy63ZX+on686LkCbKBSlibTGSqPwykhfGLgaAoIKYYS3qvPo6Mt
+         /Eb/DJQp2HmptV9wEYexYBY9gkG+diMWiLZYDR8fBHMxLzh1PlQGpHqqDOOn1uvK2kV5
+         LqbH1RQr1Egy7qkBaqt1Uu4ombi22c7VjsVHrr/8XRPG+ugJWJXunNkPjY5JD6iy1Otz
+         HNxPdsojCrQPHuj7JDyMjIsYw83ctlPaaD1sEc7huHRNTZlXdzQ/NIx+yqXvzOYezQeK
+         TwRELDuvIDBKT5QawHKIKz3leN6KyfSPMeKbI1O7CCJtgsZqjXuwByDCCcu8+IJ7BgGh
+         LoHw==
+X-Forwarded-Encrypted: i=1; AL+hErEkGcFFYgnE4mVMIExSfzFDkC1RP76BUcfdxdSk5IW0eV1+JYWdCFGTDDLoU2bbvO+/aOPbenqeFeMe5Rg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEwDusvd0x8mfBL3agy0Q/c6BamPeZeO/NRTXkKgBttf97GTXj
+	8xTlw8sa1d+47UJFyLBOum2UFQsM5/dbB3wlpQYbFaBQX5VtXiUNDsMpS2R6UZqblgO9W06YAeP
+	c8z4k5Fvys9Qt7c0ZWENXr4fxIS8CIHDa9fywX0o7YWUlISkPegE6TaOJiTsElpXDqx+n97mO4o
+	uPMQL97Q==
+X-Gm-Gg: AZFdTZdWCTB4L4/7fs5FahHA0I92QbNTja1FOnch+casJz2TiIrC2l6EFVwn6Py3LIg
+	a/DqLzErXbuQFuDhadAeuDp7An0YEMmTFvAFUxdb2fg0fQ8RuEjMo0wpElFE2Jgz+n+ki2OyL1z
+	fqw/fi8ySATN0JVyviwRbVZZYYt8L0/xzBSuIiAKDUDdbyJ/sUNW/iLQ/0DDJU47KlhtLe6GQkb
+	c9RKleF96utSyQbBrjqHQzmuJFoc/af06K+EdZh0IOuKTVRSfhLc9tiOmz0KTwgYCkJoTbXLu7a
+	+f0fZQazv7ip1P+SdY2iwdTcSbWHyHP7f9N1ghi7Z9lVD9ch1V0zBIPkLUMlSKd23IAhTHsBKll
+	pOiZgX5iKuZxE6jjEkMMpivUthw1blSW4kle/RmsbEwNb4NeZJz85c8/YLhfz5/2C1b3TZ9hkRp
+	g9htfEWzmDx/laLK22rWcO3aCpviCAkin/3ZwQWxFlSGEp8KFF0VU3qS48VugDP2vTEF59pCgz
+X-Received: by 2002:a05:6000:43c5:10b0:491:68e2:bf2f with SMTP id ffacd0b85a97d-4d1ec44a40amr18662640f8f.52.1796677418467;
+        Mon, 07 Dec 2026 13:03:38 -0800 (PST)
+X-Received: by 2002:a05:6000:43c5:10b0:491:68e2:bf2f with SMTP id ffacd0b85a97d-4d1ec44a40amr18662603f8f.52.1796677418019;
+        Mon, 07 Dec 2026 13:03:38 -0800 (PST)
+Received: from ?IPV6:2a02:908:1242:30e0:9bd8:5a47:37cf:e4df? ([2a02:908:1242:30e0:9bd8:5a47:37cf:e4df])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm27168665f8f.35.2026.12.07.13.03.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 13:03:37 -0800 (PST)
+Message-ID: <b57c0048-ee09-488e-a918-fdaf9bc4aef3@canonical.com>
+Date: Mon, 7 Dec 2026 22:03:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,166 +103,317 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207085728.190151-3-prakriti@synopsys.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 6/6] PCI: spacemit-k1: Add Spacemit K3 PCIe host
+ controller support
+To: Inochi Amaoto <inochiama@gmail.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, Yixun Lan <dlan@gentoo.org>,
+ Longbin Li <looong.bin@gmail.com>, Aurelien Jarno <aurelien@aurel32.net>,
+ Jingoo Han <jingoohan1@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>,
+ Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Xincheng Zhang <zhangxincheng@ultrarisc.com>,
+ Randolph Lin <randolph@andestech.com>,
+ Senchuan Zhang <zhangsenchuan@eswincomputing.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Pengpeng Hou <pengpeng@iscas.ac.cn>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
+ <u.kleine-koenig@baylibre.com>,
+ Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
+ Alex Elder <elder@riscstar.com>, Sarah Emery <sarah.emery@canonical.com>,
+ Emil Renner Berthing <emil.renner.berthing@canonical.com>
+References: <20261125041523.242588-1-inochiama@gmail.com>
+ <20261125041523.242588-7-inochiama@gmail.com>
+Content-Language: en-US
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+In-Reply-To: <20261125041523.242588-7-inochiama@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Prakriti,
+On 11/25/26 05:15, Inochi Amaoto wrote:
+> The PCIe controller on Spacemit K3 is almost a standard Synopsys
+> DesignWare PCIe IP with extra link and reset control. Unlike
+> the PCIe controller on K1, this controller supports external MSI
+> interrupt controller and can use multiple PHYs at the same time.
+> 
+> For PCIe controller on Spacemit K3, each controller can have
+> multiple phys for many lanes in one port. Each phy can provide
+> 1/2 lanes, depends on the APMU configuration. This driver does
+> not care about the APMU configuration and only consume the phy
+> phandles in the device tree.
 
-kernel test robot noticed the following build errors:
+Hello Inochi,
 
-[auto build test ERROR on 6ac2371c7e3134613584b34e439fd3e8f6185a6f]
+You leave the APMU configuration as a fixed value in the device tree
+(spacemit,apmu on the combo PHY). I think the best configuration can
+be inferred by reading a GPIO. SpacemiT's own software does that for
+the K3 generically: the vendor kernel has optional spacemit,bifurcation
+and spacemit,device-detect GPIO properties on the PCIe ports, EDK II
+has a DeviceDetectGpio per port, and U-Boot has spacemit,device-detect.
+A board only has to wire the GPIO.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Prakriti-Sharma/spi-dt-bindings-snps-dwc-ssi-2-02a-Add-DWC-SSI-v2-02a-controller/20261207-142724
-base:   6ac2371c7e3134613584b34e439fd3e8f6185a6f
-patch link:    https://lore.kernel.org/r/20261207085728.190151-3-prakriti%40synopsys.com
-patch subject: [PATCH v3 2/5] spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261208/20261208045849.5RsQL3fE-lkp@intel.com/reproduce)
+The K3 Pico-ITX is an example. It has an M.2 M-key 2280 slot and an M.2
+B-key 2242/2230 slot. Two lane switches (U22, U26) route SoC phy1
+either to M-key lanes 2/3 or to the B-key socket. Their select is the
+net MUX_SEL33. It is pulled up by SR141 and goes to B-key pin 21, CFG0,
+so it changes when a B-key module is inserted. The table on the same
+sheet lists MUX_SEL 1 as M-key x4 and MUX_SEL 0 as M-key x2 plus B-key
+x2. MUX_SEL33 also drives the gate of Q1 (2N7002K), which inverts it.
+Its drain is the net MUX_CPU_M2B2, pulled up to MAIN_VCC1V8 by SR43,
+which goes to the SoC pad GPIO[4]_89 (gpiochip2 line 25). That pad
+reads high when a B-key module is present and low when the socket is
+empty. That single read tells which layout to use: low means
+spacemit,apmu = 0x11 (Port A x4, no Port B), high means 0x19
+(Port A x2 plus Port B x2).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261208045849.5RsQL3fE-lkp@intel.com/
+These are my results with Ubuntu's 7.3.0-10-generic kernel which is
+based on a prior version of this series.
 
-All errors (new ones prefixed by >>):
+   M-key   B-key   GPIO   apmu   result
+   ------  ------  -----  -----  ----------------------------------
+   970EVO  -       low    0x11   drive on Port A, link x4
+   970EVO  -       low    0x19   Port A "Device not found", drive
+                                 on Port B
+   -       SN520   high   0x11   drive on Port A, link x2
+   -       SN520   high   0x19   Port A "Device not found", drive
+                                 on Port B, link x2
+   970EVO  SN520   high   0x11   only the SN520 enumerates
+   970EVO  SN520   high   0x19   both enumerate, x2 each
 
-   drivers/spi/spi-dw-g2-mmio.c: In function 'dw_spi_g2_mmio_probe':
->> drivers/spi/spi-dw-g2-mmio.c:120:31: error: implicit declaration of function 'devm_request_irq'; did you mean 'devm_request_region'? [-Wimplicit-function-declaration]
-     120 |                         ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
-         |                               ^~~~~~~~~~~~~~~~
-         |                               devm_request_region
+GPIO is the level of GPIO[4]_89 (net MUX_CPU_M2B2, gpiochip2 line 25).
+970EVO is a Samsung 970 EVO 2280, SN520 is a WD SN520 2242.
 
+The firmware does not help to set the value. SpacemiT's EDK II and
+U-Boot both implement EFI_DT_FIXUP_PROTOCOL, but don't update
+PCIe nodes.
 
-vim +120 drivers/spi/spi-dw-g2-mmio.c
+I guess the bifurcation logic should be implemented in a follow up series.
 
-    18	
-    19	static int dw_spi_g2_mmio_probe(struct platform_device *pdev)
-    20	{
-    21		struct device *dev = &pdev->dev;
-    22		struct dw_spi_g2_mmio *dwsmmio;
-    23		struct dw_spi_g2 *dws;
-    24		struct resource *mem;
-    25		struct spi_controller *ctlr;
-    26		u32 num_cs = DW_SPI_G2_MAX_CS;
-    27		int irq, i;
-    28		int ret;
-    29	
-    30		ctlr = devm_spi_alloc_host(dev, sizeof(*dwsmmio));
-    31		if (!ctlr)
-    32			return -ENOMEM;
-    33	
-    34		platform_set_drvdata(pdev, ctlr);
-    35	
-    36		dwsmmio = spi_controller_get_devdata(ctlr);
-    37		dws = &dwsmmio->dws;
-    38	
-    39		dws->dev = dev;
-    40		dws->ctlr = ctlr;
-    41	
-    42		/* MMIO */
-    43		mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-    44		dws->regs = devm_ioremap_resource(dev, mem);
-    45		if (IS_ERR(dws->regs))
-    46			return PTR_ERR(dws->regs);
-    47	
-    48		/* clocks */
-    49		dwsmmio->clk = devm_clk_get_enabled(dev, NULL);
-    50		if (IS_ERR(dwsmmio->clk))
-    51			return PTR_ERR(dwsmmio->clk);
-    52	
-    53		dwsmmio->pclk = devm_clk_get_optional_enabled(dev, "pclk");
-    54		if (IS_ERR(dwsmmio->pclk))
-    55			return PTR_ERR(dwsmmio->pclk);
-    56	
-    57		dws->clk_rate = clk_get_rate(dwsmmio->clk);
-    58		dev_dbg(dev, "SSI clock rate = %u Hz\n", dws->clk_rate);
-    59	
-    60		/* Reset control (shared: multiple IPs may use same reset line) */
-    61		dwsmmio->rstc = devm_reset_control_get_optional_shared_deasserted(dev, NULL);
-    62		if (IS_ERR(dwsmmio->rstc))
-    63			return PTR_ERR(dwsmmio->rstc);
-    64	
-    65		device_property_read_u32(dev, "num-cs", &num_cs);
-    66		if (num_cs < 1 || num_cs > DW_SPI_G2_MAX_CS)
-    67			return dev_err_probe(dev, -EINVAL, "invalid num-cs %u (1..%u)\n",
-    68					     num_cs, DW_SPI_G2_MAX_CS);
-    69		ctlr->num_chipselect = num_cs;
-    70	
-    71		dw_spi_g2_writel(dws->regs, DW_SPI_G2_SER, 0);
-    72		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DEDICATED_CS_EN,
-    73				 GENMASK(ctlr->num_chipselect - 1, 0));
-    74		dw_spi_g2_enable(dws, false);
-    75		dw_spi_g2_writel(dws->regs, DW_SPI_G2_IMR, 0);
-    76		/* Clear all interrupts by writing 1s to defined ICR bits */
-    77		dw_spi_g2_writel(dws->regs, DW_SPI_G2_ICR, DW_SPI_G2_ICR_ALL);
-    78	
-    79		/*
-    80		 * Latch the static controller identity once. VERSION_ID and
-    81		 * HW_CAPABILITIES are read-only and never change at runtime.
-    82		 */
-    83		dws->version_id = dw_spi_g2_readl(dws->regs, DW_SPI_G2_VERSION_ID);
-    84		dws->hw_caps = dw_spi_g2_readl(dws->regs, DW_SPI_G2_HW_CAPABILITIES);
-    85	
-    86		dev_dbg(dws->dev, "VERSION_ID = 0x%08x\n", dws->version_id);
-    87		dev_dbg(dws->dev, "HW_CAPS = 0x%08x\n", dws->hw_caps);
-    88	
-    89		dws->max_freq = clk_get_rate(dwsmmio->clk);
-    90	
-    91		/* SPI Controller Setup */
-    92		ctlr->dev.of_node = pdev->dev.of_node;
-    93	
-    94		spi_controller_set_devdata(ctlr, dws);
-    95	
-    96		/* core init */
-    97		ret = dw_spi_g2_init(dws);
-    98		if (ret)
-    99			return ret;
-   100	
-   101		/*
-   102		 * The IP has a combined interrupt output and four per-source
-   103		 * outputs (ssi_rxf_intr, ssi_txe_intr, ssi_txaf_intr,
-   104		 * spi_wr_status_fail_intr). DT either omits interrupt-names for
-   105		 * the combined line, or lists all four names in that fixed order.
-   106		 * The handler always decodes ISR centrally.
-   107		 */
-   108		if (device_property_present(dev, "interrupt-names")) {
-   109			static const char * const irq_names[] = {
-   110				"rxf", "txe", "txaf", "wsf",
-   111			};
-   112	
-   113			for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
-   114				irq = platform_get_irq_byname(pdev, irq_names[i]);
-   115				if (irq < 0)
-   116					return dev_err_probe(dev, irq,
-   117							     "failed to get IRQ %s\n",
-   118							     irq_names[i]);
-   119	
- > 120				ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
-   121						       dev_name(dev), dws);
-   122				if (ret)
-   123					return dev_err_probe(dev, ret,
-   124							     "failed to request IRQ %s\n",
-   125							     irq_names[i]);
-   126			}
-   127		} else {
-   128			irq = platform_get_irq(pdev, 0);
-   129			if (irq < 0)
-   130				return dev_err_probe(dev, irq,
-   131						     "no interrupt specified\n");
-   132	
-   133			ret = devm_request_irq(dev, irq, dw_spi_g2_irq, 0,
-   134					       dev_name(dev), dws);
-   135			if (ret)
-   136				return dev_err_probe(dev, ret,
-   137						     "failed to request IRQ 0\n");
-   138		}
-   139	
-   140		return devm_spi_register_controller(dev, ctlr);
-   141	}
-   142	
+Best regards
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Heinrich
+
+> 
+> Add driver to support PCIe controller on Spacemit K3 PCIe.
+> 
+> Link: https://spacemit.com/community/document/info?lang=en&nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/14_connectivity/pcie.md
+> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> ---
+>   drivers/pci/controller/dwc/Kconfig            |   4 +-
+>   drivers/pci/controller/dwc/pcie-spacemit-k1.c | 137 ++++++++++++++++++
+>   2 files changed, 139 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/dwc/Kconfig
+> index 0a0d56fcf0ac..b936672fa306 100644
+> --- a/drivers/pci/controller/dwc/Kconfig
+> +++ b/drivers/pci/controller/dwc/Kconfig
+> @@ -443,7 +443,7 @@ config PCIE_SOPHGO_DW
+>   	  Sophgo SoCs.
+>   
+>   config PCIE_SPACEMIT_K1
+> -	tristate "SpacemiT K1 PCIe controller (host mode)"
+> +	tristate "SpacemiT PCIe controller (host mode)"
+>   	depends on ARCH_SPACEMIT || COMPILE_TEST
+>   	depends on HAS_IOMEM
+>   	select PCIE_DW_HOST
+> @@ -451,7 +451,7 @@ config PCIE_SPACEMIT_K1
+>   	default ARCH_SPACEMIT
+>   	help
+>   	  Enables support for the DesignWare based PCIe controller in
+> -	  the SpacemiT K1 SoC operating in host mode.  Three controllers
+> +	  the SpacemiT SoC operating in host mode. Three controllers
+>   	  are available on the K1 SoC; the first of these shares a PHY
+>   	  with a USB 3.0 host controller (one or the other can be used).
+>   
+> diff --git a/drivers/pci/controller/dwc/pcie-spacemit-k1.c b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> index f20c74eca73e..9fd0c946bc59 100644
+> --- a/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> +++ b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> @@ -31,8 +31,18 @@
+>   #define SMLH_LINK_UP			BIT(1)
+>   #define RDLH_LINK_UP			BIT(12)
+>   
+> +#define INTR_STATUS				0x0010
+> +
+>   #define INTR_ENABLE				0x0014
+>   #define MSI_CTRL_INT			BIT(11)
+> +#define RDLH_LINK_UP_INT		BIT(20)
+> +
+> +#define K3_PHY_AHB_IRQSTATUS_INTX		0x0008
+> +
+> +#define K3_ADDR_INTR_STATUS1			0x0018
+> +
+> +#define K3_CACHE_MSTR_AWCACHE_MODE	GENMASK(14, 11)
+> +#define K3_CACHE_MSTR_AWCACHE_BEHAVIOR	0xf
+>   
+>   /* Some controls require APMU regmap access */
+>   #define SYSCON_APMU			"spacemit,apmu"
+> @@ -47,6 +57,9 @@
+>   
+>   #define PCIE_CONTROL_LOGIC			0x0004
+>   #define PCIE_SOFT_RESET			BIT(0)
+> +#define PCIE_PERSTN_OE			BIT(24)
+> +#define PCIE_PERSTN_OUT			BIT(25)
+> +#define PCIE_IGNORE_PERSTN		BIT(31)
+>   
+>   struct k1_pcie;
+>   
+> @@ -318,6 +331,121 @@ static int k1_pcie_parse_port(struct k1_pcie *k1)
+>   	return ret;
+>   }
+>   
+> +static int k3_pcie_init(struct dw_pcie_rp *pp)
+> +{
+> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> +	struct k1_pcie *k1 = to_k1_pcie(pci);
+> +	u32 reset_ctrl = k1->pmu_off + PCIE_CLK_RESET_CONTROL;
+> +	u32 val;
+> +	int ret;
+> +
+> +	regmap_clear_bits(k1->pmu, reset_ctrl, LTSSM_EN);
+> +
+> +	k1_pcie_toggle_soft_reset(k1);
+> +
+> +	/* K3: Set IGNORE_PERSTN and drive PERSTN_OE high (assert reset) */
+> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE |
+> +			   PCIE_PERSTN_OUT,
+> +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE);
+> +
+> +	ret = k1_pcie_enable_resources(k1);
+> +	if (ret)
+> +		goto failed_resources;
+> +
+> +	regmap_set_bits(k1->pmu, reset_ctrl, PCIE_AUX_PWR_DET);
+> +	regmap_clear_bits(k1->pmu, reset_ctrl, APP_HOLD_PHY_RST);
+> +
+> +	ret = phy_bulk_init(k1->phy_count, k1->phys);
+> +	if (ret)
+> +		goto failed_phy_init;
+> +
+> +	ret = phy_bulk_power_on(k1->phy_count, k1->phys);
+> +	if (ret)
+> +		goto failed_phy_power_on;
+> +
+> +	msleep(PCIE_T_PVPERL_MS);
+> +
+> +	regmap_set_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			PCIE_PERSTN_OUT | PCIE_PERSTN_OE);
+> +
+> +	val = dw_pcie_readl_dbi(pci, GEN3_EQ_CTRL);
+> +	val = u32_replace_bits(val, BIT(7), GEN3_EQ_CTRL_PSET_REQ_VEC);
+> +	dw_pcie_writel_dbi(pci, GEN3_EQ_CTRL, val);
+> +
+> +	k1_pcie_set_device_id(k1);
+> +
+> +	/* Finally, as a workaround, disable ASPM L1 */
+> +	k1_pcie_disable_aspm_l1(k1);
+> +
+> +	return 0;
+> +
+> +failed_phy_power_on:
+> +	phy_bulk_exit(k1->phy_count, k1->phys);
+> +failed_phy_init:
+> +	k1_pcie_disable_resources(k1);
+> +failed_resources:
+> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
+> +
+> +	return ret;
+> +}
+> +
+> +static void k3_pcie_deinit(struct dw_pcie_rp *pp)
+> +{
+> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> +	struct k1_pcie *k1 = to_k1_pcie(pci);
+> +
+> +	/* Assert fundamental reset (drive PERST# low) */
+> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
+> +
+> +	phy_bulk_power_off(k1->phy_count, k1->phys);
+> +	phy_bulk_exit(k1->phy_count, k1->phys);
+> +
+> +	k1_pcie_disable_resources(k1);
+> +}
+> +
+> +static int k3_pcie_msi_host_init(struct dw_pcie_rp *pp)
+> +{
+> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> +	u32 val;
+> +
+> +	dw_pcie_dbi_ro_wr_en(pci);
+> +
+> +	/* For IMSIC interrupt */
+> +	val = dw_pcie_readl_dbi(pci, COHERENCY_CTRL3);
+> +	val = u32_replace_bits(val, K3_CACHE_MSTR_AWCACHE_BEHAVIOR,
+> +			       K3_CACHE_MSTR_AWCACHE_MODE);
+> +	dw_pcie_writel_dbi(pci, COHERENCY_CTRL3, val);
+> +
+> +	dw_pcie_dbi_ro_wr_dis(pci);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct dw_pcie_host_ops k3_pcie_host_ops = {
+> +	.init		= k3_pcie_init,
+> +	.deinit		= k3_pcie_deinit,
+> +	.msi_init	= k3_pcie_msi_host_init,
+> +};
+> +
+> +static int k3_pcie_parse_port(struct k1_pcie *k1)
+> +{
+> +	u32 status0, status1, status2;
+> +
+> +	/* Clear the status registers */
+> +	status0 = readl_relaxed(k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
+> +	status1 = readl_relaxed(k1->link + INTR_STATUS);
+> +	status2 = readl_relaxed(k1->link + K3_ADDR_INTR_STATUS1);
+> +
+> +	writel_relaxed(status0, k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
+> +	writel_relaxed(status1, k1->link + INTR_STATUS);
+> +	writel_relaxed(status2, k1->link + K3_ADDR_INTR_STATUS1);
+> +
+> +	return k1_pcie_parse_port(k1);
+> +}
+> +
+>   static int k1_pcie_probe(struct platform_device *pdev)
+>   {
+>   	const struct k1_pcie_device_data *data;
+> @@ -395,8 +523,17 @@ static const struct k1_pcie_device_data k1_pcie_device_data = {
+>   	.device_id	= PCI_DEVICE_ID_SPACEMIT_K1,
+>   };
+>   
+> +static const struct k1_pcie_device_data k3_pcie_device_data = {
+> +	.host_ops	= &k3_pcie_host_ops,
+> +	.ops		= &k1_pcie_ops,
+> +	.parse_port	= k3_pcie_parse_port,
+> +	.max_phy_count	= 6,
+> +	.device_id	= PCI_DEVICE_ID_SPACEMIT_K3,
+> +};
+> +
+>   static const struct of_device_id k1_pcie_of_match_table[] = {
+>   	{ .compatible = "spacemit,k1-pcie", .data = &k1_pcie_device_data },
+> +	{ .compatible = "spacemit,k3-pcie", .data = &k3_pcie_device_data },
+>   	{ }
+>   };
+>   MODULE_DEVICE_TABLE(of, k1_pcie_of_match_table);
+
