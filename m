@@ -1,73 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684211;
-	b=vpVc8zhYSyVEcITxxLHAwaLALy0q6Tx+wWx6fA2Ti6HZkY3pQ+R7qW0ZSl27I3zyldhT
-	 rnBGWMR39LlgzIWso4n7s5WxxSHLYdjhTFjypZ/U4UzLMnr2WF5CiDwLhluIhZKhVmtqO
-	 /Ok6kBlsAeXG3snAly0RMROWtfeXifNaaEvS5MfSydF/XBWKIFBz8PMka3jXe7mBmXNjr
-	 xP+ER+xmh55aUNHWkqmdBdwCoPVWdbn9l9XF0Lxeqbk6g53f9Xc3uD/HIpbcsPSy9NJa4
-	 u4QhxQSS/MO+HPt6duFecMSmKU61pdV17Br64qjyH5c7I+J9GF6RLMWUR9ptT25aHjw==
+	t=1796684207;
+	b=H4bXL9GFtJXhrJ/YtjRpog1h6ssoMIDooPePT28ol1fBlIOQgnmpMvfYLb8NgbnV+fG+
+	 vr68UpJA/qUim6HwYYvq4Ax8x05z+DKZQA2EZwLSUK9OpXREHdcH5hUhcNoJZ1bzQ/a02
+	 Rkcaw5TDtpzndxMT5BKsk621g5BhpAcIHMle9yGCu77ayns5bjBHy23drS2hlPHGkkzGK
+	 9MCLzfT5tvncxrl4x988zpK5prrIU2r+ek3Bss6MObRjiGxHik31AGy+eaAb79Kq2juis
+	 RrTqzsTw793e/9fgOmvsuQ25E4jSnyMEVgMoxeCDf24TIV/mStvlBvzyJL69odx43kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ujtW9UtVDvXzqFZ0fKJnfTYCSVZQGLMaPfUkM9wJsiM=;
-	b=Tf1T74uKuu7Rcom+KKh4ctJCnDhm2ZDrlVD1AzBOX81Kkr3B2VEJaurgBsNgrNTkOjTy
-	 JBGozKX4sJTNjYXCNAvmZh8arYWfOZIgub7PpeAVQit3Nrj/nvODvWrPqeTlKQTFrKSMu
-	 nvBSOVaYR/OzJvtEXM0bTMHlMjX2MxxWBObyKRoZW3Lf+cE3o8aOtTonm+KH1z5mGiX+X
-	 VgXv5wanVnUsny9AihkFCvEYArt/3Y7pp8Vwn38fCqf0uKIGcfwhlhllmoHempXB8/M5o
-	 sdrvWjQX4DL+JJNefSRxYsNmMtqpwOfhK39FCBihmflQiUOcTb+OV0l3cuOKuIxbK1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684207;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
+	b=OtQF3zhHKtZZXPXmzyD5MmERx7sU/ksU7UI128P51+kBdhqXzEB0YDy0WeeOzI65f78s
+	 F3x0Fm8i9X+KvjgtcJ0MZZl3KwL8NlRVaD8lXAPK8FYUnEumc3D1y91L+XxgmS/xrkfpt
+	 cZwpyjWEXd9gzA5RujA7uTxIDuYmO3UiOnTBg95KX54aHrUFBiW16xNfJ7mXbCE3pe+24
+	 XiqSF7QvtnKOpqsE32vzA3/pB98bH/yneVm5xejpaDQxGLp0UtS/YVf7syBb4HjPYFHx7
+	 WgYVykhl4RIcqwCGIYVzpHK5hRaBgLSC1iAf7DfoFbldx3QEf5MNoOI+qg5j/GxjO4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cahW+HPY;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EE3606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 22:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EE3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42F87606A32D;
+	Mon,  7 Dec 2026 22:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cahW+HPY
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b539019e1aso3452107a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 14:56:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796684210; x=1797289010; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ujtW9UtVDvXzqFZ0fKJnfTYCSVZQGLMaPfUkM9wJsiM=;
-        b=cahW+HPYxb5E5lYp76XWj43FnuPFm3274JWUPsiW7WAHz+dxVv13Ifpm7A6e/srX5H
-         quazrOF3RxhmdCiiQ7oOuZioIfAhmnFL5Sr3k12/JDySoDY/f3UmW2tv03mIcvoM3b7q
-         QSPMw2nHZlqahsiyfphtZoTSXlELrfiQRc4aIqBYaS7hzzFqfNFrrJ0uux9+y9jhsAQn
-         ywF2Doixv9n4sfKCPkyn36v564C3WogG7v+jbJ1Wxqva9HAdrxvZUk/llhpV7aZnnJMe
-         9XbgznNMt7QlIsUI4XMVxhfltzJHwU8z0qEQZ/9QhNx5k7Q+0dx8lo1FEVzrrLX0Yj+B
-         f3bQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796684210; x=1797289010;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ujtW9UtVDvXzqFZ0fKJnfTYCSVZQGLMaPfUkM9wJsiM=;
-        b=dkVgnxiJr+33RwRoiTOpFj/1A2HiOPdVEY95lB614WvASwBYQVzF1Mnxk/V+R2Bnzj
-         mlyubBabP0YH32HnBhi6p9Z8eI3gXUAXsSBp+jmcf7+gS66xYka7l24+WXnv3a3barCj
-         3pucm2aZwngJ1RoAs0uZ7d7EHvOG2+mnhD+b3tc+KXfUxq2ZcZhWanIFeMa+MsY2Rr0w
-         qV9Q1TgIBIv0K5MD3YyuXfA07LhRXl3ZnfXfvoYi/zt10DDf/P69w92Q1EOuteTHF+L4
-         1QfSz9lRDmDUhQ7Q0C5Bbqn/CUsTX1oE88tIeOMjxbdhI1oHYe2mJeLG1FmoVLGGp+dW
-         BNhg==
-X-Gm-Message-State: AB4q+uHY9WuzjoYpGbZh0UpHghNBwKF1+kiEx+Tj+7QA//EZ24+MW8MV
-	4UAE9IDifA0TkNr1RbFumddgCWWv8mRL0XQDmrVffwo1GnMXJqoh5k3X2NxSrt3sPmu/gUCgAbz
-	BhSmrTQ==
-X-Received: from pjbos11.prod.google.com ([2002:a17:90b:1ccb:b0:3b6:3258:ba79])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2ccb:b0:3ab:1481:69e5
- with SMTP id 98e67ed59e1d1-3b5e0659504mr11757981a91.11.1796684210204; Mon, 07
- Dec 2026 14:56:50 -0800 (PST)
-Date: Mon, 7 Dec 2026 14:56:49 -0800
-In-Reply-To: <axbN3eKahCVhnErQ@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 67CA91F00936;
+	Mon,  7 Dec 2026 22:56:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796684207;
+	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aRRkwtPZnEf7psmpQkoBkbCH5OSPEDEVn+kmwPQzDa+vwxZBB7fJSx2KeYtIU+fPA
+	 qti5fsJT8+0GNf+Rdj1CM41fA8Xlepp9mI5OC4fGMOAvEkHr/0WKK4z4ImNUHmvTnG
+	 tjOg7km6lUkJJxqSy5Fg/CYsmxR2zpAF2uOKdAXTphAK5jd0eIBJmCm6tn7qW4uGch
+	 5Xn5t50XJEU0TUCSjup2GnBZR51NsBLsGx8uXGsjx7/9G56LU9rVfpJ/jGFufgyD0E
+	 qSkdf1pgb0vEi4hcA4qv8isXDIGgXkw0gkDAEwj6/ZYqsi1VvnNZFLfrW8L8YtFT9e
+	 vU+zib7fSR11A==
+Date: Tue, 8 Dec 2026 00:56:43 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axc5q52-q8FOfBJG@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
+ <axcOa43CJu14IM6S@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,101 +118,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <axbN3eKahCVhnErQ@sirena.org.uk>
-Message-ID: <axc5sWnD-f_jr9ma@seanjc-mac.roam.internal>
-Subject: Re: linux-next: manual merge of the kvm-x86 tree with the origin tree
-From: Sean Christopherson <seanjc@google.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axcOa43CJu14IM6S@kernel.org>
 
-On Mon, Dec 07, 2026, Mark Brown wrote:
-> Hi all,
+On Mon, Dec 07, 2026 at 09:52:15PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
+> > Add a page that pulls in the existing runfd kernel-doc, describes how
+> > NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
+> > up a run, and link it from the userspace API index.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 > 
-> Today's linux-next merge of the kvm-x86 tree got a conflict in:
+> As the next step I will reintroduce kselftest because only now it is
+> has an anchor, and I know how it should be in order to make any sense.
 > 
->   virt/kvm/kvm_main.c
+> It'll be a model-based test with randomized runs and printed seed for
+> replayability. I'll figure out a common sense model that intersects
+> with the majority of the runfd.rst constraints.
 > 
-> between commits:
+> Then, idea of runfd() will have implementations:
 > 
->   fca5e4804655f ("KVM: Set mn_active_invalidate_count when the VM's mm is released")
->   fd00a80aa395b ("KVM: WARN if there are in-flight memslot updates when a VM's process exits")
+> 1. The kernel source code.
+> 2. The specification.
+> 3. The kselftest model.
 > 
-> from the origin tree and commit:
-> 
->   70659bd090ecd ("KVM: Destroy memslots immediately after mmu_notifiers are unregistered")
-> 
-> from the kvm-x86 tree.  This really needs double checking, especially
-> the ordering.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+> The invariant is that they must be always in-sync while still being
+> fully decoupled. Redundancy is good if it has a different viewpoint.
+> They essentially give the rails for a long-term feature life-cycle.
 
-LGTM, this is what I've been using for local resolutions as well.  FWIW, after
-all the dust settles, the TODO and squashing of mn_active_invalidate_count can
-be dropped, but I'll send a separate patch for that.
+This is around the ballpark what I'm talking about:
 
-Thanks!
+	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/tools/testing/selftests/runfd/runfd_test.c?h=runfd
 
-> diff --cc virt/kvm/kvm_main.c
-> index 926040ed39644,88a131b13735c..0000000000000
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@@ -1325,32 -1352,27 +1366,30 @@@ static void kvm_destroy_vm(struct kvm *
->   	}
->   	kvm_coalesced_mmio_free(kvm);
->   	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
->  +
->   	/*
->  -	 * At this point, pending calls to invalidate_range_start()
->  -	 * have completed but no more MMU notifiers will run, so
->  -	 * mn_active_invalidate_count may remain unbalanced.
->  -	 * No threads can be waiting in kvm_swap_active_memslots() as the
->  -	 * last reference on KVM has been dropped, but freeing
->  -	 * memslots would deadlock without this manual intervention.
->  -	 *
->  -	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
->  -	 * notifier between a start() and end(), then there shouldn't be any
->  -	 * in-progress invalidations.
->  +	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
->  +	 * to detect a unpaired start() or end().  KVM increments the count in
->  +	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
->  +	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
->  +	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
->  +	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
->  +	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
->   	 */
->  -	WARN_ON(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
->  -	if (kvm->mn_active_invalidate_count)
->  -		kvm->mn_active_invalidate_count = 0;
->  -	else
->  -		WARN_ON(kvm->mmu_invalidate_in_progress);
->  +	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
->  +
->  +	/*
->  +	 * Squash the invalidate count so that arch code can update memslots
->  +	 * as part of VM destruction.
->  +	 *
->  +	 * TODO: Drop this once KVM x86 no longer relies on setting internal
->  +	 *       memslots to munmap() the corresponding VMAs.
->  +	 */
->  +	kvm->mn_active_invalidate_count = 0;
-> + 	kvm_destroy_memslots(kvm);
-> + 
->   	kvm_arch_destroy_vm(kvm);
->   	kvm_destroy_devices(kvm);
-> - 	for (i = 0; i < kvm_arch_nr_memslot_as_ids(kvm); i++) {
-> - 		kvm_free_memslots(kvm, &kvm->__memslots[i][0]);
-> - 		kvm_free_memslots(kvm, &kvm->__memslots[i][1]);
-> - 	}
->   	cleanup_srcu_struct(&kvm->irq_srcu);
->   	srcu_barrier(&kvm->srcu);
->   	cleanup_srcu_struct(&kvm->srcu);
+It's not yet cross-checked with the spec but I think it will stretch to
+that.
 
+I think the kselftest is pretty good:
 
+1. It's written in C, which is a better choice than Python, given that
+   this is CPU-only race-sensitive feature. I did not know what I was
+   after with kselftest, which made it a moving target. Now I do.
+2. It has an object-oriented clean design to support better test model
+   building, and clean rollbacks. I.e., it is a test suite that is
+   implemented as it was real program. Each failing case tests also
+   recovers from the failure and provides more depth than a
+   traditional unit test in this sense. If the current snapshot
+   does not, it is due to be fixed. And overall recovery is a
+   constant target for improvement.
+
+   I.e., kselftest is not filled with "do_foobar()" type of procedural
+   rot and collapses to asserts as error recovery. I consider unit
+   tests harmful for the workload in question at least (actually
+   would want to say overall).
+
+   To summarize, the kselftest is doing best effort on "how it would
+   really work". It does not substitute real workloads but is still
+   pretty great; and extendable.
+3. Still, only 637 lines of C. As a design decision I avoided comments.
+   I.e., if it turns out like a mess, I rather want to refine the
+   harness architecture than add yellow notes.
+
+Br, Jarkko
