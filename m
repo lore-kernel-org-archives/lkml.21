@@ -1,105 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663226;
-	b=dm41YEm/zuBwTYyyChfojvUhLDbvfLtkNB2vU+QKAonTE+ezHXvlWNF7999428m85t/d
-	 mSsPEvYcjmdwZTNk0xB2zpPfd1fJBDFGcZk3gYgnTVBjOctuBEZ43v5E9f6vhAdr97xTE
-	 +CKAxiKAFVZZ9HNhwzhfBBaDuVf26dP8LZ9H3kHBCv9cemT8MkC+s0AP2lcdOfVwXMupn
-	 s6XSKQX5csjzIU22/2ERLY+jyxTRZNnT5SNLU+12HcDsaxU8F+x69fIYeWBK9r+5wdgFx
-	 XrgVoufnhvtv9Of3zaKiV7dClLcq4uH/vQOYWM+1mbx982oeomEmZfA2BJFCW+NRJig==
+	t=1796663245;
+	b=0dVP4crKTdOm8Lj0O5PgsPNfO+B5/0QAL9UL6ALxHiLc6HC4f0+kUaFUX51VJuH2BYAZ
+	 FNkYOfVpqkB9cvxhW1SUmJnDyq5LbLkIQc8CRhpTiVU8NYJSSw1TC6i0Pz8DoKWXM0r5Q
+	 ZVOXhEKT07k3GQrNvnJEUweOax9Rr44WqnDo8f3qsdZw6Bo1tz1Kyq0M8yq91YV8RR5x/
+	 H5S45kK2DfMJK11z22L5DT4HuLUOLmF678+rRcVQbotDt88rLTTYyMrJDqED/BLNZ8/tA
+	 JJU7FINgq00ZPGXOWt5jS1BWT2IJ8ymPTTf1uZHOBvYhkx2eMVweKuKrjIIyvvPT7Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663245;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-	b=JeIN2P9X5GH0PqaioK6gcFKMzDzVdxARzDbh1wuKQcQ/2rKnO2qAxcfVcXAWy+KUIBPJ
-	 +ml5zDvo2lkKBFdk6w84dGD/sNXii0L248mHm4Xee2iw5XyneJy2fMk49fyo8cmaKHGB8
-	 7gcYuzWW1x1mZkI/gMjQH82lSFCc4RI7MEJaM7GfpZk9LIJRewp7g6tZuIpaaKRhhj20A
-	 LepHcYNVjFwigvWQ7l3G5yi6wsm9G7WXWQctQCkpOgNrK3ijMS7puJsXWTpdCkLdpsc23
-	 9dxOktpXxQT7oQGOVSfuwYRiMtq5xRP+vQbF+ESP25uDOvaOLkgyLI3ZemqBGk7KDuQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PzJRjTdIqupX6LQ6neiSbdxQij77m0ZExnw5EFoXaEM=;
+	b=JCGhDAkZx9MdPpRagvTGjtzBF5umyleq7w6uw3i6LAE8rY7HUOAAyTLvapV86gdQN46o
+	 h8X+Yli80O4UP3S4QlCz3JCfjDWSRQdJOSx21pbk9ZPcMKqhGr4KgDE3EoaMMmWIMEyD3
+	 mSKYPFU8Y6ro/LC2XuoO45JeehEXEiy0twlpl0wAtnDFlYcHoq/pFgIWUmBRn18OaAv+b
+	 bcAKhcynbZiaLLiQb1zq2DmDlAPeQeOE20jJJagGmOvr5spt1mZ/fWbcRrUvD+nUTXMrx
+	 88fW6+SBWt3deDGiztQfoYDXLxC0p3AS63o3lnD+GuYGcHSvzvmjnlebQ3zs+eP6AGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="BFfNPz/U";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Za+vXsmm;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F1B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F1B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63255606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63255606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BFfNPz/U
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386d1859e1cso45773eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Za+vXsmm
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3938323c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:07:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=BFfNPz/UQIif3yK+KQTV3NO8lEdxVprfe1vGimZF0RueEmv2IalMmgGni/cQ5g51OH
-         utQ75Fc/UKdF/EY1IlF4/PHNYgzc9SU0sQN3BgU8gdHnwJIqLRIiODIW4g4JT6ma9xW5
-         S3J7B58YckPaSlU2wALgLH1W/jGel8jeAR165iZ4C9N6IpYVm8D2Ec0RXkInsSvbN8ZK
-         fDORf/H6pxkr7mzsSq9wiD9+XiESAoizJPWagK2lSahqzjqX1bBb75FZGpndzITPDL/D
-         YZQu2QJhrLEX1/yVyUgZxuHRDMEV65RkjotFvLtqBMusW4yGWXLMrgMkaV4VDtVtEap2
-         yelA==
+        d=iiitd.ac.in; s=google; t=1796663244; x=1797268044; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PzJRjTdIqupX6LQ6neiSbdxQij77m0ZExnw5EFoXaEM=;
+        b=Za+vXsmmv77rxyYBXPtA2hcfeM6DDdsrbasHJZNBaOl4BOLUtKqzbCs8Mu/g76zoYz
+         DZMXck2hOj8XC6kxroAREwgg+KmymnQLMRKkDaTHFl1mqF6eYcjjA/mq38gRGytF40RV
+         ui960TFThSvwOgLmG3V9ZVJT1+Eqcvdu2801g=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=WEc16s1EOUwPBUeBB2pCfyuLn6SlmAaDKsBZ1MT0kiaZ/SwHK/1R2C/PqirDe9iQYi
-         jxWeDa0L7V9ZoDrB2J9O2ps6vjQWPw6goJIl3KRXIOkaK8F/9L/ZlbN4YizpJQZfG70a
-         OWWdYNfahSnaMOmkeKOlaY2kv1huT4AhybEKoHqtNqejWJuqbQ6wFAhSh2nTSsYJzjwa
-         +VsXoiCE2+nkXVMRgVaNDChSxb4/Oqn1i4si9WwFDbizZHsrcsgWcSB484jrCzS42x3N
-         Wg0vGR80CLBV/twVbn6COnQ9pwhG/9Z4Pc+1cBuEq2FGt5bwHWXNHPv7WiYxScDgH77p
-         pvBQ==
-X-Forwarded-Encrypted: i=1; AL+hErE468+DNnQGxCalLTw+HX7P2IagLaFHc7z9f7TPlXf1iFEZ8kg/IKK6HhPTTFY74HJFO8LeLnxpeT+Y6Qg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHusoUVWL3b6rYoyG3gj4LgC87s+Yk34jW7O4FdSvee/KOSnU+
-	ZDLsZTxAQQQD+hVAC4O4FO45OyvM/Ano3J1RfZvZz+glUlgqw/9RughCfTJ9sCknVp4=
-X-Gm-Gg: AZFdTZdmI0/rwp1FN4HBZQynHjWsP4iSWQc3WJhKSTokJCCOFcStQRDjhkotb95K2l9
-	cpdXTsJ8mkvSaPaVVRQ0Bb5c+p5J+cVA8ZJBEPXa62YbjWxao46gFovYxwG0X3x+/mHfagHZbwv
-	9LthprpXzttCO9aagTT8fPs0hhYFVwlgSRkzvRKR5WOrpH8fmF5IgbZKOZnEHwbt5fGTyVvtc2C
-	+jbY8Pgm5WqkUpDHJJAoPnipIKuIyI2FrSnv5hMWCDR1UXbAmzjwPJjvjh39W5BT5DLQ7z3JfVs
-	oU2QLvKgb9+GcOxXDAvvIDxbeYH4DZ2lMYhUzKUaTwz1y9HuHiey9Xpm0OUFS+rgnD4CCGMxPAA
-	Q+A/jpsxl09PulSYH3io5E+yrL5aIw1F5Iq3kgyt1BCPEBRwx6sTSwD2FPcYwMIF+pbhKDYs95v
-	I2/5zZMxqczQ5mENWJNdPwPW1v+0mGvSbQpSGPV497P6CZ1pEvZTLzM7BQSEGWsPmOLQ8hlZrY6
-	e5n4eg/XA8FgAMxRaIlmA4HGCUP78zGYylGPV+IXga+8zQbmckDi+/tDIHOUy8OzeeFO3u+gNa1
-	K/rlfy/5mzeZvHXECjqv8nsir9KjTeixgE4eYeMfwfSh/bymyqTaZR3emrzftgA0cz7LjO+/vqz
-	IybN5L7+3RC8ls8b57JSAc40iaMTqPb7WBgJf0OTMBWeqgWu7
-X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
-        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
+        d=1e100.net; s=20260707; t=1796663244; x=1797268044;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PzJRjTdIqupX6LQ6neiSbdxQij77m0ZExnw5EFoXaEM=;
+        b=i+EWbU+MXKtECKkeIWlUeWMdjSROerxJUzGOcY4HGQjc8Rq0QFNc5aOunYYuQji0Dz
+         T/Ae9NYl6MGP6N14+9FZ31yyenXdoG8wCGuP8T56HNj7XfK+6g/gdIbhGqc+UmqfWL3/
+         WN0NHGPhYKA2vo/OX+M6zAczya5/xzDpgwa2Gqhl4XhKAoONa+NVSGZ0hBpj8wY2Bm4m
+         ZpCFChV1DjE7DudRAo+29DqhA4KI+TmCc+Sgxe3QhSKPIjlwMeUWtlGnlSGVnpz/tTcM
+         xS/iL+SOlPL9YcT0B68PH/Kta0jDzNynOLMXct+DncuTsanaXw6qhS03YCQG7CtaCvFh
+         lCQg==
+X-Gm-Message-State: APuU4Z/skseDviHc/6Iea0UW5Cd5pipaQQn2ieMmH3wdls43HH6MpoFs
+	QsdOOzrWMYeRvTEy0V9rwuLM6wuLaz9B8wbkvYbvzzAduNEnZk+Gp3VQ8MLATTrHg0dimFOcZCR
+	PyN4FIAWtXA==
+X-Gm-Gg: AZFdTZfH6P+0QlhtZkigGFCRXqUD/VUU7VyWzOTZG5qpvUnZPn4J1zgzNIU9tcuizdL
+	qaPFPYObV8LKdAbXwhCaX1kw3vu0MDWiVHZnINfFuPdJ72CT6oXCF189DlocMogCxa9cZ3GR53o
+	vjlEMZ6onzybKX8yz8i25d1li1wtl/o+aUl+Gu7fkM/i/ks5u+4WBS/9lxN6D0JT3p7018MU+Li
+	bfrsnKu7EJwY+RrunoE45UzOUU9x4ApZR4Fe7nQTwxqDS1vlyL41aPZhyhcEFEilhxtRFhUNUhf
+	zo5fHjFHzfymv8oEZRDa0wdVMjh0MfJommoshrwUoU8ZbBAq9XyJO4MpIs5WMkUzNPAeOLiNm17
+	Bby38/AyYZLC/Yzqlb+DAQDJB9mVe4Cpw+P1m6poDOovp4ett+Vp8+tebZUfs3IWumCCUWXPxeY
+	4Yj++7wRDDoyJByd2rKfwC3axM7egWs/OTc8FEdwrNZ3XJpsqSRF2t+ptvCUZamDdM+iS+qAuk9
+	63patTGKfsCcrC1CX0s3pqp6A+QAa9vNdPmOZ4sdTmBwkc3mbBkXS+EeODtBdiOc0VpzEufm+s/
+	ux2+XDv08nE57HhKjG06AVJCz5dbXTHmjSeKpae748pXAZzuXPUw0hCBdJMJSsIungBJE3ujt6p
+	JfyXqKUlRGWqoOXXs9WR/uaCatHiaonyhsH5WP6V5tmFje3a/LWFULHzugOCZaawSfA==
+X-Received: by 2002:a05:7022:b1ca:10b0:1b5:b93b:da99 with SMTP id a92af1059eb24-1b5d705cb82mr10775632c88.3.1796663244180;
+        Mon, 07 Dec 2026 09:07:24 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5f1e40452sm2240088c88.5.2026.12.07.09.07.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
- kernel-tls-handshake@lists.linux.dev, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- Donald Hunter <donald.hunter@gmail.com>
-In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:07:02 -0700
+        Mon, 07 Dec 2026 09:07:23 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	linux-nfs@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] pnfs/blocklayout: check the volume indices in a device address
+Date: Mon,  7 Dec 2026 22:37:16 +0530
+Message-Id: <20261207170716.2905979-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,73 +93,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
 
+A slice, concat or stripe volume in a GETDEVICEINFO reply names other
+volumes by their index in the reply's volume list.
+nfs4_block_decode_volume() stores those indices without checking them,
+and bl_parse_slice(), bl_parse_concat() and bl_parse_stripe() pass them
+to bl_parse_deviceid(), which indexes volumes[] with them.  A server that
+offers the SCSI layout type and sends one volume, a slice of volume 1,
+makes the first read of a file give:
 
-On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
-> As discussed in [0], this is the DRBD 9 rework series, for
-> for-7.x/drbd and linux-next, and later the block tree.
-> 
-> The in-tree driver is DRBD 8.4. Development has continued out of tree
-> as DRBD 9 [1] for more than ten years, and the two have diverged a long
-> way. This series brings the in-tree driver up to DRBD 9: multi-peer
-> replication, a transport abstraction with a TCP transport, the new
-> state machine and meta-data format, and an optional DRBD 8.4
-> compatibility layer. The patches are grouped by topic. Some of them are
-> large, because they replace most of a file.
-> 
-> [...]
+  BUG: KASAN: slab-out-of-bounds in bl_parse_deviceid.isra.0+0x39/0x810
+  Read of size 4 at addr ffff888021b14250 by task poc/9534
+   bl_parse_deviceid (fs/nfs/blocklayout/dev.c:567)
+   bl_parse_slice (fs/nfs/blocklayout/dev.c:490)
+   bl_parse_deviceid (fs/nfs/blocklayout/dev.c:573)
+   bl_alloc_deviceid_node (fs/nfs/blocklayout/dev.c:625)
+   nfs4_find_get_deviceid (fs/nfs/pnfs_dev.c:217)
 
-Applied, thanks!
+A concat or a stripe of volume 1 gives the same report.  These volume
+types are parsed for the SCSI layout as well as the block layout.
 
-[01/21] drbd: mark as BROKEN during DRBD 9 rework
-        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
-[02/21] drbd: extend wire protocol definitions for DRBD 9
-        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
-[03/21] drbd: introduce DRBD 9 on-disk metadata format
-        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
-[04/21] drbd: add transport layer abstraction
-        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
-[05/21] drbd: add TCP transport implementation
-        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
-[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
-[07/21] drbd: add DAX/PMEM support for metadata access
-        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
-[08/21] drbd: add optional compatibility layer for DRBD 8.4
-        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
-[09/21] drbd: add application/resync IO synchronization documentation
-        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
-[10/21] drbd: rework sender for DRBD 9 multi-peer
-        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
-[11/21] drbd: replace per-device state model with multi-peer data structures
-        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
-[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
-        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
-[13/21] drbd: rework activity log and bitmap for multi-peer replication
-        commit: c84a736fd1c02c80e83d54e1072162898681d43d
-[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
-        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
-[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
-        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
-[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
-[17/21] drbd: rework the netlink core for DRBD 9
-        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
-[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
-        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
-[19/21] drbd: add the "drbd2" genl family
-        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
-[20/21] drbd: update monitoring interfaces for multi-peer topology
-        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
-[21/21] drbd: remove BROKEN for DRBD
-        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
+Reject an index that is not below the number of volumes when the volume
+is decoded.
 
-Best regards,
+This was found by code review with Claude Code next to a bug that
+syzkaller, driven by an AI agent, found in nfs4_block_decode_volume();
+the fix and this changelog were drafted with Claude Code and reviewed
+and tested by us.
+
+Fixes: 5c83746a0cf2 ("pnfs/blocklayout: in-kernel GETDEVICEINFO XDR parsing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN on d70570cf8003 (dev.c identical in mainline
+c3500c5ef648 and next-20261204), local NFSv4.1 server with the SCSI
+layout: an index one past the list hit this 6 of 6 times before, 0 of 6
+after; slices, concats, stripes of volume 0 behave the same on both.  A
+volume naming itself still recurses until the stack guard page is hit;
+that needs its own fix.  Reproducer available on request.
+
+ fs/nfs/blocklayout/dev.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/fs/nfs/blocklayout/dev.c b/fs/nfs/blocklayout/dev.c
+index 00462e6affb1..33e5a08154f4 100644
+--- a/fs/nfs/blocklayout/dev.c
++++ b/fs/nfs/blocklayout/dev.c
+@@ -122,7 +122,8 @@ bl_free_deviceid_node(struct nfs4_deviceid_node *d)
+ }
+ 
+ static int
+-nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
++nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b,
++			 int nr_volumes)
+ {
+ 	__be32 *p;
+ 	int i;
+@@ -173,6 +174,8 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
+ 		p = xdr_decode_hyper(p, &b->slice.start);
+ 		p = xdr_decode_hyper(p, &b->slice.len);
+ 		b->slice.volume = be32_to_cpup(p++);
++		if (b->slice.volume >= nr_volumes)
++			return -EIO;
+ 		break;
+ 	case PNFS_BLOCK_VOLUME_CONCAT:
+ 		p = xdr_inline_decode(xdr, 4);
+@@ -188,8 +191,11 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
+ 		p = xdr_inline_decode(xdr, b->concat.volumes_count * 4);
+ 		if (!p)
+ 			return -EIO;
+-		for (i = 0; i < b->concat.volumes_count; i++)
++		for (i = 0; i < b->concat.volumes_count; i++) {
+ 			b->concat.volumes[i] = be32_to_cpup(p++);
++			if (b->concat.volumes[i] >= nr_volumes)
++				return -EIO;
++		}
+ 		break;
+ 	case PNFS_BLOCK_VOLUME_STRIPE:
+ 		p = xdr_inline_decode(xdr, 8 + 4);
+@@ -206,8 +212,11 @@ nfs4_block_decode_volume(struct xdr_stream *xdr, struct pnfs_block_volume *b)
+ 		p = xdr_inline_decode(xdr, b->stripe.volumes_count * 4);
+ 		if (!p)
+ 			return -EIO;
+-		for (i = 0; i < b->stripe.volumes_count; i++)
++		for (i = 0; i < b->stripe.volumes_count; i++) {
+ 			b->stripe.volumes[i] = be32_to_cpup(p++);
++			if (b->stripe.volumes[i] >= nr_volumes)
++				return -EIO;
++		}
+ 		break;
+ 	case PNFS_BLOCK_VOLUME_SCSI:
+ 		p = xdr_inline_decode(xdr, 4 + 4 + 4);
+@@ -613,7 +622,7 @@ bl_alloc_deviceid_node(struct nfs_server *server, struct pnfs_device *pdev,
+ 		goto out_free_scratch;
+ 
+ 	for (i = 0; i < nr_volumes; i++) {
+-		ret = nfs4_block_decode_volume(&xdr, &volumes[i]);
++		ret = nfs4_block_decode_volume(&xdr, &volumes[i], nr_volumes);
+ 		if (ret < 0)
+ 			goto out_free_volumes;
+ 	}
 -- 
-Jens Axboe
-
-
+2.34.1
 
