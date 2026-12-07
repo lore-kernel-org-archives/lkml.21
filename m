@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796668458;
-	b=C4tmxdA7+Nqbysp0MYznEzlkBMgzdzxr0rfOg9wfesUkQt0M576PpS67wcg41EJuSbXA
-	 tu8tDu8qp/u6vDhe4OnWPcdA5LlsFqKJPfiamHh6aqO3TP50CKbbcvvWBHSQdUyAL213A
-	 84J+m/fMpn9kjAmtNY5rlSGa/0W3HZnACPWqgC8N6q5zu88XMQarpsrCIWHLuHjzGj13K
-	 MG463QJqlBdFQDW7qoS0vYRocuifFZAakKB79Z9rW5CBElUG2UQA8YK1QuswWHbjblH+k
-	 mfE3UtUFuVDgbpEbHiZbaSkf90/NyZQoFDPEISD2vuFT1ny/8YBk3LW8DgI4xDhu+FA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=T6KsjAxx/GClthjcrf3n+75rT74HIrESRMwTxSeVU0ltnh1dgPWHUQZpp/up0DqWiobL
+	 Tk4be8pus1jr/15qGHrtIF9D7V3FZf8pAjqdaCpcWjW0CjEe8miCrUWJ3i6mqcDLWFOLq
+	 MMYWAZuclpwUfEOOamth4tTTNNzKAs8wTwjl5+c9ofhtFf7BQuWpW/eJo/N9CtaqG1+6U
+	 KASbkiU1hDv1KEyQtl7pd996evA2X7/hTzIQUNuS0wmOXRfppPukEV/LMBcJr1krLkz6Z
+	 wHo9+S6xnW2wcArmS7D0tk6R+sPvHWwwlqpb5PHxr9Aw+QTDncMyKVltFaKPTQHAb4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796668458;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qS/cQ0/acHTePlZLDBerXn3BwCsAxAPoyL/KUfUhyco=;
-	b=fpNyQj9S/eGG5IOjxvdxSsczllNibRisx1lzaCFm1ZVRVbOZ/I5wuYPaVuinE1ztQ1My
-	 TWKE+tDE172NDYF0PKeziPia+qBI594uonXVfCGUjWmLcOV9fOKBNxEI1436FVfM+6RKU
-	 2P0/ueNnNNE7L6EzpR7qXQQ5PhyMPpCsIWL2GPsr3cF9BOIMiRHIBmvQRbDn2VMrWilCm
-	 70VVoGcjf+XcHvES08PJGw/kYkdXF+uTpsXIfilxs8zPxOTWDg1dNT92R+qsthPt0kWzW
-	 yImHsYERcCZn8TZkOdwjwsAobXsk0TF0R47eGS1cb5GVhd2hKJs4y50cM1476O0bk6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jN895XKc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gxLniJVcv84KIl3jETclqDDsFEER5lQgXH0slda85QE=;
+	b=CEzgW9r8sUvU6t8Oof3uf7Wlp/zzgCyI5SLOzGb0t5qi/uI73RVCEjlTsbTrTm672cyI
+	 noEFFZ8EXV5xmP4JXX6DsOqxAjFXhNEMrKH1QrL8mYEf0FdAg6jH191WF+rk4+sPC2THV
+	 tD2vBnMQfbZBmhuEcYw9nQ8OQa+X1pbyvMEHQ5GwxOJYtdWEBQqTrhkKYrPi4TdJzWWi3
+	 Yp5yh4swW4F3Q6BTWz1PbFh6qLFmfCI140xGwYvsVvlatqM394+w//Yj2zUP02foJZmFS
+	 +nqPQ8PPd2P2a52VgGBDnkW2bK8DZ004e6B9it31XRkdpbPvNAZeegdsWHvkqmxHnxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYAbKcQQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3F2606A684
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B3F2606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8B5606A689;
+	Mon,  7 Dec 2026 18:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jN895XKc
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be4fea434bso118018e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:34:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796668455; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gLtYtEVrPBnn1L74J6sjHfPkmT4+p3Ex/QROZhtW35YLRVZlHcj0oOVCsRF0OuF50S
-         lb1pyCkWWbiDwI8o6OSjw8Td4+/UWidBQKlpRETm4uocudp59rvhQwQYpWEX9axJy4oD
-         VPcD/gw3yJSDYICL/XK/5z72Fl09Q+hI8sdG3/tTjQD12pFlgZyPBReZdBF8JJSG6033
-         xpkN1h82mz1OIhz9bi+RSQkjtvLxNsP6UG3yM8q3IfGgtkd38MA4jNqUesyCTms6tGO+
-         k59IWcTP7ikHKRihlS5LBKYq6zf0EkpZ88ViKk8ACQ0PLeC7gAAHaHQ1dPd6RLw7QBek
-         1ZWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qS/cQ0/acHTePlZLDBerXn3BwCsAxAPoyL/KUfUhyco=;
-        fh=SOjQRccxHgMENap5U9ayciJjJiJvXhGoevknaK3YF9I=;
-        b=K9sUkXIPkWyLORSWtmKe04YE96qtAyQtrIVZSaahSFuvbvphjz4cLNP5poDZIwNgs2
-         HCcSscAdCDtcXLI/DX6QM1NL5bsSzpxkzO4zH8CnnRGzWeasxtVrwcL9GPuF5ycXbwO7
-         TutgWtQrSM4ueM7g4xT4/S6pbf1M+/CEcmf8vzlEMtv49H9xdamSVV3gzhO8D40XXTr8
-         kECAlg1brGb2U0ssCoy9GwRNRklW4AlZYsg2MrDQ4gXeks+2k3jzD61GIHpcQYSC+Wic
-         GoU7fAFcZe29JMFtCvnp03NzR/MF9wQKCKIXhULvSWbb2e/pXvrZNl7YxffVkQ3OWNuI
-         HFGg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796668455; x=1797273255; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qS/cQ0/acHTePlZLDBerXn3BwCsAxAPoyL/KUfUhyco=;
-        b=jN895XKcIdRGgjCHyFOvGtPiY8R4zRTIQNK0fwAlhwh5F8kzLF7AfzVahMB3Nr1Nfr
-         07GVu401j6lMPOqFvwIg2ZC6YkjL/L97XwsNT0y3SUkAO5tb16Z8CU98kqNdbCL0DL1b
-         Vavw3nIGhin9MObjkbMWXAqzF0pUgfbWCO89+5wBThMqLTlbCALsJZiVJybqAHGxsBPn
-         0kCAPV4XyV+G0iVDc66CKHMG1FAvhY4RiZeBk/uYZMlfkJtdkvcegQ2mhBjzbyih9jqT
-         Lo/HoBz5ah1F3dvaXvNwI35NgnLhGjW7Rcdj2mNgz7R78YHkEJZdRBPPIMwz0b7T2cHC
-         ubGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668455; x=1797273255;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qS/cQ0/acHTePlZLDBerXn3BwCsAxAPoyL/KUfUhyco=;
-        b=vEMQ2HhHECx3C0NqHWiTbGpuxvAuhY9CcAQoYvRGQkJszzxvrkw0PFt3TG5l2Knicq
-         CdcXVnr6JWTIvYTBTcXAM6r4SzSwZ7dwqAY8iHdbqmpRI2IiKinUqNDjvWjoDyDR7Fk6
-         o8fZBLzQCneutgdIYepPMQlbNKC9V8o/tcW86YPIs7c6TZqCy/hifDxa6KO7HIdj7tzm
-         AZcK7AFDg/CCaYo7+Vyskq4cwTK9IQTabqC2OwlZt6i2JjTEHAj/3M7Ds560omS/yI7K
-         mUoIEFVh4Py4R1ozCpsdSDhJ+fM3gCGAgR0U+j8SJsjF9vMqia44wNWP/4/eT/0JhUdU
-         nzig==
-X-Forwarded-Encrypted: i=1; AL+hErE8DgtFKGMb+Kb/g2A2d/BVi02s/2S7mFKZr0eHAjp8ZwmTCqw1LnAEnCd1kIQfGTVVE+5Q3uxDhTjoKd0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFVbxgge+pOUUeRlRNX0hNZ6PzVYfcxOI3qNd9xvypedmLRmho
-	/6KR1vIjT12S6LpaEAfUlK07QKz95Y9dzqj3OdZOh1W+oJPSva3chP0LU+sfYQl+4R6Ffyl5QNP
-	r/n8jpKEyhxOo/2lvONeXDDToltbTVPs=
-X-Gm-Gg: AZFdTZdmW5Pc4UkRFhTVjYjvnJ3v2GoKLfbLMo9UX5XhZ8/gDeu+iGbL+7yJLdF1ak8
-	FlL+HIOmVkLi8Ao11G+TusnSk1SJhHdgIYI2SrsM+GY9ZGdEDlZgcDa3LypSEpFpnzvkFSQ1zop
-	mv+3texonTdUFJefxxYy8Oo5WBDm+VPC/MLo+RmNZtDJDe47yL+8342ZZi3I3hDfJsTsr/+GNBO
-	LtBPUWkfYBdQo2sSvFD1oO+TQD1Lo0YHnj6Aj3sX8PF22WhJaff6HXaoA65mAiv0aJEfq3m6H7K
-	rZdjCU7hMdEBedAeRq00QMmONylCfSwo1nOluiAoykQp7ptaVpuLYGRwpbtr+fkY86H8+y693Em
-	tizXIyzJAQeONQppzFGru7wS8pOuqR5bFCMfJjKVJuSymed6Jr+ccIFu+mz1XzVFBUACivM96+s
-	NOoDXEEZcoseub26M6xTs5e0ZaAg==
-X-Received: by 2002:a05:6512:3a8b:b0:5be:41da:5c68 with SMTP id
- 2adb3069b0e04-5c3a901578dmr60644e87.39.1796668455227; Mon, 07 Dec 2026
- 10:34:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYAbKcQQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4540B1F0093B;
+	Mon,  7 Dec 2026 18:34:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668458;
+	bh=gxLniJVcv84KIl3jETclqDDsFEER5lQgXH0slda85QE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nYAbKcQQRrDo5DvLrYDfOkdKGE4N0YEiIWKWiRCVOmJ3glauUWmzC0O+98oUgWKSk
+	 dUVAAuhlnqwZZhQGlOWPoEfCUI7tkIu3rTPMDZrCmVSxBmJfNM0eheaN16oBnWruzH
+	 npSCXIzsk++H5OFaicytz7vaX82kS9gWlc8HTVszCy9ph8V4w/3VgVQfeiBsaH6vLq
+	 Yu8PiH5cviBVjcnhF+U3gh7scBEpVVJ7cGKxIKOlml7wfVC8a2WayaKdeR4waQw1HY
+	 APdpQWWywhbHckCdIFQCLrhdxTlawHCA02Ac9hVve2VqvTapSFQ5Gvr9sbxf40N1dp
+	 welIb/rLZ+7jQ==
+Date: Mon, 7 Dec 2026 10:34:17 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Johan Hedberg <johan.hedberg@gmail.com>,
+	Kanak Shilledar <kanak.shilledar@axis.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Thomas Gerner <thomas.gerner@muenchen-mail.de>
+Subject: Re: linux-next: manual merge of the bluetooth tree with the thead-dt
+ tree
+Message-ID: <axb8KURDv8BG_p7-@thelio>
+References: <axbH-EbikAWVQaf5@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,207 +63,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201110842.1825797-7-chao@kernel.org> <20261201110842.1825797-12-chao@kernel.org>
- <CACOAw_w2SJMeKaf6B+=7OEYjfzPpF2rBiyX0HZwN726j5mFbyA@mail.gmail.com> <50959303-c31a-4bd8-abb1-a0fb153571c0@kernel.org>
-In-Reply-To: <50959303-c31a-4bd8-abb1-a0fb153571c0@kernel.org>
-From: Daeho Jeong <daeho43@gmail.com>
-Date: Mon, 7 Dec 2026 10:34:03 -0800
-X-Gm-Features: Aa3M54qUXoT5bPE4dokKe8HfYHs91kFrFWoDY0y0eXJvcPfSIL6bzC0-4n4fgWI
-Message-ID: <CACOAw_zirE75Fvq7xW8Yt_7LB6-s2kRMhv5hxpR5xM64K2TCVQ@mail.gmail.com>
-Subject: Re: [f2fs-dev] [PATCH 6/6] f2fs: atomic: fix to disallow shrinking
- atomic file via truncate
-To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ko2zaw6RpKOvmlxw"
+Content-Disposition: inline
+In-Reply-To: <axbH-EbikAWVQaf5@sirena.org.uk>
+
+
+--ko2zaw6RpKOvmlxw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 11:45=E2=80=AFPM Chao Yu <chao@kernel.org> wrote:
->
-> On 12/4/26 02:08, Daeho Jeong wrote:
-> > On Tue, Dec 1, 2026 at 3:09=E2=80=AFAM Chao Yu via Linux-f2fs-devel
-> > <linux-f2fs-devel@lists.sourceforge.net> wrote:
-> >>
-> >> From: Chao Yu <chao@kernel.org>
-> >>
-> >> In f2fs_setattr(), truncating an atomic file to a smaller or the same =
-size
-> >> calls f2fs_truncate() on the original inode, which can't be rolled bac=
-k by
-> >> aborting the atomic write:
-> >>
-> >> 1. It zeroes and dirties the partial last block via the original inode=
-,
-> >>     while the folio may hold uncommitted data and have lost its atomic=
- flag
-> >>     after it was written back to the COW inode, and it frees committed
-> >>     blocks beyond the new size:
-> >>
-> >>     write 10000 bytes of 0x41, fsync       committed data
-> >>     ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-> >>     pwrite(904 bytes of 0x55, 4096)        uncommitted data
-> >>     sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-> >>     ftruncate(5000)
-> >>     sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-> >>     ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
-> >>
-> >>     After the abort, the original file has 904 bytes of aborted 0x55, =
-and
-> >>     one 4KB block of zeroes, w/ 4KB or 16KB blocks.
-> >>
-> >> 2. In atomic replace mode, i_size only covers the new data, so even
-> >>     truncating to the current i_size frees committed data:
-> >>
-> >>     write 512KB, fsync                     committed blocks 0..127
-> >>     ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size =3D 0
-> >>     pwrite(0, 100000)                      written to COW inode
-> >>     ftruncate(100000)                      frees committed blocks 25..=
-127
-> >>     ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
-> >>
-> >>     After the abort, 103 of 128 blocks of the original file are zeroes=
-,
-> >>     w/ 4KB blocks.
-> >>
-> >> SQLite, the major user of atomic write, never shrinks the database fil=
-e
-> >> in an atomic write, it only shrinks it after commit. So let's return
-> >> -EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2f=
-s:
-> >> disallow mmap write and data-modifying fallocate on atomic files") doe=
-s
-> >> for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
-> >> f2fs_truncate() when truncating it to its current size. Extending an
-> >> atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in =
-1.,
-> >> and the original data is intact in both cases.
-> >>
-> >> Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
-> >> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
-> >> Cc: stable@vger.kernel.org
-> >> Cc: Daeho Jeong <daehojeong@google.com>
-> >> Signed-off-by: Chao Yu <chao@kernel.org>
-> >> ---
-> >>   fs/f2fs/file.c | 15 ++++++++++++++-
-> >>   1 file changed, 14 insertions(+), 1 deletion(-)
-> >>
-> >
-> > Hi Chao,
-> >
-> > Shrinking is rejected w/ this patch, but extending has the same problem=
- as
-> > 1.: f2fs_setattr() calls f2fs_zero_post_eof_page() w/ writeback, so
-> > fill_zero() dirties the EOF block via the original inode w/o the atomic
-> > flag, and do_zero_post_eof_page() writes it back. If the folio holds
-> > uncommitted data and has lost its atomic flag, the data is written to t=
-he
-> > original inode:
-> >
-> >    write 10000 bytes of 0x41, fsync       committed data
-> >    ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-> >    pwrite(904 bytes of 0x55, 8192)        uncommitted data
-> >    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-> >    ftruncate(20000)
-> >    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
-> >
-> > After the abort, the original file has 904 bytes of aborted 0x55 at 819=
-2,
-> > and still has them after a remount. This is on dev-test w/ this series
-> > applied, w/ 4KB blocks, and it is the same w/o the series. W/o the
-> > sync_file_range() or the ftruncate(), the data is intact.
-> >
-> > So how about rejecting any size change of an atomic file here, as in [1=
-]?
-> > SQLite doesn't seem to need to extend it via truncate either, as it ext=
-ends
-> > the database file by writing the last page.
-> >
-> > [1] https://patchwork.kernel.org/project/f2fs/patch/tencent_13F84AEDEBC=
-C170BE121ADA2D44EA69CEA07@qq.com/
->
-> Hi Daeho,
->
-> Actually, I kept extend truncation intentionally, as I investigated that =
-SQLITE w/
-> atomic write will do this during commit phase, I don't want to break this=
- to cause
-> any regression.
->
-> And previously, I noticed the post eof issue, and fixed in another 'post =
-eof' patchset,
-> which was in my tree below, I have not yet had time to send them to maili=
-ng list, sorry.
->
-> Please take a look.
->
-> https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/commit/?h=
-=3Dbugfix/common&id=3D2ecf6804d6b58b01402260c140115a6a357ca6f5
+On Mon, Dec 07, 2026 at 02:51:36PM +0000, Mark Brown wrote:
+> Hi all,
+>=20
+> Today's linux-next merge of the bluetooth tree got a conflict in:
+>=20
+>   arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts
+>=20
+> between commit:
+>=20
+>   27da5ff6ffb2f ("riscv: dts: thead: beaglev-ahead: Cleanup with dt-check=
+-style")
+>=20
+> from the thead-dt tree and commit:
+>=20
+>   c682d192a77e4 ("riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahea=
+d")
+>=20
+> from the bluetooth tree.  It is very suprising to see the bluetooth
+> tree picking up updates to DTSs.
+>=20
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-Hi Chao,
+Hi Mark, thanks for fixing this.
 
-OK, keeping it makes sense then.
+Luiz - do you want to drop the dts patch from the bt tree?
 
-So this patch looks good to me.
-
-Reviewed-by: Daeho Jeong <daehojeong@google.com>
+I could apply it to thead-dt-for-next with a fixup.
 
 Thanks,
+Drew
 
->
-> Thanks,
->
-> >
-> > Thanks,
-> >
-> >
-> >> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> >> index 5ad772a41f9b..fcf326e3d19b 100644
-> >> --- a/fs/f2fs/file.c
-> >> +++ b/fs/f2fs/file.c
-> >> @@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap,=
- struct dentry *dentry,
-> >>                                  F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_S=
-EC(sbi))))
-> >>                                  return -EINVAL;
-> >>                  }
-> >> +
-> >> +               /*
-> >> +                * Shrinking an atomic file would change the original =
-inode,
-> >> +                * which can't be rolled back by abort, as for falloca=
-te().
-> >> +                */
-> >> +               if (f2fs_is_atomic_file(inode) &&
-> >> +                   attr->ia_size < i_size_read(inode))
-> >> +                       return -EOPNOTSUPP;
-> >>          }
-> >>
-> >>          if (is_quota_modification(idmap, inode, attr)) {
-> >> @@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap,=
- struct dentry *dentry,
-> >>                  }
-> >>                  truncate_setsize(inode, attr->ia_size);
-> >>
-> >> -               if (attr->ia_size <=3D old_size)
-> >> +               /*
-> >> +                * Nothing to truncate for an atomic file w/ the same =
-size, and
-> >> +                * f2fs_truncate() would change the original inode.
-> >> +                */
-> >> +               if (attr->ia_size < old_size ||
-> >> +                   (attr->ia_size =3D=3D old_size && !f2fs_is_atomic_=
-file(inode)))
-> >>                          err =3D f2fs_truncate(inode);
-> >>                  /*
-> >>                   * do not trim all blocks after i_size if target size=
- is
-> >> --
-> >> 2.49.0
-> >>
-> >>
-> >>
-> >> _______________________________________________
-> >> Linux-f2fs-devel mailing list
-> >> Linux-f2fs-devel@lists.sourceforge.net
-> >> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
->
+--ko2zaw6RpKOvmlxw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSy8G7QpEpV9aCf6Lbb7CzD2SixDAUCaxb8IwAKCRDb7CzD2Six
+DF9pAP9AOXHFyowkQD+FAr3dYnhYUwpsYktqqytAlVMqUnZD4wEAkm66JYZkmtcb
+h+JRBAHd1OYlJzhVpDMS4a+du6Cg/A8=
+=CGDu
+-----END PGP SIGNATURE-----
+
+--ko2zaw6RpKOvmlxw--
