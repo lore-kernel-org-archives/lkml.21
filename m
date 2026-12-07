@@ -1,108 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647881;
-	b=FqSEw02p7e0/VIIsJf6luYO9vEC/wejTL1MBjE/FuxMBqgGQSBnuPWC6dWWbq6EgWD1I
-	 IFL6+38AIW3z6UDo34apPXZW//+CXYDGi4dYHB2zJfdO4ZXkoLk0MP7UqSaA9UYoRtdBa
-	 HKbWs4ZQoM8lc5hJ1hYu01U/rDJQz+N71NRsAulTxmDSZpQM2aHx4PXKdRWQm034EOhtZ
-	 qMFpPANSZIWNWl53VlJzmGee62PgW25R7fj8Ua9MG+q6K+tcyjD15LAN5o6xHEnnWtQ6L
-	 NUrL8oETTpIuJbDscdXoynXE0MoxP4LF7VYE3NHLmdOiwtTw5uwVjBa6eIyIqMfIpWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647881;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796647891;
+	b=h8Txlw9zlLDNnJc+qQi9BG5YkvskgnrYpOFudwG7XbhodIjgCTmfu9WqnShgsDyiQEo/
+	 UiPORf5iubC//AG5h2jEk/4Rtnzb3QXz8DHCm29TQHNAyXdVDBoMWdNiZmIlCbRLAtGVB
+	 GXGU0stdfX0f2VHtUnDjASNK/419R3Ibc0xOpv1EC2xRFWUl+CarxDDDF0FiqPq+vdCf2
+	 Xbwi3B7aIBaW1mxSVnLg7G8R2HZpWPjvur/pKwJ5P1qMPlCSFyDBC5xv7ZI/KvWX/Dv+O
+	 LChj5cq9GfE29lHZ+g/hePEtz0Oe/Ytk71m0cznRnHNdtaLFNAMWV1jL7OTAn4Ojx8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647891;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-	b=ypyleoAqRm4i7TuxsrHflcdbOyQN2A4so17NEcuZ19qfhIEkZTf+nGSWraGLLTdcO3c4
-	 QZqwOASTxohlUFNpn3Gf5MOKzfDSYWizwrjFy7vNUuJEETKUs9BqNcly6heMm8iT0x5Q+
-	 KoporSPDKw2sHKs+pBr5BmCK3bU/NhEaUa6IKWnQ3VVh1Zx3TrwCH6PeHDOc/Z5b1+8WN
-	 f6DMT8OUW2vbkncYa5OmMJR5wWRT50j1lpASTaCJRiu+fh5LiRcp8FD4tAF/p8GZlTRoF
-	 aQwLh0+l+GpnFAQj0WugNZsCuszxgqp+mcoh/ATrAUcGL7U9zdQvObFEew9Bzxgo7/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=PceviACDzoPSry0bnzLWb+SN9f35H68EvrOX7j59KjU=;
+	b=41zwRtO01/PR3OLFfw6CM7b7dkeQVGeo0uZAdYamW5ph06jHAj1ktquJfCYyhpgkISA+
+	 j+vye2aaHTWxlZaGECPfsDmUhg36MpRD0yaoDud7+PIDoatSJN3hcYf/47lin9s49Ht+J
+	 L0I6RVI++oG+Lpfoh8reHxRRLFdHnCdpqzSNwVSNEj//VOmHmX+7lS9+rUp4FRPKWm5yb
+	 O2E38AFLbLb7F9MTdZUgIfayu6m3RTi+zWhBNfzo5pK51/Y9sHsUSf6sAFr6tBZjSZUad
+	 m86s2wTDYBmFVJ8c7oookgBWo1VVamQPaAnamHbhFZIYKRZftBpAJb1FisoyUfuq9qA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayfp2+mH;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BwST/2X3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4929606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4929606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43045606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43045606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayfp2+mH
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso21814065e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:51:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BwST/2X3
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55d2b4a99d4so32620691cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:51:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796647890; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cGFepydeqsjVRRB0sx8HzHbTROD6wisyvQUUezB+sYatPrAYGNvH4Ew3MBGchI/u2X
+         J/pk4aIBvCJceNTZ33JPi8ffh/PtbAeGtFVN6QyP1ZwAJUCRndMnp1kL2WddBjXFu0Ox
+         SDBN3/v8ne0u2bbGLRZz//WP4aELRKYNk/J3Y7zut7awq5o1xKveY5UydLAVBBndR7Z/
+         2trixL0tlCM6MPYuWNpfFEJtwLwa/Rxt1jjcwHH6Fdb2CygzQV4InF9Ox0qw9S0RsHD0
+         Da5Yuw1s0zzyjIJuSH4eisIoAAyyvLNjJN7AiRCb7+4AUZJrsuIoFPcrOW5OZYgQEtY6
+         xgdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=PceviACDzoPSry0bnzLWb+SN9f35H68EvrOX7j59KjU=;
+        fh=3zNI/bqg92/kWlJd/MffhHCaepulLDjhMMeJevsFd94=;
+        b=ZHT7RFSJDhM3hE7g0PtwYPRmQGLSuSxU1WGY+UfPg/C/mzY3W8taxLRSV80Y9JGbch
+         VYRTgjg+yO3MKSvC+tjf4u7tJ6Q+ZNC+wnV76RpWY8blbhzcmEU2UiebY0fdCCLzBDtV
+         vdobn7YrIoHLHpYByyKZ/lQLcwRjwsAp8hxxUxTkQxJfbkc5GvYWrRhs2HKzNqIxVMHH
+         94whBUAzlt3qS8nwJ9k0Y93g3+SwzD1eF9v3PQ+zj8tHOb7frdYNCAS8qdAYr3b8F2CD
+         /xHJlMKpm4Daem+5IcLu6qy6+u0dl5Iuyy+lJADBCtGQFygIHbvhQVr9jfmaG8joCbSL
+         DY5g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796647879; x=1797252679; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-        b=ayfp2+mHAKhsuJQn/GlDOmNwYnXMr/mqIJzAJaCfeX9cMBaZ6X69yZBPVXYqupPqKC
-         NQG1NiEK2ZBHi5yfixW+M+txnMM5HfJiXnmC1EzmjrJh9NJ01M+/K3AVznOfeDufD8PS
-         7E5lZrO2VaSC5tdEg5Ry6cb7/p2JHGBXo7frx/YWjpYpXJjhZE57479t2ZoCF2BS7rOl
-         TQ1WPMIK02um1G/wKT6rzwO/zX/+oEql/iAux2EGCksufNyWrBXkx/SfQj/P8om7Jzgy
-         WGFwQN1ojl4hAJinY26xOFFmjWMX44d/VQK22pc4P4zfIPuZCNq99JnOg/JNpt/awHw5
-         sR1Q==
+        d=gmail.com; s=20260707; t=1796647890; x=1797252690; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PceviACDzoPSry0bnzLWb+SN9f35H68EvrOX7j59KjU=;
+        b=BwST/2X3M+Ymp4SBYVDy1MJ9iDACBUiGmxqA2tgZ7wtOEuEi73meP6+Bc1xCqhQVmQ
+         myVprYdpiM3TY3xEPn77xdvi3fYXo/KSbWjxnLX0e7jCfTJEUuwAUX9WlwUPnjwN3Z7Y
+         aliJQra6erR0TFhqu1Z9sNIIU7W98iUIyuY4AOrbG5uBCxDC4zLwhowxj7Nw8K+RvcFy
+         FNXG7pT5g2hWeWdJsUVujuno/rA/tqi2emLXSA8fChgG9ahyblluQSljfAE2iA+XKiuN
+         OdXhRxFOTZDFYoed2Itohfo8pvjbEA3Gx5ndRYNbLnl1iGYtrrSDSN3amWU9z61Hkoj4
+         gaHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647879; x=1797252679;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rs6oCwVlrIdzchi4q23YtIiHFTAvNDktchlsJmi7Z4=;
-        b=W9glivgKNrHr4zlVUrBCDNdnrig63sQgNZieYlyxGRunLsBi6ulB8Lkryts+YAoasl
-         VCUi+njyWx+PZXgHP62dNUoaJXUSupDIEGZQhG9WB4+Hnxb/Kyp/whUeNIjnP5OGh2hD
-         aZ47qF1bFUC7clh86hO3gzrP+EyCN567OFGk9Bv3KX6VbuBKycIm/e1R62BVQuLAOJQT
-         oEdREZ6zswz3nTzQL64Y8lOBU4sGsXWJVmWPKo/ojp/cpNIjV20F6P8f3NSCt5ke1L3E
-         gDfhRAGsr0Txi5g9kGrgl04uoeVwfm3S6MXAt3kimiIZtjY2yNEF5HkNRx9Cpe6yNl5d
-         BFHg==
-X-Forwarded-Encrypted: i=1; AL+hErHqwG6+Fc/g0f0C3swk44xR0SidtJYO2B2kv3LhX33cHR+1G3U8hgqQPD1DhmJcGwFmZ1EECXRhs3TblpQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8K9Ljud6fyN+zU89WB1cSRBOqWj7iLIVSlgUOh2olvbl9/5+s+
-	ccfzNVNHemE+xcRTErShrQs4mDG4a7qRa47FtdbcgTT0GIOSTQ1xu7L7
-X-Gm-Gg: AZFdTZdITZLCr8onp3Y6k6iKTbO+rxkwnA1t/MqwbFO4rLhyp3sfBGQJukjN9+Dggm8
-	qGyCZTlt2ASiiHt2+7jlN3ICLeS9W55b/BFgOcfRb+26vf+dO42+dZcTXbrVK1Z4B5BTkxkpa/m
-	0gmtCAt8AyobhC5icxS5SI5k9A7Xw765Xy1qDSqO6GnKwP4WwqEjftIEee1U/xxwdOigVExGIoL
-	cixLDhUL6WRj3jMxKmiaflFhXifBHd62UuUXXA0OR9Y4SpvdH09giyZfERRJwyclrTFmC1wY3k5
-	BCjUXsTWjT7glH4O0C+Oj8cPB6Rlr8/QIu3bE6I1D09k+FpNVP2u7ehz3eWHMEIhNDIO4m49hrJ
-	lghWu7mTCZpsCOJ6QGSP3Gft2xByC62uoMyVlEqVAd+IOu6gtVzfErYWieTHv4ZZH1Ry4gOyJWz
-	dbKUcSO++EZuVXr8r0go+lv2pF/ptFoW+EsTd2CGgt5EeMQG8DzwHx9W0WBlwvCNAlNuoHIAFVt
-	j7XaiT05zlUm4JACyl3x5lmOcwoRCPQNqlkmyUKTcUtO1ztntkbV6sWjrQtnM7+4ZLf4MeKqu7t
-	rIvOVPhBpNeJZ62gi6KFvFZM440wM0V/1fQK6KrwolzYeJ9+
-X-Received: by 2002:a05:600c:354b:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bbeb8d43eemr206726885e9.31.1796647878933;
-        Mon, 07 Dec 2026 04:51:18 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([86.125.23.23])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm530297f8f.42.2026.12.07.04.51.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:51:17 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: bjorn.andersson@oss.qualcomm.com
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linusw@kernel.org,
-	arnd@arndb.de,
-	luca.weiss@fairphone.com,
-	ebiggers@kernel.org,
-	michal.simek@amd.com,
-	sven@kernel.org,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	tomeu@tomeuvizoso.net,
-	frank.li@nxp.com,
-	daniel.baluta@nxp.com,
-	linux-arm-kernel@lists.infradead.org,
-	robh@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH v2] arm64: defconfig: Enable Arm Ethos-U NPU driver
-Date: Mon,  7 Dec 2026 14:51:06 +0200
-Message-ID: <20261207125106.11928-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796647890; x=1797252690;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PceviACDzoPSry0bnzLWb+SN9f35H68EvrOX7j59KjU=;
+        b=sF4Hr2LX7uPYiVb62YQPwq8dxoyaYtnGMSlNgybgi64S5ZvszYBbHaimdgkE0lv2bW
+         gfu/rVxcv0qXZyVK1Nlu5RFM4gqQ1InPhRDlXvAI9HKIXEDV+eXM9JaOJs7+rvS4gT0F
+         Jw5hX7WOWL/arDeWOE5iL0VvVuke3w+X8h5U8NSx14daD9rsx3H6wvseDNNJMwda0M0s
+         din9NfJNZL8KRQOzk96Rsu2+4EzlGnJpdWPJRQnET4a/hS/wB8A9bqFInIsopfT9eU2I
+         1TMz6lwsbXzlc9OSfhHAyM4lRWI/kFYBMfwrarJg/NotBDeOvf3av6KievH/IsXn7ylW
+         J29w==
+X-Forwarded-Encrypted: i=1; AL+hErELq4qwoo5kxoTlRyu/ncfwMtncf1Yu6BWH0z9S8HeROYD0G3lv+EeauCHiIFPf5Qq99YDDMKX7Ig6NjDk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UAGG2v8xl5edspSts1tmEFnY7UdFFNvVe1y/51nngUy78hcfN
+	a8v+GYW0g/YXZtDSA26QfyJgaFry5QxOstjec5Hq2QX3cP7n+JEr92yvCMRKI5TdB/4t5l+Q+SO
+	yu9WbgwKwj3MJxtNSzRtjdiRENgI/1sW1m4RO
+X-Gm-Gg: AZFdTZeRpIaHKRSULNonPrZQfd+QDApT9X1X37Isz7OwmVH9UsDXoONuNL7RGKZ59Se
+	2ENPWCQyOkR9SO6roDbqscEZ4in5lYIXIZlvShNFNVJRDBeZpsA+mrjTfRwJJgn/runU5ouCjCg
+	N5MpRx5EH6SRkEJ6csj+hNYZ3682n+MBBXXFjU/qMuLOIwfEfm2uTnV6XmPd5ZYPLzUyOx9qRUu
+	kdLKt4c142WvpYdkWIacu9uyGl1WdlA/685s9uOU0AyDzOeZnQZ90fIOwIkHpsC/pAKjDh2sCZR
+	QFofIiBqlOFWQeRkuzJG6vZwCKqJFlzTWit/zvh27CvEUJWaT2Mb+r6IHKxoJ1JyCpt75U3gkgR
+	Zx9I5D/enwG5BPPYK78zgDeFu5swGhQo05DxpvOT31LLnhHAvOTTgd5iiac81WR8c49vc
+X-Received: by 2002:a05:622a:14cb:b0:55c:6974:3ff8 with SMTP id
+ d75a77b69052e-55e389782f2mr149056891cf.36.1796647890118; Mon, 07 Dec 2026
+ 04:51:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,34 +101,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Alex Guo <alexguo1023@gmail.com>
+Date: Mon, 7 Dec 2026 20:51:17 +0800
+X-Gm-Features: Aa3M54pVZ3FY7NfoZW3A_7Tk2zC46T6J7YaUHRvivIEOOkGMSOd5-IS4-KexF2s
+Message-ID: <CAAi4Z-fnUn4d-XgiRNw7r1V-pz9k6t6n4_LwhH2CewLaPUHf4A@mail.gmail.com>
+Subject: [PATCH] wifi: rtw89: coex: map DB_MCC to 25G_MCC when bound to 2.4GHz
+To: pkshih@realtek.com, ku920601@realtek.com
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Enable the DRM accel framework and the Arm Ethos-U65/U85 NPU driver
-as a module, used on the NXP FRDM i.MX93 board.
+_run_coex() translates the Wi-Fi link mode (btc_wl_link_mode_v1) into
+the old v0 link mode that selects the coex action. When the BT RF band
+binding is 2.4GHz only, the switch handles STA, AP, GO, GC, SCC and
+SB_MCC, but not BTC_WLINK_DB_MCC, which falls through to
+BTC_WLINK_V0_OTHER.
 
-Acked-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+The binding can be 2.4GHz only while Wi-Fi does dual-band MCC, e.g. STA
+on 5GHz plus P2P on 2.4GHz with BT active on 2.4GHz. In that case
+_action_wl_other() is run instead of _action_wl_25g_mcc(), so the wrong
+antenna phase and TDMA policy are used for the dual-band MCC link.
+
+Map BTC_WLINK_DB_MCC to BTC_WLINK_V0_25G_MCC, as the no-binding branch
+of the same function and _sync_wl_link_mode_v0() already do.
+
+Fixes: af7f59e8e876 ("wifi: rtw89: coex: Add Wi-Fi role info version 10")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-Changes since v1:
-* addressed Tomeu feedback, modified commit message to specify FRDM
-* dropped RFC tag
-* picked-up Tomeu Ack by
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 331ff5827dd6..0565af5624e4 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1089,6 +1089,8 @@ CONFIG_BACKLIGHT_GPIO=m
- CONFIG_LOGO=y
- # CONFIG_LOGO_LINUX_MONO is not set
- # CONFIG_LOGO_LINUX_VGA16 is not set
-+CONFIG_DRM_ACCEL=y
-+CONFIG_DRM_ACCEL_ARM_ETHOSU=m
- CONFIG_SOUND=m
- CONFIG_SND=m
- CONFIG_SND_ALOOP=m
+Similar fixes:
+- 2a6d8f2de222 ("ice: fix 200G PHY types to link speed mapping"):
+same shape, a translation of an extended constant family missed the
+new members and they fell into the "unknown" fallback.
+- In-driver reference: 4d9f08115092 ("wifi: rtw89: coex: Change Wi-Fi
+link_mode_v0 translating timing") added the no-binding branch that maps
+DB_MCC to V0_25G_MCC.
+
+drivers/net/wireless/realtek/rtw89/coex.c | 3 +++
+1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c
+b/drivers/net/wireless/realtek/rtw89/coex.c
+index 61e8b601ca34..f41476686199 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -9277,6 +9277,9 @@ void _run_coex(struct rtw89_dev *rtwdev, enum
+btc_reason_and_action reason)
+case BTC_WLINK_SB_MCC:
+mode_v0 = BTC_WLINK_V0_2G_MCC;
+break;
++ case BTC_WLINK_DB_MCC:
++ mode_v0 = BTC_WLINK_V0_25G_MCC;
++ break;
+default:
+mode_v0 = BTC_WLINK_V0_OTHER;
+break;
 -- 
 2.43.0
-
