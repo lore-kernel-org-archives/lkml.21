@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635507;
-	b=oVWB7SGWWFxtU+J/JrPZfwoPn9Ok9xRcSIeRV0+dW6CK/y4tkpU/D4lwwfnco6lv4h68
-	 wl4XdIYv9/fZ2Npy1nz+a3+5Vh2fNXfHsFqmmdI8WaDDoj21jSe/fIVhRx52gntWxm/TK
-	 P/xniMCwW3sOPpN19i/BH2klwJp11iPUZwqUgMb4xocDNwMUf02yJ3qDngnZYuHBCVkJe
-	 CXBwJv9d2UsOeCVwJMI1Y1WrAwLZ8bknJOHffTMlJHlGdhJSxgD9jslvBrJJoYoSFUE6X
-	 1+HvEsbG4GeQhD/VdiUrOs7VKexENTF5LbdIbtKYpo0o8po3evL4VTPxDUH5obb4XJA==
+	t=1796635509;
+	b=rNcJdOzK3/WLK2JQskPoxZtcuazogxH9PuIEicuX6eHAsWCLMkHtOJ3gAGe4ycUWAN11
+	 s1SdczDmbFUEhnzvv2ignQQboCjg9MlQQ7Ea38xiqvP/7WyfXYh4Jhd1XkputYlV4EO+V
+	 NYDx7KM8Y/SDktem3gdkIEurxS8EOwkooxnm+0ca3chKxidpfwycDey//CoiWhIm5yup1
+	 a4r3X9ul3ShQJOJcKi0+WAdrxLgpj7GExktrZo/RSAGvjkfOcH2MuNE0fzlO2rn/iB4la
+	 5ijVfgCeCeKlqB2TtctCSEp1Q+DqCsBQUx3jh/IXVHbt8Y9YUPqd2ojJA/2gXrXWzTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635509;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=PnYfE9InmMHJW00b5eJwRVD8C8+GFzlYhy+2iNJWe8k=;
-	b=EAO1gKq2lkMv5qU1YXiOuzWP4uaWqBdrqbpqyFfM1sI6xowcmCqzLddqxIwu35kEIwxy
-	 4OCDW3GVQUG0U/9740NSbq+79CZ7iEKJ840TJ9xC6o5vmG3wSlCR518x8mEOM40DUeWqT
-	 IhkfqEEl5R2zddDMhtAp/TVH2ezVKIP6r36YjTJg74S2Uf0LChPTZmkVCp8IXoWM2EDSj
-	 zjQxYdZMtwfpLpBSZ564r76ocnt5FLSHoAjrMagiPOzsNL7aCOrPgdGipyeSIq15axUoV
-	 FXlPqxt5uxDrWLDsk+7B8vhef1eh2bj3SZTl4ohr0DQsSOiF8o0Qwwpb8kbhx3QBIXg==
+	bh=/yU9bps965ObDG3gGh2RbxqkIWsRhx/VX9pf6XAECCo=;
+	b=hXNu47FB9N646HIa7QDPmC8/IYgcBrBVbTSaHFrBBRGhWxsUR6GNEmiODSl2GZ2Ir3gW
+	 m6Z3PklWoom66pm5ZNyrAc5JcJw2qfbFFYLh1iGSTmwKZ5qhJWZ74urN0t4Uh0HRO7o5y
+	 /EhwJpgAj65elcYO56/EbJGNVAB2W410gPyKVMSRn0mJ/NXF5/jtTiECncbqFbn8UwRTf
+	 BbNXKcKnzK9kCFt7q2nUXFii8A97/Ks556xzZ2sg5ExMBWz7JIqPYgG+EaYqcLL+BrQcB
+	 6PWop0pjc9SOMRebb0ZJwkxMSvnfdIJ3t/0u7EA+6GFMuQMKn+tM6Fov4fPnhzT+oXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=GDWlYpCs;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RPBC3klK;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E538D606A332
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E538D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A207A606A695
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A207A606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=GDWlYpCs
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so27245655e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:25:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RPBC3klK
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso19813795e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:25:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796635505; x=1797240305; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PnYfE9InmMHJW00b5eJwRVD8C8+GFzlYhy+2iNJWe8k=;
-        b=GDWlYpCsvYPJ5DKu+LNbaN7FXdGWHqWoH9rJxZXgnfvCDbf+XfOY0BrAjwZvjLMio6
-         BBHgNVS5YeY0LeMtAGk8wUM0K3qXLS8myVmeLD4tuWO5Up9uAnMQJWwhTCWOatSCunYf
-         G2IVElifxPPVvP4pDO5WYSYNh1vlevx8uMcv8uw1hc4nBsjI/MnolCYjeacAIbfgDCQP
-         UgYqB3s8txrQrv1ODTMpvc/UEm1k4gcdMxUUy8G+iDE4seZH5bnBJMjDW9pBt7P6d2qU
-         M6lir6xFXM5/H0hf6RSkgkF+eB4/ja59zC1z7zgBNZL9DlyATkNehi224Ts3Qvz8XR/k
-         YPQA==
+        d=flipper.net; s=google; t=1796635507; x=1797240307; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/yU9bps965ObDG3gGh2RbxqkIWsRhx/VX9pf6XAECCo=;
+        b=RPBC3klKSatMQ87QG1Ql2Ux9t5dRFvsvwgOoa9sYo8j3fYb4jd7kNewx61fXjsomsM
+         vmBBv9zrxUDGXZSzz40jbTu+Wi8F28Qv3ZASIPX6ZWWlmXtNAG3tYiy51zd7oeoRM6iu
+         AQJEHflDCJBX4T9JaBy5+qC4Sq+pjr6IHet+iMOQdlIsGN2ub/18zMeL8rz1WYq7gIJc
+         ZJ6ZuWyVcyUeK6Z+77+3eWfO7ZAzeJp+nY+qn8oacz1UiDvdvTlIQr3t322pcuXx9PwD
+         JThP/ze/euSQY5zVg905+JBLuoMh4W3o+QbhRya/Yea8dMZyxDKqyVKu9opf6iacMYjw
+         FCuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635505; x=1797240305;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PnYfE9InmMHJW00b5eJwRVD8C8+GFzlYhy+2iNJWe8k=;
-        b=i7WlmQrRK+TZD8NXLnpsmOznlMalL08DFXzVi+EBll3i+BZdlYBX/hrb6y1CdLmp3i
-         QyS+rHdRztYmk6Dt1VquLdI5m1MKctPV7QcQd4Rnd1SdW+Yz2oGttX1LenhbLL0Y4Kst
-         o3z2203nykM3f2d/a7O6Bqkws9NcpUhO494KV/Jd5x8NXE0xvPExG2zSyO5WYZRCMyJ1
-         7xBnuwLMqy7oOLVMb2tysavTpO1r9qKmFmDUII9xZQb4IA5nBP+63JoWX3IkBUcZMUwU
-         cj6u6LwTa+fniXkzb2+Q8C/7rKzkZ1AlFrCaYguA4d7chAX5cPRskYX2u2xd1rBcV+Jw
-         AplQ==
-X-Forwarded-Encrypted: i=1; AL+hErFALTmI1SCm1SH42TPJYzgABtAyPS80LYlJX0rcxWVPXJMLzxZJzJ+WO2jHHs6JZKvtkWKIfzPgjRQBitQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oiDi+fEbUfA3OASKSSBVWNaevbG1vi+KPS6vGTRy+Q/gQsq4P
-	ejojjcWM8iYF79OEGNBoE910lo7RbYlQxt4p7/nuHKngvYcIcd+CY/aggXcklWh5Q/o=
-X-Gm-Gg: AZFdTZdfYwSt9oXYpIwwemjUiBnP7BwX3HuvE0t0tmqg7sCteYXbNtj9bmCac56yAoO
-	E7Su9yoJikShhgkSRpp0vsb3NGII0BoSxeTzWilDcHLoDtAr43baZREWNSZXZfJzoPrBWBcoiIj
-	HlZKFiu1w+4gJPL09DqsCpSGm1Fpkter/CE0GpFZTUjrTJr/1IL0lVmF9I6I2Sz1CbyhQlfqWxn
-	eL69sqVlvvKy+vK5Cr1o3hWsxKVXPCxkc5xtPkAvgPX0AEVpQwkMTISX46MGLrm4m3j2wz9S4T7
-	WSG0wansWTw/yNlWUkXsOXDGJ6QPjz+yuxgbqslfjCjRP+KgaXHXZpanU2oqOopmcZ7D05OjDXN
-	O6TSU3+gbUGHMCOs2I+wP8E/VyLogOfnZFMwt2PQQoTfUaaDrqabV1K4O8POdLaQFi+koKGJZoW
-	0vRyPTq0pDZGMx86jnJskAFYlV6ZByoV5PNN06SSmXmZ+o3qefCrQB6meWrUpkCmEOroYdKjTk6
-	25hbpGb7ElP1A+eOgjVsIffVnD9loClq0LNZwV8IX/ptduPJrRKZxH0iLlF3k50LvqseQJDmPs/
-	7sSENlcx55Ws1usy4Bhgr/xVBh7wdbUf/LhTPpnd1Z3P54rSt+kCG9w8kdXHi39cr0fuW6gLBz9
-	KRbE42tUE
-X-Received: by 2002:a05:600c:a106:b0:4a3:5a7b:6002 with SMTP id 5b1f17b1804b1-4bbeb8cf96dmr149629455e9.28.1796635505241;
-        Mon, 07 Dec 2026 01:25:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796635507; x=1797240307;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/yU9bps965ObDG3gGh2RbxqkIWsRhx/VX9pf6XAECCo=;
+        b=EqVSV4IiiHSRrOI6O/HLU2b1MF3BoElhi9CIZ7ujOzRSSMF8mk5luDm30PIEMsn6U+
+         ObhzW3kW2KCRjK753hp7LjO0Q/ehCQLgjLq3UP1TKp1PSdwP6KOsRW+cpiIL71e1/DcX
+         G0VXoyuM8aMNMH24m8/f5lDUO5VId7PlSt7RHNBP4tZ9bBy9a0H2fStKkFCiU/O8nL3n
+         Kw1S1TmW2F0+gUfuezO0Nvg6WFw++NqW073jsEs6U4oWt8hKZ4uU7vE2W3V1zhmmenfr
+         io8gAh0HB+EiPqGtIVID2AET+oUJTJ8xnP2FQbYddxJNufLaSCb59yHo+znk08iAfpL/
+         02EA==
+X-Forwarded-Encrypted: i=1; AL+hErGnUy0FN48vY4Xv8FgSCMSCj+MSqI1FgWNHa0+U+Vlaa/FYNy/P73eOhyBcu3mVpl2iXARGgQfcWl+oHIM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RlFnZl7sdrXvqW67MoWdNCKot1lBNVl5uMPZuVBXy1+jkbx+E
+	skCJE1/c06BjJ0Nl+GqzJK6tcHJwls+X6aQT2aJR1eu3CjgpCRwWLH2bTUcS1xHZWbA=
+X-Gm-Gg: AZFdTZeS1uD6YnpY+TUAmtpaMHlu7z4vLZZCreFbg+6GfavZgfg92bUad9zwYUsSTnj
+	js0RkEpgNtdp7TM6W4o2j3r182EqdiPVwziNrRJwDToQbka7oCVdIv/hVn+e7RPKR6YHAppgWWQ
+	Kq9AvaSdqGV3sZHfflij4zCkRsvtEpZRROFn1KXo7IxJ9QFxl1ypqpJ3lnk4hnT1OYsNtBrvorv
+	wE7S0XhNliIb3MG5K/QnyWIP///xC6DDTqieCY7ZW8JUFL96Wd7UpZ0mBFEGFcYC8HTbouOHiAn
+	VbKICpLZ5KeiRKZSL8vLEe9KgVXQ75/YAVRZBa5V2vrs1ESHUGkO45kRpwQJ6+ekEvfbT07tZhD
+	/k6nHTmMF1vh/FMoP9ElK5c9Hgo5UuRDeGQJqqzcKF3nXiVrs5QpOYnbKHx9gmw0IX/wokcMHs0
+	9pyowVeg2hRY3yVYJ4rMjyiaNjV2B3IcusWLZqs+LRsD45IWh6GxnxmdTow/mclIvU8i6Jzn98y
+	zNkUc8kIkrduEa5EEO0XB3DxV18KuJZW0WRTdPaidCgMpkJjWiK9fwOF0nj7h9cBi9FG6+tkhCW
+	yVynocM6et4F63FVqVnlUXBHT05OH5wwf2gqGQNPvtR6+2MWFeWQPlz0ZWTVczNhGkM6I9gS9vw
+	pBndzGJYq
+X-Received: by 2002:a05:600d:101:b0:4b7:6b96:e431 with SMTP id 5b1f17b1804b1-4bbeb8eb4aemr113674945e9.28.1796635507089;
+        Mon, 07 Dec 2026 01:25:07 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm647058565e9.11.2026.12.07.01.25.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm647058565e9.11.2026.12.07.01.25.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:25:04 -0800 (PST)
+        Mon, 07 Dec 2026 01:25:06 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH v2 0/3] power: supply: battery: Allow separate charging
- limits vs. discharging
-Date: Mon, 07 Dec 2026 13:24:44 +0400
-Message-Id: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
+Date: Mon, 07 Dec 2026 13:24:45 +0400
+Subject: [PATCH v2 1/3] dt-bindings: power: supply: battery: Add a charging
+ temperature range
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,60 +96,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NTQ6CMBCFr0JmbU0LyN/KexgWbRlkjEIzrURCu
- LsFL+Dyy/veeyt4ZEIPTbIC40yepjFCekrADnq8o6AuMqQyLZSStTA6BORFxJRjGvDlBB9iVvb
- 2knc5ZjqD2HeMPX2O7Vv7Y/82D7RhH9yNgXyYeDnOZ7V7//zMSkih66LUpqtMJe21f5JzyOcRA
- 7Tbtn0BLZ7/utYAAAA=
-X-Change-ID: 20261109-battery-charge-temp-range-37fc54d4e3a3
+Message-Id: <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
+References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
+In-Reply-To: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1701; i=alchark@flipper.net;
- h=from:subject:message-id; bh=NjrbpwAnEyIIdpm2PGgvXbbmGT5Ox3+ooubq1RLA39w=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWSLVWeJNIudCXOcaPughFv+3R1NQfVN0qL3bN0ddBXi+
- Mymsep2TGRhEONisBRTZJn7bYntVCO+Wbs8PL7CzGFlAhkiLdLAAAQsDHy5iXmlRjpGeqbahnqG
- RjrGOkYMXJwCcFsnMfwP61j00K9i4kWeybM2PZj8yuvP+iu5jsfXvPGaPz9z5nfVzwx/uH9lx+6
- rnCbYxJBUcrol0O3LRh6x88fkBSeWtqt076rkAwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5027; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=6hIG8Dhrk2VtKwexINMTuuskd2xJDGDqqOeiwWOUZwM=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWSLVRdJsrrfvKfN/d40tb0gYdX+27lsG+f1h877MyNkS
+ ch05b/HOiayMIhxMViKKbLM/bbEdqoR36xdHh5fYeawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyMdYx0jBi5OAZjqt8qMDK0nTRpvpd9sY51psTly3pVvWeemWSqfl2nmvsK3voul+QPD/4qNJ8/
+ r32oWZXJRvHvmToqLlEzA+k3Jr2dw7XmS+eHdZxYA
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-Some batteries specify different operating temperature ranges when
-charging vs. when discharging, e.g. charge at 0C to 45C, but discharge
-at up to -20C to 60C. Current DT bindings and power supply core don't
-allow that, so extend them with additional properties so that a separate
-limit could be programmed for when a charger should cut voltage going into
-the battery vs. when the system itself should shut down.
+Describe batteries rated for separate charging and discharging
+temperature ranges, such as 0-45C for charging and -20-60C for
+discharging, often with a reduced charge current near the ends of the
+charging range: operating-range-celsius holds a single range, and
+existing users read it both as the limit for any use of the battery and
+as the limit for charging.
 
-Additionally, allow the DT to specify voltage/current limits to be applied
-when the battery is being charged in the "alert" band (either high or low
-temperature, which often requires derating especially at the low end).
+Add charge-range-celsius for the charging range, falling back to
+operating-range-celsius when absent, and state that
+operating-range-celsius covers discharging. Add the charge current and
+voltage to use between alert-celsius and the charging range limits, to
+describe a reduced charge rate near those limits and none beyond them.
+
+A missing half of an alert charge current and voltage pair falls back to
+the matching constant-charge-* setting. alert-celsius is expected to fully
+fall inside charge-range-celsius, but when it does not,
+charge-range-celsius takes precedence to ensure no charge occurs outside
+the allowed range.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
-Changes in v2:
-- Rename charge-temp-range-celsius to charge-range-celsius (Rob)
-- Rebase onto next-20261204
-- Link to v1: https://patch.msgid.link/20261109-battery-charge-temp-range-v1-0-a967abd8b80c@flipper.net
-
----
-Alexey Charkov (3):
-      dt-bindings: power: supply: battery: Add a charging temperature range
-      power: supply: core: Read the charging temperature range and alert settings
-      power: supply: samsung-sdi-battery: Set the charging temperature range
-
  .../devicetree/bindings/power/supply/battery.yaml  | 44 +++++++++++++++++++++-
- drivers/power/supply/power_supply_core.c           | 16 ++++++++
- drivers/power/supply/samsung-sdi-battery.c         | 12 ++++++
- include/linux/power_supply.h                       | 16 ++++++--
- 4 files changed, 82 insertions(+), 6 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261109-battery-charge-temp-range-37fc54d4e3a3
+ 1 file changed, 42 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
+diff --git a/Documentation/devicetree/bindings/power/supply/battery.yaml b/Documentation/devicetree/bindings/power/supply/battery.yaml
+index 9575ee1491bb..6c034609621f 100644
+--- a/Documentation/devicetree/bindings/power/supply/battery.yaml
++++ b/Documentation/devicetree/bindings/power/supply/battery.yaml
+@@ -111,11 +111,20 @@ properties:
+       for each of the battery capacity lookup table.
+ 
+   operating-range-celsius:
+-    description: operating temperature range of a battery
++    description: operating temperature range of a battery, in which it can be
++      discharged. Charging may be further restricted by charge-range-celsius.
+     items:
+       - description: minimum temperature at which battery can operate
+       - description: maximum temperature at which battery can operate
+ 
++  charge-range-celsius:
++    description: temperature range in which the battery can be charged, within
++      operating-range-celsius. If absent, the battery can be charged in all of
++      operating-range-celsius. Outside this range the battery is not charged.
++    items:
++      - description: minimum temperature at which battery can be charged
++      - description: maximum temperature at which battery can be charged
++
+   ambient-celsius:
+     description: safe range of ambient temperature
+     items:
+@@ -123,11 +132,39 @@ properties:
+       - description: alert when ambient temperature is higher than this value
+ 
+   alert-celsius:
+-    description: safe range of battery temperature
++    description: safe range of battery temperature. Where a limit of this
++      range lies within charge-range-celsius, the battery is charged
++      between the two limits with the alert-low-temp-charge-* or
++      alert-high-temp-charge-* settings. Each of those that is absent falls
++      back to the corresponding constant-charge-* setting.
+     items:
+       - description: alert when battery temperature is lower than this value
+       - description: alert when battery temperature is higher than this value
+ 
++  alert-low-temp-charge-current-microamp:
++    description: charge current in place of
++      constant-charge-current-max-microamp, while the battery temperature is
++      between the lower limits of charge-range-celsius and alert-celsius
++    minimum: 1
++
++  alert-low-temp-charge-voltage-microvolt:
++    description: charge voltage in place of
++      constant-charge-voltage-max-microvolt, while the battery temperature is
++      between the lower limits of charge-range-celsius and alert-celsius
++    minimum: 1
++
++  alert-high-temp-charge-current-microamp:
++    description: charge current in place of
++      constant-charge-current-max-microamp, while the battery temperature is
++      between the upper limits of alert-celsius and charge-range-celsius
++    minimum: 1
++
++  alert-high-temp-charge-voltage-microvolt:
++    description: charge voltage in place of
++      constant-charge-voltage-max-microvolt, while the battery temperature is
++      between the upper limits of alert-celsius and charge-range-celsius
++    minimum: 1
++
+   # The volt-drop* -properties describe voltage-drop for a battery, described
+   # as VDROP in:
+   # https://patentimages.storage.googleapis.com/6c/f5/17/c1d901c220f6a9/US20150032394A1.pdf
+@@ -200,8 +237,11 @@ examples:
+         ocv-capacity-table-2 = <4250000 100>, <4200000 95>, <4185000 90>;
+         resistance-temp-table = <20 100>, <10 90>, <0 80>, <(-10) 60>;
+         operating-range-celsius = <(-30) 50>;
++        charge-range-celsius = <0 45>;
+         ambient-celsius = <(-5) 50>;
+         alert-celsius = <0 40>;
++        alert-high-temp-charge-current-microamp = <450000>;
++        alert-high-temp-charge-voltage-microvolt = <4100000>;
+       };
+ 
+       charger@11 {
+
+-- 
+2.56.1
 
