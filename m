@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649485;
-	b=dOCjb3mDvP+iO88z+LkDuaBOErHQttfbp8kr4bwHTlKVPX6OwAk/KVBv7Qih5dICwBhX
-	 IKjG+UdqXfqGA6zFYhOH7agh05qR37fu23/hxgkC8wGfTVFc1oinAIN5PEkQgk1Xzyc/6
-	 VrZ9/WvG7GIGCp4xpWR7Ma3KzwzMX7ox0v7oUWP5gOkPnYbEM35S3wp+Xn7hNsYj7VoYX
-	 8PYNQ76JBVKvrKSnEzZ+jLnQpK9abIFL8CkHQiKPPkfLoIPZhaUhxhBsp0Pd5hariop26
-	 0e2jzogBgyhrVcOPF1l17oiZAXjcbelnoruiAE5IR4XGtdoaLaUNwsRA2V9dkdwmypg==
+	t=1796649493;
+	b=ETJYm66lVlNdh6OwF0ZFXeHXmCgNK0OcLqBdfCdITD0mlIXxc2+/O/OqWhmTJPqs1YVS
+	 NlqcQu1PkE79z0lH8aDNi0wKYzKANyp2FhUFtwlp5vSm0AQ+aq9EBAGuYIBHlmf++f2WK
+	 56yeCudNvzJTWmD70t/57jw+NN6zFFm7iiRO9RWgYh5wztrpJWti4yn7ytkvHX96k4ILC
+	 N8adO9bBAc1FCPLpwxFKAQvBrXZoC9ZngkGVz0A06pv4S8Jo9XA8MfK+ZbOiR0oMfqS4o
+	 E5nyqVYk5ywq18Y6rKuNkqG+LUK6oqcVKnRHHD5gYW1ujnMYGrLDrN5UgjRd7wvKtsQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649485;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=577m6ceOUGhW8KoDEDK9TULlRXPoqrLA8z+NqxRfrb4=;
-	b=NEn49QAkgBROVkUQgIHfnovGVOb9ziv2srkjbjDBXAECtvX+aixifzoVMwDI6ThXtsTE
-	 i1UcDNVe2kp179eRiL8YqGFXiMbTryVcC8BHQqgs9KUrUCFFPy9XQzJf/YTIr/NxMsrHc
-	 WKWd/fHBTw6hQk88GiFBKuecG2X9z0evqc51bPqnkt0L/TeZ5+ijOt6HVlXJIT3jtp/NH
-	 sNJsvjhlAK5pO6RV+5ZGj9Kz4Fq4mNud7kcpBGC7epdvlSwwU70FcPWkKHzWeO5/rs1VY
-	 nN3kS0qm8LGV0I2d2cEipJ2ZdElCfLqgdRZGJ2vBRAKDjU140ka6kRKEVZcQd+FeoSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649493;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=I3IbSR/NrBAEl3uQzSe4fsRQ+2dtxHKZzyX4gXh/0Ddcj4z/Qb0hOSQcEKTEcudLhPYv
+	 9mUX/WTkvutWXZQV7l3QWDhUrsSu75kHSK8sYJfRNRL+JvIs58p3Z3iCdMo1aKAVcEuNC
+	 wg7csmftLL6TCit5w/3EbFDXQ6iSh9+jt9MS0cWxKU14Pm8byURRr4Q56La0WOpvw4/os
+	 U8c/Gm/iDf9dFGfhyh4J6K7DFnTHgeGLRNNQsvr+eIWn68orhOn0rmgxY1dTFdGbb8XxZ
+	 rCcqXmF6WLEFGVz/JlbtsHiP4kDidg6IMSBdeKwtp6dqF6JzCNdP46GRa4SI6VHtkhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcLf6hrH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiMjpgOo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC84606A32F;
+	Mon,  7 Dec 2026 13:18:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiMjpgOo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796649492;
+	b=0vKEq4dJ9TtF4udBAgxAAFT+DsieHGcX7IvwSKlqZgMvvq3oFazzCra1yk8+xL7cDRgT
+	 kKR9PpVDwaQRi41KQixchScMPQYBgb+4IaSXn1b0+gIjbIi5GNDtPz3zrXBr0a3cKdM/d
+	 kSF4HzbZMDxhb1j/t6ACXHWqzVccbJVATGFjFzK+0qXoVlamitrguuXfDEOPh8MAnlsPS
+	 fhpXe832QPCdKJ9lLCNnm9klCepB3AfwK78ypbaFnEZwx1cF+7OL5FjW3h7Y2eo+2G624
+	 abcMvNW2pfIhzFUczns9ZFkYzxNzBNWXqxofCxwhCd5nH3DVL92XjY5PJWWGUlsHB+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796649492;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=EJsbrJKNqPxXYKkW4Ov3eR7KhE5hxp4jbIgrKUkVhyfso3vqrEtBdNuVXndOYYS4HRJq
+	 AajupoMPQoDA5rY5LsuJR1hl+f7RKSNsH/Ol0UcBmZrifUp5KFxqRd/KIDE+oXOgLcQRS
+	 Q+64/49h86/wGvX+RGKN05Khu5LFcGXTcHwDlWMRY6rre3cfivuvVY8Wq7RuXNK52qd79
+	 5QJAppxQq14Xa0EIMz2Id0yd6we6YIDM3ez7OXY57nec0Pfm/grfqfdnqXfKUF22hObuQ
+	 RFHwVCZHc1wTxnPxgKkHdf8KmUkTisO9VuLi1KSRgK4dGgAwM0viMHT7MNchkaEbyxA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A674C606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A674C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcLf6hrH
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b01c2f2aa1so12171111fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:18:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796649483; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qRPhis3OM+eAY2jbF/A1Cpw5FtBqS86IKELQ7M2KbKrmn/RRIjQioYvwu3k9QWMnVH
-         ZWEFs8modaybKJ+PQpAqyGoOZ82fcoI+EDO50OIQiI5kh0ZkwZfXyAYE7UW03DIF86Zv
-         EkfQW4+qf/7JQumeSHVT7+SZncmk4dtGWJomFStJLJ18TOLBtPH0pursAKNPnttEmaWS
-         +53SYpTiKRQ0pcE5qeY4L2yJ3s8lAr3zd86bFkF5D/K4gdrQPmW68w8I1XJ/BiybzroD
-         ciWAnMaPfPkKYJDlElnIwpqeDrEwofG2JpJN0X18dODOjQje6jesKiQ3YvPAwmeXc3FB
-         baHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=577m6ceOUGhW8KoDEDK9TULlRXPoqrLA8z+NqxRfrb4=;
-        fh=F46dvprn9ITHHMG6I1J3bBTCdTsEA01AjXeSE/rgmlY=;
-        b=GU+57k4hfNot8I19ZEmQdPVMwH1bzAqMPFnVtJkhlvwINtR71c9r4NNgEtXGzLXOcT
-         wdIOE3ExQFVdnhHg82WmnwHxLiz3BA5vlghl8W8UJ7Ph0dPBjNDQl1jW4S57tBSgQuqY
-         4gq9enU9BUmv8KMI6Q5sY0rDVfB4qaemcw8AAfg5KJwzWH5A9/dn+vrOWli3dRGIndrE
-         DPWniRyxtubfHsO2rq3n5gCRZ6TNy+M1mlxJBV2bRgkPuzSHs0v210w2eFoXHOakRpPm
-         ZK5TLrWEbds+4b/AG4c2AeYkYGeAE4t16BqCSdMQHMXC7axBZY+HitEA0n1SIzp+D+Lj
-         frgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796649483; x=1797254283; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=577m6ceOUGhW8KoDEDK9TULlRXPoqrLA8z+NqxRfrb4=;
-        b=qcLf6hrHCUpRSCIcU0Z+7umlJlj4nQCaANbVcrisAEdy4cPHTo0XIoBd7agCSdUbQ5
-         YyAKt0MvoFeAhaw7uo6yu5c1UT/qmR/yHi7F7rrZb1lESAmLGO/BXuDuUHvYtn5dlWrI
-         YXnFp60IS6N0NiaCFNh3C1NDpysHvYUODq8lCeZe8T9quoXW3G1aqKQ9WtBxvQIWfKxe
-         PqgFsa2qAGS3y2iOT2cFnRT5TP5sRwMVj0QDhb9vuXueRsNcZt9tv6zn4NoWPlZo6rK4
-         ucGvH9qLgbs6Gs+AgXp5rdcuzt6pa/S4D/kZzDvOvVYx+jffU/v/nqKaoD5d4jCAq/Zf
-         vNqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796649483; x=1797254283;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=577m6ceOUGhW8KoDEDK9TULlRXPoqrLA8z+NqxRfrb4=;
-        b=A9xCqlyYqzOhfv9B3+oj7fR9FMYXn8lHV/4VMuKOBIq89w7m1pupsxAIyV+3UoJpmg
-         fVhEUXRpAcwpa1Y82v80fEw34ezMD6ontHwRJKOC73DaT3sNOCNb2fGYMgcgfsIBdImp
-         OJUy5QLoz0Nlw7O++9GZeifdd2moYP9hWaB6rDA8bhkeeWFBGAahwjidhl/zuJ+tLdPm
-         CB2kCYTwEFUKpPFaFfkFVj1QTdVcdjYvp01K/IAdL7RgzjgN+NjLDS1Ncwwq1PhKA/3X
-         nsE043kXzE6XS4BRJIlH8Up0XNeUOcaT0km4R/uvrZbp68bsRg7EyHKGDEl/KO5HOIsA
-         ESvw==
-X-Forwarded-Encrypted: i=1; AL+hErEnetKtkfyNdBNwdN3UCyxOFUJWaCEcuIALio5SdbLyNIMdAAwnG17QnDLK9kmDsm9+PELix/5M1XdmMAk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQ08/6m9uTACM49Imu9TuHjrKq6hiRJ2IlsAGzISLGgobOtyJM
-	+tSVvuCUJSCXnDKU9jQ643V8B8bW58eU0D5uHI5onX6U8z/cKrVKB7ejSd06z0qoNGjIjo0txqF
-	/XWZOq2oNMm5xgAL8/ralMqV6PYaG3kk=
-X-Gm-Gg: AZFdTZfr18fOHTPCVENuoFoMNiyysTIi7DbU4fP1hI2bg6GjWR6OIUrZoH0+shvAff7
-	s+0I++NnxNkt2GjOEBLBkaajRMACqOAfPXRYDB0WJLVaB0ZaLlO12DHLh8yKzxkytNMBjEBbSyN
-	n9ffoIjU+WTjEoo2m/iXRQhIQwIh/aFs0m+xBbtcmPKnD5G1EFEsQQnBH1KPtmr1vDe9uk062SL
-	vGQeZdn9uPJjtuz89ykslSrsrGbrUsmuBuKCbhNebtZ1nZs7InG5BUUGzhDQjtd5xIGgufaM/ZX
-	FD5NEpHLSPCLdNjWNV5Gv6o15SCLr2t0iBEzvFsWJiPjjXwotsxlz1ixsTKsW4gTMQNI+W0P5t1
-	ub2BoMpKz2GgmkSOdHk2ishAFORwwAwNSs3alYEubKosta+xEDGP/cjpWkV2pIlgglV8puV0ng/
-	6VPM9xGsJNzjps0CN1
-X-Received: by 2002:a2e:8a9c:0:b0:3a6:7094:b41d with SMTP id
- 38308e7fff4ca-3b0043faae2mr20834451fa.10.1796649482830; Mon, 07 Dec 2026
- 05:18:02 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 7 Dec 2026 05:18:02 -0800
-In-Reply-To: <e3d4b816-dfea-454e-bcc5-171b63ddd216@oss.qualcomm.com>
-References: <20261206-sc8180x-dts-ipa-v4-0-ec706490b5bc@gmail.com>
- <20261206-sc8180x-dts-ipa-v4-3-ec706490b5bc@gmail.com> <e3d4b816-dfea-454e-bcc5-171b63ddd216@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E13601F00A13;
+	Mon,  7 Dec 2026 13:18:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649492;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oiMjpgOo+GED+dXQj03uuOr1jJbFfwM5HoiDqnFbqZLONUKsrhHoNCNxZKgwGTE2Z
+	 onH2J/VVge6NjsV53NF8Ui9AUknW9qT3NKuwwE5+NTCaq4Dsb2jGdq+OybTX0IvyWF
+	 wPiAarWZZx3i7t1D2Z6GTv6H8+9nfqL1MZiOWl4noOO0Zo66ajEgr/k3YHge5jRXVI
+	 kt5oJZqQo3p4fWzpB+RWhoVMxvx9SstfOg2FNCi/zbmR1gCuMJj1057FKmmHLz6fzz
+	 5ZlN63h7Qm6cVm3JQF1EkxXkDT3kAXTXOG01mUos72ZlGfhFG76/Kn/nlk9WSt4tqp
+	 m4QoXeECSevMA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D62A50D1E;
+	Mon,  7 Dec 2026 13:18:11 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 14:18:08 +0100
+Subject: [PATCH v6 1/2] dt-bindings: iio: light: add ams OSRAM TCS3430
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,36 +82,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Mon, 7 Dec 2026 05:18:02 -0800
-X-Gm-Features: Aa3M54qp2X4EfqURZKsflYk2Cev0-H-CMdCSx_7uzzTJYO1yeOh2tg8BYSTeN9A
-Message-ID: <CAPcTEm_V2yxfi=0wtzpa2M8KkiAGxEJpC57rSvf1LrfKsmH7iw@mail.gmail.com>
-Subject: Re: [PATCH v4 3/3] arm64: dts: qcom: sc8180x: add IPA node
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, robertijtsma@gmail.com, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alex Elder <elder@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-iio-tcs3430-v6-1-85274d6e0baa@gmail.com>
+References: <20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com>
+In-Reply-To: <20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, linux-iio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649490; l=2459;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=q35jOuAaw6WlLoAipasQOy6RMDi0sHCIbOPMW3iKJuI=;
+ b=A+nwnAM8lnYUeFacfftzxhDgR/byD1qCPPV+4tpM0NupYZ2Og7Ug3DGj+Khiajkx7xLw3SRsz
+ nq3ObvYd7cHB9VUFA9wCsncfBaF08oJhGzwvzXTHkrW93rqGgarkD9G
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 01:26:53PM +0100, Konrad Dybcio wrote:
-> > Delete ipa_fw_mem and the IPA memory-region property on sc8180x-primus,
-> > which does not enable IPA and maps adsp_mem across 0x96e00000..0x98a00000
-> > (matching the existing gpu_mem deletion).
->
-> Why though?
->
-> In parallel, I found that the GPU mem region should be the same too
-> (i.e. undeleted)
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Only because sc8180x-primus.dts currently defines adsp_mem as
-<0x0 0x96e00000 0x0 0x1c00000> (0x96e00000..0x98a00000), which overlaps
-0x98700000 (ipa_fw_mem) as well as 0x98715000 (gpu_mem).
+Add Devicetree binding schema for the ams OSRAM TCS3430 ambient light
+and CIE 1931 XYZ tristimulus color sensor.
 
-Would you prefer that I mark ipa_fw_mem status = "disabled" by default in
-sc8180x.dtsi (so boards enabling &ipa also enable &ipa_fw_mem, leaving
-sc8180x-primus.dts untouched), or simply drop the sc8180x-primus.dts hunk
-in v5 if primus's adsp_mem size is being fixed alongside gpu_mem?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ .../devicetree/bindings/iio/light/ams,tcs3430.yaml | 52 ++++++++++++++++++++++
+ MAINTAINERS                                        |  5 +++
+ 2 files changed, 57 insertions(+)
 
-Best regards,
-Robert
+diff --git a/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+new file mode 100644
+index 000000000000..085a70e5557b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/light/ams,tcs3430.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ams OSRAM TCS3430 XYZ Tristimulus Color and Ambient Light Sensor
++
++maintainers:
++  - Robert Ijtsma <robertijtsma@gmail.com>
++
++description: |
++  The ams OSRAM TCS3430 is an I2C ambient light and CIE 1931 XYZ tristimulus
++  color sensor with photopic Y, Z, X, and IR channels.
++
++  Datasheet: https://look.ams-osram.com/m/43d518b4cd81e3f2/original/TCS3430-DS000539.pdf
++
++properties:
++  compatible:
++    const: ams,tcs3430
++
++  reg:
++    maxItems: 1
++
++  vdd-supply: true
++
++  interrupts:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        light-sensor@39 {
++            compatible = "ams,tcs3430";
++            reg = <0x39>;
++            vdd-supply = <&vdd_reg>;
++            interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..ea8ebd8ccd84 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1489,6 +1489,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/light/ams,as73211.yaml
+ F:	drivers/iio/light/as73211.c
+ 
++AMS TCS3430 DRIVER
++M:	Robert Ijtsma <robertijtsma@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
++
+ AMT (Automatic Multicast Tunneling)
+ M:	Taehee Yoo <ap420073@gmail.com>
+ L:	netdev@vger.kernel.org
+
+-- 
+2.56.1
+
+
