@@ -1,62 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630430;
-	b=Y21qSz+vLBstFp1nLPe2sEPLnsIecGoQiaUneJbfP8Wt8Wt0y3xItfIV/XDaVbk9PEsa
-	 Tt+w1bPlmk2Y43/j8nAP/RxY3jpTeIx1CyJp6mWta8I4P6UESPVqcZpUzTmswKubHBLOn
-	 EilOuqM1g5y7rGkj6Y/EN7dCufBbVi6i6M0tvktwU0FtGDP40ISol0mi/HUfTUQthMtFF
-	 spfRVsbb+MT0TD5tRblZKIiXcJApTw5LlAeziaKFIBeQdmr9985SA1BzZuhOaYIu2vnph
-	 RnmCR+qCIc2M5nSDO/GYPG+wvPct+AqP4fAVCQJw/LczqLxiOIK1sHtDe2A8cq0OwgQ==
+	t=1796630438;
+	b=WIZw1/0jnjtpOVt3N0Fe2RceQtHvOX2eXvgh6BRp20fo4o37KTPE9kcFn/KQOkEKhTrL
+	 JTq2Uez499ncRLN6lbKA/dHWjcbv3xKLGDwDF5dSGnotvSClNHCYkL9o2yrRGyQ5cGWb3
+	 S3phkOoObW8WPVhV7P8vwHypaLjQ5A2OHSj/vKBo7fScxNkt1hDgcdIPsKVktIQfbwl5T
+	 Tb3UpwWSomS1gN9IIfb65fABFSajsZCA1DDD1EVLw993sO6xBym8nz05YKqq0QhVPLdfM
+	 AgPr/0+fX84M82KKbeTkPkdvmRNM/4XULIP2iCOxiJZVfZ3pll/yDSImzFIfKgF9j7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630430;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=qWLff2mK0bmx6WkDJoCao5hJhBRnZ1quk7MuWHCVvg8=;
-	b=rTNjziJ4JGvqTgg3uxmB76haTYlfIMMb8uOUbPlLp1XLYdCMHzJHMycf84G48gVWkPUJ
-	 HyhJd/czQ9HhTqocGH2fUFJ8mE5W3Eodkj9ljcNU7/OGUG2YYP6BkNVagXCGranh/6Vra
-	 k8vXkHm7FGiIEd7OQIRuSmeIOvWSpfu1hc+hBltdXqjRLnjcY59VGCTjl/huFPgdStyNp
-	 +bxHAkTRjMurBVCkM2h7yvWw7pO4+VVvBaoJWPHPhE3MrlhvYqgCFj1vh2Y7FxF772yYv
-	 F3LUQOvFN9gjAFAOtCYU5F/xhW/XGaW7KouDsMI04fqVulW7Mg/PolORrS2JqvhM4ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630438;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=T2qIr+I63cqo2e1u5aH+CR+2lJYCAkUxO5rm1JZLUck=;
+	b=M/FC7vZKqL+2m2H7o8mv2y/14eeglvivd4ifnP9IuiOtah8ykS5pzCbichvjbgjPblR3
+	 4x+F31nw5MCLQhaeYO0h0f6KUcAHt0+Hj190xf4udCStDbzGluNTWVgGPbHNDdQOO2R2U
+	 B4ROD7L+ZBG+qR67GWd9FucBj68mGDkBl6r2k6UGyfqGDYt4NeOj29LfwZebdBYJ1AKoH
+	 YBVzVVyVu+ArrXlFlkY6yaw0UkNWr5A/hw89l2AwnxJF6KRcbShZkn2Nymo45lmlxHODr
+	 CNtEAG+PRZCzPgd2WTgzAqi5lmfcS7aQFJbE71X/ou8zVTqmRRdZQH8zpduWOjKQgSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=pVwIZ8X1;
-	arc=none smtp.remote-ip=212.77.101.9
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YkiMJNFR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i+yUlZEB;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED922606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED922606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED0E606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED0E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=pVwIZ8X1
-Received: (wp-smtpd smtp.wp.pl 26539 invoked from network); 7 Dec 2026 09:00:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796630414; bh=qWLff2mK0bmx6WkDJoCao5hJhBRnZ1quk7MuWHCVvg8=;
-          h=From:To:Cc:Subject;
-          b=pVwIZ8X1wvJBYqa2E1EN6MDwj7+x+EkZCZJV26LSe8ynaYpHk+2MScs967fV21BmC
-           1FJeoOcK9ydLbatkq/t6czoqNir7wNaZxb+Y/Lh0IGMrqXyfJg0G9D7MTba3EEYLkk
-           09O8Rq+s0c+zIB9UjY3VR/cEQtw1swn/owkVhKpy7y0vn+odQuAjOVHaNV5daq+QDf
-           NiZl6eyYtI4uVE+Y495uerlA4rVJa7gKLvgsQ2jWyvFoTl0pP5q50rqEtCqngS0Dh1
-           GqludrV68FBEd54Gu/3nKotH4NhLAyw778uZXnqnyf7dkePOtIV0BiRngaMgDcUHpp
-           dWBFCxlYi5vEw==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <luob87709@gmail.com>; 7 Dec 2026 09:00:14 +0100
-Date: Mon, 7 Dec 2026 09:00:13 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: luob87709@gmail.com
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless v3 2/2] wifi: rt2x00: prevent TX_STA_FIFO URB
- resubmission on error and teardown
-Message-ID: <axZnjS9WbQ_JSZM_@wp.pl>
-References: <20261204060647.476-1-luob87709@gmail.com>
- <20261204060647.476-3-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YkiMJNFR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i+yUlZEB
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76kR1J333850
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 08:00:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	T2qIr+I63cqo2e1u5aH+CR+2lJYCAkUxO5rm1JZLUck=; b=YkiMJNFRKhs//YRA
+	NVHfl1Bmz6Qzx+Hlnu07caYkj45A5fqxXEA0eYi84rh3S+KlXTNJ/SjkxWMwBHgc
+	IPZ3kr9+anUCfl6fTiPZzJz7pUSIwKEj5Xb8Bp0fMs0hQ73WWwXTzd00SXwp0OnE
+	RyY+n8dlnobz9aNXWtD+Q0c08qugUC9QLGL8e93p3hWWTW0uzRS/fRIZ8HzODpae
+	15ku937vew4BhEnTLUU+FU2QGxQAzEveZi4GlI2l49RDwvYvj5uFXzQN9V96cAco
+	7R+O89+swxkAWKsdwvWqr3ZF4jQuyK67NaduTPw1yJSIvHkU0MoR82JBiyVxujFE
+	gKyvMg==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdqt9gf0p-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:00:36 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04053e460so29032855ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:00:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796630436; x=1797235236; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T2qIr+I63cqo2e1u5aH+CR+2lJYCAkUxO5rm1JZLUck=;
+        b=i+yUlZEBMLlT+UDuxi9RpF/YppF6jyS42aIe/zXYuWO6tns6IAwZieHpNq0o7lUy4U
+         zgnqiDBBpLDvFWCgOPkrI1tuE/eYd3r4V27H2JT3uZb8SR/nmbgnDt4+3hPkhq9dxXSg
+         qCjzlsXFLTqZOna5qnPHJb+vA+oHdC46CSXm0MFTpc9EKt5BKU9Gq5fGXvOBwGPozojy
+         izT+EeEw1WAxabU+dAiTCiZn2rmV6Fwe++3l9v7nVxaee5jPLVjwrHGw1HDygkWUnWmQ
+         zelB9ia7KEHGifvxnLC9PzRFM7AQuO3dwYEgxkd1MeiDT04zUP+Q/Zdh2sw8eqmtHgKL
+         AZZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796630436; x=1797235236;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T2qIr+I63cqo2e1u5aH+CR+2lJYCAkUxO5rm1JZLUck=;
+        b=mZmvnam6BxTTH5anJGwGLjOr3RQGvKZ1keuOwDwc8fYLDlD9HRfOaQBRF22EpfdJ9V
+         X7jjgHk33RMRCwAQ/pPjPktynCaj6j2VB2T3ugeoLRw0sY+WnRJgxEiOAe7K3yqScCWN
+         uW3+1oO74ID8qswxUQdeMkSFKGQDCwe6n5ZKNOob1BfjxmqPqduTbVnafRG+WB5mzuz6
+         9lZXz88dWZ24bVlcX+63Nahpk/ayiNI39VXeXSkxXzQX2ur1u5Ep0Qi0p67klvL35G1f
+         +32USSozb2Y3796UOT9AFXVxYlPhwNmKv5p4vM3yI9G7cFoN8b11dF1qaHjKQHhRBOPT
+         cvLg==
+X-Forwarded-Encrypted: i=1; AL+hErG8SVTfvAv8gwwOoHkg37AIwwPUiJk7tf7uiiKF8N7PkqoQFcM5FGszfWTQprEYNJdTNxg89PTN+IiXemo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+eTh45A5Rl5OA4UoGaF7qmF2G6xrw7m19c4AhcrBlEb4nDUoI
+	uwYgw5rHb7/VQbS+UUMHAEdOMGTC+VrN/nvd1+TfSfzL/id8gbBiyEjeLSv9EnCibmeYHM0lFC9
+	1h677QmkCx+QQTZ2uH4lFKQkNanYos0zvjR+eOD9VmAC79BaHTVlowCk/Ok/pQ6g/sKM=
+X-Gm-Gg: AZFdTZdYhpnXUHeeen9qC5WxyAZ/WcuHERgTqg6KFjWCQdXg/FOUQV8ol4+oMeowc83
+	8Cmd6vbCRxATVQIg8ZOp/Ptgccx/BSq36kTgSZVUE2g9cfzlw+sP55B4FCnjAJNGtPJ+5N021M/
+	hi2qw2tLhnXUgriKVudZWFP1+fm1UwOf/YwWaKtO+lr/uen2IQ1y+FCv80ZoRYJqPd+i2P/WZV8
+	OcbS3OVHPcuXcpGzrggUTTZ2X0pbIIImg6aoMYzaATN2emKfG9RGq/l3wiDVQe6C5pf90tOYX9i
+	T4hD8AQiwGYuabsUIkauVZhmPJuH2hqkcYKwCG9NDIzPb9VMk1ttDKebrb80GofsxzrKpiElFp1
+	FUqRs3InzcrCZbVeaT/mSAbvQP+5yPXWfWzBIjmnyDNYz/BuEqr6Mu1kdY4Z+U/vLMW2Ng/AzlZ
+	iZ4VA=
+X-Received: by 2002:a17:902:e844:b0:2ef:e97a:917c with SMTP id d9443c01a7336-2f1b9ffe454mr98599635ad.5.1796630435042;
+        Mon, 07 Dec 2026 00:00:35 -0800 (PST)
+X-Received: by 2002:a17:902:e844:b0:2ef:e97a:917c with SMTP id d9443c01a7336-2f1b9ffe454mr98599375ad.5.1796630434439;
+        Mon, 07 Dec 2026 00:00:34 -0800 (PST)
+Received: from [10.204.101.118] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7963001sm43519425ad.62.2026.12.07.00.00.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 00:00:34 -0800 (PST)
+Message-ID: <46cf4201-3be1-498d-ac20-97861fab5168@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 13:30:29 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,166 +116,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204060647.476-3-luob87709@gmail.com>
-X-WP-MailID: 4b1393c251bb39f16ea82eee2c675d47
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [sWNE]                               
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] media: iris: support read-only controls
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261204-iris-vp8-v2-0-462f9b48d246@oss.qualcomm.com>
+ <20261204-iris-vp8-v2-7-462f9b48d246@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261204-iris-vp8-v2-7-462f9b48d246@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXzUbq/Mjs7UOd
+ MV4gtLbDwMB0L6rIPgDUxhxQtPl2T8wpiXXf92pfOmTCNgw3e3KT190QJLcTnb/hJABkf7s1bMC
+ wp3suqNeWxognsYcqxYAOLWJNHvIZp4B9IZAL2PsPvRno2aMfL2R2g7NchkYBr4s7POJyl1snMV
+ B1q0DO1mlQl9+HU59gJgx58vh1XjNCbkv85AP4/TxHdNioxWtvlhealhhYE1AWiUDw+0VZuwm6p
+ /yT9bHid5KzYitbIxyuvxM8LlcBMh/+AX5oUAKnwSw5vdJjpstv4soOf4BtvHtOxiV+jtqYUGmq
+ Fg5F2sVVQhG7n1uwLeVkR0GFDhQb8tWcm7Iln5+aFQ4A0wsS5hXJ/VhknmLHqH5DVhiDLxmMod6
+ ErTHzO/iwawyG3RlDHb3kbs02+POoaBjdBPfcPea6yQiURywq6bx9oh0gQlpNlcRu+WTUxj/XQC
+ LU4/qG3cF130oOrQwoQ==
+X-Proofpoint-ORIG-GUID: dypU3JN9B_lD9Eise5LZAUCr7aWU9w5D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX+BFG4mYSfaXK
+ C/4C8D7DF9s8voTKAVJ5D2AS0OXRSc64mxS9IDGV3jzXloxcbuYdVM+kBP5BkPo4ZvBhtvaCLJJ
+ XZlxFHO216SKj3Bo7efb2+VRpM6rzyY=
+X-Authority-Analysis: v=2.4 cv=eoBKXYpX c=1 sm=1 tr=0 ts=6b1667a4 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=T4tYPzcr2Ve8-DVbrlEA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-GUID: dypU3JN9B_lD9Eise5LZAUCr7aWU9w5D
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0
+ spamscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-On Fri, Dec 04, 2026 at 02:06:49PM +0800, Bin Luo via B4 Relay wrote:
-> From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-
-First of all, before posting please cleanup AI generated text to
-something that is readable.
-
-> Two TX_STA_FIFO polling issues remain on URB failure or if a TX queue
-> fails to drain before rt2x00usb_uninitialize():
+On 12/4/2026 11:54 PM, Dmitry Baryshkov wrote:
+> Some decoder controls describe the bitstream rather than configure the
+> decoder, for example the profile and level of the stream being decoded.
+> Userspace cannot meaningfully set them, and the driver needs to update
+> them from the parameters reported by the firmware.
 > 
-> 1. In rt2800usb_tx_sta_fifo_read_completed(), a non-zero urb_status (such
->    as -ENOENT from usb_kill_anchored_urbs() or a bus error on disconnect)
->    jumps to stop_reading: and runs the rt2800_txstatus_pending() race
->    recheck meant for normal completion.  When TX status is still pending,
->    it sets TX_STATUS_READING again and returns true to resubmit the
->    failed URB; if usb_submit_urb() then fails (e.g. -EPERM while killing
->    anchored URBs), TX_STATUS_READING stays stuck set.
+> Add a CAP_FLAG_READ_ONLY capability flag that marks the V4L2 control
+> read-only. The V4L2 core already rejects writes from userspace to such
+> controls, so the only updates reaching the s_ctrl handler come from the
+> driver itself: store the value without the streaming-state checks that
+> apply to client-set controls, and without marking it as set by the client.
 > 
-> 2. In rt2x00usb_uninitialize(), usb_kill_anchored_urbs() runs before
->    hrtimer_cancel(&rt2x00dev->txstatus_timer) and cancel_work_sync() on
->    txdone_work, allowing txstatus_timer to fire after anchored URBs were
->    killed and submit a fresh async TX_STA_FIFO URB.
-
-FWICT all this is not true, because either rt2800_txstatus_pending(rt2x00dev)
-is false or we get error from USB layer (or device itself after disabling
-TX/RX).
-
-At this point, I would only consider the patches as valid/needed, if I get
-reproducer for the problem. I understand race conditions could be not 
-easy reproducible, but I guess you can ask AI for places where artificial
-delays can be put to trigger the issue.
-
-Regards
-Stanislaw
-
-> Clear TX_STATUS_READING and return false directly when urb_status is
-> non-zero, guard TX_STA_FIFO timer/URB rearming with
-> DEVICE_STATE_INITIALIZED, and cancel txstatus_timer before
-> usb_kill_anchored_urbs() as well as after draining txdone_work.
-> 
-> Fixes: f421111b5e69 ("rt2x00: rt2800usb: rework txstatus code")
-> Fixes: 6232c17438ed ("rt2x00: avoid introducing a USB dependency in the rt2x00lib module")
-> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > ---
-> Changes in v3:
-> - Resend cleanly via b4 web relay (v2 was line-wrapped by Gmail);
->   no code changes from v2.
+>  drivers/media/platform/qcom/iris/iris_ctrls.c           | 8 ++++++++
+>  drivers/media/platform/qcom/iris/iris_platform_common.h | 1 +
+>  2 files changed, 9 insertions(+)
 > 
-> Changes in v2:
-> - Split into a separate patch with its own description per Stanislaw
->   Gruszka's request.
-> - Clear TX_STATUS_READING and return false directly when urb_status != 0
->   in rt2800usb_tx_sta_fifo_read_completed() instead of jumping into the
->   stop_reading: race-window recheck.
-> 
-> Validation:
-> - scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
-> - W=1 KASAN+LOCKDEP build of rt2800usb.o and rt2x00usb.o:
->   0 warnings, 0 errors
-> - QEMU KVM (v7.4-rc4, KASAN+LOCKDEP) tested both standalone (when Queue 0
->   fails to flush) and together with patch 1/2 across sysfs unbind and
->   physical USB disconnect: 0 killed-URB resubmissions, 0 warnings,
->   0 KASAN, 0 Lockdep.
-> 
->  drivers/net/wireless/ralink/rt2x00/rt2800usb.c | 16 ++++++++++++----
->  drivers/net/wireless/ralink/rt2x00/rt2x00usb.c |  8 +++++++-
->  2 files changed, 19 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> index 15de3db..0327785 100644
-> --- a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> +++ b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> @@ -99,8 +99,8 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  	if (urb_status) {
->  		rt2x00_warn(rt2x00dev, "TX status read failed %d\n",
->  			    urb_status);
-> -
-> -		goto stop_reading;
-> +		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
-> +		return false;
->  	}
+> diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> index 4f2633bbb49f..f1903e028ea8 100644
+> --- a/drivers/media/platform/qcom/iris/iris_ctrls.c
+> +++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
+> @@ -331,6 +331,11 @@ static int iris_op_s_ctrl(struct v4l2_ctrl *ctrl)
+>  	if (!iris_valid_cap_id(cap_id))
+>  		return -EINVAL;
 >  
->  	valid = rt2x00_get_field32(tx_status, TX_STA_FIFO_VALID);
-> @@ -118,7 +118,8 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  	if (rt2800_txstatus_timeout(rt2x00dev))
->  		queue_work(rt2x00dev->workqueue, &rt2x00dev->txdone_work);
->  
-> -	if (rt2800_txstatus_pending(rt2x00dev)) {
-> +	if (rt2800_txstatus_pending(rt2x00dev) &&
-> +	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
->  		/* Read register after 1 ms */
->  		hrtimer_start(&rt2x00dev->txstatus_timer,
->  			      TXSTATUS_READ_INTERVAL,
-> @@ -126,7 +127,6 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  		return false;
->  	}
->  
-> -stop_reading:
->  	clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
->  	/*
->  	 * There is small race window above, between txstatus pending check and
-> @@ -134,6 +134,7 @@ stop_reading:
->  	 * here again if status reading is needed.
->  	 */
->  	if (rt2800_txstatus_pending(rt2x00dev) &&
-> +	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags) &&
->  	    !test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
->  		return true;
->  	else
-> @@ -142,6 +143,8 @@ stop_reading:
->  
->  static void rt2800usb_async_read_tx_status(struct rt2x00_dev *rt2x00dev)
->  {
-> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags))
-> +		return;
->  
->  	if (test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
->  		return;
-> @@ -164,6 +167,11 @@ static enum hrtimer_restart rt2800usb_tx_sta_fifo_timeout(struct hrtimer *timer)
->  	struct rt2x00_dev *rt2x00dev =
->  	    container_of(timer, struct rt2x00_dev, txstatus_timer);
->  
-> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
-> +		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
-> +		return HRTIMER_NORESTART;
+> +	if (ctrl->flags & V4L2_CTRL_FLAG_READ_ONLY) {
+> +		inst->fw_caps[cap_id].value = ctrl->val;
+> +		return 0;
 > +	}
 > +
->  	rt2x00usb_register_read_async(rt2x00dev, TX_STA_FIFO,
->  				      rt2800usb_tx_sta_fifo_read_completed);
+>  	q = v4l2_m2m_get_src_vq(inst->m2m_ctx);
+>  	if (vb2_is_streaming(q) &&
+>  	    (!(inst->fw_caps[cap_id].flags & CAP_FLAG_DYNAMIC_ALLOWED)))
+> @@ -406,6 +411,9 @@ int iris_ctrls_init(struct iris_inst *inst)
+>  			goto error;
+>  		}
 >  
-> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> index c9fbc37..8d77cd5 100644
-> --- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> +++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> @@ -745,10 +745,16 @@ void rt2x00usb_uninitialize(struct rt2x00_dev *rt2x00dev)
->  {
->  	struct data_queue *queue;
+> +		if (cap[idx].flags & CAP_FLAG_READ_ONLY)
+> +			ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +
+>  		ctrl_idx++;
+>  	}
 >  
-> -	usb_kill_anchored_urbs(rt2x00dev->anchor);
-> +	/*
-> +	 * Cancel txstatus_timer before killing anchored TX_STA_FIFO URBs so
-> +	 * the timer cannot submit new URBs afterwards, then cancel again
-> +	 * after draining txdone_work in case an earlier callback rearmed it.
-> +	 */
->  	hrtimer_cancel(&rt2x00dev->txstatus_timer);
-> +	usb_kill_anchored_urbs(rt2x00dev->anchor);
->  	cancel_work_sync(&rt2x00dev->rxdone_work);
->  	cancel_work_sync(&rt2x00dev->txdone_work);
-> +	hrtimer_cancel(&rt2x00dev->txstatus_timer);
+> diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> index 30cfa3d793b2..47bca539d50d 100644
+> --- a/drivers/media/platform/qcom/iris/iris_platform_common.h
+> +++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
+> @@ -223,6 +223,7 @@ enum platform_inst_fw_cap_flags {
+>  	CAP_FLAG_CLIENT_SET		= BIT(4),
+>  	CAP_FLAG_BITMASK		= BIT(5),
+>  	CAP_FLAG_VOLATILE		= BIT(6),
+> +	CAP_FLAG_READ_ONLY		= BIT(7),
+>  };
 >  
->  	queue_for_each(rt2x00dev, queue)
->  		rt2x00usb_free_entries(queue);
-> -- 
-> 2.43.0
+>  struct platform_inst_fw_cap {
 > 
-> 
-> 
+
+Reviewed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
