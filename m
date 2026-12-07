@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.40.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.111.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626112;
-	b=ieHC38W//JqJrdseVMDXRtNht0c6HSJCnPxlO0IBQTmVaaZFu7bP3enGjwl5nJdc6nfw
-	 EP8BB+dy9X6/qC7S9yBD8nYe3t2bSrJWzPSNOY6gvEMMPg7mhQ75GvtiAf03WJ8z3Nhwj
-	 83KEQvFqFUbmmSYTkUWGjOGSMD6O3BBhBZXDcgLtTaBAlbVYdQ1NIdevd6rD8gejU8AiJ
-	 Ar3rFA/M5R3iwgUjKkydAMqy1oUeAzgbwtLNsCiyW2jRSIG65lO/Bz6L5fHMRsfcpjtih
-	 mrJaKLqCw5oe/tq24aSXrabM363/V5or31aITKsCBZVI7Wpy4ShUFnU46fXnE/4wcww==
+	t=1796626113;
+	b=UR66Fgmb541beEq0veOpSOX86m2aaeUwVmWlZ5HFLzwGKpwFAjjvOv5b6lORq5+AbYrk
+	 NHMR4V7hSCW8Et62rjZDueUjv+m42vPk0VcnM3ZNAzssIgGqIWZ65RvKaOzSA9XKMGdRx
+	 kv02vcTVdn6k9mCzDmJnxQ2ni5AqEa5PGUV8ZiWxMkJVrABwoGjLaLaUVg1xXX0QSrzXP
+	 +SiKx77jemE14tmM1fL4Cmcz8UcSsvea+VXTDGZwLR5I+LgkoUOK5qzjrPCOdj6RmM6Av
+	 /BYyvTJYsbRsM7UpliZi5F2V7f/sjSGjHAl5RYyS/Am+Z/DAUGjuMW5zDAg0xslgIPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626113;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=x7A5PS/8X9sjIW743C+8HTxj5eZQqGLfbz83jV6aqOc=;
-	b=DtIGFP6yoHSbkwpQj70P9VMcmYq8dPbG9gFNV1CIYjex/U5MIhhNp1boX4nqoraUoNvb
-	 lXmEhWnDJlXjGDdDXhF7Q3QaYA7EA5xCAlpqY6K3ktDEB+rJnGDV2pw2lSX2A3qN+9O9k
-	 wogDx9i41F3+1Qdioe9ZKV9OaSZenS3gy7YqPlH1YM+rSbpcqM4ygZOBykutuVKenebzt
-	 lUpHChISE5bi55j/aHH8qYgRkLyeeUrNWgcElsaawsAC11CCvajZk7+O3MZcLzrUvdXLy
-	 rDbWK1nU/io1BZ0SpfCdrW/ZgaLUN9S1IiurZZjX+jI7kpOQXC9UtDip9s34cPalUnQ==
+	bh=+KYUj41M8ydfC+OsHZdVNYT4vUJwD0sw7yiMD9ZFxUg=;
+	b=VM1OuW0VdmdDHToX1pVpH2FWVNZSXG4HN+ku857puWwWXSKbr+oJYdlUZYiVp/AxmIVu
+	 afiD/O2YY++2mhLgormPcCA6c0xXdtak/J6TCf0LAQ0SMnkUgyVZuCB6IZV0wF8+/WDhj
+	 PWJ2BAgCoAhTkeF08D+rAygUKxbItGcza5S8p8K9x6Mg8sA2MqgSbDmxupTvzlhPN3Q1F
+	 Rfp2c91Msot2EKPS0SrQdYGLbj19ukoy2kGwDRQ2jO7hHbPBVdQp65j9wR0MWHakz1PnT
+	 xnACOXb/pMeqchSetTHrL9zrVd05l3FwugFZP8saMmOg9JL2QRvHkB034qCybWK+ORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=3mdeb.com;
 	spf=pass smtp.mailfrom=3mdeb.com;
-	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=G7vNXBGz;
-	arc=none smtp.remote-ip=46.105.40.108
-Received: from 3.mo583.mail-out.ovh.net (3.mo583.mail-out.ovh.net [46.105.40.108])
+	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=EFoe8uJG;
+	arc=none smtp.remote-ip=178.33.111.247
+Received: from 4.mo583.mail-out.ovh.net (4.mo583.mail-out.ovh.net [178.33.111.247])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF3B606A334
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:48:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF3B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8657F606A33E
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8657F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=G7vNXBGz
+	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=EFoe8uJG
 Received: from director6.ghost.mail-out.ovh.net (unknown [10.110.37.240])
-	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jjXjy4SCjz5wyt
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:48:22 +0000 (UTC)
+	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jjXk00bgVz5x9P
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:48:24 +0000 (UTC)
 Received: from ghost-submission-7ccd8bbbb6-rw7nm (unknown [10.108.54.173])
-	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id D92478029F;
-	Mon,  7 Dec 2026 06:48:21 +0000 (UTC)
+	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 7DF25801CB;
+	Mon,  7 Dec 2026 06:48:23 +0000 (UTC)
 Received: from 3mdeb.com ([37.59.142.108])
 	by ghost-submission-7ccd8bbbb6-rw7nm with ESMTPSA
-	id 2B+HIrVWFmtJricAbOUhlQ
-	(envelope-from <filip.golas@3mdeb.com>); Mon, 07 Dec 2026 06:48:21 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-108S002b4b8fc78-bff7-4e5a-bfa0-a3393994b7b2,
+	id 2B+HIrVWFmtJricAbOUhlQ:T3
+	(envelope-from <filip.golas@3mdeb.com>); Mon, 07 Dec 2026 06:48:23 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-108S0026ee5815f-8ddc-4b67-894c-764ac384443c,
                     36C03C0CAD89D9D46E7068658BDE17DFAC728EAD) smtp.auth=filip.golas@3mdeb.com
 X-OVh-ClientIp:213.192.77.249
 From: =?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
@@ -56,10 +56,12 @@ Cc: platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Guenter Roeck <linux@roeck-us.net>,
 	=?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
-Subject: [PATCH v5 0/3] platform/x86: dasharo-acpi: Add fan control
-Date: Mon,  7 Dec 2026 07:48:16 +0100
-Message-ID: <20261207064819.1981211-1-filip.golas@3mdeb.com>
+Subject: [PATCH v5 2/3] platform/x86: dasharo-acpi: Add fan mode and PWM write support
+Date: Mon,  7 Dec 2026 07:48:18 +0100
+Message-ID: <20261207064819.1981211-3-filip.golas@3mdeb.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207064819.1981211-1-filip.golas@3mdeb.com>
+References: <20261207064819.1981211-1-filip.golas@3mdeb.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,40 +73,257 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 6248181534351224815
+x-ovh-tracer-id: 6248744485884719087
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGZbn3LurzDwmvStQHUNeIRutYJ268ohEg7ukx2I+W0puAXo+sIulZ9srvbky76I/74htJ7TTfxfKu7ixuOBovPx24yhTf3cxN2RgbJQH9Vn9q+rES4Wvg+KL/OzyX+74Hip75S86oQA1y0AiaG0FjnDpUWcI6njwkUuHjNFkEntAtKIMgnymZ35tCJqLqHP2CmkG2iumRW9SokJ51rQJIR5M+s/oYti1fKKPU67dT3fx5GHIbL4taYRwJEU1fYiqcoAdoKNDLAGj1FTIh88i1Jr13ZDIoa1V+wOhyr2IWF89D1qWCrEiwuxcFJhcQogQkLCPsLV650lbE1CJQzoCmkY2lnpf17YFYsSRtcE4GtBp2Ls+pFRb+C7QFPKabPgy5UfxxOstD8N5kb0QMuq9rz4frya678OZs63iRF3Ih1DLRjVdUHC6gG18tPlGN1rfHpQNSABNpRPShGRebFXmGiODeqJQ8m6naKuns7fPSqXt4b5FNSVDzUtsroblvKFAv9x5Pla0K7FDDEQa+Z9Fk24zwWTDAxjhVKzVUiVM39usRqKWZwydMuzTGE3xyjpTSGIZ00iGYthp3Tomb5hC+d5i5sLimTLVRqZlSoxz+f/89W3zyL5Ypd2UzOdc1iPGDrtSggq+kZXZ1jLDxmmJjuGpfJbesI6X+iLjH3Q4A20A
-DKIM-Signature: a=rsa-sha256; bh=x7A5PS/8X9sjIW743C+8HTxj5eZQqGLfbz83jV6aqOc=;
+X-VR-SPAMCAUSE: dmFkZTFDtN9hOXvoHNcQ5E7M85I9gfcpeWZKI8nawIu/TfCptArctDIvaWI22yx4ZjoWk2V+UvqZ6DqW8Cjnjx0dBvTHEC2xzA36wTnaRiySxElKAA2OKZ6TWiusatoK7LDGbKc+C3q6o4EECbtANNbGCaa3D0obajtyjBzIkqM+oPX9sIk5xWoc4rByGfFJD5ceRMqBjdJ4Igg3yquGMdFvkZE7nLoRo1G1yHrDhtzRkFv3Lh5I0s374PUwMIrjeKha+2rZxc8WXilNOKR4YNExEZgVCxidwpkqKJhPZ8Fv72MjFjiAmb82ZBw8RKZIwn8kIsqXEXAbmGSa4bMbgxt4RppIb6fH6GeRFcRqZg7K0CjI3SPmzwYomePM6tkPg0dPelpqYdVbFPvt79nWyfs0w7asy72VwiZj/6tpFgHOB3kC6Nh2Ey7XGMHtzHPlWIPLAspeqwCC32SKKDC39XV0tNGux3ZAyquzcBaGdG19JH2vZLNwEPNn7+FKMn/Bo7p4ygis4wJppbEiTPHxuUKiX523ipblWDiAealo+H8GiaqLfDlPemTrsSxeD3YwuLqkSZ5rLU06cIhJk9KnDXlEiqqeLng29t6DYv+hGiVLiKyzs+RCjF5ma9DGSvvXR2ITyNsTgkPCoigMa1xNZ3+HkT+StYqmK6Ybhxo8ZiVCSTyIqw
+DKIM-Signature: a=rsa-sha256; bh=+KYUj41M8ydfC+OsHZdVNYT4vUJwD0sw7yiMD9ZFxUg=;
  c=relaxed/relaxed; d=3mdeb.com; h=From; s=ovhmo3617313-selector1;
- t=1796626102; v=1;
- b=G7vNXBGz7b4Bno7fKR0RYxfhBQ4O7jx6pmIoNLGhL2Cx1oF45FhqiDWIo/CCA/mArkQvvY5A
- xX+wlUMDabDTLwABTT+f5/dhfvAskAvrepeC53hkhNsLCSPNiQE2X5YhvyQN7M7klAOQV0n6wKw
- s8UfS/rb236e11mEJUAtXJsJd+uxHdMKOGaYN5QNuG1iDwtty/yaGfhelyspIcgji7jqkhsw6aP
- RtUsx9NRUFxHoqB+T1K/6J80E7uJi0dA/Pmt93mS5N+rAbqheobPgoUVu7DC1dYouJSsN1m8pvX
- /VS8NPoYhQMlkgLD7BMYAZMCxdUXbdfBO4ijlFXChztLw==
+ t=1796626104; v=1;
+ b=EFoe8uJG9yTsdWqpSikhLqSnw9JcEsxwcHhl06EMzK5pw5c8zvxJB8e1sdiFxwCR/wi2PnQP
+ 0GoK0nLTiF8sw7IEKVV6ui99N3jkByoFDa3/Exf9ugObR3ziPAqG2BCcpt3sqhcfZZNGpUCqleP
+ QYDyTzykLjyJt8jypx5ZQdk+zxZUlG4xGzl5Jzk++uiLGmw6Ol6P+ZjfXeMc5TzzxbF/vLKQqCN
+ xCjdLBaYwmfQgZgNp84Zx/m5z9bt/ZHC/i7nCMPkFEiVyLTSqzGT5o8dC6XK0V0Mpgijp2k8GfG
+ C6mvzyRhS/2F2Dwj2jcUVlG6GLJRQ5dwho7z99x9oDL8g==
 
-Add the capability to directly control fan PWM and configure the fan
-curves. The initial version of the driver only supported monitoring
-the fans.
+Allow switching fans between automatic control by the EC and manual
+control via pwmN_enable (1=manual, 2=automatic), and setting the duty
+cycle via pwmN. The EC refuses duty cycle writes in automatic mode.
 
-Tested on a NovaCustom V560TU laptop with a pre-release
-Dasharo firmware implementing the relevant methods.
+Fan mode control is only exposed for fans on which the firmware reports
+support for it.
 
-Link to v1: https://lore.kernel.org/platform-driver-x86/20261113074347.2301465-1-filip.golas@3mdeb.com/
-Link to v2: https://lore.kernel.org/platform-driver-x86/20261123105821.305527-4-filip.golas@3mdeb.com/
-Link to v3: https://lore.kernel.org/all/20261127074518.3244152-4-filip.golas@3mdeb.com/
-Link to v4: https://lore.kernel.org/platform-driver-x86/20261127084910.3355833-1-filip.golas@3mdeb.com/
+Signed-off-by: Filip Gołaś <filip.golas@3mdeb.com>
+---
+Changes in v2:
+- The capabilities of each feature are packed independently, so channel N
+  of DASHARO_FEATURE_FAN_MODE will not necessarily be the fan of PWM channel N
+  if the two fans have different capabilities.
+  Use dasharo_fan_channel for looking up the fan mode capabilities by
+  comparing the group and index.
 
-Filip Gołaś (3):
-  platform/x86: dasharo-acpi: Extract dasharo_call() from
-    dasharo_read_channel()
-  platform/x86: dasharo-acpi: Add fan mode and PWM write support
-  platform/x86: dasharo-acpi: Add EC fan curve support
+Changes in v5:
+- Remove a useless comment
+---
+ drivers/platform/x86/dasharo-acpi.c | 145 ++++++++++++++++++++++------
+ 1 file changed, 118 insertions(+), 27 deletions(-)
 
- drivers/platform/x86/dasharo-acpi.c | 416 +++++++++++++++++++++++++---
- 1 file changed, 378 insertions(+), 38 deletions(-)
-
+diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/dasharo-acpi.c
+index 13d97eb43511..9ccbc2f62c66 100644
+--- a/drivers/platform/x86/dasharo-acpi.c
++++ b/drivers/platform/x86/dasharo-acpi.c
+@@ -15,6 +15,8 @@ enum dasharo_feature {
+ 	DASHARO_FEATURE_TEMPERATURE = 0,
+ 	DASHARO_FEATURE_FAN_PWM,
+ 	DASHARO_FEATURE_FAN_TACH,
++	DASHARO_FEATURE_FAN_POINTS,
++	DASHARO_FEATURE_FAN_MODE,
+ 	DASHARO_FEATURE_MAX
+ };
+ 
+@@ -54,6 +56,16 @@ static const char * const dasharo_group_names[DASHARO_FEATURE_MAX][MAX_GROUPS_PE
+ 		[DASHARO_FAN_GPU] = "GPU",
+ 		[DASHARO_FAN_CHASSIS] = "Chassis",
+ 	},
++	[DASHARO_FEATURE_FAN_MODE] = {
++		[DASHARO_FAN_CPU] = "CPU",
++		[DASHARO_FAN_GPU] = "GPU",
++		[DASHARO_FAN_CHASSIS] = "Chassis",
++	},
++	[DASHARO_FEATURE_FAN_POINTS] = {
++		[DASHARO_FAN_CPU] = "CPU",
++		[DASHARO_FAN_GPU] = "GPU",
++		[DASHARO_FAN_CHASSIS] = "Chassis",
++	},
+ };
+ 
+ struct dasharo_capability {
+@@ -143,10 +155,45 @@ static int dasharo_read_channel(struct dasharo_data *data, const char *method,
+ 	return ret;
+ }
+ 
++static int dasharo_write_channel(struct dasharo_data *data, const char *method,
++				 enum dasharo_feature feat, int channel, long value)
++{
++	u64 arg = value;
++	u64 ret;
++	int err;
++
++	err = dasharo_call(data, method, feat, channel, &arg, 1, &ret);
++	if (err)
++		return err;
++
++	/* Non-zero status from the method means the EC refused the write */
++	return ret ? -EPERM : 0;
++}
++
++static int dasharo_fan_channel(const struct dasharo_data *data, enum dasharo_feature feat,
++			       int pwm_channel)
++{
++	const struct dasharo_capability *fan;
++	int i;
++
++	if (pwm_channel >= data->caps_found[DASHARO_FEATURE_FAN_PWM])
++		return -EINVAL;
++
++	fan = &data->capabilities[DASHARO_FEATURE_FAN_PWM][pwm_channel];
++	for (i = 0; i < data->caps_found[feat]; i++) {
++		if (data->capabilities[feat][i].group == fan->group &&
++		    data->capabilities[feat][i].index == fan->index)
++			return i;
++	}
++
++	return -ENODEV;
++}
++
+ static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 			      u32 attr, int channel, long *val)
+ {
+ 	struct dasharo_data *data = dev_get_drvdata(dev);
++	int mode_ch;
+ 	long value;
+ 	int ret;
+ 
+@@ -162,6 +209,16 @@ static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 			*val = value;
+ 		break;
+ 	case hwmon_pwm:
++		if (attr == hwmon_pwm_enable) {
++			mode_ch = dasharo_fan_channel(data, DASHARO_FEATURE_FAN_MODE, channel);
++			if (mode_ch < 0)
++				return mode_ch;
++			ret = dasharo_read_channel(data, "GFMD", DASHARO_FEATURE_FAN_MODE,
++						   mode_ch, &value);
++			if (!ret)
++				*val = value ? 1 : 2;
++			break;
++		}
+ 		ret = dasharo_read_channel(data, "GFDC", DASHARO_FEATURE_FAN_PWM, channel, &value);
+ 		if (!ret)
+ 			*val = value;
+@@ -174,6 +231,35 @@ static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 	return ret;
+ }
+ 
++static int dasharo_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
++			       u32 attr, int channel, long val)
++{
++	struct dasharo_data *data = dev_get_drvdata(dev);
++	int mode_ch;
++
++	if (type != hwmon_pwm)
++		return -EINVAL;
++
++	switch (attr) {
++	case hwmon_pwm_enable:
++		if (val != 1 && val != 2)
++			return -EINVAL;
++		mode_ch = dasharo_fan_channel(data, DASHARO_FEATURE_FAN_MODE, channel);
++		if (mode_ch < 0)
++			return mode_ch;
++		return dasharo_write_channel(data, "SFMD", DASHARO_FEATURE_FAN_MODE,
++					     mode_ch, val == 1);
++	case hwmon_pwm_input:
++		if (val < 0 || val > 255)
++			return -EINVAL;
++		/* Refused by the EC unless in manual mode */
++		return dasharo_write_channel(data, "SFDC", DASHARO_FEATURE_FAN_PWM,
++					     channel, val);
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
+ static int dasharo_hwmon_read_string(struct device *dev, enum hwmon_sensor_types type,
+ 				     u32 attr, int channel, const char **str)
+ {
+@@ -203,6 +289,7 @@ static umode_t dasharo_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
+ 					u32 attr, int channel)
+ {
+ 	const struct dasharo_data *data = drvdata;
++	bool has_mode;
+ 
+ 	switch (type) {
+ 	case hwmon_temp:
+@@ -210,9 +297,12 @@ static umode_t dasharo_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
+ 			return 0444;
+ 		break;
+ 	case hwmon_pwm:
+-		if (channel < data->caps_found[DASHARO_FEATURE_FAN_PWM])
+-			return 0444;
+-		break;
++		if (channel >= data->caps_found[DASHARO_FEATURE_FAN_PWM])
++			break;
++		has_mode = dasharo_fan_channel(data, DASHARO_FEATURE_FAN_MODE, channel) >= 0;
++		if (attr == hwmon_pwm_enable)
++			return has_mode ? 0644 : 0;
++		return has_mode ? 0644 : 0444;
+ 	case hwmon_fan:
+ 		if (channel < data->caps_found[DASHARO_FEATURE_FAN_TACH])
+ 			return 0444;
+@@ -228,6 +318,7 @@ static const struct hwmon_ops dasharo_hwmon_ops = {
+ 	.is_visible = dasharo_hwmon_is_visible,
+ 	.read_string = dasharo_hwmon_read_string,
+ 	.read = dasharo_hwmon_read,
++	.write = dasharo_hwmon_write,
+ };
+ 
+ // Max 24 capabilities per feature
+@@ -283,30 +374,30 @@ static const struct hwmon_channel_info * const dasharo_hwmon_info[] = {
+ 		HWMON_T_INPUT | HWMON_T_LABEL,
+ 		HWMON_T_INPUT | HWMON_T_LABEL),
+ 	HWMON_CHANNEL_INFO(pwm,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT,
+-		HWMON_PWM_INPUT),
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++		HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
+ 	NULL
+ };
+ 
 -- 
 2.56.1
 
