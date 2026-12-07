@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651667;
-	b=202lxZirrc24FXgKXlyhZzbqWQdOXuN1pEm9xwCARJeDDAiVsg3XbHZ5fkJ13rnNHFtL
-	 Lct1RJKl+CPpNhFUPkAG4kXnkabTLBRLP1aLwCpjPY3Wdj4gR7n9WwktHwzRJxDYSzAaT
-	 K/AgnxxTsuycy6X45JaYIwxO50xQ1LkCBNxeR6tXn0xnid21+9iLKaHpu/mXY5mp1MYEu
-	 canWQgmE8s0bkiIEy9ESOca9VlkhZqqHcfbRXnYEePmQptxSyDdviqtvM2Ulmedp83cOw
-	 66buoDp360RjlbLOJNIJL7W4BwXYomeDDJwFXW8mQjtSJGfBW31sk78ePPl7Tc2A5QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651667;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Tn4PtVKa/ZCUBlI37fSlLvzz2pjfscllWJOBBueTS/g=;
-	b=rwtB2wtMLBzXQxyuuf3NmTV/q7HrWNRA6VDu6PyQT746GQK/Ez3RQryBe2WPLnfM2QFB
-	 iXFKQ4Z2gCuENGBMYkaroDzVyq/7fP4xvucJl1gsqhW7U9fU9dSMeCwEtCH1spur0E/B9
-	 YULMZoa2B29NHIzbXNfZvB3X5cGQYEEfY9PgoZhpPmwlDNpbjdR5HVi0W+V54LSIA6w9C
-	 ULRkTViYezdB4WNv9jv/g1lKVHDxFHZQ7tEkAd0ZT4TnNxjpUL3O+oeZi4ifyPlKVQAy3
-	 FsSaWv+HbSbyVI4ZmIQ6NE5cZnvGhczcMZ9tNA+g718V73Cy5iQNzcYzseY4JkRnvXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5Vvm37y;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796651672;
+	b=XVSjKL8SYx2Fb1rJp6kdsoxawQhTqKdvYGsnwmn++Ll/jmZf9IDxRXvHdKFnsy/iLafe
+	 /RNFU14G+qm16Nw5ijXP4G5UH+XX1cHfLyg/usQ7uvDL2KQ5KIJXZJtV+9gQoyqDGMilV
+	 uaCzqMdXjbKAMU72g5PlGSzg/XxxJR76SVQnAqcCnAr7SLnPmuSGjeK2hedFLIiIDWU6J
+	 NTrr9CnB0IEuFtvc93MIuDzXrWbGxbr2S4Dsw/7mPqYkV8H7xgw5CD9wu0Glp4wxc2B+H
+	 bGM5KK11KQfcRoPM42SxPBj20G4UWqA/HWMUkUtpL9CJvHsAIVw/FTYVSFxQWNoOI7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651672;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=L9PURNiuEEBUe6+sJUYWC6wRawRI3gRMVXvfOvFeqDY=;
+	b=ccXHSQfQMiLdjHqFY22oG6GKHi4Op9ASBNdGnrQtlQUf6H8Ior6voWrW1ucJ+r+wUm5d
+	 2xhC9AAw5+dmNtUE0ufgFfFPdA3mrj5YdD2dlToKUWoK493KS2Xt6+YcpF+SxeywlJTfP
+	 UrRiCSyGdlP9gPhd76SWai6sK+e9Ze4R4tVQxg9QXMx5YH4euhFjeEBiMEhd+GtAJeMda
+	 2wdDyxauFgMA+L4Q4w/JhQuvrZnTwIDNIsakFMA+oC7HJMJ/aj3Rriw2P2/sPfs6ql+uW
+	 LYF92oGqEsDPrjZhiwKzRWbscqgimZYGKXXGe/nSfHR0/sixopgN7gkf4cEMcpHDhpA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwTblwCF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17966606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5A0606A697;
+	Mon,  7 Dec 2026 13:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5Vvm37y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693171F00A07;
-	Mon,  7 Dec 2026 13:54:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwTblwCF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796651672;
+	b=vz2bSH3p8JTmwjTAX3YjKR4XeRJHMv2oF8sWcga3o8DwlMRS5gX1Qvzhe5IZ7UmLWQgx
+	 mT6dNQSCNqRvTo11+G4ZPyquVGPHpoSnckTMJwqgqleZ762TgI0IiGQYRwCSJFa46Cq06
+	 /mwwVH3W/X3S/rBAuZpJtIfkF+N9o18uYZOUX5rVkRdF9Oovtg+Uiri5gKRA/8wj7hc55
+	 33BQixUcpm25u0f6rFckgUIzwAW5X3895sL+X2GItxPo9JWJnLWN+98itPNUjzXqCZhKJ
+	 rlQqyDdeH3OR5VyjYrpH+C37DkO8+j6x0g60iIon6NSofglezTdvuiY1d1NE3SslkUQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796651672;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=L9PURNiuEEBUe6+sJUYWC6wRawRI3gRMVXvfOvFeqDY=;
+	b=XchajeIdvKv0Sstb9Ht/GR9/mpjgNzLHYQmD1XFfh24cDjCxvvyWeDKN3uXdPbnzWKZv
+	 NuEm1suO1opuEGAoEMsDjH+yNIMr4HKDnxuouyuq6xTNoFwQCeTft7Axdj/mA4XUcBbzx
+	 Mj6HRzG52yrMRujnbA9Jq5pwVJakRfe5C5ZEXnN1BN3RzmInuU/L+r8cbuqGkiQ1Fx0VA
+	 ng//fgZKwbmQHvoK/5JtlhAHlvDB0F6E+1u0peO9w0h3fmaOluq6g8lZO4R3YDnxrgnK5
+	 REQcaLjKXQS+Q1NaZLSiUxUcyfTvTbsZ3TpOfJEsLR/eoV0D5Xhn3Hhulf+gHhIhnRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A62831F00A12;
+	Mon,  7 Dec 2026 13:54:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651666;
-	bh=Tn4PtVKa/ZCUBlI37fSlLvzz2pjfscllWJOBBueTS/g=;
-	h=Date:From:To:Cc:Subject;
-	b=P5Vvm37yh/HJM36pYBnQCdVjpFifZdKT0aShJlQJyQTj4Tnx3Im8SBrnsPqXAblvt
-	 8am/I8NTNpKdFnxj8o9XlP0QLdamAior6DHqahnSr8Tlr9ldTDhRbbQC9W8lYMPdGb
-	 KvuAMgYx7uQnHMRkwsRPvEN51vG2SAo31Wy2OAQ5xH5OGa0JdcXcdOO3i5aVWacPVv
-	 nB4O7xrFPNtqKtzVNB6crFFu9qwPiE5gBG14J8k+9eiYNVXipm2f69aH5Db1jHrhrq
-	 ZXkuT8uNfnZ8A0vD5rYwekVzvlCfVDmPo+vfTkRLwM9FRGiyX1fxiEyirEmqgC7UET
-	 yTKARtcJnp2Xg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id DD127780068;
-	Mon,  7 Dec 2026 08:54:25 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:54:25 -0500
-X-ME-Sender: <xms:kboWazBfnFW_phNGZHBf43glhAP9NtOkeimhx8LusXhNyffIZEvsKA>
-    <xme:kboWa0V76CyuKS8mqrkKcj2m8sdAGzxIhB_tpvR6SAYOnTpr4A8i2OjM1ReTC7b-k
-    EpnersxFNj67V4gldat1VKYez_raiknyTyX0A-8QDbi3MGWuUn5uEY>
-X-ME-Proxy-Cause: dmFkZTGfZpGmyoY9nR5fMxebTUWRDYTWRnVAiEESmtvaWEnrDcjCTgeY6OwLgSYJTYtq5s
-    KX5R806qpqaExBhtCR/TYO01DRpbNTm2Ed01Pe6g4KtTFTHTo9HVTcW4k/EkkfU+DxB405
-    drJLBsTVaUztW/V5itww/Uw8GxtALQND60OYZ5/RJNPdL5fmPRtkMHZvmwNm6vyGmfdEzB
-    4L6hi8cUJdzwn8SI5D1sA+IH38TvMbQ4A8u9iiRpnOlhzSiXThv6nU1QStqmBJuxOw0sU1
-    IpVEsL+zaU04b/1SAUf3IoRbkYZIy1Zu2YwbvP9HwkjGCzn69e+Ekshspp5dTiNeqk9TEx
-    lJ0dpq2zVER13yNngHb2E1HPntcAdJHqWCOP+82nae5rs9xjmysc30NTb1shfwKZhSOq+3
-    y1/AtgWl6WweM/KpIqMB5Qe27/yjSgOWbhpy8sCpGv/uvpGCKV4oIkIofGuBwiC7mNEM6K
-    1VbwTFFpFbKfEp1TUTHXep6IHpBVffCMM7Uf4kQGDuKKl6AllsOxARQwEC6IFQGhxB/eYo
-    BXtBOz12mt14WIBGwJP760uCDer247ytRv5f2uA5LcvH9+3g9K+xuFr3qVIIn8QE+9So0T
-    B8VeOjnaZcJIk2Cg4ek+BhrkFlj2xCsf1ZsEixqCwUq3eJL8uwNG17mx1vGw
-X-ME-Proxy: <xmx:kboWa6z1RQaZLjQNCvXLc29nwwgWK-qH4MUvy5vw2uV0Y2wUS2vvEA>
-    <xmx:kboWa2vpfkQxgT2SFjYUlZdJ7m98s6k7DWpGyTEC5yvLqqhLMIpYIw>
-    <xmx:kboWaxzIIf3mlhtXKchobn4MrCF3F-dqUYUUdPsX3OsshoqEfjVo0w>
-    <xmx:kboWa-eyM_lRdKGw38JnhellCRZ7Zo9V2wYBgzoKneGDgh5gw-ohKQ>
-    <xmx:kboWa_0uasTCXuOSMvUpnsJ3Bgt1rnOOM7_vaN12ZnzEiUuy3YwaHYTw>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id A9A85F6008B; Mon,  7 Dec 2026 08:54:25 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796651672;
+	bh=L9PURNiuEEBUe6+sJUYWC6wRawRI3gRMVXvfOvFeqDY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DwTblwCFqWJeWMOTAO6UYnPfthcHr4FZQ44ovMhjKaohzas65t3VQ921+zkhYhwrD
+	 O83ebTpszq1YUApuwM5VuHE92h28kljot2kcZmAXPjHd1jiUcIXfwnGGdIHPmQpcwJ
+	 rZvo4oinFk9VRA+smsKaLLI1jFXNWssdQBo4K41dxANju1fINx7JmJ5/VAGLxDcFtZ
+	 Ymg2lad66mHtQ/Pbpzf9brMIuI2QThPLrtyPh7g3w5gOYpzOjoNLLewGGFi1kQz6ix
+	 SDqmc1ba83nEPJyHQCq7Dgs7Xcq7kAMR/Y75aF3Qck4Khy0069CrWTE0tZDmU7cvMX
+	 EgBRsYMb9mMvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 31B8850D4B;
+	Mon,  7 Dec 2026 13:54:30 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 13:54:28 +0000
+Subject: [PATCH v2 1/2] ASoC: arizona-jack: Finish HPDET and reset state
+ when disabling jack detection
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,71 +83,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A1NsFP0qC0OR
-Date: Mon, 07 Dec 2026 08:54:05 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, netdev@vger.kernel.org
-Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
- sdf@fomichev.me, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261206235046.15950-1-mason@kernel.org>
-Subject: [PATCH bpf] bpf: Restore transport_header from csum_start
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-arizona-jack-remove-v2-1-1b6e02205b07@gmail.com>
+References: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
+In-Reply-To: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
+To: lgirdwood@gmail.com, broonie@kernel.org
+Cc: ckeepax@opensource.cirrus.com, perex@perex.cz, 
+ patches@opensource.cirrus.com, linux-kernel@vger.kernel.org, 
+ linux-sound@vger.kernel.org, hansg@kernel.org, tiwai@suse.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796651668; l=2926;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=TS+47Zb/AJsPIHPqi5Xco3R2kUPk4U6UxN40Ez4cmXU=;
+ b=Ww0yNT4Rmw2p51FGMqI/10T/9t5Xi14HcU3/zgDiMDzg3ds0jm5BOc+gY20PVkt+kA0SO2byc
+ 6y43gPFzKwqC0vGy5YAA/qAIl7OyIAQ1HFdUZMqQt1hwN6QH9LenlU5
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-bpf_skb_adjust_room() corrupts a GSO skb's transport_header if a program
-removes TCP header bytes and adds them back.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-bpf_skb_net_hdr_pop() moves transport_header past the removed bytes, but
-bpf_skb_net_hdr_push() doesn't restore it:
+arizona_jack_disable_jack_detect() frees the jack interrupts and cancels
+the detection works, but leaves two things behind.
 
-    bpf_skb_adjust_room()         /* removes 8 bytes of the TCP header */
-      bpf_skb_net_hdr_pop()       /* transport_header = TCP header + 8 */
-    bpf_skb_adjust_room()         /* adds them back */
-      bpf_skb_net_hdr_push()      /* doesn't change transport_header */
-    skb_do_redirect()
-      qdisc_pkt_len_segs_init()   /* SKB_DROP_REASON_SKB_BAD_GSO */
+If a headphone measurement is running, arizona_hpdet_irq() would end it:
+it clears the HP clamp and drops the runtime PM reference taken by
+arizona_identify_headphone(). With the HPDET interrupt freed, neither
+happens, so the clamp stays set and the PM reference is leaked.
 
-The fix used here is to set transport_header from csum_start for
-CHECKSUM_PARTIAL GSO skbs, as validate_xmit_skb() does.
+The detection state is also kept. If jack detection is enabled again,
+for example when the card is bound again, last_jackdet still holds the
+old jack state, so arizona_jackdet() suppresses the first event as a
+duplicate and an inserted jack is not reported. hpdet_done is still set,
+so headphone detection is skipped.
 
-Fixes: a9d08fe60fa7 ("bpf: Move the transport header with the moved headers")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Wait for a running measurement and undo its setup, as the jack removal
+path in arizona_jackdet() also waits for it, and reset the detection
+state to what arizona_jack_codec_dev_probe() sets up.
+
+Sashiko pointed these out while reviewing v1 of the next patch.
+
+Fixes: ffcc84b9e814 ("ASoC: arizona-jack: convert into a helper library for codec drivers")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
-This is an AI generated fix for a low severity bug in my commit a9d08fe60fa7, on
-top of bpf/master.  AI generated tests reproduce it, and CHECKSUM_PARTIAL
-packets arrive with the patch.  7.3.7 has the bug too.
+Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
+with these codecs.
+---
+ sound/soc/codecs/arizona-jack.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-One side effect: after bpf_skb_adjust_room(), bpf_skb_change_tail() can't cut
-forwarded GSO packets in front of their TCP header any more.  That only worked
-for packets with an IPv6 extension header, or with an outer header that was
-added without the encap flags.
-
- net/core/filter.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b71049cd..866b75dbeb389 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4029,6 +4029,14 @@ BPF_CALL_4(bpf_skb_adjust_room, struct sk_buff *, skb, s32, len_diff,
- 	if (!ret && !(flags & BPF_F_ADJ_ROOM_NO_CSUM_RESET))
- 		__skb_reset_checksum_unnecessary(skb);
+diff --git a/sound/soc/codecs/arizona-jack.c b/sound/soc/codecs/arizona-jack.c
+index 6f2286eb7cbe..b06202a413a5 100644
+--- a/sound/soc/codecs/arizona-jack.c
++++ b/sound/soc/codecs/arizona-jack.c
+@@ -1416,6 +1416,20 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
+ 	cancel_delayed_work_sync(&info->micd_detect_work);
+ 	cancel_delayed_work_sync(&info->micd_timeout_work);
  
-+	if (!ret && skb_is_gso(skb) && skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    !skb->encapsulation) {
-+		int thoff = skb_checksum_start_offset(skb);
-+
-+		/* While the header is removed, csum_start is in front of off. */
-+		skb_set_transport_header(skb, max_t(int, thoff, off));
++	/*
++	 * A headphone measurement can't be aborted, and the HPDET IRQ that
++	 * would finish it is gone now. Wait for it and undo its setup here.
++	 */
++	if (info->hpdet_active) {
++		arizona_hpdet_wait(info);
++		regmap_update_bits(arizona->regmap, ARIZONA_HEADPHONE_DETECT_1,
++				   ARIZONA_HP_IMPEDANCE_RANGE_MASK |
++				   ARIZONA_HP_POLL, 0);
++		arizona_extcon_hp_clamp(info, false);
++		pm_runtime_put_autosuspend(arizona->dev);
++		info->hpdet_active = false;
 +	}
 +
- 	bpf_compute_data_pointers(skb);
- 	return ret;
+ 	ret = regmap_update_bits_check(arizona->regmap, ARIZONA_MIC_DETECT_1,
+ 				       ARIZONA_MICD_ENA, 0,
+ 				       &change);
+@@ -1434,6 +1448,13 @@ static int arizona_jack_disable_jack_detect(struct arizona_priv *info)
+ 	arizona_clk32k_disable(arizona);
+ 	info->jack = NULL;
+ 
++	/* Start from scratch if jack detection is enabled again */
++	info->last_jackdet = ~(ARIZONA_MICD_CLAMP_STS | ARIZONA_JD1_STS);
++	info->detecting = false;
++	info->mic = false;
++	info->jack_flips = 0;
++	info->hpdet_done = false;
++
+ 	return 0;
  }
+ 
 
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+-- 
+2.34.1
+
+
