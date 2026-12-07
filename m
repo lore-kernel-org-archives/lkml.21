@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.95
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635637;
-	b=l1drUew3LkdHQYnch0TZoXCnlNJspM0o2QJfj7OqhaIqm1jbzEqcn0s6+qDWzZvdedVB
-	 xoBBw58nrx3iHJWoRixMueOEeRS+k665TS3x/HexBtMwKnMevLFWOplxgoi5Hs7UHdojo
-	 JJsLfl2fmowDkQ8fmkISyFE1OqH18708mTK3FwEV9lV+rIapiKKSOHOu1ywuOrJP7eD/X
-	 IgLKCdvOZwoco3N+vUtMhzHOwjPbfp9ARw7g3O1NkKL2euI2mmjAIZWUaj+E1KikENL9X
-	 lIXMtW/q1tWXyvOda1QZaBkCr/0wpCwAes2u2zFcwuNlivN+vPdOM/NYgYpXKjY1IQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635637;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=t7ouaw9yKKoFfX+i567RJZkx1VGi9PqRhO2UBpOcD2w=;
-	b=atWPMicO9fcQb0679qhAHYki2cSWExuunbiznewoMvt6tp6JaUjG53+CoXCys+aDSsvw
-	 9dtA37WFTAKFd4WaBdSPoLKiFvK6nyYTx6UwCVQXfWqwKh1EzQ3S0+QAM8WyV7qOVvh7Z
-	 b+FvLRoT361hMGW/2HHQdqbqaGmwiFvs30Qs+psBZpl2jb0kqObAbnXbhPCNPJzULH4Ua
-	 fLms36YoXA1X34oS2pGnExsSbxsptGiklCHS9CEL4Jw594abGMnMvYfyt4kVqsgYkA56M
-	 lMRPHpgG9fYdD2sFwVWTk5CZnDTntDnz2UcPLcHwhx2+VIIQ6kj5IYWnxF0LDdkZ5lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wX7wu8Mw;
-	arc=none smtp.remote-ip=91.218.175.95
-Received: from mta0.migadu.com (out-95.mta0.migadu.com [91.218.175.95])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796635685;
+	b=PlAnXd555R4iEmTBPUcny7vndCVBU7po5G5Qt2l8GcIwkDDH8eRFD6SIIl09hW/TQ+LX
+	 UxXZUL6Yx2jMMb6ikW2ZvPb3P0e6nFIeKAlnYuhGYpYpgLFWYFb+KfsnAlVJNvZrqIjHE
+	 z+dkEkKa0LOegSPtVRjp+PK3nC4b/vY+YSWDgiIK3slKFxUQHw1wRbI9sIMPapRYjflg1
+	 gfm/+ux1571YPSQQ+8zwQ2RZ0RO6lKMyx2rD5RZjx98IaizlwQUE0mChvIjbVUsya6E9n
+	 rTN0ys4hFO+e+CQP7ivGytFYGXJ0NSRg2OStX3fF71I/owvWDE1CI6ZzetAAWGrhJtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635685;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1frgDtJ0582MFW2z55hvYtMyIyuBxibzcowtbVAx6rM=;
+	b=EC3F9Vt3ZaVejtbiN4hTTsHwgEWK7I9Al8jTKQFizWcFaW5Nbb0fmtXncdT6wx4QCq8i
+	 TmOPTewBjDXcr9SaKaDmYwLw9h8OVcdA5tUvVXVZAL/XyUK7iZOM9sY7Xy2s0aVWqHFlC
+	 BPhtdliG67x8kLfZLSO0sn5X2GRODcEVzU8E7T6JQkB7ixn3WSVoL6u8H4/NYGRBt6IRx
+	 NY1Yxj/IgXf9vmjAvKI/Ox2dDZIuihYlKXvUCyZpKUmuCvetLp5PD/9jjCmiSFS+AlQEC
+	 tcXBG1hCC+xlKKrrkGaGtdjJn6NZytmitxeXL8WdhF9viTh/4sTYxHaraARruwf5F5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oQJIGfmh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.43
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013043.outbound.protection.outlook.com [52.101.72.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4A0606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:27:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4A0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB382606A31F;
+	Mon,  7 Dec 2026 09:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB382606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wX7wu8Mw
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uoyMI9DgXCck6l4901V0O+c3YBa5+wrnCUsKQVgpbC8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796635634; v=1; x=1797240434;
- b=wX7wu8MwfCFgSyegtfqM/K6VQlsQCFS9l4X0faLvFkuX2NsKiyUqUDMuAAdwMfec1NS13O9o
- jHdEmSSfFFjvXI63l1rBWubOp/QP4FcA6+xnRJaxDEbRF08oBx2fJ1LJCyyFlpT8nOtDYx9xMRL
- brp2ykpQTfibjJSA/b9o7z0Q=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d66a483c220d5e52;
-	Mon, 07 Dec 2026 09:27:11 +0000
-X-Mizu-Trace-ID: d66a483c220d5e52
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <11f99092-a77b-4e06-bb52-6b98f7baadd5@linux.dev>
-Date: Mon, 7 Dec 2026 17:26:56 +0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oQJIGfmh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jlYQ1odE0rOzkegA/Nmn6xr8+BSqrGUt+iV2n+pOapN7gSOM5vfUp5kKRLO+g/149IivKEkaBHbSU9ShDXQWR8gKcgNFDVnD9dVDa+s6hHIAiqKCT+eDSAwXa18mlorM8JKhKs1vvxrFVl4tsSOr51yW3NvlLCc54xfnqACYu8/sgxTjL4KwoonTKUohHr2dulH9oYVCAQffZSyDzW7WYgZZz+Prsf/FggV/fZiojeuGscIzUsDTkVgPPgLxt8eVPtbf42kXPc2Rc+14l1BVqwg5bk5PjRlqW/7XaW8fdjXX5MDdV4q3O1KO8pneV34Oe2eV4b4UaRwU+27xE8KIZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1frgDtJ0582MFW2z55hvYtMyIyuBxibzcowtbVAx6rM=;
+ b=mlbB3c7tP7819FsaS6VImoTCRj/K5uaYdRBWscAHdrCm4QIe+gu38zpTidNyxX5bxEgpS0F1u1hmCIExBNpVJpVDrhrcuIaLQOlrDCnqmJycNDw7JMmTJeFYteYZgAx1oZAe0ADJ6LBlRPOlxfIVOmbF/rlVN4LZTl5C2eAHYGopcrFV5UfGg8aB5xNgfLUPn1gF7roNGIqeflg7AO8QcXhB8mdSxRzJF7MAfeFnxY1DVMJZBQm89kxEgk137sHcj0wlY+1/F7fvSG6WwCVL/Nmaohm91Tp/rL1ttEPUZLE4aM0rxZg4JhNzsly8+nbVAjukzTJDeKvpjTq8x3yOvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1frgDtJ0582MFW2z55hvYtMyIyuBxibzcowtbVAx6rM=;
+ b=oQJIGfmhU2T5N1owO7ooZ7rxiSsvySblX5Ff5msJoE75F7q6ppQbh45qaHnIVgWlHEL7ssSx6PV8f7SUYDtRrLba+YYs44Y52FGSLHGxC1imCXkpGmz8HRI3Mffm+DRK+WC1ODOBrR9g0D5WfHcKAGnuxy994EJbzC8+VreZT503kJiFQagU6UyYU8qKjjOr2q3X554pPjoAJxjG5+HEwT49SGJQilrBlppBH998kwGsNo4fIAwUvQYrEkwivzhUwrgh4QO67Jt6lPE5V2vu379RYnWUvXoM9LeHZzDmau/IirZ8QxEwI2/9iCi3dlh+MMOsh70OxtDfje3T+N0BDw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com (2603:10a6:2d0::cd)
+ by PAWPR04MB9837.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 09:28:00 +0000
+Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ ([fe80::6e42:6ee4:6b13:69cd]) by BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ ([fe80::6e42:6ee4:6b13:69cd%7]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 09:28:00 +0000
+From: xiaoning.wang@oss.nxp.com
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	daniel.baluta@oss.nxp.com,
+	frieder.schrempf@kontron.de,
+	Wei Fang <wei.fang@nxp.com>,
+	Rob Herring <robh@kernel.org>
+Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	imx@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Clark Wang <xiaoning.wang@nxp.com>
+Subject: [PATCH net-next V3 0/7] net: enetc: add i.MX952 NETC v4.6 support
+Date: Mon,  7 Dec 2026 17:27:28 +0800
+Message-ID: <20261207092735.3028324-1-xiaoning.wang@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI3PR03CA0012.apcprd03.prod.outlook.com
+ (2603:1096:4:297::12) To BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ (2603:10a6:2d0::cd)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,261 +109,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 34/35] mm/hugetlb_cgroup: charge faults to mm->owner
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- hongfu.li@linux.dev
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-34-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: BR2PPF9D47B45B4:EE_|PAWPR04MB9837:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5bf4661f-6159-426b-97ec-8e1fc06c7827
+request-id: 428c9346-1c20-45a9-acfc-08df544462d5
+X-MS-Office365-Filtering-Correlation-Id: 428c9346-1c20-45a9-acfc-08df544462d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|19092799006|7416014|23010399003|376014|1800799024|11063799006|6133799003|261009223027099003|261021123027099003|261021121427099003|3023799007|18002099003|261102123227099003|56012099006|261022113327099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	dLJbXoZgdihsQqSMBivtuLYzl5opXxBrTCZkEaFhsIe8xK9+SrVZ8T4xaC0N3kJkdcrsWaSYXT957fn+hFBE0SVM2YaQIFNiplZfvdHmgv6/rdi61rq6VTf+7ri7jhuUT0hHcEIm35nPKRRoMG1nK7TW3M6Ho9xdkykZrLDj6RSems9vJhr5n3PVdPpFMtFkrPFQgZdDVJdJHh8id4fUZ4Nk27EdU7lPqBbC4mcJrSapZsHTR6mUFDbUBABxMCcVsklkb5Q/4la+zG9+2E4MqsCtuYOvkasxRQh0Ghc6QlvdplpGMZCzoemIkCwKygf8w9P8pwQtT27yKW4P+hOSuMOV/C/4Dwpt+z+khw9yCNZwJ0+5ZBTzlPwxWJrQQ2bIZMlU03cmrmMaMZD6qxSKSuDZK7BNZILylvpHW24U7JhYDT/ItWpWttudC690zjKM41VBTBTAfMx7V2m8m89FUzoFFTsgBfvJ5J8MenrkDx7qUxrzqLdMtZDSfmL4kNbGLZULJ0AQLK+CgnjTSfimsHDrpEpUazuFWRrcXnIsh+tKE182bbr/QuxCfjvIXmr72FgKYpcv7c7NjHR8IU1lZX72atuNB9XipJG2bbXlzP+RFR7iXhz+iCffUryPupCz
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(7416014)(23010399003)(376014)(1800799024)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(3023799007)(18002099003)(261102123227099003)(56012099006)(261022113327099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?5NO4cCJ7S1QtlV7tpFFbbltLQUMV+fnnHcnJRDUGMnzAkq6ZibufGpGPcbYm?=
+ =?us-ascii?Q?999VqBte7/4tZ70vl2+3fUNANADNJbXXc9A1VijFQGTcmaBMEq4G0INnWqCs?=
+ =?us-ascii?Q?X8iaqQse7dS0tT10TRjUdqD4TtQ44CfLGtbwJPmzIY6wo+RwgtHdegxFzQr/?=
+ =?us-ascii?Q?fIXLHdKcMJ/pkRgrbZNqH+AKK2K/+JArAEU+o5PX7OOZwc1Ue8Bj8oMrHgKX?=
+ =?us-ascii?Q?soIE8gEs+5okHDRjdvoptbrZQM+77WdstwmnsaqJFmhmTIHQWsP3fk067IVH?=
+ =?us-ascii?Q?MrODVnKYymwu7Lkq4ox2HJEv4spWwBxyRkc4xqLp5NOFhKk7cUZtQjqDWExu?=
+ =?us-ascii?Q?aFbVH3i/z5X2L8ah5Y8brW5bSmMm83eqEahwgZrwcGye9qDERcTBxF6/kMqX?=
+ =?us-ascii?Q?5Uar5OWSkKxotAJkfiGTMEQFrljQDE7ib/1Z/OcMSJj0w9EKIeJQ2xb/Gn6q?=
+ =?us-ascii?Q?5nRRVxYn4UBA/1su/tfu4ryaEoWOSGkK3DWYFmZ3yVxTSCtFHD7FFIq+PQ3B?=
+ =?us-ascii?Q?axqi9PGXs+cVsiEg1hr5+q1nCV9zoiIgQJ3h3VjM/Ctw/ejy6DxGhvKK1X3L?=
+ =?us-ascii?Q?cCw1Z2+0nz4ATchMf8z4wfGUDGVkvxVgK/ZxxZQ1XAxjsV5S6S8Cdu/qmT9e?=
+ =?us-ascii?Q?g3RWsaoKWHEW1mPnWvOFc4Qpspo9A2EgoN4ynBkpekgMcEav2N7bRX0/gt3w?=
+ =?us-ascii?Q?+vzMQEbk4tIasIZA0LlE66+sDVuRw/tsdEz+yk2X2q+yw8IW4FS5NdSy2jMo?=
+ =?us-ascii?Q?XaByVbtKGryPjewQaF921RGhEW0CYBFy3PDetaAqIgYhe5RjT095gS/DTOfS?=
+ =?us-ascii?Q?Scb/olfmNbOVasNLitxIOjrQI5FCZXfagorVR9yRSrDeFb02IkjdpR2/7OTp?=
+ =?us-ascii?Q?icBoNGvuUWasDQuWK06YVm08mHUeepBZ1KbTOoAU//kqiv5IkDPRp9xFnUC4?=
+ =?us-ascii?Q?vQahuwqwy1W41GNOVsFmbJI+Oe2NpQ5jJmPDp4Y61Nf04Q49okjKPQ4qjHSX?=
+ =?us-ascii?Q?d/3B2UVA3SKlQuPsLD34pbHDRztlPp5z+oS4fDpsLovYf+W4nwNoOY5ds4Yw?=
+ =?us-ascii?Q?ShIlvDVOcfNN19+NygCT8alDdpad6E1AXEVfDIvY2Fx7rAZl5WSsgSMEF6PN?=
+ =?us-ascii?Q?dYwr6+u728hLoHQ0e7Jm+0WhGvRc3Ts5P2izUXnfyOvo2xm4uHnBAWGtVNqk?=
+ =?us-ascii?Q?W8joj2+Mrsj9CY9RkqGN/PgE+47AmekeimHSVzbz2rE6smW6h3D44jP7K2AY?=
+ =?us-ascii?Q?if4b11cj6UO77WCd/SLtQRExx02PEYa23lg4GJ129mWfX8cX8RKTkBuSmNKF?=
+ =?us-ascii?Q?vf+o8W3kdle9dnIXpcHYQ1orUKT3fgBNJhRrbQGPVzJbDOZkMJzTiQv7IY6b?=
+ =?us-ascii?Q?u8aixOXC+oZkNtnJAM6x+DqoEpNUE3fooQNtOLkQUwGxxmDy5ih712Eul/Hn?=
+ =?us-ascii?Q?rU8TTBgOeLtut19vRLUHI5U/Oe83rx+8NzOSPWN7LMfF9JMxHurReiuEKzW3?=
+ =?us-ascii?Q?VWy0nVL7++ROc+Q5UfD5WsJHfCSHS9TR6fm6d6JG2BAEvsTuE/arBKfSZidi?=
+ =?us-ascii?Q?2QhZmzhtsKQdUva3SL9wl22Efxd5liDmW/zfb/Hzvv9/f3g5DwqoDsQxFFMF?=
+ =?us-ascii?Q?+emiXsLTWIllp6iGfkbLTxRb5vaOdQV6xeJN+pr4mcchmFAAfDArcP+o25Ez?=
+ =?us-ascii?Q?62Gmo1dYTL+73ePjBr0XcfrmYVh3Zmntv/JWlDBtRFPCDy15ZnYM6nj5W/Qk?=
+ =?us-ascii?Q?4eR4iQFesnNPgzeD+3OcWIF8P8yIcinvexxkUvXFB7XE4UrLhCpS4rMvJhFj?=
+X-MS-Exchange-AntiSpam-MessageData-1: kxoQP77Oa5F+pw==
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 428c9346-1c20-45a9-acfc-08df544462d5
+X-MS-Exchange-CrossTenant-AuthSource: BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:28:00.4688
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BMlKdo30OdXKXrbLliAfnqjiUL0ohzahqXA741hMJDlkNQxuKwKe+pQU7HvcXs3FFDRt+KmgFHgd2LVscaxIKftnz9wfx4N6GAaP384CYoydnw/MDHT1UMt91h0C4k+J
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB9837
 
+From: Clark Wang <xiaoning.wang@nxp.com>
 
-在 12/3/26 19:37, David Hildenbrand (Arm) 写道:
-> We can bypass hugetlb cgroup limits when a kernel thread faults in
-> hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
-> charges the hugetlb cgroup of current, and kernel threads usually live
-> in the root cgroup, which has no limit.
->
-> For example, a KVM's async page fault repeats a fault of a vCPU that
-> just failed at the limit in a kworker, which then charges the root
-> cgroup:
->
->      vCPU thread                     kworker
->      ===========                     =======
->      __kvm_mmu_faultin_pfn()
->        hva_to_pfn(), FOLL_NOWAIT
->          hugetlb_alloc_folio()
->            charge fails
->          KVM_PFN_ERR_NEEDS_IO
->        kvm_setup_async_pf()
->                                      async_pf_execute()
->                                        get_user_pages_remote()
->                                          hugetlb_alloc_folio()
->                                            charges the root
->
-> Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
-> allocate or reserve for an mm, like memcg does. If we don't allocate for
-> a specific mm, we use current->mm, again like memcg. Unlike memcg, which
-> falls back to the root cgroup, we fail the charge if the mm has no owner
-> (anymore), as we would otherwise bypass the limits again. As mm->owner
-> depends on CONFIG_MEMCG, nothing changes without it.
->
-> This changes the charged hugetlb cgroup in these scenarios:
->
->   (1) Kernel threads that fault on a user mm, such as KVM async page
->       faults, kvm_xen_set_evtchn() in the irqfd work item and
->       iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
->       of the root cgroup.
->   (2) vhost kthread workers, which join the cgroups of the task that
->       created them, now charge the cgroup of mm->owner.
->   (3) With cgroup v1, threads of a process that are in different hugetlb
->       cgroups now all charge the cgroup of mm->owner.
->   (4) Processes that fault on the mm of another process, such as a
->       userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
->       /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
->       target's mm->owner instead of their own cgroup.
->
-> ... which should just be the right thing to do.
->
-> This has low urgency, as it only affects hugetlb cgroup limits. Let's
-> not CC stable, as this might not be particularly easy to backport.
->
-> Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+This series adds Ethernet support for the NXP i.MX952, whose NETC is
+revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
+the following ways:
+ - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
+   (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
+   single IEEE 1588 timer;
+ - the NETC system clock is 133 MHz instead of 333 MHz;
+ - the reset value of the ENETC 0 Tx byte credit registers is too small
+   for jumbo frames.
 
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+The DTS patch set will be sent separately after this series is applied.
 
-> ---
->   include/linux/hugetlb_cgroup.h | 10 +++++-----
->   mm/hugetlb.c                   | 12 +++++++-----
->   mm/hugetlb_cgroup.c            | 32 +++++++++++++++++++++++++-------
->   3 files changed, 37 insertions(+), 17 deletions(-)
->
-> diff --git a/include/linux/hugetlb_cgroup.h b/include/linux/hugetlb_cgroup.h
-> index 1c437eb2e1c30..97208bb9d9639 100644
-> --- a/include/linux/hugetlb_cgroup.h
-> +++ b/include/linux/hugetlb_cgroup.h
-> @@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
->   }
->   
->   extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-> -					struct hugetlb_cgroup **ptr);
-> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
->   extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
-> -					     struct hugetlb_cgroup **ptr);
-> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
->   extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->   					 struct hugetlb_cgroup *h_cg,
->   					 struct folio *folio);
-> @@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_cgroup_uncharge_info(
->   }
->   
->   static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-> -					       struct hugetlb_cgroup **ptr)
-> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
->   {
->   	return 0;
->   }
->   
->   static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
-> -						    unsigned long nr_pages,
-> -						    struct hugetlb_cgroup **ptr)
-> +		unsigned long nr_pages, struct mm_struct *mm,
-> +		struct hugetlb_cgroup **ptr)
->   {
->   	return 0;
->   }
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index 1b12277cd3f0a..92f27dd6c4604 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -2312,7 +2312,7 @@ struct folio *alloc_hugetlb_folio_reserve(struct hstate *h, int preferred_nid,
->   	int idx = hstate_index(h);
->   	int ret;
->   
-> -	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
-> +	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
->   		return NULL;
->   
->   	spin_lock_irq(&hugetlb_lock);
-> @@ -3010,7 +3010,8 @@ void wait_for_freed_hugetlb_folios(void)
->    * hugetlb_alloc_folio - Allocate a hugetlb folio.
->    * @h: Hugetlb state control block.
->    * @mpoli: Interpreted memory policy to use for allocation.
-> - * @mm: Memory descriptor of the allocation target.
-> + * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
-> + *      hugetlb cgroup of the owner of @mm is charged.
->    * @alloc_flags: Flags controlling the allocation behavior.
->    *
->    * Allocates a hugetlb folio and handles cgroup charging and global hstate
-> @@ -3036,10 +3037,10 @@ struct folio *hugetlb_alloc_folio(struct hstate *h,
->   	int ret;
->   
->   	if (charge_hugetlb_cgroup_rsvd &&
-> -	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
-> +	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
->   		return ERR_PTR(-ENOSPC);
->   
-> -	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
-> +	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
->   		ret = -ENOSPC;
->   		goto err_uncharge_hugetlb_cgroup_rsvd;
->   	}
-> @@ -7044,7 +7045,8 @@ long hugetlb_reserve_pages(struct inode *inode,
->   	}
->   
->   	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
-> -				chg * pages_per_huge_page(h), &h_cg);
-> +						chg * pages_per_huge_page(h),
-> +						vma ? vma->vm_mm : NULL, &h_cg);
->   	if (err < 0)
->   		goto out_err;
->   
-> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-> index 6ee771334a3bd..67446ad417571 100644
-> --- a/mm/hugetlb_cgroup.c
-> +++ b/mm/hugetlb_cgroup.c
-> @@ -281,9 +281,22 @@ static inline void hugetlb_event(struct hugetlb_cgroup *hugetlb, int idx,
->   		 !hugetlb_cgroup_is_root(hugetlb));
->   }
->   
-> +static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
-> +{
-> +	struct task_struct *task = current;
-> +
-> +#ifdef CONFIG_MEMCG
-> +	/* Like memcg, charge the owner of the mm we allocate for. */
-> +	if (!mm)
-> +		mm = current->mm;
-> +	if (mm)
-> +		task = rcu_dereference(mm->owner);
-> +#endif
-> +	return task ? hugetlb_cgroup_from_task(task) : NULL;
-> +}
-> +
->   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-> -					  struct hugetlb_cgroup **ptr,
-> -					  bool rsvd)
-> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
->   {
->   	int ret = 0;
->   	struct page_counter *counter;
-> @@ -293,7 +306,12 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->   		goto done;
->   again:
->   	rcu_read_lock();
-> -	h_cg = hugetlb_cgroup_from_task(current);
-> +	h_cg = hugetlb_cgroup_from_mm(mm);
-> +	if (!h_cg) {
-> +		rcu_read_unlock();
-> +		ret = -ENOMEM;
-> +		goto done;
-> +	}
->   	if (!css_tryget(&h_cg->css)) {
->   		rcu_read_unlock();
->   		goto again;
-> @@ -318,15 +336,15 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->   }
->   
->   int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-> -				 struct hugetlb_cgroup **ptr)
-> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
->   {
-> -	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
-> +	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
->   }
->   
->   int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
-> -				      struct hugetlb_cgroup **ptr)
-> +		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
->   {
-> -	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
-> +	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
->   }
->   
->   /* Should be called with hugetlb_lock held */
->
+---
+V3 changes:
+ - Collect Acked tag for patch 1.
+ - Rename the struct from netc_link to netc_enetc_link and define the
+   generic NETC_ENETC_LINK(a) and IMX94_ENETC_LINK(a) for patch 2.
+ - Rebase patch 3/4 due to the code base has been changed.
+ - The clock was adjusted from 133000000 to 133333333 in patch 6.
+   The change to 333M will be sent as a separate patch.
+V2 changes:
+ - Add preparation patch 2 to factor out the common NETCMIX link ID
+   lookup, 'phy-mode' to MII protocol conversion, and i.MX95-style MII
+   protocol register setup into shared helpers, reducing duplication
+   across i.MX95, i.MX94, and i.MX952.
+ - Add preparation patch 3 to share ENETC port MDIO PHY address
+   configuration in IERB across i.MX95, i.MX94, and i.MX952.
+ - Rebase patch 4 due to the code base has been changed.
+ - Add preparation patch 5 to look up a VF's 'ptp-timer' phandle from
+   its PF device node via pci_physfn(), so ENETC 1's VF on i.MX952 can
+   locate the shared PTP timer on PCIe bus 0.
+ - Rebase patch 6 due to the code base has been changed.
+ - Adjust the order of NETC_TMR_SYSCLK_133M definitions in patch 7.
+V1 link: https://lore.kernel.org/all/20261104092217.1730351-1-xiaoning.wang@oss.nxp.com/
+V2 link: https://lore.kernel.org/all/20261127094729.1061755-1-xiaoning.wang@oss.nxp.com/
+---
+
+Clark Wang (7):
+  dt-bindings: net: netc-blk-ctrl: add compatible string for i.MX952
+    platforms
+  net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
+  net: enetc: netc-blk-ctrl: share ENETC port MDIO PHY address config
+  net: enetc: add i.MX952 NETC blocks control support
+  net: enetc: look up VF ptp-timer from its PF device node
+  net: enetc: add i.MX952 ENETC support
+  ptp: netc: use 133MHz as the default reference clock rate for i.MX952
+
+ .../bindings/net/nxp,netc-blk-ctrl.yaml       |   1 +
+ drivers/net/ethernet/freescale/enetc/enetc.c  |  23 ++
+ .../ethernet/freescale/enetc/enetc_ethtool.c  |   4 +-
+ .../net/ethernet/freescale/enetc/enetc_hw.h   |   2 +
+ .../ethernet/freescale/enetc/netc_blk_ctrl.c  | 340 ++++++++++--------
+ drivers/ptp/ptp_netc.c                        |   7 +-
+ 6 files changed, 224 insertions(+), 153 deletions(-)
+
 -- 
-Best regards,
-Hongfu
+2.43.0
 
