@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669159;
-	b=PDz9KsO1bHFcLsbvFQIwMfeqzE833rgd2JnynB0Ldbu3iyRUKVIkyg2LGGHUltnS9y5e
-	 cy6skf/Jxqu4Yue0jqW9y9sf0i3yFfttTR+q+f9q0f48neIBbr7Uv8AEKsDTUpKdg8vX1
-	 fEl6gFiK8Ct1b3gmWcRQArpS3BwlvOSHws/yohWdwusjlA8nzmiMD+5lOMEVRoe3O5cBX
-	 fJoEw7Qgj7NBtrkkFak60cQy9NFJbKJrF8CHJ/NMPnCXxt7Fl9iOYGdx8WTiZ0eA9ImnQ
-	 uIHNcXjf1V8uYAmB7BTLHkD+wAR6CC+uyGM8lcrdHcgKtMJXCqk94QsDh4ZdE5If4CQ==
+	t=1796669160;
+	b=l3/+xonSk615Em/0aqwVAybszfY4r3vexwW29+mTLUbcMkQnS5k2imj+Bt5+gWkFt31y
+	 1BTljnDPCmZCyOWVK8IAXmXtl8iDU9Y8izqRmP1B66cM0ma72nI64asv9F2Adt4h97bjA
+	 x3VZtHZdw3C4fT7ZaI/xa0FNuxFycSMlsz/tZ70XX2nYrEmq86gBb/rLota7rtMddw/uq
+	 nXCAjGOQFsXdyXHTIwK9meqt0fjp2qRhTuEPenqMEDBu+lqzeaF9BsdXwDVJ1188jek8S
+	 ItZcA/6HqqOSJ/ajri8dPcQxlb1BTHpd2uf9Zt3oHQb14zmny49KGmWS2hsWjySu/sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669159;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8qLrXZ9ymbwk1LkOZFBNLzK58hm1tnaBYXKSscFCVdM=;
-	b=YjZHv/mfpY1sGixzxO2ef6SO7zA8jIcd/FZ2EUxxec/hxOvj5jSH4sAWSADUON3aYd62
-	 T2Tvx/3JwlCLFJa54UGfO4GGtTgBnpEfI75A9jZFMJFHp/vJnJZLFssctTP/uOA2Ksdn5
-	 kzfYBMHSGmO5oUkudgptc0J3mqx+yem2rYipRfb9RLHfclsPMFEQTnjNaG+XfN3zza2PA
-	 50N4IZiraofIfdVy/F+JoauAKoag1w2ot+teLQWPEojCPL3/cAXLJIWPjnW5gnZFVzuiV
-	 edCZxW32Ngyg57j5pVuI+L84QTJNN0qlvZr2jxJi7p1/yFBSexa6PgtiKvC8wzBchXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669160;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1fKoM6vOxPewR0YWJ8l3DTzJlLRFHIBg+4/q1FgPiwU=;
+	b=re4/wh0YSghupfCbGn2GHDNUf3obeh38DCOn5ZkEGDP+VnARHfi2RaOBXTUtvNtdskcv
+	 vozJVVQNGYFzj7y866Qx91KpokzZjLD+ChatSDs1U19dBaLQzOxqtMrLhCJHB6aZY3KsQ
+	 5T8P2GnOnNDqTVf/hmLPehYttjLbCkknlKt2gdVtP9DpCr7ACwZta0Fv7+DLM9LI3xsLC
+	 PWydGOns2i9A0q2Lg7bLsXP4CxEM5YvSt4vqbEYanQ7zjYAM8kN6OoeWms6qHjyp65f83
+	 wonjEILm4FS3DR3pJI7N0ZeT5qhIWnHL+5TW0EdvHu+3RjY3M3gr8ck4LexDHfdXRlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRgUrGOn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=65ncGnNv;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA325606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D7A606A335;
 	Mon,  7 Dec 2026 18:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D7A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRgUrGOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C27A01F00A04;
-	Mon,  7 Dec 2026 18:45:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669159;
-	bh=8qLrXZ9ymbwk1LkOZFBNLzK58hm1tnaBYXKSscFCVdM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VRgUrGOn/Hy440lZAQkIuSGH1pqqJMSU22XFJOobjkyjlwindGdTi21e+yILiaiRJ
-	 fIBKWL9Ic41Ii4P+lui0TWUrj3I4y4owhtLfJPuBC3bV9kNcbNCQbzOd2BH2M3+GkQ
-	 YaY2hrKxn+lSaGBdNsSoXTj9OCbQos722qkatBUdPwr5Gz/apzlRESVN39w51NpjFI
-	 AdWw9F+rBv8QxC9qBrPxmAKcu1MtdPxc0zIp+SeMOy0ICFxxwmdgaOL9gu5B/LtntM
-	 AF5qwPrJVLL9SDcF6MAeS1038Uw53Fl5z71HS4xQcfqZVFp/3edWK1OvV3PchGz7D6
-	 x2LUvNaQ7+P5w==
-Date: Mon, 7 Dec 2026 18:45:52 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Mayuresh Chitale <mchitale@gmail.com>,
-	Anup Patel <anup@brainfault.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linmin@eswincomputing.com,
-	vincent.chen@sifive.com, luyulin@eswincomputing.com,
-	pritesh.patel@einfochips.com, ganboing@gmail.com,
-	dongxuyang@eswincomputing.com, pinkesh.vaghela@einfochips.com,
-	nick.hu@sifive.com, eric.lin@sifive.com,
-	huangyifeng@eswincomputing.com, darshan.prajapati@einfochips.com
-Subject: Re: [PATCH 01/10] dt-bindings: riscv: Add SiFive pre-ratified trace
- components
-Message-ID: <20261207-hardened-crane-6b0c585493e4@spud>
-References: <20261126-send-preratified-trace-v1-0-1e686fd75be7@sifive.com>
- <20261126-send-preratified-trace-v1-1-1e686fd75be7@sifive.com>
- <20261207173107.GA1256361-robh@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=65ncGnNv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=1fKoM6vOxPewR0YWJ8l3DTzJlLRFHIBg+4/q1FgPiwU=; t=1796669158; x=1797878758; 
+	b=65ncGnNvrZJzYILeOAS5QVElIbwriK0M7PKYDB3uEnkk4pGtAo85V6LXRde8va05TzG26K+A5KE
+	427qRSt2RqiB06FCWP0sfYQAPkosfiNc8RMvXjSENero2YmyTkGgKfuBr3jtOPgiydLO6OA+t90ei
+	fjg6lqSg2XvVvmpMifwMPoHssQecYyM20/6maLjKB9n5ZOHSqcs6P4dEKbmiT1siUFvYGJj4tKNXG
+	cQTteeMkthgMvzMnvOWuuwMIDkXv/8+RbLrhkjAzn0qhTgNkqE7sEKRD91k+fnxM8ghiPezyN5Zj8
+	/YIjNxJ3yEeAfd/FlSpZ5CmL/Ld+NjGoxRvw==;
+Date: Mon, 7 Dec 2026 19:45:48 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+ pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
+Message-ID: <20261207194548.065fdfaf@kemnade.info>
+In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,106 +65,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ys8rDYSY1mvkL7ag"
-Content-Disposition: inline
-In-Reply-To: <20261207173107.GA1256361-robh@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---ys8rDYSY1mvkL7ag
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Sat,  5 Dec 2026 01:51:12 +0100
+Luka Panio <lukapanio@gmail.com> wrote:
 
-On Mon, Dec 07, 2026 at 11:31:07AM -0600, Rob Herring wrote:
-> On Thu, Nov 26, 2026 at 01:07:07AM -0800, Leo Yu-Chi Liang wrote:
-> > From: Eric Lin <eric.lin@sifive.com>
-> >=20
-> > Add compatible strings for the SiFive pre-ratified encoder and funnel
-> > trace components. These implement version 0.x of the RISC-V trace
-> > specification and do not support the generic riscv,trace-component
-> > fallback.
-> >=20
-> > A pre-ratified component with an embedded RAM sink can use a reserved
-> > memory region for its trace buffer, as the sink registers restrict the
-> > buffer to a single 4GB window. Add an optional memory-region property
-> > for this.
-> >=20
-> > Co-developed-by: Nick Hu <nick.hu@sifive.com>
-> > Signed-off-by: Nick Hu <nick.hu@sifive.com>
-> > Co-developed-by: Vincent Chen <vincent.chen@sifive.com>
-> > Signed-off-by: Vincent Chen <vincent.chen@sifive.com>
-> > Signed-off-by: Eric Lin <eric.lin@sifive.com>
-> > Signed-off-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
-> > ---
-> >  .../bindings/riscv/riscv,trace-component.yaml      | 96 ++++++++++++++=
-++++++--
-> >  1 file changed, 89 insertions(+), 7 deletions(-)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/riscv/riscv,trace-compon=
-ent.yaml b/Documentation/devicetree/bindings/riscv/riscv,trace-component.ya=
-ml
-> > index bb519bc4a163..10660b8ce071 100644
-> > --- a/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > +++ b/Documentation/devicetree/bindings/riscv/riscv,trace-component.yaml
-> > @@ -16,16 +16,23 @@ description:
-> >    The RISC-V trace components have implementation specific directed ac=
-yclic
-> >    graph style interdependency where output of one component serves as =
-input
-> >    to another component and certain components (such as funnel) can tak=
-e inputs
-> > -  from multiple components. The type and version of a RISC-V trace com=
-ponent
-> > -  can be discovered from it's IMPL memory mapped register hence compon=
-ent
-> > -  specific compatible strings are not needed.
-> > +  from multiple components. While the type and version of a RISC-V tra=
-ce component
-> > +  can be discovered from it's IMPL memory mapped register, specific co=
-mpatible strings
-> > +  are used for pre-ratified trace components.
+> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
+> converter and 11-bit brightness control over I2C, used for the panel
+> backlight of the Nexphone (QCM6490).
+> 
+> As suggested on v1, this version adds the AW99703 to the existing aw99706
+> driver instead of adding a new one. The two chips share the programming
+> model but have different register maps, so the driver is first converted
+> to per-chip data. Following the binding review, the AW99703 binding uses
+> the standard led-sources and led-max-microamp properties, and the
+> AW99706 binding gains led-max-microamp as well, with the vendor
+> awinic,iled-max-microamp property deprecated but still read.
+> 
+> Patch 3 is a fix for the existing driver: the chip ID was read before
+> HWEN was asserted.
+> 
+> Andreas, your Kobo Clara 2e series [1] adds a separate aw99703 driver
+> and binding for the same chip. Hopefully we can settle  on 1 driver,
+> please test this driver and let me know if i  t works for you, or you
+> have any other ideas.
+> 
+So the initial state problem is already part of the existing driver.
+I have sent a fix.
+PM extensions can wait for later.
 
-I don't love this rewording, it now reads like specific compatibles are
-not needed at all for spec compliant devices. The old wording mentions
-that component specific compatibles are not required, but device
-specific ones still are, hence the qemu compatible rather than
-"riscv,trace-component" in isolation. The new wording sounds like
-specific compatibles of any kind are required only for pre-ratified
-components. I think the SiFive stuff should come as an additional
-sentence here, rather than rewording of anything related to the ratified
-stuff.
-
-Cheers,
-Conor.
-
-> > =20
-> >  properties:
-> >    compatible:
-> > -    items:
-> > -      - enum:
-> > -          - qemu,trace-component
-> > -      - const: riscv,trace-component
-> > +    oneOf:
-> > +      - items:
-> > +          - enum:
-> > +              - qemu,trace-component
-> > +          - const: riscv,trace-component
-> > +      - items:
-> > +          - const: sifive,trace-encoder0
-> > +        description: SiFive Pre-ratified Encoder Trace Component
-> > +      - items:
-> > +          - const: sifive,trace-funnel0
-> > +        description: SiFive Pre-ratified Funnel Trace Component
-
---ys8rDYSY1mvkL7ag
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxb+4AAKCRB4tDGHoIJi
-0kbEAQDGOIwx8jiw55R7fdZ+LcNxbc/0RJa9Hdk8oz3ucd30pgEAiwBkGY4m2Ory
-Xau+CjUioLOl5521/wWIQYFrRHHubww=
-=QTo+
------END PGP SIGNATURE-----
-
---ys8rDYSY1mvkL7ag--
+So this all is a
+Tested-by: Andreas Kemnade <andreas@kemnade.info>
