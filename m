@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638684;
-	b=Yu67aT3tGGU3n3pi0rwPTYAiDaaj481kw30ivE82FKuMaq2sLENm8B0ZG+ScW7p13d7r
-	 Nxt5TBwY93PswYRy7pfnDvTZm8ukPh9JjD27qXC9FD6qncvCUmCyeLXu9YPD3XwhhLGfV
-	 5l0ekTU8xmyr4Xurla78/2u09va1TFlOn8WMApHDXnMmTbb2P1l9HPpicUfpz8r7QJ3uW
-	 RCqKuJad599tbOTrSZhiy3p+akxV21GB3lG5LY4Yh6CJV7HP6GDMYZ756hvWFDaGpSz5L
-	 ob7d5JJ2ZqOdsMOpRXL9zvBQBihKqSbGVQTCQZg1Y/zNWcLF9fvYoFnDBjBCVu1XBJQ==
+	t=1796638696;
+	b=BXbEVvmrqevHjH/CqHWs8maXFCcQTp0dymhHf1M8+NcPk6/HnzYL99mNqoKTTBqO439X
+	 P3Qoq51nJ/WvQxNJXgV1z0uR3X1YA2/jLSKNUA8dv/kgkS/INrcuCQiY7onRcwD9cRrEU
+	 nzdVBJ31jwLtenZ2O4JibdsG9zUXhw9jZ4rrac7+rRYYJBYfxHLpmPZw+69r1u+XqhD0D
+	 mbho6fpV2SgwkANj6vU/arSW6OkXYy2jqIU4kApgltAYxVXN83lw9L3ImzRrM3ss3T46v
+	 wuNh3/UVoC4RZy7a7N4HTomWxfsL3Y7xoSPfgCaeNLqaq+Ye2WbLc/IXSpZLwupbA6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638684;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kJJ/uC3Evgyq+/ZrHFtsbWCvS7aNpkLp2Yphqzm+xJc=;
-	b=UlCa0IGLuX9CW+sZpKY/pS4pgi82Utenjy9QbPoexE8JPA+k56EgNycpx67/9WlOzr39
-	 GTr4jQGbGnVBWBBY4+BX3pWSFMCnLoR8He/QUaMzOspXG1HLaQJo15o+ipPdv0M7EEJYw
-	 SSYCKp1hHMQWRDZMp2hq47hVbcbHo/mGk7UF8VYH7lifeJk5zwW4cmb5UWwkp49M2Zlmj
-	 1hQ89WPAl8AnrZUZLbTXwsNmc7CjT82aJk/4NJUn5jkJ0a1BrQf34/o/eeDoMAIyKKIZ6
-	 KXeqeWTbXd8SD1rAAhSzGiuCmUR4e6xysuxE+Qc55vVHfLN9CCbKgesEDnPkE8dbJ0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638696;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=GYASZTvY9FHBIDL2/eVibEjIxaY/Hs3adLUX/ztKkRg=;
+	b=Bz0f/jWndZwQGnIoqNoPEOzpFBuKMMB75O35OvHnwyZVqx/MoNsDTMKjIgFJgNXBv02Q
+	 9ThAX+mR27bznu8buYQryLWbkrfkRt51lhZqvOkxBhcC2aR6IR5rUCJNQf6Kf+15LW2Y4
+	 tLuX7sdb7Myz0Ng0nmkHjUULjsnQJKwfZGiyr6CGmEKNegvjM5nU1iiyngawab/Qi75s6
+	 Mqm3FyOp6N1vnEFG5XMib6u7mfHZLd29NC/hE1FKu2F//fwWF5Ddca67Esk/FpJK0SdYO
+	 ObYETc15xK8zSt32FYakWGltNQ+9VIzzMphqmMlSFKA+U96AjP9TbL0PKmWvVw8WUFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzddpd2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=thorsis.com;
+	spf=pass smtp.mailfrom=thorsis.com;
+	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=FtKVnFad;
+	arc=none smtp.remote-ip=217.92.40.78
+Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C205C606A31D;
-	Mon,  7 Dec 2026 10:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7921606A31F;
+	Mon,  7 Dec 2026 10:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7921606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzddpd2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5BA1F0093B;
-	Mon,  7 Dec 2026 10:18:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638684;
-	bh=kJJ/uC3Evgyq+/ZrHFtsbWCvS7aNpkLp2Yphqzm+xJc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mzddpd2jcZYTgBJ0c+NhQScXjZcBxLqLwm3M8zRWSyeKFTCZDyS0VIY7UHroWCSh1
-	 cTh+bJF7K/1uLke6XXMkKjFCm+wfJ/w8u68fgxkI7VpjLAiE5b5AdnDstKBq28U9v+
-	 aXEtMMlu+dUdOdI46xxEuxplFFI1s2iIwl+6R4gVJSbpkYuA7IPMXr7XUgXGFQ8QtE
-	 +DGfCYjtBWV6hQnNAqUZQXoahodo6xlJhdmkYu1otj3C+45okaDuAUgQyTguioCD3a
-	 lMDlqwb1qz3CzpQqj7kSiUt896qPoNIkmh3/uMG6Un+r4IOBMhopA3wnkeFzBDEtRM
-	 WZuLd9/G7Iq0Q==
-Date: Mon, 7 Dec 2026 10:17:57 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, 
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
-	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	Thomas Gleixner <tglx@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
- under SCX
-Message-ID: <axZ75jXxF8qStvdo@gremlin>
-References: <20261204093507.424049cf@gandalf.local.home>
- <20261206072525.GA1047183@killaraus.ideasonboard.com>
- <20261206184055.541468d0@robin>
- <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=FtKVnFad
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 801121497A22;
+	Mon, 07 Dec 2026 11:18:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
+	t=1796638698; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=GYASZTvY9FHBIDL2/eVibEjIxaY/Hs3adLUX/ztKkRg=;
+	b=FtKVnFadSNg6wKfg5ksHolpraRapxvX0Cxwrp8tPYUNxRHCu9d2Y0aeslzKyo9BHURVuip
+	Ac3bu9r2rxOu54bFrsjmWHBC5bqo4uFJvribIV4+VJGPi/HGswyp3pEgxJISYH2TMl/h6N
+	qWyF9q/AfPygkmvN8byjBvYH0WKvLhcCS7JN4rG0jtYMCGFy1X7feYZDvdctvNB3iWYAck
+	WSsIdPc6nv8w+Y+uUkADQJTK+or0XT0INNrBjm2v76JcNdK081EE80eObijcFQePQfQqLd
+	n8xp+2qUGUIzZuk4hvOh17ZlFXiHXpgeyp8/NKPEnxZbqVrsXHE1/ByuMd6C8w==
+From: Alexander Dahl <ada@thorsis.com>
+To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Ryan Wanner <ryan.wanner@microchip.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Mihai Sain <mihai.sain@microchip.com>,
+	Manikandan Muralidharan <manikandan.m@microchip.com>,
+	Durai Manickam KR <durai.manickamkr@microchip.com>,
+	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v5 05/16] clk: at91: Allow enabling main_rc_osc through DT
+Date: Mon,  7 Dec 2026 10:15:31 +0100
+Message-ID: <20261207091603.37152-6-ada@thorsis.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
+References: <20261207091603.37152-1-ada@thorsis.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,46 +73,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Dec 06, 2026 at 04:21:54PM -0800, Linus Torvalds wrote:
-> But those days are gone.  Sure, you can use weak models, and you can
-> give even good models bad input and bad prompts: garbage in, garbage
-> out.
+SAM9X60 Datasheet (DS60001579G) Section "23.4 Product Dependencies"
+states:
 
-I think that's the crux of it.
+    "The OTPC is clocked through the Power Management Controller (PMC).
+    The user must power on the main RC oscillator and enable the
+    peripheral clock of the OTPC prior to reading or writing the OTP
+    memory."
 
-For me:
+The code for enabling/disabling the main rc oscillator clock is already
+present, however, after the at91 clock device tree binding rework in
+2018 (kernel v4.19), it was no longer possible to hook it up via DT.
 
-1. Idiot + LLM = appalling results.
-2. Expert + LLM = force multiplier. Undeniable now.
+Export the main RC oscillator for all SoCs featuring an OTPC controller
+where the main RC oscillator is required for proper operation.
 
-I deal with 1 daily and hate it with a passion. Review bandwidth is
-finite, schloppers are not, so it's an existential risk to Linux.
+Signed-off-by: Alexander Dahl <ada@thorsis.com>
+---
 
-2 makes my life much easier on a daily basis and allows me to explore
-and deal with things I otherwise couldn't.
+Notes:
+    v5:
+    - address compiler/sashiko warnings
+    
+    v4:
+    - reword commit message
+    
+    v3:
+    - no changes
+    
+    v2:
+    - split out dt-bindings changes into separate patch
+    - extend to drivers for other SoCs providing the OTPC
 
-That tension I think is exactly why people find this so difficult.
+ drivers/clk/at91/sam9x60.c  | 1 +
+ drivers/clk/at91/sam9x7.c   | 1 +
+ drivers/clk/at91/sama7d65.c | 1 +
+ drivers/clk/at91/sama7g5.c  | 1 +
+ 4 files changed, 4 insertions(+)
 
-> The important thing was that you reacted to the problem and asked it
-> to do so and got the result.
->
-> And yes, that's different from even just a year ago.
->
-> Welcome to reality.
+diff --git a/drivers/clk/at91/sam9x60.c b/drivers/clk/at91/sam9x60.c
+index eba6e8c16044d..4a7ff559522eb 100644
+--- a/drivers/clk/at91/sam9x60.c
++++ b/drivers/clk/at91/sam9x60.c
+@@ -227,6 +227,7 @@ static void __init sam9x60_pmc_setup(struct device_node *np)
+ 					   50000000);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
++	sam9x60_pmc->chws[SAM9X60_PMC_MAIN_RC] = hw;
+ 
+ 	hw = at91_clk_register_main_osc(regmap, "main_osc", mainxtal_name, NULL, 0);
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/sam9x7.c b/drivers/clk/at91/sam9x7.c
+index 1fc4b01a04abf..194a8e44aa0ec 100644
+--- a/drivers/clk/at91/sam9x7.c
++++ b/drivers/clk/at91/sam9x7.c
+@@ -763,6 +763,7 @@ static void __init sam9x7_pmc_setup(struct device_node *np)
+ 					   50000000);
+ 	if (IS_ERR(hw))
+ 		goto err_free;
++	sam9x7_pmc->chws[SAM9X7_PMC_MAIN_RC] = hw;
+ 
+ 	hw = at91_clk_register_main_osc(regmap, "main_osc", mainxtal_name, NULL, 0);
+ 	if (IS_ERR(hw))
+diff --git a/drivers/clk/at91/sama7d65.c b/drivers/clk/at91/sama7d65.c
+index 0b5356467fa52..d0c0c46677d27 100644
+--- a/drivers/clk/at91/sama7d65.c
++++ b/drivers/clk/at91/sama7d65.c
+@@ -1138,6 +1138,7 @@ static void __init sama7d65_pmc_setup(struct device_node *np)
+ 						   50000000);
+ 	if (IS_ERR(main_rc_hw))
+ 		goto err_free;
++	sama7d65_pmc->chws[SAMA7D65_PMC_MAIN_RC] = main_rc_hw;
+ 
+ 	bypass = of_property_read_bool(np, "atmel,osc-bypass");
+ 
+diff --git a/drivers/clk/at91/sama7g5.c b/drivers/clk/at91/sama7g5.c
+index 99b4c1d9bdcca..441139fbaa8da 100644
+--- a/drivers/clk/at91/sama7g5.c
++++ b/drivers/clk/at91/sama7g5.c
+@@ -1014,6 +1014,7 @@ static void __init sama7g5_pmc_setup(struct device_node *np)
+ 						   50000000);
+ 	if (IS_ERR(main_rc_hw))
+ 		goto err_free;
++	sama7g5_pmc->chws[SAMA7G5_PMC_MAIN_RC] = main_rc_hw;
+ 
+ 	bypass = of_property_read_bool(np, "atmel,osc-bypass");
+ 
+-- 
+2.47.3
 
-The world has changed, undoubtedly.
-
-However, I think people miss that you absolutely NEED expertise and a
-disagreeable willingness to push back on LLMs to be effective.
-
-So every human part of this, every bit of your skill as an engineer, is
-needed as much as ever.
-
-Let's not mourn the death of the software engineer just yet.
-
---
-Cheers, Lorenzo
