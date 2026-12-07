@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611412;
-	b=RPgjRGEH9kZ4dzotbZtKNyfKL3V47kueoFO55/ueF3cGg7ROMjmuSkYszVN1Ojp+giow
-	 wNwyNYIViy69FgJHMV6HDxG5Q5HB1gzywbeK3WviJBLJ55m7wTMO+qEZnhLdcdas7uAfU
-	 CmRgBmpH155630hqSmCov0KG5+9W1NvfaF8IfgA5ILk2PesNR5gL+IsXWj9xhRqxynR1/
-	 Extsc3njOl95Lm+dWhdZ46N+hDoklhZoUaMGUmtYr27QSTVAO4Iqn8YU/866bBvG0yO3U
-	 FFXTIL9mmObXOLZChNJiD1Tw7bqBRiXRs6wSAtpD5ps+2KSV5ndxygsW7D2Ym+rBxcA==
+	t=1796611464;
+	b=NhuMVOQs8Wkt97N8FKeboV6lq2VzSyoGw6Ag1AcPCgNB4Toid2tjfpkeJa1+loQaZUlE
+	 tmrcsAcnaQBV2Fao8/X2GgcdRRLONiI4OxJgSQw3pzc0f0zD42wpmFsJ6sKEV3bz2rlAY
+	 TeDi3mZDQFyFwVZA8Gofq44Wad3eBia2styOGPG0wZzyACsfmSlWceSlvqxQ2loQJPyPg
+	 smN3Peu+R+3X4Gs02A7H7fhE1zvB0ZdFTLS8uxB29RYp4Rg2+VFagBwd0Z/mvckDhxyl4
+	 bs4L4FyKbGsQqWIzDBpsa0q16bzD/smENoPsZMX0K5leOkX64noQWq5Fb0ovlXCh8kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611464;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=OL9Vsz4VYNiXR+UwGY6b/FmCpwmNQYep8Oo5+XoTkSE=;
-	b=yV8y7wumLWoVcGb3f/jDHuW9Xw6a1cbwAHfeoE5fA8lYDK/TCCNdJXoyxQPT+QqwZxlP
-	 P5oetJK9h1pxPGDv4n1GoQn6HIxUED+QXsHo+gMxLJijohJ5Gf7prmsH+KRIpF8Ts7wsJ
-	 yudT4YWmS5o5TMZ7vcxXbgj29YUSmc7sLcGZNc8YUoqcAyto4BirJ2mUlo5gS1pUn4YX7
-	 KgUoYAtBDb2DyiXn/m1yre5kbSw+34dca4fJXmUbcLreNuNaF3jaIU7GX7+Xb3rfY4t6q
-	 n/wMBSFRtbTLGF+0jw+Mp7GTfHjY5PhhJSiB64JduiJxyRTJyeLC1GiyO+gDgxddCvg==
+	bh=t/xV5dZyfvcGLl6cX4iz/SGJ4vmAwCEJjr8g/oHYh5I=;
+	b=Hl/2r/Dg3tRjafa0R6zhE/MK0PdUzkhF/6ndpafsJBwyqFV4HTiNaXhG8czX4xeLg5yN
+	 tTEJDQNIgKApYCYwSTUss8bxyLQePVD2wo0zvDCJHrq29xn2zBQdcAGcFEq38y9iR5FI0
+	 FCPakYsd1dDnHPYeqWpZlaX7e4L+6FkXAbl072UdY6p6V0Yv6cM5KVM9rJ/9K0PxJlDxq
+	 6icpffqgYJiLFwt5G15yxA4Au+uHaF806IJWqhjoxbVtBBgSQI4EbgIfMRLsMmDUXgcxX
+	 CjiLRgJ7wAc0GHSsKVmJmemPqGrVamUU7OoX42AbUfJCHBhl0vh6nQvXD0C5iVhXgyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b="DUVG/UK8";
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IVy+17AH;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C70606A31F;
-	Mon,  7 Dec 2026 02:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C70606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E30B606A31F;
+	Mon,  7 Dec 2026 02:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E30B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DUVG/UK8
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IVy+17AH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=OL9Vsz4VYNiXR+UwGY6b/FmCpwmNQYep8Oo5+XoTkSE=; 
-	b=DUVG/UK8OOTFKEB+NaYaTC9Zsm7Lqj4uv8fNkuzMck3CXzCrMuqC+ShGYYly0a5+dGrU+I5Hmjh
-	0IjLixFJJo6CKzXTeYNSJwftG3xeaUjqheV1uhwn/9rNiCXRCehwwpUise8sIs5eFeC6ZNhthgDSX
-	tf9Bjg6rtbA9FK3eT+KzEVFwcPbW4BCfnibEASCV3+EDsJRM3sBDcP7liWxwkrmi8rU25ntT6r1PY
-	kEReOdx6gtxT3afwZnu/Ip1x/JxCKexG8qTgq4eRZ41KDQ1vtq+fyDqdXL5if8SUBs5gHrOrW5IgL
-	1XuzU3q0zz81i3mXSUlkPHYJcYuqx02B/Pgg==;
+	from:content-type:reply-to; bh=t/xV5dZyfvcGLl6cX4iz/SGJ4vmAwCEJjr8g/oHYh5I=; 
+	b=IVy+17AHOpvkEzPmUmLIQ4EosP2ZltJMsQk9ldKyFJ+aVtP7YMJy4nXZ0niq9tAXJsW8SB1AVGc
+	Kdpe8jZ6+Sn2ZFlwgC0RTFucPZEAc2/hBH1Tv8cjFLmO4UOzMIi/QtSU4tllC7HONr7MJ/wUI5NSo
+	L6sT4IM34He9nr9ER/GGKrjFUy8IDkc5x4JylE/hfel1q8jpaHQDptjcKBR73b/Xst9g+oIehkjXa
+	QzWHsi/aaWTKvOzfpOqBQrRwCr2XoBaqXE88MTinivRrG3AZu9v0fklltrryG0yPjbd5q5BbhXIeT
+	jIyD2e4zPjHWkm+4KXD/lFCzI6mDZw84YotA==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xaOhK-0000000682A-4Am5;
-	Mon, 07 Dec 2026 10:43:28 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:43:26 +0800
-Date: Mon, 7 Dec 2026 10:43:26 +0800
+	id 1xaOiC-0000000683E-3D99;
+	Mon, 07 Dec 2026 10:44:21 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:44:20 +0800
+Date: Mon, 7 Dec 2026 10:44:20 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Guicai Ma <maguicai@kylinos.cn>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: af_alg - wake up waiters on zero-length final
- message
-Message-ID: <axYdTsA0-7JWRYPg@gondor.apana.org.au>
-References: <20261120083244.1156396-1-maguicai@kylinos.cn>
- <20261127071211.2778867-1-maguicai@kylinos.cn>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Ayush Sawal <ayush.sawal@chelsio.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Harsh Jain <harsh@chelsio.com>,
+	"open list:CXGB4 CRYPTO DRIVER (chcr)" <linux-crypto@vger.kernel.org>,
+	open list <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] crypto: chelsio - unmap the IV with its mapped size
+Message-ID: <axYdhPPhbdxUFqlH@gondor.apana.org.au>
+References: <20261127163151.59138-2-fourier.thomas@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,39 +69,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127071211.2778867-1-maguicai@kylinos.cn>
+In-Reply-To: <20261127163151.59138-2-fourier.thomas@gmail.com>
 
-On Fri, Nov 27, 2026 at 02:12:11AM -0500, Guicai Ma wrote:
-> af_alg_data_wakeup() checks !ctx->used before waking readers, which
-> does not match the condition af_alg_wait_for_data() waits on:
+On Fri, Nov 27, 2026 at 05:31:49PM +0100, Thomas Fourier wrote:
+> chcr_aead_dma_map() maps reqctx->iv with IV + reqctx->b0_len bytes, but
+> when mapping the source or destination scatterlist fails its error path
+> unmaps only IV bytes. For CCM b0_len is not zero, so the unmap may leave
+> parts of the buffer mapped. This may violate safety garuaties provided
+> by IOMMU for example.
 > 
-> 	ctx->init && (!ctx->more || (min && ctx->used >= min))
+> Unmap with IV + reqctx->b0_len, as chcr_aead_dma_unmap() does.
 > 
-> When a zero-length final sendmsg() (without MSG_MORE) sets ctx->init
-> and clears ctx->more while ctx->used remains 0, af_alg_data_wakeup()
-> skips the wakeup and leaves the reader sleeping forever.
-> 
-> Move the condition into a shared af_alg_data_ready() helper, pass min
-> through af_alg_sendmsg() to af_alg_data_wakeup(), and use the helper on
-> both the waiting and waking sides.
-> 
-> Fixes: 2d97591ef43d ("crypto: af_alg - consolidation of duplicate code")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
-> Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+> Fixes: 4262c98aab95 ("crypto: chelsio - Remove separate buffer used for DMA map B0 block in CCM")
 > ---
-> v2:
-> - Move the wait condition into af_alg_data_ready() and use it on both
->   sides, as suggested by Herbert.
-> 
-> Tested with two-threaded AF_ALG tests on gcm(aes) and ecb(aes)
-> (zero-length final sendmsg, MSG_MORE sub-block and multi-chunk sends).
-> 
->  crypto/af_alg.c         | 13 +++++++------
->  crypto/algif_aead.c     |  4 ++--
->  crypto/algif_skcipher.c |  5 +++--
->  include/crypto/if_alg.h | 15 ++++++++++++++-
->  4 files changed, 26 insertions(+), 11 deletions(-)
+>  drivers/crypto/chelsio/chcr_algo.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 
 Patch applied.  Thanks.
 -- 
