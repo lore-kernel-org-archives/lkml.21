@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648645;
-	b=eeUqz6Qv+M8rL+hxLZJNUbAdTk/c3pnkhVpy/0WN4lQhVumbmRVYnvZmzsRTYIXLicP5
-	 bLOsKejwbawVXIC08moRjniuDYcm4Vsxa40xkVR1/DCgQz1lFi0v17f61y3cOnnzMnz7n
-	 4H8gxLX/T802MR8T85fSZ1NPZO0dlz4bcGpDqQuUM0ril5fdMxvoFV/Uon0LxrPOlS9an
-	 7quelcfB4L8+xWyqCm79hIn0fDodDnx+MZh//B9S9P5j8xCM2K7lxA5irrBc7Q8XvDRNH
-	 sIPvsalSOwiFrgRUA2aVsZSC2eQEDOPloFkCh3+QC9/wqdyCkXlR3cMgfdw2lgeWkBw==
+	t=1796648664;
+	b=LQVU39jyYOKAuMpavYFNexZaV4iht3tQ2NlkLdJjSrpis4RsTlGGZF01NfeuK6iXni5y
+	 oNu/ZX39QlI8T7KBftS0RqeQn/EV7zWapA4lXbX+QuhlZhJ2ZfQFoCN3YQ6HxhItwuZL2
+	 5yqmylesS8YlT+C+YhH5Lo43B0L3tzoHem56IOpUu6jmSS5hg2+caKwFtzQK15UimrGAd
+	 drYPAKZn3RR96AzBEk/WxLenrNGZhB6H70aXcjlLR5VJxVnmylQM5ZzDNT4fNuZcAA16z
+	 k5+fQVorgCNo9X+tLVSwNk5DNfhRnNBBY870v6JVXEbYXovivSotkeoHkTSQSNnq3XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648645;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=tAwUqQ6m7+bQxYYM0HndTg1NgIW17ieDieyCgrjV2nQ=;
-	b=sCivGgQIqkaR+xbGD6QAAt8YdH7sLrBzQ/PP9UnSHkOG5EiSRjlPdrtYcpWHN2Ee867o
-	 iuUc+k7dUFaI37KKyshmstKi7qWfhNlxrulHQcVL20mOuzh88NTrgsWkriY8Q/i6Cd/Um
-	 WXQEIikKnwLgdNm4INMV29BMGpIcvLDl7tN6XBalnlD8sjuo1F8XiU82T5kzc6DjKUX+X
-	 jlvzwgYt0Q1r70Xckc3vvLoEGtgPnKX3sVWqKl0HFcErPgerxb/nrpEyKtlWY7X8uH6ks
-	 9mxnWweE0U2e1NHR/iCdxAtO6DADwKC+iEjKJQcQRNi1nNAsIU7hyYlyy20u3MoGaoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648664;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2X8WEDS2mINyQmQRqRdseboy4Kv6j+LFtaOZ7VTs0qc=;
+	b=cJXj3bgWjhKPtL+mu29fCRRNasH5w4HL+htjzJh7kl3YGDjock9b/dzg1oPEclF3CJAu
+	 jR8EhIi9iJRG/JYE9+4uNDU8Rvfm+QW4IvdP6QWdLomCI0wqThvvjRODfvaBZnfqex1MH
+	 vWJ61L7+LvEVYnvhOzNnBxuh6HNrjN0fwy9p/5mEOpJlCy9Y7h3W4VbySLuMu3LIAOT07
+	 1NGxdfpihynp4uSyrB/7Y5YZySv8GOsRHQKyahxuGrH0gb9DfYMR4dbv2srPomtzDoaoV
+	 lvsDpIbHJA7mAwx1Pb+slJVENK86taHrGggh3QtvwEr0mB9+2I5Tu2lFnC7fIvwGgkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SkuRkyTM;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IUXhBlLQ;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A2F606A31D;
-	Mon,  7 Dec 2026 13:04:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A2F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BF0606A321;
+	Mon,  7 Dec 2026 13:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BF0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SkuRkyTM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796648645; x=1828184645;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=tAwUqQ6m7+bQxYYM0HndTg1NgIW17ieDieyCgrjV2nQ=;
-  b=SkuRkyTMk8xxAaDimvxO5c0xBupip59XxckpfWIeFdME3KQtN/qsGLIC
-   +NBfSP+u5BOGamJKcP9naKv9ByrUcGxkIAoExkUVA8zyhHG18+FAlAK64
-   PlOdiEzGYVPN5CTTQcB8SWUao3y3z+1yATgNSjLEQjGN5hHbfpBLHPFf/
-   w4oMCrUujN4bGwukfJlIu97E8trzr9nqM6Z9QZQCZNle1FLXP5/N/PNRf
-   qbG1Fnmvgq8Q+ZRIee3BFEeZFCChWccQC4R9zGLalFzYJwjZCFT3Xo/78
-   iB/Fwm0KNGPdqem+9OWOLngsJ7npA+tWwH4Rcl2jv2AB/CQyF/Dyu7IxK
-   g==;
-X-CSE-ConnectionGUID: sLqLRZX4R+mWyaE5wyIaEQ==
-X-CSE-MsgGUID: dagK7Jc0T86eMp3fk8semw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5535524"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5535524"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:04:04 -0800
-X-CSE-ConnectionGUID: y9Mdy3iOQqaCj435+yZ1DQ==
-X-CSE-MsgGUID: Fm4tivSdRlaqFEiyaehg8A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14961176"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:04:00 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 7 Dec 2026 15:03:55 +0200 (EET)
-To: Yang Siyuan <hsyysy@163.com>
-cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
-    x86@kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-    Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-    Dave Hansen <dave.hansen@linux.intel.com>, 
-    "H . Peter Anvin" <hpa@zytor.com>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 1/8] PCI: Avoid underflow when clipping a resource to
- a region
-In-Reply-To: <20261207115504.1682865-2-hsyysy@163.com>
-Message-ID: <241df1e5-caa2-20b2-f6a8-f1c7de2ff9d2@linux.intel.com>
-References: <20261207115504.1682865-1-hsyysy@163.com> <20261207115504.1682865-2-hsyysy@163.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IUXhBlLQ
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796648658; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=2X8WEDS2mINyQmQRqRdseboy4Kv6j+LFtaOZ7VTs0qc=;
+	b=IUXhBlLQTR8NRz95HTFZWfz9ROn+dOXa0yHBBjjZmHiJhQyleGHqpcUbCv+TNOqwUQeUSDHWtvcuLMKzMBh4Oy++is6dlKYIH0fYilQz3qQXyZQMQThupE1O+zJv/UYeed56jtW060on+/kp+IR/5uovWmi/qVjaW62F0X7RNiE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R741e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGWrzHT_1796648656;
+Received: from 30.221.146.93(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGWrzHT_1796648656 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 21:04:17 +0800
+Message-ID: <8f70b29f-b350-4ee6-a1c4-bdf9fa796df3@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 21:04:16 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,80 +53,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: do not reject an inline punch that ends past the
+ inline area
+To: Hengyu Liang <hengyul@cs.unc.edu>
+Cc: Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Edward Adam Davis <eadavis@qq.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261207051500.949104-1-hengyul@cs.unc.edu>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261207051500.949104-1-hengyul@cs.unc.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 7 Dec 2026, Yang Siyuan wrote:
 
-> pci_clip_resource_to_region() represents a resource that does not
-> intersect the requested region as [start, start - 1].  If start is zero,
-> start - 1 underflows to the maximum resource_size_t
 
-This is very bogus. resource_size() does not return maximum 
-resource_size_t!
-
-Which code gets "maximum resource_size_t", you forgot to tell us a key 
-detail?
-
->, and the caller can
-> mistake the resource for a huge valid range.
+On 12/7/26 1:15 PM, Hengyu Liang wrote:
+> Commit bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe
+> overflow") made ocfs2_remove_inode_range() return -EINVAL when the range
+> ends past the inline capacity of the inode. However, the data of an inline
+> file ends at i_size, and a range past that is normal. It works on extent
+> files and on the other filesystems.
 > 
-> Use an empty range that cannot underflow and skip it in the caller.
+> As of now, fallocate(FALLOC_FL_PUNCH_HOLE) and madvise(MADV_REMOVE) of a
+> block or more on a small file fail with EINVAL and leave the data as it is.
 > 
-> Signed-off-by: Yang Siyuan <hsyysy@163.com>
+> The issue can be reproduced on a default 4K volume with:
+> 
+>     xfs_io -f -c "pwrite 0 3000" -c "fpunch 1000 4096" /mnt/f
+> 
+> Before that commit, the call returns 0 and zeroes 2000 bytes. After that
+> commit, it returns EINVAL.
+> 
+> This patch limits the range to i_size and returns early when nothing is
+> left. Both ends then fit in the unsigned int arguments of
+> ocfs2_truncate_inline(), so the syzbot issue stays fixed. i_size of an
+> inline inode is already checked against id_count when the inode is read.
+> 
+
+So it depends on 1524af3685b3, right?
+
+But 1524af3685b3 lands on 7.0, while is newer than the "Fixes" commit
+bc0a2f3a73fc. So if LTS maintainer backports this onto a old kernel
+without 1524af3685b3, it seems unsafe.
+
+So either:
+1. Declare the prerequisite, e.g. mark the Cc stable kernel version
+which has the 1524af3685b3 backported.
+2. Make it self-safe, bound by id_count as well, e.g. 
+min3(byte_start + byte_len, i_size, id_count).
+
+Thanks,
+Joseph
+
+> Fixes: bc0a2f3a73fc ("ocfs2: pass u64 to ocfs2_truncate_inline maybe overflow")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
 > ---
->  drivers/pci/bus.c | 15 ++++++++++++---
->  1 file changed, 12 insertions(+), 3 deletions(-)
+>  fs/ocfs2/file.c | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
 > 
-> diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-> index 655ed5343..b489aeca2 100644
-> --- a/drivers/pci/bus.c
-> +++ b/drivers/pci/bus.c
-> @@ -181,10 +181,17 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
->  	if (r.end > region->end)
->  		r.end = region->end;
+> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
+> index 82c88fa8e98f..08f701b3f34f 100644
+> --- a/fs/ocfs2/file.c
+> +++ b/fs/ocfs2/file.c
+> @@ -1824,16 +1824,15 @@ int ocfs2_remove_inode_range(struct inode *inode,
+>  		return 0;
 >  
-> -	if (r.end < r.start)
-> -		res->end = res->start - 1;
-> -	else
-> +	if (r.end < r.start) {
-> +		/*
-> +		 * The resource does not intersect the region.  Use an
-> +		 * empty range that does not underflow when res->start
-> +		 * is zero.
-
-This comment is very very alarming to me and is totally wrong. What code 
-depends on end not "underflowing"? That code sounds very much broken to me 
-if it does not properly handle start at 0 and end at -1 when it comes to 
-dealing with resources.
-
-Do not hack around such broken code by setting start to non-zero but fix 
-the root cause instead.
-
-> +		 */
-> +		res->start = 1;
-> +		res->end = 0;
-
-No, please do not write these by hand. There's resource_set_range() 
-that avoids the common pitfalls (into which you already fell once).
-
-
-> +	} else {
->  		pcibios_bus_to_resource(bus, res, &r);
-> +	}
->  }
+>  	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL) {
+> -		int id_count = ocfs2_max_inline_data_with_xattr(inode->i_sb, di);
+> +		u64 byte_end = min_t(u64, byte_start + byte_len,
+> +				     i_size_read(inode));
 >  
->  static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
-> @@ -221,6 +228,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+> -		if (byte_start > id_count || byte_start + byte_len > id_count) {
+> -			ret = -EINVAL;
+> -			mlog_errno(ret);
+> +		/* Both fit in the unsigned int of ocfs2_truncate_inline(). */
+> +		if (byte_start >= byte_end)
+>  			goto out;
+> -		}
 >  
->  		avail = *r;
->  		pci_clip_resource_to_region(bus, &avail, region);
-> +		if (avail.end < avail.start)
-> +			continue;
->  
->  		/*
->  		 * "min" is typically PCIBIOS_MIN_IO or PCIBIOS_MIN_MEM to
-> 
-
--- 
- i.
+>  		ret = ocfs2_truncate_inline(inode, di_bh, byte_start,
+> -					    byte_start + byte_len, 0);
+> +					    byte_end, 0);
+>  		if (ret) {
+>  			mlog_errno(ret);
+>  			goto out;
 
