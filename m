@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610548;
-	b=Fib7frCdRHLLUCqpAgOi8byrl8Z/oeq4+52nKD0uCSs5CEGd4QLLkrz+HzfTt3MrPtU6
-	 L2l5TcgcTJ9mYMfay5t2o7F4qGLSXrE6meA1/pvk65zFlE1+3tepip0YCLGz2N0uEl5Jj
-	 4WWqjJMhRIId6Qs2GKs/5xmM5uegR4bFmhVgpAdkXiqb6KiuMz1dhK0DyOm7uYC6G4XrI
-	 vUBVD/A9QGwctOaSUdltNyL5HngkgRCtpU/lOPtidZiliZGTadCTewWHaFt6XnjBG7s0U
-	 mpVhPmfdpB9thy4T6T6QWNtDXKulMjXpX3sEh96MIdnTpfNYLhVQAL8wKoZfQpFFoxA==
+	t=1796610546;
+	b=YfeyztLFlDtkXtmL9MFkgr357Ip1wOmTp0Ucex4PzqaWXAQnl8LzopNjTC8PUczKQA5+
+	 q8rTn2AXddX4tjjni0Ohh+g0UaYOp4aKfsdoEdGIKQ0Xf7Sf0JpI+mfZv3I9n7Pnx/C9N
+	 dPF5qm6Sv1OAwGC1s/Qu3lyh5RxJy6v2Xw6JifvV6LV/dxf+agH+rOL6/+PmSjEuVX7oZ
+	 upiplXBhPq1VCHbI1YrGZe9PNYX6tIHxRms7nlMyDb06YgXV+JNls/Ii7gutE4xwJKy7+
+	 1bYopmkoq7VOA0TKeK44nps58d4qW9wPNUdfoyxueUMTHQVYFS3f9Sas5Mq0ZhodMag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610546;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	b=1kPTV++JxzHkdUnzHxNDbbpgMIeJmYNrGcdPHZZ7GfLRyXA1/0PP3VyYlmT64RHraA5c
-	 PUaAhU41IueCNl81v1b+D46ozRph+/R38Wi7Uc/tUMEpPqI5FcrOvGJO73KXXSkA5Ee5U
-	 a2PjSgC2hoaWmqZVY4ebHbxBOwe/UjVBLJgAmkY/FPSR+MhMNs0dZInLzXsqK8fRpQYxO
-	 mFBS0ZUDj1Q3MJsNaPEmi2isCYKCadZhoeC7yTDZaHENbI9201kXKfBWH6oJS+zANFUeA
-	 L7BqhNp486vgCDVUDcwHldCYS0t4y1t4tVUDu73rR5N2bL7H30Sasr5EPnw+2gSzt7w==
+	bh=4/qexFTjUqLhLfe615y2pSDa/ZJ08O7NX3Q2Hr8RFhs=;
+	b=z2BHaw62wgCO+VXKTVYRPWQBeuZdvV5Z5jRCBqtZbMPoDl2SgTDfBgXn3cmp8SaMRJoA
+	 hJcZi0UzhjlEraK2HSev2r9b6d2CrlMVLfNnfjATQmZFnUDfVS8S0FmCRwdZBreO/Ku0h
+	 ZcDeydZcW+Ubb52zQ8CXErjk/nL7dI2hbICBcNprBn07y4zyms4z3yCeMJtvvVUEGuz9V
+	 HbJ5rtbGqwGTC/Rdvsx6RW4dGBTFIfP3HtyUBrkGM4lGguWUu2Q4SZUIazW+b7hUW//AR
+	 IhaWAR/HZ9+VGbbbp8d37OQE0gb1NmZbvIWJ/yRvvV+vqeBW1KAB4WXXdWRa2XhHvPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="W7BO/Rjz";
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=hAn1mvs5;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DEB7606A69D;
-	Mon,  7 Dec 2026 02:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DEB7606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A24B7606A31F;
+	Mon,  7 Dec 2026 02:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24B7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=W7BO/Rjz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=hAn1mvs5
 Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 397BE20B7185;
-	Sun,  6 Dec 2026 18:29:05 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 397BE20B7185
+	by linux.microsoft.com (Postfix) with ESMTPSA id 29C9A20B7178;
+	Sun,  6 Dec 2026 18:29:02 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 29C9A20B7178
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796610546;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
+	s=default; t=1796610543;
+	bh=4/qexFTjUqLhLfe615y2pSDa/ZJ08O7NX3Q2Hr8RFhs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=W7BO/RjzSSOknpZD47Ajxknwuwp/77AQBwIE3NzMkCxQTi6JsFcCJxmO/oD3U9LoF
-	 BJzw4f2aHp7NrRS9JjgvD7goZsYMT+0O6IMVXJqGFA6p4pguzVYA89CQ3cX7SEmggJ
-	 GmploknMyb31iTVzukPdxGR2XOJcEW77ix+ZVrJU=
+	b=hAn1mvs5/XzPJ4uiVtUMiej9IqlFQY8OgYLaJntC1/BUloaIZlh+lIOHPIAQOi31j
+	 lebIQibXdvKIyy4BhIOA00tZy6tARJ/LCBzllykrjH8TVds/KgRzo/6CBmeKZQA8cB
+	 GqJn8RRlyj+ulgTa6TsznbPO9V4gAAtOWCl8pIPc=
 From: Wei Hu <weh@linux.microsoft.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: longli@kernel.org,
@@ -69,12 +69,12 @@ Cc: longli@kernel.org,
 	mawasthi@linux.microsoft.com,
 	weh@microsoft.com,
 	edumazet@kernel.org
-Subject: Re: [PATCH net-next v13 5/5] net: mana: use the reported HWC queue depth
-Date: Mon,  7 Dec 2026 02:29:01 +0000
-Message-ID: <20261207014110.hwc-v13-sashiko-p5.weh@linux.microsoft.com>
+Subject: Re: [PATCH net-next v13 2/5] net: mana: keep HWC queues until the PF acknowledges teardown
+Date: Mon,  7 Dec 2026 02:28:59 +0000
+Message-ID: <20261207014108.hwc-v13-sashiko-p2.weh@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179644540466.3146.14682429380154028120@kernel.org>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com> <179644540466.3146.14682429380154028120@kernel.org>
+In-Reply-To: <179644540052.3146.227950481764856725@kernel.org>
+References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.2@linux.microsoft.com> <179644540052.3146.227950481764856725@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,27 +87,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 On Sat, Dec 5, 2026, netdev-bot+sashiko@kernel.org wrote:
-> Does this now fail the whole probe on the depth-one bootstrap
-> channel?
+> After DESTROY_HWC fails, does anything ever retry it automatically?
 
-Yes. In v13 a missing or zero initial depth or message size returns
--EPROTO before the driver even tests the bootstrap channel. Upstream
-does not require those reports to try depth one. I've fixed this in
-the v14 respin.
+Yes, once on the reset path. If suspend cannot destroy the HWC, resume
+retries DESTROY_HWC on the same channel before allocating a new one.
+If that retry also fails, the VF can stay bound but unusable. There
+is no automatic third attempt. A failed initial probe is different:
+no binding survives. Scheduling a fresh probe there can lose another
+set of DMA buffers on every attempt. I am keeping that distinction in
+v14. A rejected ESTABLISH tells us setup failed, not that the PF has
+discarded every queue address it was given.
 
-An incomplete initial report now skips the depth upgrade and tests the
-existing channel. A missing size uses the allocated bootstrap buffer
-size in that direction only. For example, if MAX_REQUEST is absent but
-MAX_RESPONSE is 1024, the VF can receive up to its 4 KiB buffer size,
-but it still cannot send more than 1024 bytes. If the bootstrap test
-fails, its error is returned and the channel is not published. Checks
-on a rebuilt channel are unchanged.
+> What happens on the shutdown/kexec path when this branch is taken?
 
-The host regression reproduced the rejection on the submitted v13 and
-passed on v14, including the asymmetric case above and an injected
-bootstrap test failure. This was not a hardware test.
+On orderly kexec, mana_gd_shutdown() calls pci_disable_device(). After
+the driver's shutdown callback, pci_device_shutdown() also clears bus
+mastering for devices through D3hot. This is the existing PCI shutdown
+sequence. Retaining pages in the old kernel does not reserve them in
+the new one, and clearing bus mastering is not a DESTROY_HWC reply.
+The VF code does not prove that outstanding PF writes have drained at
+handoff. I would not claim that guarantee or add an FLR in this patch.
+
+> Only the software structs are kfree()d.
+
+Yes. On final removal after a failed DESTROY_HWC, the driver loses the
+coherent rings and both message buffers. An independent hotplug or
+failed probe can lose another set. The reason not to free them is in
+mana_smc_teardown_hwc(): the VF waits for the response so the hardware
+has invalidated its mappings before the pages are reused. An all-ones
+read also occurs during reset; neither that read nor the PCI offline
+flag establishes that invalidation. V14 keeps the buffers rather than
+returning possibly DMA-visible pages to the allocator.
 
 Thanks,
 Wei
-
-pw-bot: cr
