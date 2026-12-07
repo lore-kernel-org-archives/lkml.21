@@ -1,110 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662837;
-	b=Kcs1fEoep2s1RFWp4gmcaWDVhdYofH5Xz+fnF1yY27/CS6EHKyveXuroZzTTZDInvEAy
-	 /5JPJ0OyqYjxnR8wm+VKB9HxqITeORm9/cgjdsWpxIm9osm3bpGVU9n16RZoNZhqtmRBB
-	 F+VRwilALZSNETdmS+chQXEiQ1X17oYNw9F3+N7gQ0xt/a5o4DFmjjGTb7PTxxf9sxmfA
-	 U7UuJyzTMtdWQX0lo/MLBgjEDVlb7W14UPPXsF+Cz4I10AMVpLy8YAmmYv5QEX+UT1fWA
-	 gDHaovVUPtMmttXB6rK+HbFGYRlu6oolBvOpCgh+S2suvxoAYnhLj/UAVxD3B+r1phg==
+	t=1796662855;
+	b=HRSbw6KWARWgXMu6EyjnOCh94kbb1X7dTWEAKdcuNOFRaAfJDMnCev8tEIAxfJc5T0L7
+	 z9PODc5G7FTgMEaOhE5/GW7Xk8IgP1vIxvMzDtlpg0oqpCnzA3VzqQh3wbJKTb3PBM9+e
+	 51oxeLsX3o/cdyPMTGcRr8RxHKAUnhOC/5SwmePywWD7T6r3nqqkjMyFGxFUfFYtfdict
+	 39u89BNqa92WuzWkIIatWZugeLArE//8cKuSMDuYoY1gZeVjIVTLKIzTGlldzBNfxVvwd
+	 Vj1DoFjGyhjpaH9dWDOcEDGY7piZhXnt7Z/Wt3l/DI+8+ytth5lP1tB3cHnwDq5g33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662837;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=BwpmErGan5UAljraQ8T5S/NsXEKdVg2QSepUBqxOZmg=;
-	b=M76t+eeA0y9cyBN9CdK3lfO4FeVz1mGvkdW4p/SGmmLq/c5vKCZUot99RXm+6m/SIUol
-	 xeiUQpc0BlyDhMtUUQEBXGDFQ4NE/yjsaS0AqNmS+IbqATa0ZbhDHiftuyr1bV5CsWnEq
-	 E1C0gGjGN3LS6feqH/hSsjv1AkEvuf3DN0WI77GJ+w3s8ZO+JKBXIdACph8EKgOOyKDwO
-	 mU22ZbYjGI3T90cgpMmDJ1YCRqrTppfh4kZkrJCE/npIPL22ermATkZH8MoYXRBMXt206
-	 1uoxvV9ZmAxX5nsWoZ0ViOcVi6j1fF9gWLbQZPi2eRUV32F1zZRaCghsZ5mEOM6mUBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662855;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vipOmehxunOOiFnQYvhO1hFFcpnmJ9s+MuQ0yDs36XI=;
+	b=h1oF91FHMRha8GWD9iAS4dOiI4+/aDzBDrHT2tIuIahpoIyEI019Wt5S6uY2Emj2VUy1
+	 lBFUKeU0jb4PNqVHS7iELlbk9/N1o2d1Kx3LYZWJsMM0Onpg4i7IOxBR215zCDYx/Ne9V
+	 aUPUbax0HgFyoI6qd7t/MEl/M8P/NRei7GsT6cChoXqnou9wg3vs+CvdZ66rcyFN7iTOw
+	 +vrGxpF5CFxr52FjDJ53G0wInCHr0yqoT68yQH79c3yzfUtdpSlo4KSMfPyqnaJWvPAkn
+	 PlMZalT2V7lkprS0pu+MWaif28l1Lvx8hR3KGWV0Pk9HeqmH8UO/yYKY1qCJZUwZv0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hcuWMehe;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VeObWPju;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hcuWMehe;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VeObWPju;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=JoDLfYM1;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C9B606A684;
-	Mon,  7 Dec 2026 17:00:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C9B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E80F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E80F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hcuWMehe;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VeObWPju;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=hcuWMehe;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VeObWPju
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 6B11E1FB50;
-	Mon,  7 Dec 2026 17:00:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796662834; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BwpmErGan5UAljraQ8T5S/NsXEKdVg2QSepUBqxOZmg=;
-	b=hcuWMeheofqL+tgw1uGoWUWqDC24P/fVoMjKvKfcSF+UMyIkS24aVRsONovGXKFTB2Lr92
-	yvCHzQYelv2p4oZGO6Mtbl4GUxgtc7Q7OTZqeJI3rj0Q5/AiwtnToWaQy8N/10DRhvNtYA
-	Q9qdjXtiiiztUdQVqma3BycWy71ETwQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796662834;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BwpmErGan5UAljraQ8T5S/NsXEKdVg2QSepUBqxOZmg=;
-	b=VeObWPjubAwFDSJwN5SFFriJdh/A/Pl/1onwb08xm/YpmcoGf7lNtOpn1j5Z6XVOM3lJ4H
-	jckDJ8UzSQawDpBQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796662834; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BwpmErGan5UAljraQ8T5S/NsXEKdVg2QSepUBqxOZmg=;
-	b=hcuWMeheofqL+tgw1uGoWUWqDC24P/fVoMjKvKfcSF+UMyIkS24aVRsONovGXKFTB2Lr92
-	yvCHzQYelv2p4oZGO6Mtbl4GUxgtc7Q7OTZqeJI3rj0Q5/AiwtnToWaQy8N/10DRhvNtYA
-	Q9qdjXtiiiztUdQVqma3BycWy71ETwQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796662834;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BwpmErGan5UAljraQ8T5S/NsXEKdVg2QSepUBqxOZmg=;
-	b=VeObWPjubAwFDSJwN5SFFriJdh/A/Pl/1onwb08xm/YpmcoGf7lNtOpn1j5Z6XVOM3lJ4H
-	jckDJ8UzSQawDpBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 44DA41352B;
-	Mon,  7 Dec 2026 17:00:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id uuCTBzLmFmsqBgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 07 Dec 2026 17:00:34 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id C59F4B0430; Mon, 07 Dec 2026 18:00:33 +0100 (CET)
-Date: Mon, 7 Dec 2026 18:00:33 +0100
-From: Jan Kara <jack@suse.cz>
-To: Jiahao Xu <xujiahao@cmss.chinamobile.com>
-Cc: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Guikun Yang <yangguikun19@qq.com>
-Subject: Re: [PATCH] ext4: fix out-of-bounds read in ext4_inlinedir_to_tree()
-Message-ID: <gxhvx5wcberwp5txsa4lb54wp5zbxzkalbryctw2iuoqxjgx6u@6aqp52izjktj>
-References: <20261112091303.723243-1-xujiahao@cmss.chinamobile.com>
- <b5ourxvmuqp3yt27gnnsd7wxsneaw5nehbqmhp3gcfxnkdphdy@nzanp7r35gkq>
- <20261204141719.18432-1-xujiahao@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=JoDLfYM1
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5896278c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:00:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796662854; x=1797267654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vipOmehxunOOiFnQYvhO1hFFcpnmJ9s+MuQ0yDs36XI=;
+        b=JoDLfYM15DBugsVDESIQQYwePqXS/O51Fjo0dTa6msnvCmTmSxRHSAVFkRkFTCh8JW
+         Q/xgsVIXCRsq+DVY8+05ecw0JndROIySddDXnN59WYW0wHVQPAatE31BGhFX2btvBC+R
+         pDrLwY9zRIuckK+wfH7dBNAd7jb0IkNyHTv+Q=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662854; x=1797267654;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vipOmehxunOOiFnQYvhO1hFFcpnmJ9s+MuQ0yDs36XI=;
+        b=PfDB7bPWuKNHPuITcZ3pslIhz43sOTTaSBaTi7AgCYAkx8iZdTEXy027LTv5PyH9wA
+         nlUUwxGtRcvyxvFWQzFKaTybTettseAIS+2xLijmnby/PXJs6ssR3mmLV4klAFAzCdL2
+         hpmvNhhBA0ZgAushfhc+rzntJ66JmhGBS2AZVZsQ0Cl66OxvF/k/0QKlAhTIW5AtgPEX
+         I3s+bXZpmf24BEfe762+ASMg+VhPkud6o6FHIi/7Dbf/X1X98UHx5X8wFpn/qgeAzvTD
+         Pq5q+e9JC3NZW/ngmocSvfU11KIrFSsZsYyY94AGrETlGVEPipir4d7qN96sfLtEqkyb
+         lOkw==
+X-Gm-Message-State: APuU4Z/E9ZVwAEYJwRks1PPZlgfXxqVy6IxQDAKC3TDcdGo78pKcGPSg
+	m6F14mu80WvH10tFrTW5epRwVvNuCNdZY5hsaFy2AOYjYpjRphtV8Cgy5Gg/js3B3dg=
+X-Gm-Gg: AZFdTZdAQ/CBwGwLl6nyTUHPm2mNg5nTCDR/78xlev2ioYTMicQYXCkSI4ZWkW+K43Y
+	DESwsByv7hDW1Pqd73+ixCgL7J/9OUszZioREnddubafdptcTwziZiXP3uZlERvZ8sBjS8DhQ8/
+	4pspZ1wdU2+RX4lnPrWsmZvi7ieMMQNHaN3aG8U0Q3VValL1PLhXHu8P5GXIFj5tGCF9WVx5jOy
+	/rzUlAdzo7zZ3Bn2Xr1m//vyO7lhd3f15v7lgYViCKteuTosLCTS2908kGtrhn3T85CxeGU2VcN
+	memy7CTNAWT9VwqaKnip8CyHDq9zBXr6GJsX5YHOjCb4kLtGg4FQCk384vGeoQFXVaahoffKS+i
+	Vz8UZdYoT9q8SRQ4fp6rkeyxfzKaZPZHLXrJOt1OawwlHzv4qaE2AWvvrGvJ7yCdymUM3pitRY9
+	mM7k03ezeL0tFqhDaOUqBXd946yKyn0RGfKThQjsnPa7y0p3XClZLKySpgk4fmQHZckw7iCIN7I
+	vsTVOe+82O6bM9IztOG8ZupUPJlmKe+fy7xVOajca1VRm1qGV34k1toKVonwJsFYK8pwn6oLjUs
+	955MiPt3TqSCfTE/hBv9yI7qrPS0xMQB6Ok++3uxWtdlyrCFiYACQe+6LMzUcoKY8s33EGK7VoD
+	oAGSit4M2gklWAkJvuODMd23pwRKYt6Mni3L+eNcPbjHjkvGfiKIhySRPplqtC8hF
+X-Received: by 2002:a05:701b:4213:20b0:1b5:888a:a1a4 with SMTP id a92af1059eb24-1b5d70e42b3mr11348789c88.19.1796662853194;
+        Mon, 07 Dec 2026 09:00:53 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm34132672c88.12.2026.12.07.09.00.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:00:50 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	ntfs3@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] fs/ntfs3: do not free the base inode's attribute list with a stream
+Date: Mon,  7 Dec 2026 22:30:45 +0530
+Message-Id: <20261207170045.2895105-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,98 +91,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204141719.18432-1-xujiahao@cmss.chinamobile.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,qq.com];
-	FREEMAIL_CC(0.00)[suse.cz,mit.edu,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org,qq.com];
-	MISSING_XM_UA(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -11.30
+Content-Transfer-Encoding: 8bit
 
-On Fri 04-12-26 14:17:19, Jiahao Xu wrote:
-> Hi Jan,
-> 
-> Thanks for looking at this, and I agree with the direction: the check belongs
-> in __ext4_check_dir_entry() rather than in each reader, since dx_make_map()
-> and the others reach that state precisely because the check accepts a fake
-> entry where the on-disk format does not allow one.
-> 
-> Before reworking it, one thing worth flagging so we do not end up with two
-> overlapping fixes in flight: Ted's -v2 series already takes that route.
-> 
->   [PATCH -v2 21/32] ext4: don't read dirent hashes from fake directory
->   entries
->   <20261119191719.1943298-22-tytso@mit.edu>
-> 
-> That patch promotes is_fake_dir_entry() to ext4_is_fake_dir_entry(), adds
-> ext4_dirent_has_hash(), rejects EXT4_FT_DIR_CSUM entries with a nonzero inode
-> or name_len in __ext4_check_dir_entry(), and skips the hash reads on fake
-> entries in dir.c, namei.c (dx_make_map(), htree_dirblock_to_tree(),
-> ext4_match(), ext4_search_dir()) and inline.c. That is a superset of what my
-> patch guards, so I will drop the inline.c hunk instead of adding a second
-> guard for the same read.
+al_destroy() works on ni->base, and ni_clear() calls it for every
+inode it clears, stream inodes included.  So evicting a stream inode
+frees the attribute list of the base inode, which stays in use, and
+does it without the base inode's lock.  Any failed stream lookup does
+this: open("file:nosuch") sets up a stream inode, ntfs_init_ads_node()
+returns -ENOENT and iget_failed() evicts it.  A reader of the list at
+that moment uses freed memory.  One thread opening a missing stream
+while another opened and read an existing stream of the same file got,
+on a plain volume:
 
-Ok, good.
+  BUG: KASAN: slab-use-after-free in ntfs_cmp_names+0x19d/0x270
+  Read of size 2 at addr ffff88802a9770bc by task p/9427
+   ntfs_cmp_names (fs/ntfs3/upcase.c:47)
+   al_find_ex (fs/ntfs3/attrlist.c:225)
+   ni_find_attr (fs/ntfs3/frecord.c:223)
+   attr_data_get_block_locked (fs/ntfs3/attrib.c:1048)
+  Freed by task 9424:
+   al_destroy (fs/ntfs3/attrlist.c:34)
+   ni_clear (fs/ntfs3/frecord.c:110)
+   evict (fs/inode.c:829)
+   ntfs_iget5_flags (fs/ntfs3/inode.c:741)
 
-> What it does not do is validate where a fake entry is allowed to appear, which
-> is the rest of your comment. I prototyped that on top of the current tree to
-> see what it would reject, and ran the ext4 KUnit suite against it:
-> 
->  - checksum entry: EXT4_FT_DIR_CSUM has to be the 12-byte tail at the end of a
->    full block, i.e. size == blocksize, offset == size - sizeof(struct
->    ext4_dir_entry_tail), rec_len 12, and inode and name_len zero. That covers
->    both the inline-space case and an entry carrying the tail type anywhere in
->    the block.
-> 
->  - "." has to be the first entry of the block.
-> 
->  - ".." has to follow it, but this one needs to be conditional: the
->    unconditional form fails test_namei_dx_map_pack_and_move(), because
->    dx_move_dirents() does move ".." into a new block at a different offset.
->    Gating it on the block actually starting with "." keeps the existing suite
->    (562 tests) green.
+Without a reader the file loses its list: its other streams are no
+longer found, and after later stream creates and a remount it showed
+no streams at all.
 
-Right, but that is luckily just a problem with the testcase.
-make_indexed_dir() takes care to leave '.' and '..' as the first two
-entries in block 0 of the directory. So please just fix the test to work
-only with standard directory entries.
+Let al_destroy() free the list of the inode it is given; a stream
+inode has none of its own.
 
-> With Ted's change the hash reads are skipped for fake entries, so the crafted
-> image from the report no longer crashes on its own; the position checks above
-> then reject such metadata instead of merely not touching it.
-> 
-> Do you want that as a separate follow-up on top of Ted's series, or would you
-> rather have it folded into his "don't read dirent hashes from fake directory
-> entries"? Until you tell me which shape you prefer I will not post another
-> version of my patch, so there is no duplicate traffic in the meantime.
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
-Please add the stricter directory checking on top of Ted's changes. Once it
-lands, we can discuss whether we remove the now unneeded checks.
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN on d70570cf8003 (fs/ntfs3 identical to c3500c5ef648;
+applies to next-20261204): the test above reported in 3 of 3 runs of
+300 rounds before, 0 of 3 after, where the reader then succeeded in
+900 of 900 rounds (8 to 24 of 300 before).  After one failed lookup a
+file keeps all its streams across creates and a remount (it lost them
+before).  Reproducer available on request.
 
-								Honza
+ fs/ntfs3/attrlist.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ntfs3/attrlist.c b/fs/ntfs3/attrlist.c
+index 8710560cf294..674cf7f4b938 100644
+--- a/fs/ntfs3/attrlist.c
++++ b/fs/ntfs3/attrlist.c
+@@ -29,7 +29,10 @@ static inline bool al_is_valid_le(const struct ntfs_inode *ni,
+ 
+ void al_destroy(struct ntfs_inode *ni)
+ {
+-	ni = ni->base;
++	/*
++	 * Not ni->base: ni_clear() calls this for stream inodes too, and the
++	 * base inode may still be using its list.
++	 */
+ 	run_close(&ni->attr_list.run);
+ 	kvfree(ni->attr_list.le);
+ 	ni->attr_list.le = NULL;
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.34.1
+
