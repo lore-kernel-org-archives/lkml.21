@@ -1,44 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631581;
-	b=dSAOAsi9ELU5tahAon49Gr8JIQE/Okwz2QZy0rSPAekiWuYVYKuBNzI7plG6mRP2/G+d
-	 z465NaJB3qNJhmZCYRBv2EDTk0XGH49LGRdINoy+q+mXfIlTtZNDi+EBpwLnm1KTAHYXI
-	 Qn7Q9eW80BQi8GNfuIhS4ZH75v/1U1lX/BhCaadmmS6nNART6LZu8IQvxmi2CFAuKDugC
-	 zjdcRnOW64bdxeJ9hppCl2LJYnjpgkoz6Z3qean7HfLXaYiHsRVGGRGvOs09prL8AXjWP
-	 hZuxB36NLRto4Bm+ZW9lK7PhapQXHq4CSqEIYM5hQdQagWGpEn+fNU3yk6HdWk1azsQ==
+	t=1796631638;
+	b=HdoQ25J0J2voLu0e4WR/nZQ/mW2V8dlMolu80QCAHi2447KGHek8/tsbPaz1S4mztvhK
+	 zMUpOIijngXZ7Nfg/xltej5FPgaMUOwbI6Je1aRRRxRaJ7VhcCBiEvt7CtwKc7AsNXUw7
+	 +3njaV6eVVOYVfDZgf/h/fSiq1CoOj8N3g7KdLSDhkK3zWpbkQXsmaoxWUPDGOyOPNH2j
+	 GQQajnbf63/tgjJuC7XKkjvkTdreWs3L9WBVSyWHMGliVFykEkwQCGiv4sTJlzROekgHF
+	 rPqjKtjtwudws0R2YsZyxiEcJrGl30eiH9+ZJrPy3OPqs2kZW+/xnkAnc/U0kawJxpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631581;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 From:To:Subject:Cc:X-Mailer:References:In-Reply-To;
-	bh=qdh2XAWakDKzxMmM0cVv0lA7QvRy5ZhJiulCIFDIzEU=;
-	b=X9hCXcrZnru6UCAPw9am33nBCcERZR7UDv5TlZllZJRRSv+1jsrbyqUgnGoz3Y2EeIHq
-	 dF8JBaHDfYDezgaNLEnfpWqdXhL1fQhnhVwu8uKUsdlB8vtqRErTmHo6aOJ2ZIWiDI8cL
-	 lRE+9fKwKW3QlqDToIURg25obATsSvgtMIl0OidvGnn0NMZUnd71FYkaDkOdRnhTJ1v4o
-	 muFh5b+hWCIiXH0oLOKJPuOGj+74DEO1LaRWRYOqVPd9d6FVSgRkVUj1rBETMEGzb6eYM
-	 0DW9EdlAhMDTMpT3lx3JhIdGnkYJ7T3OPdulL8D8T8SarDoRnUnwaTBeEMecuN9PySQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631638;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
+	b=FLdu5BzOmEV2kdcsEn+qtSvr0Fz2Vjrevh5L2r5CnimCNklJ8iIYRip1IH6tlTrbPXjT
+	 ROCCXS5KxOFkaOGes3332zxx4Ioy3iDX8C+T++f5sda+oibzHYes37+nPfC7ovqJe2+Gy
+	 68IB+FGOO4GjoVJssVRaz4egdk5bzHgLVjSZLMpBJqLbD/7ftOJBQLtzcK3nKEQ27++//
+	 NpGc2wi7m8EGoUmcN3l9VjLjR/1rUHxHZRt6i79Py6VWjwfVaEUEBWE3YfGZrtwbU3eqO
+	 2Eu/Y/xEzHsrY8vg3vYMvVlKhEfrQQPxZS3cCFdNo6pezZEq/iYLziqUIVVlE30QIow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjc8Q8gd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkteQkj;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3B2C6606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA7A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjc8Q8gd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2E0BE1F0093B;
-	Mon,  7 Dec 2026 08:19:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796631580;
-	bh=qdh2XAWakDKzxMmM0cVv0lA7QvRy5ZhJiulCIFDIzEU=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=jjc8Q8gdGiqnJmBOS+V+Q5T+GkybMe1z0DFapngmu76Lr+w28L8Ag6Q+rXgDnfTjt
-	 7nmEvhsb/gz88EJoQdYFji55JebbpG+BMB0fDdZo9b5/BQ+bb/+5cBoRVCYo42f345
-	 bGuL5MHIcasSoyb++yUGYJ6fjIoOUYUJzmfR9wBYV7D3tvwANbLcTJ2soyILz1BrqM
-	 tY2P08di4x8D2VxaSLC6ITApiPGYWIDYcZoQWn+xwK2Uu9ozZE1ZmcWaQYFuiwJZ/F
-	 zJErZC1BmF54FeKt2xe376iSwS9Rg/Hzzd/63HOThLwNmFvGVRL+LUabvQHcn05o2f
-	 KpHYCw4nIZaeQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkteQkj
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2e9ae391a05so19722275ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:20:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796631637; x=1797236437; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
+        b=qlkteQkj39ZDOBPuMLyJmU3HrQ0uzsDNwN3wh8auCoD/oAJohG/WdxSiRGWZOVdsYv
+         2jzM74ATCasc1iwugPvmv7BFJVpmPtPRJQjN9f7wiS/QQWFy5PtF0+60S9Mey+yN/eIn
+         OoUdaXbmPK7Vfrz1auZkFSlYQalarguE7N97qeI2uNL8NNo09rdTiVy7zhN333Q6LNhr
+         9T0AihdVy7rrZ220cP2dEh/XDlTzjONw6lCxFliqQlB5kS6OKfnAvrBuBCsJP11TuuGP
+         PzA16/LwZUsbkZzJqaZXW7uryNJYysSgPuLVrDXpMowRebzxKZaNlllzzcovw04or3Yq
+         GhNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796631637; x=1797236437;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
+        b=pYM4kEDiRr1g+sBfuqcDQf1OsITxG/9enNRF+CR7TQXlgawMKFGKcrtFbcWYC94H/x
+         UU6uVBGC72fDXsbQpHBRy62PcWKepHicdup3BFPfFvwhaG3vM01i3PqeVq9ExKyDxxS3
+         pPekvcEo6qQ4F6zbY6wn0HdF3oJUcCcgfadAPmTAV9o/N5cWVawEJYmZemrZ6u47NB5+
+         1RiinvkNIxrIAHSuJFCpn5kqz9yrcRvU+Ad9xRAONdBunb4oHk4dlwU3OsfAlpr1osPb
+         h1z12O6oUDzH0GQi0VXcns2BDwudYqR0etIf5RPlKjaEE+X3GjanTldxQOe5CnlikbSo
+         B9zw==
+X-Forwarded-Encrypted: i=1; AL+hErFqP0Qp1V7FCzkf9ONIPvbqZBJ/p3tFv5bpmt1t9YDuVkNNpmNfE5C3m4SbXWB2vwv5VHQZIweKY4RNU8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNvOtWhrGaTW6HGs/ddMyOWvfktV4gHhLZQfD9S0bCUygNJVy2
+	ciPQoHJozwj0WA5uBN83vwZZV9PLWboB48DXF6diuNy10QwzX1rFoBzG
+X-Gm-Gg: AZFdTZe65fqeGHXsIvFowefCp058KfHLy/fb8yNSCdVaJZ0AIEMwpSp5OqBUi1+qs3d
+	u0PXCjQfw1qD1EuMaKv6rCzLz7kkXspaQ3nsb1y6kLneFS2Dr1XrT6zpbxZJOjDDWYbyZyBZA/r
+	6fhG3Sfch4fP4dpA+t1zcXAlCYoBsuh/TS1R2PwawwDMmFNEgH6MjHScJKc0OcjM4uglPdYJemU
+	Q1J04VE4y9W6IJIy4Uqz1CkNMMaU6X77r2EO/076m09OgTcdgHpRBflb4zegji3enBxDbrkI8AK
+	A2RAvZsZojEmm4TWn5jquEGAQ8S7zRxaysf3apWdoPoH40xGzgPZoCxpo1Sunuvt4N5IZVi4RR7
+	q6HdyUvPrau5ZjIba1yYkr7foA6WGGCFb8z+dxW8W8jUheiDEni8I7w5X/5forOg7wGUQ6S03Vi
+	Mgux7UXqJurW1GJ6rNygu5pau5IV5drHL7kADyrULFBLu5S1k4b0ld3s3B4kc4RzaO4r1vLQEBi
+	HQGOXfkj9tm6mxJ+efKTIhdnFNVDpdwG9DjjWf+cdaiJJUN5An5yJlMdw4XWvconYFfwJ1e4ej0
+	B3UEKJzPA3OkCv/6JsUpoXtxOy5rcV7siXMq+Q==
+X-Received: by 2002:a17:902:e80d:b0:2e2:d3ef:125 with SMTP id d9443c01a7336-2f1ba05c5cbmr68484005ad.5.1796631636894;
+        Mon, 07 Dec 2026 00:20:36 -0800 (PST)
+Received: from rcar_v3_final.eml ([177.2.22.192])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm46004395ad.48.2026.12.07.00.20.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:20:36 -0800 (PST)
+From: Wang Haoran <haoranwangsec@gmail.com>
+To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] thermal/drivers/rcar_thermal: fail probe when no sensors are probed
+Date: Mon, 07 Dec 2026 16:20:27 +0800
+Message-ID: <179663162752.24100.13035726939700918674@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,48 +92,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=ee65911d32cb0811d19d8b26a4fca7ac7bd819b245279ba49e08fd6c3b11;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 07 Dec 2026 09:19:30 +0100
-Message-Id: <DNECQL9PIP32.12J7AOB7WS4LO@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Pratyush Yadav"
- <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- "Pawel Zalewski" <pzalewski@thegoodpenguin.co.uk>
-Subject: Re: [PATCH v2 00/10] mtd: use desginated initializers in
- *_device_id arrays
-Cc: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-X-Mailer: aerc 0.20.0
-References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
- <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
-In-Reply-To: <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
---ee65911d32cb0811d19d8b26a4fca7ac7bd819b245279ba49e08fd6c3b11
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+rcar_thermal_probe() returns success even when no sensor was probed,
+leaving common->head empty. suspend and resume then call
+list_first_entry() on the empty list, which returns a wild pointer into
+struct rcar_thermal_common rather than NULL and crashes on every
+suspend/resume cycle for a malformed DT node with no MEM resource.
 
-On Fri Dec 4, 2026 at 10:50 PM CET, Miquel Raynal wrote:
-> [02/10] mtd: spi-nor: Use named initializers for spi_device_id
->         commit: 18422f2d11f9061aa7c9c7ecd0f9c2df41ba9a33
+Fail probe with -ENODEV when common->head is empty, and count the
+sensors with list_count_nodes() instead of the loop variable.
 
-Actually, I didn't want to pick that one.
+This was found by static analysis and is compile-tested only.
 
--michael
+Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
+Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+---
+v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
+v2: completely rework the fix per Niklas Söderlund's review: fail probe
+with -ENODEV when no sensors are probed instead of guarding
+suspend/resume.
+v3: check common->head with list_empty() and count the sensors with
+list_count_nodes() instead of the loop variable.
 
---ee65911d32cb0811d19d8b26a4fca7ac7bd819b245279ba49e08fd6c3b11
-Content-Type: application/pgp-signature; name="signature.asc"
+ drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+index af6d09a75bb6..d0695325703f 100644
+--- a/drivers/thermal/renesas/rcar_thermal.c
++++ b/drivers/thermal/renesas/rcar_thermal.c
+@@ -517,7 +517,13 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+ 	if (common->base && enr_bits)
+ 		rcar_thermal_common_write(common, ENR, enr_bits);
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaxZsExIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/iT9gGAybYO3sVJHksmcPMy+bA7twSa3IXYzFdA
-KBrbTl+nb1qafCzHmNAPrbiTjj/BVOvOAXoDCCb9+ndG1b44cTXHTHya5rViCOYX
-cOgv7hb8JxagwQ+qqIvcoYjqc0or+3jMNdg=
-=yL+b
------END PGP SIGNATURE-----
+-	dev_info(dev, "%d sensor probed\n", i);
++	if (list_empty(&common->head)) {
++		dev_err(dev, "no thermal sensor probed\n");
++		ret = -ENODEV;
++		goto error_unregister;
++	}
++
++	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
 
---ee65911d32cb0811d19d8b26a4fca7ac7bd819b245279ba49e08fd6c3b11--
+ 	return 0;
