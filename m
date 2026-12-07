@@ -1,75 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651353;
-	b=fhy1Gdpnv4KwOdCnR1khdCqoD2yzMVp8eL+3Lh2g1xbsUVADWOwV9s1i5jxeT/vQ1loD
-	 vWNvwWLZrKwR6wFnO3nN73RlVnLBhpJoxOagbfi80DVigmn3CtC6iYRbJPcrg4x2p59xS
-	 zuqMGNKQp9Ixvr2bFXQ5LuHLqwxyWx5LJgk5P6MkytdyACl+Fa8lqDvEtAXSKrHpIwN8s
-	 HCCX4//8VaVWmgKuWrjbJcgAcWsEMowApybw+CNL2WKw5eV0CIO8Psqpj5gishCY5natf
-	 wJ9P3JSc8Xr/c9pIlK71rpEaS25DJhpKkrEGGGtpEtk1obWHnyfuZ9dAyoQBbFu3P3A==
+	t=1796651370;
+	b=HU+V19mRpsBY4uRKfuXosW9zMAjT1iPEJmuHHdJAjV6EfyPr2xYVGRwXz1gqLk29VZxh
+	 AiYfdZ4epUzdTm+6FBivUXfq6Ip189GblBNKDsw+eGl7MtbI0DCxqFiOW3XfyKRkoyF+/
+	 3PVH3MJJutXjjJk3Ff/GFqWEUycJBk4zs9mE+YZeztLJJTi5mDTL+4HOBTYnwm3WKDLKK
+	 VXIY3UeKNlMLo/FIPnAXa2UD+6X7pt6MjDdDR5utm75EliCdQNLQenp5XS718JyORbUXb
+	 qcdYZq18Zfs+41lN3buikglYX6rcqc5pToAKTOXbVHxLjwWovzEOGiN9bOowGLOIXwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=yLm302L+zcajE3cAo82gJwQT2Y/+a0egN+/saWTos80=;
-	b=gWDi53o2IbDzKqH5KV884oioe+GToTh2uVxGdMI3w9bhdWKuUBMkNe+Xm95aBSOey3f5
-	 Hpkf8/V911lBamdBH1td3Thy1BeL1d5sWl2LYn8CcbVaaShiBeT4PtDID3s7uI02g3qaA
-	 pWNYMg/CE/RAQI9/FgmnCJLsChSK/FdgG9dSHDqdYi9AZFl5oUGDM1XYIRnw6DH5vuJ05
-	 rDVRozwtHVSEgRZG/OIYE+mmahex4Ncv5rZ/QcSEW4XaR78KhU1bL8Q777gWhgJy8v/oG
-	 i3xgblq+KKiEP2DBLIWkZHpxLCfp7WyHzNzxhtTD0TA0EtpzQoP3Em3MESJJ3R33whQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=HiRsSpZf30u9ddFG2BR/efSKkuCceIzNHALSklpJAyk=;
+	b=VYoYnYeA7DHn1HU02ugO7pLZgtbyLOp9NYVdy4Xsjz1YGYLDc1mf2V8fbNzG8zL8GJyz
+	 9jmV6W4Y8SMMbG0aM48KGlivCT9etbG6Q3CdcpjEufKDnrYUE0gs+XK1ntRWt7sOOcDl4
+	 zGcSigUQQrgsCuhubbp2zftn+Ek5eMaCpIkrzSb15okPvrblcXhnogbOY6RQVsFbqVc1G
+	 SrvX3ySF7jDFw8KavhNIxC516aej7xphgvo5VsuCKTaYxRtEcDM1LOqbABlim1KfsVQ1b
+	 54LTOSw1lBvdwuFRO9O8iqxnN3Pg7nzWP2QJjaRP1ykgJvmorIEPe/EU1dfk78yOkzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qd79sclx;
-	arc=none smtp.remote-ip=209.85.221.72
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=fG2gB8Ni;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92CA606A33F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E92CA606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E80606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E80606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qd79sclx
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e0fc747a7so2390140f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:49:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=fG2gB8Ni
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so25993815e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:49:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796651351; x=1797256151; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yLm302L+zcajE3cAo82gJwQT2Y/+a0egN+/saWTos80=;
-        b=Qd79sclxg/ojTAoME6u6hBMZFrVUef1JZaI7hn11uUVtrl80Rb33jfJeNuST6/NYkT
-         I/zqyTPgszDb4pzTudyDPJAgclxyrC0j/5PwDx1DeAJj2whbmSDbZIsT0o8P9VlufzuO
-         it109pj4W036tCTp77LecEb2M7ncXXkImTlC7IyoWO+z6TlV1N49KYGWjdc4YZ+7ITUg
-         pBdMawujjmFaB9gimSNNzEhguWp0rdhPCf/bAP49PCM5gDg5PiMFCFg+aiyYb1kLnHZr
-         TsWXC4S0Cwo9m8PkwGCSbj5qvTb0CHwB75H5UxT1a7awXTAuGgHc2ypK+loa8ejfyZCW
-         vXcg==
+        d=resnulli.us; s=google; t=1796651368; x=1797256168; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HiRsSpZf30u9ddFG2BR/efSKkuCceIzNHALSklpJAyk=;
+        b=fG2gB8NiLDUqQt6r4j8qPENc6WdExWchuOiAb1XWARGB1/Ayarj0NV+g+Jpp15FYeZ
+         9cIPX4Btf/aejQ/HSxXYxofB42ArzN1jenUs6PGSecEX3rksfgwPu/dTMc4Pdqh3KiuQ
+         CreMLTOa89qhQQ1OCDnU2YdU6Cq/+9GqqeVISYdfGotKYqa2v6uPzMmaosFGQJY50inV
+         xl5c4lJwZC1YKhKOZFS9HiS2gl0OS4wmtkNQ2/h/f/9BEaBb6dXzxKfTV5c0sXpS1P2Q
+         Qvl1V5Fo4sv3U/HL8Wz7w9hTEzhambDwbxFLXpnXu+0GPjV8DeN/cMpH2pObARlnzsFG
+         4tAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651351; x=1797256151;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yLm302L+zcajE3cAo82gJwQT2Y/+a0egN+/saWTos80=;
-        b=N+t0Q7kZHMMkt8k2acUmOtGhlZBBAbD9yQawdOvPD8iKuKviJnyJ9x/z8kdde9fZmP
-         tPEJPoYzKB9Ga95bR3r1tipZg/KHWCpNDvXqT56CtC3+US5vg/PMfR5RUUTkD4wjiA4+
-         RSVKT1iNI5b1PEuvQwSfzPr4XsskcC+BnX1426vZEU7N/IEyiBT8nvTBl3sAkSAUrEdT
-         NdGwPVjFIAV6k7wtgxU2LaiHJkW8NdHnbOsvccnqCK8Qnh2YRZjWB50+OqccjU9ItF6U
-         uoo55a/12+4XrYMQnMGOp9Z7GzvxetsL6TTvrLpwNT8Fwxys5P2EVGEUrD+HzMEWgy3I
-         0l5w==
-X-Forwarded-Encrypted: i=1; AL+hErHj1yrPhgSuEmDu9jX8M2qkvbEoMQo1nH1FRxSlAOXD4gicZrY0dKntTBWC7jfIydGcSEuQd0CBloJJzlc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4OzJdLg+52YMqaBJPNKjo1+8yKNLHYLn/VsEGOUUd6KC+QEE2
-	QLpuuz6MklVk+zndRQCEHDSW//ungcgYEWhlUv1aaX9wInQur6s/JO1axym1C1w+RVDP+cWeApj
-	9m1+qKwwYL4iu3SRFdQ==
-X-Received: from wrrm16.prod.google.com ([2002:adf:fa10:0:b0:4c5:4468:fd71])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4812:b0:48f:88ad:7b54 with SMTP id ffacd0b85a97d-4d4e5406c4fmr14406633f8f.19.1796651350007;
- Mon, 07 Dec 2026 05:49:10 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:49:08 +0000
-In-Reply-To: <20261206193147.618146-1-dakr@kernel.org>
+        d=1e100.net; s=20260707; t=1796651368; x=1797256168;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HiRsSpZf30u9ddFG2BR/efSKkuCceIzNHALSklpJAyk=;
+        b=xgPLHD0LASmWH+DvL6kpmMReWhgxQtknnsijYIk6Oc4ddJIg/dtkDpqQugKvC3GN9G
+         o45N6WHHqtT5TQcy3cevOkrzJGH84xWuaGtXmcMQdMZNR03KHy2D9uglUxn7M0rAntyo
+         SxHk4oESES8pzrsG352mq5GEYFgODMNFA26+3hX29boY/a2iwnfEQ8jqv428i2B1yvxQ
+         Y/wWZJRtVCdpk7MKhY0aRRF+ecBk3miDUC1FqLu0/7ER87orYb0v5+El8TIVn+Gy38ns
+         J0eiDf4WOEXjddbFKLEMH+ab6/Q5fzvfbCteIMgR5/xRJU7cCHO2kODoRrkEMWZ+vQbD
+         hq7w==
+X-Forwarded-Encrypted: i=1; AL+hErE104+bVdlyIu+C7oz20M18QwaEdW6CCyp7vdDDZHjIc260mbHRJ6hDCbMIW8zHihUmXfrJjPxzNOgVyh4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fP6WzAQVo0ZbyS23jEJUxOiY3UfudAI/PgcscZux4ExHiQ4pm
+	YO97HdCXzNixrmkgmDgXdoJHi4by+0JBVGYciMBlDvfGSs+Iewv1+zWLxosh/OgzhD0=
+X-Gm-Gg: AZFdTZdrh5b5YioH4tne94G+oVu+ropWW4TmOM3AVed88CD1ZCe+FboMxi6AVmwWTcI
+	jTAGE7/U8YOCq72G+KRezkvjHMVgGDX9dpD4uqL+ebD7YFata+ySm7SnTmx5WinKQQoaVQwd1dB
+	m2C3w5tw+y+3U5ZZ4uzhJ33Xo38fFLYZkTmSwXlg0GOvzZCy0rJ4OmTP1meRaUXlg2y9mPosWUG
+	sUUlIJfYzJLgQxGfG2s2mAkwRvyhIRICcXA1WPIUDKlmhZ/qqS9xVle49BLJiX+ZHjoEYEJbUBu
+	6NoGrBjFBGiIyLvC5wIZk7tBbm87QmeUCl5TnGBYnp64X13YUw/0EW3C4cBdd+m42ZbU+paFSmS
+	63BQSn4zWRs2cNey8NoxlSryMJ57aRkU8dsTnxnL4NiAdQexXzRse3O02nWKRWHgUrr6Muc1vsV
+	ZTEXHbXWbLp5jC+ysGD2Y8SfPuZVhy1w1UNV78P2rJdCPjUeaZThTtycat8G1qJh5pXFIfoaycC
+	h0bmJxc3cdREnZRyxNA+cip3h37SAP4WEcTF8A4/QRoLWJSxHuUdIPYMNiY2nAEIDtaxOG2Oi//
+	CWuc18stFQI2HrjOt3c1lRitavagtgqIhOLh
+X-Received: by 2002:a05:600c:3b1d:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bbeb8df168mr196804825e9.33.1796651367573;
+        Mon, 07 Dec 2026 05:49:27 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac245sm267145555e9.13.2026.12.07.05.49.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:49:26 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:49:22 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axa5KNdTgiGop9RV@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axKOsolwxcVp0oxE@FV6GYCPJ69>
+ <axL5AoaIN8KYeaT8@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,32 +112,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206193147.618146-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207134908.3591254-1-aliceryhl@google.com>
-Subject: Re: [PATCH] rust: pci: let drivers opt in to driver_override
-From: Alice Ryhl <aliceryhl@google.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>, bhelgaas@google.com, kwilczynski@kernel.org, 
-	alex@shazbot.org, xinmengs@nvidia.com, ojeda@kernel.org, boqun@kernel.org, 
-	gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, 
-	a.hindborg@kernel.org, tmgross@umich.edu, daniel.almeida@collabora.com, 
-	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, 
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axL5AoaIN8KYeaT8@intel.com>
 
-On Sun, Dec 06, 2026 at 08:31:03PM +0100, Danilo Krummrich wrote:
-> Expose SUPPORT_DRIVER_OVERRIDE on pci::Driver, defaulting to false.
+Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
+>On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
+>> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
+>> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> 
+>> [..]
+>> 
+>> >>> >The comment should be improved to define what consitutes a 'format'. I
+>> >>> >was advocating that the format should define enough to check the
+>> >>> >signature and the challenge universally.
+>> >>> >
+>> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>> >>> >
+>> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>> >>> >challenge and uses the CWT packaging which defines how the signature
+>> >>> >is placed.
+>> >>> >
+>> >>> >I think ARM uses this format too, IDK what AMD uses.
+>> >>> >
+>> >>> >The EAT itself should have information inside that describes the
+>> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>> >>> 
+>> >>> Perhaps we need 2 attributes, "evidence-packaging" and
+>> >>> "evidence-format"? This is a bit unclear to me to be honest.
+>> >>
+>> >>I think for now we can just have the packaging, the "CWT EAT". It is
+>> >>supposed to be self describing so userspace should be able to
+>> >>understand what it is after looking inside it.
+>> >
+>> >Okay.
+>> 
+>> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
+>> find this anywhere. Could someone from Intel jump in and point me to
+>> where this is claimed? Peter?
 >
-> Commit 9472d33e3998 ("driver core: Disable driver overriding by
-> default") introduced the support_driver_override flag for drivers to opt
-> in to matching through driver_override.
+>Hi Jiri,
 >
-> Upcoming VFIO drivers such as nova-vgpu will need this support to bind
-> PCI devices through driver_override.
->
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+>The public documentation is not out yet. Intel should publish something
+>in the near future. The DICE-based quotes will be in the CWT EAT format,
+>but I think the exact details are still in the works.
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Okay, thanks for confirmation. I will make this a generic cwt-eat format
+then.
+
+
+>
+>Thanks,
+>Peter
+>
+>> 
