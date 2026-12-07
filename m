@@ -1,66 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660474;
-	b=nbVeUAJ4schJ9cbiCLba2/HyH0acf9dI5yBnWYWv+TEcXBixyOTyvxQFZ6oyUsMlcXiS
-	 AVHE6zSWt7EbuXtH1WsNmbhxf5mk2oD792sqpopxUNADU1TrITc/3VBOo6C/DFp16JmRh
-	 1Wg/nMUjBQgieBtbtaW2Wd75N2tykd7okwb9HEvwxlZLrTUV/jqyqFK9nV+Qkw+xUKuuZ
-	 bQ1Yc0fiNFXCSq6+ztcIGHWSzG3XRbvn7gyytIws3SFXA+DvKR+RDTqyuxu7hJpzEMyFs
-	 QVqNO1Uz1en5WRoNXoaT3E52GEpgtoxgQm1B7nQ8A6myLYg4UCamDp5c0tnllX1zgBQ==
+	t=1796660488;
+	b=GoVlGlNLkUy+1Swm1YCD0o8+kMd4vx4xbanK4F+hQZtP0QjggTsZH6SgNpM6+fjZcB6r
+	 246vu9pfKCJEH9SlgyT8IwSWpAOehu+EWRUBWbo01Y40Zj3frWPMvTwzimG+sVHHDOzE5
+	 4IgfwaCIApZpQoS8YRaHLsZaFA3fY1ua0tfqgjGFGoZFin8NrGMBj0fYDZrSuXiaU9x0O
+	 i6QPxa8J6lr5ke0kWBbnHcaiGrgO+uyOwYy4QUhGDgGBqy/Zm1H3xQFIJkKrL0fJqPVgo
+	 kRVmzcWGswihmu7+0tpIthUtDlWCf+Nue6owkMYlHSLC87AZKYuADtCgpVWSK9drxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3JWlf7cvumZIZegziNL7yhnG4LbOzPzQA/A1UyESX4c=;
-	b=GfgH7AUHL6XanBhiltatQbPWtVuQiHKSn3TU6aWMBb0R5Gp6otn6dc6uRnsW5Rz/Bcz6
-	 YEtnbxo2vwBugyig5dF4SELC0gHLea3QSUsS6cLgA2sjyzkmesI16OMZZO0Aww4Pr6VJa
-	 lqQlXIQvGuv/UQcwd3xvxkd4252nbECPrZw41zosGWf1nmjDVJtoC5uefgXfEinz78tvy
-	 lR1y/H8h0stUA9WUFZGFn1i+Ya8iRxMh2wTqa/8iWxqjIn7ZedUuQXf4ItlUVGDiqyIbj
-	 VedICj/Y7g76+ebLdWr7q0BUfqKzXyKlyOM4BUrVGHPPqruYwqvke1EvqAJ20EsJskg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660488;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8uUg0oK4IuvuyUCAEsCFdOawQHXtJBQBjNNfMJk1tL8=;
+	b=J/lF+KaFWrBxx9IRo77BCSE5xpTC1CiasxK7w5TCHBm4AwEyzXXGPTj0bWU6SxJBRPLs
+	 h41W5m3xhcrbN/BGdgNncaQnjQbsjkEcLqfo+YtPIXXy2wDwxQBqPUcGoIk9A9iqnoS7M
+	 64/Er2URcH0lGcBO0TeXFl+/mdxnH7lrJFf+dKHMp5jG4XtHoDLSLygoR32Raun1pKkOS
+	 sYz+ZZiReqDSImGrrwOGpMdHW9uDAUt9+62LJdNkQQxUwGIZpXL4Bj2FJ1oJK8qOHP+4a
+	 voWix5Mnx2OV3Ov4eQcEOEsB7bvFUpGSjYc1V/S/BEqmD4ZrXp11GcAVz3dN0YzyFTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cEVzIkt8;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nHqHd3bP;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DCD606A31D;
-	Mon,  7 Dec 2026 16:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DCD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D4A606A31D;
+	Mon,  7 Dec 2026 16:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cEVzIkt8
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jjnQx4Vdgzlfl6C;
-	Mon,  7 Dec 2026 16:21:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796660470; x=1799252471; bh=3JWlf7cvumZIZegziNL7yhnG
-	4LbOzPzQA/A1UyESX4c=; b=cEVzIkt8j2AN/p/5QKE5kv2QzvUNHM3i/vCGBW/7
-	VrxbC6W80kx1BbjZC0FKnU7WdTHZaxszP0kT4tkqznbDLDdPZinXgBKJW5f8955W
-	g48Q6z3hniLmGrCr9NZiNTLmfZtx1Dbfm8ul9PXZE4bjtkZxbzlV4lUCRvlXaU61
-	wHcFHrr0jHdsvquf5olIezEIfqxFYgtQueDa29OH4NxEHymAWovJrKVywIKshyVV
-	VzDq7qOt/fPz7RvhH7vgbOACrmgrnisdPzk5OU0GmTntCv8EB0EDhzdepG4aBGNb
-	EPoLsL7QGPV82rczsCQNTX7Pe6UtOedpsqd0gJPAcWqbxw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 4Ipm1p8S5tss; Mon,  7 Dec 2026 16:21:10 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jjnQt46Q8zlfvpM;
-	Mon,  7 Dec 2026 16:21:10 +0000 (UTC)
-Message-ID: <a9365afb-d211-4014-9b0a-9ffa06967224@acm.org>
-Date: Mon, 7 Dec 2026 08:21:07 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nHqHd3bP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660489; x=1828196489;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8uUg0oK4IuvuyUCAEsCFdOawQHXtJBQBjNNfMJk1tL8=;
+  b=nHqHd3bPawdtahzSmiNQfkpQVjXFwQrC3sEOnSt31ssZFThXn/nk+o9+
+   NLi08ZgbBj5J3+ETHGv3qx8SpynbYGbCqXxzjCi8qW6gpXUZaR8rhf1Ss
+   Gw8SE1kQaKuirhBOpJuabsRlEUCuAemUhW1d/IwPMpPVra7K5v88T3Ca8
+   nkogWqYByY+K0snL8pY2e7RW7MMvsBYgXzOsSqBjs83fQUZ8M1DZtYub/
+   Md8ciyalWUwcBvgNVItYYQemmmwGwD36g/UOdjH/j3dN3xxTnGjIFbE70
+   eV9HCeeQhwaSQ+7m1thJKYxutlnP2J/LLChLRq8rp5GvWnSW+/vYJxNi4
+   g==;
+X-CSE-ConnectionGUID: cA4I5ETBTnulPth2kIns/g==
+X-CSE-MsgGUID: Dh8ut+x9Tp6Bsekn3k67/w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5682610"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5682610"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:21:28 -0800
+X-CSE-ConnectionGUID: tPF+ZdXJQS2PRsFiU4UQog==
+X-CSE-MsgGUID: 2r2M+N/qShOeNI+IYi2ZaA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16490232"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:21:26 -0800
+Date: Mon, 7 Dec 2026 18:21:23 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Yu-Ti Kuo <yuti@eastwillow.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stefan =?iso-8859-1?Q?Br=FCns?= <stefan.bruens@rwth-aachen.de>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: Re: [PATCH v2 1/2] iio: adc: ina2xx: Fix 32-bit overflow in delay
+Message-ID: <axbdA8NNgGLNQfVZ@ashevche-desk.local>
+References: <20261207141441.7488-1-yuti@eastwillow.dev>
+ <20261207141441.7488-2-yuti@eastwillow.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,58 +84,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/10] scsi: mpt3sas: Advance prp_entry_dma by prp_size in
- _base_build_nvme_prp()
-To: Lee Jones <lee@kernel.org>, Sathya Prakash <sathya.prakash@broadcom.com>,
- Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
- Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
- Ranjan Kumar <ranjan.kumar@broadcom.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, MPT-FusionLinux.pdl@avagotech.com,
- Arnd Bergmann <arnd@arndb.de>, MPT-FusionLinux.pdl@broadcom.com,
- linux-scsi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261207105742.2643076-1-lee@kernel.org>
- <20261207105742.2643076-6-lee@kernel.org>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261207105742.2643076-6-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207141441.7488-2-yuti@eastwillow.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/7/26 2:56 AM, Lee Jones wrote:
- > Commit d8335ae2b453 ("scsi: mpt3sas: fix dma_addr_t casts") changed
- > prp_entry_dma from a __le64 pointer to a scalar dma_addr_t, but left
- > prp_entry_dma++ in _base_build_nvme_prp().
+On Mon, Dec 07, 2026 at 10:14:40PM +0800, Yu-Ti Kuo wrote:
+> In ina2xx_capture_thread(), 1000 * sampling_us can overflow a 32-bit
+> signed int, e.g. on INA226 with 1100 us shunt and 1100 us bus
+> conversion times at 1024x averaging (sampling_us = 2,252,800).
+> 
+> Passing the overflowed result to timespec64_add_ns() sign-extends it
+> to u64, stalling usleep_range() and hanging kthread_stop().
 
-Before d8335ae2b453 the pointer was called prp_entry_phys, not
-prp_entry_dma. Please fix that in the description.
+...
 
- > @@ -2359,7 +2359,7 @@ _base_build_nvme_prp(struct MPT3SAS_ADAPTER 
-*ioc, u16 smid,
- > -			prp_entry_dma++;
- > +			prp_entry_dma += prp_size;
- >  			*prp_entry = cpu_to_le64(prp_entry_dma);
- >  			prp_entry++;
+>  		do {
+> -			timespec64_add_ns(&next, 1000 * sampling_us);
+> +			timespec64_add_ns(&next,
+> +					  (u64)sampling_us * NSEC_PER_USEC);
 
-This change is correct, but it makes the chaining logic reachable,
-and that logic has its own bug. The page-boundary test above it does
-not check whether more data follows. If the last data page ends up in
-the last slot of a PRP page, a chain pointer is stored in that slot.
-The data entry is then stored past the end of the page. In the
-default configuration, nvme_blocks_needed is 1, so the per-SMID PCIe
-SGL buffer is a single page and that store lands in another SMID's
-buffer. mpi3mr_build_nvme_prp() avoids this by only chaining when
-length > page size.
+It's fine to have this on a single line (83 characters).
 
-There is also an existing problem: nothing checks the ioctl
-data_in_size / data_out_size against the number of PRP entries that
-fit in the PCIe SGL buffer. Large NVMe encapsulated transfers overrun
-that buffer whether or not this patch is applied. Please consider
-fixing both in the same series, e.g. by rejecting transfers that need
-more PRP entries than the buffer can hold, as mpi3mr does.
+			timespec64_add_ns(&next, (u64)sampling_us * NSEC_PER_USEC);
 
-Thanks,
+>  			delta = timespec64_sub(next, now);
+>  			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
 
-Bart.
+You also wanted to have the same multiplier here for the sake of consistency.
+
+>  		} while (delay_us <= 0);
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
