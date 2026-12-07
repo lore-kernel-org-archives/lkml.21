@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796610881;
-	b=F90gC5MP4Y96r7QhBVimqzU0ikpdc2QE3uNHM6NuGXVUdDoDUDjLoyxO2D+fHAaUw4AK
-	 2YzjgZXzbcVA/F2oUCesI7cKl5ubkPQBl/CMippEr+a6pFtYMpmSjAnxqvPElEe9mxNWa
-	 x90BOiojVCoU0rP90wORwr0JiQ75DhMcQpODiE8IlhMmD4YCPKA0V6L4fJ5SfNmQV21vj
-	 WfrdUx0uVjYQEK3Ft8N3nYFTpMQ847KHQu23MSJRRvt9WpxX19ALo702SFNFsKOl9AHf2
-	 +LWSXSHJpCN/JyHIiusKiVMjsgYGY4W4AA8Mvw4qpQymPb1p4DwXwT0OotQF6Nl09Mg==
+	t=1796610882;
+	b=AHJnYjTr0jOlYS1gC9ByYkjNrD1lVYb4Pjou9S3MepasmIM+F+4/3MqHbAXi5xt5SBtp
+	 8lyDteyOg9qZnescTOSfygw/E/Vl2iRmQDwOY0LC4aJv3nd6a9NxovFlr5Gerts9zLn1V
+	 1RfVkXSKMTjK/lvOu6IpQhBC48id66/JYQ6anWrIo4rbcOPet13OABR+OtpfmMuCyOguD
+	 YJgqrmkfvKZUREW3UYrV9t5KZpRyT5HbfHRRdBxKU4VZxGzzI2UNCwpxa8kEjcaKvtUSl
+	 O2IMm1VE3INKLuIPALUsSy4ny6VKbAsf/R85KC9AsfVWNKzAaxTG9RTzLqlFoRXlcwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610882;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q5yUgv1WGz4dVTsDWv28j5tRdbKvoIYQZh3oSC3tyG0=;
-	b=yA7ykvtdEpXQs+/MI8eyBlxgXbF2lEea0/6PXmRhjXpeGQyyTKFERU/3ABTN/W+XgZ7v
-	 lsccPj04Pxavk/dwLi3CZujBwZa9UBNwrY8u+24oa0Bp+BZHvNj44Ni3OdrVMVfIhyKwE
-	 AetnIHLB3w02yrwGvfEyKiYckBrU27cHsYMYWWOw9tWPSCKyQqkE/xxiCqau6ojSznmZ7
-	 3LLyLWSh/4No8br8PqPuV86j5goGKrPKZBQE25olpL0nk1DgqT8Iz4odCwdPv0VJ/meqm
-	 cNHzixY6v4UzhVjtqBHKxL5gcVRUDET+NreGFRVcRThEcPCw+5gA6rQIpJ3ABnuakzQ==
+	bh=k0ZxHmC5VWlFJ8qulfhMlEREZJz9P4PcrkTILm6fgzo=;
+	b=xcGnFifg5DyGd+zY8mpIHxT8jMvYZ1Yq5Z7O7RsbMz3sU0RwkWYL5W69dlj9nS9IljLp
+	 zbsI522G9frl+Aog1ZNrMuPPbK/7wp+Em4tD0nv0zYTczupm2Mf7O3CbZtlNBa0KcD9FK
+	 xCa+McWu7aMMDOlApHs8YTsV57fzrj1vlrNWBHOxQ+VsgMlCcm4iB65uf9vzI4YXUGaJe
+	 v/abBzbdETABhRLuThT3sRsDoQMQtdwUmPCg+VYFHkw12d0btRDiFpaPLmzn+16Y4WDCj
+	 ThVNsjRlTqoJZcvFUo+o1n7NI0jH43O1N9E2bZltqLbyKoW12mPbS6ylogU1cLGvUMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fry+PJV0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0s7BWxC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB24606A6B8;
-	Mon,  7 Dec 2026 02:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE59606A321;
+	Mon,  7 Dec 2026 02:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fry+PJV0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0s7BWxC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796610881;
-	b=DxsXanMBoMUU3ddISkSBa5MAImZWNIAW8p+/SE5BjVaJ5B/9G9F0iDOgbtexI6wA0fkb
-	 1IUllF+LxpBCxubdpvVnXGyvNn57Q/QRpXAVPMDgMPGsyiJbFGpyhIuj9Rn4gAilAxpZW
-	 83Zl8EpsWq3zC3ex/CnO5WTgvLrZu3akW6oeZFaiPk6jXFVe3h1eBgQoiSI1wayzlJHUn
-	 dDttFsRrybbLT06Er32ThlBlQjaZbuNFH7jUOAkyeq5bmvwshqQ/eyfPnSnj+oNniFl0h
-	 P2f86Uy7MuMzATLJ/VjBqfzxnV85kZzsziExTEmCHzgG0AA5h5H2hgFIZvY15G4l89A==
+	t=1796610882;
+	b=RYXO2mc2wzNTFlh28c4cPPcNWqGfq91/DnnQCAHJU8Katzg5JMsoCzhjaqZEQQ6Egk9L
+	 Uh3mNGNUdTFT5c8CYBhz/v1vg+cPxLZudBJ17pSAAWcV/NVGnBCmq8SNCncs63YBvKSd5
+	 ON7akNOdKZKNbExflLos+cbOcR4Tc3dLiRIONszCFCKBwDpb4PSCK60I8oeqQROT1ZJO0
+	 LECYKto2kSjcPRdy00noTERBuQ8ouMWonxI0Jlk8IJp+tH4dUkFA5XuL4GR2BbhM98szV
+	 EcDM0F0OeYLvJCs2WPvqws6tVOhxn8WVlrqzsSz/3knMz2MqWvLbiDPUTv/n9Lt1ZQA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796610881;
+	c=relaxed/relaxed; t=1796610882;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q5yUgv1WGz4dVTsDWv28j5tRdbKvoIYQZh3oSC3tyG0=;
-	b=YCuL0DXabdH3Upwy4sun/WJMLRiXfPD5bb8BAvWvhI6xkG5wsqpK4GsIRGM2Oaj4O7/I
-	 gcdsCewgccz7TnjZyYNDsnV9BOxtzlb0GaoBaIhMCfM3fpBcdqp0vD4YWrk9EFfrcbHZb
-	 SNZ8zW7xop/L35de6uiwC/Afh1CjnVuTFESlGWyLQt93xMAU7bdCXsguhbdF6u7e5HKRQ
-	 cwYQdyZTIZEuKo6uAU75VgfZssPt2Ohf12WekUDhVfv0VC6JbVcWE+MoqIzn0wbI+Nc3W
-	 8u1N+d6kbxWeVj2btS7cYBLeJN9yJ/E40tiWATbQAqnB0nvj6xAqsjIDSBQorkVSbIA==
+	bh=k0ZxHmC5VWlFJ8qulfhMlEREZJz9P4PcrkTILm6fgzo=;
+	b=P11e+n47OtsGTDPLTEYiDQfF5aJge+fgGYSG2ttoCU0eaxfofCKUeGC6g/qXGUCUWSV0
+	 BKpedTZLgC2bBK0CkwbSoWk71NVpIjvfz370Ztz6t8FkrqiQQAvQgWgWH6Lk2VRoW2x9P
+	 iE+Gw0oxSiRLPgXzVIEtp2lm+RWujJmbekXKhpED1H79fJO00IQ2K58Lzf4xLlRcyImqm
+	 qYDJc7mmGljYqMgSKG1FAUqSz81KFrF4I/1033h1nDxzb+DNvDBax8aeQlESanf/F9u4F
+	 qzR99Mruz6qiGdysuk09rP2Yt7Jl3H8N02EJFBLB8l8frtaf7RapPwaVKAndpUV88Ig==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC0FF1F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id C23A21F00A13;
 	Mon,  7 Dec 2026 02:34:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796610881;
-	bh=q5yUgv1WGz4dVTsDWv28j5tRdbKvoIYQZh3oSC3tyG0=;
+	s=k20260515; t=1796610882;
+	bh=k0ZxHmC5VWlFJ8qulfhMlEREZJz9P4PcrkTILm6fgzo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fry+PJV0ZeR+oCQkyGZfmAxTwAigKuMjMudOrgthEU2KH4J7xsLc2RClX/Xa+1tOs
-	 MDOPOaTdoBAe4+A6euxAPVsOQ7ZaXGTdNWTAvrgcIMyz/X0GtFf+Q4ihusGjzMLIKs
-	 bNxBMjqdv/Ta9z+JwDfcKYcHzFKK25JMHl7b+hl3MdTxerVWlf8nSr3LJsskoLY/RU
-	 o1q2BJlR5DtQHT25minRrUe3OXnP/mjdUsjQSmLdJQ/cj9ySwUnIqnmjF+8nPiQEkv
-	 50r+YuuqBq8fgKyn2m9LXhsH/WnnmnhGG2B1hCGzXhuibYhNwM4PaLlgDNj+8VjQ7b
-	 ZHS9f/vwuk6uA==
+	b=m0s7BWxCiUTmtCXaIfQHOzxkqfVEyhVj1c3EkTmHfaQnluzQYNxqUA+jLUryJ1El+
+	 i/7lisJs61NOu6wnbbqc/3ksmr9wYa1jae34ClCrK1j0jjzrImFoqu5FfdSJuYzU9+
+	 oksbZpxncQy1QIUwdrqp3LxMyLGsVUAYbEpedcwTBSB6BuIURuHSwyo5APcfTWZLF5
+	 wZ2nxYhgouLFlE5uhKfBb1YMgxJtTpV6BMeSp/ZMxJ1RpMNThv18Smj4WUAjBQtbk7
+	 ZqS67pEu3lYgydXYzfYKw/VdzegbUusf1CPF9H9nD26D6mvkmRTD7O4rddk0iP5VGo
+	 diiwZhJU3sjBA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4812150A86;
+	by lkml.kernel.org (Postfix) with ESMTP id 6EEFB50A8A;
 	Mon,  7 Dec 2026 02:34:38 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 11:34:13 +0900
-Subject: [PATCH v34 13/16] ALSA: virtio: reject invalid playback
- completions
+Date: Mon, 07 Dec 2026 11:34:14 +0900
+Subject: [PATCH v34 14/16] ALSA: pcm: add an explicit application pointer
+ to indirect playback transfer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-fix-virtio-snd-recovery-final-v34-13-819b5b30b259@gmail.com>
+Message-Id: <20261207-fix-virtio-snd-recovery-final-v34-14-819b5b30b259@gmail.com>
 References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
 In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
 To: linux-sound@vger.kernel.org, 
@@ -96,11 +96,11 @@ Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com,
  linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
  Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610872; l=1404;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610872; l=2613;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=KQK4ueU33EYkwAMJM1S1arQrvzOWij6X67TbEeobJI8=;
- b=sOEHFzTbFVusV5vWhovD32xh7Vh6JJ0Arw1JigBUJvIrvaxfBh/TDzbaInySU4uWFcWB6OST1
- 3j6SzQ2s7OuAFZUhZhI9Qnb0A0AFhm9o2dqsTV+LM5KR6D09CXp3yNa
+ bh=5v4ojBNMexpfD6Css+S7gnxOUjxOe1YETfEM/XGprQE=;
+ b=Be07LTrpYN0eLdcP2BnTk0uovr+ID5Rk3atSR/uE53j4Ua4Lq576VC167gLUcYUkwEV3lyJzf
+ L6XymQyDp8gDY/AzKvYsi15Gez4Me1R4wn9kOECaF3xHfyh8Azf24qg
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
@@ -111,41 +111,71 @@ Content-Transfer-Encoding: 7bit
 
 From: Joonho Lee <mynameisjune111@gmail.com>
 
-A TX completion currently advances the hardware position even when the
-used length is malformed or the device reports an error. Validate the
-fixed status response before publishing progress. Retire the request
-once, latch XRUN and schedule error delivery while preparation is
-active. Keep malformed or failed transfers out of successful playback
-byte accounting.
+The indirect playback transfer helper samples runtime->control->appl_ptr
+internally. A driver that needs to refill already committed data from a
+pointer callback cannot pass the application-pointer snapshot used for
+ACK validation.
+
+Add snd_pcm_indirect_playback_transfer_appl_ptr() so callers can supply
+that snapshot. Keep snd_pcm_indirect_playback_transfer() as a wrapper
+that samples the runtime pointer as before, preserving existing callers.
+
+The explicit-pointer form lets virtio refill accepted data without
+accepting new application progress while the ALSA buffer-access gate is
+closed.
 
 Assisted-by: LLM
 Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- sound/virtio/virtio_pcm_msg.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ include/sound/pcm-indirect.h | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
-index 3dfc45d90f08c..9c67a8bf15f5e 100644
---- a/sound/virtio/virtio_pcm_msg.c
-+++ b/sound/virtio/virtio_pcm_msg.c
-@@ -1011,6 +1011,17 @@ static void virtsnd_pcm_msg_complete(struct virtio_pcm_msg *msg,
+diff --git a/include/sound/pcm-indirect.h b/include/sound/pcm-indirect.h
+index 98e06ea73b2bb..ed73bf8ef4237 100644
+--- a/include/sound/pcm-indirect.h
++++ b/include/sound/pcm-indirect.h
+@@ -28,15 +28,17 @@ typedef void (*snd_pcm_indirect_copy_t)(struct snd_pcm_substream *substream,
+ 					struct snd_pcm_indirect *rec, size_t bytes);
  
- 	/* Playback requests point directly at the ALSA ring. */
- 	guard(spinlock)(&vss->lock);
-+	if (written_bytes != sizeof(*msg->status) ||
-+	    le32_to_cpu(msg->status->status) != VIRTIO_SND_S_OK) {
-+		vss->xfer_xrun = true;
-+		msg->length = 0;
-+		vss->msg_count--;
-+		if (!vss->msg_count)
-+			wake_up_all(&vss->msg_empty);
-+		if (vss->prepared && !vss->preparing)
-+			virtsnd_pcm_schedule_period_elapsed(vss);
-+		return;
-+	}
- 	completed_bytes = msg->length;
- 	latency_bytes = le32_to_cpu(msg->status->latency_bytes);
- 	vss->hw_ptr += completed_bytes;
+ /*
+- * helper function for playback ack callback
++ * Playback transfer using a caller-supplied application pointer snapshot.
++ * Passing rec->appl_ptr refills previously accepted data without accepting
++ * additional application progress.
+  */
+ static inline int
+-snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
+-				   struct snd_pcm_indirect *rec,
+-				   snd_pcm_indirect_copy_t copy)
++snd_pcm_indirect_playback_transfer_appl_ptr(struct snd_pcm_substream *substream,
++					    struct snd_pcm_indirect *rec,
++					    snd_pcm_indirect_copy_t copy,
++					    snd_pcm_uframes_t appl_ptr)
+ {
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
+-	snd_pcm_uframes_t appl_ptr = runtime->control->appl_ptr;
+ 	snd_pcm_sframes_t diff = appl_ptr - rec->appl_ptr;
+ 	int qsize;
+ 
+@@ -74,6 +76,18 @@ snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
+ 	return 0;
+ }
+ 
++/* Preserve the application pointer sampling of the ordinary ACK helper. */
++static inline int
++snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
++				   struct snd_pcm_indirect *rec,
++				   snd_pcm_indirect_copy_t copy)
++{
++	snd_pcm_uframes_t appl_ptr = substream->runtime->control->appl_ptr;
++
++	return snd_pcm_indirect_playback_transfer_appl_ptr(substream, rec, copy,
++							  appl_ptr);
++}
++
+ /*
+  * helper function for playback pointer callback
+  * ptr = current byte pointer
 
 -- 
 Git-157)
