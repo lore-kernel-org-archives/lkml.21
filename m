@@ -1,56 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796670341;
-	b=ojvb/EcRFpxTBV7m1JrNdYzOOxR1dp+bEh0jlSDJ7DLiajYRJB6oFNl2tIwRRXC24fCe
-	 lAga8x9UQWK+wg+IrFXMKZtCMFCS10sXv2Tthd03KW8BaEpu2pfN9z5yzdb0+Lzjuo7pZ
-	 Tb2yD+M2NFAq7Xi78hAcGwV4SAmeRIAH65UZnhYuel7q7b8V+sReiywnqR6rK2axQmnMT
-	 mIL6+u4AGXDxYAp7aGfr/bT7emCFK7ngMa/+i0x/lZPMKXt28kFopRgZxiPDeMh+jU35f
-	 OvMYjiBe8i474mR8TnKzoalInef5kVUQWCe/KdTkjBkly+fVXLtnAF7kny1MecYSPiQ==
+	b=LLW9RBSH8xxF8MZxBObrB9nqmN8h7IH3O/6QIlLJsJje/ZBbCZSzTyldBo7P3eyX50+W
+	 cnawptM1EX1cGVYfn9guIWAsEAgMT8hGVvsfEKruaN6FKWNLbJpPP+SNjXuUqF7wVcLIP
+	 wLBU4JTLWNFvPSgYUI/SGiKMro7n+MRY9F6PS/42dqxdrG0fm3F5zPwnPfkWFGjGwjch+
+	 Yyg+okpeTkgkQ9Xnbm/9MUANDHa7YPqNTmY0CaAKdSivUOAgnzPGkGdwDAANDP4CixGDc
+	 NaeH+nIFyHxMvSvMvpA6c+kjXqb3yJhCcJlHUE4fFH0mR/hNVDszB/tGzDerzQ7FwXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796670341;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=QUchYFUNiSveODDkM7Uh0JVUx/GHUHpqEdiAT8VMjpo=;
-	b=19mngdQkkcfWwNOI16KeAHkbs7G82h/wDyj9oPvyn5fA7aCkaWJq+dhGo5TtO/rpqmIF
-	 zgHBU0E9vlpBet0l4cxl4Um9YLkUsSe+i/a54pl2bGu1gWEvTvCP14i25nwpxV7SAf+Ki
-	 TMlIF2sT09HqOo6MW2TspWaJ0HSQGA/tT59cLq+u9O8S1fgfYsirWWT8wyZwyU6il/Tkq
-	 13UVnJFm3a6f8sAykzzLdqUPn13A3eIJTEFE8IxB7WoUYvWAJu5SUc3t9W36mHz2A7SnC
-	 Pf3792FheaTYshzYsxk+al/kw5zsne4/70IPFk2P9QyUC4NsQP3uRifFyecGMcWsQTg==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=;
+	b=R+3+E63V1TR8CxL2OZ2YW78zc2cfeahv16lCQyuhGEkWDr7PW5RoYuM0Wo1ro/IAcnCc
+	 7PaaBorGHxvjQ2AUK7zKygXX8f1hazMg9px2x8LGrg5pkXFAUixCdwKlPCGCOu1zl0PAw
+	 vAdHDuW2Mh40aqEryYVgfo67tTKo5cr292pM5qbtVuY5vOO85DCfg8CKRz4ocWZkoDEX1
+	 uU7RS7DpHyUYeDOnjrBnySWt5MpD1eeOee6RHSjsMGaVgvzuHnkrojQMonwtDcZC9fLt/
+	 WvVomJh1CuNRErDWl0N2u8XCFEtKvypq12SNXyC2nRByKtdEJgIpzYMjbwgICHgm2sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etgdj6oC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hWkUCphE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhYZYXHA;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D095606A33C;
-	Mon,  7 Dec 2026 19:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAA5606A338
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:05:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAA5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etgdj6oC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEB61F0093B;
-	Mon,  7 Dec 2026 19:05:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670341;
-	bh=QUchYFUNiSveODDkM7Uh0JVUx/GHUHpqEdiAT8VMjpo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Etgdj6oCb9gdISwIR3kVccf1jqu4JkLrD23cldVoVuOumdsQ2q+a47LpBhigoA2CV
-	 T1CVUXDXM4BdjdCS0lz9t92cw0lpjIDHmBqkQ+7vMW/pSEWpBCepUVCSlPtdVPYcPS
-	 Z8NpDlFELL3ywarem7h1Xxyqw0kq4dOLOvpfxfurkLsIUx4GlUtzGTjjQz0ZSBU4ft
-	 /04AMBXlSzm5oj4hOUcPKlIyEjhatLXQGTrI/oxAnjz8Lj0FKh/2sx+xnt9udVLjWL
-	 w+AN6PHqdg7x+HyynHfWN4K4CBIkvwphZ660NHSTezVACUMmexxNWS/wYexq1WNvqY
-	 EU2iJsRzTeZiQ==
-Date: Mon, 7 Dec 2026 19:05:37 +0000
-From: Mark Brown <broonie@kernel.org>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: Missing signoff in the mediatek tree
-Message-ID: <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
-References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
- <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
- <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
- <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hWkUCphE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhYZYXHA
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7J0dD0008044
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 19:05:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=; b=hWkUCphEcvmcvJ5D
+	2BX4wh1Okv7fy6Hl7QV0+O1WLgOf/tUU2SlWqwP3PdmCGeHapUwS2NbgD+nfQZcl
+	VlpwzydrlMbaJ3X79yWznF/M1c2uEt11ueShBuI10O5RzmzQmJl3g1F8KT1xqff1
+	Xg1llCiYKm6mnN1UJ1QFT1eOqJurUVWElSEqI1JayGRsivBG1NxqrBUqQp/mIGRX
+	gapA5ThHT0jGppQgcuojpnv0/j/lSreYhVn26q3FhdjxCC5iNuRhLCxbczOPMYLL
+	J1KvlSZqknMWCcCGDHxZjkYiC+cBT2Ll5oXz5wv3PknAITakoE/zKJ3x6e7qP5GE
+	X7En3w==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayj7fx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:05:39 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2edd25534afso34815415ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:05:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796670337; x=1797275137; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=;
+        b=XhYZYXHAWOgbYJPyDU8habGTExOwAD82hF9a7e0H7n67kjaG1zsddci07wE987CC28
+         YNBr4AgLZN+ZUX5Jf5glU6JMvV+dwnEVRJjoQdQhHOn5+Sia4FY1ZCRgbeOCTx9FMrkt
+         zEbb7mjIno3NGIbbKtRy79culkRM0ggOmm+V9Hz3G5Xr3mOuB+NXMLuDpnrGZgzXR4O2
+         pGsXlxQF+8j9Ebj8VM7ghnQQ+sgG+nfhrFCtCD/3+AyHk01e+T8fHtSvKp6xZ1n1qsLt
+         iAzYGWlCcnJhjpCaC6XFxfLu5e9D0GwcZ8xG2LUG/YVZDwujf62r4bQDnTCkhYRG9hF/
+         q3hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796670337; x=1797275137;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=;
+        b=aXoBpLgKvOkOSNVakFPD5mQ27MttwprFXXSrtJKrwjdBKIcfEHrL5U4tm8/BrCyjty
+         k2NZ/PLinqyCM4ZqdLrXa/awkHWRWOlrzdS9eNQ48CdQrkouScy9blPBdYemx4W3DyD1
+         krq9IQreRN9Pr21cHY3Tsl8j4hAXoleMhjT4D0itnm4OD+NMc+dQuGPSnctaPmUWLQZR
+         yXPkfFa4CmD11BYjfohxz5YQdEtqOt4IQUsbg2LNMqBrYnjLJ32TJ8RJD93ySCCjsksb
+         cz8RyfplzxMU91i/9UtWocXMeeuDHYB3Cf34AfgS2cD2/Ec+2ZSdUfzRBA35AfbiGsbe
+         zwwA==
+X-Forwarded-Encrypted: i=1; AL+hErFfN/ku+qg3coxxMm52KetViD9HvbZI9U4bTzpiSHZvJ7VC6lCqEeAeWC6smSaW1sF6CGZDlepGJH8vZSc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF29YP+iT/J70WhhIC0Kx9dYcsTIiaisgbWtzGaP4admPlevZbw
+	i1sysq+l7wemx0nuabTz599poTZYqG2pCXyUDrqljNX4naLOjg3IqHHheUrzM1mtHqU7QGONw4N
+	7M+KQVMcuXStH4p1yW9mUqEMmsM+JqX3sL0cjOXR0Z8zI5O15BESuqHfq9wVE6a4puzY=
+X-Gm-Gg: AZFdTZc4CzANI/WWWRsq9ILeSnIR0sI7FNQ3MEcpyPriuUpUNbU6DuOjR1hOOiRFqXY
+	Eww1j9nOCYR8DFG0WkCW9vUeZmFUzwjgtNZBkXqcOSJcSiqCOgXzeXoe3ybaf+Y+IuFRteZDw7d
+	IjgPQzeSs7lh2jNWxPWzPGvJ5gZZXr1qj08s4SZl6bg/SLQKBxjUAa3Rge/77B0PKkLabpe8mU6
+	0FGEvBtMJ2sQbxEnhjKKUISbASGT2qmgwp39OO4pUjHumak5OZgh6IE/6omg/QW04EIdPjdlgy/
+	FBGILW6kfK6NXddx9FMVnGyhKHkeYf8L8eYuXZLmVYabJgCaqoGow1koaYYfPN3sT5QubwSQrzE
+	hVjM0TI5/zF/Yw1SppfneL9p/sMDZpQnSBi3Fy9rQAAaXBxD43/Zs/JXPMfcm9Q4iy/YSr+wN
+X-Received: by 2002:a17:902:f54e:b0:2df:90d4:7847 with SMTP id d9443c01a7336-2f1ba195feemr106311745ad.35.1796670337390;
+        Mon, 07 Dec 2026 11:05:37 -0800 (PST)
+X-Received: by 2002:a17:902:f54e:b0:2df:90d4:7847 with SMTP id d9443c01a7336-2f1ba195feemr106311415ad.35.1796670336960;
+        Mon, 07 Dec 2026 11:05:36 -0800 (PST)
+Received: from localhost ([50.35.35.18])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3d10f2770sm16837865ad.59.2026.12.07.11.05.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:05:36 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:05:17 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org
+Cc: kvmarm@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
+        James Morse <james.morse@arm.com>,
+        Oliver
+ Upton <oliver.upton@linux.dev>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Joey
+ Gouly <joey.gouly@arm.com>,
+        Alexandru Elisei <alexandru.elisei@arm.com>,
+        Christoffer Dall <christoffer.dall@arm.com>,
+        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+        Ganapatrao Kulkarni
+ <gankulkarni@os.amperecomputing.com>,
+        Gavin Shan <gshan@redhat.com>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Alper Gun
+ <alpergun@google.com>,
+        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+        Emi
+ Kisanuki <fj0570is@fujitsu.com>,
+        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Kohei Enju
+ <enju.kohei@fujitsu.com>,
+        Fuad Tabba <fuad.tabba@linux.dev>
+Subject: Re: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to
+ the lower IPA half
+Message-ID: <20261207110517.00001ceb@oss.qualcomm.com>
+In-Reply-To: <20261204115725.45272-8-steven.price@arm.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+	<20261204115725.45272-8-steven.price@arm.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,211 +149,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AC6gEl6gwF9vPomO"
-Content-Disposition: inline
-In-Reply-To: <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
-X-Cookie: You can't get there from here.
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfXwgh/YGv43zHB
+ anYRU+/Ddapr4XGNnGSfQax8Oe7ojmHkl1zes6/tdW+NRUZEDlt99aKGKBVZWSY+3vF/KmaY8l/
+ 2RG3Xmm+syI9wzf94sTatrfDS1BSUczXC9Zgx47I8eGRhJAbpXuWEGj5PbndOHIFFnuIOGAcfzL
+ cFuS1L5L/5LXew7l8pTyXwc2GnhiZZggjl0SgfNGKfgFIHNdT/qKhotkqDyR4rlb7f8A4XYM6WO
+ q/7MZRnORIvGssYpUKzP+GAmu4tZb9ccERvrGFvPBVMQTxYtvsloGno1udozqNERaB5XRoFPp6k
+ nuo5D9esdX/ePLGWhIQoPSRi73xjGdTSckwMs+tKS3N/dcJatbnAdZMK0nIxJL+P9tvzpobT6qw
+ 9HtYmeS7T71J+jkAHXXzxm2VTREEi922T3JS5YFYrilF73mgo+W/j2+7bPzhCOzRyvCR3OCB8SS
+ XywTK18ReUr9hmuYCbQ==
+X-Proofpoint-GUID: HGBcuvmWsIPGK6k1gANdlqVZ9w7cbOtz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX6GMR9RVaOTap
+ TsMwBwOd95GvwtdxNZLXy2Pu9CLWBwInXe4a2hdabkuHhlqsVDZwM1Urcrsiv1yXJ/DjdBnHHUY
+ tM0fUYKPXTUpR11yLS21twOEQ8/iMEk=
+X-Proofpoint-ORIG-GUID: HGBcuvmWsIPGK6k1gANdlqVZ9w7cbOtz
+X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b170383 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=d8koIlE_4gfH5wxemY0A:9 a=CjuIK1q_8ugA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
+ phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070065
+
+On Fri,  4 Dec 2026 11:57:14 +0000
+Steven Price <steven.price@arm.com> wrote:
+
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+> The upper half of a Realm's IPA space aliases its lower, protected
+> half. Restrict memslots to the lower half so a memslot cannot be
+> created in the shared alias.
+> 
+> Keep the existing post-creation move/delete restriction scoped to
+> pKVM. Protected VMs, including Realms, continue to reject dirty
+> logging and read-only memslots.
+> 
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> 
+With the change you've already agreed to + ideally wrap a bit
+longer in the commit message.  
+
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 
---AC6gEl6gwF9vPomO
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, Dec 07, 2026 at 06:49:42PM +0000, Mark Brown wrote:
-> On Mon, Nov 23, 2026 at 06:21:18PM +0000, Mark Brown wrote:
-> > On Tue, Nov 17, 2026 at 12:50:14PM +0100, AngeloGioacchino Del Regno wr=
-ote:
-> > > On 11/17/26 12:13, Mark Brown wrote:
-> > > > Commits
-> > > >=20
-> > > >    af557feaed1f9 ("clk: mediatek: mt7981: fix "emmc_400m_sel" clock=
- mux sources")
-> > > >    6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_cl=
-k_cleanup_pllfhs")
-> > > >    a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk=
-_clk_register_pllfhs")
-> > > >    2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set=
-/clr regs")
-> > > >    4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops=
- to mtk_pllfh_data")
-> > > >    7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/c=
-lr regs")
-> > > >    b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay =
-definition")
-> > > >    efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off s=
-equences")
-> > > >    696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offse=
-ts")
-> > > >    e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related sy=
-mbol names")
-> > > >    294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/=
-base clocks and resets")
-> > > >    dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-=
-bindings into MT8186")
-> > > >    833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-=
-bindings into MT8186")
-> > > >    09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-=
-bindings into MT8186")
-> > > >    3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 com=
-patibles")
-> > > >    cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells=
-' required for MT8195")
-> > > >    1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells=
-' required for MT8192")
-> > > >    51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells=
-' required for MT8186")
-> > > >    24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock =
-IDs")
-> > > >    8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock =
-IDs")
-> > > >    afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen I=
-Ds")
-> > > >    3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
-> > > >    dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
-> > > >    8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
-> > > >    336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask wi=
-dth")
-> > > >    351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask wi=
-dth")
-> > > >=20
-> > > > are missing a Signed-off-by from their committers
-> > >=20
-> > > No idea how this happened, but it's fixed.
-> >=20
-> > Still seeing this today.
->=20
-> And today.
-
-It also looks like there's a whole lot of commits in the mediatek tree
-that are also in the clock tree with different hashes, eg:
-
-bcac5c88c254581768aba85bdcbc96447e59c861
-fea303572802c30acd17586ccc4b4486c5723489
-
-look the same.  Duplicates:
-
-  11c3d96f29788 ("clk: mediatek: Add MT8189 vlpcfg clock support")
-  148d978528b5e ("clk: mediatek: mt8516-apmixedsys: Switch to common probe/=
-remove helpers")
-  171d9167b7000 ("clk: mediatek: Fix MT6797 clock onecell IDs")
-  18da92240ae37 ("clk: mediatek: pll: Add PLL stabilization delay definitio=
-n")
-  1c6b555cb8b54 ("clk: mediatek: mt7986-apmixed: Switch to common probe/rem=
-ove helpers")
-  1e91e6df10f2a ("clk: mediatek: mt8188-apmixedsys: Switch to common probe/=
-remove helpers")
-  21a99b158f845 ("clk: mediatek: mt8173-infracfg: Switch to common probe/re=
-move helpers")
-  28416cd7c0e6e ("clk: mediatek: mt2712: Fix memory leak on module removal")
-  29bb505e2051c ("clk: mediatek: Reserve missing MT8173 topckgen IDs")
-  3103c1ff5540f ("clk: mediatek: pll: Add BAR reset register offsets")
-  33394af043d0e ("dt-bindings: clock: mediatek: Make '#clock-cells' require=
-d for MT8195")
-  34a3aa41efa0f ("clk: mediatek: return 0 instead of r in __mtk_clk_simple_=
-probe()")
-  3a5af3e070856 ("dt-bindings: clock: mediatek: regroup MT8188 dt-bindings =
-into MT8186")
-  3c4094d77c2e7 ("clk: mediatek: Add PLL support to common probe/remove hel=
-pers")
-  3f0ed667f9727 ("clk: mediatek: Reserve missing MT8167 clock ID")
-  404e10462417b ("clk: mediatek: Add MT8189 dvfsrc clock support")
-  411d0f4870544 ("clk: mediatek: pll: Factorise pll power on/off sequences")
-  420b52eca93ca ("clk: mediatek: mt6735-apmixedsys: Switch to common probe/=
-remove helpers")
-  44fc50689714a ("clk: mediatek: mt7988-apmixed: Switch to common probe/rem=
-ove helpers")
-  4a053fee7a09e ("clk: mediatek: Add MT8189 apmixedsys clock support")
-  50a0d8c51bba7 ("dt-bindings: clock: mediatek: regroup MT8192 dt-bindings =
-into MT8186")
-  5171f57decda4 ("clk: mediatek: mt6795: Switch to common probe/remove help=
-ers")
-  52b19b1051b13 ("dt-bindings: clock: mediatek: reorder MT8186 compatibles")
-  5618235971c81 ("clk: mediatek: Fix MT6779 clock onecell IDs")
-  57e95ca6a83e7 ("clk: mediatek: Add MT8189 vlpckgen clock support")
-  59d1d6adbec5a ("clk: mediatek: Add cpumux support to common probe/remove =
-helpers")
-  5ff6892d58f1a ("clk: mediatek: Reserve missing MT8516 top clock IDs")
-  612a746399037 ("clk: mediatek: Add MT8189 scp clock support")
-  662afbf1a69e5 ("clk: mediatek: Reserve missing MT8196 MDP clock IDs")
-  68ba9a244c992 ("clk: mediatek: mt8173: fix the FHCTL DDS mask width")
-  69eb762a3cc05 ("clk: mediatek: pllfh: Add ops for PLLs using set/clr regs=
-")
-  7254a8082e511 ("clk: mediatek: Harmonize mtk_pll_fenc related symbol name=
-s")
-  76d7e4115c4ff ("clk: mediatek: mt8189: Don't let the GPU reference mux re=
-tune MAINPLL")
-  7910aa2736968 ("clk: mediatek: mt7988-apmixed: Add missing MODULE_DEVICE_=
-TABLE()")
-  7b11bc3cc54bd ("clk: mediatek: mt7622: Switch to common probe/remove help=
-ers")
-  812c12889def6 ("clk: mediatek: Fix memory leak in mtk_clk_register_gate()=
-")
-  88cfe8af4ab5a ("clk: mediatek: mt8173: Fix memory leak on module removal")
-  8a4493bbe6761 ("clk: mediatek: mt7981: fix "emmc_400m_sel" clock mux sour=
-ces")
-  8b7d205fb1ada ("clk: mediatek: pllfh: clear state data in mtk_clk_cleanup=
-_pllfhs")
-  9634d005cc594 ("clk: mediatek: mt6797: Switch to common probe/remove help=
-ers")
-  9c6ad3e212c56 ("clk: mediatek: pll: Add ops for PLLs using set/clr regs")
-  9d32967b00c8a ("clk: mediatek: mt7622: Fix memory leak on module removal")
-  a0de8265f3f2e ("clk: mediatek: mt8167-apmixedsys: Switch to common probe/=
-remove helpers")
-  a3e31741068a1 ("clk: mediatek: mt6795: fix the FHCTL DDS mask width")
-  aa8b381b9ba83 ("dt-bindings: clock: mediatek: regroup MT8195 dt-bindings =
-into MT8186")
-  abe4064b01cbb ("dt-bindings: clock: mediatek: Add MT8189 system/base cloc=
-ks and resets")
-  ae3d265b21840 ("clk: mediatek: mt6795: Fix memory leak on module removal")
-  b0a72493933b3 ("clk: mediatek: mt2712-apmixedsys: Switch to common probe/=
-remove helpers")
-  b2ed3e7289fa0 ("clk: mediatek: Move fhctl_parse_dt call into mtk_clk_regi=
-ster_pllfhs")
-  b342aeb8ca35d ("clk: mediatek: mt8173-mfgtop: do not use the clk API from=
- power_on")
-  b4083ef799f59 ("clk: mediatek: mt2701: Switch to common probe/remove help=
-ers")
-  b421c5d0916c2 ("clk: mediatek: pllfh: Add configurable clock ops to mtk_p=
-llfh_data")
-  b429e5088a982 ("clk: mediatek: Add MT8189 bus clock support")
-  b6aa668630878 ("clk: mediatek: mt8183: Switch to common probe/remove help=
-ers")
-  bcac5c88c2545 ("clk: mediatek: mt6779: Switch to common probe/remove help=
-ers")
-  c4ed552a997c8 ("clk: mediatek: Add MT8189 ufs clock support")
-  c72fb9b88c36e ("clk: mediatek: mt8135: Fix memory leak on module removal")
-  e048980a9d4af ("clk: mediatek: mt7981-apmixed: Switch to common probe/rem=
-ove helpers")
-  e0ff9411bb14e ("dt-bindings: clock: mediatek: Make '#clock-cells' require=
-d for MT8186")
-  e1059c23581e2 ("clk: mediatek: Add MT8189 i2c clock support")
-  e279a4a58b387 ("clk: mediatek: Add MT8189 dbgao clock support")
-  e3195bf73ba81 ("clk: mediatek: Fix index in composite clock unwind path")
-  e5afdc248096b ("clk: mediatek: Add MT8189 topckgen clock support")
-  f1131aae2cc94 ("clk: mediatek: mt8135-apmixedsys: Switch to common probe/=
-remove helpers")
-  f7c3c89d2611e ("clk: mediatek: Add child-device population to probe/remov=
-e helpers")
-  f99107465d35f ("clk: mediatek: mt8192: Fix memory leak on module removal")
-  fd1eb32a654ee ("clk: mediatek: mt6735: Add missing MODULE_DEVICE_TABLE()")
-  fe198734cb12f ("dt-bindings: clock: mediatek: Make '#clock-cells' require=
-d for MT8192")
-
---AC6gEl6gwF9vPomO
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsXA4AACgkQJNaLcl1U
-h9CsiQf6AnweUxUvksaPsRSzCUWfaEIbPOtUrqus8QEwA25nfRvDbWF6rxgrQbnc
-2Rc/nzSZHvKqTTL8domf3dRWFN1hnhQHQl7wSvbYzUcbQdXJnyK0XQb/5ZE/sVo7
-AwHmJSxDzvNWt5MHoFyduXV22Ui9GbVbbFHiUU8texHzQVbhL4MBAbJA/UAN8+Us
-O5bF7uAGaPtRqkPVuUCOLusf2dCb+vBCN25iAe95mofk6kvYbu416zhUSKleVCVd
-1heFVmqk/06kkj9ENYUIkufbSqyEbfuik48eyuuMiGamAklXk6BfmBJQZZgHW6PK
-2TqLCCrz0D0tVJd/CzcHVAaFvkOD7Q==
-=z5I0
------END PGP SIGNATURE-----
-
---AC6gEl6gwF9vPomO--
