@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651791;
-	b=BCEqv6ITD6ExknXRGYq8PFBd2FzuyYIElxfzeLd/i7j89QM5svEojA1buCA77qGJspeJ
-	 IdiLYyda4PIBnfaZM4hSjtWifniDDtCM+TvONGvWYC50Ag3Bo36vvVxNLd9m0ezrfIH4H
-	 j6zZDQhEhYSfwmcM9tWHWHXVUrKJcgnd0E9ypqtDOYD5kn8s49GwEjhjl+EtDEFSCa2Kq
-	 xeiHDJ7l8MSqryiq2I4O6Dog4VfJc2GTaTs6Sd8CRzLtPyaugGD4qGSOAUSXrSOVDWmBt
-	 S9+MFijekNdHcXX5kkbd5kCeColXAjdYk1xAE+gcaYJmmog3t+cCaOwdDJ3swhzdGnQ==
+	t=1796651842;
+	b=tUkRbnaH/Uy5fnpPwUTCYlRH66vHNOY8hXCpwTLAxKjFceoQcY0jjgu1JUkLubMeS5Zl
+	 UoZfdrrxdXbTgesFtRG1VdMCII7vgLpB7QHhzuyF1M+urStNhCfrOKWcFcbPYuW8gsw/c
+	 4uzoJ6crkPzwsI/Do+jKRFllQwyR4V1I8KNlxL6xUiNAVBJ066VD009dJVD8gx21GNoiI
+	 OZkN+PpgkiK10CCmZZ4ANoXHoPmAbAjesDqmdZ6mZQlsc0Q64UYpyQIe5T3lyvmE5MR9U
+	 KznVqCqiKM7tQ9M9XQEK3y6xDPhtv1jrEPSvmD9//IY45kdhbjZS7I4N2UhXmwJ3XOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
-	b=aOOk3aBxsRobT10wZEkKck0D489eA9Y8zPa/e2IW+bHq4rQiH80zmmSHzliN0LnOtJvj
-	 y2OGPemhTIhoxV5jGhakjPX7RDUx7KaLyBVxEMJO6b+WEpHrQNGODUB5hnAouHaJqAIIs
-	 pDvobgvBCDdGLm/ypOUcYcRQwoEfNCnTPI4+khojJi8lOqAj8SxW7wrw8/O/AX4eN8eGx
-	 b5srZ9UW3YbSB5bVpasY5KhPrqP/MsR+8fubSmf9yazdeP6YPtXyGV3FDxpdMX0kGTyT2
-	 x+V97yncUBEVnOqHMdQseEmZ58XHjMhvRKUpvQFV42B6rw/eBCchPpvvo/sPDmBBBTQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dzh0dZ6NnB9hTqIOjbG2qwarHcXc0AYppg9l7vOycfQ=;
+	b=ijuA4dZk5k8uhxfgPOxRHVeWRdWDknasl86nuFpRfs4/vVbopqp2zhSa2cWEIIqNHVnF
+	 bIjjalIFneOnyuXwvzd/guQJtKved9LxLYhUVkGk8MTf+ih/mPllmFUdtTC0LCmOqDE0d
+	 p+XJ9l8/4Xl/y3wQ1OQ3YOUCVfKTSdvFrqStTjGQc9/lHskLrp2Vek+E/467DuUZZjOYn
+	 ebYWMCQBw3dsvRiGhXTRMcCnWxeEBGk8L7l1UuqVGrUhH1BzN05fO9gCGhvF+WUAAt7P3
+	 HFH+bwioYgNbV5D3rO5/LCBsH1BRK4g+8paurg/aAmRwTarIeBLVEABKh7gLiaqh8dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJQzw7NH;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="aNl9hVR/";
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CC7606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CC7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A291F606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A291F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJQzw7NH
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04b676219so21366145ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:56:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=aNl9hVR/
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so2073575a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:57:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796651791; x=1797256591; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
-        b=gJQzw7NH3GTsU1mi6XgE5xXIuPbj/PxTUo9kSRDKLgjppN6FcXR6RjZgMtF/Wte09v
-         ydAwec6Rv44UTBFfzBpFdQF5KDzmBKr9ct7ZEysciz1aFUjyiIQ4FCgChNBgv7Wpdcpu
-         X+V+/a5QMXr2nkm8oFOhYv+9H7jUhKkSJ0RikTLDpd8agdacJe2VjNn3YoUVSxWxVdrY
-         NuXY0oeeAv/n6k4fGvZPctdfMzoioQ9SSx6D7tQ5TNXTlXbg00zNdzz0rSexl+z2ZiDD
-         8LRDz36HSoLW6RKs2zQXQ7sgMVYt8NfbrQcG7b/oI4qzsvuQCoXe2Bf5ehASuoYXcsZ+
-         ohSw==
+        d=iiitd.ac.in; s=google; t=1796651841; x=1797256641; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dzh0dZ6NnB9hTqIOjbG2qwarHcXc0AYppg9l7vOycfQ=;
+        b=aNl9hVR/2/ckcctKVWLzFfcABTKMgmYR4qwMC0UsZjpdEtDB1DkgRiQdH93a2hkQBt
+         TBC0a3XhnIF6hqM/BFpURjv1X9SJjNyjC+jTHOPiwP2YZkzHkrqr6Jwmp9Rd7eGyotfl
+         a783w/1ivqj1QwQKcJRQ+xk5cAt5h3MS3r1wk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651791; x=1797256591;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
-        b=ShnGjs+ANHsIEMHz37KUN6S/yYeQsi9qaJhRoiwAv4Z5KWQhoyK5gBY8zwen4jEFQT
-         QTQcPFLbKQtD9kcvH81H7bs06BPzQ2RHXPF7qb/Hp9bgn1ok3KCMnc4gze5TWfFDTm3n
-         IEpfEAqpy+MWOm3CE7i7oiZKKXQa+yRhCrrhv6dUX3JCUFGkw8DlCgppkAj15msuhDWK
-         XksGuCduLptrN5Tmtm1JJU8QKH8jFC1P/jiiDMLZ0zdra7UE5lgZfVRkx+/KY0OUJU8N
-         jnwh9k/XOP8jwCJlHF1T+nn+ztUU3ppX3JS6XgF6tZ4s+pZaAWBPspVn00lycTU65m2v
-         Ykdg==
-X-Forwarded-Encrypted: i=1; AL+hErHCmOhOgEyaejNJxg6lvQOfoFJHMc8LbNLNfOijOSvOBArxiZvoG206BJ7fNuKrHYR2W5Hgf6Xy0zKFQJc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaYF1Ok+z4hLP2ZNfcaoCyPPyHg3suHtU7RfSIdcXeTOLguo/6
-	JjlJZAGV1iIWuJZfZSMV71Plv5/1FBH4Qs5V6wiCuNkzIuHNUbEZl+3e
-X-Gm-Gg: AZFdTZfePudc6avv9AcIbm7TWXIjh9/zxGyJYovdOn9wdMdG4QksUSb1DI6jdJ/r8i6
-	rV6zgCCvMz2Skqx32YoobZzBRyoKIGeiIGecn5l3AhyU8GJ58kOfajECn171fPAYaD+HHIhHYBL
-	qEP3YZd4VBWTD3NQWQ++iZILjDji6BqnFY8Jey+f27suA5fBBWCklnbSuZ5Hh0x6CzfESgHJpDm
-	1FUh5RXsnMF2opgmnQMRsURtvEHeZ3L+9YrcpBdn5DmAQ/l4gL0flTSz8/s4OzF/2ilMrBEuyIa
-	d/b1bKgSc9mGYnYY8otT2yjFPULGWBVcE2PwAqW5Ryp5x5O42YfYH7qiHU4yQ6m9MR4o2T9RDw4
-	FroxTa2KJZkseEuJC7WlzKqRW65rlM6M0q8zY/6dhOWgkiPvetugF/TK6I3G+jUJJ0BpBV4gH9Z
-	uYgkuUGDBBDxzmYyozgKoG765p0RvT3zWTiv/zZ5JUlTkswAP1YnJ4qwcDYBHl389nCoCYaH0+C
-	e4aHOrsWXCTOhiy5xhZDjYDJX3BUsOXXoV9dDNYnS24fC2gJ6Q25b8NMJuW/awMS3GVGnQpvDuP
-	4GQQfhPi09wVPNofcJXYLWWomVN8gib7+WSzruAsuw==
-X-Received: by 2002:a17:903:41cc:b0:2ed:fdb:b37a with SMTP id d9443c01a7336-2f1b9e65cc5mr108812935ad.4.1796651790491;
-        Mon, 07 Dec 2026 05:56:30 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm51797255ad.30.2026.12.07.05.56.28
+        d=1e100.net; s=20260707; t=1796651841; x=1797256641;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dzh0dZ6NnB9hTqIOjbG2qwarHcXc0AYppg9l7vOycfQ=;
+        b=SUXOyXcc6DdJzncifELrNk+qpQPHTJ9W0nSVlMmMYU6IM/LPe2gjdewxpsyjAK7LfO
+         vIzUOwjZ9XtXoj+AURnVVQrVjmGlA73qHcPWwX37cmQI9rwf5G1hcbGRnJQVFsHqhzNU
+         ar81Cu6lHJoqU0SZpFV6pUa2T/3uWxyCBvrjNqoYNe4RQhd3vvS35dYCE/C5V0q1ucGH
+         8t0mzVZEKGldt4S3r+8yk8JWJlDnnNH2sTD2qus/0075QjTqGXb+pforFQGMYPEtVRFF
+         tWVfSZpKWkOsWYxuYDXWYLbIqNfKyvSzuis6WD4zB0+mq+A5dr76HlM5BizvX67Jx+/M
+         O35A==
+X-Forwarded-Encrypted: i=1; AL+hErElEqnkLRxhiG1CyQml436/LI9wQJBBzY+QnjzoNqGKIkMg0A046BrteWPN0X9p0gcrvcbnwKDo1isTmk4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoYmOGH06pHxqDxNM4+uQ2TVxteiAHN989kMdh4Bp2ScZS5siP
+	+x7WRsXB0F5oXiyddm94cpOKcLPvpW2kPqcUAAbvc5jYpRcwXBo/XJK64x3AZ8OJ/rE=
+X-Gm-Gg: AZFdTZdIoOlBmboQ+lHXLMrIY/7kksEqvOTEKa7DRdjDIqy/xbF0kDhGMS3l73mwjBw
+	Say2L2GanZTwtdAco7YBYLJ8UVDAZ1hlQIbEwmn2hz20vXrsdwB4McR4p0ljP4LQoEYqfLq93es
+	GPZlUKvFpfAvPFksBC3E8Z+pTeEqfHiiu8jHHkhychvu1KKtzhlBmk6grq6j9JccxXEHHiqNHLI
+	o9oY48jjAkmGPdM4Z+fdTJnqJPrTX8LhpB16t2msVKKG3Utt4ngGMl0qqg58JEYDbOVZioW5ljf
+	YQ/fOaJ995rmKH539bn7IZSJizJFNR/z4w/M9hveSPQJGgebyb8YS+ZglDEOqrkooQDNdM0aGZw
+	vL5HZ93QNCtv1O5Td+fjlczBhVAjv4X5efqN7U4kawNXULQDUr9uONVrfq6Z1r4qHbJSQd21fck
+	dSNL6N/rJn0tOCoQk6NipJFvL1igtUX6aoq7h7NFRD+AFYKa0V5Z9vr22XZOtQ+LinQK1phBh8L
+	QQkOciepPJeEHjDbCSTzieZ5iWu1pnEubwL6mShwWC/jrKXuiZlNQzvQUWXcWemlDxrSWGLGYqW
+	ocWtCD3SU2G6FHQn73jt9CpIPd+s5ngAs5JYyKQ46/4TnvNzbQOy5wAt0rVd99yEPMQxzSZx+hn
+	1Ozeq/hUlzkJjJMNuuCFEqllgoofL83kTDMeKIc26IBjcM+661Wb6BUH7sofMhmDe
+X-Received: by 2002:a17:90b:54c3:b0:3b0:ae41:2706 with SMTP id 98e67ed59e1d1-3b5e0553c02mr9300735a91.4.1796651840680;
+        Mon, 07 Dec 2026 05:57:20 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm22746504a91.5.2026.12.07.05.57.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:56:30 -0800 (PST)
-Subject: [PATCH RESEND] wifi: mwifiex: Fix leaks in mwifiex_add_virtual_intf()
- error paths
-From: Alex Guo <alexguo1023@gmail.com>
-To: briannorris@chromium.org, francesco@dolcini.it
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 13:56:17 +0000
-Message-ID: <179665177777.1160286.4794545314522921409@gmail.com>
+        Mon, 07 Dec 2026 05:57:20 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: "Theodore Ts'o" <tytso@mit.edu>,
+	linux-ext4@vger.kernel.org
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH v3] ext4: check a cached xattr block before comparing it for sharing
+Date: Mon,  7 Dec 2026 19:27:14 +0530
+Message-Id: <20261207135714.2574316-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,54 +98,109 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-mwifiex_add_virtual_intf() calls mwifiex_init_priv_params(), which
-allocates priv->hist_data for station and AP interfaces. The buffer is
-freed only in mwifiex_del_virtual_intf(), which does not run when
-adding the interface fails, so every error exit after
-mwifiex_init_priv_params() leaks it. In addition, the err_sta_init and
-err_set_bss_mode labels sit below free_netdev(), so a failure of the
-SET_BSS_MODE command or of mwifiex_sta_init_cmd() also leaks the
-net_device allocated by alloc_netdev_mqs().
+ext4_xattr_block_cache_find() reads each block the mbcache offers with
+ext4_sb_bread() and hands it to ext4_xattr_cmp(), which memcmp()s the
+values at the candidate's own e_value_offs.  The mbcache entry outlives
+the buffer: once the clean buffer has been reclaimed, the block is read
+from disk again and nothing checks that copy.  If the block has changed
+on disk meanwhile - on a crafted image where a file's extent points at
+it, by a write to that file - e_value_offs can be anything up to 65535:
 
-The leaks are easy to hit: dev_alloc_name() fails with -ENFILE when
-the requested interface name is already in use, e.g.
-"iw phy phy0 interface add eth0 type managed" while eth0 exists, and
-each attempt leaks another histogram buffer because the next add
-overwrites priv->hist_data. Firmware command failures additionally leak
-the whole net_device.
+  BUG: KASAN: use-after-free in memcmp (lib/string.c:665)
+  Read of size 8 at addr ffff888027cfa3c0 by task poc/9468
+   memcmp (lib/string.c:665)
+   ext4_xattr_cmp (fs/ext4/xattr.c:3153) [inline]
+   ext4_xattr_block_cache_find (fs/ext4/xattr.c:3199) [inline]
+   ext4_xattr_block_set (fs/ext4/xattr.c:2074)
+   ext4_xattr_set_handle (fs/ext4/xattr.c:2518)
 
-Move the err_sta_init and err_set_bss_mode labels above free_netdev()
-and free priv->hist_data in the common unwind path, so that it is
-released on all error exits after it was allocated.
+Check the candidate with ext4_xattr_check_block() first.  If that
+fails, clear MBE_REUSABLE_B so that later lookups skip the block, and go
+on to the next candidate, as ext4_xattr_inode_cache_find() does with a
+bad EA inode.  Failing the setxattr() instead is not safe: the caller
+may already have changed its own block in place, and its error path
+would leave that change in the transaction and drop the reference on an
+EA inode the block now holds.  Only when the error has stopped the
+filesystem is it returned.  Mark the blocks that ext4_xattr_block_set()
+writes itself as verified, as ext4_ext_grow_indepth() does, so that a
+block still in memory only gets the header test.
 
-Fixes: cbf6e05527a7 ("mwifiex: add rx histogram statistics support")
-Fixes: 7311ea850079 ("mwifiex: fix AP start problem for newly added interface")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
+v3: skip a candidate that fails the check rather than fail the
+setxattr(), which could keep an in-place change of the caller's own
+block while dropping an EA inode's reference (Sashiko's review of v2).
+v2: https://lore.kernel.org/r/20261207112652.2350490-1-piyus@iiitd.ac.in/
+Tested on d70570cf8003: an in-place setxattr() meeting the bad block
+fails with EUCLEAN on v2 yet keeps the change, and e2fsck finds an EA
+inode with ref count 1 for 2 users; on v3 it succeeds with neither.
+v2's tests in 2 boots: no KASAN.  Reproducers available on request.
 
- drivers/net/wireless/marvell/mwifiex/cfg80211.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/ext4/xattr.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index a30fd0c936e1..64f43c35e0c3 100644
---- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -3207,10 +3207,12 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
- 	priv->dfs_cac_workqueue = NULL;
- err_alloc_cac:
- err_alloc_name:
--	free_netdev(dev);
--	priv->netdev = NULL;
- err_sta_init:
- err_set_bss_mode:
-+	free_netdev(dev);
-+	priv->netdev = NULL;
-+	kfree(priv->hist_data);
-+	priv->hist_data = NULL;
- err_alloc_netdev:
- 	memset(&priv->wdev, 0, sizeof(priv->wdev));
- 	priv->wdev.iftype = NL80211_IFTYPE_UNSPECIFIED;
+diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+index 277731c424a0..7a9b9309f0af 100644
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -2218,6 +2218,7 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
+ 			memcpy(new_bh->b_data, s->base, new_bh->b_size);
+ 			ext4_xattr_block_csum_set(inode, new_bh);
+ 			set_buffer_uptodate(new_bh);
++			set_buffer_verified(new_bh);
+ 			unlock_buffer(new_bh);
+ 			ext4_xattr_block_cache_insert(ea_block_cache, new_bh);
+ 			error = ext4_handle_dirty_metadata(handle, inode,
+@@ -3188,6 +3189,7 @@ ext4_xattr_block_cache_find(struct inode *inode,
+ 	ce = mb_cache_entry_find_first(ea_block_cache, hash);
+ 	while (ce) {
+ 		struct buffer_head *bh;
++		int error;
+ 
+ 		bh = ext4_sb_bread(inode->i_sb, ce->e_value, REQ_PRIO);
+ 		if (IS_ERR(bh)) {
+@@ -3196,7 +3198,31 @@ ext4_xattr_block_cache_find(struct inode *inode,
+ 						 (unsigned long)ce->e_value);
+ 			mb_cache_entry_put(ea_block_cache, ce);
+ 			return bh;
+-		} else if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
++		}
++		/*
++		 * The mbcache entry outlives the buffer: if the buffer was
++		 * dropped since the block was checked, this is a fresh read
++		 * that nothing has checked, and ext4_xattr_cmp() trusts the
++		 * value offsets.
++		 */
++		error = ext4_xattr_check_block(inode, bh);
++		if (error) {
++			/* Do not offer this block for sharing again. */
++			clear_bit(MBE_REUSABLE_B, &ce->e_flags);
++			brelse(bh);
++			/*
++			 * The corruption has been reported.  Unless that stopped
++			 * the filesystem, look on rather than fail: the caller
++			 * may already have changed its own block in place.
++			 */
++			if (ext4_emergency_state(inode->i_sb)) {
++				mb_cache_entry_put(ea_block_cache, ce);
++				return ERR_PTR(error);
++			}
++			ce = mb_cache_entry_find_next(ea_block_cache, ce);
++			continue;
++		}
++		if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
+ 			*pce = ce;
+ 			return bh;
+ 		}
 -- 
-2.43.0
+2.34.1
 
