@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628589;
-	b=f4twEaJ8fc/OI3+rDrAJ7tftwC8bRvFrvn/h/y0RZL06VEAu09OGfSVh72BGMcq7wmFH
-	 pebTXpgR5kIPUSkrDESnDUVoVYIS/SDOLgCsiwY4BQahW7BaR+q2MpXUk7S5HK8O9lST2
-	 VRI3s5857kbNxA40zqNTQePtO+vO8Yx8L21DT0NHZvoTWkm/XIxwVLJCyRB05eSxBqSxs
-	 OY83a/h8qQdZJJ/0MSmehfemoj8BSYlUoZFFRwIB0qNwJJfpEuHHuAMXd4dhtlXKgopJd
-	 LqA/YC12cTdRc+yPWpAK9dc9d9NRLtVUcnVlOvOPn+DuIrMfteGNi7xwfyIDieT2IcQ==
+	t=1796628587;
+	b=YKi9hpYpsyB1hQTijcQWntjTKkfsxsnFx6DLYEC30uJoOdwnKYaIHfkeHxbhI7r/7Sh7
+	 84IbSsSbmkUJZVeJhNuOw5ssLzbpK8iRNw8zyc/ViBSg+t5e1otWwZCKo9FfTmN0TNy+j
+	 9wRlbAohWrH+4mmT7JpaDlz+Js8K1OBSTs0PAYxuuxNkLjsW6cGw34p+EBiRjVJRGTk6M
+	 uPEdCXLieMrV6adjNSudGVGLQLFf+A0OEdDk5cRg1mPU1NxAWnhnNd3b7FhAvyHTqKNKB
+	 P0jfoa1IC0ZmVRNC/nD1nhjx5srROVzeiQPZt/lciHtXHVwmF0QBQXxyv7zDPWenKNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628587;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=lUQAn1F5F4M/D2tHfwIfxKyUwBKy1P4oUIADThnnBCo=;
-	b=HA6jU2IEH402ap5CI6xBWDsGA3z7ASnFnkdlLN3biDOZNTpM8kGfARMrqNC/0rZ43yEM
-	 /RK5p9Ak7TiAH896WPNZoJIL9XzeUlOVIDmp9lsJptLIXwM/+jVbs/yE1otAaXXorUa9d
-	 ZWfswpdhTMM3wISVhFQT8kE0KdiXnZ2hXrdlnMElRCrI0tHMhBLhZL7wWIAxSP6obDssG
-	 yPkFrzBL4CY9ooFQ5Ax2yJAWhzaPpQVOLGHCP7Lq+DaYznaqggyKl2VgvzkI1FfkivgtY
-	 D/FvhQnaFCtPkQWyxIJXR26fmCXSKUdPT30Qt2x0Ky6770pAxlGdb9f5A1uXvHzuvmQ==
+	bh=qsaKt2ov6bGN1XMEUCPQG9M7xs7tney7pwcjBzej6HI=;
+	b=XHUiEE4kqIwY1ekVZ5veKIQYWu/in3U38276fBn1yPzLpGObHd6nLgjKloVuj22ykjoh
+	 c819b7j40YVDndqjqJBdaOZT/qa3qzkWd72cYrp4REkbmPywc1r/g1VYgQJ3zeSjL/5Y3
+	 BZJiYObGMJyikvSblVakj8uNRXtPIHUA7tQ70fyMgv1m6mvSxRBqvG0yKbzDcDzeX23VM
+	 j2SI4HXU06ctBSLmzLofSfSX6vJD3vk5IHfZUc6yRzBtIWhsMVN0FU/CyntDZP5S43CrC
+	 RVp0GXajljKcPkOHSaySxE5Qcr8KCjSM/F4SAU/hLjyLAbUA7XD4T3k63b4yWQjBVMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RfAI0pEK;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J6ZPbBVL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780AC606A334;
-	Mon,  7 Dec 2026 07:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780AC606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E517606A32D;
+	Mon,  7 Dec 2026 07:29:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E517606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RfAI0pEK
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k5Fe3655908;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J6ZPbBVL
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jwu31026193;
 	Mon, 7 Dec 2026 07:29:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lUQAn1F5F4M/D2tHfwIfxKyUwBKy1P4oUIADThnnBCo=; b=RfAI0pEKIJzyANpl
-	+cm9SC35j+WKRzpWbup4+JT/uXRazw9jakzES0kGECBFk9yFAQy0pUtY5oIhoEEz
-	7aweMDiaF5Ik8ik6+T30eg/wnR8e4SDFcxwpR8aTAZ2gJaF9F66l7nfenc3MYRRp
-	pDXBPDgUxadrQikDmUgqwpRf67oY3LLpFZ8ba8uW5X8tBUFyBNZpyjwI+HNeIZtY
-	TNodlYRMP+o+VSPuob5JelaAfrATicrALbV32TqKkQH4SZ6VXhu4Z2v8/mWVHJUZ
-	AYkrCrB2Uhe483P7pbil5V3Es+3a290aWIU1VgKYGtMDzY/YEgb5H2PRitiBKKTm
-	xayj+g==
-Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwxdgr-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=qsaKt2ov6bGN1XMEUCPQG9
+	M7xs7tney7pwcjBzej6HI=; b=J6ZPbBVLNKsTJHkuMJAFTvmIxfp53p8SFjO7nx
+	kmvhCOZ7aGUbvxT9EWUmmH+vYfdG1TX2krd+9DS2/yjAy90BvMMF8Q9gqrk0REYA
+	TT0EIqDwze88Nz0AtbOYRDqhl46CgTYMbqbGvxIoALRU8sDvZSDPpNuedMfZY2Q8
+	whS1lFh9UxP1Iwknz3X/Fnm0hS+gmMOrC1mp1yC3fjf/vWHxFX0K3Ptl+top05Ve
+	BvtpOAJnkwudJXfVpUXMvpEVhKN3HY4P4EVLNjzwQDBNg3ob8rto0ZnPsqBBdO83
+	0T/77M6y1GSQcSvmdhKigmlh0z8bHDZfkbNK11E8wHPdAiHA==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshp6gc-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 07:29:34 +0000 (GMT)
-Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B77TUv5510447;
+	Mon, 07 Dec 2026 07:29:33 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B77TUjJ3120242;
 	Mon, 7 Dec 2026 07:29:30 GMT
 Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-arpisain-hyd.qualcomm.com [10.147.248.17])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B77TUTh510436
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B77TUne3120230
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Mon, 07 Dec 2026 07:29:30 +0000 (GMT)
 Received: from hu-arpisain-hyd.qualcomm.com (localhost [127.0.0.1])
-	by hu-devc-hyd-u22-c.qualcomm.com (Postfix) with ESMTP id 6695E637;
+	by hu-devc-hyd-u22-c.qualcomm.com (Postfix) with ESMTP id 63850607;
 	Mon,  7 Dec 2026 12:59:30 +0530 (+0530)
 From: Arpit Saini <arpit.saini@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 12:59:29 +0530
-Subject: [PATCH v2 1/2] dt-bindings: display: panel: add optional
- wled-supply
+Subject: [PATCH v2 0/2] drm/panel: add WLED supply support
+Date: Mon, 07 Dec 2026 12:59:28 +0530
+Message-Id: <20261207-wled-supply-series-v2-0-8bec8c11c578@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,9 +79,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-wled-supply-series-v2-1-8bec8c11c578@oss.qualcomm.com>
-References: <20261207-wled-supply-series-v2-0-8bec8c11c578@oss.qualcomm.com>
-In-Reply-To: <20261207-wled-supply-series-v2-0-8bec8c11c578@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAFhgFmsC/32NwQ6CMBBEf4Xs2SXbIiqe/A/DgdJVmgDFrqCE8
+ O9WvHuZ5E3yZhYQDo4FzskCgScnzvcR9C6Buqn6O6OzkUGTPlChC3y1bFHGYWhn/LnIioyuc5s
+ ryiCKQ+Cbe2+j1zJy4+Tpw7x9TOrb/p2bFBIec0vVKTN7Q3TxIuljrNrad10aA8p1XT9l4o/+u
+ wAAAA==
+X-Change-ID: 20260929-wled-supply-series-e10b2c5d5103
 To: Neil Armstrong <neil.armstrong@linaro.org>,
         Jessica Zhang <jesszhan0024@gmail.com>,
         Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -98,82 +99,91 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
         devicetree@vger.kernel.org, rajeevny@qti.qualcomm.com,
         Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796628570; l=1601;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796628570; l=2372;
  i=arpit.saini@oss.qualcomm.com; s=20260929; h=from:subject:message-id;
- bh=F2QMut2dPas4eW22T2dPeob49LlZZQOFgQd0nXY9xgw=;
- b=8e4vcgss+GfB2kg3XqNKVoTyCCBian2uh8TACrbLIaUQsG7SutyZjUWQ61u3N8MeGuRLTOyKF
- L833XMUHaSeDEZHEii5jOLgCm5tS4xYrcnVebNtDD7rBIdiMAI2p1Mh
+ bh=rZOwXuyElVVXaJD9WsdTI5zxDRQmpHjvNY/KxXGFThg=;
+ b=PFP7lBR5zmggePC8eIOkULIMWbh913KEErtekU0wTgdXMt8l4VA8NZ2l100t8mi1Gn8WWHIuK
+ mR1eTp8o5ryDX6iN/gZCBsGPMpQkEJ0D+BsHbD2GHCE0MfQF8H8eQ1h
 X-Developer-Key: i=arpit.saini@oss.qualcomm.com; a=ed25519;
  pk=hAgg8uNgzV2UIXcMolGFuWsdQLeg5F/siao+So2kbBc=
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-GUID: W1c2e-CIY6eoFrKtq-LjoqQCJ7m7c1Bf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX+5GIAE5Fl/D7
- ZoJLSVHjxMqXnv00AZd9cH5xj+1du7cEq9F39sxHbea1Mo4QxxYuNb6JQWLMMH0PQ1d4oI9GoUd
- IjtBBFmK3sNjhblLUBnXmzS+4nAxg0M=
-X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b16605e cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX86u6N4pdsqIW
+ fdUCIqkEP8LRPnpPudo2Bi2n3gjmZc2KDqxhnFmKmSwwmf/veNZmEkuGvd7lVunbpCZG+/fK6Gn
+ f4Zjmx691uAFbr6jyo18BX1nJ0tAOFA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX975nEmWb9ZiB
+ bHTW0LUNVBZYydpPl4Vk6gJk5epV6WK3Uz6w8VhbMlv0DRNy3BZPAzY3Jng87Z+KjRKnMpeV8Be
+ KpsiYrSzjcSUUFcmgTlRbTDXkpcR3dAhYTMt9kS0HTVPfpgH/Bq7O6F7XIEIQRLF/5CsyrxAeng
+ NAK0nYwByX3xnWWtzN/E2SflXaxtTp8ccNRRoUwpc9++b9wf//ufpq+ZjgQ2h7mVi824hrKTJhn
+ e/85V2tgQThfdu2WJKU8h8O8zOCRk8lrn6Z9wWA+0wgzn+y/UI1Qxatf6HCkyliUo+77IjcffSW
+ KrkKSbrJ60I/POhhiy+TM6ssa7wgR+Q5jh2JodgZN2PG9k4nEP/yYuW8pMAueHW6bH6qcfb0F10
+ /zOlEXUgHBv+nEQjB5wztQ/AF6JMaS51GfKImJAfUPUv5yIcmNZaZyNsjtBOTUwR0gKGfuH4A1R
+ aDc1TAlQyg0Q3wO3BXQ==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b16605d cx=c_pps
  a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=e8xYmHPWO8_PdAaRaMQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxOSBTYWx0ZWRfX9RYoPn3vlPr5
- XdSgLKxQ8BhDG7k2vSvr7ezn1fNZkqT+ULEnRH1PP7hl+VgLO1XNmlvCMW9lTYhQ5XbMwET+ooc
- 05pK5h+aEbrbwkflNylqRyXvhase8Vaxec4ytpukNLLq2TBQXu2YdJ0G9TTWetn0zjEspgP4OGo
- S0lQWGTd+ljBGRpg0FMsCyt0crOMLrWWswYTsQ5I9LqaJP9z05qCZEnOqiHwmr0Wy8NgpKqZt3W
- 5Jrf6eO9mt5gopBbbAvA4QdJev8QVBXwM/O93AUjD7JcP6O6bD6UZ8XRFvuCH6/sOfr2Bexq7J7
- T3qS3KcazFH7UMtThT+wR9nPLIMw4QaQSwucXRwLoldhrQcHhH5ayhtYoyMt1w1FAQgzdCip5sb
- ccV+308kjt8hcbtqw/00PjnsaVWXyAJXIP4D1ioymQqTDdwwWjHtq24n1qt+KpjH8hPqzYjvhvg
- GHDSrlJ+S9Ne5tx+Cbw==
-X-Proofpoint-ORIG-GUID: W1c2e-CIY6eoFrKtq-LjoqQCJ7m7c1Bf
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=DecLFa7hBcRR9sBIFXUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: EKczlnv0hF7OnDu6dz333C2ig88FutAr
+X-Proofpoint-GUID: EKczlnv0hF7OnDu6dz333C2ig88FutAr
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070019
 
-On some boards the ILI7807S panel's backlight LEDs are not driven by
-the panel controller itself, but by a separate WLED driver IC on the
-board. That driver's enable input (LCD_BKLT_EN) has to be asserted
-before the backlight turns on, while brightness continues to be set
-over MIPI DCS.
+This is a follow-up to the applied ILI7807S panel support series.
 
-Document an optional wled-supply property so the panel can gate the
-external WLED driver. Boards without one can omit the property and
-keep using the existing backlight handling.
+Link: https://lore.kernel.org/all/20260701-ili7807s-v4-0-c7d76d4780a5@oss.qualcomm.com/
+
+On some boards, such as the Qualcomm Shikra CQS EVK and Shikra CQM EVK, the
+panel's backlight LEDs are not driven by the panel controller itself but by a
+separate WLED driver IC. Its enable input (LCD_BKLT_EN) has to be asserted
+before the backlight turns on, while brightness stays under MIPI DCS control.
+
+Boards without such an external driver can omit wled-supply and keep using
+the existing DCS or external backlight handling.
+
+The modeling question raised on v1 is still open. Krzysztof and Dmitry
+suggested a gpio-backlight instead, which as I noticed would expose a second
+backlight device to userspace; Neil confirmed that this is not wanted and
+would need additional work. I asked how this case differs from
+panel-himax-hx83121a.c, which already uses an optional bl-supply for exactly
+this split (the supply gates the external driver, DCS sets the brightness),
+and clarified the hardware details there, but have not had a reply:
+
+Link: https://lore.kernel.org/all/1cd249d8-0a26-45e4-8263-dd4a120fc89e@oss.qualcomm.com/
+
+This revision therefore addresses the concrete review comments received on
+v1 and keeps the supply approach. Guidance on the preferred modeling is
+very welcome, and I am happy to rework the series accordingly.
 
 Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
 ---
+Changes in v2:
+- Dropped the Fixes: tags; this is new hardware support, not a fix.
+- Reworded the commit messages and the wled-supply description to describe
+  the hardware rather than the devicetree modelling.
+- Dropped the regulator-fixed node from the binding example.
+- Link to v1: https://lore.kernel.org/r/20260929-wled-supply-series-v1-0-75d0a83b4b00@oss.qualcomm.com
+
+---
+Arpit Saini (2):
+      dt-bindings: display: panel: add optional wled-supply
+      drm/panel: ili7807s: Add WLED supply
+
  Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/panel/panel-ilitek-ili7807s.c                        | 1 +
+ 2 files changed, 6 insertions(+)
+---
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+change-id: 20260929-wled-supply-series-e10b2c5d5103
 
-diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
-index ba8c5bbf8ffc..eeb15da4895d 100644
---- a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
-@@ -34,6 +34,10 @@ properties:
-     description: Negative LCD bias supply (AVEE), typically -5.5V
-       (range -6.3V to -4.5V)
- 
-+  wled-supply:
-+    description: Supply for the external WLED driver that powers the panel
-+      backlight, in case brightness is managed over DCS
-+
- required:
-   - compatible
-   - reg
-@@ -61,6 +65,7 @@ examples:
-             vddi-supply = <&pm4125_l15>;
-             avdd-supply = <&avdd>;
-             avee-supply = <&avee>;
-+            wled-supply = <&vreg_wled>;
- 
-             port {
-                 panel_in: endpoint {
-
+Best regards,
 -- 
-2.34.1
+Arpit Saini <arpit.saini@oss.qualcomm.com>
 
