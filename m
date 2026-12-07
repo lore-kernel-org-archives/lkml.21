@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612971;
-	b=DJv7RCouzvE/BqDbavZ7ceAupbAuVuS/uI+txeADDTDJijl7Kdkm6x4sk1r3id0QmB4n
-	 RQyA4pNilYAadF1RdO1mSyIU5tEgi6la8noMT3h4CVxciSfL8yn2dQ0nHwujzgGzCHks7
-	 ZSXRCsWu2Kr/H9elucmLhuOobbm2j9uuJiVcHI7vcA14Z93imjl1zT/cMK7Z3s3s9xsj4
-	 Yyvjr65/3otxRS3w5LglqlUCbt2AlxTtNAY+3pGfy3coWk+pk7cYDox3pqHAJQkSWQgEg
-	 WP+bHRnXUA0tSIZITy2zhwN1dEpqXi2YRr2oeqZO1+gRV/iBqJO5UdZRwkLBSNNl+nw==
+	t=1796612967;
+	b=kmDNW6GOgObC8p7HubT6dDu5GlWCnNjq6vZCTuFDFa0CKn+xZW53J0jQMmA7G2edqfMO
+	 8D4vgu5qahi/xMEihsAazYLdEGS74m8y9FUNk2yw95FLENsEpSSOGYGz3WRnUcDbqIhxd
+	 4Vm17tpNRTYgqUbx02zsU+ISvEfA0qZ97/lspXJNzaKfpm3SeQS6gYc6Vcak08b+USouB
+	 WxBGeXMxFRggwUVwnguQpzt/Fg+msQ6iYbE05oluLERqtXOCGsj+R45gIOWJjGQQkQVxg
+	 QADzwszBQzZ5aOlsJI1xyekFSRdsVLZcEFfWDA8C9GnmlgCj8KxYF182u55D9v0bSmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612967;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
-	b=pSXyoe99PEe1KFfPOiBByZ/48a4WiklA85TSWWie4BeaXraXNT7wMLu6mkuNKKAewmZZ
-	 izuofUGayI5OyMCPQkwMn4X7pN6B7veACkvSAtnz1B/b5Kh/fKSjhbOPjQ4FJwWp9GODD
-	 2S46si4RgDix7dv0D1relZ0j7xSF7cO+TA65ja0ym20vOml/dEJmjdAyw644SNEgDqKgg
-	 W//0U90IF4LH8VXGy0azO/ixVOtoptHAmt3TAgnVUZf3JTergkBsjBYByaMQg16uO/vBz
-	 SHXJYeYUp2ggThFCdrXfwHQn5VyEyyi77n5U+ZiM2gYefJ7ogvAHEQZ+5hs0Me+tjgg==
+	bh=hnF6eigSYXBSwTBXGakYilXcK2H00H/Sv3VqngorEow=;
+	b=DlGvltxEDavvNOdkAtZ99ZGkwTC5AaDTKQNGI0Qh7QeCa+kpdyA1IAPUj/QB9Jr7wjf9
+	 q5iEZb1yVTkHnN1aF4NFfWDraj0CWxDUXlbRhK8fN/Kkp4TPq1SS12ykKllxKj/Ta02Kq
+	 zrqxaHPAJRVufOVA13DwJh+BTqMdM0RK4SVDTXjHi99c10q5t7Nlu2knCzCHi0X5Evx/o
+	 4BLVAhoIjgdKTcElAYjoihPRKommPdoSeDkzHkWjFmNaJWgvsc16PJNvtdrK82zZlK8Ne
+	 ymSuRyLWdZDcaQoJ7jMfe0LO/7zkNOu7foNP3n0kVB0CZQ6w7czlDzyd/zUsnN9w9nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RQXInv0E;
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Tqob9Ppl;
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F86606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F86606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0A9606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 03:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0A9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RQXInv0E
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4d86f5328so18635147b3.0
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:09:30 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Tqob9Ppl
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b5f67966adso24172507b3.3
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 19:09:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796612970; x=1797217770; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796612967; x=1797217767; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
-        b=RQXInv0EmyAe+CHRKoxPYE61ivWRfSLHrwjVK344Hykc5zqcciesvNdhbn5WMUqJ+H
-         shTgrP9X9eE1CKnfBh3hNGUjz74m+xf64W1UN9w6SbnLa+4W/b3m7KgS4/bZotfIu38P
-         9qt8noDJLZpp+gP6kxkvJPe3xVroVQevXRwpA=
+        bh=hnF6eigSYXBSwTBXGakYilXcK2H00H/Sv3VqngorEow=;
+        b=Tqob9Pplli4TlUWwk/BJ9fFHjnGEW0vtu6y+bcgST7ZmnF/xX4hFrRrDwGq/dr2yBY
+         b9slJUSmjmQBik86FD7OvQEtx/Q/5J4B3UFtbeCddzNqeILjzYboMbznUqV2fIym0nA7
+         YdsLJbOYLlYNOnefXw25YAC1EcB6ybiIS7GTQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612970; x=1797217770;
+        d=1e100.net; s=20260707; t=1796612967; x=1797217767;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
-        b=Oc53iEcASzDnOYg3tVq4YS8jHbHFcVw28LoTWaTykmcJEkH34HgIrXsAoPg432k8g6
-         wt64+cTUMn/7ml8WSfGAy6/4PU82gUziGWRVwiDuoHgN8O5l9clW3M73DGatiusG3zAY
-         V5V5xC5nLCYatRpHMT+D7sSsuCG6U/52/+jKhoQ2MUtrpejKzgzZIytsa/ctPDfAKGwV
-         WXBXSwnuMUXamt2MsXNkMsjTFDkYbPvaqkqiFkvgl9dc+t+SvhdZLa1XAaOxhJm2EnPn
-         hL0CzASv57KonsY00l1jSgF3HB9RsRRmxbmv3/8Yzzh3/HX6wNefgIycNI82xPA3NcBE
-         wiBA==
-X-Forwarded-Encrypted: i=1; AL+hErFh/ZabGB8/ZPar8C9S30GIX/K5vk0cpaM4GOyO4i4HBgGBedbcIj9gTPCmm5I5C/U4Pv/Ub3O9MVullrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG69uHCBUQbtQMq+pCAPwYTOQYr8gJOcaSTVZ3NzSuDShNKNMXt
-	BScNwAd8v1wT3Z2WwOSV8qcBCrLBG4idbgY1GGqc6D4tif5uhwFVSbMFH0ujuiqDC5Y=
-X-Gm-Gg: AZFdTZdK4Elggttcyk634clt53Ds2WroSv5P/TqRbVDbSAJ6SYG7fGSUA7rTvUZqDqW
-	Bd2yZi4oIrjONNv6OC6FFy7XgzO4IqXI1ulgCL0t/35ilFxsgDs/01e+dAcJ9mgVarFuMWoXHnx
-	9EVqOHNHdsxMQ1BNMgiYnF1lM3bb+XUYXQfAEHs7BDiLsNXK55tmOaSi1/ly5R3FxWyc7gMGvNT
-	1DR/IfR6YvD7Ri+r+LfjEDiEEhoog2H0jv/Kz4mkBgamQc70SrGDxEkJH02yp64XMYm4/FmmtOU
-	MIEj9PalPD+paptA1QmXY/e0z2DXuhPFFcjbNjRYjc7b1Q+gXCs0oGjqB349CbxtZErhDtlpSuI
-	xlWuwam8Lyo456TFHSkI0Qcd7mnEjGOBP5+vm7NTWFpczA5ckp6oavKuvGDD3nLloYPwNf8sdFq
-	3lM79TUrjhDakC/QyySHSUz6oBv4TtEaNNJNiwPgBlksDarrG1p4YutHKNqEwXV3hvDUhwQwWq8
-	6vxqYUp8+EvQnq57kMuDzYtDzVB34XOVXK+zrWLDiL2OYSDCFJUy7uXm51SoaqjRE3AFdQDEYb0
-	SxCKrjhxcQCPenVxpoYZxlxcYhlFo1sRVQBr3I3RelzQG3TEpAnndo1MR2wlAThDYdtgDZcU5nJ
-	aszGoINjrCifdwqCSQ4qzDHs6Q4RXE0Sb6yAn8LFmkA2omg/oqMz/+cT11qjG3Idgrgh3yhD80I
-	xMdiM4Yxruho8qkmwSrEK3MpYkHUbZlDT9ytgYtacmxMPrR+PYf0BSHDo7lfEnzdRmIhHHw1zDW
-	DXCPdMk0rmBrBfIbX30HHLfAkXEm6APfZmzcBeP3a9s
-X-Received: by 2002:a05:690c:6207:b0:8b3:5121:3d57 with SMTP id 00721157ae682-8b660e13573mr37497777b3.63.1796612969958;
-        Sun, 06 Dec 2026 19:09:29 -0800 (PST)
+        bh=hnF6eigSYXBSwTBXGakYilXcK2H00H/Sv3VqngorEow=;
+        b=hMjQ4TqodKeyGBaOimqjB/wH6dJ5gIVKUwWhmUGHmEWkoar1Wh8z/pnzC+VmNHceVQ
+         u/t5q84JzTvQUFVofFq8V6GBRX7MCIXIcgIdoQ4TFFPgXSfCu/vcozEisa17D5aIr8il
+         WvqsVU3gpRjg9h8NWmtcikHciXdS8dECAd1RlsvVV3t8/06whmLh5fS+0Xw6sDnZsLAv
+         TWuhXYUu2yL17fBtTvrD3GFEG8PdsEK7TOWpaWXGvx1Fw9ztDfQKJjEoeEoJma3DAx5p
+         RrXN/U2Ch8/6Ha7Za8rcsquGN+46yutH+bUPxjw2jwFnpLlNECGxaS6uagqy3lTfK4Bw
+         nfHA==
+X-Forwarded-Encrypted: i=1; AL+hErFDo6c8Mc6faYyAgTSJk1Y87gSHjb1Xwo54YlhS+o9inl1Of72QKD81CwLoTXpfvS1YfIh47gymCWaRPVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfZZutVqJ3wuL5BLEq4ZpGalSRopItYBtueR+/d67YdByxEpE9
+	gHlYzv+kGs990C6Ce0Xq5X/zIr3VLeUeTAGa0woWWIjTDzGcG3YELEN+BVSxP+hd++Ir9CyAt2+
+	X0XR+4p8RToAvwus=
+X-Gm-Gg: AZFdTZfHFQ8WNls1NkeUFFVK2j2Ji5ifsN7Bx25G0T/AbUmKnSo1Bnto0P68OlWIunO
+	oj1En+GDCfKep81yIX1PNIdL84F8QoVofHYdW40JWwILLsUfnIL5mYcMoV97JjQZw0AMRAHV8yL
+	NDS2oLZINx6Opn+MlSHV2Lpx0fJ9WPt67ulZLCO2BweP1RjS1IN9QI/vQJzJUSGF/oSP9l4WAOR
+	/J6YfrzclB0rror7Q0enEuMDXClOvjDegIHC+FXNsihYJ3c4StsmEhq29BgYaIUfuP7QCJE+l+s
+	+RZXUvB0w+5fPqrqLvalk9jrYKOdPUMDliP1HPY/rd/KFgNDLdKnEX+3gbtCOWNvLbDAjGrxBoi
+	fatXIJLW3bsiRFF3WVg1H6IOnaCUfEwng6RG4LUFo+sw6WouT79yJCTUUK5rgSIPietEq3wOfDL
+	I4cIH56xMGKme/SE9cc6ktD0niYfH/y+1YufZjWnWk5eziy69zrRyN9cR1wmGJRjEGBFZZBCeKW
+	qOkcFKAXxRa4JmYR2FaZTNGnItNVmdOCbtNViiPx8OknA7+6t4y6CN6Of+yQm6xGO84PDJTKla0
+	E2DzqDt4HZopbHiuYjjSxgvKevLrHZnSxawkom1xYrpd9gj+z5dPCM1y8dKsY8rmg17O5RBKwwJ
+	/BbMkLlrJbHamL+dR+ulp7hvk0wPDxjX5q54OcXORG0mkdAhT1qJ7IG3+7gfhi9eYBje5WFVlnV
+	JMRfSO1uTYU88VENSll6g08GKWVzQP1Zwg3c2Yg4vTwdan6gxbRsDw+qMkQ92PVtUu3TS4R7Pqr
+	eWApudl+lU7edjHLvxNpKM=
+X-Received: by 2002:a05:690c:7443:b0:8b4:c545:7cd4 with SMTP id 00721157ae682-8b660df9862mr39279597b3.66.1796612966532;
+        Sun, 06 Dec 2026 19:09:26 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d59e7esm40363837b3.19.2026.12.06.19.09.28
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6603fedbcsm40285797b3.2.2026.12.06.19.09.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:09:29 -0800 (PST)
-Date: Sun, 06 Dec 2026 19:09:26 -0800
-Message-ID: <fc642c2ac7003ef4da583c859f4f43d182a3877d.1796415960.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 19:09:25 -0800 (PST)
+Date: Sun, 06 Dec 2026 19:09:23 -0800
+Message-ID: <b888236ca1176e84a5ad3557b0adb4f1833c7e00.1796415960.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
 References: <cover.1796415960.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 6/6] slub_kunit: Add a test for disabling
- KMALLOC_PARTITION_CACHES at boot
+Subject: [PATCH v4 4/6] slub_kunit: Add a test for selecting SLAB_BUCKETS at
+ boot
 To: Vlastimil Babka <vbabka@kernel.org>,
     Harry Yoo <harry@kernel.org>,
     Andrew Morton <akpm@linux-foundation.org>
@@ -116,108 +117,120 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Check that the kmalloc partitions are separate caches by default, and
-alias the normal kmalloc caches when they're turned off with
-slab_hardening=nopartition. The test is skipped on kernels built without
-CONFIG_KMALLOC_PARTITION_CACHES.
+Check that memdup_user() allocates from the memdup_user buckets when
+they're on, and from the regular kmalloc caches when they're off, as
+with slab_hardening=nobuckets.
 
-Make kmalloc_partition_enabled global and export it to KUnit so that
-the test can see it.
+Make slab_buckets_enabled global and export it to KUnit so that the
+test can see it.
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- lib/tests/slub_kunit.c | 45 ++++++++++++++++++++++++++++++++++++++++++
- mm/slab.h              |  1 +
- mm/slab_common.c       |  3 ++-
- 3 files changed, 48 insertions(+), 1 deletion(-)
+ lib/tests/slub_kunit.c | 37 +++++++++++++++++++++++++++++++++++++
+ mm/slab.h              |  2 ++
+ mm/slab_common.c       |  4 +++-
+ 3 files changed, 42 insertions(+), 1 deletion(-)
 
 diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
-index 30820e041d34..4409e727659a 100644
+index 40427f7edf4c..30820e041d34 100644
 --- a/lib/tests/slub_kunit.c
 +++ b/lib/tests/slub_kunit.c
-@@ -359,6 +359,50 @@ static void test_slab_buckets(struct kunit *test)
- 	kfree(p);
+@@ -9,6 +9,8 @@
+ #include <linux/delay.h>
+ #include <linux/perf_event.h>
+ #include <linux/kprobes.h>
++#include <linux/mman.h>
++#include <linux/string.h>
+ #include "../mm/slab.h"
+ 
+ static struct kunit_resource resource;
+@@ -324,6 +326,39 @@ static void test_krealloc_redzone_zeroing(struct kunit *test)
+ 	kmem_cache_destroy(s);
  }
  
-+/*
-+ * Each partition copy is a separate cache, unless the copies were disabled
-+ * with slab_hardening=nopartition: then they alias the KMALLOC_NORMAL caches.
-+ */
-+static void test_kmalloc_partition(struct kunit *test)
++static void test_slab_buckets(struct kunit *test)
 +{
-+	enum kmalloc_cache_type type;
-+	struct kmem_cache *s;
-+	unsigned int idx;
-+	bool found;
++	unsigned long user_addr;
++	const char *name;
 +	void *p;
 +
-+	if (!IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES))
-+		kunit_skip(test, "requires CONFIG_KMALLOC_PARTITION_CACHES");
++	if (!slab_buckets_enabled)
++		KUNIT_EXPECT_NULL(test, kmem_buckets_create("TestSlub_buckets",
++							    0, 0, INT_MAX, NULL));
 +
-+	for (type = KMALLOC_PARTITION_START + 1; type <= KMALLOC_PARTITION_END; type++) {
-+		for (idx = 0; idx < ARRAY_SIZE(kmalloc_caches[type]); idx++) {
-+			struct kmem_cache *normal = kmalloc_caches[KMALLOC_NORMAL][idx];
-+			struct kmem_cache *part = kmalloc_caches[type][idx];
++	if (!IS_ENABLED(CONFIG_MMU))
++		kunit_skip(test, "userspace allocation needs an MMU");
 +
-+			if (!kmalloc_partition_enabled) {
-+				KUNIT_EXPECT_PTR_EQ(test, part, normal);
-+			} else if (normal) {
-+				KUNIT_EXPECT_NOT_NULL(test, part);
-+				KUNIT_EXPECT_PTR_NE(test, part, normal);
-+			}
-+		}
-+	}
++	user_addr = kunit_vm_mmap(test, NULL, 0, PAGE_SIZE,
++				  PROT_READ | PROT_WRITE,
++				  MAP_ANONYMOUS | MAP_PRIVATE, 0);
++	KUNIT_ASSERT_NE_MSG(test, user_addr, 0, "Could not create userspace mm");
++	KUNIT_ASSERT_LT_MSG(test, user_addr, (unsigned long)TASK_SIZE,
++			    "Failed to allocate user memory");
 +
-+	p = kmalloc(64, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	s = virt_to_slab(p)->slab_cache;
-+	idx = kmalloc_index(64);
-+	if (!kmalloc_partition_enabled) {
-+		KUNIT_EXPECT_PTR_EQ(test, s, kmalloc_caches[KMALLOC_NORMAL][idx]);
-+	} else {
-+		found = false;
-+		for (type = KMALLOC_PARTITION_START; type <= KMALLOC_PARTITION_END; type++)
-+			found |= s == kmalloc_caches[type][idx];
-+		KUNIT_EXPECT_TRUE_MSG(test, found, "allocated from %s", s->name);
-+	}
++	p = memdup_user((void __user *)user_addr, 64);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, p);
++
++	name = virt_to_slab(p)->slab_cache->name;
++	if (slab_buckets_enabled)
++		KUNIT_EXPECT_TRUE_MSG(test, strstarts(name, "memdup_user-"),
++				      "allocated from %s", name);
++	else
++		KUNIT_EXPECT_TRUE_MSG(test, strstarts(name, "kmalloc-"),
++				      "allocated from %s", name);
 +	kfree(p);
 +}
 +
  #if defined(CONFIG_PERF_EVENTS) || (defined(CONFIG_KPROBES) && defined(CONFIG_SMP))
  #define NR_ITERATIONS 1000
  #define NR_OBJECTS 1000
-@@ -553,6 +597,7 @@ static struct kunit_case test_cases[] = {
+@@ -517,6 +552,7 @@ static struct kunit_case test_cases[] = {
+ 	KUNIT_CASE(test_kfree_rcu_wq_destroy),
  	KUNIT_CASE(test_leak_destroy),
  	KUNIT_CASE(test_krealloc_redzone_zeroing),
- 	KUNIT_CASE(test_slab_buckets),
-+	KUNIT_CASE(test_kmalloc_partition),
++	KUNIT_CASE(test_slab_buckets),
  #ifdef CONFIG_PERF_EVENTS
  	KUNIT_CASE_SLOW(test_kmalloc_nolock_and_friends_perf),
  #endif
+@@ -533,5 +569,6 @@ static struct kunit_suite test_suite = {
+ };
+ kunit_test_suite(test_suite);
+ 
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
+ MODULE_DESCRIPTION("Kunit tests for slub allocator");
+ MODULE_LICENSE("GPL");
 diff --git a/mm/slab.h b/mm/slab.h
-index 9fbbd6ea5755..179a82d52f8c 100644
+index 47a6cc8b22ff..9fbbd6ea5755 100644
 --- a/mm/slab.h
 +++ b/mm/slab.h
-@@ -401,6 +401,7 @@ extern struct list_head slab_caches;
+@@ -400,6 +400,8 @@ extern struct list_head slab_caches;
+ /* The slab cache that manages slab cache information */
  extern struct kmem_cache *kmem_cache;
  
- extern bool slab_buckets_enabled;
-+extern bool kmalloc_partition_enabled;
- 
++extern bool slab_buckets_enabled;
++
  /* A table of kmalloc cache names and sizes */
  extern const struct kmalloc_info_struct {
+ 	const char *name[NR_KMALLOC_TYPES];
 diff --git a/mm/slab_common.c b/mm/slab_common.c
-index ddae8721ba4c..bd966d8afcc6 100644
+index 3659ad7f3f7d..9fadd8e723ac 100644
 --- a/mm/slab_common.c
 +++ b/mm/slab_common.c
-@@ -422,8 +422,9 @@ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
- bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
- EXPORT_SYMBOL_IF_KUNIT(slab_buckets_enabled);
+@@ -29,6 +29,7 @@
+ #include <linux/memcontrol.h>
+ #include <linux/stackdepot.h>
+ #include <trace/events/rcu.h>
++#include <kunit/visibility.h>
  
--static bool kmalloc_partition_enabled __ro_after_init =
-+bool kmalloc_partition_enabled __ro_after_init =
- 	IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
-+EXPORT_SYMBOL_IF_KUNIT(kmalloc_partition_enabled);
+ #include "../kernel/rcu/rcu.h"
+ #include "internal.h"
+@@ -418,7 +419,8 @@ EXPORT_SYMBOL(__kmem_cache_create_args);
+ 
+ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
+ 
+-static bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
++bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
++EXPORT_SYMBOL_IF_KUNIT(slab_buckets_enabled);
  
  static void __init slab_hardening_set_all(bool on)
  {
