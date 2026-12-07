@@ -1,61 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613130;
-	b=L6e3DsX1ZmTNIQexH7MxG38wAu4CAlipjaAM6FDXFQ7t0iGguTBkWY19qlxc8pl9R5yN
-	 HVu19kdXuIMaH17N5n9VN6c5H6w0vr6y2SfOcY9UzdpPm2E92Pe/FarjAPPCmCOPvykqx
-	 WK4l0N4hObaxulllu7Y5uh5VtR2Mzwr8vUUM61v42JVxqCS2NM2DVbxsH7767UFeMgD5x
-	 hemaKYETgvONgFM/+iCnr9GaDM79+K9+ffmvQMfYyzCd5a4vcNU4cXGCektgZptKVBeN2
-	 YFDspDZihBGsJPN/Gb9jS45zHTBU2wWVogE9wm92veouTGF+D25okCxuZZz27ZeXTVA==
+	t=1796613214;
+	b=4OztdYR2VXPwEeq3MB34JOqpx+77aKCg8L8wkQPyUTi+fCVEbpaAM5z0gqg+E1Y4pXmp
+	 548Y2+5eBu6Y+96nrtWTRgeQF1W26r88Xki57hBaBu2Hg7ZVQoq37H1UVZduFSxZuziUx
+	 YXNQ7zE3vr74BNJvplqNEDIrKKqyqhs9V8DJEqmki/4sDoGxHgDFCNq7xEWauW838W70m
+	 GvoxPOK7vCZn2YBxEdSkGaAbxuXq7lbL07YANw2J+esNjUGMnGPe0d8Sv8uZaTVSQ/c2y
+	 kakFvtkDofKzvL4mhLQwN66psjQTpwbmHGin9tnU3yFguDiMnK6vGNzldrfC/SeKqFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613130;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+XKUSyaLtpFbsGFo7xIPV9+dqNSmcwRssyGy3WxuhFQ=;
-	b=wM/wgCYEkTlUtjvx+kGyTmp5R9c0wXN0125qoYY9FTjBIdvm7jRejeBfviJO1THSlXa3
-	 FVyuC/wzYbVEWWH1FG+/kKU4AhoZF06ANZ7jY9QNemUHDD8FlFRQAdTwH6Nnr6grnxELP
-	 33RqiJ7B0smcxONevqs6rdB1+byrQIL/mhkAWEiNYSHHSZke1+fjjbVFGJu1794ICoyNG
-	 ZiVqziHo7Q5h7VFEIOTMxGJwBRhHWbNueHf6+6nPOCGXk5xzkaWKp1CVbzj5qSm4OVzLG
-	 kSzEP9u9AuYmpnpxaleqdW9PW07/1iveYpCdnJqnf75f42bhVaRGtQudfqhxrmSFWWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613214;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=WzM3DZwF24ObhlSLfemuaZp5gjcz6zJR2vYdAow4DSY=;
+	b=W+HT5bHbMVYytLiFi6qexNG5kHcRd2biaCaW7mH3t+SGq4irsWcBA5NOGxruhgiBxzUx
+	 c/InzZ873sSkbu3MIJ4J9+oxH5c8cLZl4tLEKgr7MG01pQLspVAuEoFrhSXZLbjBnxHsO
+	 6Eyv5Zi65OuQjxDo+gj2Vwy37aWE7hAPcKLOs5d2CnwzvGNw0AHmegiboy96foHd3T7S+
+	 lW022/N7xoZRMVIjREvLPkQgQYpyldLIAG5FVOQNHJoWaB7cyis2xvpaVxZOoGgg7O/zG
+	 43ApQJl1x62NpcTD2I66gZ3QgMjBIYzeMb5rfee0brD/TX+8U4Gb4+lkusrUuaPMVyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTAutibR;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0bn3gz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A0221606A31F;
-	Mon,  7 Dec 2026 03:12:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7B1606A31F;
+	Mon,  7 Dec 2026 03:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTAutibR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A91FF1F00936;
-	Mon,  7 Dec 2026 03:12:09 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si0bn3gz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4621F0093B;
+	Mon,  7 Dec 2026 03:13:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613130;
-	bh=+XKUSyaLtpFbsGFo7xIPV9+dqNSmcwRssyGy3WxuhFQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZTAutibRbRYW+xGajvpO/wzJvkWsgwmhiqFKb64geqbBU5+Ya9U1GBcpOTDsGobCf
-	 pDJ2gLZaaHdI7dSgh2BPet8HGN/++VFNAvdcOszhQwZ2/AJLhffoVwd/sEoxGCnVUA
-	 Z2B/v81szxzWbjDQng23e4fm+ifx5UyJVJF6FKH/sARP5tgGbT5XmGCmRAi/O7RXdM
-	 SAw7aFUjLSMXYO2Dy111cnPuaSDMd+igF/0jh0xvlLoCaEmgo0MqeFSWjmmkLevnDS
-	 gOxAD45Lnk7va54o4BtQ56+/68MUlP5OcaEp5EVIoUiebLvaAxr9yhQUnWvrkyipax
-	 zOslw/NZiT/jg==
-Date: Mon, 7 Dec 2026 05:12:06 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Andrew Halaney <andrew@amutable.com>,
-	Jeremy Bingham <jbingham@gmail.com>,
-	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
-	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 40/90] pidfd: add PIDFD_EMPTY
-Message-ID: <axYkBr5_8Zuuj2qe@kernel.org>
-References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
- <20261105-b4-cells-v3-40-bc9095937a84@toxicpanda.com>
- <axYge9SX8wyIr1Bn@kernel.org>
- <axYhibfnX8BV-0ZR@kernel.org>
+	s=k20260515; t=1796613214;
+	bh=WzM3DZwF24ObhlSLfemuaZp5gjcz6zJR2vYdAow4DSY=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Si0bn3gz/26Yq0+EH57tpp4C2iMO03uUKxTRfbwkMkuBqON8c83+EBq6lk0wOVEpO
+	 7qdyXmh5Mw9FSoH7v6H6664lPsFNsE0OXn4CgGYm1c1QfnMXo8wuRHMptSIHtghPzE
+	 AofcvpvPiW9v8jUk0+kDyVVeSlxl+g9HJI9cD6BOL15cInWGs1tDggdFz7BdH8MmHG
+	 n0bw96ZY8XRzkB/8cBRxP4KQtFIWQ91c21HP+lCUwKPOXL2cAZn5fFMfEjV2iyOstP
+	 sQSqQ3cBPdBupdWrUJ4syI166HVK7ux6XPerBE+DuaPVhDkGIg35iLDQY7iXxiQ5jp
+	 hktsmRR9pun9w==
+Content-Type: multipart/mixed; boundary="===============5002509378178249333=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,130 +49,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axYhibfnX8BV-0ZR@kernel.org>
+Message-Id: <a0e4739a2f8419f78aee9bf4ebe5f4c631bc5d47fb7c926f29e0af752153d8b8@mail.kernel.org>
+In-Reply-To: <20261207023553.4591-4-cuiyunhui@bytedance.com>
+References: <20261207023553.4591-4-cuiyunhui@bytedance.com>
+Subject: Re: [PATCH v13 03/10] riscv: add common helpers for preemptible this_cpu operations
+From: bot+bpf-ci@kernel.org
+To: cuiyunhui@bytedance.com,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,dennis@kernel.org,tj@kernel.org,cl@gentwo.org,oleg@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,bjorn@kernel.org,pulehui@huawei.com,puranjay@kernel.org,broonie@kernel.org,cuiyunhui@bytedance.com,dave@stgolabs.net,david.laight.linux@gmail.com,jszhang@kernel.org,tglx@kernel.org,conor.dooley@microchip.com,thuth@redhat.com,ajones@ventanamicro.com,ben.dooks@codethink.co.uk,rkrcmar@ventanamicro.com,samuel.holland@sifive.com,zong.li@sifive.com,debug@rivosinc.com,seanwascoding@gmail.com,andybnac@gmail.com,menglong8.dong@gmail.com,cyrilbur@tenstorrent.com,wangruikang@iscas.ac.cn,atishp@rivosinc.com,apatel@ventanamicro.com,arnd@arndb.de,nathan@kernel.org,nick.desaulniers+lkml@gmail.com,morbo@google.com,justinstitt@google.c
+ om,qingfang.deng@siflower.com.cn,linux-riscv@lists.infradead.org,linux-kernel@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,linux-arch@vger.kernel.org,llvm@lists.linux.dev
+Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 03:13:29 +0000 (UTC)
 
-On Mon, Dec 07, 2026 at 05:01:33AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 04:57:04AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Nov 05, 2026 at 03:02:32PM +0000, Josef Bacik wrote:
-> > > Do for tasks what fsopen() did for mounts. pidfd_open() with PIDFD_EMPTY
-> > > returns a pidfd that has no task yet. The caller then describes the task
-> > > and starts it.
-> > > 
-> > > It is an ordinary pidfd, for a struct pid that has no task and no numbers.
-> > > Everything that takes a pidfd already handles a pidfd without a task: it
-> > > returns ESRCH, or ECHILD in the case of waitid(). Once the task exists it
-> > > is still the same pidfd on the same inode, and pidfd_open() on the pid of
-> > > the task finds that inode.
-> > > 
-> > > pidfs itself needs changes, because it takes a missing task to mean that
-> > > the task has exited. Teach it the difference between "no task yet" and "no
-> > > task any more" in three places:
-> > > 
-> > >   - poll() must not report an exit.
-> > >   - PIDFD_GET_INFO has no exit status to report.
-> > >   - fdinfo shows "Pid: 0" instead of -1.
-> > > 
-> > > The namespace ioctls already return ESRCH, and a struct pid without
-> > > numbers cannot be found by file handle.
-> > > 
-> > > Nothing is reserved ahead of time. The struct pid gets its numbers when
-> > > the task is created. So the task that is started first becomes the init of
-> > > its pid namespace, an empty pidfd that is closed leaves nothing behind,
-> > > and one that is never started does not keep zap_pid_ns_processes()
-> > > waiting.
-> > > 
-> > > The size of a struct pid depends on the level of its pid namespace, so the
-> > > namespace must be known when the pidfd is created. With PIDFD_EMPTY the
-> > > first argument of pidfd_open() is therefore a cellfd instead of a pid.
-> > > Such a task would be useful outside of a cell as well. That is not
-> > > implemented, and -EBADF in place of the cellfd is reserved for it.
-> > > 
-> > > The configuration is attached to the file. So only the file that
-> > > pidfd_open() returned can be used to configure the task, no matter who
-> > > else can open a pidfd for it.
-> > > 
-> > > Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-> > 
-> > Since the argument is that this ought to be better launch path than
-> > clone3(), I tested the theory, and with some tweaking got a working PoC
-> > with patches from this patch up until this patch. I'm for the best
-> > sauce. mainly.
-> > 
-> > It's also worth of mentioning that up to this patch every patch is
-> > somewhat clean and only fraction of total patch set LOC has been
-> > accumulated. Since this at the half-way, just by experience something is
-> > probably going "more right" up until this patch and "more wrong" after
-> > this. Looking into what accumulates complexity would be worth looking
-> > into (side-note).
-> > 
-> > Also doing LSM hooks would make sense because thinking those through
-> > might reveal some unneeded complexity. They are a good test case
-> > for that. Generally we don't know "what this is" because there is
-> > "too much" so heavy hammering is better IMHO than fixing issues
-> > nitpicked ATM. I mean that way we can also see the good parts
-> > better.
-> > 
-> > So here's how I understand this.
-> > 
-> > PIDNS_EMPTY is only a namespace primitive. An empty PID namespace fd
-> > plus setns() and fork could replace CLONE_INTO_RUNFD for PID placement
-> > alone, but it still needs a process-creation call and doesn’t put the
-> > child into the rest of the run or give it the prepared root.
-> > 
-> > I.e. however you turn this around you either need clone3() patching, or
-> > completely new type of objects.
-> > 
-> > What runfd() is as an abstraction is really a managed clone3()
-> > abstraction with allow-list shared namespaces with the hst i.e., it does
-> > not try to do much more than wrap that execution life-cycle. That's
-> > exactly its scope.
-> > 
-> > My current believe is that this from "container to run" shift of the
-> > perspective is also the right pick, and yeah, SGX affects a lot
-> > what has drive to that design (like pre- and post-ENCLS[EINIT]).
-> > 
-> > What I don't know is that the right sauce, and even am I right at
-> > all in the end of the day. Presuming I have some right angle, I'm
-> > trying to understand at least:
-> > 
-> > 1. Would there be hypothetical combination of e.g. runfd() and
-> >    PIDNS_EMPTY combination that would make sense? It's an
-> >    interesting feature but not ATM piece in my puzzle.
-> >    This bothers me.
-> > 2. I'm not sure if it is the case already but I think it would
-> >    make sense to reorganize series so that anything generically
-> >    applicable is at the bottom and anything main beef specific
-> >    at the top.
-> > 
-> > I mean even in my current series I've done only 50% of the all work,
-> > and this is probably a long walk exercise, so I at least don't mind
-> > where the pieces come from as long as they are right pieces.
-> > 
-> > I'm happy to review this series in next iterations so that the
-> > actual problem gets solved. I don't mind if I have my own ongoing.
-> > For the next iteration in runfd(), I'll include extensive data sheet
-> > type documentation of assumptions, states and stuff like that
-> > when it comes to clone3() and other syscalls, which might be
-> > some reflection point also for this series.
-> 
-> It is good to mention that NS_SET_IDMAP ioctl is completely
-> runfd-independent part of the series I have.
+--===============5002509378178249333==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-E.g., perhaps the right solution is to have something more
-"atom" like runfd() for doing sufficiently good job with
-legacy software using namespaces.
+> riscv: add common helpers for preemptible this_cpu operations
 
-And complement that with something like Cells using something
-like runfd() as part of the overall solution providing
-extended capabilities for non-legacy software.
+TL;DR: Not a bug, but the '.option arch, +a' wrapper in the new riscv percpu
+AMO helpers may be unnecessary; only the Zabha callers might need an option
+string.
 
-And perhaps this where my clone3()-only and PIDNS_EMPTY meet
-up... Something like this rolls in my head but don't have any
-clear thoughts for the time being.
+> diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
+> --- a/arch/riscv/include/asm/percpu.h
+> +++ b/arch/riscv/include/asm/percpu.h
 
-I don't know at this point.
+[ ... ]
 
-Br, Jarkko
+> +#ifdef CONFIG_AS_HAS_OPTION_ARCH
+> +#define __PCPU_AMO_OPTION(isa)					\
+> +	".option arch, +" isa "\n"
+> +#else
+> +#define __PCPU_AMO_OPTION(isa)
+> +#endif
+
+[ ... ]
+
+> +#define __PERCPU_AMO_OP_CASE(name, sz, sfx, op)				\
+> +static __always_inline unsigned long					\
+> +__percpu_##name##_case_##sz(void __percpu *pcp, unsigned long val)	\
+> +{									\
+> +	u##sz tmp;							\
+> +									\
+> +	__PERCPU_AMO("amo" #name #sfx, "a", tmp, pcp, (u##sz)val);	\
+
+This isn't a bug, but is the '.option arch, +a' wrapper needed here, along
+with the CONFIG_AS_HAS_OPTION_ARCH #else branch that exists to support it?
+
+arch/riscv/Makefile always builds with -march=rv32ima or rv64ima, so '+a'
+does not change anything for these native width AMOs.
+
+The Zabha users are already under IS_ENABLED(CONFIG_RISCV_ISA_ZABHA),
+which depends on TOOLCHAIN_HAS_ZABHA and so on AS_HAS_OPTION_ARCH.
+Neighbouring code in cmpxchg.h emits a plain amoswap in __arch_xchg() and
+writes '.option arch, +zabha' inline in __arch_xchg_masked().
+
+Could __PERCPU_AMO take an optional option string so that only the Zabha
+callers emit '.option arch, +zabha'?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47737943077
+--===============5002509378178249333==--
