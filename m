@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796610305;
-	b=1f3M9BwRorwhcMPoqPNuSbxoQfjDl5rsnOAWClgAC2pw+pF2eQoRJMI+9Yl2P18H+5KQ
-	 TtMQ/YdxSd5SghVgqLokSKwbLuXbjEFMLTnUps5TfLBGKdDAxhbsPLt5BaYOoZHeEUkgt
-	 p5kz1bGcaDA5/1T05fOOz0PBAdfN0MvsHzrGgcE0aVo4LQJ0t1nulIhgzqzoEDp0FY2oJ
-	 rTxxAkj/38Fa8+XII1hSngd/hRWnmOJSO8ELMw9ZMPsEqo+qcgyFh0NtAc4Ye8M9kt98G
-	 zwTCE0N8zGzMTJ9LpYn1djA1O9qViWjsW3lR407tT3x+deV0dl1yuahdJ8q4k9lMNvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610305;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8XBv2Me3Ob01RLkWzeoi2A+LLr1PZiAYxT/oPsdBzzA=;
-	b=sbuk1Do0VvHXa3GS7l4oyk2MvhsZRXuAdyURVKLC0xiPmmIwHjZkZFkf+HnY/k8dwqNg
-	 nmw9groDUumkFTDWoimO+ce33RVWXmCZ7pR/nyYSywkj+OMOTwAo6AyphnsfYW+0e/0EO
-	 cMKmz9YDe/lEWCBPBV8ht5DV8zMb263CIDnfygLhTGXfZOCMdoSvs9W9IHZ/TmhDV0gA+
-	 7yiDIaY6jDMd61jxW1YlYzW8/AuXEl9wynWDmRxhNkiRAYV9ckebuQLNEQIJ9MYCgk0lq
-	 ZtKRQsvGrvJIaMxk6/HigPbHb+1z+1DRwPUSf/CoJeHpbeWdeXKWWQtvzjNwHttKOqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyTHjLci;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796610338;
+	b=opslqpvU4LFIo7rMSLnF31CUbE63GH/YcEL7GtScLONrwGtXQbRegi+wyrKh8uzJnPWq
+	 XtJZtzzssBK+Dvh9E8sgg0BS5JGkDGw5gwfqfUImUDJp2RrAM6F/MjNNxL6iO7ahX9U6e
+	 PUeXe2AcLP3c/jWCE8gSAoSvEctZuU/1VF60CH95zVAso03jstE9UiYETCZPrU4ip4k+M
+	 lweeyBawgPOB0yWfcmJ+/15rQvXxfh8eBSFqw/LVaijPLypiWGKfkqkCSU+nfIZUidge4
+	 AdjQJj2dj43+t6xW52b35y7gPQcd6QRkeSW3CKG7F0li53SG2cFh/69VdtGuvldrlyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610338;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zGuthPSkuERmJEdlrZc9oDka73SNBxXV96HIFIrvxz8=;
+	b=H8arfEIdX3XqQmEJAP3vDnNIN/CvEb7ZGEs5JjQDrGjGhaxcrXXAYxTeWtjesNB/tOio
+	 13rU7cJCDLxirQ55JJHplcpZ61+SNn5xUZVIi9ffRq9ydvbp0UWzCFtS2W74CVa4OuOwa
+	 8bgKxLHwQzUqXM53eenb2ZlcD6VZqIIwnYXqcKoJoteSEjNFDUDChdopnlP+40EEKSBU/
+	 2O8S28JyzjkTDaxXGKMH8tnTkT66R4IZB/YE0sFcW6P1Y15mQ4pNxomcPnPW+2PAXtG/r
+	 2JWpJMqSNMM6dVN0nnrl1Qmm/C/zI2UVp7rRmg4fUqscc5q0M0boim0+lOs7IoN9lXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XhZp6IG4;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06809606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06809606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AB2606A321
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:25:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76AB2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RyTHjLci
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39f4c0791so16966e87.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 18:25:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796610303; cv=none;
-        d=google.com; s=arc-20260327;
-        b=F/s1wmsxPKETTU0M6xvTcon/7eanDnOrYp0hqwHvGTghbLlkx2spz3kFU8cdzzSZMJ
-         MpS4reROSVc9VxcJvMkUQMdru5sMwgUxZcZSe02iZ8dPcyAIKWy5oORkBpBZdSWYiZu1
-         nn9eRnbGFCm5I0sJylnO0gwkCVeQXfoLqcHRCAjKZewjHlcIusdlvg9YGdW3mY6GfBEl
-         IE2gcuLmIrDyJQuywdFUMvwQw0IKq+LCgWkys1qJ9KFhikgYm1GPjbmRywgHvy7gS3iJ
-         4BPY4TmUFj5KiUmmCY7FifxOFSJpupeQOqWyGYjxXI7U9NRM7HwAvBSaljZvNQ5mMYTs
-         1XAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8XBv2Me3Ob01RLkWzeoi2A+LLr1PZiAYxT/oPsdBzzA=;
-        fh=+wuMkNiwYgk7hvmcNfLXLh5aWGYiHJcYfOWVufgE8rk=;
-        b=OOE9hnUWILLg/jTTL9dQ9Xz0X4RSXAGGz2+ElNd9Y605MUHLQ7kQ6Lqcua/S/nAXiE
-         oRLRFm/bbB+xVTfTxbXq7TalddGiyKdIA2MnJfmJklgES0rANdzynGFaP17zpdOlw0mX
-         Nz73B9yQ5p16zGypJFoj9gcY2mv4pycTC4CVwf0GUoQSMM4n+JDCBUMbPh1pB3sXMv8s
-         Gs0F41ENPyYcUzNBjg39rUj+Z4C9ZIjCpRlBgOTK+otBlgGfEwHB+wsrnrG5+sNKeDWm
-         6ICVyScRIYqLuwZnk3A29ZTT9HyQC4YygYvjBwx1x6wu9X0/KJYuhKUFB1kSSfe7Aj8X
-         ZzuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796610303; x=1797215103; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8XBv2Me3Ob01RLkWzeoi2A+LLr1PZiAYxT/oPsdBzzA=;
-        b=RyTHjLciXbun3rlN0+d7vtROxWN6XOuqVbRUNIZScI0EiAGkFl+ht9QzqEONRw2GYj
-         f2KyT8KpsuXnDJ1nIJTxdMS6nyXvx+fz7b1Oi+riHLJNAtRUBKUqjlfNRtU8Q7b5EyF7
-         7OFqmGbh5IjODzSVuQyUyKQjNfRYZQVuSOB8+ypPS9ehHDyOhPLoCbKtcwfPqrBySWJk
-         d9zkh3L57fEYqYrCOYyUE1mFub3jbQWBozDkgTJT0qLGB2rwH0kjD1siKhjv1Yg75J+h
-         NobXOYY1XMWgwjpcziDKxwI4OZR+7MEWqKRkUEziGO4TbChK7qFv3UMsGLEmfyLdj4Ar
-         NW6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796610303; x=1797215103;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8XBv2Me3Ob01RLkWzeoi2A+LLr1PZiAYxT/oPsdBzzA=;
-        b=UwRQQNJFLUeeZIpQI7P7kVuXnoB69t4XLCZjfWQxXZpScCH/HfwvfKxvOlQPYhYy7t
-         TNmTPxBF1NnrQFJMSEyIUoX4qWV9HKvh/VlBeNK1OVuN0Fl9DaeGwNvMbszsY4wKTrAV
-         txqQSBsmEHI8m+AbGfxQORrdMtUhXskihZypitJS7Gad7HSrn4d+J4jBVM1T6fYI9LPo
-         DujrFYXTAqFrq/i8XBFtAsBJV0rZmUvn9kqBlzEcphfrk14S5vn3wwXPccBdGGUFKNWo
-         jgS1ZldqwAgnMhPdRropyNe/3+r0OIS9BBj74LAMitkATEItbeoFjT4HkXq7y/U8hmE9
-         IcLw==
-X-Forwarded-Encrypted: i=1; AL+hErFMlqLXujUdyElWzb144Obd6SJapppYhGKGF18335fiq8K6j27tD1ydAefHXog4v0ZCZXgotDNIHgQSayo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECU2T9P5t2smzYwwRm2x3P8mCwK52t6OnIFEQbNEMW0AVM7zzW
-	CBxnKa0KE2UtXsRSAJP7ChzH5pk+byB1JirWrNfhBEN74ZE/3IZkUE18uXpuRNYSGxBSetpmQbg
-	9aCi6Rhd3AqGcmEQG7529VEGaenGZ5QQ=
-X-Gm-Gg: AZFdTZeh2nDsRwbZp2BbnUnlcHXDS4OGw+4VhSDiIRMGX/isrTihLjShS8cmNYR+LxY
-	Sy74fKWFJr1ILLreL2KWkmnGwWB2KXcDLnc9cRhslzNdSIjYe4/NYTPaxjGB+jlxb/gRNLoIV6s
-	FCEEwDajiFxIW3e6jSxpkY5SBCn0MbymDxrTg+kPL+jfMsQ1GsdXJ5m+vniG1rBkWw+qECYPUzL
-	VgXWfiy+J8G9QOe7/BxLXLSaqFRHnDipplg5OAp9hIBRP3eon1BXdWXYD6CeDxsoQvM5mL8WC5Z
-	XLUdeWbpCPyW+oD942thDkf3hILnBcWvTOQvSUYUiiqMKhzPrxR/VMzmfWOSI0uKsD4fxxAGWri
-	UAdXJQrEqzg4kdBMyvOvey86Qsd04xQc8b2G3sg==
-X-Received: by 2002:a05:651c:145:b0:3a7:7ce9:7530 with SMTP id
- 38308e7fff4ca-3b00de5d340mr12125041fa.2.1796610302876; Sun, 06 Dec 2026
- 18:25:02 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XhZp6IG4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796610327; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=zGuthPSkuERmJEdlrZc9oDka73SNBxXV96HIFIrvxz8=;
+	b=XhZp6IG4eEpvApC8zbepYq6TX1Bm/nCSTLO+oXM/m47pb6nIkB/eslPPXvUw+p8OiHwxBHI1d4lX0qhLxcp7pdn5G0cKRT3Vd7aDYy2M8RjopFFHQB1xgRCs+9jjR/EJWySq85UfuHesYqEN661QmjAD4Mk2EhKhJAmtnTYtiQw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R551e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGMw5zA_1796610325;
+Received: from 30.221.146.93(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGMw5zA_1796610325 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 10:25:26 +0800
+Message-ID: <68b95ae9-0191-414a-a9d2-f118088cec55@linux.alibaba.com>
+Date: Mon, 7 Dec 2026 10:25:25 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,40 +53,198 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205033951.1811578-2-hanchuanhua802@gmail.com> <15fcad9eccb0b9759966c06ed0fa86761ee12394343897f5a94122355dbfaf90@mail.kernel.org>
-In-Reply-To: <15fcad9eccb0b9759966c06ed0fa86761ee12394343897f5a94122355dbfaf90@mail.kernel.org>
-From: chuanhua han <hanchuanhua802@gmail.com>
-Date: Mon, 7 Dec 2026 10:24:51 +0800
-X-Gm-Features: Aa3M54rY0eeVamLDrDhzJSkT2-G272bgMIn_pz_rjl1Q7C7r46oEFCg2pDcWIss
-Message-ID: <CAD0eUrbvZ-kGxKtYJ=X8JWbje=SPHnj0FB+y5uSuCReDPtrvYA@mail.gmail.com>
-Subject: Re: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
-To: bot+bpf-ci@kernel.org
-Cc: surenb@google.com, ljs@kernel.org, liam@infradead.org, 
-	akpm@linux-foundation.org, yonghong.song@linux.dev, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	hanchuanhua@xiaomi.com, vbabka@kernel.org, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, david@kernel.org, jannh@google.com, martin.lau@linux.dev, 
-	song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, baohua@kernel.org, linux-mm@kvack.org, 
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, martin.lau@kernel.org, 
-	mason@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: cluster: Dynamically allocate mlog_kset
+To: Ian Rogers <irogers@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>,
+ Joel Becker <jlbec@evilplan.org>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261206172151.3909847-1-irogers@google.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261206172151.3909847-1-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026 at 12:15=E2=80=AFPM <bot+bpf-ci@kernel.org> wrote:
-> Should the cover letter or changelog state that the series depends on
-> 44926897b6c2, or should the series wait until that commit is in the targe=
-t
-> tree?
-The series depends on commit 44926897b6c2 ("mm/vma: drop mm
-asynchronously in vma_start_read()"), as the cover letter says. That
-commit is in mm-hotfixes-unstable, but not yet in mm-unstable or
-bpf-next, so the tree tested here does not have it.
 
-Without that commit, try_lock_next_vma() would run __mmdrop() inside
-the caller's RCU read side critical section, so it must not go in
-before it.
 
---
-Thanks,
-Chuanhua
+On 12/7/26 1:21 AM, Ian Rogers wrote:
+> mlog_kset is a static struct kset in tristate module ocfs2_nodemanager
+> whose mlog_ktype lacked a .release callback. When unloading the module
+> with CONFIG_DEBUG_KOBJECT_RELEASE=y, kobject_delayed_cleanup() can run
+> after the module text and static storage have been unmapped. Even with
+> a module-resident release callback waiting on a completion,
+> free_module() only calls synchronize_rcu() and does not wait for a
+> preempted kworker to finish returning from module text.
+> 
+> Allocate mlog_kset dynamically with kset_create_and_add() and attach
+> mlog_default_groups via sysfs_create_groups() using kobj_attribute
+> (matching o2cb_kset in fs/ocfs2/cluster/sys.c), so final release runs
+> in built-in lib/kobject.c code.
+> 
+> Fixes: 52fd3d6fea44 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+
+> ---
+> Context:
+>   Following the Linux Plumbers Conference discussion [1], the __must_init
+>   attribute (wrapping Clang's require_explicit_initialization) was queued
+>   in driver-core-next for v7.5-rc1 via commit b8a53320a885 ("Compiler
+>   Attributes: Add __must_init macro"), and commit 45eeed1f8094 ("kobject:
+>   Require explicit initialization of struct kobj_type::release") annotated
+>   struct kobj_type::release and marked remaining sites with broken kobject
+>   lifetime using FIXME comments. This patch resolves one of those FIXME
+>   sites.
+> 
+>   [1] https://lpc.events/event/20/contributions/2392/
+> 
+> Notes:
+>   Based on driver-core-next (commit 45eeed1f8094, queued for v7.5-rc1).
+>   If this looks good, please let us know whether you prefer to Ack it for
+>   driver-core-next ahead of v7.5-rc1 or pick it up via the subsystem tree
+>   after v7.5-rc1.
+> 
+
+Since it depends on commit b8a53320a885 and 45eeed1f8094 in linux-next, so
+I'd prefer you pick it together in driver-core-next.
+
+Hi Andrew, what's your opinion?
+
+Joseph
+
+>   An AI coding assistant helped audit teardown/error paths and locking,
+>   verify Fixes commits, and draft the changelog. Build-tested with
+>   LLVM=1 (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
+>   not runtime-tested on hardware.
+> 
+>  fs/ocfs2/cluster/masklog.c | 85 ++++++++++++++++----------------------
+>  1 file changed, 36 insertions(+), 49 deletions(-)
+> 
+> diff --git a/fs/ocfs2/cluster/masklog.c b/fs/ocfs2/cluster/masklog.c
+> index 5a30f73d8d67..bd8ce86ebdc5 100644
+> --- a/fs/ocfs2/cluster/masklog.c
+> +++ b/fs/ocfs2/cluster/masklog.c
+> @@ -83,18 +83,31 @@ void __mlog_printk(const u64 *mask, const char *func, int line,
+>  EXPORT_SYMBOL_GPL(__mlog_printk);
+>  
+>  struct mlog_attribute {
+> -	struct attribute attr;
+> +	struct kobj_attribute attr;
+>  	u64 mask;
+>  };
+>  
+>  #define to_mlog_attr(_attr) container_of(_attr, struct mlog_attribute, attr)
+>  
+> -#define define_mask(_name) {			\
+> -	.attr = {				\
+> -		.name = #_name,			\
+> -		.mode = S_IRUGO | S_IWUSR,	\
+> -	},					\
+> -	.mask = ML_##_name,			\
+> +static ssize_t mlog_show(struct kobject *obj, struct kobj_attribute *attr,
+> +			 char *buf)
+> +{
+> +	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
+> +
+> +	return mlog_mask_show(mlog_attr->mask, buf);
+> +}
+> +
+> +static ssize_t mlog_store(struct kobject *obj, struct kobj_attribute *attr,
+> +			  const char *buf, size_t count)
+> +{
+> +	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
+> +
+> +	return mlog_mask_store(mlog_attr->mask, buf, count);
+> +}
+> +
+> +#define define_mask(_name) {					\
+> +	.attr = __ATTR(_name, 0644, mlog_show, mlog_store),	\
+> +	.mask = ML_##_name,					\
+>  }
+>  
+>  static struct mlog_attribute mlog_attrs[MLOG_MAX_BITS] = {
+> @@ -123,59 +136,33 @@ static struct mlog_attribute mlog_attrs[MLOG_MAX_BITS] = {
+>  static struct attribute *mlog_default_attrs[MLOG_MAX_BITS] = {NULL, };
+>  ATTRIBUTE_GROUPS(mlog_default);
+>  
+> -static ssize_t mlog_show(struct kobject *obj, struct attribute *attr,
+> -			 char *buf)
+> -{
+> -	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
+> -
+> -	return mlog_mask_show(mlog_attr->mask, buf);
+> -}
+> -
+> -static ssize_t mlog_store(struct kobject *obj, struct attribute *attr,
+> -			  const char *buf, size_t count)
+> -{
+> -	struct mlog_attribute *mlog_attr = to_mlog_attr(attr);
+> -
+> -	return mlog_mask_store(mlog_attr->mask, buf, count);
+> -}
+> -
+> -static const struct sysfs_ops mlog_attr_ops = {
+> -	.show  = mlog_show,
+> -	.store = mlog_store,
+> -};
+> -
+> -static struct kobj_type mlog_ktype = {
+> -	.default_groups = mlog_default_groups,
+> -	.sysfs_ops      = &mlog_attr_ops,
+> -	/*
+> -	 * FIXME: Broken kobject lifetime (needs follow-up fix): mlog_kset is
+> -	 * a static struct kset in tristate module ocfs2_nodemanager, and
+> -	 * mlog_sys_shutdown() calls kset_unregister(); unloading the module
+> -	 * unmaps the static storage without waiting for final kobject cleanup.
+> -	 */
+> -	.release        = NULL,
+> -};
+> -
+> -static struct kset mlog_kset = {
+> -	.kobj   = {.ktype = &mlog_ktype},
+> -};
+> +static struct kset *mlog_kset;
+>  
+>  int mlog_sys_init(struct kset *o2cb_kset)
+>  {
+>  	int i = 0;
+> +	int ret;
+>  
+> -	while (mlog_attrs[i].attr.mode) {
+> -		mlog_default_attrs[i] = &mlog_attrs[i].attr;
+> +	while (mlog_attrs[i].attr.attr.mode) {
+> +		mlog_default_attrs[i] = &mlog_attrs[i].attr.attr;
+>  		i++;
+>  	}
+>  	mlog_default_attrs[i] = NULL;
+>  
+> -	kobject_set_name(&mlog_kset.kobj, "logmask");
+> -	mlog_kset.kobj.kset = o2cb_kset;
+> -	return kset_register(&mlog_kset);
+> +	mlog_kset = kset_create_and_add("logmask", NULL, &o2cb_kset->kobj);
+> +	if (!mlog_kset)
+> +		return -ENOMEM;
+> +
+> +	ret = sysfs_create_groups(&mlog_kset->kobj, mlog_default_groups);
+> +	if (ret) {
+> +		kset_unregister(mlog_kset);
+> +		mlog_kset = NULL;
+> +	}
+> +	return ret;
+>  }
+>  
+>  void mlog_sys_shutdown(void)
+>  {
+> -	kset_unregister(&mlog_kset);
+> +	kset_unregister(mlog_kset);
+> +	mlog_kset = NULL;
+>  }
+> 
+> base-commit: f62fba71a846ebe59423bfd057af023b418935a0
+> prerequisite-patch-id: 0c92fd08a2376cb98bfbdcef5ba7bcb32075d477
+> prerequisite-patch-id: 1e2cd2b77bef1c236921c67ffb4806ee7cded3b1
+
