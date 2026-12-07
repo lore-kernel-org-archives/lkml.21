@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657775;
-	b=oExtWBYBOWDwndOyDQiyX3Lr2YfMmBk9NOrkQWvUm9ADlHLoij+dizobvDw1wSgFeb/5
-	 1mbnSb1KlmwUIhlR2h5beq5kskYtTzJCpd2nH9GCZAKtwjgpizhr7+Zt2ihbdyEQicprH
-	 sljbclRKfQp04MgYqE1XBF7n3DEgJTMcTcjtVjy7cRYAbj0VTGccAWyDK3TyCDppXpWPW
-	 pFFqRhBcm5sypjnCOyL2laFUT6xSyn34sGhfsKeEyeltydp0+hxaga/op7BXTcGmT61go
-	 Bz5JaQiSheNQwdjWvooGMAbkPGEcpLoWsTRGl2j7MA86xZYwbvR8fqnyXwmOrO1MaJA==
+	t=1796657780;
+	b=IwPDmuUN8buOiroJnfi/UO4KzUj+HWQo88wrUzf9DgIcB0/9d+CHkTI8rN1tj/oNK7xV
+	 5xvu5NZb9AqgM5ZqvYLBP4gQ7zoARmX4AOS/UcCWltmfpJ8DX4nXUAHKS4qoqmRQVizRa
+	 jlY+zgJhmUWgL/TX8240TDTS5oHhg4PzHxwB3/hk2y4fiY2Elwh3Eo6HcTzg2nqS6G4k2
+	 YJ/OL7m9k1iZEN7BpYUDl+einSFqRftTiZSVgPTK2hdbgrdyi1sgoabADVWx6cFxFliVz
+	 QBVUHc5j0RuJOEKAPIlpCfgWT3i9+KEA3xowwrjcJRc2htaAoyTapoiLZ6FEPVSf3lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657780;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=gGEj1W8/VULU+C3pxnrwXTGnmh2/ZRqvN9M7fIbCewg=;
-	b=t6RP8U4km4IV4xb+eco0hfO+jrlhoQBFwdF5lYGkGkPSAsxw6j5ZULA8B5gplrZnkbiD
-	 mYl8sls+IqlEvsrthw6o5DBuDA8J7aepT8eHKXPUhD5QagaTyHLxkyBMpohBXsLu2plcc
-	 dP9SlfjM0QvtZ3LjyEI2XNcEXWJ14F8uPPh4GxO52k0QW7xLSxBH/wdOw3kxKEdFAM3Di
-	 ZKRJbBb8XM6qJiDRWGDNSyPPSRdgieX3uEWZbKEZYSCw6L0BiuSxeVBu3ictp5fYugplX
-	 9erOKJzIC4RnUKy1gKy+KWDGazwl71GnBcFLQBFoDsa8oJ6q12RuvlHY6clCaChomoQ==
+	bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
+	b=cK16qGGnd7dAcx5WvxTLQAa/mKpIU2k+tRuJEgdqYsNC9IASz+2WL13T1qyfKDW2WfwP
+	 FfnWSoa3lQuOdpNoTRDFbvhUWiwGIkjDn0TAH0WmAAg2NmCXwylbiVHBMGwUQyqJNn3Yl
+	 +NfQDMJzxLU8Hj5VIbPDuA2hImaPvTSVAp18tMwciSxCmr/q7E1rCa1h80I8xRsQ76c72
+	 OJJbRWkJKmb3uhUbZFt2VsK8yyhweUflnq6U13ZRtyDCNwCBJt/6ecOBuT7SoT5C/fnJo
+	 ATeWtOZJW2dllcuAaooRZtHisEb1bQM5sqNZjGQSaTjMomgPh6O8alwTlwj8zSV4e0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lists.scylladb.com;
 	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=mK8wBhRw;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64800606A33E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:36:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64800606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CC606A68B
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D31CC606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=mK8wBhRw
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so32668815e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:36:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=kk0yS9Vw
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so27502345e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:36:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796657774; x=1797262574; darn=vger.kernel.org;
+        d=lists.scylladb.com; s=google; t=1796657777; x=1797262577; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gGEj1W8/VULU+C3pxnrwXTGnmh2/ZRqvN9M7fIbCewg=;
-        b=mK8wBhRw+Nf3MDvGp/+C6pqOybzftSg4hAOaSMMrBbH6HTO5btifW2fkaLBZa0eDfi
-         oxaWgJW7P32x+YBKXA2g0AcnHRuhEWeku+qr2vtMdySl+9xpavqatQVX/A9Ut04MfhBi
-         CA2yxUgc2xhZ5lB1g5fzbKa2+jzw+sDcP4+tCMHDIZOHmDdeIPwGayPDII7LGrSiLdRM
-         azh67FrcnOkK/QwP8WM4QH5TpvnsYaFOje15T1OFpYn0hnf0yTc8EMBZowpzy6aYmI+l
-         CHDBiJV3jGH5NEqfVcbCZZWgOv49+HwzYu1Puq6RtKcS5tuv0nhBOAPZtNATZ6xrpAZZ
-         VTxA==
+        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
+        b=kk0yS9VwfaZNva7sENeiUiQRZ4e60YPt4y1phtpcBLsEfg95lP4fp2jdbAVU/mJyE7
+         91/I58sRx7K9lRDiyLRyYWZ6ijuHN8P7c2DiUSz03DfMEF0L1/HmAQvlZlKnFrYoXXR5
+         THFphzQ+1ssKr4HIZlWNjfCP5gXxWi+xB/4N2AnUMk8XmemlTXPtbhZenGYUbpvYpDAd
+         B97Q3k0dEksjM1ihNFkAtvDyc6qUfGGDH85Z7Eya44PJAz9dmFaJs13vx8u9UNg6/OKk
+         lWszoynQdClETZc0aucm8ntJL2iFUFxbANWIBAthP6DchSl7hT3+RD1oYKTh2AYLrwGx
+         KMmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657774; x=1797262574;
+        d=1e100.net; s=20260707; t=1796657777; x=1797262577;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gGEj1W8/VULU+C3pxnrwXTGnmh2/ZRqvN9M7fIbCewg=;
-        b=PhSLmzx7yZJ4r5/43bNRJ6vKMMsywruZA5TpoGUZcds2hC9eurOdPKgWSk7rwk9UJF
-         bDOYIOwORmPIJSJJqUtMpPJ2pYyJKjGM4cC968B/cfHjWqhlYILQg2PsKRiaiQINp2xt
-         kPJWDfQ7Iyu6T0NgtgbTy2Jivroe0VARmlZOyxx9ATB0KDhq4O4v7sE31V1qqrq+fHiA
-         bmjPRyRHtQmhnrkFOWBAAJ586i9JWmoQXt5SGEU0Q3wvd1l+RoMCdtkxhqmFw+QOwBYC
-         mg5EYHKky8mMA5//zPi27TG9E9hoU9omJNSh/kLDmf35/mjbW0gpTksVDvdrR7Y+LjDn
-         J0QQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbcdK3iXHJI6k0PP+UMq6AEHqOYdv3BBI/iliINz4qG4Mmi6JbVxy5rXhk6+d/JyvIyU4TQ8G/PNGSK0c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ewmM0JnTK4OWse8R2Tx7VvV6yh/79zGzb7ARgr6/iywNLZHKh
-	D0QIjZW/r0fnYH6jvco5hX5rxDRGEx1OWXOhczBvOgyBq5g51jHHEOknmwMU/Erl7XM=
-X-Gm-Gg: AZFdTZcimzjNz5vDPbYCNJSuSi7HsP//0mOyew8VVKfCwaWnGA2So86XFymVdLxiBqF
-	saXnGjs3c8awuk3nf/oIHH39KyJd9tpuvjaAPySch5aQd1Fs6Z9RZwh6PBEHUUnC09FXGLmZPIG
-	GYOjPVYkPjgCQ16LdPBZcXBRzPombxFqFsY22TtUHAr0w862MybB4wsvaMNOFvREjpjhq87YX81
-	IyczoyGIAJ54sh01Vfx5Sk5fOZkcIsxocDIOm/QYB/0CYhEy13zjebi7kwLucItz+rSdWHgTaPe
-	JctTshaDd00Wr6znGB3aSDzYFSJXeHjvwsLQ9C3Enl7Sr5CrW80G/+ApPMuToS2XlkqS772JrGX
-	z8pLKf0yTFU8lZ9Ob30rkcjF706JQn96bDcnUy54eZMI/dFFV7upOU1ENs4PeGwi03pl2M0XPNg
-	9saxE1RRQYWisnxlqkoxXqCIWvzdq8hVLm/0BgU4ZJUpDqPKnxTGV9cwkzrHoJeC7qfSgjHteUi
-	xvxtT1/+d7ZTvLEeXar58TW+d+2INvazrrQt1r7lpGFTrpWZw6S+9fCdxidXVpOscRyKP6dZMIs
-	lRQGZt5mQDSqKzslPoBCzPXWWo0uT3SISo8Bv53cREWZKDw9HuQd7ey6kUUDMzI=
-X-Received: by 2002:a05:600d:82d1:b0:4a1:c6f5:2450 with SMTP id 5b1f17b1804b1-4bbeb8c45a9mr264776735e9.17.1796657773629;
-        Mon, 07 Dec 2026 07:36:13 -0800 (PST)
+        bh=HXKWbcGW8cxu7jobE+T0ASMHgmVkWazgM30QPox+OQk=;
+        b=VOcYQcdObTSUvDZFYa92kTpypUMVaeTqMr1+eNRLzvfv+3kvTWaLJ7UDnAECDN28fI
+         LQtR9ku1q7j/T/LCLcN1zTemxd80ny77FC7RUKnvh+Au3ZKGSUf5pYxQU7zjP7sia3Uu
+         FdllPcuCffwS93DIed7StCCKlYDPXRU/zzIHgcUzMoBxO2044FXEW6oWfGfpsdYJPKny
+         ZG8IzuZJCernpQqJrUPAYpJo//FTo30KcgvmiNfYtJQusOzgfK9QI+i6k0Shgus1tR6q
+         tmDBApSG5x1IY8Zn5tNHSYBPFUI2eMQfdXfjtVQqhZnuRxGhcOoiODg+WixamafXiH94
+         +Pkg==
+X-Forwarded-Encrypted: i=1; AL+hErEAmWE7c5Ff6Pb+n5KX9YxOwbtMXCjw/sj9Lcdmf/kZIUySrHX6weZ8n7myqhEdxzv//WEo5TVF0Te1RXM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YB69BmOP4PXGp7KxmYHlZ4BljJWRcS9Hdc27s5yfJtD6dBZ7w
+	1EInxmCT28hbiMlYFLCH1hlotqTWslV1UQt3bJwhqnJq3ey4JVEwBK0YeqZroSNXn7Q=
+X-Gm-Gg: AZFdTZcRNeFd29E/UMKNjDyqSxHYwLtw+4d8DeSek7feWaTQZmnxZAsYq9Axeokcrv1
+	TZ+75C/e5k0bCMOBnzWokzqS9jk9yA7gWRSA64ig6gv5PELmyytst50wTvFd00P29KZMEAHQVNG
+	zVkQ41VJPvSpLa3YtVhBCOU7fV6AUHwQld5FNFXGWRCcXbcgq+V/Inka64qCbVlcUdGe92kNo/v
+	Fyebq/Z2TX41FyxD9r+ODzRRV/SI2y6hArWiS6ipS0v11VBux9wq5MgDMAarlWzhQQsWyXwkBZ1
+	qdBScwfudOWbwODO9WPSO9dX+xkGZRuY9L8Sn4rtr1+HUZYsywqY55/s7VhLLUk9LOXAfTM545f
+	HDtsZWCsQNdD4invstafJJYIJYHTCPH7bAravBBEnhhZaML1A6ccrSg1LUiMirTS0pV7ST3FiZ8
+	fnDWQ6krY76ujIBcREMZbt5YDmt2GcWpKP9O6xfhvLaRmj3pJJkqZ0LE5LFFFsSfo4kTxr+cmRB
+	bOK3Zgboh6MD992zPOqXsRC+nTF3QpruCKCqrqYDKpDMENHWENRuHK3zN8ry7vKFZp2SK/671dy
+	NBFKPJ71WYMGYM/TRuPPgcoHfU4zx54tSKIB2DtTdnn2ujH0F9BXUki4+gbatLEj4aCOPQCR4JW
+	OJZ/w8Zjy
+X-Received: by 2002:a05:600c:354f:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbeb8cafc3mr235244135e9.12.1796657777112;
+        Mon, 07 Dec 2026 07:36:17 -0800 (PST)
 Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm127814355e9.4.2026.12.07.07.36.11
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17ee1fbsm127814355e9.4.2026.12.07.07.36.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:36:13 -0800 (PST)
+        Mon, 07 Dec 2026 07:36:16 -0800 (PST)
 From: Avi Kivity <avi@lists.scylladb.com>
-Date: Mon, 07 Dec 2026 17:35:51 +0200
-Subject: [PATCH v2 1/2] mm/page_alloc: add release_cma_pageblocks()
+Date: Mon, 07 Dec 2026 17:35:52 +0200
+Subject: [PATCH v2 2/2] kho: allow disabling KHO at runtime
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-kho-runtime-disable-v2-1-6cd810c34767@scylladb.com>
+Message-Id: <20261207-kho-runtime-disable-v2-2-6cd810c34767@scylladb.com>
 References: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
 In-Reply-To: <20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com>
 To: linux-mm@kvack.org, kexec@lists.infradead.org, 
@@ -111,189 +112,331 @@ Cc: David Hildenbrand <david@kernel.org>,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Avi Kivity <avi@scylladb.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657768; l=6400;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657768; l=10732;
  i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
- bh=GADHCxg27XDQgw3o1dsYirRq4ftOM9pfXP0nIb9CNrg=;
- b=LrfAVsva2NkqNps9ovrW6Szv5vpG6wU2nujmbltYd26T47yhxZ3kJSArHz+Mk2viNkTg5Niat
- YNm9E+3fjXLAugEuOFFf8d4R+0XLtycesiqSaTqzd4oCGz88H3jnihJ
+ bh=LIj1UmW1BrmpS2toanAUlaApxoC9gffVxJ7jOpb2lDA=;
+ b=bZO91i13bkO165s3uuV3OoVWXc7mDGoPYou0LZVut8CBUUM+zZ2qpivoPfPRkAbjhU2J20++e
+ 5ZJeJFaQ+CwDTcrkVp8i0HuR6zQynJyKLs3M0O/dOp9Tvqw8vMiM/O9
 X-Developer-Key: i=avi@scylladb.com; a=ed25519;
  pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
 
 From: Avi Kivity <avi@scylladb.com>
 
-Pageblocks handed to the page allocator with init_cma_reserved_pageblock()
-stay MIGRATE_CMA forever. KHO uses this for its bootmem areas, so that they
-only ever hold movable allocations, but it has no way to give that memory
-back for general use when kexec handover is not needed.
+When KHO is enabled, its bootmem areas are released to the page allocator
+as MIGRATE_CMA, so only movable allocations can use them. This shrinks the
+memory available to unmovable kernel allocations, which hurts workloads
+that mlock() most of memory, even when kexec handover is never used.
 
-Add release_cma_pageblocks() to convert a MAX_ORDER_NR_PAGES aligned range
-of MIGRATE_CMA pageblocks back to MIGRATE_MOVABLE. Free pages are moved to
-the movable free lists and zone->cma_pages is adjusted; allocated pages
-stay in place and are freed as movable later.
+Add /sys/kernel/kho/enabled. Reading it reports whether KHO is enabled;
+writing 0 disables KHO and converts the bootmem areas to MIGRATE_MOVABLE
+with release_cma_pageblocks(). KHO cannot be enabled again afterwards,
+since unmovable allocations may now land in the former bootmem areas.
 
-Since free buddies can span several pageblocks, all pageblocks of a
-MAX_PAGE_ORDER chunk that belong to a zone are converted under a single
-hold of its zone->lock; buddies never straddle zones, so the lock is
-switched when the zone changes. Isolated pageblocks only get their
-migratetype updated: their free pages sit on the isolate free list and are
-moved to the new migratetype on unisolation. Offline pageblocks and
-pageblocks that straddle a zone boundary are skipped, and memory hotplug
-is held off while converting.
+Disabling is refused with -EBUSY while a kexec image is loaded, since its
+segments may live in bootmem with checksum verification skipped, and when
+live update is enabled, since it relies on KHO to carry its state. The
+kexec lock is held while switching KHO off to serialize against
+kexec_file_load(), which consults kho_is_enabled() when placing segments
+and deciding whether to verify checksums. It is dropped before releasing
+the bootmem areas, so crash kexec and crash hotplug updates are not
+blocked by the scan.
 
-zone->cma_pages could only change during boot so far. Update it with
-WRITE_ONCE() and have auto_movable_stats_account_zone() read it once.
+Disabling is refused with -EOPNOTSUPP after a KHO boot: the bootmem
+pageblocks are then made MIGRATE_CMA without being accounted in
+zone->cma_pages, and early CMA areas managed by mm/cma.c may have been
+placed inside bootmem, so they cannot be released blindly.
 
-The range must not belong to a CMA area managed by mm/cma.c.
+After disabling, kho_bootmem_cnt is cleared so the former bootmem areas
+are no longer special-cased by kho_bootmem_overlap(), e.g. for hotplugged
+memory or new preservations. Readers of kho_bootmem_cnt snapshot it with
+READ_ONCE(). kho_enable is no longer __ro_after_init and is accessed with
+READ_ONCE()/WRITE_ONCE().
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Avi Kivity <avi@scylladb.com>
 ---
- mm/memory_hotplug.c |  9 ++++--
- mm/mm_init.h        |  1 +
- mm/page_alloc.c     | 85 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 92 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/sysfs-kernel-kho      |  13 +++
+ Documentation/admin-guide/kernel-parameters.txt |   2 +
+ MAINTAINERS                                     |   1 +
+ kernel/liveupdate/kexec_handover.c              | 144 +++++++++++++++++++++++-
+ kernel/liveupdate/kexec_handover_debugfs.c      |   8 +-
+ 5 files changed, 162 insertions(+), 6 deletions(-)
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index b9f02bc6ed0d2..83266da20bd77 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -788,14 +788,17 @@ static void auto_movable_stats_account_zone(struct auto_movable_stats *stats,
- 	} else {
- 		stats->kernel_early_pages += zone->present_early_pages;
- #ifdef CONFIG_CMA
- 		/*
- 		 * CMA pages (never on hotplugged memory) behave like
--		 * ZONE_MOVABLE.
-+		 * ZONE_MOVABLE. They can be released concurrently by
-+		 * release_cma_pageblocks(), so read them only once.
- 		 */
--		stats->movable_pages += zone->cma_pages;
--		stats->kernel_early_pages -= zone->cma_pages;
-+		unsigned long cma_pages = READ_ONCE(zone->cma_pages);
+diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+new file mode 100644
+index 0000000000000..994333c284d76
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-kernel-kho
+@@ -0,0 +1,13 @@
++What:		/sys/kernel/kho/enabled
++Date:		November 2026
++KernelVersion:	7.5
++Contact:	linux-mm@kvack.org
++Description:
++		Reads 1 if Kexec HandOver (KHO) is enabled, 0 otherwise.
 +
-+		stats->movable_pages += cma_pages;
-+		stats->kernel_early_pages -= cma_pages;
- #endif /* CONFIG_CMA */
++		Writing 0 disables KHO and returns its bootmem areas, which
++		are otherwise restricted to movable allocations, to general
++		use. This fails with -EBUSY while a kexec image is loaded or
++		live update is enabled, and with -EOPNOTSUPP if the kernel
++		was booted via KHO. Once disabled, KHO cannot be enabled
++		again until the next boot; writing 1 then fails with -EINVAL.
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index dce9b8f3ae980..587e926d5ca27 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3021,10 +3021,12 @@ Kernel parameters
+ 	kho=		[KEXEC,EARLY]
+ 			Format: { "0" | "1" | "off" | "on" | "y" | "n" }
+ 			Enables or disables Kexec HandOver.
+ 			"0" | "off" | "n" - kexec handover is disabled
+ 			"1" | "on" | "y" - kexec handover is enabled
++			KHO can later be disabled at runtime, releasing its
++			bootmem reservation, via /sys/kernel/kho/enabled.
+ 
+ 	kho_bootmem=	[KEXEC,EARLY]
+ 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
+ 
+ 			Defines the size of the KHO boot memory region. The
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c498..713a4b7693fe3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14788,10 +14788,11 @@ M:	Pratyush Yadav <pratyush@kernel.org>
+ R:	Alexander Graf <graf@amazon.com>
+ L:	kexec@lists.infradead.org
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
++F:	Documentation/ABI/testing/sysfs-kernel-kho
+ F:	Documentation/admin-guide/mm/kho.rst
+ F:	Documentation/core-api/kho/*
+ F:	include/asm-generic/kexec_handover.h
+ F:	include/linux/kexec_handover.h
+ F:	include/linux/kho/
+diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+index 42c6609a1766a..c972c764aa8b3 100644
+--- a/kernel/liveupdate/kexec_handover.c
++++ b/kernel/liveupdate/kexec_handover.c
+@@ -17,10 +17,13 @@
+ #include <linux/count_zeros.h>
+ #include <linux/kasan.h>
+ #include <linux/kexec.h>
+ #include <linux/kexec_handover.h>
+ #include <linux/kho_radix_tree.h>
++#include <linux/kobject.h>
++#include <linux/liveupdate.h>
++#include <linux/sysfs.h>
+ #include <linux/utsname.h>
+ #include <linux/kho/abi/kexec_handover.h>
+ #include <linux/kho/abi/kexec_metadata.h>
+ #include <linux/libfdt.h>
+ #include <linux/list.h>
+@@ -65,15 +68,15 @@ union kho_page_info {
+ 	};
+ };
+ 
+ static_assert(sizeof(union kho_page_info) == sizeof(((struct page *)0)->private));
+ 
+-static bool kho_enable __ro_after_init = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
++static bool kho_enable __read_mostly = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
+ 
+ bool kho_is_enabled(void)
+ {
+-	return kho_enable;
++	return READ_ONCE(kho_enable);
+ }
+ EXPORT_SYMBOL_GPL(kho_is_enabled);
+ 
+ static int __init kho_parse_enable(char *p)
+ {
+@@ -804,14 +807,14 @@ static phys_addr_t __init bootmem_size_node(int nid)
+ 	return round_up(size, BOOTMEM_ALIGNMENT_BYTES);
+ }
+ 
+ bool kho_bootmem_overlap(phys_addr_t phys, size_t size)
+ {
++	unsigned int i, cnt = READ_ONCE(kho_bootmem_cnt);
+ 	phys_addr_t bootmem_start, bootmem_end;
+-	unsigned int i;
+ 
+-	for (i = 0; i < kho_bootmem_cnt; i++) {
++	for (i = 0; i < cnt; i++) {
+ 		bootmem_start = kho_bootmem[i].addr;
+ 		bootmem_end = kho_bootmem[i].addr + kho_bootmem[i].size;
+ 
+ 		if (phys < bootmem_end && (phys + size) > bootmem_start)
+ 			return true;
+@@ -2112,5 +2115,138 @@ int kho_locate_mem_hole(struct kexec_buf *kbuf,
+ 
+ 	ret = kho_walk_bootmem(kbuf, func);
+ 
+ 	return ret == 1 ? 0 : -EADDRNOTAVAIL;
+ }
++
++/**
++ * kho_disable - Disable KHO at runtime and release the bootmem areas
++ *
++ * The bootmem areas are kept as MIGRATE_CMA so that they can only hold
++ * movable allocations, which leaves less memory for unmovable kernel
++ * allocations. This hurts workloads that mlock() most of memory. Users that
++ * do not need kexec handover can give that memory back to general use here.
++ *
++ * KHO cannot be re-enabled afterwards, since unmovable allocations may land
++ * in the former bootmem areas.
++ *
++ * Return: 0 on success, -EBUSY if a kexec image is loaded or live update is
++ * enabled, -EOPNOTSUPP if the kernel was booted via KHO.
++ */
++static int kho_disable(void)
++{
++	unsigned int i, cnt;
++	int err = 0;
++
++	/*
++	 * Holding the kexec lock serializes against kexec_file_load(), which
++	 * places segments into bootmem and skips checksum verification based
++	 * on kho_is_enabled().
++	 */
++	if (!kexec_trylock())
++		return -EBUSY;
++
++	if (!kho_enable)
++		goto out_unlock;
++
++	/*
++	 * After a KHO boot, the bootmem pageblocks were made MIGRATE_CMA
++	 * without being accounted in zone->cma_pages, and early boot CMA
++	 * areas managed by mm/cma.c may have been placed inside bootmem.
++	 */
++	if (is_kho_boot()) {
++		err = -EOPNOTSUPP;
++		goto out_unlock;
++	}
++
++	/*
++	 * A loaded image may have segments in bootmem and no checksums, and
++	 * live update relies on KHO to carry its state over.
++	 */
++	if (kexec_image || liveupdate_enabled()) {
++		err = -EBUSY;
++		goto out_unlock;
++	}
++
++	WRITE_ONCE(kho_enable, false);
++
++	/*
++	 * Stop treating the former bootmem areas specially: preservations
++	 * there are now allowed and hotplugged memory is not made CMA.
++	 */
++	cnt = kho_bootmem_cnt;
++	WRITE_ONCE(kho_bootmem_cnt, 0);
++
++	/*
++	 * kexec_file_load() now sees KHO disabled, so drop the kexec lock
++	 * rather than hold it across memory hotplug locking and the long
++	 * bootmem scan below, where it would make crash kexec and crash
++	 * hotplug updates fail their trylock.
++	 */
++	kexec_unlock();
++
++	for (i = 0; i < cnt; i++) {
++		unsigned long start = PHYS_PFN(kho_bootmem[i].addr);
++		unsigned long end = start + PHYS_PFN(kho_bootmem[i].size);
++
++		release_cma_pageblocks(start, end);
++	}
++
++	pr_info("disabled, released %u bootmem areas\n", cnt);
++	return 0;
++
++out_unlock:
++	kexec_unlock();
++	return err;
++}
++
++static ssize_t enabled_show(struct kobject *kobj, struct kobj_attribute *attr,
++			    char *buf)
++{
++	return sysfs_emit(buf, "%d\n", kho_is_enabled());
++}
++
++static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
++			     const char *buf, size_t count)
++{
++	bool enable;
++	int err;
++
++	err = kstrtobool(buf, &enable);
++	if (err)
++		return err;
++
++	if (enable)
++		return kho_is_enabled() ? count : -EINVAL;
++
++	err = kho_disable();
++
++	return err ? err : count;
++}
++
++static struct kobj_attribute kho_enabled_attr = __ATTR_RW_MODE(enabled, 0600);
++
++static struct attribute *kho_attrs[] = {
++	&kho_enabled_attr.attr,
++	NULL,
++};
++
++static const struct attribute_group kho_attr_group = {
++	.attrs = kho_attrs,
++};
++
++static int __init kho_sysfs_init(void)
++{
++	struct kobject *kobj;
++	int err;
++
++	kobj = kobject_create_and_add("kho", kernel_kobj);
++	if (!kobj)
++		return -ENOMEM;
++
++	err = sysfs_create_group(kobj, &kho_attr_group);
++	if (err)
++		kobject_put(kobj);
++
++	return err;
++}
++late_initcall(kho_sysfs_init);
+diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
+index 3a91c47ad7a6d..4d2c04aaae04d 100644
+--- a/kernel/liveupdate/kexec_handover_debugfs.c
++++ b/kernel/liveupdate/kexec_handover_debugfs.c
+@@ -76,20 +76,24 @@ void kho_debugfs_blob_remove(struct kho_debugfs *dbg, void *blob)
  	}
  }
- struct auto_movable_group_stats {
- 	unsigned long movable_pages;
-diff --git a/mm/mm_init.h b/mm/mm_init.h
-index 0034e37dbabd6..685b9a271a5be 100644
---- a/mm/mm_init.h
-+++ b/mm/mm_init.h
-@@ -40,10 +40,11 @@ struct zone *pfn_to_zone(unsigned long pfn, int nid);
- void init_cma_reserved_pageblock(struct page *page);
- #endif
  
- #ifdef CONFIG_CMA
- void init_cma_pageblock(struct page *page);
-+void release_cma_pageblocks(unsigned long start_pfn, unsigned long end_pfn);
- #else
- static inline void init_cma_pageblock(struct page *page)
+ static int bootmem_phys_show(struct seq_file *m, void *v)
  {
+-	for (int i = 0; i < kho_bootmem_cnt; i++)
++	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
++
++	for (int i = 0; i < cnt; i++)
+ 		seq_printf(m, "0x%llx\n", kho_bootmem[i].addr);
+ 
+ 	return 0;
  }
- #endif
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c913c..c104a10416f9a 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -2050,10 +2050,95 @@ static int move_freepages_block(struct zone *zone, struct page *page,
+ DEFINE_SHOW_ATTRIBUTE(bootmem_phys);
  
- 	return res;
- 
- }
- 
-+#ifdef CONFIG_CMA
-+/**
-+ * release_cma_pageblocks - convert MIGRATE_CMA pageblocks to MIGRATE_MOVABLE
-+ * @start_pfn: first pfn of the range, aligned to MAX_ORDER_NR_PAGES
-+ * @end_pfn: end of the range (exclusive), aligned to MAX_ORDER_NR_PAGES
-+ *
-+ * Hand pageblocks set up with init_cma_reserved_pageblock() back to the
-+ * page allocator for general use. Free pages are moved to the movable free
-+ * lists; allocated pages stay where they are and will be freed as movable.
-+ * Pageblocks that are not MIGRATE_CMA, not online, or that straddle a zone
-+ * boundary are skipped.
-+ *
-+ * The range must not belong to a CMA area managed by mm/cma.c.
-+ */
-+void release_cma_pageblocks(unsigned long start_pfn, unsigned long end_pfn)
-+{
-+	unsigned long chunk, pfn, flags;
-+	struct zone *zone = NULL;
-+	int new_mt;
-+
-+	if (WARN_ON_ONCE(!IS_ALIGNED(start_pfn | end_pfn, MAX_ORDER_NR_PAGES)))
-+		return;
-+
-+	get_online_mems();
-+	/* Read under mem_hotplug_lock, which build_all_zonelists() runs under. */
-+	new_mt = page_group_by_mobility_disabled ? MIGRATE_UNMOVABLE :
-+						   MIGRATE_MOVABLE;
-+	/*
-+	 * Free buddies can span several pageblocks up to MAX_PAGE_ORDER, so
-+	 * convert all pageblocks of a MAX_PAGE_ORDER chunk that belong to a
-+	 * zone under a single hold of its zone->lock, to never expose a buddy
-+	 * that straddles pageblocks of different migratetypes. Buddies never
-+	 * straddle zones, so the lock can be switched when the zone changes.
-+	 */
-+	for (chunk = start_pfn; chunk < end_pfn; chunk += MAX_ORDER_NR_PAGES) {
-+		for (pfn = chunk; pfn < chunk + MAX_ORDER_NR_PAGES;
-+		     pfn += pageblock_nr_pages) {
-+			struct page *page = pfn_to_online_page(pfn);
-+
-+			if (!page)
-+				continue;
-+
-+			if (page_zone(page) != zone) {
-+				if (zone)
-+					spin_unlock_irqrestore(&zone->lock, flags);
-+				zone = page_zone(page);
-+				spin_lock_irqsave(&zone->lock, flags);
-+			}
-+
-+			if (__get_pfnblock_flags_mask(page, pfn,
-+					PAGEBLOCK_MIGRATETYPE_MASK) != MIGRATE_CMA)
-+				continue;
-+			/*
-+			 * Only zone->lock of the pageblock's first page is held;
-+			 * leave a pageblock that straddles into another zone as
-+			 * it is, like move_freepages_block() would.
-+			 */
-+			if (!zone_spans_pfn(zone, pageblock_end_pfn(pfn) - 1))
-+				continue;
-+
-+			if (get_pageblock_isolate(page)) {
-+				/*
-+				 * Free pages sit on the isolate free list and
-+				 * will be moved to the pageblock's (new)
-+				 * migratetype on unisolation.
-+				 */
-+				__set_pfnblock_flags_mask(page, pfn, new_mt,
-+						PAGEBLOCK_MIGRATETYPE_MASK);
-+			} else if (WARN_ON_ONCE(move_freepages_block(zone, page,
-+						MIGRATE_CMA, new_mt) < 0)) {
-+				continue;
-+			}
-+			WRITE_ONCE(zone->cma_pages,
-+				   zone->cma_pages - pageblock_nr_pages);
-+		}
-+		if (zone) {
-+			spin_unlock_irqrestore(&zone->lock, flags);
-+			zone = NULL;
-+		}
-+		cond_resched();
-+	}
-+	put_online_mems();
-+}
-+#endif /* CONFIG_CMA */
-+
- #ifdef CONFIG_MEMORY_ISOLATION
- /* Look for a buddy that straddles start_pfn */
- static unsigned long find_large_buddy(unsigned long start_pfn)
+ static int bootmem_len_show(struct seq_file *m, void *v)
  {
- 	/*
+-	for (int i = 0; i < kho_bootmem_cnt; i++)
++	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
++
++	for (int i = 0; i < cnt; i++)
+ 		seq_printf(m, "0x%llx\n", kho_bootmem[i].size);
+ 
+ 	return 0;
+ }
+ DEFINE_SHOW_ATTRIBUTE(bootmem_len);
 
 -- 
 2.56.1
