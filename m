@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666241;
-	b=N1d8ypcGZ+m5nbq8ERuExYUB/NzGl3utg/oCArT+nGSBIw8J6/NZSMaS0EvAtDGlIQer
-	 OJlMR1obg7ELvxwIam6eG7qabMGfpFGW0lUZSit1uwKy4GRFpT12WOYusLkEl759R75Sa
-	 pLyCNKiNDITtC11UuDC8H9oTqbjq7AxUC7I+Mn3dr2g90rSRh9ONK3FM6QQz38OSdWCX/
-	 XRcMXvBBVq7B+zJmYW4AWPgaVN8Fs1y2GT9hP6ZwKhzIFL9jjkT4tLYYJyrBwLjvw/twt
-	 M4PzoJRvSYQWIBBhVRLM2e6lDrKtTpbIwQcO0BRUtp7wSdOqh4rTQDYc6rTf6yWsEaA==
+	t=1796666259;
+	b=EloeofUymAbjZWGdqK2E67qbFg48H1edcmNsvkqpaDHKDZiFOI7OGdvHY9+RbE06vNjS
+	 47Zem3Z4MoGS4ck0PxCgG/bhp23FlY+soU3hhfKLXqzg65C8ozSu2oHhHZEcUFsJHCw7h
+	 /hZ0b8R/ZUVHl7MvXBlDfxpdzcI8b2fBLxOITglXdnQ/2RI93/iyxXqwmMDw4iNhfgy8e
+	 2yuy7vdptXEwBf8MGL9wwmGX/hpBb5FcCYvkEyU3SL8LWv52kmuNWsDhB3SPS0rE/hS5F
+	 G1VMKhLtcgO6P6ieG4vfjWsFy9d9PL2qg+WJmSBw/iwuLsQ9649D6UNOfjeCe3I4a8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666241;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HABoaWUTz6T5kqEIUa4dDnCUHmkPmhFmf5JkfXanA5Y=;
-	b=WZf0DRHhvcvvPdiGK2NZJYycF1W3D36cMA8hL6QwS36pviPorHg+Fer7ixcIi+bS/4EN
-	 dxKJxeEPfo+igULEwtN5iDc5soxt3ILBVh+GPrD+9uGkobWrUPq2sGw3kVJr+NAyQbOn8
-	 J04jpL1KR1tZxjKzo/2ZXkRRenjyP87d3YHQK3gTf69NQCYmLf01GRhCHzSz9dnTA2Ou6
-	 J4IYxGcN5dXtBxiYH8JTzg1+gSxsmXZ+1fWigHNq4Y53YwE91OSXl1NcaY1EBkqkCVfkR
-	 n3/qjC1fkzsELSHLCB+vcvjjXEaeCJGjb7SxL3W2DPhLVVeR4MRG9dsBB9vIb4zykVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666259;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
+	b=W0DOsl/crhbUoR3WAHicxoSySDXIW+Q99WyM8TmupkEZv/rj7/F7Xaq/sTw9vsRpvBAR
+	 yyqax7swaoVDrpr4jIrOmVqQp9Sx51n4ZHTgNqfaN6e03o0qqiU/BnUvI56ip9soeL1fQ
+	 2h/6X1lB6TOvGcNvO1WowydUR+WmH6IF7UQPm+925lAjYVIBMtjgwtTLCVGfS8Gk6wa+H
+	 LOM98MfZ3AtqXHo053BMtNdsTzSIQiXBbBuIrSosDQBLdb4nysvKv25ATrhUIln046Rd4
+	 1vWVnMUNxcV5Hr7uGAb65Fq/HCe+Oa0nCHwit2oxKrOY6RBK3qQE/tDi4wYPDwCmE7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqfTmR8l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB67606A31D;
-	Mon,  7 Dec 2026 17:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0663E606A31D;
+	Mon,  7 Dec 2026 17:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqfTmR8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36DCE1F00A06;
-	Mon,  7 Dec 2026 17:57:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DD51F00936;
+	Mon,  7 Dec 2026 17:57:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666240;
-	bh=HABoaWUTz6T5kqEIUa4dDnCUHmkPmhFmf5JkfXanA5Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DqfTmR8lZrilV1OIC02d54CVcxPmyyWGO19cjPPqPVs6zqyjzlDVnbQtB87R+W/FE
-	 HcSf5AGgf7PDaFgUAMIJ27oE2GXsLfgefcKtNktSdyAi7xjEqfTXdgqPwGwo2B2o0r
-	 P59S1+ikrRd83Eq4pxJ1od/FnM6zJVHGMDNduY/rycJuz0rF5tsp5LofAzkJOSB8+F
-	 Sir7gTbgmX5UbeernYQhV0rWG9Uw/ttn0N12AtsMprLwnIEetdlfTLRYSU/jY1s/5z
-	 RhDDq58+ykZwr2Vs/omtPYI9DEeDOkdhp2/i9r9bfPi0LUNcy6eXa6zFjFKsA5rymc
-	 5IEaHrr5PVREQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jorge Lopez <jorge.lopez2@hp.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 03/10] platform/x86: hp-bioscfg: Propagate negative instance ID on attribute store
-Date: Mon,  7 Dec 2026 17:42:50 +0000
-Message-ID: <20261207175250.1097664-4-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To: <20261207175250.1097664-1-lee@kernel.org>
-References: <20261207175250.1097664-1-lee@kernel.org>
+	s=k20260515; t=1796666258;
+	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=QMIkZzd9Q+/1e6JGs3OlqQvTbMRQ3pamaKOz9YRtVvHuBG220ysku1T6kzi7/ZnKT
+	 b0qW0y9BBn52QE8uTxFf8TDD/dg1qiBvrTEnzF8MQAQZ7i+ws7C5fk2RYxwVpHKlfy
+	 LvFZl1lvTGi9sEcY86KFbpaWO7/yu2P39/C1dD9glJakrWejXzpZjJbYhF8iKGUXiA
+	 cndblx4kLbca3ITyQrBuNrRrNgo/sgJAKfZexRqYuJGg5ATIWBJa7+cetJ0/HzHQNy
+	 kWMvfZYlvJLgqKq5dE8ThiemBW1kFRdeFKq0j6H/3pwWcEcyzSOrjp64nQlP9N2sRq
+	 7VyCyipbXFokw==
+Message-ID: <5f23bcc7-673f-4bef-a493-0403c98e7bf4@kernel.org>
+Date: Mon, 7 Dec 2026 18:57:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,52 +51,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] mm/util: don't let get_cmdline() stall on
+ file-backed arguments
+To: Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>,
+ audit@vger.kernel.org, sashiko-bot@kernel.org, kernel-team@meta.com
+References: <cover.1796349991.git.chris@chrisdown.name>
+ <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Both ATTRIBUTE_PROPERTY_STORE() and store_password_instance()
-call get_*_instance_id(kobj) and skip validation when the returned index
-is negative while leaving ret == 0.  Subsequent code then indexes
-bioscfg_drv.<type>_data[i] or bioscfg_drv.password_data[id] with a
-negative error code, causing an out-of-bounds memory access.
+On 12/4/26 03:18, Chris Down wrote:
+> get_cmdline() reads a task's arguments with access_process_vm(), and
+> in the setproctitle() case reads on into its environment. Since
+> commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
+> file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
+> FOLL_ANON so that they only read anonymous memory, but get_cmdline()
+> was left alone and still faults in whatever is mapped there.
+> 
+> The task decides what is mapped at arg_start. It can mmap() a file
+> over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
+> needs no capability. If that file is on a FUSE filesystem whose server
+> the user runs, the read blocks for as long as the server holds back
+> the reply.
+> 
+> That matters when the reader is somebody else. Yama reads the target's
+> command line when it reports a denied ptrace attach, and the msm and
+> etnaviv drivers read the command line of the task whose job hung the
+> GPU from their hang recovery path, msm with gpu->lock held. So the
+> task that hung the GPU can also hold up the recovery.
+> 
+> For example, take a FUSE server that waits three seconds before it
+> answers a read, and an unprivileged task that maps a file from it and
+> points arg_start there. When another of the user's tasks tries to
+> attach to it and Yama denies the attach, ptrace() takes the full three
+> seconds to fail:
+> 
+>     PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
+>     ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
+> 
+> Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
+> memory as /proc/pid/cmdline. A task whose arguments are not in
+> anonymous memory gets an empty command line (audit logs
+> proctitle=(null)), as /proc already shows it. The task decides what
+> its arguments say anyway, so this doesn't let it hide anything from
+> audit. With this applied, the attach above fails straight away.
+> 
+> Since commit 775abaa42585 ("mm: do not call vm_ops->access with
+> FOLL_ANON"), this also keeps get_cmdline() away from device mappings
+> with a vm_ops->access handler.
+> 
+> Fixes: a90902531a06 ("mm: Create utility function for accessing a tasks commandline value")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
 
-Propagate the negative instance ID into ret so the error path is taken.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Fixes: 5f94f181ca25 ("platform/x86: hp-bioscfg: bioscfg-h")
-Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
-Closes: https://sashiko.dev/#/bug/linux-a0630072-c3ab-4ff3-990c-00e48d8d73e2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h              | 2 ++
- drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c | 2 ++
- 2 files changed, 4 insertions(+)
-
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-index 94619c034187..1aec8a356e35 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-@@ -335,6 +335,8 @@ enum hp_wmi_data_elements {
- 			i = get_##type##_instance_id(kobj);		\
- 			if (i >= 0)					\
- 				ret = validate_##type##_input(i, attr_value); \
-+			else						\
-+				ret = i;				\
- 		}							\
- 		if (!ret)						\
- 			ret = hp_set_attribute(kobj->name, attr_value);	\
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index e7921d9295e0..e58b1a457347 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -103,6 +103,8 @@ static int store_password_instance(struct kobject *kobj, const char *buf,
- 
- 		if (id >= 0)
- 			ret = validate_password_input(id, buf_cp, is_current);
-+		else
-+			ret = id;
- 	}
- 
- 	if (!ret) {
 -- 
-2.56.1.915.g69d5ec7298-goog
+Cheers,
 
+David
