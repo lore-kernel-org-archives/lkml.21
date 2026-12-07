@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.78
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.137
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796661104;
-	b=jf1yqd2SST1cG7k/8oGpPeQhsNkXFn156I9B3Gbyrizf6c1s/ZCdw87eIO8PgMDRr/pT
-	 RdswenGdeYHZ/Y+oHgqgGltabZYluSxT6UltNgWrr9JtOmMun+M/7SoX5MTLIDP5ZIDYX
-	 CDka/bs86rP7fv44BrICCHq6/dFJOSVRxBlXgbZycIwCPvNNv2NolkoBzQoUDu3ThKSgW
-	 GvXcV+n6P+vE39NGzqnaB0pIX3wChkR1dMjKF22Xn52E4yZ9+sc/TrxgmiSsDAz6EBhmk
-	 wwnSfnNzeKn5T3vNWMT91j/8oL04PHuWJfLKqgW9buAaWo3+VvrnTn3M8g0di+kjZQg==
+	t=1796661124;
+	b=Gcfxjh/pKxYM3igWymvoh+OchpxatWWgUou8ikJJ4788ATwYvVIsWIY3Oc6KHjFR3apl
+	 LClrA/T5KKYFvc4rc+4qkKiI1fSTRDjOUcx2GKizlVRBc9W4SsUQaZErgtpZgScpKNvP9
+	 f8DnODuDzIixxzIwlHXnEf8wZuZ6viMdkDljbBK4zUVm7KVmUasO1A54bYH/I33tYObvs
+	 FbjxtPP5MHBWb4gHZIxPVgrY6keewyzMwv3vmPHGOHhLYvj3S7rZvmTFkB8xJZZIokkCh
+	 V5UMftzmaaF0kGDp/AkKNhxtPb24TkpBVq7HkyImY5o6Kx1pCWvWXa0VjtlnV91a8zw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661124;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -26,59 +26,58 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YIDA4EvGkM3gNUBidMlFC0Z1TFAP2IMFqrE6RhtYREw=;
-	b=4bPA5sOtP1/7/sbeTXcz7z6GVvL6RlgPv7UaDO0uAwjXtWtpLaRPn3pEDBAIeoEaO+wt
-	 BZErNIrgO0HYCxdJCaR/9im7AEYzMznweo0+agSi1ypZNe5+u23bT/T2AapDQcij2k7tw
-	 iPB1q7DuT1Uy3SG2m+nLNr4TXWcvdpCzU+JzHZDPiYFzk6Y79TkcbgA0WSC72gefVo2nR
-	 +gRVMs6YRdADj4Ai/ZWnlL+uEUvHw+q0tPkSAEHpKCzIpFQ3IyugpRNk1NJ7r4AnJ2Um0
-	 5jiWLdka1Xyp4A+k+vVftTa9FyWpA2ngT4cwqZKsXNfIMB+IOQ68+xdkX7canqg0crQ==
+	bh=XasZpsTvSHB9M06UXEgVikny7PDAHptJbLwD8loGf3E=;
+	b=Lld4zArILMKcYZcVTcxsU1WITEX16SwAp3g5pRsp/WMVMHI9tud0XzSAwmMEk8CZBiKl
+	 4pC7GbOQ3RFesZnrXwXAkrZV9GaXNQdmhNf0kkyzMb64A+LcnOsnM9jfReIivTtYj85Tv
+	 WuNPGLqqtWvEbcwhYGPRC1LH/Pk8eKtd15WyBjYOfQLDqwLnL7vzvKANM4luLc5J/8LLQ
+	 RSQdVfbkzZMReKp2JQAGgvo7cOsrIYkgjqXhFJyNK8WcJPBard9NhQ51/ffF29F2B1j1R
+	 asJa4EmKF52UzIYqaJvX/2Lcr5geragdn3So2+w86A/yxIHWmNRa8a2xMCJIfug/aIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=advantech.com;
 	spf=pass smtp.mailfrom=advantech.de;
-	dkim=pass header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b="r9/PCqcP";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.78
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022078.outbound.protection.outlook.com [52.101.126.78])
+	dkim=pass header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=OP9wV2cG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.137
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022137.outbound.protection.outlook.com [40.107.75.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CE7606A322;
-	Mon,  7 Dec 2026 16:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13CE7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE48606A680;
+	Mon,  7 Dec 2026 16:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE48606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=advantech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=advantech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=r9/PCqcP
+	dkim=pass (2048-bit key, unprotected) header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=OP9wV2cG
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RmkXhZNX4yFpkVvlO2MkAYlp/vvGJqzi7iS5VbaICr8IAn2bRa/n1zJQWWfxPQNNIJNk5JSWK+YJ+F7R5gThX3AkofX/pRPqJFk11tMuoFmJNYT4FL44h9LyNHKzR6JSfpK7kgRf//jDOKc865/7KxVUEjMq47tL822nem8E1gxlrzW22yKY+cJDX4U6u/POIrlQ33jpmOc9TjxNzejAOAFZr1DgAiaH+73zIckXHb3sFcKdNwE3ZTcGEcnjfuL4v5QB8TQFt2vFiPEVrKkryPR1hKX1KbVpvo+bMD1yVG05wzZPbIF782UcwAV3qKN0rQLwVeFgDRcuxTupoRKRYQ==
+ b=CF/eKalRowx6JojMJoakbsWEGpCXSnLQYBpKbQ0k+jjQ3DcsE35Z6t3Jvzo+SP+XEuXmvsZXP4kgdLbRiOXC+JSqkQzz8GhENYyrus3FG31xemX9FRQtV0tzvo8ZQ9ljMFkRAGBEU9RnBRNO1Eh0IXFEMJK4K0aitkGi4X2o/tm0VRtmh5jaY0iwymcx59qk6yQnXdcqAoWzHRDFO0tvjYUB07VLPMp1y1g1fYfJOeGJ9c7ibGGMLNC6WLjVVJ9y0hWLcXX5diwdIfazDsdqG/dHgJz5CoVZoVa2G99yUQEarOwDX2e32p2ekBepVYAfkqqlah86jU4gaJdUsGJVOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YIDA4EvGkM3gNUBidMlFC0Z1TFAP2IMFqrE6RhtYREw=;
- b=FKTMlyP2dKqF/U1UtpLi3JqxmdNan/UxB+fmTEVitcW2rA4hGLzehzuFBYYbGr71WEzKpg+azrdqmJE8pASceWwQG1ULHGv1mShWJsvj8KVl38duoKyEz6E5Q8mg9OihzFaVGssiaPco9tB5BMwRL5hZP2M21kHiGGj4qRZpem1wZ2CN6whbNIxJsAXC3oFP08g8oaTpsbtLT0VWRy+d4oZZqALlfG8Ut+j5fTQAh3qn4OreqEa9T6VnZ7CTtb40xTqmQAbZBllqLNSaWZFrpvqONblSuTV/9+liq3ecFrzS/bap3gV0FhnbH+2DBMtxlwbt7Kw5oaXMcJhwcGCzXw==
+ bh=XasZpsTvSHB9M06UXEgVikny7PDAHptJbLwD8loGf3E=;
+ b=M1SXES5FhyidBPj9CL0jmuIuoffqtSFx1uq20AfB+hlBQ2D+ZSXt7PC0awwb3GVfPEm9E8y3m9Gp5Yw/FGQDwFN0kUEdeBGymXWZEfRFoYOjWvn8qhHORNuI3e6XBEjOSMKLy89AgkhjbUbK06sNTFb8/Ss50noVxzOjCG5i/d2dad3RsxlOxo5QWleFAjxH+rN4FCTItwBzf8s+FH1Xk46nrZdT/G2i8etfQVnil1fvyAXfKjstTN2n0B/i36h8HC9N4t0dYhb1ZQjuUvqKIhZHlkjDZNA2v2nf7Bctaw3iBfSMTQhEhSam0mpz7T2KHw7/1eBwj4T0eaNb7U4bIg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=advantech.de; dmarc=pass action=none header.from=advantech.com;
  dkim=pass header.d=advantech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=advantech.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YIDA4EvGkM3gNUBidMlFC0Z1TFAP2IMFqrE6RhtYREw=;
- b=r9/PCqcPgYbPZOrsdfi4MXENQG/FT1pG7qlcpTD1d4To97Z6pq53Fueize1IiM+I5R8aDhJqWEGDwwPktaXDLS4KMfrNmw0JndUhbC9YxmdY4QS50ZmLrGZJun59MBFuXyfGaIfpt4kA0mEEuKjzbJq7spnKqhTAAasghrLm/jp5Stxnxy16qR0PL+r02BeSYZGdYE7VJZFvtJ686uOoqvZYf+0qNx4atoeEUQ3UIf5k3jKM5P51O+kQMx0EJaO23vQ4lKTtORxi+ajj5sWtmjp79pdqXT+WnhOAp9QyBk3M9k3Q+QMowPjmRZEWxsVOdioa0rQ3Uqa9VKqEMHL33Q==
+ bh=XasZpsTvSHB9M06UXEgVikny7PDAHptJbLwD8loGf3E=;
+ b=OP9wV2cGBXsFn0Kl0KS+hN6ExLjlVzhaAgagZonNFwRE9QZxixQUWabHV4n3dD1f12FIildDtuMACj3/A1YCRZHk9zfuBCky1K7bJ7fHnETuWoiZztopmbvuvCCtjKhQls9V8gOA/IoETF7caEpK9dwOkmwL9uMgXrbzhxjxQZZdtJFMX/L/GoYg17h1hpoTcWwhJD9/AjI7UR4wpbHz6z4+4N9YIL8WFRdUhy5mVzjQozzSZc66fi5X5nIChlkKhZr8wEOxThy2glSmZIFFmi6zcaRVPAmMRlqYLPsLw0+sky6evHeZvhmDol5WZUlZeqVMmYlVFT8U4RRsqD2VwQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=advantech.com;
 Received: from TY0PR02MB7150.apcprd02.prod.outlook.com (2603:1096:405:8::9) by
- SEZPR02MB5911.apcprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 16:31:37 +0000
+ JH0PR02MB7596.apcprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 16:31:57 +0000
 Received: from TY0PR02MB7150.apcprd02.prod.outlook.com
  ([fe80::b4a4:8ef5:d8f0:169b]) by TY0PR02MB7150.apcprd02.prod.outlook.com
  ([fe80::b4a4:8ef5:d8f0:169b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:31:37 +0000
+ 16:31:57 +0000
 From: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-Date: Mon, 07 Dec 2026 17:31:03 +0100
-Subject: [PATCH v3 2/6] gpio: add a driver for Advantech EIO GPIO
- controller
+Date: Mon, 07 Dec 2026 17:31:06 +0100
+Subject: [PATCH v3 5/6] backlight: add Advantech EIO Backlight driver
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-upstream-v3-v3-2-edf087ac8ae3@advantech.com>
+Message-Id: <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
 References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
 In-Reply-To: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
 To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
@@ -97,18 +96,18 @@ Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
  Thomas Kastner <thomas.kastner@advantech.com>, 
  Ramiro Oliveira <ramiro.oliveira@advantech.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8838;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7647;
  i=ramiro.oliveira@advantech.com; h=from:subject:message-id;
- bh=KoQIxym3WDxeXLS97Vbsd3QBDRbVGnMcEvvTIpgLH9k=;
- b=owEB7QES/pANAwAKAc7t0Ke8vbAJAcsmYgBrFt9UhQPohF96pMAQ0hLMPTDYcp8SJkLMTLVLx
- 6k6pi+46XOJAbMEAAEKAB0WIQS1Nkng0ZvJmBKh6GLO7dCnvL2wCQUCaxbfVAAKCRDO7dCnvL2w
- CUIqC/9j5WlVgKPHD1mp0VvTo84PGNsS9gnJWjx6zicCLmlE+Un8x4BTR2YELnLFnpvgw0kyvXI
- rX6euyikB04XaDyDBHek54wjN53XTSWOvp/oZxV3d1G5ww8lQEH24tMy6A6nxuBdo/g2Nw4y0md
- WNiilSX+K+8cdQmYMvm6zcal0ROf78rkYWtmvKNDf38+RAOhIvW2wVH86/EKm/Ufk7w/ATdzE7/
- mBy7s2TP2u2s6IHm9jREvJkpfbqM3TN+Gx5vcKTSgf2MpNdtCjbZxQHAR2DO+s2eKeusd1TalSp
- bnbnj9eFEWplr0a7Z+5o6DLxYDDE2aAKuSlL3TU6A4E8CN2exSMg6HNb7PL3uoJFuFFH6DYJaWr
- 0jKY9nbxrxxtpFKfykkY2g8YLJcUqb+Xac7nxzWz+voTPOo/HyRmdF2WGIVL/4a6KMdob6Wcur8
- vxCJhTzPtWchy46vO5E3yFg3Snm77Kreoxi0t7StLZTqKr9wuTogdp7eaVoYtMo/Q8MBY=
+ bh=ZwFlAURZ0jzAAU9NpCktY6pQfByy5k59sFMEXJ4zL3Q=;
+ b=owEB7QES/pANAwAKAc7t0Ke8vbAJAcsmYgBrFt9V1GLgfubQbJBekJChxH9R30JcwayTbP0C/
+ Qg0vthu2IuJAbMEAAEKAB0WIQS1Nkng0ZvJmBKh6GLO7dCnvL2wCQUCaxbfVQAKCRDO7dCnvL2w
+ CUAPC/4k9CwKx6sZnPbDgKYad+Uj/oVzHe9axfM7cvGgsSGoRtk+WsNaecemOVEtarrfI+oS1yZ
+ tce8vZIZ4EVFz/FyF08e5iInj9YxoSn3XEo3zvSeeg1d/dg8NiT0iXbZ456jImjROm0Wm9ypQY5
+ OLxUFQhytcErr/quUjfQ5S8xw7N1NnpYzs+sJ/qN7RParHE0AWfujgMI3F1caYZZGcYC28cuFGU
+ MfBM+9HaRWkJAOgIGgGKIDwNxOMKNCqpAUUYmQTzupcPipa+8UQoEZYRsa6RB/GwsHkMmhn7JZ9
+ eRJPT1NMlqksKYnV2nGwGBeiFLB1If0BujIO6/PEXqvo7yQ1HmCEnlAvlhzXHjul7E3u89cRgMl
+ LVRBsGQb56Tv+l7GLoeKxHjP5w9fqJjsj3a21wSO1jebewZAjX6DSrYZEOuBjpSktNkas5SyVwz
+ NPlmB9D81YY12FWJ1ATSvEAonZ7SFpoUApZukgObeaIYkiknPCAfSuRym/EdsN+mjGilk=
 X-Developer-Key: i=ramiro.oliveira@advantech.com; a=openpgp;
  fpr=B53649E0D19BC99812A1E862CEEDD0A7BCBDB009
 X-ClientProxiedBy: FR4P281CA0179.DEUP281.PROD.OUTLOOK.COM
@@ -123,406 +122,349 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR02MB7150:EE_|SEZPR02MB5911:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR02MB7150:EE_|JH0PR02MB7596:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: b85089d9-e563-446b-b0eb-1fd98597634b
-request-id: e3ff2f50-7773-4185-1633-08df547f9048
-X-MS-Office365-Filtering-Correlation-Id: e3ff2f50-7773-4185-1633-08df547f9048
+client-request-id: 4edb70db-c3c7-4c2b-b0a3-c6a4e2be7f74
+request-id: 6558a57e-9e4d-4b17-808a-08df547f9c65
+X-MS-Office365-Filtering-Correlation-Id: 6558a57e-9e4d-4b17-808a-08df547f9c65
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|52116014|7416014|1800799024|366016|23010399003|11063799006|22082099003|18002099003|3023799007|55112099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021135927099003|261021121427099003|261009223027099003|261022113327099003|261022075727099003|261022105027099003|261102123227099003|38350700014;
+	BCL:0;ARA:13230040|52116014|1800799024|7416014|376014|366016|23010399003|55112099003|38350700014|10067099003|56012099006|261021121427099003|261021135927099003|261026140227099003|261022075727099003|261022113327099003|261022105027099003|261026121527099003|261009223027099003|261009221227099003|261028144727099003|261102123227099003|18002099003|22082099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	VB4a5MPJO6LksbXCetBv9dxsG7KBChMoY7DwkaRFEM81DAN+kwxnMq/X604WgkQc7+e5w+g9Y/2klHmIW79CXVD7zUtierIat6VaS79bKGZWBJEkUb7yfkfxQJdEFdv2ldMkaqYwmD+5Na/FATIM4gh7hlkuALQLwn82DHkQSXaBA9/rZE9o6FjaL+niW5DYASc1Jj12B8Dll8IdvhSP2tDfYu5d+MsrVPvg5K1fqs7TyiX2w/ufTUIbQK8eJdWwHn+VNV35HfdNlQ+nbYJpfrlo3bCRdJjH1XNnw/OVnN7NwP50DijBy3b6BENasb7qSmuKBzELHLV92D4FM11w068ReHhgqUuA4w9V5Ldjgh0sCnlepl5H1p2729QsFs3CB6E+jQCq9vV+cLswaMWbjCzu3/DPp8KpV6pbho4L6tGloixR6BA5RjQwRYdrSMFhqnTkygFLTmQe6FODN436JbyttzYwQoQnF8qbDigFUAZSDFPBU7f69XAypvHbaDNmamYT1A44fXkIK+XECj9zD4YAbV67PU/6GFvP2icl/OxwNj+rY0N2BqqVT87GjHE5Saa00W/asnLzI36o/xp9N8OW2SJBs6IF+cz+5LsmkqAuCbTiTChYfuBJ+0lURjoV7D2GEk60N7z+hsr7o6CotGUhejjncgjU1slD5O3R0sGtObL557zgoTksN7yPOcVGI9cJ5AF83sD+o7NM/1IyVIxfcHjW6vQ/SFK3UXsHusI=
+	fAX4YwnB100d+x2a/0oz476nbt43r0f5sIwz2JR4/i1UiD8rODdJwgcmqORsYYg2406C7OG3UrNrD0lc4nY+ejNscEqQd9YOZjwwEgxCm4WUwPOJX82+cDXMzIpI2dQsdx71pLwGw8cr5uWlNcowYWcoRHkxCzOy02b10QJQYWlC8dIBdUmxnCj4+klzjPSiLdH+gJIp0N44ewCwmWAzFID/rQX2jBAz5EmdhEaeVQJHrE1wrziiauYRpxDEGYe8zP17WRNmqrbt6OhwoMV2YiVdp5Qw5ctEpH93v+p20wTtfylAzWAq7cOYFGdlAdT3cWpiyjPThy4cEllm2CNtm5/1pdp64BNPm4xhphAZLHBAcR3eLk9Rzr0REOZLB4RIyho0A8MIz4489Bh5GJXb03oXKP+R8McF8OLm59wB47kDILu2I6Q+BubWR5V+0kk71eKz/jkhp70lPsDy+AOBGHz4eal3QAlVVH2gRI0mpFbmilrhSS+6lN4dI3pmbejYhHHYhnT664UKFT8I0xD0QJR6R+2Bu25ZVFhx6cFBkw816eaEwnI/awQmpcqis7Thrav/ayTc+/gzpdzO16PcRSqNJdNphwSWe7c38muBM9TwI7JWAMfnEYr7DdlpvlPxP12kGMRpOdbG7HQXVXLzgWaEvLJNQpWVRzM9CPpspHafqIIbYruV5qvVv/UdBLI2gZU/woGJYeoCkfFw7OJxXPwDTPs5G99cQdNrKlpD/gw=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(22082099003)(18002099003)(3023799007)(55112099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021135927099003)(261021121427099003)(261009223027099003)(261022113327099003)(261022075727099003)(261022105027099003)(261102123227099003)(38350700014);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(52116014)(1800799024)(7416014)(376014)(366016)(23010399003)(55112099003)(38350700014)(10067099003)(56012099006)(261021121427099003)(261021135927099003)(261026140227099003)(261022075727099003)(261022113327099003)(261022105027099003)(261026121527099003)(261009223027099003)(261009221227099003)(261028144727099003)(261102123227099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MWs2eWlXVGhoaHErcGxPKzBKR3QzQmJ1cUYzSzRVVFcxNjAyZzEyWXdMWFJ1?=
- =?utf-8?B?cDE2TXBEaHBpTVB0bHk0L2NuS04vYWhBeTNJQ1JsN3Mzc2NkNTFwa1BZMGJq?=
- =?utf-8?B?QVJWOExRdzJ5R2ViN3VYaXV3eWZBdzJSQnozTVg2ZUxRZ1dJajNkMDhzelJw?=
- =?utf-8?B?MXFONURJSHRBSEszOThNQXBLL3U1RnpQS0M0bEc2dy9rSlRrOUxpSHVlVTVO?=
- =?utf-8?B?Ym5NVThOa21PQ3RaOTlVbG5nOFpCa2ovMGVhMTluR3VmK1M3MmVycDdpWmJP?=
- =?utf-8?B?TXowTVZmTUZid09lK2t0dHJ4VzUzUWs2Znpndkpib3JzOW15SWpwdXdsT1dP?=
- =?utf-8?B?MU1uZU9zTTU4Qm9hSS96Vzh0SGZaRGZOSGlsZnkrTnFCRUFjWFNnT2Q1RFRz?=
- =?utf-8?B?ekVmRndxNktaVEtNcFBmQ08wTUtON3U3Ykd2UzRKYWdYSDB6YW9RcjFCQ1FH?=
- =?utf-8?B?Z0tOY09iRFdrN3FTYlZvamJEeXBsemxDVkdkbGQzTXQ5Y0JtOTdWbUZoT0Fu?=
- =?utf-8?B?RzZZUm1yZ1BKT2szTlcrNkhjUXlkNEN0K2xwbTl3SERqV2pzdURwNmN1OGpH?=
- =?utf-8?B?N2Q4RGVCZWg2V1kyNVRKR3J1cjg1MUpzd1NXa0JpTEYzSEdnV2lQbWw1K1lW?=
- =?utf-8?B?ajhReTZkd2N0VWgySmFsMGtDUXdFTFRwY0NrZnArbzdTc2xqMXB4dTVxcWdE?=
- =?utf-8?B?VWkwZUZwQnpmSTJZNlFBaE5JMnE1ZXE3TDdpS2pzYjNzb09MMkpZVys1dlRy?=
- =?utf-8?B?cm9DZWVjL05QQ21aTXVQVUcvMnJHeTIxT2NHcFBBVlNxOFErR2lHd1JidW90?=
- =?utf-8?B?ZlRGcFI0eEdZM1RuUHR6cFdmUSs2eUp6VDM4NUpZbjVEcXZYdWZJNC9naVRG?=
- =?utf-8?B?V2xPdkE0dXFnMVk2c2lqTmVWQzAwcWV0MG5sYmZNQ2l4NTlTNzlab0tiekk4?=
- =?utf-8?B?TVJwa3lYSEt5clFzQWVyNk85OWRxZWRuY05RM21TSi9zc2ZybGU5VXJBTXc2?=
- =?utf-8?B?LytLNWdwdEJRZnphM2I2YmxyL3ZlU3k4cVhBaVltOGdILzNrbFhpRjFibWNz?=
- =?utf-8?B?dEpNSFFmNjY3WTNxUStYLzVwY2FKbktCWGZrcGZJY1c3Y3RWNWU1TnhzVVhX?=
- =?utf-8?B?Z1RxSVU2L3NqM25WZUEzUllPTnlIT3loc0JLbUlsdThOSEVONmpySCtoMjhL?=
- =?utf-8?B?S3VnYTMxU1RWc1RPbHIrUlJ6ZitweXlVNFFTSEdIZ2NhSGZFRnA0YTNTRmpa?=
- =?utf-8?B?RzZwWDh4OWhVNnMxY1czVG1FS2UzcEhneEYvQTc2K1hpa2owVzVTQXVCbzZH?=
- =?utf-8?B?N0l1dlRtNEpNTi9aeXhya1R5aXNrRThLZFFXUE5xMk1Vak5sK1FMbVg4c2d3?=
- =?utf-8?B?d0c4SkRmWDMwbVdzMTdEdUNuTjBPNXFGM25ReDk1UUt0cVpESHZuNkQwUnpX?=
- =?utf-8?B?c1IyTzlUQ1dIdlFLNEZsM1NvWURKY2dhNDRxbk1uTjhlcXBHbVI5bVdhNFQx?=
- =?utf-8?B?VmJ6MXpVQWVSbGpHWnhmVmdPUlMrajQxTDc2L3JMZUtMc2lvWEx1VXFicEZF?=
- =?utf-8?B?MEFVVXRic0FvVk81NG50elVjVzlhZW5pTUp5NUsxME1mZFdaZTVqaVB2SSty?=
- =?utf-8?B?SGtsb2FiMXRLWE1jN2JrcFNLVGRKT1h4SVEwem43UTA3MjJnVHp5clBmNHJv?=
- =?utf-8?B?aHJEZFNYUEhZU3VrNGFHR3B5VkFweHpUanBVMUFJcUhtYzc4YlFaWHVRbWd2?=
- =?utf-8?B?bis3THJ6enhCbFVsVEFCdmVrc2lEMzlBemM4bXI5eXQvV2JCWkNXVjBZZUdQ?=
- =?utf-8?B?ZnhQTWxHMWgyK05IZG5STDhPNjVvb2dmRHVkTEUwNWlqNjcra3NYdVV5cXgy?=
- =?utf-8?B?N3RETlgrSGJvQTNIMHowQ0ZRYkxnTEsySkdMZXBhcjFGeVZZUHV2cDRSbEIx?=
- =?utf-8?B?ZmFaQnhOdlBTZndxeTBXSkNjbEZNVnhSN0lWenpXbmtOODltV0JxTmtORFdr?=
- =?utf-8?B?OHhsTHYyeDcxQ3Q1cWJtV0pwSUJoeUVQUzQ0bHJUWGw2ZDh3WTZGa1ZsaUxz?=
- =?utf-8?B?amx6cXVWMlhjcUpwUTB0TndZNWtqeXdUVmdZcjVIK1k0VFRaL2gwUkk2OTlW?=
- =?utf-8?B?SlhmV1Y3TEFYWGVOaXI2NFN2QTZQQzZRZ1R5K3ptaFBDMTVtdFZ6RWd6VHRa?=
- =?utf-8?B?ZVA4NGlNdUtDZkQ2NnR0MnI1UHZrNk5wVS8wcWRMRitZUnNRZkI2TkVrNUFr?=
- =?utf-8?B?NUVySE80b05RTzlVNG95QjZNMHdKS2VQSVpKVzd5Y0VtbDRUYTRDTzM4RUQv?=
- =?utf-8?B?enZSNVgvUEJvQnFlZkhRTktnWVZIdXV6QTFnRlFoQ3lzRDRhb3FYUUprVDNl?=
- =?utf-8?Q?fOogt2I8m6BhSlIo=3D?=
+	=?utf-8?B?MHBlcHdDVmRSUDI2b01rdGdCb05uNExTK0loWDlyR0ZMWkdnaUZ2eTdJb01t?=
+ =?utf-8?B?bjc2VWxqZWZEOHJnUExIZko4WjJ4VmxTZXlNOHcrdERGbXlzSHdxUG5SblFn?=
+ =?utf-8?B?TG8yTVo4T3hoWFpCeE5DeGVkMS9LVXZrdVUwd2hwLzNuRHh3a0d0Q0k5RWVH?=
+ =?utf-8?B?THFrNnZCeGN3UmpkTEE0Y1pkcmJhcXRrNkozMmdYNmZjN1ZuS2NPb244eUow?=
+ =?utf-8?B?alhCdFFiL2NUNEUwN05rSHZiaFlNS3BIMmxMSitmL3BreStnQkVRVXZwUEJ1?=
+ =?utf-8?B?NG5PSWxWQ29kaFVjS2hzVDJrZDZibDF5eEpPSU8wQmJqTm9OanhPSVd1NXdO?=
+ =?utf-8?B?TC9CbGcxSFlXV3F3VGlZc09oR1M2M0EyME9lOGQrL2FMbnB4Q0FZQ2dZeWNJ?=
+ =?utf-8?B?d3ZQakRhd2VFblRaSVJyYk1tNHVwUW42cEhobC9pYjdUSFVDRHMrbmNKc3pC?=
+ =?utf-8?B?V0pnQlY2LzJaTjl1N0NqdEhaRThuOFU1cDE0R20wdHFwWWw1MDBjOTJTWU9Z?=
+ =?utf-8?B?eG9WdnoveGxqNUMrdndneHQ4NjVwK0tpNldsMjBtTEc4TVovY1VNT0NDdncz?=
+ =?utf-8?B?OEREdDBRbVdBVjVjejdjZ2Z4TzlFSFRMZGZuaFNMM3JDbGp6N0pqMmNTckRk?=
+ =?utf-8?B?WWhLdFFSN2JYRFM2S0xSSmdhbXM4UU9yUGxaTVlBdHg5TkNac3NkSXNPa2ZP?=
+ =?utf-8?B?SGc2eGN5TytvUmJJN0ZUSjdIblhZVjBSVjBhUG5XUGNqRmxKcGZWSi9hWUVH?=
+ =?utf-8?B?WjdKQnNyVHd4a2lBcjhCdm1LL05Ib3NuSi8yZ3IvS1pjZC9LcDVCd0hJZXRi?=
+ =?utf-8?B?OTRLdkVEYkJGUk45b1ZreTAvSzFoaWNWb3pTd2RzdTBwdjFJRkRpamJxUWlG?=
+ =?utf-8?B?UUFNVjVUQlZJeW40dEEwTGU2OVhoY2RPL01FeGc3VFNoNUYrbEtaN0t3N0tz?=
+ =?utf-8?B?UTQ0NFk2aHJNQ1lCQnJoK0J3T05SWVJNOHo1RzZ0aWlmZXhqTmU5eENpTWZS?=
+ =?utf-8?B?L2pqS29qWE05RnF3R1dMYU1HMzZHTnhIYlRFK2hOSXo0NzdlejNQRlhteWdT?=
+ =?utf-8?B?NVBnUUxNK1VKRjJTK2NZNmxtMUxzeUlmOUgyZXVhRGw0Q1IrQkFadjNUNEND?=
+ =?utf-8?B?TDZaKzJWbHZXL05Ua1lURUo4RUFWNHNmL0x0MkRmbnFlVFk4Slp4Z20wTWNq?=
+ =?utf-8?B?RS8vNGd1RUxBSXp6VjYvNnJybWs5ZXA4SXNES1JkUkJ0RTc2eVBBTnAyYndL?=
+ =?utf-8?B?ZG5maWxDT1MxeVVCMzVUL25Wb2RlUDNxdDVYSXpETzErQ3ZEUThWZElIT3Fp?=
+ =?utf-8?B?Q0tOTzdxb1l6MGhEdnVjTUp0MDJrYTlvNmZiZUZxdXdkblZBSHBwc3Fua3lo?=
+ =?utf-8?B?R1p0UzdzVHc3NjROOGFrM3F4RFJ1bk1iM2VIT0RlK3lUaUozMWxEaUhCTWt5?=
+ =?utf-8?B?cGMrT1RaNVM2cEdodHM0U1Z6dURWaCt2YWhPYTFkUGRyMGErckcxVFJpcWRT?=
+ =?utf-8?B?Q0xmTjlyU0s1eS95dTRZYUdIaVlPQ0FOb0ExQzVwMzNucVF1ZnAzOGdxb0Ir?=
+ =?utf-8?B?ZDVscks3UFZGZWVEbG5SRERoK1VXZll0ODA0cUJkb2srZFRuSzlIZHBUTERF?=
+ =?utf-8?B?OHJNd1FEQnJ6ZmFlRkxKd3I2a1pOUVg4SGhvU0pxaEZaTEczenFRZldFS245?=
+ =?utf-8?B?R01CZnYycHdaNHNFSlVaMFdzcVNDTnZsY1M5U20wNXRldlhRNVNZOTJXOEp4?=
+ =?utf-8?B?SkNIbEV3YS9QakU3WkpqS1Q4bVhzemxoNDU4SEZFS2dSYSswaFR6RGtsL0kz?=
+ =?utf-8?B?U1g1c3ViTE10U3E2clczR0ZPT2hxdnp2a3V2WHNkYjVqcjVKSVc1SmpZeFJh?=
+ =?utf-8?B?VGVVNkpIb2FyYjIycktQR3RMZzRzdHBIcjRnMHRQeXBoUmtXZzhYRHFMS1hE?=
+ =?utf-8?B?eTNtVDExMzg5VTdmVEJvSm8xSEFuUUN2ejBaY29lQ05UczN1T0RNd0tCV016?=
+ =?utf-8?B?QTlXK2NBM3dqd0lmcElmMTE1TzZYajIzeElmNUNRd2NEZjVHTkpQRDdnOXdN?=
+ =?utf-8?B?d1FhM2wxdmF2YlV3OFpoMmY4bEt2eWlxWGM1eGxubjBlVmUyMnhGTFNFVCtU?=
+ =?utf-8?B?WWZPeTBWMWQrdHpmaWtxV29YMHRqSm94L1owN0tvK0huanRHanc3WEtnSHdy?=
+ =?utf-8?B?enNtdzdyUThYa3JvN0RsTCtRZFZIS2Z6ZmdKNGt4T1dldDdYSWpyREozeFFU?=
+ =?utf-8?B?WjBhN1RKc1VvdUV2cFkzM1ptajVmZldNcUYxQzZVL3JPL3RpN2ZKdUE1SEpq?=
+ =?utf-8?B?b1oyN3BkT2Npckw5Vklzd1JvOFRGcG9nQmxhbThGOXRZb0JVeDFZQkUySUpu?=
+ =?utf-8?Q?SYIO3n5njrzjrzQg=3D?=
 X-OriginatorOrg: advantech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e3ff2f50-7773-4185-1633-08df547f9048
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6558a57e-9e4d-4b17-808a-08df547f9c65
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR02MB7150.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:31:36.9408
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:31:57.2857
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: a77d40d9-dcba-4dda-b571-5f18e6da853f
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FLaj5tuZ+ywkagjGcPEkq0rS2M28qEvmgVjrqKGt8mog2PYcNAtkDC6nskBBvjiDmlYr12/uhWtn9XpcLX2BD+cbfU+zJsQfDPQoYc1O9Mw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR02MB5911
+X-MS-Exchange-CrossTenant-UserPrincipalName: KTYyVUZgEKYFQj2x+MoVCQWe3qIGgIdPR7XEL3fPA4IUcCPsCQX5Dw74hYIi0l5BUXE5NSJ1nxCudvawaVJ64IGokaiQG8tEyDlUm6xEpC8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR02MB7596
 
-Add a GPIO controller driver for Advantech EIO embedded controllers.
-It uses the eio_core PMC interface to communicate with the
-embedded controller, reading and writing GPIO registers through PMC
-operations. It is designed as a child driver of the eio_core MFD driver
-and is automatically probed when the core driver is loaded.
+Add a backlight controller driver for Advantech EIO embedded controllers.
+The driver communicates with the embedded controller through PMC operations
+via the eio_core framework.
+
+Designed as a child driver of the eio_core MFD driver and is automatically
+probed when the core driver is loaded.
 
 Signed-off-by: Ramiro Oliveira <ramiro.oliveira@advantech.com>
 ---
- MAINTAINERS             |   1 +
- drivers/gpio/Kconfig    |   6 ++
- drivers/gpio/Makefile   |   1 +
- drivers/gpio/gpio-eio.c | 272 ++++++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 280 insertions(+)
+ MAINTAINERS                      |   1 +
+ drivers/video/backlight/Kconfig  |   6 ++
+ drivers/video/backlight/Makefile |   1 +
+ drivers/video/backlight/eio_bl.c | 214 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 222 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 2e38605883a2..636bf2bff5b9 100644
+index 53c849898f8b..e5cb7a68e411 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -645,6 +645,7 @@ F:	drivers/scsi/advansys.c
- ADVANTECH EIO DRIVER
- M:	Ramiro Oliveira <ramiro.oliveira@advantech.com>
- S:	Maintained
-+F:	drivers/gpio/gpio-eio.c
+@@ -649,6 +649,7 @@ F:	drivers/gpio/gpio-eio.c
+ F:	drivers/hwmon/eio-hwmon.c
+ F:	drivers/i2c/busses/i2c-eio.c
  F:	drivers/mfd/eio_core.c
++F:	drivers/video/backlight/eio_bl.c
  F:	include/linux/mfd/eio.h
  
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 20c01eb8a12c..b78ff33d9289 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -335,6 +335,12 @@ config GPIO_DWAPB
- 	  Say Y or M here to build support for the Synopsys DesignWare APB
- 	  GPIO block.
+ ADVANTECH SWBTN DRIVER
+diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
+index dbf4ca23a9b6..ff635bc15a58 100644
+--- a/drivers/video/backlight/Kconfig
++++ b/drivers/video/backlight/Kconfig
+@@ -522,6 +522,12 @@ config BACKLIGHT_RAVE_SP
+ 	help
+ 	  Support for backlight control on RAVE SP device.
  
-+config GPIO_EIO
-+	tristate "Advantech EIO GPIO"
-+	depends on MFD_EIO
++config BACKLIGHT_EIO
++	tristate "Advantech EIO Backlight"
++	depends on MFD_EIO && BACKLIGHT_CLASS_DEVICE
 +	help
-+	  Say Y or M to build support for Advantech EIO GPIO block.
++	  Backlight driver for Advantech EIO.
 +
- config GPIO_EIC_SPRD
- 	tristate "Spreadtrum EIC support"
- 	depends on ARCH_SPRD || COMPILE_TEST
-diff --git a/drivers/gpio/Makefile b/drivers/gpio/Makefile
-index 8e9b51717404..363d855bddce 100644
---- a/drivers/gpio/Makefile
-+++ b/drivers/gpio/Makefile
-@@ -68,6 +68,7 @@ obj-$(CONFIG_GPIO_DLN2)			+= gpio-dln2.o
- obj-$(CONFIG_GPIO_DS4520)		+= gpio-ds4520.o
- obj-$(CONFIG_GPIO_DWAPB)		+= gpio-dwapb.o
- obj-$(CONFIG_GPIO_EIC_SPRD)		+= gpio-eic-sprd.o
-+obj-$(CONFIG_GPIO_EIO)			+= gpio-eio.o
- obj-$(CONFIG_GPIO_ELKHARTLAKE)		+= gpio-elkhartlake.o
- obj-$(CONFIG_GPIO_EM)			+= gpio-em.o
- obj-$(CONFIG_GPIO_EN7523)		+= gpio-en7523.o
-diff --git a/drivers/gpio/gpio-eio.c b/drivers/gpio/gpio-eio.c
+ config BACKLIGHT_LED
+ 	tristate "Generic LED based Backlight Driver"
+ 	depends on LEDS_CLASS && OF
+diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
+index 34469711c6cd..724246242526 100644
+--- a/drivers/video/backlight/Makefile
++++ b/drivers/video/backlight/Makefile
+@@ -31,6 +31,7 @@ obj-$(CONFIG_BACKLIGHT_CGBC)		+= cgbc_bl.o
+ obj-$(CONFIG_BACKLIGHT_CLASS_DEVICE)	+= backlight.o
+ obj-$(CONFIG_BACKLIGHT_DA903X)		+= da903x_bl.o
+ obj-$(CONFIG_BACKLIGHT_DA9052)		+= da9052_bl.o
++obj-$(CONFIG_BACKLIGHT_EIO)		+= eio_bl.o
+ obj-$(CONFIG_BACKLIGHT_EP93XX)		+= ep93xx_bl.o
+ obj-$(CONFIG_BACKLIGHT_GPIO)		+= gpio_backlight.o
+ obj-$(CONFIG_BACKLIGHT_HP680)		+= hp680_bl.o
+diff --git a/drivers/video/backlight/eio_bl.c b/drivers/video/backlight/eio_bl.c
 new file mode 100644
-index 000000000000..3681f11fc744
+index 000000000000..95bd963d7a21
 --- /dev/null
-+++ b/drivers/gpio/gpio-eio.c
-@@ -0,0 +1,272 @@
++++ b/drivers/video/backlight/eio_bl.c
+@@ -0,0 +1,214 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * GPIO driver for Advantech EIO Embedded controller.
++ * Backlight driver for Advantech EIO Embedded controller.
 + *
 + * Copyright (C) 2025 Advantech Corporation. All rights reserved.
 + */
 +
++#include <linux/backlight.h>
 +#include <linux/errno.h>
-+#include <linux/gpio/driver.h>
 +#include <linux/mfd/core.h>
 +#include <linux/mfd/eio.h>
 +#include <linux/module.h>
++#include <linux/uaccess.h>
 +
-+#define EIO_GPIO_MAX_PINS	48
-+#define EIO_GPIO_WRITE		0x18
-+#define EIO_GPIO_READ		0x19
++#define PMC_BL_WRITE		0x20
++#define PMC_BL_READ		0x21
 +
-+#define EIO_GPIO_DIR_IN 0
-+#define EIO_GPIO_DIR_OUT 1
++#define BL_CTRL_STATUS		0x00
++#define BL_CTRL_ENABLE		0x12
++#define BL_CTRL_ENABLE_INVERT	0x13
++#define BL_CTRL_DUTY		0x14
++#define BL_CTRL_INVERT		0x15
++#define BL_CTRL_FREQ		0x16
 +
-+#define EIO_GPIO_DEV_AVAILABLE BIT(0)
++#define BL_MAX			2
 +
++#define BL_STATUS_AVAIL		0x01
++#define BL_ENABLE_OFF		0x00
++#define BL_ENABLE_ON		0x01
++#define BL_ENABLE_AUTO		BIT(1)
 +
-+struct eio_gpio_dev {
-+	unsigned long avail;
-+	int max;
-+	struct gpio_chip chip;
-+	struct device *dev;
++#define THERMAL_MAX		100
++
++struct eio_bl_dev {
++	struct device *mfd;
++	u32 bri_freq;
++	u8 bri_invert;
++	u8 bl_power_invert;
++	u8 status;
++	u8 enabled;
++	u8 id;
 +};
 +
-+static struct {
-+	int size;
-+	bool write;
-+} eio_gpio_ctrl_param[] = {
-+	{ 0x01, false }, { 0x00, false }, { 0x00, false }, { 0x02, false },
-+	{ 0x01, false }, { 0x00, false }, { 0x00, false }, { 0x00, false },
-+	{ 0x00, false }, { 0x00, false }, { 0x00, false }, { 0x00, false },
-+	{ 0x00, false }, { 0x00, false }, { 0x00, false }, { 0x00, false },
-+	{ 0x01, true  }, { 0x01, true  }, { 0x02, true  }, { 0x02, true  },
-+	{ 0x02, false }, { 0x10, false }
-+};
-+
-+enum gpio_ctrl {
-+	EIO_GPIO_STATUS = 0x0,
-+	EIO_GPIO_GROUP_AVAIL = 0x3,
-+	EIO_GPIO_ERROR = 0x04,
-+	EIO_GPIO_PIN_DIR = 0x10,
-+	EIO_GPIO_PIN_LEVEL = 0x11,
-+	EIO_GPIO_GROUP_DIR = 0x12,
-+	EIO_GPIO_GROUP_LEVEL = 0x13,
-+	EIO_GPIO_MAPPING = 0x14,
-+	EIO_GPIO_NAME = 0x15
-+};
-+
-+static struct {
-+	int group;
-+	int port;
-+} group_map[] = {
-+	{ 0, 0 }, { 0, 1 },
-+	{ 1, 0 }, { 1, 1 },
-+	{ 2, 0 }, { 2, 1 },
-+	{ 3, 0 }, { 3, 1 },
-+	{ 3, 2 }, { 3, 3 },
-+	{ 3, 4 }, { 3, 5 },
-+	{ 3, 6 }, { 3, 7 }
-+};
-+
-+static int pmc_write(struct device *mfd_dev, u8 ctrl, u8 dev_id, void *data)
++static int pmc_write(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
 +{
 +	struct pmc_op op = {
-+		 .cmd       = EIO_GPIO_WRITE,
-+		 .control   = ctrl,
-+		 .device_id = dev_id,
-+		 .payload   = (u8 *)data,
++		.cmd       = PMC_BL_WRITE,
++		.control   = ctrl,
++		.device_id = dev_id,
++		.payload   = (u8 *)data,
++		.size      = (ctrl == BL_CTRL_FREQ) ? 4 : 1,
 +	};
 +
-+	if (ctrl >= ARRAY_SIZE(eio_gpio_ctrl_param))
-+		return -EINVAL;
-+
-+	if (!eio_gpio_ctrl_param[ctrl].write)
-+		return -EINVAL;
-+
-+	op.size = eio_gpio_ctrl_param[ctrl].size;
-+
-+	return eio_core_pmc_operation(mfd_dev, &op);
++	return eio_core_pmc_operation(mfd, &op);
 +}
 +
-+static int pmc_read(struct device *mfd_dev, u8 ctrl, u8 dev_id, void *data)
++static int pmc_read(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
 +{
 +	struct pmc_op op = {
-+		 .cmd       = EIO_GPIO_READ,
-+		 .control   = ctrl,
-+		 .device_id = dev_id,
-+		 .payload   = (u8 *)data,
++		.cmd       = PMC_BL_READ,
++		.control   = ctrl,
++		.device_id = dev_id,
++		.payload   = (u8 *)data,
++		.size      = (ctrl == BL_CTRL_FREQ) ? 4 : 1,
 +	};
 +
-+	if (ctrl >= ARRAY_SIZE(eio_gpio_ctrl_param))
-+		return -EINVAL;
-+
-+	op.size = eio_gpio_ctrl_param[ctrl].size;
-+
-+	return eio_core_pmc_operation(mfd_dev, &op);
++	return eio_core_pmc_operation(mfd, &op);
 +}
 +
-+static int get_dir(struct gpio_chip *chip, unsigned int offset)
++static int bl_update_status(struct backlight_device *bl)
 +{
-+	u8 dir;
++	struct eio_bl_dev *eio_bl = bl_get_data(bl);
++	u8 duty = clamp_val(backlight_get_brightness(bl), 0, THERMAL_MAX);
++	u8 sw = !(backlight_is_blank(bl));
 +	int ret;
 +
-+	ret = pmc_read(chip->parent, EIO_GPIO_PIN_DIR, offset, &dir);
++	/* Setup PWM duty */
++	ret = pmc_write(eio_bl->mfd, BL_CTRL_DUTY, eio_bl->id, &duty);
 +	if (ret)
 +		return ret;
 +
-+	return dir ? GPIO_LINE_DIRECTION_OUT : GPIO_LINE_DIRECTION_IN;
++	/* Setup backlight enable pin */
++	return pmc_write(eio_bl->mfd, BL_CTRL_ENABLE, eio_bl->id, &sw);
 +}
 +
-+static int dir_input(struct gpio_chip *chip, unsigned int offset)
++static int bl_get_brightness(struct backlight_device *bl)
 +{
-+	u8 dir = EIO_GPIO_DIR_IN;
-+
-+	return pmc_write(chip->parent, EIO_GPIO_PIN_DIR, offset, &dir);
-+}
-+
-+static int dir_output(struct gpio_chip *chip, unsigned int offset, int value)
-+{
++	struct eio_bl_dev *eio_bl = bl_get_data(bl);
++	u8 duty = 0;
 +	int ret;
-+	u8 dir = EIO_GPIO_DIR_OUT;
-+	u8 val = value;
 +
-+	ret = pmc_write(chip->parent, EIO_GPIO_PIN_DIR, offset, &dir);
++	ret = pmc_read(eio_bl->mfd, BL_CTRL_DUTY, eio_bl->id, &duty);
++
 +	if (ret)
 +		return ret;
 +
-+	return pmc_write(chip->parent, EIO_GPIO_PIN_LEVEL, offset, &val);
++	return duty;
 +}
 +
-+static int gpio_get(struct gpio_chip *chip, unsigned int offset)
-+{
-+	u8 level;
-+	int ret;
++static const struct backlight_ops bl_ops = {
++	.get_brightness = bl_get_brightness,
++	.update_status	= bl_update_status,
++	.options	= BL_CORE_SUSPENDRESUME,
++};
 +
-+	ret = pmc_read(chip->parent, EIO_GPIO_PIN_LEVEL, offset, &level);
++static int bl_init(struct eio_bl_dev *eio_bl, int id,
++		   struct backlight_properties *props)
++{
++	int ret;
++	struct device *dev = eio_bl->mfd;
++
++	/* Check EC-supported backlight */
++	ret = pmc_read(dev, BL_CTRL_STATUS, id, &eio_bl->status);
 +	if (ret)
 +		return ret;
 +
-+	return !(!(level));
-+}
-+
-+static int gpio_set(struct gpio_chip *chip, unsigned int offset, int value)
-+{
-+	u8 val = value;
-+
-+	return pmc_write(chip->parent, EIO_GPIO_PIN_LEVEL, offset, &val);
-+}
-+
-+static int eio_gpio_init_valid_mask(struct gpio_chip *chip, unsigned long *valid_mask,
-+		unsigned int n_gpios)
-+{
-+	struct eio_gpio_dev *eio_gpio = gpiochip_get_data(chip);
-+	*valid_mask = eio_gpio->avail;
-+
-+	return 0;
-+}
-+
-+static int check_gpio_dev_available(struct device *dev)
-+{
-+	u8  data;
-+	int ret;
-+
-+	ret = pmc_read(dev, EIO_GPIO_STATUS, 0, &data);
-+	if (ret)
-+		return ret;
-+
-+	if (!(data & EIO_GPIO_DEV_AVAILABLE))
++	if (!(eio_bl->status & BL_STATUS_AVAIL)) {
++		dev_dbg(dev, "eio_bl%d hardware report disabled.\n", id);
 +		return -ENODEV;
-+
-+	return 0;
-+}
-+
-+static int check_pin(struct device *dev, int pin)
-+{
-+	int bit, group, ret;
-+	u16 data;
-+
-+	/* Get pin mapping */
-+	ret = pmc_read(dev, EIO_GPIO_MAPPING, pin, &data);
-+	if (ret)
-+		return ret;
-+
-+	if ((data & 0xFF) >= ARRAY_SIZE(group_map))
-+		return -EINVAL;
-+
-+	group = group_map[data & 0xFF].group;
-+	bit   = data >> 8;
-+
-+	/* Check mapped pin */
-+	ret = pmc_read(dev, EIO_GPIO_GROUP_AVAIL, group, &data);
-+	if (ret)
-+		return ret;
-+
-+	return data & BIT_ULL(bit) ? 0 : -EOPNOTSUPP;
-+}
-+
-+static int gpio_init(struct device *mfd, struct eio_gpio_dev *eio_gpio)
-+{
-+	int ret, i;
-+
-+	ret = check_gpio_dev_available(mfd);
-+	if (ret)
-+		return dev_err_probe(eio_gpio->dev, ret, "GPIO device not available");
-+
-+	eio_gpio->avail = 0;
-+
-+	for (i = 0 ; i < EIO_GPIO_MAX_PINS ; i++) {
-+		ret = check_pin(mfd, i);
-+		if (ret)
-+			continue;
-+
-+		eio_gpio->avail |= BIT(i);
-+		eio_gpio->max = i + 1;
 +	}
 +
-+	return eio_gpio->max ? 0 : -EOPNOTSUPP;
-+}
-+
-+static int gpio_probe(struct platform_device *pdev)
-+{
-+	int ret;
-+	struct device *dev = &pdev->dev;
-+	struct eio_gpio_dev *eio_gpio;
-+	struct eio_dev *eio_dev = dev_get_drvdata(dev->parent);
-+
-+	if (!eio_dev)
-+		return -ENODEV;
-+
-+	eio_gpio = devm_kzalloc(dev, sizeof(*eio_gpio), GFP_KERNEL);
-+	if (!eio_gpio)
-+		return -ENOMEM;
-+
-+	eio_gpio->dev = dev;
-+
-+	ret = (gpio_init(dev->parent, eio_gpio));
++	ret = pmc_read(dev, BL_CTRL_DUTY, id, &props->brightness);
 +	if (ret)
 +		return ret;
 +
-+	eio_gpio->chip.parent = dev->parent;
-+	eio_gpio->chip.ngpio = eio_gpio->max;
-+	eio_gpio->chip.label = KBUILD_MODNAME;
-+	eio_gpio->chip.owner = THIS_MODULE;
-+	eio_gpio->chip.direction_input = dir_input;
-+	eio_gpio->chip.get = gpio_get;
-+	eio_gpio->chip.direction_output = dir_output;
-+	eio_gpio->chip.set = gpio_set;
-+	eio_gpio->chip.get_direction = get_dir;
-+	eio_gpio->chip.base = -1;
-+	eio_gpio->chip.can_sleep = true;
-+	eio_gpio->chip.init_valid_mask = eio_gpio_init_valid_mask;
++	ret = pmc_read(dev, BL_CTRL_INVERT, id, &eio_bl->bri_invert);
++	if (ret)
++		return ret;
 +
-+	return devm_gpiochip_add_data(dev, &eio_gpio->chip, eio_gpio);
++	ret = pmc_read(dev, BL_CTRL_FREQ, id, &eio_bl->bri_freq);
++	if (ret)
++		return ret;
++
++	ret = pmc_read(dev, BL_CTRL_ENABLE_INVERT, id, &eio_bl->bl_power_invert);
++	if (ret)
++		return ret;
++
++	/* Read power state */
++	ret = pmc_read(dev, BL_CTRL_ENABLE, id, &eio_bl->enabled);
++	if (ret)
++		return ret;
++
++	props->power = eio_bl->enabled ? BACKLIGHT_POWER_ON : BACKLIGHT_POWER_OFF;
++
++	return 0;
 +}
 +
-+static struct platform_driver gpio_driver = {
-+	.probe  = gpio_probe,
-+	.driver = { .name = KBUILD_MODNAME, },
++static int bl_probe(struct platform_device *pdev)
++{
++	u8 id;
++	struct device *dev = &pdev->dev;
++	struct eio_dev *eio_dev = dev_get_drvdata(dev->parent);
++
++	if (!eio_dev) {
++		dev_err(dev, "eio_core not present\n");
++		return -ENODEV;
++	}
++
++	for (id = 0; id < BL_MAX; id++) {
++		int ret;
++		char name[32];
++		struct backlight_properties props;
++		struct eio_bl_dev *eio_bl;
++		struct backlight_device *bl;
++
++		memset(&props, 0, sizeof(props));
++		props.type           = BACKLIGHT_RAW;
++		props.max_brightness = THERMAL_MAX;
++		props.power          = BACKLIGHT_POWER_OFF;
++		props.brightness     = props.max_brightness;
++		props.scale	     = BACKLIGHT_SCALE_NON_LINEAR;
++
++		eio_bl = devm_kzalloc(dev, sizeof(*eio_bl), GFP_KERNEL);
++		if (!eio_bl)
++			return -ENOMEM;
++
++		eio_bl->mfd = dev->parent;
++		eio_bl->id  = id;
++
++		ret = bl_init(eio_bl, id, &props);
++		if (ret) {
++			dev_dbg(dev, "%d No Backlight %u enabled!\n", ret, id);
++			continue;
++		}
++
++		snprintf(name, sizeof(name), "%s%u", pdev->name, id);
++
++		bl = devm_backlight_device_register(dev, name, dev, eio_bl, &bl_ops, &props);
++		if (IS_ERR(bl)) {
++			ret = PTR_ERR(bl);
++			if (ret == -EPROBE_DEFER)
++				return ret;
++
++			dev_err(dev, "register %s failed: %d\n", name, ret);
++			continue;
++		}
++	}
++
++	return 0;
++}
++
++static struct platform_driver bl_driver = {
++	.probe  = bl_probe,
++	.driver = {
++		.name = "eio_bl",
++	},
 +};
 +
-+module_platform_driver(gpio_driver);
++module_platform_driver(bl_driver);
 +
 +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
 +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
-+MODULE_DESCRIPTION("GPIO driver for Advantech EIO embedded controller");
++MODULE_DESCRIPTION("Backlight driver for Advantech EIO embedded controller");
 +MODULE_LICENSE("GPL");
 
 -- 
