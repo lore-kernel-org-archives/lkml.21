@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628349;
-	b=qtmvMK6jO2CGLmeV1yeLj71GX61jeNyLnrvSU6Mczg1yWSXD+cy4nZT5LfFZ69ruUJmA
-	 uXgsdyxnV4A7tCF4UArsGYNJ+qeMCTbQ51tlJb04PmuW9OIn6bxTzwv36FHP81FpUMEgt
-	 tNchrWtX7bp9ULZH71h0bRWWN+RQSPziYxsMSZA55cmVGTjCMdqDrR+U4ZlQsG/Uf550O
-	 Kbayz27/FkbIXzBRfs4codvY8d7Z8bnsOYrKHwie0OafpTVOqkSZzLi1ckLULzbkfN42V
-	 A4ucVmNwyDipO/5gShjT2CMUk3MsPHYHyQSVq7KSqqTzBTJK79TKfOsu0jcUSZyecCA==
+	t=1796628372;
+	b=vPOFzZG6q2Hewvu6iTMCO7BqA0OTcKUehze7IwQk343CjcnJIxpockmUta0AbBTuJG9U
+	 Sow8AtxvNMRBHx1FxnK316jxJnvtbRa1t4V+yhpQKYLbKtFKzo3TcSJasm2800W6QlflR
+	 t/yrO6HIOavCKdw6xKfo7VDVpmlxGOiMYPoYa+y4K3h8yj3e01RSUKDgCgZJngC79FQpm
+	 JmSqyTu5yslm9oStRHeZu4aUsMuNvTjEF3uGcWAh+akiA2shizXbvDL9gCRdE9m2gPp4F
+	 aW2uvMNmzhFaoMdBT8IBD3fv9xEb7TkFx6o2UJz164EiSegH/rJYrP2H0unnSxvbrMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628349;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=6ez8uIb7hb86ywyKz/C3U4mSasGh5xHzf1hPAkrYTOs=;
-	b=a1gODPwIdl6+68hImhrqDJhq3tPw/v/tvUsQQBLddLX6+iMdF6GKhey2wXIR2jdZn3AY
-	 5O5xQoNVBKnf/IhaCFGHxAn8sxH9+kxtzGq/MgYwMKAlov/V+Fv+3zEC4BJTZ2WQEKuyU
-	 Ku3a4TCyO6hLpO20tVjC7WHKypxZQM5xyzqjy/wabBNVfHeyjlBRDe1/Axh+aXmxFmUu+
-	 jFg3gaEfHuAVQRjdhBugPY4x3elIUsB9L4g9rAHclDQ5ZAg0GVjCKMEOKuE9N6uVb2Mp9
-	 yEVN6GaFroXaKfMX9q/eudaW9q9FZSy1yfxw9u6vTL8oD1yRU7uKSZjmUlNzMkbb5hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628372;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:From:To:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OLlVkVZt6dmjQO1czBIoBn5GOGrq+XFz5W0hrWtbzRk=;
+	b=3QGaiW7Cp+HzqY6vIVXDHxEQ5OIEFoFfSl9V81xHmfGcl8yX3Wy+lsH8NCG19D5fRNaT
+	 8AZulBBKB9oNRDxeweXkfmCxfTBlXOetgyMnoOXbqq+MW7XJCfLWoWfmuY8yvGypqlBrv
+	 5zvx99v3GYAoCMD4JYpvvGPT7A54h0IXR8KKTts8ZasmN0+Phrbhg5BOzEpBzOzBLyYbK
+	 cKi7JKQBNxPJkua0YXVqFPRlG5Fusp3kPlvq1B5/LgF6JNUMATgKMdwSQXBsDCvukiWIx
+	 Q5QneDZO/u0Wsfjyr3QUjSgkskyizriGU1kCU5HS6Q+dzJ1pw/JTYCBhirprwai2SeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RjvLyApH;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cYN8ZJ2l;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E936606A31D;
-	Mon,  7 Dec 2026 07:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E936606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFED606A333
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFED606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RjvLyApH
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6ff775a44;
-	Mon, 7 Dec 2026 15:25:37 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: andrew@lunn.ch
-Cc: olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2] net: dsa: mv88e6xxx: Fix potential IRQ domain leak in polling setup
-Date: Mon,  7 Dec 2026 15:25:36 +0800
-Message-ID: <20261207072536.2457908-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cYN8ZJ2l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796628372; x=1828164372;
+  h=message-id:date:mime-version:cc:subject:from:to:
+   references:in-reply-to:content-transfer-encoding;
+  bh=OLlVkVZt6dmjQO1czBIoBn5GOGrq+XFz5W0hrWtbzRk=;
+  b=cYN8ZJ2labZrISizBX8eoym6OfIfIhlJEGq9OxXeUk2pkMHC8m3eOBQQ
+   5b2dwB1Bz5Ge8to6x+yPEgltjXeIzgiyaTsIxOLYcEFPT1a22jr2FPPaG
+   iiUJiOjRoAeJcAbKeQb3jzk0HiJznkmL6rkYd4VoBF5iMLo8CCIwoWVhu
+   YyZ/3RVSw/CWejT3CzDIB5nHllOB7Y9OgvRl/3k2iuGmmnPyeVzdkl6RA
+   +X/f7elNQYxaycLFEldF+Rrlz++pwBqNdaPoWGU3uH6QFuBqOpcEZGeFH
+   SNVRh3flzr1CMtG3mkPSz4XTp6Te+9JqA5IcoZDOJZaYMwPp5it7L9f8j
+   g==;
+X-CSE-ConnectionGUID: GIH+2nSNR6i+Q3u2oKzJjg==
+X-CSE-MsgGUID: 9K+lzLkyQtWfvvo0IrasUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5604662"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5604662"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:26:11 -0800
+X-CSE-ConnectionGUID: DM8e2njyTqq6WZPNdHMDVg==
+X-CSE-MsgGUID: /CqMRkkJRsu5Sq6jzfy+/g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15134696"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:26:09 -0800
+Message-ID: <6daefcdf-7b16-480c-b650-70ab3d0bc45f@linux.intel.com>
+Date: Mon, 7 Dec 2026 15:26:06 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,52 +72,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24f64d3bb03a1kunm88a62ad9102ef4
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSR1PVkhOTUhNTEkeHk0aSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RjvLyApHiwdLKBPwUF5PmE/y3ZiQkV/ICLXZkrx42RmeaxOQVDESBUYacwR7btKBLRl+O/orpWlcZjHQfCYY6O6wibb5houxH/s5HGMij4OnoTJqIEqjVgfW4OKHZ6KBrkz3YCJwIJiQMqJ0i33yAHV9H+SxESSjzr+jR5TuylU=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=6ez8uIb7hb86ywyKz/C3U4mSasGh5xHzf1hPAkrYTOs=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Cc: Elkin Cruz <elkin@google.com>, Ahmed Abdelfattah
+ <me@ahmedabdelfattah.dev>, Runyu Xiao <runyu.xiao@seu.edu.cn>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/7] iommu/vt-d: Set up scalable mode context entries for
+ DMA aliases
+From: Baolu Lu <baolu.lu@linux.intel.com>
+To: Joerg Roedel <joro@8bytes.org>
+References: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
+ <20261207063418.2193300-3-baolu.lu@linux.intel.com>
+Content-Language: en-US
+In-Reply-To: <20261207063418.2193300-3-baolu.lu@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Polling setup creates the common IRQ resources before starting its
-worker. If worker creation fails, probe skips the IRQ cleanup path.
+On 12/7/2026 2:34 PM, Lu Baolu wrote:
+> From: Ahmed Abdelfattah<me@ahmedabdelfattah.dev>
+> 
+> In scalable mode, devices behind a PCIe-to-PCI bridge can't do DMA at
+> all. Their requests carry the bridge's alias requester ID, and the
+> context entry for that ID is never written, so every request faults:
+> 
+>    DMAR: [DMA Read NO_PASID] Request device [0000:02:00.0]
+>      fault addr 0xfffff000 [fault reason 0x02]
+>      Present bit in context entry is clear
+> 
+> pci_pasid_table_setup() and pci_pasid_table_teardown() only act when
+> they are called for the device itself. pci_for_each_dma_alias() reports
+> an alias that comes from an upstream bridge with the bridge as @pdev,
+> so these aliases are skipped. An identity domain doesn't help either,
+> as the device still needs the context entry.
+> 
+> Legacy mode is fine, because domain_context_mapping_cb() and
+> domain_context_clear_one_cb() have no such check, and the same check
+> was already removed from the pass-through path in commit 64f792981e35
+> ("iommu/vt-d: Remove device comparison in context_setup_pass_through_cb").
+> 
+> Drop it from both callbacks, so the alias context entry points to the
+> device's PASID table and is cleared again when the device is released.
+> 
+> Fixes: 301f1a80487f ("iommu/vt-d: Setup scalable mode context entry in probe path")
+> Fixes: 81e921fd3216 ("iommu/vt-d: Fix NULL domain on device release")
+> Cc:stable@vger.kernel.org
+> Signed-off-by: Ahmed Abdelfattah<me@ahmedabdelfattah.dev>
+> Signed-off-by: Lu Baolu<baolu.lu@linux.intel.com>
+> ---
+>   drivers/iommu/intel/pasid.c | 6 +-----
+>   1 file changed, 1 insertion(+), 5 deletions(-)
 
-Release the common IRQ resources before returning the worker error.
+Sashiko reported two issues regarding this change:
 
-This issue was found by our static analysis tool under development.
+https://sashiko.dev/#/patchset/20261207063418.2193300-1-baolu.lu%40linux.intel.com
 
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-v2:
-  - Drop the Fixes tag and target net-next, as requested by Andrew Lunn.
-  - No code changes.
+Both of these are known issues that should be addressed in separate
+patches. For instance, a potential fix is currently under discussion
+here:
 
- drivers/net/dsa/mv88e6xxx/chip.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+https://lore.kernel.org/r/20261204113040.11660-1-catoipan@163.com
 
-diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index abef896b7670..2af7ae7ecd46 100644
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -397,8 +397,10 @@ static int mv88e6xxx_irq_poll_setup(struct mv88e6xxx_chip *chip)
- 				  mv88e6xxx_irq_poll);
- 
- 	chip->kworker = kthread_run_worker(0, "%s", dev_name(chip->dev));
--	if (IS_ERR(chip->kworker))
-+	if (IS_ERR(chip->kworker)) {
-+		mv88e6xxx_g1_irq_free_common(chip);
- 		return PTR_ERR(chip->kworker);
-+	}
- 
- 	kthread_queue_delayed_work(chip->kworker, &chip->irq_poll_work,
- 				   msecs_to_jiffies(100));
-
-base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
--- 
-2.43.0
-
+Thanks,
+baolu
