@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643619;
-	b=Gj/FCoOtW207eJKmJ1X2AkAFvVVLIMDTYjGL/Wm9TGODpfnQwc1ACQVu86hciV/fZgXU
-	 xY/Upn7wsdIfzlwTn6zaAOQnmPP2uL9g3qzSGcmB80lyx/T2/IgBCrVlwr/P1fv+ma8FU
-	 TVqVR5JwJ3tK18pV1TIr6tl3RUKD+OjAIIu+vKKgxZYre6uU61epDEHWLAzy4ftbKlf3e
-	 jqiYKMOccl4OBSL0pUHEutcEMISJglLqwjL2AdZKergv6HxYg6fRrA+JMc46g9a9IlJHl
-	 6Ru27Q3fiSgs90Pip6sXjFuIu081DZ/11kWSNrF6UCmzgFVkX86OxzW80M+Xab8zwJg==
+	t=1796643625;
+	b=EqeZTL8PjRLRPxjyhBRZ504pWhU/dNa8jJAZysD/g66iX1dbFM205EA98UlBiofVhgLG
+	 UuF9X4EJwHZMin86m7BL8lSp9RONjSXLWbB8dAA4GENidYOjqcQ+UPAwz4zPn5AM7glvA
+	 a6bDEl4M05ATanpevW2mon9G4Cm/n88iJVWCPXN6Syb4DAEYAAsquME+VMW0Q1Wxa2YR7
+	 P9n9/v7x1IKH8jmE8uU7f8EvNWN4tKVU1wWhPYcjyLlKcRWAyCQbZiUnq6HW976TAR4zE
+	 7zJzgpt/D3htVPKe5jDMlJeY7E4+JAKahdsFUrKKz0r3prQxiWBBhUB5ncs4mTErZRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WdZvSwK80uJyRN0YN4oxDWOphiovGEUj1FGvbwuf2+I=;
-	b=IfN14FpGAnc2LC5VRQx/1MLrJ4FXbQwM5FJOU8aewq/sQo/pSwcZCb3hznBbZPuumpVM
-	 buGC4C0ydd3gJpOO2zsVWBms9IPOEJD2YwPUVdh/hI3EJNZvXv+r4utcopgJAU2+N9E+l
-	 fdTrZdceFuNIkYZSv4BzANZtTdbTWuxQKOZr5is4ObfZNRUBAxLcmMntqMY1AGR8ukfh+
-	 o/wPtv/C+2ShiaLBugVfT3AxsVZejQyK3XykkEoy1KHEk1ORz8aMXO3/Tp7EqT33alvrW
-	 GDk+cgsbNBCcv7b0/bd8ivZ6yI/TLaJoMlQcmDQ4Ont67vD2lqj3tVx+qbvX95CcVcg==
+	bh=Yb9CZyTtnHI5kRYFDNtu8KOrLoe2w4X2PaSxC5Dw5LM=;
+	b=Z27Fh2hqxndmDPZJTAkhvMN/U+gdfUzbCNSau1BVXuDi1WWsE5qyk8eu/iDDBpJv7qtZ
+	 TLDPRxaj92wPTiXdQ3PFlQVMzh8hk8+qYJGAaRnqcbheuQz7/yZ4xr3L2ECy3BHMCr6Ib
+	 X9hbTUwBHpjuP7pZptd0+3jzSu+BXCpnXA45avsZY6PFHpfa6CHotUsLS8SDMeUlVIcfr
+	 0VMSSifZSjZMzBJPEkEtw2nk7vfnxORPEVXHVZehsplJoo8CXNk+oU/SDkw9sKCP1WSug
+	 JwwIWo+kifJum2MegsUbjI/DuEsrDC9WuXopcpr3i9wYS6jc6UJCMMC0d3K5846I3zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYux8PEf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDMViMM0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B980A606A690;
-	Mon,  7 Dec 2026 11:40:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FE3606A334;
+	Mon,  7 Dec 2026 11:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYux8PEf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2D61F00A11;
-	Mon,  7 Dec 2026 11:40:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDMViMM0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0241F00A3F;
+	Mon,  7 Dec 2026 11:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643619;
-	bh=WdZvSwK80uJyRN0YN4oxDWOphiovGEUj1FGvbwuf2+I=;
+	s=k20260515; t=1796643624;
+	bh=Yb9CZyTtnHI5kRYFDNtu8KOrLoe2w4X2PaSxC5Dw5LM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hYux8PEfhOM6Lk0vn2kuNPLrZuHV2LE3xnTOdGFhm63nFtMDbb6OHk6Myc4zakTIC
-	 HEcos2Q1jRiB1fbHOjC/68DxvgK+zl8cBdohE+4ctRDTfhbsN/7bcEHJPuBkN61i8I
-	 m8r9pEbevc/8cQZpMQ1AYWamSO+xotj+pZsZV7WSz4dEGk7SAKi5ZC6WhtvHiorq6c
-	 42wxY5spKsihs1V/t6c7O1FvrSbrutxdnBN+sUjD0UQU2xv6icuvyDI7gaoS9YmO4s
-	 m2WVS4Hf7RJPKh8AQjAumxq9XavSqUYOn/RC8kdOOQlDs2VVXMn6VM3j79GC9Zj6ls
-	 8oTgu64vFF98g==
+	b=CDMViMM08plib4vU43CG75+4BexbyJ2yd8pfIrBfVkFQzz6IvG4uItcPIrl69nm5i
+	 pf3BgoWcy4xPzjSy+j+Lzb+g/A6nBLKQ6TUvkIoDTOPY/6NLe9lLa13+yfWgnpMMQX
+	 /FerqN4z4UHJxUm88zN7vIawnGsDwz2Yg+SpQDfA3HuhE1SfU4Xu9g+c/nVKR6mkW4
+	 MsUiZNF+SXqIHtgndP/r5BZn9YsmZCisDYR/LvbzPvBnR51A8JPlaRdyDvwmtYPuvK
+	 0Rz/95T86rupUS9KKnWkGFlGHsKxPmHZ40a+4QCA2eiNMo4DuyuwBZh9IgyInNm49Q
+	 FuGFP+OpebzBw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org
-Subject: [PATCH v3 14/30] MIPS: SGI-IP27: pick the bridge DMA address form by mask
-Date: Mon,  7 Dec 2026 12:39:28 +0100
-Message-ID: <0382ee824325dddf051cdd3b7e413903f3ebd37b.1796598827.git.kaloz@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 17/30] MIPS: PCI: xtalk-bridge: match PIC's register-level differences
+Date: Mon,  7 Dec 2026 12:39:31 +0100
+Message-ID: <3f890ff8483ccaec3d64b9846e0e1482f0ac784e.1796598827.git.kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796598827.git.kaloz@kernel.org>
 References: <cover.1796598827.git.kaloz@kernel.org>
@@ -62,338 +60,276 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A device with a 64-bit mask gets the 64-bit direct-mapped DMA form,
-which on XBridge and PIC needs bit 55; without it DMA buffers keep
-stale data. Only ip27-xtalk.c flags XBridge and PIC. Outside PCI-X
-mode, narrower devices behind any bridge use the 2GB 32-bit window,
-with SWIOTLB bouncing buffers above it and ZONE_DMA32 serving coherent
-ones.
+PIC's config space puts the ASIC at device 0 and the slots at 1-4, its
+write-request RAM needs clearing, and b_int_addr[] takes a full XIO
+address, which can carry the target CPU's interrupt offset. Handle each,
+and clear PIC's NO_SNOOP and RELAX_ORDER bits.
 
-The 64MB bounce pool comes from node 0 whenever DRAM passes 2GB. A
-later patch flags PIC.
+A Bedrock hub takes the target node id at XIO address bit 39, a Hub at
+38, so the platform data names the bit.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/Kconfig                          |  3 +
- arch/mips/include/asm/pci/bridge.h         |  7 ++
- arch/mips/pci/pci-xtalk-bridge.c           | 96 +++++++++++++++++++++-
- arch/mips/sgi-ip27/ip27-memory.c           | 18 ++++
- arch/mips/sgi-ip27/ip27-xtalk.c            | 15 +++-
- include/linux/pci_ids.h                    |  1 +
+ arch/mips/include/asm/pci/bridge.h         | 12 ++++
+ arch/mips/pci/pci-xtalk-bridge.c           | 78 +++++++++++++++++-----
+ arch/mips/sgi-ip27/ip27-xtalk.c            |  2 +
  include/linux/platform_data/xtalk-bridge.h |  2 +
- 7 files changed, 137 insertions(+), 5 deletions(-)
+ 4 files changed, 77 insertions(+), 17 deletions(-)
 
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 226c971d14be..818910b84705 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -768,6 +768,7 @@ config SGI_IP27
- 	select NR_CPUS_DEFAULT_64
- 	select PCI_DRIVERS_GENERIC
- 	select PCI_XTALK_BRIDGE
-+	select SWIOTLB
- 	select SYS_HAS_CPU_R10000
- 	select SYS_SUPPORTS_64BIT_KERNEL
- 	select SYS_SUPPORTS_BIG_ENDIAN
-@@ -776,6 +777,7 @@ config SGI_IP27
- 	select WAR_R10000_LLSC
- 	select MIPS_L1_CACHE_SHIFT_7
- 	select NUMA
-+	select ZONE_DMA32
- 	help
- 	  These are the SGI Origin 200, Origin 2000 and Onyx 2 Graphics
- 	  workstations, and the IP35 machines built around the Bedrock hub
-@@ -1251,6 +1253,7 @@ config PCI_GT64XXX_PCI0
- 
- config PCI_XTALK_BRIDGE
- 	bool
-+	select ARCH_HAS_DMA_SET_MASK
- 
- config NO_EXCEPT_FILL
- 	bool
 diff --git a/arch/mips/include/asm/pci/bridge.h b/arch/mips/include/asm/pci/bridge.h
-index 02c348d34867..12ba51606fcc 100644
+index 8738a766d6a1..7f31d8a85a29 100644
 --- a/arch/mips/include/asm/pci/bridge.h
 +++ b/arch/mips/include/asm/pci/bridge.h
-@@ -413,6 +413,9 @@ struct bridge_err_cmdword {
- #define BRIDGE_STAT_PCI_GIO_N		(0x1 << 5)
- #define BRIDGE_STAT_PENDING		(0x1F << 0)
+@@ -372,6 +372,12 @@ struct bridge_err_cmdword {
  
-+/* PIC-only widget status bit, upper 32 bits of the register. */
-+#define PIC_STAT_PCIX_ACTIVE		(0x1ull << 33)
+ #define BRIDGE_ATE_RAM		0x00010000	/* Internal Addr Xlat Ram */
+ 
++/* PIC Write Request RAM: three 256-entry, 64-bit arrays. */
++#define PIC_WR_REQ_BUFSIZE	256
++#define PIC_WR_REQ_LOWER	0x00018000
++#define PIC_WR_REQ_UPPER	0x00018800
++#define PIC_WR_REQ_PARITY	0x00019000
 +
- /* Bridge widget control register bits definition */
- #define BRIDGE_CTRL_FLASH_WR_EN		(0x1ul << 31)
- #define BRIDGE_CTRL_EN_CLK50		(0x1 << 30)
-@@ -797,6 +800,7 @@ struct bridge_err_cmdword {
- #define PCI64_ATTR_PREC		0x0400000000000000
- #define PCI64_ATTR_VIRTUAL	0x0200000000000000
- #define PCI64_ATTR_BAR		0x0100000000000000
-+#define PCI64_ATTR_SWAP		0x0080000000000000	/* XBridge, PIC */
- #define PCI64_ATTR_RMF_MASK	0x00ff000000000000
- #define PCI64_ATTR_RMF_SHFT	48
+ #define BRIDGE_TYPE0_CFG_DEV0	0x00020000	/* Type 0 Cfg, Device 0 */
+ #define BRIDGE_TYPE0_CFG_SLOT_OFF	0x00001000	/* Type 0 Cfg Slot Offset (1..7) */
+ #define BRIDGE_TYPE0_CFG_FUNC_OFF	0x00000100	/* Type 0 Cfg Func Offset (1..7) */
+@@ -389,6 +395,7 @@ struct bridge_err_cmdword {
+ /* Byte offset macros for Bridge device IO spaces */
  
-@@ -811,6 +815,9 @@ struct bridge_controller {
+ #define BRIDGE_DEV_CNT		8	/* Up to 8 devices per bridge */
++#define PIC_NSLOTS		4	/* PIC: 4 devices per bus */
+ #define BRIDGE_DEVIO0		0x00200000	/* Device IO 0 Addr */
+ #define BRIDGE_DEVIO1		0x00400000	/* Device IO 1 Addr */
+ #define BRIDGE_DEVIO2		0x00600000	/* Device IO 2 Addr */
+@@ -461,6 +468,10 @@ struct bridge_err_cmdword {
+ #define BRIDGE_CTRL_WIDGET_ID(n)	((n) << 0)
+ #define BRIDGE_CTRL_WIDGET_ID_MASK	(BRIDGE_CTRL_WIDGET_ID(0xf))
+ 
++/* PIC-only widget control bits, upper 32 bits of the register. */
++#define PIC_CTRL_NO_SNOOP		(0x1ull << 62)
++#define PIC_CTRL_RELAX_ORDER		(0x1ull << 61)
++
+ /* Bridge Response buffer Error Upper Register bit fields definition */
+ #define BRIDGE_RESP_ERRUPPR_DEVNUM_SHFT (20)
+ #define BRIDGE_RESP_ERRUPPR_DEVNUM_MASK (0x7 << BRIDGE_RESP_ERRUPPR_DEVNUM_SHFT)
+@@ -825,6 +836,7 @@ struct bridge_controller {
+ 	unsigned long		baddr;
+ 	unsigned long		intr_addr;
+ 	unsigned long		(*cpu_intr_offset)(int cpu);
++	unsigned int		intr_nasid_shift;
+ 	struct irq_domain	*domain;
+ 	unsigned int		pci_int[8][2];
  	unsigned int		int_mapping[8][2];
- 	u32			ioc3_sid[8];
- 	nasid_t			nasid;
-+	bool			is_xbridge;
-+	bool			is_pic;
-+	bool			is_pcix;
- };
- 
- #define BRIDGE_CONTROLLER(bus) \
 diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-index 5ad4ae659d0d..b0be8858849a 100644
+index b0be8858849a..3db0952788b5 100644
 --- a/arch/mips/pci/pci-xtalk-bridge.c
 +++ b/arch/mips/pci/pci-xtalk-bridge.c
-@@ -23,22 +23,104 @@
- #define CRC16_INIT	0
- #define CRC16_VALID	0xb001
+@@ -176,7 +176,7 @@ static int ioc3_cfg_wr(void *addr, int where, int size, u32 value)
  
-+/* An IOC3/IOC4 MFD cell DMAs through its PCI parent's bridge. */
-+static struct pci_dev *bridge_dma_pdev(struct device *dev)
-+{
-+	while (dev && !dev_is_pci(dev))
-+		dev = dev->parent;
-+
-+	return dev ? to_pci_dev(dev) : NULL;
-+}
-+
- /*
-  * Common phys<->dma mapping for platforms using pci xtalk bridge
-  */
- dma_addr_t phys_to_dma(struct device *dev, phys_addr_t paddr)
+ static int bridge_nslots(struct bridge_controller *bc)
  {
--	struct pci_dev *pdev = to_pci_dev(dev);
--	struct bridge_controller *bc = BRIDGE_CONTROLLER(pdev->bus);
-+	struct pci_dev *pdev = bridge_dma_pdev(dev);
-+	struct bridge_controller *bc;
-+
-+	/* A crosstalk widget addresses memory by physical address. */
-+	if (!pdev)
-+		return paddr;
-+
-+	bc = BRIDGE_CONTROLLER(pdev->bus);
-+
-+	/*
-+	 * Outside PCI-X mode, a device with a mask narrower than 64 bits uses
-+	 * the 2GB 32-bit window; its bus_dma_limit stays at the window's top,
-+	 * so SWIOTLB bounces any buffer above it.  XBridge and PIC need bit 55
-+	 * set in a 64-bit direct-mapped address.
-+	 */
-+	if (pdev->dev.bus_dma_limit)
-+		return BRIDGE_DMA_DIRECT_BASE + paddr;
-+	if (bc->is_xbridge || bc->is_pic)
-+		return bc->baddr | PCI64_ATTR_SWAP | paddr;
- 
- 	return bc->baddr + paddr;
+-	return BRIDGE_DEV_CNT;
++	return bc->is_pic ? PIC_NSLOTS : BRIDGE_DEV_CNT;
  }
  
- phys_addr_t dma_to_phys(struct device *dev, dma_addr_t dma_addr)
- {
-+	struct pci_dev *pdev = bridge_dma_pdev(dev);
-+	struct bridge_controller *bc;
-+
-+	if (!pdev)
-+		return dma_addr;
-+
-+	bc = BRIDGE_CONTROLLER(pdev->bus);
-+
-+	if (!(dma_addr & PCI64_ATTR_BAR))
-+		return dma_addr - BRIDGE_DMA_DIRECT_BASE;
-+	if (bc->is_xbridge || bc->is_pic)
-+		return dma_addr & ~(0x1ffUL << 55);
-+
- 	return dma_addr & ~(0xffUL << 56);
- }
+ static void bridge_disable_swapping(struct pci_dev *dev)
+@@ -214,6 +214,8 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
+ 	struct bridge_controller *bc = BRIDGE_CONTROLLER(bus);
+ 	struct bridge_regs *bridge = bc->base;
+ 	int slot = PCI_SLOT(devfn);
++	/* PIC config-space device 0 is the PIC ASIC; devices start at 1. */
++	int cfgslot = bc->is_pic ? slot + 1 : slot;
+ 	int fn = PCI_FUNC(devfn);
+ 	void *addr;
+ 	u32 cf;
+@@ -226,7 +228,7 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
+ 	if (slot >= bridge_nslots(bc))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
  
-+void pcibios_bus_add_device(struct pci_dev *pdev)
-+{
-+	struct bridge_controller *bc = BRIDGE_CONTROLLER(pdev->bus);
-+
-+	if (!bc->is_pcix)
-+		pdev->dev.bus_dma_limit = DMA_BIT_MASK(32);
-+}
-+
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[PCI_VENDOR_ID];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[PCI_VENDOR_ID];
+ 	if (get_dbe(cf, (u32 *)addr))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
+ 
+@@ -235,12 +237,12 @@ static int pci_conf0_read_config(struct pci_bus *bus, unsigned int devfn,
+ 	 * generic PCI code a chance to look at it for real ...
+ 	 */
+ 	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
+-		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
++		addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].l[where >> 2];
+ 		return ioc3_cfg_rd(addr, where, size, value,
+ 				   bc->ioc3_sid[slot]);
+ 	}
+ 
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[where ^ (4 - size)];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[where ^ (4 - size)];
+ 
+ 	if (size == 1)
+ 		res = get_dbe(*value, (u8 *)addr);
+@@ -306,6 +308,8 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+ 	struct bridge_controller *bc = BRIDGE_CONTROLLER(bus);
+ 	struct bridge_regs *bridge = bc->base;
+ 	int slot = PCI_SLOT(devfn);
++	/* See the matching comment in pci_conf0_read_config(). */
++	int cfgslot = bc->is_pic ? slot + 1 : slot;
+ 	int fn = PCI_FUNC(devfn);
+ 	void *addr;
+ 	u32 cf;
+@@ -314,7 +318,7 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+ 	if (slot >= bridge_nslots(bc))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
+ 
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[PCI_VENDOR_ID];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[PCI_VENDOR_ID];
+ 	if (get_dbe(cf, (u32 *)addr))
+ 		return PCIBIOS_DEVICE_NOT_FOUND;
+ 
+@@ -323,11 +327,11 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+ 	 * generic PCI code a chance to look at it for real ...
+ 	 */
+ 	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
+-		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
++		addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].l[where >> 2];
+ 		return ioc3_cfg_wr(addr, where, size, value);
+ 	}
+ 
+-	addr = &bridge->b_type0_cfg_dev[slot].f[fn].c[where ^ (4 - size)];
++	addr = &bridge->b_type0_cfg_dev[cfgslot].f[fn].c[where ^ (4 - size)];
+ 
+ 	if (size == 1)
+ 		res = put_dbe(value, (u8 *)addr);
+@@ -405,8 +409,32 @@ static struct pci_ops bridge_pci_ops = {
+ struct bridge_irq_chip_data {
+ 	struct bridge_controller *bc;
+ 	nasid_t nasid;
++	unsigned long intr_offset;
+ };
+ 
 +/*
-+ * Only a 64-bit mask covers the target widget bits 63:60 of a direct address.
-+ * Behind an XBridge or PIC, the IOC3 and IOC4 stay on the 32-bit window: they
-+ * take DMA unswapped, and bit 55 byte-swaps the 64-bit direct form. A PIC bus
-+ * in PCI-X mode keeps the 64-bit direct form, so its devices never use the
-+ * window.
++ * PIC takes the full 48-bit XIO address here, source in bits 55:48, so
++ * it reaches a CPU at any offset from intr_addr.
 + */
-+void arch_dma_set_mask(struct device *dev, u64 mask)
++static void bridge_set_int_addr(struct bridge_irq_chip_data *data, int pin,
++				int bit)
 +{
-+	struct pci_dev *pdev;
-+	struct bridge_controller *bc;
++	struct bridge_controller *bc = data->bc;
++	u64 node = (u64)data->nasid << bc->intr_nasid_shift;
 +
-+	if (!dev_is_pci(dev))
-+		return;
++	if (bc->is_pic) {
++		void *addr = &bc->base->b_int_addr[pin];
++		u64 xio = (bc->intr_addr + node + data->intr_offset) &
++			  ((1ULL << 48) - 1);
 +
-+	pdev = to_pci_dev(dev);
-+	bc = BRIDGE_CONTROLLER(pdev->bus);
-+
-+	if (bc->is_pcix) {
-+		if (mask != DMA_BIT_MASK(64))
-+			dev_warn(dev, "DMA mask %#llx unusable, PIC bus is in PCI-X mode\n",
-+				 mask);
-+		return;
++		__raw_writeq(((u64)bit << 48) | xio, addr);
++	} else {
++		bridge_write(bc, b_int_addr[pin].addr,
++			     (((bc->intr_addr >> 30) & 0x30000) |
++			      bit | (node >> 30)));
 +	}
-+
-+	if (mask == DMA_BIT_MASK(64) &&
-+	    !((bc->is_xbridge || bc->is_pic) &&
-+	      pdev->vendor == PCI_VENDOR_ID_SGI &&
-+	      (pdev->device == PCI_DEVICE_ID_SGI_IOC3 ||
-+	       pdev->device == PCI_DEVICE_ID_SGI_IOC4)))
-+		dev->bus_dma_limit = 0;
-+	else
-+		dev->bus_dma_limit = DMA_BIT_MASK(32);
 +}
 +
- /*
-  * Most of the IOC3 PCI config register aren't present
-  * we emulate what is needed for a normal PCI enumeration
-@@ -109,6 +191,8 @@ static void bridge_disable_swapping(struct pci_dev *dev)
+ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
+ 			       bool force)
+ {
+@@ -417,12 +445,12 @@ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
+ 	int ret, cpu;
  
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SGI, PCI_DEVICE_ID_SGI_IOC3,
- 	bridge_disable_swapping);
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SGI, PCI_DEVICE_ID_SGI_IOC4,
-+			 bridge_disable_swapping);
+ 	/*
+-	 * b_int_addr[] holds XIO address bits 47:38 only, the rest comes from
+-	 * the b_wid_int registers shared by all pins, so a pin can only reach
+-	 * the CPUs at no offset from intr_addr.
++	 * Outside PIC, b_int_addr[] holds XIO address bits 47:38 only, the
++	 * rest comes from the b_wid_int registers shared by all pins, so a pin
++	 * can only reach the CPUs at no offset from intr_addr.
+ 	 */
+ 	for_each_cpu_and(cpu, mask, cpu_online_mask)
+-		if (!data->bc->cpu_intr_offset(cpu))
++		if (data->bc->is_pic || !data->bc->cpu_intr_offset(cpu))
+ 			break;
+ 	if (cpu >= nr_cpu_ids)
+ 		return -EINVAL;
+@@ -430,9 +458,8 @@ static int bridge_set_affinity(struct irq_data *d, const struct cpumask *mask,
+ 	ret = irq_chip_set_affinity_parent(d, cpumask_of(cpu), force);
+ 	if (ret >= 0) {
+ 		data->nasid = cpu_to_node(cpu);
+-		bridge_write(data->bc, b_int_addr[pin].addr,
+-			     (((data->bc->intr_addr >> 30) & 0x30000) |
+-			      bit | (data->nasid << 8)));
++		data->intr_offset = data->bc->cpu_intr_offset(cpu);
++		bridge_set_int_addr(data, pin, bit);
+ 		bridge_read(data->bc, b_wid_tflush);
+ 	}
+ 	return ret;
+@@ -496,9 +523,7 @@ static int bridge_domain_activate(struct irq_domain *domain,
+ 	int pin = irqd->hwirq;
+ 	u32 device;
  
- /* The RAD1 audio DMA engine transfers its sample words big-endian. */
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SGI, 0x0005, bridge_disable_swapping);
-@@ -946,6 +1030,14 @@ static int bridge_probe(struct platform_device *pdev)
+-	bridge_write(bc, b_int_addr[pin].addr,
+-		     (((bc->intr_addr >> 30) & 0x30000) |
+-		      bit | (data->nasid << 8)));
++	bridge_set_int_addr(data, pin, bit);
+ 	bridge_set(bc, b_int_enable, (1 << pin));
+ 	bridge_set(bc, b_int_enable, 0x7ffffe00); /* more stuff in int_enable */
+ 
+@@ -1030,6 +1055,7 @@ static int bridge_probe(struct platform_device *pdev)
  	bc->base = (struct bridge_regs *)bd->bridge_addr;
  	bc->intr_addr = bd->intr_addr;
  	bc->cpu_intr_offset = bd->cpu_intr_offset;
-+	bc->is_xbridge = bd->is_xbridge;
-+	bc->is_pic = bd->is_pic;
++	bc->intr_nasid_shift = bd->intr_nasid_shift;
+ 	bc->is_xbridge = bd->is_xbridge;
+ 	bc->is_pic = bd->is_pic;
+ 	if (bc->is_pic) {
+@@ -1060,6 +1086,24 @@ static int bridge_probe(struct platform_device *pdev)
+ 	bridge_set(bc, b_wid_control, BRIDGE_CTRL_PAGE_SIZE);
+ #endif
+ 
 +	if (bc->is_pic) {
-+		unsigned long stat = (unsigned long)&bc->base->b_wid_stat;
++		unsigned long ctrl = (unsigned long)&bc->base->b_wid_control;
++		void *ctrl64 = (void *)(ctrl & ~7UL);
++		int i;
 +
-+		bc->is_pcix = __raw_readq((void *)(stat & ~7UL)) &
-+			      PIC_STAT_PCIX_ACTIVE;
++		/* Keep DMA snooped and ordered. */
++		__raw_writeq(__raw_readq(ctrl64) &
++			     ~(PIC_CTRL_NO_SNOOP | PIC_CTRL_RELAX_ORDER),
++			     ctrl64);
++
++		/* Clear so a stale entry can't trip a parity error. */
++		for (i = 0; i < PIC_WR_REQ_BUFSIZE * 8; i += 8) {
++			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_LOWER + i);
++			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_UPPER + i);
++			__raw_writeq(0, (u8 *)bc->base + PIC_WR_REQ_PARITY + i);
++		}
 +	}
- 
++
  	/*
- 	 * Clear all pending interrupts.
-diff --git a/arch/mips/sgi-ip27/ip27-memory.c b/arch/mips/sgi-ip27/ip27-memory.c
-index 98184dfcd8c5..a30248faefa2 100644
---- a/arch/mips/sgi-ip27/ip27-memory.c
-+++ b/arch/mips/sgi-ip27/ip27-memory.c
-@@ -19,8 +19,10 @@
- #include <linux/nodemask.h>
- #include <linux/sizes.h>
- #include <linux/swap.h>
-+#include <linux/swiotlb.h>
- #include <linux/pfn.h>
- #include <linux/highmem.h>
-+#include <asm/bootinfo.h>
- #include <asm/page.h>
- #include <asm/pgalloc.h>
- #include <asm/sections.h>
-@@ -435,5 +437,21 @@ void __init prom_meminit(void)
- 
- void __init arch_zone_limits_init(unsigned long *max_zone_pfns)
- {
-+	/* A bridge's 32-bit DMA window reaches only the first 2GB. */
-+	max_zone_pfns[ZONE_DMA32] = min(max_low_pfn, PFN_DOWN(SZ_2G));
- 	max_zone_pfns[ZONE_NORMAL] = max_low_pfn;
- }
-+
-+/*
-+ * Devices on a bridge's 2GB 32-bit DMA window bounce through SWIOTLB, so
-+ * cap the pool there; which devices exist isn't known this early, so
-+ * reserve it whenever node memory reaches past the window.
-+ */
-+void __init plat_swiotlb_setup(void)
-+{
-+	phys_addr_t old_limit = memblock_get_current_limit();
-+
-+	memblock_set_current_limit(min_t(phys_addr_t, old_limit, SZ_2G));
-+	swiotlb_init(max_low_pfn > PFN_DOWN(SZ_2G), SWIOTLB_VERBOSE);
-+	memblock_set_current_limit(old_limit);
-+}
+ 	 * Hmm...  IRIX sets additional bits in the address which
+ 	 * are documented as reserved in the bridge docs.
 diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
-index 0d47e361d943..13e83f2d85d8 100644
+index eb9fbc88c6e8..672308a08aef 100644
 --- a/arch/mips/sgi-ip27/ip27-xtalk.c
 +++ b/arch/mips/sgi-ip27/ip27-xtalk.c
-@@ -23,13 +23,19 @@
- #define XXBOW_WIDGET_PART_NUM	0xd000	/* Xbow in Xbridge */
- #define BASE_XBOW_PORT		8     /* Lowest external port */
- 
-+enum xtalk_bridge_type {
-+	XTALK_BRIDGE,
-+	XTALK_XBRIDGE,
-+};
-+
- /* A CPU takes interrupts through INT_PEND_MOD in its own PI block. */
- static unsigned long ip27_cpu_intr_offset(int cpu)
- {
- 	return cputosubnode(cpu) ? HUBPI_OFFSET : 0;
- }
- 
--static void bridge_platform_create(nasid_t nasid, int widget, int masterwid)
-+static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
-+				   enum xtalk_bridge_type type)
- {
- 	struct xtalk_bridge_platform_data *bd;
- 	struct sgi_w1_platform_data *wd;
-@@ -92,6 +98,7 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid)
+@@ -100,6 +100,8 @@ static void bridge_platform_create(nasid_t nasid, int widget, int masterwid,
+ 			  (type == XTALK_PIC_BUS1 ? PIC_BUS1_OFFSET : 0);
+ 	bd->intr_addr	= BIT_ULL(47) + 0x01800000 + PI_INT_PEND_MOD;
  	bd->cpu_intr_offset = ip27_cpu_intr_offset;
++	/* A Bedrock hub takes the target node id at XIO bit 39, a Hub at 38. */
++	bd->intr_nasid_shift = system_is_ip35 ? 39 : 38;
  	bd->nasid	= nasid;
  	bd->masterwid	= masterwid;
-+	bd->is_xbridge	= type == XTALK_XBRIDGE;
- 
- 	bd->mem.name	= "Bridge PCI MEM";
- 	bd->mem.start	= offset + (widget << SWIN_SIZE_BITS) + BRIDGE_DEVIO0;
-@@ -143,8 +150,10 @@ static int probe_one_port(nasid_t nasid, int widget, int masterwid)
- 
- 	switch (partnum) {
- 	case BRIDGE_WIDGET_PART_NUM:
-+		bridge_platform_create(nasid, widget, masterwid, XTALK_BRIDGE);
-+		break;
- 	case XBRIDGE_WIDGET_PART_NUM:
--		bridge_platform_create(nasid, widget, masterwid);
-+		bridge_platform_create(nasid, widget, masterwid, XTALK_XBRIDGE);
- 		break;
- 	default:
- 		pr_info("xtalk:n%d/%d unknown widget (0x%x)\n",
-@@ -235,7 +244,7 @@ static void xtalk_probe_node(nasid_t nasid)
- 
- 	switch (partnum) {
- 	case BRIDGE_WIDGET_PART_NUM:
--		bridge_platform_create(nasid, 0x8, 0xa);
-+		bridge_platform_create(nasid, 0x8, 0xa, XTALK_BRIDGE);
- 		break;
- 	case XBOW_WIDGET_PART_NUM:
- 	case XXBOW_WIDGET_PART_NUM:
-diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 030c86dd6d67..0d02251843e3 100644
---- a/include/linux/pci_ids.h
-+++ b/include/linux/pci_ids.h
-@@ -1114,6 +1114,7 @@
- #define PCI_VENDOR_ID_SGI		0x10a9
- #define PCI_DEVICE_ID_SGI_IOC3		0x0003
- #define PCI_DEVICE_ID_SGI_LITHIUM	0x1002
-+#define PCI_DEVICE_ID_SGI_IOC4		0x100a
- 
- #define PCI_VENDOR_ID_WINBOND		0x10ad
- #define PCI_DEVICE_ID_WINBOND_82C105	0x0105
+ 	bd->is_xbridge	= type == XTALK_XBRIDGE;
 diff --git a/include/linux/platform_data/xtalk-bridge.h b/include/linux/platform_data/xtalk-bridge.h
-index b01333e4a745..1d0a19721bce 100644
+index 1d0a19721bce..185e11be0cc3 100644
 --- a/include/linux/platform_data/xtalk-bridge.h
 +++ b/include/linux/platform_data/xtalk-bridge.h
-@@ -19,6 +19,8 @@ struct xtalk_bridge_platform_data {
+@@ -15,6 +15,8 @@ struct xtalk_bridge_platform_data {
+ 	unsigned long intr_addr;
+ 	/* added to intr_addr to interrupt a given CPU */
+ 	unsigned long (*cpu_intr_offset)(int cpu);
++	/* XIO address bit of the target nasid */
++	unsigned int intr_nasid_shift;
+ 	unsigned long mem_offset;
  	unsigned long io_offset;
  	nasid_t	nasid;
- 	int	masterwid;
-+	bool	is_xbridge;
-+	bool	is_pic;
- };
- 
- #endif /* PLATFORM_DATA_XTALK_BRIDGE_H */
 -- 
 2.47.3
 
