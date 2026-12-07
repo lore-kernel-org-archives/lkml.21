@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651081;
-	b=AC8l1LgbcTNDiwjmeWN6zA74PnJXahvgYA/KbOOxeuELcryOJXzOX1e2moUsfDbLfsnd
-	 BbfNmfgZA6iyLBzLo7awqRb+07AwZsOoaHfMgXsa6oZr6oWVVQUbMVYHozsgEXJ/4cxEL
-	 9nsHHbRgOLo31991yolOBdRo1qCWxJXaUoiXCPM4Nv5qIG8FIFyRE6ohMpn172HDnT0gP
-	 0dAfQsHjjE5fRo8E2iviswQ3TBytlNuXgoesCLfYhhFgkmHmuJqrkULRTFzF0k2QQGxv1
-	 X8Uftq69hvFUEOeZxgoaZMvZPAoDYNY0xmDqfcCdj1tK+dkHXIJKg0q8ULJd2ZPRviw==
+	t=1796651106;
+	b=3qFOkYafu9NJbtNcqmdf2foOFDfO6s1uwispzJWpCd6pTkmch30bPkwbjwTXZ/dObd7p
+	 bD/IuytaU5Qyyh891B43JSGpoYfE77ZpUCU6STS4d58gJWvjMgle2+6I9tajhe5qhDj6U
+	 MwdHpSBVS2mN8wl5kBCGGcZkREUJq1jrJlz6leaAoN77I14e/PztKfae0naKIh4HmkL9l
+	 FEX9Zl4Ziv5DQ8g8TpEYGD+RcDgTnZNurjkfdVVl0+6zQg25WbC4JZYRPbnR+y7GRhmTm
+	 H8AbbUV7jVsRwIeWPFeoLtoAc22ouKKkSbWulXKG8RyKA6Du1ycL6FU3efFkDmVaVPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651081;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Scanned-By;
-	bh=a26hOU7wEp8qUFx1kZQD8XJdnIptstjXDOFUSir5lgQ=;
-	b=kFf7/hO1t081OlGw9h6mdT30w2GJht7zH2lE40pzz8DcM9tr5dNjXcYO/ob5QsWp75IT
-	 HBQXuLAsbpgsFVy3KBU0Pz/63IhehVIe28xHaH1wm6Vzt6OqjChpPJ0FyWyRaGpahS4lN
-	 lIBeM21QSP56l8s7eGwoih1TmroppUJL7o3oZpbpAIKuq1w2YKTZqLUCHPwny/JUHG3I5
-	 r4bNMfPI6tLLNEYtO1bo4ZKivI69hnUWdDLdRN1VFvhnpxDkkubVRpXuCDNvPH/3AvH1Q
-	 gC924I422R1e9AxlQdVyfFaFqJgYV0d5yf2JQP/mU359dJPBnS8Zyazk7IYAzYM/z0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651106;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7Wp2jb+8gruoF0hKN407lDz3KxRzoZDwi+CITSfPCBM=;
+	b=Rd0PI7MrSxH1lGSdTm8XW34nKoo8OyGhlwZnZuz1pYcjegD1GTAqK+qpYFzJPHbaHaMu
+	 FUy0A+BDF6IkLR1to0p4oIOqDFMy740ym5He2oC3x2AumOeUYIk5Rezn9SlXLMYbiGVnx
+	 21zUqNUCDfdZlN9DoPEfOEQgppKerlzvWRLW8nn75SEC++YRmz4UVvn/Tp/RhbIkGS+J+
+	 R0sPyVL3hVp9aTKO909xKPqw1I7oal6ITxv6/Lasqc3MXk5VjlfYUX7OMTQid3jpUVdvS
+	 Z3flDwCa9NjLiMj4gWmcGbojPX+gwoXRgouUAP6lvO/w2b6C5z34KY96EWnqTJNnFAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fEGmrVWG;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNmv78ZK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20F9606A33E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:44:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E20F9606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABF3606A334;
+	Mon,  7 Dec 2026 13:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fEGmrVWG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796651079;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type;
-	bh=a26hOU7wEp8qUFx1kZQD8XJdnIptstjXDOFUSir5lgQ=;
-	b=fEGmrVWGmMRh7hXMIF4OPeEjiUJIy5PB0WdC741DsIIhX5vX352JnVvsCBf3BZAT06Umn6
-	+cbecL8l023yB7swRMU0o/YUFz4W3YqV1U0AHFqUokh8hJ6Ntqg30jTRXN4rHus+neABnY
-	M45WlSZVBjsr2fqgdmgDyvbIRR2fvyA=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-674-QkBni4eqMPKCodrj-r3Xdg-1; Mon,
- 7 Dec 2026 13:44:35 +0000
-X-MC-Unique: QkBni4eqMPKCodrj-r3Xdg-1
-X-Mimecast-MFC-AGG-ID: QkBni4eqMPKCodrj-r3Xdg_1796651074
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CAE2B1801F36;
-	Mon,  7 Dec 2026 13:44:33 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id AB2D9356;
-	Mon,  7 Dec 2026 13:44:32 +0000 (UTC)
-Date: Mon, 7 Dec 2026 10:44:31 -0300
-From: "Luis Claudio R. Goncalves" <lgoncalv@redhat.com>
-To: Joseph Salisbury <jsalisbury@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-rt-users <linux-rt-users@vger.kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Carsten Emde <C.Emde@osadl.org>, John Kacur <jkacur@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Daniel Wagner <daniel.wagner@suse.com>,
-	Clark Williams <williams@redhat.com>, Pavel Machek <pavel@denx.de>,
-	Joseph Salisbury <josephtsalisbury@gmail.com>,
-	Luis Goncalves <lgoncalv@redhat.com>
-Subject: [ANNOUNCE] 5.15.226-rt108
-Message-ID: <axa4P5-SMAtkg-PL@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNmv78ZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F641F00A12;
+	Mon,  7 Dec 2026 13:45:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651106;
+	bh=7Wp2jb+8gruoF0hKN407lDz3KxRzoZDwi+CITSfPCBM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNmv78ZKfG+++M+gOLYawiaTkwoO7Jkj4CyYPSHjIJbWYjqqUOCruF6qXhC98DD5b
+	 PI3pb4x0+AfB5/GTTrm5oaVbFG63OjBXF5Rvel6a0q0Lo4zsg2fiwOsopiaZIX4eB+
+	 1OLEntO4W9PeyFum305ItorHawzps498/bWxXl+49b79uQL0JBtxpfYSIwuahLrs3g
+	 cDI0Lbav2qeLaCiLeoR6xldvYx0V2Y+13kWtjsRyM30a43bdJbN6COMmZ4W9jrLMHI
+	 3rKkURR8q6+sBOqeF5+Q9s4GG4R8cgzhHWMQtAcQdVPMlNCtKoahxZYPXPICdBFt9/
+	 ws9cXiYTduVNQ==
+Date: Mon, 7 Dec 2026 13:44:59 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
+	Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usama.arif@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/mincore: check each page's own swap slot in a large
+ shmem entry
+Message-ID: <axa36Dv1duMN1rOH@gremlin>
+References: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,44 +65,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+In-Reply-To: <20261206042154.2023282-1-hang.zhengyang1010@gmail.com>
 
-Hello RT-list!
+On Sun, Dec 06, 2026 at 04:21:54AM +0000, Hang Zhengyang wrote:
+> When a large shmem folio is swapped out, the page cache holds one
+> multi-index swap entry with the swap slot of the first index.
+> mincore_page() gets this entry for every index the entry covers and
+> looks up that first slot in the swap cache, so every page of the entry
+> gets the answer for the first page.
+>
+> The swap cache can hold some slots of a large entry but not others.
+> MADV_WILLNEED on shmem reads in only the first slot of a large entry:
+> once a 2M tmpfs huge folio has been swapped out and has left the swap
+> cache, MADV_WILLNEED on its range makes mincore() report all 512 pages
+> resident, but touching page 255 or page 510 still takes a major fault.
+>
+> Add the page's offset in the entry to the swap slot, as
+> shmem_swapin_folio() does, after checking that the entry is still
+> there.
+>
+> Found, fixed and tested by Claude Code, I handled the review process.
 
-I'm pleased to announce the 5.15.226-rt108 stable release.
+Thanks for acking that. But...
 
-This release is just an update to the new stable 5.15.226 version and
-no RT-specific changes have been made.
+>
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-You can get this release via the git tree at:
+...You are flooding the kernel with patches, 11 series across 4
+subsystems over 23 hrs:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
+https://lore.kernel.org/all/?q=f%3Ahang.zhengyang1010%40gmail.com
 
-  branch: v5.15-rt
-  Head SHA1: 9a8e4b0a82ae775f81cce451d1b1d2260aeb623c
+Don't do this thanks.
 
-Or to build 5.15.226-rt108 directly, the following patches should be applied:
+I'll take over the patch.
 
-  https://www.kernel.org/pub/linux/kernel/v5.x/linux-5.15.tar.xz
+Will give Reported-by/Closes credit.
 
-  https://www.kernel.org/pub/linux/kernel/v5.x/patch-5.15.226.xz
-
-  https://www.kernel.org/pub/linux/kernel/projects/rt/5.15/older/patch-5.15.226-rt108.patch.xz
-
-
-This release has been tested under KernelCI as:
-
-  https://dashboard.kernelci.org/tree/stable-rt/v5.15-rt-next/v5.15.226-rt108-rc1
-
-Signing key fingerprint:
-
-  9354 0649 9972 8D31 D464  D140 F394 A423 F8E6 7C26
-
-All keys used for the above files and repositories can be found on the
-following git repository:
-
-   git://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git
-
-Enjoy!
-Luis
-
+--
+Cheers, Lorenzo
