@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622985;
-	b=WWerQGscYIes58WtUiz6GELx08zrcvc2PEmmjZl+84aaR62PW13a+MjNPsZ4awrRomrZ
-	 OKMXgMITm8Mk9pnlH4wOvxDq8ix2SoQjZcvQm98WftQOz40lkKY5zW62+rn6/B0S1glhc
-	 BkzJ16dXQRm2rWXbMXq14B+5OQQc8WXKwYK5tSpsG8W6SC976sxjrhm1A2exO71V3r02r
-	 FHzD0YsOfAb00teYG1Z6o8imS4xRhNeWy1DB49OqKVJnyFAXmHoLAflN+3DG64EOXO+OT
-	 jgLAKU83A23KG/gAsizlM5l2C8b1Tt99i0/jjsTQtElxYF6XGYeqEL88QfnKguo682w==
+	t=1796623020;
+	b=CyWyiE7sZ4zl9iAS4MtaEoM4vF4yNk/Wem5Cw/sH3ZxblcsblkkSnq8/GhkycnuBrJ9D
+	 2xDHX3/V57LW7lMtv0rtXtYjHURr0BMvM6gvx3v7uQUk6xgKwLKkg+cekp19+V8Kwnkr/
+	 +jcEM5fZQKNarOho/0FB3G5d0LDJ+OlsxgFU/B1kxv1NyoE2V+D+VVqjxvmrR95WtcQ2Q
+	 gXoUxD610oyZQgge2WUjizn1n6v4TN61LaXWSQR21XQN+uoN8rAIJzTl2y/TYGwDUklQR
+	 C3R0Gs7ZdMdhCDA9T/a0sy3KjQXy8EdwOqSF4P/ervRO4PB7KeBeJZwz5kBSoBEFh1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622985;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=5y/o1N9M/kelDmiE82iMvff3RUHOgJid5ReoMKaFTxg=;
-	b=nb404b/WvwDx49Hkkr6rqkpGZdHWBnQ1eCLC+kB06qiQ8ZbJ54QLp/M7EevhwQRXOVfp
-	 3+yrGaCljpj+qFTeVXBTdC3cZU41L27gfZCWmJ5zJnvI5rC6EZURX9vtet9IynM0Wi0nI
-	 hl5+PvTqpcZLzdCaXMPWzzQycEYnRZAnQ2Ert77psxWSy4TZxkm9LifoApLMN6/aNBgrF
-	 M1/s6uZxuBos5uUPRbNIcA3FzcBFVx8ieNglTNyWRI/7q9LMlicIPMMRfXU8f+52Wq73g
-	 fu1ZZqowGBvpy8Oc/8Edo/SbGQJ2U6y48loL35IqdYsqzGohApLdRyUvfWrB4SZI52Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r3Om99WPnv+WnuIXGrvksJo+mGG8iTt9jnOc5hiXqg0=;
+	b=D6sJLJIBY207LQ4GJF/Jm0l48w5KKIEo1TlAlruqfcMMAkVjVmVVw7lD8/4b6L2aGfhU
+	 GtcvrNF4SSIO2Zys/9veXdIZIPnaWah83PEpO6xcB5eO1RpApdizpP8COcux2vea9LIb3
+	 TJmaElBTp1mPQTCtmaBqM38OF23DPr8ThUFbVbbbJrMGOh9h2fpCpRNFm+2WBVbBM5blW
+	 XZrvO23kA9qin83ac7pTiiSj3WafT2vIHapDg64ie/ifmbIFHz+ou0/Bs5jSDfReGPufS
+	 F3GAvv+Afo23e9A28paVks8iqM41VWZl7rXIa0nKVXNtKOkZYQga16PQ5+ERaNQLvLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FJHlXNwY;
-	arc=none smtp.remote-ip=67.231.156.173
-Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1RsEF7+;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BE5606A31D;
-	Mon,  7 Dec 2026 05:56:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BE5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A1C606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 05:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A1C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FJHlXNwY
-Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73STLJ1345063;
-	Sun, 6 Dec 2026 21:56:07 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pfpt0220; bh=5y/o1N9M/kelDmiE82iMvff3R
-	UHOgJid5ReoMKaFTxg=; b=FJHlXNwYFeiu4BI5qdVfooHSyOu/0z6psBhp3tqqp
-	97is974KkCg/bnMclpR6PefTE1UPSkVlziZrcMMqFDKd24ALlCaza15HD6KTt6H/
-	3WiaV85aN5npQjYHcSYpi5prVcA+5jZeTzgljoDS4O7apSU3/rj4whGgP09nA9qi
-	MTpYmVfZjs+Y2tqed1b43DTIirGL3FLALeSL7PpWLRn+hSYopHCtLSDWfkh/Vhy9
-	0uMhkV/wUbIh4SQ8zEkMQ7TRVQXQoVo1nE8HszxpBXT6ctcVHaTlUeMVHQXXhum7
-	Mjtx4KnDB9DGixEDIqYhRXo5OOD1FSnxLUnyZuwlSyGDw==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jdkbmrfp9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 06 Dec 2026 21:56:06 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Sun, 6 Dec 2026 21:56:05 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Sun, 6 Dec 2026 21:56:05 -0800
-Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
-	by maili.marvell.com (Postfix) with SMTP id 14C7B3F7040;
-	Sun,  6 Dec 2026 21:56:01 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:26:00 +0530
-From: Ratheesh Kannoth <rkannoth@marvell.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-CC: <sgoutham@marvell.com>, <gakula@marvell.com>, <sbhatta@marvell.com>,
-        <bbhushan2@marvell.com>, <andrew+netdev@lunn.ch>,
-        <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-        <pabeni@redhat.com>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] octeontx2-pf: Fix potential SQ buffer leaks on
- allocation failure
-Message-ID: <axZKcF28vTqIr31m@rkannoth-OptiPlex-7090>
-References: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1RsEF7+
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38753d0732aso1183433eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 21:57:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796623019; x=1797227819; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r3Om99WPnv+WnuIXGrvksJo+mGG8iTt9jnOc5hiXqg0=;
+        b=E1RsEF7+wDI8BEObjWHE2uKVuS3vN5G4Fn80Xq4BHfDhlrb4SQW3SZStCM753UUzeh
+         ctEK489v1FjkkAU4ntJW2vPg9CapA26jJcnY0ybpIRzcVcH54pE4kqwC385Y3Pt+xz8S
+         HDAiL9JlYryB9bRgGDXVH9C5DqATZpC+L2ETTav0mZz/MnyMqxXJ5nVKRabfrBEFi71x
+         Kupbc5gkiPwqOy+y6OMP5xplCaFBc60xdQzXZzCfTGhN9pXoDKuR9L/kWi6Gl/3dUIFW
+         VLV9OrvxRBhL27dBDk7Fh6FA5KUWcvZlXWiJzgNTP3AOzYjGrSJOoeXtW5begNjkvq/f
+         Omdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796623019; x=1797227819;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r3Om99WPnv+WnuIXGrvksJo+mGG8iTt9jnOc5hiXqg0=;
+        b=aVAK5eOJxgQP8AQO6qnX5d4rejj/nQi3vvLv8NGW4zdBpr/NvZQBqzXVPT3xMS/q9M
+         lx+2aAj3421GTwKLWtCds/Aza8QSKJyK8km7CanYwc37C/7snRzzBDDEt3GHuzOIdZVv
+         mFP6573FiicmB6x7bNMWBBfRgq1/t8WrF8qnC5gBuVwJzG0ZsE9hGoVVrN11qTE9G+z9
+         yETPnzERZl1xTfW0DOvpQ/UYIm/XvK8KYMx1ZtgprcT+nEJdGH2ZwLYogn1lwjobbc4V
+         8X9s2qS/jrNqtbU50kjwRnMLZgDy0eQe1tWGDbk9No3erpzg8Q6h9wzgfUS1zwvFgUmU
+         zeDQ==
+X-Forwarded-Encrypted: i=1; AL+hErE/YbJnUQg8NxWsbYD0CqK/iY4wyvz2P5OU8jX54EH8Sae6lzzmFvIrMfGNomzUG6LHFrcKNY7Q7z1QUlw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0NDsdMimJTFz79ij6jhSVp7+PaJUNccOp/9O8wvDtR0f1JDH+
+	51ufDaPVCdAcig7wk+yiGZ0zcAJERkMuVNSehiW36mRTv1PCA6WdQimu
+X-Gm-Gg: AZFdTZdBttjMDKX3J0478Z/jlH7JXbuirgoJ2J1iT6Qd9Cy8ujcsiEmPFFPVCcHLfyj
+	FnqS9PDIv3BsLCP6DvVLcxPuiQwjPUE/zKOgprozNNmfr+mIuYpOwA0gjbh0N0/2GiHYW+WeNbq
+	qCKDkf3J6U8qc9RmAePF/9/6lrU4DJgpskvMkRMdYYwFC1FlYVbDPBv+VDBFryCW5KzREjaJpgg
+	Pfgzkfl7Pf9LeyYRk8PK/fYN2O0/R1WaKStfjYJxA6ym2+pg2dtAVjGxZCQ4qB6Ob+CW0rCKagN
+	Z8VOlfg3g4fxYejdosOScstRaeo0rTFPWPdr2QceXjGRpdlru0Eo3Jb1ikGqbWQaqR92/G0C7/D
+	h/X0iKa5EpRagjMWKtob8+hNZTUmzrDCIPMc8uz92g9Pux+ypd13VMgKy1iTyg5Zb8LKLC4vAQq
+	VPg8tcZajY3rNcnH3x7Xd/Gd+rQwX+5twFXsFcYiGwCVFM+LsWtFK+BLzfyP4+vcszQwtaZ9vVy
+	/EMzrEA45exu4fAB75d2qQXR/710/7ZU//vrtfRGbzGXbHZ7gscpMBijv0UnIPBu7HNdwOwX4qK
+	AUOJWXUYhctxEW9Ip0g++tFAfjpI+jSNJYFWoQNKQZGclCmmP4h/dKEuBqxTAG40/JJkBG+0bsV
+	+rN8Oze0=
+X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr13495754eec.22.1796623019232;
+        Sun, 06 Dec 2026 21:56:59 -0800 (PST)
+Received: from zihui.lxd ([137.132.218.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm41814488eec.25.2026.12.06.21.56.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:56:58 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] riscv: misaligned: Do not decode cm.push as c.fsdsp without Zcd
+Date: Mon,  7 Dec 2026 05:56:52 +0000
+Message-ID: <20261207055655.3554582-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,67 +100,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfX1Pr60/qXg68G
- QLqFv/IybjX2BRgA4w6JvO7m+aI5YA9sW4GlvOc8+IZfsK5970UqKNwjNxiFXWrCb9QX1IFSiJv
- gM3HOf1N0M2vZUGbzc6KH8O01ltTC++jEN8jH1ScEcwy9AOyHiLluQEhAPQdyfminsvlyIQ3CKb
- oZB99V539cbRsTWn7xLfyM2TFjNaWAKya2BAmPtPQfgGWvbBOgObt8aA4MIISAZ7vR2q6nWIxjA
- WnPa2uPqGnGxoi91hNUwwERTm46pko4TVof3mjyzqPPmBjukQVWjyyBXB65nEK6TTikrXEEqNWE
- IABaK5T7lZPbQhegpMmnkFLl050+VxbD1Z2K1g1NwqEJAnaXadUjpTGtK9bomIVDHvscE9/96rG
- uTJnfzf28GijkYo9968vZOVRKIKKN6CmlkUrpESzC/WZMB6dX3niqER0aVHcyg3PK+W/Rp6WBcZ
- iXBU3JXa+5PrN60JLvw==
-X-Proofpoint-ORIG-GUID: vMF3gx4dmHgw-djL3HzdYUZQGHREF-Pn
-X-Authority-Analysis: v=2.4 cv=MonHeGae c=1 sm=1 tr=0 ts=6b164a76 cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=X6WDQYxAEMkcQEeh3_sA:9
- a=CjuIK1q_8ugA:10 a=wU6CqTgRoXS9cGK_lSIY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfX0PzEXxg60gzX
- 8ceyhR+FALn3L7lIRdr6J6KFOwhB5+Dn7nYhuPXs6yAdbcD4Yu8GXosUl/AIEQb7qyI/f90clzD
- pRInodKvbKqhtubfCq+N4f2LqQX3JXM=
-X-Proofpoint-GUID: vMF3gx4dmHgw-djL3HzdYUZQGHREF-Pn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-04 at 18:32:35, Guangshuo Li (liguangshuo@mail.sdu.edu.cn) wrote:
-> SQ aura setup can fail after allocating buffer pointer arrays and
-> buffers for earlier queues. Its caller takes the RQ cleanup path and
-> does not release these SQ allocations.
->
-> Free the recorded SQ buffers and their arrays before returning the
-> allocation error. Leave aura and pool teardown to the existing caller.
->
-> This issue was found by our static analysis tool under development.
->
-> Fixes: caa2da34fd25 ("octeontx2-pf: Initialize and config queues")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> index b11389a841d1..caccc3b2878f 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-> @@ -1610,6 +1610,14 @@ int otx2_sq_aura_pool_init(struct otx2_nic *pfvf)
->  	}
->
->  err_mem:
-> +	if (err) {
-> +		otx2_sq_free_sqbs(pfvf);
-> +		for (qidx = 0; qidx < hw->non_qos_queues; qidx++) {
-> +			sq = &qset->sq[qidx];
-> +			kfree(sq->sqb_ptrs);
-> +			sq->sqb_ptrs = NULL;
-We need to handle this at "fail:" label, right ? (for allocated ones).
+The misaligned store emulation decodes the c.fsdsp encoding without
+checking for Zcd. Zcmp reuses that encoding, so on a hart with Zcmp a
+cm.push with a misaligned sp is emulated as c.fsdsp: eight bytes of f16
+are stored instead of the register list, sp is not adjusted, and the
+task continues without a signal. Patch 1 accepts the encoding as c.fsdsp
+only when Zcd is present. Patch 2 adds the reproducer as a selftest.
 
-> +		}
-> +	}
->  	return err ? -ENOMEM : 0;
->
->  fail:
->
-> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+Changes in v2:
+- Add the selftest (Clément)
+- Rebase on v7.4-rc6, patch 1 is unchanged
+- Drop the Assisted-by line, see the note at the end
+
+v1: https://lore.kernel.org/all/20261203053317.24927-1-youzih27@gmail.com/
+
+Testing was done on Spike (rv64imafd_zicsr_zifencei_zicntr_zihpm_zca_zcmp,
+no C or Zcd) with OpenSBI master, and v7.4-rc6 built with
+RISCV_ISA_C=n and RISCV_SBI_FWFT_DELEGATE_MISALIGNED=y, so that the
+kernel emulates misaligned stores. A libc built with C does not run on
+this hart, so the selftest was built with nolibc and -march=rv64imafd:
+
+  v7.4-rc6:            not ok 1 misaligned cm.push (sp unchanged, ra not stored)
+  v7.4-rc6 + patch 1:  ok 1 misaligned cm.push: SIGBUS
+
+With Zicclsm, where the hart handles the misaligned store itself, the
+test passes with "ra pushed". It is skipped on a hart with C (Zcd) and
+on a hart without Zcmp. Not tested on hardware.
+
+The patches and the testing above were done with the help of an AI
+coding assistant (Claude, claude-opus-5-5).
+
+Zihui Guo (2):
+  riscv: misaligned: Do not decode cm.push as c.fsdsp without Zcd
+  selftests: riscv: Add a test for misaligned cm.push
+
+ arch/riscv/kernel/traps_misaligned.c          |   4 +-
+ tools/testing/selftests/riscv/Makefile        |   2 +-
+ .../selftests/riscv/misaligned/.gitignore     |   1 +
+ .../selftests/riscv/misaligned/Makefile       |  10 ++
+ .../selftests/riscv/misaligned/cm_push.c      | 107 ++++++++++++++++++
+ 5 files changed, 122 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/riscv/misaligned/.gitignore
+ create mode 100644 tools/testing/selftests/riscv/misaligned/Makefile
+ create mode 100644 tools/testing/selftests/riscv/misaligned/cm_push.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.43.0
+
