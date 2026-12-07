@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660601;
-	b=yJklwqVuggSo2eM4Iycj+AQGNdx2TxVi8TwJRxycGfLTK8lFdoHioUazniJJus9uf2f1
-	 vzTIm4/uFQXcBX2+s52MDS/lJi+5VNiELRhtMZ44N76Sj2TbrrRWprCoWO4TJcyHGCsH7
-	 VsRvCP/cfEfG5hnCXJp4bbm3SeULMoW6ewzRwRbztJo33uIJC1jwbWoLqholc/gzcxFKx
-	 MeItI1Ye1jgR5llxUyKiRr/XnFza9qU6ZSW/pyFx0qtUBh2Hfv/IF6LOpnXMsQg41ozXZ
-	 w+UNr/BMYtZ+QvtdgYWKDgtGDrBXvmuP7MnkEJcdCS1ma1+PXrLL3TZrbqFFN0IGhfw==
+	t=1796660602;
+	b=BGv0PNJhmlHdB0vrhWy0cZEAp+EgyzbRDR/jlGw9jWyl08k1TvyiY8Wwe0CXFgwp2BlE
+	 Nzo+Z2hfIt+nAdEHUgWFQoYOBoZnfFSEHbee7H4xelmsjkkUkC8YpYNNnhMcSMIycna/y
+	 kU16TwEN9c87ygjW9zo04QqqO/jkGyNmf/rMztiJkAjsZ1aiD+/cl5wkZLzzw99HeYkyG
+	 E3/PLd2k7RiXOPw6Saxh2A2Wkb+41Ci336nri92ubfNEMGEpNE+txqZ8mK40nKxEIwRMq
+	 xdxG0SpLEyhcJwYzwTRgP+BZ5oXA3KEhifUkjrIpkSZOPSrthlMJkWwuDugIPEjQnbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660602;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=/pLUJzEvpAQjzCL1zmwUQVvydfP5w8ZDXc2U5ppVtvc=;
-	b=w2lpmtcrBrKoUdYhWDz2IdBMUwK00CAU1XnRLrMXUHc8WiQls7AhB3bNPxKemklzGH/5
-	 4oUUsqejQd6i0EA9BjED6JbSfLtdqVq0rj/SvcJa5ItIXrTESNhnoG5Sz8EFAhRUSEOQo
-	 6wAZgqMEsylqILhhYC1rNBSC78E278J0m4cXysuzCeaPd1MlLwG6fyeEO+y3dU/JpkJTS
-	 ZoYEG8fT3Z7NObyldgdok0/WgPNfBNOwYstdBBGMs+GdAuI6Qj9+dzMSsRHZhnx+eEx6j
-	 RVSKz3b4ollvIiiTELGprlMKQNRHpUYMMZhJP6y8ktScEJKxfMg9yD3LcYdVeqE01Ng==
+	bh=1bZiKtrRNh1KhuNwqptQPCKxr1lHAPg32/05lUDI0YU=;
+	b=ZUGxkdzH2EYM89Z/iBDmx2K6Fr98gMgjaMjACnJN0jDSB/duIJFYdXXfT6Z4FrVAm4ui
+	 n4YsfAqmm+rXeKKD7E+t/Ta1SwdhOAqv5XD8j/557X/RoJUk355EvwUmkWMmIWVWFZ83H
+	 o2iSWNWHNpxtoYwRJBzIJ9s2iI8plI3jr+Yj+fcN/JfnkFJkxX5hYkUwhYIZiYEcLpUmV
+	 eg23l2Pnr40eb4rdyB6TYUqmr+cvf5ee2oLsHBefisDrl2+3iEAA4j6d4srQeSn/L4xVn
+	 6n9eLh5afBvrs2TvkcyKsH+BIJ4RDQ8+OcITixufdQiiHH7M6JKTDcAdP9usvGzJJnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Ar/PS8N0";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5An0GHrO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=BvIDybh9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Eh+5ug+E;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385AD606A33F;
-	Mon,  7 Dec 2026 16:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385AD606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33A5606A698;
+	Mon,  7 Dec 2026 16:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33A5606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Ar/PS8N0;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5An0GHrO
-Date: Mon, 07 Dec 2026 16:23:16 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=BvIDybh9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Eh+5ug+E
+Date: Mon, 07 Dec 2026 16:23:18 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796660598;
+	s=2020; t=1796660600;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/pLUJzEvpAQjzCL1zmwUQVvydfP5w8ZDXc2U5ppVtvc=;
-	b=Ar/PS8N0Ch0ri/6L9YW7flPXgJI8SGIRlPg9K7dVFCqrcH6sZdZVtairmWgY17UrIsJYha
-	qRBS70IjFdpO+PGA/crbBRDYL6Rp2Z2Yc76gbxBxI5W8WUHLzF2BAVHeoUCYf60ek3TNhG
-	NKrFhdBSHvtTpIx+sDG6MSfQ+6BWRsNafvvJlZnnTcxexdS/TmpxZGwsZEq1PQbrI3aPTc
-	oxaAt23QhsOVPMEPLdhSppgsnQL1KA22R/Vbo6Ro/Pck8/Q0wz59FmHrUMLrz1yANuEaGw
-	jjD5/NGfJ69v047PKngqIlR2Xz5NkNziVAxKyftWBpCM9nuZ52K9mzwNroTlfQ==
+	bh=1bZiKtrRNh1KhuNwqptQPCKxr1lHAPg32/05lUDI0YU=;
+	b=BvIDybh9GM47kxriJBMJoyNMrRHqGbZ85iHeSia6cPavOPzTd7aLj6kAb18nqTpfjvOSLi
+	AgPBPnW/cydpdG+uA5txozU0gjaB7WkAc93RgS9UJfGc8p22A1Y5JcrrOxj1ekhGvt6gVT
+	CpXrcPLxOn1duAprD6dhbg7t8idlJA2kLQLzLdKa/cO+Xeh0QsdjtY3NqX65qHm8KK3Wml
+	UHQP+X0aZFok2/1QIIIDyp27tCSwib6MVeuktyEw62tlVhkxor/zaVO7cme4lkyGAcJAr7
+	SvbbEZuHBp+7Jd9t+qN33ohw5WA2jaNK8yPcBC2oXgqBy+Q0pG7nSRHx9pJL7g==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796660598;
+	s=2020e; t=1796660600;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/pLUJzEvpAQjzCL1zmwUQVvydfP5w8ZDXc2U5ppVtvc=;
-	b=5An0GHrOIhNMSGBUQGJyhTw5sVFQAYsaVjMdGH3YXYW0LF7v23+7WPxI0eMVIvnvbgYEtm
-	MB65ov589WG07ICA==
+	bh=1bZiKtrRNh1KhuNwqptQPCKxr1lHAPg32/05lUDI0YU=;
+	b=Eh+5ug+Ez00W5P7xk32cmYDHFUfrheKql/YyY9vyBfkclIb9rSb5W2Dd+FehAMwCSi863k
+	7CO6VNl4U3uhVVCQ==
 From: "tip-bot2 for Mathieu Desnoyers" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: core/rseq] selftests/rseq: Test the last user after an affinity
- change during execve
+Subject: [tip: core/rseq] selftests/rseq: Test two race windows of the
+ concurrency ID mode switches
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Thomas Gleixner <tglx@kernel.org>, Karl Mehltretter <kmehltretter@gmail.com>,
  x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3C5a475e60a2f8e3d94f91d2d8f3ed27bab66cb6cc=2E1796169?=
+In-Reply-To: =?utf-8?q?=3C212cdc1e4b36069d1fb0129e8179b5350df329d8=2E1796169?=
  =?utf-8?q?827=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
-References: =?utf-8?q?=3C5a475e60a2f8e3d94f91d2d8f3ed27bab66cb6cc=2E17961698?=
+References: =?utf-8?q?=3C212cdc1e4b36069d1fb0129e8179b5350df329d8=2E17961698?=
  =?utf-8?q?27=2Egit=2Emathieu=2Edesnoyers=40efficios=2Ecom=3E?=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,7 +81,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179666059691.2286038.13580805443560683324.tip-bot2@tip-bot2>
+Message-ID: <179666059858.2286038.6007980086841739680.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -91,492 +91,634 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the core/rseq branch of tip:
 
-Commit-ID:     21ea598a018ab9e0f46bf1a92a2ea487ac3d6900
-Gitweb:        https://git.kernel.org/tip/21ea598a018ab9e0f46bf1a92a2ea487ac3=
-d6900
+Commit-ID:     60db111900405b82b4b432ab48b0723e3668082e
+Gitweb:        https://git.kernel.org/tip/60db111900405b82b4b432ab48b0723e366=
+8082e
 Author:        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-AuthorDate:    Tue, 01 Dec 2026 19:27:59 -05:00
+AuthorDate:    Tue, 01 Dec 2026 19:27:58 -05:00
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Mon, 07 Dec 2026 17:18:39 +01:00
 
-selftests/rseq: Test the last user after an affinity change during execve
+selftests/rseq: Test two race windows of the concurrency ID mode switches
 
-On tip sched/urgent, a failed execve() makes the task leave the mm and
-join it again. If the task leaves as the last user in per CPU mode, the
-other CPUs keep their CIDs. The rejoin then leaks a CID.
+Two bugs of the concurrency ID mode switches show only when a task is
+scheduled inside a narrow window. The header comment of the new test
+draws each sequence as a diagram:
 
-Per CPU mode lasts down to one thread only when mm_cid_calc_pcpu_thrs()
-returns 1. It does with two or three possible CPUs, or when
-mm->mm_cid.nr_cpus_allowed is 1. With one allowed CPU, no other CPU
-should own a CID.
+- Case 1: a failed execve() rejoins the mm and switches it to per CPU
+  mode. This needs a kernel where a failed execve() leaves the mm.
+- Case 2: a thread migrates while the mm switches to per CPU mode. This
+  is the sequence of commit 4327fb13fa47 ("sched/mmcid: Prevent live
+  lock on task to CPU mode transition").
 
-Another CPU can own one when the mm misses an affinity change, on a
-machine of any size. mm_update_cpus_allowed() ignores a change while the
-mm has no user. A single-threaded process has no user inside a failed
-execve().
+Without a delay in the kernel, a test reaches these windows only by
+chance. Add mm_cid_window_test, with one case for each window. Each case
+makes 40 attempts, each with another delay. Case 1 runs on 2 CPUs. It
+fails on an mm_cid at or above the number of possible CPUs, or when the
+failed execve() takes more than 100ms. An mm_cid of 2 or more only gets
+a note, as in mm_cid_execve_test. Case 2 needs 3 to 256 CPUs, all
+possible CPUs allowed. It fails when the moving thread has not moved
+after 2s.
 
-Add a case to mm_cid_execve_test which leaks a CID this way. A helper
-process changes the affinity of the process under test during its failed
-execve() calls. The comment above run_child_widened() has the sequence
-as a diagram. The process must read mm_cid 0 on both CPUs at the end.
-Each affinity change must land inside an execve(). So the case runs up
-to 100 times, each time with another delay. An attempt that cannot set
-up the sequence skips, and the next one runs. The case skips only when
-every attempt skips.
+On tip sched/urgent, case 1 fails on guests with 2 to 64 CPUs. It fails
+on another bug of the same rejoin, which mm_cid_execve_test also finds.
+Unless the task is scheduled out in the window, it returns to user space
+with no ID. Its mm_cid is 0x80000000, printed in decimal:
 
-On tip sched/urgent, the case ran three times on 12 guests with 2 to 64
-CPUs. It failed on 7, 10 and 9 guests:
+  mm_cid 2147483648 after a failed execve, 2 possible CPUs
+  not ok 1 failed execve switches to per CPU mode
 
-  single thread, mm_cid 1 on CPU 0 after a move from CPU 1 to CPU 0
-  not ok 2 mm_cid of a single thread after its affinity was widened during ex=
-ecve
+Case 1 passes after "sched/mmcid: Move the execve() hooks into
+exec_mmap()". A failed execve() then no longer leaves the mm. Case 1
+stays as a guard: if the rejoin comes back, it fails on 0x80000000
+again. Case 2 passes on tip sched/urgent and after each of patches 1
+to 4.
 
-It passes on every guest after "sched/mmcid: Move the execve() hooks
-into exec_mmap()". A failed execve() then no longer leaves the mm, so
-the affinity changes reach it.
+A kernel that makes a thread sleep in the window hits it on every
+attempt. The test header names the places. Case 2 was checked this way,
+on a kernel with patches 1 to 4 and two changes:
+
+- The switch to per CPU mode skipped its transit phase. This undoes
+  the fix of the commit above.
+- sched_mm_cid_fork() slept 3ms in fsleep(), after the mode change and
+  before mm_cid_fixup_tasks_to_cpus().
+
+Case 2 then hung eight guests with 3 to 16 CPUs. RCU stall reports
+showed a test thread looping in __schedule(). With the fsleep() alone,
+case 2 passed on the same eight guests.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Link: https://patch.msgid.link/5a475e60a2f8e3d94f91d2d8f3ed27bab66cb6cc.17961=
+Link: https://patch.msgid.link/212cdc1e4b36069d1fb0129e8179b5350df329d8.17961=
 69827.git.mathieu.desnoyers@efficios.com
 ---
- tools/testing/selftests/rseq/mm_cid_execve_test.c | 361 +++++++++++--
- 1 file changed, 330 insertions(+), 31 deletions(-)
+ tools/testing/selftests/rseq/.gitignore           |   1 +-
+ tools/testing/selftests/rseq/Makefile             |   3 +-
+ tools/testing/selftests/rseq/mm_cid_window_test.c | 525 +++++++++++++-
+ 3 files changed, 528 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/rseq/mm_cid_window_test.c
 
-diff --git a/tools/testing/selftests/rseq/mm_cid_execve_test.c b/tools/testin=
-g/selftests/rseq/mm_cid_execve_test.c
-index 1a27494..74b7ecd 100644
---- a/tools/testing/selftests/rseq/mm_cid_execve_test.c
-+++ b/tools/testing/selftests/rseq/mm_cid_execve_test.c
-@@ -13,6 +13,13 @@
-  * failure. In per CPU mode, it then returned to user space with no CID, and
-  * read 0x80000000.
-  *
-+ * A second case covers the last user of the mm. The kernel keeps per CPU
-+ * mode down to one thread when the mm counts one allowed CPU. The case
-+ * makes such a thread run on a second CPU, which the mm does not count.
-+ * Before "sched/mmcid: Move the execve() hooks into exec_mmap()", this
-+ * leaked a CID. The comment above run_child_widened() has the sequence as
-+ * a diagram.
+diff --git a/tools/testing/selftests/rseq/.gitignore b/tools/testing/selftest=
+s/rseq/.gitignore
+index 4c02ff8..0065f51 100644
+--- a/tools/testing/selftests/rseq/.gitignore
++++ b/tools/testing/selftests/rseq/.gitignore
+@@ -13,6 +13,7 @@ mm_cid_bound_test
+ mm_cid_execve_test
+ mm_cid_transition_test
+ mm_cid_exec_affinity_test
++mm_cid_window_test
+ syscall_errors_test
+ slice_test
+ legacy_check
+diff --git a/tools/testing/selftests/rseq/Makefile b/tools/testing/selftests/=
+rseq/Makefile
+index 9a3c283..0c83844 100644
+--- a/tools/testing/selftests/rseq/Makefile
++++ b/tools/testing/selftests/rseq/Makefile
+@@ -33,7 +33,8 @@ TEST_PROGS =3D $(if $(filter 1,$(RSEQ_ARCH_SUPPORTED)),$(RS=
+EQ_TEST_PROGS))
+ RSEQ_TEST_GEN_PROGS =3D basic_test basic_percpu_ops_test basic_percpu_ops_mm=
+_cid_test \
+ 		 param_test_benchmark param_test_mm_cid_benchmark \
+ 		 mm_cid_execve_test mm_cid_transition_test \
+-		 mm_cid_bound_test mm_cid_exec_affinity_test
++		 mm_cid_bound_test mm_cid_exec_affinity_test \
++		 mm_cid_window_test
+=20
+ RSEQ_TEST_GEN_PROGS_EXTENDED =3D librseq.so \
+ 	param_test \
+diff --git a/tools/testing/selftests/rseq/mm_cid_window_test.c b/tools/testin=
+g/selftests/rseq/mm_cid_window_test.c
+new file mode 100644
+index 0000000..32527fd
+--- /dev/null
++++ b/tools/testing/selftests/rseq/mm_cid_window_test.c
+@@ -0,0 +1,525 @@
++// SPDX-License-Identifier: LGPL-2.1
++/*
++ * Two race windows of the concurrency ID mode switches.
 + *
-  * Per CPU mode needs more threads than the mm has CIDs. The number of CIDs
-  * follows the union of the allowed CPUs of the threads, which only grows.
-  * The affinity is therefore narrowed before the fork(2) that creates the
-@@ -24,12 +31,15 @@
- #include <limits.h>
- #include <pthread.h>
- #include <sched.h>
++ * Each case drives its threads through one sequence in which the kernel
++ * used to loop in mm_get_cid(), looking for a free ID. The window is
++ * narrow, so an attempt rarely lands in it. Each attempt uses another
++ * delay. On a kernel with the bug, an attempt that misses the window
++ * passes. A kernel that loops shows as a timeout.
++ *
++ * Case 1 needs a kernel where a failed execve(2) leaves the mm and
++ * rejoins it, as before "sched/mmcid: Move the execve() hooks into
++ * exec_mmap()". The process runs on two CPUs, in per task mode. A and B
++ * are its two threads, on CPU 0 and CPU 1. C is the vfork(2) child of B,
++ * so it shares the mm. The mm uses two IDs, 0 and 1. On a machine with
++ * two possible CPUs, these are the only IDs.
++ *
++ *   CPU 0                                  CPU 1
++ *
++ *   A: execve(2)
++ *      sched_mm_cid_before_execve()
++ *        drops the ID of A
++ *                                          B: vfork(2)
++ *                                             sched_mm_cid_fork(C)
++ *                                               C takes the free ID
++ *                                          B: waits for C
++ *                                          C: spins, never schedules
++ *   A: execve(2) fails with ELOOP
++ *      sched_mm_cid_after_execve()
++ *        sched_mm_cid_fork(A): 3 users,
++ *        sets MM_CID_ONCPU | MM_CID_TRANSIT
++ *   A: is scheduled out, and in again
++ *      mm_cid_schedin()
++ *        mm_get_cid() loops: B and C
++ *        hold both IDs
++ *   A: mm_cid_fixup_tasks_to_cpus()
++ *      is never reached
++ *
++ * Only that fixup could free an ID, and it runs in A. With more possible
++ * CPUs, mm_get_cid() does not loop. It takes an ID of 2 or more. That ID is
++ * below the number of possible CPUs, the only bound, so the case prints a
++ * note and passes.
++ *
++ * Before that change, sched_mm_cid_fork() gives A no ID in per CPU mode.
++ * Unless A is scheduled out in the window, it returns to user space with
++ * no ID and reads an mm_cid of 0x80000000. Case 1 then fails on that
++ * value. Since that change, a failed execve(2) stays in the mm and the
++ * sequence cannot happen. Case 1 stays as a guard against a return of the
++ * rejoin.
++ *
++ * Case 2 is the sequence of commit 4327fb13fa47 ("sched/mmcid: Prevent
++ * live lock on task to CPU mode transition"). The diagram shows a kernel
++ * without the transit phase which that commit added. The process is
++ * allowed on all possible CPUs, so the mm has one ID per CPU. M is its
++ * main thread, on CPU 0. T1 and T2 are two of the threads which M starts,
++ * one on each other CPU.
++ *
++ *   CPU 0                     CPU 1                     CPU 2
++ *
++ *   M: starts one spinning
++ *      thread on each other
++ *      CPU: every ID is taken
++ *                             T1: spins                 T2: spins
++ *   M: pthread_create()
++ *      sched_mm_cid_fork():
++ *        one user too many,
++ *        switches to per CPU
++ *        mode
++ *                             T1: usleep(), then
++ *                                 mm_cid_schedin():
++ *                                 CPU 1 takes the
++ *                                 ID of T1
++ *                             T1: sched_setaffinity()
++ *                                 to CPU 2
++ *                                                       T2: preempted,
++ *                                                           keeps its ID
++ *                                                       T1: mm_cid_schedin()
++ *                                                           mm_get_cid()
++ *                                                           loops, with the
++ *                                                           rq lock held
++ *   M: mm_cid_fixup_tasks_to_cpus()
++ *      waits for the rq lock
++ *      of CPU 2
++ *
++ * With that commit, T1 drops its ID when it leaves CPU 1. mm_get_cid() on
++ * CPU 2 then takes it.
++ *
++ * A kernel with an added sleep inside the window hits it on every
++ * attempt. The thread which switches the mode, A in case 1 and M in case
++ * 2, would sleep in these places:
++ * - in sched_mm_cid_fork(), after the mode change and before
++ *   mm_cid_fixup_tasks_to_cpus() (both cases);
++ * - in sched_mm_cid_after_execve(), before sched_mm_cid_fork(), on a
++ *   kernel where a failed execve(2) rejoins the mm (case 1).
++ */
++
++#define _GNU_SOURCE
++#include <errno.h>
++#include <limits.h>
++#include <pthread.h>
++#include <sched.h>
 +#include <signal.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <sys/mman.h>
- #include <sys/stat.h>
- #include <sys/wait.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/prctl.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
 +#include <time.h>
- #include <unistd.h>
-=20
- #include "rseq.h"
-@@ -38,6 +48,8 @@
- #define NARROW_CPUS	2
- #define THREADS		4
- #define ROUNDS		100
-+#define ATTEMPTS	50
-+#define MOVE_EXECS	300
-=20
- /* Exit status of the process under test. */
- #define CHILD_PASS	0
-@@ -217,6 +229,245 @@ out:
- 	return ret;
- }
-=20
-+/* Run on @cpu and return the mm_cid read there. */
-+static unsigned int cid_on_cpu(int cpu)
-+{
-+	cpu_set_t one;
++#include <unistd.h>
 +
-+	CPU_ZERO(&one);
-+	CPU_SET(cpu, &one);
-+	if (sched_setaffinity(0, sizeof(one), &one))
-+		return UINT_MAX;
-+	return rseq_current_mm_cid();
-+}
++#include "rseq.h"
++#include "kselftest.h"
 +
-+/* What the process under test and its helper share in run_child_widened(). =
-*/
-+struct widen_shared {
-+	int phase;
-+	int widened;
-+};
++#define ATTEMPTS	40
++#define MAX_DELAY_US	400
++#define SPIN_MS		300
++#define SLOW_MS		100
++#define MAX_SPINNERS	256
++#define MOVE_WAIT_MS	2000
 +
-+static int widen_cpu[NARROW_CPUS];
++#define CHILD_PASS	0
++#define CHILD_FAIL	1
++#define CHILD_SKIP	2
++#define CHILD_ERROR	3
 +
-+static uint64_t now_ms(void)
++static int go, done, moved, ready, stop;
++static int pin_failed;
++static int delay_us;
++static int nr_possible;
++static int cpus[MAX_SPINNERS], nr_cpus;
++static char exec_path[PATH_MAX];
++
++static long long now_us(void)
 +{
 +	struct timespec ts;
 +
 +	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return (uint64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++	return ts.tv_sec * 1000000LL + ts.tv_nsec / 1000;
 +}
 +
-+/* Spin until @sh->phase reaches @phase. Return false after two seconds. */
-+static bool widen_wait(struct widen_shared *sh, int phase)
++static void busy_wait_us(int us)
 +{
-+	uint64_t end =3D now_ms() + 2000;
++	long long end =3D now_us() + us;
 +
-+	while (RSEQ_READ_ONCE(sh->phase) < phase) {
-+		if (now_ms() > end)
-+			return false;
-+	}
-+	return true;
++	while (now_us() < end)
++		;
 +}
 +
-+/*
-+ * The helper of run_child_widened(). @pid is the process under test, which
-+ * starts on the CPU @a.
-+ * - Phase 1: widen the affinity of @pid to @a and @b, @delay_us after the
-+ *   start of its first execve(2) loop.
-+ * - Phase 2: keep the CPU @a busy, so that the scheduler moves @pid to @b.
-+ * - Phase 3: move @pid back to @a, @delay_us after the start of its second
-+ *   execve(2) loop.
-+ * Return the exit status of the helper.
-+ */
-+static int widen_helper(struct widen_shared *sh, pid_t pid, int a, int b, in=
-t delay_us)
++/* Join @t. Return 0, or the error number after reporting it. */
++static int join_thread(pthread_t t)
 +{
-+	cpu_set_t set;
++	int err =3D pthread_join(t, NULL);
 +
-+	/* Run beside the process under test, not on its CPU. */
-+	CPU_ZERO(&set);
-+	CPU_SET(b, &set);
-+	if (sched_setaffinity(0, sizeof(set), &set) || !widen_wait(sh, 1))
-+		return 1;
-+	usleep(delay_us);
-+	CPU_SET(a, &set);
-+	if (sched_setaffinity(pid, sizeof(set), &set))
-+		return 1;
-+	RSEQ_WRITE_ONCE(sh->widened, 1);
-+
-+	if (!widen_wait(sh, 2))
-+		return 1;
-+	CPU_ZERO(&set);
-+	CPU_SET(a, &set);
-+	if (sched_setaffinity(0, sizeof(set), &set) || !widen_wait(sh, 3))
-+		return 1;
-+	usleep(delay_us);
-+	return !!sched_setaffinity(pid, sizeof(set), &set);
++	if (err)
++		fprintf(stderr, "pthread_join: %s\n", strerror(err));
++	return err;
 +}
 +
-+/*
-+ * Fail execve(2) on @path MOVE_EXECS times. Return 0, or -1 after reporting
-+ * an error other than ENOEXEC.
-+ */
-+static int fail_execs(char *path)
++/* Remove @path. Return 0, or -1 after reporting the error. */
++static int remove_file(const char *path)
 +{
-+	int i;
-+
-+	for (i =3D 0; i < MOVE_EXECS; i++) {
-+		char *const av[] =3D { path, NULL };
-+
-+		if (execve(path, av, NULL) =3D=3D -1 && errno !=3D ENOEXEC) {
-+			fprintf(stderr, "execve(%s): %s, expected ENOEXEC\n",
-+				path, strerror(errno));
-+			return -1;
-+		}
++	if (unlink(path)) {
++		fprintf(stderr, "unlink %s: %s\n", path, strerror(errno));
++		return -1;
 +	}
 +	return 0;
 +}
 +
-+/*
-+ * The second process under test, P. The test forks it with one allowed
-+ * CPU, A, so its mm counts one allowed CPU. B is a second CPU. P forks a
-+ * helper process, H, to make the affinity changes. A change made by P
-+ * itself would reach the mm. T is a thread of P. T can run on A or on B,
-+ * with the same outcome.
-+ *
-+ * Before "sched/mmcid: Move the execve() hooks into exec_mmap()", a failed
-+ * execve(2) left the mm and rejoined it. P then leaked a CID:
-+ *
-+ *   CPU A                                CPU B
-+ *
-+ *                                        H: sched_setaffinity(H, {B})
-+ *   P: execve(), fails with ENOEXEC
-+ *        sched_mm_cid_before_execve()
-+ *          mm_cid.users =3D 0
-+ *                                        H: sched_setaffinity(P, {A, B})
-+ *                                             mm_update_cpus_allowed()
-+ *                                               mm_cid.users is 0: return
-+ *                                               nr_cpus_allowed stays 1
-+ *                                        H: spins
-+ *        sched_mm_cid_after_execve()
-+ *          mm_cid.users =3D 1, P gets CID 0
-+ *   P: pthread_create(T)
-+ *        sched_mm_cid_fork(T)
-+ *          users 2 > max_cids 1: per CPU mode
-+ *          A owns CID 0
-+ *   T: exits
-+ *        sched_mm_cid_exit(T)
-+ *          users 1, not below pcpu_thrs 1:
-+ *          still per CPU mode
-+ *                                        H: sched_setaffinity(H, {A})
-+ *   H: spins
-+ *                                        P: moved to B by the scheduler
-+ *                                             mm_cid_schedin(): B owns CID 1
-+ *                                        P: execve(), fails with ENOEXEC
-+ *                                             sched_mm_cid_before_execve()
-+ *                                               mm_cid.users =3D 0
-+ *                                               CID 1 freed, A keeps CID 0
-+ *   H: sched_setaffinity(P, {A})
-+ *   P: moved to A
-+ *        sched_mm_cid_after_execve()
-+ *          mm_get_cid(): CID 0 taken, so CID 1
-+ *          A now owns CID 1: CID 0 leaks
-+ *   P: reads mm_cid 1 on A
-+ *
-+ * Since that change, a failed execve(2) stays in the mm. Both changes of
-+ * H then reach it.
-+ *
-+ * P must read 0 on both CPUs at the end. Each change of H has to land
-+ * while P is inside an execve(2). So the case runs many times, each time
-+ * with another delay.
-+ *
-+ * Return a CHILD_* status.
-+ */
-+static int run_child_widened(int delay_us)
++static int pin(int cpu)
 +{
-+	int a =3D widen_cpu[0], b =3D widen_cpu[1], i, status, ret =3D CHILD_PASS;
-+	struct widen_shared *sh;
-+	pid_t helper, self =3D getpid();
-+	char path[PATH_MAX];
-+	pthread_t thread;
-+	uint64_t end;
++	cpu_set_t set;
 +
-+	sh =3D mmap(NULL, sizeof(*sh), PROT_READ | PROT_WRITE,
-+		  MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	if (sh =3D=3D MAP_FAILED)
++	CPU_ZERO(&set);
++	CPU_SET(cpu, &set);
++	return sched_setaffinity(0, sizeof(set), &set);
++}
++
++/* Fill @cpus with the allowed CPUs. Return their number. */
++static int read_allowed_cpus(void)
++{
++	cpu_set_t set;
++	int cpu;
++
++	if (sched_getaffinity(0, sizeof(set), &set))
++		return -1;
++	nr_cpus =3D 0;
++	for (cpu =3D 0; cpu < CPU_SETSIZE && nr_cpus < MAX_SPINNERS; cpu++) {
++		if (CPU_ISSET(cpu, &set))
++			cpus[nr_cpus++] =3D cpu;
++	}
++	return CPU_COUNT(&set);
++}
++
++/*
++ * Create a script that names itself as its interpreter. execve(2) on it
++ * follows the interpreter a few times and fails with ELOOP. On a kernel
++ * where a failed execve(2) rejoins the mm, that keeps the task out of its
++ * mm longer than a file of unknown format. Return 0, or -1 if execve(2) on
++ * it does not fail with ELOOP.
++ */
++static int make_loop_script(void)
++{
++	char *const av[] =3D { exec_path, NULL };
++	FILE *f;
++
++	snprintf(exec_path, sizeof(exec_path), "/tmp/mm_cid_window_test.%d", getpid=
+());
++	f =3D fopen(exec_path, "w");
++	if (!f)
++		return -1;
++	fprintf(f, "#!%s\n", exec_path);
++	if (fclose(f) || chmod(exec_path, 0755))
++		goto unlink;
++	if (execve(exec_path, av, NULL) =3D=3D -1 && errno =3D=3D ELOOP)
++		return 0;
++unlink:
++	remove_file(exec_path);
++	return -1;
++}
++
++/* Run thread B of case 1: call vfork(2) after a delay and wait for C. */
++static void *vfork_thread(void *arg)
++{
++	pid_t pid;
++
++	if (pin(cpus[1])) {
++		RSEQ_WRITE_ONCE(pin_failed, 1);
++		return NULL;
++	}
++	while (!RSEQ_READ_ONCE(go))
++		;
++	busy_wait_us(delay_us);
++	pid =3D vfork();
++	if (!pid) {
++		long long end =3D now_us() + SPIN_MS * 1000;
++
++		/* Hold an ID on this CPU without scheduling. */
++		while (!RSEQ_READ_ONCE(done) && now_us() < end)
++			;
++		_exit(0);
++	}
++	if (pid < 0 || waitpid(pid, NULL, 0) !=3D pid) {
++		fprintf(stderr, "vfork: %s\n", strerror(errno));
++		abort();
++	}
++	return NULL;
++}
++
++/*
++ * Run one attempt of case 1 in a new mm on two CPUs. Return a CHILD_*
++ * status.
++ */
++static int run_child_join(int us)
++{
++	char *const av[] =3D { exec_path, NULL };
++	long long start, end;
++	unsigned int cid;
++	pthread_t b;
++	int err, exec_errno;
++
++	delay_us =3D us;
++	if (read_allowed_cpus() !=3D 2 || pin(cpus[0]))
 +		return CHILD_ERROR;
-+	if (make_unknown_format_file(path, sizeof(path))) {
-+		fprintf(stderr, "no directory to run an unknown format file from\n");
++	if (make_loop_script()) {
++		fprintf(stderr, "cannot run a script from /tmp\n");
 +		return CHILD_SKIP;
 +	}
-+	helper =3D fork();
-+	if (helper < 0) {
-+		remove_file(path);
++	if (pthread_create(&b, NULL, vfork_thread, NULL)) {
++		remove_file(exec_path);
 +		return CHILD_ERROR;
 +	}
-+	if (!helper)
-+		_exit(widen_helper(sh, self, a, b, delay_us));
++	usleep(200);
++	start =3D now_us();
++	RSEQ_WRITE_ONCE(go, 1);
++	execve(exec_path, av, NULL);
++	exec_errno =3D errno;
++	end =3D now_us();
++	cid =3D rseq_current_mm_cid();
++	RSEQ_WRITE_ONCE(done, 1);
++	err =3D join_thread(b);
++	if (remove_file(exec_path) || err)
++		return CHILD_ERROR;
++	if (exec_errno !=3D ELOOP) {
++		fprintf(stderr, "execve(%s): %s, expected ELOOP\n",
++			exec_path, strerror(exec_errno));
++		return CHILD_ERROR;
++	}
 +
-+	RSEQ_WRITE_ONCE(sh->phase, 1);
-+	if (fail_execs(path)) {
++	/* B did not run its part if it could not pin itself. */
++	if (pin_failed) {
++		fprintf(stderr, "a thread could not pin itself\n");
++		return CHILD_ERROR;
++	}
++	/* The number of possible CPUs is the only bound. Two is a target. */
++	if (cid >=3D (unsigned int)nr_possible) {
++		fprintf(stderr, "mm_cid %u after a failed execve, %d possible CPUs\n",
++			cid, nr_possible);
++		return CHILD_FAIL;
++	}
++	if (cid >=3D 2)
++		fprintf(stderr,
++			"mm_cid %u after a failed execve, reaches the 2 allowed CPUs\n",
++			cid);
++	if (end - start > SLOW_MS * 1000) {
++		fprintf(stderr, "the failed execve took %lld ms\n", (end - start) / 1000);
++		return CHILD_FAIL;
++	}
++	return CHILD_PASS;
++}
++
++/* Spin on the CPU cpus[@arg], as a thread of case 2. Thread 1 also moves. */
++static void *spinner(void *arg)
++{
++	int nr =3D (long)arg;
++
++	if (pin(cpus[nr])) {
++		RSEQ_WRITE_ONCE(pin_failed, 1);
++		return NULL;
++	}
++	__atomic_add_fetch(&ready, 1, __ATOMIC_RELAXED);
++	while (!RSEQ_READ_ONCE(stop)) {
++		if (nr !=3D 1 || !RSEQ_READ_ONCE(go) || RSEQ_READ_ONCE(moved))
++			continue;
++		busy_wait_us(delay_us);
++		/* Schedule out and in on this CPU, with the new mode set. */
++		usleep(1000);
++		/* Move to the CPU of thread 2, which still holds its own ID. */
++		if (pin(cpus[2]))
++			RSEQ_WRITE_ONCE(pin_failed, 1);
++		RSEQ_WRITE_ONCE(moved, 1);
++	}
++	return NULL;
++}
++
++static void *idler(void *arg)
++{
++	while (!RSEQ_READ_ONCE(stop))
++		usleep(1000);
++	return NULL;
++}
++
++/*
++ * Run one attempt of case 2 in a new mm on all CPUs. Return a CHILD_*
++ * status.
++ */
++static int run_child_migrate(int us)
++{
++	static pthread_t threads[MAX_SPINNERS];
++	int i, started =3D 0, waited =3D 0, ret =3D CHILD_PASS;
++	pthread_t extra;
++
++	delay_us =3D us;
++	if (read_allowed_cpus() < 3 || pin(cpus[0]))
++		return CHILD_ERROR;
++	for (i =3D 1; i < nr_cpus; i++) {
++		if (pthread_create(&threads[i], NULL, spinner, (void *)(long)i))
++			break;
++		started++;
++	}
++	if (started < nr_cpus - 1) {
 +		ret =3D CHILD_ERROR;
 +		goto out;
 +	}
-+	end =3D now_ms() + 2000;
-+	while (!RSEQ_READ_ONCE(sh->widened) && now_ms() < end)
-+		;
-+	if (!RSEQ_READ_ONCE(sh->widened)) {
++	/*
++	 * Wait until every thread runs on its CPU and holds an ID. A thread
++	 * whose pin failed sets pin_failed and never gets ready.
++	 */
++	while (RSEQ_READ_ONCE(ready) < started && !RSEQ_READ_ONCE(pin_failed))
++		usleep(100);
++	if (RSEQ_READ_ONCE(pin_failed))
++		goto out;
++	usleep(1000);
++	RSEQ_WRITE_ONCE(go, 1);
++	if (pthread_create(&extra, NULL, idler, NULL)) {
 +		ret =3D CHILD_ERROR;
 +		goto out;
 +	}
-+
-+	if (pthread_create(&thread, NULL, waiter, NULL)) {
-+		ret =3D CHILD_ERROR;
-+		goto out;
++	while (!RSEQ_READ_ONCE(moved) && waited++ < MOVE_WAIT_MS)
++		usleep(1000);
++	if (!RSEQ_READ_ONCE(moved)) {
++		fprintf(stderr, "the moving thread did not move\n");
++		ret =3D CHILD_FAIL;
 +	}
 +	RSEQ_WRITE_ONCE(stop, 1);
-+	if (join_thread(thread)) {
++	if (join_thread(extra) && ret =3D=3D CHILD_PASS)
 +		ret =3D CHILD_ERROR;
-+		goto out;
-+	}
-+
-+	/* No affinity change by this process: it would reach the mm. */
-+	RSEQ_WRITE_ONCE(sh->phase, 2);
-+	end =3D now_ms() + 2000;
-+	while (sched_getcpu() !=3D b && now_ms() < end)
-+		;
-+	if (sched_getcpu() !=3D b) {
-+		fprintf(stderr, "the scheduler did not move the process to CPU %d\n", b);
-+		ret =3D CHILD_SKIP;
-+		goto out;
-+	}
-+
-+	RSEQ_WRITE_ONCE(sh->phase, 3);
-+	if (fail_execs(path)) {
-+		ret =3D CHILD_ERROR;
-+		goto out;
-+	}
 +out:
-+	if (ret !=3D CHILD_PASS)
-+		kill(helper, SIGKILL);
-+	if (waitpid(helper, &status, 0) !=3D helper ||
-+	    (ret =3D=3D CHILD_PASS && (!WIFEXITED(status) || WEXITSTATUS(status))))
-+		ret =3D CHILD_ERROR;
-+	if (remove_file(path) && ret =3D=3D CHILD_PASS)
-+		ret =3D CHILD_ERROR;
-+
-+	/* The first visit lets the kernel settle, the second one is judged. */
-+	for (i =3D 0; i < 2 * NARROW_CPUS && ret =3D=3D CHILD_PASS; i++) {
-+		unsigned int cid =3D cid_on_cpu(widen_cpu[i % NARROW_CPUS]);
-+
-+		if (cid =3D=3D UINT_MAX) {
++	RSEQ_WRITE_ONCE(stop, 1);
++	for (i =3D 1; i <=3D started; i++) {
++		if (join_thread(threads[i]) && ret =3D=3D CHILD_PASS)
 +			ret =3D CHILD_ERROR;
-+		} else if (i >=3D NARROW_CPUS && cid) {
-+			fprintf(stderr,
-+				"single thread, mm_cid %u on CPU %d after a move from CPU %d to CPU %d\n=
-",
-+				cid, widen_cpu[i % NARROW_CPUS], b, a);
-+			ret =3D CHILD_FAIL;
-+		}
++	}
++	/* The sequence did not run as written if a thread could not pin itself. */
++	if (pin_failed) {
++		fprintf(stderr, "a thread could not pin itself\n");
++		ret =3D CHILD_ERROR;
 +	}
 +	return ret;
 +}
 +
- static int read_nr_possible(void)
- {
- 	int first, last, total =3D 0;
-@@ -259,61 +510,109 @@ static int narrow_cpus(cpu_set_t *dst, const cpu_set_t=
- *src, int nr)
- 	return taken;
- }
-=20
--int main(void)
-+/*
-+ * Run @fn(@arg) in a new process and return its exit status. The affinity
-+ * is @narrow when its mm is created. The union of allowed CPUs of an mm
-+ * starts there and only grows.
-+ */
-+static int run_under_test(int (*fn)(int), int arg, const cpu_set_t *narrow,
-+			  const cpu_set_t *allowed)
- {
--	cpu_set_t allowed, narrow;
- 	int status =3D 0;
- 	pid_t child;
-=20
--	ksft_print_header();
--	ksft_set_plan(1);
--
--	if (!rseq_available())
--		ksft_exit_skip("rseq is unavailable\n");
--	/* glibc before 2.35 registers no rseq area. */
--	if (rseq_register_current_thread())
--		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
--	if (!rseq_mm_cid_available())
--		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
--	if (sched_getaffinity(0, sizeof(allowed), &allowed))
--		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
--	nr_possible =3D read_nr_possible();
--	if (nr_possible <=3D 0)
--		ksft_exit_skip("cannot read the possible CPUs\n");
--	if (!narrow_cpus(&narrow, &allowed, NARROW_CPUS))
--		ksft_exit_skip("no CPU to run on\n");
--
--	/*
--	 * Narrow before the fork(2). The mm of the child starts with these
--	 * allowed CPUs, and a later narrowing does not shrink them.
--	 */
--	if (sched_setaffinity(0, sizeof(narrow), &narrow))
-+	if (sched_setaffinity(0, sizeof(*narrow), narrow))
- 		ksft_exit_skip("sched_setaffinity: %s\n", strerror(errno));
- 	child =3D fork();
- 	if (!child)
--		_exit(run_child());
-+		_exit(fn(arg));
- 	if (child < 0)
- 		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
--	if (sched_setaffinity(0, sizeof(allowed), &allowed))
-+	if (sched_setaffinity(0, sizeof(*allowed), allowed))
- 		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
- 	if (waitpid(child, &status, 0) !=3D child)
- 		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
- 	if (!WIFEXITED(status))
- 		ksft_exit_fail_msg("the process under test was killed by signal %d\n",
- 				   WTERMSIG(status));
-+	return WEXITSTATUS(status);
-+}
-=20
--	switch (WEXITSTATUS(status)) {
-+static void report(int status, const char *name)
++static int read_nr_possible(void)
 +{
-+	switch (status) {
- 	case CHILD_PASS:
--		ksft_test_result_pass("mm_cid after a failed execve\n");
-+		ksft_test_result_pass("%s\n", name);
- 		break;
- 	case CHILD_SKIP:
--		ksft_test_result_skip("mm_cid after a failed execve\n");
-+		ksft_test_result_skip("%s\n", name);
- 		break;
- 	case CHILD_FAIL:
--		ksft_test_result_fail("mm_cid after a failed execve\n");
-+		ksft_test_result_fail("%s\n", name);
- 		break;
- 	default:
- 		ksft_exit_fail_msg("the process under test failed to run\n");
- 	}
++	int first, last, total =3D 0;
++	char sep;
++	FILE *f;
++
++	f =3D fopen("/sys/devices/system/cpu/possible", "r");
++	if (!f)
++		return -1;
++	/* A list of ranges: "0-63" or "0,2-5". */
++	while (fscanf(f, "%d", &first) =3D=3D 1) {
++		last =3D first;
++		sep =3D '\n';
++		if (fscanf(f, "%c", &sep) =3D=3D 1 && sep =3D=3D '-') {
++			if (fscanf(f, "%d", &last) !=3D 1)
++				break;
++			if (fscanf(f, "%c", &sep) !=3D 1)
++				sep =3D '\n';
++		}
++		total +=3D last - first + 1;
++		if (sep !=3D ',')
++			break;
++	}
++	fclose(f);
++	return total;
 +}
 +
-+static int run_child_threads(int unused)
++/*
++ * Run @fn(@arg) in a new process that starts on the CPUs in @start, and
++ * return its exit status. The new process dies with this one.
++ */
++static int run_under_test(int (*fn)(int), int arg, const cpu_set_t *start,
++			  const cpu_set_t *all)
 +{
-+	return run_child();
++	int status =3D 0;
++	pid_t child;
++
++	if (sched_setaffinity(0, sizeof(*start), start))
++		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
++	child =3D fork();
++	if (!child) {
++		if (prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0)) {
++			fprintf(stderr, "prctl(PR_SET_PDEATHSIG): %s\n", strerror(errno));
++			_exit(CHILD_ERROR);
++		}
++		_exit(fn(arg));
++	}
++	if (child < 0)
++		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
++	if (sched_setaffinity(0, sizeof(*all), all))
++		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
++	if (waitpid(child, &status, 0) !=3D child)
++		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
++	if (!WIFEXITED(status))
++		ksft_exit_fail_msg("the process under test was killed by signal %d\n",
++				   WTERMSIG(status));
++	if (WEXITSTATUS(status) =3D=3D CHILD_ERROR)
++		ksft_exit_fail_msg("the process under test failed to run\n");
++	return WEXITSTATUS(status);
++}
++
++static void report(int status, const char *name)
++{
++	if (status =3D=3D CHILD_SKIP)
++		ksft_test_result_skip("%s\n", name);
++	else
++		ksft_test_result(status =3D=3D CHILD_PASS, "%s\n", name);
 +}
 +
 +int main(void)
 +{
-+	static const char widened[] =3D
-+		"mm_cid of a single thread after its affinity was widened during execve";
-+	cpu_set_t allowed, narrow, one;
-+	int status, i, cpu, nr =3D 0, passed =3D 0;
++	const char *join =3D "failed execve switches to per CPU mode";
++	const char *migrate =3D "thread migrates during the switch to per CPU mode";
++	cpu_set_t all, two;
++	int status, i, cpu, nr_all;
 +
 +	ksft_print_header();
 +	ksft_set_plan(2);
 +
 +	if (!rseq_available())
 +		ksft_exit_skip("rseq is unavailable\n");
-+	/* glibc before 2.35 registers no rseq area. */
 +	if (rseq_register_current_thread())
 +		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
 +	if (!rseq_mm_cid_available())
 +		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
++	if (sched_getaffinity(0, sizeof(all), &all))
 +		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
++	nr_all =3D CPU_COUNT(&all);
 +	nr_possible =3D read_nr_possible();
 +	if (nr_possible <=3D 0)
 +		ksft_exit_skip("cannot read the possible CPUs\n");
-+	if (!narrow_cpus(&narrow, &allowed, NARROW_CPUS))
-+		ksft_exit_skip("no CPU to run on\n");
 +
-+	status =3D run_under_test(run_child_threads, 0, &narrow, &allowed);
-+	report(status, "mm_cid after a failed execve");
++	if (nr_all < 2) {
++		ksft_test_result_skip("%s: fewer than 2 CPUs\n", join);
++	} else {
++		CPU_ZERO(&two);
++		for (cpu =3D 0; cpu < CPU_SETSIZE && CPU_COUNT(&two) < 2; cpu++) {
++			if (CPU_ISSET(cpu, &all))
++				CPU_SET(cpu, &two);
++		}
++		for (i =3D 0; i < ATTEMPTS; i++) {
++			status =3D run_under_test(run_child_join, (i * 37) % MAX_DELAY_US,
++						&two, &all);
++			if (status !=3D CHILD_PASS)
++				break;
++		}
++		report(status, join);
++	}
 +
-+	for (cpu =3D 0; cpu < CPU_SETSIZE && nr < NARROW_CPUS; cpu++) {
-+		if (CPU_ISSET(cpu, &narrow))
-+			widen_cpu[nr++] =3D cpu;
++	/* Every ID is taken only when one thread spins on each possible CPU. */
++	if (nr_all < 3 || nr_all > MAX_SPINNERS || nr_all !=3D nr_possible) {
++		ksft_test_result_skip("%s: needs 3 to %d CPUs, all of them allowed\n",
++				      migrate, MAX_SPINNERS);
++	} else {
++		for (i =3D 0; i < ATTEMPTS; i++) {
++			status =3D run_under_test(run_child_migrate, (i * 37) % MAX_DELAY_US,
++						&all, &all);
++			if (status !=3D CHILD_PASS)
++				break;
++		}
++		report(status, migrate);
 +	}
-+	if (nr < NARROW_CPUS) {
-+		ksft_test_result_skip("%s: fewer than %d CPUs\n", widened, NARROW_CPUS);
-+		ksft_finished();
-+	}
-+	narrow_cpus(&one, &allowed, 1);
-+	/*
-+	 * Both changes of the helper have to land inside an execve. An attempt
-+	 * that skips does not end the case. The case skips only when every
-+	 * attempt skips.
-+	 */
-+	for (i =3D 0; i < 2 * ATTEMPTS; i++) {
-+		status =3D run_under_test(run_child_widened, (i * 37) % 1000, &one, &allow=
-ed);
-+		if (status =3D=3D CHILD_PASS)
-+			passed++;
-+		else if (status !=3D CHILD_SKIP)
-+			break;
-+	}
-+	if (i =3D=3D 2 * ATTEMPTS && passed < i)
-+		ksft_print_msg("%d of %d attempts skipped\n", i - passed, i);
-+	if (status =3D=3D CHILD_SKIP && passed)
-+		status =3D CHILD_PASS;
-+	report(status, widened);
- 	ksft_finished();
- }
++	ksft_finished();
++}
