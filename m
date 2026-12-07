@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796608401;
-	b=ig85yP9b75yc1rU+qSa+r3VxWYalJqbiyEytpKukGBV9X9VHcYa5loaWC20ywgA0YUwT
-	 0SsF85MnlOuB4dzVbrC47nlEhg0S+ZNDd6lSENGhTQtpiJ1cdG2X7/wjI+3xbA9Ot4vSb
-	 uZD4k4c/F+yFREllJtf89OrqBwlfdjvRxd8chi3jzszkut/L0PzzJ+5s4NO7dS92aH+FA
-	 0yxT2blSxJ6h8ewl/xp2WyaPqkwG91PzxRruEZx0a0/obl9UBDZSqnwtalYqbEZpXCVAe
-	 LDEgxxvv5NSvVvo4oEc6DC474uCb/LMlFwsDdn3zWy8+dy6QGoNDh4ckZLJPvrDuMNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608401;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uvt/ulaDlBfP84Y9zblPD7Mocyxq2e196oqg4BImHYE=;
-	b=sDMXFFl+cPNc+ftL0IQR/i3P4I5uNvnl00kIKbKxmksNTVhKZAq+AKY1s+gOYeqlKeGc
-	 gS82umx6Aws+md1TZCimZneFUJYKIErNHdGj/jXwvyXm2PBaLDLaSXEmG9DSrpncFSxDx
-	 IoPt0MLb3Fnx6q7UT6gi6ooQZrI0PF69YJIRZ6CSNVK3fo+g60MVWzDZAJ+GMMynlwNqS
-	 Q7mwRw4U+vnKmuRSh2BNjMA7DTIDrPD8cxBItVQBakJSlF2hSyBow3sAQGrE3MYyYCTgE
-	 1oO9bACpUbbp/E6/mO0pLkGaYJl9CGpdLsK9ECNVfDnD36qE+200vgIikAvxJ5jn8sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dPatT0Kb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.31
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012031.outbound.protection.outlook.com [52.101.43.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDBD606A31F;
-	Mon,  7 Dec 2026 01:53:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDBD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dPatT0Kb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vvjywaJhwv8c5aGXAVeJJwtsxwlSUi1lDuTWObVxxu6oHSqZdXElv1IA2rkUJ0khH1DJqPdzoYPUZyUvqIpu3JT2cp6q6JkD7S0FCYSZrYeFHnD1Sl/vfdIYyrrrBdtZ8WQR6VQIgI36gVmCaDi5GFniHKs0KGQkwSm88RavEzS8RX7+xucaoULVKFMYZAm/j0i8asQBoq9vWpjPa7PLu50uy/feDGuITo2ffaPQMqeTK9YnWLTwtsUB2ZIaP9DIpQ8tsU1p9jV34j2W7fqBbTyAPHAVcyOFokB+PCYikYCGNaSwiEuk491Ltl3r2MRWWUmaFUXip8zAhHoQRnXmBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uvt/ulaDlBfP84Y9zblPD7Mocyxq2e196oqg4BImHYE=;
- b=B6GSD8ORtjZsYwEj6iFMYjI13R85wUD4byjMBpBhRBAk4P70+R15ZKJdkt5qAst1KVUdzAffauELM8/Y5dyejDBzW7L9aYKBDU3tmNZRJwQ+yKAhFmMRPI6Iph+lcHXI+/bFu6eoCpMPlT3fM1ttrDOj3NrYkBHwgPIUoAc4Mq+1uDiU4tjSr9xPSqaPY6PkGHKsfUvGWey5XMd596TAkJEVOObOtSwVDx382i5HZ23A9C8Qd5MMmx+Y8Z3WaRlAjdH3beHuQId7ThZf78Vcd4etLEfhJI25egQm6+vddJXnxBT5IKKTuPi6YCrnqsXfrhIvU+zZ25tO3bXaLdE78g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uvt/ulaDlBfP84Y9zblPD7Mocyxq2e196oqg4BImHYE=;
- b=dPatT0KbqvofOmaC8C1/ySVEZznaJ0UeFmG4MvT+WDxr2eLc+mqBEj9++nNzMomZSHbmbwZRnJMD5DsbJf5knGSDr0avBXKgBVfpZdo9d5k9/rKP/8khPvM+L2oQhhVp8A9Y3ZiDb7Y6u/qgmy1u4AxMsS98IWX1tB0A3ZScAOknnPVSCj03egSqntZZjvh/HPHsy48cHViMnJGyKMqm3LMbJXksIGcLcq4cw4doKwvTDLue/19QMA9jfpqakzZfvF4RopoKGKYVDBJ4Daz0iz8gk+1uOlJRwB8eSMvXXwf1qPhmxWsz55kduWGst6jZVRbAcyW9b0kXrUyP1vgdNA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- LVUPR12MB999183.namprd12.prod.outlook.com (2603:10b6:408:3a3::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 01:53:11 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 01:53:11 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:53:06 +0900
-Message-Id: <DNE4IQT3YXN0.2HU1ZXRIH9JLP@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 2/5] gpu: nova-core: gsp: match GSP RPC replies by
- sequence, not just function
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Benno Lossin"
- <lossin@kernel.org>, "Gary Guo" <gary@garyguo.net>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
- <20261204-r000-followups-v1-2-17164ae87e31@nvidia.com>
-In-Reply-To: <20261204-r000-followups-v1-2-17164ae87e31@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0313.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:38b::8) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796608421;
+	b=hO/xLD+1HUK5roBssLKdzEb1IxB26E1Rf8scm4G7G1V41s5XKSmrGztnHexLTHGbGF8I
+	 zxTnb6RbDf8/Jvp85MeKlIWPREf4POIMByb4zKRFVPg0Yabu7amJOpRrJH+Jeo/ZnXBWD
+	 IuS2VLOzTFTb3QNqksnu74ihS9jHropW8r40uyAS8eCnR/YEEwG4qTzai2XPymN/tzbv5
+	 YSf7EOph5GzsW6SF+nzTQqz7KiY6dKIkKLobv3gbINEMgwG5rYDotH/GxRSdxp5vzGMzM
+	 QuP82NEHiCv5EMGl35NP7OUF+M9/4Mzyj7+a4emSZqo1KvRmG+HokhT2EUft0O7WIgA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608421;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=O8v8uVci5SkRx42/W6GLABB4yPpxnuNiWcohyw38OtI=;
+	b=5dy7/WuGJVp1QJGKKul3NW5QSmCMqZg84xkn6NlEAJia5QbQGyuRNGTeziZ8zluzcKaz
+	 65RDaQTbsYlGAEGYjSC/FysJsbAoaqI+d4yweOkym9zc6cNZG6lO/VzIz9fMxgx1RinyP
+	 lr45p3zGaA1BGtgx37/XzT8KJQMzZxBEzyGpujIuOPfcbPov0zMhJ2LGygtH+C7wHFSzk
+	 m2tu8wMG8hU9fpX6gzAfzha3BUEqC5cBkRiB+4q13g4IX9uMpi9c+FkSg3AxBsuWZ1H5l
+	 AhFQuDYC2uh26SL50Qag68mgKArMIkM9aJ5/WeviD+ANlF9NMPO3a0z8zhft9Z1Wntw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1312B606A69A;
+	Mon,  7 Dec 2026 01:53:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1312B606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=O8v8uVci5SkRx42/W6GLABB4yPpxnuNiWc
+	ohyw38OtI=; b=mxC8tqbTzwRv5pz9ZiDG3xJFtOBG3xoT0YbBkZ0iugbGB+jyFn
+	fXDp6vcKMGzPL1Ib7UxaggpNLhBlG2cCjZv63yAAbPOHxepXqctVd2oKm6ShTAIl
+	0WDAG16vg05+CZ/oMAfpzTm+04bKMjNpTcShwOYXVMHB08d/0ZqpwGDds=
+Received: from LAPTOP-ECE3GPS9 (unknown [2408:8670:ae1:0:5fc1:d9bc:99cd:b36a])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmLMaaERZrM2oDAA--.3350S2;
+	Mon, 07 Dec 2026 09:53:31 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: "Vaibhaav Ram T.L" <vaibhaavram.tl@microchip.com>,
+	Kumaravel Thiagarajan <kumaravel.thiagarajan@microchip.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: Re: [PATCH] misc: microchip: pci1xxxx: use a raw spinlock for GPIO IRQs
+Date: Mon,  7 Dec 2026 09:53:29 +0800
+Message-ID: <20261207015330.2041-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.56.0.windows.4
+In-Reply-To: <20261119023624.689-1-23159100078@stu.xidian.edu.cn>
+References: <20261119023624.689-1-23159100078@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,176 +63,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|LVUPR12MB999183:EE_
-X-MS-Office365-Filtering-Correlation-Id: b727cac6-8f68-4107-c80d-08df5404d910
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|10070799003|11063799006|4143699003|6133799003|261009223027099003|261021121427099003|261021123027099003|22082099003|18002099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	9tdXDCizIespqipo0yRJnTmSLVqV5R1eG0xOJ3ADv6RXOzsVQCxiOvDGf3so90u5f1ivj46bopkh1Iy3GxXBAZMHuv6rrhZQhAmpZytQbMuMK7poqcSrn/JMrK897rv99zVKflbxV5jKBNsrYD/A7R9rpWrdDFHw0N/IZoK4yyH1hvVeJWZ9HEW39e3nRhu+fbVsyX3wF1NTvi1h2//WkJgbmAasbKABYtwQU0Hkk8brWewEltE5BkCEJHFV7e0ZI3/f51yhzMr9g4CNVDIrLlD+ujJ2spt4r8f7VA1QkdwQJ3fHkgORg8IkOPIiLQhSbuJeKr599gBogWZuBvd3Dsu4w6cgvD++Ci6KGS1n7O6p7F7qHPr/3nPyOiuDaBqsJYSAuLCafvEbZKYxQ4KytQo76EfGCCufBJQF9oLyLzrRMgEsJRqGXeL8tT9TiFnATFKiMHLzmN7POSQSLenVAhzlo3jfzUP609DiEcslWeJyLcGnKiM3Lj9A+XhMV8P/hgeKgc/XBovHGXuyYrB2tLP9wkVXA3KLYoPHUs/sTdldKE1rK0LwWNy2SDqqoE86g4HfSwnhjhVNtPrr0KIklvacvsR9XV7uTMnedtCB/8KQdmuDc9qMO/MbgEC76dIcn/vhofNoZuA1oJApWNBnRW02+DiNw68iRU38kUXVEGc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(10070799003)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021121427099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?blUvR2tSTXFiYVR3RkIxRCtnQkduZCtNNTQySktFZHMyZkFJZlNZWjBxZnFE?=
- =?utf-8?B?bjFDdUtwUGRGYlpjY2wyVU0xQmxQOC9TL0R4Y0hUMjFjRVZWamdIaTFKU3lK?=
- =?utf-8?B?WitvL2NUSnJralJ4am5valFHbkxObW85b3ZpVmNPQURYQVkwOGhtcTRiK0dt?=
- =?utf-8?B?WTExUzhJOHdzcTVINnRzNGNCOUl1NUErL09vTHhsYmw4TC8wWHA5cm52cW4x?=
- =?utf-8?B?R0l6aVZIM0ZCbExKV1Z2cHJjVEpCU3RMa0VRanRTeVhDZElpNkRRcGc0Skt3?=
- =?utf-8?B?V0JJcFpJMUtrOS9yR2Y1RW1KT1VjWVhjUjVIRkIrWjRERlJOVEdtV2c2UmdD?=
- =?utf-8?B?S3JKblp1aU1QSk1QUEVMNnZ3Z2xhakgxc2xxR2FMKzUybnpIdTV3Y2t0VWor?=
- =?utf-8?B?UzJBWGJPcUt3R0kyRkt3K1NBMEpZVDIxcmN3Z2N3TWJXOXBMTGRJelBiT0Vs?=
- =?utf-8?B?aThXenUyRXZWZ0NDS1I4K0g5WVl5MGhNZGVqdnU1bW1abm5XUzZKT0lqenpY?=
- =?utf-8?B?c2ZQUWZtdlpLME80Z2tCcUxWUEJRamc5amQvZUNpQXdBanZYb25JaUVIUS9X?=
- =?utf-8?B?MUFwMVNMUlNuOVBUTkI1Y25laThkMW5mOVh3RFcybk0yTmIzNFZreDc1ZTNC?=
- =?utf-8?B?Zkttc3dHc1l2SGFnUTl1aDNsYjNUZTBNT3U0SzFQSnNsZG5icURnd3FaR1Bm?=
- =?utf-8?B?L2NxQ1U5S014TzExV3JxR2lYZ2VLbUpWUTlxKzZxSStYSnpuTklYZlE0Qitj?=
- =?utf-8?B?aWlmOEJNWnNsSWRSdSsrWWtmRWovV0RzTzQ1ZEFUQ3pGcE14dVRUanIzWjlw?=
- =?utf-8?B?YVBkbnEybTZvSE5OM25wRUFodTR0SFhHUGNjdEFsNjgwZjU0UUEvbnJxK0pw?=
- =?utf-8?B?Ulk1MGljMSsyUnBVVEdlK3VIZVB6anNrZEVCak9ORWdRakVNQ0NXdjZJZHN2?=
- =?utf-8?B?MkJYRUZmNlVrVUdFTGtpYW8rOHpDVjBkazhOZWlCazJ4aVMzckJVL2FCQ1lI?=
- =?utf-8?B?YkZoaWlvZDdDWjRmbDQ3SUEyS1hXdnJsNFVxeVV0N01TVXRVbkd2RXVKQm5h?=
- =?utf-8?B?SWxhUzhRMEtwUTZsMkl5TmZuTVB4a1BEUitDalQvKys3OGdZY3hEdkMyWXJI?=
- =?utf-8?B?K3ROVU9IdmlQRDdyK1ZVcjJMTERQdUVBWGZ2dFF0Yk1rcldjZy9XSTA0aXU4?=
- =?utf-8?B?cTNOcEV1S1lNM2ZIbFNBQktDZCtZNnRISkRUcit3RjI1TWIreUU1TXkybXBj?=
- =?utf-8?B?ZnVjTXE5TTNobk1IVXROK1owMFZvWG5ybGZYNWlBUzZpUWR4V2VkSTlVeVhH?=
- =?utf-8?B?ZTdnSWFxRlRCUXUvNTJiMnE3OUN6NnMyeWNQQWc5d0lxMG5RS1Yxa25yRjlC?=
- =?utf-8?B?Rkx3WklvbEFEVDl5UEhFVG9zL1pTZlF0SlMyUWIwODVwKzQ5Zk1ZRjVHZytC?=
- =?utf-8?B?R3Iva3UxQWdHTDQ5ODB0dHl5cTVwTzBwNU81VUVZTEg4T2txWEhhTDVMTnAz?=
- =?utf-8?B?RWR5ZGwrcFZYMUVZM01vcVpFTWU2UGlwYkFwSlh4cUV0cENUdzBuZUdiaHF1?=
- =?utf-8?B?ZnVrNEczSGJKRWc4TUd6eUExTFVjVDl1UHBOZ3JGOGo4VWVDYUx0WHk5MWp6?=
- =?utf-8?B?SVBZYVpHSm82bTZYQVlUOTZwaUJ6UnZ3YmNkUDBuNUs1dUNibE1mZGxQSGg2?=
- =?utf-8?B?b3g0cDRrVjQxZ2h2c0R3K1U0SXhNY3lXRzFza3JLMERld3pvWWJlRi82UFZE?=
- =?utf-8?B?cDd6UkxobEt5akdFTWJDUkx3aG45dFlEVWVkSUFwUHZadnZUUVNzUU02Y3ZF?=
- =?utf-8?B?ekJ3MWtrUUROVTNodmkwMFZVRlAzcHdYUlhxTWQ1TUc4U1B6Rjl2Ym1wRVRE?=
- =?utf-8?B?RGRIZ242NEdVUXN5QlF5MXlYdDN4YzVnVDJnS080Rnh2bGREakU2VUlHZWFB?=
- =?utf-8?B?YnM2SmhCVzdrMUJ0bWxSMXRjcEdGaGFvSUMzT0Vtcjd3bnFmcmNSZCtRVXZT?=
- =?utf-8?B?MU10UzcxYlloWHFMQVVDWldKaVQvTEJuZG1YaUdUNU1Dd3FhdlBBK3JqZ1FS?=
- =?utf-8?B?bk9kcGlXVmRiWDBQMGtwVTlFZkFIYUVxdTZWZjZDN3ZsWnVZQ3RDL2o0d1I0?=
- =?utf-8?B?QnIyaEdCeExTZzhZM1JXaE9rQ0MzS0M1QlRyNERQNnFTL3FzTWlqUWl5eXI1?=
- =?utf-8?B?OHJWL3V6UnA0ajJiUk0wWnpodHdpQ3dkNU1jWUlrOXdHemJJcEdiZzIrUG0x?=
- =?utf-8?B?T0RUYTlhUktvZjk1dmwwZEQrbVgwbUFJaDdJSks0MXhkaVR6NGZ4NER4bXlM?=
- =?utf-8?B?Z2t6YTN2YnZuUGFJLzlBREQxU2RKa3FtUXdWaE9BYUtnYzRGaVplRmFXK3gz?=
- =?utf-8?Q?cENX4THnD8nJZk+Rj2v6yecRmNfyKfOnFqFVz+KhNYOOT?=
-X-MS-Exchange-AntiSpam-MessageData-1: LuY2g+dVx+YO3Q==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b727cac6-8f68-4107-c80d-08df5404d910
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 01:53:11.0225
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cP7srneOYx+aOx66wBY+V31RoXdK7z70PXFu5RRHgl+IC6/cI2q77pi+7qqUF68MxDMUdp+t1kn0WJ5UbU9icg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVUPR12MB999183
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkBmLMaaERZrM2oDAA--.3350S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j
+	6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
+	0_Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWl
+	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
+	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
+	jcxG0xvY0x0EwIxGrwCY02Avz4vEOx0_KwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262
+	kKe7AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
+	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr4
+	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8IdgtUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUACWsVd14wxwAAsu
 
-On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> Since r000, GSP-RM copies a command's RPC sequence number into its
-> reply, alongside the function code. r570 was leaving that field at zero,
-> meaning nova-core matches a reply on the function code alone and never
-> sets the sequence in a command, so a reply to a command that has already
-> timed out can satisfy a later command with the same function code.
->
-> Write the sequence number into every RPC command, and require both the
-> function code and the sequence to match before accepting a reply. A
-> message with the expected function code and a stale sequence is a late
-> reply rather than an event, so it is logged and dropped.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  Documentation/gpu/nova/core/interrupts.rst |  5 +++-
->  drivers/gpu/nova-core/gsp/cmdq/rpc.rs      | 46 ++++++++++++++++++++----=
-------
->  drivers/gpu/nova-core/gsp/fw.rs            |  8 +++++-
->  3 files changed, 42 insertions(+), 17 deletions(-)
->
-> diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/g=
-pu/nova/core/interrupts.rst
-> index 27fa21f4b10f..a155c0532cfc 100644
-> --- a/Documentation/gpu/nova/core/interrupts.rst
-> +++ b/Documentation/gpu/nova/core/interrupts.rst
-> @@ -583,7 +583,10 @@ GMC replies match on command ID and sequence number,=
- and GMC events arriving
->  during a wait go to the caller's handler; unclaimed replies and unknown =
-command
->  IDs are logged at warning level, and other GMC events are dropped.
-> =20
-> -The RPC sequence number takes no part in the match.
-> +A command's reply must carry the RPC sequence number that nova-core wrot=
-e into
-> +the command, as well as its function code to be considered a reply to th=
-at
-> +command. An unsolicited event answers no command, so a caller awaiting o=
-ne
-> +matches on the function code alone.
+Hi Vaibhaav and Kumaravel,
 
-"An unsolicited event answers no command"
+A gentle ping on the PCI1XXXX GPIO IRQ locking patch I sent on
+November 19. It switches the driver's register lock to raw_spinlock_t
+to address the lockdep warning in the GPIO IRQ callbacks.
 
-Could we tighten up the docs here + other locations a bit?
+Could you take a look when you have a chance? Please let me know if
+any changes are needed.
 
-> =20
->  The read pointer advances past every valid element, whether it matched o=
-r was
->  an event. An element that fails framing or message-header validation, or
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs b/drivers/gpu/nova-cor=
-e/gsp/cmdq/rpc.rs
-> index ffe8b950c1d9..fb7397012804 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq/rpc.rs
-> @@ -127,7 +127,7 @@ fn write(&self, dev: &device::Device, seq: u32, dst: =
-&mut GspCommand<'_>) -> Res
->          let (rpc_header, contents) =3D
->              RpcMessageHeader::from_bytes_mut_prefix(dst.contents.0).ok_o=
-r(EIO)?;
->          let (cmd, payload_1) =3D M::Command::from_bytes_mut_prefix(conte=
-nts).ok_or(EIO)?;
-> -        let rpc_header_init =3D RpcMessageHeader::init(size_in_bytes, M:=
-:FUNCTION);
-> +        let rpc_header_init =3D RpcMessageHeader::init(seq, size_in_byte=
-s, M::FUNCTION);
->          // SAFETY: `rpc_header` is a valid reference, and is not touched=
- if the initializer fails.
->          unsafe {
->              pin_init::raw_try_init(core::ptr::from_mut(rpc_header), rpc_=
-header_init)?;
-> @@ -278,9 +278,9 @@ pub(crate) fn send_rpc_command<M>(&self, command: M) =
--> Result<M::Reply>
->          Error: From<<M::Reply as MessageFromGsp>::InitError>,
->      {
->          self.with_inner_locked(|inner| {
-> -            inner.send_rpc_command(command)?;
-> +            let seq =3D inner.send_rpc_command(command)?;
-> =20
-> -            inner.await_rpc_msg()
-> +            inner.await_rpc_msg(Some(seq))
->          })
->      }
-> =20
-> @@ -298,12 +298,14 @@ pub(crate) fn send_rpc_command_no_wait<M>(&self, co=
-mmand: M) -> Result
->          M: CommandToGsp<Reply =3D NoReply>,
->          Error: From<M::InitError>,
->      {
-> -        self.with_inner_locked(|inner| inner.send_rpc_command(command))
-> +        self.with_inner_locked(|inner| inner.send_rpc_command(command).m=
-ap(|_| ()))
->      }
-> =20
->      /// Waits for an unsolicited GSP event of type `M`. Events that arri=
-ve before it are logged and
->      /// consumed.
->      ///
-> +    /// Events answer no command and are matched on function code alone.
-
-Same here w.r.t. tightening up the docs.
-
-With tightened up docs:
-
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Thanks,
+Shuo Qin
 
