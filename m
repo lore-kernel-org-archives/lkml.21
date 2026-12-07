@@ -1,49 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654592;
-	b=YC2usdknaebQZ+9leKfYB6WEPSUUlX0/rcr2o1H4OMmVCh6xXD5moqP+//5zOCG7N/Tx
-	 oBCoD2UdUjE/s9AdDTGznHFltcy9amLSo8fICZO+W3ClgYXlIhc5TpWWEawqPvNg4N4aD
-	 5zvMm3QxhdLcHRE+eh2uDeTqxwV/56EKuqX5YsrVQJzItipvnIrDOmWTVQ+cN1S+FOEeG
-	 bWw/Dei6drbFM2Ia00Ms/RfAkCJqi5r5UPV6TNPCAl2dmxm5kXuf/5pY55EvoNIo1xCDk
-	 WodL9GKzdEv/xedZgCQLb7nfebhB6Fee9a/rIPFnVDhqOoZ0hcCT7l8U4kOo9oZ9vXw==
+	t=1796654598;
+	b=BIEGpkQG5MgUpCwbcP6zp5Xfo293JzuXL6JKnA82Aj1VIVlu5g+jdneuujzMHphoooob
+	 330Ek1YzNztvsItdqqQ3tpQO5BJUDUYUfPLCmKNieA+96ji7/5bc7l7FKgg+K2BjH4Mn1
+	 yJQL0BuYe3cLgJZTwkHYoCB5tpumA4twirHPQ/xMvHmFV4fVyViM4LgbShhW/Kvz9HNhM
+	 PCwu7+4als9O7/6UEdvIAFWhVXLZclm059mhI7dFSGookEeUzRKO6LufpuhOESv1UsVad
+	 e0QhylXHwD+LxZT7qS2X3X+m8WqkNJ1ChnAXFnXimzPoFiSd5xExBjlRzbVjCRnaFOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654592;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1DVaWNG2Pt7DYzWF+J+VrIS0kXld3kbPWNPtgh83fFE=;
-	b=NaPcg0sYRS7Hs2N4B72bNEXLKvBsy9s7RUCcb7r0GwpEY55sWayaO8qnK40LAva8uonC
-	 948XfDQu7W4hN60y9Q/xwuws7dGcW/tMkTpiuyJcjoM3aAU1ujMYSiFlf2SSwNW6B1IZx
-	 7cH1hZ5OGfR4jBQPzoQhZckP5tqHQ9F7TMN/G2a9tfTjXULcalb01vxywW4HKbud6wvYi
-	 +Rz4DkfDnITmr9IXzx58ujNLEufN/7ANIjJPVqR4aZckzMy7w5Vkn7Q6R+1a1OqCyERLu
-	 kJqPQDncLQgFpVcf19gT8tnA66FIMOjGwnAEYk2heksHs+02AVIK95q8z1hoaJrAYlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654598;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=itYDZBFn+1IUPuf9r7MpA5EDPQcR5ybGjxo63e+iKtA=;
+	b=Dhm6wNUWGf2EBF2mlSfZO7yviSZFveQC2UhLPpi5KRuDKgzjjEx3fz9VxQ/MDmLRSme3
+	 fTHPGi8IEvA3wT0VSqjpKus/SBPSUtDuHc0ETd0bKy2nl6nLB4fOebpxmiZDUO9dlqi5o
+	 Z9Xppsj3NM2KhkXZN0GbBmz2v5MWA7F29d2i7/xV6HycCYVIExVsFP3CZjPyTXTo2VbhW
+	 dxHxbZ0U44hXPxZV9ReGQAXK6cxpykfEk/EFXYrHyhgvLbo1PCwWLNtVSAngpBB6Yfl5E
+	 /qFLEi0AU8qCxldexlI4WAdpy+jlNTSEpiTwfE0UEfx1SymaG19trIGmu6bAaeeJUTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvJjH9VQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHNHghm4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD13606A333;
-	Mon,  7 Dec 2026 14:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BD3606A337
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvJjH9VQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06091F00A1C;
-	Mon,  7 Dec 2026 14:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHNHghm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C52F1F00A11;
+	Mon,  7 Dec 2026 14:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654592;
-	bh=1DVaWNG2Pt7DYzWF+J+VrIS0kXld3kbPWNPtgh83fFE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MvJjH9VQarV2mvKOwr2/kQFWxerNCyI4AfIYin6d89oBLjeGDzuwCTIDPKOPrI5hN
-	 tY2J9GMIdDNFND4qZ8KtdhEIpiCCJqAeWmQzz03nIWWuuptmforHACXf3FXADK3w2G
-	 mbuz2f03mxK7uG4urGC331cUi55sGJ5Hnp6NvEisyT6mSbMNNILsW1mxETBzVZ/BEn
-	 n5HZARnE5XSLkX+DEc5beM5dBNxgb+fz9TEkyB5qMw9zy1db7oEgT05lkh//0JbHDc
-	 fsbLPoTreSugCfvWo38mTJMRZbSvUSzusqYda9LQw294b1FCRM81OEbR/XnvikdFx/
-	 fSrY2wY38syNA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Mon, 07 Dec 2026 15:41:03 +0100
-Subject: [PATCH v7 10/10] rust: xarray: document `Guard` lock drop
- semantics
+	s=k20260515; t=1796654597;
+	bh=itYDZBFn+1IUPuf9r7MpA5EDPQcR5ybGjxo63e+iKtA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ZHNHghm4AsoGwFDME8LVyNg9ZHuzifL4ZhVcS0y1IfPWOrtlPT2UJnjkhbWO4kGN/
+	 g1hv4Q4RLJ3ucJIVLOvXdDEObTFVRH40sBPhhnOMYdk3yVLQ9GIw7YvUca+R/cI7Vn
+	 2bV73HCRzqNRmSG6W4IzlsWcpAI2aZWmw+KE7LZvV19VdZbWHp2m3tSjuPXIQVaY0I
+	 KLRdees2AYqgKmQk1QoG7R57SYIorm01WbQOpk/DQE8yWN0Vu5qdjAIcJMglqjBEHc
+	 C8vP9jrfe9LzGWdhJNqup7q8AEedO7xwKcVmp+Veqdx+cpkkzv5V8Kx0pgHwpz5ywi
+	 SoegqA5dhx5+g==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id EC18A198003A;
+	Mon,  7 Dec 2026 09:43:14 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 09:43:14 -0500
+X-ME-Sender: <xms:_sUWayD5SdBl-g4OUP-cfVYRgqoPUtK8dvpctMYPYkx2W-2shO7ZVg>
+    <xme:_sUWa3WmYGrQrKqxYsZ5yKi31If0Ea7efZj1e5ZXiEQ0Dxxn4FSyGQ3uOWEpxaeJU
+    Nl87x_xHniMzL2lmLuPsqPajzTSJ3J4mK7-OfrZPFocTvVX77ECEE0>
+X-ME-Proxy-Cause: dmFkZTFRLD8oEYJF1dagBVTbw8esHinsg31A9Abp7uE5Xx38eZH/ekzsiVtZpUfGDV8Nsl
+    0yByYutJW1hiOMqUB6THAUojFqiuUCVuwlmBv0v4yppbQfvwc1s7VOtEixYeeyndsHxhYW
+    1NHrV1eWR9JfRxzMv1gYoRXIGKhChbAPmtMVtgSPPG0hMLMshagxUFt/xgn0dSmjDkT7PW
+    oHd/eNAkfnSdmfIXpZAiHzkgug1oFdiwbjHNCI85PVBbGszzZmSsTF0W/HwXjrxj4zUrJN
+    IA/JZwTlIEVQFT0NUSFSZ/rrm/6D1f1RX1xeHTowrssIdUbM7NAo8ls9vF6ewYeb3368a1
+    J8tNt2iDsexcSi4fLMX12odXHU6oH0RUqRdWMJQ2msXgfbEKUFD5bpCJOgcdgj+twhBRPA
+    +4Vsur49E5q/e6F6PMkVKdZgHG0x3j8NOFz43LaSf+DGscwIsAybACJSYhjg7mfoDnlRfp
+    WDinApbT5ACbn815IvklGR8kdgIMcFnzc6JlMcf0AZtATUGpqErZSI4bkXJpM0MJobMEmr
+    AKvjpOFMPyb8YCy1lrkqhDzdOsUWid78HkLvA0+E/Y7w2bJ8HZgQqFN1UhdJHTxUL3T9JQ
+    yLX3BU8eE6JmKEfu8LxfDWSvi6j7V13DSgFsXAZkpFt25uYKSPwsSTRYXL9A
+X-ME-Proxy: <xmx:AsYWa3JD-oq9WMzjzaivkpCLM5UixMCysG_9Rz1cpc1elcKcU-BvUw>
+    <xmx:AsYWa2k1iA0uSv8gvAQLCJlWjwyJ44jahiuhsdcq499TGjsHtaMYPw>
+    <xmx:AsYWa-Y5uL1-AFedBnws9zXWhg0HgC3q5Mjc8U-8x3Sd4gzUQT4WQA>
+    <xmx:AsYWa9h5H3gVF3IzMgOQTaq1scIJ2xOE_jC2EuEC2H0UmZjh_mNu8A>
+    <xmx:AsYWa0w9STh7iHlL0Bs7VyKuxkL9z_XzxL0JsXzxTTnXCpj0G3ZhTPB->
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9CFF3F80093; Mon,  7 Dec 2026 09:43:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,107 +77,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Date: Mon, 07 Dec 2026 15:42:50 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Usama Arif" <usama.arif@linux.dev>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ dave.hansen@linux.intel.com, x86@kernel.org, "Kees Cook" <kees@kernel.org>,
+ "Peter Zijlstra" <peterz@infradead.org>
+Cc: "H . Peter Anvin" <hpa@zytor.com>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ "Heiko Carstens" <hca@linux.ibm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
+ linux-hardening@vger.kernel.org, llvm@lists.linux.dev,
+ linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev,
+ kernel-team@meta.com, rkeilty@meta.com,
+ "Atish Patra" <atish.patra@linux.dev>, dgreid@meta.com
+Message-Id: <e38f6408-b942-4e29-8e4d-2abf12fe2ba4@app.fastmail.com>
+In-Reply-To: <20261123174703.133167-2-usama.arif@linux.dev>
+References: <20261123174703.133167-1-usama.arif@linux.dev>
+ <20261123174703.133167-2-usama.arif@linux.dev>
+Subject: Re: [PATCH v2 1/2] x86/boot/startup: Disable kernel stack depth tracking
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-xarray-entry-send-v7-10-a49dd24aa827@kernel.org>
-References: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
-In-Reply-To: <20261207-xarray-entry-send-v7-0-a49dd24aa827@kernel.org>
-To: Tamir Duberstein <tamird@kernel.org>, 
- Andreas Hindborg <a.hindborg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Matthew Wilcox <willy@infradead.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Uladzislau Rezki <urezki@gmail.com>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2687; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=puBYr/ZhkxJwLODNgSCcIBgBhVCrwJrzsKYSGr3JWqQ=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrFsWwd2x234mc2NfRzdBtMa3lkY3CTA4B9t7t/
- KnZFTCTFlaJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxbFsAAKCRD6UCkIqsW9
- 0LU1D/9nY3VQHSJQBAdOiRzqvh2X7yuydHOlGyEHc5cJzpl0tTswW4Yj0BdfVsViMAmMkwm6e2L
- nnph1EcF+XDpZ2yf63Bx0be/jT7zDfvr9KZNvi57TKYBSOWX1fnicOoPWt9k5a9/uFUYGIPdXYW
- DUXr+0CVvym7mbUgqZl2scgfr9+QmpVxNSSGKVhoX1UXimIG+RptYMUrkEURY4vr9AhYN9Rv/vN
- AEEDSZ3OhvNZDAR2G3RLE21+Wk3TgqkpMjjRR6CcnoSsZ7rqqjronsVPK6VtS5hEbGlizGRUfO0
- +y1O3e84gHZs3rdNtH/kxp6TZ5eZDgTy1xOhQFtnCH0AaIyVURklBIL434IQN3d1SlAfWYz1deh
- tT/rkxZupybauMs+mxh4k5DxCrLqAd7FyAcp59E35Hw/V9ui1mmG7jRyY+l6rR7T5TepyvRgaDh
- I5mMR+gnMJ2NCtCmpVLd0kVkJDVhec32qSH877zDk9AhEsJKiBn7yMrZgG4APIxKypVLVKObBwH
- VG46sxPCP5sMsP2dxF2A8pCsXInUxXMKjS8OSlGoTI8+NIBlkeAohxHRDL0m7jFRol1GTGF+nCa
- 8oRadalQcfiEHVCOdFO8vm7MrIPY5VlcPT7exlCdHDvkp1hueq/isnyQ+iGYxQdeshItMIw7cc/
- GdINvxz3n/2EFbg==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
-
-`Guard::store` calls `__xa_store`, which drops the xarray lock to
-allocate memory when called with blocking allocation flags and
-reacquires it afterwards. A Rust lock guard is normally expected to
-provide continuous mutual exclusion for its entire lifetime, so this
-behavior can surprise users: a check-then-act sequence spanning a
-blocking `store` call is not atomic.
-
-Document the behavior on `Guard` and expand the `store` docs,
-pointing to the entry API with preallocated memory as the way to
-modify the array without dropping the lock.
-
-Suggested-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
----
- rust/kernel/xarray.rs | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/xarray.rs b/rust/kernel/xarray.rs
-index 58206d615052..032a707878bf 100644
---- a/rust/kernel/xarray.rs
-+++ b/rust/kernel/xarray.rs
-@@ -268,6 +268,21 @@ pub fn lock(&self) -> Guard<'_, T> {
- /// A lock guard.
- ///
- /// The lock is unlocked when the guard goes out of scope.
-+///
-+/// # Temporary lock drops
-+///
-+/// Unlike a typical Rust lock guard, holding a `Guard` does not guarantee
-+/// continuous mutual exclusion for its entire lifetime: [`store`] may drop and
-+/// reacquire the lock to allocate memory when called with blocking allocation
-+/// flags. Other threads may lock and modify the array in that window, so a
-+/// sequence of operations on the guard that spans such a call is not atomic.
-+///
-+/// To modify the array without dropping the lock, use the entry API with
-+/// preallocated memory, see [`entry`] and [`insert_entry`].
-+///
-+/// [`store`]: Guard::store
-+/// [`entry`]: Guard::entry
-+/// [`insert_entry`]: Guard::insert_entry
- #[must_use = "the lock unlocks immediately when the guard is unused"]
- pub struct Guard<'a, T: ForeignOwnable> {
-     xa: &'a XArray<T>,
-@@ -518,7 +533,12 @@ pub fn remove(&mut self, index: usize) -> Option<T> {
- 
-     /// Stores an element at the given index.
-     ///
--    /// May drop the lock if needed to allocate memory, and then reacquire it afterwards.
-+    /// If `gfp` contains blocking allocation flags, this method may drop the
-+    /// lock to allocate memory and reacquire it afterwards. Other threads may
-+    /// lock and modify the array in that window, so callers must not rely on
-+    /// this method being atomic with respect to other operations on the
-+    /// guard. To store without dropping the lock, use [`Guard::insert_entry`]
-+    /// with preallocated memory.
-     ///
-     /// On success, returns the element which was previously at the given index.
-     ///
-
--- 
-2.54.0
 
 
+
+On Mon, 23 Nov 2026, at 18:46, Usama Arif wrote:
+> Commit 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
+> renamed DISABLE_STACKLEAK_PLUGIN to DISABLE_KSTACK_ERASE everywhere
+> except in arch/x86/boot/startup/Makefile. The old name now expands to
+> nothing, so the startup code is built with stack depth tracking enabled.
+>
+> The startup code is linked with every symbol prefixed by __pi_, so that
+> it cannot call into the rest of the kernel by accident. It has no alias
+> for the tracking callback, and tracking stack depth there is of no use.
+>
+> At the default KSTACK_ERASE_TRACK_MIN_SIZE of 100 no startup function is
+> large enough to be tracked, so this went unnoticed. With Clang,
+> CONFIG_AMD_MEM_ENCRYPT=y and a minimum below about 90 bytes,
+> pvalidate_4k_page(), snp_cpuid() and do_vc_no_ghcb() get a call to
+> __sanitizer_cov_stack_depth() and vmlinux fails to link:
+>
+>   ld.lld: error: undefined symbol: __pi___sanitizer_cov_stack_depth
+>
+> Use DISABLE_KSTACK_ERASE, which disables tracking with either compiler.
+>
+> Fixes: 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+> ---
+>  arch/x86/boot/startup/Makefile | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+
+Acked-by: Ard Biesheuvel <ardb@kernel.org>
+
+> diff --git a/arch/x86/boot/startup/Makefile b/arch/x86/boot/startup/Makefile
+> index 5e499cfb29b5c0..0815105e7205c7 100644
+> --- a/arch/x86/boot/startup/Makefile
+> +++ b/arch/x86/boot/startup/Makefile
+> @@ -3,7 +3,7 @@
+>  KBUILD_AFLAGS		+= -D__DISABLE_EXPORTS
+>  KBUILD_CFLAGS		+= -D__DISABLE_EXPORTS -mcmodel=small -fPIC \
+>  			   -Os -DDISABLE_BRANCH_PROFILING \
+> -			   $(DISABLE_STACKLEAK_PLUGIN) \
+> +			   $(DISABLE_KSTACK_ERASE) \
+>  			   $(DISABLE_LATENT_ENTROPY_PLUGIN) \
+>  			   -fno-stack-protector -D__NO_FORTIFY \
+>  			   -fno-jump-tables \
+> -- 
+> 2.53.1-Meta
