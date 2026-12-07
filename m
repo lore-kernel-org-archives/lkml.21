@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638401;
-	b=aQoSHLXu4OCIIe+umH8Z8XBAse4774aNCuzLhPFfJz3LRwKZwfnV+YI1wxJYB5ndQq5x
-	 MOG/1cqsy26HCAzOVz93kwFBLpH4U9VOtADQryGl26xsosaC13qUeC3GKuFoOePE3CCED
-	 mmUYln16wUnRnWjGA6Io+EzQaps0yMJaU75+3yOo074o41eOE2ZQ+P5X0DuHZjTn1eM16
-	 a+lFhXCIEQKLiJogQhRNGeCxcBDpixke4mQ5jXUCLoU0H+eYHYBlQ21uSo41z+NG/ICLJ
-	 XBVqeVtnsaADeXRcgndIvhEOUVX/u668gAIiHdjuxPOShRBG7uTan6UcIGfHLVKMwqg==
+	t=1796638455;
+	b=k9OJ5v4DfktjU535/GucfAV7p3ZAHOBFah3dg68RFza9FpLI7QOn3KMvq/y3xjYmjbrH
+	 mdoH1Jmk4mYDUZklrd8kDCcaECKO/WtOml+3j+34TKrkLkee76tlxyshUruTC+924PV5u
+	 R7c1p8DzR0/2njfAzcUbs/sozXPBQquVxmdfuP+AlP3YG4KQl7IouQo06xFhaFvirPMVA
+	 dBb511Hv3OyQYsdyeLuLrgBfXL2CZEFXc+JQB25VS45FFhFNqcYQb7O9J2vb6Xgicf4br
+	 //5rOSeV70bzrzlzXcnvC/bMoauzVVTR5kXGi2HfW0T4+NmzsXNh79WThPg3nyIYeqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638401;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=e0ooANEeTdgOmey8SQGvXuTLgyIX9eeRlqj6NSKeDsI=;
-	b=S0fvOnzyUsk934K3KAdf0OqmKfipGN1oCEKfsHb9r2IQ+xlfdtoTDzXibosGc3ZVk9uv
-	 75hFjj+gc3qpIFIJIi+nj8Y69fgGjum4fvGktHOw1e3rZmV5kD/hIouaLjqWom2fy79+n
-	 0UgZ0k0eSJZGIFiIWKbu4sn9sZxkj7dOhcYs3quo6W+dv9Dg2B3tSALwDR3FUdp9f5tSG
-	 8t3dumfT//rGTnamydpqPjbnMFdm0NKzLMz3PojTq3O6Y7ok4fxkGIqf2WD5HfE31EfSj
-	 8TL06rKJlj+1DvG7BPFPu/gilYCtAhabhu7fV/m/9yF1LuhKOFfzlqK+74pDtIx7IkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638455;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=b+mGqAL0w/2/gxRFYPie/74dX905/DWqf37FbMNW1IM=;
+	b=TtST6AsEcgPAmiFpyaKQwU7boYdty4ctHImUCdDngReQcYuM1wO8LIlf3HZ7rFKrfmnv
+	 wiclGv52L31c/IOwUo63r617zjGmuRMExsKGZgvLkc09BjmEtJz7MB26IVcxwWBVFINeB
+	 FT+elXiLv6zPDxuW53nLHdphREzIsfbZoSxwA6xVcy60G1ECCnr98DFxoXXdYISflBYr0
+	 4qHwnyrvN5hkqXdzel6EFRjy4LXSbeMmyKLJ14nJoPYpRDi3yqY1rZdWkW1fIiQ2hy18y
+	 RarC/9CplOrf7ykyKkPHQ6zcDIHcc0oFUkqLY+UHA29+/hVqcOu+4Sl5ymdtXVlH77Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=nUcjEwvS;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oHTwV1fR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=JdCzV2Uo;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88123606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:13:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88123606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B58606A31D;
+	Mon,  7 Dec 2026 10:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B58606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=nUcjEwvS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=e0ooANEeTdgOmey8SQGvXuTLgyIX9eeRlqj6NSKeDsI=; t=1796638400; x=2111998400; 
-	b=nUcjEwvSKmvH7MmWSVaoR7/ZmLM2Gl6qGEVdZyqi/lAAOi0eQ/Evf+FVCqCCDDExLUuZi9oBPfC
-	Ghy3OqfIesEJYONdJ9S535SqCDTLjhe4fEwC5XPYPf767Y7qM6Fz5gsKt2IN3s4gougSmJDP+xqv4
-	Hya7JtEvB/lzl9rT8dP+zTFP9NlBLA8tROabDR8piIkFnpkvkREwCaAQwI5OLNPZA/z/EBdXOB9Xt
-	oAf46xfYEUSxz+uBZHr1q6goY30CevEotV+s0iztRNFMxNKp/CHVbYJmJ0bl1a878gUyUb0Ptk1Ys
-	+DAf8rz69JSPxd3TMLo5TtizeKRERQv7cocA==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xaViQ-00000002z8N-2VVj;
-	Mon, 07 Dec 2026 11:13:02 +0100
-Message-ID: <e0705ab9-0647-4ce0-aad1-843560a65a12@igalia.com>
-Date: Mon, 7 Dec 2026 10:13:01 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oHTwV1fR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=JdCzV2Uo
+Date: Mon, 07 Dec 2026 10:14:11 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796638453;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b+mGqAL0w/2/gxRFYPie/74dX905/DWqf37FbMNW1IM=;
+	b=oHTwV1fRO2PfLlVGrdMPZGlqKpbotm3dd/o26l0GQfsqeK67rTA3kRoowDBaCqLYdN3aCr
+	VPsY+oMRcdMwgdBrw7vfvRRUksO4xQIZ+DTT2atknZA8WiXef6BMiinSRYnLFCXjzF7FPe
+	LlUpKPZ9xhR17tvWF4zaPpy/K5Qf+G9gZX3qmMoo9zGmUG0/vxEyfCBBBLr2MRKXkGcFfd
+	q+nzYkyDe/uI0pN9fZ4XALdjEtXmtGfSPLZ5A9wGCTJcn++D3mtrUu3dlsN0YrBAXCse3y
+	6HA7wYLfupGtl2b27bv/lkqJKXoPeFdJM7IVN3V5B+KjLM+5GB17IwrSJNRcxQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796638453;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b+mGqAL0w/2/gxRFYPie/74dX905/DWqf37FbMNW1IM=;
+	b=JdCzV2Uo+xZeAKvRT5HJ2pQA0UlJ5Igf8g/cz5mS+lrXDPYoevev00FfncXfp0XRQfTtzb
+	V088EcjWmjHL8lBQ==
+From: "tip-bot2 for Srikar Dronamraju" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: sched/core] sched/topology: Simplify cache_nice_tries initialization
+Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261120014946.1355234-8-srikar@linux.ibm.com>
+References: <20261120014946.1355234-8-srikar@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,148 +79,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/sched: Preserve entity->rq when no schedulers are
- ready
-To: Li Sheng <wirsbf@gmail.com>, dri-devel@lists.freedesktop.org
-Cc: Philipp Stanner <phasta@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org
-References: <20261206112958.929358-1-wirsbf@gmail.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261206112958.929358-1-wirsbf@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Message-ID: <179663845155.2286038.17133148824275837965.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
+The following commit has been merged into the sched/core branch of tip:
 
-On 06/12/2026 11:29, Li Sheng wrote:
-> Commit 6d602e031103 ("drm/sched: move calling
-> drm_sched_entity_select_rq") moved drm_sched_entity_select_rq() into
-> drm_sched_job_arm() immediately before dereferencing entity->rq->sched.
-> Later, commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
-> initialization and checks") also removed the !entity->rq checks from
-> drm_sched_entity_kill(), drm_sched_entity_flush(), and
-> drm_sched_job_init() under the assumption that entity->rq can never be
-> NULL once an entity is initialized.
-> 
-> However, when drm_sched_entity_select_rq() is called and all
-> schedulers in entity->sched_list have !sched->ready (for example when
-> amdgpu marks rings not ready during reset or teardown),
-> drm_sched_pick_best() returns NULL and drm_sched_entity_select_rq()
-> overwrites entity->rq with NULL. Immediately afterwards,
-> drm_sched_job_arm() dereferences entity->rq->sched unconditionally, and
-> drm_sched_entity_push_job(), drm_sched_entity_kill(),
-> drm_sched_entity_flush(), and drm_sched_entity_wakeup() likewise assume
-> entity->rq is non-NULL.
-> 
-> When drm_sched_pick_best() returns NULL, preserve the existing
-> entity->rq if entity->rq->sched is still in entity->sched_list.
-> Otherwise (for example after drm_sched_entity_modify_sched() replaces
-> entity->sched_list to restrict jobs to a subset of engines), fall back
-> to entity->sched_list[0]->sched_rq[entity->rq_priority] when sched_rq
-> is non-NULL, matching drm_sched_entity_init().
-> 
-> Fixes: 6d602e031103 ("drm/sched: move calling drm_sched_entity_select_rq")
-> Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
-> ---
-> Changes in v2:
-> - Handle the case where entity->rq->sched is no longer in
->    entity->sched_list after drm_sched_entity_modify_sched() by falling
->    back to entity->sched_list[0]->sched_rq[entity->rq_priority].
-> - Add Fixes: 6d602e031103 ("drm/sched: move calling
->    drm_sched_entity_select_rq") for older stable trees.
-> - Drop the drm_sched_job_init() kernel-doc removal so the fix
->    backports cleanly to stable kernels that still return -ENOENT.
-> 
->   drivers/gpu/drm/scheduler/sched_entity.c | 31 +++++++++++++++++++-----
->   1 file changed, 25 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-> index 03e68b410..de9e1e75f 100644
-> --- a/drivers/gpu/drm/scheduler/sched_entity.c
-> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-> @@ -595,14 +595,33 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
->   	}
->   
->   	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
-> -	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
-> -	if (rq != entity->rq) {
-> -		drm_sched_rq_remove_entity(entity->rq, entity);
-> -		entity->rq = rq;
-> +	if (!sched) {
-> +		bool in_list = false;
-> +		unsigned int i;
-> +
-> +		for (i = 0; i < entity->num_sched_list; ++i) {
-> +			if (entity->rq &&
+Commit-ID:     63eb60d84ef15ea1b6fe2dd9d8ec48c56ef08fb2
+Gitweb:        https://git.kernel.org/tip/63eb60d84ef15ea1b6fe2dd9d8ec48c56ef=
+08fb2
+Author:        Srikar Dronamraju <srikar@linux.ibm.com>
+AuthorDate:    Fri, 20 Nov 2026 07:19:50 +05:30
+Committer:     Peter Zijlstra <peterz@infradead.org>
+CommitterDate: Mon, 07 Dec 2026 11:00:43 +01:00
 
-The logic is a bit difficult to follow, like why is entity->rq check in 
-the loop?
+sched/topology: Simplify cache_nice_tries initialization
 
-But with a cleaned up implementation I think I like the general idea. 
-Basically, if we cannot change the run-queue from to a valid one, don't.
+sched_domain initialization currently starts with cache_nice_tries =3D 0
+and later updates it based on the domain type. Most sched domains
+eventually end up with cache_nice_tries set to 1, with LLC-sharing
+domains and most non-NUMA domains explicitly overriding the initial
+value.
 
-The only net effect is a temporary submit to the old run-queue, if the 
-driver has the racing potential (and only amdgpu does).
+As a result, the current code initializes cache_nice_tries to a value
+that is not the common case and subsequently reassigns it during domain
+setup.
 
-For example what if we simply did this instead of the revert:
+The only domain type that retains a value of 0 is a
+SD_SHARE_CPUCAPACITY domain, while NUMA domains use a value of 2 and
+most remaining domains use a value of 1.
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c 
-b/drivers/gpu/drm/scheduler/sched_entity.c
-index fd59844cb989..8bf4a9847b5b 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -630,7 +630,7 @@ void drm_sched_entity_select_rq(struct 
-drm_sched_entity *entity)
-                 sched = drm_sched_pick_best(entity->sched_list,
-                                             entity->num_sched_list);
-         rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
--       if (rq != entity->rq) {
-+       if (rq && rq != entity->rq) {
-                 drm_sched_rq_remove_entity(entity->rq, entity);
-                 entity->rq = rq;
-         }
+Initialize cache_nice_tries to 1 by default and only override it for
+the special cases that require a different value. This reduces the
+number of assignments required during sched-domain construction and
+makes the resulting configuration easier to follow.
 
-Doesn't that eliminate all the problems with runtime sched.ready games?
+No functional change is intended. The resulting values remain unchanged:
 
-Sure it can end submitting a job to an unready scheduler, but it is a 
-transient. And lets say we revert 2df5efb45425 *and* add an additional 
-guard in drm_sched_entity_push_job() what do we do then? Drop the job 
-silently?
+	SD_SHARE_CPUCAPACITY : 0
+	SD_SHARE_LLC         : 1
+	other non-NUMA       : 1
+	SD_NUMA              : 2
 
-Tvrtko
+Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261120014946.1355234-8-srikar@linux.ibm.com
+---
+ kernel/sched/topology.c |  9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-> +			    entity->sched_list[i] == entity->rq->sched) {
-> +				in_list = true;
-> +				break;
-> +			}
-> +		}
-> +
-> +		if (!in_list && entity->num_sched_list &&
-> +		    entity->sched_list[0] && entity->sched_list[0]->sched_rq)
-> +			sched = entity->sched_list[0];
->   	}
->   
-> -	if (entity->num_sched_list == 1)
-> -		entity->sched_list = NULL;
-> +	if (sched) {
-> +		rq = sched->sched_rq[entity->rq_priority];
-> +		if (rq != entity->rq) {
-> +			drm_sched_rq_remove_entity(entity->rq, entity);
-> +			entity->rq = rq;
-> +		}
-> +
-> +		if (entity->num_sched_list == 1)
-> +			entity->sched_list = NULL;
-> +	}
->   
->   	spin_unlock(&entity->lock);
->   }
-
+diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+index 528897a..6b9f829 100644
+--- a/kernel/sched/topology.c
++++ b/kernel/sched/topology.c
+@@ -1979,7 +1979,7 @@ sd_init(struct sched_domain_topology_level *tl,
+ 		.busy_factor		=3D 16,
+ 		.imbalance_pct		=3D 117,
+=20
+-		.cache_nice_tries	=3D 0,
++		.cache_nice_tries	=3D 1,
+=20
+ 		.flags			=3D 1*SD_BALANCE_NEWIDLE
+ 					| 1*SD_BALANCE_EXEC
+@@ -2018,10 +2018,7 @@ sd_init(struct sched_domain_topology_level *tl,
+ 	 */
+ 	if (sd->flags & SD_SHARE_CPUCAPACITY) {
+ 		sd->imbalance_pct =3D 110;
+-
+-	} else if (sd->flags & SD_SHARE_LLC) {
+-		sd->imbalance_pct =3D 117;
+-		sd->cache_nice_tries =3D 1;
++		sd->cache_nice_tries =3D 0;
+=20
+ #ifdef CONFIG_NUMA
+ 	} else if (sd->flags & SD_NUMA) {
+@@ -2036,8 +2033,6 @@ sd_init(struct sched_domain_topology_level *tl,
+ 		}
+=20
+ #endif /* CONFIG_NUMA */
+-	} else {
+-		sd->cache_nice_tries =3D 1;
+ 	}
+=20
+ 	sd->private =3D sdd;
