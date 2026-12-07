@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617536;
-	b=2xX6ewJHJ1UJkUU5Aa3CjSL5Xz0XNHcJgz9BCbJ9T58Z2XiVGUttTCig+Add2HlC9nH6
-	 P8trzO8ZrCXybmZZ4QtZ9oS26lPauZk9WPNGpRrMI3G8pVr+jW5xzcR3/VgKiLe/JT6Yj
-	 6YGICCr7xgnNEIXr+bjCHocdkNIV3sauftPA5zIafvoJWbku8bBMzWNnhL3ZQ3iYzMHSh
-	 DECUmcTpb6fc0q1KfbL9wiGe0QxbADQ+9IfS+w8t66WMZQYatzl/GhI5RfnxptWgzTH5L
-	 /+JHXMl8LxCK/3bL06V8+ZVz5uQXFocAsZ8ED0b/Ci8QhDr9pFvli4xyESdd0juwO9w==
+	t=1796617539;
+	b=yXeUy5WlSz4+QjYWdm9cO+ulsGNZAAgO1B9pAt8kKyjaVQ/QCsPeoVuH9DAdqLrenosz
+	 94e6Iqb8/PnO+9hMWYt1KZI9jTrWVH6rrKueDmrWVZeDgYO2PQa4p9WPd6QRMR1K/q8p6
+	 HDRSVj1MZOF8m8eAUtRemc5sMmqzd2r9P/OO4Uw1dv+F8GHQoUXIYCE5OcRylAZ4QIbTr
+	 KlDBbV5VGb3eSONRF9o5dHF1juP1KZJrsTGb+2SznfJpzaFfYB3/oLzYvjmGz0zpV0vlh
+	 yumPhtoPXsqzJ+MOJsKC9u4x4mNDhQ2PBpAKLG/NT163SsQueRI9Gg1mjxqmLZJJasQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:
 	 In-Reply-To:References:From:Subject:To:Cc:MIME-Version:Content-Type:
 	 Content-Disposition:User-Agent;
-	bh=BUc8HhppTbrQ9eCkDX4puw5ZT0mCImxftONn7jFcExw=;
-	b=Jo4dNVOD/3V+5N6AwWRfmnz8lQlZ7HhEqpclpvPduzZtC7c6vVujrtcYYtYO6JvD6Zzi
-	 YEq6xkmIuB94EbQulkCw0AiwTiIFfI85zBm4QlhNK9AWWlRfTQ2jRiH4ErPVsWAAeIp7G
-	 nDnce0BuDKkjTveY4Iod6NYFVecvRpKvVejdfly+mneVhw745TMXkfp4NEQacAVAEUCeU
-	 SA6TEtnV6tMUSOPp9NiQrcMAB/mmRH9d3LElbZdthj3tfe/ajkko7GOsEVvYyQcd8JEsb
-	 g26b9ubSlNHkI49TTCOBBvQUYIPKDIquNPOlb2c581OkD6UTrCSaXZsdzmL/0PjDhFw==
+	bh=ZNv9aRiGKtEKgogIPm4IlJ/XSycURUzbTVL7gcSIvv0=;
+	b=vYjxLXJJ+i/n6JfVn/4UBzKKiQ8QgnlvMQqJ0pOKHufEoBwWg9zNUw8uh4ylptQ91aYE
+	 P9j9Gw80+TmnaHXKEzDyT8yuDLyMXnoF9ZLfZQE7QWJ4iAdqxKnda93omtNdNP5KY9THr
+	 /jIrvYR3SDXCGu43Zm5h53KPsRqBHyzL/B7G8+LFZDnn7IatPkLMwmre/penaufp+cZEF
+	 ws4fncTn1oGnAwJU8EE4Ji5tfaJKNP1mS7Ga5t3IA7swYxs033OIVq44oDxpQ5ovc688p
+	 bQIgmKaWTX/PenUs9xK4J3Uv9imE8DbYLy1E7OffSVph6grnk4zEKDZtX1GA/z35mDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="RgMAZa/w";
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JWpckx98;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE49606A688
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE49606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAA5606A338
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAA5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RgMAZa/w
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b5c0d8a835so31257287b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:25:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JWpckx98
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b0d126f631so22302287b3.2
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796617535; x=1797222335; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796617538; x=1797222338; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=BUc8HhppTbrQ9eCkDX4puw5ZT0mCImxftONn7jFcExw=;
-        b=RgMAZa/wA0WXTztKklL5p092U4nK18tzFKFMoIjex7YWDtvKNeSA4seL5aNUqJuBMn
-         A1ORq8U/dCx7V5cKo9CCB0FmdbTCwTtoyKT2ZTtqSXeOogs6CkD0AAlT2k/1k6r190O+
-         KVIM3T/CT7qsmsMCBW9716fBa8/BqWj2VlhzQ=
+        bh=ZNv9aRiGKtEKgogIPm4IlJ/XSycURUzbTVL7gcSIvv0=;
+        b=JWpckx98efbErSotgvprO1rQV5gSswHNPCwIjWP/u1ziL8hyw9vML1p8EykJLZkjcx
+         COLJDPiTIW9lT6gQXJM6ah/KehghxaTcRtgw21xWoOCeKkDagWnYqpyCKyoWWUVz/aLU
+         zJOHz2l++2xW4DRs0HstgdzZOQNeDDM1xgYR0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617535; x=1797222335;
+        d=1e100.net; s=20260707; t=1796617538; x=1797222338;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BUc8HhppTbrQ9eCkDX4puw5ZT0mCImxftONn7jFcExw=;
-        b=Rpz5HpVeDR1iT80+5viCHWE5+AvzhqYgkXwjwyTsAjjOGM2cthGSoTVvM+hR2qvvdU
-         X82JeoIA3XalMx9MbbL5ug3mN2VZ3zgfL+74CJwf7h79VRBn81+RLUNSFwoECJDv3Xhh
-         g8cYE99oZaguGjk/n7RNxb/RXipva0bT1j+zz5Zc3ja45YQI5HSgdfKz5/d/O+hE08xF
-         WCL3DZKsg6ZzsP4QorEi7mxnddJtknrJIowfaE4g1DSiTXMKmSTukthjb5nL8pLtxvit
-         afyQOS3ZIdowR6SeaBfIQnid3UTHjLWIDDTQWmGbrm9rbXF0+Tz88hJ4M1wwFdYfy9v0
-         Fj5A==
-X-Gm-Message-State: AB4q+uExEZyswDyVAD1l/gnNxiy9Fdh8tLmPgQL9Jz4KgDWS8sbayQ8A
-	gcuGq9vLfPnQ58VJbnNqcCQhonSvTOtj+5yAjUoY8qOvZVeQQLPGntIN4Prw8aSPPX0=
-X-Gm-Gg: AZFdTZestM+sXxaA64L2XwPI3kHWTfEmOfsjh3ufCsuIyQl1hfg5L49rbpi852xK8tN
-	DNEOoYRDtS23qa064dOoDPYvcWT20cCUHhBwlDdvi/01M4GkepQCy1vSi3anXLtzVAkbyylHu10
-	GBaxqc2IJhUqrlbpIx78ZiKBIZtMZlmOv1Gw1K4rmRjO4Qfq2eEW2vaUFY+eR2VeCAx0Z2RTBu8
-	1AmvZ6i/e5uURqHz+Dquu7KUopNcteQEsd1fHjJsD/PVqiv6BHqRbklrauF2ZWvY5L9PlNTUv2h
-	cIWZlmwDbEKEE3pl2YNu2sERpWBcS8LrRxkbd9J66HsqoVGQCJU+rzsUM/ocaI4q1nwTfDnLSn6
-	55sAyVJJ/NgShJhzaoe1jYvE82Yl8KZ6LufaPGSqtAYkscXWPdqBzGfEhA9aw1uOgIX3AeoSWH1
-	BmIscTygbel4h4SYpjEc+BSM80hCLvnToFS0DShtGovQRGkeA6Fn/9mC3I/IjdsuYJGwaPu7Aje
-	7ghR/saCnpePmHsHqAUOFyN+HAEjW1DbepZxXo81d9IUA5Tr/dRh8UdB8Enk4EUNeWGIAu7ilg0
-	MhEPrQ/xPAkVybe+nwKAnf/jpD6o0hG3qukcZlgwaIhvfgSYQqSbvQPnx76UwVw4fp+K3NgBZ86
-	pzbZVgBT7ZUPGAj5qx6QHwqUSwq2OkA4Egw+eGrTGNE/VoEeWhYh1hCXBWpWZ7dxOHz9i6/IbV8
-	LVxPOJzEbykv80nyt3V1Rq2sJoO4XQN/1V07BbhZmgE5jeGQSYlw2hcicti7ENXOClYV83RYJS0
-	BwB/KV8uoOy8i4neslhmNc=
-X-Received: by 2002:a05:690c:4cbc:b0:8b3:47fd:a020 with SMTP id 00721157ae682-8b660d93783mr48437767b3.35.1796617535402;
-        Sun, 06 Dec 2026 20:25:35 -0800 (PST)
+        bh=ZNv9aRiGKtEKgogIPm4IlJ/XSycURUzbTVL7gcSIvv0=;
+        b=UlPfTAOV8/gyFbV6Kf+bVcqszgZks9t7/ydSsFJe41CL9qlXSMdbsuumH2xKgKmkG0
+         s1wy6T1n21Z7e9zJY1hQNytWDoAKDCajJnoetW98w89Q8jr3sRDes+1fg/oGiIwOu+C5
+         gMQFdXcc0RmoEKxG3A+vWgV4g/mwvT7LRzoytt+kzGCi9Tct73FlaFQB5rM0r81+ZKuO
+         +COLGlg1p92522ONaGUTgOgQKcWMJtQvxweUkCDVgwzD5JgXt11UFA+thxjVTwIiwLAX
+         yBrr9psO89r+DuyVf6Lb+hEesNUU3APj1ZSNrmY2r1FaUzr99TzyZIEU+nTFUIEu/kgs
+         cMmQ==
+X-Gm-Message-State: AB4q+uHKmrpC89lBcAqb5GOmB79kBT5dJpl3SqESCiOpj2M6qFZdnSlI
+	m14Akzo8iq1iTGVC3OcwpaIbiLg9rR1f35vc5ADTZaJ9WDVTZ1uxDEO77vJjProIw18=
+X-Gm-Gg: AZFdTZeqy+em9mtddM7kmhJCFHQdzKGzUiD7UqkGyh9T2Pb3PB1pwhuBpMaO8GuJ5/n
+	nABfo7GDKsx6gYyheT5rJ6OL28mANjUDE+uFkJ3IZS1o3FtkG/2wbk7VYucCmCZ18bP7P39ZCiE
+	l1+3JPeYGQ70PCOv2VoasB5a/hxt8wBBtmMxcPD7I2jdK/9ns2Wne+hPZ0e2TKzmeSv/XcgM9MJ
+	q5jcedquFJ7bYPFVBSRWGq8NFNjTu9XYkEPizLChJPdjgXnPsL4D3SdNo2ltMIJLAF+2suOpyQ+
+	RRgrtELN1GlC2qOO60RBbPaLZgIzRlydZbXDR8x38f3qyH40iRfPmxNYo3v8o1MkrYjnZcuvQmd
+	J3xDjyATwGjTCVwrPp06cs3qAHzxF7hPZNLHKHTGL/0Wg+9ibpd/MN4WoZ4mu5+ftWaHLewcUH8
+	wt32W6etwrT31uUDKrOKgaZludUM5SJeFgUG+VjsLJTvp99YrORFsHzqqFcTEKjcfh1KMWmUPJl
+	nJgi8Bv9nOtX/yXVJ7nEJernxXOpvFJ0/hl/gzcj6jT1PtLUNMAslgC2qYbgOgCECXXXm/Pu8xO
+	ZgdWChps2HIyzXvQECP/h0mkcPvqATEW0cbP+3nHYuTZ2oCztk+i9O2QLfpn2jOW8Rt2b5RXMU4
+	ioIPqxadSLphIfhS+QKxazPythLhkv3SpgCZmjoEeKnwmQ3tHgGDkeTi0RfSvs+IYYV72OFWRop
+	eyCxzO1xwMbfse1fiGrmeO2Ctmzi07iI6kSXZHt4kijDejoty5uojBBGS0KR2+GyghroB6zKHj2
+	892TjULrsTXTWZaQA6qnCN3WkLFqqKKP1o6qYkSBP+b
+X-Received: by 2002:a05:690c:698c:b0:8b4:c1ef:7a62 with SMTP id 00721157ae682-8b660d910eamr36551007b3.49.1796617537870;
+        Sun, 06 Dec 2026 20:25:37 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d547e7sm41522007b3.17.2026.12.06.20.25.34
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d769a3sm42224847b3.24.2026.12.06.20.25.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:25:34 -0800 (PST)
-Date: Sun, 06 Dec 2026 20:25:32 -0800
-Message-ID: <dc21472046df808e1897c1042ea1379816537df5.1796617059.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 20:25:36 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:25:34 -0800
+Message-ID: <553fa6fcb90fbff886bcd1351187d48fdccb8ff7.1796617059.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v9 14/18] printk: Support setting initial console loglevel via
- console= on cmdline
+Subject: [PATCH v9 15/18] printk: Deconstruct kernel.printk into discrete
+ sysctl controls
 To: Petr Mladek <pmladek@suse.com>
 Cc: linux-kernel@vger.kernel.org,
     Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -112,337 +112,310 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Extend the console= kernel command line parameter to support specifying
-per-console loglevels at boot time. This is achieved by introducing a
-new loglevel option that can be passed within a console= stanza.
+Introduce two new sysctl interfaces for configuring global loglevels:
 
-For example, this is how one might configure a serial console to print
-messages with a higher priority than loglevel 3 (KERN_ERR) at startup:
+- kernel.console_loglevel: Sets the global console loglevel, determining
+  the minimum priority of messages printed to consoles. Messages with a
+  loglevel lower than this value will be printed. It accepts levels 1 to
+  8.
+- kernel.default_message_loglevel: Sets the default loglevel for
+  messages that do not specify an explicit loglevel. It accepts levels 0
+  to 7.
 
-    console=ttyS0,loglevel:3
+Writing a value outside those ranges to either of them fails with
+EINVAL.
 
-The option is only parsed for consoles given on the command line. We
-strip it from the option string in place before the driver sees it,
-which we can't do for the strings that other add_preferred_console()
-callers pass in, because those may be read-only and it's too early to
-allocate a copy.
+The kernel.printk sysctl was previously used to set multiple loglevel
+parameters simultaneously, but it was confusing and lacked proper
+validation. By introducing these dedicated sysctl interfaces, we provide
+a clearer and more granular way to configure the loglevels.
+printk-basics.rst now shows kernel.console_loglevel where it used to
+show kernel.printk and dmesg -n.
+
+A write to kernel.console_loglevel also implicitly re-enables logging to
+console, as SYSLOG_ACTION_CONSOLE_LEVEL does. The two now share
+syslog_set_console_loglevel(), which sets the loglevel under
+syslog_lock, forgets the loglevel which SYSLOG_ACTION_CONSOLE_OFF saved
+and undoes its ignore_per_console_loglevel override. Without that, a
+loglevel written while console logging is off would be replaced with the
+saved one by the next SYSLOG_ACTION_CONSOLE_ON. kernel.printk has that
+problem today, and people who move from it to kernel.console_loglevel
+would otherwise inherit that tomfoolery. kernel.printk itself is left as
+it is here, but will later be deprecated in this series.
 
 Reviewed-by: Petr Mladek <pmladek@suse.com>
 Tested-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- .../admin-guide/kernel-parameters.txt         |  24 ++-
- Documentation/admin-guide/serial-console.rst  |  37 ++++-
- kernel/printk/console_cmdline.h               |   1 +
- kernel/printk/printk.c                        | 138 +++++++++++++++++-
- 4 files changed, 185 insertions(+), 15 deletions(-)
+ Documentation/admin-guide/sysctl/kernel.rst | 19 +++++-
+ Documentation/core-api/printk-basics.rst    | 25 ++------
+ kernel/printk/internal.h                    |  1 +
+ kernel/printk/printk.c                      | 58 +++++++++++------
+ kernel/printk/sysctl.c                      | 70 +++++++++++++++++++++
+ 5 files changed, 134 insertions(+), 39 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 553bc9f476e0..65412cf715c3 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -907,13 +907,18 @@ Kernel parameters
- 		ttyS<n>[,options]
- 		ttyUSB0[,options]
- 			Use the specified serial port.  The options are of
--			the form "bbbbpnf", where "bbbb" is the baud rate,
--			"p" is parity ("n", "o", or "e"), "n" is number of
--			bits, and "f" is flow control ("r" for RTS or
--			omit it).  Default is "9600n8".
-+			the form "bbbbpnf,extra", where "bbbb" is the baud
-+			rate, "p" is parity ("n", "o", or "e"), "n" is
-+			number of bits, and "f" is flow control ("r" for RTS
-+			or omit it). Default is "9600n8".
+diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
+index 2f99024f8592..8ee14cef12e4 100644
+--- a/Documentation/admin-guide/sysctl/kernel.rst
++++ b/Documentation/admin-guide/sysctl/kernel.rst
+@@ -1103,6 +1103,22 @@ otherwise the 'doze' mode will be used.
  
--			See Documentation/admin-guide/serial-console.rst for more
--			information.  See
-+			At present the only extra option is "loglevel" to
-+			set the per-console loglevel. For example:
+ ==============================================================
+ 
++console_loglevel
++================
 +
-+				console=ttyS0,9600n8,loglevel:3
++Messages with a higher priority than this will be printed to consoles. A
++console can override this with a loglevel of its own, see
++Documentation/admin-guide/per-console-loglevel.rst. See ``man 2 syslog`` for
++more information on the different loglevels.
 +
-+			See Documentation/admin-guide/serial-console.rst for
-+			more information.  See
- 			Documentation/networking/netconsole.rst for an
- 			alternative.
- 
-@@ -3669,8 +3674,11 @@ Kernel parameters
- 	loglevel=	[KNL,EARLY]
- 			All Kernel Messages with a loglevel smaller than the
- 			console loglevel will be printed to the console. It can
--			also be changed with klogd or other programs. The
--			loglevels are defined as follows:
-+			also be changed with klogd or other programs. Note that
-+			this can be overridden per-console, see
-+			Documentation/admin-guide/per-console-loglevel.rst.
++Like ``dmesg --console-level``, writing this also turns console logging back
++on if it was turned off with ``dmesg --console-off``.
 +
-+			The loglevels are defined as follows:
- 
- 			0 (KERN_EMERG)		system is unusable
- 			1 (KERN_ALERT)		action must be taken immediately
-diff --git a/Documentation/admin-guide/serial-console.rst b/Documentation/admin-guide/serial-console.rst
-index 1609e7479249..2db21e8136f3 100644
---- a/Documentation/admin-guide/serial-console.rst
-+++ b/Documentation/admin-guide/serial-console.rst
-@@ -32,6 +32,33 @@ The format of this option is::
- 			and F is flow control ('r' for RTS). Default is
- 			9600n8. The maximum baudrate is 115200.
- 
-+			One can also specify the per-console loglevel for this
-+			console by providing a loglevel parameter, for example
-+			"loglevel:4" to set this console's loglevel to 4. The
-+			value provided can be from 1 (LOGLEVEL_ALERT) to 8
-+			(LOGLEVEL_DEBUG + 1), and messages below that will be
-+			emitted onto the console as they become available.
++default_message_loglevel
++========================
 +
-+The available loglevels are defined thus:
++Messages without an explicit priority will be printed with this priority.
 +
-++---+--------------+-----------------------------------+
-+| 0 | KERN_EMERG   | system is unusable                |
-++---+--------------+-----------------------------------+
-+| 1 | KERN_ALERT   | action must be taken immediately  |
-++---+--------------+-----------------------------------+
-+| 2 | KERN_CRIT    | critical conditions               |
-++---+--------------+-----------------------------------+
-+| 3 | KERN_ERR     | error conditions                  |
-++---+--------------+-----------------------------------+
-+| 4 | KERN_WARNING | warning conditions                |
-++---+--------------+-----------------------------------+
-+| 5 | KERN_NOTICE  | normal but significant condition  |
-++---+--------------+-----------------------------------+
-+| 6 | KERN_INFO    | informational                     |
-++---+--------------+-----------------------------------+
-+| 7 | KERN_DEBUG   | debug-level messages              |
-++---+--------------+-----------------------------------+
-+
- You can specify multiple console= options on the kernel command line.
+ printk
+ ======
  
- The behavior is well defined when each device type is mentioned only once.
-@@ -39,11 +66,14 @@ In this case, the output will appear on all requested consoles. And
- the last device will be used when you open ``/dev/console``.
- So, for example::
+@@ -1111,8 +1127,7 @@ The four values in printk denote: ``console_loglevel``,
+ ``default_console_loglevel`` respectively.
  
--	console=ttyS1,9600 console=tty0
-+	console=ttyS1,9600,loglevel:5 console=tty0
+ These values influence printk() behavior when printing or
+-logging error messages. See '``man 2 syslog``' for more info on
+-the different loglevels.
++logging error messages.
  
- defines that opening ``/dev/console`` will get you the current foreground
--virtual console, and kernel messages will appear on both the VGA
--console and the 2nd serial port (ttyS1 or COM2) at 9600 baud.
-+virtual console, and kernel messages will appear on both the VGA console and
-+the 2nd serial port (ttyS1 or COM2) at 9600 baud. The optional loglevel "5"
-+indicates that this console will emit messages more serious than
-+LOGLEVEL_NOTICE (that is, LOGLEVEL_WARNING and below, since more serious
-+messages have lower ordering).
+ ======================== =====================================
+ console_loglevel         messages with a higher priority than
+diff --git a/Documentation/core-api/printk-basics.rst b/Documentation/core-api/printk-basics.rst
+index e60c4b686909..16cd596e588e 100644
+--- a/Documentation/core-api/printk-basics.rst
++++ b/Documentation/core-api/printk-basics.rst
+@@ -69,27 +69,14 @@ check the loglevel for serial consoles::
+   $ cat /sys/class/console/ttyS0/effective_loglevel_source
+   local
  
- The behavior is more complicated when the same device type is defined more
- times. In this case, there are the following two rules:
-@@ -145,3 +175,4 @@ Replace the sample values as needed.
-    the integration of these patches into m68k, ppc and alpha.
+-You can check the current global *console_loglevel* with::
++To change the default loglevel for all consoles, simply write the desired level
++to ``/proc/sys/kernel/console_loglevel``. For example::
  
- Miquel van Smoorenburg <miquels@cistron.nl>, 11-Jun-2000
-+Chris Down <chris@chrisdown.name>, 30-Nov-2026
-diff --git a/kernel/printk/console_cmdline.h b/kernel/printk/console_cmdline.h
-index 0ab573b6d4dc..cb3b99d31d80 100644
---- a/kernel/printk/console_cmdline.h
-+++ b/kernel/printk/console_cmdline.h
-@@ -7,6 +7,7 @@ struct console_cmdline
- 	char	name[16];			/* Name of the driver	    */
- 	int	index;				/* Minor dev. to use	    */
- 	char	devname[32];			/* DEVNAME:0.0 style device name */
-+	int	level;				/* Log level to use */
- 	bool	user_specified;			/* Specified by command line vs. platform */
- 	char	*options;			/* Options for the driver   */
- #ifdef CONFIG_A11Y_BRAILLE_CONSOLE
+-  $ cat /proc/sys/kernel/printk
+-  4        4        1        7
++  # echo 5 > /proc/sys/kernel/console_loglevel
+ 
+-The result shows the *current*, *default*, *minimum* and *boot-time-default* log
+-levels.
+-
+-To change the current console_loglevel simply write the desired level to
+-``/proc/sys/kernel/printk``. For example, to print all messages to the console::
+-
+-  # echo 8 > /proc/sys/kernel/printk
+-
+-Another way, using ``dmesg``::
+-
+-  # dmesg -n 5
+-
+-sets the console_loglevel to print KERN_WARNING (4) or more severe messages to
+-console. See ``dmesg(1)`` for more information. Consoles with a per-console
+-loglevel set will ignore it unless ``ignore_per_console_loglevel`` is set on
+-the kernel command line or at
++This sets the console_loglevel to print KERN_WARNING (4) or more severe
++messages to console. Consoles with a per-console loglevel set will ignore it
++unless ``ignore_per_console_loglevel`` is set on the kernel command line or at
+ ``/sys/module/printk/parameters/ignore_per_console_loglevel``.
+ 
+ For more information on per-console loglevels, see
+diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
+index aa840e2521c0..f6b905d4fae0 100644
+--- a/kernel/printk/internal.h
++++ b/kernel/printk/internal.h
+@@ -23,6 +23,7 @@ enum loglevel_source {
+ enum loglevel_source
+ console_effective_loglevel_source(int con_level);
+ int console_effective_loglevel(int con_level);
++void syslog_set_console_loglevel(int level);
+ 
+ #define con_printk(lvl, con, fmt, ...)				\
+ 	printk(lvl pr_fmt("%s%sconsole [%s%d] " fmt),		\
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 697d89e057b2..9c554ad16cca 100644
+index 9c554ad16cca..e66199a56273 100644
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -2767,12 +2767,126 @@ static void set_user_specified(struct console_cmdline *c, bool user_specified)
- 	console_set_on_cmdline = 1;
+@@ -1889,13 +1889,49 @@ static void syslog_clear(void)
+ 	mutex_unlock(&syslog_lock);
  }
  
-+/**
-+ * find_and_remove_console_option - Find and remove a named option from console options string
-+ * @options: The console options string (will be modified in-place)
-+ * @key: The option name to find (e.g., "loglevel")
-+ * @val_buf: Buffer to store the option value (if present)
-+ * @val_buf_size: Size of @val_buf
-+ *
-+ * This function searches for a named option in a comma-separated options string
-+ * (e.g., "9600n8,loglevel:3,other:value"). If found, it extracts the value
-+ * (the part after ':') and removes the entire option from the string.
-+ *
-+ * The function modifies @options in-place by:
-+ * 1. Temporarily null-terminating option names and values during parsing
-+ * 2. Restoring separators if the option isn't found
-+ * 3. Removing the found option by shifting the remaining string
-+ *
-+ * Return: true if the option was found and removed, false otherwise
++/*
++ * What SYSLOG_ACTION_CONSOLE_OFF saved, for SYSLOG_ACTION_CONSOLE_ON to put
++ * back. saved_console_loglevel is LOGLEVEL_DEFAULT when nothing is saved.
++ * All 3 protected by @syslog_lock.
 + */
-+static bool find_and_remove_console_option(char *options, const char *key,
-+					   char *val_buf, size_t val_buf_size)
-+{
-+	bool found = false, first = true;
-+	char *option, *next = options;
-+
-+	if (!val_buf_size)
-+		return false;
-+
-+	while ((option = strsep(&next, ","))) {
-+		char *value;
-+
-+		value = strchr(option, ':');
-+		if (value)
-+			*(value++) = '\0';
-+
-+		if (strcmp(option, key) == 0) {
-+			found = true;
-+			if (value) {
-+				if (strlen(value) >= val_buf_size) {
-+					pr_warn("Can't copy console option value for %s:%s: not enough space (%zu)\n",
-+						option, value, val_buf_size);
-+					found = false;
-+				} else {
-+					strscpy(val_buf, value, val_buf_size);
-+				}
-+			} else {
-+				val_buf[0] = '\0';
-+			}
-+		}
-+
-+		if (found)
-+			break;
-+
-+		if (next)
-+			*(next - 1) = ',';
-+		if (value)
-+			*(value - 1) = ':';
-+
-+		first = false;
-+	}
-+
-+	if (found) {
-+		if (next)
-+			memmove(option, next, strlen(next) + 1);
-+		else if (first)
-+			*option = '\0';
-+		else
-+			*--option = '\0';
-+	}
-+
-+	return found;
-+}
++static int saved_console_loglevel = LOGLEVEL_DEFAULT;
++static bool saved_ignore_per_console_loglevel;
++static bool saved_ignore_per_console_loglevel_forced;
 +
 +/**
-+ * find_and_remove_loglevel_option - Extract and remove loglevel option from string
++ * syslog_set_console_loglevel - Set the global console loglevel
 + *
-+ * @options:	The console options string (modified in-place)
++ * @level:	The new loglevel, which the caller has already validated
 + *
-+ * Searches for a "loglevel:N" option in the options string, validates the
-+ * value, and removes the option from the string if found.
-+ *
-+ * Return: The parsed loglevel value (> 0) on success, or a negative error code:
-+ *         -ENOENT if no loglevel option was found
-+ *         -EINVAL if the loglevel value could not be parsed
-+ *         -ERANGE if the loglevel value is out of valid range
++ * This is for an explicit request to change console_loglevel, which comes
++ * either from SYSLOG_ACTION_CONSOLE_LEVEL or a write to the
++ * kernel.console_loglevel sysctl. Such a request implicitly re-enables logging
++ * to console, so the state which SYSLOG_ACTION_CONSOLE_OFF saved is dropped.
++ * Otherwise a later SYSLOG_ACTION_CONSOLE_ON would put the old loglevel back
++ * over @level.
 + */
-+static int find_and_remove_loglevel_option(char *options)
++void syslog_set_console_loglevel(int level)
 +{
-+	char val[16];
-+	int loglevel;
-+
-+	if (!find_and_remove_console_option(options, "loglevel", val,
-+					    sizeof(val)))
-+		return -ENOENT;
-+
-+	if (kstrtoint(val, 10, &loglevel)) {
-+		pr_warn("Invalid console loglevel, ignoring: %s\n", val);
-+		return -EINVAL;
-+	}
-+
-+	/* Reject level 0 (KERN_EMERG) - per-console loglevel must be > 0 */
-+	if (loglevel == 0) {
-+		pr_warn("Per-console loglevel 0 (KERN_EMERG) is not allowed, ignoring\n");
-+		return -ERANGE;
-+	}
-+
-+	if (console_clamp_loglevel(loglevel) != loglevel) {
-+		pr_warn("Per-console loglevel out of range, ignoring: %d\n", loglevel);
-+		return -ERANGE;
-+	}
-+
-+	return loglevel;
-+}
-+
- static int __add_preferred_console(const char *name, const short idx,
- 				   const char *devname, char *options,
- 				   char *brl_options, bool user_specified)
- {
-+	int level = LOGLEVEL_DEFAULT;
- 	struct console_cmdline *c;
--	int i;
-+	int i, ret;
- 
- 	if (!name && !devname)
- 		return -EINVAL;
-@@ -2786,6 +2900,19 @@ static int __add_preferred_console(const char *name, const short idx,
- 	if (name && idx < 0)
- 		return -EINVAL;
- 
++	mutex_lock(&syslog_lock);
++	console_loglevel = level;
 +	/*
-+	 * Only the command line can set a loglevel, because options from
-+	 * other callers may not be ours to modify in place.
++	 * If SYSLOG_ACTION_CONSOLE_OFF forced ignore_per_console_loglevel,
++	 * restore the previous setting so per-console loglevels continue
++	 * to work after administrators re-enable logging this way.
 +	 */
-+	if (user_specified && options) {
-+		ret = find_and_remove_loglevel_option(options);
-+		if (ret > 0)
-+			level = ret;
-+
-+		if (!*options)
-+			options = NULL;
++	if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
++		if (saved_ignore_per_console_loglevel_forced)
++			ignore_per_console_loglevel = saved_ignore_per_console_loglevel;
++		saved_console_loglevel = LOGLEVEL_DEFAULT;
++		saved_ignore_per_console_loglevel_forced = false;
 +	}
++	mutex_unlock(&syslog_lock);
++}
 +
- 	/*
- 	 *	See if this tty is not yet registered, and
- 	 *	if we have a slot free.
-@@ -2810,6 +2937,9 @@ static int __add_preferred_console(const char *name, const short idx,
- 			if (options)
- 				c->options = options;
+ int do_syslog(int type, char __user *buf, int len, int source)
+ {
+ 	struct printk_info info;
+ 	bool clear = false;
+-	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+-	static bool saved_ignore_per_console_loglevel;
+-	static bool saved_ignore_per_console_loglevel_forced;
+ 	int error;
  
-+			if (level != LOGLEVEL_DEFAULT)
-+				c->level = level;
+ 	error = check_syslog_permissions(type, source);
+@@ -1981,21 +2017,7 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 		if (new_level < minimum_console_loglevel)
+ 			new_level = minimum_console_loglevel;
+ 
+-		mutex_lock(&syslog_lock);
+-		console_loglevel = new_level;
+-		/*
+-		 * If SYSLOG_ACTION_CONSOLE_OFF forced ignore_per_console_loglevel,
+-		 * restore the previous setting so per-console loglevels continue
+-		 * to work after administrators re-enable logging via syslog().
+-		 */
+-		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+-			if (saved_ignore_per_console_loglevel_forced)
+-				ignore_per_console_loglevel = saved_ignore_per_console_loglevel;
+-			/* Implicitly re-enable logging to console */
+-			saved_console_loglevel = LOGLEVEL_DEFAULT;
+-			saved_ignore_per_console_loglevel_forced = false;
+-		}
+-		mutex_unlock(&syslog_lock);
++		syslog_set_console_loglevel(new_level);
+ 		break;
+ 	}
+ 	/* Number of chars in the log buffer */
+diff --git a/kernel/printk/sysctl.c b/kernel/printk/sysctl.c
+index f15732e93c2e..7eee3715d75d 100644
+--- a/kernel/printk/sysctl.c
++++ b/kernel/printk/sysctl.c
+@@ -10,6 +10,9 @@
+ 
+ static const int ten_thousand = 10000;
+ 
++static int min_msg_loglevel = LOGLEVEL_EMERG;
++static int max_msg_loglevel = LOGLEVEL_DEBUG;
 +
- 			set_user_specified(c, user_specified);
- 			return 0;
- 		}
-@@ -2822,7 +2952,9 @@ static int __add_preferred_console(const char *name, const short idx,
- 		strscpy(c->name, name);
- 	if (devname)
- 		strscpy(c->devname, devname);
+ static int proc_dointvec_minmax_sysadmin(const struct ctl_table *table, int write,
+ 				void *buffer, size_t *lenp, loff_t *ppos)
+ {
+@@ -19,6 +22,57 @@ static int proc_dointvec_minmax_sysadmin(const struct ctl_table *table, int writ
+ 	return proc_dointvec_minmax(table, write, buffer, lenp, ppos);
+ }
+ 
++static int console_loglevel_u2k_conv(const bool *negp, const ulong *u_ptr,
++				     int *k_ptr)
++{
++	int level, ret;
 +
- 	c->options = options;
-+	c->level = level;
- 	set_user_specified(c, user_specified);
- 	braille_set_options(c, brl_options);
++	ret = proc_int_u2k_conv_uop(u_ptr, &level, negp, NULL);
++	if (ret)
++		return ret;
++
++	if (level != console_clamp_loglevel(level))
++		return -ERANGE;
++
++	/*
++	 * Honour the administrator-configured minimum console
++	 * loglevel (third element of kernel.printk), so that once the
++	 * floor is raised we do not let this sysctl silently bypass it.
++	 * A value below the floor is raised to it, as
++	 * SYSLOG_ACTION_CONSOLE_LEVEL does. The sysfs loglevel file
++	 * rejects such a value with -ERANGE instead.
++	 */
++	if (minimum_console_loglevel > CONSOLE_LOGLEVEL_MIN &&
++	    level < minimum_console_loglevel)
++		level = minimum_console_loglevel;
++
++	syslog_set_console_loglevel(level);
++
++	return 0;
++}
++
++static int console_loglevel_k2u_conv(bool *negp, ulong *u_ptr, const int *k_ptr)
++{
++	return proc_int_k2u_conv_kop(u_ptr, k_ptr, negp, NULL);
++}
++
++static int do_proc_int_conv_console_loglevel(bool *negp, ulong *u_ptr,
++					     int *k_ptr, int dir,
++					     const struct ctl_table *table)
++{
++	return proc_int_conv(negp, u_ptr, k_ptr, dir, table, false,
++			     console_loglevel_u2k_conv,
++			     console_loglevel_k2u_conv);
++}
++
++static int proc_dointvec_console_loglevel(const struct ctl_table *table,
++					  int dir, void *buffer, size_t *lenp,
++					  loff_t *ppos)
++{
++	return proc_dointvec_conv(table, dir, buffer, lenp, ppos,
++				  do_proc_int_conv_console_loglevel);
++}
++
+ static const struct ctl_table printk_sysctls[] = {
+ 	{
+ 		.procname	= "printk",
+@@ -75,6 +129,22 @@ static const struct ctl_table printk_sysctls[] = {
+ 		.extra1		= SYSCTL_ZERO,
+ 		.extra2		= SYSCTL_TWO,
+ 	},
++	{
++		.procname	= "console_loglevel",
++		.data		= &console_loglevel,
++		.maxlen		= sizeof(int),
++		.mode		= 0644,
++		.proc_handler	= proc_dointvec_console_loglevel,
++	},
++	{
++		.procname	= "default_message_loglevel",
++		.data		= &default_message_loglevel,
++		.maxlen		= sizeof(int),
++		.mode		= 0644,
++		.proc_handler	= proc_dointvec_minmax,
++		.extra1		= &min_msg_loglevel,
++		.extra2		= &max_msg_loglevel,
++	},
+ };
  
-@@ -4165,9 +4297,6 @@ static int try_enable_preferred_console(struct console *newcon,
- 			if (newcon->index < 0)
- 				newcon->index = c->index;
- 
--			/* TODO: will be configurable in a later patch */
--			newcon->level = LOGLEVEL_DEFAULT;
--
- 			if (_braille_register_console(newcon, c))
- 				return 0;
- 
-@@ -4175,6 +4304,7 @@ static int try_enable_preferred_console(struct console *newcon,
- 			if (err)
- 				return err;
- 		}
-+		newcon->level = c->level;
- 		newcon->flags |= CON_ENABLED;
- 		if (i == preferred_console)
- 			newcon->flags |= CON_CONSDEV;
+ void __init printk_sysctl_init(void)
 -- 
 2.56.1
 
