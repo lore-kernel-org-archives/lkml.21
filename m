@@ -1,77 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649280;
-	b=2w7E+MtnSs4cJ5pJvIYEBolQFNYOrNqo9oxS2YZuO7UaooFZMLpN+SavQ3Xps5t7hy0d
-	 s2HeFi/hifScF7Si+1IWqzKMPtYqFwkJu3PZxc9wBIwzKBdEbpH21TW53y+zmRCud4L7V
-	 ClNYqjF1a4UuRTlTwwQ1U5Gg2vk+nqxaUiR4MVnKfRaunfxu5tesVLJYIf3BWe7B4r9nn
-	 lYMrtNSPnBuA+EltJxzEfnc5fHDdXPBfMAf4/1S/A+jvDjmXAyZZ/rckAFiXRfR42xRt5
-	 e4CFc0awNKAWmVQuS2nYI6WxLX15vJpQLbslz4YBhxJrS0V1exKsi9V2fh2wuJmWpYQ==
+	t=1796649295;
+	b=HU5yChJ2EWW5ZHOpTDe3Ox/DbqJ+LK9ZvSt3h2jQGEhtKc2QeLCm47nEnluhYuBaE6dl
+	 tVFbtkWJZmFJ+7VJW4mfBbncJVPnCqV6txaG4xPS12QtSGdrd61Gb+fPGE1lTzOq9Zs+e
+	 W6ZnZCRFKkiRgjnumsulJco0jNHkWjUYwBU9/D2NhRmIg3GNbgOATmbSwVPX1oysUqlDS
+	 bHMKiaRYvzMgseY/B4WQ5Hc6gGGbqDDNSwCMtr3SZvcVRZWislUUrV7UzjaKue3rhMOVk
+	 C2ojqOUigVFDeMZK0qUdgy+S3KjceIG+Rb/DcBm0tj3ZfXYdgu6dvy0Hw70wNlSnLCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649280;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kBvlhAqdlUCll0k+LTiP2qfCmPPSqzCjLEUud9+2NDk=;
-	b=MaskL4ih+gLKV0dB6KYdk4jk+hzninJWZipwb2lQWWlHG91Axd3d1BtfGEhwu4jCWu+N
-	 ULWyJO3UcIT2Ds09wyp+iJtoisXMzJ0VsAF5zrOKPwZmZPqUa36hbrgSxdnHCu+Wh4loD
-	 eBfYaAKTfWXrubyFHjJhPdi/xbTeRQhCgYdjxCDwWiRr4BZesVQn+ZJZxtnQ0/gWP5L7A
-	 NUUNezi01Js8vHsbJ7Td7kuxKvOkZCHOrkGZBZvKRpEVhjhYpFazkNnTnqchXc4a8NggM
-	 MAwadKb9zz6naQW+TFIdzVr8PirqYd2qFV8+CW6MEEHmZbwfW8yKnDRwT1YDSxzMVhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649295;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qo5jUMIsWnac5hT5Jknng/d7SEgWSLqMZrr6aHPQ/qk=;
+	b=4kxadovMVyzoEFNAuCBMrDRZQKGDcxiPm2fTEMNOGFlXzstLzdp2CmcNC+fcJQbXTKsT
+	 oP7kckqIvivwXCWw0EIcoWLgy/SFEzadGH/EexaF9lb2tVcge4SbLF2GRqXe35bnGRewq
+	 GfWtDe8xAJdSSCXxseR4lpzAjdw8VP8dvcmRe01TEU+ZRL+MsEA+TihVRWzi4DHVBVvXF
+	 s3DzHuUvO1ZuqKKzf3EtGo4wGOMARUx5yhl2wbqCHNs8YPZ3U2W0ZOzpFJPPOpr0ti6Lh
+	 GHhf1QjgYFXYOPvtGXBWzj0u0CkdkV17XS4CYpyAtNIrm/i6sJTjYc9Y3otivieja7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HHNMbXtk;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=USRucCfu;
+	arc=none smtp.remote-ip=91.218.175.2
+Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2EF606A335;
-	Mon,  7 Dec 2026 13:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2EF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B2A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B2A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HHNMbXtk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796649272;
-	bh=ip7moL2X7SmIFsi3RP20glN6jCt0XqwcmkPgGs9AiU4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=HHNMbXtkOQGM93CNoLAs7IOqiK3ul8oVlDNHZ8xk0cQ4KUTn89/SHWpPvVB9NBKxG
-	 cBsMwtRFR7hdO/fb5mJ7n/v/XuqN/X5D8lc6LE1QzeabV7g2x7nAVqY85QSVVSMZfw
-	 30/nuNl79/aEQ5boQipCgHkQ3StaK0JpleZElWSDWZ1N3yJCTqxWhw4d1S1247SF0v
-	 RCVKYICVt2A6N+rXvYSDjtx14jFmh+2XvqPIhBXON1QCctTfyOxE90zkRDdI/Rd3XK
-	 cfw9qTxxztxSY2QxP6ytKcrjwezKoIBEGoT3ylwpxi1B9qiPDnpVxTjBKLlzjv/hQS
-	 M8m6wUOC+hqSg==
-Received: from fedora-25.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 03AF817E03F1;
-	Mon, 07 Dec 2026 14:14:30 +0100 (CET)
-Date: Mon, 7 Dec 2026 14:14:23 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- dri-devel@lists.freedesktop.org, dwmw2@infradead.org,
- iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org, kevin.tian@intel.com,
- kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, liviu.dudau@arm.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org,
- oliver.yang@linux.alibaba.com, robh@kernel.org, robin.murphy@arm.com,
- shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
- suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-Subject: Re: [PATCH v4 27/33] drm/panfrost: switch to iova_to_phys_length
-Message-ID: <20261207141423.44f98a0e@fedora-25.home>
-In-Reply-To: <20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
-	<20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-	<20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=USRucCfu
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7OOhWYD31O7zEbjSAhmAjabGEWX839X1W3untSeKS4g=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796649292; v=1; x=1797254092;
+ b=USRucCfuZjIBfRj+M2HJ10LHGflGBdGblktPZp7ekQe/bdWS6cEpYufm+hHE4oZh86n0KQhZ
+ DAroDo5iYnxF4PDNJKzRKsm4Oac5Zifplfm1Q+F6/bqU1NKBdfDvndEIC1a4GbxNdt7GftgC0au
+ fBVXWeF0JKAroymSVNopGrcWo/j3zyip0lnM2cC9xBYctXXqSweKW+Zd7H0sjZ/NJRZmJswL834
+ cKvqqeLfDF8ZwvWDqnStU2QYkuGF89Bi3+qg3uEdlKkZ8E6pPJYpLVtNnsmmLnHX6qduHDg79bo
+ 1b30d+u4NrYjjkFZATYhT2kocpV3k8RvwMThgQ523x7mw==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2d88d62e5d23dce3;
+	Mon, 07 Dec 2026 13:14:52 +0000
+X-Mizu-Trace-ID: 2d88d62e5d23dce3
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 21:14:45 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Bruce Song <xiongwei.song@linux.dev>
+Cc: Boqun Feng <boqun@kernel.org>, alexs@kernel.org, si.yanteng@linux.dev,
+	dzm91@hust.edu.cn, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, paulmck@kernel.org,
+	linux-doc@vger.kernel.org, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese
+ translation
+Message-ID: <axaxRRiGkNrivAEB@wyuan.org>
+References: <20261126132802.6627-1-xiongwei.song@linux.dev>
+ <20261126132802.6627-3-xiongwei.song@linux.dev>
+ <axL7XucP1RB7eOAR@tardis.local>
+ <f604be9c-829c-403c-a6de-53bbbf4a7da4@linux.dev>
+ <axZaronCRlHyYms3@wyuan.org>
+ <b52d9a07-0781-4d8a-a849-2654abd11b5d@linux.dev>
+ <axavUfM1wwneirw5@wyuan.org>
+ <30e8fd1a-e4a7-4b6c-bedb-7dd6104c0a2d@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,48 +76,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <30e8fd1a-e4a7-4b6c-bedb-7dd6104c0a2d@linux.dev>
 
-On Mon,  7 Dec 2026 19:56:45 +0800
-Guanghui Feng <guanghuifeng@linux.alibaba.com> wrote:
-
-> Migrate panfrost_mmu to use ops->iova_to_phys_length(ops, iova, iova,
-> NULL) instead of the deprecated ops->iova_to_phys. Only the translation
-> is needed to check whether a heap BO still has a page mapped, so pass
-> NULL as mapped_length to skip the length accumulation.
+On Mon, Dec 07, 2026 at 09:11:08PM +0800, Bruce Song wrote:
 > 
-> The failure indication changed from a zero return to PHYS_ADDR_MAX, the
-> condition is updated accordingly.
 > 
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-
-Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-
-One formatting nit below.
-
-> ---
->  drivers/gpu/drm/panfrost/panfrost_mmu.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> On 12/7/2026 9:06 PM, Weijie Yuan wrote:
+> > On Mon, Dec 07, 2026 at 08:57:56PM +0800, Bruce Song wrote:
+> > 
+> > > > By the way, please remove the following part below while at it, see
+> > > > commit 644fa4ac4115 ("docs/zh_CN: remove Translator field in header
+> > > > template") as per guidance from Jon Corbet.
+> > > 
+> > > Thank you for sharing this. But I can't find the commit number from
+> > > upstream, am I missing somthing?
+> > 
+> > Ah, it's temporarily only in Alex's tree now:
+> > 
+> > https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git/commit/?h=docs-next&id=644fa4ac41156cd9724363974bd96f8040dbdd67
+> > 
+> > We try to make the Chinese-doc related work be based on Alex's tree,
+> > to prevent conflicts. Because we usually pass them to Jon Corbet every
+> > merge window. So there's some delay compared with mainline, but I think
+> > linux-next would include those newly added commits in Alex's tree
+> > regularly.
 > 
-> diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
-> index faa62643caf1..ce159ee3ef75 100644
-> --- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
-> +++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
-> @@ -519,7 +519,9 @@ void panfrost_mmu_unmap(struct panfrost_gem_mapping *mapping)
->  
->  		if (bo->is_heap)
->  			pgcount = 1;
-> -		if (!bo->is_heap || ops->iova_to_phys(ops, iova)) {
-> +		if (!bo->is_heap ||
-> +		    ops->iova_to_phys_length(ops, iova, iova,
-> +					     NULL) != PHYS_ADDR_MAX) {
+> Thank you for the help, Waijie. I will take your suggestion in the next
+> version.
 
-This fits in the 100-char-per-line limit, so let's not wrap it unnecessarily.
-
-		    ops->iova_to_phys_length(ops, iova, iova, NULL) != PHYS_ADDR_MAX) {
-
->  			unmapped_page = ops->unmap_pages(ops, iova, pgsize, pgcount, NULL);
->  			WARN_ON(unmapped_page != pgsize * pgcount);
->  		}
+Appreciated, thanks!
 
