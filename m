@@ -1,45 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669222;
-	b=eMeUxc6cvz0p+5XGyefWbn27texk+vdkfMPzbaQGDY2O9Y1vOZPrd3lpjspKYjTl33zG
-	 aK+c60RIcqbemqPGKuoqYYqJD44W5LJEO2gbg3G/wkboj9w6A6YOIZUmpJxXwoDeBuXXH
-	 AiP3QseNcTJq089P967+yC+8NRnoGLtysWyiSS7dMo8/ELUX9LtvkP43T4WvB4JlB1NUj
-	 4NSwvtjXqfwf1WPnS9JqvI5UUC3sZsUFHVgi2otbHRRp5yzg9156NKFYq16UUYKkh0Tbm
-	 utmN26G1ed4RX3TWcpHHphlWtjNwdTvTfpXFR03AzULc/Qc07zir8uu4ayNWXYxe/yw==
+	t=1796669227;
+	b=BMVREpYhS/asfNQhxjcLHkRJCUx3CyrAeStwTQIVZtPcQyo9TglhgfFZtv/Ztt59EdsO
+	 dteJLKjU93Ppdl8cwCELGRRVS3HMC07buZpIJ0OVLSR5ct6mnG6SmQiekvmne8sD5Tdv1
+	 HAKJW6ma2JmO6YrGl6yZi6NxBArLK841/FdEr5dKvHn3WiW8E+pRfdVXMuHQFRz0j7Jxp
+	 YsUkGUYRfXSNRwFz7TJOZaz0RtV8tu/KILN4g4lvVwKPOp3My65cUcbhORqzEfvNxGwza
+	 zmJKHeU49qtGODbCDW+oCO0Igw+k1UTrlqK9hvp2tbKDJfErfcpI/DXnZnD338L6DXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669222;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=b0YZYxBvnKt+6ylH4H/bIDmS486koD76bcxu53HsZ9Q=;
-	b=Eh3T4Ca/kpjkjrdDy8EgQIt78j0uhcMkpConblMpWN1Ip4ZdC8iNP01PR+7ENtEBs+Ot
-	 dWmHAYymfpvsNWBD14ZR6RQdJi5UCYGnILRQgXV+ZW2c4WAokKijwK/SR4ywh9bqHuzdz
-	 Yp5a/vbZijXPt+6OlEIIp1hhK//vY9/qUV5LrnlpgnHiGnUtj7etLrc1oaZWwLoRKgW88
-	 XXOOkxEShC6OqtUUqZHbj0dfk2bt1jx6EOIK1trvmbbUIDhYKiRvn/2bxc2IQU1s0uI6B
-	 n51a5FbM5rAmJbF4eHcr/jsrHd/Ha0i1/PgBMVbUbtPbSHoBa8qOLePlnL87C359z+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669227;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RghcKpJmT4CYArhxCsDmX1vfsRnCFFDkDU1YRTOhd3o=;
+	b=AYVHeu3o2EvmO9iT070ILWkJB/KzpqH1bXh+cG88e1Z3APt7Hqu3we/g1iw47NrwGqWh
+	 064mRfwLkZ3sH1ccE/NJWgUCmiiS+OvMqLSkBctCqyyybB7Ua3/epcGZPKl3NZpGp/Kqp
+	 pMehNYN9/p8Ut/qtHeCRA8eSzG6R2vJKDFwIeuhA09xWtZLLwRi2WTUkr0eBbjXFunior
+	 Xdoaw7W/nGpUqNyEV9U42pSp+c4gGiIvrBoMsb9/0cIy2MSvPPrnjlNHDBVkor2mrwiB4
+	 D7KG8ma4LJPEhVlWV9XXjNx/hwpDth8HA7ihJOp/mhfZeWT+lGK9fmfsZZZy+97y0ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WQA0xUM7;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ifzj5EcI;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC12606A31D;
-	Mon,  7 Dec 2026 18:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBC12606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11D8606A31D;
+	Mon,  7 Dec 2026 18:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WQA0xUM7
-Received: from smtpclient.apple (unknown [219.143.180.254])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a19c83;
-	Tue, 8 Dec 2026 02:46:56 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ifzj5EcI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796669227; x=1828205227;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=RghcKpJmT4CYArhxCsDmX1vfsRnCFFDkDU1YRTOhd3o=;
+  b=Ifzj5EcI+vNoe1Zo6mrHhSTQbtC8ZoaBaETbycpI3uLarSJjfDOsTMcJ
+   hdcq+ykVqLJTsGNEIWfQd5Z5IvvoIipxm9YoU2JyiiIkWQZu8azX6NyZU
+   OWvj0XiDrJhSXIkL7BT9/ZrOvDZ8U3VGOZdLeztknhu7Rg8J7eq4jpur4
+   vVWmz3C0gqsFGhfzdvLZIINpUYcO0tB5PVu5rKsqTBmnYN1ZBeT7iCTqB
+   Lc//ptdEU/DDCSoAyo1HhzWLFW8Xa2AIWCoZcmYprBYPG4gqhr119JBQ9
+   jLizUbN8oISoYnI1Xj80M0smU4+oxUNW75+zeHvzkOAveiD7plx4pjbHQ
+   A==;
+X-CSE-ConnectionGUID: qXiFQGZGRdmlJBcygIA9Sg==
+X-CSE-MsgGUID: ispn64phRZ6mCRhJyIIsLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5533178"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5533178"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:47:07 -0800
+X-CSE-ConnectionGUID: sy48NEFLS8m6uWhkwr0RHA==
+X-CSE-MsgGUID: FKSwrl8iRs+cL/rFTWpd0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14632592"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.109]) ([10.125.108.109])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:47:06 -0800
+Message-ID: <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
+Date: Mon, 7 Dec 2026 10:47:05 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,203 +72,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] platform: goldfish: pipe: Fix NULL deref in open() during 
- probe
-Message-Id: <15740C8F-368D-47BE-9772-D2423B8903D7@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:46:45 +0800
-Cc: stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-To: Kees Cook <kees+treewide@kernel.org>,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain SoC
+ option
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Daniel Golle <daniel@makrotopia.org>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- =?utf-8?Q?=22Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29=22?= <u.kleine-koenig@baylibre.com>,
- Jin Qian <jinqian@android.com>,
- Yurii Zubrytskyi <zyy@google.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Takashi Sakamoto <o-takashi@sakamocchi.jp>,
- Bjorn Helgaas <bhelgaas@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251d496d103a1kunm77b3dec2125d17
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0hCVhodTh4aTEwfSx4eTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=WQA0xUM7NUR050H/DlQ384ttZh4SN5n/4qONyzJGcmqk1yncH4u964NCqJDsafnLJ/IiwxCtmDAmp+dR7i50qv9y/gwV1smQDllKWp9roNNTPHeklxitkm5x/b0v72QkhdGIW9QB89/pToWIO5NzRdR+GZcfD9Kpm8qOq1KcCHE=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=b0YZYxBvnKt+6ylH4H/bIDmS486koD76bcxu53HsZ9Q=;
-	h=date:mime-version:subject:message-id:from;
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ John Crispin <john@phrozen.org>, Songjun Wu <songjun.wu@linux.intel.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+References: <cover.1796654085.git.daniel@makrotopia.org>
+ <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
+ <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
+ <axb9VfA-W4Z1RhK6@ashevche-desk.local>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <axb9VfA-W4Z1RhK6@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-goldfish_pipe_device_init() requests the IRQ and calls misc_register()
-before it allocates dev->pipes and dev->buffers, so both are still
-NULL when the interrupt handler can run and /dev/goldfish_pipe can
-be opened.
+On 12/7/26 10:39, Andy Shevchenko wrote:
+> Is the 2026 correct year there? I think we also need a double check on that.
+> The chip itself is like few years old already if I'm not mistaken.
 
-If an open() is served while probe is still between misc_register()
-and those allocations, goldfish_pipe_open() finds
-dev->pipes_capacity =3D=3D 0 and dev->pipes =3D=3D NULL.
-get_free_pipe_id_locked() then takes the grow path, where
-kzalloc_objs(*pipes, 0) returns ZERO_SIZE_PTR, and the store
-dev->pipes[id] =3D pipe faults:
-
- BUG: KASAN: null-ptr-deref in goldfish_pipe_open+0x17c/0x3e0
- Write of size 8 at addr 0000000000000010 by task sh/82
-
- Call Trace:
-  <TASK>
-  goldfish_pipe_open+0x17c/0x3e0 [goldfish_pipe]
-  misc_open+0x1a0/0x1f0
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0002 [#1] SMP KASAN NOPTI
-
-Later in the same window, with dev->pipes_capacity already set but
-dev->pipes or dev->buffers still NULL, the same path reads
-dev->pipes[id] and writes dev->buffers->open_command_params through
-NULL. An open() loop racing the probe reached the dev->pipes[id]
-read without any artificial delay.
-
-misc_open() calls ->open() with misc_mtx held, so the task that faults
-dies with the mutex held: afterwards every open() of a misc device
-blocks, and the driver can no longer be unbound.
-
-Allocate dev->pipes and dev->buffers first, then request the IRQ and
-register the misc device. The interrupt handler reads dev->buffers,
-so the allocation has to precede the IRQ request as well. The error
-paths of devm_request_threaded_irq() and misc_register() now free
-both buffers.
-
-Fixes: 726ea1a8ea96 ("goldfish_pipe: An implementation of more parallel =
-pipe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-the platform device supplied by a stub module. The probe was stalled
-for 1 s after misc_register() with a kretprobe, and open() on
-/dev/goldfish_pipe was issued from the second CPU during the stall:
-
-- unmodified driver: the oops above, 10/10 runs; with master's file
-  (its devm_kzalloc_obj() line spelled as in v7.3, see below), built
-  as a module the same way: 2/2
-- with this patch applied: no splat, 3/3 runs; open() after probe and
-  unbind behave as without the patch. The module for this was built
-  from the patched goldfish_pipe.c for the v7.3 kernel, with
-  devm_kzalloc_obj() in goldfish_pipe_probe() spelled as in v7.3.
-
-On master (d14d00a5fea1) the patch was compiled as a module with W=3D1
-(no compiler warnings) and checked with checkpatch --strict; it has
-not been run on a master kernel.
-
-On master 292ac9b693fa (v7.4-rc6) the unmodified driver, built as a
-module from that tree, was run with the same stub platform device and
-the same 1 s stall on a v7.4-rc6 kernel: 6/6 runs hit "BUG: KASAN:
-null-ptr-deref in goldfish_pipe_open+0x191/0x3f0 [goldfish_pipe]",
-with the same write of size 8 at address 0x10, and the allocation
-order in goldfish_pipe_device_init() is unchanged.
-
-The reproducer is available privately on request.
----
- drivers/platform/goldfish/goldfish_pipe.c | 47 +++++++++++++----------
- 1 file changed, 27 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/platform/goldfish/goldfish_pipe.c =
-b/drivers/platform/goldfish/goldfish_pipe.c
-index e30128e771ca..8e15becc95ab 100644
---- a/drivers/platform/goldfish/goldfish_pipe.c
-+++ b/drivers/platform/goldfish/goldfish_pipe.c
-@@ -805,30 +805,17 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
- {
- 	int err;
-=20
--	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
--					goldfish_pipe_interrupt,
--					goldfish_interrupt_task,
--					IRQF_SHARED, "goldfish_pipe", =
-dev);
--	if (err) {
--		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
--		return err;
--	}
--
--	init_miscdevice(&dev->miscdev);
--	err =3D misc_register(&dev->miscdev);
--	if (err) {
--		dev_err(&pdev->dev, "unable to register v2 device\n");
--		return err;
--	}
--
-+	/*
-+	 * goldfish_pipe_open() and goldfish_pipe_interrupt() use these =
-as soon
-+	 * as the IRQ is requested and /dev/goldfish_pipe exists, so set =
-them
-+	 * up before both.
-+	 */
- 	dev->pdev_dev =3D &pdev->dev;
- 	dev->first_signalled_pipe =3D NULL;
- 	dev->pipes_capacity =3D INITIAL_PIPES_CAPACITY;
- 	dev->pipes =3D kzalloc_objs(*dev->pipes, dev->pipes_capacity);
--	if (!dev->pipes) {
--		misc_deregister(&dev->miscdev);
-+	if (!dev->pipes)
- 		return -ENOMEM;
--	}
-=20
- 	/*
- 	 * We're going to pass two buffers, open_command_params and
-@@ -840,10 +827,25 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
- 	dev->buffers =3D kmalloc_obj(*dev->buffers);
- 	if (!dev->buffers) {
- 		kfree(dev->pipes);
--		misc_deregister(&dev->miscdev);
- 		return -ENOMEM;
- 	}
-=20
-+	err =3D devm_request_threaded_irq(&pdev->dev, dev->irq,
-+					goldfish_pipe_interrupt,
-+					goldfish_interrupt_task,
-+					IRQF_SHARED, "goldfish_pipe", =
-dev);
-+	if (err) {
-+		dev_err(&pdev->dev, "unable to allocate IRQ for v2\n");
-+		goto err_free_buffers;
-+	}
-+
-+	init_miscdevice(&dev->miscdev);
-+	err =3D misc_register(&dev->miscdev);
-+	if (err) {
-+		dev_err(&pdev->dev, "unable to register v2 device\n");
-+		goto err_free_buffers;
-+	}
-+
- 	/* Send the buffer addresses to the host */
- 	write_pa_addr(&dev->buffers->signalled_pipe_buffers,
- 		      dev->base + PIPE_REG_SIGNAL_BUFFER,
-@@ -858,6 +860,11 @@ static int goldfish_pipe_device_init(struct =
-platform_device *pdev,
-=20
- 	platform_set_drvdata(pdev, dev);
- 	return 0;
-+
-+err_free_buffers:
-+	kfree(dev->buffers);
-+	kfree(dev->pipes);
-+	return err;
- }
-=20
- static void goldfish_pipe_device_deinit(struct platform_device *pdev,
---=20
-2.43.0
-
+2026 is just an example from me who knows nothing about this hardware.
+I'm assuming the experts will fill in actual, real dates.
