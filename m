@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636610;
-	b=N2nheeJe259ouPT6Y7hSIgWVHBaOTTjk7xkbvxwm9lA2SE2lna6MWwGqM+oaLodROePj
-	 2rzlKKBxJd5obpOG/HDeyfsspk5JDn54a6wfQ5OxyHRFvao1QNm15qPTj64VrrXQlmUbl
-	 MkE5RhITcIV7ip9tjzM82WiHAOpJdP1aLcXpyshcq5E2y8HdKF3ulLBV3fhCjlBBUjTC+
-	 tJ/KEWAyRE8eI3cv24NjHOw6nUfETBqxiRN512u1dtyiNBuiQLEej3XIWKOOw/1lurE0d
-	 MXxPs/C4fvs8IN2/x+954V/+OmKkFGH1gsPoDoc8avigKTcwsYQ/Yp8Pbc+uoyJlkmQ==
+	t=1796636618;
+	b=I4DaTqifxBlDgenaDqRV1rzRfFixOuX+lbFByDmmGKMzBiz4PwUyR/VFI9dskEzpXiwf
+	 mn/FjA6fKaGmug7/U3aaHdNnbqw1QzV23fnOqH6ZRPy4n4K5srzz73sFhCCIE3aONP2oY
+	 fTKean3J+rz1HwV/QqJSRjuLpgVY1PKetkjTk+k7Np1mE/SsY9JAVYpcjzZFEZiUk7Q6q
+	 96tl9tLsytFlN4ulad5Q4L2UEQYlR1LIxhmY77sGXD/WBa8/mZN+UUeLLb/X5ZQSMcXPK
+	 e+QM2cZKNt004cyOZLoh+kK55YvTtvUB6oUdSV2QT5zgu8P+9zP55PLWf2YnFapCEEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636610;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tkZxm/01FKZQ6sy3BVb2TH2fCaBlOz23ae+I7b76cug=;
-	b=WyMIwA1ovyaU6wqK49avmMzKhrlR2gK6n18WjVAGla0eIxaCKGDHXzy8hsSx7hSEv1qT
-	 iRD5ZWT2qB1rM9QhH04TniSemAGkArI4KBvlHAawV/8BhcoLQPKrHKSSRkP4HzdGeAbR7
-	 6RgHi2inCHX7PsloYOFRFRqRPxQji3s4F+J/SUd1ytq8YAhFz26bsPk1RWjg+BuIppEo7
-	 /OCRg7/YVmcYn9d4rB+U+VbM6mpoXelUUmwQgWHQzFN+jVUQzdrsZqKsIc5mWcHDVz0ZD
-	 wUaeOrSW5t6E8vjRovi4U2l3OFWrfgPs225OSua4bkfXo49xv7u3N/lixCf+CAI8d9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636618;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ZscaLgEKj6vNqV7zBNsvXjlSUuerVrZ1HooA/55p+lg=;
+	b=ofMrmOnzb9x1l1GggZNWvo1zKQKAX2ypEfrp8vTF2bxHUwfbsq11Ml/IoU8xdul43pIP
+	 LXLtfwK5+Gj4stJEKUriUImGVnzxKeEh8e828xwYuQQSjGrq4VeDTOhLlkt8qPZjtbv6N
+	 dXUPm6CmmFt3W4gCjTSl6uZRpi0V9axge6n4vDUHgkfwvN8hJdsjwJeW8urCsxGsYxYY2
+	 CcVBk2/VhSB+0gJivmRn81ybM4xHF86WsoBEz4bEUF6W17FdadWrPCVIsnz9qhwO3A2Zj
+	 zr0sNakKP/Sq7ciC1DRvOEjzKBimZLMnWZa/46N5dK9vUrcnw2i6oczK9FUs/krc0Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FEFTvNld;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOv432xR;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15D1606A31D;
-	Mon,  7 Dec 2026 09:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6CF606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FEFTvNld
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796636610; x=1828172610;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tkZxm/01FKZQ6sy3BVb2TH2fCaBlOz23ae+I7b76cug=;
-  b=FEFTvNldf1KzjOm1RR/rQBBP3Mt+7a3OwWVTzL3txSzcogIcxv/CYA47
-   JgvmVvOKoUaGLPxhBJRLdikZG12vj51IF4gTh3nd0kkVLLpfvuav9clgz
-   J1GDiiSv6NRGZaH86gF2csaj2v57GNxwKfThqfnAgHrNG5Cukt9Xa6yXG
-   xVPoeFuQRXERQJz821kIbz4KhrzPHEpo/7R/VbaCHHJvpAUv4RaCGpXUr
-   0WcOT8KbPIPpejHZAAZ59NW9hG27B35JiRz7YUWdyfgW/h/AxVh9PLF2Q
-   xr5vu43BZ2Q+l9Bvn+lfldXOYhdxJrHBeOw+1KKD+0GkE4DwGEAja4yn/
-   Q==;
-X-CSE-ConnectionGUID: /O9LmWv5Tj2K+GJFsXoOgQ==
-X-CSE-MsgGUID: 32Sdb4YpTJC6YIG9csF8tQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5560247"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5560247"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:43:23 -0800
-X-CSE-ConnectionGUID: UihVR9efSS+Qcvuwd8yeIA==
-X-CSE-MsgGUID: QPX93K8USv6mA/pPcHkDEg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14872366"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:43:20 -0800
-Date: Mon, 7 Dec 2026 11:43:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>
-Cc: Janani Sunil <janani.sunil@analog.com>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
- fractional part
-Message-ID: <axZ_tQ6rH7UtdRm8@ashevche-desk.local>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
- <axGjK6SiqLf3lzKd@ashevche-desk.local>
- <20261206201358.57b7a7c2@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOv432xR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 592481A19BB;
+	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 26BCD602E2;
+	Mon,  7 Dec 2026 09:43:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7EFEA11EA0DEF;
+	Mon, 07 Dec 2026 10:43:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796636614; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=ZscaLgEKj6vNqV7zBNsvXjlSUuerVrZ1HooA/55p+lg=;
+	b=JOv432xRHc9OCwZm3usxXTa60oNuGqqv7naL2MEx1VB+bEOfwRvN0sE3/GZoPwYep3Wr/J
+	MWNnTvcFzfdtDr+qef8jzfBi6SWTi4iwpIM/RRoRochTbUR43Dnifp+WRAusejIZ6eVZpy
+	s7tHd/L+/dASbgDpgBSmQ1z2FpcVRjTvDWqDVP3d8o31F+n+aC48w2Ge6hkJ+pa3XsTO2n
+	6JXF1yl+DjrJ2jBY4XgYLtkmQctJaiHyidWIywZmjkV2PQGATiEVCH3QyR39dcpHwlwbn6
+	+rDkSZfcqVL5Mia6YYAzZALY4qj6sDN2NhehCOPOZuPDfzGO9lbQe6GPmIz8Tg==
+Message-ID: <b54314af-b76a-4793-8fa5-5e8589a62cae@bootlin.com>
+Date: Mon, 7 Dec 2026 10:43:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,70 +62,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206201358.57b7a7c2@jic23-hlaptop>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH] arm64: dts: st: fix ethernet2 PHY reset deassert delay on
+ stm32mp257f-ev1
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Christophe Roullier <christophe.roullier@foss.st.com>,
+ Marek Vasut <marex@denx.de>, Andrew Lunn <andrew@lunn.ch>
+Cc: thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261206085434.77855-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Dec 06, 2026 at 08:13:58PM +0000, Jonathan Cameron wrote:
-> On Thu, 3 Dec 2026 19:13:15 +0200
-> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > On Thu, Dec 03, 2026 at 04:19:47PM +0100, Janani Sunil wrote:
 
-...
 
-> > >  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
-> > >  				   &tmp1);
-> > > -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
-> > > +		tmp1 = div_u64((u64)tmp1 * MICRO,
-> > > +			       32 * ad4170_sinc3_filt_fs_tbl[i]);  
-> > 
-> > A single line is okay in this case.
-> > 
-> > 		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+On 12/6/26 09:54, Maxime Chevallier wrote:
+> The 2 network interfaces on the stm32mp257f EV1 devkit have the same
+> characteristics. It's the same kind of MAC, and the same Realtek
+> RTL8211F PHY is used.
 > 
-> Sashiko calls out some issues with the patch description.
+> However ethernet1's PHY has a reset deassert delay of 80ms, whereas the
+> one on ethernet2 has only 300 microseconds, which is way too short.
+> The PHY needs more time to come out of reset.
 > 
-> I also wonder if we can tweak mult_frac() to deal with 64 bit division?
-> Would be some fun __builtin_choose_expr stuff.
+> This causes some bad register values to be read at PHY bringup,
+> especially the PHY capabilities appear corrupted.
 > 
-> Not sure we need all the options, but some lazy LLM usage later
-> (this was more or less what I was thinking it might look like!)
+> ethernet2's PHY reports 1000BaseX support, and no EEE available, whereas
+> it can do EEE but can't do fiber.
 > 
-> /* n / d, using math64 helpers only when operands are wider than a long. */
-> #define __div_auto(n, d)						\
-> 	__builtin_choose_expr(						\
-> 		sizeof(n) <= sizeof(long) && sizeof(d) <= sizeof(long),	\
-> 		(n) / (d),						\
-> 	__builtin_choose_expr(is_signed_type(typeof(n)),		\
-> 		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
-> 			div_s64((n), (d)),				\
-> 			div64_s64((n), (d))),				\
-> 		__builtin_choose_expr(sizeof(d) <= sizeof(u32),		\
-> 			div_u64((n), (d)),				\
-> 			div64_u64((n), (d)))))
+> Bump the deassert delay to 80ms, like on ethernet1.
 > 
-> /*
->  * mult_frac(x, n, d) - compute x * n / d without overflowing x * n,
->  * safe for 64-bit operands (including a u64 divisor) on 32-bit arches.
->  * Requires (d - 1) * n to fit in the type of x * n.
->  */
-> #define mult_frac(x, n, d)						\
-> ({									\
-> 	typeof(x) __mf_x = (x);						\
-> 	typeof(n) __mf_n = (n);						\
-> 	typeof(d) __mf_d = (d);						\
-> 									\
-> 	typeof(__mf_x) __mf_q = __div_auto(__mf_x, __mf_d);		\
-> 	typeof(__mf_x) __mf_r = __mf_x - __mf_q * __mf_d;		\
-> 	__mf_q * __mf_n + __div_auto(__mf_r * __mf_n, __mf_d);		\
-> })
+> The value comes purely from the ethernet1 configuration, not from
+> datasheets. Looking at other DT files for boards with a similar PHY,
+> it's always in the order of 50 to 100ms, so this sounds about right and
+> is enough to get reliable readings from the PHY after reset.
+> 
+> This has been found while trying to test EEE on stm32mp2 while
+> implementing kselftests for this feature.
 
-We need David to take a look...
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
 
+Thank you!
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
