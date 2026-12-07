@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643981;
-	b=kiK7AGbfajcfqdzRSNjJ4qAZmvWKoJUS4hHMDMv+NLyZeZwLBsQtGqk8eyewdUVyLLNl
-	 uuZ71uJTHEwS4TdXtD1DfCOcxFoi1+uD25MJohMOmk7ybga5UYbF+1k2Z4C+Bbwf8fJma
-	 3UOIzYs0SLaxrW5MOAig5KjDzzBYyk4f2F0kYyyhB5BdPFB/bfLY9K4JnqULbcetJ1nZY
-	 ET3hxD4ywX+Kmnh6C/1j2ahwbOUzw/bhIwDiVNtiZYcbbVVxbDkm8Sqd0m7PSCYVI9Red
-	 9g5q0au3KgVfPLoLswJDEv8xGiEDK5vFMbS7Hb4uq32y//2d2S62iZrQB85IM9qfN2Q==
+	t=1796643983;
+	b=0jLpPEGzxnWlqCr8KCvcpYQLtloeVAPKsm5ewnt9L6g+kTVgWN/nWMfA/2EG2NvIzAc9
+	 5ZtKr22HJrF9jZIsCfXBU2SPOXsWH0evc0Z4b0nAwt7KEC9U1eHHukp/59P/HzoD/c0Mp
+	 Ix2L3EzVnwRTdhrvhoSSFJSZoIy/KKxzs0fRmKMiX1aqEiMDaRolb3jLEgIT08h8Uv473
+	 E8jZpbn/P6+bSbQaaEUkgWCXjvVYgSHtHA/qbjT8jgDDQTTHjvPG06crBrXKCB8smkPUQ
+	 UPQMvol+w45BWuU/Al42pIZzsmAuiXyWl0IdMFHlmfKX0AH49520n0w3pz8zG8JOCXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643983;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=0oxeTmA/q9raHtgBR1MXPj99Ed3mnDKzI7eeVlzakHM=;
-	b=r5uThsRDe3GBSvq2Nw/lhrr5koef6umSdVKNWFcW3GbHgevPqfyokZnjHKra6YmiZ1hA
-	 DOiiccUjyOYZkINtofWS/9aTbYj1QU8hIpbNm0aI7gWFxtkH7jtQtk0toXnHve7IJK99V
-	 Zqvm4p6S+yygqGHB+mEIw8Nh19V4hICY1AqswS6JGMQmBanD7RIqttB59PUhtPAulEQP7
-	 hyoB3uJbPBxDJ0XreN8dZl0TxR5fOwL6aHQvyXNBLhoUz69Nt8FqzI5EOhFq7cD84KFXy
-	 YdrKSBmY7HB74Y1eMT9fSIcTscXulv8E3lSvM/G0LcH7a1w/VBIHRocdfYRd+7aicfA==
+	bh=7oHELXJvZvSuzOT3b5AwaEMgeG4+9DeKtAlNhZxZwSw=;
+	b=RUqDrDc0UWHUAMStvfbGMDYfG0XtN8C3OjLfa00KET6MMAc9SOwidgN0zucueBkVs7Pz
+	 eOUYpTR+FzOfiKJh37LsLumn3SOpekf07TrVhlQL2rPe/VKXZvUvNicuVfeUxwWZSHGEa
+	 YNpE3MqgVo7HbkwAkBmqRbtm4KeYgxTt8k4iJ8yfZcc1NHFZqsCPvR/CNKW6mWI5ZlG0H
+	 zNbwqY91vwq7NJIy2F8jIuCgYu3pxO/uaDaNfd2EseLoZRqNBh4LcTivycY48FcDaKdUP
+	 BYD34C/TJhV9QMQgqg8prHSJoyKlaiMA3J4OJPDLE3CFazfOs3KAb7CqsoBWEDm7HZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CzpFTjjN;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HLRY4DGR;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C4EA606A32F;
-	Mon,  7 Dec 2026 11:46:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4EA606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B431606A338;
+	Mon,  7 Dec 2026 11:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B431606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CzpFTjjN
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HLRY4DGR
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 266271477;
-	Mon,  7 Dec 2026 03:46:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0B17A1575;
+	Mon,  7 Dec 2026 03:46:20 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 52EE43F632;
-	Mon,  7 Dec 2026 03:46:19 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3C6143F632;
+	Mon,  7 Dec 2026 03:46:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796643980; bh=SXtzSPvGebMYdvPCSNaRBHQENTAzwT5IBiiaClIt1DU=;
+	t=1796643982; bh=3oX/aYdPLAb7leKEhm7OABZbOLuK+blviRaouLtPIJg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=CzpFTjjNR9uMjHmyrjxNvU5GdW6LZn/9mfYIJWnL/P2i+iBesovTVEsGYuO2Uguia
-	 M9/i3+bDOFYfIOz2YURqwprAJOj7p69+X38U8noZZ21nmdd1bjLktngUKANujJ+eNd
-	 z2mUVJEkTUNu3PftxjtPfKSOvP09TQ9c76altn68=
+	b=HLRY4DGR5Cz+UizbWWbIgjy+/hmTYV8SoiAI/Ryo2whkWdkiXIBK2VlxUATdAQxrU
+	 lU9GX0JW41y2ANuU/BTZfaYrGV9bSIsXauCg6aTATqqQ8uXUfkPHhFRzqX+Mxi4cyJ
+	 vmwCwIC618PtdMshdkh3s4VTKb2l8L0SLIdYV2TQ=
 From: Leo Yan <leo.yan@arm.com>
-Date: Mon, 07 Dec 2026 11:46:10 +0000
-Subject: [PATCH v3 1/8] libperf: Check for overflow when allocating
- xyarrays
+Date: Mon, 07 Dec 2026 11:46:11 +0000
+Subject: [PATCH v3 2/8] perf stat: Release aggregation maps on report exit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-perf_fix_large_threads-v3-1-7d7f40389d0d@arm.com>
+Message-Id: <20261207-perf_fix_large_threads-v3-2-7d7f40389d0d@arm.com>
 References: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
 In-Reply-To: <20261207-perf_fix_large_threads-v3-0-7d7f40389d0d@arm.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
@@ -69,59 +68,46 @@ To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=1494;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796643977; l=1171;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=SXtzSPvGebMYdvPCSNaRBHQENTAzwT5IBiiaClIt1DU=;
- b=Lw194c2laLsqbeEuN0+LX/lkil5akIYMf3sr1Is3RoRZovutO+z2sCbqzYTVPt3cUNTUAqzYl
- 369yO42HfI6DQmf743jNV6i3r3kLcc8bIUjP2YVCsx8S96o+rWNif6q
+ bh=3oX/aYdPLAb7leKEhm7OABZbOLuK+blviRaouLtPIJg=;
+ b=1AT27qSVxZPqjfCwOy/XsujpDQkY+tlvKStGztyRXDErVpLh3K3DI+cSYqKJjB2kfF/dXLlQG
+ rjdzjpX42RZDZM9FaGEdivIQHp97AxayCZNXUozwibomHp1hLGykIJn
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-Reject negative dimensions and zero-sized entries. Check the row size,
-the full payload size and the addition of the header before allocating.
+Report mode bypasses the aggregation cleanup in cmd_stat(). An event
+processing error also returns from __cmd_report() before session
+deletion.
 
-Use size_t to compute entry counts that exceed INT_MAX.
+Run perf_stat__exit_aggr_mode() and perf_session__delete() on both
+success and error, and return the event processing status.
 
+Fixes: 68d702f7a120 ("perf stat report: Add support to initialize aggr_map from file")
+Link: https://sashiko.dev/#/bug/linux-b77574e3-cc57-4338-8810-73a0cfa6fff7
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- tools/lib/perf/xyarray.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ tools/perf/builtin-stat.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/tools/lib/perf/xyarray.c b/tools/lib/perf/xyarray.c
-index dcd901d154bb68bbe5d2cb8c64f9d55860709ca2..507e44054f4c3b1db428b25c6267fe93396c06d9 100644
---- a/tools/lib/perf/xyarray.c
-+++ b/tools/lib/perf/xyarray.c
-@@ -1,18 +1,27 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <internal/xyarray.h>
-+#include <linux/overflow.h>
- #include <linux/zalloc.h>
- #include <stdlib.h>
- #include <string.h>
+diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
+index 2647878b8711427e33d21bdf66c37ffa854e2b9d..1d440d66cc3eb76c3a461445042fed3d65d8d570 100644
+--- a/tools/perf/builtin-stat.c
++++ b/tools/perf/builtin-stat.c
+@@ -2418,11 +2418,10 @@ static int __cmd_report(int argc, const char **argv)
+ 	evsel_list         = session->evlist;
  
- struct xyarray *xyarray__new(int xlen, int ylen, size_t entry_size)
- {
--	size_t row_size = ylen * entry_size;
--	struct xyarray *xy = zalloc(sizeof(*xy) + xlen * row_size);
-+	size_t row_size, size;
-+	struct xyarray *xy;
+ 	ret = perf_session__process_events(session);
+-	if (ret)
+-		return ret;
  
-+	if (xlen < 0 || ylen < 0 || !entry_size)
-+		return NULL;
-+
-+	if (check_mul_overflow((size_t)ylen, entry_size, &row_size) ||
-+	    check_add_overflow(sizeof(*xy), array_size(xlen, row_size), &size))
-+		return NULL;
-+
-+	xy = zalloc(size);
- 	if (xy != NULL) {
- 		xy->entry_size = entry_size;
- 		xy->row_size   = row_size;
--		xy->entries    = xlen * ylen;
-+		xy->entries    = (size_t)xlen * (size_t)ylen;
- 		xy->max_x      = xlen;
- 		xy->max_y      = ylen;
- 	}
++	perf_stat__exit_aggr_mode();
+ 	perf_session__delete(session);
+-	return 0;
++	return ret;
+ }
+ 
+ static void setup_system_wide(int forks)
 
 -- 
 2.34.1
