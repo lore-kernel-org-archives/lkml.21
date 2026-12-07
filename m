@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629613;
-	b=SPoCNEXqzIl6KVyCVpAKCVA+bQLr/cjB1hdS2vwvJvpbwza3+LfkO5PmQd0QGHpVdEd9
-	 Dfd0a69+ss3kxfTTTGAxhV+0Bynv2p9LA59fWaZOOtfmCg17B5GootH+lR2kS/EaQvJf5
-	 AKCqaZMneUQxNbgMSSUzE6wErqLUu+MpOb4jiluKM/8/l17Q+RDW9nezXYr89gz2ofa3Y
-	 /dvOgrCOCw8z+Qz2ugfX1c4LO6HobNJ/Be6eNBdLzbW5zrYumV2oMwHClwKTk3z+zDdWu
-	 2Zrx0qliJtq1ZQESMNnhJDbqodwjgdLZ0n6ms7TPvPPxroD4BCNQIK+piZ/RPlmUd6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629613;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
-	b=NVtOBzIP5p103qDuc+7HWnHc0SHtU2KI75eZIRbGFugRQOM6vJVFHhys/qtwTKDJv7T5
-	 JcTlCvcYtFhvr+5PVNi90t1a5QPl5cWZW50sRzCZixcVmaeKLXzv/pnGDggXdNd8iTso5
-	 +IORQLWCM4LCfWW/fuFZtcFrEsjIB3SnLJSwNFWX/gw+YiNhTI+ozXvC8tmEqKTMrgI2J
-	 DOP2t7s26t1T47VIJ+CsC90A3VcgKy+lnEsXAE+vIPGDxTVPYJWIJzh6pY9GysediAgDq
-	 JQJKCt2ejj5eGTqyNd8FD/qOcF48g4n4AjhK8InqjNk2tP5lntkmbU+VtREJBDZAdmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndv6AULb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D601606A32F;
-	Mon,  7 Dec 2026 07:46:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndv6AULb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796629613;
-	b=dd8nb8InoO9IlHc9QO2zzfavodXmNmEPRqwUd1IK3nCRtx9ddDvnEqGpMtLQWa+DyxOH
-	 UsafRY9EyGBjL6A/9Ww8SNS77qMDP50SEg4bum4kcvMs+uaCbIj5HrxPCKH40osF5zEkQ
-	 jgPSWXQCv2Ytdfw6FQI8C0RXcm/U0HbMRW2l1vDNuz+qYd5eqivx4WzdA7YZ9LpmZkOSI
-	 NBiuhKIhZZlhdS07QN0lO+ti1y8sZsMO7EfzZYbV9SWtQn9v8IukHlCatdR/CsWG0EBOz
-	 tcFBIZB2BPZHhA5IeKt/FfO8lrr+4MU1Gthij/wsJohL+to2NfgZ0IS9racm1IY5Now==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796629613;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
-	b=JhF8QIZRk1LF5QHQ7xhrjzAfTkDEYVdZgYKOuz/bnfAI9rf7OkUJgqaHCauVXUjFYXIT
-	 x1D/U4L9QBGQs6q8dAZTB6hlj4n8dqVgBE5dQhclSUxDTk1+87MPQh4XwDn5kuqcLSdoK
-	 o9PrKGIt14GX1bTYs0uY4tAx6Kh6Rn8Y2HYqpZ011NCHD11FaFFN/VfFIn9NV2P/F3/pK
-	 KGOWdEVP2vroVXK75070a6wEZ1uTDmpg6BjtX427kyXfn+GfcgVWOIl0anoubW0gUetXo
-	 kp6wx/Sj35yUjUGO75BrNPesppmF3udhtqI4flXXsB7BsQdsy8jaz1GPD0aRQfhHxog==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796629764;
+	b=n1jxj3nMxzPY4NfJ9D/eLarp2ur/sDLZV1W5GUrTHUxafNS3ICXtGFQxmsKrzr02y8N8
+	 ZTK9Cg9RbFiCQNvalHdGEtM1V+paiEIMVGMHE1JOn1j6InYv31/Ue4Kdu5QPQEsja1fyp
+	 CMe7O4Ey62lUU72PoAxygVA3ajdh0cJ+JYI/QxQo4LCl/ye0+IitN6+mzKrJWDuAB0SRF
+	 nTVJnlImvzun6J/3MbiMYFAQIIpU8fqVKMBaGZWNUFDDyrQnfEdOmBgX3swcFLgh/3M1D
+	 miv6g1eo+lYC/FwlY1PxPLGTcT2ZZQdlUQijMaaZ32fpKE0w5f6yu4DhtptaYA7rFeA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=laPwZLXNorjwAa5Oj7T3IDFWinNjN36qeCGtrh4Hu5U=;
+	b=n4mLiX/mdxDaSpS2LdcK5qQLj5HAusdJp62iJj+LmgWDMA5c5IBLmmetF5oZHdRFJ6xr
+	 Jk6LTDEvlIe3m6aaH8IJD/Eg82220mdsmLUk2luAgT7liET/02mktUrxmID1/yeICdAnF
+	 6xcmXuIxizP2vCkOd10GOQKyw8fbXJTnzm99rvXOd+Zp9JCBbiPJAkrJsUVgwDsA4E7tj
+	 /y7n9BaqdqfzbBiPEAuI3c734E1BXlimTtPJyGRrDBwYggZik/VcNRTmM6MnmRXX8QVy4
+	 IpKD+E82X1LJ9hDdWuVqwl7yDr0UJ0P3sdLHt0a1gcHOpjJck7VesNn9Us2MG0dgcVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ccdUzZ8Q;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 308C41F00936;
-	Mon,  7 Dec 2026 07:46:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629613;
-	bh=iInetpVZ0cB1WObInC/rWK+qFYePYVOY0K13O6TnzQA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Ndv6AULbbZw6XV6adIwAEISpPNZyLNzF/dblL+fEgO59NdfviD1jRhMhoIJEg1tQD
-	 c48d5wgZr0eTK4J+V7woZgN6t08mcM9gzO4b0ZTAr90VMnDbpyAFVDmOGD0T6IyJ2P
-	 aAmbuK/CXaWI26VWg4+jbwHlQ6trHYup2Prd6/lBUOrQZbndHtJd94lmYVfacsQWKe
-	 Wb35bL/0fjs+pLR9pK0OS4vZu3T7wCvw/67XY5SiAWRtLhaoyttA2kQaDE3gQN2rof
-	 WMMSzH20URtlv7iIp4hKD9XiQGovJIDnlnmTvp+bj3thvrbrlQvV0jartEObsUdTt+
-	 2pJsB0Rnt/MwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FD3E50B6E;
-	Mon,  7 Dec 2026 07:46:51 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Subject: [PATCH v5 0/3] media: i2c: ov7251: software reset settle,
- autosuspend, and non-continuous clock
-Date: Mon, 07 Dec 2026 08:46:49 +0100
-Message-Id: <20261207-ov7251-strobe-ncont-v5-0-74e17dbc55d9@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A73606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A73606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ccdUzZ8Q
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1416624a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 23:49:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796629763; x=1797234563; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=laPwZLXNorjwAa5Oj7T3IDFWinNjN36qeCGtrh4Hu5U=;
+        b=ccdUzZ8QpZM0GT2EwYElBqYvoxVrnkhM8erLUMXAvswnyZv6PjK5i6OWFVfpvI4FXZ
+         HUgzb7uejuNpNXW3NwyjuOO35V1En++CMWPPwD5btYdYZ1QPq1+uGawRJJ7rVbFJ8jQU
+         XRzZAn45bjlQacEb2VP75SJ6DpIJ21pnx1Xr0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796629763; x=1797234563;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=laPwZLXNorjwAa5Oj7T3IDFWinNjN36qeCGtrh4Hu5U=;
+        b=yqLYn/37kKq+3OzdmMZ83TwRiY7mHiFqHV6km5Xq/MORJhVintQ/RnU616ZOOZZ7HY
+         m74qkeYDed1vI/O0g/JJ0sicGU7gnTRJVdi6hgwA5qzTphdQ2K7MHy7kMIpX/ff2400+
+         E2/Ua+Cdwrzkv3VLEATdxEVXoTsfIgkkbMuR1nGrdaP+k8zZ3y6l/ICRYIuoIsxsZ+BI
+         SsFXrec6f8LCCLUUzicG2mXJelA4NVmjyWCMQEoL5t/hFCsCVcpkhwwpoA0iLPa8vOm6
+         2MwJTMf4ZRo7M+yIh1m1ciKKQVz1vnU3PnrM4p6DthMNNSYzmFHlOl0jmCLpxoSgQujF
+         VDcg==
+X-Forwarded-Encrypted: i=1; AL+hErGZpVywX82N3pn9qCj/fFfCF2JiE1QviYPp1hJ0ZDngNwkOXaZ8RGQY2i8FPZFypqWyDE7aGRBguWLID+U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHDiGWE0SkAAsc7ce2GkPHD6juR7xAphL1oT+dEma8eSKtPdzj
+	Pe1jXdbTcT87JRYRJppC3YfU6O4RLymTlaPrRMUbFQ7x5TkW4Xgb5FPWAZ8TG/RcKQ==
+X-Gm-Gg: AZFdTZef8r7IxsVmVfkItXj6qFyKpEEcw/0L5kll6e4mbwvZfgoTSu354+Ou63bmOcJ
+	LQtinmiXDHD3ZL8BwxI3/v7rYMHFCBFLfKMyLCFPGl+Vi9YVnEjznn7Vk78mThhEQ6c6q7QME8q
+	+GxAnE540I51GcX/CIeG2ZVy70U/+vSNDFsP56wUk5GTUdnkibJZhwMMo4QQ5Iaefg5rQQx0rk2
+	7674kmgFkhUeuSDvG1L3pneqC7rA2xEVMR7uiyMFw0DY8sZLPhHGMim5Xd3YjjmaTwTn70p0+f0
+	8/Wm2345kdne5nP4Xac5Pjgxny7SqzNoHLEVoFPjBbAdkD6WkcsQy4rxldzSnpbD91tqRi/6FM7
+	/lShM7A26mmDy53SXmtClMLkXLsMD/oCZgUSDhN5n+DgH6B7rZeWzzhKXkYL3Tj1g/wKKlqDT3e
+	xzqwgilLCpdlOJsQbyNEUQIiXnsLCN/gnK0V6IdXvqnZVmKQsXiO4lEUnaMY74JSCYEYq4ANtPT
+	dNSjhEKNBiQB7L2/FeXVaivq5cjLJV0i+rpzlS/jZZKi1SIlZsIRoUcUhpPUjXR4TZyb8jhUZ7V
+	JUPnfccdmRjVGhcoT1F6uSNgBlNdj6v7LnOiG/DQxio0z4SXpTHhKYC3AsQcLuGbQwAKdQc0Pkj
+	GURY=
+X-Received: by 2002:a17:90b:278c:b0:3a4:ad5c:d48a with SMTP id 98e67ed59e1d1-3b5e06a6c00mr7821989a91.67.1796629763206;
+        Sun, 06 Dec 2026 23:49:23 -0800 (PST)
+Received: from localhost (158.137.197.35.bc.googleusercontent.com. [35.197.137.158])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5c7d78d88sm21634068a91.13.2026.12.06.23.49.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 23:49:22 -0800 (PST)
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+To: Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>
+Cc: chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	shivakumarmar@google.com,
+	shivakumarmar@chromium.org
+Subject: [PATCH v2] platform/chrome: cros_ec_typec: Re-register cable on late SOP' discovery
+Date: Mon,  7 Dec 2026 07:49:15 +0000
+Message-ID: <20261207074915.918809-1-shivakumarmar@chromium.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261204093848.3212079-1-shivakumarmar@chromium.org>
+References: <20261204093848.3212079-1-shivakumarmar@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,106 +103,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33OTU7DMBAF4KtUXmNkj3/pinsgFvFk0hrRGNnBA
- lW5O3ZZEFURyye9+d5cWaEcqbDj4coy1VhimlswDweG52E+EY9jywwEWCnB8VQdGMnLklMgPmO
- aFy69By2DMSoQa5cfmab4dVNfXn9z+QxvhEuneuMcy5Ly9222yt77f6FKLjjSNHi0KECE59Nli
- O+PmC6sL1TYGn7fgGY8afAhBKu0o3tDbQwl9g3V/0An7DgKctLeG/rPAGH3Dd2MSRsLqHAywWy
- NdV1/AGFLgzSUAQAA
-X-Change-ID: 20261127-ov7251-strobe-ncont-188241b553be
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Jacopo Mondi <jacopo@jmondi.org>, Todor Tomov <todor.too@gmail.com>, 
- Daniel Scally <djrscally@gmail.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Antoine Pichot <antoine.pichot@gmail.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629610; l=3267;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=HBy59svexxcr8EZM1O/KjG66LOypuNV68rxxCiH2nUQ=;
- b=QYVstTT4EuhugKZ8vEW5En9CKlGuleBg1usbsfdgfek/ZvhLfCcGkBV6w2Ko4smEZVGO458RU
- i5mv8ZvzKK2CigK4c+CmC8JYkYHpERRHgzXqHZFMIrTnLUAANDGdEUQ
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 8bit
 
-This series adds three small fixes and Qualcomm SC8180X enablement
-changes for the OmniVision OV7251 sensor driver, rebased on top of
-Antoine Pichot's v3 OV7251 series [1]:
+When the EC negotiates with docks that trigger repeated VCONN swaps
+(such as in DRP Try.SRC mode), SOP' cable discovery can be delayed.
+Currently, cros_ec_typec registers the cable sysfs object early with
+blank (0x0) identity VDOs and marks sop_prime_disc_done = true.
+Subsequent SOP' discovery notifications are then ignored, leaving the
+cable identity VDOs blank and core cable descriptor properties (active,
+pd_revision, and plug type) stale.
 
-1. Issue software reset (0x0103 = 0x01) explicitly in
-   ov7251_set_power_on() and sleep via fsleep(5 * USEC_PER_MSEC) before
-   writing ov7251_global_init_setting[] so the sensor settles before the
-   common register block is programmed.
-2. Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
-   ov7251_s_stream() so the 1000 ms autosuspend window configured in
-   probe is actually honored across stream restarts (preserving the
-   common register state introduced in [1]).
-3. Support V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK by setting
-   CLOCK_LANE_GATE (BIT(5)) in OV7251_MIPI_CTRL00 (0x4800) during
-   power-on when requested by the CSI-2 endpoint.
+On systems such as Brya/Redrix connected to a Thunderbolt 4 dock with an
+e-marked cable, this blank cable identity causes userspace (typecd) to
+reject USB4 mode entry and fall back to DP Alt Mode. Simply calling
+typec_cable_set_identity() is insufficient because the cable's active
+state, pd_revision, plug_type, and plug alternate modes are all set
+during registration and must be updated cleanly as well.
 
-[1] https://lore.kernel.org/linux-media/20261113024059.1087031-1-antoine.pichot@gmail.com/
+Update cros_typec_handle_status() and cros_typec_handle_sop_prime_disc()
+to re-evaluate SOP' discovery when a placeholder cable with zero
+id_header is present:
+1. Allow cros_typec_handle_status() to re-invoke SOP' discovery if the
+   registered cable still has a zero id_header.
+2. Keep the existing placeholder cable if valid identity VDOs are still
+   unavailable on a subsequent check.
+3. Once valid SOP' identity VDOs arrive, tear down the placeholder cable
+   (along with its plug and altmodes) via cros_typec_remove_cable()
+   before parsing the new identity and re-registering the cable cleanly.
 
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+Fixes: 8b46a212ad11 ("platform/chrome: cros_ec_typec: Register cable")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
 ---
-Changes in v5:
-- Drop patch 3/4 ("media: dt-bindings: ovti,ov7251: allow
-  clock-noncontinuous"); the endpoint schema in ovti,ov7251.yaml already
-  references video-interfaces.yaml with unevaluatedProperties: false
-  (Krzysztof Kozlowski).
-- Link to v4: https://patch.msgid.link/20261206-ov7251-strobe-ncont-v4-0-f4562c3cf5b5@gmail.com
-
-Changes in v4:
-- Use fsleep(5 * USEC_PER_MSEC) with <linux/time.h> instead of
-  usleep_range(5000, 10000) in patch 1/4 (Andy Shevchenko).
-- Collect Andy Shevchenko's Reviewed-by tag on code patches 1/4, 2/4,
-  and 4/4.
-- Link to v3: https://patch.msgid.link/20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com
-
-Changes in v3:
-- Add patch 3/4 documenting clock-noncontinuous on the ovti,ov7251
-  CSI-2 endpoint binding (Sakari Ailus).
-- Collect Antoine Pichot's Tested-by tag on patch 2/4.
-- Link to v2: https://patch.msgid.link/20261128-ov7251-strobe-ncont-v2-0-9428bbb6347e@gmail.com
-
-Based-on: 20261113024059.1087031-1-antoine.pichot@gmail.com
-
 Changes in v2:
-- Rebase onto Antoine Pichot's v3 OV7251 series and drop patch 4/4
-  (V4L2_CID_FLASH_STROBE_OE) in favor of Antoine's strobe control patch
-  (Antoine Pichot).
-- Move the software reset (0x0103 = 0x01) out of
-  ov7251_global_init_setting[] and wait 5-10 ms before writing the
-  global init table rather than after it (Antoine Pichot).
-- Drop redundant pm_runtime_mark_last_busy() calls before
-  pm_runtime_put_autosuspend() and point Fixes tag at commit
-  207f4162f1c9 (Antoine Pichot).
-- Program OV7251_MIPI_CTRL00 non-continuous clock gating once per
-  power-on alongside the global init registers.
-- Link to v1: https://patch.msgid.link/20261127-ov7251-strobe-ncont-v1-0-cefa8c6c020b@gmail.com
+- Return ret directly if EC_CMD_TYPEC_DISCOVERY fails so an existing
+  placeholder cable is not removed on transient errors.
+- Expand commit message with hardware impact (Brya/Redrix with TB4 dock)
+  and explain why full re-registration is needed over
+  typec_cable_set_identity().
+- Add Fixes and Cc: stable tags, and rebase onto chrome-platform/for-next.
+- Link to v1: https://lore.kernel.org/chrome-platform/20261204093848.3212079-1-shivakumarmar@chromium.org/
 
----
-Robert Ijtsma (3):
-      media: i2c: ov7251: wait for software reset before global init
-      media: i2c: ov7251: use pm_runtime_put_autosuspend()
-      media: i2c: ov7251: support non-continuous MIPI clock mode
+ drivers/platform/chrome/cros_ec_typec.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
- drivers/media/i2c/ov7251.c | 46 ++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 8 deletions(-)
----
-base-commit: 299860c8390892ac175e8d3e13aa5b086c735dd1
-change-id: 20261127-ov7251-strobe-ncont-188241b553be
-
-Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
-
+diff --git a/drivers/platform/chrome/cros_ec_typec.c b/drivers/platform/chrome/cros_ec_typec.c
+index b13b0914a2cea..5378cc1707ec8 100644
+--- a/drivers/platform/chrome/cros_ec_typec.c
++++ b/drivers/platform/chrome/cros_ec_typec.c
+@@ -1078,7 +1078,23 @@ static int cros_typec_handle_sop_prime_disc(struct cros_typec_data *typec, int p
+ 			  disc, EC_PROTO2_MAX_RESPONSE_SIZE);
+ 	if (ret < 0) {
+ 		dev_err(typec->dev, "Failed to get SOP' discovery data for port: %d\n", port_num);
+-		goto sop_prime_disc_exit;
++		return rey;
++	}
++
++	/*
++	 * If a placeholder cable was registered earlier with zero identity
++	 * (e.g. when SOP' discovery was delayed by VCONN swaps), keep it if
++	 * valid VDOs are still unavailable; otherwise tear it down before
++	 * parsing the new identity so it can be re-registered cleanly.
++	 */
++	if (port->cable) {
++		if (disc->identity_count == 0 || disc->discovery_vdo[0] == 0)
++			return 0;
++
++		dev_dbg(typec->dev,
++			"Port %d: Re-registering cable with valid identity (0x%08x)\n",
++			port_num, disc->discovery_vdo[0]);
++		cros_typec_remove_cable(typec, port_num);
+ 	}
+ 
+ 	/* Parse the PD identity data, even if only 0s were returned. */
+@@ -1292,7 +1308,9 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
+ 	}
+ 
+ 	if (resp.events & PD_STATUS_EVENT_SOP_PRIME_DISC_DONE &&
+-	    !typec->ports[port_num]->sop_prime_disc_done) {
++	    (!typec->ports[port_num]->sop_prime_disc_done ||
++	     (typec->ports[port_num]->cable &&
++	      typec->ports[port_num]->c_identity.id_header == 0))) {
+ 		u16 sop_prime_revision;
+ 
+ 		/* Convert BCD to the format preferred by the TypeC framework */
+-- 
+2.56.1.915.g69d5ec7298-goog
 
