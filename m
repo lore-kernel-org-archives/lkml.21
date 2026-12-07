@@ -1,113 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796651729;
-	b=MpIc6v8/c+nswPUjSRbPwFWKQx4J/TC621579Bjh8RbxvuCTnQ0dES4J4GbWufrzp9t0
-	 qsfIsGO4zNVniL3TNFeDz9lRvt1fpRMXpt/ZvWlIJLMORLDLaFsWoWIqievPlR9Gugl/P
-	 2mCqjMpKw1MuktclBHUt9bea4jOcsF9N6JWbOJ3O4WC8uzDPqJ2a1Tvc1PByIB1Sg24cP
-	 vOo0SOgFUh8DZtledlL6ItCj5cjJoSe+lYYtuaNzq7a6a+lmuG8BELzKDAf/pxXXcMQd1
-	 2g7OyE8SPw5Jm/av5yiCij/wQYs14IAcn1qfcshX/xq5gwF4POyNLyalWHdJ7XN07HA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651729;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=enFHZG4lPIWwRKNztFwvwtTa1z0eAIK6rTKDfQZZKTw=;
-	b=nxfFGDn0KRo0QNsg/bgz9LHoB7sMKDSNdykoqe16GkV0Fquk3vCBqgd3OWxe4+ZM5QQX
-	 P0kChrh7v2K1M8M4Sg2KndIRoH14pyDu1EfWeStxariT1PvoC06pmXSOetD/vme84TKTQ
-	 Vr1gnT0b7BjL3/TtRuXwGM8flOHqZutDy84OW+SPpsB+PXLAVnMYj0hR82i/1lLVM7CAk
-	 qdjkjWds5k2ZcBsihNJ0HXwLfy0bLBScQruElRCFFdznJj+sXhwTYr9YM1y95xvMvwkd1
-	 Fr0dzutYpKHZKhlNR0Wr6/7mZxIEFAjwwz9qCHEn2Tp4VxQ7c2D+/6ZUFKOHfIEO8TA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kLIcLbyw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.9
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012009.outbound.protection.outlook.com [40.107.209.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796651726;
+	b=crAqdC0eGC3IA8y8G/Kb6Wny1k6xsaxqXArutfJZMGh59WCxGqCIdbAY4v2zlsxmiQ97
+	 +aIqtCXgEJk9SK6kqFvN41bgAVBQldt1c6k6bdbgL72a+VWfD/Bl7bcVonQqRs9SRxnVF
+	 8sYopbml33yqSPqV2Oi+hXjaWSfSbioCpbiDzcoR/b5U+NT2vAdVWaLyRyOVz2/aNTefG
+	 8IbJNmRSBnrAtwC12CuZ3b5d1T7s0cTjIGvmY0r4QBagOlFiwHjmsNjmNTF1yG27NWAjV
+	 9SduWrSyw1VfJq34Jc4bFs95b4diN+AR3Uatn5/wi4b+R8j8hGiTp64wSL2hOQEe3/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651726;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=HasQrrgJT1tBdEe4I1j9g87xSTpJGs6IVQIT8CuDMsE=;
+	b=Vc/2aDsi7NC5ilsQcRg0AAfVuxdBAjFnZCBhlfPHXWC+6NlmpFL/wxH+0BCObh/nxZdr
+	 MgJWlcis5o/pB1kGbdj9VlAQolssw7y7PsuiOp/7pV7PFfYjtEF5IP+yCN7fHgaEyBYYi
+	 06IanrJxdMlGxuw8WR5NPk9SSNd9BiqnFyPOmOxHv8iOBFvz0HITf31GBh5w1BpQmPFGd
+	 vKYj09CfNuKOqjxGUIAYnZE24bnOJpieKBUzDIkYECwHibLe9VCgkDeGCor17GWdCngCQ
+	 PkEf/tkscuFDUexz5mZzzUGeMJgudeFAZ8FR1OH0v9pMs7WBD0mRxjOcgF5QTw7deyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAA4606A31F;
-	Mon,  7 Dec 2026 13:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAA4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kLIcLbyw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sXPA2wtQTsA8MMHM3e33MZ4DJHbBXC3Ab+2oSawbtzYQt5bFuMPjXKNobee1tkwp/Iuv4pDR+cG7NJaPngEU1nAMSYPKhzYtOETJ6DI4eNq7rvjkNG5NmUCD2+2sO4F4jwGHWPDPrx2cFdG3uvw+6e8HkGI04cW+XOh294RQsI+FQCkSokhH/+PEMxnDXjrs7ztDNpUiisdazyG/1wx5Qkx02lybIBkrYNV66nZQ8DYWR0JKwr3gIDcVzQTt4aCrI3MIlQDPytOWbvTPdsU3DdapQ9D8UTlT5mbRwrjhmBuzxOrlaG8WG7bB/a1RnkrvDXa4cfn9HT4QO6nh5KVmvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=enFHZG4lPIWwRKNztFwvwtTa1z0eAIK6rTKDfQZZKTw=;
- b=MseDIQCkqhd8ElaEdWvvN3dGF8BliUHEiZkniQVyJOsMk36qMyhCUrbzT0B86wMWnWHecYI6A6k3DxJuT5AGRNsX+NpVmDAXTVOIf5qIeEUN26IB712vm/1cdCI62cjnIxbUMujZenXViGtsE1nVBGU+xozwfuygMlHU7t3n6eh19O+/1ckR0dEXpU57LgnruVtdWGmyr7IWFnXpQL9PEkI1Fogg2kiKktF27s4s47GUQimVxvgDl58uwpTDYTMc9BqaEgFk3tmGfdLZ+wJTdsay8MurT9324kd8VIng63d8qKe2C2clAGR1HNLRD9oS1HWooL2lFT2ihKosbHpOdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=enFHZG4lPIWwRKNztFwvwtTa1z0eAIK6rTKDfQZZKTw=;
- b=kLIcLbywF4osmdsOguVhUqSwBeISKzP1AQ7IBRh2x+tt//CDEZuk5EbafeRfKQTG2+hieHOfSRN4zZtU1pqqZuXL5al5A2nKwHhXGvwHhynepn6S+VtTInaVnldzDNh7cP9EmToo3DxNIo4C87UKT2g+Fw8qrsQjhPEV7wJf3nG/Gd65FBufTa1NbbUQTOFUeurf+qcI7Rufayso1xJSx6ctChnFRmOEhOWMvs0IQd9VxCTE6ZwQT68CQakm9PUM2BEAas3yQD0uABmnMMeFgOj4o8HLgEhd9Y9zSw3GvK8PMmiyVARb24XGaZd22IsTL3gEDq6/RgCKsF7VviM10g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by SJ2PR12MB7962.namprd12.prod.outlook.com
- (2603:10b6:a03:4c2::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:55:23 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:55:23 +0000
-Date: Mon, 7 Dec 2026 09:55:22 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <20261207135522.GA4186851@nvidia.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axKOsolwxcVp0oxE@FV6GYCPJ69>
- <axL5AoaIN8KYeaT8@intel.com>
- <axa5KNdTgiGop9RV@FV6GYCPJ69>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axa5KNdTgiGop9RV@FV6GYCPJ69>
-X-ClientProxiedBy: YT4PR01CA0349.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:fc::24) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D22606A31D;
+	Mon,  7 Dec 2026 13:55:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26A791F00936;
+	Mon,  7 Dec 2026 13:55:21 +0000 (UTC)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,115 +36,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ2PR12MB7962:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1f6e25be-c8f2-4484-36c1-08df5469bcfa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|6133799003|18002099003|22082099003|56012099006|261022105027099003|261102123227099003|261022115727099003|261022075727099003|261022113327099003|261021130227099003|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	BORBiykUTCEG3EX2cdg5eOmmiVsV5eMp8BXr5hQSjTTxeMATRay1pNm39J6dryHT0yUr+rj+tBX9A64JTIfr7HvrYACsM9o4WImARQm+hZrqh+bMIxSzot2pWUZjKv/f2uga3gr6R968DrsIL7Bb0mrVPKk39qo7dntWJRJa11alS/F2ET/jjb7nM8uz9XQvOz484A152zSmiKlb9w4KDpZAZUWqM2CYgRR+Pn+4FwJzGegGnVyjN6pbxIE+tI7m7sjinziHtOZ0Mj42kDWz1JW+vIA/OQccEM82D9e/WCCPXEZ6YCmg7KqKMepCpQtjZP0TA0HPOoNglcoRhdGuTUWmePQd9hkPXgdxa/szuDH/5miHVoyWQx6pWllK4nUhG58PtHUuEgj068Q75NZff4qPJGQ1VF1n9Kau7onNea7250r4Ol3CuBo7gwhFyZ/PjOdqVC7rOTRCLXOYjEdicVd/L4oafURDkEDRVDnrUZJs1wrpqDkdsDDLWLcjVKnWUSvIFWlIY+i2qSe+EXZJXXBAVbgd2GWVbSVIFUMhKJAcaUByUCULQW1HuuVn6UfgeTs6V5s9VH3m7IzEtt8fbRh8d9a60ykHQ2tioopx3zg+tTc58l5DXy0dMzvm2qsnjYWPK8gTFhNdJkwjLs2o+tEew0vP/eumF4zLLODKNiM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(56012099006)(261022105027099003)(261102123227099003)(261022115727099003)(261022075727099003)(261022113327099003)(261021130227099003)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?CkvNqi0Y7W/Sj3K/yYIzhM7MKt61y7GVIKqdJ32Er/gETd/hFkoryF4gFyvJ?=
- =?us-ascii?Q?oXZSFlzRcz5ShRxq6SwgzqN/wiNRORfZvARBIwO3m1d797aS9Pf+qaqlXCrH?=
- =?us-ascii?Q?GCI9bSJ927ZMQ7+A5pwbMlgBACt38XK2/BK5M42o8nzEUu34e29B9XfAg4uv?=
- =?us-ascii?Q?18lynmxSZtSJVme+BRDspV13aIlvrE+HNbhyA6v3CqqDsNA4XDXJUVRogTSh?=
- =?us-ascii?Q?ZU/0ZDLjlcJk3h9AUQLyl5wDRv9YIlrR2lCgujp6K+Wdv34T/M+48I+eQ99f?=
- =?us-ascii?Q?P9Wp+vrm6rF+DpOFLnl9XQzRWYSx84s9jfvTCX+pOMLOovwsYJ8Hsu/aNwno?=
- =?us-ascii?Q?C3ZXd+W9OvMEuBqdsF6tRMuvsLH77oUa4QytFgVLstOo8qO5aikEEFDZhXw/?=
- =?us-ascii?Q?Ve/vMQ70q36iNTyrJFmau4W9BeFJm9x6gPL0hXKMz8WopyWH+fchjcKXLai8?=
- =?us-ascii?Q?/YGnnzFBesnec5Lh6jBIEpvT0oHE08sUHzJaS0sk8zXbUcrT2GbdAjhmXd9r?=
- =?us-ascii?Q?rBhyyR8dHjEquU9ayAhYef6BHy1nh0pKJDXt5To144HYbJzrNB3HBZTTWt/L?=
- =?us-ascii?Q?/EvNLUy9bHCx5MV2rocpknLxDk0K0AWSpxd1pYS3Yol7hgeTgYK27ANHnSiJ?=
- =?us-ascii?Q?8ASaBf1tYfCy9+T7P/6H/BA+zNXVt1cKHBaM54L83GfRxxHQCl8Y9/16UiiM?=
- =?us-ascii?Q?j0cVjvEJt3oHTMkY5Otkyo35Z58wjNnmOhJ92xaepwfdV+WGkNjpwVzRmMtH?=
- =?us-ascii?Q?Y7elvFLHVk00yw1TitCrQ/oeuZFmSbvKsScbyYEs7FhTUZQyqNMl4r3Jrfj4?=
- =?us-ascii?Q?P4d6yFcXoUFuFI+Ci4dcjmV/jVVhWIsCr9i84kxadq6nKTxlMfd2xc7RAVz6?=
- =?us-ascii?Q?n+xF8b4rG3vBKXyDAdrCG3LstUp6aK6jNzyvEtgh7kNrQ9wJz9lkbc6Zxi96?=
- =?us-ascii?Q?qSGdRBezSslelvmgtxGvT2oJ4dQXo4FdM6APSqrXZmYLexHY9Ez1Ols7ry5I?=
- =?us-ascii?Q?WNfptpo5zIqNDxpJSRsqZ0et2ep3OQYb23Ii5gTjqFBqjrjF3f2594GYre4z?=
- =?us-ascii?Q?73coQm2BLB1J4p0ugu9u+RvExucCD7VlMctJzf4NNaoixIJtBlPkjnnMQDdi?=
- =?us-ascii?Q?Q8KFfY0mGFXs4XoSPht1o7B3p9dHTv7y7SRoM8+k4P0rERf3gMRZkL0OrMC2?=
- =?us-ascii?Q?ghwHcpmgURQs6hZoWXiHdmCxgKYGo4UGKGTkumL1nVnOli2mshpbir0LJE7Q?=
- =?us-ascii?Q?s8ptePRzgQBR3D4LP4rJfIwwcW5siLqEtuDs15akb+opDgsaZ94h3peCGXQR?=
- =?us-ascii?Q?jjeLXNeMFEgEdZVGMFZ0haEqUNXhYNP/FGpBgtgiOfjWFh9EZJ978q7eMl0r?=
- =?us-ascii?Q?vBTfAvl21UzyGJrO80OFUeTvv6eJd6zjeGRqzKC1gS7pPFKjMmQp5WNNtTY5?=
- =?us-ascii?Q?Hy0fvh7QRUgJ6Lc+Kp+flFA9zYd4vFsQuBem+xpZRjccP/ITStGfzdMsrBTT?=
- =?us-ascii?Q?hmzWSNZ+G4VgC45D8gNun0O8Un+bnONJeqo5I0nray4X8HhPhFrW8Ih6N8vk?=
- =?us-ascii?Q?kU9G7KGmCnowDHtH3O31fb0D8f1Ikg2Zr9JhUv6JFYtoECcmxA/UB4nKBJSI?=
- =?us-ascii?Q?ZyPmlDUR5vzjoKg5xS8BbB0XCTyUVvHmZkdr4pfHFM/mA5YZwU6ik6NtYlG9?=
- =?us-ascii?Q?NHp2L5Vscy46k3ifW4qIFtpzeVvlHCwSC0kD2jZrBl1nISQx?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1f6e25be-c8f2-4484-36c1-08df5469bcfa
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:55:23.0651
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: shLQDJ9R+WVO89TG+ngs65VN/Z+3chim7CUmpVAnX2xTHBe5TVRrL2odHkCEavsU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7962
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org, 
+ conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Andrea della Porta <andrea.porta@suse.com>
+In-Reply-To: <20261105212412.591931-2-elder@riscstar.com>
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <20261105212412.591931-2-elder@riscstar.com>
+Date: Mon, 07 Dec 2026 19:25:11 +0530
+Message-Id: <179665171109.82809.12982423677725704055.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4698;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=ssOw0ZJQvGL7SLHHcmenI8AwEIuUSkT81j61MxeQ6fY=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrFrrCvqs2fkEQvQ3IdkNTIcylr2TTGyj+xXDlr
+ C76FR/OWRKJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxa6wgAKCRBVnxHm/pHO
+ 9aaXB/wKZTn8/ZIqh+NGD7kXOHi80M6fK/HMGQROkYd1d6QNyw95aM1SPb+DF35Ytg30GdSUWlk
+ Ta4HSROAUry/1Yn52mmah0qCyGpwkQF1fFC5DHLJymtIn4vvqNRSzB3AufcyCp7qv6kmkrdSv8y
+ GofmmLNVaYsTgUwebzb5eGBfOX1xISlAGeA5WDhuIykYh/PbTK/fT2AwnX5KbQNIkK2h0ooSHKG
+ lvt9/j31utuh6RgaRRH5tzBZliRcpvVvupjMFRNwi/UU2vfZpJmatDIMAgC2TRauL7NJBNEkcU8
+ lGVAhwCVlUWNF67EpUw8D3jzZ5ZBG/J4zAcPJDwtdPD0mby1
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
-> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
-> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
-> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
-> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
-> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
-> >> 
-> >> [..]
-> >> 
-> >> >>> >The comment should be improved to define what consitutes a 'format'. I
-> >> >>> >was advocating that the format should define enough to check the
-> >> >>> >signature and the challenge universally.
-> >> >>> >
-> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
-> >> >>> >
-> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
-> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
-> >> >>> >challenge and uses the CWT packaging which defines how the signature
-> >> >>> >is placed.
-> >> >>> >
-> >> >>> >I think ARM uses this format too, IDK what AMD uses.
-> >> >>> >
-> >> >>> >The EAT itself should have information inside that describes the
-> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
-> >> >>> 
-> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
-> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
-> >> >>
-> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
-> >> >>supposed to be self describing so userspace should be able to
-> >> >>understand what it is after looking inside it.
-> >> >
-> >> >Okay.
-> >> 
-> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
-> >> find this anywhere. Could someone from Intel jump in and point me to
-> >> where this is claimed? Peter?
-> >
-> >Hi Jiri,
-> >
-> >The public documentation is not out yet. Intel should publish something
-> >in the near future. The DICE-based quotes will be in the CWT EAT format,
-> >but I think the exact details are still in the works.
+On 2026-11-05 15:24 -0600, Alex Elder wrote:
+> Move the bulk of what happens inside of_pci_prop_ranges() into
+> a helper function that builds up the value to be passed to
+> of_changeset_add_prop_u32_array().
 > 
-> Okay, thanks for confirmation. I will make this a generic cwt-eat format
-> then.
+> This helper will be used in the next commit to build the ranges
+> property for a statically-defined PCI endpoint devicetree node
+> when it has a "pci-ep-bus" sub-node.
+> 
+> Tested-by: Andrea della Porta <andrea.porta@suse.com>
+> Signed-off-by: Alex Elder <elder@riscstar.com>
+> ---
+>  drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+>  1 file changed, 83 insertions(+), 43 deletions(-)
+> 
+> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> index 702675672fbc5..b202f45b3660b 100644
+> --- a/drivers/pci/of_property.c
+> +++ b/drivers/pci/of_property.c
+> @@ -8,6 +8,10 @@
+>  #include <linux/of_irq.h>
+>  #include <linux/bitfield.h>
+>  #include <linux/bits.h>
+> +#include <linux/ioport.h>
+> +#include <linux/slab.h>
+> +#include <linux/wordpart.h>
+> +
+>  #include "pci.h"
+>  
+>  #define OF_PCI_ADDRESS_CELLS		3
+> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
+>  					       ARRAY_SIZE(bus_range));
+>  }
+>  
+> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
+> -			      struct device_node *np)
+> +/*
+> + * Build a "ranges" property value that defines the mapping between
+> + * child and parent PCI address space for each of the given PCI
+> + * device's resources.
+> + *
+> + * Returns a dynamically allocated array of u32 devicetree cells, or
+> + * a null pointer if allocation fails.  The cell array is built as a
+> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
+> + * byte order.  It is suitable for use as the value of a PCI device
+> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
+> + * The total number of cells in the array is returned in *count.
+> + *
+> + * Caller is responsible for ensuring the returned pointer gets freed.
+> + */
+> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
+>  {
+> -	struct of_pci_range_entry *rp;
+> +	bool bridge_device = pci_is_bridge(pdev);
+> +	struct of_pci_range_entry *entries;
+> +	struct of_pci_range_entry *ep;
+> +	u32 resource_count = 0;
+>  	struct resource *res;
+> -	int i, j, ret;
+>  	u32 flags, num;
+> -	u64 val64;
+> +	u32 first;
+> +	u32 i;
+>  
+> -	if (pci_is_bridge(pdev)) {
+> +	if (bridge_device) {
+> +		first = PCI_BRIDGE_RESOURCES;
+>  		num = PCI_BRIDGE_RESOURCE_NUM;
+> -		res = &pdev->resource[PCI_BRIDGE_RESOURCES];
+>  	} else {
+> +		first = PCI_STD_RESOURCES;
+>  		num = PCI_STD_NUM_BARS;
+> -		res = &pdev->resource[PCI_STD_RESOURCES];
+>  	}
+>  
+> -	rp = kzalloc_objs(*rp, num);
+> -	if (!rp)
+> +	/* First count how many resources will get a range property */
+> +	res = pci_resource_n(pdev, first);
+> +	for (i = 0; i < num; i++, res++)
+> +		if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
+> +			resource_count++;
+> +
+> +	entries = kzalloc_objs(*entries, resource_count);
+> +	if (!entries)
+> +		return NULL;
+> +
+> +	ep = entries;
+> +	res = pci_resource_n(pdev, first);
+> +	for (i = 0; i < num; i++, res++) {
+> +		u64 size = resource_size(res);
+> +
+> +		if (!size || of_pci_get_addr_flags(res, &flags))
+> +			continue;
+> +
+> +		/* Record the size in the range entry */
+> +		ep->size[0] = upper_32_bits(size);
+> +		ep->size[1] = lower_32_bits(size);
+> +
+> +		/* Record the parent bus address from the resource */
+> +		of_pci_set_address(pdev, ep->parent_addr,
+> +				   pci_bus_address(pdev, first + i),
+> +				   flags, false);
+> +
+> +		/*
+> +		 * For a bridge device, the child address matches the
+> +		 * parent address (including its flags cell).  For an
+> +		 * endpoint device, the (flags) cell contains the BAR
+> +		 * number, and the two address cells are zero.
+> +		 */
 
-But just to be really clear, use of the cwt-eat format would require
-that the eat be self-describing, ideally in a consistent way.
+The encoding of the 'ranges' property for an Endpoint node is not properly
+documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
+of the property is documented, but not the actual encoding. So the driver is the
+only place where this property gets a proper definition, which is wrong. This is
+present even before this series, but since this series touches the same code and
+tries to extend it, it is the high time the property gets a proper
+documentation.
 
-IIRC there is a standard locator in the EAT that you should be using.
+Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
+define the encoding. Especially, how cell 0 should be defined and cells 1/2
+should be zero.
 
-I'd really be happy to see drivers come with dumps of what are in
-their tokens before we allow them to use these generic
-interfaces. Just so we know it is being done properly. Maybe that is
-too much of a dream..
+Nit: While respinning the series, please fix double spaces after full stop in
+comments.
 
-Jason
+- Mani
+
+
