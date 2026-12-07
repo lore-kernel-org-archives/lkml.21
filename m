@@ -1,113 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639935;
-	b=mg/H0NU1hKoMHv5NfC3oVBEnYZtwKpH5+XULk8ywVvSBlRqypcSD79HSV+Bj8vzryjfz
-	 CH5rRunNU4+O9OBFF2tVUvGQCsRYlVR59oZYKioB6CqXeOkVGJQocM394pQHjQM2QyHRc
-	 Ml3Pq/rpG9pZ0yLcjGyHO3UseDg2KpjpesJ/ZT0C5g+hJeBjaDe26lKkv6W9Dd6KrjPPK
-	 5mQzlIJHh0A7Pk3uE6YqufsQLKp97chphmvbQfBQz5nMZjDMQwQ91xRvXduww/hh6wH6I
-	 94ZCl82a4/23jfTwE2FSnNxAxyE1pvubYDUe0HW2bonLYB5hwfMUp9V1pgaNp1vukfQ==
+	t=1796639995;
+	b=qLc05vjXQSTJISTNqDImTBFrPzIoeC4akdfbkIt0s8szqX3cAg0oV3YhN8/DfXMUFH77
+	 GnVAVp4CNSQtrt7xx19COOUDp+k4BnRiWzWsbOtUlFWb+/ExoRDDPTbjf1H2pRj+lcyBR
+	 x2cPpakuLpdsO3P6g4IoKgv9XVpWDh5rDn4UbSZ5eYcMFlkRp5BsCEMTY8QJTHOJKPxEJ
+	 tgSN8uNW2pHJ4egThfDOXDpRHTVQd49RrLQ286ysNCfUR+iMMbpCwc8eLY1AX1w42tPlf
+	 2X413W8hgDD8Z6oJU0ziyHKP6HZScE/oQDwVzZSD9dWgdYMiL5iZF6rW9wP7QxExivQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jPSnCkiDWfi+uhacHIIsVf7rPpQIaZ6qgQgMcxqTPT0=;
-	b=s8l4oYarb21SwjB9rvc0PWnrX6HDmfZaj6HxtjsHA4aYimIbKOIuQAYC8tN7ssYPRxeg
-	 a8b6EQGckewyazXcnR4eJauRrGfkR685T1ussmUjqaY0wovws/xSe6y1lPujfejHHItHT
-	 uj0fMVL66MHevHwH0mJK3Ard2vEEa75HtP80okE3muF5BN1QsHk6m2EdJZHfVL8+Bwk1m
-	 38pSGpVdKLSUwkcPJRooeasge4+n0/g1Qrl7YXc3ECi+LqcT5p+brmU9F6JrQgtgeAoDI
-	 5E5VHis+4LvDFcCWm5gXvNDbsFC/7T1VVDbtFIicssK5tHbxZhlJpbfwkoMANkWVHiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639995;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0DqM8oyfS6hUIAD28w/MHTx0EvijSzg3hhGtQzZ+Y3E=;
+	b=oQhSnrSOOJzdmlUELl/yKO8MZmEjMss3mD/yRTH78SyXVlj2lIroK2N/afW4SqOnalVE
+	 qKqonBiU5k4lC46W4QCyrfDTrnctzEqKtJkdqaTkF4AQU/aE0DEa5EzBeSuf97tqYosKI
+	 AR1/U5OKvZd0TnlEbXaFZlnYL2pGUDME0mr04x6wA10DmhPWMUFXm/bsRekliMhkUo1VD
+	 1UNSqGpTdQM/4OG+JqpLcibms/6kCH7IH4eT9jTWVk23ZjkUY3QhGHUDnJO5qvj5ST/Ln
+	 taoB0Fk++s9MIzXcihHJltBtQ90+7D9vCZ0FwDlB8zUg0X2vWzNS3NovpOwZnjLqvdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AseNZ3+D;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=OpOmGgqM;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC45F606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC45F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7A4606A31D;
+	Mon,  7 Dec 2026 10:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AseNZ3+D
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b023d545d6so7260961fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:38:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639933; x=1797244733; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jPSnCkiDWfi+uhacHIIsVf7rPpQIaZ6qgQgMcxqTPT0=;
-        b=AseNZ3+DPx4bOMgXkL9oIn6vw/NbsC1atwwDqd3ZUvnVvTptVEd1pxI4p1a6ASMzna
-         vgizOn6x+F05kLac/suIrLh+by/mIUAKHvctMg0GnvEeBWfGcVEDDneNO4PGyAzhVZb7
-         27p3OB91kKoTlleYNZLE6U5B8fZN1t8jsEZOyGUhafDqPTeuZOPUFST3vsjGGXWLeZxf
-         /xEnk+0CrjzKHetQUOJTX85wq1kuXQgeP0vDp0AtSrze3nVgIIAwOPkjlmalt4EuxKFb
-         dqCBDANqdVD/Zms7Pki2ipmuA8UI0qgJkt+3z58ms2ir1UXnh2HlDkDLlbCPA2A/mmon
-         qlfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639933; x=1797244733;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jPSnCkiDWfi+uhacHIIsVf7rPpQIaZ6qgQgMcxqTPT0=;
-        b=Ghxztme7MIRADOcY8HuviYbsgHeDsyu9a1ew7/tK7oIZCjIlVwbUvo0gv8g+A0hr81
-         uxnIxMZSlQQjUPAfJuR1vyPdOaI27avqv9ZKQ4DqXKEW5ii4DqWbrY5QUrexdzSCbAvj
-         MQzekX0LGT/Qyxy7Oi4AHSiL888cI5skvos9ej48vLJWQ+A+KwL3ZNcSgGhF+yG2UrxR
-         1UNNGE64mlgJofwi4b7MYlJMasg3OFEfquBhHdaMAQjRvC0TS07E8XV0Cx1SSerdKIRe
-         8ylacLr8OiVYKyjzWUMircbeeBVFx7obc7x8VyRLqB/l+wGVfKLIjCh3eIsZ3yur5bSz
-         1R/A==
-X-Forwarded-Encrypted: i=1; AL+hErFVo+++s7jwF3LheNC/lBlPea31bXRrNNATxmhAxZA9+/o4mpvtaeSKa/SsA4NVV8dlOj/z06g+aueoG4E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGo7Wf/e4kI2bC6U5mwIo0kGIIfhci8ClFZjhskGwhSs9gtZJr8
-	2pFD8+ZFhxAfz8DweTxdtJV6x+b9rMJJYXi5jU0ajE0K5cJCIKEXJ7v3
-X-Gm-Gg: AZFdTZdXJVMzlfueoygFHukUiQ/lO9sm5P0XGJ+gjGtcDPyZOJcM0fBrke0oWyBcfMK
-	JzaIJtwAcXm23ManXhPMOrMXdrtZzzqlXmPQiK7f0wWq6PcLKMl9NC8y9ZfKd4wRx+xngQcyFwq
-	mMgkBYeXRnq6ACT4mYdT2gPOLFxFkr1sLJ7DAkZ6e6pHbUMlq/rFQNypAJSAJ/ysZiRC+4xrwFe
-	QJG9jreXkgbArb+CP1sXzQoOs7wBCe7kg7D82pb5276WSWG2dLh80aotPLl5ZDAAX4xAqeacRWv
-	+ZM2hu7W1J5/zUqd3sbsTtCNoic3cPs/rIAjjqKMGgs1aSwkWq+Rdo/DiqqClejgoKsJpOGEU5o
-	/AoVjM4fRrhZ5dO3xqNkFRZHPcBcNoIYFh7Nr7vBDYr0DiYQQ5K1PSQ8+Z+Ifbqoo7zfsvddfmw
-	cT11NmnvaqM0YUbMypl8hYSm8pMj/r9zKWpPEaodtuEOO+w4bT/r13EB/sn5Fj7XrMaZnDScsMe
-	Ebly0EsLzjHFyPQc8ipu76E8VV8T0c1nXHSfwKkSNQBVeogAoqD8t4MgcIU9mEJi31/4fpZLNuh
-	33tgtPMIcAa00GoBua88bq467pyptw6Fml7wuxqjaWQZ6UUhm6mTQlrJTd1qYogrPKPpghgP9D7
-	dQVcgfAcLMBOnpg5i8cMCyCLD7h8Xi7svStWc5Aicxg3489sDJRk5zcndcCgNfxJqrJzElEiLVU
-	m6EffNqyVScNVVobGj53ZSh0ySMTkkvLY=
-X-Received: by 2002:a2e:a108:0:b0:3ac:e25f:3082 with SMTP id 38308e7fff4ca-3b0044a6e20mr23884541fa.23.1796639932815;
-        Mon, 07 Dec 2026 02:38:52 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00376fcb5sm36476491fa.12.2026.12.07.02.38.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:38:52 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v9 03/10] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 / PM660 haptics driver
-Date: Mon,  7 Dec 2026 12:38:45 +0200
-Message-ID: <20261207103845.2548058-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-3-96f5d7ab4ee9@ixit.cz>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz> <20261207-qcom-pmi8998-haptics-v9-3-96f5d7ab4ee9@ixit.cz>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=OpOmGgqM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=0DqM8oyfS6hUIAD28w/MHTx0EvijSzg3hhGtQzZ+Y3E=; b=OpOmGgqMbvnWrk3TDdZsCGZCtn
+	lpNC8fehiFXuUj2+FWecDCKdNuOPrMyJ2eazI2NUW+M1WuHAE59y5+oTFPTp4dA59HFtVlslxnOTZ
+	5NmpFhXvC0IvOEcyjvi6u9RgM37ElQPStsEMALUMWtG+iK8t3kjz02xaGMbtZwlBUtG9+BSMECNbl
+	QzSE3LQusqfbgY+KKT6tdTsMcSHsqd52F3Ef0nQ69HFT9okl7XLrQ9Erc+v1NNUgVSaMhfoWh+Qtj
+	KA13l1/YISZ2Yzblwlwsk5IlfQYykOfk50+xZCAA2CmGaBC72yb6s+Bt7a3g9+8beRmRpZcBCqSkA
+	uEzZnF/g==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaW6B-00000007Zm5-2niv;
+	Mon, 07 Dec 2026 10:37:35 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 110BE300323; Mon, 07 Dec 2026 11:37:35 +0100 (CET)
+Date: Mon, 7 Dec 2026 11:37:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Nam Cao <namcao@linutronix.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Balbir Singh <balbirs@nvidia.com>,
+	Justinien Bouron <jbouron@amazon.com>
+Subject: Re: [PATCH 0/2] Clean up pagefault perf sw event & tracepoints
+Message-ID: <20261207103735.GL2668564@noisy.programming.kicks-ass.net>
+References: <cover.1796634200.git.namcao@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,22 +85,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796634200.git.namcao@linutronix.de>
 
-On Mon, 07 Dec 2026 00:12:54 +0100, David Heidelberg wrote:
-> Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 / PM660 haptics driver
+On Mon, Dec 07, 2026 at 11:00:58AM +0100, Nam Cao wrote:
+> Hi,
+> 
+> This series is motivated by multiple rejected attempts in the past to
+> add the page fault tracepoints for arm64, on the ground that each
+> architectures should not have to call multiple different tracers (perf
+> sw event, tracepoint) consistently with each other:
+> 
+> https://lore.kernel.org/lkml/554038c996662282df8a9d0482ef06f8d44fccc5.1745999587.git.namcao@linutronix.de/
+> https://lore.kernel.org/lkml/20260520045524.75670-1-jbouron@amazon.com/
+> https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
+> 
+> A common helper was suggested which would call all the tracers. That
+> common helper already exists: mm_account_fault().
+> 
+> This series move the perf pagefault sw event and pagefault tracepoint
+> into that. This simplifies things, and also make the tracepoint
+> available for arm64 and other architectures.
+> 
+> Nam Cao (2):
+>   mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+>   mm: Generalize page fault trace points
 
-I tested this on two more PM660 phones, using your codeberg branch from
-just before the posting (754bfbc91644). The only difference from this
-patch is the old name of the ERM property (qcom,play-rate-us instead of
-qcom,drive-period-us). The driver was built out of tree for 7.3, with
-devm_kzalloc() in place of devm_kzalloc_obj().
+I suppose this is aimed at the mm tree, so:
 
-- Xiaomi Redmi Note 5 Pro (whyred), ERM: ILIM reads back 800 mA, the
-  first play after boot works, and so do rumble, gain, 10 ms pulses and
-  unloading the module while it plays.
-- Xiaomi Mi 9 SE (grus), LRA: the same, in both auto-resonance modes.
-  Auto-resonance locks within about 30 ms and never sets the error bit,
-  and 10 ms and 15 ms pulses work.
-
-Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Xiaomi Redmi Note 5 Pro ERM, Xiaomi Mi 9 SE LRA)
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
