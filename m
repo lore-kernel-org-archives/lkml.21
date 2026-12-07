@@ -1,67 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638698;
-	b=yoW6q4wt/rLEeJ5WXA1eoytxuyqg2dB2eJ1KAZCHrQPKiGhZHHEPcryVS29gFUCFn07r
-	 jkD8+tLJtV/iX3nrF3X2jHYrtCArMcNaqFgfnwcLuX+WCemCoU4W0xWyPuhXXhH/i2pdk
-	 UrRSsDOE0EmNyYTrqsPUJGSBYutQ6eK/IV2XhvOy+X9PSkl3wcUXn09IIXbqIq4v+LqdZ
-	 ONweiNLqUVVEG8fZ4jNaDgDLOiAwNYa5xzBX9yIrju7aqiZlxD8q052TRc92We1CtzOnw
-	 OMHl7Rf8YWk08Yj4ilCg/HDCdvYtk5tPRkzvPKaJDgGuPNUKjQub7puAcUlLZByQV6g==
+	t=1796638699;
+	b=4T+Rk3+fpYFfp6SQvkZ8Y/cSUIgNvOTqw4QvEs+Aj8Vu9uCCPu4Ow9WWFckOX3RO4TCx
+	 RmIm3B/LeJhYfAqcf43yh67Vt9lJ4SXn0ONoru5mBAySru+KZ9vUrkBITUiEeVR/h5UsY
+	 tXKvromH2lHJvmOxRyFg00/mLX0eCQBjODh0x+rgXNZDWseAbzJhG+TT2nsnbVkurTenS
+	 nXRC5lq2xqpHLjWgEykA3PR7HE12s6z4YfTZHLB2doygdFlfWBy4xKMeIASotjCsJ0dl0
+	 dOkXKE/XN5G060NnJmGRzoVVyvqMX6H36J/aU4tQRET6FE6kdOh2uXP3HPrSSiAnWCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638699;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=297Oh8GpaGps6+HfFMLBGQMInY6MLp8LlKftfU2nf4Y=;
-	b=3ut8CHtTtWRW7xgIrWowbZ4fBvRLzG/gim2Owb8ikJrZUzsmWOj6jxtxa5MBhciqWtLm
-	 MwVvPsS+uG364qVBj4zIv0hO7GtneVoyTbG2XUsijOoxcxZoi+Wbb10LHeRXoDDuxksVL
-	 4WCj+MaM8ev16hC1kr9sU/48RfpGTa074odzdpg2mlUpVEERU5Vsy4VHMkgTKno09EozZ
-	 teVt8aidYQNYiV00fiX6dOn7cA7+RndXMi8UZ33d2QypgYmepB7w6iu6S3/w3pS1h50uv
-	 45VHjE3Ew79gvsn/Ni6haQqcAcyjXYlSVMxORMFKQi6jsZMv0xczNZCJSvcIA362k9Q==
+	bh=DXXjNKweYgbDLvkiv1294v2OWwDJAbfomd9bXSLqbng=;
+	b=S2OdgCHGmXQtA0He+ZjPwilUFzW29CPR6NczahC28YR9IUAyLAHC9JoHGkyZIJJETFd2
+	 YV7VnH6dRkiwrLRtm/0SraTt5InYdj9zuODrRXNczwAp+M4tuTJDM3mrouAqA62Tn34BJ
+	 EGyDQjxYSFg/OEgXNHO4SQeyiGZBce9W5jhL2SJ5VohRQWXh1DSY4SHQGYDwDejYNH33i
+	 szwsXWaoSUjyt+vwbmMgcoHS0nmNLfrk4HGDqTh7uNaBQbwbjy9kTZGnyzFHDWXVX5xbu
+	 JCr7ZtueHXHUWMdTxmkNEUNjjRRI1tYujrHp6zCUZAbALRShcsMdS0wEdOLRAkKBSGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=thorsis.com;
 	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=u9IaUyIu;
+	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Q1UI36v8;
 	arc=none smtp.remote-ip=217.92.40.78
 Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B4E606A326;
-	Mon,  7 Dec 2026 10:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B4E606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE58606A321;
+	Mon,  7 Dec 2026 10:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE58606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=u9IaUyIu
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 978E11497B7B;
-	Mon, 07 Dec 2026 11:18:21 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=Q1UI36v8
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 12C9C1497B7C;
+	Mon, 07 Dec 2026 11:18:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1796638702; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796638704; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=297Oh8GpaGps6+HfFMLBGQMInY6MLp8LlKftfU2nf4Y=;
-	b=u9IaUyIuZDYvrbmWmss1mzdkYmSMW4aolSb1zX2AjgizlGcwvKrRu0qfn5fY4RbSCGnRCs
-	g05pZwoScdo3ifBl+Tv9tGhbUXVUVjZNy5d0K6QIvLRbzDIVRvz2HjKDWAxDLelCuhssNq
-	olqQW4HdROu2R1I9AaNJau+YPxchU03Fmvs3IsFNWbnGneANq5S9gvCcKHZm5O/o3wpwuF
-	90dIRxN9UvhQCsp9MbojAlZyIsWPn0TsP0kA8ITgMF4ErQExOyaIrinoxkpiPqniJyMgAo
-	81weLTOKDYbttMLh5+x3+Bu3AgE3qo49Y1UJi81iNo4Al4fBAixctRDhLyeFQw==
+	bh=DXXjNKweYgbDLvkiv1294v2OWwDJAbfomd9bXSLqbng=;
+	b=Q1UI36v89dNNKSm8bJPN42Y2mPIddATm0lrIBnx1qgLFUh9r7eT1VviORb+P0MkQSCI2BC
+	QNktdCvR5wSgV+9J7x7w3ZF/BbseQzxp9hrwcyhUyLwmgkKAxrDcXiNi3TxBZf6CNdC7eM
+	LcT9T0id7FZ6suGk9Z3e3MRERxSL/I76tVqaut3BlSxqsKf3uVYY4B3LJ3ffl+gTG+64Th
+	Wc/Re6VNWJ7u52kokN2zgvnL6Yard314vqewv8vd3sBJCA6r1lBzLZko565jeNKE3Ga+Ft
+	ujZ6vq44lermTrrUlsv1vAIQcmqJb0NYAUdOmw1BC7rpk47nBUfApceEMFqGfg==
 From: Alexander Dahl <ada@thorsis.com>
 To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Ryan Wanner <ryan.wanner@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Mihai Sain <mihai.sain@microchip.com>,
-	Durai Manickam KR <durai.manickamkr@microchip.com>,
-	Manikandan Muralidharan <manikandan.m@microchip.com>,
-	linux-clk@vger.kernel.org (open list:COMMON CLK FRAMEWORK),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Microchip (AT91) SoC support),
+	Srinivas Kandagatla <srini@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org (moderated list:MICROCHIP OTPC DRIVER),
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v5 06/16] clk: at91: Add peripheral clock id for OTPC
-Date: Mon,  7 Dec 2026 10:15:32 +0100
-Message-ID: <20261207091603.37152-7-ada@thorsis.com>
+Subject: [PATCH v5 07/16] dt-bindings: nvmem: microchip-otpc: Add required clocks
+Date: Mon,  7 Dec 2026 10:15:33 +0100
+Message-ID: <20261207091603.37152-8-ada@thorsis.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207091603.37152-1-ada@thorsis.com>
 References: <20261207091603.37152-1-ada@thorsis.com>
@@ -77,80 +74,81 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add the peripheral clock IDs for OTPC.
-This clock is required for proper OTPC operation.
+The OTPC requires both the peripheral clock through PMC and the main RC
+oscillator.  Seemed to work without explicitly enabling those clocks on
+sama7g5 before, but did not on sam9x60.
 
-Reviewed-by: Claudiu Beznea <claudiu.beznea@kernel.org>
+Older datasheets were not clear and explicit about this, but recent are,
+e.g. SAMA7G5 series datasheet (DS60001765B),
+section 30.4.1 Power Management:
+
+> The OTPC is clocked through the Power Management Controller (PMC).
+> The user must power on the main RC oscillator and enable the
+> peripheral clock of the OTPC prior to reading or writing the OTP
+> memory.
+
+Confirmed by Microchip based on vendor internal documentation (see link).
+
+Since these properties become required for the already-documented
+microchip,sama7g5-otpc compatible, this is an ABI break for any
+devicetree using this binding without specifying them.
+
+Link: https://lore.kernel.org/linux-clk/ec34efc2-2051-4b8a-b5d8-6e2fd5e08c28@microchip.com/T/#u
 Signed-off-by: Alexander Dahl <ada@thorsis.com>
 ---
 
 Notes:
     v5:
-    - Added Reviewed-by (thanks Claudiu)
+    - amend commit message to mention ABI break
     
     v4:
-    - Reword patch title and message
+    - Add clocks to the required section of the binding (Claudiu)
     
     v3:
-    - no changes
+    - Removed clock-names (led to confusion, and not used by the driver anyways)
+    - Removed redundant example
     
     v2:
-    - new patch in series, was not present in v1
+    - new patch, not present in v1
 
- drivers/clk/at91/sam9x60.c  | 1 +
- drivers/clk/at91/sam9x7.c   | 1 +
- drivers/clk/at91/sama7d65.c | 1 +
- drivers/clk/at91/sama7g5.c  | 1 +
- 4 files changed, 4 insertions(+)
+ .../bindings/nvmem/microchip,sama7g5-otpc.yaml           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/clk/at91/sam9x60.c b/drivers/clk/at91/sam9x60.c
-index 4a7ff559522eb..b4cd001782604 100644
---- a/drivers/clk/at91/sam9x60.c
-+++ b/drivers/clk/at91/sam9x60.c
-@@ -146,6 +146,7 @@ static const struct {
- 	{ .n = "isi_clk",    .id = 43, },
- 	{ .n = "pioD_clk",   .id = 44, },
- 	{ .n = "tcb1_clk",   .id = 45, },
-+	{ .n = "otpc_clk",   .id = 46, },
- 	{ .n = "dbgu_clk",   .id = 47, },
- 	/*
- 	 * mpddr_clk feeds DDR controller and is enabled by bootloader thus we
-diff --git a/drivers/clk/at91/sam9x7.c b/drivers/clk/at91/sam9x7.c
-index 194a8e44aa0ec..8edf62fb9f371 100644
---- a/drivers/clk/at91/sam9x7.c
-+++ b/drivers/clk/at91/sam9x7.c
-@@ -407,6 +407,7 @@ static const struct {
- 	{ .n = "isi_clk",	.id = 43, },
- 	{ .n = "pioD_clk",	.id = 44, },
- 	{ .n = "tcb1_clk",	.id = 45, },
-+	{ .n = "otpc_clk",	.id = 46, },
- 	{ .n = "dbgu_clk",	.id = 47, },
- 	{ .n = "pmecc_clk",	.id = 48, },
- 	/*
-diff --git a/drivers/clk/at91/sama7d65.c b/drivers/clk/at91/sama7d65.c
-index d0c0c46677d27..9db13f745633f 100644
---- a/drivers/clk/at91/sama7d65.c
-+++ b/drivers/clk/at91/sama7d65.c
-@@ -643,6 +643,7 @@ static struct {
- 	{ .n = "mcan2_clk",	.p = PCK_PARENT_HW_MCK5, .id = 60, .r = { .max = 200000000, }, },
- 	{ .n = "mcan3_clk",	.p = PCK_PARENT_HW_MCK5, .id = 61, .r = { .max = 200000000, }, },
- 	{ .n = "mcan4_clk",	.p = PCK_PARENT_HW_MCK5, .id = 62, .r = { .max = 200000000, }, },
-+	{ .n = "otpc_clk",	.p = PCK_PARENT_HW_MCK0, .id = 63, },
- 	{ .n = "pdmc0_clk",	.p = PCK_PARENT_HW_MCK9, .id = 64, .r = { .max = 200000000, }, },
- 	{ .n = "pdmc1_clk",	.p = PCK_PARENT_HW_MCK9, .id = 65, .r = { .max = 200000000, }, },
- 	{ .n = "pit64b0_clk",	.p = PCK_PARENT_HW_MCK7, .id = 66, },
-diff --git a/drivers/clk/at91/sama7g5.c b/drivers/clk/at91/sama7g5.c
-index 441139fbaa8da..bface34b44d84 100644
---- a/drivers/clk/at91/sama7g5.c
-+++ b/drivers/clk/at91/sama7g5.c
-@@ -504,6 +504,7 @@ static struct {
- 	{ .n = "mcan3_clk",	.p = PCK_PARENT_HW_MCK1, .id = 64, .r = { .max = 200000000, }, },
- 	{ .n = "mcan4_clk",	.p = PCK_PARENT_HW_MCK1, .id = 65, .r = { .max = 200000000, }, },
- 	{ .n = "mcan5_clk",	.p = PCK_PARENT_HW_MCK1, .id = 66, .r = { .max = 200000000, }, },
-+	{ .n = "otpc_clk",	.p = PCK_PARENT_HW_MCK0, .id = 67, },
- 	{ .n = "pdmc0_clk",	.p = PCK_PARENT_HW_MCK1, .id = 68, .r = { .max = 200000000, }, },
- 	{ .n = "pdmc1_clk",	.p = PCK_PARENT_HW_MCK1, .id = 69, .r = { .max = 200000000, }, },
- 	{ .n = "pit64b0_clk",	.p = PCK_PARENT_HW_MCK1, .id = 70, },
+diff --git a/Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml b/Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
+index cc25f2927682e..bef0246a79f16 100644
+--- a/Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
++++ b/Documentation/devicetree/bindings/nvmem/microchip,sama7g5-otpc.yaml
+@@ -27,14 +27,22 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  clocks:
++    items:
++      - description: main rc oscillator
++      - description: otpc peripheral clock
++
+ required:
+   - compatible
+   - reg
++  - clocks
+ 
+ unevaluatedProperties: false
+ 
+ examples:
+   - |
++    #include <dt-bindings/clock/at91.h>
++    #include <dt-bindings/clock/microchip,sama7g5-pmc.h>
+     #include <dt-bindings/nvmem/microchip,sama7g5-otpc.h>
+ 
+     otpc: efuse@e8c00000 {
+@@ -42,6 +50,7 @@ examples:
+         reg = <0xe8c00000 0xec>;
+         #address-cells = <1>;
+         #size-cells = <1>;
++        clocks = <&pmc PMC_TYPE_CORE SAMA7G5_PMC_MAIN_RC>, <&pmc PMC_TYPE_PERIPHERAL 67>;
+ 
+         temperature_calib: calib@1 {
+             reg = <OTP_PKT(1) 76>;
 -- 
 2.47.3
 
