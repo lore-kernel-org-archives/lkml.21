@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.59
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796658438;
-	b=JBoUkp++D+ozEvfm7nNYFFJnN4ejWp9zBaRmbti6ZL7butwn9eMx/HnxgljMrs9zEBYX
-	 07fnWfU2xYfUyIH1BUUypnSYjX0leTGJgaJ3eahZpx+Mt3h8bMUo+lv8CxSO437bT1zYM
-	 f6W4FAEQtYcxBuTJ6a9ur7t56ey0fwjByI5C3qd5jPFZX/DYrmadn8zpPYBvwJXilnJFT
-	 5QWysUQfCWx9b2krdlILr1J3wCClAwCh4cf2H24bqGbu3OinUJ5jySe92KSFTjUFO9kv+
-	 0GOnR4MO1QqlEdiMmjClV9FoPjteRmOVVlHPUHOpd5IUphAHeADpeW69a1Vhn3at0kw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658438;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=r64hyTmPWcZXeUcNZw5gWl1huQ591WfKpQR9lCr8rQY=;
-	b=5VpP0MCiJg6POXKk4IgnqXfJ2FbgkqDIBoFXtdAKbqkEQPFeC2LSap0SUOwbvvXR09RQ
-	 q/Sz4BpTwf0yijKd9jmSQSn7WWRvmSj35kRYK7fBQN8XQg14KOTKZhEpSahwD0ZGUF3hx
-	 Hv7CrmvtS18CHKU9upk9WkHk0jBjp5KyCHblttzS+OSlcNiV29o7pcp4BC293oSLKRK3n
-	 ARZgIJqc0l2XRQIZga585oUsfLqtxDZCh+HJYNjex1fnmGNKMTZcexfSzbMYjVOFtpctG
-	 7gs41qHVmyHb0QyRwCwGdEbB39dQvJwvJBPLsGd2+/ENzGhxfte3cwdffLT94/w6DEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iIKPTx7T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.59
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011059.outbound.protection.outlook.com [40.93.194.59])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796658473;
+	b=Q+rmgt8C3kJn5cvrpjGOMF/9v5qub4q0LipN2POYbmZ+nJZNe/mEVcctJaEE0y48S8jO
+	 rq5l7DIsE0ht/3XTNW5cNv6n+FRwZ8LVB3SpNQePCuT3bMtj9kPgMkh5RCTKjjWFXEFAZ
+	 lxL0SKFpGcx8uCx2hxveOCEOOg49esAQyqXcXnTuZhImNgRH6EhlJvIAKOM7mp87DWJDN
+	 WHZtBI7UPDFNgcF8lNCQW+p+Xbgtk4M505odPLwfz+Q+BbFy+CpzwpnWxjrWLGqVzxXZp
+	 eZhd+Zvkqc1ZB74tWmBZOSO9VxHgDzLEexgDvNmtS3I+eitD/jWSczcL5oR93Vkb9Tg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
+	b=B2fIvq1K9ncGgp5Qb4UDi3TkL8xfDt+ASgWE2lupGaIlMVHYj5Fek3vgHH4iVdQsuypK
+	 Uxjwm+qq6oeK1B5YohlGJgTQBAelnL7tiT4h3MPtTEpyiy59d3JP2aEpurdNV/UDbCH6N
+	 oHSTwu1DvfOO9i1StX6XYoYW5MKM3s92tqvIM1J1V4Lz0S78czsp10RhU1GdeIgUD4rYQ
+	 MDgb76ATCvanrKTi+PQ6DdvxtdJtmyYJgoWlfDyy78fWHPSsn+R9h1yivFPo2F2SgAM8i
+	 16bla991VxxXWbdMRX8cCEIxebvZRVYEuxxyaf8dfkcWInajq+Jo01vFKtaveuGeLRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBF5606A326;
-	Mon,  7 Dec 2026 15:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DBF5606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F61606A31D;
+	Mon,  7 Dec 2026 15:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F61606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iIKPTx7T
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HXtsgrVY/pCShgry4kY5EqpVINV8URn5fFnHFvtSnCa2nh6JAXxgquQaA2uncKgKqQTOX8yGdxjYg9A2pJsoZ1zVK/3qE7ACWEJ0uIO7+7WVTJ6dqRQeIpsz5rLqcnO8B6UT43tD7OHnymx8pMDCyh7BpHF8xxhpK6nvGJZ+LAYexBD0ceD+MUkQe3QQdThfpY7tGBXcRRcnb0Itwjw/Vm9ex1Pg7I1R6bF+ac+b2kz+PWontHJkGI4Z69Fe+MtKsJ/VXx/QEbZTu/X8f/6AmnRlo+RUkBzTDXwBdmrgev3Zny8tkMXFexAWVW6+7mqsB1yXvKSyzBS5Q+npEH4Kyw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r64hyTmPWcZXeUcNZw5gWl1huQ591WfKpQR9lCr8rQY=;
- b=GUPBiJRGVHLhCjR9lsS5ixa0v5eCoIeizkYY/Ssvh/M4nndRaCW1IPAzwL7VJ+SHKT91gNlIiN/nLb63ZHokSaNf1J+Seaor1O/Pp55Mh+RiPvNzTICCLIkfGXyyyVzPu/GF0SEaGF4rQekDUYiskhrd26VlA5en8twy9Y7HRjjoOVcBdo3OTUNV4AoYk1cT9nMQTxS9XbY6fqQvLzCiajSAbvnLXPWWNSPJxnqv+fgxsCx1lDt8WL6E7gqowYEJ8XMDP8ZQkPyyKvPHyIRkmuhWnueru45XHxRYRwNqHD6vnv/C3/IPQgMBVfbK5hHb2+R1KyHwElmoPuQ6xLVXrA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r64hyTmPWcZXeUcNZw5gWl1huQ591WfKpQR9lCr8rQY=;
- b=iIKPTx7Tx6OT8Nm/xGWeabcoifSEkzH6sll4ZmzC1TUGGF/5oW49bpmaS45SuON5q1kHedOHUYFKrFxswdtfv1fCWKcywJ7ACwBUrQu64Qm4OSJwHLucPCqOO+ZHKrkzG4gSqBa0aCLg/RpdlR284xopChU7JGPUOWgeEiS1RrqaKjk0VCHZ5AegLZARohJX6TmYlE4dXqv0mdYxeo2sEL8JJu3LXDuEGD6xKs5mnfQkmdVkDeI8C78v/QIeQjqzNTd2nXF/qy8B4IhommxGRc/Dd23hoY1rdqAwqOlW/rFhCBo39QATa77GOhQsIpBsBOc1sP0v6QTcO4zH5Fkilw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5126.namprd12.prod.outlook.com (2603:10b6:208:312::8)
- by LV8PR12MB9184.namprd12.prod.outlook.com (2603:10b6:408:18f::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:47:09 +0000
-Received: from BL1PR12MB5126.namprd12.prod.outlook.com
- ([fe80::c3e7:1bc5:2b91:1cfe]) by BL1PR12MB5126.namprd12.prod.outlook.com
- ([fe80::c3e7:1bc5:2b91:1cfe%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:47:09 +0000
-From: Jan Bernloehr <jbernloehr@nvidia.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Leo Yan <leo.yan@linux.dev>,
-	Will Deacon <will@kernel.org>,
-	Mike Leach <mike.leach@arm.com>,
-	John Garry <john.garry@linux.dev>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Matt Ochs <mochs@nvidia.com>,
-	linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing samples
-Date: Mon,  7 Dec 2026 16:47:06 +0100
-Message-ID: <20261207154706.15694-1-jbernloehr@nvidia.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <640ec2fc-12a8-4ea2-9332-4c8285204db1@linaro.org>
-References: <640ec2fc-12a8-4ea2-9332-4c8285204db1@linaro.org>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR4P281CA0041.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:c7::11) To BL1PR12MB5126.namprd12.prod.outlook.com
- (2603:10b6:208:312::8)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796658474; x=1828194474;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
+  b=MMTKE+gVI8KmLJSV0SbSjlWhG8L/WLzWEuTk4MlF1KwjDWMpFoC3pK/d
+   s7Idd9EhHFLawFoBCi7c6dlw0xNn3VdM9Zje/4VUlBgg2W+VuUiM15Rod
+   y0sUDE8b4qfdu7MoHcA2OtPNw0/mjHUxxC9+IIG8YhwSDJx4KhKdand9o
+   oUEKyjpvbOND/8Ghth31BMQ1D+QzoYNg+Rpb6PzFp5T1PEMBXmcCRO0Or
+   75Ovh6rtZF1COHINjRGu6df3pMxfZ01ZDeRuvgWa0P2xy8ZMQ9xocRAun
+   QIew5/M/g0ld92fBenwH0Gq21J3lf5AsnSX4NBcm6ZI2lbWMxoG8Y5lu2
+   g==;
+X-CSE-ConnectionGUID: FobG6lC+Tp+ssgSMSiyj+g==
+X-CSE-MsgGUID: kkAeDwg7Txemr1Gtx/qTjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5577998"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5577998"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:53 -0800
+X-CSE-ConnectionGUID: GVuZbny4RA2Lg+p+/TVyng==
+X-CSE-MsgGUID: j/ePk1tsSm6T3T5cVh4RfA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14523282"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:48 -0800
+Date: Mon, 7 Dec 2026 17:47:45 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: r4nd3l8888@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-input@vger.kernel.org, mfd@lists.linux.dev,
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+	Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v8 06/10] power: axp20x_battery: Support battery status
+ without fuel gauge
+Message-ID: <axbVIcer-mStKBp2@ashevche-desk.local>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,107 +92,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5126:EE_|LV8PR12MB9184:EE_
-X-MS-Office365-Filtering-Correlation-Id: d6693d3c-23d2-4fd0-bfeb-08df54795a18
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261026121527099003|261021121427099003|21046099003|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info:
-	HqT6V/fu3kwTPBTEIygLXJjLC+rWHM4zSlYgq0m2Z3M/UYjY8Wy+AVZdzJ8o+IQJq6ASqez7pjg2+MQbxou0cLDsBASZ9awnm0aKIbWSd8wjbc7Zk4Z9vj5siGJfdgUf1BeUnVJWUWXxTlT23jHdYdCs2Eh/kzMYPdUcAzfku5S+4SxZn+etXifz1Y8/urIV+wVVEAsaMaH1zbP8FcY9fL0K76yQyEuqKgK6RqrX3JbJ+kBQHZ/8k0/xIII7/opBdqoxbb3Pu7TGy4cI9n60jUzek4skO/O1/puLTOWvJalgM2ZsPdQ8Qhx3wB7z6NKEbVNdaSnJTDSAI4p24X893G/fzkF3m7D7or10zCBz+F6zH7xswWfhrJDb5mfgr1Qdb7pDuPBvXeSigmoobrcUZLUAGclE9B1DRy6mWZ0Sdf94Ya9sOigbOssuENVttkbncmQT7VaOawbHpruzR5jCqx0xA16tWeZ/yoc8h0tgRmAaxylyAiieV0KCPDnSFD9rtNM0lmZyK8ahrZxZXHKxEC2Ry7yM/cgjH66DMnUXiCn3q/wiguTPS+ZV5vecyDDUGbgedqJFQ964A9Nm39aUElqPo9LgRFe5m9/u+gPACM6t7NHUmAXMwId6xOuZLp6TDpnCY8gaX56XbbMFyyF+Pd8iQ/6M6oa+mxFeCPeccV4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5126.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261021121427099003)(21046099003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tORigxIVVPXc9fiwAZrFTQ2asTyGgz6/qPZAchLTWvpSYpp33/KJL+G+hA2T?=
- =?us-ascii?Q?QmHm9qVcdRsaPd7lb1ASXjKX3akjng8BEA4r67sO4LRTGVgTJepo169Sn6A0?=
- =?us-ascii?Q?6kVGxMHDuu0Az8tInWRy2ZnnRArDaOusvlIMv9uRO/XWinmUGprC0N4Oml6H?=
- =?us-ascii?Q?eouQXCJwn0+y8hbvuv/1J3IzOlwV4+EM/S9QhPLZK43UoeOYFftt26kfB12k?=
- =?us-ascii?Q?VhP/ip5A1Xr7Gp4NZ4lGFhCSHwD006TkPpMRrgOvO5Sah3jsoAPcSWi1K0jw?=
- =?us-ascii?Q?nv3/gSou6hNPuRS+5UKS3Y+l9tirddCJs1Rf7FM343C87sh0nUmCPhT9kqVl?=
- =?us-ascii?Q?/7BiRVo01+u7gsLWuZQcD25bJi+cD+cAJoGnEsWOozJFXn4B4g3xaltODJO1?=
- =?us-ascii?Q?TqrdH4xsdICoDQSdIEHF03qu0x5SlIaxifobgBIu8vloUzOjabv46anftrcp?=
- =?us-ascii?Q?AlbAzdGrQxwxkLE/z9z5T9LsqlkkOH//IPrmlYOwlDjGtpfN4o257kKMJby5?=
- =?us-ascii?Q?fObPH5ghWUNBFrIc0XRyM7jLcv1IlOsXfH0u79A+EIuW70h8oAjpv1Srt+r+?=
- =?us-ascii?Q?PA0JJMNPScPghdKDxMkNZYmnRXdBqT1FOJpXhRAiDaXrG97plnwqnDEmdnz0?=
- =?us-ascii?Q?Mw/eTJgb9e1MIm+Kltav8U1lW5Z3JAA15sieYzWeTupe0lKbmlG1tCT0ut+h?=
- =?us-ascii?Q?VSXTKPzZsSAlv3sGwAUgJeq+316DG3UbyNCMS03Lb9HoMzB3VhwF9InraECq?=
- =?us-ascii?Q?V2fabC7NdVajwCZHwVtSyFFabepbDndfGbyhqpHr5NaC3dKbwmlYCObs0nJN?=
- =?us-ascii?Q?KH/7YHjsMgbjLUg+czWDxtIIHj/gct7wzwsz9VBItYG5EdjLHQK67drylE1R?=
- =?us-ascii?Q?Azo39KtsOiCd4RYLBTRuZOPTctsurxcMjOLKxwJ8FaGBRh9ZNdFTpjQUBmKj?=
- =?us-ascii?Q?Gy3M2lFUhoAEf6+rCiYe6CWW2dueFvKUdZJmZQh2NAC0ONy81HpJL0Z8Dc3Q?=
- =?us-ascii?Q?TsIoYq3583qmvo/02bjuAUyCdkoJ3K1cblhW+fKAp03uQscyZr7eQKTs8DtE?=
- =?us-ascii?Q?nAa1TFuAwQfP/f3KdqvByD3Qc1YjWO6eltm/dVG0kqffLLs8f9NUmOQORikp?=
- =?us-ascii?Q?4JBwhadK6mE/jYDn5yZZWMjOSBbB3s0z0/CQPNtfuPnXR1mGdZ5+8hEaLD4N?=
- =?us-ascii?Q?BImm1Up51Jde2GmGCPZkz5JNe6TKsMCebTS46GDJjMnf6cCAGitdDeYjFvhn?=
- =?us-ascii?Q?KYTC5JbBWVF8uJA3Qwmny/fkqgucjJiWjpkDJve7fhXOA5YepgbOee7YbQbi?=
- =?us-ascii?Q?6Wei7tMz3NQRf7DcL2nEohZIrO9fCqPfkqApzXkayagv80cYbb0cQ8VVBH8D?=
- =?us-ascii?Q?7ya4A4ufnvsqmsiErzsg39Rt/X1HaHc6Svd/ZedPse8OYWIXa3JQpaw7qkUd?=
- =?us-ascii?Q?Q84PZX8skC7HjU/lHM2SVNOgtGu2RV6E5A7yKAGVBm+dXNbH9F/2sJmxl+2c?=
- =?us-ascii?Q?X9kXZKAP5dbDDX14MlBSoPiKNPbF4sjQI99r5gxwWUocNIn2XFO5sXS+KVMM?=
- =?us-ascii?Q?KWw/RuxNJYnaGXR46EQB9R99/tRLC1Ibgr+CmZ0McZ8pW/fJX4JV58zBRPPb?=
- =?us-ascii?Q?QFnJQ74wzPlyCavJzIVLfH77qPbJx3R6izgXvCmMHkalZw+SDJGdX1ATJw9h?=
- =?us-ascii?Q?tFgV5oaoa8D3POkkpINAwxD/99p3iLMZT0r/+j1Bsh/MCsnbZVAxzQPvaisd?=
- =?us-ascii?Q?wpC8Zqc5XQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d6693d3c-23d2-4fd0-bfeb-08df54795a18
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5126.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:47:09.1808
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FlSZSSRU0Of8OmkXOYqZvjTJH165Ak+qFEZuvaVSGXmgNcKh27V7pY+I1rGI6078oK6PPVeC4TjZXvix4cgBmw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9184
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 01/12/2026 11:56, James Clark wrote:
-> A zero timestamp could be V2 erratum 2813408, but "days old" would be
-> something new wouldn't it? It says that timestamps could only be "zero
-> or off by one tick in some cases".
->
-> I think we should dig into what the root cause is before coming up with
-> anything. Can you share a perf.data file that has the issue? Maybe one
-> file with the 0 timestamp and one with the days old timestamp.
+On Mon, Dec 07, 2026 at 01:39:26PM +0100, Molnár Máté via B4 Relay wrote:
 
-Hi James,
+> Add a "has_fg" flag to indicate that the chip has a fuel gauge.
+> Report battery full status on chips with no fuel gauge using the
+> battery voltage, unless charging is disabled or there is no battery.
 
-Agreed. The big files from before weren't kept, so I recorded short
-sessions on GB200 (Neoverse V2, 36 CPUs per job), each:
+> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+> [Molnár Máté: rebased onto the current driver, which now has per-variant
+>  descriptors and callbacks; dropped the review tags because of the rework;
+>  move the check into a helper, check the charger enable and battery
+>  presence bits, use MICROVOLT_PER_MILLIVOLT, set has_fg on the AXP717]
 
-  perf record -e arm_spe_0/branch_filter=1,event_filter=0x2,jitter=1,period=1048576/u \
-    -m ,4M --sample-cpu -- <1 s busy loop pinned to each CPU>
+Instead of polluting each patch, just make the summary in the cover letter,
+more review rounds more changes more pollution here.
 
-About one in five per-CPU traces starts with a record whose timestamp
-is left over from the last SPE use of that CPU:
+...
 
-- Back to back sessions, about 1 s apart: 34 of 180 per-CPU traces.
-  The stale timestamp is either exactly the last timestamp of the
-  previous session on that CPU (10 cases) or 0.1-1 ms after it (24).
+> +/*
+> + * Without a fuel gauge, report a battery as full when its voltage is at least
+> + * the recharge threshold. According to the AXP192 datasheet, charging restarts
+> + * when the battery voltage drops below V_rch = V_tgt - 0.1 V.
+> + */
+> +static int axp20x_battery_status_no_fg(struct axp20x_batt_ps *axp20x_batt,
+> +				       int *status)
+> +{
+> +	unsigned int reg;
+> +	int max_uv, bat_uv;
+> +	int ret;
 
-- First session on a node: 3 of 36 traces on one node carry an
-  8.4 day old timestamp, 6 of 36 on another a 10 hour old one. Both
-  times fall inside an earlier SPE profiling job on the same node; on
-  the second node, at the end of that job's 20 s recording window.
+Keep it in reversed xmas tree order. Also I would distinguish mV and µV and use
+SI suffices
 
-- Zero: in an earlier run on a node up 2.4 days, 6 of 36 traces start
-  with TS 0. I found no SPE profiling on that node since boot in our
-  job records, but I can't rule out other use. So 0 may just be the
-  value after reset.
+	int max_uV, bat_mv, bat_uV;
+	unsigned int reg;
+	int ret;
 
-The records themselves are new: the PID in the context packet belongs
-to a process that only exists in the new session, and the PC and raw
-bytes match nothing from the previous session. Sometimes two or three
-consecutive records carry the same stale value, even across a context
-switch; after that the timestamps are fine.
+> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_PWR_OP_MODE, &reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!(reg & AXP20X_PWR_OP_BATT_PRESENT)) {
+> +		*status = POWER_SUPPLY_STATUS_UNKNOWN;
+> +		return 0;
+> +	}
+> +
+> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_CHRG_CTRL1, &reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!(reg & AXP20X_CHRG_CTRL1_ENABLE)) {
+> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
+> +		return 0;
+> +	}
+> +
+> +	ret = axp20x_batt->data->get_max_voltage(axp20x_batt, &max_uv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* IIO reports the battery voltage in mV */
+> +	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_uv);
 
-So it looks like a timestamp from the last SPE use, however old,
-rather than only "zero or off by one tick".
+	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_mV);
 
-I'm sending you two small files off-list: the first session with
-8.4 day old timestamps (first records on CPUs 7, 20 and 27), and the
-back to back session after it. I don't have a file with TS 0 at hand.
+> +	if (ret)
+> +		return ret;
 
-Thanks,
-Jan
+> +	bat_uv *= MICROVOLT_PER_MILLIVOLT;
+
+	bat_uV = bat_mV * MICROVOLT_PER_MILLIVOLT;
+
+> +
+
+Drop redundant blank line as the below related to the above assignment.
+
+> +	if (bat_uv >= max_uv - 100000)
+
+100 * MICROVOLT_PER_MILLIVOLT ?
+
+	if (bat_uV >= max_uV - 100 * MICROVOLT_PER_MILLIVOLT)
+
+> +		*status = POWER_SUPPLY_STATUS_FULL;
+> +	else
+> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
+> +
+> +	return 0;
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
