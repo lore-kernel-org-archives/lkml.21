@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626308;
-	b=zKgu0Ym/PTVjFgZ9wZYmwA0yVTh2dDX9jZ/LSysM6I7BPxq2hboFtSchLdljox9D/Yp7
-	 vWKZe5IBIVW7MJFIXBFIGp+eO1V6cdLp9gLmt7hkrTIBPvVGfAAa5JLMvvbvg4/ng8aQ3
-	 p0Yt6eC+WqhuRlZc4eUbYWy7hVfmkfh2pb13h4PLKWChkjOIiOITm30L3FUs5hvBR+FXK
-	 GZYHe5W5r4kpGLfRa9//yTRrjADHHIthMBAu8bGyvsoGCM6p5l7Ekfy1Qjtlf940mxclY
-	 +Ol0+9cBK8SRBZFg61AyxvFEr0C2qNse46Bpb6FblyrxKkzguGcjAhRfm4QjzIR+fHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626308;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=b9IsKC7+guQVeicoAJtCtzrKK7lN/hAgv7Hkzszcd9I=;
-	b=TjJ7qSH/gfwvUnF0r5XglS/Mb5oYvec6tEqw7dnXu1ru86wG3hiObHaotqqzimxHbztP
-	 4Hpy0DzR30dUKxRQ45kyW2Ko8Z0IdRzMzt6wGzg+XVNQjgLwZ/3ODNV+bDJcgd5KW57u0
-	 nZ1Citvf8uWO2TSgL7S+ncvKzOvGnsqcf1gWxd1MxvtYCFeBfZdC3Fba32BX2K14pU1wL
-	 DhsF83qZXCPZTq8bzYnJcxVCx913UEk0MrKB0VdxxPbp2zVn/urf3HdFOnhbjncjgjMeZ
-	 2lqwcawMoL8ClDk/hZiLBi3pJNDX05z+cq5jkEb3FHWfBrOph+zSec+elenj4Y9pNKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=o3Iy+twY;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796626380;
+	b=WSMuHT/hjbn84XlDBSRRzmAQa9UAEPUTdgkCBxkSsmLvRHYXfA1DqApTD8Lv/46C26yv
+	 Wnww70Yvr/T7mp20IUzUupJ2cLl8oa8S8/G/YwAAx4GQXEvj+8jw9TZQmGtrL0KCe45Z2
+	 2hdT+1ypFrIUqY9F+dCHAvqPU/ZTop1JydnJzvoQOzr+yBA7IWp0Qikf+dvhNNe3n+zKd
+	 XtNFUL/cTBwsoBA4PrbgdaKl66w6wGSKBTU8A5u8ZUxIOlQcKWE7JLVa673XUc5TDHc/8
+	 mTRh7PWkhkG22nLIrOFylBMp5iNN4yjGTGOTyuovKk1dm/gt7rOsl1JRn+k0z6Ba30w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626380;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lY4aXfLozhcalg5BUNiAdMocnDcaLODHOoyW0zBiL74=;
+	b=bdPYaypIxj/LvFFcbFWf7I1wLc2FU5z4F+iKcEKGd9yQOIiUBospRjC/z+K8v3pSyKWx
+	 jCG3Jkop7DabvPo5IeJ2psen+6Or2VdHZDNPByguv+gVe5jA5+73o1YXTawnScRvq0LPe
+	 N2RJq78Vg2FUiLtFgbAGR/A/RHnOzgufJvjeUfTq4FisqNjzkvbSK6Xt/afXBxnj1mTtz
+	 YOn40g6W7tBQoG2blADkxfWivAGGV+/Ho2ca269ShxBmoBM/YQCNJEydn97IrbvBcubxr
+	 MMPCvwo1G/ryTjqN3knMdjaz5oKRbF6ugPjQ9c0xHQ1s70pzVP9dLeyvqyi7FioPFuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A814hYKa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EF6606A337;
+	Mon,  7 Dec 2026 06:53:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A814hYKa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796626380;
+	b=XeRd7VaBsBirOBGbpgDKiHAI0FDX18p8ymmEXZ0b+DaUFBVEXez/HByL852kL2YBrFXP
+	 SVEJukQpkK7EzRgmlN2xrV7sKpXUpdGnUw+iHno4bFH2s0PJsYECNh6pZNCzohjudSQix
+	 TZdleIy/OQKBQV+V7xHx1D9hBPk5YYitZJ/UH9hsszCBylLMOFAQgfcp2slubXsYMVyHF
+	 vEhFaBAvLQz5ejikIPU5B6rkHbzKvzpwY1y5hgUm2R7HNWN/K4QbYKugEpevW3gzb4Wfm
+	 dqvBcPuDG6PIkZzX+Y280dtprhg69mHAekLZAkeAQIo8MSWk+P8RvuJh9nknn6Gho3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796626380;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lY4aXfLozhcalg5BUNiAdMocnDcaLODHOoyW0zBiL74=;
+	b=gyGW47LL7fbjDjntMkOMxuHIVF1CAAWl4k0rEv3DP0oktAvWjv8hJA69ip4O5bNZr2Rh
+	 opjbcDiDaAEEVyG4DS6WGoZoWR6h9OmqxupjBnXEMg1ZUP+1/coou29vmz6JCwuOwHbj+
+	 u5mS0JCeGjdT/rWxd6JduNm5aemx24d9e1qVZ3UTsbtOe+H6J6zHfplT2hqcJqiWKeNtF
+	 K71PcMXekwkUMmzgHBE4hOeMuRbuZNwvZUM8OmE8UifaV3Bg/F/tkgPqUAMTDv1SaFH94
+	 8R41MTVYhm0wV1te75E2C04uoM91ttkHZCLVWHyZuTW7uB8mbfUaB22T/1h6/1biFLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E56606A31D;
-	Mon,  7 Dec 2026 06:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E56606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=o3Iy+twY
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jjXnp6BFbz8sfB;
-	Mon, 07 Dec 2026 07:51:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796626302;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=b9IsKC7+guQVeicoAJtCtzrKK7lN/hAgv7Hkzszcd9I=;
-	b=o3Iy+twYIwZ+rkO27sLy4j0y48QNhf4kgxw3tNr1N++L9cFJ31HLKzLfLoKvW/oYV6v+uH
-	8KMie8ranZ8PuCZGrtH5+BBuoJ+/4ELIsmIIwI1QB2cs+71BXpEdqkdEJbcCtJlVopbBRL
-	kVxK+06vrnZ1p4OUP0BBgu50diFBNnPoyafk8Bys6XkTj7SGDeZTWrMAH/xubnigmIRok7
-	J3Jtxu8enI0pdBCKsVpB7NoJAp6Ftfb7lRpOjqVzsfxTTRgEaKc0N+PGmhj+hbhGwiXoOS
-	pgJgHkJt5Q4TcZiI0ShnP7sZvNxcVfA/QcOydxJrDld1RHjQ9/CDXR/5NGhD0w==
-Date: Sun, 6 Dec 2026 22:51:41 -0800 (PST)
-From: vdso@mailbox.org
-To: Naman Jain <namjain@linux.microsoft.com>, haiyangz@microsoft.com,
-	wei.liu@kernel.org, decui@microsoft.com, corbet@lwn.net
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mhklinux@outlook.com,
-	romank@linux.microsoft.com, skinsburskii@linux.microsoft.com,
-	muislam@microsoft.com, anbelski@linux.microsoft.com,
-	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, hargar@linux.microsoft.com,
-	ssengar@linux.microsoft.com
-Message-ID: <704716426.151248.1796626301285@app.mailbox.org>
-In-Reply-To: <536228749.145221.1796624027061@app.mailbox.org>
-References: <20261203112422.52576-1-namjain@linux.microsoft.com>
- <536228749.145221.1796624027061@app.mailbox.org>
-Subject: Re: [PATCH v3] mshv_vtl: Add a per-CPU transition statistics ioctl
+	by smtp.kernel.org (Postfix) with ESMTPS id 7045C1F00A07;
+	Mon,  7 Dec 2026 06:52:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796626380;
+	bh=lY4aXfLozhcalg5BUNiAdMocnDcaLODHOoyW0zBiL74=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=A814hYKaBvUGI3MYwH6PMCjN0Jt9Kpg0F3vlwI60CwM8YnFJ5xwijDXEmUf0T6dK1
+	 m+O26CCuLj0VoY1nuKi2J+QY6IHSdKVmSF5xt/wcSP//scuPAroupBD7ZQBDucq/Ne
+	 1jXAmhp+63hM3iADm2w3YH2gOJJdk/KZxxkPTDmXK0CBQXHaEmOrQynk6NUzLKwBWY
+	 Jx/VwoDt7m+ixkg9Mu+ZLNjCxs+z1pwmE2JA+nOGS3Vs23MzoLyVuVAEqWakV7WLmp
+	 ClaJG+QlJ5LGhzVwAXQiUOQH9uDXlQlQc1T3EkGRdyiVNCpo9xa7GvKjPHeXSVf6HG
+	 uzDdUZCLL0/wA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F075C50B2D;
+	Mon,  7 Dec 2026 06:52:58 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v4 2/2] nfc: rawsock: avoid synchronous target
+ deactivation in rawsock_destruct()
+Date: Mon, 07 Dec 2026 14:52:58 +0800
+Message-ID: <20261207065256.457-3-luob87709@gmail.com>
+In-Reply-To: <20261207065256.457-1-luob87709@gmail.com>
+References: <20261207065256.457-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,386 +94,269 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-META: dh9tnwttbfiyhk3ccgt8spn4ms1yecho
-X-MBO-RS-ID: 1053302aae6761c3f0b
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626376; l=8579;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=zJu8NrExeS8+/KVEXU4H2ZPjS4jvTsxDQmVNYAWkfLo=;
+ b=eN+Ns8MrRyw7GElPSoWvqJJT4XnwfVqHW/76/T6dFpX61I6pxfOE4Wepm8uZz/KJiwEgNtsEr
+ nIHaNWovhW/AHFHrV/M0hxgx1j8m5tvsTAB3TFnUpSnMYv3HLvydeXI
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+
+From: Bin Luo <luob87709@gmail.com>
+
+rawsock_destruct() currently calls nfc_deactivate_target(), which
+acquires device_lock(&dev->dev) and, for NCI devices, invokes
+nci_request(ndev, nci_rf_deactivate_req, ..., NCI_RF_DEACTIVATE_TIMEOUT)
+to synchronously wait up to 30 seconds for an RF_DEACTIVATE_RSP/NTF
+exchange processed on ndev->rx_wq.
+
+When rawsock_release() drops its reference while an nfc_data_exchange()
+is still in flight, rawsock_data_exchange_complete() drops the final
+socket reference directly from ndev->rx_wq (inside nci_rx_work()).
+That invokes rawsock_destruct() -> nfc_deactivate_target() ->
+nci_request() on ndev->rx_wq itself, causing ndev->rx_wq to block for
+the full 30-second NCI_RF_DEACTIVATE_TIMEOUT waiting on a response that
+only ndev->rx_wq can process:
+
+  nci: __nci_request: wait_for_completion_interruptible_timeout failed 0
+
+Deactivating immediately in rawsock_release() without waiting for an
+in-flight nfc_data_exchange() would race with driver completion paths
+such as pn533_data_exchange_complete() operating on dev->resp_q.
+
+Track whether a data exchange is currently in flight under
+sk->sk_write_queue.lock:
+
+- In rawsock_release(), after cancelling tx_work, deactivate the target
+  synchronously if no data exchange is in flight; otherwise mark
+  deact_pending so deactivation waits for the in-flight completion.
+- In rawsock_data_exchange_complete() (on both success and error
+  paths), clear tx_in_flight; if deact_pending is set, transfer the
+  in-flight socket reference to a dedicated unbound rawsock_wq work
+  item (rawsock_deact_work) that calls nfc_deactivate_target() outside
+  ndev->rx_wq and then drops the socket reference.
+- Keep nfc_put_device() in rawsock_destruct() so the nfc_dev reference
+  remains valid until deactivation finishes, and destroy rawsock_wq in
+  rawsock_exit() before unregistering the protocol.
+
+Tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) with:
+- tools/testing/selftests/nci/nci_dev (8/8 passed)
+- deferred deactivation invariant tests (10/10 in-flight close deferred
+  until after completion, 20/20 idle close synchronous, 5/5 error path)
+- 300 single-frame + 300 multi-frame virtual_ncidev teardown race loops
+  (600/600 deactivations, 0 timeouts, 0 KASAN/LOCKDEP/WARNING reports)
+
+Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v4:
+- Resend with 8bit transfer encoding; v3 failed to apply because
+  quoted-printable mangled '==' into '='. No code changes from v3.
+
+Changes in v3:
+- Fix race with in-flight driver completions (such as pn533 resp_q
+  handling) by tracking tx_in_flight under sk_write_queue.lock and
+  deferring nfc_deactivate_target() to a dedicated unbound rawsock_wq
+  work item when close() occurs while an exchange is still in flight.
+- Normalize From:/Signed-off-by: author metadata.
+
+Changes in v2:
+- Resend cleanly via b4 web relay and include both dependent rawsock
+  patches as a threaded series.
+
+ net/nfc/nfc.h     |  3 ++
+ net/nfc/rawsock.c | 73 ++++++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 66 insertions(+), 10 deletions(-)
+
+diff --git a/net/nfc/nfc.h b/net/nfc/nfc.h
+index 82c5dfd..2819ccd 100644
+--- a/net/nfc/nfc.h
++++ b/net/nfc/nfc.h
+@@ -29,7 +29,10 @@ struct nfc_rawsock {
+ 	struct nfc_dev *dev;
+ 	u32 target_idx;
+ 	struct work_struct tx_work;
++	struct work_struct deact_work;
+ 	bool tx_work_scheduled;
++	bool tx_in_flight;
++	bool deact_pending;
+ };
+ 
+ struct nfc_sock_list {
+diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+index 2fa0f05..b8aa2de 100644
+--- a/net/nfc/rawsock.c
++++ b/net/nfc/rawsock.c
+@@ -20,6 +20,18 @@ static struct nfc_sock_list raw_sk_list = {
+ 	.lock = __RW_LOCK_UNLOCKED(raw_sk_list.lock)
+ };
+ 
++static struct workqueue_struct *rawsock_wq;
++
++static void rawsock_deact_work(struct work_struct *work)
++{
++	struct nfc_rawsock *rsk = container_of(work, struct nfc_rawsock,
++					       deact_work);
++	struct sock *sk = &rsk->sk;
++
++	nfc_deactivate_target(rsk->dev, rsk->target_idx, NFC_TARGET_MODE_IDLE);
++	sock_put(sk);
++}
++
+ static void nfc_sock_link(struct nfc_sock_list *l, struct sock *sk)
+ {
+ 	write_lock(&l->lock);
+@@ -68,6 +80,8 @@ static int rawsock_release(struct socket *sock)
+ 		nfc_sock_unlink(&raw_sk_list, sk);
+ 
+ 	if (sk->sk_state == TCP_ESTABLISHED) {
++		bool do_deact = false;
++
+ 		/* Prevent rawsock_tx_work from starting new transmits and
+ 		 * wait for any in-progress work to finish.  This must happen
+ 		 * before the socket is orphaned to avoid a race where
+@@ -78,6 +92,18 @@ static int rawsock_release(struct socket *sock)
+ 		__rawsock_write_queue_purge(sk);
+ 		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
++
++		spin_lock_bh(&sk->sk_write_queue.lock);
++		if (nfc_rawsock(sk)->tx_in_flight)
++			nfc_rawsock(sk)->deact_pending = true;
++		else
++			do_deact = true;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
++
++		if (do_deact)
++			nfc_deactivate_target(nfc_rawsock(sk)->dev,
++					      nfc_rawsock(sk)->target_idx,
++					      NFC_TARGET_MODE_IDLE);
+ 	}
+ 
+ 	sock_orphan(sk);
+@@ -153,6 +179,7 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+ 					   int err)
+ {
+ 	struct sock *sk = (struct sock *) context;
++	bool defer_deact = false;
+ 
+ 	BUG_ON(in_hardirq());
+ 
+@@ -170,14 +197,22 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+ 		goto error_skb;
+ 
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
+-	    !skb_queue_empty(&sk->sk_write_queue))
++	nfc_rawsock(sk)->tx_in_flight = false;
++	if (nfc_rawsock(sk)->deact_pending) {
++		nfc_rawsock(sk)->tx_work_scheduled = false;
++		defer_deact = true;
++	} else if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
++		   !skb_queue_empty(&sk->sk_write_queue)) {
+ 		schedule_work(&nfc_rawsock(sk)->tx_work);
+-	else
++	} else {
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
++	}
+ 	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 
+-	sock_put(sk);
++	if (defer_deact)
++		queue_work(rawsock_wq, &nfc_rawsock(sk)->deact_work);
++	else
++		sock_put(sk);
+ 	return;
+ 
+ error_skb:
+@@ -185,7 +220,15 @@ error_skb:
+ 
+ error:
+ 	rawsock_report_error(sk, err);
+-	sock_put(sk);
++	spin_lock_bh(&sk->sk_write_queue.lock);
++	nfc_rawsock(sk)->tx_in_flight = false;
++	defer_deact = nfc_rawsock(sk)->deact_pending;
++	spin_unlock_bh(&sk->sk_write_queue.lock);
++
++	if (defer_deact)
++		queue_work(rawsock_wq, &nfc_rawsock(sk)->deact_work);
++	else
++		sock_put(sk);
+ }
+ 
+ static void rawsock_tx_work(struct work_struct *work)
+@@ -211,6 +254,7 @@ static void rawsock_tx_work(struct work_struct *work)
+ 		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		return;
+ 	}
++	nfc_rawsock(sk)->tx_in_flight = true;
+ 	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 	kcov_remote_start_common(skb_get_kcov_handle(skb));
+ 
+@@ -219,6 +263,9 @@ static void rawsock_tx_work(struct work_struct *work)
+ 			       rawsock_data_exchange_complete, sk);
+ 	if (rc) {
+ 		rawsock_report_error(sk, rc);
++		spin_lock_bh(&sk->sk_write_queue.lock);
++		nfc_rawsock(sk)->tx_in_flight = false;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		sock_put(sk);
+ 	}
+ 	kcov_remote_stop();
+@@ -332,12 +379,8 @@ static void rawsock_destruct(struct sock *sk)
+ {
+ 	pr_debug("sk=%p\n", sk);
+ 
+-	if (sk->sk_state == TCP_ESTABLISHED) {
+-		nfc_deactivate_target(nfc_rawsock(sk)->dev,
+-				      nfc_rawsock(sk)->target_idx,
+-				      NFC_TARGET_MODE_IDLE);
++	if (sk->sk_state == TCP_ESTABLISHED)
+ 		nfc_put_device(nfc_rawsock(sk)->dev);
+-	}
+ 
+ 	skb_queue_purge(&sk->sk_receive_queue);
+ 
+@@ -377,7 +420,10 @@ static int rawsock_create(struct net *net, struct socket *sock,
+ 		nfc_sock_link(&raw_sk_list, sk);
+ 	else {
+ 		INIT_WORK(&nfc_rawsock(sk)->tx_work, rawsock_tx_work);
++		INIT_WORK(&nfc_rawsock(sk)->deact_work, rawsock_deact_work);
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
++		nfc_rawsock(sk)->tx_in_flight = false;
++		nfc_rawsock(sk)->deact_pending = false;
+ 	}
+ 
+ 	return 0;
+@@ -437,12 +483,19 @@ int __init rawsock_init(void)
+ {
+ 	int rc;
+ 
++	rawsock_wq = alloc_workqueue("nfc_rawsock", WQ_UNBOUND, 0);
++	if (!rawsock_wq)
++		return -ENOMEM;
++
+ 	rc = nfc_proto_register(&rawsock_nfc_proto);
++	if (rc)
++		destroy_workqueue(rawsock_wq);
+ 
+ 	return rc;
+ }
+ 
+ void rawsock_exit(void)
+ {
++	destroy_workqueue(rawsock_wq);
+ 	nfc_proto_unregister(&rawsock_nfc_proto);
+ }
+-- 
+2.43.0
 
 
-> > 
-> > Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
-> > ---
-> 
-> Hi Naman,
-> 
-> LGTM!
-> 
-> Signed-of-by: Roman Kisel <vdso@mailbox.org>
 
-Oops :D
-
-I meant
-
-Reviewed-by: Roman Kisel <vdso@mailbox.org>
-
-> 
-> > Changes since v2:
-> > https://lore.kernel.org/all/20261203054302.3544702-1-namjain@linux.microsoft.com/
-> > Address Sashiko AI review -
-> > - Use per-CPU sequence counters so readers do not block transition updates.
-> > - Cacheline-align the per-CPU statistics with DEFINE_PER_CPU_SHARED_ALIGNED().
-> > - Remove the contention-related EAGAIN error and update the documentation.
-> > Other changes:
-> > - Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl.
-> > - Add a flags field and reserved space so the struct can be extended.
-> > - Rename the count and timestamp fields to state the switch direction.
-> > 
-> > Changes since v1:
-> > https://lore.kernel.org/all/20261117081211.2063781-1-namjain@linux.microsoft.com/
-> > Address Hardik's review comments -
-> > - Rename the per-CPU variable to mshv_vtl_cpu_stats.
-> > - Change the ioctl number from 0x41 to 0x46 to avoid existing OpenHCL
-> >   allocations, and explain the choice in the commit message.
-> > 
-> >  Documentation/virt/hyperv/index.rst    |   1 +
-> >  Documentation/virt/hyperv/mshv-vtl.rst | 106 +++++++++++++++++++++++++
-> >  drivers/hv/mshv_vtl_main.c             |  77 +++++++++++++++++-
-> >  include/uapi/linux/mshv.h              |  43 ++++++++++
-> >  4 files changed, 225 insertions(+), 2 deletions(-)
-> >  create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
-> > 
-> > diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
-> > index c84c40fd61c91..9fcff8c0f7db8 100644
-> > --- a/Documentation/virt/hyperv/index.rst
-> > +++ b/Documentation/virt/hyperv/index.rst
-> > @@ -13,3 +13,4 @@ Hyper-V Enlightenments
-> >     vpci
-> >     hibernation
-> >     coco
-> > +   mshv-vtl
-> > diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
-> > new file mode 100644
-> > index 0000000000000..d28bc08686c81
-> > --- /dev/null
-> > +++ b/Documentation/virt/hyperv/mshv-vtl.rst
-> > @@ -0,0 +1,106 @@
-> > +.. SPDX-License-Identifier: GPL-2.0
-> > +
-> > +MSHV VTL userspace interface
-> > +============================
-> > +
-> > +The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
-> > +and run a lower VTL.
-> > +
-> > +The ioctls described below operate on a VTL file descriptor returned
-> > +by ``MSHV_CREATE_VTL``.
-> > +
-> > +MSHV_GET_VTL_STATS
-> > +------------------
-> > +
-> > +Return a snapshot of transition counts and timing for one Linux CPU.
-> > +
-> > +Set the ``cpu`` field in ``struct mshv_vtl_stats`` and set ``flags`` to
-> > +zero before calling the ioctl. All other fields are output; ``pad`` and
-> > +``reserved`` are returned as zero. Possible CPUs are accepted even when
-> > +offline. Statistics are shared across VTL file descriptors and accumulate
-> > +for the lifetime of the loaded driver.
-> > +
-> > +Userspace can check for this ioctl by calling ``MSHV_CHECK_EXTENSION``
-> > +with ``MSHV_CAP_VTL_STATS`` on ``/dev/mshv``. It returns 1 when the ioctl
-> > +is supported.
-> > +
-> > +.. kernel-doc:: include/uapi/linux/mshv.h
-> > +   :identifiers: mshv_vtl_stats
-> > +
-> > +Accounting
-> > +~~~~~~~~~~
-> > +
-> > +Each switch from VTL2 to the lower VTL increments ``to_lower_vtl_count``,
-> > +and each switch back to VTL2 increments ``to_vtl2_count``. Every switch in
-> > +an in-kernel re-entry loop is counted separately. Work or cancellation before a switch does not
-> > +add a transition.
-> > +
-> > +All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
-> > +
-> > +* Lower-VTL intervals run from a switch to the lower VTL to the next
-> > +  switch back to VTL2.
-> > +* VTL2 intervals run from a switch back to VTL2 to the next switch to
-> > +  the lower VTL.
-> > +* Totals and maxima include completed intervals only.
-> > +* The initial VTL2 interval before the first switch is not measured.
-> > +
-> > +The statistics work without tracing. They measure elapsed time,
-> > +including switch overhead and descheduling, not exclusive CPU
-> > +execution time. Only switches made through this driver's x86-64 Hyper-V
-> > +return path are measured. Intervals are not split by target VTL.
-> > +
-> > +There is no reset, histogram, or transition-history buffer. Accounting
-> > +adds two clock reads and short per-CPU critical sections to each switch.
-> > +
-> > +Current interval
-> > +~~~~~~~~~~~~~~~~
-> > +
-> > +The ``state`` field reports the last observed software state:
-> > +
-> > +* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
-> > +* VTL2: Use ``snapshot_ns - last_to_vtl2_ns``.
-> > +* LOWER_VTL: Use ``snapshot_ns - last_to_lower_vtl_ns``.
-> > +
-> > +Counts, durations, and transition timestamps are zero before the first
-> > +switch. The state does not prove that the CPU is currently executing in
-> > +that VTL. An offline CPU retains its last recorded statistics.
-> > +
-> > +Errors
-> > +~~~~~~
-> > +
-> > +* ``EINVAL``: The CPU number is outside the possible CPU set, or
-> > +  ``flags`` is not zero.
-> > +* ``EFAULT``: The userspace buffer could not be accessed.
-> > +
-> > +Reading another CPU's statistics does not send an IPI to that CPU.
-> > +Readers retry if an update overlaps the snapshot; they do not hold a lock
-> > +that blocks the transition path.
-> > +
-> > +Example
-> > +~~~~~~~
-> > +
-> > +Using an existing VTL file descriptor::
-> > +
-> > +    struct mshv_vtl_stats stats = { .cpu = 0 };
-> > +
-> > +    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
-> > +        perror("MSHV_GET_VTL_STATS");
-> > +        return -1;
-> > +    }
-> > +
-> > +    printf("cpu=%u state=%u\n"
-> > +           "to_lower_vtl_count=%llu to_vtl2_count=%llu\n"
-> > +           "last_to_lower_vtl_ns=%llu last_to_vtl2_ns=%llu\n"
-> > +           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
-> > +           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
-> > +           "snapshot_ns=%llu\n",
-> > +           stats.cpu, stats.state,
-> > +           (unsigned long long)stats.to_lower_vtl_count,
-> > +           (unsigned long long)stats.to_vtl2_count,
-> > +           (unsigned long long)stats.last_to_lower_vtl_ns,
-> > +           (unsigned long long)stats.last_to_vtl2_ns,
-> > +           (unsigned long long)stats.lower_vtl_total_ns,
-> > +           (unsigned long long)stats.lower_vtl_max_ns,
-> > +           (unsigned long long)stats.vtl2_total_ns,
-> > +           (unsigned long long)stats.vtl2_max_ns,
-> > +           (unsigned long long)stats.snapshot_ns);
-> > diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-> > index 8e374c02128f3..4cbb17a2a6402 100644
-> > --- a/drivers/hv/mshv_vtl_main.c
-> > +++ b/drivers/hv/mshv_vtl_main.c
-> > @@ -19,6 +19,8 @@
-> >  #include <linux/poll.h>
-> >  #include <linux/rcupdate.h>
-> >  #include <linux/file.h>
-> > +#include <linux/seqlock.h>
-> > +#include <linux/timekeeping.h>
-> >  #include <linux/vmalloc.h>
-> >  #include <asm/debugreg.h>
-> >  #include <asm/mshyperv.h>
-> > @@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
-> >  static union hv_register_vsm_capabilities mshv_vsm_capabilities;
-> >  
-> >  static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
-> > -static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
-> > +
-> > +struct mshv_vtl_cpu_stats {
-> > +	seqcount_t seq;
-> > +	struct mshv_vtl_stats stats;
-> > +};
-> > +
-> > +static DEFINE_PER_CPU_SHARED_ALIGNED(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
-> > +	.seq = SEQCNT_ZERO(mshv_vtl_cpu_stats.seq),
-> > +};
-> > +
-> >  static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
-> >  
-> >  static const union hv_input_vtl input_vtl_zero;
-> > @@ -158,6 +169,8 @@ mshv_ioctl_check_extension(void __user *user_arg)
-> >  		return mshv_vsm_capabilities.return_action_available;
-> >  	case MSHV_CAP_DR6_SHARED:
-> >  		return mshv_vsm_capabilities.dr6_shared;
-> > +	case MSHV_CAP_VTL_STATS:
-> > +		return 1;
-> >  	}
-> >  
-> >  	return -EOPNOTSUPP;
-> > @@ -649,6 +662,37 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
-> >  	return 1;
-> >  }
-> >  
-> > +static void mshv_vtl_record_transition(bool to_lower_vtl)
-> > +{
-> > +	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
-> > +	struct mshv_vtl_stats *stats = &cpu_stats->stats;
-> > +	u64 now, elapsed;
-> > +
-> > +	/* Only the local CPU writes, with preemption and interrupts disabled. */
-> > +	now = ktime_get_ns();
-> > +	write_seqcount_begin(&cpu_stats->seq);
-> > +
-> > +	if (to_lower_vtl) {
-> > +		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
-> > +			elapsed = now - stats->last_to_vtl2_ns;
-> > +			stats->vtl2_total_ns += elapsed;
-> > +			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
-> > +		}
-> > +		stats->to_lower_vtl_count++;
-> > +		stats->last_to_lower_vtl_ns = now;
-> > +		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
-> > +	} else {
-> > +		elapsed = now - stats->last_to_lower_vtl_ns;
-> > +		stats->lower_vtl_total_ns += elapsed;
-> > +		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
-> > +		stats->to_vtl2_count++;
-> > +		stats->last_to_vtl2_ns = now;
-> > +		stats->state = MSHV_VTL_STATS_STATE_VTL2;
-> > +	}
-> > +
-> > +	write_seqcount_end(&cpu_stats->seq);
-> > +}
-> > +
-> >  static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
-> >  {
-> >  	struct hv_vp_assist_page *hvp;
-> > @@ -672,7 +716,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
-> >  		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
-> >  	}
-> >  
-> > +	mshv_vtl_record_transition(true);
-> >  	mshv_vtl_return_call(vtl0);
-> > +	mshv_vtl_record_transition(false);
-> >  }
-> >  
-> >  static bool mshv_vtl_process_intercept(void)
-> > @@ -725,7 +771,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
-> >  		local_irq_restore(irq_flags);
-> >  
-> >  		hvp = hv_vp_assist_page[smp_processor_id()];
-> > -		this_cpu_inc(num_vtl0_transitions);
-> >  		switch (hvp->vtl_entry_reason) {
-> >  		case MSHV_ENTRY_REASON_INTERRUPT:
-> >  			if (!mshv_vsm_capabilities.intercept_page_available &&
-> > @@ -807,6 +852,31 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
-> >  	return ret;
-> >  }
-> >  
-> > +static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
-> > +{
-> > +	struct mshv_vtl_cpu_stats *cpu_stats;
-> > +	struct mshv_vtl_stats stats;
-> > +	unsigned int seq;
-> > +	u32 cpu, flags;
-> > +
-> > +	if (get_user(cpu, &user_stats->cpu) ||
-> > +	    get_user(flags, &user_stats->flags))
-> > +		return -EFAULT;
-> > +	if (flags || cpu >= nr_cpu_ids || !cpu_possible(cpu))
-> > +		return -EINVAL;
-> > +
-> > +	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
-> > +	do {
-> > +		seq = read_seqcount_begin(&cpu_stats->seq);
-> > +		stats = cpu_stats->stats;
-> > +		stats.snapshot_ns = ktime_get_ns();
-> > +	} while (read_seqcount_retry(&cpu_stats->seq, seq));
-> > +	stats.cpu = cpu;
-> > +	stats.flags = flags;
-> > +
-> > +	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
-> > +}
-> > +
-> >  static long
-> >  mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
-> >  {
-> > @@ -826,6 +896,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
-> >  	case MSHV_RETURN_TO_LOWER_VTL:
-> >  		ret = mshv_vtl_ioctl_return_to_lower_vtl();
-> >  		break;
-> > +	case MSHV_GET_VTL_STATS:
-> > +		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
-> > +		break;
-> >  	case MSHV_ADD_VTL0_MEMORY:
-> >  		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
-> >  		break;
-> > diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
-> > index 32ff92b6342b2..ae3167b93d256 100644
-> > --- a/include/uapi/linux/mshv.h
-> > +++ b/include/uapi/linux/mshv.h
-> > @@ -330,6 +330,7 @@ struct mshv_get_set_vp_state {
-> >  #define MSHV_CAP_REGISTER_PAGE          0x1
-> >  #define MSHV_CAP_VTL_RETURN_ACTION      0x2
-> >  #define MSHV_CAP_DR6_SHARED             0x3
-> > +#define MSHV_CAP_VTL_STATS              0x5
-> >  #define MSHV_MAX_RUN_MSG_SIZE                256
-> >  
-> >  struct mshv_vp_registers {
-> > @@ -365,6 +366,47 @@ struct mshv_vtl_set_poll_file {
-> >  	__u32 fd;
-> >  };
-> >  
-> > +#define MSHV_VTL_STATS_STATE_UNKNOWN	0
-> > +#define MSHV_VTL_STATS_STATE_VTL2		1
-> > +#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
-> > +
-> > +/**
-> > + * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
-> > + * @cpu: Input Linux CPU number.
-> > + * @flags: Input flags; must be zero.
-> > + * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
-> > + * @pad: Reserved; returned as zero.
-> > + * @to_lower_vtl_count: Number of switches from VTL2 to the lower VTL.
-> > + * @to_vtl2_count: Number of switches back to VTL2.
-> > + * @last_to_lower_vtl_ns: CLOCK_MONOTONIC time of the last lower-VTL switch.
-> > + * @last_to_vtl2_ns: CLOCK_MONOTONIC time of the last switch back to VTL2.
-> > + * @lower_vtl_total_ns: Total time of completed intervals in the lower VTL.
-> > + * @lower_vtl_max_ns: Longest completed interval in the lower VTL.
-> > + * @vtl2_total_ns: Total time of completed intervals in VTL2.
-> > + * @vtl2_max_ns: Longest completed interval in VTL2.
-> > + * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
-> > + * @reserved: Reserved for future fields; returned as zero.
-> > + *
-> > + * All fields other than @cpu and @flags are output.
-> > + * Durations are elapsed nanoseconds, not exclusive CPU execution time.
-> > + */
-> > +struct mshv_vtl_stats {
-> > +	__u32 cpu;
-> > +	__u32 flags;
-> > +	__u32 state;
-> > +	__u32 pad;
-> > +	__u64 to_lower_vtl_count;
-> > +	__u64 to_vtl2_count;
-> > +	__u64 last_to_lower_vtl_ns;
-> > +	__u64 last_to_vtl2_ns;
-> > +	__u64 lower_vtl_total_ns;
-> > +	__u64 lower_vtl_max_ns;
-> > +	__u64 vtl2_total_ns;
-> > +	__u64 vtl2_max_ns;
-> > +	__u64 snapshot_ns;
-> > +	__u64 reserved[4];
-> > +};
-> > +
-> >  struct mshv_vtl_hvcall_setup {
-> >  	__u64 bitmap_array_size; /* stores number of bytes */
-> >  	__u64 allow_bitmap_ptr;
-> > @@ -392,6 +434,7 @@ struct mshv_sint_mask {
-> >  #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
-> >  #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
-> >  #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
-> > +#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
-> >  #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
-> >  #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
-> >  
-> > 
-> > base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-> > -- 
-> > 2.43.0
