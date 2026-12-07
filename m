@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666772;
-	b=huDj40Oouj4ZIXDDwWQML3cNUa1LtoBptJoWPAWTr1y/DASDCBVvd5fBCZoHAOvsSz6h
-	 mS8tPlIoZt4szBKuCnEA2iR2SaB2M25JIuFO1Znx6PkGoH0L2GnTNCKXb1yoZPP7fZ4py
-	 A9uqGF8y2Z17GWzrWny+aDRALFV2os8Viq3pGKfT/AG6yW5QoPU1iVBKhm2it23DiAG89
-	 2NgtE+lYdTIDACli9+r2fEsqRmEGFxlrK7keSFt3YL37ASvigDENdjexJ4zESdttWeFrT
-	 RG23K8olg5hMrrOC3rC4Uaw7RQ7GDVWSZdXVIjdO5tSrqPxpFCY+k7mUBIpplM2tq4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666772;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=p09yniPevgh1cfCSR6T6e1eyl8jT9yQuCXwli0irtuU=;
-	b=SUZRTIWbrcZmZKrZucHGvNA4CDUYdaP2+wIvezkrNnZ2JOXq8Kp+LwHbtdGh/QxfW9Cn
-	 GGauzyscz2s6Wx7Iu9p+vrWZMzUDzQqPe8tdR3J94jZmojBn2LSqZ0mmhh3Q2Btg6/Otn
-	 GHFXF4CdirqK510650BlUiqcATAUm1osxgnT/4zp9fRG+I3cF1tfEoXYr4VSSSsctSiHM
-	 eTnmWWBTxdu8S7VBliNvDaR8BV7BpRs5Q1NuM1eRu573jV+z1Xkc97mWek08VoOij21YG
-	 /T3lX27qE4s4v/M7z44rB9UXjhDA2V0ydMGXGc1mt52I5lUprDvNq0/HqQz6qfnmQ7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI7O0I5R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796666781;
+	b=3eQLYaDxy5nfqmcfxOeDtiViFKz5Fc9j3Kgkawe0ln1XQnHb2Fp9ay4a7uyjwR4ag8bm
+	 +r4yxF53V1M0+CW9X4Q/C38ONIZp8uwbfJXAedSM8D4mgWolmNhhhb+2EE33S3CANptqp
+	 bAXhtXTi5dTe3KE0+NBfLCW1S4Edt3b/MBeqwYi0i+YwqNoJXi/ZLZB83u+Y5rEwocrsh
+	 posEQmUFIGkKozG95mrwDgBJCvFPcKc0bjWzUeKbognSW9CGj54o/uZ7bhdhK0YJ+Df3F
+	 Jam08087gnKuQGprKCNWBTG2dqBRR5AEgmLdWHxLUjLZkwKcQ2WlEO+pCPTpzBk09/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666781;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=lD7aISk5jr5bMETm0BGPByMCmuVEV9bOE8cw6a8E+hk=;
+	b=2qS/ub+KcAqwEQhR4+or4swv7BSBmDc9Si4R4xpBi/1xc93/8SR8rSTQPOzxc2492tKl
+	 ILCO8rdgpuCJPgnviNNJPROcfNrhhYwQrlO6lp32YvOJ83FeQh62hWXjbH8FhORhjDeNP
+	 VwkfCw2CSYK4aptqimwKJp10zIklLKhAJSkgVCbSH+M6zrp0F4tLJMpcs5Ri2AneRj0Fb
+	 awuaQscnH/7TqffgBBi+9oRy7lytFubjiqzCsVi6nMqSCsXQrFXfrwstqwzKrzXoOh+HW
+	 rVs7Gvly/RvICJiIy+8L+Zezb1AdaPTOMtO6hxnPUsZ1jkF7SiR6gWZxQ8rWhggn34w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=gIVkGlvy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6BD606A31D;
-	Mon,  7 Dec 2026 18:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615D1606A32D;
+	Mon,  7 Dec 2026 18:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 615D1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aI7O0I5R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5D31F00A04;
-	Mon,  7 Dec 2026 18:06:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666771;
-	bh=p09yniPevgh1cfCSR6T6e1eyl8jT9yQuCXwli0irtuU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=aI7O0I5R/Vu3H1gjWFCHr1/8bj3u/DVY1gJau/RMHcG3NXCEiqQfiR5rqFs/5QE+c
-	 AnRJ/DFbK40iCnx1+eUQ4JkpfRewxaFN38YppC9tamD7+VcTlaL/xedKZgkXD/0gaa
-	 BR70D3TuvixYmkQbgKWMnHfovK66FaiFsr4E4fDMOC8exozA4P0dobQr8VdBAS4M4C
-	 uT1y90rBngT0ZVmEmbLVhDHGLMIPQgfORs/ecXxzTvGUkfFcJ1b9k/D3NBkAzX1zx+
-	 fvB2LHwAjGoV4M7SvNt1MfAf/w0lTq+RjxB0w3QYr9bZDt0rpBfsC6HIct+9LpFpyG
-	 y/L0nbS4wFt2A==
-From: David Hildenbrand <david@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, Chris Down <chris@chrisdown.name>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
- Paul Moore <paul@paul-moore.com>, Kees Cook <kees@kernel.org>, 
- Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org, sashiko-bot@kernel.org, 
- kernel-team@meta.com
-In-Reply-To: <cover.1796349991.git.chris@chrisdown.name>
-References: <cover.1796349991.git.chris@chrisdown.name>
-Subject: Re: (subset) [PATCH v2 0/3] mm/util: use FOLL_ANON in
- get_cmdline() like /proc/pid/cmdline
-Message-Id: <179666676755.4233.6979239765704391793.b4-ty@b4>
-Date: Mon, 07 Dec 2026 19:06:07 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=gIVkGlvy
+ARC-Seal: i=1; a=rsa-sha256; t=1796666771; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dAGO080yLhHvv+GPS3Irm7E2TwPvlTxAamoNM4n5PucnY1HBqBHa7ncw5wtsssJZsdIyQSdnowSOA3i9hTf/x3eFQr5UxOAYDh46xJET2cQrIfyZDVmV/Ey5IvUZ4Y0squwNyrF9myNRUnR545JPiq4SQ4OCv1fLc7RkHVGNUAY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796666771; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lD7aISk5jr5bMETm0BGPByMCmuVEV9bOE8cw6a8E+hk=; 
+	b=HZlG+Trzoe2MH1efUAiBWct3vj6xQclKa7xVoCgm0PvHsz4byHsX3XwnSXCR/J2pST9exJoQZMLWLQDWAqfnCiCgFdfHn2spduA1ls7oV4HEmoOiVuWkPbE7Orgd33gf2r86MRijL8+ShzEj9AXukki+BOldqrH46ntsnZKq0Iw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=gIVkGlvygZatAYixUnWJaC/v92XexEtmI6j8I9stpsGldzbdUdffhWsAGLu0Hap69fLixF1MqcrJbd3v/A4DDUH5ABQgPw6F4xeIFoVDoLQOXcwHyGehlWUA5XjR1Qr2wec97/Yn62gC3u8zSoLUfZZ79D17O8Mi8Ly4Mv63uLQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=lD7aISk5jr5bMETm0BGPByMCmuVEV9bOE8cw6a8E+hk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796666769854957.5739702607244;
+	Mon, 7 Dec 2026 10:06:09 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	Eric Biggers <ebiggers@kernel.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] lib/crypto: Add an Adiantum library
+Date: Mon,  7 Dec 2026 10:05:59 -0800
+Message-ID: <20261207180601.58663-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,47 +68,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Thu, 03 Dec 2026 18:18:01 -0800, Chris Down wrote:
-> get_cmdline() reads a task's arguments for audit's proctitle record,
-> Yama's ptrace reports, loadpin and the msm and etnaviv GPU hang
-> messages. Unlike /proc/pid/cmdline, which has only read anonymous
-> memory since 7f7ccc2ccc2e ("proc: do not access cmdline nor environ
-> from file-backed areas"), it still reads whatever the task has mapped
-> at arg_start. That includes a file on a FUSE filesystem whose server
-> can take as long as it likes to answer, and some of those readers are
-> other tasks, or msm's hang recovery with gpu->lock held.
-> 
-> [...]
+Adiantum can only be used through the crypto API at the moment. In this
+series I add a library interface for it similar to the one for AES-XTS.
+I also converted crypto/adiantum.c to use it.
 
-Applied, thanks!
+I used an LLM to help me with the research, the initial code, tests and
+reviews. I did the final changes and reviews myself.
 
-tree: mm/core.git
-branch: core-7.5.misc
+Laveesh Bansal (2):
+  lib/crypto: Add an Adiantum library
+  lib/crypto: tests: Add KUnit test suite for Adiantum
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+ .../crypto/libcrypto-unauth-encryption.rst    |   7 +
+ crypto/Kconfig                                |   6 +-
+ crypto/adiantum.c                             | 512 ++++--------------
+ include/crypto/adiantum.h                     | 107 ++++
+ include/crypto/internal/adiantum.h            |  69 +++
+ lib/crypto/.kunitconfig                       |   1 +
+ lib/crypto/Kconfig                            |  10 +
+ lib/crypto/Makefile                           |   3 +
+ lib/crypto/adiantum.c                         | 369 +++++++++++++
+ lib/crypto/tests/Kconfig                      |   9 +
+ lib/crypto/tests/Makefile                     |   1 +
+ lib/crypto/tests/adiantum-testvecs.h          | 225 ++++++++
+ lib/crypto/tests/adiantum_kunit.c             | 166 ++++++
+ scripts/crypto/gen-adiantum-testvecs.py       |  66 +++
+ 14 files changed, 1126 insertions(+), 425 deletions(-)
+ create mode 100644 include/crypto/adiantum.h
+ create mode 100644 include/crypto/internal/adiantum.h
+ create mode 100644 lib/crypto/adiantum.c
+ create mode 100644 lib/crypto/tests/adiantum-testvecs.h
+ create mode 100644 lib/crypto/tests/adiantum_kunit.c
+ create mode 100755 scripts/crypto/gen-adiantum-testvecs.py
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[1/3] mm/util: don't let get_cmdline() stall on file-backed arguments
-      https://git.kernel.org/mm/core/c/5a9be3fc
-[2/3] mm/util: drop FOLL_FORCE from get_cmdline()
-      https://git.kernel.org/mm/core/c/6b0b00cd
-
+base-commit: 4a0b86f8d3026460046cf6a2177527c85737809d
+prerequisite-patch-id: c8aef1697a5fb33adb332f5a8fb27e6ee538969d
+prerequisite-patch-id: c195abe5e80770ec069a5ec9316dab45d00d0da9
 -- 
-Cheers,
-
-David
+2.43.0
 
