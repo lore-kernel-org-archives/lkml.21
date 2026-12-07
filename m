@@ -1,116 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631403;
-	b=RHXnHIu/Ca8UOH8d3G7+PW8hnTVdiDSGtAZNAW4DLTeBmK4HDIPFc/S+Na3osdB0PQsq
-	 9GAHpF5ZppKvHloWZtTS4QJfIRFM/eGGlUepGK5zK3bk59l1CM7MqVjWyy3HGspMSnNeJ
-	 xxtIVIv+J/Zr0en6OCQx33BUsNklsEfzMJt8G76Kuz+zBDisc65Of3by16poWeCIbh6Lz
-	 FcAHy6oieXUhSp/vqeHe0d4mlloDFy+ScRXf4TLdvEfXGxUXhXo9M/8kDCoYl2HRTidhc
-	 m4jCcCfHhU3Lf1fXWZdXQV0QwevUPAQLaUIa9Q3XHfuejYjhSo3uUxlmBMy/Uw9B3Aw==
+	t=1796631426;
+	b=0XIzZGeSQhglaDfD2Fk5wFXdETbukIhlgutvf/xIH8i3EElOV8siRiMs6zpYA/HlI+l0
+	 bR26867p5zMnVuQueS5Vsz2z/A80BIAujiAt1vbj5MPKVlpYKF4OrgGTQpR4D10X4SDJ0
+	 YuvCsQEd98qMgSEz3zJ1TFXEYUW2uMiVNxN4wpmyDxr3rHbzWl5EbdWwDNteXIPoxrOrG
+	 H1WUc+SGQy/sbQIrm0C5MDciWKpiezYFzpj7RRb0NFm2dXNUmzPD+7CVTmZcdOAh51805
+	 K376BVIqJRa5naW/01fonmzMCcb+p8sSM1bbqKnJWBv/+8S4aw11zOHpk8AR5c1eJyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631403;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/P2ZkpWXyDDaxQxyd5HtjEGZZIwYO3BZtD506207bzw=;
-	b=mlc7lffuUJylqhj7ouELupEa7PZiJ/+BMP6xA1dznHdKLd2Q4+FBM5W2BF/TAPW3mPqV
-	 KpRVj05LGkL8Qe1b8IAlJnVWTUWeIuYQUbrBsEwqd9plqZkIEhgPxod8vpi0bNIiE4TF2
-	 TdHF1onHRF9zo+I7O81e0fn8hAdBvXMQa9LRds82tLSNjXhDWkXlS+NE9GRu10bmHBKCR
-	 zRw3Ucj40iym7iRYxQu4miqh4fzMo0hqDitrHQExbDqCJFBBgnsNBgPPrYYKL0P4hOD1T
-	 dzDl8v+uohl2STe5DKIwXpNEGn3lZCHZ5LqYeH8qxgo7qlWujvkD7mLdDV9xqGzFawg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631426;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=P9C90PFkRWahNi6bbYfgz4r2uTL3ip+Do0SGaejlUgg=;
+	b=LVArvACAflquGTxaP1X4E3w5yQjyZ71vdezwYXRJi0+CWw4Q6NiP0VwkkFBO1SdfXtYg
+	 4qJSbpQYe72aPrmSNh5k2FekWAyF2wvS7BfsdcdxiURu1B2f3Zc4mT1jUpkML3OA4Lbd9
+	 z2Z6YnmxIySo4EJi2T1aIzLzCRUGXNejylc17JgjyJ+1MZeJgOcxsfc3RvWir5l5eNOsL
+	 an8V7qkPSgp73NHsk/g4WvBb2weenIbM5mBaig6FB6VcsJlhcmcVF9kCEPgk2HnEpFd4Q
+	 UjyJbmqwegbrgsy55SYl+xnSySHP1XAX//24YeCO86eVezKAtt6XHoaAmbULQp+g2Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="mzh/rTVF";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PNEMqh63;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MCZPhQH0;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B68606A339
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:16:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76B68606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F982606A31D;
+	Mon,  7 Dec 2026 08:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F982606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mzh/rTVF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PNEMqh63
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jsrW1900644
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 08:16:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=/P2ZkpWXyDDaxQxyd5HtjEGZZIwYO3BZtD5
-	06207bzw=; b=mzh/rTVFVMIx4VfqEehQeyA2KuPSG/eUjd9HSMasLoCSClZs+A5
-	Xn6AMwAzRAmQAOMiDp9+2vxkdMLJ0Af+kXZlKu1ZhsRGMqpXgqs8fsUIn4WEhJVF
-	n1etgEBSrDXiDGSX2xGogt2TRxySvUBCkAoNWo6WXweYDlI2iqaOXqATxz9AQAt6
-	Zbjq6HxENpyGBNKAuq+e+WDiryLHOIe+WngWW1KDS8XOctRCLry/n4RDMldCq3MP
-	RSDZnS9NzfUy8CxPuzhbFyFu1X+nTpvnDCItxAa0kMRRBRQol2DB3qg5U9k0YUB5
-	m4vpvfC2+N8BoCG2E+p+VQHu5gKa+FfQaLg==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdpk0rrad-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:16:42 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so1775285a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:16:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796631402; x=1797236202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/P2ZkpWXyDDaxQxyd5HtjEGZZIwYO3BZtD506207bzw=;
-        b=PNEMqh63G50ezwyh+Jps/u6LW+C+g6rQ6RGqDFPnP0JUiJv/eFh1M5djsiE6ccHfZd
-         mKD9FpnH1tHx18qmg0a3/dqgnI6pON1oVw1FEu3wew07O3MhXU81nj6+NHOO9VjHgj3j
-         acuuJrjT3WzUN0tO60TXOpRWlEDx18GQ69Bn53ebqOQttnKqk8BpkZpnEMgu2MIpJoBz
-         XLaL6rS7/iSvJWpXnwFE9pgkHz4Si4J8FlIHL2lwScdeXldpAmIXqF+PfSE2Nyv3IWAX
-         qanZEDFj37D3U/EjIHCvSg2aW0DdI+s2vAuUQNNT/oqJZHLesC2lMIzc1VOOtRIjlsPl
-         TjKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631402; x=1797236202;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/P2ZkpWXyDDaxQxyd5HtjEGZZIwYO3BZtD506207bzw=;
-        b=pth0ZUt40vp69XR0GWJx2TrlC6wSkB4fFw+5bBHIjU4ZddvQvlQLQ5N/6OS2oOR3eC
-         EWefbupo1RJx++0Gu9Va0R/42h25nGO/kktpACLIU5zhYLqM+qRhPPehqOFvd4waW63d
-         a0YSt9Qfv2rUgRp9Di2FwuztFrJ2xSZWsyJO7NrISN5bVHX6UtpK+LMR+05HLvSJN8l2
-         OZIC/hJ2Dppy3R8ZcG/030VGQW0O5OMo1e4aNlZ2+CNoP6gznXEuAMphc0DC0wAmd1vj
-         tigr9e8ypdYwMPIH3KYZkS0GxkTnLMaHHqLuVRdtKyzcy+sr8bilAFIXpvLQKvpVahX+
-         zJvg==
-X-Forwarded-Encrypted: i=1; AL+hErFBFa4kfaKoqHY91GnlVdTjwCWcCxbAl1t7XXO7UCUF8hqu957g2UCEzf1TcMPk1hnMs6broNU2InX0dEw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHTsPgziprg7ep8K41UDnKSwiycG9JI2aoaOREwFmzlYFrJro2
-	pZXxFa+HX0utCpcLBkNKIIyrtqAw3RK5/mEAhplNLM5vvI8aAU3ylyZkLbjwntIMXBm3RI1CbGY
-	i/ThPTo0QeMhgWiYHTDivp6cOzB4DPRJ3f+adsdMFO4YqiTu+qwv+A5e00hDxYAmK84w=
-X-Gm-Gg: AZFdTZdi1tS0Qrm1H2SVSYXNq0/trjXzIIHFHd1Bt9c5mVlLS+sxQp7dn5FkO3e0Qyn
-	JYMi8usOjq5/3QmiGaiEqP4nJL5fug8KYdrD03SbSV9npiU7TkeEBEzShSBanc4Ps1DmKGg/x4E
-	7NafPl6e1eTRM9J9Cph5XxNisP9Hq+Gzw4VjsCPugwaic7c67UR/IX0NrbrOUMfDiQgaXAd2sfG
-	ADUEalSnZBZateYSvZoJEcu2glvr2ESvFkgt+pd6fJG6RpB/2KqO04jLJXjnoHazb55ZyJ8GXov
-	EvTOkmZ/hAPZfaHZB+71LcPpH+a/tXmD+dDLEn+9ZjC1f3OSaSSaH19YfW1AyFAEV+VQDr1a2wf
-	FbBJYGFDaMvZGzIQNNWgJto0s8VNgbnb709s/txO6DTTYK3c2U120WZ3LPR4BtYfROlvGejL0v4
-	EqF3GX8bWiM8aHqpzQW7ygcRERyTalHm5DRsyhXXdm3HZFv+cGQ4XaxsOMmlhsAJJHw1iAQsPaI
-	UTuDmkQEtX+RlRfOX2EsSZRKQ==
-X-Received: by 2002:a17:90b:1e42:b0:3ac:a521:95e with SMTP id 98e67ed59e1d1-3b5e065388emr8705140a91.47.1796631401909;
-        Mon, 07 Dec 2026 00:16:41 -0800 (PST)
-X-Received: by 2002:a17:90b:1e42:b0:3ac:a521:95e with SMTP id 98e67ed59e1d1-3b5e065388emr8705113a91.47.1796631401352;
-        Mon, 07 Dec 2026 00:16:41 -0800 (PST)
-Received: from QCOM-oorDxvP0dv.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm7049827a91.4.2026.12.07.00.16.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:16:40 -0800 (PST)
-From: Shankar C <shankar.c@oss.qualcomm.com>
-To: anup@brainfault.org, tglx@kernel.org, radu@rendec.net, pjw@kernel.org,
-        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-        sunilvl@oss.qualcomm.com
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-        shankar@fw64.net, Shankar C <shankar.c@oss.qualcomm.com>
-Subject: [PATCH v3] irqchip/riscv-imsic: Use the global config for ACPI fwnode lookup
-Date: Mon,  7 Dec 2026 08:16:19 +0000
-Message-ID: <20261207081619.11361-1-shankar.c@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MCZPhQH0
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770NNB209614;
+	Mon, 7 Dec 2026 08:16:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=P9C90P
+	FkRWahNi6bbYfgz4r2uTL3ip+Do0SGaejlUgg=; b=MCZPhQH0u7Rqq0AduAskAd
+	tzTkopjqspUHCW2XzNS1vsn6GLJdCBeaW5jdHG9jCK50PG6cbFtlQ8Fkvh9gusSO
+	NlbOOOxnEOkrMoGmdG+uRq00eNjJcxU8Pij9gaFNGID8Zcdt8xb7S9Tf4wTlxkAF
+	70tchLuV7kQ+/jzPi3szNu5cq7mjJu6hwhjHGg5YrjpEfMs7UiZ0nv44J/1dBAA1
+	hFFL7Uv125bR50nGeF5ilyvWNgYIbvvV4seHlX7slFCPKQIaJb4NirFENMrDtdi3
+	AJGT2l/TY3u4YjnCdvQn5/hpzTJapKdwf1T0YfvLt5er/IpFXNpRGFrixc/dr8pQ
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7cyw7-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:16:52 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nMMw3554359;
+	Mon, 7 Dec 2026 08:16:52 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk4a36-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:16:52 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78GoXo58327312
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 08:16:51 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BACCE5806A;
+	Mon,  7 Dec 2026 08:16:50 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4994C58068;
+	Mon,  7 Dec 2026 08:16:46 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.124.213.170])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 08:16:45 +0000 (GMT)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,96 +84,502 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfXzQvNC4r3JpgK
- WfoycS9Us57qc+cs8fEIKvm3ObNTeigxONZNqIg2+7A+F2YN3OBS3kcHVxQbzSo5UT7p8JeD/fs
- I6wHZWiFhheV4NuuwWudyo8sOCEKh9U6hdnglY8S+QFHfxqr1tKW2atv6AkhA5z15JWi0OD+OYJ
- kdAFcXJ8+EHLenHaFgMTYknWIAQWXEWI1YusAfHrnhMFPH59dJSNsaCoGd700WG9n4wyOsNAi98
- 0TbYif/OerQEKi/LQLwTBZylZhK5hdbHmVYfqSmx2O28BHxUzsHZ0Wfie/17Vvohza25rUQ7lRp
- mtBs2izZNihX+S8afN9mkwkViFibpEmXcFiw5+Dbtn8YFMg+GVi3VQZB8n+1QmxcqoIJV3HAzgN
- L4xB1g6op5NZNN66zJSishm2pgN5CrKD4T95bR6WqcaBfvmGI01iSocd7fHZld4b3t3DVcXuYcn
- JWLA2z1Wp0OLEtagxmg==
-X-Proofpoint-ORIG-GUID: aZ3UdxfgOWJVXDOrNlGMy33tDzdcGiq6
-X-Proofpoint-GUID: aZ3UdxfgOWJVXDOrNlGMy33tDzdcGiq6
-X-Authority-Analysis: v=2.4 cv=SvIFe/O0 c=1 sm=1 tr=0 ts=6b166b6a cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=SZpc4aGdpnbTbknyp7sA:9 a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX5BroDDXkQMcB
- MMINjxo0G+PX6u+EjjaXR8OcroNEFyLDw8IddJMtttwz+7T6+XVt1MR//tJQ4vLxR3H09bo2I7R
- fX+lJJIKOGeD7t07lJfVau/ndGZJ3hQ=
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
+Date: Mon, 7 Dec 2026 13:00:57 +0530
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <475D1358-38C5-401C-B68F-7CE5568CACA7@linux.ibm.com>
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
+To: Gautam Menghani <gautam@linux.ibm.com>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXzor4q/2DP4e3
+ 51aIeGxsBmp0qDCxIcwdl1as11/ORHRCk1l5J+wkfljLjytsI2Oi3iZPZ2U15xXXJ+XL1+AFuS/
+ Yfr9p//oYgK2y8t2lM82whRKJGuSvZsUv71OE94D++BqZY5+pHwHmgvIbq7M/3hDWY/Zu4wZwNu
+ Dq79hPkQ+azooXkT9wG+s2+eWgbUbbmz7NdwWNH3e8lmiKGh2msAXb8Gt7/CZWAmbf9+ZhKUyWe
+ V7qUyxngE3mTaRIzTzq9E1J36B3LSTeHlqBWuQCPlhOmdTgsoMp+2JFGVJC1Vr5XiROmFMxC4lS
+ VgS/y8QEuBYzyz5ork0z8U1tRx+Tlt1K0Q4O/d44/+1bJnkE5c79lPZXYSHrGCOydyKA+K/OWur
+ 1wkvWm8RHmQaPEoggoKDA5s9ea5JovJHYda5/K2kINm6B0kzSs4kMDMPNFS7uASaQSe0JCPzTaO
+ 3Y5B26E00kdswSqekuA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX3BX30QpCEmxy
+ xpOkifTN0amWze5p+pd/KKYdZxA99+/9d0dMxQsus6S+b+LRnStiHY6F+ERXGOsIu5IRm8Q1hOp
+ 4cBzlyIxRUdf9qrFbSbzUTbjhEW1pDk=
+X-Proofpoint-GUID: tNNMK2r9ZRTdlVeYsDi5WeJapC6jlWMI
+X-Proofpoint-ORIG-GUID: ReT0qZuTchGEulGcUk357Pck6QuzL4GJ
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b166b75 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=mxeaDXhdVkarOkAMIpEA:9 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 priorityscore=1501 adultscore=0
- malwarescore=0 spamscore=0 impostorscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070022
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-Use the fwnode exposed by the global configuration in commit
-ff6f8cd2919b ("irqchip/riscv-imsic: Expose the fwnode via the global
-config"). Remove the separate ACPI fwnode pointer to avoid duplicating
-the reference.
 
-Signed-off-by: Shankar C <shankar.c@oss.qualcomm.com>
----
-Changes in v3:
-- Fixed commit message.
 
-Changes in v2:
-- Store the global configuration pointer locally to avoid calling
-  imsic_get_global_config() twice in imsic_acpi_get_fwnode().
+> On 3 Dec 2026, at 7:09=E2=80=AFPM, Gautam Menghani =
+<gautam@linux.ibm.com> wrote:
+>=20
+> The tracepoints for hcall entry/exit currently dump the numeric =
+opcode,
+> which is hard to decipher.
+>=20
+> # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+> # perf script | head -n 2
+> qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=3D1136
+> qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=3D1148
+>=20
+> Introduce a single mapping that can be used by =
+powerpc:hcall_{entry/exit}
+> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+>=20
+> # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+> # perf script | head -n 2
+> swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=3DH_RTAS
+> swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=3DH_RTAS =
+retval=3D0
+>=20
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 
- drivers/irqchip/irq-riscv-imsic-early.c | 9 +--------
- include/linux/irqchip/riscv-imsic.h     | 8 +++++++-
- 2 files changed, 8 insertions(+), 9 deletions(-)
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
 
-diff --git a/drivers/irqchip/irq-riscv-imsic-early.c b/drivers/irqchip/irq-riscv-imsic-early.c
-index 06726a062b75..0fb5484d0cd7 100644
---- a/drivers/irqchip/irq-riscv-imsic-early.c
-+++ b/drivers/irqchip/irq-riscv-imsic-early.c
-@@ -248,17 +248,10 @@ IRQCHIP_DECLARE(riscv_imsic, "riscv,imsics", imsic_early_dt_init);
- 
- #ifdef CONFIG_ACPI
- 
--static struct fwnode_handle *imsic_acpi_fwnode;
--
--struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev)
--{
--	return imsic_acpi_fwnode;
--}
--EXPORT_SYMBOL_GPL(imsic_acpi_get_fwnode);
--
- static int __init imsic_early_acpi_init(union acpi_subtable_headers *header,
- 					const unsigned long end)
- {
-+	struct fwnode_handle *imsic_acpi_fwnode;
- 	struct acpi_madt_imsic *imsic = (struct acpi_madt_imsic *)header;
- 	int rc;
- 
-diff --git a/include/linux/irqchip/riscv-imsic.h b/include/linux/irqchip/riscv-imsic.h
-index b7be1aad7774..886f82e52546 100644
---- a/include/linux/irqchip/riscv-imsic.h
-+++ b/include/linux/irqchip/riscv-imsic.h
-@@ -96,7 +96,13 @@ static inline const struct imsic_global_config *imsic_get_global_config(void)
- 
- #if IS_ENABLED(CONFIG_ACPI) && IS_ENABLED(CONFIG_RISCV_IMSIC)
- int imsic_platform_acpi_probe(struct fwnode_handle *fwnode);
--struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev);
-+
-+static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev)
-+{
-+	const struct imsic_global_config *global = imsic_get_global_config();
-+
-+	return global ? global->fwnode : NULL;
-+}
- #else
- static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev) { return NULL; }
- #endif
--- 
-2.47.3
+Thanks
+Athira
+> ---
+> v2:
+> 1. Use a macro with stringify preprocessor directive (Shrikanth)
+>=20
+> .../powerpc/include/asm/hcall_trace_symbols.h | 207 ++++++++++++++++++
+> arch/powerpc/include/asm/trace.h              |   9 +-
+> arch/powerpc/kvm/trace_hv.h                   | 139 +-----------
+> 3 files changed, 216 insertions(+), 139 deletions(-)
+> create mode 100644 arch/powerpc/include/asm/hcall_trace_symbols.h
+>=20
+> diff --git a/arch/powerpc/include/asm/hcall_trace_symbols.h =
+b/arch/powerpc/include/asm/hcall_trace_symbols.h
+> new file mode 100644
+> index 000000000000..b60d8a7724b5
+> --- /dev/null
+> +++ b/arch/powerpc/include/asm/hcall_trace_symbols.h
+> @@ -0,0 +1,207 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _ASM_POWERPC_HCALL_TRACE_SYMBOLS_H
+> +#define _ASM_POWERPC_HCALL_TRACE_SYMBOLS_H
+> +
+> +#include <asm/hvcall.h>
+> +
+> +#define HCALL_SYMBOL(name) { name, #name }
+> +
+> +#define HCALL_TRACE_SYMBOLS \
+> + HCALL_SYMBOL(H_REMOVE), \
+> + HCALL_SYMBOL(H_ENTER), \
+> + HCALL_SYMBOL(H_READ), \
+> + HCALL_SYMBOL(H_CLEAR_MOD), \
+> + HCALL_SYMBOL(H_CLEAR_REF), \
+> + HCALL_SYMBOL(H_PROTECT), \
+> + HCALL_SYMBOL(H_GET_TCE), \
+> + HCALL_SYMBOL(H_PUT_TCE), \
+> + HCALL_SYMBOL(H_SET_SPRG0), \
+> + HCALL_SYMBOL(H_SET_DABR), \
+> + HCALL_SYMBOL(H_PAGE_INIT), \
+> + HCALL_SYMBOL(H_SET_ASR), \
+> + HCALL_SYMBOL(H_ASR_ON), \
+> + HCALL_SYMBOL(H_ASR_OFF), \
+> + HCALL_SYMBOL(H_LOGICAL_CI_LOAD), \
+> + HCALL_SYMBOL(H_LOGICAL_CI_STORE), \
+> + HCALL_SYMBOL(H_LOGICAL_CACHE_LOAD), \
+> + HCALL_SYMBOL(H_LOGICAL_CACHE_STORE), \
+> + HCALL_SYMBOL(H_LOGICAL_ICBI), \
+> + HCALL_SYMBOL(H_LOGICAL_DCBF), \
+> + HCALL_SYMBOL(H_GET_TERM_CHAR), \
+> + HCALL_SYMBOL(H_PUT_TERM_CHAR), \
+> + HCALL_SYMBOL(H_REAL_TO_LOGICAL), \
+> + HCALL_SYMBOL(H_HYPERVISOR_DATA), \
+> + HCALL_SYMBOL(H_EOI), \
+> + HCALL_SYMBOL(H_CPPR), \
+> + HCALL_SYMBOL(H_IPI), \
+> + HCALL_SYMBOL(H_IPOLL), \
+> + HCALL_SYMBOL(H_XIRR), \
+> + HCALL_SYMBOL(H_MIGRATE_DMA), \
+> + HCALL_SYMBOL(H_PERFMON), \
+> + HCALL_SYMBOL(H_REGISTER_VPA), \
+> + HCALL_SYMBOL(H_CEDE), \
+> + HCALL_SYMBOL(H_CONFER), \
+> + HCALL_SYMBOL(H_PROD), \
+> + HCALL_SYMBOL(H_GET_PPP), \
+> + HCALL_SYMBOL(H_SET_PPP), \
+> + HCALL_SYMBOL(H_PURR), \
+> + HCALL_SYMBOL(H_PIC), \
+> + HCALL_SYMBOL(H_REG_CRQ), \
+> + HCALL_SYMBOL(H_FREE_CRQ), \
+> + HCALL_SYMBOL(H_VIO_SIGNAL), \
+> + HCALL_SYMBOL(H_SEND_CRQ), \
+> + HCALL_SYMBOL(H_COPY_RDMA), \
+> + HCALL_SYMBOL(H_REGISTER_LOGICAL_LAN), \
+> + HCALL_SYMBOL(H_FREE_LOGICAL_LAN), \
+> + HCALL_SYMBOL(H_ADD_LOGICAL_LAN_BUFFER), \
+> + HCALL_SYMBOL(H_SEND_LOGICAL_LAN), \
+> + HCALL_SYMBOL(H_BULK_REMOVE), \
+> + HCALL_SYMBOL(H_MULTICAST_CTRL), \
+> + HCALL_SYMBOL(H_SET_XDABR), \
+> + HCALL_SYMBOL(H_STUFF_TCE), \
+> + HCALL_SYMBOL(H_PUT_TCE_INDIRECT), \
+> + HCALL_SYMBOL(H_CHANGE_LOGICAL_LAN_MAC), \
+> + HCALL_SYMBOL(H_VTERM_PARTNER_INFO), \
+> + HCALL_SYMBOL(H_REGISTER_VTERM), \
+> + HCALL_SYMBOL(H_FREE_VTERM), \
+> + HCALL_SYMBOL(H_RESET_EVENTS), \
+> + HCALL_SYMBOL(H_ALLOC_RESOURCE), \
+> + HCALL_SYMBOL(H_FREE_RESOURCE), \
+> + HCALL_SYMBOL(H_MODIFY_QP), \
+> + HCALL_SYMBOL(H_QUERY_QP), \
+> + HCALL_SYMBOL(H_REREGISTER_PMR), \
+> + HCALL_SYMBOL(H_REGISTER_SMR), \
+> + HCALL_SYMBOL(H_QUERY_MR), \
+> + HCALL_SYMBOL(H_QUERY_MW), \
+> + HCALL_SYMBOL(H_QUERY_HCA), \
+> + HCALL_SYMBOL(H_QUERY_PORT), \
+> + HCALL_SYMBOL(H_MODIFY_PORT), \
+> + HCALL_SYMBOL(H_DEFINE_AQP1), \
+> + HCALL_SYMBOL(H_GET_TRACE_BUFFER), \
+> + HCALL_SYMBOL(H_DEFINE_AQP0), \
+> + HCALL_SYMBOL(H_RESIZE_MR), \
+> + HCALL_SYMBOL(H_ATTACH_MCQP), \
+> + HCALL_SYMBOL(H_DETACH_MCQP), \
+> + HCALL_SYMBOL(H_CREATE_RPT), \
+> + HCALL_SYMBOL(H_REMOVE_RPT), \
+> + HCALL_SYMBOL(H_REGISTER_RPAGES), \
+> + HCALL_SYMBOL(H_DISABLE_AND_GET), \
+> + HCALL_SYMBOL(H_ERROR_DATA), \
+> + HCALL_SYMBOL(H_GET_HCA_INFO), \
+> + HCALL_SYMBOL(H_GET_PERF_COUNT), \
+> + HCALL_SYMBOL(H_MANAGE_TRACE), \
+> + HCALL_SYMBOL(H_GET_CPU_CHARACTERISTICS), \
+> + HCALL_SYMBOL(H_FREE_LOGICAL_LAN_BUFFER), \
+> + HCALL_SYMBOL(H_POLL_PENDING), \
+> + HCALL_SYMBOL(H_QUERY_INT_STATE), \
+> + HCALL_SYMBOL(H_ILLAN_ATTRIBUTES), \
+> + HCALL_SYMBOL(H_ADD_LOGICAL_LAN_BUFFERS), \
+> + HCALL_SYMBOL(H_MODIFY_HEA_QP), \
+> + HCALL_SYMBOL(H_QUERY_HEA_QP), \
+> + HCALL_SYMBOL(H_QUERY_HEA), \
+> + HCALL_SYMBOL(H_QUERY_HEA_PORT), \
+> + HCALL_SYMBOL(H_MODIFY_HEA_PORT), \
+> + HCALL_SYMBOL(H_REG_BCMC), \
+> + HCALL_SYMBOL(H_DEREG_BCMC), \
+> + HCALL_SYMBOL(H_REGISTER_HEA_RPAGES), \
+> + HCALL_SYMBOL(H_DISABLE_AND_GET_HEA), \
+> + HCALL_SYMBOL(H_GET_HEA_INFO), \
+> + HCALL_SYMBOL(H_ALLOC_HEA_RESOURCE), \
+> + HCALL_SYMBOL(H_ADD_CONN), \
+> + HCALL_SYMBOL(H_DEL_CONN), \
+> + HCALL_SYMBOL(H_JOIN), \
+> + HCALL_SYMBOL(H_VASI_SIGNAL), \
+> + HCALL_SYMBOL(H_VASI_STATE), \
+> + HCALL_SYMBOL(H_VIOCTL), \
+> + HCALL_SYMBOL(H_ENABLE_CRQ), \
+> + HCALL_SYMBOL(H_GET_EM_PARMS), \
+> + HCALL_SYMBOL(H_SET_MPP), \
+> + HCALL_SYMBOL(H_GET_MPP), \
+> + HCALL_SYMBOL(H_REG_SUB_CRQ), \
+> + HCALL_SYMBOL(H_FREE_SUB_CRQ), \
+> + HCALL_SYMBOL(H_SEND_SUB_CRQ), \
+> + HCALL_SYMBOL(H_SEND_SUB_CRQ_INDIRECT), \
+> + HCALL_SYMBOL(H_HOME_NODE_ASSOCIATIVITY), \
+> + HCALL_SYMBOL(H_BEST_ENERGY), \
+> + HCALL_SYMBOL(H_XIRR_X), \
+> + HCALL_SYMBOL(H_RANDOM), \
+> + HCALL_SYMBOL(H_COP), \
+> + HCALL_SYMBOL(H_GET_MPP_X), \
+> + HCALL_SYMBOL(H_SET_MODE), \
+> + HCALL_SYMBOL(H_BLOCK_REMOVE), \
+> + HCALL_SYMBOL(H_CLEAR_HPT), \
+> + HCALL_SYMBOL(H_REQUEST_VMC), \
+> + HCALL_SYMBOL(H_RESIZE_HPT_PREPARE), \
+> + HCALL_SYMBOL(H_RESIZE_HPT_COMMIT), \
+> + HCALL_SYMBOL(H_REGISTER_PROC_TBL), \
+> + HCALL_SYMBOL(H_SIGNAL_SYS_RESET), \
+> + HCALL_SYMBOL(H_ALLOCATE_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_MODIFY_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_DEALLOCATE_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_QUERY_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_QUERY_VAS_CAPABILITIES), \
+> + HCALL_SYMBOL(H_QUERY_NX_CAPABILITIES), \
+> + HCALL_SYMBOL(H_GET_NX_FAULT), \
+> + HCALL_SYMBOL(H_INT_GET_SOURCE_INFO), \
+> + HCALL_SYMBOL(H_INT_SET_SOURCE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_GET_SOURCE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_GET_QUEUE_INFO), \
+> + HCALL_SYMBOL(H_INT_SET_QUEUE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_GET_QUEUE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_SET_OS_REPORTING_LINE), \
+> + HCALL_SYMBOL(H_INT_GET_OS_REPORTING_LINE), \
+> + HCALL_SYMBOL(H_INT_ESB), \
+> + HCALL_SYMBOL(H_INT_SYNC), \
+> + HCALL_SYMBOL(H_INT_RESET), \
+> + HCALL_SYMBOL(H_SCM_READ_METADATA), \
+> + HCALL_SYMBOL(H_SCM_WRITE_METADATA), \
+> + HCALL_SYMBOL(H_SCM_BIND_MEM), \
+> + HCALL_SYMBOL(H_SCM_UNBIND_MEM), \
+> + HCALL_SYMBOL(H_SCM_QUERY_BLOCK_MEM_BINDING), \
+> + HCALL_SYMBOL(H_SCM_QUERY_LOGICAL_MEM_BINDING), \
+> + HCALL_SYMBOL(H_SCM_UNBIND_ALL), \
+> + HCALL_SYMBOL(H_SCM_HEALTH), \
+> + HCALL_SYMBOL(H_SCM_PERFORMANCE_STATS), \
+> + HCALL_SYMBOL(H_PKS_GET_CONFIG), \
+> + HCALL_SYMBOL(H_PKS_SET_PASSWORD), \
+> + HCALL_SYMBOL(H_PKS_GEN_PASSWORD), \
+> + HCALL_SYMBOL(H_PKS_WRITE_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_GEN_KEY), \
+> + HCALL_SYMBOL(H_PKS_READ_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_REMOVE_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_CONFIRM_OBJECT_FLUSHED), \
+> + HCALL_SYMBOL(H_RPT_INVALIDATE), \
+> + HCALL_SYMBOL(H_SCM_FLUSH), \
+> + HCALL_SYMBOL(H_GET_ENERGY_SCALE_INFO), \
+> + HCALL_SYMBOL(H_PKS_SIGNED_UPDATE), \
+> + HCALL_SYMBOL(H_HTM), \
+> + HCALL_SYMBOL(H_WATCHDOG), \
+> + HCALL_SYMBOL(H_GUEST_GET_CAPABILITIES), \
+> + HCALL_SYMBOL(H_GUEST_SET_CAPABILITIES), \
+> + HCALL_SYMBOL(H_GUEST_CREATE), \
+> + HCALL_SYMBOL(H_GUEST_CREATE_VCPU), \
+> + HCALL_SYMBOL(H_GUEST_GET_STATE), \
+> + HCALL_SYMBOL(H_GUEST_SET_STATE), \
+> + HCALL_SYMBOL(H_GUEST_RUN_VCPU), \
+> + HCALL_SYMBOL(H_GUEST_COPY_MEMORY), \
+> + HCALL_SYMBOL(H_GUEST_DELETE), \
+> + HCALL_SYMBOL(H_PKS_WRAP_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_UNWRAP_OBJECT), \
+> + HCALL_SYMBOL(H_SVM_PAGE_IN), \
+> + HCALL_SYMBOL(H_SVM_PAGE_OUT), \
+> + HCALL_SYMBOL(H_SVM_INIT_START), \
+> + HCALL_SYMBOL(H_SVM_INIT_DONE), \
+> + HCALL_SYMBOL(H_SVM_INIT_ABORT), \
+> + HCALL_SYMBOL(H_RTAS), \
+> + HCALL_SYMBOL(H_LOGICAL_MEMOP), \
+> + HCALL_SYMBOL(H_CAS), \
+> + HCALL_SYMBOL(H_UPDATE_DT), \
+> + HCALL_SYMBOL(H_GET_24X7_CATALOG_PAGE), \
+> + HCALL_SYMBOL(H_GET_24X7_DATA), \
+> + HCALL_SYMBOL(H_GET_PERF_COUNTER_INFO), \
+> + HCALL_SYMBOL(H_SET_PARTITION_TABLE), \
+> + HCALL_SYMBOL(H_ENTER_NESTED), \
+> + HCALL_SYMBOL(H_TLB_INVALIDATE), \
+> + HCALL_SYMBOL(H_COPY_TOFROM_GUEST)
+> +
+> +#endif
+> diff --git a/arch/powerpc/include/asm/trace.h =
+b/arch/powerpc/include/asm/trace.h
+> index a7b69b25296b..3d0079455bc1 100644
+> --- a/arch/powerpc/include/asm/trace.h
+> +++ b/arch/powerpc/include/asm/trace.h
+> @@ -71,6 +71,8 @@ DEFINE_EVENT(ppc64_interrupt_class, doorbell_exit,
+> #endif
+>=20
+> #ifdef CONFIG_PPC_PSERIES
+> +#include <asm/hcall_trace_symbols.h>
+> +
+> extern int hcall_tracepoint_regfunc(void);
+> extern void hcall_tracepoint_unregfunc(void);
+>=20
+> @@ -90,7 +92,8 @@ TRACE_EVENT_FN_COND(hcall_entry,
+> __entry->opcode =3D opcode;
+> ),
+>=20
+> - TP_printk("opcode=3D%lu", __entry->opcode),
+> + TP_printk("opcode=3D%s",
+> +  __print_symbolic(__entry->opcode, HCALL_TRACE_SYMBOLS)),
+>=20
+> hcall_tracepoint_regfunc, hcall_tracepoint_unregfunc
+> );
+> @@ -113,7 +116,9 @@ TRACE_EVENT_FN_COND(hcall_exit,
+> __entry->retval =3D retval;
+> ),
+>=20
+> - TP_printk("opcode=3D%lu retval=3D%ld", __entry->opcode, =
+__entry->retval),
+> + TP_printk("opcode=3D%s retval=3D%ld",
+> +  __print_symbolic(__entry->opcode, HCALL_TRACE_SYMBOLS),
+> +  __entry->retval),
+>=20
+> hcall_tracepoint_regfunc, hcall_tracepoint_unregfunc
+> );
+> diff --git a/arch/powerpc/kvm/trace_hv.h b/arch/powerpc/kvm/trace_hv.h
+> index 35fccaa575cc..c9f460655fce 100644
+> --- a/arch/powerpc/kvm/trace_hv.h
+> +++ b/arch/powerpc/kvm/trace_hv.h
+> @@ -5,147 +5,12 @@
+> #include <linux/tracepoint.h>
+> #include "trace_book3s.h"
+> #include <asm/hvcall.h>
+> +#include <asm/hcall_trace_symbols.h>
+> #include <asm/kvm_asm.h>
+>=20
+> #undef TRACE_SYSTEM
+> #define TRACE_SYSTEM kvm_hv
+>=20
+> -#define kvm_trace_symbol_hcall \
+> - {H_REMOVE, "H_REMOVE"}, \
+> - {H_ENTER, "H_ENTER"}, \
+> - {H_READ, "H_READ"}, \
+> - {H_CLEAR_MOD, "H_CLEAR_MOD"}, \
+> - {H_CLEAR_REF, "H_CLEAR_REF"}, \
+> - {H_PROTECT, "H_PROTECT"}, \
+> - {H_GET_TCE, "H_GET_TCE"}, \
+> - {H_PUT_TCE, "H_PUT_TCE"}, \
+> - {H_SET_SPRG0, "H_SET_SPRG0"}, \
+> - {H_SET_DABR, "H_SET_DABR"}, \
+> - {H_PAGE_INIT, "H_PAGE_INIT"}, \
+> - {H_SET_ASR, "H_SET_ASR"}, \
+> - {H_ASR_ON, "H_ASR_ON"}, \
+> - {H_ASR_OFF, "H_ASR_OFF"}, \
+> - {H_LOGICAL_CI_LOAD, "H_LOGICAL_CI_LOAD"}, \
+> - {H_LOGICAL_CI_STORE, "H_LOGICAL_CI_STORE"}, \
+> - {H_LOGICAL_CACHE_LOAD, "H_LOGICAL_CACHE_LOAD"}, \
+> - {H_LOGICAL_CACHE_STORE, "H_LOGICAL_CACHE_STORE"}, \
+> - {H_LOGICAL_ICBI, "H_LOGICAL_ICBI"}, \
+> - {H_LOGICAL_DCBF, "H_LOGICAL_DCBF"}, \
+> - {H_GET_TERM_CHAR, "H_GET_TERM_CHAR"}, \
+> - {H_PUT_TERM_CHAR, "H_PUT_TERM_CHAR"}, \
+> - {H_REAL_TO_LOGICAL, "H_REAL_TO_LOGICAL"}, \
+> - {H_HYPERVISOR_DATA, "H_HYPERVISOR_DATA"}, \
+> - {H_EOI, "H_EOI"}, \
+> - {H_CPPR, "H_CPPR"}, \
+> - {H_IPI, "H_IPI"}, \
+> - {H_IPOLL, "H_IPOLL"}, \
+> - {H_XIRR, "H_XIRR"}, \
+> - {H_PERFMON, "H_PERFMON"}, \
+> - {H_MIGRATE_DMA, "H_MIGRATE_DMA"}, \
+> - {H_REGISTER_VPA, "H_REGISTER_VPA"}, \
+> - {H_CEDE, "H_CEDE"}, \
+> - {H_CONFER, "H_CONFER"}, \
+> - {H_PROD, "H_PROD"}, \
+> - {H_GET_PPP, "H_GET_PPP"}, \
+> - {H_SET_PPP, "H_SET_PPP"}, \
+> - {H_PURR, "H_PURR"}, \
+> - {H_PIC, "H_PIC"}, \
+> - {H_REG_CRQ, "H_REG_CRQ"}, \
+> - {H_FREE_CRQ, "H_FREE_CRQ"}, \
+> - {H_VIO_SIGNAL, "H_VIO_SIGNAL"}, \
+> - {H_SEND_CRQ, "H_SEND_CRQ"}, \
+> - {H_COPY_RDMA, "H_COPY_RDMA"}, \
+> - {H_REGISTER_LOGICAL_LAN, "H_REGISTER_LOGICAL_LAN"}, \
+> - {H_FREE_LOGICAL_LAN, "H_FREE_LOGICAL_LAN"}, \
+> - {H_ADD_LOGICAL_LAN_BUFFER, "H_ADD_LOGICAL_LAN_BUFFER"}, \
+> - {H_SEND_LOGICAL_LAN, "H_SEND_LOGICAL_LAN"}, \
+> - {H_BULK_REMOVE, "H_BULK_REMOVE"}, \
+> - {H_MULTICAST_CTRL, "H_MULTICAST_CTRL"}, \
+> - {H_SET_XDABR, "H_SET_XDABR"}, \
+> - {H_STUFF_TCE, "H_STUFF_TCE"}, \
+> - {H_PUT_TCE_INDIRECT, "H_PUT_TCE_INDIRECT"}, \
+> - {H_CHANGE_LOGICAL_LAN_MAC, "H_CHANGE_LOGICAL_LAN_MAC"}, \
+> - {H_VTERM_PARTNER_INFO, "H_VTERM_PARTNER_INFO"}, \
+> - {H_REGISTER_VTERM, "H_REGISTER_VTERM"}, \
+> - {H_FREE_VTERM, "H_FREE_VTERM"}, \
+> - {H_RESET_EVENTS, "H_RESET_EVENTS"}, \
+> - {H_ALLOC_RESOURCE, "H_ALLOC_RESOURCE"}, \
+> - {H_FREE_RESOURCE, "H_FREE_RESOURCE"}, \
+> - {H_MODIFY_QP, "H_MODIFY_QP"}, \
+> - {H_QUERY_QP, "H_QUERY_QP"}, \
+> - {H_REREGISTER_PMR, "H_REREGISTER_PMR"}, \
+> - {H_REGISTER_SMR, "H_REGISTER_SMR"}, \
+> - {H_QUERY_MR, "H_QUERY_MR"}, \
+> - {H_QUERY_MW, "H_QUERY_MW"}, \
+> - {H_QUERY_HCA, "H_QUERY_HCA"}, \
+> - {H_QUERY_PORT, "H_QUERY_PORT"}, \
+> - {H_MODIFY_PORT, "H_MODIFY_PORT"}, \
+> - {H_DEFINE_AQP1, "H_DEFINE_AQP1"}, \
+> - {H_GET_TRACE_BUFFER, "H_GET_TRACE_BUFFER"}, \
+> - {H_DEFINE_AQP0, "H_DEFINE_AQP0"}, \
+> - {H_RESIZE_MR, "H_RESIZE_MR"}, \
+> - {H_ATTACH_MCQP, "H_ATTACH_MCQP"}, \
+> - {H_DETACH_MCQP, "H_DETACH_MCQP"}, \
+> - {H_CREATE_RPT, "H_CREATE_RPT"}, \
+> - {H_REMOVE_RPT, "H_REMOVE_RPT"}, \
+> - {H_REGISTER_RPAGES, "H_REGISTER_RPAGES"}, \
+> - {H_DISABLE_AND_GET, "H_DISABLE_AND_GET"}, \
+> - {H_ERROR_DATA, "H_ERROR_DATA"}, \
+> - {H_GET_HCA_INFO, "H_GET_HCA_INFO"}, \
+> - {H_GET_PERF_COUNT, "H_GET_PERF_COUNT"}, \
+> - {H_MANAGE_TRACE, "H_MANAGE_TRACE"}, \
+> - {H_GET_CPU_CHARACTERISTICS, "H_GET_CPU_CHARACTERISTICS"}, \
+> - {H_FREE_LOGICAL_LAN_BUFFER, "H_FREE_LOGICAL_LAN_BUFFER"}, \
+> - {H_QUERY_INT_STATE, "H_QUERY_INT_STATE"}, \
+> - {H_POLL_PENDING, "H_POLL_PENDING"}, \
+> - {H_ILLAN_ATTRIBUTES, "H_ILLAN_ATTRIBUTES"}, \
+> - {H_MODIFY_HEA_QP, "H_MODIFY_HEA_QP"}, \
+> - {H_QUERY_HEA_QP, "H_QUERY_HEA_QP"}, \
+> - {H_QUERY_HEA, "H_QUERY_HEA"}, \
+> - {H_QUERY_HEA_PORT, "H_QUERY_HEA_PORT"}, \
+> - {H_MODIFY_HEA_PORT, "H_MODIFY_HEA_PORT"}, \
+> - {H_REG_BCMC, "H_REG_BCMC"}, \
+> - {H_DEREG_BCMC, "H_DEREG_BCMC"}, \
+> - {H_REGISTER_HEA_RPAGES, "H_REGISTER_HEA_RPAGES"}, \
+> - {H_DISABLE_AND_GET_HEA, "H_DISABLE_AND_GET_HEA"}, \
+> - {H_GET_HEA_INFO, "H_GET_HEA_INFO"}, \
+> - {H_ALLOC_HEA_RESOURCE, "H_ALLOC_HEA_RESOURCE"}, \
+> - {H_ADD_CONN, "H_ADD_CONN"}, \
+> - {H_DEL_CONN, "H_DEL_CONN"}, \
+> - {H_JOIN, "H_JOIN"}, \
+> - {H_VASI_STATE, "H_VASI_STATE"}, \
+> - {H_ENABLE_CRQ, "H_ENABLE_CRQ"}, \
+> - {H_GET_EM_PARMS, "H_GET_EM_PARMS"}, \
+> - {H_GET_ENERGY_SCALE_INFO, "H_GET_ENERGY_SCALE_INFO"}, \
+> - {H_SET_MPP, "H_SET_MPP"}, \
+> - {H_GET_MPP, "H_GET_MPP"}, \
+> - {H_HOME_NODE_ASSOCIATIVITY, "H_HOME_NODE_ASSOCIATIVITY"}, \
+> - {H_BEST_ENERGY, "H_BEST_ENERGY"}, \
+> - {H_XIRR_X, "H_XIRR_X"}, \
+> - {H_RANDOM, "H_RANDOM"}, \
+> - {H_COP, "H_COP"}, \
+> - {H_GET_MPP_X, "H_GET_MPP_X"}, \
+> - {H_SET_MODE, "H_SET_MODE"}, \
+> - {H_REGISTER_PROC_TBL, "H_REGISTER_PROC_TBL"}, \
+> - {H_QUERY_VAS_CAPABILITIES, "H_QUERY_VAS_CAPABILITIES"}, \
+> - {H_INT_GET_SOURCE_INFO, "H_INT_GET_SOURCE_INFO"}, \
+> - {H_INT_SET_SOURCE_CONFIG, "H_INT_SET_SOURCE_CONFIG"}, \
+> - {H_INT_GET_QUEUE_INFO, "H_INT_GET_QUEUE_INFO"}, \
+> - {H_INT_SET_QUEUE_CONFIG, "H_INT_SET_QUEUE_CONFIG"}, \
+> - {H_INT_ESB, "H_INT_ESB"}, \
+> - {H_INT_RESET, "H_INT_RESET"}, \
+> - {H_RPT_INVALIDATE, "H_RPT_INVALIDATE"}, \
+> - {H_RTAS, "H_RTAS"}, \
+> - {H_LOGICAL_MEMOP, "H_LOGICAL_MEMOP"}, \
+> - {H_CAS, "H_CAS"}, \
+> - {H_UPDATE_DT, "H_UPDATE_DT"}, \
+> - {H_GET_PERF_COUNTER_INFO, "H_GET_PERF_COUNTER_INFO"}, \
+> - {H_SET_PARTITION_TABLE, "H_SET_PARTITION_TABLE"}, \
+> - {H_ENTER_NESTED, "H_ENTER_NESTED"}, \
+> - {H_TLB_INVALIDATE, "H_TLB_INVALIDATE"}, \
+> - {H_COPY_TOFROM_GUEST, "H_COPY_TOFROM_GUEST"}
+> -
+> -
+> #define kvm_trace_symbol_kvmret \
+> {RESUME_GUEST, "RESUME_GUEST"}, \
+> {RESUME_GUEST_NV, "RESUME_GUEST_NV"}, \
+> @@ -374,7 +239,7 @@ TRACE_EVENT(kvm_hcall_enter,
+>=20
+> TP_printk("VCPU %d: hcall=3D%s GPR4-7=3D0x%lx,0x%lx,0x%lx,0x%lx",
+>   __entry->vcpu_id,
+> -   __print_symbolic(__entry->req, kvm_trace_symbol_hcall),
+> +   __print_symbolic(__entry->req, HCALL_TRACE_SYMBOLS),
+>   __entry->gpr4, __entry->gpr5, __entry->gpr6, __entry->gpr7)
+> );
+>=20
+> --=20
+> 2.56.0
+>=20
 
