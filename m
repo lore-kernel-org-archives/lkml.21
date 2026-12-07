@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662618;
-	b=Njck2khOFhELrdGtGBpnG48DS1Jzs4bOpFWvHGliIcQVJd0rzVCLRe/25WVfNLcNGUBD
-	 gYFH/569BbS1bJEl+vwzhwJVswpPy095a/H5+JfbuW8swdT9YkPsYcNxfLd8CNNG1ezxP
-	 byoxXisBCb/B6avcJt7hbzI8KVr6W0+h1RqfLfo6PNxnSkQGbcv0utUfPFjpax5qbbzHt
-	 MMgbaT1OVGDuRxTAGY0eo+wsfOQnp17D3Ui3okREimyUD0vxOnl7hYM5x7S60ummDepuU
-	 G0+t8unM91n0iXUxvxB9uLiztJvomPIKuCzbCKp9h5c1ZXSS6GKxp6C4o8SqERR3HGw==
+	t=1796662623;
+	b=C8lcTBiYCVfpbiFvy012oaBS6qxXf/7lcP+ta92KMyg1eyBSfpeXPqId93eOA0TBPf7V
+	 eocgvkbPgsprQoeMHO0dJ/7+SIN2Idv3OdadeMFyCFW9Ex6DhnfLBSIhOkWa/CZN4cm+n
+	 9gIL6AXTV5xtVLydVhYWAE4YR2Jl1VIxKNCYb2JuJnT9z9qoM03AEEVaV0U0my+UQXCrZ
+	 4vN/cHgZ5NcsN0zEbTK4sAnu7nPTj6w3qMgOMYbJnPPBcxS/INcA2tHCZhGFUDJMPtCWA
+	 Xh+qj/6afKo9EG+8r0DikleHjqjann7jgceoUMxkM4l3d/xSNE+UbAln94cufbLBqkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
-	b=ZYCbxVMM7Xd6Uy871ExrjtMwd6zPt/qcn1COv0/2VtpIeTgO7RgCLEBt4jJeQpxDeuHC
-	 EEbNFjbd8/kYYvD2fy/zklnHWeRuLS0sp/brrcE6iTue+L9qS3jCvaRD8fKi4O7gDJfDT
-	 CAGgGfIS+q+1Vc1rJFADkqubTVnEfnYQAayesI3PNo0GbIA8d+Lo4u8oISK3DmaiyvQIh
-	 wZTbCNSM7GUkGO8hqUATkfrUD8EP0K1z0XPEdPbkELW8Jpd9wfJQ76Adk8XpZlmYrP5m8
-	 nxpLD0gea0vPSeWvXFUTNW8xxP9c+0ioE7jD3tV0aAuVgi+qxgLKWJY0X2NQkc6sJ7w==
+	bh=stTxWrpq7w7htsOWzAvKkc9/SJRdWQNh7BpyigBLMe8=;
+	b=bId0v396FDn9dxFDnHOfFwszcaUpGO3XVQysTMAeNTMIiyy6DSW1azFgoEnLcoBq7vWU
+	 ZaN9DOe6bGr2iCyFBA7YGXx2fhMuMvNTNet44C53p9P4b1dtjQA1Y11OI+FSmOTjqTlZe
+	 WSncBjv26YNYNPrlsuiI+T8Ol3nn8Y3Xe697vjgZO3p9lwSLVe9QO6VzfsC62te5H+XjG
+	 +jZ3Ao2M7f8D2dB0ujRx6hLgY1plYat5BXDvGScc5GRvAQq3zzXdTslnZ6ArLK13knjeg
+	 jfgbdv3bzzC6HYLMZTgnKDpjJ/HZM1qBjHh0EgvQx6vn4YDs1hAZDFiv5UrLm7LLFGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reoH73Mm;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AGfBsdTW;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05763606A699
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05763606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169EF606A687
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 169EF606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=reoH73Mm
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2463185f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:56:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AGfBsdTW
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3edaso17092f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:57:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662616; x=1797267416; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796662620; x=1797267420; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
-        b=reoH73MmX+jPNFUHQcnbPTYM3zOWGhdLUacoPAzTiW+gc2W7/jorDpZSqZdQv+w50X
-         lkFtq/bIRSIOpoO7y1HqCThPvbToBba6DBqtS/LGJ2AzG2UM+NYHFecHV+ameePCESmF
-         /8IXaUecG18M/fspEPf/Sn+WYbVFGn+rIyQ9TWaBPr3D1H67VM/vWXjfEb0rZ57y/8Ux
-         PGrC/38a8EsjfV3oNpEJvqUp4Qqo9SaQmTQhOgDxe3H+hkE8zzbyECalEAdnDRwppIXZ
-         NfvgGhUYkdUMcjgaMijhzwJBNs4fziNCDG/oSp4GVi8mwvuHE4nxndnbS/4YAOK54qtO
-         erKA==
+        bh=stTxWrpq7w7htsOWzAvKkc9/SJRdWQNh7BpyigBLMe8=;
+        b=AGfBsdTWPyR5tCYzEFGLY6IxCzoUKaK2oQcZO1G43Hr1rJtPED7kAVGh2BRRQyRCgY
+         L/rAvn38bDWDdZqnogDvlHBdFSY8GNR7GjmVYvl9Y00oPAo6AD3hjHHwCebI5N1cnnC3
+         lfMm+k3LIkdo7HU8ZsD8w6AC6NyHQ7s7AcuCTisGqQk2LKg2nsZsVkN5q3oktnfbYLMF
+         REUcS6kmq8P+rhhemOCc1008VRaMr65NeHfR24ZK/waUkrqBAxBD+uY97uuzxQ5PSzm/
+         9ooY7WG+8wXlXcrAec8DUMwhUozmIB6uKoyLNCb60gR4Pfne4fv2YDSmYXrrunYA3TG9
+         58Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662616; x=1797267416;
+        d=1e100.net; s=20260707; t=1796662620; x=1797267420;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vWu7Ykm9k9ChzItdYSsD0rd2CxqBbNXTn24by5hH2oY=;
-        b=fVIJ0QbmPXbmJkJ/XhrRI75saumji8HCTWT/U6H2Po9rR21jVi05gS4aWvNVGVdFld
-         jubROcL9sY7v5PhOdPlSuki9R97RIUo5xsdZQBW+zeQOmVaCeH6mOzWfxknef63EKhy8
-         B53bvJJBQNyaxUYyRDlNypCLFGEvcXfhYz1y1968eKN6kEW0nj3EA7VlX5KsKJr+sVvQ
-         FFQk9w2pyU0GyqbseSQUpC1objNWQYCktGckCW5uJt2liAdrqLTxbZeQTUWxvZkrYeUw
-         Usxj6Tz6bmaWcJ/Zs51VWa1E5j5JCoblZqxvrV7J28V+T0lTYccJ7/PhY0eY7tiyd8Io
-         8yxg==
-X-Forwarded-Encrypted: i=1; AL+hErFO8i4sQ3T6ys2XTM0SLQocFvNv9p/V/ntvCerhm1Z58H1e9bBy4aNGVUlka17wieLK57CpqpOwUdON4zE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHt88MWn43y0h2ccZS+ufInCA0q2U3dsX7RmGyaQcq1xqvK5gg
-	GCkzGjeuotDaCJnuzXmqszZV8JUTYmwHj+AX3ZGRjUqWMkjKl97SUDAn
-X-Gm-Gg: AZFdTZfWu+XPQESo0ADQ+woi0B8x6DkYBJD5rJaG4IjmwXjKGs8USvh/A71H4r6de4+
-	mn5kp2YhaT61O/U0MYE3PpNnqddZAWhtH0U69CNlx94CFM/ZZFrCro4pBVuCTXBosScbjdnrh3/
-	2mMf3zNsNwiFOKOUCMEMuwu+9nOLcVpzvPX7gTyc/FQtrE7z60ckgCm3T8zZJxE4WkvE2rmRi1l
-	/skwqDHkB2dCtRc0KR+Zd8A3d6Ft5gEV2J2kefD/QqxTpkAYPBy+GNxBuLLTgm9ACtGyLMWzGmu
-	whdxzjPMwiNzp8NjtSEwY1ywfYI5YyU1k2JbjzqiWtVRk+tqx44TsvB5lxaJzZED6B043vPhXHq
-	V3rCXNaY3wvxpwDhVFgqsP3cXxbc/tFVGaLYPDKS8jwFWNZNcELTQUs2JIJLM59NsG2EYqfST66
-	qDNZO+kERNj9YyZK9KW9ixCdADs5TtKvoaDEVYx1rfZrVYliNafbpc+ZY7mAbvKQ/ERzd8YF1jF
-	O9Noxm+F7HeAnfD8lB7vB+AYLTaXCHMTlh2vvKpgvWO4lDl9PXYMB5WUNrh751nlU/qf2iaU+yk
-	RiPCXxw6/ZwJGDYWMejlOpeiKKNnpQU0fcISlwlrXxx9da0YvZmgRng4FLiLgs4HQfkRCqeG
-X-Received: by 2002:a05:6000:2c13:b0:4a6:4687:233e with SMTP id ffacd0b85a97d-4d1e2b0796emr22647952f8f.7.1796662616479;
-        Mon, 07 Dec 2026 08:56:56 -0800 (PST)
+        bh=stTxWrpq7w7htsOWzAvKkc9/SJRdWQNh7BpyigBLMe8=;
+        b=Q68AfTh8JVmcusABocLviKOP+9bIyKS4p96qQ9FtMerELLl8MoAEhvP/ICjBatQmph
+         5CCOm54L1zz6UrTG3y7R3hyD+Cjfijrz8AVQjy2dc1vaN5haLSjyCqysCiUqrAD1Or3P
+         PPdDBtgKorMAgoBdfzenpArLB07Jx3LOSOlq2TzXgCDhWpU4ZTvWzLoti3Q6ImtHIycN
+         Cctee5m90RHOxRh4GeLQOvgnIkyYfjsZ0//6GUtgKWN+nRghEpLqOGliMlO56SDouRX1
+         bl1J4hefA+RCbw/W9i/YcOvI3GHE8vmnA5j4TLHU4wevMzbm6G1w4MMm4ehXCdN3k/4d
+         Gg3A==
+X-Forwarded-Encrypted: i=1; AL+hErHwCEmYKEy1HEMo8J0peBnW85z2V/oBX7/QjaXOa6vx35f5Ix06vyqKEFxsCMja6vwk6MZr+XzjiPkNKJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZlKk1HWM2o9TrkQnoQNPzowVpdafXUs4N+2Xz7rbqsZ2iqH8X
+	SFFMdeavvx51FSHdI+bWjboCpjJIRXFelo6o/lIgyjQy6loQzqJmGyQkr3qS71zP
+X-Gm-Gg: AZFdTZfbQKCeMudBzzkJS+2QVQpPlXpnaV4WlZtfTBOAZUcDKOevlrGoVNamuz4V5YB
+	AulLZzDRpRDPqWGJz4oBUOYyp0gs6DNsK0FRZrgwb/Foe+jzoDu61zJuKB7GiqYoo5m87lbTQik
+	QyeNSRwuyX6DwDifP3VBh6heNbJIuRharV7Nb7M17dZQWFOLunMFO2kytHqKAlpdv72yltjlzXI
+	XquibQbCorCZeOT9sC/fuhoKnPOFmbi3AF89NDT5ohC0SJO3Ct2E06NvnUzSiwwr2Q4+kW/H9aB
+	KeKvijFb4NCaJM+iInZJbDtfYwVnSsVGeSdsr3xHgU4ij8t5UnAAORs/sB3oY5jpf4o01eOdzmi
+	Q5074fZtSaNubX6Y7NHasbENQ2ibDdcOoKX/Vl5h5xXkJXAg4bNF1+Sa0jMWkD7ntZJbGmAZsYN
+	r0ACQ4nmJBK8s69DW+5OkTHBu7Ms9Air6aoy/doTffkYocEHb7VsETGbfcIPKSodHh2wf5GN2nu
+	mk4gNZBVHCYDVhWwnKGY2AlJr1I63i2GQtMXiEygYowWe86IsEKaFe7bZoHwRVi/0xyzoctr7A1
+	1w5LaS1kmBFNZ0TGMm3uXToXzpy+B5ZnrxMGODCt889IdhgJU+tVHlQkdnylpHIqFpphHBAy
+X-Received: by 2002:adf:e004:0:10b0:4a7:5eea:fd1a with SMTP id ffacd0b85a97d-4dd7a06fb47mr132473f8f.1.1796662620358;
+        Mon, 07 Dec 2026 08:57:00 -0800 (PST)
 Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:56 -0800 (PST)
+        Mon, 07 Dec 2026 08:57:00 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:56:03 +0300
-Subject: [PATCH 15/19] clk: mediatek: Add MT6895 imgsys clock support
+Date: Mon, 07 Dec 2026 19:56:04 +0300
+Subject: [PATCH 16/19] clk: mediatek: Add MT6895 camsys clock support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-15-50b3bea13c96@gmail.com>
+Message-Id: <20261207-clk-mt6895-v1-16-50b3bea13c96@gmail.com>
 References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -107,18 +107,18 @@ Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
  mfd@lists.linux.dev, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add support for the clock gates of the MT6895 image processing blocks:
-imgsys_main, dip_top_dip1, dip_nr_dip1, wpe1_dip1, wpe2_dip1, wpe3_dip1
-and ipesys.
+Add support for the clock gates of the MT6895 camera blocks:
+camsys_main, the raw and yuv blocks of the three camera pipelines, and
+camsys_mraw.
 
-The gate registers can only be accessed while the ISP power domain of
-the block is on. For dip, wpe and ipe, use runtime PM. Powering
-ISP_MAIN off times out unless the larb gates of imgsys_main are open,
-and the dip, wpe and ipe blocks are only clocked through its other
-gates: like the SMI gates of mmsys and mdpsys, SCPSYS needs them as
-subsys clocks, so imgsys_main can not depend on that domain and does
-not use runtime PM. Mark the gates CLK_OPS_PARENT_ENABLE, as on MT8196,
-so that their state is not read while the block mux is off.
+The gate registers can only be accessed while the camera power domain
+of the block is on. SCPSYS needs the larb, GALS and sub-block gates of
+camsys_main and the larb gates of the raw, yuv and mraw blocks as
+subsys clocks to switch the camera domains, as the vendor driver does:
+the sub-blocks are not even clocked without them. So these controllers
+can not depend on those domains and do not use runtime PM. Mark the
+gates CLK_OPS_PARENT_ENABLE, as on MT8196, so that their state is not
+read while the block mux is off.
 
 The vendor driver also registers a second clock for some of the gate
 bits, only to check the power domain state; leave them out.
@@ -127,45 +127,45 @@ Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
  drivers/clk/mediatek/Kconfig          |   7 ++
  drivers/clk/mediatek/Makefile         |   1 +
- drivers/clk/mediatek/clk-mt6895-img.c | 147 ++++++++++++++++++++++++++++++++++
- 3 files changed, 155 insertions(+)
+ drivers/clk/mediatek/clk-mt6895-cam.c | 192 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 200 insertions(+)
 
 diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index 5b299dacd7d1..8821fe6a3e8b 100644
+index 8821fe6a3e8b..86a9b5d6253d 100644
 --- a/drivers/clk/mediatek/Kconfig
 +++ b/drivers/clk/mediatek/Kconfig
-@@ -390,6 +390,13 @@ config COMMON_CLK_MT6895_IMP_IIC_WRAP
+@@ -383,6 +383,13 @@ config COMMON_CLK_MT6895
  	help
- 	  This driver supports MediaTek MT6895 I2C clocks.
+ 	  This driver supports MediaTek MT6895 basic clocks.
  
-+config COMMON_CLK_MT6895_IMGSYS
-+	tristate "Clock driver for MediaTek MT6895 imgsys"
++config COMMON_CLK_MT6895_CAMSYS
++	tristate "Clock driver for MediaTek MT6895 camsys"
 +	depends on COMMON_CLK_MT6895
 +	default COMMON_CLK_MT6895
 +	help
-+	  This driver supports MediaTek MT6895 imgsys clocks.
++	  This driver supports MediaTek MT6895 camsys clocks.
 +
- config COMMON_CLK_MT6895_MDPSYS
- 	tristate "Clock driver for MediaTek MT6895 mdpsys"
+ config COMMON_CLK_MT6895_IMP_IIC_WRAP
+ 	tristate "Clock driver for MediaTek MT6895 imp_iic_wrap"
  	depends on COMMON_CLK_MT6895
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index 3446246c874c..27a1834dcb4e 100644
+index 27a1834dcb4e..1acc505fe9ff 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
-@@ -38,6 +38,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
+@@ -37,6 +37,7 @@ obj-$(CONFIG_COMMON_CLK_MT6797_VENCSYS) += clk-mt6797-venc.o
+ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o \
  				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o \
  				   clk-mt6895-vlpckgen.o
++obj-$(CONFIG_COMMON_CLK_MT6895_CAMSYS) += clk-mt6895-cam.o
  obj-$(CONFIG_COMMON_CLK_MT6895_IMP_IIC_WRAP) += clk-mt6895-imp_iic_wrap.o
-+obj-$(CONFIG_COMMON_CLK_MT6895_IMGSYS) += clk-mt6895-img.o
+ obj-$(CONFIG_COMMON_CLK_MT6895_IMGSYS) += clk-mt6895-img.o
  obj-$(CONFIG_COMMON_CLK_MT6895_MDPSYS) += clk-mt6895-mdpsys.o
- obj-$(CONFIG_COMMON_CLK_MT6895_MFGCFG) += clk-mt6895-mfg.o
- obj-$(CONFIG_COMMON_CLK_MT6895_MMSYS) += clk-mt6895-mminfra.o clk-mt6895-mmsys.o
-diff --git a/drivers/clk/mediatek/clk-mt6895-img.c b/drivers/clk/mediatek/clk-mt6895-img.c
+diff --git a/drivers/clk/mediatek/clk-mt6895-cam.c b/drivers/clk/mediatek/clk-mt6895-cam.c
 new file mode 100644
-index 000000000000..02593dfb4456
+index 000000000000..b4548b1aaa26
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-img.c
-@@ -0,0 +1,147 @@
++++ b/drivers/clk/mediatek/clk-mt6895-cam.c
+@@ -0,0 +1,192 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2021 MediaTek Inc.
@@ -181,137 +181,182 @@ index 000000000000..02593dfb4456
 +#include "clk-gate.h"
 +#include "clk-mtk.h"
 +
-+static const struct mtk_gate_regs img_cg_regs = {
++static const struct mtk_gate_regs cam_cg_regs = {
 +	.set_ofs = 0x4,
 +	.clr_ofs = 0x8,
 +	.sta_ofs = 0x0,
 +};
 +
-+#define GATE_IMG(_id, _name, _parent, _shift)				\
-+	GATE_MTK_FLAGS(_id, _name, _parent, &img_cg_regs, _shift,	\
++#define GATE_CAM(_id, _name, _parent, _shift)				\
++	GATE_MTK_FLAGS(_id, _name, _parent, &cam_cg_regs, _shift,	\
 +		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 +
-+static const struct mtk_gate imgsys_main_clks[] = {
-+	GATE_IMG(CLK_IMG_LARB9, "img_larb9", "img1_sel", 0),
-+	GATE_IMG(CLK_IMG_TRAW0, "img_traw0", "img1_sel", 1),
-+	GATE_IMG(CLK_IMG_TRAW1, "img_traw1", "img1_sel", 2),
-+	GATE_IMG(CLK_IMG_VCORE_GALS, "img_vcore_gals", "img1_sel", 3),
-+	GATE_IMG(CLK_IMG_DIP0, "img_dip0", "img1_sel", 8),
-+	GATE_IMG(CLK_IMG_WPE0, "img_wpe0", "img1_sel", 9),
-+	GATE_IMG(CLK_IMG_IPE, "img_ipe", "img1_sel", 10),
-+	GATE_IMG(CLK_IMG_WPE1, "img_wpe1", "img1_sel", 12),
-+	GATE_IMG(CLK_IMG_WPE2, "img_wpe2", "img1_sel", 13),
-+	GATE_IMG(CLK_IMG_ADL_LARB, "img_adl_larb", "img1_sel", 14),
-+	GATE_IMG(CLK_IMG_ADL_TOP0, "img_adl_top0", "img1_sel", 15),
-+	GATE_IMG(CLK_IMG_ADL_TOP1, "img_adl_top1", "img1_sel", 16),
-+	GATE_IMG(CLK_IMG_GALS, "img_gals", "img1_sel", 31),
++static const struct mtk_gate camsys_main_clks[] = {
++	GATE_CAM(CLK_CAM_MAIN_LARB13_CON, "cam_m_larb13_con", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_MAIN_LARB14_CON, "cam_m_larb14_con", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_MAIN_CAM_CON, "cam_m_cam_con", "cam_sel", 2),
++	GATE_CAM(CLK_CAM_MAIN_CAM_SUBA_CON, "cam_m_cam_suba_con", "cam_sel", 3),
++	GATE_CAM(CLK_CAM_MAIN_CAM_SUBB_CON, "cam_m_cam_subb_con", "cam_sel", 4),
++	GATE_CAM(CLK_CAM_MAIN_CAM_SUBC_CON, "cam_m_cam_subc_con", "cam_sel", 5),
++	GATE_CAM(CLK_CAM_MAIN_CAM_MRAW_CON, "cam_m_cam_mraw_con", "cam_sel", 6),
++	GATE_CAM(CLK_CAM_MAIN_CAMTG_CON, "cam_m_camtg_con", "camtm_sel", 7),
++	GATE_CAM(CLK_CAM_MAIN_SENINF_CON, "cam_m_seninf_con", "cam_sel", 8),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVA_CON, "cam_m_gcamsva_con", "cam_sel", 9),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVB_CON, "cam_m_gcamsvb_con", "cam_sel", 10),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVC_CON, "cam_m_gcamsvc_con", "cam_sel", 11),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVD_CON, "cam_m_gcamsvd_con", "cam_sel", 12),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVE_CON, "cam_m_gcamsve_con", "cam_sel", 13),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVF_CON, "cam_m_gcamsvf_con", "cam_sel", 14),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVG_CON, "cam_m_gcamsvg_con", "cam_sel", 15),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVH_CON, "cam_m_gcamsvh_con", "cam_sel", 16),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVI_CON, "cam_m_gcamsvi_con", "cam_sel", 17),
++	GATE_CAM(CLK_CAM_MAIN_GCAMSVJ_CON, "cam_m_gcamsvj_con", "cam_sel", 18),
++	GATE_CAM(CLK_CAM_MAIN_CAMSV_TOP_CON, "cam_m_camsv_con", "cam_sel", 19),
++	GATE_CAM(CLK_CAM_MAIN_CAMSV_CQ_A_CON, "cam_m_camsv_cq_a_con",
++		 "cam_sel", 20),
++	GATE_CAM(CLK_CAM_MAIN_CAMSV_CQ_B_CON, "cam_m_camsv_cq_b_con",
++		 "cam_sel", 21),
++	GATE_CAM(CLK_CAM_MAIN_CAMSV_CQ_C_CON, "cam_m_camsv_cq_c_con",
++		 "cam_sel", 22),
++	GATE_CAM(CLK_CAM_MAIN_ADL_CON, "cam_m_adl_con", "cam_sel", 23),
++	GATE_CAM(CLK_CAM_MAIN_ASG_CON, "cam_m_asg_con", "cam_sel", 24),
++	GATE_CAM(CLK_CAM_MAIN_PDA0_CON, "cam_m_pda0_con", "cam_sel", 25),
++	GATE_CAM(CLK_CAM_MAIN_PDA1_CON, "cam_m_pda1_con", "cam_sel", 26),
++	GATE_CAM(CLK_CAM_MAIN_PDA2_CON, "cam_m_pda2_con", "cam_sel", 27),
++	GATE_CAM(CLK_CAM_MAIN_FAKE_ENG_CON, "cam_m_fake_eng_con",
++		 "cam_sel", 28),
++	GATE_CAM(CLK_CAM_MAIN_CAM2MM0_GALS_CON, "cam_m_cam2mm0_gcon",
++		 "cam_sel", 29),
++	GATE_CAM(CLK_CAM_MAIN_CAM2MM1_GALS_CON, "cam_m_cam2mm1_gcon",
++		 "cam_sel", 30),
++	GATE_CAM(CLK_CAM_MAIN_CAM2SYS_GALS_CON, "cam_m_cam2sys_gcon",
++		 "cam_sel", 31),
 +};
 +
-+static const struct mtk_gate dip_top_dip1_clks[] = {
-+	GATE_IMG(CLK_DIP_TOP_DIP1_LARB10, "dip_dip1_larb10", "img1_sel", 0),
-+	GATE_IMG(CLK_DIP_TOP_DIP1_DIP_TOP, "dip_dip1_dip_top", "img1_sel", 1),
++static const struct mtk_gate camsys_rawa_clks[] = {
++	GATE_CAM(CLK_CAM_RA_LARBX, "cam_ra_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_RA_CAM, "cam_ra_cam", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_RA_CAMTG, "cam_ra_camtg", "camtm_sel", 2),
 +};
 +
-+static const struct mtk_gate dip_nr_dip1_clks[] = {
-+	GATE_IMG(CLK_DIP_NR_DIP1_LARB15, "dip_nr_dip1_larb15", "img1_sel", 0),
-+	GATE_IMG(CLK_DIP_NR_DIP1_DIP_NR, "dip_nr_dip1_dip_nr", "img1_sel", 1),
++static const struct mtk_gate camsys_yuva_clks[] = {
++	GATE_CAM(CLK_CAM_YA_LARBX, "cam_ya_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_YA_CAM, "cam_ya_cam", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_YA_CAMTG, "cam_ya_camtg", "camtm_sel", 2),
 +};
 +
-+static const struct mtk_gate wpe1_dip1_clks[] = {
-+	GATE_IMG(CLK_WPE1_DIP1_LARB11, "wpe1_dip1_larb11", "img1_sel", 0),
-+	GATE_IMG(CLK_WPE1_DIP1_WPE, "wpe1_dip1_wpe", "img1_sel", 1),
++static const struct mtk_gate camsys_rawb_clks[] = {
++	GATE_CAM(CLK_CAM_RB_LARBX, "cam_rb_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_RB_CAM, "cam_rb_cam", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_RB_CAMTG, "cam_rb_camtg", "camtm_sel", 2),
 +};
 +
-+static const struct mtk_gate wpe2_dip1_clks[] = {
-+	GATE_IMG(CLK_WPE2_DIP1_LARB11, "wpe2_dip1_larb11", "img1_sel", 0),
-+	GATE_IMG(CLK_WPE2_DIP1_WPE, "wpe2_dip1_wpe", "img1_sel", 1),
++static const struct mtk_gate camsys_yuvb_clks[] = {
++	GATE_CAM(CLK_CAM_YB_LARBX, "cam_yb_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_YB_CAM, "cam_yb_cam", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_YB_CAMTG, "cam_yb_camtg", "camtm_sel", 2),
 +};
 +
-+static const struct mtk_gate wpe3_dip1_clks[] = {
-+	GATE_IMG(CLK_WPE3_DIP1_LARB11, "wpe3_dip1_larb11", "img1_sel", 0),
-+	GATE_IMG(CLK_WPE3_DIP1_WPE, "wpe3_dip1_wpe", "img1_sel", 1),
++static const struct mtk_gate camsys_rawc_clks[] = {
++	GATE_CAM(CLK_CAM_RC_LARBX, "cam_rc_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_RC_CAM, "cam_rc_cam", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_RC_CAMTG, "cam_rc_camtg", "camtm_sel", 2),
 +};
 +
-+static const struct mtk_gate ipesys_clks[] = {
-+	GATE_IMG(CLK_IPE_DPE, "ipe_dpe", "ipe_sel", 0),
-+	GATE_IMG(CLK_IPE_FDVT, "ipe_fdvt", "ipe_sel", 1),
-+	GATE_IMG(CLK_IPE_ME, "ipe_me", "ipe_sel", 2),
-+	GATE_IMG(CLK_IPESYS_TOP, "ipesys_top", "ipe_sel", 3),
-+	GATE_IMG(CLK_IPE_SMI_LARB12, "ipe_smi_larb12", "ipe_sel", 4),
++static const struct mtk_gate camsys_yuvc_clks[] = {
++	GATE_CAM(CLK_CAM_YC_LARBX, "cam_yc_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_YC_CAM, "cam_yc_cam", "cam_sel", 1),
++	GATE_CAM(CLK_CAM_YC_CAMTG, "cam_yc_camtg", "camtm_sel", 2),
++};
++
++static const struct mtk_gate camsys_mraw_clks[] = {
++	GATE_CAM(CLK_CAM_MR_LARBX, "cam_mr_larbx", "cam_sel", 0),
++	GATE_CAM(CLK_CAM_MR_CAMTG, "cam_mr_camtg", "camtm_sel", 2),
++	GATE_CAM(CLK_CAM_MR_MRAW0, "cam_mr_mraw0", "cam_sel", 3),
++	GATE_CAM(CLK_CAM_MR_MRAW1, "cam_mr_mraw1", "cam_sel", 4),
++	GATE_CAM(CLK_CAM_MR_MRAW2, "cam_mr_mraw2", "cam_sel", 5),
++	GATE_CAM(CLK_CAM_MR_MRAW3, "cam_mr_mraw3", "cam_sel", 6),
++	GATE_CAM(CLK_CAM_MR_PDA0, "cam_mr_pda0", "cam_sel", 7),
++	GATE_CAM(CLK_CAM_MR_PDA1, "cam_mr_pda1", "cam_sel", 8),
 +};
 +
 +/*
-+ * SCPSYS needs the imgsys_main larb gates to power ISP_MAIN off, and its
-+ * dip, wpe and ipe gates to switch ISP_DIP1 and ISP_IPE, so this
-+ * controller must not depend on the ISP_MAIN domain.
++ * SCPSYS needs the larb, GALS and sub-block gates of camsys_main and the
++ * larb gates of the raw, yuv and mraw blocks to switch the camera power
++ * domains, so these controllers must not depend on those domains.
 + */
-+static const struct mtk_clk_desc imgsys_main_desc = {
-+	.clks = imgsys_main_clks,
-+	.num_clks = ARRAY_SIZE(imgsys_main_clks),
++static const struct mtk_clk_desc camsys_main_desc = {
++	.clks = camsys_main_clks,
++	.num_clks = ARRAY_SIZE(camsys_main_clks),
 +};
 +
-+static const struct mtk_clk_desc dip_top_dip1_desc = {
-+	.clks = dip_top_dip1_clks,
-+	.num_clks = ARRAY_SIZE(dip_top_dip1_clks),
-+	.need_runtime_pm = true,
++static const struct mtk_clk_desc camsys_rawa_desc = {
++	.clks = camsys_rawa_clks,
++	.num_clks = ARRAY_SIZE(camsys_rawa_clks),
 +};
 +
-+static const struct mtk_clk_desc dip_nr_dip1_desc = {
-+	.clks = dip_nr_dip1_clks,
-+	.num_clks = ARRAY_SIZE(dip_nr_dip1_clks),
-+	.need_runtime_pm = true,
++static const struct mtk_clk_desc camsys_yuva_desc = {
++	.clks = camsys_yuva_clks,
++	.num_clks = ARRAY_SIZE(camsys_yuva_clks),
 +};
 +
-+static const struct mtk_clk_desc wpe1_dip1_desc = {
-+	.clks = wpe1_dip1_clks,
-+	.num_clks = ARRAY_SIZE(wpe1_dip1_clks),
-+	.need_runtime_pm = true,
++static const struct mtk_clk_desc camsys_rawb_desc = {
++	.clks = camsys_rawb_clks,
++	.num_clks = ARRAY_SIZE(camsys_rawb_clks),
 +};
 +
-+static const struct mtk_clk_desc wpe2_dip1_desc = {
-+	.clks = wpe2_dip1_clks,
-+	.num_clks = ARRAY_SIZE(wpe2_dip1_clks),
-+	.need_runtime_pm = true,
++static const struct mtk_clk_desc camsys_yuvb_desc = {
++	.clks = camsys_yuvb_clks,
++	.num_clks = ARRAY_SIZE(camsys_yuvb_clks),
 +};
 +
-+static const struct mtk_clk_desc wpe3_dip1_desc = {
-+	.clks = wpe3_dip1_clks,
-+	.num_clks = ARRAY_SIZE(wpe3_dip1_clks),
-+	.need_runtime_pm = true,
++static const struct mtk_clk_desc camsys_rawc_desc = {
++	.clks = camsys_rawc_clks,
++	.num_clks = ARRAY_SIZE(camsys_rawc_clks),
 +};
 +
-+static const struct mtk_clk_desc ipesys_desc = {
-+	.clks = ipesys_clks,
-+	.num_clks = ARRAY_SIZE(ipesys_clks),
-+	.need_runtime_pm = true,
++static const struct mtk_clk_desc camsys_yuvc_desc = {
++	.clks = camsys_yuvc_clks,
++	.num_clks = ARRAY_SIZE(camsys_yuvc_clks),
 +};
 +
-+static const struct of_device_id of_match_clk_mt6895_img[] = {
-+	{ .compatible = "mediatek,mt6895-imgsys-main",
-+	  .data = &imgsys_main_desc },
-+	{ .compatible = "mediatek,mt6895-dip-top-dip1",
-+	  .data = &dip_top_dip1_desc },
-+	{ .compatible = "mediatek,mt6895-dip-nr-dip1",
-+	  .data = &dip_nr_dip1_desc },
-+	{ .compatible = "mediatek,mt6895-wpe1-dip1", .data = &wpe1_dip1_desc },
-+	{ .compatible = "mediatek,mt6895-wpe2-dip1", .data = &wpe2_dip1_desc },
-+	{ .compatible = "mediatek,mt6895-wpe3-dip1", .data = &wpe3_dip1_desc },
-+	{ .compatible = "mediatek,mt6895-ipesys", .data = &ipesys_desc },
++static const struct mtk_clk_desc camsys_mraw_desc = {
++	.clks = camsys_mraw_clks,
++	.num_clks = ARRAY_SIZE(camsys_mraw_clks),
++};
++
++static const struct of_device_id of_match_clk_mt6895_cam[] = {
++	{ .compatible = "mediatek,mt6895-camsys-main",
++	  .data = &camsys_main_desc },
++	{ .compatible = "mediatek,mt6895-camsys-rawa",
++	  .data = &camsys_rawa_desc },
++	{ .compatible = "mediatek,mt6895-camsys-yuva",
++	  .data = &camsys_yuva_desc },
++	{ .compatible = "mediatek,mt6895-camsys-rawb",
++	  .data = &camsys_rawb_desc },
++	{ .compatible = "mediatek,mt6895-camsys-yuvb",
++	  .data = &camsys_yuvb_desc },
++	{ .compatible = "mediatek,mt6895-camsys-rawc",
++	  .data = &camsys_rawc_desc },
++	{ .compatible = "mediatek,mt6895-camsys-yuvc",
++	  .data = &camsys_yuvc_desc },
++	{ .compatible = "mediatek,mt6895-camsys-mraw",
++	  .data = &camsys_mraw_desc },
 +	{ /* sentinel */ }
 +};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_img);
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_cam);
 +
-+static struct platform_driver clk_mt6895_img_drv = {
++static struct platform_driver clk_mt6895_cam_drv = {
 +	.probe = mtk_clk_simple_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6895-img",
-+		.of_match_table = of_match_clk_mt6895_img,
++		.name = "clk-mt6895-cam",
++		.of_match_table = of_match_clk_mt6895_cam,
 +	},
 +};
-+module_platform_driver(clk_mt6895_img_drv);
++module_platform_driver(clk_mt6895_cam_drv);
 +
-+MODULE_DESCRIPTION("MediaTek MT6895 imgsys clocks driver");
++MODULE_DESCRIPTION("MediaTek MT6895 camsys clocks driver");
 +MODULE_LICENSE("GPL");
 
 -- 
