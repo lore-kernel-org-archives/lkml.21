@@ -1,45 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620707;
-	b=ukUrnui7DR3ekV8LOEktRU/YGxJtryF1Kqg2BS1eFttpLO3Wco/0qry4LHFgAhq62fPZ
-	 +zPv2oH8EcHXE1FHs8pKZGUh5q3WeFygD+rudTQxwcwBAyk+uqO/YlhnvylUR2Pd4NyVx
-	 ACVAUYkyOe0sGxGeLnwXu1nj2+w0iHDSnGL/cOn0e37RmABG4izy/yAmmtVEQU6jLB7XC
-	 0Py+k2jO5aBjMKSQHI1b3DK8fUxM9erz5Re168Vet0/ZCoELF9j9FgdFAMi+EuyZ6f1Ak
-	 m0mHgd2pjXEV94lebXRhn+3xQH2NtcWxLk9zZrtt5htWZNneZ3w/NkEl2CVFiIitqhg==
+	t=1796620955;
+	b=nEjI7jGZ03IFnld4s5EKlnAhd9HuSPfNLGGDroAmQn8e9wRsL79YzBFRezS15EkpZi5i
+	 pc38Bx0Ymd0muSgAb33At1I39FnIHjrr61yeC/z+mppQR89h3BgUegMkZS3zmQth98h+q
+	 Hrs5ajfqIArQaCI7vmQzXk+JPUl8nA2Y65K2fKkff/IUzMYsnFMO58A5PN3beqQ486Ayg
+	 QfeL2jjvyY8Qldt8yGRMPxS3prcNP2rq02jp360PsgMaTY0JRGDVDjkK2yIb7/cYTb4tw
+	 6w0tbvXG8+8v4q7A706CEHAtnO7xwhm2j49bcsZ6BIUON3u7JMJD4by8uMJ2jL+VgUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620707;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
-	b=fwlGoTXaTJRGGoHjUI82AGJ0ZcY2Pihl+JZCRoavo4qKWC/jQdnr9EcMk9bXYZ5/jD16
-	 6x2IfAaKDsG32ZFiuxv9eiXEky3FbeMRkXFGEE+7+JGnBNzjSuFgf0FjfgTXb+2Kjcom+
-	 veZCSOlkzB3patJ+BuEzpPQoGgJoWafoTQj1FUq2K0nBkguAMcmWkBXi3CntbpOo/XiR+
-	 UDojl/nyejTakuwgMjPzZTP4x4RhmMU1VG3dMOsz6YQwujt8aWedzgXdjjTAtnKxf27ff
-	 a67SUQtJ0UgsvQW0coc8klPY16BDMcxvlGCYZpm/Sv97j88wy3IwqC8dfa5A6ERLCZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620955;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=hj6S3iVTgUujRXniWzIaeY1me5ZuDNCYbQ6A1sill6Q=;
+	b=t1AsrtzWFzXpmvl7Pe63PEEmAeDcXDKHIuiAnsRsXEkIAKmGCJjdFIY/Qr0LzcL3eENM
+	 fz7ODA5RTCOfQaq5d1M9U2kEHZ+huH41l+rwXLgUvJ3epi33si0YZs37G2eO0Uv1IvDTu
+	 G/jEVg/QVeNAyHZYD6U5TSujR+LPyMqlK1hy1ekPrGkKH5XU7EZvfJGcHgkdcThI3B2y+
+	 G51SVlb35k5tOCGkSqTAJBHrX1Xdbe4LoKv8C7bULzlqjcnJ80ZFCBPRVpiKmqGbx4mOk
+	 EzWWLal0FFqRO06fQXlt5sCi2222BXXZZix+rRjnecXC9jHt6/xGKXE2FSP9mVTGzfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30B9606A69F;
-	Mon,  7 Dec 2026 05:18:27 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=wrkS1HFA;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 320A1606A31F;
+	Mon,  7 Dec 2026 05:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320A1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AE41F0093B;
-	Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620707;
-	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gS+ieDjIzUJfjMfFKp29YGTF1qY1lZPDqDPvqqtZhtCbX1xtFekves9Lajs3zKLtE
-	 F6/AXrzTmk13wFM8cmaN32u0LQMRmeZbEzU+6IXQ98Sl5F57QHxLn0AabH1dKd0Ml+
-	 jJQCIQOo9cwWU6o1diOwDPee7Nh2vcvw0CrRFU9sU57aKbkmHqRVT0kCJq1/IhUy+d
-	 kMw/eCrdBFdTZ/Yb2jgu95tt8dQIzkirWTh3jx27ao61FMmQ9CeQeuYI4LW+v19c09
-	 QY5Av4iFSWDhmMc3lIsUiVft2xEBkFw5Rzs4W/DkT6LSiwOHz8ZnhP3GUSGqhDrXNe
-	 LW3k2SHjnEIjA==
-Content-Type: multipart/mixed; boundary="===============1525949941336557372=="
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=wrkS1HFA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=hj6S3iVTgU
+	ujRXniWzIaeY1me5ZuDNCYbQ6A1sill6Q=; b=wrkS1HFA+4+3/MGS3kfWlwfp5g
+	rLIXnZcfEOdQ2V0Ix4xSbf5GHIuRkPPnbdr621JvtfY1EHifjt+Glw0zfm+JRPRY
+	wnGJWqDMeRqqZmTTew7X+PV0alyZYDDgx6cNXGZCX5kZx2VgYHdbVm41UYFR/wUy
+	9xnxxmPxJo/HuxdQA=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnYziOQhZruNc2AQ--.261S2;
+	Mon, 07 Dec 2026 13:22:22 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+	Rocky Liao <quic_rjliao@quicinc.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
+Date: Mon,  7 Dec 2026 13:22:22 +0800
+Message-ID: <20261207052222.211349-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,72 +66,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <f4746fbc8e41bb192989feb3894e8037edba92d6c91697c4b3a0cbebfd42f581@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
-References: <20261207044042.3902629-22-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDnYziOQhZruNc2AQ--.261S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJr4rZryDuw15AFWDJw4fKrg_yoW8uFy5pF
+	ZrGFs5ZrW8KF12q3y7ta10kF43XrWkurWj9ry7J34SvF98Wan2qay5Kwn5JF18CFZ7KFWf
+	GFWjqry3tF1rC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+	73UjIFyTuYvjxU2UDGUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREOB2sV8CM9UwANsX
 
---===============1525949941336557372==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
+boards list it as a fallback pair and the driver needs no new match entry.
+firmware-name is mandatory for that pair: without it the driver would pick
+the WCN7850 default images qca/hmtbtfw%02x.tlv and qca/hmtnv%02x.bin.
 
-> fork: Support CLONE_INTO_RUNFD in clone3()
+dt_binding_check passes on qcom,wcn7850-bt.yaml, and the pairing shows up
+in the example.
 
-TL;DR: In runfd_finish_fork(), the -EINVAL to -EBUSY reclassification runs
-after runfd_abort(), so it may race with a woken waiter and wrongly return
--EBUSY on a failed clone3(CLONE_INTO_RUNFD).
-
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-
-[ ... ]
-
-> +int runfd_finish_fork(struct kernel_clone_args *args,
-> +		      struct task_struct *p)
-> +{
-
-[ ... ]
-
-> +	ret = PTR_ERR(p);
-> +	if (args->run_bootstrapping) {
-> +		runfd_abort(run);
-> +		if (ret == -EINVAL && !args->set_tid_size &&
-> +		    (READ_ONCE(pid_ns->child_reaper) ||
-> +		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
-> +			ret = -EBUSY;
-> +	}
-
-Can the -EBUSY reclassification here race with another caller?
-
-runfd_abort() puts the run back to RUNFD_NEW and calls wake_up_all() on
-run->waitq before pid_ns->child_reaper and pid_ns->pid_allocated are read.
-Until then the failing caller holds RUNFD_STARTING exclusively, so the
-check can only see a PID namespace that was entered outside runfd.
-
-Once runfd_abort() has run, a woken waiter in runfd_prepare_fork() can move
-the run to RUNFD_STARTING again and get through alloc_pid() in
-copy_process().  That raises pid_allocated, and the failing caller then
-turns its -EINVAL into -EBUSY.
-
-For example, clone3(CLONE_INTO_RUNFD | CLONE_PIDFD | CLONE_PIDFD_AUTOKILL)
-without CLONE_AUTOREAP fails in copy_process() with -EINVAL.  If a second
-thread was blocked in wait_event_killable() at that point, the first
-caller can return -EBUSY, which otherwise means the run already has PID 1.
-
-Would it be better to do the reclassification before runfd_abort(), while
-the run is still in RUNFD_STARTING?
-
-
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+ .../net/bluetooth/qcom,wcn7850-bt.yaml        | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============1525949941336557372==--
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+index 8108ef8..2147ef2 100644
+--- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Qualcomm WCN7850 Bluetooth
++title: Qualcomm WCN7850 and WCN7861 Bluetooth
+ 
+ maintainers:
+   - Bartosz Golaszewski <brgl@bgdev.pl>
+@@ -13,8 +13,14 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,wcn7850-bt
++    oneOf:
++      - items:
++          - enum:
++              - qcom,wcn7861-bt
++          - const: qcom,wcn7850-bt
++
++      - enum:
++          - qcom,wcn7850-bt
+ 
+   enable-gpios:
+     maxItems: 1
+@@ -73,6 +79,14 @@ allOf:
+   - $ref: bluetooth-controller.yaml#
+   - $ref: qcom,bluetooth-common.yaml
+   - $ref: /schemas/serial/serial-peripheral-props.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,wcn7861-bt
++    then:
++      required:
++        - firmware-name
+ 
+ unevaluatedProperties: false
+ 
+@@ -80,8 +94,9 @@ examples:
+   - |
+     serial {
+         bluetooth {
+-            compatible = "qcom,wcn7850-bt";
++            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 
++            firmware-name = "qca/nvm.bin", "qca/rampatch.bin";
+             max-speed = <3200000>;
+             vddaon-supply = <&vreg_pmu_aon_0p59>;
+             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+-- 
+2.53.0
+
