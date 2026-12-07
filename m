@@ -1,75 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618199;
-	b=FJBeF7kRKXcst+XaS+frRaQdtS7+aGXkCjHnPb9EibWS7OgN6eXmGzX0Lp/xlITL9plr
-	 FzRQJMgCDMIUiMIAI53zOt+Dtb+hZY4R6kOVM7cclqAanffTn8AbAmNiqF1TdsOTG+TJ6
-	 2ls3zHAvEf1cEzportw8FVl3IBkfKskQFzd6sTjKwnPlQd3nYx2Cc9MgGW217s5oOCKoi
-	 ve9L8K2Hiq7vnXRr+5Q6oPsmKv8PPOcr0OutENVd2B5qD7/NmSUzzhAwfEGTWXfvHpisK
-	 Kdfh3HY/pnwDNuE9P0T7vV1KOagBiokX1lPQwUsqXjgTiwaVLJ4FKLpS3gIGxkUMLow==
+	t=1796618201;
+	b=icWlIVH/E38z7h5aKWfgxe21yvZA/O5e8U+cZLJc5MF60OIJrppL7WQj6SfbhkeugY55
+	 u4H+xKm0ur7SIeOWNCWRJGCgItWaSL/V+E+Aikuvif1+m4Gbmzw9fOntHKh8QSQ4CHxEm
+	 vfxVnvHoMifmJv5IhYLwVriFJOwhPwF5xvOUTMJAMfQgHuFPpF0nW4GkeYWX8J6zJwjxy
+	 FeqNVNDuyV8zUQHIHDvImakkY43FMKzHvmPJ65fP9zo2UvFEh5p+vOl2AkwRh1Tjuz66I
+	 mh8rskku/8qyOtagKEvwPoBRSfkQnQB6TO0uX8Ir6I6o8mwxqvtcxQdLvsQ/aRVQ6Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=wlRcQGfbsS6eOLKSwCISKpfpS572n99DQC0sAsQfx8A=;
-	b=mK/ZFA/G2tnM5jk5mGyydiJrbEgF7ZUUHqcn07dKhR1q4rAqckp/7ypfGAevAAM2Tsk3
-	 5kdy4TuUKirBnSwHHCOn/cq+KD3Ts0DA3Uadzd/AhCInARD6OMgJfRIhdg+Nf5SMWGbze
-	 bZnCgQ+UxRW/Pq74p/39/yoPRE6tvSRv7oAtOqiEwor+rQasFDL4saYS6woCheJuolbgJ
-	 4wg/kWf/BAx+7Ml9zIcyAyKlFw2otkiUChuqonhsHokSnHWC3KKxIjOzu7y4ewpnafdUO
-	 B6VUPxvVqtG34ytdXpQstlwjNpbC6UxQzehmGTyju1tZ0/aauURtB5BfW00A3UjJ2yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618201;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DDMmmUbrKL5P10NACd4T5cEAp+SdIsqdwX0IgGLBoAg=;
+	b=1+iOO/B5C7hgUlD2vcfInxJfXKQA50iD1SsTRl7VBkg1/YztbemsmQyCUouQEgYFa+Gm
+	 Z++/QXwoN/ARGisGNQ+O8aczY/Y+ING9Ttv8nL0dNU9TUsINAwJ3XMdCkUXTImhhWrJbe
+	 qg9zozTLIe1H8ngBe6GYSQ3rjfc8HuBlaMu+LtGCHBUhCHdsWWHdXj17IjPTvU+zk8xm5
+	 JKAieWtFmtwCEl1c32uXyVUZHl6RoKH4tKmzO7+tONCoALikxcrICQK52Ybqk1FqGAUmQ
+	 DDj8sy/O04y3hEu2SUoc7XsXIxUPF7/FZXQXk42c2bdszJgymDL5DTI/f5NDXeFDflQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X4nRoivK;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HXVYlQPI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYgYPL+s;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1C4606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1C4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2969A606A6A4
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2969A606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X4nRoivK
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f0e191so2903616c88.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HXVYlQPI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYgYPL+s
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746BAi2016624
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 04:36:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	DDMmmUbrKL5P10NACd4T5cEAp+SdIsqdwX0IgGLBoAg=; b=HXVYlQPIFzQ4aSMS
+	UkstQ5vFMyGbP3w3K58fGUYIX2/PD3p8Bk+fVQYaWb/RGNg3CZWxT4iSZ3XWxCUn
+	BD898ADuAe1Lgh9BBBrrNrFv1q9S0XHHilrP7D0BWixTALq3FHTR0rwrzsuyl0mX
+	GkSbF4ooxGA3p5Dx6XI9DCfxyNTJKMqvbq5Lhs+GChJJAKbi4t/ewYv4dtqxkzP7
+	LcZnSpQnZqNtpZSUHOaOZOsuKAfE6f/tD7P5I/Gmbcw6yy45EU6xBLxjrXIJvE4m
+	tZxD5gu3H02qNtaTRJ/7bTWdJmRcbcbSb0FCc1OUq2tt2Kku2vqol3IjQePm50Mm
+	+HT41Q==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnj5epk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:36:39 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so2732520a91.1
         for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:36:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618198; x=1797222998; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796618199; x=1797222999; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wlRcQGfbsS6eOLKSwCISKpfpS572n99DQC0sAsQfx8A=;
-        b=X4nRoivKNSQozDMUDICPvD7fsZ0ebus236xPzQ4dTyoau/UhOnRe2SNlNTmmKrMcxr
-         k6ya1nAtCSTwyOOS2j13Sf1dxJiKpa5wqZ3GxtbpLiaUz62U7PrZ82OR1AkknykJXt44
-         kBuAJusMm5N6R7mffZiaq2/P7T8cZZnBsYLFKLYUZBHWF7dQrJaS/X6Er5dooqI9tWI0
-         gSizRIe5k/FGLi3q27/n4WR+1y0HpmGfdDOaUrPwZuh9r7JfLiX7qpmw/qRxt15vA+P7
-         sdTFNGcfwNSfSj4y5xl7g6mJj8I3pZ8be8CDwPBREApyii/LrSqzshEbJa5guVoPzLQa
-         MN3A==
+        bh=DDMmmUbrKL5P10NACd4T5cEAp+SdIsqdwX0IgGLBoAg=;
+        b=gYgYPL+sCECnqUISvfQ81hAq8T3UmX9KT948Ru+/aTJUpWHcCN6u9osOG/QtEQeWJE
+         PV2jCZI5s45g+dE7yaMvej4PVZoUnsVl//LOfrk+EAYa36ZjnZPEbyeDr+Jzhg6Lkxbt
+         D6RaO7w2tolKRD7qw8wEHQ7laYkb/3auaD4mrtqtWLVTF4JWLLpTozf7c3a4+Yg+jJUn
+         OjGNBP83flVqWalOe7SLeTU8wTeN/Jg8OX1iknFokxSXumxSGeMRBvjYvYho7ugJtbx2
+         ZYfxyIqxCzd/AbqOUQoC+ICcQ/F+TB6p/lPMZep9yoi7Uu6AH87qwNLdQ8DMHC8krVt3
+         H4kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618198; x=1797222998;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796618199; x=1797222999;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wlRcQGfbsS6eOLKSwCISKpfpS572n99DQC0sAsQfx8A=;
-        b=BurjgCACRuLZU7dTb7OHbZQbJ2pKoZfkbmZ6Zl8O7f6Y76EAMrhkzWXYBHUr0iioXc
-         16iqaa9G6xREfiFTo46f4Fa26qrWfMGJmO2saz6Lh7Vs8dluhpMs2MOl3nbbIQv+mPCy
-         LqQ9i5WUNVX05I+PJ3KCe2s1+JtakgbDeejTQneixfZU41BHY77rTYhDBDZbgNCn6CzO
-         d5MVhfh7zv8MHhBChtpBSz6U27etdbj9nrdUfhds6ZiadZaQ4C/9P7VzZLGo1C4oTSuB
-         x7vE8iEocT2SbVyuql5AUue2lkdzAcKV6726e39+FzuHnb4fhU+BQyViUiGK5iC66/iY
-         8e7A==
-X-Forwarded-Encrypted: i=1; AL+hErHjkJqdrzbH3ftlz2heFBaRp7LdhO2YIqJ5Ctd2gIJMTGh9W/9KK2Xcz1jlRNB0mGOIMvLMJsOSOZ4GbMM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZvHWcJ71boLTr4rfQe9N4PYnRh+zZxFYuXxA4ofATnS6VJMi5
-	5jYYbGG70Z3w8IFl5DHk8SJzRRHlnMtRgIw0x4cKCwsQYEjhkhg3wIu84Y1fcZSEWzszzB1Cdrn
-	Kr6ge19hNHA==
-X-Received: from dlfd21-n2.prod.google.com ([2002:a05:701a:c9d5:20b0:1b5:39fb:c6a3])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4509:10b0:152:9e88:daaa
- with SMTP id a92af1059eb24-1b5d7270d1dmr8794515c88.36.1796618197963; Sun, 06
- Dec 2026 20:36:37 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:35:33 -0800
-In-Reply-To: <20261207043534.1163844-1-irogers@google.com>
+        bh=DDMmmUbrKL5P10NACd4T5cEAp+SdIsqdwX0IgGLBoAg=;
+        b=REjhFFgFK3aqx70OtnoTiBLSgulNNIkv1xUxEf02HEle2Z+fLfDNukY2rz328gGxJW
+         37uIbtz5nDHpr1feDRO7v4Ru2MqxHkOMRw7IIx9cma2nNEZaIeoHAA/WACKNa9X77YMX
+         J2pwnfjwFgNNs0lXa1fs3IGvmnDDua/Ps+mb1OGMFhhip93RZIpzJEzOaNothrEr6Z3L
+         +5nF4BgVOyPV7hryzJmuiGR9dSuPUsl/DDgXruL3y6JEtqNDFfEfDeHAALyX+fymsk6t
+         I9979EeuS+KtnJ7HBDWDjPtw63IKS/N/6K6JZpiNj8Eb6IgNxdSseyVYKMsLaxk//pFT
+         /TRw==
+X-Forwarded-Encrypted: i=1; AL+hErEJ7pPnR6ow5WGy/1t0fbwkWw/L1cKpC046ieCUznAdlGfEe/eL5RbsoKEcA47B2MqmcUstjO0RD6YPPlM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbA/SwzHFj0TDCCC9glcZIM7pV1+U77Tcjv7EOtwvS2jJfPeIK
+	vnEvw0sXyPyvuocB1RQ+xQySROY1kdI3XCbIS7TgSLsSBh7HuRsu9rCmh82wBvVOjE8o23fR9NC
+	PlavNvfgSjLrLK4/i0SUYVmWTpVN3lVQdxc1Xno1WE7cnH4OuUrJUtpdP94SRB+AKjps=
+X-Gm-Gg: AZFdTZcdPzwAfwPejBaaPhuWOWMOZhihSeQdwqBiWf28pRQtZk05ncQsVXiyia9X3wq
+	FNsQFdKYcJ8b/iAtyESPxCgXRT2qotVAnD6V+TKwOKCYEdgxytR8sImAt/wTRPb3P/pwHX2xJg1
+	c5ENOhli6sVpT8MH8Y7PQcuc16BcHS57JYEzynuSKxNRoY+bUk1/D+E38cJl71w1kq61/L84cvH
+	kxQCJttak00/q/nhcPCybxUPcbkVZIUFQF8XysgaLYvAAH+nP80cXIlvlM5n7I9lRX08VOQTC5t
+	7FDaBkFtEbxiOHVEJSSVJQjt9NLC2+/YqvuHLV0vw+nan0bfGVP1xoVMX/eBO7wMQs/xAFjt7P4
+	hBsL1XRZYNxt4yK72WzsrDrKMZq0hS4vRIkA4mSEUA+j+e/VLnmjELM3DfoSOpS33M5FSDah9DS
+	5DvyYOhMHNTwocrks3p39CxxvscXGjwDnRqbdeTZqawCs=
+X-Received: by 2002:a17:90b:562c:b0:3ab:9c73:12f with SMTP id 98e67ed59e1d1-3b5e0635c9emr8572214a91.24.1796618198741;
+        Sun, 06 Dec 2026 20:36:38 -0800 (PST)
+X-Received: by 2002:a17:90b:562c:b0:3ab:9c73:12f with SMTP id 98e67ed59e1d1-3b5e0635c9emr8572192a91.24.1796618198234;
+        Sun, 06 Dec 2026 20:36:38 -0800 (PST)
+Received: from [10.133.33.84] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc15f49sm14576693a91.5.2026.12.06.20.36.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 20:36:37 -0800 (PST)
+Message-ID: <3cefbe62-9b95-475c-bb90-93c2f23238f4@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 12:36:34 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,162 +115,115 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207043534.1163844-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043534.1163844-16-irogers@google.com>
-Subject: [PATCH v4 15/16] perf docs: Add perf-sysinfo man page
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] OPP: unlink opp_table from lazy_opp_tables before freeing
+ required_opp_tables
+To: Ziheng Wei <zihengw03@163.com>, Viresh Kumar <vireshk@kernel.org>,
+        Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261204031243.1758640-1-zihengw03@163.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261204031243.1758640-1-zihengw03@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX10br/IExywk+
+ dOMyZ422184AmjTdJpylq4mX2U2bOJ2XYxdWFRzs9MqJEE/ja3WjZpNml805Ncfl1w5+IfLtoL0
+ zt/VE8YipQB7+FnqtA7caFzxZdO2wJM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX2arg92xK+2gf
+ 00K5N48CANq44YpoXH4I4ZHLttqWvzunc1BozUUVR+d3reKcFdkHrKhwMnYUq2Wl1GXqZ6NXhsM
+ NPF4YFiA42e3X22+lQtSq2zS14KuuPw3dkCf7VHyYF0t5awqZpcH9oEt6zHKesFMLSn4NBsaED/
+ /WKwBOICG7cv6PlESFUyUEtSk4pZAkPR2+a9fE9NDQGoYgQ3u7ot6SiZ0a7BPqxJE8Gs55hHPsX
+ z5wniPJCzWxHEU/7vnBYqQlO+tYVlqHw+joSWGcDfHR5/q5T+cN8Dbm7TJDh24vhzn0NMN65heE
+ jE3TmT5H8Hloe31ynpbQ4Ek2OWihNwRAgeCs5OpcFNpW/TxmMST8FPbf71ULN7k8B/FkcqlvYkB
+ RExBI74rmq5D7ZP33JTbjULXWD9OWhrq6J6vnFMpAedqZEyz1ynFQGVAS6FjvniTg+GEw3qlSVZ
+ Gsz8QPjFH4p1qcrb8Zg==
+X-Proofpoint-ORIG-GUID: c2bM-FETTsnJ_jLNkVa-aHz8zL1jdpFk
+X-Authority-Analysis: v=2.4 cv=LJbz05W9 c=1 sm=1 tr=0 ts=6b1637d7 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=Byx-y9mGAAAA:8 a=EUspDBNiAAAA:8 a=a5ZwJjRnDhLTsjx5mxUA:9
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: c2bM-FETTsnJ_jLNkVa-aHz8zL1jdpFk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 phishscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 bulkscore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070010
 
-Document the 'perf sysinfo' subcommand and its options in
-Documentation/perf-sysinfo.txt and link it from Documentation/perf.txt.
+On 12/4/2026 11:12 AM, Ziheng Wei wrote:
+> In _opp_table_free_required_tables(), required_opp_tables is freed and
+> cleared before taking opp_table_lock and removing opp_table from
+> lazy_opp_tables. A concurrent lazy_link_required_opp_table() holding
+> opp_table_lock can still find opp_table on lazy_opp_tables and read or
+> write the freed required_opp_tables array (use-after-free).
+> 
+> Unlink opp_table->lazy under opp_table_lock before dropping references
+> and freeing required_opp_tables. Release opp_table_lock before calling
+> dev_pm_opp_put_opp_table() to avoid recursive locking.
+> 
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> 
+> Fixes: 7eba0c7641b0 ("opp: Allow lazy-linking of required-opps")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/Documentation/perf-sysinfo.txt | 116 ++++++++++++++++++++++
- tools/perf/Documentation/perf.txt         |   2 +-
- 2 files changed, 117 insertions(+), 1 deletion(-)
- create mode 100644 tools/perf/Documentation/perf-sysinfo.txt
 
-diff --git a/tools/perf/Documentation/perf-sysinfo.txt b/tools/perf/Documentation/perf-sysinfo.txt
-new file mode 100644
-index 000000000000..15f4cced8b61
---- /dev/null
-+++ b/tools/perf/Documentation/perf-sysinfo.txt
-@@ -0,0 +1,116 @@
-+perf-sysinfo(1)
-+===============
-+
-+NAME
-+----
-+perf-sysinfo - Display and probe PMU and system performance monitoring information
-+
-+SYNOPSIS
-+--------
-+[verse]
-+'perf sysinfo' [<options>] [pmu_glob ...]
-+
-+DESCRIPTION
-+-----------
-+This command displays a summary of the performance monitoring capabilities of
-+the current system or a perf.data file, including core PMU features (precise
-+sampling, branch stack sampling, user-space counter reading, memory profiling,
-+and hardware AUX trace PMUs), memory and PCIe/IO interconnect bus bandwidth
-+monitoring support, total events and metrics, pipeline metric drill-down levels
-+discovered via '<metric>_group' hierarchies, and an overall system rating.
-+
-+When '-p'/'--pmus', '-v'/'--verbose', or '-a'/'--all' is specified, it also
-+displays detailed information for each PMU alongside the summary, including its
-+perf_event_attr type, kind (core, uncore, software, auxtrace, tool, hwmon,
-+drm), CPUs/cpumask, capabilities, sysfs format bitfields, event counts, and
-+memory profiling events.  When PMU filter globs are given, only detailed
-+information for matching PMUs is displayed (omitting the summary).  When
-+'-j'/'--json' is specified, only a JSON array of PMU objects is emitted.
-+
-+When run on a live system (without '-i'/'--input' and with probing enabled),
-+it also actively probes the kernel via 'perf_event_open' to determine:
-+
-+- Supported modes (counting, interrupt-based sampling, branch_stack sampling)
-+- Supported precise sampling levels, skid semantics, and empirically measured
-+  branch instruction skid (minimum, maximum, average instructions from the
-+  branch and zero-skid sample ratio) at each supported precision level:
-+  0 ('SAMPLE_IP' can have arbitrary skid), ':p' / 1 ('SAMPLE_IP' must have
-+  constant skid), ':pp' / 2 ('SAMPLE_IP' requested to have 0 skid), and
-+  ':ppp' / 3 ('SAMPLE_IP' must have 0 skid, or uses randomization to avoid
-+  sample shadowing effects)
-+- Supported 'perf_event_sample_format' sample types ('ip', 'tid', 'time',
-+  'addr', 'read', 'callchain', 'id', 'cpu', 'period', 'stream_id', 'raw',
-+  'branch_stack', 'regs_user', 'stack_user', 'weight', 'data_src',
-+  'identifier', 'transaction', 'regs_intr', 'phys_addr', 'aux', 'cgroup',
-+  'data_page_size', 'code_page_size', 'weight_struct')
-+- Supported user and interrupt registers for 'PERF_SAMPLE_REGS_USER' and
-+  'PERF_SAMPLE_REGS_INTR', listing separately the interrupt registers that
-+  can only be sampled with precise sampling (e.g. x86 XMM registers captured
-+  by PEBS)
-+- Supported memory profiling events ('ldlat-loads', 'ldlat-stores', 'mem-ldst')
-+  and their supported memory sample types ('data_src', 'addr', 'weight', etc.)
-+- Supported privilege/exclusion modifiers ('exclude_user', 'exclude_kernel',
-+  'exclude_hv', 'exclude_idle', 'exclude_host', 'exclude_guest')
-+- Supported execution features ('leader_sampling', 'sw_grouping', 'inherit',
-+  'sample_freq', 'write_backward', 'callchain', 'data_src', 'weight',
-+  'pinned', 'exclusive', 'format_lost', 'auto_counter_reload',
-+  'aux_start_paused', 'aux_pause', 'aux_resume', 'aux_sample', 'user_rdpmc',
-+  'user_time', 'user_time_zero', 'user_time_short') and hardware counter
-+  bit-width ('pmc_width') when user-space counter reading is supported
-+- Maximum number of events in a group counted simultaneously, without
-+  multiplexing, and for core PMUs the maximum number of general-purpose
-+  counter events. Groups larger than this may be accepted by
-+  'perf_event_open' but can't be counted together
-+
-+At the end of text output when no PMU filter globs are specified, a summary
-+section reports overall core PMU capabilities (including hardware AUX trace
-+PMUs), memory and PCIe/IO interconnect bus bandwidth monitoring support, total
-+events and metrics, and pipeline metric drill-down levels discovered via
-+'<metric>_group' hierarchies.
-+
-+By default, numbered uncore PMU instances sharing a common prefix are collapsed
-+into a single entry showing the instance count, unless '-v'/'--verbose' or
-+'-a'/'--all' is specified.
-+
-+OPTIONS
-+-------
-+-i::
-+--input=::
-+	Input file name to read PMU information from (e.g. perf.data).
-+
-+-f::
-+--force::
-+	Don't complain, do it (when reading input perf.data file).
-+
-+-o::
-+--output=::
-+	Output file name.
-+
-+-p::
-+--pmus::
-+	Display detailed information for each PMU in addition to the system
-+	summary.
-+
-+-j::
-+--json::
-+	Encode per-PMU information as a JSON array (omits the text summary).
-+
-+-a::
-+--all::
-+-v::
-+--verbose::
-+	Display all PMUs including all similar PMUs with alphanumeric suffixes
-+	instead of collapsing numbered uncore PMU instances.
-+
-+--probe::
-+--no-probe::
-+	Enable or disable active kernel probing of PMU capabilities on the live
-+	system (default: enabled).
-+
-+--debug::
-+	Enable debugging output.
-+
-+SEE ALSO
-+--------
-+linkperf:perf-list[1], linkperf:perf-evlist[1], linkperf:perf-stat[1],
-+linkperf:perf-record[1]
-diff --git a/tools/perf/Documentation/perf.txt b/tools/perf/Documentation/perf.txt
-index cbcc2e4d557e..0890dd5a1794 100644
---- a/tools/perf/Documentation/perf.txt
-+++ b/tools/perf/Documentation/perf.txt
-@@ -92,5 +92,5 @@ linkperf:perf-help[1], linkperf:perf-inject[1],
- linkperf:perf-intel-pt[1], linkperf:perf-iostat[1], linkperf:perf-kallsyms[1],
- linkperf:perf-kmem[1], linkperf:perf-kvm[1], linkperf:perf-lock[1],
- linkperf:perf-mem[1], linkperf:perf-probe[1], linkperf:perf-sched[1],
--linkperf:perf-script[1], linkperf:perf-test[1],
-+linkperf:perf-script[1], linkperf:perf-sysinfo[1], linkperf:perf-test[1],
- linkperf:perf-trace[1], linkperf:perf-version[1]
+I reproduced the UAF on QEMU (KASAN enabled) by adding
+a delay around the kfree(). It goes away with this patch applied.
+
+AFAIK, The same window can also:
+
+  - leak a reference, if the required table is linked after the put loop
+    but before the kfree();
+  - hit a NULL pointer dereference, as the count and the array pointer
+    are cleared without the lock, so a reader can see the old count and
+    then the NULL array.
+
+This patch fixes both too.
+
+
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+
+
+> ---
+>   drivers/opp/of.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/opp/of.c b/drivers/opp/of.c
+> index c773766e7..cfe5b8111 100644
+> --- a/drivers/opp/of.c
+> +++ b/drivers/opp/of.c
+> @@ -123,6 +123,9 @@ static void _opp_table_free_required_tables(struct opp_table *opp_table)
+>   	if (!required_opp_tables)
+>   		return;
+>   
+> +	scoped_guard(mutex, &opp_table_lock)
+> +		list_del(&opp_table->lazy);
+> +
+>   	for (i = 0; i < opp_table->required_opp_count; i++) {
+>   		if (IS_ERR_OR_NULL(required_opp_tables[i]))
+>   			continue;
+> @@ -134,9 +137,6 @@ static void _opp_table_free_required_tables(struct opp_table *opp_table)
+>   
+>   	opp_table->required_opp_count = 0;
+>   	opp_table->required_opp_tables = NULL;
+> -
+> -	guard(mutex)(&opp_table_lock);
+> -	list_del(&opp_table->lazy);
+>   }
+>   
+>   /*
+> 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+
+
 -- 
-2.56.1.915.g69d5ec7298-goog
-
+Thx and BRs,
+Zhongqiu Han
