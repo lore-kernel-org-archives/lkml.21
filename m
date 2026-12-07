@@ -1,64 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796662096;
-	b=HP/YssZgBcj8SdAKWiI7a30WubF17KVAOwfECuiPtkv9YHX2JhRNviIJQg2eyBSdreSM
-	 iQ6AxxiyuL6rfIwknDdjPVRB/mFKp9XeeosG9TSJfbVKZwCkh8II4LGEdLzaptMuSQHor
-	 XF9tWzBTRVvzCyXp4nnptyCHMmLyF+NGVAtKtqK9SGi/jrOpAtupQXDrbVnk5MtZIn6ni
-	 DYjfv5/TO4OjvvcgJQBOdcBU2+51qmuPsZILvWlumPj7/mGQkSdrMuN4GG0DdHUKCdX3x
-	 4MQ6mqWkeGZ1FMFWCPdznfwJleIxGMSjGI9xZkR7Ilu6jjjesoMxk36EaTCemkQ+Z8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662096;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
-	bh=VcTh/kC2jiBuYn4fSpn2S2yVEGv7SwBQR5y3+cCg1F0=;
-	b=evIpDSrYDuMiyPWMLVLVXnlAn0OzJ75hhjgRy9HeAA2f6v4BYc4M/8EoImFAHpo6WPrW
-	 EbsztQh5kHBH6Ax78P3oABUBjjU2ilSRY2qcvYHC8lKWCVzJN9KgReHAdmYY7RXDgl7WM
-	 SEf1g3SLqmFWSd+l+giIztyj5qz1G63Ac75MDDBMvLKsYxejUs4wpgLRQMn0BdpVbR+Eo
-	 XwXURdpGCvonjxQrqmFAcqdQ1icwdihS1cLjjtLzYUj4Mu/DQdFrmdMnzrP7OHKrpf27d
-	 6xtD2IrGM2QCPI2v2KKafD5QriHPY/exqtQz7yVhOmLr/DDFejRQQEW/wv9B3E5wjZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TIHy2K2+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796662144;
+	b=gG2Y4TVDrzhcAitRWmEEMtKG31CugItko4cJPK1zPYxy9+jT8np2w+nvfLku7Lp/8X9i
+	 iKyKEKohOLdf+TpBBuKgGmzlFMn/DkgLmLyxoStRbiGdJyCvo/a4R46MOMWo9JdzS3F2P
+	 kxjx1BBe2XvAdOLjADiM4RFZ16bcQ+WlFyjvU95QhFd4Cqnuh0DFojYBeNzNLFD21nO4K
+	 iBppeZl204pAIyJfU0Q/NnbvEL7fZbOid3W4NevlhvL6HTdplcuRi+9cR3/h6D1OI6iWN
+	 u19Uz7pAsvc8Yv3JjXFt4bAzqQSI1xnZueLpXztMVraZdLfMMNbinEy036GCZl9uyEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662144;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=KzW95p0IX7orz8VdDClz244M96RThrlFl6LuMKN6r64=;
+	b=34CcbvNV9BFs2p7ASb77chUrh0opCVhimYnP8sbU0hSH/8wWt6EbaJsIttXj1mBANqEu
+	 iUiB/gr8a1BYUnfNfOp1fGOD6lseoJp38iZ6bYrYsPeYJeh4UUaVdpn2wiZLeHT18u6pV
+	 D5JIdmqSCrnIgDWQTWz3bmp6ZDEaShOGYhrt5135A6NxlCv8ZPfsNBTduAiwsIIPsezAr
+	 us49jCrzADEhdOdNW2t1iDHC6wQGU9QfXoFTATJT933m2hbrwerzQQrYNLrSWNu5RKAK9
+	 LjsAiSbdx9GJKSgyxPPuIxebzngi79oeWJEu5Iii2rKGChMdGi51/TquUwChokdEltw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEG62xo4;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEDF606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:48:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EEDF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B21F606A31F;
+	Mon,  7 Dec 2026 16:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B21F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=TIHy2K2+
-ARC-Seal: i=1; a=rsa-sha256; t=1796662079; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LBHYZA9YDgQlz94B8dXrdGCnML0r5O0oRA0JvnoeFF5TbV02wr/wzGD871aagKqkZhgi4X8qUs6qmx9qo72qF6S7Jv3W7UwFNOsZhNmHpx05yK8O+U8M5bOMy3kVui40Pj+IicrmpAg+bUD42QRMWW+kXlKAcx1+Fx+gOB7WWxw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796662079; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=VcTh/kC2jiBuYn4fSpn2S2yVEGv7SwBQR5y3+cCg1F0=; 
-	b=cvBjyAqqwKOSzIT1a0Symu5d1MAIY59pTBh5PGcizm3fb2y8TgdOJ8JRk3SFNVEr7MMCTK0a2gdzF62gsDxMF3vQki2I7mQVFtaL+mxGKCS0g5P4VLjKx0lJTCQGtA15uzanVg8z3g+8yyCfhaCAodaVoV/ryztOS5AA/UjeD/o=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=adrian.larumbe@collabora.com;
-	dmarc=pass header.from=<adrian.larumbe@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=TIHy2K2+cG+v5gbBtbAbp+5BJqfAu5frN4+hC+9tZxU9ozl8O47Zm7gs6iBHmVluwjv9Jz0R6D8tk+ClrV/e+yvYTCTFhDqhk3yiWS8M4aTERQVGXk8PvuXC0PzsxN+L7fa2NCUBsqf0hHA6ZI6Z6wLRVMqOTuOwQcAQerejiBo=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=VcTh/kC2jiBuYn4fSpn2S2yVEGv7SwBQR5y3+cCg1F0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796662077897709.2892752521539;
-	Mon, 7 Dec 2026 08:47:57 -0800 (PST)
-Date: Mon, 7 Dec 2026 16:47:54 +0000
-From: Adrian Larumbe <adrian.larumbe@collabora.com>
-To: Haoming Gao <Naixumogu@whut.edu.cn>
-Cc: boris.brezillon@collabora.com, Steven Price <steven.price@arm.com>, 
-	Liviu Dudau <liviu.dudau@arm.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/panthor: Fix overflow in fdinfo engine time
- conversion
-Message-ID: <axbjKv7WAnV4-3n3@sobremesa>
-References: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEG62xo4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796662143; x=1828198143;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KzW95p0IX7orz8VdDClz244M96RThrlFl6LuMKN6r64=;
+  b=oEG62xo4mryeXIiENbIDsAvqAYFs41y5z7rSbIhi8rtQYVsfGYgTDEQ5
+   I0I3G20dVL9IXCXYF7oc20DM9lH1YLNiG+7Igias4aCDJI/9Ja3OhIVVS
+   fI9Ex6vT2oGCilt2m2VqS5/sNtw+8CI3mlty4E5rdk3M4K/+LRo5/rvqq
+   SnerlG0vDzjRrTFc+abk2xuIMOCGCfIOJa7coRE1c9gzm8CqF8Zlr8YkY
+   rjpwp0+q29pCOM8TcjaSpmQpUqpURZLb8fJPNBQHUtfwxO5Ezx3uHPxpP
+   iOO0EFdh0JCJKzMICHLPMHiXpGz1ox7zI7h2dtem1+ki7k3NmA4NKxDpa
+   A==;
+X-CSE-ConnectionGUID: X+6rE7mDQZGESNoRlMUMkw==
+X-CSE-MsgGUID: WHUzHrXwTG+8vXp+jU63rg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5624787"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5624787"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:49:02 -0800
+X-CSE-ConnectionGUID: fzha0cfxRBuArqeyE/hIbw==
+X-CSE-MsgGUID: 3Q6r3KmMTmGyi6Z4JwO7Gg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15265515"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:48:47 -0800
+Date: Mon, 7 Dec 2026 18:48:45 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
+ registration
+Message-ID: <axbjbUXrdCii_0qs@ashevche-desk.local>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,59 +128,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121152728.210765-1-Naixumogu@whut.edu.cn>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.651.51
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Queued to drm-misc-next.
+On Mon, Dec 07, 2026 at 05:40:38PM +0100, Konrad Dybcio wrote:
+> 
+> Clock registration functions allow the clocks to be associated with
+> their provider, e.g. to track their runtime PM state. Pass the nearby
+> struct device ptr to enable that.
 
-On 21.11.2026 23:27, Haoming Gao wrote:
-> The timestamp counter accumulates GPU ticks per DRM client. Multiplying
-> that counter by NSEC_PER_SEC in u64 can overflow before the division by
-> the timer frequency, even when the result in nanoseconds fits in u64.
-> 
-> On an RK3588 with a 24 MHz timer, drm-engine-panthor dropped from
-> 768569012750 ns to 422647638 ns between two reads of the same client's
-> fdinfo. The GPU cycle counter continued to advance.
-> 
-> Use mul_u64_u64_div_u64_roundup() to preserve the full product and keep
-> the existing rounding. The helper was checked against a 128-bit
-> reference on the board, including at the first wrap boundary.
-> 
-> Fixes: e16635d88fa0 ("drm/panthor: add DRM fdinfo support")
-> Signed-off-by: Haoming Gao <Naixumogu@whut.edu.cn>
-> ---
->  drivers/gpu/drm/panthor/panthor_drv.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-> index dc8d0191aef4..39b827a9b9cc 100644
-> --- a/drivers/gpu/drm/panthor/panthor_drv.c
-> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
-> @@ -8,6 +8,7 @@
->  #endif
+...
+
+> static int register_device_clock(struct acpi_device *adev,
+
+>  	prv_base = pdata->mmio_base + dev_desc->prv_offset;
 >  
->  #include <linux/list.h>
-> +#include <linux/math64.h>
->  #include <linux/module.h>
->  #include <linux/of_platform.h>
->  #include <linux/pagemap.h>
-> @@ -1708,8 +1709,8 @@ static void panthor_gpu_show_fdinfo(struct panthor_device *ptdev,
->  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_TIMESTAMP) {
->  #ifdef CONFIG_ARM_ARCH_TIMER
->  		drm_printf(p, "drm-engine-panthor:\t%llu ns\n",
-> -			   DIV_ROUND_UP_ULL((pfile->stats.time * NSEC_PER_SEC),
-> -					    arch_timer_get_cntfrq()));
-> +			   mul_u64_u64_div_u64_roundup(pfile->stats.time, NSEC_PER_SEC,
-> +						       arch_timer_get_cntfrq()));
->  #endif
->  	}
->  	if (ptdev->profile_mask & PANTHOR_DEVICE_PROFILING_CYCLES)
-> 
-> base-commit: 878c885830ef004a32e8974c4d1ae14e2ea30c5a
-> -- 
-> 2.43.0
+>  	if (pdata->fixed_clk_rate) {
+> -		clk = clk_register_fixed_rate(NULL, devname, parent, 0,
+> +		clk = clk_register_fixed_rate(&adev->dev, devname, parent, 0,
+>  					      pdata->fixed_clk_rate);
+>  		goto out;
 
-Adrian Larumbe
+I'm not sure about this. I think for pure ACPI device we must have a platform
+device as physical representation. ACPI device per se nowadays has to be
+considered only as a virtual companion. Rafael will correct me, if I'm wrong.
+
+>  	}
+
+...
+
+Ditto for the rest of similar changes.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
