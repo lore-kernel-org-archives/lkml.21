@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661976;
-	b=IWXBrxt16WB++VNeGBj+rFgfyqmExcObrpNs/r9bNRDgBDxyVTStJrstiO269lmY9g0i
-	 ASgbnh+rXDx2+7kuAZE7dIjNJDfgELwRV5qr7IVfZRbbBmQa60VkxyvDWMmHu4KbvSVEU
-	 v6Mmaz29Z2XPA7+WuGld1MaGKtmmyPFb3VL/vh41IGLAj5vaBpJ2B3LjOtziBpjHZRs+Q
-	 Z+brNdGrHADWXbn4xkv34zDgBN6wWCgG86Td9zT/Dl/tWv7vTZoB2mi8wrGmxTm0Y7l3k
-	 TVcAKAse4aF/O2MF9idJZUJFwSgCMufDoce14X9v7LI2SLIEwm0oE5lMSsQjCl5TnEg==
+	t=1796661978;
+	b=PwpCdh/5F593ulqgfmcQjWZEibfsDQ5ZIkea8xxZKbnCMfh2pK/7hMeGfw3dfjPcClR8
+	 0BVk5yuhRDIOQXX45t/H8B/J6u5LV4i99ovDqMdcaTqCTSOIsmIjOHJSiFxsNZ8nhJbds
+	 4kL6cSXvnAI3aM7jGqPyDTX5ep0cPKGPR/WyXKUNPGboFLlaSSlWlS0Fjxq04WuUaC5PP
+	 jSBM8yY2Y7CMOIFAMjd/1XxXRZx1sxWGIdi6o34J6A4N5dzeJdV6nHqhXIdllzJt/jos5
+	 f9em60kYqbz5QMFaNzdTyDTjO94vKoD/SMbTccrPKt0aQST8Z441xyfIFGFbzR4szgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661976;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tK5IEu5oW3St65zqV7bm9WURAy16hYE173anH1Cu5+c=;
-	b=sAjH2xrUxmHo+Ia2rJcSPSm9RIh5Kwi9amSRK2+s5c6LtPE00xO4eOa4v+yT/JEh0yKI
-	 bbIMRuS4VNlNKmdBtZSBQbvvbqA8MMynnj/CuP68zge22eSfzsRMTmaAU1tSnoMDFoSPv
-	 iXoQnBTvhAdHv5mKDzdPY5ZRnvja6kEDGrUKLU33WfIXqTyy7qQT2s1EdFFlTym2EfUJZ
-	 UM2UT5xdUYGfXQg6GiZspsFcSTgKzrLBjwWf+iSvUm1o/albgTk2bcMnnpN40gNT8cUsk
-	 5aqzZLPxdiyVBagUzD0jGlIEDBCf2r8zgu5WOaF/aBfZYu+Uf5vGqmAUt42k6JzUK0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661978;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=fx8AGpBq7kYiTkbA9bP6WBhL2MgMi39zpGa83suH21M=;
+	b=Z2Xr7iXng9b5Kctf7rNqTBcQLSeSbWnCXQiwvnT9F2PpnY4J1rRMdZJ9agPKZouPl4d1
+	 7dzWc2ZczARd7ZUe1fc8yGNMChQWYDVoTqvExDcrranb0d58mxIo1dtn96ZnnXJPmvZSE
+	 ims8A0jTCqL1koNgbuUo4VMKWFT2JnfgZaQAUyC7+4EibAVrnoMcx7H0f8OU565+r3rz+
+	 LVUp6ToPsWva2+QqaYQNmv4wnV9zIav0PMvy6g1PZMoWlhlqiOCOnFqCrGZBLlwTRAte1
+	 3xeE9ZUZPBES47GasPVwUqF2bzug1WpCa9RLlnHKd9PsBVIY2zNb6fcsmrXSDzn529A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLBXekNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiFop4CS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E6E606A321;
-	Mon,  7 Dec 2026 16:46:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AD2606A33B;
+	Mon,  7 Dec 2026 16:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLBXekNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501321F00936;
-	Mon,  7 Dec 2026 16:45:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiFop4CS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2CE01F00A13;
+	Mon,  7 Dec 2026 16:46:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661976;
-	bh=tK5IEu5oW3St65zqV7bm9WURAy16hYE173anH1Cu5+c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=dLBXekNNXldw4o5R7yFUnPUgUFObQ46t2CEQbpz7gGC0p0/GHhOTv9PiTnPLi3Y6N
-	 vcUfM2TTDLZbQvkO8/uXPF8BhdnHWQjFCXY7ztqK89dkN+1NHjjlPkW1qHs5guzxbs
-	 Ndo7gfHVwWOOlCNE57LmVpAFPGd879y2F8O35qUqCMqISmXvgZ+lMzdKq1MWLvQKX1
-	 P8Vx/S919NUyOUkUkyqDI42gsDInUapBPj1g2Taveh6W+7/IKeKurq6EhcVQ1z98tk
-	 fjVZZ6b7NF3G/pojaP+p7hy3kATA5CAvRLDMl1GVRqK6QD0uRBuf6wix4oXEyxy0DV
-	 Uo3+iRpNM7JeA==
-From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:54 +0100
-Subject: [PATCH RFT 17/19] clk: samsung: Pass struct device * in clock
- registration
+	s=k20260515; t=1796661978;
+	bh=fx8AGpBq7kYiTkbA9bP6WBhL2MgMi39zpGa83suH21M=;
+	h=Date:From:To:Cc:Subject;
+	b=DiFop4CSnDfvuw8sZt2+ThMeo06MnBk0o0hSWDF+w1F7dsFsjzCQY2QnwkDEEUInO
+	 MQEuOAQSp61tkEcv7V1SgOuSOot1kfC5QUIZaUH0ianHv/s4f4HNFDJ4xZ2/sz6Lkc
+	 zPeD9/C2ueqzeevwtGUZ8oU/6Y6efdAWFI/TwJys7y0NHEDJJxkgMRHdLZBrC7aYHF
+	 iyUwIwi2MfjJxb2rmUyA79yNwlbJGoqM9fXq+wrNEtfVWhNJ0nSa6tHTB2Y8BD7FBX
+	 9jIGsRICiZ7JWcXC9ecta5jbVvwgOPvj6EVPnMtWxpQAUdBstsMTaesJ9oblSfvAgO
+	 WTukrs+nif+jA==
+Date: Mon, 7 Dec 2026 16:46:14 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Kishon Vijay Abraham I <kishon@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>
+Cc: Gary Yang <gary.yang@cixtech.com>, Greg KH <greg@kroah.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Luo Liu <Luo.Liu@cixtech.com>
+Subject: linux-next: manual merge of the phy-next tree with the usb tree
+Message-ID: <axbi1ge6gQno0xSo@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,237 +59,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-17-c6e928b44ea4@oss.qualcomm.com>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Tan Siewert <tan.siewert@9elements.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Taichi Sugaya <sugaya.taichi@socionext.com>, 
- Takao Orito <orito.takao@socionext.com>, 
- =?utf-8?q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
- Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Martin Tuma <martin.tuma@digiteqautomotive.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
- Mengyuan Lou <mengyuanlou@net-swift.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>
-Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev, 
- netdev@vger.kernel.org, linux-gpio@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=7244;
- i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=KwPiaT2tCOaZj58OTIbYmi76nfc0/roFy0ZOF7O33zA=;
- b=MBDwOStrXzlKTy42n4u2zjfk/ZyJftpTR2+Hhlz54NK7q/o3azz1jBDbeCCdAdxxwvuRQ7+AP
- SP8DwTTEsPHCpnPCxWPfttbUT5ti4aZEZHvqwdWfkta98XbMqAF5Ybp
-X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
- pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="NXzjFmhm1D2AFuln"
+Content-Disposition: inline
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Clock registration functions allow the clocks to be associated with
-their provider, e.g. to track their runtime PM state. Pass the nearby
-struct device ptr to enable that.
+--NXzjFmhm1D2AFuln
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- drivers/clk/samsung/clk-cpu.c           |  2 +-
- drivers/clk/samsung/clk-exynos-clkout.c |  2 +-
- drivers/clk/samsung/clk-s5pv210-audss.c | 45 +++++++++++++++++----------------
- 3 files changed, 25 insertions(+), 24 deletions(-)
+Hi all,
 
-diff --git a/drivers/clk/samsung/clk-cpu.c b/drivers/clk/samsung/clk-cpu.c
-index a17ce26494f3..b197356145a3 100644
---- a/drivers/clk/samsung/clk-cpu.c
-+++ b/drivers/clk/samsung/clk-cpu.c
-@@ -694,7 +694,7 @@ static int __init exynos_register_cpu_clock(struct samsung_clk_provider *ctx,
- 		goto free_cpuclk;
- 	}
- 
--	ret = clk_hw_register(NULL, &cpuclk->hw);
-+	ret = clk_hw_register(ctx->dev, &cpuclk->hw);
- 	if (ret) {
- 		pr_err("%s: could not register cpuclk %s\n", __func__,
- 		       clk_data->name);
-diff --git a/drivers/clk/samsung/clk-exynos-clkout.c b/drivers/clk/samsung/clk-exynos-clkout.c
-index 2d65f86e5d48..85e52479c3e0 100644
---- a/drivers/clk/samsung/clk-exynos-clkout.c
-+++ b/drivers/clk/samsung/clk-exynos-clkout.c
-@@ -174,7 +174,7 @@ static int exynos_clkout_probe(struct platform_device *pdev)
- 	clkout->mux.lock = &clkout->slock;
- 
- 	clkout->data.num = EXYNOS_CLKOUT_NR_CLKS;
--	clkout->data.hws[0] = clk_hw_register_composite(NULL, "clkout",
-+	clkout->data.hws[0] = clk_hw_register_composite(&pdev->dev, "clkout",
- 				parent_names, parent_count, &clkout->mux.hw,
- 				&clk_mux_ops, NULL, NULL, &clkout->gate.hw,
- 				&clk_gate_ops, CLK_SET_RATE_PARENT
-diff --git a/drivers/clk/samsung/clk-s5pv210-audss.c b/drivers/clk/samsung/clk-s5pv210-audss.c
-index b1f2744b93c8..781c345ee06e 100644
---- a/drivers/clk/samsung/clk-s5pv210-audss.c
-+++ b/drivers/clk/samsung/clk-s5pv210-audss.c
-@@ -66,6 +66,7 @@ static struct syscore s5pv210_audss_clk_syscore = {
- /* register s5pv210_audss clocks */
- static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- {
-+	struct device *dev = &pdev->dev;
- 	int i, ret = 0;
- 	const char *mout_audss_p[2];
- 	const char *mout_i2s_p[3];
-@@ -77,7 +78,7 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	if (IS_ERR(reg_base))
- 		return PTR_ERR(reg_base);
- 
--	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, hws, AUDSS_MAX_CLKS);
-+	clk_data = devm_kzalloc_flex(dev, *clk_data, hws, AUDSS_MAX_CLKS);
- 
- 	if (!clk_data)
- 		return -ENOMEM;
-@@ -85,34 +86,34 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	clk_data->num = AUDSS_MAX_CLKS;
- 	clk_table = clk_data->hws;
- 
--	hclk = devm_clk_get(&pdev->dev, "hclk");
-+	hclk = devm_clk_get(dev, "hclk");
- 	if (IS_ERR(hclk)) {
--		dev_err(&pdev->dev, "failed to get hclk clock\n");
-+		dev_err(dev, "failed to get hclk clock\n");
- 		return PTR_ERR(hclk);
- 	}
- 
--	pll_in = devm_clk_get(&pdev->dev, "fout_epll");
-+	pll_in = devm_clk_get(dev, "fout_epll");
- 	if (IS_ERR(pll_in)) {
--		dev_err(&pdev->dev, "failed to get fout_epll clock\n");
-+		dev_err(dev, "failed to get fout_epll clock\n");
- 		return PTR_ERR(pll_in);
- 	}
- 
--	sclk_audio = devm_clk_get(&pdev->dev, "sclk_audio0");
-+	sclk_audio = devm_clk_get(dev, "sclk_audio0");
- 	if (IS_ERR(sclk_audio)) {
--		dev_err(&pdev->dev, "failed to get sclk_audio0 clock\n");
-+		dev_err(dev, "failed to get sclk_audio0 clock\n");
- 		return PTR_ERR(sclk_audio);
- 	}
- 
- 	/* iiscdclk0 is an optional external I2S codec clock */
--	cdclk = devm_clk_get(&pdev->dev, "iiscdclk0");
--	pll_ref = devm_clk_get(&pdev->dev, "xxti");
-+	cdclk = devm_clk_get(dev, "iiscdclk0");
-+	pll_ref = devm_clk_get(dev, "xxti");
- 
- 	if (!IS_ERR(pll_ref))
- 		mout_audss_p[0] = __clk_get_name(pll_ref);
- 	else
- 		mout_audss_p[0] = "xxti";
- 	mout_audss_p[1] = __clk_get_name(pll_in);
--	clk_table[CLK_MOUT_AUDSS] = clk_hw_register_mux(NULL, "mout_audss",
-+	clk_table[CLK_MOUT_AUDSS] = clk_hw_register_mux(dev, "mout_audss",
- 				mout_audss_p, ARRAY_SIZE(mout_audss_p),
- 				CLK_SET_RATE_NO_REPARENT,
- 				reg_base + ASS_CLK_SRC, 0, 1, 0, &lock);
-@@ -123,46 +124,46 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	else
- 		mout_i2s_p[1] = "iiscdclk0";
- 	mout_i2s_p[2] = __clk_get_name(sclk_audio);
--	clk_table[CLK_MOUT_I2S_A] = clk_hw_register_mux(NULL, "mout_i2s_audss",
-+	clk_table[CLK_MOUT_I2S_A] = clk_hw_register_mux(dev, "mout_i2s_audss",
- 				mout_i2s_p, ARRAY_SIZE(mout_i2s_p),
- 				CLK_SET_RATE_NO_REPARENT,
- 				reg_base + ASS_CLK_SRC, 2, 2, 0, &lock);
- 
--	clk_table[CLK_DOUT_AUD_BUS] = clk_hw_register_divider(NULL,
-+	clk_table[CLK_DOUT_AUD_BUS] = clk_hw_register_divider(dev,
- 				"dout_aud_bus", "mout_audss", 0,
- 				reg_base + ASS_CLK_DIV, 0, 4, 0, &lock);
--	clk_table[CLK_DOUT_I2S_A] = clk_hw_register_divider(NULL,
-+	clk_table[CLK_DOUT_I2S_A] = clk_hw_register_divider(dev,
- 				"dout_i2s_audss", "mout_i2s_audss", 0,
- 				reg_base + ASS_CLK_DIV, 4, 4, 0, &lock);
- 
--	clk_table[CLK_I2S] = clk_hw_register_gate(NULL, "i2s_audss",
-+	clk_table[CLK_I2S] = clk_hw_register_gate(dev, "i2s_audss",
- 				"dout_i2s_audss", CLK_SET_RATE_PARENT,
- 				reg_base + ASS_CLK_GATE, 6, 0, &lock);
- 
- 	hclk_p = __clk_get_name(hclk);
- 
--	clk_table[CLK_HCLK_I2S] = clk_hw_register_gate(NULL, "hclk_i2s_audss",
-+	clk_table[CLK_HCLK_I2S] = clk_hw_register_gate(dev, "hclk_i2s_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 5, 0, &lock);
--	clk_table[CLK_HCLK_UART] = clk_hw_register_gate(NULL, "hclk_uart_audss",
-+	clk_table[CLK_HCLK_UART] = clk_hw_register_gate(dev, "hclk_uart_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 4, 0, &lock);
--	clk_table[CLK_HCLK_HWA] = clk_hw_register_gate(NULL, "hclk_hwa_audss",
-+	clk_table[CLK_HCLK_HWA] = clk_hw_register_gate(dev, "hclk_hwa_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 3, 0, &lock);
--	clk_table[CLK_HCLK_DMA] = clk_hw_register_gate(NULL, "hclk_dma_audss",
-+	clk_table[CLK_HCLK_DMA] = clk_hw_register_gate(dev, "hclk_dma_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 2, 0, &lock);
--	clk_table[CLK_HCLK_BUF] = clk_hw_register_gate(NULL, "hclk_buf_audss",
-+	clk_table[CLK_HCLK_BUF] = clk_hw_register_gate(dev, "hclk_buf_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 1, 0, &lock);
--	clk_table[CLK_HCLK_RP] = clk_hw_register_gate(NULL, "hclk_rp_audss",
-+	clk_table[CLK_HCLK_RP] = clk_hw_register_gate(dev, "hclk_rp_audss",
- 				hclk_p, CLK_IGNORE_UNUSED,
- 				reg_base + ASS_CLK_GATE, 0, 0, &lock);
- 
- 	for (i = 0; i < clk_data->num; i++) {
- 		if (IS_ERR(clk_table[i])) {
--			dev_err(&pdev->dev, "failed to register clock %d\n", i);
-+			dev_err(dev, "failed to register clock %d\n", i);
- 			ret = PTR_ERR(clk_table[i]);
- 			goto unregister;
- 		}
-@@ -171,7 +172,7 @@ static int s5pv210_audss_clk_probe(struct platform_device *pdev)
- 	ret = of_clk_add_hw_provider(pdev->dev.of_node, of_clk_hw_onecell_get,
- 				     clk_data);
- 	if (ret) {
--		dev_err(&pdev->dev, "failed to add clock provider\n");
-+		dev_err(dev, "failed to add clock provider\n");
- 		goto unregister;
- 	}
- 
+Today's linux-next merge of the phy-next tree got a conflict in:
 
--- 
-2.56.1
+  MAINTAINERS
 
+between commit:
+
+  ad3538e8025b6 ("usb: typec: add CIX Type-C PD controller driver")
+
+=66rom the usb tree and commit:
+
+  804eb94ad72b4 ("dt-bindings: phy: Add CIX Sky1 DP PHY")
+
+=66rom the phy-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 4781dc01b4f12,c689bdf1da89a..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -6602,13 -6537,14 +6617,21 @@@ M:	Satish Kharat <satishkh@cisco.com
+  S:	Supported
+  F:	drivers/infiniband/hw/usnic/
+ =20
++ CIX SKY1 DISPLAYPORT PHY DRIVER
++ M:	Luo Liu <Luo.Liu@cixtech.com>
++ R:	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>
++ L:	linux-phy@lists.infradead.org
++ S:	Maintained
++ F:	Documentation/devicetree/bindings/phy/cix,sky1-dp-phy.yaml
++ F:	drivers/phy/cix/
++=20
+ +CIX USB TYPE-C PD CONTROLLER
+ +M:	Gary Yang <gary.yang@cixtech.com>
+ +L:	linux-usb@vger.kernel.org
+ +S:	Maintained
+ +F:	Documentation/devicetree/bindings/usb/realtek,rts5453h.yaml
+ +F:	drivers/usb/typec/cix_pd.c
+ +
+  CLANG CONTEXT ANALYSIS
+  M:	Marco Elver <elver@google.com>
+  R:	Bart Van Assche <bvanassche@acm.org>
+
+--NXzjFmhm1D2AFuln
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW4tUACgkQJNaLcl1U
+h9Amngf+P9TaI3knup1igLoZX1VTvG5IWzy4fYBVgKQh+qemJKkZPVg7NwZjf/3i
+BkGj+2lFv827IztSQAiTjj8bRVYQsuUlpEu/qokNjhOLfb6t3KHzeGOyJjxdXF5m
+JUN+Oqi1cnRAr4qERksd/EErJCDxLNt3cIBEhW0//VRpfxK8QZ1WFQYAAPtUE1bt
+11aw+kyyYPCc1LQtpLabbouQdBdeXiHrAN8+ii0KYMYmkkgvQHQN3LwKhIkvGYoB
+Syaixa8sE9AxZGdZpG7NzHiVJo/wzds5NczcHArhW3bsmDLCa7QZpfMVnu63Uuk4
+mpJE1E9MgCuP2DJehGJ2MkFa5S33mg==
+=6M68
+-----END PGP SIGNATURE-----
+
+--NXzjFmhm1D2AFuln--
