@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654212;
-	b=x0CVPXPECkfMSG7d2HH6k5cn1ZRraEcJjDSEp8lwSxmN0RHcJ7SAur/fCDve7B5r7EI+
-	 4OucTaPf1Pp6rjBwSFMTVUB6MOFV7XmMphFp3g44VxnaIvfBt4wHlBvT4y6jGmvZa7O5h
-	 grqnR7FGvj3zc1FmYPvNQRAOdMWD8tGgZulZyMBPC3nYNEgrcpOX9KyCw9V2z1tsusalq
-	 5Jboh8Fc8PfUT9NZOMDNra4KJezSdDvaymNH4f4eXVXAP+sIUtOZeA9MwwWOhkX+dwVfP
-	 rIcMXHSG4oHxY38rWSY9V1dgdfVQ6BaDav7N2zEddxv9bEIgMGsDTch1wpAtvlWBesw==
+	t=1796654213;
+	b=Bl2cVPa21NN75IKAt85cq5L4jIqic0hhNlh8ApUgHUsUWapBddmA/hqeT5qf2cEPe6Ct
+	 x2iZ09Cg6MAuSFp0bvamtWh+iOAV7BDQGV5aBkOmWQBE/QumGv9n+br2OSqIRe4V5U4Oa
+	 aPfOLm5KN8tQ9Noj/tjrD+rY9hWt8gOC8DXAx4vuh3ozxGqajouau5YiG3Hx6v07np5Vj
+	 dflNKddZrFkGy0NOcU5UXZmCqcBnqHo6NO9MODsWFX/p05qVf14/AaJvDaOvQcWXMhqS0
+	 QG9NfFC/eI6VQoV2WZQDrhHA6X9SAFnlMJOiH9JcRxWblVrClmv+MHQvQc7BPHjZf3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654213;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=j8twOrHZu4A1/xgDcIgf13XaB2iHfP7BRrrKM6PlzPY=;
-	b=4s9J0sn4qZ+snQB1UGwF5gVcAbPl/22o+vGtHM55IvSE+qGmWE6k9LZIq0ExmXS21bqC
-	 W1hSRVa0s6B4Ya7/XfOR3uoQRz3Kk+REBCOH2UCr2sjizXp3bRUklvl1H2CqcJBxP1wI7
-	 RdSIJYW0xDqFPK+pthjCqwUL4/zCcBe1BqmtgJg2TskP/exFvOcZGXnD2uZKTUFBXGeaD
-	 aAH+JaOfEl7GL0pxOR+KxODMxMUq2B9Sy43b2JOFS9HgeniTLkGHYlmZIlM6SXjEqkACj
-	 iQxuQaw47c4lXVIbIu5eFKukrDR9hTQo1MWP9vQ9fKwhvYgcB8uL0Zvkbt+KFLuByXw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=33HovjdKDuTNX2SfWD1lqMVwd+x5Gn/fAz2TUa5vbCw=;
+	b=Q1cpzRBL+lgXTnCM8TzRVK8i2l1eaR27EONvgsSvarl6xGdEMhBKDzYGsLzBc8LPT8RX
+	 OVd/g3EHwNw9JDwRX2GmsR8sRwUerCiGtokcfGyUibQpBE4EXtL9i6geboQ6eGAg3VvUk
+	 cuvvkH11UXP2M/oZBcx+ma6BJiiRjHY4TrXGxvWK8Q1wNdTGeiB2WIdKr1taYkTeZoI+k
+	 inj72Bi9zo4N3AXcdZwqX2Cgg876oQ6Gj1eoXosizkn1ndbBFtFS7yUOB3AuB4y28M1dV
+	 VeYp/hV2zicDx6lTfWXxY84XCmyVQCja/geTLwRja+vN03ctGLBG+dvBR9WngtjAKKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SoMWqPAi;
-	arc=none smtp.remote-ip=209.85.208.71
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C1yjfEfN;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90996606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90996606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39087606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 14:36:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39087606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jprusakowski.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SoMWqPAi
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6ba91bdc4abso2759136a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:36:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C1yjfEfN
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c542cf1dd12so196407266b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 06:36:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796654211; x=1797259011; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j8twOrHZu4A1/xgDcIgf13XaB2iHfP7BRrrKM6PlzPY=;
-        b=SoMWqPAiSyWYgSSckbuOyc94ZoA0rZswY9/YEZEFLZjBq/PG0XRG88dH0TwCyUxgKx
-         rPNIN5OmYXBnS9Zr7XUraz4q2lOgrpRLWjeFZWnPxtjo78HIZs/Gg5ECDEBp4782gY0T
-         5XLH53eVmOPpLthVkIHnarZeKN9nxU122GZVQXoqwqVQhen4ZtQiN0G2j+BhksxFkjqs
-         aFXTUiAZktEqWVxclvdPyeOrTQlD4sBk1rkuxpNImovU5v366xKh2kbAAjGfvTvktkXE
-         3fZrtAXQZg6616V3q+Ut/QypOt7uurK/N+3G9nJNw5IjiKP8cdJKE3P2YHgpe/KlsVxF
-         EW4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654211; x=1797259011;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796654212; x=1797259012; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j8twOrHZu4A1/xgDcIgf13XaB2iHfP7BRrrKM6PlzPY=;
-        b=IVjZCE1k9R1Ld8BglW6gkA4nBCMM1NyYKE8smLSFLaT6BbNlZyuPcc0z5bwl1R/iTa
-         FceUJj6xLLkD+PXbCTyTWbCXVj1+XiNkK7RRCYMzjnHnYxWqyLIT0X2Ksn02u7Xjnwz3
-         Lr783ny/X01kNZ/8VI7h4WBd+Guj0iH8DyGfACcuKK24KEkFGpfvFjiTCCQ127tTSQyp
-         LHl9C9xSJZxfPG0y3xB/vzJpqTbPrARUeMsrUtdTZ4ULnbpsqYb1tsUF7RPmSsauSJMY
-         opIxVy+EBoDdTmuwMsM8WLMDzkSdtBve7ndhY7ZX12+D9TOfPdm8P/EcO86zFeXjTOXj
-         QjEQ==
-X-Forwarded-Encrypted: i=1; AL+hErGcHA+2OXGiKjnJ+/uSG31273VP7CnDlRJcznd+7GQvlI9e6Faa8p4U63omJaFL5s0HzZAhKJNGGqdTJ7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPdQ+s2A/4ifkNAZY3rQbsuglW+NvjqcQzmfoaS+2gVAknZbh2
-	2ggwqVFQ5DYPmIDT4nuTT4Vf3BEQIr4QtIHEHhQ7R/OtnwfANqKd/o2Zo10G8JSkbLvfPDfzVK0
-	GtLXIXY6cgDtDOBKNPLVmveN6Cf9TDg==
-X-Received: from edev12-n1.prod.google.com ([2002:a05:6402:a2cc:10b0:6bb:3e87:10ac])
+        bh=33HovjdKDuTNX2SfWD1lqMVwd+x5Gn/fAz2TUa5vbCw=;
+        b=C1yjfEfNnjSbNlM/yfLgd78Soub8J8xkQsyk/bcy93msbwbleC2nJNKpR/SzPlFjuH
+         sPXOmHnz9JOsQCW870Q8r5b1M0w28iTrZxrEOCTkuE94ZAhWpWTmK7ogiU+2Xk916mRW
+         CBfgKwuZw1cueek29ozq2W6xGpoMb7ixOyLM6HaRFezqjLxlQpVcFCsNTiCWuXvmqazm
+         h6aVtDV+6ITVtJB3I4qT5Exsi0QXcvwPQqOk6AfXM240bGm5zydfZ7CY0jE2yyYCu+m4
+         4RHyWO1LS4bP0KsR3l/9uol9aiU47AIhPgAIh/oaoupedmB2QxNjRUGe/THRWEaPc03V
+         Alog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654212; x=1797259012;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=33HovjdKDuTNX2SfWD1lqMVwd+x5Gn/fAz2TUa5vbCw=;
+        b=SXFqoYB4VQpXU+x+ZD1iAzoomLyux1Py1VR5b+0PjymoM1VX3bi0znFz2znUujmxmX
+         RLRW96ehXVMx0Io834igTNyt1fBtF9QMvYDOqAlpr5q/36yMU1sA30FuZzl+ehu4Dq+R
+         N1Xau2qKJ7a8VXdJmzd9apiyzH7iA8dTSxwL+tQYe8kXMughWjfAAtzfRAyQYEPUpeW+
+         0J8pP9fQwZSJgbIkEqYiDwtRkA8Qn5ntK/vmHJ7Z0xvufZ99doYvpwf4pIw7NbtTO1l6
+         /j4SLyCTswzZ0Zg0nPE9we+orGXoWMDqxKMd3cxD8KetW9ovvfQi6rWZilELvP1LAITW
+         I7UA==
+X-Forwarded-Encrypted: i=1; AL+hErHR5YYCm8KOg/fxH9osOvvlIdJcT4O/YevWyU+5lurhxSaCqK9B899sb6wwelt/Yy7VNaFve55peN+A0iI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq9Fqg4EwMcMyTbKN2fmZ6U3WWx/Y+oXXbXZbcASazOBT+J/+u
+	9Fq/tRtJPF1/l30Eq8SAR4CG6gWu89WT+hKpFfWFKlxPkXQYl7hP31gzLKOo6xjXY/UoR+EG6t+
+	ZbIGG3DEy1ikR3WsMoQzGNdYbcVTS7A==
+X-Received: from edyu2.prod.google.com ([2002:a05:6402:7c2:b0:6ba:3c21:285c])
  (user=jprusakowski job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:e02:b0:6b5:646b:2c39 with SMTP id 4fb4d7f45d1cf-6bcc2142432mr5284840a12.30.1796654210721;
- Mon, 07 Dec 2026 06:36:50 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:34:53 +0000
+ 2002:a05:6402:50d4:b0:6ba:649a:62e0 with SMTP id 4fb4d7f45d1cf-6bcc1d1e5f8mr6039596a12.28.1796654211590;
+ Mon, 07 Dec 2026 06:36:51 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:34:54 +0000
+In-Reply-To: <20261207143458.4107398-1-jprusakowski@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,91 +79,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261207143458.4107398-1-jprusakowski@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207143458.4107398-1-jprusakowski@google.com>
-Subject: [PATCH 0/5] f2fs: defer block address updates of buffered and
- compressed writes until I/O completion
+Message-ID: <20261207143458.4107398-2-jprusakowski@google.com>
+Subject: [PATCH 1/5] f2fs: prepare GC and SEEK_DATA for writeback that updates
+ the node block
 From: Jan Prusakowski <jprusakowski@google.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
 Cc: Christoph Hellwig <hch@infradead.org>, Eric Biggers <ebiggers@google.com>, 
 	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-This is the third and final series addressing stale data exposure on
-failed writes and crashes, replacing the rollback-based buffered and
-compressed write patches from v1 [1] (following review feedback [2])
-and building on the in-flight block tracking and f2fs_lock_commit()
-infrastructure added for direct writes in Series 2.
+The following patches make the writeback of a folio update the node block
+when the write has completed, and not when the folio is submitted. GC and
+SEEK_DATA need a change for that, which is harmless on its own:
 
-[1] https://lore.kernel.org/lkml/20261112143355.2923939-1-jprusakowski@google.com/
-[2] https://lore.kernel.org/lkml/awBwVtp4y_bYK7fn@infradead.org/
+- move_data_block() waits for the writeback of the folio while it holds
+  the lock of the node block, which the I/O completion is going to need.
+  Let it wait before it locks the node block, and before it checks
+  whether the block to migrate is still valid, as the write that was in
+  flight is going to invalidate the old block when it completes.
+  ra_data_block() looks up the block address before it waits for the
+  writeback: let it wait first as well.
 
-Out-of-place buffered writes (LFS/SSR) and compressed cluster writes
-still update the dnode and invalidate the old blocks at submission time.
-If a write fails or the system crashes after a checkpoint before the
-data reaches disk, the file points to unwritten blocks (or, for
-compressed files, a partially overwritten cluster that can no longer be
-decompressed).
+- SEEK_DATA treats a reserved block as data if it is dirty. A block that
+  is being written back is not dirty anymore, and its node block is going
+  to keep NEW_ADDR until the write has completed. Treat a reserved block
+  whose folio is under writeback as data as well.
 
-Summary of patches:
-1: Prepare GC (move_data_block(), ra_data_block()) to wait for folio
-   writeback before taking the node lock / reading the block address,
-   and treat reserved blocks under writeback as data in SEEK_DATA.
-2: Extend do_write_block() with fio->defer and add
-   f2fs_outplace_write_inflight() to write to in-flight blocks (keeping
-   deferred and immediate writes in separate bios and recording the
-   first block on struct f2fs_bio).
-3: Add a dedicated bio set (f2fs_inflight_bioset) and commit workqueue
-   (sbi->commit_wq, flushed on umount) to commit or abort in-flight
-   blocks in f2fs_finish_inflight_bio() before ending folio writeback.
-4: Enable deferred block address updates for plain buffered out-of-place
-   writes (excluding checkpoint-waited data such as quota/GC, atomic
-   writes, swap-file migration, and temporarily compressed files).
-5: Enable deferred, atomic whole-cluster commit for compressed files
-   (lifting the temporary exclusion from patch 4) so failed cluster
-   writes leave the previous cluster intact.
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Assisted-by: LLM
+Signed-off-by: Jan Prusakowski <jprusakowski@google.com>
+---
+ fs/f2fs/file.c |  9 +++++++++
+ fs/f2fs/gc.c   | 29 +++++++++++++++++------------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
 
-What this fixes:
-- Crash-time stale data exposure for buffered out-of-place writes
-  (including large folios).
-- xfstests generic/250 and generic/252 in compress mode (via the
-  buffered fallback of O_DIRECT writes).
-- Intermittent generic/455 md5sum mismatch in compress mode.
-
-Dependencies:
-- Requires Series 1 [3] (standalone fixes; compressed generic/250 and
-  generic/252 rely on its error propagation and read-error abort fixes)
-  and Series 2 [4] (in-flight block infrastructure and
-  f2fs_lock_commit()).
-
-[3] https://lore.kernel.org/linux-f2fs-devel/20261207141258.4085122-1-jprusakowski@google.com/
-[4] https://lore.kernel.org/linux-f2fs-devel/20261207142723.4099745-1-jprusakowski@google.com/
-
-Testing:
-- Tested the full 15-patch stack (Series 1-3) after rebasing onto
-  029b14ff22f2 with no regressions in xfstests (default, compress,
-  and encrypt configurations with lockdep and kmemleak).
-
-Jan Prusakowski (5):
-  f2fs: prepare GC and SEEK_DATA for writeback that updates the node
-    block
-  f2fs: let do_write_block() write to an in-flight block
-  f2fs: commit the in-flight blocks of a bio when it has completed
-  f2fs: update block addresses of buffered writes at I/O completion
-  f2fs: compress: update block addresses of a cluster at I/O completion
-
- fs/f2fs/compress.c | 198 +++++++++++++++++++++++++++++++++++++--
- fs/f2fs/data.c     | 226 +++++++++++++++++++++++++++++++++++++++++++--
- fs/f2fs/f2fs.h     |  18 ++++
- fs/f2fs/file.c     |   9 ++
- fs/f2fs/gc.c       |  29 +++---
- fs/f2fs/segment.c  |  52 ++++++++++-
- fs/f2fs/segment.h  |   4 +-
- fs/f2fs/super.c    |   6 ++
- 8 files changed, 507 insertions(+), 35 deletions(-)
-
-
-base-commit: 72a848fb1e4c8935357a858f945160212af5e069
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index e03bdfe649b9..d98f69dbcf20 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -586,6 +586,15 @@ static bool __found_offset(struct address_space *mapping,
+ 				f2fs_folio_put(folio, false);
+ 			}
+ 		}
++
++		/*
++		 * The node block doesn't refer to the block that the data is
++		 * written to until the writeback has completed, while the
++		 * block is not dirty anymore.
++		 */
++		if (!dirty && xa_get_mark(&mapping->i_pages, f_index,
++						PAGECACHE_TAG_WRITEBACK))
++			dirty = true;
+ 	}
+ 
+ 	switch (whence) {
+diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+index 38bb53c7f948..ea56fe84e343 100644
+--- a/fs/f2fs/gc.c
++++ b/fs/f2fs/gc.c
+@@ -1268,6 +1268,14 @@ static int ra_data_block(struct inode *inode, pgoff_t index)
+ 		goto out_iput;
+ 	}
+ 
++	/*
++	 * don't cache encrypted data into meta inode until previous dirty
++	 * data were writebacked to avoid racing between GC and flush. The
++	 * node block may only refer to the block that was written from now
++	 * on, and the I/O completion needs to lock it for that.
++	 */
++	f2fs_folio_wait_writeback(folio, true, true);
++
+ 	if (f2fs_lookup_read_extent_cache_block(inode, index,
+ 						&dn.data_blkaddr)) {
+ 		if (unlikely(!f2fs_is_valid_blkaddr(sbi, dn.data_blkaddr,
+@@ -1298,12 +1306,6 @@ static int ra_data_block(struct inode *inode, pgoff_t index)
+ 	fio.folio = folio;
+ 	fio.new_blkaddr = fio.old_blkaddr = dn.data_blkaddr;
+ 
+-	/*
+-	 * don't cache encrypted data into meta inode until previous dirty
+-	 * data were writebacked to avoid racing between GC and flush.
+-	 */
+-	f2fs_folio_wait_writeback(folio, true, true);
+-
+ 	f2fs_wait_on_block_writeback(inode, dn.data_blkaddr);
+ 
+ 	entry = f2fs_grab_cache(META_CACHE(sbi), dn.data_blkaddr,
+@@ -1421,6 +1423,15 @@ static int move_data_block(struct inode *inode, block_t bidx,
+ 		goto out_iput;
+ 	}
+ 
++	/*
++	 * don't cache encrypted data into meta inode until previous dirty
++	 * data were writebacked to avoid racing between GC and flush. The
++	 * block may only be invalidated, and the node block may only be
++	 * updated, when that write has completed, and the I/O completion
++	 * needs to lock the node block for that, so wait before it is locked.
++	 */
++	f2fs_folio_wait_writeback(folio, true, true);
++
+ 	if (!check_valid_map(F2FS_I_SB(inode), segno, off)) {
+ 		err = -ENOENT;
+ 		goto out;
+@@ -1443,12 +1454,6 @@ static int move_data_block(struct inode *inode, block_t bidx,
+ 		goto put_out;
+ 	}
+ 
+-	/*
+-	 * don't cache encrypted data into meta inode until previous dirty
+-	 * data were writebacked to avoid racing between GC and flush.
+-	 */
+-	f2fs_folio_wait_writeback(folio, true, true);
+-
+ 	f2fs_wait_on_block_writeback(inode, dn.data_blkaddr);
+ 
+ 	err = f2fs_get_node_info(fio.sbi, dn.nid, &ni, false);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
