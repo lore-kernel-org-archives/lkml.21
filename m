@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644679;
-	b=EQsDb4po72oeT250Rcymhs9GtCZjxYFLD85NzYf2h8xCd4SCsNRHApPNgQPi4AtvIqhQ
-	 j5TAz9W1GXQ+kHW7b5A6dSEgb3icFqAytotATSC+Ou0kslAukbsWlgTM3cU+1JuYBLVMm
-	 m8uoJylTN/+dtDaK3f/ETgV4pCKe7F7PvMl+OjfAB9txE//X5twhFJkaYmBzafbQL9MY8
-	 LWHOhL5Zqp4nbu0IOL++1uoGIWA3BElA9vzuHDO4uVmTpD5pmBqFsQsgFt2MInugPd/hs
-	 LTG0zOGJ8GVLb/ZGEU4j6GoXqqTSyjmriWlw4O1diE9mXgnrFjZykoJxTt++sgFpw8A==
+	t=1796644692;
+	b=ytATCoSZWKEv8TRmwqmgifkqwW4QoHEXD5YPf3ehRqH9ED+grmaLX6skRg86yt3OG7xT
+	 JJDLgtomlYUEzUJ3SYVQ4EcivIaWkA2Ed3By65jRwCdYBC/QIFzBPgGjCIhwKgOABaQI8
+	 3xazdmaKaw7FDwB0dNyWTMplWmJnFZgueF6oVEWBPYeSMoth1+2M3ab5kFWXQT7JPAXbK
+	 BNc0yI7OLrolLpe8O8HLU3vHdX2EYbONPpRofGb4qsUe+HIJnwbo2ovKOOGPzRhReoEQP
+	 sBZaduB9kua6WEIKrA13XKK+sU6dynyQUk0z2mp+G6gfHXpL4GTsgeH6Zkmp/xtx1Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644692;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=F+8NpdVUsOxXQ2cc0EJb2fP/frDfCU3PIkdEG5XfWxM=;
-	b=AGiQM9951IJ1bDU/1BiihTrx2vBQVyxJRE2NFaJ8UEp+T6Avy6mhfod17hCDvrHhHGQz
-	 AthoHPT5hL4v9bQnbej5aziArHqVxra/z2znakgsx0coVbrG0B06UIGUOD0OlEKLILUgh
-	 SzjD0LUwyUm+MAuvt0usZ18CjegkWyXDLaLbUY0pjrLnhr9q6zfDXfEhLp0lOGCzNIYoq
-	 RdJgCxqng+DyH2p+1W7XaPs4Bd4nBU6Gc1XNsxhT2DDPtOQCxaW37Y51B/NooT0P9pjwl
-	 0PMqorwQ8qeeDge6DkTF+1a2Cm215TmLfD8LKKfLRwU8uwNCWH11rK2MtFQo8rALPIQ==
+	bh=kvoR13mW9iIJFrb1xQBBKy1kE/4fbSxZttvcIHb+/gE=;
+	b=Hsf1xjTetZ+sGP+KfaITzBizNSEQt3I6HCOXGVbLO1pJkPVqIgyzphbLvY+YBXXW12tZ
+	 dTzFtu1dkNhEYRv8WzsHabms2sexpdmmfhwmznSWKqLUciTlw4ydTx/FOxsmEzNJCLfrw
+	 Fn6nDjdkMwth2pWzOUMBhErvqgvHDrIbw3U/BJgz+TZnvSyb74J20ghUGKP2mfJM5c0R9
+	 1sq/iuKMWLdD7SacOrHmTIxtLvMsxtZfsfVz0JA+avGVR6NMponCcthO9aHZwLLXC7KNK
+	 FeTDkwGmMc8bypMg0mbfl7fLsxexItVKnHz5h24TSk9fjp1aUGpyjBwq4hytPZC3lSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XwRlW52Z;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yZYUCEpk;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D774D606AF13;
-	Mon,  7 Dec 2026 11:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D774D606AF13
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5489F606F1C4;
+	Mon,  7 Dec 2026 11:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5489F606F1C4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XwRlW52Z
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yZYUCEpk
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644675; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=F+8NpdVUsOxXQ2cc0EJb2fP/frDfCU3PIkdEG5XfWxM=;
-	b=XwRlW52ZoCk0FmfLtDp5Bi9xxSZvjp4covcdxi/2ZiVg4YLFncATq+I9LMbY8x+XwgYW9zm/OAE7764we5fb7DYj5Fo3mqH4tVmKGv/SKZ4mXklJDZEQQZtzYA7St9mj4lhhY13KTDDWt4RJnY9tp26Gmnf17Gs+i6rHcZgwCRk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R431e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuEM_1796644672;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuEM_1796644672 cluster:ay36)
+	t=1796644687; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=kvoR13mW9iIJFrb1xQBBKy1kE/4fbSxZttvcIHb+/gE=;
+	b=yZYUCEpkJdiaus4awsmOEkkP1InozUz+jVQ2ZDnRG+Rrw39Jo+C2ps4O59NZMwrOyY0ImOyCoH5jQbRsBWMaEBkh2NI2ZH5xP1ddoRU8IVUfyCkMX4eL6mryA1StnWyEiYE5slTtKl6lwNUIv+fDRQBFjJIma0vyzEfF/CLuV/k=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuQ-_1796644684;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuQ-_1796644684 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:57:53 +0800
+          Mon, 07 Dec 2026 19:58:05 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 21/33] iommu/tegra-smmu: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:39 +0800
-Message-ID: <20261207115651.989223-22-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 33/33] iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
+Date: Mon,  7 Dec 2026 19:56:51 +0800
+Message-ID: <20261207115651.989223-34-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,69 +90,228 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement iova_to_phys_length for Tegra SMMU IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
+Now that all drivers implement iova_to_phys_length and all callers
+have migrated, remove the deprecated interfaces:
 
-The reported length is measured from @iova to the end of the page,
-clamped to @last_iova, and a failed translation returns
-PHYS_ADDR_MAX instead of 0.
+- Remove .iova_to_phys from struct iommu_domain_ops
+- Remove .iova_to_phys from struct io_pgtable_ops
+- Remove the legacy fallback path in iommu_iova_to_phys_length()
+- Remove the per-format DOMAIN_NS(iova_to_phys) wrapper function and
+  its EXPORT_SYMBOL_NS_GPL from generic_pt/iommu_pt.h, along with the
+  IOMMU_PROTOTYPES declaration in include/linux/generic_pt/iommu.h.
+  All in-tree callers have been converted, the old per-format exported
+  symbol no longer has users.
+- iommu_iova_to_phys() remains as a thin wrapper that directly calls
+  the iova_to_phys_length op with NULL mapped_length, preserving the
+  legacy 0-on-failure semantics for existing callers
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/tegra-smmu.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ drivers/iommu/generic_pt/iommu_pt.h | 22 ---------
+ drivers/iommu/iommu.c               | 77 ++++++++++-------------------
+ include/linux/generic_pt/iommu.h    |  2 -
+ include/linux/io-pgtable.h          |  3 --
+ include/linux/iommu.h               |  3 --
+ 5 files changed, 26 insertions(+), 81 deletions(-)
 
-diff --git a/drivers/iommu/tegra-smmu.c b/drivers/iommu/tegra-smmu.c
-index c7e407d74157..8c0a73bb5dec 100644
---- a/drivers/iommu/tegra-smmu.c
-+++ b/drivers/iommu/tegra-smmu.c
-@@ -803,21 +803,33 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
- 	return size;
+diff --git a/drivers/iommu/generic_pt/iommu_pt.h b/drivers/iommu/generic_pt/iommu_pt.h
+index ebc51da45688..af23843eb6d4 100644
+--- a/drivers/iommu/generic_pt/iommu_pt.h
++++ b/drivers/iommu/generic_pt/iommu_pt.h
+@@ -314,28 +314,6 @@ phys_addr_t DOMAIN_NS(iova_to_phys_length)(struct iommu_domain *domain,
  }
+ EXPORT_SYMBOL_NS_GPL(DOMAIN_NS(iova_to_phys_length), "GENERIC_PT_IOMMU");
  
--static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
--					   dma_addr_t iova)
-+static phys_addr_t tegra_smmu_iova_to_phys_length(struct iommu_domain *domain,
-+						  dma_addr_t iova,
-+						  dma_addr_t last_iova,
-+						  size_t *mapped_length)
+-/**
+- * iova_to_phys() - Return the output address for the given IOVA
+- * @domain: Table to query
+- * @iova: IO virtual address to query
+- *
+- * Determine the output address from the given IOVA. @iova may have any
+- * alignment, the returned physical will be adjusted with any sub page offset.
+- *
+- * Context: The caller must hold a read range lock that includes @iova.
+- *
+- * Return: 0 if there is no translation for the given iova.
+- */
+-phys_addr_t DOMAIN_NS(iova_to_phys)(struct iommu_domain *domain,
+-				    dma_addr_t iova)
+-{
+-	phys_addr_t phys = DOMAIN_NS(iova_to_phys_length)(domain, iova, iova,
+-							  NULL);
+-
+-	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
+-}
+-EXPORT_SYMBOL_NS_GPL(DOMAIN_NS(iova_to_phys), "GENERIC_PT_IOMMU");
+-
+ struct pt_iommu_dirty_args {
+ 	struct iommu_dirty_bitmap *dirty;
+ 	unsigned int flags;
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index 1d3570a77328..2f2a8b39c590 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -2588,6 +2588,7 @@ phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
+ 				      size_t *mapped_length)
  {
- 	struct tegra_smmu_as *as = to_smmu_as(domain);
- 	unsigned long pfn;
-+	unsigned long offset = SMMU_OFFSET_IN_PAGE(iova);
- 	dma_addr_t pte_dma;
- 	u32 *pte;
+ 	size_t range_len, len;
++	size_t raw_len = 0;
+ 	phys_addr_t phys;
  
- 	pte = tegra_smmu_pte_lookup(as, iova, &pte_dma);
- 	if (!pte || !*pte)
--		return 0;
-+		return PHYS_ADDR_MAX;
- 
- 	pfn = *pte & as->smmu->pfn_mask;
- 
--	return SMMU_PFN_PHYS(pfn) + SMMU_OFFSET_IN_PAGE(iova);
-+	/*
-+	 * The reported length is measured from @iova to the end of the
-+	 * page, clamped to @last_iova.
-+	 */
-+	if (mapped_length)
-+		*mapped_length = min_t(size_t,
-+				       SZ_4K - offset,
-+				       last_iova - iova + 1);
-+
-+	return SMMU_PFN_PHYS(pfn) + offset;
- }
- 
- static struct tegra_smmu *tegra_smmu_find(struct device_node *np)
-@@ -1007,7 +1019,7 @@ static const struct iommu_ops tegra_smmu_ops = {
- 		.attach_dev	= tegra_smmu_attach_dev,
- 		.map_pages	= tegra_smmu_map,
- 		.unmap_pages	= tegra_smmu_unmap,
--		.iova_to_phys	= tegra_smmu_iova_to_phys,
-+		.iova_to_phys_length	= tegra_smmu_iova_to_phys_length,
- 		.free		= tegra_smmu_domain_free,
+ 	if (mapped_length)
+@@ -2609,37 +2610,22 @@ phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
+ 		return iova;
  	}
- };
+ 
+-	if (domain->ops->iova_to_phys_length) {
+-		size_t raw_len = 0;
+-
+-		phys = domain->ops->iova_to_phys_length(domain, iova,
+-							last_iova,
+-							mapped_length ? &raw_len :
+-								NULL);
+-		if (phys == PHYS_ADDR_MAX)
+-			return PHYS_ADDR_MAX;
+-		if (!mapped_length)
+-			return phys;
+-		/*
+-		 * Commit the length only after success: the callback may
+-		 * have written a non-zero length before failing, the
+-		 * public interface guarantees *mapped_length is 0 on
+-		 * failure.
+-		 */
+-		len = raw_len;
+-	} else if (domain->ops->iova_to_phys) {
+-		/* Legacy drivers can only translate a single entry */
+-		phys = domain->ops->iova_to_phys(domain, iova);
+-		if (!phys)
+-			return PHYS_ADDR_MAX;
+-		len = PAGE_SIZE;
+-		if (mapped_length)
+-			*mapped_length = len;
+-		else
+-			return phys;
+-	} else {
++	if (!domain->ops->iova_to_phys_length)
+ 		return PHYS_ADDR_MAX;
+-	}
++
++	phys = domain->ops->iova_to_phys_length(domain, iova, last_iova,
++						mapped_length ? &raw_len : NULL);
++	if (phys == PHYS_ADDR_MAX)
++		return PHYS_ADDR_MAX;
++	if (!mapped_length)
++		return phys;
++	/*
++	 * Commit the length only after success: the callback may
++	 * have written a non-zero length before failing, the
++	 * public interface guarantees *mapped_length is 0 on
++	 * failure.
++	 */
++	len = raw_len;
+ 
+ 	if (WARN_ON_ONCE(!len))
+ 		return PHYS_ADDR_MAX;
+@@ -2654,20 +2640,12 @@ phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
+ 		size_t next_len = 0;
+ 		dma_addr_t next_iova = iova + len;
+ 
+-		if (domain->ops->iova_to_phys_length) {
+-			next_phys = domain->ops->iova_to_phys_length(domain,
+-								     next_iova,
+-								     last_iova,
+-								     &next_len);
+-			if (next_phys == PHYS_ADDR_MAX)
+-				break;
+-		} else {
+-			next_phys = domain->ops->iova_to_phys(domain,
+-							     next_iova);
+-			if (!next_phys)
+-				break;
+-			next_len = PAGE_SIZE;
+-		}
++		next_phys = domain->ops->iova_to_phys_length(domain,
++							     next_iova,
++							     last_iova,
++							     &next_len);
++		if (next_phys == PHYS_ADDR_MAX)
++			break;
+ 
+ 		if (phys > PHYS_ADDR_MAX - len || next_phys != phys + len)
+ 			break;
+@@ -2691,13 +2669,10 @@ phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_addr_t iova)
+ 
+ 	if (domain->type == IOMMU_DOMAIN_IDENTITY)
+ 		return iova;
+-	if (domain->ops->iova_to_phys_length) {
+-		phys = domain->ops->iova_to_phys_length(domain, iova, iova, NULL);
+-		return (phys == PHYS_ADDR_MAX) ? 0 : phys;
+-	}
+-	if (domain->ops->iova_to_phys)
+-		return domain->ops->iova_to_phys(domain, iova);
+-	return 0;
++	if (!domain->ops->iova_to_phys_length)
++		return 0;
++	phys = domain->ops->iova_to_phys_length(domain, iova, iova, NULL);
++	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
+ }
+ EXPORT_SYMBOL_GPL(iommu_iova_to_phys);
+ 
+diff --git a/include/linux/generic_pt/iommu.h b/include/linux/generic_pt/iommu.h
+index d6ae494670e2..ffedae6b0ea0 100644
+--- a/include/linux/generic_pt/iommu.h
++++ b/include/linux/generic_pt/iommu.h
+@@ -249,8 +249,6 @@ struct pt_iommu_cfg {
+ 
+ /* Generate the exported function signatures from iommu_pt.h */
+ #define IOMMU_PROTOTYPES(fmt)                                                  \
+-	phys_addr_t pt_iommu_##fmt##_iova_to_phys(struct iommu_domain *domain, \
+-						  dma_addr_t iova);            \
+ 	phys_addr_t pt_iommu_##fmt##_iova_to_phys_length(                       \
+ 		struct iommu_domain *domain, dma_addr_t iova,                 \
+ 		dma_addr_t last_iova, size_t *mapped_length);                \
+diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
+index 91eb3868d2d5..bcf5ff9fcdde 100644
+--- a/include/linux/io-pgtable.h
++++ b/include/linux/io-pgtable.h
+@@ -202,7 +202,6 @@ struct arm_lpae_io_pgtable_walk_data {
+  *
+  * @map_pages:    Map a physically contiguous range of pages of the same size.
+  * @unmap_pages:  Unmap a range of virtually contiguous pages of the same size.
+- * @iova_to_phys: Translate iova to physical address.
+  * @iova_to_phys_length: Translate the iova range starting at @iova and ending
+  *			at @last_iova (inclusive) to a physical address, and
+  *			optionally report the mapped length. Returns the physical
+@@ -228,8 +227,6 @@ struct io_pgtable_ops {
+ 	size_t (*unmap_pages)(struct io_pgtable_ops *ops, unsigned long iova,
+ 			      size_t pgsize, size_t pgcount,
+ 			      struct iommu_iotlb_gather *gather);
+-	phys_addr_t (*iova_to_phys)(struct io_pgtable_ops *ops,
+-				    unsigned long iova);
+ 	phys_addr_t (*iova_to_phys_length)(struct io_pgtable_ops *ops,
+ 					   dma_addr_t iova, dma_addr_t last_iova,
+ 					   size_t *mapped_length);
+diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+index 1cc4b6a905fb..02c43429c39a 100644
+--- a/include/linux/iommu.h
++++ b/include/linux/iommu.h
+@@ -778,7 +778,6 @@ struct iommu_ops {
+  *                         the requested, in which case the core re-invokes the
+  *                         op for the remainder. The driver data structure must
+  *                         be defined in include/uapi/linux/iommufd.h
+- * @iova_to_phys: translate iova to physical address
+  * @iova_to_phys_length: translate the iova range starting at @iova and ending
+  *                       at @last_iova (inclusive) to a physical address, and
+  *                       optionally report the contiguously mapped length.
+@@ -822,8 +821,6 @@ struct iommu_domain_ops {
+ 	int (*cache_invalidate_user)(struct iommu_domain *domain,
+ 				     struct iommu_user_data_array *array);
+ 
+-	phys_addr_t (*iova_to_phys)(struct iommu_domain *domain,
+-				    dma_addr_t iova);
+ 	phys_addr_t (*iova_to_phys_length)(struct iommu_domain *domain,
+ 					   dma_addr_t iova,
+ 					   dma_addr_t last_iova,
 -- 
 2.43.7
 
