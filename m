@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680374;
-	b=RLdbil8T6ZIKIK+imfmLIT7oRv3UW2syJ0pr+EY+m9W5eJwPj2l8ilZvVYdUmjlu+x+4
-	 tUP+tsjqYuKSNu7PfO2C+phpzomj6Er4Zyy6zns85pdpZmK5fNHYn6qVdfolaAkkxr2Ye
-	 B3DDWqhBoz1/fS3jhg7i+WSwNF5EOwjyXC+pYNsE4QAoUHHdAM19oDFZhHPcecyQ5FxZA
-	 dnwOueG6uL07KENY49fN33GqrzlCCw/N9V4ko2bbMUkl4dSJZQqeWe3UvpvOv/LqgjWwU
-	 wHboWUQtwjryU1kH3vB5hMXPSdRJODgRN5frG9F/U/cBRTfBnInzWASz/SPHjvFRf5A==
+	t=1796680541;
+	b=XOE9lKpGA0p+NL3m4hAMzVlNNVh3tpx42Ep/Wr6HTtNTnp1eZUH+/95HgqRmp2Kw1MFZ
+	 SptECeP1CwPe3WtL4CHGd/Szs2f0yNXeTxxj17ysASPN8z2suIQSwPkyJkb3Q5LPxCHmU
+	 f9hRBZiQ/8oyhf0f3+EehXsfMGEf9WXGWhxNwwr4faMsv9DU7osI30LjjL9a+mftrqlpZ
+	 CN0buEjRtbpJA5RI6XtnvDlKW6GFA10O9sN49oYvfuHs3skrtKKZH/C04hxzT99q9YGI7
+	 27wadftZTMm4XK/TF3+6JYmSUfpdcNSwny89sdq4IT7SdSVaKe/YdWEkVJKN9nXuq6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680374;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
-	bh=uu0VCv77fKXGZ+RDq5Jrz00stqpbDrgMO6oDT6JAHWk=;
-	b=pEkixqd2xt+ND0atu0qOSIudb360DrhSAN1/cpl9vyIdaVF4jLDQInKsAv9IHG1Bqke+
-	 wsSxS44K0EEqMy93XROFNBrc1ttloEyEAWpnn53Y2Q7BxkcmiyBWUvP2m50qmRuH8FUSb
-	 D1QX5HxDTN5pXPM+DEHEo1YImP8KPduKwNEVz5gCPmeL4XbcFUXWUcAxaf8XzBt6wp5iE
-	 xP14HQHA1BkdgYZfuzJZ19fLvYPKlTIKAo8BLuNPgLS31Pq6nMLEtZqb0xwCee2KvneQu
-	 NoM97QuEZVbfxlmapX3Hdzy+qZRr1li+JOkGWF5spvJOidXtE7e1SB1JbGSxxS5tchg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680541;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
+	b=TMmdQBhW41a2KAkREdWxxn18O6KvKlACmtMc3b8bKZyfreKvO90X3nFavusYQFqo1/qE
+	 XlBLQ6aJkz65bauBxBdGJhEffX11J+VSfus5AZl+8RFW8/9Q+smPqesSmG6hrZcNzBeBA
+	 6R17W2AneoxkczLNg5EZQWlY0+ebQQGdkFGjY38OFx9/hjs60glj/S6cqmVdAbN4hKYD3
+	 +Pr2+AmkS6ugd7k/GaPoLKMDiB/OB4LW3/33x3quuYo6nLRWP9PbTrje2sk6XkC/Uwqi9
+	 86rT5hW1jPJd97MN0GTM9FmtZ5ZfgKMBj5VBs09Q2ucw8AC2VYaJ0RXmpZ9FcAsSL2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=DmhMkhGc;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DED606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:52:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93DED606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D155E606A31C;
+	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=DmhMkhGc
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JW6DD1296184
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 13:52:53 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=uu0VCv77fKXGZ+RDq5Jrz00stqpbDrgMO6oDT
-	6JAHWk=; b=DmhMkhGcPjOErT7lB/3tJRH7BAnEOYnNuS2byrwiqr3FdI4NWzvAv
-	Sx2SqH2/mXi6kAdhcKwI6uRkXDBqPdhi0QCKvJW/+P65K0/4AX7ozzTWderF9Yh2
-	KcxJOKjIy9ymYyXHxqq35ZXY3km3G8ynqdW9Vsrf4Q/6PYwgQKrInOTdjgOuohRR
-	UODBApUIuCen14bZc8g2DDvPAkIrZoHH8sVuKRYD/lYn4JoUljg9VjJftTiS6sYN
-	PLorEh5odrK+A+bAHc9jpCAUfsTJ6DRBhD/P+0uGxAyC43qTynwvKZ8PXhVz4gAp
-	LtVIQPjHolQ/OwvPYLAsLL2njH5AgUI8Q==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jdt2uw49h-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:52:52 -0800 (PST)
-Received: from twshared2552.02.snb2.facebook.com (2620:10d:c0a8:1c::1b) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 7 Dec 2026 21:52:51 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id 76484304BC5EB; Mon,  7 Dec 2026 13:52:44 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <linux-nvme@lists.infradead.org>
-CC: <linux-kernel@vger.kernel.org>, <hch@lst.de>, <tglx@kernel.org>,
-        <changfengnan@bytedance.com>, Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 4/4] nvme-pci: add adaptive interrupt polling
-Date: Mon, 7 Dec 2026 13:52:20 -0800
-Message-ID: <20261207215220.2842115-5-kbusch@meta.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261207215220.2842115-1-kbusch@meta.com>
-References: <20261207215220.2842115-1-kbusch@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXdMGS7+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725F51F00936;
+	Mon,  7 Dec 2026 21:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796680541;
+	bh=6aBpHozBLvCPyU3uWuGrwuiJ1dsOAeDCyy551JeMK8I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lXdMGS7+4pia/JZ8PstN6HPby6v+iR/HsOM6oHT6O4x6oUpInRf5BvFwdQFCFeIWx
+	 o/GUaeNTApzWgyW6AsIs8Y8ab29qM5ooZU6KIjpxnvo61D24leoC2XgUQvfkjNQMVV
+	 khxrYiaUyR2EdbUd37yD/JWm0f8jMuGF4f4bOoEXTL3t3hLWbX9j3MyMQJjs8alX+2
+	 xVkqkllT8fSQ7HKj7nM/CvOPHrwH552361tkVc3znaz7DgmKOTuT98lMbQGaYwGH6G
+	 R4N4JhMuJ6WGg8cJ0PGScj6tLcDZ7W4SurdxpaoEuRVZpCiNmIKOfj1aGHmqLxc9FD
+	 7LorxLj+pBtFg==
+Date: Mon, 7 Dec 2026 15:55:39 -0600
+From: Rob Herring <robh@kernel.org>
+To: Lakshay Piplani <lakshay.piplani@nxp.com>
+Cc: alexandre.belloni@bootlin.com, linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, potin.lai.pt@gmail.com,
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+	pankit.garg@nxp.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com
+Subject: Re: [PATCH v13 1/2] dt-bindings: rtc: Add pcf85053 support
+Message-ID: <20261207215539.GA3434397-robh@kernel.org>
+References: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,486 +58,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=LoUHWXdc c=1 sm=1 tr=0 ts=6b172ab5 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=tpM8CJlwf7uhpglF1g9U:22 a=VwQbUJbxAAAA:8 a=968KyxNXAAAA:8 a=JfrnYn6hAAAA:8
- a=q36ou9EUtnZ6AFg8JZ0A:9 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX+ZtCiUTB6HI5
- PYrzG2eUfWWCzdjC/9Xhmqfewe/wXIosEnJ0Dmp0O5Sguf/vwCLmZCPfhMkXYb2SwODDl5cXU22
- KHfICBiomv3qRexLE4GdfBUdtYnLSA5JHzroK7D+SebSBQ7iakyeykL7+OsOWxk/Dth/s86bB+d
- TMh2U79ElCov7w56BcWBdBfmNjSXXNIx0STQiJX2Pt8VUxVD98uxfBb/dmB++1EgRsuA09C3FOt
- UC7sgaO56sL9NMIuTe3QLnmRwmC4JwbfO8cbIOKH+v+WTv1Hd2fIaB2fcHjkVXd+F8UcEzMBiq6
- bHkbgapIpQP4Xlg9Kjw4KL3RaR2hFQka9FBeMTjknJz+J712TbXPKluI06rOYapU5BZSYTY82Ix
- RYlz0ev5xp9uJl1qG777XIbcPDTnUc68SkaN1mC1pydsUk+KKBHYuYfBXNmg83YgwoKxxDRMxC0
- 2ZRudjrkN9UxS0al/UQ==
-X-Proofpoint-ORIG-GUID: iaLNgeLdqgKApMeuY6y30qfcyY80Y4a5
-X-Proofpoint-GUID: iaLNgeLdqgKApMeuY6y30qfcyY80Y4a5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX+/ItY8nnHsx6
- AXhytwsg5G7batsGmNgXLjQbn8iuW65Jyvkab0Yn6Vdw10cqsO6RQUQRkpA4ouwds1xKJbkmEPW
- zSlSngD67JpPrBBFTcMRp18anNba3zI=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207104101.3113844-1-lakshay.piplani@nxp.com>
 
-From: Keith Busch <kbusch@kernel.org>
+On Mon, Dec 07, 2026 at 04:11:00PM +0530, Lakshay Piplani wrote:
+> Add device tree bindings for NXP PCF85053 RTC chip.
+> 
+> Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> ---
+> V12 -> V13: - Split primary and secondary interface examples into separate
+> 	      examples using standard I2C node names.
+>             - Place vendor-specific properties after standard properties in
+> 	      the examples.
+>             - Drop Reviewed-by from Conor Dooley due to binding changes.
+> V11 -> V12: - Drop the nxp,write-access property as write ownership
+> 	      is no longer configured statically.
+> 	    - Describe nxp,interface in terms of the two hardware
+> 	      I2C interfaces.
+> 	    - Update the single-host and dual-host examples.
+> V10 -> V11: - no changes
+> V9 -> V10: - Add description for the active-low level alarm interrupt.
+>            - Move the PCF85053 MAINTAINERS entry to the driver patch.
+> V8 -> V9: - Document optional CLKOUT clock provider and add it to the example.
+>           - Disallow interrupts and nxp,write-access on the secondary interface.
+>           - Describe the alarm interrupt as active-low level triggered.
+>           - Use 'const' for the single compatible string.
+> V7 -> V8: - Use 'unevaluatedProperties: false' instead of 'additionalProperties:
+>             false'.
+>           - Fix typo in 'nxp,interface' description ("ready only" -> "read only").
+> V6 -> V7: - no changes
+>           - Added Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
+> V5 -> V6: - Dropped driver-specific commentary from property descriptions.
+>           - Simplified and clarified descriptions for better readability.
+> V4 -> V5: - Updated schema validation logic to enforce correct combinations of
+>             'nxp,interface' and 'nxp,write-access' using oneOf clauses.
+>           - Refined property descriptions for clarity and hardware alignment.
+> V3 -> V4: Add dedicated nxp,pcf85053.yaml.
+>           Remove entry from trivial-rtc.yaml.
+> V2 -> V3: Moved MAINTAINERS file changes to the driver patch
+> V1 -> V2: Handled dt-bindings by trivial-rtc.yaml
+>  .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++++++++++++++++++
+>  1 file changed, 100 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+> new file mode 100644
+> index 000000000000..01da2693bf6d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+> @@ -0,0 +1,100 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright 2025-2026 NXP
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/rtc/nxp,pcf85053.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: NXP PCF85053 Real Time Clock
+> +
+> +maintainers:
+> +  - Pankit Garg <pankit.garg@nxp.com>
+> +  - Lakshay Piplani <lakshay.piplani@nxp.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: nxp,pcf85053
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: |
 
-At high per-queue completion rates, interrupt overhead can limit
-throughput. Let I/O queues switch to timer driven polling when that
-measurably completes I/O faster than interrupts, and switch back when it
-stops helping or the queue goes idle. Each poll period follows the
-queue's interrupt completion rate and its outstanding commands. This is
-off by default and enabled per controller through the adaptive_irq_poll
-sysfs attribute.
+Don't need '|' here.
 
-Based on work by Fengnan Chang.
+> +      Alarm interrupt output. The ALRT pin is active-low and should be
+> +      configured as a level-low interrupt.
+> +
+> +  "#clock-cells":
+> +    const: 0
+> +    description: |
 
-Link: https://lore.kernel.org/linux-nvme/8d42a690-79f7-4431-bffb-73decfc9=
-7dad@bytedance.com/
-Signed-off-by: Keith Busch <kbusch@kernel.org>
----
- Documentation/ABI/stable/sysfs-nvme |  12 ++
- drivers/nvme/host/Kconfig           |   1 +
- drivers/nvme/host/pci.c             | 292 +++++++++++++++++++++++++++-
- 3 files changed, 300 insertions(+), 5 deletions(-)
+Don't need '|' here.
 
-diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stab=
-le/sysfs-nvme
-index 1826df9161d24..80caaa4752e23 100644
---- a/Documentation/ABI/stable/sysfs-nvme
-+++ b/Documentation/ABI/stable/sysfs-nvme
-@@ -138,6 +138,18 @@ Description:
- 		visible when the controller supports HMB (hmpre !=3D 0).
- 		PCI transport only.
-=20
-+What:		/sys/class/nvme/nvmeX/adaptive_irq_poll
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	linux-nvme@lists.infradead.org
-+Description:
-+		Shows or sets (0 or 1) whether I/O queues may switch from
-+		interrupts to timer driven polling when that completes I/O
-+		faster. The poll period follows each queue's completion
-+		rate and outstanding commands. Defaults to 0. Writing 1
-+		fails with EOPNOTSUPP unless each I/O queue has its own
-+		MSI-X vector. PCI transport only.
-+
- What:		/sys/class/nvme/nvmeX/state
- Date:		November 2016
- KernelVersion:	4.11
-diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
-index 31974c7dd20c9..ea10680a374ef 100644
---- a/drivers/nvme/host/Kconfig
-+++ b/drivers/nvme/host/Kconfig
-@@ -6,6 +6,7 @@ config BLK_DEV_NVME
- 	tristate "NVM Express block device"
- 	depends on PCI && BLOCK
- 	select NVME_CORE
-+	select IRQ_POLL
- 	help
- 	  The NVM Express driver is for solid state drives directly
- 	  connected to the PCI or PCI Express bus.  If you know you
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 61b8df8632514..0a609f0b05423 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -13,6 +13,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/irq_poll.h>
- #include <linux/kstrtox.h>
- #include <linux/memremap.h>
- #include <linux/mm.h>
-@@ -337,6 +338,7 @@ struct nvme_dev {
- 	unsigned int nr_allocated_queues;
- 	unsigned int nr_write_queues;
- 	unsigned int nr_poll_queues;
-+	bool adaptive_irq_poll;
- 	struct nvme_descriptor_pools descriptor_pools[];
- };
-=20
-@@ -365,6 +367,24 @@ static inline struct nvme_dev *to_nvme_dev(struct nv=
-me_ctrl *ctrl)
-  * An NVM Express queue.  Each device has at least two (one for admin
-  * commands and one for I/O commands).
-  */
-+/*
-+ * Adaptive interrupt polling state, owned by whichever of the interrupt
-+ * handler or the poller currently consumes the completion queue.
-+ */
-+struct nvme_adaptive {
-+	struct irq_poll_timer ipt;
-+	u64 sample_start;
-+	unsigned long last_jiffies;
-+	u32 sample_cqes;
-+	u32 irq_ns;
-+	u16 hold;
-+	u8 mode;
-+	u8 backoff;
-+	u8 poll_samples;
-+	u8 empty_polls;
-+	bool trial_started;
-+};
-+
- struct nvme_queue {
- 	struct nvme_dev *dev;
- 	struct nvme_descriptor_pools descriptor_pools;
-@@ -391,6 +411,8 @@ struct nvme_queue {
- #define NVMEQ_ENABLED		0
- #define NVMEQ_SQ_CMB		1
- #define NVMEQ_POLLED		3
-+#define NVMEQ_ADAPTIVE		4	/* adaptive irq handler installed */
-+	struct nvme_adaptive adaptive;
- 	__le32 *dbbuf_sq_db;
- 	__le32 *dbbuf_cq_db;
- 	__le32 *dbbuf_sq_ei;
-@@ -1838,12 +1860,12 @@ static inline void nvme_update_cq_head(struct nvm=
-e_queue *nvmeq)
- 	}
- }
-=20
--static inline unsigned int nvme_poll_cq(struct nvme_queue *nvmeq,
--					struct io_comp_batch *iob)
-+static inline unsigned int nvme_poll_cq_bounded(struct nvme_queue *nvmeq=
-,
-+		struct io_comp_batch *iob, unsigned int budget)
- {
- 	unsigned int found =3D 0;
-=20
--	while (nvme_cqe_pending(nvmeq)) {
-+	while (found < budget && nvme_cqe_pending(nvmeq)) {
- 		/*
- 		 * load-load control dependency between phase and the rest of
- 		 * the cqe requires a full read memory barrier
-@@ -1859,6 +1881,12 @@ static inline unsigned int nvme_poll_cq(struct nvm=
-e_queue *nvmeq,
- 	return found;
- }
-=20
-+static inline unsigned int nvme_poll_cq(struct nvme_queue *nvmeq,
-+					struct io_comp_batch *iob)
-+{
-+	return nvme_poll_cq_bounded(nvmeq, iob, UINT_MAX);
-+}
-+
- static irqreturn_t nvme_irq(int irq, void *data)
- {
- 	struct nvme_queue *nvmeq =3D data;
-@@ -1871,6 +1899,212 @@ static irqreturn_t nvme_irq(int irq, void *data)
- 	return IRQ_NONE;
- }
-=20
-+/*
-+ * Adaptive interrupt polling: fast queues get a short polling trial and=
- keep
-+ * polling only while it completes faster than interrupts.
-+ */
-+#define NVME_ADAPTIVE_MIN_PERIOD_NS	(10 * NSEC_PER_USEC)
-+#define NVME_ADAPTIVE_MAX_PERIOD_NS	NSEC_PER_MSEC
-+#define NVME_ADAPTIVE_DRAIN_PCT		66
-+#define NVME_ADAPTIVE_SAMPLE_CQES	32768
-+#define NVME_ADAPTIVE_POLL_CQES		8192
-+#define NVME_ADAPTIVE_MARGIN_PCT	1
-+#define NVME_ADAPTIVE_MAX_BACKOFF	10
-+#define NVME_ADAPTIVE_REVALIDATE	64
-+#define NVME_ADAPTIVE_BUDGET		64
-+#define NVME_ADAPTIVE_MAX_EMPTY		2
-+
-+enum {
-+	NVME_ADAPTIVE_IRQ,
-+	NVME_ADAPTIVE_TRIAL,
-+	NVME_ADAPTIVE_POLL,
-+};
-+
-+static void nvme_adaptive_reset(struct nvme_adaptive *ad)
-+{
-+	ad->sample_start =3D 0;
-+	ad->sample_cqes =3D 0;
-+	ad->irq_ns =3D 0;
-+	ad->mode =3D NVME_ADAPTIVE_IRQ;
-+	ad->backoff =3D 0;
-+	ad->hold =3D 0;
-+	ad->poll_samples =3D 0;
-+	ad->empty_polls =3D 0;
-+	ad->trial_started =3D false;
-+}
-+
-+static void nvme_adaptive_fail(struct nvme_adaptive *ad)
-+{
-+	ad->mode =3D NVME_ADAPTIVE_IRQ;
-+	ad->hold =3D 0;
-+	if (ad->backoff < NVME_ADAPTIVE_MAX_BACKOFF)
-+		ad->backoff++;
-+}
-+
-+static void nvme_adaptive_sample(struct nvme_adaptive *ad, u64 now)
-+{
-+	u64 ns =3D div_u64(now - ad->sample_start, ad->sample_cqes);
-+
-+	switch (ad->mode) {
-+	case NVME_ADAPTIVE_IRQ:
-+		ad->irq_ns =3D max_t(u64, ns, 1);
-+		if (ns <=3D NVME_ADAPTIVE_MIN_PERIOD_NS &&
-+		    ++ad->hold >=3D (1U << ad->backoff)) {
-+			ad->hold =3D 0;
-+			ad->mode =3D NVME_ADAPTIVE_TRIAL;
-+			ad->trial_started =3D false;
-+		}
-+		break;
-+	case NVME_ADAPTIVE_TRIAL:
-+		/* a trial must poll and beat the interrupt rate by the margin */
-+		if (ad->trial_started &&
-+		    ns * 100 < (u64)ad->irq_ns * (100 - NVME_ADAPTIVE_MARGIN_PCT)) {
-+			ad->mode =3D NVME_ADAPTIVE_POLL;
-+			ad->poll_samples =3D 0;
-+		} else {
-+			nvme_adaptive_fail(ad);
-+		}
-+		break;
-+	case NVME_ADAPTIVE_POLL:
-+		/* keep polling within the margin; re-measure interrupts at times */
-+		if (ns * 100 > (u64)ad->irq_ns * (100 + NVME_ADAPTIVE_MARGIN_PCT)) {
-+			nvme_adaptive_fail(ad);
-+		} else if (++ad->poll_samples >=3D NVME_ADAPTIVE_REVALIDATE) {
-+			/* polling has proven itself; forgive earlier failures */
-+			ad->mode =3D NVME_ADAPTIVE_IRQ;
-+			ad->backoff =3D 0;
-+		}
-+		break;
-+	}
-+}
-+
-+static void nvme_adaptive_account(struct nvme_adaptive *ad, unsigned int=
- found)
-+{
-+	unsigned long j =3D jiffies;
-+	u64 now;
-+
-+	if (!found)
-+		return;
-+
-+	/* a full tick without completions ends the workload; start over */
-+	if (!ad->sample_start || time_after(j, ad->last_jiffies + 1)) {
-+		ad->sample_start =3D ktime_get_ns();
-+		ad->sample_cqes =3D 0;
-+		ad->mode =3D NVME_ADAPTIVE_IRQ;
-+		ad->hold =3D 0;
-+		ad->backoff =3D 0;
-+	}
-+
-+	/* read the clock only at sample boundaries */
-+	ad->last_jiffies =3D j;
-+	ad->sample_cqes +=3D found;
-+	if (ad->sample_cqes < (ad->mode =3D=3D NVME_ADAPTIVE_IRQ ?
-+			       NVME_ADAPTIVE_SAMPLE_CQES :
-+			       NVME_ADAPTIVE_POLL_CQES))
-+		return;
-+
-+	now =3D ktime_get_ns();
-+	nvme_adaptive_sample(ad, now);
-+	ad->sample_start =3D now;
-+	ad->sample_cqes =3D 0;
-+}
-+
-+/*
-+ * Wait for about two thirds of the outstanding commands to complete, or=
- 0 if
-+ * that is too short to poll.
-+ */
-+static u32 nvme_adaptive_period(struct nvme_queue *nvmeq)
-+{
-+	/* a stale tail, or a head moved by a timeout drain, skews one period *=
-/
-+	int outstanding =3D data_race(nvmeq->sq_tail) - data_race(nvmeq->cq_hea=
-d);
-+	u64 period;
-+
-+	if (outstanding < 0)
-+		outstanding +=3D nvmeq->q_depth;
-+	period =3D div_u64((u64)outstanding * nvmeq->adaptive.irq_ns *
-+			 NVME_ADAPTIVE_DRAIN_PCT, 100);
-+	if (period < max(NVME_ADAPTIVE_MIN_PERIOD_NS, hrtimer_resolution))
-+		return 0;
-+	return min_t(u64, period, NVME_ADAPTIVE_MAX_PERIOD_NS);
-+}
-+
-+static int nvme_adaptive_poll(struct irq_poll_timer *ipt, int budget,
-+			      bool *done)
-+{
-+	struct nvme_queue *nvmeq =3D
-+		container_of(ipt, struct nvme_queue, adaptive.ipt);
-+	struct nvme_adaptive *ad =3D &nvmeq->adaptive;
-+	DEFINE_IO_COMP_BATCH(iob);
-+	unsigned int found;
-+
-+	/* when disabled, stay under budget so this pass hands back */
-+	if (!READ_ONCE(nvmeq->dev->adaptive_irq_poll))
-+		budget--;
-+
-+	/* a timeout may be draining the queue; try again next period */
-+	if (!spin_trylock(&nvmeq->cq_poll_lock))
-+		return 0;
-+
-+	found =3D nvme_poll_cq_bounded(nvmeq, &iob, budget);
-+	spin_unlock(&nvmeq->cq_poll_lock);
-+
-+	nvme_pci_complete_batch(&iob);
-+	nvme_adaptive_account(ad, found);
-+	ad->empty_polls =3D found ? 0 : ad->empty_polls + 1;
-+
-+	/* stop once the queue would drain before the next poll, or stalls */
-+	*done =3D ad->mode =3D=3D NVME_ADAPTIVE_IRQ ||
-+		!READ_ONCE(nvmeq->dev->adaptive_irq_poll) ||
-+		!test_bit(NVMEQ_ENABLED, &nvmeq->flags) ||
-+		nvme_adaptive_period(nvmeq) < ipt->period_ns ||
-+		ad->empty_polls >=3D NVME_ADAPTIVE_MAX_EMPTY;
-+	return found;
-+}
-+
-+static irqreturn_t nvme_adaptive_irq(int irq, void *data)
-+{
-+	struct nvme_queue *nvmeq =3D data;
-+	DEFINE_IO_COMP_BATCH(iob);
-+	unsigned int found;
-+	u32 period;
-+
-+	found =3D nvme_poll_cq(nvmeq, &iob);
-+	if (!found)
-+		return IRQ_NONE;
-+
-+	nvme_pci_complete_batch(&iob);
-+	if (!READ_ONCE(nvmeq->dev->adaptive_irq_poll))
-+		return IRQ_HANDLED;
-+
-+	nvme_adaptive_account(&nvmeq->adaptive, found);
-+	if (nvmeq->adaptive.mode =3D=3D NVME_ADAPTIVE_IRQ ||
-+	    !test_bit(NVMEQ_ENABLED, &nvmeq->flags))
-+		return IRQ_HANDLED;
-+
-+	period =3D nvme_adaptive_period(nvmeq);
-+	if (!period)
-+		return IRQ_HANDLED;
-+
-+	/* time a trial from its first handoff, not from the interrupts before =
-*/
-+	if (nvmeq->adaptive.mode =3D=3D NVME_ADAPTIVE_TRIAL &&
-+	    !nvmeq->adaptive.trial_started) {
-+		nvmeq->adaptive.trial_started =3D true;
-+		nvmeq->adaptive.sample_start =3D ktime_get_ns();
-+		nvmeq->adaptive.sample_cqes =3D 0;
-+	}
-+
-+	nvmeq->adaptive.empty_polls =3D 0;
-+	irq_poll_timer_start(&nvmeq->adaptive.ipt, period);
-+	return IRQ_HANDLED;
-+}
-+
-+/* Each I/O queue needs its own MSI-X vector. */
-+static bool nvme_adaptive_supported(struct nvme_dev *dev)
-+{
-+	return !use_threaded_interrupts && to_pci_dev(dev->dev)->msix_enabled &=
-&
-+		dev->num_vecs > 1;
-+}
-+
- static irqreturn_t nvme_irq_check(int irq, void *data)
- {
- 	struct nvme_queue *nvmeq =3D data;
-@@ -2283,8 +2517,11 @@ static void nvme_suspend_queue(struct nvme_dev *de=
-v, unsigned int qid)
- 	nvmeq->dev->online_queues--;
- 	if (!nvmeq->qid && nvmeq->dev->ctrl.admin_q)
- 		nvme_quiesce_admin_queue(&nvmeq->dev->ctrl);
--	if (!test_and_clear_bit(NVMEQ_POLLED, &nvmeq->flags))
-+	if (!test_and_clear_bit(NVMEQ_POLLED, &nvmeq->flags)) {
-+		if (test_and_clear_bit(NVMEQ_ADAPTIVE, &nvmeq->flags))
-+			irq_poll_timer_stop(&nvmeq->adaptive.ipt);
- 		pci_free_irq(to_pci_dev(dev->dev), nvmeq->cq_vector, nvmeq);
-+	}
- }
-=20
- static void nvme_suspend_io_queues(struct nvme_dev *dev)
-@@ -2403,14 +2640,31 @@ static int queue_request_irq(struct nvme_queue *n=
-vmeq)
- {
- 	struct pci_dev *pdev =3D to_pci_dev(nvmeq->dev->dev);
- 	int nr =3D nvmeq->dev->ctrl.instance;
-+	int irq, ret;
-=20
- 	if (use_threaded_interrupts) {
- 		return pci_request_irq(pdev, nvmeq->cq_vector, nvme_irq_check,
- 				nvme_irq, nvmeq, "nvme%dq%d", nr, nvmeq->qid);
--	} else {
-+	}
-+
-+	if (!nvmeq->qid || !nvme_adaptive_supported(nvmeq->dev)) {
- 		return pci_request_irq(pdev, nvmeq->cq_vector, nvme_irq,
- 				NULL, nvmeq, "nvme%dq%d", nr, nvmeq->qid);
- 	}
-+
-+	irq =3D pci_irq_vector(pdev, nvmeq->cq_vector);
-+	if (irq < 0)
-+		return irq;
-+
-+	irq_poll_timer_init(&nvmeq->adaptive.ipt, irq, NVME_ADAPTIVE_BUDGET,
-+			    nvme_adaptive_poll);
-+	nvme_adaptive_reset(&nvmeq->adaptive);
-+
-+	ret =3D pci_request_irq(pdev, nvmeq->cq_vector, nvme_adaptive_irq,
-+			NULL, nvmeq, "nvme%dq%d", nr, nvmeq->qid);
-+	if (!ret)
-+		set_bit(NVMEQ_ADAPTIVE, &nvmeq->flags);
-+	return ret;
- }
-=20
- static void nvme_init_queue(struct nvme_queue *nvmeq, u16 qid)
-@@ -3042,6 +3296,33 @@ static ssize_t hmb_store(struct device *dev, struc=
-t device_attribute *attr,
- }
- static DEVICE_ATTR_RW(hmb);
-=20
-+static ssize_t adaptive_irq_poll_show(struct device *dev,
-+		struct device_attribute *attr, char *buf)
-+{
-+	struct nvme_dev *ndev =3D to_nvme_dev(dev_get_drvdata(dev));
-+
-+	return sysfs_emit(buf, "%d\n", READ_ONCE(ndev->adaptive_irq_poll));
-+}
-+
-+static ssize_t adaptive_irq_poll_store(struct device *dev,
-+		struct device_attribute *attr, const char *buf, size_t count)
-+{
-+	struct nvme_dev *ndev =3D to_nvme_dev(dev_get_drvdata(dev));
-+	bool enable;
-+	int ret;
-+
-+	ret =3D kstrtobool(buf, &enable);
-+	if (ret)
-+		return ret;
-+	if (enable && !nvme_adaptive_supported(ndev))
-+		return -EOPNOTSUPP;
-+
-+	/* polling queues hand back to interrupts on their next poll */
-+	WRITE_ONCE(ndev->adaptive_irq_poll, enable);
-+	return count;
-+}
-+static DEVICE_ATTR_RW(adaptive_irq_poll);
-+
- static umode_t nvme_pci_attrs_are_visible(struct kobject *kobj,
- 		struct attribute *a, int n)
- {
-@@ -3066,6 +3347,7 @@ static struct attribute *nvme_pci_attrs[] =3D {
- 	&dev_attr_cmbloc.attr,
- 	&dev_attr_cmbsz.attr,
- 	&dev_attr_hmb.attr,
-+	&dev_attr_adaptive_irq_poll.attr,
- 	NULL,
- };
-=20
---=20
-2.52.1
+With those 2 fixed,
 
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
+> +      Present when the CLKOUT pin is exposed as a clock provider. In a
+> +      dual-host configuration, only one PCF85053 interface node should
+> +      expose CLKOUT as a clock provider.
