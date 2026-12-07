@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655682;
-	b=4q2Zzc0AFqskDfhgRZur89DZ1kZqqioO5yMBWGg606whudFTB3xXc6E7nbC/8c6XkO9y
-	 ZgVDYkxvBByyTDI60pwIiSZjPhoHtwr7iKTQMK98wU205UaVwtNvCAQXB9dMV565n1Mj0
-	 VbZF1qUgqrtIIYEoc2WF8cGYrIgj6RENJOMEKBHeEt0Rr6k7J06rmx74t7V0lYr0s7EK4
-	 AL6Zb9aqZZf8uQ5CrOs53CV3GjgnBXf7T5UTjL0cq60XR2KtKcamr9xT+F1jLKClVvRt9
-	 Pj7h+mq7NCxp3u/wK8OumuPrCd+NGjZrlh0I2j8kyQh2jkMDVwx3Rzcb0D3DIT9amow==
+	t=1796655693;
+	b=DYHJmcgM/FK9n8zX4UIkbzJKKt83wUavbpA98JF39dnvYUP5BdjHm7YzZNB5MT1+8S9/
+	 L5KZxPjN9nwNKL+w+qlJ+qwUq/M6T1wDw8EAFgWEvh+pmEOuywG9qXEDwRnuHQOeH9zU9
+	 YU2qWVe2lIdFPJlqENZKw3XZ9CPlYe8qdG3TMBLjtxcKu1Zp49cff55lCGUyLBmA4wB5T
+	 6b6MkM5aPEiW7Wc8ZuEySv5Xo7r1KdYi5604AqWFPUE7vn3VAgoTHLANvpVZO/AetmSmz
+	 7O3PacJmVGbAiKL9iwzoKemop5UgyygNhtPetwz5ucat+UvgmIuYUqWBe7XvsJPvt8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655682;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=reyydjvxhIQ7rPc5l3UfW/9iT1V9KElU11RuxCWkjgY=;
-	b=ykY/j5x1od1/5nUcl4+HyWvbYgMVsOfKtpvwZXkLl1SBQMKg9TCrk5jfJEgXbi+vAmdo
-	 Z/DzKBgZTNaWD2M58BT+0oZDI394+GFh7w8i0bQMd7sJzZpMWqzGboC4w0+/frXN/dMN0
-	 zXjXaNVE3AwBLkIEvNF51j9k8kB5cB5NjVm05Rrg0QWbAyzXsRgWi4yPjXchIdlxOPzIA
-	 IXoe7IIZ/3KM6MCqWuswkPGyHwH9TbyVS6Hr4aQ3E9YZcWS2X0JNG+nIIc49d7qYxp5ji
-	 1PXwhT9e03gwv4UjLgL50fHFU6wI0Xdv2MjYYMsy5zjkWCxWP8Sy3NJciq+WtoaNy2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655693;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=S3IDkiItDZzb7rjZUv1XMdORhhMwPHb/9I7Ja09EF4g=;
+	b=czomU1NzujBIDRfl24G3oa0I7Yd2Xp3uNVeuzDPHRVGWbIe8mkthXpvzSpqoUa+qvQyy
+	 yKE7l+LKJCFaOzkWhp2a+JAt9kmxeSRsu3w78DcHT+l5fqekXy7lWpT35FYAOhwxkzP3k
+	 RADiLnL7lmXjl9bfcpsbCmb9sn1vLnssLAXeHeRqjMlbe+HI7ha9Jt/rVgJfs1qW0jwyX
+	 pnpTfyThKCKyNasj5JEq+OoJG94qtApRRr92noOgauW8ejt7wgN0vELr7IZb2htYIrl74
+	 Y0ojxDpkWwxxE8Rz+ZLqxPHQUqD+VvcVEusl0iBbYi++uYjrJp6VIImf7sQFReyfcBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=YfkuwZ54;
-	arc=none smtp.remote-ip=212.227.15.18
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
+	dmarc=none header.from=yinhe.ht;
+	spf=pass smtp.mailfrom=yinhe.ht;
+	dkim=pass header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=kPxXV4zg;
+	arc=none smtp.remote-ip=115.124.28.125
+Received: from out28-125.mail.aliyun.com (out28-125.mail.aliyun.com [115.124.28.125])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2334606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2334606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B81606A69A;
+	Mon,  7 Dec 2026 15:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B81606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yinhe.ht
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yinhe.ht
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=YfkuwZ54
-DKIM2-Signature:  i=1; m=1; t=1796655677;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:OzQ6SsdB40ksGdt3shHo+QE8XuVV
-   Y8ClVk17QWfwrrHoP1aUuJo/2QzQDa6IJMegECTdeFWvd13izWQJ3X3Qu2uMgM3ER9d4Q2+PlzF
-   O8hKuBl/GAq/5298+y6vCnjmuGckbO08LWWNbjy8kswXYL/mqT0Tn0sY4I+vpT835YJCi7UEBco
-   fN5myAbWX6QkdtTwlYJTi53TZ/nLQ75QUFXtTlFpDkP1xeQNmrSN8Onc8ErV8L8RiMUrSZky8Aa
-   OcYTQkr2D+SXISz8w3QgBLvJx//q75mH5zqvegq1jgL4ybNZol6NFEeU/aBase2BRMFVNeGJruf
-   YvcVGQ6IldRlBA==;
-Message-Instance:  m=1;
- h=sha256:
-   hV3H3CDFvZVbnxge9qJOFGStGtOn6hq83WZL75cBEO8=:
-   NbDY4CHQAJ1JC8okvTbTV6OXO2MQrb6638kEXffGuXc=,
-  sha512:
-   SMr7RM1UtuqRnV+vRGm/STi1wf9bcaaxceIfh/60v7Wm8gNNFUQfvb+xdQmFAdzp93tGlNLP0cJb6I+wvjU4kA==:
-   wn9OhM4mHK0ljEBA5YIjdp6cJCZ6Dx8A+eg2aNUDQcrgOSp27/AcWLOc0hDQ1hw0kG7x4ZLZvoRRdXNhGcTARQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796655673; x=1797260473; i=deller@gmx.de;
-	bh=reyydjvxhIQ7rPc5l3UfW/9iT1V9KElU11RuxCWkjgY=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=YfkuwZ54hmli7DELYKu8vw4dctZwTfKOKimUkES7CWjnhba8hADBORemGe5aSJfC
-	 Wy3X11aVWEzATg2oZgDy1kwLRzEe/dBeNcSGPUSkraCs9eXkMI4HCfULl1o7Bws+s
-	 ugxqXRSQZiKnHh/mgdyfzpxlWz88WjAc/Arw6t858r0pSxeWDvU4wvtOX9dfdpQ8T
-	 8NCHftLip4Xnqfg9XrSaXARFwEza9PZPNkiEhRdQKq5YC2WxPw6bZ6g2XG4smbyhw
-	 rXPsh0zJUP0JX5bQxDKCw140xQl/U/pR36nTg94g0mZGUwqklMFb1JXzhuFo0GUg0
-	 oqFtGDHMLsSjDv310w==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N95e9-1yUFn513OZ-00y9Sw; Mon, 07
- Dec 2026 16:01:12 +0100
-Message-ID: <40c34d09-168d-46bb-a734-66b4b27116ca@gmx.de>
-Date: Mon, 7 Dec 2026 16:01:11 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=yinhe.ht header.i=@yinhe.ht header.a=rsa-sha256 header.s=default header.b=kPxXV4zg
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=yinhe.ht; s=default;
+	t=1796655681; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=S3IDkiItDZzb7rjZUv1XMdORhhMwPHb/9I7Ja09EF4g=;
+	b=kPxXV4zgeOzehw4/t3cfiwXv4gVHogGsPt0bFyK/MvfYwBqfB1o1jcXZcj0oKfn38k3eDcWVxi/T9Xkg5GqOf8pp0C3OBRfkBEfWG57IAl/Tv96ypM9UBDMtt8YpwekY3iqZBspLenL62ydqQJBx4r0fuW9aRDdIIdV8gd9ezSiy4r4uSPWomBfO4XiSij1VehzLa+chE883Z0MSW4QyOEJW5jfzggfm/jxqiGy3SGCxKGRWnwtY9PGod0xZBTY98IcqO6TTAd5OfzTeDMbRjUyrDKMhbR0P+/pOf+fGGiltpdzDVCu6YBNEQNiBNn1NrMEvf7rK8xld1wDhJ3ptGg==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00684578-0.00124546-0.991909;FP=14488494767385087423|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=chunyuzhiqiang@yinhe.ht;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kIXEi.F_1796655680;
+Received: from galx..(mailfrom:chunyuzhiqiang@yinhe.ht fp:SMTPD_---.kIXEi.F_1796655680 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 23:01:21 +0800
+From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+To: Bartosz Golaszewski <brgl@bgdev.pl>
+Cc: Linus Walleij <linus.walleij@linaro.org>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] gpio: bound the gpiochip ID allocation
+Date: Mon,  7 Dec 2026 23:01:15 +0800
+Message-ID: <20261207150115.83858-1-chunyuzhiqiang@yinhe.ht>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,261 +60,284 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/08] viafb: add mode line converter script
-To: Johann Klammer <klammerj@a1.net>, FlorianSchandinat@gmx.de,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
-References: <7d31a484-e8cc-48ed-9b82-7a7896be0176@a1.net>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <7d31a484-e8cc-48ed-9b82-7a7896be0176@a1.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:n74gY/9l9l0fiqoSgElmnIavt43QAGQD/EQU04pbl7JhmnWpSso
- 7LFTJo7L4nojTdXAbDVyoBpPpXYPSOt08pqgIcORrjuysQBNejYzSsxpbiz0Z9XYbMv6RqB
- kyzKWgHY8M33IHYDkjdgCVezN6IpJ4tGKUv1Em8ZMuQGFxDUOwcJo6zbaREL3FjcY9dFuU2
- lqRpUsfj/2+PZ5iaBn+7A==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bmgyjEJzdqE=;08OCqmf1QKtNvit4pg/6ZclFW2P
- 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
- xUNTfQwllD2a8g1N8WENOchpYdchH7n3D
+Content-Transfer-Encoding: 8bit
 
-On 12/5/26 23:25, Johann Klammer wrote:
-> There were other, more subtle
-> inconsistencies in viafb.modes. wrote a perl
-> script to generate fb.modes from the table.
-> also X modelines.
+gpiochip_add_data() allocates gdev->id with ida_alloc(), but that ID is
+used as the minor of the GPIO character device and alloc_chrdev_region()
+only reserves GPIO_DEV_MAX (256) minors.  There is no upper bound on the
+IDA allocation, so the 257th concurrently registered chip receives a
+dev_t outside the reserved range.  Another driver can then register the
+same major/minor, and the resulting device node points at the wrong
+chardev.
 
-I can see that it's useful, but looking at the fbdev code,
-there is a mode database already in drivers/video/fbdev/core/modedb.c
+Allocate the ID with ida_alloc_max() so registration fails cleanly with
+-ENOSPC once all 256 chardev minors are in use.
 
-Can't this mode database be reused for viafb driver, instead of
-adding new (own) lines (as in patch #6)?
-Maybe you can use this script to check the modedb database too (at least o=
-nce)?
+Fixes: 3c702e9987e2 ("gpio: add a userspace chardev ABI for GPIOs")
 
-Helge
- =20
-> Signed-off-by: Johann Klammer <klammerj@a1.net>
-> ---
-> diff '--color=3Dauto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '=
-*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gen=
-too.orig/drivers/video/fbdev/via/genmodes.pl linux-7.3.0-gentoo.work/drive=
-rs/video/fbdev/via/genmodes.pl
-> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/genmodes.pl	1970-01-=
-01 01:00:00.000000000 +0100
-> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/genmodes.pl	2026-12-=
-05 20:39:02.136294302 +0100
-> @@ -0,0 +1,58 @@
-> +#!/usr/bin/perl
-> +use strict;
-> +use warnings;
-> +use open qw< :encoding(UTF-8) >;
-> +
-> +        open(my $in,  "<",  "input.txt")  or die "Can't open input.txt:=
- $!";
-> +        open(my $mo, ">",  "modelines.txt") or die "Can't open modeline=
-s.txt: $!";
-> +        open(my $fb, ">",  "fbmodes.txt") or die "Can't open fbmodes.tx=
-t: $!";
-> +	$/=3Dundef;
-> +	my $file =3D readline($in);
-> +	$file =3D~ s{/\*.*?\*/} {}gs;
-> +	$/=3D"\n";
-> +	$\=3D"\n";
-> +	open(my $sf, '<',\$file) or die "Could not open string for reading";
-> +        while(<$sf>){
-> +        	if(
-> +        	my ($name, $refresh, $xres, $yres, $pixclock, $left_margin, $r=
-ight_margin,
-> +        	$upper_margin, $lower_margin, $hsync_len, $vsync_len, $sync, $=
-vmode, $flags)=3D
-> +        	($_ =3D~ /\{([^,]+),\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d=
-+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)=
-\s*,([^,]+),([^,]+),([^,]+)\}/))
-> +        	{
-> +
-> +        		my $modeline =3D "# ${xres}x${yres} $refresh Hz\n";
-> +        		my $dcf =3D 1/($pixclock * 1.0e-6);
-> +        		my $hr =3D $xres;
-> +        		my $sh1 =3D $hr + $right_margin;
-> +        		my $sh2 =3D $sh1 + $hsync_len;
-> +        		my $hfl =3D $sh2 + $left_margin;
-> +        		my $vr =3D $yres;
-> +        		my $sv1 =3D $vr + $lower_margin;
-> +        		my $sv2 =3D $sv1 + $vsync_len;
-> +        		my $vfl =3D $sv2 + $upper_margin;
-> +        		my $mhs =3D sprintf '%.2f', $dcf;
-> +        		my $hss =3D " -HSync";
-> +        		my $vss =3D " -VSync";
-> +        		my $dbs =3D "";
-> +        		my $hrf =3D 1000.0*$dcf/$hfl;
-> +        		my $hrfs =3D sprintf '%.2f', $hrf;
-> +        		if( $sync =3D~ /FB_SYNC_VERT_HIGH_ACT/){ $vss =3D " +VSync";}
-> +        		if( $sync =3D~ /FB_SYNC_HOR_HIGH_ACT/){ $hss =3D " +HSync";}
-> +        		if( $vmode =3D~ /FB_VMODE_DOUBLE/){ $dbs =3D " DoubleScan";}
-> +        		print $mo "${modeline}Modeline \"${xres}x${yres}-${refresh}\"=
- $mhs $hr $sh1 $sh2 $hfl $vr $sv1 $sv2 ${vfl}${dbs}${vss}${hss}";
-> +        		print $fb "mode \"${xres}x${yres}-${refresh}\"";
-> +        		print $fb "#D: ${mhs}MHz, H: ${hrfs}kHz, V:${refresh}Hz";
-> +        		print $fb "geometry $xres $yres $xres $yres 32";
-> +        		$hss =3D "";
-> +        		$vss =3D "";
-> +        		$dbs =3D "";
-> +        		if( $sync =3D~ /FB_SYNC_VERT_HIGH_ACT/){ $vss =3D "vsync high=
- ";}
-> +        		if( $sync =3D~ /FB_SYNC_HOR_HIGH_ACT/){ $hss =3D "hsync high =
-";}
-> +        		if( $vmode =3D~ /FB_VMODE_DOUBLE/){ $dbs =3D "double true ";}
-> +        		print $fb "timings $pixclock $left_margin $right_margin $uppe=
-r_margin $lower_margin $hsync_len $vsync_len ${hss}${vss}${dbs}endmode";
-> +        	}
-> +        }
-> +
-> +        close $in or die "$in: $!";
-> +        close $mo or die "$mo: $!";
-> +        close $fb or die "$fb: $!";
-> +
+Signed-off-by: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+---
+Reproducer
+
+Kernel: 7.4-rc1, x86_64, CONFIG_GPIOLIB=y and CONFIG_GPIO_CDEV=y.
+gpio_ida_test registers 260 fake gpio_chips with ngpio=1 and base=-1.
+chrdev_collision then tries register_chrdev_region(MKDEV(gpio_major, 256), 1).
+The initramfs loads both modules, reads the GPIO major from /proc/devices,
+and stats /dev/gpiochip255 and /dev/gpiochip256.
+
+    // SPDX-License-Identifier: GPL-2.0
+    #include <linux/gpio/driver.h>
+    #include <linux/module.h>
+    #include <linux/slab.h>
+
+    #define NCHIPS 260
+
+    static struct gpio_chip *chips[NCHIPS];
+    static int nr_added;
+
+    static int __init gpio_ida_test_init(void)
+    {
+    	int i, ret;
+
+    	for (i = 0; i < NCHIPS; i++) {
+    		struct gpio_chip *gc = kzalloc(sizeof(*gc), GFP_KERNEL);
+
+    		if (!gc)
+    			return -ENOMEM;
+
+    		gc->label = "gpio-ida-test";
+    		gc->owner = THIS_MODULE;
+    		gc->ngpio = 1;
+    		gc->base = -1;
+
+    		ret = gpiochip_add_data(gc, NULL);
+    		pr_info("gpio_ida_test: add %d ret=%d base=%d\n",
+    			i, ret, gc->base);
+    		if (ret) {
+    			kfree(gc);
+    			break;
+    		}
+    		chips[nr_added++] = gc;
+    	}
+
+    	pr_info("gpio_ida_test: added %d chips\n", nr_added);
+    	return 0;
+    }
+
+    static void __exit gpio_ida_test_exit(void)
+    {
+    	int i;
+
+    	for (i = nr_added - 1; i >= 0; i--) {
+    		gpiochip_remove(chips[i]);
+    		kfree(chips[i]);
+    	}
+    	pr_info("gpio_ida_test: removed %d chips\n", nr_added);
+    }
+
+    module_init(gpio_ida_test_init);
+    module_exit(gpio_ida_test_exit);
+    MODULE_LICENSE("GPL");
+    MODULE_DESCRIPTION("gpiochip gdev->id IDA bounds test");
+
+    // SPDX-License-Identifier: GPL-2.0
+    #include <linux/fs.h>
+    #include <linux/module.h>
+
+    static int major = -1;
+    module_param(major, int, 0);
+    MODULE_PARM_DESC(major, "GPIO chardev major to test");
+
+    static int __init chrdev_collision_init(void)
+    {
+    	dev_t devt = MKDEV(major, 256);
+    	int ret;
+
+    	ret = register_chrdev_region(devt, 1, "gpio-ida-collision");
+    	pr_info("chrdev_collision: register %u:%u ret=%d\n",
+    		major, 256, ret);
+    	if (!ret)
+    		unregister_chrdev_region(devt, 1);
+    	return 0;
+    }
+
+    static void __exit chrdev_collision_exit(void) {}
+    module_init(chrdev_collision_init);
+    module_exit(chrdev_collision_exit);
+    MODULE_LICENSE("GPL");
+    MODULE_DESCRIPTION("GPIO chardev minor collision test");
+
+    // SPDX-License-Identifier: GPL-2.0
+    #define _GNU_SOURCE
+    #include <dirent.h>
+    #include <errno.h>
+    #include <fcntl.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <sys/mount.h>
+    #include <sys/reboot.h>
+    #include <sys/stat.h>
+    #include <sys/syscall.h>
+    #include <sys/sysmacros.h>
+    #include <unistd.h>
+
+    static int load_module_args(const char *path, const char *args)
+    {
+    	struct stat st;
+    	void *buf;
+    	ssize_t n;
+    	int fd, ret;
+
+    	fd = open(path, O_RDONLY);
+    	if (fd < 0)
+    		return -1;
+    	if (fstat(fd, &st) < 0 || !st.st_size) {
+    		close(fd);
+    		return -1;
+    	}
+    	buf = malloc(st.st_size);
+    	if (!buf) {
+    		close(fd);
+    		return -1;
+    	}
+    	n = read(fd, buf, st.st_size);
+    	close(fd);
+    	if (n != st.st_size) {
+    		free(buf);
+    		return -1;
+    	}
+    	ret = syscall(SYS_init_module, buf, st.st_size, args);
+    	free(buf);
+    	return ret;
+    }
+
+    int main(void)
+    {
+    	DIR *dir;
+    	struct dirent *de;
+    	int count = 0, has256 = 0, fd;
+
+    	mkdir("/proc", 0755);
+    	mkdir("/sys", 0755);
+    	mkdir("/dev", 0755);
+    	mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
+    	mount("proc", "/proc", "proc", 0, NULL);
+    	mount("sysfs", "/sys", "sysfs", 0, NULL);
+
+    	fd = open("/dev/console", O_WRONLY);
+    	if (fd >= 0)
+    		dup2(fd, 1);
+
+    	printf("RESULT: loading gpio_ida_test.ko\n");
+    	if (load_module_args("/gpio_ida_test.ko", "")) {
+    		printf("RESULT: module load failed: %s\n", strerror(errno));
+    		goto out;
+    	}
+    	sleep(2);
+
+    	dir = opendir("/dev");
+    	if (!dir) {
+    		printf("RESULT: opendir /dev failed: %s\n", strerror(errno));
+    		goto out;
+    	}
+    	while ((de = readdir(dir))) {
+    		if (strncmp(de->d_name, "gpiochip", 8))
+    			continue;
+    		count++;
+    		if (!strcmp(de->d_name, "gpiochip256"))
+    			has256 = 1;
+    		if (count >= 250)
+    			printf("RESULT: dev %s\n", de->d_name);
+    	}
+    	closedir(dir);
+    	{
+    		struct stat st;
+
+    		if (!stat("/dev/gpiochip255", &st))
+    			printf("RESULT: gpiochip255 rdev=%u:%u\n",
+    			       major(st.st_rdev), minor(st.st_rdev));
+    		if (!stat("/dev/gpiochip256", &st))
+    			printf("RESULT: gpiochip256 rdev=%u:%u\n",
+    			       major(st.st_rdev), minor(st.st_rdev));
+    	}
+    	printf("RESULT: gpiochip_dev_count=%d gpiochip256=%d\n", count, has256);
+    	{
+    		FILE *f = fopen("/proc/devices", "r");
+    		char line[256];
+    		int gpio_major = -1;
+
+    		while (f && fgets(line, sizeof(line), f)) {
+    			if (strstr(line, "gpiochip") &&
+    			    sscanf(line, "%d", &gpio_major) == 1)
+    				break;
+    		}
+    		if (f)
+    			fclose(f);
+    		printf("RESULT: gpiochip major=%d\n", gpio_major);
+    		if (gpio_major >= 0) {
+    			char args[32];
+
+    			snprintf(args, sizeof(args), "major=%d", gpio_major);
+    			if (load_module_args("/chrdev_collision.ko", args))
+    				printf("RESULT: collision module load failed: %s\n",
+    				       strerror(errno));
+    		}
+    	}
+    out:
+    	sync();
+    	sleep(1);
+    	reboot(RB_POWER_OFF);
+    	for (;;)
+    		pause();
+    }
+
+QEMU:
+
+    qemu-system-x86_64 -kernel arch/x86/boot/bzImage \
+        -initrd gpio-initramfs.cpio.gz \
+        -append "console=ttyS0 rdinit=/init panic=-1 loglevel=7" \
+        -nographic -no-reboot -m 2G
+
+Before the fix (gpio_major is 254 in this run):
+
+    [    3.959681] gpio_ida_test: add 255 ret=0 base=767
+    [    3.961764] gpio_ida_test: add 256 ret=0 base=768
+    [    3.969587] gpio_ida_test: added 260 chips
+    RESULT: gpiochip255 rdev=254:255
+    RESULT: gpiochip256 rdev=254:256
+    RESULT: gpiochip_dev_count=260 gpiochip256=1
+    [    5.993997] chrdev_collision: register 254:256 ret=0
+
+gpiochip256 exists with minor 256, one past the 0..255 range reserved by
+alloc_chrdev_region(), and another driver can register the same major/minor.
+
+After the fix:
+
+    [    4.123416] gpio_ida_test: add 255 ret=0 base=767
+    [    4.123546] gpio_ida_test: add 256 ret=-28 base=-1
+    [    4.123567] gpio_ida_test: added 256 chips
+    RESULT: gpiochip255 rdev=254:255
+    RESULT: gpiochip_dev_count=256 gpiochip256=0
+    [    6.166732] chrdev_collision: register 254:256 ret=0
+
+The 257th chip now fails with -ENOSPC and no gpiochip256 device is created.
+ drivers/gpio/gpiolib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index fbdeda2f27871..64708c91d147c 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -1191,7 +1191,7 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 	gc->gpiodev = gdev;
+ 	gpiochip_set_data(gc, data);
+ 
+-	ret = ida_alloc(&gpio_ida, GFP_KERNEL);
++	ret = ida_alloc_max(&gpio_ida, GPIO_DEV_MAX - 1, GFP_KERNEL);
+ 	if (ret < 0)
+ 		goto err_free_gdev;
+ 	gdev->id = ret;
+-- 
+2.47.3
 
