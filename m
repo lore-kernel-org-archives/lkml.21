@@ -1,107 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680201;
-	b=Sn3IGO6JuySQKEjDzDCIdr/A9+21PoXgR2ROR05UpM4NksYpTix2ZupWJmX+EiJtHzdX
-	 Eq6BwGss7RQuVVB/GR+3oiiOOG2lHjOlfPvHH6woNeBWd8pOAY+/ne+iRyXejpX2wR1NE
-	 Ac986hiNKkn9Y0AjdZV5SUBQILkoBGaSH5tMTUW4JQsYAlvND7q9PHEIoty+fk7abSNaQ
-	 xT+jkVCkQn6mmEybe0gJ+yr7pRNvxGm6VdS42b+a4Ur1PrGok9iSFk6yZBxjIkue8ExD2
-	 hk2b0J0MA1a7s7QJXDXS89KI4JN8r17wXiVAXu/p0LXPcaJoHsn0Oi8yBZph44Q8x1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PLrM4WOzk5wm6WxSpNnXOsVHJ5uTZmQBWxIAN/Qgnrw=;
-	b=MiXE3iAFEKQqfLOd6cvYMiG5Lq6AboHxm/7u7K0FD+fnagT3xBw98qaaUGq6uBQBtCvn
-	 AK8S/vYY2TAhW9e6haJxoZoSUZjSPfz4IZC+/tlfjXr2CH8/ETxt2Or3QaqW6d/dwQnVD
-	 RvyBSdduiFH8TA6TLkMIbRkCko2hQwApsG0SPJKN0dfsR35wbeWsDwAVW1V8ReqvvEIxq
-	 jqWRla7LlQHfpcVN3CLlOlz2kC3FXyvGN6BnsjHlsDl1glBEg17s9OsWcA6aVK8LKkfPu
-	 GLCKka7cy93xjQjH4QfFL+7HaAN0TAdMdQLFzKQxwSldRTl9C4DDai+Xk7dS5R4yo3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVotlyW2;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796680241;
+	b=jrxctvVDLrr9WO8syFmXGOehV3zp70IQFyRs2ykZAqKN3M0pja/iZmBoq36vyliF0UVo
+	 f3p/DaBVUVciPjUZ02ilAhrdxkpw7AOBQa5i9nSheWAo/9lNG87A+l0FibaBvcl0CcPI0
+	 /yEAKmWMIkOG4S+ZpHIgytZhZi+EZZrwOp/ACDzebDtmPxjCzPLpipQvqJ6VljzUHcS3u
+	 PPi2mcYi12shQjHBamFI5J7pspYmb/nHyueGP0fmfY+aSN+kS3tPq7QS8YVbqSFt5q0CG
+	 mBtX+W1ZWdQ6wJPwYILWnYz6F5refQPuv/qPXfCIPrJmA9S70RnP+ZMLImHRwDMlfng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680241;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 X-MS-Reactions:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yqfYXysOfCEXBS8aWWQJFiW2/lwhAm5vyK15tobuVhM=;
+	b=TKA1Nakdn/KbIZh1qBw9DOPnYq7yIjLY1q73uarEoqEacmHPzz1YD5XtVH6JHCrxGqTP
+	 7sWJgwLo6iiqc/spmTmmuSatzEB7DEO4AhtXPu+IVbwubS/k8zsz5ZKQBY28HVjDmrgFM
+	 GmfIRs7MFjpR6ZdG6UmIJI9WcD9yQkaXwQ1cSolRSSD/6gTHaTYsZ/CszcmRtoTgGXie1
+	 bpyM0G1XhE5A0YekRoPPZTV8YQofXBMBW1WCT4ZKZKo2ZX+LTt3GN9naPJCA3l0e4g6tD
+	 IJXBVkZTCtqVI+zt9+bMkvw4nAY4eSXVJEzxlegW01O+FAy/7E4PG13rkhSbs74nrUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qqmv+vY7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.66
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013066.outbound.protection.outlook.com [40.107.201.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EA2606A32F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EA2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81E0606A31C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81E0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVotlyW2
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso24381595e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:50:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796680199; x=1797284999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PLrM4WOzk5wm6WxSpNnXOsVHJ5uTZmQBWxIAN/Qgnrw=;
-        b=KVotlyW2ePza1BjoneTndBkksZnDnNR0rdXzCsQe7WvCbHPgVuwhz7tTR4CrebAxCW
-         0nK5L/SB7Jv9YSSm0ySwtleaT1dhBir4eR/tB0X4WYfgiowjjO1wH9b9jCdzqmGNll+g
-         aqBXIHzi4aFvUI+yutSzlPQl9087Eje3XINwGNBL1H7fbBu3feUUFuU9EMoKCf+SnJ8A
-         Mz2dUSVlmbqjEZsiUAJqlSdTaEZLyxEZAKZkDumo1YYRauZXMwmU/KYjyQgAJGKKSrvU
-         POdhSrYV9bDJ9bjXKBzsHOcVkPEXrb6RWrDk0zimGMFMr/C4g9ZhXg/W9m1y+uhjpk0w
-         PSqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680199; x=1797284999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PLrM4WOzk5wm6WxSpNnXOsVHJ5uTZmQBWxIAN/Qgnrw=;
-        b=mYcjIaU2ZA58v1CgvZ88X+yoyypb052h8TpkhHVzS6VEzgY1k9rybMYdXoxsjcRQ3y
-         7OcHkL/iRVaQPLWSDlgFznMvqkP3f6WlBvOnWdkHnbufHD+dUrlvdb8yl1UN0sVbin5W
-         oeGpIHoUBOunIZgt5tn9OW/hJtoZGH7oenlul1H/53+w9XBVIv6gVsEUvJinZco5abM4
-         oloZEowzsNI8C51ZtJP9PGCqvt5ggtTFfRrT53cuSQwt2kh5tJteXSMVy60CjgDLCk0Y
-         MKdm1ocjYdmM5iiA5qDiRsa2mY9DQcqCAAGc2tEBWrC0UWZAG0LzoDK1nnmP6UJHxiJQ
-         Q8NA==
-X-Forwarded-Encrypted: i=1; AL+hErEuCrSWLZWiFYSLNF19pp7UkaapgHIcfkgTHbW99yEJWGROBHVhufGynJ/aGI9HMD5AZ9FGzLhvQPItz3M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++bVSnoo2UjjfDDsGKSfzP9ABszFqseg8/K5+mwctVpoGV9ft3
-	0f8Fqy+Od0z89eXGl6Nazm1iKSijcxzv+PZvp7Qb5cX3gTFFIZIWyNPO
-X-Gm-Gg: AZFdTZdTLuV9QizMrA9UpcAFRvlA4V2jX9kqLom27RF2jyr/lABE/DTi5tWioodDJCR
-	cIdMscOJeiz8gPGyz0/MY6sH0QiHgdCqtKytfcIAAcbqMqb4kTU35TfUYQbrkuVMqF3itDHc1Ze
-	v+WuUYdS8x4dqE2wdNSY/lGXAZwlFaLtJIIH2JIq3viFSSFPC6XkbnY9T8tL6RrrVJ9LDpav+ud
-	gUaie4gdlNPkYKuQDzAnyT0m1T/DcJ8trK7uRS7TClvwMuNSxD/9adSor6F3uNv8qs3jMguoMCk
-	dtX6SkpvO6c/F8yzh/SfSyP2oTwHNG8LS7YF9JmD1KU6hnkVyFL4v4jNEA0+Q0ZqF67MGmB5wPt
-	OFMmFQ/4zTcK7oF5VzXa/PDQIRYD1nhy4UqgmUwqW3WagHynVe2Bc/oEVzMsG3jQcGwwAo/U49J
-	BSs26n6PipuonPzXnt7yvPOBqwRnbc3MN/1tb24QJPLNqh1jpLAvFui8Fqt1E38dJCf4gNDpMh+
-	JQF7DsSyJLVK/GuTcuGkAo9nK2oLQvS47FM/wzz6gm+5SkG//uMI7MybCLRt9dBlxh98B7Eik3R
-	mQseo/21sKVymv2OJBAAfs1v9nirc4cDp6wwHzK8j0Pbqg==
-X-Received: by 2002:a05:600c:a0c:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bbeb8c97camr258414365e9.16.1796680198932;
-        Mon, 07 Dec 2026 13:49:58 -0800 (PST)
-Received: from turbo.teknoraver.net ([195.182.211.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm30631965e9.12.2026.12.07.13.49.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:49:58 -0800 (PST)
-From: Matteo Croce <technoboy85@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>,
-	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 5/6] e1000e: add XDP support
-Date: Mon,  7 Dec 2026 22:49:43 +0100
-Message-ID: <20261204204400.87468-6-technoboy85@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
-References: <20261204204400.87468-1-technoboy85@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qqmv+vY7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zQuaNsvP5EuJBkmvDO7qlTncCyC6meKbm4l+dOIDb8G/bnGtCelzkq7wvD78EY+uiY4pUUFhVm8CmpZjFM7BcYNPqijVkGfNybUCDTLbX/YY+KsppJPD3U1/Kxwug8cspIhmol21mrdP8MDF2ER8p62mjdO+E3ggZ/z6/qoaz7DKXf3e4XMosiUR6YuU/HlK1Pp974zN1zh0mgeYFuiNOcZlWLqUlwf5Zci1lqoWz2FpFFtDWh9WcgeYhVIOg4rxBppL2cGsf0vI0vb+1t+IzOX93lWGVZgvT1ZE4+dVKDlXfztJZUw+RfFhCcu5/zJsoIAZOmXf9YCS8BLCauh8qA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yqfYXysOfCEXBS8aWWQJFiW2/lwhAm5vyK15tobuVhM=;
+ b=NsuACZtxfSTTe+KKlgLvDiiSewA7+xfeclV7lr1AyZpbWdDY3DJsKO9e6UMBAWHrcfuKIuxZuZcxs4xMXIvGepa/wFkkbcvNQa7ewor6j/jzB+uwoE6MPtSo/+3oOyrmhOpF5+pZ+loHeW86JJi7rOMnssCqFpqkmC8cACLiHwrKagTL4N8giDcbkgVIsueblIopQF7TqUaLdO0EKmJb0FMkeXUX9Atn8xdpNBh3g1ZP9efjYfDv0FkeleYMm1aHzpoCnwBn/z4zW7zIolXlCTd10U8kqUZDECm+pA3hpTDEsp7yxxHitpbOuXXb/IT3NdSWZD00bnT7Jo4Qw3qqag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yqfYXysOfCEXBS8aWWQJFiW2/lwhAm5vyK15tobuVhM=;
+ b=qqmv+vY7pxet4U82OjR1PWeHzXjhs0ekV7d1saxMU6Of67iswTtHv7C0Kw6+WTYoNNkezjh4vrz+F87eFKLAGUPdLMnllebfGwb6Ft8I2AIDiHvsOCtFk5ENCKU9dUBZ+V6EBvFOZH2kAifjX5orgiKfGe4Qx3Oi1/WA8XJKLSMuodh9cbfQrDNiy898F/u74H+4bdtU4ZDA5wsD/ke/P7Efm3sZu5OSydb9YuB2wr0Lc6JUta3vASl2M2Iyrvh3bEO/y2v0ohLAP1yNlXWJC+pxfbDUVDGzzffpVE1hJhv55B9Q9IVsvSlpDNN8Xb5e/C95op5yUyZnk2raPhsp2A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by SA1PR12MB5657.namprd12.prod.outlook.com (2603:10b6:806:234::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 21:50:31 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 21:50:31 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>,
+ Qi Wu <shijing.wuqi@linux.alibaba.com>, Harry Yoo <harry@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Mel Gorman <mgorman@techsingularity.net>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH 3/4] mm: page_alloc: move change_pageblock_range() up
+Date: Mon, 07 Dec 2026 16:50:29 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <538D4F6C-F31E-4D2E-B85C-091C6E0E4F22@nvidia.com>
+In-Reply-To: <20261207182441.2810512-4-kas@kernel.org>
+References: <20261207182441.2810512-1-kas@kernel.org>
+ <20261207182441.2810512-4-kas@kernel.org>
+Content-Type: text/plain
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR15CA0085.namprd15.prod.outlook.com
+ (2603:10b6:208:1b4::38) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,491 +105,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SA1PR12MB5657:EE_
+X-MS-Office365-Filtering-Correlation-Id: 73b2e807-ce5d-4664-f2bf-08df54ac1d50
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|10067099003|56012099006|261021123027099003|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	qdlpohtYCU/6pLfhAxwjv8cE/Z7tn/gci8qxewSgpw2zL7Qp8HCFZiADb6/+AGbjGfBDUAI/jvp6o49AK5XZHwhiCsNMB7BJQIaNmy8c1M9nqQfzU5wKZXY2qICLqaVsX/+mDQeruRt1vTVUvS8ettm5cNHFWkuwKvkiVRo+vhSCFsebQv3HcuJyTZQUarTKzoA5rD9T3M1JwXPgGpwz3Ib3j1gkFeSk+eJjpYEELaIo6ACsmR1bIKU7HlxGQbKw9kZVHZ6HACWnDl9gpE6nzp9vyv48uvZoL1UZa8jRsIh8QtKGx+auPldOgNGSLAEMAwaiHn5NnTOoHBWDHBXU0sTalNzkQQ3UWtPCNNfhpeVCzliLAa1OGeqaoYrAQRA4MGOW5tOK35xeHs2o7N0OpShAxnA4fvlEaQTe9o9JH8r8FdHLuH3NjGY/VyfNISrfFqmaqFjjtIavGujAq0jvx1RDGPw8wC5TpHenQBftdVxXYYzq/JSzwQ6QUNFhhrbmk3HMyOMZd6q5B3GdzqrGDCXc4aPrY83+JgZ3zykOKD9hzCbqz0HQNqyFRiUOEBXRdYJ+PsMb/9UEs2O1n4CmQ0LIJI/ZE83mBlCVkpZZA6H1mHvUJ6pdTXSymvTI6Z2vQI521UfNnWplWwnglb2wQ4FSxKkaaIwAvWqoeJH1zkk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?1Ekp0NKX8mwrXVhCOQT7E458S6EqYbHp895SAGrtUUG9CDpYGUweSBRXMU3V?=
+ =?us-ascii?Q?6XEHNHH/EiuzYV9UaSRMcupQoKQBAsCo0CsJjObY0gB5OMw9l3jtyN2AMJD/?=
+ =?us-ascii?Q?7Ll6HigyMGo5aMIq/UhJ8/lGpXFZ/8E2J5/qwKlRrl89NQHTl6ksfVTN8vUF?=
+ =?us-ascii?Q?DlaI4pjNyylzJYlUt7oWniIYLpgfE2Uc24IH1ckWoQRrtI8BjMtJ7Mc9e/VM?=
+ =?us-ascii?Q?gFLBKFDzTTNtGp+QZoGp/LGqm1I+WbNhpfpEzqbsM6p7p/bJtIcbDIJk8aTn?=
+ =?us-ascii?Q?lzb8mnPpW5bdSpjVv+ZcX5LS8hqSaVtNYeM1DfiyiN1sozrkyJlWhsk85qwu?=
+ =?us-ascii?Q?Wawt1uMZ5jzSzGoz/G95WALeG1ZDOJ22k/to7yLW/q+XbLM/2dwlFrlh06Yt?=
+ =?us-ascii?Q?fmPaEdLOrMUQMuZj+xSm/mXLzCfPa1z1wy7763FvngFfNXRMozWVLsdMXxv4?=
+ =?us-ascii?Q?EPwBIl5uIK6r+Q2Ew8Beoz2Wl+Db77q7B1DZMKxWJHNAzzsjPJ5CJKey/JGX?=
+ =?us-ascii?Q?gdD+tVmvtbsCcdSmrasIzMZ1i31+2aisWQ9ANJAJSQ/gUhUCtM9pd4/CFOLa?=
+ =?us-ascii?Q?tSLpny44ma2BOag2XaaiJUI/cIHHg8X0wFCMc6/e4Fyb9Uy6mtqJEJQoz6cd?=
+ =?us-ascii?Q?3i9AbUfpz8vi6TTpzk4qyFnJRyTjgkxU+wxDq/2Rnkj8EvUxujeQBRe0b6VB?=
+ =?us-ascii?Q?yD1UsmTZGxo+vDeFbmaPMMjuuHgQtiEokQztXUfPsP7Xrqs9aahjn4VdQaqn?=
+ =?us-ascii?Q?uwqI1kxNh4IULSUAHOmXXs0cIam61wBXKmZ9LjLZHAgFI6EXARPQ3mV5vu2V?=
+ =?us-ascii?Q?RspsF+cltFjSdj/7f4xVbqdDS6y3LW9dc1YQroINJ9iEHXzxRD7BaotombIy?=
+ =?us-ascii?Q?FChOeakgL7uP3QInjK9BtWGtPF/Yg005o2kjpoAWoiTpN8Btn4fgoT4vAvuC?=
+ =?us-ascii?Q?1GHQqc8O1Bcqayo6xzIZW9JhTpyX/IQHL2cmxzsXMhZXShDqHOu9tJuBGDjP?=
+ =?us-ascii?Q?iGR8UrCocC9PnX/WvSnTf/z7Yy5+4Ng/0V0tD1SNsj59jx1JO+WSskhlydjc?=
+ =?us-ascii?Q?ZtENa+qst4aY4naic2UlnVZE2e6fYOwTkkpGBNrEV4AwixkAVStQ2wOdNtQq?=
+ =?us-ascii?Q?AoQdKDwc5v0HG93lh+5pcLIT0OVKGA/lkmlvVNrKRVghSCHjgo3iePbJmEx1?=
+ =?us-ascii?Q?Rw4EAeGYziJdunSnishsq/kvZKYFdRp2a9lUH/EqpvpPsnAE8DDfgrKHbyIB?=
+ =?us-ascii?Q?SXUywtEL2wSzR+x7sM+qpJm3r840sJvsQxLZ5Lwg5YR+Ew53e2Ipav2OwKVU?=
+ =?us-ascii?Q?0fARR/lq5gNg3dtPbTeNInU03VW01fwfMuFnP23556aMabspNHBMHtjYSLaM?=
+ =?us-ascii?Q?OoHhmHCAP81ZffWgSsg/TOcJPwdyfhzMATF9goPtGPnLi5Pw0tGi3Dpwh2c+?=
+ =?us-ascii?Q?ZbMeVqpOtfQMoPu2qshPnufpRmsku7T+CPObvOT9JnCjrZ4QRGlrODnBwEa3?=
+ =?us-ascii?Q?YVIufVTWC0SJDPurJy072f8jU2V1Y6iwUf2KQUMxfB8mW4YV/z5vNkdyy3i0?=
+ =?us-ascii?Q?LTpRCj9GDFRzXKSREZ3lnhOR4WCzeu7HhW0dC2iRRPXgLmOYDt28eR1c+P/c?=
+ =?us-ascii?Q?W0SrOFgvd52OjzU84B2raO2OaMvfkx16OIuvsDrW6/e9vJoHkEcplUHSmqGc?=
+ =?us-ascii?Q?nXe1/ssRzrbUy4fTP6euzbe61mYlOr///uRbNdb1/ALYX+iZMpdln4+/5gmm?=
+ =?us-ascii?Q?rUpvO5pEbg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 73b2e807-ce5d-4664-f2bf-08df54ac1d50
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:50:31.4089
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xlVm+9ud1G5HKzNRpbQtRyPh0SeCZ/ofgM6/ib4U0lQbjxCzzDxcGJZDiD/ACTcH
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB5657
 
-Add support for XDP programs, with the XDP_PASS, XDP_DROP, XDP_ABORTED,
-XDP_TX and XDP_REDIRECT actions, including frames spanning multiple
-buffers.
+On 7 Dec 2026, at 13:24, Kiryl Shutsemau (Meta) wrote:
 
-The XDP program runs on the xdp_buff built by the Rx routine. When an
-XDP program is attached or detached, the interface is reset, so that the
-Rx buffers are reallocated with the headroom needed by XDP and mapped
-bidirectionally.
+> Move change_pageblock_range() next to set_pageblock_migratetype(), above
+> compaction_capture().  No functional change.
+>
+> Preparation for converting a whole block taken by compaction_capture().
+>
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> ---
+>  mm/page_alloc.c | 22 +++++++++++-----------
+>  1 file changed, 11 insertions(+), 11 deletions(-)
+>
 
-As the hardware is always programmed for 2 KB buffers, with jumbo frames
-enabled a frame can span multiple buffers, so XDP programs without frags
-support are only allowed with an MTU up to 1500.
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 
-The device has a single Tx queue, which is shared with the regular
-transmit path: XDP_TX frames are placed on it with the Tx queue lock
-held, and the tail is updated once at the end of the NAPI poll. The
-buffers are already mapped by the page_pool, and are returned to it on
-Tx completion, which is skipped for XDP frames when polling with a zero
-budget, as page_pool APIs can't be used from netpoll.
-
-Signed-off-by: Matteo Croce <technoboy85@gmail.com>
----
- drivers/net/ethernet/intel/e1000e/e1000.h  |   9 +
- drivers/net/ethernet/intel/e1000e/netdev.c | 315 ++++++++++++++++++++-
- 2 files changed, 319 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 41c96edf1a9c..b11b0bb38d5e 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -126,18 +126,26 @@ enum e1000_boards {
- 	board_pch_ptp
- };
- 
-+enum e1000_tx_buf_type {
-+	E1000_TX_BUF_SKB = 0,
-+	E1000_TX_BUF_XDP_TX,
-+};
-+
- /* wrappers around a pointer to a socket buffer,
-  * so a DMA handle can be stored along with the buffer
-  */
- struct e1000_buffer {
- 	dma_addr_t dma;
- 	struct sk_buff *skb;
-+	/* XDP_TX buffer, returned to its page_pool on completion */
-+	netmem_ref netmem;
- 	unsigned long time_stamp;
- 	u16 length;
- 	u16 next_to_watch;
- 	unsigned int segs;
- 	unsigned int bytecount;
- 	u16 mapped_as_page;
-+	u8 type;
- };
- 
- struct e1000_ring {
-@@ -248,6 +256,7 @@ struct e1000_adapter {
- 
- 	/* Rx */
- 	struct e1000_ring *rx_ring ____cacheline_aligned_in_smp;
-+	struct bpf_prog *xdp_prog;
- 
- 	u32 rx_int_delay;
- 	u32 rx_abs_int_delay;
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 155dc8d32348..9926cd84ce21 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -664,6 +664,211 @@ static bool e1000_rx_populate_skb(struct sk_buff *skb,
- 	return true;
- }
- 
-+/**
-+ * e1000_xdp_tx_desc - fill a Tx descriptor for an XDP frame
-+ * @tx_ring: Tx descriptor ring
-+ * @i: index of the descriptor to fill
-+ * @dma: DMA address of the buffer
-+ * @len: length of the buffer
-+ * @last: whether the buffer is the last one of the frame
-+ **/
-+static void e1000_xdp_tx_desc(struct e1000_ring *tx_ring, u32 i,
-+			      dma_addr_t dma, u32 len, bool last)
-+{
-+	struct e1000_tx_desc *tx_desc = E1000_TX_DESC(*tx_ring, i);
-+	u32 txd_lower = E1000_TXD_CMD_IFCS | len;
-+
-+	if (last)
-+		txd_lower |= tx_ring->adapter->txd_cmd;
-+
-+	tx_desc->buffer_addr = cpu_to_le64(dma);
-+	tx_desc->lower.data = cpu_to_le32(txd_lower);
-+	tx_desc->upper.data = 0;
-+}
-+
-+/**
-+ * e1000_xdp_tx_buff - place an XDP_TX frame on the Tx ring
-+ * @tx_ring: Tx descriptor ring
-+ * @xdp: frame to transmit, made of buffers from the Rx page_pool
-+ *
-+ * Must be called with the Tx queue lock held, as the ring is shared with
-+ * the regular transmit path. The buffers are already DMA mapped by the
-+ * page_pool, and are returned to it on Tx completion.
-+ *
-+ * Return: true on success, false if there are not enough free descriptors.
-+ **/
-+static bool e1000_xdp_tx_buff(struct e1000_ring *tx_ring,
-+			      const struct xdp_buff *xdp)
-+{
-+	struct device *dev = &tx_ring->adapter->pdev->dev;
-+	const struct skb_shared_info *sinfo = NULL;
-+	u32 i, first, last, nr_frags = 0, bytes = 0;
-+	struct e1000_buffer *buffer_info;
-+
-+	if (unlikely(xdp_buff_has_frags(xdp))) {
-+		sinfo = xdp_get_shared_info_from_buff(xdp);
-+		nr_frags = sinfo->nr_frags;
-+	}
-+
-+	if (unlikely(e1000_desc_unused(tx_ring) < nr_frags + 1))
-+		return false;
-+
-+	first = tx_ring->next_to_use;
-+	i = first;
-+
-+	for (u32 f = 0; f <= nr_frags; f++) {
-+		netmem_ref netmem;
-+		dma_addr_t dma;
-+		u32 off, len;
-+
-+		if (!f) {
-+			netmem = virt_to_netmem(xdp->data);
-+			off = offset_in_page(xdp->data);
-+			len = xdp->data_end - xdp->data;
-+		} else {
-+			const skb_frag_t *frag = &sinfo->frags[f - 1];
-+
-+			netmem = skb_frag_netmem(frag);
-+			off = skb_frag_off(frag);
-+			len = skb_frag_size(frag);
-+		}
-+
-+		dma = page_pool_get_dma_addr_netmem(netmem) + off;
-+		dma_sync_single_for_device(dev, dma, len, DMA_BIDIRECTIONAL);
-+
-+		buffer_info = &tx_ring->buffer_info[i];
-+		buffer_info->type = E1000_TX_BUF_XDP_TX;
-+		buffer_info->netmem = netmem;
-+		buffer_info->time_stamp = jiffies;
-+		buffer_info->next_to_watch = i;
-+		buffer_info->segs = 0;
-+		buffer_info->bytecount = 0;
-+		bytes += len;
-+
-+		e1000_xdp_tx_desc(tx_ring, i, dma, len, f == nr_frags);
-+
-+		last = i;
-+		if (unlikely(++i == tx_ring->count))
-+			i = 0;
-+	}
-+
-+	/* the frame is completed when its last descriptor is done */
-+	tx_ring->buffer_info[first].next_to_watch = last;
-+	tx_ring->buffer_info[last].segs = 1;
-+	tx_ring->buffer_info[last].bytecount = bytes;
-+
-+	tx_ring->next_to_use = i;
-+
-+	return true;
-+}
-+
-+/**
-+ * e1000_xdp_ring_update_tail - notify the hardware about new XDP frames
-+ * @tx_ring: Tx descriptor ring
-+ *
-+ * Must be called with the Tx queue lock held.
-+ **/
-+static void e1000_xdp_ring_update_tail(struct e1000_ring *tx_ring)
-+{
-+	/* Force memory writes to complete before letting h/w
-+	 * know there are new descriptors to fetch.
-+	 */
-+	wmb();
-+	if (tx_ring->adapter->flags2 & FLAG2_PCIM2PCI_ARBITER_WA)
-+		e1000e_update_tdt_wa(tx_ring, tx_ring->next_to_use);
-+	else
-+		writel(tx_ring->next_to_use, tx_ring->tail);
-+}
-+
-+/**
-+ * e1000_xdp_xmit_back - transmit an XDP_TX frame
-+ * @adapter: board private structure
-+ * @xdp: frame to transmit
-+ *
-+ * Return: true on success, false if the frame must be dropped.
-+ **/
-+static bool e1000_xdp_xmit_back(struct e1000_adapter *adapter,
-+				const struct xdp_buff *xdp)
-+{
-+	struct netdev_queue *nq = netdev_get_tx_queue(adapter->netdev, 0);
-+	bool ret;
-+
-+	/* The Tx ring is shared with the regular transmit path */
-+	__netif_tx_lock(nq, smp_processor_id());
-+	txq_trans_cond_update(nq);
-+	ret = e1000_xdp_tx_buff(adapter->tx_ring, xdp);
-+	__netif_tx_unlock(nq);
-+
-+	return ret;
-+}
-+
-+/**
-+ * e1000_finalize_xdp - complete the XDP actions done in a NAPI poll
-+ * @adapter: board private structure
-+ * @act: mask of the XDP actions done
-+ **/
-+static void e1000_finalize_xdp(struct e1000_adapter *adapter, u32 act)
-+{
-+	if (act & LIBETH_XDP_REDIRECT)
-+		xdp_do_flush();
-+
-+	if (act & LIBETH_XDP_TX) {
-+		struct netdev_queue *nq;
-+
-+		nq = netdev_get_tx_queue(adapter->netdev, 0);
-+		__netif_tx_lock(nq, smp_processor_id());
-+		e1000_xdp_ring_update_tail(adapter->tx_ring);
-+		__netif_tx_unlock(nq);
-+	}
-+}
-+
-+/**
-+ * e1000_run_xdp - run the XDP program on a received frame
-+ * @adapter: board private structure
-+ * @xdp: received frame
-+ * @prog: XDP program to run
-+ *
-+ * Return: LIBETH_XDP_PASS if the frame must be passed up the stack,
-+ * otherwise the frame was consumed and the action done is returned.
-+ **/
-+static u32 e1000_run_xdp(struct e1000_adapter *adapter,
-+			 struct libeth_xdp_buff *xdp, struct bpf_prog *prog)
-+{
-+	struct net_device *netdev = adapter->netdev;
-+	u32 act;
-+
-+	act = bpf_prog_run_xdp(prog, &xdp->base);
-+	switch (act) {
-+	case XDP_PASS:
-+		return LIBETH_XDP_PASS;
-+	case XDP_TX:
-+		if (unlikely(!e1000_xdp_xmit_back(adapter, &xdp->base)))
-+			goto out_failure;
-+
-+		xdp->data = NULL;
-+
-+		return LIBETH_XDP_TX;
-+	case XDP_REDIRECT:
-+		if (unlikely(xdp_do_redirect(netdev, &xdp->base, prog)))
-+			goto out_failure;
-+
-+		xdp->data = NULL;
-+
-+		return LIBETH_XDP_REDIRECT;
-+	default:
-+		bpf_warn_invalid_xdp_action(netdev, prog, act);
-+		fallthrough;
-+	case XDP_ABORTED:
-+out_failure:
-+		trace_xdp_exception(netdev, prog, act);
-+		fallthrough;
-+	case XDP_DROP:
-+		libeth_xdp_return_buff(xdp);
-+
-+		return LIBETH_XDP_DROP;
-+	}
-+}
-+
- /**
-  * e1000_clean_rx_irq - Send received data up the network stack
-  * @rx_ring: Rx descriptor ring
-@@ -678,9 +883,12 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
- 	struct net_device *netdev = adapter->netdev;
- 	struct libeth_rq_napi_stats rs = { };
- 	u32 ntc = rx_ring->next_to_clean;
--	u32 cleaned_count = 0;
-+	u32 cleaned_count = 0, xdp_act = 0;
-+	struct bpf_prog *xdp_prog;
- 	bool strip_fcs;
- 
-+	xdp_prog = READ_ONCE(adapter->xdp_prog);
-+
- 	strip_fcs = !(adapter->flags2 & FLAG2_CRC_STRIPPING) &&
- 		    !(netdev->features & NETIF_F_RXFCS);
- 
-@@ -710,10 +918,23 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
- 
- 		/* errors are only valid for DD + EOP descriptors */
- 		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
-+			u32 act = LIBETH_XDP_PASS;
-+
- 			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
--				     !(netdev->features & NETIF_F_RXALL)))
-+				     !(netdev->features & NETIF_F_RXALL))) {
- 				libeth_xdp_return_buff_slow(xdp);
--			else
-+				act = LIBETH_XDP_DROP;
-+			} else if (xdp_prog) {
-+				len = xdp_get_buff_len(&xdp->base);
-+				act = e1000_run_xdp(adapter, xdp, xdp_prog);
-+				if (act != LIBETH_XDP_PASS) {
-+					rs.packets++;
-+					rs.bytes += len;
-+					xdp_act |= act;
-+				}
-+			}
-+
-+			if (act == LIBETH_XDP_PASS)
- 				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
- 						    &rs, rx_desc, NULL,
- 						    e1000_rx_populate_skb);
-@@ -731,6 +952,9 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
- 	rx_ring->next_to_clean = ntc;
- 	libeth_xdp_save_buff(&rx_ring->xdp, xdp);
- 
-+	if (xdp_act)
-+		e1000_finalize_xdp(adapter, xdp_act);
-+
- 	cleaned_count = e1000_desc_unused(rx_ring);
- 	if (cleaned_count)
- 		e1000_alloc_rx_buffers(rx_ring, cleaned_count);
-@@ -763,6 +987,13 @@ static void e1000_put_txbuf(struct e1000_ring *tx_ring,
- 			dev_consume_skb_any(buffer_info->skb);
- 		buffer_info->skb = NULL;
- 	}
-+	if (buffer_info->type == E1000_TX_BUF_XDP_TX) {
-+		netmem_ref netmem = buffer_info->netmem;
-+
-+		page_pool_put_full_netmem(netmem_get_pp(netmem), netmem, false);
-+		buffer_info->netmem = 0;
-+		buffer_info->type = E1000_TX_BUF_SKB;
-+	}
- 	buffer_info->time_stamp = 0;
- }
- 
-@@ -890,11 +1121,12 @@ static void e1000e_tx_hwtstamp_work(struct work_struct *work)
- /**
-  * e1000_clean_tx_irq - Reclaim resources after transmit completes
-  * @tx_ring: Tx descriptor ring
-+ * @budget: NAPI budget, zero when called from netpoll
-  *
-  * the return value indicates whether actual cleaning was done, there
-  * is no guarantee that everything was cleaned
-  **/
--static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
-+static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring, int budget)
- {
- 	struct e1000_adapter *adapter = tx_ring->adapter;
- 	struct net_device *netdev = adapter->netdev;
-@@ -915,6 +1147,12 @@ static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
- 		bool cleaned = false;
- 
- 		dma_rmb();		/* read buffer_info after eop_desc */
-+
-+		/* XDP frames can't be freed without a NAPI budget */
-+		if (unlikely(!budget &&
-+			     tx_ring->buffer_info[i].type != E1000_TX_BUF_SKB))
-+			break;
-+
- 		for (; !cleaned; count++) {
- 			tx_desc = E1000_TX_DESC(*tx_ring, i);
- 			buffer_info = &tx_ring->buffer_info[i];
-@@ -1000,6 +1238,7 @@ static int e1000_rx_fq_create(struct e1000_ring *rx_ring)
- 		.count		= rx_ring->count,
- 		.type		= LIBETH_FQE_SHORT,
- 		.truesize	= PAGE_SIZE,
-+		.xdp		= !!READ_ONCE(adapter->xdp_prog),
- 		.nid		= NUMA_NO_NODE,
- 	};
- 	u32 len;
-@@ -1986,7 +2225,7 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
- 
- 	adapter = netdev_priv(poll_dev);
- 
--	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
-+	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring, budget);
- 
- 	work_done = e1000_clean_rx_irq(adapter->rx_ring, budget);
- 
-@@ -5310,6 +5549,13 @@ static int e1000_change_mtu(struct net_device *netdev, int new_mtu)
- 		return -EINVAL;
- 	}
- 
-+	/* frames bigger than a buffer can't be handled by every XDP program */
-+	if (new_mtu > ETH_DATA_LEN && adapter->xdp_prog &&
-+	    !adapter->xdp_prog->aux->xdp_has_frags) {
-+		e_err("Jumbo Frames not supported by the XDP program.\n");
-+		return -EINVAL;
-+	}
-+
- 	/* Jumbo frame workaround on 82579 and newer requires CRC be stripped */
- 	if ((adapter->hw.mac.type >= e1000_pch2lan) &&
- 	    !(adapter->flags2 & FLAG2_CRC_STRIPPING) &&
-@@ -6575,6 +6821,60 @@ static int e1000_set_features(struct net_device *netdev,
- 	return 1;
- }
- 
-+/**
-+ * e1000_xdp_setup - attach or detach an XDP program
-+ * @netdev: network interface device structure
-+ * @bpf: XDP program setup structure
-+ *
-+ * Return: 0 on success, negative on failure
-+ **/
-+static int e1000_xdp_setup(struct net_device *netdev, struct netdev_bpf *bpf)
-+{
-+	struct e1000_adapter *adapter = netdev_priv(netdev);
-+	struct bpf_prog *prog = bpf->prog, *old_prog;
-+	bool running = netif_running(netdev);
-+	bool need_reset;
-+
-+	/* with jumbo frames enabled, a frame can span multiple buffers */
-+	if (prog && !prog->aux->xdp_has_frags && netdev->mtu > ETH_DATA_LEN) {
-+		NL_SET_ERR_MSG_MOD(bpf->extack,
-+				   "MTU too large for an XDP program without frags support");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* the Rx buffers need to be reallocated with the XDP headroom */
-+	need_reset = !!prog != !!adapter->xdp_prog;
-+
-+	if (need_reset && running) {
-+		while (test_and_set_bit(__E1000_RESETTING, &adapter->state))
-+			usleep_range(1000, 1100);
-+		pm_runtime_get_sync(netdev->dev.parent);
-+		e1000e_down(adapter, true);
-+	}
-+
-+	old_prog = xchg(&adapter->xdp_prog, prog);
-+	if (old_prog)
-+		bpf_prog_put(old_prog);
-+
-+	if (need_reset && running) {
-+		e1000e_up(adapter);
-+		pm_runtime_put_sync(netdev->dev.parent);
-+		clear_bit(__E1000_RESETTING, &adapter->state);
-+	}
-+
-+	return 0;
-+}
-+
-+static int e1000_xdp(struct net_device *netdev, struct netdev_bpf *xdp)
-+{
-+	switch (xdp->command) {
-+	case XDP_SETUP_PROG:
-+		return e1000_xdp_setup(netdev, xdp);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- static const struct net_device_ops e1000e_netdev_ops = {
- 	.ndo_open		= e1000e_open,
- 	.ndo_stop		= e1000e_close,
-@@ -6593,6 +6893,7 @@ static const struct net_device_ops e1000e_netdev_ops = {
- 	.ndo_poll_controller	= e1000_netpoll,
- #endif
- 	.ndo_set_features	= e1000_set_features,
-+	.ndo_bpf		= e1000_xdp,
- 	.ndo_fix_features	= e1000_fix_features,
- 	.ndo_features_check	= passthru_features_check,
- 	.ndo_hwtstamp_get	= e1000e_hwtstamp_get,
-@@ -6808,6 +7109,10 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	netdev->features |= NETIF_F_HIGHDMA;
- 	netdev->vlan_features |= NETIF_F_HIGHDMA;
- 
-+	xdp_set_features_flag(netdev, NETDEV_XDP_ACT_BASIC |
-+			      NETDEV_XDP_ACT_REDIRECT |
-+			      NETDEV_XDP_ACT_RX_SG);
-+
- 	/* MTU range: 68 - max_hw_frame_size */
- 	netdev->min_mtu = ETH_MIN_MTU;
- 	netdev->max_mtu = adapter->max_hw_frame_size -
--- 
-2.56.1
-
+Best Regards,
+Yan, Zi
