@@ -1,86 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657060;
-	b=YdEInomUlEM7tSqUJRyc4uxYhh6bF77ctjUYU7pBx4X9U0iyEDVIlkJMHSbIVxg2DY4a
-	 8F/YTNbW2ZFNlLOh1UTG/hgpWVadXyeeD61ePu3j80N/gBeq/QX6mvDYAj7KfGq3/Zvdi
-	 KzXWW0MuclwDYUKaqS3VPzZrpd+eQb9PPy895zanE+2Ys5BuMDfn0l3QYBGjvmk/uZFHI
-	 qZU+iRi/R6VvNx//tnbRpDAEPLMHhpf7eBn0VJ6jicBsyYCUJfeoR7wcFgKhnDfuRLpLO
-	 +afNeZa5GyNsy4b4DMt0ZkIjD/QSwothAc8H8XzmKoR2dgQ4Ud/cPhzB0HCCNsjH76A==
+	t=1796657055;
+	b=VWHdKkN+/5QRHx9XstxwqIMM9joaF0FYQiff4Dq/8rhh8JflaqBuzTpqnC+ov2N0QZOs
+	 sLllNVurSGvsNL+6q08Uzuyb4s8+Hs2ZDNDBkM62xUO3J3klgRjxc3dQnj1OregztEmrf
+	 p5WrXzuVoklO47JcfIkluBlZzL8fcgUUf7vuVg8A5TpN//hjnVcbZljSCt35miZjWr3KO
+	 yJgYKI3bBtd0CAN9MZKVkr0ZYjQbEhcli36tFTjZRlTzQO88rUIKX8ZvWzcd22LYNliRB
+	 xA9DQ71Xzqw/uq5hGiLiuKsfr8FMTmOx0E/mPxpASrK3ZwAcINdMcDyx/8kEB1p2CKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=GhUSREPT/WotYapagTBQdaDHXnsfTf39DahKK2nILxU=;
-	b=omo91clffc7WdrYPIRAc0mjC8/nfA7fSqshVecy+QOqtWprsUmMGJa8w3dD+GAft0b8G
-	 jDeyn0ySo0qS8pJIj5fEDH/GKjqrVKuXDvYaBRyn5xBv7EVKAD4n2yCrd26mlsp/wR+aj
-	 R4y3xHfjdXXuxo6wa8ErrIaK8nNn/jOeBfbCxTVmaPh8L1cNmKdThitNIyKylwzEIceF/
-	 2D3cyXPXNOCqsUtgATVD66A3Cx+wSQB9t2lhCcd6goNuLe0nH3ZX2cyW8bhB+IBKerZKv
-	 oZMs8oXxpgd3fWBvc/V8ZEq19cDpS3Zf3wJPgI0wOBGf1lJe9nX3IaErMkckpFyHYFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657055;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=H0LsRXkdpLTHJhryt8F3fUUzVB/p7Tr3W8G6T8GlXN4=;
+	b=wiPLIJyYIt7P95h/0vnLY08U4CRrj3diZ4ofZPVwee8eU9cns4+lhnUuo0m3h8UM2LSV
+	 go+sOrrTkG9hO/UY1sONpOg5ocd2WWbt5lbsPjOvqRRxGoUL0NecGUzeWr4rNFq93JId/
+	 4nFTKqEL3r9Z4ZdeZHiwyN1+XbV488df0brQsUZfe4FZpT0BK9XeRXb/Bpg9KYY69Q3mx
+	 ekipddWNtRVwC63RCu6jqIP7h9FhL1X1Xpt+tCyAH/u1sturWzF5JzDQwPeufzovZ2Rdn
+	 xaTV6vJYK1pSFQsCkTysJ/LyuRrEnToSjT3MHcxEujIv+YcmEg4TQfjz918uDHEqfSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXjBmedn;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=seaslug.moe;
+	spf=pass smtp.mailfrom=rsend.seaslug.moe;
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=myvSnsT6;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=FdcBqISi;
+	arc=none smtp.remote-ip=23.251.234.61
+Received: from e234-61.smtp-out.ap-northeast-1.amazonses.com (e234-61.smtp-out.ap-northeast-1.amazonses.com [23.251.234.61])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C7D606A6AF
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C7D606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4AC606A697;
+	Mon,  7 Dec 2026 15:24:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4AC606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXjBmedn
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-49412eb1474so1932746f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:24:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657057; x=1797261857; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GhUSREPT/WotYapagTBQdaDHXnsfTf39DahKK2nILxU=;
-        b=TXjBmednjbZFn8FYLK5E8cO8TZoag8ryKy5d37az3tVaw2DNq4nKiC5QeQGVXS6z5v
-         +9f5YeAGpHEYmHy1+Sc+GGlP8bXC/vNbU/OdUBQgS2XDC2GArEpj4t0yzxUYg1spV8lj
-         xLqKdFTHUfYaSteMvi5Z/JFOwjBcdU31ULpFwTTV3+3mkznTeXeesxCHetjCY+L3qiNn
-         j673WynhHhaA1CNmjVjlYfk7EW1qds3Llh8JPCQJlGpO7PwETuRQqDFDSYM5veLScRfM
-         N9pnufUHiqUxwKncwIXhiu5JAC7uakQCMHc9dYKem5O8D+b0NFydiJ2KGuJpTF9HGR2k
-         PDWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657057; x=1797261857;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=GhUSREPT/WotYapagTBQdaDHXnsfTf39DahKK2nILxU=;
-        b=TbL+/tQtDsy/gHmr+eY4bxB60vSDLn65+07qnfeIMiqbMAIHwvtCmnBPEGmiJEeNnR
-         2U/TGrokgZTGxD+4KiQ8Civ3/Be3+4Nkx8ygzKDBrGsR9++sqJWmgTEyAtHftYp1WDVP
-         3dwQsSN72c8GKp9N1pZDiVJL97RskcLuH9v/h3ZV1sNkcSJ7xu+5ulyfRi4fxHlGH13H
-         G5sda5wBTPAHvuBBBhsdh1k+vOfaA+38lpZLgk2DSPCMtJ/O41i6ovW/1AOPEFfjFqXM
-         qn0OMbowyK14Xg0LHbqAEnpCaIKY9uJud1VnG8q8Cee0Lsnlc0EqaF3iFk+KEm4kXz8e
-         ODLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfxQqi8YsrSnoc3BxFKx10zYL6kqXVa44Q7A7lRofhE9H5xfJwYIUh061zlrU4C6aulv7HVyqcuPwBPwA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGacOWtpgHYv2zDQHAjCy77smfY+3sWT/eHOxDk7inoxk++lm4A
-	YkMxCXwvFf8OCUGJu00kBm3Zv+yoiuqrsnlaPEJXFO47vl4BiBfXBmyb
-X-Gm-Gg: AZFdTZdwgEtR/rRJH+Z0TXhqrLZ7aIlZMrTFvVTtm6QrAazKWQRyFqdNmtVve4yWJnF
-	OWpRtRrRO3e3sQz0iie+ghdclDxLP805Q5xOPZB9tGB2bM/+z/HbsZ3eDuzNEPunDvW/UVvmhaA
-	gZD7VLS0oVqoWEo7kuJfJ6v80YVqWahQrY3bGoA8w4u5cGQnCgV3A6g/VjTE7hKXlyuIpoFjrtK
-	U4ELtaX8dWJ1InWNWFxQnFb2Qniu8h1JaovXxvBeU/m34HlJt296D1tW2wGHqS1Ny8ZayxAVHBh
-	uSDNE8ByIftVzCMWYKrO4V3A4H7iGzmbhovBQiHoq/QD/kRfjLehRtJA9igYiZF0HeMKHzuHhzy
-	MtJNIaI/nJ2JbTz8Odyt4oZWS/UuozaB1sDQflLukHIvUd/nU06Mpnt4PHV5J7L1zvGfGsLAHKK
-	Dqu54dD8SmNCYp29aWhxaRe7zGPfLO/XrzLgCfeIOS8riEtCvJn2M0/+CFyn/XJLR8ZnS9eLG2z
-	K8M7ROarAxtqXA5t3zJHTa4st2LKtC1p+0W7t2oVXSgcOn5LGx8VcgzVJq9onKoBw7zSFhPjWmC
-	fqfj45nbTFOr4KV0Axtq5X5WcP6Bs/5NR/NtK3Gu64Skyn8y9LHD2/1aJQA=
-X-Received: by 2002:a05:6000:184f:b0:48d:f470:6b3e with SMTP id ffacd0b85a97d-4d1e8dbd2efmr20836234f8f.13.1796657056438;
-        Mon, 07 Dec 2026 07:24:16 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm19329205f8f.1.2026.12.07.07.24.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:24:15 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Mon, 07 Dec 2026 16:24:06 +0100
-Subject: [PATCH] mtd: spinand: don't refer to the STATUS_READY bit
+	dkim=pass (1024-bit key) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=myvSnsT6;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=FdcBqISi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=seaslug.moe; t=1796657051;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=OceTjqqQWJRHCROU+ztOhKnyjcPWSh8+vjdrmdWXbWE=;
+	b=myvSnsT6ObWsv0RfGibEI3z4kxAm3OCvtKEaoSRtdOOnCVFzj4/oIxyUDHMVC91r
+	6cX7StnTLbtkeeHjvY2+/YMfcxLhx1+7p8KfrpNLmCf6Z4SVFmwZxblNGehVY/WWzmz
+	m2I00R6hb1le1djUmbPn3lgHmAA3/Lb+zM3r1PMs=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796657051;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=OceTjqqQWJRHCROU+ztOhKnyjcPWSh8+vjdrmdWXbWE=;
+	b=FdcBqISipR+Dya/umUUd4UQ3+m/wUWfJY3yMB2/fzu0DIeBSjOrn4bISjoRL2IVQ
+	0vItWMvHBWXFmjoFnJ7hAHOTwbKEQyGPnDgVxTZSeL9T18rKEOVIx13sgQHpyzSBhL4
+	x8nKeG88XqjN1a73XDgVdPaeU3fK0/xyYR27rnTY=
+In-Reply-To: <cover.1796657039.7a3321e242b0@seaslug.moe>
+References: <cover.1796657039.7a3321e242b0@seaslug.moe>
+From: Jiekai He <i@seaslug.moe>
+To: srini@kernel.org, broonie@kernel.org
+Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 2/2] ASoC: qcom: q6adm: mark endpoint_id_2 unused in device
+ open
+Message-ID: <010601a2511af6c1-ed6dfdd4-4036-4826-9074-91d424316612-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 7 Dec 2026 15:24:11 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,60 +70,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-spinand-drop-status_ready-v1-1-e607ec3a3e0c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MwQqDMAyA4VeRnA2kPTjxVWRIaLOZSy2JE4f47
- is7fof/v8DFVBym7gKTQ1230hD6DtLK5S2ouRkixSFEeqBXLVwyZtsq+s77xxcTzl9MJDSwjJR
- igNZXk5ee//f8vO8ffQicSWsAAAA=
-X-Change-ID: 20261207-spinand-drop-status_ready-c0e06ae80c21
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.07-23.251.234.61
 
-The spinand_wait() function checks whether the STATUS_BUSY bit is set in
-the status register, however an internal comment and the kerneldoc of the
-function refers to the STATUS_READY bit, which is not defined anywhere.
+ADM_CMD_DEVICE_OPEN_V5 describes up to two AFE endpoints. A legacy
+device session uses only endpoint_id_1; the second endpoint is unused
+and has to be marked as such. The ADM interface defines a dedicated
+value for this, ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE (0xFFFF),
+documented as "endpoint_id_2 is to be ignored" [1]. Zero is not a valid
+endpoint id.
 
-Update both the doc and the comment to reference to the STATUS_BUSY bit.
+q6adm_device_open() allocates the request with kzalloc() and =
+never
+assigns endpoint_id_2, so the field is sent as 0. The DSP tolerates =
+it
+for some configurations, but rejects the device open for high-rate
+codec-DMA COPPs with "DSP returned error[1]" / "DSP returned error[2]",
+leaving 96 kHz and 192 kHz playback failing after the AFE port itself
+has been configured successfully.
 
-No functional changes.
+Set endpoint_id_2 to this value.
 
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+[1] https://github.com/LineageOS/android_kernel_samsung_sm8250/blob/lineage=
+-24.0/techpack/audio/include/dsp/apr_audio-v2.h
+
+Fixes: =
+7b20b2be51e1a9c250535e1a4df42e1cd20c7ecf ("ASoC: qdsp6: q6adm: Add q6adm =
+driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiekai He <i@seaslug.=
+moe>
 ---
- drivers/mtd/nand/spi/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/qcom/qdsp6/q6adm.c | 2 ++
+ 1 file changed, 2 =
+insertions(+)
 
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index df199457fc41b..8f656805bceb8 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -672,7 +672,7 @@ static int spinand_erase_op(struct spinand_device *spinand,
-  * @s: the pointer to variable to store the value of REG_STATUS
-  *
-  * This function polls a status register (REG_STATUS) and returns when
-- * the STATUS_READY bit is 0 or when the timeout has expired.
-+ * the STATUS_BUSY bit is 0 or when the timeout has expired.
-  *
-  * Return: 0 on success, a negative error code otherwise.
-  */
-@@ -696,7 +696,7 @@ int spinand_wait(struct spinand_device *spinand, unsigned long initial_delay_us,
- 		goto out;
- 
- 	/*
--	 * Extra read, just in case the STATUS_READY bit has changed
-+	 * Extra read, just in case the STATUS_BUSY bit has changed
- 	 * since our last check
- 	 */
- 	ret = spinand_read_status(spinand, &status);
-
----
-base-commit: dab547f4666f6649360053a95104b8c4480f46a8
-change-id: 20261207-spinand-drop-status_ready-c0e06ae80c21
-
-Best regards,
--- 
-Gabor Juhos <j4g8y7@gmail.com>
-
+diff --git a/sound/soc/qcom/qdsp6/q6adm.c =
+b/sound/soc/qcom/qdsp6/q6adm.c
+--- a/sound/soc/qcom/qdsp6/q6adm.c
++++ b/sound/soc/qcom/qdsp6/q6adm.c
+@@ -29,6 +29,7 @@
+ #define TIMEOUT_MS 1000
+ #define RESET_COPP_ID 99
+ #define INVALID_COPP_ID=
+ 0xFF
++#define ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE	0xFFFF
+ /* Definition for a legacy device session. */
+ #define =
+ADM_LEGACY_DEVICE_SESSION	0
+ #define ADM_MATRIX_ID_AUDIO_RX		0
+@@ -348,7 +349,8 @@
+ 	pkt->hdr.opcode =3D ADM_CMD_DEVICE_OPEN_V5;
+ 	open->flags =3D ADM_LEGACY_DEVICE_SESSION;
+ 	open->mode_of_operation =3D =
+path;
+ 	open->endpoint_id_1 =3D afe_port;
++	open->endpoint_id_2 =3D =
+ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE;
+ 	open->topology_id =3D topology;
+ 	open->dev_num_channel =3D channel_mode & 0x00FF;
+ 	open->bit_width =3D =
+bit_width;
+--=20
+2.43.0
