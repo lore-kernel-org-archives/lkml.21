@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796630085;
-	b=pZ2gvcNpuoiUPR1Gst4+lb0jGC48QE66SBJPq3tk2xNeWSIvn0INYKHl54Da9jVRk+Ux
-	 dKCL4HGAAz3yJzCVBQJxoXLod/1cLQyJrIqHR4C5gcyDF6oh4NzUse8LySrTaI+puXWt3
-	 DqPW7HAhFm5SwByv6TsdpqGPtSxtG8928IJjgjYfLWe7/FAgLkE8IvMEcmQ982Sq0Zt7K
-	 GWXSBHXIppk1Q/lMwSZv+CSBxUgAjhu4AuciiBAYwFKKMro5cmntAl/VOC+iMYC7/PBYK
-	 wip3/KGRMcW9PIU29pfWJeDdfw7Mpj6dQARgdiDBedo0VEjQ+Y5YZJvGz1LOFu/RV2A==
+	t=1796630084;
+	b=Z2DZC84deuM8RJrKy6ngpezxCLqLuieB0xXljuE9eTrthVT4Mmy4zmaGcWf48/G8MJaE
+	 Q5o3lSIWKgh6shRP9kP88JB85HF7knGtxM6BK+y7KPi8Y0yOvAzFerz1+w3Td4o3hgZdq
+	 mwwJ6Z9ZDpbKUlfwZB8K7vWEqFdWzY46gf2y1VqgZsbWBsbnaj+Qy1Lk9sfw9nkPC2Mc5
+	 byIJdBIrEqe9Gu/CC842I/CW1tIyBWruWNAAvbL6XFc5J8kYeZRSrcbCyeTrtjPa4Ekra
+	 /bkDL7YRjgOBlmVibZHwuUnvPUw5bRXQx78fNPFelU7lxl+rFCj1fUc/gFMgRbKgUXg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630085;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YovYtpIplOfj0EN8WdV2DzrNcKlTe294T852RePS3j0=;
-	b=SdGLs1g5pgjis1JDPPEz5Ul9K4LzqLW2B2x3i2P2OgRyvYG9v8dNmvH1hEFHcPtHUdCz
-	 T7TmJFpmKfnLlwZSORJ4jleGTYgyG00TnGPG9lhOFksOCmgH1DtmZrKPfd8tYzV0EtxLH
-	 ZznzeEX5Uz6I5TQIiyDuXbR4fq7Wp6ANhx5pc60T1hTumgUgjU1b9ehX3Sn9YdiCaG7hm
-	 DhU1P8a/LSOz4xwvSJVvZCSGrSFc8Y9xURLfdYWqh1Vy9feqEVgVH0VrI4HaUGza8jGo+
-	 NEgNa1QN0yYLnRoRYbrCDet+wAISHlT1fvz5FekXFKfSYgc9lC+rWjYmic9tr783Veg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630084;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=vSwdb5r+QDyFeaKxDVX/+efTSxeqrTTYy0s1n80nP70=;
+	b=VXw874Zb2sjFldQ+0cBhtxOfTdvfdUdI1jeCQMUHRxZXKEPT4WuIUdlI3bKCnn1vDYsn
+	 AHmxViCS9MCrk7on2iVIwkn+SmBHNcCa3Y3IatGao5Mq+k8ZDz8nngn5Bt8AwO/e65fSv
+	 MjKtMrViy/5M2bQok+oK7vRcc53zINhhX5IBmQf4AhbsI4KozwptplGr1zuqh0ODEfOGF
+	 LOcYOR8Zm79hlWHU5fDnzb/j23pPivA1+SaYWVml0N+4IJzpoI66rS33fibW8vXWOZQDO
+	 RaSPYI6coryvAcJ+7k7/ifQQyych9VQNlFAAEdQppEH7NHom/xKBCS1R+9LNQbDnlIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krmdqsSQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKWFoSDa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE09606A33A;
-	Mon,  7 Dec 2026 07:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568D6606A31D;
+	Mon,  7 Dec 2026 07:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krmdqsSQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKWFoSDa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796630085;
-	b=Ef7EYscQbppeaT+zOMTnwNmvEpTg1y9slk4NBFccM8T/C686pCbvisg/mJ+PdUoOGb/d
-	 YqNxf/rFKLJq3n3dSdtofLaVEbHN3uSv+juhS9/BimO0AhO8aEFvNsgUdwckyPAT4sMYz
-	 P1OaJrwknokp0AaUQ7e4VJGfRK+9cNPNF/mK2F60Jj8cncfSg1CkTMHf+Dgtq8pdYEkKL
-	 SCug97JpHLC+HqgVkZlMiE2nZdb+y+3Y4pKT5Yq756znCtrW/0a7MdLieIWGdHntYZcWF
-	 ft40ntM/aov4YI1l1erjPSSJa/avrqH4grpPl2HiOKLevX65vx7iqC/DvkVv5VUTzZg==
+	t=1796630084;
+	b=audJeHmIcSRTEfc1HMhVCmdoCgfFM4nYfsoOvWUv1OeY+zupaoFOn4qvyrX7Jymq9ZLU
+	 7czgHRZoAbd2Mcq25r1Ujsk1tYI0b748rkML1nPSHX4EAboCyl4BmtLPt9SnfFstscABQ
+	 bui7u9UOJNMQsaG9woKBVTmXlppdkkbK96AW3+aEcVDxyoEBXCrVQkDvWctOP8EH39cNx
+	 /ZagT77hmWlpd2Z+CKtxxB1XzWWzhjAunRy+T2620vl3oFjsvOKLMNRQQG9etOqMzJXB4
+	 4aNHZWQmJTDSbTAsXGmOMnVbaNlb78Lui6T0Itr6ZQRvWnc18SBfZhJis0F1FGyoMOg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796630085;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YovYtpIplOfj0EN8WdV2DzrNcKlTe294T852RePS3j0=;
-	b=LRqz+kJSpPKdRmdkVnWPhxXHyO1dH1jXn8+98altmzOH3SMSrrmksLBf5EMQeIE7x0gB
-	 5opexbbBouzI3QHZmqeymYwPKnUnR6GKWSiMixD1diEIfJdhepbMKzxAv+r+ZUeIVvpFy
-	 gFjA7JYaTGKVrmq54p1GxLUnUeN8QchjcL89+GhLjRQ0dU8Vv8uJgImO0HIZ3E21DhoVj
-	 /Vl511npIpE3hYnImU6/jakQtjlehtg1KTRoY3O/jvWsBNVNqSFLe+QKSVAdLdP/2jfHd
-	 z+16WJ3uyh28kb7e1nfeVu7PrC8iBVRCOas9bSQAOG2EqoGPt0S5QXo3nHTrh64chcg==
+	c=relaxed/relaxed; t=1796630084;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vSwdb5r+QDyFeaKxDVX/+efTSxeqrTTYy0s1n80nP70=;
+	b=wvEBZifa51ZRWnXWVxvTnoapdEl3UTuVul0UEDXo+tIpzCntyzX8q71M1t2jQXOfI59G
+	 DWXEZshIBVQGf803XDQfNEYUErTjn+Z2AcVsYMs+4gVyhDBdY5FSWNurkvzkFgaqXLB5+
+	 hJ4SS+tooxvmRvUilA/ecieedTZYOH/MjQD9XKxh9Pobk4t8GtemR8EI4BzUIQr7nyTbr
+	 rD7ZxGPoEYk2r+2Wbq/g4fxTbMjKtgy6I7IwkVg+xUxRebTLgzCzqoEtZc07d7HBc9GBZ
+	 oyLaDfaXEaxUwlD6VwhT42RfWENH/1kwLQ6ZqcqTZh0EKR31WqTJF+6BU2tk0b7nK5g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F04971F00A11;
+	by smtp.kernel.org (Postfix) with ESMTPS id 88FBD1F00936;
 	Mon,  7 Dec 2026 07:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796630085;
-	bh=YovYtpIplOfj0EN8WdV2DzrNcKlTe294T852RePS3j0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=krmdqsSQjJVLnnXlJPTOLvqxDmlvHZKZ+QKCwfEWTIis+sMaA7DrFzGXMaaN988NU
-	 s1ZE4AekOmL2BPDUp+9Dq0/f6pnqm3j5q1s7g6h3K1VLqmI0FgvtTKvMo29bALnzdW
-	 KyedeJAG6g0pMyo6aBbhNAC0ueTxhSqNzJGhbJXkpJf7kdJ8umudLLVZrLn6fOG/NH
-	 RH34fBLYvo7c2MhtaCEwNpEIWrAUYRoBU1gKUkZ3fAd3AO5PNqiAjLr3myxsSnhxsE
-	 +HVEoaJe4tchsr+WLons7SZua5kR8qJBAwO1Ov6LGhkd8OYe02SulNyMw84I0SlxOb
-	 PDX8Ko2YQrPrw==
+	s=k20260515; t=1796630084;
+	bh=vSwdb5r+QDyFeaKxDVX/+efTSxeqrTTYy0s1n80nP70=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UKWFoSDaFHHLcWulRrEYw965beZAUgv3zQ/wzqLPsBe/uKdG7nCfdW4Vhr3iVXQlQ
+	 n/TRJCI5pevht5oKwRpd/TFTjzVkrsO2LVhA7YJ+cpIQbbDEvaTZkML5v9zdyTAcpW
+	 nVuh8pHwL5xR2X5VtU1tbhGXyyDuyt2jO+NJ+WxeWD+CU4+mLxtsabMMI0aowgOLur
+	 +KsPXLC8Ivq8jH6oZL3LP9ONGN5CkE1Z9qoMHyWVhybbDHUnODOoOolsKcojlLzV+V
+	 I1QcJp/i8Ug7omdAGkBDwebcJpwngo+O0Lw71dIJXi1xLmTOe6Obw5dWIFnpIi4dll
+	 pIAbqqOSkP+QQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7C6FA50BA0;
-	Mon,  7 Dec 2026 07:54:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DE34650B64;
+	Mon,  7 Dec 2026 07:54:42 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 10:54:43 +0300
-Subject: [PATCH net-next v7 3/3] MAINTAINERS: Add Cortina CS7542 MDIO
- controller entry
+Subject: [PATCH net-next v7 0/3] Add Cortina Systems CS7542 MDIO controller
+ support
+Date: Mon, 07 Dec 2026 10:54:40 +0300
+Message-Id: <20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-cs7542-mdio-v7-3-6c0301b27eaf@gmail.com>
-References: <20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com>
-In-Reply-To: <20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33PwU7EIBAG4FfZcBYDwwCtJ9/DeCgw7GJsa0pt1
+ mz67tJ6sFmix8nM98/MjWWaEmX2dLqxiZaU0ziUwj6cmL90w5l4CqVmIMBICYo75D5bjcD7kEZ
+ OHpGsttQAsoI+Jorpuge+sIFmPtB1Zq8/nfzp3sjPW942e0l5Hqevffcid/HXmkVywQ2YIDpBy
+ mF4Pvdden/0Y7+HL/A/h8KVQKOpUbLR6p6rIzcVVxvXVrWdiApA33M8cltxLLycbaMXHm2ouP7
+ lILDiunDfutZp6aJuqt/NkeuKm8IBGlISYpTojnxd12+ZSOWCAwIAAA==
+X-Change-ID: 20261123-b4-cs7542-mdio-ec44e757e824
 To: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
@@ -97,50 +102,113 @@ To: "David S. Miller" <davem@davemloft.net>,
 Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796630080; l=887;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796630080; l=4883;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=nLwQJP/UhelgqN64URv+w+zJr/kjQGWkSCaIM/mIwhg=;
- b=E/tIkve5Ch5/I90I6nwaYwJ2PqsxLmavgoZIeHqk01n1FVClfwSyHwD+t8JTaS5y5y8f8x8nR
- Ipi7lgY4YyDD8mXpGrxYb91aMHQApUpfeClVOZg7/4DSlM0XFE1eKD7
+ bh=UARhLP80h8G4lxpJP1UJMu6xHXvS3lquOVmIzWuSTKY=;
+ b=ANNTQqzDtdJsCFcnUn8l2ZoeGkv+FYcJPXEvapwiJp6X2veMXevg8oK0O3LBjWFgB7TkaD+Df
+ eMzHziFbaqUAWj/Rhv7kyD6z2xA3i94/jnZZqIXwSF1fm/6KoYDxzAR
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Add the CS7542 Clause 22 MDIO controller with bounded, sleepable polling.
+The driver is independent of the pending platform series and COMPILE_TEST.
+It retains the firmware MDC prescaler while enabling software-initiated
+transactions.
 
-List the binding and driver under the author maintaining the Almond+
-platform support, together with the appropriate subsystem mailing list.
+Since v4, the driver acquires and enables the APB input required by the binding
+before the first register access. The managed clock remains enabled until
+the managed MDIO bus is unregistered. Clock lookup or enable failures,
+including probe deferral, return before touching registers. No clock-rate
+or MDC-divisor programming is added.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+The APB source was established previously on Almond+ by changing APB from
+150 to 100 MHz while AXI stayed at 150 MHz and comparing MDIO transaction
+timing. The binding describes that source. This version excludes the generic
+clock-frequency property because the driver retains the firmware divisor.
+The exact prescaler encoding remains unestablished.
+
+Validation for v4:
+- The actual probe passes 10 allocation, map, clock, registration and
+  cleanup-order cases with GCC/Clang ASan/UBSan. The pre-fix probe reproduces
+  an MMIO access without an enabled clock under the same helpers.
+- Native ARM driver=y object and exact Linux 6.18 driver=m module compile
+  with W=1 and KCFLAGS=-Werror; existing configurations are unchanged.
+- A read-only consumer probe on the running Almond+ obtained and enabled
+  cs7542-apb at 150 MHz. MDIO CFG stayed 00200001; all references were dropped,
+  the same OpenWrt boot continued and its watchdog/settings were preserved.
+  This exercises the consumer/provider path, not a full live bus reprobe.
+
+Earlier v2/v3 full independent builds, binding checks and RAM PHY read/write
+results remain recorded. The transaction logic and firmware prescaler are
+unchanged here; the old hardware matrix was not repeated.
+
+Changes in v7:
+- Clarify how the binding treats firmware-set MDC and the absence of preamble suppression.
+- Simplify the driver commit message to describe the final behavior.
+- Drop report trailers from new code as requested by Andrew Lunn.
+- The driver source is unchanged.
+- Link to v6: https://patch.msgid.link/20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com
+
+Changes in v6:
+- Give the scheduler a 6 to 20 us delay window between MDIO polls.
+  Keep the initial register read and the 10 ms timeout.
+- Verify immediate completion, normal completion and timeout using the
+  Linux polling macros. Build the ARM driver built-in and for OpenWrt
+  as a module.
+- Link to the report: https://lore.kernel.org/all/sashiko-outbox-251027@kernel.org/
+- Reject clock-frequency in the binding while keeping firmware-set MDC.
+  Validate the Almond+ DTB and reject one with clock-frequency added.
+- Link to the binding review: https://lore.kernel.org/all/179644615714.3146.7992850630581806957@kernel.org/
+- Link to v5: https://patch.msgid.link/20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d@gmail.com
+
+Changes in v5:
+- Rebase onto current net-next after the HiSilicon FEMAC MDIO driver
+  was removed (Willem de Bruijn).
+- Pick up Rob Herring's Reviewed-by on the unchanged binding.
+- Link to v4: https://patch.msgid.link/20261127-b4-cs7542-mdio-v4-0-0e37fc0c47d5@gmail.com
+
+Changes in v4:
+- Enable the required APB input before accessing MDIO registers and keep it
+  enabled through bus teardown.
+- Clarify MANUAL transaction selection and preservation of the firmware
+  MDC prescaler.
+- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-mdio-v3-0-35739a0f3225@gmail.com/
+
+Changes in v3:
+- Use sleepable polling in the MDIO bus callbacks.
+- Describe the experimentally established APB input and allow the inherited
+  optional clock-frequency property.
+- Remove the unused private mii_bus pointer.
+- Link to v2: https://lore.kernel.org/all/20261123-b4-cs7542-mdio-v2-0-30465e831853@gmail.com/
+
+Changes in v2:
+- Drop pending-frame state after Andrew Lunn's review.
+- Sort Kconfig/Makefile entries and retain Andrew's Reviewed-by on the
+  MAINTAINERS patch only.
+- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-mdio-v1-0-626d0a0e3b4d@gmail.com/
+
 ---
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 MDIO controller
+      net: mdio: Add Cortina CS7542 bus controller
+      MAINTAINERS: Add Cortina CS7542 MDIO controller entry
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..ec5053dc52d3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6933,6 +6933,13 @@ S:	Maintained
- F:	Documentation/hwmon/corsair-psu.rst
- F:	drivers/hwmon/corsair-psu.c
- 
-+CORTINA SYSTEMS CS7542 MDIO CONTROLLER
-+M:	Fil Dunsky <filipp.dunsky@gmail.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-+F:	drivers/net/mdio/mdio-cs75xx.c
-+
- COUNTER SUBSYSTEM
- M:	William Breathitt Gray <wbg@kernel.org>
- L:	linux-iio@vger.kernel.org
+ .../bindings/net/cortina,cs7542-mdio.yaml          |  55 +++++++++
+ MAINTAINERS                                        |   7 ++
+ drivers/net/mdio/Kconfig                           |  12 ++
+ drivers/net/mdio/Makefile                          |   1 +
+ drivers/net/mdio/mdio-cs75xx.c                     | 128 +++++++++++++++++++++
+ 5 files changed, 203 insertions(+)
+---
+base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
+change-id: 20261123-b4-cs7542-mdio-ec44e757e824
 
--- 
-2.53.0
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
