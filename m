@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796659850;
-	b=cIBDROyBrZReGBeH2l9Hxs0kPzjsH2zyqhnrNWN2AcAybd3Wc+F7RcPubp4x4xvylaqG
-	 FO90n/vKcgP1boN76kamzl8k75bglyEM3jXTlRnBMQHIjWN+jF07U5zq03rh61hVTsM0m
-	 hb8KAsEJD1MqgfIpkCG4qTX7iRyoOTeBNeKdJsxfmkF88FqsBfa8FFCi/X4/FRL5Jje/j
-	 ZXRsGs6npb+tZ+ENJr0DwOMO9FZ6DvT1J7n5Zgu5AmiaKhhjUZEKnvB/t0TSKW2iKZWqw
-	 lLOwMRiI29fINsdX0mHgTuHqpLU15BebGsTaLvx22ODfqsUjpxYKLT65K+S01iiKwOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659850;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=udSnv82VJklW/ystwauK7QvJ9Y8dvFLIisDn/uvXi7k=;
-	b=ZVQ/3mOag0xJuEnvaFcTUFRIuLF4KIdVI369r3sAv4uysnb5LxXDl5JfHzvq4SM3nsRD
-	 NotxrZdjh2x0WisavMM4fS/SZcAPbTdXaAMXYN14G871B0Em1y9zQAibiJTs+0VaqF1rX
-	 +tl1WHsjxBN2pFiLZ6QL0dBzXqaVzSPyCF/oOa6+gBrd0nsUofsaKKi7vux7nqy2pixQU
-	 ZkTrjFyDZFCPlmiheMnwv6Yd4CIq2k8dYi92hhFFIFyuocfvP03oCD8kXioIeNssYf502
-	 3oho3vIdFkTUV0PVmP0ZSzTQVlBMqFevJgOW3JUa50WMHho1sexWvUleDPPjRAzUzvw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MTFKvA/E";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D3F60A263C;
-	Mon,  7 Dec 2026 16:10:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTFKvA/E
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796659850;
-	b=Ef2SuWxnMkzkJDS8pM8a8yah5x/HxhauWn8X37C/d1Ik+gxoWo/bjmhpgXJNHnNuG4SS
-	 JE0aY9NBpmqDWQy5z7tV/QRieO7kO7BnuOyiKimugbv0ROA+68vrQoaCBLOhvQDCz+Hu2
-	 capLe8gA0Dg9dhlzxgUKge94hih3SqbpHbNPGljdBWl2vvZsMAgGarYpIxK8XdbLZhL2X
-	 U2lV4UQnFARPRw4dnk2NGHY+PHUpxhLafQk9mHkYpHDH/V2p28ARV9sa5syy+J4YiNmri
-	 i0n2ZBgaYsxMy8f06NlOqgWbILsar/tnutXlOdKmxhfP1EzpEN0BcjzdY8vSPdFHgSQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796659850;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=udSnv82VJklW/ystwauK7QvJ9Y8dvFLIisDn/uvXi7k=;
-	b=NVbbwrwJHjHX9Bd0scH2P5xePDssXPGYT+GsU/0WTg87kzqHwLpuxt7zyk6rj0vueK5/
-	 80k+tvht1rxfzFUDn3k0qKeSl44PEX/27toju3WZjxiTnHbYCRCYcBkLrZqldvNObWWQc
-	 HOr6/O8+mxpyEug/mCA7T3/ivYNGbbJyIz1lLSi/SFVUhbXbK/XmEFgqsvkzSljGFUQg8
-	 VS3MU6AAOL43m6Cf3XAPY8usyaDLF2oWkYEdz5VPMajxDyxDItQl8qi+hoGGpsvIl87Cw
-	 sj+mwJ8rcHu+Q3OtXy30zcWaqyuww0ROXnBye2vtZMoTaVbFktk3X0kq+OyJq/zbWvg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796659883;
+	b=IdUY5O25BULvmia5oN2Bo3NcCvXFPGC9Dnihn3sB2RNQfi5GnHyCPxaCkz6UdoGfV3rG
+	 q0ffP6kG20XzHkcvDU6GUnrMJQKMN0V8olo3TqcqRc+JxqvkDBFPYRNcB4GYZKQ6aZ0me
+	 9i1wOkiT54Jbkv/c6cRPe1YDTmvgysKuo3mhdpo6M1v8qx6u2qIs5eNbIgJWiGAnRhTWt
+	 wBIsnrmmiGdO92zzyR6z3t2/TOICulHr5eorCe6AcVdK/axsiVKHTp3dr0c05Oj4se6ij
+	 UAtJxWcUtD+0Wf3YfLzJOXy0tq3ZviKYy3mC5CpD+mJIXCzpTNz9OnP2zNLLBuBi4EA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659883;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=gcHL+l2H8hxwkWn03T70aZnF3M8XCNMuL6ZqOK1HiZs=;
+	b=HugU5Fkn8qbHRb2z1TS6GlUKgJKmwCPQ8nYb/ICSQGhtsJd3XfU0NSX4XzOOVK4EyQcu
+	 poeIJQGlMTNSZgBO5fSh8nmIHFhNJRkMWnRfGX54HNoKYO/ldYQZibSR6plT7TxkuZxJj
+	 vuBD91yUU/1mjblgxFjm8IB09KTK/9k4P3fYpr+BWLOSXsCCQ52J5Gx3tbdN49TuAZEDi
+	 RSJyVp38s+2lYMsEraN4c4N5ujGh78Asg7ofbyO93QTTcvwG92AymQcNeGP9Kzm6U+ZqW
+	 8c4/ZZnNIcnbTU2Ubw7vL4iPvJ+VSnA4Sk0GP3tS3xqiH11DrEjJUUqhSSgn94nYFHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xs94WJlR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gTX9B9IN;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC3F01F00ACE;
-	Mon,  7 Dec 2026 16:10:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659849;
-	bh=udSnv82VJklW/ystwauK7QvJ9Y8dvFLIisDn/uvXi7k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MTFKvA/E0OyS2MscwvSu7FB7yIeTMX9HTA9DWtn99fBABk0epOkYvEgprZnBeb1M6
-	 kXHn1M5PiicBPMODdEd1YXQtLM8JuLv294vg5/yhVwx+VbE0DeTx+rBnpiOxOuF+5k
-	 amj44/pQIR5+z3jkQGnVkTq4wPzylntl2iZfvyql4B4r5SlIxJV438llUKBZrG38Dw
-	 aCi3wnZ5qDy7XYhZLNaVMAdKK8/HCguougQfr2CdK0FbWdXK7CwtOqG3ql7H5iJXuN
-	 SdyBlsJNq1v20OcNZM1D9xW5dNd/3BvxnELgjEJdh0vb2ILbi0BqVHItyx4TIDZ9eY
-	 VhBHNv63JAAOQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F20E150E30;
-	Mon,  7 Dec 2026 16:10:36 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Tue, 08 Dec 2026 00:09:56 +0800
-Subject: [PATCH v2 17/17] MAINTAINERS: match all Allwinner family numbers
- in the sunXi entry
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C111606A31D;
+	Mon,  7 Dec 2026 16:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C111606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xs94WJlR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gTX9B9IN
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796659880;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gcHL+l2H8hxwkWn03T70aZnF3M8XCNMuL6ZqOK1HiZs=;
+	b=xs94WJlRlY2JUDpiGkfDv94d+w2WPdU9GTKMc+obXOWsecmQk5Hzw8iwdYHn0Mu5jTEnB9
+	FvwpjY85cpn3dFmbV8/bu77on+WEJMtS0rNB4i2wLOazzl0KSQAJtUWW0p3+WwW5XAVCJ8
+	qrBvIj+ubTTg/3nufCIPalvKh/yofWqr5ZFgZ0wzaHWHS1UK6aen5dZj3BHGYfbkFN6B5a
+	ijxoRHPjVdly/Lzfi+O6GHCVy6NdEzqOpy4IQpmhdnnK+hwVN3vcnL8CcPfkaRbxfAeH3J
+	cYd2COCEUIYhrjAwJkJoIoMLLQ0y+SPu3VP0OJ4XL13mwyJZNZjLlz+qwBlf/A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796659880;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gcHL+l2H8hxwkWn03T70aZnF3M8XCNMuL6ZqOK1HiZs=;
+	b=gTX9B9ING8GtZ/ACFrSV2GfRc/3MTEH3ECIUg+26yXewpUUuLgtYr9DE2a/sveOrgzTjyf
+	Pt/hLY6T6fFY2oCg==
+Subject: [PATCH 00/40] hrtimer, timekeeping: clock_nanosleep() and hrtimer
+ support for auxiliary clocks
+Date: Mon, 07 Dec 2026 17:10:01 +0100
+Message-Id: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,71 +70,147 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-v861-v2-17-5f227d05c20a@iscas.ac.cn>
-References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
-In-Reply-To: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Inochi Amaoto <inochiama@outlook.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Han Gao <gaohan@iscas.ac.cn>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Maxime Ripard <mripard@kernel.org>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Paul Walmsley <paul.walmsley@sifive.com>, 
- Palmer Dabbelt <palmer@sifive.com>, Conor Dooley <conor@kernel.org>, 
- devicetree@vger.kernel.org, linux-csky@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-rtc@vger.kernel.org, 
- Icenowy Zheng <uwu@icenowy.me>, Han Gao <rabenda.cn@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659831; l=678;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=aAG6LBm3lVJ02TlYwc9zFM2Az57K7r8gFqdRe23qR00=;
- b=J7McMu8/6eD/ESyl1/DXjyi/PTlvFBhj2Waihs+0ih6gTRzEmPKMZysfVvNN4+Jyv41I54u+i
- Qfb/Ax+u8qoBMpYZmAHzjsLiKScQqzQYi/LT/NjGUsp1iEWcgiIAz61
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWN3Y6DIBBGX4VwXURQxPgqm14ATu2kCizgxqTpu
+ y/Wi0m+Mz9n3jRDQsh0Im+a4A8zBl9B3Ah1T+MXYDhXprKVqtWyZ2Y/3Brci3njQ14BImuF7sZ
+ Zq643A62HMcEDj6/0535xgt+9usvVpNZkYCUBTORZSswT5wuW5gXJw9qEtPC4W57dxlf0+8Gvw
+ bnDC8azmppJwQ1S5i4kOP9+rS5sG5aJmN7I0UA7KC2U0nqcByVdZ8HOtsZRCamkAEHvn88/hyu
+ aqwYBAAA=
+X-Change-ID: 20250724-auxclock-nanosleep-01738d7534a6
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+ Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+ Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@kernel.org>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
+ Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=6076;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=Ig7Cb3vafhH5NTr7Rtz5prAVYqpViiHFekHZdvmttcE=;
+ b=z5SJKGYl+7Hi/naYmJlys9qp6JSYWzLDrHwM7mhun6i9SCeJ/vXjGA4t2bc+E5kwocNWMl8EQ
+ LXw+9VTuNrXCLFKTOOHUl7ZFqW0vvnlIx5TkgKoz9a8lzBS2Li0+LQp
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-From: Han Gao <gaohan@iscas.ac.cn>
+To use auxiliary clocks in application control loops they need to be
+supported by clock_nanosleep(). clock_nanosleep() in turn is backed by
+hrtimers.  Implement CLOCK_AUX support in the hrtimers subsystem and use
+it to implement clock_nanosleep().
 
-The sunXi entry only matches sunxi, sun4i to sun9i, sun20i and sun50i.
-It does not cover the A523 (sun55i), A733 (sun60i) and V861 (sun252i)
-files. Match any two or three digit family number instead.
+Parts of the series:
 
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Patch 1:
+  A somewhat unrelated optimization.
+
+Patches 2 - 13:
+  hrtimers operate a snapshot of all clocks, see ktime_get_update_offsets_now().
+  This snapshot is read out under the core timekeeper's sequence lock.
+  To allow a consistent readout of both the system clocks and auxiliary clocks,
+  the snapshot is not maintained in the core timekeeper anymore but in a
+  dedicated structure.
+
+Patches 14 - 24:
+  hrtimers are designed around the assumption that all covered clocks run with
+  the same rate and only differ in an absolute offset. This is specificially not
+  true for auxiliary clocks as these are intended to run at different rates.
+  A conversion framework between auxiliary clock and monotonic timestamps is
+  added. It uses reprocal divisions to avoid real divisions in the fast path.
+
+Patches 25 - 27:
+  Auxiliary clocks can be disabled. Timers for a disabled auxiliary clock
+  expire instantly, either when queing them against a disabled clock are when
+  a previously enabled clock is disabled.
+  This requires changes to the core hrtimer subsystem.
+
+Patches 28 - 34:
+  Auxiliary clock hrtimers.
+
+Patches 35 - 36:
+  clock_nanosleep(CLOCK_AUX).
+
+Patches 37 - 39:
+  Selftests.
+
+Patch 40:
+  A performance optimization.
+
+Based on tip/timers/core.
+
 ---
- MAINTAINERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thomas Weißschuh (Schneider Electric) (40):
+      hrtimer: Push down the negative expiration normalization in hrtimer_reprogram()
+      timekeeping: Introduce an alias for the core timekeeper lock
+      timekeeping: Use the core timekeeper lock for auxiliary clock timekeepers
+      timekeeping: Move the timerkeeper lock out of per-timekeeper data
+      timekeeping: Use per-timekeeper lockdep classes for their sequence locks
+      hrtimer: Introduce a helper to convert from clockbase to monotonic expiration
+      hrtimer: Switch hrtimer_clock_base::offset to a pointer
+      timekeeping: Introduce a struct for clock offsets
+      hrtimer: Move the clock base offset storage to hrtimer_cpu_base
+      timekeeping: Maintain clock offsets for hrtimers in a static structure
+      timekeeping: Move the clock_was_set sequence into tk_clock_offsets
+      hrtimer: Use the clock_was_set sequence counter in tk_offsets
+      timekeeping: Remove the sequence counter argument from ktime_get_update_offsets_now()
+      timekeeping: Add facilities to convert between monotonic and auxiliary clock timestamps
+      timekeeping: Add a test for auxiliary to monotonic clock conversions
+      timekeeping: Prepare for additional sequence counters in tk_clock_offsets
+      timekeeping: Maintain conversion parameters between auxiliary and the system monotonic clock
+      timekeeping: Deduplicate the frequency adjustment checks
+      timekeeping: Update the auxiliary to monotonic clock conversion parameters on frequency change
+      tracing/timer: Split clock ID decoding into a new header
+      tracing/timekeeping: Decode auxiliary clock IDs
+      tracing/timekeeping: Add tracepoint scaffolding
+      tracing/timekeeping: Add a tracepoint for the deviation of auxiliary clocks
+      tracing/timekeeping: Add a tracepoint for auxiliary clock conversion updates
+      hrtimer: Split up __hrtimer_run_queues()
+      hrtimer: Add a local clock base variable to hrtimer_check_user_timer()
+      hrtimer: Add timer abortion
+      hrtimer: Only notify timerfd subsystem for relevant clock changes
+      hrtimer: Move invalid clock id handling out of the switch statement
+      hrtimer: Actually read clock when checking for future timer expiration
+      hrtimer: Add support for auxiliary clocks
+      timekeeping: Use scoped_guard() in auxiliary clock management functions
+      timekeeping: Notify hrtimers about changes affecting auxiliary clocks
+      timer_list: Add auxiliary clock support
+      hrtimer: Return ENODEV on timer abort during hrtimer_nanosleep()
+      timekeeping: auxclock: Implement clock_nanosleep()
+      selftests: timers: nanosleep: Test auxiliary clocks
+      selftests: timers: nsleep-lat: Test auxiliary clocks
+      selftests: timers: Add selftests for auxiliary clocks
+      timekeeping: Copy only valid auxiliary clock conversion parameters
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..bb2f34af0e65 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2605,7 +2605,7 @@ F:	drivers/pinctrl/sunxi/
- F:	drivers/soc/sunxi/
- N:	allwinner
- N:	sun[x456789]i
--N:	sun[25]0i
-+N:	sun[0-9]{2,3}i
- 
- ARM/ALPHASCALE ARCHITECTURE
- M:	Krzysztof Kozlowski <krzk@kernel.org>
+ MAINTAINERS                                 |   3 +
+ include/linux/hrtimer.h                     |  14 +
+ include/linux/hrtimer_bases.h               |  44 ++-
+ include/linux/hrtimer_types.h               |   2 +
+ include/linux/timekeeper_internal.h         |   4 +-
+ include/linux/timekeeping_types.h           |  66 ++++
+ include/trace/events/timekeeping.h          |  58 +++
+ include/trace/events/timer.h                |   8 +-
+ include/trace/misc/timekeeping.h            |  35 ++
+ kernel/time/.kunitconfig                    |   1 +
+ kernel/time/Makefile                        |   4 +-
+ kernel/time/aux_clock_test.c                | 191 ++++++++++
+ kernel/time/hrtimer.c                       | 304 +++++++++++----
+ kernel/time/tick-internal.h                 |  32 ++
+ kernel/time/timekeeping.c                   | 567 ++++++++++++++++++++++------
+ kernel/time/timekeeping.h                   |  23 +-
+ kernel/time/timer_list.c                    |  30 +-
+ scripts/gdb/linux/timerlist.py              |   2 +-
+ tools/testing/selftests/timers/.gitignore   |   1 +
+ tools/testing/selftests/timers/Makefile     |   2 +-
+ tools/testing/selftests/timers/auxclock.c   | 204 ++++++++++
+ tools/testing/selftests/timers/nanosleep.c  |  13 +-
+ tools/testing/selftests/timers/nsleep-lat.c |   8 +
+ 23 files changed, 1413 insertions(+), 203 deletions(-)
+---
+base-commit: a4a28ae0657155778d652c3bebdbd658512521e1
+change-id: 20250724-auxclock-nanosleep-01738d7534a6
 
--- 
-2.55.0
-
+Best regards,
+--  
+Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 
