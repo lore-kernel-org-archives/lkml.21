@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612047;
-	b=dZdx4x1XtUr/eqBqchSrHRuqfj14G2aaIZCl7anqXiYXPcl/LIZC9Aq2asJSmAfp1rvC
-	 0wMJHwGQCFgxlkdwKUeNb6WI7/ut/Tdcllcgbf2KU53f05sSjpcKVfJ7g2yrpI8b8VHqK
-	 OnsU6WANPMJQAO+lC/gMRZPBuXwlAhCTmRGKBnAtI8TKKvdhRxJCkshpx9s5MwRRb6bg2
-	 tDqg4ebrn66jSaLvEsrlwniu06DdVbEBlV8+l/NS49ULYHX0wuiSagQs+OXOtaSUcU68o
-	 sgG9zz/uZJ8kafg4MtafWibwOZacrPG+KP2qVIGr7wkQrIScljkKjyrw+H0aVf20okA==
+	t=1796612085;
+	b=HiO6+/BRQD08Mys1DMDuiAzNG/zzkpqvW7svNLUisoHL79RvVeGcYfRSrWhXCmgTWxhM
+	 Xl80sF2YpPv6OEF3oFZ3bfm4TJxHb6bp7k4FB4ZEiiIBNlftheLurQXaD/8Q3iO/Cwdsp
+	 Z+qRGJpXitYd69Td8lN9hXBcrYv7SyaZXCubIXPC69PZxfOtRVVsNvRQObeH5McBRvPJH
+	 2e9OFwCH0U/usufuRn4Ae5r8ZNEVWmFMhY9qGtypZyNiHcypw2k/LeYb5W+VJSjZLwHgD
+	 Ui/HDp3eNQE4v/phtiiNuzEoyLQ9rffDCqvNeYPSsNHZZ3O/n3tNfyeROjnMEFIBb8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612047;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=21fdaDU83/3vSEvor5Tf6JRqfe2yUk+JF7aYoR30K4Q=;
-	b=HFjWoqElU0pUMP2n3Z0dQ7z82FOOiEoG6HD7/YMqUgd8qkziSy3s+5CnA1W6AVZq6QIx
-	 Y0S6VGmBR4Ywjs9RZV/vdaOUl8xC76KCt80s2OzjeHU9ceysjzbHDSzK0PSms4zBrxDkL
-	 sdK5VdPKzf53ijxeMUyfHh19iOgx0N/Z5aBk0rN5zzF9YO0N+GiXbPwvnwx9LhRSZ86mt
-	 Ta8P4SyYAjdKTP8BC6b/3HlfIpJSGK3xkc+0uHFGp+2XjTGx3ClWrIrCOccGUZvYIRWLN
-	 LKyM6tE5mjV5m7wucyEV3S1rhtNFZ6XtE5r298c8DEriX3oj9vJzPN36lshu0K2brdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612085;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=p2F+RfDNPhWftTfLhBG7OD70QcT1Fk45I1VWPQOhOls=;
+	b=tMtn3Kw584ePjroCkCy+H6XsHt+X5CmGIcDqRrEESKzm5k4sMGTX2i2+E+t9qdQi6udC
+	 pE7Xmh4Eb1UuQ/JGo4OyIdlcK2c7JgfrHp4gCkkAvohPBcN10FTjzy5MsC3gTs5ntGP/O
+	 StsSz9lun8+G7n1zCr28CfRsuzTtFkdG1pCxAyhIVlbxTTNpGOkhjX7/+V9uSqYdsaoTn
+	 9paiHoQ+2HjnXa1EPBQ2xbzcR+OLRKNVnxPgR55t0Kz14RIjrtZeLFl1nw3GIEEWI9gFl
+	 eQD/wGz2wDkDQUcL6flj1UiSsdB2RcwGNe9etELk57evuuRu50GlJZDSk1wlnlxvKGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UaSoQ4aj;
-	arc=none smtp.remote-ip=91.218.175.6
-Received: from mta0.migadu.com (out-6.mta0.migadu.com [91.218.175.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=mucse.com;
+	spf=pass smtp.mailfrom=mucse.com;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBB3606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 02:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CBB3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UaSoQ4aj
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sWjb7EkkdO16ROCsNJOKyQwP6IcscKkG5qRWs/K7598=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796612044; v=1; x=1797216844;
- b=UaSoQ4aj7vb6D+ffY233RAIWOwCKQvag51ZBu9PuRh8O+/pQI6uL7f6FK9hET9SGyjp6zTIU
- u+zQg+2dF4eC/3nrCx3FX4KPLuTBmku5UhydgCcbXCg9ZyCBrHwOpC+o8BbSmUxJYNWzx/ho4mO
- 5336Dkt7A4D9dNOCen0UuWTE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 145f92f92f3ed35c;
-	Mon, 07 Dec 2026 02:54:04 +0000
-X-Mizu-Trace-ID: 145f92f92f3ed35c
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 10:54:01 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Uladzislau Rezki <urezki@gmail.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Message-ID: <axYfyZUwZaZFgukJ@fedora>
-References: <20261201173727.90526-1-urezki@gmail.com>
- <aw-CGePR8R5CkNA9@fedora>
- <axVwNK7amCufumCq@milan>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BB5606A321;
+	Mon,  7 Dec 2026 02:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BB5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mucse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mucse.com
+X-QQ-mid: zesmtpsz7t1796611900tb63a73ae
+X-QQ-Originating-IP: hX3kiINadzGKL2x+OXQNap92dFybA7WyXlKNMG00pIQ=
+Received: from nic-Precision-5820-Tower.tail7b ( [203.174.112.180])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 07 Dec 2026 10:51:37 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 14158350703850203364
+EX-QQ-RecipientCnt: 11
+From: Dong Yibo <dong100@mucse.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	vadim.fedorenko@linux.dev,
+	u.kleine-koenig@baylibre.com
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dong100@mucse.com,
+	yaojun@mucse.com
+Subject: [PATCH net-next v4 4/5] net: rnpgbe: Allow changing the primary MAC address
+Date: Mon,  7 Dec 2026 10:51:36 +0800
+Message-ID: <56FA35CAAD891B4E+20261207025136.2204780-1-dong100@mucse.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <25EA837B857E65F1+20261207024924.2204574-1-dong100@mucse.com>
+References: <25EA837B857E65F1+20261207024924.2204574-1-dong100@mucse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,76 +67,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axVwNK7amCufumCq@milan>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:mucse.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: OIE+G1CPd2p3voKJaKNyQQ5ytec4TwvboHcbAQ6sXAlyHp/O4XdHgZEH
+	viHLeacFBiwNnIcGMjuP+7eNmAq4UbwLqL9SWSQ0lJtUJ+8fcM4HsOrKjnWY22TEnPCBIwV
+	Zx6bOGIJ7vszWiTgdCEppclccC/RyWQ7xWzas6B32y6GxR3WedYMsEsmxrcHdWDEN0r9CbN
+	f6zJFaB2hPDTYHfxXPKTIAP5OFsIZyKP2sXu5X2V4RaUw33ucbiNckCexe7FpHRqL2hnh30
+	nVJmrrGKxha+6j2wZFrB6bk47FINLRBy7jU8PyiXciilTjraRkL+7ZIleAdqDEzXl6BdG0f
+	k28SXN2LhqaE5DpwFBARh/Ee5abGsaKVX1h4RdHofD/jxjwbsj9Siw9FDl6X51AKOdz1x8X
+	C5urOvY5gS2yl1PqL8BbUjykwG8q55ye0ikrOdCg7NJD9iBCHFWYYeO65BFhlLYsk5l/r+f
+	KAZou3VqBEWYsADN4dwVLmSIxS2Ge7lVAcEBF9ejBYu9v1/i4OkyPkemUwRgrVGgs/mR1Au
+	V5pVMpGwgs0dicyRUy9nTmuO1ACrc1q6FKJV3Ig7eDm3nkwvDqTMG6WGTlj+CPg4pftY4On
+	UleQj0ZOVT+lq8yoW0cGWhRA7ZsTSD8DBNSTnYn6yVHD7JHm2ZM9qQpGHrR//mh5pmFRO59
+	17jkwsKWqQ6yqbM6+2O6PFje0z8k+c9nKQZL5tDzAkfWeQHdi7rW7PVFEWNHlaErIHLUPAr
+	MsvOGWEvoX9Mbs4Ba5c7E35tN+wv3opFpG5KFDLfo04GtJf2PWaACxVqhMtxdvMHHxg7MuU
+	C3NYBDEfEwi+BBQOWAwdiXG7quf9pq7j1kB8rZaFICkORqxDf3tlwJFvMkh3TY0hl2k8ZWz
+	5yfT5UKnCcSL28tIu1CxTcG0DM5+iu1qKZ9a3mT3sspCwc9QqwdyEpRLFb0mvPCWeLoWxT7
+	kX5uNZ22GpS60vgw20c2v11PFQ3CrLLcmM++yYqByBxfKYVpQd5/xfuJZsaQ5IoAlSAyimQ
+	gYeQQLJKvy7Tc/oP+dFvGkMH2IX8j3ant+Et2nCsf+lmr+VYQCmK7KsVB5ODCLNOFCYlV9c
+	pf3S5QTl4PioAuiAdQDPA22mjTEz8kxag==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
-On 12/06/26 at 03:24pm, Uladzislau Rezki wrote:
-> On Wed, Dec 02, 2026 at 10:31:47AM +0800, Baoquan He wrote:
-> > On 12/01/26 at 06:37pm, Uladzislau Rezki (Sony) wrote:
-> > > vmalloc() is not allowed to be invoked from the NMI,
-> > > hard-irq and softirq contexts because doing so may
-> > > deadlock on internal locks.
-> > > 
-> > > Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
-> > > on BH disabled context") replaced the deprecated in_interrupt()
-> > > macro with explicit in_nmi() and in_hardirq() checks, but
-> > > unintentionally dropped the softirq context check.
-> > > 
-> > > Example:
-> > > 
-> > > <snip>
-> > > vzalloc() in a task
-> > >  spin_lock(&vn->busy.lock)
-> > >   <------ Hard irq
-> > >    irq_exit()
-> > >     process softirq on the same CPU
-> > >      vmalloc()
-> > >       spin_lock(&vn->busy.lock)
-> > >        spins forever
-> > > <snip>
-> > > 
-> > > Restore the original context restriction including BH-disabled
-> > > task context.
-> > > 
-> > > Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
-> > > invalid callers are reported without triggering a BUG.
-> > > 
-> > > Cc: David Hildenbrand (Arm) <david@kernel.org>
-> > > Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
-> > > Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-> > > ---
-> > >  mm/vmalloc.c | 7 ++++++-
-> > >  1 file changed, 6 insertions(+), 1 deletion(-)
-> > > 
-> > > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> > > index a4c22c569b1d..fe5bdb4fde52 100644
-> > > --- a/mm/vmalloc.c
-> > > +++ b/mm/vmalloc.c
-> > > @@ -3258,7 +3258,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
-> > >  	struct vm_struct *area;
-> > >  	unsigned long requested_size = size;
-> > >  
-> > > -	BUG_ON(in_nmi() || in_hardirq());
-> > > +	/*
-> > > +	 * Reject interrupt contexts, including BH-disabled task context.
-> > > +	 */
-> > > +	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
-> > > +		return NULL;
-> > 
-> > 
-> > Do we need bail out for irqs_disabled() case? I saw kvmalloc() made
-> > this:
-> > commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard IRQs disabled")
-> > 
-> We can't just bail out if irq_disabled() because we will break the
-> Linux boot. There is a vmalloc() call during the boot where IRQs are
-> disabled.
+Add ndo_set_mac_address support to change the primary MAC address
+while the interface is up or down. Validate the new address with the
+standard Ethernet helpers, then update the primary receive address
+filter and the netdev address.
 
-Ah, I didn't realize that part. Anyway, the gap is tiny.
+Also validate the Ethernet address before opening the interface using
+eth_validate_addr.
 
-> 
-> This patch restores the original behaviour with one exception it does
-> not stop the kernel.
+Signed-off-by: Dong Yibo <dong100@mucse.com>
+---
+ drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h    |  1 +
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_chip.c   | 23 +++++++++++++++++++
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_main.c   |  4 +++-
+ 3 files changed, 27 insertions(+), 1 deletion(-)
 
-Yeah, it makes sense to me. Thanks.
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
+index 83267d475257..8574377e3a22 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
+@@ -269,6 +269,7 @@ int rnpgbe_init_hw(struct mucse_hw *hw, int board_type);
+ int rnpgbe_set_rx_mode(struct net_device *netdev,
+ 		       struct netdev_hw_addr_list *uc,
+ 		       struct netdev_hw_addr_list *mc);
++int rnpgbe_set_mac_address(struct net_device *netdev, void *addr);
+ void rnpgbe_set_link(struct mucse_hw *hw, bool linkup);
+ 
+ extern const struct ethtool_ops rnpgbe_ethtool_ops;
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c
+index 3a2f62f0630d..f25cca98878e 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c
+@@ -238,6 +238,29 @@ static void rnpgbe_clear_rar(struct mucse_hw *hw, u32 index)
+ 	mucse_hw_wr32(hw, RNPGBE_RX_RAR_LOW(index), 0);
+ }
+ 
++/**
++ * rnpgbe_set_mac_address - Change the interface's primary MAC address
++ * @netdev: network interface
++ * @addr: socket address containing the new MAC address
++ *
++ * Return: 0 on success, negative errno for an invalid address
++ */
++int rnpgbe_set_mac_address(struct net_device *netdev, void *addr)
++{
++	struct mucse *mucse = netdev_priv(netdev);
++	struct sockaddr *sa = addr;
++	int err;
++
++	err = eth_prepare_mac_addr_change(netdev, addr);
++	if (err)
++		return err;
++
++	rnpgbe_set_rar(&mucse->hw, 0, sa->sa_data);
++	eth_commit_mac_addr_change(netdev, addr);
++
++	return 0;
++}
++
+ int rnpgbe_set_rx_mode(struct net_device *netdev,
+ 		       struct netdev_hw_addr_list *uc,
+ 		       struct netdev_hw_addr_list *mc)
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
+index 31871b244882..09d499dc10ee 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
+@@ -160,6 +160,8 @@ static const struct net_device_ops rnpgbe_netdev_ops = {
+ 	.ndo_stop		 = rnpgbe_close,
+ 	.ndo_start_xmit		 = rnpgbe_xmit_frame,
+ 	.ndo_set_rx_mode_async = rnpgbe_set_rx_mode,
++	.ndo_set_mac_address	 = rnpgbe_set_mac_address,
++	.ndo_validate_addr	 = eth_validate_addr,
+ 	.ndo_get_stats64	 = rnpgbe_get_stats64,
+ };
+ 
+@@ -253,7 +255,7 @@ static int rnpgbe_add_adapter(struct pci_dev *pdev,
+ 
+ 	netdev->netdev_ops = &rnpgbe_netdev_ops;
+ 	netdev->ethtool_ops = &rnpgbe_ethtool_ops;
+-	netdev->priv_flags |= IFF_UNICAST_FLT;
++	netdev->priv_flags |= IFF_UNICAST_FLT | IFF_LIVE_ADDR_CHANGE;
+ 	rnpgbe_sw_init(mucse);
+ 	err = rnpgbe_reset_hw(hw);
+ 	if (err) {
+-- 
+2.50.1
+
