@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796637335;
-	b=i15iD5L6HUc8hCIJUg6fYcxPV3O64YAnGyoEuYU2AOfW06oK4quPH4eydgiivJlIbfdl
-	 yB3ALIqOIbd5iHG+S1d0Xg2PF5P43tYlYXzB23NMG6YCwgTxDlK6WCoYXSlkqMagPCrle
-	 cHgMIS6QbDkvctF8zdan7Y727AjDjDRA1m97ljfZiwJvTHRdzemJG4s/ar4IP/1c1zUCm
-	 keccdvctCjS/TaPjCY/btHUbc4gE7BXlGRXz79eMjzmIXjcj0rahKXZ4FB8w2DMiYEuAl
-	 jEqZuZUf4qzOC040bxJ0uQg3Pb+bqGlmIcTVXgVZYFq0heNGdLYz8HXvZIED/MJV1wQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637335;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SnnHE4MwcbwDN9q4yfsXORW9ojAi7V0sJXE4fCdVPQU=;
-	b=TczgwAxl+hVpUK1Aq07N2OxjZb0iMczG4UlKBX7WoKZVPlvkdXbTqsLl64OCMSjb+2rY
-	 fPLfDbPlbzq+fU+33VjkB/PeXad6HDj9DLCIywtP9DEQcS0wkWM+J4xzfcdc88ZO6ylpC
-	 2tb3a1dQhpasms2rYD7peHG+AER+Kq5IhkkeqlMfOhWnt1Y9DPyY+vh1sc+lXLlHJ0/n7
-	 tt9Q16bmGnACg7mM0WOXrM7X6gBCO3voV7OOEnmwCmB+Dz1/9i0aj96WeaRxvtKzC+gA4
-	 E/jWcghd1yswnvZYPhaoaPxI1+BqzgvM/hBXMJaNeBLM17FA5JY6h3bZRa71A6jdPkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxYCyLic;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1610F606A324;
-	Mon,  7 Dec 2026 09:55:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxYCyLic
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796637334;
-	b=GmkKQkecX+EaakY1428Te4aIB8aSNABtMAOpc/ao4uVFtPAlsfRjdxHiXyzLeYxm2/7r
-	 Jh6hxBo0ptqzZAGzdgLdYpQjhWSIFX9kVLx5r1o7jzms2s/tVhkcfmiwAsBOUKwqZXChs
-	 hdv5i7M1rgfO/zKiK9I6Zxs8zi39eRoq3OjfbGXW7zSxb0cA7qTzzNrDbsy/ixS0KFisc
-	 hbLq8GUjTj1heBNNIC+B2tQdcQi+VT6w9w2e/rHzHmwYLmEnihPzs3/HTJoH3zUTSDa9b
-	 hi1GXrnw4vMvoBAL28j2Jn8Khm8pB5PGOT06VdW4JkKby+9cOLTTHuu9dE7JhnUj6Fw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796637334;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SnnHE4MwcbwDN9q4yfsXORW9ojAi7V0sJXE4fCdVPQU=;
-	b=RR0h2vvaxZB6JJ8id8ciQLJtG+kpe2nJCNQ46/NITUNlTGUwwQcMUl98A3ojrCwNI6Fj
-	 uP7SUKNVPywd6rC88ZXx0J4jZhcEtWJcAQNiLhw9cnNrN7K28n8VFLaV4asB3XEm8+Iek
-	 3z69bycPFN5xVYbpElK60yep1LKmvTzkRq3hU+kyaRVdYkCEslBCPqhLzoxqPW0gs5OHJ
-	 AFxnlnC6dIdnUeRTEd3C2aLF4cdkiBPXV8/MInJV+5u8npRZ1Wlx1/N/7wnY7e7MaNDC2
-	 bySAjrxTnWoKTM+w6JPYFqPv+r94M3sXB/0aPUa3tzHSSKd4W+HGu9qa7ybVdRuCIkQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796637389;
+	b=ECplzlhhc1zhG8zMO9TS6ipprOIJllmADPmgleb3aM24BChy2Q0qi01i9NtfUtk0jEOs
+	 CHjqNlKk3PtGbez7useuQ7oOQ1OkZ2cubf/mxo8K81EUBH2sNGkvFwzGUkA7IRn9zp0rT
+	 aZ33dZnvg3ASAXtk3JJ4qIDOZqxEFYWPj9spHwePTbIE8+8Z8JsgCQcVzFqmeDS4+dSvH
+	 ZU/g6ZyaDwVHSJ8Bh8vvSlBkxUV06vIvdzVoF5mMvZz429ezkR29vAD+UtZITcni5R3Oi
+	 J7i9QLqLJhMeFe+2em4rMgWxtdAvspR9l7aTbKtilkg+fUiUYymvTfdIwctMRjzywmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6caIUrXGmBd0S+qqxxX2oGXHRmpkSCRQH4F31I/WiNE=;
+	b=Y+FVLk0faeEtV5TFjlxZrhFKETS7AdCH+QrXq8Y71yxBCkGqILpXqPTmUE4j2CUZOk0c
+	 dCnMNkvfTpsVHYepEmjrGJlCZTAFw/p0ZlGBp5+Q7ywz8BR3MF+kzCP0+LItttWzS13Ud
+	 GIfJb93oJYGU4csYRykfDM2FO/HBSN23Tu3vFAzkwKWfcN0PO39IJWcAH4D5q8O8IsL60
+	 Y6+NTK1+tzJVW/2ycKdbUuUL/CGnga0dTJmciE6zyX3IkLREyzKHU4EfR5MK7yHUt76zh
+	 KATnQbECqZInqf8PQS2w1nic9PbJkorDVtnc1J1NPt8cWHlx3ARJurYabab0t3pqUUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbOEnnMd;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E2681F00A07;
-	Mon,  7 Dec 2026 09:55:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637334;
-	bh=SnnHE4MwcbwDN9q4yfsXORW9ojAi7V0sJXE4fCdVPQU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hxYCyLic0ahck2Mu9xy2FmyiWkwO1n0vzcK50tKPs7q/0nEHOiozDlAzqV4cXht+R
-	 Tdr6u3skzC6TlPycFB4JZyevQ/9Vj8NzYEd4t9LysryOPDaiW2WkucJ2nRRhzLKr6n
-	 nq/QaORZMfgbgdV2MqrauEyrdmxnjvGr/LmCyVD90xZhTC+Nh23ijxHh5+Qez8VlDs
-	 gUu6M75NlRf7IbGBMfJ19zrjJsFDNbomsAM4mhJrXg4Yn+E2lB2y3Iz1IM31buuGFJ
-	 stAo4dM5eGFcjdnrCJnUR8mBSpkqiK2pMwJ/GPShzsBP2Qq3dUoQFn3qAxCB8gDKRb
-	 KuwEtF+ZRf1pA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E05FC50C31;
-	Mon,  7 Dec 2026 09:55:33 +0000 (UTC)
-From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Date: Mon, 07 Dec 2026 09:55:29 +0000
-Subject: [PATCH v2 1/3] mmc: cqhci: Log error IRQ details and card R1
- status on recovery
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FF6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbOEnnMd
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so321103b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:56:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796637388; x=1797242188; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6caIUrXGmBd0S+qqxxX2oGXHRmpkSCRQH4F31I/WiNE=;
+        b=JbOEnnMdETQFqkyNRRUHGjKTDKfe2IErWyxi+k2usOHNowgUMYXorj9WvyiwCmeAF7
+         WIWFUJjx6R2ATcx7fmctyDHuQnonXRxCZZdvurvNgvqwk9bb+c4vO6ID7oKqNwWgkfbw
+         JVIl4acX6rk10MgGVkrAiZPVZK/ccG1SrpEpJeH/Ww9ttuVk88fT+3UmCPlS3l5xD6SX
+         8MQ3RHTjP805DTUvTAWD0LXQHkvyxySI2/kOAt+CPgsDXssYpmH/GhPwBykLtcImwTG8
+         Zn15CIlfXfcsc4g9uIIGx2xzUwmB9lKPfweyGhN0NTvEYdnFWbkfJPN5W1v4ENB37Mfi
+         lsaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796637388; x=1797242188;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6caIUrXGmBd0S+qqxxX2oGXHRmpkSCRQH4F31I/WiNE=;
+        b=SU327ruyqGZqMPJQiqjv410o3BE0YBF3Ba26UaEh1+6Q+phW2qOVRANIIuvkluhmQj
+         /tENKKdCJ4NU7HF69qZceFCAJlR6YGH7W6Tep2xsKQD5BVQuDcb7TzAaoEQDa9zgIr9V
+         ti7Hajs/NzPFfGNmTlSwYM9QHtqowMN+SidobLtoSHIaUER3dh7ChVIYvy92Pdf9zudK
+         Qvl4LBXrzJ3ys8vPgkHUXNSEJ+cwu7JI4gYfz7wTte93PODf9uXWpCQfzynb22w9msoT
+         vqTkNqLlRqTI4xoOZQbd+lKA7X0zFr0fI563YmqGtjxi3BeR5Bxfva64hh38Iz8bHQJQ
+         /A6w==
+X-Forwarded-Encrypted: i=1; AL+hErEExGsqoWD8W2FzxnlV3fNUcZVgAQQhVqbI1DxPbqKdPZ006nfSi4sB7PO4Nb3X26+9moLDTSzQZOiMZ5E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JVTrJpW5BRsj+zIiC9wy1GyprpAPZTNARDUlOPrgw2sj/UUGA
+	mUrKZ/v/xQ4dghv37FMvEXMHvQp7XbtZSewaSlafyV/jC/Vbpe6tNZmKwMCiLQ==
+X-Gm-Gg: AZFdTZcBFSBqeFvX25+2skHYRt784VYwHReENphGFva3GQlHVZEP7NbPzLGr85ezupL
+	SnDXWdPC7WeF/d39cVsKXrn7hFWGEc08TgRrDRuLrZZfIyRJBjri+NkUq0YKrOU7K7UV7sdSDZS
+	aWpVl674nvLOlRVngn18Zfi7kL79k9jAyQLFa4o0z7+5jA1Tl6rRS93qlecrgObwiXW37OK6Mkf
+	6vN4ZpoJlpYV9564nI3HpapNNThISxFfTMYPBMwbJkADcIV/hPCuMvLAPZhmH84QZ73ZJb9Au3G
+	l/or8pvYBy54SHqsuaZZv8ao+RELwGiVAXB3Exa8CbqAlBegCkKIsHj+hggsAoBpX/EEzBoT93n
+	Rg8PE6YJs1dGwjjtrukT+HXNRs/i4UEFUvCy53HZSaPdJplslT3C1MI9xMhlkIxQQh5Ps/Eiaax
+	nOe3I0m0DRpmVLh6ePRFepJSWovgAg1JViy/s5GsX4DQtbxylmYT54PPUJCtVCpI4jOLrDwsrqK
+	atRXQsHKsVBlAgcVVSTFQ1veg5CTRzKEZdEyj7qcMFNEh2WNTk8NZMnGVbvVYt5q8ewdKLR+Xyg
+	hzEj7IZ24pUwnXUsFJHJW7xoKks8QublQ1PUZNMO9A9r
+X-Received: by 2002:a05:6a00:aa08:b0:8e1:40a4:f0f6 with SMTP id d2e1a72fcca58-8e140a517c1mr3190549b3a.31.1796637388192;
+        Mon, 07 Dec 2026 01:56:28 -0800 (PST)
+Received: from spi_pic32_v3_final.eml ([177.2.22.192])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13391da3sm5610896b3a.43.2026.12.07.01.56.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:56:27 -0800 (PST)
+From: Wang Haoran <haoranwangsec@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] spi: pic32-sqi: guard against empty BD list in pic32_sqi_one_message()
+Date: Mon, 07 Dec 2026 17:56:21 +0800
+Message-ID: <179663738118.15136.12114142617536965279@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,82 +93,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-cqe-recovery-fix-v2-1-e5fe843058aa@chromium.org>
-References: <20261207-cqe-recovery-fix-v2-0-e5fe843058aa@chromium.org>
-In-Reply-To: <20261207-cqe-recovery-fix-v2-0-e5fe843058aa@chromium.org>
-To: Adrian Hunter <adrian.hunter@intel.com>, 
- Ritesh Harjani <ritesh.list@gmail.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Athira Palliprath <palliprath@chromium.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637331; l=2350;
- i=palliprath@chromium.org; h=from:subject:message-id;
- bh=YOla/UjD1rvZg+rNggbt3mM5zp46pAoZu6FSiAG0hcM=;
- b=z5F+opwh/LzWUxbvw/r4HewfwdiDk3BcATk5B3SXqcSrIAlOz9MZ9KmmMnJMy4ielnp15lUzd
- 3vYRfJjAtOcChcKtlOZjVuGLYCkK91gtWW/Ik1l6fF8pj46k/JPs0+o
-X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
- pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
-X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
- auth_id=1651
-X-Original-From: Athira Palliprath <palliprath@chromium.org>
-Reply-To: palliprath@chromium.org
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Athira Palliprath <palliprath@chromium.org>
+pic32_sqi_one_message() calls list_last_entry() and list_first_entry()
+on sqi->bd_list_used. These return a wild pointer instead of NULL when
+the list is empty.
 
-Currently cqhci_error_irq() only logs the error IRQ status, cmd_error,
-data_error, and TERRI at pr_debug() level and never reads CQHCI_CRI or
-CQHCI_CRA (the eMMC R1 card response status on Response Error Detected).
-As a result, production kernel logs on CQE-enabled devices only record
-"running CQE recovery" without indicating whether recovery was triggered
-by an uncorrectable NAND ECC error (R1_CARD_ECC_FAILED), a bus CRC error
-(-EILSEQ), or a host timeout (-ETIMEDOUT).
+The SPI core accepts a transfer that has neither tx_buf nor rx_buf.
+Such transfers queue no buffer descriptor, leaving the BD list empty,
+so the wild pointer is dereferenced. Bail out with -EINVAL when the
+list is empty, setting msg->status like the timeout path below does.
 
-While cqhci_irq() already increments debugfs err_stats counters,
-in-memory debugfs counters do not survive a rootfs panic/reboot (such as
-a dm-verity panic where only pstore/console-ramoops kernel logs are
-preserved), and debugfs is typically not enabled or collected on
-production systems.
+This issue was found by static analysis. It has not been triggered at
+runtime.
 
-Replace the pr_debug() with a pr_err_ratelimited() emitted once per
-recovery trigger (after the recovery_halt guard and idle check so normal
-I/O and in-progress recoveries emit zero extra messages), including
-CQHCI_CRI and CQHCI_CRA.
-
-Signed-off-by: Athira Palliprath <palliprath@chromium.org>
+Fixes: 3270ac230f660 ("spi: pic32-sqi: add SPI driver for PIC32 SQI controller.")
+Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+Signed-off-by: Li Ximo <lixicaicai@gmail.com>
 ---
- drivers/mmc/host/cqhci-core.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+v1: https://lore.kernel.org/r/20261026115219.3528114-1-lixicaicai@gmail.com
+v2: set msg->status on the error path as the timeout path does, and
+correct the description of how the empty list is reached (the core
+rejects transfer-less messages but accepts buffer-less transfers), per
+Mark Brown's review.
+v3: add the submitter's Signed-off-by, as Mark Brown requested.
 
-diff --git a/drivers/mmc/host/cqhci-core.c b/drivers/mmc/host/cqhci-core.c
-index a466cd88b..a5baee900 100644
---- a/drivers/mmc/host/cqhci-core.c
-+++ b/drivers/mmc/host/cqhci-core.c
-@@ -710,9 +710,6 @@ static void cqhci_error_irq(struct mmc_host *mmc, u32 status, int cmd_error,
- 
- 	terri = cqhci_readl(cq_host, CQHCI_TERRI);
- 
--	pr_debug("%s: cqhci: error IRQ status: 0x%08x cmd error %d data error %d TERRI: 0x%08x\n",
--		 mmc_hostname(mmc), status, cmd_error, data_error, terri);
--
- 	/* Forget about errors when recovery has already been triggered */
- 	if (cq_host->recovery_halt)
- 		goto out_unlock;
-@@ -724,6 +721,11 @@ static void cqhci_error_irq(struct mmc_host *mmc, u32 status, int cmd_error,
- 		goto out_unlock;
+ drivers/spi/spi-pic32-sqi.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/spi/spi-pic32-sqi.c b/drivers/spi/spi-pic32-sqi.c
+index 35f0c60a31d6..33cd0ab63181 100644
+--- a/drivers/spi/spi-pic32-sqi.c
++++ b/drivers/spi/spi-pic32-sqi.c
+@@ -392,6 +392,17 @@ static int pic32_sqi_one_message(struct spi_controller *host,
+ 		}
  	}
  
-+	pr_err_ratelimited("%s: cqhci: error IRQ status: 0x%08x cmd error %d data error %d TERRI: 0x%08x CRI: 0x%08x CRA: 0x%08x\n",
-+			   mmc_hostname(mmc), status, cmd_error, data_error,
-+			   terri, cqhci_readl(cq_host, CQHCI_CRI),
-+			   cqhci_readl(cq_host, CQHCI_CRA));
++	/*
++	 * A message whose transfers all have neither tx_buf nor rx_buf
++	 * leaves the BD list empty. Fail the message like the timeout
++	 * path does, before chaining the BDs.
++	 */
++	if (list_empty(&sqi->bd_list_used)) {
++		ret = -EINVAL;
++		msg->status = ret;
++		goto xfer_out;
++	}
 +
- 	if (CQHCI_TERRI_C_VALID(terri)) {
- 		tag = CQHCI_TERRI_C_TASK(terri);
- 		slot = &cq_host->slot[tag];
-
--- 
-2.56.1.915.g69d5ec7298-goog
-
-
+ 	/* BDs are prepared and chained. Now mark LAST_BD, CS_DEASSERT at last
+ 	 * element of the list.
+ 	 */
