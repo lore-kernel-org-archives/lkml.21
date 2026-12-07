@@ -1,63 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671145;
-	b=fRiqM53MZAbsXOtGKn5RVBczfhLnBLFFW4v8zwE/p5khTCVfHkfFrnDkpExnJZcKQlNZ
-	 2AyLKEOPICuDoTDm2HDE+FPVSREu2p5ORua6veG/eb4rPtbTOLOcPo51edhmJTmyzwHQW
-	 H2Ql53ue1Q9Scuvu8nTQX5mLM0HNdm8Ty70K8Xao2Ou6qAyMpCCu9hOTBLAW2ySHc3HzK
-	 Vr8dBCsWOjE4bb1RNjBpGMU68eelM22SEUv+NyTJeqbxjro63+gTJfL1dAtWFjWLR2zcj
-	 OtpCHOXR9R5SAlY1hAydGYTSKy77ZMXMCGQDhFPEjp/V7MVVYlf7aiEDbBVSyi8UoeA==
+	t=1796671155;
+	b=Ube9kYK8XLzvQOI8oV5JDxuYsAlYBCXRsdZeKzYSdrg05bdl3aRrLcF+HJfrFvxUJ9Yn
+	 V8vDCrv8SB50Z5Oj2Ukbelpti2zUvNIGSVZKYqcgbkDmbhr5EPme9dEW5IP3gKD2jH37I
+	 kFJM0D12zp1GQLdV2fReNGK+SgU+6S2rGQTRRGY2NANq4O6DlTmYpI93XMr+Tt/VjZTrf
+	 XYKsHbPMKW6Ebgi21i2XYRZVNu8VshpRg6FYIFJx49UN3HRDhM4V62RLKyHdxIdYgK3vl
+	 LbLkowkdKdTWqTZZ6AKcGpdDXY37D/3U3V/qIaTOogSDdjSESJ47ggcSsmfjzyWqT/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671145;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=r8kOJD7jOk8ubP8CvQccEC+bl1F+1cW2favwPwAyz4w=;
-	b=aaI4wzGWlm17E6Hhte0gz+u3HGyJv+QSg/mdy/O6qQJK0G+3+pHyZ69VkXK4E2Fk/wm0
-	 7sm8xlIfuEZ0lx1OieHJd4IJWENyvuf75cPPpZq8vUI5zahd5SO98TY4YnUW6cAuO3Sqn
-	 99Sz9UZroaorp9ITuqsCtnQODnhJfaG8GlYvg2cL5K6eOg5duYd688JpoxVgWD5EM/TMP
-	 ts8CwVK7haWnrf8vGdmY/wQyL391i+qC9dRAx2d2xLm2QiHH0ZQZkfTedUL2fB7emElUH
-	 KeKQTIw6iVJAFG9d2XYvRxMJv2D8U4Tbwe5Zh4Xvml9ftGA/SPiEBnhNxeCjDkBobZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671155;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fkPJORkRbyEZa0XH9SiUDmyWCINQvBsF9CCx7itVRQc=;
+	b=4l+WM/JktV7+ZcEzWtTV77gjDAxHOmZwdIuwY7h7r/wNXSSiwtbRM3gM3VRD+m3Swm2W
+	 k5TWQzgwcOZvEdccmEVZswEPJoCmrivRXwXVpnJZ2SlO3BLqz1y0tTRLVmBfxlsyuP6So
+	 yhvI6pY/c3GSCMOH24ahKtJzcwZrJaROKZo49+REeZhuLTponMrMoFeciYzRgOrr0s5JA
+	 F4Hp+3OyMy0JeQUUm9aWQKiQXB00lDWFfBszvOVdpxdlFTgLstV+Bfw87AUxNAzdPHwBC
+	 Ta32l1iy+94ZPks3EBUcAPinYB75u9tVB0moOZ1pHssfTXW0mzml5VynOUSaB+5FroA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RP11YkUA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScT6paqK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1082C606A31D;
-	Mon,  7 Dec 2026 19:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C4D606A32D;
+	Mon,  7 Dec 2026 19:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RP11YkUA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C981F00936;
-	Mon,  7 Dec 2026 19:19:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScT6paqK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FDC1F00A11;
+	Mon,  7 Dec 2026 19:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671144;
-	bh=r8kOJD7jOk8ubP8CvQccEC+bl1F+1cW2favwPwAyz4w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RP11YkUAZmBlSvBrCKbSbGjvX6AIbd6l2xxpkHcHZfEkRbKpndqVwuduFzP+MRLNW
-	 x0s7t4EpBMP37mW3o/BM9WpjwKFYRbwP9XtINle0ZQMLUHOcMLUYgI0K9Gl/bftET3
-	 QF92YaZpkAoSe6m28NRMXym8B0wDO/tdUKZZhixDSdDWbvBhDGLcF0Zj54YkuLPv1r
-	 p3pBn8eZVuChIFttJN+fwsMujgLM6XjC2Ka2aA1hwbG73wFXVSAl2NnFVZGmNQW7e4
-	 7Mk8K16OuyJ5fubsCAZe2X/XhOUsugZOl5+Nnl9np7OB/OYRurLXsdGqh4ROjvaGI+
-	 4xrZnxrjoddpw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	s=k20260515; t=1796671155;
+	bh=fkPJORkRbyEZa0XH9SiUDmyWCINQvBsF9CCx7itVRQc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ScT6paqK642iJ+M+2T3tCo0EdBw6yRJtopFrD8NTw8ZXmMwbfKbVOR26HMwPFAG56
+	 3EkBoSUxtih35M56AafRoRLSx4Cdncflgc373BKlVJiSFsCU6+vGa8uJXUGg22XJzW
+	 p128D61Csmy9UUJS9s8UNzskAKY+sHGZMcgVXcz9vPOGtgbZHVQ8oAYrVgqd+YHjxv
+	 bfT9VUUD5cza97zmnF5kU7f1d5JoJLXoVhfBX5tGSSloXdp1mLES+kI7+VOMgX4ePD
+	 u0floCs1cKp4IAeu3iahGgJ2BrEOBBk0eBzbCuycpTBEl0pnLMtaewjLpl0nWll1Fp
+	 CbbP2+24VhAmA==
+Date: Mon, 7 Dec 2026 19:19:09 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Ying Huang <huang.ying.caritas@gmail.com>,
-	linux-edac@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to cper_dimm_err_location()
-Date: Mon,  7 Dec 2026 19:17:13 +0000
-Message-ID: <20261207191843.1919506-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
-References: <20261207191843.1919506-1-lee@kernel.org>
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH v2 2/5] dt-bindings: timer: Convert intel,ce4100-hpet to
+ DT schema
+Message-ID: <20261207-bullfrog-headset-c4bf05935e8d@spud>
+References: <cover.1796654085.git.daniel@makrotopia.org>
+ <090f61200e72ed91d3fd908f0a7ef7bb57397c2d.1796654085.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,113 +71,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="72eWnd6EtP6rWCvo"
+Content-Disposition: inline
+In-Reply-To: <090f61200e72ed91d3fd908f0a7ef7bb57397c2d.1796654085.git.daniel@makrotopia.org>
 
-cper_dimm_err_location() assumes its destination buffer always has
-CPER_REC_LEN (256) bytes available and uses snprintf(), whose return
-value can exceed the buffer size when truncated.  In
-ghes_edac_report_mem_error(), cper_mem_err_location() first writes into
-the LOCATION_SIZE (256-byte) e->location buffer and advances p before
-calling cper_dimm_err_location(&cmem, p), overflowing e->location (and
-adjacent struct edac_raw_error_desc fields) and allowing *(p - 1) = '\0'
-to write out of bounds.
+--72eWnd6EtP6rWCvo
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Pass the destination buffer length to cper_dimm_err_location(), switch
-it from snprintf() to scnprintf(), and pass the remaining space in
-e->location from ghes_edac_report_mem_error().
+On Mon, Dec 07, 2026 at 02:50:28PM +0000, Daniel Golle wrote:
+> Convert the binding of the HPET found in device tree described Intel
+> SoCs to DT schema, so that device trees using it can be validated. The
+> reg property, which the kernel reads to find the timer, becomes
+> required.
+>=20
+> Sebastian Andrzej Siewior, who added the device tree support of x86
+> and the CE4100 device tree, is listed as maintainer of the schema,
+> and the schema is added to the x86 HPET entry of MAINTAINERS.
+>=20
+> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 
-Fixes: ed27b5df3877 ("EDAC/ghes: Unify CPER memory error location reporting")
-Closes: https://sashiko.dev/#/bug/linux-8ff31738-53ca-4e54-b907-536280c5e367
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/edac/ghes_edac.c    |  3 ++-
- drivers/firmware/efi/cper.c | 21 +++++++++------------
- include/linux/cper.h        |  3 ++-
- 3 files changed, 13 insertions(+), 14 deletions(-)
+Conversion is fine, but you'll need a patch on top adding a compatible
+for lgm.
 
-diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
-index d80c88818691..340c9a31835c 100644
---- a/drivers/edac/ghes_edac.c
-+++ b/drivers/edac/ghes_edac.c
-@@ -354,7 +354,8 @@ static int ghes_edac_report_mem_error(struct notifier_block *nb,
- 	if (mem_err->validation_bits & CPER_MEM_VALID_MODULE_HANDLE) {
- 		struct dimm_info *dimm;
- 
--		p += cper_dimm_err_location(&cmem, p);
-+		p += cper_dimm_err_location(&cmem, p,
-+					    sizeof(e->location) - (p - e->location));
- 		dimm = find_dimm_by_handle(mci, mem_err->mem_dev_handle);
- 		if (dimm) {
- 			e->top_layer = dimm->idx;
-diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
-index 13b3e72c3b62..c5b6c5650af1 100644
---- a/drivers/firmware/efi/cper.c
-+++ b/drivers/firmware/efi/cper.c
-@@ -353,24 +353,21 @@ int cper_mem_err_location(struct cper_mem_err_compact *mem, char *msg)
- }
- EXPORT_SYMBOL_GPL(cper_mem_err_location);
- 
--int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg)
-+int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg,
-+			   size_t len)
- {
--	u32 len, n;
- 	const char *bank = NULL, *device = NULL;
- 
--	if (!msg || !(mem->validation_bits & CPER_MEM_VALID_MODULE_HANDLE))
-+	if (!msg || !len || !(mem->validation_bits & CPER_MEM_VALID_MODULE_HANDLE))
- 		return 0;
- 
--	len = CPER_REC_LEN;
- 	dmi_memdev_name(mem->mem_dev_handle, &bank, &device);
- 	if (bank && device)
--		n = snprintf(msg, len, "DIMM location: %s %s ", bank, device);
--	else
--		n = snprintf(msg, len,
--			     "DIMM location: not present. DMI handle: 0x%.4x ",
--			     mem->mem_dev_handle);
-+		return scnprintf(msg, len, "DIMM location: %s %s ", bank, device);
- 
--	return n;
-+	return scnprintf(msg, len,
-+			 "DIMM location: not present. DMI handle: 0x%.4x ",
-+			 mem->mem_dev_handle);
- }
- EXPORT_SYMBOL_GPL(cper_dimm_err_location);
- 
-@@ -422,7 +419,7 @@ const char *cper_mem_err_unpack(struct trace_seq *p,
- 
- 	if (cper_mem_err_location(cmem, rcd_decode_str))
- 		trace_seq_printf(p, "%s", rcd_decode_str);
--	if (cper_dimm_err_location(cmem, rcd_decode_str))
-+	if (cper_dimm_err_location(cmem, rcd_decode_str, sizeof(rcd_decode_str)))
- 		trace_seq_printf(p, "%s", rcd_decode_str);
- 	trace_seq_putc(p, '\0');
- 
-@@ -459,7 +456,7 @@ static void cper_print_mem(const char *pfx, const struct cper_sec_mem_err *mem,
- 		printk("%s""error_type: %d, %s\n", pfx, etype,
- 		       cper_mem_err_type_str(etype));
- 	}
--	if (cper_dimm_err_location(&cmem, rcd_decode_str))
-+	if (cper_dimm_err_location(&cmem, rcd_decode_str, sizeof(rcd_decode_str)))
- 		printk("%s%s\n", pfx, rcd_decode_str);
- }
- 
-diff --git a/include/linux/cper.h b/include/linux/cper.h
-index 440b35e459e5..7682c47926ca 100644
---- a/include/linux/cper.h
-+++ b/include/linux/cper.h
-@@ -600,7 +600,8 @@ void cper_print_proc_arm(const char *pfx,
- void cper_print_proc_ia(const char *pfx,
- 			const struct cper_sec_proc_ia *proc);
- int cper_mem_err_location(struct cper_mem_err_compact *mem, char *msg);
--int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg);
-+int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg,
-+			   size_t len);
- 
- struct acpi_hest_generic_status;
- void cper_estatus_print(const char *pfx,
--- 
-2.56.1.915.g69d5ec7298-goog
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
+Thanks,
+Conor.
+
+> ---
+> v2:
+>  - Sebastian Andrzej Siewior as maintainer of the schema in place of
+>    me, as I have no CE4100 hardware
+>  - schema added to the HPET: x86 entry of MAINTAINERS
+> v1: https://lore.kernel.org/all/1f0ed22909f5051d243b02678e5ebc047e7119ae.=
+1796234065.git.daniel@makrotopia.org/
+>=20
+>  .../bindings/timer/intel,ce4100-hpet.yaml     | 37 +++++++++++++++++++
+>  .../devicetree/bindings/x86/timer.txt         |  6 ---
+>  MAINTAINERS                                   |  1 +
+>  3 files changed, 38 insertions(+), 6 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-=
+hpet.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+>=20
+> diff --git a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.ya=
+ml b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+> new file mode 100644
+> index 0000000000000..38e5b93c0ed79
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+> @@ -0,0 +1,37 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/timer/intel,ce4100-hpet.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Intel High Precision Event Timer (HPET)
+> +
+> +maintainers:
+> +  - Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> +
+> +description:
+> +  The HPET of Intel SoCs which are described by a device tree. Like other
+> +  generic devices of these SoCs it carries the ce4100 name in its compat=
+ible
+> +  because it first appeared in the CE4100 SoC.
+> +
+> +properties:
+> +  compatible:
+> +    const: intel,ce4100-hpet
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    timer@fed00000 {
+> +        compatible =3D "intel,ce4100-hpet";
+> +        reg =3D <0xfed00000 0x200>;
+> +    };
+> +
+> +...
+> diff --git a/Documentation/devicetree/bindings/x86/timer.txt b/Documentat=
+ion/devicetree/bindings/x86/timer.txt
+> deleted file mode 100644
+> index c688af58e3bdb..0000000000000
+> --- a/Documentation/devicetree/bindings/x86/timer.txt
+> +++ /dev/null
+> @@ -1,6 +0,0 @@
+> -Timers
+> -------
+> -
+> -* High Precision Event Timer (HPET)
+> -  Required property:
+> -     compatible =3D "intel,ce4100-hpet";
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 82073ff639b21..d24d4b983aa37 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12253,6 +12253,7 @@ F:	include/uapi/linux/hpet.h
+> =20
+>  HPET:	x86
+>  S:	Orphan
+> +F:	Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+>  F:	arch/x86/include/asm/hpet.h
+>  F:	arch/x86/kernel/hpet.c
+> =20
+> --=20
+> 2.56.1
+
+--72eWnd6EtP6rWCvo
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcGrAAKCRB4tDGHoIJi
+0rbCAP4jcNzaRhm8Hg6gmELQLWQ7snYC2Ldqy5++WmkmmW/XJQEAitWctPW6+Cu8
+MdTRATBfnMOKAHknWM77L4lOoD91nwM=
+=9GPf
+-----END PGP SIGNATURE-----
+
+--72eWnd6EtP6rWCvo--
