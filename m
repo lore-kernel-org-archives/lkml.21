@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612816;
-	b=F51GE5z3QduW9deC6v9dQYSTs+EiT9/+D0igkl3EGc2i6p5+eOp2/bxJdWWqECQXHNnf
-	 dFKcduXE7WJLPX26mJxBFc6MSD+vswm0VzB4+t/63E9xiYWFeV+N8154ym2JSY1kFYmQD
-	 7mmKnRU6zgPVCeJv7j52b7lvu4QEqjDjIRH6G3uEx3jmFbxUWe7ZQKcYh5aT31HJCOklr
-	 RQYH20b0DIRGYuzMwQTU0Y8iSmjeF8ij7/pOeAy1VUVPyo0h2U0x8JOerM2RD1fBeqUaY
-	 xw616YH9vrpjhsfcZ0GZkyMZHojK3wc4j1957e7momuDF0c9YehvJkhlaBwKIPL75Aw==
+	t=1796612865;
+	b=IVb9zzZTQFNixM4RpnG13hr8WGekqI/TVZohJfx3hr47NUTweERrzHX3rSY+GfxadSGT
+	 XV7qmq/bPMD706rbyvXoDJrq3k2bm6slD1UDef9uXokyMmgxnhx5/g0dJey476xNinmQZ
+	 oDW+RILjEuTRL9/Cjwnguw6iBjsWieZ62+Q94+JjmupB6Sj5IUncbzSEm2lphWunizObG
+	 fb/NZ12/YzuX4SNcAp9Kffip8dDYVGcP/iMdROfGr/1BqG0EIWvL1i3QLPv8kw20/YWdN
+	 Z2jxoWuxU68viKk1XLSsZnuvKglov+tf4lTWBrSIlI3lCcnic74Vb/Q/iDpIJNW5Yog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612816;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=r14s+TU4aBEOehvX0T83PcCVTbYu2iIzpb8XgW0yzvs=;
-	b=fmmMafPTR4j8Q/3lp7l7MOss6gvnah7oT3gmUQAENnO4Fj/YQECpc0LNTGwadD8zlToi
-	 O51dzaU+uYZQ0A9t7NO2Z26WU0cysRM8WZzSOobixwYwECsurjKxflUDN25zF9mjkCPER
-	 QjhfBPBd/cFMlV8i4mDr+g1xpPsdTEfP/XZTsvmoYLLIyX8cYpTyx/aFGWhZB+o6CzgE4
-	 VsMrynBHL0AFBr/eIzPeU1CtKCDvv2EwjbMN7Xw55DbOntkHBIZlR/4qUb0QnMlZ/lcyn
-	 tCGlAwGXLXwTx49HLph8lOvBVnZvxwS26HZoHOGwqdmas1Y5kRMIaYNA3PJ6O0I2GUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612865;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=v3qYhvEpfgjE3c12l4yPdy3U2u46IlHtfLOe1Ujqx7c=;
+	b=FRh4nL40UN0mCJ9VBwUTCqgaviSNHltYJVyW48yXuQXYytW88fcpje2cGms+vL2FvMQr
+	 6JNs1JC9tHQqcVRbihH7i90/q7fI15iimuyJEhKAeiqESpc1eWNwtRTf3XVi88nywyLpf
+	 leOguRJHfFjeSLO6wKVYxJR+BSUkc0Wu/u53G64ahNkFGCarhXpiA9kSPNsTUkb5VJzxB
+	 ydJ8SpNCKalV08gbbUVxokxNIK/uacXUROm+Q0FxIm2WovmydSW3xFvAMPIKaN6pl6FDn
+	 LJ4Ijk4wEUVmVtFCwAa9o2T8Vg21rV8tuFO+9S2FB2mSlcC1No1OcsKNH4QSERlV2SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPaeyNzM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vinarskis.com;
+	spf=pass smtp.mailfrom=vinarskis.com;
+	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=kmWB+Egr;
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB5D606A31F;
-	Mon,  7 Dec 2026 03:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124CF606A321;
+	Mon,  7 Dec 2026 03:07:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124CF606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPaeyNzM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF461F00936;
-	Mon,  7 Dec 2026 03:06:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612816;
-	bh=r14s+TU4aBEOehvX0T83PcCVTbYu2iIzpb8XgW0yzvs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dPaeyNzMr84xAjgpQLflHtlqQHERDC4/D1OCJ0Vc+04eVl6TSTBMj9AxwZ3a7z22p
-	 NJCBqTzkGnBNXl19ZgjfOOfsVUQKtJ1WXfvpVeTdUMsokIYCJd+gncrm96A9cEiHjM
-	 RL5UPhBL3f8Ap+0qfd//CIxou7JqMPUV4xgQzpkgtQnUOMH9EJHZichNhCgNPqlYWo
-	 s6wARu3C8m7sXmJX4Z8/79Nru2nzAR4k+r92YyRhqsjEVT/b5+NHmLzTcV9dEMd4ei
-	 ywM0aVxplddoTf4WtQ5HXx918a4eB7EFkElc3hM181thbnOWGzczsATB6Q0hjOB+Ti
-	 AaIOlk0+8f4fA==
-Message-ID: <61e778eb-48c9-461b-8692-1a8a4e63bef3@kernel.org>
-Date: Mon, 7 Dec 2026 04:06:50 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=kmWB+Egr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
+	s=protonmail3; t=1796612860; x=1796872060;
+	bh=v3qYhvEpfgjE3c12l4yPdy3U2u46IlHtfLOe1Ujqx7c=;
+	h=From:Subject:Date:Message-Id:To:Cc:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=kmWB+EgrYSAsM7i41RulPu0r6q0e402o9DzQ6x4onbt/rWZPvwDC++uv0ilr2LDOe
+	 JX2lrhEJnHsdL8phwBJuRnXUWouW1ayAn7U3UV4adgYJVHub4fdDIQK+Sfn/70K+XN
+	 qLcdOYQ2Pv9j2F173sTxcbVzqFfnMI3wPgzc2mAH/g+c0n27SU4v9I8aJShYUxNpCH
+	 tDtHr6SpnfQZI/TE2GQR+mIA8bFCsuR6AZEqEJNiFEpyGuzYErB6YcWcud0e63kARA
+	 kmyamLingT7OcBT/X8v2soz6t88lZKsDohvJ+o+IHpwgf548TTxsi/bu7MyIaZZyDs
+	 UrH31x7c2fn3A==
+X-Pm-Submission-Id: 4jjRq43SfJz1DDLh
+From: Aleksandrs Vinarskis <alex@vinarskis.com>
+Subject: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell
+ XPS 13 9345
+Date: Mon, 07 Dec 2026 12:07:09 +0900
+Message-Id: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,85 +60,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/5] arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
- <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
- <455ce07b-e640-4b2b-a4ae-8701801d1148@kernel.org>
- <CAPTcHHRcKVb3AiZ7t26S97LdqmRxVWm2g=C=UVmECCbEF-=kqA@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <CAPTcHHRcKVb3AiZ7t26S97LdqmRxVWm2g=C=UVmECCbEF-=kqA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XSzWrDMAwH8FcpPs/D37F72nuMHWxZXs3atIuz0
+ FH67nMS2MIw9Cgb/fQX6EYKDhkL2e9uZMApl3zua+GedgQOvn9HmmOtiWDCMCk5jXg80uulUCe
+ VpggUdVIu8oDJcFLbLgOmfF3I17daH3IZz8P3MmHi8+uKKdbAJk4Z9clr8BCVC/gy5d4P5SOXZ
+ zifyAxOYouoBiIqAq7rQIL3lqcWIv8Q20wiK+KSCjFor6OPLURtEddAVEWslczEEKDzvoXoX4Q
+ z3kqiKyJ84ELbYBXwFmIeIWZBjPHSqIQdayHdBhGmgXTzOsICSsaDla6F2EeInZNoDgJCCmDgP
+ 3Jfj2jAz696juN6SST4grT+n/K43/V4HekyQjBVO+4/E3GloMgCAAA=
+X-Change-ID: 20260331-dell-xps-9345-ec-e5f49d1bef61
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: Liviu Nicoara <lnicoara@thinkoid.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ platform-driver-x86@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Tobias Heider <tobias.heider@canonical.com>, Val Packett <val@packett.cool>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Stephan Gerhold <stephan.gerhold@linaro.org>, 
+ linux-hardening@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7348; i=alex@vinarskis.com;
+ h=from:subject:message-id; bh=nF9eNmo8/JW/Yt4iQg6Qr5l2DNMjWEiReqj7XD1EsXw=;
+ b=owGbwMvMwCX2dl3hIv4AZgHG02pJDNliSu8jj5wuu3hxtZ9SZckSs/S6Dn3PnPyG+gKjCrYKw
+ 69vrH91lLIwiHExyIopsnT/+ZrWtWjuWobrGt9g5rAygQxh4OIUgIkUizP8U9VrX8zR/jbxrYf8
+ PqE9GetvOPxg2Pik/G7/p7ntGpvOz2f4K9p/2G7CWn5Vl71vLr7sLU85uM4gVWifuqG39Y+NN9f
+ t5gcA
+X-Developer-Key: i=alex@vinarskis.com; a=openpgp;
+ fpr=8E21FAE2D2967BB123303E8C684FD4BA28133815
 
-On 07/12/2026 04:04, Hongmei Xu wrote:
-> On Sat, Dec 5, 2026 at 11:19 AM Krzysztof Kozlowski <krzk@kernel.org> wrote:
->>
->> On 04/12/2026 07:22, Hongmei Xu wrote:
->>> Enable the Qualcomm eFuse Ethernet MAC address NVMEM layout driver for
->>> arm64 builds.
->>>
->>
->> Why?
->>
->>
->> Best regards,
->> Krzysztof
-> 
-> this commit messge is misleading, will change it properly. The aim is
-> to enable the newly added NVMEM_LAYOUT_QCOM_ETH_MAC driver.
+This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
+While EC appears to control most of device's peripherals, particular
+driver addresses power and thermal managment issues. Key operational
+principle involves initial thermistor constants configuration followed
+by a periodic reporting of these onboard thermistor values from across
+the motherboard to the EC. The latter then handles fan ramp-up/
+ramp-down internally. Suspend/Resume must be likewise propagated to EC
+for power management.
 
-Sure, question will remain valid, though. Your commit msg must explain
-why, not what. See git history for examples.
+The driver was developed primarily by analyzing ACPI DSDT's _DSM and
+i2c dumps of communication between SoC and EC during various stages of
+operation (bootup, suspend, resume).
+
+With EC driver in place, the following issues are addressed:
+1. Fans were not properly cooling the laptop, would kick in late and
+   spin lazily, resulting in heavy throttling. With EC driver fans
+   start sooner and hit high RPM under heavy load.
+2. Fans were not stopping once SoC temperature dropped, they would keep
+   slowly spinning irrespective of suspend and/or closed lid until the
+   next powercycle. With EC driver shortly after SoC temperature drops,
+   thermistors temperature drops, and fans ramp-down.
+3. Keyboard and touch row backlight were not turning off during
+   suspend - only lid close would power off the touch row. With EC
+   driver behavior matches that of Windows, suspending device with lid
+   open powers off the peripherals.
+
+As thermistor readout depends on pmic's ADCs, this series introduces
+EC driver and its schema, adds missing ADC to hamoa-pmics, and finally
+adds thermistor and EC nodes to x1e80100-dell-xps13-9345.dts.
+
+Additional findings:
+- Max fan speed depends on Dell's power mode settings, configurable in
+  BIOS or using Windows app (relies on ACPI-WMI). It appears best
+  cooling performance is achieved under 'Ultra Performance' profile.
+- When the said power mode is changed using Windows app, EC IRQ is
+  triggered. Windows performs what appears to be thermistor contants
+  readout, though its not obvious what it is used for.
+- Given similarities between Dell XPS 13 series (codename 'tributo')
+  and Snapdragon-based Latitude, Inspiron ('thena'), including matching
+  EC address and response to suspend/resume command the EC driver can
+  be likely used for both, though in-depth testing on 'thena' is
+  required.
+
+This series depends on QCOM SPMI PMIC5 Gen3 ADC [1], which was added to
+`linux-next` for v7.1, but must be picked if this series to be backported.
+
+[1] https://lore.kernel.org/all/20260209105438.596339-1-jishnu.prakash@oss.qualcomm.com/
+
+Signed-off-by: Aleksandrs Vinarskis <alex@vinarskis.com>
+---
+Changes in v9:
+- Rebase on latest linux-next
+- Link to v8: https://lore.kernel.org/r/20261026-dell-xps-9345-ec-v8-0-251c2cbfbc6c@vinarskis.com
+
+Changes in v8:
+- Fixed missing semicolon, broken title. Apologies for the noise :(
+  Relevant changelog in v7 below.
+- Link to v7: https://lore.kernel.org/r/20261026-dell-xps-9345-ec-v7-0-828ce301b839@vinarskis.com
+
+Changes in v7:
+- Rebase on latest linux-next
+- Fixed 1st, 2nd channels from AMUX3_GPIO, AMUX4_GPIO to AMUX1_GPIO,
+  AMUX2_GPIO as per Michael Burch, Liviu Nicoara.
+- Fixed sys_therm0..sys_therm6 to sys_therm1..sys_therm7. Initial
+  convention was picked based on schematics. It is now changed to match
+  most of the existing device-trees.
+- Fixed dt-bindings schema to not use arch specific imports as per
+  Rob Herring, sashiko.
+- Adjusted thermistor label as per additional findings from reverse
+  engineering investigation.
+- Link to v6: https://lore.kernel.org/r/20261011-dell-xps-9345-ec-v6-0-2a66a364fe70@vinarskis.com
+
+Changes in v6:
+- Fix dts mistake due to rebase
+- Link to v5: https://lore.kernel.org/r/20261011-dell-xps-9345-ec-v5-0-2ab1258b84c1@vinarskis.com
+
+Changes in v5:
+- Rebase on latest linux-next
+- Re-schedule work if suspend fails as per Ilpo
+- Fix comments as per Ilpo
+- Link to v4: https://lore.kernel.org/r/20260809-dell-xps-9345-ec-v4-0-88306dbbc7aa@vinarskis.com
+
+Changes in v4:
+- Change to .data struct provided via compatible, which contains expected
+  thermistor arrangement and magic init sequence to make it easier to
+  support new systems as per Bryan
+- Change milicelsius spelling, add newline, return as per Bryan
+- Link to v3: https://lore.kernel.org/r/20260801-dell-xps-9345-ec-v3-0-9f4bdb5a5dad@vinarskis.com
+
+Changes in v3:
+- Rebase on latest linux-next
+- Add Neil, Stephan to CC, as they worked on ADC for PMK8550
+- Drop VADC for pmk8550 as it was already merged upstream
+- Rename PMK8550 registers to use newly upstreamed headers for ADC5_GEN3
+  in both dt-bindings, device-tree patches
+- Rename ADC labels to have meaningful for user names as per Bryan
+- Drop Dmitry's RB from last patch since it was almost completely changed
+  now
+- Link to v2: https://lore.kernel.org/r/20260404-dell-xps-9345-ec-v2-0-c977c3caa81f@vinarskis.com
+
+Changes in v2:
+- Update cover letter to indicate dependency on QCOM ADC series, only
+  relevant for backporting
+- Update description of dell_xps_ec_suspend: entering suspend does not
+  necessarily ramp down the fans, if thermistors still report high temps
+- Add die_temp/xo_therm to pmk8550 as per Konrad Dybcio
+- Add missing header imports as per Ilpo Järvinen
+- Add explanation for EC reset pin being reserved
+- Fix device-tree: minor issues as per Konrad Dybcio
+- Fix device-tree: alingment issues as per Konrad Dybcio
+- Fix driver: alingment issues as per Bjorn Andersson
+- Fix driver: handle temp value as 16bit register as per Ilpo Järvinen
+- Fix bindigs: description and example as per Krzysztof Kozlowski 
+- Link to v1: https://lore.kernel.org/r/20260401-dell-xps-9345-ec-v1-0-afa5cacd49be@vinarskis.com
+
+To: Aleksandrs Vinarskis <alex@vinarskis.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Hans de Goede <hansg@kernel.org>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+To: Kees Cook <kees@kernel.org>
+To: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: platform-driver-x86@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+
+---
+Aleksandrs Vinarskis (3):
+      dt-bindings: platform: introduce EC for Dell XPS 13 9345
+      platform: arm64: dell-xps-ec: new driver
+      arm64: dts: qcom: x1e80100-dell-xps13-9345: introduce EC
+
+ .../embedded-controller/dell,xps13-9345-ec.yaml    |  90 ++++++
+ MAINTAINERS                                        |   6 +
+ .../boot/dts/qcom/x1e80100-dell-xps13-9345.dts     |  42 ++-
+ drivers/platform/arm64/Kconfig                     |  12 +
+ drivers/platform/arm64/Makefile                    |   1 +
+ drivers/platform/arm64/dell-xps-ec.c               | 308 +++++++++++++++++++++
+ 6 files changed, 457 insertions(+), 2 deletions(-)
+---
+base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
+change-id: 20260331-dell-xps-9345-ec-e5f49d1bef61
 
 Best regards,
-Krzysztof
+--  
+Aleksandrs Vinarskis <alex@vinarskis.com>
+
