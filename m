@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646275;
-	b=zCbRgcjTSkS/qEc36+wUff6q4Ej5hFbfYxOt6phUkxR2pGhk5GsYbhNB2/msuNWJjJwK
-	 Dsej5qgpWelUcVFW12Krw+rHzS3V0Lo4n9A7xVsZN/CkmB1a9aITvYTwxccb9prXQ4Zji
-	 UpQmx6nZrej3cWrN2AlqWhB42Ry0KC8sEycRxiQ0KMYKaMgGdUlWgD3CNOrWlUaN9k7LH
-	 k8N5r16aBXZ51SxMBskmlvtGIn9fHAwt2pqpX12wruDiNA5TFSnh8Gv6iB2kv5JZOowpn
-	 KDZUXEg0gn7G7vGum2D9Dido5XnnTtxEparcaY7lvvyUyHlfoR8X+d+tT3DwVjFJA+w==
+	t=1796646365;
+	b=IFChpBCl2IaVdLaN8HRgqCdJQ3VToNwMDkZEKxNqlbrG1Fgmt3ILVD8gIpdgL+qWx1SB
+	 2LCKANckLjPaBMJExtpfXWdvW9pbNNG/cpfrtsGm5RQooS9+uXniEvpTidLaGfpe2bdRb
+	 dvAXUGvXvH7jIKOyJ12gIF3S163AGi1B+PLcXWduI7g91IROpdW/kH1i1IOEqdTB5PkdG
+	 66nUzP1jPfL2r7vk/XlHQW5QcYAtWKjKhTf2ZtUMSzimsvs0i4PxnftVriLnvBJGhxDth
+	 L9fR4RSYxVfDr1JZ4TRpI/4a0vvJPsgGfLJfmpGHfW41ucVYrOKte05+lS3g9bnzRAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646275;
-	h=DMARC-Filter:DKIM-Signature:Subject:Message-Id:
-	 Content-Transfer-Encoding:X-Lms-Return-Path:To:Date:X-Original-From:
-	 In-Reply-To:Content-Type:Cc:Mime-Version:References:X-Mailer:From;
-	bh=9bTkNqGmGHNoEh/oxAoodN+R5tvvEVJfiDYLU4oLA4A=;
-	b=TDyJaH0er+MBTsj+Ej70bllP4ZWZTUsifKygQXzhdegySu1r6NMaoGdYe0UmFoO7u1OL
-	 LoM35eIf2HQaWK4QG3dWPSdJeIW+4UmQuJMadcqeyGbKYPV0MfE02tl7Ar24BiaOP5N/N
-	 iH8rAiQgwYyLl6F41ySS7jlwq+TXaph8uVCW2rL2mtQwUYW/izNQeqJCZwx4dUo3iiAY8
-	 ZUDyp2FgHMZ0eWw6oHiKowLgzQPOP527PkH6nwVn9PNdjkLo3GS6TdSQxB9qGvPCriTdj
-	 YWJbjxbk6Zf9k1CcJqyc9Oycl8M+OyJ74xMzz+k5OT8vPsCEd9W60jLd7AVkRXcW0GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646365;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=25YKhiNTEXQ+eqqSwIK+uQMOl+EY+WqCu6zSTqQxZhI=;
+	b=dch/dPh2TIf3b0/Jmeku8FrJIP5+IRNFRLUYqKHiClUrakqXSbH3koL+4XfEpoy+trEb
+	 3lJuBmWXWF7Jjnt4gh5bRSnF/nQh6ZhTYVlOwO08kok8PL9Hs+frXmMTyCVkvn3I/j7Pg
+	 FPLARdMvhegDYt+YxdTyWK7DwrnvmA3z3uQNoq19IOmwftPcppbZqQESr2q1QOFUMBi6j
+	 +1nVVKkhKU4UHk2xcVnPKS8+Sd4ZEZ1ggVqFVgSmyrMpRBS0+zmp+MjYf4C8OnaXOEgHC
+	 c40fVmTxqEiebPgm6i3c0IrtMtXdiIDadZ8gdX+zgDap1EYwkxq5uhwoQ6K5uXmmt3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AFIHXmsm;
-	arc=none smtp.remote-ip=209.127.231.112
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBenCvGp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC4C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC4C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BFC606A31D;
+	Mon,  7 Dec 2026 12:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AFIHXmsm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796646268; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=9bTkNqGmGHNoEh/oxAoodN+R5tvvEVJfiDYLU4oLA4A=;
- b=AFIHXmsm83Wk/2+IWsbtnrepPIEEtWcrMLIwPsCeIyd0yDGKUz9n0487GZXbqgxs0Rk2rh
- tL8maS6AEyn4+Vnj0XuZM3A5rzk+zmk1VtcYv6mEBiuIm9/iEnFKz9wxRHkLYqUrX/pmXY
- jewCIGxo9FvYfV1VQ4JYS3Oo42yiLvIA30ahX3YogkIhpWjnbplKVW5HHNutK0Dh0K+89U
- 1PSyxCU1UR8fDsgQUdWUnEG+DMy62iGMBkDIqMofTNmZj649xVC2t8ywi+vtDqwMoSKyEc
- QLnSzwuSvx/VNM9btn+shkOC/BylhLf6nCATLR9WBk9rrNlY0nW5MfP8P4A6/A==
-Subject: Re: [PATCH] hung_task: avoid losing hung blocker stack on budget exhaustion
-Message-Id: <20261207122422.23923-1-zhujia.zj@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b16a57a+7a2b9a+vger.kernel.org+zhujia.zj@bytedance.com>
-To: "Lance Yang" <lance.yang@linux.dev>
-Date: Mon,  7 Dec 2026 20:24:22 +0800
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-In-Reply-To: <20261207083438.84769-1-lance.yang@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Masami Hiramatsu" <mhiramat@kernel.org>, 
-	"Petr Mladek" <pmladek@suse.com>, 
-	"Sergey Senozhatsky" <senozhatsky@chromium.org>, 
-	"Aaron Tomlin" <atomlin@atomlin.com>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBenCvGp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C451F0093B;
+	Mon,  7 Dec 2026 12:26:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796646365;
+	bh=25YKhiNTEXQ+eqqSwIK+uQMOl+EY+WqCu6zSTqQxZhI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=vBenCvGpYNuY9mG9jwFnlWpPzJ+rz1EZqXeiP/PPmsBJ5FCkia+CifrW7xmUKhZ+r
+	 OpIU/nxZ0xqzofb8cFQcM6FUffVs/D+Erx8TyJ52yG6NLb79G8sngBWMdiNR/VSfVy
+	 VA9YqxFq+ckKkmtvro5fCIJGHXXMfwHNtOTMozJo=
+Date: Mon, 7 Dec 2026 21:26:03 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Victor-Marian Albu <albu.victor.m@gmail.com>
+Cc: Dan Carpenter <dan.carpenter@linaro.org>, linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev, parthiban.veerasooran@microchip.com,
+	christian.gromm@microchip.com
+Subject: Re: [PATCH v2] staging: most: dim2: add missing Return: documentation
+Message-ID: <2026120720-lend-circus-22be@gregkh>
+References: <20261104205108.1041666-1-albu.victor.m@gmail.com>
+ <20261105202110.1081296-1-albu.victor.m@gmail.com>
+ <2026112048-dimmer-ravine-ae33@gregkh>
+ <CAE5KA-PZzGXhkqwx27LdEFxHv0gHN83p0k4gC1NW0TQqNRyTHg@mail.gmail.com>
+ <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,114 +57,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207051706.25100-1-zhujia.zj@bytedance.com> <20261207083438.84769-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
 
-Hi Lance,
 
-On Mon, Dec 07, 2026 at 04:34:38PM +0800, Lance Yang wrote:
-> I'd expect such cases to be fairly rare ... A blocker has to be hung as
-> well, and we have to run out of budget before reaching it.
->
-> If you're worried about missing those stacks, why not just set
-> hung_task_warnings to -1 or a sufficiently large value?
->
-> I wouldn't expect to see hung tasks all that often anyway. When khungtaskd
-> fires, something is already wrong and needs looking into, regardless of
-> budget.
+A: http://en.wikipedia.org/wiki/Top_post
+Q: Were do I find info about this thing called top-posting?
+A: Because it messes up the order in which people normally read text.
+Q: Why is top-posting such a bad thing?
+A: Top-posting.
+Q: What is the most annoying thing in e-mail?
 
-In our production fleet, tuning hung_task_warnings up does not really
-have a sweet spot, and khungtaskd's dmesg output is often the only
-surviving first-scene artifact:
+A: No.
+Q: Should I include quotations after my reply?
 
-1. No safe "sufficiently large" budget on serial consoles:
-   Production servers typically run with 115200-baud serial consoles
-   (ttyS0) for out-of-band log collection. When a hot lock stalls, we
-   routinely see hundreds to several thousand tasks pile up in D state
-   on the same lock (e.g., 3,000-7,000 waiters on a directory i_rwsem
-   or cgroup_mutex, pushing load average > 3,000). Any budget small
-   enough to keep 115200-baud serial responsive (10, 30, or 50) is still
-   exhausted by pre-existing waiters before reaching a newly spawned
-   owner near the tail of init_task.tasks, whereas a value large enough
-   to reach the tail (thousands or -1) means minutes of continuous
-   serial printk traffic, heavy console lock contention, and wrapping
-   the dmesg ring buffer (wiping out earlier storage/FS clues). Keeping
-   a small per-episode budget like 10 -- as reinforced by the recent
-   budget auto-reset and summary-line series -- is essential in
-   production.
+http://daringfireball.net/2007/07/on_top
 
-2. Why post-hoc live inspection cannot replace the initial report:
-   We cannot enable hung_task_panic=1 across a fleet (a transient
-   storage stall would trigger mass reboot storms). When khungtaskd
-   fires, either the contended lock itself (cgroup_mutex, rtnl_mutex, or
-   rootfs i_rwsem) blocks SSH and management agents so live login is
-   impossible, or the stall clears after a few minutes and the holder
-   exits before an automated collector arrives. Often the 10 budgeted
-   khungtaskd reports in dmesg are the only record from the incident
-   window.
+On Mon, Dec 07, 2026 at 12:00:02PM +0200, Victor-Marian Albu wrote:
+> Ping on this patch, [PATCH v2] staging: most: dim2: add missing
+> Return: documentation:
+> https://lore.kernel.org/linux-staging/20261104205108.1041666-1-albu.victor.m@gmail.com/
+> 
+> Is there anything you'd like changed, or should I drop it?
 
-3. Why a hung owner sitting after 10+ waiters is common rather than rare:
-   copy_process() appends new tasks to the tail of init_task.tasks, so
-   long-lived daemons and worker pools (PID 1 systemd, containerd,
-   kubelet, monitoring and storage agents) sit near the head, while the
-   task that grabs a lock and stalls in D state is very often a newly
-   forked short-lived child (runc/mount helpers, job workers) or a
-   dynamically spawned kworker near the tail. We hit this repeatedly in:
-   - directory inode->i_rwsem convoys (a newly spawned worker doing
-     mkdir/unlink/open(O_CREAT) holds i_rwsem and stalls in jbd2
-     transaction wait / wait_on_buffer / wbt_wait, while dozens to
-     thousands of pre-existing threads queue behind it in stat/lookup/
-     chown);
-   - cgroup_mutex stalls during container creation/teardown (blocked on
-     kernfs_rwsem or writeback), where long-lived node agents ahead in
-     the list consume all 10 warning slots;
-   - global rtnl_mutex or bdev open_mutex fan-outs when a newly invoked
-     ethtool/sysfs query or partition rescan blocks in D state on a
-     wedged device command.
-   In all of these, the 10 budgeted reports show identical waiter
-   stacks; debug_show_blocker() logs "likely owned by task X:PID", and
-   1440648c0fee skips X's stack -- leaving the owner PID in dmesg with
-   zero call trace of what X was actually stuck on.
+Didn't Dan have comments on this?  Why not address those?
 
-> As for blocker dedup, I haven't seen a simple way to do it. Adding a
-> cache, extra task references and per-scan cleanup feels like too much
-> code for what it buys us ...
+thanks,
 
-Fair point -- pinning task_struct pointers with get_task_struct() and
-cleaning them up after rcu_read_unlock() was overkill for best-effort
-per-scan log deduplication.
-
-Since we never dereference the recorded entries, we can just record
-plain pid_t values in a small static array inside debug_show_blocker()
-and reset the index (nr_dumped_pids = 0) at the start of each scan:
-
-	#define HUNG_TASK_DUMPED_MAX 32
-	static pid_t dumped_pids[HUNG_TASK_DUMPED_MAX];
-	static unsigned int nr_dumped_pids;
-
-	static bool hung_task_record_dumped(pid_t pid)
-	{
-		unsigned int i;
-
-		for (i = 0; i < nr_dumped_pids; i++) {
-			if (dumped_pids[i] == pid)
-				return false;
-		}
-		if (nr_dumped_pids < HUNG_TASK_DUMPED_MAX)
-			dumped_pids[nr_dumped_pids++] = pid;
-
-		return true;
-	}
-
-That drops all get_task_struct()/put_task_struct() handling, eliminates
-the post-scan cleanup path, and shrinks the helper logic to ~20 lines,
-while still capturing a hung blocker on first sight (including 2-hop
-chains and mixed waitqueue + lock stalls) and deduplicating non-hung
-blockers (such as TASK_KILLABLE FUSE/NFS or io_schedule_timeout owners).
-
-Does this lighter pid_t approach look reasonable to you for v2?
-
-Thanks,
-Jia
+greg k-h
