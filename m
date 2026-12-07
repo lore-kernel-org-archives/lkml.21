@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628250;
-	b=wXyP048BIDGAdzXPS8t9MT6sd/5PpkAYjFLObHosnfRe837Dp5JCAN87++P3pT3nIbpj
-	 qeJqFXpIXo91kAEXx16nkVtfTbLZ2BFl1Y96W7wq2zARvZWA9+jJbjnOKUyaFjH7jZDg9
-	 pteQXs4s691sk9o1eL+J/QMUWyqT4p/WSVF4Uj38loXXh31ZR+BhvfOKKGxwjr/uHzdUt
-	 LyS7uSicFGSkhXaYvEHVJgFn0QVtNg2uGtZC7yIf8aZZZTbHybecfRv189+2UaiwRprk5
-	 qASw8gzkdda9LStT++zGrXdTqIBmmuSlGR7UubB12M5vySejpsgyJTkJ5oVAjfc524g==
+	t=1796628282;
+	b=vo0Cwj86W72nel+TAXGDM1TEUQwXS9QI2YHqfkpYqzkZC3Wwu/Y5IoJrByrLB/2fCvjl
+	 Wlo//lJ8SQ52emzkFWAw1kDktTJKCNUEq1rThyICm+FBACW+wpWa7VbnGAujCvXTjf1DY
+	 HPAatbG2Qj9MtT+CVTtNupZzo7cu8It8zExJGrHA4O1effMJJBrMCBWjvWGyAkLnpiGij
+	 IOaGwooRL49KPpZXqvUx0gE3HV1aK8uScj/pdD79Tg5GSLF6DZ3fbPFn/CK/QW5C6oggU
+	 qXz3fQ7gzwrLlMuGtdtd9xnTfZLHAeqMLslIeLLX0kIoNPrD7ml7+wGauAZPEj3I1Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628250;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XBvy7MuLk/1RcTGrqoEvPb4THKTogROG8PNS28Ke9aM=;
-	b=e5aeAwQtgXFCMz/Ag3MNSjyB6/GcjWV5Xk3Kyi8gYH1dObCTAeT5ra6xIy7Qgc5dHTJv
-	 CuFI+mYlXy6GLj+iJ/UXnLqu0yOhDl2aA0EwxYR+uQP4cXCTTM4+eSCyh7MFjgvEBxhDv
-	 kEy+gTc1l6LzM91L32NflognsjdCnFdnYx4UzwSGVX0LCd6hW2vPXaRz+OvJ0dEbFXWqq
-	 jjMX5Y54YcdbP51LYgiKEr0+qawZgPsVRhGSivOPEw4R1taF0fbHCPcsNP4Mj0oE6Ohwe
-	 fvstzT/DDEhLZy9jkRL+/YXEKdK2496wttQ4uZjTgGOXlv0nEIIuNd4bff3Qtz8T/yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628282;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eQR/Y5+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=;
+	b=gUwe4tHuUMPWqtghEZemPb/lMr5DnPQF4+ntbXOIUk9rLtKzuZ6+iR0HrT9FGjzpJuH/
+	 n/2KVqukELSdQBtMVXqh4LPcHfOFXJuCxXePwAT8kojGS9nIU74yNcn1rc9TKM4bhNS7S
+	 pXRuFSKy2hOyGjAn2C3YL8Qxe7hFrpi+1NSLbHtRvoaVjBTsht6QTSb4rd8wjm1/9guVV
+	 YGpaFbviYQO7uNoXEWFGFseNI6cjhbZd1XRJcLu8AX7mnDGeHipbe8HYYGKfHPBS6u6aM
+	 HjCyFojIwfKqmp6P9+89UZCZhALovngODjrSktFSV7vz1Ktstv7gGssylvNliGw9ysA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsiY7aQW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFB6606A31D;
-	Mon,  7 Dec 2026 07:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9429D606A31D;
+	Mon,  7 Dec 2026 07:24:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9429D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsiY7aQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2331F00936;
-	Mon,  7 Dec 2026 07:24:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628249;
-	bh=XBvy7MuLk/1RcTGrqoEvPb4THKTogROG8PNS28Ke9aM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IsiY7aQWITGeCMdLIVhXkQfxXgH+cJbU6rjuZjoBqPILx9vCIf/qXqNnMPun1cq0Y
-	 2OxIcZ1/dFc9UzZ36reITVg1SlfY9lYiiQjeWXNrJHolDsneCBRGVBqZoTifF+NzmA
-	 RlNXmt6GEL09VZ/U4jKCtMmV6GWda+sxc3p1LyLJ3kmH5a0t+J4Fn0npB1PosNDoer
-	 1FQ4xzyQoEzAF9JF1e5wKENyZNnQwO7rCuLd/sryCax38ZCtpHDhQV7W04MCw9093M
-	 L2TtZViWviYfZUWHSMzccNkphnOXjHyawy/ouyqOrKp2TRwh3c71e2OCSigtps22Mb
-	 PI0n6qV6FN6NA==
-Message-ID: <21ba2ae5-743a-40c0-b047-e3e6189c9dfb@kernel.org>
-Date: Mon, 7 Dec 2026 08:24:00 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=INBfidkr
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770FM0209478;
+	Mon, 7 Dec 2026 07:23:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=eQR/Y5
+	+Dra9mkg1lBMNsU6ecLLdMryRIJevd8jqjq4Y=; b=INBfidkr7QRXZfiRm8fXUC
+	X47RnggW+L2AEowLgo1NzSsDOJ4fKF2clzRPKzJZ4C/zkJD90DRs4gYZngmLobhx
+	OUp4GXVwDXKYECaDcgPVQW9xRCas6Vtcy94DJziNOCUI8i+Oziv1DQjA1RRCJaFC
+	vjUfxpThdHY5jMMvtsRWQHMt323zeMyd6/VbYorqkQarGcpIt8WE0xlLY8Hpy3QM
+	2Y8F30EEEb7XGk7dDX+eIkcSa9cZy6wl38XA1C8Q91bl3ZfNvjAlOU7GC1pCrvQQ
+	7TOcySzlEd1vdEeBZubuae9J9sGWWam46kiRaU2Ujp8yVbOh6XocoOAWleOQppNQ
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7csys-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:23:29 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nIlb2034500;
+	Mon, 7 Dec 2026 07:23:28 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpm94f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 07:23:28 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B77NOQd46596596
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 07:23:24 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8C6A220043;
+	Mon,  7 Dec 2026 07:23:24 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5DE2C20040;
+	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
+Received: from [9.39.24.68] (unknown [9.39.24.68])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 07:23:16 +0000 (GMT)
+Message-ID: <4237c0e0-0fc3-45c8-a91e-45c85ca4843d@linux.ibm.com>
+Date: Mon, 7 Dec 2026 12:53:15 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,109 +87,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for other
- mboxes
-To: Icenowy Zheng <uwu@icenowy.me>
-Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>,
- Fu Wei <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Michal Wilczynski <m.wilczynski@samsung.com>,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
-References: <20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
- <179662345195.586375.8520878504877754859.b4-reply@b4>
- <80d760386363bd5b68519484e9542538807b297b.camel@icenowy.me>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [RFC PATCH v3 06/13] powerpc/setup: Initialize sbm topology based
+ on coregroup / NUMA topology
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Srikar Dronamraju <srikar@linux.ibm.com>,
+        Vaidyanathan Srinivasan <svaidy@linux.ibm.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>, Chen Yu <yu.c.chen@intel.com>,
+        Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org,
+        linux-arch@vger.kernel.org, linux-s390@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org,
+        loongarch@lists.linux.dev, driver-core@lists.linux.dev
+References: <20261001192849.74788-1-kprateek.nayak@amd.com>
+ <20261001192849.74788-7-kprateek.nayak@amd.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <80d760386363bd5b68519484e9542538807b297b.camel@icenowy.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261001192849.74788-7-kprateek.nayak@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX2CRRifpan8Rh
+ Pg/eFbLt9rUGLR5eWTfw7V/vb7KxvrJajQ9fkWc2Uj252HQ2rKc3++muHn9V+xuVSSGMAlh/CVX
+ /vnzVW0pE9Mn/N/z5othDXtN0AVg/JV7+2j3KiJY0+FjcJo6h5w0sgUgoQM875NmEFJ8MLGKOZ8
+ kdy2IL/iILseM6T16azrO+26Dmqs5XmWDN+x+6D8gfNumzg4p2HnpBVhZ41g1wPDOlGthRvRXgL
+ NgzM+1a2PV9BpLVP+yMUHUq+Yqp9tgXoC9l5SNwTTKdmSGwnzVoULBUOaHu7Z4X8poLYU+OX6y5
+ M/Q1i5BvZiPk3OnTvlKeDnWuqNAbFhXKMfVcwsoTulfoZBIPTJxYQbNm9eYFrRWxl3MWAXgAcag
+ fIQmelf7VyHfdXpu3uuV+pak4E1V8jtpBj9Q5jn68h00IAtgX/crTlaT3lj6vfoiqnY37RAb66x
+ YUdISUP1iHjIMgxF9cw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNyBTYWx0ZWRfX7xg/jKbAYRTj
+ ahQHeFu7bVdR2t9D/P26fBsBIna+DAxc4zb56iDKJwxhbP9YrGOTgxNiq/KQxSbJc37pSTDQgWE
+ Z3fWTBdE7rOJ4KdF5KGtcDlUg0LCxRA=
+X-Proofpoint-GUID: fP3VmTnqegcHUoTry1YttatZ1oq662gC
+X-Proofpoint-ORIG-GUID: GgRLtKAYfFot-oiAfwOeZ3oMPeKqO14Q
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b165ef2 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=jJrOw3FHAAAA:8
+ a=kNdJqdetL5yr_ruLju0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070017
 
-On 07/12/2026 08:21, Icenowy Zheng wrote:
-> 在 2026-12-07一的 07:04 +0100，Krzysztof Kozlowski写道：
->> On 2026-12-04 17:32 +0800, Icenowy Zheng wrote:
->>> The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
->>> interrupt control registers is in the Nth 4K page, and the other 4K
->>> pages are 3 individual channels, so mailboxes with different ID behave
->>> differently.
->>>
->>> As the user manual assigned names for all individual mailboxes, add
->>> compatible strings for the previously unsupported mailbox with their
->>> name at the end of the compatible string. The currently supported first
->>> mailbox, called C910T, has its compatible string kept unchanged for
->>> compatibility.
->>>
->>> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
->>> ---
->>>  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +++++-
->>>  1 file changed, 5 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
->>> index 0971fb97896ef..2d548abe8fd6f 100644
->>> --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
->>> +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
->>> @@ -17,7 +17,11 @@ maintainers:
->>>  
->>>  properties:
->>>    compatible:
->>> -    const: thead,th1520-mbox
->>> +    enum:
->>> +      - thead,th1520-mbox # C910T
->>> +      - thead,th1520-mbox-e902
->>> +      - thead,th1520-mbox-c906
->>> +      - thead,th1520-mbox-c910r
->>
->> Missing users, so this patch is redundant/pointless. See also
->> requirements mentioned in submitting patches in DT.
+Hi. Sorry for the delayed response.
+
+Regarding the LPC discussion we had that powerpc being weird.
+https://youtu.be/Fn3kbVlcSjQ?t=463
+
+That issue of node id can change at runtime is specific to powerVM implementation.
+It doesn't exist in baremetal powerPC (powerNV). A powerVM is still a virtualized
+environment. Similar to QEMU. The difference being in QEMU full topology is
+presented at boot and if hypervisor ends up changing anything underneath guest will
+not react. In powerVM when that node id changes during DLPAR it is being handled to
+optimize the userspace allocation while taking a hit on kernel data structure allocated
+at boot for all possible CPUs.  I believe it done since userspace allocation/dynamic
+kernel allocation of memory can use the new mapping to get the local memory, which
+usage usually far exceed that of kernel boot time allocations.
+But I don't know by how much, since those evaluations done predates me.
+
+On 10/2/26 12:58 AM, K Prateek Nayak wrote:
+> Initialize sparsebitmap (sbm) topology based on the coregroup
+> information. Each coregorup gets its own sparsemask leaf.
 > 
-> BTW I see nothing requiring a mainlined user when submitting DT bindings,
-> at least in Documentation/devicetree/bindings/submitting-patches.rst .
+> pSeries and memory hotplug are interesting since a hotplug can place a
+> newly added CPU on any online node. This requires special care to allow
+> estimating bitmask size considering the worst case scenarios - each CPU
+> onlined is on a separate node, and this is a new N_CPU node.
+>
 
-Hm? There is exact paragraph - point 8.
+This is true for DLPAR CPU Add of new CPU. It can come up in any online node.
 
-Best regards,
-Krzysztof
+So strategy of placing all the non-present CPUs at boot into one leaf may be
+reasonable choice since DLPAR is not too frequent IIUC.
+
+The numbers that I had shared in the earlier thread were from the system where
+present == possible. So large number of sbm leaf traversal is likely a different
+problem as we had discussed.
+
+> Platform may enforce a stricter standards for the CPUs being online and
+> what nodes they can be mapped to but the current implementations makes
+> no assumptions and considers each CPU can be onlined on a unique node.
+> 
+> pSeries systems that can hotplug CPUs (detected using smp_ops) use the
+> NUMA topology instead for sbm initialization. arch_sbm_cpu_instance_id()
+> on these systems use cpu_to_node() mappings to match CPUs to sbm
+> instances.
+> 
+> XXX: This requires further optimizations to shorten sparsemask
+> traversals by keeping the number of leaf nodes to a minimum. If there
+> are nuances I'm not aware of, please reach out.
+> 
