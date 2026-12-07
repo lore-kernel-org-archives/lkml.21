@@ -1,84 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668900;
-	b=n7wy+b1nSY4WvNQqrfAuP+7gD7sekXYdiLrDfdLt83lHNacPJ33qPysInYZCGy6mLQns
-	 6QC8BayZDObDP5iZq/N6j3sfBHfaejal32Hgmn1Ny9b7R1pb8S0asQ2HKA482T6C+x9bS
-	 jatWPoeMe361CEFREcyXAvOT39GptkoVlhUQZmnuMCfb86Nf5bdkhOyYsl0z2nisEixxV
-	 wmA9Tg6eWnfB0kHO833RhDZcfCsBdBpPlq0H003/SjsKkQX51mYGWPzrc9qTGovNkKBg2
-	 onHG0phO7UIGLBZ5X4Bf/iDmUzHavTcnMxiJuAeEXlnNlz31vxlUPaOMi1hBNqCRHWA==
+	t=1796668928;
+	b=aBfHfaC0bcxmRMckxvICp8K56vDJBjA2ZLMpAgsmrmo+2VQw1egiAeVT9kooZImOEoqO
+	 m4tzKXMwtrj8CSgXceTDhyCKimviC8ecgP7AgWpVDrDe8grm0g4r0QLDqkJgJCv5TvqP1
+	 xw2pydsaT2PWKfBZwHY5oR26vQSNlSXDrqBDRmBxH2dACiWEeRpVDuwB0Yl2tedfZM4k7
+	 iCpXw3I18bO5tjanG650kin/bERFgRQ9yIiHshYQLniHmUIKioHsOz+kjmwhF/r/Q0ULs
+	 EF4SUJi1v2gnXQ0Vf/DVULmM08yEB09Nju/MAHYBS6Pdlx+zA8cR9km8aQecoHxsLjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-	b=fVa9PvpqzND0FCzjJFnKPr+ZTBVvAhyFvVMdX6dGthrPZGZUZ/GhF0Ifr96yqTMwDJ3e
-	 uYk0OkOdpjRD/kbz38cgMsLNnvuryHh4+yX+/aFgtqtBl+HteFx42h7dSN0inCgM0TMGu
-	 PsSUJQ0dshCJi028/FgnXboXD3yEFZU+XzlG9mthdOjcWxl7suCX/+ViSgKa2zdGmLQSt
-	 x2E9fc0PMhSvuwZLV7Y/UmqdcOBej2roo1Tfk89nmPyXC8P+xy77PVZsW/CC1/V6+CAIF
-	 fzAR+8BytbkR9XGY4Z4DyrTbZ3m3dr4YQocqhgjhzmLAFqniP2pwbNpwqKQyNEAEWwQ==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=LnaEadTqV3KQTI6aM0nevvacPDe3Z0GFV2JsXpfC8Gs=;
+	b=AWzFoI5GQ3FfiyJisRpA2X7qZL69qfCM2CtwhTdXH9BH7/2/1VnzijZIgKFp9q7tGKd9
+	 ReAvjKPWPPDw0KbOgGbohEL2JSdRRZ/LGT0tDI4MmR+RZ4Td7ftNxQMg0jPDijYKYtZuj
+	 iCEOuiU72ZR70Aew29wmFWv25KqCn1OdlVnG4hw1v4d/WOcR0lbimhvyhiSLhEeKKwYO3
+	 K9O7DTqLTSusBz1wXAw9ecxFxeAVRhMXzHno4C31QhOG2beQggo9ORF3RsyrE1j78gRZ4
+	 8dmh7yVhLSMYyNW7ISZzmVE4ZhGwznDkaIwhPDeZ1MD9c8uZ/czWtvUtuU/meeW1npw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P9KoPiZk;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LOyLdk8y;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCCD606A33C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:41:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCCD606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C520606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C520606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P9KoPiZk
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b413997581so2181149a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:41:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LOyLdk8y
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso33302025e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:42:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796668899; x=1797273699; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=P9KoPiZkJXhlznhDOW0Kw8s5vfqF2BP0renQ97iPkH+ARA/1opvATzJNANPPwT68tO
-         DV0P6StcxpVEwr4MdXPvc/yo99gi+/MIwvtIW34TNpQpcACCNokj5GouJ7PxSG2/QzO9
-         w/xRw/VKxuSf2we6RArAMtV5LzW9pibygGZGq3vxb0CJIkL2VfhZFq4AteOxuVdjRYh1
-         IHVOT0Dc6CUmAGpF+sDVKipYVBA4Qn6DjxzoTaBdIiT8P1UztjnUUf8HJCWf+VgGd/5R
-         10XpLVylu/LUDKIMev42N6Iqr9ro1wv6BXXJkm0IHm/ARb7g9Qj5BFpEQiMEOuWJD52c
-         6iBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668899; x=1797273699;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796668927; x=1797273727; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B4y02iVM+5sTJd5vB3pcgE0ycsv7+tyfE9hz92as3qY=;
-        b=X4d2ljqPKxLI2kmSNDTQtbbnTi86zXMfal4v/AO3qh/0rkEDJZXPM9wbeOmWu59Vx4
-         w9QPMInRZU8BsQ7enyyX/Zop6fYUzPTnLpV5m32jz9jk02nmtY79R19Y1nbBP9OERnZS
-         9udGGAHh3qG73JG/yavRx4caPRam4H3NcNet70m5svvSyYTcU7/Vxh4pYLCBm6X/mxAO
-         Hp14mJfNfdE7ItaNgv2XfKn/WwgzhOZgArphGztQPmNdOaKRhZCnKT3xsQJ9jZ4Ojsds
-         0h2p5JeKjieAsA5fhgva6grVZhjutlHQOTiqcw1Pq1gFlsfHzswfWnHAS/C6VgMnbOta
-         A7+A==
-X-Forwarded-Encrypted: i=1; AL+hErEv5Nm9z6zspBQS5CgcZuvHP2OUj3SzS02w1CxMyB7rsNOQy7HERnojHHf8rBekMpC1Zu7Typk+kVc0zow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJVOkYZy5f/il0ZSQ5w9zrads25T850hWwO6a7TR2dVqTWyPhG
-	Ds6dnhATVbDwpgxyOhmnaJzyf3J3Zk0yVKhFedkuf39WyVX72UgfxVR8KVW4rAatNg==
-X-Gm-Gg: AZFdTZcmsyXIOsuP92bl5ghMK2kS5XpIkk+cih+C6eDeDV3XYxbK5ORKkYI6v9EgYHA
-	siMp8IeJt7AVZq0+blWjgk7WyHFOr3InT3OwvyLerBkZtbZHE/ELILniO5dZ02tZ0nqZT5WTdT6
-	XJBS0OdZWln5NasLuJOqg9pLVo5gzi3p+2ZbyY7bQafHvuMc2/UvofC9/9h1bu7wMt0J/JvOLmz
-	zLwOmRmGgVzO7scUiSyBUOqktKMwBuPKi+3RSw0FCAAkHtmc2nI+AfWiwy6I95k2c1lmzPVSP3M
-	PPEUYsGoDa6E4P2N/W1DJV+AAMubuPxexOAzvLqk2tayOQaVJQnOgmQA+ACw7mNIcg2QQ/4SBCG
-	Xw+AsmBHTga+6tWsSYd/47KIOtPpZlklqRyxwLcW3GDZXJCpXIBPqFw66JyFz+Rz5DAK4dw5sYW
-	nZuvXBRuWramZLZe3Ra3VNlc6Ol4d37X8WHxkO2bWz6fhz0LQ2gmDB1sUadTY4aZO0Hwr3sNWws
-	HnaqxURMH0Zn2ZhQLKBJ4C0oivn9da+5Bb4dZvpQG5z2DtqXEOWlBymgAfetEg64P3j/PlGrO/o
-	IT0rE+fbfYyLRPRQQe+PhBY/DXDCOOfiWMssRzRiu5SYqLYrKaiCK99Q760/bL6E
-X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr10289026a91.47.1796668898533;
-        Mon, 07 Dec 2026 10:41:38 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bde0d4dsm406715a91.14.2026.12.07.10.41.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:41:37 -0800 (PST)
+        bh=LnaEadTqV3KQTI6aM0nevvacPDe3Z0GFV2JsXpfC8Gs=;
+        b=LOyLdk8yxTbTHefOhrEcIlHb5JHRYGL4VfXskyX4T67rRTghaqImU2B7guMwMHhCNE
+         L7I2G4ucwmzugfTaKakx2+B5AQiwSOUiXB3/z9LiKayBl7FeVJRQHMTr/3lDprHbK9C9
+         wv966eJWfZKBHPzujhbZaycVKDkQaSft6nwhd9ozaRbYTmuLzOSM6y6boVZTuGkWMBxJ
+         HTCNPnX+AuVdo4dCJ3QECPD5ZVjZZv7FE53zlYh/wpDueKAyDVpi93xmzxH4u1dpPv8q
+         e/yAMs0lwWWvqBVu99tqWpiT4fAAwUY6m5uVgwUoIXUDQKP4vP/uZwyn3z9pQ5AkSZhh
+         m0BA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796668927; x=1797273727;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LnaEadTqV3KQTI6aM0nevvacPDe3Z0GFV2JsXpfC8Gs=;
+        b=f8SjINtcPOstkWp/QUlzQbtse3sGZCf2J6n5OojecyJ5Hd4GwwBSEwDGCEu/bFOyaf
+         //eKW2fNBC7LsGn+mkhJopOyfHG79KkBA79Fgomi5890DspYBK34seuFj44+Y70UmeKi
+         qqpVRfGlQ76spwvIp2q9mr6TMYuncmDt8AtMWQ07YpblyXTKn5LjRSVrrYJxUZ00KG6C
+         mg/YFb/30paH1D3wsf0AaZU39bbAkVrZoRtGcWIgCLUIHLyP8fbTWLtGSC68Qo0nATZm
+         YZq1BrodHp79pijJh2Bdeo8yjouKu1IKMKqkIkcDmG7fYpkU+xr+lWGyeRetuv9shX8m
+         n2ug==
+X-Forwarded-Encrypted: i=1; AL+hErGU6vKuhZHSAYzPCSuM8aekiaJH7KFzo2uQbUoRt2tIuv7me/qJvlQBv6affsfJ3Vm7gkinyZLw07Eo66U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IRaWNAeoBRGGhYFyzsl8n6qLVvB60yx21KcUeGW8x4vFtzCNs
+	sarkhstkAhXA9uOjKQHyY8R1qARnjKBQ6vwNyWCPuwK47L6z1uaEfCAj
+X-Gm-Gg: AZFdTZfoY3gCcfI7TaoEl3GtXyeWzQVA7mFU/z9YFoZF779D6wj3oY/448FufQFVZ1N
+	AgsQODQRMF8D0LMf+4giyMPetoauczuAIEl6Bld8vwEYvgRDB43iQZGmMUw+1M/QdMCUviU8dna
+	yauVS9/6QYYvMSe+mbZYtAgATlUrBal5CO7FM/NlQ9yah4FOWw17vNCpjNytmIFwn1M9Q1eX6t/
+	505wdq4rBCdoblxj7Rm/6jrnFHFeOd/k0JP52vUXaFcUO5g8ivUyutzh8HPAp2s7oP44deaRVC4
+	rY+Xef5y2sTw8zMsDT9rIYQJv41AcqSh0Cs+yyIVcOJVrpGryFbZomWzdJOHIByo5mAa4jEicXs
+	QNlNk82jVk4sEFAHDC8tu0nrhrzATOPHtWmqkxCvJoapC4Eg59v2AfZ0/JD7G/Sfj0VloJQhFOQ
+	l7a7Bm2zIVbed3mIetMiq+IN5AUHKz2NoQCQePrGcyQI7XcZkEgwstS7d+aRagVpL7s6BQDfRpv
+	PX/CswPPaHd8R1MYTyuMQJyGbWcEWClbFJjhD5w9n+2FwedgoRAnDdDlGj9Nr5mycHhyHdHfOOX
+	tioMWA5Jt4MoGX6kScmGh5fSF+kPsTYrvzDa8oR4
+X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr226363705e9.20.1796668926470;
+        Mon, 07 Dec 2026 10:42:06 -0800 (PST)
+Received: from strix.localnet ([197.250.49.105])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm6470625e9.3.2026.12.07.10.42.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:42:05 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+ Navid Ghahremani <ghahramani.navid@gmail.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ mfd@lists.linux.dev, linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
+Date: Mon, 07 Dec 2026 21:41:11 +0300
+Message-ID: <nsvnPEOCQFCLVklhhR9zXQ@gmail.com>
+In-Reply-To: <20261202171205.GB98551@kernel.org>
+References:
+ <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
+ <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
+ <20261202171205.GB98551@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,88 +105,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:41:35 -0800
-Message-Id: <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-From: "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
- <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com> <axPPWzneNOTaBbiA@wunner.de>
-In-Reply-To: <axPPWzneNOTaBbiA@wunner.de>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPartYX-tyRuTRlegKAGqzU_ElQ";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
-On Sat Dec 5, 2026 at 12:46 AM PST, Lukas Wunner wrote:
-> On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
->> My plan is to keep reserving DPC Control in pci_dpc_init()
->
-> I'd be fine with that.  An alternative approach would be to allow
-> multiple calls to pci_saved_caps_finalize() and have it reallocate
-> the buffer if necessary.
+--nextPartYX-tyRuTRlegKAGqzU_ElQ
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
+Date: Mon, 07 Dec 2026 21:41:11 +0300
+Message-ID: <nsvnPEOCQFCLVklhhR9zXQ@gmail.com>
+In-Reply-To: <20261202171205.GB98551@kernel.org>
+MIME-Version: 1.0
 
-I'd prefer to keep a single finalize. Eventually I'd like to fail
-creating the pci_dev if allocating the saved state fails, so that no
-code has to handle the saved state sometimes not being there. That's
-much easier if every allocation happens early during device setup, and
-allowing later finalizes would make it harder.
+Am Mittwoch, 2. Dezember 2026, 20:12:05 Ostafrikanische Zeit schrieb Lee 
+Jones:
 
->> and have
->> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
->> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
->> behavior of restoring DPC Control only after the DPC service has bound
->> to the port.
->
-> We've changed this cycle how the kernel decides whether to instantiate
-> a DPC port service:  The check at the top of dpc_probe() is gone.
-> There's now only a check in get_port_device_capability() and it's very
-> small:
->
-> 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
-> 	    host->native_dpc)
-> 		services |=3D PCIE_PORT_SERVICE_DPC;
->
-> So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
-> pci_find_host_bridge(pdev->bus)->native_dpc".
->
-> Those changes are queued on the pci/aer branch:
->
-> https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=3D=
-aer
+> > +static const struct mfd_cell zx297520v3_socsys_cells[] = {
+> > +	MFD_CELL_NAME("zx297520v3-socsys-reset"),
+> > +	MFD_CELL_NAME("zx297520v3-socsys-power"),
+> > +};
+> 
+> Where are the drivers for these?
 
-Nice, that's much simpler than a flag, thanks.
+The power driver is in the next patch ("pmdomain: zte: Add a zx297520v3 power 
+domain driver"). I'll mention it in the patch notes in v2.
 
->> The one difference is that pci_save_state() would read DPC Control on
->> every port with a DPC capability, since saving reads every reserved
->> register. My understanding is that a read doesn't count as modifying the
->> capability, but I could gate the save on the same flag if you'd prefer.
->
-> Either way is fine, but perhaps checking the flag is more consistent
-> since you have to check it in pci_restore_state() as well.
+The reset part isn't there yet, I plan to submit it in a patchset that adds 
+support for the Ethernet controller. I can do one of three things:
 
-At the end of the series, the saving becomes dead simple: one pass that
-reads every reserved DWORD. I'd prefer to keep it that way without any
-per-capability logic if possible.
+1) Simply mention this fact in the patch notes
+2) Remove it here, at the cost of an extra patch for adding the line in the 
+Ethernet patchset, spread across kernel subtrees
+3) Send the reset driver in this patchset - although that will just move the 
+unused-for-now code from one place to the other
 
-But since native_dpc is set when the host bridge is created, before any
-devices below it are enumerated, I think I can get the consistency you
-want by applying the check at reservation time instead. pci_dpc_init()
-would reserve DPC Control only if the host bridge has native_dpc set.
-Then the register is neither saved nor restored on ports where firmware
-kept control of DPC, and save and restore need no DPC-specific checks at
-all.
+Please advise what you prefer.
+
+Cheers,
+Stefan
+
+--nextPartYX-tyRuTRlegKAGqzU_ElQ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsW/ccbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoi4XYP+gNN14OUt31laHh760l/
+BQtzWKJNyp10jEQJeiFqnD5czNXC2VKeACDHhF1tGCeDkw/+mc4IdPrYsgmHDxUZ
+ZGN2RlOuilRnvVocbG1I5riQCQckHDL5MeiSaLmrhsy/ZUO6kZH9WTxCgMB1ZjWT
+/9kvT/R6HTOX9oxihqemccLzATqTjBNQT/oeia4QzkfMuwH2merl5Nzod+l8CACq
+bp3ZYaB+kFUx3RCxON1WhghOjlPKzrHJDHsTC+n3LNDBpSNJNepWJLqRKH3HOUGH
+wGQ9+G35jERYQB4WkickPKnzUA0YzoO632c64I2dl9+krqlhZ8Eh3nbJRhDTW+NN
+UfMikWpXcq2h+HCPjxiKHIvxe65/ew1LhaO80HjpyWMrndyuaVr1OyxtNMcKbmGN
+ujNdnWsBPbPjAxT4rXpf2VDilMjzy7s5xAix8140uEu5TcYfhrdMSnUS8H8BDWKz
+hm84sWs1oS6fxRk0PwGrFLihadUijLQU7v1P4mZePy/kWhJQRldmNaKdRoRgCHjK
+k0Xwk2O8cBEc5e93FnuJJO0hqz/yLCVU74MrwAixMwT8bK//FAwTApbRUwjWtSl1
+c4Ic2LZWJQsk/ahYW/uL7irG+wAfm1nzEMmdn+7W1ggmvFvtPiagbEyX+DJrA6Fz
+lc26PwsA9ijMCqtCGxN2WPdH
+=QlQp
+-----END PGP SIGNATURE-----
+
+--nextPartYX-tyRuTRlegKAGqzU_ElQ--
+
+
+
