@@ -1,108 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607366;
-	b=IAtcoO7XcfROXpAy3KuA82HuODhYp8bdUYRRQodiD1kpj0OoWau5DTQEmC2kR37iSf+2
-	 lLGrB2VbpTHjyV04LUi+95AW2RWXtiwZK8hsbipdLM6L5mMBA+NV+6xZNvT3vKrPX/j5W
-	 Vr7leDSzJ26Ibyih6pkcHiOWT3n8nNaqI26pnMVxA7WAjUsnX9No260BUxnkJCbCTooNS
-	 xRWVuuSzrnRg6VrdhH5MBjbx0bZM3KRiPBV70jiJOlhsukxGP9gkRvtwnbg/tYdC2VoPg
-	 wcco25Zg/Vfi19oxcxd6eVytVhk6DC5e99foh9Cj/FFe/b47m1AN8T1wTfs+uUWvMaQ==
+	t=1796607367;
+	b=ovifgedsL+uB37U2hYmcnTZr+NmlK+H301iz/v85dLeTGL1m2nM0VI2hS6xIkBldtxYF
+	 FDuACqDKNg3Y/HYZSb1joBqEeALKjFitVx5+zMeQbzWmBmqcBA9WC9dUrGh+kVD4W3/lx
+	 E5nr5jQr8TSrpQ5Jc4VqJ9tg/uwcKlsrYido86m2svrnnRDC5D5nCVJSEToa9CKeIMdor
+	 EV+4F0eLj0sb9rxSyUoPsANvKKaZP1ckfdD9UUBKZvpZHzMikWOIu1E1OSH62/tSd3dKw
+	 wHRXK++XgwfPaxMleQQUBwFaIJW1jjUmXCWJ1LLZg2SMA6QHL8ZYUk579/sSjgbxn0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SDxd9jQmohamiUxSd6R2TvQiZ35mLzC2zb/wJoqmst8=;
-	b=y6S/bnR92ucsoHwIv7pPcQWioo/BEU0GpuuUva4EYl6IfewpuDKz20EYvJynHx6n5gA/
-	 Z+7ZQMyo+wgl6+66Sg8eGdGJ7Mxk50Mp3AwAvKXeUrbJ8K8xHqVIvyqZ/z2h+E0kNtSVx
-	 JNUp5J7kdPSl+uk7pAnuru4nsAMFYEHrk4po77t36s4p6fN00sA8rxQ1M324tqXFECfxL
-	 K2/Kjp8yqu2NQNZiUUpXpZAHv31AzBAX4jmHyvG5PVBnI91OfbnUasBlz7j/lSKDLQPl5
-	 k/FfmFD8+rZ6Ot3CaRQ3Z3eEYzaeOtHx24mnfxdKQCXFvmKrxt4bxu/0FfY7tjUIkAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607367;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=0XNmbbLFuVCEdyaDXAwK98ij6Y8Rje4xXWS/fWs9nuY=;
+	b=oxZO4nm4d4JWaFvnv+4GnHSP8AF9O9ufeqvHc9AjbGDcEujDNBR2RE3K9jHfnR2vhWxu
+	 f1fyKESgyoe/CFrYLsvsd5D1T6SfUrARX8cDPA08lCEmHTbcw+Ku118aHiUvNMph/Cbkc
+	 JeUpin5SEL0urJSBa82LKmBcULBbCagunkJ6CwWeC/h5j+gGF02fepWiZNZz8wCHo9GE6
+	 dphSFW75k/MceMJ2UV2goHTrH6bOWLDAgSCpiRih7VzP/cyWDy04hRnXY8yrK9Sz5Y8Ms
+	 vh3UHPYtNOE+JVICQJv2vmjHrUHqLE4oYZxfo5X8lqqTaVNuPDC6G8Wpzs15kZLupBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LktL8itJ;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=J42AXLVT;
+	arc=none smtp.remote-ip=160.236.53.155
+Received: from mail-m16023653155.xmail.ntesmail.com (mail-m16023653155.xmail.ntesmail.com [160.236.53.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79AE606A326
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79AE606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A284606A31F;
+	Mon,  7 Dec 2026 01:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A284606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LktL8itJ
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2217252f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 17:36:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796607364; x=1797212164; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SDxd9jQmohamiUxSd6R2TvQiZ35mLzC2zb/wJoqmst8=;
-        b=LktL8itJrbbqEOnpF95uuMp0MlnpqBFIoXa27+h6rHSJw3ZdcF61uLHNFFLSdjOZ6L
-         bl4pcM6sd0iIry2bZ3gJ7jy7kClh2LgMk2lGzJCjARYgBSxt4zjKLuoWqaSV6EDXUp9/
-         VXO/GFiqwgsTsQXKL6dZDcQ7nme5ZOBlGsRZyJb7kLj8rcvHVyO3gHPCpKM6zUBSls9p
-         wMpAu835NsEoiLokhxSxKEbeiOc/3EvwPWkirtVowDguj/g/og4HQv9dKXnZan8bY4RP
-         WPCjccC+wwpxJZmOrzu3dLCD1NNB9IeTJyGPXN7gD2aQ+2OAwXsjuV+94CMDGQrqh/b9
-         FAoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796607364; x=1797212164;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SDxd9jQmohamiUxSd6R2TvQiZ35mLzC2zb/wJoqmst8=;
-        b=nZvmmUwa4Dt9TXBTS5zYm/eI164lvnPS6l0qbIvsJoiWUE68MYixmx5FQiHZJwRKCI
-         DdWs13kGlOLn0oImEzxzDFZAdCGZPjqrW2i6JX6N0V0cd4kfaTsvBnVVTYu4FQF3qeWK
-         8RWkTUZ76ng++MJeH5E9DMxwCJiS/iGxj9hzJTenfC//hSxxJvz26VDVrL2K0RssCf/7
-         MmP/WprVrTd13Lj721v0UtmJfLGXlHRT3E2ZfPXTJsMiIwexcsZtLpQ26DJVSI1HQxV5
-         u5cpgl1wH0ASq2ySPw/g6EvOMIFij8fZ9bstitcF89gUZuUgHiPHGzdVqvOk3utM+hW8
-         XETg==
-X-Forwarded-Encrypted: i=1; AL+hErHEDYCtYHzdbhfH6QMxM3BxWYSycjcLgQA08X+z5IE1NYWYZJAdL5poqTMYEqTjQT4TiA1kYbqXD50gBbc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtu56sI2mC6GmlC71qsWkJ511pGUgBBKBvYJI0Cix0J2KeIgVU
-	FD9U2Uw7f61EhBPQZ6oASZrO35JuBttD8AXkRuzANxGXOpChwKIbWn00
-X-Gm-Gg: AZFdTZdeT3ezk1lKVvWXIDjH++NDo7/9A1B9zbsTLaz/tzVuaG8ai9KhZM9aK0piCuc
-	kKBr4GNkABdyRoiOgpjuWIfmUhTbuKCJN8s7wII8GSK0Vru1rVN5PBqzrWYBfNDLdGpTtfXg17z
-	i3+03JL/K2QIs6w50/5O6c4e1I5GV/MPzQKxAh/dHOrlzM2n/j71di9ha+tZls6zrRULiwiM6up
-	7vVAXn/haBnUBd1BpU8VBF2eiv5Sa5i8f3Q7Ji/ueWU81+yJ36eLCyQTlQSSX8yolIe10yFNqQy
-	7Ql+fI5oIy0AZKC62wukfxFiAdC3z5grh2CT+wOyUDkwJsFZnRDQEArRWUkx40wDjzHJri7+P23
-	W1vagAV/b4M+cFKTp8JcIEOAZtOu3GaEki3j7i7Ja9Oii8S34dck9p0pUE+JqUk2e/ySUZoxUna
-	fMKK7lDpJDaJ2NKuRYZjqiXFlOColmCyalJGAhmkH5WPjnzF6h//NyOLBHS9d3KsFm+XMs63p8n
-	muS0wa9+N+epPX9BMmSNG/lazhNEHIdI9nBxVLKHSxpEkn053mRPH9tG7Y76KaGc1OYhhPyKC7e
-	jZq0idYjtFzDRle8Fn51cm3l7ly4w+HP9itQ4qqmQNH2iU1xZ8bdVHOi3fk336+NDCvnAmZcHfi
-	D/e3J408c2TvYNrzo0zl8vQY3AA9h7TSMzaby38fk
-X-Received: by 2002:a05:6000:4714:b0:4a7:1613:7206 with SMTP id ffacd0b85a97d-4d1ec16d2f3mr15481506f8f.47.1796607364147;
-        Sun, 06 Dec 2026 17:36:04 -0800 (PST)
-Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm20367225f8f.19.2026.12.06.17.36.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:36:03 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
-Date: Mon,  7 Dec 2026 02:35:28 +0100
-Message-ID: <20261207013537.329845-1-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=J42AXLVT
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fe9e9932;
+	Mon, 7 Dec 2026 09:35:53 +0800 (GMT+08:00)
+Message-ID: <0b0469e5-e47c-4ac5-aa89-4e1fb7639f87@rock-chips.com>
+Date: Mon, 7 Dec 2026 09:35:50 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,100 +48,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/5] drm/rockchip: vop: Use the RK3126 LVDS output bits
+ for LVDS
+To: matemolnar88@gmail.com
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Albert Esteve <aesteve@redhat.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-kernel@vger.kernel.org
+References: <20261206-rk3128-lvds-v1-0-09543f8e1e9f@gmail.com>
+ <20261206-rk3128-lvds-v1-3-09543f8e1e9f@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261206-rk3128-lvds-v1-3-09543f8e1e9f@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24e24a16803a7kunm060c6ceb41e6db
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSUtCVkoeS04eS0JLHkhJH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=J42AXLVTqAREG5f18P+RpjneBVUlsW+oDE8ZX+jGJs7WnG4YspJoDjQe+rNEK45n2UetpuyFUaghiFubNa/IUjy26BcOQUfva57udQXAkEBy8zcdkY8M/NGBBe7VFv7+WXMKdcGhjtKTbesqeeSvZLwKdoiitykZUoSXRqv58mA=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=0XNmbbLFuVCEdyaDXAwK98ij6Y8Rje4xXWS/fWs9nuY=;
+	h=date:mime-version:subject:message-id:from;
 
-This small series adds calibration support for Airoha AN7581 and
-AN7583 integrated PHYs.
+Hi,
 
-The calibration logic is quite big so I decided to split
-the driver from the mediatek one to keep things organized.
+On 12/6/2026 11:08 AM, Molnár Máté via B4 Relay wrote:
+> From: Molnár Máté <matemolnar88@gmail.com>
+> 
+> On RK3126/RK3128 the VOP has a separate output enable and dclk polarity
+> bit for LVDS in AXI_BUS_CTRL (bits 26 and 27), next to the RGB ones
+> (bits 24 and 25). The driver currently drives an LVDS connector through
+> the RGB bits, so the LVDS dclk is never inverted.
+> 
+> The panel then latches data on the wrong clock edge. On a Denver
+> TAQ-10162 tablet this shows up as stray dark pixels wherever a channel
+> crosses 0x7f/0x80, which looks like banding or a 16-bit picture. Setting
+> the LVDS bits, as the vendor U-Boot does (AXI_BUS_CTRL = 0x0c000000),
+> gives a clean image.
+> 
+> Describe the two bits for RK3126 and use them for LVDS outputs when the
+> VOP has them. Other VOPs keep using the RGB bits.
+> 
+> Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 6 ++++++
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop.h | 2 ++
+>  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 2 ++
+>  3 files changed, 10 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+> index 69e72727d..95dd7eb13 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+> @@ -1407,6 +1407,12 @@ static void vop_crtc_atomic_enable(struct drm_crtc *crtc,
+>  
+>  	switch (s->output_type) {
+>  	case DRM_MODE_CONNECTOR_LVDS:
+> +		/* RK3126/RK3128 have separate LVDS output enable and dclk polarity bits */
 
-Minor change were needed and just additional symbol to use what
-is common between mediatek and airoha PHYs.
+Drop this comment.
 
-I followed the naming pattern of mtk by calling the new source
-airoha-ge-soc and related config.
+> +		if (VOP_HAS_REG(vop, output, lvds_en)) {
 
-The calibration use lots of static table and software calibration
-at runtime instead of using efuse to calibrate.
+The VOP_HAS_REG check is not necessary.
 
-There is one pecularity where some register and calibration needs
-to be done on port0 first and then with the related port.
-
-This is O.K. as port0 presence is mandatory for the functionality
-of the integrated switch and it's assumed to be always present
-on the MDIO bus.
-
-MAINTAINERS is updated to reflect the changed code.
-
-(this was tested from a long time and also verified by Airoha for
-correct order of calibration)
-
-Changes v7:
-- Readd missing patch for __mtk_tr_write
-- Better handle EEE
-- Better handle master-slave config
-- Better handle locking on trasformer selection
-
-Changes v6:
-- Fix deadlock with phy_package
-- Lock the bus when using the MMD package OPs
-- Better clear and handle cross PHY register
-- Fix non negative offset in calib table
-- Add imply for Airoha SoC DSA driver
-- Fix wrong documentation description for function
-
-Changes v5:
-- Add review tag
-- Add additional helper for phy package
-- Use __phy_package helper instead of phydev_p0
-- Better use lock and unlock for phy package
-- Configure base address for the phy package
-
-Changes v4:
-- Fix typo in Kconfig
-- Prevent out-of-bounds for zcal_ctrl
-- Protect concurrent rext_sw_calib_done
-- Validate port 0 presence for calibration
-- Correctly set shared local variable
-- Use phy_package_init_once for shared tables
-- Better handle early exit restore
-- Better handle phy_select_page
-
-Changes v3:
-- Address comments from sashiko bot
-- Apply review and suggested changes from Airoha
-- Rebase on top of net-next
-
-Changes v2:
-- Split header register patch from cal_cycle part
-- Fix missing EXPORT_SYMBOL_GPL
-
-Christian Marangi (7):
-  net: phy: mediatek: export __mtk_tr_write
-  net: phy: mediatek: move MTK GE SoC registers define to dedicated
-    header
-  net: phy: add additional helper for PHY package
-  net: phy: mediatek: split Airoha code to dedicated source
-  net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
-  net: phy: mediatek: add calibration logic for AN7581
-  net: phy: mediatek: add calibration logic for AN7583
-
- MAINTAINERS                              |    9 +
- drivers/net/dsa/Kconfig                  |    1 +
- drivers/net/phy/mediatek/Kconfig         |   23 +-
- drivers/net/phy/mediatek/Makefile        |    1 +
- drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
- drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
- drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
- drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
- drivers/net/phy/mediatek/mtk.h           |   16 +
- drivers/net/phy/phy_package.c            |   59 +
- drivers/net/phy/phylib.h                 |   78 +
- 11 files changed, 2686 insertions(+), 531 deletions(-)
- create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
- create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> +			VOP_REG_SET(vop, output, lvds_dclk_pol, 1);
+> +			VOP_REG_SET(vop, output, lvds_en, 1);
+> +			break;
+> +		}
+>  		VOP_REG_SET(vop, output, rgb_dclk_pol, 1);
+>  		VOP_REG_SET(vop, output, rgb_pin_pol, pin_pol);
+>  		VOP_REG_SET(vop, output, rgb_en, 1);
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+> index f04c9731a..4c9172e73 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.h
+> @@ -106,6 +106,8 @@ struct vop_output {
+>  	struct vop_reg mipi_en;
+>  	struct vop_reg mipi_dual_channel_en;
+>  	struct vop_reg rgb_en;
+> +	struct vop_reg lvds_en;
+> +	struct vop_reg lvds_dclk_pol;
+>  };
+>  
+>  struct vop_common {
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+> index 72301e0a3..07f46ecec 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+> @@ -233,6 +233,8 @@ static const struct vop_output rk3126_output = {
+>  	.hdmi_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 23),
+>  	.rgb_en = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 24),
+>  	.rgb_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 25),
+> +	.lvds_en = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 26),
+> +	.lvds_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 27),
+>  	.mipi_en = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 28),
+>  	.mipi_dclk_pol = VOP_REG(RK3036_AXI_BUS_CTRL, 0x1, 29),
+>  };
+> 
 
 -- 
-2.55.0
+Best, 
+Chaoyi
 
