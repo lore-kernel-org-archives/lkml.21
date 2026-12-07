@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796680978;
-	b=iUqIglZYgQ2B2lLkln9ozIK9IJGXqXwOaUAzpLr0OAtseUsaw/UY/mLCM+JEHM19uyjy
-	 8qkCeVcUJVUngpguTtceqaH+e/JSP6JZ/JaoOyKKfpoMRBa+cQaKrTMEV9cqLxtpWiWdK
-	 MWk9WxSuhpztRWZbqSUEd97ac19ZxfZFZp+wpMel3o2gc6EqfAwZW9bcNJ7RfHQmeFdBD
-	 eOW/leMazRio8a0P3/MYLCbRS4IA46PnCHSx8CqruO2yvd64FWkjH6QSNNpSm5+xXPF1B
-	 KZiT5tOpstaSyazaXyZnWzgTcMko3KpM1pq43VNguQc2kKDAW9x2fF/27iqmdaLFtcg==
+	b=3WWqz6WoR6V1z/p4DOs8qwYqndGim9ADFPGZGmw9fK1phJibfhXNuXqaAp1nEQGDRjUf
+	 rlhpWnrPT/DsEqbVf+YC0E9XoXkO2SK8zxL2pMz65DlFi9Ml6CZQ1tD5APslleq+EmKau
+	 N7fG4xEhEUVV6/kezFsuGcEH/YSBlWUE0zpb82ThE+j/HUzcEhxVwBFyqWbGlayCXcCDA
+	 WPxikm6b0lM7VO9D/slos847psnGQ521GS6bm7M6Je0cSLgpn2LEtUlgyE6v/hedGuM2k
+	 KV+nv4raM9oVNvtNDR6bM7R4JGIypPULAjHQajFQ1C+tC1N+RwCnzJun16wdj4fkIqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796680978;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DZMcGUT9fUdyuPQbU+qX2vAN7oMKQ/HS6bJe5DgCu6E=;
-	b=AoYqDxVupjEU7L4DrQb3yf4nJVP4GJQrbEMuJjfo5D0+QUk46AoiDEnA2/qezWBvjCT1
-	 oFNij3LSulobtk2GSmm2Gk0c7i1ztQywK7cLlnVP5QrcmOfvumoTJTimg9vb0i+3xFGcO
-	 F1mhBmcd0VJLXWEQ8i+7Q+/F6TZmr/uL7vxeQPbCNGYhPXgAkEMfyN+tNFwidshAz0t8y
-	 R6I1ITkwmhAOhskd1On8vRTs0Z/YIVRxTCAEuD2mYC0jxTmuKQ7GDeXkOd+loGqzFJIG0
-	 6HpZjkVOtLdJPFEPXVY+h8HOYp9Xfnjt1CW4G67ZTWyS48zcc0UWOcCYdlwiX/62bRg==
+	bh=7b+BvkEG23Fx/TP/k3QkNgrzvPqEjUyFf6WVgJ1K1Ow=;
+	b=yOfGgrCslKpYuaUO2MVNNw2rOMYXPWSQUar4xksGqoTDZlH5SJFEP7VwKje8k9xXVMEd
+	 UWQGxCXltBmOC9pUAgdqY8ACdefLRASfEdUBN1usNM8+1sKdwSfHlPAieOuJddNR4B+40
+	 0UwbnXxmYxNoHOAt1KRdq3hINlLgXRk+6sFlGHtCw7tJ800Qoj7xhY100kyOLXzfWFR2v
+	 1mbCn9ZNxRQB3FAI+sgdge3QulesKqQ1bc+a3quRIQtzVT0w8MIsOJ5RS2rF2a0aghHsr
+	 f47i/U+3h28vFxbLdJG28HNfy9wt3ZprvBCcwjG+UM5eCpLRFrl4r9Puz6vrZNoRbQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpESDJsO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H8/5VaHH";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF6D606A68A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF17606A698;
 	Mon,  7 Dec 2026 22:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpESDJsO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H8/5VaHH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796680978;
-	b=y5nHN+GDPASHxK+l1MK6VLGPS0kYf7JfcMMn+KzK+kKpF8+sj66BWqW8/fuzzUX1uDjL
-	 /LjkKUYYl2TOevzPgzUgPzx1jTljwZCTR7dsu05zwTXy7v+IIz1ABqU3PDLHGvPEdZshg
-	 LB60/oY8X1SAmmzIiTGTPNeg6y7+RMafPZSQbfLLTehgY4bsrek8KB1VLOe4Eyx4d12or
-	 oQ3vVFMteGJjbvsRWeWawlOEqIKgYu+5rAnq0tA+tkaJ2Aub6WnsUZ8+OceabvAcjKG7b
-	 XwwU+Yh5wCftelBc/ykGcOXmhJNjy/U1I6+X6g1h38FqDVBnu1WGQmxggnF0eklRw9w==
+	b=zcr0PcL205/VuCzmoBCdjb2FaIk3yuR0N8c/mAp2ZjKSzLx2fpOXR/NxH4KrUPm9yYl2
+	 qt8z2EEMyICBo4pfbit74qnNTyBFE3NgaZaAF5EdB7YwEpY6Qy7gUag5M2woj0ikrSjwE
+	 8wGSAM+BE+cIKw5KE4233BjOdI8n1ugkBfzvN+TFovAfH/cDRFYo86E93tGRqllmF2NVs
+	 lpMSYS4jYLWidTqADdmN15HohTXJD+E8dGHnfv4oKHoZVo3+6CRrhR2Gmza3WpWW6Gavq
+	 0TgGq3WXQBhi0FQ7LkkPBdVR3IYj6PiBOevun8QoIWZrYk0ZxiL3ZLGsMdmgp3W8vCA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796680978;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DZMcGUT9fUdyuPQbU+qX2vAN7oMKQ/HS6bJe5DgCu6E=;
-	b=29T4y2J504Vae7SbCI1xFnrp6yoxdYP0pV56NVDZEyUSeLU5tTxIw9WCrLikgSMXNJQP
-	 POnRItqqR8IO0hLCCAI482IsLEgH9UP/IyKg9VQNgkzBTBnUOx+VPVZlA6pLAVi5bqhCN
-	 2PbzkDLIaaTlJKMWYyS/4f4N5oBsVuXt63MBHbctW++mgiApCjfMDOJFxMQvu/44XEj0k
-	 wHnDwD9LXGNb3oNzSLq4VSTfwb/uULhU5VQVh0z9bf7ZLsgVItzr5lNe+llgaCfkIaOlS
-	 05x+tUz14M9EBIzqs+ra8PQgpBZkDWiCSnDQJbyuz+L5msU5h4N7H0CnEpmVQzp9egg==
+	bh=7b+BvkEG23Fx/TP/k3QkNgrzvPqEjUyFf6WVgJ1K1Ow=;
+	b=I2YI78ue3Xi8dxLIo3r9Qow/xbuYCx23Z7kERHIhBChmipubM3mdJBscptnmlH3GfdoH
+	 2lqwbS15PY3dbBAGiVGaG/9ZzoBNhNuaU3Yn1R5WgCeK+pk/7VWV00PcU59VR9b3P/mmo
+	 W5L+dRtXawsL6DdXfF6IqWcoUnqe2D9XINq1oeEOw8yFTC8XKPLD3xaQ5Y6MOIJJfdZj4
+	 izdcJRdp4liU5saXtIC/W6Xm+csy+g6pU4ABJpQSUPFIc2upHCFgdCzUOjMNDQvOjY2xX
+	 pS1VUXNgzclsOpAhJi/ChJ04X4oisrN91Ex7wxprg6P3PKltCI/4t39RK469RPVYQSg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 313CB1F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8BECB1F00A07;
 	Mon,  7 Dec 2026 22:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796680978;
-	bh=DZMcGUT9fUdyuPQbU+qX2vAN7oMKQ/HS6bJe5DgCu6E=;
+	bh=7b+BvkEG23Fx/TP/k3QkNgrzvPqEjUyFf6WVgJ1K1Ow=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UpESDJsOaQQ3mldV0g+0z74T1WgCl2ieR4BUc3GVtMzOyOBDtZ1HmNt79uva8DI5E
-	 +ve/uIw5qxkMTGTtKNyB7QNbDafXLjH0Uo5YBJQB2vzG0eu4Ds+EWlsT6hIfFN66hY
-	 WfUJulyRLKsFHoAKZqz4weYtVPiRhHLNz0NhGIjZ8e3qY7slIcp4+/Wg/B7x6D446w
-	 KvjkRHVabmkpa9TDYyFjidzQAxAU8bBiCe1uNFJZa3V0ry8jB3A5m7Gc7A2V1B//3E
-	 faaEG/8Rzk1JBdWkT8USPpD9TvPQxlf5rYtZ5MbSD8Qqje3wotExkxhNOm9mufSsEF
-	 VY6CtZFWONUgQ==
+	b=H8/5VaHHhHUv/z+YiMNtbvhH6LnZPUfArj1ZnQKA62kWxfdSR+YPssLjYC1xNq8WN
+	 ef7iCtpkwOI6DCXpaGGuvs3yd+WvsjkYVvBD+3D9RcXodQSMntB8dOXIcKcorga1GP
+	 j6Q2PXnCq8IlP7fCxzd4NFaq6dSZC2xcIvIHGhPil/r5+3GhpM86xCZLue+B59f9K8
+	 2irwktYolArDIzS71wbCNg/SLb5FuPgXeO6TpdrhWunu3yaUr6e/Tryx0QghJQIVLu
+	 eFbXax7HOmh2wkXN/HEWv1MUgyyoabqcHErg3KM59ngUrb8/zLb9rq404BiQhsxMvE
+	 TkCs3bKSDV9uQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B31D250F4B;
-	Mon,  7 Dec 2026 22:02:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 181D550F53;
+	Mon,  7 Dec 2026 22:02:57 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 07 Dec 2026 22:02:52 +0000
-Subject: [PATCH net-next v11 2/5] net: phy: fix three paths that unbalance
- a postponed PHY interrupt line
+Date: Mon, 07 Dec 2026 22:02:54 +0000
+Subject: [PATCH net-next v11 4/5] net: phy: run a postponed PHY interrupt
+ handler directly on resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-phylib-mac-pm-irq-v3-v11-2-599e85d37092@iav.lv>
+Message-Id: <20261207-b4-phylib-mac-pm-irq-v3-v11-4-599e85d37092@iav.lv>
 References: <20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv>
 In-Reply-To: <20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv>
 To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -107,13 +107,13 @@ Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8995; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4982; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=j7C6dAt8YUQrTYuSYWpT7y9N2zOGkBLSxdd643Xeeig=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNniuryNJ+1P8/O/8lN4mOjAeaxZ8bFN8MatvH4OYU+8r
- /7wuvC/o5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAExk1RqG/5Uac26tN87cq7j5
- 0o6+wNlMzk73dhm3rFo2Yd/Bm/+SFhgw/NP67afRPG8NS8aq/QIxn8JU/qr+E1O1P80yZcIDHut
- VeWwA
+ bh=t9M4wLSx9aIwPQtkdE6A9ec0UR3Y2/+YlPS73zeoT/c=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNniunwBOe+ifRa+ThF7oMjkXK3e2KvU1fzJn1/tjpWpf
+ Xme88SOUhYGMS4GWTFFlgmHNG5lLLn619/D/AHMHFYmkCEMXJwCMBHTKkaGIyGfszoKxedlrIz4
+ 866PY0XEg3tfK/rSJB0mf+pe4JWozcjQ1KioxfvgrcGqgg91plVcQVosV2IPZbzleWZy7eh0Z09
+ GAA==
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -123,234 +123,126 @@ Content-Transfer-Encoding: 7bit
 
 From: Igor Velkov <iav@iav.lv>
 
-A postponed PHY interrupt sets irq_rerun and disables its line, and
-mdio_bus_phy_resume() enables the line once and reruns the handler.
-Three paths leave the line unbalanced:
+mdio_bus_phy_resume_irq() reruns a postponed interrupt with
+irq_wake_thread(). A PHY behind a nested threaded irqchip, such as an
+I2C GPIO expander, has no interrupt thread, so the interrupt is lost
+and the PHY keeps its INT line asserted.
 
-- an edge that arrives before disable_irq_nosync() runs the thread
-  again, and the second run disables the line again;
-- phy_free_interrupt() before resume: once the line has no users it
-  restarts at depth 0, and the enable_irq() after resume is unbalanced;
-- a PHY that has fallen back to polling skips enable_irq(), and other
-  users of a shared line stay disabled.
+Call the PHY driver's handler directly, as phy_interrupt() does, and
+only for a PHY that has its interrupt requested. Track that in
+irq_requested: some drivers set the interrupts flag in their resume
+callbacks. irq_pm_lock covers the call, and phy_free_interrupt() takes
+it, so the free waits for the handler.
 
-MAC drivers that close the interface in their suspend callback, such
-as cpsw, and ravb with Wake-on-LAN off, reach phy_free_interrupt()
-through phy_disconnect().
-They set mac_managed_pm, which the last patch brings under postponing.
-
-Let only the run that sets irq_rerun disable the line, and record that
-line. Clear irq_rerun where the line restarts at depth 0; otherwise
-enable the recorded line after resume, also for a polling PHY. Add
-irq_pm_lock so that requesting and freeing the interrupt do not change
-irq_rerun during that enable. Move the postponing and the rerun into
-helpers, and mark the irq_suspended accesses with READ_ONCE() and
-WRITE_ONCE().
-
-Races with another user requesting or freeing a shared line can still
-leave the enable unbalanced.
-
-Found by code inspection and an AI review agent, not reproduced.
-Tested with the series on Helios64 and ODROID-HC4.
+Found by an AI review agent, not reproduced. Tested with the series on
+Helios64 and ODROID-HC4.
 
 Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- drivers/net/phy/phy.c        | 24 ++++++++++++++++---
- drivers/net/phy/phy_device.c | 57 ++++++++++++++++++++++++++++----------------
- include/linux/phy.h          | 12 ++++++++--
- 3 files changed, 67 insertions(+), 26 deletions(-)
+ drivers/net/phy/phy.c        |  8 +++++---
+ drivers/net/phy/phy_device.c | 13 ++++++++++---
+ include/linux/phy.h          |  7 +++++--
+ 3 files changed, 20 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 4c415766f7ba..85d1b7e10d51 100644
+index 85d1b7e10d51..48c3dc87291f 100644
 --- a/drivers/net/phy/phy.c
 +++ b/drivers/net/phy/phy.c
-@@ -1423,7 +1423,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 	/* Wakeup interrupts may occur during a system sleep transition.
- 	 * Postpone handling until the PHY has resumed.
- 	 */
--	if (IS_ENABLED(CONFIG_PM_SLEEP) && phydev->irq_suspended) {
-+	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
- 		struct net_device *netdev = phydev->attached_dev;
+@@ -1495,11 +1495,13 @@ void phy_request_interrupt(struct phy_device *phydev)
+ 	mutex_lock(&phydev->irq_pm_lock);
+ 	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
+ 		phydev->irq_rerun = false;
+-	mutex_unlock(&phydev->irq_pm_lock);
  
- 		if (netdev) {
-@@ -1437,8 +1437,12 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 				pm_wakeup_dev_event(parent, 0, true);
- 		}
- 
--		phydev->irq_rerun = true;
--		disable_irq_nosync(irq);
-+		/* Disable the line only once: an edge can rerun the thread. */
-+		if (!phydev->irq_rerun) {
-+			phydev->irq_rerun_line = irq;
-+			phydev->irq_rerun = true;
-+			disable_irq_nosync(irq);
-+		}
- 		return IRQ_HANDLED;
- 	}
- 
-@@ -1487,6 +1491,12 @@ void phy_request_interrupt(struct phy_device *phydev)
- {
- 	int err;
- 
-+	/* A line without users restarts at depth 0, so our disable is gone */
-+	mutex_lock(&phydev->irq_pm_lock);
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+		phydev->irq_rerun = false;
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
  	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
  				   IRQF_ONESHOT | IRQF_SHARED,
  				   phydev_name(phydev), phydev);
-@@ -1514,7 +1524,15 @@ EXPORT_SYMBOL(phy_request_interrupt);
++	phydev->irq_requested = !err;
++	mutex_unlock(&phydev->irq_pm_lock);
++
+ 	if (err) {
+ 		phydev_warn(phydev, "Error %d requesting IRQ %d, falling back to polling\n",
+ 			    err, phydev->irq);
+@@ -1523,10 +1525,10 @@ EXPORT_SYMBOL(phy_request_interrupt);
+  */
  void phy_free_interrupt(struct phy_device *phydev)
  {
- 	phy_disable_interrupts(phydev);
-+
-+	mutex_lock(&phydev->irq_pm_lock);
+-	phy_disable_interrupts(phydev);
+-
+ 	mutex_lock(&phydev->irq_pm_lock);
++	phy_disable_interrupts(phydev);
  	free_irq(phydev->irq, phydev);
-+	/* free_irq() shuts down a line left without users and the next request
-+	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
-+	 */
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+		phydev->irq_rerun = false;
-+	mutex_unlock(&phydev->irq_pm_lock);
- }
- EXPORT_SYMBOL(phy_free_interrupt);
- 
++	phydev->irq_requested = false;
+ 	/* free_irq() shuts down a line left without users and the next request
+ 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
+ 	 */
 diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 0ace770f24a6..a608910a2eb6 100644
+index ca9b7bc4e06a..328a3c8c47b5 100644
 --- a/drivers/net/phy/phy_device.c
 +++ b/drivers/net/phy/phy_device.c
-@@ -332,6 +332,39 @@ static bool mdio_bus_phy_may_suspend(struct phy_device *phydev)
- 	return !phydev->suspended;
- }
- 
-+/* Wakeup interrupts may occur during the system sleep transition when
-+ * the PHY is inaccessible. Set flag to postpone handling until the PHY
-+ * has resumed. Wait for concurrent interrupt handler to complete.
-+ */
-+static __maybe_unused void mdio_bus_phy_suspend_irq(struct phy_device *phydev)
-+{
-+	if (!phy_interrupt_is_valid(phydev))
-+		return;
-+
-+	WRITE_ONCE(phydev->irq_suspended, true);
-+	synchronize_irq(phydev->irq);
-+}
-+
-+/* Rerun interrupts which were postponed by phy_interrupt()
-+ * because they occurred during the system sleep transition.
-+ */
-+static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
-+{
-+	WRITE_ONCE(phydev->irq_suspended, false);
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	if (phy_interrupt_is_valid(phydev))
-+		synchronize_irq(phydev->irq);
-+	/* The PHY may have fallen back to polling since it disabled the line */
-+	if (phydev->irq_rerun) {
-+		phydev->irq_rerun = false;
-+		enable_irq(phydev->irq_rerun_line);
-+		if (phydev->irq == phydev->irq_rerun_line)
-+			irq_wake_thread(phydev->irq, phydev);
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+}
-+
- static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
-@@ -339,14 +372,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- 	if (phydev->mac_managed_pm)
- 		return 0;
- 
--	/* Wakeup interrupts may occur during the system sleep transition when
--	 * the PHY is inaccessible. Set flag to postpone handling until the PHY
--	 * has resumed. Wait for concurrent interrupt handler to complete.
--	 */
--	if (phy_interrupt_is_valid(phydev)) {
--		phydev->irq_suspended = true;
--		synchronize_irq(phydev->irq);
--	}
-+	mdio_bus_phy_suspend_irq(phydev);
- 
- 	/* We must stop the state machine manually, otherwise it stops out of
- 	 * control, possibly with the phydev->lock held. Upon resume, netdev
-@@ -393,19 +419,7 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	if (ret < 0)
- 		return ret;
- no_resume:
--	if (phy_interrupt_is_valid(phydev)) {
--		phydev->irq_suspended = false;
--		synchronize_irq(phydev->irq);
--
--		/* Rerun interrupts which were postponed by phy_interrupt()
--		 * because they occurred during the system sleep transition.
--		 */
--		if (phydev->irq_rerun) {
--			phydev->irq_rerun = false;
--			enable_irq(phydev->irq);
+@@ -355,12 +355,19 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
+ 	mutex_lock(&phydev->irq_pm_lock);
+ 	if (phy_interrupt_is_valid(phydev))
+ 		synchronize_irq(phydev->irq);
+-	/* The PHY may have fallen back to polling since it disabled the line */
++	/* The PHY may have fallen back to polling since it disabled the line,
++	 * or freed its interrupt while another user keeps the line.
++	 */
+ 	if (phydev->irq_rerun) {
+ 		phydev->irq_rerun = false;
+ 		enable_irq(phydev->irq_rerun_line);
+-		if (phydev->irq == phydev->irq_rerun_line)
 -			irq_wake_thread(phydev->irq, phydev);
--		}
--	}
-+	mdio_bus_phy_resume_irq(phydev);
- 
- 	if (phy_uses_state_machine(phydev))
- 		phy_start_machine(phydev);
-@@ -711,6 +725,7 @@ struct phy_device *phy_device_create(struct mii_bus *bus, int addr, u32 phy_id,
- 	dev->max_n_ports = 1;
- 
- 	mutex_init(&dev->lock);
-+	mutex_init(&dev->irq_pm_lock);
- 	INIT_DELAYED_WORK(&dev->state_queue, phy_state_machine);
- 
- 	/* Request the appropriate module unconditionally; don't
++		/* Call the handler: a nested threaded line has no thread */
++		if (phydev->irq == phydev->irq_rerun_line &&
++		    phydev->irq_requested) {
++			mutex_lock(&phydev->lock);
++			phydev->drv->handle_interrupt(phydev);
++			mutex_unlock(&phydev->lock);
++		}
+ 	}
+ 	mutex_unlock(&phydev->irq_pm_lock);
+ }
 diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 37196eba7173..4d5063aeb17d 100644
+index 4d5063aeb17d..ade07860644b 100644
 --- a/include/linux/phy.h
 +++ b/include/linux/phy.h
-@@ -652,8 +652,8 @@ struct phy_oatc14_sqi_capability {
-  * @interrupts: Flag interrupts have been enabled
-  * @irq_suspended: Flag indicating PHY is suspended and therefore interrupt
+@@ -654,6 +654,7 @@ struct phy_oatc14_sqi_capability {
   *                 handling shall be postponed until PHY has resumed
-- * @irq_rerun: Flag indicating interrupts occurred while PHY was suspended,
-- *             requiring a rerun of the interrupt handler after resume
-+ * @irq_rerun: Set by the postponed interrupt that disabled the line
-+ * @irq_rerun_line: The line the postponed interrupt disabled
+  * @irq_rerun: Set by the postponed interrupt that disabled the line
+  * @irq_rerun_line: The line the postponed interrupt disabled
++ * @irq_requested: Set while the PHY has its interrupt requested
   * @default_timestamp: Flag indicating whether we are using the phy
   *		       timestamp as the default one
   * @interface: enum phy_interface_t value
-@@ -676,6 +676,9 @@ struct phy_oatc14_sqi_capability {
-  * @n_ports: Number of ports currently attached to the PHY
-  * @max_n_ports: Max number of ports this PHY can expose
+@@ -678,6 +679,7 @@ struct phy_oatc14_sqi_capability {
   * @lock:  Mutex for serialization access to PHY
-+ * @irq_pm_lock: Held where the PM callbacks and the requesting and freeing
-+ *               of the interrupt test and clear @irq_rerun;
-+ *               phy_interrupt() never takes it
+  * @irq_pm_lock: Held where the PM callbacks and the requesting and freeing
+  *               of the interrupt test and clear @irq_rerun;
++ *               protects @irq_requested; taken before @lock;
+  *               phy_interrupt() never takes it
   * @state_queue: Work queue for state machine
   * @link_down_events: Number of times link was lost
-  * @shared: Pointer to private data shared by phys in one package
-@@ -732,6 +735,7 @@ struct phy_device {
- 	 */
+@@ -736,6 +738,7 @@ struct phy_device {
  	bool irq_suspended;
  	bool irq_rerun;
-+	int irq_rerun_line;
+ 	int irq_rerun_line;
++	bool irq_requested;
  
  	unsigned default_timestamp:1;
  
-@@ -809,6 +813,10 @@ struct phy_device {
+@@ -813,8 +816,8 @@ struct phy_device {
  	struct delayed_work state_queue;
  
  	struct mutex lock;
-+	/* Held where the PM callbacks and the requesting and freeing of the
-+	 * interrupt test and clear irq_rerun
-+	 */
-+	struct mutex irq_pm_lock;
+-	/* Held where the PM callbacks and the requesting and freeing of the
+-	 * interrupt test and clear irq_rerun
++	/* Protects irq_requested; held where the PM callbacks and the interrupt
++	 * request and free paths test and clear irq_rerun
+ 	 */
+ 	struct mutex irq_pm_lock;
  
- 	/* This may be modified under the rtnl lock */
- 	bool sfp_bus_attached;
 
 -- 
 2.43.0
