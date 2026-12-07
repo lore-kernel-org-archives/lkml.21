@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644674;
-	b=A5BsxioUUesXO7CMRFio1hnFmjSgcdvf2HX0st6zDiOc82Yc4vMVutrUIXqXKBgbVxwH
-	 OwClfuOw1eMwjZHgv+ctg6bTBxXWR0ytLh+cWVWtqzRc3owcQqtAV/NS1F9Q38g2XST/W
-	 JFt/U/QNaG0HsHSi8eL5PbXXMOb5UM9nKhB1w9L8zyhQMKI4d6W3iqSI5zR0a7cZx/qEH
-	 HQK/CkA+2KkcA1meSR/EspSMX+78+hwc5eqrosWDV56QpqhjHXyE4pfV1135HzDg6lbFz
-	 MwY+zygawGYFxl2nz5bq6wY0GQDm7+DWY7dciVUoSFPsESEHlNujp1JLdQQbLsW6yXg==
+	t=1796644669;
+	b=oh37UaKhbjxtlAFD4xpPoC1ZrtzPBg5K1QIMG/g2MTHkTY8B++yFEJLDDkz5d+6uoHYX
+	 07wKYUHDY/rfOZNPLNhP+9hMsmZTQe97qQI3C/pKsPrjNXAjw3NKOoKViTh5NmtaP6ksj
+	 VReCwrrSYST5kfvQ7sfc+0gu4WKQDTBEK6/cxf4IOEHh7VSqUVJjDYbowByQ/rcOUeMOO
+	 5lyZ5Uvti+FvwSOJ0YhfEnMOI3cxYMQ10G1pP6VCwZ0gL0CCtz2yRWQAokVa4XzczZJ52
+	 iQnErMNBoQcXqMT/6GuAakX6yTTddt2SjUuKPgfVKcpXuX3ZuIPk9ifT6oFX0RSjIGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644669;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yoSQGTDWuiEtb6WSc7kCsUwzjDjsSZOeIrhaJuDVkbI=;
-	b=QaS3WPECEiK/aeDBtjrGb/ygSlzrExqZkVqeoy5MWBOXqv/a5ZOdwAFufRJPphye5/dA
-	 wEkALnewdXbuhaap4CCDzG59WTdsLrDhkcD47+2gSczmXvtcBCSj6ZXMTbB52XUmeEe2K
-	 6cGhs+9KJ/RGq/gNsBbRtTTGpqfrxf7qfFwOHR1/OOo7FXVOCdpCFWd3v9OEfBZ2EV4In
-	 i8LJEco9OzEJFmltOpMkYx4m1WdQbKDVOWga5a+zcFNwYcRUeokozTf0GhBKICh5Ck3YO
-	 EGdNorXocaBMruVHskW1o1s74bgYPyyZWxLHJ9rBZ579V2DjrlJhRDtHEf+YF0xWPWA==
+	bh=n42ysjli5lMlIvo1KYcS2Z1VNKm+a6opgrUGBCSTyXo=;
+	b=QXTRirM5ktL3Z35DqP8xRcJEKpMBk6I08yEsTskTneIz4E9WxqnXl0RoXrwMfo1r/WOu
+	 Zk2w53pbAGiVXsJ7mDluT7ZnFIJehHxR/CB4MttNtqfwIgpsUvrgRL38y+VkhkzvZsvZH
+	 juYnaTJPDJ24eOY4wR7KGH2u3eCkyrjEi3lEf6IQsKsm42sARYJdshBDlrL/2dPMHc93q
+	 P31wau4wedWO0/miMrb8uGMaQbzYXd923WfbhV23wA6qgBRwHZakZ8uLHSK4w18FoGJOe
+	 XQPJnP3x2L1CT0EeSuVL7AKPOympO/nDSOYeHgJUpYvKaFc4gAasopntuZWgzrVnjKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W29A4RWw;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iuQ3Ed3r;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEEF60A382F;
-	Mon,  7 Dec 2026 11:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BEEF60A382F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB53606A6A8;
+	Mon,  7 Dec 2026 11:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB53606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W29A4RWw
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=iuQ3Ed3r
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644670; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=yoSQGTDWuiEtb6WSc7kCsUwzjDjsSZOeIrhaJuDVkbI=;
-	b=W29A4RWwlB7qrwa5lTUauQl9EfHCZdstToVAF7VAmPCrkNLvoHQRt6SYpr5KEcW0mEBWweX8bxT8LK0irtCWWuPbR+XvUlf1bHLLpvIWwl4aj4QjJuF9eDxqk/umkxf0hvTq9JUOlZ0v5j+tLrEpguaPcIheKESkkbSoW4U01zw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpu6L_1796644665;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpu6L_1796644665 cluster:ay36)
+	t=1796644666; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=n42ysjli5lMlIvo1KYcS2Z1VNKm+a6opgrUGBCSTyXo=;
+	b=iuQ3Ed3rGM4TOLC96ueo6jXEJLShiGeIICEyBRxYJSQQQePiO9pt+k6GNuDnr4tTbgmUpuG1Ui0PAyoNF5bEOYyFVHszq4tS4cN8Utb0ouL5g24xLY2VMd2VShevAG8lvbhcyH/m4KmuaSt0zacLr4wVJa/MQx73DbNDQoclEJw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R891e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpu1v_1796644661;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpu1v_1796644661 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:57:46 +0800
+          Mon, 07 Dec 2026 19:57:42 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 14/33] iommu/msm: implement iova_to_phys_length
-Date: Mon,  7 Dec 2026 19:56:32 +0800
-Message-ID: <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 10/33] iommu/ipmmu-vmsa: implement iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:28 +0800
+Message-ID: <20261207115651.989223-11-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,95 +90,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement iova_to_phys_length for MSM IOMMU driver, returning the
-contiguous length from @iova within the current mapping entry.
+Migrate IPMMU-VMSA to implement iova_to_phys_length, passing through
+mapped_length from io-pgtable.
 
-The reported length is measured from the iova to the end of the
-supersection or page that translates it, clamped to @last_iova, and a
-failed translation returns PHYS_ADDR_MAX instead of 0.
+Adapt to the new callback signature that takes the range end
+@last_iova: the length reported by the io-pgtable layer is measured
+from @iova to the end of the entry, clamped to @last_iova, and a
+failed translation now returns PHYS_ADDR_MAX instead of 0.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/msm_iommu.c | 33 ++++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+ drivers/iommu/ipmmu-vmsa.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-index d79d5ff2a551..abe9d4b6dbc7 100644
---- a/drivers/iommu/msm_iommu.c
-+++ b/drivers/iommu/msm_iommu.c
-@@ -523,19 +523,24 @@ static size_t msm_iommu_unmap(struct iommu_domain *domain, unsigned long iova,
- 	return ret;
+diff --git a/drivers/iommu/ipmmu-vmsa.c b/drivers/iommu/ipmmu-vmsa.c
+index f32dceb32237..aa130a1d80ee 100644
+--- a/drivers/iommu/ipmmu-vmsa.c
++++ b/drivers/iommu/ipmmu-vmsa.c
+@@ -699,14 +699,17 @@ static void ipmmu_iotlb_sync(struct iommu_domain *io_domain,
+ 	ipmmu_flush_iotlb_all(io_domain);
  }
  
--static phys_addr_t msm_iommu_iova_to_phys(struct iommu_domain *domain,
--					  dma_addr_t va)
-+static phys_addr_t msm_iommu_iova_to_phys_length(struct iommu_domain *domain,
-+					  dma_addr_t va, dma_addr_t last_iova,
-+					  size_t *mapped_length)
+-static phys_addr_t ipmmu_iova_to_phys(struct iommu_domain *io_domain,
+-				      dma_addr_t iova)
++static phys_addr_t ipmmu_iova_to_phys_length(struct iommu_domain *io_domain,
++					      dma_addr_t iova,
++					      dma_addr_t last_iova,
++					      size_t *mapped_length)
  {
- 	struct msm_priv *priv;
- 	struct msm_iommu_dev *iommu;
- 	struct msm_iommu_ctx_dev *master;
- 	unsigned int par;
- 	unsigned long flags;
--	phys_addr_t ret = 0;
-+	phys_addr_t ret = PHYS_ADDR_MAX;
-+	int rc;
+ 	struct ipmmu_vmsa_domain *domain = to_vmsa_domain(io_domain);
  
- 	spin_lock_irqsave(&msm_iommu_lock, flags);
+ 	/* TODO: Is locking needed ? */
  
- 	priv = to_msm_priv(domain);
-+	if (list_empty(&priv->list_attached))
-+		goto fail;
-+
- 	iommu = list_first_entry(&priv->list_attached,
- 				 struct msm_iommu_dev, dom_node);
+-	return domain->iop->iova_to_phys(domain->iop, iova);
++	return domain->iop->iova_to_phys_length(domain->iop, iova, last_iova,
++						 mapped_length);
+ }
  
-@@ -547,8 +552,8 @@ static phys_addr_t msm_iommu_iova_to_phys(struct iommu_domain *domain,
- 	if (!master)
- 		goto fail;
- 
--	ret = __enable_clocks(iommu);
--	if (ret)
-+	rc = __enable_clocks(iommu);
-+	if (rc)
- 		goto fail;
- 
- 	/* Invalidate context TLB */
-@@ -558,13 +563,23 @@ static phys_addr_t msm_iommu_iova_to_phys(struct iommu_domain *domain,
- 	par = GET_PAR(iommu->base, master->num);
- 
- 	/* We are dealing with a supersection */
--	if (GET_NOFAULT_SS(iommu->base, master->num))
-+	if (GET_NOFAULT_SS(iommu->base, master->num)) {
- 		ret = (par & 0xFF000000) | (va & 0x00FFFFFF);
--	else	/* Upper 20 bits from PAR, lower 12 from VA */
-+		if (mapped_length)
-+			*mapped_length = min_t(size_t,
-+					 SZ_16M - (va & (SZ_16M - 1)),
-+					 last_iova - va + 1);
-+	} else {
-+		/* Upper 20 bits from PAR, lower 12 from VA */
- 		ret = (par & 0xFFFFF000) | (va & 0x00000FFF);
-+		if (mapped_length)
-+			*mapped_length = min_t(size_t,
-+					 SZ_4K - (va & (SZ_4K - 1)),
-+					 last_iova - va + 1);
-+	}
- 
- 	if (GET_FAULT(iommu->base, master->num))
--		ret = 0;
-+		ret = PHYS_ADDR_MAX;
- 
- 	__disable_clocks(iommu);
- fail:
-@@ -709,7 +724,7 @@ static struct iommu_ops msm_iommu_ops = {
- 		 */
- 		.iotlb_sync	= NULL,
- 		.iotlb_sync_map	= msm_iommu_sync_map,
--		.iova_to_phys	= msm_iommu_iova_to_phys,
-+		.iova_to_phys_length	= msm_iommu_iova_to_phys_length,
- 		.free		= msm_iommu_domain_free,
+ static int ipmmu_init_platform_device(struct device *dev,
+@@ -892,7 +895,7 @@ static const struct iommu_ops ipmmu_ops = {
+ 		.unmap_pages	= ipmmu_unmap,
+ 		.flush_iotlb_all = ipmmu_flush_iotlb_all,
+ 		.iotlb_sync	= ipmmu_iotlb_sync,
+-		.iova_to_phys	= ipmmu_iova_to_phys,
++		.iova_to_phys_length = ipmmu_iova_to_phys_length,
+ 		.free		= ipmmu_domain_free,
  	}
  };
 -- 
