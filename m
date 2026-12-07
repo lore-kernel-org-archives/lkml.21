@@ -1,75 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637444;
-	b=UI/Y4gYhmyz7lFtios2Hcch3W6GEdtARtJRZsdgZyIHg7j4DU5Q3jsOKo23vVl1zuCq9
-	 GumsPp51lArCerunHsguz3F+ZVe2DU8cm3BBAJfWl0IYw+Zia/5oiePFto4//QqALv/k9
-	 +O4tKqLrGPtj+s8OIlKoRGfvZYP2JKxcSAPBNqdec4i4odx8/kB8B28GGu74FTLFeQYqE
-	 uPnAHqAtZUzy7aKdgOs8K7qZXs/4/Sj4Tv0AJkKN8Necj8WjDPpJcABSHc6ibtgj6Ufz2
-	 JHhkT5N/hnluMEGafFUF6JYtc9acAvvwxQOVpamjXaFfz3S1qcEZ0JiRo9UVquKXMsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637444;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=Mca4/lREviQ1FPYNC4turZVdKIYJ0ZxEbCMMKZ8oazY=;
-	b=iMYWaUlBdm1ATWReKIYCqj5o4UK8Hh35XvGAlyrNN5KziaCtSYgeo4mEt4mUku5NIOhq
-	 LzPFoHsrb2EQvSyd9evcCxuFvP5qOfiHqeQDZwUIWZRGAanQ1R0QgZemUTU8syXnyP6Hr
-	 StSzGHyBMIFmuA9sHBpi/inK32giL+FHigWmz2g1qYfaQl9gCa1BS9BBmltY4oABevudX
-	 Oz8gYvY8FgkaR6Q1/E1LPem0kUHuvAXK5VyeqtGxwmFAo+j4/e9m79+WhLnjODG2yXpMK
-	 +mmKQ2gCOH7q6kOiiWRBI7ogCsQ2+8KidDjb62il16skKO7fc9Z4i/dKlcTrRanByfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Myxt1WcJ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6y0dwWOM;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.96
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796637456;
+	b=qVNH6V0Xp6WtCqac3phNtWiEVW2UJEgDfgB/MD8maLrGyZjU/8a0CnpHP3s+f7rwnZvU
+	 wch4UVjRFKSJKN9kOC+tahF/uS38rth4mnBPCVvvaVciMcJzqlN7wP78rU0+7xzuYpR3P
+	 SDJgJohrZfngmDCTVy7awD4V2cBiPklAUiSJdjHwwl/UQMGRv8tqAqLUI2rui8UT8eEiD
+	 ReRCxBqEhlmYN71WXM3qfQjF/zI1Gi5XTHNTZCPE25NZ8bewi/2tpYKWm4JgwRcL9aIki
+	 ZE03m14kK5rovJ/KPXw6z3MGlStaNevy0snEpdulJeoXR9kHEJL91gWTBWSLaDrHLZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637456;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FyhHN6fDjtJWEQ9lI5MAmWMOrM/jVXajZkiBqLNadlY=;
+	b=PGB+49KdZQAe3J8LOtnhl0vKcsjgHYlSAkTae9yIcklwU74/uiq+tKcsx39ofB0MRGSk
+	 E+JvshH5ACtG8gPFDWMoZbYubx9ZebG6VmPfhnrooTVL9E3ytkcyeNYvXimSJcuqzBENr
+	 fXflSjT9o5Bw0pt5tXbk5l8ZHOnjbn4FLdEQvixaJ9mf8D+elhdCrhQ5zR5StSdVccg1J
+	 sizSGy37MWY7I3m/m21fFbb5WQuR3z67fSWqA4/ME5j/DkgNukdGvXATpjUVAliure98n
+	 cMp+4TOvtWekcLh0RVWlQk/VcuikQFGAdPh1EZvbmzwbpJ68Zc0IsDB8ML8kPi0FJkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.96
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2096.outbound.protection.partner.outlook.cn [139.219.17.96])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A8D606A33E;
-	Mon,  7 Dec 2026 09:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A8D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Myxt1WcJ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6y0dwWOM
-Date: Mon, 07 Dec 2026 09:57:19 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796637441;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Mca4/lREviQ1FPYNC4turZVdKIYJ0ZxEbCMMKZ8oazY=;
-	b=Myxt1WcJk9FokeJpvtJxPIbcdfOoRnV1u8lPmKeH3Q/WeY3G9Qq9HBhhD4WjMJYez1GNbb
-	Y2MyafH3VmnwRZs6W/KWVeprCoaUdWl5Uly1P8R3NSWUnrDSusYp1f9vLNQB5SFJ4Tbyup
-	/GtyI0R+Mto4I5bROjZU59Loa0iweTq77oFA5fnf8PCqkY3Wk7G+etXwD8RSeyuenCNSIl
-	1iZxc0YotF3NmBMoWRNn4ruLs5/AsT3AX8efhHWhitcMWCz9Zt7+75TamQ2mLTgQ+3lUPM
-	QB03ptuBrZB1Na/5aX1FKWnr8Qr1R64KjGKkc9BzyBZCAfce4dBKbwJe+Rea+g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796637441;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Mca4/lREviQ1FPYNC4turZVdKIYJ0ZxEbCMMKZ8oazY=;
-	b=6y0dwWOMQYBphzqPJmjB/arD329tx5B6XhB90PG/HxXerSv+0oybI98TvYnXzabNjczCBL
-	pBw8ZNRbuu7pYGBg==
-From: "tip-bot2 for Ibrahim Elshahed" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] selftests/sched: Add a test for stuck forced idle
- under core scheduling
-Cc: Ibrahim Elshahed <lshahed@amazon.de>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261120105822.7770-4-lshahed@amazon.de>
-References: <20261120105822.7770-4-lshahed@amazon.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33539606A31F;
+	Mon,  7 Dec 2026 09:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33539606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=NOucJ72i+6g4hNneWO4iK8v8Gp8xJVxhYhD0uyGAAVdjLOONbo6GFEbtIr9guV7ZYhXX6Lc/SXN+atfNrL3D2+idTMhT2rZNU39WivXeP37dfR2mXmJ67eUKJl+QjVzFdCNCzL3W+b4Bkrlhwimc8LEl34SvgPTc4y+EiWbkqWqPMMok1W2qN9dg31P4LFDTrkneIjkNkx7TvXGkX/713fiuG6GwsiqEqq3Ts1gjW7CJkHvQkPjMazQw/j+16CtT5GdwQl1ASiTmo6XRJgG3NhGlDGJjA842o1u6wlHVyk/9dR03xY0kAO8u6ky32K65JmYDqyGOXRIoEuwi6Gi79g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FyhHN6fDjtJWEQ9lI5MAmWMOrM/jVXajZkiBqLNadlY=;
+ b=K9CA2fOvH4lbUtnwlkpKSQ+WYi9Wetf2WryQl5a8l/julsnP4FVi4UeS+9+NFGeBub5WNyAdbuYPu+vtZmPLtFmq+uBfmGcEiQQEMx8TY2WTYV4DmlMbKcxtBAfTFneVXOQ4TSDDaN2JqRNx07FWcnG0cn1is9Wlu82s/rdrbVPq9MRCTRxq8Ff8XnoxHad4y5sKr+EHZHrht+QaTQ9oscyKQ72XC17vfO0nwZIO6la38EljI/3RmM0ERuYQLwYoySX8N1P/jc9uoZrS6JdKp/Mo5mZbkA8hvnLNoSnL8Fp4TgVmxh6rqta4hL0B/fUZV0t1oTRVzNjhK9zYAh1lnw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:e::7) by ZQ0PR01MB1016.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:c::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.18; Mon, 7 Dec
+ 2026 09:57:22 +0000
+Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d777:e23a:d111:5fa1]) by
+ ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn ([fe80::d777:e23a:d111:5fa1%4])
+ with mapi id 15.21.0639.017; Mon, 7 Dec 2026 09:57:22 +0000
+From: Minda Chen <minda.chen@starfivetech.com>
+To: Rob Herring <robh@kernel.org>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thinh Nguyen
+	<Thinh.Nguyen@synopsys.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor@kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH v3 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Thread-Topic: [PATCH v3 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Thread-Index: AQHdfLg+eE3W2smgPkWogaOkpOIvDbdM9hGAgARzMpA=
+Date: Mon, 7 Dec 2026 09:57:22 +0000
+Message-ID:
+ <ZQ0PR01MB11111DF59B8E22F5F6BAFBA5E6572@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+References: <20261125083736.50606-1-minda.chen@starfivetech.com>
+ <20261125083736.50606-2-minda.chen@starfivetech.com>
+ <20261204140001.GA2776069-robh@kernel.org>
+In-Reply-To: <20261204140001.GA2776069-robh@kernel.org>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: ZQ0PR01MB1111:EE_|ZQ0PR01MB1016:EE_
+x-ms-office365-filtering-correlation-id: 3823c09f-e79c-4c49-c68c-08df54487d16
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|18002099003|22082099003|261102130727099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info:
+ NwhVAQNgYx1uPdUTQ4yokP/LQKLpPWNEFyBJXhl1ueF9BqNCHFBPTe+xY+Fpnw3XNH0g71KFQmZSedOvxMLQl8n0RTANE6o5WlqUnmvokbMjCstXgISa6G5AGpb1/h513Msr1WA8ZOZYeZsdwFY8Quqlrp8JnILsl/l8rdC7htbILVnREr2BA2nFTw2L0sGzq4npULuaiMBC+X+J2ZYTQML9NpLlMHwOtDkZaVnFF5x512WbAhLXPlySsdD+c+laHIxAaWPOGMz5b1iR+yHrecW19TbuL3Ep9TG40hjP1nuDSdHWDH1Ar7GV8Oo6CKn1E3yOjium21SB56wW1wWEXtIN40d3ZMEn41DpYFTUL5qyU3plaQbm2cT+eRoY3J+2XU0pwnSeVwbE+eJT1MiQ4KIwDVYA4isjGoQ1+MDe10+tJRaYNZzZrQ9CeKZ6WLSSTb0boP3i8YUIjNlI2yy2DXvbZOUoPa3yPsbNYu+btYn8lssgcSR0VqfqeRKE11mkvSFEZf5uwMV2DrgpvkQaf7v9lDyPupNSxwMPcPH1uffdaudSXsJXfj023ZM6Fzm4
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(18002099003)(22082099003)(261102130727099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?REEzQm9IeWt2YWsremhJMHpjYzR5QUY3aW52dnpWdHBZbzF2Q2w3YTYvUFRI?=
+ =?gb2312?B?WTUzSnpaMHVPSkwwZUxUVVVZNjI2ajZ5SGJaZkJwVG40YVRKQVJMNUVHQTFG?=
+ =?gb2312?B?UU1FVHRoSm1lQWFNbFY2OHFteWhXS25YR1hZZ0hIR05OclhBWG5vVCtIUk10?=
+ =?gb2312?B?ZGVZQ0hBK0V3d3NvNzlqb2c4UGlBQ3Fhd0JlT21BZ0k1K2Rtb2E0MjBST1Ir?=
+ =?gb2312?B?NTRtWS9tZm5uSUViUXc0VUlqRGkyZ2plQ1Q3bm80OGxiNEdYdXZpbjdYWnI2?=
+ =?gb2312?B?SnhDTHpqNno1bFczZmxtcUpxb3RtbmFYZTV3Y2J6QXUxYzFEREpJZHRNSmNU?=
+ =?gb2312?B?SVRhK29VKzFVUC9KS1NxaWlqZUU4VG5yN29aNTd5RjlRVFpCWkY0QXpYcVBy?=
+ =?gb2312?B?bDBpRUI5Q1B4ZTJnOE5JS0J6MGZ5UFZ2UjM5ZDNpQm1ON0s4LzAxcWhZdUVD?=
+ =?gb2312?B?cS9YVmJnclRSQThNOFEzMFdTK1UvbmxqSHBuLzlHT2wrT3k1QmFaNWEvNlh3?=
+ =?gb2312?B?SXdrT01QYlFMZ3hCcFczSU8xNm1DajUrUkhSNDc1UzhzMWxVSDhBSXFCQlVH?=
+ =?gb2312?B?a09aSGlLS1JLZzVUZ0NLRDRDOFRpUVIxbXlNSEI5UVBESmdEd3dJUEhab1hx?=
+ =?gb2312?B?b2hJcVZDcUhCdDlxb0xaSGRkUUVyNVZTNmdJQzB6N0pPUnNmdnRwYm1JUzJN?=
+ =?gb2312?B?YTBjN0k5SWFLK2pBN0xvL2xqWXhKeWlERVkzWkgzWVBvREFURHlQbVdCSlkr?=
+ =?gb2312?B?WVhRMTZjeGJsQVkwVFhNa1BqTEg4b09jWllQcDV6S1p0N0hRYUpwT1ZEVVFW?=
+ =?gb2312?B?YUVXY2RwRFcxQlB1czJyUWV3bm9tNkV1eGFUd0owbXFEd3UybWQrbW9iSFow?=
+ =?gb2312?B?U2lxenhKbTArODd3TXVlelMyS1J1ZlJFb3BDc05CWEhGVEFrdWJRb2YxTFVl?=
+ =?gb2312?B?dTlyOGtHQ09hdnQzWWZMTHV6dmU5K1JFUXZVWi9qWDZOcVFidjNGd2g2Y0hR?=
+ =?gb2312?B?QitlaU81cGs5NUtSeGVJb0d2ZDlLZ3hzYVljOFZMdU5haFgzNFR5Z3FScTl4?=
+ =?gb2312?B?YUZ3ekY2eUhLNlBQNW00V3BaQ3ViY2N4aG9GVzgwbXZXNTd2UEZ3cU5PUWxi?=
+ =?gb2312?B?ZHFTN09jNHdOcnRyaHpJN0tEWU1tdW1GV1B4N0lwVTdTSlk3dnNmZFUzRG9K?=
+ =?gb2312?B?dmNwU2gvdG1NWjV6eDhFSU9GWkdCT3NjT3VTZTFOZExqQ3pSTlo5QnBsU1Nm?=
+ =?gb2312?B?M3pXRVVURm9PaVlUSXhRTzdkak5TQzZ3NUhHQUx5bnAyajVwM3pwcjdDSjRH?=
+ =?gb2312?B?TE15TWcvUGN4ZXU1US9vTUxCL2M0V0YxYmFOZWlIdURHdjZhMHBmRHdvU2JP?=
+ =?gb2312?B?eWVMcFFxd3c5cnIzcTREU0RGNThoNmJhMzYzdDkwK2JCRENtTDF6Q2U0RUJi?=
+ =?gb2312?B?WmFsUzl0dmJROCs2SVN5NDdpUVNnL05nYzY1L3lyQzhNNnFRUUdabjRYL2Zz?=
+ =?gb2312?B?REM0bmh0ajFYL0Z6UDVtUTJsZlZ6bXBvTTZ5aUcxdXZMTXdYc05GL1RQcGpT?=
+ =?gb2312?B?V1QxNGR1cXVMVHBMTXFJdTIwMjBYSDFzbm9PTy9XRmtsMmJLSFR4WE5pKy9N?=
+ =?gb2312?B?V0gzVFNaMVVTekp6R0tuRnVkNHB1SWZpcklWRmpPU2x5QW1wZUpTcDNVRWdG?=
+ =?gb2312?B?MGh6ayt6WFh3OFNYbndoUjEzSXVSOEwxbHB4VFpUM3V1ajV5MmJWU1hMWmhC?=
+ =?gb2312?B?SEVRT25vakFCbUFWOTcvNlJOS1dXM1RCcDdURnUzbXdxQUhRU1orYVVtLzJH?=
+ =?gb2312?B?WnU2bmJZMjNYREJ0ZUxmMGNyUkJad1JiMXhCM3d2SlpNdGZtSHB4dFJMTGUz?=
+ =?gb2312?B?K2JLUnBhbXpXREcyMitiWXBNTE9hMWJ2ZVBhWlpaRVJHUEpXakhxVnQwUDFS?=
+ =?gb2312?B?NEszbnI5SG9lT2F5eDRmYkNpcWVvc051ajFwbndkZkxUQWR6SnhJVjRISXlS?=
+ =?gb2312?B?c1FtMndoandwak9ZL2JMTlpNaG9HNXdQUzNhVWVsU3NKall1NVBEMHVzZ3Rl?=
+ =?gb2312?B?Rm5RWjYyS0hoNUE2UzR6b3FkdjZiRks1Ulo1YmtSUDd3NTdCYldjVDQ3bEtk?=
+ =?gb2312?B?SmFXTDl5WDNQdVdPQWJyQk5SeWNSVTVCdUJ4TDF5ZmFZVXI4bS9kWTRmeDYy?=
+ =?gb2312?B?Tit3MCtUb3FLSUtuUm40UE42djFodHpOWnc3cXhYREZOUnNTYTZiMW9JZzA1?=
+ =?gb2312?B?U0ZRTnNTR3Y2Qm9XMG5qWnc1eFY4UGhhRURUb1duWkRJS1p2ZmZGcitSdFFD?=
+ =?gb2312?B?elhQMngwQk9SN3pJWC9hSkJVUHUvMlJOTWkzYjdrclRTUk9Kdjk1OFdkMmRW?=
+ =?gb2312?Q?i7TGHPxbRRb8v0EQ=3D?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,563 +151,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179663743993.2286038.18035665351813979145.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3823c09f-e79c-4c49-c68c-08df54487d16
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 09:57:22.2879
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: EDTTaB45h1P6D1OPAlINrw7FyYZn3O6Iw8LPqEnu1EFoxnMYNvNDPqUUn3jpyBsC/O4xje6tphFrZexjGAphfnCc5pKnByMjsrzEG5XI57k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1016
 
-The following commit has been merged into the sched/core branch of tip:
-
-Commit-ID:     a3130bcaad88780910e90a873dfbb976ebd5f29a
-Gitweb:        https://git.kernel.org/tip/a3130bcaad88780910e90a873dfbb976ebd=
-5f29a
-Author:        Ibrahim Elshahed <lshahed@amazon.de>
-AuthorDate:    Fri, 20 Nov 2026 10:58:22=20
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Mon, 07 Dec 2026 10:53:58 +01:00
-
-selftests/sched: Add a test for stuck forced idle under core scheduling
-
-Add cs_forceidle_test, which checks that a core does not stay forced
-idle after the task that a core-wide selection picked for an idle SMT
-sibling is migrated away before the sibling schedules, and that the
-pick left behind is not used once that task is freed.
-
-On one SMT core, a task with its own cookie yields in a loop on one
-sibling. Each attempt wakes a SCHED_FIFO task with another cookie on
-the other sibling, so the core-wide selection picks it there and forces
-the first sibling idle, and migrates it to a CPU of another core 0-50 us
-later. The yielding task must make progress again within 20 ms; an
-attempt where it does not counts as a stall, and the first test fails if
-there is any.
-
-The woken task also runs in its own cgroup. After a stall the test kills
-it, removes its cgroup, waits 100 ms for RCU to free both, and runs a
-short-lived task on the sibling. A kernel that kept the freed task in
-the sibling's rq->core_pick then charges forced idle time to it and its
-cgroup, and crashes in __cgroup_account_cputime_field() or reports a
-use-after-free with KASAN. Forced idle time is only accounted with
-schedstats, so the test turns them on for its duration if they are off.
-This second test is on by default and is skipped with -n, without cgroup
-v2, or without schedstats.
-
-The test runs for 30 s by default, -t sets the duration. It is skipped
-when not run as root, without an SMT core and two other online CPUs, or
-when core scheduling is unavailable. Also list CONFIG_SCHED_CORE in the
-config fragment, which cs_prctl_test needs as well.
-
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://patch.msgid.link/20261120105822.7770-4-lshahed@amazon.de
----
- tools/testing/selftests/sched/.gitignore          |   1 +-
- tools/testing/selftests/sched/Makefile            |   1 +-
- tools/testing/selftests/sched/cs_forceidle_test.c | 471 +++++++++++++-
- 3 files changed, 473 insertions(+)
- create mode 100644 tools/testing/selftests/sched/cs_forceidle_test.c
-
-diff --git a/tools/testing/selftests/sched/.gitignore b/tools/testing/selftes=
-ts/sched/.gitignore
-index 4e3a025..8fcb37a 100644
---- a/tools/testing/selftests/sched/.gitignore
-+++ b/tools/testing/selftests/sched/.gitignore
-@@ -1,2 +1,3 @@
- cs_prctl_test
-+cs_forceidle_test
- cs_dl_server_test
-diff --git a/tools/testing/selftests/sched/Makefile b/tools/testing/selftests=
-/sched/Makefile
-index fa50d13..7d3e9cc 100644
---- a/tools/testing/selftests/sched/Makefile
-+++ b/tools/testing/selftests/sched/Makefile
-@@ -10,5 +10,6 @@ LDLIBS +=3D -lpthread
-=20
- TEST_GEN_FILES :=3D cs_prctl_test cs_dl_server_test
- TEST_PROGS :=3D cs_prctl_test cs_dl_server_test
-+TEST_GEN_PROGS :=3D cs_forceidle_test
-=20
- include ../lib.mk
-diff --git a/tools/testing/selftests/sched/cs_forceidle_test.c b/tools/testin=
-g/selftests/sched/cs_forceidle_test.c
-new file mode 100644
-index 0000000..ca89a46
---- /dev/null
-+++ b/tools/testing/selftests/sched/cs_forceidle_test.c
-@@ -0,0 +1,471 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Check that core scheduling does not leave a core forced idle after the
-+ * task a core-wide selection picked for an idle SMT sibling is migrated
-+ * away before the sibling schedules, and that the pick it leaves behind is
-+ * not used once that task is freed.
-+ *
-+ * On one SMT core with siblings A and B, a task U with its own cookie
-+ * yields in a loop on A. Each attempt wakes a SCHED_FIFO task V with
-+ * another cookie on B, so that the core-wide selection picks V for B and
-+ * forces A idle, then migrates V to a CPU of another core 0-50 us later.
-+ * U must make progress again within STALL_MS; an attempt where it does not
-+ * is a stall.
-+ *
-+ * Unless -n is given, each V also runs in its own cgroup. After a stall,
-+ * V is killed and its cgroup removed, and once RCU had time to free both,
-+ * a short-lived task is run on B. A kernel that kept the migrated V in
-+ * B's rq->core_pick then charges forced idle time to the freed task and
-+ * cgroup, which crashes it in __cgroup_account_cputime_field() or makes
-+ * KASAN report a use-after-free. Forced idle time is only accounted with
-+ * schedstats, so the test turns them on for its duration if they are off.
-+ * This part is skipped when cgroup v2 is not mounted or schedstats are
-+ * unavailable.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <getopt.h>
-+#include <limits.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/stat.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../kselftest.h"
-+
-+#ifndef PR_SCHED_CORE
-+#define PR_SCHED_CORE			62
-+#endif
-+#ifndef PR_SCHED_CORE_CREATE
-+#define PR_SCHED_CORE_CREATE		1
-+#endif
-+#define PIDTYPE_PID			0
-+
-+#define STALL_MS			20
-+#define FREE_WAIT_MS			100
-+#define DEFAULT_SECS			30
-+#define SCHEDSTATS			"/proc/sys/kernel/sched_schedstats"
-+#define CG_PATH_MAX			(2 * PATH_MAX + 64)
-+
-+static uint64_t *progress;
-+
-+/* cgroup part: parent cgroup of the per-attempt cgroups, if in use */
-+static char cg_parent[CG_PATH_MAX];
-+static int cg_active;
-+static int schedstats_restore =3D -1;
-+
-+static uint64_t now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000000000ULL + ts.tv_nsec;
-+}
-+
-+static int pin(pid_t pid, int cpu)
-+{
-+	cpu_set_t set;
-+
-+	CPU_ZERO(&set);
-+	CPU_SET(cpu, &set);
-+	return sched_setaffinity(pid, sizeof(set), &set);
-+}
-+
-+static int create_cookie(void)
-+{
-+	return prctl(PR_SCHED_CORE, PR_SCHED_CORE_CREATE, 0, PIDTYPE_PID, 0);
-+}
-+
-+static int write_str(const char *path, const char *val)
-+{
-+	ssize_t len =3D strlen(val);
-+	int fd, ret;
-+
-+	fd =3D open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+	ret =3D write(fd, val, len) =3D=3D len ? 0 : -1;
-+	close(fd);
-+	return ret;
-+}
-+
-+/* Find an SMT core with two online siblings and two CPUs outside it. */
-+static int find_cpus(int *a, int *b, int *helper, int *ctl)
-+{
-+	long ncpus =3D sysconf(_SC_NPROCESSORS_ONLN);
-+	char path[128];
-+	int cpu, s0, s1;
-+	FILE *f;
-+
-+	*a =3D *b =3D *helper =3D *ctl =3D -1;
-+	for (cpu =3D 0; cpu < ncpus && *a < 0; cpu++) {
-+		snprintf(path, sizeof(path),
-+			 "/sys/devices/system/cpu/cpu%d/topology/thread_siblings_list",
-+			 cpu);
-+		f =3D fopen(path, "r");
-+		if (!f)
-+			continue;
-+		if (fscanf(f, "%d%*[,-]%d", &s0, &s1) =3D=3D 2 && s0 !=3D s1) {
-+			*a =3D s0;
-+			*b =3D s1;
-+		}
-+		fclose(f);
-+	}
-+	if (*a < 0)
-+		return -1;
-+
-+	for (cpu =3D 0; cpu < ncpus; cpu++) {
-+		if (cpu =3D=3D *a || cpu =3D=3D *b)
-+			continue;
-+		if (*helper < 0)
-+			*helper =3D cpu;
-+		else if (*ctl < 0)
-+			*ctl =3D cpu;
-+	}
-+	return *ctl < 0 ? -1 : 0;
-+}
-+
-+/* Probe in a child so this process keeps no cookie. */
-+static int core_sched_available(void)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid =3D fork();
-+	if (pid < 0)
-+		return 0;
-+	if (!pid)
-+		_exit(create_cookie() ? 1 : 0);
-+	if (waitpid(pid, &status, 0) !=3D pid)
-+		return 0;
-+	return WIFEXITED(status) && !WEXITSTATUS(status);
-+}
-+
-+static void cg_cleanup(void)
-+{
-+	if (cg_active)
-+		rmdir(cg_parent);
-+	if (schedstats_restore >=3D 0)
-+		write_str(SCHEDSTATS, schedstats_restore ? "1" : "0");
-+}
-+
-+/*
-+ * Set up the cgroup part: find the cgroup v2 mount and this process's
-+ * cgroup in it, create a parent for the per-attempt cgroups below it, and
-+ * turn on schedstats. Returns NULL on success or why it is unavailable.
-+ */
-+static const char *cg_setup(void)
-+{
-+	char line[PATH_MAX], mnt[PATH_MAX] =3D "", own[PATH_MAX] =3D "";
-+	char *sep;
-+	FILE *f;
-+	int val;
-+
-+	f =3D fopen("/proc/self/mountinfo", "r");
-+	if (!f)
-+		return "cannot read /proc/self/mountinfo";
-+	while (fgets(line, sizeof(line), f)) {
-+		sep =3D strstr(line, " - ");
-+		if (sep && !strncmp(sep + 3, "cgroup2 ", 8) &&
-+		    sscanf(line, "%*s %*s %*s %*s %s", mnt) =3D=3D 1)
-+			break;
-+		mnt[0] =3D '\0';
-+	}
-+	fclose(f);
-+	if (!mnt[0])
-+		return "cgroup v2 not mounted";
-+
-+	f =3D fopen("/proc/self/cgroup", "r");
-+	if (!f)
-+		return "cannot read /proc/self/cgroup";
-+	while (fgets(line, sizeof(line), f)) {
-+		if (!strncmp(line, "0::", 3)) {
-+			line[strcspn(line, "\n")] =3D '\0';
-+			snprintf(own, sizeof(own), "%s", line + 3);
-+			break;
-+		}
-+	}
-+	fclose(f);
-+	if (!own[0])
-+		return "not in a cgroup v2 cgroup";
-+
-+	f =3D fopen(SCHEDSTATS, "r");
-+	if (!f)
-+		return "schedstats unavailable (CONFIG_SCHEDSTATS=3Dn)";
-+	if (fscanf(f, "%d", &val) !=3D 1)
-+		val =3D -1;
-+	fclose(f);
-+	if (val < 0)
-+		return "cannot read " SCHEDSTATS;
-+
-+	snprintf(cg_parent, sizeof(cg_parent), "%s%s/cs_forceidle_test.%d",
-+		 mnt, strcmp(own, "/") ? own : "", getpid());
-+	if (mkdir(cg_parent, 0755))
-+		return "cannot create a cgroup";
-+	cg_active =3D 1;
-+	atexit(cg_cleanup);
-+
-+	if (!val) {
-+		if (write_str(SCHEDSTATS, "1")) {
-+			rmdir(cg_parent);
-+			cg_active =3D 0;
-+			return "schedstats off and cannot be turned on";
-+		}
-+		schedstats_restore =3D 0;
-+	}
-+	return NULL;
-+}
-+
-+static void run_u(int cpu)
-+{
-+	if (pin(0, cpu) || create_cookie())
-+		_exit(1);
-+	for (;;) {
-+		sched_yield();
-+		__atomic_fetch_add(progress, 1, __ATOMIC_RELAXED);
-+	}
-+}
-+
-+static void run_v(int cpu, int ready, int go)
-+{
-+	struct sched_param sp =3D { .sched_priority =3D 50 };
-+	uint64_t t0;
-+	char c;
-+
-+	if (create_cookie() || sched_setscheduler(0, SCHED_FIFO, &sp) ||
-+	    pin(0, cpu))
-+		_exit(1);
-+	if (write(ready, "r", 1) !=3D 1 || read(go, &c, 1) !=3D 1)
-+		_exit(1);
-+	/*
-+	 * Run briefly so the migration can catch V runnable, then block: a
-+	 * spinning FIFO task would force idle the CPUs it shares a core with.
-+	 */
-+	t0 =3D now_ns();
-+	while (now_ns() - t0 < 200000)
-+		;
-+	for (;;)
-+		pause();
-+}
-+
-+/* Run a task on @cpu that exits right away, so that @cpu schedules. */
-+static void poke(int cpu)
-+{
-+	pid_t pid;
-+
-+	pid =3D fork();
-+	if (!pid)
-+		_exit(pin(0, cpu) ? 1 : 0);
-+	if (pid > 0)
-+		waitpid(pid, NULL, 0);
-+}
-+
-+static void cg_remove(const char *cg)
-+{
-+	int i;
-+
-+	/* The cgroup can stay busy until the killed task is fully released. */
-+	for (i =3D 0; i < 1000 && rmdir(cg) && errno =3D=3D EBUSY; i++)
-+		usleep(1000);
-+}
-+
-+/*
-+ * One attempt; returns 1 on a stall, 0 if U made progress, -1 on error.
-+ * Increments @freed when it frees a stalled V and its cgroup.
-+ */
-+static int attempt(int b, int helper, unsigned int *seed, unsigned long *fre=
-ed)
-+{
-+	static unsigned long nr;
-+	int ready[2], go[2], stall =3D 1;
-+	uint64_t t0, spin, start;
-+	char cg[CG_PATH_MAX + 32], path[CG_PATH_MAX + 64];
-+	char pid[16];
-+	pid_t v;
-+	char c;
-+
-+	if (pipe(ready))
-+		return -1;
-+	if (pipe(go)) {
-+		close(ready[0]);
-+		close(ready[1]);
-+		return -1;
-+	}
-+	if (cg_active) {
-+		snprintf(cg, sizeof(cg), "%s/v%lu", cg_parent, nr++);
-+		if (mkdir(cg, 0755)) {
-+			close(ready[0]);
-+			close(ready[1]);
-+			close(go[0]);
-+			close(go[1]);
-+			return -1;
-+		}
-+	}
-+
-+	v =3D fork();
-+	if (v < 0) {
-+		stall =3D -1;
-+		goto out_pipes;
-+	}
-+	if (!v) {
-+		close(ready[0]);
-+		close(go[1]);
-+		run_v(b, ready[1], go[0]);
-+	}
-+	close(ready[1]);
-+	close(go[0]);
-+
-+	if (cg_active) {
-+		snprintf(path, sizeof(path), "%s/cgroup.procs", cg);
-+		snprintf(pid, sizeof(pid), "%d", v);
-+		if (write_str(path, pid)) {
-+			stall =3D -1;
-+			goto out;
-+		}
-+	}
-+
-+	if (read(ready[0], &c, 1) !=3D 1) {
-+		stall =3D -1;
-+		goto out;
-+	}
-+	usleep(1000);			/* let V block on the pipe */
-+
-+	spin =3D (rand_r(seed) % 51) * 1000ULL;
-+	if (write(go[1], "w", 1) !=3D 1) {
-+		stall =3D -1;
-+		goto out;
-+	}
-+	t0 =3D now_ns();
-+	while (now_ns() - t0 < spin)
-+		;
-+	pin(v, helper);
-+
-+	start =3D __atomic_load_n(progress, __ATOMIC_RELAXED);
-+	t0 =3D now_ns();
-+	while (now_ns() - t0 < STALL_MS * 1000000ULL) {
-+		if (__atomic_load_n(progress, __ATOMIC_RELAXED) !=3D start) {
-+			stall =3D 0;
-+			break;
-+		}
-+	}
-+out:
-+	kill(v, SIGKILL);
-+	waitpid(v, NULL, 0);
-+	close(ready[0]);
-+	close(go[1]);
-+	if (cg_active)
-+		cg_remove(cg);
-+	if (cg_active && stall =3D=3D 1) {
-+		/* Let RCU free V and its cgroup, then make B schedule. */
-+		usleep(FREE_WAIT_MS * 1000);
-+		poke(b);
-+		(*freed)++;
-+	}
-+	return stall;
-+
-+out_pipes:
-+	close(ready[0]);
-+	close(ready[1]);
-+	close(go[0]);
-+	close(go[1]);
-+	if (cg_active)
-+		cg_remove(cg);
-+	return stall;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	unsigned long attempts =3D 0, stalls =3D 0, freed =3D 0;
-+	int a, b, helper, ctl, opt, ret =3D 0;
-+	const char *cg_skip =3D NULL;
-+	int secs =3D DEFAULT_SECS;
-+	unsigned int seed;
-+	uint64_t end;
-+	pid_t u;
-+
-+	while ((opt =3D getopt(argc, argv, "nt:")) !=3D -1) {
-+		switch (opt) {
-+		case 'n':
-+			cg_skip =3D "disabled with -n";
-+			break;
-+		case 't':
-+			secs =3D atoi(optarg);
-+			break;
-+		default:
-+			fprintf(stderr, "usage: %s [-n] [-t seconds]\n",
-+				argv[0]);
-+			return KSFT_FAIL;
-+		}
-+	}
-+
-+	ksft_print_header();
-+	ksft_set_plan(2);
-+
-+	if (geteuid())
-+		ksft_exit_skip("must be run as root\n");
-+	if (find_cpus(&a, &b, &helper, &ctl))
-+		ksft_exit_skip("needs an SMT core and two other online CPUs\n");
-+	if (!core_sched_available())
-+		ksft_exit_skip("core scheduling unavailable\n");
-+
-+	progress =3D mmap(NULL, sizeof(*progress), PROT_READ | PROT_WRITE,
-+			MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	if (progress =3D=3D MAP_FAILED)
-+		ksft_exit_fail_msg("mmap: %s\n", strerror(errno));
-+
-+	if (!cg_skip)
-+		cg_skip =3D cg_setup();
-+	if (cg_skip)
-+		ksft_print_msg("freeing stalled tasks with their cgroups skipped: %s\n",
-+			       cg_skip);
-+
-+	if (pin(0, ctl))
-+		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
-+
-+	u =3D fork();
-+	if (u < 0)
-+		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
-+	if (!u)
-+		run_u(a);
-+	usleep(100000);
-+
-+	ksft_print_msg("core %d,%d, migrate to %d, %d s%s\n", a, b, helper,
-+		       secs, cg_active ? ", one cgroup per woken task" : "");
-+	seed =3D getpid();
-+	end =3D now_ns() + (uint64_t)secs * 1000000000ULL;
-+	while (now_ns() < end) {
-+		ret =3D attempt(b, helper, &seed, &freed);
-+		if (ret < 0)
-+			break;
-+		attempts++;
-+		stalls +=3D ret;
-+	}
-+
-+	kill(u, SIGKILL);
-+	waitpid(u, NULL, 0);
-+
-+	ksft_print_msg("attempts=3D%lu stalls=3D%lu (no progress for %d ms)\n",
-+		       attempts, stalls, STALL_MS);
-+	if (ret < 0)
-+		ksft_test_result_fail("attempt failed: %s\n", strerror(errno));
-+	else
-+		ksft_test_result(!stalls, "no stuck forced idle\n");
-+
-+	if (cg_skip)
-+		ksft_test_result_skip("free a stalled task and its cgroup: %s\n",
-+				      cg_skip);
-+	else if (ret < 0)
-+		ksft_test_result_fail("free a stalled task and its cgroup: attempt failed\=
-n");
-+	else
-+		ksft_test_result_pass("free a stalled task and its cgroup (%lu freed)\n",
-+				      freed);
-+	ksft_finished();
-+}
+DQoNCj4gPiAgZGVzY3JpcHRpb246DQo+ID4gLSAgVGhlIFVTQiBEUkQgY29udHJvbGxlciBvbiBK
+SEIxMDAgQk1DIFNvQy4NCj4gPiArICBUaGUgVVNCIERSRCBjb250cm9sbGVycyBhbmQgdGhlIFVT
+QiBkZXZpY2Utb25seSBjb250cm9sbGVycyBvbiB0aGUNCj4gPiArICBKSEIxMDAgQk1DIFNvQy4g
+VGhlIGRldmljZS1vbmx5IGNvbnRyb2xsZXJzIGFyZSBub3QgY29ubmVjdGVkIHRvIGENCj4gPiAr
+IFVTQiAgUEhZLiBFYWNoIG9uZSBpcyBjb25uZWN0ZWQgdGhyb3VnaCBhIFBIWSBhZGFwdGVyIHRv
+IGFuIHhIQ0kNCj4gPiArIHBvcnQgdGhhdCAgaXMgZXhwb3J0ZWQgdG8gdGhlIHNlcnZlciBob3N0
+Lg0KPiA+DQo+ID4gIGFsbE9mOg0KPiA+ICAgIC0gJHJlZjogc25wcyxkd2MzLWNvbW1vbi55YW1s
+Iw0KPiA+ICsgIC0gaWY6DQo+ID4gKyAgICAgIHJlcXVpcmVkOg0KPiA+ICsgICAgICAgIC0gcmVn
+LW5hbWVzDQo+ID4gKyAgICAgIHByb3BlcnRpZXM6DQo+ID4gKyAgICAgICAgcmVnLW5hbWVzOg0K
+PiA+ICsgICAgICAgICAgY29udGFpbnM6DQo+ID4gKyAgICAgICAgICAgIGNvbnN0OiBhZGFwdGVy
+DQo+ID4gKyAgICB0aGVuOg0KPiA+ICsgICAgICBwcm9wZXJ0aWVzOg0KPiA+ICsgICAgICAgIHJl
+ZzoNCj4gPiArICAgICAgICAgIG1pbkl0ZW1zOiAyDQo+ID4gKyAgICAgICAgcmVnLW5hbWVzOg0K
+PiA+ICsgICAgICAgICAgbWluSXRlbXM6IDINCj4gPiArICAgICAgICBkcl9tb2RlOg0KPiA+ICsg
+ICAgICAgICAgY29uc3Q6IHBlcmlwaGVyYWwNCj4gPiArICAgIGVsc2U6DQo+ID4gKyAgICAgIHBy
+b3BlcnRpZXM6DQo+ID4gKyAgICAgICAgcmVnOg0KPiA+ICsgICAgICAgICAgbWF4SXRlbXM6IDEN
+Cj4gPiArICAgICAgICByZWctbmFtZXM6DQo+ID4gKyAgICAgICAgICBtYXhJdGVtczogMQ0KPiAN
+Cj4gTW9zdCBvZiB0aGlzIGlzbid0IG5lZWRlZC4gSWYgcmVnLW5hbWVzIGRvZXNuJ3QgY29udGFp
+biBhZGFwdGVyLCB0aGVuIHRoZSBzaXplIGNhbg0KPiBvbmx5IGJlIDEgZW50cnkuIElmIGl0IGRv
+ZXMsIHRoZW4gdGhlIHNpemUgY2FuIG9ubHkgYmUgMiBlbnRyaWVzLiBTbyB0aGUgb25seSBwYXJ0
+IG9mDQo+IHRoZSB0aGVuL2Vsc2UgbmVlZGVkIGlzICdkcl9tb2RlJy4NCj4gDQo+IFJvYg0KDQpP
+a2F5o6xUaGFua3MgZm9yIHJldmlld2luZ6OsIEkgd2lsbCByZW1vdmUgcmVnIGFuZCByZWctbmFt
+ZXMgaXRlbXMgYW5kIHNlbmQgdjQNCg==
