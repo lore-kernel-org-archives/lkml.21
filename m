@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663496;
-	b=HXeWlaMxjWFV1SGsrM7q5XHYpiVdpgAUH2T3OKgUvIxBd6mWFF5GIR+FqKgXVOkZaJYn
-	 QnjUJWtSCDg7N+AkrdQC9DJC0zZgAdUB76g2waHmmte2HM3Gx1LTPW1m7bJONmgNoHPIT
-	 0Ddy7nqBQqp1nKfC7Enc4CiNMax+r80WIUxUDpv4W9aF0pFiMCZeQgOvyikOUNBjbi08Y
-	 QluvXnT5KSSiRFIx6CNWIgN4FTHwGdte8V8n6rbGfm353EPnZYnU5nYJ58r/LTitzJ1Qh
-	 o0AmMdD/rms7l8AKzeBWTjB83qSSVLrSx3LtMlbT1kJ8yvgjh7UnJDMAUNjkyhP7dOQ==
+	t=1796663600;
+	b=Cb+az5vYiARijgpJF8zNPPqJy1JX1RdzwnLhICqcouRnK5EwFjGWZU/+rF4ZWvnGsB80
+	 e90MNkrpBSW/AKDSm1bYBFyg3ooi8jb8wMtmVEnJa3GBCKtLtZapaMqvLCoG47UxD4564
+	 KO2bR/qaS5dWjjjiBHPUgwSTIGT7lstzOBeML69jp4o2Ty2JMpMAIk+TfP9JTjC9LEaAS
+	 kZfyp/d9glOoMZN+LqwUrSjigEvzTpvqLYGOQSoVW5h/Bn+VFpUYhaN8pWLPnsWzpKBmP
+	 zGNTu/pxHOREv0RZSCYhsMToaPRgt8pqbAMdIgCl8xYtdSUtmw7SgEFvk54iSYeyFaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663496;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
-	b=SQWl/lVm9O/BVxz7vHKE9HbU+Kqa8G9eYwxffbukv6SOUan5LI6CUhuqEji97yFXwSOV
-	 cBftdvvI1TZR+F1wUqcj8/3KX+yt3Geb3E2uqfS97QIGmFmkLI1pdOheINQzCVId59hkU
-	 9qxIza4280moU2XigUfW8y5zjpuSHasRaOwlek6EHYSM2V0Dhl2f+pK8ee7dzSRjJgZFn
-	 Zrf+MWG3k5f1Fvolbps863LUyVA1QV8btKe50ZqgJohi/kHHCiZTN5Aj04zTZUFG7I0Rf
-	 9NDOGECYc7xVz+9R5HmefPXYSyZ/N4PSm0oRU+zRr7EzJGWay/kCaQKpMSskhCowdTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
+	b=Jdjzc8F+SBnRxBDtXILo6+56TQBleEe721+MiEdJ2eibpYcvG/zcdZFC8LbW+DrcaFhf
+	 QlQ9xJClACT3t6S355/jurP5sp9a6iuL4vvOF2NBhh9QT/SEZPAqK1kNbcxW9/z0+iDdd
+	 dj+q5LJihLE+DyQ/Qb/GPLGCPbPGdBEuqWiBrczrRAf1XBan14w+uv4NjnWypnADLo8iL
+	 aQWv1KH2basurkHF5CX9YitjW0bMp+J2RUaPdvOJi8JFUdND9GbN8jYm+CxoEYwrse4oo
+	 z3aelScWqdQl5ngSkJgCLPt6iEyhChfRmMckZohNppFNdehrBNAwRFiBOV3yaVWrpgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WYNPH2x/";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6B2606A326;
-	Mon,  7 Dec 2026 17:11:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6B2606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BE6606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 17:13:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BE6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D;
-	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796663492;
-	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=PSDy7OvMKOpWU8Hntr+sHh+tN3P4jMUgeHU0DTBzza06y4QKnZwXmbQaenu7l6YXe
-	 hLK/VB21LjOAU9E18iFwxiRlRY0OesA9TW8H+6QV8r0MjtsF33rMRCjHVpIqI7+64L
-	 ssEeQRETEdWKcsie8i1vXLRSzsU6cvw4SBXfz9p0=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8~vB_1ekfBu3020630206eucas1p2Q;
-	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207171130eusmtip2d8ae82f6f6f97cbeaf2852f9edcc85ed~vB_zoa7jL1885318853eusmtip2j;
-	Mon,  7 Dec 2026 17:11:30 +0000 (GMT)
-Message-ID: <db05d3a3-1452-4dd7-9f49-1f5a144a2f80@samsung.com>
-Date: Mon, 7 Dec 2026 18:11:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WYNPH2x/
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so24458935e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:13:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796663598; x=1797268398; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
+        b=WYNPH2x/m8mCgqGvkDOgoiC2HDcvdt8eMJ9yw3zhwQK3hGldsJVRZztZ6FhncAKBrM
+         OjR7N0vb0iwU645L0j+z7BrLgCqgEOBRZRwvIGZIPdarnHrU7Sx5GXzxgsAg0p2bAp3X
+         PL6gYe0JTobLOcjfx3KKsi3H2mqivzFdugw+fdBNYiySq4k6tFRtLgMtvHJLcvXNT66u
+         41qAR0y+dX99Bw9NM4c7hOlfPdCkr0WGorXHmY7BR873BP758Vp434UCZgI01uJgfym+
+         1YXzILDv8iMmJwQuyQMj4BrCeUAw1sRuv1iTAfsTYPPUEXixC8f6Z5dn1nE1RD78d1IP
+         JYtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663598; x=1797268398;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
+        b=OWCHQmwpLupXYmAPUVE2xwYX0SA3UbvXhHU+paNqsEiw2XKw2hf2+Ekyu5Lr3/docO
+         iADePpdnl4sy9zDAWa76FUoF4DIAAb8dMDvEIXVoZm/qp4+gqd8QhhUMwR7V7UmfedSZ
+         lI4sAxA6nk6xy8MQAYgLq1ip+5wB7HkESBbWdhO9gPpgPhWehLe2+j1AErCa23uvGu55
+         DqtEoRO7Qs45ETE4dWyi7tMjPhdu3eKEVRmQZ6RRA3AywvI0/0bBrP2PIVlsf/7+LJsh
+         YHtsZGayiLsqlWm6VauJWEKFUrC+UH1fCIEWr/RSQtSDgju0UanDcDQnbaAj398YQktX
+         RTyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrfOmWrCe/Me+h8LlwCchoJvZ+b1qLKPR/lhKooGVik3OizER7MqnKjPe8BtIjrNxZwE1wyUmljkb02IY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9r3L6cE9y6q+ioJjggzDEeMfc1mSwu6Au1DbyXPgkg+owlzxaY
+	7Dy8K3iYcmxil96A7lWtB8xe3RL+wa0i8HeNHpc7//HmkJsgWO6XSVz5
+X-Gm-Gg: AZFdTZej6FuqgqoDtYmAifPTFrLOpjJy0yrgy7A28onLeg9vu/ZYZQ0i7YKZNDqggwf
+	AUo//009ObuOaXU1anndZ7ZH/+EbPu/1LNphZHVlJDQowJAc2deCbwSUQiozu5oifc2Ez3c9FKg
+	kKBGiPspeNfJl6IXDJWFnOectZRE03Gxy33ayWYm21XtTc3A6HGR63D2AxHOBHEnNhbTm8MmOAJ
+	+zgz8D/efWDOUHigai6/gy6HOats4w1gZ1DxzyBTPsehiazb7uuXogdGxjMtzryahtYhx2yZNju
+	BBZKXurm9gXiENTsIICfLqpzKN1elBQD84rbKQxpajfjR/+bEZLky9qnom0C6eeLqIPNfaSTjYP
+	mh0RRQI6mTdQ2pTYp3R7Vb2esarRD/Nudbp1+sVvqVQeIBvP5UvOxQLsBwsJ6C2DpqHRZwxaQ5P
+	605NFEplpFBRmHSui/Nw3tDBkcZIV5Z82zWhO60vU0222P83eANz0MiruimMiv2ydwpuKtLyPjU
+	MBSaGyxINzikpquZKmJo7AR1uMd+guRUDOAMUdok0lGb6FZgEqi6w+YYaEPC4MranZUw2rOB/Ui
+	4wRC0Acpo00rmboUDn/wVNHwsR3YHvZe2Ao=
+X-Received: by 2002:a05:600c:8b13:b0:4bb:68b9:f615 with SMTP id 5b1f17b1804b1-4bbeb8c9438mr235120675e9.17.1796663598117;
+        Mon, 07 Dec 2026 09:13:18 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm25048756f8f.54.2026.12.07.09.13.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:13:17 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Frank Li <Frank.Li@oss.nxp.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Yao Yuan <yao.yuan@freescale.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH v2 2/3] i2c: imx: unmap the DMA buffer when a transfer is terminated
+Date: Mon,  7 Dec 2026 18:13:16 +0100
+Message-ID: <20261207171316.3607343-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <axbfBYgaTqIhRzrX@SMW015318>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,68 +110,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
- 9
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axYIOrW13VTnj8D3@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
-	<axDTLreo7yRoRPrp@google.com>
-	<2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
-	<axYIOrW13VTnj8D3@google.com>
+Content-Transfer-Encoding: 8bit
 
+Frank Li <Frank.Li@oss.nxp.com> writes:
 
+> Actaully, your patch have two part, first part add helper i2c_imx_dma_wait()
+> to avoid duplicate code.
+>
+> the second part to move dma_unmap_single() to these helper funcition.
+>
+> Please use two patch to do that
 
-On 12/7/26 02:14, Sergey Senozhatsky wrote:
-> Hello Michal,
-> 
-> On (26/12/03 15:25), Michal Wilczynski wrote:
-> [..]
->> Or I can drop the patch and pass the levels through unchanged.
-> 
-> Let's do that?
-> 
+Will do in v3.
 
-Sure, v4 will drop it
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+Mehmet
