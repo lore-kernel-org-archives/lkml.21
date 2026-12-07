@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668689;
-	b=uzIPYJU/4JRU47LbaT5dNcDfJPqQx8saQa2PAJG3e7cC0SUbCm2rhSqwOljZGIqWgMWc
-	 7yg8lvTy3NA0/KW/YczknHYRA18KKvl+XvYFba/2dyMtRTOdbLjpJJqHwFNG8xn3Qb1uJ
-	 vC+8lzw+GV4HpsyYnSjrTrXfH6RuBGRWTGXu6K77Q80oo5sJu6/Ipuj0ol72ZY3lv3XS/
-	 ioAUT++/i+4GWxy5D+5bIp7V90Wrj9os8sClKm0XoK18iAuhInfWkKxuZNkYb6JZnvKP6
-	 Sfb8Jk6pUO7W7X5Xqg40lVU8L/+yvS6+mLKHyxiDrNGhATVi2rZw+wSa3oD2naxsJgw==
+	t=1796668701;
+	b=SmnTeFSWhN5BTsAFENj4m38KAm93vGvWUzwRlyxMD6YdqKCCA68sanYV2mhYezSoBhXJ
+	 cOP6+hAZJLLycML9ry2Xxtvx+8VKNrW8MkTQr0lMymBp89BuTszJ9ZdjkoaqrmWim8jPM
+	 +aLuct5KFjusF742YhVk/rLQvODOECIRjzCbapOKJcclHMbOeq/AE16gNySXVq9rdz91R
+	 VEvLuPgtaxE1JK6UApKdadoePJrXzsAWEmmN7IehZRqYwsBf0thU0mHQ7CfBO/BOWxruB
+	 d/vpt2OV1MjjpR6BnsevOq5dD7M9gfC6ukHJr6jfkQu4+IKV2vI0fI6gZfOaODyuD4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668689;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zfkZxN/1uYN+ty5q1CcRfX/rJc+RbeBmkLQF7uBOtkk=;
-	b=Mxo+1Zb1dYdPuxtDvOO8DDvntTqzkK2wPBoODSr4vsGzAvtZvUqzT/SlryDNOO1LfWav
-	 VSWEyFISD0p0oae/oboPcMbgqE+wSpJhIfhlV0igWkNewsZK0aulXGTcW8U5fCNcX9hsC
-	 yA64j5HndBRCQabhIhseg/qbwAfY02KZ1OfpF6k49McNZyE/x2pU6SZ/lqlTgOm5Ej47C
-	 YKFJLs1/ssShLq3AX+RaxFIo0mn2VzKHFyCt5VbPOGnYbUq5C4XqDkShL/oZlJj63WBCH
-	 ffqXBjYj9//UmXzXmxr0dQNvXFjjuLCqnIfpdyzhJoj2r9OoS+QTZP+ZBKwzSBSdXig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668701;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EDxCX2AqV6kn3JFOl3xU/5hcgEM8j4uiD6K+oSyO7Wk=;
+	b=PPZvTFHxLiSB7+oicj+ebQOWPd+C0jylK32GdL1et0FP6Ldmo+hzlcDeYsrGuQeWqgxV
+	 91avRd79yjNA1dfIy4NXIIG9AMl9b5oJtjNPqd81GOPDJSGo3OFAbLSkHk1gRzsc7w6rb
+	 /SlhGVFy6mVjuB6Mf11irDSt5iN1R7e9B9UqW+44LCFFYCLg2b2tCkbMLmdYa2XROFXo9
+	 3gm0l7a/fdGqP4PTpauTjB+PDvmfkDbLJpeDMsjkde4vAtBTn1iGSR4zK/YVoAdXrgJ1v
+	 7qUBRVYzY7saUrosaS74v4psqAPvlA7BHcbO3DZHs9fWMYeBTSE23XoCCBnb546Bf+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9XpDdp1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=fRI5ZL1y;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9F9606A31D;
-	Mon,  7 Dec 2026 18:38:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CE6606A333;
+	Mon,  7 Dec 2026 18:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CE6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9XpDdp1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183881F00936;
-	Mon,  7 Dec 2026 18:38:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668689;
-	bh=zfkZxN/1uYN+ty5q1CcRfX/rJc+RbeBmkLQF7uBOtkk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D9XpDdp1IDG33zn8ZOnxUmX2ZmKP02S53xppqWmrc2wjQO01bYNyrX0D1N5CQIV0W
-	 nhM++Ys9yWFqXx/V/Mpgt2ycH082X9RISmEqURRxQtO3h3qpMwaVC7+9Ms5TRj91Ni
-	 +jNFFNS4ujogN6LBNKLMIewHssrYk8/5t8T50oZAiPUZO03334VKdUpYbHPasCsbLM
-	 fd8oi+WAzfdrhXY/hSkZI6oGKNZzQ4TO23WOaTKJHkukFfqCPL8fI4gu0E+1dRa7Qi
-	 ghUB8m1NwTit5MG6yCjv7/Fx9depU1aVUJr00UF4mqdqs/RtYRMhQCrAeSJe3Ca0hG
-	 GwBlSbzs4z98g==
-Message-ID: <85ce8435-6a5a-4470-a717-bc3c5c12ed46@kernel.org>
-Date: Mon, 7 Dec 2026 19:38:06 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=fRI5ZL1y
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jjrT86JYGz1XM6JG;
+	Mon,  7 Dec 2026 18:38:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796668697; x=1799260698; bh=EDxCX2AqV6kn3JFOl3xU/5hc
+	gEM8j4uiD6K+oSyO7Wk=; b=fRI5ZL1yM6iAORTzYyRYZ4bx7vpRezTFbEDkM/9W
+	qe0+S12HcgPNbvhoQEjk81UIqKWKof+JdUJjhDRpaMjvyiGXeLaBCH1u3STQpbkv
+	+tzC3HOktOadmhhONa9FkvlMD2KtkGsvlA5AssdZrwY21+fFQs7BIboPNigXrNli
+	NajdO9vUTlwP51hMim8ccOoraqg6n0tIo0HvLUIBAP0S6NhiDWbAM+h84T5U43ji
+	9IQms24OoddRws57tVY2xSGLSNR4NjM8qV/PaxdYje5Kwpf/va1ucN9VTzEIujdE
+	eb0ZdNYRG6ByCHPdoIsX8XjX/MhvpUNv+3mWrCq8qRTl+w==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 2-Nl5g4WgsaX; Mon,  7 Dec 2026 18:38:17 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jjrT50f66z1XM0p5;
+	Mon,  7 Dec 2026 18:38:17 +0000 (UTC)
+Message-ID: <c5c8cc33-99cb-4205-b8a2-6fa3000dfe3c@acm.org>
+Date: Mon, 7 Dec 2026 10:38:16 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,70 +71,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] platform/x86: x86-android-tablets: Avoid
- use-after-free of adap->dev on error
-To: Lee Jones <lee@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261207175250.1097664-1-lee@kernel.org>
- <20261207180715.1252401-1-lee@kernel.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261207180715.1252401-1-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v11 2/2] loop: report only the first unsupported-fallocate
+ failure of each mode
+To: Tao Cui <cui.tao@linux.dev>, axboe@kernel.dk
+Cc: hch@lst.de, Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
+ cuitao@kylinos.cn, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+References: <20261126054223.176824-1-cui.tao@linux.dev>
+ <20261207095341.479013-1-cui.tao@linux.dev>
+ <20261207095341.479013-3-cui.tao@linux.dev>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261207095341.479013-3-cui.tao@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi,
+On 12/7/26 1:53 AM, Tao Cui wrote:
+ > +	if (unlikely(ret == -EOPNOTSUPP)) {
+ > +		/*
+ > +		 * Silence repeats only once a work item is actually queued,
+ > +		 * so that allocation failure keeps later failures audible.
+ > +		 */
+ > +		if (loop_clear_limits(lo, file, mode) &&
+ > +		    test_and_set_bit(mode & FALLOC_FL_ZERO_RANGE ? 0 : 1,
+ > +				     &lo->clear_limits_reported))
+ > +			rq->rq_flags |= RQF_QUIET;
+ > +	}
 
-On 7-Dec-26 19:07, Lee Jones wrote:
-> x86_instantiate_i2c_client() calls put_device(&adap->dev) before
-> passing &adap->dev to dev_err_probe() when i2c_new_client_device()
-> fails.  Dropping the reference first allows the adapter device to be
-> freed before dev_err_probe() dereferences it.
-> 
-> Release the reference on &adap->dev only after dev_err_probe() returns.
-> 
-> Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
-> Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Gating test_and_set_bit() on the return value of loop_clear_limits()
+causes two dmesg reports if kmalloc_obj() fails on the first failing
+request: the first request completes without RQF_QUIET and logs an
+error, and the next failing request (when allocation succeeds) still
+sees bit 0 and logs a second error.
 
-Thanks, patch looks good to me:
+If loop_clear_limits() and test_and_set_bit() are called independently:
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+	loop_clear_limits(lo, file, mode);
+	if (test_and_set_bit(bit, &lo->clear_limits_reported))
+		rq->rq_flags |= RQF_QUIET;
 
-Regards,
+then allocation failure still retries queueing the clear work on
+subsequent requests, dmesg stays at one report per mode, and
+loop_clear_limits() does not need to return a bool.
 
-Hans
+Also, please define named constants (e.g. an enum) instead of using
+literal bit indices 0 and 1.
 
+ > +	clear_bit(0, &lo->clear_limits_reported);
+ > +	clear_bit(1, &lo->clear_limits_reported);
 
+Since __loop_clr_fd() is only called from the final ->release with no
+I/O in flight, a plain `lo->clear_limits_reported = 0;` is simpler and
+avoids two atomic RMW operations.
 
-> ---
->  drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-> index 2c262f117235..5cd200489ee2 100644
-> --- a/drivers/platform/x86/x86-android-tablets/core.c
-> +++ b/drivers/platform/x86/x86-android-tablets/core.c
-> @@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
->  	}
->  
->  	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
-> +	if (IS_ERR(i2c_clients[idx])) {
-> +		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-> +					"creating I2C-client %d\n", idx);
-> +
-> +		put_device(&adap->dev);
-> +		return ret;
-> +	}
-> +
->  	put_device(&adap->dev);
-> -	if (IS_ERR(i2c_clients[idx]))
-> -		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-> -				      "creating I2C-client %d\n", idx);
-> -
->  	return 0;
->  }
->  
+Thanks,
 
+Bart.
