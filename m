@@ -1,55 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667559;
-	b=5Dfe62P6UL/Sw1RPUJWt8Plak/Fa3XL9Dg4ssMTVd5dpTgn4Joq26JOthi8lENCQCL1o
-	 kFJBXKDlinW4VZSwq0trbwBxF4WUrnUs4r876xNUOhs7BQY2e6Kvsvqe8DVUTUL7uc1/1
-	 S3vQcJY5MCW+RXf+AlT67jmrdv3wV8dJPd8YXKQc7zSapZW+zSh4Ch5jzAYSZP2GOkLSO
-	 rPCZRT7fcoIl56IOdJ9B2ZKxXyDxOxoDT/1F3mo/OGob8L7TboZRFmS7lIvlERL3qLbyt
-	 GjY4MoyoNcdxd8pYEHI0r8ux9b+oe3fxefTve7b6SsFr3Sd+vWMRb16n50aIWRQUoug==
+	t=1796667588;
+	b=lOiDajzPdzwT3ya0asXv20XZOrT/2lBax9Ngy/yRTfCTVoALRryYmPyfNM8c+Cx0ejS3
+	 R8KBg3tRvVlM2r74Ev6sqLSNlPJ6o9J0GG/9fnfzF6Hr2I5exEAmFl9n/TVYKjG7iZZ6u
+	 19BlH5o14lAJJN0sInvNZ/N4ZxOoExtF4Bib2UcjNg/SXRXKwzh41VdoSxlcNJAUR7MIF
+	 W81ZT5gm80d3oBpFzHI1unQkIc6tIazjxvSB00mQUoBhagpMsA2+9lCoNe/ChZEHZD/Rq
+	 0rBOmEzRtGJTKSG4deTD37opSfvyjERfH+3UtN66P4/QMHmZ6Z8QDpJxcBqc+RDdUog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667559;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pnA6ljF2nGJvAYYKWGR6oXjaA00ekHZcgv8NgKFlYxA=;
-	b=d+3cacPapQjCqr/hu3e6jKXNpb74RJDrE/jX/lZsUDsQnf8y6GU4yHJzLoMV+vasS3Z0
-	 xhWXsVUGTI9d1Ivigi/sR+052EMHjgInBR5xnjSib5Wc4SwzRYYtpuDO1ezEOHVdQgQfY
-	 zoiq1UEB7+3BFjV+qygrCBHhk1/ihBOhfQ2IG9qwveRFxn/miEHBGRXh6XOszPSElaIb/
-	 sfKRLiyXUbZlLX7f83DRJ44geNXLiRtU37XBdNsPOP6WjxOEV6qDldBlmdbECtG0r/zHz
-	 gEL1nlJ/Vy9TnGlHJuXbMuAI+QUypcylNWKWZjrXQ6fizOVHJW+JMI39heaChxGdzSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Y+GrAA9PG5q/aSsomZRWiKqehrRCurcsdmvhCEc321g=;
+	b=l/IXwyBgXapBNOczeeiUx49GClMJK6Z1NpMxVHVkbBdsUAn8WTXDuGzND4UECbJODwuv
+	 KAViHlU3fh9HV1E6Gx0wdmg7lBxkTschozI8xYCx5E+KQpfwH20ZoVEbb0mUS7SXb041j
+	 krXXHpGYxrF/4Z5uepvJjtUfQueZ3FCOskXIFVL88p+vl2PwgH4yxS57b+QyqwIYx95Os
+	 zsWCYFjOAvVF4mxC0pd1vKZLOuW6Br57cc2aa7vV7Cpv5Gc1nMLUlgcxU52I5N9Q7pJNx
+	 zRNQNSRmZzz+pI3R2+IrF7iJ1m6AIx9HNWn+/FqmNPEXcOVuIth1afFkgMBd2zDeGbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qzr2fchc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYHcJ1pH;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23C5606A695;
-	Mon,  7 Dec 2026 18:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB13606A6AD
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB13606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qzr2fchc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AA21F00A07;
-	Mon,  7 Dec 2026 18:19:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796667558;
-	bh=pnA6ljF2nGJvAYYKWGR6oXjaA00ekHZcgv8NgKFlYxA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Qzr2fchcI1VwrVwpJ/15n5DHHG3AddPT4x287ziJVxRTHOPrHy/hViMb5873qq17O
-	 sZ7f4FO+ilqN7fZ+zOcdsmWR6+MrJA6f3K6tfwsaLuL1nSu1uspFpghYY3EZt2rSMc
-	 JKj3M8hGozHsRIXO21WoVfeO5Td2cVjOqt5D7R7swVEcQFGUo0jfSiAsW8WOw1IBhS
-	 UfB9qdmW4lMbe0tqvCQUSelyYEeXuf6UF7Ol6boWyPR7572yGhzkmoQX6E392+WtHz
-	 MGYQQEbr/+lwOUNfKP4zW4Q/fq7Y+ol3J1XKgZMwyzKced+K7BB1qgjJpcLFZebPqa
-	 vP4+Bmx4WMc6Q==
-From: Mark Brown <broonie@kernel.org>
-To: Richard Fitzgerald <rf@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- patches@opensource.cirrus.com
-In-Reply-To: <20261207105206.21760-1-rf@opensource.cirrus.com>
-References: <20261207105206.21760-1-rf@opensource.cirrus.com>
-Subject: Re: [PATCH] ASoC: cs35l56: Delete bogus dev_err() in
- cs35l56_runtime_resume_common()
-Message-Id: <179665408978.222727.6889927151170368951.b4-ty@b4>
-Date: Mon, 07 Dec 2026 14:34:49 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cYHcJ1pH
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f20b304c0so366567885a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 10:19:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796667587; x=1797272387; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y+GrAA9PG5q/aSsomZRWiKqehrRCurcsdmvhCEc321g=;
+        b=cYHcJ1pHq+qZk9JzVbKcwGi8bkQIbDmK84HkBF6EXsu+/2dI2Ee1BNR/yHCeJu8m0F
+         0KPirfIjL+M7v8h4rIBrQtVFtzqR58EPOlCmIRp1SOGQqh6Cqt7/IYoumV/rqYVm0Tnj
+         S6/n9BzdFQVbj3fNqmKrn3HRqEkoGGSn+D7NyYJPBRjmldnP/oPVf2G+T0rmo9JcWFrz
+         wqIPcuGuA23yWG6LPAnzytz3ycVSFhDke0Tih6mcpKA+Utyeu7q5ys38hzekWLA6B2Tj
+         TP49NgcedxBl3lWhvlE6iIizMkulZSVpaqSo6CQBcvHlBuijDktrHtySpYeD5m915yDk
+         aoDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667587; x=1797272387;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y+GrAA9PG5q/aSsomZRWiKqehrRCurcsdmvhCEc321g=;
+        b=ZDVzu0fkN/drJhP/I3Vsra1MOxoTkY6NnmbuCJFVKDtOkTb/apCaFRwn3xulaRKl9R
+         U+A3w1UogOQFhrewy3fMVAT8RkR1m6RvzSfsAW93V545vAIK/DjUMvo7FhFRj8f8qYWl
+         zCaavD4/kXLKsvXT7JK3MKORYtCJ6aLAWdUQvmLxN8Z4Lisu14MshhNtYRNGTBYT2H1S
+         7AMu7oVMKlGNaCktqHOwSqJrI1j+G7e3+cnUk/tYzQh7PvhS41hEw9ws/L+XNCR+l++2
+         /uK/BGRb16eEAZ20gbS7ZQcDV8fhakhI4doySkF2oLx6gO8d3I1S4iAp3s79cOw3eInE
+         IeCg==
+X-Forwarded-Encrypted: i=1; AL+hErHgXiWuEuEhNX99fUCOof879EMSwSYx1s8RJupUGSInRm3PWNJXKp9ISvNRpgNhoFrbY6oq06zzawh3wGs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Mh9Xvj6iqXXRBphfWe/NmScmJ/UX1X4Ha1dnctZU14Ld/lzPU
+	dg/GjaYlOVdcPJFPKX6sJk+IHk2axvCCR1AJP2K3SinPYF6YNuGJ9fla
+X-Gm-Gg: AZFdTZcUi/eOa+jcf2810fma5UTiqLYUNeQyJPdq4fUM3SrTKoXMSy2NWL4f8+JsrO5
+	hFIdM0PGp1q8U61TzNBW6ftTOqm+iORFcramswinKg4wedw5wdQOzOZcAs/M4MdkM1/tuAHpVia
+	rh7Yr5Uk4oA1ec0vx2KGm14eRI+bIaQWcJSI40WBD0W3zHCLjkWEQYFLgErsFFCJ0I/jKKYb/27
+	SZcwPdAYfNK7eJWPabt/grEz6GG+ml1/w5b8y1VgfhOrcoh5IoiiHX8gAAQaYRCulXOQlto90Qr
+	YEZjEYFuWdiY+ON4WWF1aPZAV+q9laQh0auQqyPVlBzqd1hqYgXpMszGlnYa8uy4w5LPDuHtrnE
+	MCxbF75E5150RBA2Uk7igu3nDoqGrzlvYp5mqT6gDa7Vbyl5sO9QIwcU6npJ7ddACHygc+q4f5M
+	zxWTD3VTs2AB5CQGK4ciieB6sONnbsuvoXYX5/BT6iA70zhjp6FOt8IbKnMOZ6A55Ww1x4bAx6P
+	lSCazkk9Cv++ZVnRVu8fqyI8mlHS1UGlHgVsSjpIlMF638jkVjWZr1/T/rLV0WBwEAUNp4RFrwe
+	vwfgNwDskl+psq6vf6+VcC8DmZNHPDoLSGFz4kyOH1Z250YMwjL4S3Nt+Y+E8BvY
+X-Received: by 2002:a05:620a:29d4:b0:93e:c12c:9dd0 with SMTP id af79cd13be357-94a82f12a0emr1764247885a.80.1796667586586;
+        Mon, 07 Dec 2026 10:19:46 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47d6f9sm982820185a.10.2026.12.07.10.19.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:19:46 -0800 (PST)
+Date: Mon, 7 Dec 2026 18:19:41 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: deduce@gmail.com, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261207181941.3384cac2@pumpkin>
+In-Reply-To: <axbZLf14HnDcko0K@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,46 +109,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
- h=from:subject:message-id; bh=782mEXCoOhIhJZFoW3XxOaSFEHlDbr5YDzFqRsThfO8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFfiw5rFt54ZJW22XBF9d3Kv6do/L8jkbjhP46id8ay
- ps//3o2v6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATuRHF8M/6d5LHib6729PN
- Zbd2BZatnfHi7vkXK9XaYk6+nF932oyF4b/L253nl3aF5ctqHU5m2517/L/XnLInoo0hX+Um7Q1
- sPMwJAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 07 Dec 2026 10:52:06 +0000, Richard Fitzgerald wrote:
-> ASoC: cs35l56: Delete bogus dev_err() in cs35l56_runtime_resume_common()
+On Mon, 7 Dec 2026 17:05:01 +0100
+Stanislaw Gruszka <stf_xl@wp.pl> wrote:
 
-Applied to
+> Hi,
+> 
+> On Sun, Dec 06, 2026 at 10:19:15PM -0600, Lawrence Lin via B4 Relay wrote:
+> > From: Lawrence Lin <deduce@gmail.com>
+> > 
+> > Since commit b39181f7c690 ("ftrace: Add FTRACE_MCOUNT_MAX_OFFSET to avoid
+> > adding weak function"), ftrace_module_enable() checked every ftrace record
+> > of a module being loaded with test_for_valid_rec(), scanning the whole
+> > module symbol table per record under ftrace_lock. Commit 976c208caaf2
+> > ("ftrace: Speed up module enable by binary searching module symbols") made
+> > that check binary search a sorted copy of the module's symbol addresses
+> > instead.
+> > 
+> > Commit ef378c3b8233 ("scripts/sorttable: Zero out weak functions in
+> > mcount_loc table") fixed vmlinux at build time, noting that the real
+> > solution is to not add a weak function into the ftrace table in the first
+> > place. Modules are not covered by it, and still keep such records: a weak
+> > function in virt/kvm that arch/x86 overrides inside the same kvm.ko keeps
+> > its mcount location, has no symbol, and stays in the table disabled as an
+> > __ftrace_invalid_address___ entry. In an x86_64 distribution build of
+> > v7.2.5, kvm.ko has 18 of them; none of the other 6483 modules has any.
+> >
+> > Do the same for modules when they are loaded. In ftrace_process_locs(),
+> > after the locations are sorted, find for each symbol of the module, by
+> > binary search, the locations at most FTRACE_MCOUNT_MAX_OFFSET after it,
+> > and zero the locations no symbol marked. ftrace_process_locs() already
+> > skips zeroed locations, so no record is created for them, and
+> > ftrace_module_enable() no longer has to check records or build a sorted
+> > symbol array; drop ftrace_mod_syms and the enable-time check. This costs
+> > one bit per location, about 2 KB for amdgpu, and O(symbols * log(records))
+> > time once at load.  
+> 
+> Are there good reasons to have this code at all? Wouldn't it be simpler to
+> mark weak functions in modules as notrace, as proposed here
+> https://lore.kernel.org/linux-trace-kernel/awFSpF86nx3t1g07@wp.pl/
+> ?
+> 
+> The one reason I can see is that those function will be traceable if not
+> overridden by strong symbol. But is is this really worth the additional 
+> complexity and module load overhead just for 18 kvm symbols and maybe 10 
+> more from other modules ?
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+With so few weak symbols to worry about, why worry about the optimisation
+at all?
+IIUC all the ftrace requests are first looked up in the symbol table,
+that lookup won't return a weak symbol so the corresponding ftrace
+entry is never referenced - or have I missed something 'blindingly obvious'?
 
-Thanks!
+I've also been thinking about the table for the kernel itself.
 
-[1/1] ASoC: cs35l56: Delete bogus dev_err() in cs35l56_runtime_resume_common()
-      https://git.kernel.org/broonie/sound/c/f1c6daf51d39
+AFAICT scripts/recordmcount.pl locates all the relocations to [_]mcount,
+build a list of the addresses, and adds it back into the .o file.
+The kernel link merges all those sections together.
+For arm/arm64/riscv/s390/x86 the table is sorted at build time (by sorttable)
+otherwise it is sorted during kernel startup.
+Kernel startup also patches out all of the 'call mcount' calls.
+At run time any ftrace request first looks the symbol up in 'kallsyms' and
+then does a second lookup in the 'mcount' table to see if it is possible
+to insert the trace hook (loosely re-instating the 'call mcount').
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Why not add a bit to the kallsyms table to indicate that the function has
+a patchable 'call mcount' and remove the _mcount_loc[] array from the loaded
+kernel image.
+It ought to be possible to do this in scripts/kallsyms.c.
+Still run recordmount.pl, but make the output section not have 'ALLOC' set
+so that it isn't loaded (is that possible??)
+I suspect it also ought to be possible to make the table have relative
+addresses (like the ones kallsyms generates) that ought to make it easier
+to parse at build time, especially for relocatable kernels.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+You do need more than one bit, on x86 there might be an ENDBRA and I think
+ppc might have 4 or 8 bytes between the label an the location to be patched.
+(I'm not sure what arm64 looks like, it has an offset of -8 for something.)
+But that is a few bits that could be added to the symbol name entry
+(I'd probably put them and the symbol type (currently compressed with the
+name) into a separate byte - cost maybe 4 bits per symbol.)
+On my x86 kernel mcount_loc[] (8 bytes per mcount call) is pretty nearly
+exactly 3 bytes for each symbol on kallsyms.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Does ftrace allocate another larger structure for every traceable symbol?
+Or just the ones that have been actively traced?
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+David
 
-Thanks,
-Mark
-
+> 
+> Regards
+> Stanislaw
