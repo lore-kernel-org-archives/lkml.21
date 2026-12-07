@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796607705;
-	b=GEMUr04rxVRRyhubf4Ebw8kxKOQ+N2VLVsUAsj6HEa9eQxqqIjOsuAeoMw6BmbaqFFz0
-	 poNopvx2iMWYYQbGYgXD3sd+H66r5VDaGNwj0c5mduvw7vuEX+ZemIhaUBEOOvDXgFGR9
-	 00WwYZFiKy/ii3yV3/f8u/4JlOvkPRkNxkqNOdPiTJ7/HZGH2gg5f9rjAXc/HGtdpU32g
-	 UstlyjLaczRYacDngTFv2NrVBfYC1Ko23cSTpQJxB4D9IhqCYvFwZzltId9U9DD2DZMPu
-	 XtDzdvilTfR61SILCohYjKoD3iOmTw3weaufWtcXYPj3bCAgOJ0nRCqGDO7UpJq903g==
+	t=1796607784;
+	b=L5t7P0GkJXGiEB61Ymf11l2p99TG0huwEjO+gGCzBkH4MwOtwj6eU0/sXM+83ivd8o2l
+	 T3SDOLxuV8iXfUdr1FD56gmADhCmcfL46bvB5nHn3zegJM2vHkmq+eHwWyykZYtiLJ9cB
+	 MQqpNhO+6t9+fU1BSq312sdU9Fxbrmo+oHo+SblV5TwonFXN/sn6m/YFlOvpQhkFs0lgP
+	 mODYzvh9dA+oRZP+sJWjFKBNRSPvsGYw2Zmk6Dr1Zx+fzOk3T+fFCWh8S6VCloRX/Afwd
+	 mSILdHEsEhGR1oGimuiZRQxTGUY4GJXRoHG6ZB/hpDavQx9OAhhe2UIFrCorDD2s6rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796607705;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=w4WPPBWae3AVHf0xbcFAQ6x1uvHRW+lkEC9CX2N8WLY=;
-	b=St9A8lWF/oJZOzTxXK3ilSfS5z8RGwRBqmMkACsv+A8IJ4+2ijann8u7O5LtT1DmtZKl
-	 VomdIMWDmwe38YjUgSM3GYaB2UGZDNOuD9s+tQ+5ddFm6xzi8GAdFgZJH/JspFfPoyC4l
-	 Ke/T1MJ1ows8ScasT7OhGGFaZTZHTymd57Wz51qukQTA2lV7zFi3e5ZH932ugwabXhiub
-	 95tgZc/HMkaOl/KfBjvs0W/xGHFBVq7+Ss4yT5auYH3uN8lhnaPpAmkWGMrIAU9Es4KvG
-	 6FT0HRt3ly8cfw+eEfXxAVXER4df3enO4wBR5rpDkr+Tdm5WD17ACwfPlIpghGZkibA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796607784;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
+	b=5U793PIA7bai0VEDz2hS/m2gLQ5jymD6qvmu0EvvMMUPWY4C3WhZClfKFuA/3E7YnQtl
+	 6l833DYMtPCelLn40uv64vhhg9cpTCcqW0OFSnE1Je6GTqauorUbRJkT8VGmpnuHctDc/
+	 9cr04zYwZMaSbg6N1Cg+5plWPVWocTrHEhay3GwOjvAI5L+UWP0uC9F0OcK95JYZjjSWI
+	 Oovw4/8ImMe5hz0ASCo2aiIiU8ojeT483CRTHgt8UC5jFxkO030TTHz4JN7eDEKkuNb2h
+	 CZT8c//M8f4d8nzkU0cwZtOZXWZ7bczCxqpvFtDKyVxGuq3XuiE6Ti1c0MnJTWTzOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=kmR2Eri7;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E194F606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 01:41:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E194F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3F1F606A31F;
+	Mon,  7 Dec 2026 01:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=kmR2Eri7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1796607703; x=1796866903;
-	bh=w4WPPBWae3AVHf0xbcFAQ6x1uvHRW+lkEC9CX2N8WLY=;
-	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=kmR2Eri704E/FT4+sJiJ+NE5t8GUU18lfXPD+hZdn8/lEMxfmtTTYkVPKBekKfqVk
-	 pWG4l7U+FbU65sJ5h0is3wYyS2+d1pGapQowBLOs7LIxpwfB4r6JRducPhd3GIPl/C
-	 5pvCGbmZtAPtjnk3hLHHPD7wFpHlcRxqNtwwPSMbyUYIGWEnw98C3ZfdRi3RmDILNT
-	 B9n0bzqdIA/fD2xaLbJpfe9LQAcPRzvm0ixxkpBRsPVT17UmaWoFgbVcDbTLiYtN0K
-	 KM5vh94ShVsyFP/+ewxG7Oh+1aCcbSWSSV80uDSCSdYqIf3qSDUKpxFXwgNmPP+flS
-	 73zFglFPyKRvQ==
-Date: Mon, 07 Dec 2026 01:41:39 +0000
-To: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, arch-general@lists.archlinux.org, jdelvare@suse.com
-From: 1 <blackbox123456@pm.me>
-Subject: Gigabyte B850M C: RAM lights stay on and i2c_piix4 can't use the SMBus
-Message-ID: <de823f15-0b70-46c9-9231-a583f17c028c@pm.me>
-Feedback-ID: 156360704:user:proton
-X-Pm-Message-ID: a07ca285a316dde2ae9b5db9f15796a7ddf2d72f
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3064MKk
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A93A21F00A07;
+	Mon,  7 Dec 2026 01:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796607784;
+	bh=BANM7GKNKaYeQLImuzMlbDmISPRV3JgmSHFF4G88rRI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D3064MKkgPrEAlaU2So2JiUk69TfMN1bBMHEof6LAqC0TnRV6SRO2NUFkzPHm/6CG
+	 k+0VElheCEIZJXsZXkDOf0t+t5FfXI1QUFevRMOJH/ptr5BxNT15EBBnLkYkMFtOCG
+	 gp8xf5YZeJ+97Dyd8farctGmHZe0uy3InEin3O+BQWTGFPatn8AfEz4UI+XRj/8gqw
+	 zQ+S7KdtBbv3DI7n7/Xx5iLrh88ZAMWw7XGjkmwZn1jsXrSPsq8DW+G/iX02z3oOdg
+	 PuV63RYj4/DFCOURYqZ6JMaci0BXkxLq0G6c1htaq0+FZVPBZ/iAYiENWRq+OXIzQT
+	 hc1/OXOc0+Vlg==
+Date: Mon, 7 Dec 2026 03:43:00 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v6 10/18] tpm: Export tpm2_create_primary()
+Message-ID: <axYPJFZOm2Rb-LHi@kernel.org>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
+ <20261128215621.2253928-11-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,26 +85,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128215621.2253928-11-jarkko@kernel.org>
 
-Hi,
+On Sat, Nov 28, 2026 at 11:56:12PM +0200, Jarkko Sakkinen wrote:
+> Move tpm2_create_primary() outside CONFIG_TCG_TPM2_HMAC and export it for
+> callers such as trusted keys.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-I'm trying to turn off the lights on my two XPG Lancer Blade DDR5=20
-sticks. I turned lighting off in the BIOS on my Gigabyte B850M C, but=20
-both sticks stay lit. OpenRGB sees the motherboard and neither stick.=20
-All 32 GB of memory works.
+I investigated policy blob loading and PoC'd implementation.
 
+I used tpm2-policy-language and tpm2-tpmkey Rust crates as my main
+reference while implementing the PoC, and they are my own
+implementations from the past.
 
-I'm running Linux 7.3.6 on x86_64 with BIOS F5 from February 5, 2026.=20
-The RAM part number is AX5U6000C4816G-BLABRBK. At boot, i2c_piix4 loads,=20
-but lspci shows no driver in use for the AMD SMBus controller at 00:14.0=20
-(1022:790b rev 71, subsystem 1458:5001). The boot log says ports=20
-0x0b00-0x0b08 overlap the BIOS region \GSA1.SMBI at 0x0b00-0x0b0f.
+As probably obvious, the PoC implementation supports only a proper
+subset from all TPM2 policy commands.
 
-Is there a supported way to turn the lights off on this board with the=20
-default kernel protections in place, or is this something I should ask=20
-Gigabyte to change in the BIOS?
+It requires patch 01-10 from this patch set (up to this patch).
 
-Thanks!
+They don't carry the weight of existential proof as it is already
+a feature that is half-exposed but not fully finished.
 
+Br, Jarkko
