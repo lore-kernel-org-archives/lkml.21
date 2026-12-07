@@ -1,116 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638629;
-	b=p1MAV0SqMrQiWAWA7uGTkypMm5EdR7oIWghQ30eeEaG1sjnYxp2kKlzirGfX5rIfoCaQ
-	 zeDlZZACATLbphn5wkdykROe94X9nAwhWiBasCxZmCaS+SVDdXfBeBq+iKa0ZpuWvhvam
-	 u8bOiiVK5i+ECI13Ok4WE4KzRmSEAVlwvBE+n3GqM8N5DgGZ0ri0tGC5GreVxUS3JFUYz
-	 GLpvgwrPMKY8arljtEWDFNVJLVVFy1FcSrsV9Ob11gXDb6aw35rGejfQmP39B1Jvjhl/I
-	 kBkq1Iq//FO05EHjIHrtS+p5sZxIukgO2L2qZWURUhjX6uaB7NYUKh5za7biena4zSQ==
+	t=1796638684;
+	b=Yu67aT3tGGU3n3pi0rwPTYAiDaaj481kw30ivE82FKuMaq2sLENm8B0ZG+ScW7p13d7r
+	 Nxt5TBwY93PswYRy7pfnDvTZm8ukPh9JjD27qXC9FD6qncvCUmCyeLXu9YPD3XwhhLGfV
+	 5l0ekTU8xmyr4Xurla78/2u09va1TFlOn8WMApHDXnMmTbb2P1l9HPpicUfpz8r7QJ3uW
+	 RCqKuJad599tbOTrSZhiy3p+akxV21GB3lG5LY4Yh6CJV7HP6GDMYZ756hvWFDaGpSz5L
+	 ob7d5JJ2ZqOdsMOpRXL9zvBQBihKqSbGVQTCQZg1Y/zNWcLF9fvYoFnDBjBCVu1XBJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-	b=TFE9qXduhaJzY8XWweLtVoNg5QR9PlI9INWZuOymafn1ZQvwCGUcKgja0BmA98BIdVw/
-	 P1XyiWtbbRXOsOpam6csJteK/kCQpG0jLYDzkmwp8UkCrfDTTemmPF5Hjy4GrkhRzkABm
-	 UQpfAcZl7sfa3+HRuzLJt2SUVWB47QcSjYIie7g2kDcbd8f8KA2kRK4aUH+9SK3v+eaIE
-	 9bjsg/sGHOIHUX0bmVTXinBDn1oNGZtYDtnojz+pBFDZmd5i/gBV12+ObaaXLRcdBZoDj
-	 vhAJSTPN+wWDsLohleuV2sBAaB5r0uIyDhy1e36M88Gu5fY/2zzj374Heqru7GBqc9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638684;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kJJ/uC3Evgyq+/ZrHFtsbWCvS7aNpkLp2Yphqzm+xJc=;
+	b=UlCa0IGLuX9CW+sZpKY/pS4pgi82Utenjy9QbPoexE8JPA+k56EgNycpx67/9WlOzr39
+	 GTr4jQGbGnVBWBBY4+BX3pWSFMCnLoR8He/QUaMzOspXG1HLaQJo15o+ipPdv0M7EEJYw
+	 SSYCKp1hHMQWRDZMp2hq47hVbcbHo/mGk7UF8VYH7lifeJk5zwW4cmb5UWwkp49M2Zlmj
+	 1hQ89WPAl8AnrZUZLbTXwsNmc7CjT82aJk/4NJUn5jkJ0a1BrQf34/o/eeDoMAIyKKIZ6
+	 KXeqeWTbXd8SD1rAAhSzGiuCmUR4e6xysuxE+Qc55vVHfLN9CCbKgesEDnPkE8dbJ0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CxmCHBmr;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzddpd2j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51540606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 10:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51540606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C205C606A31D;
+	Mon,  7 Dec 2026 10:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CxmCHBmr
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02f04a426so24327905ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 02:17:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796638628; x=1797243428; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-        b=CxmCHBmrOqG9eJG1BIRnPL0E03EVCABalXIGpLqG0yjBqPX4ynzYoDxD3eTQhL9Tdv
-         Md2zI3OjNCZuBnLMzg6LM8S8Qh0u5lnPayIK+8Qd+VtS6bIEJe3vuHL1y+8i2ftfbb+4
-         VYW8esjJoRxwBMtmD/kPhzMpMjHDf0XbJBJ1I47lBHN5OALWvwMgTt3rqOb+GHBGgnaB
-         yESYCHDwPffD+amcBhIhXkhlKFAcLAiyZfpqfxKd8JpOCc3YnimDtr/qdlYuyZWEC0ku
-         +dqIhaN1SZEIX+gXRCVJgqULyoTcu/jDC31KbwCi3JAqqNaks6gJt9ecv+KYe4a45VYt
-         /gSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638628; x=1797243428;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-        b=DXImbduFaMNQMbKGmkS2S7518Hms4qJRIA/Qnkel+EYF1RN8wwOl6gsploXXBk6rYm
-         f4maqNlgh6gbE09UCpmLhbmOjOXNEmcpbHcFPKLVj6iQSzkGOfZoNC0x0YrJ+2tt6ZfG
-         4VVEVfi1x/ZruiTq/vuGNF1SjHzMPCefqKP+9Jnuve9kcge8/ow/jpwkUlmiOZh1xiNl
-         LUdA7kRNjeQPlqNd8jqLteAgLGbYyBxeCi5qZ6M9yurzrhEqMAEKIhkc4DGrijayAR/z
-         LGaermLIL3JWMqmN+g0mTILoMeEuD6Y7C43WK4er7BVS/O6v30yoq/lbqIhj299sSb4A
-         UPRQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQQNj8qGdLI+fECNGmVo28DWifGavB91g5VG54jEURaK4BcqETP2AddgQz5NM9q8u+8HP0zhGQEbVMnhM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAIMXac19AEVc8dJwnvI98BjgEjxSnKX+Vj9KhAAr6eK5cFZ9t
-	QqIAChivK5vWhjpNH+rRYBjdJgqk/H/Mu2ywc7EKHWReHCyS7sv6E+UX
-X-Gm-Gg: AZFdTZcRxsdpYEr3UVIk5PI6vak7UnTNSEHIJpqwHerCRBbbWRa+4EScSnuJNJf3w1o
-	MrDid6eEHstI2cziQDjgvNyzQaGrRasYuPc3wUkFPlQEIr/O/w2MwQgaAwsVOOWrg7/rphZ1AHk
-	r0frtNDHZVfS5zReEIyMwQ1JOiAPJxx+xtMUTvC6s8+5FDW5jRJxJOfH2niI9cArnRuL1c9iYGz
-	xFjE2/czbupK/zPuRDK0wXCc1sbuRvZdvqiLX5Azq9jCeokoYwPoO4soQ7NYnDUrOzpeMJ60AWv
-	JYX/CZAeGiKxumVIhKCeX375DViqv0JvKK0MdDPVpd6Bzl1muw4P/8FUTUIeHi6iU49Q141HrbI
-	S6BoB/KVbKithaO5OOWRZrF7PjEjgyuX5J6A1qhzo+mAv78V4mPM6hnERCADAS2/1YdiybZQ5uw
-	4bEQDDyod/RZhJLWEswE7enM+VFBbSk4n05/7TOp9r+4l4hOGYvQ3IDQSl28vWWhhIL80kLVcjH
-	gi8AfH3Wsw1ppI0ExyHvUrxsKj9DIIfkHhd8NRmyNajIMe68e6PbJsCbRk1QJufoAlPSDulAO1c
-	dXPPzFdn68nC/ilZcAhNB5rvGOySBnlsPc9SRSD9Eh7kB6U=
-X-Received: by 2002:a17:903:178e:b0:2f1:aae1:6e15 with SMTP id d9443c01a7336-2f1ba232233mr89695635ad.60.1796638628539;
-        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
-Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm46593155ad.19.2026.12.07.02.17.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
-From: Bo Zhang <zhangbo0325@gmail.com>
-X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
-To: zhaonanzhe@xiaomi.com
-Cc: sashiko-reviews@lists.linux.dev,
-	akpm@linux-foundation.org,
-	axboe@kernel.dk,
-	senozhatsky@chromium.org,
-	minchan@kernel.org,
-	kasong@tencent.com,
-	hannes@cmpxchg.org,
-	nphamcs@gmail.com,
-	usama.arif@linux.dev,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	chrisl@kernel.org,
-	david@kernel.org,
-	ying.huang@intel.com,
-	surenb@google.com,
-	ryan.roberts@arm.com,
-	kanchana.p.sridhar@intel.com,
-	wajdi.k.feghali@intel.com,
-	bala.seshasayee@linux.intel.com,
-	terrelln@fb.com,
-	baohua@kernel.org,
-	zhengtangquan@oppo.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RESEND RFC PATCH v5 4/4] mm: swap: allow direct reclaim for synchronous multi-page swapin
-Date: Mon,  7 Dec 2026 18:17:00 +0800
-Message-Id: <20261207101700.2842745-1-zhangbo56@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-252069@kernel.org>
-References: <sashiko-outbox-252069@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzddpd2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5BA1F0093B;
+	Mon,  7 Dec 2026 10:18:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638684;
+	bh=kJJ/uC3Evgyq+/ZrHFtsbWCvS7aNpkLp2Yphqzm+xJc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mzddpd2jcZYTgBJ0c+NhQScXjZcBxLqLwm3M8zRWSyeKFTCZDyS0VIY7UHroWCSh1
+	 cTh+bJF7K/1uLke6XXMkKjFCm+wfJ/w8u68fgxkI7VpjLAiE5b5AdnDstKBq28U9v+
+	 aXEtMMlu+dUdOdI46xxEuxplFFI1s2iIwl+6R4gVJSbpkYuA7IPMXr7XUgXGFQ8QtE
+	 +DGfCYjtBWV6hQnNAqUZQXoahodo6xlJhdmkYu1otj3C+45okaDuAUgQyTguioCD3a
+	 lMDlqwb1qz3CzpQqj7kSiUt896qPoNIkmh3/uMG6Un+r4IOBMhopA3wnkeFzBDEtRM
+	 WZuLd9/G7Iq0Q==
+Date: Mon, 7 Dec 2026 10:17:57 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, 
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	Thomas Gleixner <tglx@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
+ under SCX
+Message-ID: <axZ75jXxF8qStvdo@gremlin>
+References: <20261204093507.424049cf@gandalf.local.home>
+ <20261206072525.GA1047183@killaraus.ideasonboard.com>
+ <20261206184055.541468d0@robin>
+ <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,38 +65,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wjVEgu5eSZh0oiu8VT0hQmxSBth0=6KAYa9+sphcRX+HQ@mail.gmail.com>
 
-> Does setting __GFP_RECLAIM here override the THP defrag policy?
-> With defrag=never or default defrag=madvise on non-MADV_HUGEPAGE VMAs,
-> vma_thp_gfp_mask() returns GFP_TRANSHUGE_LIGHT to avoid stalling.  Adding
-> __GFP_RECLAIM enables both direct reclaim and kswapd wakeups, running
-> synchronous reclaim and direct compaction in the fault path.
-[ ... ]
-> Can unconditionally ORing __GFP_NORETRY regress order-2 swap-in for
-> MADV_HUGEPAGE VMAs?
-[ ... ]
+On Sun, Dec 06, 2026 at 04:21:54PM -0800, Linus Torvalds wrote:
+> But those days are gone.  Sure, you can use weak models, and you can
+> give even good models bad input and bad prompts: garbage in, garbage
+> out.
 
-Yes, this overrides the THP defrag policy, and that is intended. When a
-large folio swap-in falls back to smaller folios, the data compressed as one
-multi-page object can only be read or written partially, which is costly in
-zram. So for these orders we want the allocation to succeed, and that needs
-both direct reclaim and kswapd, hence __GFP_RECLAIM.
+I think that's the crux of it.
 
-__GFP_NORETRY is not needed, so Nanzhe, I suggest dropping it. This also
-avoids the regression for MADV_HUGEPAGE VMAs that the review points out.
+For me:
 
-> Should generic swap cache code hardcode order == 2 for zsmalloc multi-page
-> compression?
-[ ... ]
+1. Idiot + LLM = appalling results.
+2. Expert + LLM = force multiplier. Undeniable now.
 
-The swap layer cannot see the zram/zsmalloc macro. Nanzhe, I suggest using
-"order <= PAGE_ALLOC_COSTLY_ORDER" instead of "order == 2", which matches
-the maximum order zsmalloc supports.
+I deal with 1 daily and hate it with a passion. Review bandwidth is
+finite, schloppers are not, so it's an existential risk to Linux.
 
-> Why is the order-2 adjustment inside the else branch of if (mpol || !vmf)?
-[ ... ]
+2 makes my life much easier on a daily basis and allows me to explore
+and deal with things I otherwise couldn't.
 
-This is only meant for anonymous memory. Nanzhe, I suggest stating that
-explicitly in the comment and commit message. shmem is left unchanged, so
-the NUMA=y / NUMA=n difference does not matter.
+That tension I think is exactly why people find this so difficult.
+
+> The important thing was that you reacted to the problem and asked it
+> to do so and got the result.
+>
+> And yes, that's different from even just a year ago.
+>
+> Welcome to reality.
+
+The world has changed, undoubtedly.
+
+However, I think people miss that you absolutely NEED expertise and a
+disagreeable willingness to push back on LLMs to be effective.
+
+So every human part of this, every bit of your skill as an engineer, is
+needed as much as ever.
+
+Let's not mourn the death of the software engineer just yet.
+
+--
+Cheers, Lorenzo
