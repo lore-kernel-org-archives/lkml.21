@@ -1,99 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643007;
-	b=GQSDi5NPRsp04iWoYPCVlbIoSQz9gAsrWE1XnGSFhjEbKvuSFQLMcoupl19suR0Cthyf
-	 lX6k9L3pU+NM5yX1d1se0K6IQaWNeKmQpxKLoFMWf9XsO2QN5cNxrRwZVWx644tZSvmwo
-	 myX/IZQlaKe3P1EvHNJIwVDK0pCvoTEDLrl/sMwv5MRWbb7FfJ3Vu+XjNYiABymWjSIMQ
-	 Dgh9bv/oPqeqjvFnjhnIVAZBOdPccMcYXmESNR4pBrpAJGrJL+QCgBycutWHEfDA5EP0f
-	 PBiHFK9nuYdp1ZltXmGuued1BAtlQHe1uy6d+el69Zjo0sbHS3BMn5dAOf6xZHd14ZA==
+	t=1796643052;
+	b=jGDh/McVyVplECpY/ZkgLOhZIavvYzc7SE55ExubnMWiYSGGDV+iKQohBlIunUbgc9ep
+	 ub3zNs6dmhI6jushWM8wDhsTE6Lmsn3xOEHDNGSbwW8TALmt54NEFvl9Y8qGd7ZttEnuo
+	 ntsLtzwryAHfTBlSRUsWxqDyJqr+nBXWkPCZkidZ2CVK5SfL6IHlRkb6LZcvssiEvtf39
+	 gK6Jw2iPjvvItYwDk+injokrvPNZLIl0H+ZiFbxmh+VEgBfVvKvJXxPMozeS2ZW2wBCqb
+	 Cd+y+zARuyfxTL7ZI2pcAZEn3NBBEQPteS5lWfAHNVvFjuHC4ppoTZi7vCOxX6lrVgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643007;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AjiD1T1bliGbmVOUEubFHOjQvardh5B5xn1pX7Z+//g=;
-	b=cfRi9FIv+0cxdCWpqbW+QlScPNtKK5xXiIr90OneuK/VrjA5EBokFnmTok4gI0ouSC+4
-	 K2uJAwkXBThmanCNAEwuaz0iQy6zpB4WfN5RE5BU+A4YbvmDgnTv5gdyzQYxhrHV+Z9iB
-	 rjbLnDgj11IjslQksw+yLdF+zxhanyRkMVIdpbxV2RnuZAevQFEQFVm7ob3EHBK1e7WlG
-	 ShPo5ivVtM1eZgKdtXnNUaOQUHjUF6nl6Cal/tVDxoVwR/6+iJ3K820wxMreKGtu7x7dz
-	 7dB32wBA/k5ZqcQJqQfUPjbYTHiwp+NZeNsX08wbPqzcI4tjZHxpoH6jSdljWZoTmKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643052;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
+	b=t8ruGcao68Z3Kyiinb0q1/ZUuf0ao5k3Ow22/nfrrPlUB+9C3WiY0bh8Xi2lEcYNidTs
+	 9QYvHWgfdP89G3mkONiNfY38bp0E7RIb/0DxVdGazoBy+0fDpK6rAAbB5n9BvMHV4oX6x
+	 AoAu1t/hSmp4jEBV46nITj12+pF8zFMiQXCd0+9V9Jrt/ffPhcYuI+SL1MvK0Z0l4Y0wq
+	 hZLZ7dk4tRFF0JjXu+KgX8qNDEov7ZIUgbfJCmZeUI/Hi/OKgi8mJWBmdRTTlMmT8PjEB
+	 UdVuaAHb56nlsURVoOweFbZXbbT+siRb6Z0egCGpIl3ydQwr7An4UWZwCg96nGnY1ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7sey+5Y;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aFMvmUxu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=onvAtdJD;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAC3606A321
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAC3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96995606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96995606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7sey+5Y
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0d23553b1so4752365ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:30:06 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aFMvmUxu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=onvAtdJD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796643050;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
+	b=aFMvmUxuxsojhL2a8VOjXvfbIPgCbZbY3lMq/QfZA1hWKDGfsmcAH73UZoIAwuZbM9NZnv
+	wsjA4Xk7BUpwf6CR8LunNntUdfaf5merGDx15KtqxQfgjqdqpxbfzN+rK7zpzxMfqzbol/
+	WMjqnkeNpF5xBUfq6CeND5Kjsiw/hWw=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-676-pR6B-2KbPWOH_UyghnHDEg-1; Mon, 7 Dec 2026 11:30:48 +0000
+X-MC-Unique: pR6B-2KbPWOH_UyghnHDEg-1
+X-Mimecast-MFC-AGG-ID: pR6B-2KbPWOH_UyghnHDEg_1796643047
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso26488205e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:30:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796643006; x=1797247806; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AjiD1T1bliGbmVOUEubFHOjQvardh5B5xn1pX7Z+//g=;
-        b=X7sey+5YLhLHxHmJwEEaxozA3suG3vU5+U0lzc9YJEGSB3vwgXDbFza6hKzg0NZ2Ys
-         0DRFpl+X2171uLa5nIaK40linnEMlB7E+eYM0FRY/Jwc9OnmtLSgXN5sdBvh27sOb9kV
-         iN9VdxAIEGmU6NSuvFARGwZQ6B3T/TYbWiQsxO5OaZCKb3HGBiGqRPqAStAO9j1fckwp
-         2HheAmYpyLvglPY3Clv4AZW3bj5S40EbWAKnVNTfgxUWKqwlCulHC9ibHVcJp6Z3ZeV2
-         +7iFwlAkdGj9qzVOiMMutZtxljFF37wK6BY6OAxletPQn3Zl1e9kM0ZtSM1GilHkA638
-         ilIQ==
+        d=redhat.com; s=google; t=1796643047; x=1797247847; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
+        b=onvAtdJDVgEVi0PNVbFsTY6HuCWzbXCHSZXeiPFSfVA/8H/QQYlIr4oc2rojymIeI7
+         sXMWFgO9wVfOOWlSp/0WcnanvURiAN2rVS5GAzEAddCE9E+7cMUOmCBWzK6gyTayR/Z/
+         T8Y+PMaaxYKfd9dPJWxksqbvJzfEaIxCF4vbbOxIibTjkna5F0bbGt2c8Bf83IJcwoL/
+         8e0BWKmPNGm/a2T275ESfAbQrG7HVRq6nfIOQCjB+JI5+RpcRXZZ9R5qcKEefBnVJ8pK
+         dRZKeKlANIVsPajogv/K2Mo3KoSYGbHHpPJ5pb/5SND9xuoxcDjtLDQmbwp6Blt3mfpF
+         2B5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643006; x=1797247806;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AjiD1T1bliGbmVOUEubFHOjQvardh5B5xn1pX7Z+//g=;
-        b=nrMY8UQBCBmcIMSCVpsftri+e/DZEjo2FnLynxt5Z2mU8Zl+yDJN7ls7VoNqcNBfE+
-         rnk0KvoZEp91wNHenI+Arw9gZVKnyx6SF61H5nYWfIrekEDyZ/2e7ewyDC0xYq6TShYV
-         gVbQm3tamLnwyOIleZfFggPZ4JWgjbK6se7oT6bBg0ZXDIGleRdUEqkveCmL9pkZArvk
-         XIMDpJiLq5Hfge/z6DdtF+a6afawTD/wMwhUtLZOxX/wwyKbMNuLLo4DGpzGncska5sv
-         3+Odn+sEVHrHVOvNzCG4eYqDE42A0WUZMN6mEK0Sv7F1SgHNyOlO1gbtrdX5Q8wdmpwL
-         hn8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFxxAAPd1RzNqFMb0JqHJ4Pc7lEtzpfNBph1Tn3yVQXw/Qd/KIxIyG3Wk3xiikTfeOTC3wCoyIz9G9CfSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJar4bmk490HeZrO3lNlGHSmNKWgfZ+cHD7ABH/R5OZpiR+sFJ
-	jYI7FkJkvLA6d9MmW5uLRvlPy+VVWSkFaxRZEy7AjB8hQ/QexaeiWRUA
-X-Gm-Gg: AZFdTZewZ0OekjPYTEki0Lqbye5H3Yk+M6q11vcJA2ol0gOHFvP6PIQ4a5h8AYjDKu1
-	vf2oKf4OyeqqBdua6o7aEQNIcd9MWuC7G6wVacn7ivx6ePj2cGnERBzCgVJEci0bxfPNialToDi
-	R+NqK0C5oGZpDjly9q5LACCw6+1poqW7GBvs1GFM6n2ZYfIKfDVWh8cp0peGLTWnlbcxMJg9dgF
-	aI3ZQ72cIfi/DvlQKXIm+L2YJr2jl/ZM5OcVa/SpZ66HbNyhMrLHX+L2himMJqACGA0vQIpWekb
-	gCIkK/J8m266VHRgB4HWQ6pyHmWcJVxnjwHZET33vAOUoWFyoVo75Zfwd4pa6kvb5QMc7LEgUxC
-	9/EGqiT6Wc0+fRxnTEo22n0UAMMBBYCknGzA+MZLG88g9SmGz5DXLyIHNh0zOWHIEvdTF2XT0r6
-	ayuFphyik/g29rCAJuSfQJfE1ebmUHcStpxn7Z1GlxpJ0g8KytBYFZalhaSTVV34kEvtXdltBjs
-	qBiETNlmNdZFdiJt7UgENnHrWjzBI0M2rSSb1QjbPDRMg6FJ+AYtjOd8ui1odcFFzmLz8dL8r5y
-	Mcsfq22Uhs8Ln5fxRafkT8+g/w==
-X-Received: by 2002:a17:90b:180f:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b60e069b35mr11899328a91.2.1796643006289;
-        Mon, 07 Dec 2026 03:30:06 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168ca65bsm7546502a91.4.2026.12.07.03.30.03
+        d=1e100.net; s=20260707; t=1796643047; x=1797247847;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=33aRYA28kzVE2I9UeoseQuuxFsb4ik3R9cq6P8UfRQc=;
+        b=u+fMssWOKlD2JPheZb2VwnbE3YG1PQ/9jWgE1HfDe4O7yWAoJid6Hg2jr8Q+EzBcfY
+         ImeVTWHPNpIaqLFx3AHnckyx4LtB4dm1Y+ils84h8h5gdMKy9qlTyVUjemkSN5/4Bu2/
+         WT9ARwety/G8TsB1lfGkotSzobt+RGONk0x7HOe6UmStqly6rW9ave0oTRQwfL2C52TT
+         YNMyaf91L+gRi1dhGRA6gVvNPCBRoUAv940pL1VJ+aF2919DsI43U3rZp73erhFYpN3g
+         hNKYFShogm3vHmqGO/wKl7/3RZ+By8sQqAcJsrDFjXcllO/Dc5pV7DpnjCrGcUI4b5OP
+         WYzA==
+X-Forwarded-Encrypted: i=1; AL+hErG20PRpYQRwZ8aVbjrWBpnhUG1pibeFgwbLDy8EodTLRDrz+P0U/adZQ7O0sCjcYoxXNa88nsQmMXBBnrw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FRyN8+hshG4v6QMkxELSrg2U5+1La27gdWCTJqRhtTPHsM0vQ
+	8s2kSdKylY8dpiW1oS1w5zpVEAS+OWNW1WH/iaSOi6YJRWG04sWK5ecbDL00SiVheg9IwdSYVW/
+	RhCnWjhtU8KVI+rbyp699zMvep+reXGfg9ld9PuTlc74jO5YmPeT2fuXowimnqzvzIA==
+X-Gm-Gg: AZFdTZd0uJnk6moQtEK1GTPAP6ERxxb3meNkNr8kobWryLRy23AvnoFacvGZFjE8dME
+	eGJtTDCkcPlezf0cjPrpa7iq/97sM5oByvUB4xfgYsT/DRDa76c5OXV/qk7NqLh4S/ld+zbciAh
+	l8aom61eVuRWwnyL9idEYFx+hv8rNwg3wziSesmQAKu6H2VIH3All2MEVLfqmv55m2tMtPFL/RP
+	B0JPCbCg65r3UPyswzMSZUuet6ytwN4CNp8jPPmHInLTLFPREEnhm41lw17GnADoXkyy8wCqytB
+	EfuvAyUf8Zeq8p7e5iqTAd4toO5XmoNQ16tGnfhur7igdvrLYIvOVeW7J8uNjTC2Pf2B8gA36hr
+	iBiohzp5MylhCuy/WXc7vRDLcz2S3obVYLLvAiQfgCrnDpfkcqlMM/KC1FycG86iP8ff1ffFSwj
+	5euQ==
+X-Received: by 2002:a05:600c:3d9a:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bbeb6eede6mr208516355e9.3.1796643047395;
+        Mon, 07 Dec 2026 03:30:47 -0800 (PST)
+X-Received: by 2002:a05:600c:3d9a:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bbeb6eede6mr208515835e9.3.1796643047081;
+        Mon, 07 Dec 2026 03:30:47 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm316646515e9.14.2026.12.07.03.30.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:30:05 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Philipp Stanner <phasta@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] drm/sched: Preserve entity->rq when no schedulers are ready
-Date: Mon,  7 Dec 2026 19:29:59 +0800
-Message-ID: <20261207112959.1981265-1-wirsbf@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 07 Dec 2026 03:30:46 -0800 (PST)
+Message-ID: <d564bd3195c5199cce78144001a211c9f8513862.camel@redhat.com>
+Subject: Re: [PATCH] rv: Fix BTF confusion in rv.h
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Nam Cao <namcao@linutronix.de>, linux-kernel@vger.kernel.org, Steven
+ Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-trace-kernel@vger.kernel.org
+Cc: Tobias Schaffner <tobias.schaffner@siemens.com>
+Date: Mon, 07 Dec 2026 12:30:44 +0100
+In-Reply-To: <8733sayyrh.fsf@yellow.woof>
+References: <20261123083709.62502-1-gmonaco@redhat.com>
+	 <8733sayyrh.fsf@yellow.woof>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,82 +132,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit 6d602e031103 ("drm/sched: move calling
-drm_sched_entity_select_rq") moved drm_sched_entity_select_rq() into
-drm_sched_job_arm() immediately before dereferencing entity->rq->sched.
-Later, commit 2df5efb45425 ("drm/sched: Remove redundant entity->rq
-initialization and checks") also removed the !entity->rq checks from
-drm_sched_entity_kill(), drm_sched_entity_flush(), and
-drm_sched_job_init() under the assumption that entity->rq can never be
-NULL once an entity is initialized.
+On Sun, 2026-12-06 at 20:50 +0100, Nam Cao wrote:
+> Gabriele Monaco <gmonaco@redhat.com> writes:
+> > The private rv.h header includes directly the private ../trace.h header=
+,
+> > this brings a series of unneeded dependencies and, if included with
+> > da_monitor.h, may cause failures for duplicated symbols in BTF (namely,
+> > the events symbol).
+>=20
+> I presume this is only an issue with the BPF series applied? Should we
+> stick this patch into that series then?
 
-However, when drm_sched_entity_select_rq() is called and all
-schedulers in entity->sched_list have !sched->ready (for example when
-amdgpu marks rings not ready during reset or teardown),
-drm_sched_pick_best() returns NULL and drm_sched_entity_select_rq()
-overwrites entity->rq with NULL. Immediately afterwards,
-drm_sched_job_arm() dereferences entity->rq->sched unconditionally, and
-drm_sched_entity_push_job(), drm_sched_entity_kill(),
-drm_sched_entity_flush(), and drm_sched_entity_wakeup() likewise assume
-entity->rq is non-NULL.
+My bad, I should have dropped a link, this fixes a build failure in [1].
+I'm going to send both during this merge window (you can see it on my for-s=
+teve
+branch).
 
-Keep the existing entity->rq (and entity->sched_list) when
-drm_sched_pick_best() returns NULL, preserving the entity->rq != NULL
-invariant and ensuring that a pending single-scheduler switch via
-drm_sched_entity_modify_sched() can still take effect once the target
-scheduler becomes ready.
+Apologies for the confusion,
+Gabriele
 
-Fixes: 6d602e031103 ("drm/sched: move calling drm_sched_entity_select_rq")
-Fixes: 2df5efb45425 ("drm/sched: Remove redundant entity->rq initialization and checks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
----
-Changes in v4:
-- Simplify drm_sched_entity_select_rq() as suggested by Tvrtko: drop the
-  fallback loop and only update entity->rq and clear entity->sched_list
-  when rq is non-NULL.
-
-Changes in v3:
-- Guard drm_sched_rq_remove_entity() against a NULL entity->rq and scan
-  all entries in entity->sched_list for a valid fallback.
-
-Changes in v2:
-- Add Fixes: 6d602e031103 ("drm/sched: move calling
-  drm_sched_entity_select_rq") for older stable trees.
-- Drop the drm_sched_job_init() kernel-doc removal so the fix
-  backports cleanly to stable kernels that still return -ENOENT.
-
- drivers/gpu/drm/scheduler/sched_entity.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index 03e68b410..326f6a4cd 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -596,13 +596,15 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
- 
- 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
- 	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
--	if (rq != entity->rq) {
--		drm_sched_rq_remove_entity(entity->rq, entity);
--		entity->rq = rq;
--	}
-+	if (rq) {
-+		if (rq != entity->rq) {
-+			drm_sched_rq_remove_entity(entity->rq, entity);
-+			entity->rq = rq;
-+		}
- 
--	if (entity->num_sched_list == 1)
--		entity->sched_list = NULL;
-+		if (entity->num_sched_list == 1)
-+			entity->sched_list = NULL;
-+	}
- 
- 	spin_unlock(&entity->lock);
- }
--- 
-2.56.1
-
+[1] -
+https://lore.kernel.org/lkml/20261127113609.650286-1-tobias.schaffner@sieme=
+ns.com
