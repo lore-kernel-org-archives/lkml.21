@@ -1,122 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647023;
-	b=JtS9IQmt9F5/JXgxvDYvcZt7cy185TDSFOyoHDy2vNYOffmqedwlhjNOg7LZlon4wA8e
-	 YDNjut+rXk+GLt8MUhjOmJp4Ahx8VYBjSNjvJpKNiEu/m1h+hhF9PeS2Ti1QWATIPd4/c
-	 3vMo2OE9+DbqYHB/3AFBK9jquNVtXFntLr7lodI/kWLY3gdoWnVQ+DMyKvQQlzN80WKFJ
-	 nVyxRcgzx0ocU2fV1fLduIQYeGpeIiCIdjb2C7syxgNF5WZB5s8ZBLS3GQRAyi1aYj/r0
-	 1yeme2CnqNh7evkSR/knT6ZAKKd7jkXclNlPCtB1MtszSgc7jeAu3KdCLmcm3Pn5Cwg==
+	t=1796647060;
+	b=WgA6EeIKVKjS53PFFh6Hskn/iGIP6h7RVJBrc3h8eHtX80/3LWzrfpfl4NS8XVn6KOX1
+	 xhFNr4ovpqv5Iw8nO10/wmmRdRR/sgI9VQeTKlPTfZKRKISP29EYehTY73/GcN0paJxaL
+	 Xzpx1v+QqWkzbNKZNIy2v/FBC26ImoXDkPPlExwOe/bvoi59D3SEqE/BM/ba3dVzwS38z
+	 uzkCOAjwhkgx8Oz6jmWJmDeChGrx6SEDFzkIvidlQJphsNvr2oGxvXsLJlnU1lR7kHwZ5
+	 3odIja7Hn3xNv1m5ohU+NaiWtRtXBFJLxgccRu0JtPpobcADRiZJEe1srLmUz1epejA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647023;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wRYQ0KD9dMRaW7YTFhkuIzj21RJEoaeTcaAEvTMID2k=;
-	b=YkTuRP4HJ0Dvp1380DRDj8yr2BiOtwHL0sSPv9kQW/r1bAMQ10+gJ0X6WR5EPK7kxduP
-	 0vdereOrZ03lNQAWw225WFMdBcZfp/S7oUEo5KTO4jm5fwCv9mlYtLpVt8PYW2MlEUdTK
-	 iWGRF6om/+ucmHGTEfC2C9VquMC4xUHg9nVgyRJA8LCAnVqqY4k2RM9p+y8PR4h6/JRtF
-	 HGAalMm4q2XVvYV6zNGwci6TV1ubDjYxWn3MzHsAwWYmFhPgCMjOWxdOj+y0PIyjvTnQf
-	 GbiEpzBvzWh10bV5Q7KTuAgwLixou1smYItOAWajANBCy3ElzM0mUC25I5SIuiiOJ8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647060;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
+	b=E8Xgb2fNBF32QmYmyzkOQUKmTEzlL+PtaOMhCnU/3YZdrSQPvKrODDaBVYYctUUGVU6I
+	 M8jaP5z4u+MTguC75th7g/FfKU2VYjdDfpkRC/Lh4iI3980eGW5x6aBOu/lHVCR4EAyLE
+	 70ub+d6CBnrxl1CwHWrDtOSpmqPMzZLxXV4Cn2hKUd2LfrOG4QrJxtbyGJbrLUZ9RppeW
+	 lG+ekz3eviOMR2XT/Q2AlMpZ9idTQN4kVneMg+AGM0+2FVh3BElV0XiZsn4AEB+ddq06i
+	 nDhQEjqWktD9uaAg7xXkoKvAR/zJchKG4EdR6wim+C1ouobDWVAGLiyJLiTGbzgcmSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=GBymq4YD;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yLmbzAWM;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KyYoo/U1";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE9D606A322
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDE9D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5830606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5830606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=GBymq4YD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yLmbzAWM
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id D2C36EC035B
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 07:37:01 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Mon, 07 Dec 2026 07:37:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796647021; x=1796733421; bh=wRYQ0KD9dM
-	RaW7YTFhkuIzj21RJEoaeTcaAEvTMID2k=; b=GBymq4YDqddHadGDCUXKBfeCe4
-	yBSfEUkJS4MF/dtSp7aha639+0hn+RPNlpjDMaGNdgOj4XVbCtArA+aq7k+Q0ln7
-	l27sSMcw5Bz+batxA0ntYy3DJkBnrUrPtUrTevdVqvy/Z3y9hbcxiYfQv98+mtkb
-	wq/XX+I3v/64NA4VLabpSp4O+JpyaoAnsbVRBSCeHEiYHA6JZ8m1whAPjQ+7B5+E
-	UyxuDCALJjXwxP68j9F16x9wLCJhpNhBSgBs9iOVru54V3Ge5RQbXrpYIpoFSB+X
-	yxitPlT5Q/4Id/Rfn7ojXM97KO11zLAI+hXNzDRqdCkKrE8xFYseVi+L4WDA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796647021; x=1796733421; bh=wRYQ0KD9dMRaW7YTFhkuIzj21RJEoaeTcaA
-	EvTMID2k=; b=yLmbzAWMo6+w6O1QVtS6XadUdw6LSdg3AkQY6kjN//bCbgl2IzQ
-	I9pssmM8rEJPL6I0PmBOA11u4MbZzhmI1eJWi0cX8dea7tEyORF+AovRB2267aJn
-	syFh3fwOfPpnKRKsiGnm4Ok4U89DZaxJilWotXM1sJbxxt8AYMQFLadzU/aG3lfZ
-	QyPkYCWROuXioxCcF54WvVwNdZxB4cad19kzvm60L5BIiwLQEL141SDlFCKKcbJE
-	zi/YTA2JuMvQoH17Rj8na0QevPa2/4OtUJpU6tPIqVyMmARklvIIItZxISZ3ZJ4F
-	Jmc99I2hjesr5v1uj1TQ1lvGbFwfNIEh0pg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796647021; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:d5AgsUSuNI/AOj64W687hG4OdKWaN7KTUqwbFE1cNhgh/9D
-	G/dcyC6iYTtoCVnLvEKVgSc5mW1VsjgwMhwvOzJotqNRuZsWMW7b4rXtF3anr10l
-	Ms/PqJO/0Hu/lBcEovuQqKN7lOsRccjzp84D3Gq2rznejXEj0jA/2jpsAOxokV6w
-	+h+9UI5Yzbj0zPjO3w454WU1qmF0Z/dU8Ou4FbNlKcS7yi4aDodJ5474QIgXnh2k
-	CHlT2vk7qQu4otKhm2pyyZlm51PhhiyuHs3sJwg3bpZzr8Cwg4f6Uakefr+GgzGw
-	2fqmPI/uSEYRFM+CUWKCnmsvQPKZo42Z6CWrHgg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:wRyOdkTdJGvj4YBsK4TXqQ9VIDK96t/K5lD9FLITVGQ=:yqQcMpmhwLnlS+fHa5pH3GSQsKY0gaGXIGdMym3vdUc=;
-X-ME-Sender: <xms:bagWa-piRQUUhXpZhivveOEnhSOF4eVv5CfHSnZN6QsyECWRg0tb_A>
-    <xme:bagWa8F9iMyAYtwEHcOcw543Wwid3_F46LcjCRUawNtuYLrR6DHwOs6Vn-AR233EU
-    6_kBsCp9lxmtwkxSjNZnv67RIJT0usodKyAPzs7pSplLT1RnLQ>
-X-ME-Received: <xmr:bagWa0T2L5c2vH9lzXOtDF4zw-CtYWKsXbTx2hYzH1_EsIHz-ePXe_Nug_j5>
-X-ME-Proxy-Cause: dmFkZTEx1CY7HfUpOor0XbYUzjudkCOZod38OPOkp1T7l3lapK218vYQVjnJxPiBSqhD00
-    a3ZLCGqrOarMphUPh3Dyi1CexdMP2+ikss6PCa0/CWZ69/WgEZL3UjrYlHfEEUyXWis3Mk
-    7+2Z7QVif76ZdN28GybPbysbdQxqgfssh4KP8SDF1uOzFWMVyARDqOxzDXAJWyALLb9zvK
-    s3KnTYgxPfXrJfdArPPsAxXQmj4TKru9GTWGLkLexW9dhpRKTr2BnptG+MOptDoNPVMZoT
-    7+XD3eDgDuCJB05KhiwcxxUUXtbgc73Lg9lxygoUUbSCTwZF6Hq76QO2gfrmHhdVPSqhj/
-    ZD60EPdo4zwEu/SxxtLcj3g5FRMS6SS54Pad7tWy5owh8brY996V6uUiJ03xz9ruDrp2gD
-    AG+3SYWW3354TuUSHOSJ9lD7RTttH2iL3ouhhXEG6Ykh6H40rSGEf5Dz0T/W1tjjBH0wJG
-    /FXm0Ly5uYmxi91Z53NwhRC15HD2UOcAOlJ8D5ItMQCrWsu7T66/i8ZHt1mf1eIXLBzF/b
-    i5gHFXxYEhwneHvJgxH9Fx3LqljBtW0znCUgZL15DZ5kZneFGbnrTp8cT/AcNA2tI0O2hh
-    7OYy+I7TzKpu7M0RbB3R5hg9gfJ3PsIQz/nqm5hEzi9EaD3xhbK8GpNqDXkw
-X-ME-Proxy: <xmx:bagWayNmB6kOEU60xw-od3AxkkgVPmXmbGCTTSLJzsZpeohPvohyAQ>
-    <xmx:bagWaxlfEYEduCLUYIDkIyZkdQRjHAf48ddwaCjxIH_v9d7YHqTMMA>
-    <xmx:bagWa0bDcz9H9ZYqT7IYwudNIvHr29i8L6d2PIIP5mLuW7RCuqE0tQ>
-    <xmx:bagWa3QT7tgdT0XQzOmTMgehDj9NQ1O24oEjWQ1UP9wF3m-mJJoivA>
-    <xmx:bagWa870jIPsRqLg-bR5RyhQOCCnuk1oh2J7_k3gqs9O4ImjlAdLXNNy>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 07:37:00 -0500 (EST)
-Date: Mon, 7 Dec 2026 21:36:57 +0900
-From: Greg KH <greg@kroah.com>
-To: pg.radadia@gmail.com
-Cc: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v3 6.6.y] pinctrl: provide new GPIO-to-pinctrl glue
- helpers
-Message-ID: <2026120753-purse-grandson-76e2@gregkh>
-References: <20261207035220.15620-1-pg.radadia@gmail.com>
- <2026120750-dock-shuffling-8305@gregkh>
- <20261207123343.9766-1-pg.radadia@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyYoo/U1
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f052ae3c86so19920735ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:37:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796647059; x=1797251859; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
+        b=KyYoo/U10A+w2N8cANdx+fIWigjCNK7VXQBRxWhpSDm7mK75Mh5Jc0NsgiBG02Xb7F
+         8uf64WzLMZvxJA1zWVLh9qfQvx8KaDPh3z8wiA6L8sMoBnLz2zXbcMsmoj2QScQsof4a
+         WYo8fY6mvgSqrotHslFLRM2MPca1TQzTAXLwHkR8rkOnRQ2QC4wGYNtkmWqtasFI8p4n
+         pt7blDtLEqD9K4dCsJwVeFtmRDOUjeGTtv57S/fqFntrRZsLHDg6BSa20ZaX143ZbLBM
+         Z+LWtiF76cQWvBV+A/6kZ2goz+F6u5vyt0UZ/QalYAqTnsXF36Uq71uG00OuZgrim0dz
+         wcgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647059; x=1797251859;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FUlZmzFV6snTaCWjOfpzs9i+WGJggts8vLekgG8Im4M=;
+        b=hhDVAIClBqnSxL35qGl+CjPmM4CtuKUjmL0WiA8ovDb0BpN7EBQtcK5xDubdwcE9HH
+         LCaHpxlZCVRr8p/hixDJ5e9GnRWs0w2h5lKSmzXwoNJ+DyWHoSTbl3F8RepYWSftoZKN
+         VjSsEzCYv3lprVTtsuGDHH5f/C8zIyEKUXoiDzjlLgP5q3kqsT3jZ2WqNfhyeDB2Fwjm
+         epIu1UEVrLjOujwOb6Qtvh8LaVFcqAw2I1AnpCQQfkAdFdMveXRktEIsOvYKvmfFWaSe
+         mSp44Xgh0LUyrC+3sY43UkjvVwC8VTwwKrnqcdzhUyzmZWKWSWMouRcfJuuq+nL4eqkW
+         pLHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOL2tS1PFLh4q7UHF3ExlzfB/dSp/LFSxETwHegq7yE8msOOImE+ybbR6tDC6qTMYRcuLZGrRRu0KoZTs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENQWLB1I81im3oM/Z42l2gg91lEr4XHJkZ4wXW1NHY7XI1cv6J
+	z7XG98+fmO8JKFDTuHFj3CMBPASoymFVVtKXGEvob9vLZb/HyemzMOrMmJyNPLBz
+X-Gm-Gg: AZFdTZceI7eYgzWOL92SPzHN82qEWJi7mIzf8pKBAcFBqPZGydZBj+AddN4xBacaa9A
+	VeMijrVup/IqEP3zhrYJO5w/7T5iiPxBzfp67g+Hm7KsGR1wqSYqEshT1OK7IN9CFTYoK4rgoow
+	O4r2xb8gQeHhhQBYi3HRpRHLbCuZbfVFA0mXD6zvCnpRmIUymhpB9mov9oULJp0oQ8h5kvP0nEn
+	pAD1rGrZGhAcZ6Xa5ss4sirV7OvTh6GuN44uKit9rdtF6dsGAeMfvv+Y22Qa/hJZRStRDoqL8S6
+	7wB0G78JI+PANLS3XRHZuwpTmwoLONhupq07qTCD4+u/vqiguOU1KJxyXznH86cTncnRDW+MI0A
+	p8C/dkls7f+gzDYPwE40w99raAKJLVi9E7W9+ReeFIY6lgrRpBoGLqKwVIeHHkJiw+F60+Vbgiq
+	hMCwZ/MT31b3iKF6n/611TDc3g/SpCN/WCCrYB0Zmx4nE5Xh411RBO5+Wj9wVcX6IMJmlW99UZ4
+	lac/qOi9jLa3bDFEFRodr9Zhorcp4WnQMyIVVhwkQrG1L2pG/hKThsFh8aOPpzAEhOWg/nvw3aq
+	NPKzsH75+tvTwTCJc9C3dO1BhX95LcjckwZd002O6k8RObLq
+X-Received: by 2002:a17:903:1aae:b0:2ea:8265:7320 with SMTP id d9443c01a7336-2f1ba24f41emr122540085ad.56.1796647059103;
+        Mon, 07 Dec 2026 04:37:39 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7941759sm50136705ad.51.2026.12.07.04.37.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:37:38 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>, sourabhjain@linux.ibm.com, maddy@linux.ibm.com
+Cc: oohall@gmail.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1 1/1] powerpc/eeh: Fix NULL pointer dereference during EEH event handling
+In-Reply-To: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
+Date: Mon, 07 Dec 2026 18:05:28 +0530
+Message-ID: <wlpluv3j.ritesh.list@gmail.com>
+References: <20261205053302.59009-2-nnmlinux@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,23 +92,27 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207123343.9766-1-pg.radadia@gmail.com>
 
-On Mon, Dec 07, 2026 at 06:01:54PM +0530, pg.radadia@gmail.com wrote:
-> From: pragnesh <pg.radadia@gmail.com>
-> 
-> Hi Greg,
-> 
-> Sasha requested that I resend this as a partial backport of ec963d04ca86,
-> taking only the linux/gpio/driver.h include hunk:
-> 
-> https://lore.kernel.org/r/2026-12-06-1-daily-reply-0016@kernel.org
-> 
-> Sorry, I rewrote the commit message and used a nonstandard upstream
-> marker. Should I resend preserving the original upstream message and
-> adding a bracketed explanation that only the include hunk is backported?
+Narayana Murty N <nnmlinux@linux.ibm.com> writes:
 
-Yes.
+> During EEH event handling, eeh_pe_report_edev() may be invoked
+> with a NULL result pointer when the caller does not expect a
+> PCI error recovery result.
+>
+> If the associated PCI device is no longer available, the error
+> path unconditionally dereferences the result pointer to set
+> PCI_ERS_RESULT_DISCONNECT. This results in a NULL pointer
+> dereference, causing the kernel to crash during EEH recovery.
+>
+> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+> ---
+>  arch/powerpc/kernel/eeh_driver.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+
+LGTM. However I think we should get fixes tag added too.
+
+Fixes: 1010b4c012b0d ("powerpc/eeh: Make EEH driver device hotplug safe")
+
+With that, please feel free to add:
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+
