@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680194;
-	b=CW/4LhjlvhRzAK9gab6DGrUoIYbs/WIoEZ2yDTei6wjt2+HMGXsptAw/jCaWh3W1e/Sj
-	 gTQaqgJgT80nXGQv+9LGOYJvr7QX5arSm4vNhrZNWE3QnDaKf4pfeja5KbFtY42aDJpcK
-	 5K2TW97A2+M5ldcQl7WwPNzlYXIppBOdIL8OINVK0hge2oUKFjjxFdDxbPfSStgN+9SDv
-	 +nB0ebqTJB4sw4D5ZtFhCRZmFROk+DXU1GG6O6oQTbB6HMEOFTLa4Xzqw/xOQ/mbPbc7f
-	 KVApEjNZYMRn4DNwBh2+Pr6H2XXof/7uEgG0lX7PQznHbQ2vuYflupXba9J/1FWdZhQ==
+	t=1796680201;
+	b=Sn3IGO6JuySQKEjDzDCIdr/A9+21PoXgR2ROR05UpM4NksYpTix2ZupWJmX+EiJtHzdX
+	 Eq6BwGss7RQuVVB/GR+3oiiOOG2lHjOlfPvHH6woNeBWd8pOAY+/ne+iRyXejpX2wR1NE
+	 Ac986hiNKkn9Y0AjdZV5SUBQILkoBGaSH5tMTUW4JQsYAlvND7q9PHEIoty+fk7abSNaQ
+	 xT+jkVCkQn6mmEybe0gJ+yr7pRNvxGm6VdS42b+a4Ur1PrGok9iSFk6yZBxjIkue8ExD2
+	 hk2b0J0MA1a7s7QJXDXS89KI4JN8r17wXiVAXu/p0LXPcaJoHsn0Oi8yBZph44Q8x1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680201;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=1X/iJ/1S3ZWS93EhrizGq8aB/lCRCqzYi2trWiuY/hQ=;
-	b=ppPprIXRyNQPEnmrNpDcggASAJolJyixJsUioW2LdGpEknqdiaZTHK584Y1dkpF9Dtwn
-	 jhHtDKRL3oQQWanNlLLvbUU5S3A+/o5Fg8ghRsOPynXpVW/smq4tUTZNkC+eEfY7P/HGN
-	 YjskKSnsWqDded4MvH/mWMWjdhQiyCik+mdnBwuwa+p8szpgj1g1BhPTyivry6oPsPsvW
-	 Ezf9RrKr2QqI32n7FbuF5Vtf8NWPL4DQomYOQqycvA2aBlDUaWeWl70cb51SkDnZqGICr
-	 bNOEAeRRXRsWsTrGWSgwRsI1/RrLpfpgwraCGbikiTB5cwKE8Zflt5GeqwWCnVdZGBA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PLrM4WOzk5wm6WxSpNnXOsVHJ5uTZmQBWxIAN/Qgnrw=;
+	b=MiXE3iAFEKQqfLOd6cvYMiG5Lq6AboHxm/7u7K0FD+fnagT3xBw98qaaUGq6uBQBtCvn
+	 AK8S/vYY2TAhW9e6haJxoZoSUZjSPfz4IZC+/tlfjXr2CH8/ETxt2Or3QaqW6d/dwQnVD
+	 RvyBSdduiFH8TA6TLkMIbRkCko2hQwApsG0SPJKN0dfsR35wbeWsDwAVW1V8ReqvvEIxq
+	 jqWRla7LlQHfpcVN3CLlOlz2kC3FXyvGN6BnsjHlsDl1glBEg17s9OsWcA6aVK8LKkfPu
+	 GLCKka7cy93xjQjH4QfFL+7HaAN0TAdMdQLFzKQxwSldRTl9C4DDai+Xk7dS5R4yo3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KYYpWg+X;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVotlyW2;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 069A6606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 069A6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EA2606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 21:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EA2606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KYYpWg+X
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so26143595e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:49:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVotlyW2
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso24381595e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:50:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796680192; x=1797284992; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1X/iJ/1S3ZWS93EhrizGq8aB/lCRCqzYi2trWiuY/hQ=;
-        b=KYYpWg+Xvp3CPCU9th2REK6eqmWG+yalAhdh/hT1nt7bfTGCmf83HAG56G80ea1we2
-         sawAo/N0lRgb25J9xJszCWwW3zsLVyslsabJKS5NnBthkWlrfNeuTerJMeW8S008DBBg
-         zjkdGXaneNFwadJNiTu630EEHtmp9DkxybJZjq8EuCkZBIh6CwfU3dkRxETtQiAweXWC
-         vSZK9On/5gcNolXLP4AXcB81xZPmGi3WiE0gZicgYnSzFlzbGuajVe/xd8WduErgaFJo
-         q9WzoNGjxPYA/v2908650yvzscDu2Cpxiu8EW0PH1KSkkzJReuwOul0/EJ7+299TFkB0
-         NgIg==
+        d=gmail.com; s=20260707; t=1796680199; x=1797284999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PLrM4WOzk5wm6WxSpNnXOsVHJ5uTZmQBWxIAN/Qgnrw=;
+        b=KVotlyW2ePza1BjoneTndBkksZnDnNR0rdXzCsQe7WvCbHPgVuwhz7tTR4CrebAxCW
+         0nK5L/SB7Jv9YSSm0ySwtleaT1dhBir4eR/tB0X4WYfgiowjjO1wH9b9jCdzqmGNll+g
+         aqBXIHzi4aFvUI+yutSzlPQl9087Eje3XINwGNBL1H7fbBu3feUUFuU9EMoKCf+SnJ8A
+         Mz2dUSVlmbqjEZsiUAJqlSdTaEZLyxEZAKZkDumo1YYRauZXMwmU/KYjyQgAJGKKSrvU
+         POdhSrYV9bDJ9bjXKBzsHOcVkPEXrb6RWrDk0zimGMFMr/C4g9ZhXg/W9m1y+uhjpk0w
+         PSqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680192; x=1797284992;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1X/iJ/1S3ZWS93EhrizGq8aB/lCRCqzYi2trWiuY/hQ=;
-        b=oyPHNqXGykvR8ZRVu2ZFZSe/n4xKE8VRURZw+xR90KPwd1/tA1lBris3kGYur/C42i
-         a2b1nx3TM+9PE3l6Vsa7WBEXdmNoTJnjPZwWW1Rh4QUw2j7bPf7/YIBxvWBODfdSStVX
-         ArH+LsarZ6eniJ/IU2Ev9SZljNtUeCN4mHJkN/YixIxapOJ0qDBky4pyTBi+wruPS8Z2
-         YxyvpBJE4sDvZ2ULsoQWfxQL+t9xrqQDhOjTB53twUYSHBK10xCnIpP3WW833o6Q4c47
-         67tsTL9uAblNOdOaCoq73vHeAZpc8dKWsSM95ruegbDAkFAZCAZ4h1zm9kFtmnvxqkA9
-         VPgQ==
-X-Forwarded-Encrypted: i=1; AL+hErG+wMOYQ+/RCf7T2nEAzdgWbOg3eD49c4JastkbDMzez251fnoLhJCFJ0yX2aQLY+0bTv5Zw+GpML3P3Xc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Cx8SEk5Sx/GFpVy6hJD80RU3WE2remxRNeZ1TiOTGu+Ga7En4
-	iuIxMZ4OD9+MsXbPeNWmanGEeoHLHkPBfnioWIAveUA4C1v+jz4fbTXO
-X-Gm-Gg: AZFdTZfJtFtkhYi9DhSoSSEzPRSiOlNrRnGIsZdNVAlUWbh7r/iIHl9G584KWHRUij2
-	0U1WiIRB6qFVQ2WmpZ2Ym94g23tooitDPQ7g0G96ewmS2Pdvg7JgxLd1Z7DM+MIRedbfUi0oAMr
-	seW6VTbWFx13kR1Z9KV0OEK4nVSb834nlBkJhduB+e8m25skzlnBz+AJXolrjcOj9oIwqERuOhx
-	/+o9r2lTDsh8p0/5Yw4cIwDSH7FzGSZUwuD/MvjOi4F2gUaEd8v6EGAz3i4kMN0J9unye6Jm75G
-	sC3v5mwl44Q3Qo3OexKTZeys3AWuq/0k40cZZH93Uw2Umlj0aRCphyZ+z5LHh2rMjHM6od3ZxuI
-	DrVQwtHoFtT4uv97FLF6CZFHzy/x3Kz1ogkqoQ9NJnuv4LXLp4pVXGgHVmcz4wkDk6esAPnATEp
-	WBz5vU0FJYWjummQaUDiA2F13AnoCh2GnfTrHe5FXfcdLzrREmkVrJXhtIwrwRpb2vQkwCZu/9D
-	lcKxNZ8yCKFaiprhiDXQiNmMJ25cjoXTHG5fkjXSsIkk2nMvjVNMKO8a3+QFqOGmgmPVUiG0sKO
-	EpqXtI5AFpNRq/Caoq0lOWmAyzbLL9P9SMo4Qns7GBnMGIqvv3xd/+IMfRPRcpKCxz2hHzSA
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bbeb8bd481mr251492905e9.7.1796680192216;
-        Mon, 07 Dec 2026 13:49:52 -0800 (PST)
-Received: from [192.168.1.100] ([2a00:1370:81aa:2314:1396:2b87:c9e9:eea6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a19d7sm4806265e9.0.2026.12.07.13.49.49
+        d=1e100.net; s=20260707; t=1796680199; x=1797284999;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PLrM4WOzk5wm6WxSpNnXOsVHJ5uTZmQBWxIAN/Qgnrw=;
+        b=mYcjIaU2ZA58v1CgvZ88X+yoyypb052h8TpkhHVzS6VEzgY1k9rybMYdXoxsjcRQ3y
+         7OcHkL/iRVaQPLWSDlgFznMvqkP3f6WlBvOnWdkHnbufHD+dUrlvdb8yl1UN0sVbin5W
+         oeGpIHoUBOunIZgt5tn9OW/hJtoZGH7oenlul1H/53+w9XBVIv6gVsEUvJinZco5abM4
+         oloZEowzsNI8C51ZtJP9PGCqvt5ggtTFfRrT53cuSQwt2kh5tJteXSMVy60CjgDLCk0Y
+         MKdm1ocjYdmM5iiA5qDiRsa2mY9DQcqCAAGc2tEBWrC0UWZAG0LzoDK1nnmP6UJHxiJQ
+         Q8NA==
+X-Forwarded-Encrypted: i=1; AL+hErEuCrSWLZWiFYSLNF19pp7UkaapgHIcfkgTHbW99yEJWGROBHVhufGynJ/aGI9HMD5AZ9FGzLhvQPItz3M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++bVSnoo2UjjfDDsGKSfzP9ABszFqseg8/K5+mwctVpoGV9ft3
+	0f8Fqy+Od0z89eXGl6Nazm1iKSijcxzv+PZvp7Qb5cX3gTFFIZIWyNPO
+X-Gm-Gg: AZFdTZdTLuV9QizMrA9UpcAFRvlA4V2jX9kqLom27RF2jyr/lABE/DTi5tWioodDJCR
+	cIdMscOJeiz8gPGyz0/MY6sH0QiHgdCqtKytfcIAAcbqMqb4kTU35TfUYQbrkuVMqF3itDHc1Ze
+	v+WuUYdS8x4dqE2wdNSY/lGXAZwlFaLtJIIH2JIq3viFSSFPC6XkbnY9T8tL6RrrVJ9LDpav+ud
+	gUaie4gdlNPkYKuQDzAnyT0m1T/DcJ8trK7uRS7TClvwMuNSxD/9adSor6F3uNv8qs3jMguoMCk
+	dtX6SkpvO6c/F8yzh/SfSyP2oTwHNG8LS7YF9JmD1KU6hnkVyFL4v4jNEA0+Q0ZqF67MGmB5wPt
+	OFMmFQ/4zTcK7oF5VzXa/PDQIRYD1nhy4UqgmUwqW3WagHynVe2Bc/oEVzMsG3jQcGwwAo/U49J
+	BSs26n6PipuonPzXnt7yvPOBqwRnbc3MN/1tb24QJPLNqh1jpLAvFui8Fqt1E38dJCf4gNDpMh+
+	JQF7DsSyJLVK/GuTcuGkAo9nK2oLQvS47FM/wzz6gm+5SkG//uMI7MybCLRt9dBlxh98B7Eik3R
+	mQseo/21sKVymv2OJBAAfs1v9nirc4cDp6wwHzK8j0Pbqg==
+X-Received: by 2002:a05:600c:a0c:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bbeb8c97camr258414365e9.16.1796680198932;
+        Mon, 07 Dec 2026 13:49:58 -0800 (PST)
+Received: from turbo.teknoraver.net ([195.182.211.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm30631965e9.12.2026.12.07.13.49.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:49:51 -0800 (PST)
-From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Tue, 08 Dec 2026 00:49:48 +0300
-Subject: [PATCH] clk: mediatek: Fix module dependency cycle with
- mtk_clk_get_hwv_regmap()
+        Mon, 07 Dec 2026 13:49:58 -0800 (PST)
+From: Matteo Croce <technoboy85@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>,
+	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 5/6] e1000e: add XDP support
+Date: Mon,  7 Dec 2026 22:49:43 +0100
+Message-ID: <20261204204400.87468-6-technoboy85@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
+References: <20261204204400.87468-1-technoboy85@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,125 +111,491 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-clk-mtk-hwv-cycle-v1-1-6a63b079d5b9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWXeSlgWiVzEu2nFqx1ZsAFFDu
- HupLt/i/wyBvXCAk8rgOUmQp6voGgU09e7GKNdq0K02nW4PSMuMjzjj9E5IX1oYrT3q3hBZHgl
- qt3oe5fN7ni9/h9dwZ4r7CErZAJ1ojqt1AAAA
-X-Change-ID: 20261207-clk-mtk-hwv-cycle-8892a6cc8efc
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Laura Nao <laura.nao@collabora.com>, Chen-Yu Tsai <wenst@chromium.org>, 
- =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>
-Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-clk-mtk.c calls the registration functions of clk-mux.c and clk-gate.c,
-and those two call mtk_clk_get_hwv_regmap(), which clk-mtk.c exports.
-With COMMON_CLK_MEDIATEK=m each of these files is a module of its own,
-so the modules depend on each other and depmod fails in modules_install:
+Add support for XDP programs, with the XDP_PASS, XDP_DROP, XDP_ABORTED,
+XDP_TX and XDP_REDIRECT actions, including frames spanning multiple
+buffers.
 
-  depmod: ERROR: Cycle detected: clk_mtk -> clk_mux -> clk_mtk
-  depmod: ERROR: Cycle detected: clk_mtk -> clk_gate -> clk_mtk
-  depmod: ERROR: Found 3 modules in dependency cycles!
+The XDP program runs on the xdp_buff built by the Rx routine. When an
+XDP program is attached or detached, the interface is reset, so that the
+Rx buffers are reallocated with the headroom needed by XDP and mapped
+bidirectionally.
 
-Seen on arm64 with MFD_SYSCON=y and COMMON_CLK_MT8196=m as the only
-MediaTek clock driver.
+As the hardware is always programmed for 2 KB buffers, with jumbo frames
+enabled a frame can span multiple buffers, so XDP programs without frags
+support are only allowed with an MTU up to 1500.
 
-Make mtk_clk_get_hwv_regmap() a static inline in clk-mtk.h, so that
-clk-mux and clk-gate no longer import anything from clk-mtk.
+The device has a single Tx queue, which is shared with the regular
+transmit path: XDP_TX frames are placed on it with the Tx queue lock
+held, and the tail is updated once at the end of the NAPI poll. The
+buffers are already mapped by the page_pool, and are returned to it on
+Tx completion, which is skipped for XDP frames when polling with a zero
+budget, as page_pool APIs can't be used from netpoll.
 
-Fixes: be8999925937 ("clk: mediatek: clk-mux: Add ops for mux gates with HW voter and FENC")
-Fixes: e504d3bdb3d0 ("clk: mediatek: clk-gate: Add ops for gates with HW voter")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
+Signed-off-by: Matteo Croce <technoboy85@gmail.com>
 ---
-The MT6895 clock series [1] adds a third caller in clk-pll.c; with this
-fix it needs no change.
+ drivers/net/ethernet/intel/e1000e/e1000.h  |   9 +
+ drivers/net/ethernet/intel/e1000e/netdev.c | 315 ++++++++++++++++++++-
+ 2 files changed, 319 insertions(+), 5 deletions(-)
 
-Tested by building arm64 with COMMON_CLK_MEDIATEK=m: before the patch
-modules_install fails with the depmod errors quoted in the commit
-message; after it depmod is clean and clk-mux and clk-gate no longer
-depend on clk-mtk. Also built with COMMON_CLK_MEDIATEK=y and with
-MFD_SYSCON=n (W=1, no new warnings).
-
-[1] https://lore.kernel.org/r/20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com
----
- drivers/clk/mediatek/clk-mtk.c | 16 ----------------
- drivers/clk/mediatek/clk-mtk.h | 18 +++++++++++++++++-
- 2 files changed, 17 insertions(+), 17 deletions(-)
-
-diff --git a/drivers/clk/mediatek/clk-mtk.c b/drivers/clk/mediatek/clk-mtk.c
-index 26e5e177929f..f4c4a11724d7 100644
---- a/drivers/clk/mediatek/clk-mtk.c
-+++ b/drivers/clk/mediatek/clk-mtk.c
-@@ -731,20 +731,4 @@ void mtk_clk_simple_remove(struct platform_device *pdev)
+diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
+index 41c96edf1a9c..b11b0bb38d5e 100644
+--- a/drivers/net/ethernet/intel/e1000e/e1000.h
++++ b/drivers/net/ethernet/intel/e1000e/e1000.h
+@@ -126,18 +126,26 @@ enum e1000_boards {
+ 	board_pch_ptp
+ };
+ 
++enum e1000_tx_buf_type {
++	E1000_TX_BUF_SKB = 0,
++	E1000_TX_BUF_XDP_TX,
++};
++
+ /* wrappers around a pointer to a socket buffer,
+  * so a DMA handle can be stored along with the buffer
+  */
+ struct e1000_buffer {
+ 	dma_addr_t dma;
+ 	struct sk_buff *skb;
++	/* XDP_TX buffer, returned to its page_pool on completion */
++	netmem_ref netmem;
+ 	unsigned long time_stamp;
+ 	u16 length;
+ 	u16 next_to_watch;
+ 	unsigned int segs;
+ 	unsigned int bytecount;
+ 	u16 mapped_as_page;
++	u8 type;
+ };
+ 
+ struct e1000_ring {
+@@ -248,6 +256,7 @@ struct e1000_adapter {
+ 
+ 	/* Rx */
+ 	struct e1000_ring *rx_ring ____cacheline_aligned_in_smp;
++	struct bpf_prog *xdp_prog;
+ 
+ 	u32 rx_int_delay;
+ 	u32 rx_abs_int_delay;
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 155dc8d32348..9926cd84ce21 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -664,6 +664,211 @@ static bool e1000_rx_populate_skb(struct sk_buff *skb,
+ 	return true;
  }
- EXPORT_SYMBOL_GPL(mtk_clk_simple_remove);
  
--struct regmap *mtk_clk_get_hwv_regmap(struct device_node *node)
--{
--	struct device_node *hwv_node;
--	struct regmap *regmap_hwv;
--
--	hwv_node = of_parse_phandle(node, "mediatek,hardware-voter", 0);
--	if (!hwv_node)
--		return NULL;
--
--	regmap_hwv = device_node_to_regmap(hwv_node);
--	of_node_put(hwv_node);
--
--	return regmap_hwv;
--}
--EXPORT_SYMBOL_GPL(mtk_clk_get_hwv_regmap);
--
- MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mtk.h b/drivers/clk/mediatek/clk-mtk.h
-index 11939e3e0b38..c109299b9a88 100644
---- a/drivers/clk/mediatek/clk-mtk.h
-+++ b/drivers/clk/mediatek/clk-mtk.h
-@@ -10,6 +10,8 @@
- #include <linux/clk-provider.h>
- #include <linux/io.h>
- #include <linux/kernel.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
- 
-@@ -272,6 +274,20 @@ int mtk_clk_pdev_probe(struct platform_device *pdev);
- void mtk_clk_pdev_remove(struct platform_device *pdev);
- int mtk_clk_simple_probe(struct platform_device *pdev);
- void mtk_clk_simple_remove(struct platform_device *pdev);
--struct regmap *mtk_clk_get_hwv_regmap(struct device_node *node);
-+
-+static inline struct regmap *mtk_clk_get_hwv_regmap(struct device_node *node)
++/**
++ * e1000_xdp_tx_desc - fill a Tx descriptor for an XDP frame
++ * @tx_ring: Tx descriptor ring
++ * @i: index of the descriptor to fill
++ * @dma: DMA address of the buffer
++ * @len: length of the buffer
++ * @last: whether the buffer is the last one of the frame
++ **/
++static void e1000_xdp_tx_desc(struct e1000_ring *tx_ring, u32 i,
++			      dma_addr_t dma, u32 len, bool last)
 +{
-+	struct device_node *hwv_node;
-+	struct regmap *regmap_hwv;
++	struct e1000_tx_desc *tx_desc = E1000_TX_DESC(*tx_ring, i);
++	u32 txd_lower = E1000_TXD_CMD_IFCS | len;
 +
-+	hwv_node = of_parse_phandle(node, "mediatek,hardware-voter", 0);
-+	if (!hwv_node)
-+		return NULL;
++	if (last)
++		txd_lower |= tx_ring->adapter->txd_cmd;
 +
-+	regmap_hwv = device_node_to_regmap(hwv_node);
-+	of_node_put(hwv_node);
-+
-+	return regmap_hwv;
++	tx_desc->buffer_addr = cpu_to_le64(dma);
++	tx_desc->lower.data = cpu_to_le32(txd_lower);
++	tx_desc->upper.data = 0;
 +}
++
++/**
++ * e1000_xdp_tx_buff - place an XDP_TX frame on the Tx ring
++ * @tx_ring: Tx descriptor ring
++ * @xdp: frame to transmit, made of buffers from the Rx page_pool
++ *
++ * Must be called with the Tx queue lock held, as the ring is shared with
++ * the regular transmit path. The buffers are already DMA mapped by the
++ * page_pool, and are returned to it on Tx completion.
++ *
++ * Return: true on success, false if there are not enough free descriptors.
++ **/
++static bool e1000_xdp_tx_buff(struct e1000_ring *tx_ring,
++			      const struct xdp_buff *xdp)
++{
++	struct device *dev = &tx_ring->adapter->pdev->dev;
++	const struct skb_shared_info *sinfo = NULL;
++	u32 i, first, last, nr_frags = 0, bytes = 0;
++	struct e1000_buffer *buffer_info;
++
++	if (unlikely(xdp_buff_has_frags(xdp))) {
++		sinfo = xdp_get_shared_info_from_buff(xdp);
++		nr_frags = sinfo->nr_frags;
++	}
++
++	if (unlikely(e1000_desc_unused(tx_ring) < nr_frags + 1))
++		return false;
++
++	first = tx_ring->next_to_use;
++	i = first;
++
++	for (u32 f = 0; f <= nr_frags; f++) {
++		netmem_ref netmem;
++		dma_addr_t dma;
++		u32 off, len;
++
++		if (!f) {
++			netmem = virt_to_netmem(xdp->data);
++			off = offset_in_page(xdp->data);
++			len = xdp->data_end - xdp->data;
++		} else {
++			const skb_frag_t *frag = &sinfo->frags[f - 1];
++
++			netmem = skb_frag_netmem(frag);
++			off = skb_frag_off(frag);
++			len = skb_frag_size(frag);
++		}
++
++		dma = page_pool_get_dma_addr_netmem(netmem) + off;
++		dma_sync_single_for_device(dev, dma, len, DMA_BIDIRECTIONAL);
++
++		buffer_info = &tx_ring->buffer_info[i];
++		buffer_info->type = E1000_TX_BUF_XDP_TX;
++		buffer_info->netmem = netmem;
++		buffer_info->time_stamp = jiffies;
++		buffer_info->next_to_watch = i;
++		buffer_info->segs = 0;
++		buffer_info->bytecount = 0;
++		bytes += len;
++
++		e1000_xdp_tx_desc(tx_ring, i, dma, len, f == nr_frags);
++
++		last = i;
++		if (unlikely(++i == tx_ring->count))
++			i = 0;
++	}
++
++	/* the frame is completed when its last descriptor is done */
++	tx_ring->buffer_info[first].next_to_watch = last;
++	tx_ring->buffer_info[last].segs = 1;
++	tx_ring->buffer_info[last].bytecount = bytes;
++
++	tx_ring->next_to_use = i;
++
++	return true;
++}
++
++/**
++ * e1000_xdp_ring_update_tail - notify the hardware about new XDP frames
++ * @tx_ring: Tx descriptor ring
++ *
++ * Must be called with the Tx queue lock held.
++ **/
++static void e1000_xdp_ring_update_tail(struct e1000_ring *tx_ring)
++{
++	/* Force memory writes to complete before letting h/w
++	 * know there are new descriptors to fetch.
++	 */
++	wmb();
++	if (tx_ring->adapter->flags2 & FLAG2_PCIM2PCI_ARBITER_WA)
++		e1000e_update_tdt_wa(tx_ring, tx_ring->next_to_use);
++	else
++		writel(tx_ring->next_to_use, tx_ring->tail);
++}
++
++/**
++ * e1000_xdp_xmit_back - transmit an XDP_TX frame
++ * @adapter: board private structure
++ * @xdp: frame to transmit
++ *
++ * Return: true on success, false if the frame must be dropped.
++ **/
++static bool e1000_xdp_xmit_back(struct e1000_adapter *adapter,
++				const struct xdp_buff *xdp)
++{
++	struct netdev_queue *nq = netdev_get_tx_queue(adapter->netdev, 0);
++	bool ret;
++
++	/* The Tx ring is shared with the regular transmit path */
++	__netif_tx_lock(nq, smp_processor_id());
++	txq_trans_cond_update(nq);
++	ret = e1000_xdp_tx_buff(adapter->tx_ring, xdp);
++	__netif_tx_unlock(nq);
++
++	return ret;
++}
++
++/**
++ * e1000_finalize_xdp - complete the XDP actions done in a NAPI poll
++ * @adapter: board private structure
++ * @act: mask of the XDP actions done
++ **/
++static void e1000_finalize_xdp(struct e1000_adapter *adapter, u32 act)
++{
++	if (act & LIBETH_XDP_REDIRECT)
++		xdp_do_flush();
++
++	if (act & LIBETH_XDP_TX) {
++		struct netdev_queue *nq;
++
++		nq = netdev_get_tx_queue(adapter->netdev, 0);
++		__netif_tx_lock(nq, smp_processor_id());
++		e1000_xdp_ring_update_tail(adapter->tx_ring);
++		__netif_tx_unlock(nq);
++	}
++}
++
++/**
++ * e1000_run_xdp - run the XDP program on a received frame
++ * @adapter: board private structure
++ * @xdp: received frame
++ * @prog: XDP program to run
++ *
++ * Return: LIBETH_XDP_PASS if the frame must be passed up the stack,
++ * otherwise the frame was consumed and the action done is returned.
++ **/
++static u32 e1000_run_xdp(struct e1000_adapter *adapter,
++			 struct libeth_xdp_buff *xdp, struct bpf_prog *prog)
++{
++	struct net_device *netdev = adapter->netdev;
++	u32 act;
++
++	act = bpf_prog_run_xdp(prog, &xdp->base);
++	switch (act) {
++	case XDP_PASS:
++		return LIBETH_XDP_PASS;
++	case XDP_TX:
++		if (unlikely(!e1000_xdp_xmit_back(adapter, &xdp->base)))
++			goto out_failure;
++
++		xdp->data = NULL;
++
++		return LIBETH_XDP_TX;
++	case XDP_REDIRECT:
++		if (unlikely(xdp_do_redirect(netdev, &xdp->base, prog)))
++			goto out_failure;
++
++		xdp->data = NULL;
++
++		return LIBETH_XDP_REDIRECT;
++	default:
++		bpf_warn_invalid_xdp_action(netdev, prog, act);
++		fallthrough;
++	case XDP_ABORTED:
++out_failure:
++		trace_xdp_exception(netdev, prog, act);
++		fallthrough;
++	case XDP_DROP:
++		libeth_xdp_return_buff(xdp);
++
++		return LIBETH_XDP_DROP;
++	}
++}
++
+ /**
+  * e1000_clean_rx_irq - Send received data up the network stack
+  * @rx_ring: Rx descriptor ring
+@@ -678,9 +883,12 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
+ 	struct net_device *netdev = adapter->netdev;
+ 	struct libeth_rq_napi_stats rs = { };
+ 	u32 ntc = rx_ring->next_to_clean;
+-	u32 cleaned_count = 0;
++	u32 cleaned_count = 0, xdp_act = 0;
++	struct bpf_prog *xdp_prog;
+ 	bool strip_fcs;
  
- #endif /* __DRV_CLK_MTK_H */
-
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-clk-mtk-hwv-cycle-8892a6cc8efc
-
-Best regards,
---  
-Alexander Letuchiy <asalde.le1@gmail.com>
++	xdp_prog = READ_ONCE(adapter->xdp_prog);
++
+ 	strip_fcs = !(adapter->flags2 & FLAG2_CRC_STRIPPING) &&
+ 		    !(netdev->features & NETIF_F_RXFCS);
+ 
+@@ -710,10 +918,23 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
+ 
+ 		/* errors are only valid for DD + EOP descriptors */
+ 		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
++			u32 act = LIBETH_XDP_PASS;
++
+ 			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
+-				     !(netdev->features & NETIF_F_RXALL)))
++				     !(netdev->features & NETIF_F_RXALL))) {
+ 				libeth_xdp_return_buff_slow(xdp);
+-			else
++				act = LIBETH_XDP_DROP;
++			} else if (xdp_prog) {
++				len = xdp_get_buff_len(&xdp->base);
++				act = e1000_run_xdp(adapter, xdp, xdp_prog);
++				if (act != LIBETH_XDP_PASS) {
++					rs.packets++;
++					rs.bytes += len;
++					xdp_act |= act;
++				}
++			}
++
++			if (act == LIBETH_XDP_PASS)
+ 				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
+ 						    &rs, rx_desc, NULL,
+ 						    e1000_rx_populate_skb);
+@@ -731,6 +952,9 @@ static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
+ 	rx_ring->next_to_clean = ntc;
+ 	libeth_xdp_save_buff(&rx_ring->xdp, xdp);
+ 
++	if (xdp_act)
++		e1000_finalize_xdp(adapter, xdp_act);
++
+ 	cleaned_count = e1000_desc_unused(rx_ring);
+ 	if (cleaned_count)
+ 		e1000_alloc_rx_buffers(rx_ring, cleaned_count);
+@@ -763,6 +987,13 @@ static void e1000_put_txbuf(struct e1000_ring *tx_ring,
+ 			dev_consume_skb_any(buffer_info->skb);
+ 		buffer_info->skb = NULL;
+ 	}
++	if (buffer_info->type == E1000_TX_BUF_XDP_TX) {
++		netmem_ref netmem = buffer_info->netmem;
++
++		page_pool_put_full_netmem(netmem_get_pp(netmem), netmem, false);
++		buffer_info->netmem = 0;
++		buffer_info->type = E1000_TX_BUF_SKB;
++	}
+ 	buffer_info->time_stamp = 0;
+ }
+ 
+@@ -890,11 +1121,12 @@ static void e1000e_tx_hwtstamp_work(struct work_struct *work)
+ /**
+  * e1000_clean_tx_irq - Reclaim resources after transmit completes
+  * @tx_ring: Tx descriptor ring
++ * @budget: NAPI budget, zero when called from netpoll
+  *
+  * the return value indicates whether actual cleaning was done, there
+  * is no guarantee that everything was cleaned
+  **/
+-static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
++static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring, int budget)
+ {
+ 	struct e1000_adapter *adapter = tx_ring->adapter;
+ 	struct net_device *netdev = adapter->netdev;
+@@ -915,6 +1147,12 @@ static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
+ 		bool cleaned = false;
+ 
+ 		dma_rmb();		/* read buffer_info after eop_desc */
++
++		/* XDP frames can't be freed without a NAPI budget */
++		if (unlikely(!budget &&
++			     tx_ring->buffer_info[i].type != E1000_TX_BUF_SKB))
++			break;
++
+ 		for (; !cleaned; count++) {
+ 			tx_desc = E1000_TX_DESC(*tx_ring, i);
+ 			buffer_info = &tx_ring->buffer_info[i];
+@@ -1000,6 +1238,7 @@ static int e1000_rx_fq_create(struct e1000_ring *rx_ring)
+ 		.count		= rx_ring->count,
+ 		.type		= LIBETH_FQE_SHORT,
+ 		.truesize	= PAGE_SIZE,
++		.xdp		= !!READ_ONCE(adapter->xdp_prog),
+ 		.nid		= NUMA_NO_NODE,
+ 	};
+ 	u32 len;
+@@ -1986,7 +2225,7 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 
+ 	adapter = netdev_priv(poll_dev);
+ 
+-	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
++	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring, budget);
+ 
+ 	work_done = e1000_clean_rx_irq(adapter->rx_ring, budget);
+ 
+@@ -5310,6 +5549,13 @@ static int e1000_change_mtu(struct net_device *netdev, int new_mtu)
+ 		return -EINVAL;
+ 	}
+ 
++	/* frames bigger than a buffer can't be handled by every XDP program */
++	if (new_mtu > ETH_DATA_LEN && adapter->xdp_prog &&
++	    !adapter->xdp_prog->aux->xdp_has_frags) {
++		e_err("Jumbo Frames not supported by the XDP program.\n");
++		return -EINVAL;
++	}
++
+ 	/* Jumbo frame workaround on 82579 and newer requires CRC be stripped */
+ 	if ((adapter->hw.mac.type >= e1000_pch2lan) &&
+ 	    !(adapter->flags2 & FLAG2_CRC_STRIPPING) &&
+@@ -6575,6 +6821,60 @@ static int e1000_set_features(struct net_device *netdev,
+ 	return 1;
+ }
+ 
++/**
++ * e1000_xdp_setup - attach or detach an XDP program
++ * @netdev: network interface device structure
++ * @bpf: XDP program setup structure
++ *
++ * Return: 0 on success, negative on failure
++ **/
++static int e1000_xdp_setup(struct net_device *netdev, struct netdev_bpf *bpf)
++{
++	struct e1000_adapter *adapter = netdev_priv(netdev);
++	struct bpf_prog *prog = bpf->prog, *old_prog;
++	bool running = netif_running(netdev);
++	bool need_reset;
++
++	/* with jumbo frames enabled, a frame can span multiple buffers */
++	if (prog && !prog->aux->xdp_has_frags && netdev->mtu > ETH_DATA_LEN) {
++		NL_SET_ERR_MSG_MOD(bpf->extack,
++				   "MTU too large for an XDP program without frags support");
++		return -EOPNOTSUPP;
++	}
++
++	/* the Rx buffers need to be reallocated with the XDP headroom */
++	need_reset = !!prog != !!adapter->xdp_prog;
++
++	if (need_reset && running) {
++		while (test_and_set_bit(__E1000_RESETTING, &adapter->state))
++			usleep_range(1000, 1100);
++		pm_runtime_get_sync(netdev->dev.parent);
++		e1000e_down(adapter, true);
++	}
++
++	old_prog = xchg(&adapter->xdp_prog, prog);
++	if (old_prog)
++		bpf_prog_put(old_prog);
++
++	if (need_reset && running) {
++		e1000e_up(adapter);
++		pm_runtime_put_sync(netdev->dev.parent);
++		clear_bit(__E1000_RESETTING, &adapter->state);
++	}
++
++	return 0;
++}
++
++static int e1000_xdp(struct net_device *netdev, struct netdev_bpf *xdp)
++{
++	switch (xdp->command) {
++	case XDP_SETUP_PROG:
++		return e1000_xdp_setup(netdev, xdp);
++	default:
++		return -EINVAL;
++	}
++}
++
+ static const struct net_device_ops e1000e_netdev_ops = {
+ 	.ndo_open		= e1000e_open,
+ 	.ndo_stop		= e1000e_close,
+@@ -6593,6 +6893,7 @@ static const struct net_device_ops e1000e_netdev_ops = {
+ 	.ndo_poll_controller	= e1000_netpoll,
+ #endif
+ 	.ndo_set_features	= e1000_set_features,
++	.ndo_bpf		= e1000_xdp,
+ 	.ndo_fix_features	= e1000_fix_features,
+ 	.ndo_features_check	= passthru_features_check,
+ 	.ndo_hwtstamp_get	= e1000e_hwtstamp_get,
+@@ -6808,6 +7109,10 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	netdev->features |= NETIF_F_HIGHDMA;
+ 	netdev->vlan_features |= NETIF_F_HIGHDMA;
+ 
++	xdp_set_features_flag(netdev, NETDEV_XDP_ACT_BASIC |
++			      NETDEV_XDP_ACT_REDIRECT |
++			      NETDEV_XDP_ACT_RX_SG);
++
+ 	/* MTU range: 68 - max_hw_frame_size */
+ 	netdev->min_mtu = ETH_MIN_MTU;
+ 	netdev->max_mtu = adapter->max_hw_frame_size -
+-- 
+2.56.1
 
