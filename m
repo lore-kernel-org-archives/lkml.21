@@ -1,54 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668254;
-	b=IcLnI4fhctMc4MuSTKON3N+lXjuK2TLbuKy1YUjFFkqG5xmMcmJ1jZp70ph5GBizFrOd
-	 F6Mn6y8IXhp3BTT1Tp6AIFQHUUTkyfSbObsuz9ZZ7grKNV1ZGjIl/HYDOWsXVAz7mXn6A
-	 nSq6SFfq0scDElk5xKGkD7oRVgZcIPfK4jzou7rkxI3BA1LThFcskqe9xMI3ZdazMgEM1
-	 bFyQTNI6HXF8BVG+Rwgz4bsOaQm96GL+7xNys47ijMhEE4PBMqRyCC6BsVt3aZvrUWoU9
-	 mELIb6FeDId9mxfbhSjlfBlwumexI55u9/TkRxzknVf2mpZGNPh1oXbPCVTNqIT+jFw==
+	t=1796668272;
+	b=s+2Cca+llDVN1etMR5pwjiBdP/XIK/ZVVLt435w5CXRri/w5GEqkpRQT5jO9vCQp29h4
+	 h7gjBPI8vufADpO1VvgoWsfO1f54XxA2IEb9qh8c9/XovrKQMypB8JQxd8AQntLQ4pwJi
+	 3YefU1F/PRhDdjuWU2+GhEjj4pjtjdV/se/MKKePB0LsZWSJK97T7JuIYAgwZwqNJ3HFN
+	 Ht9dB0H7hLSQ/iMsaPcjqctZ+gVBgNmgkSacvWAkhL2RrCphGb5fOOgkfmyMBx/5iNV+e
+	 pn9aX0c/aXi+p9KaCUQrweylOqWSCzJniBjEZSFGyS+BAJBrERVSGI8d7LghITjaTMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668254;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MaiE7QxTHPttWuhIZaQyp43I+8cyHk/F6OGczQkwr54=;
-	b=cAwn55I3JwI3vg/FWOBVHctAlqLsSKj6Eew+t5BpoT1NMr4G+yw4P5CirB7zXyC5jWvt
-	 4AAiwbjfIDMz2TG/NYJ54xVZthVbiNeIpesJca2VEH5MnB/HJB60el1FwYM2a1iXMwJ2D
-	 szyGE1PwFBT4EtTz5N12n+o22bG9gkhnKpj2ItVHkHBH14itCAm+wTxTWkKp3KICoTIbn
-	 GNTCcRZH0EiwmlxPEoVbcJCnYoEE0VFv70ufBhWbCgdysFch4UBKVMZzUucFlcHgNsVqB
-	 w/MiSbgv0T1Hv0iJEKFE6EHhaFZKCu5DpHvFBUDTfqhdq9d8KXmVDMjfbAZVJ3pPknA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668272;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3bmiU++mfv8LgThfRXw9OPwlfud4K1j/19s5cp20h3M=;
+	b=yP0ckVPbWWZZt9AwQf9WiiFz03AOgrsI7UCEPWklcaBu3J0fQt47OPvJdruHHWIxXowM
+	 ktXGHZaXz0VYzjBd5TXyx/FEaVd+qkMNxWxqWCYL2SzYLSe6iQKMWJ7Tc/hgTEE4DHRAF
+	 QWZitsikhpaZBt5edXbN48sZ867ZeI1nBcBs9hwsXkM3BROJu6lGA7qMxDjzAuBZQoTsE
+	 GgfpSp/OVAyyv3wqje+w/gC+YvmX4NA8OT9QNvg71FDzsCRjKLmzVeyM3kzD1UqO4f78+
+	 ZctiS7A4rE/K6kMaVc0gigVq/yPE+Xfw7Ls4ywv4O6SuhV71FBdFwVpPQVkmgN47E5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="A9gp/kIi";
-	arc=none smtp.remote-ip=95.215.58.215
-Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=bsYWO2Fe;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TlxBaMto;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D27606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D27606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22490606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22490606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A9gp/kIi
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8usaQfI2VtVuEKloUIBkza8tLdTrp+f7pzhQTPrn5ak=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796668251; v=1; x=1797273051;
- b=A9gp/kIiEywgFrDtTPvVjd31vHd1jO3lCx2mK3VBVRJET9FBFRyVvCE0odqRy0elT/HeJuLP
- 0y8AsrkrHmAeHwC5uAGJbPcxmI6XX2Wi/I3yOdS+q9aiXYzvOIko9c7n1/1bnzSErn/wsAQQqou
- vMQBXRPGgnW1/yVLktxQNCuI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d8897aebd6078a23;
-	Mon, 07 Dec 2026 18:30:43 +0000
-X-Mizu-Trace-ID: d8897aebd6078a23
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2c336bb5-b497-4b1c-8ed3-1e1847fd5fc6@linux.dev>
-Date: Mon, 7 Dec 2026 10:30:37 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=bsYWO2Fe;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TlxBaMto
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.stl.internal (Postfix) with ESMTP id 76CAD1D002BF
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:31:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 13:31:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796668265;
+	 x=1796754665; bh=3bmiU++mfv8LgThfRXw9OPwlfud4K1j/19s5cp20h3M=; b=
+	bsYWO2Fe2YmjfZk2gJwf0Qr+y4T6jTs48txKAXu/RMTHbjKp7RzirJHlvYK9tyjJ
+	pne3uNnQBU6KeGr05k0AClOtuWzn1BxjGOeuPwzysQRpajlCrJAdVIOHaNVyYDkr
+	V6QwF1yXOVLYhbU3Ts9BGiexVafXA9SUFPe8EAsIWOJMpji6FxKpGvFiJ1LhWlSe
+	FH/1X6ekGR4GrVozOTW2be8iVR/o5pRAZlGHjHHL0Da6dyZW3BgYb0b8oHa65Y1n
+	9zAOmyQHqB+/2023zYdfvtckEHbhRW00+S10/Uxsb3C4ipqWxs9Yz6YioylgW9jr
+	+42UF6Un/5NN5zMx9JCSYQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796668265; x=
+	1796754665; bh=3bmiU++mfv8LgThfRXw9OPwlfud4K1j/19s5cp20h3M=; b=T
+	lxBaMtoVJ3wmPG7DYgJqWnCBaB3uzkT5ymmsm+JTVweh4EEignqQ3HwTVa2hhxp6
+	npCRcVo+AiIp3sgYBvNXuMz7sOVYZYOzB4gDoz8vWE1keJ/JQ0Dcoq0xXLUbpiaS
+	dw7AFEnYfxcxCfV9FPTDgb2sQYUVf8oHqe95tV2MjSJ4xKDnEHqqDk4itNeKPsqg
+	R+YWgiifej49fzG/C1I5N/meLIpbF57gmBzo5Eb9GDtQl9LdxQzX7IzTBgUhkPOK
+	+J84Y7SuRtD5pB6v+a6xXKtDiDlW6DABNWBJx24GpN1WjeZhPvQijJ3wUXVCzu0N
+	QZt88+L7PiwFzLX7pABxw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796668265; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:U6gAK7gHBKYX+PHqUx1Dc4tNynUbaFAc7K05g9eVQpfXJqB
+	po/5LPS8nH3JtbOpet7DJGCvpj92KsYqI67HSP+cYz7wNbCgwY2hRiWUKS68qytD
+	Xkz3MamtPDdkJ1q1n9XszY3OnAVPNg8pKPvTST9fGqcoqFlcdY/3lBdCXtEm7SGI
+	SPwOSrmTxQb0H1W90so9EELfs+0bKFUfhu0FY4p/fnAK23lDVGxAc8d4LtOfvMFA
+	n7odnYmx98h1yVR7BLbD3PRJGB9/GrR6DeqTwnrj7019clDIC1bn1AL+Tl5CBeG/
+	XwfMfipyw74allMszGdqqfj0J6tqC0oSOhtBeZA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:/79zXVR9+9GtQ4DdocGVApJVjT5xMECryqxFba1i9Zs=:CVWeA/beAAubKKpO92yTczGND1UmYgBzT4z9kpqJHwg=;
+X-ME-Sender: <xms:afsWa1z_Imp6BwUqmqpFU5UWArKDLM25qth9plFCgKQP4b_9yVx0lA>
+    <xme:afsWaye5W-kOThBGnkuwkrqdjdQt9tPQVDnTO7Obo9hikQGDddE1L47b4EfBKQX1f
+    KDpZHrrniCrsUdkYcRUm5VHiX7JuYElJkrqrvnHw4s1N3G0kAQH>
+X-ME-Received: <xmr:afsWaz1YEj75zczVs1XbrdtMMdYS5bNcwmh_iNELqDtWKQujSuVMM2ucj6_AlQ>
+X-ME-Proxy-Cause: dmFkZTGFFulGdRE2SyyoALiLw+jhAEqeGhc33KnbROu9p1VPL7VB8NpR/cqGQPKSoVYqYj
+    QZ6hOFOJbiafLWkQGQvS4in3nIID8eedEs5i3sAzMGJws9Gx2mikwPRVnEn30oOEn4q0Np
+    Muy9S7JzZoCRM/sbW6auY4nbgIsacG/nHxaweD20FC0w8/lVSuOoOvOMmkhOYUZAyPAhCF
+    JzrZw1WfUj0uJ8VrPlLnRFZ89RYVSQPI9y0Xtnv/x6ongZapjtLNzOhZOLhzINaxKWdBiq
+    V+7OkS/26PlbPWeUJrZQuLICyHauHq9alBb0R5T0/z7xMEG7wOD5JwHm6EyPO2nbp2uMm8
+    M9uVPUlXcN51q0sHhz+PrHnOQnbJu9qFGKy4YBFgUObqhqRDuCUHq1YhnpGGKltu+NsZer
+    bkcuPirtnRpTV0FpY4C6HsCHKITVtUrkKU5aGe9kBBi24SU80HvqXcZvV8tXJq/XbizNuO
+    Msm7VFa2CeqxtFmN218DjyLLW++bPaQlys6ZAmwZzRqEUzBeYXCjHuyv5ImQuQnnHS3Yk/
+    ws2Sjk0LYj2bRgB0vD7+2bbwadvjZAwPcUwDAvWxVoHPcQ6muQHSWvVQyuO7XzZiRYVq3J
+    sirjtVoWSZBvgrSkOZysqSSaUlkNwAjoaIHl3KmX9x9SDTxv1Ni8GukPBdbg
+X-ME-Proxy: <xmx:afsWaztnGz2bXev4VmfqjQHZreRTDLvVCMwklpH8zSDVcgFhXcoc-w>
+    <xmx:afsWa3_bj16FbrmpFeNRr594mdmHBgyd5vSIcZDCiJESGEk5kr0WoQ>
+    <xmx:afsWa_Q1msMnNeQmb7MGip5kF2fUwRi8tWUbyuw1EDGvU4SWMf1CCw>
+    <xmx:afsWa1DNDPjhkM4w7nCb8D8hZoaHkVRsMsX5bUJBl9jTa8j2ZJLwxA>
+    <xmx:afsWa-HSxlFCP2zJOUp3ijFT_MHWzFWkCtoGmbyIUscgLmYT9fhGUDZQ>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:31:03 -0500 (EST)
+Date: Mon, 7 Dec 2026 11:31:01 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Omar Elghoul <oelghoul@linux.ibm.com>, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, hca@linux.ibm.com,
+ gor@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
+ schnelle@linux.ibm.com, mjrosato@linux.ibm.com, alifm@linux.ibm.com,
+ farman@linux.ibm.com, gbayer@linux.ibm.com, pasic@linux.ibm.com,
+ frankja@linux.ibm.com, imbrenda@linux.ibm.com, alex@shazbot.org
+Subject: Re: [PATCH v13 0/5] vfio-pci/zdev: Improved zPCI Function
+ Measurement Support
+Message-ID: <20261207113101.5fea5af8@shazbot.org>
+In-Reply-To: <46664fb9-aa14-4270-ae01-4433943f178d-agordeev@linux.ibm.com>
+References: <20261111162758.9792-1-oelghoul@linux.ibm.com>
+	<05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
+	<b4b317e3-6e77-4729-8c11-2882e9898afd@linux.ibm.com>
+	<74f1980f-5e0c-4e3c-bfc2-031844cfd6d7-agordeev@linux.ibm.com>
+	<46664fb9-aa14-4270-ae01-4433943f178d-agordeev@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,192 +134,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/9] uprobes: Don't stall fork() when mmap_lock
- is busy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, oleg@redhat.com, peterz@infradead.org,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, ljs@kernel.org, surenb@google.com, david@kernel.org,
- vbabka@kernel.org, jannh@google.com, hughd@google.com, kees@kernel.org,
- mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Martin Kelly <martin.kelly@crowdstrike.com>,
- Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-References: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
-Content-Language: en-US
-From: JP Kobryn <jp.kobryn@linux.dev>
-In-Reply-To: <20261022015712.1297331-1-alexei.starovoitov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Hi Alexei,
-On 10/21/26 6:57 PM, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
+On Mon, 7 Dec 2026 09:53:55 +0100
+Alexander Gordeev <agordeev@linux.ibm.com> wrote:
+
+> On Fri, Dec 04, 2026 at 04:22:46PM +0100, Alexander Gordeev wrote:
+> > On Fri, Dec 04, 2026 at 09:54:34AM -0500, Omar Elghoul wrote:  
+> > > Polite ping, seems like this fell off the radar :) Thanks!  
+> > 
+> > The series is on the branch below and in -next starting from
+> > next-20261119.  
 > 
-> uprobe_register() and uprobe_unregister() stall every fork() in the system
-> when some process keeps its mmap_lock busy:
-> - register_for_each_vma() sleeps on that mmap_lock with dup_mmap_sem held
->   for writing.
-> - fork() of that process sleeps on that mmap_lock with dup_mmap_sem held
->   for reading. The next register_for_each_vma() waits for it, and other
->   forks wait for the writer. The process doesn't have to map the file.
+> Hi Alex,
 > 
-> We found it the hard way by using uprobes in production. uprobes were
-> attached to libraries and binaries that many processes map, on a large
-> number of hosts. On some of them every fork() was stuck for minutes while
-> uprobe was being registered.
-> 
-> Patch 5 fixes the first one. Patch 6 fixes the second one. Patch 1 is
-> a helper for them and patch 9 is the selftest.
-> 
-> The rest fix old bugs that patches 5 and 6 make easier to hit:
-> - Patch 2: exit_mmap() runs under dup_mmap_sem.
-> - Patches 3, 4: x86. The removal of optimized uprobe that failed half-way
->   is never finished, and SIGKILL triggers WARN_ON_ONCE().
-> - Patch 7: the child loses the breakpoint of an inherited perf event.
-> - Patch 8: the tracer that is killed leaves its breakpoints behind.
-> 
-> A process loops over mmap(4G, MAP_POPULATE) and munmap(). Another process
-> calls fork() in a loop. The longest fork() while uprobes are being attached
-> and the time to attach, in msec. 32 cpu VM, HZ=1000, no debug options,
-> median of 15-45 runs:
-> 
->                                        fork()          attach
->                                     before  after   before  after
-> the busy process maps the file
->   uprobe_multi, 1 uprobe               201   0.25      217    232
->   uprobe_multi, 4 uprobes              422   0.34     1483   1558
->   perf_event, 4 uprobes                421   0.47     3150   3322
-> it forks and doesn't map the file
->   uprobe_multi, 1 uprobe               198   0.07      212    9.6
->   uprobe_multi, 4 uprobes              203   0.08      213   13.4
->   perf_event, 4 uprobes                419   0.08      630   12.3
-> nobody keeps mmap_lock busy
->   uprobe_multi, 1000 processes        1.93   1.83     4.24   4.49
->   uprobe_multi, 5000 processes        8.88   8.60     8.33   9.23
-> 
-> I don't care which tree it goes through. It targets bpf-next only because
-> BPF CI will run the patches, including the new selftest.
-> 
-> Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-> 
-> Alexei Starovoitov (9):
->   mm: Bring back mmap_write_trylock()
->   uprobes: Don't run exit_mmap() under dup_mmap_sem
->   uprobes/x86: Finish an unoptimization which failed half-way
->   uprobes/x86: Don't WARN if an optimized probe can't be written
->   uprobes: Don't sleep on mmap_lock under dup_mmap_sem
->   uprobes: Don't sleep on mmap_lock with dup_mmap_sem held in dup_mmap()
->   fork: Let the new task point to its mm before uprobes can find it
->   uprobes: Don't leak the breakpoints if the unregistering task is
->     killed
->   selftests/bpf: Test uprobes and fork() with busy mmap_lock
-> 
->  arch/x86/kernel/uprobes.c                     |  23 +-
->  include/linux/mmap_lock.h                     |  12 +
->  include/linux/uprobes.h                       |   5 +
->  kernel/events/uprobes.c                       | 260 ++++++++--
->  kernel/fork.c                                 |  13 +-
->  mm/internal.h                                 |   3 +-
->  mm/mmap.c                                     |  33 +-
->  mm/nommu.c                                    |   3 +-
->  .../selftests/bpf/prog_tests/uprobe_busy_mm.c | 447 ++++++++++++++++++
->  .../selftests/bpf/progs/uprobe_busy_mm.c      |  22 +
->  10 files changed, 766 insertions(+), 55 deletions(-)
->  create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
->  create mode 100644 tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
-> 
+> Are we on track for getting this series upstream via s390 tree?
 
-Are there any plans or would any help be needed to move this series along?
-I wanted to share that I tested this series as of e34ea5098071 on
-bpf-next/for-next.
+Yes, you're clear to merge it.  No conflicts currently in my branch and
+I have your project branch should anything arise.  Thanks,
 
-Baseline results (with the single selftest patch 9 applied):
-uprobe_busy_mm/fork_multi:OK
-uprobe_busy_mm/fork_perf:OK
-test_fork_not_blocked:FAIL:fork_not_blocked unexpected
-fork_not_blocked: got FALSE
-test_attach_not_blocked:FAIL:attach_not_blocked unexpected
-attach_not_blocked: got FALSE
-
-These waiting stacks were observed while the tests were running:
-
-1. fork waiting on dup_mmap_sem for reading
-schedule+0xb2/0x100
-percpu_rwsem_wait+0x113/0x180
-__percpu_down_read+0x70/0x90
-uprobe_start_dup_mmap+0xb4/0xc0
-copy_mm+0x97/0x2a0
-copy_process+0xc9e/0x14e0
-kernel_clone+0xa3/0x310
-__x64_sys_clone+0xb8/0xd0
-
-2. uprobe attach waiting on readers to drain on dup_mmap_sem
-schedule+0xb2/0x100
-percpu_down_write+0xf6/0x140
-register_for_each_vma+0x2f/0x470
-uprobe_register+0x32f/0x450
-bpf_uprobe_multi_link_attach+0x4e6/0x5b0
-link_create+0x453/0x4a0
-__sys_bpf+0x5b4/0x600
-__x64_sys_bpf+0x24/0x80
-
-3. uprobe detach waiting on readers to drain on dup_mmap_sem
-__schedule+0x8d0/0xf80
-schedule+0xb2/0x100
-percpu_down_write+0xf6/0x140
-register_for_each_vma+0x2f/0x470
-uprobe_unregister_nosync+0x5d/0x150
-bpf_uprobe_multi_link_release+0x28/0x90
-bpf_link_free+0x4e/0xe0
-bpf_link_release+0x14/0x20
-__fput+0x112/0x290
-__x64_sys_close+0x39/0x70
-do_syscall_64+0x122/0x400
-entry_SYSCALL_64_after_hwframe+0x4b/0x53
-
-patched results(full series applied. *see note below on rebase conflict):
-uprobe_busy_mm/fork_multi:OK
-uprobe_busy_mm/fork_perf:OK
-uprobe_busy_mm/fork_not_blocked:OK
-uprobe_busy_mm/attach_not_blocked:OK
-uprobe_busy_mm:OK
-
-There's now a rebase conflict. Some code in patch 6 had to be adjusted.
-Between the time the series was submitted and now, a patch (ef694e2d2101)
-landed that fixed a race between memcpy() (in dup_mm()) and a concurrent
-brk(). Basically the source oldmm could mutate so the fix was acquiring
-the mmap_lock before that memcpy(), moving the lock acquisition from
-dup_mmap() to dup_mm(). The notable effect is the acquire/release
-symmetry that existed in do_mmap() is now spread across dup_mm() and
-dup_mmap().
-
-At the time of original submission:
-dup_mm()
-	memcpy(mm, oldmm, sizeof(*mm)); <- oldmm vulnerable
-	dup_mmap(mm, oldmm);
-
-dup_mmap(mm, oldmm)
-	uprobe_start_dup_mmap(); <- acquire dup_mmap_sem (read)
-	mmap_write_lock_killable(oldmm); <- acquire mmap_lock (write)
-	/* copy vma's */
-	mmap_write_unlock(oldmm); <- release mmap_lock
-	uprobe_end_dup_mmap(); <- rlease dup_mmap_sem
-
-After rebase and fix-up:
-dup_mm()
-	uprobe_start_dup_mmap(); <- acquire dup_mmap_sem (read)
-	mmap_write_lock_killable(oldmm); <- acquire mmap_lock (write)
-	memcpy(mm, oldmm, sizeof(*mm)); <- oldmm no longer vulnerable
-	dup_mmap(mm, oldmm);
-
-dup_mmap(mm, oldmm)
-	mmap_assert_write_locked(oldmm)
-	/* copy vma's */
-	mmap_write_unlock(oldmm); <- release mmap_lock
-	uprobe_end_dup_mmap(); <- rlease dup_mmap_sem
-
-Tested-by: JP Kobryn (CrowdStrike) <jp.kobryn@crowdstrike.com>
+Alex
