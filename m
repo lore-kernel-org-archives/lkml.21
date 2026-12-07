@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660573;
-	b=1RD8GdrhfwbS95jcqU81bK9cT0hm8/Rz/rFgiwcpDHIhjYLL6hKCNqo3R6XqjIFT59gH
-	 HtFMNr1ZRlHQ1AVPQu8ymGpYf3+MDxVj6IMIUXprH8tsKfQn33rHRDPbC8xIklrAVJlPY
-	 s4ypQ8kPZzEJMPVtw8FYGbgQsiakn3iT5jW6zez+zgIkoiUg3aGBznq3v2iUICTbFRGuJ
-	 8StRwkxzL25CXsBmvJ2mKHT8MqLmNiR421JBrffyKQQzu9CyKVz4dNhGUareVOYn/GKg0
-	 eb+hr8YAJpzXsu1A+91a03Ubxf3m0ezYkjJk3HRhqgRfnyDo0UoW8mjd2JbBYxqmXXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660573;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=;
-	b=s34WVXD7qjRioE1oSRInQouWaHvRd7GRXu8PUzpvHJ49tNCly5ux/wig6+pt6mw47mOP
-	 jVV8ziifGHS6PAnccFkI/r69etvqvV8GWgUaeyKsYC9YFuN6GkElZtWvegN6/5G1lcteg
-	 cHHLkXL3RF4BbzFqDpK/7z33LS9BmZ3ReBMsAFvdyM48z6aD6oBdQGgcuGHHU2D0I7U7e
-	 scZknw7BzGMe6V1sjJPN6kAvpRPRWsOdYdkgkBCICv4REp+tJsKKSKjjPqIpZCz6eYabD
-	 Xkl6h7O1wjTny6cS2iXEjKKpU4dyKRFWQ7wy+GmNtMCpLBEoT0Ua2jxqzRLWUbBf50Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
-Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796660584;
+	b=kbpRTXVnouWkFar7lhgR92A5Xr2AVQ3Dj/Pd53OPPspD7mRvJaNML8xxcA2qz/UcMpbN
+	 sYsaCpj+60hBElhmC1m5uxC2ISz+SqNbWU35y2PKbHOtPZehMUDJxlaLX6uMNpQ9sz97F
+	 iDrtRBDObN4omFyKNoFLpewJiEgeimshLjdHxLW6FTWDC0K26N0iewUmAnzN+offGEEZi
+	 LC68fZp34ui9q3hhyvM/ZOxcvTcF5rcI67AAkb4D3D3YFOjHQWIv9311+T15U+athUQA/
+	 ox8EyJTcaZz58yMj4U+nmqyaQQnexSU3FgBmZoVHIYnWU47FGkzmQ04IZJuQ7YtwXtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660584;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NxvAX6wj9hTguvI59Wq1VDBt0Rhor+BT5rvT1cglaKA=;
+	b=aBIBOK8nTL14NQRqpinavNTVVS/xXa8hEircBBR2N6ZRmyCGmJFvlUTVuBVzo5XyMpEO
+	 4X3B3Y0E+NNd85yrj1A/GI2Y3epdsYsj1CCbso2OQm7N6j4wqBuauqgNLieKVUWFwmwGy
+	 vX7yh6BpfraU6sQ+qdAKio76gpqJ5H428yY0Lk3kdtzIb8HMp+Gltr8o5JU13sl1cFtPJ
+	 JJ/8R7g+H+a/L+0ddw0iZI18HKNZvTKAcVePtdhrbbHuZEly7wF8qh+2frAGQmUi925nU
+	 8VDb+4FLdUEHhLGHXTO2+/SGMm9Ime86JF2b9xFLgGb52bU6EdWJrlq5crfwADKfbLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mxglEOX0;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C94606A321;
-	Mon,  7 Dec 2026 16:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C94606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CE7606A31D;
+	Mon,  7 Dec 2026 16:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CE7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qUTgiZTy
-ARC-Seal: i=1; a=rsa-sha256; t=1796660545; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=I8B2PzVJKhunpWSwq77ECPhRz4+61SqQ2bEP9ePyq3jhYJG8z6/tP8xvt2T93jxylLIoLdJGyinClGgrUyhdl3UQ3Wj2rrUWnB/j+OcKx/v/v4ZP72tMzsVBGb0uOzADgwtxWD7i0aDaRFmQzciBLeqUsFv3KFkrsQQ1Qqb8/vQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796660545; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; 
-	b=fy0KzIZR0HoGAJrUv9KdGGaeqWuYK/ESdMIWUdKKoBlM1bIC3xnp9xycsQnOAwJfuT86FFT9FeLj08MfuUMFNCnnlUgN/SLYkPyzMcas4dVHTp2WtHhvsVAW2WNPnKQcYAYPb9trqbyO/O8Ex7pNixEc3d4cEnkTYJGJ0W7gCSs=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=qUTgiZTytbp7aVZ13KyEIpK6k1q26nDLbTFz7KSoR5AORyeSteBl+wHuPP8yG13wlK1XUNGFWuK4nsxedPDm+asJU21MwLScP4WXycUJwhO/ND2wS24vG/3X9SRStFkXsgABe+YtTv5RCwzdtdtlxO4Sj7kDjaCMaUx2LYYz8yP2/Cc1lR1RSuWjGD68AyjOkgP4t8Qo1HNx53BRuATjPYhIFalWFIZt1Zf8XmcEis1faFcGppSVLjL0oTUoaPGEWEJ+yN6PWeO3mpTkvlI2yS8YrcLlZ8dudb1X1UoSP2TS9eedhoAWQt1UQ2IQwyeGhtOnII/CPRYlkIOyca7dFw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=fU3IM7EmvN7wWFrfeM79Wrwg1Kq6HNb5RZ0uE4tX92E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796660541782777.4995640820546;
-	Mon, 7 Dec 2026 08:22:21 -0800 (PST)
-Message-ID: <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
- while sysfs is disabled
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>, Lee Jones
- <lee@kernel.org>,  Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede
- <hansg@kernel.org>,  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires
- <bentiss@kernel.org>, Corentin Chary	 <corentin.chary@gmail.com>, "Luke D.
- Jones" <luke@ljones.dev>, Denis Benato	 <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>,  James Ye <jye836@gmail.com>, Armin Wolf
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:21:35 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mxglEOX0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796660584; x=1828196584;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NxvAX6wj9hTguvI59Wq1VDBt0Rhor+BT5rvT1cglaKA=;
+  b=mxglEOX0s/E3AFSPhLUtNUe1LAkP4eMe/6JJrN2bJp1JUlKCz+Ujlxs1
+   nIe7Gospz9wptlc8I819nj53tLDXsNkvFjT8WIO1u/wv++ZA/wL3JPbMI
+   FUtNzQ5amAl6/L0WkuLm0Mm7so/pfuYkP5fUGUPKJG1+6IUrK3ocsD5Wa
+   MIvK3AwUW42Uhop/REFwd4R456Emi10rxNjzDSJ6vODA+d0vydxCv+A2N
+   8y7aH6mMUVGbYgNh8zPQV+pQd1X1zfHRK78e60WnMwPeJSkIUKox6n0lQ
+   KrMopv+8mN2LMtodHix83vDworzXYbq9XEwhJJ9TZ+7vI4ikpsPSBID+J
+   Q==;
+X-CSE-ConnectionGUID: ffythcPJSyG5VN1mXz9bXg==
+X-CSE-MsgGUID: DoOuGwagR2moOrRUju4mjA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5581639"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5581639"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:17:09 -0800
+X-CSE-ConnectionGUID: olpVto+kQ16J+uKIE6wrZA==
+X-CSE-MsgGUID: 5iv2druCR06o/l5bQBTooQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14872551"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:17:06 -0800
+Date: Mon, 7 Dec 2026 18:17:03 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: robertijtsma@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v6 0/2] iio: light: add support for ams OSRAM TCS3430
+Message-ID: <axbb_1ebGbsQ1sYE@ashevche-desk.local>
+References: <20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,57 +86,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Adrian,
-
-On Mon, 2026-12-07 at 15:04 +0100, Adrian Ambrozewicz wrote:
-> multi_intensity_store() takes led_access but, unlike the brightness and
-> trigger stores, never checks led_sysfs_is_disabled(). It ends in
-> led_set_brightness(), which queues set_brightness_work for an LED with
-> brightness_set_blocking(), so a write that races led_classdev_unregister(=
-)
-> can still leave the work queued against an LED its driver is about to
-> free. It also ignores led_sysfs_disable().
->=20
-> Refuse the write with -EBUSY, as the other LED class stores do. The
-> unregistration case depends on patch 1 of this series.
->=20
-> Fixes: 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class defi=
-nition")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+On Mon, Dec 07, 2026 at 02:18:07PM +0100, Robert Ijtsma via B4 Relay wrote:
+> Add Devicetree binding documentation and an IIO driver for the ams OSRAM
+> TCS3430 ambient light and CIE 1931 XYZ tristimulus color sensor.
+> 
+> Tested on Microsoft Surface Pro X SQ2 (SC8180X), where the sensor is
+> connected on I2C at 0x39 and used for ambient light sensing.
+> 
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 > ---
->  drivers/leds/led-class-multicolor.c | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class=
--multicolor.c
-> index 59d46f8a90d..06def87e0fb 100644
-> --- a/drivers/leds/led-class-multicolor.c
-> +++ b/drivers/leds/led-class-multicolor.c
-> @@ -80,6 +80,11 @@ static ssize_t multi_intensity_store(struct device *de=
-v,
-> =20
->  =09mutex_lock(&led_cdev->led_access);
-> =20
-> +=09if (led_sysfs_is_disabled(led_cdev)) {
-> +=09=09ret =3D -EBUSY;
-> +=09=09goto err_out;
-> +=09}
-> +
+> Changes in v6:
+> - Replace struct tcs3430_scale_spec with a direct 2D int array and
+>   declare loop index 'i' locally in tcs3430_probe() (Andy Shevchenko).
+> - Document and clarify the minimum-gain clamping fallback when
+>   !gain_in_range in tcs3430_set_itime() (Andy Shevchenko).
 
-Thanks for working on this. I am actually planing to submit a series to
-align the behavior between multi_intensity and brightness. Since it will
-anyway conflict with yours, could you kindly integrate my patches into
-your series?
+No, sorry, you are not supposed to issue a new version while the previous round
+is under discussion. So, NAK from the process point of view to this one.
 
-I will reply with my series soon.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Thanks,
-Rong
 
->  =09for (i =3D 0; i < mcled_cdev->num_colors; i++) {
->  =09=09ret =3D sscanf(buf + offset, "%u%n",
->  =09=09=09     &intensity_value[i], &nrchars);
