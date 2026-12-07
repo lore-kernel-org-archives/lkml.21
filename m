@@ -1,113 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636058;
-	b=kCnwO5PFbvAjzVYNrL0UtyM7O1m9PdOShXghmd6Vo4iVfn3Dpx2rBuCbbm78p/xhKzRj
-	 pOXK8OyaawK85sVuQ+I1EGBZuAnL7G609YWcfKwUJIH6gDdp/kPxp1DR9Y716P+B2pINT
-	 yEETbqRjb32SsWs8pPrCZKtzT7WTMzRBEmq6651dJNrEdJoZW9rH27aPWVGxDBLsWYFyk
-	 LWAcYF6hs/WAoUZ8B3aXhtLSN+CGqNPM2vZEux6hP1RruXb4HQRefnHKS9MXiHrtdRA8L
-	 lNEPURdpTpN73+u30B9kfRXiSvYzOZWbsJfDgGAejI1axtcCb28SR2B+f/DEejF0XOA==
+	t=1796636059;
+	b=vcG2XpDF+FgoMPdmpyyLHHeuuIwJdXzGvFuTdeYPIK6nWfzfb2jgNt+rp4YtlxStu8w6
+	 bB+Wo+kjff/yvMYEHN+kwr/1S6eCJ0ITqHq+z4P0/QdaMKN25pv7zxCh1TgJ7fdgzpcIz
+	 Cwju6xwTOZJVDHxlTxuv/TmkCfYbcBh8wDLb1TIv2V2qqARSTClin/PhosuUZxOtyS44J
+	 t0/DpObBtGzhlWRj3TLp7k4tryuY/yMGGnHzG7WJAY7HYJfC4TUDc2uriovl55jrAQ1zb
+	 S7VhEiuz7pXeX4vDjF6+c+GMZlEw3+DDlvqVkeSr9Ts19WN8gZiOGtsDrBIqbeTclxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636058;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=;
-	b=04tgcT7EUAq//7ZeW2W8+r5SBcyUuHINZGIr51pO8N5hJohjymmfYf2TZpV1Jra1vxR4
-	 h9KcbEW++d7FsljR16C7lpHIeUd9fxjJVGyzII59QDzMYPwfhb4Q5c6l1FIZRF7r5KDAV
-	 dYTWrx2lxnYn0G47boafKVUk6UUPkEBq6mre+wbhXVVQTTUOaDpCTvmubgMwQpIZa6Wpk
-	 gChGlQnwaeXznZHGb6cGYLV2FBoiZXZUAAOoiOtTH2pokSNZppIEKeF4bj/07MNfzezzI
-	 n79dkjK6rLqvqfSv8qAmXuM3Sdr11gNysew2/7OJUP29pal457nrqFwGIxUA4OthkDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636059;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EL7hWHVkT/bV+LgljyzYP1z8KjwG1B/KCv1nxNDWHws=;
+	b=Osx8kcG06pq77+yLnA8i9O8lO5sar7EyvSnMSeU8MLQCdWL6OyncIia/47tip39Ga5rn
+	 vnJqTaaI9cSXcGOOplJX1NTuLmYp2nYI5eiBdxxumt747pBjH40oJMlqu4ldmn9xy155R
+	 KOmbNiIiRIHjdNtGJnC69aE1j0BSqrEy9fGQ/lK19O8RELONKU7lf7u66QQVCR9Q8obW7
+	 wDg5hJUiQWpuwGI7ldMEB4m0qe//XsKcJ7QNQUL+KQDLsQTZP5DlccFyokLO5VxA/JHPL
+	 Wvs/P/MWgXZvM1xChTkwdaDApv6RrfGyGwXU6/FKonS+cX4ESGnWJGzglXiZl+Hl1RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pARyfpdz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kfdmfI67;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YcBO978Y;
+	arc=none smtp.remote-ip=91.218.175.28
+Received: from mta0.migadu.com (out-28.mta0.migadu.com [91.218.175.28])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F54260A5BDF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735B260A5BE0
 	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F54260A5BDF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 735B260A5BE0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pARyfpdz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kfdmfI67
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76juQt2321786
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 09:34:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=; b=pARyfpdzqmTpI6wm
-	7fFoVyV95C4HXyj5kMJ/H7KMi8b7eK712EGuwauxB2DStZvcpJK4JSMDFFUkSPrh
-	w+BgE5zNG5sjkdFwfoo+vNi1WinONUA2RLizU9uxp7COrzLgEyANLz55zzDfcZDO
-	heFZB/vvv2B2UonMGql6tQivNUKe239ZX/CkrWR/fVfSHxwkylSDHlq+8NJwF6h8
-	TqBWjKikeTV4yK1bbU9DMbSPyySJ88okRaJbs3F+3kBIh240CWpvgFtX2BXTh60l
-	h0VmbnLK9JB7R+e0iuRc85hEW7a92EcsHq/13BniOuEdfXT/DFjG6XdKf4/YV6z2
-	bhQ7mw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs6sax-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:34:17 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f26dd2165so830967685a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:34:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796636057; x=1797240857; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=;
-        b=kfdmfI679fc+RkeEhOFSTknSRAGtInz60PybRraA5Slz/nS8zAq+Pm+ELgEwab5CWL
-         GTFmts4X+9bzgQoMQD1tx/696i2tU8f6ubbl3jE2RTWM6Sk6mUFdm2aYdMpsSiFk1UrY
-         SSBG2fv6/2rMAPVSQl9YqwhZFvytvu2iCQLsxw3Op65PS51Ub6eNiMSobahTSrxO8MmI
-         Cf6IcYLcsAAHm+0PCz+cWWN9PCZhuhsPmTVrBsEEknto628wTnsGii1Ma/zAYC1BFpGv
-         awheFvSEKzTEqzv317ku/srfMejP3/1Hr63eQI2XPjsMyYJC98Yam8a22lcpkmQmA3U1
-         Hn6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796636057; x=1797240857;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=;
-        b=jBFvzScj7Yq0skQP8eAGmb2IJbmNoUoD+cUng5whFALvvJwJXhHV7oPV8x/Pejy+CK
-         GxCPs8fu3DAX/PN1Xu1iTjDAwtV1TcvtjSqtiTG3hB2PlfmN2NMdSotf2M5Co7t0a0Sw
-         pWfAEAA0WEwayCs8S2BCrfgTyQVN8b/QiZoILCRyhC94a7iGl5r5/t7v6FIUr63Oi53G
-         pr3ydvsot/tD7kVMP/ZfU5HrbWE24/ApXHfhcxJ/Do3PohNGyJ58G4Glsk49ycl6FbO/
-         o8rNFPm2QKvf/2bN4blpCXHsnMbpz3ZuvJNnqetwoLK5bHygK7Xiyj+frSTZJv7+89Rl
-         2Cwg==
-X-Forwarded-Encrypted: i=1; AL+hErG6KAr4wWTHOmQWroGWLpLaP8qStZkd4G4eKno8TaYsUUi5PP1DlBCiMw01asy8/8/X4zXZorgFw96ltds=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ay1D08+zUME13z4QclPlfBdYDP0wH3+QOuUELxhuGvV8qmG3q
-	JjaUvbuEAUUWTRWWvR/eTc8jF+XD8BlrOaJLrM9Isdz5nMkfROUAeNGrshpMufgtnz8H7QHMDPA
-	ACEn25xC1pxQMDCoM92Pwpi1AII3ZoY5/zSN2UJ2qYNxtvhBLzZwhq+j+/Zrc+s+nP64=
-X-Gm-Gg: AZFdTZeCJ3YOuhOeZ38iOz4C+bR+6Cf9wi/z4JolWe+9i3i34hnKlaU4PwkZFn0OFOO
-	MPRS/1x38bIawo8kiRTZ0SviKfi/DHDFENFVb7Td9po2KRBbj9UIG2DrI4UKvzA4m63uhWLMx6W
-	jnnBeWe1LwkmG4ubyEUvq2avnj/aw8Gsh6FqtumREUNB/yVfT8PUpiLXyd+RWHq19nAoaFzBu+a
-	ppSs1nl7pq/vmRDPADBTGD0G6vqK+qkhs8Gxg2zT36W4MVKGVJeAr/EQQlR6gnEHvXjy/5+401E
-	gbspqX1EJUySvedwaGsYSVV9EgUKQi3R8RKNhBPwKxkHXVgQ3mcPESSj3JrHWMXnLZOPYpXtVBh
-	3JuBxpA6qDHjsAsL/fEWVXimEISjcjaXQCf4GNR1TcPYQg7UZLPfoEpkza4/3rXp+T1JrUc/u2Z
-	To/akgfpmIbyVIMHVDAEyOODceWGeaLmsT0WSMVyF32e7JmslKwqek3GRM/NcXMAU=
-X-Received: by 2002:a05:620a:2945:b0:947:1d0a:c8b5 with SMTP id af79cd13be357-94a82dfabc0mr1451249885a.54.1796636056637;
-        Mon, 07 Dec 2026 01:34:16 -0800 (PST)
-X-Received: by 2002:a05:620a:2945:b0:947:1d0a:c8b5 with SMTP id af79cd13be357-94a82dfabc0mr1451247285a.54.1796636056265;
-        Mon, 07 Dec 2026 01:34:16 -0800 (PST)
-Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17b54f3sm114325975e9.2.2026.12.07.01.34.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:34:15 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 10:34:05 +0100
-Subject: [PATCH v15 1/2] crypto: qce - keep the device resumed until the
- request completes
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YcBO978Y
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GaGolV2ZKH70IqLUKxVZzKIbuhUQVPFrSKCHJm/hZaQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796636056; v=1; x=1797240856;
+ b=YcBO978YH/8jikjmwV+/ildTDBXWw15Z8JH+trHwTjX3PcfTc7BIZ41bT6yDCtmV8dA5qLl6
+ 9NmP/4Wr0k42zpU+DZqJwGB0aT7F80tGxSXAQnD9XwX0pB69f9HpmL+dH0ASTiedG5IB/qffDGW
+ WUbnAbqVV7G+L+drxcLnTUTA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 061be29980fd4bc0;
+	Mon, 07 Dec 2026 09:34:15 +0000
+X-Mizu-Trace-ID: 061be29980fd4bc0
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 11:34:10 +0200
+From: Matti Vaittinen <matti.vaittinen@linux.dev>
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Kim Seer Paller <kimseer.paller@analog.com>,
+	Ariana Lazar <ariana.lazar@microchip.com>,
+	Rodrigo Alencar <rodrigo.alencar@analog.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Janani Sunil <janani.sunil@analog.com>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 4/4] iio: dac: bd79703: Support ROHM BD7971x DACs
+Message-ID: <02a34b309cc7a7276d5abe3793e329e030f31f32.1796635514.git.mazziesaccount@gmail.com>
+Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,141 +80,306 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-qce-fix-self-tests-v15-1-3724c40c8844@oss.qualcomm.com>
-References: <20261207-qce-fix-self-tests-v15-0-3724c40c8844@oss.qualcomm.com>
-In-Reply-To: <20261207-qce-fix-self-tests-v15-0-3724c40c8844@oss.qualcomm.com>
-To: Thara Gopinath <thara.gopinath@gmail.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        Stanimir Varbanov <svarbanov@mm-sol.com>,
-        Eneas U de Queiroz <cotequeiroz@gmail.com>,
-        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Eric Biggers <ebiggers@kernel.org>,
-        Demi Marie Obenour <demiobenour@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Russell King <linux@armlinux.org.uk>, Abel Vesa <abelvesa@kernel.org>,
-        Udit Tiwari <udit.tiwari@oss.qualcomm.com>
-Cc: linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, brgl@kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        stable@vger.kernel.org, Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2329;
- i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=30DV3TatmaJGzEBckzy+MzOTswpOTB/KBoBu5D3va4g=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrFn2Sey0hzYgqtVZTBcNcNMbpkOvryOlCQn8k0
- 0PZ0l77PbaJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxZ9kgAKCRAFnS7L/zaE
- wyEVD/4n7FPBhVmp44B1VmS9Fo9ax2w88JN1Iprfu092cnHGXK3BOhqh1PcPkgarvJRsKP7D00t
- Q3GaXyn5A0AcrWXTF+3Z4FXsSi5zhMJZGaLkUDLhD33D/amzJhxpyova62naNDK514Bw72y9hKF
- W43XXzlWlA2uSpBraxve5GXwVg5aTmImPSp+r0gyvxRoGXPe4PDj5sGzTsLHTltNBrcswVbhTRC
- C1tnBMaK3p3+/MIL2uCA/Nyd3il+wYaoIoeB51eucNf0ARUBG/8BFR+E0EW5ZmItmyiVK8D4AXA
- 5BeIoVrcgEzLfNlAUrMe+ixTQJVMcGZgcL0yYnX8hdde3w+llhFHf2dDUGcP8u28zhaS0McXBig
- mI04mLy7Ms5NIhCxedZib60KPIn/wKFxdL7vmaQgCv76Bc+6p0aogQhaJ4JV3tWli7OH74HtpMQ
- 5WtNi+pwqMJomXg8j2VBw3N9wqfr0LygAj+NWJGu9YgFwyqUwL1yssIt6MVkHJxALZyszPRpKoK
- l3tnqKBIwNf8zeWbj+Fw9YzuIhnplLetPr5WS0CVGwXoC25wogVhRe294Ox8S26QbfUOQGwW+wk
- I0oR/Ew8RzKxzf647uOiCmjFokSHMLrw7rURXGMrqwXDejlDepJQQKmGSCrmfhuN5ZQLj+MIBC4
- jFv5y+54aCDLpMw==
-X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
- fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX8CbsQ/k2qkrB
- Y3pU5/L0etfShWJoQFQYk/fPo8vxoJIOBQIboTuB/dIEPij1/dzc839aQg4mrQ7rzEfTQo4U54G
- KavDw0Pgfe3l+AsZciL0MxlX0K+D3jTCoO/WuB+AV8hFmbO6keSkrOL258h6FgOjFLVHnXPInRS
- J2LRKnWfyGzsrY4IatSXg/SfBLscWXMffBpTgowQxhomnY85CulI1Qace+KgmgHLpJ18qtUcVhh
- kG4nDx0K6mNu5Qd0Yr2RmagWTMZk+gFsKdaKC+k6uq20obTfwCli2G0ODTNNodHNfhEU5Wwez8s
- l4iQN+rMerBjHAycoDYMD/7LMXGLZ6xaGrsSC5iOrvI72EGK36f4sMh2Qg/ryUfNvmMqWUnWIKY
- Kmi2r9jk+afCIisPV2+Hm46fiX3c43xvDUD2MuvoINuaGeldvhFihTp3TkhD2d8fxbNRwG05ElJ
- gT48MnSu78AEW4pC1qA==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b167d99 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=TP9iFuVVejLwt_J5TtEA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfXzBMLOSOv48Ha
- j+Z/7gHg0l4CGYCEbPQ8c3/n0203e8SK02Xp6+HzsVO9ohVUSnM5tbPEaaLA4b8MfwXTsOFhwzh
- 7n499OcoUOn0cicv0czkJ80YUA6JNJU=
-X-Proofpoint-ORIG-GUID: GVwTjQ7znPlxYXxsyFust3T6f_3NK9hg
-X-Proofpoint-GUID: GVwTjQ7znPlxYXxsyFust3T6f_3NK9hg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070027
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3nx4zXhlaksqtoCL"
+Content-Disposition: inline
+In-Reply-To: <cover.1796635514.git.mazziesaccount@gmail.com>
 
-qce_handle_queue() only holds a runtime PM reference until it returns but
-the request completes later from the DMA callback. Autosuspend can then
-turn off the clocks and drop the interconnect vote while the transfer is
-still in flight.
+--3nx4zXhlaksqtoCL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Take the reference before dispatching the request and release it in
-qce_async_request_done() or on dispatch failure.
+=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
 
-Cc: stable@vger.kernel.org
-Fixes: 6f5569203bb6 ("crypto: qce - Add runtime PM and interconnect bandwidth scaling support")
-Tested-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Tested-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+The BD7971x are logically similar to BD7970x. Main difference is the
+amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+BD7971x use 10-bit DAC word.
+
+The SPI data format differs. The BD7971x requires two least significant
+bits to be zeroes, and carries the DAC word in following 10 bits. The
+channel number is in highest 4 bits.
+
+Add support for the BD7971x family of DACs.
+
+Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+
 ---
- drivers/crypto/qce/core.c | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+Revision history:
+ v1 =3D> v2: (As suggested by Andy and Jonathan)
+ - Fix the subject line (add missing iio: dac: -prefixes)
+ - Improve comments
+---
+ drivers/iio/dac/Kconfig        |  12 +++-
+ drivers/iio/dac/rohm-bd79703.c | 103 +++++++++++++++++++++++++++++++--
+ 2 files changed, 106 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
-index ddb4df3d227f801e566422491b488c5fcb777717..204e330f530946988b831201c2165b8420f73ee1 100644
---- a/drivers/crypto/qce/core.c
-+++ b/drivers/crypto/qce/core.c
-@@ -92,12 +92,7 @@ static int qce_handle_queue(struct qce_device *qce,
- 			    struct crypto_async_request *req)
- {
- 	struct crypto_async_request *async_req, *backlog;
--	int ret, err;
--
--	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(qce->dev, pm);
--	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
--	if (ret)
--		return ret;
-+	int ret = 0, err;
- 
- 	scoped_guard(mutex, &qce->lock) {
- 		if (req)
-@@ -121,8 +116,21 @@ static int qce_handle_queue(struct qce_device *qce,
- 			crypto_request_complete(backlog, -EINPROGRESS);
- 	}
- 
-+	/*
-+	 * The request completes asynchronously in qce_async_request_done().
-+	 * Keep the device resumed until then, or autosuspend could gate the
-+	 * engine clocks while the DMA is still in flight.
-+	 */
-+	err = pm_runtime_resume_and_get(qce->dev);
-+	if (err) {
-+		qce->result = err;
-+		schedule_work(&qce->done_work);
-+		return ret;
-+	}
+diff --git a/drivers/iio/dac/Kconfig b/drivers/iio/dac/Kconfig
+index e373885e7c7a..a31208b62abf 100644
+--- a/drivers/iio/dac/Kconfig
++++ b/drivers/iio/dac/Kconfig
+@@ -429,12 +429,18 @@ config AD8801
+ 	  ad8801.
+=20
+ config BD79703
+-	tristate "ROHM Semiconductor BD79703 DAC driver"
++	tristate "ROHM Semiconductor BD797xx DAC driver"
+ 	depends on SPI
+ 	select REGMAP_SPI
+ 	help
+-	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
+-	  to Analog Converter (DAC).
++	  Say yes here to build support for a few ROHM Semiconductor Digital to
++	  Analog Converters (DAC).
 +
- 	err = qce_handle_request(async_req);
- 	if (err) {
-+		pm_runtime_put_autosuspend(qce->dev);
- 		qce->result = err;
- 		schedule_work(&qce->done_work);
- 	}
-@@ -155,6 +163,7 @@ static int qce_async_request_enqueue(struct qce_device *qce,
- 
- static void qce_async_request_done(struct qce_device *qce, int ret)
- {
-+	pm_runtime_put_autosuspend(qce->dev);
- 	qce->result = ret;
- 	schedule_work(&qce->done_work);
++	  | 8-bit   |  10-bit | channels | voltage ranges |
++	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
++	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
++	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
++	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
+=20
+ config CIO_DAC
+ 	tristate "Measurement Computing CIO-DAC IIO driver"
+diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
+index b6508e1e1c4f..35c80a46ea2d 100644
+--- a/drivers/iio/dac/rohm-bd79703.c
++++ b/drivers/iio/dac/rohm-bd79703.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * BD79703 ROHM Digital to Analog converter
++ * Driver for the ROHM BD79703 and similar Digital to Analog converters.
+  *
+  * Copyright (c) 2024, ROHM Semiconductor.
+  */
+@@ -17,6 +17,8 @@
+ #define BD79703_DAC_BITS 8
+ #define BD79703_REG_OUT_ALL GENMASK(2, 0)
+=20
++#define BD7971X_DAC_BITS 10
++
+ /*
+  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
+  * channel(s) which are operated on, and also the mode. The mode can be to=
+ set
+@@ -38,11 +40,28 @@ static const struct regmap_config bd79703_regmap_config=
+ =3D {
+ 	.cache_type =3D REGCACHE_MAPLE,
+ };
+=20
++/*
++ * The BD7971X uses 16-bit data transfers. Four high bits define the chann=
+el
++ * and following 10 bits define the DAC word. Two last bits must be zero.
++ *
++ * Let's try having the 4 channel-bits as an address and following bits as=
+ data
++ */
++static const struct regmap_config bd7971x_regmap_config =3D {
++	.reg_bits =3D 4,
++	.val_bits =3D 12,
++	.max_register =3D BD79703_MAX_REGISTER,
++	.cache_type =3D REGCACHE_MAPLE,
++};
++
+ /* Static, IC type specific data for different variants */
+ struct bd7970x_chip_data {
+ 	const char *name;
++	const struct regmap_config *regmap_conf;
+ 	const struct iio_chan_spec *channels;
+ 	int num_channels;
++	unsigned int num_bits;
++	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
++
+ 	/*
+ 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
+ 	 * We need to know these channels to get correct scale
+@@ -72,7 +91,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
+ 	else
+ 		*val =3D data->vcc_mv;
+=20
+-	*val2 =3D BD79703_DAC_BITS;
++	*val2 =3D data->cd->num_bits;
+=20
+ 	return IIO_VAL_FRACTIONAL_LOG2;
  }
+@@ -82,14 +101,24 @@ static int bd79703_write_raw(struct iio_dev *idev,
+ 			     int val2, long mask)
+ {
+ 	struct bd79703_data *data =3D iio_priv(idev);
++	/*
++	 * The DAC word is unsigned, so we can do this assignment w/o worrying
++	 * about the negative values. On BD7971x we shift this left. Even
++	 * though we know the DAC word on BD7971x is only 10-bits, let's still
++	 * avoid shifting signed values as it might cause problems if we
++	 * one day support greater DAC words.
++	 */
++	unsigned int tmp =3D val;
+=20
+ 	if (mask !=3D IIO_CHAN_INFO_RAW)
+ 		return -EINVAL;
+=20
+-	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
++	if (tmp >=3D 1 << data->cd->num_bits)
+ 		return -EINVAL;
+=20
+-	return regmap_write(data->regmap, chan->address, val);
++	tmp <<=3D data->cd->l_shift;
++
++	return regmap_write(data->regmap, chan->address, tmp);
+ };
+=20
+ static const struct iio_info bd79703_info =3D {
+@@ -156,30 +185,84 @@ static const struct iio_chan_spec bd79703_channels[] =
+=3D {
+=20
+ static const struct bd7970x_chip_data bd79700_chip_data =3D {
+ 	.name =3D "bd79700",
++	.regmap_conf =3D &bd79703_regmap_config,
+ 	.channels =3D bd79700_channels,
+ 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
+ 	.num_vfs_chan =3D 0,
++	.num_bits =3D BD79703_DAC_BITS,
+ };
+=20
+ static const struct bd7970x_chip_data bd79701_chip_data =3D {
+ 	.name =3D "bd79701",
++	.regmap_conf =3D &bd79703_regmap_config,
+ 	.channels =3D bd79701_channels,
+ 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
+ 	.num_vfs_chan =3D 0,
++	.num_bits =3D BD79703_DAC_BITS,
+ };
+=20
+ static const struct bd7970x_chip_data bd79702_chip_data =3D {
+ 	.name =3D "bd79702",
++	.regmap_conf =3D &bd79703_regmap_config,
+ 	.channels =3D bd79702_channels,
+ 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
+ 	.num_vfs_chan =3D 2,
++	.num_bits =3D BD79703_DAC_BITS,
+ };
+=20
+ static const struct bd7970x_chip_data bd79703_chip_data =3D {
+ 	.name =3D "bd79703",
++	.regmap_conf =3D &bd79703_regmap_config,
++	.channels =3D bd79703_channels,
++	.num_channels =3D ARRAY_SIZE(bd79703_channels),
++	.num_vfs_chan =3D 3,
++	.num_bits =3D BD79703_DAC_BITS,
++};
++
++/*
++ * The BD7971[0,3] have same number of channels as BD7970[0,3]. Also the S=
+PI
++ * command number for 'set DAC and output fir channel N' is same, although
++ * bits where the value is placed differ. We can still use the same channel
++ * config and only provide a different regmap config.
++ */
++static const struct bd7970x_chip_data bd79710_chip_data =3D {
++	.name =3D "bd79710",
++	.regmap_conf =3D &bd7971x_regmap_config,
++	.channels =3D bd79700_channels,
++	.num_channels =3D ARRAY_SIZE(bd79700_channels),
++	.num_vfs_chan =3D 0,
++	.num_bits =3D BD7971X_DAC_BITS,
++	.l_shift =3D 2,
++};
++
++static const struct bd7970x_chip_data bd79711_chip_data =3D {
++	.name =3D "bd79711",
++	.regmap_conf =3D &bd7971x_regmap_config,
++	.channels =3D bd79701_channels,
++	.num_channels =3D ARRAY_SIZE(bd79701_channels),
++	.num_vfs_chan =3D 0,
++	.num_bits =3D BD7971X_DAC_BITS,
++	.l_shift =3D 2,
++};
++
++static const struct bd7970x_chip_data bd79712_chip_data =3D {
++	.name =3D "bd79712",
++	.regmap_conf =3D &bd7971x_regmap_config,
++	.channels =3D bd79702_channels,
++	.num_channels =3D ARRAY_SIZE(bd79702_channels),
++	.num_vfs_chan =3D 2,
++	.num_bits =3D BD7971X_DAC_BITS,
++	.l_shift =3D 2,
++};
++
++static const struct bd7970x_chip_data bd79713_chip_data =3D {
++	.name =3D "bd79713",
++	.regmap_conf =3D &bd7971x_regmap_config,
+ 	.channels =3D bd79703_channels,
+ 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
+ 	.num_vfs_chan =3D 3,
++	.num_bits =3D BD7971X_DAC_BITS,
++	.l_shift =3D 2,
+ };
+=20
+ static int bd79703_probe(struct spi_device *spi)
+@@ -200,7 +283,7 @@ static int bd79703_probe(struct spi_device *spi)
+=20
+ 	data =3D iio_priv(idev);
+=20
+-	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
++	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
+ 	if (IS_ERR(data->regmap))
+ 		return dev_err_probe(dev, PTR_ERR(data->regmap),
+ 				     "Failed to initialize Regmap\n");
+@@ -247,6 +330,10 @@ static const struct spi_device_id bd79703_id[] =3D {
+ 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
+a },
+ 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
+a },
+ 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
+a },
++	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
+a },
++	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
+a },
++	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
+a },
++	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
+a },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, bd79703_id);
+@@ -256,6 +343,10 @@ static const struct of_device_id bd79703_of_match[] =
+=3D {
+ 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
+ 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
+ 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
++	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
++	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
++	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
++	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, bd79703_of_match);
+@@ -271,5 +362,5 @@ static struct spi_driver bd79703_driver =3D {
+ module_spi_driver(bd79703_driver);
+=20
+ MODULE_AUTHOR("Matti Vaittinen <mazziesaccount@gmail.com>");
+-MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
++MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
+ MODULE_LICENSE("GPL");
+--=20
+2.56.1
 
--- 
-2.47.3
 
+--3nx4zXhlaksqtoCL
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsWfZIACgkQeFA3/03a
+ocWAogf+MOFiV80kE4LjGZTC5ZX8ua5EVI78WRLN9Un3Vy332hstcGR5xKJ/ucop
+eRmqoyPm+eina47s8Qxae0Cd+xZpcMWalEX5SssfqcRFazuiSEIvJ8EEzG/kUfWk
+0wq21nGD7rnhiYSfEmf3OwKljttljEB4xLTn+2QPBpJ+ER4lLiYAhJa6Pl8PaJs5
+7fWBaNexIBDYoQFSQhgjEEs+2kC8vS0wj3ZQFQoVefjaoA/eqNOX9VBiGtp+6IK0
+Q9i5TABio8IkiQsQKJOS8m9YOxhCGv4CWPE9J9lyGaFhfRJVv9Us6rpeANmSosHW
+9pu+ltGJmRy1nKPksesGIegTnzNrOw==
+=iLmP
+-----END PGP SIGNATURE-----
+
+--3nx4zXhlaksqtoCL--
