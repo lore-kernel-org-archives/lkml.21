@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667277;
-	b=PjgsJtx8qvV4e4ioFUMVtSwlFVr/a0r34SbKFMkjl+Sqzw3YvipJ1opgWM4nm7rP4XjF
-	 EEYK4Y5pBG2jGVZo3CV3/YcTpgHfyCQ030U9E86NtVIXVchITKr0GUAEf3P2kc9YbjLFA
-	 rDNczu48uaHdEd0pWoQSeo7b0cMHurlbCLjpmpYLn1fKEWRTBgZeYCqMnTWZ4eOzPudMO
-	 3v8p4bCOXSBPpXYZ+EnVsO/mFR6TzqcQD7F0wy/dcX1UXv6amsWUydFMFweYi/qpf8vS5
-	 bkiBChc81wmUQIVSr6zkoJtVUwKxD0r0rf+g+0XPwZ3/xqHhFnIWLdiLU0YV4SSaAiA==
+	t=1796667288;
+	b=1BAF5bfkZu1s9mrCFU7OFnGkWn87iZvTQQmrwKokDpZtvl/I6JQNcXy2McGGWUME6AoJ
+	 KHLZwQcfjXJv1YLGrmItBmXK46MY9JwKNyx/GOFXzWCsH1N6XfWDfC5DMQg4SkLar4wPR
+	 7ig6bqqI9hyMna5hH1/oqNEflHf/BUknV3FzKe3XEAaJtn4NqxqBxDj5aopUVwIUi7k7+
+	 xGDU581Zfw397tTgiMSxBKagTKsJ4hX8hvafkN/u3U0PRyFKJa4rVUjzqACO8xFgjnNPy
+	 WDp066WU6eWqaydNCyGwqhLs4nYqYPpM1mdUsn60zzmb0O5xESIdoQ6xaXzgi5DrN2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667277;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AygHNwnpM62FrmmKOjNlsDebSPcwB9jUthpMTVg/R18=;
-	b=xPEsMLJdsSaU0+awOMVlNHlh9zNWSrOqYEkCBsQ+ed+ZhNUL2MmEAGLplvBwRLvsMzRi
-	 wOslPezGOim2mMXCFwWd7fwFTUynj6MxDk48t5KbF4Zq6RdYriLZ1gk2NsNjoZVTzadjQ
-	 c7cmm1rzRv2FM7pZz8ttdunbEXB4CEsTDBTIDBOa5A40Nu35OMfHv2HMMBQcGn5VxWQLQ
-	 Ia8YR/XJAmB+6yk3LoiIpJTAYYWL2fQuQY+ldJwy55jjKLCrundL8GFzF4Moq7FVj9MdN
-	 QkTF3wflzgkt45fg+nHHS/Hz71x9SH34EabRhjrv+oQ88xv/o/eDsgyWFqKDQovikuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667288;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=rwoj/dEyK0eIZE3Z2BJj7oohW5y7sy7Ou1+sO6VuN1A=;
+	b=XXq5950KjFWd8OguDH+w3GGTBfY/aNs62da5du+eT+FEW+ljh7tyZLaG1anceNJR+X6e
+	 vHYcJrcvqiOcMj40JnMP8pRAUWu6uCbDvT69+CGQwz7renlq0XbqfYofSAXrXpn7GpQQG
+	 fG6+PmXsmoA0LhWK9Tyz9G3SJt7VxHax6Rv1o63l8imnzeS+E8er7A1elscWbiBFpX+6O
+	 r3uMRf0NEqMkaPdxgtxagj/ZSsF3f3Mx/AmqxXdRMY7fC72Iau6ullZk/rUPMA3GtTkao
+	 Hh5BwIygOmJfMXJDQf4xRzR6Wd/uO/0xrc95VxzTHI//ZSQunBxnxRJscWepQ9CLqiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqsc7WCE;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vm5xwOW6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D279606A31D;
-	Mon,  7 Dec 2026 18:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D279606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316B6606A31D;
+	Mon,  7 Dec 2026 18:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tqsc7WCE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=AygHNwnpM62FrmmKOjNlsDebSPcwB9jUthpMTVg/R18=; b=tqsc7WCEqOTN/2/b4LuwMviazX
-	R3ycCJwGNUeCzABM30lycZrE+zO0PCA/ld27aLBdKre8wN6gP3XSa8IKhsM0oaUdSC8I4VpCi+UGp
-	gFQgyXBvKilRKhQDxqK1d99A05IKmPcFU92jHazUehsNDy3Yi9Bkuq4jvNG6k8Dq0qx8fCspdhUmw
-	kGjiUZ88pqJzNZTXUA/c+bY7KJiS2C+IYSaHT4ie6/YBtAeXkcHxHjunmt4VlC5wLtFsnmXkNK5XL
-	h5DjZ+ruRLdrgCTRKu1MfQyl+bbaTLdH1EXCLaiZvq/qFHLXcTsri6sCsAZNRjAEg4iq1O5MLC3re
-	j/Ir0Fhg==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xadEM-00000006qiY-2vAn;
-	Mon, 07 Dec 2026 18:14:30 +0000
-Message-ID: <5530708f-04ca-4248-9a78-9414aa3c546b@infradead.org>
-Date: Mon, 7 Dec 2026 10:14:23 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vm5xwOW6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C031F00936;
+	Mon,  7 Dec 2026 18:14:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796667287;
+	bh=rwoj/dEyK0eIZE3Z2BJj7oohW5y7sy7Ou1+sO6VuN1A=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Vm5xwOW6VjbnZXk6C5R8socSEtlVrsJXKm9+RLrWCxYBkYnY1nEmD/RxKMtHDdx/I
+	 DpULlEe9uXKlgCvYYuVCxCRKq3jS09dGRTqxr8KteQrT+9cL/vUXtNg5qx3C3TAG2o
+	 XWMZKEqWHNb57aDWgtBa82ziKjgGbTsoItUQ4ymSm0Zam4H73MxNhLU0GmLvUgFWXJ
+	 7UK4+59KYuSC9kx4fNbLS+Secemw1hVPGrzSqliksBF1OPtq7Yoa55Q2Una/+ZWZVA
+	 dkXqMPYI+E6QtsPu8kFuk1LRAQd6SiQemHg5FLMj2RA+DgjCY5ZO+P7MPICTw7UVuI
+	 ICm2YS+rNWTTA==
+From: Mark Brown <broonie@kernel.org>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Andrey Starostin <ndrstrstn@gmail.com>
+Cc: Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261207165042.19853-1-ndrstrstn@gmail.com>
+References: <20261207165042.19853-1-ndrstrstn@gmail.com>
+Subject: Re: [PATCH RESEND] ASoC: amd: yc: Add DMI entry for Acer Extensa
+ 215-23
+Message-Id: <179666375321.222727.13155377254639432583.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:15:53 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,36 +61,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: Tree for Dec 7 (usb: kernel-doc warning)
-To: Mark Brown <broonie@kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- linux-usb@vger.kernel.org,
- Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-References: <axbzbym3ZoxD150q@sirena.org.uk>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <axbzbym3ZoxD150q@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1126; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=bPhWjg1VhnUxn/Q6j58JbAt5w1dVJRsmib0thRKwmJs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFvk+pa5b1+S5za6l7Yt6pC887znAl3LXQ/yLSFhD+c
+ XPK2u+LO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRpcsZGSYysu+vPNTJWrTj
+ z49Kox6Xf+fMDx5ZuvGhTsLGiK71gf8Y/tmfcrEPCrw46/feyyf6pv/e8UT/fvFz0/Oq1x1iXBb
+ 7fuUEAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Mon, 07 Dec 2026 19:50:42 +0300, Andrey Starostin wrote:
+> ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
 
+Applied to
 
-On 12/7/26 9:57 AM, Mark Brown wrote:
-> Hi all,
-> 
-> Changes since 20261204:
-> 
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-> The usb tree acquired a conflict with the qcom tree.
-The usb tree acquired a kernel-doc warning:
+Thanks!
 
-WARNING: drivers/usb/dwc3/core.h:1462 struct member 'skip_phy_init' not described in 'dwc3'
+[1/1] ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
+      https://git.kernel.org/broonie/sound/c/846c8076334f
 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
--- 
-~Randy
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
