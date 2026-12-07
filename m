@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672323;
-	b=EI9Z9HS5l/CTyhISz34vmb3osObMX9Dubn/K9c90PwCjm6/pxgXPIu2aaX1GmQlEUYj3
-	 igE1n2eu60NwnFagQD3itb3WhcDRyCnEoNp7mQCJwA4SPVKOHb/9y7J6e340EMeeAh3Aa
-	 5l5RXdATqzZcgRT/Xa5eZSPyUd7scIzCWJyyfhNvuLJOp8GfeJzh9FSETF4WsYooj+pbp
-	 AabTEA2Wv3vSsmvIDV+MtZQu7Cwg9wKnHnVrm8JE3W0T/TRTADIyWW6pjqnu/m/90h+jP
-	 d1VCfxrKRhWxl/aMUCj8SE7H+fWovE4/xDBqM0nS0L+HD49gap21spZ6yOcItaPKF9Q==
+	t=1796672456;
+	b=BOEkc+XavxqWLVyjA8iJy6clA/iofwKoMY7B8R7xqq2+/7WoVSIc0v7fuuGPW8gLIqM+
+	 xhV1KQyyd6bnSOLXb4CqxckQVSg1Y40ec1tfSQuBak56LteCpFT9omt823JIR2OezAn5S
+	 3kaKfXeuYDVde+mNDujcNDnwBPJPQRi50CyWqMknqonSj1Qj5M2VmKT1WzX609w8SKezK
+	 8kcIBwmxs2r1utEKEogl39rCvBNxoNs3ZU/KBpYj1eSDWWW6/bL2K917u22KrJ13qeWyB
+	 C8GqYlDNZYqyWm5gmHhq6JuAVmw/ZQwy7KlsK84/wluWRd/t9nyFGGLzdyTmW/Gj3Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672323;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UxNDAesM5txinpYCSKbJdPZpg2mSuPKRnsfx02su5PI=;
-	b=It1T7vY2P8hyiRAgqAdK9+whDZLnGP31rlHz6Gs5uXleu8hk5OqknX0/N/fMukl08+qi
-	 h4bbVq9lNslft0yEUzrzsyhRmm0URgw8WWAgQLsCz/K8xFDOmMDG6m7LNPVY8H6oz2vX0
-	 H69H9J0uPNDyXodpiU57qaIur7OQPQVAEVK3kw9e9VqSgkP68L3YFd4WceqJhEj7SWcnn
-	 zHh+8cexUrztkLcKxVhhOjqQNNz7P9GORTXX2nVm5hyDs1QaC4YAnqRfB2aUdPV7I2hHn
-	 Y20OV7CgUc6mMGm68z9w/gFuwm0XIYhhRxbzm2jZGqO/hr2TmKZTco5rJpfbtX7/g3w==
+	bh=uqV5BtY0vQkePIfBl4s4x4vVi76940f73e9F5StjxD4=;
+	b=xlhB0wWEviSz3m4SV2cBei7YzFA6e/B3HxE3mqJ1dmgUH0kbDTsxl6+PRShCN74FMYhy
+	 yfkATMoyYYYdSVoTn9xOnMKxiybtBowSyBbQfMTaEIQBD/8EjBp/EtBGeKLqZXKj2mr+O
+	 LNzaFFAAsru05dILznK0u9BJmMRYVXZ7LOZ/1YeypBBnP8ZmQDuNpEoX3AdvSZdOpXF9Z
+	 zJK+vj44E7rtxi+kihV9E8WRgKz14ydk4YCfJuONeDZNEjpNVqtzFWF2oK6NCVbAaS+cj
+	 FtufFWaX+WOZwHGqyHfpNyCoOiE/LQ3UQHhbYcbgTWSaifnsgb1ZXGUag2rph1zdvnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dvJ11ety;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OpottGSt;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A16606A31C
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A16606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A949606A31C
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A949606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dvJ11ety
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796672319; x=1796931519;
-	bh=UxNDAesM5txinpYCSKbJdPZpg2mSuPKRnsfx02su5PI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=dvJ11etymSBTW69UcvvqO6vEpyxjL/AqBJyU4SrFcC0xdjNIZZftcvztjtGNLpni9
-	 ZxoOq9OdgPLKwoZbWQrxhG4bpadh4RCU1X/GyAmaOPSrDMLjSkQApx8Sg5JS6AAL1R
-	 m1JkjwytTkm10mVV63PmxMrYaUOCPmyHeXXzsjsr9oP7TUuP3TdkzcUsdtxjtjpnNf
-	 1k0Locr6C26+2vqpz1PyM2DuWS9PoKq4YNVUj/TVavztxUGjUVc0hjdu2BNp+6ukEo
-	 iRDvSuz+XFiUlgNr3z6w3mWPGoLTP1ajoL5g+EsqMHKHdavFWgur+kSOeTehqbsdLQ
-	 dm8MZbqbhTZfA==
-Date: Mon, 07 Dec 2026 19:38:32 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH v4] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
-Message-ID: <20261207193820.990842-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 495cada9c767f0bdf225ff94dcd4de0a10bf5871
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OpottGSt
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso3843311f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:40:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796672454; x=1797277254; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uqV5BtY0vQkePIfBl4s4x4vVi76940f73e9F5StjxD4=;
+        b=OpottGSt+BdvzbYbzQKKF/psN4TVMClZK3d0gCp/lgN3e7TDm76jx/U4pUl+e/oi4+
+         DXfJDOnEnjIEf/qgHY9t8ktkN1gVsuH+MEXBpmP5eJA08W+IRrWJsEmURd7Sql406Lrs
+         3Ttmiutv5DCyvQ5ZEainNeJSVfELC9yfii7nl5b0m8aLdppd/DA/N1nEV9iydpIfUo8h
+         2re0RBVU8PKIJTCfvEH8Or8QSGHxw6vePRqcRW4tICZAxrSPYUNc4ptF/ulAOWpu8rqv
+         mGY9+VJYk9kXMKZA4Y5KW9QJEnU0IrODrtrqWR/AwNb0b+XlJ2G+RsPAfged1Rzp2pGy
+         4b0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796672454; x=1797277254;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uqV5BtY0vQkePIfBl4s4x4vVi76940f73e9F5StjxD4=;
+        b=j3vafEd3/9CpExg1R45XPK8UD1iFOb19mZucojzT30+QiDVPYnFQDUgYyf/0TKrgrB
+         /nZXe3WQiMBKMAx6LqD6oyaZBNoms6eD6u1omUqr4tFY5BJI57CdPltsCTcOzhfK19xe
+         oGbsT6mgfuHQy73r+5PEcBI3/7XAHXq5znmL20WzK58vhM0PjaZKEySSkSt9ivUwt4A/
+         9qY/YWZmyWjCzPQ/eS7oUQEwGjI+z0ae62rsBvx3/hDsBurHLRtt3eeUmvTShBy2+e9Y
+         dlLHUVv0QUeAz0p8IFBijFzooyyXVv5dQBr8JJEcoKYuYV4199US6z7g4l1zA7Dv2d3O
+         qCIA==
+X-Forwarded-Encrypted: i=1; AL+hErF38Lr8EkKDzGS5TkFUE1elq5NLgcfXAp0GrVzkkvNijyOWNM6s4eWYntn50KqxFo67uhnfE+5ujGCqqzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvIoIcVOLDgl4jKGi4+l2y5x7cznm6aOAw7adUPY9fB9oyBXtG
+	q2HvHNQnC6mMhznP8E4TpDJAX9gmnmuLUHGZUClKtBWFbD1Nha1Q1Zk3
+X-Gm-Gg: AZFdTZfe7jWC6ev5eu7D+qzrDnpYEcKmTkMVPeKVTMxBWivnEYM/wzDOWIy/lRMarJk
+	kwncuXDwxHezEudtS2MPtdGNqRYXKukG+uZz35bwv4BihzEQUdlZo3p1gVg21aF1ZZhYnG1qXNZ
+	ide2YauexstEuEAOBdazhupxYss/8+4kf1pK+zJIbtG9kMJlfla4yHGFmo2cUwE8RUqOf5+HTNj
+	r6GvLM8msfmG84ZcYXoHM1KJnxt/WyI3ErRcoKYNRpEK2YNr47QNfuddi2eIR7urArHNtaTDTBj
+	NnNfOLbdISlE9Efr/dqZZuCjV0tA56+slnN7+b8OpQ1PdaItgulTZE/3nEnAqv6kwFkEapcUG83
+	CPeh3XKwhdqoOYBECtVViCKKrkSl46yblMz5TRc2ZFGlCYf/fGyofraV1WpV0fgwPDN1Z45XpZI
+	l73IamusWv1vGNBiLgHKmYxUU2S6wjEj/B9jYWnCAepaMezsbR7X2Lz/8iM6PVC1+zPr7RX0yVV
+	ev1TZPYmpuzZm3mC2b0ntN6tNrm76DqVOgvf/6cR9MauGoVkWyomfA8dnhebVJ9pWmHvx15wpb2
+	IsVrfvcIOjkQRUiUSesFlabZ/hLgInWYVy9fSdIsv5oJACMMjs8Br7z/WxacFpcwCSqTQV5tppG
+	qb6IY4U52SWolhOpL1xrxmiyIpfdmt7rv6owyJkwlbIC/kOqbYCMwLnTdojXzAfxVWqyHDx4JAD
+	vZs/9gCRkq+P5Jbjmk814YfBuGFMOdTJ5Qqg==
+X-Received: by 2002:a05:6000:4517:b0:4ac:f59:60de with SMTP id ffacd0b85a97d-4d1e909a659mr15958941f8f.18.1796672454445;
+        Mon, 07 Dec 2026 11:40:54 -0800 (PST)
+Received: from Mac.localdomain ([188.121.20.5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm24816049f8f.23.2026.12.07.11.40.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 11:40:54 -0800 (PST)
+From: Mateusz Sikora <ms1qaz@gmail.com>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mateusz Sikora <ms1qaz@gmail.com>
+Subject: [PATCH v2 0/3] USB: serial: ch341: fix character loss at high line speeds
+Date: Mon,  7 Dec 2026 20:40:49 +0100
+Message-ID: <20261207194052.24897-1-ms1qaz@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,89 +98,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-drbg_seed() fills the first entropylen bytes of entropy_buf from
-get_random_bytes(), then asks the jitter RNG for another entropylen
-bytes right after them. When that second read fails and drbg_seed()
-tolerates the failure instead of bailing out, crypto_rng_get_bytes()
-hasn't written anything into that second region, since
-jent_read_entropy() returns early on a health-test failure before
-copying any bytes. The code still fed the full, doubled range into
-drbg_hmac_update(), mixing in whatever was previously on the stack.
+The CH340 has 32-byte bulk endpoints and with the two read urbs used by
+the generic implementation it loses characters at 921600 baud as soon as
+completion of the read urbs is delayed by more than about 0.7 ms. Two
+endpoint-sized urbs, 64 bytes, are far less than what other drivers keep
+queued: 1 KiB or more for cdc-acm, 1 KiB for ftdi_sio and 512 bytes for
+cp210x and pl2303.
 
-get_random_bytes() already fills the first entropylen bytes
-unconditionally and meets the seeding requirement on its own, so
-this doesn't appear to weaken the DRBG output. It's still reading
-uninitialized stack memory as entropy.
+Willy's earlier fix, which used 512-byte buffers, had to be reverted as
+these devices do not send zero-length packets [1]. This series instead
+lets drivers use more read urbs and makes ch341 use 32 endpoint-sized
+ones, 1 KiB in all, each still completing with every packet, and
+unlinks the read urbs together before killing them so that closing a
+port and suspending the device do not get slower. WCH's own
+out-of-tree driver [2] also reads in endpoint-sized urbs, four of them.
 
-Fixed by only doubling entropylen when the jitter RNG read actually
-succeeded, and logging the single-length reseed on the
-tolerated-failure path instead of staying silent.
+I found this on a Raspberry Pi 4 (6.18.50) recording ESP32 boards at
+921600 baud, and reproduced it on an x86 laptop (Ubuntu's 7.0 kernel),
+both with the in-tree xhci-hcd, by creating and removing Docker networks
+and containers in a loop; on x86 the largest gaps correspond to about
+7 ms of data. Lines lost by a CH340 receiving 24-byte lines, per run
+(about 220 seconds on the Pi, with two CH340 devices in each run and two
+runs with 32 urbs, and 180 seconds on x86):
 
-Fixes: 97f2650e504033376e8813691cb6eccf73151676 ("crypto: drbg - always see=
-ded with SP800-90B compliant noise source")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v4:
- - Fixed the drbg_seed() description. (Sashiko's automated review.)
+                    stock      16 urbs    32 urbs
+  RPi 4, 921600     392, 398   -          0, 0 / 0, 0
+  x86, 921600       436, 335   13, 6      0, 0
+  x86, 1500000      703, 681   237, 279   0, 0, 0
 
-v3:
- - Corrected the description of when the tolerated path is reachable.
-   jent_health_failure() only reports a failure in FIPS mode, so this
-   is FIPS mode plus a transient -EAGAIN during a reseed, not
-   non-FIPS mode as v2 said. Also dropped the claim that
-   8f7977284331 widened this to non-FIPS failures, since there's
-   none to widen to. (Sashiko's automated review, and confirmed while
-   auditing jitterentropy.c further.)
+With continuous iperf3 traffic through the bridge instead, x86 at
+1500000 baud lost 74 to 127 lines per run with the stock driver and
+nothing in three runs with 32 urbs. 1 KiB lasts about 7 ms at that rate,
+so there is little margin left there. No read urb completed with -EPIPE
+in these runs, so this is unrelated to the stalls reported in [3].
 
-v2:
- - Corrected the Fixes tag: 97f2650e5040 is what removed the original
-   unconditional bailout and made the fall-through possible;
-   8f7977284331 only widened which failures take it.
- - Added a pr_devel() log on the tolerated-failure path instead of
-   leaving it silent.
-(Both found by Sashiko's automated review.)
+Bursts of 32 to 128 bytes followed by a pause were held back for 200 to
+800 ms with 512-byte buffers, while this series delivered every burst as
+quickly as the stock driver.
 
-Verified with a standalone reproducer of drbg_seed()'s actual branch
-structure under Clang MemorySanitizer: the tolerated-failure case
-reports a use-of-uninitialized-value in the unpatched version and
-completes cleanly in the patched one. The bail-out case correctly
-avoids touching the buffer in both versions.
+Hardware flow control is no option on these boards either: the CH340 is
+soldered on, and its RTS output drives the ESP32's reset through the
+auto-reset circuit, so with CRTSCTS set on a LOLIN32 the board was held
+in reset.
 
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
+The series is built on top of usb-next with W=1 for x86_64 and i386
+without warnings, and the tests ran with the same changes applied to the
+6.18 and 7.0 kernels. I can share the test firmware and scripts if that
+helps.
 
- crypto/drbg.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Changes in v2
+ - Unlink the read urbs before killing or poisoning them (new patch 2).
+   Sashiko asked on v1 whether 32 read urbs make close and suspend
+   slower [4]. They do, as each urb is cancelled and waited for in turn.
+   Time in ms for a CH340, median and maximum, spent in
+   usb_serial_generic_close() and, with the port open during s2idle, in
+   usb_dev_suspend() (details in patch 2):
 
-diff --git a/crypto/drbg.c b/crypto/drbg.c
-index d66c7211d6bb..959e87d605f0 100644
---- a/crypto/drbg.c
-+++ b/crypto/drbg.c
-@@ -296,9 +296,14 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
- *pers, size_t pers_len,
- =09=09=09=09=09goto out;
- =09=09=09}
-=20
--=09=09=09entropylen *=3D 2;
--=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
--=09=09=09=09 entropylen);
-+=09=09=09if (!ret) {
-+=09=09=09=09entropylen *=3D 2;
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09} else {
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy, jitter =
-RNG unavailable\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09}
- =09=09}
- =09}
-=20
---=20
-2.51.2
+                          stock, 2 urbs  v1, 32 urbs   v2, 32 urbs
+     close, xHCI (Intel)  0.46  0.61     4.7   7.1     1.1   2.2
+     close, EHCI (A20)    3.3   6.5      14    27      3.3   3.4
+     close, OHCI (A20)    2.0   2.0      32    32      1.1   1.2
+     suspend, xHCI        0.24  1.0      3.8   5.4     0.26  0.40
+
+ - Patches 1 and 3 are unchanged.
+
+v1: https://lore.kernel.org/all/20261206001844.14858-1-ms1qaz@gmail.com/
+
+I used an AI assistant (Claude) to help track the problem down and to
+draft the patches and descriptions. I've reviewed and tested them
+myself.
+
+[1] https://lore.kernel.org/all/20210824121926.19311-1-johan@kernel.org/
+[2] https://github.com/WCHSoftGroup/ch341ser_linux
+[3] https://lore.kernel.org/all/CA+ycdsQ-k3ZnN9t9x4AeVRPgmT2eFWkOzHVChbaPY0ogJEcO6A@mail.gmail.com/
+[4] https://lore.kernel.org/all/20261206001844.14858-3-ms1qaz@gmail.com/T/#u
+
+Mateusz
+
+Mateusz Sikora (3):
+  USB: serial: allow drivers to use more read urbs
+  USB: serial: unlink read urbs before killing them
+  USB: serial: ch341: use more read urbs
+
+ drivers/usb/serial/ch341.c      |  1 +
+ drivers/usb/serial/generic.c    |  3 +++
+ drivers/usb/serial/usb-serial.c | 16 +++++++++++++++-
+ include/linux/usb/serial.h      | 10 ++++++++--
+ 4 files changed, 27 insertions(+), 3 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
 
