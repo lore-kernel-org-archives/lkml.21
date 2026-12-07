@@ -1,110 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686285;
-	b=czlelFx3VcaHw7DnIJggGZ2HU4x7zRy4YPYt7ibQX1k81LMkVOhm9zP8F++tJavbtZUE
-	 ZCCN4JTotpbJBPnTePXVBoyt4SoIADpGi9CRukqSQpouyjSs6wB2JeJiqfFQlBwJbPaer
-	 F374J0rLkLVhJupeoVbujWqBctc9kiIbZfJQ/VsF1x/1hvi6nnEf0OpBgUwmWnJdiwxh5
-	 vB9KP6D5p9gckQvvXvMzSRIyXNrk9l1TXPXThsMgVw4WpUm6VcnYfDKoTPEChjKG8EIPT
-	 UwT2xHA5uUkHuC55eXzuyWtSZfk5Gow/0g0yUhErH9gRwsfTD8nWPrOJnYP5fUHXQeg==
+	t=1796686462;
+	b=egUAtQpvcrZBro+c4qAo8hqfaOAwlD/UZZAy5gOF713rT6GC1IoGPwGBKwmOoC9Q4TrH
+	 2jf1skmOiOLqZ8sSqFS5fSYrFf36EROOihu1Oei28EKQX6xyWRkeEuV1ba1HLJDkehYjO
+	 Ao3ws5ER426v7yrkQF7xq6Efxz4gdRm8G1dqFf0HD6VBfH90/92xIYCeisr7WtwoUJevH
+	 QcEyjNE/Xrlg+gVOsG8XBRh/ANr3j6gPioclc2Pkv0LGCB0CWQJAoRQECzAeMayhQIMoF
+	 ddqotsnLi1/aveMy2XBDZjK/GsJB4l6UDeaDXqmOplvKKdd8jCgU6eJOJ4nl67AIpPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ka4tmBW/aUYp21PUklnu8z81xJqUCQlmtfEqR9pJzv0=;
-	b=GrwhL81PNhrRig9UJDo/stXY4fsRpddxng71fuDA7AAn/MJPokmbkA9uwvSG/pIijcXk
-	 llTP8TWhYLcOE0nRB554VWESTtECxkuvf47gH+vHwBIlnLuCF3dlb+fPTWUvqy4ykyTki
-	 yaVrv9Sbcv7kv8DuPc7B3S9/jTG37Rr7dUTIWH6SeL1JASRr5ONO46LTW2MC6wQNTaVpC
-	 u22eJtZM4hnSlt37LveqJu9jdbojGlCYvbBCRdDJu96mosQmBLV9Rk3QoLwp9jEn52bZg
-	 ptlspLQG70m7/6VGG1K5XFgQ+YbX6LmX1FV+sOyARoayU96eNA1pEe+SCYu2AUq287A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686462;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
+	b=evnibWZN435BwgSrn2KVcK5UfuAudLLnZRnUWcyDnwoDoYECdh3lL6pZRi2HeInUFheK
+	 LKsNCerqkv0/3sjZzLi8x1ACknp0xK3f98ZAyoly3y65AwKCY9rn1iodJfKnsgeFEXV87
+	 WlR8v2cgCqjOa/NxQoq071LZGfsZ1dOwNPFr8LMgjyGKdF5eQO7kic/KsvqJcbcRtK8Cx
+	 0E/7Pjyeee06G+EekKX01dJnbK8Ib+NEid72wbcWLxzxZ7e+P0a+R1TiI7HMQPRVbdGc/
+	 mtQVDV9okwTA5vyTqf9Ae16dBjiMZm4lFbowgRgVQ5bBmmoNnhYkrQEjxIM4M4JWVlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERpHG1y8;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9936606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 23:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9936606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E1D606A31D;
+	Mon,  7 Dec 2026 23:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERpHG1y8
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so40720105e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:31:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796686283; x=1797291083; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ka4tmBW/aUYp21PUklnu8z81xJqUCQlmtfEqR9pJzv0=;
-        b=ERpHG1y8NzCpkT8WcWAJ4KDrfOUArLLpJXFZgYBeLAGd7sz3PLWV1rsF4rzOShlM8U
-         f8proLHOc87qxwm5/vqbfM4Cn9QB58iZLvD0WZ+6BhmSEs4wr0wRteshlNh4aMxx139W
-         flJOOE8poqGBInQnKv6hLwmxbYBiA+iB1QrpPbT20P+0KUpJewooWoac/RYRtjW5rm1k
-         yzOb10GZLnHffTdYmB+zQqJfksBSZDAc4IIQMNC57CAU2wVoOBkNmBUAYZ/2LMLmvjYo
-         J8TVSITcfndt/TC2sQ1zvldPF2MqVaKlV9Nn0aWaotoibE+ny/bQQuKMXqk4rfDyWzuq
-         m3HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796686283; x=1797291083;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ka4tmBW/aUYp21PUklnu8z81xJqUCQlmtfEqR9pJzv0=;
-        b=DApevHcm/xPOVAolrGEpX51FU9A9ah8XqSXpnqGMe4ydS4lUt9JMeQuxnGoOAuIjsY
-         iltCsBOwcIsqBSxOzSbsGrE9emieNhUD1Xc396MJYKZyZdVLzmb9Jvf4E03IjIAq1R1e
-         q5dzjlVIyBx4trZtIuPS/BK1VEYLLawshjfG0B2SOr3/nSBtAYrXdysvlyV4Rxot6GWO
-         fyOablO8xjR66psrjv6TGSgMbjoVVy+MsQAV4rGfJTeyY+/7NV5Zlk6uknYuR67eLvFx
-         A09TeYsTk+a8vTYtcbRTHi5OhMWX8B6Tr1K6Qq6JTCpgVWYSfQuSFq1wbhe+kiie2vqR
-         1GSg==
-X-Forwarded-Encrypted: i=1; AL+hErHVcomPaIj9X3wKx4CnitxKKHMVt757izrDQK6pb2ne3jXhXcMYjSemID/OOCnYzFvl3ApU1rxKrajE1YE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9q/mdl83fQzi0/l5fSzQcq/DjbAL9MkcIFnUrkECvvZCvD2oFG
-	GoFY2gZujf22jFVo5vkV9e9/aDKN8opLbMKtJvpNAcW3eepfk3eemugH
-X-Gm-Gg: AZFdTZcLuUFAYSix9vbRWTHyJ7xw4A/pQw+5a3GusDRsmDuZ6NYU49sKks3rwSOpUvX
-	qBiad7YWCK7ScAfcLqdwWhWlfkdPuKW/lvq2bdnheuiJD6dLHdF3+THUG2VtEo1W+oMF9oAfLEX
-	rkJcYLoQesyMh6Yqk9L3vAH5rlmgH0Hbpn89dcKak7D0148+f8yFpPwBWZgjnY2YPwYBKCRVHki
-	bj4cP7Rem/9Kt+aAwsQGqg2JsSSWGYhx6W+DVNfWIXdNkyoVptINov82JpGloWpOU1TX8GHfG4L
-	PGR+3tcDbi+kg3QrgdAF/qnnz7Pt/rOFLvicIlsXpwfK1nFOpA7ZiScwv8CsyWpEttX00NffKWZ
-	JaKeWOPc+K3r4GeC8WotwmNNKzRZx/3b8hFrjAL6mGnTeunM2pm1sLvGkO+iDspX31CohFpKD/B
-	P6IBBiBeDonPhvRMAop91oBJLbl2waZ8Bpla2wf6G9SIPZxCVQJQcz9EuhNWXY+fH5ev7NRhIJ1
-	osjKEQtOF49r2S2W2O2Rh1uFX5Hd4SPYkx/GWTCFnflI6AlU8PKSPl0QiGxv2y1zA2qm7KJc32v
-	lYl0KbP8qCQPBieDbcCBUxgVEgeXnQEFWqtQALJR3CxFCEsra1DezPM49teiStyy
-X-Received: by 2002:a05:600c:474e:b0:4bb:69b2:d3df with SMTP id 5b1f17b1804b1-4bbeb8bef0bmr244579905e9.25.1796686282808;
-        Mon, 07 Dec 2026 15:31:22 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm25805548f8f.48.2026.12.07.15.31.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 15:31:22 -0800 (PST)
-Date: Mon, 7 Dec 2026 23:31:21 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com, Masami Hiramatsu
- <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
- <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
- <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
- Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
- <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
- Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
- linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <20261207233121.3be2a7f0@pumpkin>
-In-Reply-To: <axcevklltJ7smt4e@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
-	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
-	<axbZLf14HnDcko0K@wp.pl>
-	<20261207181941.3384cac2@pumpkin>
-	<20261207133246.566a3ae9@gandalf.local.home>
-	<axcMzCDtSkvU_6Oo@wp.pl>
-	<20261207151259.6856a23e@gandalf.local.home>
-	<axcevklltJ7smt4e@wp.pl>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jf42bwUM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E0D1F00936;
+	Mon,  7 Dec 2026 23:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796686461;
+	bh=BrPKX75OXGRGOJnRAHua/M14LGkD+PneG7FIPMLyfkY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jf42bwUMMjPDC400l7qYEGCvFQfYEyrfuxukM26109wEzNxvNlWhNJzibDojXrgSZ
+	 nuWxx+VkWbnVCuJGLXSnapyQKTY+vkxH+LvDQwpy3X82t+ntEIYt2rloUpHjZDR+Gi
+	 IXmy+rcxxbNUiGK0QwyJCgGb/KRzGSOiJ8FoRuWW0gp/+BLnmDVna7xnQKWQcXyEwg
+	 1+PhJQSE352Yu8+sIOT86l/ezdOGcuBTxev+IEu3Ji2ptqfajgPKhUhQI1E4XN6OHe
+	 17I6M8LlJY66oRgShBESST+1djn9rsQ/OqI6CtTwBbQ2C+S3ADpn56EZSZKi9gUnj+
+	 xnM4DNJ5WHsmQ==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 0EAF8198004A;
+	Mon,  7 Dec 2026 18:34:02 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 18:34:16 -0500
+X-ME-Sender: <xms:akIXa8CbdpQBLoaDc5ctm7E9D456dgTcDsb4kimhrc_Gcge454Iwiw>
+    <xme:akIXawHl6jyPD2rctyySJYJ625N9uYwohsJGFRbPP4sWjHq4gxM7p4s-vlEDHDx5p
+    8iibBOWyCTwJkhaJ0z8Mamfr-WB9F13BwmK37vcqAneRYeh0yAna-lh>
+X-ME-Received: <xmr:akIXa2w0W6hc0ovrG28iA7uT7TFLyWZf7jEqfycgZBhpboWxemrSPMwPj_I>
+X-ME-Proxy-Cause: dmFkZTGpDXYqCg3DkO8DfuZjvbsFtT2fUFVwbLgYXqQVcRuNKWKhmnPKbIcZAsFm0eqcPa
+    nKjcUHiaJQMsfaVqC/bMAEn9aqOh9QnTvdqAojfUOVezX0cSDg6aJRDeCD7njw4xQSCM74
+    3sTZlZfXIC7Bv9slAtzIs6+ZiA1s+h5xdJ3coewwhRtOEuxMI/k6XWyioBep17Gr0iQnK6
+    VhI4kBn4j51J/rPBuHwP+wZYpK5ngAKRIt6t6zJPApyG1gQVRZ5DJv8b/lgJ6Lf0vZqbsB
+    sLXci7mDIpRWS4RnIvgomajdrHlm49l1TcTu2NABbsJz0XbLtmGTwWI6I2CMMtNkEREKjG
+    wMPirlQYZyy7jZVbjFe+CtrTImmCp4/gEnZTo9DfUHXAWorMHWPYyJ45OcFT6vaJFBGY+P
+    rkRyP6vymc2fngiOvvDArsEr/mth1AI+j2Hb1qHuD9TsotunjDn+cMKc6LeIty97tSjOv/
+    I0Tgn2OztRO6KlosdoQbjbsferP7SVOb3/Vj4BoKGN1HIqh78lujboSULO2qf3OQQ9xO9N
+    Fc9BtuMwF3XSF96UqBJlDlLYfRTldlt3aMyBSSH7fwEUehLbANpu2pKBIwE9KT2tYrFiI1
+    BRxMbvBcpSq2jXqtdpvbTW1IG6tmXrg7hWc+21Am7DZv5+Jl/oc1lDsPvPew
+X-ME-Proxy: <xmx:akIXa41iQAwJSgqXnpeYwpaCldAap_qIgDO00WtHBSrDv5XLi7oIow>
+    <xmx:akIXa9PMqcIFc74b6H4e1BK4k74YDXZGOPfvi2M9dvvTgU5nf8QMGA>
+    <xmx:akIXay3S1ylaoaB2WbWVkJHIwSpYYru14nlRHST8odAFoWdRKgOXuQ>
+    <xmx:akIXa67No5PtHo-cyKE_ZHVDhXzd650svrO1JN4Q9mVoXDXwcAx53w>
+    <xmx:akIXa-dUr1ekXZdgJvbj-IU4gxvurftqW64vNYQ8z-Yt_OWzuYjsYc90>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:33:58 -0500 (EST)
+Date: Mon, 7 Dec 2026 15:33:57 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v2 09/31] mm/khugepaged: check for uffd outside the
+ i_pages lock
+Message-ID: <axdB265k2AcATuJy@shutemov.name>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,73 +121,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-fixes_core_3-v2-9-9aad65727632@kernel.org>
 
-On Mon, 7 Dec 2026 22:01:50 +0100
-Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-
-> On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
-> > On Mon, 7 Dec 2026 20:45:16 +0100
-> > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> >   
-> > > > Now, I forgot what's the issues to doing sorttable and removing weak
-> > > > functions to module code at build time. That would remove the need for this
-> > > > patch set.    
-> > > 
-> > > One possible reason is the build-time overhead. It has to be done for
-> > > any build module (or some program has to be run to filter modules
-> > > without weak symbols).  
-> > 
-> > That wasn't the reason I had. It needs to do the work at runtime too
-> > (sorting the tables). The overhead of this is really small for build time.
-> >   
-> > > 
-> > > What I'm proposing is essentially like:
-> > > 
-> > > #define __weak		__attribute__((__weak__)) notrace  
-> > 
-> > Yeah, but this then does make it impossible to not trace weak functions
-> > that are not overridden. It may not be a big deal for you, but it removes
-> > the tracing scope.  
+On Fri, Dec 04, 2026 at 01:50:00PM +0100, David Hildenbrand (Arm) wrote:
+> collapse_file() walks the VMAs mapping a shmem range to check for UFFD
+> missing registrations before filling holes. It does this with the
+> i_pages lock held and interrupts disabled.
 > 
-> Yes, that would make them impossible to trace. But we are talking about
-> only ~30 functions. All but four of them either return a default value
-> or have an empty body. It might also be possible to make those four
-> functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
-> that.
-
-Aren't those the functions that are overridden my a real function (with the
-same name).
-The ones that aren't overridden still get called and you might want to
-trace them..
-
-I'm not sure whether you can use a weak symbol inside a loadable module
-as a stub for one that may be in the kernel.
-I'm pretty sure that works for userspace shared libraries.
-
-David 
-
-
+> Consequently, a large number of mappings can cause excessive interrupt
+> latency.
 > 
-> > There's already work to remove notrace from inline, we  
+> Let's fix it by moving the walk before taking the i_pages lock. Hold
+> i_mmap_rwsem for read until the retry entries are stored, and take it for
+> write when registering UFFD missing mode on a file-backed VMA. This
+> prevents new missing-mode registrations between checking the VMAs and
+> installing the retry entries.
 > 
-> FWICT there are tens of thousands of inline functions, so that is
-> indeed a big deal. But weak functions in modules, IMHO, are not.
+> Move hole counting and retry-entry insertion into
+> collapse_file_mark_holes().
 > 
-> > don't need to add it to something else if there's a better method.  
+> Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
+> inclusive last index. Otherwise, a UFFD missing-mode registration
+> immediately beyond the collapse range can incorrectly prevent collapse.
 > 
-> I hope that method will be simple and fast (no code is the simplest
-> and fastest code ;-)
+> This has medium urgency, as unprivileged users can trigger it.
 > 
-> Regards
-> Stanislaw
-> 
-> > > [But have to deal with possibility that __weak can be used on data,
-> > > so introduce __weak_func define and use it for module weaks functions]
-> > > 
-> > > This should eliminate the need for handling of weak functions in 
-> > > modules, both at build time and at module load time.  
-> > 
-> > -- Steve  
+> Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
