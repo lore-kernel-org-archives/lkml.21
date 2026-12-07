@@ -1,116 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669807;
-	b=2lmovbpI6WtZ5Y5+cwjNpRcgi+LTGixAV1fC2n2O37Dxh0KBfvM/5l/2EFx7ktRTPzOx
-	 cDX9jYe1xIacZCdJRXScVeRx3URENwH8DGZjPqhuJ9tj8EbP9J/fFDtV5XUzATM6205Vt
-	 XGAgasuHcByYy/V6c2f5oIXIwjfA7T+UKvIt7JGMHT41E8+eBFRsfmuGQBhYlzs9ReNlY
-	 HHTLh1VabL+VOOPBlXv9jsouW9XI8ZzLPoCfxAEqIM+lVbaPgOAV5vMULxG1CG873uoYT
-	 ROmt3wagmMgj8S3jVJTQYek3ft71lgoN16efWtw5oYWBTk5wf5WakcG+38eINFrOt8g==
+	t=1796669816;
+	b=c26g3LMABwHHlFPhQGa9UiiKKb6m7AIV0ZooLVLRYvGqNfy9DNEk6n3EBewaleZ+lh5Y
+	 eTLwz9V6NWDEOWbzg2HofNrm8P2pnxgp50E8S05tHLugTdyyEJTOKqGZJHOS1MsMciwRm
+	 vm821jccBu5mOf1a2uBtmXmohlK8ukSFffug8HGlDEwFgpsWYuaI7R6AogDlQNSCWnMrG
+	 WLatMCumNyl7Z+bzKAXihoOrG0NSqacmzh0OVs0GahUeHBP62RHhI8k6Fb4Rcj/N/3bQq
+	 jWy8tTHbXs/s7jt7p1R8x8MXD4yQ+PxXfkh9W3F27DspLSi80hIzll2iHA+5+yH3/KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669807;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
-	b=vDXx5iils80flUVhV3L7XKIUV/R9OgQylwT6zeyF7niQ485ga3tcAQrhYfrwrmnxxcEZ
-	 9EjUOWt4IeJedda4Adkmi2h2RU2SFeHj6yAYDiJQmxSMXLJL4DwYsWYRXKdrKRKuJXRNe
-	 nbeDKKNRip7cJ5qY+vjXftZ6SayQg4XiW60FzPQXtqPwDlBCNXvZ2EXYilp19SKfraiWP
-	 94Hw5vK4rvH13SsRwQjoBU4YJqjPUsn5QRDRUrE6WPjLtT2iXJagJsZM/xig+uQaB8WjN
-	 LMoQoQNA2/RT4oZkXjqfmjxVSldpecknP6+TQqqBmwdYJ17OZj1syAWMZ8ze//0MCLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669816;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=BNkTf8qYkQGZXZUbigmbo9CO04WAo+cB/71D7Fu2X3o=;
+	b=iIZSJ4BFyZi1O1uXcpsY1kPvnY2FtNuWr/4s3ktoRDLJvwV3IjRnwqODn0Xf7UsnFqX2
+	 Dzf41zEtcSp9gU/F4l9t5cmR0Sc4KD6XtjRhVQS8AACekoh0IGYz3bp08CXcm2fJyGjoo
+	 IrM1eMvPJ5lAsQeGBgQfZlU/fSqRcibVrab/8SywjOgCfuOon9HEzMzSvfTd9cMFafxPW
+	 5joJhKGkeuz92pWN/yrBMU78bEgc8sXgO7XNhc8cvLZSEVz+5OE/9hG0tv8TR/1O0RyR1
+	 tfjDf9zl93BtydnxKw1kbnzo643+xULXUZ0tMviWdgZsWFvWs+96gWe+ZJyh9UXPvmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVZPSBMZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=da4T87w0;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A672B606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 18:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1706606A31D;
+	Mon,  7 Dec 2026 18:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1706606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVZPSBMZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C8D1F0093B;
-	Mon,  7 Dec 2026 18:56:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669807;
-	bh=+xQ2hnTOS20jjz7LsFC0Qo5u5eetkmLyrI2FpiBQCno=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eVZPSBMZ4i6+JN3d9xTwVL+xzx0jyZEl58kMqW6rL80mhFM99IQLvG7IezeGTGE9h
-	 dx/tfm4stSnOspETVHBUVjk9tHkgjQQOwCyTJEQuv/2icOZC39Pe7fBeFX1exf6aeA
-	 MreTzJ0MiKlYJRhtbhONROO03Zxb82+h63oxi94MzgYuiSMFzRFMgJ/rPtROsxcUYX
-	 vxXBW7lS8TvAQm3cn1DYx8zotiDTn+LK/JF+uyU5sp0/j3iT3BK5luLMnnp9XaiZuo
-	 1KPEsGwQqQm0ngekuazX9TxDQxkJQcZ1uErdEcwsTDEdSFOxM5yLExB8eL9aiAZToG
-	 +2vW05DeMFjKA==
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfauth.ams.internal (Postfix) with ESMTP id AB7A7198004A;
-	Mon,  7 Dec 2026 13:56:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:56:42 -0500
-X-ME-Sender: <xms:XQEXa6eYbcpVGTKSkxazbYLBJRzHZyQM1IIJQGGESf04hrUw3rknBA>
-    <xme:XQEXa8YGKUlZSYLPTjcf7pUdsCBE5prYoPJ5_RxZL9QjtMuDd0YXWmybW6YKGyH2V
-    ixt__FoBTwZvoJEa6rxHlKTJ4vMKVK9MB6iX47wkY5-joVCoRWURm-P>
-X-ME-Received: <xmr:XQEXa37ILo5gEkplesH6Vxqqej1Pnh6vWgjuau3hWysjVCA9_oWP6xsam8w>
-X-ME-Proxy-Cause: dmFkZTEmXPji9bUAbvtBgS/f39vYbXiViBbmYpunq79/ISoUOHzsvyK0++rMSMs0edI/sY
-    3SDGdBFEyNIUUfJkZjl9Ie0X1mYud2ljeaqSQkg2g+YZUeU78g6hGRP3YHRK+h+OdFTBZh
-    tOgDjrqd3BTsIsG0nRQAPAY2YXw+2gu7Vi9dgmg6HDUV/s2xuJM4UawGAZ+NCbiQ5CNWCA
-    7HRFD9PSQKWYgGS7xT7wJfAZNXd5YZBn4POMbnxpSNQwjp585LcwCO+9qwbS0W8ySmfAss
-    WELrVXJ+3HEdXzyMwGU4s7PT/bI1P8B3Ml9iveIYd9P6W1TH0j3xupxWpxxVdWBKcMjiAX
-    G5b60hPeKzX3IjVyahN+ADkgIx08DfXkmesWJGtvMGeV5M81Sum2vHmfbqZlUn9XstCfq+
-    Y9Bfj631BF8WFU8ba+Wyx1W6otrVcJmA7Hm3fp0hUHtw70VDKiNEwDnFmkCQSQrwSv/mYL
-    dBXxCTAr0e2ydlVIziDyWYRnZMc1BA8iiwrYBcgnOpUoGSDWT5Gc9v1G2TS0hlTAcFKhFG
-    sHl6XsPw9iG9tACAXyyOtb0A0yoevUhtBDmLkyYmKKTPGtXMy20VjrMLG73Iuj5C50ugS3
-    /fCFKU5ZqWoL4/gP9bhVvKkqmokm2k1WOK/l7KwvVMgJ2drOoM3KFxTfTsGw
-X-ME-Proxy: <xmx:XQEXa7-fquVnrthUAs495edeJGOkxIynIy5NEVUd038FHTfm8UM5Pg>
-    <xmx:XQEXaz0cLn9xi3Ck4Dlq_JZ3PBS8mecU2FaUAX_ZuweGu6gnbc_bDQ>
-    <xmx:XQEXa7RpKB4z0JWlWpe92H-6mjQNr6YWZI-4bwMrr18aDuV2S5gqAQ>
-    <xmx:XQEXa-cNu0vymSPRqGQ4jrEo16URJhFNRa7GfSxh-HnZVtmw3ib96g>
-    <xmx:XQEXa22wx6uAoJrem56k0cukUDeR6AAPSdWOI4LzLouFn3jQg8KN4FgM>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 13:56:25 -0500 (EST)
-Date: Mon, 7 Dec 2026 10:56:24 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v2 01/31] mm/shmem: count only the swapped pages in the
- requested range
-Message-ID: <axcBFKnzC3CBc6cZ@shutemov.name>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=da4T87w0
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a47b63;
+	Tue, 8 Dec 2026 02:56:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,37 +48,132 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] PCI: keystone: Set ks_pcie->pci before requesting the error 
+ IRQ
+Message-Id: <2294420F-67F0-421E-A24D-37076F25E66B@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 02:56:40 +0800
+Cc: linux-kernel@vger.kernel.org,
+ Frank Li <Frank.Li@nxp.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Yuho Choi <dbgh9129@gmail.com>,
+ Koichiro Den <den@valinux.co.jp>,
+ Niklas Cassel <cassel@kernel.org>,
+ Kees Cook <kees+treewide@kernel.org>,
+ Hans Zhang <18255117159@163.com>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-pci@vger.kernel.org,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ kwilczynski@kernel.org,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Rob Herring <robh@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa251dda86a03a1kunm3cbd9f181262c8
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTB9MVhgZSklMH0MZGENPGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
+	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=da4T87w0nx49uUEyCVp5xXq+ojof+9GX7DfSn3PApktEPpSfFKNwjtA9M3IUzNk+OMXiLBhKBd1LYpCKpI0iFYSc9r6lwTB3rAY+nUTbQDow9aKj8gE7e7hZr8yuy9vGXkIOCfmewPcLCvYcdgIExgquiUkx5zaRajaKfjZTR1o=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=BNkTf8qYkQGZXZUbigmbo9CO04WAo+cB/71D7Fu2X3o=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 04, 2026 at 01:49:52PM +0100, David Hildenbrand (Arm) wrote:
-> shmem_partial_swap_usage() counts whole swap entries even when only part
-> of an entry falls within the requested range. Further, when a walk
-> starts inside a large entry, xas_pause() can resume beyond its end and
-> skip subsequent entries.
-> 
-> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
-> smaps_rollup, especially for private writable mappings where the
-> function can be called once per empty PTE, but we can also undercount
-> it.
-> 
-> Let's fix it by clamping each entry to the remaining range and advancing
-> "start" to avoid counting pages twice, and by using xas_set() to resume
-> at the first uncounted index after cond_resched_rcu().
-> 
-> This has low urgency, as it only affects the "Swap" statistics in
-> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
-> 
-> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+ks_pcie_probe() registers ks_pcie_err_irq_handler() with IRQF_SHARED
+before it stores the dw_pcie object in ks_pcie->pci.  Once
+devm_request_irq() has returned, any interrupt on that line runs the
+handler, and the first thing the handler does is to read
+ks_pcie->pci->dev.  If that happens before the assignment further down
+in ks_pcie_probe(), the kernel dereferences NULL in hard interrupt
+context and panics:
 
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+BUG: KASAN: null-ptr-deref in ks_pcie_err_irq_handler+0x2d/0x120 =
+[kscombo]
+Read of size 8 at addr 0000000000000000 by task sh/76
+Call Trace:
+ <IRQ>
+ ks_pcie_err_irq_handler+0x2d/0x120 [kscombo]
+ __handle_irq_event_percpu+0x115/0x430
+ handle_irq_event+0x59/0xc0
+ handle_edge_irq+0x1a1/0x360
+ __common_interrupt+0x58/0x120
+ </IRQ>
+RIP: 0010:ks_pcie_err_irq_handler+0x30/0x120 [kscombo]
+CR2: 0000000000000000 CR3: 000000000b08c006 CR4: 0000000000770ef0
+Kernel panic - not syncing: Fatal exception in interrupt
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Move the assignment ahead of devm_request_irq().  The handler only
+reads pci->dev, which is already set there, and nothing else between
+the old and the new location reads ks_pcie->pci.
+
+Fixes: 0790eb175ee0 ("PCI: keystone: Cleanup error_irq configuration")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.3 in an x86_64 QEMU guest (KASAN, lockdep).  The
+unmodified pci-keystone.c and DWC core sources of that tree were built
+as an out-of-tree module (kscombo above) and bound to a synthetic
+ti,keystone-pcie platform device whose error IRQ line is shared with
+the 16550 UART; a second CPU kept writing to that UART while the driver
+probed.
+
+  without this patch: NULL deref in ks_pcie_err_irq_handler() in 8 of 8
+    boots with the probe window stretched to 2 s by a kretprobe module,
+    and in 5 of 12 boots with unmodified timing
+  with this patch: no splat in 7 boots with the window stretched and in
+    6 boots with unmodified timing, under the same conditions; in a
+    separate run with a kretprobe counter on the handler, IRQ 4 fired
+    57,678 times during the probe and the handler ran 57,201 times
+  a boot with no UART traffic prints the same kernel messages from the
+    module load onward with and without the patch
+  both module builds are warning-free
+
+  Rechecked on master (Linux v7.4-rc6, commit 292ac9b693fa) with the
+  unmodified driver, built the same way as an out-of-tree kscombo
+  module from that tree, bound to the same synthetic platform device
+  with the shared 16550 UART IRQ and the kretprobe window stretched to
+  2000 ms: 3 of 3 boots reproduced with the same signature,
+  BUG: KASAN: null-ptr-deref in
+  ks_pcie_err_irq_handler+0x2d/0x120 [kscombo].
+
+On master the patch was only applied with git am and run through
+checkpatch --strict; it was not built or run there.  A reproducer is
+available privately on request.
+---
+ drivers/pci/controller/dwc/pci-keystone.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pci/controller/dwc/pci-keystone.c =
+b/drivers/pci/controller/dwc/pci-keystone.c
+index ebf341b45cd6..ce5bc9a4ff15 100644
+--- a/drivers/pci/controller/dwc/pci-keystone.c
++++ b/drivers/pci/controller/dwc/pci-keystone.c
+@@ -1185,6 +1185,12 @@ static int ks_pcie_probe(struct platform_device =
+*pdev)
+ 	if (irq < 0)
+ 		return irq;
+=20
++	/*
++	 * The error IRQ is shared, so the handler can run as soon as it =
+is
++	 * registered and it dereferences ks_pcie->pci unconditionally.
++	 */
++	ks_pcie->pci =3D pci;
++
+ 	ret =3D devm_request_irq(dev, irq, ks_pcie_err_irq_handler, =
+IRQF_SHARED,
+ 			       "ks-pcie-error-irq", ks_pcie);
+ 	if (ret < 0) {
+@@ -1211,7 +1217,6 @@ static int ks_pcie_probe(struct platform_device =
+*pdev)
+ 	}
+=20
+ 	ks_pcie->np =3D np;
+-	ks_pcie->pci =3D pci;
+ 	ks_pcie->num_lanes =3D num_lanes;
+ 	ks_pcie->phy =3D phy;
+=20
+--=20
+2.43.0
+
