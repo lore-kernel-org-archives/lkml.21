@@ -1,112 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631093;
-	b=j/gbX5Wuw24aVhMuZui4xKEdrNnktRgQBXMAegXaIaSriRVUKosZXgqeQXjl/eCl2PAH
-	 fB7Q+cotIGDdwUv7tZe1buLz8d7DnO24B1ymMQaLUGPPdIxTJV394qDTrHrdoLkHNq6JV
-	 mdWKGcWddKEcfLY1KYIXMEUOLG19ylwe2bjVKn5tqmjnkvUKMGc0S1SLAx/AUxe+HuUgx
-	 9FXUV7Uc2Pbg1k34V48hp5G+MOuxOYyOHIvZp0iDQ96KY49BmtoPzuc9e03A1zFnZ5svZ
-	 rSEqKtyfGCphZFRTLLDr/9sNjZPdwCzNGZXR13dpAT4/JoPP6b83EE+PaHBD0W/qRrQ==
+	t=1796631110;
+	b=CURELx1u6qXJRD2f7jIFYaxtyCXT9AgJ7WFW8OpeGjWgY+XJpXAc7qKiZnp7EqamyHni
+	 fZfogAT4uE2LGTHHXEjsIqOp8O25ToEMPLVmdZi1ZBuc/Q28MP+sqOSLblI3lvni58HR1
+	 MX45l8g/Qa21ySElAkmOY78b/QkuiW6Fqj+nz4bqGwKCrwkG6Kc3jcrZ9HsX7OiWyE0z+
+	 2neUc+/Ds3vUQ9BU+H8R/Lh670BOpCS6LjLrJkB7p8b4inY8jH5O1dQA4LNXtuwE0+V/6
+	 U2ZTxIshMrWJC++aFQ2sHwooEEba9CHy7jr2Wf+VCj+YpD7qY3WnYp/qpyvrxOnsX8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631093;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Kbth4l1rGtWk4+kxikxZEHM6ZlOn7N2njaipHd3rmcE=;
-	b=Mohj+NQYykQ5Yg82PN9JtX9j0EdsYyQFGHI6CDZqqMfs+f8sHRnYbDt7uRS9WzGmIW06
-	 WNvBBDy1GGBO0BywzhYjftNv0MzNcjvR2G6aNxOCvq9ZZxqislgdJ7CZNhJyVzZVR2aUn
-	 ck88f4YSpqdVQhSrMYmOQuNisJ25Hz9CM/62pEFdGMRP+/nSe4WDYUy4S/+xbeY/+6qRO
-	 fmJv6ALQcbaOyr+toCy+ZU/wfP3Y+dFz+frAX3t+HCLP9Za0muogmZvLfdJZ/ls8GNMtP
-	 Zk7wLUSe+LFL4d/cdrUvlFrwCZf2USE6ScqjT/5xFbHjh1UeZ33KhidNOB6Sscqhb3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631110;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
+	b=BzIviersCPp0mnMTWW0q4Y7Ysg5qrOTAnDvCek69+XAKpRNzlmzfU5nGPlV+cpkEO3CU
+	 iDpj5kd+wHERSFSV6gkBYtlrnlm/XYjhcMoszRS8TgvE4i0QY0vxwP2/yTn9QCBteNhaT
+	 Sm1MOEGpKpST3251tQPSS84hUuntnFLBkH05clVzvf4ePJ5OtkRcyEk9jsvTeQGGqZJWT
+	 QNVt26+aKOECGoTx6xtMoazBrTZTn3LeYuwbuttsGv379u3aQy2VrQZfJspiwj68aDno1
+	 2hr3DFWj4Sisc2Eyarmlvj0WNOPXdajdfIscbeQ/nm6eJChLCA0zD+pKyIelirbqMRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZB133yyL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SgFjZ6tY;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/+z8NW/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB88606A32D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 08:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB88606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A989C606A31D;
+	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZB133yyL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SgFjZ6tY
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76ju0w904233
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 08:11:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Kbth4l1rGtWk4+kxikxZEHM6ZlOn7N2njaipHd3rmcE=; b=ZB133yyLBoi+P8LK
-	0kx07U4NLmnmK3DRIUUBlxPRtq4+AkpFuTuxi9C2/PRP0WyYrgcVkcwsrsjV7M8T
-	dE29+BRN2q6fBL5xq4ugfXHEEsNq8nJ8ZqFZhLR4SwiJrXh6OugyDuElhl5CCCor
-	BCoDvMyZ9JQKIxBVa9+B2VC6KU4ZC05NdRhE5NMLZkfS3BGOXXa7uOcEADyQqs/x
-	hgdba1vrhawVLfCrcmapSuEWwKPxtJLZEF4h+cIcImqTDqGWQTeb5UF9dDxwilwX
-	yDT78QvLUrVue6bUTZcovA8wPc8TrNoIeuXLxwpcdMpUETRq/RTqPIn+H2MCKMiO
-	RNcBHA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvxgb8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:11:31 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f398eed127so15470785ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 00:11:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796631090; x=1797235890; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kbth4l1rGtWk4+kxikxZEHM6ZlOn7N2njaipHd3rmcE=;
-        b=SgFjZ6tY91fDzZ/h04eoZCF4KBVxeWTn2Y2ZTYNi1GDpjwJmFzlXTx5ieS6Cl19NyB
-         x/AGRvbZroShhmGsofyPlTawWH19dKnckPOb0ekbGd+xorrtzXTJssZqBMlC2dkYfwsi
-         F2Ks93DtWcYrb8Ce8op62Dg2QGycr7ec3q+qWZKbua1i1GLMp4KRMMRUfLl9RW1a4VF3
-         +Pm01eT4TpjFMDOCpolpSck0OoG8kUz1EmoyTJGT6Da+2FiZBZLfjkWL7RWYP85OukLe
-         UEYG6n/YzJd4VKbdGELuwB0HfRTHpxnld/kQFf/NBnwcwsT3OcISStEtNA43uF8xZ/DT
-         2KUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631090; x=1797235890;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kbth4l1rGtWk4+kxikxZEHM6ZlOn7N2njaipHd3rmcE=;
-        b=I0v060BtUEWcaP/npkwkzYmAhFnHJpd9rAtnphGFpycXQ66JU1aid+KlpjFZ3jJhJG
-         0YO3wkw3BsvOg3pDd1BRFAarAfrJwt52/ZPOaiSnptgf6u11kUkQrl5OezuRJItd52nO
-         7RHYB4EoQnSe51F7HbQppsfz5zGJaNw9tc+cLmu1c6utyNi6+0nhQzU8ITqyij4E+/u4
-         tfp06SExFmlUoV8+TgWyvwmuRgrs8aieZfbpjlH7gdNTHobWXoW5RIC+CYWe0MraSG2U
-         c50zCDiN7OV0CTGSMdZTtvbAf8zVaE+1sJKIASpMtzY1dnmF1NCXbNCO4UGcQFQQLrbO
-         KN5Q==
-X-Forwarded-Encrypted: i=1; AL+hErENPFewD9Sp2+bDx2yT1/0YJDv537YaFyYZ90tiaL3btw1xRgm5j6Pb85hylvHfnCQyHb5wC4z8Q6ZUTwU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQKtJBxlAIH2AnLIrRxItcmwKZxrKI64tewyhj9AqwCjYMGHJA
-	NzvGiDV0w6BbcSWQ7t27eLgdK4cIJhMgkL1YMNQqH4WuS1DuF2KveB4TnSkjWpLq4cAg2mdgB+1
-	pxJaprYiBYyLaK7EYOYT5icVyEeo+g+rSUZ7uBAI2Vcbwo+JCQ3Nwp1l80uaMs2mTsBM=
-X-Gm-Gg: AZFdTZfY/UxK3q3PyDku7BS+5Qg2QsY35yH6x+NwRIujsApln5bmY8c1gQz7ZHP9w1V
-	7UONpkturMRZc+NxjHAOAAtyqKWTVmMIuNcJfCXmhCN35/JzG12k5ZGJ/TJ3xKtcMGe8bQjYpbJ
-	3RSE8mC6gZiTrHGyrBdzsssj322hACf1kLMYOI8pJyW9sn+Wdwnlw2bwkosNPomr8UUR5G79s8f
-	kwK9Ft9RtxnuxU+n7xNYXyJxBCo3egZ4gPCqNzZa67Ks0hhFgGV7PhRl3TK72FdLz7T0LCEoyng
-	+KsOi4b3NZru74oihpDrOC+pvomXqjrap9F0qJK9n4k++WqsMc7ps75+0ugaT1sX/WSBcoxNRHE
-	/BnpTiY9Yx0vbp54rOVCt0mLa2Njxr0Ss3aU3rDuTT/NYSPKfwNMVf5w7/aSHYZFxstEyi0R19/
-	LB7xo=
-X-Received: by 2002:a17:902:da90:b0:2ed:21fb:e764 with SMTP id d9443c01a7336-2f1ba13c22dmr97789525ad.16.1796631090327;
-        Mon, 07 Dec 2026 00:11:30 -0800 (PST)
-X-Received: by 2002:a17:902:da90:b0:2ed:21fb:e764 with SMTP id d9443c01a7336-2f1ba13c22dmr97789315ad.16.1796631089829;
-        Mon, 07 Dec 2026 00:11:29 -0800 (PST)
-Received: from [10.204.101.118] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c626sm43216475ad.35.2026.12.07.00.11.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:11:29 -0800 (PST)
-Message-ID: <f183e2e3-5c9b-40da-a235-764049ef5927@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 13:41:25 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/+z8NW/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A181F00936;
+	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796631110;
+	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L/+z8NW/M9hffgUttC+RLdhAaLXfov6SkD3Qd9LYZpOyVBCpbJ3+VtLJz2fJMYY7S
+	 43qTFn45ODCKAr8QIFd1HrygqpVKv0xz2NY1mJFhDJPRIdJihsGEXDazhxVVje3D9b
+	 fFFDnO1QRU2NQaF91Vas1KG6x1K4uYs43IqPD9sZU0Nm7o278WGGENlfIfWgvI0D07
+	 EP9iGhKZgo26mP+sfC7hsmJYjtW5h3gKE7QhmiCiHh7YJ2f6NriJuGtwTwVBGYz7Fd
+	 zQMhYiF0NhOPABlLkQDwsIeXha2rjmO1HJoUYpdz1KX7OQFRM7sWoALAqT1n+A/VH8
+	 3bl/LQytvynlw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xaTp3-00000007AyE-3rlt;
+	Mon, 07 Dec 2026 09:11:45 +0100
+Date: Mon, 7 Dec 2026 09:11:45 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <axZqQY8bMV_-exyY@hovoldconsulting.com>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,106 +106,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 12/13] media: iris: accept gen1 encoder output at a
- non-zero offset
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261204-iris-vp8-v2-0-462f9b48d246@oss.qualcomm.com>
- <20261204-iris-vp8-v2-12-462f9b48d246@oss.qualcomm.com>
-Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261204-iris-vp8-v2-12-462f9b48d246@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: KgkGgrpHK1w-rOmIo42B1RLFv9mEQ8lC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX+LrM+XNVaUNZ
- BAkkO3mKrAjOEPEOlJyFHLzWjrLtlgZ616NiSv7H5ykpjhi4I6Vq1Gc/sywtKU0yukhnJiTbI4O
- PxxWId2bUlAl1Q8M30c3nYrM8gzlclPiQ7E5gS+SonuVqooM+8i39L2xTzn766org92PmbstxSF
- GkfAH6ySZOEHpTBZT2H4m7bpIdGRYOJz51tmQ8cM/r2DazSsnA8UFANv3tZT6QcwX7KMj2nTGps
- qJjQIYQBwpGwXV+oBynzwiI6BNmn6FRTQzv5NEIUgapt77hjKBqqrpo8l6ISrmsAy9DcVoXA0ex
- ibjaB/KgMff0BeJNMsYijqMHArDHkY5qYPpHSXtO0OFpDwmwx+VwzTCt5qwWNdnocFF03NKnseq
- 7qLh6nD5oySjc3Ho5HKNPHzgYvZvDrTlSl9tuAH3VnG2NtsL8EAHzaiXB93tyNlMA2SO2MsIiDf
- 7aZl3MjBQDYSqO5r0bQ==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b166a33 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=FQIZhgJsgb4uwbOiQGUA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: KgkGgrpHK1w-rOmIo42B1RLFv9mEQ8lC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMiBTYWx0ZWRfX/v9PdT/e4cCL
- eikDN2AO205lZ9hbbaOPA5Ix3rk+0WP4KQMnLo2gk5A9819pGSgRnuWp8qIP/P3KgWvVYGLpMyM
- aowV9lxbCp2UyvoCNJnH1+D2z0dLHik=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070022
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
 
-On 12/4/2026 11:54 PM, Dmitry Baryshkov wrote:
-> FILL_BUFFER_DONE handling looks an encoder output buffer up by its tag
-> and by the offset it was queued with, which is always zero, and reports
-> the payload from the start of the buffer. Firmware that returns the
-> bitstream at a non-zero offset, as the Gen1 firmware does for VP8, has
-> every frame dropped with "error in ftb done", and the leading bytes would
-> be reported as payload even if the buffer were found.
+On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> Match encoder output buffers by tag alone and report the offset through
-> the plane's data_offset, with bytesused covering it as V4L2 requires.
+> The USB-serial core allocates each USB driver on behalf of its serial
+> module, which deregisters and frees it during module exit. Registering
+> through usb_register() instead identifies the USB-serial core as its
+> owner, so a module reference does not retain the driver's allocation.
+
+The change itself is fine (and restores the original intent) but there's
+no mention of this patch in the change log and not clear from this
+commit message why you want to fix it now (e.g. as nothing takes a
+module reference until later in this series).
+
+Note that this will also affect the async_probe module parameter which
+will now control both the USB driver and the USB serial driver.
+
+Also it seems most of the findings in this series are LLM-assisted but I
+couldn't find any mention of how you used LLMs or links to Sashiko
+reports etc.
+
+> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> Keep the module name separate from the USB driver name so built-in drivers
+> also link to the correct module.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 > ---
->  drivers/media/platform/qcom/iris/iris_buffer.c            | 3 ++-
->  drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c | 4 ++--
->  2 files changed, 4 insertions(+), 3 deletions(-)
+>  drivers/usb/serial/usb-serial.c | 4 +++-
+>  include/linux/usb/serial.h      | 4 +++-
+>  2 files changed, 6 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/media/platform/qcom/iris/iris_buffer.c b/drivers/media/platform/qcom/iris/iris_buffer.c
-> index b5588fd8997e..da8f3bd37f76 100644
-> --- a/drivers/media/platform/qcom/iris/iris_buffer.c
-> +++ b/drivers/media/platform/qcom/iris/iris_buffer.c
-> @@ -920,7 +920,8 @@ int iris_vb2_buffer_done(struct iris_inst *inst, struct iris_buffer *buf)
->  	}
->  
->  	if (V4L2_TYPE_IS_CAPTURE(type)) {
-> -		vb2_set_plane_payload(vb2, 0, buf->data_size);
-> +		vb2->planes[0].data_offset = buf->data_offset;
+> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> index 4a19621f08ba..ccbd0875339a 100644
+> --- a/drivers/usb/serial/usb-serial.c
+> +++ b/drivers/usb/serial/usb-serial.c
+> @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+>   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+>   * @owner: owning module
+>   * @name: name of the usb_driver for this set of @serial_drivers
+> + * @mod_name: name of the module containing the serial drivers
+>   * @id_table: list of all devices this @serial_drivers set binds to
+>   *
+>   * Registers all the drivers in the @serial_drivers array, and dynamically
+> @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+>   */
+>  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+>  				  struct module *owner, const char *name,
+> +				  const char *mod_name,
 
-After this, data_offset stays set in capture buffer. When userspace
-queues same buffer again, I don't see it being reset to 0, so old
-offset is sent to firmware in next FILL_BUFFER, together with
-full buffer size.
-Could you reset data_offset to 0 when capture buffer is queued?
+Please keep owner and mod_name together here.
 
-> +		vb2_set_plane_payload(vb2, 0, buf->data_offset + buf->data_size);
->  		vbuf->sequence = inst->sequence_cap++;
->  		iris_get_ts_metadata(inst, buf->timestamp, vbuf);
->  	} else {
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> index 8de6d86e7c66..4d4bd5fa92d0 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> @@ -533,8 +533,8 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_inst *inst, void *packet)
->  			if (!(buf->attr & BUF_ATTR_QUEUED))
->  				continue;
->  
-> -			found = (buf->index == output_tag &&
-> -				 buf->data_offset == offset);
-> +			found = buf->index == output_tag &&
-> +				(inst->domain == ENCODER || buf->data_offset == offset);
->  
->  			if (found)
->  				break;
-> 
+>  				  const struct usb_device_id *id_table)
+>  {
+>  	int rc;
 
+Johan
