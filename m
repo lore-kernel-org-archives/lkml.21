@@ -1,103 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649379;
-	b=TOlF+avYxDvECV0rN/mbPp3jdvHb6p65wlhYDI8pTT9fYuoaSoTSYHB+wgGdyxbzaTOA
-	 Gf23HYXuk2I3MVl9q6xEoMxg87cEfAE1nBxBVJ6/6Rh0B1OcnDdNAh+IDPkk+h4oMdcMT
-	 2tiV3EzqEjUYrk9SA2NgmfpJ2FSr3n5qbuhjA9kfHFTKvbIqRdp7g2Zee80P6DF3SUaj6
-	 /Q+6n9PTfVT/xuZWoRBelgm+Wcxg50M7OfXw8wrgD8hJZzKGuamS2+OiyRSIUZc/0RDxt
-	 RMqZ3a3XbJHrjdhuQyguDYIeV9JPy6kaujN1fdHzafRbEC6A+aWHiB09QXuhQy4AT/w==
+	t=1796649455;
+	b=R5U/qzXrJKjiDrlbfeCtBKT25nswHQpfrXfHhRakwI6U0blbIOLbii91Ns+oTrzHtE1M
+	 4Fkrcipou3xnZv0v/TcZHdEUNCci8UR9L48KGCqmwfn27XDNkdQpDVBed4fIdzOt4XjVG
+	 GyqSg+8O7Tfb0HFPubJFjTBbjMJGuSlVjvt+fZtvnU42hYlY85bbQKVrfLr0815/8xLgl
+	 OoW+8vGHiKRZ5vIlTy1aMVAOxhmiJphLWd1qpSVPhnCP5qdFuNyVuy8Y/vXFjJurRNfLu
+	 oZ4uwCy1yC0VTjNzRsOro2j05oehl251CE69/WJIMBb4XEUr0KPdJl8jLyrrwbHMA1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
-	b=KCYVyzPAsMcM3C/KEflg8eLrkxPy5Fkq6tXxq+Pu1bWVrcfqmGYCB0FKcWd807/r2uul
-	 LZUlfUJ5D1OgE5enGW0d/82TAbFNxZ3Op6gb04Bpo9+uLrwlnq/whehcpVnR0KJkh7xuX
-	 jos4oR01GGMLkHE3o3JDhcdXx1xnc3wbKzV3attrNSJb0Nor14wvyz0ZFUSCd9OlyUYkr
-	 kzkMANeDxPatRYzhzQbMX8dOC+eK/h/Fyj31+js5nY+qMFMlFwOklONMMu8cjW0Auu5i0
-	 HUU/uhylUCPqRji1H5xzaYI3+2Iu9YNAd5s33b88p64tq89uFn9DuP81NGHVGZWXLlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649455;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pf0QolfmuQDVIS55i3jKLIteeydKjgmp5cBfWZyqP+E=;
+	b=qkOd1owprTJHinl8lqV51ZsiWdju/52+9SdsswoklDjVK6MHnfOU+6uorP/lhgJ8H6lm
+	 BeBI9wy6KQuECHHM9R2DN32tlow7xv+Dux9vdN7dbrm4Jy/CDrvs3nGpMUn6EAmmq7P/Z
+	 s3A8pb2cVg2Sg5MSJ3nc8+6inBhX0xhhyDYCPJIInBnD/qHh2ijDWB7v3/GlsawezrkaQ
+	 xPobVMQDQihLdzNbRreXur/KRrZKZdlydeSxTdd/MLxWs4qRKnBX8YI4mT3pfo++GVe4E
+	 PIWEBeH5fciGDE1+8jGOyk1ORsxU7U+tHSLBwgn9PIkgftvrvmUKSWQxS+XwaJ8Nipw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hh3gQk4j;
-	arc=none smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xfdf+GjA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="j/MnLfvR";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD60F606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD60F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0E4606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 13:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F0E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hh3gQk4j
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2386129e87.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:16:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Xfdf+GjA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j/MnLfvR
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7CdNOI3642051
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 13:17:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pf0QolfmuQDVIS55i3jKLIteeydKjgmp5cBfWZyqP+E=; b=Xfdf+GjAa4KlKhSg
+	G8JAV6awuQssaWiTrOnIFuA/RAxHNsX6YPA4d87rBIScd6d4K8q0AhUfESC/dgYM
+	RyELAzTEVyLCNmVDbSHxTmU3iqhyrFWy5v41lIncDRfSKpT0hVNVAtODgbGMfE7o
+	tuMowSHvVb+e885SGF3sibGHNuxL35bYzertFhGGiBs4YOBtU0xqiEVcwJpVO0Pp
+	9W6dUkMIDifKcyv83m+Tv9KQmeGtIzY/jniKQdpGaX9fUxtS4o7C0vxrnHbyPiKs
+	nEvhLRmvaWYaaBKqA+aLS2QT8UNKCFt/bPQ9OyBCNNw5Hsbpa0gyD58GqWWSzAB8
+	+OQyKA==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e845m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 13:17:33 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99edaa71f8fso55345241.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 05:17:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796649376; x=1797254176; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
-        b=hh3gQk4j4uhlCWdjsEyn+ws5HQSz29roGMgvrQ26JGZHJivInpT/lulAUuFXvxF9n8
-         VHXRrWp4q/Z+S6UiCaM3d0w2QS2bsK4dpAyL7U6O3KAiyVpVUTuG/HfTiP0w08nzPfv1
-         Js39E6hyEgcGL3ZastPBw02QzQddxe+0pwOggHRHza5ocQUtu6q8uwc24WfvAe+pm8m+
-         5Zt0yXahM4U878hR8aONA4tBqpPknk16OZelAz8I2Rna+6mQ/YIASAomGMPp/pJXg+t7
-         /R/LU7/A3QWdaCu2SuMrCIRaxWyvCXb5d8umnZkZnfRu09g4zyP7N9df7GDr761X7Jy7
-         EzHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796649376; x=1797254176;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796649452; x=1797254252; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
-        b=kboL1Dxl398ngZNIZHQ4DPiQM/fOkfsDO/OvdeYoC2cVDOGMLBe5/txBTdkzgkT9kr
-         oqSyX9v8+UDJPD1ymGYOSMXYkgpvbmmlR5DSoB3Ggm6D4BddL6E90xKsMl/6LOOs9YEi
-         ImJEJFkWpf24Z/ago/q6ZxoYZ7y7nLLoMWvHCbZJ9c0nCj+7S/ZfwmPtXEiZP6l2ThyI
-         MEBbuws/k9Zn6msRt3jrQx6DI8yjZEPAsPrPH+jMPhQ3iGq+0G03eZKKE7wxALAs0RMT
-         Gt6I3jLwqYum2N09z6P275XzrbTmAlBKzjES1ae63i/Y9op9QhcYh9xwSGGdPEHBWs1m
-         yxTg==
-X-Forwarded-Encrypted: i=1; AL+hErFvVfOvjSskmIfhbLEUJs8fA02vUXEbKzZ5jK6jqTZuqVpsdjE189wToxKTk2FVpHbU7Qjj6/DygvD8sWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHO/jiBeywxVxJqMp8LCZn3hyHMMif4xjeTrUqtDQjmP2pP62+9
-	4BtJ8RMVFR3eeCe1YAQSsV9nzhyN+glRCbS/2I0+3LLC+mdgf/7ll609oBa6w7hvBks=
-X-Gm-Gg: AZFdTZezHIK0SRMD6iW9mEYLjTSf0yHvOfo+3S6rxJ7Un9+bXPkv35bgsOMiO9J890V
-	senSeyOd/vC4+ruqhWfpsUAAdkYqmWK6mPzj+0WpocV0wjNAUV6zDaV9I1OgFHWwrqpmmohxcdY
-	gdPsDY52qv1CGbCwpFfjZQw1xSZ/8OpBpXJb5oLDpGqStdNoKetZYzudreGQfo0CV2T1bSO2QrW
-	RNDV3VS0snykFyQvMy2PoFEFsH4nzq0BU2iOmSJKFKzV0Zq27xss6AOQ51ZlZdjamaQEoAfTcwI
-	zpnNc8FLfA9sCjccOIAOMC0mgVDr6ATLR4778YvW3ZW5+rPdj9JfRAG0T8ZRJIs7Dhcz/QtAQak
-	uLuEwwh0M/KjrwLd70B7Wb78zt2KO+rnHRKzBoxLbkLq8xKtr5DW+le37aGNMlKoRuaVVO70TOe
-	4C1+Fd+1YP+KBMY8zZbwHH2/k3DUjdcvkRjpCL1LfGgwMJ6EP82KhWImpZeCyWBBkeHEya0jloD
-	hjzOFv2t5AK2/fYnzBKNWHFv7GAZhpS/3rVtaU+hcVRqUkap39sNWR3I9YpkLYYFuoAYnSTT8pV
-	ZwMI3hhNSOnjYZqQnHyIq1VZ2JyhmECxVNKh
-X-Received: by 2002:a05:6512:1243:b0:5c3:2502:b4e0 with SMTP id 2adb3069b0e04-5c3861d729amr2566458e87.59.1796649375851;
-        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm1655905e87.77.2026.12.07.05.16.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
-Date: Mon, 7 Dec 2026 14:16:09 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axat0UH0kEm5JNpL@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
+        bh=pf0QolfmuQDVIS55i3jKLIteeydKjgmp5cBfWZyqP+E=;
+        b=j/MnLfvRa0rbfaDnupp75qRaoD9ZuMyOPbTjn/pZHp3/00RJoVs+NGTU13MrQ3jGLU
+         Nd/Y0NuctEGMy/apm2wpqgTcfFxfqKGPwP9nJviyVt7AOp34TAX4atPht3styaSnjEJA
+         X+COVUFEiWlEKNIYruNs2a0dGM+L0XhDvTa5P0s1fgo+QyC/rP+bI9S19I34sCFm+o3h
+         w7tJVYQldiVuW/vQwuZlfy5hePU/Glsq5Thm4ebOdRU5xYQlwGf/bZu7kJZhm8f7yHbK
+         1OKseITaUYI95zjrAWli3uev7PN1BjVQ1dQzvTuKGjFfqgUHtk0zv/ykhfCAV82Sfeag
+         X31w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796649452; x=1797254252;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pf0QolfmuQDVIS55i3jKLIteeydKjgmp5cBfWZyqP+E=;
+        b=eejAEVHG4r4cOvUDUD0QmQ5N/9s9hdgdYFWClfjRshyxq3I4KB4PmRFTFyegCqDrqM
+         Tyigvw5Ii/e8t9BZrLLR7SBLlu9Umg+18aiOTiiytWqCQBYTYmL5SY3NsVRHLF+jyLNb
+         AaQAQCgnD+f3Bsj8WSoOeW4p7ogwOipxAYZLZ0Z+xYL7acWrw3o3GcWo4LduLUAMz8QD
+         sZWcRKtpLKNCcf4FJEzAJ41Wuz1ga0nQin772uqm6j7kt1Gura7LAirSb+q52v0tiXxE
+         1YXF2jHPFWQVZEf/1l3jK1PxXmrrBuTmnrN5RjdVWZ2EqeUh37dnTJqzhcYTk6I+s6tz
+         8ogA==
+X-Forwarded-Encrypted: i=1; AL+hErEvMqqAGPqV4hzHXD8Iir8kudUNpVsy22Izk58Yh2/NStfAj5RYU9OIvn1pqvsJVqb/4CMp47mzbxl/TBI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOMlcY7EANve4H5vl95R/hDh+Son+v+IGnnoE76V6zwv0XN1wx
+	qVJB1RgX2hO9pWf0OvRA899AUeoz2oVO5UkpK3hySyEUnrNO1/qwyyI1FsaKq/jpeOSRECPeFN5
+	dTVJKUOI9ZB2iZjdNdT64r2eLX5Nb/yFgMWxUvhByjmE392epgWSwvHcVEEDtL8ZM0qk=
+X-Gm-Gg: AZFdTZd1ehiiRAXmyO7fTA+SfXg5Nl1C4ixqR3ZdaQsY5D1gF53dCud/gB+HizW9FLV
+	uq0F/9EcOIuqZhe7oTU/57m1WyBfr6cq3egXu+PWitY/c9XgC2ptNAlq6oTGl/43IiIR8DGOSzm
+	wA/uikKVMZj/nRintRlHRLO+LIcoLqpgzizjVFYdRDG1LycD8MdDgjP3xGsDtvr4AC8N+azrDw9
+	BVUFHDqf2/aZogauj8I4zziUxSOlB5EyEjxTORjQMUIN2w1uPmC9s63JgBp2PdSlqI0BXJjmwJV
+	aTC9l4W8o1NQvVICRU/K1j93EeInN4rj8G5rZvTOpobL9ws2MMeSl8zHkaTWwgi5UUptxRm1kdi
+	/tIrw06bQjh4AoeOpTtaf0nGi0jyh7kYJQWwro1B627SNSk7m7K4Arat4zkTF9TBeIOqnOw==
+X-Received: by 2002:a05:6102:a18f:20b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7db13e5be90mr1714170137.3.1796649452290;
+        Mon, 07 Dec 2026 05:17:32 -0800 (PST)
+X-Received: by 2002:a05:6102:a18f:20b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7db13e5be90mr1714157137.3.1796649451874;
+        Mon, 07 Dec 2026 05:17:31 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb3f85sm3179873a12.4.2026.12.07.05.17.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 05:17:31 -0800 (PST)
+Message-ID: <71707848-50f7-44f7-8a9c-7a16a8d294db@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 14:17:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,102 +115,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axXPfQwlEwKsXy0-@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] clk: qcom: mmcc-msm8960: Fix vfe_src MD and NS register
+ offsets
+To: 0x200kb@gmail.com, Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: linux-clk@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261207-lumia-01-mmcc-vfe-v1-1-ba3bb6118e03@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207-lumia-01-mmcc-vfe-v1-1-ba3bb6118e03@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: LkB8WjZ2hz-izrF_J1wATthdu_gKSvbT
+X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b16b1ed cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=--LMsirMEU9vzoA_lfwA:9
+ a=QEXdDO2ut3YA:10 a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MiBTYWx0ZWRfX5698Mk2TGs8C
+ 4H3dnuEAROCfJ3+G1MFA0gAIANI0WZFSpnY0oZnSF4SeyQAJkljjt/IibxlGyYFInmneB89JAXi
+ Hx8FvwsMHXIS8v4YwoWLzL4otaGooUUoH5DdhLumLSdPVN80zGKbTTiho+IZ2HcBxHuRZWb4hFt
+ F12QcmWcMBxOE3xByeLxRDuujplxflxcdSVgeGdidqj7fA5dOJt0Jmq16HrXZa1Hy2ZnWlJEWc0
+ WpyJBFEvAK+SUPVEQod+jlO3+2SFyx5oxGj+Eqhz4XqCHoEZDcQT/vU1u6/DkcnfnOVxP2dYiGJ
+ JcmQqdvp5UncHKXI7veW7rjNTi4dKYNd9ClsaGCiKCDdB2E2DSOzh7pC467aaISmlLFWRxQ/cUk
+ B4rk0SdVvCgdL1GNeUf9AG2nqHB4bQVctdntKwTCu2HPupr8holIjsmmD4JBsknsldF/T6FpFNu
+ WdhR1WMTdJx4mRdVIGA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MiBTYWx0ZWRfX4Qqqkm8DFo9d
+ JtbDZOH3Id7/oXfy/xn0p31tciFsv9tX2sG2T7wZ7HT1q6fYqFvN81tBQGq19WJajuD1XnhTuUG
+ fPCEbKYDh0Aw+pQTU8ilfmas9btnvPc=
+X-Proofpoint-GUID: LkB8WjZ2hz-izrF_J1wATthdu_gKSvbT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070042
 
-Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
->On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
->> From: Jiri Pirko <jiri@nvidia.com>
->> 
->> Linux has several attestation interfaces, each tied to one technology.
->> Extending a measurement takes device-specific flows for TPM, CCA, TDX
->> and SEV, none of them discoverable, and requesting a signed quote takes
->> another set, SPDM included. A new root of trust has no logical home
->> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
->> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
->
->Here's my initial thoughts on TPM2. I considered this additionally from
->SGX perspective too but that hits the wall: the trust boundary i.e.,
->kernel TCB is untrusted in the enclave threat model.
->
->This one possible breakdown for ctlv-attestation-tpm2.
->
->Protocol
->========
->
->/dev/attestation/* should be auth and policy session free and statelss
->meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
->but not operations such as TPM2_Create, TPM2_EvictControl an
->TPM2_ActivateCrendetial.
+On 12/7/26 2:07 PM, Bin Kong via B4 Relay wrote:
+> From: Bin Kong <0x200kb@gmail.com>
+> 
+> vfe_src declares an M/N counter (.mn) but omits .md_reg and sets .ns_reg
+> to 0x0108. On MSM8960 MMCC, VFE_MD is located at offset 0x0108 and VFE_NS
+> at offset 0x010c, so rate updates overwrite VFE_MD with NS fields and
+> leave VFE_NS unprogrammed.
+> 
+> Set .ns_reg to 0x010c and .md_reg to 0x0108.
+> 
+> Tested on Nokia Lumia 1020 (MSM8960) while bringing up VFE33 camera
+> capture; before this change vfe_src rate updates failed to program VFE_NS.
+> 
+> Fixes: 6d00b56fe8c6 ("clk: qcom: Add support for MSM8960's multimedia clock controller (MMCC)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Kong <0x200kb@gmail.com>
+> ---
 
-Agreed, that is what I had in mind for TPM2 as well.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
->
->Signing
->=======
->
->TPM2 has no implicit quote key and EKs cannot sign (they can only bless
->AKs).
->
->Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
->blessed by an EK) is what I see as the only possible option.
->
->Evidence 
->========
->
->Initial right of the bat specs:
->
->- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
->  key object.
->- auxiliary: signing key TPM2B_PUBLIC.
->- event-log: firmware TCG2 log (base spec should use a generic TCG2
->  name rather than 'ccel').
->- cert-chain: EK X.509 certs from TCG NV indices.
->
->E.g., in this laptop:
->
->	$ tpm2sh memory
->	HANDLE     CLASS      DETAILS
->	01c00002   nv-index   rsa-2048:sha256
->	01c0000a   nv-index   ecc-nist-p256:sha256
->
->	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
->	Certificate:
->	    Data:
->		Version: 3 (0x2)
->		Serial Number: 1298017026 (0x4d5e2b02)
->		Signature Algorithm: ecdsa-with-SHA256
->		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
->		Validity
->		    Not Before: Sep 16 22:18:38 2020 GMT
->		    Not After : Sep 16 22:18:38 2035 GMT
->		Subject:
->
->The drawback: while I think certs at NV indexes are common, they are not
->unconditionally there. However where I've seen them being loss, is
->mostly gaming desktop PCs, and I see this like a data center feature for
->the most part. So would not think this as a show stopper either.
->
->Measurement registers
->=====================
->
->Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
->when the current locality is not allowed to extend a register.
-
-Did you think about NV indexes measurements (TPM2_NV_Extend and
-TPM2_NV_Read)?
-
-
->
->Open questions
->==============
->
->device-get assumes the list of evidence objects is fixed for the
->lifetime of the device, whereas user space may make an attestation key
->persistent with TPM2_EvictControl after boot.
->
->Should a provider be able to update its evidence objects dynamically?
-
-Yeah, this is changed in my working tree now. RFCv3 will have this
-dynamic.
+Konrad
