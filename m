@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635757;
-	b=Rv65L4QBSDOGwMFP0t5E8s/Dp91KJpPWRS7jkGHYhtsEfjyymQXRtz/ESX4+kl3W1jKD
-	 dg8lgBtu5Ez536mxoTzIWc37f7hdKHuj7huKWZeE0XPS3mmWFkQXYR6EJ5xe9tLIZ5aGL
-	 W01SuNH0W0ZOUJ9p1+Zo9C7dvOiFYy3tiJx2snZNMH5pxV3SKlVrPqskO13XFBOTqOfrY
-	 MBpa4Dt4FLXiJ3uMcAhSJ7qy/S5NkBF/IwcPaJu+WMLV5ICUG+MPW+RIpN3xYNksBer3b
-	 ugrb1+oLYXM7nrT5BJHaULMMsYBhnffDfVNCclWv5E9iZbESClbh5r4daV9QuDKzHxA==
+	t=1796635910;
+	b=L++fnV2/0/I0ZgIwWkgIXEN2zcZoIJUX4o6CYXy4JizbCQf/Gdcx4ZWrm1K4i+1nLxpj
+	 rMfMeeqlW6suKBNrCI6pFvn2VIrtoharMPPINZqD4wce1aVNzGnn7XmwdrGV5c4qmA2Bv
+	 mjqoE4WR3r6HjlTt2erupXhofL1RyxYG5uTkfaivdOQS0xDZVhrOFn9hgrhOrTCapPFwU
+	 tqq33gwLjGmN0XvzqL+qVKSWdyUo6SVJUzQg1RHQ3sOpvzwU+Pd5RuCjrOyuz67u4tNmr
+	 xKdrCb50THHklFtTr7WyrV12mO//lXM97eFJ4Hxh+abnu1x35UTxskrKRY44fefda4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635757;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=vtbT/7oalYEtkZj7M0Xq2pHAobhEegZslCyfHChK97E=;
-	b=Kp++ezq4P++iU0vzi0euUzRmvlyBuIzwE5TZp+cobinJ809NU1uBNV+lCpv2DNRJDTOh
-	 HbIgGhUqDRMOOZqz18k4k/+H+jJ4IA/PQUOSCg3EwfkN5nMufSLGnVU587MB85bHOb+Oo
-	 M9eL9XiIYCStcNDA0qvY7rQW6MNCbwZM/3aLTVh4JYEi6QVruxSqn8DxCQWZvEAwY3FNW
-	 RcfIuQUlB0HEARg+Frx2Pa07QdaUZ/cfdWIyiWbOilpNFGHhzDnZ54QQSN8y2vEW9XOkA
-	 822cavXFIsvY7J1TfJyO1CPqGPyhkCtkXrdkpv78DbiWJ8ao3KCQYofZ6SMN0HZ3JWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635910;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
+	b=1iCnbkwtToIx854jz0PqmhMBVhBQ2dDrPer+A1x/80Wepb5KZngL75N2Nh0QHBH0fGTi
+	 02kQThpn+G5QbqxKw2GK6Cz06tu28z/0s/qUpfTXbe70KeykQO913gsyALu+BAXXp5ezg
+	 06SnjPk2GrdWbtxfv88b6ibyaAj45msUpdlSnzdor3DNI0an/hHw+yAcJiq33QwSXvK7o
+	 NZBu8MSltRc/vwDWPhVhIVcTvkuLlIQDUkWOjYb7sAMH6oQXkkN9l55XhFFuPavNUX2KL
+	 TlGTjN9iVvOK98JV5d0R6jWZiFOUG31pw66MxxuOZrqW0zPcodFOTaUGDw5F2FjlA4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BdlK5m35;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A27E7606A6A7
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27E7606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C89606A68B;
+	Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BdlK5m35
-Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 1E05F20B7178;
-	Mon,  7 Dec 2026 01:29:14 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1E05F20B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796635754;
-	bh=vtbT/7oalYEtkZj7M0Xq2pHAobhEegZslCyfHChK97E=;
-	h=From:To:Cc:Subject:Date:From;
-	b=BdlK5m35cpx9g59sV8qFQF3VWajygWJPMXaX1ti247VKN+2CrbgT9mfSTYOg/wrhZ
-	 X65jw2HcVxTVeuy/0+X8YPDAlnoci76mF3ZQakAyQRR1MC+CQmKMGfHICi/07wiAT6
-	 NPuB6ZCDpR7bxfDuausD7iR6SW64pAprO9W4ig4I=
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-To: ptsm@linux.microsoft.com,
-	linux-kernel@vger.kernel.org,
-	cocci@inria.fr,
-	nicolas.palix@imag.fr,
-	Julia.Lawall@inria.fr,
-	srivatsa@csail.mit.edu
-Cc: tglx@kernel.org,
-	peterz@infradead.org
-Subject: [PATCH] scripts/coccinelle: add check for cpuhp state name suffixes
-Date: Mon,  7 Dec 2026 01:29:13 -0800
-Message-ID: <20261207092913.538214-1-ptsm@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F01F00A10;
+	Mon,  7 Dec 2026 09:31:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796635909;
+	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lM3XaqUsliRCi0WOqDU9EXXJQN0aUtdiSgGnFSrWqCaYHBFRmYi3yTa0Z3U9BQWUy
+	 9DKIZ3wpOYqu/i32KcHoHjuMKXfEkBug7kerOdzWAHlJTFNfAA1MCZf5SHb1aDLP3Q
+	 e9Hl+PPVE6HoVC7PUENzmorQP0t0wnjT/Kc4fj8lv5b5GYH7OLb/RqF+fYVex0P/4h
+	 dvOejma7fAf15UDp2ddbtalzurl9H7zjIfFmJU/EfWBiNVKfJDgoZ6k7svZXYDcSH9
+	 DmacMhvwKdeSDJQa6Sqz+6rgh9UuHOiCTKi2bK/OGD4fX3mwzBavFGafuOTgLlWdcW
+	 F4RxAbtYXSpCg==
+Date: Mon, 7 Dec 2026 09:31:45 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Wake Liu <wakel@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Yicong Yang <yangyicong@hisilicon.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
+ init
+Message-ID: <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
+References: <20261205133717.1004788-1-wakel@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,147 +66,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205133717.1004788-1-wakel@google.com>
 
-CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
-/sys/devices/system/cpu/hotplug/states. Several callers pass phase
-suffixes that do not match the cpuhp_state phase they register under.
+On Sat, Dec 05, 2026 at 01:37:17PM +0000, Wake Liu wrote:
+> Currently cpu_smt_set_num_threads() is only called at the end of
+> parse_socket() and parse_acpi_topology(). Several initialization paths
+> in init_cpu_topology() return without ever calling it, including DT
+> systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
+> machines without a DT topology map), early error returns in
+> parse_socket() when parse_cluster() fails on a socket node, early error
+> returns in parse_acpi_topology() when PPTT is absent or invalid, and
+> systems with neither ACPI nor a populated DT.
+> 
+> In addition, if parse_dt_topology() fails after parse_socket() succeeds
+> (for example, when a possible CPU has package_id < 0),
+> init_cpu_topology() discards the topology via reset_cpu_topology() but
+> leaves SMT control enabled with the discarded max_smt_thread_num.
+> 
+> When cpu_smt_set_num_threads() is never called on an architecture that
+> selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
+> cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
+> cpu_smt_num_threads as UINT_MAX. Reading
+> /sys/devices/system/cpu/smt/control then hits control_show() and prints
+> "-1" instead of "notsupported", violating the sysfs ABI and failing LTP
+> sys_cpu_smt01.
+> 
+> Have parse_acpi_topology() update the file-scope max_smt_thread_num
+> instead of a shadowed local variable, reset max_smt_thread_num to 1
+> alongside reset_cpu_topology() on any topology parsing error, and call
+> cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
+>
 
-Add a Coccinelle report-mode script to flag mismatches between the
-registered enum cpuhp_state and the state name suffix.
+I have a series of fixes that addressed a set of issues reported by
+sashiko [1]. Let me know they address the issue you are trying to here.
 
-There are several cpuhp_setup_state*() callers intentionally use
-descriptive names (such as scs:scs_cache or x86/splitlock) without a
-:<phase> suffix. Flagging every name that lacks a phase suffix produces
-false-positive noise in make coccicheck. So restrict the check to names
-that end with a known phase suffix that conflicts with the registered
-cpuhp_state.
-
-Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
----
- scripts/coccinelle/api/cpuhp_state_name.cocci | 113 ++++++++++++++++++
- 1 file changed, 113 insertions(+)
- create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
-
-diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci b/scripts/coccinelle/api/cpuhp_state_name.cocci
-new file mode 100644
-index 000000000000..26c2bd3f16ee
---- /dev/null
-+++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
-@@ -0,0 +1,113 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/// Check that CPU hotplug state names match their cpuhp_state phase.
-+//
-+// Confidence: Medium
-+// Options: --no-includes --include-headers
-+
-+virtual report
-+
-+@r1@
-+identifier fn =~ "^cpuhp_setup_state(_nocalls)?(_cpuslocked|_multi)?$";
-+expression state, label, startup, teardown;
-+position p;
-+@@
-+fn@p(state, label, startup, teardown)
-+
-+@r2@
-+identifier fn =~ "^__cpuhp_setup_state(_cpuslocked)?$";
-+expression state, label, invoke, startup, teardown, multi;
-+position p;
-+@@
-+fn@p(state, label, invoke, startup, teardown, multi)
-+
-+@script:python depends on report@
-+state << r1.state;
-+label << r1.label;
-+startup << r1.startup;
-+teardown << r1.teardown;
-+p << r1.p;
-+@@
-+PHASE_SUFFIXES = (
-+    ":prepare",
-+    ":dead",
-+    ":starting",
-+    ":dying",
-+    ":online",
-+    ":offline",
-+    ":predown",
-+)
-+
-+s = state.strip()
-+n = label.strip()
-+if n.startswith('"') and n.endswith('"'):
-+    n = n[1:-1]
-+    expected = None
-+    if s.endswith(("_PREPARE", "_PREP")):
-+        expected = (":prepare",)
-+    elif s == "CPUHP_BP_PREPARE_DYN":
-+        su = startup.strip()
-+        td = teardown.strip()
-+        if su == "NULL" and td != "NULL":
-+            expected = (":dead",)
-+        elif su != "NULL":
-+            expected = (":prepare",)
-+        else:
-+            expected = (":prepare", ":dead")
-+    elif s.endswith("_DEAD"):
-+        expected = (":dead",)
-+    elif s.endswith("_STARTING"):
-+        expected = (":starting",)
-+    elif s.endswith("_DYING"):
-+        expected = (":dying",)
-+    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
-+        expected = (":online",)
-+
-+    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
-+        coccilib.report.print_report(p[0],
-+            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
-+
-+@script:python depends on report@
-+state << r2.state;
-+label << r2.label;
-+startup << r2.startup;
-+teardown << r2.teardown;
-+p << r2.p;
-+@@
-+PHASE_SUFFIXES = (
-+    ":prepare",
-+    ":dead",
-+    ":starting",
-+    ":dying",
-+    ":online",
-+    ":offline",
-+    ":predown",
-+)
-+
-+s = state.strip()
-+n = label.strip()
-+if n.startswith('"') and n.endswith('"'):
-+    n = n[1:-1]
-+    expected = None
-+    if s.endswith(("_PREPARE", "_PREP")):
-+        expected = (":prepare",)
-+    elif s == "CPUHP_BP_PREPARE_DYN":
-+        su = startup.strip()
-+        td = teardown.strip()
-+        if su == "NULL" and td != "NULL":
-+            expected = (":dead",)
-+        elif su != "NULL":
-+            expected = (":prepare",)
-+        else:
-+            expected = (":prepare", ":dead")
-+    elif s.endswith("_DEAD"):
-+        expected = (":dead",)
-+    elif s.endswith("_STARTING"):
-+        expected = (":starting",)
-+    elif s.endswith("_DYING"):
-+        expected = (":dying",)
-+    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
-+        expected = (":online",)
-+
-+    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
-+        coccilib.report.print_report(p[0],
-+            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
 -- 
-2.49.0
+Regards,
+Sudeep
 
+[1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
