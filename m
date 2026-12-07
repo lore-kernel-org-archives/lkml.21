@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614834;
-	b=k51+pV6iwbqrKSnr0390thxMNHTpCeRjhbs51Hl6bpfx3ylTrrR3zxw3RMrWIM0BfBYM
-	 C/qU6ze0ddZpomZ9A2MiP3Z1QQKjy/1gEoXTK2Yqxl2oBiz5MF303GCn6HbQ52iriMa2+
-	 T5Lh8yBvcSQpiT9X8uTAoFq01iwNqM3Zq7u032HBS+I1D7YdT3JGAZWS01Hxx1ipnV1k0
-	 uEf1Bg76ftOvK5vm92omlVdAup/FVmjZeeAzg3XFZTbq7khvtzRAKk0+iGJ4aJwNAx2EM
-	 XbJMP/U9b6nSoIK89Oz38RAtW0wVeax5N1FBxH+j1Lpu0WkNA7tfybDQv7IhIBajyVw==
+	t=1796614884;
+	b=yEhwah94okXNYIpICB57qVTiETlZ0Egtp951lEVOLt+FAYMZEjhcISokKsMCLO+9Ex9P
+	 9Xp6+d528746uG0CHFqYdJgiuGb++xQ69bRXiztqFx/noDvpH4bA54mkSu1pLjtdXxVYk
+	 9DAHRZOZO/z3iQoKuQjkGCPwPczFM5dQjVXlycwRXVQAvc7wsacLfFH5TdhhjEmb92o4i
+	 Px+JHd8VDEepADrscdKdAoLmSbfrLI3Y6HgdE1nS/Aon3d80u5AlXR3op68P1V9z9kOuI
+	 kHxomu088XU55JbaOotgZo8VrKH2grlt2wMRC/FZ/cU3XtaGAGIJNXTYk65wRsO2nMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614884;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3cgVTYwyb1TA8kLjjjSEKYAkDdFhV9ztUiZA6ijLd8Q=;
-	b=vp87Fqa12mQ65No866MTiworg4clqDRATI0/0sPVVDzz3RKuIvPI7yfE8oMtRkJa/p3e
-	 KCzXmfXmJoV0kSBHeC36d/a+yveBnkoNT5XeKy0rYanQNi+orEyhP+lN8seKMZ+MZ/zxB
-	 KN/GDc4s5ZvuTxjW7wBvKtXiBlrnpv4odX/whvXtjervmwsvxwWEa4vnX6Q1I/LgBpXZN
-	 UvbaGZ4S6YtmQ1kdEgBeTPYhRTUgIrNB5zhtH6wrlfaIdd27Pz9oNZ8S2xtDL9nBHCAI5
-	 fzVkrY8ZBz1Z00btcehS0Dub/W09I3sKGdCwEFjOFpoq0IeyYrQbKn02cKdUJXnt2JA==
+	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
+	b=UR05P50qeSjt2oPAyPJDibhFndKp6vx4evAYHNVbaMRpjC60Z0RPG+hIDmPWXXC+V3yg
+	 9OeS3sKvZB9TRpggxMndfj/PXEGbNzKneahDV//Qj2qTVCOT2OicxGsajUX6MxR8rnsc5
+	 t5nG0oqU1LQ0tD9pRTR/g2Qo3OY31zC0JNv3la8nVCcM+DwAGDQIhN48E769IiIzcfsuA
+	 Fj4IBrOpPo//OGIc5VBETk06dY/zJ7FTFHnxxcI9vhQJzqyzzmb1QWTGor0P3oIcovrmD
+	 tJV5P8XSFO0pdB2bxtgJe/BzHobds+NeDvFY+/cZ3TFXHMAt1/C+PTKFOZPWNH3KsAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aSx0Lsn/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A64D606A31D;
-	Mon,  7 Dec 2026 03:40:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE96606A31D;
+	Mon,  7 Dec 2026 03:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSx0Lsn/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467291F0093B;
-	Mon,  7 Dec 2026 03:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8191E1F00936;
+	Mon,  7 Dec 2026 03:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614833;
-	bh=3cgVTYwyb1TA8kLjjjSEKYAkDdFhV9ztUiZA6ijLd8Q=;
+	s=k20260515; t=1796614884;
+	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aSx0Lsn/fNyUkVHHiI6eEJe3QKUW7He3UPK07yGdYvY89FLibX3FiTzdzzuCNw5y4
-	 an/BQvfxSHvXCf/l0M9QnYoFbjmQEByppPQFuNEi9RAFhTNsAhwfJv3jAC5k1uqCg0
-	 CoqFqv0Oy2QSMge9u5A2sQAkoWc6bl4B/Ts2cMTi1uLRa2iZcHAaz9Gzro3aqI7vYd
-	 f4C5/3dJmt9k0hwiuS10wyFBBcE9ymedp7/IhsFqm5WWbvwT1lt49sPFr5GYKLCgIF
-	 ufWPxfiTPAQCbDXLNQu+f/2yrHyS0WUlTJOPpsE4Ten+4Pm0F4KPK8NpoQQbUs5TN/
-	 3AOX2H41wr5eA==
-Date: Mon, 7 Dec 2026 11:40:29 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v16 1/4] revocable: Revocable resource management
-Message-ID: <axYqreV_jygIaO9p@tzungbi-laptop>
-References: <20261201130303.14530-1-tzungbi@kernel.org>
- <20261201130303.14530-2-tzungbi@kernel.org>
- <sashiko-outbox-243373@kernel.org>
- <axWCiOyPC5RcH8Gq@tzungbi-laptop>
- <2026120733-fancied-flop-4bbb@gregkh>
+	b=ZA5dfy2jJy5YskQdkHZP3hejpNmiMmTwdL8QKVtLW56cMz7JYHg27qaNkBki06pNI
+	 4ZD2Kd0FHicVbh/t0dcAsTfbkmTjDZMe4Fy7E3TXgXuQhiUMskoNUZkNCkqkLuvs3F
+	 0pAxmB84/Vzh95QGqurqSivwMUlnSc7yIq6IkU/tFw9nu9HkiII1CDDTnBQwxgY53g
+	 6v6dicoRnZhIVy6n1da/w/6CsKeDoqZ5/cmkGwu+U5bCVNgge3JMzZ59Y7SmsZUrsr
+	 GCKVX4o8Dg4eKlL8HJTyZQKs8UKe/ChQ1uuVpOSikyzrVSdaanEBtDeEjMs5HFTuIm
+	 jgc5zK5KQQU8Q==
+Date: Mon, 7 Dec 2026 04:41:20 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, 
+	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
+	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
+	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org, 
+	Andrey Derkach <gabin278@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>
+Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
+ PMI8998 haptics child node
+Message-ID: <20261207-proud-valiant-mamba-12ef61@quoll>
+References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
+ <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,34 +66,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <2026120733-fancied-flop-4bbb@gregkh>
+In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
 
-On Mon, Dec 07, 2026 at 08:13:37AM +0900, Greg Kroah-Hartman wrote:
-> On Sun, Dec 06, 2026 at 11:43:04PM +0800, Tzung-Bi Shih wrote:
-> > On Tue, Dec 01, 2026 at 01:17:41PM +0000, sashiko-bot@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 2 potential
-> > > issues to consider:
-> > > - [Low] revocable: exclusive context lock annotations used for shared
-> > >   srcu_struct
-> > > - [Low] revocable: missing Return section in revocable_init() kernel-doc
-> > >   comment
-> > 
-> > Verified that these are valid issues.  I don't plan to resend the series
-> > just for these minor fixes, as I'm still waiting for a go/no-go signal
-> > from the driver core maintainers.
+On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
+> The haptics child node currently validates only against the
+> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
+> which describes the older haptics module in PMI8998 with a different
+> register layout.
 > 
-> Sorry for the delay, been busy with all of the fixes instead of looking
-> at new stuff like this.
+> Signed-off-by: David Heidelberg <david@ixit.cz>
+
+Probably the Same comment as before - this depends on the previous patch
+so your cover letter, or better this changelog, must clearly state that.
+
+> ---
+>  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> Yes, I still really want these patches, the idea is sound, and the fixes
-> are good.  It should be used in many more places other than just these
-> two examples, which is a good thing.  So if you could fix up these minor
-> issues and respin this, maybe we can finally get it merged...
+> diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+> index 7a889d8883835..3ed0e69e43ad2 100644
+> --- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+> @@ -166,17 +166,19 @@ patternProperties:
+>        - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+>  
+>    "gpio@[0-9a-f]+$":
+>      type: object
+>      $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
+>  
+>    "^haptics@[0-9a-f]+$":
+>      type: object
+> -    $ref: /schemas/input/qcom,spmi-haptics.yaml#
+> +    oneOf:
+> +      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
+> +      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
 
-Thanks for the feedback.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Addressed the Sashiko review findings and sent out v17[1].
+Best regards,
+Krzysztof
 
-[1] https://lore.kernel.org/all/20261207033612.161242-1-tzungbi@kernel.org
