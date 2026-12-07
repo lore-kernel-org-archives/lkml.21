@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796637031;
-	b=wRgHltQi+eVpICEpFbNj+cLmUhaNaVES+lCUc6aDnQhbOGlyBhV1tGkT0UQIF6E6DpBO
-	 Z10WpVheIwz8UeQiiCU/z6l9bDq+DICoDWyophSFgtW3jn2D/ppRtuypZ1lNuo1w5R2vb
-	 gwE7NKz0hpmIfCk5w7vSarq4cdN2qr+/OlTM2Jepw7lBMK3dRFHFu2rHVVGh25QxWVXEC
-	 7UVfozO+bei9PeApw2KuOc7FMrvPq5i00z6ard4UwzKxx8i8XuYHeXuhxVbVVGXD9GUJY
-	 frpoH0VsCCdWhOIetMfXp9KLUjGEy7RGUwhRQh0WGeBVLOqURBzNm8oXqzJ61MHUJtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637031;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
-	b=fO1n7U0IcOSGwzzup+aIBd+raBn7LW413REqugaQ8k68tnQDRAe/iLTnftiKPzxg7fZ5
-	 byJXPqlswT/vxEU/J+1jfmI55SPaYJ6AUcqwVkyiU25v7C5Suv+G2E4tsEMrL+M8Lpv5o
-	 0gkDu49Q0GulH9s9KeElTnaxzzOBMeUUR/f10ZOMwKhXoSwZ0AiEVaXqEaBqZMx5Ol5Z0
-	 Kd8DI6VmuCTUHoLuzBi++OMgyQQj7NKXDxy119wgCmZJQ0W+LNIz9BHLnEibmehxzMQs9
-	 SYc9PhzV4h/Iot8CDTMczg/se7pB3EEesQlWQKaJmo//7RL/mfctu6alLJRR8l29X4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9I9buU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796637192;
+	b=R5O5tBGm5qNc9qn+LkhbCQxCZOK2THyionKzR7oiDmuqbsYf5DLuHvR8e5pbFLWFvxtP
+	 clqTMOthimLCSnsyW5yoJBLS3mJvbJuKZdBWHIcaDGX+0yhKKMlmM7S2JXeIBk/eEPEFY
+	 V7BkQDLnKePmtYndoEbrhbRAF6gfKqkAAYeQ58Idoeie6tXS+MQWzdSooVZfa+KPG10Ny
+	 nLKMSugC2qcWpcEDHje4k/GhdwgJ8Sq7qnQTIFZt6mosBw7uyfnWUv3dypAmoWa/0ndqT
+	 3pV4S4hZS5ExxVp4qjgcVeQbg1I1rjF6oo4CAAp2nvKl04+AP+cN8k9K88sAQOhkPJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637192;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
+	 References:MIME-Version:Content-Type;
+	bh=puGjpmFG3lKJSyV4eX1drD9gcSxSR5DVoSDs+MwxPNs=;
+	b=rab4Hr8CRoxPwPfteZ0BddyGU+u3T7FbheKDMBHMNGDPq0TDXFkc2vtDvRcc6ao9pHAD
+	 dQryYW+zWsUcEmP2GqhHCJ1M5dtqS6j6GnCcPUjzd/eTAsxIAvoftFOwZRJJMPuj2/APm
+	 en/+YKnfTJ4/CqUWjrl6aZA4Or7zRNdAHQ1PwQhs/TuCIi2x0NDL9gBpaYsxMjCu5a5ic
+	 LAsOXxcpzcVGbCm7U2T4lcyhHOrVvoLvfPoG+m38EQrhwS8yld5UtmjnfaD47q22uKDNk
+	 6NkCtqsiY03C5BN8noLZltm45+OlklxTo5gLcX82JBmgQM+MGRSQzWAD7DQIvkFh1fQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MGIcU8ZA;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3422606A321;
-	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9441F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9441F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN9I9buU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796637030;
-	b=dStheRNYT4tPkJEj2zBi4ZJPNazEf3pOQrRiK8SMLkquN1YtlRL5/gqOdWPee35BGtrU
-	 6CsvPTP4C48yrYDqMXSNW1N3Ex92SIP7Z4N/uHJ17VH35FfoZaEkTDkCnfdJcRbfxuH62
-	 lY7surjyVP3WE4qtvtWsy689vvodgVVEVJxLLAu5g3LG5q/LVggQHpszK66QPCFToebD4
-	 tH7wX3eF7fWxcmXQYsg8wicygFlNdD+Soj86SMaWwpu94traMaezgBjPqGC/KmPPvqq0q
-	 yV675pihlyhyibL7ausN5GmaeQ8t6Eij5doSczd9YbTj0QpOBQ0QDIoTfhbCyJwO8fA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796637030;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
-	b=V43m8e2Ij4+/8BR3Y9xjPt7nB6q4l0kuMPoGuj7yyglnMzJmW5tVhDyJS1RGyuEHsMq8
-	 D9CFhwMKkbPFpqJgyUCYykEA38F5Qejzw2ohnXSTqsAJE7ojcKdpiu4/mk8SwobLfnRTM
-	 D4RNbMP74z4p5tJu9QX12tuXuYTzOBxTAzT7vsMPUPMOApQniH5V80cNS92Z/JyX5t35X
-	 iBVNIJ87izCQgwTYMUEQs/Ucm1kLN7YxqUxm4LW86NWVeqf49XDg0VOxXlGm1zPQK9KIE
-	 eBhYbdXhXpOsX02IPedIkUFCzp21XUdmkWrNBV8uBGScSCSD4D2buUqhzEagd2gCfkg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3C86C1F00A07;
-	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637030;
-	bh=RLS/jgeLOKWzdwCj4pd6cH1OV040FEIUeXWjXTT8HNQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lN9I9buU1U6D7hczwUYM5GzI42ekH1bAMFPtvruV2x2knACLUhodYU9UBd2RdLSWt
-	 NIG19pdNFcWW6XdWhsvX5DpCsXemz/S0gtFsfNB2HtJWYw7V2YPe7ZZzEwOxyLWVgg
-	 OEm/IF8o+7V2eVaSQKs5BL3xMmyoknPTEogu/Gwxkfbx7qtRzQoXHD49NqwEoCi99w
-	 28pGx/z3u6ecWq1WTNjBgdckkl6LEaHyhrPOgI6V+ePFPyRb+eyjnmPopXP0sT8rmA
-	 vA3AN8YjQ9BxnBGouAn6Vg59dMy7++aKemNCWgwpJc1Gl1dC+frIO6ejenqDjwOuMp
-	 8Sn5jeao0bmVw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B791950C29;
-	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Mon, 07 Dec 2026 09:50:23 +0000
-Subject: [PATCH RESEND v4 2/2] arm64: dts: amlogic: a9: Add IR controller
- support
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MGIcU8ZA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=puGjpmFG3lKJSyV4eX1drD9gcSxSR5DVoSDs+MwxPNs=;
+  b=MGIcU8ZAQO2F/Vgr2ud1MfhURf+ZmGdUlQoP5aj6cCYUoLOl/lA/YY/y
+   yyYic/xf5BaEERaxe2YzbTuXn4ydwp8DRLa0IKefYMCgiurhc3qVA5V2E
+   kl8HOY2dncNVvy4Zbq16k9CRhPg+ZMgz8FNMQBJua1mzcqUfgtJOX4M0T
+   w=;
+X-CSE-ConnectionGUID: VMa+tztwQECvyoBFPEb+7w==
+X-CSE-MsgGUID: UPFlsN8bSwyimTCRaV9MnQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,83,1794870000"; 
+   d="scan'208";a="164941334"
+Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:53:03 +0100
+Date: Mon, 7 Dec 2026 10:53:01 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Marco Elver <elver@google.com>
+cc: Julia Lawall <Julia.Lawall@inria.fr>, 
+    Nicolas Palix <nicolas.palix@imag.fr>, linux-kernel@vger.kernel.org, 
+    cocci@inria.fr, kasan-dev@googlegroups.com, 
+    Bart Van Assche <bvanassche@acm.org>
+Subject: Re: [PATCH v3] coccinelle: locks: Add must_hold.cocci
+In-Reply-To: <20261123104616.226112-1-elver@google.com>
+Message-ID: <c6721824-67ab-629b-8530-4d11adf3af4@inria.fr>
+References: <20261123104616.226112-1-elver@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,96 +68,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-a9-ir-v4-2-59697b0e7109@amlogic.com>
-References: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
-In-Reply-To: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=2083;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=uVqKmngtre8D85X97L1agM7jjiKqs/7e0xWwzs/gfjw=;
- b=yaNpOYAXX+570f+PJBdA1of/2/LtmUO98geUJUVoe08kp/Objs+i5LIPL0c5XqtVnbexQe985
- z83KHJWn37pDwBo3UkpB6qXvse5WV9OGmnR4pnY6a2TS3i8HS43zkLy
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
-Content-Transfer-Encoding: 7bit
-
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-
-Add the IR controller node for the Amlogic A9 SoC and describe the
-corresponding remote input pin configuration.
-
-Enable the IR controller on the Amlogic A9 A311Y3 BY401 board with the
-proper pinctrl setting.
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts |  6 ++++++
- arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi             | 14 ++++++++++++++
- 2 files changed, 20 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-index a6b380ca47a5..389c9de3dc3c 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-@@ -38,3 +38,9 @@ secmon_reserved: secmon@5000000 {
- &uart_b {
- 	status = "okay";
- };
-+
-+&ir {
-+	status = "okay";
-+	pinctrl-0 = <&remote_input_ao_pins>;
-+	pinctrl-names = "default";
-+};
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-index 91f4cf319b0d..b1766ea57c2a 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-@@ -246,6 +246,13 @@ test_n: gpio@c0 {
- 					#gpio-cells = <2>;
- 					gpio-ranges = <&aobus_pinctrl 0 (AMLOGIC_GPIO_TEST_N<<8) 1>;
- 				};
-+
-+				func-ir-in {
-+					remote_input_ao_pins: group-remote-input-ao-pins {
-+						pinmux = <AML_PINMUX(AMLOGIC_GPIO_D, 5, 1)>;
-+						bias-disable;
-+					};
-+				};
- 			};
- 
- 			gpio_ao_intc: interrupt-controller@4080 {
-@@ -259,6 +266,13 @@ gpio_ao_intc: interrupt-controller@4080 {
- 					394 395 396 397 398 399 400 401 402 403>;
- 			};
- 
-+			ir: ir@14080 {
-+				compatible = "amlogic,a9-ir", "amlogic,meson-s4-ir";
-+				reg = <0x0 0x14080 0x0 0x30>;
-+				interrupts = <GIC_SPI 413 IRQ_TYPE_EDGE_RISING>;
-+				status = "disabled";
-+			};
-+
- 			uart_b: serial@1e000 {
- 				compatible = "amlogic,a9-uart",
- 					     "amlogic,meson-s4-uart";
-
--- 
-2.52.0
+Content-Type: text/plain; charset=US-ASCII
 
 
+
+On Mon, 23 Nov 2026, Marco Elver wrote:
+
+> Clang's context analysis treats lockdep_assert_held*() as an assumption
+> that the lock is held. A function that asserts instead of being
+> annotated with __must_hold() therefore passes the analysis, but its
+> callers are never checked.
+>
+> Add a script that reports functions which assert on all paths that a
+> lock is held, where the lock can be named in a function attribute, and
+> which are not annotated with __must_hold*(), __releases*(),
+> __cond_releases*(), __context_unsafe() or __no_context_analysis. A lock
+> can be named if all identifiers in the lock expression are parameters or
+> member names, or if it is a global of the form &name or &name.member.
+> Functions that mention the lock before asserting it, e.g. to acquire it,
+> are skipped.
+>
+> lockdep_assert_held() passes for any mode, so for it the script cannot
+> tell __must_hold() from __must_hold_shared() and reports both.
+>
+> For example, on v7.4-rc2:
+>
+>   kernel/locking/rwsem.c:396:1-20: rwsem_del_waiter() asserts &sem->wait_lock is held but lacks __must_hold(&sem->wait_lock) or __must_hold_shared(&sem->wait_lock)
+>   kernel/futex/pi.c:919:1-20: fixup_pi_state_owner() asserts q->lock_ptr is held but lacks __must_hold(q->lock_ptr) or __must_hold_shared(q->lock_ptr)
+>   drivers/nvme/host/fabrics.c:650:1-20: nvmf_lookup_transport() asserts &nvmf_transports_rwsem is held but lacks __must_hold(&nvmf_transports_rwsem) or __must_hold_shared(&nvmf_transports_rwsem)
+>
+> Limitations:
+>
+>  - Annotations on a prototype in another file are not seen; non-static
+>    functions are reported with "check prototype".
+>  - Annotations are detected textually and are not matched against the
+>    asserted lock.
+>  - Functions that require a lock without asserting it are not found.
+>  - Only lockdep_assert_held{,_write,_read,_once}() and
+>    assert_{raw_,}spin_locked() are matched; wrappers such as
+>    lockdep_assert_wiphy() are not.
+>  - Functions that test the lock expression before the assertion, e.g.
+>    __futex_unqueue(), are skipped along with those that acquire it.
+>  - &name.member is assumed to be a global.
+>  - Lock expressions that contain a cast are skipped.
+>  - spatch 1.3 fails to parse functions annotated with __cond_acquires*()
+>    or __cond_releases*(), so these are not checked unless a macro file
+>    defines these as MACROANNOTATION.
+>
+> Cc: Bart Van Assche <bvanassche@acm.org>
+> Link: https://lore.kernel.org/all/CANpmjNNM=qBJMvBkRu-WbhKA0hnkb_Bk8fyF9DTTsVmENDvZuQ@mail.gmail.com/
+> Signed-off-by: Marco Elver <elver@google.com>
+
+Acked-by: Julia Lawall <Julia.Lawall@inria.fr>
+
+Marco, you can take it.
+
+julia
+
+> ---
+> v3:
+> * Also skip functions annotated with __cond_releases*() (Bart).
+> * Keep whitespace between words in the lock expression (Bart).
+> * Read each file once, and only record parameters of functions that
+>   contain an assertion (Bart).
+> * Document that casts and __cond_*() annotated functions are not handled.
+>
+> v2:
+> * Report both __must_hold() and __must_hold_shared() for
+>   lockdep_assert_held() (Bart).
+> * Fix detection of annotations on prototypes in the same file (Bart).
+> * Make "forall" explicit (Bart).
+> * Skip functions that mention the lock before asserting it (Bart).
+> * Require all identifiers in the lock expression to be parameters or
+>   member names; accept &name.member as a global (Bart).
+> * Match parameter names and "static" in SmPL instead of with regular
+>   expressions (Bart).
+> * Also match lockdep_assert_held_once() and assert_{raw_,}spin_locked()
+>   (Bart).
+> * Document skipped attributes and further limitations.
+> ---
+>  scripts/coccinelle/locks/must_hold.cocci | 149 +++++++++++++++++++++++
+>  1 file changed, 149 insertions(+)
+>  create mode 100644 scripts/coccinelle/locks/must_hold.cocci
+>
+> diff --git a/scripts/coccinelle/locks/must_hold.cocci b/scripts/coccinelle/locks/must_hold.cocci
+> new file mode 100644
+> index 000000000000..a393d229d2bf
+> --- /dev/null
+> +++ b/scripts/coccinelle/locks/must_hold.cocci
+> @@ -0,0 +1,149 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/// Find functions that unconditionally assert that a lock is held, but lack
+> +/// the corresponding __must_hold() annotation. The compiler's context
+> +/// analysis does not check the callers of such functions.
+> +///
+> +/// Only locks that can be named in a function attribute are reported: either
+> +/// all identifiers in the lock expression are parameters or member names, or
+> +/// the lock is a global of the form &name or &name.member. Functions that
+> +/// mention the lock before asserting it (e.g. to acquire it) are skipped, as
+> +/// are functions annotated with __must_hold*(), __releases*(),
+> +/// __cond_releases*(), __context_unsafe() or __no_context_analysis.
+> +//
+> +// Confidence: Moderate
+> +// Comments: Annotations on a prototype in another file are not seen; such
+> +//	     functions are reported with "check prototype". Annotations are
+> +//	     detected textually and are not matched against the asserted lock.
+> +//	     Wrappers like lockdep_assert_wiphy() are not handled, nor are
+> +//	     lock expressions that contain a cast. Functions annotated with
+> +//	     __cond_acquires*() or __cond_releases*() are not parsed unless a
+> +//	     macro file defines these as MACROANNOTATION.
+> +// Options: --no-includes --include-headers
+> +
+> +virtual report
+> +virtual org
+> +
+> +@initialize:python@
+> +@@
+> +
+> +import re
+> +
+> +# All of these imply that the lock is held on entry, or disable the analysis.
+> +ATTRS = re.compile(r'__(must_hold|must_hold_shared|releases|releases_shared|'
+> +		   r'cond_releases|cond_releases_shared|'
+> +		   r'context_unsafe|no_context_analysis)\b')
+> +
+> +# Parameters and linkage of the functions matched by rule r.
+> +params = {}
+> +static = set()
+> +# The most recently read file: (name, text, lines).
+> +src = (None, None, None)
+> +
+> +def key(pf):
+> +	return (pf[0].file, pf[0].line)
+> +
+> +def missing_must_hold(f, a, E, pf, p):
+> +	global src
+> +	k = key(pf)
+> +	# Drop whitespace, except where it separates two words.
+> +	e = re.sub(r'\s+(?=\W)|(?<=\W)\s+', '', E)
+> +
+> +	# Identifiers that are neither member names nor called functions.
+> +	free = re.findall(r'(?<![\w.>])[A-Za-z_]\w*(?!\w*\()', e)
+> +	if not (all(i in params.get(k, ()) for i in free) or
+> +		re.fullmatch(r'&\w+(\.\w+)*', e)):
+> +		return None	# Cannot be named in an attribute.
+> +
+> +	if src[0] != k[0]:
+> +		with open(k[0], errors='replace') as fp:
+> +			text = fp.read()
+> +		src = (k[0], text, text.splitlines(True))
+> +
+> +	# Attributes on the definition, or on a prototype in the same file.
+> +	hdr = ''
+> +	for l in src[2][int(k[1]) - 1:]:
+> +		hdr += l
+> +		if '{' in l:
+> +			break
+> +	if ATTRS.search(hdr.split('{')[0]):
+> +		return None
+> +	for d in re.finditer(r'\b%s\s*\([^;{}]*;' % re.escape(f), src[1]):
+> +		if ATTRS.search(d.group(0)):
+> +			return None
+> +
+> +	if a == 'lockdep_assert_held_read':
+> +		want = "__must_hold_shared(%s)" % e
+> +	elif a == 'lockdep_assert_held':
+> +		want = "__must_hold(%s) or __must_hold_shared(%s)" % (e, e)
+> +	else:
+> +		want = "__must_hold(%s)" % e
+> +	return "%s() asserts %s is held but lacks %s%s" % (
+> +		f, e, want, "" if k in static else "; check prototype")
+> +
+> +@r forall@
+> +identifier f;
+> +identifier a = {lockdep_assert_held, lockdep_assert_held_write,
+> +		lockdep_assert_held_read, lockdep_assert_held_once,
+> +		assert_spin_locked, assert_raw_spin_locked};
+> +expression E;
+> +position pf, p;
+> +@@
+> +
+> +f@pf(...)
+> +{
+> +	... when != E
+> +	a@p(E);
+> +	...
+> +}
+> +
+> +@prm@
+> +identifier f, x;
+> +type T;
+> +position r.pf;
+> +@@
+> +
+> +f@pf(..., T x, ...) { ... }
+> +
+> +@script:python@
+> +x << prm.x;
+> +pf << r.pf;
+> +@@
+> +
+> +params.setdefault(key(pf), set()).add(x)
+> +
+> +@st@
+> +identifier f;
+> +position r.pf, ps;
+> +@@
+> +
+> +static f@pf@ps(...) { ... }
+> +
+> +@script:python@
+> +ps << st.ps;
+> +@@
+> +
+> +static.add(key(ps))
+> +
+> +@script:python depends on report@
+> +f << r.f;
+> +a << r.a;
+> +E << r.E;
+> +pf << r.pf;
+> +p << r.p;
+> +@@
+> +
+> +msg = missing_must_hold(f, a, E, pf, p)
+> +if msg:
+> +	coccilib.report.print_report(p[0], msg)
+> +
+> +@script:python depends on org@
+> +f << r.f;
+> +a << r.a;
+> +E << r.E;
+> +pf << r.pf;
+> +p << r.p;
+> +@@
+> +
+> +msg = missing_must_hold(f, a, E, pf, p)
+> +if msg:
+> +	coccilib.org.print_todo(p[0], msg)
+> --
+> 2.56.1.750.gf70dc682cf-goog
+>
+>
