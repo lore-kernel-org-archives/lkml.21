@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796672178;
-	b=H6wMHu7jUAyLGlwkqg2Ps+//Sv+IpLKfL4DTd4ykPcRHCsy2rOU68KkrHJU/SjAgU0s9
-	 SZ9zYSQ1LJo9T66XYxIkjy+EtGnhFJlz7gx65dQYY9mvjOSON2WMRZuk6emHA/6ySe2yZ
-	 WdNfPm3bic43I3YAlZDIwnyy37uCORvRjz6Pw6lDafcyeMIgsdZXFf7ooiReLPCWGQzh6
-	 9ou1vF6lOsIBFyf6vVXy4jqjscuSYE0iAFJP3dzlfF2yoMVCKt0qmNiRa8ByECDMhgsRB
-	 UWHcwNH1IWG2e7XOlTa9QO01o51FW4pSgpW8iy4Gb0aChgE0gjyLpIdzm70KakIWNhQ==
+	t=1796672179;
+	b=XfNfJuw8wpdHwaZwsWsUEwgdp5GKt5dUDHOSnDzzDY27mMkJy03QHwWkQPbXAjoe8hcC
+	 V+WGgH5s32norfzP6BLj4MmZ8KRMhm8rQD5JyNP/vMlr5ZAfh0tNSzNo2k0Q9rWKPPLmV
+	 78I/qJuxoXv0egNIjBTqlQDGPMaF6Xrw9Rg6Xt//Pwxsmd4R3oeSgQ41a5j+nW0LYxSjT
+	 uO2mqDDexQK7kCnK41HbZtC6t9YiadHQ15zfQdSKeqeqPH3OXy2KexBxrGARgC8rZ4QNa
+	 wVcEIy79etzp23NnvzlS6Cu+fbj1Fg55Aw6DtZG5GuZgFKTwOsXuuMAxm9JQBVw/0Ug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672179;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ctBIAL/6r16O+4OL5fxVx17ZySGXgUZsIRSJ8TTdfh8=;
-	b=rOHTC/cAjGL5+AoTKyFhH6AHGRaZ7QIUmTBYFbDkFt+RilzaSOA5wYIKjtHA41bCqjEK
-	 qsoaAqtf1WY5IAVqgUGKrj1ebBPUCL+dfTYr+L0gDy7KNqXLLR28Sou5jnv9149C60zfV
-	 WtEIKTXoeQ/BJqn/d2VCwuL2RPNksrOKD/pPwTK7sOCGLmUl8hjd9AOr5i9MIfIn9hv+y
-	 ppOUmmgh3sNGYfcBJE8Nw8GkRLy4qKSuXyirA6We2VkJYyFjzRrWHS/BEkDb0V6fLL73F
-	 Lccjgjw5EDN+kGOZtPTlaunNbT/MMtPnud8qHMTsrUHEpZ/3drgKNT0SEn9yz0F+nkA==
+	bh=7hBHCJnT1XZSyEiWX01rHqpcQVerhNTYI9jR3vzD2fo=;
+	b=ZTREa0KhFHR9Aru1eZQYCH3H90/2ivWgq13kMq7tI3S9OxCwTdQ49h0SLfRz3aDtyGJH
+	 beXZ8trIcBO/LFTEFfQcHVeFeRej+/zPAd0ue7rsl6TyPv6Md9/JTYePU0OHhEVUvGzYD
+	 Tm3yn2BOWAPIzdRzgCwVGwueXjKoVpWoCQta7/GiXGygYrZNrnjIQ32J02NJcMKZxgXAh
+	 1kXdQ42zym7sxF1rI48QL1derImC/47W8MO7jo1XZBKaPbKQC1rOFLnvMedQV9WE3TQVh
+	 HUFrofAIJMuaoNAbsaXnH+QsVdUrNSF6hk8vGwAW4KfiyX9ZVL+9iTSCzANlTHFdrLg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzPRUMil;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZ+ufnlL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD168606A333;
-	Mon,  7 Dec 2026 19:36:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53834606A33C;
+	Mon,  7 Dec 2026 19:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzPRUMil
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZ+ufnlL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796672178;
-	b=C9xszlU/0kT8UNrjhQoXt5BQC0UVlmRiCiVjo39WtvhJYQp07aLJDsr+S9f+ugHjUmfm
-	 r3dS3JvLDfNrQsvLGsKCRpybLFCPe7fIOIqklEDN+5trvfcpRh0sr57QkiuLe6BLt08Oi
-	 CTMoG4m7jPc/y4/HiQd/f8ZuXyJIVoZo2gyNrplHomvP7Rl9smj/hnojuYOJE+dLwOtCN
-	 o6ojgdxYz6kFI7ZcAiabMKB6ypvFLTCSCtI5SQum2lk3TBDNBatu7Hjy7l1T0fTVoDuG3
-	 1ED7O2rzGhiposeKFMzQg2vA/gjKkdUeRnIsAC4OE9YiesNSoDeHag27NaP1irAS0oQ==
+	t=1796672179;
+	b=pnJ8aP2zPjqTkz02hNNNmb7PzvlOJ7CDGdWnZrrq1vGoWxc/zYo/q7jkDhDZ3E1gxVI9
+	 LsClj6bZAUoLfYoHBzvc4vQJjJ/KcrIDbL8ICn3+6AvACt02/xQyRufKwbSw29r1HAxzV
+	 u4xRljbmJGU7hCGKE57wlVhXLWVOB45zlKmLN9H/UvHbLj27jWoP3XX2SDhf9+7wDILPe
+	 OSfBjbyMkdvK5ryQgsKfOv6PYp58IS0xzzFU5J4gEC56LkSIjMZGHlQz/rGgRRyahAHhe
+	 69KcTYNEpxSFMftIc22Ykq+jOrQ56JZUcC78YruhF6e12U2EcWyvdaaGLc6I+PpFlaw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796672178;
+	c=relaxed/relaxed; t=1796672179;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ctBIAL/6r16O+4OL5fxVx17ZySGXgUZsIRSJ8TTdfh8=;
-	b=BZPSLfd6c11mwG8MMsE4CB0OCvALz4J16RfUmtOXWU9g7ZV7yHP1bLr9t2oPu6yPfYxo
-	 2zWZp/9i1azCtrtJy8id1+67rvz7ly6eHj2gRxBeOaJCGcuQIqptZ7xaufq8argQ1xnGL
-	 uETJACoPII5jmLfswQlFzwfYcSsCM9lgS+BROvJYq2PUji66hTNrWgGJ2OSEwqMs5T4I4
-	 3bxISu/ULVsggqlQ/H5V/B/+HOvB5V1gf8XUOekBpoZpOvp2jH8sbCUcYfAmJX1uU9eSz
-	 WMbCqDilUkB610bXjeUnHauCVOEQga2Wfp3JBwikvIw6oc4JhPGxT/qa7jVVU6XG0Aw==
+	bh=7hBHCJnT1XZSyEiWX01rHqpcQVerhNTYI9jR3vzD2fo=;
+	b=hCBmkodzPjKpoPiyOxlWkDW29qxDE0LhulseJavjvALbKMWtOFB7SNhlj9/4McFZGPs2
+	 B9NsrhXOm/6qir1S1+YRRWqhvnxJDxaNkZ6wNVIlyE5hgWDIZhkZg5WtBOrxaFfOpg+8+
+	 1YkI+5KFoWClal72yUAeNGoQerNjIllEEjBmXcCgPfvY+K5tq6ZebYy1EDbWRg7jZ/TZ1
+	 3KrTh08aO+lF4KzLCdzxP7N4d3S2TmEtD2QDotlWWvoO48y6Z/pu+lwmn0T3qfqzO7zBb
+	 JT4jDcVAkvaE1MjVx7P5qqMmxBCD7j+jFjydfFC0njq+bybLe41rtyV00XGeMAs6kUA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C862F1F00A13;
-	Mon,  7 Dec 2026 19:36:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5AE591F00A12;
+	Mon,  7 Dec 2026 19:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672178;
-	bh=ctBIAL/6r16O+4OL5fxVx17ZySGXgUZsIRSJ8TTdfh8=;
+	s=k20260515; t=1796672179;
+	bh=7hBHCJnT1XZSyEiWX01rHqpcQVerhNTYI9jR3vzD2fo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RzPRUMiljEScMZMPK+QI+lgP/9e78Qlwt2Ao1lJyw+LCzpcW7JTv20HC8sAraBxWI
-	 7djug5TXYWksTqZe3eVkdajMINsnjSJjOtaBp4O49CIASoh6iLPeUR56QHIu8+n1mK
-	 hDmAAlkd+RUB8n4nfU/svCqLSVbvgTiQqtGxoclkaDtuXclAJUNqbU0TtR/FyNTzJg
-	 j6peha7zEZvBhqoCJpRqa4C/eneZNQZMXwOtpLLEMwUx+Wvv6uf52P0RpVAZAs47bz
-	 qUZWaxzDpldUHxKoTkpkZeeiM1bNrKiD5cIejBvAaRRmmXTo1yK04PiCmF5V7gRKvA
-	 xr/5bPochCRfg==
+	b=LZ+ufnlLNdad4KKIZCZ+n51A2NFHWtZ0NLTZR3FN0zAEOWkKZB6X3j4kGK0fqyMMR
+	 qv1CukG0lgCvxSzcC4GGS9/t9YfSMBZGCXhvhBdHj1NsMc7NuiZoY0pBulha5ZcJA5
+	 9UdW88K5JJkc5GpiHLt16tNS3vfA1yDYIgJnBx5hM/OsKsIJXP7qJd/huPXTyofUOP
+	 mkKz7TR2hhv2gyUHofbSMTe2nZ7KMZuf8Yzd1k7UjbKikG4LHgoTRyecUfSwjHSjZG
+	 QjZMYdD01mDL39r7rYDNErNxEq9rWLqpH/VqdIc4nz1ELtKb+j9LIhY/oxjuicFUAO
+	 mbg7+Wn7eCV7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59F2650EAD;
+	by lkml.kernel.org (Postfix) with ESMTP id DA7D450EC1;
 	Mon,  7 Dec 2026 19:36:17 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 22:36:14 +0300
-Subject: [PATCH v11 1/4] mtd: rawnand: Honor controller raw page callbacks
- in ECC_NONE
+Date: Mon, 07 Dec 2026 22:36:17 +0300
+Subject: [PATCH v11 4/4] MAINTAINERS: Add Cortina CS7542 NAND controller
+ entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-cs7542-nand-v11-1-758666f732ca@gmail.com>
+Message-Id: <20261207-b4-cs7542-nand-v11-4-758666f732ca@gmail.com>
 References: <20261207-b4-cs7542-nand-v11-0-758666f732ca@gmail.com>
 In-Reply-To: <20261207-b4-cs7542-nand-v11-0-758666f732ca@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -94,11 +94,11 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, Markus Elfring <Markus.Elfring@web.de>, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796672174; l=1613;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796672174; l=850;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=ujzNaiOc03GF0sH3XPLUZLV0ShOIeQ64mxRHiIuT67Y=;
- b=3DW8YyuY7Bg+Hn32mzVUmBYVFfGxPEcVh00EjMYvIgetWEGml/7OzXztQrBuFJwYE+xpNhAes
- 2HUdwfHccI0Ao87LGDsgZUyhCRVzTG+VlNBwnN4oyIIzmzK5K+I40VT
+ bh=EyojFntfnoxwVR5BME5tIS8SPb72GlyivxOBp0XHe0E=;
+ b=DtfbtJozcwWPw0CjC5YXuuCt1zG1pozRfxZ3b+NHjy2cj+mbxhNj4TSLJ6AV2Yn9pK0P6ZUbk
+ zPFoiQHLLpgAkBIXLKT0/hLEnfbflG9jfluQXJ2ARlKyxV6glHUQUuS
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -109,42 +109,32 @@ Content-Transfer-Encoding: 7bit
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-The ECC_NONE path installs the generic raw page helpers unconditionally.
-These helpers split main and OOB accesses and split the program
-transaction. Controllers which require a single transaction provide
-monolithic raw callbacks, but the ECC_NONE path discards them.
-
-Keep the controller callbacks when supplied and install the normal
-generic fallbacks otherwise. Use those same raw callbacks for page I/O
-when ECC is disabled. Preserve the existing OOB helpers and geometry.
+List the binding and driver under the author maintaining the Almond+
+platform support, together with the appropriate subsystem mailing list.
 
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- drivers/mtd/nand/raw/nand_base.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index fe8c6dcc9..200d507b6 100644
---- a/drivers/mtd/nand/raw/nand_base.c
-+++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -6301,11 +6301,13 @@ static int nand_scan_tail(struct nand_chip *chip)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb..ae3e2137e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6918,6 +6918,13 @@ S:	Maintained
+ F:	Documentation/hwmon/corsair-psu.rst
+ F:	drivers/hwmon/corsair-psu.c
  
- 	case NAND_ECC_ENGINE_TYPE_NONE:
- 		pr_warn("NAND_ECC_ENGINE_TYPE_NONE selected by board driver. This is not recommended!\n");
--		ecc->read_page = nand_read_page_raw;
--		ecc->write_page = nand_write_page_raw;
-+		if (!ecc->read_page_raw)
-+			ecc->read_page_raw = nand_read_page_raw;
-+		if (!ecc->write_page_raw)
-+			ecc->write_page_raw = nand_write_page_raw;
-+		ecc->read_page = ecc->read_page_raw;
-+		ecc->write_page = ecc->write_page_raw;
- 		ecc->read_oob = nand_read_oob_std;
--		ecc->read_page_raw = nand_read_page_raw;
--		ecc->write_page_raw = nand_write_page_raw;
- 		ecc->write_oob = nand_write_oob_std;
- 		ecc->size = mtd->writesize;
- 		ecc->bytes = 0;
++CORTINA SYSTEMS CS7542 NAND CONTROLLER
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	linux-mtd@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
++F:	drivers/mtd/nand/raw/cs752x_nand.c
++
+ COUNTER SUBSYSTEM
+ M:	William Breathitt Gray <wbg@kernel.org>
+ L:	linux-iio@vger.kernel.org
 
 -- 
 2.53.0
