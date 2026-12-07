@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660054;
-	b=NRSoN4OtC0NF54DuzyMf/673rR6177soHoTR/0iAv2T8v2KxLjuQNjXNFQrrvB+H55sA
-	 rxWOmyoIi4PA/kZl93I5j1Q923Zw6pIRXM1YDo/QzB5vWkA4Gt/hXc95pNnmZiSFBkuT/
-	 FNooi175rmrYFe4xPEhueLq7qsiXTEIgjlmxcaxSZvPtFgEmqNT1WHuUUjCRU3ncDgGL4
-	 BxIcxC/DJzDeshLMS3e7HlXqN4pE0j8oQXnyBNpoznyXJdmlUV6ZLU1UYXDBQzPLdzXQQ
-	 blYKdJCBeX6Ry77Tj7qglXFkUnV9/TZsX4r7753qUf2TWZOfJJgrMOibjV6g/PU9q+A==
+	t=1796660105;
+	b=yOgv6hH3DQ6eVFAC7YPiOEfXX1YBDRg/1C02uduUwLaN6Y3rumht4vmFz5IuP76O6b1g
+	 A7dkJLdTZUskIsTOzGVuqWv0wbmRthN1GMOidum8EB1NZTwxM39Hxtk4l6OwB1A07ljE8
+	 IihhWz46eeo/vmkleSCaAvw31s5CbLQIfyg4SidYA0M2A93pIquMGiTWzoFlk3sL2diMD
+	 +mdqDGUN8Jf8glLttw4pjkat9IoPJIWxlNyeDvxYYrFOYWo8HZ3rRqPuwb+IzjIShxV+d
+	 U6clvZNl/pd87ugXDLMpatOyQr1xCfegKdgKMW0vMEiJEunHY8LiWmXON6FxmL59Caw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660054;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=g4fOAypbMrA4ReDJtpkfSwJ5VU+XErANE+bRY6ERf3k=;
-	b=ug27dzRT7qSmSGcONF5yWyHu9pzNHDwJa3u4RbMfFbD6sroAeF9u8fFU5SkYaL0XDi6Z
-	 SrT4aeqTqazWj/3zwEJOKnLm/x8GgpCFGxQ0jnzBMsZbuiQghiLcR1YGeNlih05IweCrZ
-	 4S7dK49oDmQeb/TvzVok5hPbhBuTZWDcuLIv4S3V4luImNb7yRucNa7hyYaSl44U4reRo
-	 l3dqsPPJsrh0NlgKw6SyCe3NPCdBIXzE4H0k6FQn4hGNPaICGBG3FEtiae3r/crfX5+Xd
-	 BDuqj1SSsLoXslhZrRNzYnz5TIKxFb7oQfzSW6GbOf+fx2QagPp1EMV+itQANnVSVoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660105;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UEyT5RcmB9HIUt6MaQfrlDkMWfIfrzM27wG6HeidBl0=;
+	b=jg2wDsA1DWosjoF2mk0TcfGVVMSIGMIBSHOShdLicWPSY4rBYXU43wmm12bKwUwtsVbF
+	 R0YK/DNBOo5LhwByZDiZX9cL3OESTHPHBmr1Y352u45kuJrtcBCdZuKbFlvniH37JFlD7
+	 5GkCZjIFL8RbBsWMOVw+G6CLISJ9Z01rnsbX3QZhqTYqCGrqx5sxNKv9cHFULQH6VbcwN
+	 ZqqrpBez7Qj9EdD6bCbLluPmlKiLoNvtJ1BoMIT/+bLNBftUkzTzP1E/j5vdtKjkj9L3t
+	 lfC4q5aQp/ZbxDwqZoiJFuSVRVCGv0WVJYd0SDlDMgSL25NemvxheaFS+HrrIZQ5BJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XIKS6dqu;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dxcf00tG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABD1606A6A2
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ABD1606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22FE606A32F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XIKS6dqu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796660054;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g4fOAypbMrA4ReDJtpkfSwJ5VU+XErANE+bRY6ERf3k=;
-	b=XIKS6dqu47rFDZyPMJUxCC+TZt/sHj8XPwCM73VfTa11hf7H7uNbMFjQJIGg/DsJDJCnV8
-	cIQssyjyxm/93m0334Isb4w/0BlT+eLyT2zkBRDdOJ0kSQkkKAcZixuGnkkLr1pX0iHmyX
-	eqVP1O4+uayPkex63wvFWecJ0L8mhCs=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-260-pL-t4O3yPJ2UXZbYCZfagQ-1; Mon,
- 7 Dec 2026 16:14:07 +0000
-X-MC-Unique: pL-t4O3yPJ2UXZbYCZfagQ-1
-X-Mimecast-MFC-AGG-ID: pL-t4O3yPJ2UXZbYCZfagQ_1796660046
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5A461805399;
-	Mon,  7 Dec 2026 16:14:05 +0000 (UTC)
-Received: from [100.91.18.181] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9EDFA356;
-	Mon,  7 Dec 2026 16:14:03 +0000 (UTC)
-Message-ID: <ff9316e3-ff5c-4c5c-a5ad-f0d972a076d0@redhat.com>
-Date: Mon, 7 Dec 2026 11:14:02 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dxcf00tG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E434B1F00A07;
+	Mon,  7 Dec 2026 16:15:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660104;
+	bh=UEyT5RcmB9HIUt6MaQfrlDkMWfIfrzM27wG6HeidBl0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Dxcf00tGy8SDJq682m13qKrb458+HvBLk7pBZF/odQEJofgRKKgDm4WBSOd83S23G
+	 +3rYzDVCM8caMv7cidpFz8h2WiUiYt4oqsp21ipO7RNtHZYsJevkQ6eCdMlXW3w6B+
+	 8NiLMq1DAd1kUGx5m8XcXYI3X0NgCLWvpWJPYbNlvNLfA45UF/hCRXiwTueFkmjvqC
+	 PUEYGPQR2jaOMpelvViXdZmTMBokkypRM/dklvi+mSwuW7E59MbUJQNm3s2wuJWVYn
+	 BTg+wGSpadwwIfQUhdGz5+9E9UaGzneIClpfDdgnm2o9kgiPPlV5A/TIyz8YfaMc3p
+	 Qr3CsdIXG5QoQ==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: kernel-team@meta.com,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Breno Leitao <leitao@debian.org>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+527fed49e5b988882c9a@syzkaller.appspotmail.com,
+	syzbot+4d078516add5f4f12cea@syzkaller.appspotmail.com
+Subject: Re: [PATCH v2] mm/slub: don't let kmemleak report rcu sheaves
+Date: Mon,  7 Dec 2026 16:14:58 +0000
+Message-ID: <179666007834.2350166.56771120146200553.b4-ty@b4>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261123152313.359601-1-ngocthang2710.1999@gmail.com>
+References: <20261123152313.359601-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,123 +71,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: RT/DL tasks in isolated cpuset partitions
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, mumumu0722@gmail.com,
- Juri Lelli <juri.lelli@redhat.com>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Tejun Heo <tj@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Gabriele Monaco <gmonaco@redhat.com>,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
-Content-Language: en-US
-From: Waiman Long <longman@redhat.com>
-In-Reply-To: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
+On Mon, 23 Nov 2026 22:23:13 +0700, Nguyen Ngoc Thang wrote:
+> kmemleak reports sheaves as leaked:
+> 
+>   unreferenced object 0xffff8881009d4e00 (size 512):
+>     hex dump (first 32 bytes):
+>       b0 7e 81 2d 81 88 ff ff 60 bd b3 81 ff ff ff ff
+>       00 12 04 00 81 88 ff ff 3c 00 00 00 00 00 00 00
+>     backtrace:
+>       __alloc_empty_sheaf mm/slub.c:2854 [inline]
+>       alloc_empty_sheaf mm/slub.c:2874 [inline]
+>       __pcs_replace_full_main+0xf7/0x330 mm/slub.c:6094
+>       free_to_pcs mm/slub.c:6147 [inline]
+>       kfree+0x353/0x390 mm/slub.c:6923
+> 
+> [...]
 
-On 12/7/26 9:43 AM, Keisuke Nishimura wrote:
-> Hello,
->
-> While testing RT and deadline tasks with cgroup v2 cpuset partitions, I
-> noticed two things about isolated partitions and wanted to check my
-> understanding of how they work.
->
-> First, with deadline admission control enabled, no deadline task can be
-> created in an isolated partition once there are two isolated partitions
-> (or an isolated partition and isolcpus=). All the isolated CPUs are
-> attached to def_root_domain, and __sched_setscheduler() requires the
-> affinity of a deadline task to cover the whole root domain. Since a task
-> in an isolated partition can only have the CPUs of its own partition in
-> its affinity, sched_setattr() fails. For example, with partitions A {1}
-> and B {3} both isolated, a deadline task can be created in neither A nor B,
-> while it works in both if B is changed to a "root" partition. A user
-> reported the same affinity issue with isolcpus= and a smaller cpuset [1].
->
-> I am not sure if this is intended. Perhaps, it may be a side effect of all
-> the isolated CPUs sharing def_root_domain. One possible solution would be two
-> have a separate root domain for each isolated partition, although I am not
-> planning to work on this right now.
+Applied to mm/slab.git slab/for-next, thanks!
 
-The effect of isolating a CPU with isolcpus= or isolated partition can 
-be considered as putting each isolated CPU into its own 1-CPU root 
-domain or partition. Perhaps the deadline scheduler can treat such 
-isolated CPUs as such.
+[1/1] mm/slub: don't let kmemleak report rcu sheaves
+      commit: 9d776af4833ace38e43e120ab077db8895493fc4
 
-
-> Second, the cgroup-v2 documentation describes isolated partitions as
-> "without any load balancing from the scheduler". I saw RT tasks move
-> between CPUs in an isolated partition. My understanding is that the
-> documentation is referring to sched-domain load balancing for a
-> fair-task, and that RT and deadline tasks can move within the partition
-> via push/pull if their affinity allows it. Is my understanding
-> correct?
-
-The scheduler should not move tasks in isolated CPUs from one CPU to 
-anther. If there are multiple runnable tasks on an isolated CPU, the 
-scheduler will still be responsible for switching among those tasks. If 
-there is only one runnable task, it should keep running on that CPU 
-unless there are other interruptions like interrupt or NMI. The task 
-itself is responsible if it wants to run on another CPU by changing its 
-affinity to force the move.
-
-
-> It might be worth clarifying these points in the documentation? I have
-> included a draft patch below and would appreciate any feedback.
->
-> [1] https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
->
-> Thank you,
-> Keisuke
->
-> -- >8 --
-> Subject: [PATCH] docs: Clarify RT/DL behavior with isolated cpuset partitions
->
-> The cgroup-v2 document says that the CPUs in an isolated partition are
-> without any load balancing from the scheduler. However, this is only
-> true for fair tasks; RT tasks are still moved among the CPUs of the
-> partition.
->
-> The deadline document suggests using a restricted root domain to pin a
-> deadline task, but does not mention that isolated partitions cannot be
-> used for it. All the isolated CPUs belong to def_root_domain, so the
-> affinity of a deadline task needs to include all of them. With two
-> isolated partitions, no deadline task can be created in them.
->
-> Update both documents.
->
-> Link: https://lore.kernel.org/all/ceba9f1b-0694-44ec-bdc9-a443d2127102@gmail.com/
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-> ---
->   Documentation/admin-guide/cgroup-v2.rst    | 10 ++++++----
->   Documentation/scheduler/sched-deadline.rst |  7 +++++++
->   2 files changed, 13 insertions(+), 4 deletions(-)
->
-> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-> index 9e3c67b02ae2..2db3ba996821 100644
-> --- a/Documentation/admin-guide/cgroup-v2.rst
-> +++ b/Documentation/admin-guide/cgroup-v2.rst
-> @@ -2767,10 +2767,12 @@ Cpuset Interface Files
->   	determined by the value of its "cpuset.cpus.exclusive.effective".
->   
->   	When set to "isolated", the CPUs in that partition will be in
-> -	an isolated state without any load balancing from the scheduler
-> -	and excluded from the unbound workqueues.  Tasks placed in such
-> -	a partition with multiple CPUs should be carefully distributed
-> -	and bound to each of the individual CPUs for optimal performance.
-> +	an isolated state without load balancing of fair tasks from the
-> +	scheduler and excluded from the unbound workqueues.  Real-time
-> +	tasks are still moved among the CPUs of the partition.  Tasks
-> +	placed in such a partition with multiple CPUs should be carefully
-> +	distributed and bound to each of the individual CPUs for optimal
-> +	performance.
-
-The description about real time task may not be correct. I will let the 
-scheduler people to confirm if that is the case.
-
+-- 
 Cheers,
-Longman
+Harry / Hyeonggon
 
