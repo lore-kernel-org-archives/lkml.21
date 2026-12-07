@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671227;
-	b=a3dz90Qh4gqdQyjipPilhNaTd5HoXilVnwJ0OLhK9RR4ROcmt7S65SCXyQ55chCZKmn3
-	 cjGpgW0SbLsh+mqiLfzdEjdXVyGlTGVooYN9eEA4PO1hcu775sjEw1FoIlOeh5Xv4t3L5
-	 m8tHFQ4JiCsumM35fTJEPQ8CstC65/g+ReI3MmCBqQvRTU4mlIJGTMbpsuQaWA9DGSEIx
-	 IgxgA51QM7E6tKny4stTliqiTOHwQ6GO7OZm0wbd2KGQGNMwL6nE3FF8bbMEgV6Nq2VOq
-	 Em5GA3h4XolciqYXaK6V7AH+A4DBUAVfSZNV8P6cAhpSOkSre912sM0fBjRQyKc33dw==
+	t=1796671237;
+	b=nWswewpB3IRWmWIsvt4G4pymgYnl8uc3AG7VHrkoTum9OQkCGPkIjrPy8t1TjPtS7FEl
+	 LZkJCY1LzmjZ3YDKGDZWVv3XFput3uJbP8Y7bzhURb6lX5XqdCZiKb9hXM87iEG2IaBsD
+	 1cnBMChHSB6mkX6axt5d2nYbr8ns3JApuSOw6+ZNO6wBbeWrKvp+zpBSvt21QrX9fAhqQ
+	 iCrBg8EmgZbSV7yHric5xu95Id880fDNbvclUHuFDyBLTJY7VSOg/Iv/WsUkS8u9k2UJy
+	 0gZPLXxr27xDlarN8NDKMlCly7xmNIUlxMqOUdyf5it9CCDGOQMeeIhZxOMKaT81gpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671227;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XXrYHEhfyp9HfciBkcYx8lIM7XnO482HhCNZiblmULw=;
-	b=EqbNamNrcFhleiH+DseFpwg6D3bowdJlSWepvt5XbLnOxmtg+MavLtu/URf676YowtRf
-	 qDnDpFjJTF/evitAUJFbAn6T73gz1fP+Ot0vscd89DMJS54KCjQX+DKkuI/+UgVDghi24
-	 po+Woa1jkJ1mdupOtU//0gKAQ3J5XvovT6sDZ8eGkNWNprFF9MUH51uwURCg+RzaP3U0v
-	 CzSy5pEUdB8uERGFmtzFs28CRS6UgJI/7RwHkF3elPjFzdkGsQ1wGPws0nzMC+iheaxbd
-	 XMw+CmM4XaLP4pJtw2Xh/2XqPZapMPANmpPp7GP0+sk2ENbO/YbNjd8SxE/aEKwMMPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671237;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7E4UUF/AK7BjOI6YC/WOHb6Rr9vShQv5ReHxUFH0+WA=;
+	b=29FtrFpFpzpSZgp5h74/iMV8GAGIHNjpWCL+ZGExoRI1Ca3cjTGxklgwXUs7gSY8RO7S
+	 fCCJ84CRCRsaPLI9Qo+UIxrd0wx6UQg+kCrPLOWtLIeW5OaJES+6SeNbhZPIKI3rm2uJk
+	 cP5WJM0RionHnPQc/z0CVNLJ9Q3CjVbP9rcQ+2c2Yb0G4TXVIUYC2cZTWLZwxUNY++Lk+
+	 TXbITc4kppzrLi7o06v9HVV6gKlANTw8VOPn9dJAIPnRCY9FXJnGNJQWR1r1v1/6e/U8d
+	 XAkGleHJeyWwOY4NKN1K7+PFlyO+vhEv6xycOFWpLOG3XfHxnBioMBiI9YUPTyIL3qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LT8mWH/f";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rZs6JMjH;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6483606A31D;
-	Mon,  7 Dec 2026 19:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D66E606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:20:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D66E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT8mWH/f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230061F00A10;
-	Mon,  7 Dec 2026 19:20:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671227;
-	bh=XXrYHEhfyp9HfciBkcYx8lIM7XnO482HhCNZiblmULw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LT8mWH/f7yfiBAhBet8zkbXq1LhjwtQwO2E8DqqymQ1e77IpC//6GiW8/v9e9iwMr
-	 Iw+bs01GnOb10GcMi/+qNa2Sjirtz1wNKGyoeeeifi15ImT3DrYi6y71NqXwCYiNBw
-	 Vh5ZJuj2YUUAEsvmLu16srX1TpQk/yEZzXCAFUNBKXei0VHrYjz1TD7TlTUdTSCS+E
-	 Lu5IKETqrpA+0NGoR6NtYLR9gHI1OJdhvAgHqH/KTgyABbqTc/v1HrKWRc2FEeliaV
-	 942b1KwX+MonzkW6YTFUJ5iwEFoOTf+LAGOWLDaizd1NUhkHsYq5+CsCHT2eqcN7fx
-	 lS5EtJhkU6ybA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	linux-edac@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 11/14] EDAC/versalnet: Guard against NULL mci in remove_one_mc()
-Date: Mon,  7 Dec 2026 19:17:23 +0000
-Message-ID: <20261207191843.1919506-12-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
-References: <20261207191843.1919506-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rZs6JMjH
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so1845235e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:20:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796671235; x=1797276035; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7E4UUF/AK7BjOI6YC/WOHb6Rr9vShQv5ReHxUFH0+WA=;
+        b=rZs6JMjHzaUhDVf+Hr2VADZCfeb+tObdWG2DRu4fP1oSUkKM9KrVREsv5WdE7P2fTl
+         nkvixWxDcbZLTbykawMvzuiYFkfzd6pJOKdcu2KB9mJR0HOGCmED9Q8oOBA042Tb5KXk
+         xZUPMy0gH/UCCMhdw+suCOQHQogytnvOJu70XO2DEvFCSXkFxcmdV5EuSXSlx85+ohiP
+         KIg1RESS/SUiRfDTeh29lUCxYv1tzfslPlK4LMyR/nCkCfzHLUP3jtINolCFTdVd8jPs
+         tKxTleYzj00AQMg7RA8gcEDlqWF2cxDJd2bUM6pSz+VelLQf4yDXDstvZIpcF5AC+FZw
+         +ibA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671235; x=1797276035;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7E4UUF/AK7BjOI6YC/WOHb6Rr9vShQv5ReHxUFH0+WA=;
+        b=vT00z7CXi3XwB5tvCD/2D982CxdG8oJrUgxRbjcsSJQ2WKnLGULHVxPbtzB953DaIk
+         6vH6jv0C5iM1Lmwa2cXSFRi0u/zVA3wuBYZIWMNfenGEngqr6ocKKaZp3AoXOFI2eA+i
+         Yr3wLVOa8OP/fUaZmTsQnVDR5krgVg9q4cghq9KbBmuxtDTHp1vMrF99RuEgp3K3RBe3
+         GZAePd4Bkna2T7+WJxSJGM3np9+6/aG5as4+zCTYHdlzG3xPdLaHqSx4ryogsXouoDNn
+         Fx+uM6JdIMic24NFklZbpV6V/Wfk5oylAEBHSRhYJgku7wQlfYJGs2iRUH6go8tN4rL5
+         XIIg==
+X-Forwarded-Encrypted: i=1; AL+hErG9no/hOYtu6W+4XCANIV6RBe5A/y4Kyf6qQ9U5pBU2C4EGdksiKX7dz+aULUnG5M0Jh2MmAwyB/z9rBtk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1L5ixeHWlLS57b2He0Z7eNTbkL4/D+pIWCBefhYiFMWxSAiyD
+	NQGr4RhjJQ412+JIM2IUnY5xGzt/8BGzZa0J6S0XWZlasXPbgyqstsxW
+X-Gm-Gg: AZFdTZe8rMnUY1vT5J9yfODUSnhg+H+Yy1HC2SMA+Ew3TRv65vydm5Ld9dklXweg0Mq
+	lpIVu5VawI6HWMmoiQEemZ04OAHzadkS8M9oEsyrroXikB0RsVy7NOxSAu3gar+6+rBPWnBUg2D
+	64Ans8bylzE/Ka7xnQJRLhsaKb+h7TmFi57pcpVScUEPdZZsHIU3MWsYpnxzlZWNpS3U0NnkSO4
+	SgtdDmQLzxTPRIAqopFxd4GDT463Ppdu23ykv9LEi7uB3Q29NSieyWFvX4sOdF8NMJwBgCpe0Wj
+	g2TtmUpX2KfJS2XYp+AoSLfsaeRVIe9jDUomWXrNf7oVrrtSt34V1Cp4e2m627XS/+WizYRLLp1
+	HobCUcr8DFBBiV2u5I9vKkIcI5mESG6KPJ3sNOZz6mqzg3REyYY1t8F9zdYLvB8s+rnp8dFYjG3
+	EILpoDiQDRiPjEDBxl+ZiCGvGAIhsq9q2UdQIXvUfqWRGznFl2/LCtdLQgc4AQleQcg3lPiG6+o
+	XiURJylzMZLbhtzMnsh8ni/WX0lUWB0BJ9cbIXfVHVca+VukDMHRJ3dFbzwzrOOlBHwhS7YkTCf
+	0c3iCfa+KZlXdLFPTvgQ4QjE0dysI979e6TdzWtsRjuvYO1oPialYS8=
+X-Received: by 2002:a7b:cc12:0:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bc06bd69f2mr7141825e9.15.1796671234595;
+        Mon, 07 Dec 2026 11:20:34 -0800 (PST)
+Received: from center.. ([131.189.143.225])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc072a3e84sm3523685e9.2.2026.12.07.11.20.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:20:33 -0800 (PST)
+From: Orgad Shaneh <orgads@gmail.com>
+To: miquel.raynal@bootlin.com,
+	richard@nod.at,
+	vigneshr@ti.com
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	lkp@intel.com,
+	oe-kbuild-all@lists.linux.dev,
+	Orgad Shaneh <orgads@gmail.com>
+Subject: [PATCH v2] mtd: cfi_cmdset_0002: point() only through map->cached
+Date: Mon,  7 Dec 2026 19:20:32 +0000
+Message-ID: <20261207192032.1839464-1-orgads@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207081122.1626801-1-orgads@gmail.com>
+References: <20261207081122.1626801-1-orgads@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,34 +104,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If a controller slot was skipped or failed during initialisation,
-priv->mci[i] is NULL.  remove_one_mc() dereferences mci->pdev
-unconditionally, causing a NULL pointer dereference during teardown.
+cfi_amdstd_point() hands out map->virt, an __iomem mapping, as a plain
+pointer, and sparse warns about the address space. The warning is
+right: the caller reads the pointer as memory, and a linear map with
+the simple accessors does not make that safe. Those accessors read
+map->virt with memcpy_fromio(); only map->cached is read with
+memcpy(). On arm64, physmap maps the flash as device memory, where the
+unaligned loads of a plain memcpy() fault; on sparc64, sun_uflash's
+of_ioremap() returns a physical address. Both pass the current test
+and probe AMD-style chips, so a jffs2 mount there now faults where it
+used to read through mtd_read().
 
-Return early from remove_one_mc() when priv->mci[i] is NULL.
+Offer point() only when the map driver set map->cached, and point into
+that mapping. That also leaves no __iomem pointer to cast.
 
-Fixes: 62a9fc50e8d9 ("EDAC/versalnet: Refactor memory controller initialization and cleanup")
-Closes: https://sashiko.dev/#/bug/linux-26c5b687-dccc-44fc-80e1-ce4e738063a2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Fixes: 4e5457fcbc14 ("mtd: cfi_cmdset_0002: implement point() for simple linear maps")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261205041615.AeQIjiTP-lkp@intel.com/
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
 ---
- drivers/edac/versalnet_edac.c | 3 +++
- 1 file changed, 3 insertions(+)
+v2: point only through map->cached instead of casting the __iomem
+    pointer (sashiko). The Octeon map sets map->cached in the MIPS
+    patch that goes to Thomas; until then Octeon is in the same state
+    as the other maps. cfi_cmdset_0001 has the same gap since long
+    before; not touched here.
+v1: https://lore.kernel.org/all/20261207081122.1626801-1-orgads@gmail.com/
 
-diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 6f2ade444019..c3d4a8ed0ac3 100644
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -781,6 +781,9 @@ static void remove_one_mc(struct mc_priv *priv, int i)
- 	struct device *dev;
+ drivers/mtd/chips/cfi_cmdset_0002.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mtd/chips/cfi_cmdset_0002.c b/drivers/mtd/chips/cfi_cmdset_0002.c
+index 5b5a7811e..03cc022b8 100644
+--- a/drivers/mtd/chips/cfi_cmdset_0002.c
++++ b/drivers/mtd/chips/cfi_cmdset_0002.c
+@@ -518,13 +518,17 @@ static struct cfi_fixup jedec_fixup_table[] = {
+  * Let jffs2 scan a linearly mapped flash in place, as cfi_cmdset_0001
+  * does: without point() its mount copies every used eraseblock. Only
+  * for maps read through the simple accessors - a pointer bypasses any
+- * byte swapping or bus locking a map driver does in its own.
++ * byte swapping or bus locking a map driver does in its own - and only
++ * through map->cached: the caller reads the pointer as memory, and an
++ * __iomem mapping may not be read that way (unaligned loads fault on
++ * arm64 device memory, sparc64 hands out a physical address).
+  */
+ static void fixup_use_point(struct mtd_info *mtd)
+ {
+ 	struct map_info *map = mtd->priv;
  
- 	mci = priv->mci[i];
-+	if (!mci)
-+		return;
-+
- 	dev = mci->pdev;
+-	if (!mtd->_point && map_is_linear(map) && map_is_simple(map)) {
++	if (!mtd->_point && map->cached && map_is_linear(map) &&
++	    map_is_simple(map)) {
+ 		mtd->_point   = cfi_amdstd_point;
+ 		mtd->_unpoint = cfi_amdstd_unpoint;
+ 	}
+@@ -1280,14 +1284,14 @@ static int cfi_amdstd_point(struct mtd_info *mtd, loff_t from, size_t len,
+ 	int chipnum;
+ 	int ret = -EINVAL;
  
- 	edac_mc_del_mc(dev);
+-	if (!map->virt)
++	if (!map->cached)
+ 		return -EINVAL;
+ 
+ 	/* ofs: offset within the first chip that the first read should start */
+ 	chipnum = (from >> cfi->chipshift);
+ 	ofs = from - (chipnum << cfi->chipshift);
+ 
+-	*virt = map->virt + cfi->chips[chipnum].start + ofs;
++	*virt = map->cached + cfi->chips[chipnum].start + ofs;
+ 	if (phys)
+ 		*phys = map->phys + cfi->chips[chipnum].start + ofs;
+ 
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.53.0
 
