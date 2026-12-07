@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796646817;
-	b=N73r56uC++sCpKAV37NsbXKELWpnWjkH3D/N8/9wym4DzaUizzbDPjgzUxXm36QxbkKq
-	 L9bi5LhLEd1Fp4zw7vB1VnyjTJ9DycdSC5yqkSvmrdPxOQOZyf3PjJLXtl8y3eC+VPvpz
-	 r7SikVyoLvye9cI1fFWE7cFwckiHo6XaKtuAJDpHdfGpcdtNWiSxP6FEC/LQPIB1f/TK7
-	 KoTLBQcLqfSO3Ug6NALGVbfnrxtQtmVbIzaNMycL1IjyCATe+In4EOnSFfTa0J5e5yVyi
-	 cMJimH81RF+KCL0L/ZAwqK/NBEpOOwd1VRTySgsgnZa1MW8jUPPTDC70ETRbhj3zUCQ==
+	b=eplW/QitDaDZjxUqOKL3IrLcWzyw8zJC0lsP1sJA3O+VCtCEk9WPaJ+gODt+F9dvpjIo
+	 OR3Ku/GBYfaxEbwt5slpwOLP8Pw4pro8lN5RZHdHN9C9dbu5x2A2Btd4SvbvSh3qqXryw
+	 heIBKeiJSajRRGf15KovELVzraWLBuZ3ldPRvIW6jC/k4tJSndufIc5DWDdWO4XviqlJB
+	 CP0pZljjY++HYbffbLHS20IW8d4edTPNk4IzivNlqJsbZRWp9ghy6eo3wV7T7Qjw+Km9K
+	 6LzIRtNmg7TDhbOl0qGCrE/skSQp4UnOWE0For83KuQdK+uk3FxrwdYqz2yRd4NKRiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796646817;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Content-Type;
-	bh=SYMsWEM0trzxpQ8XynmxskEGFgRq+5tYfzRTptzPw7A=;
-	b=fhBCnxE/0uZEZT+wJYiAhqquLDJ1XBxkYBSzFVtYUt90NZ6lZUrzB6xsPZ4aGARmjBfZ
-	 Al/cIN8/kAlnT438slSL+fVIUzWedTdfF6Fnozqwch23ZzGrjZmsRkqmz5zEcuEoN/aic
-	 63VcMnVH28XzLruzrnM1EiVmHh/HL9npTwCaJIJXq1yLYVvJCD5kVbItAvVQ8WXhVc9SU
-	 giztLxw7K5I2+ICRLF7V2B8DK0/f7S5/dplvHAFoQWk9IFOZiCTmdeLWL5EgnCE8sJH5i
-	 cV43xkICxf1Z0yKyntjvmZQL7WlO1UmOKzP0SrgGOIoRFe6wRSHav704sglLBQ0769A==
+	bh=okrX5MXmbE7NS6YKvSikkHlf13lHnxQ77oz/k+JiBUw=;
+	b=ntzhYz8W835vAXccJiVOjBiYHoAO3xhyt6tPZo0MfmVZ31h3u66VsEKLLA1yspOSwkp0
+	 nwihxbeGnu7jW4o6qRmW3Vf50LuDiPUZ9s2kuXjXb7ffVxGGcCUxfMHSxHuIQ3d+nqdUa
+	 Okg9qHFvADnjwFlcC1ocBiUFX6pjo46ReWhJQ4eWRqjsKKHb3yjxwFjnEPy0P1ZIwUE9d
+	 tMjht+EvWGs1szLNxHIJmnZX9V6UfrE5YvXhokiBWDu78luVUlULoQVS0AGAWpoXjRSWM
+	 qBjgdUawp6TVT1Movq1sSjIfNdJHgMsh8F7l0143KW4CsICp6irL0oSsJm6KvU7mLmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
@@ -26,29 +26,29 @@ Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.19
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C704F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB45606A324
 	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C704F606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB45606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cbf700ddccso1960610b6e.0
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4c7f887ac6bso5891542b6e.3
         for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:33:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796646816; x=1797251616;
         h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SYMsWEM0trzxpQ8XynmxskEGFgRq+5tYfzRTptzPw7A=;
-        b=HSj91bvpY9Shse9rsGFPPy8p49012j8BAK8StBHxr/la9UJPwnkwRLMulAIyQh8/0X
-         hRJk3VfGEKJsFulVatiG244ZiQ/CkpT5eixxolTxX6oiOc/ogSorHj6tf/gyBD5ZCihm
-         Tk+W6BTs5g5sPWO+9abuOp6A+9Dq0PTq+wNixFfwvuQ5/L/MET9czUXd4orhd88tUkid
-         6M/obsrIquoyFghrBTcg5Dj5L7HTjdZGEGFTBEUTSY9ljJdnyj1p2mqxsEMg0eumW0XZ
-         ObP5wJMDEjcy5esHUQ/cv/zkB9FSVa0vX8ICFfl8MOxKFnuY7bAVhtBxF32XMsXm9mW+
-         sE2w==
-X-Forwarded-Encrypted: i=1; AL+hErE8pqx+k5hseuOXK575pOgduql64qcbxToMQ3TE38QxA0Q7yKvGxoWOIJeFWITchWxxF6vC0dV+58cE7iE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kvkwN9l0CYEuFJmQFA/L7F9BLcuf/psWd50yvZrAJiUksLnX7
-	4YA3CJD3nzULMF4CJi1evOm3zGt9bEKETRQkOD57Ci2XLoVxfVN97W6u1THZWY8VslRgwnhZ8yU
-	jd8/5qOa7IhHFly0DOfTJ1Gjh3oGdZIuVzv2zK/uHSK/vpr9vjbokJ2Rtk6I=
+        bh=okrX5MXmbE7NS6YKvSikkHlf13lHnxQ77oz/k+JiBUw=;
+        b=EK3K8LN6idBTrFScl9iwddOjNGkJrLzk5/jaLW/QuDyAiV7JrnemipFXrsLBdVObqb
+         H3p/AatUj0OJGxc5hpQdJ9/d3dvu2kp5j29LdJlcfU9OE/1vedsDlV5Bw8cdY0AEcIED
+         yns9/M6AYi17+SAAdI9pR1XqJb6oY5SLGIgFo4sH/NXOhfqxYrzpjBF7O2ng7h0viSyj
+         eNW64+LRy/s/3VKP0IAEmUXHzxh9P/CS9eLOAY4iRBus/QuoISzkpyp5Y3mXyB+L1Nhm
+         UyeTMUgDCkZN9oadaG8wj1/PBpAZLUgf+sffy7wiRJOCH/sOFF7E5z9Kuf0eu57LABvM
+         VgbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEMpN4Ov9MHR2sEifmFElfssFSLQ89i3BMGXjb4Tmra3A3CmXHOMk8WYyAwB3bzCDd6RIE9K+lXBjyKF2A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80I2F4lsedXYshyrMY/kpPkKiLCkyrFJrK7C8tCxadAhar0qqp
+	VMaIRjZuVbNXeTFWN0H+vI1j7+NUWnqPTtBFqm32+6ldN7m5DqzCKJtpht0TY4n52aAIZa1gVgW
+	uHPUdCmbtuuslWDJ9+uc6laG9kL++8wZ3Oi5sKVG6JfUKpB1xfGq2zQiWWJI=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,52 +58,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2396:b0:4d3:6be7:c64a with SMTP id
- 5614622812f47-57f201c8fd0mr8547065b6e.0.1796646815899; Mon, 07 Dec 2026
- 04:33:35 -0800 (PST)
-Date: Mon, 07 Dec 2026 04:33:35 -0800
+X-Received: by 2002:a05:6808:1a2a:b0:573:2f45:6441 with SMTP id
+ 5614622812f47-57f203ed1d2mr8617933b6e.5.1796646816174; Mon, 07 Dec 2026
+ 04:33:36 -0800 (PST)
+Date: Mon, 07 Dec 2026 04:33:36 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b16a79f.fe9f304b.d2479.019c.GAE@google.com>
-Subject: [syzbot] Monthly btrfs report (Dec 2026)
-From: syzbot <syzbot+list42aefb256228ee08ba32@syzkaller.appspotmail.com>
-To: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Message-ID: <6b16a7a0.fe9f304b.d2479.019d.GAE@google.com>
+Subject: [syzbot] Monthly ntfs3 report (Dec 2026)
+From: syzbot <syzbot+listb6693818bc082ab7e69d@syzkaller.appspotmail.com>
+To: almaz.alexandrovich@paragon-software.com, linux-kernel@vger.kernel.org, 
+	ntfs3@lists.linux.dev, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hello btrfs maintainers/developers,
+Hello ntfs3 maintainers/developers,
 
-This is a 31-day syzbot report for the btrfs subsystem.
+This is a 31-day syzbot report for the ntfs3 subsystem.
 All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/btrfs
+https://syzkaller.appspot.com/upstream/s/ntfs3
 
-During the period, 4 new issues were detected and 0 were fixed.
-In total, 29 issues are still open and 122 have already been fixed.
-There are also 17 low-priority issues.
+During the period, 3 new issues were detected and 0 were fixed.
+In total, 12 issues are still open and 85 have already been fixed.
+There are also 4 low-priority issues.
 
 Some of the still happening issues:
 
-Ref  Crashes Repro Title
-<1>  220     Yes   WARNING in btrfs_run_delayed_refs (2)
-                   https://syzkaller.appspot.com/bug?extid=810ea5febd3b79bdd384
-<2>  117     Yes   INFO: task hung in __alloc_workqueue (2)
-                   https://syzkaller.appspot.com/bug?extid=ead9101689c4ca30dbe8
-<3>  110     Yes   WARNING in btrfs_finish_one_ordered
-                   https://syzkaller.appspot.com/bug?extid=6e54e639e7b934d64304
-<4>  85      No    possible deadlock in kernfs_add_one
-                   https://syzkaller.appspot.com/bug?extid=f50d605480fdec503770
-<5>  42      Yes   WARNING in btrfs_add_to_free_space_tree (2)
-                   https://syzkaller.appspot.com/bug?extid=554a2e08e4abc56984a9
-<6>  38      No    WARNING in btrfs_put_transaction (6)
-                   https://syzkaller.appspot.com/bug?extid=08b7cbf4e9ac1f9139bf
-<7>  27      Yes   WARNING in __add_block_group_free_space
-                   https://syzkaller.appspot.com/bug?extid=6931616d57696102d8aa
-<8>  25      No    WARNING in __btrfs_update_delayed_inode (4)
-                   https://syzkaller.appspot.com/bug?extid=768687d6d7c96a124e24
-<9>  21      Yes   WARNING in can_finish_ordered_extent
-                   https://syzkaller.appspot.com/bug?extid=085adc3f91549d11066a
-<10> 1569    Yes   WARNING in btrfs_chunk_alloc
-                   https://syzkaller.appspot.com/bug?extid=e8e56d5d31d38b5b47e7
+Ref Crashes Repro Title
+<1> 704     Yes   possible deadlock in mi_read (2)
+                  https://syzkaller.appspot.com/bug?extid=17f812893d5906837f33
+<2> 21      Yes   WARNING in wnd_add_free_ext (4)
+                  https://syzkaller.appspot.com/bug?extid=323f07d372f692a127b3
+<3> 6       No    KASAN: slab-use-after-free Read in ntfs_iget5_flags
+                  https://syzkaller.appspot.com/bug?extid=62769d828b0914efeb09
 
 ---
 This report is generated by a bot. It may contain errors.
