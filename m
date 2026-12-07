@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675406;
-	b=AVFimfmBL12YC0W1wsXJbLwc1Fz58GJkJ6h5ozJpkC9tLTLHTKRXgWobQAibT2lPkvLI
-	 OZwJGIe0eikpyXQQJ5nuxd/pAOatvU1f/ETiRjuU+71PvjUcEtc0MySPrfvwO0DlcREqR
-	 0InwK6iBEdyoqBIwOP4vC2KOFYHDQo1nTUCrkAoJ2kS9N31JnFKycxD/uz7yVVWR9cfh3
-	 6ozmfPMzDMgK0jbDMI4Pw1L8zfgP8pM3HxpZdmAQaAESN4bLCPPIKLu/z15YJg/AxZdH6
-	 Z0vDd4w32MS/qpvC7vP5p9QYTwzTH8sHPlkLxVUjGnxhiyX8bPHnZfR3F9+nZ3CdsYw==
+	t=1796675410;
+	b=rlDAB2S4KS8aVqMeY8ebvLmK8E3EA5xWHs//my5y3upd1SLJeX9pH4GZOuUCEe4lnCY/
+	 LgYmFIWpccG9j110pSLSZaWEJ4fSCZ2GMlLpPzyPSWuSB93S1NrezRyZYbOum1g6qUuhW
+	 nIbQdkV+/aR526i6szLk97zgTANkS8q4GXfdiS9+8R8ybgyA+KOPh6lK7opcwAKFGRsnl
+	 EkI7cPOoejKlK8Aa6NcBLMUWaqzfdE5fNkBshuk3kQga4yxqduoBwhrlw5HFnt5fQxgiW
+	 xQDgBm55np7B9xXgOhwf4NVAEFt9ET0y+rBH/8ZEnPLObt0tw+VUmFQMnFNepQu7WEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=EZijl/iipeMSmVjHwAga4jPkU1Aig6WDk/hDmUPEgmk=;
-	b=YKu+fyjyLctTRKGQOfceWGvKJc1dUkjkn1alHwANNPj30Q8GWSE3brsO42tQkUMyQcwU
-	 tKS+cmByApQLThl6vv15IMZA9P9LLTC2t+g0Tsmlq8kA38PLdreRHO+QBAHJSC+v4gSDV
-	 ZAxwLmgXRIwSFeejXm1T0xWMKpXzqQdKgV9XcxsIQS8YIXTVmznxfkoQQsbUcBgR2yHS5
-	 VsD1rQ58DZ8wt5OdUklvK6R/lZdBf3bOT5pSOGxyIh38wElRvEQrMoGfeg/nDIEkK8IkL
-	 ZJ0QWXwtBiTG314tOV4dNiEkVGOmCWYdbKxi1aT1VB30cNoudRikw84gVmV1WbCHg/g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YP0Ns/5HGKUuAU78EhscOPeqdDpp7mByRBmnNnVTbcA=;
+	b=fg3eRSAuzTZw4IiG0MqqiITlVQ3d4+pfog0IPEfqeALhpudZmNFJThpmieTD0U/Y00Ml
+	 TtBb7Jd2Tkzx3L+yKLgqAOR4lR/ZMsTkJYrexfG8vre7wI+r9clfcQ9beHA3MJesLO8pl
+	 KSm2FWRdahDcDvm/7MwNRqU6/isAt8/Gr7L9IP/5KpjB7rgpVo+5xsreijSHy61ErAmnD
+	 HNTmoQbei4REuvg+d5vZVQyCEhu8AxLkP2GTSgj7ITxYLfThExGGYgprbz7GCddGLYpVO
+	 eOCpIfoVp8eiFIA5NmthgOqFHWbYyXAZq/YGeWsJj/9o0RSX8Bf/XOuW00QZAKfy06w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JxXdA2cU;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P3hCUGTv;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B5A606A330
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B5A606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F257606A682
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 20:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F257606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JxXdA2cU
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso4756858eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:30:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P3hCUGTv
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so7491242eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 12:30:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796675404; x=1797280204; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EZijl/iipeMSmVjHwAga4jPkU1Aig6WDk/hDmUPEgmk=;
-        b=JxXdA2cUuCtxe4sigg0bcNOUf+Bz6jAn10bDTHTZSM6dNsTNqwYag3CZxTI8nB99d8
-         s74MfASArISIw8KYtTEIiMfyIM1t3DdIfAv8dR7vPu3fu2TjUvLqZzU62b3EymFg2JpN
-         APzsAttbaXbgQOsA4BRPzb1OeF0GFoL07FOffxelS4841JAWZceYq9YSvWVWTaqHpPoC
-         RcnTfoTdkN87AVIpYoa/onvTqChhwaL/VrSPA1JqNDcDrDjxcY2zDcdgIKnh/nNHC+lI
-         iOQKgv59jDe3/B2zi3jE0HRWVIqUAWoMxzoBQFY+vk4t+3U5ggIagwojE418F7Pr97WU
-         cKsQ==
+        d=google.com; s=20260707; t=1796675409; x=1797280209; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YP0Ns/5HGKUuAU78EhscOPeqdDpp7mByRBmnNnVTbcA=;
+        b=P3hCUGTviVELpLbKs/P7w5smCOWeADmdspryd763550PGYWt9PWpwQruK87cE+9s2+
+         EN+9aOruHLY9CmPYDkgSKwSpzVg/IvB0sRHqQOQ0tcFNKl9iUbOqy1yx+n8/y3m4npyW
+         4l6LV+odpBxklPPqzjmNyZPff+YcKbAwz5+urKcCls+MvGz090dRFD3p3IqMX9TnHWOz
+         gtjrTeHQrVsA/FCKrm31Ia4//EaF3XTEcPKiNKqG1SVmBgGOJ5qyN9SGWKKtJJgx4BVC
+         cT35G1cnxWhqeVYundkrqEj4aaBkVvkSvweY6K/75DXOHV1jGiKJNWdVwlehz7zNtxDt
+         wAsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675404; x=1797280204;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EZijl/iipeMSmVjHwAga4jPkU1Aig6WDk/hDmUPEgmk=;
-        b=qBBdsbrGUo2RJXJxBWZhnHBLOrHnfhLgjr8Q2K3wUdWo0J66hIykdFY32A4vVxnxrE
-         /eyEolmtSrvpvKdIppl9LIWFmHkxUnY9ypEy/C07MjIp5y5SzSrxU9VEwcR484D3u1I0
-         6zr/gjH3jR8dGkTT19mqqFTe2xQNpKEeKSOkNU0cIgborRxdcpDkej2M/6O02lPg+QWN
-         AqYmMG7tJ0lGBh61J6BB/XEbWwUlygmzYZvhpZOQcLoVUbJlLeG2E+JmZUx2d4xDELC9
-         UsLYRYPEyOjvICB2PtvGEm9/3Mz6KHzwf5w1cmbQRUXi0DSLdy0ACMD9Fou2HYw/TnCP
-         HvMw==
-X-Forwarded-Encrypted: i=1; AL+hErFqDfnpd0n9CBLEls+GkUedeBn54Ck4LZbVPMBIT6C+DOqu3Dwq90/sHoQwnJsw5rTuJ7+n+Wa9m8LlER0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSKFR0mt0NzqjIlrMiSgMavah055AZK9kx9PmtPF7Wk2ycD6Is
-	UQKk22n2StbUYUSHyEb/tgfr5sSfqsfXueZMcg5te6J3lu25TLxr0hQc1qNg6iLURAEjkgdSjZR
-	6YGcWIvTcDQ==
-X-Received: from dycph6.prod.google.com ([2002:a05:7300:dd46:b0:387:3032:9290])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:6202:b0:389:a95f:28ed
- with SMTP id 5a478bee46e88-389a95f2ab3mr1005908eec.11.1796675404086; Mon, 07
- Dec 2026 12:30:04 -0800 (PST)
-Date: Mon,  7 Dec 2026 12:29:53 -0800
-In-Reply-To: <20261207202953.1293535-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796675409; x=1797280209;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YP0Ns/5HGKUuAU78EhscOPeqdDpp7mByRBmnNnVTbcA=;
+        b=ZWXT9aK3WmA2LXwDKBOzGiiA5XLVQK/mrwefifksvQk0DHD/Mbl0x6AZSEnA8HCq+F
+         nRxTTkAHn0rPQ9ADTsGafZ2RBkdujnXhS5AU/e6VGQcD907aIIRRVBwBedWAbIY0cslR
+         oMM3dicGIiHB0DWDdVTPSKgDHL/BaglRDe5Zfc4M2ORULV7fzpFhoVX7IZZoYg4xGx+I
+         KYqgmKt5cTaynMwmKtZxMFh74GOiPuKmcCGOq53QjO8cI2f2Uy6LVTQ4PjUTFGQv0axY
+         VBNsIGM34cWQ+WItHuSYMoRdXUiMHB5zLYOugRVV2msdX+YqNHvFjVs7ZqQOPVJ9mX8C
+         Xn7A==
+X-Forwarded-Encrypted: i=1; AL+hErGMdeQ4aAIwia1/V6+GqkKSymQLma4yPLTaUAgk/RXI41BW2/rOGTnE/dCDRsOkpQe5d2zRE6YDkgiqLys=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5DHsZmj+p2bIIjtYMo+QKP+Pte9ba8J2vP3M4irMjkx93aX31
+	onmK44BZol2OCEU86Lge29r+XhxTqyV6c8Q4iNNPatY9ZwPXunQaX/6u69bUEgmnTzxfonexdQ5
+	k8FXcDAjmrQ==
+X-Received: from dybnl5.prod.google.com ([2002:a05:7300:cf85:b0:386:c57e:ee36])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8a:b0:386:c724:cc68
+ with SMTP id 5a478bee46e88-38751fc4e22mr12216207eec.2.1796675408550; Mon, 07
+ Dec 2026 12:30:08 -0800 (PST)
+Date: Mon,  7 Dec 2026 12:30:02 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,46 +76,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261207202953.1293535-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207202953.1293535-3-irogers@google.com>
-Subject: [PATCH v2 2/2] platform/x86: intel_scu_ipcutil: Set .owner =
- THIS_MODULE in scu_ipc_fops
+Message-ID: <20261207203004.1294373-1-irogers@google.com>
+Subject: [PATCH v2 0/2] auxdisplay: Set missing .owner = THIS_MODULE in
+ miscdevice fops
 From: Ian Rogers <irogers@google.com>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Hans de Goede <hansg@kernel.org>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: Andy Shevchenko <andy@kernel.org>, Willy Tarreau <willy@haproxy.com>, 
+	Ksenija Stanojevic <ksenija.stanojevic@gmail.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-kernel@vger.kernel.org, 
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The character device registered via register_chrdev() relies on
-fops->owner to pin the owning module while open. Because scu_ipc_fops
-leaves .owner NULL, opening the device only pins the underlying SCU IPC
-provider and does not prevent intel_scu_ipcutil.ko from being unloaded
-while file descriptors remain open.
+Set missing .owner = THIS_MODULE in the miscdevice file_operations for
+panel (/dev/keypad) and charlcd (/dev/lcd) so both modules stay pinned
+while open.
 
-Set .owner = THIS_MODULE so chrdev_open() pins intel_scu_ipcutil.ko
-while the device is open.
+Found while auditing .owner fields for the __must_init effort queued in
+driver-core-next for v7.5-rc1 [1]. An AI coding assistant helped audit
+call sites and Fixes commits; build-tested as modules with LLVM=1
+(x86_64 allmodconfig) and checkpatch --strict, not runtime-tested on
+hardware.
 
-Fixes: 5369c02d951a ("intel_scu_ipc: Utility driver for intel scu ipc")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/platform/x86/intel_scu_ipcutil.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Rebased directly onto clean v7.4-rc5 to drop spurious
+  prerequisite-patch-id entries (no external dependencies; thanks Andy).
+- Tightened commit messages and removed redundant per-patch notes.
+- Link to v1: https://lore.kernel.org/r/20261206172044.3906249-1-irogers@google.com
 
-diff --git a/drivers/platform/x86/intel_scu_ipcutil.c b/drivers/platform/x86/intel_scu_ipcutil.c
-index 69b36ce41fa2..42092b4bf1f5 100644
---- a/drivers/platform/x86/intel_scu_ipcutil.c
-+++ b/drivers/platform/x86/intel_scu_ipcutil.c
-@@ -125,6 +125,7 @@ static int scu_ipc_release(struct inode *inode, struct file *file)
- }
- 
- static const struct file_operations scu_ipc_fops = {
-+	.owner = THIS_MODULE,
- 	.unlocked_ioctl = scu_ipc_ioctl,
- 	.open = scu_ipc_open,
- 	.release = scu_ipc_release,
+[1] https://lpc.events/event/20/contributions/2392/
+
+Ian Rogers (2):
+  auxdisplay: panel: Set .owner = THIS_MODULE in keypad_fops
+  auxdisplay: charlcd: Set .owner = THIS_MODULE in charlcd_fops
+
+ drivers/auxdisplay/charlcd.c | 1 +
+ drivers/auxdisplay/panel.c   | 1 +
+ 2 files changed, 2 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
