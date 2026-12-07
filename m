@@ -1,77 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652450;
-	b=ae8BtUPGqN0famgHBDVyzNa+i/lxIGPzKnGxj8PbFGOJxsJ9V4buf+alHhrXWovqgHdv
-	 00QfP9QPenXXEcGHw+cPBN/bh9H1XVWHrUwTXEfckAtHTXJJjfkpdRGGice1eyqXb1ev4
-	 6sOkdSX2gMiR9C3bHwM5vBlH/dWkXw6cK6QwzVkk3ZIbfm4ogeZ8If9Uzh1L9knyHD8oD
-	 Yq7C7Aqu4ty0RGcokHZTfT/IlnpmdYlIoVz4WTNc34hjzzagvQXG7ghDeEAARfRKEhkJV
-	 Mt3pcYic3wIEdHYDdpYcg2rm5Y07zycMawkr3m85cljXacquSliGCgsKMHBZKDt7gtw==
+	t=1796652472;
+	b=xRBmJc86NBMQTh41dL6dulCntgl7yOMsiUcPNg4aSzBPKgKF2UCXpm8Oj+MCLMWGduPi
+	 JiGzRQOSGOZ+H4G1ZiJ+eN4XrAuUnk8ebhLYZAIvAqGaYz+U7asqatPYkV0SzZvT0mVJe
+	 mBgjmEDXGxLOXg56AqcPwGY51G0pBr+eH1mTxSOhnWHs0teoYTMDLt/iKn1JhIUrRAEDu
+	 T5izffO1aACpKXnLLjD5MpePnJVckpZRZkhbRtkNYfCT+n7nSAGjjvWizIOAoz1jZUB6y
+	 LEMZXplFGTF+62BKghWDDuDUnPTSNuj7CfI7jHA1eJRY0lt4OFDehDqpvi3YSRgFYWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652450;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CLPOfGAqFZtcYW8PmqCtedsyNEF0pWYxvxHIAB3vHpI=;
-	b=KgvLzgIxt6t6o7h7Li7kfCEbN2IPMV1HaG3+2jz6SXolpkUIh4WS08NsbP6yhpNdJ5yH
-	 mSlq55PxPo/3zaZROv7uAhju15ut/kZZk2qlNUI4NLFtYbrySH6yfBcnPwzUAyBBfLAAP
-	 4sdvPLAooE65b3W5eddKmrHJAqLcKvkwqA/AmpLqV3iFTsYWxY6QaRLKn9uxWtwI53wFF
-	 4ctG3l5wN/0FkiH/nbWyRNR+6ZGWNEW60KbMwH4muZ8K/bEbcVWDdSiRcLrZ9Z0d06yNR
-	 Ajh3VtudHWexh4uA3zF0Zpz8XzW405WLCHG7gDPVnBEIsdZT6hmSX+PbnT2t5/Nx98A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652472;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sQ+Klqf+zFL79q08jUuV4Pr1aIJEgm3LDyOVDVDdxng=;
+	b=LvZSres6/xPdcJZsWuOM+gBedsb7r+v84Tf0bIXsX4hGBbg0wWP9cc6AAsh+YVcXBKXe
+	 CY7TQ+7YLZUrva6LXoybYW5t8FNw36UO9uqU7G7Q6RQrtbYn04yVoa6OwnWajhxMg2C9x
+	 +V4G8DJu8JWeQx/auW4e9lRRk2lHe5dDcNvkKVwlj04E4bi6EjTcnQmRLIDKW554RrbsT
+	 vFUXtDD2CwiqLw63xa9JEq2uVH+KjESWk/Abi3Db/5beqetralGDdv7I5erTTnJYgO9Yh
+	 hg53SHnbU5mbreJTCM5mbVKyCz7ghO+a2UjQxw9gqGhYGuPwDaJHf/0HgmBt6jvcwlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HGjQdLdX;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="Rt3W/i8x";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30210606A31D;
-	Mon,  7 Dec 2026 14:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30210606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C10A606A321;
+	Mon,  7 Dec 2026 14:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C10A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HGjQdLdX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=CLPOfGAqFZtcYW8PmqCtedsyNEF0pWYxvxHIAB3vHpI=; b=HGjQdLdXAjiC0wIfMb7baUdDho
-	dE87Bb9ZfYdSpC/id63S57p1LqAGwwhMPOBO2MN6WiGX/8+r84qf1h1y4AAO3vQRjXqVcPeW16Msx
-	zfZ59HGCNdItQjcsyluBAcbRRCN8e4hIORwQVGJ8FN/V+kvOhvLue9prR/FdQ31OBhDATKjUhkezN
-	iOSqUuhopFv6TPOTtbZv4vWX6FNFbfRhLa5cQHp78PMNEpMOyfNApZ+TqetB82YWn2+rKjps3MV4o
-	etqd8UlFyUgirqKFpCiVrK0L3Z63b5YK5kvakjC0+zfI0elbBmZPiRAWC1gJ29uhBZoLBhTQRxhib
-	788KdIvA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZN4-0000000GScF-1aaz;
-	Mon, 07 Dec 2026 14:07:14 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8B406300178; Mon, 07 Dec 2026 15:07:12 +0100 (CET)
-Date: Mon, 7 Dec 2026 15:07:12 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Oancea Catalin <john3@mailbox.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shicenci@gmail.com,
-	Ravi Bangoria <ravi.bangoria@amd.com>
-Subject: Re: [PATCH v5 0/8] perf/x86: Handle overflows of counters stopped by
- a throttle
-Message-ID: <20261207140712.GQ2668564@noisy.programming.kicks-ass.net>
-References: <20261205133221.3294-1-john3@mailbox.org>
- <20261207120612.GO2668564@noisy.programming.kicks-ass.net>
- <3e78efc4-0732-4532-943c-34d92e66a003@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Rt3W/i8x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796652469;
+	bh=gP/pXRfErE9CW8/oVJK3Vg8LzVk71cblnF5hiPOnvOQ=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Rt3W/i8xLmVcoEvGfT8CFJecFxDq7EPFnJMY4oH/1pe4XSIclLqVN9KjGgscWuez5
+	 wq84AlTc14cplQfT2FVMqc/7G8ESOp3ieDDy1oQBtO7iXoNgdwD6PxQb/fnGca2raB
+	 iy/PFYoUy43s73v7GurTZsb7qIM9Tjy4PMlabw1I9DhdpoP/HdUucHdeKVQolEfPhg
+	 aCFjPhtnhnn0eSOt0gZ6NicJ7tCKP1REFlHH0eK+aLzjNvM0AZnfF58+ADCqRpppTJ
+	 B1mBkPLRU4eRKE+7BuB31N/FXHUpVhQU509R/l2yR9ja01vb98RJ813TiwRP8wV6HL
+	 LWT4+5svcMZJQ==
+Received: from benjamin-XPS-13-9310 (unknown [100.64.1.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: benjamin.gaignard)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9E7B917E097F;
+	Mon, 07 Dec 2026 15:07:49 +0100 (CET)
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: nicolas.dufresne@collabora.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	heiko@sntech.de
+Cc: linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kernel@collabora.com,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Subject: [PATCH v4 0/4] Simplify mv and rfc buffer allocation
+Date: Mon,  7 Dec 2026 15:07:39 +0100
+Message-ID: <20261207140744.63544-1-benjamin.gaignard@collabora.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,112 +73,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3e78efc4-0732-4532-943c-34d92e66a003@linux.intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 09:57:56PM +0800, Mi, Dapeng wrote:
-> 
-> On 12/7/2026 8:06 PM, Peter Zijlstra wrote:
-> > On Sat, Dec 05, 2026 at 03:32:13PM +0200, Oancea Catalin wrote:
-> >> Since 9734e25fbf5a ("perf: Fix the throttle logic for a group") a
-> >> throttle stops the whole group, from inside the PMU interrupt handler.
-> >> The x86 handlers test cpuc->active_mask while they walk the counters,
-> >> so they skip a group member which was just stopped, also when its
-> >> overflow is pending in the same interrupt:
-> >>
-> >>  - amd_pmu_v2_handle_irq() warns "New overflows for inactive PMCs";
-> >>  - x86_pmu_handle_irq() notices the overflow in a later NMI, or never;
-> >>  - handle_pmi_common() does not set the period up again, and the event
-> >>    stops sampling until it is scheduled in again.
-> >> knc_pmu_handle_irq(), p4_pmu_handle_irq() and zhaoxin_pmu_handle_irq()
-> >> have the same loop. I have no such hardware and did not change them.
-> > What about all the !x86 hardware drivers? I'm guessing many of them also
-> > have the exact same problem.
-> >
-> > This seems to suggest we need something better -- something that works
-> > irrespective of the drivers. The whole purpose of 9734.. was to move
-> > common behaviour out of the drivers and make sure they all do the same
-> > thing. You're adding stuff back into the drivers. And worse, not fixing
-> > drivers you know are affected.
-> >
-> > Does something like so work?
-> >
-> > ---
-> > diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-> > index b52348eca6ef..934cefcb2049 100644
-> > --- a/include/linux/perf_event.h
-> > +++ b/include/linux/perf_event.h
-> > @@ -875,6 +875,7 @@ struct perf_event {
-> >  	unsigned int			pending_wakeup;
-> >  	unsigned int			pending_kill;
-> >  	unsigned int			pending_disable;
-> > +	unsigned int			pending_throttle;
-> >  	unsigned long			pending_addr;	/* SIGTRAP */
-> >  	struct irq_work			pending_irq;
-> >  	struct irq_work			pending_disable_irq;
-> > diff --git a/kernel/events/core.c b/kernel/events/core.c
-> > index 365fe0e38ae4..194e8ab55fd0 100644
-> > --- a/kernel/events/core.c
-> > +++ b/kernel/events/core.c
-> > @@ -2809,6 +2809,9 @@ static void perf_event_throttle(struct perf_event *event)
-> >  	if (event->state != PERF_EVENT_STATE_ACTIVE)
-> >  		return;
-> >  
-> > +	if (event->hw.interrupts == MAX_INTERRUPTS)
-> > +		return;
-> > +
-> >  	event->hw.interrupts = MAX_INTERRUPTS;
-> >  	event->pmu->stop(event, 0);
-> >  	if (event == event->group_leader)
-> > @@ -2827,10 +2830,15 @@ static void perf_event_unthrottle_group(struct perf_event *event, bool skip_star
-> >  static void perf_event_throttle_group(struct perf_event *event)
-> >  {
-> >  	struct perf_event *sibling, *leader = event->group_leader;
-> > +	struct pmu *pmu = leader->pmu_ctx->pmu;
-> > +
-> > +	perf_pmu_disable(pmu);
-> >  
-> >  	perf_event_throttle(leader);
-> >  	for_each_sibling_event(sibling, leader)
-> >  		perf_event_throttle(sibling);
-> > +
-> > +	perf_pmu_enable(pmu);
-> >  }
-> >  
-> >  static int
-> > @@ -7706,7 +7714,12 @@ static void __perf_pending_disable(struct perf_event *event)
-> >  		if (event->pending_disable) {
-> >  			event->pending_disable = 0;
-> >  			perf_event_disable_local(event);
-> > +
-> > +		} else if (event->pending_throttle) {
-> > +			perf_event_throttle_group(event);
-> > +
-> >  		}
-> > +		event->pending_throttle = 0;
-> >  		return;
-> >  	}
-> >  
-> > @@ -10786,7 +10799,8 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
-> >  	if (unlikely(throttle && hwc->interrupts >= max_samples_per_tick)) {
-> >  		__this_cpu_inc(perf_throttled_count);
-> >  		tick_dep_set_cpu(smp_processor_id(), TICK_DEP_BIT_PERF_EVENTS);
-> > -		perf_event_throttle_group(event);
-> > +		event->pending_throttle = 1;
-> > +		irq_work_queue(&event->pending_disable_irq);
-> >  		ret = 1;
-> >  	}
-> >  
-> 
-> This eliminates the race between NMI and IRQ. It should work in most of
-> cases. But there could be a risk that the event group never gets really
-> throttled. In theory, If the event has a very small sample period, like
-> cycles event with very small period, 1 or 2, the PMI could be triggered
-> continuously and then the irqwork may never have a chance to run and
-> eventually the perf_event_throttle_group() would never be called.
-> 
+So far motion vectors and reference frame compression data are stored
+in the same buffer after the raw YUV.
+It was working fine but this design won't fit with secure data path
+because all these componement of the buffer aren't secure.
+This series aim to simplify where motion vector and reference frame
+compression pointers are store by using a common structure.
+This also fix a bug in HEVC motion vector size computation which is only
+visible when we stop allocating everything at once.
+Last it introduces reference frame compression for VP9 on G2.
 
-Right; the only way to close that hole is to add a notifier/callback
-list to the end of every PMI handler. Which means touching every single
-driver again.
+This series depends of:
+- verisilicon: Get ride of useless structures
+  https://patchwork.linuxtv.org/project/linux-media/list/?series=35308
+- [RFC] media: verisilicon: hevc: Find the reference buffers by timestamp
+  https://patchwork.linuxtv.org/project/linux-media/patch/20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com/
+
+Regards,
+Benjamin
+
+Benjamin Gaignard (4):
+  media: verisilicon: Use hantro_decoded_buffer struct to store all
+    buffer addresses
+  media: verisilicon: hevc: Be more accurate about motion vectors
+    storage size
+  media: verisilicon: Stop allocate mv and rfc buffers inside frame
+    buffers
+  media: verisilicon: Add RFC support for VP9
+
+ drivers/media/platform/verisilicon/Kconfig    |   8 +
+ drivers/media/platform/verisilicon/hantro.h   |  17 +-
+ .../media/platform/verisilicon/hantro_drv.c   |  10 +-
+ .../platform/verisilicon/hantro_g1_h264_dec.c |  15 +-
+ .../verisilicon/hantro_g1_mpeg2_dec.c         |  22 +-
+ .../platform/verisilicon/hantro_g1_vp8_dec.c  |  34 +-
+ .../media/platform/verisilicon/hantro_g2.c    |  36 --
+ .../platform/verisilicon/hantro_g2_hevc_dec.c |  61 ++--
+ .../platform/verisilicon/hantro_g2_vp9_dec.c  |  26 +-
+ .../media/platform/verisilicon/hantro_h264.c  |  13 +-
+ .../media/platform/verisilicon/hantro_hw.h    |  94 +-----
+ .../platform/verisilicon/hantro_postproc.c    |  29 +-
+ .../media/platform/verisilicon/hantro_v4l2.c  | 310 ++++++++++++++++--
+ .../media/platform/verisilicon/hantro_vp9.c   |   8 +
+ .../verisilicon/rockchip_vpu2_hw_mpeg2_dec.c  |  22 +-
+ .../verisilicon/rockchip_vpu2_hw_vp8_dec.c    |  34 +-
+ 16 files changed, 465 insertions(+), 274 deletions(-)
+
+-- 
+2.53.0
+
