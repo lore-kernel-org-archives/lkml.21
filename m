@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625933;
-	b=odrPq66zaA4lI95+39HxeW2liv0h+yF2nQ6lAGNDtqSh49nH3Z0HEwCNs7SIbhYAq0d8
-	 VTFEYyG4CRgS7hpetzz24IJFItuUi6Ut7ef7Z/qDp7mSu6L/czbKbdixbmJ5bGSk9YbJM
-	 Kk0CwIB68PMr7kvADGWIboqCtvMFkRpqsMjeo3CTtKat4dzxNjFayc1wdlj5PdynI+6fh
-	 l1eFoJZqEYbWyzrA4jnJ8mIl+NrDdvBNJsIB8sJd3Rvan2OQPgPlVxiERPx5E0vTfbugo
-	 F8ziK2+Ty360pGEnMDOtXNdRIzZEsZYSUoeqaUR/Dss6HcERlixPNctD0mwhZpgT9XQ==
+	t=1796626055;
+	b=DJB5sjEi+SX7+m3SwIjxrz3AZecPKNoghc/qNbuVwOoMwSlXPkSfMLW+EQdb6slgCXZE
+	 FtuB5nQ7r2XqoB9m30HoKNUeAestuxE7bY/6xBVIQwad0hV6KMXE0yl01hx7izUUmJW0l
+	 zRuk/8IewamYOK/6tCcaorNz6I6U1Hw4b+2rNuOPsa44iOBT2K+C9/7ZUEfKGFxYo3755
+	 Voccyv5UWKt+uiw5QGOuMmMjNWqye39duYohwa1sBta4+qXyFtGGyCDzPiFCxEH+fyG28
+	 kHd+dpg1IZPt1kJ22ngIudOPxjlAWo+ZkARDAXhHL9vXU83MNPet9UDFQpgpCeFkDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625933;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=l1rLxWLK09lgkKDuRCAZ5Zm2hw8IWO8H6l1kexseZO4=;
-	b=QtOx4eVeqBEOUL+XbPi4T0Gc1ld40VbTECbSnPyVwGXViFy/ER4jo0M8gcALejvdUWLs
-	 jM2vCjKopLbeDk6Jlhasgq9XZfKkazfqzvG5v6hWABuDW23ZQqo/EUTBZ7svX8Z9fd9T9
-	 YqlxLm9quxmyLx3YuHV7UCu08ybxxuWTvAcLQIeS/ozcbFT64U4F90BtIlRi06COoAZGZ
-	 pEMc77prYeuFvDiWTRIqkmEZPgAq+ZK+bmKcubtxO2txkO9Lk87lK5he+J9F0TIanNTCk
-	 Z9AiCiEoQK1vqEC8rQjlf/ojLEGbC/PTHIn/Qo7c1xyp5npucUKbLyYtJxpjHw8zD1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626055;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Asq8UZRf27e69dPzBAbqBDmFckDC8tcvguPya9yM9OQ=;
+	b=hS8SSa1dlU0M+7N+dHlIGt89q5Fp3D/Ov4E43pJOhAngTv1tXAH1QiNOwPuIjjVI2HsK
+	 UGjK9GlK/BEkJUmPjQ6z51gV+TXIbvewoKZ+AswnZT8AeqYs6DqqRpOuCSTuIt/kF9d0S
+	 OjkTImutQtFVVy5my2jVUDqoajpRLQzICMq9zGWC8tDFeIVlT/bMMO3LQjXtQjovr/74j
+	 1cFJylNga2EYQAzjdAAH31ZK9w35vYax59VB1LaldXSAi/hTh8JP1mE/dL/HA3MqqZRyV
+	 rCre5HPetADf4mOYBNpzMAgV3kYsfR3pFxfJUCCRpprMJ3CI2V395S7NgPH/5+UwO4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LNbtUu9W;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1EF606A31F;
-	Mon,  7 Dec 2026 06:45:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B1EF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jjXff068Pzc68;
-	Mon, 07 Dec 2026 14:45:29 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH v2] KVM: x86: Reject invalid DR7 values in KVM_SET_GUEST_DEBUG
-Date: Mon,  7 Dec 2026 14:45:29 +0800
-X-Mailer: git-send-email 2.48.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED172606A31F
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 06:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED172606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LNbtUu9W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796626055; x=1828162055;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Asq8UZRf27e69dPzBAbqBDmFckDC8tcvguPya9yM9OQ=;
+  b=LNbtUu9WbOYKuinhKPOOHv1b5/sy5+eaLCcRgl0jVLL6VgS4+XP5ZiqQ
+   p7ETrYBNTfqRGtUit7lVo5l0pALlOKOc6w6Kx2CK2wBCDeeTihBwxBLHm
+   IujOlDmbGGmbvfmOgDaJvLyp1I/FhXFG7qerYfgiiPoQHBnvPYQ6X3UYO
+   BCL2DcXL/4MWv5DXhH1fov4kO4tkdxsLVJUNSVtTIW5ZGA5TnN5gfG8UI
+   e3WA5PNZ611f2RZgAyK2tiIGi/Q7KAsED/PBlE6A4fOclvVbc0tmux1TD
+   UNmW0pDVW+exPfpyXaXCqftawVDb9ugYaxpN6nWq7PdktVYqaVcNwjpdI
+   g==;
+X-CSE-ConnectionGUID: HGZvXtZVTcOi/GWVTtgP+A==
+X-CSE-MsgGUID: HM39dCMkT8qSW+o/yabzRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5415178"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5415178"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 22:47:34 -0800
+X-CSE-ConnectionGUID: w2VQWcvWSpmg1c8rwbblpA==
+X-CSE-MsgGUID: vO5caSuTSMqO/HEs5wRCNg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14641607"
+Received: from allen-box.sh.intel.com ([10.239.48.101])
+  by orviesa007.jf.intel.com with ESMTP; 06 Dec 2026 22:47:33 -0800
+From: Lu Baolu <baolu.lu@linux.intel.com>
+To: Joerg Roedel <joro@8bytes.org>
+Cc: Elkin Cruz <elkin@google.com>,
+	Ahmed Abdelfattah <me@ahmedabdelfattah.dev>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/7][PULL REQUEST] Intel IOMMU updates for v7.5
+Date: Mon,  7 Dec 2026 14:34:11 +0800
+Message-ID: <20261207063418.2193300-1-baolu.lu@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,63 +81,51 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Mon, 07 Dec 2026 14:45:30 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B165609.001 by FangMail milter!
-X-FangMail-Envelope: 1796625930/4jjXff068Pzc68/6B165609.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1796625930.6B165609.001
-X-FangMail-Outinfo: 1796625930/6B165609.001/4jjXff068Pzc68/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1796625930.6B165609.001.4jjXff068Pzc68@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B165609.001/4jjXff068Pzc68
 
-When KVM_SET_GUEST_DEBUG is called with KVM_GUESTDBG_ENABLE and
-KVM_GUESTDBG_USE_HW_BP, kvm_arch_vcpu_ioctl_set_guest_debug() stores
-dbg->arch.debugreg[7] directly into vcpu->arch.guest_debug_dr7 and loads
-it into the VMCS/VMCB via kvm_update_dr7() without validating that the
-reserved upper 32 bits are zero.
+Hi Joerg,
 
-Unlike KVM_SET_DEBUGREGS, kvm_set_dr(), and nested VM-entry checks, all
-of which use kvm_dr7_valid(), KVM_SET_GUEST_DEBUG silently accepts a DR7
-value with bits 63:32 set.  On the next KVM_RUN, hardware rejects
-VM-entry with EXIT_REASON_INVALID_STATE on VMX (also invoking
-dump_vmcs()) or VMEXIT_INVALID on SVM, returning KVM_EXIT_FAIL_ENTRY to
-userspace.  Under nested VMX, leaving an invalid DR7 in vmcs01.GUEST_DR7
-can also trigger WARN_ON(kvm_set_dr(vcpu, 7, vmcs_readl(GUEST_DR7))) in
-nested_vmx_restore_host_state().
+The following changes are queued for v7.5-rc1. These changes fix several
+issues, including:
 
-Validate dbg->arch.debugreg[7] with kvm_dr7_valid() before loading the
-vCPU or queuing debug exceptions when both KVM_GUESTDBG_ENABLE and
-KVM_GUESTDBG_USE_HW_BP are set.
+- Free the fault IRQ vector on request failure.
+- Set up scalable-mode context entries for DMA aliases.
+- Fix PASID teardown and SVA unbind races.
+- Remove devices from the rbtree by membership.
+- Block translation before removing the IOPF reference.
+- Initialize PRQ completion before requesting the IRQ.
 
-Fixes: ae675ef01cd8 ("KVM: x86: Wire-up hardware breakpoints for guest debugging")
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
-v2:
-- Fix function name in commit message: nested_vmx_restore_host_state()
-  instead of load_vmcs12_host_state() (caught by Sashiko AI review).
+These patches are based on v7.4-rc6. The full series is also available
+on GitHub:
 
- arch/x86/kvm/x86.c | 5 +++++
- 1 file changed, 5 insertions(+)
+https://github.com/LuBaolu/intel-iommu/commits/iommu/vt-d/next
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index afcac1042947..d57004f238a0 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -12562,6 +12562,11 @@ int kvm_arch_vcpu_ioctl_set_guest_debug(struct kvm_vcpu *vcpu,
- 	if (vcpu->arch.guest_state_protected)
- 		return -EINVAL;
- 
-+	if ((dbg->control & KVM_GUESTDBG_ENABLE) &&
-+	    (dbg->control & KVM_GUESTDBG_USE_HW_BP) &&
-+	    !kvm_dr7_valid(dbg->arch.debugreg[7]))
-+		return -EINVAL;
-+
- 	vcpu_load(vcpu);
- 
- 	if (dbg->control & (KVM_GUESTDBG_INJECT_DB | KVM_GUESTDBG_INJECT_BP)) {
+Please consider pulling this series into the iommu/vt-d branch.
+
+Best regards,
+baolu
+
+Ahmed Abdelfattah (1):
+  iommu/vt-d: Set up scalable mode context entries for DMA aliases
+
+Elkin Cruz (1):
+  iommu/vt-d: Initialize prq_complete before requesting PRQ IRQ
+
+Lu Baolu (4):
+  iommu/vt-d: Set FPD when tearing down a PASID entry with fault_ignore
+  iommu/vt-d: Serialize SVA unbind teardown with intel_mm_release()
+  iommu/vt-d: Avoid relying on pci_ats_supported() for rbtree removal
+  iommu/vt-d: Block translation before removing IOPF in blocking attach
+
+Runyu Xiao (1):
+  iommu/vt-d: Release IRQ vector after request failure
+
+ drivers/iommu/intel/pasid.h | 11 +++++++++++
+ drivers/iommu/intel/dmar.c  |  6 +++++-
+ drivers/iommu/intel/iommu.c | 16 +++++++++++++---
+ drivers/iommu/intel/pasid.c | 36 ++++++++++++------------------------
+ drivers/iommu/intel/prq.c   |  4 ++--
+ 5 files changed, 43 insertions(+), 30 deletions(-)
+
 -- 
-2.48.1
+2.53.0
 
