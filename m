@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677808;
-	b=Ux62UwmkgsUaF+O61XVa6znQa7aPBOkHTCpHg5Sj8CkNX7iAbh8HPPFUyVlYrJdO5/Wk
-	 5yt/5rStMvvODIBA0nf7d7Oh4ajkwUIVhRKey82NwaU2VIKEgdX3O8FzjKoOKgMJ8LlPH
-	 IPrTMYgJpWR4nbPOI200VyXnZjxG9es9hbX91+0y0o9UFkperQrNxDvesX4TXTSlO5Byu
-	 ZevEH3Vycm4FvNpjjrEpko5eK040u9cppjbGc0OsarlA23MYqvxS5BwDNb/IgMJgGcGUu
-	 SF3nDdlRK4X1BX3CplxFTFZwP3FVqvmfyFia3zXgmqHWljyfNsaT4G0Fr4XfrC0y85A==
+	t=1796677841;
+	b=sStE8+cUPHYRw+txLtsuJ/rLae84Zum/W4oxbypDOKlUfgiBUnepxLchO6u980FyaW25
+	 4ZO8v8CuF3OxN2YsGwx3btWmv5qG3DYNDwMX5+Gw9d+ytN/yOk7Sf6rQ0TvyO95CbdAvB
+	 fkk40KN4dJnXn8L6huNk7wBGhdnvxvnxxH71ihKwLgjKiA2f4h3bk1KrETlREbMik+kmB
+	 Yk4YcoLqfarChUgb35xcrbgCkjadCgMKeul+KAuh4OrZSuKs0fDF/alXVk5cP38YI391N
+	 Nj0DAgnv2JsNTWZxNn+OyzglcUNze2ZxspBFYs8Oo8yC08fdcXVocaaujexuF5cztAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677841;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+PgRwlEdKVCLIsHS2cVqO4DuE7x3QJiO2SwvwtP8pEE=;
-	b=5Nc3gTErlVJky7Qo1R1XYXB5oWNeTB4pTL6QY7dc2ygrAX4vhTmC2nACr5HkrGOU/tz9
-	 KT0b4OSman1p3Y0lE82FUVnYRB7+V5fw8QAQnbJ35pwvPf7mz+ASrZkjBjwAPQRlagiHu
-	 ZVvKph+0CPheqyZvb7W4vlT1mOGe41Ke88zPNe+obo8EfYiE28TgQlLJjyvkJL6YacRBC
-	 MdrUJGg0Ypr8J9D7fU9y2dc1o4RRBdOd/xZ3+3xnZNhwbNyNg+2D73QNoCMopcliVYlHw
-	 xVCf3Lk7gXT81Au3Ms7uV/mITq/7SbKFErHyPQnVwFMI0xOE73AopJnbGeYRKN7NK6Q==
+	bh=fe5Q9H10oZpYYU/dcIpB3h+tm79lLoM56fPn9fF4RB8=;
+	b=I+Z3lnrtTsz2hK1BgjfrmR/vD4PD093Ddice6iwMSMi9SmlNo4y/SND2aFBntjZMH8bH
+	 GzDpo9OHK13gg7rs7eM9tqm8dasLw6JVsjfFQ4FQPeatrnfDDYhwAu7gq/8zW6bLUhsSK
+	 5byyBsyIvKQiGCfLCwG20RFJZLIiGJCmpLrBDK6LFvifrVXVwJKV/O/hbq0E6Y9GvNAtc
+	 QsBBVg9KVfT/lT6cVMh6ipxLoQOXdevuSSHjmzsbj4yAZ/ljrBfZHy0Mw0+emIriAtuaW
+	 ZN9tze7n5uJqEIxXBrPoZwjG207bvxhO3fOSxKCQo672BjNrX4Anvx/CUCpLEOosV1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw7ovT28;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu7w5fRp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C63F606A31C;
-	Mon,  7 Dec 2026 21:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3BD606A31C;
+	Mon,  7 Dec 2026 21:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw7ovT28
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DD41F00936;
-	Mon,  7 Dec 2026 21:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu7w5fRp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DF481F00936;
+	Mon,  7 Dec 2026 21:10:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677808;
-	bh=+PgRwlEdKVCLIsHS2cVqO4DuE7x3QJiO2SwvwtP8pEE=;
+	s=k20260515; t=1796677841;
+	bh=fe5Q9H10oZpYYU/dcIpB3h+tm79lLoM56fPn9fF4RB8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jw7ovT282hFNpQ/2Dshp3H7RnjWGCoR9sN1L4hm89YFNPEejFmVH247hkaFNB6Iec
-	 uTU1kaVB6sAIBJ5pOJUOm5EXL382oml6O+PRTMwk8BRzALRKECF1XhjNbRVelyEsEe
-	 8q9WznCHNnjThngf/TVK8LvDtAegA+Ab/XOjU9Wo8jpI2hO75lBtbyB6a5LvS6MCSH
-	 HiL2zTwmQHol01dYkKCjM4tIKGTKnpJmlLdWWqN8ZlvyGQMMGx5vuge4boNsVq6iBZ
-	 xVzE3WpfgDGxFe4zM8FHf1BHNztZkPt1n2MbPI9pxLAC5b7sW+LO4tMkOOVZWTPpVh
-	 fELIetfG3ECBA==
-Date: Mon, 7 Dec 2026 15:10:06 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, linux-sunxi@lists.linux.dev,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-kernel@vger.kernel.org, Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add Xunlong OrangePi 4
- Pro
-Message-ID: <179667780580.3341785.15492933025642015062.robh@kernel.org>
-References: <20261130052956.216825-1-alastair@d-silva.org>
- <20261130052956.216825-2-alastair@d-silva.org>
+	b=Fu7w5fRpwvti8mE4uBuPbAA40JjbnFsncjxLQDGoxvVLB76Jyf3wZgdl4rniadxl2
+	 VKzDGZkDstQxxBZntnkvWRuOgSC1dVI4MvpEorgcEn3OzVbqbA41tVPzZHKWnzVbku
+	 isEVPt+9KKaCc7wfbTetAp567PhzrNTw0D3X88RK37klkThHpZQj33YDgRkoJlnr+H
+	 KUaH5vlhNPBWVlPrZm0I6UC4whQpmhv/FNvfR4RfGXZODKLB6enF0jewPutFy5qDCR
+	 mbc3htErqXpFLycHu9mrQmgEygHcrx4XIwJ/Dq+t1YTg+6bjEj91mmY8g+9swwV4E4
+	 uKsA/PptscrWA==
+Date: Mon, 7 Dec 2026 21:10:39 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jake Joyner <jake@jakejoyner.com>
+Cc: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>, dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-verity: simplify hash level size computation
+Message-ID: <20261207211039.GD1010416@google.com>
+References: <20261207024157.75198-1-jake@jakejoyner.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,17 +60,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130052956.216825-2-alastair@d-silva.org>
+In-Reply-To: <20261207024157.75198-1-jake@jakejoyner.com>
 
-
-On Mon, 30 Nov 2026 16:29:55 +1100, Alastair D'Silva wrote:
-> Document the Xunlong OrangePi 4 Pro board compatible.
+On Sun, Dec 06, 2026 at 06:41:57PM -0800, Jake Joyner wrote:
+> Use verity_position_at_level() to compute the number of hash blocks at
+> each level. It shifts in two steps that each stay below 64, so the
+> special case for a shift of 64 or more is not needed.
 > 
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> No functional change.
+> 
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Jake Joyner <jake@jakejoyner.com>
 > ---
->  Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
+> On top of linux-dm for-next, which has 2ec86312a1c0 ("dm-verity: fix
+> shift-out-of-bounds and overflow in hash level sizes"). Tested there in
+> QEMU: the syzbot reproducer is clean, tables with 2^64 - 1 and
+> 2^64 - 616 data blocks are rejected, a small table loads.
 > 
+> An AI assistant (Claude) applied Eric's suggested line, tested it and
+> drafted this description; I reviewed all of it.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
+- Eric
