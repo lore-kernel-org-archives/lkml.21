@@ -1,108 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635471;
-	b=Wa7+dbHyV23lC5NgbTVBrHsSheEIDDOE7zOb8k2P5QFxRQoOLau+nUb0XxdkL45RRdNE
-	 baOPAXE13a0C6XQq6FxYJyDcOpFxRdeyhYj0pKJnK5MHVVD6ON5jCiCdvrk/xVD6kIEb+
-	 N+wIK07xp9f1G/QUkM1hAWlNr9NnQfO3s01UfFx+sayd/zC7xy9EL1lURRJ5artaJrt/j
-	 W4A0+Gh/Ej+2a55A3pehH77DTi5fexqxMv+54At7zQdlbr+HdvgkRqrlpngqk6PtEPX9S
-	 ZBnTieq00nwuXfmwIUqReUe5yoV4p+C+6jx8ed23+/Ne8vIxJVZXRR3btIKfEegE2VA==
+	t=1796635488;
+	b=Zi6XpOso/NatsFq5JyDe7SSmLCc4v0R2B6wp86Iu3Gf66Imc+d1wpJcGLtvP6RYTRF6J
+	 x9Mgpe9Ln4aF8mKwY/3c2Znpfa1Or09SqT2gK+SaDkwbilHAs1PMU84Qe7VzhtzIPCLjr
+	 9KuVsuRbsWiHw24GDuEmoRnYyRGrI8qkgXHEt28stPiW36P57bws7xE38/LjE0GkzIdq6
+	 99hFrBZMqDvTLsiIkFfvd6K8VOI4MymtiSPhQDgLnNSe9TJ65BL8vs6RUfB0EYMEkBJA2
+	 Ht2YeTbj3qKmI71/AQ+aAWhpa9+8ERwYlWT1zrpWofEMAWQXqVIu2UQVz6VjmjVnxtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635471;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
-	b=wLp7en7QShPf/8detfS0oxmvkP5sXx1nFDG0k+5ENJmyYIAdEmBvFkrTt5pa4NHmytpY
-	 cxGJK0AWcL651G7/cFl/cFv8DD3I1cjjKBCF86aKgSUcAbphT/OLeLDB4K3SwkeXJOShR
-	 zi6rYyrG0Y0ZqGCjMxJDiNBiXUSfLCgupYAyXCkkT/fhbyo5zmbTH2JhzAb0pIM2JMDQ+
-	 Oj7CbCidAOkEpWrehR2qRVt2ejpiFD2+7vyYKVAfB00jIWtCgFhnSI6RVzBJkrKHVae/Q
-	 MOXSBXpvMJYSjjH7uBsnGIWex/3BEGNhLPyrlHrUioA2o6oaphBbY0ejUdZ2lumfzlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635488;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=u8b2HdtQEhf9pj/bTZr9gL7aSy/jjL0zkqa/5dwLUtk=;
+	b=GgtNnxYwi6KpyILQpyEIxalJPTD/9i+FOAGz3xIvUSvYMuLxRDM2hKKaOIcARVjQTnn6
+	 zAO3DVkcQKkkwH7xJGCT1lZ9ZsEtGuKQRBp8I3FRmP0dR2QE4TI4SfYeWJb2J2hZ+e6k5
+	 oWDE6xihyWoZ3c3r0dxIk7RyqfU2F2BSZl/Xg2fAeFoJblI8Un1yyTbeNXa4tnjXY6p15
+	 pubYMz0n3b8S1nhQ3xSV+49hi5fmi8ud00Q9AwY2w9BeuKx0tLqpqQg4lxcbB33/nhc3F
+	 ZW0KG9WJflQQFL65pME/3cTaJFU07/FY58UPcci6Xslp8voLh35OlJvywE/A+F9xcyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U2e+8ZbJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mk4W8zj3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HGpTShK3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9dV43iWG;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktzyezbn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CPCtY8qw;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484D1606A31D;
-	Mon,  7 Dec 2026 09:24:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E9E606A326
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E9E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=U2e+8ZbJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mk4W8zj3;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HGpTShK3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9dV43iWG
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 2A6EA3F457;
-	Mon,  7 Dec 2026 09:18:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796635123; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
-	b=U2e+8ZbJbaLzk+uvcy6HVoy7JfpFgy5Cp2yh9Rv6eA8Wy3EtDeSCUff7PlN1Hwa3cMtXVF
-	wLX0XTKFt7OeajhHmd54b8Gx4rlKvwS4fgsptACA5goygctP4bsmt9KeMEb52+vnyIbuFk
-	o0koklB/gAP2LUXDepQpWPyB+mgPOm0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796635123;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
-	b=mk4W8zj3n6lw0nWjU2w85fTXsul+mrUdK3xonfKIibuXBfhwm0wE/C9DNZl7Ns5CpxUbOY
-	FDhUchNQkKs6b8Ag==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796635122; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
-	b=HGpTShK36FHPaT+/5qyDC8aKrsWUaf5psdmXLEoeqlxL4KwFFkErOiv6BPvLE5Pf67MKLi
-	S8YfclZOeebHJTFTisUZW2LY5FM6S7P/sUCLLecbCpYSPtAKhW/fg2Tl/ChCzaHGmzKoYC
-	gYWu55tu1J1zejaU++POQCySarRwzew=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796635122;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OVv0bUZ+5CbvUwqoXjS+4tuKkUwf4hjwspukeZETyok=;
-	b=9dV43iWGWbMzGAXjsuLuqudIxIErv3RMt9mmu8oKTsaKnKOhGtdT6aZiplkf0LFqFssrOC
-	zqaPCQfd5y+k4zAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC2451352B;
-	Mon,  7 Dec 2026 09:18:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id W3zFIvF5FmvcJgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Mon, 07 Dec 2026 09:18:41 +0000
-Date: Mon, 07 Dec 2026 10:18:41 +0100
-Message-ID: <87pkvdqwi6.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: ivan@novikov.lv
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix headset mic and buttons on Acer Predator PT315-53
-In-Reply-To: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
-References: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ktzyezbn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CPCtY8qw
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B791RXR4066825
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 09:24:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=u8b2HdtQEhf9pj/bTZr9gL
+	7aSy/jjL0zkqa/5dwLUtk=; b=ktzyezbnd+ctMQ68gXwnUXGXuuU+k9sP4xNGTp
+	It/Yd/stLCa9PrxHQH8+eX+EsybyElPu9osnWzgw4BlyzKoVczDSqF9WsXC/j6DL
+	n+3deeH31m+9UV0luZdKskr/AqBUCIl4Bd+fDpDD+0sHZ31qEINzUWZuFw4oxBkV
+	xsMrYN/l+KrIGVMXQVdgt+JBSzcjBeb3tSb/7tUzsVUdzs+rL7CNqbPLdSUJ6x6C
+	hjxgEab6g3qYfuwtBs8KVzY5eOkXQxkzPbZOqtxt8HgtpAesayjJOxKgxpB3ehj0
+	UwmyCRF+OMOu9N8uuL72SUlkD5Duq5z4QPAkmhtmXD0Qa6CA==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8g334-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 09:24:46 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99089f9591aso654826241.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 01:24:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796635486; x=1797240286; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=u8b2HdtQEhf9pj/bTZr9gL7aSy/jjL0zkqa/5dwLUtk=;
+        b=CPCtY8qwXGWd/KrUGUMcy3AUD4fsjT5KlU/JA017iu0GARK5McK/32DTBkovS5sg7N
+         tQvmLnd0AT+lG3VqQ5PxKowQz2m86WxOvyQnrQfBA5zr8ixMvNfqIJFRYBcnySlj9AjQ
+         BjZ5xFQAyWuFjrJc4zWBJX7LM8INqjbSILVv03+uLvvLikrJcnorU18bH5319E5Wogb7
+         CxnwfUoWyjx4NVovoGy2AR9F70MutTASRJfdnmCcn38rsnYK0bZBOVo/pku9Gxojp8Xz
+         kBhj+262TG9X7fK76Uk4gHwFJzWG7C4sXZkmelXrgSxCbHkNJqvxAEUWdRlzgje0ZUjX
+         ZAKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796635486; x=1797240286;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=u8b2HdtQEhf9pj/bTZr9gL7aSy/jjL0zkqa/5dwLUtk=;
+        b=XZQBVFbJbIXsURlpu78GkVUKiRta1+llpnG8m7+07JrqSI8I25NVJnjsXby7LgkwLx
+         Nu4TrROWPSXp770GVhZodV73IRD5MITk7PpLtdUwhHA5s3FQuyRTeJBetwzZQBbPF8Jv
+         xH6y7BRnMXgE4jdzk6Gqh4C37PPqI9LJ/ZaYv9k3O0hQKjRmSN1bbBhi7lXXdyOqv3tS
+         G2hUebbkw83xPav94bPB8i5i/SiaUz4mmoFo++y8NZeD0a7EDD4pSzZ+IMGXsF1XolOa
+         x1yVjd3/BlAv4ljE+pyvMryWNHc0njlaP5MlLMfauPI+f++BzN1t0FrLnx+MSOuLJrC4
+         bUIw==
+X-Forwarded-Encrypted: i=1; AL+hErFd4WWkZnO6TVJKD9we2Zg8NcKYncQ2+sZ+lqNAX/wvxiW+HZTAUqBUPs5vg6O7F+7XZVe7CauEYJRzGX8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMarLr75lgKd7axn2wUVWsLSFYV62Gz0vabNY940EYQ2F/fi7G
+	9JqV/eiEw237DnrZoTy+XvcLL3GdY5Cm5hQgWL4X0VceJfEXESzkUibDOHZzU6SLC3e6jLH9aJG
+	Fh54Z/dSTQoSTtrTgleU9BgT0RNnNMhV1RiAl/DNlYCrbUp7dpEeP48lhcYKX7Ej4/Fo=
+X-Gm-Gg: AZFdTZc75oQWHqGGck92NcVGJc36uNkLSj8jYt17dRzj9zOJxV+oIIV19y0WL04QxVv
+	fYQxODhpVd5vpOiPV+Pu7NFrnadnfNiD5sNR2oFpL/Y9fq952S6mHQTyQEeocGawpWL2hl+QVxT
+	Sq/I5kGv+qocfx/8fawTkUghGu87KpBZ23GZ4QSWTmhhoN/XQwMEbrbO4XeFo+MAWnLHR92NEsO
+	iUzcF9SN2g2Zr6mDpYtOZfrEXzKSOl+6h07ifWob+31mQnrRpwhmz7Kq+Mm6NTOc6sXaZE3eKdO
+	oc1VX7pl0wxebnvk13laHqsDfd0pEhrluxYpEci1e5/6eLqn2sSxfpP6IAk9n9zDZSEQRuBf6RM
+	X5J5zzycasmcO4JJfzigGmnmDcuH1XlCvipIkBeyF9lnCdtVRwde06idJgoAyvEcEp3DaV9zxNz
+	T0UfW7s1TrS9MgSFKQD+0E0zEZT4tsUUJWCR76nq0aBA2nOSgcMoxmGlQMKWNvHxFLuNdzgUf9f
+	QevxMZNw6Td7keU/vTIdeX1WEbe
+X-Received: by 2002:a05:6102:26d1:b0:7a6:a24e:8140 with SMTP id ada2fe7eead31-7daec7ff565mr8307419137.14.1796635485591;
+        Mon, 07 Dec 2026 01:24:45 -0800 (PST)
+X-Received: by 2002:a05:6102:26d1:b0:7a6:a24e:8140 with SMTP id ada2fe7eead31-7daec7ff565mr8307399137.14.1796635484954;
+        Mon, 07 Dec 2026 01:24:44 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm23233691f8f.52.2026.12.07.01.24.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:24:44 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v15 0/2] Support for block device NVMEM providers
+Date: Mon, 07 Dec 2026 10:24:39 +0100
+Message-Id: <20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,102 +114,258 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,novikov.lv:email]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAFd7FmsC/33SzW6cMBDA8VeJOJdoZvydU9+j6sHgmQY1u7RLg
+ lpF++4d5wKS416QbIkfePx/Hza+LbwNTw/vw433ZVvWqy7QfXkY5ud8/cHjUnRjICAPluI4vaz
+ zzzFv43W/8GW0k4HIcSo55UFf+nVjWf58iN++6/p52V7X29+PD+xYd7vUjiOMPhcyHBwmyF/Xb
+ Xv8/ZZf5vVyedTHUMWdDsVBaBRSZRIMXIpDY7mjmEPx0P6LUSWSjygOcjauo9izkhrFqmJdQGI
+ /Ec2+o7iTgtQoTpXkGHTUIpKgo/iTQu2/eFUESGdS5mJ96SjhUAJgowRVjHAkcCyQY0eJZ8U0S
+ qwnipkNTTLb1LvpdFIMNEqqJwqUjIsYyiQdBeFgIvg2O6jFsEtxoux0eD3nyBcBXevUfiVquHO
+ wEkNvwngEjAjtdWMtWGymrPnBfxxzcqgdMtaGkxdhjTgZQz3niBjpkyvHWrHJEMSKkPXzJ879f
+ v8HjA3bt0wEAAA=
+X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX/yNVGmEjNtJr
+ h5iyQtxTD3YBe3YW672R+66CvyZXovCTskaGM6K8C119YtOxLVIG6RQkOiOCWnUCt5MjsEUc2zl
+ 5c1ej25zXIQCscJAI/ZvCgpefqZBGmo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX+Ls8c9rUP4Rm
+ JP6+B6VrGZKSKQKJzm113QLqlcP/B3VK1sNvGgQVaSNecMwXaR9LiLUdHDgk35gVnyYYJvmbDHT
+ WKHlddQAaC/76mwO0h77Ul1Sgk7hEMpAo8R/Vb5lF/Ci7tHTQsOqmRIfjSRWZqP1CGEX/aegZxs
+ h1a6YJCp/Z/UqinarOCXHAumTYa49CIokEsWMtqlmHwisN549yOBen6RCmga0D7dryjO2+jwwpU
+ db7WFV2C8QMexCBG/slpUNFvoTMvZKYn35IiO2CokQ/TPF9HLnjm0c51RdmJSXj16tjn8I3sUv9
+ mDlb4UGP9vRdwSEa4RLulJ6cUJNU1vML9XpUEU0cFlO4OoQEZOTMBRZclcJNVApXxXKsHftgNVW
+ 3bg4LhAJNqoOG9OwyNY3+5r7BlPlNwoUrQcFYfIEgEtmJu/QweE/ILkafZ9/Ma/FOLS6cRPS2Mp
+ Dnl+uNszFMEl01wriCw==
+X-Proofpoint-GUID: raoYV__xDoU0QIH_yNMadYiDplHEJwp5
+X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b167b5e cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=nS6SbYedgE1Ie_kpN5gA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=TOPH6uDL9cOC6tEoww4z:22 a=6CpsfURP9XNmmWg3j1mJ:22
+X-Proofpoint-ORIG-GUID: raoYV__xDoU0QIH_yNMadYiDplHEJwp5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070027
 
-On Fri, 04 Dec 2026 05:27:49 +0100,
-Ivan Novikov via B4 Relay wrote:
-> 
-> From: Ivan Novikov <ivan@novikov.lv>
-> 
-> The Acer Predator Triton 300 PT315-53 (ALC295, SSID 1025:1540) leaves
-> the combo jack mic pin (0x19) unconfigured in the BIOS, so a TRRS
-> headset plugged into the combo jack has no working microphone.
-> 
-> Configuring 0x19 as a headset mic is not enough on its own: the pin's
-> presence detect only reports a plugged mic once the jack has been put
-> into headset mode, and the driver switches the jack to headset mode
-> only while the headset mic is the selected input.  With auto-mic
-> enabled the internal mic therefore always wins and the jack stays in
-> headphone mode, which records nothing but noise.
-> 
-> Expose 0x19 as an always-present headset mic, disable auto-mic so the
-> input is chosen by the user (selecting the headset mic switches the
-> jack mode and runs the CTIA/OMTP detection), and enable the headset
-> key detection so the inline volume buttons work.
-> 
-> Tested with a 4-pole CTIA IEM headset: the mic records with headset
-> mode active, volume up/down keys are reported, and the internal mic
-> keeps working when selected.
-> 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ivan Novikov <ivan@novikov.lv>
-> ---
-> ALC2XX_FIXUP_HEADSET_MIC, used for several Acer Nitro models with the
-> same codec, is not enough on this machine: it configures the pin but
-> never switches the combo jack into headset mode, so the mic records
-> only noise.  The new fixup follows alc287_fixup_legion_16iax10h_aw88399(),
-> which combines alc_fixup_headset_mode_no_hp_mic(), alc_fixup_headset_jack()
-> and suppress_auto_mic in the same way.
-> ---
->  sound/hda/codecs/realtek/alc269.c | 31 +++++++++++++++++++++++++++++++
->  1 file changed, 31 insertions(+)
-> 
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-> index a4b433387..30c09842d 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -3993,6 +3993,30 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
->  	}
->  }
->  
-> +/*
-> + * Acer Predator PT315-53: the BIOS leaves the combo jack mic (0x19) unconfigured.
-> + * Its presence detect only works once the jack is switched to headset mode, which
-> + * the driver does only while the headset mic is the selected input, so auto-mic can
-> + * never pick it.  Expose it as an always-present headset mic with manual input
-> + * selection (selecting it switches the jack mode), and enable the inline buttons.
-> + */
+On embedded devices, it is common for factory provisioning to store
+device-specific information, such as Ethernet or WiFi MAC addresses,
+in a dedicated area of an eMMC partition. This avoids the need for
+and additional EEPROM/OTP and leverages the persistence of eMMC.
 
-Could you reduce the comments to a more concise one?
-If it's given by AI, instruct so.
+One example is the Arduino UNO-Q, where the WiFi MAC address and the
+Bluetooth Device address are stored in the eMMC Boot1 partition.
 
-> @@ -9136,6 +9166,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
->  	{.id = ALC285_FIXUP_HP_GPIO_AMP_INIT, .name = "alc285-hp-amp-init"},
->  	{.id = ALC236_FIXUP_LENOVO_INV_DMIC, .name = "alc236-fixup-lenovo-inv-mic"},
->  	{.id = ALC2XX_FIXUP_HEADSET_MIC, .name = "alc2xx-fixup-headset-mic"},
-> +	{.id = ALC295_FIXUP_ACER_HEADSET_JACK, .name = "alc295-acer-headset-jack"},
->  	{.id = ALC245_FIXUP_BASS_HP_DAC, .name = "alc245-fixup-bass-hp-dac"},
->  	{.id = ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO, .name = "alc256-honor-mrb-xxx-m1020-audio"},
->  	{.id = ALC287_FIXUP_LENOVO_LEGION_AW88399, .name = "alc287-lenovo-legion-aw88399"},
+Until now, accessing this information required a custom bootloader
+to read the data and inject it into the Device Tree before handing
+control over to the kernel. This approach is fragile and leads to
+device-specific workarounds.
 
-We don't need a new model string unless it's inevitably required.
-Usually user can apply the existing quirk with ID alias XXXX:YYYY,
-instead.
+Rather than adding a new NVMEM provider specifically to the eMMC
+subsystem, the new support operates at the block layer, allowing any
+block device to behave like other non-volatile memories such as EEPROM
+or OTP.
 
+This series builds on earlier work by Daniel Golle that enables block
+devices to act as NVMEM providers:
+https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
 
-thanks,
+Note that this is currently limited to MMC-backed block devices, as
+only the MMC core associates a firmware node with the block device
+(add_disk_fwnode). This can be easily extended in the future to
+support additional block drivers.
 
-Takashi
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+---
+Changes in v15:
+- block/blk-nvmem: initialize the block size of the block device before
+  reading through its page cache. A block device that was never opened
+  still has the block size its inode was created with, which does not
+  necessarily divide the size of the device, and the read of the last
+  block failed with -EIO after running past the end of it (sashiko)
+- block/genhd: unregister the NVMEM device of the whole disk once the
+  disk is marked dead, instead of before the freeze. nvmem_unregister()
+  could otherwise wait for a reader that is itself waiting for an
+  unfreeze that only happens after disk->open_mutex is released (sashiko)
+- block/bdev: test bd_nvmem under disk->open_mutex, the lock it is
+  published under, rather than before claiming the block device, so that
+  an exclusive opener cannot race the NVMEM registration. bd_nvmem is now
+  only ever accessed under that mutex, so the READ_ONCE()/WRITE_ONCE()
+  pairs are gone (sashiko)
+- block/blk-nvmem: flag the firmware node of the block device as
+  initialized without a driver while it provides NVMEM cells. The block
+  device owns that node but never binds a driver to it, which left
+  fw_devlink waiting for one on behalf of the cell consumers (sashiko)
+- Link to v14: https://lore.kernel.org/r/20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com
+
+Changes in v14:
+- block/blk-nvmem: read through the block device page cache instead of
+  opening the device, so that a read never takes disk->open_mutex. This
+  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
+  keep other exclusive openers away (moved to bdev_open).
+- block/blk-nvmem: with that out of the way, register and unregister the
+  NVMEM device synchronously again. The v13 ordered workqueue is gone,
+  and so is the window in which the NVMEM device outlived the block
+  device it is a child of (sashiko)
+- block/bdev: refuse exclusive openers of a block device that provides
+  NVMEM cells, which is what the per-read exclusive open was really
+  meant to achieve. Plain openers are unaffected (Christoph)
+- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
+
+Changes in v13:
+- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
+  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
+  driver reads the device from nvmem_register(), and the ABBA deadlock
+  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
+- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
+  synchronously instead of deferring it through fput() (sashiko)
+- block/blk-nvmem: sample the block device size when queuing the
+  registration, so that the validated value is the one handed to the
+  NVMEM core
+- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
+
+Changes in v12:
+- Simplify the series and remove consumer changes (BT/Net) that will be
+  submitted separately.
+- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
+
+Changes in v11:
+- Rebase on linux-next + resend
+- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
+
+Changes in v10:
+- block/blk-nvmem: simplify read error handling (Christoph)
+- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
+- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
+- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
+- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
+- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
+
+Changes in v9:
+- Add nvmem support for partition blocks, not only disk (Christoph)
+- Prevent concurrent exclusive access to the block device on read (Christoph)
+- Add comment about nvmem being a side channel for block device access (Christoph)
+- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
+
+Changes in v8:
+- block: Fix bdev->bd_nvmem on registering failure (sashiko)
+- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
+- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
+  is_configured() and get_missing_options() (sashiko)
+- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
+- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
+
+Changes in v7:
+- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
+  and not a child of fixed-partition. (Rob)
+- Add Support for fixed-layout as the nvmem device node itself
+- Remove "block: partitions: of: Skip child nodes without reg property"
+  This is no more required in this series and will be submitted separately (Rob)
+- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
+- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
+- nvmem_device forward declaration to blk_types.h (Bartosz)
+- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
+- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
+
+Changes in v6:
+- blk_nvmem_add() returns int, error properly propagated (Bartosz)
+- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
+- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
+- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
+- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
+
+Changes in v5:
+- Fixed ath10k binding issue + extended commit message (Krzysztof)
+- Moved blk-nvmem handling to block core instead of a class_interface
+  This allows correct/robust integration with block device life cycle (Bartosz).
+- block: partitions: of: Skip child nodes without reg property (sashiko)
+- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
+
+Changes in v4:
+- Fix squash issue (dts commit incorrectly squashed) (Konrad)
+- Use devres for nvmem resources (Bartosz)
+- use __free() destructor helper when possible (Bartosz)
+- Fix value return checking for bdev_file_open_by_dev
+- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
+
+Changes in v3:
+- Fixed missing 'fixed-partitions' compatible in partition (Rob)
+- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
+- Remove workaround to handle dangling nvmem references after
+  unregistering, this is a generic nvmem framework issue handled
+  in Bartosz's series:
+   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
+- Validate mac (is_valid_ether_addr) before copying to output buffer
+- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
+
+Changes in v2:
+- Fix example nvmem-layout cells to use compatible = "mac-base"
+- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
+- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
+- Simplify nvmem-cell-names from items: - const: to plain const:
+- Factor out common NVMEM EUI-48 retrieval logic
+- Reorder changes
+- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
+
+---
+Loic Poulain (2):
+      block: partitions: of: Attach partition fwnode to the block device
+      block: implement NVMEM provider
+
+ MAINTAINERS               |   1 +
+ block/Kconfig             |  11 ++++
+ block/Makefile            |   1 +
+ block/bdev.c              |  16 ++++++
+ block/blk-nvmem.c         | 138 ++++++++++++++++++++++++++++++++++++++++++++++
+ block/blk.h               |  21 +++++++
+ block/genhd.c             |   5 ++
+ block/partitions/check.h  |   1 +
+ block/partitions/core.c   |  25 ++++++++-
+ block/partitions/of.c     |   3 +
+ include/linux/blk_types.h |   4 ++
+ 11 files changed, 223 insertions(+), 3 deletions(-)
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20260428-block-as-nvmem-4b308e8bda9a
+
+Best regards,
+-- 
+Loic Poulain <loic.poulain@oss.qualcomm.com>
+
