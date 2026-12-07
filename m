@@ -1,65 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659915;
-	b=bO5b0Qo1J2lskQT5MenWLF5bTxm2RhvGsPS4gCbXNOqojRCv/aC/eegnIe/UrEKct5Zn
-	 TPjYknljuf6qPACjfneAZIVzFcK4uW4Bl5TbyaQ7MlNZ/iyXyuk/BdsroMrTxfkGgPyEC
-	 HNTM3UY8TCDC5QcpKKRavqQMsV1sQWwmU0/DhfogkmHNaRkU8Fnj/3Bhu4BA0SkYjDCce
-	 SHHrfi7aAicwzpOsytCSpKnpoOusbd4cTZqa/7SrrRDJAzTl6hrNan2D4i6wUBBxCjbDl
-	 yvEur41KR0fyV6ONmJClhK9pkj82Rn4StTJWwziNPyUrRcEwyspDFG2733vgvpsSu2A==
+	t=1796659910;
+	b=x9N0W+NxlZ3Y5D/2nhNuAE7cnWY/GXA5ligBJrgZIQMPiSNYTgJD1LwNOh2bDr2OLGc8
+	 4Ums//t38D3TfflWjbBhN98NT9p3ED3YF+7uVeNe6Z9CkpvhNQ+PjZpdgwlyvM74bzpdv
+	 MVCSboCRMrVoJLFleGpXEGojwDgm+s1Uhc60vmLnfkfzLwHpPbHJh0MyQBYwW2pOS0JGo
+	 WRGhFWXKqVoOhXstm9IRD14W3ueciJSq0BgyDy/sO1TiYZF/cnR8T2BIfWSD/QCzwwPDP
+	 6lkm5YbyLLkMwLCpcY2gj9xcpDCSjo0noJX8iDZHA+mb7du4B+2Xi3kBaqW1DJ18fXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659915;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=C8ovtBqMCRwUruxXgHetlWlmfRmZSraLNqXcdzezGjE=;
-	b=MQtWFJKDGP72qUF+21CyPOy6G/iqwEfgOCOr3a10EPT9kNbwNlKUV4R/tXuZqiZqGnEG
-	 FR6BOEgce0qF5I5KBxrIG/ALjij7fmMzNevxymOwSj6WoLC6JiEYnabTY5HtWOmzUwst6
-	 tb7N0LoF+TgS581ycQIAW3T6ntyatPUn1YIafTYjslepwTWqlJPqiOnPeiCrcpIfyYqVd
-	 Z62SZbx7UT4eDSdsG95YUIt1AvJU0klTK32F4hpIAaHVLzdaAveXEoE4NzdaMTa53lmb3
-	 NfF6wZZbnFeb+EvLIVX80wRkEtID5AdsqJ9Ujvb3rbIfGvINfk8Aa1cG1UJCQBR3TYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
+	b=GGSxjIw2emSEZtNnxcK5giX35483WLtlsIRfYeAFqkx0dQnlVxZzr5eMDhvkKDsfVSat
+	 mWw87FIJ/UiaN+isrz/1EpRhXLw0/j+6aTr50wJ7yXdZqn6kx85GD1EZL9QO74Hz46qHi
+	 oivu0k1/HSj5T89yZPNnDys/uwNhxvWBsZT2TOne+sYmU4GhDVgXJHwL/gSNgdxloLgiG
+	 d4x758NTXigVxhALEaiGgV+ZY5/2aOGd1DPbr82+lmEJIIzP/4MW7uYYF91sZxIVIV8P6
+	 WDekw/ObLdNfhoFgj+/tZ8RBz9XmYAKq3IUwsA9/C+d7ANgQPYPAhqWnSDIVUrtvVsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JMAlkpe1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=v9+n4ByS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MIxky2bl;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D87606FC47;
-	Mon,  7 Dec 2026 16:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D87606FC47
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53203606A322
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 16:11:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53203606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JMAlkpe1;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=v9+n4ByS
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=C8ovtBqMCRwUruxXgHetlWlmfRmZSraLNqXcdzezGjE=;
-	b=JMAlkpe1rRaQPMcMAO/+VlMhaUtV/55rSZBqTC/y6hVDUemmhk/N0ZGksrYlhA34w+jxeR
-	4vKHiEv80uiWaMf0/Qa2XB8sg8Zq/jwmvuIachwg3KzZH2FW62IJDi4MPT8IrQKV5+1OCv
-	Vkj4s3fF+pWVpg1Sh8Jouxq5LEw4b97BVly3d0J06SUdfknekV/rscRNmzq/OiBrT/jwFy
-	uOiptnnU6tAdpBNcOQURAVfCAxWLp2/WeKGcNdnf4o2KS9mgmwl895fQV0jLe66Ttgn9Fp
-	VrXkIFobp044KDk+GInGhJkuoPgrn6pa8GZ4qqKeXuSmd1iWLYefo/QbxVEkZQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659913;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=C8ovtBqMCRwUruxXgHetlWlmfRmZSraLNqXcdzezGjE=;
-	b=v9+n4BySwZQPJi4PirJ54C06pk8rR62mfajt2RN883KCpDJbJU3bz1xrDEJm7+ReRe6HL8
-	+Gq2yyDcrnnsqZAQ==
-Date: Mon, 07 Dec 2026 17:10:41 +0100
-Subject: [PATCH 40/40] timekeeping: Copy only valid auxiliary clock
- conversion parameters
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MIxky2bl
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso31352055e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 08:11:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796659909; x=1797264709; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
+        b=MIxky2bluo7Z/EbrgmdVvDDiQhkAdQHMZSwK+oqfgRqNz/mc2P8Q38PnhtBxjFyN/0
+         JOqBclD8/AbKqKPJINWKOByF0dWXOR7aoJrLNxeaeMWVDdtIj0dvDv+vfOi9t9i4evtO
+         t894s4WtKMgbfMcZ67f5Rbos/B7p1S0EhFLzTEcCYbbSLuwfthIbGR8dviJ5o+69VfXU
+         CjYIMUDPhGZkpRd6u+GwaKi1NxLJjxYanBAVJCb4rTx5710oj0ak2TzHxRKtCBcRZyXc
+         mvIIYZU+NYPQGJBJL3JQyB5w63eAf78koso8jdh8jqFcqu1Mh1TnYE2PX4kWLsyISGrp
+         oXcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659909; x=1797264709;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
+        b=Wf0fJECBIcmw46DBC6GPVTP8jfkgRlUvihlJGYBKLgiuwhFhW908nIizrOlZB5IgnB
+         8K1Nn1D6LDXwVWUznqs1CVGdPaRIL9E6Tc6DsxXIXKGV8pTy2OpbACiM46zwg9X7v2h9
+         2Ud7v+73/tOrM6orIpush9+gMdub+KwgrkDC17ZGPu+DzB9xd+W4pf8bpyBLg/mST3Xy
+         mTGci7yRhPSxdUa52SVq4a2pzNpIYpdk4HlKEe7AApK7hY36qM/Q0jQzxzUFik3Yn/bb
+         d7C59lntrK8nf42MS+fpndnDq+TWpdCH+owHHbnJlSgg5D+KRpHjDhUVmtCty1CnQQRG
+         n9XQ==
+X-Forwarded-Encrypted: i=1; AL+hErHn9i+1IMsAPAy2yBit5hHuCefYrxcAqJOUQPrhZ/0uRTWjfyNe2QQ/VgjWKHbuOoQo5URw9W8qZYMoEz4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vxculz+RLytIEut1clzxtAy73n+Be7IxT6P86R12AYJQXa1V4
+	+VlN9xHve970KN/a55wL7p6as50Za+krbSZyPJ4TpCSYrgGccLtVs+AG3NWka8Pfdjg=
+X-Gm-Gg: AZFdTZcg6koT59pLoUGHy7L8HfFLxXKSjA9MS4R6G9dT8jY6hJY9d/4WTneeetaBeIz
+	JIw4OCvQHxkRgER4Qa+nJjkW1+DW8pcWw/hSyzG7NvHzeqgXic4Oa7zT7rpabmRn4Q3Vzvy5PkJ
+	sCsIw2S0g2CPFDQok2ycvK5dTFNRS+u6c7nWCn6CsuNq3HSte+llILZRp6jSL5w6aDGsoWsqHJA
+	NegkuYIb+GrS4O2jkuRYKFQHhgu9k+diMHgZRouD+FGSaOMr8T5qE5gFVprjSzT43EWML+6/bY8
+	3pls9MTArixQzqKMepY823NVKzY9c/36IMt8EYDVaMIXNaDhVFnuMyJr7UCoH7uUmXrLbYc5SER
+	tEHYIQW2PG39Jx2q2AzAH8iCvkYwSSRLoFvHwAetpVBhpz0pV6h46206s0hEZdg3GZIGKWOvhAl
+	7af/Lzo3lZsg6MymrEqOiRIJvwoC+mTvCFiwO300limEVx4UhfZJZiAHEv/cqD8iIUNw2Si9ZwU
+	bVXjCzDORxnIOssqcT2/oX8BWm09nJ8wYTfh/oPQYlOIJMM0cZttKKP+JM2KgJJ3a35uqsF/he1
+	YO+G2dhwgGJc5stmISCA+VLRxLlp8LIKxs4p97qNqSDnDKsWtt4=
+X-Received: by 2002:a05:600c:3b24:b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bbeb879732mr240280485e9.8.1796659908653;
+        Mon, 07 Dec 2026 08:11:48 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm281859075e9.7.2026.12.07.08.11.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:11:48 -0800 (PST)
+From: Guillaume La Roque <glaroque@baylibre.com>
+Date: Mon, 07 Dec 2026 17:10:48 +0100
+Subject: [PATCH v5 04/11] drm/meson: parameterize the G12A OSD color matrix
+ setup
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,107 +94,105 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-40-0cd360894879@linutronix.de>
-References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Anna-Maria Behnsen <anna-maria@linutronix.de>, 
- Frederic Weisbecker <frederic@kernel.org>, Ingo Molnar <mingo@kernel.org>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
- Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=3069;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=acx863nAKvbF4/o/+mbp5JaToL7G2aRHx8PbOM/SZCk=;
- b=A3layuDn1+i9/ErXlSdRvTC+zHBG8oJWhyifLdhCZAUXbMikCXBFCyOLX3/WvO+Td94ZJJUU+
- clkZzdJQOQyBOg8Idun+bA9ZupY4dQkZCCRWlYq8rBycjGQJzAqzEuu
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-meson-g12a-osd2-v5-4-b51b88720aa7@baylibre.com>
+References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+In-Reply-To: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Jourdan <mjourdan@baylibre.com>, 
+ Chris Wilson <chris@chris-wilson.co.uk>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
+ Guillaume La Roque <glaroque@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659903; l=3454;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=CSk6fkUMQbzZ+tyHMEaxDS4cwS6wCf8N/BsIr7ZcG/g=;
+ b=6cUDwx0M2GMqiepfHlAnOgW6+LDW1JRQbWh6kqdc3FWozi3Flom3Bw+QEBE42wgznrHo2JDRo
+ ZTlhdjMPSieBe3NhwlaRfYL3Nyn682PXh5w8XqRgOsevhX/8MuJqK84
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 
-The auxiliary clock conversion parameters take the most space in
-'struct tk_clock_offsets'. As that struct is copied to remote CPUs,
-the amount of copied data should be minimal.
+The OSD wrap matrices have the same register layout at different bases.
+Select the base by OSD index so both RGB planes can share the CSC setup.
 
-Only copy the conversion parameters for the valid clocks. Invalid
-conversion parameters can not be used anyways.
-
-Align the conv_aux fields to touch as few cachelines as possible.
-While the size of the structure will increase, its number of cachelines
-will not and the alignment hole will not be copied anyways.
-
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- include/linux/timekeeping_types.h | 11 ++++++++++-
- kernel/time/timekeeping.c         | 14 +++++++++++++-
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/meson/meson_viu.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/include/linux/timekeeping_types.h b/include/linux/timekeeping_types.h
-index 790eef8eeff1..2626a664787c 100644
---- a/include/linux/timekeeping_types.h
-+++ b/include/linux/timekeeping_types.h
-@@ -2,6 +2,10 @@
- #ifndef _LINUX_TIMEKEEPING_TYPES_H
- #define _LINUX_TIMEKEEPING_TYPES_H
- 
-+#include <linux/align.h>
-+#include <linux/build_bug.h>
-+#include <linux/cache.h>
-+#include <linux/compiler_attributes.h>
- #include <linux/types.h>
- #include <uapi/linux/time.h>
- 
-@@ -51,7 +55,12 @@ struct tk_clock_offsets {
- 	ktime_t			offs_boot;
- 	ktime_t			offs_tai;
- 	DECLARE_BITMAP(conv_aux_valid, __TK_POSSIBLE_AUX_CLOCKS);
--	struct tk_aux_mono_conv	conv_aux[__TK_POSSIBLE_AUX_CLOCKS];
-+	struct tk_aux_mono_conv	conv_aux[__TK_POSSIBLE_AUX_CLOCKS]
-+		__aligned(IS_ENABLED(CONFIG_POSIX_AUX_CLOCKS) ? SMP_CACHE_BYTES : 1);
+diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/meson_viu.c
+index 2716d970fe8c..f618e6ba4731 100644
+--- a/drivers/gpu/drm/meson/meson_viu.c
++++ b/drivers/gpu/drm/meson/meson_viu.c
+@@ -78,32 +78,33 @@ static int eotf_bypass_coeff[EOTF_COEFF_SIZE] = {
+ 	EOTF_COEFF_RIGHTSHIFT /* right shift */
  };
  
-+/* Avoid unnecessarily impacted cachelines. */
-+static_assert(IS_ALIGNED(SMP_CACHE_BYTES, sizeof(struct tk_aux_mono_conv)) ||
-+	      IS_ALIGNED(sizeof(struct tk_aux_mono_conv), SMP_CACHE_BYTES));
-+
- #endif /* _LINUX_TIMEKEEPING_TYPES_H */
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index e1760df5332a..0824c8629411 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -3326,6 +3326,18 @@ void do_timer(unsigned long ticks)
- 	calc_global_load();
+-static void meson_viu_set_g12a_osd1_matrix(struct meson_drm *priv,
+-					   int *m, bool csc_on)
++static void meson_viu_set_g12a_osd_matrix(struct meson_drm *priv,
++					  unsigned int index, int *m)
+ {
+-	/* VPP WRAP OSD1 matrix */
++	u32 offset = index ? VPP_WRAP_OSD2_MATRIX_COEF00_01 -
++			     VPP_WRAP_OSD1_MATRIX_COEF00_01 : 0;
+ 	writel(((m[0] & 0xfff) << 16) | (m[1] & 0xfff),
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET0_1));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET0_1 + offset));
+ 	writel(m[2] & 0xfff,
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET2));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET2 + offset));
+ 	writel(((m[3] & 0x1fff) << 16) | (m[4] & 0x1fff),
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF00_01));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF00_01 + offset));
+ 	writel(((m[5] & 0x1fff) << 16) | (m[6] & 0x1fff),
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF02_10));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF02_10 + offset));
+ 	writel(((m[7] & 0x1fff) << 16) | (m[8] & 0x1fff),
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF11_12));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF11_12 + offset));
+ 	writel(((m[9] & 0x1fff) << 16) | (m[10] & 0x1fff),
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF20_21));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF20_21 + offset));
+ 	writel((m[11] & 0x1fff),
+-		priv->io_base +	_REG(VPP_WRAP_OSD1_MATRIX_COEF22));
++		priv->io_base +	_REG(VPP_WRAP_OSD1_MATRIX_COEF22 + offset));
+ 
+ 	writel(((m[18] & 0xfff) << 16) | (m[19] & 0xfff),
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET0_1));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET0_1 + offset));
+ 	writel(m[20] & 0xfff,
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET2));
++		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET2 + offset));
+ 
+-	writel_bits_relaxed(BIT(0), csc_on ? BIT(0) : 0,
+-		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL));
++	writel_bits_relaxed(BIT(0), BIT(0),
++			    priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL + offset));
  }
  
-+static void tk_copy_clock_offsets(struct tk_clock_offsets *dst, const struct tk_clock_offsets *src)
-+{
-+	unsigned int id;
-+
-+	/* Always copy system clocks and auxiliary clock validity flags. */
-+	memcpy(dst, src, offsetofend(typeof(*src), conv_aux_valid));
-+
-+	/* Auxiliary clock conversion parameters are only copied as needed. */
-+	for_each_set_bit(id, src->conv_aux_valid, ARRAY_SIZE(src->conv_aux))
-+		dst->conv_aux[id] = src->conv_aux[id];
-+}
-+
- /**
-  * ktime_get_update_offsets_now - hrtimer helper
-  * @tko:	Pointer to a timekeeper offset struct to store the offsets
-@@ -3352,7 +3364,7 @@ ktime_t ktime_get_update_offsets_now(struct tk_clock_offsets *tko)
- 		base = ktime_add_ns(base, nsecs);
- 
- 		if (clock_seq != tk_offsets.clock_seq)
--			*tko = tk_offsets;
-+			tk_copy_clock_offsets(tko, &tk_offsets);
- 
- 		/* Handle leapsecond insertion adjustments */
- 		if (unlikely(base >= tk->next_leap_ktime))
+ static void meson_viu_set_osd_matrix(struct meson_drm *priv,
+@@ -426,8 +427,7 @@ void meson_viu_init(struct meson_drm *priv)
+ 	    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
+ 		meson_viu_load_matrix(priv);
+ 	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+-		meson_viu_set_g12a_osd1_matrix(priv, RGB709_to_YUV709l_coeff,
+-					       true);
++		meson_viu_set_g12a_osd_matrix(priv, 0, RGB709_to_YUV709l_coeff);
+ 		/* fix green/pink color distortion from vendor u-boot */
+ 		writel_bits_relaxed(OSD1_HDR2_CTRL_REG_ONLY_MAT |
+ 				OSD1_HDR2_CTRL_VDIN0_HDR2_TOP_EN, 0,
 
 -- 
-2.56.1
+2.34.1
 
