@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618069;
-	b=jStc70B/ApVHz4ySGZlbighW0B7uAYPBv2TieYpGEHYzWlIxoXol5rk2nXZP1yV0fMdr
-	 hmr1VwbYhevlpViOViLLfSlp/S8l0fR9IeDYzVF9MwErCnOn6zu+xFQPJisZ5GZycpsbe
-	 K/ADww1df1PgvgXzxWFlKY5k34RUKMRm49kr+9M6S45v/lZa301SkRJ8saGrlvQW1vM8T
-	 lHyDrMPxQhqZHk8AbfYLqj42Nv6qMiUWB/KanMYlrfT5mVN4EhKWSwM/66Nk1c8aZs4GZ
-	 L1keEgdtf0NCmQIb4RVQ4I0/NgbGCeq7FrgOCYne0jxtqYjVttj2Bly2oudLz+5/UGw==
+	t=1796618078;
+	b=PHUFVA5IxS+uYR5HbkpwI/rWFldo6SbNWIqqP/tlZlcZo5wQg5rViv6ij3libycYgdii
+	 o8VHmglGe2P3TPk1hDdyajNvmTmdDgQMo4ayZ8792q7lDWG13S/2Yxn74x2p82yhqM1P2
+	 RywTODd2CYDteCtGZYtvtRdkBmD4Bz9ckDi7ZUYtDcJB9Rv5DCLhiOQDAH/pGITpc3SDB
+	 oZj09+2oa2gLQkitF2VOYV6RZWR8O5IoFman09o7sxZdpk2uNmbU0fnN0kr//ZsjIlROX
+	 u2rb6jKFs/hw7YkpuweLbqt7MZDMlSjQV3SZK3vdxBhveYd7Hp479bTLxJozgnwPUIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618078;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=SfirC1OpbM72ignESmcE/ythxQ9u/FcysWgzSePEnj8=;
-	b=LAELp/hbaIoNsHX1osUiA51tIaatXyzd36q5ZDojYDJcsKgFxaN+At3p1cUDIvFhtSBq
-	 dh7fzUsOySXfR5XUG2jrgwOWWxBdiajarsuedjGuypgHJW2ZGSXFxJ7/9x2+UcPT0RNH3
-	 OoO3P7liKEfr9Gpp7cWcUMqoIaziRWi/385TaMzuMdAH95sw841zGxsEspDObLjdwdnqB
-	 aitV4czkQ6ztyyGhovqiUWlYIJrM1TZh09IqCemlDw7z2WRsn4M5UCELcFJ/YtA4BS4I/
-	 PDGSttWqHUpAFLDZEQWLLI1FbFAKDvxt8ObnWvgF0gnDSloH8NGyF5vcqYNg5ngEJxQ==
+	bh=8IkynqfH5JPdqQszLhf4ywNebeSfn4y6H3VOOqjZXvY=;
+	b=Syu9axox/wgWpVPhYlZVCNoFFdJjDC+y5eH0k8knV11AnyPEvJM/OKKO/doAwOrdDYR6
+	 Izj8j+Z6M2EKoFAbcSZ0Zuz3AipI3S+yB1yF4gGpsC7h28od2RIdKa9Mi5YM2wWSTp6Ft
+	 BKwNClVYyiyl1s3jsmtgoiyru0Vw0vU0PZGYEg3G5Fyp7ZuDyQZYFrwgH2x2DMz/qrniw
+	 og1u5vN/iIXMu61d7nHb0ZbHkyj95E7Nw3IPI2xqLlQcgFABTG7qAOrfNtDIxUuaZ4FDd
+	 eFlxhuVLxN3d0POthHd74u0kUMrZk9E6Mf+q4n10JDZwjJSjny/nCmZ0yJU7mx2MUag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ax7ycNS0;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZ7lLn0d;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3734606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3734606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABA0606A333
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BABA0606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ax7ycNS0
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38751f8cc15so8299978eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:34:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZ7lLn0d
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3846d5f54c1so3244557eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:34:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796618068; x=1797222868; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796618076; x=1797222876; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SfirC1OpbM72ignESmcE/ythxQ9u/FcysWgzSePEnj8=;
-        b=Ax7ycNS0k9SCb+AJZJvFiC4n+iOzvP10s0W3f3K/GCo+uu1hUQlG408gd4EOPR+tZO
-         4UHnehgLAs6fgDIOiiVY5eZIuhvSwR/4idWuiiflp8zJPjyjrC/TQhwZU7t3BY6mAFYq
-         FDmb4cO2UzRcQQHf42WmlMZyAm5B648w8kIElgyYooc7SwbXcTr+HifRcZneRS/kbqNW
-         fhlp2f5R9rM1RqO8EAV4zD+0C2Y8ljyff6R8ic09jAFm1TEgTSof/8TSgNjn0ModK21x
-         cbayYX+PfMJD8PE9Xaz67A0m819A6DuqisQeBtLRCKcNIxXBch0w+v9lNooTRBC6B+r/
-         mw1A==
+        bh=8IkynqfH5JPdqQszLhf4ywNebeSfn4y6H3VOOqjZXvY=;
+        b=mZ7lLn0dauw1ihtZdx3R8XWQ/rHOZJkiyAmZ4XKqiQT0336tV9mFdb32/pttiB61sf
+         3SFGpm6a/bkGpFp9DA++VaobWMMv7XfXGckLBHGnTSF9b6myC56DtHRC6z7heTOyqG2e
+         M0SDeGFod813p+WoUhkjR8aYx+F3ZVzSknOfCkgys8lvZ4itJ+tp7k8K+fvDbe51XkVf
+         nCewspgFSQiuxGqRhu2BpNBAi0nxpKo4raGzUDVoNdt9VHgG3juYkeVVTa6dzyGUtWF2
+         ybIr1cZZtV52kHpbmJHWh4cNpxAqOlaYh6kNY/WSt8Uz6Sbm7VZtBdNcAP8jKLfhRkDJ
+         vbTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618068; x=1797222868;
+        d=1e100.net; s=20260707; t=1796618076; x=1797222876;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SfirC1OpbM72ignESmcE/ythxQ9u/FcysWgzSePEnj8=;
-        b=vABcDkU0wcc1TQwJQRyIsmOlD6fDcFn/gaU23lrET5/MuhPkE2CRhnATzRSHUoIWOA
-         pt/pw7cKB9/nC1z54BPJ0Nng3BHEXq8iTN04ZkTA+m0LvQwT/Q1cTLKqrjF0k74sjkUe
-         xXtVpMS/16SFEiG1SXFnsJHg8xKrKTAbTlvROKPOM0YdRd/cAQVLYw4VX1CLEj+eI0Bn
-         pPO7JIW+YSSq5Gd4oRR8xuzFftgYuhXhHSFiITGb6R8KTkNqNPGIxgzZH7k805Jc1XcG
-         /nEymTuBCMNisXGR6f/Quy4Y+SVgfN5Y8jgU65QwQ+j0obW9VXCtXbbwP70c6S/L4qeF
-         XVGg==
-X-Forwarded-Encrypted: i=1; AL+hErHSlBI3cGLw40kHAWQ1EZ8IqFIyLn7pEQUFxLPVjGaEquR4Lz5ONKpifQJylCdZHfHWHvwkbUQwMuxK+M8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXcX7gyEoI6NUqBMTvsaE5KYNLz98kpn0qyw6fTmDAidZ7YzER
-	AF3gIiZGdXGU0sCU6T39BTby3fJBFM54TAiLdmo+9N0lPQsG5Z3N//aWYzR6oVgIwsZFJlYYu6v
-	qCnQoU1qrgQ==
-X-Received: from dybsi14.prod.google.com ([2002:a05:7301:488e:b0:386:cb22:2e5e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4307:b0:386:c850:1f25
- with SMTP id 5a478bee46e88-387521ae7aamr10182662eec.21.1796618067837; Sun, 06
- Dec 2026 20:34:27 -0800 (PST)
-Date: Sun,  6 Dec 2026 20:33:02 -0800
+        bh=8IkynqfH5JPdqQszLhf4ywNebeSfn4y6H3VOOqjZXvY=;
+        b=H6A9MrY4joa+dbvVQOj6GRRL9FVFq02ZGnUxOEli+F7TIPBX8JrNwOixKFJJb87lM0
+         Nu8mkjUkdZmZwoSHzHuSaXXgNTwYky6++XJb0+nUIwxnDlqxz96hd+yl6sZjQKTYfRHC
+         ot+T8Vug4NlUzX9mSMIaJlqoJ/gjp3z83v1PWNRHsNIuWHerIR0Ngxy4QpmuJkGlCiZf
+         ctGietn9uoBLp4asTrIw2aA1Vnr+70uPAXxVJtwge55G9UdfQOAGAtNJwBx/tScN3OBp
+         HvsJ8ZI6Uao91TvakGPbD99GxAZugfiqrq0GhZT9unp12E8vFtECu0eah/cH4Czr8j1E
+         LSmA==
+X-Forwarded-Encrypted: i=1; AL+hErHrlVjr2DFQiZsQkbHTmhPRemQKvy+VlV+H1yxN+biswhwpG4kWblBSSMi92UR1AHubcwjmtkKLEV9cSnw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE518SCcUtqV4triuCZKUdT6Ed9VlfKnqws5oH7uJlOY318t16X
+	C4l54MCBDBYSp7zLb96Y+09Woxtz/3Bhh7IKt1OizR6lalS/lbv04PV181jncPk2y64ezeQl4Al
+	49cLC/bOllA==
+X-Received: from dyfz13.prod.google.com ([2002:a05:7300:23cd:b0:386:458d:ba4c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:d406:b0:386:b006:c8
+ with SMTP id 5a478bee46e88-387521ca799mr9868236eec.35.1796618075454; Sun, 06
+ Dec 2026 20:34:35 -0800 (PST)
+Date: Sun,  6 Dec 2026 20:33:04 -0800
 In-Reply-To: <20261207043316.1158103-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261207043316.1158103-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207043316.1158103-20-irogers@google.com>
-Subject: [PATCH v4 19/32] perf metricgroup: Move matching of metrics to
- recorded events from perf script
+Message-ID: <20261207043316.1158103-22-irogers@google.com>
+Subject: [PATCH v4 21/32] perf evsel: Generalize metric_id to a set of metric_ids
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,391 +91,632 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-perf script finds metrics whose events are all present in the
-perf.data file's evlist so that they can be displayed alongside
-samples. Move this code into metricgroup.c as
-metricgroup__add_matching_metrics() so that it can be shared with
-other commands, such as perf stat report. No functional change.
+When computing a metric the value of each of its events is added to the
+expression context using the event's metric_id. When metrics are matched
+to events read from a perf.data file, different metrics may refer to the
+same recorded event by different names, for example "instructions" and
+"cpu_core@INST_RETIRED.ANY@", but an evsel previously stored only a
+single metric_id.
+
+Replace evsel::metric_id with a NULL-terminated evsel::metric_ids set of
+unique identifier strings. Keep the representation private to evsel.c
+behind helpers: evsel__add_metric_id(), evsel__copy_metric_ids(),
+evsel__has_metric_id(), evsel__shares_metric_id() and
+evsel__for_each_metric_id(), a callback based iterator. Use the iterator
+in prepare_metric() to populate the expression parse context with all
+metric_ids of each metric event. The metric_ids are freed by
+evsel__exit(), so make the __add_event() error path use evsel__put()
+rather than freeing the evsel's strings itself.
+
+Remove evsel__metric_id() as returning a single identifier from the set
+is error prone. Its uses either iterate over the set, test membership,
+or, when finding duplicate events for a metric leader, test whether two
+evsels share an identifier. Tool events without an explicit metric-id
+keep their tool event name as an implicit identifier, other events
+without a metric-id no longer have the identifier "unknown".
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/builtin-script.c   | 156 +--------------------------------
- tools/perf/util/metricgroup.c | 157 ++++++++++++++++++++++++++++++++++
- tools/perf/util/metricgroup.h |  12 +++
- 3 files changed, 172 insertions(+), 153 deletions(-)
+ tools/perf/util/evsel.c        | 157 ++++++++++++++++++++++++++++++---
+ tools/perf/util/evsel.h        |  10 ++-
+ tools/perf/util/metricgroup.c  |  98 ++++++++++++--------
+ tools/perf/util/parse-events.c |  14 ++-
+ tools/perf/util/python.c       |  34 +++++--
+ tools/perf/util/stat-shadow.c  |  37 ++++++--
+ 6 files changed, 279 insertions(+), 71 deletions(-)
 
-diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index eafe348fa3d2..00f5bf9077d8 100644
---- a/tools/perf/builtin-script.c
-+++ b/tools/perf/builtin-script.c
-@@ -2350,151 +2350,6 @@ static void script_new_line(struct perf_stat_config *config __maybe_unused,
- 	/* Each metric is printed on its own line by script_print_metric(). */
- }
- 
--struct script_find_metrics_args {
--	struct evlist *evlist;
--	bool system_wide;
--};
--
--static struct evsel *map_metric_evsel_to_script_evsel(struct evlist *script_evlist,
--						      struct evsel *metric_evsel)
--{
--	struct evsel *script_evsel;
--
--	evlist__for_each_entry(script_evlist, script_evsel) {
--		/* Skip if perf_event_attr differ. */
--		if (metric_evsel->core.attr.type != script_evsel->core.attr.type)
--			continue;
--		if (metric_evsel->core.attr.config != script_evsel->core.attr.config)
--			continue;
--		/* Skip if the script event has a metric_id that doesn't match. */
--		if (script_evsel->metric_id &&
--		    strcmp(evsel__metric_id(metric_evsel), evsel__metric_id(script_evsel))) {
--			pr_debug("Skipping matching evsel due to differing metric ids '%s' vs '%s'\n",
--				 evsel__metric_id(metric_evsel), evsel__metric_id(script_evsel));
--			continue;
--		}
--		return script_evsel;
--	}
--	return NULL;
--}
--
--static int script_find_metrics(const struct pmu_metric *pm,
--			       const struct pmu_metrics_table *table __maybe_unused,
--			       void *data)
--{
--	struct script_find_metrics_args *args = data;
--	struct evlist *script_evlist = args->evlist;
--	struct evlist *metric_evlist = evlist__new();
--	struct evsel *metric_evsel;
--	int ret = metricgroup__parse_groups(metric_evlist,
--					/*pmu=*/"all",
--					/*cputype_filter=*/false,
--					pm->metric_name,
--					/*metric_no_group=*/false,
--					/*metric_no_merge=*/false,
--					/*metric_no_threshold=*/true,
--					/*user_requested_cpu_list=*/NULL,
--					args->system_wide,
--					/*hardware_aware_grouping=*/false);
--
--	if (ret) {
--		/* Metric parsing failed but continue the search. */
--		goto out;
--	}
--
--	/*
--	 * Check the script_evlist has an entry for each metric_evlist entry. If
--	 * the script evsel was already set up avoid changing data that may
--	 * break it.
--	 */
--	evlist__for_each_entry(metric_evlist, metric_evsel) {
--		struct evsel *script_evsel =
--			map_metric_evsel_to_script_evsel(script_evlist, metric_evsel);
--		struct evsel *new_metric_leader;
--
--		if (!script_evsel) {
--			pr_debug("Skipping metric '%s' as evsel '%s' / '%s' is missing\n",
--				pm->metric_name, evsel__name(metric_evsel),
--				evsel__metric_id(metric_evsel));
--			goto out;
--		}
--
--		if (script_evsel->metric_leader == NULL)
--			continue;
--
--		if (metric_evsel->metric_leader == metric_evsel) {
--			new_metric_leader = script_evsel;
--		} else {
--			new_metric_leader =
--				map_metric_evsel_to_script_evsel(script_evlist,
--								 metric_evsel->metric_leader);
--		}
--		/* Mismatching evsel leaders. */
--		if (script_evsel->metric_leader != new_metric_leader) {
--			pr_debug("Skipping metric '%s' due to mismatching evsel metric leaders '%s' vs '%s'\n",
--				pm->metric_name, evsel__metric_id(metric_evsel),
--				evsel__metric_id(script_evsel));
--			goto out;
--		}
--	}
--	/*
--	 * Metric events match those in the script evlist, copy metric evsel
--	 * data into the script evlist.
--	 */
--	evlist__for_each_entry(metric_evlist, metric_evsel) {
--		struct evsel *script_evsel =
--			map_metric_evsel_to_script_evsel(script_evlist, metric_evsel);
--		struct metric_event *metric_me =
--			metricgroup__lookup(evlist__metric_events(metric_evlist),
--					    metric_evsel,
--					    /*create=*/false);
--
--		if (script_evsel->metric_id == NULL) {
--			script_evsel->metric_id = metric_evsel->metric_id;
--			metric_evsel->metric_id = NULL;
--		}
--
--		if (script_evsel->metric_leader == NULL) {
--			if (metric_evsel->metric_leader == metric_evsel) {
--				script_evsel->metric_leader = script_evsel;
--			} else {
--				script_evsel->metric_leader =
--					map_metric_evsel_to_script_evsel(script_evlist,
--								       metric_evsel->metric_leader);
--			}
--		}
--
--		if (metric_me) {
--			struct metric_expr *expr;
--			struct metric_event *script_me =
--				metricgroup__lookup(evlist__metric_events(script_evlist),
--						    script_evsel,
--						    /*create=*/true);
--
--			if (!script_me) {
--				/*
--				 * As the metric_expr is created, the only
--				 * failure is a lack of memory.
--				 */
--				goto out;
--			}
--			list_splice_init(&metric_me->head, &script_me->head);
--			list_for_each_entry(expr, &script_me->head, nd) {
--				for (int i = 0; expr->metric_events[i]; i++) {
--					expr->metric_events[i] =
--						map_metric_evsel_to_script_evsel(script_evlist,
--									expr->metric_events[i]);
--				}
--			}
--		}
--	}
--	pr_debug("Found metric '%s' whose evsels match those of in the perf data\n",
--		 pm->metric_name);
--out:
--	evlist__put(metric_evlist);
--	return 0;
--}
--
- static struct aggr_cpu_id script_aggr_cpu_id_get(struct perf_stat_config *config __maybe_unused,
- 						    struct perf_cpu cpu)
- {
-@@ -2523,12 +2378,6 @@ static void perf_sample__fprint_metric(struct thread *thread,
- 
- 	if (!init_metrics) {
- 		/* One time initialization of stat_config and metric data. */
--		struct perf_env *env = evlist__env(evsel->evlist) ?: host_env();
--		struct script_find_metrics_args args = {
--			.evlist = evsel->evlist,
--			.system_wide = perf_thread_map__pid(evsel->core.threads, /*idx=*/0) == -1,
--
--		};
- 		if (!stat_config.output)
- 			stat_config.output = stdout;
- 
-@@ -2542,8 +2391,9 @@ static void perf_sample__fprint_metric(struct thread *thread,
- 						  /*needs_sort=*/false);
- 		}
- 
--		metricgroup__for_each_metric(perf_env__pmus(env), pmu_metrics_table__find(),
--					     script_find_metrics, &args);
-+		metricgroup__add_matching_metrics(evsel->evlist,
-+						  perf_thread_map__pid(evsel->core.threads,
-+								       /*idx=*/0) == -1);
- 		init_metrics = true;
+diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
+index a688a739b1fc..f4c6eaf9760a 100644
+--- a/tools/perf/util/evsel.c
++++ b/tools/perf/util/evsel.c
+@@ -577,11 +577,8 @@ struct evsel *evsel__clone(struct evsel *orig)
+ 		if (evsel->filter == NULL)
+ 			goto out_err;
  	}
- 
-diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
-index 3c0ce6e8a0ea..628d6e7a5f7a 100644
---- a/tools/perf/util/metricgroup.c
-+++ b/tools/perf/util/metricgroup.c
-@@ -453,6 +453,163 @@ int metricgroup__for_each_metric(struct perf_pmus *pmus, const struct pmu_metric
- 	return pmu_for_each_sys_metric(metricgroup__sys_event_iter, &sys_data);
+-	if (orig->metric_id) {
+-		evsel->metric_id = strdup(orig->metric_id);
+-		if (evsel->metric_id == NULL)
+-			goto out_err;
+-	}
++	if (evsel__copy_metric_ids(evsel, orig))
++		goto out_err;
+ 	evsel->cgrp = cgroup__get(orig->cgrp);
+ #ifdef HAVE_LIBTRACEEVENT
+ 	if (orig->tp_sys) {
+@@ -1029,15 +1026,151 @@ bool evsel__name_is(struct evsel *evsel, const char *name)
+ 	return !strcmp(evsel__name(evsel), name);
  }
  
-+struct find_matching_metrics_args {
-+	struct evlist *evlist;
-+	bool system_wide;
-+};
-+
-+static struct evsel *map_metric_evsel_to_evlist(struct evlist *data_evlist,
-+						struct evsel *metric_evsel)
+-const char *evsel__metric_id(const struct evsel *evsel)
++/*
++ * Tool events, such as duration_time, are identified by their tool event name.
++ * Other events without a metric-id have no identifier. The evsel's PMU may not
++ * be set yet, such as during parsing or cloning, so check the attribute's type
++ * rather than using evsel__is_tool().
++ */
++static const char *evsel__implicit_metric_id(const struct evsel *evsel)
+ {
+-	if (evsel->metric_id)
+-		return evsel->metric_id;
++	if (evsel->core.attr.type != PERF_PMU_TYPE_TOOL)
++		return NULL;
+ 
+-	if (evsel__is_tool(evsel))
+-		return evsel__tool_pmu_event_name(evsel);
++	return evsel__tool_pmu_event_name(evsel);
++}
+ 
+-	return "unknown";
++/**
++ * evsel__for_each_metric_id - Call @cb for each metric identifier of @evsel.
++ * @evsel: The evsel holding the metric identifiers.
++ * @cb: Callback passed each identifier, a non-zero return stops the iteration.
++ * @data: Passed to @cb.
++ *
++ * Explicit identifiers are visited in the order they were added, followed by
++ * the tool event name for tool events. Tool events without explicit
++ * identifiers have their tool event name as the only identifier.
++ *
++ * Return: 0 or the first non-zero value returned by @cb.
++ */
++int evsel__for_each_metric_id(const struct evsel *evsel,
++			      int (*cb)(const char *metric_id, void *data),
++			      void *data)
 +{
-+	struct evsel *data_evsel;
++	const char *implicit_id;
 +
-+	evlist__for_each_entry(data_evlist, data_evsel) {
-+		/* Skip if perf_event_attr differ. */
-+		if (metric_evsel->core.attr.type != data_evsel->core.attr.type)
-+			continue;
-+		if (metric_evsel->core.attr.config != data_evsel->core.attr.config)
-+			continue;
-+		/* Skip if the data event has a metric_id that doesn't match. */
-+		if (data_evsel->metric_id &&
-+		    strcmp(evsel__metric_id(metric_evsel), evsel__metric_id(data_evsel))) {
-+			pr_debug("Skipping matching evsel due to differing metric ids '%s' vs '%s'\n",
-+				 evsel__metric_id(metric_evsel), evsel__metric_id(data_evsel));
-+			continue;
++	if (evsel->metric_ids) {
++		for (size_t i = 0; evsel->metric_ids[i]; i++) {
++			int ret = cb(evsel->metric_ids[i], data);
++
++			if (ret)
++				return ret;
 +		}
-+		return data_evsel;
 +	}
-+	return NULL;
++	implicit_id = evsel__implicit_metric_id(evsel);
++	return implicit_id ? cb(implicit_id, data) : 0;
 +}
 +
-+static int find_matching_metrics_cb(const struct pmu_metric *pm,
-+				    const struct pmu_metrics_table *table __maybe_unused,
-+				    void *data)
++static int metric_id_equal_cb(const char *metric_id, void *data)
 +{
-+	struct find_matching_metrics_args *args = data;
-+	struct evlist *data_evlist = args->evlist;
-+	struct evlist *metric_evlist = evlist__new();
-+	struct evsel *metric_evsel;
-+	int ret = metricgroup__parse_groups(metric_evlist,
-+					/*pmu=*/"all",
-+					/*cputype_filter=*/false,
-+					pm->metric_name,
-+					/*metric_no_group=*/false,
-+					/*metric_no_merge=*/false,
-+					/*metric_no_threshold=*/true,
-+					/*user_requested_cpu_list=*/NULL,
-+					args->system_wide,
-+					/*hardware_aware_grouping=*/false);
++	return !strcmp(metric_id, data);
++}
 +
-+	if (ret) {
-+		/* Metric parsing failed but continue the search. */
-+		goto out;
++/**
++ * evsel__has_metric_id - Is @metric_id an identifier of @evsel?
++ * @evsel: The evsel holding the metric identifiers.
++ * @metric_id: The identifier to search for, may be NULL.
++ *
++ * Return: true if @metric_id is in the set of metric identifiers of @evsel.
++ */
++bool evsel__has_metric_id(const struct evsel *evsel, const char *metric_id)
++{
++	if (!metric_id)
++		return false;
++
++	return evsel__for_each_metric_id(evsel, metric_id_equal_cb, (void *)metric_id);
++}
++
++static int has_metric_id_cb(const char *metric_id, void *data)
++{
++	const struct evsel *evsel = data;
++
++	return evsel__has_metric_id(evsel, metric_id);
++}
++
++/**
++ * evsel__shares_metric_id - Do two evsels have a metric identifier in common?
++ * @a: The first evsel.
++ * @b: The second evsel.
++ *
++ * Return: true if the intersection of the metric identifier sets of @a and @b
++ * isn't empty.
++ */
++bool evsel__shares_metric_id(const struct evsel *a, const struct evsel *b)
++{
++	return evsel__for_each_metric_id(a, has_metric_id_cb, (void *)b);
++}
++
++/**
++ * evsel__add_metric_id - Add an identifier to the metric identifiers of @evsel.
++ * @evsel: The evsel to add the metric identifier to.
++ * @metric_id: The identifier to add, ignored if NULL or already present.
++ *
++ * Return: 0 on success or -ENOMEM.
++ */
++int evsel__add_metric_id(struct evsel *evsel, const char *metric_id)
++{
++	char **new_ids;
++	size_t nr = 0;
++
++	if (!metric_id || evsel__has_metric_id(evsel, metric_id))
++		return 0;
++
++	while (evsel->metric_ids && evsel->metric_ids[nr])
++		nr++;
++
++	new_ids = realloc(evsel->metric_ids, (nr + 2) * sizeof(*new_ids));
++	if (!new_ids)
++		return -ENOMEM;
++	evsel->metric_ids = new_ids;
++
++	new_ids[nr] = strdup(metric_id);
++	if (!new_ids[nr]) {
++		if (!nr)
++			zfree(&evsel->metric_ids);
++		return -ENOMEM;
 +	}
-+
-+	/*
-+	 * Check the data_evlist has an entry for each metric_evlist entry. If
-+	 * the data evsel was already set up avoid changing data that may
-+	 * break it.
-+	 */
-+	evlist__for_each_entry(metric_evlist, metric_evsel) {
-+		struct evsel *data_evsel =
-+			map_metric_evsel_to_evlist(data_evlist, metric_evsel);
-+		struct evsel *new_metric_leader;
-+
-+		if (!data_evsel) {
-+			pr_debug("Skipping metric '%s' as evsel '%s' / '%s' is missing\n",
-+				pm->metric_name, evsel__name(metric_evsel),
-+				evsel__metric_id(metric_evsel));
-+			goto out;
-+		}
-+
-+		if (data_evsel->metric_leader == NULL)
-+			continue;
-+
-+		if (metric_evsel->metric_leader == metric_evsel) {
-+			new_metric_leader = data_evsel;
-+		} else {
-+			new_metric_leader =
-+				map_metric_evsel_to_evlist(data_evlist,
-+								 metric_evsel->metric_leader);
-+		}
-+		/* Mismatching evsel leaders. */
-+		if (data_evsel->metric_leader != new_metric_leader) {
-+			pr_debug("Skipping metric '%s' due to mismatching evsel metric leaders '%s' vs '%s'\n",
-+				pm->metric_name, evsel__metric_id(metric_evsel),
-+				evsel__metric_id(data_evsel));
-+			goto out;
-+		}
-+	}
-+	/*
-+	 * Metric events match those in the data evlist, copy metric evsel
-+	 * data into the data evlist.
-+	 */
-+	evlist__for_each_entry(metric_evlist, metric_evsel) {
-+		struct evsel *data_evsel =
-+			map_metric_evsel_to_evlist(data_evlist, metric_evsel);
-+		struct metric_event *metric_me =
-+			metricgroup__lookup(evlist__metric_events(metric_evlist),
-+					    metric_evsel,
-+					    /*create=*/false);
-+
-+		if (data_evsel->metric_id == NULL) {
-+			data_evsel->metric_id = metric_evsel->metric_id;
-+			metric_evsel->metric_id = NULL;
-+		}
-+
-+		if (data_evsel->metric_leader == NULL) {
-+			if (metric_evsel->metric_leader == metric_evsel) {
-+				data_evsel->metric_leader = data_evsel;
-+			} else {
-+				data_evsel->metric_leader =
-+					map_metric_evsel_to_evlist(data_evlist,
-+								       metric_evsel->metric_leader);
-+			}
-+		}
-+
-+		if (metric_me) {
-+			struct metric_expr *expr;
-+			struct metric_event *data_me =
-+				metricgroup__lookup(evlist__metric_events(data_evlist),
-+						    data_evsel,
-+						    /*create=*/true);
-+
-+			if (!data_me) {
-+				/*
-+				 * As the metric_expr is created, the only
-+				 * failure is a lack of memory.
-+				 */
-+				goto out;
-+			}
-+			list_splice_init(&metric_me->head, &data_me->head);
-+			list_for_each_entry(expr, &data_me->head, nd) {
-+				for (int i = 0; expr->metric_events[i]; i++) {
-+					expr->metric_events[i] =
-+						map_metric_evsel_to_evlist(data_evlist,
-+									expr->metric_events[i]);
-+				}
-+			}
-+		}
-+	}
-+	pr_debug("Found metric '%s' whose evsels match those of in the perf data\n",
-+		 pm->metric_name);
-+out:
-+	evlist__put(metric_evlist);
++	new_ids[nr + 1] = NULL;
 +	return 0;
 +}
 +
-+int metricgroup__add_matching_metrics(struct evlist *evlist, bool system_wide)
++static int add_metric_id_cb(const char *metric_id, void *data)
 +{
-+	struct perf_env *env = evlist__env(evlist) ?: host_env();
-+	struct find_matching_metrics_args args = {
-+		.evlist = evlist,
-+		.system_wide = system_wide,
-+	};
++	struct evsel *evsel = data;
 +
-+	return metricgroup__for_each_metric(perf_env__pmus(env), pmu_metrics_table__find(),
-+					    find_matching_metrics_cb, &args);
++	return evsel__add_metric_id(evsel, metric_id);
 +}
 +
- static const char *code_characters = ",-=@";
- 
- static int encode_metric_id(struct strbuf *sb, const char *x)
-diff --git a/tools/perf/util/metricgroup.h b/tools/perf/util/metricgroup.h
-index 2cc28b3eb983..2069211913dc 100644
---- a/tools/perf/util/metricgroup.h
-+++ b/tools/perf/util/metricgroup.h
-@@ -97,6 +97,18 @@ int metricgroup__parse_groups_test(struct evlist *evlist,
-  */
- int metricgroup__for_each_metric(struct perf_pmus *pmus, const struct pmu_metrics_table *table,
- 				 pmu_metric_iter_fn fn, void *data);
 +/**
-+ * metricgroup__add_matching_metrics() - Add metrics whose events are in @evlist.
-+ * @evlist: The evlist, typically read from a perf.data file, to add metrics to.
-+ * @system_wide: Are the events in @evlist system wide?
++ * evsel__copy_metric_ids - Add the metric identifiers of @src to @dst.
++ * @dst: The evsel to add the metric identifiers to.
++ * @src: The evsel whose metric identifiers are copied.
 + *
-+ * For every metric whose events all have a corresponding evsel in @evlist,
-+ * add the metric to the metric events of @evlist so that it is computed and
-+ * displayed along with the counts of the evsels.
-+ *
-+ * Return: 0 on success or a negative error code.
++ * Return: 0 on success or -ENOMEM.
 + */
-+int metricgroup__add_matching_metrics(struct evlist *evlist, bool system_wide);
- bool metricgroup__has_metric_or_groups(struct perf_pmus *pmus, const char *pmu,
- 				       const char *metric_or_groups);
- unsigned int metricgroups__topdown_max_level(void);
++int evsel__copy_metric_ids(struct evsel *dst, const struct evsel *src)
++{
++	return evsel__for_each_metric_id(src, add_metric_id_cb, dst);
++}
++
++/**
++ * evsel__free_metric_ids - Free the metric identifiers of @evsel.
++ * @evsel: The evsel whose metric identifiers are freed.
++ */
++static void evsel__free_metric_ids(struct evsel *evsel)
++{
++	for (size_t i = 0; evsel->metric_ids && evsel->metric_ids[i]; i++)
++		zfree(&evsel->metric_ids[i]);
++	zfree(&evsel->metric_ids);
+ }
+ 
+ const char *evsel__group_name(struct evsel *evsel)
+@@ -2092,7 +2225,7 @@ static void evsel__exit(struct evsel *evsel)
+ 	zfree(&evsel->filter);
+ 	zfree(&evsel->group_pmu_name);
+ 	zfree(&evsel->unit);
+-	zfree(&evsel->metric_id);
++	evsel__free_metric_ids(evsel);
+ 	evsel__zero_per_pkg(evsel);
+ 	hashmap__free(evsel->per_pkg_mask);
+ 	evsel->per_pkg_mask = NULL;
+diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
+index 53f3641b66e1..e776ca60a9a5 100644
+--- a/tools/perf/util/evsel.h
++++ b/tools/perf/util/evsel.h
+@@ -74,7 +74,7 @@ struct evsel {
+ 		double			scale;
+ 		const char		*unit;
+ 		struct cgroup		*cgrp;
+-		const char		*metric_id;
++		char			**metric_ids;
+ 
+ 		/* The PMU the event is from. Used for missing_features, PMU name, etc. */
+ 		struct perf_pmu		*pmu;
+@@ -336,7 +336,13 @@ int arch_evsel__hw_name(struct evsel *evsel, char *bf, size_t size);
+ int __evsel__hw_cache_type_op_res_name(u8 type, u8 op, u8 result, char *bf, size_t size);
+ const char *evsel__name(struct evsel *evsel);
+ bool evsel__name_is(struct evsel *evsel, const char *name);
+-const char *evsel__metric_id(const struct evsel *evsel);
++int evsel__for_each_metric_id(const struct evsel *evsel,
++			      int (*cb)(const char *metric_id, void *data),
++			      void *data);
++bool evsel__has_metric_id(const struct evsel *evsel, const char *metric_id);
++bool evsel__shares_metric_id(const struct evsel *a, const struct evsel *b);
++int evsel__add_metric_id(struct evsel *evsel, const char *metric_id);
++int evsel__copy_metric_ids(struct evsel *dst, const struct evsel *src);
+ 
+ static inline bool evsel__is_retire_lat(const struct evsel *evsel)
+ {
+diff --git a/tools/perf/util/metricgroup.c b/tools/perf/util/metricgroup.c
+index fdad5e50bc6c..77efd2a09ef6 100644
+--- a/tools/perf/util/metricgroup.c
++++ b/tools/perf/util/metricgroup.c
+@@ -275,12 +275,34 @@ static bool contains_metric_id(struct evsel **metric_events, int num_events,
+ 	int i;
+ 
+ 	for (i = 0; i < num_events; i++) {
+-		if (!strcmp(evsel__metric_id(metric_events[i]), metric_id))
++		if (evsel__has_metric_id(metric_events[i], metric_id))
+ 			return true;
+ 	}
+ 	return false;
+ }
+ 
++struct match_metric_id_args {
++	/* The events already matched to IDs of the metric. */
++	struct evsel **metric_events;
++	size_t num_events;
++	/* The metric IDs to match. */
++	struct hashmap *ids;
++	/* The newly matched ID. */
++	const char *matched_id;
++};
++
++static int match_metric_id_cb(const char *metric_id, void *data)
++{
++	struct match_metric_id_args *args = data;
++
++	if (contains_metric_id(args->metric_events, args->num_events, metric_id))
++		return 0;
++	if (!hashmap__find(args->ids, metric_id, NULL))
++		return 0;
++	args->matched_id = metric_id;
++	return 1;
++}
++
+ /**
+  * setup_metric_events - Find a group of events in metric_evlist that correspond
+  *                       to the IDs from a parsed metric expression.
+@@ -293,8 +315,8 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
+ 			       struct evlist *metric_evlist,
+ 			       struct evsel ***out_metric_events)
+ {
++	struct match_metric_id_args args = { .ids = ids, };
+ 	struct evsel **metric_events;
+-	const char *metric_id;
+ 	struct evsel *ev;
+ 	size_t ids_size, matched_events, i;
+ 	struct perf_pmus *pmus = perf_env__pmus(evlist__env(metric_evlist) ?: host_env());
+@@ -310,9 +332,8 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
+ 		return -ENOMEM;
+ 
+ 	matched_events = 0;
++	args.metric_events = metric_events;
+ 	evlist__for_each_entry(metric_evlist, ev) {
+-		struct expr_id_data *val_ptr;
+-
+ 		/* Don't match events for the wrong hybrid PMU. */
+ 		if (!all_pmus && ev->pmu && evsel__is_hybrid(ev) &&
+ 		    strcmp(ev->pmu->name, pmu))
+@@ -323,21 +344,19 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
+ 		 * events per socket on skylakex. Only the first such
+ 		 * event is placed in metric_events.
+ 		 */
+-		metric_id = evsel__metric_id(ev);
+-		if (contains_metric_id(metric_events, matched_events, metric_id))
+-			continue;
+ 		/*
+ 		 * Does this event belong to the parse context? For
+ 		 * combined or shared groups, this metric may not care
+ 		 * about this event.
+ 		 */
+-		if (hashmap__find(ids, metric_id, &val_ptr)) {
+-			pr_debug("Matched metric-id %s to %s\n", metric_id, evsel__name(ev));
++		args.num_events = matched_events;
++		if (evsel__for_each_metric_id(ev, match_metric_id_cb, &args)) {
++			pr_debug("Matched metric-id %s to %s\n",
++				 args.matched_id, evsel__name(ev));
+ 			metric_events[matched_events++] = ev;
+-
+-			if (matched_events >= ids_size)
+-				break;
+ 		}
++		if (matched_events >= ids_size)
++			break;
+ 	}
+ 	if (matched_events < ids_size) {
+ 		free(metric_events);
+@@ -359,9 +378,8 @@ static int setup_metric_events(const char *pmu, struct hashmap *ids,
+ 		 * of such events to be the event that appears in
+ 		 * metric_events.
+ 		 */
+-		metric_id = evsel__metric_id(ev);
+ 		evlist__for_each_entry_continue(metric_evlist, ev) {
+-			if (!strcmp(evsel__metric_id(ev), metric_id))
++			if (evsel__shares_metric_id(ev, metric_events[i]))
+ 				ev->metric_leader = metric_events[i];
+ 		}
+ 	}
+@@ -469,13 +487,6 @@ static struct evsel *map_metric_evsel_to_evlist(struct evlist *data_evlist,
+ 			continue;
+ 		if (metric_evsel->core.attr.config != data_evsel->core.attr.config)
+ 			continue;
+-		/* Skip if the data event has a metric_id that doesn't match. */
+-		if (data_evsel->metric_id &&
+-		    strcmp(evsel__metric_id(metric_evsel), evsel__metric_id(data_evsel))) {
+-			pr_debug("Skipping matching evsel due to differing metric ids '%s' vs '%s'\n",
+-				 evsel__metric_id(metric_evsel), evsel__metric_id(data_evsel));
+-			continue;
+-		}
+ 		return data_evsel;
+ 	}
+ 	return NULL;
+@@ -516,9 +527,8 @@ static int find_matching_metrics_cb(const struct pmu_metric *pm,
+ 		struct evsel *new_metric_leader;
+ 
+ 		if (!data_evsel) {
+-			pr_debug("Skipping metric '%s' as evsel '%s' / '%s' is missing\n",
+-				pm->metric_name, evsel__name(metric_evsel),
+-				evsel__metric_id(metric_evsel));
++			pr_debug("Skipping metric '%s' as evsel '%s' is missing\n",
++				pm->metric_name, evsel__name(metric_evsel));
+ 			goto out;
+ 		}
+ 
+@@ -535,8 +545,8 @@ static int find_matching_metrics_cb(const struct pmu_metric *pm,
+ 		/* Mismatching evsel leaders. */
+ 		if (data_evsel->metric_leader != new_metric_leader) {
+ 			pr_debug("Skipping metric '%s' due to mismatching evsel metric leaders '%s' vs '%s'\n",
+-				pm->metric_name, evsel__metric_id(metric_evsel),
+-				evsel__metric_id(data_evsel));
++				pm->metric_name, evsel__name(metric_evsel),
++				evsel__name(data_evsel));
+ 			goto out;
+ 		}
+ 	}
+@@ -552,10 +562,8 @@ static int find_matching_metrics_cb(const struct pmu_metric *pm,
+ 					    metric_evsel,
+ 					    /*create=*/false);
+ 
+-		if (data_evsel->metric_id == NULL) {
+-			data_evsel->metric_id = metric_evsel->metric_id;
+-			metric_evsel->metric_id = NULL;
+-		}
++		if (evsel__copy_metric_ids(data_evsel, metric_evsel))
++			goto out;
+ 
+ 		if (data_evsel->metric_leader == NULL) {
+ 			if (metric_evsel->metric_leader == metric_evsel) {
+@@ -610,6 +618,17 @@ int metricgroup__add_matching_metrics(struct evlist *evlist, bool system_wide)
+ 					    find_matching_metrics_cb, &args);
+ }
+ 
++static int append_metric_id_cb(const char *metric_id, void *data)
++{
++	struct strbuf *sb = data;
++
++	/*
++	 * Stop after the first, the metric-id of a parsed metric event is its
++	 * first identifier.
++	 */
++	return strbuf_addstr(sb, metric_id) ?: 1;
++}
++
+ /*
+  * The metric events are parsed with a metric-id holding the identifier used in
+  * the metric expression. If the evsel name is just the parsed event, which
+@@ -626,16 +645,19 @@ static int set_metric_event_names(struct evlist *perf_evlist, const char *modifi
+ 	evlist__for_each_entry(perf_evlist, ev) {
+ 		bool has_slash = false;
+ 
+-		if (!ev->metric_id || !strstr(ev->name, "metric-id="))
++		if (!ev->name || !strstr(ev->name, "metric-id="))
+ 			continue;
+ 
+ 		ret = strbuf_setlen(&sb, 0);
+ 		if (ret)
+ 			break;
+ 
+-		ret = strbuf_addstr(&sb, ev->metric_id);
+-		if (ret)
++		ret = evsel__for_each_metric_id(ev, append_metric_id_cb, &sb);
++		if (ret < 0)
+ 			break;
++		if (ret == 0)
++			continue;
++		ret = 0;
+ 
+ 		zfree(&ev->name);
+ 		for (cur = strchr(sb.buf, '@') ; cur; cur = strchr(++cur, '@')) {
+@@ -1478,15 +1500,21 @@ static int parse_ids(bool metric_no_merge, bool fake_pmu,
+ 	return ret;
+ }
+ 
++static int pctx_has_metric_id_cb(const char *metric_id, void *data)
++{
++	struct hashmap *ids = data;
++
++	return hashmap__find(ids, metric_id, NULL) ? 1 : 0;
++}
++
+ /* How many times will a given evsel be used in a set of metrics? */
+ static int count_uses(struct list_head *metric_list, struct evsel *evsel)
+ {
+-	const char *metric_id = evsel__metric_id(evsel);
+ 	struct metric *m;
+ 	int uses = 0;
+ 
+ 	list_for_each_entry(m, metric_list, nd) {
+-		if (hashmap__find(m->pctx->ids, metric_id, NULL))
++		if (evsel__for_each_metric_id(evsel, pctx_has_metric_id_cb, m->pctx->ids))
+ 			uses++;
+ 	}
+ 	return uses;
+diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
+index d84a9602d609..4069b8fe3c7c 100644
+--- a/tools/perf/util/parse-events.c
++++ b/tools/perf/util/parse-events.c
+@@ -338,13 +338,13 @@ __add_event(struct list_head *list, int *idx,
+ 		struct strbuf sb = STRBUF_INIT;
+ 		int ret = parse_events__decode_metric_id(&sb, metric_id);
+ 
+-		if (ret)
+-			err = ret;
+-		else
+-			evsel->metric_id = strdup(sb.buf);
++		if (!ret)
++			ret = evsel__add_metric_id(evsel, sb.buf);
+ 		strbuf_release(&sb);
+-		if (!evsel->metric_id)
++		if (ret) {
++			err = ret;
+ 			goto out_err;
++		}
+ 	}
+ 
+ 	(*idx)++;
+@@ -371,9 +371,7 @@ __add_event(struct list_head *list, int *idx,
+ out_err:
+ 	perf_cpu_map__put(cpus);
+ 	perf_cpu_map__put(pmu_cpus);
+-	zfree(&evsel->name);
+-	zfree(&evsel->metric_id);
+-	free(evsel);
++	evsel__put(evsel);
+ 	if (err_out)
+ 		*err_out = err;
+ 	return NULL;
+diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+index 0579c7a8f58e..9d4500a0d2d0 100644
+--- a/tools/perf/util/python.c
++++ b/tools/perf/util/python.c
+@@ -3072,6 +3072,27 @@ static PyObject *pyrf_evlist__metrics(struct pyrf_evlist *pevlist)
+ 	return list;
+ }
+ 
++struct add_metric_id_val_args {
++	struct expr_parse_ctx *pctx;
++	double val;
++	int source_count;
++};
++
++static int add_metric_id_val_cb(const char *metric_id, void *data)
++{
++	struct add_metric_id_val_args *args = data;
++	char *n = strdup(metric_id);
++	int ret;
++
++	if (!n)
++		return -ENOMEM;
++
++	ret = expr__add_id_val_source_count(args->pctx, n, args->val, args->source_count);
++	if (ret)
++		free(n);
++	return ret;
++}
++
+ static int prepare_metric(const struct metric_expr *mexp,
+ 			  const struct evsel *evsel,
+ 			  struct expr_parse_ctx *pctx,
+@@ -3079,6 +3100,7 @@ static int prepare_metric(const struct metric_expr *mexp,
+ {
+ 	struct evsel * const *metric_events = mexp->metric_events;
+ 	struct metric_ref *metric_refs = mexp->metric_refs;
++	struct add_metric_id_val_args args = { .pctx = pctx, };
+ 
+ 	for (int i = 0; metric_events[i]; i++) {
+ 		struct evsel *cur = metric_events[i];
+@@ -3126,15 +3148,11 @@ static int prepare_metric(const struct metric_expr *mexp,
+ 
+ 		if (ena != run && run != 0)
+ 			val = val * ena / run;
+-		char *n = strdup(evsel__metric_id(cur));
+-
+-		if (!n)
+-			return -ENOMEM;
+-		ret = expr__add_id_val_source_count(pctx, n, val, source_count);
+-		if (ret) {
+-			free(n);
++		args.val = val;
++		args.source_count = source_count;
++		ret = evsel__for_each_metric_id(cur, add_metric_id_val_cb, &args);
++		if (ret)
+ 			return ret;
+-		}
+ 	}
+ 
+ 	for (int i = 0; metric_refs && metric_refs[i].metric_name; i++) {
+diff --git a/tools/perf/util/stat-shadow.c b/tools/perf/util/stat-shadow.c
+index f5ae399bf336..587db3e2a05b 100644
+--- a/tools/perf/util/stat-shadow.c
++++ b/tools/perf/util/stat-shadow.c
+@@ -45,6 +45,29 @@ static bool tool_pmu__is_time_event(const struct perf_stat_config *config,
+ 	return true;
+ }
+ 
++struct add_metric_id_val_args {
++	struct expr_parse_ctx *pctx;
++	double val;
++	int source_count;
++	int aggr_nr;
++};
++
++static int add_metric_id_val_cb(const char *metric_id, void *data)
++{
++	struct add_metric_id_val_args *args = data;
++	char *n = strdup(metric_id);
++	int ret;
++
++	if (!n)
++		return -ENOMEM;
++
++	ret = expr__add_id_val_source_count_aggr_nr(args->pctx, n, args->val,
++						    args->source_count, args->aggr_nr);
++	if (ret)
++		free(n);
++	return ret;
++}
++
+ static int prepare_metric(struct perf_stat_config *config,
+ 			  const struct metric_expr *mexp,
+ 			  const struct evsel *evsel,
+@@ -53,15 +76,16 @@ static int prepare_metric(struct perf_stat_config *config,
+ {
+ 	struct evsel * const *metric_events = mexp->metric_events;
+ 	struct metric_ref *metric_refs = mexp->metric_refs;
++	struct add_metric_id_val_args args = { .pctx = pctx, };
+ 	int i;
+ 
+ 	for (i = 0; metric_events[i]; i++) {
+ 		int source_count = 0, tool_aggr_idx;
+ 		int aggr_nr = 1;
++		int ret;
+ 		bool is_tool_time =
+ 			tool_pmu__is_time_event(config, metric_events[i], &tool_aggr_idx);
+ 		struct perf_stat_evsel *ps = metric_events[i]->stats;
+-		char *n;
+ 		double val;
+ 
+ 		/*
+@@ -114,11 +138,12 @@ static int prepare_metric(struct perf_stat_config *config,
+ 				aggr_nr = aggr->nr ?: 1;
+ 			}
+ 		}
+-		n = strdup(evsel__metric_id(metric_events[i]));
+-		if (!n)
+-			return -ENOMEM;
+-
+-		expr__add_id_val_source_count_aggr_nr(pctx, n, val, source_count, aggr_nr);
++		args.val = val;
++		args.source_count = source_count;
++		args.aggr_nr = aggr_nr;
++		ret = evsel__for_each_metric_id(metric_events[i], add_metric_id_val_cb, &args);
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	for (int j = 0; metric_refs && metric_refs[j].metric_name; j++) {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
