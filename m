@@ -1,71 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685546;
-	b=LPTFpezTVAWDHTqnbEQ8J99ds1XbVraRU6KWMbJBRpBe471/01Qxjo+tqvAyv3sd2lwB
-	 t1ze9K5bShW2/zV34LNCjmqignCs5irnuwukhVWwaq74LbitmE9/LmQgoi4GbqmKyZLtO
-	 5sTRjRVDBpu73Q6aGmHrucez+UVSwldrtvxIH2vdC9d/Bij3rE7pds7DlmgS4aPIjNlJr
-	 pycmiQfZiS92qWU9ryIoGH8tvJOBVusR5MNplEDsQlK+XVzSyLFK9bjLhuEK4x5Ag5sjZ
-	 uNRRjWljLsJ+HcwdUwtGAwZ7ePlvyZlH4d5bvnrA65WSadGTNLKor86fW8xWubdOspQ==
+	t=1796685544;
+	b=MzNMkLj2fL5sbVIDb2yqsU2noLBfyZO4HvwrOvNujccqjETKGRGvdNkKalkOFOcew02P
+	 Grc+6fSJqHkkYl9+K8Q+8OSojIBvuyJ4yGwQMSQzNaR8s1yHl2aFRR9sJ+qRIIXz5bIkd
+	 4KjURbXtCrwZbwtUku8tFtbXm9uy4E/YhXFaGPM9DmaOXmlDBWK51peByO78SgaKzT/6d
+	 +4H0fzAN459GXJ+npTzcvCURkjmgcPbSmX0/nqr9yRbV1VE4OYoK361emkDtFM7PSroTJ
+	 J4UhG6LUPOaFGx4UBGKvAH+aw0JOe41EFX8Jegx4LU36Zka7F63mtqBvxGHi/NQCaFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UePeS4IexUoz2JaDhsgkQmLyN8MwCHHRkZkv7BJXink=;
-	b=jR45gHxmmzu1Q89Z/ozGSjpcfuo4KhvrOv2oPlAYfVQqxmP1Exwb0l6Vf2IW+L2uEX0c
-	 v3pX06zR3ixEn7vBXdMIIAAPbVX7cN1yyfHD4HCvzr7dbtdwEMfQHidUKHeQ6aNRWgtoM
-	 ID4yQgw5ttya1gZiS1jeH04GuBq4+83gZf/vViHAcITwmU0qMItRdM4BDdtAMZ+ccyy7Z
-	 DkzIIUu4SrJDe7c9AHlS/Q7yNLYrIAnk1Ri1fvnRoxF9Nw5AjHrxRcaE4Ti+8KRePCiXk
-	 xJRgxb1n+4naxuixKwnk5IZdLZcSigDCCTec5/DY/N1cYaMmjilz0wAcDmfmIsIgPiA==
+	bh=qPtJnyQF5U43LkDp2ld0KHyYJvpaDaFQGCXvMkhBhRE=;
+	b=IVU7QNRcDVZeoPT+c74Jz+32Jqzqg9O3yZcPJZOdOo+T+3S2hGsDi1QjuBfBr7e4uSYG
+	 iQd2GHyjSXE70ImMuT2TRmzjulX9UMl8Otv6KsWe9g5nmCh8SOZPDjEEjBbwcLd/HClUv
+	 cSHeEuhMbI6vnABthQlw1MxWySf2sAbEnNpWGuM3oacaFhQCP4vYlssIz0oOkHEWaTJ6r
+	 RZ5efsptGwHnUKJNVHAPK7XYrI/8+hHeQVj2uHvbyQLLS2p1JHab4CiKdabtbrybSMCbI
+	 DOn+1jypz52cgD5Vgdpka2C6pzbUTrOKik6cGOJgsxjfEOAWgjSnfGOS6qn5ed01xJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnqkOv63;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1KTXrrV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA81606A333;
-	Mon,  7 Dec 2026 23:19:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnqkOv63
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F4B1F00A06;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71393606A31D;
 	Mon,  7 Dec 2026 23:19:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1KTXrrV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE97E1F00936;
+	Mon,  7 Dec 2026 23:19:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685545;
-	bh=UePeS4IexUoz2JaDhsgkQmLyN8MwCHHRkZkv7BJXink=;
+	s=k20260515; t=1796685544;
+	bh=qPtJnyQF5U43LkDp2ld0KHyYJvpaDaFQGCXvMkhBhRE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CnqkOv63hkOuDYwRkf6MXI3eteOtKDcDQeQ8dJu4gFktMwjKWsn5BOdUob/ScSp+3
-	 Op5RiP/tRwr9OjRRw51jpS0TzBh0c1NM4sbOgCciORYsfW9bNOIrGct1Xhm9hhk2Cp
-	 Tq6Ai0fB3vwsYbjRrIiug/Dx4saWowAkg4bkDpKLY7YELsXpkN3jz7Ls5PazZ/nX8o
-	 xKJOGKlcwUR5Vjq90SJPBXOdKyQErlzJ/0rwybdb+9wqI8HvdgxeFPeeeUAEE6fwsd
-	 Og0sePTmkb8KrD8U/m1QGdZL34CQAOcghTaOFYeLGdZu+ClNcWRM6p9x67HVKr2ErG
-	 nXa7F8jRqKiyA==
+	b=T1KTXrrVPfYiPusSVijg3NXo/Fy3ddNOvvjPSg6Cn7LRyY1tXkTFd0k0wek1Z1QLD
+	 blbyaaNFxhmYAvYR1aNr3NlknFum19CjKOdhxAFfWzuD6Iy4OloEFq0jRy9GGrhUi2
+	 wJD2Vq5XjkZJLHFWdW+kG80cp1t0OROm7OJ671A9jyO/byiXtfoCIKOfB8Z77dASZW
+	 x3FExGxMA7f2bUAxShiowKc5MKaeLHP3CBhq8Z/HrjeUssKVBVw2fjk5HmseN0mKQm
+	 vU+LIeqBXqJ2EebBwjZ3Hr7pvb5FEN1WfMk/3/TSu5nAobEFDT8WlTXJ7d4KPnUsLq
+	 ZYnn1p5Ggj7CQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konradybcio@kernel.org,
-	Joonhoe Kim <26rote@gmail.com>
-Cc: suzuki.poulose@arm.com,
-	mike.leach@arm.com,
-	james.clark@linaro.org,
-	leo.yan@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jinlong.mao@oss.qualcomm.com,
-	tao.zhang@oss.qualcomm.com,
-	jie.gan@oss.qualcomm.com,
-	jingyi.wang@oss.qualcomm.com,
-	abelvesa@kernel.org,
+To: Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Bin Kong <0x200kb@gmail.com>
+Cc: linux-clk@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-Date: Mon,  7 Dec 2026 17:18:41 -0600
-Message-ID: <179668553333.339392.17225658739919980028.b4-ty@b4>
+Subject: Re: [PATCH] clk: qcom: mmcc-msm8960: Fix vfe_src MD and NS register offsets
+Date: Mon,  7 Dec 2026 17:18:40 -0600
+Message-ID: <179668553323.339392.109355461460586852.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204202341.1456-1-26rote@gmail.com>
-References: <20261204202341.1456-1-26rote@gmail.com>
+In-Reply-To: <20261207-lumia-01-mmcc-vfe-v1-1-ba3bb6118e03@gmail.com>
+References: <20261207-lumia-01-mmcc-vfe-v1-1-ba3bb6118e03@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,23 +68,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 05 Dec 2026 05:23:41 +0900, Joonhoe Kim wrote:
-> On the Lenovo Y700 Gen 5 (TB323FU) with recent firmware, reading the
-> CoreSight ID registers of the DCC TPDM at 0x10003000 hangs the bus. The
-> AMBA bus reads them to match a driver, so the boot stops there and the
-> watchdog resets the board. Older firmware on the same device allows the
-> read and returns 0x001f0e04.
+On Mon, 07 Dec 2026 21:07:45 +0800, Bin Kong wrote:
+> vfe_src declares an M/N counter (.mn) but omits .md_reg and sets .ns_reg
+> to 0x0108. On MSM8960 MMCC, VFE_MD is located at offset 0x0108 and VFE_NS
+> at offset 0x010c, so rate updates overwrite VFE_MD with NS fields and
+> leave VFE_NS unprogrammed.
 > 
-> Set status = "fail", as shikra.dtsi does for its DCC TPDM, so no AMBA
-> device is created for it. Boards whose firmware allows the access can
-> set it to "okay".
+> Set .ns_reg to 0x010c and .md_reg to 0x0108.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: kaanapali: Mark the DCC TPDM as failed
-      commit: 6e58db6893b4625ed360e79c9d05c69a40a5561f
+[1/1] clk: qcom: mmcc-msm8960: Fix vfe_src MD and NS register offsets
+      commit: b34aa69181f5a574cfffbe7902544da2001c2b81
 
 Best regards,
 -- 
