@@ -1,85 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657154;
-	b=p+5DB1O43IS7ar4LLBYeZ9Qsz/c/w5qBrKTarT5Z0GdM7zykte5YqtcG2qooNvi9mU0T
-	 B8p7wbOBSTvwwYgiLpi8IWKXX3W7RwY8xIyGVogrReBdozADezgrNchZs3PIPgOKAIeLq
-	 n0+lfPRTU7WtYvACliqJAWGeQzVelxoTGtxXBN+7uLglVQ7s+P3v5rRmLzOOA5fANGDei
-	 CYrjDsqVN2Y+FO0dIlzxMbgwuLxKufsBa8KfYpEb2b1ha1JVLzgGLo63L/cF4VexbZ2kf
-	 p/QLuuKuAAaPDbgMJ8x6Ta30xBCSuiWQad+z/CaKzrDqaXZ3ShZ5jkJpDjM3zPtyhLQ==
+	t=1796657179;
+	b=txjV2kfKw8Wyi9hjrL55yvPZ42lw/xdc7Xk+c6N2zl+zati6q9vQi7F0WCXLFHnzRDlz
+	 MxPCPIChIi2Lg5BiPpFB4sOl80XJEYCdDmpTE57F0h6NLWWrbwbw7OMykgJ9jkD6YcxQY
+	 tUjgRw3NgJfqGTYTVDPN2CiJ0KVDp2MJ+K0b+5lqZ/1adCu/MqgHjdrT41q3gqh40ck6n
+	 1nNyrLLQEZEW1Yb+jOng0XWJ7lx1/jTMexiWVX9Gwai4mCBlCJIryR7AFYUYWQmc4tXkP
+	 2sq97v05sHGtU9n2FUcT8IiH6QvHtKl923C+rVtXa2a37l1XpWFp1hGqoP/EBmtwaTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657154;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
-	 User-Agent:MIME-Version;
-	bh=nS4qaer61p2qjYSb6ahhkM60GxdyxvbQe1FDFcZSuqM=;
-	b=H15oHu+LllOHG9etQG62994r4wZ1SUDfrx/IFFoPaSFdyDoJBhagXp2COpcrZIGocbPV
-	 dGyqpaneVPwVozV9YSM83PvdG88tys5yjrpE7825X5zdW6Xj6BLpb+5WNC1hj8lTdZYN/
-	 JqYWud62hf40VABgqKia/QBEp7EGWloDyGyQdt7No9GUUM/p45DK1vJ1esEhvU7KVrsO9
-	 RUgCm3G1VItYgGwOUbgoM2bW08i0xgecFmS6sAW2vFCd5ZMxcfYjOdAafDE830gr941zJ
-	 GMvJuvkgvn5hKmMrKXfiaLUm7jLmkzPgAbqV12Ljn1j+e8sFVFs0ELZ0CE2dytJlwhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657179;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=iLRFLMxreMAVYyQODDrKOdf492WO/VNv4nZTAyhIW48=;
+	b=VJ9NWFZoO4RlJxmaK9K1OyJDdHIV1JPwLSxC54+1QlmtMMLzuMyARfH1qrvTXVTZq3CP
+	 CLUECJqltK+prv5GYsjNQA7iSSOeEwcF3TyPykF5lWGLwSt2ijzwRjJVY+1gAK6qMg6Zp
+	 iWoaJmhhK/2UcJnSycco1wZR8G9WoQ6kiDTjOZe/TpCpRQJ3P4XotsrcoTxWHL0IwjLse
+	 QNJUDmuzj/RrDUqoCWsoxXw5YKsuW0Tg7qDBaKW7iwaMyOmkTvqTjPkAz0fLR391sjXVW
+	 lEhsfskvPhb1I70dXmXhAOzD9D2UmTi+oxXk49eI2ixxBBJqkiLYdUOsYTJEOKDbXrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LjPgE6Tx;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R8N+nxKm;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ay0ee4oJ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7152C606A68E;
-	Mon,  7 Dec 2026 15:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7152C606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C16C606A681
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 15:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C16C606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LjPgE6Tx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796657148;
-	bh=L+W+P98kBPyHaSIKGCZUcGVftxgIadwH5YT4oUZkcjc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=LjPgE6TxrXTWieFOxzzcqH2Tx7iaqIFCCYJuM/6RTSr0bIyeZ2I9lH7DaMA/GQxLo
-	 yQT3D5nx6wzu3Rvc1i6kWqOZuAYumEvvRe7aESVgViXsERmqGUg2yA/gpun8JRh7oP
-	 iIag2yiNV7LNpNsRDnkVjesXyFTXSGX9ZyOF76Z0fWAOTbt765ewmNxE+aZ6jXqVtq
-	 Un56lMKbf9thu31L6igFECbdtoAtC4shZNLE6hIWuv3plJY3261AqThZmgqeFyDz8C
-	 H6fNlgLxWEZ6yYxtASCjmNXtlPhrdvaVf4BzrMe1W+Q/QDo+5VZfzOWLGeEyIPOYsm
-	 4stv9bSVEDqlw==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 35EF817E05BD;
-	Mon, 07 Dec 2026 16:25:47 +0100 (CET)
-Message-ID: <88648aedc6af867deaf871da0df490fd29954972.camel@collabora.com>
-Subject: Re: [PATCH] media: verisilicon: av1: Refuse frames 57 to 64 pixels
- high
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: aiyengar1990@gmail.com, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner	
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 10:25:45 -0500
-In-Reply-To: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
-References: <20261205-b4-av1-min-height-v1-1-52f646349e56@gmail.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-70BDbbDl7RnBQxMOKRm/"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R8N+nxKm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ay0ee4oJ
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AR7oN840476
+	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 15:26:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	iLRFLMxreMAVYyQODDrKOdf492WO/VNv4nZTAyhIW48=; b=R8N+nxKm3SafXO4K
+	8029WYlxVL+Pae5791LKUqrIVxpXYS4rbI92HLxVsun5yW6F0Oh01N/XJ0E1oH+w
+	Kz5wY1m/3p4+HZtktfM+ShGaWuQdFQgMR3sktksru31ipwnKIaMDRVZ44yCy/Sdi
+	g7Z9AlaXhEbgeiB85P/5Z8jewZ3wqCEPKLqDfbWimxk8EpS26dn2lEM8I1XTHt/O
+	76p4LQpf0G4e/pDjy1ICjfm9YyoIyI/tLTtkIyVW7H+lHDQGTPDvDHoWSIE1ZEu/
+	VzXqQQ0HeyDZYQqo8gGIysDRjQWsSabKg0hB4U61lWM/vAiJmClTa+fpRMJbq8Yy
+	uFlnew==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdqt9j96b-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 15:26:08 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8bb1a7b0e52so2554554b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 07:26:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796657167; x=1797261967; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iLRFLMxreMAVYyQODDrKOdf492WO/VNv4nZTAyhIW48=;
+        b=ay0ee4oJf38qa38FqdkyvVQudoJgocDqKx1KGQJSwke9rposP62BwdIdPKzZGy4O92
+         r5UY35389qcLxffHhdxgmxPlA7D38gw1jRAHzsOSxJIulfFYRP6v4dxdcYIxHbsH3Tfj
+         cqTAsgHkUj1FzjJ4bqLGWR5k2IHAIIpZGNKHWkgGCMuHhD4xXGtB/CoV92zRBS7sFwmA
+         SuLR35pAMfL5ZoNxjyVgFVF6UBPRnCsiiAYfmCV7wTZKymtnbQAkB2ePAeCqYduP+fXN
+         tGbRNy6GMDNl+Os1cdgr0vPUpF5bITaP7/5jmgom4x66hrpDq9thJFFjEJQhOxGv+S8L
+         ybEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657167; x=1797261967;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iLRFLMxreMAVYyQODDrKOdf492WO/VNv4nZTAyhIW48=;
+        b=jdIlewb2UvBVXR6za21iclLtrN3YYRf+22B0AkDh0T6uhDwxaJNMSm1wnFCpFZp6/R
+         QLyZeVbqRXr8yE0/rfaCY3eo1G6Ma3xjKdxatD6IDMAZ076AD7Tr8ZrWCNnWXP0AeaWS
+         vZD3tZeF+Tu3lMpvUkN+qj9wLFUgTyCmwRMsPXPTBhDfFySHtbP+ifDQI6HScnLt7cgP
+         xfCKSROrk+zRKN8ELMTftaHniV8+9jMVvaEjl3ojRxISHgMyORiGpT2/lp0sgZwL/icS
+         QgLw11IVlQoZ2c5Lkq98YUvMIFjFVflPbbceffVDbzyv+p3vhANQLJZ2Et2k+6WFBSxA
+         0lFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwIiZDJtLAHo8cJedIJootEN7hnHsMtPUjwo+qCQhsVRdoIOzM2bvgvzTvcxo4uzDIkRJ3pbaYCx2j1GU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jgc/S4Mzf7j1XsTDMHGIbYWCOnOP35z88Jp3ZM7djMKzf//n6
+	lSr0EgVzWlrZljhAD4PviBBXFar6Hzz4P0xxlkaZkSZC1anscCXlPRR2DvOM4zg+MGMzbieV9CV
+	AZjH5VPEh0T/7QJ1FJF2D4TxP61uWdOgGN6WylJtaFdCp05hx8ev8XFI8fIL5V4JC8Fc=
+X-Gm-Gg: AZFdTZeTMJns00CIPHolRpq8bKSnv2PPAGJP3jXD839wXDsOy+9dEwAcXGfJSul5fuc
+	UC6PzPShfFfs7LK8UE7Wu2rizn3p0XL8yJLnDXJWFONorcXxFsi8MM9jrDJ2kcmzs5tQ9hJIIX2
+	ynJ3Ycdwu34XtITS9WY1e98pq6i/phjf//BugbWZ6KjGgX0n5UidP2qo+PM/ZpUIf0HShAJfjgY
+	N9e78qhAM3WSOa5+KKacSXZlCxYElNE88Yre4kJYzyvvBwAAQ+c08eqt7AEH9Zzk9/1BnQ5+cSX
+	jSZXxMPqRNip2EUFo1Fgtivzs/P/BBuAbjR9uAMST5QwLzTYnYlNGU+UF6P4DbMcICK0JMSAzIe
+	vdn8crEj5r1YDIZrTrSmLsMFJ3sMHAlIXlrjnsLQAuG7hmSPDJHiFbw==
+X-Received: by 2002:a05:6a00:4386:b0:8e0:9410:438d with SMTP id d2e1a72fcca58-8e0941046dcmr4778976b3a.0.1796657166893;
+        Mon, 07 Dec 2026 07:26:06 -0800 (PST)
+X-Received: by 2002:a05:6a00:4386:b0:8e0:9410:438d with SMTP id d2e1a72fcca58-8e0941046dcmr4778937b3a.0.1796657166302;
+        Mon, 07 Dec 2026 07:26:06 -0800 (PST)
+Received: from localhost ([104.234.142.172])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fdd0csm6162432b3a.20.2026.12.07.07.26.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 07:26:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,107 +110,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-
---=-70BDbbDl7RnBQxMOKRm/
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 23:25:51 +0800
+Message-Id: <DNELT146JJU6.3U5AAYZVQK4QM@oss.qualcomm.com>
+Cc: "Shuah Khan" <shuah@kernel.org>, "Paul Walmsley" <pjw@kernel.org>,
+        "Palmer Dabbelt" <palmer@dabbelt.com>,
+        "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+        "Sergey Matyukevich"
+ <geomatsi@gmail.com>,
+        <linux-kselftest@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/3] selftests: riscv: expand vector ptrace coverage
+From: "Ze Huang" <ze.huang@oss.qualcomm.com>
+To: =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+        "Ze
+ Huang" <ze.huang@oss.qualcomm.com>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com> <20261207141706.415962-1-frederic.mahe@cirad.fr>
+In-Reply-To: <20261207141706.415962-1-frederic.mahe@cirad.fr>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfX56WUxBGNs5Iw
+ ffSkh6haMUjl6OX2AijW97bdfJ/btjmHpr5ydflq0weaw7xm+i1yvpRbghpQc+2dv496dbPsIuD
+ 3wLnmBkpJIGu+Ol33UswXUkcjWVXv4nITE5fi8n8SgHh/c4dhiFERvqHGC/ePvKiOAxbcPQY/UW
+ yNfuUczoqV10ykOqaMmccZDvfYK1Y4lEXk/P2Exj/OIZAIMsGwmI4OtRxhOh7GavCFvtV2LRozz
+ fqEXTqpX/KcqtzJXcZTMLWsvaPA/94k48jkvnaVSjAoTr0sbwNif15qPc+0Q7iPeb+nm4j5K1/0
+ DLQqEWiGgFmO3AmUZr2h7slMFqzNpJcm9EkdqedpL469lcTGJf4CAnzmqpDwBVL5gZv5FER9uTj
+ inBDtiySSTqM/TYJO7L65Px4H/jBhBuR07COqjkYEa3zXOotZcJICvrDqBUEVNgvsZhZeGbtDw3
+ XY6HqJNv68K+d871k0A==
+X-Proofpoint-ORIG-GUID: Cjz5-YQbJYkDM3b54k3FrQanmAMGRqir
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MSBTYWx0ZWRfXxTLKgfnt+CfX
+ Gcl3abATuLmim04l+O3E5ZHQfwZzJ5yABZ/FBTdqc3r5CFn4v2taAjrLwkZGs+892EF0tt+y95O
+ VJvZqS+R/xH1gSAhBEsuxDVkyJfsQZg=
+X-Authority-Analysis: v=2.4 cv=eoBKXYpX c=1 sm=1 tr=0 ts=6b16d010 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZcjywweaKgzlhx7i7WRuEQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=youbC0imLoITvE30XYIA:9 a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-GUID: Cjz5-YQbJYkDM3b54k3FrQanmAMGRqir
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0
+ spamscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070051
 
-Hi Arun,
+On Mon Dec 7, 2026 at 10:17 PM CST, Fr=C3=A9d=C3=A9ric Mah=C3=A9 wrote:
+> Hi Ze,
 
-Le samedi 05 d=C3=A9cembre 2026 =C3=A0 22:52 +0000, Arun Iyengar via B4 Rel=
-ay a
-=C3=A9crit=C2=A0:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> The RK3588 AV1 decoder does not finish a frame that is 8 blocks (57 to 64
-> pixels) high: 64 at widths 16 to 256, and 58, 60 and 62 at width 128,
-> with 64 and 128 pixel superblocks. Each frame ends in the decoder timeout
-> (status 0x00040100) after about 0.7 seconds and its buffer is returned
-> with the error flag. Rockchip's MPP computes the height-dependent
-> registers the same way and has no special case for these heights.
+Thanks for testing, Fr=C3=A9d=C3=A9ric.
 
-Just from you commit message you say that MPP works, we fail, and we simply
-hack around our own bug. Unless I read this the wrong way.
+>
+> Tested on a Banana Pi BPI-F3 (SpacemiT K1, VLEN 256), v7.4-rc6:
+> validate_v_ptrace pass 14, skip 6, fail 0.
 
-Nack.
+The six skips are expected. Four cases are specific to XTheadVector,
+and the other two are skipped because VLEN is 256 bits:
 
-Nicolas
+	v_csr_invalid.int_lmul1 requires VLEN <=3D 16 bits, and
+	v_csr_invalid.vl1       requires VLEN <=3D 128 bits.
 
->=20
-> Fail these frames before starting the decoder.
->=20
-> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> Tested on an Orange Pi 5 (RK3588S): AV1 frames 128 wide and 57 to 64 high
-> are refused without starting the decoder (before: 0.7 s timeout per frame
-> at heights 58, 60, 62 and 64); heights 49 to 56 and 65 to 80 decode
-> bit-exact with FFmpeg and GStreamer.
->=20
-> Developed with Claude (Anthropic), which wrote the code and the commit
-> messages. I reviewed every change.
-> ---
->  drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c | 7 ++++=
-+++
->  1 file changed, 7 insertions(+)
->=20
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_de=
-c.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> index f143df99cdb5..171b4088b49e 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> @@ -1375,6 +1375,7 @@ rockchip_vpu981_av1_dec_set_output_buffer(struct ha=
-ntro_ctx *ctx)
-> =20
->  int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
->  {
-> +=09struct hantro_av1_dec_ctrls *ctrls =3D &ctx->av1_dec.ctrls;
->  =09struct hantro_dev *vpu =3D ctx->dev;
->  =09struct vb2_v4l2_buffer *vb2_src;
->  =09int ret;
-> @@ -1385,6 +1386,12 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx =
-*ctx)
->  =09if (ret)
->  =09=09goto prepare_error;
-> =20
-> +=09/* The decoder times out on frames 8 blocks (57 to 64 pixels) high */
-> +=09if (DIV_ROUND_UP(ctrls->frame->frame_height_minus_1 + 1, 8) =3D=3D 8)=
- {
-> +=09=09ret =3D -EINVAL;
-> +=09=09goto prepare_error;
-> +=09}
-> +
->  =09vb2_src =3D hantro_get_src_buf(ctx);
->  =09if (!vb2_src) {
->  =09=09ret =3D -EINVAL;
->=20
-> ---
-> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
-> change-id: 20261205-b4-av1-min-height-286621097c81
->=20
-> Best regards,
-> -- =20
-> Arun Iyengar <aiyengar1990@gmail.com>
->=20
->=20
->=20
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+> Testing done with the help of Claude (AI assistant).
+>
+> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
+>
+> Fr=C3=A9d=C3=A9ric
 
---=-70BDbbDl7RnBQxMOKRm/
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxbP+QAKCRDZQZRRKWBy
-9GZcAQDwec36bSsNAR3YJfFb/Xp5g74qI5aVTTmt67DZKFIO6QD/T4+KtD5AfaKK
-JF7pyO+PMpZ1ST9c+bht8upbRvtGSAQ=
-=pY73
------END PGP SIGNATURE-----
-
---=-70BDbbDl7RnBQxMOKRm/--
+Thanks,
+Ze
