@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636953;
-	b=fjDhdFSQhdMmmyXmpQfX8ZdL+mVRw7g6T05V67t9YSrWJnwbYdn72bC9Mrf3lPVhiCDa
-	 LP3t6cJ5Q/3oFi4BYgU0OdHtAcRH9FbQg39fIBHaFQEyRAWsQAEM45LqK5ayp0324nM/y
-	 eZZ5aXkL5EW2RMUO5W/CBIxlmxclKOKlhp9YJ5CFyy1lSStPIZPJtce6po6k7dcV+QqHy
-	 2fjkSqReoIbisaQii5ufWnO2UQ9rimdMoNa07dlZcC3jApyFK6E+lTel5J0oslXVP9nAW
-	 1tQQFVubUXuliakTUdENZFjK5aOrup+UK1nJqAojm5zO3bbyokVvH7st5Gj3cZbCUzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636953;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rmZCzTudq+2BD2x4tiG/ZpLVpnP1Ao3wUf5D1EuFL6g=;
-	b=j/Fn/0PT4VmXV3lWcZIJEYAqzlagjI3qukVKK4wan7CnaRzE3fN/ceR8ZfU37f5npg7X
-	 UMqjD4kRHNlqUZv29fEeoMdh7sPjnKI7OLVs7Kuw6VI6tX9P//VR7qgSrb26nGpChJMfq
-	 xPng5+HzLy2SIaH4725WOYJBYWsFdYpC+47h8OgegrGdkLqlybcFbfzYXS5b9Mwj+Osxp
-	 qedjpUTXajKMhhYSMl67tVilnhpjeKv2SAQsUaT33ML76rSZjo0uIqYH/qA4evpTQGSN9
-	 he29iFpEspY4AFR0PFQewdsbeBQMCe6WnwDkBsMxwVyZb1YOE7yCNxBCn/jh/wwwIRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=quZfMIcv;
-	arc=none smtp.remote-ip=95.215.58.6
-Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796637030;
+	b=o0i1ggxZdgUVUdFBlIQGEy9b7CpB8ZpJBddw9mLuRaF5VNeI76lyXTR+X7fi+CsoAGYU
+	 BX98SEthv1g2x/jnctXf44nqsMpfrN5xU0wLtdfCkpMxgNoO7qEj+RAy8X8iaHAq8Ttlq
+	 itoq5OFtzaepyQRwOVJTaGIvDjXTirTP5d6LvlxuxAc7+AmLMTsYaaci9QaEViYcdFWQ5
+	 wveSo1xSzpyUh1+AbwY8qM5pqWeg6hoKbJYkVkNEfiMTsGj55nClPcCC/3nW8IqUs2d8r
+	 G5HT2DXLMAtiaXA651vZOJTC70nqMhTZ+ou3DjyqSm1nZapwTDqA2z8l55tM+5ZFcrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637030;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
+	b=wkpVUlfiaMMetOv2mXuvIFsq2KShde54fFKS1iHGAGKxdLYoIwmeDuITMlbePqqGhP2+
+	 mWAO/+R6GhC6iQfbslrRLOnbiATe9ssjliPO1YAEU+KB8sejkapOpGCmU47B1WRvgHDaq
+	 9s+kg5Iiu3wC8D2//JiN3uCaYnwB+PCVKX0N+zt/LMsNrJjbyM1YeVQl4t/r+OJ49vh8Q
+	 vJhpiIwhyAGprHQzo9vFckAB651pLmR0HDLWE+QUjco2pvNjA3FKarJ9+Ef178vL/KthA
+	 pQ/UdfpKq/5aHPi+Trc3AOwQER/qVq2FR8/JhNuRR02cZRze69FxFX+4YUPXvmWnQAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se3di+K3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A37606A31F;
+	Mon,  7 Dec 2026 09:50:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se3di+K3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796637030;
+	b=0umV5HOCfUBQKVCSOXEe0JkQgB4mS9cQG3ZesQt88P7xdDI+K+tXmJyCzTUDPOgdT7WH
+	 CYhBjTvcOVFtwh15VRnFhtCDPBrTDZAiCKGjxMZqZX+sVgKCled6Aer4DvKeI67jhKY4J
+	 pHhWnAhFtSAe5vN1gU670JkIEv70GwTYym03LAweUO73obKWqPEE10NXDCPlee3/0SYcK
+	 tAg6LVZEFGfiNmrVG4XnA9qSYwbWn3mKwlhucJVQ5gJDqobp/O+cYty/UREjah1i0w4VY
+	 U4hnnlyOrrumRB4v5aX/J7+LUvERUCd6w5mAc3KSDLp9TYCgcYgf/cduhGEj5Oo9IZw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796637030;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
+	b=V7XCuUKXsM1+1ayNur3VcF7XuhWAR1NurHvyPCz6jMlUPmZ4anaqJ8h5cqLfv2/UVJut
+	 HiA3STzSkLDRLj8ZEXwnNsuTGK4IVqTRc+MuguQCiqmQ3vFpdle0aAN//ItqeFxkId1xi
+	 UH58a8oDSXvMOZ6G1AZYDarKnhkCsTfZHhcfkHWDsW/hAwHeWlyJJr4Dy0r3ve79g8+Wt
+	 f438vugKnkWHWl8DoZARAIcQLYYaQzY8KaGsloal26nvkHjr6Kw/MKAuGdnfmYlP/xo8Y
+	 +Q0cm0GtUm+9cjzNuPrUKZ0p6sqUOPBVHV1NTPewX0xI75J+DSJJyZBucOMF0BZpkKg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E89D606A680
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 09:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E89D606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=quZfMIcv
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o7AEi6Cd8WuCBJ3CiTDAA9RTbccXEv3RKnavDEprqig=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796636948; v=1; x=1797241748;
- b=quZfMIcv3Hv9dW+AV6uoHWVRF/GDSMw7wI5drvTCMuemUsJd5JGnKquatvWe/M/UAQmJ59KC
- tgQT4uE/ytPMhQsyhA7IVJakH6go3WQMpATrg6QP+6hvNL4Z+2cmPrbZ8wJNtGBA8loXEzttXXz
- zyJYN6R+w31W46fsj7N499j4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id bad14448baef1107;
-	Mon, 07 Dec 2026 09:49:08 +0000
-X-Mizu-Trace-ID: bad14448baef1107
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 7 Dec 2026 17:49:00 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: albin_yang@163.com
-Cc: akpm@linux-foundation.org, chrisl@kernel.org, kasong@tencent.com,
-	nphamcs@gmail.com, baohua@kernel.org, youngjun.park@lge.com,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	albinwyang@tencent.com, stable@vger.kernel.org
-Subject: Re: [PATCH v3] mm/swap: skip devices without SWP_PAGE_DISCARD in
- swap_sync_discard()
-Message-ID: <axaBDLDp1wgbaNW_@fedora>
-References: <20261205031449.319131-1-albin_yang@163.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E7D8F1F00936;
+	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796637030;
+	bh=VUJ/fAr6VNMby11/vpzUa83loyeR1QjtR4arNWqG7FM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Se3di+K3QeV+rT48ncknmFClY+buRXycrn2+qMwVc/opuYyUBKItOZDAaJDsiGO9E
+	 YsNZYYTE4P64BAbd0S2U1jAf3bFqa/ko2+pM/sJU4noVXU8vLF/JrM2/i91A/tzbnJ
+	 9x64B7Jx18S3GeWKZnikslkp4n7nWPCSDFAi4PmCkMSOCP1uSFUM+4jIrOIx4S7Yxb
+	 KLe934QzpOs1E3nlqjvjHJqYqAxk6fh3FQ42gAyXWgR0ZgsazMaZLwfqpFCdw7gdCV
+	 +iGPmvo+xRhy16o8l8c5Mo8fF9vR6y5aMqeQS6XaeIUJLtVD9mfEf1HYGSzcLdq7hE
+	 HH8Nsd2/hoPDQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4317850C11;
+	Mon,  7 Dec 2026 09:50:29 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH RESEND v4 0/2] ir: support IR for Amlogic A9 SoC
+Date: Mon, 07 Dec 2026 09:50:21 +0000
+Message-Id: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,95 +83,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796637027; l=1248;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=lP8dWaYvlkNxblzfl6GBLSnU86I9FtR51w4nRbCwyHs=;
+ b=JO1wcHwj0NlQbzalaEoyjQZd13fHjJNEiXDZcb9pATWbhBl9Rx5pqrUCmohqKyBaCfCnNJLSt
+ ogi7FXiKPiWB6pjt37XfAHwirujCOvIFyiIQgmynqwqJ7DWB1psEayn
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
-On 12/05/26 at 11:14am, albin_yang@163.com wrote:
-> From: Wei Yang <albinwyang@tencent.com>
-> 
-> swap_sync_discard() walks swap_active_head and, for every device, drops
-> and re-takes the global swap_lock and does a get/put_swap_device()
-> round trip.  A device without SWP_PAGE_DISCARD can never make this
-> function return true, because swap_do_scheduled_discard() is only
-> reached under that flag.  For such devices all of that work is pure
-> overhead.
-> 
-> Skip them without dropping swap_lock.  A skipped device cannot affect
-> ret or any global state, so folio_alloc_swap() behaves identically.
-> Holding the lock keeps 'next' on the list (plist_del() takes the same
-> lock), so the plist_node_empty() re-check below is unnecessary here;
-> visited devices still unlock/relock and re-validate as before.
-> The inner check after spin_unlock() is redundant, so drop it as well.
-> 
-> We backported the upstream swap sync-discard changes into our 6.6-based
-> kernel.  LTP/stress-ng swap stress testing then drove swap 100% full
-> and triggered a hung_task panic: the vmcore showed 17 of 256 CPUs
-> spinning on swap_lock here, with 25 active devices and none carrying
-> SWP_PAGE_DISCARD, while the mmap_read_lock holder starved on block
-> tags.
-> 
-> With swap full, each failed folio_alloc_swap() on an order-0,
-> non-swapcache folio walks all N devices, costing 1+N+N+1 global
-> swap_lock operations plus N get/put round trips.  The walk is over
-> swap_active_head, so an empty avail list no longer lets it exit early.
-> The same code is present in current mainline.
-> 
-> Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB
-> swap devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap
-> 100% full), unpatched vs patched:
-> 
->   folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
->   allocations in 30s         916,734   ->  6,216,609  (6.8x)
->   per-page                   30.2 us   ->  4.0 us     (7.6x)
->   spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
-> 
-> The per-allocation cost used to grow linearly with the device count
-> and is now independent of it.
-> 
-> Semantics are unchanged: swap stayed 100% full in both runs, so
-> allocation outcomes were identical, and swap_do_scheduled_discard()
-> had 0 hits.  A separate test with 25 no-flag devices plus one enabled
-> with --discard=pages confirmed that flag-bearing devices still take
-> the original path: swap_do_scheduled_discard() was called once per
-> folio_alloc_swap() call, with no hung tasks or regression.
-> 
-> Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wei Yang <albinwyang@tencent.com>
-> ---
-> Changes in v3:
->   - Drop the now-redundant inner SWP_PAGE_DISCARD check (Youngjun Park)
-> 
-> v2: https://lore.kernel.org/r/20261204024446.3612318-1-albin_yang@163.com
-> v1: https://lore.kernel.org/r/20261128134810.3203203-1-albin_yang@163.com
-> 
->  mm/swapfile.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+Document the Amlogic A9 IR controller compatible string and
+add the IR controller node for the Amlogic A9 SoC.
 
-LGTM,
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v4:
+- Add Neil Armstrong's Reviewed-by tag.
+- Link to v3: https://lore.kernel.org/r/20260903-a9-ir-v3-0-cd471c667c15@amlogic.com
 
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Changes in v3:
+- Align the node of group-remote-input-ao-pins.
+- Link to v2: https://lore.kernel.org/r/20260709-a9-ir-v2-0-42c21d7a6ffc@amlogic.com
 
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 226230dda0aa..89abc9e09b27 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
->  	spin_lock(&swap_lock);
->  start_over:
->  	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> +		if (!(si->flags & SWP_PAGE_DISCARD))
-> +			continue;
->  		spin_unlock(&swap_lock);
->  		if (get_swap_device_info(si)) {
-> -			if (si->flags & SWP_PAGE_DISCARD)
-> -				ret = swap_do_scheduled_discard(si);
-> +			ret = swap_do_scheduled_discard(si);
->  			put_swap_device(si);
->  		}
->  		if (ret)
-> -- 
-> 2.43.7
-> 
+Changes in v2:
+- Rename the IR input pinctrl group and its phandle from remote_pins to remote_input_ao_pins.
+- Link to v1: https://lore.kernel.org/r/20260706-a9-ir-v1-0-4f082ca8aaf1@amlogic.com
+
+---
+Xianwei Zhao (2):
+      dt-bindings: media: meson6-ir: Add Amlogic A9 IR compatible
+      arm64: dts: amlogic: a9: Add IR controller support
+
+ .../devicetree/bindings/media/amlogic,meson6-ir.yaml       |  4 ++++
+ arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts    |  6 ++++++
+ arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi                | 14 ++++++++++++++
+ 3 files changed, 24 insertions(+)
+---
+base-commit: 807a34cf91c1d91f2beb3cacef9eaa98bd56d172
+change-id: 20260706-a9-ir-354fb297e716
+
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
+
