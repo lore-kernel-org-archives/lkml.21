@@ -1,45 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669314;
-	b=3U6tW3IAnYZHyObu3C2ZwynGBIiNjqPqGH0qXvbfBS0ufFNoz3ecnbO/T0FPht3pumHL
-	 BQGPKujBQVfGQSV/AQd7/B823S4RT6NhhWoRvRx9wmrEBK8//+rAJUIGdiEIfz6j8IA6G
-	 GdI1hgp8LMKGzf4tzqgeyYUGnlO5IsbNc8/PX2AQeSQEY9B42Yl9FzWB9qA4sd4O9DWFM
-	 I4rdDnQ4Ylk69ZNkXQq9ppuFCHQz7K1mu8RRChyx8B/kU95ZXvkLw2cmDrociG1sxUDu9
-	 eJHXLkWdeQTJyOJ8Mj+Jm440hnwpGvbddq1Ky0BuePcpoEa2RakZ4eusqQRX8F2BYFA==
+	t=1796669350;
+	b=H6mBBiRZ0BEhV+AQb5lEKW6Gv/uAyV+PRVA650YMAmByyd/5aarIHNyn5uFIC5g5i1zu
+	 OA6wUpTmluQ1L9YjIhCue7mKAbZdJHgoXvLe750pC/xp8qM8M6PEjWru/Ac+sNyBNQI1v
+	 tdQnKSP/pT1r2wA8/HL80AkY0bWT4eZ5EvQXhFP9gDdUbmDq95us9AN5ypt30ZUcAcnWn
+	 67gjs1EkjDvxxcoQNPJzNpODIKcpkhVDUeiEdfKFAHNSdMSea5K3eGsq6H4etf3e43v/t
+	 qwJCB3XIJcTeXe1grv6BSxnRWCVgogw71MQRXcsRHbdIZcit0h9cuxLHuC1gruB9eiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669314;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/JV6Ef+V6sabqWtYNHHR020nvabO8UuoTTBXfdYsOQo=;
-	b=zYUr2KTNJxJB8nXS+YXp7v20KqIn/cqP9jez/4YLgJRtC00hI3w156B2vfyhxjbXWGza
-	 CegPEeFQEWszX8i285NFo4nUW/8YN73tHuPUYBrRi3smlvXYr3SJIwihaMDimyQzx+lGX
-	 G13W41JHkU4g0iE/bIrjbDlQNffFF5aQD2rS9qmRjKeqJx49yFM2DmM4U4xDjSQ2g2UPL
-	 SyreJw7+NvfqEzO28A70HTZ+FyMay+Wi0nAi833TOcTki8nmDRjmz6F7WqOe1a/zYaa9a
-	 RqsFLVOnfW3KB+cB/vngW0WDqPvEPQz7BmyBpBSDb+CC1g//++WmLv/ipZh1pll+OVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669350;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=zBp8QTaTyp59Nco++kvvaYeJFEJUhnHaLts8CwSySM4=;
+	b=HN/mSFcaoKsfw0K1JOOJ3eJHOvyfeOQMTkzqavrDh9ZTK/Z1/s6Ec7XYcG2WHFQmjUsa
+	 Q8VMC8q0eVkp/8r/1tmfoon2JrAVRCwqhBRcUL99OcpERLsMByLt1NTKXNXQN2q5UnJ9G
+	 4tzcH1o4Nboj8hh3PFkUo+Ws3dPl5TDHfiN8OKqUIiQxn/VZ7OZ52OwncHsT9yleeRmYm
+	 Hn37+SCXHvn2AHwNg2sxmqbD57HubrxDPa525rn+V3QTagIRJqikbfdlKc0XYqOHcaEX7
+	 sUBPITHB170V+cumn1wpTwsjN4tOefvS76jI9tukQM1eY0jNFcZ5QArGnaPRs2JblHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iDV6enon;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7b1wBFr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920C5606A31D;
-	Mon,  7 Dec 2026 18:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945B5606A31D;
+	Mon,  7 Dec 2026 18:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=iDV6enon
-Received: from smtpclient.apple (unknown [219.143.180.254])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a213ac;
-	Tue, 8 Dec 2026 02:48:29 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7b1wBFr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4283A1F0093B;
+	Mon,  7 Dec 2026 18:49:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796669350;
+	bh=zBp8QTaTyp59Nco++kvvaYeJFEJUhnHaLts8CwSySM4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q7b1wBFr2MFZKDtXhmi7sT/Dc9nJsTlv3255nouwDvId95g+FHO7wetQFeCuym6Qz
+	 BpPl9rXALr6fjh+SxDADN0IYLA7/qT/vL4EMGzihO38zr7j3FQwCrPeEc+RXpTqmoA
+	 nHCROZpw0mx3s1aSjRQxcIEHSXGvSLW7ujHm24xGolIYMVzYq7gCRrrHtD2tb2I5JG
+	 OX2NL/RNvIfmAbzYfbFuZkQ1A+zecHFABOqyT6Z5a6nuWjnyF7i8+TS+d7SkXgcqUG
+	 vltqKREmUM+3JwgLHchFf+RHflrb/sxneoUnffEjyJskEtM454qq2B/69Pz5uUorBT
+	 sRPHr8o+QwJIQ==
+Date: Mon, 7 Dec 2026 18:49:06 +0000
+From: Mark Brown <broonie@kernel.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the vhost tree
+Message-ID: <60b5b67a-34fc-4c63-91d3-3d005930a95f@sirena.org.uk>
+References: <axLbKbYtJsIw8iis@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,109 +55,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] regulator: rpi-panel-attiny: set regmap before registering 
- regulator
-Message-Id: <B7A4643B-E9A1-492A-90BB-8C731F6CB9B1@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:48:18 +0800
-Cc: linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251d6010803a1kunm7cfbe74d125e11
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0JKVh5OHR1MT0JKQ0xDTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQ0xVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=iDV6enontbSowuCywmKF8iKm0DRGVPe5oS5YoOkY/oWdoqA/FNf7YPDvt7tLrp49ZPv8JcWTKHA7ZQmai4GdMUguLnDAGUfBXs1VqCtSCgZ2G6q/2hhjB+dNF8nQxXyG32OxEFkJ3Ynfcv2KCEKjfhqz3zcrgcGcZQKRCq2dZHo=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=/JV6Ef+V6sabqWtYNHHR020nvabO8UuoTTBXfdYsOQo=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="R9VCr1BRXg3+Q5F9"
+Content-Disposition: inline
+In-Reply-To: <axLbKbYtJsIw8iis@sirena.org.uk>
+X-Cookie: You can't get there from here.
 
-attiny_i2c_probe() registers the regulator before it stores the regmap
-in state->regmap. regulator_register() adds the regulator device with
-device_add(), so from that point until probe() reaches the assignment a
-consumer on another CPU can look the regulator up and enable it. The
-.enable callback takes the regmap from state->regmap:
 
-  attiny_lcd_power_enable()
-    attiny_set_port_state()
-      regmap_write(state->regmap, ...)
+--R9VCr1BRXg3+Q5F9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-state comes zeroed from devm_kzalloc_obj(), so regmap_write()
-dereferences a NULL map:
+On Fri, Dec 04, 2026 at 03:24:25PM +0000, Mark Brown wrote:
+> Commit
+>=20
+>   d849109353abb ("nvdimm: virtio_pmem: reset the device if nvdimm_bus_reg=
+ister() fails")
+>=20
+> is missing a Signed-off-by from its committer
 
-  BUG: KASAN: null-ptr-deref in regmap_write+0x25/0xb0
-  Read of size 4 at addr 0000000000000344 by task insmod/84
-  Call Trace:
-   <TASK>
-   regmap_write+0x25/0xb0
-   attiny_lcd_power_enable+0x58/0x150 [rpi_panel_attiny_regulator]
-   _regulator_do_enable+0x78e/0x8e0
-   _regulator_enable+0x300/0x390
-   regulator_enable+0xa3/0x100
-   attiny_kick_init+0x40/0xff0 [attiny_kick]
-   </TASK>
-  BUG: kernel NULL pointer dereference, address: 0000000000000344
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:regmap_write+0x25/0xb0
+This is still present today.
 
-Store the regmap pointer before the regulator is registered. The regmap
-is complete at that point. The backlight and gpiochip callbacks read the
-same field; they are registered after this point.
+--R9VCr1BRXg3+Q5F9
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Fixes: 8c518eb40391 ("regulator: rpi-panel: Add GPIO control for panel =
-and touch resets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on v7.3 (x86-64 QEMU guest, KASAN and lockdep, COMPILE_TEST=3Dy)
-with the driver bound to a virtual I2C device and a test consumer
-calling regulator_enable() on a second CPU while probe() runs. The
-probe thread was held for 1.5 s after devm_regulator_register() to make
-the race deterministic. Without this change 3/3 runs oops as above; with
-it regulator_enable() returns 0 and probe() completes, 3/3 runs.
-Without the delay, a consumer that polls for the regulator from the
-second CPU hit it in 1 of 3 runs with a functionally identical build
-of the test modules. With no concurrent consumer, probe() and a later
-regulator_enable() behave the same with and without this change (1/1
-run each).
-The unmodified driver taken from master (Linux v7.4-rc6,
-292ac9b693fa) still hits the same signature in 3/3 runs
-(BUG: KASAN: null-ptr-deref in regmap_write+0x25/0xb0), with the same
-test modules (attiny_stub + attiny_kick + kprobe_widen). A reproducer
-is available privately on request.
----
- drivers/regulator/rpi-panel-attiny-regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/regulator/rpi-panel-attiny-regulator.c =
-b/drivers/regulator/rpi-panel-attiny-regulator.c
-index 3e09300e577c..17a519eed354 100644
---- a/drivers/regulator/rpi-panel-attiny-regulator.c
-+++ b/drivers/regulator/rpi-panel-attiny-regulator.c
-@@ -326,6 +326,8 @@ static int attiny_i2c_probe(struct i2c_client *i2c)
- 	msleep(30);
- 	regmap_write(regmap, REG_PWM, 0);
-=20
-+	state->regmap =3D regmap;
-+
- 	config.dev =3D &i2c->dev;
- 	config.regmap =3D regmap;
- 	config.of_node =3D i2c->dev.of_node;
-@@ -341,8 +343,6 @@ static int attiny_i2c_probe(struct i2c_client *i2c)
- 	props.type =3D BACKLIGHT_RAW;
- 	props.max_brightness =3D 0xff;
-=20
--	state->regmap =3D regmap;
--
- 	bl =3D devm_backlight_device_register(&i2c->dev, =
-dev_name(&i2c->dev),
- 					    &i2c->dev, state, =
-&attiny_bl,
- 					    &props);
---=20
-2.43.0
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsW/6IACgkQJNaLcl1U
+h9Azdgf5Aar0dZ7E2NFz3DYDVEPVcMF4lOv0LKeSvtwY/wwEfoWMq+RW/y3OwI/V
+bTkRhrIVcLeLiOd/GPT3TAwnweMJgeNOpaUN8DM+jHUf0yAGY08glY9ayOMBlVse
+XJcwLgZyCFk4H9fGb+aNMWKcIfLtv9YIgqGljR/PRYI1y/2a692CEcNbQwWKL1LU
+bJ8MZpKBKxG2F67kjEzniBYHjV3VsgsvUSQAy5tjvBSVPfS5J3CVen8Mm3vWTAL/
+Lz36evSgOS5uj8F56JfaeuFptmEGY2EgPVwxzYj0iq0jZwLwpjLuo/49s83wrI/h
+2Y5A+6RRDhmRQLYUTgQWuRwi8B8+rQ==
+=1lvW
+-----END PGP SIGNATURE-----
 
+--R9VCr1BRXg3+Q5F9--
