@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659887;
-	b=ALp/dUOWwnPgqzneWHkBgc6Otz162jQr0SLp0rn4nYvNaVOGhl0J1FHftdWHW4TEyjKd
-	 pU2v5cmi8Hd9BLe9KmM0mblS2TBFUSHbZ8QuDLzzQZ6XrXoJguvW91pvQM2nWWZinWHjD
-	 DAQ/ctpV2ZjAt3NmjBO9KQGbn9MurskYOWL0z8uL7dkBOI1VMzQKR5xNoQynqDKpl16xu
-	 XO4QbopLdj9SziqcOOVzY8tJ2fdYm3et/GZ/3AHxqw1SjppsO95RyIYGusKA5v39VxSha
-	 NHElmYM4wT3zfJsyVJ+d86rLKNXX++VHI5dABxGYSxsS40Z2MO/MNqzYdUnxlbyeR7A==
+	t=1796659888;
+	b=pkXJPH6yiHpD1kRbKYZZlk4Tx8/7bsKbLy9jhdCF8WjgpLo2brxinmGr6fyU7jtPFUDQ
+	 ooTdE1a3OnRjNjiZBsZstUu7MlqJDZ8f30oQuxH2/+KMyQqVqtZ6vtQ2krvHpifSSbtR+
+	 pGgIf0MJHgjJ/ny6iI85Cl5SfA3tgAQNPuXdbMLSqY9ovHsFQXJRmbESB4/ms7oe4H/ho
+	 YOx4i7sbbKtM8+3VjGZjA9ehCbgkByfEXRFlFpZ+UD8C8GCDMMafqtkPtoo9Oe1JA0u7A
+	 kops1LD2SUp33GGt854SEUf+TyT2pNvxM7B5LKq06Ty9CEH+J0wBvefNB6xNwOSSarg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659888;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=6JR4wFI7aCb046jz6JZ339RUTnxxcqoOOV/apWAAFm8=;
-	b=pI8WgoVYtZEVBvpR+qAXfP61LQVA6ijhtALerevvWJlIysfSsJKopYTcEv9X3X4ZmIW9
-	 DmaXcHWO1H3GrNRlZzdAookPt5GlqCaBnuE1S5jcbXWhrUNAl0JRKxggHf9I1W+TK1UGX
-	 wwzhkPXbTQe/vXa6/u2dhV+eRvujU/E9XAvGX+khq9EU1IDER7KX68920UFNC6xaYHZuD
-	 jhaf1O0+Y6VieT0uzr8hOv//QKRweNrgz4QDNJUzLUEnmRUsikPNk26gkRbP88WXJz24I
-	 xLEa2BeWmIqN2et8srdkTo3grl441mvUhcqO8V7dbpJByMT3phsQ6H5ByoJxWDieCrg==
+	bh=WGFcqCTzNcuZ+WDkIUHy3Ynvl1ZmI9zYi8FwkP46MMs=;
+	b=cZVpKu4Xi52pkSzGyJmeeVLGN7mx7KEmAEIl8rvCVRHBCcMYJm07dPYk4KaCqocWyAr9
+	 J9UDC8LY/F3/1zFfoTGCfRxIEzQgMshwSfYYUmgRMiNwQCVFacDRZpCoOKHNR/quD8n3p
+	 4a8o1+Tlvf+I+Jzuae0wIM0QAM/5reuUOSTVOzK36tfe60xwM7beu9PGF9o3EtBzNROek
+	 VClA6kF9aDTLgXRMG2mKWW+8557adGGeGBgjQhUkqBYkMJh0nT16NuywNfPgDLMyoaCyj
+	 gLEe9SQ6TrGXruY9Q9P6LsCbOKAiLeH3yZkVpe6YjzcMxABWqlXDZ5AT+Ic1xExFvPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UrWUszOd;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zKav7+Kw;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=hf2QZoir;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qMEjTcF2;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF0460A262A;
-	Mon,  7 Dec 2026 16:11:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF0460A262A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FC160A380F;
+	Mon,  7 Dec 2026 16:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FC160A380F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UrWUszOd;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zKav7+Kw
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=hf2QZoir;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qMEjTcF2
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796659885;
+	s=2020; t=1796659886;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6JR4wFI7aCb046jz6JZ339RUTnxxcqoOOV/apWAAFm8=;
-	b=UrWUszOdFHfFdx/76Nc1m0QMZmsKxM6ZQKsgKNUyNu+Y4IpYxl9so91sLmmh9b3LSI3D9r
-	75F1jVWu/AUUA4vMTl8Xtio/h5gWJ/l1caV+Liz/tz0h6FfOf6OHLF6hoKuSBf14tJsuCG
-	NftgO4NJsBkq+4PMMP+HzTydICY+Ypc1Pk9Z5oil1gwYZX/FahcToPB7GBuDMdVzXvQsYd
-	DanAsHJYgH1LWXSZVd8BsaMLLCFQb7Dj6vxwD3nttNF64FZQUqn/OuuvkpXFHqVR40aH/g
-	A6cxhekYWO/4jk6S8yFm0cjLPVWLtOK1jJSchWQyGFT2laT4FGTFDgtgebbxfg==
+	bh=WGFcqCTzNcuZ+WDkIUHy3Ynvl1ZmI9zYi8FwkP46MMs=;
+	b=hf2QZoirNA4ZOcl/2ZnmDGNHdsMLZK504zdPH5hsJcSFcbQhgVPAsHO2rbx3W34pNIWnug
+	tW7poY33o+fohJk1zwKUsCUyz/EWRBM+qJnWxMyhI0X2sq2bxyH1MQ/huIguAWp9XtDDst
+	T7WGcUwAIStXgY2Ic/IoqjefihU/x1gX/cMkMTiuMgYfTLsJvhiFCdCNFE9EaYootWaGJw
+	2K77qYIOXsDbn8M6lcx/sv4/UvMgcCnQLa5Nxhh4uOM0fPXZizP62gS9arlV4kesx9byLd
+	jbVimxCnDaLuzFjE68uuldWxaN8AWqkigLgo7KFe6+H8PJDPSxf9Lzd2p0gopw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796659885;
+	s=2020e; t=1796659886;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6JR4wFI7aCb046jz6JZ339RUTnxxcqoOOV/apWAAFm8=;
-	b=zKav7+KwB8B15qwksSYcLI1whNrN5DCgocQDJXRxAvqHk5Uo/EETM8bneLJ5PUZW/SbNqM
-	eSBB/F9LG8hRz7DQ==
-Date: Mon, 07 Dec 2026 17:10:08 +0100
-Subject: [PATCH 07/40] hrtimer: Switch hrtimer_clock_base::offset to a
- pointer
+	bh=WGFcqCTzNcuZ+WDkIUHy3Ynvl1ZmI9zYi8FwkP46MMs=;
+	b=qMEjTcF2FjSFV2xoiilHC8UFT/8ps+tJTVrQE4qCZ/zcuI8iXgGTX1YfQ74+6obi1rijqQ
+	gyEb8cgToUahvIBA==
+Date: Mon, 07 Dec 2026 17:10:10 +0100
+Subject: [PATCH 09/40] hrtimer: Move the clock base offset storage to
+ hrtimer_cpu_base
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,7 +71,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-auxclock-nanosleep-v1-7-0cd360894879@linutronix.de>
+Message-Id: <20261207-auxclock-nanosleep-v1-9-0cd360894879@linutronix.de>
 References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
@@ -84,140 +84,142 @@ Cc: Jan Kiszka <jan.kiszka@siemens.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
  linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=5432;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796659878; l=4864;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=SUPvovx6Jc/vteTX0+ZQP3j8bwkQgSVSEUBfaFDwREc=;
- b=kiZ4J/4BNeAajFXPUvQyvcB0RJMgS9dlRjB5gDLa7At03ymdqhNmaq6ABFl6BrdPG92kF7UXT
- hpOLryv8w9TARMOFZIdwIWlxhZ//GyA3oKU9nD9vBQLIDTPyx6jbOLu
+ bh=ux4RZ9rktiARBA00br/jYbwDYy+Xg4Ma1m/t5MWMJjc=;
+ b=Z7b1WBcsowsgInPGzCnJHZ+9IXHAAmd6Zfibk7BH9aMSUa8lyvcKMA1xKV3cvRtJ/iDBXACDA
+ Ok1SI7fHAraDkmt5dAiVZN9SynKV5LFZ1AX+oKNbSz3l6gtJrMT5X+T
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The storage of the clock offset is going to be moved from
-hrtimer_clock_base into hrtimer_cpu_base. This will make the
-offset synchronization between the timekeeping core and the hrtimer
-subsystem easier. Especially as more complex conversion parameters will
-be needed for auxiliary clock hrtimers.
+Doing so will simplify the synchronization of the offsets with the
+timekeeper core, as both subsystems are now using
+'struct tk_clock_offsets'.
 
-To prepare for that make hrtimer_clock_base::offset a pointer and
-adapt all users.
+Use if-else over a switch block in hrtimer_clock_base_offset(),
+as that will reduce churn when support for auxiliary clocks is going
+to be added.
 
-For now the actual storage stays in hrtimer_clock_base in a new field.
+Add an always 0 dummy offset for CLOCK_MONOTONIC to the cpu base.
+There is no point in storing it in tk_offsets and copying it around.
 
 Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
 ---
- include/linux/hrtimer_bases.h  |  6 ++++--
- kernel/time/hrtimer.c          | 17 +++++++++--------
- kernel/time/timer_list.c       |  4 ++--
- scripts/gdb/linux/timerlist.py |  2 +-
- 4 files changed, 16 insertions(+), 13 deletions(-)
+ include/linux/hrtimer_bases.h |  7 +++++--
+ kernel/time/hrtimer.c         | 40 +++++++++++++++++++++-------------------
+ 2 files changed, 26 insertions(+), 21 deletions(-)
 
 diff --git a/include/linux/hrtimer_bases.h b/include/linux/hrtimer_bases.h
-index d4c83ec5c0f8..72a447ae78cb 100644
+index 72a447ae78cb..1c8db68ebd7e 100644
 --- a/include/linux/hrtimer_bases.h
 +++ b/include/linux/hrtimer_bases.h
-@@ -23,7 +23,8 @@
-  * @expires_next:	Absolute time of the next event in this clock base
+@@ -4,6 +4,7 @@
+ 
+ #include <linux/hrtimer.h>
+ #include <linux/ktime.h>
++#include <linux/timekeeping_types.h>
+ #include <linux/timerqueue.h>
+ #include <linux/seqlock.h>
+ 
+@@ -24,7 +25,6 @@
   * @running:		pointer to the currently running hrtimer
   * @active:		red black tree root node for the active timers
-- * @offset:		offset of this clock to the monotonic base
-+ * @offset:		Pointer to the offset of this clock to the monotonic base.
-+ * @_offset:		offset of this clock to the monotonic base.
+  * @offset:		Pointer to the offset of this clock to the monotonic base.
+- * @_offset:		offset of this clock to the monotonic base.
   */
  struct hrtimer_clock_base {
  	struct hrtimer_cpu_base		*cpu_base;
-@@ -33,7 +34,8 @@ struct hrtimer_clock_base {
- 	ktime_t				expires_next;
+@@ -35,7 +35,6 @@ struct hrtimer_clock_base {
  	struct hrtimer			*running;
  	struct timerqueue_linked_head	active;
--	ktime_t				offset;
-+	const ktime_t			*offset;
-+	ktime_t				_offset;
+ 	const ktime_t			*offset;
+-	ktime_t				_offset;
  } __hrtimer_clock_base_align;
  
  enum hrtimer_base_type {
+@@ -76,6 +75,8 @@ enum hrtimer_base_type {
+  * @softirq_expires_next:	Time to check, if soft queues needs also to be expired
+  * @softirq_next_timer:		Pointer to the first expiring softirq based timer
+  * @deferred_expires_next:	Cached expires next value for deferred rearm
++ * @offs_none:			Always zero for CLOCK_MONOTONIC hrtimer_clock_base::offset.
++ * @tk_offsets:			Timekeeping clock offsets to CLOCK_MONOTONIC
+  * @clock_base:			Array of clock bases for this cpu
+  *
+  * Note: next_timer is just an optimization for __remove_hrtimer().
+@@ -108,6 +109,8 @@ struct hrtimer_cpu_base {
+ 	ktime_t				softirq_expires_next;
+ 	struct hrtimer			*softirq_next_timer;
+ 	ktime_t				deferred_expires_next;
++	const ktime_t			offs_none;
++	struct tk_clock_offsets		tk_offsets;
+ 	struct hrtimer_clock_base	clock_base[HRTIMER_MAX_CLOCK_BASES];
+ 	call_single_data_t		csd;
+ } ____cacheline_aligned;
 diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
-index 51e34ab35fb7..2e8623265a1b 100644
+index d1a7e3cfeb99..a0777155587e 100644
 --- a/kernel/time/hrtimer.c
 +++ b/kernel/time/hrtimer.c
-@@ -130,7 +130,7 @@ static inline bool hrtimer_base_is_online(struct hrtimer_cpu_base *base)
- 
- static ktime_t hrtimer_expires_to_monotonic(const struct hrtimer_clock_base *base, ktime_t t)
- {
--	return ktime_sub(t, base->offset);
-+	return ktime_sub(t, *base->offset);
- }
- 
- #ifdef CONFIG_HIGH_RES_TIMERS
-@@ -684,16 +684,16 @@ static inline ktime_t hrtimer_update_base(struct hrtimer_cpu_base *base)
+@@ -684,24 +684,7 @@ static inline ktime_t hrtimer_update_base(struct hrtimer_cpu_base *base)
  {
  	lockdep_assert_held(&base->lock);
  
--	ktime_t *offs_real = &base->clock_base[HRTIMER_BASE_REALTIME].offset;
--	ktime_t *offs_boot = &base->clock_base[HRTIMER_BASE_BOOTTIME].offset;
--	ktime_t *offs_tai = &base->clock_base[HRTIMER_BASE_TAI].offset;
-+	ktime_t *offs_real = &base->clock_base[HRTIMER_BASE_REALTIME]._offset;
-+	ktime_t *offs_boot = &base->clock_base[HRTIMER_BASE_BOOTTIME]._offset;
-+	ktime_t *offs_tai = &base->clock_base[HRTIMER_BASE_TAI]._offset;
- 
- 	ktime_t now = ktime_get_update_offsets_now(&base->clock_was_set_seq, offs_real,
- 						   offs_boot, offs_tai);
- 
--	base->clock_base[HRTIMER_BASE_REALTIME_SOFT].offset = *offs_real;
--	base->clock_base[HRTIMER_BASE_BOOTTIME_SOFT].offset = *offs_boot;
--	base->clock_base[HRTIMER_BASE_TAI_SOFT].offset = *offs_tai;
-+	base->clock_base[HRTIMER_BASE_REALTIME_SOFT]._offset = *offs_real;
-+	base->clock_base[HRTIMER_BASE_BOOTTIME_SOFT]._offset = *offs_boot;
-+	base->clock_base[HRTIMER_BASE_TAI_SOFT]._offset = *offs_tai;
- 
- 	return now;
+-	struct tk_clock_offsets offsets = {
+-		.offs_real = base->clock_base[HRTIMER_BASE_REALTIME]._offset,
+-		.offs_boot = base->clock_base[HRTIMER_BASE_BOOTTIME]._offset,
+-		.offs_tai = base->clock_base[HRTIMER_BASE_TAI]._offset,
+-	};
+-
+-	ktime_t now = ktime_get_update_offsets_now(&base->clock_was_set_seq, &offsets);
+-
+-	base->clock_base[HRTIMER_BASE_REALTIME]._offset = offsets.offs_real;
+-	base->clock_base[HRTIMER_BASE_REALTIME_SOFT]._offset = offsets.offs_real;
+-
+-	base->clock_base[HRTIMER_BASE_BOOTTIME]._offset = offsets.offs_boot;
+-	base->clock_base[HRTIMER_BASE_BOOTTIME_SOFT]._offset = offsets.offs_boot;
+-
+-	base->clock_base[HRTIMER_BASE_TAI]._offset = offsets.offs_tai;
+-	base->clock_base[HRTIMER_BASE_TAI_SOFT]._offset = offsets.offs_tai;
+-
+-	return now;
++	return ktime_get_update_offsets_now(&base->clock_was_set_seq, &base->tk_offsets);
  }
-@@ -2120,7 +2120,7 @@ static void __hrtimer_run_queues(struct hrtimer_cpu_base *cpu_base, ktime_t now,
- 	struct hrtimer_clock_base *base;
  
- 	for_each_active_base(base, cpu_base, active) {
--		ktime_t basenow = ktime_add(now, base->offset);
-+		ktime_t basenow = ktime_add(now, *base->offset);
- 		struct hrtimer *timer;
+ /*
+@@ -2560,6 +2543,25 @@ SYSCALL_DEFINE2(nanosleep_time32, struct old_timespec32 __user *, rqtp,
+ }
+ #endif
  
- 		while ((timer = clock_base_next_timer(base))) {
-@@ -2565,6 +2565,7 @@ int hrtimers_prepare_cpu(unsigned int cpu)
++static void hrtimer_clock_base_setup_offset(const struct hrtimer_cpu_base *cpu_base,
++					    struct hrtimer_clock_base *base)
++{
++	if (base->clockid == CLOCK_MONOTONIC)
++		base->offset = &cpu_base->offs_none;
++
++	else if (base->clockid == CLOCK_REALTIME)
++		base->offset = &cpu_base->tk_offsets.offs_real;
++
++	else if (base->clockid == CLOCK_BOOTTIME)
++		base->offset = &cpu_base->tk_offsets.offs_boot;
++
++	else if (base->clockid == CLOCK_TAI)
++		base->offset = &cpu_base->tk_offsets.offs_tai;
++
++	else
++		WARN_ON(1);
++}
++
+ /*
+  * Functions related to boot-time initialization:
+  */
+@@ -2571,7 +2573,7 @@ int hrtimers_prepare_cpu(unsigned int cpu)
  		struct hrtimer_clock_base *clock_b = &cpu_base->clock_base[i];
  
  		clock_b->cpu_base = cpu_base;
-+		clock_b->offset = &clock_b->_offset;
+-		clock_b->offset = &clock_b->_offset;
++		hrtimer_clock_base_setup_offset(cpu_base, clock_b);
  		seqcount_raw_spinlock_init(&clock_b->seq, &cpu_base->lock);
  		timerqueue_linked_init_head(&clock_b->active);
  	}
-diff --git a/kernel/time/timer_list.c b/kernel/time/timer_list.c
-index 84275b6cd2c9..ecea9cd6fcf2 100644
---- a/kernel/time/timer_list.c
-+++ b/kernel/time/timer_list.c
-@@ -104,10 +104,10 @@ print_base(struct seq_file *m, struct hrtimer_clock_base *base, ktime_t now)
- 	SEQ_printf(m, "  .resolution: %u nsecs\n", hrtimer_resolution);
- #ifdef CONFIG_HIGH_RES_TIMERS
- 	SEQ_printf(m, "  .offset:     %lld nsecs\n",
--		   (long long) base->offset);
-+		   (long long) *base->offset);
- #endif
- 	SEQ_printf(m,   "active timers:\n");
--	print_active_timers(m, base, ktime_add(now, base->offset));
-+	print_active_timers(m, base, ktime_add(now, *base->offset));
- }
- 
- static void print_cpu(struct seq_file *m, int cpu, ktime_t now)
-diff --git a/scripts/gdb/linux/timerlist.py b/scripts/gdb/linux/timerlist.py
-index 744b032e4d38..36c947bde9c1 100644
---- a/scripts/gdb/linux/timerlist.py
-+++ b/scripts/gdb/linux/timerlist.py
-@@ -57,7 +57,7 @@ def print_base(base):
- 
-     text += " .resolution: {} nsecs\n".format(constants.LX_hrtimer_resolution)
-     if constants.LX_CONFIG_HIGH_RES_TIMERS:
--        text += "  .offset:     {} nsecs\n".format(base['offset'])
-+        text += "  .offset:     {} nsecs\n".format(base['offset'].dereference())
-     text += "active timers:\n"
-     text += "".join([x for x in print_active_timers(base)])
-     return text
 
 -- 
 2.56.1
