@@ -1,145 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670341;
-	b=LLW9RBSH8xxF8MZxBObrB9nqmN8h7IH3O/6QIlLJsJje/ZBbCZSzTyldBo7P3eyX50+W
-	 cnawptM1EX1cGVYfn9guIWAsEAgMT8hGVvsfEKruaN6FKWNLbJpPP+SNjXuUqF7wVcLIP
-	 wLBU4JTLWNFvPSgYUI/SGiKMro7n+MRY9F6PS/42dqxdrG0fm3F5zPwnPfkWFGjGwjch+
-	 Yyg+okpeTkgkQ9Xnbm/9MUANDHa7YPqNTmY0CaAKdSivUOAgnzPGkGdwDAANDP4CixGDc
-	 NaeH+nIFyHxMvSvMvpA6c+kjXqb3yJhCcJlHUE4fFH0mR/hNVDszB/tGzDerzQ7FwXA==
+	t=1796670352;
+	b=q2DV58jaiBC7BN1JY+Ub5QU/cfNA+GdCiLphYqNvAn2khZHh9qgbl61ssJquiXKtzHJg
+	 cRwS/maIn+AI5ztM/maB6juDt6PZQTQLBLbkAWUM9ZmaNQYV/9OxtZFGcxPtVV31e2Dv4
+	 kMYnWSL+ctXtx0d5gmigJ/J0Gyhy1Lnv7StdYGLD9RRXbogQqpFR3jrUy+InVU8wX5sUo
+	 QMmTa79gGYMle9y4evZHTbwQ6kK9HL0V7B+2W/nP60ACMrU9e0mUdhpeZeD03IFhoMyQA
+	 axMaFMSKJKce1sGdjLhiAck/kPh0flquq/5VBDYQauy+qYTFzGQXO1PrJsVGQK51LYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670341;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=;
-	b=R+3+E63V1TR8CxL2OZ2YW78zc2cfeahv16lCQyuhGEkWDr7PW5RoYuM0Wo1ro/IAcnCc
-	 7PaaBorGHxvjQ2AUK7zKygXX8f1hazMg9px2x8LGrg5pkXFAUixCdwKlPCGCOu1zl0PAw
-	 vAdHDuW2Mh40aqEryYVgfo67tTKo5cr292pM5qbtVuY5vOO85DCfg8CKRz4ocWZkoDEX1
-	 uU7RS7DpHyUYeDOnjrBnySWt5MpD1eeOee6RHSjsMGaVgvzuHnkrojQMonwtDcZC9fLt/
-	 WvVomJh1CuNRErDWl0N2u8XCFEtKvypq12SNXyC2nRByKtdEJgIpzYMjbwgICHgm2sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=yRbRzyD7GvuHoyIgpYUhbPWne3meGpteOEtRQ/pz6cQ=;
+	b=q2UvpXfsEbkCgFbCXy6XIMnooQ/BKmaRySW1GtwhDcAH6rrSrM+Fhng49+dGyMvzz/hx
+	 84xzQkKDyrD1VlNw2wV2uxtkS/WMpYzFGTvY79rR0LNxBiECUnG16xcG6ahERlwYRltP9
+	 PgiT9M+IZ564/oTJUMAglbhERaQCsOroomfQnqeM8z91mlP19xZEhIMVwSXo8oT53akt9
+	 q81zPyVLvpEICUXEe3/dw3GDJjYMcC9Jn7uZGExzKES1SBndNDeObkDu9yFYi2pm7WNYL
+	 bkRphEHcSnmmoILX+wjX7A9t6o4qrwOZwdIsMxECVJksBsSOuEXojKXPL+9ab0FJf0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hWkUCphE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhYZYXHA;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rvyvYzju;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAA5606A338
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAA5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93257606A330
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93257606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hWkUCphE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhYZYXHA
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7J0dD0008044
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 19:05:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=; b=hWkUCphEcvmcvJ5D
-	2BX4wh1Okv7fy6Hl7QV0+O1WLgOf/tUU2SlWqwP3PdmCGeHapUwS2NbgD+nfQZcl
-	VlpwzydrlMbaJ3X79yWznF/M1c2uEt11ueShBuI10O5RzmzQmJl3g1F8KT1xqff1
-	Xg1llCiYKm6mnN1UJ1QFT1eOqJurUVWElSEqI1JayGRsivBG1NxqrBUqQp/mIGRX
-	gapA5ThHT0jGppQgcuojpnv0/j/lSreYhVn26q3FhdjxCC5iNuRhLCxbczOPMYLL
-	J1KvlSZqknMWCcCGDHxZjkYiC+cBT2Ll5oXz5wv3PknAITakoE/zKJ3x6e7qP5GE
-	X7En3w==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduayj7fx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:05:39 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2edd25534afso34815415ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:05:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rvyvYzju
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so3126220f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 11:05:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796670337; x=1797275137; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=;
-        b=XhYZYXHAWOgbYJPyDU8habGTExOwAD82hF9a7e0H7n67kjaG1zsddci07wE987CC28
-         YNBr4AgLZN+ZUX5Jf5glU6JMvV+dwnEVRJjoQdQhHOn5+Sia4FY1ZCRgbeOCTx9FMrkt
-         zEbb7mjIno3NGIbbKtRy79culkRM0ggOmm+V9Hz3G5Xr3mOuB+NXMLuDpnrGZgzXR4O2
-         pGsXlxQF+8j9Ebj8VM7ghnQQ+sgG+nfhrFCtCD/3+AyHk01e+T8fHtSvKp6xZ1n1qsLt
-         iAzYGWlCcnJhjpCaC6XFxfLu5e9D0GwcZ8xG2LUG/YVZDwujf62r4bQDnTCkhYRG9hF/
-         q3hw==
+        d=linaro.org; s=google; t=1796670350; x=1797275150; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yRbRzyD7GvuHoyIgpYUhbPWne3meGpteOEtRQ/pz6cQ=;
+        b=rvyvYzjum4l6wFPrz+Zbr9wPThzvp1bCdNJnL5Ljmi0j/fJlG3bhDGbCNs6/RJcfss
+         gXl1HTYOYyQu+RI+eBKKBVejMF7XWaOiua233lQqlswK400s68n3SUygECr6j4Z1sAg4
+         oU4cvDEgFVKs6RK8TPinFxcVwVrkNZZiIrqOXm95W57tMM/7xRH4BgBk8k4gTMbPeiSe
+         wCT09Y8J2sOintKl6zjazsrF9T3Cg0TB8Kv437Tue+8zQyeSs4mFD2XrR0iTD9pVIPJJ
+         XxY0fBp9Q2KO88PboEqD3XTSDCMcX+0SptGmK53qN6j+KXboM23T6OSOLNZYpSm78vGy
+         Eq/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670337; x=1797275137;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796670350; x=1797275150;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=512ql76QCsrx6xksdKUx8GvNw6pT9Tt8umHlqPorR/g=;
-        b=aXoBpLgKvOkOSNVakFPD5mQ27MttwprFXXSrtJKrwjdBKIcfEHrL5U4tm8/BrCyjty
-         k2NZ/PLinqyCM4ZqdLrXa/awkHWRWOlrzdS9eNQ48CdQrkouScy9blPBdYemx4W3DyD1
-         krq9IQreRN9Pr21cHY3Tsl8j4hAXoleMhjT4D0itnm4OD+NMc+dQuGPSnctaPmUWLQZR
-         yXPkfFa4CmD11BYjfohxz5YQdEtqOt4IQUsbg2LNMqBrYnjLJ32TJ8RJD93ySCCjsksb
-         cz8RyfplzxMU91i/9UtWocXMeeuDHYB3Cf34AfgS2cD2/Ec+2ZSdUfzRBA35AfbiGsbe
-         zwwA==
-X-Forwarded-Encrypted: i=1; AL+hErFfN/ku+qg3coxxMm52KetViD9HvbZI9U4bTzpiSHZvJ7VC6lCqEeAeWC6smSaW1sF6CGZDlepGJH8vZSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF29YP+iT/J70WhhIC0Kx9dYcsTIiaisgbWtzGaP4admPlevZbw
-	i1sysq+l7wemx0nuabTz599poTZYqG2pCXyUDrqljNX4naLOjg3IqHHheUrzM1mtHqU7QGONw4N
-	7M+KQVMcuXStH4p1yW9mUqEMmsM+JqX3sL0cjOXR0Z8zI5O15BESuqHfq9wVE6a4puzY=
-X-Gm-Gg: AZFdTZc4CzANI/WWWRsq9ILeSnIR0sI7FNQ3MEcpyPriuUpUNbU6DuOjR1hOOiRFqXY
-	Eww1j9nOCYR8DFG0WkCW9vUeZmFUzwjgtNZBkXqcOSJcSiqCOgXzeXoe3ybaf+Y+IuFRteZDw7d
-	IjgPQzeSs7lh2jNWxPWzPGvJ5gZZXr1qj08s4SZl6bg/SLQKBxjUAa3Rge/77B0PKkLabpe8mU6
-	0FGEvBtMJ2sQbxEnhjKKUISbASGT2qmgwp39OO4pUjHumak5OZgh6IE/6omg/QW04EIdPjdlgy/
-	FBGILW6kfK6NXddx9FMVnGyhKHkeYf8L8eYuXZLmVYabJgCaqoGow1koaYYfPN3sT5QubwSQrzE
-	hVjM0TI5/zF/Yw1SppfneL9p/sMDZpQnSBi3Fy9rQAAaXBxD43/Zs/JXPMfcm9Q4iy/YSr+wN
-X-Received: by 2002:a17:902:f54e:b0:2df:90d4:7847 with SMTP id d9443c01a7336-2f1ba195feemr106311745ad.35.1796670337390;
-        Mon, 07 Dec 2026 11:05:37 -0800 (PST)
-X-Received: by 2002:a17:902:f54e:b0:2df:90d4:7847 with SMTP id d9443c01a7336-2f1ba195feemr106311415ad.35.1796670336960;
-        Mon, 07 Dec 2026 11:05:36 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3d10f2770sm16837865ad.59.2026.12.07.11.05.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:05:36 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:05:17 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org
-Cc: kvmarm@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
-        James Morse <james.morse@arm.com>,
-        Oliver
- Upton <oliver.upton@linux.dev>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey
- Gouly <joey.gouly@arm.com>,
-        Alexandru Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni
- <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun
- <alpergun@google.com>,
-        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-        Emi
- Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju
- <enju.kohei@fujitsu.com>,
-        Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to
- the lower IPA half
-Message-ID: <20261207110517.00001ceb@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-8-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-8-steven.price@arm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        bh=yRbRzyD7GvuHoyIgpYUhbPWne3meGpteOEtRQ/pz6cQ=;
+        b=TwfYEOkU3zOm+xiglu4cRipJPZ+J7j1/SN0ycnDrB2MERbgdvEJEzdbayDla28Qy7w
+         4Z0DDao+qR/mbTKulT8B255fBD+cGi1IbyorG/c8Edey7iknwjKOAUxTMbcD8NtEE/lt
+         y2w97qOppOlT9OQylqxb+IO03hrRruDTaOOtP9xoyM17aHPjmOl/UlOsEmwUVk4Qe39k
+         iQFr3kNpDqDIGxmcOoZIOkeatERM/hGQr7eyRRHuiM80pxgU6Nixl0Brq0Ke4h8luxYC
+         dB1D7NaP+Y1uvFrRpdSPVHLaV8JvIXIxluFtYwrnwv8nrG1onkPjzNOtJyDIyfy396NP
+         X5NA==
+X-Forwarded-Encrypted: i=1; AL+hErHb/+IjoZMVxnLcHcWr893mMyjBTDS7txy1TGxxkdHONetXP2pIic8TqMpAzK8fEJksbVx7mEzMTLJFnk8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcPtMjTOeBR26Zlv/lDXRN86mfCTf8ZNbdpIeIKZTtGjJBJIUv
+	KJBzTrgkGwB+fap+2qZH1cHhUZQy32VGmFV+1NaJRS0eRh9igrAJAZzB/lyaFrFiPJw=
+X-Gm-Gg: AZFdTZfgH8a+DoRyOe5igOZpBaV01Luoey1mklME5ulBiSneKG9TK0YctALK2ZSNc/e
+	ZgHmuTRzO3gGj5F4tr1cEevq98VV9mAQqCkIdJxd8lKvEiL7+KUeQTgoWU0dVJD9jlgaTCL6Gj8
+	fxIwfIrgAusF/Ml55wCx8Jre3czqCJ79rZS9OqBlX58jc1JNXeXkKVdcYNxujQt8VKPXJIoikCT
+	CbJVmiiv44Nv+Ds/ueek9kNFU47lwTNjRBp7s3NpqgYY4rEzGuMFBmqB+dTpxC7ohUGXtd/49TT
+	tV2+iH3CH7ltXap6jAYS2wV19tVfZ/UgttV2vtMP45koXwdDh18MCP4Km0fHJhlp80bANAPi0yK
+	UfsTUgNwEb5Mh5E/V+/Da4D7vrySxdtrsjnLkbPl9Ckwa5hegEOyeag4EO881FiPR1wQ6swLbDV
+	6Vb2G+37T0o1zGZSApKDnq3b2LU6fRFGSxEYuUETmn/xJ8Gp5LPS5gtMiGRmAqYhQyr+HNtgEDq
+	qUttZhF1OwDOAXb4tiYBwyXuVC8f/YC6GSaniuJaXBiJuNReqlG/HfiCF96oXCnFGgaRHGjhXqB
+	UMFH4qbZ7/NZk+XfKTk/0ztEoma5aFx7pQbcrAEHVQoQGNSpNNQuTT5ANptdgvDdcnZNr1cnXGW
+	Cc1Lwlw2kWa9Lw14So6thcB5qO0LGUKq36ipHIr3QFyQZ/U0xzddy4RCT2LaUp37GLMZAU/o1sx
+	Zpzl8nZg==
+X-Received: by 2002:adf:ea86:0:b0:48d:f996:1814 with SMTP id ffacd0b85a97d-4d1ec81dedfmr19977482f8f.57.1796670349505;
+        Mon, 07 Dec 2026 11:05:49 -0800 (PST)
+Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dd8da3e9cfsm612437f8f.32.2026.12.07.11.05.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 11:05:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -148,57 +89,145 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfXwgh/YGv43zHB
- anYRU+/Ddapr4XGNnGSfQax8Oe7ojmHkl1zes6/tdW+NRUZEDlt99aKGKBVZWSY+3vF/KmaY8l/
- 2RG3Xmm+syI9wzf94sTatrfDS1BSUczXC9Zgx47I8eGRhJAbpXuWEGj5PbndOHIFFnuIOGAcfzL
- cFuS1L5L/5LXew7l8pTyXwc2GnhiZZggjl0SgfNGKfgFIHNdT/qKhotkqDyR4rlb7f8A4XYM6WO
- q/7MZRnORIvGssYpUKzP+GAmu4tZb9ccERvrGFvPBVMQTxYtvsloGno1udozqNERaB5XRoFPp6k
- nuo5D9esdX/ePLGWhIQoPSRi73xjGdTSckwMs+tKS3N/dcJatbnAdZMK0nIxJL+P9tvzpobT6qw
- 9HtYmeS7T71J+jkAHXXzxm2VTREEi922T3JS5YFYrilF73mgo+W/j2+7bPzhCOzRyvCR3OCB8SS
- XywTK18ReUr9hmuYCbQ==
-X-Proofpoint-GUID: HGBcuvmWsIPGK6k1gANdlqVZ9w7cbOtz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX6GMR9RVaOTap
- TsMwBwOd95GvwtdxNZLXy2Pu9CLWBwInXe4a2hdabkuHhlqsVDZwM1Urcrsiv1yXJ/DjdBnHHUY
- tM0fUYKPXTUpR11yLS21twOEQ8/iMEk=
-X-Proofpoint-ORIG-GUID: HGBcuvmWsIPGK6k1gANdlqVZ9w7cbOtz
-X-Authority-Analysis: v=2.4 cv=HtbjiETS c=1 sm=1 tr=0 ts=6b170383 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=d8koIlE_4gfH5wxemY0A:9 a=CjuIK1q_8ugA:10
- a=324X-CrmTo6CU4MGRt3R:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
- phishscore=0 malwarescore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070065
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 19:05:47 +0000
+Message-Id: <DNEQHF7AJ4YJ.33UJRY0P7MJON@linaro.org>
+Cc: "Christian Loehle" <christian.loehle@arm.com>,
+ <linux-samsung-soc@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-pm@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+Subject: Re: [PATCH v3 5/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+From: "Alexey Klimov" <alexey.klimov@linaro.org>
+To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>, "Krzysztof Kozlowski"
+ <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>, "Alim
+ Akhtar" <alim.akhtar@samsung.com>, "Bartlomiej Zolnierkiewicz"
+ <bzolnier@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Daniel
+ Lezcano" <daniel.lezcano@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>,
+ "Lukasz Luba" <lukasz.luba@arm.com>, "Alexey Klimov"
+ <alexey.klimov@linaro.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+ <20261207-b4-acpm-tmu-irq-storm-v3-5-cf7a288d17cb@linaro.org>
+In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-5-cf7a288d17cb@linaro.org>
 
-On Fri,  4 Dec 2026 11:57:14 +0000
-Steven Price <steven.price@arm.com> wrote:
+On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
+> The driver raises a continuous stream of interrupts whenever a thermal
+> zone is inside its [low, high] trip window or at or above its hot trip.
+> On Pixel 6, 8 s of load on the two Cortex-X1 cores under power_allocator
+> cause up to 2650 TMU interrupts, each of which makes the thermal core
+> evaluate the zone again.
+>
+> Three properties of the hardware and the firmware cause this:
+>
+> 1. ACPM_TMU_INTEN enables both the rising (BIT(i)) and the falling
+>    (BIT(i + 16)) comparator of each slot i in the mask, with
+>    FALL[i] =3D threshold[i] - hysteresis[i] and a default hysteresis of
+>    5 K. With low in slot 0 and high in slot 1, both RISE[0] (at low)
+>    and FALL[1] (at high - 5 K) sit inside the window and fire
+>    repeatedly while the zone operates there.
+> 2. All three GS101 CPU sensor groups consist of several probes (5, 2
+>    and 2). In 3315 logged ACPM_TMU_READ_TEMP replies,
 
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> The upper half of a Realm's IPA space aliases its lower, protected
-> half. Restrict memslots to the lower half so a memslot cannot be
-> created in the shared alias.
-> 
-> Keep the existing post-creation move/delete restriction scoped to
-> pKVM. Protected VMs, including Realms, continue to reject dirty
-> logging and read-only memslots.
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> 
-With the change you've already agreed to + ideally wrap a bit
-longer in the commit message.  
+>    the firmware always returned the maximum across the group's probes,
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+How did you find this information? Is it from ACPM spec?
+Just wondering.
 
 
+>    while each
+>    probe has its own INTPEND register on the shared IRQ line and
+>    ACPM_TMU_INTEN applies one mask to the whole group. A cooler probe
+>    can therefore fire a falling interrupt at low while the reported
+>    zone temperature remains above low: even in a single-slot test
+>    (RISE[0] =3D high, FALL[0] =3D low), the zone read 2-10 K above low
+>    (81-101 =C2=B0C) right after 32 of 35 sampled FALL[0] interrupts.
+> 3. The firmware always sets BIT(8) in the interrupt enable register,
+>    whatever mask is requested. BIT(8) was only seen pending around the
+>    slot 7 threshold (zone readings of 98-105 =C2=B0C with the threshold a=
+t
+>    100 =C2=B0C), where it fires repeatedly. thermal_zone_device_update()
+>    runs for any pending bit.
+>
+> Use slot 0 alone for the window: program RISE[0] =3D high (rounded up wit=
+h
+> DIV_ROUND_UP() so fractional-degree thresholds do not fire immediately
+> at the truncated degree) and set hysteresis[0] =3D high via
+> set_hysteresis(). The firmware then parks FALL[0] at its lowest code
+> (0x0a4, roughly 10 =C2=B0C extrapolated from 30-100 =C2=B0C; behaviour wi=
+th
+> probes colder than ~10 =C2=B0C is untested). Give slot 7 the hot trip's
+> hysteresis, and unused slots 0 K so their falling comparators do not
+> wrap to the highest code. Notify the thermal core only if RISE[0]
+> (BIT(0)) is pending, so that neither BIT(8) nor the parked FALL[0] wake
+> it.
+>
+> Consequently, .set_trips() ignores low and relies on polling to detect
+> cooling below low. Zones with polling-delay =3D <0> therefore need a
+> passive lowest trip with non-zero polling-delay-passive (satisfied by
+> gs101-tmu.dtsi), and while such a zone is not polled, the thermal core
+> does not learn that it cooled below low.
+> "thermal/drivers/samsung: acpm-tmu: honour low if unpolled" addresses
+> that.
+>
+> This does not stop the BIT(8) interrupts themselves: while a zone sits
+> at its hot trip, every probe still raises BIT(8) each time it rises
+> above the slot 7 threshold. With the hot trip lowered to 85 =C2=B0C and b=
+oth
+> Cortex-X1 cores loaded, that is about 100 interrupts per second. The
+> handler clears BIT(8) and notifies the thermal core only if RISE[0] is
+> pending as well.
+>
+> Stopping the interrupts also removes the sub-poll sampling that
+> step_wise relies on: with this patch alone, step_wise lets the big
+> cluster run into the hot trip, where the BIT(8) interrupts take over.
+> "thermal/drivers/samsung: acpm-tmu: add .get_trend()" addresses that.
+>
+> Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
+> cell. Columns are TMU interrupts, peak temperature of the big cluster
+> zone and the throughput of a busy loop on the two Cortex-X1 cores in
+> million iterations per second.
+>
+> Both Cortex-X1 cores loaded for 8 s:
+>
+>           step_wise                    power_allocator
+>   before  22-37  99-100 =C2=B0C  1.14-1.18  312-1471 83-84 =C2=B0C 0.51-0=
+.69
+>   after   85-232 101-102 =C2=B0C 0.87-1.10  28       82-83 =C2=B0C 0.50-0=
+.51
+
+This is confusing. The first column should show number of IRQs and commit
+title says "fix IRQ storm". The "after" line shows higher number of IRQs,
+so does it make situation worse than "IRQ storm"?
+
+Apart from that, it seems that "after" line has higher or the same
+temperatures and worse throughput. The 0.87 vs 1.18 and for
+the power_allocator it is 0.50 vs 0.69 -- quite huge loss of
+throughput.
+Therefore, the patch more bad things rather that "good" things?
+At least all of that is confusing, please clarify. Maybe there is some
+unclear trade-off somewhere.
+
+
+> All eight cores loaded for 60 s under step_wise,
+> after: 3700-4450 interrupts, 104-105 =C2=B0C, 0.64-0.66 M iter/s.
+
+And "before"?
+
+> Fixes: 50a2c5d4062a ("thermal/drivers/samsung: Add Exynos ACPM TMU driver=
+ GS101")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  drivers/thermal/samsung/acpm-tmu.c | 91 +++++++++++++++++++++++++-------=
+------
+>  1 file changed, 61 insertions(+), 30 deletions(-)
+
+[..]
+
+Best regards,
+Alexey
