@@ -1,76 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682164;
-	b=ZP560rZRDNAmL/5xAcK/x+4HsdPOWg83G1Ny62kOkCMpi+oHbdu7F6BltRNyS0KiljFT
-	 rDucs9P5Bph16vLy+VjK84pm0PB17O5u3xLxZOO9nYOeE7egmArg9rZxnxin1MNb62HG2
-	 wMS3N6GP/YMHUMMFnf5VeHNQ8YkDGFGMnPREsDfUttBruN8BVqy4DrbCzxqJ6QxVoEKJa
-	 R+YxFNxdQeSnjLThBXqJ1wytD3jTh9dKsW7iQblJqWrj/F7hWojHSDuTTIm6P646vclNB
-	 ZrLD5X3t1Q+HxOBapL8R61Cyz4Wirq6nryJFsqkjTbJhGp+IebC+g4A9x6G7zX5CDhA==
+	t=1796682181;
+	b=EwD7vJ7y/zVXq8niccMYZwbzldzwDZpyWe8xppU8vP54CQ+OH5jsX4P2zMqMHHpceAVZ
+	 l4kE0OZnlQL5imHjW7yUWj/EO/Hs90XaAUUwyx0/VvgSbyygso8819ZXhYkTWF3VEHg/l
+	 lxfXZQBiZvmIV1XjzUlVZ7Hc9XUEkkNt2Wz6M1piSAOdCXS0d0R3qNdbPoCaxggD/zLOY
+	 coGuv0YUivWqyp1eY/IwZFNOsjjya5FFC69UNpD7tspM20FWSi7GwPJq73Qg6G0c28+3i
+	 sokdJSuNZNfzQb62K+8jWnD5uyWcsqxGi4OhuMOjrfNYOiIHNXAaclGrVEJI1CMGc8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682164;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=62SYKoUwU7fFsfsvVBpUAgCvAhICEyBjBWq+sxyNQiA=;
-	b=eK7s72uishU8DlWoTMQHqOe6p9rdPTFgqhwbQchRlGjxq8LoiXqyqG4HOUy7Y8QuNXJq
-	 strSL/ypDJvQl4zDWocQyA+NBN5PZQMvWik63BQI6V5eyuAgBlxyOqlhHBHFV1NG1CBa5
-	 q4tljiQQBUlzXAssaIJGV1z6GfkaUHGuoqo6gg/oEcyL71W1xOKouune3iT2x+2c072pn
-	 F+cINYEWGuuEbz8x9BK8kEx1CTsar4/niKPH6yUBBgySCiNUlh2SkekOSglxuoEAkMqAp
-	 /eby8RNozkfh8SHQehCWhlI4R/l/jv86QEfhfHSl5r+RAcYeZ3ZbGOVucXkhoTMXacQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682181;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=TtUyLcwUPjQNK5Q6g9czFtqcFgjLbgXcj343Oq0lziE=;
+	b=WZHWT8rh+ELOFinwXEgkUcA8hdTwMs/h/ZbRYkU/D/KdZyQfPI0fWVTJtCvrBoROMDEa
+	 lxyDhYi3FkUynopQizWYJt0ARE8d1ddf1dMg1HspOC0P/lhR+pExBHniOij85CtRD298S
+	 ipPI/0Tb6S14pMeLjaLDZWDaHBszBx5mfA1Oo0BDmaK0EnYxcB69FiPVRp/5qH1n/eW+0
+	 mWL3MlMGrRmMlHt3f9JCbM39s3dooHhZ6ka/XGKzKBitYVGIH116X+f9wGCR2bieIx9gH
+	 hl2igFSleO93nEDuGfCqCUmJWvhyRVS3JEv+pEvobR8yKoKnjR4sFyTfbITl4iiDAjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=timsurber.de;
-	spf=pass smtp.mailfrom=timsurber.de;
-	dkim=pass header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=lKJfWsct;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSALM8mB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901F3606A336;
-	Mon,  7 Dec 2026 22:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 901F3606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timsurber.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timsurber.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD04F606A6A9;
+	Mon,  7 Dec 2026 22:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=lKJfWsct
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jjxRt2pFBzKmSh;
-	Mon, 07 Dec 2026 23:22:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
-	s=MBO0001; t=1796682154;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=62SYKoUwU7fFsfsvVBpUAgCvAhICEyBjBWq+sxyNQiA=;
-	b=lKJfWsct0Ghj1nBcYtd0gDzTvXurUZxAEg6+wbJ+2ZJdKAlrMLIYWmmfq69aN/oFpVdpI3
-	W7sv3ane3zxnqbXB+nQyvEnV0o9X6NHdcAZJ4NS3xV2Q9+BLpIsMrDh9cYvxKIqCd/HBri
-	IkDHlvLQnSwwoi8rCYuQFDVAWZFOv1jWG/zu5J+Bk4DaV+HDkD5wgpq6jAheYsUuRLuXZ6
-	xI9BmvxKuSwblKDMsJIkdEzoF8p3FHbVvKyZtazmLyyXzxm5qCFCUlxfqJcBwaCZXHTMHs
-	NnjPFXRoNAl7GGhN2vfaswaUxqGLKjrOmq9J9wVTL9JbzLKPjM1avr+XTJlgiw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=me@timsurber.de
-From: Tim Surber <me@timsurber.de>
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>
-Cc: Tim Surber <me@timsurber.de>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Shreeya Patel <shreeya.patel@collabora.com>,
-	Dingxian Wen <shawn.wen@rock-chips.com>,
-	linux-media@vger.kernel.org,
-	kernel@collabora.com,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSALM8mB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA521F00936;
+	Mon,  7 Dec 2026 22:23:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682181;
+	bh=TtUyLcwUPjQNK5Q6g9czFtqcFgjLbgXcj343Oq0lziE=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=nSALM8mBOTfJiJW74ykYEUw3QYEg9Sg6Wd3tNbrwus4/AdeETdaxhUaEO0SIApnlk
+	 oqkb4rXFzBbBoaV9xKvWcgPJ2g9Wl2Us4LYw3h6HS2tbStVAM0aQTmgt0eOax+OxKa
+	 M7JuYLNQeZNv7C/zkZeHQGiBdvz2ViSgydZSIgvdX+R9+COEVkJAjyh3TwvAWqE96r
+	 ZaZtSIBgEfhX1698hY4EpLa78iFDjP9jif/oQp0DxCzTdNt4+yCnj5Z/+RjR/3nH8W
+	 OwoumjdhPTA1+F2TvJvOH0hmR6EP8pbb6TgEVPWOL0TZAAmYDXEecLYFyMGgwVYMfx
+	 ERzdZ0I1UKKaA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 107FDCE0812; Mon,  7 Dec 2026 14:23:01 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:23:01 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] media: synopsys: hdmirx: Small fixes
-Date: Mon,  7 Dec 2026 23:22:15 +0100
-Message-ID: <20261207222223.863861-1-me@timsurber.de>
-X-Mailer: git-send-email 2.55.0
+Subject: Re: [PATCH] rcu: simplify rcu_sr_normal_gp_init()
+Message-ID: <20aabf8d-753b-47d8-ac6f-5668f83da76c@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202164928.327410-1-bradley.morgan@linux.dev>
+ <e2d6cd87-f8f6-4fed-9f7c-06c3455da9eb@paulmck-laptop>
+ <F6367CF5-6DAD-4BEE-BBAB-7FA9B283A555@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,57 +70,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjxRt2pFBzKmSh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <F6367CF5-6DAD-4BEE-BBAB-7FA9B283A555@linux.dev>
 
-Four small, independent fixes for the Synopsys HDMI RX driver. Tested
-on a FriendlyElec CM3588 NAS (RK3588) with its HDMI TX cabled into the
-receiver, comparing the driver with and without each fix. Reproducers,
-with /dev/video0 as the receiver:
+On Mon, Dec 07, 2026 at 10:15:58PM +0000, Bradley Morgan wrote:
+> On 7 December 2026 19:50:01 GMT, "Paul E. McKenney" <paulmck@kernel.org>
+> wrote:
+> >On Wed, Dec 02, 2026 at 04:49:28PM +0000, Bradley Morgan wrote:
+> >> rcu_sr_normal_gp_init() has a start_new_poll variable that is always
+> >> false on the first return, is set to true only when
+> >> rcu_sr_get_wait_head() fails, and is false again at the end. The
+> >> variable buys nothing, so return the constants directly.
+> >> 
+> >> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> >
+> >Good simplification, but this change loses the hint as to what the
+> >return value from rcu_sr_normal_gp_init() means.  I added a sentence to
+> >the header comment as shown in the updated patch below.  Does that work
+> >for you?
+> 
+> that's perfect Paul. I'm happy with that.
 
-1. The DMA reset does nothing. Print the return value of
-   reset_control_reset() in hdmirx_reset_dma(), then change the
-   source's mode:
+Very well, then:
 
-     -> -524 (-ENOTSUPP) on every call
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-2. VIDIOC_S_FMT accepts a format the signal does not have (v4l2-ctl
-   only offers the enumerated format, so call the ioctl directly). With
-   a 1920x1080 RGB source:
+Over to Joel and Boqun.
 
-     python3 -c "import fcntl,struct
-     f=open('/dev/video0','rb',buffering=0); b=bytearray(208)
-     b[0:4]=struct.pack('I',9); fcntl.ioctl(f,0xc0d05604,b)  # G_FMT
-     b[16:20]=b'NV12'; fcntl.ioctl(f,0xc0d05605,b)           # S_FMT
-     print(bytes(b[16:20]), struct.unpack_from('I',b,28)[0])"
-     -> b'NV12' 3110400, but the DMA writes 6220800 bytes per frame.
-        Patched: b'BGR3' 6220800.
+							Thanx, Paul
 
-3. Formats with an hsync above 200 pixels never lock. With a source
-   sending DMT 1920x1440@60 (hsync 208):
-
-     v4l2-ctl -d0 --query-dv-timings
-     -> VIDIOC_QUERY_DV_TIMINGS: failed: Numerical result out of range
-
-4. VIDIOC_QUERY_DV_TIMINGS takes 7 to 10 ms, and blocks VIDIOC_QBUF and
-   VIDIOC_DQBUF of a running stream for that time. With any source:
-
-     strace -T -e trace=ioctl v4l2-ctl -d0 --query-dv-timings
-     -> <0.0078> for VIDIOC_QUERY_DV_TIMINGS. Patched: <0.00003>.
-     While streaming and polling it every 50 ms, the slowest
-     VIDIOC_QBUF took 8.1 ms (patched: 0.5 ms).
-
-Tim Surber (4):
-  media: synopsys: hdmirx: Really reset the DMA
-  media: synopsys: hdmirx: Only accept the pixel format of the signal
-  media: synopsys: hdmirx: Accept hsync widths above 200 pixels
-  media: synopsys: hdmirx: Don't sample the +5V pin in ioctls
-
- .../media/platform/synopsys/hdmirx/snps_hdmirx.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-
-base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
--- 
-2.55.0
-
+> >------------------------------------------------------------------------
+> >
+> >commit bd3077e798e3587ef9aa91c6d8122ca2f0e08064
+> >Author: Bradley Morgan <bradley.morgan@linux.dev>
+> >Date:   Wed Dec 2 16:49:28 2026 +0000
+> >
+> >    rcu: simplify rcu_sr_normal_gp_init()
+> >    
+> >    rcu_sr_normal_gp_init() has a start_new_poll variable that is always
+> >    false on the first return, is set to true only when
+> >    rcu_sr_get_wait_head() fails, and is false again at the end. The
+> >    variable buys nothing, so return the constants directly.
+> >    
+> >    Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> >    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+> >
+> >diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+> >index 35bfaea4ca953..defcd435ba36f 100644
+> >--- a/kernel/rcu/tree.c
+> >+++ b/kernel/rcu/tree.c
+> >@@ -1770,23 +1770,22 @@ static void rcu_sr_normal_gp_cleanup(void)
+> > }
+> > 
+> > /*
+> >- * Helper function for rcu_gp_init().
+> >+ * Helper function for rcu_gp_init().  Returns true if a new polled
+> >+ * grace period should be started.
+> >  */
+> > static bool rcu_sr_normal_gp_init(void)
+> > {
+> > 	struct llist_node *first;
+> > 	struct llist_node *wait_head;
+> >-	bool start_new_poll = false;
+> > 
+> > 	first = READ_ONCE(rcu_state.srs_next.first);
+> > 	if (!first || rcu_sr_is_wait_head(first))
+> >-		return start_new_poll;
+> >+		return false;
+> > 
+> > 	wait_head = rcu_sr_get_wait_head();
+> > 	if (!wait_head) {
+> > 		// Kick another GP to retry.
+> >-		start_new_poll = true;
+> >-		return start_new_poll;
+> >+		return true;
+> > 	}
+> > 
+> > 	/* Inject a wait-dummy-node. */
+> >@@ -1801,7 +1800,7 @@ static bool rcu_sr_normal_gp_init(void)
+> > 	rcu_state.srs_wait_tail = wait_head;
+> > 	ASSERT_EXCLUSIVE_WRITER(rcu_state.srs_wait_tail);
+> > 
+> >-	return start_new_poll;
+> >+	return false;
+> > }
+> > 
+> > static void rcu_sr_normal_add_req(struct rcu_synchronize *rs)
+> >
+> 
+> --- Thanks!
