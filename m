@@ -1,47 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666951;
-	b=5UgMSjnlEuvPUt6R00zr5rC0AAOqDTHCsnmJSD1nbpw4ZR6EYSLBevXJACgpF9gF37fm
-	 RWe3/735Aq/Q46SKbf7LjaQNCEN1a0bORC3TJBxVSErWxD7KNH450tHpr7BROF8B23Uv/
-	 vJ2VHVNE1jTUuBmmtHQMrmXrZ2KEt+/UL86gm/kK1TyzlzLeMopvRZ3ci4ww0P0mFC283
-	 AFZsKQ2SGM+R6a/jS2l9gLiRLKkXScC2JT4B8isKiX1W0idx67zwix5712kchmxgELK2I
-	 Az/vH/k4QE4dlHRntYSiv62c9q6e7ai06fxb6d+R/YwBmgcSudwaDoTre3TekT1MMgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666951;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=raU3wZAI92l0+wuiDecN5k0eah8LVqWPqY6nLipspU8=;
-	b=ddVZOzj39FW5B/4veZutyCkq5QegZlYGBjW3L8twhm97gDabMYajxUcogK1G3cWuQJUq
-	 EAeW/RtXJV6FkaFNTiWuXwM4hSI+Ry5idcal7hWLEThWrT46c79AzW8uko02pzXESd7S8
-	 QkzTXYGBVHy8pOITANcAhbRPaRwaAqQ9ONidh+vtrIsHSb7n2QlAcmi0dTdwM6R7eUXvS
-	 QnseHBI4Ys+0w0qzBxw/sRXkSbEYj665dRAqJrHHl3Zs/bLzbo7vDxgYVYbEhyCHfW1m7
-	 UaXo8ZxYGbE/mEnwJZa2yLhogXEvief5I4haAs86WGk99zmzqY/tUqKQRoza9k5vvFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu05SMaT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796666962;
+	b=4QiSxNVKdUkNJ5np8pD1QxsQZrjwjA09YyPtK6e39NAcLTYxMUVqyRTCW3E2iIKGjmwM
+	 RHGupSe3hdoLdz8fIBaXRjNqvXkbXFSkIaFB0Q9vRGj8moflbpTGB9AJOCySOV50ZeT76
+	 fhNf1hvz6pva4c04h/iG1KKyIMhoZmqwttY4EI7Yj56282F8m0433RYLQKQ+mq9dMKTJr
+	 UULq3oBp8aNREU1tM2mFTQ0cCqG+G65mIzSeXJx7eLUtFNTn9YGY2c8kNWlZaMfNP1FOJ
+	 CnOHbtW8QcM3kjz94z0eC1mvrXENJZ+QpP3rLidXI12bjwBLwy8YsxHnVNPOAYEgeYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666962;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=E1n90bRTi/rQXMvD13PuBzbBGOXaSHaOf45kQyBd3to=;
+	b=LUtWMP2FZMD2t041Qu43VduVzvJMDr+86QylOEzqaM+xMDAK1149A1UQvZ9o9tfEJXah
+	 Wx9c96/LKnPydkycUCLfPKKp4zooFTgwq4spUvx+r9ItcYEqQtgci5OFuZWLvze0vXuCT
+	 jG25xXTJv5Q8xH4y7BADO4pKlVcV14KtDJtXn2quYbq1ATCNYFEJDiHbovrr3Y+c00rzv
+	 W49q/qfdL7ocQUg3Cw4RC7MT3nxDH30B8mSy4syKvdc1dZkE8J9oQkqtTOx+EsQc37/36
+	 8N093T+bMgKOEprZlx0MAktOUQl8zdTDxxDACJKAy/eOaV+C9fOw0IrGbp4FYEikxBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Fe3mgtzT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.37
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013037.outbound.protection.outlook.com [40.107.201.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56B2606A330;
-	Mon,  7 Dec 2026 18:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45057606A32D;
+	Mon,  7 Dec 2026 18:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45057606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu05SMaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 758211F00A10;
-	Mon,  7 Dec 2026 18:09:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666951;
-	bh=raU3wZAI92l0+wuiDecN5k0eah8LVqWPqY6nLipspU8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Qu05SMaTXArMiDyEI52u6z1l7pKgzuqLrfvMWTfdLGMe8lIc0PHcd92uxcCJMnDLK
-	 VH4kaZJr4scPHBobkR62Cqr3zOODgiIVDWcNeA8B2xb0EG83CazCq+cr7ljqH9wOzM
-	 v6dtUMf2A003qllUm+ynDSHgC9h/97VwcTIecIYdx0Rl8idarWnZHerAaPtVywcLVL
-	 c4mCdFwVKsAkxPzl9iTsvl07hEefdT/iuhaHQeqtjJ1fNb5Y1IMyy43BstACHVINJc
-	 QrRxyjHhmGMJm6G6gnXgSkpsMzH/uD6TWOoc008mAnReszD7mRw/cnhuSp7bRxC+1d
-	 KbjdhuS43Xgyg==
-Message-ID: <04a48b59-07e3-41e5-8070-71b5e3f12acb@kernel.org>
-Date: Mon, 7 Dec 2026 19:09:07 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Fe3mgtzT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FX6tWKBDowbhF3j9uPKF8oGSUwjvnUw++vJOy77Fq4v9dqQ8CD6QUg9He/3MBQnXT+yHZcRlDGbOYvaaeckDFy1315R10NW+Pgb3A4h/gBFl0J1jDfNXURuAJYpjILM4I83ZK4LvM2V8QpCpSYKDhWNgUa4O0eUwud3pqzmF+RRBJPowU+BcwwCAlr2KGC5HdRdDP47l+QvGIyFOaFVAN23eNm9//O1OtejMnWzuLr72xUxpi2fVzgT/5SrmQTG9zse/XDYhZG1jmt310aGoeF+I13EFsWmgUpo2bN1yGh5YQU+RHCT1j9n0TJVWR0p4fPwBr9XjVZ6aBaFQT6svsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E1n90bRTi/rQXMvD13PuBzbBGOXaSHaOf45kQyBd3to=;
+ b=oyCWHCotYaSylGonWKSx5Y41KO2LbhTo3HsbqsN7M4zNQyNQl6CsUXnEnKj0prUFiM3q33Cht8XRjFFyj0dJkYFAelDc9X14ns1y2KLtAJ/yUXRzaFVUwQ7TR6OVA0ud696hmSsVOyVvdORk518cl86DEsOnVUtfsf6fSsqCJmqwCnmMrchyBz3UHKDrZNggyQqEejRez6tnjXuZ9f10Zg/0PZguYae+456ckDGZtsdxhN7gl+InonSzPYkJardFBj0vwpmxXBL54vh6wgEHY2Gnwl55hss+y7zWKHiWH/MtwpsqW8K20DyGgRWDYFchlS4lGMVF4HOdPJ883INyCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E1n90bRTi/rQXMvD13PuBzbBGOXaSHaOf45kQyBd3to=;
+ b=Fe3mgtzTa6R+oChRFtO+rC+ZjU4N1EtDBtWntrUBPMOYHLL2VnMCvEo2xbpRHmkNpCJuBSk+wPzlEvcM/JvKqeQVPQSNqCtnRruiz91svOIg9o+NXmTEDn663zJShp4SC2huhHFOOsAziohwBNEYr/dUtwq9sSn811mXpAQ08fjVhfDx0ZLj6t9sTaUAVB1NLRtfau4toXm2mp3NP8nqMpIX7HmJrkpk8y6V4bZa5wd6xh0rtXz6fjn+1KFZwQIJHcVswzZMyTI8g8++SMT5COwNGSiAETZdFxLUQHgtPjUfzPKKxv9NJwkLLRXu4n32SzGqT4btWBPoQaWStqjkTA==
+Received: from CH2PR12CA0028.namprd12.prod.outlook.com (2603:10b6:610:57::38)
+ by PH7PR12MB9075.namprd12.prod.outlook.com (2603:10b6:510:2f0::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 7 Dec
+ 2026 18:09:11 +0000
+Received: from DS4PEPF000001C0.namprd21.prod.outlook.com
+ (2603:10b6:610:57:cafe::85) by CH2PR12CA0028.outlook.office365.com
+ (2603:10b6:610:57::38) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Mon, 7
+ Dec 2026 18:09:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ DS4PEPF000001C0.mail.protection.outlook.com (10.167.23.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.0 via Frontend Transport; Mon, 7 Dec 2026 18:09:10 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 10:08:42 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 10:08:28 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v7 30/34] gpu: nova-core: vgpu: update the GSP plugin BME state
+Date: Mon, 7 Dec 2026 23:31:09 +0530
+Message-ID: <d87751284e0ffe7ec3f2c39bc0d231a63eca1f04.1796642647.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,343 +126,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] ASoC: arizona: Disable jack detection when the
- component is removed
-To: Wong Steve <shyckless@gmail.com>
-Cc: lgirdwood@gmail.com, broonie@kernel.org, ckeepax@opensource.cirrus.com,
- perex@perex.cz, patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, tiwai@suse.com
-References: <20261207-arizona-jack-remove-v2-0-1b6e02205b07@gmail.com>
- <20261207-arizona-jack-remove-v2-2-1b6e02205b07@gmail.com>
- <41f98fca-a732-40f6-8018-5c3eaedd114a@kernel.org>
- <CA+X8SdiA91br9WSj7GxGbZ69SCcS=mnA4jBrBHw4BDcJ_jPt2w@mail.gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <CA+X8SdiA91br9WSj7GxGbZ69SCcS=mnA4jBrBHw4BDcJ_jPt2w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001C0:EE_|PH7PR12MB9075:EE_
+X-MS-Office365-Filtering-Correlation-Id: 60c5ab29-8d84-4600-63d4-08df548d31ae
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|1800799024|36860700016|7416014|23010399003|6133799003|261009223027099003|22082099003|18002099003|3023799007|10067099003|261022075727099003|56012099006|11063799006|261102123227099003|261021123027099003|261026121527099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	Fc7B5D1uEHkdULhaBqZDeadzDSJUh5RCMRoGQrVdcJ0OxIusd1eTi1V/SaXwNSMIO43AJQNTEmNe94SJ05stREKhf/oqMN9ZI+jUWm2fvkgOrc1PYAb7ugzFKJSpf6RpfDSKE/BBecd2BH/YUgbykG0v0VdByBYkXm/Jv/OMqXBrAilPEoP70tTctWbMjdgWnQp54TlGKcUhKfsQ4pc85toCcX26EHZPsl7yp7votZVay7Xkac0W9zcDqQahbLcPQ1se7Pz05BFxfppdSUbO+qBG3pmO6a+6HLKTqBXhagTe0dbTeNaj+dg0wRyaajhWbhdLl0+CmjsAMd9i+YZy77MBY5bPqP0bhuHWijmDeA52bJ9586t66ZmhK6g+SjCK7KDXI69x2fIYJQa14VhKCWJViSENrHx0G7dbqzDHDQvQbBBeWh/CeQMUuvhybuKIw6Ms2ZHhEmnMJV1UO6olIZC4tgQBSkgydBUsrahiOV1rVmogWKzllJbMC9xZUjo0ZjzwELXnbeRAUU8hAYsNyK9U8GVbhL29JCYjLsp+qeszdufLpWr4V3+r3uHQv2Ix8Ak5CT4zwlCs84H8PaOPZZpLwjyZUu23jt3AAVLbVGlxXmhhcSHcPFQhDn8AllkYCHgIAJSY7ERdsbppNdGDoFiYgaHMwFk7vci1RYzrGgnnMvEUzm2Pxjaz4yobENQSTGtSJxJYxqlztm4NOS6+tg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(1800799024)(36860700016)(7416014)(23010399003)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(261022075727099003)(56012099006)(11063799006)(261102123227099003)(261021123027099003)(261026121527099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	U9NyAi/48YWOOMNH5pKGTwFKgHVqw+VJNNKFFtdrN2AOSqeO2tp+tEZSrEdQ4FVSDFK/1D+CUHN8yS3UZDz2OuDgZvkeLtoPMLbYYYTAffMwWqIK93/Cb3NfZ5UPgfHmAWsWO6bUpK0eCSzFfpTEhqfrCA0ti+FBA41db+ulKhd5KVg94DQmSkRpczWnYsBW38AR/VateXtmG+6GsclMJYreLVAKzBNZMxKJX5fWuOYjbMx+4Za8yjY4104ikmScuo9X6u25DgTm3A3k7BDhjWq0XURLQeUOwMp1CMLwdz2dSWyPoFQ0A+MQtfWMWeI5WKsmhis9vyHMPOZSCAeQaiMfE9FZgJ/3p2hmMF8kTeRQZfwa08KWV1KQBCGLxecG6L1dNsQxWXySIropAXllIrpyvpTyhYmn0VT4QKYa/GvelcMov4QSI8lCxZuW6XM3
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:09:10.9561
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 60c5ab29-8d84-4600-63d4-08df548d31ae
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS4PEPF000001C0.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9075
 
-Hi,
+From: Zhi Wang <zhiw@nvidia.com>
 
-On 7-Dec-26 16:17, Wong Steve wrote:
->> So it seems that the correct fix would be to add such exit callbacks
->   > to all sound/soc/intel/boards/*.c drivers missing this.
->   >
->   > Calling arizona_jack_set_jack(component, NULL, NULL); from the codec
->   > drivers is NOT the correct thing todo here. Instead the drivers calling
->   > snd_soc_component_set_jack(component, foo, NULL); in the first place
->   > should be the one doing the cleanup.
-> 
->   Thanks, that makes sense. v3 will drop the codec changes and add an
->   exit callback to bytcr_wm5102 instead.
+The vGPU manager reports the enabled bus-mastering state to the GSP plugin
+after its initial configuration. The guest can then use the vGPU from now
+on.
 
-Thank you.
+Add the BME state request and NVKV encoder, and send the enabled state
+after configuration succeeds.
 
->   I went through sound/soc/intel/boards/*.c: the other drivers already
->   clear the jack, in an exit callback or in their remove function. Besides
->   bytcr_wm5102, only bytcht_cx2072x never does. Its jack is static, and
->   cx2072x_set_jack(NULL) only disables detection without removing the
->   jack GPIO it added, so I left it out. I can add an exit callback there
->   too if you want.
+Co-developed-by: Eliot Courtney <ecourtney@nvidia.com>
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+---
+ drivers/gpu/nova-core/vgpu/commands.rs    | 11 +++++++++++
+ drivers/gpu/nova-core/vgpu/fw/commands.rs | 18 ++++++++++++++++++
+ drivers/gpu/nova-core/vgpu/instance.rs    |  4 +++-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
 
-Please check again, some machine drivers call:
-
-	snd_soc_component_set_jack(component, NULL, NULL);
-
-on suspend and then call:
-
-	snd_soc_component_set_jack(component, &priv->jack, NULL);
-
-again on resume. So these have a:
-
-	snd_soc_component_set_jack(component, NULL, NULL);
-
-call but only on suspend not on exit! One example of this is:
-
-sound/soc/intel/boards/bytcht_es8316.c
-
-manually checking I found the following machine drivers which need
-a fix to add an exit handler null-ing the jack:
-
-sound/soc/intel/boards/bytcht_cx2072x.c
-sound/soc/intel/boards/bytcht_es8316.c
-sound/soc/intel/boards/bytcr_rt5640.c
-
-If you can provide fixes for all 3 that would be great.
-
->   v3 keeps 1/2, since set_jack(NULL) goes through
->   arizona_jack_disable_jack_detect(). It also fixes two problems Sashiko
->   found in it: the HPDET IRQ is now freed last, so no new measurement can
->   start while disabling, and the HPDET status latched while the IRQ is
->   masked is cleared.
-
-Ack.
-
-Thanks & Regards,
-
-Hans
-
-
-
-
-> Hans de Goede <hansg@kernel.org> 于2026年12月7日周一 22:42写道：
->>
->> Hi,
->>
->> On 7-Dec-26 14:54, Suyuan Wang via B4 Relay wrote:
->>> From: Suyuan Wang <stevewong@hust.edu.cn>
->>>
->>> The wm5102, wm5110, wm8997 and wm8998 codecs start jack detection when
->>> the machine driver calls snd_soc_component_set_jack().
->>> arizona_jack_enable_jack_detect() then requests the jack, MICDET and
->>> HPDET interrupts of the arizona MFD with the codec's struct arizona_priv
->>> as the cookie, and keeps the snd_soc_jack pointer in info->jack. Only
->>> set_jack(NULL) frees these interrupts and cancels the detection works.
->>>
->>> Nothing calls set_jack(NULL) on teardown. The component_remove
->>> callbacks don't, and neither does bytcr_wm5102, the only machine driver
->>> that sets a jack on these codecs. The interrupts belong to the MFD, so
->>> they stay registered after the card or the codec goes away:
->>>
->>> - When the card is unbound, the snd_soc_jack in the machine driver's
->>>   private data is freed, but jack detection stays active and can still
->>>   report events to it.
->>> - When the codec is unbound, its private data, which contains struct
->>>   arizona_priv, is freed while the interrupts still use it as cookie.
->>>
->>> A later headphone plug or unplug can then run the handlers, or the
->>> works they queue, on freed memory.
->>>
->>> Before commit 37dbabf14ff6 ("ASoC: arizona: Make the wm5102, wm5110,
->>> wm8997 and wm8998 drivers use the new jack library"), jack detection
->>> was done by the extcon-arizona driver, which freed these interrupts and
->>> cancelled the works in its own remove callback.
->>>
->>> Disable jack detection in the component_remove callbacks. The component
->>> is removed both when the card and when the codec is unbound, and
->>> disabling does nothing if no jack is set. When the card is bound again,
->>> the machine driver sets the jack again.
->>>
->>> The codecs register their component with devm, so on codec unbind
->>> their platform remove callback runs before the component is removed,
->>> and puts the micd-pol GPIO that the jack handlers still use. Register
->>> the component explicitly instead, and unregister it first in the
->>> platform remove callback. Card and codec unbind then both stop jack
->>> detection through component_remove, serialized by the ASoC core, before
->>> the codec releases anything else.
->>>
->>> Found with a static analysis tool and checked by hand.
->>>
->>> Fixes: 37dbabf14ff6 ("ASoC: arizona: Make the wm5102, wm5110, wm8997 and wm8998 drivers use the new jack library")
->>> Cc: stable@vger.kernel.org
->>> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
->>> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
->>> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
->>
->> Since it is sound/soc/intel/boards/bytcr_wm5102.c which calls
->>
->>         snd_soc_component_set_jack(component, &priv->jack, NULL);
->>
->> from byt_wm5102_init() it should also call:
->>
->>         snd_soc_component_set_jack(component, NULL, NULL);
->>
->> from an exit callback matching the init callback.
->>
->> The reason why it does not is because I'm pretty sure that the
->> soc core code used to call snd_soc_component_set_jack(component, NULL, NULL);
->> on component remove / teardown itself in the past so various machine
->> drivers did not bother with explicitly calling this.
->>
->> If you look at all the machine drivers calling set_jack() in:
->>
->> sound/soc/intel/boards/*.c
->>
->> then you will see this pattern over and over.
->>
->> I see in the newer drivers in sound/soc/intel/avs/boards/*.c
->>
->> that they all define exit callbacks calling:
->>
->>         snd_soc_component_set_jack(component, NULL, NULL);
->>
->> So it seems that the correct fix would be to add such exit callbacks
->> to all sound/soc/intel/boards/*.c drivers missing this.
->>
->> Calling arizona_jack_set_jack(component, NULL, NULL); from the codec
->> drivers is NOT the correct thing todo here. Instead the drivers calling
->> snd_soc_component_set_jack(component, foo, NULL); in the first place
->> should be the one doing the cleanup.
->>
->> NACK since this is not the correct fix.
->>
->> Regards,
->>
->> Hans
->>
->>
->>
->>
->>
->>> ---
->>> Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
->>> with these codecs.
->>> ---
->>>  sound/soc/codecs/wm5102.c | 12 ++++++++----
->>>  sound/soc/codecs/wm5110.c | 12 ++++++++----
->>>  sound/soc/codecs/wm8997.c | 12 ++++++++----
->>>  sound/soc/codecs/wm8998.c | 12 ++++++++----
->>>  4 files changed, 32 insertions(+), 16 deletions(-)
->>>
->>> diff --git a/sound/soc/codecs/wm5102.c b/sound/soc/codecs/wm5102.c
->>> index b52f1d30c3c0..38156a511f38 100644
->>> --- a/sound/soc/codecs/wm5102.c
->>> +++ b/sound/soc/codecs/wm5102.c
->>> @@ -1982,6 +1982,8 @@ static void wm5102_component_remove(struct snd_soc_component *component)
->>>  {
->>>       struct wm5102_priv *priv = snd_soc_component_get_drvdata(component);
->>>
->>> +     arizona_jack_set_jack(component, NULL, NULL);
->>> +
->>>       wm_adsp2_component_remove(&priv->core.adsp[0], component);
->>>
->>>       priv->core.arizona->dapm = NULL;
->>> @@ -2117,10 +2119,10 @@ static int wm5102_probe(struct platform_device *pdev)
->>>       if (ret < 0)
->>>               goto err_dsp_irq;
->>>
->>> -     ret = devm_snd_soc_register_component(&pdev->dev,
->>> -                                           &soc_component_dev_wm5102,
->>> -                                           wm5102_dai,
->>> -                                           ARRAY_SIZE(wm5102_dai));
->>> +     ret = snd_soc_register_component(&pdev->dev,
->>> +                                      &soc_component_dev_wm5102,
->>> +                                      wm5102_dai,
->>> +                                      ARRAY_SIZE(wm5102_dai));
->>>       if (ret < 0) {
->>>               dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
->>>               goto err_spk_irqs;
->>> @@ -2145,6 +2147,8 @@ static void wm5102_remove(struct platform_device *pdev)
->>>       struct wm5102_priv *wm5102 = platform_get_drvdata(pdev);
->>>       struct arizona *arizona = wm5102->core.arizona;
->>>
->>> +     snd_soc_unregister_component(&pdev->dev);
->>> +
->>>       pm_runtime_disable(&pdev->dev);
->>>
->>>       wm_adsp2_remove(&wm5102->core.adsp[0]);
->>> diff --git a/sound/soc/codecs/wm5110.c b/sound/soc/codecs/wm5110.c
->>> index 34a6ef555530..55f887eb33e5 100644
->>> --- a/sound/soc/codecs/wm5110.c
->>> +++ b/sound/soc/codecs/wm5110.c
->>> @@ -2340,6 +2340,8 @@ static void wm5110_component_remove(struct snd_soc_component *component)
->>>       struct wm5110_priv *priv = snd_soc_component_get_drvdata(component);
->>>       int i;
->>>
->>> +     arizona_jack_set_jack(component, NULL, NULL);
->>> +
->>>       for (i = 0; i < WM5110_NUM_ADSP; ++i)
->>>               wm_adsp2_component_remove(&priv->core.adsp[i], component);
->>>
->>> @@ -2480,10 +2482,10 @@ static int wm5110_probe(struct platform_device *pdev)
->>>       if (ret < 0)
->>>               goto err_dsp_irq;
->>>
->>> -     ret = devm_snd_soc_register_component(&pdev->dev,
->>> -                                           &soc_component_dev_wm5110,
->>> -                                           wm5110_dai,
->>> -                                           ARRAY_SIZE(wm5110_dai));
->>> +     ret = snd_soc_register_component(&pdev->dev,
->>> +                                      &soc_component_dev_wm5110,
->>> +                                      wm5110_dai,
->>> +                                      ARRAY_SIZE(wm5110_dai));
->>>       if (ret < 0) {
->>>               dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
->>>               goto err_spk_irqs;
->>> @@ -2509,6 +2511,8 @@ static void wm5110_remove(struct platform_device *pdev)
->>>       struct arizona *arizona = wm5110->core.arizona;
->>>       int i;
->>>
->>> +     snd_soc_unregister_component(&pdev->dev);
->>> +
->>>       pm_runtime_disable(&pdev->dev);
->>>
->>>       for (i = 0; i < WM5110_NUM_ADSP; i++)
->>> diff --git a/sound/soc/codecs/wm8997.c b/sound/soc/codecs/wm8997.c
->>> index f4608c1f16bb..f497011c86cd 100644
->>> --- a/sound/soc/codecs/wm8997.c
->>> +++ b/sound/soc/codecs/wm8997.c
->>> @@ -1077,6 +1077,8 @@ static void wm8997_component_remove(struct snd_soc_component *component)
->>>  {
->>>       struct wm8997_priv *priv = snd_soc_component_get_drvdata(component);
->>>
->>> +     arizona_jack_set_jack(component, NULL, NULL);
->>> +
->>>       priv->core.arizona->dapm = NULL;
->>>  }
->>>
->>> @@ -1166,10 +1168,10 @@ static int wm8997_probe(struct platform_device *pdev)
->>>       if (ret < 0)
->>>               goto err_jack_codec_dev;
->>>
->>> -     ret = devm_snd_soc_register_component(&pdev->dev,
->>> -                                           &soc_component_dev_wm8997,
->>> -                                           wm8997_dai,
->>> -                                           ARRAY_SIZE(wm8997_dai));
->>> +     ret = snd_soc_register_component(&pdev->dev,
->>> +                                      &soc_component_dev_wm8997,
->>> +                                      wm8997_dai,
->>> +                                      ARRAY_SIZE(wm8997_dai));
->>>       if (ret < 0) {
->>>               dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
->>>               goto err_spk_irqs;
->>> @@ -1191,6 +1193,8 @@ static void wm8997_remove(struct platform_device *pdev)
->>>       struct wm8997_priv *wm8997 = platform_get_drvdata(pdev);
->>>       struct arizona *arizona = wm8997->core.arizona;
->>>
->>> +     snd_soc_unregister_component(&pdev->dev);
->>> +
->>>       pm_runtime_disable(&pdev->dev);
->>>
->>>       arizona_free_spk_irqs(arizona);
->>> diff --git a/sound/soc/codecs/wm8998.c b/sound/soc/codecs/wm8998.c
->>> index 9eb82d46346c..758f50ae145c 100644
->>> --- a/sound/soc/codecs/wm8998.c
->>> +++ b/sound/soc/codecs/wm8998.c
->>> @@ -1301,6 +1301,8 @@ static void wm8998_component_remove(struct snd_soc_component *component)
->>>  {
->>>       struct wm8998_priv *priv = snd_soc_component_get_drvdata(component);
->>>
->>> +     arizona_jack_set_jack(component, NULL, NULL);
->>> +
->>>       priv->core.arizona->dapm = NULL;
->>>  }
->>>
->>> @@ -1382,10 +1384,10 @@ static int wm8998_probe(struct platform_device *pdev)
->>>       if (ret < 0)
->>>               goto err_pm_disable;
->>>
->>> -     ret = devm_snd_soc_register_component(&pdev->dev,
->>> -                                           &soc_component_dev_wm8998,
->>> -                                           wm8998_dai,
->>> -                                           ARRAY_SIZE(wm8998_dai));
->>> +     ret = snd_soc_register_component(&pdev->dev,
->>> +                                      &soc_component_dev_wm8998,
->>> +                                      wm8998_dai,
->>> +                                      ARRAY_SIZE(wm8998_dai));
->>>       if (ret < 0) {
->>>               dev_err(&pdev->dev, "Failed to register component: %d\n", ret);
->>>               goto err_spk_irqs;
->>> @@ -1407,6 +1409,8 @@ static void wm8998_remove(struct platform_device *pdev)
->>>       struct wm8998_priv *wm8998 = platform_get_drvdata(pdev);
->>>       struct arizona *arizona = wm8998->core.arizona;
->>>
->>> +     snd_soc_unregister_component(&pdev->dev);
->>> +
->>>       pm_runtime_disable(&pdev->dev);
->>>
->>>       arizona_free_spk_irqs(arizona);
->>>
->>
-
+diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
+index 0b08eab90006..1a5cc1a35433 100644
+--- a/drivers/gpu/nova-core/vgpu/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/commands.rs
+@@ -40,6 +40,7 @@
+     vgpu::{
+         fw::{
+             commands::{
++                encode_plugin_set_bme,
+                 AssignedVfVgpuType,
+                 VgpuProperties,
+                 VgpuPropertiesSchema, //
+@@ -245,3 +246,13 @@ pub(super) fn send_plugin_config(
+ ) -> Result {
+     rpc.rpc_call_nvkv(dev, RpcMessage::SetupConfigParamsAndInit, config)
+ }
++
++/// Update the bus-mastering state reported to the GSP plugin.
++pub(super) fn set_plugin_bme(
++    dev: &device::Device,
++    rpc: &mut PluginRpc<'_, '_>,
++    enable: bool,
++) -> Result {
++    let bme = encode_plugin_set_bme(enable)?;
++    rpc.rpc_call_nvkv(dev, RpcMessage::UpdateBmeState, &bme)
++}
+diff --git a/drivers/gpu/nova-core/vgpu/fw/commands.rs b/drivers/gpu/nova-core/vgpu/fw/commands.rs
+index 2e70cf8b25b6..7d67a1172d3d 100644
+--- a/drivers/gpu/nova-core/vgpu/fw/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/fw/commands.rs
+@@ -37,6 +37,7 @@
+ pub(crate) enum RpcMessage {
+     VersionNegotiation = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_VERSION_NEGOTIATION,
+     SetupConfigParamsAndInit = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_SETUP_CONFIG_PARAMS_AND_INIT,
++    UpdateBmeState = bindings::MESSAGE_NV_VGPU_CPU_RPC_MSG_UPDATE_BME_STATE,
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -329,6 +330,23 @@ pub(crate) fn encode_plugin_config_params(
+     Ok(encoder.finish())
+ }
+ 
++nvkv_encode! {
++    struct PluginSetBmeRequest {
++        bme_enable: Key<bool, 0x0100, u32>,
++    }
++}
++
++/// Encodes a plugin BME state update using the typed NVKV schema.
++pub(crate) fn encode_plugin_set_bme(enable: bool) -> Result<KVVec<u64>> {
++    let request = PluginSetBmeRequest {
++        bme_enable: enable.into(),
++    };
++
++    let mut encoder = Encoder::new();
++    request.encode(&mut encoder)?;
++    Ok(encoder.finish())
++}
++
+ // TODO: extract from bindings
+ #[repr(C)]
+ #[derive(FromBytes, IntoBytes)]
+diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-core/vgpu/instance.rs
+index 7000697f6900..381c1842d723 100644
+--- a/drivers/gpu/nova-core/vgpu/instance.rs
++++ b/drivers/gpu/nova-core/vgpu/instance.rs
+@@ -35,7 +35,8 @@
+         send_bootload,
+         send_cleanup,
+         send_plugin_config,
+-        send_shutdown, //
++        send_shutdown,
++        set_plugin_bme, //
+     },
+     fw::commands::{
+         encode_plugin_config_params,
+@@ -167,6 +168,7 @@ fn activate(&mut self, vgpu: &VgpuManagerInner<'res>) -> Result {
+         self.plugin_rpc.init_rpc()?;
+         negotiate_plugin_version(dev, &mut self.plugin_rpc)?;
+         self.configure_plugin(dev)?;
++        set_plugin_bme(dev, &mut self.plugin_rpc, true)?;
+ 
+         Ok(())
+     }
