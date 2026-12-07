@@ -1,124 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618506;
-	b=xlNwqgo0ejwJdgZQC/MN82Prqia/Mxa+uuy/6G3zEVUi5B5FYFuhhuoq48182XAqFGfc
-	 NuqecJuGCQlRG1vdFzEQK+WW6oqJOW8eNgl7z88NYY0L6haaa+T3xCayAJT5PesjgjJJU
-	 FpgT5lH9mzBOko8gP0j9kpsXM6rNz6qmXBj2Fyg4CvQxT0Qi1nSANGCbv8SAmt3ZtnbR2
-	 aoT/PiCPHJ2TyMOe07M3xm9NMc6On8pu8d9rfEeUsXURQIPhUzGeVOKCCPI4AeafJRHWq
-	 J8qN1GHi1IF5S/6jPrHeEwCmtH4zzLCNeT8JJmj2o2oIN9P8Vev/a31EzKzLT7GwKzg==
+	t=1796618512;
+	b=HK8XyhkXNT5DDD1tyh8xZXfgHWoboceaIlrtWLIETIUufHNC9P511hxDLEpMHGM/PrF4
+	 XNNQzQxX0BcutdlEDdETtW+8edHaZN/G1yY9H8hiY6uzdzC6XOlALlgL5FLvnpDU8K/nB
+	 BNMh1ZQ9bWhDZJXTEvTQ2n9axtwVH9Lew6UTl5ahiPEiYYCVFwljjH9t5lGSxjJKRzv9p
+	 JJdTrR8QtYKQFd+qa8zu9M161UEREZfhuK+hHAuXwBc0YoGWjMdxv2Ktg4ezQ5NMO0TRu
+	 J19RsQvVpJa5PjiDQ9/l+jYzQEC6Ug/ofVBhKn3bAu1yCJ11E5++N3I4wSfA3g6ohRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618506;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mQcV2bVwv+Wxktkt+Mu50HAXL9aaWEUPSymM0nMLEc0=;
-	b=uX7ASC67BV4HA58dgPK0uunu2wx2GPQXcnnBHIXXJDdT3fsI/lJxXrMjVwMArERraQy7
-	 IOu9xFY8wkoJyumyow/7O4m+exwe/55AgFFKd+6vROyt8/SFZMkYhBcXAomsFHZhPa9BH
-	 d9QuxT8/jhDzDrpMTwoF0FgTEcd/wNiMQS5NTleMdYaWj2V/Hc2JZCMoSTE4uR5cHUVef
-	 Y54m0dwT0cMDZwYiLUlfpb0VssZ7YHVEMRrpcQBWb+bQIcztOQ3kW8lb7T4LOgU8+wo4R
-	 y/DlTR2jYga9XN+NeCq3icJI4ANOtgkc96egdasURddSQYx/tvkS3CTVedHwa/acZGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618512;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=H3ESFkg2qW8OffeSGDYBmNs6uVGMLKS0kvsXbmhDwng=;
+	b=S8Cqz6IjmoSyn8N9HHXrvbwuEe1VDAH6DWcOv4syRo/mO91kQWIwjoDsFu1xUeTPzv7S
+	 mXiT3SqPpHAPedbUJNYXYvFGgzYezwELtviJdeWavQYoDOw7GFai9YosK10IBtNbDjGz1
+	 5IAz0zsrIc/ct4RKqEikjm9rDDKoI8CqUT7LKrogM+Q4w9/hBNQqcJOB3l/mp9OSLFOoZ
+	 NMK/uQxCIu463LpfrH546qJBW2FTN9vzhJ3ntntdgs8cR3K5kQ6CyxBedehb//+f8IZoq
+	 sodolMZa0yuLjdNgzSO1zka6Nj93SfxboVDL0y6rlXSep2HoaSh+H56uhqdpepXt8Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="odn85/K7";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="LgrQD/V/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl8b4lFm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C038160A383E
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 04:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C038160A383E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0A05760A2624;
+	Mon,  7 Dec 2026 04:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=odn85/K7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LgrQD/V/
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746KMT546596
-	for <linux-kernel@vger.kernel.org>; Mon, 7 Dec 2026 04:41:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=mQcV2bVwv+W
-	xktkt+Mu50HAXL9aaWEUPSymM0nMLEc0=; b=odn85/K7T5hjZDJ8IF8NC9QvDU5
-	I4DQ7u0JGngwFunwUVLythH2a8brW2lOc65+i1GtNRfgt2Ha3yQRnGb+jWm3vVIR
-	5ezpvgwov0/GYu/zNt1okjFTCrI7I8frnQ/ztiro94BzhJASuY8f6c4DT31WMSsp
-	awXoyTqkHc1ovj5So3mmJe9mvTPWym5ySK5jqF4DAUM1rL65JMDYweK6copAw+pW
-	k1Hbz6lhTt0sQSsZkjIc0GBlhEyPI7zGYsUp0yLK9fvMIv6EdjN4nTXMP/xwV24o
-	kZ0VZ204IBSosa3uQ0R5hNZYvI0b82yHncXv1IIreBperdE3ipWaSyeGgLQ==
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvwhcv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 04:41:44 +0000 (GMT)
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-84c4dce8182so3480454a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 06 Dec 2026 20:41:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796618504; x=1797223304; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mQcV2bVwv+Wxktkt+Mu50HAXL9aaWEUPSymM0nMLEc0=;
-        b=LgrQD/V/o2WghW/0Vx1W/VvWXeeE37DcaI/VuhO/bWEzNnrByI/kru58ZKBo1hcxTC
-         Dlh9Tt3PW7IzcIzicPROCTc8Nl8Amon6jAFKHdXPwAW9G4zPGfaV2SUvNhL8FQ+7EPOd
-         RLQBfEtL8U7Y4UySf8pdamn1BKO/59JLlfGuNUVN9z7s4Uxpj+aEEK4pjuVXVMI8hUhL
-         V9ChkHIWHBu6JKbCAi02PbXdvPvfLeKejbnbdi/mKKa49zXAG2cxhAMsHo7xSWWYV7AP
-         1sttlXmJFZ6GzLBTfvyalgOw5pahhUqzj0PHAIn1cm1qbsz+HFgI9A3f2QeomljPMhfL
-         EG7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796618504; x=1797223304;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mQcV2bVwv+Wxktkt+Mu50HAXL9aaWEUPSymM0nMLEc0=;
-        b=Qul8ZDBMp2i6oor6QGcCUtLOeOlQ3Ql/ZvsG0qs6AaZr54KAn/+OF9oH0Fo+06XHaM
-         s9zS9vZsftm3C3tEvlN4xwb9+9kVo3ii/MJLhUd/ZcOYW4/VMByBj229SdpfBCUAWFol
-         ZO0tVvTzJOrbR0b3Xze6MAL83oNinuSRJze883/TEydUz1pIJDS4ZIZH1DLwLut4Ivz2
-         UTSnKI5f/kHpHn9urBAx3fb1eme9Q9veiDRU94UubYibIYLuDPPqSpd5Ci93Cs7b3CcR
-         uTv+8nhsf24VntkM9jRVUOuFwzj3fuVLXF5Mo42akZ3qmjmNkDcjcENl0MUyVLGBfuhl
-         Z6gA==
-X-Forwarded-Encrypted: i=1; AL+hErFCVQZqXFHIqiYqaE7SGEbXdoj1S01mkL/k3/StwHpNHN6UNs08TANaoUQKfxdHG+Cu86V4geAmunu0xr8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hmzqCg2sn5NHinhuJ0tS0zptRatig3vV2qYtJhYoFtHskHGzb
-	bZVmg0JeTORkWeXFvwAh1fr0osRwk4+ADE/e96PJsjN9LGF7YVOVVgkUuWxhPqmNQpQRrpEFJAn
-	IhG/u8XsLgWkB0y5FCldqkUnalwso50CfJyEbDLh2fcCLmKZDntFRa0w/Lcm434+aFxU=
-X-Gm-Gg: AZFdTZf5GXLQoAPr6H6fM56V7WFiYVSddNjXP52wE2KrzvoDto/e+5tZiIemha7Zm9g
-	boUB1AZBREeDIrghhK1+P/DgtcCjvZkCB7eBWZKMlVE4B9HT1+URHFgHSGZyRB1ZTW82hZIYYWD
-	5czq0lO2y7O/tVX93+x4rw1f7cggzfrRHEtlBOAWc/qxC9frMn7RCE6Cb8tPB30+rWtPZLlFsDi
-	hmR7dErZ620OT2q+puYjz0RhvTqp3Y9LLgbBDfD91xX2tLtMOJRoJEpr2vbf9hgzYp+sLmSiwio
-	628vAZVHPlQrnL+HwEDKfDHLoumSM6rUw5AGLrSZ82VbzEaA4i/tysus8zs2uWNqN7MgnfBE919
-	/Daibl7dohzitarEeWebQVo1prlWbypR5pezXNRM4blt6oj3ru0Vdue7Lf78Cw1BYp4FlRl427y
-	FYX6rnfXm6cCZYbNWJiQQbkb0MCqo=
-X-Received: by 2002:a05:6830:2e13:b0:84c:85e8:f922 with SMTP id 46e09a7af769-863f8a3009dmr10658786a34.26.1796618503969;
-        Sun, 06 Dec 2026 20:41:43 -0800 (PST)
-X-Received: by 2002:a05:6830:2e13:b0:84c:85e8:f922 with SMTP id 46e09a7af769-863f8a3009dmr10658762a34.26.1796618503543;
-        Sun, 06 Dec 2026 20:41:43 -0800 (PST)
-Received: from hu-eserrao-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm9673591a34.16.2026.12.06.20.41.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:41:43 -0800 (PST)
-From: Elson Serrao <elson.serrao@oss.qualcomm.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Rob Herring <robh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Elson Serrao <elson.serrao@oss.qualcomm.com>,
-        Peter Chen <peter.chen@kernel.org>,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Subject: [PATCH v11 2/5] usb: misc: qcom_eud: add per-path role switch support
-Date: Sun,  6 Dec 2026 20:41:26 -0800
-Message-Id: <20261207044129.1730979-3-elson.serrao@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207044129.1730979-1-elson.serrao@oss.qualcomm.com>
-References: <20261207044129.1730979-1-elson.serrao@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl8b4lFm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 334A71F00A12;
+	Mon,  7 Dec 2026 04:41:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796618511;
+	bh=H3ESFkg2qW8OffeSGDYBmNs6uVGMLKS0kvsXbmhDwng=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gl8b4lFmwSFYqFmtofQjbsfE4gyDLeXtSeBA9lQa3MrzkwORLY1FjxdpD5tpLXR9M
+	 c/Cr4QPGEiVHMl7e8XAzxNgkuKC135PEAOYQpGR9OZ1kNreRGLr2tJKRYt4uXqeE3x
+	 XPHcBh+GQo2O24eL7qN/in8H8E5uYWsz/+IHSBfr2bnOc7tdstUNhcT1UJ8T2u4Q6c
+	 qyFw1eXdB9B0ADbEx5Qyy8ucfbWpRTY1pVK18EojEjXwmXL/8hOWzrdrlHBrK/JkTl
+	 autXYmgMQstJusZiATRv8OpRxArB9oQYPT5utqQHXKoDjJV/c4kADyfwdcqw0BTGQN
+	 gA7iiPAbA7lhg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v11 14/29] runfd: Add core infrastructure
+Date: Mon,  7 Dec 2026 06:40:27 +0200
+Message-ID: <20261207044042.3902629-15-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,231 +133,281 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: MLLjCdhdNBz-yp1u9jkQMiguquEpZ-6E
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfX9/F496C7/W4U
- 7+6B1hAFsvUDQwf9B3j3AHFcKvaTT6LTfc/9Ldj6OEvPujCAz4o+A9QRy5oj47TrLQHpHnatxT7
- kim4bJLlZKKRw1WrX5wl7FT0nZwhHRJZFbnLs2+xu9IOiSZZbRUte7M6eUT8bqqz6iiA6RIfbEI
- jppasv5Cxbaur72G0uI05fBfPKvASCkx3p70FYsC5MO99jx2PKnCxLEQpNuV1JABPyEU3iB/rCI
- z8QYlnL4Rsyi73YZcMMefP/96RaZng2iRjtR4qCuL/RMjlYWr2obiINFS0x43bfht6SYDypNlJo
- YU7c2xwi715UWe2IcnFI/SVZNFLnAy62cYDTVCvLFGh92Slp0HPGjg0/8L0Pwwrt6ZMjy7Hnphc
- 4vy6ES/t/vJ0ya0sYk5hibvD5h0A7Q3pfUMb5E197ug0gWT5OQA/3amEzkQLHwYWNZAeTxGQqi1
- XcM5FL214/N9FurgdhA==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b163908 cx=c_pps
- a=OI0sxtj7PyCX9F1bxD/puw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=bTsxaXX5LqAJq7Yjil8A:9 a=Z1Yy7GAxqfX1iEi80vsk:22
-X-Proofpoint-ORIG-GUID: MLLjCdhdNBz-yp1u9jkQMiguquEpZ-6E
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMCBTYWx0ZWRfXwMbJ+1jgfP9X
- PTpvbWGlLr7UVlIvPs4A9imKhn3Vw2ozKGctiozdeybjAx2qefUC1wZzefN4TCXqAeXLfRI6A6E
- Q9IG9Gm/VSrvmNLGcC07JevqKsqjr9w=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070010
 
-The EUD hardware can support multiple High-Speed USB paths, each connected
-to different USB controllers. The current implementation uses a single
-chip-level role switch, which cannot properly handle multi-path
-configurations where each path needs independent role management. Since
-EUD is physically present between the USB connector and the controller,
-it should also relay the role change requests from the connector.
+Linux namespaces can be created and entered individually, but userspace
+orchestrators lack a single control object that binds a full detached
+namespace set and an init process lifecycle behind a pollable file
+descriptor. Because this object manages process lifecycle, wait and
+signal delivery, VFS mount delegation, and LSM state rather than
+representing an nsfs namespace entity, model it as a distinct run
+abstraction.
 
-Restructure the driver to support per-path role switches and remove the
-chip-level role switch. Additionally, as EUD need not modify the USB
-role upon enabling, remove the unnecessary role switch call from
-enable_eud().
+Add struct run, its lifecycle states, reference counting, uAPI
+flags, and anonymous inode file operations under CONFIG_RUNFD. Drop
+active and passive namespace references on final release, send SIGKILL
+to the run init thread group on close when RUNFD_AUTOKILL
+is set, and report EPOLLHUP from poll() once the run reaches
+RUNFD_DEAD.
 
-Reviewed-by: Peter Chen <peter.chen@kernel.org>
-Tested-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/usb/misc/qcom_eud.c | 107 +++++++++++++++++++++++++++++-------
- 1 file changed, 88 insertions(+), 19 deletions(-)
+ include/linux/runfd.h      |  25 +++++++
+ include/uapi/linux/runfd.h |  22 ++++++
+ init/Kconfig               |  10 +++
+ kernel/Makefile            |   2 +
+ kernel/runfd.c             | 146 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 205 insertions(+)
+ create mode 100644 include/linux/runfd.h
+ create mode 100644 include/uapi/linux/runfd.h
+ create mode 100644 kernel/runfd.c
 
-diff --git a/drivers/usb/misc/qcom_eud.c b/drivers/usb/misc/qcom_eud.c
-index ce7469aa21b3..b5334665ba33 100644
---- a/drivers/usb/misc/qcom_eud.c
-+++ b/drivers/usb/misc/qcom_eud.c
-@@ -46,12 +46,16 @@ static const char * const eud_port_names[] = {
- struct eud_path {
- 	struct eud_chip		*chip;
- 	struct phy		*phy;
-+	struct usb_role_switch	*controller_sw;
-+	struct usb_role_switch	*eud_sw;
-+	struct device_node	*np;
-+	enum usb_role		curr_role;
-+	char			name[16];
- 	u8			num;
- };
- 
- struct eud_chip {
- 	struct device			*dev;
--	struct usb_role_switch		*role_sw;
- 	void __iomem			*base;
- 	struct eud_path			*paths[EUD_MAX_PORTS];
- 	phys_addr_t			mode_mgr;
-@@ -141,7 +145,7 @@ static int enable_eud(struct eud_chip *priv)
- 	writel(EUD_INT_VBUS | EUD_INT_SAFE_MODE,
- 			priv->base + EUD_REG_INT1_EN_MASK);
- 
--	return usb_role_switch_set_role(priv->role_sw, USB_ROLE_DEVICE);
-+	return 0;
- }
- 
- static int disable_eud(struct eud_chip *priv)
-@@ -293,12 +297,15 @@ static irqreturn_t handle_eud_irq(int irq, void *data)
- static irqreturn_t handle_eud_irq_thread(int irq, void *data)
- {
- 	struct eud_chip *chip = data;
-+	struct eud_path *path;
- 	int ret;
- 
-+	path = chip->paths[chip->port_idx];
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+new file mode 100644
+index 000000000000..57fe336b2cb8
+--- /dev/null
++++ b/include/linux/runfd.h
+@@ -0,0 +1,25 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
 +
- 	if (chip->usb_attached)
--		ret = usb_role_switch_set_role(chip->role_sw, USB_ROLE_DEVICE);
-+		ret = usb_role_switch_set_role(path->controller_sw, USB_ROLE_DEVICE);
- 	else
--		ret = usb_role_switch_set_role(chip->role_sw, USB_ROLE_HOST);
-+		ret = usb_role_switch_set_role(path->controller_sw, USB_ROLE_HOST);
- 	if (ret)
- 		dev_err(chip->dev, "failed to set role switch\n");
- 
-@@ -309,11 +316,32 @@ static irqreturn_t handle_eud_irq_thread(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
--static void eud_role_switch_release(void *data)
-+static int eud_role_switch_set(struct usb_role_switch *sw, enum usb_role role)
- {
--	struct eud_chip *chip = data;
-+	struct eud_path *path = usb_role_switch_get_drvdata(sw);
-+	int ret;
++#ifndef _LINUX_RUNFD_H
++#define _LINUX_RUNFD_H
 +
-+	/* curr_role tracks the role from EUD's point of view */
-+	path->curr_role = role;
++#include <linux/types.h>
 +
-+	/* Forward the role request to the USB controller */
-+	ret = usb_role_switch_set_role(path->controller_sw, role);
-+	if (ret) {
-+		dev_err(path->chip->dev, "failed to set role %s for port %u: %d\n",
-+			usb_role_string(role), path->num, ret);
-+		return ret;
++struct file;
++struct nsproxy;
++struct pid;
++
++#ifdef CONFIG_RUNFD
++bool runfd_is_file(struct file *file);
++#else
++static inline bool runfd_is_file(struct file *file)
++{
++	return false;
++}
++#endif /* CONFIG_RUNFD */
++
++#endif /* _LINUX_RUNFD_H */
+diff --git a/include/uapi/linux/runfd.h b/include/uapi/linux/runfd.h
+new file mode 100644
+index 000000000000..f46a757b1159
+--- /dev/null
++++ b/include/uapi/linux/runfd.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++#ifndef _UAPI_LINUX_RUNFD_H
++#define _UAPI_LINUX_RUNFD_H
++
++/**
++ * enum runfd_flags - Flags for runfd()
++ * @RUNFD_AUTOKILL:	Send %SIGKILL to run init on final fd release.
++ *
++ * Every run created by runfd() allocates a full set of
++ * detached namespaces owned by a fresh user namespace and sets %O_CLOEXEC
++ * on the returned control file descriptor.
++ */
++enum runfd_flags {
++	RUNFD_AUTOKILL	= 0x00000001,
++};
++
++#endif /* _UAPI_LINUX_RUNFD_H */
+diff --git a/init/Kconfig b/init/Kconfig
+index c8a7cfa60a6e..19aa5561c4be 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1281,6 +1281,16 @@ config NET_NS
+ 	  Allow user space to create what appear to be multiple instances
+ 	  of the network stack.
+ 
++config RUNFD
++	bool "Container run descriptors"
++	depends on USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
++	help
++	  Allow user space to open and manage isolated runs and their init
++	  process lifecycle through an anonymous-inode control file descriptor
++	  via runfd(), waitid(P_RUNFD), pidfd_send_signal(),
++	  RUNFD_GET_NSFD, RUNFD_SHARE_NSFD, FSCONFIG_SET_RUNFD, and
++	  clone3() with CLONE_INTO_RUNFD.
++
+ endif # NAMESPACES
+ 
+ config CHECKPOINT_RESTORE
+diff --git a/kernel/Makefile b/kernel/Makefile
+index 4ff92e24680c..eb39bd150903 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
+ 
+ obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
+ 
++obj-$(CONFIG_RUNFD) += runfd.o
++
+ $(obj)/configs.o: $(obj)/config_data.gz
+ 
+ # .config is small, so it is compressed with gzip rather than the image compressor.
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+new file mode 100644
+index 000000000000..8687dc1c3652
+--- /dev/null
++++ b/kernel/runfd.c
+@@ -0,0 +1,146 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++/**
++ * DOC: Overview
++ *
++ * A run is one instance of a container, from setup through init exit.
++ * ``runfd()`` creates a run and returns its control file descriptor before
++ * any process starts. Namespaces can be configured through file descriptors
++ * before ``clone3()`` starts init.
++ */
++
++#include <linux/poll.h>
++#include <linux/refcount.h>
++#include <linux/spinlock.h>
++#include <linux/wait.h>
++#include <uapi/linux/wait.h>
++#include <linux/file.h>
++#include <linux/fs.h>
++#include <linux/anon_inodes.h>
++#include <linux/runfd.h>
++#include <linux/sched/signal.h>
++#include <linux/sched/task.h>
++#include <linux/slab.h>
++#include <linux/syscalls.h>
++#include <linux/uaccess.h>
++#include <linux/mnt_namespace.h>
++#include <linux/nsproxy.h>
++#include <linux/ns_common.h>
++#include <linux/nsfs.h>
++#include <linux/pid.h>
++#include <linux/pid_namespace.h>
++#include <linux/time_namespace.h>
++#include <linux/user_namespace.h>
++#include <linux/idr.h>
++#include <uapi/linux/runfd.h>
++
++#define RUNFD_ALL_FLAGS	RUNFD_AUTOKILL
++
++/**
++ * enum runfd_state - run lifecycle states
++ * @RUNFD_NEW:	Build phase after ``runfd()`` before any
++ *			process has entered. ``RUNFD_SHARE_NSFD`` is
++ *			permitted, and ``"/"`` must be mounted in the mount
++ *			namespace before entry.
++ * @RUNFD_STARTING:	Bootstrap phase while the first
++ *			``clone3(CLONE_INTO_RUNFD)`` call creates PID 1.
++ *			Concurrent callers wait killably; reverts to
++ *			%RUNFD_NEW if ``copy_process()`` fails, or advances
++ *			to %RUNFD_RUNNING once PID 1 is attached.
++ * @RUNFD_RUNNING:	Live phase while PID 1 is attached. Subsequent
++ *			``clone3(CLONE_INTO_RUNFD)`` calls join the PID
++ *			namespace until teardown begins,
++ *			``RUNFD_GET_NSFD(CLONE_NEWPID)`` and
++ *			``pidfd_send_signal()`` are enabled, and
++ *			``RUNFD_SHARE_NSFD`` returns ``-EBUSY``.
++ * @RUNFD_DEAD:	Terminal phase entered after PID 1 exits and the PID
++ *			namespace has killed and reaped all member processes.
++ *			``poll()`` reports ``EPOLLHUP`` and
++ *			``waitid(P_RUNFD, ...)`` reports PID 1's exit status
++ *			without consuming it.
++ *
++ * State transitions advance from %RUNFD_NEW through %RUNFD_STARTING and
++ * %RUNFD_RUNNING to %RUNFD_DEAD, reverting from %RUNFD_STARTING to
++ * %RUNFD_NEW only if the initial bootstrap fork fails.
++ */
++enum runfd_state {
++	RUNFD_NEW	= 0,
++	RUNFD_STARTING	= 1,
++	RUNFD_RUNNING	= 2,
++	RUNFD_DEAD	= 3,
++};
++
++struct run {
++	refcount_t		usage;
++	int			exit_code;
++	struct user_namespace	*user_ns;
++	struct nsproxy		*ns;
++	struct pid		*init_pid;
++	spinlock_t		lock;		/* Guards run lifecycle state */
++	wait_queue_head_t	waitq;
++	unsigned int		flags;
++	enum runfd_state	state;
++};
++
++static void runfd_put(struct run *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	if (c->ns)
++		put_nsproxy(c->ns);
++	if (c->init_pid)
++		put_pid(c->init_pid);
++	if (c->user_ns) {
++		ns_ref_active_put(c->user_ns);
++		put_user_ns(c->user_ns);
 +	}
- 
--	usb_role_switch_put(chip->role_sw);
++	kfree(c);
++}
++
++static __poll_t runfd_poll(struct file *file, poll_table *wait)
++{
++	struct run *run = file->private_data;
++	__poll_t mask = 0;
++
++	poll_wait(file, &run->waitq, wait);
++
++	if (READ_ONCE(run->state) == RUNFD_DEAD)
++		mask |= EPOLLHUP;
++
++	return mask;
++}
++
++static int runfd_release(struct inode *inode, struct file *file)
++{
++	struct run *run = file->private_data;
++
++	if (run->flags & RUNFD_AUTOKILL) {
++		struct pid *pid = NULL;
++
++		scoped_guard(spinlock, &run->lock) {
++			if (run->state == RUNFD_RUNNING)
++				pid = get_pid(run->init_pid);
++		}
++		if (pid) {
++			kill_pid(pid, SIGKILL, true);
++			put_pid(pid);
++		}
++	}
++	runfd_put(run);
 +	return 0;
 +}
 +
-+static void eud_path_role_switch_release(void *data)
++static const struct file_operations runfd_fops = {
++	.poll		= runfd_poll,
++	.release	= runfd_release,
++};
++
++bool runfd_is_file(struct file *file)
 +{
-+	struct eud_path *path = data;
-+
-+	usb_role_switch_unregister(path->eud_sw);
-+	usb_role_switch_put(path->controller_sw);
-+	of_node_put(path->np);
- }
- 
- /*
-@@ -348,8 +376,11 @@ static int eud_find_tcsr_check(struct eud_chip *chip)
- 
- static int eud_init_path(struct eud_chip *chip, struct device_node *np)
- {
-+	struct usb_role_switch_desc role_sw_desc = {NULL};
-+	struct usb_role_switch *sw;
- 	struct device_node *controller_node;
- 	struct eud_path *path;
-+	const char *dr_mode = "";
- 	u32 path_num;
- 	int ret;
- 
-@@ -380,14 +411,61 @@ static int eud_init_path(struct eud_chip *chip, struct device_node *np)
- 				     "failed to get controller node for path %u\n", path_num);
- 
- 	path->phy = devm_of_phy_get_by_index(chip->dev, controller_node, 0);
--	of_node_put(controller_node);
--
--	if (IS_ERR(path->phy))
-+	if (IS_ERR(path->phy)) {
-+		of_node_put(controller_node);
- 		return dev_err_probe(chip->dev, PTR_ERR(path->phy),
- 				     "failed to get PHY for path %d\n", path_num);
-+	}
- 
- 	chip->paths[path_num] = path;
- 
-+	of_property_read_string(controller_node, "dr_mode", &dr_mode);
-+
-+	/* No role switch needed for fixed role controllers */
-+	if (!strcmp(dr_mode, "host")) {
-+		path->curr_role = USB_ROLE_HOST;
-+		of_node_put(controller_node);
-+		return 0;
-+	}
-+
-+	if (!strcmp(dr_mode, "peripheral")) {
-+		path->curr_role = USB_ROLE_DEVICE;
-+		of_node_put(controller_node);
-+		return 0;
-+	}
-+
-+	path->curr_role = USB_ROLE_NONE;
-+
-+	sw = usb_role_switch_find_by_fwnode(of_fwnode_handle(controller_node));
-+	if (!sw) {
-+		of_node_put(controller_node);
-+		return dev_err_probe(chip->dev, -EPROBE_DEFER,
-+				     "Failed to get controller role switch for path %d\n",
-+				     path_num);
-+	}
-+	path->controller_sw = sw;
-+
-+	of_node_put(controller_node);
-+
-+	path->np = of_node_get(np);
-+	role_sw_desc.fwnode = of_fwnode_handle(path->np);
-+	role_sw_desc.set = eud_role_switch_set;
-+	role_sw_desc.driver_data = path;
-+	snprintf(path->name, sizeof(path->name), "eud-path%u", path_num);
-+	role_sw_desc.name = path->name;
-+
-+	path->eud_sw = usb_role_switch_register(chip->dev, &role_sw_desc);
-+	if (IS_ERR(path->eud_sw)) {
-+		usb_role_switch_put(path->controller_sw);
-+		of_node_put(path->np);
-+		return dev_err_probe(chip->dev, PTR_ERR(path->eud_sw),
-+				     "Failed to register EUD role switch for path %d\n", path_num);
-+	}
-+
-+	ret = devm_add_action_or_reset(chip->dev, eud_path_role_switch_release, path);
-+	if (ret)
-+		return ret;
-+
- 	return 0;
- }
- 
-@@ -404,15 +482,6 @@ static int eud_probe(struct platform_device *pdev)
- 
- 	chip->dev = &pdev->dev;
- 
--	chip->role_sw = usb_role_switch_get(&pdev->dev);
--	if (IS_ERR(chip->role_sw))
--		return dev_err_probe(chip->dev, PTR_ERR(chip->role_sw),
--					"failed to get role switch\n");
--
--	ret = devm_add_action_or_reset(chip->dev, eud_role_switch_release, chip);
--	if (ret)
--		return ret;
--
- 	chip->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(chip->base))
- 		return PTR_ERR(chip->base);
++	return file->f_op == &runfd_fops;
++}
 -- 
-2.34.1
+2.47.3
 
