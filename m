@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644398;
-	b=yNw5/vkXbZjGwbTRRljGtIxnU43HBllokTFeDGQXlh4csYY7RAufBHzrFGtkKm/l7+sB
-	 kOiIDzcUlqvYCfFmjbVhprWwsY5n8j0GDf2yGvKbbkvpcGY3UivbHQQ4EacUlFl7DXGqo
-	 MaG+7u0GnG8eIxYy02BdWmylPas+V5utzl+GypMfwrp/XZgZS8i9Yb/I4QbQ1K26BqB3J
-	 fPKUSi4k5oJpzky6MwRkSY7tehcqkilgihXeLCYYCIMwsrAUJd1KMB9p1drsxi2kK0zW/
-	 DzlN6jKGofsntYn1afhTEZHifjwc1e24homl9Sfp6Uo/C5F+CLoMV1Cx6rS5z6V9gpQ==
+	t=1796644526;
+	b=1nB7vGQdIozRYSl4CZAy1rPu+3pnXoBJK1u7yosRknM3b7ppW8FxBKryBHeVdqKDfhaG
+	 vZEa6T1QrusG7bFAfFTw+utZRhxbFiupsE9J7LUxcD2hcKTN3Xx4m7X8sy6w55j4ISRTK
+	 mT0uVFrEaadufhOkLfZmvZ/5Csbsen1RrBoqKAnrtiKM31hyXkphkluZMapr58d0c9kF/
+	 fbOMW3Pdjt4Smj7HyGTOqPf3gXEBpRKa+2OgksTOmXot9V3H4HxziY55RjffaahXedYA+
+	 HKtKdWnZFTsAoUGWBwXKDeBv9a4+UG5w7qkPB25baCiRfAFnx5Kjy4ZRMVxZiwhMIkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644526;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=j6oZWOF8PqcnXrLhCZ2b/018Y3P0VPQX1y9lxV5/MLM=;
-	b=ZczdMYnFDF516b7ZFZYxceyOsgRMPsyT9S1t0xxzchyyR7k3wz1ks+3jtUdRwX6Jyn8q
-	 3baXcJFc4Dbm3MJgl3hrvaFCT5771FGyavK8tyM2cAl1EHKl/K8sYOAaMh8PlAX7khQJr
-	 lM6J+3wxa2eslxZ8Dns1WI3K8SDU5KEegFDYxRpdsIwVHqY3S0GzpmYgteueMcg/WO9t3
-	 JyZoN1BFviM5uixG9KXgK4hu4+IWtuYrp0epFYl5sx0+n7mxZ5pjMfxNlRegR66p6RneS
-	 a2RaDb2YU4BrJkXEo/F3okj2oY01/7LZ1rXbuRL/Vgsq4pr650nI1fDfkWjLKDzbz6Q==
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:Date:Message-ID;
+	bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
+	b=y4gCvNsKAg6+uUihBNi8YQ6Lsb6espCpA4VfuGMa1/IyiDgDlzZMs/FyO1OxzMaGerbs
+	 Fwy852nmN5zIa2VUyx2YRuXq535laPlHYodzTqP4fqcqOExOt7Bhc8UWQaire9fWHVY5J
+	 PtPNVEHZYWaUR7T4NTq6GLZUtLCDdNbDAVS3PfS3oz7QgA2ai/oOV7+QoHmmEG9EJ3TAu
+	 TJikv9tPPkXyXV37ClDtdgqCOIRkKYC5DDkm1PoLcJ+ehJlEecBtbSbrfBS+H43cX+iB/
+	 YLZUdZfTWdUZEeOrGn8LMfSci50we48lstYEcKtkZ2eruy/Cw11EFcMoiQ9suCYzJUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=taRBbuQV;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZCjJULU;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE92606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE92606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668CB606A31D
+	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668CB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=taRBbuQV
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce14634f546so445886a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:53:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZCjJULU
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f06ff94acfso21241945ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:55:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644397; x=1797249197; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j6oZWOF8PqcnXrLhCZ2b/018Y3P0VPQX1y9lxV5/MLM=;
-        b=taRBbuQVF2LiLpaltjP5eeaOtyHQ2Fc7V/28lyBYsuE/HWfUU+YiZOg4MXvuXDQ0EU
-         mSO4ZBAXLY885TwnHwhGDBA5e+EH1+90YFqVCM6dS0Vtav94mbfZvZyXUmYmSREUivfA
-         SfL+lTjVcQ0qhIC3q5I05BT3C/8sI0FrtoWF9NFi4go8a0vqDC0n+kdQlUveGviUV6XR
-         9u91gaD5f40pdKVktM75LaneSSiAY5Dyv8JmNnGQTtt9YxE1Kk++YRdpLeDkUweCYb5q
-         vedDUTjSceYuRxhh1ijtY4QGtnkzyzt1GrTKUsFyKURH2lFXz1RNdqGDmsWh/Cg0UUbw
-         zdEw==
+        d=gmail.com; s=20260707; t=1796644526; x=1797249326; darn=vger.kernel.org;
+        h=message-id:date:mime-version:content-transfer-encoding:content-type
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
+        b=DZCjJULUJDugU0mZCe0WSOv5o81NddlyUdk3uonWUWzrEBGQiYLmtGYXYxdwaGwYty
+         uxYD39ha0zuSyhnL/xwokV/9bmmTBTBXEGldvbTap92Z/u3htSZfpD6K0ge1VzVwVsvs
+         QEufuVHe9EPaEDF/ZkRIyjeuqWIC8un8JGQmBj8QMuYbUSjrKHbCJIf72DZoT2ZM/wP9
+         hN2Sr1tKXmUL/NGz2/malohnrnRubu0Osq2prXKL0Kq4NhPj+EPJH+Tz8287I46Ezj2b
+         zsWUPrjP7PkiUjAFKtnFvvGJKwP+DTKHYfDh08gTaKU6y8rDiAN5s4TOlFmQl/aewiXQ
+         O/Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644397; x=1797249197;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j6oZWOF8PqcnXrLhCZ2b/018Y3P0VPQX1y9lxV5/MLM=;
-        b=hzPbi/m+HBN9SmK7ja2klxGGI3W6p+dk68A/TyTNWS+SrVwunno+8qL3Oac0UpZxOD
-         ItAEhys1KWnT97Xt8p+8ulLpmjvPsioU0xFUeRXFdCNbiuLOCgoVB47qsZIZCzLrq1DZ
-         3KkDOGHv+n06653i3BOe2p0b3V6dcV00WGn1Oy1Efn2RYiDl8d96GMRDib2Z8SqA1WCp
-         CPD+SBJRCYMsxE+KCKj4tA+LVxBJi/VLLV3ezBsDy9tc5wKCUMKBxLpuj0cWtIgMPifw
-         /ciUR0Oldbfd0hqfJFVL6QKmsgzhs3aSm3BES3OcK+hX7g7HadKwl4hkCoSeuuCWuW9A
-         HMSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBGvmeSMmX4YYTGJrYGROFQLeUCjv8PqJoQPtIf5mj1b/8sKX2qJqbxdCv72HkZqy18A3rtpTmilcRidQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+T1lW5mMF1VMsggcr8Tav5ObEEC3fAwF/YWTP2h4mkKpvr2+EJ
-	IazdojmBPG5d9AtT3IQuimqZaiygKg1Vj/Xr6i7ffo6daS1PZ/2/d1/R
-X-Gm-Gg: AZFdTZfKTqD6jiTiEjR603HIpdzF7xpyyKzrDlXR2ZUEZE9BU29zy64pa2GcQSIInz9
-	BwyvEX6RWO0SipBX4hz5pbbNbCYqHwj3CE27XyWhhiNpwUcVxpK9cw4xC3iF3J6fBfa7IZlf6L8
-	RR4LDNH63681UR4s05yIQepLmll7fpz4Qgpgq7VIAwkz1U8JDhIeE781puvqd+MpZderbrgeQas
-	RyJ3oz4kSKn3qrPcr72tb08EvzbzfbbykRuU6uv/U3h/0540eW6L66DobNzncm+XLaHt728Cork
-	WevySWwrcRWhUTAqwV/vYpKvv2zujDJ9pMOZax1E7o1aJFaRUNgjUdmwQt530163kYUH44qj1VV
-	ATRyBdS9gaGqg1De0OUE1wg6MvQlVyvoS+g7cSXSMnM57LXjgQA5X3nK4pEdi+LggBqEIBYvrfg
-	f0qAhhSYUwf04bh8Q4dr859RKHSGc4EO11sh+SD1cctC/xEkrBl7/ipVZVmWWbiaHpFMcOnLQ3I
-	7nrHS6fkBfyPUNIYPfZPzKEG03SEZ29sN8qsDru7hYFP1GBx21P1fNViI5GWnOhY7CmoH4QGQP1
-	b+9k2oF2dC4YDrYMIZiu7RBKqZWK/Zg6QmVe1T6VfGmGhyMc+kaE
-X-Received: by 2002:a05:6a21:38f:b0:3e2:8b7b:ba77 with SMTP id adf61e73a8af0-41561939f88mr10330263637.21.1796644397427;
-        Mon, 07 Dec 2026 03:53:17 -0800 (PST)
-Received: from mediatek_vcodec_v3_final.eml ([177.2.22.192])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237f8df2sm4764451a12.28.2026.12.07.03.53.15
+        d=1e100.net; s=20260707; t=1796644526; x=1797249326;
+        h=message-id:date:mime-version:content-transfer-encoding:content-type
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e5kWsMISPypO9fQjLjVU4ScBBTx7E8PyIusqL1f65XQ=;
+        b=UJbdA0uyMz7u0u5ntZA23PFm0DTStDW1VzbG781q3UBHMx6457XGkngyo8x1qqJieq
+         3AEk1FWuxFst+PBYCAX/ieLojwn1jDdFVq/ZV6uWvJF0mZHENO+1NSgyRVHjLwbC48yA
+         os/HaNqmk1Z3Lph0YHmry2gtpBmeNLWBCM8tN2Lj4Mgr+qJ4BB84JB2KPRZx0V+07z4C
+         /Yu9vDFLmFbeJOF1Sx3xg+BdeJx7Ovzy07wWV/VV3J3SyimrgEUVYZ18XowhFxAIBvc9
+         w95pYJxGudcb7FkIxeNPH6fEmH1X0Xt3EvxMPIpKaJSSrKh/qdD/+akyjzrGbobC5bk/
+         yWGA==
+X-Forwarded-Encrypted: i=1; AL+hErHEd9TXsR881rkOkFiaA6VYYcOSyDEkJN4dNrQ1hy+kIhy/GS8e79yd7mImQHgGw2JJ+TQq9TrkbYMqZgI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSVmKcLlGsvkzN67d7nIjjyJdGYh3/E3rBZqDmbvjt/pCCsWVM
+	Z2aPei8/EH8omAgGyIbGWwI4NN4NSquzJ/+umJje/Gf4XSAFPPkq4slW
+X-Gm-Gg: AZFdTZcYFyw+aSnuaDb/t+BCVpqiHlbFoAWbyzYTp9aLd2yfJRe+Xfpvst6g9Mrb+J7
+	ECO+f71poH3Kd9GKLUOOKh7Vl5tY6epp9nBqc3iWSJSVfHObrddgXhrbEC/uQfDhM1NuI3Urmbu
+	AtYq6H/m49KyMRUkSfV1DUowa0P6qc85zsoSpvZ4Xaa5zGpzgj7tpy4EpiActOzr5UurLRZqU/W
+	zYCQdL9a2apiY089+9F98xVWLXl5pOimgG9/Xh4wqCAwLOAp4BukfCHNkC4qXNjvkiaGq6MA4vM
+	hTtKtqg4OtGlIphlB8+OO/fKbKf0mdT+FR+HqEFTAitLXkpD+VkV33agTl9ZE97J+wnBy2hBoJ+
+	JEZf6LN1hXCc2C2057w2Zpt2bIWE78tI6lqH+q0703FzTGYJ4rJCYsec3Os25P9bS2+udtYKZWn
+	yTxAN0Q9+0lMIi0+GsIScABcIM5EOM1yaBjN2b/ur2En9F6FqL8zDKaLWmOaGTVXbImLeDwSuLf
+	B+Ity5JEfs1f9LcUaOayFhPE7xVEe2eD7otbQMIs8ApvoVZFMC1/jyBbfP20l6B/tpu2P94mZ7U
+	xCRf11AvwSTyGT3C1MXCKQYCbi4ZEwttkqqGKjvDmqA3xrGFR4a2nbtKu4oUpuj6
+X-Received: by 2002:a17:903:46cd:b0:2e9:9a19:c43 with SMTP id d9443c01a7336-2f1ba16ba0fmr91828335ad.15.1796644525566;
+        Mon, 07 Dec 2026 03:55:25 -0800 (PST)
+Received: from DaejunLaptop.localdomain ([98.98.232.245])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa33sm48934385ad.13.2026.12.07.03.55.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:53:17 -0800 (PST)
-From: Wang Haoran <haoranwangsec@gmail.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen <andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] media: mediatek: vcodec: guard list_first_entry on empty fb node pool
-Date: Mon, 07 Dec 2026 19:53:10 +0800
-Message-ID: <179664439031.26828.7276152799574239356@gmail.com>
+        Mon, 07 Dec 2026 03:55:25 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: daejun7.park@samsung.com, Chuck Lever <cel@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Carlos Maiolino <cem@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, "Darrick J. Wong" <djwong@kernel.org>,
+ Dave Chinner <dgc@kernel.org>, Sergey Bashirov <sergeybashirov@gmail.com>,
+ Christian Brauner <brauner@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] exportfs, xfs, nfsd: map a whole pNFS block layout
+ in one ->map_blocks call
+In-Reply-To: <20261201082114.GC26856@lst.de>
+References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com>
+ <20261201082114.GC26856@lst.de>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,75 +106,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 07 Dec 2026 20:55:16 +0900
+Message-ID: <179664451664.3.13114189307625651250@gmail.com>
 
-Fix a possible NULL pointer dereference when the available frame buffer
-node pool is exhausted.
+On Tue, Dec 01, 2026 at 09:21:14AM +0100, Christoph Hellwig wrote:
+> On Thu, Nov 26, 2026 at 10:52:24AM +0900, Daejun Park via B4 Relay wrote:
+[...]
+> Can you supply a git tree with all the base patches applied?  Right now
+> I have a bit of a hard time getting everything together..
 
-vp8_dec_finish() and add_fb_to_free_list() call list_first_entry() on
-inst->available_fb_node_list, which returns a wild pointer instead of
-NULL when the list is empty. Switch them to list_first_entry_or_null()
-and bail out when the pool is empty, matching get_disp_fb() and
-get_free_fb() in the same file.
+Sure, here it is:
 
-Found by static analysis. No reproducer on real hardware.
+  https://github.com/Daejun7Park/linux.git xfs-nfsd-map-blocks-v2
 
-Fixes: d1fad85f5af3 ("[media] vcodec: mediatek: Add Mediatek VP8 Video Decoder Driver")
-Link: https://lore.kernel.org/r/20261023075633.3662574-1-lixicaicai@gmail.com
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
----
-v2: add Link: tag referencing the v1 submission, as requested by the
-    media CI. No code change.
+The tip is db9554c06019. It is nfsd-testing at 6f174a0eca19 with four
+patches on top: the two fixes posted separately (nfsd max file size,
+xfs delalloc past EOF) and v2 1/2 and 2/2. The other two fixes are
+already in that nfsd-testing.
 
-v3: use the "media: mediatek: vcodec:" subject prefix and shorten the
-    commit message, as requested by the maintainer.
+The xfs fix in this tree is the posted v1, without the changes you asked
+for. I will answer your comments on 1/2 and 2/2 separately.
 
- .../mediatek/vcodec/decoder/vdec/vdec_vp8_if.c     | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-index fd15d462b168..ba34c71f7423 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp8_if.c
-@@ -308,15 +308,23 @@ static void vp8_dec_finish(struct vdec_vp8_inst *inst)
- 	}
- 
- 	/* available_fb_node_list -> fb_use_list */
--	node = list_first_entry(&inst->available_fb_node_list,
--				struct vdec_fb_node, list);
-+	node = list_first_entry_or_null(&inst->available_fb_node_list,
-+					struct vdec_fb_node, list);
-+	if (!node) {
-+		mtk_vdec_err(inst->ctx, "no available fb node");
-+		return;
-+	}
- 	node->fb = inst->cur_fb;
- 	list_move_tail(&node->list, &inst->fb_use_list);
- 
- 	/* available_fb_node_list -> fb_disp_list */
- 	if (inst->vsi->dec.show_frame) {
--		node = list_first_entry(&inst->available_fb_node_list,
--					struct vdec_fb_node, list);
-+		node = list_first_entry_or_null(&inst->available_fb_node_list,
-+						struct vdec_fb_node, list);
-+		if (!node) {
-+			mtk_vdec_err(inst->ctx, "no available fb node");
-+			return;
-+		}
- 		node->fb = inst->cur_fb;
- 		list_move_tail(&node->list, &inst->fb_disp_list);
- 	}
-@@ -352,8 +360,10 @@ static void add_fb_to_free_list(struct vdec_vp8_inst *inst, void *fb)
- 	struct vdec_fb_node *node;
- 
- 	if (fb) {
--		node = list_first_entry(&inst->available_fb_node_list,
--					struct vdec_fb_node, list);
-+		node = list_first_entry_or_null(&inst->available_fb_node_list,
-+						struct vdec_fb_node, list);
-+		if (!node)
-+			return;
- 		node->fb = fb;
- 		list_move_tail(&node->list, &inst->fb_free_list);
- 	}
+Best regards,
+Daejun
