@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639089;
-	b=XplICumaAd+90O9D5O+doorJPhqPOunukp69GGQoDftLp7qXynuwsKcsbT3KKx5ELVat
-	 Vc+8nx2tF95Nl0+/U+KV7jVP4LT7pyi025nXdnRouuW4eZXBDwoZEZND+IfpH5ATqCqh5
-	 xjbHfGdjJHGAU6ARzqO68yoNTsoE1POC0DM21Rt9VEz+1YiFVbjW/tOZ0/S+aYpvKT8Ks
-	 OZIR58podXfqIok5OyoCa0rEaLgzk8xvTCq+BR+saI1bc4Vt1xdZJzhB0gD3yb1Hd5P/i
-	 WqKulWD1o1X5A5q1dqFIDUsSD67W2av9BkZuktSqG2V+NvpBuqWCyPAqZLZi/Sg7tAQ==
+	t=1796639150;
+	b=LZYOIdFfPvRZtssX6z2n5MnimH7ovhwwny77d2lL55vymqE1BqZnPRGNhxWAu/HAhIT4
+	 RYATgOrexwK2zJZrGmAKu6/19N4tDsHT+FuVcNohlTdMt1NM5wfq58umUG3wwGX9BNFPi
+	 4vsWQ6ANKEnfZbSdAmu9PkJY7NSfkUPNnVScO8juNlxB4ZuT4vtgAyzOZpq9J17ancuve
+	 /GgtFxWhWbOqWKjrMcdYhpddEUBAiUlA7TaNVQsEf1f95cbZUa49B+mTSpojxZIMMRpE9
+	 QZu+Iv3tLwPxVSK5ojpAeXFm0DqDStn0hypBg/UrUJWqSfjmeCfj6j8LwrAb6SUo/NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639089;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=HE0aPeZ75myG0J+tR8sq3W5hgKMQgw/9t6LytODr9N0=;
-	b=EjcabcIjz4JqGmg+oXpQtMI1tTwq/og56NX8wJeKBxmDi22++mB9B+9qfWw3JwUG4j/3
-	 nhJVnryxzO7JBJ+1wUeLKuJ5o1l65YbzSwnwgpw9zG4MtyvxuPZ7xx4XVMuhmFkSD7Try
-	 MQfmwDPW7YmxjWm90Smuhw4/ZzOy7+1ZpLUnGy5HYwMEfbe7qTqY8iqAbBPXRvESfTer2
-	 X6y+URfCfSW6FPiRIA8NWf4aOv0daCQ72ftcZmxHS0psSxd673XFcNp9l0nm1JUaD0vrd
-	 KI/UC+C4E17yJfkDw5s0sOrDOxuv3PUqoH0LgwLx+2ie2qBxDUaY9yd/EE5KYrztlIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639150;
+	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qvewcnjVPFi/3oTJf7wr756A2MCK0Nl/oik4pRtA+Mk=;
+	b=KzC395WFR2IIUnc17KWpDYMHQNb/1FIAuksPyhG7C8Xku3q2g24AotRyaBDFllH2MGMv
+	 rtSmA0txlRJwZI98hDiMuphYaSerUTfabY9e2K0bDNknAUZYtQaf8TvAmF7URTJCXsfi5
+	 6FBiEFePmFhYP5NuWkGDYxFJnPDpaMB7JDutLhYhxC/liDLCeVmfEM2rRhTW9UXvy2Xjs
+	 IQ/vw17L/zCfZeA7VUJaEfiUG0+J3xBiYo9Qg+gLtw8OmxsPxTAeWMvreIfusxvInhw9M
+	 obPMAvgGUUjTHcn44Wd2ouv1h4L9DXULTN03xhJSh7QKVpsjUO8w0VUFFqPziR07SLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1CYtS68;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDOPHpKG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B1B606A31D;
-	Mon,  7 Dec 2026 10:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA49E606A31D;
+	Mon,  7 Dec 2026 10:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1CYtS68
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B661F0093B;
-	Mon,  7 Dec 2026 10:24:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDOPHpKG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907BF1F00A07;
+	Mon,  7 Dec 2026 10:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639089;
-	bh=HE0aPeZ75myG0J+tR8sq3W5hgKMQgw/9t6LytODr9N0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=j1CYtS68rQWHkkWDPq92oN01ayPRmpJQ80v64J7DLKkARlmdr5LpuT5H8h2XsvB+6
-	 qjxdWXhaT/BkZGBnkCoT41CckGn50s6DSUloLXuVgfnfT+bqeaCBs8jkCQcTzoIEVX
-	 REYMuhxCZ6LQm86OZWgnFmOQfDvIlXBuvJR1QYEF/ItVaD8MZjyCY2fd8GivdHLf4e
-	 iVNBpN8/9xUY9hPWM2Nf9VArP65fqpx7CMt7TrYidslvt8xEV5wiVit5ZqL9/rHT4G
-	 Wins8nwMSBqaMJkdNATrVWGU/Li6KrrdC2jROU67k9fWgr9ulCcPfXk8+bithSGtBb
-	 roCNPBA7PCNGQ==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Haipeng Lin <jimmie.lin@gmail.com>
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, daleyo@gmail.com, 
- Johan Hovold <johan@kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261204-mhi-sdx65-mbim-rfc-v5-1-d98d85fa2d7d@gmail.com>
-References: <20261204-mhi-sdx65-mbim-rfc-v5-1-d98d85fa2d7d@gmail.com>
-Subject: Re: [PATCH v5] bus: mhi: host: pci_generic: Add MBIM-mode config
- for generic SDX65
-Message-Id: <179663908681.52732.2917096168405365757.b4-ty@b4>
-Date: Mon, 07 Dec 2026 15:54:46 +0530
+	s=k20260515; t=1796639149;
+	bh=qvewcnjVPFi/3oTJf7wr756A2MCK0Nl/oik4pRtA+Mk=;
+	h=Date:From:Cc:Subject:References:In-Reply-To;
+	b=UDOPHpKG4jOX2OeRwTFnQLrQuwFQPHpwsQvgEuqYJMHeKF5jqWGG9LUdhlrnlZqGB
+	 HCwEk4kZtLlsspMsfQ+NM/fei6Zq9tIE+SePfnVF4lAds5b3DA4RV459ktjYhssgcY
+	 6A04wxlzlWM0JL1pseMBUnKCQch354KhQQxDEzWKmJ3pRG4N4tNMtzQB72BAwPsOPK
+	 26LiKpIcrgE3+jPV/0jzqW70o/pqakuTxBC9Od0H+aJC46NX6WeZUEBo0TLPeyNmp2
+	 og35t5asX45XXFaEfRFVLUPx5KzCH1Iy3LX7gXwpKDoSCEv+OniKQDS7saJfw+9Fi4
+	 np2ha2bZwS6bg==
+Date: Mon, 7 Dec 2026 10:25:46 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Philip Radford <philip.radford@arm.com>, linux-kernel@vger.kernel.org,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, arm-scmi@vger.kernel.org,
+	cristian.marussi@arm.com
+Subject: Re: [PATCH v1 0/1] powercap: arm_scmi: Keep protocol ops private to
+ each zone
+Message-ID: <20261207-paper-dingo-of-atheism-c7cae0@sudeepholla>
+References: <20261202083635.619055-1-philip.radford@arm.com>
+ <axYOKgGmYmx9D2wv@shlinux89>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,29 +59,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axYOKgGmYmx9D2wv@shlinux89>
 
-
-On Fri, 04 Dec 2026 01:02:25 -0500, Haipeng Lin wrote:
-> The Surface Pro 11 5G carries an SDX65 that enumerates with Qualcomm's
-> generic IDs (17cb:0308, subsystem 17cb:0308) but runs the MBIM-mode
-> firmware it ships with for Windows.
+On Mon, Dec 07, 2026 at 09:38:50AM +0800, Peng Fan wrote:
+> On Wed, Dec 02, 2026 at 08:36:34AM +0000, Philip Radford wrote:
+> >Hi,
+> >
+> >This patch addresses an SCMI bug reported by Sashiko. Global powercap ops
+> >were at risk of being overwritten with an ERR_PTR value if a subsequent
+> >zone failed during scmi_powercap_probe() in a multi-instance system.
+> >
+> >This patch stores the pointer in each registered zone to avoid this issue.
+> >
+> >Based on v7.4-rc3 and tested on a multi-instance scenario on an emulated
+> >setup.
 > 
-> Control is MBIM only (the QMI channel never answers), and data on
-> channels 100/101 is framed as MBIM NTBs: the modem reports a WDA data
-> format of raw IP with MBIM aggregation, up to 32 KiB downlink.
+> scmi_pm_domain.c and clk-scmi.c also use global pointer.
 > 
-> [...]
+> Do you plan to address them?
+> 
 
-Applied, thanks!
+I have one for scmi-reset and scmi_pm_domain locally but not yet clk-scmi.
+Thanks for pointing it out. I wanted to audit all the drivers before posting
+those fixes out, will do in next few weeks.
 
-[1/1] bus: mhi: host: pci_generic: Add MBIM-mode config for generic SDX65
-      commit: b5c67b7592d51a95abd6f6eec658d4f6c8f3db55
-
-Best regards,
 -- 
-மணிவண்ணன் சதாசிவம்
-
-
+Regards,
+Sudeep
