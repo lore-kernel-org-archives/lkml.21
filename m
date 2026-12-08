@@ -1,80 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745683;
-	b=zmixVa2pqbenOtgm6UCmiAr0+XKOwMZ5DbQziEZqnOd9eNKKYl6KTOsK/AZ1pmlO6+5a
-	 12ldQ7ju8Ad0NZiJJsUwkGJUiOL+2BZH5xHbFDOVmr9PHqckn2g/Vv1TJE1SeVD0h/glc
-	 QE6cHdjeE8etiyBefW8lqJSEASDvut7jPRFX0/yKU9V7ksFd6DKjnBRi5AClABCek4EVC
-	 fqyq3qm8aLmT0/OxAAApiUlaFO8JXbq7lpFCn5XDRaOhuJRxVeZV5bA7cycC9dc/o3aD+
-	 4YXeN4zhCAT4x5pqjwGa5gxxtiR7Z/OXy5H++M6c27twspogeH1DhQmwMdKm/V9VuvA==
+	t=1796745698;
+	b=azZ6ICTSEp4Oh4R2trlWomMQHeByRKvdOap+LZ+qe2aCmW88o1lwU6D4lG4rQSq2qfhh
+	 RgkFHTe0PjgO9RIl3HwQIJSa/XvTf/MUz3XBoclScOhJOxjRFCvPf6zNiCZK8a9tuuRcJ
+	 GR5ISjSVqsDsiECfILlGUvYPgiJZnsZQjAUFX4MdEzXowhIBRaNdMarK0VFafyxv2z8uA
+	 f93OcPYiBeaBee8MF8IQa32cmHqadYXlfiz2qjScn8mdiwF7jgxz5tWi7i+s0bHKbSkV1
+	 voTHBxItzF6NJVo5nC5EyUudfiGLkPJZDzh2HZrtFqO8nSEjvn5feaK1+hWnPKjyWkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745683;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=TDUbtyIJV/znqpuR7qsRIJ2KgTJhwFMJUqV0jaZ5Zuk=;
-	b=b4bXjK6oGTQPW65722CqCMasaZxjAUeTvANo53j2MmxmIw9cVLIwNY0sunizP0DwhfZo
-	 erVMPpkVWKfu6iP2BL/sMiCBygjW4laveSI7My3PSoZIMT2dUL7mcNsIanHKvhyeRhiCb
-	 iIYd1z9RhfgfyJl/DyDj2tboruGm27W0VXbbpeRqvx3QDw8b9oJLTh9P6UUfNUhUDp1pU
-	 TT2XCO8bAn4TJSCehoyOMNuDXNlRMNVcxrv2Fs+U9I1E0gR3Wn+dRiIBpRvWO/KIdI2jR
-	 N5Bh5LiTBcRHeVxlDMVi89wNldufaWu+/G+jAuYZPyY+2jQm1pRrqvMlcXZhakIY9JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745698;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
+	b=yuFZKfG+Y/sELN8sBI0SRVd06m2un9mVneKjAjByHsAUVyWzhqwzMRutSj3oEgP9oRPc
+	 ze/smi4ZfWaC5UE5kMQPVaMlad72qZU5T0oeaAzfcplupDCi3rPzhGNxFidMFLGexxxFU
+	 NMOwP+XqCmtzhfrtGXzOE1KtBfyDCpBEZxiKcaBN0sXoD7HCUkgXTh9m/kILPuqm8ddtQ
+	 g1IjHYnrNe8kEpezE0H32kkPSHft5MXJPhfqYHWW3KF7qgyyH0h68Fb1WVdpP8TD9Itx5
+	 mplXt/XnzVEd/QkFXffC9yG5IYYgK2qIu0df6QLoWv4KI7UnbbGgzPOV2PnA+nu9oZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="J/74BTXE";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B38E606A32D;
-	Tue,  8 Dec 2026 16:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B38E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056CB606A31D;
+	Tue,  8 Dec 2026 16:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J/74BTXE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796745683; x=1828281683;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=TDUbtyIJV/znqpuR7qsRIJ2KgTJhwFMJUqV0jaZ5Zuk=;
-  b=J/74BTXEZaMn6mXx/OYD4n3+OaRBEqznJN9ikLNFx/gxD8u+MBOdlq4x
-   pHwLtjVmZJhClPHNR1CQSvbY7N5cFDEzD2I3wgrad0T9DH20bQvpYOQCk
-   DYcUEGDbjL//WWkFJNPAF27riA/Zq+kSf3DJ7DLmGJJXi5wZ2qNQ0TcaQ
-   ne+k0GOJYbcOKGLDn8KiLeQRVUMTeXVmuxVE5rhsj8W1jW5CMp1XaPUIC
-   3KFg5zb48HSMmlKmT12vA7/Vyhyc39DYEShgTNI7oGL9Lj7QmQsOd8PQ3
-   fsDYbqHXmsbtGuF5A6iJfaAf0d1XArh2FzzXWkpdrOXSmBvd902unbNX6
-   w==;
-X-CSE-ConnectionGUID: nibFvjZxQRy9JIPli5Bq4w==
-X-CSE-MsgGUID: 2xuT+Y8bRVK9InJ8AccE3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5695311"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5695311"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:01:23 -0800
-X-CSE-ConnectionGUID: M1+tZJPHRj2//a9yZcNhAQ==
-X-CSE-MsgGUID: 2WDxo7qxRoSVoRltPDVoXg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14803122"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:01:20 -0800
-Date: Tue, 8 Dec 2026 18:01:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yu-Ti Kuo <yuti@eastwillow.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48101F0092B;
+	Tue,  8 Dec 2026 16:01:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745697;
+	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
+	h=From:To:Cc:Subject:Date;
+	b=kGDQ82tOfOU8RKTZskhAGvpWnBuiJCURCR9N7Z6GpzW7+/kdbIoza/PoV/aiPf0BQ
+	 3Z1sK8KKCit3D6KV4IRCmHspTLflml6ccNWYkgcCsvHWTS/SFJm3yBxUxB8YTUAmC1
+	 hSVZClbgBT6eAxQAT0/RMUhgZNsL6dbESPuYXiqHi6fUH2uukESEsQh3vBv8i9fSeC
+	 aDn8forWAmzhvUItQ4X/md7KYrJ1NbDC8B/40vG7ESWsdnS9J2F/HkFimc4V3kQshn
+	 bgR5zBeDalIeQzlcibebnxK+hJRlgs/bsEK1rNISFaS5rpmPv1ZphZCt6F9FzNvWCE
+	 L+gcQuBrtIG5A==
+From: Leon Romanovsky <leon@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Stefan =?iso-8859-1?Q?Br=FCns?= <stefan.bruens@rwth-aachen.de>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: Re: [PATCH v3 1/2] iio: adc: ina2xx: Fix 32-bit overflow in delay
-Message-ID: <axgpzp9dOUOqGPoD@ashevche-desk.local>
-References: <20261208143119.679788-1-yuti@eastwillow.dev>
- <20261208143119.679788-2-yuti@eastwillow.dev>
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 00/19] USB and other fixes from device trust series
+Date: Tue,  8 Dec 2026 18:01:10 +0200
+Message-ID: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,24 +90,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208143119.679788-2-yuti@eastwillow.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261208-usb-fixes-a47f5a040967
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 10:31:16PM +0800, Yu-Ti Kuo wrote:
-> In ina2xx_capture_thread(), 1000 * sampling_us can overflow a 32-bit
-> signed int, e.g. on INA226 with 1100 us shunt and 1100 us bus
-> conversion times at 1024x averaging (sampling_us = 2,252,800).
-> 
-> Passing the overflowed result to timespec64_add_ns() sign-extends it
-> to u64, stalling usleep_range() and hanging kthread_stop().
+This is subset of the fixes collected and two changes
+during development of driver trust functionality in
+driver core [1].
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Thanks
 
--- 
-With Best Regards,
-Andy Shevchenko
+[1] https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
 
+Cc: linux-wireless@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@suse.de>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-input@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Chris Lu <chris.lu@mediatek.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+To: Mans Rullgard <mans@mansr.com>
+To: Dan Williams <djbw@kernel.org>
+To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+To: Alexander Duyck <alexander.h.duyck@linux.intel.com>
+To: Bart Van Assche <bvanassche@acm.org>
+To: Lukas Wunner <lukas@wunner.de>
+To: Alan Stern <stern@rowland.harvard.edu>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Cornelia Huck <cornelia.huck@de.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Andrew Morton <akpm@osdl.org>
+To: Jeff Garzik <jeff@garzik.org>
+To: Nipun Gupta <nipun.gupta@amd.com>
+To: Nikhil Agarwal <nikhil.agarwal@amd.com>
+To: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+Leon Romanovsky (19):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
+
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |  14 +++
+ MAINTAINERS                                        |   1 +
+ drivers/base/base.h                                |   3 +
+ drivers/base/bus.c                                 |   9 +-
+ drivers/base/core.c                                |  32 ++++--
+ drivers/base/dd.c                                  | 117 ++++++++++++++++++---
+ drivers/bluetooth/btusb_main.c                     |  55 ++++++----
+ drivers/cdx/cdx.c                                  |   2 +-
+ drivers/input/gameport/gameport.c                  |  22 +---
+ drivers/input/serio/serio.c                        |  29 ++---
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |   2 +
+ drivers/pnp/card.c                                 |  12 +--
+ drivers/usb/core/devio.c                           |  12 ++-
+ drivers/usb/core/driver.c                          |  98 +++++++++++++----
+ drivers/usb/core/hub.c                             |   3 +
+ drivers/usb/core/message.c                         |  57 +++++++++-
+ drivers/usb/core/usb.h                             |   5 +
+ drivers/usb/serial/usb-serial.c                    |   4 +-
+ include/linux/device.h                             |   2 +
+ include/linux/usb.h                                |   2 +
+ include/linux/usb/serial.h                         |   4 +-
+ sound/usb/card.c                                   |   7 ++
+ 22 files changed, 379 insertions(+), 113 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git linus
+change-id: 20261208-usb-fixes-a47f5a040967
+
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
 
