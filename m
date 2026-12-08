@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723640;
-	b=lIyRyMSfMDnAFRaX51h9TiKE4ALYCnTTPHR4BTr2AlFRTe1AdEjB3qmuEWNdInj3wsyZ
-	 89Zcb+NQdejH8mS9V09gE+kPyoG2DclzQ5skNmrYDHAfB0zd1S2m56JTM0P5iBXxqE5D+
-	 FTsyqi+TIxllkxqgnRA/Td0CV5ViijGGByA8U/DEhGcLyz3ur1+S1agFKkBpkmZwJb8s0
-	 tFKKAJMcwKDO66CGjV1HQy+k1fhnPZw9AACRuNgxH89kaWChiZl3bj0AJNfWJLGY60Oqh
-	 7YDA8//c+v/nu1eIvFo1+ovDXdU79SQopdeFgOe7nV6zUrozKQXOLURRnxlTSssLFdQ==
+	t=1796723654;
+	b=nxN2YpqLKgFcC5j00pHZdaqsXdHQx3S1xT84RAxKondQZ3wnTzcvpRf4yDERB/08mziD
+	 05S6TNVLM7JrsnYd0nom+kCVlgqsUa0YLPPTRerrOyDXTk1fJCWc9zZxfFs3DGlSP1jAz
+	 aVhsON9ST6+rof4BBLHkBrYW4vuXX1q67tfuQQ7PdbOL09VjUoUVquqNfk41HV2x3djfj
+	 N7ix5+AYkNkUTn6nRgfC2XbiO8vT3SSWaWfJBNwZBWaA7HfwJHm5F5yx6psnhLDBHkbUq
+	 AXlurAbyYlhw7QJgYubHPpbHnRMQtKctKCZ/HC+V5qiW+EYon5vK3rXxKddH2+EkcNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723640;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fdOWCIwPhNDji3SEAD76Gji4N1L5q14xCJXB+bYay5w=;
-	b=s+icnuEr7ZNi+/W/dX4YhmYIV3z/GhMqrMxOcw6SwcBgwG8JrK2MCsd1yxm+NDIuXFxK
-	 21C+9X7HbU0NiSI6j7/8a3Dcir4c0z0gHdo1F1FdXPYkP4T6VS/TsKV/lrFYNUwIHxC03
-	 wlLhBGFlyGCAFeguMQD2tfG2X+8nSf8gQdfk+vsa5/G7NlNREfQQ1RZvv6mnByJvZYpZd
-	 i+BU9zzj2KSNhqOheOzkc6Jt8GcO2XCauzoOX940clFE1h/Qb0n7fSNy/e0K/8HsdlL2K
-	 QqzurWEBh3f0eeMZKycQEhWNUEirBLSdjh/+Qly9+cJrgFXgIIVk+gZL9M29STlRXNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723654;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=M7oEjm4wxyQ42l4zyAZjCF7insbQK7rG7YBntarZlGI=;
+	b=Ye1+qa5iQBkkfPV/HBly0BXrT+XRnBAvnNLFzsZqoUvUJE7JA3DE8I7dPpQuUluJnnxJ
+	 8di/kN0BgkmYCyV/NpysK3v+hXr8a/6ZBBpRsk03dxlrr3SM8Ab/b5YeeaBxilOYHhiV4
+	 U61w9LDI0fs2aY8AxR+ll4UgvXwdx1N/j0FdSyj4P7q6bwj78zgDI/csdld3C7Jaom1El
+	 HUtaeNd+VmzGE9ZsPvtPa2DY/zLCFvkUwMXaDA6d5AHfazTAN13LnaUtE/tRsItqw1LZT
+	 Q5slyaT+P1/5b2y7iOsWB5NP74SS2Gf/njKsK4H5MfXAAgivIfXntJF+ODpZSsRBDkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5ZvwHVJ;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=k8PoD9nl;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C07606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C07606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF893606A31D;
+	Tue,  8 Dec 2026 09:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF893606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5ZvwHVJ
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso36437325e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:54:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796723639; x=1797328439; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fdOWCIwPhNDji3SEAD76Gji4N1L5q14xCJXB+bYay5w=;
-        b=U5ZvwHVJgEb4vYrT6PbTn1WX2KGxxwsTy7WdmAb30rBcD4b7jUIEhUvP8PZMqleU2h
-         cmXdAnP2yLBPmCfopURrs9qBsDZABSZbnU/rIujHUBluOmfnDWZ8Z4Lc9VZtZPGy/DrJ
-         hQCOEw/+9mSRRu3qgPbCHkj+Y/IShdBcg5AUNU+5S9LTaZYld+q72VhAxUjvOmdmqmcU
-         Qel8KO3DXl+nIrKVvGkDQlKTdpQq3ieuKvDtOYASXiTNEPeqw8/Ckae8fsBfdHU1kdhD
-         oFhUKpw554mMytv6LEkwE0FdDmrjjvEeySYoKlo8MPi8iXu9yKFpuLNisjAqCEUwX3JO
-         012g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723639; x=1797328439;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fdOWCIwPhNDji3SEAD76Gji4N1L5q14xCJXB+bYay5w=;
-        b=pqMeU3NlWuoy+maP9YQ9slV6tUxly//jTyweKMzAHD0lIaqPqPENy6oEJclgSt+zUC
-         stw3oZUkPP8jMNLdo1ISqSBEDG9HRWh5pf8XlJ7N84d62qzdi0jkqYFqKWDbgmjw5QM3
-         t+4uY2vmHL6sKImzwjtNdE3hTom9IoH5KwXf8sEd15ADwaXevndMUkUJxIjVxD0BF0Jc
-         eo2v1pAEnQwKD8qOU+ndjHgJm43RscJwMnrjCFbOxp2WqAZyAdN8PLBHMD7YwwpvGV3x
-         EIEirrIHF1sBrnV9nt13PbexeO0IpSi/dx6xWIdxlk1NnhSjhBGQhlCsMQrZlogwsCsp
-         sIqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjEpPrHsSN4jg8xLqzSHK82KICTS7KYDh16mY22bx7Y7KCRI7d/qNm4OwPTFFBIMkj0//FTas7gT9zeQs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9x8Xn9IMWRyQ3+lAaeNW7PH1Pg8FcmrU7zGi+/pNWWFO2mPyJy
-	mIWfeR3yN9NFdnDNAhdaK/ENvr1ZFQD048OAt7SBTtiijB4+fAWPevI=
-X-Gm-Gg: AZFdTZcRKYtNQP2QBtH1rPgYNUY53WvRv/qg+jlMzSC8BCCOTWPG0+0RUGSNxgbfaBN
-	09lvqyv2kBASDKItQr/mJB/dUoHcud10k16lMTuMY6zEhQPJDzXeANcFmLSMvCj9xNk/xA8c4FT
-	f07Tqh901SW94qyc/8VqNHIqVz0TgODfX8DZWHOoDRDhpWw6QfwSa10mH75DJ9LUniPwTdRv4In
-	8Bk7G2afM4lFjXZ8RftvDldoWbpo1VwwMoCwfQH5ot5wdqag+ZOUFIAxQxgr5Bfsb3hh6TqkMCJ
-	q3Krj5ni93ktRNcIS1PDXpxiFgkNObDJPuZhWS+mq2A3J5OTOHVxwdqdzckRQ2jgltCMVIFSRuI
-	26gMB6eLAgcF8iy1WJ+b0AhIgcerMUWFJ73+zatF2gQ0i1923id2ozR5h44wukiLvzq+xOFwMJn
-	rWbAU3awwlMLwgxzr2T/afebO9/XN2fRAGYtZgs49lv709/CRbgILv1Pydz4KXm77DL6/RyaQx/
-	3JNVhy6/N5vAjSWaPnKk+xjhzTANEPfXL0grzVYJ+VZJ3UO14MgWEU44yfELwSgC62n3rXXrlx+
-	GyCrWCalndHsTVsz0E41X+uM26+ZAIdy7YsjzMD1EpJ+mkj6iMyyh8jdpAfW96BUfHk2gkzwcf7
-	dDSNO/fAExY/thnff
-X-Received: by 2002:a05:600d:82c1:b0:4bb:eed1:4c49 with SMTP id 5b1f17b1804b1-4bbeed14c66mr272743435e9.15.1796723638793;
-        Tue, 08 Dec 2026 01:53:58 -0800 (PST)
-Received: from localhost.localdomain ([151.43.59.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06be8ae7sm57290255e9.9.2026.12.08.01.53.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 01:53:58 -0800 (PST)
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Jonas Karlman <jonas@kwiboo.se>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/3] media: rkvdec: fix clk reference leak on unbind
-Date: Tue,  8 Dec 2026 10:53:39 +0100
-Message-ID: <20261208095342.67877-3-pavone.lawyer@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208095342.67877-1-pavone.lawyer@gmail.com>
-References: <20261208095342.67877-1-pavone.lawyer@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=k8PoD9nl
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5DB0C1A199E;
+	Tue,  8 Dec 2026 09:54:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 288F360259;
+	Tue,  8 Dec 2026 09:54:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5DF8111EA0A2C;
+	Tue, 08 Dec 2026 10:54:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796723650; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=M7oEjm4wxyQ42l4zyAZjCF7insbQK7rG7YBntarZlGI=;
+	b=k8PoD9nlNgqesCHX7/EmZ1SXz6Gjm4fZEw2cLH1kECkpnb6Y1KTvEMr8SAaP/ye4U0Qulh
+	LgZHtxCWdhYQU8RMexLKcm2vQDP2j3BMrP8vZStudrNpqjcak8zrXaik0XQtoZZNb9TROr
+	xX3CTwGU+Aw5tjBYJy2SJNpcDMvBQ7AzLpk1oxOEVWqQa2zNYtOOeR/HoSFtOmZbe9GSPm
+	MQlwB39KclNb1s7GeWJw0dCb7joB/mkUi5F3v/nrchZbpnQPPQ79qgiAO8HlItF8JBg5l9
+	lCblckC84PniPIIbYJcBllp6/RTmcLoTOEFS+khsTk/nH/7vCimlq9onE/JJ1w==
+Message-ID: <70162626-6571-4c6d-857c-b64a6d377216@bootlin.com>
+Date: Tue, 8 Dec 2026 10:54:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,62 +62,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v2 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
+ and VPWR regulator supply
+To: Conor Dooley <conor@kernel.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
+ maxime.chevallier@bootlin.com,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org
+References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
+ <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
+ <20261207-decipher-canola-d46222fee34b@spud>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261207-decipher-canola-d46222fee34b@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Jonas Karlman <jonas@kwiboo.se>
 
-remove() calls pm_runtime_disable() before
-pm_runtime_dont_use_autosuspend(), so the second call can never suspend
-the device: it reaches rpm_idle(), which returns -EACCES once PM runtime
-is disabled. The probe error path has had the two the other way round
-since the driver was merged.
 
-This shows up on an ordinary unbind, also of an idle device.
-__device_release_driver() resumes the device with pm_runtime_get_sync(),
-which marks it busy, and calls pm_runtime_put_sync() before .remove().
-rpm_idle() adds RPM_AUTO on its own, so that put only arms the 100ms
-autosuspend timer. pm_runtime_disable() then cancels the timer, and
-pm_runtime_reinit() relabels the device suspended without calling the
-driver back. The clk_bulk reference taken by rkvdec_runtime_resume() is
-never dropped, and a later probe does not reclaim it, so every such
-unbind leaks one enable count.
+On 12/7/26 20:29, Conor Dooley wrote:
+> On Mon, Dec 07, 2026 at 02:08:43PM +0100, Kory Maincent (AddSecure) wrote:
+>> The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPWR.
+>> Document the VDD and VPWR supply properties.
+>>
+>> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+>> ---
+>> Change in v2:
+>> - Extend the vpwr supply description
+>> - Modify the vpwr supply devicetree example.
+>> ---
+>>   .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 +++++++++++++++--
+>>   1 file changed, 15 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+>> index 0b3803f647b7b..0c7427335c988 100644
+>> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+>> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+>> @@ -30,6 +30,18 @@ properties:
+>>     reset-gpios:
+>>       maxItems: 1
+>>   
+>> +  vdd-supply:
+>> +    description: Regulator that provides 3.3V VDD power supply.
+>> +
+>> +  vpwr-supply:
+>> +    description: |
+>> +      Regulator that provides 54V VPWR power supply. This supply powers
+>> +      the controller and is also the source of the power delivered to the
+>> +      PSE PIs, therefore the vpwr-supply property of the PIs references
+>> +      the same regulator. This is why the same vpwr naming is used.
+>> +      Describe the supply both at the controller and PSE PI levels to
+>> +      keep the power topology explicit.
+> 
+> If these are channels of the same device, does it not make sense to drop
+> it from the child nodes?
+> 
+> Or is the device re-exporting the supply to external devices connected
+> to the channels/is the supply also attached to the external devices
+> connected to the channels.
+> 
+> I dunno what PSE PI so I cannot tell, but I don't think connecting it in
+> both places is the correct topology unless there are independent
+> connections to the channel and parent.
 
-Drop autosuspend first, so the callback still runs and drops the
-reference rkvdec_runtime_resume() took.
+The PSE PI (Power Interface) is the RJ45 port.
+The VPWR is wired to the TPS23861 and to all the PIs, so I think it's 
+how we should describe it.
 
-The callback needs the driver data, which v4l2_device_unregister()
-clears. The previous patch moved that call to the end of remove(), so
-the callback can run here. Swapping the two PM calls without it oopses
-on unbind unless something holds a runtime PM usage count.
+Here is how the datasheet describes it:
 
-Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
-Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
-[fsp: left out the move of rkvdec_v4l2_cleanup() to the end of remove(),
- the previous patch splits it into an unregister at the start and a
- release at the end; wrote the commit message]
-Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
----
- drivers/media/platform/rockchip/rkvdec/rkvdec.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+VPWR-----+----------------+-----------+
+VDD---+  |                |           |
+       |  |                |           |
++-----+--+-----+          |           |  +--------------+
+|              |Drain1    |           +--+  RJ45 Port 1 |
+|  TPS23861    +-------------------------+    (PI 1)    |
+|              |          |              +--------------+
+|              |          +---+---+
+|              |              |   |      +--------------+
+|              |Drain2        |   +------+  RJ45 Port 2 |
+|              +-------------------------+    (PI 2)    |
+|              |              |          +--------------+
+|              |              |
+|              |              |          +--------------+
+|              |Drain n       +----------+  RJ45 Port n |
+|              +-------------------------+    (Pi n)    |
++--------------+                         +--------------+
 
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index cf5e34f7d7793..81686fe322cc7 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1916,12 +1916,12 @@ static void rkvdec_remove(struct platform_device *pdev)
- 	disable_irq(rkvdec->irq);
- 	mutex_unlock(&rkvdec->mdev.req_queue_mutex);
- 
--	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
- 
- 	if (rkvdec->empty_domain)
- 		iommu_domain_free(rkvdec->empty_domain);
- 
-+	pm_runtime_disable(&pdev->dev);
- 	rkvdec_v4l2_release(rkvdec);
- }
- 
 -- 
-2.54.0
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
