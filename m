@@ -1,86 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741325;
-	b=O6hAkTxCJ8KfYnumIRmTVoZoLg03jXiRyv33p4CUgqu7yDUMwcupzWnCwJB8IY5d5fx/
-	 k9sbxkzRiy2xXzpcr3qgCZ3Bextm66duZN1qeFx4lB7AvfKaZ3IfMQQiKB6j+9nijj2Qe
-	 H9tRPN9kW+93H1TKqpezNegs91GFQ3YSKn6klqe7JOXr9tdYOAlhkeDT10aAJQaJBn7I0
-	 LlItqxeQp1x4k+2RHwq6ojWUyg5VeayN1KIRQE9kTtKW57P4TbIICK2Pk+L+b04YItWMp
-	 qCzSMjjF1C2ffIcrqgPu9ZybFdkFA1rtsfKH9t6/P/Jlo8OpGh2xFDNldM5UpgbUg7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QRqs1mFpIdVFbk4RpA7Xvf02wNaVQXynOElt9yoBD58=;
-	b=4xwOGMRCf/C1Fsfc016CMtuKfrh0uFqHJUNPq5P/hxBdw8PdSxWsPd1WGMuT50fiXfx/
-	 T1y0U5Vqc/+UKCZaY6HmvTgeUDCTsA23gKefNqOm6OKle1H5Zk+jWvUzp7JRQUw8g7cKW
-	 5mI48IipruZf33nfA2U9P/2FrABBkAnHICyyB+NkmH27YKCxP/REzlxw5748AWhf+ecka
-	 Nx9/9ELXD38tEIHoZN4Qv0krWF68XIZEhefgwrulHreY4FRng4w3/hf3QOB4BqoPy3Wmt
-	 iDGfap2PohTSHX+Dyf7lpqgCX68UD8DIqTFy2xl2PCXPPzPcAv0GyC+h+7NTHvx1IDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zgerajJe;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796741335;
+	b=42KxFPPOcn3AunCNoC4ZCbTvegnWkIELi+85exaXUX+ZyK5+99XvyDUNMShYqn36HsvW
+	 2wUxNoSVVd34vQBvntJwXgcu+THNDv0FlL9W5ws1PNv4HiX9oA9KKq4vN7BvKeIgU80lb
+	 vkTk/Xa+p6v8Rl79CEazcAzXXT1B67P+PCxYjEQvcIA5UHthpoDJ+qAtFVLbMbAjw8RQJ
+	 NRC0kHX5Q75qWwVSblBGpd9yPVb1EbWJjxJVJ7QJSL6H1e+ap5PIb68WCmX39awNahRq5
+	 +z5QDHZctsVmr+ZIPn1q9iAvcREAreAynRk0MjyE4q8kmZ19Hjbgn5G2TSjCcwaqBOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741335;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4DTB81WwPh7+CrmO0eqXgWWfjAwRFggL0f58CoIxMxs=;
+	b=ILe/9gTS/syaqZNb7M7ANiZ8WeVrGgOO9FN/V+2Ww2AtspaQwS9ow7powNKmptPda3iH
+	 kKVQAvWs7HqXOLzuKkkNcRoIaNmSoZRrUWVcK5bNQ+MnMyu4jp3Ula0XCuKkj7NifPwBU
+	 JGbpLb/8zhxFEbDos/T6qjJQhB7yzA/1zJvThNKJdAYTMoz6yXO3bVCzhnoVsyietiFtV
+	 w/9Kso+kp9XMqAj9DrGeViHGwxcU1XdCDh378V+ndCxS+tdeGkRAHvbnEBwAYUW2txzga
+	 7Vo0GjTcUoyRzQejANLHNNBCPm9o15LHuu+7YDNNyyO17SJwOMmOQ8Jqveqt3EjMSAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n4lBt7a+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.57
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010057.outbound.protection.outlook.com [52.101.201.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CCB606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3CCB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8A1606A32D;
+	Tue,  8 Dec 2026 14:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8A1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zgerajJe
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso5970665e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 06:48:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796741323; x=1797346123; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QRqs1mFpIdVFbk4RpA7Xvf02wNaVQXynOElt9yoBD58=;
-        b=zgerajJePRokM7utXZwrqtPcnPrpzc+KMSBnPqXJ/hwa8zL+rcN+jZAAPYH4BBdBm2
-         KpbNbZ75sHhR9iFOOTWqVn+GX8fr62NHR2LdqrKfaN0rmQf3kLDWZqNWG+eRVgneWnIQ
-         tvTYMXoqYsWLDxCAt1b2cin/BFeDz+aPEuYjmqoUv252n0Dkh8fjWuaBBCmROGjwMbNx
-         RxyhUz738ViS7RpAbR9UZn3D3NYWuc2xW5bT2YSd49feiJ8nKeJ0LqqtPKvfvO2bT+04
-         EDC93Sg7/NPsyb/PB4pe3CjmlUw/3MojSMW/+ZRXDX6ZrxicAVtXg92okCpFmnzUvVVB
-         JHoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796741323; x=1797346123;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QRqs1mFpIdVFbk4RpA7Xvf02wNaVQXynOElt9yoBD58=;
-        b=yDwZ0EvdfZKF7IiwfiSoo1IbgEdx3YTCTiH1SMwR4RNbrdwBB6g3STO9ZMZjOtuWxG
-         UsVdAiunZYvFoEzM8SOK+j8Mq3jJELkK+pEBOmsz69R1NS2ETBPbILmvPRiCfzS/tupE
-         JgoEUwz0iqrsEYakXvTFOytbFm/uNQKIVmn8S8bsJCuccJO+ObII1fHh8TjRdvH6LQMv
-         7sT9aUOZeY0uBhmCCKpyxcx+WZdlaxif7H/aCKHe5I2BP4ATrwh43Joj0hhxweE4XyCv
-         dX3y5BL7XTJIbje/77qqeQLAhvIW9Wa3tvJAn4pLgmrMxRjYCO7mhw6rRp+F9IGnA8Vf
-         zR+w==
-X-Forwarded-Encrypted: i=1; AL+hErFdjpTfS0KpvcGZRlUSrP2eP9nwz/yXI+fyoEH2nivVhYzYZk4L9BVV6VoHxwBF3jPnNbIH5WyjMqo6aks=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6VO5ziWXx46cy5RzKytkI/QB7E4k/YLlgeWG1wV2nPCB6ceib
-	PS4KKKh2/QWTjQn/0JR2cV8LwSPcGCveBdtNCIqPnQovpqlJFr4cl+WdY4EVcpPK/UM=
-X-Gm-Gg: AZFdTZewBHcXSBPAbmM8f/1/QaFTy/LLhKxrsNM0f03fipbEdgQTGVbKHKWrj4Q/+9A
-	lx1Roc9JIppZU7/2HuuzcLS7eA5/1tt387dJhT7Rzx1Gy9wMvwH55bM/vpYzrQ+yutBf9zIVoHQ
-	9XRJksB09iT4SaSIx9/KduFfqVyP2U5cMH3uG4q8FjkYhL5BejFnTA34o6X6BwZKHD10zxJDwBd
-	XtdMzO6eq5tv9a1XQ5HIbqhurQJlRpJW2/3hYdl9AD/zcaBxNPM16YuINuyIPepts1apvAKz0CJ
-	5r0TWm8XigJFF5iRq4l3Do2AL9pArEV2caQycZZhahSw0xXaEf8uyPN6KNHAq1v5QOn7hHkC4ye
-	3VQSEt6xHe1QoJLfsfmf7ktx6iqwrqSBCNzLWrNLXFcX32r5bttMsppdyNVqO5SIMInRibqTAZC
-	w+N7TVXa6MrzBbcg6SCCH+B84Xdp4HYYai4t2kEQmuFI2YXJ/N6SKjINT5Ki7XhUJ4UnPB96cfR
-	1fKvkUww3YpqRvUNqoAZQwQ0ugw+ZxzAw1Ew10/Cq3cWyEVoCmStsBa4fNrjmkk8YC3z7eYT7wS
-	0qlnuO6MnVeTTMjLbWIZg0sojMWb4JCIVxRwLA==
-X-Received: by 2002:a05:600c:8b86:b0:4bb:b7a7:8377 with SMTP id 5b1f17b1804b1-4bbeb8df0dcmr254802345e9.32.1796741323020;
-        Tue, 08 Dec 2026 06:48:43 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.60.69])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bf67acsm85406685e9.13.2026.12.08.06.48.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:48:42 -0800 (PST)
-Message-ID: <6165e9cb-413e-426d-8bf0-f784a6423807@linaro.org>
-Date: Tue, 8 Dec 2026 14:48:41 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n4lBt7a+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qjRB3vvxBWQsKjjzxzxeV3PCLDhL2mJjL03BOqtiK87VAWdnsAGBsUGMgA5bkrH6QQaotfzIZ2vaUVrbun/W27HxbJ+36PFiqoUHTPN2O5/+oYmmNDzYaVwhpsVmizjugg5lTqauqls4qLHB8wnP0x1k9m2xoV74UUt74m7tqFCHvEpOFoaTsGNosIu2Gm20R6MjyFJP2WX+SnPhVLe0G2qWJdDbC3TsjdMvRVyzReL/RqGMhwQ2Cb+BPnmw0Pcf8x1J3YuQcNJIcEIShH8y2H/RmnIwGCjQwofPTzEIkcVJBFmiiz9+9PsQPHtdOnZS+H4fA9/jS9BpVZMYf+/h5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4DTB81WwPh7+CrmO0eqXgWWfjAwRFggL0f58CoIxMxs=;
+ b=Qp8B/G2QGdib7GwqQIzB2hKc1cFVJa+ZBhAzGE9i1Gf/4Q+2LqZwCr+CgFTgKAXhwQS5r+Dc5HtI/4gEfyxSWD0D6uiR6WdKu1bgRQg2Gl7W/xMhVfZnUB+6E+DE6TvAygxJ6kY8Zo3d9dZielV27fGos3GE1UmxuM5I7MdoHRRoDEDkb2j9TX8ZEto8kWMkKvBjOtxJRCDo61vEZ2f1FoDjT0vBouOHwA0mKhnuMOpS4YIKePuUn9znNUWGZUCaYPs2oWJbGjmku13lJr311P52/7i7PiARPQWoM40YFiS8doqTkP+/GwNiM5iFQsN/keE0A56JWIdnaFc4YWeZ7w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4DTB81WwPh7+CrmO0eqXgWWfjAwRFggL0f58CoIxMxs=;
+ b=n4lBt7a+1SNHyVQW37vwMX7ntu3jTHGaxEsbsbvaZ6qiKzhb67APpy1lYw8yjxpq1THznNIgeFuwCoSgOxNwMKdvpvp+dAVGmXbE586TOg4T+OxtqOBvD/6FQJxb2TORaw1WLkZ2mUc9GWn3cvKnUrXRuVkvIrWVKSloQXANs4rxqxGBAiU7gZ2YeyyNl84DytxbTGMDV6Va8NmSSUWAXzO7iSsiBUyCRprU1FsMK3HTdKdxIjUvzX5G6pnKPgKc6+ftGQvc6io1NtOK1jOsfUjndmw7mGkhMK0CC04oCVvPSQDmqy6ITvUl5Bfovnr8vVWL8m7cJrG/8VzdF/LGyA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LV0PR12MB668237.namprd12.prod.outlook.com (2603:10b6:408:3f9::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 14:47:42 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 14:47:41 +0000
+Date: Tue, 8 Dec 2026 16:47:34 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Tim Menninger <tmenninger@everpuredata.com>
+Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
+	slingappa@everpuredata.com, rpatil@everpuredata.com,
+	linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] ipv6: Use the selected nexthop for source address
+ selection
+Message-ID: <20261208144734.GA1087364@shredder>
+References: <20261203234720.2428689-1-tmenninger@everpuredata.com>
+ <20261203234720.2428689-2-tmenninger@everpuredata.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203234720.2428689-2-tmenninger@everpuredata.com>
+X-ClientProxiedBy: TL2P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::16) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,141 +101,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: venus: vdec: set drvdata before
- video_register_device()
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <YraVAWAyfTibuxduCNHcDez5cUyaW1cYFcRq5LYn3dT1CsO22Xy9w56hWha09J_z-jiyqlrqs9thxSUC2d2Rcg==@protonmail.internalid>
- <DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn>
- <919d351e-400b-49c3-8bc9-c429840ebec9@kernel.org>
- <rVdGrrhRcuWwbsok_iafHu3QCY9QBgy0MZExeF3HGfc8uLGYHAlm8hlSJKIp1k0z1fAVS_z43IBBzuOZnz0hVA==@protonmail.internalid>
- <F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu.cn>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <F6C9AFEB-4A21-425E-A809-B85FA636EE22@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV0PR12MB668237:EE_
+X-MS-Office365-Filtering-Correlation-Id: f6cdefd5-0297-473a-5192-08df553a363c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|7416014|18002099003|22082099003|261102123227099003|10067099003|56012099006|261022075727099003|261026140227099003|261022105027099003|261022113327099003|261026130827099003|261026121527099003|261028144727099003|261022115727099003|261021123027099003|261021135927099003|261021130227099003|261021121427099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	CazsjGYGW5DfyXjvLmcyUM61JE5wIHZfEJziNdcwSESoROEBd6l2myd6eNLqpnZY0sFzvqbRTUv8LzX0T5O3TDnrcSUOOj3ChNNizxZKh59LqDmfyobGVzc3jCPYtmoVgj+eWtPF+htnrDr1f5RbiCO6OKYA5wnYIrSMtGJc5QS5BNaZfzgrcE0+PvYU1F7/wXKkIyBXs04jzu3S+tyj/POJj2Opw/WuAtl84M35Leg45nUAt8f0wLgVZK8WDqRaZIbZRYYSDxaXmoL/+PPKhsHurVV4dsoWAqcg4ARnfbgnxriGq3061j10Y+iT6SYm8PJlKwmegPPTt1cBbAZglEbOBYjW/9ZsC57UIJv3hLe75S2GopE46DkfxtevWQ28sy2ZEYtF4GDbR9qzm9W2ZgR2vObsHhc1g4xqV8Fk4SQ7Lp7Ax2mkgOF3AhikSsGdTXz9JqndXXYgWVfyY9TyB4EYprh6lfZTYUD0zEMz0QNuT5nukN6sgNFG/Y1VX0LdrvvU+XXWbeZbHUKpiqVa0pznQbhYy3rbCS3lHDz5avPFa0ql/k4TxrW09sNumeijISTyNatHuAmXlnclXo6tTu8zGF7OszFBqSHp6ogpZ8HSIBNXwCz5CzALmR4fdYWz2KjjRqgMBmNA3uZEbbBpMdSWGKlN7woK46R7wKsHxKU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(7416014)(18002099003)(22082099003)(261102123227099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261022105027099003)(261022113327099003)(261026130827099003)(261026121527099003)(261028144727099003)(261022115727099003)(261021123027099003)(261021135927099003)(261021130227099003)(261021121427099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iuFUjWVkfouln1ovIdfr1UvJ12bcqetAUQX1CApjHHML3Ew4G1HIuUKP3UTh?=
+ =?us-ascii?Q?0dCLNWjcLjxMFrIPDHp2kWwDNqL0ftiMSI7tke+/8XD0lCAxvkeLss+K5oOb?=
+ =?us-ascii?Q?+5Zf2J0awOXfazocd3tKwVc+0zKIfnOYy0Jith4vvGd/k55Uu4udma5fmx8z?=
+ =?us-ascii?Q?SPXwGDd8KL+kz/ZKU/UUYhxor87ezTfstcV5zNah1kAr3EwnF2LeNwRMiMaf?=
+ =?us-ascii?Q?yHeWdnRkPhlKrvKXL/OEC8U1MyjQ2fS9vIAPPcTgeuAL4OGRIwwkH4Ua0yPx?=
+ =?us-ascii?Q?M6E1UL8Lx7EsYG/fBZnHOH9Drt8QRwv2dcYd6JaeuSwIOg2sFLFl49n8V3E1?=
+ =?us-ascii?Q?Et833HFPGsinAQ61mbe4zG8OIl2KIVa0xwV3W7M2J1BmowHob9GBMxov7xYP?=
+ =?us-ascii?Q?j/jp6gpPFjDAVzrGBiI0Vp9K61gnJSZ9AOWf1RE7rlyeb09H1AyD85vXlQT9?=
+ =?us-ascii?Q?UkKx09r/70yBEcjlQdZvKlU6ubj8EidbyujBJt7wjTt3E3FCk0Mz5UD/+GgD?=
+ =?us-ascii?Q?2WvgkTifqqGTMw0Df4ttS88mOo/pWGFGDrf08jfkU11YqPmjAP0dXtqSUt3x?=
+ =?us-ascii?Q?90koLAuXbhotgyuhDouzEUgy3JYUzjBUMsIiF7RS5Poyj0jAckY/JWBlkaT/?=
+ =?us-ascii?Q?ed+l3q9E2nBEwGxuzKdda1YcHb09/Upi9ujqLHGsPqdJJfSqb9lKm4s2oFaf?=
+ =?us-ascii?Q?OgSacL08ydYhwkmVGtRLePegpYX7O5ixUHbVYg6yUqM4+zuCruKJ6eIamqtG?=
+ =?us-ascii?Q?l8m6mDrlzlh8qaCJfiV2HmUUJPpaQDTMbqJpsesNMOa78W9TijcAV4SMOVPf?=
+ =?us-ascii?Q?no5mPETRZjsUVsn939MTrzPEwEvD/3vve9P6zs/nqBnj8yvf8ztHenZv6GRu?=
+ =?us-ascii?Q?bwLN7m1zkv9VnNCnrbgx5+8fX53v1VMlmxDrdPd4/H7/0uL7klQRvXkbscdz?=
+ =?us-ascii?Q?1VLZ3s6IGXb5Q4fniiEtzTOeT0Rg6tHrcKsiUw8XwEeWeZZwNp03xzzlWFbs?=
+ =?us-ascii?Q?wsP5uhjmxH0M7JYZYHhLzxECAn+cPH1ZFJmdZN6vQNXHGR7GuZa5QvJT75zc?=
+ =?us-ascii?Q?kePqVeS80TnmByrrY/i+O7o+Z/uIj7eVtA24w5VJwOQ8Y7IT+C+7uwJJqXH1?=
+ =?us-ascii?Q?EqVPlJ51ieaCEs1axRgRDBHKKdETAktMr5+RTI3AHYT/1PZyXnzfzcSARjnv?=
+ =?us-ascii?Q?7LBhnXwloX6+c9hOHlaiFRbFGbN+WNM49cesIuIDBB/FdrCl4pXEkBjRc6/K?=
+ =?us-ascii?Q?36WdhwMPzWOsXTp2FkfAMrUqBSpHPVUa715q8xTGoFqgQWWwxQJaqCugVdGh?=
+ =?us-ascii?Q?wbNPr7TwTWq0lUT7uLZe16ezXczFS+TrZIsnNrZFr4S3L76LOnxZFBV0j3rs?=
+ =?us-ascii?Q?1mehg8vbH9vu0fjkHCnwt+pjOh0l0V0Q7a/yPfFV2mGpc0QjpIFc+qfdTBBG?=
+ =?us-ascii?Q?MCYq6Lgf2OXgPRW5o/kuYEOOvpHSfX7E7Dafa0HsHNy2+oS8N5gWjEVIFKoT?=
+ =?us-ascii?Q?HXiTibjBqfr1dFpX5wWpq9h3MnUCAeUwKnKl0VrNWZbbCYQiuz/rzw3vVSLJ?=
+ =?us-ascii?Q?2xeHPWcD1Hn03FNQeRW1d1JAehVyhjKFQHox45fAsn5CTwh+vXfH6/zrhkzf?=
+ =?us-ascii?Q?Bp92DmLoVNg7/jYk+XQuIaLDHk7eXEO++eHFi1LC4ec84AjN5IvE9Bz7hYS1?=
+ =?us-ascii?Q?fk2eGBmp5gCQQ8owhwE4IyAnlQy8JiCXXMkMSVJC2+CldVFv?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f6cdefd5-0297-473a-5192-08df553a363c
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:47:41.7790
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vbaBXehqqoxVsKHDP/rI9glsaOSoJ7jR9Xo3tDSMz+EUNsA/vmFzEEpDunTGwF4M/tL1iXHWdb0ocDR5LlSl5w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB668237
 
-On 08/12/2026 14:44, Yuanfu Xie wrote:
-> vdec_probe() registers the video device before it stores anything the
-> open path needs: video_register_device() is at
-> drivers/media/platform/qcom/venus/vdec.c:1812, while the core->vdev_dec
-> / core->dev_dec stores (:1816-1817) and video_set_drvdata() (:1819) come
-> after it (master 292ac9b693fa).
-> 
-> Once video_register_device() has returned, the new /dev/videoN node can
-> be opened and vdec_open() runs with video_drvdata(file) still NULL
-> (:1682).  It stores that NULL in inst->core (:1697), and the first
-> dereference is in vdec_inst_init() (:1715): frame_width_min() reads
-> core->codecs_count of the NULL pointer via get_cap()
-> (drivers/media/platform/qcom/venus/hfi_parser.h:22) and
-> venus_caps_by_codec() (drivers/media/platform/qcom/venus/core.h:582).
-> 
-> Trace from a v7.3 KASAN test kernel with an unmodified venus_dec module
-> built from the same source.  The open() came from a second CPU while the
-> probe thread was held for 3 s right after __video_register_device() by a
-> kretprobe test module:
-> 
->   BUG: KASAN: user-memory-access in vdec_open+0x2e2/0x960 [venus_dec]
->   Read of size 4 at addr 0000000000007820 by task cat/88
->   CPU: 1 UID: 0 PID: 88 Comm: cat Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
->   Call Trace:
->    <TASK>
->    vdec_open+0x2e2/0x960 [venus_dec]
->    v4l2_open+0x11a/0x250
->    chrdev_open+0x159/0x370
->    do_dentry_open+0x253/0x850
->    vfs_open+0x5a/0x1b0
->    path_openat+0x96d/0xe40
->    do_file_open+0x17c/0x2a0
->    do_sys_openat2+0xbe/0x160
->    __x64_sys_openat+0xd0/0x140
->    </TASK>
->   BUG: unable to handle page fault for address: 0000000000007820
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> 0x7820 is the offset of codecs_count in struct venus_core on this build;
-> it lies below the user address limit, which is why KASAN labels the read
-> a user-memory access.  The page fault and the Oops shown right after are
-> what a kernel without KASAN prints for the same read; the opening task
-> is killed either way.
-> 
-> Move all three stores above video_register_device(): video_set_drvdata()
-> so that an open() always finds the venus_core, and the core->vdev_dec /
-> core->dev_dec stores because the same window reaches them as well —
-> vdec_open() passes core->vdev_dec to v4l2_fh_init() (:1739), whose read
-> of vdev->ctrl_handler (drivers/media/v4l2-core/v4l2-fh.c:25) still
-> faults if only the drvdata store is moved.  If the registration fails,
-> the error path at drivers/media/platform/qcom/venus/vdec.c:1826 resets
-> the two core fields before video_device_release(), so that a failed
-> probe leaves no dangling pointers behind.
-> 
-> Fixes: 7472c1c69138 ("[media] media: venus: vdec: add video decoder files")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->   drivers/media/platform/qcom/venus/vdec.c | 9 +++++----
->   1 file changed, 5 insertions(+), 4 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> venus_core and venus_dec modules built out of tree from an unmodified
-> v7.3 source: an open() of /dev/video0 from a second CPU while the probe
-> thread was held for 3 s right after __video_register_device() by a
-> kretprobe test module produced the report above in 3/3 runs.  With this
-> patch applied the same test gave no KASAN report or Oops in 1/1 run, the
-> open() in the window returned and the probe resumed normally after the
-> hold.  A minimal variant that moved only video_set_drvdata() was also
-> tested and still crashed in v4l2_fh_init() in the same window.  The
-> module builds with this patch and checkpatch --strict is clean.  The
-> probe order is the same on master 292ac9b693fa, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> ---
-> Changes in v2:
-> - Add the Signed-off-by line that was missing in v1.  No functional
->    change.
-> 
-> Link: https://lore.kernel.org/r/DA098E51-D50F-460F-ADDE-C29278385775@stu.pku.edu.cn
-> 
-> diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-> index 6a43ea191da1..75c4bd62cab7 100644
-> --- a/drivers/media/platform/qcom/venus/vdec.c
-> +++ b/drivers/media/platform/qcom/venus/vdec.c
-> @@ -1808,15 +1808,14 @@ static int vdec_probe(struct platform_device *pdev)
->   	vdev->vfl_dir = VFL_DIR_M2M;
->   	vdev->v4l2_dev = &core->v4l2_dev;
->   	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
-> +	video_set_drvdata(vdev, core);
-> +	core->vdev_dec = vdev;
-> +	core->dev_dec = dev;
-> 
->   	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
->   	if (ret)
->   		goto err_vdev_release;
-> 
-> -	core->vdev_dec = vdev;
-> -	core->dev_dec = dev;
-> -
-> -	video_set_drvdata(vdev, core);
->   	pm_runtime_set_autosuspend_delay(dev, 2000);
->   	pm_runtime_use_autosuspend(dev);
->   	pm_runtime_enable(dev);
-> @@ -1824,6 +1823,8 @@ static int vdec_probe(struct platform_device *pdev)
->   	return 0;
-> 
->   err_vdev_release:
-> +	core->vdev_dec = NULL;
-> +	core->dev_dec = NULL;
->   	video_device_release(vdev);
->   	return ret;
->   }
+On Thu, Dec 03, 2026 at 11:47:18PM +0000, Tim Menninger wrote:
+> diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+> index cb648c839431..6627dac626e8 100644
+> --- a/net/ipv6/ip6_output.c
+> +++ b/net/ipv6/ip6_output.c
+> @@ -1162,7 +1162,8 @@ static int ip6_dst_lookup_tail(struct net *net, const struct sock *sk,
+>  
+>  		rcu_read_lock();
+>  		from = rt ? rcu_dereference(rt->from) : NULL;
+> -		err = ip6_route_get_saddr(net, from, &fl6->daddr,
+> +		err = ip6_route_get_saddr(net, from, rt ? &rt->dst : NULL,
+> +					  &fl6->daddr,
+>  					  sk ? READ_ONCE(inet6_sk(sk)->srcprefs) : 0,
+>  					  fl6->flowi6_l3mdev,
+>  					  &fl6->saddr);
 
-The set NULL is redundant/waste of cycles/memory bandwidth.
+tl;dr:
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+I have a patchset that solves related problems with nexthop objects and
+it can solve this problem as a follow-up. My preference would be for you
+to send the RDMA patch to the RDMA tree - unless the RDMA maintainers
+prefer to wait - while I solve these problems in net-next (these aren't
+regressions, always broken).
 
+I will add your Reported-by on the relevant patch (it won't be in the
+first series, only the follow-up).
+
+Long version:
+
+With nexthop objects, the dst entry that you get from the route lookup
+was not necessarily created by the route that matched. IOW, rt->from can
+be wrong, which means that the source address can be derived from the
+wrong route.
+
+This can happen because multiple routes can use a single nexthop object
+and the dst entry cached in the nexthop was only created by one of them.
+
+My solution is to augment the route lookup APIs with a result argument
+(similar to IPv4) which encodes the route that was matched and the
+nexthop that was selected. Relevant snippet from the source address
+selection part [1].
+
+Given I already have the lookup result in ip6_dst_lookup_tail(), I can
+simply pass it to ip6_route_get_saddr() and derive from it the correct
+source address. Something like [2] (partial diff).
+
+[1]
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 3cc911f6618e..672af8b6c7ee 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1154,14 +1154,12 @@ static int ip6_dst_lookup_tail(struct net *net, const struct sock *sk,
+ 	 * that's why we try it again later.
+ 	 */
+ 	if (ipv6_addr_any(&fl6->saddr)) {
++		struct fib6_result res = {};
+ 		struct fib6_info *from;
+-		struct rt6_info *rt;
+-
+-		*dst = ip6_route_output(net, sk, fl6);
+-		rt = (*dst)->error ? NULL : dst_rt6_info(*dst);
+ 
+ 		rcu_read_lock();
+-		from = rt ? rcu_dereference(rt->from) : NULL;
++		*dst = ip6_route_output_rcu(net, sk, fl6, &res, 0);
++		from = (*dst)->error ? NULL : res.f6i;
+ 		err = ip6_route_get_saddr(net, from, &fl6->daddr,
+ 					  sk ? READ_ONCE(inet6_sk(sk)->srcprefs) : 0,
+ 					  fl6->flowi6_l3mdev,
+
+[2]
+diff --git a/include/net/ip6_route.h b/include/net/ip6_route.h
+index 14834a8ef0bf..ba3e628b8fe1 100644
+--- a/include/net/ip6_route.h
++++ b/include/net/ip6_route.h
+@@ -146,11 +146,13 @@ void rt6_flush_exceptions(struct fib6_info *f6i);
+ void rt6_age_exceptions(struct fib6_info *f6i, struct fib6_gc_args *gc_args,
+ 			unsigned long now);
+ 
+-static inline int ip6_route_get_saddr(struct net *net, struct fib6_info *f6i,
++static inline int ip6_route_get_saddr(struct net *net,
++				      const struct fib6_result *res,
+ 				      const struct in6_addr *daddr,
+ 				      unsigned int prefs, int l3mdev_index,
+ 				      struct in6_addr *saddr)
+ {
++	struct fib6_info *f6i = res ? res->f6i : NULL;
+ 	struct net_device *l3mdev;
+ 	struct net_device *dev;
+ 	bool same_vrf;
+@@ -160,7 +162,7 @@ static inline int ip6_route_get_saddr(struct net *net, struct fib6_info *f6i,
+ 
+ 	l3mdev = dev_get_by_index_rcu(net, l3mdev_index);
+ 	if (!f6i || !f6i->fib6_prefsrc.plen || l3mdev)
+-		dev = f6i ? fib6_info_nh_dev(f6i) : NULL;
++		dev = res ? res->nh->fib_nh_dev : NULL;
+ 	same_vrf = !l3mdev || l3mdev_master_dev_rcu(dev) == l3mdev;
+ 	if (f6i && f6i->fib6_prefsrc.plen && same_vrf)
+ 		*saddr = f6i->fib6_prefsrc.addr;
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 672af8b6c7ee..9ffd426176cc 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1155,12 +1155,11 @@ static int ip6_dst_lookup_tail(struct net *net, const struct sock *sk,
+ 	 */
+ 	if (ipv6_addr_any(&fl6->saddr)) {
+ 		struct fib6_result res = {};
+-		struct fib6_info *from;
+ 
+ 		rcu_read_lock();
+ 		*dst = ip6_route_output_rcu(net, sk, fl6, &res, 0);
+-		from = (*dst)->error ? NULL : res.f6i;
+-		err = ip6_route_get_saddr(net, from, &fl6->daddr,
++		err = ip6_route_get_saddr(net, (*dst)->error ? NULL : &res,
++					  &fl6->daddr,
+ 					  sk ? READ_ONCE(inet6_sk(sk)->srcprefs) : 0,
+ 					  fl6->flowi6_l3mdev,
+ 					  &fl6->saddr);
