@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757318;
-	b=46617RuzZq/S9di/Sz2ckyxxH9pHD+NZrMpocBWYLC4wpta0NSB0xZHi53Rx9Q+r0Cjg
-	 oSoLk6N4uY8WfXZlppxifKAX4oylIx8DN9PG2SSVulheQvkPGN67Pd+pmsuFT8R7zrftv
-	 3yFalGyYJFfWR+2d7K8Ao9CBVWYtAwAA9edptIKx5FWEPvGY0oOLVRu3AK1m/tBlcEDDa
-	 Act0mRxfBvH9vUy8SPEkcQ2mX51T4DHzW5/psKEgOPdbvb+OrnQP8xW3lCkv5cCCyakVN
-	 qBXx1zuGbtgXjM5exj+UULTphXmo/LEAwjFCEQA3z/CTq8zWXCnmTo1p6pQ2gPXYtlQ==
+	t=1796757429;
+	b=XZe7+DF0Cs0fa8WeI6YCNSiPQI4lCUwbgKX8eggKTtbP0Q443tyMayQRfQvNBbQ1Ql3Y
+	 SrEoNEHe9K/XLnYwhuPFtZ773tfSO4FzHVDGAYIMb9y9o5E99716N08K66SNieYqzecZu
+	 Ug0YfdEhuwAWkFx4deNY1OO4djErtCZCN4qydIBeNzVcxlndZ+ElGoHT38pBvkErZ0HMm
+	 /36CAjqN1K2hVvij/p6N8ZM3HkaogW6qKwgK1U6svqsLS0lQcL1TuyBFBsWatrpRIEqz9
+	 5g58VWOXfuWW8+9BhjeRLCr71R/38PgeaFq43qlKiNhmXs1jF04UPoa1VPTHf3yIEfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5/v7h9CMc/qEWq93q8XBhgOW5tnl9q8wma8xeHYmDgM=;
-	b=pYzoMs4s4m3CUpUocBCIrNJ8Ax3Zs+B83w3vLM7LY5qYz4iPOpY59ni5NdqJ68HWa6GT
-	 dXuyQBfkEZzY3OiQjzRV4TEmxzlkRhXyoH8HngRqZSYkKdW06S23w+YZL5HmlSrdreGez
-	 ir2fMpvGpiEIrz4e3dtMySoJKpRlnSPQCxBpQ2JIwQfpX6Ovzu7mj5ksy6a8yFPeMIMaO
-	 VCIFvR7I+1fY+tI1ZYW6Kru6cRIFH5Cew0TsENhhOAYQ+ZQRH4g8VlGuXqXvdeCPdtUUH
-	 dRAavUjbY9f/VlNPnLs2GG4InJ3v9zI2Bg8/uyS1ge9HV6nz1LWV4J7H45ChYMAjuUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757429;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=r6x2Ol+kfCLGitWJR8eN8+k3T20yrasWJ90lGGiS16U=;
+	b=MeZjqZO/iHp0yeEzwFTbIkLyKfgbRmUwbjsQibVtPOCrurCsVSCpuF9BSEpjMRcY1RnY
+	 AEtsF6JMPOH3J5IDatM9S/MQrpPZQrMkssqbs9wjxk4DVDnxFuuWDyybqPujp1iI+SmRL
+	 cS64CQ1R+6A76Rx1RQzyegWva3jSrAV3URVF6UK/D+/SZGQeQRgAb263IWTK0rwfl0v2B
+	 1Y7KH4sYVVgpkCkEd5zTr8J/joheGSAUQMV4DggYFDVtOgoxEHd4L29+yDtNS1R9jCFpi
+	 eGCv7XWzVvr/qCGfoeMx+/HaNAv06OeqrPg828kXzsqWNgJn5ySWiy4I9ux2eclfx5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8N0nobv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899CE606A33E;
-	Tue,  8 Dec 2026 19:15:18 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ld9IVzOj;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3202606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3202606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8N0nobv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9591F00936;
-	Tue,  8 Dec 2026 19:15:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757318;
-	bh=5/v7h9CMc/qEWq93q8XBhgOW5tnl9q8wma8xeHYmDgM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g8N0nobvGQ1lQYKyyJXawgulalWUtzHJsHn6vQG/NpY2hoB5BfyRow9b+5aDvAgAn
-	 jJFQT9AVXDNeN+jj2x/KtYEdSXaahLUhNtAVh8ATEq0CzEblcsWktBH1/FbAuVgrJ9
-	 bN2YkGd6DzTwcTuZFnDtH4U50v0ltCW+rXl9bu1ZpdwQ5MweLC1IdhcfhxESnKtS13
-	 ug6WdUa2JRIOR1wIk99Y98Vdv4zkdnlrbJYntwTxRmV3VDnqKYHikLECuuvuBC7hoR
-	 f0GRxt2tMTyz584lEMM2SFVymHqJYxKNKhRNbGOjYFsLFfrRNBmduzsPNcstRAS3O1
-	 kOrw4azAhnEkA==
-Date: Tue, 8 Dec 2026 19:15:14 +0000
-From: Lee Jones <lee@kernel.org>
-To: shao.mingyin@zte.com.cn
-Cc: mfd@lists.linux.dev, tony@atomide.com, linux-omap@vger.kernel.org,
-	support.opensource@diasemi.com, patches@opensource.cirrus.com,
-	ckeepax@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] mfd: da9052: Balance the parent IRQ wake reference
-Message-ID: <20261208191514.GC12361@kernel.org>
-References: <20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn>
- <20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ld9IVzOj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 696ED1476;
+	Tue,  8 Dec 2026 11:17:05 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.91.218])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C03823F632;
+	Tue,  8 Dec 2026 11:17:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796757428; bh=OIdlUaIJXDtNs1MvfiwL6SIh3sF+GjuO1APK28EwGZM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ld9IVzOj/2u/tSF2ba4XbRDDNQ2EvMqCHyK+N05F2mTxpGbTE+V/lin8ZH66mxrw7
+	 VlVpn5sLz3XlqaFHEH7c4A/TM67H+91cXJFfyVzYeoXhN5Y9nKJOhIToJ3zZjhAfkC
+	 1dqXRRQE7bty+8y/9qfExN6tEOhM9rLMcUb8tif0=
+Message-ID: <1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com>
+Date: Tue, 8 Dec 2026 19:17:05 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,91 +53,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Ping Li <leeonion.muyu@gmail.com>, james.morse@arm.com
+Cc: sashal@kernel.org, andre.przywara@arm.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, fenghuay@nvidia.com
+References: <20261022062335.758832-1-leeonion.muyu@gmail.com>
+ <2f70c83c-b009-4c55-a021-c0a31ef02057@arm.com>
+ <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <d9f19728-ead1-4fb0-bfab-4c775c2c5409@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026, shao.mingyin@zte.com.cn wrote:
+Hi Reinette,
 
-> da9052_irq_init() enables wake on the chip IRQ before requesting ADC_EOM.
-> The error path and da9052_irq_exit() leave a successful wake enable
-> unbalanced, so the IRQ retains its wake reference after probe failure
-> or device removal.
+Thanks for taking a look. Apologies for adding the extra resctrl context so late.
+
+On 08/12/2026 17:45, Reinette Chatre wrote:
+> Hi Ben,
 > 
-> Enable wake after requesting ADC_EOM, and record whether the enable
-> succeeded. Drop that reference before tearing down the parent IRQ
-> chip. The device can still probe when wake is unavailable.
+> On 12/8/26 8:52 AM, Ben Horgan wrote:
+>> Hi Ping,
+>>
+>> On 22/10/2026 07:23, Ping Li wrote:
+>>> The mon_sel_lock guard class reports -EBUSY when the lock cannot be
+>>> taken, but every other failure path of mpam_mon_sel_lock() returns
+>>> -EIO.
+>>>
+>>> Encode the error with ERR_PTR(-EIO) in the guard class, so that
+>>> ACQUIRE_ERR() reports -EIO as well.
+>>>
+>>> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+>>> Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+>>
+>> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1] I've reworded
+>> the commit message to include a possible user visible effect where resctrl treats unknown errors as
+>> success on monitor read.
 > 
-> Fixes: ed05be56643e ("mfd: da9052: Register ability of device to cause a wake-up interrupt")
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-> ---
-> Changes in v2:
-> - Enable wake after requesting ADC_EOM and keep the conditional
->   disable for irqchips that reject wake enable.
+> EBUSY sounds like a temporary failure. rdtgroup_mondata_show() translates EIO as
+> "Error" that indicates a permanent failure while it translates EINVAL to "Unavailable"
+> that indicates something that can recover. 
+
+The mon_sel_lock can only fail to be taken if the MPAM-Fb interface is being used and the call is in a non-preemptible
+context. This should never happen in the existing code but the error is returned to be defensive against the callers
+being changed or a new interface to MPAM being added. There was previously some consideration of using a perf interface
+which would likely fail the check.
+
+Given this do you still think a error other than -EIO should be returned for mon_sel_lock failure? If this is thought of
+as being called from an invalid context then -EINVAL makes sense but if its thought of as broken code maybe -EIO is ok.
+
+What do you think? If you want to go with -EIO but if you want to go with another error code or think this needs more
+discussion then I'll ask Will to drop this patch for the moment.
+
+
+If EBUSY indeed implies a recoverable, as in
+> "try again", scenario, then EINVAL may be a better match? Alternatively, rdtgroup_mondata_show()
+> could handle EBUSY just like it handles EINVAL today, by translating it to "Unavailable".
+
+Is there a reason that resctrl treats unknown error codes on monitor reads the same way as success? Would you consider
+letting unknown error codes just return 'Error'?
+
+Thanks,
+
+Ben>
+>>
+>> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
 > 
-> Previous version: https://lore.kernel.org/all/20261107162123768WcPgulYo-5-EuCbXTrwwH@zte.com.cn/
-> 
-> Build-tested on Linux-next next-20261118 with GCC 13.3.0 for x86_64.
-> 
->  drivers/mfd/da9052-irq.c          | 7 +++++--
->  include/linux/mfd/da9052/da9052.h | 1 +
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/mfd/da9052-irq.c b/drivers/mfd/da9052-irq.c
-> index abbdbf0337e2..0fbf274a8fd2 100644
-> --- a/drivers/mfd/da9052-irq.c
-> +++ b/drivers/mfd/da9052-irq.c
-> @@ -259,8 +259,6 @@ int da9052_irq_init(struct da9052 *da9052)
->  		goto regmap_err;
->  	}
->  
-> -	enable_irq_wake(da9052->chip_irq);
-> -
->  	ret = da9052_request_irq(da9052, DA9052_IRQ_ADC_EOM, "adc-irq",
->  			    da9052_auxadc_irq, da9052);
->  
-> @@ -269,6 +267,9 @@ int da9052_irq_init(struct da9052 *da9052)
->  		goto request_irq_err;
->  	}
->  
-> +	ret = enable_irq_wake(da9052->chip_irq);
-> +	da9052->irq_wake_enabled = !ret;
+> Reinette
 
-Suggest da9052->irq_wake_enabled = !enable_irq_wake(da9052->chip_irq);
-
-With a supporting comment perhaps.
-
->  	return 0;
->  
->  request_irq_err:
-> @@ -281,6 +282,8 @@ int da9052_irq_init(struct da9052 *da9052)
->  int da9052_irq_exit(struct da9052 *da9052)
->  {
->  	da9052_free_irq(da9052, DA9052_IRQ_ADC_EOM, da9052);
-> +	if (da9052->irq_wake_enabled)
-> +		disable_irq_wake(da9052->chip_irq);
-
--NOSQUISH - pop a new line here please.
-
->  	regmap_del_irq_chip(da9052->chip_irq, da9052->irq_data);
->  
->  	return 0;
-> diff --git a/include/linux/mfd/da9052/da9052.h b/include/linux/mfd/da9052/da9052.h
-> index 9cb2fc2938ce..ba155de6bf24 100644
-> --- a/include/linux/mfd/da9052/da9052.h
-> +++ b/include/linux/mfd/da9052/da9052.h
-> @@ -92,6 +92,7 @@ struct da9052 {
->  	u8 chip_id;
->  
->  	int chip_irq;
-> +	bool irq_wake_enabled;
->  
->  	int fault_log;
->  
-> 
-> base-commit: e8017d29067fd1310a65c3494ce1a1b492adbac6
-> -- 
-> 2.43.0
-
--- 
-Lee Jones
