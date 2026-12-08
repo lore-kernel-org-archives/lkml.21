@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693408;
-	b=CWvzpeA3JFcmj8I7c2soP2m80xP8OO3ug7BwghsV/nGruNWhy1fzHuRBRm8PiP7gy6ww
-	 Lk99lXGH9ObPtZR3hI8eadBaywDgwnCqOqlUZjA+w+wN+2S/i8BuZjbV8vYKxwVuoJCPD
-	 pRFrt1QQRVaaigSiZzTpThCW9jOUJfTcx61lMudld5sruizEw2MGKFHFwHVVtW9o59kFi
-	 hDuJiAJLfqEAQYIFYjVi7cUKvlg1bmJWxYMlTQwRdkVt3KJB9gGBQc8DZ2rez+5m7APc0
-	 udMWuLS7f+J8SXgC3Y93Se5sBapkfioDf7p4UJ0rJ7ueTKbM89TQdamlEAwG5lXxsTg==
+	t=1796693414;
+	b=xrUFXkCJm8gQ5PG+Sm13aWNpggF3j8s8WFcSE0FKz23iSzSd2Fs1i5BIg5vjVm/2ebzs
+	 CYtFNqPEuZeXDDb4VL9dKoPTIODcaNGLse94kxU/xg+JpggcHiaLIHjwtXIAqth+/nI/C
+	 B0tXNSzptOP4qYhUdPlnYekd0iyNhUB7i/bvDRgTFzCR93G647uYJEBCZZ7wuYi6Manav
+	 6SPhWqTWttD13NqwpLHOo6xZImKEL/bdHqt2n4WLGmb2BpwC4HEmRoL1jrrL2cL23bgRz
+	 539ceKlQe6pRzVot3oOJZeDrRO2mA+f9AyKZaVjtNHFVeuUbUjX4tjNsXffngT1n8cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693414;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=qd/NaiNQDYQTJQ8VNVGDyjuaVswNs4LXqSnGIiWZJ6E=;
-	b=sHCbGHMpL+dqX/xWk6HQGu2EKm+O+dTEm7ndoxmJbuH0DtDtHR6p4T8loKyTHlC6Lk9F
-	 Z/H1E1DzwgMYWGi05IozkVdUFu6rwvwTRJRybv28EjzYIBtl5ZWbWzhqN0YoYCik0qpXM
-	 WRN6CIFGpoo9kOo7as1oXYTQtQE3opQ7rkf8VRPOC1xOtL/hNIZYKHtN+FGdX2TitQ37S
-	 0hz2i9/WFIEwBVoRslFW/NuN99qkVH5kuTQ2Fl6WTqjQhImqpEHFQB6ImEML1/18WSHNe
-	 UW/sDM2A/5Tq3N8Ak2tZRru5cUDNB8z+HyDwMXSbbg1gVP9tQHkc+OP10Q2r2VYL6kw==
+	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
+	b=b21MalXwLi+RuYkj/901XUfgBeJk9plcvBYF7K2tmQ4ZUo1bFeHer6N4wVr2F6Th+H0G
+	 zbyPS301YoNpoJH9KNzrdoOY05pBUYZ+Us+r63g21eohqaF0G19VuXodKlmAxBbHuff7W
+	 bgyYh/7IfYuFr7MKuyv7flcegX/yBQE2UnyEwatP+7fN37bMbpnghxROaBfV+C4SdLDZL
+	 Tyn0dQXHl//oJ976uAp6wAOEcLA9R6Sevli1O/ARquW0KkZC+OH32AOKpibiPMn4g/a3j
+	 V/FYbexkNF5LkwS4D5DYh8Lb4Y4odVfBbZBCSRl08XHUY/LU0c2jQLHuv0v50rMAeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLkMkh2k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F321606A684;
-	Tue,  8 Dec 2026 01:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48924606A68C;
+	Tue,  8 Dec 2026 01:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLkMkh2k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C581F00A11;
-	Tue,  8 Dec 2026 01:30:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9EA1F00A11;
+	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693408;
-	bh=qd/NaiNQDYQTJQ8VNVGDyjuaVswNs4LXqSnGIiWZJ6E=;
+	s=k20260515; t=1796693413;
+	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lLkMkh2kBm8S0foQ6xeGHXitr0yYVLWCvW0cbs0HDJ/13dZ0NzeGIqWjnOUVITOZV
-	 sQc8T0FIoyoqApDYdRvlW3a70u/cyrChOdWQYVp2N06LRLnbxy8Qw52LoIbWGEAMeq
-	 P8Aejj/Rgy9JUJA+bSAvuOKuRlypY2sVRURHqA65I7Ifcuv3t1Um4xGhSafGZCtBCK
-	 tVFkUnelbGp9zotinwK+Yu1E2Dfw7aWAIBVew7FlZgu1DmPXUk3RpQOt+0VauPsOiF
-	 mG8Bbz6mNXe7QHDitcwaGiW7P/XT7B3hsSB0bypxLazvQc3/uH5ZWVUJJtq6VsgFTV
-	 16sLVYSfTIRNA==
+	b=nPyRIHVcFnHY5gwxhoERXQ0g/q26vOMYF/KaeGi5S15IW19eDGv5P3ESc4ZB8JjPu
+	 +e67wiYTY2yNjPysRN5mRe3iEoROE1o2lyjwvBZwxQeEfTspzH/3YFzSXzCE0Md04a
+	 QOa3v3AHEEJ6FieHavIra5eGdXv/hTXPJSXeBs3ws4VvE4f+VLnIu4sO4+cIfwCbnm
+	 6ECUXYYiaqhItUoqUNNvHFexEDyCRn1n+QcKUB6Q8vD9jqnccOXxGfzHbuJtNEpV6p
+	 AQXAbl3O2X4vypQwAgsKATdav5BoyMVBzdAwPg2FCNH+tyRcrgYm+AJ+Xp1nD8GxNl
+	 kV81udlDDT3zA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B623800466;
-	Tue,  8 Dec 2026 01:30:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C733800466;
+	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,66 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] udp: unlink GSO segments before per-segment receive
+Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
+ request
+ fails in xmit
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669340690.393359.10580269469030126451.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 01:30:06 +0000
-References: <20261129014848.3203646-1-xmei5@asu.edu>
-In-Reply-To: <20261129014848.3203646-1-xmei5@asu.edu>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: willemdebruijn.kernel@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- co+24977a105aa177de@bugs.sh
+ <179669341239.393359.13532549709589429022.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:12 +0000
+References: <20261201174325.1434854-1-irogers@google.com>
+In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: horatiu.vultur@microchip.com, daniel.machon@microchip.com,
+ UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sat, 28 Nov 2026 18:48:48 -0700 you wrote:
-> udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
-> segments and pass them on one by one, but each segment still points to
-> the next one via skb->next.  If the receiver sends the skb back out (the
-> GTP echo responder does), the transmit path sends the whole chain, and
-> the loop then uses segments it no longer owns:
-> 
->   Oops: general protection fault, ... address 0xdffffc0000000021: ...
->   KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
->   RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
->   Call Trace:
->    <IRQ>
->    udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
->    udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
->    udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
->    ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
->    ip6_input_finish (net/ipv6/ip6_input.c:538)
->    ip6_input (... net/ipv6/ip6_input.c:549)
->    ipv6_rcv (... net/ipv6/ip6_input.c:351)
->    __netif_receive_skb_one_core (net/core/dev.c:6451)
->    process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
->    __napi_poll (net/core/dev.c:8001)
->    net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
->    handle_softirqs (kernel/softirq.c:669)
->    do_softirq.part.0 (kernel/softirq.c:569)
->    </IRQ>
->    ...
->    __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
->    __dev_queue_xmit (... net/core/dev.c:5135)
->    packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
->    __sock_sendmsg (net/socket.c:800 net/socket.c:818)
->    __sys_sendto (net/socket.c:2283)
->    __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
->   Kernel panic - not syncing: Fatal exception in interrupt
+On Tue,  1 Dec 2026 09:43:25 -0800 you wrote:
+> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
+> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
+> skb, and lan966x_port_xmit() returns that negative errno directly from
+> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
+> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
+> is never freed or requeued, leaking the sk_buff and its socket
+> sk_wmem_alloc accounting (which can eventually stall the sending PTP
+> socket once its send buffer fills).
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] udp: unlink GSO segments before per-segment receive
-    https://git.kernel.org/netdev/net/c/a5b9826329a6
+  - [net,v2] net: lan966x: Free skb when PTP TX timestamp request fails in xmit
+    https://git.kernel.org/netdev/net-next/c/a0e707594f4e
 
 You are awesome, thank you!
 -- 
