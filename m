@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729450;
-	b=R0JSi2BlGC/QjKcNsxbSczZ/+0Jgq7b9pdBKWmez9HA398TLJsN3Cj03ah/T4EUtiENF
-	 hE93ZJavpB7QyLfhA05Ja5vGPFnim1ygECs2CTGG0rfZCXEDPc1DKpEl2bINtjGV8045V
-	 UWZ6GRGQM0ROMHEgxBBTYX+Yw0orxM1V0iyPCxKWCWcSX7PJHUqgVCisbViqhmjggcteY
-	 /E6UmRsv69kin8vJ7hlSTEGLcujCgcMH+kOTeaBGX5zYyx3rwQS0Xplc1yjWhiG9RODks
-	 Drsh4qm/4H7VAYK+Gd3DisvPWh1oZCw8s0X8diVCwyR/rulq5OjxYqUtJJo4GTxeoCw==
+	t=1796729447;
+	b=I3LWi3gyLtzgzRAGXJ4xT3CzdoZ7T17eZJjakM8PcAX8Iem52iebcq6Dp6BDQawRbzYa
+	 rhf8tBq33K9liBHEL0lndDABMJr5o30uojZbR7Q8+WI7ffLXApBK9pgzo21Rr1IXIWfz/
+	 SAzti4+TcGM9tfwWNL7saGQJyMfVUmEPTqauvfaH4cC0HU2raYCfBLPrg6TrhiJILIiEj
+	 gm5g+bIh3g7Louffg/xh+xNE9qF7RufxXRTntfRVGWI/E/ebL3Hp8PLZ6xROnBPiRAyle
+	 jStP3i55Xf0dUbF86PRVHfpprEQx8nmnDEtQdSv+9Zn7MMxvZ+lDsuBjSVTHDC7X/pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729447;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Rk8TghxEDqWLpOwVhRj5lxqLpg9gDLAK5CpkusA6lIc=;
-	b=VYuZqMjYo9cAemsUC0yrOHpGjUaTxcDD2PdQ0Qh53DuN5wsLnEeRwVyyjrejFuGbUX4J
-	 2C6qySmSoyquaWMkvQxTDNfCrNf8C6kMKYmf+E8V1wEaEQhs22HGf/B+ky53/Uunv2xrn
-	 7Vz9UMkgh013HmLEHfm5qk9ob1zC7UyEPjP4eonlFWJhswmHRkByrBTVEeDpzbJD91T/u
-	 SKFoIchjGl12DN0jbh9WkYWSpyILbswe8QTbXQg1kH6TgfsxT48o7xeZSREqcKZffryTv
-	 FBWvKUWJ3uBsMDnrsvAinHCDL545pclR9bCUxLsM+paXba3sHwWezvSEOYH1P9I0U9A==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j4X8c9dL6oLT8zvKk5q/tJ5d4vAjSZl82lkAZtEJRqA=;
+	b=s7r0y6YuRMcxYrqUBYjlXOmFywZ9j94fXj3mARntN45UPgEBVNThJD/KWyPuLHFSTEmb
+	 UXEejEDzbRVT6xQPkK0Q1DwYCHBWPTbQRUwH2vF+RPKo72BHlMx0RHmptC2sLAc/GJLIk
+	 uH0jQNHdnlJrWavCHV+ABZByZ8gENjEu3ZlP2Afnqc72Ny69p1sfhyr8aTa364tTVotum
+	 CYvF9ldWA7xQ7Tw/nVg5ETX74R8W0c7t3zXX05ucHdTUxlOxAcqG9IGNZx4XAlory5Kie
+	 TWbqSRiH5d2KYzpja/X1zzpe2M+AFijgmVMnwc4Okh4nn01jFk7TBoR+9ntJ4Uf+paQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JlE1fKUa;
-	arc=none smtp.remote-ip=91.218.175.42
-Received: from mta0.migadu.com (out-42.mta0.migadu.com [91.218.175.42])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="E/cIWoxp";
+	arc=none smtp.remote-ip=91.218.175.33
+Received: from mta0.migadu.com (out-33.mta0.migadu.com [91.218.175.33])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0122E606A33E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0122E606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC8C606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC8C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JlE1fKUa
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E/cIWoxp
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=o06PTTfMdkw7/1lDpKtrMxuG7GlEEglGq4PuLT0UGoU=;
+DKIM-Signature: a=rsa-sha256; bh=r3xxdqwnxL5DWsRf48Z9GnWdJQ5to9shjp7y9WBI2EA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796729447; v=1; x=1797334247;
- b=JlE1fKUarrfy05brYyTFyBnMuMySEQc4h0eajJrQzVd0oUUr0b5rbajRDyvlSuZnP0Q0fdZ6
- PLY+ndLvJElsHMRWSnkaZlLkFO78NnYAhbv1xSHLxBQNOzZD1/CNfQqkqDrJa5ECWRm8fTlEvOa
- xz5oftS7lyLJFIt8p9lsl3LY=
+ t=1796729444; v=1; x=1797334244;
+ b=E/cIWoxpMxkMu+42ITJ1bn6XucXkfcHuBaoBxJhCrEg1CEfsT/a3t1NhT1SHt5GyfLFclkhl
+ BaGKRvjc5gRE6rHF94XqkH9Jc/tMjTtkD9NMLjt30M/fHSo3QNhbMy9Ij5PrtckZ6svjDisMcZ2
+ /9j9eWftPtVq2dcs6mbszo0Q=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e5f5e65edc79ae7;
-	Tue, 08 Dec 2026 11:30:47 +0000
-X-Mizu-Trace-ID: 9e5f5e65edc79ae7
+Received: by smtp.migadu.com with ESMTPS id 966b886b585b5fbb;
+	Tue, 08 Dec 2026 11:30:42 +0000
+X-Mizu-Trace-ID: 966b886b585b5fbb
 X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Waiman Long <longman@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH v8 11/14] cpuset: introduce local_partition_update()
-Date: Tue,  8 Dec 2026 19:29:25 +0800
-Message-Id: <20261208112928.753766-12-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208112928.753766-1-ridong.chen@linux.dev>
-References: <20261208112928.753766-1-ridong.chen@linux.dev>
+Date: Tue, 8 Dec 2026 11:30:29 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Garg, Shivank" <shivankg@amd.com>
+Cc: "cl@gentwo.org" <cl@gentwo.org>, 
+	"edumazet@kernel.org" <edumazet@kernel.org>, "pfalcato@suse.de" <pfalcato@suse.de>, 
+	"akpm@linux-foundation.org" <akpm@linux-foundation.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>, 
+	"surenb@google.com" <surenb@google.com>, "harry@kernel.org" <harry@kernel.org>, 
+	"ming.lei@redhat.com" <ming.lei@redhat.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"vbabka@kernel.org" <vbabka@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, 
+	"Rao, Bharata Bhasker" <bharata@amd.com>, "roman.gushchin@linux.dev" <roman.gushchin@linux.dev>, 
+	"Salunke, Hrushikesh" <Hrushikesh.Salunke@amd.com>, "rientjes@google.com" <rientjes@google.com>
+Subject: Re: [REGRESSION] slab: Redis loopback throughput drops 40% after the
+ sheaves merge, list_lock contention
+Message-ID: <axedPCTwTkIIN72L@fedora>
+References: <7c4f1dab201fbefbd318058cd9c7640b76af4d5b.camel@amd.com>
+ <axKEh2zzu2ijU7RU@fedora>
+ <0f8ed7b18f5c807816a8a34e811e6c5693863179.camel@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,156 +72,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0f8ed7b18f5c807816a8a34e811e6c5693863179.camel@amd.com>
 
-From: Ridong Chen <chenridong@xiaomi.com>
+On Sun, Dec 06, 2026 at 10:28:41AM +0000, Garg, Shivank wrote:
+> On Fri, 2026-12-04 at 09:37 +0000, Hao Li wrote:
+> > On Fri, Dec 04, 2026 at 08:18:18AM +0000, Garg, Shivank wrote:
+> > > Hi,
+> > > 
+> > > On a 2-socket AMD EPYC Zen 6 system, a Redis/memtier benchmark over
+> > > loopback TCP loses about 40% of its throughput with the slab-for-7.0
+> > > merge (148f95f75c51) and has not recovered as of v7.4-rc4.
+> > 
+> > Hello, Shivank,
+> > 
+> > Thanks for sharing this performance report.
+> 
+> Hi Hao,
+> 
+> Thanks for looking into this.
+> 
+> > 
+> > > 
+> > > Hao Li's slab parking RFC [1] recovers most of the throughput, but the
+> > > refill side still contends on that lock. Pedro asked in that thread why
+> > > the slow paths are hit so hard [2]; this workload may be a useful data
+> > > point.
+> > 
+> > This is interesting!
+> > 
+> > > 
+> > > Kernels:
+> > >   K1: 41f1a08645ab (just before the slab-for-7.0 merge)
+> > 
+> > I took a look at this commit and noticed it already has both percpu slabs and
+> > sheaves (i.e., an additional percpu cache layer on top of the sheaves layer).
+> > So in theory, this commit should have the best performance.
+> > 
+> > >   K2: 148f95f75c51 (Merge tag 'slab-for-7.0')
+> > 
+> > After this commit, the percpu layer is completely removed, so in theory, some
+> > performance drop is expected here. Because of that, the data from K1 may
+> > not be the best reference for comparison. Just to be on the safe side, would
+> > you mind testing commit 9d4e6ab865c4 (e.g. naming it K0) as well, which
+> > represents the state before the sheaves mechanism was introduced? Thanks!
+> 
+> Pre-sheaves scores are similar to K1.
+> 
+>                                score         imbalance
+>   K0 9d4e6ab865c4 +tcpfix      35.1M         4.8%
+> 
+> and tried some other kernel as well:
+>   v6.17           34.94M
+>   v6.18           35.02M
+>   v6.19           35.58M
+>   41f1a08645ab    35.36M
+>   148f95f75c51    20.74M
+>   v7.0            20.17M
+> 
+> tcpfix = 026dfef287c0 ("tcp: give up on stronger sk_rcvbuf checks") to
+> avoid client hang in warm-up
 
-Introduce local_partition_update() and __local_partition_update() to
-replace the partcmd_update handling of update_parent_effective_cpumask()
-without and with a new cpumask respectively. They are used in the next
-patch.
+Hi, Shivank,
 
-__local_partition_update() validates the new effective exclusive CPUs
-with validate_local_partition(), the same checks as for a new
-partition, then:
+First of all, thank you for running these tests! I just realized I made a
+mistake earlier. *facepalm*
 
- - if the validation fails, a valid partition is invalidated with
-   partition_disable() and its load balance flag is updated, while an
-   invalid partition only has its error code updated. The error code
-   is kept if the parent is not a valid partition root, e.g. for a
-   remote partition invalidated by hotplug, as the cpuset can't become
-   a valid local partition anyway.
- - if the validation passes, an invalid partition becomes valid again
-   with partition_enable(), and a valid partition has its CPUs updated
-   with partition_update(). The tasks and siblings are only updated
-   if the effective_cpus of the parent is changed.
+I just checked the git log and noticed that on the K1 kernel, although
+sheaves had been merged, they were only enabled for maple tree and vma.
+That means the skb related caches were still going through the percpu slab
+layer, so sheaves were effectively nonexistent for those caches.
 
-An invalid partition owns no CPU, so tmp->delmask is cleared for it.
-Otherwise the housekeeping check would count its CPUs as released and
-skip the check for the remaining housekeeping CPUs, as the old
-partcmd_update path did not pass a delmask for an invalid partition
-either.
+So it looks like there isn't really a fundamental difference between K0 and K1
+here, which would explain why their performance is so close.
 
-local_partition_update() computes the new effective exclusive CPUs
-with compute_excpus() as before. As in the old partcmd_update path, the
-sibling exclusivity check is only done for an invalid partition with an
-empty cpuset.cpus.exclusive under a valid parent, as a valid partition
-has passed it already. The check is done in local_partition_update()
-itself, as __local_partition_update() is also called for a cpuset.cpus
-change, where validate_change() has done it.
+> 
+> > >   K3: v7.4-rc4
+> > >   K4: v7.4-rc4 + slab parking RFC 2/2 [1]
+> > > 
+> > > The cache-aware scheduler (CONFIG_SCHED_CACHE, llc_balancing) was added
+> > > in v7.2 and changes the scores of K3 and K4, so both settings of
+> > > /sys/kernel/debug/sched/llc_balancing/enabled are shown. K1 and K2 do
+> > > not have it.
+> > 
+> > That's a very helpful point as well. In addition, I will take a closer look at
+> > the detailed performance metrics in the report, and if possible, I'll also try
+> > to reproduce the results locally. Thanks!
+> 
+> Thanks for this. Please let me know if you need any other data point or
+> want me try some patch.
 
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
----
- kernel/cgroup/cpuset.c | 96 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
+I also tried reproducing this issue on my own machine. Since my system does not
+have as many CPUs, I could only scale up to 96 servers and 96 clients at most :/
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 01bb93c7a2b3..46e6da07bfff 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -2083,6 +2083,102 @@ static int local_partition_enable(struct cpuset *cs,
- 	return 0;
- }
- 
-+/**
-+ * __local_partition_update - Update local partition configuration
-+ * @cs: Target cpuset to update
-+ * @xcpus: New exclusive CPUs mask for the partition (NULL to keep current)
-+ * @excpus: New effective exclusive CPU mask
-+ * @tmp: Temporary mask storage for intermediate calculations
-+ *
-+ * Validate the new CPUs, then invalidate, revive or update the partition.
-+ *
-+ * Return: Partition error code (PERR_NONE indicates success)
-+ */
-+static int __local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
-+				    struct cpumask *excpus, struct tmpmasks *tmp)
-+{
-+	struct cpuset *parent = parent_cs(cs);
-+	int part_error = PERR_NONE;	/* Partition error? */
-+	int old_prs, new_prs;
-+
-+	lockdep_assert_cpuset_lock_held();
-+	/* For local partition only */
-+	if (WARN_ON_ONCE(is_remote_partition(cs) || cs_is_member(cs)))
-+		return PERR_NONE;
-+
-+	old_prs = cs->partition_root_state;
-+	/* An invalid partition is validated with its valid state */
-+	new_prs = old_prs < 0 ? -old_prs : old_prs;
-+	cpumask_andnot(tmp->addmask, excpus, cs->effective_xcpus);
-+	/* An invalid partition owns no CPU to give back */
-+	if (is_partition_valid(cs))
-+		cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
-+	else
-+		cpumask_clear(tmp->delmask);
-+	part_error = validate_local_partition(cs, new_prs, excpus, tmp->delmask);
-+	if (part_error) {
-+		/*
-+		 * An invalid partition only updates its error code, and
-+		 * keeps it if the parent is not a valid partition root.
-+		 */
-+		if (is_partition_valid(cs)) {
-+			partition_disable(cs, -new_prs, part_error, tmp);
-+			update_partition_sd_lb(cs, old_prs);
-+		} else if (is_partition_valid(parent)) {
-+			WRITE_ONCE(cs->prs_err, part_error);
-+		}
-+		return part_error;
-+	}
-+
-+	/* Revive an invalid partition, or update the CPUs of a valid one */
-+	if (is_partition_invalid(cs)) {
-+		partition_enable(cs, parent, new_prs, excpus);
-+		update_partition_sd_lb(cs, old_prs);
-+	} else if (!partition_update(cs, new_prs, xcpus, excpus, tmp)) {
-+		return PERR_NONE;
-+	}
-+
-+	cpuset_update_tasks_cpumask(parent, tmp->addmask);
-+	update_sibling_cpumasks(parent, cs, tmp);
-+	return PERR_NONE;
-+}
-+
-+static bool is_user_xcpus_exclusive(struct cpuset *cs)
-+{
-+	struct cpuset *parent = parent_cs(cs);
-+	struct cgroup_subsys_state *css;
-+	struct cpuset *child;
-+	bool exclusive = true;
-+
-+	rcu_read_lock();
-+	cpuset_for_each_child(child, css, parent) {
-+		if (child == cs)
-+			continue;
-+		if (!cpusets_are_exclusive(cs, child)) {
-+			exclusive = false;
-+			break;
-+		}
-+	}
-+	rcu_read_unlock();
-+	return exclusive;
-+}
-+
-+static int __maybe_unused local_partition_update(struct cpuset *cs, struct tmpmasks *tmp)
-+{
-+	/*
-+	 * Reviving an invalid partition without cpuset.cpus.exclusive also
-+	 * requires its cpuset.cpus not to overlap with any sibling.
-+	 */
-+	if (is_partition_invalid(cs) && cpumask_empty(cs->exclusive_cpus) &&
-+	    is_partition_valid(parent_cs(cs)) && !is_user_xcpus_exclusive(cs)) {
-+		WRITE_ONCE(cs->prs_err, PERR_NOTEXCL);
-+		return PERR_NOTEXCL;
-+	}
-+
-+	compute_excpus(cs, tmp->new_cpus);
-+	return __local_partition_update(cs, NULL, tmp->new_cpus, tmp);
-+}
-+
- /**
-  * update_parent_effective_cpumask - update effective_cpus mask of parent cpuset
-  * @cs:      The cpuset that requests change in partition root state
+With that setup, I saw roughly a 3% throughput difference between K1 and K2,
+and perf showed spinlock overhead at around 3% as well. Even though that number
+is relatively small, I suppose it is expected. With lock contention, reducing
+the number of contenders doesn't decrease it linearly, and instead it drops off
+sharply. So even though the performance gap on my machine is small, I'd say
+this still counts as reproducing the issue.
+
+Here are a few notes from my analysis:
+
+1. As mentioned earlier in the thread, the regression comes from
+   commit e323b52cf00f. This commit actually removes the percpu
+   slab layer from the free path, while its preceding commit, 17c38c88294,
+   removed the percpu slab layer from the alloc path.
+
+   Since removing the percpu slab layer on the alloc path did not affect
+   performance, it looks like removing it on the free path is what heavily
+   impacts this particular workload.
+
+2. Let me paste a snippet of the data from the earlier email first:
+
+>                                     K1           K2         K3        K4
+> native_queued_spin_lock_slowpath    0.26%        49.6%      51.0%     7.4%
+>   __slab_free (from tcp_ack)        0.00%        19.6%      23.2%     0.0%
+>   __refill_objects_node             0.00%        13.8%      21.8%     6.5%
+>   __slab_free (from refill)         0.00%         9.4%       0.0%     0.0%
+>   lock_sock                         0.21%         6.5%       6.0%     0.9%
+
+   The perf report in my local reproduction shows that tcp_ack acquires the
+   lock via kmem_cache_free() -> __slab_free(), while the other contending path
+   is sheaves refill.
+
+   Essentially, the sheaf refill on the allocation path and the slow free path
+   are contending for the same list lock. The free path likely falls back
+   to the slow path because of cross-numa-node freeing, since the clients and
+   servers are running on different numa nodes.
+
+3. In the percpu slab era, cross-numa-node frees were absorbed by the percpu
+   frozen slab, or by percpu partial list if a slab transitioned from full
+   to partial. As a result, freeing almost never needed to acquire the node
+   list lock.
+
+   With the current sheaves implementation, cross-node frees go directly into
+   the slabs on the node list, which requires taking the list lock whenever a
+   full to partial transition occurs.
+
+4. Looking at alloc_fastpath=501674273, free_fastpath=298845067,
+   free_slowpath=203233941, and sheaf_refill=202831496 together: suppose we
+   allocate 5 objects. When those objects are freed, 3 of them take
+   free_fastpath back into sheaves, while the remaining 2 take free_slowpath
+   into the node list due to cross-node freeing, acquiring the lock when a full
+   to partial transition happens.
+
+   On the next allocation cycle, sheaves can only supply 3 objects, so
+   sheaf_refill has to pull the other 2 from the slab node list, and has to
+   take the list lock during refilling.
+
+5. The reason the parking patch helps seems to be that it reduces list lock
+   contention through lockless operations, rather than reducing the amount of
+   cross-node frees. That would explain why from K2/K3 to K4, when throughput
+   increases by 1.5x~1.6x, free_slowpath also increases by 1.5x~1.6x, scaling
+   proportionally.
+
+I ran a quick experiment on my setup. When the clients and servers were placed
+on different numa nodes, free_slowpath and free_fastpath were close to a 1:1
+ratio. Once I pinned them to the same numa node, free_slowpath dropped to
+nearly zero.
+
+If this analysis holds up, my guess is that with NPS set to 1 (giving node 0
+all 512 cpus) and all 128 servers and 128 clients placed on node 0, a large
+portion of the performance should recover. Would you mind helping verify this
+when you have a chance? Thanks!
+
 -- 
-2.34.1
-
+Thanks,
+Hao
