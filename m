@@ -1,108 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754251;
-	b=NO+txp7UFaLCO9goMGU61PsXbgLy/1wRd3Kjh8ja/w9sndA17t/3voLupW9xc205TYmW
-	 nah+Pa/SZCSbiuij49OE0OLbsM2KAUKtkUQoTQuKcv3x/inQaLwYxYIM8OOnXPeq1pnvY
-	 prhzsE0am7DLh/vZA97UvpGi+ZZTBAmSdmKyX9kAHMsLp8Y2M4UcrzC0+Ru7OgewsqUiT
-	 y9+iJ55xDv+eTtpgfJBcirEfv9/6WPO9COmqhnhAHCviOSetue6R81ERjZkc1oaEPPExf
-	 uG3+wUVYpm38xpaEfQ2I6fbm2vRNv4jZjleP0bUr2G87tbPaoF4zaq9vq4X2eY8iVjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754251;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754263;
+	b=gr71aYeoyAnxHJxzmYQtKfFmDxvAwR+I+VDRvP/nHbJK8u/2Vz8uOFUj+Oq8pxb6gkL0
+	 fsoUew50mFzqdoqLQ7oAZ24aMqcqupaoXyIZgamndpZYtek1dgkyBX/zmdWSabdkrpk0z
+	 t5b8GinBRvUaDz+VZhorrdoiF87Prqtlkw40ZqiYxCKeqTIp0UvgeE01K9pGlDNjUY15k
+	 fYBln2vvTncH9sfmVfPuVfaitmXik8PmcKu94u012m5ZJA7x0gH06ANLJ9XJE1d76oHT1
+	 zaugmJ0pgVmMADCKsD0bKOSid9AFY6QOCBE3SZ0lvfG2CoMU6ZXFqmMmeJrAnGPbiag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dU315mrLVRdRxx+gsX54fjBz4oLo+BEPxCexkx9IyZY=;
-	b=KMxVrbOY8w50h2Va1n1FBGbGcy2EIPP5Jj9sN3Vus4ubw2jMTuGftF8OCkyKe7nEm0dg
-	 aMJiy8Krh0JI57FZAnHVCnrEDBMH2xcPv04Yd1ZOgs6R03Ik/hg1rCk329mhPEJOGNvlX
-	 hjAWDKSGA3+SV7m36ly4bgYA/vrvWzzS0NLv6+xjFFc1nqz+hAQ1R81pNue69soAZyevY
-	 0M2+757Va5kxR3vaBJEJJplr9qGodUqRDn+O1DiHH4fZPu7L3oe7ZkhsU7Q/ZbM+rBRdM
-	 hAfueiB1LPa1ahjFV6FsTlYI7JAPwqPmCz6ckGTCpd4WBSz8RlzRNoepn/N96BmhB/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wkennington.com;
-	spf=none smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ivRrSDj1;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=6GGJ7QMWHUtUh8PmF9FVmckqyUUXzAGZjKR+whg7WWc=;
+	b=0mMVvEjUUE4Kajwf1JWhqOJ4Wl92ss38FQpAeOkBmBQF3L71bBX6KvI55OrCrfd1trQZ
+	 bYQPR4g6I9AHM1pIam1nNRr55rlZWjs0SldF02SusezB4hFTatlYKUTyOH6QC2vjarfm/
+	 nGQPDoaim9vxODp87tDMqgo+CLmqhw0T3D3SmLwoGBlFxQpC899Ux3jkGWhPgJCJG5PX7
+	 ObbB++tYQ8yydsOh8kxMm7gfqLS+CC+t2fQUI4eXu6WhNC9OnPKehUzPjelamqCkd6XK4
+	 iOGnb+y6rD2wmEreTQDOoV7RKvILBczn5hHQIAo1m3fDZopdznY9a7yFe9YM0GJ7mpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hqdMJe/G";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF45606A69A
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:24:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF45606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B871B606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B871B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ivRrSDj1
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e0fb8ca55aso72264b3a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:24:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hqdMJe/G
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so60268a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:24:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754261; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BzwhRnrOEgEYrEE/gQ4mJsuHMLOFIQwP+zT6OvjKKfTyOaaboGstz+0G+Hmxn2kjEp
+         HJ2bZNS5IHKkS4xrTV6HtVfBCPiEPe+IRa99Owbpa3xmwcxKN7argOAkRTptoqRgqsC4
+         9QtEzOF6wuykscJRcPuSbGJwa+aQ/thn4OgmtJpFL/xw13chUep8YWfGenqKEpbg5d0u
+         MI2N8/wUrLCwhGmtyZdbU5809Cbv837PRPfh1dugIiJKC4K/1lEdYI7WJJWG3hHzTPL8
+         uBx7LBrX91zAXIlMtL56+4NTqfd+T71jW12VlkY8gV3b0DSSx8u8ukDisEQNVjo2iR4y
+         FZlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=6GGJ7QMWHUtUh8PmF9FVmckqyUUXzAGZjKR+whg7WWc=;
+        fh=gfgrZ6cd809JNHV4THZ4zCoiGeUVlm7vyISFU1oyEOI=;
+        b=I/Kl6JVseK/JXBn/ELI/YU2xev3q7becjZq26Sfgs9+0LAJY0JMmRjY18NIRfTXOTb
+         cVKwhmUjbbggasplinQd4PYg+WCwJuAswdg89Y7lnJI1gyB5kLcSGbxl4n8pqdsNIwzL
+         7CrSRK4RbzEz+IStckYsIOsUlmdcCCabiGO5409SwoXCsy1iPwn0dEl9qE9NI8TefLYz
+         nGW6VLSIh7sj+ESKSEk4fHQNnn/Oggfji8fU4upXcK6p+ZeCMdOg8ZzZGNAXqLNw/V8t
+         7mFYpRkgh59dJraoFifVt7/08GYSv+n9nRdlbFqmAqSJTA7EBMrcDfT5I6zzmkObE2fe
+         jDug==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796754250; x=1797359050; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dU315mrLVRdRxx+gsX54fjBz4oLo+BEPxCexkx9IyZY=;
-        b=ivRrSDj1/91ZkWlrV3HBHnq/2j6KmqsZOjzrXnjdon4DOFCpJPJT7iMozXpfgXeBpT
-         r4OClu1qctT1EKmtUVDtv0QF1mMO5BjZcVsFcDTPK85SVzTDH8adDtx2sFz92jauGIrk
-         tH8yCOg+l6h0Inye7SyRJwe1A7gooWCJxbPIxNpBmOUGKBL+nG5459jQXA71rQ3L/FlL
-         KH3i05hovPjfw6mJPQVLrHwMVNj8rgX9eB1x5b11/Y3vOwydN4Nn9H2QNb+4Jk6jv9NK
-         clEqplnDuF/dTvKIbTeJo9GCPKCJfutvo9wOzf+jaY6zYsMYHHFu14F7zRXdY08kcDbR
-         I+oA==
+        d=gmail.com; s=20260707; t=1796754261; x=1797359061; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=6GGJ7QMWHUtUh8PmF9FVmckqyUUXzAGZjKR+whg7WWc=;
+        b=hqdMJe/GSupfbOywZxIBigup/Qpu+bIO5jmpkKQoI3kUggYZUnqMNrAs4fef6ih1zQ
+         48Lzm/bK1AEE3OdBcNyjYd51M7+Wea6f1KS8r6VGdQcJLOe9dHSXO9ARDw/Qn+OLo/lf
+         RNBwn67/LCai0A0+c0c2bdKxrRmtixWv5OVwwCG4L3Dq3nA2p3iOUwcbBnStb6YZchsP
+         McP48or83CG4ZPQ2FOpRaluCziJdZ+3PJnA53Q288UEEEiWon9XaEwLLWyBJRIRhw64O
+         PVSP78tB0Njw15eqZR0HlltHDXAeB2MQh5spofRTyriOBAOI271oac/MV/cFcl2BGBV8
+         i11g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754250; x=1797359050;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dU315mrLVRdRxx+gsX54fjBz4oLo+BEPxCexkx9IyZY=;
-        b=nQFkeuAJQ01A44AglY6tISpowd5qXkff5DnkHm4D8rwYneHM1/LmQ9I2IMGkc5Sme4
-         bhWdyxdGLOKEvkBFIIi8HfoiX/RDexCBXE7wY+V0vv7B02XXaCh6YYINbNzGek29OFOn
-         orevWEUZ+YYnIeU3b8nSUYfoDlQhm/E3E+tw+KgkcuruLhMYg01luvKw/LjB2SxtwDA5
-         E9W6S9aonvpU5lEoFDkED/nRrOwOlpyCH7FM+D7u2xCNtwNLmUWQVlYIDWTsjax3ze5h
-         CYJzBUxFNpd3u0N9Mafx/jiRjjxmsd5JE1NCsVugsmUe4i5ig2OjP/P/GglmHFKcHoTM
-         i08g==
-X-Forwarded-Encrypted: i=1; AL+hErGgQhgoSU/KoBuiSnSCKYUaJtu9DhViojcwgtXql/XIK3E95VMH8oqjPy+AsPYgxwZr8PebXby4bBxG6W8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3IjjXpL/y5BTVwmCXR3Ll5mHwCScCw9i9vEUirQ8G8XWmrKuI
-	oSJocwvux9G3rVwmGF4n08pkOgyQChb7ivpK8sTc5fJ18CCH1G4w5rXtW2d0yQg0ukU=
-X-Gm-Gg: AZFdTZcRLpunVIaOY/7IQ3auiL5TZP3QZrfSFbSo41MrCaMbkEytoexdxWpQ1nb63Fu
-	7k9kS/njE88bf3Zq6mtc9+qfOwLwoCXlBM5Iq4Lf+QNvGSh9WvYMmzwWmZEWSKjAwQBMohAQUZo
-	nSCC6SF/zs6p0E11nA+Vn3dEyQnIIpGE+f8Vb2wWZ7riCYJhRZGbc0bfybP+T8FFs2Y1jC74pcP
-	IDC/jW2zIPtNhCaBk183WyAebEso/ZZWOeJ7mPGl6tpVjjEzvKf4DyjzBUB7PG4rWSZuD7Gf+n9
-	47PSx933BsgWiXPGTiGUT8nGtfN624+woGoRxs8wnjBopJJA41g1Qf4zYsWd3Xwg11lpqYD8V8R
-	sp7Xs63u8sLpYHjSHd7Aw5C4OGTfL06SXTPubxaDmwR6jCtTpmk5owhrKZfJPESKI+ncjmmfNdv
-	tW6+fkriC2fHcuz6QWkVITx967saFVVFJ3n20FDoPzwHQMOZL+aAHIImUngN1M+j/ryqXGgvUc8
-	bpYhkLNX9jE0VfIUorGqgGhV1GdIUjLYgtpOaqkObC3JptUFM2Fin9/40nRfvGtlCT1L0EWz7gQ
-	RuS2Lph0RA2CA5C3s3BJTfxdXVYe9EoFnFrMO+C5CK3ANx75mOjaWqcS4jaSyg99gO4xn43bC6d
-	ibIyU7dMLJiR9AaOMD5m/AsLzQmFn1zouepM=
-X-Received: by 2002:a05:6a00:13a2:b0:8df:f722:c19c with SMTP id d2e1a72fcca58-8e50088fb1fmr357355b3a.57.1796754249989;
-        Tue, 08 Dec 2026 10:24:09 -0800 (PST)
-Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcef6sm231503b3a.1.2026.12.08.10.24.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:24:09 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openipmi-developer@lists.sourceforge.net,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH 5/5] ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
-Date: Tue,  8 Dec 2026 18:24:04 +0000
-Message-ID: <e1c268bcf82e2f12dfa9994609fb1a45c5eda4f5.1796754196.git.william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <cover.1796754196.git.william@wkennington.com>
-References: <cover.1796754196.git.william@wkennington.com>
+        d=1e100.net; s=20260707; t=1796754261; x=1797359061;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6GGJ7QMWHUtUh8PmF9FVmckqyUUXzAGZjKR+whg7WWc=;
+        b=Or+10l1NYN+Y6WLs2eNwf+cGSLATPRFwOCYsWaFHGXYOdQqOj44AJyK7DhKr2C0iji
+         OGFtRvyQtPkCQmhb5VBGRhKyUyCRCv5RY8/4ME+hh5++uWFxbZ/IltMZfIuLoVRBSoGh
+         4lou2AAN5ZrenPlDpuMgg2bqKRINpHDwk9ZgILiDE4OSvA4yUyI9hQGcquEk2bVV6mku
+         qt4/vNxfrG34b9lgDN2KHYK9luFnbYUwTTTpvk3BDFapqwTLK3pPBUSAvfqKR98hWkcc
+         g9+vHn2OpPzPWNYSJI9nEuK1NxEcZzfC4dLZo8rDWOi0fFAzq3rJD2nsajcl5OXxeS8o
+         Ie6A==
+X-Forwarded-Encrypted: i=1; AL+hErFQGVKE7XeYLFJSGWHMQi/l/ghVPRqOxXtwyGx/V6ybJhRkH7Uo31auYN2GOiVr7E2+O9Iqv9ufd7Mz8X8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbH/DOUPFol9pIC6Njne3g6irImnocq7i/1KEJzvWo+YCkuuA/
+	W6+3iLsl3c0fc8PwIrpqAjj1nGy97W3Dk9HCekgZ9As+XMSzlMchmk3LvyI8NJWpI5u17LkEQtY
+	0/ZMMvb9vKOpRd1TDlMkxtGUyRpGudmU=
+X-Gm-Gg: AZFdTZcWp1dWo6uop2M9Wtz6nMxkhljOH5JTp0/HX2r8qwpwya/W/eUMguCXT4AQq9q
+	TPbIU5+2yk4GdEeloYIUOuDfjXVKi78Q3ztPTlgdKb3AJxMRe34hfVIQvdRLMBCgLQsDhBwhWOc
+	ir7yMAZkH11cj53exYfcMmfE2eorEuUBZdMTXnnmu+noAMFbkbo3hIUT1iL3eF/rR4iqHxJa1v+
+	uBPdlpOeFnX/+83EVD0zYklKvlzmbvsNVtmdv4TTtd9laOcYxDUkdEMMKasidU1prH0spQQPqdO
+	zRIGLRUb4L+6JYFWYwsZWpEncBtttOPEPt2R2hqvFlCgNa9E9mfmG7FGR4XhoTlPwECPwv2ZRzV
+	w2hx6E6WLkN1vWB6FC2Zvb1zOOXrWsAK+geZUtKyYuHDt7+dEDXBJN8KaTjbggjr2vvar+ca/Qy
+	in9m6HbGY0A06rxSBR/Isrlds63pRfTtge0Ml/XnF6vuyOtiyV
+X-Received: by 2002:a05:6402:4501:b0:6b3:baae:fd29 with SMTP id
+ 4fb4d7f45d1cf-6bcc1837ac9mr9805897a12.23.1796754261017; Tue, 08 Dec 2026
+ 10:24:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,344 +102,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Herman Semenoff <germanaizek0@gmail.com>
+Date: Tue, 8 Dec 2026 21:24:44 +0300
+X-Gm-Features: Aa3M54rkbLnXtSi5bwnaHXrpMXGR22d0zGV3xEKsBwWN7A2zr7qbHA9sudfotyM
+Message-ID: <CAMnMt5YZ+rDvHhauREUT-TtjqssoRseFkevngTii==Sr57Vvcw@mail.gmail.com>
+Subject: [PATCH 3/6] netxen_nic: inline P3 MMIO doorbell and status register accesses
+To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
+	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-kcs_bmc_ipmi_remove_device() calls misc_deregister() and immediately
-frees priv and its buffers via devm_kfree(), even if userspace still
-holds an open file descriptor. misc_deregister() does not wait for open
-files, so subsequent read(), write(), poll(), ioctl(), or release()
-calls use freed priv memory and a dangling kcs_bmc_device pointer.
-kcs_bmc_ipmi_release() also calls kcs_bmc_ipmi_force_abort() without
-priv->lock, racing with IRQ handling.
+From 56517ff1e06f989ebe0bdf1e42ac73069fc08db1 Mon Sep 17 00:00:00 2001
+From: Herman Semenoff <GermanAizek@yandex.ru>
+Date: Tue, 8 Dec 2026 19:07:31 +0300
+Subject: [PATCH 3/6] netxen_nic: inline P3 MMIO doorbell and status register
+ accesses
 
-Move priv, its buffers, and miscdev.name off devres onto a struct kref
-acquired in open() (serialized against misc_deregister() by misc_mtx)
-and released in release(), add_device() error paths, and
-remove_device(). Serialize open(), release(), and remove_device()
-hardware teardown with a dedicated dev_mutex, and gate IRQ event
-processing on priv->active under priv->lock so release() aborts under
-priv->lock and remove_device() clears priv->active and priv->client.dev
-under priv->lock before kcs_bmc_disable_device() releases exclusive
-kcs_bmc->client ownership to peer clients such as kcs_bmc_serio. On
-removal, wake blocked readers and pollers, return -ENODEV from read(),
-write(), and ioctl(), and report EPOLLHUP | EPOLLERR from poll().
+On P3 adapters (such as NX3031), netxen_nic_io_read_2M() and
+netxen_nic_io_write_2M() are trivial wrappers around readl()/writel(),
+yet NXRDIO()/NXWRIO() dispatched through adapter->io_read/io_write
+indirect function pointers on every TX doorbell, RX buffer post, status
+consumer update, and IRQ rearm.
 
-Fixes: d4e7ac68f771 ("ipmi: kcs_bmc: Strip private client data from struct kcs_bmc")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+Convert NXRDIO() and NXWRIO() into static inline helpers that call
+readl()/writel() directly for P3 while preserving the indirect fallback
+for P2.
+
+Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
+against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
+192.168.5.1 (10s runs + 40-packet ping):
+
+  Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-4)
+  ------------------------------ -------------------- --------------------
+  ping -c 40 -i 0.1 min          0.461 ms             0.434 ms
+  iperf3 TX 4 streams -P 4 (10s) 905 Mbps (recv)      922 Mbps (recv)
+  iperf3 RX 4 streams -R -P 4    649 Mbps (recv)      674 Mbps (recv)
+
+Back-to-back 6s step measurements in the same test run:
+  Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
+  Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954 (1 retr), RX4 626
+  Patch 2: PING avg 0.426 ms (-35.3%), RX1 620, RX4 613 Mbps
+  Patch 3: PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
+  Patch 4: TX1 642, RX1 393, RX4 635 Mbps
+
+Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 ---
- drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 157 +++++++++++++++++++++-----
- 1 file changed, 130 insertions(+), 27 deletions(-)
+ .../net/ethernet/qlogic/netxen/netxen_nic.h   | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
-index b303d5929..345c8099a 100644
---- a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
-+++ b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
-@@ -8,6 +8,7 @@
- #include <linux/errno.h>
- #include <linux/io.h>
- #include <linux/ipmi_bmc.h>
-+#include <linux/kref.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
- #include <linux/module.h>
-@@ -68,10 +69,12 @@ enum kcs_ipmi_errors {
- 
- struct kcs_bmc_ipmi {
- 	struct list_head entry;
-+	struct kref refcount;
- 
- 	struct kcs_bmc_client client;
- 
- 	spinlock_t lock;
-+	bool active;
- 
- 	enum kcs_ipmi_phases phase;
- 	enum kcs_ipmi_errors error;
-@@ -86,6 +89,8 @@ struct kcs_bmc_ipmi {
- 	u8  *data_out;
- 
- 	struct mutex mutex;
-+	/* Serializes open/release/remove hardware detach without sleeping I/O */
-+	struct mutex dev_mutex;
- 	u8 *kbuffer;
- 
- 	struct miscdevice miscdev;
-@@ -268,6 +273,10 @@ static irqreturn_t kcs_bmc_ipmi_event(struct kcs_bmc_client *client)
- 		return IRQ_NONE;
- 
- 	spin_lock(&priv->lock);
-+	if (!priv->active) {
-+		spin_unlock(&priv->lock);
-+		return IRQ_NONE;
-+	}
- 
- 	status = kcs_bmc_read_status(client->dev);
- 	if (status & KCS_STATUS_IBF) {
-@@ -290,6 +299,19 @@ static const struct kcs_bmc_client_ops kcs_bmc_ipmi_client_ops = {
- 	.event = kcs_bmc_ipmi_event,
- };
- 
-+static void kcs_bmc_ipmi_free(struct kref *ref)
+diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+index 3d36d23df0c6..121c6a41ebaf 100644
+--- a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
++++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+@@ -1688,10 +1688,21 @@ int nx_fw_cmd_set_phy(struct netxen_adapter
+*adapter, u32 reg, u32 val);
+  (adapter->crb_read(adapter, off))
+ #define NXWR32(adapter, off, val) \
+  (adapter->crb_write(adapter, off, val))
+-#define NXRDIO(adapter, addr) \
+- (adapter->io_read(adapter, addr))
+-#define NXWRIO(adapter, addr, val) \
+- (adapter->io_write(adapter, addr, val))
++static inline u32 NXRDIO(struct netxen_adapter *adapter, void __iomem *addr)
 +{
-+	struct kcs_bmc_ipmi *priv = container_of(ref, struct kcs_bmc_ipmi, refcount);
-+
-+	mutex_destroy(&priv->dev_mutex);
-+	mutex_destroy(&priv->mutex);
-+	kfree(priv->miscdev.name);
-+	kfree(priv->kbuffer);
-+	kfree(priv->data_out);
-+	kfree(priv->data_in);
-+	kfree(priv);
++ if (likely(NX_IS_REVISION_P3(adapter->ahw.revision_id)))
++ return readl(addr);
++ return adapter->io_read(adapter, addr);
 +}
 +
- static inline struct kcs_bmc_ipmi *to_kcs_bmc(struct file *filp)
- {
- 	return container_of(filp->private_data, struct kcs_bmc_ipmi, miscdev);
-@@ -298,8 +320,29 @@ static inline struct kcs_bmc_ipmi *to_kcs_bmc(struct file *filp)
- static int kcs_bmc_ipmi_open(struct inode *inode, struct file *filp)
- {
- 	struct kcs_bmc_ipmi *priv = to_kcs_bmc(filp);
-+	int rc;
-+
-+	mutex_lock(&priv->dev_mutex);
-+	if (priv->active) {
-+		mutex_unlock(&priv->dev_mutex);
-+		return -EBUSY;
-+	}
-+
-+	spin_lock_irq(&priv->lock);
-+	priv->active = true;
-+	spin_unlock_irq(&priv->lock);
-+
-+	rc = kcs_bmc_enable_device(priv->client.dev, &priv->client);
-+	if (rc) {
-+		spin_lock_irq(&priv->lock);
-+		priv->active = false;
-+		spin_unlock_irq(&priv->lock);
-+	} else {
-+		kref_get(&priv->refcount);
-+	}
-+	mutex_unlock(&priv->dev_mutex);
- 
--	return kcs_bmc_enable_device(priv->client.dev, &priv->client);
-+	return rc;
- }
- 
- static __poll_t kcs_bmc_ipmi_poll(struct file *filp, poll_table *wait)
-@@ -310,13 +353,26 @@ static __poll_t kcs_bmc_ipmi_poll(struct file *filp, poll_table *wait)
- 	poll_wait(filp, &priv->queue, wait);
- 
- 	spin_lock_irq(&priv->lock);
--	if (priv->data_in_avail)
-+	if (!priv->client.dev)
-+		mask |= EPOLLHUP | EPOLLERR;
-+	else if (priv->data_in_avail)
- 		mask |= EPOLLIN;
- 	spin_unlock_irq(&priv->lock);
- 
- 	return mask;
- }
- 
-+static bool kcs_bmc_ipmi_read_ready(struct kcs_bmc_ipmi *priv)
++static inline void NXWRIO(struct netxen_adapter *adapter, void __iomem *addr,
++  u32 val)
 +{
-+	bool ready;
-+
-+	spin_lock_irq(&priv->lock);
-+	ready = priv->data_in_avail || !priv->client.dev;
-+	spin_unlock_irq(&priv->lock);
-+
-+	return ready;
++ if (likely(NX_IS_REVISION_P3(adapter->ahw.revision_id)))
++ writel(val, addr);
++ else
++ adapter->io_write(adapter, addr, val);
 +}
-+
- static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 			    size_t count, loff_t *ppos)
- {
-@@ -325,13 +381,21 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 	size_t data_len;
- 	ssize_t ret;
- 
--	if (!(filp->f_flags & O_NONBLOCK))
--		wait_event_interruptible(priv->queue,
--					 priv->data_in_avail);
-+	if (!(filp->f_flags & O_NONBLOCK)) {
-+		ret = wait_event_interruptible(priv->queue,
-+					       kcs_bmc_ipmi_read_ready(priv));
-+		if (ret)
-+			return ret;
-+	}
- 
- 	mutex_lock(&priv->mutex);
- 
- 	spin_lock_irq(&priv->lock);
-+	if (!priv->client.dev) {
-+		spin_unlock_irq(&priv->lock);
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 	data_avail = priv->data_in_avail;
- 	if (data_avail) {
- 		data_len = priv->data_in_idx;
-@@ -345,14 +409,22 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 	}
- 
- 	if (count < data_len) {
--		pr_err("channel=%u with too large data : %zu\n",
--			priv->client.dev->channel, data_len);
-+		u32 channel = 0;
- 
- 		spin_lock_irq(&priv->lock);
--		kcs_bmc_ipmi_force_abort(priv);
-+		if (priv->client.dev) {
-+			channel = priv->client.dev->channel;
-+			kcs_bmc_ipmi_force_abort(priv);
-+			ret = -EOVERFLOW;
-+		} else {
-+			ret = -ENODEV;
-+		}
- 		spin_unlock_irq(&priv->lock);
- 
--		ret = -EOVERFLOW;
-+		if (ret == -EOVERFLOW)
-+			pr_err("channel=%u with too large data : %zu\n",
-+			       channel, data_len);
-+
- 		goto out_unlock;
- 	}
- 
-@@ -364,7 +436,9 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 	ret = data_len;
- 
- 	spin_lock_irq(&priv->lock);
--	if (priv->phase == KCS_PHASE_WRITE_DONE) {
-+	if (!priv->client.dev) {
-+		ret = -ENODEV;
-+	} else if (priv->phase == KCS_PHASE_WRITE_DONE) {
- 		priv->phase = KCS_PHASE_WAIT_READ;
- 		priv->data_in_avail = false;
- 		priv->data_in_idx = 0;
-@@ -397,7 +471,9 @@ static ssize_t kcs_bmc_ipmi_write(struct file *filp, const char __user *buf,
- 	}
- 
- 	spin_lock_irq(&priv->lock);
--	if (priv->phase == KCS_PHASE_WAIT_READ) {
-+	if (!priv->client.dev) {
-+		ret = -ENODEV;
-+	} else if (priv->phase == KCS_PHASE_WAIT_READ) {
- 		priv->phase = KCS_PHASE_READ;
- 		priv->data_out_idx = 1;
- 		priv->data_out_len = count;
-@@ -422,6 +498,10 @@ static long kcs_bmc_ipmi_ioctl(struct file *filp, unsigned int cmd,
- 	long ret = 0;
- 
- 	spin_lock_irq(&priv->lock);
-+	if (!priv->client.dev) {
-+		spin_unlock_irq(&priv->lock);
-+		return -ENODEV;
-+	}
- 
- 	switch (cmd) {
- 	case IPMI_BMC_IOCTL_SET_SMS_ATN:
-@@ -450,8 +530,17 @@ static int kcs_bmc_ipmi_release(struct inode *inode, struct file *filp)
- {
- 	struct kcs_bmc_ipmi *priv = to_kcs_bmc(filp);
- 
--	kcs_bmc_ipmi_force_abort(priv);
--	kcs_bmc_disable_device(priv->client.dev, &priv->client);
-+	mutex_lock(&priv->dev_mutex);
-+	if (priv->client.dev) {
-+		spin_lock_irq(&priv->lock);
-+		priv->active = false;
-+		kcs_bmc_ipmi_force_abort(priv);
-+		spin_unlock_irq(&priv->lock);
-+		kcs_bmc_disable_device(priv->client.dev, &priv->client);
-+	}
-+	mutex_unlock(&priv->dev_mutex);
-+
-+	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
- 
- 	return 0;
- }
-@@ -474,33 +563,37 @@ static int kcs_bmc_ipmi_add_device(struct kcs_bmc_device *kcs_bmc)
- 	struct kcs_bmc_ipmi *priv;
- 	int rc;
- 
--	priv = devm_kzalloc_obj(kcs_bmc->dev, *priv);
-+	priv = kzalloc_obj(*priv);
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	kref_init(&priv->refcount);
- 	spin_lock_init(&priv->lock);
- 	mutex_init(&priv->mutex);
-+	mutex_init(&priv->dev_mutex);
- 
- 	init_waitqueue_head(&priv->queue);
- 
- 	priv->client.dev = kcs_bmc;
- 	priv->client.ops = &kcs_bmc_ipmi_client_ops;
--	priv->data_in = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
--	priv->data_out = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
--	priv->kbuffer = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
-+	priv->data_in = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
-+	priv->data_out = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
-+	priv->kbuffer = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
- 
- 	priv->miscdev.minor = MISC_DYNAMIC_MINOR;
--	priv->miscdev.name = devm_kasprintf(kcs_bmc->dev, GFP_KERNEL, "%s%u", DEVICE_NAME,
--					   kcs_bmc->channel);
--	if (!priv->data_in || !priv->data_out || !priv->kbuffer || !priv->miscdev.name)
--		return -EINVAL;
-+	priv->miscdev.name = kasprintf(GFP_KERNEL, "%s%u", DEVICE_NAME,
-+				       kcs_bmc->channel);
-+	if (!priv->data_in || !priv->data_out || !priv->kbuffer || !priv->miscdev.name) {
-+		rc = -ENOMEM;
-+		goto err_put;
-+	}
- 
- 	priv->miscdev.fops = &kcs_bmc_ipmi_fops;
- 
- 	rc = misc_register(&priv->miscdev);
- 	if (rc) {
- 		dev_err(kcs_bmc->dev, "Unable to register device: %d\n", rc);
--		return rc;
-+		goto err_put;
- 	}
- 
- 	spin_lock_irq(&kcs_bmc_ipmi_instances_lock);
-@@ -510,6 +603,10 @@ static int kcs_bmc_ipmi_add_device(struct kcs_bmc_device *kcs_bmc)
- 	dev_info(kcs_bmc->dev, "Initialised IPMI client for channel %d", kcs_bmc->channel);
- 
- 	return 0;
-+
-+err_put:
-+	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
-+	return rc;
- }
- 
- static int kcs_bmc_ipmi_remove_device(struct kcs_bmc_device *kcs_bmc)
-@@ -530,11 +627,17 @@ static int kcs_bmc_ipmi_remove_device(struct kcs_bmc_device *kcs_bmc)
- 		return -ENODEV;
- 
- 	misc_deregister(&priv->miscdev);
--	kcs_bmc_disable_device(priv->client.dev, &priv->client);
--	devm_kfree(kcs_bmc->dev, priv->kbuffer);
--	devm_kfree(kcs_bmc->dev, priv->data_out);
--	devm_kfree(kcs_bmc->dev, priv->data_in);
--	devm_kfree(kcs_bmc->dev, priv);
-+
-+	mutex_lock(&priv->dev_mutex);
-+	spin_lock_irq(&priv->lock);
-+	priv->active = false;
-+	priv->client.dev = NULL;
-+	spin_unlock_irq(&priv->lock);
-+	kcs_bmc_disable_device(kcs_bmc, &priv->client);
-+	mutex_unlock(&priv->dev_mutex);
-+
-+	wake_up_all(&priv->queue);
-+	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
- 
- 	return 0;
- }
+
+ int netxen_pcie_sem_lock(struct netxen_adapter *, int, u32);
+ void netxen_pcie_sem_unlock(struct netxen_adapter *, int);
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+2.55.0
