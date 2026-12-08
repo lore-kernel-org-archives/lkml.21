@@ -1,115 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691301;
-	b=RF6xV1NAB/rcqJxPcwySZPb2VYavoYsZDKllEA2mpsq/PhxKec7OMea2hXlgaKEDVaGU
-	 9NSbhDw++KyShWduYdovfqMwl5zPOEx3aNsrAzZAQndTN36X4cLa6J2ByKT1KNh6PFE+n
-	 p0LJGGzSrF7b7De4tvBY+RpV57OwWGIamqU8M+ayuQu8VkY/PhhucIvhm5ID9h7jMZtmL
-	 vPK40LJKvCWxgVaX0E0kzX7VxiCb5dfk8PJRGTpIH2fWtpi+xfTjxVmuFuw2f6lnWe/QF
-	 uKZGxaZp8458Lp3jR1R8Wy0e7kSLfu2DuHkZWW89LS215cYTyOR5tyeuwuh91qE0V2A==
+	t=1796691339;
+	b=uYt+kcM7U0r3G+fdEPVqtTbFxclbtGoAIEUUZ/wYnw7bC2V2fTn1FJNHgdpUnP3kM9gt
+	 CFGCnS4eTLqYf+y7MUKYVVKgdC8NOMNd8ZXWrf/rBB0OaP5pP36AOv1Pj31b3JSWT8NJR
+	 xJFsW3MmAvwiMs+osmzhMlpqTCN+ZyG3S43Y7LZpTsV/mXTyQFUOjz8fgtYFsSJY4V1zO
+	 SaT0edmkJcQFeIkSVUcpeMeqd1LMz9uzQEFEEfRa0MWYeNKG7lHgvt7FDePl388TOV/BC
+	 eIim4dtj6FSsgtf3RU+Q0HsWjpncJSIoX90cMY3ka3UPv9te2GMVmU3rdrAcagdldbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
-	b=4Lx/HfbzeU8NID6M++INjDodjwohRTtOjBT4Bm7IjVjVmAqwWk5h84WEgiar708G+IGY
-	 jFC7S1f/WlyG/14O74P3k0+y4f6ou3qz/YtzVkrLHJISCuGaPKrJ/9Ny1+FszL6cTM5+6
-	 hdZs6uV3+yyLgdSqOupOUq3CYMqikeMBzcYFu5MCd0yjogvWYjlVBxwLXXfc6T2zEvLvY
-	 s5ArYhk3Y/RiPMkNy/zhrf1ntPz5WpyREsXf5myIVAEmUB6FFOunhdTmGNfD8aU7DHATd
-	 waudJ7BCYBNQ2eyix7ryXcH3k0b0zr1SYFcqJadTNZYKZ9c9utJVOPRqRRSn6JZ4+yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691339;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=X/0dsWblAsmOU0Ci9sS0Agnve9qEm3ytSsMCB9FyPLw=;
+	b=cfqJBs0yxpSccnXeewc8AqTYx8wOXU5PhogvwKKMhtKXxOm4Rh13K2kWvtmD0PkJI4T5
+	 Z7/PKrqDGg+q4nOORSPlCm9oQ+TW989tt1Sz1oA+5qYnm9Qdk89D0qpFc6lem1cqLWoNx
+	 ynD4tuAj3txHVsw2Ln1GCfeFa/Y64rDMgMVGDWB+X0VSmf8es6hOpuXz5hPgmrtCcPv1G
+	 GeNOr84ixVkctnv9SZEJ8G/W8/LL8L9QIfjxm666r0uW71FhbFAMqAfGBOGpoJ+A5x/0d
+	 4mo2BcqyG0q+gWBkgJJXnam37tGehnuwN+fZLHtsLt+LrfiGCqkJ9YF8iH95qi0tmpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="Y7f/X/KW";
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nhc3xFra;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C106606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C106606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A300606A330;
+	Tue,  8 Dec 2026 00:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A300606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Y7f/X/KW
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9495d543b91so249149285a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:55:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nhc3xFra
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796691299; x=1797296099; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
-        b=Y7f/X/KWrcZsI6ioAH0wk187j44Xpb7UQ0T/hMGw9anHbZC291d/ucb9nsO3qfotVg
-         /uf6gDsUB7ISQkt3RmeFY6MyjONsS8YyR1NSvEmX8SejiHhaPMQERg8E0LGFJVTR4SwE
-         5yyf5PFPwu7XIrAjraO2oCzOeG7JL8WHSzuz7C0RT+TlmFnFZUfkXoMrzxYlqnpXUG31
-         qniRts4QAT6gRtvPYSxZ/ll0Nzi9TPy3y+j030PMmbDhVU8eppWBa70zX/y1miMupRRc
-         ZF6dV5xRNnlZdxqpLpEs68pio3WZQ0YZxjdFHJy9gZbiSYnvs/Qn6Ar/vVe0wLTi6b6R
-         c+zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796691299; x=1797296099;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
-        b=sDuSLGalQ9epOvi7KzJ6sc7eBZ7CRfEpv5MceaYSnk/JF3Co97LISklxiNNFwkPRMd
-         v5qyy8wxhrKbOL+Ro1NMa3h13SW0OkngGnJ8NG16i3w2t1RI3cumPox8xyh0D4XwVsdw
-         vAAQE4oKE0j4yTaE75ga3LOv35Xui5AC8+xI3G73gbEoRtMJ16IznyjRY0G2yTiZG7B+
-         wGw8RupatbFKqFSdD9jMA185f1V+AsMoTAj521mop2oI8MqpWqTXegfsBTOkAXzW0GaI
-         2K7AIYq5ouREJomkjJP3FFbBugUSjZ7pPuh7ZQDz5KRjMhkb16Ex+7kuQO7Mlnhc63yU
-         YocQ==
-X-Forwarded-Encrypted: i=1; AL+hErEePOWsk1e8aazdy62FeoYmY2ZSsYpFSx69UeAt1hv0RaAcC7bFh9oz0+FjL7XLFSFmdTO7md91hL/S484=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6i0Kcd3zmXHk8cekCd7GwNIEh63fGG1bQKJGJ7vWGlBPFsQFV
-	Rmddqfx1VHfiDvUhUulaVrsObdxTIpRyC5YR3wwn21i4y4eahA0Dd4HzYxFeHnnEX1g=
-X-Gm-Gg: AZFdTZfG4kC6r/l2H+PKTL7DXjIm4AzkjpXRvw3GO4Awt0KgeVcIlNAKeBtykO/ePv3
-	+8DPkfMKOaAit9iPvB8UN1hdY2FFyAjxCZqBK0EQlIKQLxi3I4WOGP8csdyap27g+zslpGVXeck
-	mvJFs0CXILFw5mkBKgOpjFpVAgndKvC/wftrPL93Iyx3MxvSVRPBFjDYf2IfwzRU91a/AXuiPkk
-	FKv+W99Hymm0UDWhQ0M41BtvVT+0sM8vP8qSKoUPbDY64sb7UvQmTbAo//eb4NrjNVT96dA5isz
-	UMG/HD8vu1/KX/X+vXq/TLr5h1jk67Egzz2tLG3xUCLuXvAom4CrnmY5mb0Ehek3CjQJVVQra9Z
-	sDpPRgB6E4FQxrVz9U+i4Vi97XEk0Ksbm6rXSpRbs2hjmgMuwjnG2kBiw7jSa8Ck9zkgFdvJBfy
-	pHHhvrPHSp7Q1oVY14PlwT0XHj6RV3FrByDWf+P9No/5UaRgyIFmU1D8DxjwhEdxdGoH9uCvI4X
-	mFQw2Usz+dugv2yXnGHs1M/3d0VzyFal8T9JfuYUIsRcNXkVWyJgW2Q4ITvcEazkfi1KEN4NIA7
-	kQyn5iB0A2A8aM2m6sm0e7RtrXCKq33sGWYMpXXjiIBI5ATlJuPUTYBhqkYZ77Pno/tibesaNlb
-	s2kRDCd8Ykm3AN0nbMCK17YeJI2hs6Q==
-X-Received: by 2002:a05:620a:448a:b0:94a:a94:44f7 with SMTP id af79cd13be357-94a827926c2mr1883846685a.20.1796691299324;
-        Mon, 07 Dec 2026 16:54:59 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f04c7sm1048143485a.31.2026.12.07.16.54.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:54:58 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xajTu-00000001k64-0Baw;
-	Mon, 07 Dec 2026 20:54:58 -0400
-Date: Mon, 7 Dec 2026 20:54:58 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <20261208005458.GR1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <yq5awlpp1nre.fsf@kernel.org>
- <20261204172102.GJ1074888@ziepe.ca>
- <yq5aqzfuzjn6.fsf@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796691340; x=1828227340;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=X/0dsWblAsmOU0Ci9sS0Agnve9qEm3ytSsMCB9FyPLw=;
+  b=Nhc3xFrafDUKpfuBzXlvLwJrs3lMjCm25sgMTxbVsmtYVp0QFlhxubBh
+   fSnlHhVo9Lq0Sc48QADiSloRUTf/i5tgEvCAct5ixvUe9s+n42TNZzzl+
+   yyZ8cdRe4t06aqTw++4qI9w0WEX/E0XvCEDY+d1Lt2pDX0zY3wA31VZyV
+   BReAmQT5gYOaQXkQ0hy2wcVo3DQX5uCOkHRONC0JYsX/MeXDG4/GuNMpS
+   +V7YFGEOutGI78wX304GbtgEu0XI7SlL0rEw7H4AuLwmQOZg3SUOSleE6
+   UjafY2a16jpUB4yq1wc0pef0D3s3fHhQWInpA9YSrQFZeKoLmFKnU26Fe
+   g==;
+X-CSE-ConnectionGUID: gCeMMkjtS7KIKea67DrEHA==
+X-CSE-MsgGUID: d0nVdy+TS++rSQGo8wk5gQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5598977"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5598977"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:55:39 -0800
+X-CSE-ConnectionGUID: bfs5ZM+2R2O80qc9D51OuQ==
+X-CSE-MsgGUID: GTSZoHchTYitR4SWACOBTg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14645689"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.108.159]) ([10.125.108.159])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:55:38 -0800
+Message-ID: <b49e9d4c-3a7a-40c1-a069-13d40a167499@intel.com>
+Date: Mon, 7 Dec 2026 17:55:36 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,77 +72,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5aqzfuzjn6.fsf@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] cxl/region: Fix self-deadlock when
+ cxl_memdev_attach_region() fails
+To: junho.cha@xcena.com, linux-cxl@vger.kernel.org
+Cc: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
+ Li Ming <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>,
+ Alejandro Lucero <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 06, 2026 at 05:49:25PM +0530, Aneesh Kumar K.V wrote:
-> Jason Gunthorpe <jgg@ziepe.ca> writes:
-> 
-> > On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
-> >> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
-> >> and ctlv_publish()? TSM drivers may call attestation_register() while
-> >> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
-> >> taking registration_lock here introduces this dependency:
-> >> 
-> >>     pci_tsm_rwsem -> ctlv->registration_lock
-> >> 
-> >> CTLV operations hold registration_lock while invoking callbacks, and
-> >> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
-> >> dependency.
-> >> 
-> >> I think we should preserve this lock ordering:
-> >> 
-> >>     ctlv->registration_lock -> pci_tsm_rwsem
-> >> 
-> >> and avoid taking registration_lock during ctlv_publish() and
-> >> ctlv_device_add().
-> >
-> > That doesn't seem like tsm is using its locks right. Lets not create
-> > another rtnl_lock :\
-> >
-> 
-> 
-> I have been reworking the TSM locking. The simplified scheme removes
-> pci_tsm_rwsem and separates association lookup from operation state:
-> 
->   - pci_dev::tsm_lock protects lookup/replacement of pci_dev::tsm and
->     taking an association reference.
-> 
->   - pci_tsm::lock is a per-association mutex protecting connection and
->     session state, including disconnecting and the usage counts.
-> 
->   - arm_rmm_pdev::lock protects the firmware PDEV state and shared
->     communication buffers.
-> 
-> Connect still holds pci_tsm::lock while running the backend connect
-> callback and registering attestation. This serializes connect against
-> disconnect and operations on the newly installed association.
-> Attestation registration calls attestation_register(), which in turn
-> calls ctlv_device_add() and ctlv_publish().
-> 
-> Later, SPDM start, evidence acceptance, and end run with
-> ctlv::registration_lock held for read. For the CCA host, these take:
-> 
->     ctlv::registration_lock (read)
->       -> attestation_dev::lock
->         -> pci_tsm::lock
->           -> arm_rmm_pdev::lock
-> 
-> pci_tsm::lock is needed here to serialize session transitions against
-> disconnect. In particular, start must check the connection state and
-> take a connection_users reference under that mutex.
 
-This seems like it is duplicating the attestation_dev lock? Why do you
-need another lock?
 
-The SPDM session is owned by attestation, not by tsm.
+On 12/3/26 6:53 PM, Junho Cha via B4 Relay wrote:
+> From: Junho Cha <junho.cha@xcena.com>
+> 
+> A devres allocation failure during cxl_mem probe can deadlock the
+> probing task. devm_add_action_or_reset() then runs
+> endpoint_unregister_region(), which waits for cxl_rwsem.region for
+> write while the task holds it for read. The wait is killable, but a
+> fatal signal can interrupt the detach and leave the decoder attached
+> to an unregistered region. Lockdep also reports an inversion: the
+> cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
+> cxl_add_to_region() takes it before both rwsems.
+> 
+> Register the action with devm_add_action() while holding both rwsems,
+> so the region cannot be detached between validation and registration.
+> If registration fails, release both rwsems before unregistering the
+> region to avoid the self-deadlock and the lock order inversion. Keep
+> the endpoint device lock held throughout.
+> 
+> Tested with cxl_test (type2_test=1), failing the devres allocation
+> through failslab with the stack filter limited to
+> cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
+> unregistered, and lockdep reported no inversion.
+> 
+> Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
+> Signed-off-by: Junho Cha <junho.cha@xcena.com>
 
-If you disconnect, eg remove the tsm then you remove attestation and
-its locks will ensure it is done right.
+Applied to cxl/next:
+2b6244e10d57
 
-If you want to defer creating, or destroy the RMM's pdev then that
-should be alock inside armm_rmm_pdev's memory which is only allocated
-once when creating the attestation driver.
+> ---
+> Dave pointed at this reset path while reviewing the Type2 multipf
+> series [1]. This is a standalone fix for the existing code that keeps
+> the region teardown when registering the action fails.
+> 
+> [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
+> ---
+> Changes in v3:
+> - Rewrite the commit log as a short summary (Alison).
+> - Rename the out-parameter to region_out and the caller's variable to
+>   cxlr, and drop the comment before the call (Alison).
+> - Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
+> 
+> Changes in v2:
+> - Register the action under both rwsems as before and only run the
+>   unwind after dropping them. v1 left a window where the region could
+>   be detached before the action was registered (Ben).
+> - Add Reported-by/Link for Sashiko.
+> - Drop Alejandro's Reviewed-by, since the fix changed.
+> - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
+> ---
+>  drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
+>  1 file changed, 23 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+> index 237172b33f55..e22a0e3a4590 100644
+> --- a/drivers/cxl/core/region.c
+> +++ b/drivers/cxl/core/region.c
+> @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
+>   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
+>   * simple case of single mapped decoder per memdev.
+>   */
+> -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
+> +				      struct cxl_region **region_out)
+>  {
+>  	struct cxl_attach_region *attach =
+>  		container_of(cxlmd->attach, typeof(*attach), attach);
+> @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+>  	struct cxl_region *cxlr;
+>  	int rc;
+>  
+> -	/* hold endpoint lock to setup autoremove of the region */
+> -	guard(device)(&endpoint->dev);
+> -	if (!endpoint->dev.driver)
+> -		return -ENXIO;
+>  	guard(rwsem_read)(&cxl_rwsem.region);
+>  	guard(rwsem_read)(&cxl_rwsem.dpa);
+>  
+> @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+>  
+>  	/* Only teardown regions that pass validation, ignore the rest */
+>  	get_device(&cxlr->dev);
+> -	rc = devm_add_action_or_reset(&endpoint->dev,
+> -				      endpoint_unregister_region, cxlr);
+> -	if (rc)
+> +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
+> +	if (rc) {
+> +		*region_out = cxlr;
+>  		return rc;
+> +	}
+>  
+>  	attach->hpa_range = (struct range) {
+>  		.start = cxlr->params.res->start,
+> @@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+>  	};
+>  	return 0;
+>  }
+> +
+> +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
+> +{
+> +	struct cxl_port *endpoint = cxlmd->endpoint;
+> +	struct cxl_region *cxlr = NULL;
+> +	int rc;
+> +
+> +	/* hold endpoint lock to setup autoremove of the region */
+> +	guard(device)(&endpoint->dev);
+> +	if (!endpoint->dev.driver)
+> +		return -ENXIO;
+> +
+> +	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
+> +	if (cxlr)
+> +		endpoint_unregister_region(cxlr);
+> +	return rc;
+> +}
+>  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
+>  
+>  /*
+> 
+> ---
+> base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
+> change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
+> 
+> Best regards,
+> --  
+> Junho Cha <junho.cha@xcena.com>
 
-Jason
