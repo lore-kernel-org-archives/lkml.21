@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762092;
-	b=YvvMtcBKGYZIBZoLHrdpwAWJaJthNblNyXAxGnl0uNgST/8SwRVhefbuV2OeCVpuz4iU
-	 ivgD+Ju9PVAMzgc6L2s+JPraxlDwIR3GtNO6rWazLaOzZ4rU3M4y8lVfBBuR81Xe+IY3K
-	 qJEgPkRoOR+deXTVnYrTgsZsBKhziScUB26vjX6rFEU9v02C0zJYPAegLWerEOjr28h19
-	 zalo4l7+AIlpoR3BQpVWd8bhEcDp2Di/InkCUTUzPwOanQ7kdzBBHbcwqCfrrCxyR0sf1
-	 OSL0wT6NyoDLN/z8WLykAvYSjQ+r8hHdfDJZhQrLkspN1gfAQfPtZ0MYI02S3yJPXuA==
+	t=1796762122;
+	b=HDi756lmbIfiXUhIVONZHeqLVsXnAOx+O9ICPZo55nTSoxuNWlcfVTfYjud9EmP5EHfx
+	 WBNaMcx96PJ8Lpq6jUoFd8nZNWNbTdDAywPmFFfTZmUv+WcWGYkfCJEBS5PyqlhpxI6YY
+	 z1LZLRcWeUdRTNbl2/SoQF66TEMbf9TVJGWwElY9ZT2FBTXhSq370/IB3WfUQcuZLxWcj
+	 UsyTK2v9fpjGUcgjpYz6mQmoi6EKgmatVs4EDgh01Mv9Qnb/LjxE/hGHSl9aFLw06ZECC
+	 4eRScdI5CbPavCvguv+igNdJczFGizOXirud4WlfGLEC8JRUlARqPdIpFNtizx31T1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762092;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hj8uptVu2Gfm/AgE+rIdKg5p/N0ba+fYxgy5Kng09mc=;
-	b=SeQjZt1g2VnSKPjSA8KbgZ4ptY3NM/LMJPC3wmBZkhca3rNuQh7f0MUZ7lbjP04TqR0A
-	 aGVmfoLu9W8wpSoJUfj6FhTrS5xwj1MtArgLZ4bAwP46i7vR+HE1CELWAtTWKXNX0J9g3
-	 WKyk05qzx6HetZSrLXkAnssOMjOl+qK7KO/IcCCwLbyLbRJinK7/9aPe5CJXSKg0d/NN4
-	 s1Rf+6iFqJDd/V97LAUfvrGzv+M1nP98+NXLQlfwMn3hSIHCD+evWyK3m9eTcLu1Sir5L
-	 L18fpCSyqr9VxTUyfIULFKLzkHtmNyTH9ccuLNLcFlYoTBc4TT1xI64lQKM+SNn7MPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762122;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=hSvbdgfMx8dEnL4eKM9c3xuQ6qviAYlzToQXlXYInT8=;
+	b=l0kRdsjGAzGrOg6MdB/0XWFOwzxvPPPEzayOGLDkaJ9QXyqSZPS24fb+QshFatnuSpSN
+	 dK5Mn274PrhAvZnVydluxIsHXCVpWBBhC74KPH2zArneYFtIyNdO3ckwsuHwdzvGej7eo
+	 +TZsZk+AVwwEg15HoPLycywXHkvraUobEZDakhODHAQc2DRAuEsFMIDrpEtqsdBx1a3mo
+	 AdmfD4PzjJuAi8gixCv/oA2Ntzk7kXhp07seevwrLw1Zgqi/y6KNgVAuoLlSI0bhw2f86
+	 Yv88ms33PLeEmodKwsoPbas5H5NePCcgT14FzUjmGu2Ru1gXpIgIqqHyy7lns4O6xPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVG2j9oa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kernel-space.org;
+	spf=pass smtp.mailfrom=kernel-space.org;
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=o6C3w8+X;
+	arc=none smtp.remote-ip=46.38.245.6
+Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B13D60A2604;
-	Tue,  8 Dec 2026 20:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A206606A32F;
+	Tue,  8 Dec 2026 20:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A206606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVG2j9oa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2A71F00A3F;
-	Tue,  8 Dec 2026 20:34:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762091;
-	bh=hj8uptVu2Gfm/AgE+rIdKg5p/N0ba+fYxgy5Kng09mc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VVG2j9oa1t196cmPOnklgt05/KtI6SFHU6AXD9j5DOmN4oJ1Sfvu2t6aTlDIXc7Jf
-	 5NmePT316A/ZvGj7Y6bvL0CpuePBt2zjjlXzD3MScu2rvgQeFz37x1qYAClsldtZma
-	 XO5/ZnvrxJWPySH15H/YQjA7owrV2BC8YxcC/1rstLzsjm1isb0SDaIxjgqPqBRO49
-	 zB2Nzewx3TWh+ZWJAlsgePEQGzmA4vCqTJwaYc+zIBu2PmadSMsr41O1nY9sWHFpvT
-	 QYUEHvnLISHqzZKIKJooN0T6vs/3tQv2Keed41pQEgqnFl2q2XsJABrZVKIVfclzk3
-	 oSK8OGmsY/xGw==
-Subject: Re: [PATCH net-next v2 11/11] selftests: drv-net: tc_flower_police:
- Test policing with RSS contexts
-From: netdev-bot+sashiko@kernel.org
-To: mohsin.bashr@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 20:34:50 +0000
-Message-ID: <179676209078.3148.9261946087657635658@kernel.org>
-In-Reply-To: <20261207053305.1619757-12-mohsin.bashr@gmail.com>
-References: <20261207053305.1619757-12-mohsin.bashr@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=o6C3w8+X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
+	s=s1; t=1796762112;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=hSvbdgfMx8dEnL4eKM9c3xuQ6qviAYlzToQXlXYInT8=;
+	b=o6C3w8+XVHRf1V01D9EijdO2gteuN2YEtpSqS/NtDY/xFfVuVtxX3oej6gxsoHSFdsinV0
+	gJJ5F3B+/F+LjPDgeMaI2aD0ACsVQMgLM9KjOSaDNa+YSdZe3outXrwTWil0BC8paWrn3g
+	AvcUMsye8HGbYbhLKZh8Xz42wfsESrg=
+Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
+	by oreshnik (OpenSMTPD) with ESMTPSA id e77e53f9 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 8 Dec 2026 20:35:12 +0000 (UTC)
+From: Angelo Dureghello <angelo@kernel-space.org>
+Subject: [PATCH v2 00/11] m68k: mcf54415: fix ColdFire edma-related issues
+Date: Tue, 08 Dec 2026 21:35:04 +0100
+Message-Id: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,209 +58,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6dgwtCNaV9zAsCkyhIoXMIGoId
+ 7fgAVy+n///WwQjOWRxiRZBODt2gw+gDpGoWuMbBFcHFipWmVSxhJcboWPgqTfUKah7A9a9QaX
+ mpBNZ2qxWIoxHwhDvx7fix/ws71hN29vWaB1PA3128yy33l/JLCEGrfP0bK3UOsmvHZLHB/BoK
+ jwO1IhiXdcvkvxQjdUAAAA=
+X-Change-ID: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
+To: Geert Uytterhoeven <geert@linux-m68k.org>, 
+ Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
+ Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@kernel-space.org>, 
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
+ dmaengine@vger.kernel.org, imx@lists.linux.dev, 
+ Sashiko AI Review <sashiko-bot@kernel.org>
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Fix a group of Freescale ColdFire edma-related issues.
 
-Low priority / nit picks for your consideration:
+This patchset has been driven from the following error:
 
-- [Low] police_rss_ctx() in
-  tools/testing/selftests/drivers/net/hw/tc_flower_police.py never sends…
-- [Low] The police_rss_ctx() docstring says each flow 'stays on the
-  queues of its context', but the queue checks do not verify this.
-- [Low] selftests: drv-net: police_rss_ctx() queues defer() before
-  channels_set()
+[ 5.520000] fsl-dspi fsl-dspi.0: DMA tx timeout
+[ 5.520000] fsl-dspi fsl-dspi.0: DMA transfer failed
 
---
+A sequence of issues was causing it:
+- ColdFire mcf54415 dma support has been disabled since couldn't work
+  properly, due to the default ACR registers setup to have a fully
+  cacheable (non-coherent) DDR memory,
+- as a consequence, fsl-dspi and other drivers using mcf-edma driver are
+  not working anymore (error above, and other similar),
+- additionally, some other issues preventing edma driver to work has
+  been fixed (some reported by Sashiko, except for the last patch of the
+  serie).
+ 
+Together, some minor adjustments in the architecture (m68k) area has been
+done for the proper "edma fix" purpose. 
 
-selftests: drv-net: tc_flower_police: Test policing with RSS contexts
+Important note:
+this patchset has been developed over (and depends from) the patch:
+Greg Ungerer <gerg@linux-m68k.org>
+m68k: coldfire: fix non-standard readX()/writeX() functions
 
-This adds police_rss_ctx to tc_flower_police.py. It creates two RSS
-contexts, uses ntuple rules to steer a secondary address to each one,
-attaches a flower policer with a different rate to each flow, and checks
-the rate and the queue placement of each flow.
+Link: https://lore.kernel.org/all/20260907134037.1855408-4-gerg@linux-m68k.org/
+Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
 
-> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index 77da58d6989c5..d58e194ac0e86 100755
-> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> @@ -678,6 +678,70 @@ def police_with_ntuple(cfg, ntuple_first):
->      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
->
->
-> +def police_rss_ctx(cfg):
-> +    """
-> +    Check policing of flows steered to RSS contexts: each flow is limited
-> +    to its own rate and stays on the queues of its context.
-> +    """
+---
+Changes in v2:
+- Split clock enable and id_table setup in 2 commits (now 7 and 8/11).
+- Improve commit description in patch 10/11.
+- Link to v1: https://patch.msgid.link/20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org
 
-[ ... ]
+---
+Angelo Dureghello (11):
+      m68k: add DMA global pool config
+      m68k: add DMA global pool setup
+      m68k: mcf54415: add defines for DMA global pool
+      m68k: mcf54415: add DMA global pool initialization
+      m68K: mcf54415: rename mcf edma clock name
+      m68k: mcf54415: align device name with clock name
+      dmaengine: mcf-edma: add platform device id_table
+      dmaengine: mcf-edma: enable module clock
+      dmaengine: mcf-edma: fix wrong BIT() usage on u64
+      dmaengine: mcf-edma: fix wrong error handling
+      dmaengine: fsl-edma: fix missing big-endian swap
 
-> +    _check_baseline_rate(cfg)
-> +    for i, (rule, _, limit, _) in enumerate(flows):
-> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
-> +
-> +    for i, (_, dst, limit, queues) in enumerate(flows):
-> +        other = flows[1 - i][3]
-> +        before = _rx_queue_pkts(cfg)
-> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
+ arch/m68k/Kconfig.cpu            | 14 ++++++++++++++
+ arch/m68k/coldfire/Makefile      |  2 ++
+ arch/m68k/coldfire/device.c      |  2 +-
+ arch/m68k/coldfire/dma.c         | 30 ++++++++++++++++++++++++++++++
+ arch/m68k/coldfire/head.S        |  5 +++++
+ arch/m68k/coldfire/m5441x.c      | 11 +++++++++--
+ arch/m68k/include/asm/m54xxacr.h | 21 +++++++++++++++++----
+ arch/m68k/mm/kmap.c              |  5 +++++
+ drivers/dma/fsl-edma-common.h    |  6 +++---
+ drivers/dma/mcf-edma-main.c      | 39 ++++++++++++++++++++++-----------------
+ 10 files changed, 108 insertions(+), 27 deletions(-)
+---
+base-commit: 36d2d9084e75ecb2a4412766151856fab7a7686d
+change-id: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
 
-[Severity: Low]
-Should the two context flows run at the same time here?
+Best regards,
+--  
+Angelo Dureghello <angelo@kernel-space.org>
 
-The loop measures flow 0 (50 Mbit/s policer, queues [2, 3]) and then
-flow 1 (100 Mbit/s policer, queues [4, 5]). The other context is idle
-during each run.
-
-The commit message describes containers that each have their own RSS
-context, and says the test checks that "the policers of two such
-containers limit their own traffic at their own rate". Those containers
-would normally carry traffic at the same time.
-
-police_independent() in the same file checks a similar "two rules, each
-at its own rate" property, and it loads both flows at once:
-
-    got1, got2 = _iperf3_flows(cfg, [dst1, dst2], OFFERED_MBIT // 2)
-
-Because the two rates differ, the sequential runs here would still catch
-a shared or swapped policer. They would not catch a driver that only
-misbehaves when both context policers carry load at the same time. Would
-using _iperf3_flows() for the two context destinations match the
-described scenario more closely?
-
-> +        after = _rx_queue_pkts(cfg)
-> +        delta = {q: after[q] - before.get(q, 0) for q in after}
-> +        expected = _expected_pkts(got)
-> +        _check_rate(got, limit, f"context {i}")
-> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
-> +                f"Context {i} traffic not on queues {queues}: {delta}")
-> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
-> +                f"Context {i} traffic on the other context: {delta}")
-
-[Severity: Low]
-Do these checks prove the docstring's claim that each flow "stays on the
-queues of its context"?
-
-They assert only two things: the flow's own context queues get at least
-90% of the expected packets, and the other context's queues get none.
-Nothing checks queues 0/1 or any queue at 6 and above.
-
-If the device already has more than 6 combined channels, the test keeps
-that count. Queues 6 and above then exist, and with the default
-indirection table set to [0, 1] they should see no traffic. Any part of
-the flow that lands there, or on queues 0/1, would not be flagged unless
-the own-context count falls more than 10% short.
-
-police_with_ntuple(), just above, uses a stricter check:
-
-    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
-    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
-
-Could police_rss_ctx() use a similar check, so that traffic on any queue
-outside the flow's own context is treated as a failure?
-
-[ ... ]
-
-> @@ -678,6 +678,70 @@ def police_with_ntuple(cfg, ntuple_first):
->      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
->  
->  
-> +def police_rss_ctx(cfg):
-> +    """
-> +    Check policing of flows steered to RSS contexts: each flow is limited
-> +    to its own rate and stays on the queues of its context.
-> +    """
-> +    _setup_clsact(cfg)
-> +    _require_ntuple(cfg)
-> +    _rx_queue_pkts(cfg)
-> +
-> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
-> +    try:
-> +        channels = cfg.ethnl.channels_get(ehdr)
-> +    except NlError as ex:
-> +        raise KsftSkipEx("channel-get not supported by device") from ex
-> +    cnt = channels.get("combined-count", 0)
-> +    if cnt < 6:
-> +        if channels.get("combined-max", 0) < 6:
-> +            raise KsftSkipEx("Need 6 combined channels")
-> +        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-> +              lambda x: x.strip() == "1", deadline=30)
-> +        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
-> +        try:
-> +            cfg.ethnl.channels_set(ehdr | {"combined-count": 6})
-> +        except NlError as ex:
-> +            raise KsftSkipEx("Cannot set 6 combined channels") from ex
-> +        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-> +                  lambda x: x.strip() == "1", deadline=30)
-> +
-> +    # Steer all other traffic to the default queues 0 and 1
-> +    _set_rss_indir(cfg, ehdr, [0, 1])
-> +    flows = []
-> +    for i in range(2):
-> +        queues = [2 + 2 * i, 3 + 2 * i]
-> +        try:
-> +            ctx = cfg.ethnl.rss_create_act(ehdr | {"indir": queues})["context"]
-> +        except NlError as ex:
-> +            raise KsftSkipEx("RSS context not created") from ex
-> +        defer(cfg.ethnl.rss_delete_act, ehdr | {"context": ctx})
-> +
-> +        dst = _add_secondary_addr(cfg)
-> +        _add_ntuple(cfg, f"flow-type ip6 dst-ip {dst} context {ctx}")
-> +
-> +        rule = f"protocol ipv6 flower dst_ip {dst}"
-> +        limit = RATE_MBIT // 2 * (i + 1)
-> +        flows.append((rule, dst, limit, queues))
-> +
-> +    _check_baseline_rate(cfg)
-> +    for i, (rule, _, limit, _) in enumerate(flows):
-> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
-> +
-> +    for i, (_, dst, limit, queues) in enumerate(flows):
-> +        other = flows[1 - i][3]
-> +        before = _rx_queue_pkts(cfg)
-> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +        after = _rx_queue_pkts(cfg)
-> +        delta = {q: after[q] - before.get(q, 0) for q in after}
-> +        expected = _expected_pkts(got)
-> +        _check_rate(got, limit, f"context {i}")
-> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
-> +                f"Context {i} traffic not on queues {queues}: {delta}")
-> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
-> +                f"Context {i} traffic on the other context: {delta}")
-> +
-> +
->  def _link_down(cfg):
->      ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
->      ip(f"link set dev {cfg.ifname} down")
-
-[Severity: Low]
-Should these two defer() calls be registered only after the switch to 6
-combined channels has succeeded?
-
-Right now both cleanups are queued before cfg.ethnl.channels_set() is
-tried. If that call fails with NlError, police_rss_ctx() raises
-KsftSkipEx. The queued cleanup still runs from ksft_flush_defer().
-
-The deferred restore to cnt channels is not a guaranteed no-op in that
-case. ethnl_default_set_doit() calls set_validate(),
-netdev_reconfig_start() and ethnl_ops_begin() before it reaches the
-!mod early return in ethnl_set_channels(). Whatever made the first
-request fail can therefore make the restore fail too. The deferred
-wait_file() on the carrier file can also time out after 30 seconds if
-the link is down.
-
-Any exception from a deferred callback makes ksft_flush_defer() print
-a traceback and set KSFT_RESULT to False. ksft_run() then reports the
-case as "not ok" with a SKIP comment, and ksft_exit() returns 1. So a
-skip turns into a failure. Even when the restore works, it undoes a
-change that never happened.
-
-Other code in this file only calls defer() after the change has been
-applied. Examples are _set_rss_indir() and the rss_create_act() loop
-below, and toeplitz.py does the same. Could both defer() calls move
-below the successful channels_set()? Keeping wait_file() queued first
-would still make it run after the channel count is restored.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207053305.1619757-1-mohsin.bashr%40gmail.com
