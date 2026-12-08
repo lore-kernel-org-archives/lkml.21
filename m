@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726102;
-	b=MI+iDGbBaVJSpGsOAXp9gEVA3XOpFpRa54QTlqcwlIJxUZupa1MiYXLsSnPJCkarNTsb
-	 KH2qsDGtDvqvXbPJbgvW6hCS+nMVOWVJW5sN1TcM7W0vEnfUStM9pItof7HrfkAWk15gr
-	 dkVsStcYW/YA6xTUCcthOri///z4Pu2wog5EdeBQb7TJVMxxZ+43/Nysx/QZPWLz2Qopj
-	 KnZH2Hj6avJ4hJJJh2mT3IrJ6kVICHMZ3uPxP7jBb+Dl7six6Al5xgL3FQ/40j4+KMvRB
-	 wYfiDbTP/06ua3S3Xp5K+eWnTzhGnYtL0JbI6j4jDiOZGq6wED3S7L2g0ZUNGXhhIcw==
+	t=1796726158;
+	b=4dSYOb0evqOHMjCHK3cN+tV5pGA/p3xnbY8oExzC4ermLe0xUvj9bBmXhm+KhmIIP+4s
+	 xfyA62JZwhbuRYuIqSf16YyjPElA2EsOJ2dMKaFQL91wwcSE98lPjFnFaZ61ht1pHS2fO
+	 uZSnxZhnevknWcPChPayb1ZVrlnMnMvS8mklFb0LHQETbJ81mb3G/2Sc9hSRQbzPDP2I0
+	 q5KUnEmvzl5UMSsAtwWNFsK9MDdyv/HVd7nHFzTO2wkJgnAd3HWYmGSAbuaxjgdck8tev
+	 bSGB+aqUuB+mY62LLz21R8omX58j3kx4G7fUUuYbRSxxNO5B8drTPc9ROgOkVJKwLgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726102;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=xDnh54vxehPXl/EOjJY+4kanvC9eI2nQ8Al/M1durvs=;
-	b=AoOdd0+C8R8F/VDrjx/Qt56TSDikNU7M1VKnIecNc2V8A4fFc1OXm4wVLz4x7RR5qLgW
-	 o9eVS8dFwjU7f6yrYq8AnWCp82JTQA5gZnXMNyoOYNmQrhN9SJpuWw1CBiPWnbk698Sdc
-	 agXaEg7dS+e3XEAb0gafcLqBl40U/5ehg4u0CxH2lOcgEbXmOzR3G0myzQ3QcQ4nFFR5x
-	 xQ2oOF+y2FfgYt4jmvHbCi2P3fhwaxhkeOl8co6zpk2HChZBGSNqHoQz5mKX6j+TAOXi3
-	 fca4SBR1SwbeXBeadUukfaQuSXQfRO6KKgJaitmBtgFc68CFkOfHVBhC9roRhULSgbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726158;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=X9xUsClJd28rnRe8gSRyjykXrDJbhUDHQ5NFuNGJssc=;
+	b=FPJg2BHhUj0XH4+RL/BSrbZvyoNwhqGlDgXVD0RzelgX3xmtNrel8PyB2mOHgApfAJJu
+	 mrC5GuNNbN/MnMcBeMofsjGGfO5u59bBaV0p06nZ2a6o5DGiu5eLGLmoJOtF62Uo5tg9g
+	 PN0Ok+HdNP8fCqW7phzoXyvHOcS640KXM9aXy2b9CxHdP+St0uhtkLb6/LOVaiVXm6W8d
+	 s1TV4eZrzPgNl8hYvjZB2qCIEiqTx4+DK6P7iaEOo8/aIHKbSnpcorJNd6D36A54TeBUG
+	 R7esrfGrW84EarDJ1o7/GB04/KsyipmMdD3ppgbwcMM+jlZ1K9ieyz7qdKkvMOmWY9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="evtb/SV0";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FISlkaPt;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867A6606A31D;
-	Tue,  8 Dec 2026 10:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 867A6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAEB606A33C;
+	Tue,  8 Dec 2026 10:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAEB606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=evtb/SV0
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B8AYqK921798086, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796726092; bh=xDnh54vxehPXl/EOjJY+4kanvC9eI2nQ8Al/M1durvs=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=evtb/SV09nh4gkjq+fYCzyuP9Cupts3pc/zLPorjOKvx8ozQi0jgfseDulvwd8ag6
-	 +sbnZsTfUln1ZaflA6kbOqKmJ1R3avBsyhqFd/uIZXXsqJZ+70N9crNhi5ORxSXuv/
-	 TfE0heI4WpTJ6RxUBZ8EsAtXn5Q5EqCHD8uZTMeHyHEsrZOchE4nTYC36wGJuWXHlP
-	 u1NwFmkQmJc61FA9tZaigJBs1U3pia8kd70c4tss1NF+S40egOtSyzg9TOAKgQjAHT
-	 tsAx+3jkbyM9nsMFwuGwxtE7UawGL22Ety7AYp6DfxArm0BmzhtuSc7406HSylPP0e
-	 3CV1WCDH36rxA==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B8AYqK921798086
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 8 Dec 2026 18:34:52 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 18:34:52 +0800
-Received: from localhost.localhost (172.24.54.48) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 8 Dec 2026 18:34:52 +0800
-From: Hilda Wu <hildawu@realtek.com>
-To: <marcel@holtmann.org>
-CC: <luiz.dentz@gmail.com>, <linux-bluetooth@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <alex_lu@realsil.com.cn>,
-	<jason_mao@realsil.com.cn>, <zoey_zhou@realsil.com.cn>,
-	<max.chou@realtek.com>, <kidman@realtek.com>
-Subject: [PATCH v12 2/2] Bluetooth: btrtl: Add the support for RTL8922D
-Date: Tue, 8 Dec 2026 18:34:51 +0800
-Message-ID: <20261208103451.2650992-3-hildawu@realtek.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208103451.2650992-1-hildawu@realtek.com>
-References: <20261208103451.2650992-1-hildawu@realtek.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FISlkaPt
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B805gih3556360;
+	Tue, 8 Dec 2026 10:35:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=X9xUsClJd28rnRe8g
+	SRyjykXrDJbhUDHQ5NFuNGJssc=; b=FISlkaPt1JbZqMvmqT4XsU2hj5D9Ij0xU
+	XtsD9OQAg/sRQLeAqNtAfuisxSzINSDTFB5m8Bdu7szW8bqNsv6Twn1rgIJVhC9N
+	LiNA9Nr4bpH3HB4HAz3yY3HFl34tRzb4imP3es5PCdyaBvN7qumHJhSyX4gI+Kf0
+	v6mv1fj1BfV3gSR4m0AEqamgsD8/EO4VVvPzX+gqBBTf7f4nw99F6ssNdYgEzVLD
+	KZyGM6O67dEO6ViPI0cKgqa1tGz5U05bwmTjEFzEQfVk89Z1HtLCJV7AtpOy3177
+	65q7zNmBTPyCA86PyoBoTErN6juCZlv5rYOWBIuh3JrbtZvwFSwjg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qabuv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 10:35:57 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88fNCw4102899;
+	Tue, 8 Dec 2026 10:35:56 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9x7j-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 10:35:56 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8AZ2AF19661456
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 10:35:02 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 098F358072;
+	Tue,  8 Dec 2026 10:35:55 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 345695806A;
+	Tue,  8 Dec 2026 10:35:54 +0000 (GMT)
+Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com (unknown [9.61.155.85])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 10:35:54 +0000 (GMT)
+From: "Jason J. Herne" <jjherne@linux.ibm.com>
+To: linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, jrossi@linux.ibm.com, stable@vger.kernel.org
+Subject: [PATCH v2 3/7] s390/vfio-ap: bound the wait for queue reset verification
+Date: Tue,  8 Dec 2026 05:35:46 -0500
+Message-ID: <20261208103550.408508-4-jjherne@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208103550.408508-1-jjherne@linux.ibm.com>
+References: <20261208103550.408508-1-jjherne@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,165 +95,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: dkFQdEfKGwJ_GJme61OWH1HVSjhmkG2x
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX/Ep+DNSsshdR
+ 1lAS50+c0Ealm3KvxbNwx2WD9UhzZCc1lVJLqjsjf+E0t/ZCiqNnVPdIXJ73ebW/+/yHZbru3lh
+ LPqOSSyUZl0qLBcWe+xZImzyVB/icUztiBv78L52ibE5N3Wxd4YvYcTJ+XacacBQqkoC3I9fTlq
+ lS5NAn/yaXEyk0rG3z4WQOmQT+U0lrztUliuuirPXiMOqy/UdmEsIsvboJ6yBBqYdk5fia04JDH
+ WSH4oQ5augqthdXHJUpxz1x9jhAbkoNhTohLJlABf+RbOw6hd0a7bvzgf3BY+DugdA2j8p1lQ4z
+ 0TAhz47ynNnm6EFobLj8hRxd+0PdjoWFo01uqGdLykSbaaDqzCmGWvNJx60s4ZO7QdvlytZPCSJ
+ mEww6HiQQaEeNZum2HApqCOkpJ5oZ15kmuad3JHeJ22rzibcRJa12p4t71vdi2BeeLyhvrsp/4E
+ dGdsHZrIagWPblJl9wg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfXyIthHU7Hg4FG
+ 6/569R7OO4iKoE9R4FlToO11ySyg6ZEnmVIPpFeFW1Kch2awjpjFLNSZ/vgLUJ1TPhFbWNndR9a
+ zkxq/F8lC3LQviOulKBlFXmkpsspHCM=
+X-Proofpoint-GUID: dkFQdEfKGwJ_GJme61OWH1HVSjhmkG2x
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17dd8d cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=j4RBNGjmOu7nNenJ9P4A:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080034
 
-Add the support for RTL8922D BT controller on USB interface.
-The necessary firmware will be submitted to linux-firmware project.
+apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+reset to complete") removed the time limit, because the architecture
+defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
+AQIC resources could let a still-active queue write to a reused NIB page.
 
-The device info from /sys/kernel/debug/usb/devices as below.
+That left the loop with no exit if the reset never completes. This can
+happen when TAPQ keeps returning a busy/reset-in-progress response, or
+when the ZAPQ is repeatedly rejected with reset-in-progress or
+state-change-in-progress (or the queue keeps reporting an asynchronous
+association failure) and is reissued on every pass. The work item then
+spins forever, and anything that flushes it, such as
+vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+forever with it.
 
-T:  Bus=01 Lev=01 Prnt=01 Port=03 Cnt=01 Dev#=  2 Spd=480  MxCh= 0
-D:  Ver= 2.00 Cls=ef(misc ) Sub=02 Prot=01 MxPS=64 #Cfgs=  1
-P:  Vendor=0bda ProdID=a82d Rev= 0.00
-S:  Manufacturer=Realtek
-S:  Product=802.11be WLAN NIC
-S:  SerialNumber=00e04c000001
-C:* #Ifs= 4 Cfg#= 1 Atr=e0 MxPwr=500mA
-A:  FirstIf#= 0 IfCount= 2 Cls=e0(wlcon) Sub=01 Prot=01
-I:* If#= 0 Alt= 0 #EPs= 3 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=81(I) Atr=03(Int.) MxPS=  64 Ivl=125us
-E:  Ad=02(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=82(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-I:* If#= 1 Alt= 0 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=   0 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=   0 Ivl=1ms
-I:  If#= 1 Alt= 1 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=   9 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=   9 Ivl=1ms
-I:  If#= 1 Alt= 2 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=  17 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=  17 Ivl=1ms
-I:  If#= 1 Alt= 3 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=  25 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=  25 Ivl=1ms
-I:  If#= 1 Alt= 4 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=  33 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=  33 Ivl=1ms
-I:  If#= 1 Alt= 5 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=  49 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=  49 Ivl=1ms
-I:  If#= 1 Alt= 6 #EPs= 2 Cls=e0(wlcon) Sub=01 Prot=01 Driver=btusb
-E:  Ad=03(O) Atr=01(Isoc) MxPS=  63 Ivl=1ms
-E:  Ad=83(I) Atr=01(Isoc) MxPS=  63 Ivl=1ms
-I:* If#= 2 Alt= 0 #EPs= 9 Cls=ff(vend.) Sub=ff Prot=ff Driver=(none)
-E:  Ad=84(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=05(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=06(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=07(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=88(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=09(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=0a(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=0b(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=0c(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-I:* If#= 3 Alt= 0 #EPs= 3 Cls=ff(vend.) Sub=ff Prot=ff Driver=(none)
-E:  Ad=8d(I) Atr=03(Int.) MxPS=  16 Ivl=125us
-E:  Ad=0e(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-E:  Ad=8e(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+Give up after 2 seconds. A timeout does not confirm the queue was
+reset, so do not free the AQIC resources, which leaks the pinned NIB page
+rather than risk a write to memory that has been reused.
+Record the last TAPQ status in q->reset_status, substituting
+AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+considered passable and the reset callers report -EIO.
 
-Signed-off-by: Zoey Zhou <zoey_zhou@realsil.com.cn>
-Signed-off-by: Hilda Wu <hildawu@realtek.com>
+This keeps the original safety property (never free resources for a queue
+whose reset is unconfirmed) while removing the hang.
+
+Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
 ---
-Note:
-RTL8922D reports the same lmp subversion (0x8922) as RTL8922A, but
-always supports 0xfc6f. If the chip id read fails on RTL8922D (hci_rev
-0x000d), the key id and the v3 images cannot be selected, so setup fails
-with -EIO instead of loading the wrong images.
+ drivers/s390/crypto/vfio_ap_ops.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-RTL8922D uses V3_2 firmware, which takes a config per image
-(rtl8922du_config_f000/f001/f002.bin) instead of the chip config, so
-btrtl_initialize() no longer loads <cfg_name>.bin for V3_2 chips and the
-per-image files are declared with MODULE_FIRMWARE.
-
-V11 -> V12:
-- Do not load <cfg_name>.bin for V3_2 chips; RTL8922D only uses the
-  per-image configs, so declare rtl8922du_config_f000/f001/f002.bin
-  with MODULE_FIRMWARE() instead of rtl8922du_config.bin (Sashiko)
-- Move the RTL8922A hci_rev check of the key id read to patch 1
-  (Sashiko)
-- Describe the chip id and config changes in the commit message
-  (Sashiko)
-
-V10 -> V11:
-- Read the 8922A key id register only on hci_rev 0xa, and fail setup
-  when the chip id cannot be read on 8922D (Sashiko)
----
- drivers/bluetooth/btrtl_main.c | 31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/bluetooth/btrtl_main.c b/drivers/bluetooth/btrtl_main.c
-index ed48e3732934..bbcf30c859c9 100644
---- a/drivers/bluetooth/btrtl_main.c
-+++ b/drivers/bluetooth/btrtl_main.c
-@@ -73,6 +73,7 @@ enum btrtl_chip_id {
- 	CHIP_ID_8922A = 44,
- 	CHIP_ID_8852BT = 47,
- 	CHIP_ID_8761C = 51,
-+	CHIP_ID_8922D = 55,
- };
+diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+index dfb3928d4dc2..39bf15480437 100644
+--- a/drivers/s390/crypto/vfio_ap_ops.c
++++ b/drivers/s390/crypto/vfio_ap_ops.c
+@@ -31,6 +31,7 @@
+ #define AP_QUEUE_IN_USE "in use"
  
- static const struct id_table ic_id_table[] = {
-@@ -310,6 +311,15 @@ static const struct id_table ic_id_table[] = {
- 	  .cfg_name = "rtl_bt/rtl8852btu_config",
- 	  .hw_info  = "rtl8852btu" },
+ #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
++#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
  
-+	/* 8922DU */
-+	{ IC_INFO(RTL_ROM_LMP_8922A, 0xd, 0xe, HCI_USB),
-+	  .config_needed = false,
-+	  .has_rom_version = true,
-+	  .has_msft_ext = true,
-+	  .fw_name  = "rtl_bt/rtl8922du_fw",
-+	  .cfg_name = "rtl_bt/rtl8922du_config",
-+	  .hw_info  = "rtl8922du" },
-+
- 	};
- 
- static const struct id_table *btrtl_match_ic(u16 lmp_subver, u16 hci_rev,
-@@ -1211,6 +1221,16 @@ struct btrtl_device_info *btrtl_initialize(struct hci_dev *hdev,
- 		return btrtl_dev;
- 	}
- 
-+	/* 8922D always reports its chip id; without it the key id and the
-+	 * v3 images cannot be selected.
-+	 */
-+	if (lmp_subver == RTL_ROM_LMP_8922A && hci_rev == 0x000d &&
-+	    !btrtl_dev->project_id) {
-+		rtl_dev_err(hdev, "failed to read chip id");
-+		ret = -EIO;
-+		goto err_free;
-+	}
-+
- 	if (btrtl_dev->ic_info->has_rom_version) {
- 		ret = rtl_read_rom_version(hdev, &btrtl_dev->rom_version);
- 		if (ret)
-@@ -1266,7 +1286,11 @@ struct btrtl_device_info *btrtl_initialize(struct hci_dev *hdev,
- 		goto err_free;
- 	}
- 
--	if (btrtl_dev->ic_info->cfg_name && !btrtl_dev->key_id) {
-+	/* V3_2 chips load a config per image in rtlbt_parse_config() and
-+	 * do not use the chip config, so do not load it for them.
-+	 */
-+	if (btrtl_dev->ic_info->cfg_name && !btrtl_dev->key_id &&
-+	    btrtl_dev->project_id < CHIP_ID_V3_BASE) {
- 		if (postfix) {
- 			snprintf(cfg_name, sizeof(cfg_name), "%s-%s.bin",
- 				 btrtl_dev->ic_info->cfg_name, postfix);
-@@ -1370,6 +1394,7 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
- 	case CHIP_ID_8922A:
- 	case CHIP_ID_8852BT:
- 	case CHIP_ID_8761C:
-+	case CHIP_ID_8922D:
- 		hci_set_quirk(hdev, HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED);
- 
- 		/* RTL8852C needs to transmit mSBC data continuously without
-@@ -1630,3 +1655,7 @@ MODULE_FIRMWARE("rtl_bt/rtl8852cu_fw_v2.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8852cu_config.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8922au_fw.bin");
- MODULE_FIRMWARE("rtl_bt/rtl8922au_config.bin");
-+MODULE_FIRMWARE("rtl_bt/rtl8922du_fw.bin");
-+MODULE_FIRMWARE("rtl_bt/rtl8922du_config_f000.bin");
-+MODULE_FIRMWARE("rtl_bt/rtl8922du_config_f001.bin");
-+MODULE_FIRMWARE("rtl_bt/rtl8922du_config_f002.bin");
+ static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
+ static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+@@ -1982,6 +1983,20 @@ static void apq_reset_check(struct work_struct *reset_work)
+ 	q = container_of(reset_work, struct vfio_ap_queue, reset_work);
+ 	memcpy(&status, &q->reset_status, sizeof(status));
+ 	while (true) {
++		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
++			/*
++			 * Reset timed out. The queue could still be active so
++			 * leak AQIC resources rather than risk wild DMA write.
++			 */
++			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
++					    AP_QID_CARD(q->apqn),
++					    AP_QID_QUEUE(q->apqn));
++			memcpy(&q->reset_status, &status, sizeof(status));
++			if (!q->reset_status.response_code)
++				/* Record BUSY status so queue is not passable. */
++				q->reset_status.response_code = AP_RESPONSE_BUSY;
++			return;
++		}
+ 		msleep(AP_RESET_INTERVAL);
+ 		elapsed += AP_RESET_INTERVAL;
+ 		status = ap_tapq(q->apqn, NULL);
 -- 
-2.34.1
+2.56.1
 
