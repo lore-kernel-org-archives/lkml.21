@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747603;
-	b=m1ipcnDbokG2m8tRjDm9hvsHdrlHJ7W3rtZ0KS6S9Y3McpytwApi7JxZQS+yMQoQ+zYp
-	 BRMtxzVVZPP91kipydzlmHUA3GbYdsUWoy/0umsUR9/WPtGuWIEJyJU0rSZ1CdgirweFh
-	 ZHP+ikzrsRv28hmgvNkisltRzs3yc/C5G4Nup0WqonfwksLL6fygf3ilw3WjcmBNKPCir
-	 MNWx4uB6gCf4dUjlpw+uLrk97RXfT7ohy2QhI2jjsxDWCI+C/DVeziJj5nG9Ov3huWP33
-	 I2FwjqQ44RkFxgR7UN5Sln8yAK+kK/Kgka1bnMTk+60iNqiCiALEaXRE1mUtuCkm8/A==
+	t=1796747619;
+	b=p2/AtReiPEdDc1VDvbjYNzNyrcCy5yqjVSZso8iDB6c28hGYFCMVRo4Etv4cwqqiAkkQ
+	 Tbgp9bc/uUuQ9FMcxOnoZvvndK/avxn5p0B8W1XpO1pUmz7IWLRWbtVwIRGdef+PnYeEE
+	 XEcN1LNzed+NvvOZrTQLaN49FoDCmTykYJoyQXL/No/r8FonAsLI87umRSlGNfcNS4ed3
+	 hcxnDZx1Jd0PQUhoj1JgE3QY6viO3GuH5c4AmTkr+kVDyxet/ZbIKeh0YmuYAxmeC7vok
+	 NEMLr4bRt50EWKvy7yDcwhRvOGoWok9VlT9sQP6a9NWf5D0F/8l1bqf923FbYBxpybA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fi8cq5BDveX9gDmmbf2LBg/rw9l8d6XPgSTuYa9fy2k=;
-	b=zjX6jP45ob56t59gQHIEvvknhEu7Wu4BRJVbDpytjDnYnVe0W3AeNR8AAsUUw2bMoP/T
-	 4yxu0RBKfKZ1Ta8CwyaZjDvsK0oo2GGkmMEM/StIiCRPCdlKubRT9jjFtwO+0CbsSXsWA
-	 k7aVvdHD5LwENBGG291QZEwywPbmZASc3hsFBwR9I4Si1fykl6Q1O5U8kGRqyni4yWt3a
-	 uTJOlqOuZVLbeEk1K2dkV2bxLQoKk0hxvXUm8VXL3oBsJ8IozSlSb9tmmZ8/KYbGSEKhU
-	 27yYrItuEB3HsrxUIhtQAZvjfop4eKGDOAD0+zinAKA9vHEt1aBkclHU37K+jMuG5rQ==
+	bh=TcLDwUWfSkLK3qvchwASG2ld4+HLqFnB1+d6ou6wDS4=;
+	b=1ZTfGkyGLUMJjGbRkqZXPHaCZs6cJpscdzlOS6ux3WEy2TB4NaSFSKnUclMeyrRh9rty
+	 F101tt4rDM6bOgbLuZK5KGdedK4GLaD+5qKipsM+R3UtltLF1KtJGfaQauUCmIX1jtGh8
+	 jhXgs7EL3XSehMv5VDfzaAIFYTtwnc3LIVkbnchCZjoJa4017kauDM7EEDui/B00pcWR9
+	 im/EZUf06G5l5FX7LBE306/MorfRBojpHCBgm1SwCwB4LLpNmmgp1UfbmRsv9I5YtO8GW
+	 KFgfUpir1wFaIK6OyMm87rTOduV0CvQ0jBkJkblqx97SfNLCRnbgE2DZFjgndBKTGdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLixOOhT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcVm+TjU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABA9606A32D;
-	Tue,  8 Dec 2026 16:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0358E606A31D;
+	Tue,  8 Dec 2026 16:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLixOOhT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE641F0092B;
-	Tue,  8 Dec 2026 16:33:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcVm+TjU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9701F00A11;
+	Tue,  8 Dec 2026 16:33:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747603;
-	bh=fi8cq5BDveX9gDmmbf2LBg/rw9l8d6XPgSTuYa9fy2k=;
+	s=k20260515; t=1796747618;
+	bh=TcLDwUWfSkLK3qvchwASG2ld4+HLqFnB1+d6ou6wDS4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QLixOOhTaaZmO18x5jnVs0NmIHozell9jKsQc5bst5XoenASUMVS+Y7+2xuK5YYI4
-	 zoOr70adVHGc9t9y71YUQVI98Fc+a62nDHu8o0Ow1PR0hykXFNkFpDWjvPlyMfeElP
-	 qLwFfNJdJptnqpRheQZM2HAbB0TgSzwi6ArOrPCm2BaT+4XNFq/8mvxRvgmOJ0rp9s
-	 VW08oBdXP28lwZ5qymPqD7tk1/jhp/gWL59J24p9mdeqTiF7e0HijgRQFmae5BPRcm
-	 cfoxZMQwRXk7pU9zlMlhT/E36TqKLrt8NbFrshzi7NADrnRtqwpbaV1C1EPcw8FF19
-	 EDRlcpIaUfv7A==
+	b=PcVm+TjU8a1Ds7ZsKdhWI6ezL4ElgMgRl72cyJYE9RX+XhS+vvyG1dj6iS1j4qkhF
+	 pKLo1cchW232OB3S5XEvFGfeTnE/ESQ5MzOlp7SQcmhAt6YBgB4EmLIEWnC/YISDEu
+	 FmOMuIaRrMwPTjR5w4gQWFdCWTYMmPfMyTta0BL8Hmrb73raVdq0DDFpy68HPc12jX
+	 yZcMNp36k60xFoWE7k5joHJGA9fLGZZdyhycM/6/0CXNIhKM12L0af2fLGE30/vlIU
+	 nMyXVaUQmvah/iSGyZHW7G3B7ILi038WdxKHhPfnghQtnjL9BNq1BOpPEvRO+eXPoy
+	 xyjdv98x4nA4w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Alain Volmat <alain.volmat@foss.st.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Carlos Munoz <carlos@kenati.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	linux-renesas-soc@vger.kernel.org,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Enrico Zanda <e.zanda1@gmail.com>,
+	Cedric Madianga <cedric.madianga@gmail.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	linux-i2c@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing bounce buffer in sh_mobile_xfer()
-Date: Tue,  8 Dec 2026 16:31:46 +0000
-Message-ID: <20261208163248.1658285-4-lee@kernel.org>
+Subject: [PATCH v2 5/9] i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+Date: Tue,  8 Dec 2026 16:31:48 +0000
+Message-ID: <20261208163248.1658285-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
 References: <20261208163248.1658285-1-lee@kernel.org>
@@ -72,81 +71,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
-time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
-or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
-channel is still active or its callback is running, causing a
-use-after-free.  In addition, sh_mobile_i2c_cleanup_dma() reads
-pd->dma_direction before dmaengine_terminate_sync() and without
-re-checking it afterwards, which can race with
-sh_mobile_i2c_dma_callback() to select the wrong channel or double
-unmap the buffer.
+smbus_buf is embedded directly inside struct stm32f7_i2c_msg (and thus
+struct stm32f7_i2c_dev), sharing a CPU cacheline with adjacent driver
+state.  Passing it to dma_map_single() on non-coherent ARM/ARM64 SoCs
+can corrupt adjacent fields during cache invalidation or corrupt DMA
+data via concurrent CPU writes.
 
-Select the DMA channel from the immutable message direction flag rather
-than mutable pd->dma_direction, terminate and synchronise the channel
-on timeout or NACK before calling i2c_put_dma_safe_msg_buf(), and
-re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
-double unmapping.  Normal completions continue to unmap in
-sh_mobile_i2c_dma_callback() before advancing pd->pos and
-pd->stop_after_dma without incurring dmaengine_terminate_sync()
-overhead.
+Allocate smbus_buf separately with devm_kzalloc() during probe so it is
+isolated in its own DMA-safe allocation.
 
-Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
-Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f140f3
+Fixes: 7ecc8cfde553 ("i2c: i2c-stm32f7: Add DMA support")
+Closes: https://sashiko.dev/#/bug/linux-0de0fdd3-8e61-4777-a456-ad4761a2207c
 Cc: stable@vger.kernel.org
+Reviewed-by: Alain Volmat <alain.volmat@foss.st.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so normal DMA completions avoid dmaengine_terminate_sync() overhead
- - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap finishes before SW_DONE can wake sh_mobile_xfer()
+ - Collect Reviewed-by tag from Alain Volmat
 
- drivers/i2c/busses/i2c-sh_mobile.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/i2c/busses/i2c-stm32f7.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 0d10742a8ec0..cf4552c61df4 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void *dev_id)
+diff --git a/drivers/i2c/busses/i2c-stm32f7.c b/drivers/i2c/busses/i2c-stm32f7.c
+index a32d44188e02..ee35abe33543 100644
+--- a/drivers/i2c/busses/i2c-stm32f7.c
++++ b/drivers/i2c/busses/i2c-stm32f7.c
+@@ -285,7 +285,7 @@ struct stm32f7_i2c_msg {
+ 	bool smbus;
+ 	int size;
+ 	char read_write;
+-	u8 smbus_buf[I2C_SMBUS_BLOCK_MAX + 3] __aligned(4);
++	u8 *smbus_buf;
+ };
  
- static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool terminate)
- {
--	struct dma_chan *chan = pd->dma_direction == DMA_FROM_DEVICE
-+	struct dma_chan *chan = (pd->msg->flags & I2C_M_RD)
- 				? pd->dma_rx : pd->dma_tx;
+ /**
+@@ -2187,6 +2187,12 @@ static int stm32f7_i2c_probe(struct platform_device *pdev)
+ 	if (!i2c_dev)
+ 		return -ENOMEM;
  
- 	/* only allowed from thread context! */
--	if (terminate)
-+	if (terminate) {
-+		if (IS_ERR_OR_NULL(chan))
-+			return;
- 		dmaengine_terminate_sync(chan);
-+		if (pd->dma_direction == DMA_NONE)
-+			return;
-+	}
- 
- 	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
- 			 pd->msg->len, pd->dma_direction);
-@@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
- 					pd->sr & (ICSR_TACK | SW_DONE),
- 					pd->adap.timeout);
- 
-+			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
-+				sh_mobile_i2c_cleanup_dma(pd, true);
++	i2c_dev->f7_msg.smbus_buf = devm_kzalloc(&pdev->dev,
++						 I2C_SMBUS_BLOCK_MAX + 3,
++						 GFP_KERNEL);
++	if (!i2c_dev->f7_msg.smbus_buf)
++		return -ENOMEM;
 +
- 			/* 'stop_after_dma' tells if DMA xfer was complete */
- 			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
- 						 pd->stop_after_dma);
- 		}
- 
- 		if (!time_left) {
--			if (pd->dma_direction != DMA_NONE)
--				sh_mobile_i2c_cleanup_dma(pd, true);
--
- 			err = -ETIMEDOUT;
- 			break;
- 		}
+ 	setup = of_device_get_match_data(&pdev->dev);
+ 	if (!setup)
+ 		return dev_err_probe(&pdev->dev, -ENODEV, "Can't get device data\n");
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
