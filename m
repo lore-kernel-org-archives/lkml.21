@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744531;
-	b=e/dbBSnpR6WGYZgNq4rgkEUYEjjiJWDYig/l3ccPowpLbJmsnBr/YJZ2dnCGz1a+Ndp+
-	 gB1/M5DrFsjvoLSj7K/AadsE+V4hfUL4Y0I1FxdoLl9hJAMAGQtzYhAxOaplSR2XuBS00
-	 v7dt5w7bUIy5T6KCi48l6acYWWk1F2Bw7yMGJrbpIT0flFoyIg46ZhMBhnb7L/R7XMwct
-	 GrnjafY54t6AZrOhsr6oEhoc87edHgSCNC4bsuNKV8Pa/W1BIFEGar5IZqCTchCUUnfHs
-	 GXDyNW9xojR9VI9BfnbgSA6ro/mYaF0GRe7YVQzy//eZF1GOszbmR/NjtTIYQEZbdkA==
+	t=1796744533;
+	b=ds2zaMSk+fHXLV6ClLurtpTdSG3JjBMO7Ma/eJQo9oD+oJ5hrTQPV/Eh8nsgzmvmbG7x
+	 Y1mRa0jLZUcn0s3SUEKGfP//Nb1poP85/OM7SpsnLlaxEqVP4SAIjI+v9m1FG80q48mw6
+	 glCzc82oVUnG10koc+aU6GENs6ZWfoESM4SSfsuD+lldpYBkpPk1GAH7/w2vCq1sl5FUh
+	 VuNrX5iOwwGNsijPZL71CgT6BHrrc6t7+NDVMYkvIo0Bexg0Ox66JhH9SwK59owevTtMc
+	 WjuTt7q19PSQM4exyuy7hZ+g1Sou9UvEJcKULpX+JmsaWSvrl7LvrRU8yjAB5fvFRpw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744533;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Fsllnip9lG2RYoh/zSUYt8GgKRJnrDFw4W9CLKkIqG0=;
-	b=jVuCfLr0wUVO+k1JbPMB2s/YsAoD8Fp43XpPB7wrR6GBrJ0GS9+5/pWWNcPzNOjjUhb4
-	 1uCHFn0fOXmDf3xbnACiesLnq38LdAaerR1Yf6YnmgKK7kmO2TqWRR99gdNq1qoTk9+Fv
-	 F4FJQk6iBxR6O0s8XaY4Jc8KRFTCZCnUpXwwErZebari+KrhWV4LsF3piaJhhwZferj0x
-	 jzT2n2jOOcnyhD75VltG3vGmdYQ+cLhBHr2DaTF9H1jUn01+0WEnxVDqjFQRc3LcZr0u4
-	 wU/fb8OshrZnnq/WqxEO6I7tevTR+5R7NAsmjHzYKPyZvInEtMWkFkeVSnk1+Tg54Kg==
+	bh=xSl35So6CbZhtC81ojH31x8geOjN6gNAsIIVe/OadUI=;
+	b=vlJGwhcbH5C22QO5tCMfR7SS/REs34NRKyu5VQRfwEQZn+/QP8KsX95nkbbxn7hpHs08
+	 zHYxFtioSRfX+ozYGZ1oiLvZN5a3ZbXyyhZyeW7S3uFXF6UbcWdM9kv4m1AlpcR7cpfs1
+	 5vGg91xHt7D2hoWjl3of7nz5ZVrZt/guoIcnxcxnpmZmZHP5IfKsybeFvAiOL4KYU2pC/
+	 ExfG6iOzKMI2Hc/vJWjjFSBXWN0b1zhFd/KyhyoWS4ilXyqhaYJI55FH59Pren3YYLV4k
+	 vuGypKcf2Au4XCZL2fgc7uVk5d0tsygSl8ayER5moS++67fNc94lD9pWsrCxujRy++Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUptwZoP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hovaCjYF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0AC606A31D;
-	Tue,  8 Dec 2026 15:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484BE606A693;
+	Tue,  8 Dec 2026 15:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUptwZoP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hovaCjYF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744531;
-	b=Vlr7qrmf0QnFCObi7dQBr6TD6driOU3IBnCAhxcFBIL20mD9H4YY+AnPVAM9QmXv5d9a
-	 ViySftGQZWbfzEizVmVwG91nZuVJA4g1/iGO+i/5XFnAfMBHjvtqxGKWciYJTRAOhyfgQ
-	 bZZ87QGJ0/PwxGgbmlB4q61+T15r2Cf2J5S6GdaCUh8e9dgrzsfU2yCroKeZ8eAjtNcyU
-	 JHiFxFGL10qC6vM/YRDvTr8zU9lEVRguG7VfSDX0KznbJJ92Am0xA7xxlRcP/qNBXeb/Y
-	 +QLnuSgXc6UBkMluh8BjdpNGePgkCSqy3MJBK0X2bz5hEpSJZ1KRI67v3wfYxzibZwA==
+	t=1796744533;
+	b=y54gArdRH4IutRoLclj1PSQxBgJLxXmXyASRun+sHHsDsooa6OybEM+witmWCsGNQc7j
+	 j/SscqnMR9jAtKKOTb9xl0/ybAUCQV/w/NZPmaP6ZjyiKhXPjJxh+/3MKxVd2C63iVhpM
+	 3kHCU3zxOz3LmYrhuaTiqe1yaLTBKSKPSRUc1xF6R6CX9FCHv7UxfLUpgNs1Vy7ymkhxJ
+	 WFdmiFMsxkT1owww4MzW4yQTnO+mQgzRd9nVf1tGccDyDs3DsKIPFPRsj0UPvt0vj5w5b
+	 vypGUYdUihDIsSsjGCHxqYf8dwdSaRZtio20eeXkcO0NgWTwGVeZI3brUz1OYdJk0PQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744531;
+	c=relaxed/relaxed; t=1796744533;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=Fsllnip9lG2RYoh/zSUYt8GgKRJnrDFw4W9CLKkIqG0=;
-	b=pA+E0N/iKFWhvKtvROY4Nh8wGytYs4BXofDNvvsmxAW/QU/eUByobUgxRgmUEmAo62JM
-	 ZD+Uu11HV2rjeM+iHHuxudg+mJ54mka41um5nR4T6iUNke+WWxMQ56ugVDEnBudiG4wJY
-	 hs2Y4E1kAIFfTCRWtFhHoMtV5FPHv33FAyT0xUPfsxy2DzeMbbNzbxCavIwxFC1gK78Ef
-	 FeJtCamEhuOMZjVphSJ66VlB8v3lJKxDjaQO9wVZc2vjUbE4y21mjP7VnlBk0FaRQroo7
-	 UaUvLyuJ+hz9do5IOIv2wlT1SEeTGJRYVHrZfKAWECtBP4diI1ADbWz47ueFUm6I2rA==
+	bh=xSl35So6CbZhtC81ojH31x8geOjN6gNAsIIVe/OadUI=;
+	b=pnFXCse32kyVnV0I46VNwlCQm05+5d/xWUhLJIG67UxRckgoMOhzByO8ON9sg5LJy1d9
+	 5I0X21cxVGClY/y6B83QBKLfqv9iOzJYdEj+lUFTzRF362XX817rg6zpDZUwV1aQNZ2AW
+	 wwdLhdDmcz73yDLmdtQQsSHBW4SYVb+q8zcXVe0KqOTt+KiGTp57StiyCVbo26vkvuBvl
+	 pdd3y3PcMSl6aHTf0Pu7FCpVq56uEB8vDHDA7YiKqBrqyDeImOsVqzdTXBEN8cMlpAU7U
+	 cBkL5pLxqF/jGsh15LoCZgHdQKruf5ZtRWHanop9MX2CeqxH7HKMoBHLEovB5OwBWXA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D2231F00A10;
-	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A1F61F00A15;
+	Tue,  8 Dec 2026 15:42:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744531;
-	bh=Fsllnip9lG2RYoh/zSUYt8GgKRJnrDFw4W9CLKkIqG0=;
+	s=k20260515; t=1796744533;
+	bh=xSl35So6CbZhtC81ojH31x8geOjN6gNAsIIVe/OadUI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FUptwZoPtQkpM+LSMMgQm0v0KjCI6pca74QMvaqCUKwCEplkpk5JR+FQXisIxQpvk
-	 LlvLssg3KT18DFwcoi4SX1AS7B5SLGi5ov0X1Yv6V2wNcL2eLslhNVCVPOUIPx83MG
-	 303RM6FuFEsPinI0czHJhhvjqwAE15zUWUaylVsEnvnh4Js1Uh/3QWrwOFWI9ssCnM
-	 IvHNfOMm2/NdHxkyTUyWfaF2fIkVOhxN/4ggX13CcfnamGpeirVGgjQtbnzZ0dqWyk
-	 wybYVExG6mGOQyrOUglF+1ga27fVZ6gvfvs3PGKgemrScxIZcpNnCU9boA5KVwDKvC
-	 h4R00fcNbZe6Q==
+	b=hovaCjYFwzKNpcKUUTebVEMe7Bj70SDX5ew11BeliD6TjryJvrbE+IDghCw0iBN0L
+	 whGnFYdgYaFvs5OXSTNGNnaI4limzOMAM8FdnaU+Bnq6mWv30pF80ZFCfPJX4Wj2fw
+	 W4w8zr4CMVRsQefxmkeIqwG3dNJ+KABBPy4cADYxuSNmnzxdebOkNjUyy+D3ZGqpeE
+	 MyE3ZsJ3dxBrbrr2IrzRpfX+xdfTzujaHnNlCbQTAkhDy5+sbuxIKovab6zUK3zGZK
+	 /RgIGD3meDZHQzwie9AU2WQvDGafi0u5d4UlCa3MIXJ0Q2W2Mq8eedIse/M6vOihcd
+	 ysnxXqHW5VQYw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0952D513BF;
+	by lkml.kernel.org (Postfix) with ESMTP id 5E366513C7;
 	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
 From: Sebastian LUCAS via B4 Relay <devnull+gomme600.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 16:41:30 +0100
-Subject: [PATCH wireless-next 3/7] wifi: mwifiex: use the requested reason
- code when deauthenticating a station
+Date: Tue, 08 Dec 2026 16:41:32 +0100
+Subject: [PATCH wireless-next 5/7] wifi: mwifiex: don't queue work on
+ workqueues being destroyed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-mwifiex-host-mlme-fixes-v1-3-ed6d16639549@gmail.com>
+Message-Id: <20261208-mwifiex-host-mlme-fixes-v1-5-ed6d16639549@gmail.com>
 References: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
 In-Reply-To: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
 To: Brian Norris <briannorris@chromium.org>, 
@@ -93,11 +93,11 @@ To: Brian Norris <briannorris@chromium.org>,
 Cc: David Lin <yu-hao.lin@nxp.com>, linux-wireless@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Sebastian LUCAS <sebastian.lucas@actia.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744525; l=3590;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744525; l=8528;
  i=gomme600@gmail.com; s=b4web; h=from:subject:message-id;
- bh=vNq+6BsUzdBoGtMVMA+7EgIDSV/vRTNztcQKaJmsFdE=;
- b=7biV39tJQj5jvrDjGQ1AW2m7j/+6WpuPZjAke++uZ4t1JKpZAM2sV7b6Wbylvr2c1TZavi5+u
- AYpBbx8yQOhCe186F/1Hz4rXAFm9gij2UYjZGEPHJulPWUzKcgdi78o
+ bh=2fGZHLHZXet4AELJU8FgbBrbdZmx+haCfkIE34vibBg=;
+ b=gD0ARpn2gQ5IUMJr9VaEsx1SHx6IyhfkqKzA0bZUJzmiob8nrkPF9vut47XkUKsFyXwRoeHV7
+ j/COLCgFFCbAyJJflIXAZ2nJBJfmrrdoAwC6hLs0FoH7atnut/Bddeo
 X-Developer-Key: i=gomme600@gmail.com; a=ed25519;
  pk=/HiazxZc9wDoTxBDZT9YkSdrk6MXUAFD28cKiEMk0Po=
 X-Endpoint-Received: by B4 Relay for gomme600@gmail.com/b4web with
@@ -107,88 +107,202 @@ Reply-To: gomme600@gmail.com
 
 From: Sebastian LUCAS <sebastian.lucas@actia.fr>
 
-mwifiex_cfg80211_del_station() only passes the station MAC address to
-HostCmd_CMD_UAP_STA_DEAUTH, and mwifiex_cmd_uap_sta_deauth() always
-sends WLAN_REASON_DEAUTH_LEAVING. The reason code requested by user
-space (e.g. hostapd disconnecting a station after an EAP failure or
-an inactivity timeout) is lost.
+mwifiex_terminate_workqueue() destroys the main, rx and host MLME
+workqueues and then clears the pointers, without any synchronization
+with the code paths queuing work on them. During teardown, e.g. when
+hostapd sends a deauth while the AP interface is being shut down, a
+TX / event / command path can call queue_work() on a workqueue that is
+being destroyed or with a NULL workqueue, leading to a NULL pointer
+dereference in __queue_work().
 
-Pass a struct host_cmd_ds_sta_deauth to the command preparation so that
-params->reason_code is propagated to the firmware. Keep
-WLAN_REASON_DEAUTH_LEAVING when no reason code is given.
+Detach the workqueue pointers under main_proc_lock / rx_proc_lock
+before destroying them, and make the queuing helpers check, under the
+same locks, that the workqueue still exists and that the adapter is not
+being removed. Add mwifiex_queue_host_mlme_work() for the host MLME
+workqueue and convert the remaining open coded queue_work() calls to
+the helpers.
 
 Signed-off-by: Sebastian LUCAS <sebastian.lucas@actia.fr>
 ---
- drivers/net/wireless/marvell/mwifiex/cfg80211.c | 12 +++++++-----
- drivers/net/wireless/marvell/mwifiex/uap_cmd.c  | 11 ++++++-----
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ drivers/net/wireless/marvell/mwifiex/cfg80211.c  |  3 +-
+ drivers/net/wireless/marvell/mwifiex/cmdevt.c    |  4 +-
+ drivers/net/wireless/marvell/mwifiex/main.c      | 67 +++++++++++++++++-------
+ drivers/net/wireless/marvell/mwifiex/main.h      |  1 +
+ drivers/net/wireless/marvell/mwifiex/scan.c      |  2 +-
+ drivers/net/wireless/marvell/mwifiex/sta_event.c |  3 +-
+ 6 files changed, 53 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index 19bc7ec45..0eaa92f6b 100644
+index 0eaa92f6b..8004401d6 100644
 --- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
 +++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -1910,7 +1910,7 @@ mwifiex_cfg80211_del_station(struct wiphy *wiphy, struct wireless_dev *wdev,
- 	struct mwifiex_private *priv =
- 		mwifiex_netdev_get_priv(wdev->netdev);
- 	struct mwifiex_sta_node *sta_node;
--	u8 deauth_mac[ETH_ALEN];
-+	struct host_cmd_ds_sta_deauth deauth;
- 
- 	if (!priv->bss_started && priv->wdev.links[0].cac_started) {
- 		mwifiex_dbg(priv->adapter, INFO, "%s: abort CAC!\n", __func__);
-@@ -1926,18 +1926,20 @@ mwifiex_cfg80211_del_station(struct wiphy *wiphy, struct wireless_dev *wdev,
- 	mwifiex_dbg(priv->adapter, INFO, "%s: mac address %pM\n",
- 		    __func__, params->mac);
- 
--	eth_zero_addr(deauth_mac);
-+	memset(&deauth, 0, sizeof(deauth));
- 
- 	spin_lock_bh(&priv->sta_list_spinlock);
- 	sta_node = mwifiex_get_sta_entry(priv, params->mac);
- 	if (sta_node)
--		ether_addr_copy(deauth_mac, params->mac);
-+		ether_addr_copy(deauth.mac, params->mac);
- 	spin_unlock_bh(&priv->sta_list_spinlock);
- 
--	if (is_valid_ether_addr(deauth_mac)) {
-+	if (is_valid_ether_addr(deauth.mac)) {
-+		deauth.reason = cpu_to_le16(params->reason_code ?:
-+					    WLAN_REASON_DEAUTH_LEAVING);
- 		if (mwifiex_send_cmd(priv, HostCmd_CMD_UAP_STA_DEAUTH,
- 				     HostCmd_ACT_GEN_SET, 0,
--				     deauth_mac, true))
-+				     &deauth, true))
- 			return -1;
+@@ -4548,8 +4548,7 @@ mwifiex_cfg80211_associate(struct wiphy *wiphy, struct net_device *dev,
+ 	if (priv->assoc_rsp_size) {
+ 		priv->req_bss = req->bss;
+ 		adapter->assoc_resp_received = true;
+-		queue_work(adapter->host_mlme_workqueue,
+-			   &adapter->host_mlme_work);
++		mwifiex_queue_host_mlme_work(adapter);
  	}
  
-diff --git a/drivers/net/wireless/marvell/mwifiex/uap_cmd.c b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
-index 3ddcf0fa3..1bca4c8e5 100644
---- a/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
-+++ b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
-@@ -769,17 +769,18 @@ static void mwifiex_cmd_uap_bss_start(struct mwifiex_private *priv,
- 	cmd->size = cpu_to_le16(size);
+ 	cfg80211_put_bss(priv->adapter->wiphy, req->bss);
+diff --git a/drivers/net/wireless/marvell/mwifiex/cmdevt.c b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+index 6e04d7da6..81b64a80b 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cmdevt.c
++++ b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+@@ -194,7 +194,7 @@ static int mwifiex_dnld_cmd_to_fw(struct mwifiex_adapter *adapter,
+ 			    "DNLD_CMD: FW in reset state, ignore cmd %#x\n",
+ 			cmd_code);
+ 		mwifiex_recycle_cmd_node(adapter, cmd_node);
+-		queue_work(adapter->workqueue, &adapter->main_work);
++		mwifiex_queue_main_work(adapter);
+ 		return -1;
+ 	}
+ 
+@@ -663,7 +663,7 @@ int mwifiex_send_cmd(struct mwifiex_private *priv, u16 cmd_no,
+ 		mwifiex_queue_scan_cmd(priv, cmd_node);
+ 	} else {
+ 		mwifiex_insert_cmd_to_pending_q(adapter, cmd_node);
+-		queue_work(adapter->workqueue, &adapter->main_work);
++		mwifiex_queue_main_work(adapter);
+ 		if (cmd_node->wait_q_enabled)
+ 			ret = mwifiex_wait_queue_complete(adapter, cmd_node);
+ 	}
+diff --git a/drivers/net/wireless/marvell/mwifiex/main.c b/drivers/net/wireless/marvell/mwifiex/main.c
+index c8df3edff..9de2a59d9 100644
+--- a/drivers/net/wireless/marvell/mwifiex/main.c
++++ b/drivers/net/wireless/marvell/mwifiex/main.c
+@@ -152,23 +152,36 @@ void mwifiex_queue_main_work(struct mwifiex_adapter *adapter)
+ 	spin_lock_irqsave(&adapter->main_proc_lock, flags);
+ 	if (adapter->mwifiex_processing) {
+ 		adapter->more_task_flag = true;
+-		spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
+-	} else {
+-		spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
++	} else if (adapter->workqueue &&
++		   !test_bit(MWIFIEX_SURPRISE_REMOVED, &adapter->work_flags)) {
+ 		queue_work(adapter->workqueue, &adapter->main_work);
+ 	}
++	spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(mwifiex_queue_main_work);
+ 
++/* Queue the host MLME work unless the workqueue is being torn down.
++ * Serialized against mwifiex_terminate_workqueue() via main_proc_lock.
++ */
++void mwifiex_queue_host_mlme_work(struct mwifiex_adapter *adapter)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&adapter->main_proc_lock, flags);
++	if (adapter->host_mlme_workqueue &&
++	    !test_bit(MWIFIEX_SURPRISE_REMOVED, &adapter->work_flags))
++		queue_work(adapter->host_mlme_workqueue,
++			   &adapter->host_mlme_work);
++	spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
++}
++
+ static void mwifiex_queue_rx_work(struct mwifiex_adapter *adapter)
+ {
+ 	spin_lock_bh(&adapter->rx_proc_lock);
+-	if (adapter->rx_processing) {
+-		spin_unlock_bh(&adapter->rx_proc_lock);
+-	} else {
+-		spin_unlock_bh(&adapter->rx_proc_lock);
++	if (!adapter->rx_processing && adapter->rx_workqueue &&
++	    !test_bit(MWIFIEX_SURPRISE_REMOVED, &adapter->work_flags))
+ 		queue_work(adapter->rx_workqueue, &adapter->rx_work);
+-	}
++	spin_unlock_bh(&adapter->rx_proc_lock);
  }
  
--/* This function prepares AP specific deauth command with mac supplied in
-- * function parameter.
-+/* This function prepares AP specific deauth command with the mac address
-+ * and reason code supplied in function parameter.
+ static int mwifiex_process_rx(struct mwifiex_adapter *adapter)
+@@ -509,20 +522,34 @@ static void mwifiex_free_adapter(struct mwifiex_adapter *adapter)
   */
- static int mwifiex_cmd_uap_sta_deauth(struct mwifiex_private *priv,
--				      struct host_cmd_ds_command *cmd, u8 *mac)
-+				      struct host_cmd_ds_command *cmd,
-+				      struct host_cmd_ds_sta_deauth *param)
+ static void mwifiex_terminate_workqueue(struct mwifiex_adapter *adapter)
  {
- 	struct host_cmd_ds_sta_deauth *sta_deauth = &cmd->params.sta_deauth;
+-	if (adapter->workqueue) {
+-		destroy_workqueue(adapter->workqueue);
+-		adapter->workqueue = NULL;
+-	}
++	struct workqueue_struct *workqueue, *rx_workqueue, *host_mlme_workqueue;
++	unsigned long flags;
  
- 	cmd->command = cpu_to_le16(HostCmd_CMD_UAP_STA_DEAUTH);
--	memcpy(sta_deauth->mac, mac, ETH_ALEN);
--	sta_deauth->reason = cpu_to_le16(WLAN_REASON_DEAUTH_LEAVING);
-+	memcpy(sta_deauth->mac, param->mac, ETH_ALEN);
-+	sta_deauth->reason = param->reason;
+-	if (adapter->rx_workqueue) {
+-		destroy_workqueue(adapter->rx_workqueue);
+-		adapter->rx_workqueue = NULL;
+-	}
++	/* Detach the workqueues under the locks used by the queue helpers
++	 * before destroying them, so that concurrent TX / event / command
++	 * paths (e.g. hostapd sending a deauth during teardown) cannot call
++	 * queue_work() on a workqueue that is being destroyed.
++	 */
++	spin_lock_irqsave(&adapter->main_proc_lock, flags);
++	workqueue = adapter->workqueue;
++	adapter->workqueue = NULL;
++	host_mlme_workqueue = adapter->host_mlme_workqueue;
++	adapter->host_mlme_workqueue = NULL;
++	spin_unlock_irqrestore(&adapter->main_proc_lock, flags);
  
- 	cmd->size = cpu_to_le16(sizeof(struct host_cmd_ds_sta_deauth) +
- 				S_DS_GEN);
+-	if (adapter->host_mlme_workqueue) {
+-		destroy_workqueue(adapter->host_mlme_workqueue);
+-		adapter->host_mlme_workqueue = NULL;
+-	}
++	spin_lock_bh(&adapter->rx_proc_lock);
++	rx_workqueue = adapter->rx_workqueue;
++	adapter->rx_workqueue = NULL;
++	spin_unlock_bh(&adapter->rx_proc_lock);
++
++	if (workqueue)
++		destroy_workqueue(workqueue);
++
++	if (rx_workqueue)
++		destroy_workqueue(rx_workqueue);
++
++	if (host_mlme_workqueue)
++		destroy_workqueue(host_mlme_workqueue);
+ }
+ 
+ /*
+diff --git a/drivers/net/wireless/marvell/mwifiex/main.h b/drivers/net/wireless/marvell/mwifiex/main.h
+index 5dd01bacc..451439f41 100644
+--- a/drivers/net/wireless/marvell/mwifiex/main.h
++++ b/drivers/net/wireless/marvell/mwifiex/main.h
+@@ -1668,6 +1668,7 @@ void mwifiex_upload_device_dump(struct mwifiex_adapter *adapter);
+ void *mwifiex_alloc_dma_align_buf(int rx_len, gfp_t flags);
+ void mwifiex_fw_dump_event(struct mwifiex_private *priv);
+ void mwifiex_queue_main_work(struct mwifiex_adapter *adapter);
++void mwifiex_queue_host_mlme_work(struct mwifiex_adapter *adapter);
+ int mwifiex_get_wakeup_reason(struct mwifiex_private *priv, u16 action,
+ 			      int cmd_type,
+ 			      struct mwifiex_ds_wakeup_reason *wakeup_reason);
+diff --git a/drivers/net/wireless/marvell/mwifiex/scan.c b/drivers/net/wireless/marvell/mwifiex/scan.c
+index bdd4b8465..6bbad1ace 100644
+--- a/drivers/net/wireless/marvell/mwifiex/scan.c
++++ b/drivers/net/wireless/marvell/mwifiex/scan.c
+@@ -1553,7 +1553,7 @@ int mwifiex_scan_networks(struct mwifiex_private *priv,
+ 			list_del(&cmd_node->list);
+ 			spin_unlock_bh(&adapter->scan_pending_q_lock);
+ 			mwifiex_insert_cmd_to_pending_q(adapter, cmd_node);
+-			queue_work(adapter->workqueue, &adapter->main_work);
++			mwifiex_queue_main_work(adapter);
+ 
+ 			/* Perform internal scan synchronously */
+ 			if (!priv->scan_request) {
+diff --git a/drivers/net/wireless/marvell/mwifiex/sta_event.c b/drivers/net/wireless/marvell/mwifiex/sta_event.c
+index fecd88967..0c311688a 100644
+--- a/drivers/net/wireless/marvell/mwifiex/sta_event.c
++++ b/drivers/net/wireless/marvell/mwifiex/sta_event.c
+@@ -753,8 +753,7 @@ int mwifiex_process_sta_event(struct mwifiex_private *priv)
+ 			if (adapter->host_mlme_enabled) {
+ 				adapter->priv_link_lost = priv;
+ 				adapter->host_mlme_link_lost = true;
+-				queue_work(adapter->host_mlme_workqueue,
+-					   &adapter->host_mlme_work);
++				mwifiex_queue_host_mlme_work(adapter);
+ 			} else {
+ 				mwifiex_reset_connect_state(priv, reason_code,
+ 							    true);
 
 -- 
 2.39.5
