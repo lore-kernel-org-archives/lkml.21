@@ -1,84 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796725212;
-	b=j88ZI1XAaMbD8iNFPLkuetG1s/OWgKoIuKrJEVZbz2V0aksido6szCTpME9mTGTy7ipv
-	 XUaeQpWKMJq+WK9uhpXIp6q3aTZX0GDAFAqCvGKfQplOnOm5DqU5mpeqxwgW1uyWFZu+o
-	 3eZJKLZ1z35VfqiJl6JISALK+tkKoj6koTNlYc6i3QZrSx9oqaFzlUzA8yjh+Rbu5+2mH
-	 zSXHc1GTdN3q5moUMXLbxXNZvWWnsjilh6d6SvpJj14YMaC1zGgcrNsZzNi7SwfvnxaHh
-	 5CUw4v9js1KZe6kiX2St6PdcraEzmG+2gOZhx3ZAnFxOKvqecs8A88k6oqGE2lWWhLg==
+	b=zXOZhIFK4g4QwkvRN4MLbjUTjZIDo0yda6aevjg/aYUG1+pO1UmSaBewQKLIaX/kyeaL
+	 8R3bk8llSTAzdptWtUNWu1ePyLPATanluHaX9VIPqcxcBQu5T1MPAlEXgTEevqiTgmbGf
+	 udkXB0hlzntyGCZraRv0nwi6UzF0hQSbhIeM405OD5edKvdrprSch4+zNzr8GCbAelT2I
+	 wXOr3Q/bxYURiyt/3FR6BHo257bjh+CUT12eO2P8G8O+8I2NdubpUb9sqDxZDaioivzch
+	 0LEeUGEFzp71aMTAbv4Jb6xVOPOjJPRSG4XBJJqtlsdX2LC9xmOJ/h97LVpiLoUOr5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796725212;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:Date:Subject:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=loTutNyHeIyO9X7cnpdj9tFNy9zRvta1SJXCMVJ6kI0=;
-	b=aJS+xvAwdw0STfctZLjmgXRQfDuJcaBpFk4r5msWHKxSDBuGJsj3hHnP8SnnifhmHWR3
-	 ukxQa6z6qM75yz0rY+TwzIrUKZBB9ZCx214DxzB0sjiGnjR4G+6vFYF3s0iqE6K30QFb2
-	 huM5UibigGPvhb8vP+bJvLU2V+gejEhkwx0oanhx5UAZ73qZ/N9xFdD60A6Tn7idwvE0L
-	 gNbVtZEL0QwlpUTbOo2fNQtYPo4lXDglEBdOEZucZ1uaVNCPQqqyWk6RzkHsHmrKi99fA
-	 4PnlKEjhxdkfel5FG0ftZ/dqtC2hhHXs+qNyTRzqBsTlK2SPAySR9s0DcbhEaHfwO6g==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GOs85jKWCDRMAi4m8oT+9FCxiR2+xuFPJrxSZpa/AqY=;
+	b=hpbi7GM9ODIO/NVw9soHSxLgUhbvJFKJQCMy3s9F4H7LBm5lSzIfZKsvnvpViWvUUWgN
+	 iH/fMlnNZVwp2t8wkaPL8xMjaNrrnEpSTdIIo8fjuYniBRUOIR7x1n5Z9u+LAUig6kj4C
+	 /KCk8fQPaq7s6iETizzAe+nsa0YtBePZGjZyLZKoWEDu/UO42eDxEZz3Mi4sfM9y/i1/b
+	 0hRUbCI5tIpXngisvY+5jhdh/p80bjL7+cRT5RKsE+RdP+s1CmjBVlzySxkL/2GsIwRWe
+	 gVYDzESa4B5L1LSqXK8IQyMj7I+3veSlTo4pqzGnurwGnJu0xMsTuNvpUCN3hvCt1vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=tCKaRbds;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=A9KdXyth;
-	arc=none smtp.remote-ip=125.209.209.76
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q66RJPDP;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954D1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083B2606A32F
 	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083B2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=tCKaRbds;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=A9KdXyth
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796725203;
-	bh=QcihHClxUtZ7Fv38iGlDumyKxREAB5K/xKz9Q91gZYQ=;
-	h=From:Date:Subject:Message-ID:To:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=tCKaRbds4qM/YMsSwvrydi9LX7HP7WfQnDVPLfWOmXbjl+XRilXT8f05iOAUGZLss
-	 frKAhQH+p3Q0KYGd7p9AJXnPdzx6aS2f/pAwb/nBcE5ww9ylMAFFYwiN4wwTsqlapE
-	 zXJ+DsFptTV0xFXRrZ7UdGPrA8wBDAAT7fkyD4ws8SOQ4UpgjNIdEA2QHOYSM1wW49
-	 R/hrxbkHZSjcC7EGzfAfpUzqYKMrX4mlxOBwe5BC1gSk39ruE5KuIlOIOktY5cBMk+
-	 9c7fyWWdstOFeVV2EJlXhrwinypw871++5Za4AguS8PABD8/0zcGRRfcPZvYlRfMD+
-	 gPz1yCNr2ArKQ==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id 6OBrSG-XRyCJCbShu3gjOg
-  for <linux-kernel@vger.kernel.org>;
-  Tue, 08 Dec 2026 10:20:03 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796725203; bh=QcihHClxUtZ7Fv38iGlDumyKxREAB5K/xKz9Q91gZYQ=;
-	h=From:Date:Subject:Message-ID:To:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=A9KdXyth8JS059Xb/cwK4jEnU7u4AzUeAjB+hW36lQlfyXhnuHsgYVqxPRQNnkLTx
-	 ltEPIdplswq2Qixl2aJgsIeB32O0kuRjB38y1c+PhSDUTSqg6gIw90BAUiKerJtoZf
-	 N8RxTczfBLXZ0Ouf5XQqe/DhTMxsp+IPW3AfLY3K+Ljl6cJw4qYSJtfaf2J8sC600R
-	 PCPosMDTkY7sKr2sjcZDQO1rTQWqt8ALHOY632XS0taJ7NWAPV66IpI0uQAzUhHLhd
-	 BU5sfDg4Ul2KQ1DavJgUV3z/8CChgHUjjrAZHNn0zkSNRs+3jh5JsTGok2QNKcnTtq
-	 FRYeaSO7PgoCQ==
-X-Session-ID: J8CUPoqeQsCJA-5jjWxviA
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: zZblFoMlFqJZ+HmqKA2Z+6E=
-Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id J8CUPoqeQsCJA-5jjWxviA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Tue, 08 Dec 2026 10:20:03 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-Date: Tue, 08 Dec 2026 18:56:08 +0900
-Subject:
- Re: [PATCH v3] hfsplus: validate attribute key name length on every read path
-Message-ID: <179672376861.1719019.11774890849217871285@skku.edu>
-In-Reply-To: <3dd1fbdbc94f4a1b41629565295ceec68e616186.camel@dubeyko.com>
-References: <179653694340.214440.16243261264542319861@skku.edu>
- <3dd1fbdbc94f4a1b41629565295ceec68e616186.camel@dubeyko.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q66RJPDP
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1794929a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:20:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796725211; x=1797330011; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GOs85jKWCDRMAi4m8oT+9FCxiR2+xuFPJrxSZpa/AqY=;
+        b=Q66RJPDPY4K45auclH6w354XE8q+XVXbnlr9NPhitu0UBYXOn4Y7yAX6rMh5ijTFHC
+         rEIo+3C1+aUdYRd866bk0gbaR3HsPKH1PqLf/foM3XNeEUi8tbjyge3LGlvl844qMQJl
+         hnaAiCrctwq3ioHSKKxt9rUOX6B/cMclVWoA6kxbSNJFNNldPW578sj2xL9n+SGjkKxI
+         cGT6sEs4LL9SiLZiAWhCzddB1zAoEaCqc7XEUG2CRC4vVStDeVFZUxM10sRZJHZKBauY
+         FEMTjPkDem+0ertpNj2VgNiHGCIpEx9cqAFe/qg4LqPA9MOydoa2PKH3hG/MXnRRFjyU
+         QieA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796725211; x=1797330011;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GOs85jKWCDRMAi4m8oT+9FCxiR2+xuFPJrxSZpa/AqY=;
+        b=uQwZ9IU4TG/qd90HUBaunQr/w248e0Fqmzg6UqZpbKAY8NIbQ9xhumK1jE7V4JN5Gs
+         YtMSPoYy4IGZkOUUzrrubWZTclSkdFy1XwOYYbm9j/kjnzRKfuA9sPtZLY3GgiSjHS1V
+         m7WxJ4Eh/jsZPxwoVcL5n/tESs+D9BdxW1WuAaB7qWX/mPd5f34JB7EV5hOIWfn7r1Rj
+         ZmmrAdOmCGUn0Uxot69j6XFUihY8ewEa0lKSb6hEBEukYE7vu0RNj5tQ9jwa8o0xY9oo
+         XusO9vYJ0ORw8FwN1muOo2HWjB+YxzuBBcyqIVWd+XwHYM4GKYlh/Qd3rZrnSCxQnTbH
+         GBxw==
+X-Forwarded-Encrypted: i=1; AL+hErG2Jsujj4zKgXun/RdFmdooXhwoIqcIe6Qu9sL+lGF3P2obJOrC5jAQFHa7X+nCGRBYlHhJUV+VEnBlkJY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4wCJKyGcRGn/zoS/F442h3FwvNmBFuzJnmwTFgMb7/u1DROQ6
+	Sc6HofnNkKm+oHrJBJl2g6LNB2ykcM/EEMr4kT8JP4ipJUQbvt1UF4yT
+X-Gm-Gg: AZFdTZf5dr/1QWXfmN5n6wuOypdtkIWIZh2JCrixt5+nlTMDsIzb5dZwPhajoCQH/kt
+	tXQriIJPNocJGcNL34uGd7teN6YDzJRAMqi5BJBO9GvmNiJ2UvmMbCS0sZGlDK4PnICU72Hjue3
+	81f+DXxgkLpEGNlwALY8fnKtNc58QeMcYUUcR0dyK4CCXc1E7gwxw+2uTx2yJvs4ysNifUI8QkS
+	4P2vFNfYa25xjgvJHP67sgh5IcSppNlf0h5zy0K2exG3UoU1fy0JwQ+Qtu59Q8XJZQ8jhRtxl6f
+	UxNF3+dIl5rYfS6SptlviliGXBVrAR38QstJFL10yaXcELb7xQ+4LhMdj47DJd20n7V8+70lGQl
+	dheeDGeSaeJMiHZ70cfTezAkIojLN3GulwBUv49Fw8SEHZD8dUm5iqIxkhuY+V1ADpUhWz5zsuv
+	xo4xzMHkGixrVepPxa20FfWz1lidCD54IL8KCAg0I7xqfZ7UO9SskKPAsLKo/wjeYnwUOHBzBFx
+	MAEN+tGB9xene0b2Z0JuGT+6M6k8Z0CsHRPmqzibmSCS9Bi5S8wNoR0+qufBO/w1HQTyAA6Z7rw
+	hBrXvCbdtKOWoIKQ+QwLEEJCdrkAV2xP3OHZMye1aoQ7NOzlNgIFQnHUgT/vCOav8NPl4ICXgvE
+	i
+X-Received: by 2002:a05:6a21:3a43:b0:409:7f7a:2933 with SMTP id adf61e73a8af0-415614316famr14313374637.19.1796725211147;
+        Tue, 08 Dec 2026 02:20:11 -0800 (PST)
+Received: from online.mioffice.cn ([2408:8607:1b00:8:573d:fb9f:7505:615b])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce16711e4desm854714a12.14.2026.12.08.02.20.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:20:10 -0800 (PST)
+From: Pengfei Zhang <zhangfeionline@gmail.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Lai Jiangshan <jiangshanlai@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	zhangpengfei16@xiaomi.com,
+	stable@vger.kernel.org
+Subject: [PATCH] workqueue: Fix stall on pending pwq with no inactive work items
+Date: Tue,  8 Dec 2026 18:19:59 +0800
+Message-ID: <20261208101959.2437317-1-zhangfeionline@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,88 +97,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Yangtao Li <frank.li@vivo.com>, Ozgun Kultekin <ozgunkultekin@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-12-07 at 15:36 -0800, Viacheslav Dubeyko wrote:
-> As far as I can see, v3 breaks the first insert into an empty B-tree on
-> a healthy volume, and some of the new error paths get the node
-> reference counts wrong.
+pwq_tryinc_nr_active() doesn't try to obtain nr_active for a pwq on
+nna->pending_pwqs. It leaves the activation to pwq_dec_nr_active().
 
-Confirmed on a fresh mkfs.hfsplus volume: with v3 the first setxattr
-returns -EIO although the attribute is written, and the same happens
-after all attributes are removed.  v4 addresses each point below.
+A pwq can be on the list with no inactive work items. Thawing activates
+the inactive work items but leaves the pwq there. Cancelling the last
+inactive work item leaves it there too. pwq_dec_nr_active() drops such a
+pwq when a work item finishes. It doesn't while the workqueue is frozen,
+as nna->max is 0.
 
-> The pr_fmt in include/linux/hfs_common.h already adds "hfsplus: ", so
-> the new messages print "hfsplus: hfsplus: ...", for example:
->
->   hfsplus: hfsplus: invalid record length in node 1 record 1
->
-> Please drop the "hfsplus: " prefix from the new messages here and in
-> hfsplus_attr_key_valid().
+If the pwq is still on the list after the thaw, the next work item
+queued on it becomes inactive. It stalls until a work item queued on
+another pwq finishes. That may never happen.
 
-Done for all four messages, including the existing "Invalid key length"
-one in hfs_bnode_read_key().
+Skip the pending test if the pwq has no inactive work items, and try to
+obtain nr_active.
 
-> Only a node with a parent needs its parent's key updated, and a non-
-> root
-> node cannot be empty before an insert, so something like this should
-> work:
->
-> 	if (!rec && new_node != node && node->parent) {
+Hit on a physical arm64 machine while cycling suspend/resume. Reproduced
+and verified under QEMU with a freezable unbound workqueue and
+pm_test=freezer: a work item activated by a thaw and finishing after the
+next freeze, and one queued and cancelled while frozen.
 
-v4 uses this condition.  With it, the first setxattr on a fresh volume
-and the one after removing all attributes succeed, and fsck.hfsplus
-reports the volume OK.
+Fixes: 5797b1c18919 ("workqueue: Implement system-wide nr_active enforcement for unbound workqueues")
+Cc: stable@vger.kernel.org # v6.9+
+Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
+---
+There are two ways for a pwq to stay on pending_pwqs with no inactive
+work items and nothing active. W is the work item. An unbound workqueue
+has a pwq per CPU, so W has to be queued from the same CPU each time. An
+ordered workqueue has one pwq, so any CPU will do.
 
-> Also, if hfs_bnode_read_key() or hfs_brec_update_parent() fails here
-> after a split, the early return leaks new_node.
+A. Activated by a thaw, finishes after the next freeze.
 
-v4 returns through a label that puts new_node, which is NULL when there
-was no split.
+   1. W is queued while frozen. nna->nr 0 >= nna->max 0, so W goes on
+      inactive_works and the pwq on pending_pwqs.
+   2. Thaw. wq_adjust_max_active() activates W with @fill. The pwq stays
+      on pending_pwqs.
+   3. The workqueue is frozen again while W is running. W finishes.
+      pwq_dec_nr_active() returns early as 0 >= 0. The pwq stays on
+      pending_pwqs.
+   4. Thaw. The pwq has no inactive work items, so nothing is done.
+   5. W is queued. The pwq is on pending_pwqs, so W goes on
+      inactive_works. nna->nr is 0. Nothing is going to activate W.
 
-> This makes hfs_brec_remove() return errors from
-> hfs_brec_update_parent() that were ignored before. Should we do
-> something about it?
+B. Queued and cancelled while frozen.
 
-I think hfs_brec_remove() should keep ignoring them.  When
-hfs_brec_update_parent() runs there, the record is already removed, and
-callers such as hfsplus_delete_cat() would skip their own bookkeeping
-for a record that is gone.  hfs_brec_update_parent() still stops before
-it writes a zeroed key, and the bad record is logged.  v4 restores the
-old return in hfs_brec_remove().
+   1. Same as A.1.
+   2. W is cancelled. try_to_grab_pending() takes it off inactive_works.
+      The pwq stays on pending_pwqs.
+   3. Thaw. Same as A.4.
+   4. Same as A.5.
 
-> Since the goal of v3 is to fail cleanly on a corrupted volume, these
-> paths need a common exit that puts the nodes it holds and leaves
-> fd->bnode valid for the caller.
+Both reproduce on x86_64 under QEMU with pm_test=freezer and a test
+module. It queues W with a 0.5 s delay right before the freeze. W runs
+for 3 s. For A, the second freeze starts right after the first thaw. For
+B, W is cancelled 1 s into the freeze from a workqueue which is not
+frozen. W is queued again after the last thaw.
 
-v4 adds that exit.  On error, hfs_brec_update_parent() puts the parent
-it looked up, new_node and the node hfs_brec_insert() left in fd->bnode,
-then sets fd->bnode to node, so hfs_find_exit() drops the last
-reference.  The older returns after the parent lookup and the index-node
-split use the same exit: they leaked the parent, and from the second
-level up they left fd->bnode on a node that had already been put.
+  v7.3 + wq/for-7.4-fixes (fa3089a04a4d)   A: stalled 4/4   B: stalled 4/4
+  with this patch                          A: ran 4/4       B: ran 4/4
 
-To exercise these paths, I made hfs_bnode_read_key() fail with a
-kretprobe while adding attributes to a multi-level attributes tree.
-With v3, the unmount then reports nodes that "still have 1 user(s)";
-with v4 it reports none, and KASAN stays quiet.
+B on an ordered workqueue, with the last queueing from another CPU:
+stalled 2/2, ran 2/2 with this patch.
 
-> Please also run xfstests on HFS+ before the next version. The xattr
-> tests would likely have caught the empty-tree failure.
+__queue_work() calls pwq_tryinc_nr_active() only when inactive_works is
+empty. A pending pwq never has inactive work items there. The pending
+test still applies to the second call in unplug_oldest_pwq(), where the
+pwq has them. The pwq is left on the list as before.
+node_activate_pending_pwq() drops it when the work item finishes.
 
-I ran the quick group on HFS+ (HFS for-next with Ozgun's v5 series),
-with and without the patch.  The same tests fail on both:
+With this patch, a work item queued on such a pwq still waits for the
+thaw if queued while frozen. It still waits in line if nr_active can't
+be obtained. lib/test_workqueue.c runs through without warnings.
 
-  generic/091 generic/128 generic/131 generic/260 generic/263
-  generic/288 generic/338 generic/394 generic/441 generic/484
-  generic/554 generic/740 generic/760
+A was first hit on a physical arm64 machine running a 6.18 based kernel,
+while cycling suspend/resume. Two suspends were 1 s apart and the work
+item runs for 1.4 s. It is the only work item of a driver's
+WQ_FREEZABLE | WQ_UNBOUND workqueue and it never ran again. The
+workqueue was thawed. nna->max was 1024 and nna->nr was 0. The pwq was on
+nna->pending_pwqs with the work item on its inactive_works. This patch
+has not been run on that machine.
 
-The xattr tests that run on HFS+ (generic/020, 037, 062, 070, 097, 117,
-337, 377, 403, 486, 523, 533, 611, 618, 728 and 806) pass with v4.
+ kernel/workqueue.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Thanks,
-Kyuwon
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index f5f5d2a942d..4d8d629a6ef 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -1873,11 +1873,16 @@ static bool pwq_tryinc_nr_active(struct pool_workqueue *pwq, bool fill)
+ 	 * already waiting on $nna, pwq_dec_nr_active() will maintain the
+ 	 * concurrency level. Don't jump the line.
+ 	 *
++	 * @pwq can be pending with no inactive work items, e.g. after @fill or
++	 * cancel. pwq_dec_nr_active() doesn't drop it while frozen, so it can
++	 * stay pending with nothing active. Skip the pending test then.
++	 *
+ 	 * We need to ignore the pending test after max_active has increased as
+ 	 * pwq_dec_nr_active() can only maintain the concurrency level but not
+ 	 * increase it. This is indicated by @fill.
+ 	 */
+-	if (!list_empty(&pwq->pending_node) && likely(!fill))
++	if (!list_empty(&pwq->pending_node) &&
++	    !list_empty(&pwq->inactive_works) && likely(!fill))
+ 		goto out;
+ 
+ 	obtained = tryinc_node_nr_active(nna);
+
+base-commit: fa3089a04a4d529b61d7749bd691d99f310e87f4
+-- 
+2.54.0
+
