@@ -1,81 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716045;
-	b=kKMKrlQ0tF9pCnU716WhVkAnT6CT7upaQ0QBK3LsiC/6Dg1ml9f26dHY2T/jbPdmCLMa
-	 BsNOx2prBRR8c++A5OguoKER3+FE7p93JVb4dhO35tfaYuyXIg8xkx3e0JkPbxtOGtdCY
-	 FiI4NxRGbw8ZKA6uBM3GezYbb2eV1KF0Jp9LTNCcjioUmC4s7/j4GbM1fz2UXX3fTQ8gW
-	 slzKiioGvlyQUOopeGy04PGSdXgx8lT0FJTfGlQgidHjbK0EDufJ+uvDD/wdPefU2qEH6
-	 I012A+vrQJJeab4aN2FwT/PaCjWBbF3WxSlbGJLfRy6fcgPS+dzZrjRtAm+CG5GxYlQ==
+	t=1796716054;
+	b=PhchW5MpAMl5s1U4+meh0EQ1jXr8h48ZWCBazLfXMynZSG07CUVH/9pxer9ic4oB6jt9
+	 BTQjSqC08m2MTf7w5rmA3oC+T75F3kk8THt3objzF/rRdRV5b7mmgwaBK7PFEYzBEcbGh
+	 m13LO2BUF9p++kW/t1R5Lw3N49Nl/yDVdkEwEChSYLNIjs9WvzbgEDJYuDh/rHeiwV5NU
+	 icYGzYx4Zk/9+2oiMuzKhfTFAqUgZl22G95yPQpAN7ZsLzLPWhCqX62gWD+IAMAb9Jgtc
+	 qQjgn9kZp070syYvGFADG3EWhDKY6nedZumbeSeuwje3tBqXCfHm8kKfayk+GAAI1lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716045;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=;
-	b=RdYtLvQXD7I+LBf1qgjPswDp+PApexerz/nHfrj5VId8VfzbcdSLB5xUWGpeelvEA3gc
-	 vOoIbAfz5cv0cu6AF4vxJNqFGQdFyf4H11UczjcpAAZ0+SZPsyIBPyHlsfIZTyGXAYXYL
-	 m/W/nBtNYxdhiW9MkXksTq0yyUKBdb8/96pC3JNTFGA3vcnc89TRovHswMJBjK9HaHx7T
-	 Rd3YGxw3OmaZsE9jBBoyJixqWeub5//R7cgYM2aqmZ8FjpJ2yKrCRViwEvwIr5uTT6+cm
-	 udwBaXYLQuguyjlBR8PIbK+ZHZF0yU0wCu0tkRqk2hBEENgf6YE5prreLlkSwvHTRvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716054;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=C8KDkxrian1LNB7UbkW+4ZJ0qkJh+D4fIN8y9LYTdzc=;
+	b=z5VXJ9yhnfVVupftxOR/mdgB4pcXCGXaateHhyoyltByJZ410qiVzySsuhusNxQgxjGe
+	 prSKl0ivHFqlqQPnR3itvazdYsy2irj762c/5dKV4gp6h9MPp5M3pQyOzel41528p7K8K
+	 n2XtXkDRAiXj7V4lGM+XIX7unq1YktfCwRDFKLhq05aBvOaxntaPnG78dP9OzOodO1BKE
+	 HB86rSTeCkpMSrWmGf5A4jEwY6mvVrj9ZZZZw7yjT5l/cUEx03JCouf/rOgDZtJBo4TYi
+	 iX4/Ty4NC4P7G1lJozJsy7ns54IsyO8/TZBtveq81YtiOmbQlKHI1iDgpehm6HPeBiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hCDYHOXT;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VXqGG+hN;
-	arc=none smtp.remote-ip=104.30.0.203
-Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeLiBu4d;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B52606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B52606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B36606A682;
+	Tue,  8 Dec 2026 07:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B36606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hCDYHOXT;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=VXqGG+hN
-DKIM2-Signature: i=1; m=1; t=1796716044; d=talkjune.com; mf=PGIxYXVqM2R0
-	ZDdjeno0bDJ3aGZ2aDNueHk0cW5nYmppdTZ5aXNiYXM3N3hxbG91Y3M2d2FAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:b8NrlZSqgOrSyO5BH/Vmx6XjTOZGiV/rqKdgzLqqMzc/hkRe7s8c
-	ojPBHeO1/Pjze0gzB8ArX50MFVLzVnnZthuhrhrNkr5S897SYJ6Op3ohS2T/rK83BXfXZZ4+
-	efgYcTmc4GRbhFDBNTmF3sbAgHFEeHIhjCqEqel38xaFFs7xy+BYYWIxO2ouA/WRzVWy9Jb8
-	YZQ6tI9/ChhUgPR7jUAT+UGBF6HDj0KDIzb4yNBtO5FBDE2DC+TJlFVpAGRSr5kbkQVxNd9m
-	2dfC85/JxM+tiA/QxMuUFEP9A+3srm1XYVb4pIWB6/BatacAifpKNFm52Qm3fgf7qCWBw3ah
-	+Q==;
-Message-Instance: m=1; h=sha256:xR/kpUVsWTsQbiLRp0+Jn7nZc0IQ3CPT5arJM+N2
-	rSc=:FfAhJJhV5Drrf1/D2j0ESD6SFQ4sEN4Aq2oajG2w9Dk=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796716044; x=1797320844; bh=
-	qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=; b=hCDYHOXTyPn8B5+Yz2OmMkoS0L4
-	ggsSLJuiWUhsUTI1fklFcUUKfApTFX7QAh7TpwGwXJPS/nlbZ+9IaCa4CBDxF0ZkUwDfZpb01oB
-	7x7xFwkc2ncp+7LR63aa6hQpX3TD1cJ53jd32gUHOPwhuCSIQr1/iUXsz62UMZrFYayCQvDfJdr
-	Xs+yUuVaQ1VbQjVxD8ONGJ7Jq86q5LLsZIVMe8r33fbjzOTL8fdYRMSe9o5EnPFeg9h+bIb65aq
-	xQE0g7GIh6Nyo/1Xv9n1t+6LoQQTuQGYegrBWeIvtdLs5sAh3xy1OC5WMAHt4ul0ugHfEtFEsXJ
-	6NKt4BjnKyAPleA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796716044; x=1797320844; bh=
-	qrn7+cwE5u/X/S72k/XdhL5S56wqHtEQAveonqEryR4=; b=VXqGG+hNKX8WfWSzZvIKfKd8jrG
-	4NzofeB6kX9HHTcZP9JxTbq9A69+5A25mLJHrAINfkqQ41083ucC7iP/o3M0HxKn9sI36x1vxWo
-	yRuclVd6XnnjFoot1KYWEdHzfCqMnXePrASvdeoHjSTHoP9dnk/lt0q/Aa2xDJ39TIRCiE+kKBw
-	ZYecKpOyCJWBtcTtleCdaVHMHsB4cJoAjzlULdhZ7r2K63lvF77uguvucjv4AtSoYD18AIQvPvz
-	g1AtErj4xC3dOibKdn8oQ+O4fIT39nYDpxNtjaUR4gJQoJmt8x0mAV66MzZeJQ011JtlOpl7Qdh
-	ysR3Utvwrg7FJIg==;
-Feedback-ID: talkjune.com:5:3:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <UwUdHjkL0q1iJ75f3uv0sjLS7qVlTFAO07W6@talkjune.com>
-Date: Tue, 08 Dec 2026 07:47:21 +0000
-Subject: [PATCH v2] ocfs2: validate the extent list of a refcount tree root
-To: "Joseph Qi" <joseph.qi@linux.alibaba.com>, "Heming Zhao" <heming.zhao@suse.com>, "Mark
- Fasheh" <mark@fasheh.com>, "Andrew Morton" <akpm@linux-foundation.org>, ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, "Jiasheng
- Jiang" <jiashengjiangcool@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MeLiBu4d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796716052; x=1828252052;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=C8KDkxrian1LNB7UbkW+4ZJ0qkJh+D4fIN8y9LYTdzc=;
+  b=MeLiBu4dVa/4AsWXFNiubrgKvTB2AmfpnYr7goj8qBSEuJTSSGZFMuXD
+   B5O0KDh3HOlxbeXdrkmqUEP00xIxmPROyZTseCNv4spev92lffaEBk+Yk
+   bko7R95jx69VkN5qpw2b8Diepj8RtwIX4ElwXHBpctURi+xqpq0C73dYi
+   jnAfKyf+RoG63VvehlHSl/g6i5wjQRyS3WWTrnADgYwm5BOGhTUQX2aJb
+   hzvBDUlN/ibs6haqtTC1djqRlADwsmgq6NYQG93AWWqBBWN12EyN+Ulzl
+   WKVoE/yOql8mO49s9pOzLloau882It0wrBkeEd74upwRw9gKqIjGJJPe6
+   w==;
+X-CSE-ConnectionGUID: bVEWIbN4QLGBwzQsx1wFNA==
+X-CSE-MsgGUID: LN3O1kVsSfWYUnRNBtDg6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5658967"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5658967"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:31 -0800
+X-CSE-ConnectionGUID: kWfEoQg9SX2dhNER+Mtmpw==
+X-CSE-MsgGUID: wdL+xNgBR56MSvcXpg8M2A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15206678"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:29 -0800
+Message-ID: <279526ed-8aae-4840-b653-eab82926af4b@linux.intel.com>
+Date: Tue, 8 Dec 2026 15:47:26 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,189 +72,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/12] perf/x86/intel/uncore: Replace CTL_OFFS8 box flag
+ with type flag
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261205032253.258646-1-zide.chen@intel.com>
+ <20261205032253.258646-4-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261205032253.258646-4-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-ocfs2_validate_refcount_block() checks rf_records of a refcount leaf
-but skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
-rf_list is checked by ocfs2_validate_extent_block().  It is not: that
-validator only runs on the extent blocks below the root, so l_count and
-l_next_free_rec of the root list are used as read from disk.
-
-ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from
-l_next_free_rec - 1 and __ocfs2_find_path() walks it up to
-l_next_free_rec, so a copy-on-write write or a reflink on a refcount
-tree whose root says l_next_free_rec =3D 0xffff indexes up to 1 MiB past
-the 4 KiB block, and an oversized l_count lets the extent tree code
-insert records past it.  With l_next_free_rec =3D 0, rec stays NULL in
-ocfs2_get_refcount_rec() and is dereferenced.
-
-ocfs2_get_refcount_rec() also passes the leaf a root record points to
-straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
-OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by
-commit 4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount
-block validator") are skipped for it, and rl_used is used unchecked.
-
-Check l_count and l_next_free_rec of a tree root when the block is
-read.  l_count is set from ocfs2_extent_recs_per_rb() when the root is
-created and never changes.  A root never has zero records on disk:
-ocfs2_remove_refcount_extent() turns it back into a leaf in the same
-transaction that removes its last record.  In ocfs2_get_refcount_rec(),
-also fail if rec is NULL (which an empty leaf extent block of a deeper
-tree can still cause, without rejecting valid lookups below the leftmost
-leaf's e_cpos), and if the leaf is itself a tree block.
-
-Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
-January [1] without a reproducer; the images below are one.  Andrew
-pointed at the root list gap in Sashiko's review of the rl_used patch [2].
-
-Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
-UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
-- root l_next_free_rec =3D 0xffff, copy-on-write of a reflinked cluster:
-    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
-    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
-- root l_next_free_rec =3D 0, same write:
-    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
-- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
-    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
-    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
-    kernel BUG at fs/ocfs2/refcounttree.c:3278!
-
-With this patch, the same images are rejected when the refcount block
-is read, the write fails with -EROFS, and nothing is reported.  An
-unmodified tree root with two leaf blocks still works, including
-emptying the leftmost leaf and then reflinking a cluster below the
-remaining leaf's e_cpos.
-
-Found and written with an LLM coding assistant.
-
-Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengji=
-angcool@gmail.com/ [1]
-Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262=
-138902@linux-foundation.org/ [2]
-Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the t=
-ree.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
----
-Changes in v2:
-- Check !rec instead of !found in ocfs2_get_refcount_rec(): when the
-  leftmost leaf of a multi-leaf tree empties via
-  ocfs2_remove_refcount_extent(), l_recs[0].e_cpos is non-zero and a
-  later reflink below it validly leaves found =3D=3D 0 with
-  rec =3D=3D &el->l_recs[0] so ocfs2_adjust_refcount_rec() can lower the
-  leaf's rf_cpos.  Thanks to Sashiko AI review for catching this.
-- Verified with a regression test that empties the leftmost leaf of a
-  2-leaf tree and reflinks a cluster below the remaining leaf's e_cpos
-  (failed with -EROFS on v1, succeeds on v2), plus re-ran the crafted
-  image tests.
-
-Not in this patch: the extent list in an xattr value root (inode, xattr
-block or bucket) has the same two unchecked fields; a getxattr() reads
-past it and a growing setxattr() writes past it.  ZhengYuan Huang posted
-checks for it in April [3], which no longer apply after this year's xattr
-validators.  I have a version that checks it when the block is read,
-tested the same way, if that is wanted.  The crafted images are
-available privately on request.
-
-[3] https://lore.kernel.org/ocfs2-devel/20260423085520.2180830-1-gality369@=
-gmail.com/
-
- fs/ocfs2/refcounttree.c | 50 ++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 47 insertions(+), 3 deletions(-)
-
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6fa..717dbfb6c0 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -147,10 +147,31 @@ static int ocfs2_validate_refcount_block(struct super=
-_block *sb,
- 	/*
- 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
- 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
--	 * in that case the same union bytes hold an extent list (rf_list)
--	 * instead, which is validated by ocfs2_validate_extent_block().
-+	 * in that case the same union bytes hold the root extent list
-+	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
-+	 * the extent blocks below the root, so check rf_list here.
- 	 */
--	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
-+	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-+		if (le16_to_cpu(rb->rf_list.l_count) !=3D
-+		    ocfs2_extent_recs_per_rb(sb)) {
-+			rc =3D ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_count of %u\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_count));
-+			goto out;
-+		}
-+
-+		if (!rb->rf_list.l_next_free_rec ||
-+		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
-+		    le16_to_cpu(rb->rf_list.l_count)) {
-+			rc =3D ocfs2_error(sb,
-+					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count =
-%u)\n",
-+					 (unsigned long long)bh->b_blocknr,
-+					 le16_to_cpu(rb->rf_list.l_next_free_rec),
-+					 le16_to_cpu(rb->rf_list.l_count));
-+			goto out;
-+		}
-+	} else {
- 		if (le16_to_cpu(rb->rf_records.rl_count) !=3D
- 		    ocfs2_refcount_recs_per_rb(sb)) {
- 			rc =3D ocfs2_error(sb,
-@@ -1126,6 +1147,7 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachin=
-g_info *ci,
- 	struct super_block *sb =3D ocfs2_metadata_cache_get_super(ci);
- 	struct ocfs2_refcount_block *rb =3D
- 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
-+	struct ocfs2_refcount_block *leaf_rb;
-=20
- 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
- 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
-@@ -1167,6 +1189,13 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
-ng_info *ci,
- 		}
- 	}
-=20
-+	if (!rec) {
-+		ret =3D ocfs2_error(sb,
-+				  "refcount tree %llu has an empty extent list\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
-+		goto out;
-+	}
-+
- 	if (found) {
- 		ret =3D ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
- 						  eb, el, i, &cpos_end);
-@@ -1186,6 +1215,21 @@ static int ocfs2_get_refcount_rec(struct ocfs2_cachi=
-ng_info *ci,
- 		goto out;
- 	}
-=20
-+	/*
-+	 * ocfs2_validate_refcount_block() only checks rf_records of
-+	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
-+	 * carry it.
-+	 */
-+	leaf_rb =3D (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
-+	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
-+		ret =3D ocfs2_error(sb,
-+				  "refcount tree %llu has a tree block %llu as a leaf\n",
-+				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
-+				  (unsigned long long)ref_leaf_bh->b_blocknr);
-+		brelse(ref_leaf_bh);
-+		goto out;
-+	}
-+
- 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
- 				      ret_rec, index);
- 	*ret_bh =3D ref_leaf_bh;
-
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
---=20
-2.53.0
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
 
+On 12/5/2026 11:22 AM, Zide Chen wrote:
+> Setting UNCORE_BOX_FLAG_CTL_OFFS8 during runtime box initialization
+> requires custom init_box callbacks, leading to unnecessary custom ops.
+>
+> Counter control register stride is a static architectural property of
+> the PMU type, not dynamic runtime state of a box instance. Replacing
+> UNCORE_BOX_FLAG_CTL_OFFS8 with a 1-bit ctl_offs8 field in struct
+> intel_uncore_type is not only more accurate, but also allows the stride
+> to be handled in a more generic way.
+>
+> Since all discovered PCI types have an 8-byte stride, set ctl_offs8 = 1
+> in uncore_update_uncore_type(), and set it in all other types whose
+> boxes currently carry the UNCORE_BOX_FLAG_CTL_OFFS8 flag.
+>
+> This allows spr_uncore_mmio_offs8_init_box() and the associated ops
+> to be dropped, paving the way for more generic handling of 8-byte
+> stride MMIO boxes in DMR and other future platforms.
+>
+> No functional change intended.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore.h           |  7 +++---
+>  arch/x86/events/intel/uncore_discovery.c |  2 +-
+>  arch/x86/events/intel/uncore_snbep.c     | 31 +++++++++---------------
+>  3 files changed, 15 insertions(+), 25 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore.h b/arch/x86/events/intel/uncore.h
+> index c8dfa2d21bfd..c88949387b7c 100644
+> --- a/arch/x86/events/intel/uncore.h
+> +++ b/arch/x86/events/intel/uncore.h
+> @@ -91,6 +91,7 @@ struct intel_uncore_type {
+>  	unsigned num_shared_regs:8;
+>  	unsigned single_fixed:1;
+>  	unsigned pair_ctr_ctl:1;
+> +	unsigned ctl_offs8:1;	/* counter control registers are 8 bytes apart */
+>  	union {
+>  		u64 *msr_offsets;
+>  		u64 *pci_offsets;
+> @@ -197,10 +198,8 @@ struct intel_uncore_box {
+>  #define CFL_UNC_CBO_7_PER_CTR0			0xf76
+>  
+>  #define UNCORE_BOX_FLAG_INITIALIZED		0
+> -/* event config registers are 8-byte apart */
+> -#define UNCORE_BOX_FLAG_CTL_OFFS8		1
+>  /* CFL 8th CBOX has different MSR space */
+> -#define UNCORE_BOX_FLAG_CFL8_CBOX_MSR_OFFS	2
+> +#define UNCORE_BOX_FLAG_CFL8_CBOX_MSR_OFFS	1
+>  
+>  struct uncore_event_desc {
+>  	struct device_attribute attr;
+> @@ -327,7 +326,7 @@ static inline unsigned uncore_pci_fixed_ctr(struct intel_uncore_box *box)
+>  static inline
+>  unsigned uncore_pci_event_ctl(struct intel_uncore_box *box, int idx)
+>  {
+> -	if (test_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags))
+> +	if (box->pmu->type->ctl_offs8)
+>  		return idx * 8 + box->pmu->type->event_ctl;
+>  
+>  	return idx * 4 + box->pmu->type->event_ctl;
+> diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
+> index 99a1b974b14f..75fd3e52c540 100644
+> --- a/arch/x86/events/intel/uncore_discovery.c
+> +++ b/arch/x86/events/intel/uncore_discovery.c
+> @@ -585,7 +585,6 @@ int intel_generic_uncore_pci_init_box(struct intel_uncore_box *box)
+>  	if (!box_ctl)
+>  		return -ENODEV;
+>  
+> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+>  	return pci_write_config_dword(box->pci_dev, box_ctl,
+>  				      GENERIC_PMON_BOX_CTL_INT);
+>  }
+> @@ -746,6 +745,7 @@ static bool uncore_update_uncore_type(enum uncore_access_type type_id,
+>  		break;
+>  	case UNCORE_ACCESS_PCI:
+>  		uncore->ops = &generic_uncore_pci_ops;
+> +		uncore->ctl_offs8 = 1;
+>  		break;
+>  	case UNCORE_ACCESS_MMIO:
+>  		uncore->ops = &generic_uncore_mmio_ops;
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index 35212195b379..e0be7a35baec 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -4176,7 +4176,6 @@ static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
+>  {
+>  	struct pci_dev *pdev = box->pci_dev;
+>  
+> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+>  	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
+>  				      IVBEP_PMON_BOX_CTL_INT);
+>  }
+> @@ -4326,6 +4325,7 @@ static struct intel_uncore_type skx_uncore_upi = {
+>  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext = SKX_UPI_CTL_UMASK_EXT,
+>  	.box_ctl	= SKX_UPI_PCI_PMON_BOX_CTL,
+> +	.ctl_offs8	= 1,
+>  	.ops		= &skx_upi_uncore_pci_ops,
+>  	.format_group	= &skx_upi_uncore_format_group,
+>  	.attr_update	= skx_upi_attr_update,
+> @@ -4338,7 +4338,6 @@ static int skx_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
+>  {
+>  	struct pci_dev *pdev = box->pci_dev;
+>  
+> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+>  	return pci_write_config_dword(pdev, SKX_M2M_PCI_PMON_BOX_CTL,
+>  				      IVBEP_PMON_BOX_CTL_INT);
+>  }
+> @@ -4361,6 +4360,7 @@ static struct intel_uncore_type skx_uncore_m2m = {
+>  	.event_ctl	= SKX_M2M_PCI_PMON_CTL0,
+>  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.box_ctl	= SKX_M2M_PCI_PMON_BOX_CTL,
+> +	.ctl_offs8	= 1,
+>  	.ops		= &skx_m2m_uncore_pci_ops,
+>  	.format_group	= &skx_uncore_format_group,
+>  };
+> @@ -4848,7 +4848,6 @@ static int snr_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
+>  	struct pci_dev *pdev = box->pci_dev;
+>  	int box_ctl = uncore_pci_box_ctl(box);
+>  
+> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+>  	return pci_write_config_dword(pdev, box_ctl, IVBEP_PMON_BOX_CTL_INT);
+>  }
+>  
+> @@ -4885,6 +4884,7 @@ static struct intel_uncore_type snr_uncore_m2m = {
+>  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
+>  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
+> +	.ctl_offs8	= 1,
+>  	.ops		= &snr_m2m_uncore_pci_ops,
+>  	.format_group	= &snr_m2m_uncore_format_group,
+>  };
+> @@ -4917,6 +4917,7 @@ static struct intel_uncore_type snr_uncore_pcie3 = {
+>  	.event_mask	= SKX_IIO_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext	= SKX_IIO_PMON_RAW_EVENT_MASK_EXT,
+>  	.box_ctl	= SNR_PCIE3_PCI_PMON_BOX_CTL,
+> +	.ctl_offs8	= 1,
+>  	.ops		= &snr_pcie3_uncore_pci_ops,
+>  	.format_group	= &skx_uncore_iio_format_group,
+>  };
+> @@ -5450,6 +5451,7 @@ static struct intel_uncore_type icx_uncore_m2m = {
+>  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
+>  	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
+> +	.ctl_offs8	= 1,
+>  	.ops		= &snr_m2m_uncore_pci_ops,
+>  	.format_group	= &snr_m2m_uncore_format_group,
+>  };
+> @@ -5549,6 +5551,7 @@ static struct intel_uncore_type icx_uncore_upi = {
+>  	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext = ICX_UPI_CTL_UMASK_EXT,
+>  	.box_ctl	= ICX_UPI_PCI_PMON_BOX_CTL,
+> +	.ctl_offs8	= 1,
+>  	.ops		= &skx_upi_uncore_pci_ops,
+>  	.format_group	= &icx_upi_uncore_format_group,
+>  	.attr_update	= icx_upi_attr_update,
+> @@ -5981,6 +5984,7 @@ static struct intel_uncore_ops spr_uncore_pci_ops = {
+>  
+>  #define SPR_UNCORE_PCI_COMMON_FORMAT()			\
+>  	SPR_UNCORE_COMMON_FORMAT(),			\
+> +	.ctl_offs8		= 1,			\
+>  	.ops			= &spr_uncore_pci_ops
+>  
+>  static struct intel_uncore_type spr_uncore_m2m = {
+> @@ -6020,25 +6024,9 @@ static struct intel_uncore_type spr_uncore_mdf = {
+>  	.name			= "mdf",
+>  };
+>  
+> -static int spr_uncore_mmio_offs8_init_box(struct intel_uncore_box *box)
+> -{
+> -	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+> -	return intel_generic_uncore_mmio_init_box(box);
+> -}
+> -
+> -static struct intel_uncore_ops spr_uncore_mmio_offs8_ops = {
+> -	.init_box		= spr_uncore_mmio_offs8_init_box,
+> -	.exit_box		= uncore_mmio_exit_box,
+> -	.disable_box		= intel_generic_uncore_mmio_disable_box,
+> -	.enable_box		= intel_generic_uncore_mmio_enable_box,
+> -	.disable_event		= intel_generic_uncore_mmio_disable_event,
+> -	.enable_event		= spr_uncore_mmio_enable_event,
+> -	.read_counter		= uncore_mmio_read_counter,
+> -};
+> -
+>  #define SPR_UNCORE_MMIO_OFFS8_COMMON_FORMAT()			\
+>  	SPR_UNCORE_COMMON_FORMAT(),				\
+> -	.ops			= &spr_uncore_mmio_offs8_ops
+> +	.ctl_offs8		= 1
+>  
+>  static struct event_constraint spr_uncore_cxlcm_constraints[] = {
+>  	UNCORE_EVENT_CONSTRAINT(0x02, 0x0f),
+> @@ -6126,6 +6114,7 @@ static struct intel_uncore_type spr_uncore_upi = {
+>  	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,
+>  	.event_mask_ext		= SPR_RAW_EVENT_MASK_EXT,
+>  	.format_group		= &spr_uncore_raw_format_group,
+> +	.ctl_offs8		= 1,
+>  	.ops			= &spr_uncore_pci_ops,
+>  	.name			= "upi",
+>  	.attr_update		= spr_upi_attr_update,
+> @@ -6276,6 +6265,8 @@ static void uncore_type_customized_copy(struct intel_uncore_type *to_type,
+>  		to_type->num_shared_regs = from_type->num_shared_regs;
+>  	if (from_type->constraints)
+>  		to_type->constraints = from_type->constraints;
+> +	if (from_type->ctl_offs8)
+> +		to_type->ctl_offs8 = from_type->ctl_offs8;
+>  	if (from_type->ops)
+>  		to_type->ops = from_type->ops;
+>  	if (from_type->event_descs)
