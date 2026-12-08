@@ -1,66 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729293;
-	b=Uic6cYvKfPFzZnWz45vjF6L64txPbayGGu+UN//9m2cCfA4SUPGziy1h3s85GXBYMeLI
-	 wVbATVLSpkwTFINb+6OTvDCnCeTXg2U8uSacKdJD9fE95OvOe//d+b9+cUsEbO3r29HUR
-	 YrkIhpZIM944Xck/sRKjkchAxHRJK8mI7+oKWusODSyL/NEnr4OyErKlkaCCKCfvN79TO
-	 NthB7L+2FMpVUMM5NWaOaL+JZiS8yqg1av07WjIQvdCMwRjmtBsybZwC0HyO9LlZHQ3+R
-	 BsqF+x5DSpmoW/Sw9r11iuY7rmmkuiT2+1dp69fCx/uiBzryNYvODVeSRDtIrudayCQ==
+	t=1796729358;
+	b=ilx9936WXMD/DYyhfuEK5sXDJWVyld+G8nFQf2LWJudnlCUrs8dykUAItnL2vE6uXkOV
+	 fcEUkA4Je/6uR0lTCK4JolNwKtdfqTUt98M2S/zz+ZjrT13Jt27F+2sveuMl8oJNDLqDu
+	 ioDAOlvxMaZi0EcnMNWQ+TLq+Bg552q+ZcGK8yLKu/PwX1akPdRTxIFzqfzCs3TL7t41Q
+	 zMLi8DS3PaUB12VNnPaL+TMKDLp1slRb+VTfoRO7R+tu0h3wH+0divLOSrVJTbQGqnr7s
+	 9aZV+H9lAS34/4dBZgeu+ijAAeuTmt27clSRFP+gSLXU7n2P9GsBKmj5FbdZqsOFFRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729293;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ggfBfJ5f5ycnw6NNtxrsaFeIz8vrs2NqBKGK/Cm1LSQ=;
-	b=AKGnnXOpp6ffzztn2l+Nr7qG6G5o+BR01YKiSdq1E8f4ZurUtdHgvY4s1yJ4q2CVY+fb
-	 6TSPZxZawrlMT71kCIKQZJ79+6x0ADN6OYQM3Opr0FpzKvLe41VHJYHWjgSEmEbV0of4r
-	 Bwkco0aYQElAECYQSKSwy4v3NanMYzpXKZX1qj3AsrnqhDKQkShcKNGio5fwbP90X42zr
-	 d8o+leZ6mHGXWL3JtyVWD/X8Xis8pYD/0pIBDLSC6kjJC0RSfxEo4qZf94hjScCuYzVDO
-	 hxUFZlHhwTc3dDdFvO43cIKHxTBu8FBj3KoXr7OJDwlRglNLan8TY0EULuwlH9HxERA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729358;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yhJmD2xbpM388NHPDgX+gG3Mdnhg97/tUlRa55lLFL0=;
+	b=UUFn9FPlois+WC295MVv1br146+Tvr8a/MRS32P6kBlRbPXMsWAAsdYRGK3I/WpiGEAG
+	 rtUgDlkVT/OWKeBt7d8FhPde67/dYa6ieQ4zDN3vVb5aDZxno6fu5dwJ+cUe4bwrkeo/g
+	 dNrKC9mZSjSggddMhaA25EN59rI1gVPCl3VLdaUAR67F/9rqY3/zltSjELkQ0t4BeBTc9
+	 A/ijNnCF1Sc+N/6x7rXZ3VTX9JPkefVuffpZjchSddSUyJUdrHCE1OrLOQHxUzaWlwTdi
+	 AeOMQdBSkCbbpZPsAaDYW2omC64CrsKSichMNtUqY7jsbvLbAFv6z2KQztGmcQX/Ywg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T0Q+dLll;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tGbGHqWK;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D29606A31D;
-	Tue,  8 Dec 2026 11:28:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D29606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA4E606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA4E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=T0Q+dLll
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ggfBfJ5f5ycnw6NNtxrsaFeIz8vrs2NqBKGK/Cm1LSQ=; b=T0Q+dLlliCF7QUYfYKbNkaq+O6
-	AFd0Iq9xaSgbgB5rtLQdU4X3yTE9eZEnB3tClu6dw9EI1iadDdZXG/ua59SrsEOhQCNFORScnhrlf
-	TY5NuO+0grycJxX4sKbBP0axgwThUY0GZvO+WrduJW4DHArw3ur/k4SscpKeA6RBk4NKd4SOZagOU
-	z8NwfxWtK4tCSheqs2mQP274U6PBSGGmO6Z3ACw6CN++AxkRBgxbPpQkQL/lPl1SAhrVbqZOkv/Mh
-	QYWnj2RghqU6iYssHkKRWoFatnhGqDEL5ooUujSejYyRt501eJy4u/3OkYtCWWqxSW1gUZAiDwC1J
-	Jh8vYzBA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xatMd-0000000AYA0-2KAK;
-	Tue, 08 Dec 2026 11:28:07 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 55C9E300324; Tue, 08 Dec 2026 12:28:05 +0100 (CET)
-Date: Tue, 8 Dec 2026 12:28:05 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: vineash <vineash30640@gmail.com>
-Cc: mingo@redhat.com, acme@kernel.org, namhyung@kernel.org,
-	kan.liang@linux.intel.com, mark.rutland@arm.com,
-	alexander.shishkin@linux.intel.com, jolsa@kernel.org,
-	irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] perf/core: Fix double put of the system-wide
- perf_ctx_data reference
-Message-ID: <20261208112805.GV2668564@noisy.programming.kicks-ass.net>
-References: <179139291278.1120510.13167877618594247003@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tGbGHqWK
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dee593f18so4395914f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:29:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796729356; x=1797334156; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yhJmD2xbpM388NHPDgX+gG3Mdnhg97/tUlRa55lLFL0=;
+        b=tGbGHqWKzBl1eCT5FQwqc2tTO8ByVOns8vLIsJZgBgXCluOyoKkjZlds3RKPh8b8Uu
+         jKtEALCoPjS41niq528FvB4qmaPftZK+EGvJuBWfCqURZiLVkm2iHt271SSJjjfPS4bb
+         SFwQMS/xBUGmIjXIgxsiRmi1OkkHQyyxbG9YGQALnAJpURJJTBMYu6S9DcHifgKMbakd
+         xXGYvqEhIXvtYv8gR7QveYzjVK1dTIPqfyvdwAk1IEy8oeEBEHGi47oJzWWZLXFXVGoA
+         /mZ+GUrCk8aQluF9V+hAdPwrc0rkkO6cvWzsb8G7GKTBBGhUAgT/n/nYrL1WQPYPk9Kd
+         X2zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796729356; x=1797334156;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yhJmD2xbpM388NHPDgX+gG3Mdnhg97/tUlRa55lLFL0=;
+        b=x84C6MNz0CaG9aYrb9xuSb0SvYU1Ne3hKPCzyMzc3Gls3a8sV9hG6mSUyp5o2x/l7t
+         c0Hk4gu4YP1xnYoMONP9zeXwmDhPA8XLTRHAlYAIR5yoNLvCK7f/ZPEWpKPbPF/Z1t3B
+         MQgmVs1LXJSQuAbxkRTwSuk41Z3SBu4G4w2gShW3Sv7DC9r03Twp2a6kOHALGJagqAim
+         mp4vMcXcTrLQbKBPEgEV0RJr6UeLQyCWlRy8pw2EaLIYohKRFYQOAKxgbj6qdxI3Rx8V
+         XUFM/uR1vKgRfWzDs2UOQv0kyrXhKH3PAHx+h6eZqLuHlHxY9cBG/HTqWNhQt5+EfEqn
+         9E2Q==
+X-Forwarded-Encrypted: i=1; AL+hErG+MWZgvkABuVMJZa7oMAer80vnXMVod5dWgNTzLtqM74R+wqvcmV6NDIg8fhDPj+kkzKCLWKNj5tZgfYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDofcTnfh4sNb/CrDOJh79lCdxJZzPAay+BQ+ZoY2g2Dqge+V0
+	LEdBbuy/H6XzfA+Keg6Yizz3j4seg5Bv2WcAGb8Q55HKWqUhfsNAwq06
+X-Gm-Gg: AZFdTZdKOKZEHeGJTsRUtTLBMtBb17cqcqDKGO/6suDUL5q4aKONxggut+YftBh8tWX
+	2NJ+M2SoNKRCc2DiaS9wJgK1iJomotTyAb3evicz9C4p0dRCu3aj6tTbU162QKw3tvdz3mAjdht
+	qES54HMDcPAjZeJXGw0+KoZB/95qCHx3pAb0gAG7SD+yq86OnR7a3Z0Rfsp1+dUOziCKtWOB2x2
+	VYn781qgrdkpNVSFyOwLLah5InnuBpPDb2oT24+q2MYY70zc+TMTM1YSSgFbaGlYV9c1I8V0eXj
+	uqfKrDichEDE53h50FN0wsY+VK+TjsYaVVo9pA9uwtG2T1NkjZsdLmdSubTG88dkhM92ugKmKx0
+	3MmVuwCxTVE62hCcOmaHU3TDWfgc/29NOc44zJrZsS4OVgF41bYX6KQ3ev+IZUaQHOrtaJqcunn
+	WQ3PSbro0Mx3WDOZFtaKBiMHcTJuI9NAIDTkrmn2wD2VfJuLXVDAKFnDGlMAXgKYjdXUtv/i1Fc
+	y53pubZxU7vcwMDzQe3ZB6QlLdOltZSk18PKB/jqPvYfoFZKADgokpPlE3+SvFoLjwy19YVtati
+	VqbnMmrfF+aMVo8XNjS10uj3mJuZ4kT4lFLvor595jUkMxBJXMeuG9lrUG7qfECa
+X-Received: by 2002:a05:6000:2283:b0:4d7:a608:379e with SMTP id ffacd0b85a97d-4d7a608390cmr17298249f8f.25.1796729356185;
+        Tue, 08 Dec 2026 03:29:16 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm29276779f8f.28.2026.12.08.03.29.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:29:15 -0800 (PST)
+Date: Tue, 8 Dec 2026 11:29:14 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Luis Chamberlain
+ <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez
+ <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, Aaron
+ Tomlin <atomlin@atomlin.com>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
+ when loading them
+Message-ID: <20261208112914.689f047c@pumpkin>
+In-Reply-To: <axfbqM9a1IV-qRjg@wp.pl>
+References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
+	<20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
+	<axbZLf14HnDcko0K@wp.pl>
+	<20261207181941.3384cac2@pumpkin>
+	<20261207133246.566a3ae9@gandalf.local.home>
+	<axcMzCDtSkvU_6Oo@wp.pl>
+	<20261207151259.6856a23e@gandalf.local.home>
+	<axcevklltJ7smt4e@wp.pl>
+	<20261207233121.3be2a7f0@pumpkin>
+	<axfbqM9a1IV-qRjg@wp.pl>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,76 +116,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179139291278.1120510.13167877618594247003@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Oct 08, 2026 at 01:08:32AM +0800, vineash wrote:
-> The reference on a task's perf_ctx_data that belongs to the system-wide
-> events (cd->global) can be put twice. __detach_global_ctx_data() puts it
-> when the last system-wide event goes away, and perf_event_exit_task()
-> puts it again when the task exits. perf_event_exit_task() runs without
-> global_ctx_data_rwsem and never clears cd->global, so nothing stops both
-> paths from putting the same reference:
-> 
->   CPU0                               CPU1 (task T exiting)
->   __detach_global_ctx_data()
->     cd->global = 0;
->     detach_task_ctx_data(T)
->       refcount_dec_and_test() == true
->                                      perf_event_exit_task(T)
->                                        detach_task_ctx_data(T)
->                                          cd = T->perf_ctx_data;
->                                          // still set: underflow
->                                          refcount_dec_and_test()
->       try_cmpxchg(&T->perf_ctx_data,
->                   &cd, NULL)
-> 
-> This shows up as:
-> 
->   refcount_t: underflow; use-after-free.
->   WARNING: lib/refcount.c:28 at refcount_warn_saturate+0xc9/0x120
->    detach_task_ctx_data+0x1db/0x4a0
->    do_exit+0x6a9/0x2bb0
->    do_group_exit+0xd3/0x2a0
->    get_signal+0x266a/0x26d0
-> 
-> When the exit path puts first, the warning comes from
-> __detach_global_ctx_data(), via perf_release() or via the error path of
-> perf_event_open().
-> 
-> An unprivileged user can open this window with the default
-> perf_event_paranoid=2. For a CPU-wide event that requests a branch call
-> stack, perf_event_alloc() calls attach_perf_ctx_data() before
-> find_get_context() rejects the event with -EACCES, and the error path
-> then runs detach_global_ctx_data().
-> 
-> Treat the global reference as a one-shot token. Claim cd->global with
-> xchg() in both __detach_global_ctx_data() and perf_event_exit_task(), and
-> put the reference only if the claim succeeded. Also take the reference
-> before setting cd->global in attach_global_ctx_data() and
-> perf_event_alloc_task_data(). Otherwise the exit path could put a
-> reference that has not been taken yet.
-> 
-> attach_global_ctx_data() checks PF_EXITING without anything that keeps
-> the task from exiting right after the check. If perf_event_exit_task()
-> then looks at cd->global before the attach side sets it, nobody puts the
-> global reference and the perf_ctx_data leaks once the task is gone. The
-> reuse path in attach_task_ctx_data() has the same problem. Set ->global
-> with xchg() in both places and check PF_EXITING again afterwards; if the
-> task is exiting, claim ->global back and put the reference. The exit
-> path sets PF_EXITING before its xchg(), and both xchg() calls are fully
-> ordered, so at least one side sees the other and exactly one of them
-> puts the reference.
-> 
-> perf_event_exit_task() no longer puts the reference of a non-global
-> perf_ctx_data. That reference belongs to the per-task events, and they
-> put it when they are freed.
-> 
-> Fixes: 506e64e710ff ("perf: attach/detach PMU specific data")
-> Assisted-by: Claude:claude-opus-5-5 syzkaller
-> Signed-off-by: vineash <vineash30640@gmail.com>
+On Tue, 8 Dec 2026 11:27:52 +0100
+Stanislaw Gruszka <stf_xl@wp.pl> wrote:
 
-Does that work?
+> On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
+> > On Mon, 7 Dec 2026 22:01:50 +0100
+> > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> >   
+> > > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:  
+> > > > On Mon, 7 Dec 2026 20:45:16 +0100
+> > > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
+> > > >     
+> > > > > > Now, I forgot what's the issues to doing sorttable and removing weak
+> > > > > > functions to module code at build time. That would remove the need for this
+> > > > > > patch set.      
+> > > > > 
+> > > > > One possible reason is the build-time overhead. It has to be done for
+> > > > > any build module (or some program has to be run to filter modules
+> > > > > without weak symbols).    
+> > > > 
+> > > > That wasn't the reason I had. It needs to do the work at runtime too
+> > > > (sorting the tables). The overhead of this is really small for build time.
+> > > >     
+> > > > > 
+> > > > > What I'm proposing is essentially like:
+> > > > > 
+> > > > > #define __weak		__attribute__((__weak__)) notrace    
+> > > > 
+> > > > Yeah, but this then does make it impossible to not trace weak functions
+> > > > that are not overridden. It may not be a big deal for you, but it removes
+> > > > the tracing scope.    
+> > > 
+> > > Yes, that would make them impossible to trace. But we are talking about
+> > > only ~30 functions. All but four of them either return a default value
+> > > or have an empty body. It might also be possible to make those four
+> > > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
+> > > that.  
+> > 
+> > Aren't those the functions that are overridden my a real function (with the
+> > same name).
+> > The ones that aren't overridden still get called and you might want to
+> > trace them..  
+> 
+> Well, yes, my concern is the cost of keeping those few functions
+> traceable.
+> 
+> > I'm not sure whether you can use a weak symbol inside a loadable module
+> > as a stub for one that may be in the kernel.
+> > I'm pretty sure that works for userspace shared libraries.  
+> 
+> FWICT a weak function defined in a module can only be overridden
+> by a strong definition at module build time. So from the .ko file
+> we already know whether the weak or strong definition is used.
+> 
+> What is causing the problem, and being root issue here, is that
+> the linker leaves the weak function's code and its corresponding
+> entry in symtab.
 
-https://patch.msgid.link/20261208093645.GT2668564%40noisy.programming.kicks-ass.net
+But doesn't the tracing code have to look up the names in the symbol
+table in order to return the names to the user?
+That is a slow(ish) path and the symbol table has the weak symbol flag.
+What you need is a marker in the symbol table that the function is
+traceable - then you can scan the symbol table and return the function
+names that have the marker set.
+
+It wouldn't even matter if the 'call mcount' weren't patched out of the
+weak functions - they shouldn't be called anyway.
+
+The combination of the 8 byte mcount entry plus the 16 byte per-tracepoint
+data is about 1MB on my system.
+Pretty much never used.
+Yes, if I trace all kernel functions I need all the per-tracepount data.
+But that is a very slow path and slows the kernel down significantly.
+(I've only ever done that to find a call graph.)
+Even if traces are added, they will usually be to a small number of
+functions (to my mind anyway).
+
+That is really true for both kernel symbols and modules.
+
+Big modules probably ought to have the compression (etc) done by
+scripts/kallsyms.c done on them.
+Ideally at build time, but I suspect it is doable at load time.
+The patches I posted (did you look at them?) speed up 'lookup by name'
+by a factor of 18 for kernel symbols as well as improving the compression.
+
+David
+
+> 
+> Regards
+> Stanislaw
+> 
+> > David 
+> > 
+> >   
+> > >   
+> > > > There's already work to remove notrace from inline, we    
+> > > 
+> > > FWICT there are tens of thousands of inline functions, so that is
+> > > indeed a big deal. But weak functions in modules, IMHO, are not.
+> > >   
+> > > > don't need to add it to something else if there's a better method.    
+> > > 
+> > > I hope that method will be simple and fast (no code is the simplest
+> > > and fastest code ;-)
+> > > 
+> > > Regards
+> > > Stanislaw
+> > >   
+> > > > > [But have to deal with possibility that __weak can be used on data,
+> > > > > so introduce __weak_func define and use it for module weaks functions]
+> > > > > 
+> > > > > This should eliminate the need for handling of weak functions in 
+> > > > > modules, both at build time and at module load time.    
+> > > > 
+> > > > -- Steve    
+> >   
+
