@@ -1,92 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.240.164.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730594;
-	b=N+5DNnF64ux8J45N1gG+OlHd+fsMRNJGwtWoER2+MyUmZeDi0RSif8Roa8+JkWpi3UIS
-	 5C4L38hc8kb74/koDbH8mcJP5KkDptutJgukvJLA+r4cLuMwPxaCDoO0vV7++2LiK7EJr
-	 dnO2auhG2jQSnHGPh4lwQUuz7nURpkeWKcsIFk1ASQ9kdo63zdvAtY8o8z4MYWYF3BAxF
-	 U21b+aSIK2onTC5UCy0RV+umBc+ysNTH3HsZ3cyGcUSzE1U5L+GEIx0Yy8rMvCqUOSpve
-	 iYfIRKfaFMHFavqHnypjf2USQdrFtCFJfJTL+Kk43AV/GC8c01wcOXVvou3uPeOUcQg==
+	t=1796730605;
+	b=A6BF7VhnFbwKjt36/e+Gnuns31Sa3WeynBFavoTITqcqO1PhU+yRtD/enDtrV0ma8Sak
+	 qeg769QnXQQi8Ylt50rGc+1tiyX2EjfrzbIwmBv54KdonZ3lD7ftVAk/bP0SFcdNTaApj
+	 Kg9BQIxWhFQ6KesCPvR27NzOSsmx8dMvbGQSgxHQEqcGeoP7mU9vZBFPwvXNtywqHJhOo
+	 YyVxElNJerMbaZW28yuXTzkarkKsfmyzY9U/CvPtL77grSh3a84hufcOgX0seVQpCPTIw
+	 qFGY9ASCpH5WdrfjBpblodiRSUg0h9PaSQBDE61HZiL18Ct8Aw4hy8dCs3HJcUKDspA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730594;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=XK/iuzPrq2tVGdYBhbgXjvTs7lSc5WJkKr5GdPajxqg=;
-	b=tNnp8m8FzZFyc8cOolNFTTqXvrKVHMLIKOtTkxVfgFzjM8vdhqDA0ztcSz/3Vz86hAfi
-	 Aj+RRJwqwWBoOFsdsKgta3cNlFhtdngxgcJHU8/yAbvj0d9QHn4TSFCRYxfowL1MOu/IK
-	 H6FirKckTZCJa/E++CuHvjkzJC6q69Ewn63HrBbYO51wXgSZRE/zC2xkP7T0rF+INzhNn
-	 8CiYtAICQ+f8BCuFN6KqK9Gh/y5wFvAsT7Q/8CixGwmOdQJfpMWXfTNqwK+Mo5MZoup3a
-	 345j8muI4Vv+pbtc/vjdM6gVspV0iTRS9ayoIc6bPNeRWgbcabRM9mVZYwaE7WnEjrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730605;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=harQg2jBv0bNl5h+YxYwHwyEbhEAcdIkAW6EGdsJVo0=;
+	b=QqhKoPL0uRLY3ZLZfKOF6lSuF7LSOIeWFR0DyHtsO5njcAcG5U4AM2BuUvTIA0dLa80n
+	 nx9AwJNZz0CKKPa2W9gOzBZ+7lxueWfkfbVJwVTEERIp2sgOcyKacc65Hns3StR8ejbjH
+	 j7wHShBVJDXfRCSdqbdrcUvuTJnM0vPcXAuyqZuCIsgXVLnTCOwiZ9K205bNlbj/5bi6u
+	 Uhp6eqmzqJFZvl/41GovWZQUU0owbaZsLNrjcBKu0+O269Lc4UtiGjRcDXN/aKghQSX66
+	 Pr3ldaOdgEpR/+6gjp+nFDFYIp8qem7XETFcpAmB0IsqBA8jm/TapaStyL3DZ3Trfog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=couthit.com;
-	spf=pass smtp.mailfrom=couthit.com;
-	dkim=pass header.d=couthit.com header.i=@couthit.com header.a=rsa-sha256 header.s=default header.b=mGs4Xmud;
-	arc=none smtp.remote-ip=162.240.164.96
-Received: from server.couthit.com (server.couthit.com [162.240.164.96])
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=tZAHtaQj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qn+po92X;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F318606A32D;
-	Tue,  8 Dec 2026 11:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F318606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=couthit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=couthit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A12606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A12606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=couthit.com header.i=@couthit.com header.a=rsa-sha256 header.s=default header.b=mGs4Xmud
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=couthit.com
-	; s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=XK/iuzPrq2tVGdYBhbgXjvTs7lSc5WJkKr5GdPajxqg=; b=mGs4XmudST21TsRLa/XSnaOpp9
-	evaMz5TtareoGjyhpmfcjhrYuW2V22qNwNp292cVmgt1Ub2Dw5UX27MdzTFbWMkPpc/4MsVnsB9nc
-	ud5bCRdCNtyva5CYPLcWBChZu7qyRptSA7TomE/Z344vHHFLd+SEcfQAjwY25BXEGIQJQYam/uV5I
-	oNkguOVRIy/JZbvvjJz0Sr7Or690kGvoHR13iYBkGfQsnkK/mKlFDlsEnbeofjruWEEN/QoEcDWO7
-	nG6p5bQ2CV6oRNxnDpokzGB4uaZzGE4vMpRzfwLkYzSzodEzg83aaHnnaLsxYu97YlWVtHKumR54M
-	cu4/nNbg==;
-Received: from [115.246.246.98] (port=27245 helo=hiragana.couthit.local)
-	by server.couthit.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <saivarun@couthit.com>)
-	id 1xathf-00000000TAg-1TJ8;
-	Tue, 08 Dec 2026 06:49:52 -0500
-From: Sai Varun Mudepally <saivarun@couthit.com>
-To: danishanwar@ti.com,
-	parvathi@couthit.com,
-	rogerq@kernel.org,
-	pmohan@couthit.com,
-	vadim.fedorenko@linux.dev,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	afd@ti.com,
-	basharath@couthit.com,
-	arnd@arndb.de,
-	haokexin@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	pratheesh@ti.com,
-	vigneshr@ti.com,
-	praneeth@ti.com,
-	srk@ti.com,
-	j-rameshbabu@ti.com,
-	m-malladi@ti.com,
-	rogerq@ti.com,
-	krishna@couthit.com,
-	mohan@couthit.com,
-	saivarun@couthit.com
-Subject: [PATCH net-next v7 3/3] net: ti: icssm-prueth: Support duplicate HW offload feature for HSR and PRP
-Date: Tue,  8 Dec 2026 17:16:20 +0530
-Message-ID: <20261208114839.115963-4-saivarun@couthit.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208114839.115963-1-saivarun@couthit.com>
-References: <20261208114839.115963-1-saivarun@couthit.com>
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=tZAHtaQj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qn+po92X
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 71D70140018D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:50:03 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Tue, 08 Dec 2026 06:50:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1796730603; x=1796817003; bh=harQg2jBv0
+	bNl5h+YxYwHwyEbhEAcdIkAW6EGdsJVo0=; b=tZAHtaQjCqEiRIoszqsOl2b74r
+	d3B9VpRNnsLpMSz2t4mgEnLKOX8nd5P+odf2NG3hs0IQpgm0T9OwL2Ltj3h387p8
+	PdJ1xIsTyGsCYS2e7GeK7wfUriELnxyFTnVQnPhCA9xsypP34yVNsnJrTH4aCAd3
+	AvbmE5fjqLXQO+Az5TjzjycwszukGiHZDygfQyiKOmj4Ta4vZgu0w2GZYkhMnKde
+	I1I6lNgbMovSjAzpH9Hp6eu50b1U8JMwUNL5fc6qV4gPHLkkHPnadvmg6UgAohme
+	StcwH3klI0c/G2mpoS+xnVtvdc2hT44WsEbU7yU+C48EchRmcr60ewAbxxbA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796730603; x=1796817003; bh=harQg2jBv0bNl5h+YxYwHwyEbhEAcdIkAW6
+	EGdsJVo0=; b=qn+po92X/FNQKnnC4vo+vZCekovYU/XptGg1SQVaZYIkERa5Rb5
+	bWcHG8II+r6tVt7p6/WZ3uWFY6bVj/+NpbT9Pfdk6hohH2av8oCc+sgSWkCfPKsr
+	uEi6SJC3rvBZvWSBssqr14lqV5loPVyfuNuDU4qM1/P4UBxN99T7OjaguCrhEJe0
+	hIVCWibfrUmNRB4RvAjHtRON8MEeEFtQQrFU47dyPvtoLNyiLN7ONEYgXzdLhR7C
+	1Z0afIkEYJYeabRsxPnZ37iTJ7BpK+PBrQuNHeimOQLalvGWzfrohK9kh/0JNhgE
+	Sd9DDmCYRzFTm+Td+bkCwo5cS8ROHAY5yig==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796730603; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:JwMV5OC8JLJPf9td4w0po6/MT0oadPPHvNm/jEu4geQjKnz
+	Km76URgJr1SNlhczBICHh7u2c95qZMGWrAVivZAyR3SNcD7+jBNjhOPVBZucYE2h
+	TTh85IOtb4ceza4HP2ArRhKpG3RWwqiujXl90NsqxjHywArzy/be+Ix9MzQZP3cZ
+	X11tFv3QHBgPNjd/1sT7ux1oJaO+fLRLDG+7i1ICy2P/NxdmsYuLL8hugHLydWDL
+	sEcy0xpFvItIhykp8pfW7YMCQ64tQQ4GI0rz5X2JO6ECnviEaDFCB5fwr5F9enb7
+	yvD5yB6vJXTGUhmgCizm6MDwU15kPGMylWpuCwA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SCI7cQcDDNdCv8EPm8r3+IrPzRSUItGZsqYnHpJkEjY=:twFMrn9dknXKCqrMhhIczMCGhpRIF+FCFiBgg4+Dh/w=;
+X-ME-Sender: <xms:6u4XazQm8HPHvBWwJtM1prPfB1MnXNvchbRfzMTo2Br4cV0ZORjmEA>
+    <xme:6u4Xa88M9THOTkVR48SAKJm05Udglm7uUfxAG4TOlXdiVFJ_ZYj_Kkp4dp0GtKdZN
+    wyWE1yaz7CuDp5J5rzXQrWb3Yg_H2-2CAGbpI6Lm8UKdmwxs52iYB0>
+X-ME-Received: <xmr:6u4Xa0YwJ0kQuSKNPorcwNzfpnoKlXStK8ECBS2xsEL-XHoOAafW5JB7S4trwV2k5JHNKCx9WHBGWQHIASR0eRafts7PJF_CTQ>
+X-ME-Proxy-Cause: dmFkZTFPnPjcnm2qNgujrITHMPbNX4sj+OAo6CFK6Cwk5su18Zws7fdVIDAHndPlHY6R5C
+    at/1k1G5MzI8zNfSsR0MHbZhBg06EIJDhLEgMCM7HTUOMLn3e+6d1rtLZKYSuh65H/8hpb
+    /dEISyvq+OPO4tJeyJnV+MxFhLUGlEaS0Co8SxRGS+jH43sQ51E9Fu26gpaoPnIzfbU7Dm
+    QJwnDdeU8DgCKldOqY3fOKEw4iNEWCcwiqWGQNCUrWUu4qqLWS5UTY+3mttO/4EYungLoM
+    +Ck7UiUkzeNndAPNZN4VELNF0V1MRaYDWxeJpjygJ4F3sbXfbYWqDmuLUySCTpksx3m/Uc
+    ot4fx6riz4Xme3KSrCbHAqeNeQEADot8nO9XXkA/FuyuBqSjkzAANVKNueshh2xKSzEuQg
+    Jzc5K5xq//VccL5vBuq0YFL7dx74XxZZ6sQg1wx+lBxt7JNF8i6ujrpoygTvOD4n13C/jA
+    vgf0Kdki5PlYgrEn+M3JzW+FSNnJJIgS0fTpWsbHnKke/1qH+/i3SYSAehvDnXmzQZyifV
+    SRDwJaCBPLMPUybzKR5a1mnA92RP0pnXVQFChO1wzaxRaiyu1QmegciGpfbPOL+baT2q5m
+    nn7gfNvdZTMHxwJr7nypjZSUF9lI4M0L39xE4srbj77kE3dI93UDAYc62sKA
+X-ME-Proxy: <xmx:6u4Xa9r3DvK_goBAwQfJMfmWL6xMFUEZ5OmcZUA9yZ_5HZGX5EZlnQ>
+    <xmx:6u4Xa4SnUwOEmz2r-K0Z7-ags29AP6GWqRuA321o-m2GlMpZ23B8lg>
+    <xmx:6u4Xaxq-s2_e-GWxKabQPzJH8_lTQwhjNJD6e0fGnIBvZWVKi0NozA>
+    <xmx:6u4Xay1oFqg3jyGJ1ASny6NpIriElcgkRdoAAdBCQK92ktworlLqsg>
+    <xmx:6-4Xa3Pllh7VJB7B8Rk4IoEU1Sgts_KlhK75V0Ey9uFMYHr_aU1Bslt_>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 06:50:01 -0500 (EST)
+Date: Tue, 8 Dec 2026 12:49:59 +0100
+From: Janne Grunau <j@jannau.net>
+To: Ian Rogers <irogers@google.com>
+Cc: =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Linus Walleij <linusw@kernel.org>, Sven Peter <sven@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Neal Gompa <neal@gompa.dev>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/3] pinctrl: apple: Set pinctrl_desc.owner = THIS_MODULE
+Message-ID: <20261208114959.GB998229@robin.jannau.net>
+References: <20261206172052.3906812-1-irogers@google.com>
+ <20261206172052.3906812-2-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,1105 +126,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - server.couthit.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - couthit.com
-X-Get-Message-Sender-Via: server.couthit.com: authenticated_id: saivarun@couthit.com
-X-Authenticated-Sender: server.couthit.com: saivarun@couthit.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261206172052.3906812-2-irogers@google.com>
 
-From: Roger Quadros <rogerq@ti.com>
+On Sun, Dec 06, 2026 at 09:20:50AM -0800, Ian Rogers wrote:
+> pinctrl_init_controller() copies pctldesc->owner into pctldev->owner,
+> and pin_request() / pin_free() in drivers/pinctrl/pinmux.c call
+> try_module_get(pctldev->owner) / module_put(pctldev->owner) to keep the
+> pin controller module pinned while consumers hold pinmux reservations.
+> 
+> Because apple_gpio_pinctrl_probe() omits initializing
+> pctl->pinctrl_desc.owner, pctldev->owner remains NULL and
+> try_module_get(NULL) silently succeeds without taking a module
+> reference. When built as a module (CONFIG_PINCTRL_APPLE_GPIO=m), the
+> driver can be unloaded while consumers are actively using its pins.
+> 
+> Set pctl->pinctrl_desc.owner = THIS_MODULE.
+> 
+> Fixes: a0f160ffcb83 ("pinctrl: add pinctrl/GPIO driver for Apple SoCs")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+> Context:
+>   Following the Linux Plumbers Conference discussion [1], the __must_init
+>   attribute (wrapping Clang's require_explicit_initialization) has been
+>   queued in driver-core-next for v7.5-rc1 (commit b8a53320a885 ("Compiler
+>   Attributes: Add __must_init macro"), alongside its initial user on
+>   struct kobj_type::release). This bug was found while auditing struct
+>   pinctrl_desc::owner initializers across the tree in preparation for
+>   follow-up __must_init annotations after v7.5-rc1 lands.
+> 
+>   [1] https://lpc.events/event/20/contributions/2392/
+> 
+>  drivers/pinctrl/pinctrl-apple-gpio.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/pinctrl/pinctrl-apple-gpio.c b/drivers/pinctrl/pinctrl-apple-gpio.c
+> index f903d29e8344..a2663d8b05bd 100644
+> --- a/drivers/pinctrl/pinctrl-apple-gpio.c
+> +++ b/drivers/pinctrl/pinctrl-apple-gpio.c
+> @@ -496,6 +496,7 @@ static int apple_gpio_pinctrl_probe(struct platform_device *pdev)
+>  	}
+>  
+>  	pctl->pinctrl_desc.name = dev_name(pctl->dev);
+> +	pctl->pinctrl_desc.owner = THIS_MODULE;
+>  	pctl->pinctrl_desc.pins = pins;
+>  	pctl->pinctrl_desc.npins = npins;
+>  	pctl->pinctrl_desc.pctlops = &apple_gpio_pinctrl_ops;
 
-In HSR and PRP modes each outgoing frame must be sent on both PRU slave
-ports.
+Reviewed-by: Janne Grunau <j@jannau.net>
 
-Previously the driver wrote the frame into each port's transmit queue
-separately after updating the tags, which meant two copies into OCMC
-RAM for every frame.
+thanks,
 
-Frame duplicate offloading is implemented with a common shared queue
-between the two ports. The driver writes the frame once into OCMC RAM,
-each port reads from the shared queue and replicates the transmission to
-both PRU ports, synchronising between PRU ports are maintained within
-firmware with appropriate handling.
-
-For PRP the driver checks the 6-byte RCT trailer to identify
-redundancy-tagged frames: the frame must end with the ETH_P_PRP suffix
-and the 12-bit LSDU size in the RCT must match the frame length
-excluding the MAC addresses (and VLAN tag, if present). This avoids
-treating an untagged frame whose payload happens to end in 0x88FB as
-PRP-tagged. Frames without a valid RCT are sent on the originating
-port only.
-
-NETIF_F_HW_HSR_DUP is now advertised and is coupled with
-NETIF_F_HW_HSR_TAG_RM and NETIF_F_HW_HSR_FWD in ndo_fix_features(),
-since the firmware implements them together. To enable HSR/PRP
-offload, all three features are set on both slave ports, e.g.:
-
-$ ethtool -K eth2 hsr-dup-offload on
-$ ethtool -K eth3 hsr-dup-offload on
-
-With duplicate offload enabled the HSR core sends each frame only on
-the first slave port and the firmware transmits it on both.
-
-On the receive side, icssm_parse_packet_info() reads the new HostRecv bit
-from the firmware instead of the unused BD Port field. This bit tells which
-HSR copy should be passed to the network stack.
-
-icssm_emac_rx_packet() ignores the other duplicate without creating an skb,
-since receiving duplicate HSR packets is expected and not an error. The
-OCMC-to-skb copy is also split into MAC header, VLAN, and payload parts.
-This makes it possible to remove the HSR tag from the middle of the packet.
-
-This patch depends on updated HSR and PRP PRU firmware that implements
-the shared TX queue, the LAN/RED TX BD bits, the HostRecv RX BD bit and
-the unshifted HSR RX frame layout. The firmware file names are unchanged.
-With older HSR/PRP firmware images, HSR and PRP offload modes are not
-functional.
-
-Signed-off-by: Roger Quadros <rogerq@ti.com>
-Signed-off-by: Andrew F. Davis <afd@ti.com>
-Signed-off-by: Parvathi Pudi <parvathi@couthit.com>
-Signed-off-by: Sai Varun Mudepally <saivarun@couthit.com>
----
- drivers/net/ethernet/ti/icssm/icssm_prueth.c  | 257 +++++++++++---
- drivers/net/ethernet/ti/icssm/icssm_prueth.h  |  13 +-
- .../ethernet/ti/icssm/icssm_prueth_common.c   |  11 +-
- .../ethernet/ti/icssm/icssm_prueth_switch.c   | 325 +++++++++++++++++-
- .../ethernet/ti/icssm/icssm_prueth_switch.h   |   1 +
- drivers/net/ethernet/ti/icssm/icssm_switch.h  |  34 +-
- 6 files changed, 566 insertions(+), 75 deletions(-)
-
-diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth.c b/drivers/net/ethernet/ti/icssm/icssm_prueth.c
-index e2a57bbd1fdd..328d670237f3 100644
---- a/drivers/net/ethernet/ti/icssm/icssm_prueth.c
-+++ b/drivers/net/ethernet/ti/icssm/icssm_prueth.c
-@@ -36,12 +36,14 @@
- #include "../icssg/icss_iep.h"
- 
- #define OCMC_RAM_SIZE		(SZ_64K)
-+#define PRUETH_ETHER_TYPE_OFFSET	12
- 
- #define TX_START_DELAY		0x40
- #define TX_CLK_DELAY_100M	0x6
- #define HR_TIMER_TX_DELAY_US	100
- 
- #define NETIF_PRUETH_LRE_OFFLOAD_FEATURES       (NETIF_F_HW_HSR_FWD | \
-+						 NETIF_F_HW_HSR_DUP | \
- 						 NETIF_F_HW_HSR_TAG_RM)
- 
- /* ICSSM (v2.1) - supports 64-bit IEP counter.
-@@ -79,6 +81,32 @@ static void icssm_prueth_set_fw_offsets(struct prueth *prueth)
- 	}
- }
- 
-+/* Queue Descriptors initialization for HSR PRP */
-+const struct prueth_queue_desc hsr_prp_txopt_queue_descs[][NUM_QUEUES] = {
-+	[PRUETH_PORT_QUEUE_HOST] = {
-+		{ .rd_ptr = P0_Q1_BD_OFFSET, .wr_ptr = P0_Q1_BD_OFFSET, },
-+		{ .rd_ptr = P0_Q2_BD_OFFSET, .wr_ptr = P0_Q2_BD_OFFSET, },
-+		{ .rd_ptr = P0_Q3_BD_OFFSET, .wr_ptr = P0_Q3_BD_OFFSET, },
-+		{ .rd_ptr = P0_Q4_BD_OFFSET, .wr_ptr = P0_Q4_BD_OFFSET, },
-+	},
-+	[PRUETH_PORT_QUEUE_MII0] = {
-+		{ .rd_ptr = P0_Q3_BD_OFFSET, .wr_ptr = P0_Q3_BD_OFFSET, },
-+		{ .rd_ptr = P0_Q4_BD_OFFSET, .wr_ptr = P0_Q4_BD_OFFSET, },
-+		{ .rd_ptr = P1_Q3_TXOPT_BD_OFFSET,
-+			.wr_ptr = P1_Q3_TXOPT_BD_OFFSET, },
-+		{ .rd_ptr = P2_Q1_TXOPT_BD_OFFSET,
-+			.wr_ptr = P2_Q1_TXOPT_BD_OFFSET, },
-+	},
-+	[PRUETH_PORT_QUEUE_MII1] = {
-+		{ .rd_ptr = P0_Q1_BD_OFFSET, .wr_ptr = P0_Q1_BD_OFFSET, },
-+		{ .rd_ptr = P0_Q2_BD_OFFSET, .wr_ptr = P0_Q2_BD_OFFSET, },
-+		{ .rd_ptr = P1_Q3_TXOPT_BD_OFFSET,
-+			.wr_ptr = P1_Q3_TXOPT_BD_OFFSET, },
-+		{ .rd_ptr = P2_Q1_TXOPT_BD_OFFSET,
-+			.wr_ptr = P2_Q1_TXOPT_BD_OFFSET, },
-+	}
-+};
-+
- static void icssm_prueth_write_reg(struct prueth *prueth,
- 				   enum prueth_mem region,
- 				   unsigned int reg, u32 val)
-@@ -554,32 +582,37 @@ static int icssm_prueth_tx_enqueue(struct prueth_emac *emac,
- 				   struct sk_buff *skb,
- 				   enum prueth_queue_id queue_id)
- {
-+	struct prueth_queue_desc __iomem *queue_desc_other_port = NULL;
- 	struct prueth_queue_desc __iomem *queue_desc;
- 	const struct prueth_queue_info *txqueue;
--	struct net_device *ndev = emac->ndev;
- 	struct prueth *prueth = emac->prueth;
- 	unsigned int buffer_desc_count;
- 	int free_blocks, update_block;
-+	struct vlan_ethhdr *vlan_hdr;
- 	bool buffer_wrapped = false;
- 	int write_block, read_block;
-+	int free_blocks_other_port;
-+	int read_block_other_port;
- 	void *src_addr, *dst_addr;
-+	u16 bd_rd_ptr_other_port;
-+	int expected_lsdu_size;
-+	struct ethhdr *ethhdr;
-+	bool is_vlan = false;
- 	int pkt_block_size;
- 	void __iomem *sram;
- 	void __iomem *dram;
- 	int txport, pktlen;
- 	u16 update_wr_ptr;
- 	u32 wr_buf_desc;
-+	u16 prp_ethtype;
- 	void *ocmc_ram;
-+	u16 prp_lsdu;
-+	__be16 proto;
- 
- 	if (!PRUETH_IS_EMAC(prueth))
- 		dram = prueth->mem[PRUETH_MEM_DRAM1].va;
- 	else
- 		dram = emac->prueth->mem[emac->dram].va;
--	if (eth_skb_pad(skb)) {
--		if (netif_msg_tx_err(emac) && net_ratelimit())
--			netdev_err(ndev, "packet pad failed\n");
--		return -ENOMEM;
--	}
- 
- 	/* which port to tx: MII0 or MII1 */
- 	txport = emac->tx_port_queue;
-@@ -587,7 +620,10 @@ static int icssm_prueth_tx_enqueue(struct prueth_emac *emac,
- 	pktlen = skb->len;
- 	/* Get the tx queue */
- 	queue_desc = emac->tx_queue_descs + queue_id;
--	if (!PRUETH_IS_EMAC(prueth))
-+	/* Tx queue context */
-+	if (prueth_is_lre(prueth))
-+		txqueue = &lre_queue_infos[txport][queue_id];
-+	else if (PRUETH_IS_SWITCH(prueth))
- 		txqueue = &sw_queue_infos[txport][queue_id];
- 	else
- 		txqueue = &queue_infos[txport][queue_id];
-@@ -610,6 +646,34 @@ static int icssm_prueth_tx_enqueue(struct prueth_emac *emac,
- 		free_blocks = buffer_desc_count;
- 	}
- 
-+	/* Fetch queue state for the second LRE port */
-+	if (prueth_is_lre(prueth)) {
-+		/* Both PRUs keep running while either port is up. The firmware
-+		 * of a port that is down or has no link does a dummy update of
-+		 * its rd_ptr (advances it without transmitting), so the peer
-+		 * cannot stall the shared queue.
-+		 */
-+		queue_desc_other_port = emac->tx_queue_descs_other_port +
-+					queue_id;
-+		bd_rd_ptr_other_port = readw(&queue_desc_other_port->rd_ptr);
-+
-+		read_block_other_port = (bd_rd_ptr_other_port -
-+					 txqueue->buffer_desc_offset) / BD_SIZE;
-+
-+		if (write_block > read_block_other_port) {
-+			free_blocks_other_port = buffer_desc_count -
-+						 write_block;
-+			free_blocks_other_port += read_block_other_port;
-+		} else if (write_block < read_block_other_port) {
-+			free_blocks_other_port = read_block_other_port -
-+						 write_block;
-+		} else {
-+			free_blocks_other_port = buffer_desc_count;
-+		}
-+
-+		if (free_blocks_other_port < free_blocks)
-+			free_blocks = free_blocks_other_port;
-+	}
- 	pkt_block_size = DIV_ROUND_UP(pktlen, ICSS_BLOCK_SIZE);
- 	if (pkt_block_size > free_blocks) /* out of queue space */
- 		return -ENOBUFS;
-@@ -659,6 +723,48 @@ static int icssm_prueth_tx_enqueue(struct prueth_emac *emac,
- 	if (PRUETH_IS_HSR(prueth))
- 		wr_buf_desc |= BIT(PRUETH_BD_HSR_FRAME_SHIFT);
- 
-+	if (prueth_is_lre(prueth)) {
-+		ethhdr = (struct ethhdr *)skb->data;
-+		proto = ethhdr->h_proto;
-+
-+		if (proto == htons(ETH_P_8021Q)) {
-+			vlan_hdr = (struct vlan_ethhdr *)ethhdr;
-+			proto = vlan_hdr->h_vlan_encapsulated_proto;
-+			is_vlan = true;
-+		}
-+
-+		/* Check if the SKB has HSR tag */
-+		if (PRUETH_IS_HSR(prueth) && proto == htons(ETH_P_HSR)) {
-+			/* Enable flags to duplicate transmission in firmware */
-+			wr_buf_desc |= PRUETH_BD_LAN_INFO_MASK;
-+			wr_buf_desc |= PRUETH_BD_RED_PKT_MASK;
-+		} else if (PRUETH_IS_PRP(prueth)) {
-+			/* Check if the SKB has PRP tag */
-+			prp_ethtype = get_unaligned_be16(skb_tail_pointer(skb) -
-+							 ETH_TLEN);
-+			prp_lsdu = get_unaligned_be16(skb_tail_pointer(skb) -
-+						      2 * ETH_TLEN);
-+
-+			/* Mask off 4-bit LAN ID to get 12-bit LSDU size */
-+			prp_lsdu = (prp_lsdu & 0x0FFF);
-+
-+			expected_lsdu_size = skb->len - ETH_HLEN;
-+			if (is_vlan)
-+				expected_lsdu_size -= VLAN_HLEN;
-+
-+			if (prp_ethtype == ETH_P_PRP &&
-+			    prp_lsdu == expected_lsdu_size) {
-+				wr_buf_desc |= PRUETH_BD_LAN_INFO_MASK;
-+				wr_buf_desc |= PRUETH_BD_RED_PKT_MASK;
-+			} else {
-+				wr_buf_desc |= (txport <<
-+						PRUETH_BD_LAN_A_SHIFT);
-+			}
-+		} else {
-+			wr_buf_desc |= (txport << PRUETH_BD_LAN_A_SHIFT);
-+		}
-+	}
-+
- 	sram = prueth->mem[PRUETH_MEM_SHARED_RAM].va;
- 	if (!PRUETH_IS_EMAC(prueth))
- 		writel(wr_buf_desc, sram + readw(&queue_desc->wr_ptr));
-@@ -671,6 +777,10 @@ static int icssm_prueth_tx_enqueue(struct prueth_emac *emac,
- 	update_wr_ptr = txqueue->buffer_desc_offset + (update_block * BD_SIZE);
- 	writew(update_wr_ptr, &queue_desc->wr_ptr);
- 
-+	/* update the write pointer in queue descriptor of other port */
-+	if (prueth_is_lre(prueth))
-+		writew(update_wr_ptr, &queue_desc_other_port->wr_ptr);
-+
- 	return 0;
- }
- 
-@@ -683,8 +793,10 @@ void icssm_parse_packet_info(struct prueth *prueth, u32 buffer_descriptor,
- 	else
- 		pkt_info->start_offset = false;
- 
--	pkt_info->port = (buffer_descriptor & PRUETH_BD_PORT_MASK) >>
--			 PRUETH_BD_PORT_SHIFT;
-+	/* Flag from BD to indicate packet is valid for HOST or not. */
-+	pkt_info->host_recv_flag = !!(buffer_descriptor &
-+				      PRUETH_BD_HOST_RECV_MASK);
-+
- 	pkt_info->length = (buffer_descriptor & PRUETH_BD_LENGTH_MASK) >>
- 			   PRUETH_BD_LENGTH_SHIFT;
- 	pkt_info->broadcast = !!(buffer_descriptor & PRUETH_BD_BROADCAST_MASK);
-@@ -714,17 +826,19 @@ int icssm_emac_rx_packet(struct prueth_emac *emac, u16 *bd_rd_ptr,
- 	struct net_device *ndev = emac->ndev;
- 	unsigned int buffer_desc_count;
- 	int read_block, update_block;
-+	struct vlan_ethhdr *vlan_hdr;
- 	unsigned int actual_pkt_len;
- 	bool buffer_wrapped = false;
-+	int adjust_for_hsr_tag = 0;
- 	void *src_addr, *dst_addr;
--	u16 start_offset = 0;
-+	bool has_hsr_tag = false;
-+	bool has_vlan = false;
-+	struct ethhdr *ethhdr;
- 	struct sk_buff *skb;
- 	int pkt_block_size;
- 	void *ocmc_ram;
-+	__be16 proto;
- 
--	if (PRUETH_IS_HSR(emac->prueth))
--		start_offset = (pkt_info->start_offset ?
--				ICSSM_LRE_TAG_SIZE : 0);
- 	/* the PRU firmware deals mostly in pointers already
- 	 * offset into ram, we would like to deal in indexes
- 	 * within the queue we are working with for code
-@@ -733,6 +847,8 @@ int icssm_emac_rx_packet(struct prueth_emac *emac, u16 *bd_rd_ptr,
- 	buffer_desc_count = icssm_get_buff_desc_count(rxqueue);
- 	read_block = (*bd_rd_ptr - rxqueue->buffer_desc_offset) / BD_SIZE;
- 	pkt_block_size = DIV_ROUND_UP(pkt_info->length, ICSS_BLOCK_SIZE);
-+	/* OCMC RAM is not cached and read order is not important */
-+	ocmc_ram = (__force void *)emac->prueth->mem[PRUETH_MEM_OCMC].va;
- 
- 	/* calculate end BD address post read */
- 	update_block = read_block + pkt_block_size;
-@@ -744,11 +860,38 @@ int icssm_emac_rx_packet(struct prueth_emac *emac, u16 *bd_rd_ptr,
- 			buffer_wrapped = true;
- 	}
- 
-+	/* Get the start address of the first buffer from
-+	 * the read buffer description
-+	 */
-+	src_addr = ocmc_ram + rxqueue->buffer_offset +
-+		   (read_block * ICSS_BLOCK_SIZE);
-+
- 	/* calculate new pointer in ram */
- 	*bd_rd_ptr = rxqueue->buffer_desc_offset + (update_block * BD_SIZE);
- 
--	/* Exclude the HSR tag bytes already stripped by firmware, if any. */
--	actual_pkt_len = pkt_info->length - start_offset;
-+	if (PRUETH_IS_HSR(emac->prueth)) {
-+		if (!pkt_info->host_recv_flag)
-+			return 0;
-+
-+		ethhdr = (struct ethhdr *)src_addr;
-+		proto = ethhdr->h_proto;
-+
-+		if (proto == htons(ETH_P_8021Q)) {
-+			has_vlan = true;
-+			vlan_hdr = (struct vlan_ethhdr *)ethhdr;
-+			proto = vlan_hdr->h_vlan_encapsulated_proto;
-+		}
-+
-+		if (proto == htons(ETH_P_HSR)) {
-+			if (pkt_info->start_offset && !pkt_info->timestamp)
-+				has_hsr_tag = true;
-+		}
-+	}
-+
-+	actual_pkt_len = pkt_info->length;
-+
-+	if (has_hsr_tag)
-+		actual_pkt_len -= ICSSM_LRE_TAG_SIZE;
- 
- 	/* Allocate a socket buffer for this packet */
- 	skb = netdev_alloc_skb_ip_align(ndev, actual_pkt_len);
-@@ -760,15 +903,23 @@ int icssm_emac_rx_packet(struct prueth_emac *emac, u16 *bd_rd_ptr,
- 
- 	dst_addr = skb->data;
- 
--	/* OCMC RAM is not cached and read order is not important */
--	ocmc_ram = (__force void *)emac->prueth->mem[PRUETH_MEM_OCMC].va;
-+	/* Copy destination and source MAC address */
-+	memcpy(dst_addr, src_addr, PRUETH_ETHER_TYPE_OFFSET);
-+	src_addr += PRUETH_ETHER_TYPE_OFFSET;
-+	dst_addr += PRUETH_ETHER_TYPE_OFFSET;
- 
--	/* Get the start address of the first buffer from
--	 * the read buffer description
--	 */
--	src_addr = ocmc_ram + rxqueue->buffer_offset +
--		   (read_block * ICSS_BLOCK_SIZE);
--	src_addr += start_offset;
-+	adjust_for_hsr_tag += PRUETH_ETHER_TYPE_OFFSET;
-+
-+	if (has_vlan) {
-+		memcpy(dst_addr, src_addr, VLAN_HLEN);
-+		src_addr += VLAN_HLEN;
-+		dst_addr += VLAN_HLEN;
-+		adjust_for_hsr_tag += VLAN_HLEN;
-+	}
-+
-+	/* HSR tag removal handling */
-+	if (has_hsr_tag)
-+		src_addr += ICSSM_LRE_TAG_SIZE;
- 
- 	/* Copy the data from PRU buffers(OCMC) to socket buffer(DRAM) */
- 	if (buffer_wrapped) { /* wrapped around buffer */
-@@ -782,22 +933,23 @@ int icssm_emac_rx_packet(struct prueth_emac *emac, u16 *bd_rd_ptr,
- 		if (pkt_info->length < bytes)
- 			bytes = pkt_info->length;
- 
--		/* If applicable, account for the HSR tag removed */
--		bytes -= start_offset;
-+		if (has_hsr_tag)
-+			bytes -= ICSSM_LRE_TAG_SIZE;
- 
- 		/* copy non-wrapped part */
--		memcpy(dst_addr, src_addr, bytes);
-+		memcpy(dst_addr, src_addr, bytes - adjust_for_hsr_tag);
- 
- 		/* copy wrapped part */
--		dst_addr += bytes;
-+		dst_addr += (bytes - adjust_for_hsr_tag);
- 		remaining = actual_pkt_len - bytes;
- 
- 		src_addr = ocmc_ram + rxqueue->buffer_offset;
- 		memcpy(dst_addr, src_addr, remaining);
- 		src_addr += remaining;
- 	} else {
--		memcpy(dst_addr, src_addr, actual_pkt_len);
--		src_addr += actual_pkt_len;
-+		memcpy(dst_addr, src_addr, actual_pkt_len -
-+		       adjust_for_hsr_tag);
-+		src_addr += actual_pkt_len - adjust_for_hsr_tag;
- 	}
- 
- 	if (PRUETH_IS_SWITCH(emac->prueth)) {
-@@ -1327,17 +1479,30 @@ static enum netdev_tx icssm_emac_ndo_start_xmit(struct sk_buff *skb,
- 						struct net_device *ndev)
- {
- 	struct prueth_emac *emac = netdev_priv(ndev);
-+	/* Spinlock for Tx Queues */
-+	spinlock_t *lock_queue;
- 	int ret;
- 	u16 qid;
- 
- 	qid = icssm_prueth_get_tx_queue_id(emac->prueth, skb);
-+	/* Select the TX queue spin lock for this queue ID */
-+	if (prueth_is_lre(emac->prueth))
-+		lock_queue = &emac->prueth->lre_host_queue_lock[qid - 2];
-+	else
-+		lock_queue = &emac->host_queue_lock[qid - 2];
-+
-+	if (eth_skb_pad(skb)) {
-+		if (netif_msg_tx_err(emac) && net_ratelimit())
-+			netdev_err(ndev, "packet pad failed\n");
-+		atomic64_inc(&emac->stats.tx_dropped);
-+		return NETDEV_TX_OK;
-+	}
-+
-+	spin_lock(lock_queue);
- 	ret = icssm_prueth_tx_enqueue(emac, skb, qid);
--	if (ret) {
--		if (ret != -ENOBUFS && netif_msg_tx_err(emac) &&
--		    net_ratelimit())
--			netdev_err(ndev, "packet queue failed: %d\n", ret);
-+	spin_unlock(lock_queue);
-+	if (ret)
- 		goto fail_tx;
--	}
- 
- 	atomic64_inc(&emac->stats.tx_packets);
- 	atomic64_add(skb->len, &emac->stats.tx_bytes);
-@@ -1352,10 +1517,6 @@ static enum netdev_tx icssm_emac_ndo_start_xmit(struct sk_buff *skb,
- 			      us_to_ktime(HR_TIMER_TX_DELAY_US),
- 			      HRTIMER_MODE_REL_PINNED);
- 		ret = NETDEV_TX_BUSY;
--	} else {
--		/* error */
--		atomic64_inc(&emac->stats.tx_dropped);
--		ret = NET_XMIT_DROP;
- 	}
- 
- 	return ret;
-@@ -1580,13 +1741,14 @@ static void icssm_emac_ndo_set_rx_mode(struct net_device *ndev)
- static netdev_features_t icssm_emac_ndo_fix_features(struct net_device *ndev,
- 						     netdev_features_t features)
- {
--	/* hsr tag removal offload and hsr fwd offload are tightly coupled in
--	 * firmware implementation. Both these features need to be enabled /
--	 * disabled together.
-+	/* hsr tag removal offload, hsr fwd offload and hsr dup offload are
-+	 * tightly coupled in firmware implementation. These features
-+	 * must always be enabled/disabled together.
- 	 */
- 	if (!(ndev->features & NETIF_PRUETH_LRE_OFFLOAD_FEATURES)) {
- 		if ((features & NETIF_F_HW_HSR_FWD) ||
--		    (features & NETIF_F_HW_HSR_TAG_RM)) {
-+		    (features & NETIF_F_HW_HSR_TAG_RM) ||
-+		    (features & NETIF_F_HW_HSR_DUP)) {
- 			features |= NETIF_PRUETH_LRE_OFFLOAD_FEATURES;
- 			ndev->wanted_features |=
- 				NETIF_PRUETH_LRE_OFFLOAD_FEATURES;
-@@ -1594,9 +1756,11 @@ static netdev_features_t icssm_emac_ndo_fix_features(struct net_device *ndev,
- 	}
- 
- 	if ((ndev->features & NETIF_F_HW_HSR_FWD) ||
--	    (ndev->features & NETIF_F_HW_HSR_TAG_RM)) {
-+	    (ndev->features & NETIF_F_HW_HSR_TAG_RM) ||
-+	    (ndev->features & NETIF_F_HW_HSR_DUP)) {
- 		if (!(features & NETIF_F_HW_HSR_FWD) ||
--		    !(features & NETIF_F_HW_HSR_TAG_RM)) {
-+		    !(features & NETIF_F_HW_HSR_TAG_RM) ||
-+		    !(features & NETIF_F_HW_HSR_DUP)) {
- 			features &= ~NETIF_PRUETH_LRE_OFFLOAD_FEATURES;
- 			ndev->wanted_features &=
- 				~NETIF_PRUETH_LRE_OFFLOAD_FEATURES;
-@@ -1815,6 +1979,9 @@ static int icssm_prueth_netdev_init(struct prueth *prueth,
- 	spin_lock_init(&emac->lock);
- 	spin_lock_init(&emac->addr_lock);
- 
-+	spin_lock_init(&emac->host_queue_lock[0]);
-+	spin_lock_init(&emac->host_queue_lock[1]);
-+
- 	/* get mac address from DT and set private and netdev addr */
- 	ret = of_get_ethdev_address(eth_node, ndev);
- 	if (!is_valid_ether_addr(ndev->dev_addr)) {
-@@ -2450,6 +2617,8 @@ static int icssm_prueth_probe(struct platform_device *pdev)
- 
- 	prueth->support_lre = has_lre;
- 	spin_lock_init(&prueth->addr_lock);
-+	spin_lock_init(&prueth->lre_host_queue_lock[0]);
-+	spin_lock_init(&prueth->lre_host_queue_lock[1]);
- 	/* setup netdev interfaces */
- 	if (eth0_node) {
- 		ret = icssm_prueth_netdev_init(prueth, eth0_node);
-diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth.h b/drivers/net/ethernet/ti/icssm/icssm_prueth.h
-index 649feb82302e..eb1f4597d1e4 100644
---- a/drivers/net/ethernet/ti/icssm/icssm_prueth.h
-+++ b/drivers/net/ethernet/ti/icssm/icssm_prueth.h
-@@ -94,7 +94,7 @@ struct prueth_queue_info {
-  * struct prueth_packet_info - Info about a packet in buffer
-  * @start_offset: true if frame carries an HSR/PRP start offset
-  * @shadow: this packet is stored in the collision queue
-- * @port: port packet is on
-+ * @host_recv_flag: this frame should be received by host
-  * @length: length of packet
-  * @broadcast: this packet is a broadcast packet
-  * @error: this packet has an error
-@@ -105,7 +105,7 @@ struct prueth_queue_info {
- struct prueth_packet_info {
- 	bool start_offset;
- 	bool shadow;
--	unsigned int port;
-+	bool host_recv_flag;
- 	unsigned int length;
- 	bool broadcast;
- 	bool error;
-@@ -240,6 +240,8 @@ struct prueth_emac {
- 	struct phy_device *phydev;
- 	struct prueth_queue_desc __iomem *rx_queue_descs;
- 	struct prueth_queue_desc __iomem *tx_queue_descs;
-+	/* LRE duplicates each TX frame to both ports */
-+	struct prueth_queue_desc __iomem *tx_queue_descs_other_port;
- 
- 	int link;
- 	int speed;
-@@ -263,6 +265,7 @@ struct prueth_emac {
- 	spinlock_t lock;
- 	spinlock_t addr_lock;   /* serialize access to VLAN/MC filter table */
- 
-+	spinlock_t host_queue_lock[NUM_QUEUES / 2];
- 	struct hrtimer tx_hrtimer;
- 	struct prueth_emac_stats stats;
- 	int offload_fwd_mark;
-@@ -314,9 +317,15 @@ struct prueth {
- 	u8 emac_configured;
- 	u8 hsr_members;
- 	u8 br_members;
-+
-+	/* Per-queue TX lock - LRE uses only two priority queues
-+	 * one for high priority and the other for low priority.
-+	 */
-+	spinlock_t lre_host_queue_lock[NUM_QUEUES / 2];
- };
- 
- extern const struct prueth_queue_desc queue_descs[][NUM_QUEUES];
-+extern const struct prueth_queue_desc hsr_prp_txopt_queue_descs[][NUM_QUEUES];
- 
- void icssm_parse_packet_info(struct prueth *prueth, u32 buffer_descriptor,
- 			     struct prueth_packet_info *pkt_info);
-diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c b/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
-index aa870a23892f..0fb43bf6887b 100644
---- a/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
-+++ b/drivers/net/ethernet/ti/icssm/icssm_prueth_common.c
-@@ -168,16 +168,17 @@ static int icssm_prueth_common_emac_rx_packets(struct prueth_emac *emac,
- 			used++;
- 		}
- 
--		/* Zero the BD after consuming it, a misaligned rd_ptr
--		 * would otherwise mistake stale data for a valid incoming
--		 * frame.
-+		/* Leave the BD intact after reading. Firmware reuses it to
-+		 * forward the frame to the second HSR port.
- 		 */
- 		if (port == 0) {
--			writel(0, shared_ram + bd_rd_ptr);
-+			if (!PRUETH_IS_HSR(prueth))
-+				writel(0, shared_ram + bd_rd_ptr);
- 			writew(update_rd_ptr, &queue_desc->rd_ptr);
- 			bd_rd_ptr = update_rd_ptr;
- 		} else {
--			writel(0, shared_ram + bd_rd_ptr_o);
-+			if (!PRUETH_IS_HSR(prueth))
-+				writel(0, shared_ram + bd_rd_ptr_o);
- 			writew(update_rd_ptr, &queue_desc_o->rd_ptr);
- 			bd_rd_ptr_o = update_rd_ptr;
- 		}
-diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c b/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
-index 9d67fc7c23ac..7bc65b2901cb 100644
---- a/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
-+++ b/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.c
-@@ -199,6 +199,189 @@ static const struct prueth_queue_info rx_queue_infos[][NUM_QUEUES] = {
- 	},
- };
- 
-+/* Tx Queue context for HSR and PRP */
-+const struct prueth_queue_info lre_queue_infos[][NUM_QUEUES] = {
-+	[PRUETH_PORT_QUEUE_HOST] = {
-+		[PRUETH_QUEUE1] = {
-+			P0_Q1_BUFFER_OFFSET,
-+			P0_QUEUE_DESC_OFFSET,
-+			P0_Q1_BD_OFFSET,
-+			P0_Q1_BD_OFFSET + ((HOST_QUEUE_1_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE2] = {
-+			P0_Q2_BUFFER_OFFSET,
-+			P0_QUEUE_DESC_OFFSET + 8,
-+			P0_Q2_BD_OFFSET,
-+			P0_Q2_BD_OFFSET + ((HOST_QUEUE_2_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE3] = {
-+			P0_Q3_BUFFER_OFFSET,
-+			P0_QUEUE_DESC_OFFSET + 16,
-+			P0_Q3_BD_OFFSET,
-+			P0_Q3_BD_OFFSET + ((HOST_QUEUE_3_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE4] = {
-+			P0_Q4_BUFFER_OFFSET,
-+			P0_QUEUE_DESC_OFFSET + 24,
-+			P0_Q4_BD_OFFSET,
-+			P0_Q4_BD_OFFSET + ((HOST_QUEUE_4_SIZE - 1) * BD_SIZE),
-+		},
-+	},
-+	[PRUETH_PORT_QUEUE_MII0] = {
-+		[PRUETH_QUEUE1] = {
-+			P0_Q3_BUFFER_OFFSET,
-+			P0_Q3_BUFFER_OFFSET +
-+				((HOST_QUEUE_3_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P0_Q3_BD_OFFSET,
-+			P0_Q3_BD_OFFSET + ((HOST_QUEUE_1_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE2] = {
-+			P0_Q4_BUFFER_OFFSET,
-+			P0_Q4_BUFFER_OFFSET +
-+				((HOST_QUEUE_4_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P0_Q4_BD_OFFSET,
-+			P0_Q4_BD_OFFSET + ((HOST_QUEUE_2_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE3] = {
-+			P1_Q3_TXOPT_BUFFER_OFFSET,
-+			P1_Q3_TXOPT_BUFFER_OFFSET +
-+				((QUEUE_3_TXOPT_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P1_Q3_TXOPT_BD_OFFSET,
-+			P1_Q3_TXOPT_BD_OFFSET +
-+				((QUEUE_3_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE4] = {
-+			P2_Q1_TXOPT_BUFFER_OFFSET,
-+			P2_Q1_TXOPT_BUFFER_OFFSET +
-+				((QUEUE_4_TXOPT_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P2_Q1_TXOPT_BD_OFFSET,
-+			P2_Q1_TXOPT_BD_OFFSET +
-+				((QUEUE_4_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+	},
-+	[PRUETH_PORT_QUEUE_MII1] = {
-+		[PRUETH_QUEUE1] = {
-+			P0_Q1_BUFFER_OFFSET,
-+			P0_Q1_BUFFER_OFFSET +
-+				((HOST_QUEUE_1_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P0_Q1_BD_OFFSET,
-+			P0_Q1_BD_OFFSET +
-+				((HOST_QUEUE_1_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE2] = {
-+			P0_Q2_BUFFER_OFFSET,
-+			P0_Q2_BUFFER_OFFSET +
-+				((HOST_QUEUE_2_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P0_Q2_BD_OFFSET,
-+			P0_Q2_BD_OFFSET +
-+				((HOST_QUEUE_2_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE3] = {
-+			P1_Q3_TXOPT_BUFFER_OFFSET,
-+			P1_Q3_TXOPT_BUFFER_OFFSET +
-+				((QUEUE_3_TXOPT_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P1_Q3_TXOPT_BD_OFFSET,
-+			P1_Q3_TXOPT_BD_OFFSET +
-+				((QUEUE_3_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE4] = {
-+			P2_Q1_TXOPT_BUFFER_OFFSET,
-+			P2_Q1_TXOPT_BUFFER_OFFSET +
-+				((QUEUE_4_TXOPT_SIZE - 1) * ICSS_BLOCK_SIZE),
-+			P2_Q1_TXOPT_BD_OFFSET,
-+			P2_Q1_TXOPT_BD_OFFSET +
-+				((QUEUE_4_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+
-+	},
-+};
-+
-+/* Rx Queue Context for HSR and PRP */
-+static const struct prueth_queue_info lre_rx_queue_infos[][NUM_QUEUES] = {
-+	[PRUETH_PORT_QUEUE_HOST] = {
-+		[PRUETH_QUEUE1] = {
-+			P0_Q1_BUFFER_OFFSET,
-+			HOST_QUEUE_DESC_OFFSET,
-+			P0_Q1_BD_OFFSET,
-+			P0_Q1_BD_OFFSET + ((HOST_QUEUE_1_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE2] = {
-+			P0_Q2_BUFFER_OFFSET,
-+			HOST_QUEUE_DESC_OFFSET + 8,
-+			P0_Q2_BD_OFFSET,
-+			P0_Q2_BD_OFFSET + ((HOST_QUEUE_2_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE3] = {
-+			P0_Q3_BUFFER_OFFSET,
-+			HOST_QUEUE_DESC_OFFSET + 16,
-+			P0_Q3_BD_OFFSET,
-+			P0_Q3_BD_OFFSET + ((HOST_QUEUE_3_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE4] = {
-+			P0_Q4_BUFFER_OFFSET,
-+			HOST_QUEUE_DESC_OFFSET + 24,
-+			P0_Q4_BD_OFFSET,
-+			P0_Q4_BD_OFFSET + ((HOST_QUEUE_4_SIZE - 1) * BD_SIZE),
-+		},
-+	},
-+	[PRUETH_PORT_QUEUE_MII0] = {
-+		[PRUETH_QUEUE1] = {
-+			P0_Q3_BUFFER_OFFSET,
-+			P1_QUEUE_DESC_OFFSET,
-+			P0_Q3_BD_OFFSET,
-+			P0_Q3_BD_OFFSET + ((HOST_QUEUE_3_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE2] = {
-+			P0_Q4_BUFFER_OFFSET,
-+			P1_QUEUE_DESC_OFFSET + 8,
-+			P0_Q4_BD_OFFSET,
-+			P0_Q4_BD_OFFSET + ((HOST_QUEUE_4_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE3] = {
-+			P1_Q3_TXOPT_BUFFER_OFFSET,
-+			P1_QUEUE_DESC_OFFSET + 16,
-+			P1_Q3_TXOPT_BD_OFFSET,
-+			P1_Q3_TXOPT_BD_OFFSET +
-+				((QUEUE_3_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE4] = {
-+			P2_Q1_TXOPT_BUFFER_OFFSET,
-+			P1_QUEUE_DESC_OFFSET + 24,
-+			P2_Q1_TXOPT_BD_OFFSET,
-+			P2_Q1_TXOPT_BD_OFFSET +
-+				((QUEUE_4_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+	},
-+	[PRUETH_PORT_QUEUE_MII1] = {
-+		[PRUETH_QUEUE1] = {
-+			P0_Q1_BUFFER_OFFSET,
-+			P2_QUEUE_DESC_OFFSET,
-+			P0_Q1_BD_OFFSET,
-+			P0_Q1_BD_OFFSET + ((HOST_QUEUE_1_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE2] = {
-+			P0_Q2_BUFFER_OFFSET,
-+			P2_QUEUE_DESC_OFFSET + 8,
-+			P0_Q2_BD_OFFSET,
-+			P0_Q2_BD_OFFSET + ((HOST_QUEUE_2_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE3] = {
-+			P1_Q3_TXOPT_BUFFER_OFFSET,
-+			P2_QUEUE_DESC_OFFSET + 16,
-+			P1_Q3_TXOPT_BD_OFFSET,
-+			P1_Q3_TXOPT_BD_OFFSET +
-+				((QUEUE_3_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+		[PRUETH_QUEUE4] = {
-+			P2_Q1_TXOPT_BUFFER_OFFSET,
-+			P2_QUEUE_DESC_OFFSET + 24,
-+			P2_Q1_TXOPT_BD_OFFSET,
-+			P2_Q1_TXOPT_BD_OFFSET +
-+				((QUEUE_4_TXOPT_SIZE - 1) * BD_SIZE),
-+		},
-+	},
-+};
-+
- void icssm_prueth_sw_free_fdb_table(struct prueth *prueth)
- {
- 	if (prueth->emac_configured)
-@@ -856,8 +1039,12 @@ void icssm_prueth_sw_hostconfig(struct prueth *prueth)
- 
- 	/* queue information table */
- 	dram = dram1_base + P0_Q1_RX_CONTEXT_OFFSET;
--	memcpy_toio(dram, sw_queue_infos[PRUETH_PORT_QUEUE_HOST],
--		    sizeof(sw_queue_infos[PRUETH_PORT_QUEUE_HOST]));
-+	if (prueth_is_lre(prueth))
-+		memcpy_toio(dram, lre_queue_infos[PRUETH_PORT_QUEUE_HOST],
-+			    sizeof(lre_queue_infos[PRUETH_PORT_QUEUE_HOST]));
-+	else
-+		memcpy_toio(dram, sw_queue_infos[PRUETH_PORT_QUEUE_HOST],
-+			    sizeof(sw_queue_infos[PRUETH_PORT_QUEUE_HOST]));
- 
- 	/* buffer descriptor offset table*/
- 	dram = dram1_base + QUEUE_DESCRIPTOR_OFFSET_ADDR;
-@@ -882,8 +1069,15 @@ void icssm_prueth_sw_hostconfig(struct prueth *prueth)
- 
- 	/* queue table */
- 	dram = dram1_base + P0_QUEUE_DESC_OFFSET;
--	memcpy_toio(dram, queue_descs[PRUETH_PORT_QUEUE_HOST],
--		    sizeof(queue_descs[PRUETH_PORT_QUEUE_HOST]));
-+	if (prueth_is_lre(prueth))
-+		memcpy_toio(dram,
-+			    hsr_prp_txopt_queue_descs[PRUETH_PORT_QUEUE_HOST],
-+			    sizeof(hsr_prp_txopt_queue_descs
-+				    [PRUETH_PORT_QUEUE_HOST]));
-+	else
-+		memcpy_toio(dram, queue_descs[PRUETH_PORT_QUEUE_HOST],
-+			    sizeof(queue_descs[PRUETH_PORT_QUEUE_HOST]));
-+
- }
- 
- void icssm_prueth_sw_config_packet_timestamping(struct prueth *prueth)
-@@ -898,7 +1092,7 @@ static int icssm_prueth_sw_port_config(struct prueth *prueth,
- 				       enum prueth_port port_id)
- {
- 	unsigned int tx_context_ofs_addr, rx_context_ofs, queue_desc_ofs;
--	void __iomem *dram, *dram_base, *dram_mac;
-+	void __iomem *dram, *dram_base;
- 	struct prueth_emac *emac;
- 	void __iomem *dram1_base;
- 
-@@ -909,26 +1103,17 @@ static int icssm_prueth_sw_port_config(struct prueth *prueth,
- 		tx_context_ofs_addr     = TX_CONTEXT_P1_Q1_OFFSET_ADDR;
- 		rx_context_ofs          = P1_Q1_RX_CONTEXT_OFFSET;
- 		queue_desc_ofs          = P1_QUEUE_DESC_OFFSET;
--
--		/* for switch PORT MII0 mac addr is in DRAM0. */
--		dram_mac = prueth->mem[PRUETH_MEM_DRAM0].va;
- 		break;
- 	case PRUETH_PORT_MII1:
- 		tx_context_ofs_addr     = TX_CONTEXT_P2_Q1_OFFSET_ADDR;
- 		rx_context_ofs          = P2_Q1_RX_CONTEXT_OFFSET;
- 		queue_desc_ofs          = P2_QUEUE_DESC_OFFSET;
--
--		/* for switch PORT MII1 mac addr is in DRAM1. */
--		dram_mac = prueth->mem[PRUETH_MEM_DRAM1].va;
- 		break;
- 	default:
- 		netdev_err(emac->ndev, "invalid port\n");
- 		return -EINVAL;
- 	}
- 
--	/* setup mac address */
--	memcpy_toio(dram_mac + PORT_MAC_ADDR, emac->mac_addr, 6);
--
- 	/* Remaining switch port configs are in DRAM1 */
- 	dram_base = prueth->mem[PRUETH_MEM_DRAM1].va;
- 
-@@ -983,21 +1168,129 @@ static int icssm_prueth_sw_port_config(struct prueth *prueth,
- 	return 0;
- }
- 
-+/* Configure TX/RX queue contexts and buffer descriptor tables for LRE port */
-+static void icssm_prueth_lre_port_config(struct prueth *prueth,
-+					 enum prueth_port port_id)
-+{
-+	unsigned int tx_context_ofs_addr, rx_context_ofs, queue_desc_ofs;
-+	void __iomem *dram, *dram_base;
-+	struct prueth_emac *emac;
-+
-+	if (port_id == PRUETH_PORT_MII0) {
-+		tx_context_ofs_addr     = TX_CONTEXT_P1_Q1_OFFSET_ADDR;
-+		rx_context_ofs          = P1_Q1_RX_CONTEXT_OFFSET;
-+		queue_desc_ofs          = P1_QUEUE_DESC_OFFSET;
-+	} else if (port_id ==  PRUETH_PORT_MII1) {
-+		tx_context_ofs_addr     = TX_CONTEXT_P2_Q1_OFFSET_ADDR;
-+		rx_context_ofs          = P2_Q1_RX_CONTEXT_OFFSET;
-+		queue_desc_ofs          = P2_QUEUE_DESC_OFFSET;
-+	} else {
-+		dev_err(prueth->dev, "invalid port %d\n", port_id);
-+		return;
-+	}
-+
-+	emac = prueth->emac[port_id - 1];
-+	/* Remaining switch port configs are in DRAM1 */
-+	dram_base = prueth->mem[PRUETH_MEM_DRAM1].va;
-+
-+	/* queue information table */
-+	memcpy_toio(dram_base + tx_context_ofs_addr,
-+		    lre_queue_infos[port_id],
-+		    sizeof(lre_queue_infos[port_id]));
-+
-+	memcpy_toio(dram_base + rx_context_ofs,
-+		    lre_rx_queue_infos[port_id],
-+		    sizeof(lre_rx_queue_infos[port_id]));
-+
-+	/* buffer descriptor offset table*/
-+	dram = dram_base + QUEUE_DESCRIPTOR_OFFSET_ADDR +
-+		(port_id * NUM_QUEUES * sizeof(u16));
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE1].buffer_desc_offset,
-+	       dram);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE2].buffer_desc_offset,
-+	       dram + 2);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE3].buffer_desc_offset,
-+	       dram + 4);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE4].buffer_desc_offset,
-+	       dram + 6);
-+
-+	/* buffer offset table */
-+	dram = dram_base + QUEUE_OFFSET_ADDR +
-+		port_id * NUM_QUEUES * sizeof(u16);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE1].buffer_offset, dram);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE2].buffer_offset,
-+	       dram + 2);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE3].buffer_offset,
-+	       dram + 4);
-+	writew(lre_queue_infos[port_id][PRUETH_QUEUE4].buffer_offset,
-+	       dram + 6);
-+
-+	/* queue size lookup table */
-+	dram = dram_base + QUEUE_SIZE_ADDR +
-+		port_id * NUM_QUEUES * sizeof(u16);
-+	writew(HOST_QUEUE_1_SIZE, dram);
-+	writew(HOST_QUEUE_2_SIZE, dram + 2);
-+	writew(QUEUE_3_TXOPT_SIZE, dram + 4);
-+	writew(QUEUE_4_TXOPT_SIZE, dram + 6);
-+
-+	/* queue table */
-+	memcpy_toio(dram_base + queue_desc_ofs,
-+		    &hsr_prp_txopt_queue_descs[port_id][0],
-+		    4 * sizeof(hsr_prp_txopt_queue_descs[port_id][0]));
-+
-+	/* In HSR/PRP mode both slave ports share the host receive queue
-+	 * descriptor region (P0_QUEUE_DESC_OFFSET). The firmware arbitrates
-+	 * ownership; the driver always reads from the same host-side descriptor
-+	 * base regardless of which physical port the frame arrived on.
-+	 */
-+	emac->rx_queue_descs = dram_base + P0_QUEUE_DESC_OFFSET;
-+	emac->tx_queue_descs = dram_base +
-+		lre_rx_queue_infos[port_id][PRUETH_QUEUE1].queue_desc_offset;
-+
-+	if (port_id == PRUETH_PORT_MII0) {
-+		emac->tx_queue_descs_other_port = dram_base +
-+			lre_rx_queue_infos
-+			[port_id + 1][PRUETH_QUEUE1].queue_desc_offset;
-+	} else if (port_id == PRUETH_PORT_MII1) {
-+		emac->tx_queue_descs_other_port = dram_base +
-+			lre_rx_queue_infos
-+			[port_id - 1][PRUETH_QUEUE1].queue_desc_offset;
-+	}
-+}
-+
- int icssm_prueth_sw_emac_config(struct prueth_emac *emac)
- {
- 	struct prueth *prueth = emac->prueth;
- 	u32 sharedramaddr, ocmcaddr;
--	int ret;
-+	void __iomem *dram_mac;
-+	int ret = 0;
- 
- 	/* PRU needs local shared RAM address for C28 */
- 	sharedramaddr = ICSS_LOCAL_SHARED_RAM;
- 	/* PRU needs real global OCMC address for C30*/
- 	ocmcaddr = (u32)prueth->mem[PRUETH_MEM_OCMC].pa;
- 
-+	if (emac->port_id == PRUETH_PORT_MII0) {
-+		dram_mac = prueth->mem[PRUETH_MEM_DRAM0].va;
-+	} else if (emac->port_id == PRUETH_PORT_MII1) {
-+		dram_mac = prueth->mem[PRUETH_MEM_DRAM1].va;
-+	} else {
-+		netdev_err(emac->ndev, "invalid port\n");
-+		return -EINVAL;
-+	}
-+
-+	/* setup mac address */
-+	memcpy_toio(dram_mac + PORT_MAC_ADDR, emac->mac_addr, ETH_ALEN);
-+
- 	if (prueth->emac_configured & BIT(emac->port_id))
- 		return 0;
- 
--	ret = icssm_prueth_sw_port_config(prueth, emac->port_id);
-+	if (prueth_is_lre(prueth) && !prueth->emac_configured) {
-+		icssm_prueth_lre_port_config(prueth, PRUETH_PORT_MII0);
-+		icssm_prueth_lre_port_config(prueth, PRUETH_PORT_MII1);
-+	} else if (PRUETH_IS_SWITCH(prueth)) {
-+		ret = icssm_prueth_sw_port_config(prueth, emac->port_id);
-+	}
- 	if (ret)
- 		return ret;
- 
-diff --git a/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.h b/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.h
-index fe7197f9a6da..a009827b01d7 100644
---- a/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.h
-+++ b/drivers/net/ethernet/ti/icssm/icssm_prueth_switch.h
-@@ -17,6 +17,7 @@ u8 icssm_prueth_sw_get_stp_state(struct prueth *prueth,
- 				 enum prueth_port port);
- 
- extern const struct prueth_queue_info sw_queue_infos[][4];
-+extern const struct prueth_queue_info lre_queue_infos[][4];
- 
- void icssm_prueth_sw_fdb_tbl_init(struct prueth *prueth);
- int icssm_prueth_sw_init_fdb_table(struct prueth *prueth);
-diff --git a/drivers/net/ethernet/ti/icssm/icssm_switch.h b/drivers/net/ethernet/ti/icssm/icssm_switch.h
-index b4d6b8660539..ec5925c812c3 100644
---- a/drivers/net/ethernet/ti/icssm/icssm_switch.h
-+++ b/drivers/net/ethernet/ti/icssm/icssm_switch.h
-@@ -24,6 +24,9 @@
- #define QUEUE_3_SIZE		97	/* Protocol specific */
- #define QUEUE_4_SIZE		97	/* NRT (IP,ARP, ICMP) */
- 
-+#define QUEUE_3_TXOPT_SIZE	194	/* Protocol specific - High Priority */
-+#define QUEUE_4_TXOPT_SIZE	194	/* NRT(IP,ARP, ICMP) - Low Priority*/
-+
- /* Host queue size (number of BDs). Each BD points to data buffer of 32 bytes.
-  * HOST PORT QUEUES can buffer up to 4 full sized frames per queue
-  */
-@@ -51,18 +54,19 @@
-  *				address found in FDB). For switch only.
-  * 8..12	Block_length	number of valid bytes in this specific block.
-  *				Will be <=32 bytes on last block of packet
-+ * 8		RED_INFO	Set if the frame carries an HSR or PRP
-+ *				redundancy tag
-+ * 10		HostRecv	Set if the frame is destined for the host port.
-+ *				For HSR only.
-  * 13		More		"More" bit indicating that there are more blocks
-  * 14		Shadow		indicates that "index" is pointing into shadow
-  *				buffer
-  * 15		TimeStamp	indicates that this packet has time stamp in
-  *				separate buffer - only needed if PTP runs on
-  *				host
-- * 16..17	Port		different meaning for ingress and egress,
-- *				Ingress: Port = 0 indicates phy port 1 and
-- *				Port = 1 indicates phy port 2.
-- *				Egress: 0 sends on phy port 1 and 1 sends on
-- *				phy port 2. Port = 2 goes over MAC table
-- *				look-up
-+ * 16..17	LAN		Destination LAN for transmission:
-+ *				bit 16 = LAN A, bit 17 = LAN B, set both to
-+ *				duplicate to both LANs. For HSR and PRP only.
-  * 18..28	Length		11 bit of total packet length which is put into
-  *				first BD only so that host access only one BD
-  * 29		VlanTag		indicates that packet has Length/Type field of
-@@ -86,14 +90,21 @@
- #define PRUETH_BD_SW_FLOOD_MASK		BIT(7)
- #define PRUETH_BD_SW_FLOOD_SHIFT	7
- 
-+#define PRUETH_BD_RED_PKT_MASK		BIT(8)
-+#define PRUETH_BD_RED_PKT		8
-+
-+#define PRUETH_BD_HOST_RECV_MASK	BIT(10)
-+#define PRUETH_BD_HOST_RECV_SHIFT	10
-+
- #define	PRUETH_BD_SHADOW_MASK		BIT(14)
- #define	PRUETH_BD_SHADOW_SHIFT		14
- 
- #define PRUETH_BD_TIMESTAMP_MASK	BIT(15)
- #define PRUETH_BD_TIMESTAMP_SHIFT	15
- 
--#define PRUETH_BD_PORT_MASK		GENMASK(17, 16)
--#define PRUETH_BD_PORT_SHIFT		16
-+#define PRUETH_BD_LAN_INFO_MASK		GENMASK(17, 16)
-+#define PRUETH_BD_LAN_A_SHIFT		16
-+#define PRUETH_BD_LAN_B_SHIFT		17
- 
- #define PRUETH_BD_LENGTH_MASK		GENMASK(28, 18)
- #define PRUETH_BD_LENGTH_SHIFT		18
-@@ -298,6 +309,9 @@
- #define P0_Q4_BD_OFFSET		(P0_Q3_BD_OFFSET + HOST_QUEUE_3_SIZE * BD_SIZE)
- #define P0_Q3_BD_OFFSET		(P0_Q2_BD_OFFSET + HOST_QUEUE_2_SIZE * BD_SIZE)
- #define P0_Q2_BD_OFFSET		(P0_Q1_BD_OFFSET + HOST_QUEUE_1_SIZE * BD_SIZE)
-+#define P1_Q3_TXOPT_BD_OFFSET	(P0_Q4_BD_OFFSET + HOST_QUEUE_4_SIZE * BD_SIZE)
-+#define P2_Q1_TXOPT_BD_OFFSET	(P1_Q3_TXOPT_BD_OFFSET +	\
-+				 QUEUE_3_TXOPT_SIZE * BD_SIZE)
- #define P0_Q1_BD_OFFSET		P0_BUFFER_DESC_OFFSET
- #define P0_BUFFER_DESC_OFFSET	SRAM_START_OFFSET
- 
-@@ -334,6 +348,10 @@
- 				 ICSS_BLOCK_SIZE)
- #define P0_Q2_BUFFER_OFFSET	(P0_Q1_BUFFER_OFFSET + HOST_QUEUE_1_SIZE * \
- 				 ICSS_BLOCK_SIZE)
-+#define P1_Q3_TXOPT_BUFFER_OFFSET	(P0_Q4_BUFFER_OFFSET +	\
-+					 HOST_QUEUE_4_SIZE * ICSS_BLOCK_SIZE)
-+#define P2_Q1_TXOPT_BUFFER_OFFSET	(P1_Q3_TXOPT_BUFFER_OFFSET +	\
-+					 QUEUE_3_TXOPT_SIZE * ICSS_BLOCK_SIZE)
- #define P0_COL_BUFFER_OFFSET	0xEE00
- #define P0_Q1_BUFFER_OFFSET	0x0000
- 
--- 
-2.43.0
-
+Janne
