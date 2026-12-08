@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770797;
-	b=3e6uSTQ0anO0S9fJihAZIu1CE370beE6PvBsRxhpsBA8RJrXN6tmF8OBYGoOxUhg6yGQ
-	 8ZHAbbDqvihu2nDmtahwUwjH8Oy35Tn9JpsglYArkJovYDJ90vIGtKJ/VYNoJRBXFz/p0
-	 iqLvA1YHsjk2sOnrY4La1ZKCqC2bP8JuhvvTZKmQjiKJnq/EN/Z1pkj+xzlpJiNrHiFNb
-	 +8fv66mJ1MP3N6YHyg0X7S2BSk1n1pIUIobEcsmLEJO9FNqJu7Ur4JuKt/vdjQQD52++m
-	 O7NqTr9C8+faei4DjPEl+qkD4d/CnilYZ4tfGl+Js4oCLqOfehaaN0W5L2dzz5x4YYQ==
+	t=1796770817;
+	b=rQQp2Jrk74dEfeC4WqxtyiWwrCJL/HtBWB5STI9hhBqdGmotpoV716dvf9HD2DY7VB7a
+	 C87jSPTp3VYGT2WbkyJPW1wZ/p6XktJQTTCtt2uehWLX0WGW+rJnqfvJl9A/0S3CQLPZb
+	 t96KjUj/FeVbQ7kR5s2J/fMRiwSbof+lIVlWroXkTeuTmUi/pQGVHqyJdw8JhylynWKS1
+	 jdNVkkePm84Ntet84mJJp+5eRt1d9hhu3av00tkuLsCUka5INXwEynL7ftkaWkfG26ofM
+	 qGkjiyu8aJ5qBM5aqzjrHOtT9LgpLJWg2EYXIjWZEeILwYepoa1BxoeroffT9yJcnlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770817;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lK01NA0AJAziicfck4mTSwUby9MH0T4g/R3rvgva3yU=;
-	b=kElTUY1oBgOJOWdIJUpEgts6AuT5eTwYbevBRqSleNGi/1v/OiEAAM1GX1MkgPPPF0JP
-	 urbFRd7WDw1zi8jKN4VMnMcqOiE8Zu4/FZ8LkdVtoA4NmT/uY4GQs9BpEs+zgWOkcMHe0
-	 EGYkdtFXWQBAHXzMsLIJLs6N+GpaDq8vTzOq2NlJpSClulOxrOMPNAJAKJ6ZGI/sW69gP
-	 5FkrKJ0KFAanL4u2XSJ419lPDaoCtSD+ihr3ERXrosWoQRLu+cBgb0zn49j/MrzikmOcK
-	 y6UKH5Pz/8B94UIxdv24JRDLaSMYVLzIyCzBYc3xbiLCdRAvSpkrlksj49WYJwBwwDg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YTsO4V9252Z48/PumrfoL6l+b5eW3nhncHKfpstRHuA=;
+	b=0vceiqj27XFHURHR7AJaS0okV9B5DyKBNVGgCkqgTot6AS36kZzys2opM77MpbJq+yoK
+	 Z4Z5RsZ1tEcnasn2eDUu2DmpXXgMxPep7xGpzpK49TMtSVAEoHCP2Ou0Fwf9xmFBclx9M
+	 8dK8CK95Ib64ozZZnx+/jszSugVtMnDQdd8kRpPB9aHXEBQX2hG3gl7ck76EwOkLCOb7j
+	 WLSahjoU9MGE0gb2RDr1T+L/cMEIyFXRO7Xev0OoLzLG6i7HPUOfdT3cwtV5O1egbnsqm
+	 X3r1EwmrlYXmJJoc7fv7NsupdUmEDeKAXYedvjlpYMrbvzCws+WBeXbSSuaj7K/06JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Qw5fYs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0SVIR30;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58F3606A31D;
-	Tue,  8 Dec 2026 22:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0AD27606A32D;
+	Tue,  8 Dec 2026 23:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Qw5fYs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714FE1F0092B;
-	Tue,  8 Dec 2026 22:59:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0SVIR30
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EB7B11F00A07;
+	Tue,  8 Dec 2026 23:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796770797;
-	bh=lK01NA0AJAziicfck4mTSwUby9MH0T4g/R3rvgva3yU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=N6Qw5fYsdlOw0rM1edZStTEj8sLAWoKoqQ+qIvOxGxyMDWOXvSE5d6nxdB24mt94j
-	 TaoGkVPvy09/v265oTLHLAXzXzzkvzu2A2qspxwuwJ6fyQIgG27OMivv1O2Pk6jBCv
-	 j2caJwxWdqdfMHRfWQdI1OnX9e1ilEGWfFc/uBW/LdM0UiCqsVuJpgMRxGNkA67Dac
-	 14bWktHq9T8jKB1nwPbnz3xAUx5mENoWA6I9zsaaLN//XfgyqGQUd9O4G9XZ+u5YNH
-	 UWkSFAuiFkA0Xvc+sEeHe5HA4EwTeEdW+n/739z1Ecs5E8bLsHldFEcU3ADazggx1T
-	 DcUh7CXavV5ng==
-Date: Tue, 8 Dec 2026 16:59:56 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Matthew Wood <thepacketgeek@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kbusch@kernel.org,
-	Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] PCI/sysfs: Wait for config access lock in sysfs
- attributes
-Message-ID: <20261208225956.GA1607586@bhelgaas>
+	s=k20260515; t=1796770816;
+	bh=YTsO4V9252Z48/PumrfoL6l+b5eW3nhncHKfpstRHuA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g0SVIR30eDnPAbkDvwQuSjWm6vJf3+DVCadPknzboc/do+ztsbGOG4FZGVjEaQMjF
+	 DuRNiHPG7Rz887u4xOrh85zcxgIWQKONYu/g9JYZZkSkDO5EosQk02Nd5Uh4IDOTvc
+	 jgEQcZmbUA01eQkT05aAzEuOKNyv//kjABJVtbzS0n/i4RKhGcNeX/WD/wbRQQOejW
+	 ne1fWCXY7sWhHHTdj9pwyZS4e+ninfU4I5jZ2e+z3BfhRKT/nuWI8rz5K3Y4NUJeDh
+	 zWmz2T3qQc+qErBwdXDmBJ3ZzZyJSbdYe+ArXBPdhKjcYhKGmIwmjcloEdJSf1wUsP
+	 Cz9VK7ZNkaHEw==
+Date: Wed, 9 Dec 2026 01:00:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: manual merge of the tpmdd-keys tree with the
+ vfs-brauner tree
+Message-ID: <axiL_AruMXTsPcjz@kernel.org>
+References: <axgOhllFmMLhPlyz@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,59 +61,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261029192032.1325629-1-thepacketgeek@gmail.com>
+In-Reply-To: <axgOhllFmMLhPlyz@sirena.org.uk>
 
-On Thu, Oct 29, 2026 at 12:20:24PM -0700, Matthew Wood wrote:
-> Many PCI sysfs attributes that read from config space are using kernel
-> accessors that don't wait for pci_cfg_access_lock() holders before reading:
+On Tue, Dec 08, 2026 at 02:04:54PM +0000, Mark Brown wrote:
+> Hi all,
 > 
-> - serial_number
-> - max_link_width
-> - current_link_*
-> - *_bus_number
+> Today's linux-next merge of the tpmdd-keys tree got a conflict in:
 > 
-> If userspace attempts to read from these attributes while config space is not
-> available (e.g. during a reset) there's no telling what values will be
-> returned: All ones, zeros, or garbage.
+>   Documentation/core-api/index.rst
 > 
-> Looking at attribute addition history it seems like this was an oversight
-> instead of a specific decision so this series tries to resolve the attributes
-> above to match the sysfs attributes that do use user accessors: config & vpd.
+> between commits:
 > 
-> Patch 1 is a prerequisite for the rest of the series. The kernel
-> accessors these attributes use today skip devices marked disconnected
-> but the user accessors don't, so switching over alone would make the
-> attributes start sending config reads to disconnected devices. Patch 1
-> adds the same pci_dev_is_disconnected() check to the user read
-> accessors.
+>   d6d5b8979e5d3 ("netfs: Remove folio_queue")
+>   ca90a27f2d942 ("iov_iter: Add an API document for the bvecq structure")
 > 
-> Note: That check also affects their existing callers. On a disconnected
-> device, VPD reads and writes, VFIO config reads, and VFIO writes to
-> PCI_COMMAND now fail with -ENODEV, rather than returning ~0 data or,
-> for VPD writes, timing out with a "firmware bug" warning.
-> pciconfig_read() fails with -EIO, and the sysfs "config" file and
-> /proc/bus/pci still return ~0 data.
+> from the vfs-brauner tree and commit:
 > 
-> Changes were successfully tested by continuously reading sysfs attributes
-> while a reset was issued.
+>   f2ca43e063d16 ("lib: Remove assoc_array")
 > 
-> Changes in v2:
->   - Patch 5: check DSN read errors in serial_number_show() and return
->     -EIO instead of an all-ones serial number
->   - Collected Reviewed-by from Keith Busch on patches 2-4
+> from the tpmdd-keys tree.
 > 
-> v1: https://lore.kernel.org/linux-pci/20261025000836.58294-1-thepacketgeek@gmail.com/
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 > 
-> Matthew Wood (5):
->   PCI: Add disconnected device checks to user config reads
->   PCI/sysfs: Use user config accessors for bus number attributes
->   PCI: Add pcie_capability_user_read_{word,dword}()
->   PCI/sysfs: Use user config accessors for link attributes
->   PCI/sysfs: Use user config accessors for serial_number
-> 
->  drivers/pci/access.c    | 57 +++++++++++++++++++++++++++++++++++++++--
->  drivers/pci/pci-sysfs.c | 37 ++++++++++++++++++--------
->  drivers/pci/pci.h       |  2 ++
->  3 files changed, 83 insertions(+), 13 deletions(-)
+> diff --cc Documentation/core-api/index.rst
+> index bfc2f1afc2851,d56c60663b0c4..0000000000000
+> --- a/Documentation/core-api/index.rst
+> +++ b/Documentation/core-api/index.rst
+> @@@ -38,8 -38,7 +38,7 @@@ Library functionality that is used thro
+>      kobject
+>      kref
+>      cleanup
+> -    assoc_array
+>  -   folio_queue
+>  +   bvecq
+>      xarray
+>      maple_tree
+>      idr
 
-Applied to pci/sysfs for v7.5, thank you!
+
+Lemme check this, will be right back...
+
+Br, Jarkko
