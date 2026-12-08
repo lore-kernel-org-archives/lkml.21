@@ -1,108 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796697594;
-	b=A2DxOMuQ6F/q9yO0A7vbFxGbTFF9sZpjudxz8TqBGP8hbvDgX2mUSrl9KpAAndkDfSk+
-	 RHw2o6bVccNwYU17ps7Ryna0wKBRhHbvlE4NFAQwIynux0zS+R6Q6vXxC7LJn0U/IDUOZ
-	 GvzU8Tqa+yy5yexiHG6nbFqNulqJZj2jSsl5ARSUWLb/amgFFBNzyw7KuHoXJIzaDXJi7
-	 m+LCmEr3rbkmRQP8MDvQwnJfEB/Db1/RDf06/xhSGuIsuaT1kAycrecCAB8UFJjuWoMFV
-	 pyIT0+n37eD6VQrnoXwg7uLMD/ixW75zmlaY1WlCDNizUpW/7g/ks81geGCuIMauuXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697594;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9LeWbEyt6KMWYrJ5B0HJD1x02KJu0MfNILQlyWDRPoc=;
-	b=zPmvK9e8STC1HyqiXWJHcA413Cw8WM6QmRS5NCkcdmz3yWj8Irb9igVwPp8+VD47ZU2m
-	 BNV/C/k1pZBf4t0SA0oVEF9DTjAquEjslAvMTIHZmouF2Fpyf26z6lMt5Oc2NS57Ewj0C
-	 XrXPPRA/ipPHGL/2fyMB/GsFFE9M3ZQZGXdLR++kfn6iGmCIq6SDK3BuEAGYpG2FIm+Pt
-	 W1iZ6emsqpBxM1Rv7AD14GeANAtxaY0zEb0gcq7q0oAFry2+OQkFFOwf+xTFVGt0Po1Pl
-	 U69/nnNDswXeNpEjti8qoca6VpoH01WHVH6IsxqYoHNy5cjISMrNvf53GHnusyZf7zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VjXuVjYn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011020.outbound.protection.outlook.com [40.93.194.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796697627;
+	b=FfMZDYXwRmvfk5HOmvN9HHIVrVrn9vO6USmfveH1rGdT7OJTQxyYT9GW9xZvaMcvStIN
+	 kj53GGsnaLkN+gawajp9+UcR/9SNhMNslEjA2gtSbvSh2HGaDkwaAjtBfi2AkhsQN4nQQ
+	 dVXuQhMncaJKaN9IFeeY+zsqm2cxzVVkhlS0sjnnZDnT7rasnRw1LyQuJg3hDFX9731rv
+	 upk5jZ3Du7sewEo1pq0/njwcEsDLwwdcPI/d9o+eMow/7RyJyyVtoKKq9m/cE2lHRWINP
+	 xEA8k5DPl82LwL/xKjUy9Kek2EnlvguGiJEmGWaQXwwcKj1Z96Nc6OUFGqTC8EoSj7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697627;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=ZDKVyx7qQw8DxekyZ8HnOGLPgQ+Co1f/w9i5MLRo/Cc=;
+	b=5C90pk0eaCT2vBYRR8fGq/oiwpJczD3ddin4UPhHQIrj0RMc48zRfU7b7rHGsLTkBErG
+	 VJrgXyxttSxjgb4jRALPUnBUJrVDi9HGAfu1knNpjAsLXn6FOkDtsrQUiyei0ttq+zk6t
+	 mB1mGCVR499U+fG2Sl3QuofrZ4HSp19TMBl373gvCVKXujcUhk+A6smrDE5dYKufEBWIc
+	 yab+DZ5o4CiZsrhLjhTbLgMTLF+x72+2WLAeNLJQ2otPmLwaiQoJqgu2JorFZk2U8gAZJ
+	 1sUcrvAi+Yisi17lEzZatj/iZoHzrW7aTVzywa32uAeaqAAsmpACBfFgtIQAVp8kc1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=seaslug.moe;
+	spf=pass smtp.mailfrom=rsend.seaslug.moe;
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=TLNUOszH;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=ZuTXzfaQ;
+	arc=none smtp.remote-ip=23.251.234.53
+Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E75606A32D;
-	Tue,  8 Dec 2026 02:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E75606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66844606A686;
+	Tue,  8 Dec 2026 02:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66844606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VjXuVjYn
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XXizGst99FZzq+/SuDNNcG9TpxNWmlSX2Ssc90CXC2lqBlCt1RR618jG6dbdPtDU2YS3UoYfKSxCLsutDG+ryvvUSfX7jM56BlVS1N/EHD4gK0sQ60zEP4eoWcVjsVTUjwcDtqjuyF+UWWWsjmKnm96nC5ms3ZrV8bI3iZNWUFyL/swoQyfrbAiFt0Wn5ddl5pXhbnYBG7kyiku361bpwNZ+mVR444zeBWA9NyvCn918udpYXrScnUq4Q/NMy7FeSSaFTrxlFG35pQ0P/zeFeqQif7NC/Cuc1y4BSAgOEMCkGf2QNWQidGEi38s1ZgHYWVKsMJR+6Uf+lUFbPfYHaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9LeWbEyt6KMWYrJ5B0HJD1x02KJu0MfNILQlyWDRPoc=;
- b=K6rwII3OLW72IjvMVZy+W7eV6DzyQY8pTo+htzeJYPz8bKP5Pkd3YKjUPu0LzHYbCfuJ+ZnomCIPHiF/9/SOdHiu4GcLr8LW6qsNz2NHsrHzMw4Hv71awsHqnD0XxuAOI0dGal3iALTN1AEfYHmon9I2zRhccZfjcVl4Ua7yLFSi8AgOelYPx1WfWdZ2uP6jhhOlLMDP7nQwNIIYO8EIw4IJxl+aeieFWWBBJNdCoeV4QXQP0NoYiLk8of7HYiGI951jh3XDsnJX/kakLf7C++cl9YDFZgQNwJanC5kRkM5km1xGjQgE7T73FEYuKl7WKqcQP0omWf+uCjOc8h6nKw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9LeWbEyt6KMWYrJ5B0HJD1x02KJu0MfNILQlyWDRPoc=;
- b=VjXuVjYnaRJWuPj+LI9aZbVIjrekFeekZFLwO1HT/DxQ+hi2MrOfF/DcKj/07Q+8t/Kc9RVAG+LFxZJCLcB09IGTxVDznNFDVjlD4kGvMHM6k8LTp7m5BPNoEJLM3UoVN7PpIdxJGT74w/2hsXOu50Y10dfnaRvZA203ITEYWlpAtt5dqoQBebQpz+Ko0mAUR75s+PSKzpqKUqDLdVl+OHs8uBNtveFi5kCl1Jak0mQeWgnpOvIksj72j/tff6wvXFmBICOuX9ugolsBK0PKGpyQQnirrXhXJeIzYdUN4dNJSU2qDPD9E3hqaez8V+HHzK5c7OMcEHywHFXFlBkXlw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
- by IA4PR12MB9785.namprd12.prod.outlook.com (2603:10b6:208:55b::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 02:39:50 +0000
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 02:39:50 +0000
-Message-ID: <d9d77375-f025-45fb-89cc-c172b5cfb285@nvidia.com>
-Date: Tue, 8 Dec 2026 13:39:38 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm: Generalize page fault trace points
-To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
- David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Justinien Bouron <jbouron@amazon.com>
-References: <cover.1796634200.git.namcao@linutronix.de>
- <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-Content-Language: en-US
-From: Balbir Singh <balbirs@nvidia.com>
-In-Reply-To: <456802cc128c99acf6520de7c445e32bebbb6377.1796634200.git.namcao@linutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ME3P282CA0170.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:1cb::6) To CH3PR12MB9730.namprd12.prod.outlook.com
- (2603:10b6:610:253::9)
+	dkim=pass (1024-bit key) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=TLNUOszH;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=ZuTXzfaQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=seaslug.moe; t=1796697625;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=FTLc2ZHjvXNgiZPlPfbJPrlFTPR8XAZElZ5+bxPQ/Wo=;
+	b=TLNUOszHNnLI6BVwcYj2k4q64WayH4wkKSpKQM88czq2/TWsAKHjt7btCKVfXuZl
+	rNYKiafNJoX6zOz6jCrFSW6woSZuktdtvoO1qrSIwc5OfD4/2L20MEvmL1OoY4GSeQc
+	zSj3ZELzIvet4ihoqeLQOzWjTtC0Ug6BMmGB2N98=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796697625;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=FTLc2ZHjvXNgiZPlPfbJPrlFTPR8XAZElZ5+bxPQ/Wo=;
+	b=ZuTXzfaQsrC6EMAeqUYPFQSi6CDZ8Ehmlvow5liPPg92x8K9Yre3Ar6Ln7lJOdYE
+	UtLmiIBHmlWRPO/1YUqg55VANH5biI8jJSt2a2Ac6mEuU7XoKYQA08pM8U89D5jRfTG
+	Bm2xYOygE9NN6+RkJb5szxGVyM7kgsVGfXu/PDgs=
+In-Reply-To:
+ <010601a25368ec07-187dc562-10ef-44ec-a7bf-006b407a4154-000000@ap-northeast-1.amazonses.com>
+References:
+ <010601a25368ec07-187dc562-10ef-44ec-a7bf-006b407a4154-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: neil.armstrong@linaro.org, abhinav.kumar@linux.dev, 
+	jesszhan0024@gmail.com, sean@poorly.run, 
+	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/msm/dsi: phy 7nm: derive the lane config from
+ data-lanes
+Message-ID: <010601a25386110c-0bc67735-94b6-4449-bade-b5ae7319368b-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 02:40:24 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,85 +74,218 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|IA4PR12MB9785:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0ca9de94-5ec6-4997-2b7e-08df54d487d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|921020|18002099003|22082099003|56012099006|261021123027099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	t6xXgOId8+BbYLeHjErw6zoAe0BcLr1ekLOXgoE4RaUXjSNWazj8F9GpTdroNbXAG1VlgM3C7/H9RafjJIkVSxvnA7QPMzGUwd/1W8ja+syctDvufwn8+ivRk2aam0mp5XBfvTQ8oj6Ar8P9ub3BCBrBzL4HCobQX28+zDQQ/y232moa/a+xptLhDjjojsqLU632xqB3yImlJR5b6V3cjZhfU72QvhakQ72XBDjiSlCJ1Sr0bBkzF98FWUxNuH+rRcAHvJe6EEqQXUhmOpqMGOi7n0egWbb4OvSf2DMvUhVm7SUJD/QVfQ+NFfffd2X3uuPEw6OFl1+ZQNRuiAHjBOMHUam0NhiwnRD344NzIgHUHtJCDbhXHTwUN6VP8h0Ukn/OBQAYqswoila7R9cv+nnk++tnJw1tyfaPfKTqvAQkEBc/Qk9QRv0P+JVpre9dbeBB5uSNbI4+OXImyNHggSvx6TDYp0v9qPLsoMT3tEQiTyNyeAaSDlwPfaD7XNX3sd+I2eANqRKL2659H4bAH2mMpSUVoa3MiuifCIO3DGQI3/zKNEan+5+Yw1CMECjNDCU0GRrt7ynefYnG6bac481uGLG3lA7WdrpXx2C6ox9Mu8ejNaovrEEL6RCBhlUfqKDwIrXxPh+lzwIUR7n3ML/cQxnq4X5ymXsXdgpZ5oYQU/XaBPdyFoYGuNnh/fh9h2KMp+AIW2Q7yzTNU5MVBA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(921020)(18002099003)(22082099003)(56012099006)(261021123027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MkgrWGh2WHQ0YWRBTFZyMDE3dWliTUpGSlNGaEdobE9TenE4MVYvbWg5bFFq?=
- =?utf-8?B?UC9iYVV3Z0krS0VJQWhjQzdYVitVeTlBWWFvUDE4U3FKcnRTajFsMFRMU3JV?=
- =?utf-8?B?NDBIN2hzSXkrbzBpWVBUSjZRTEhRcFVXaG4wY0ZZNlRuQnROQkplc2NnTVJi?=
- =?utf-8?B?SDd1NFludE4zbDVDa2NJcHFsTWNXd2lLS2MvZlNwTHJhdW9FRDZuT0dTc3gr?=
- =?utf-8?B?TUdhUUd3TG9zbWxyOEtrK0t1MHA3TGJlZGNYTkZPNXE1Y0NOVXZlbSsrTjg3?=
- =?utf-8?B?ZEpMdDlWbm1FbmJaeDdWcm5NRDU2RHVnSVpGa2hUeHFjbEh5OEk5MEJSbW13?=
- =?utf-8?B?Z2RvbEtSTG1WYTJtRTUvVzlzaWkwMGFMUnF0YkRiUENiZnRzU3lodUQwa04w?=
- =?utf-8?B?c2hMM1hkMUhTNVVJQnRsZldvdjVmd0JpU0Qvb2xwNk0yREJ2YlMyTmZPT0p1?=
- =?utf-8?B?RUFNSEhpbWFBcjNXVk1tOGtMeHFsNEJ0S2k2aFllT2laVzZncVZWLzdEVkpY?=
- =?utf-8?B?YVBXK1lRTU1wQXdjVlpEWGNWWXhSUXpXdXNMVDhNM0c5ckdKbmEraHVTSWdZ?=
- =?utf-8?B?cDhZY0pGcXlVbGFQaFZwUm11YWprc3E5eDdJTmcycTI0RW14cTBQYS8rczhr?=
- =?utf-8?B?Q3N5N0xSamw1ZTM2bTE2K2dxbnE2MjBUMEh5bjJ1Tm1pRzI4Qk5tTXNzVmt2?=
- =?utf-8?B?SlVTSVZERFZlRURJb1ZUUWI5K2xUR1N6cEtlaXo0emVWRVdrU3AweTQ4OTNm?=
- =?utf-8?B?TVQyOTNpTFhMaS9xbWVyQUxOSlB5b1BOSFlkbElXTTJQSisvMnM4aEFhMjVM?=
- =?utf-8?B?cHB4bkt0QWkwQk9SZGtVN2FnaU9WYTBxb0JCRGRqalJDcEdSTEdlQmFkVml2?=
- =?utf-8?B?M3FaUWxJSkI1V2dBMGJEWXhob0hIKzBzRkJ3T0E5YURWdG4zUGxoOEMvZ0Ja?=
- =?utf-8?B?TUk3Nm5lbld0dXdySUhsY3JBRTRCaFVWOVp0VytKQ2E0c2pqUHMwaWU1cUF4?=
- =?utf-8?B?b2FhcVlEQnlVZkwvRFVFeGhkbGRTSFd3T0M4bVlPRFdPL25DN1V3Ym84ZHMv?=
- =?utf-8?B?ZlpydnJUTXovUnpsU3lrVHNXcFZSdE84V0NjOUVIZEdreVkyaVRkRnZ2M3dh?=
- =?utf-8?B?WmlQR0FCVVVXMkxPamJXZTBsQzM2ZkwrVzg5Wm8zZzhPY014ZFlkQm9iMXN1?=
- =?utf-8?B?T2hoL0ViVW50L1dVcSs0b2lvKzF6K2FwVG8weUNKQmxtNW93NFYybWRsengw?=
- =?utf-8?B?MWR0M2Zsalo1NFVaYTZTckdqeTEvdWNnaVZld2RvSmsrM3lMQUdvV3g0S1Ar?=
- =?utf-8?B?YUJrY1o4SFZmWWgzNTNkVUtCcmlRbnVUVzlFOU5obFoyNzF5dDBVczFkRU9K?=
- =?utf-8?B?dStEQ3JONVlxdmsxbk5hSGZ6Z3l4aGc0cTNTcTVDdHZxZnh2NSt3NHhiUmhw?=
- =?utf-8?B?NTQ1M0RPZUNHMVNwT1dZU2RaTVgxMDg3ZTVBRHl5RHNKY2MvQXR3cVJFM0lh?=
- =?utf-8?B?QllnV09aeWk0ZEkreWFpOEQvWStIZjdaOTNTb05pbVMwenBtd2xIdGhrczBX?=
- =?utf-8?B?MThaVEdMZlpwUUxnUUEwdXRwL0lCK1BDWkp4RHNDNVJGZ1lJd0FsM1hLeS94?=
- =?utf-8?B?R2FoK1cxNndxQ0dLRGJmdmVnSmdpSlhvUTQ5V3NjUWpmRGl1UU8wN1c2VTIz?=
- =?utf-8?B?TzAwbGwxNHNNUlRSc1B6VUpsRk5oZysrYTNSNXdDTzdnT0M5V3ZBZlo3MWgx?=
- =?utf-8?B?TVROejBGdFJBaEYwc0JvcldHWlRpRGFPWFJIZ2NBa2dXeGdkYmUxMEtuSWhs?=
- =?utf-8?B?ZDhhZGxySlJvZ2RTUzdrM2pWVUFFU2NKbEt2QnJxNVZ1MmhnMEdaeFhKVFAr?=
- =?utf-8?B?SFNxK1kvcVF2VzY1d1c3L3dKbC9nY3BxYm50OWxiZjJnL1V3ZTJUNWFyMk0z?=
- =?utf-8?B?eGwvYzNxaGk3UkpGdHpxaEdGbyt6aUJlS1pJNkRxMmhNUGVDRlRsU2tSd2Rp?=
- =?utf-8?B?VVQ5VzV0c1ZoYmkrK0c3ZDRKTG4wM0xiMzlYV3M0U0RFREk1OUVlUGZjMmNH?=
- =?utf-8?B?dkRDZ3VqZWN0Ty9kNXB6enI0dG5zdGFnRWErUEhSNkU3VXA0RkR3MWJjVVBS?=
- =?utf-8?B?MG4rUjdINkFwWXFRVTNWT0ZEd2gyL2NjUFhFTkZjWWtGTUlIZzZxOUQ3VElv?=
- =?utf-8?B?T2xqemNiN1E5WUxXOE5hbjN5cEtkUTlqais4T2YrRnlJOUxBRk1oR09pRmxR?=
- =?utf-8?B?NFIwTDBwRmpuc1ZyU1hSM0RLeVVQN3pyQThJWUFuYXlhUEh3L0d5c3JHODBQ?=
- =?utf-8?B?MnlIUDJQVmZ4QUdOR2M3ZDRSYlV1OHRHZHVQWEpmWFFPQ2ZZVHEwdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ca9de94-5ec6-4997-2b7e-08df54d487d6
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:39:50.1309
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QWkrdAxcMt6EIdKN9oihPlN8JF10X3Yw9g6o/ErNL3T8EY3zVju14bR3+e9gjK9SGmgF6V63iNgwHtHPWJL+4Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB9785
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.53
 
-On 12/7/26 9:01 PM, Nam Cao wrote:
-> The page fault trace points are only implemented for x86 and riscv.
-> However, there is some interest in adding this for arm64 as well.
-> 
-> Instead of repeating the same code for each architectures, move these trace
-> points into mm_account_fault() and make them available for all
-> architectures.
-> 
-> Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
-> Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.com/
-> Signed-off-by: Nam Cao <namcao@linutronix.de>
-> ---
->  arch/riscv/mm/fault.c |  8 --------
->  arch/x86/mm/fault.c   | 15 ---------------
->  mm/memory.c           |  9 +++++++++
->  3 files changed, 9 insertions(+), 23 deletions(-)
-> 
-Acked-by: Balbir Singh <balbirs@nvidia.com>
+LANE_CFG0/LANE_CFG1 hold the logical->physical lane map: one nibble per
+logical lane, each nibble holding BIT(physical lane), and a lane that is
+not routed reads 0. The downstream dsi_phy_hw_v4_0_lane_swap_config()
+packs the same per-logical-lane map into these registers the same way.
+
+The 0x21/0x84 constants the driver writes today are the four-lane identity
+map, and only match a link whose data-lanes are exactly <0 1 2 3>. A
+three-lane C-PHY link (Novatek NT36523 here, data-lanes =3D <0 1 2>) needs
+LANE_CFG0 =3D 0x21 and LANE_CFG1 =3D 0x04: the nibble for logical lane 3 is
+zero, meaning that lane is not routed. A link whose lanes are wired onto
+different physical lanes needs the corresponding nibbles instead of the
+identity map.
+
+LANE_CFG0/1 only describe that routing. Which physical lanes=
+ are powered
+is programmed separately, in REG_DSI_7nm_PHY_CMN_LANE_CTRL0, =
+which
+dsi_7nm_phy_enable() writes as 0x1f for D-PHY and 0x17 for C-PHY; =
+this
+change does not enable or disable any lane.
+
+Lane ordering (swap) is =
+programmed separately by the DSI controller
+(REG_DSI_LANE_SWAP_CTRL); this =
+register only mirrors which physical lanes
+each logical lane uses, as =
+downstream does. If DT has no data-lanes the
+four-lane identity map is used=
+.
+
+The value is derived from the link's data-lanes rather than from a =
+per-SoC
+table or a separate lane-map binding: data-lanes is already parsed =
+by
+dsi_host_parse_lane_data() and already drives dlane_swap, so the PHY =
+lane
+config and the controller lane order share a single DT source. A =
+dedicated
+PHY-node lane map would only be needed if a board's PHY routing =
+cannot be
+expressed by data-lanes, or must be expressed independently of =
+the
+controller lane order. The controller-side lane order is dlane_swap; =
+this
+change does not touch it or dsi_phy_hw_v4_0_lane_settings().
+
+The DSI host only forwards the parsed map in the per-enable clock request;
+the 7nm PHY packs it into LANE_CFG0/1, so the register encoding stays in
+the PHY driver and the shared host code stays generation-agnostic.
+
+The 10nm PHY packs LANE_CFG0/1 the same way and still writes the identity
+constants; it is left unchanged here because this change is verified on
+the 7nm PHY only.
+
+Link: https://lists.freedesktop.org/archives/dri-devel/2=
+026-November/616987.html
+Link: https://github.com/LineageOS/android_kernel_=
+samsung_sm8250/blob/lineage-24.0/techpack/display/msm/dsi/dsi_phy_hw_v4_0.=
+c#L146-L154
+
+Signed-off-by: Jiekai He <i@seaslug.moe>
+---
+Changes in v3:
+- Correct the description of the constants: 0x21/0x84 are the identity map
+  and match only <0 1 2 3>; a three-lane link needs LANE_CFG1 =3D 0x04.
+- Note that LANE_CFG0/1 only route logical to physical lanes, while the
+  physical lane enables live in CMN_LANE_CTRL0.
+
+Changes in v2:
+- Forward the raw data-lanes map to the PHY in the enable-time clock
+  request and pack LANE_CFG0/1 in the 7nm PHY driver, instead of encoding
+  the register value in the shared dsi_host.c.
+- Drop the =
+lane_cfg0/lane_cfg1 fields from struct msm_dsi_phy; the PHY
+  reads the map from the clock request, as it does for bitclk_rate.
+
+The pre-existing REG_DSI_7nm_PHY_CMN_CTRL_0 locking issue raised by the
+first review is not touched by this patch.
+---
+ drivers/gpu/drm/msm/dsi/dsi=
+.h             |  3 +++
+ drivers/gpu/drm/msm/dsi/dsi_host.c        | 12 =
+++++++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 20 =
+++++++++++++++++----
+ 3 files changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..9f170290c 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -136,6 +136,9 @@ struct =
+msm_dsi_phy_shared_timings {
+ struct msm_dsi_phy_clk_request {
+ 	unsigned long bitclk_rate;
+ 	unsigned long escclk_rate;
++	/* data-lanes from DT, PHYs with a lane crossbar encode them */
++	u32 data_lanes[4];
++	u32 num_data_lanes;
+ };
+=20
+ void =
+msm_dsi_phy_driver_register(void);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi=
+_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index b292dfd26..7a814d7e6 =
+100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ =
+b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -177,6 +177,7 @@ struct =
+msm_dsi_host {
+ 	/* lane data parsed via DT */
+ 	int dlane_swap;
+ 	int num_data_lanes;
++	u32 data_lane_map[4];
+=20
+ 	/* from phy DT */
+ 	bool cphy_mode;
+@@ -1824,6 +1825,10 @@ static int =
+dsi_host_parse_lane_data(struct msm_dsi_host *msm_host,
+ 			"failed to find data lane mapping, using default\n");
+ 		/* Set the number of date lanes to 4 by default. */
+ 		msm_host->num_data_lanes =3D 4;
++		msm_host->data_lane_map[0] =3D 0;
++		msm_host->data_lane_map[1] =3D 1;
++		msm_host->data_lane_map[2] =3D 2;
++		msm_host->data_lane_map[3] =3D 3;
+ 		return 0;
+ 	}
+=20
+@@ -1842,6 +1847,9 @@ static int dsi_host_parse_lane_data(struct =
+msm_dsi_host *msm_host,
+ 		return ret;
+ 	}
+=20
++	for (i =3D 0; i < =
+num_lanes; i++)
++		msm_host->data_lane_map[i] =3D lane_map[i];
++
+ 	/*
+ 	 * compare DT specified physical-logical lane mappings with the ones
+ 	 * supported by hardware
+@@ -2403,6 +2411,10 @@ void =
+msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
+ 	const struct msm_dsi_cfg_handler *cfg_hnd =3D msm_host->cfg_hnd;
+ 	int ret;
+=20
++	memcpy(clk_req->data_lanes, msm_host->data_lane_map,
++	       sizeof(clk_req->data_lanes));
++	clk_req->num_data_lanes =3D =
+msm_host->num_data_lanes;
++
+ 	ret =3D cfg_hnd->ops->calc_clk_rate(msm_host,=
+ is_bonded_dsi);
+ 	if (ret) {
+ 		pr_err("%s: unable to calc clk rate, %d\n"=
+, __func__, ret);
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c =
+b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 5d805a797..ec9785d71 =
+100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -969,7 +969,7 @@ static =
+int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
+ 	void __iomem *base =3D =
+phy->base;
+ 	bool less_than_1500_mhz;
+ 	unsigned long flags;
+-	u32 vreg_ctrl_0, vreg_ctrl_1, lane_ctrl0;
++	u32 vreg_ctrl_0, vreg_ctrl_1,=
+ lane_ctrl0, lane_cfg0, lane_cfg1;
+ 	u32 glbl_pemph_ctrl_0;
+ 	u32 glbl_str_swi_cal_sel_ctrl, glbl_hstx_str_ctrl_0;
+ 	u32 glbl_rescode_top_ctrl, glbl_rescode_bot_ctrl;
+@@ -1110,9 +1110,21 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy =
+*phy,
+ 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) =
+=3D=3D 0x20)
+ 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+=20
+-	/* Configure PHY lane swap (TODO: we need to calculate this) */
+-	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
+-	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
++	/*
++	 * LANE_CFG0/1: one nibble per logical lane, nibble =3D BIT(physical
++	 * lane) from data-lanes; a lane that is not routed reads 0.
++	 */
++	lane_cfg0 =3D BIT(clk_req->data_lanes[0]);
++	lane_cfg1 =3D 0;
++	if (clk_req->num_data_lanes > 1)
++		lane_cfg0 |=3D =
+BIT(clk_req->data_lanes[1]) << 4;
++	if (clk_req->num_data_lanes > 2)
++		lane_cfg1 |=3D BIT(clk_req->data_lanes[2]);
++	if =
+(clk_req->num_data_lanes > 3)
++		lane_cfg1 |=3D BIT(clk_req->data_lanes[3])=
+ << 4;
++
++	writel(lane_cfg0, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
++	writel(lane_cfg1, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
+=20
+ 	if (phy->cphy_mode)
+ 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTR=
+L);
+--=20
+2.47.3
+
+
