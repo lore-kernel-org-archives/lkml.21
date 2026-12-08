@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796695690;
-	b=QH9b7dClemWyujMajRvUzsvpWsue+CnN63yGV7saFncF9ivM63EpUi9VHA0obyiat7OD
-	 RUiYNXu0XRqfnTQHVn67UMl5OmqfjqDnGRiwcX0TvhStUIiHhzNzbI2KThJj1nV70q8vU
-	 Az6Km1KSFYE32xfyhBejtVKQ/reIhcSPhl1qMbRFn+wcG95Dcg3N4fFYl0i4zUNbBnf9r
-	 5KdXZHb+4srWSnjnVjL/WSRiLq0+XObqr0b1whAfdHi2/r78qmvwyFIA/Kki/q3cdVPTp
-	 0C4OhAPLbQuJBXqDPgQ1CEWyp18RZH3wx4ESlhQxzomUPGsn70eItbHJXB1wwP4Kuew==
+	b=XSGM7Ow4GQ5u1GmSMoDPyHRrasqA5YwwoeQ2hq+TzNIATw77lR0jwyCqD9W/PVoyX1rR
+	 oz7691oIe6JyWJLGOo2CTjJ1ZBH3qpcX51ttboYFAjho6ne3lnTGslWKyOv1STAOGhrYv
+	 rXM0drxUztJzMbbGULR+aX8SGNPwRIYY2ZX2ZtBz3jPxTKfDSxzDCUctaCP0poiB190BI
+	 rbZdQEp3xZIVHyEwqZH5XiReupNpM3B//8TbK2Kib126ex1EttElf/BbvS2tzhpjaw2la
+	 nPHITTg1AZGx+LkClPChh90Q2WMuomZA+KsHR3EpE8NKvPDLG6dN0Rv0mNLfPFpE5oQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796695690;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
-	b=OG6IEbrH828Qy+2fXRzLJPgstlaukM2hHjGicHnsHcHUC+ZZuTF9fACFNRL1nmsPwBZ+
-	 zAXxoXCOK4kdFPBhn62fMNhz7g4otqYmwkrwNjx42qZ2gOFR0UQvFlcH7DYDoNzHe097S
-	 YcBIQ+fYT2upA8yYmM4o7zI2f3rCB8fp0OrzA5nX643U4FkcN0XI/ui3NC7YF6BJMyYYJ
-	 fpvvRHla8cwBeY7waKQsOdcFqyQ29MZxm5EuBORwChrWJ1ULfdmYcA/kp/lPW4GbNrjqW
-	 pwXnzi0Hah0z+KmunYcCqHbdGxFDr9ynavkLnJlNTHqsMdEHhBxntOc2rQ1s6Pau1fg==
+	bh=EkE4D1RGJR+awU5AbRTZ+eDl/gARkIM4rH20NZJsUQE=;
+	b=hMD6KW4VVP3BnQ6bgg6AVBirTs2O+wKXr6xsxsTndZ2eA3ejZKx/GgV3Qecav7k1PsWj
+	 VE4aDAaUi2P7wiwyUwcW4Iv7+jOT1+GnpTS6OCPL4Yflxx86Zfjy2AUBMejBHnpqCLkBl
+	 nckJDNKIqgcmQUTAZpc1/SKLwjiwNPJgzP+Oq083Yme7TaQwsSjlO38eJ9a6LbqEPl9pw
+	 wwYBnW0JnCbv9uWgj2L2R9ufu6CBWiXhj2lHEOjBnJgqMdduUNY5IaVgFPiFe3DJEuYw9
+	 9Me0jGNI+TDfjOlUjDQUPNapWrhw65UmhF26Q1gvOt8nG2KAljZfSXkakxvGuuxUXng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Fvq8qn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bw46EYVb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF5C606A690;
-	Tue,  8 Dec 2026 02:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703A3606A6A3;
+	Tue,  8 Dec 2026 02:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+Fvq8qn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bw46EYVb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796695689;
-	b=vHmxHkcSdE9Dn7VrjNiSG80mOK4Ig5hHnRlUWda6hZr5R47DoLMQKsmCc5I9ifESLhek
-	 mm0CHJZX2TxSdbQG5s5NQKNZEaxkkEpq/QgAl0sdLjisxVUOf25SYouXaLy8v9SIUb+KC
-	 wGM7ykRrz9tZNsCBut8gRZ1d9dlZMuvekoCVkBADSdkvHoXdNo/shZ/6XvipIrCHLwpSr
-	 4emoexx7ck+prqORO+GnEucnrkdo1SUgjT79fn7wk3j8Fzdx/UizAmHvF1oYlJpmriixo
-	 KtWYqeRwbSDlVgHI21CV+2DnQ3L8FXlxAeCKPeg5uEWPugWOoSVReuYyzngGDxXKdWw==
+	t=1796695690;
+	b=tQc20Wzr+o5c/ARAFnCst31fiEQREm05KJMtquGhDLukmPimWfAUbEeZIJNkl66nNeLw
+	 TXJG6BR834sPh4ITARQ3g1xx1g76+DNfyVzYE+bmgLwuUEtfs2OvRWsI69ociKf5R56QD
+	 Q+i+13ZwLO19nA+/bKdf/MnK35cRC9sYDS818dIbevhaSSM+zK170E65dsva/G3qcSVBp
+	 x0Y00LWxooUuAT6BfFguFte6T5+xRwQ4x/08nLBU7Y9FQCbPs80HdT5blILvSVm/dLjDM
+	 de5Pi+5allkDKNDiHKBsFLrE8vgdxc2dvNgoYj+bp/piU71SRPMsOv2w4GnkjugTDqg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796695689;
+	c=relaxed/relaxed; t=1796695690;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
-	b=V1PzwQc+Ejoh6XrKItfzBeV7onlwv0CbB8pSR+2+Aj/8uiZKUgiFofVnVrJr09HGPMo+
-	 6NLL/4/8WtrT/aDhkOROgsCZMVvpDHBN6XZEDLNQR0LLlJxNLOd63xCbt9jAzrgqBqibE
-	 koE4VbbOX0Ama4f70SH5W+3Tc6JrSZXN/P94nw5w52Mimowp7l8IFw/NUhk5xByUzcavh
-	 VKX7ISCQGkOWJjbmS3PaN0OeXA3zH9dnYNeKhp0yYAtorv64yYw5e8Pug2SZkjiVq0VAK
-	 MZOUhNodw98r3clOHP/NOo7rvKMaj7AukL4E+jyO4EkOS/TuLqLZU9yUJXPnW6hZlbQ==
+	bh=EkE4D1RGJR+awU5AbRTZ+eDl/gARkIM4rH20NZJsUQE=;
+	b=NA7hPUN7LrMpiB7XFQLYNMWUUEG0QeSTi8s7Emdein/5cNosgyD4s+AQIQj2ZEdv6+VM
+	 dthYTT/mAUuhjAFrDSmLOVZCHwb8fXbpT06g8J3rGAREVu7kP6GRUk6zVF7Hof/T6nBSS
+	 vR59n3x5en5i55lcp01G4y/EChPBkkqfVPh4lklevPH++bn1mDLG4pgScLYzH9lBrzG/a
+	 ctfxk68y2P631KZWLb5va+iZmUxarRZHIIH1S+axxHyY7rgPZ5cl7CeqwWU+a1CWJRDRe
+	 ndzx/Y+snydEO1YF6TT/2wrIR2PNa+ZaVOP0u/HCzG4iJ9i3ESqD0YfsdhkEhTSIbcQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C8FEF1F00936;
-	Tue,  8 Dec 2026 02:08:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EEA901F0092B;
+	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796695689;
-	bh=Sf8KB0tTWUzTyjnYKS+aBA7o1Np4USzg18WIl7hW1JA=;
+	s=k20260515; t=1796695690;
+	bh=EkE4D1RGJR+awU5AbRTZ+eDl/gARkIM4rH20NZJsUQE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I+Fvq8qn95vj7uMJy61rOCg2P4CNp2gPvIIVWInbNUuiSvI5ie2IAzLak0rXeJ79j
-	 BdYEWfZd2dTSeVHiI1HIcfV/odxtgeXeBRdrtj11gIDkN93CCX7+Oj+stB6mglT4Tj
-	 Ez1v1DvivUc3sd0hL7pvyzR7uoasxiLZI/4rSj7lH7H6PYMWS/9C7Vt3hCxBehdPbC
-	 r1OTjQ0fguxH03dTZQa42mbryIHe2sJqccYnNNjuJpcIISkXNgXjNfl5lT1DUHvE3E
-	 AGeLTEXe3lBKTE3VWPhUA6rj2cTGrYNeh5WaqZ9wYYaTZWB6AAcfwWYabQK1ChP9o5
-	 ByMKxI3TkCmxg==
+	b=bw46EYVbTOv0hiQwEvPNt0yBSL0pGbpMPNGEOnLVs4ImW6q2p/mJgA1pxCxrm6d9Q
+	 Q8x/VeYpeYzbZ9xujfRSahJS6mxRk1na+vzLTfz/W+1IYpL11cR6nbQjD5HTbwKdof
+	 /v/aeFlenecyJgELkXFr0ezL5NHzsUqxG5H46pkj2fd9C7a0vqaiyEhSvih4uCcQ3t
+	 5MGkMulbDyieB8JwuwCe0eVnzKpTmK8IqssutWZpkI/hzn06o0BZqyOLID7SHr1Ppa
+	 1RQG/16xCPkr5AwVMsOJR9rN9l0BpuLiBtbe0Z2Cl7YQ9SSwvY+P8aq6ufIVdLXv1k
+	 Er/hDNaPvm9cw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D06635109D;
+	by lkml.kernel.org (Postfix) with ESMTP id 7A4B351095;
 	Tue,  8 Dec 2026 02:08:07 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 07 Dec 2026 20:07:17 -0600
-Subject: [PATCH 05/11] iio: frequency: admv1355: add suspend and resume
+Date: Mon, 07 Dec 2026 20:07:15 -0600
+Subject: [PATCH 03/11] iio: frequency: admv1355: add temperature sensor
  support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-admv1355-driver-v1-5-4d025b50725c@analog.com>
+Message-Id: <20261207-admv1355-driver-v1-3-4d025b50725c@analog.com>
 References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 In-Reply-To: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
@@ -99,11 +99,11 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=2865;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695686; l=7523;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=NNwuDclQeT0dReUK09QGjpl4fgc9xQJfZzm5xdYnmxg=;
- b=Ge2mr/A/ModDt0auO11RapE+BK+bHKvUt8N1SirYqd2Kemz+2y7grX/KpzgYopwe5o5FOWWJ/
- SzxGsuz1t7rAIeHe/YGgtn3mhv5I4czC4WOHNAglh0zywRGd5R3IoSs
+ bh=0Ihpgobtr+tOYCPW4j0Dhn9YNC6Ye4R87uNw0+XmkVs=;
+ b=7LM4TL39gu0cqdiC60XsGjVogzNI23/hhjUjhP42B6wd1+IqkbZdJOX/ACQGuS/+kOZBmuk4B
+ iv/N480ZfD1DLGVLQqk+Lt1EbaS/ZGPBe3S08hBbtSXZSpnM7I5O5+j
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
@@ -114,97 +114,212 @@ Content-Transfer-Encoding: 7bit
 
 From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-Disable the chip on system suspend, by setting CEN low and the CHIP_PD
-power-down bit, and enable it again on resume. The supplies stay on, so
-the register contents are retained and nothing needs to be restored.
+The device has an on-chip temperature sensor, measured by the internal
+ADC, which is shared with the automatic LO nulling.
 
-The SPI power-down bit is used in addition to CEN, so the chip is also
-disabled on boards where CEN is not driven by a GPIO.
+Add it as the in_temp0 channel, with a processed value in milli degrees
+Celsius, T = 173 - 5/6 * ADC_CODE. Each read sets up the ADC for the
+sensor, as described in the datasheet Rev. A, takes the conversion
+result, disables the ADC, and restores the LO nulling and power-down
+settings it changed, even if the conversion fails.
 
+The sensor and the ADC reference are only needed for the conversions,
+so keep them powered down otherwise.
+
+Co-developed-by: George Mois <george.mois@analog.com>
+Signed-off-by: George Mois <george.mois@analog.com>
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
- drivers/iio/frequency/admv1355.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ drivers/iio/frequency/admv1355.c | 107 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 106 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-index 4e579077a428..5393bee27768 100644
+index bd2f4ceeed0d..6ef86a72b427 100644
 --- a/drivers/iio/frequency/admv1355.c
 +++ b/drivers/iio/frequency/admv1355.c
-@@ -25,6 +25,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/notifier.h>
-+#include <linux/pm.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
- #include <linux/spi/spi.h>
-@@ -87,6 +88,7 @@
- #define ADMV1355_TEMP_SENSOR_PD_MSK	BIT(7)
- #define ADMV1355_ADC_REF_PD_MSK		BIT(3)
+@@ -52,7 +52,12 @@
+ #define ADMV1355_REG_GAIN_READBACK	0x293
+ #define ADMV1355_REG_RF_LPF_BYPASS	0x2A0
+ #define ADMV1355_REG_RF_HPF_BYPASS	0x2A1
++#define ADMV1355_REG_ADC_MUX		0x2A7
++#define ADMV1355_REG_ADC_CTRL		0x300
++#define ADMV1355_REG_ADC_LON_CTRL	0x302
+ #define ADMV1355_REG_LON_SELECT		0x305
++#define ADMV1355_REG_LON_TAP		0x306
++#define ADMV1355_REG_ADC_OUT		0x30D
+ #define ADMV1355_REG_IF_ENABLE		0x602
+ #define ADMV1355_REG_LO_X4_FILTER	0x800
+ #define ADMV1355_REG_LO_X3_FILTER	0x801
+@@ -76,6 +81,8 @@
+ #define ADMV1355_NVM_REFRESH_STEP2	0x54
+ 
+ /* ADMV1355_REG_POWER_DOWN */
++#define ADMV1355_TEMP_SENSOR_PD_MSK	BIT(7)
++#define ADMV1355_ADC_REF_PD_MSK		BIT(3)
  #define ADMV1355_RF_HS_PD_MSK		BIT(1)
-+#define ADMV1355_CHIP_PD_MSK		BIT(0)
  
  /* ADMV1355_REG_GAIN_LUT_BYPASS */
- #define ADMV1355_GAIN_LUT_BYPASS_EN_MSK	BIT(0)
-@@ -1415,6 +1417,7 @@ static int admv1355_probe(struct spi_device *spi)
+@@ -90,11 +97,25 @@
+ #define ADMV1355_HPF_SELECT_MSK		BIT(7)
+ #define ADMV1355_HPF_BYPASS_VALUE_MSK	GENMASK(5, 0)
  
- 	st = iio_priv(indio_dev);
- 	st->spi = spi;
-+	spi_set_drvdata(spi, indio_dev);
- 	st->half_duplex = spi->mode & SPI_3WIRE ||
- 			  spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX;
++/* ADMV1355_REG_ADC_MUX */
++#define ADMV1355_ADC_MUX_TEMP		0x01
++
++/* ADMV1355_REG_ADC_CTRL */
++#define ADMV1355_ADC_EN_MSK		BIT(3)
++#define ADMV1355_ADC_CLK_EN_MSK		BIT(0)
++
++/* ADMV1355_REG_ADC_LON_CTRL */
++#define ADMV1355_LON_AUTO_EN_MSK	BIT(2)
++#define ADMV1355_ADC_RESET_MSK		BIT(1)
++
+ /* ADMV1355_REG_LON_SELECT */
+ #define ADMV1355_LON_EN_MSK		BIT(5)
+ #define ADMV1355_LON_Q_SELECT_MSK	BIT(1)
+ #define ADMV1355_LON_I_SELECT_MSK	BIT(0)
  
-@@ -1512,6 +1515,42 @@ static int admv1355_probe(struct spi_device *spi)
- 	return devm_iio_device_register(dev, indio_dev);
++/* ADMV1355_REG_LON_TAP */
++#define ADMV1355_LON_RESET_MSK		BIT(1)
++
+ /* ADMV1355_REG_IF_ENABLE */
+ #define ADMV1355_IF_HYBRID_EN_MSK	BIT(3)
+ #define ADMV1355_IF_HIGH_FREQ_EN_MSK	BIT(2)
+@@ -133,6 +154,11 @@
+ /* IF DSAI/DSAQ: 0 dB to -1.5 dB in 0.1 dB steps */
+ #define ADMV1355_IF_DSA_STEP_UDB	(MICRO / 10)
+ 
++/* Temperature in milli degrees Celsius: 173000 - 5000 / 6 * ADC_CODE */
++#define ADMV1355_TEMP_OFFSET_MDEG	173000
++#define ADMV1355_TEMP_SCALE_NUM		5000
++#define ADMV1355_TEMP_SCALE_DEN		6
++
+ #define ADMV1355_LO_FREQ_MIN_HZ		(8850ULL * HZ_PER_MHZ)
+ #define ADMV1355_LO_FREQ_MAX_HZ		(27500ULL * HZ_PER_MHZ)
+ 
+@@ -166,6 +192,7 @@ enum admv1355_chan_idx {
+ 	ADMV1355_CHAN_LO,
+ 	ADMV1355_CHAN_LO_I,
+ 	ADMV1355_CHAN_LO_Q,
++	ADMV1355_CHAN_TEMP,
+ 	ADMV1355_CHAN_IF_COMPLEX,
+ 	ADMV1355_CHAN_IF_I,
+ 	ADMV1355_CHAN_IF_Q,
+@@ -176,6 +203,7 @@ static const char * const admv1355_chan_labels[] = {
+ 	[ADMV1355_CHAN_LO] = "lo",
+ 	[ADMV1355_CHAN_LO_I] = "lo_i",
+ 	[ADMV1355_CHAN_LO_Q] = "lo_q",
++	[ADMV1355_CHAN_TEMP] = "temp",
+ 	[ADMV1355_CHAN_IF_COMPLEX] = "if_complex",
+ 	[ADMV1355_CHAN_IF_I] = "if_i",
+ 	[ADMV1355_CHAN_IF_Q] = "if_q",
+@@ -640,6 +668,13 @@ static const struct iio_chan_spec admv1355_channels[] = {
+ 	},
+ 	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
+ 	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
++	[ADMV1355_CHAN_TEMP] = {
++		.type = IIO_TEMP,
++		.indexed = 1,
++		.channel = 0,
++		.address = ADMV1355_CHAN_TEMP,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_PROCESSED),
++	},
+ 	[ADMV1355_CHAN_IF_COMPLEX] = {
+ 		.type = IIO_ALTVOLTAGE,
+ 		.indexed = 1,
+@@ -791,6 +826,71 @@ static int admv1355_read_calibbias(struct admv1355_state *st,
+ 	return admv1355_filter_readback(st, reg, val);
  }
  
-+/*
-+ * Disable the chip while keeping the supplies on, so the register contents
-+ * are retained across suspend.
-+ */
-+static int admv1355_suspend(struct device *dev)
++/* ADC configuration for the temperature sensor, see datasheet Rev. A p. 76 */
++static const struct reg_sequence admv1355_temp_start_seq[] = {
++	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
++	{ ADMV1355_REG_ADC_CTRL, ADMV1355_ADC_EN_MSK | ADMV1355_ADC_CLK_EN_MSK },
++	{ ADMV1355_REG_LON_TAP, ADMV1355_LON_RESET_MSK },
++	{ ADMV1355_REG_POWER_DOWN, 0x00 },
++	{ ADMV1355_REG_ADC_MUX, ADMV1355_ADC_MUX_TEMP },
++	{ ADMV1355_REG_ADC_LON_CTRL,
++	  ADMV1355_LON_AUTO_EN_MSK | ADMV1355_ADC_RESET_MSK, 1000 },
++};
++
++static const struct reg_sequence admv1355_temp_stop_seq[] = {
++	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
++	{ ADMV1355_REG_ADC_CTRL, 0x00 },
++};
++
++static const unsigned int admv1355_temp_saved_regs[] = {
++	ADMV1355_REG_ADC_LON_CTRL,
++	ADMV1355_REG_LON_TAP,
++	ADMV1355_REG_POWER_DOWN,
++	ADMV1355_REG_ADC_MUX,
++};
++
++static int admv1355_read_temp(struct admv1355_state *st, int *val)
 +{
-+	struct admv1355_state *st = iio_priv(dev_get_drvdata(dev));
++	unsigned int saved[ARRAY_SIZE(admv1355_temp_saved_regs)];
++	unsigned int code, i;
++	int ret, ret2;
 +
 +	guard(mutex)(&st->lock);
 +
-+	gpiod_set_value_cansleep(st->enable_gpio, 0);
++	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs); i++) {
++		ret = regmap_read(st->regmap, admv1355_temp_saved_regs[i],
++				  &saved[i]);
++		if (ret)
++			return ret;
++	}
 +
-+	return regmap_set_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
-+			       ADMV1355_CHIP_PD_MSK);
-+}
++	ret = regmap_multi_reg_write(st->regmap, admv1355_temp_start_seq,
++				     ARRAY_SIZE(admv1355_temp_start_seq));
++	if (!ret)
++		ret = regmap_read(st->regmap, ADMV1355_REG_ADC_OUT, &code);
 +
-+static int admv1355_resume(struct device *dev)
-+{
-+	struct admv1355_state *st = iio_priv(dev_get_drvdata(dev));
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	ret = regmap_clear_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
-+				ADMV1355_CHIP_PD_MSK);
++	/*
++	 * Disable the ADC and restore the previous state, which also powers
++	 * down the sensor and the ADC reference, even if the conversion failed.
++	 */
++	ret2 = regmap_multi_reg_write(st->regmap, admv1355_temp_stop_seq,
++				      ARRAY_SIZE(admv1355_temp_stop_seq));
++	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs) && !ret2; i++)
++		ret2 = regmap_write(st->regmap, admv1355_temp_saved_regs[i],
++				    saved[i]);
 +	if (ret)
 +		return ret;
++	if (ret2)
++		return ret2;
 +
-+	gpiod_set_value_cansleep(st->enable_gpio, 1);
++	/* T = 173 - 5/6 * ADC_CODE, in degrees Celsius */
++	*val = ADMV1355_TEMP_OFFSET_MDEG -
++	       (int)DIV_ROUND_CLOSEST(code * ADMV1355_TEMP_SCALE_NUM,
++				      ADMV1355_TEMP_SCALE_DEN);
 +
-+	return 0;
++	return IIO_VAL_INT;
 +}
 +
-+static DEFINE_SIMPLE_DEV_PM_OPS(admv1355_pm_ops, admv1355_suspend,
-+				admv1355_resume);
-+
- static const struct spi_device_id admv1355_id[] = {
- 	{ "admv1355" },
- 	{ }
-@@ -1528,6 +1567,7 @@ static struct spi_driver admv1355_driver = {
- 	.driver = {
- 		.name = "admv1355",
- 		.of_match_table = admv1355_of_match,
-+		.pm = pm_sleep_ptr(&admv1355_pm_ops),
- 	},
- 	.probe = admv1355_probe,
- 	.id_table = admv1355_id,
+ static int admv1355_read_raw(struct iio_dev *indio_dev,
+ 			     const struct iio_chan_spec *chan,
+ 			     int *val, int *val2, long mask)
+@@ -801,6 +901,8 @@ static int admv1355_read_raw(struct iio_dev *indio_dev,
+ 	int ret;
+ 
+ 	switch (mask) {
++	case IIO_CHAN_INFO_PROCESSED:
++		return admv1355_read_temp(st, val);
+ 	case IIO_CHAN_INFO_HARDWAREGAIN:
+ 		if (chan->address == ADMV1355_CHAN_RF)
+ 			return admv1355_read_rf_gain(st, val, val2);
+@@ -1089,7 +1191,10 @@ static int admv1355_nvm_init(struct admv1355_state *st)
+ 
+ /* Minimum settings from datasheet Rev. A Tables 20 and 21 */
+ static const struct reg_sequence admv1355_init_seq[] = {
+-	{ ADMV1355_REG_POWER_DOWN, ADMV1355_RF_HS_PD_MSK },
++	/* The temperature sensor and the ADC are only powered for conversions */
++	{ ADMV1355_REG_POWER_DOWN, ADMV1355_TEMP_SENSOR_PD_MSK |
++				   ADMV1355_ADC_REF_PD_MSK |
++				   ADMV1355_RF_HS_PD_MSK },
+ 	{ ADMV1355_REG_FILTER_LUT_EN, 0x00 },
+ 	{ ADMV1355_REG_FILTER_LOAD_EN, 0x00 },
+ 	{ ADMV1355_REG_RF_LPF_BYPASS, ADMV1355_LPF_SELECT_MSK },
 
 -- 
 2.43.0
