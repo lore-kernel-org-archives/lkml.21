@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756975;
-	b=RMJrvK6t3vHibmY6UfdJpfNBeSwYaXyfrzwWE02c8IJ+iYcP6BHt2Kp6ruVGDcV++zuG
-	 VSC+BWNewIjkw1x1quqzkT40/hVX8RqwzHUKDjxmbH1zC8hms//J6zAyIwwiajN0Oqyku
-	 sM0n6uI+KqhxNX19abvIZVxVDDCYsKFuzcolvB3Rb0QUrSMo5q2SABRdm8Jre0BE/0gZs
-	 BZ37NxP7Jg73pf6tmq4HE4HLG42PTS+8aFPeuOcHCbN3Rw4gmX0D9ESwzRPWEsHMXF4rP
-	 TZm5a4USXgSVHSwI+i4JZU2qxOklulhe+SITGmZZdTMhirxZwBJAeuzuPxKDTTrlcqQ==
+	t=1796756976;
+	b=OoXw4n6ItDOAHU4qetoN+Sv8hXfhOTE8eCBishmEhHu31Bm1lQuMiRv3KOM2ZyDVfDmy
+	 IlQSWVRvq3PsihJpHSAGb+IijERvS0yC6A71p3awLkB+Zn7F5WKj7uBhNpFb+ky5szYYL
+	 5MxwXJwrHVhhXx1N8NSC+YpMWWUms8W9oSjvkmywc5DUkDrF4Z8G8ierYwhjZIclQkNuF
+	 1LBapSYoGus+I/nb2b58AGt5iTgSETAwuFGvOx1tOt+VvjBjyJ6jv/t2npdnY758g5A+w
+	 /MNcH3xhyKRHCy8Kkk8BzUDeeBLyqKX6nxWAx+vmE5W7IhRB7Pwpfz+CKi8brLfifCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756976;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dlkD069PYPafm8pzXA5YpbQBpg+7ksU5i0DP/Cl4vrQ=;
-	b=3CYgLRkpA+OJ7l2pelpbckl6t7x7fopaLCRATML040ZCuVjTWiEz4zr3LuBOsO9bWPbh
-	 sl/RuYuWZtJAki4Hj6/q4MOHDJShJjFi5XT49ewMuzIj3DM1YU52uwpHJC0Kd2ZqFqH75
-	 /G7xldMe2xskT0hLS4aB90BnaZ4nZd0FMR7LvUEIHDRB43UQkB0McQ2giJGYxKWudtHxg
-	 5K1sqPR8ruAWY51O1NwEjZhYwrw93aZ7jSmpu4vveNM2KBO7/5G9eOovh8FeGOuMUdq5r
-	 Eaa/nPdTs8fmSSlS13yt6lCbuLCd3mYyd/A4wrYnuPvbheR1J0YWV0HFRr5pwTVj9yA==
+	bh=5Gm1+JROmsv4e6lFwYmh3hfNzs45cGIZHyEBC6dNwLY=;
+	b=s2qO3DwKfi4RfEU5ilSOVoN5lO5lVmDL4imEexb9j700xCbUGZlGAUAtJ0bR25VeXIFh
+	 0iiBhncmU2pRNKZlBuOfjpZqkvob3n9WR+Fnir1Twrv+zkz9y+ON9pau/2VOLqRet/Xai
+	 ZfDp2ZErBHKnfzkx5AWBFXDa3oFyJcqU4DVZRwuo5FJ/bF3W5j6aJs53KYO+mMNtMrE8G
+	 oEuvAqWs5llYBg5QfB8JiHcDTYCltZeiJBEs9420mp/QZ2YXkCTswDCNGpRJBRHz2WYQ8
+	 kB0m5H+Jq13x/2vfoXuvgBc/LjcUV6Zvr8A4XRxHdpiOwAQ06G+r8O+fHuAizhloQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiqoiN+0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSN3RQTk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3109E606A32D;
-	Tue,  8 Dec 2026 19:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A03D606A33F;
+	Tue,  8 Dec 2026 19:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiqoiN+0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26ADD1F0092B;
-	Tue,  8 Dec 2026 19:09:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSN3RQTk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5AF1F00A10;
+	Tue,  8 Dec 2026 19:09:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756974;
-	bh=dlkD069PYPafm8pzXA5YpbQBpg+7ksU5i0DP/Cl4vrQ=;
+	s=k20260515; t=1796756976;
+	bh=5Gm1+JROmsv4e6lFwYmh3hfNzs45cGIZHyEBC6dNwLY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eiqoiN+0nD5UZXD+jcexiKzzriWQtoi7o/FQ9vxxhv3b5NcWXnArOFuFZ/XMwVhcl
-	 yYH9qaXhZm6j/xnL7Qrg11kBBrArU1IsEMZM6YiRgKX58FOyVD689B8P2JF/V29K90
-	 zmLpuehzMVs+Tnzqrebkq42aJxSZqxbC+8QLS2yO3ZWm3LE5Ifo1lnggW2/8BHPwx3
-	 NpdMlpFBNae3MfEo7UX9XXKJJe+4kqKygWvaS80pGilzPhFzZKJyIXS4uZ93mADvMq
-	 N4KxP2tOoflEvAtRUcBomVN3tb6Xx/golVBUxv5txTS7s/MxruzI71az4G+6kd/H6C
-	 scjSRLkKo2omQ==
-Date: Tue, 8 Dec 2026 19:09:30 +0000
-From: Lee Jones <lee@kernel.org>
-To: shao.mingyin@zte.com.cn
-Cc: mfd@lists.linux.dev, tony@atomide.com, linux-omap@vger.kernel.org,
-	support.opensource@diasemi.com, patches@opensource.cirrus.com,
-	ckeepax@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] mfd: tps65219: Fix the TPS65214 main IRQ bit
- mapping
-Message-ID: <20261208190930.GA12361@kernel.org>
-References: <20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn>
- <202611271217367487h3LD_GuX64e0UExSRdAR@zte.com.cn>
+	b=GSN3RQTkXRSGCFkmdenPXIl6037e1GIkWyIysHLIcOgHQlCZ0A8fn+71Ow6q8eLO0
+	 FMMb7ZHtrGXkFZqWbYVVQoF5ujcmUII3FoymF77M8zeVdoshg6EHsjvj7dMXWUU4iE
+	 P0XEXViAkLb15K7VDQ0sK2rkSoUkdXsDF91BhrFQNATz3GCm4Y9EMKVHuQTuRNt+Bw
+	 qMVyVqgptfiM0Y5xz4511Do4afRCRRg2GRVJ4vgG8E2CAAcRmPVTsKaqJTu5A8gRyB
+	 1ffN9XM9BKJVSkiNFnrfuER6K/2OiuzncyDVZELab2DM+xD4wL/LgQcwOKs6rWF3JZ
+	 ABeeP4ddLBgwA==
+Date: Tue, 8 Dec 2026 13:09:33 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Romain TISSERAND <romain.tisserand@gmail.com>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	devicetree@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>,
+	Conor Dooley <conor+dt@kernel.org>, sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	Pierre-Hugues Husson <phh@phh.me>, David Airlie <airlied@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	dri-devel@lists.freedesktop.org, Maxime Ripard <mripard@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Subject: Re: [PATCH 2/3] dt-bindings: display: panel: ilitek,ili9881c: Add
+ GPD XD panel
+Message-ID: <179675697322.1905297.15109540306313883768.robh@kernel.org>
+References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
+ <20261202211233.3024959-3-romain.tisserand@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,63 +68,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <202611271217367487h3LD_GuX64e0UExSRdAR@zte.com.cn>
+In-Reply-To: <20261202211233.3024959-3-romain.tisserand@gmail.com>
 
-On Fri, 27 Nov 2026, shao.mingyin@zte.com.cn wrote:
 
-> The TPS65214 sub-IRQ table has seven entries because INT_SOURCE bit 6
-> is reserved. Regmap IRQ indexes the table by bit number, so the power
-> button status on bit 7 accesses the table past its end.
+On Wed, 02 Dec 2026 22:12:32 +0100, Romain TISSERAND wrote:
+> The GPD XD handheld has a 5.0" 720x1280 MIPI DSI panel driven by an
+> ILI9881C. The panel module part number is not known; name it after the
+> device, as other handheld panels are.
 > 
-> Initialize each entry at its hardware bit index. Bit 6 is implicitly
-> zero-initialized, so regmap IRQ skips it without reading a status
-> register.
-> 
-> Fixes: 7947219ab1a2 ("mfd: tps65219: Add support for TI TPS65214 PMIC")
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
 > ---
-> Changes in v2:
-> - Use designated initializers for the hardware bit indices.
+>  .../devicetree/bindings/display/panel/ilitek,ili9881c.yaml       | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> Previous version: https://lore.kernel.org/all/20261107162119836VR3jHjgaOF-Np7Cmm0nl3@zte.com.cn/
-> 
-> Build-tested on Linux-next next-20261118 with GCC 13.3.0 for x86_64.
-> 
->  drivers/mfd/tps65219.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
-> index 69cf52a595d6..f65fda6acc74 100644
-> --- a/drivers/mfd/tps65219.c
-> +++ b/drivers/mfd/tps65219.c
-> @@ -262,13 +262,13 @@ static const struct regmap_irq_sub_irq_map tps65215_sub_irq_offsets[] = {
->  };
->  
->  static const struct regmap_irq_sub_irq_map tps65214_sub_irq_offsets[] = {
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit0_offsets),
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit1_offsets),
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit2_offsets),
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit3_offsets),
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit4_offsets),
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit5_offsets),
-> -	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit7_offsets),
-> +	[0] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit0_offsets),
-> +	[1] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit1_offsets),
-> +	[2] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit2_offsets),
-> +	[3] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit3_offsets),
-> +	[4] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit4_offsets),
-> +	[5] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit5_offsets),
 
-Maybe a comment here.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-> +	[7] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit7_offsets),
->  };
->  
->  #define TPS65219_REGMAP_IRQ_REG(int_name, register_position) \
-> 
-> base-commit: e8017d29067fd1310a65c3494ce1a1b492adbac6
-> -- 
-> 2.43.0
-
--- 
-Lee Jones
