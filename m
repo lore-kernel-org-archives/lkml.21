@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796711705;
-	b=5CnGhalATmoa8dJrnzs6rcwjy3XLynK2OKu12ctgI+p83nWWuFFaSHhSaNmJAdidkgTP
-	 yhd73hN5jKP9RvDbo0zzLcIbaS9Ha43qSXQwVVnbV8VAN5iQsBk6M5aG2d3SSf5T/psQq
-	 eZ0EkvXRePJgfOg68pL3VGQVWFojxHo0RZrIE9Re1YyZlkaifLFG3uV9TZgjkjeazHcaz
-	 iupYGokUumMMH4iLrYmWE2PFvpju2btQ3mEX8FmseY9q3xgU0cxuryBR1AisHVgTxNGJP
-	 ehQNC6m1a9rVPjf4vrbPCbwRrSiT3sjE7WACPq+cMmzegqH6T5ilzjLBF5Jb1bovTcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
-	b=FBKL2urLN74F55vHrnfufL5QcsdQEWZqPhdo7cW9Nb+kNPvzT18c1YNS+bMFyUBB7EQt
-	 zl3HGj4J87tkF1cGF6kqsMU1Oc9LJutY7msE4yJb283k3OT3LlJTv/yo0MJmsEALUXJAY
-	 IZmJa5TbnKbrJ1aqMye2Wi6gv3WjDuG2e1eI9xcOB3hBCwux6wsE3bXaXUOBQOgB5cFHj
-	 LXgcbT1jby4bxBr+ARUPjJjE2Zuqxzzv40swY6qMAzA/Hn7s4c83fCWjlKmaHocJzmt2g
-	 bKbfssMF7BWrMbs5QVy+Gq8i6c5RIENYsAYfEHgQfC+DfhiB5nqR1uq02sNHPUSEtdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bscd0qwy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796711722;
+	b=tj1UO1EzcOE/LOF4TJuQ8fimAQoeO5swgQysBzvnvlJCEmeGc6VMsuEJqn8FKeNoLt8z
+	 DQYz4DYUlJaq2LvO5iRhWNnwOLR8j4PrqWEPwBOnBGMGOZCVIORQYuXHbj6kkMrAirHzc
+	 HjAWeH9U/jMWZkYtuy/rbLfIN8uCTJscBjcZbaJuSKs3jBfbImG4AGcInk4uZY8Sv0IEI
+	 fsTGr4czDzwwAZPWHg5JKGsHrQ8vYAud24l1np4G+tYcVypxtnAHdo2ZH+e81A2z0MhSs
+	 jnt6+2u+DNsZfX6FV7yenpvy8wz2IBdnzAC5odEyGWoIr3VXomBbFd7y1UlVO8HmqSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711722;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8Gms3dwyFh/d+DqbM8tgA95V7noXLLynYA9BC93ZrDc=;
+	b=v+5Z3YwEde2CYqmzEkW+AoxQtFrFjrBurJU5Up6h+rz7FbAwL1DqhfMFbfWrPxyk2SQA
+	 mCXRLUbNcKYznBidFz+PI6f2QXcoE9ARydDiwxlqHqs0ZOkdLx98xRER26S9Xb51qIpY2
+	 cIQgRXZvqWG2qJ1zAL3TROksKdInFmpJuyNM1KvAKVY8Fznyi+GjsRwB+mejFJ2C5icTR
+	 wdVlAhHmRbJViZywGYP6o6POkxM40x8MdWB3KdJ/VJvb80528ysguzaLa/uphzdPRHXe7
+	 M3ztVitru0slTCBJ/39nreDuJuvu0ARoJBDgHLKpI7Y56JCRAGw40s+hSiTb1KlAPYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXloItTv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD55D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD55D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD0E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bscd0qwy
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so788811e87.2
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:35:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796711703; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fizK01ZmMQGV9Bqw8XBGx4jv7mrb/AggHjrvztVo3aaYHAHim/hbi+D7m4GUxyFLhM
-         uiL+ZeaC02xHVXdbnGbxLQSlQuILt7n/lHIR6pFVwWYA6tDhd9sjqZwXC9aR9qkjA8aR
-         gLX3tG9U7PmXt+R257EQvXIcYmAL0pgxcDwY7L7yV/fNW7ZuX1Xkj6FenOhlGzmolSq2
-         hrFO0gHfsGzBAl0ocWtlb3H7CeV7fyztl0fanYvP3GnQ3bUJZ2L4wiWeUdrAEQAL0zfP
-         0pX/DgPOlz10hG45qm/kcOaHEVwkestG4v9SOhoj3l5Bbdrf38XItr8Gxd7K0RbSIWVI
-         M1SA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
-        fh=YOczlzUO6OxYhQNYH3AwXhCaQqlG8QZhnGVIvLP6Mr0=;
-        b=oEPPeW8hmXu9s3A/yG5gb+e5i2w4kTQanh2tbcQNlfDwqyH1HtMQAfoFfZkQ7ord3W
-         oEgsM6T3K83BEVh1FR3wnZIuGVfvrIJw/tDyx88xK4TvJJvfVLCzxTHl4E/UPA6eR4QB
-         mbNqosrnwVTK9ElERHnk/P0Mzk3seleW8KKOYsJCA5vxEZLKRacx0x5kH4L6FzmSymzA
-         wFPztAjzX0IVrMqJr6vtCVTviRg5vxBsyu/Bfb0mtetmbieUenTXG2GQS5CqB5kAJA6M
-         POYXO+DcKUAMUjUVGx/ZeGF8J28mZOgx0Y7blZtCHXf3DhrrUA7fRLqktet8hKUvuQAm
-         HPfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796711703; x=1797316503; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
-        b=Bscd0qwyGNYGEd++z23rEA47D0yZr2AQYP+SXeEqjsu9YDpwjJrB2sPUCP91z77EK4
-         HgE2Hptl2vE+EE4gSeWRuvH5bdKy+TMLVgOPJvL01uac3DD4nHx15+VK8RwKonBBe2qi
-         eTZIlGjLQQVsav5oahc+SMCnRchP2sP3o6qtA1n2feVauJjpZcbNHUw60TjlYswLC7Yw
-         3263S/ZaPkLZZcG8zWWnAtvJlDWLBxpdL5sIAYgFtbblm8Bc4+P92U2HLWHlyN/epnlY
-         Sc0anM7056CG9yB2XhpbCSKeQO+dS17xRJPokIUGUk552f2BpFkmfa6c7OLyPoPshRVa
-         83eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711703; x=1797316503;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NYAupvWh/CPSdvuzmfssVwPp/PWdvsI39rhaDgo+d7A=;
-        b=snZu0VJ7zoGc4lpwT1W4eigFTx33V3177E/07tBeiMwIoWwMj73ZMonocU0jC+6Piv
-         hJQ7/LCFTC0Ige/9hTZzPfMgfr4+o8CuJM3LOUs/kUkpf5bv5Q6nZsKoTj0XlgmexhBp
-         /KjR7Lke+QmRxJiC5U7fGv9LB91X5MQxM7vwK/VFpljuxPSwVORITPm3MLeWR+guV7It
-         Ud7oojQQofgcNsAkBBuNn2bNkzr/JFnKxIiONRQCP3QUgVgyQU+3SV1jrGZ0sKGiTE8I
-         w+iFXSO6ZUTVX72tH61yWA+GIDHe0phR4f4Jj6w1GoOKRjWJ4r58vqQYHrTla4LwklDp
-         AmyA==
-X-Forwarded-Encrypted: i=1; AL+hErHbOSyK6f6fw+WS2k4G5qSq8P4qnJxNaK9rkGOMEGsThXiwG670iyp0xSpw6coFZR+3GCLagkeBrgiiFuo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8CkmeOJnipwiRfLLkrJXLi36D/V8Quc8Ie1vvr7zgZdNL4BGu
-	NUwKG/RxNMHtHQxmrwCh2k2PTx0Z4how6dbfxwRZeBrfHDQ2XARxQAjvphaomhAWz6NsOyE++qq
-	xXX+Z7Ml1a7xSoKxzoC0Dm9RGfksLydc=
-X-Gm-Gg: AZFdTZeqCd5ecp1w773vD/cp6rbX2S3ghq+XvTsCZMqI7dEx6KJNC8t02l6+cGBoEBZ
-	HSotqd9xUmVcvVESNu+4sTG5jggb6wLeUSErft/yF8win7UrGOTX4uylfBwWek1Ey9d7GuMicI1
-	SjCsvVVPwH6tY2R4TSvV3ZAylMiLIOHmDeBvHowPv/2oD4SZ8GaiuqGAAo+UpXIzUoZYDt8GHVX
-	nOsiFoSbOT/VtZpRIR0ktPIiLYru0BAggrgZGaeG6g9vYetYqDi7sW3fH+16x9yZ8JoP1zldT9Q
-	rfIWQEdr28IdkSafqHSl387UVcUpQ7j/aHsnwjFc5PM7f8xhDYWQgVDlncrQUfMRqs94Hx8+V1p
-	gzUmUG6GBGX4G8oZrMsInVAwE0KtJ6SDJOYARdQ==
-X-Received: by 2002:a05:6512:32d4:b0:5c3:a0ef:e2a7 with SMTP id
- 2adb3069b0e04-5c3a0efe4e3mr1248331e87.21.1796711702801; Mon, 07 Dec 2026
- 22:35:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXloItTv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5761F00A15
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:35:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796711722;
+	bh=8Gms3dwyFh/d+DqbM8tgA95V7noXLLynYA9BC93ZrDc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=AXloItTvS7DnVcPPfQ2GhW6poxbY0gIrx8NPvjBPJbZ0lTkSxFxZOYbsYzFrxen9/
+	 zNPitHKyDeWK1bdreg3WNVALuqAzOT2HWd9U63e8umrJYdzRolm9l/iYtKyKX5ISQP
+	 8SPzYgiHi7mTieN/vCdib/x5kNxXatY8g+dABX3YqRZE8/EkHLjOY7q8J6EoyPP0Uu
+	 uzGDOGmV9pLg8w1TEmEP5jJEYx2wZ/CV5FUcrvch2Zcvo+zczK1hOoZ6p+l6X0poVj
+	 PDN0mKTLB/r5FQSiDiRb6+NRE/RypkmJR2C9l5nzT1sAA2NLbz9kenO09sk99fVyuM
+	 0kcqqgDHNkB7Q==
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921e822b7f1so47713526d6.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:35:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE7OuJtGJGkN8L6oVyuJqTNuaKvhJcNXBwE/xGbk7sa4XZllhhj1yIinCrKEk+vy5HZNtWYpM3wDNwWwzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFz5EToVk3CnYN+eFCgUF+AoXJTKH1b3oc0LTqw8y38S7ihgvFZ
+	8jb23bkqwPtPWUpPc1gHFBSU1L0ujotJXSMEjYS/sGw2p3DS2q/NDfQh1tVLya7Uk7Dn6aVKS3z
+	CyKtWExFPlfctfRM3Z4CCe5NIZFGz2fg=
+X-Received: by 2002:ad4:5c82:0:b0:921:2e2d:2a7f with SMTP id
+ 6a1803df08f44-921e245179fmr183166806d6.14.1796711721195; Mon, 07 Dec 2026
+ 22:35:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,64 +59,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-9-kanchanapsridhar2026@gmail.com> <axcHGVsHU-iawF6f@google.com>
-In-Reply-To: <axcHGVsHU-iawF6f@google.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Mon, 7 Dec 2026 22:34:50 -0800
-X-Gm-Features: Aa3M54oS-yIXLyOdfeaxiuT5ObddpTBJunrdZVMrfi6OqrOlJWEeQ4Osm_Al-ac
-Message-ID: <CACpmpod+5phh_L9Xjvh-8Hg4wCvvwDLh=DKMpJb2iEUqOi1W6g@mail.gmail.com>
-Subject: Re: [PATCH v5 8/9] mm: zswap: Refactor and optimize
- zswap_store_pages() batch operations.
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+In-Reply-To: <20261202084826.2131931-1-youngjun.park@lge.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 8 Dec 2026 14:35:09 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com>
+X-Gm-Features: Aa3M54pHCc-g-6uoe1lLIWOQ2K_s3CNm9h3cQ33vb-L_D8DkliKaDaU6xJY7DaU
+Message-ID: <CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com>
+Subject: Re: [PATCH v12 0/3] mm/swap: swap tier phase 1: priority as tier,
+ per-cgroup via debugfs
+To: Youngjun Park <youngjun.park@lge.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 11:22=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
+On Wed, Dec 2, 2026 at 4:48=E2=80=AFPM Youngjun Park <youngjun.park@lge.com=
+> wrote:
 >
-> On Mon, Nov 30, 2026 at 09:37:10PM -0800, Kanchana P. Sridhar wrote:
-> > The various stages of zswap_store_pages() are broken down into routines
-> > that work on a batch of data when a large folio is being processed:
-> >
-> >  zswap_init_entries()
-> >  zswap_tree_stores()
-> >
-> > The struct zswap_store_context is used to pass constraints and data
-> > among these batching components. The resulting code is highly simplifie=
-d
-> > and maintainable, where each of the batching sub-routines of
-> > zswap_store() can be optimized modularly.
-> >
-> > For instance, the zswap_tree_stores() now does the zswap atomics
-> > counter increments, getting pool references, getting objcg references
-> > and objcg zswap charging at the batch level. A new
-> > obj_cgroup_charge_zswap_many() is added to enable batch charging of
-> > compressed bytes for multiple pages/incompressible pages in the batch,
-> > in order to accurately update the MEMCG_ZSWAP* counters.
+> This is v12 of the swap tier series [1], reworked after the v11
+> discussion [2][3]. In this phase 1, a swap priority is the tier, and a
+> per-cgroup maximum swap priority is set through debugfs.
 >
-> Too much is going on here. I think it makes sense to batch objcg
-> charging/referencing, and pool references. Please do those in separate
-> patches, ideally with incremental numbers.
+> Motivation
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 >
-> For the other refactoring stuff, I don't see the point of having them,
-> at least not in this series. I thought zswap_tree_stores() would hold
-> the xarray lock once and inserts all entries but it doesn't seem to do
-> so.
+> After the v10 discussion [4][5], I would like to first land the parts
+> that do not affect users, before anything touches memcg, with two goals
+> in mind.
+>
+> - Make per-cgroup swap device selection possible.
+> - Serve as a bridge that causes no trouble when the tier interface and
+>   memcg support are introduced later.
+>
+> Swap priority already gives us a tier-like structure.
+>
+> - Devices with different priorities are used in priority order.
+> - Devices with the same priority are used round-robin.
+>
+> So each distinct priority is one tier: a round-robin group, with
+> ordering only between tiers. The existing plists are already sorted this
+> way, so this series adds no tier list or new field. It only filters the
+> existing allocation walk by priority for a given memory cgroup.
+>
+> This is phase 1. When tiers are extended later, the same view holds: a
+> tier is simply named by (or replaces) its priority, and the debugfs
+> limit becomes the memcg interface.
+>
+> The swap queue of the per-priority allocation series [6] is such a
+> per-priority group. I think that concept could become the swap tier, if
+> the discussion goes that way. Kairui, Chris, Lian, what do you think?
+> Whichever lands first, I can rebase on the other.
+>
+> Use case
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>
+> Interactive groups should get the fast tiers, and batch groups should be
+> kept off them. A top-down priority limit is all this needs.
 
-I had explained in response to Nhat's v4 code review comments why I
-decided to do any xarray lock optimizations later.
+Hi Youngjun,
+
+I'm also thinking about another use case. On Android, for example,
+people use zram, which supports writing idle or incompressible pages
+back to slower flash storage.
+
+If we view zram as a faster tier and flash storage as a slower tier,
+this model essentially allows data to migrate from a faster tier
+to a slower one.
+
+I'm not saying that swap tiers necessarily need to support this model,
+but it might be worth considering if we want a more generic
+architecture that could also work with virtual swap.
 
 >
-> Can we drop the rest?
+> Per-cgroup swap in debugfs
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+>
+> Johannes suggested [2] trying swap priority as the tier. Based on that:
 
-I don't think so. The data posted in v4 and v5 clearly demonstrates
-the latency gains from a) store batching and b) compress batching. It
-would be great if you can take a look at the v6 data I will be posting
-shortly and let me know.
+This looks quite clean to me. Sounds good.
+
+Maybe I'm overthinking this, but I was envisioning a swap tier
+architecture where data could migrate from faster tiers to slower
+ones based on some idle tracking mechanism.
+
+For example, in zram, slots that haven't been accessed for a while
+can be marked as idle and subsequently written back to slower flash
+storage.
+
+>
+> - Patch 1 introduces the swap tier as a swap priority.
+> - Patch 2 skips tiers above a memcg limit in the allocation path.
+> - Patch 3 sets the limit per cgroup through debugfs.
+>
+> The effective limit is the lowest one among the cgroup and its
+> ancestors (parent 50, child 100 gives 50).
+>
+>   # swapon -p 100 /dev/nvme0n1p2
+>   # swapon -p 50 /dev/sdb2
+>   # echo "/batch 50" > /sys/kernel/debug/swap/memcg_tiers
+>
+> /batch now uses only sdb2. Writing "max" removes the limit. Limits are
+> keyed by cgroup ID; a removed cgroup is shown as [removed:<id>] until
+> deleted by ID.
+
+I'm fine with using the cgroup path. In MGLRU, however, the current
+debugfs interface uses the memcg ID, so I'm more accustomed to
+using memcg IDs :-)
+
+Users can write the following command to ``lru_gen`` to evict
+generations less than or equal to ``min_gen_nr``.
+
+    ``- memcg_id node_id min_gen_nr [swappiness [nr_to_reclaim]]``
+
+
+Either is fine with me, but is there a particular reason why you
+prefer the cgroup path over the memcg ID?
+
+Thanks,
+Barry
