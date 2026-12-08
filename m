@@ -1,143 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796706268;
-	b=4I2L5n1YqP+GHLBSheOqYdtAh8po51wwwTMLN8lULUdYlYuhPH8Xtw+Ozz27hsaqERpB
-	 tOk/6XnOo6UfJpK1O2fC7bqnrjPQxElYTQhiQa3SvstQgx7VsvtgJqEAFz3VZ3lwqMm1E
-	 rE7vsCm6Yzkc5yHD+mOU0omz1YUE82Ts4D/hnfTHJx+KjdDkyEYxFciNvDxk9PjfElS9B
-	 Tf+SfbuRCYJYghKANy+Ze7vUbmWAddlBhgjX9e3WyaDS9i0r9oztYKIBE6syZvURNHmo8
-	 s+XtTdhgAD9/xOiLkamigv59xRMsh353356nnlehETgxH1n6aTQ1vDZc69hxnXg0X5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706268;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:CC:In-Reply-To:
-	 References:Subject:Message-ID:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YCAD5hAWggv0WZubLDOhT+sqpmfUMy2Ha6E7Q5ZPaLo=;
-	b=H+FDw/t6JXmHR9E1zzlCDRZRIgu9xT2lJn7wiC6pTO+0/YtlRyuG8BwSPVTXHtne8fLO
-	 yjBKCGWCvaQ8QOJXHjWKBbORjgfavqoF2cyeDKBOWiXxWRACX/LdZ2Xjg3u+4xfG5IrRU
-	 Qf8hOhs46nFrj/MQlck6iA8oyzGgxPNFsvO667Z769IhSHmOBB2pgdnNHHs+MNjEHRt1K
-	 mm0kQ2bciwLCm0TIZrxH6W61tbBaG5X6T6lRADcOjoYKdtdB3SLaouQaHX9aGKqNUcCbj
-	 lvWtfF8lQkiayi4oVJypoIsDVltYOuSOwpSW7zr6yKkOeuP/2Fx3h8hMwv9cxprf2QA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=NDSNHkXW;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=VfmGgqJT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796706269;
+	b=r9VcykSMN5fs1/ndt35LX/D1MSLM4uulOco9yYslqrXW7bowIS1azIklUI4mDdRwtCsl
+	 wOVDGXMZPLTBEBBvLFU2Ada0zyrkfzuVoG3TxuHZ/72n8Hmoma4JjsmhKkxM+e4ovGQdU
+	 oz6Dc7KQDz4DdgkiYUg5OG4uBPqKIhHeQSwubyNUYsb2HOMFs8fmEIQaroMkNB4cgUmjt
+	 UroqQ0po3Wie4NKr/zr1zpKK3lVb4DJACHp9d9QqRzT26qn+b7CokDXTJcJOzD+C7qYSz
+	 4ZZp+cenfza4MetsoPhxjX/WsEvOYFBTyoWTtaG/+z1oGJ94tNa+UOwcVa6Bq3xA4GQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706269;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=a2aQktGspIuK40LFrCjIayeMNtK8MfRGVVo4aaFJ48A=;
+	b=UxQ4oQv2lqizooWsEKMiyuk24vNDamrD+6kqiazEmtbVcA4l/qvEapDIwC1hVQ1Xzx7h
+	 tLDwO6Tu0mm2VlHydBLvqhdWUP8UXUheFQxujrIwCENuATO3+gaH0HUQs19kMlHmwaMQH
+	 IWb+NLU/w6GcniZHd5ROsSClshnryzdTbpcydRdtapsBO9TsiixNQOy8OsT0V/oVxv107
+	 bMY8W+OKelPwU6AxVGmgEihCL602RwKJwXTDNqKC+MJ/DlVjZ9D26MFzYhN6wDvne2TRY
+	 yFgSf5Ss9j+fLEfb6pA/wGstOjUjMv2htKeou8IEXtpzIBV0TrRf+EQmD6b5fhvOOTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgeIgpgd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBB8606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE72606A330;
 	Tue,  8 Dec 2026 05:04:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CBB8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=NDSNHkXW;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=VfmGgqJT
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B81j1K41104688;
-	Mon, 7 Dec 2026 23:04:06 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=YCAD5hAWggv0WZubLDOhT+sqpmfUMy2Ha6E7Q5ZPa
-	Lo=; b=NDSNHkXWWp7pJy0Y97IB95J5le7FJsMI9dnnLRIpqz7ZS3WWXpCCjPK4v
-	MTJhH9mApas5TLTEkcUQ3Lv157UkPPitCKQvQztjuqsIWvcgcUCJ+/wRSfuLuRjM
-	cbQTgzimOUY+0jhBPwD0y8W5PwbIeFUShYGlWkxHpunXAu7ahv4YOZ0OjG97nmLd
-	L0I5KwDmcjDVJzEKMsuc6KiJc6KDs1SaIdw3DaaBuSDjR4ovwXOVca248s9yfLT2
-	XCS6XCidQidB6m3H7TaLz2OCqZoVhJRCS1H/1rFTgdlbMN922/LAZuj9az8opxBX
-	MCAUDZ2pE5/LYICU738HDco3sYMvQ==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012043.outbound.protection.outlook.com [52.101.48.43])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4je8gp8qrf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 23:04:06 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FBH7HIxtJbFCC3W2XKEWNFaMldXm70O+u/kxAl++igfOUZls44gCNWFsCq7TdxYWnv74yhPCPFYkJQbGxoZN8oK7mVTqEwyuovP0t962Xme4LPpTsgCgRqoXsMWTSFHmjkSdbLfEMiQUIk2CH5G8cfp1VS2oyxqRoJ01y/LlNHTbv5iBrnwkO2JAy4h4a084sQbK7o9d34oJj9wYhgx4jVM3TLAceZWYh43G62IsUso5afinoXV1JXsmsQLy2ix6K5zkk2ilFje54qKb6rn194DxCpKdXIrE4KiKzRG0cldGO7HWe9VMZVuafDw2v6Bjrp4iEtRxImcSgFd+4WiIHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YCAD5hAWggv0WZubLDOhT+sqpmfUMy2Ha6E7Q5ZPaLo=;
- b=mgTTW8EbzoQlr1/dQV/ioS0fUdPYLS6uGhDiYchLRBW0/FvXK7ukPsKeXciSmifmzrtLfPr+uQhOM4TBtBC1fUbgcrgct6G+Dsa0c/fQPjCVM6ofd9sC8zUVDQXeRZP0OgqhGijCq99qKDOaXcbWrygvcbPt4PhwuLn6Jkc0VadZOcpsvr3ufMmsauqD3h1EOuCiSxJi255IuK02ux7QlkmtTg18UNggrxxSqNkdBID0iQmKnMZ9PgrtwF1+6vIs6HyxqkDzqBfi2LfWGFNXFY0fJON6PoXpbnMiQ65/8BuyYIfy+01XsjT7CTCyCusqOxPBaucJlgpH+JqZjcSSZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YCAD5hAWggv0WZubLDOhT+sqpmfUMy2Ha6E7Q5ZPaLo=;
- b=VfmGgqJTozVGLtT7SpbmEw4O+08I+/cnW6IGIsYVZi3oENkLc+4Lm9i93+TKIaP6mhwprKMU/qA+8eCRYgcRDxAxSXspNnt/GaNms28Z+jQ2QymwXi250ZbeEuP2sJfIVfVM0w89e/WnjiKE8/ZZj3oVhgeMynbuJpSRmJhTeFM=
-Received: from PH5P222CA0009.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:34b::14)
- by PH7PR10MB6107.namprd10.prod.outlook.com (2603:10b6:510:1f9::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
- 2026 05:04:00 +0000
-Received: from PH5PEPF0000002B.namprd04.prod.outlook.com
- (2603:10b6:510:34b:cafe::5d) by PH5P222CA0009.outlook.office365.com
- (2603:10b6:510:34b::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 05:04:00 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- PH5PEPF0000002B.mail.protection.outlook.com (10.167.243.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 05:04:00 +0000
-Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 23:03:41 -0600
-Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE203.ent.ti.com
- (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 23:03:41 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 7 Dec 2026 23:03:41 -0600
-Received: from [127.0.1.1] (uda0132425.dhcp.ti.com [10.24.50.130])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B853Y2W3694982;
-	Mon, 7 Dec 2026 23:03:35 -0600
-From: Vignesh Raghavendra <vigneshr@ti.com>
-To: <nm@ti.com>, <kristo@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-        <conor+dt@kernel.org>,
-        Yemike Abhilash Chandra <y-abhilashchandra@ti.com>
-CC: <Frank.Li@nxp.com>, <s.hauer@pengutronix.de>, <kernel@pengutronix.de>,
-        <festevam@gmail.com>, <andersson@kernel.org>, <geert@linux-m68k.org>,
-        <dmitry.baryshkov@oss.qualcomm.com>, <arnd@arndb.de>,
-        <ebiggers@kernel.org>, <luca.weiss@fairphone.com>,
-        <michal.simek@amd.com>, <sven@kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
-        <r-donadkar@ti.com>, <devarsht@ti.com>, <u-kumar1@ti.com>
-In-Reply-To: <20261130061226.830617-1-y-abhilashchandra@ti.com>
-References: <20261130061226.830617-1-y-abhilashchandra@ti.com>
-Subject: Re: [PATCH v4 00/18] Add DT support for CSI2RX multi-stream
-Message-ID: <179670616786.717138.12341532352609143546.b4-ty@b4>
-Date: Tue, 8 Dec 2026 10:32:47 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgeIgpgd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2177D1F00936;
+	Tue,  8 Dec 2026 05:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796706268;
+	bh=a2aQktGspIuK40LFrCjIayeMNtK8MfRGVVo4aaFJ48A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CgeIgpgdfuV5fMePMZzBvzbFtRctGkzGSCcpikPnonzZL/ScJbgtkf9bZ0Gi0xk9R
+	 hwbffNRf/VNmGNLTPXIfoXbBwu5P1X802cbdg3RFW3osUR6x4Fq2kCv8yis41O0Hyr
+	 AT93VaESt2WIDPt1M00/3IglwQDtUtuoHW5JAUmO+j1MvVboO/UIqoy/V5KZjbsQWC
+	 GZyZYHPADsgKb3RD/BAHwTENWeuqEw8mZp4SqgS7wDxy+pWdkR0qkwVWytNJeu393n
+	 0gPtLtH74V5LbK1UrokdobxjAdFqpfB4uRKWOyQj9BPW1AZTCQerdTauQMNzPVavPe
+	 TPrx3it46p4bg==
+Date: Tue, 8 Dec 2026 10:34:18 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+Cc: Alex Elder <elder@riscstar.com>, bhelgaas@google.com, robh@google.com, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com, 
+	mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Andrea della Porta <andrea.porta@suse.com>
+Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
+Message-ID: <axeNsj2UpTgSCjji@debian>
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <20261105212412.591931-2-elder@riscstar.com>
+ <179665171109.82809.12982423677725704055.b4-reply@b4>
+ <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
+ <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,137 +64,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16-dev
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH5PEPF0000002B:EE_|PH7PR10MB6107:EE_
-X-MS-Office365-Filtering-Correlation-Id: 16d826d0-b390-43ad-8528-08df54e8abee
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|7416014|261009223027099003|13003099007|18002099003|22082099003|56012099006|10067099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	/skUViurnKmFgrL65393uK9yAdaPPIPicVFzTWxb1Jfs9vmjtRiQfdKax8i+zEmA86l7Ux008whk3vqjJ17GHhSEdn+Bzd1M/8BiG2xbzL7rzgA0wT017zkhJvx1KoGHVE+9OzjB6HZJBDSM+V6Zr666/IjNgtzAV61KF7s3OXb8WPYJpiK88iMW48/8VTTmcCTC4Tb4MoW781CUAjAVqGYy76eg2nJTvo94bTWvfAqAjHtDffyYub8hbJIbWCmv36ra9TyA2dAuw7CFBr37enx3Dx+z3RtOwqmaHFrgySjBYpdCr+3/bSd97HCD+xT1pfCQbAC5PzigKH+6Kll3MhZcjx7RVCQ7frjiSAyBcWzNgfotLY4MfKLwuxDF8CeleFnYWgxb7+0fzG4Cse8L7g7k0FmWnvg94Gx0qHRk/JJfINLitrYN4lWV//qXe6kZVfjyY7u8X9MVS+WKv9oeUm6s+vwy337CVVZTy3Z1OsMlx/Xuhhfgw/XIp+3Y4NJVfEQtwYJ2v1vmIBdRYDCU7TPtx7z7KGJ+Hw7sXLt7h3d63ff8ztnmrF4zioCL3EvJWzCfW2I1W/chL3ld21FwZusRZtz6Kf84/NtFwqbtI0bYCLTNAr5m0T5lKlSoztn69tCYR1QjCZsXNftEbdopBw6Q88CH6p/RnJ0pcabhjLI=
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(7416014)(261009223027099003)(13003099007)(18002099003)(22082099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	gIk+v+dq+vXXlD43/fvfKm4q93tD17tduI38+JY9w0thzWliHEYsFg5W/9SPVBYu0Ji0omEQJdYNSb09tIquFUm1MOFalZj/TnUzEa0mSWPA3Z+W6qb1vyiIq5qyRrrCkFv5YMsClhs4p02KGdhqfstYxk5YlvMBFgXwgvIbvsH06lVqy30w2t0/T1pPBO9Rfww5tO83WGebcDKckHZl73YOZcVrDa2etjEUXsBoQkcSFsQbGuuvDJEmepUBr2jdKzzNQCPsAraVNwsqg71vQhWzHcPGBO4h6r/myLc3XScRIDojLgODMBinFoYojS2i5ej1QRyLhQaj/Mm3yk8gEi8RKTQk9nPv4Cuvk6XTTPZbreneeo/QRwB3Qbp9nio/ywBND1pT8U6lkjOWV3rKkCJH2Zt+d4VSI9ZyXdpv4C7aQciEBFcppS8g4aaABUqQ
-X-Exchange-RoutingPolicyChecked:
-	XtKD3bauZ6ehMJO/SaaK6gI7qqrCGtcqSnfExFutq0/hBMuz0X8VLgrEUBdVreW+acHZAMePQGSx4WtLnuLmH2EVTUJzsL1xi/Hq4WDCQDSrV+dsU1j9LIgWlUfpjTBrpyAYJuSqx1NTGFmARwug45/uNnDDu8RXbQatNbgCl0x0++sveINacUiEBzy0uleGdmifO4e8G4Y8pHm8X3zjkkZAwdcSsgg3Fb4bmPhjgSoNUXC14kFq9oFypuiyVrI99ViUV4Ug7GoB3wjFXLYNgTLz5/x38RvLvOpSiJI8+4T6K8Z6gENS3xqmwMrZBMK0Pys0oJBQWqRFCrF3wdxB3w==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 05:04:00.2597
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16d826d0-b390-43ad-8528-08df54e8abee
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH5PEPF0000002B.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB6107
-X-Proofpoint-ORIG-GUID: JLkVivWOTcHzqmfD1-WJYXSLZYS5kkDA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxOSBTYWx0ZWRfX5e4OLqPMTWle
- b3pqK4/gZJK0/wJmdfxLNjSiVb8n/R1vL7htIMWOkWbfkQecntiuukwbJWPtH757Tsdh1XD2jvm
- ZVxQ6q7GtfSCI/6KCkmJUAv7jmer/dC2Suf0mLP35gdFpKWxG0FQIhFwiOoPvayv2h1w1wgFijz
- buVwe8FzeyjSXOylx4aSDxil84ypyoNC1LVqv6dSeNNwo+GToCwLXcokT+OAmMB4sQxBOftXGec
- alcDlsHt1ERGFeLNGgsSv9IKAlPWeyRaBZb2opPSMYhq+1RPSrzwdtMKl+MIGhBF3sZ9UeKaVg+
- bDzjvykI/XkvkNEN/hxAWfZfabcQwndPzoqXUefMgNNH2nH1sNk4LWV0kTNNubh06UyxSYEr6i9
- WwZ/8naltvRkRGcKdBRZqaeGHPuN/Qd65g8cy9mXQomKOkJaFAJgkiUqVHDnCSL0W30VwqTSN/o
- mrRFh2umzkOtWKL1Fcg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxOSBTYWx0ZWRfXw9qmXKqI332/
- lsN0bQfRMb5HDknHWbNX8U6ppA7E1Mk01uIBsEWs4Mwo9oqe3hcPHM6rZRTB3N//jjoqi5XmDuZ
- h4vo1Buuud2E2ap2jMAeKqS7OsVSJzk=
-X-Proofpoint-GUID: JLkVivWOTcHzqmfD1-WJYXSLZYS5kkDA
-X-Authority-Analysis: v=2.4 cv=HMNWhYtv c=1 sm=1 tr=0 ts=6b178fc6 cx=c_pps
- a=5ROfPwdIRWh2zNeQ7OwrBw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=VNlxUXigRVVQGAjdgX8A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080019
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
 
-Hi Yemike Abhilash Chandra,
-
-On Mon, 30 Nov 2026 11:42:08 +0530, Yemike Abhilash Chandra wrote:
-> Add DT support for CSI2RX multi-stream
+On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
+> On Mon, Dec 7, 2026 at 2:57 PM Alex Elder <elder@riscstar.com> wrote:
+> >
+> > On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
+> > > On 2026-11-05 15:24 -0600, Alex Elder wrote:
+> > >> Move the bulk of what happens inside of_pci_prop_ranges() into
+> > >> a helper function that builds up the value to be passed to
+> > >> of_changeset_add_prop_u32_array().
+> > >>
+> > >> This helper will be used in the next commit to build the ranges
+> > >> property for a statically-defined PCI endpoint devicetree node
+> > >> when it has a "pci-ep-bus" sub-node.
+> > >>
+> > >> Tested-by: Andrea della Porta <andrea.porta@suse.com>
+> > >> Signed-off-by: Alex Elder <elder@riscstar.com>
+> > >> ---
+> > >>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+> > >>   1 file changed, 83 insertions(+), 43 deletions(-)
+> > >>
+> > >> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> > >> index 702675672fbc5..b202f45b3660b 100644
+> > >> --- a/drivers/pci/of_property.c
+> > >> +++ b/drivers/pci/of_property.c
+> > >> @@ -8,6 +8,10 @@
+> > >>   #include <linux/of_irq.h>
+> > >>   #include <linux/bitfield.h>
+> > >>   #include <linux/bits.h>
+> > >> +#include <linux/ioport.h>
+> > >> +#include <linux/slab.h>
+> > >> +#include <linux/wordpart.h>
+> > >> +
+> > >>   #include "pci.h"
+> > >>
+> > >>   #define OF_PCI_ADDRESS_CELLS               3
+> > >> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
+> > >>                                             ARRAY_SIZE(bus_range));
+> > >>   }
+> > >>
+> > >> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
+> > >> -                          struct device_node *np)
+> > >> +/*
+> > >> + * Build a "ranges" property value that defines the mapping between
+> > >> + * child and parent PCI address space for each of the given PCI
+> > >> + * device's resources.
+> > >> + *
+> > >> + * Returns a dynamically allocated array of u32 devicetree cells, or
+> > >> + * a null pointer if allocation fails.  The cell array is built as a
+> > >> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
+> > >> + * byte order.  It is suitable for use as the value of a PCI device
+> > >> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
+> > >> + * The total number of cells in the array is returned in *count.
+> > >> + *
+> > >> + * Caller is responsible for ensuring the returned pointer gets freed.
+> > >> + */
+> > >> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
+> > >>   {
+> > >> -    struct of_pci_range_entry *rp;
+> > >> +    bool bridge_device = pci_is_bridge(pdev);
+> > >> +    struct of_pci_range_entry *entries;
+> > >> +    struct of_pci_range_entry *ep;
+> > >> +    u32 resource_count = 0;
+> > >>      struct resource *res;
+> > >> -    int i, j, ret;
+> > >>      u32 flags, num;
+> > >> -    u64 val64;
+> > >> +    u32 first;
+> > >> +    u32 i;
+> > >>
+> > >> -    if (pci_is_bridge(pdev)) {
+> > >> +    if (bridge_device) {
+> > >> +            first = PCI_BRIDGE_RESOURCES;
+> > >>              num = PCI_BRIDGE_RESOURCE_NUM;
+> > >> -            res = &pdev->resource[PCI_BRIDGE_RESOURCES];
+> > >>      } else {
+> > >> +            first = PCI_STD_RESOURCES;
+> > >>              num = PCI_STD_NUM_BARS;
+> > >> -            res = &pdev->resource[PCI_STD_RESOURCES];
+> > >>      }
+> > >>
+> > >> -    rp = kzalloc_objs(*rp, num);
+> > >> -    if (!rp)
+> > >> +    /* First count how many resources will get a range property */
+> > >> +    res = pci_resource_n(pdev, first);
+> > >> +    for (i = 0; i < num; i++, res++)
+> > >> +            if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
+> > >> +                    resource_count++;
+> > >> +
+> > >> +    entries = kzalloc_objs(*entries, resource_count);
+> > >> +    if (!entries)
+> > >> +            return NULL;
+> > >> +
+> > >> +    ep = entries;
+> > >> +    res = pci_resource_n(pdev, first);
+> > >> +    for (i = 0; i < num; i++, res++) {
+> > >> +            u64 size = resource_size(res);
+> > >> +
+> > >> +            if (!size || of_pci_get_addr_flags(res, &flags))
+> > >> +                    continue;
+> > >> +
+> > >> +            /* Record the size in the range entry */
+> > >> +            ep->size[0] = upper_32_bits(size);
+> > >> +            ep->size[1] = lower_32_bits(size);
+> > >> +
+> > >> +            /* Record the parent bus address from the resource */
+> > >> +            of_pci_set_address(pdev, ep->parent_addr,
+> > >> +                               pci_bus_address(pdev, first + i),
+> > >> +                               flags, false);
+> > >> +
+> > >> +            /*
+> > >> +             * For a bridge device, the child address matches the
+> > >> +             * parent address (including its flags cell).  For an
+> > >> +             * endpoint device, the (flags) cell contains the BAR
+> > >> +             * number, and the two address cells are zero.
+> > >> +             */
+> > >
+> > > The encoding of the 'ranges' property for an Endpoint node is not properly
+> > > documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
+> > > of the property is documented, but not the actual encoding. So the driver is the
+> > > only place where this property gets a proper definition, which is wrong. This is
+> > > present even before this series, but since this series touches the same code and
+> > > tries to extend it, it is the high time the property gets a proper
+> > > documentation.
+> >
+> > I agree with you.  The 3-cell "BAR addresses" are clearly different
+> > from 3-cell PCI addresses, and I think it might have been helpful
+> > to have had that better documented before I began.
+> >
+> > So I will take a shot at documenting this address type (and
+> > the use of a PCI function's BAR number in its first cell) in
+> > "pci-ep-bus.yaml".
+> >
+> > Is there anywhere else you think it should go?  I haven't really
+> > reviewed this code for a month or so, but if it seems like the
+> > code is lacking a good description of the format I'll try to
+> > improve that as well.
+> >
+> > > Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
+> > > define the encoding. Especially, how cell 0 should be defined and cells 1/2
+> > > should be zero.
+> >
+> > I'm not sure the last two of three cells is required to be 0x0.
+> > It makes sense to do that, but it seems to me *someone* might
+> > have a reason to use a different BAR-relative offset.
+> >
+> > (Maybe I'm missing something though--please correct me if that's
+> > wrong.)
 > 
-> Support for multi-stream in j721e-csi2rx.c driver was merged recently [0].
-> Therefore this series adds the corresponding device tree support.
+> I suppose we could also have more than 1 region defined within 1 BAR.
+> I would tend to define that it is 0s though and we can relax it if
+> someone needs that.
 > 
-> Patch 1 is a cleanup fixing indentation in the existing CSI2RX nodes.
+> But wait! We do document that the cells are 0 already:
 > 
-> [...]
+>   ranges:
+>     minItems: 1
+>     maxItems: 6
+>     items:
+>       maxItems: 8
+>       additionalItems: true
+>       items:
+>         - maximum: 5  # The BAR number
+>         - const: 0
+>         - const: 0
+> 
+> The schema defines the encoding constraints which is better than any
+> freeform text. So what is the ask here?
+> 
 
-I fixed the minor sashiko comments offline.
+Maybe it is just me. Before reviewing this series, I went through the PCI Bus
+Binding spec and found the comprehensive documentation for the 'ranges'
+property for bridges and then I looked into the pci-ep-bus.yaml and saw only
+constraints. So I went with the assumption that each property should have the
+freeform wording documentation apart from the constraints for human
+interpretation.
 
-I have applied the following to branch ti-k3-dts-next on [1].
-Thank you!
+But if you feel it is not necessary, then my above comment can be ignored.
 
-[01/18] arm64: dts: ti: k3-{j721e/j721s2}-main: Fix indentation in CSI2RX node
-        commit: 0b6bb305d907afd1ccfae7e95d5d325a7029b3cb
-[02/18] arm64: dts: ti: k3-j721e-main: Add multiple channels for CSI2RX DMA
-        commit: b52cd16af275c217216f941e1d97e6d8b9d6bc55
-[03/18] arm64: dts: ti: k3-j721s2-main: Add multiple channels for CSI2RX DMA
-        commit: 93cb061ec2d54718f27b461f2822fb40372403b3
-[04/18] arm64: dts: ti: k3-j784s4-j742s2-main-common: Add multiple channels for CSI2RX DMA
-        commit: d5c536104c57031098a2a2dc6f1efbacd688c7c7
-[05/18] arm64: dts: ti: k3-am62p-j722s: Add multiple channels for CSI2RX DMA
-        commit: ed9bd543a25b40f644af3f0697499da6054b8bad
-[06/18] arm64: dts: ti: k3-j722s-main: Add multiple channels for CSI2RX DMA
-        commit: 5b859125aa09841b50dabe2b4ac3e9044dc5cdef
-[07/18] arm64: dts: ti: k3-j721e: Add overlay for fusion application daughter board
-        commit: b0d94dd2db99ab636ce5fe1631ce2cf6fdae4ee7
-[08/18] arm64: dts: ti: k3-j721s2: Add overlay for fusion application daughter board
-        commit: 308402b03bb582a3a3028b84c1bee9c0f7e85f93
-[09/18] arm64: dts: ti: k3-j721e-sk: Add overlay for fusion application daughter board
-        commit: 1eea9c648f69343abe53103b9e4456d5dfe13d1e
-[10/18] arm64: dts: ti: k3-j722s-evm: Add overlay for fusion application daughter board
-        commit: 5c3a04d7ea3bb2ef9ac972a6ac4d97e3ce24b0b8
-[11/18] arm64: dts: ti: k3-am68-sk: Add overlay for dual Arducam V3link fusion
-        commit: 6b4e34814e4fef24fc0401ddae0810c8e1505f09
-[12/18] arm64: dts: ti: k3-j722s-evm: Add overlay for dual Arducam V3link fusion
-        commit: c4850154bd168f524abc3cfc1cf64fc0a26e11d4
-[13/18] arm64: dts: ti: k3-j784s4-evm: Add overlay for J7EXPA01EVM Fusion2
-        commit: e39a086fbf87e545a6960914bd75f3199d187282
-[14/18] arm64: dts: ti: k3-j722s-evm: Add overlay for J7EXPA01EVM Fusion2
-        commit: 94c1f875ae296ce162271674546a20c9e6ab8528
-[15/18] arm64: dts: ti: k3-j721s2: Add overlay for DS90UB954-Q1EVM
-        commit: 90c9127c37f73760f674a1628abca3e5a2dbfa62
-[16/18] arm64: dts: ti: k3-j721e: Add overlay for DS90UB954-Q1EVM
-        commit: 339787104df5204994edaf9de492962a8c4ab3b3
-[17/18] arm64: dts: ti: k3-v3link: Add overlay for IMX219+UB953 serializer
-        commit: 4fac9e05d65cfc64194b2974c09dca14ab248523
-[18/18] arm64: defconfig: Enable DS90UB960 deserializer and DS90UB953 serializer
-        commit: facec21e4f933eebd207968b8810e51c29033b2a
+> > > Nit: While respinning the series, please fix double spaces after full stop in
+> > > comments.
+> >
+> > These are very old habits and I doubt they'll ever change for me.
+> > But it's no big deal and I'll do what you ask.
+> 
+> We all had different English/writing teachers and what's 'correct' is
+> not documented anywhere that I'm aware of. Can we worry about more
+> important things?
+> 
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent up the chain during
-the next merge window (or sooner if it is a relevant bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Bjorn usually cares about these minor details. So I was trying to save one round
+of review for Alex just in case. But this one is OK as-is I guess.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+- Mani
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux.git
---
-Vignesh
-
-
+-- 
+மணிவண்ணன் சதாசிவம்
