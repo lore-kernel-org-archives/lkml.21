@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796712744;
-	b=HhZlJWus14MI+29DQB3Fn69niCCG0213vYp9PovBcHRBJs8BId0NizaEcWx9Y9inoDBJ
-	 zM1TkwbKwBv/785FH5ArB77H8prLNNe/Fcqk3LEDWGXx3HpbfPmcRxZ9OSuS//BpwJTM7
-	 VrdROvMOIpjaV61UVGb89IriyAvzgEXA+J3IsWglPC/oeo79yYw40C3adBbyfPqvBjbj8
-	 JiL7IfzPJHMD0zzpB9UVs7+5Q4CaPdNu+2qDq7BmJ7eLLU8MgrFDcuUWi5CoquKMenZaU
-	 BQwv9AK4EyH8vnwqToe23XKlrgGaNcvtSLoWhapapviRwStOVVphpjz5Nkne+mr69/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KBIgdOrxe+wYXLs5WslWeKvBo+//uOOoYm+UFUB/69U=;
-	b=hdx8fRRYGCYJmp7pgLCeogGPuCWzYDo0thMprJpmw0JFG1MNYJhpvLyqGoL447w6VjR+
-	 q1GP22fgI97t0JP50DXDEPYXTlwt7oH672PTH2txrKi/P/VawjVFHCId8qBR2j8u5zQ7c
-	 sfh+xp6qsGz1JS3l8igQPLUypOUoEgEdAhDI3pBjb0YJICzKsSn6KOY5Ef7F2XvoMujKM
-	 K0I+hqVFHVvQqkh5FFDr4HP1NVQYRhjCBuxCh9yHU4sCV7be5ZGr4pdLb5eH1q3dbewxY
-	 SCh89JXcU0Img61wWEPRB9z4NU25U960mQy037I5ioxTG89Ba8aIaGPZY5W4qnG3p6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZD+emV7O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796712830;
+	b=L8Br3vswSGtHtcGcz3437OjmsYVVUMUC00gfeCGpoZUvFxMU8eZMrjeX1XANa4QRTQ+S
+	 8y9Pb8z6SG3FP33NnVsqrWeCZje1xEU9mGnJ0c3Go/zNWlYk7IXykOydJNedy0lGsgcoK
+	 WKg+oyETGbK6s4ibO1ji3xzVKHrEkB37uV+ZaEHIgD8IwwZ62p+gksX0ECVtaw3xLhXq5
+	 MYxjvgb2FB3IQ/plUK2dYKLzVfU2MaLAGRq9eYaNo3Q8PF3NslvE4WStU1uiCgcRzqd03
+	 kKFTQzefkLLUV6lmfwOZRA52GyNqRLv5xC5RdDE2P/Xt6umt2O1eJTyP40gB56Y1fGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712830;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GJWNrAhTuCfRRU2TMKhT1PP0seR5F2FBGx3mazQ44Sk=;
+	b=aVUnNaWy0BVrvR/ci/Y6ZyuPuJUf8e0W+UDWrL/oNgZ7IZjzBO8x/uYs/x8su/lvL60I
+	 LcztlRBsKh+jbO4suTkK6jB3w9avBmT8zNtY8IVwiQu66dzV2Z2MLrRp+XpSUR7G/Qx9d
+	 axt9JC46mrBh2U3oC51chWCCoPeKBLaCB5GB3xyZ/FWqVK98xDb6W1DBY/aysBoAE96YE
+	 Ly7bozE4HO9IaqACw9l2hu44qKmi+t///ftdHmrrir+OGHCXI3+GXZPkLu5uEcFsSTx+Z
+	 eDyQr5pI5H2KXnu8UxIAKVJHKyKauSbWi8kWvtJae8akGWkTDne1CXdNGQqS8cd0PfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wgPxf+FH;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D5C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D5C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B25606A31D;
+	Tue,  8 Dec 2026 06:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B25606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZD+emV7O
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4c2da74c0so23507347b3.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:52:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796712742; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ph0jDKtA5IxaZkwmNiFR90h61oICpoW+vn653gjBgzduMegAX33LS9Sz2P+jz/2YkM
-         QN45qzeQO2mJpi4UtBHCqK7yLWTCCrAyWJVNRgzr/8qp5ltkhbHmo/AzskFQcauh/yl0
-         Af2di2N06Z+gww3mqMe2U3D031ow2TIaPgpjlWbrtCDmCPvfGMawm36YXNY3a9B3iCiy
-         Yk6UrCp4q5JY8AH/lYumVsledk+idkPGc5IPT2scbqFMJNo9XS6cFFfSYnDJwR+haVQ6
-         VSYaIhOjrIyGGPxmP0hmI96LYe7HGTT1HWGxUw37VVuaL9intS+TbKLxcaZsvpBfuXiu
-         khAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KBIgdOrxe+wYXLs5WslWeKvBo+//uOOoYm+UFUB/69U=;
-        fh=gpdI66TZMC8MaRzGOVreTsljdVtG/nWUV3cosl3EYlU=;
-        b=LpPqmWe9KFxAVzhAU8dEL7pcQDuNUJlrr0xktjdkOF/wgpap9vL6naJNE0fo7vqPvO
-         pSBF/G/tsXoP+RG1WLQkQiP32P8qzSQWu5q5YSbgNRzWhaNj6EsW/hfOvcXUMmFa2Mrf
-         URWo2zk86AHL39Wze84BjaSgL/8enQwWPGjP17kkeG4ExrVscqSrJs0LLEYkxElGr2R+
-         4SqwkjThYZYdXpsyViQJCpq0zXKe22WGwhcaQHXf4sKK3R0NQAmi4aW+2B0eagUlWalU
-         hBRttxfHyqh4u+lEaFAfqxW5dR7H71LErgICJvPQFMT46lMd/iYSO6jHKrfZaaurzvZt
-         JB0w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796712742; x=1797317542; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KBIgdOrxe+wYXLs5WslWeKvBo+//uOOoYm+UFUB/69U=;
-        b=ZD+emV7OWz665Tr6cMbVUJtILp4PEliWiOI0aC37U/vWfy+/SWlUwXmA41ms8KOO3B
-         uDbtUYm2y1kp9c4Zo1gThcIx8ikawni40tN4XSRXdrd0wGNyPg9NhVmE+iYT/H+SXGvq
-         Vi5r0KmGfJgV1dbI5ZnT0HFpEjC37UcOlbOw3VHw+7s/kW8/tYKq0MRx2kANG/o5dgQY
-         o+Dt+5oxeukmp6Lvp9TjlVNgVSG4SpPVhR3ma2qao8ec7Kn4HxxXHer0G0gzfA4+vygl
-         9q+3WvFhEMntVUS7Hvc2d3/Q4S6alf4cmFV8VkOGfGX2cw4dPj8pcYyb7geIr8NO/AOm
-         8c2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796712742; x=1797317542;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KBIgdOrxe+wYXLs5WslWeKvBo+//uOOoYm+UFUB/69U=;
-        b=xV8WI1Ye9xpmdohqenTYd5NqWmlHsMvWsU2aMzU29X79o6vXAtS5mLeGt6VKq97pFs
-         9n3AbGRbdv4dJ1uSttVDE7UTi9IXlPvxc64MMeXSM0L2+AFXJb2InQ7Kctsh4+NfYHuI
-         fRHAfgFxcv+N5ktehtbA0o9EvbkL5wzSgKYPcGP6ULeee7mFxsBoDzR6mpgZp4NoJ/Sp
-         2+FJWGmBsCq+6UzCP2ti74lOOD8ddfYlGLhKwFUDuew6b9qNbC4xEvJrkYubHPDSiLLO
-         jPM4htFDydz6361egMftDKlk+Q5gSZcf3p0HiLGLllsswnpICQo/t0q/4vAlVuE/giHF
-         Vgfw==
-X-Forwarded-Encrypted: i=1; AL+hErG4EyJNqFeZ9UPh/AXXillsVWbajRWxf3vvMzF/vMOPm7oiyz8CL+mbOw5BS/3g1DhjmKEQ1fb0es7k5Ww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0bpn/0GV4qQTiJw38hYC8C66eOQkLrknYzx3jycPYDNCoNm+f
-	iPLnyHtoAw5ZV9IlEYm0HWohDdVDpdQngZpFNCf0kwiiRxrOPbxpd4EPb8e2M27Jxuif86Yd2QT
-	cP/Bn7FCYSaJrRyXeP2cCfVBnAHjKAamLWkMj
-X-Gm-Gg: AZFdTZdp1on9c/S3y2xra7aR5bvNpEZzoqFCgmySG6FxM3rOi+PYZwHiieOJmKOXE3c
-	ORrsfv5/PMTVkhAlKpU4uYMNJTvAh1aplxklyGxrnNd1dlMM8zlF2yhkYId/nj7mGI9x3/MCpI0
-	mmGhZNVopCEdyrc2Rpl9mddhNVWVf/rZc50iBVy18EjTOflN/8m0J+BpQ4J/pkGNkQY5m0UPuSv
-	Cg2HR2Lnpqke8gK0/jqekKQojUiI2DprvoXeUlLemgbeCfl0iuhG8GIOQ/NVkjvL3gQ0jPTA53C
-	15iev94h/wbyM260bOE5v8zGUX6OnT4ncDMWwiGPXw8cpmNLUZS/dZq5hMQYOxTibk/yQOcnxgD
-	UFQZt2ExCiG4zpyDJobQf+SfOKUhJvN7YrN7HcA==
-X-Received: by 2002:a05:690e:4846:b0:67c:a46:f448 with SMTP id
- 956f58d0204a3-67f6ec8929bmr2425991d50.72.1796712742477; Mon, 07 Dec 2026
- 22:52:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wgPxf+FH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796712826; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=GJWNrAhTuCfRRU2TMKhT1PP0seR5F2FBGx3mazQ44Sk=;
+	b=wgPxf+FH8j9AIfr0LcYJgJM6JdWhFMAQUCYolYd05bTNON4O3Vj767ZfwKbA/sh6zsaAfw6UKCgYzi0FiccnrT+5Qu7cxcoJcCaPOVVJ4yDbCwbM7g3noCZi3xzWdbljxAjcTaLW6mJ831pSxkjRUHtx+i0AzsMCUxgYMaRchkw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R911e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=27;SR=0;TI=SMTPD_---0XGgbJDh_1796712804;
+Received: from localhost.localdomain(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XGgbJDh_1796712804 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 14:53:44 +0800
+From: Shuai Xue <xueshuai@linux.alibaba.com>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Miroslav Benes <mbenes@suse.cz>,
+	Petr Mladek <pmladek@suse.com>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Joe Lawrence <joe.lawrence@redhat.com>,
+	Song Liu <song@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
+	Song Shuai <suagrfillet@gmail.com>,
+	Marcos Paulo de Souza <mpdesouza@suse.com>,
+	Martin Kaiser <martin@kaiser.cx>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Wang Han <wanghan@linux.alibaba.com>,
+	linux-riscv@lists.infradead.org,
+	live-patching@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 00/13] riscv: Add reliable stack unwinding for livepatch
+Date: Tue,  8 Dec 2026 14:53:10 +0800
+Message-ID: <20261208065323.35358-1-xueshuai@linux.alibaba.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,132 +83,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261012095130.17231-1-jsjlee1020@gmail.com>
-In-Reply-To: <20261012095130.17231-1-jsjlee1020@gmail.com>
-From: Seongjae Jeong <jsjlee1020@gmail.com>
-Date: Tue, 8 Dec 2026 15:52:12 +0900
-X-Gm-Features: Aa3M54oHSOiTBhGBXcWgb5H5rcZfT-gUFD7VC0Z9gP3reU1r8p0y9KkBWByqKU4
-Message-ID: <CAPHXVrwuuoqZQpPaVUChMFtRAcFTWK-73Wb5i-zQBO-zraCyrQ@mail.gmail.com>
-Subject: Re: [PATCH] f2fs: detach remaining IPU bio on error in f2fs_inplace_write_data()
-To: jaegeuk@kernel.org, chao@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Gentle ping on this patch.
+Hi,
 
-Thanks,
-Seongjae
+This is v8 of the RISC-V reliable stack unwinding series for livepatch.
 
-2026=EB=85=84 10=EC=9B=94 12=EC=9D=BC (=EC=9B=94) =EC=98=A4=ED=9B=84 6:52, =
-Seongjae Jeong <jsjlee1020@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> add_bio_entry() adds an IPU bio to bio_list and takes an additional
-> reference. However, the drop_bio path in f2fs_inplace_write_data()
-> only calls bio_endio() and clears *(fio->bio), without removing
-> the bio_entry from bio_list or releasing the additional reference.
->
-> This leaves a completed bio on the bio_list, allowing a later
-> submission path to submit it again.
->
-> Add a helper to detach the bio_entry from bio_list and release the
-> caller's reference regardless of whether the entry is found.
-> Call this helper in the drop_bio path and call bio_endio() only if
-> the helper successfully removes the entry. If another path has already
-> removed the entry for submission, leave completion to that path.
->
-> Fixes: 955772787667 ("f2fs: drop inplace IO if fs status is abnormal")
-> Signed-off-by: Seongjae Jeong <jsjlee1020@gmail.com>
-> ---
->  fs/f2fs/data.c    | 41 +++++++++++++++++++++++++++++++++++++++++
->  fs/f2fs/f2fs.h    |  1 +
->  fs/f2fs/segment.c |  6 ++++--
->  3 files changed, 46 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-> index 6d4ba5e77906..ca8fce5ad778 100644
-> --- a/fs/f2fs/data.c
-> +++ b/fs/f2fs/data.c
-> @@ -989,6 +989,47 @@ static int add_ipu_page(struct f2fs_io_info *fio, st=
-ruct bio **bio,
->         return ret;
->  }
->
-> +bool f2fs_detach_bio_entry(struct f2fs_sb_info *sbi, struct bio *bio)
-> +{
-> +       enum temp_type temp;
-> +       bool found =3D false;
-> +
-> +       for (temp =3D HOT; temp < NR_TEMP_TYPE && !found; temp++) {
-> +               struct f2fs_bio_info *io =3D sbi->write_io[DATA] + temp;
-> +               struct list_head *head =3D &io->bio_list;
-> +               struct bio_entry *be;
-> +
-> +               if (list_empty(head))
-> +                       continue;
-> +
-> +               f2fs_down_read(&io->bio_list_lock);
-> +               list_for_each_entry(be, head, list) {
-> +                       found =3D (bio =3D=3D be->bio);
-> +                       if (found)
-> +                               break;
-> +               }
-> +               f2fs_up_read(&io->bio_list_lock);
-> +
-> +               if (!found)
-> +                       continue;
-> +
-> +               found =3D false;
-> +
-> +               f2fs_down_write(&io->bio_list_lock);
-> +               list_for_each_entry(be, head, list) {
-> +                       found =3D (bio =3D=3D be->bio);
-> +                       if (found) {
-> +                               del_bio_entry(be);
-> +                               break;
-> +                       }
-> +               }
-> +               f2fs_up_write(&io->bio_list_lock);
-> +       }
-> +
-> +       bio_put(bio);
-> +       return found;
-> +}
-> +
->  void f2fs_submit_merged_ipu_write(struct f2fs_sb_info *sbi,
->                                         struct bio **bio, struct folio *f=
-olio)
->  {
-> diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-> index 089a62c054ea..63da4c2a9553 100644
-> --- a/fs/f2fs/f2fs.h
-> +++ b/fs/f2fs/f2fs.h
-> @@ -4357,6 +4357,7 @@ void f2fs_destroy_bioset(void);
->  bool f2fs_is_cp_guaranteed(const struct folio *folio);
->  int f2fs_init_bio_entry_cache(void);
->  void f2fs_destroy_bio_entry_cache(void);
-> +bool f2fs_detach_bio_entry(struct f2fs_sb_info *sbi, struct bio *bio);
->  void f2fs_submit_read_bio(struct f2fs_sb_info *sbi, struct bio *bio,
->                           enum page_type type);
->  int f2fs_init_write_merge_io(struct f2fs_sb_info *sbi);
-> diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
-> index 794e0d99fc7c..6bd60746d140 100644
-> --- a/fs/f2fs/segment.c
-> +++ b/fs/f2fs/segment.c
-> @@ -4300,8 +4300,10 @@ int f2fs_inplace_write_data(struct f2fs_io_info *f=
-io)
->         if (fio->bio && *(fio->bio)) {
->                 struct bio *bio =3D *(fio->bio);
->
-> -               bio->bi_status =3D BLK_STS_IOERR;
-> -               bio_endio(bio);
-> +               if (f2fs_detach_bio_entry(sbi, bio)) {
-> +                       bio->bi_status =3D BLK_STS_IOERR;
-> +                       bio_endio(bio);
-> +               }
->                 *(fio->bio) =3D NULL;
->         }
->         return err;
-> --
-> 2.53.0
->
+The series starts with three standalone fixes for the existing stack
+walkers: Karl Mehltretter's fix for arch_stack_walk() reporting the
+walker's own frame, its KUnit test, and a fix for the function-graph
+return-address cookie.  It then adds explicit frame-record metadata,
+preserves the frame pointer and builds valid frame records across
+dynamic ftrace and rethook trampolines, adds late livepatch module
+relocation support, replaces the open-coded stack walker with a
+conservative frame-pointer based unwinder, enables the RISC-V livepatch
+capability, and adds the syscall-wrapper selftest prefix.
+
+Changes since v7:
+
+* Rebase onto the current riscv/for-next (based on 7.4-rc4).
+
+* Note Karl Mehltretter's confirmation on v7 [1] that folding his two
+  patches (1/13 and 2/13) into this series is fine.
+
+* Address all Sashiko AI review findings on v7:
+
+  - Patch 01/13: initialize pc to 0 instead of walk_stackframe in the
+    !CONFIG_FRAME_POINTER path of __walk_stackframe() so the placeholder
+    is filtered out and return_address() (now level + 2) does not stop
+    one caller too early.
+
+  - Patch 02/13: change RISCV_STACKTRACE_KUNIT_TEST to depend on KUNIT=y
+    instead of KUNIT to prevent vmlinux link failures when CONFIG_KUNIT=m
+    (e.g. allmodconfig) and keep symbol names free of module suffixes.
+
+  - Patch 04/13: use "call handle_bad_stack" instead of "tail
+    handle_bad_stack" in handle_kernel_stack_overflow() so
+    handle_bad_stack()'s prologue does not pair the overflow pt_regs
+    frame pointer with a stale pre-overflow ra.
+
+  - Patch 07/13 (new): maintain valid callsite and trampoline frame
+    records in ftrace_caller() (modelled on arm64) so unwinding from
+    ftrace callbacks no longer skips the traced function and its caller;
+    drop the bogus s0 adjustment in return_to_handler()'s
+    SAVE_RET_ABI_STATE that pointed s0 above uninitialized stack words,
+    and export return_to_handler_end.
+
+  - Patch 08/13 (new): initialize PT_EPC and a FRAME_META_TYPE_PT_REGS
+    metadata frame record in arch_rethook_trampoline() so unwinding from
+    arch_rethook_trampoline_callback() preserves the probed function's
+    caller in normal traces and is rejected as unreliable by
+    arch_stack_walk_reliable().
+
+  - Patch 09/13 (new): support late livepatch relocations in
+    arch/riscv/kernel/module{,-sections}.c by storing section indices
+    (shndx) instead of freed info->sechdrs pointers (fixing UAF), routing
+    writes on formed modules through patch_insn_write() under text_mutex
+    with flush_icache_all() (fixing store page faults under
+    CONFIG_STRICT_MODULE_RWX), and implementing clear_relocate_add() with
+    GOT/PLT slot reuse for target module unload/reload.
+
+  - Patch 11/13: reinstate leaf-function unwinding from pt_regs and
+    __kernel_text_address() filtering in arch_kunwind_consume_entry(),
+    reject frames inside [return_to_handler, return_to_handler_end) in
+    arch_reliable_kunwind_consume_entry(), remove the now-unused
+    walk_stackframe() wrapper and extern declaration, and fix the
+    metadata type offset comment (at fp rather than fp + 16).
+    Martin Kaiser's Reviewed-by/Tested-by tags were dropped on this
+    patch due to the substantial v8 changes.
+
+Testing:
+
+Fresh v8 build and QEMU TCG verification:
+
+* Built with riscv64-unknown-linux-gnu-gcc 16.2.0 and binutils 2.46 on
+  top of riscv/for-next:
+  - Per-patch incremental builds across all 13 patches for both
+    CONFIG_FRAME_POINTER=y and CONFIG_FRAME_POINTER=n.
+  - Additional config matrix builds: CONFIG_KUNIT=m,
+    CONFIG_RELOCATABLE=y/n (CONFIG_MODULE_SECTIONS=y/n),
+    CONFIG_LIVEPATCH=y/n, CONFIG_FUNCTION_GRAPH_TRACER=n &
+    CONFIG_KPROBES=n, and rv32_defconfig.
+* QEMU 11.1.1, rv64 virt, 4 CPUs (CONFIG_RELOCATABLE=y,
+  CONFIG_MODULE_SECTIONS=y, CONFIG_STRICT_MODULE_RWX=y,
+  CONFIG_LIVEPATCH=y, CONFIG_FUNCTION_GRAPH_TRACER=y,
+  CONFIG_KRETPROBES=y):
+  - KUnit riscv-stacktrace-skip (2/13): 5/5 passed;
+    !CONFIG_FRAME_POINTER boots and its backtrace unwinds cleanly
+    without a bogus walk_stackframe entry.
+  - Verified W+X page check passes ("no W+X pages found").
+  - Runtime test modules verified ftrace_caller reliable unwinding
+    (retaining both traced function and caller), return_to_handler
+    unwinding (reliable inside traced function, clean normal unwind and
+    -EINVAL reliable unwind inside ftrace_return_to_handler),
+    arch_rethook_trampoline unwinding (preserving caller in normal
+    unwind and -EINVAL in reliable unwind), leaf-function pt_regs
+    unwinding, and late .klp.rela.<module>.* relocations
+    (R_RISCV_GOT_HI20, R_RISCV_CALL_PLT, R_RISCV_64 on .srodata) across
+    3 target-module load/unload cycles.
+  - Upstream livepatch selftest modules (livepatch, mod_patch/mod_target,
+    syscall, callbacks, shadow_vars, state, atomic_replace, kprobe) all
+    passed with no BUG, WARNING, or Oops.
+
+Prior coverage carried over on unchanged/lightly adjusted patches:
+
+* Patches 1-2/13 were previously tested by Karl with the KUnit suite on
+  QEMU virt (clang 22 / LLVM=1 and GCC 15.2) and on BeagleV Ahead
+  (TH1520), where all five cases passed (v8 only adjusts the !FP
+  placeholder and KUNIT=y Kconfig dependency).
+* Unchanged patches carried over from v6/v7 (04-06, 10, 12-13) retain
+  Martin Kaiser's Reviewed-by/Tested-by (rv64 QEMU and rv64 CHERI).
+
+Base:
+riscv/for-next commit 9606889b9da7 ("riscv: smp: Report an unusable boot CPU node")
+
+Previous versions:
+v7: https://lore.kernel.org/r/20261110013750.36800-1-xueshuai@linux.alibaba.com
+v6: https://lore.kernel.org/r/20260914092648.51254-1-xueshuai@linux.alibaba.com
+v5: https://lore.kernel.org/r/20260804103626.2803112-1-wanghan@linux.alibaba.com
+v4 RESEND: https://lore.kernel.org/r/20260629072713.3273743-1-wanghan@linux.alibaba.com
+v3: https://lore.kernel.org/r/cover.194d76e3a15b.v3.riscv-livepatch.wanghan@linux.alibaba.com
+v2: https://lore.kernel.org/r/20260528082310.1994388-1-wanghan@linux.alibaba.com
+v1: https://lore.kernel.org/r/20260527123530.2593918-1-wanghan@linux.alibaba.com
+
+[1] https://lore.kernel.org/r/avK6oydgmtsa_Sjg@gmail.com
+
+Karl Mehltretter (2):
+  riscv: stacktrace: do not report the walker's own frame from
+    arch_stack_walk()
+  riscv: Add KUnit test for stack trace start frames
+
+Shuai Xue (4):
+  riscv: ftrace: use the frame pointer as the function graph
+    return-address cookie
+  riscv: ftrace: maintain valid frame records in ftrace_caller and
+    return_to_handler
+  riscv: rethook: add metadata frame record in arch_rethook_trampoline
+  riscv: module: support late livepatch relocations
+
+Wang Han (7):
+  riscv: stacktrace: Add frame record metadata
+  riscv: stacktrace: disable KASAN and KCOV instrumentation for
+    stacktrace.o
+  riscv: ftrace: always preserve s0 in dynamic ftrace register frame
+  riscv: stacktrace: introduce stack-bound tracking helpers
+  riscv: stacktrace: switch to frame-pointer based unwinder
+  riscv: Kconfig: enable HAVE_RELIABLE_STACKTRACE and HAVE_LIVEPATCH
+  selftests/livepatch: Add RISC-V syscall wrapper prefix
+
+ arch/riscv/Kconfig                            |   4 +
+ arch/riscv/include/asm/ftrace.h               |   4 +
+ arch/riscv/include/asm/module.h               |  38 +-
+ arch/riscv/include/asm/ptrace.h               |   9 +
+ arch/riscv/include/asm/stacktrace.h           |  69 +-
+ arch/riscv/include/asm/stacktrace/common.h    | 159 +++++
+ arch/riscv/include/asm/stacktrace/frame.h     |  53 ++
+ arch/riscv/kernel/Makefile                    |   6 +
+ arch/riscv/kernel/asm-offsets.c               |   6 +
+ arch/riscv/kernel/entry.S                     |  41 +-
+ arch/riscv/kernel/ftrace.c                    |   6 +-
+ arch/riscv/kernel/head.S                      |  23 +
+ arch/riscv/kernel/mcount-dyn.S                |  28 +-
+ arch/riscv/kernel/mcount.S                    |   2 +-
+ arch/riscv/kernel/module-sections.c           | 139 ++--
+ arch/riscv/kernel/module.c                    | 292 +++++---
+ arch/riscv/kernel/perf_callchain.c            |   2 +-
+ arch/riscv/kernel/probes/rethook_trampoline.S |  16 +
+ arch/riscv/kernel/process.c                   |  33 +-
+ arch/riscv/kernel/return_address.c            |   2 +-
+ arch/riscv/kernel/stacktrace.c                | 630 +++++++++++++++---
+ arch/riscv/kernel/tests/Kconfig.debug         |  12 +
+ arch/riscv/kernel/tests/Makefile              |   1 +
+ arch/riscv/kernel/tests/stacktrace_test.c     | 142 ++++
+ .../livepatch/test_modules/test_klp_syscall.c |   2 +
+ 25 files changed, 1458 insertions(+), 261 deletions(-)
+ create mode 100644 arch/riscv/include/asm/stacktrace/common.h
+ create mode 100644 arch/riscv/include/asm/stacktrace/frame.h
+ create mode 100644 arch/riscv/kernel/tests/stacktrace_test.c
+
+-- 
+2.39.3
+
