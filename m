@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717652;
-	b=5nxrvYT6SicxcU+ZLTYmyOuyjVwTLxeiQl/3yiesUM3DgDotPEd9R7erlTd+Tr+3uMSM
-	 qoItg3fW5ejlXRfAyiVLbhXMXstsU88tgB20QQ6W/IxqZ8nqoMnzL73J+RynjDPUGu9h3
-	 envNf5gmbvItgl1k5GAeKFEIPWEkdE0zC1yrC52xVyBjZMWs7xTVWdKoZv1PyqIX+KPv2
-	 EPuH5U9IA4v+hhI806MuAh+EaCaSpnjbDV5W/wfclMfAuue/8Dk57/pN26E8P8bGg10f0
-	 TlwhaOtOwYTHfzjtzdUeydoMxu6kgeU0pPMSpwa8YG7RiVNKUEABR3sSEBpR8urSyLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717652;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2VJPhS1j3KiqnTjsjaNdploLGo9QNqxg86tEF1/11k8=;
-	b=T7MdKR13aWxDFUSQUAdOADzUlUgpThQlwU4NV3KNv+olkyrArYsydtnw+JW8k2SUaqQo
-	 js51rqkzvyBEKM8/8CLlA+DP+6CxqcRhjI5uTJwIkioM3OVLuzI474b1ARXWkFTSoD3Hp
-	 bKH1J1TkSzSayNL+ROCclE9BoQ6oy090uwaSX3QIxg0TGAH5NrVbJNLjQGhWvHPl9IgTO
-	 rI44uf+qQ1IbssxDRz4jsq5VHtlj1afaesW8Zeub0sG0gG6yfyurkPPRJnn2nXMwQK67v
-	 1hOPlxg1dJ0nGhsiTt/bQ7DyyDEzvY9e1orDYoI7aKXFhnt7SrSvz2r0jPD+w/0Wa/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w5DXqRnW;
-	arc=none smtp.remote-ip=203.205.221.240
-Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796717682;
+	b=XoHm5u5nPGxBA0r/TaEkBR38UY6nCVvTy0jv25hIb7LkTKUfy+Wfp/hOXGr3eQ5yPkJx
+	 oAfBjS0Z8HtdtuUrfg6FKwG2Q0fG5e1QJh3MzezR7q6Eb4N+HMDA/qM2EWPUKPLQcIhkt
+	 KMuyxGNs5teHdcxyQKgh8y9moFMgAxbMg5W8EYGnnCmysEg4KQpmV0CC14sPGFmB2pcDY
+	 X5u3En9IiTidyimzHUKVzMDVWJdH991SRDavzO6y5TX6OPWSoqxre5LOOMj8iFSThx4Bo
+	 YA/mHny7P8lCx164RSCfxqLZygfZp9pk9QV8PcVBBUlPq2yGd70QCDWczPn5jws67KQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717682;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jy9KHziggeQ9hIaWWSl0ZNLxcFUxLVj1DjREjD1GC80=;
+	b=iydINuRATyGavihbu/mffSJzXnUalYQh9HvRGvJJRrs11yaPjw50Vzi7of41ySMoLaRn
+	 BZVJPiUHIf4FAP3uutT5ADsXLneYQ7Ncu9Zi4TRNoBCepz0anL35vNOEQMz+EpHCluudU
+	 cwxtLOm8f6wcv05fjjqTnSeL++3cIPnUQG22MOY0ls5Swr0n8+dxDJ/d/Uf3GcIum5WjO
+	 T4qqkvuH9g256AOeU+MkA9Q1ZssHyW4cRdm6UKXnp9HE0lnbcmJaKdf0dvWaAQh9Jkupy
+	 GNEbiDaXJ/NI8J2AUCP94WqbQVM7qgDyTWYAXThDZQV1v0im0TSS+bwbHwF4eF1/BXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWnfdiCb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D414606A32D;
-	Tue,  8 Dec 2026 08:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D414606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0790606A31D;
+	Tue,  8 Dec 2026 08:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w5DXqRnW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796717641; bh=2VJPhS1j3KiqnTjsjaNdploLGo9QNqxg86tEF1/11k8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w5DXqRnWlCovtYcSjAF2/cE+reUw/K2E+OxUQ3G3Px212vNxtFuGlYsD2O7Y74AmU
-	 XjIfbzkS9zwty/381Jnx+z4vd/IJryaFG+ijuoYhfVZR1Hme4CqGzMKFgJslvbetlu
-	 x3B3K3qbne7+PEseSlTZ0AKaDkquhg1LgPveXpps=
-Received: from localhost.localdomain ([116.128.244.169])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 37A956EC; Tue, 08 Dec 2026 16:13:58 +0800
-X-QQ-mid: xmsmtpt1796717638tgpr26pri
-Message-ID: <tencent_0F8C6BB481537CE6A206DF593D14AFF5200A@qq.com>
-X-QQ-XMAILINFO: OZMlMiGBv3y9Ny96D/23otFAuGEVrQ5bI3ur4dRByaiaBAGic08endU8igpb7l
-	 2mEtM0dspvzrS2VfuR+o8L5Tz2jJ6dWki34YP1V4Iipg9xYgEiOyAv+zKxVsnWUH5nMc3gxQMNK0
-	 WeBAIYlIMFAzayGLBrJrJk3PEMSHsFTccyWmk2gq715DoNJcAMM59CCZApZse0KQvjyES7Vr3evg
-	 fMIFgwXsLaCIi4jd3Nv4SJHalcAenTkitLWilaLDeTjtrfq9zZy72K2nQrlGWV3owc7fvxP2QASN
-	 BpueqgVCaV1eKRJQXYO/ABAO1zlhBgKXpMPHhzNvcJOuoGsLmBt5yWZfhgSBsM7oQ87DE69bFe/J
-	 +4O74ZaGRBCffLlbpmdGxAwP9EGDqUij+URHd8aJ8zLxMi9RaE3m2p4rcM4A7G0Iet9ddAD2bKy1
-	 BGT4+s4NFtzys5GewkHAyjxnwigOxEmYweBo98TDqjzyrXMpPeUEKJ8nYe3kccYk2EXU95zUIvnj
-	 XRocc0FtiffJHVnjBQPxIFQSSZKse2TgtPqx0YlF8iI5/b8JREuaTLeKf4fB7n1hsyTUI+aZ1UKY
-	 xwVYqwJcb18EMmlehhVSDQEmEvKXCeTVVkTCWx+M2fEf1OxWSeiewXvQwXB/nvTiG2Uvh4wmGsjt
-	 bYv8Cg0RFlrlOv7g21qXPvCs/CxCZAbCJWRLxUB7stWmLk1B9oAUeRQXbBgEd3pihgTounYDCMP+
-	 NWawIe9tCCkyotbez1VftJoIBP/Z1M4ac9Jk3Lyncc2cqXdCw5YF/EV0r4Eb2IXpo4t/JRlwEqW8
-	 +zbsopRS4qRvhTx386p9neEeaqhbGitaFkjKuP6m2GVaqMqqwjSaVg2SP3JT+rNMQ7bdiqDH4Kpt
-	 nOBu/f6l1gPOtOxCpuLD64cJ4O9FApwJZ7jD8mgL2h/0IUZ3I4yBf9IkYao/Lh19JV4SOGdjQsfh
-	 I5iROjO3zw3o1qUWrludmYrmU4ZReaek/0n113KPOltYlJIBrf9oOFuErluhXVvxUb0pfRcsUdFf
-	 kSpCrayLE1aWUCnQYpiURKlmK7t0bZoHaP2k4pt8NuTQI/cLZ7qQnYqN55dHYIR5+jpFmm/sPPvJ
-	 VBmNXu
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Chao Huang <958028483@qq.com>
-To: mcgrof@kernel.org,
-	petr.pavlu@suse.com,
-	da.gomez@kernel.org,
-	samitolvanen@google.com
-Cc: atomlin@atomlin.com,
-	bradley.morgan@linux.dev,
-	linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	huangchao@kylinos.cn
-Subject: Re: [PATCH] module: report why forced module loading is rejected
-Date: Tue,  8 Dec 2026 16:13:57 +0800
-X-OQ-MSGID: <20261208081357.353605-1-958028483@qq.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
-References: <tencent_192A8A137B6CC69DDBF028C27205824BAC09@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWnfdiCb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796717682;
+	b=Dsxte+UbTTnTQg7ze16Fdyu4bh+0dUThTPApf669SsvY0pCbCweEZBPnF2NfRKzzg3ZG
+	 xD2os48QnoxlJOKmla144ClqY1PM4fcfuK1S1HZ311aoprQwAihbI35NC+hSY2iRcYS/Q
+	 PPTEgDE5wjxqqEqvTryX5qAaOjtKRIEEO24ga9pwTiLHmAkcmtTNhqrGUwoSaPcKLdhsd
+	 RS/Zdxs61lrJtjkNBBKYSjuHd1fKCzUov4F7atk0WqXhH6aWuhXVn8NrKmPeLg6HDVNtH
+	 wUrqDMInnRjSWPZugIs0sbDh1qxcUOM+XyvWBwVEMiU6IQ92+pMIamyqS/uROQemDHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796717682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jy9KHziggeQ9hIaWWSl0ZNLxcFUxLVj1DjREjD1GC80=;
+	b=oze06XoWIIWwzCxXBBMX9TkFGN5iHk3WcWnokfZzNXAr9EBnqkFPz3F2SIVfCA09sQ6w
+	 Wp6uJMYo8d5H1O+xPIhxJbLjzV5OWRyZw1eDYkWVB/j4eHg4KpZ3/bmsmsn9FsMRyZLVp
+	 10L/J6EF8tt8o90RaB/ExGWNf3qPWeK64CS4tWKdS29FeW9dvNpRxxLoZ9WiwtzsFuASU
+	 X9nZ4L61Tme1duWiL7wJHmtrc9eZovynDIHK0diB6z+Hvb7azhvcsfOwv8AGja4trr8vo
+	 mUSBBUGbe0SC91u05iRkFpGJruWyYIFy+jOVGQeC6iClDX4MDxIYgxJ200Q6SKknkZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DAB571F0092B;
+	Tue,  8 Dec 2026 08:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796717682;
+	bh=Jy9KHziggeQ9hIaWWSl0ZNLxcFUxLVj1DjREjD1GC80=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SWnfdiCbAQMhuUCsJqRC+6shkgmmHh/MNq176IiuUQk+PcUpY9rPMPAQOqNdK/HMH
+	 i4KIkXdQ7i3GW8UGsFg731vhn04ID8y4u8H5k4HeXcko9Qzv404Ld6oBREhDD4NiYT
+	 bqVaLUMrvx3RHjwCLxm3PRqvgwfzN0FpSy2DzsQvm7MxpqsmEgUK/q1+y3gCqyWwp6
+	 uNvT+goLeeJkztEbQOF+F3E8oSC67kqwaqfNvjpkc/wlhTvtxjLQo+wuEtzg+NZlbY
+	 DXG5JJNtX7HJAJ/731bTeLE7JaCDdHoCPaKsm+Y4PRWpE3GPH1GAFeBTOWWPA37z1+
+	 1+3uzhKJvawDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68046511F1;
+	Tue,  8 Dec 2026 08:14:41 +0000 (UTC)
+From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
+Date: Tue, 08 Dec 2026 11:14:40 +0300
+Subject: [PATCH] platform/asus: asus-wmi: Restore mic-mute LED state after
+ resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,14 +83,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-for-next-v1-1-f1e8df2df195@yandex.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpR2jjKmJBTRmLkhaRiLsrl
+ l/yv3dBpMAUoc4uCHRw5MUnqDwDO3V+JMFDMqDESqE0wi1BeDo3oUxZoNYGXSEh5Wsgx+d31bS
+ /497PZLd3D/f9ADI0ZoxsAAAA
+X-Change-ID: 20261208-for-next-185327782f30
+To: Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Slava Birin <slavabirin1@yandex.ru>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796717680; l=1855;
+ i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
+ bh=hO9ZCHOUTDWdXSfw2TJEao0feptoAw5Y/tSe+QlYDhU=;
+ b=mm4hPbRiu/hrYADFQrxn20PcYDznm/mdC6i4tASYi5bn4lDfNuUc8ZJQ53eDmH4WL/FHhKrb6
+ HziCWU/HOe8BPkshpLHBUnSujAPadpZx05eaq3aApNuQ0lhU9FFGblf
+X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
+ pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
+X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
+ auth_id=1794
+X-Original-From: Slava Birin <slavabirin1@yandex.ru>
+Reply-To: slavabirin1@yandex.ru
+Content-Transfer-Encoding: 7bit
 
-Hi all,
+From: Slava Birin <slavabirin1@yandex.ru>
 
-I wanted to follow up on this patch. Thanks again to Bradley for
-reviewing it. If there are any remaining questions or concerns, I'd be
-happy to address them.
+On the ASUS Vivobook 15 M1502YA the firmware turns the mic-mute LED off
+across hibernation. After resume the microphone is still muted and the
+LED class device still reports brightness 1, but the physical LED stays
+off until the mute state is toggled again, so it no longer reflects the
+actual mute state.
 
-Thanks for your time,
-Chao
+Set LED_CORE_SUSPENDRESUME on the mic-mute LED so the LED core turns it
+off on suspend and re-applies the cached brightness through
+micmute_led_set() on resume. The Lenovo WMI hotkey utilities driver
+does the same for its audio-micmute LED.
+
+Tested on an ASUS Vivobook 15 M1502YA: with the microphone muted, the
+LED is lit again after resume from hibernation.
+
+The problem was diagnosed and the change drafted with the help of an AI
+coding assistant (Claude); I reviewed and tested the result.
+
+Fixes: b644c95598ad ("platform/x86: asus-wmi: Add mic-mute LED classdev support")
+Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
+---
+platform/asus: asus-wmi: Restore mic-mute LED state after resume
+---
+ drivers/platform/asus/asus-wmi.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index 552080ff5..c57908e6c 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -2239,6 +2239,7 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
+ 		asus->micmute_led.max_brightness = 1;
+ 		asus->micmute_led.brightness_set_blocking = micmute_led_set;
+ 		asus->micmute_led.default_trigger = "audio-micmute";
++		asus->micmute_led.flags = LED_CORE_SUSPENDRESUME;
+ 
+ 		rv = led_classdev_register(&asus->platform_device->dev,
+ 					   &asus->micmute_led);
+
+---
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+change-id: 20261208-for-next-185327782f30
+
+Best regards,
+--  
+Slava Birin <slavabirin1@yandex.ru>
+
 
