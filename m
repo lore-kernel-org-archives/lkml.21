@@ -1,71 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713551;
-	b=2eDsJOYZjj+eQC27mQtwaoRPE51EbxazerRgUmjeEUNfkthbaILv0Lnr9w+dQaVUbebC
-	 AqC/tRHQdLZO/8vSKjGzYezNFdsRy3UNchhvUctI/L68Qr+UCCB7rSIFXXLssXEo8rfXn
-	 53Sk8odQ6DOGPJxD+Ql9wN4+a+xTpyqQj7/qs92O96A/MuCzaCMHXD/Iksei8CoJ4HNvA
-	 bA2O6U28dGCZqUE1k70PkhbQNfXzOxclJSU3Bo4YaTTvum8Tl41gKF4X3WaOzrlkuQ11T
-	 PenhMTqv4sPnXXzdI9ruJxnLtHlQO1qtKIG5AUCbTm8Zreye24aiKyjVjvNl0UfWR4g==
+	t=1796713606;
+	b=IuMr31Blyrs0F7SYb3+EuqQf/Xl+JbIQt/WVPGTkArKVdSleLY4BaHcEglORmCK+vWNB
+	 LcfHOS4ZjtwkUrz0TnyimRgNxPaQr54tYtY5Y5wl7bDzRHfbqCMDaMpVXdrHt+sG37yXy
+	 NS3Tu9cLyXSYuYirZV5KfOPD0ccWK79Eb07w1xSc3Bc7I0AqefVO0VHsc1aEfivfyvFAN
+	 mMChO42L2VRubS5vthSniu6BB2jyMIHTfyKBLHlWgLR9OE6nVSVQ9+7X0eESoBODGJKVF
+	 RrHY3dmREUrqywr47nMPhQKpzwb/MLK9/c1dZ6h3NL1gfpUAiRBdfsZhZyEGX9+XW+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713551;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bMbfdY1LkyqBL9VVKzHrUAjOIhMP8OBYVis++bB9lRg=;
-	b=2um60LOnVOtsozL9xbeZRD2dglPyfaLRPLPZwBFri8Gn4Ia8Q5+DbdXwGSm/uOkxZQpH
-	 /AizBdyrQUHv/e1JR3IHt4igTxYrNU1+o7A1orxqpR6MyncUuhYBkjsZ3qcYB5ITuuhZ3
-	 LbDl9ND95fhdcpntmxC8HZQnkgwhekLjqDoUAZbRvI86RN3UG3kNb4B0dW0eQkhHyK64E
-	 RiUKfnSnRxFfPPed3epyJI2Ro+XNn3b/AeHfPS4lm5ZiZ27Ia8cGJySGkJ+OVc4U6Rj6k
-	 Y8SAHLZZnvN0eeKNuunMM/TYU52COBc4Pm/Ug7uGzMr4w06apF9NX33OtlCGFkjK3WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713606;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=syjvFemm6IQG++eo8DbtHQ85YJ5GMWACxoiBFuPZY/c=;
+	b=hS2lUsGg2heXsSNY5KMvvw0BDkxKU4Tow8AMK7JKj/7ojBZs9wiqiXsfKWMTlFq+9dfg
+	 ZHAhICnSM+oHHcuCtRtz5sk4RGymL/iUyKwJoctlgBkcszfQHA7aXHuIbJwYg7pkVdJ09
+	 Et0sHNqu/wc3Ffu1Ffa24UYJ2P8OcvsDBgKD4QTSxuIW38yfsufrApvuWpO0RNFhPZjPZ
+	 jOVRhCA6p9MWEUvs2Uo+xlatUkCuEOnsmCAVhJsjnIRaJbqtv4ERStbWba7l2+DTfmz8T
+	 Z0iiLP067rhfNryRJdcKCEhQrUKJyKiJ/c0tzSN+5iqZNbJJWTIRxUhhUS5lWzF0QEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UWXQtHg4;
-	arc=none smtp.remote-ip=95.215.58.225
-Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbpklX5l;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3DE606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:05:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63666606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63666606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UWXQtHg4
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=n4x7CFfHIMjVIy5s7WFs+LAkznrWO2gp3gX4NDiv/v8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796713548; v=1; x=1797318348;
- b=UWXQtHg4I9q18SLcO3i7cnF4WL/X/SZ+6allkw4QnJSCqOqZ6+GXtVLbAhVun1NCbokqdHAk
- tTOA5iy9Jg0qHHjXslA6lKXkH9oZKW6cPfyH638Sc7j9ZPZY4hj0NfIwrZEnAl1bFiTAQdyWZkS
- fl6PqqArzgYAts5EOwfYDlJ4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id fd44ee9ff32689de;
-	Tue, 08 Dec 2026 07:05:48 +0000
-X-Mizu-Trace-ID: fd44ee9ff32689de
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 15:05:45 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Srikar Dronamraju <srikar@linux.ibm.com>
-Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Dave Young <ruirui.yang@linux.dev>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org
-Subject: Re: [PATCH 1/5] crash: Add crash_update_fdt() helper for
- architecture FDT updates
-Message-ID: <axesSbdHevp1Qe6p@fedora>
-References: <20261208062522.536576-7-srikar@linux.ibm.com>
- <20261208062522.536576-8-srikar@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbpklX5l
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc0b0c5eefso831525e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:06:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796713605; x=1797318405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=syjvFemm6IQG++eo8DbtHQ85YJ5GMWACxoiBFuPZY/c=;
+        b=nbpklX5lVM6/bTp1WUhptrSOcj92SgWJCBMEtpJSJC2BDd+2cf9GmlAzfOaskd1IzE
+         mlte9y0XfZIJwca8YPn4q67ta7LWaRLdwpS5Gl44RO5GGlDLCro08EL6vQ5MgTZf35Ja
+         VYgTIhR0aIZPOl2nuM3bFHHD2d7tQCDh09jaCrVKupF2tHTICRK77XdTYcf23WFAZmdh
+         3fBDVfuob0xa0he4jRIdDMu++JJ5w9frGddFVKRSA3exprk04W5rI28ruirL3rUjr20n
+         5Bx/49qt414aQOLpsL2h82fikKiHCa0M5mq7mydVuD38qjmHfYz47rAow/3hgHJBw3AQ
+         BfHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796713605; x=1797318405;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=syjvFemm6IQG++eo8DbtHQ85YJ5GMWACxoiBFuPZY/c=;
+        b=ohwfq8v75cetqIMb8WEkUAg8vCd1w+2nbQG+UnW8oRJWdqwQhvMwgOJSK+dVLSz9r5
+         BPn4Y0kiMFZ6mfJI/gcKqlCbD3nKzf4VcRoJJZxYFOUw60fjBGeN7MOMo3LTONDaS3/N
+         otdFive5+tpUHuH738Z/JkFnQFlt6hbZ/+9misMXP0ei9Woaf5wHc8gfUHI0qm5nMBSh
+         wZowfTz030UjW4EmBvNFUhhxLyc+FFZsalRz5e8F6kNmxhjirH7PmlrPp0g9+9kk2tf1
+         lu2q72OPLTfUo85Ec3tmGm1enzIDg+qxtvVNY2XGYZsnoMb9H0CgpWfUa1d2vEEWjPJT
+         nIZw==
+X-Gm-Message-State: APuU4Z9/k0MHoviOyHa6MuXjH13w4+XFk/GoVSGLMoMHlPZbzIqyhssV
+	vI1WrSRAqKYZcXII6IKn+i4yIsaVNLZO7VZM18/ecRWM7HB+TSBtWFIu
+X-Gm-Gg: AZFdTZf7vVJjUispMhuZ+lxVogoEjBFWwCZQSzNnZqQkV9W40h0NeH3v/vS+urmK5a5
+	EILDvCPcNDxHIMkObDTuVmZAAMAtU17wv+CmHXE/oAwk+T4e39gCRMBXOL2MTYAz5JbnGhNsxty
+	3H5080m+SvnG3UetxQtKWvIFS5Sk6Djbq8XhCQjMsdUoZhEKXtLbIBSE/juut6jI9db5H0dYKo2
+	cIFVe+a4/vgnHkXDJ9DdMP+fBdzBfKnwFDpT4ow/8eEWraIn60feqnj238fZjZuJO3CMwu2xco0
+	DOYf/VSKRvKNtYEIQT+MaEjh4scEflJgriRS8b1UUqoRtjv8AKuJfsDij6H4cTFfQjto3Ds6XOp
+	GjUa1kLsG2XPhhHJpsNKnbTVnLVTJ9D7LsSucSqiBwZe0S3N0mDXjgJwJ1CimruzxB+q/1AVMC2
+	qr90aI4AQxZkVr49vVQelx4OKz+kkG9JHDaRbMRweLzbJ8x0Wrhl4ICYZVTZU/r/m/qo0LeMEuV
+	Wlo4siwAdu753r7OtsIS/ys1o6kKWLDpD6VZtDZnAPgmAlyiEQyzEjwb6+g7Qw/RBU8I09LnZZf
+	jgiz8RrIzrYce/Tl
+X-Received: by 2002:a05:600c:8b10:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bbeb8bd9famr268269085e9.8.1796713604601;
+        Mon, 07 Dec 2026 23:06:44 -0800 (PST)
+Received: from oslab.. ([23.81.37.170])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bae488sm57670065e9.4.2026.12.07.23.06.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 23:06:43 -0800 (PST)
+From: Tuo Li <islituo@gmail.com>
+To: lgirdwood@gmail.com,
+	broonie@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Tuo Li <islituo@gmail.com>
+Subject: [PATCH] regulator: core: Fix NULL pointer dereference in regulator_ena_gpio_request()
+Date: Tue,  8 Dec 2026 15:06:17 +0800
+Message-ID: <20261208070617.513486-1-islituo@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,127 +93,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208062522.536576-8-srikar@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 
-On 12/08/26 at 11:55am, Srikar Dronamraju wrote:
-> Some architectures (such as powerpc pseries) modify device-tree CPU nodes
-> during dynamic partition reconfiguration (DLPAR) rather than on generic
-> logical CPU online/offline transitions.
-> 
-> Introduce crash_update_fdt() and an overridable arch_crash_update_fdt()
-> hook so architecture code can update the loaded crash kernel's FDT
-> safely under crash_hotplug_lock() and kexec_trylock() without racing
-> with kexec_load, kexec_file_load, unload, or panic.
+When the GPIO is shared, gpiod_is_shared() causes the function to skip the
+existing GPIO comparison and jump directly to skip_compare. If
+kzalloc_obj() has failed, new_pin is NULL, resulting in a NULL pointer
+dereference when accessing pin->gpiod.
 
-Isn't it that it's added in ppc side, later can be made generic once
-other arch has the same handling? I didn't go though the whole patchset
-carefully, just a brief checking.
+Move the allocation failure check to the skip_compare label to ensure that
+new_pin is valid before creating a new GPIO entry. This also preserves the
+ability to reuse an existing GPIO entry even if the allocation fails.
 
-> 
-> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
-> ---
->  include/linux/crash_core.h | 29 +++++++++++++++++++++++++++++
->  kernel/crash_core.c        | 37 +++++++++++++++++++++++++++++++++++++
->  2 files changed, 66 insertions(+)
-> 
-> diff --git a/include/linux/crash_core.h b/include/linux/crash_core.h
-> index bc087124cd78..9c79eee0c721 100644
-> --- a/include/linux/crash_core.h
-> +++ b/include/linux/crash_core.h
-> @@ -38,6 +38,19 @@ static inline void arch_kexec_unprotect_crashkres(void) { }
->  static inline void arch_crash_handle_hotplug_event(struct kimage *image, void *arg) { }
->  #endif
->  
-> +#ifndef arch_crash_update_fdt
-> +/**
-> + * arch_crash_update_fdt - Update the loaded crash kernel's FDT segment.
-> + * @image: Active crash kimage (kexec_crash_image).
-> + * @arg:   Architecture-specific opaque context passed from crash_update_fdt().
-> + *
-> + * Called under crash_hotplug_lock() and kexec_trylock() with crashkernel
-> + * memory temporarily unprotected. Overrides should only update the FDT
-> + * segment and must not modify image->hp_action or image->elfcorehdr_updated.
-> + */
-> +static inline void arch_crash_update_fdt(struct kimage *image, void *arg) { }
-> +#endif
-> +
->  int crash_check_hotplug_support(void);
->  
->  #ifndef arch_crash_hotplug_support
-> @@ -98,6 +111,22 @@ static inline void crash_save_cpu(struct pt_regs *regs, int cpu) {};
->  static inline int kimage_crash_copy_vmcoreinfo(struct kimage *image) { return 0; };
->  #endif /* CONFIG_CRASH_DUMP*/
->  
-> +#ifdef CONFIG_CRASH_HOTPLUG
-> +/**
-> + * crash_update_fdt - Synchronize and invoke arch_crash_update_fdt().
-> + * @arg: Architecture-specific opaque context forwarded to
-> + *       arch_crash_update_fdt().
-> + *
-> + * Acquires crash_hotplug_lock() (a mutex, so callers must be in a sleepable
-> + * context) and kexec_trylock(), unprotects crashkernel memory, invokes
-> + * arch_crash_update_fdt() if a hotplug-capable crash image is loaded, and
-> + * re-protects crashkernel memory before releasing the locks.
-> + */
-> +void crash_update_fdt(void *arg);
-> +#else
-> +static inline void crash_update_fdt(void *arg) { }
-> +#endif
-> +
->  #ifdef CONFIG_CRASH_DM_CRYPT
->  int crash_load_dm_crypt_keys(struct kimage *image);
->  ssize_t dm_crypt_keys_read(char *buf, size_t count, u64 *ppos);
-> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-> index d0bd2d0cf899..7d12157c1ce6 100644
-> --- a/kernel/crash_core.c
-> +++ b/kernel/crash_core.c
-> @@ -731,6 +731,43 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
->  	crash_hotplug_unlock();
->  }
->  
-> +void crash_update_fdt(void *arg)
-> +{
-> +	struct kimage *image;
-> +
-> +	crash_hotplug_lock();
-> +	/*
-> +	 * kexec_load and kexec_file_load serialize on crash_hotplug_lock()
-> +	 * before acquiring kexec_lock, so kexec_trylock() only fails if a
-> +	 * kexec reboot or crash dump is already in progress.
-> +	 */
-> +	if (!kexec_trylock()) {
-> +		pr_err("kexec_trylock() failed, unable to update crash FDT\n");
-> +		goto out;
-> +	}
-> +
-> +	image = kexec_crash_image;
-> +	if (!image)
-> +		goto unlock;
-> +
-> +	if (!image->file_mode && !image->hotplug_support)
-> +		goto unlock;
-> +
-> +	/* Needed in order for the segments to be updated */
-> +	arch_kexec_unprotect_crashkres();
-> +
-> +	/* Now invoke arch-specific FDT update handler */
-> +	arch_crash_update_fdt(image, arg);
-> +
-> +	/* Change back to read-only */
-> +	arch_kexec_protect_crashkres();
-> +
-> +unlock:
-> +	kexec_unlock();
-> +out:
-> +	crash_hotplug_unlock();
-> +}
-> +
->  static int crash_memhp_notifier(struct notifier_block *nb, unsigned long val, void *arg)
->  {
->  	switch (val) {
-> -- 
-> 2.52.0
-> 
-> 
+Signed-off-by: Tuo Li <islituo@gmail.com>
+---
+ drivers/regulator/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index 14422cfe80e2..2c47beeb5819 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -2864,12 +2864,12 @@ static int regulator_ena_gpio_request(struct regulator_dev *rdev,
+ 		}
+ 	}
+ 
++skip_compare:
+ 	if (new_pin == NULL) {
+ 		mutex_unlock(&regulator_list_mutex);
+ 		return -ENOMEM;
+ 	}
+ 
+-skip_compare:
+ 	pin = new_pin;
+ 	new_pin = NULL;
+ 
+-- 
+2.43.0
+
