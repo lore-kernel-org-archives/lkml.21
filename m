@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701293;
-	b=4jWNq2vrQ6QYKt3ttxHOC4im2RqgtmuLd0Y70gwItTxfDlSniiQBdxH0EmgmBhNjazee
-	 pklOAtm3UO9v0wpFzxqJ2PIks69EBSfvCTrGULZGH0IGXLO/rHTKrtwIke2xz3iJsZMwa
-	 CaQAZKel2C+u+vqb6FS2s4SwZRgnGRjla96krr0AF46NBuN5efwMUBRCvbao5233S5F2p
-	 jqzND89zzwOhdvTQKCzbRp3Zj1UteKRmRscXZ5kuyuxKkeb5bzQy4opN3zEjq7e/AvLvj
-	 b9qX5Zm/Xq2wmA5E6lzFZCofmzSR019ue6cZOg+8HqedtInkTC+F1olSxjNyxcDeeRg==
+	t=1796701302;
+	b=YKy7WWqKH6CnNyIxFRmHwDjymLtGQ5nY0GCZcvwBaraocv0qi2DZKLdbO7PefUg4jgkl
+	 HKLydLqp4qMWiH/LeJ/EgEaolAugLT5A0wPUrRmEnsR+vfCC1ZdtMB5JQhGk6/vsN+8f5
+	 a/DbANzC5TbYibOUyxDDbsIRGBdeBMtGsQKWe5jyNfRRGycfUVz48TXQ6+4W9AvWQ6RCP
+	 Sd/C/eGeiwbbiuhQ4ipbYyfsag9Gl8syVKQCxc1xufG8hg3758f6IL8jYfz/aDjdkJdVx
+	 j+3YSc8j1Gc7bYtCHWF6BneDawV9dgWXo8qFKQ35uYdE67HriBdI9VCbX0b03/yg/TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701302;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
-	b=emTuS0mVGaccgavlr5apbvkkSGTvFgTVZeqUhR3ftS5ULcScnwufxJiCmAiwyOo2+szn
-	 9rTwTiTf1xaKMODPZf4TyTLykEFDemQhFZRhuG38KXUIantI7ysAJPidvSI0RWxu+sCwt
-	 Iq+MdSU7zCvrJV3EaWsCs9PtcnxVKxkphCoDB6Ez2A2Bp+/EuimhPvgyUjkSqZq95HVVS
-	 EzevQVCmcTbYMwy4rkzqNNu7ZOOVXbK+nJJ4s4vETKGP7QcCM17X9boNAThqOn4yAwdtx
-	 Hn2vPi7ugFgyu2TLtQWZtUEj7eT4/VyIn+/nzFpTzJXbeC3H6bzDV2Evcnal/KXk+2w==
+	bh=hIU8a2o1MLF0XjGsYdWZtUxFyhZh2bxmWkOzeyBTLHM=;
+	b=B8/lOdbUjks1wPvt3mK6iYrmjYnEHsxeT0Nafs4yzGUio8++apw2u9B5Z0x7FzovVJmD
+	 VRuA+3KWV3EqOC5BMyNHhsHMbDeZJ+M287Wm1FDTvli4A+Pf+NmRIvGox4er9HYyFlCoW
+	 8gA2rBtYrDDlgMb7M9YsmsAOUKrUxor3rghZOMcq9OXN63TAmZOUlcpMv8ei63hpQ5XJI
+	 6Hxnz4y3jT43Vn1I+Wg0CY6ff8K959QO4lDjQ2EDaKGUyvOi8f86rfy9itW8i3P96NpWS
+	 HsuC1sSfl6jNu3N7QosUy6AaBqHRFGrUt9QafiLMgLH+/UFsBALLlnN9dWBdDCBTVPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0eCCtX4;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1QRIwbz;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F044606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:41:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F044606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76786606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:41:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76786606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j0eCCtX4
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so2622286b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:41:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1QRIwbz
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso462547a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:41:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701292; x=1797306092; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796701301; x=1797306101; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
-        b=j0eCCtX4XV/M+9HgXXtg55xnhTI8o6tbG4fPB20U//Xshf+L4H+pUprN3/7xVC7udq
-         e3/HyN4AY6PskSXHMC9kqy7MyCq+QUmzr6eLNBHm7F617WxonBYH/JUrQnWx7wuyrlyz
-         TjnoWwRrJHKkrRPNLQf0CSuoEMraOzZS2SHXt1ue7yfBpOeBf6enRp66H7/62NohLust
-         GZviSXftSgSV2A09lE1oVHgblTty1LsBCIu7MnKrvu2HXerkqrQ6ipx7vOAKXISNbW3D
-         8X/hO6aW62P0OKvcP/r4a9ZkXVI9RcF+RCIj23r3rWflQkXbZjDZQafTYZ7SB8/NP7A2
-         M3yA==
+        bh=hIU8a2o1MLF0XjGsYdWZtUxFyhZh2bxmWkOzeyBTLHM=;
+        b=r1QRIwbzobrnZExm/RCFZHZc9apfP9ACjLcRg1+IXlCuey7fn/5erdTh4ON3Gt4PsI
+         1qnzre4MJME0prdRmngjhgfPbJaASwv/CvarKsuWWwUBfQbn+IjK94SYPtLdd4/BYTaH
+         YA1cuNEJ/5Uawm6rgYxE+KWj+JC3uXciFyOKiinwyLAA/gCLRguOqcL/DZ1q+eL5EktY
+         q+bC5ZVFnItRKNsXoj0D0/ow6i9FKjP972pLOL3DG0myeJkO1HPxE1M8/6xQ6MyOb83i
+         BkAUQiw2/KLaUeyMOSpPlh6MIwiwtVccM7Ad4rj3xEMIO1a5bdXCGfpi8/PAunIvNGBQ
+         cqVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701292; x=1797306092;
+        d=1e100.net; s=20260707; t=1796701301; x=1797306101;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/b/hqKS9lwsiGqIYQQRGk2tUHyL1B8Aa5Lgh5eb2qm0=;
-        b=hrJEKDARllzyPNPnfLFLzGetbclQmOq9AooTGBCa3gSr+FOwH16VRIf5yLSjMG7hqu
-         1p3FGYR9KQiupyWbkFO4Q/mJAklcUVp+BaeJup/FWiY6h+wMj/YNepqyETB9DzxFJUyF
-         MKSJ/61/Ex6nvPY3rw2lIsDg55VmX2QuKuFt5irnKvI7gWI2Jbolb8bjUzzxT+zEH5zr
-         2M66xfbemFNhiHdEM9KkbYEAqESpa7yLqNYsWjlUFgJ4jdK4H02/AmL3XYLqXd8kXs6Q
-         hJQEHJ+9gihUjzn9omiA5hofyRRfrTeRN4LKaaoTsr7K5NSfyTtfYRubofsJTob857ia
-         LaPw==
-X-Forwarded-Encrypted: i=1; AL+hErEk9Hns+qrOgT/nkVT4ozPKL1ohP4r4G64jn7jK7jk751s6SU4mX26VRE4aKEn5EApGx0ga8dtsSPVqH9M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8967UHEZNSpkSf0JYb88Jb6bL46ugl/F8vi3zM1MJtI6SKwc6R
-	hnFZXZIbYKfh1uiOifpE/WVtr9XgZGgkgLuH7YnZ82GXv5/n69M8oRfO
-X-Gm-Gg: AZFdTZd+RrAck2A5De812laqQP3YXunhe9+9AAhfmO2lXTEkw5xgjYHeU32mqaey+ZG
-	OHn6mhoGo1NVBnX2cjLCpE62wuynw/DyqHAhhKDFiRbba73VuPN2uDDQM62K4wPw43VkQQx/H3K
-	1YiNODBSFPuQVERDHLPCjWZOT1FtbbVGuvgK5M5EBCIAV11TVC9FHTHDq6BwfK80nfqHfQEP6Hc
-	TgsUXPrW6VgO77TBx4oLz4J+0M5piO3wShsEfWG6R9CXKYDUlKGypdRFlza7GyOL0t51QnELPCw
-	M4i4P6hzm7ES1qM3AdtL6bUPG0Z1aKq9saBorC4QGE21Fk3A6Z9jNtMqpBUroMBysFH/lPTu2uO
-	XCAKb0X2X42NpO4iNXbXIUyTpvCHAeQknlg1jpf9DEmCYMmna3hs/0aImhli0TvpLxPtc6xGA/t
-	3whepGzsCcAg1xMSjQctuPRw/Hx3uBJ+BOf7FSAiKcHbSdXgHqbJ4FXbqP2iRkkDTW5qS3vTS38
-	+qO62fIsmV4aKg4zI+iUe+SOdBraoodumwHTUYcXd10zyo4VwJyGUNU7r/XhKrOYuE+9NGhQcMp
-	nOsAiqHJsZ5fRTBazzgCE2EVF6WzRrLo0dG/yjwiuwNdBWqYsmidzkII0OO0
-X-Received: by 2002:a05:6a00:f8e:b0:8e2:75e1:4799 with SMTP id d2e1a72fcca58-8e275e14b16mr3637667b3a.47.1796701292341;
-        Mon, 07 Dec 2026 19:41:32 -0800 (PST)
+        bh=hIU8a2o1MLF0XjGsYdWZtUxFyhZh2bxmWkOzeyBTLHM=;
+        b=XoUz6A0mLv9lTNe3JYEbWF5yZISWt8DIw/kEEeNL3zvG67gSNSQGNNG4UYazBncC53
+         y7FysXqckjoCfxxrG29llA+Q6Mk7SIpdlPucz4JYzrU9/J8qkBia/ufj4cTUYpNHp0Du
+         GeJ1OYVtnlPuUQGxsZodpj+f0y8KiJgOw/1uXSJO0MlLarrtqifHWdXDOCUrejEb/1Lw
+         k89GAoGq6AePXw3lteWTQKLgN+lGI67H6qUVxO/sut3R7X61/wrlCOc0KlWtRc2fIulQ
+         IzCwTHvnKI9ars2WFOFdOa8YOOKPRn2rEXbb1EVrSsRHTOBqnHezpLPulnJrLPb6Jm6W
+         5rbg==
+X-Forwarded-Encrypted: i=1; AL+hErGj1pu95l9mREsjkxPXHLSqGpse3xdS40JpDQpcHy/y10X3DoVVNDeT0aKz/s5tAZFsg+v2lUXdRkAPwL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMrXOBcyzyM0cpC3VjrGk78jgAEmm59SbQ/c9XyKA8Icq0QKTl
+	vIHvR8jwYNOQ7lMlk6BsS44TSvUBP16/FgRgnRStm0UvFt/0mbpcun4G
+X-Gm-Gg: AZFdTZeaCvc9GWM1n8pPGSiwi3sDcdlNkW+C7hYbhqMCJRe+IB7RNWPndMvds9DOCPH
+	rmjdPs4j+Ei362YOD9JE3rPnXfJJEC1fPSuNF1P/rQLNOyrUPZU8nsIrjunaSRgE7TSIVUHZ4tI
+	qrRsnUkXe2Uk087Q10btrvZlzo/dTW0j/N5Dr8CXfBCi3Wur86K4PW6xqfUTVbrIzauTO2tYMER
+	eIyICURLYm5VVIQNwcRYXxn1XN7ZXwR7qVAZ2Z626MjxlcBKF2bgf6S59HBIRc4ltNEE6+LPpZ3
+	ebdhPsX0T9wYJw2uXQdLmiDDCt6kkLsLW4fwRN4H4ViY+03cPuRiCp8hLOHmlYTo3EXFJPEsmKQ
+	twPrxkR1hg0dZhAOR2I4F7AkgcXCrm82itoOr2ORES/i+OHVZgdfWEpLfjxgcYbYKQBunwuLUjM
+	TDlVGdoRNDhislLVcdq4RZ77W5s5B/VLLWWfMCKbtBn5tlgc+j+dm768Wji1KtbWskaPTupIkEO
+	MfHDunPPuKp/FebVDYUAgY9Ws+tGIwt6tpcUJbX+eK2G8kwisGBjkIPbOBcFskfRgrkfv+gGH6l
+	7TmhhJ44Ji5JocuYUmg2wr8Y8TZlbg2GxyAuHHcffHWMlbWka/8zvwVXCCY/snnLE6fLvNV/j4q
+	a6AwLDg==
+X-Received: by 2002:a17:90b:1dc1:b0:3b3:ff70:4d0d with SMTP id 98e67ed59e1d1-3b5e061c180mr9950694a91.14.1796701300745;
+        Mon, 07 Dec 2026 19:41:40 -0800 (PST)
 Received: from DaejunLaptop.vivo.xyz ([98.98.232.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e00458ce9esm4090482b3a.56.2026.12.07.19.41.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bbcef1esm1973738a91.0.2026.12.07.19.41.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:41:31 -0800 (PST)
+        Mon, 07 Dec 2026 19:41:40 -0800 (PST)
 From: Daejun Park <pdaejun@gmail.com>
 To: Christoph Hellwig <hch@lst.de>
 Cc: daejun7.park@samsung.com,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
 	Carlos Maiolino <cem@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
+	linux-xfs@vger.kernel.org,
 	"Darrick J. Wong" <djwong@kernel.org>,
 	Dave Chinner <dgc@kernel.org>,
-	Sergey Bashirov <sergeybashirov@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
 	linux-nfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] exportfs, xfs, nfsd: map a whole pNFS block layout in one ->map_blocks call
-Date: Tue,  8 Dec 2026 12:41:22 +0900
-Message-ID: <20261208034122.19-1-pdaejun@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] xfs: punch delalloc blocks past EOF before mapping a pNFS layout
+Date: Tue,  8 Dec 2026 12:41:33 +0900
+Message-ID: <20261208034133.33-1-pdaejun@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201082453.GD26856@lst.de>
-References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-2-6d85b1388739@samsung.com> <20261201082453.GD26856@lst.de>
+In-Reply-To: <20261130130206.GA28398@lst.de>
+References: <20261126-xfs-pnfs-delalloc-eof-v1-1-509deb79a255@samsung.com> <20261130130206.GA28398@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,64 +108,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:24:53AM +0100, Christoph Hellwig wrote:
-> On Thu, Nov 26, 2026 at 10:52:26AM +0900, Daejun Park via B4 Relay wrote:
-[...]
-> > lockdep. With XFS_DEBUG, generic/013, 075, 091, 112, 127 and 263 run,
-> > and 075, 112 and 127 fail with fsx errors as without this series.
+On Mon, Nov 30, 2026 at 02:02:06PM +0100, Christoph Hellwig wrote:
+> On Thu, Nov 26, 2026 at 10:45:47AM +0900, Daejun Park via B4 Relay wrote:
+> > @@ -192,6 +193,18 @@ xfs_fs_map_blocks(
+> >  	if (WARN_ON_ONCE(error))
+> >  		goto out_unlock;
+> >  
+> > +	/*
+> > +	 * Writeback stops allocating a delalloc extent once the page it writes
+> > +	 * is covered, so speculative preallocation past EOF can stay delalloc.
+> > +	 * Delalloc past EOF never holds data. Punch all of it, as
+> > +	 * xfs_free_eofblocks() does for preallocated files, so that a layout
+> > +	 * never maps it and a LAYOUTCOMMIT never moves EOF over it.
+> > +	 */
+> > +	if (ip->i_delayed_blks)
+> > +		xfs_bmap_punch_delalloc_range(ip, XFS_DATA_FORK,
+> > +				round_up(XFS_ISIZE(ip), mp->m_sb.sb_blocksize),
+> > +				LLONG_MAX, NULL);
+> > +
 >
-> Interesting, I've not usually seen them fail with pnfs layouts.  Do
-> you only see this with DEBUG enabled?  What is the failure mode?
+> This is basically a xfs_free_eofblocks.  I think we also should do a
+> xfs_inode_clear_eofblocks_tag here, and we also need to do a
+> inode_dio_wait to settle i_size after taking the iolock.
 
-No. They fail the same way without XFS_DEBUG and without this series.
-All three end with a Size error: fstat() returns a smaller size than
-fsx wrote. I traced generic/127, and the cause is in the Linux client.
-Its fsx run passes over NFSv4.1 and fails over NFSv4.2. I have not
-traced 075 and 112. Over NFSv4.2 two client issues show up in 127, one
-after the other:
-
-- Size error: with delegated mtime, nfs_getattr() starts writeback
-  but does not wait for it. fstat() sends a LAYOUTCOMMIT for the block
-  write that has completed, and another block write completes while
-  that LAYOUTCOMMIT is in flight. On the reply,
-  nfs4_layoutcommit_release() calls
-  nfs_post_op_update_inode_force_wcc(), and i_size drops to the
-  server's size. With Lucheng Bao's "NFSv4/pNFS: prevent i_size
-  regression while layoutcommit is outstanding", the Size error goes
-  away.
-
-- Zeros read back: fsx then reads zeros later on. It uses
-  RWF_DONTCACHE, so the read goes to the device, and a NONE_DATA
-  extent from a READ layout taken before the LAYOUTCOMMIT hides the
-  block the client just wrote. That is the case of my
-  "pnfs/blocklayout: don't let a READ layout hide written extents".
-
-With both patches on nfsd-testing without this series, the fsx run of
-generic/127 passes twice over NFSv4.2.
-
-[...]
-> >  static __be32
-> > -nfsd4_block_map_extent(struct inode *inode, const struct svc_fh *fhp,
-> > -		u64 offset, u64 length, u32 iomode, u64 minlength,
-> > -		struct pnfs_block_extent *bex)
-> > +nfsd4_block_iomap_to_extent(const struct iomap *iomap, u32 iomode,
-> > +		u64 minlength, struct pnfs_block_extent *bex)
->
-> Can you split the refactoring of this helper into a prep patch?  That'll
-> make the real change much easier to read.
-
-Will do. v3 adds a prep patch that moves the conversion of the iomap
-into nfsd4_block_iomap_to_extent() and changes nothing else.
-
-> Also maybe break up the nfsd/exportfs change for the new interface
-> into one patch, and then another one for filling in more than a
-> single extent in xfs, as that might be useful if we have to bisect
-> bugs later.
-
-Will do. In the interface patch, xfs still fills one mapping, and
-nfsd calls ->map_blocks again until the range is covered, as it does
-today, so the layouts stay the same. The next patch lets xfs fill the
-array.
+Thanks. v2 calls inode_dio_wait() right after taking the iolock in
+xfs_fs_map_blocks(). For a preallocated file it also calls
+xfs_inode_clear_eofblocks_tag() after the punch, as
+xfs_free_eofblocks() does. For other files the tag stays, because
+blockgc may still have allocated blocks past EOF to free.
 
 Best regards,
 Daejun
