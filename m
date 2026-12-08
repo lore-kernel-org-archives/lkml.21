@@ -1,44 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713434;
-	b=cW0JZ9eJa05t3BrWaD36vTbv8l8dnNYbI0XUc0u2H4DxBItHIfRIm5Ke8KWrq135wqsI
-	 wQF5uzQwkNZOP+0TetGJc8qTNB9McTht/eLFwiYfQtB57bEitbx7cIwZ2sN42hPceeSnz
-	 F4t3wTX0YNFB2Hh3o2bZsmE34osEfRREHeV/HFhwvB/lnUBbvwnfh1Eqa0aAVm6NogFuV
-	 20xpTLZ80QY7n5kZNjre/cba4cLX634P+MDOwJty6rJZehYVlUKH1b0c7TAHS1OL5MJ7J
-	 pKDhfzdejjJUyS/ayJsAJON9jnLcyHnBbzoX1RoBnWQcEZqZ3H64ZqqDQbXAaq65MnQ==
+	t=1796713436;
+	b=QRl2CVTghgX3NXWYMFfCIYhBNWapPS58apMFWyB7ZGmDlF2B0FiIsSJIjHhqDqWRDlbv
+	 4RnR9PuEOQxottu914z61M/HEt3aj+JrtWDX0XoJiEzV7Zz7L8IelPmj3mPgxGaAnBc1+
+	 RKMf3VbcoGxsuJZbS2Fg9Hu6VM6Jy+agV9BH+rj29kkU0US8w1gDTY7tN7XQ4eQztBn09
+	 SXtRLq8dip7mAIJRwCmlGyt+3u7ijnEoMxo1t+FHkf+6CxPW4+qahSuKgEnctSNdP0RsL
+	 P1BMghWCr8vilkK2dXdl4vChXabiJEh5uCwYBlMAXd77ntMZT3FLQyjt6w9ELYGcIYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713434;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=fRd5bh+0dde4zmrFm/G9n+CD6arltGeFKUVKmm2nTzc=;
-	b=yTPvZdknzqA6m4LA2JO07WZf+NEoscBg6tX6JjDwb81uPn3JwkxfSDeC4JUI9BqMRlOp
-	 7qHMCpke9GUzipwLqAXQotA9MUa257GP9ROzLzXSpNS7m8dLpPTbwvTnT9viEYC7hiABH
-	 p+SXXDCm26tRyFLLVbz3CqEHc7caF4opzO5pohiy5HXH33KJyQYXQhikQrXpsKOfWJs+s
-	 fywJFo+2KdwArGLs5pt5vn5QvHUlwiU6lsSgzEJbsF4eIL6xMPJAt6vGdUr89QukrgDlB
-	 8YP03XYngbOoD7XLfvXOuJfC4pLk/AkT8n08mfhmfkygEOkMT6hM+XEh/yVgBsHzWqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713436;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
+	b=5qeWSuLXlclOceQLGfVWWp5ZsdEz25UR9g3TYo/VFgo9w9ZQqWAquLVlV67MABrPF8ZJ
+	 m44zIXalNWf/iwRh95APuIsEQ3qO9HQ2WPXdfN6TG6ZGvXfJ2IyRE0Y6jSk+T4vX8VqMk
+	 KM+vJnWaFledJCih5LEX2cQwWKQREjjMtgMzd9UB7w/8VGNv6zdYjU2bPlWLWKVkq8CR0
+	 7nPvGEm/6H5nEPqpqIKEK4KNb1oG3JSWaVoPjeycCOK6qGLY816aNXkTH98Umf1jhkoET
+	 RLWhghNJwvKi5h/mcLuzIFFjT2b+HIi6RK1L44fk2aysF1KpurIO7u95ZuJ80J79lfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YdaY63iX;
-	arc=none smtp.remote-ip=103.209.128.163
-Received: from mail-m128163.netease.com (mail-m128163.netease.com [103.209.128.163])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E740606A31D;
-	Tue,  8 Dec 2026 07:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E740606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C1E606A33F;
+	Tue,  8 Dec 2026 07:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C1E606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YdaY63iX
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 701e73081;
-	Tue, 8 Dec 2026 15:03:42 +0800 (GMT+08:00)
-Message-ID: <47f2b246-8071-4c5a-a50b-8e9f962b5835@rock-chips.com>
-Date: Tue, 8 Dec 2026 15:03:42 +0800
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=JHNjzgDk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796713433;
+	bh=iaduYdrun/EGm+MBy8fSy+mF6pzVI+MbFL/p6ha8098=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=JHNjzgDkIJax1YThjDoIkw5hdxxuMO05GlNBxAa3rRpEfpEVZxYAkgjA4oJRNLz2c
+	 sqGSqnQGiApv1h9LLsmwAjTomor4RxThfYZwJhi3zOTS4lMXmEHU5uG3U/lQUUFEK3
+	 EehwnTKhpEr6w1Rm1Ntd3osU/mfnnvoY+HW90tKOaGgB3onZN9SFOYqyYt//ZjDTSi
+	 +R8MHNKpiDwoFqGIKIqLDCbhL5qeWe/IiV2mnViUUqVBclwapmwsN1rU0itX08bsQB
+	 aV2FVw9K4qtn7ochBkhkBYQ77jAbQeToT/BVxEH1p63MigAPx3B82Xu6vG4kkpioQ/
+	 1A9CUw4/7Yp8Q==
+Received: from [127.0.1.1] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 56F056062B;
+	Tue,  8 Dec 2026 15:03:48 +0800 (AWST)
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Matthew Wilcox <willy@infradead.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Andy Whitcroft <apw@canonical.com>, Joe Perches <joe@perches.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Dmitry Ilvokhin <d@ilvokhin.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
+ linux-leds@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-hardening@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, Miguel Ojeda <ojeda@kernel.org>
+In-Reply-To: <cover.1793027261.git.d@ilvokhin.com>
+References: <cover.1793027261.git.d@ilvokhin.com>
+Subject: Re: (subset) [PATCH 00/10] treewide: switch to __nonnull_args()
+ macro
+Message-Id: <179671342830.3873934.8249177906384712025.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:33:48 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,76 +86,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 4/5] counter: Add rockchip-pwm-capture driver
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
- Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-5-damon.ding@rock-chips.com>
- <axbZ5LkpUfREBjRu@monoceros>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <axbZ5LkpUfREBjRu@monoceros>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa254771d3d03a8kunm7d6ebb5e2cbca4
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkNMVhodQkhCGh0eTxlKT1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YdaY63iXvcHS1jnUoWkoWDc2oN0NbU9MAz1pmX/ZRhV+sfEB2qgFSlRWYA+22hKaG7BORzCQ8j5U9AdavLGRGJeUMWVYFs0PIkmj25fbcLfeFu2WxwZvVunityx8c44OCqFbFkC1Ms34mFmiY/j96QwEnpvlM9n+7NGUg+YTUp8=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=fRd5bh+0dde4zmrFm/G9n+CD6arltGeFKUVKmm2nTzc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-Hi Uwe,
+On Wed, 28 Oct 2026 08:19:39 +0000, Dmitry Ilvokhin wrote:
+> Commit 22302af28d3f ("cleanup: Annotate guard constructors with
+> nonnull") added the __nonnull_args() macro to wrap the raw compiler
+> attribute, keeping the attribute's quirks in one place rather than
+> open-coded at every call site.
+> 
+> This series replaces the remaining open-coded __attribute__((nonnull))
+> users with __nonnull_args() to standardize nonnull attribute usage
+> across the tree.
+> 
+> [...]
 
-On 12/8/2026 12:09 AM, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Mon, Dec 07, 2026 at 08:30:25PM +0800, Damon Ding wrote:
->> +#include <linux/clk.h>
->> +#include <linux/counter.h>
->> +#include <linux/interrupt.h>
->> +#include <linux/mfd/rockchip-pwm-v4.h>
->> +#include <linux/mod_devicetable.h>
->> +#include <linux/of.h>
->> +#include <linux/platform_device.h>
-> 
-> <linux/platform_device.h> already provides of_device_id, so
-> please don't include <linux/mod_devicetable.h>.
-> 
->> +#include <linux/regmap.h>
->> [...]
->> +
->> +static const struct of_device_id rockchip_pwm_capture_of_match[] = {
->> +	{ .compatible = "rockchip,rk3576-pwm-capture" },
->> +	{ /* sentinel */ },
-> 
-> Please drop the trailing , after the list terminator
-> 
->> +};
->> +MODULE_DEVICE_TABLE(of, rockchip_pwm_capture_of_match);
+Thanks, I've applied this to the BMC tree.
 
-
-Will fix in v7.
-
-Best regards,
-Damon
+-- 
+Andrew Jeffery <andrew@codeconstruct.com.au>
 
