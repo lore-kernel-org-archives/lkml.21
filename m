@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762130;
-	b=dJv885ntdhj6QP29+DbidSVwvpJRtzBQd/Vk4HO3vIIxkmQm02U3qjHWp62gpNFSqp6c
-	 fr1w7F2ZkK6ccy7HybLOzj71i9p13Bf+jc/OMemwwz2eTwGpC7wLYxPvEscKna3M1l2m5
-	 VywMY5DfpvyUSLq81gqeKegVOIKKPp7Z7gkRKoENsL8llSfEWjrMpAoRq+pdIuiIxUe47
-	 uQqXqaMd4HwPP6Bh72jvozOKZ63NZ0qV82of3drnaONwRd6FJGixcsiHfL5Xwkt6DDcmr
-	 kHQZJ7SsF9zEl2gZVx/oPQ5DqcmK7ZEnqAkp9uK2Xs4Rb0ZwY3rOYoRgjpn4pPOk7Zg==
+	t=1796762198;
+	b=TFz7Xf/zMXGeFxchQuyxWZ1PudulxJuo3PyZ42h24mUy1wsEoNcKIFiiuG9l+w5/kNkb
+	 n1fyPsRS96SHdv9aFhTqsfEFN5wGlXNTQReP3AnNIPLfb0RMVR5vcZvSxRXhVDcgawJWV
+	 AGOr6KjsQMsLznXKPufYNOXYAaBC3Kv/SMnvZyVxJjJeVfv0Rn2gK+ZuFOWXrJJzeEmWe
+	 5DtNm/tk7q0eG9WevSRJq92lskQHkBKFpfF0k0aIgiihWsPCAI2OjU9Tix3aj0mh+D+/z
+	 J5ipBNVW/huZWW1gJB9g6RSpGwIPIkU/JGQPa++R5l+P/cH4B0UUpOC4LtfPmY9outg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762130;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=alEcucYk97p/aVDCrGhs9GUpOIyfSVhODgIgF+/7GLI=;
-	b=wxiwZMSZKOAl1n4wO2VypdnD5Wb9ik6ZdQ0Baj7j/tCiDXcmohFIY90fWN2U6KGLpK8M
-	 W8rBHxK/dfDlXwdn+vjIDgr+f4Ux2htcFlSf3SKEKI4h+F1yi/BpXOC12LgMH3v71llSr
-	 j5d2834buQXlabHFTf15C3Je9xy6YLdd2gMU1ZGf0XWzkDzCdxvQRwAfusW4WCxSe2ZOU
-	 LeL9/ioIKv83p6cFXCPi0Cjljg0Q4bK4+ePCvSxtXkhNg8kb9O5loZAT5byjrCrPkrXny
-	 kceHz+AarpvMLAFz3iALMMPCUv+ZwjYHz5ZkP8GQq463qoH8ZNoX1MaLntNeT46ANvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762198;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EvSjjgRdpMpSxsc8EjPKglQt+XPhqS5g5uWHiOsAdZ0=;
+	b=bKaW4RAxf4LFryaabmO5G09kPX4LVKBxKkTaLo6E0XF+73yx5wCQ3Qs4DiDxbACCpJaW
+	 GOQ0O1owbZ8YR8/SxRwUtlXr6PurZKroTplIo42hmE6EjwNOsDpOP2fKzwUyCOEMITRd4
+	 SScUGP+P8xgAW5i1T4kNhScGGgLmo/Vy8VmrloDNInKvDPkRXWb7cwz9cq04ewDstU1fF
+	 yUm9wDDnKatIyLBNb/DFvjmnYThpLbu3e5UiP71+5t+nHeY9mUoOvi1LqeLdv85nm08DI
+	 9I4mSLmGvrg+XU5KEE766vY7MntC09HRCqHovnSBPr0t0CzIm2Uy613K4hDzrl2VD2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b="rb3t/hD9";
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="CXOo/hs1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3167E60A261F;
-	Tue,  8 Dec 2026 20:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3167E60A261F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F024B606A31D;
+	Tue,  8 Dec 2026 20:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=rb3t/hD9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796762118;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=alEcucYk97p/aVDCrGhs9GUpOIyfSVhODgIgF+/7GLI=;
-	b=rb3t/hD9yOlOug/e72M+ftD7w5TFb0JaXbwisXTf4Jab2MOEKETB5XyYA3lyiKcexrGB3R
-	ydE+IQUMnpP0EJtUaKcgb3o35Sq3TL3/FlYHnsKskOL0eiohUvTa12bYX1klVmB+zdqkeJ
-	IhMOELxqviAZQgU0yOEZ7gMlGk0ALwQ=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id bf95bbf8 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 8 Dec 2026 20:35:18 +0000 (UTC)
-From: Angelo Dureghello <angelo@kernel-space.org>
-Date: Tue, 08 Dec 2026 21:35:15 +0100
-Subject: [PATCH v2 11/11] dmaengine: fsl-edma: fix missing big-endian swap
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CXOo/hs1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A121F00936;
+	Tue,  8 Dec 2026 20:36:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796762197;
+	bh=EvSjjgRdpMpSxsc8EjPKglQt+XPhqS5g5uWHiOsAdZ0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CXOo/hs1BGbSRZ/g/pcu/WrqQi+XQ4QI9rkgmkh3gvo+zwqhweB22ytnEOoZQE2K4
+	 qkCCDbi0aZydvDN5pH+fkbfHkWa8O/y9pqk3x6YWK9CdwbzCuu/0Hsqx8g0s08Yvuv
+	 McSIcLaD02i0pP7fNwRGTBISjnemCjJpd/sLpXx8=
+Date: Tue, 8 Dec 2026 12:36:36 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Heming Zhao
+ <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker
+ <jlbec@evilplan.org>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ocfs2: cluster: Dynamically allocate mlog_kset
+Message-Id: <20261208123636.435a551f02f80fea40eab1b5@linux-foundation.org>
+In-Reply-To: <68b95ae9-0191-414a-a9d2-f118088cec55@linux.alibaba.com>
+References: <20261206172151.3909847-1-irogers@google.com>
+	<68b95ae9-0191-414a-a9d2-f118088cec55@linux.alibaba.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,50 +59,25 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-wip-ks-stmark2-dma-fix-v2-11-0256b3500e53@kernel-space.org>
-References: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-In-Reply-To: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>, 
- Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@kernel-space.org>, 
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev
-X-Mailer: b4 0.15.2
 
-Fix missing little-endian to big-endian byte swap for BE CPUs as ColdFire.
+On Mon, 7 Dec 2026 10:25:25 +0800 Joseph Qi <joseph.qi@linux.alibaba.com> wrote:
 
-Writing CPU iomem hw registers for native BE CPU must happen with bytes
-already ordered as big-endian.
+> 
+> 
+> 
+> Since it depends on commit b8a53320a885 and 45eeed1f8094 in linux-next, so
+> I'd prefer you pick it together in driver-core-next.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Fixes: 3f2282931f00 ("dmaengine: fsl-edma: use _Generic to handle difference type")
-Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
----
- drivers/dma/fsl-edma-common.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Works for me.
 
-diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
-index cbb077e98f55..7e82b0aabc6d 100644
---- a/drivers/dma/fsl-edma-common.h
-+++ b/drivers/dma/fsl-edma-common.h
-@@ -296,9 +296,9 @@ _Generic(((_tcd)->__name),						\
- 
- #define edma_write_tcdreg_c(chan, _tcd, _val, __name)					\
- _Generic((_tcd->__name),								\
--	__iomem __le64 : edma_writeq(chan->edma, (u64 __force)(_val), &_tcd->__name),	\
--	__iomem __le32 : edma_writel(chan->edma, (u32 __force)(_val), &_tcd->__name),	\
--	__iomem __le16 : edma_writew(chan->edma, (u16 __force)(_val), &_tcd->__name),	\
-+	__iomem __le64 : edma_writeq(chan->edma, le64_to_cpu(_val), &_tcd->__name),	\
-+	__iomem __le32 : edma_writel(chan->edma, le32_to_cpu(_val), &_tcd->__name),	\
-+	__iomem __le16 : edma_writew(chan->edma, le16_to_cpu(_val), &_tcd->__name),	\
- 	__iomem u8 : edma_writeb(chan->edma, _val, &_tcd->__name)			\
- 	)
- 
+> Hi Andrew, what's your opinion?
 
--- 
-2.56.1
+Or I can park it for the next -rc.  It's been there for ever and the
+worst-case effects seem obscure.
+
+I'll come back to this after next -rc1 and it it's not upstreamed yet,
+I'll grab it.
 
