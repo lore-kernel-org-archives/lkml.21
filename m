@@ -1,114 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759059;
-	b=Hu2SexrVIpWF3MvHfSFBBXOe9J4atDGKtMhe9J/xYskLVGy4K+kBTNPgo5cYrt7OHiXd
-	 epltsyuYwqchFEEUE4IimY/JQ6HMFYCS40lrcu5oi3xNl8AcBjZ/I73jLzj6SRMuSfF08
-	 1kMjSG1OGTt8BkBhwp6pKGl5WIoac1rplYA/a3LvFSHoRHvI44FAVzrlnSExOjmeZLN7n
-	 O87EfaXWtvX1ByoSLRkrMKQmv1jhNLMAS1igfUGMaUUvQA5vzLz46oUxRodcCf7Zxs+8x
-	 /tgWbqRO+XAQtNYHbtZmpme2fZw/Dk01zupyX8gI27y6uaa3Zb+P51VExy/7KReHfFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759059;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796759124;
+	b=H0ZAi4KGGJFjy/sGKIooJXgb1dWRreFj5Va8rvZQc/HUy1ZbA3WcTenCt1hmY4uPQDMk
+	 39w+lNfBNNmkpP0/kOXhD0XU14RZYZ7vDeoyl7PlBGDm4oKZoXls7xzXjHeC4fC013O1P
+	 fU1uLHELQC0BeHvZWzL9fGfGZycglD3HtCDFHjk2WR1o3ZcHpaOadnNyFFBXg1UXFBUyK
+	 W7q54f6GonuKegjqUW7odL1nq40wIBbVRSlSqEXm6lGRavVAVDzc7VFz0uEMnAm/XhOCH
+	 JUpazKm+wGsVXSHUAQNA9tx81O0FRZ8ftDf0hZ9l+RQOb7jxTEzznn3mZX7MHg2RvIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759124;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-	b=YAHp0p6q8pfSqNyecxiQI1H9jOs95IpyuQx34waE/hkEqIFr3gOMjDck/YgNfxpK+pln
-	 A6LJY4MP6HJi5G0q9zUoGOOcwQUwLiohYwqmX0V3ZODU0cd1KosfwrVZtaj5+SzUuVzLm
-	 sOznUHBIBDJdknKTHZ7Dbt7E/e8FAG5EaF3rf7SK2XS4fZIdMY6MZPjdLftK1onjcGyDY
-	 wSwWR1Ppzq64OutbPGQb1hokXmVTrFqhjqPGCWJaMws4oh+HLH6EbQRhyk+GxYV0zBar/
-	 VM5lpHX/RFjsnhjnOR67xqam3urKIB/lONgYKr26ajINwGRi3zxYKlH8AKZWeSccj7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="itNFbdK/";
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
+	b=vzPJG/h2IkSRh7NE52W8f7QUEgrbLDWt2/3A7Pa5o4BMj+qPHqe3DmkeTjq0mAPmCEDQ
+	 pKuR0NPjzH6QMKuAaCT6DD4EE9JqDUMWu+knqjR1RxNaWHhJoKDg6mMa+cel36Du4V4PH
+	 AuPRuQM0pSqLenaN9R8A1fadTToIayYPUqIXE8vVE2sdwajZ2JDWk13Sm6XbsfF85z1EC
+	 P0gnmiVlK7VpfCFsxq7FhO+oCrkogK21gr3k/TYLXQ9s+TRLMYltInYYRXrJbufx4BrT3
+	 ycvlmW7Tx3jrxFr9fXVamZAVRcwhVZQnTHMifT/LCQFK4srec4DBZ0vt7Ax5zxRWc9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=easxmOxP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993DE606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 993DE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AB2606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 19:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92AB2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=itNFbdK/
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9213fddb596so2335656d6.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:44:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=easxmOxP
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71bf012f440so120842eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:45:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796759123; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sjsK7xbYNO/nP7q5mKLoxX72My4nSK2iGweJvrtw4P9/8V5RlBIWILCHvVJDJMepxe
+         Ww4hJU/85GKRiYxAA7aNQ5tewZ1im3Za3jZbv6RMA/qYCMstw2IVC4PO2DkmpfZqDZkY
+         NTDxUjGM2MWsfaOOGaZTDqThqGkppNApwE5YZyyhoI/NRq0gxoA/G1lVYIj3vmaMF7Gw
+         QiflHclsy6A1oKXOh4vPv8nAHCllZIpsv8BAfJcBbrB4y5qMa64kerKJcC7JkKM2BbEs
+         VYZrZDt1M1cbxAop47+u91IedfbwzgOKnCcSn0kBKikb5zY3+ibJb2y16SAkbabt7tyZ
+         G5Lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
+        fh=6bOtlLKPGRwu7s0g8OAqDZvTRsWKtHhMb/7JOGlvl1w=;
+        b=A7I6Se+x7RrezfG7clMvemFyGnLxUhQj5Xbiu71+3GLqy9IdHV8APL8lvRf/lp8OMU
+         Lb99RAGautaaSipMqrRLfmel3J6dZpx1/M9f+FHdYYbzMXoovFF8oIoBmiPPVU6aVv2l
+         dgdS6yWNKdkUFfGGZDMPZQLLzyFAhB1CDbHtFs2Gq2iCex69BbzRlpHwmSXnrp3FJWoS
+         z6bEjgz1nLXEZ0Lb/JJs1D8nleU+jUT27AEgM9jtjwHpZK9mlzHBe6TFhH8DZgYAjQIP
+         r29LZD78OyRauylMhuVAIymfCVqF6KJWykgyE5ehElfnICsdtmlk9bl3Ygd/oPUkLttM
+         oHpw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796759052; x=1797363852; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-        b=itNFbdK/GGMW/v4uYJMXSa6yGF2VBcQFI63dI5BcsOl24nAaSbMdqZyQlyoH7ew1MP
-         cNVV2wAm1WyCtpJJgC+0M4KSvgOAamuGQRESOg1o9EnJjD2ll7uLFX/m7E6Sv7DPdpC9
-         1/p2yhzKFiZztGH12Rc0wKBFTxrE2Gf5mhug5O6qSkyCCV3xCCX/lCsukg6FNMLjWfWb
-         zcYSThvAJN5wR9XNxYzNYO1a8XBAzNvyr5dk6jsQu4etbfk5ZZgPKJXGVlLrLM5C7e8M
-         VfZq8KwSQVguqnhpK04u1da28ky4ekhu869XaBh/VDeD1ShqvqYoDybOlUB2kJEIS3Zk
-         g+GQ==
+        d=gmail.com; s=20260707; t=1796759123; x=1797363923; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
+        b=easxmOxPDp5oPyn25QywUAFBCPswzhlvH9lFtfwRVIQKx0h2B4cR1poUJfyQAJkKRI
+         Se9c08titGSc4MnhB9AT2pJqsfrhOXPTMeiqVgPcdHvgiC3ZjgSEEtZqRqOk1BNy81rX
+         VfdnQXwtXXF4wv5chY6D/iTDYy1Gvh0gorq5AjfcgAOsg0EWMQe/KBYAUFOGjRuBhsIJ
+         jzcX/CWRU6JZVnlhd3tE6/KyORNc86JUsYSjjsHDdHAfmKkBiAT1MeVsSPjJQEkV7HV+
+         4qMuOciT18pJdoUw/ZjU8/BZfWFRZQJQEahStTMiEt75u145RZQwYWbJQ6kSrVAMkOVb
+         6T+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759052; x=1797363852;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-        b=WJyUQv5GssJWGC36RpZVCjoTucDXXp0AOYeMcvGFJPZTg/K72WNn/qGpQBUQAMzdEn
-         3ubgOp7KVKdxFOsTqUYOjS4S4ocEcIKuz77+eoj0g3UdwOCAsTn5lMcBwT3/BoThs8hK
-         02DlT/4wLkEb4LfRUxnmeNvL8ZjZ4cgA7LkSQ5y4EK4MWTgGg9dE+DzTWir/kqINFHYC
-         IAhrTOKexlAdXk433Tt1IA9bNIjZgwUdH/X0z2RF2xjlX5QZuPacn7tiy/QNrERImywN
-         ToCK3OE0Jod+gqfyTbSoM7+4HVVCquPHyRNq+u03GK8sVgsnQyy8SJYAmLnLUtCW15Ap
-         Ga8Q==
-X-Forwarded-Encrypted: i=1; AL+hErG9NALxJtv2qmR0Ts2F8TxN5wFHenycj8ivaKwVq2/69zag5J0Hy9SvmXv5JWMPIvfTSLOlp4OQkU4kYjw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjAaOED+yl33ioynscZXP0ltePBMn+EVcSIxl7AvS2Pff/b3TK
-	f7kbpBVFGohEPt9TXZ/MYMP+KBIZwjbWDrn8HxbmaAA3nhBbr/ga+uK7wCsg3vCf5nZlgAnH8mq
-	5tDPI
-X-Gm-Gg: AZFdTZfhAPkps/5R2HOZmu5XDq79fBnYX8zqYpf7NEK5UOTlRMV4kmKl150mE5GPowx
-	fMSrFY9a8Q+RZE5wWSTJ0pzbHTv4n22PDBHbx7bZlT8AzonFh3pFKSXxvxholufel58qra4IS79
-	rIfPQ1rgvOJrXXT0fS40xhM56Z2L7O5vi2gNl5mp1aX8UqgdLHEiwLdNHdhE4veYwhByRkSfQSp
-	4RAoen/uscM+Q9ljjMUmg3ia9Mp5GAQJGroMqZGVmTvnSMQu4Ts1K3bcrjG1puihM0miREyfX8s
-	/ZHlbylKF+kdLQkn2+m9cjzNVMUB2BCtMZ0Xtji+/xLffhS9miDL0Xp/wUzuW51yQ85MDQ5gQrt
-	mLJuh3Ywk7VEZI8i5KjMV83ZXuWhEugvZbWvWCUd9mOKgnz+l7+MK2tu+HjRbPBbGQ8Z6m7lP7L
-	b+5WRxxSIuSQ0/toioGshO7DsUp2S12cpMHHdFIokqispCpgl8XVLdD7gJE8fCU06ByAmCsTNmN
-	J9oAs26k5Ou9LuWQ5RYPd5N67Nyy3jT/BA3Z7V9wzcm8NcOCvjpgEDL57lcZnzdmwobpnXMeoed
-	foH09Inya6GL4+NO2F08qoNzWRF6MWUBWwvhpWkrKCrQRA3g6/ocx3C5V+HLxNm/IOvET5QZ5gG
-	BjSNarPK7
-X-Received: by 2002:a05:6214:3186:b0:921:d4c4:9e6b with SMTP id 6a1803df08f44-923c36e16d5mr2594936d6.58.1796759052561;
-        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm2269136d6.40.2026.12.08.11.44.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xb16h-00000004fJ2-1Kag;
-	Tue, 08 Dec 2026 15:44:11 -0400
-Date: Tue, 8 Dec 2026 15:44:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
-	kevin.tian@intel.com, kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
-	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
-	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com, will@kernel.org,
-	xlpang@linux.alibaba.com, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <20261208194411.GZ1074888@ziepe.ca>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
- <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+        d=1e100.net; s=20260707; t=1796759123; x=1797363923;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
+        b=FAZFV7I1yQdVs92SM6dAsmvZIVQS5ZC+m5U+jdtsEEjOjOICbVS86Wx9GdAZf4q6Or
+         KB4YKIjhu0gVCuwwgP721HfjcnY3Gydvual30Kv0FgSRaPjhvmG3LVsO4E68bkwXxyVX
+         vejIpcDkWcodJ7K88vIWcVmHvIdk/l9Ukt50hLgsk1PQxe+DEBgjIK+JADgdeGaVkdlE
+         1p+McRrvcIwOcAdJMhyr95PghtbMo0KKBTj23QXMETDVrMR44/Q3AvxW6xTLRep7RelC
+         HwtqrNDbDZ3VjJnJsnsTgsGmH29Wz0jigjmAI6OVYZuyi1emhzsgsvdMN3LMW6CxkC4m
+         lCrA==
+X-Forwarded-Encrypted: i=1; AL+hErHkszxawt05wp4zqX8Ain/Y8LyuCOJvCPzoD3D+2biP8r3aoNWf1+qmpJ8S93/1r6fnBYyKDYeh2KYCLSY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+w6W9ZH1TKhXuwl4RDL8pXAk3yx3XCLNhh9xRn3USPYdk8WtBv
+	ijAg2SQt97xtZ1Fub6DtSnuUyEqy8F5RoFfMyvZWt/9xKTs7vKmB/Y+uPytZk724HlyfAk1zlOi
+	FnikuuNAU5VfRnsQdYVYrRM+qRawRAx2O36UL
+X-Gm-Gg: AZFdTZc+rZtQmO1ruGmB4AmTvsikNc0yP+Q/c5mtG23e8P6sberNHAAQODRu7h2slQE
+	CSv3kkPJ0u1bgmUYdEj4kTXQb/yr6M8ne4QyK9m969BMTFBdVXKNvsjl25e4izy8gX/ulO8yI5O
+	ply3PM0WGIrsi5Tl/8XVXcp1kybrXF4AvjOKAWxsIFUhnsdZ35PxcQikdC0RhzbFm+qWb7zEakl
+	Z04vfAG2OhkQ+EemdcxEc9POq5G6JrI4Iq5aN9F+nvhF+9X5UaIri1mI+3L/yLg9TKFV4fvbZ9R
+	Rtji8oOarqnPlWdLYtYI+AWl8JD3ainv7HYje2K3iRR2nxb2vq5iIT9PMDBOqb6pSsUt2wEb6vb
+	EDlhn0SAk3wg/dRGyumP/f2tPemX2yKpOxfmx3eJSGER+CeDQnO867xnTBVrma/9dZ2agf0BXYs
+	/YMR7h1pQAwPrOF6E=
+X-Received: by 2002:a05:6820:1c89:b0:71b:123b:9ac8 with SMTP id
+ 006d021491bc7-71c29c977fcmr452038eaf.84.1796759123469; Tue, 08 Dec 2026
+ 11:45:23 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 8 Dec 2026 11:45:23 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,41 +104,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+Date: Tue, 8 Dec 2026 11:45:23 -0800
+X-Gm-Features: Aa3M54obobvlu_SbGWvaM6X10LrAnpC7cP_K-GbPMw4VjBla6s_B3EPOlMvpcyU
+Message-ID: <CAFsHQ-ZDK_kK7WFdNdSHO+FqM9LnfejKNHJ70rmV2JGodkGVhw@mail.gmail.com>
+Subject: Re: [PATCH 5/7] selftests/riscv: keep building and installing after a
+ subdirectory fails
+To: Sasha Levin <sashal@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Mark Brown <broonie@kernel.org>, =?UTF-8?Q?Ricardo_B=2E_Marli=C3=A8re?= <rbm@suse.com>, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
+Hi Sasha,
 
-> There's a further idea I had in mind but didn't mention, but chatting with
-> Mostafa earlier apparently he's been thinking about too, is that for
-> iommu_dma_unmap() and probably various other "do the thing for every PA we
-> want to unmap" cases we'd rather not have an extra walk at all, if only we
-> could give this same "walk" callback to iommu_unmap() itself, to call for
-> each PTE as it's removed. Plus that starts to look quite attractive for all
-> those partial-unmap-failure handling cases to be able to inherently know
-> that they have definitely done the thing for whatever was unmapped, and not
-> done it for what wasn't...
+Codex tested this patch on v7.4-rc5 (fe6ff8d5d675) with riscv64 GCC
+14.3.0 and GNU Make 4.4.1. With a deliberate #error in hwprobe.c and
+fresh output directories, the patched default build and install kept
+mm in both subdirectory orders. With FORCE_TARGETS=1, both targets
+returned 2 in either order. The clean controls built and installed both
+suites.
 
-So Fred was working on this:
+One detail showed up in the default partial install. With
+RISCV_SUBTARGETS="hwprobe mm", the install directory contained
+run_mmap.sh, mmap_default and mmap_bottomup. kselftest-list.txt also
+listed riscv:hwprobe, riscv:cbo and riscv:which-cpus. Selecting
+`./run_kselftest.sh -t riscv:hwprobe` reported "file hwprobe is
+missing!" and exited 1. The unpatched tree already listed the missing
+binaries when hwprobe came first.
 
-https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
+With the patch, KSFT_BUILD_REPORT recorded both of these rows, in order
+(tab-separated in the file):
 
-Should we try and focus on that instead?
+    install  riscv/hwprobe  2
+    install  riscv/hwprobe  0
 
-Guanghui, I forget your motivation, does Fred's approach help you too?
+The second row comes from emit_tests, which successfully prints the
+names even though the binaries are absent. Could emit_tests limit the
+list to installed tests and keep that step's status distinct from the
+install result?
 
-I think the API design here is a useful one to offer from the core
+Thanks,
+Christian
 
-+extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
-+					     dma_addr_t iova,
-+					     dma_addr_t last_iova,
-+					     size_t *mapped_length);
-
-But with Fred's version you wouldn't need this.
-
-The upside here compared to Fred's series is that it is much easier to
-retrofit iommu_iova_to_phys_length() into older drivers and to provide a
-helper that uses existing drivers.
-
-Jason
+Link: https://lore.kernel.org/r/20261014200115.1363363-6-sashal@kernel.org
