@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697302;
-	b=1+QGa+ftWVh+RL9Oe5NTYmXJeALsWSEYQAJi/FSQbbBMOV8PCrmT43t3K0mB3nO3fbOY
-	 wVORsVsvLednw+MhEDAMEM0hJX6xtFEDAp50kRJr0+2NfRhHF3091TH9KNnCxyfUnKS0C
-	 +p2v9AjnCPigJ7DhmrOV3bl/WH9K++Nzp7Jxip6wlUw9F9mV4CrOkmUXSvEImauu/JQlB
-	 EShXStcVOq2hI1nxd2PG3V1RtW+5tv3t0CgiGpmgL/4R8PiQOmGQJ7Va0gvGCdeskhoFA
-	 FF97C4ZxNzJ6aYWOltEqyVQiYN87TzUX7nI31oXXno7frci/HVfdftoZyBp+UViX/1g==
+	t=1796697389;
+	b=3Vmoc7e4XyHn6/PWbXgOK1e2cAK7yr4HB4vS90Ph3wo0kXq3n4zklz2CK/uijFvSCzTF
+	 5aHOAjiPreJlqsMF4f7J47znuIeHDP/6roL7WRYF3MncXtAVe3nAAW8xtoDSOqzDFYTkP
+	 SxaZWSfdLPD43122zGQda/kuPDX9rLVrEU6HvKLwg2IVwEdWE/k1aPcKYAiEXOZQrsEnT
+	 BLTqHdNbWsdAb+R8I5BX6PSj/Cu7SvnFxxAqprtV1NElq9/LV2FcuFl8hNqigxFTjDJE4
+	 CcitepPm8VhYNcluoPzjzv4CdAKMDH+l6Vyy+YK1tx0yLJAT8ZFWHfIYKYwx4azwvog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697302;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=AhIuQwUvXK1QUlpr4IbWUMhDO8EpbtlqgKmzeQG1jq8=;
-	b=Rguw273PyvL2MCX7gM78dbFEcCI/HyV5izKI1M9vcv8e2LyI30cI7BgBZRqzXJBeyPwt
-	 VvgskAp6sMgAh5FgWA3F63rVnaN82OA0vJC4CDTxHHpeK4sQE7fWxqiq83s9xvhs3laLj
-	 Gz92IJICFka/5fhWjEA3+CIcpoDWbu4hKLt/r9zTYidzUdpraN+bbKZ+8Oqo8gtifx89C
-	 jhXbwWUcucrV95Me3c5tOMPr73dk2yxo9NJgo4vKh7DPVnwh/4zc2ccWiPXbh+JcdFlxW
-	 5dAhOMb62o+7sYe9FSku58sE/dZr1OA29PG/c6swavyLn9DoZLfOhIXAjsbaf5mvy8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697389;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=af+PYif8rCzLP75t8dmgfPNe6Q/UzNQms2lXbxie7Nw=;
+	b=OgPGOmBTOAv843/IE02iucWokf96c6Y76AbYVy9qDeFHUijI9/DXSIR1pvN3JPFhcWgi
+	 Y+6ZLAvPjb272D3jzGzVjlQJPmb60yzOOn05Gy5AHdQgFPOhmQ8GSGgdSDsTeWN7MXrl2
+	 6iwmyZ2Xyx5/eSpjt8rAxnXyikMVaZ7aXExqGEA2AoNJE5ZU1AHND1NBsJCvYVfQm9Bjx
+	 SSv6LNaCfnCknwV27IDAchEkXmsdIblr8Z0H3Vcl1zS67FhT/6Tq2pN6BZUxd1TTXdnWP
+	 i4+xhoF7CRnCSvMG/sSZH2GotEhcD/a0iMR44hDbCJlAN7VOq72KgB8qY/h9qanrm5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tawheed.cc;
-	spf=pass smtp.mailfrom=tawheed.cc;
-	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=cZpk0bUX;
-	arc=none smtp.remote-ip=57.103.79.48
-Received: from outbound.st.icloud.com (st-2005c-snip4-5.eps.apple.com [57.103.79.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jDQfvErg;
+	arc=none smtp.remote-ip=91.218.175.34
+Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEAF606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBEAF606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB1E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB1E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=cZpk0bUX
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPS id 2172D18001DB;
-	Tue, 08 Dec 2026 02:34:56 +0000 (UTC)
-X-ICL-RepId: 01a25381-1041-7e80-9f6c-31c8f73557d8
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1796697300; x=1828233300; bh=AhIuQwUvXK1QUlpr4IbWUMhDO8EpbtlqgKmzeQG1jq8=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=cZpk0bUXdYr9ObAIiEbcE4drSVddisW41wMVOwJLQ3p0HTHp7U+g1nFcWBLp7k/FQvrt6qXxUPaDgaCYH1QORzxm3y7HKsSPC8AlwxDlRC4mat6qq68uAiEmraIMa8gLSKQ8KkmIXDnxakojwyPiclP1iaOUVX1o5MCBl7ZprTxpKMrUsJQTPXKGqjqnJwrbw4McdM0Ed9xexeoFkMkgKgsKZI0U+P4574Bxs/Xs2RYppkhelq6piuei/ji5e7KBLycG/EpnkCPxjIxMpxQLLMZRNdFh7LCkmp4pssoBRGJyiUtRWFtQ4gMH8VC9AJDrPIWxlwPI8SYwlKAtO0FE5A==
-mail-alias-created-date: 1711150425226
-Received: from [10.0.0.97] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPSA id 85D1E1800128;
-	Tue, 08 Dec 2026 02:34:55 +0000 (UTC)
-Message-ID: <d72cff38-cb07-4998-9592-0c4c8c3a5db4@tawheed.cc>
-Date: Mon, 7 Dec 2026 21:34:54 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jDQfvErg
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FjHdwhlnKaEZnYMau2h7Xy65/v3580ZEGNJGpfwAwXY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796697386; v=1; x=1797302186;
+ b=jDQfvErg+RqFgUcNt07XyNPG5TNhXwA1rEl86a36ILGWtZXD38AAWixKOeVw5psg4r6+nMaf
+ lp1f1r0Mck/aMtjN4leL6wQMPrCK4zIzN62v+rHKPAEXL9uVEkrl04ZLATutjI0vmfs2Y8w8JfK
+ s6CFVH6EP0+sZpM5ZElI5S8c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62396d4743527cb4;
+	Tue, 08 Dec 2026 02:36:26 +0000
+X-Mizu-Trace-ID: 62396d4743527cb4
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 07 Dec 2026 21:36:18 -0500
+Subject: [PATCH v2] selftests/mm: allocate the charge_reserved_hugetlb pool
+ on node 0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,78 +60,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Tawheed Makhdoomi <_@tawheed.cc>
-Subject: Re: [RFC PATCH 1/3] dt-bindings: input: hid-over-spi: add the Surface
- Pro X touch digitizer
-To: Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>,
- Jingyuan Liang <jingyliang@chromium.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-input@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261112172641.407-1-_@tawheed.cc>
- <20261112172641.407-2-_@tawheed.cc>
- <2r51n495-9r07-po31-r450-20320713697n@xreary.bet>
-Content-Language: en-US
-In-Reply-To: <2r51n495-9r07-po31-r450-20320713697n@xreary.bet>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxMCBTYWx0ZWRfX/OHBW0qUsXu7
- I6DomuKNlVhbRa+I2YYoT4vla+y7Sdcd5JfwZ0prsn0qn0BgVboF5VOavMph5YAfp9f7RaqAHtS
- 6PJOT/4bD8rK2VUH1+ctG9vayf5L31pXuySNNVeBNwjceOY8jAZuMF/UWny2KhNtDtNmhQhgfo9
- 7BNm77pFbjbSWf9tCX9XcEZjleQ2cyRAuWohOP0uNUdgd38BHFLk1e3iFhFf7LsuKHANDbOgvqK
- 4M3MXorvDSGPeiRIEDMy7GYjhQMGqPSuo1MrOv3enZECKz0pwxGcvLVM73fco9EhrHHDexJsd0G
- muWbWH0T89ROgpUvP/RZSmkjqBGtntMQhE0rslct4BzofEPlnQrBChdfcGNdPQ=
-X-Authority-Info-Out: v=2.4 cv=cuwOAF4i c=1 sm=1 tr=0 ts=6b176cd2
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=j0SCq3Ki0iMu3RwR6s3d:22 a=VwQbUJbxAAAA:8
- a=cm27Pg_UAAAA:8 a=jVy5K4fpK5ogUULgQw0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: xSV_HezgSSwh6FrYnVS5sIiJoVvMVTEx
-X-Proofpoint-ORIG-GUID: xSV_HezgSSwh6FrYnVS5sIiJoVvMVTEx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxMCBTYWx0ZWRfX8g0rzh1PKfTu
- NJ01hH+4eI2aIvdXj5tFt+wM3HuLUfOAxziKzH8x6ztVCFN/dBUedIgh2NPrJVlEwapBYdJTYMb
- Vu0Iu1b/cpXn82JRNzyHVI9MQHJDh9o=
-X-JNJ: AAAAAAABKjp7Vt5ov/12LDICIwTqSsgGcjMHoTAKaL6VcQYCPepbGsbTL8lN2r/d96SdJu
- Jgy5LeCpfZUExYDIf1eYbPkGvwKoWcynX4bvdJW00F6CYwdt+720bkPjYnWSoOijv1FkCS
- dAYoNUt/n2kRoFOL0jtFjzRQqcRp9OSQ/kQCdazt6hujOGruQtM7zVjSqb4rhp07L31mHN
- SlTBPpuPQH5SbOd4lHGdjE1CN2Jyp9EyoSpaiKDsKONPWH5U/EiM5j1LsCsVniCoTvqKs5
- 9fosPAjhN+o1V/tAbMywdmq4/12i/XvVvWtjuOcBmDSCNkZwmT6j0c7rNVd84fSlESIkE7
- WuTpeu0StA96C1B5x6ye2vbZiE97QXHFUI0uz1PU0QCjl4wQy1eIT5NEJQanWSbmWzvwUf
- PInW+FA1s8qMy9NVqwnTPHg/bAWGCFE3bXAQElO1OjNI2NqCmjqhIzHvxUxBwuhKWwfhnZ
- c4x8UEsdDl88tt/8379Se7z4DWd98TjPvInJ11f0eJBdh4ci6ZjE3LaLyU/8IOvkHQ6BEs
- jLDC1w67Qd7JkdalJZrDoG+9q9Kmk4fe0ga8IPp9sQ9bwp4kf0xQGjtHOHwZHwcHSPr4w4
- +sjCFhrg+7wDoyV4/IrTOAB3PFVGbqfJDG0hTkKia+pgRNmN3LORjixeQ3AHoYYZJJ8/83
- ji6SNMh1ElszIYRiWCWQm6tPELmCGj1shc2fhaZOYJsm3bF+NiabNTrW8LZA4HjJ7kWjzb
- hsptEV3afMvWzdwxMj9Kjg4fOevHKQvJrB2xr7NFjT6wQXsfjPTFrxrdWnrWxqVDjHHyyp
- 23IpP/MuSDy5pQfyoGPxq69vxrOnBziiEno5H4SZQJld5Ea6tKZsRo9kxQiU8kCRBWPrIt
- 79JpgXBrTFEica79HAjVfFto9nTkU6yNrkZ/gk6pjjTF2FTgULU81Y7VezA/oH8OIwDktF
- Pw7+fjHjExruIw21+s67mVj3ndtoyJIuSO9chMpzGCrvfkbKWpA66z9O1CNHo+djOZjZca
- h3DLc92eyKsnimx9Hidzzznrddc9OAkL1AF0+mcYLlGK9Ub5ORt9tHrlvn4I6ylRVdl0e1
- T5pIERMTPCGFrsNC/hhtSby9uiA5sOhH38VeXCQQ//5HE9IRkSe0DlGZEZjmcz1ZN+Alcc
- eDvhthB2BHCU2X3AFTTwFh3Q8EJZOLaQult0piHYy9qJK/K4FXymq7/y0fe9CG9kLoxDEG
- MS8SbEwSIlL1tUPkbHogLNmAnjMTc2KqBKbW4IbgZSeMb/Lb/ytNYyzRCke1fAzuLZL/3I
- fMGrKNRPjU7nXj3qBI3cM1XWfcqqAIjK8sz6ZyJK0=
+Message-Id: <20261207-fix-selftests-mm-hugetlb-rsvd-node0-v2-1-5f7f9fd2c12a@linux.dev>
+X-B4-Tracking: v=1; b=H4sIACFtF2sC/5WNQQ6CMBBFr0K6dkxnAoiuvIdhAXSAJlBMpzQYw
+ t2t3MDl+8l/b1fC3rKoR7Yrz9GKXVwCumSqGxs3MFiTWJGmEkmX0NsNhKc+sASBeYZxHThMLXi
+ JBtxiWAPe8zavOn0rCFUyvT2n21l51YlHK2HxnzMa8bf+548ICH1BTdtwxRXSc7Ju3a6Go6qP4
+ /gCx3DKLdYAAAA=
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Kurt Lin <lylin1023@gmail.com>, Mina Almasry <almasrymina@google.com>, 
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-On Fri, 27 Nov 2026, Jiri Kosina wrote:
-> Which tree is this patch based on, please? I don't have this file in my
-> tree.
+setup_cgroup() restricts each test cgroup to CPU 0 and memory node 0
+when the cpuset controller is enabled in the parent cgroup, while
+run_test() and run_multiple_cgroup_test() size the pool through
+/proc/sys/vm/nr_hugepages.
 
-Hi Jiri,
+The global count spreads the pages over all nodes, and a reservation
+made from a task confined to node 0 can only count the free pages there.
+With 8 nodes, the 10 pages of the first case end up 1 or 2 per node, so
+the 5 page reservation fails and the test stops:
 
-Sorry, I should have said this in each patch, not only in the cover
-letter: the series is based on the spi-hid series by Jingyuan Liang,
-"[PATCH v7 00/11] Add spi-hid transport driver" [1], which adds
-hid-over-spi.yaml. The base-commit in the cover letter (04fd628c5c27)
-is v7 11/11.
+  # write_to_hugetlbfs: Error mapping the file: Cannot allocate memory
+  # ERROR: timeout waiting for /sys/fs/cgroup/hugetlb_cgroup_test/hugetlb.2MB.rsvd.current to become '10485760'
+  # expected (10485760) != actual (0): Reserved memory not charged to reservation usage.
+  not ok 9 charge_reserved_hugetlb.sh -cgroup-v2 # exit=1
 
-So this can only go in after that series. I will rebase onto whichever
-version of it you take and resend then.
+Size the pool through the node 0 sysfs file when the test cgroups get a
+cpuset, and save and restore that same file on exit so the pages on the
+other nodes stay as they were.
 
-[1] https://lore.kernel.org/r/20261024-send-upstream-v7-0-abad13174b43@chromium.org
+Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation tests")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Use node 0 only when the test cgroups get a cpuset (Sashiko review)
+- Save and restore the pool through the file that sizes it (Sashiko review)
 
-Thanks,
-Tawheed
+v1: https://lore.kernel.org/r/20261206-fix-selftests-mm-hugetlb-rsvd-node0-v1-1-f52abae8e812@linux.dev
+---
+ .../testing/selftests/mm/charge_reserved_hugetlb.sh | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index 65065b1377b24..546f97193e53f 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -16,9 +16,6 @@ if ! command -v killall >/dev/null 2>&1; then
+   exit $ksft_skip
+ fi
+ 
+-nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
+-trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
+-
+ fault_limit_file=limit_in_bytes
+ reservation_limit_file=rsvd.limit_in_bytes
+ fault_usage_file=usage_in_bytes
+@@ -112,6 +109,20 @@ else
+         MB_DISPLAY=$MB
+ fi
+ 
++# setup_cgroup() confines the test cgroups to node 0 when they have cpuset,
++# so size the pool there: the global count spreads it over all nodes.
++nr_hugepages_file=/proc/sys/vm/nr_hugepages
++node0_file=/sys/devices/system/node/node0/hugepages
++node0_file+=/hugepages-$((MB * 1024))kB/nr_hugepages
++if [[ -w $node0_file ]] &&
++   { grep -qsw cpuset $cgroup_path/cgroup.subtree_control ||
++     [[ -e $cgroup_path/cpuset.mems ]]; }; then
++  nr_hugepages_file=$node0_file
++fi
++
++nr_hugepgs=$(cat $nr_hugepages_file)
++trap 'echo "$nr_hugepgs" > $nr_hugepages_file' EXIT INT TERM
++
+ function setup_cgroup() {
+   local name="$1"
+   local cgroup_limit="$2"
+@@ -317,7 +328,7 @@ function run_test() {
+   oom_killed=0
+ 
+   echo nr hugepages = "$nr_hugepages"
+-  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
++  echo "$nr_hugepages" >$nr_hugepages_file
+ 
+   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
+ 
+@@ -372,7 +383,7 @@ function run_multiple_cgroup_test() {
+   oom_killed2=0
+ 
+   echo nr hugepages = "$nr_hugepages"
+-  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
++  echo "$nr_hugepages" >$nr_hugepages_file
+ 
+   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
+   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
+
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-fix-selftests-mm-hugetlb-rsvd-node0-194b48c07521
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
