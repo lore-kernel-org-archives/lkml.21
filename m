@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.114
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715664;
-	b=BVbBiLVbV50tyztKZZNHTKW0ffpvU6zqZNe9AOYCeyFZRbBHm4DY1C+CTxfrtk9BY4qe
-	 YMj4NvooY/Y+fiB+RftheplKeXbxgDNu5uMsQfGLNRr17Cp34MSM4Aj23+sF0o8R9y6KA
-	 ArWyhC3awYSg1EHgNkPrtPwGGuVf2ebQbkpmc/GpSZESo95xbRm6aE1ZZh2xO2tyMbRUS
-	 Ef7GEPok0ykdXLlVQLPrCiZzPvjtoX62yuaMi9LjdDF+cQ8iaK1Fqf+QWnTXNahqR8UrY
-	 rW8rdHyupdgAbW2NazumfbNoZuhcO78VQdlsxEhnMqPe64mF4wvus0rGxS+FnLx49YQ==
+	t=1796715772;
+	b=CP6nDWdABkH9k3QxFc6qTXMc8j8rZWHIUKk2E02Z+5Blp1dfJiV6Adxiyx04jtFXzCHH
+	 BKG+5QM8JWFNbm+MR35MEeky7vTbZKT9tdrFgtTXjjmQyS5ABsAVne7U9SJbhT1h7J3hD
+	 0rSQW+6G/lXbfozTfnygpO7wpwHqYmR30zCpSLsEGjt4w7obhtfHb8uneIRX5Pe93r1np
+	 L6a7m/nW3go817nmqhSc7d58OgyRJu1Pzxf3h09sSn0J44e8MovaDLSqhNtJncLSFBBST
+	 M1ZukTqFW+bfLRC7XQOWpGLTabZSQgvy5Pb3eIEbXROhgybjN9dlvVCdXy5MnoTemfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715664;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=T41aACx8Az96GOAK5j2zYuSf+SM3HIkgIT27ocqlDRs=;
-	b=fA69Y6HRWXAr6YnMBDxnXZxu9JOgLW+UuoCrJC/vaIFEJcM6MyEa4kxLitiA2PLrBmrk
-	 Z0rsx6qtNP4BePfPakol6/TALZukjsk41+aomsq26FRqQpLiWmirZ80JlsU5xIaf+Ci79
-	 vrap1A/7njeV4DDgdzTXdoc4wk/G57ji7zUFYhR1LUxruKlMtyKorIe7ckO8/4tPc2xW+
-	 q8PhlOJX4c07qJmkiwLPIbo1e8VTgMm4bgGiKe+cw6pxeclCkt/CDnK72Kh1Q5QEgROtX
-	 zd6iCPZxKT4SVJMk1Bj6Sar9/xhQh0myJfmI+FOPBNtRHPF5tM9LI9/gTjBR7jbv/3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715772;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+	b=qpYal2fsuMNsvUwP2uRPHRdsSZ9WSxBIs6BYgPPIfFPv8AmREyHWXkh7XbDXYqzzbEOw
+	 Qb5mhcBAHeqEh9FPc8F377ooQ3VEswuaS6dpmG7w2QPSyDjZm8Y0uuI1lWniGs8zTIIju
+	 KasgAfPfNToM3rWZwseReP0z+lEJdcbLcJXLtleVynxyfyxpA9KII4e8CWNjWYRV8Sazc
+	 9DIsUVTobVHAlCu3qhLgfYU3/q9Yy4KWYqf1AZbwUf6/17pZ581s0Jtu3hMx8ws8GLlzi
+	 EXoB5Mc71VYD/sp33vGybIfmsZ9tE41xr4LYe+IFlQMIBrObElba7O6FEyWw7BIPojQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=N923ELfE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.114
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022114.outbound.protection.outlook.com [40.107.75.114])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chLYq+jg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D119C606A32D;
-	Tue,  8 Dec 2026 07:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D119C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6FF606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6FF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=N923ELfE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NnboXWig9iUVvVYGWYDfDI0H3u1BUOnaWPbOVhG59Jc7gej2oNv5Fcc6qwCLw2nlT8EzLJxO06uAXqpuCOamn3q6zq6nGk1dIdpjYP2MCj5urcUtiTGe3+LrK4rjOMvebiFBmRSx16UrbhYEsEXeS3jOe8zBpm4NpCRDQyg2tDqXGZUoGe35Eldhvg89n4wywncBuduL7Gq67KEYOz1Xgtj1qLYOugA2JAMI3obFWecx3hG6qPcIAHPmskOF2QU5VXcD1pj5aPuBTSVL6jA/i4ezJ87jAE9CTvChlN/x9haXF/eYzz9Xt+byXZGWWVd9JE2S2GL/OPKOYR7WGRvwxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=T41aACx8Az96GOAK5j2zYuSf+SM3HIkgIT27ocqlDRs=;
- b=JnGmEqrxAFstrJZT16byl5N6a8XQENEhJQpH9b4jTCc6Qldp1zozcOHPZvg0AWzCtBv8GNJc+iMACwMr+CY8WKSEQoJWAkLLqRuPVqh0+DHVvxyzYuTsn/RWFzPTqGgXB+aqVXXm8fIu1QISMUuAqkZXFOPe2AzRyy+NfHzGPffuGy9Q9RkX50DafTep+7Qq+b3pO5Mt0NUtODvDrC0wz8o2JdJC8ztzJAnbovaK0+VqnZ+HukftX1pkx3BoCdhC4FVQqzH2yjMNRroZI5m+dPAlJTuOv5m/PQzs7ODefxCZnXEC01RAZC9hvkqdP8Wi3bIRDkyWWH/qZOQedHv99A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=T41aACx8Az96GOAK5j2zYuSf+SM3HIkgIT27ocqlDRs=;
- b=N923ELfECB3helMIvwqFJpw8QAIkFJYc3eOSHuZAaOtAKTZleXRjVqJZWHtdV8d2ztMgMJWftPXaeNeAJDIZVFkDeE0ZgTmx2c9HKnnc3hsNi2ULch/EQi+Ma7k/1ilET0//+EPh1L+fAn+u68lztWnxKgBPBR4ezcfp4QyovuAuvEi+EXiDFPrG1S4dlOVNj1kHngnjw3TkO2ixoClZYyz6p7X2oxBegBfqHTlpHFckBsRkv5NpC2vLPw45O4FKRegzVKwIGEoZ9esDEIGZNCwF0EgqXoW7H1jZDFORz1O5ZFQC1IFuo8CROlV4qA+ctOOaS59MrG3VJblfWCR/gw==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by JH0PR03MB8602.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:41:00 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Tue, 8 Dec 2026
- 07:41:00 +0000
-Message-ID: <ea8b5a1c-a40d-4fa5-af7a-a4e3ec65219a@amlogic.com>
-Date: Tue, 8 Dec 2026 15:40:56 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC RFT v3 09/13] clk: meson: meson8: Model the PLL
- pre-divider as a divider clock
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-9-f85a4460fd80@amlogic.com>
- <179631186464.3767986.520557412389051118.b4-review@b4>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <179631186464.3767986.520557412389051118.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0017.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:114::13) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chLYq+jg
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55435ba668so89376766b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:42:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796715770; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IAMbh9Ge2q/WmqTYhgvFPoxbT8ntIRmz/6Bm2oM20XHHL0QQDaxXcLMxHKYg5P3ja4
+         GBpc52VQDk+/32K6bWWBIl8j+TJnz1ermPMNrY2BcCk6xqZnhFYplAnvJN186IupKlEh
+         iB1J7cezY9ZVeKYXC18c03ph6cc5ZaXvboziQLYzOukyZA8vhBQRFwlPxVRH258ivNWj
+         kbsXIfC+AaDoIKdrUJJsR18pZemHtjlmwrCPlr57pG3ousucgNNDzZWY8CLwMz462DeJ
+         fk/G0tJjPsiTmPEyVHr1jItk2hoM5F0/N0+ZSd1N97MMJEbvIqWhDuz3UYQqjYRfZnZw
+         kwRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+        fh=o9Sw8o8KHj9+8VsJPUiiW5rcP8Kpb1+BCV7/IZ8fz1E=;
+        b=Fji6osNqcocvVAZYc2siOYiA6Oh9yUdH62ZcXG1Oj/mDZB5k7AUIWM72OgPye4OpXH
+         Sdws/inVvypi6MhvlKPOrSI+8KpaHfLDicYBdgLnsNvBVS0MDXRp6As2tIgQm57o0rbY
+         4w1tutYa88b8dQsKwzySrB5O1Kk1W2pEED4j4drKWMftQU+P14iHUH0yzOA2VINFJ80n
+         cMt1U4pg+6JPHYVQP6USm0ui8oC7Ec/UVypiaItDW0pboIyg80wyqOMZkw+2JS1N/WLQ
+         ALyBawbXV6CjzQrtM+RGk1rCALjRFXZJ3yN/rBzNNBPPPMh7ce7Pkh+VdxzkVfLoPTF8
+         tyHg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796715770; x=1797320570; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+        b=chLYq+jgtcwnRWg0B5rdmH2A9Q7UHJuw8f6bhI1TwSZtFKN03XTKikkWfR5K/qmNPr
+         qL8JAkD5iO8vPgdvxUS3YzFWJUWmLA8J2x5R/jBsSry0xjK/z/A7q6H1b6apLak83Jwy
+         PHuYZDoy/ZaOtvrfZxPBFRUpIyZ4s3cC6xtpzRv2+G7kHkf13oPH+YiZVC/3fCXeEEUu
+         pJZq7jsQxL5IM00jPekOiGXRQRXbUiRCxgD/rxMyOKP425pwUCPIsltiEZTlE2JsATYI
+         S3thUtl/cngDIyG4DXpa54x5O0+B39t7QH5ZKyIU920JMj0JNB1m9QJzEPHyujzgukIE
+         0duQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796715770; x=1797320570;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+        b=0gsvuX4bKfky94LfgWWioP8AbX7uFGC3k6evWgQC+dCF5HPuSZrkmmU+C4BMmDjGjR
+         ANWVkGrPcXtdiNbgM/iFR0tNTGeMPCb4qca5Q3Z3ot2BwHzXI/eAq5eDCkjqXQWn5hca
+         K4VF3tYA+fdVQ44G24uzLunH+u1aq9o2Y/BsSTeL2KmmM8ZvrQdqBfUwKKz/OQgRWH0I
+         Gj0VPYtJC8VppyXDtEqfQJkTcp72GtWtqfEY/C7SATdpLvjqpiOpugBCY2muXYRujXSM
+         GsjCwTbJ/tbO6XwrBr5GXtLSvTAyBFVMOAbUzP0hiBths3larA5Y7tXv7NJpdJYUA3Dp
+         oeIw==
+X-Forwarded-Encrypted: i=1; AL+hErFJJGCDMxKUJXcMafnHuohaPfgfdqfVdDc3A8c5X4Xvd/FVbkNM0zkw9MStZ4bshQzx3METOZ+OFn1LbMk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nOIYvqZQpCT+ywYsBaUnZ8msS6luXpAgLqV+iwS7XU7nryv0R
+	MNo7RaRRsxbhn3UosvriUsY/cngI8dHe/BCJjHZuyCPnA5mKy+PRle/RHkjc40hHAOzBcj77mHg
+	4tddZnn+wMyf7rx3dF2xRzX9OGvqBD4w=
+X-Gm-Gg: AZFdTZeTXyPSASadjqm3B/qEaoIMCmATiEfFmVs3JiB9lZmnmtt1H/uVmJu7b6YXHqE
+	EGXozGqV4arF9iMXbBfN1BxTZNxAzRE+syXAcQ4dF7up/3k9ho7PjOfcXc0oecd3jaOT2mC5EXF
+	1CWUsGQdqA6kRoUMc8QVeSJGMbVcKxP36QdgnOckLR7YQJSS53yVnry8BvZOTu13WBjaz6bA2Ql
+	eXT6r+vmRlNGCTG7+hFKq8wRhAw89+Prg/ilh+w6xgHRisWmciyZ4JjDeh7mt7d5I/rAV27DCaa
+	0m/rM2+/lAgrtSxdisZW3Ar0xLAICmKvNH8mrlUoWwMkaq4Zs88IKyNQUiWT7NGES261Nwds7Fr
+	GuaUR18O2c3jxfISFnYl+ckXiFzGNLVtIcV7ZaTgash5+fpbSGFQ4rk6RFyxrYszkxIa254wX2K
+	7ZUD+4K2DzxQrI2lbwk2Oj2/VI
+X-Received: by 2002:a17:907:60c9:b0:c51:c6e1:3cf4 with SMTP id
+ a640c23a62f3a-c5261ecb436mr817248066b.6.1796715770451; Mon, 07 Dec 2026
+ 23:42:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,119 +105,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|JH0PR03MB8602:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 2918fd72-ca87-466a-ba60-ef9a1404ff1c
-request-id: cc77cc26-e8ea-4dd4-063a-08df54fe9a8d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|10067099003|56012099006|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|261102123227099003|261028144727099003|22082099003|18002099003|11063799006|5023799004|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Yv8pDRcU5btFcHQ6VBC7bAruKv8zlKI2YekpgNupmQ7Isz26szXdFt14kl+Jttg99GUvdeO9S0wqWvxjCcYyTgeRh9y8JkqN7fujCMTZ5hylAQotSBg6PD8ycb2SndnQwqCF6uzjPhxT2sYW29Df6mm5inco1pVDCgit2w5DIY0I+TkMD0U3ZKtN1f2rlhAxf5xOn286gpcUHdXSkvYZI465L5eri+a3mdPdiLtZMJzeCZDE3HXHokADpvHWvbf9stG/EaUHYivswDvAgB2wJpSVZU8ASUC3uvcp2C84ksADnr546m/7jwD/3gbYT2M5IAYjuqJyxbnU5PRykF7SBJ5FE5J7eKpW8EI+ei23zJPmCoYxjsuZzlihVWzMJ6oCR2ynNQFrsv0KbybNeGGyPoPFZjJ7Sqpp2ZOjp+sNQ4YIg9Vo4xcxDBE8bILrwXG78va2lJiv5hbZQvFMTwRRDFLrCD67rUkUwvnSJHx85TV14MVcp+qTKgo70/IoonPTXjRZwz+foIOvwUSJIPOl/nFUSXPNrrV6ldo/OhEfwN815xfZ/sSidhkHvkW0oZCnzVkyEqLZjkVwdChB8Rokq/t3U92rtXHgOAPlY1phNfdBXUJsXsTYsRe06DLZ5FF72EBpy3W+EIC1tBYVcjZ9WHdt8MjeYvgLnyotq/u7iY8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(261102123227099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(5023799004)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Mm5Yc2JFZERJR3A4UmQ4RjlOMkh4T2N5R1VEM0xvOXNOQlkza3Nkd0pzcW0v?=
- =?utf-8?B?SEpmZ0pBN1ZNRHlrR2lzK3Y1Wm9SR3VVZ05jTjRnTFFsMzhNY1F5cWs1OEJ4?=
- =?utf-8?B?YVl6elNPaGxYcUN4TDA5OEVKbG1ERm9Rd296V0N3eEdsVmZudEl3a1NLZTFH?=
- =?utf-8?B?WGpkV1ZUL1JNUUpwKzQxc3BISGtESG1ERExUNmZTb1U5Z2RuMVNtaGd2a0Z0?=
- =?utf-8?B?bDBkSjJLR1FKNFJzR2J2QWhYNTZyVitaWFptQ1YzKzdNQWdKRWpzYWxqV3Jx?=
- =?utf-8?B?VnRXdHJpcEUrZGJNUEV6N21PTzhLMmNJZFZXWDc3MTB2NVF4WUx3Y2JaWE43?=
- =?utf-8?B?eFVJMGRza2sxRjUyYWpwTmJnczNKeDJzZmFvc3Q2NTgxT0FWMUgwQ2xpZUFz?=
- =?utf-8?B?Z3M0MUJ1ZkhQb3dyaWh5YlVORmVKcEJORXY5V0NkZkVTQkU5TDlYNm4rQWRT?=
- =?utf-8?B?TGFUcFZUR1dBVnVaRExreUVFMUZ1ZmluV29JWlFnYzV5eDhLWWd5S3lIeGJV?=
- =?utf-8?B?ZmMxdE1rWGZ1VE5QeWIvMm53bGpYS3BFQmpGVno3cUVlV2puWjE2c1QwcmUy?=
- =?utf-8?B?MDhCOS8wU1dDaktadVNPN0ZYU1JOaFNVVStLdDhXUzM5QkdsWVEwRFNBWTEx?=
- =?utf-8?B?Y1kwb3I4VitmUzlTZUhLaG1qdmtFNzg1ZUNmcm8vUWFNTzZTckw5aEMvNnYw?=
- =?utf-8?B?K0JDa1JVU1lIeGcyaWt6d29PUkNXbWFsZExlYUpjWm4veTQ3cTZFZGFyWmZU?=
- =?utf-8?B?dUJUMngxMDZYajV0VnQ4T0F0UWNxM3p4dDluLytWbUlSUnpOSk9QbDNOOUlJ?=
- =?utf-8?B?ZlRCSzRUQ25Id0I0d0Jpc1Q0R2xseFJNaEpHWXNLcVNrYTBSN3k4NXJMalRE?=
- =?utf-8?B?SUxEcjI3bk5BQ2JaRVdiczJRVkh3V1dOSG1INFE3dnUzMUpvZmx0R0xWeFgr?=
- =?utf-8?B?bFFvQzlLeS8xSlVwbnVOMXlDYkVSVUFkS3Y5K2V6S3JIUXNFSGtBcXg4aXFl?=
- =?utf-8?B?bkhaK1J1MVRIL0tmaGVMODFDbXFqRE11N2FIRy91VnN5N212ZFI0dVVnZ0ky?=
- =?utf-8?B?di9kcUplMmVRR3ZHWDArZFNJdFg4RTR5K0hTV05wSWZFRnN0cUtWU2NzTzJQ?=
- =?utf-8?B?RlJRZU1aUHl0dHhZTUg4R1puVUsrRkhwcHRDZUVYY1pMTXVBTUk5eS80T3dj?=
- =?utf-8?B?MnphWDlEUkZ0V2xxb2JqSkNZZnNCT2NFTFlSNlRQa0ZiT0ZZZEt4dHg4d2k5?=
- =?utf-8?B?UTY5Vm9Da3BRamdlMDVQdGRkNTF2dkE0cnV0UndXeTVHa2tzNlE3VXh6WG8v?=
- =?utf-8?B?bzBFdkUzZDJYWWhWMURCRlpRSEtJMExZaFlMb0JWTWdwc2puK2Nkdk50OWtK?=
- =?utf-8?B?NFNxZE1sVWhEdVRpSC8rQmo0L1VRd21XRjNsZ0xwWmRwL0VyNEtwakJqRHky?=
- =?utf-8?B?dVk3eTZ2QURCUDVsMlZZc2x6akRSMm9SSUpJTFpRMWRZTUJRNTlWNXBrTHR1?=
- =?utf-8?B?Vmk5U0tXekxvN2kyM3VQdDlkUXZNV0R6NzYzZmFrcmxYYzE3VDFQT2xQUWly?=
- =?utf-8?B?VEQ4ekNINDg1YStTbXdBRDYzSFE2VS9jdkVMdXpsL0RoZmQ5NEJTVGViSzFU?=
- =?utf-8?B?U3NQQnhOTkJmZFBqdktXQ2hnV0FTekxaVWZ2UW83dFBWNkkrWmtZQ0lQRlNH?=
- =?utf-8?B?YVZta3J4YjBCTGNIQldXajM2L0hpN2FnNzgzODhoVGNqZnc3cGt4eW9DTU53?=
- =?utf-8?B?ZmZOMW5sM1p2QmhsNmhSMjhNb1B3MkpaV0dqTFV3azBTWVZ0cTAzNU9vYUIv?=
- =?utf-8?B?SENjTkErYU5lVWt5OGdQaDJkUUxqMGNUcS9sZklJRGxURkxlcEprMHkrK3Rh?=
- =?utf-8?B?b25JRzF1SGoyd0VEV3FncTI5bnpQNERqUSswVXhZQkR2bXJiMnhLZW56UHBF?=
- =?utf-8?B?NjJ0Wk00MWJUTUplcVFWZDUxalZtaUk2Q005YnZ4VGpPR21nOUllNUZHY0Z1?=
- =?utf-8?B?eEx2WG9vRnlsR21BQnZZSVBEd0dJSEY4aHVTamZZaXJqcUlMRU1mQzc1Y1Jj?=
- =?utf-8?B?dXV4ZjVVNlA1dkY5aTlPanF2LzJXT1BuUEM1bnNNclNQOE84R05uTndRRDFW?=
- =?utf-8?B?TDNvUmV3VmZlMFNuZmhoSjUzM01leVJLREhSVHRCWDFaMS9EOWg1bzl4R2Vv?=
- =?utf-8?B?MFBrU01SeEI4aDJ4cXBuQldIU3ZSNUpLVG81UFYwYUFjeXAzc1VUa3lKais4?=
- =?utf-8?B?cEtkK2o2WU0vREorZVJ0RnEzTC92UFdURTdRU1hub2xrdWM3V0tnc3NEdmRj?=
- =?utf-8?B?cVZKcTkwVmYrdUFLVVZzMW9kQlhjUTBrN3NOM29Edit3aWJiZEZQdz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc77cc26-e8ea-4dd4-063a-08df54fe9a8d
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:41:00.2703
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EiC7Cgn/Ml1FTIgC0D5w4WP32btRpxFcY5PJrgkO6nxhQlqUX404bfAb9AC0qJN/zBFaCtTDgRr6CLM8ZMHpBA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB8602
+References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com> <20261207-alpha-rpcc-smp-v2-2-12c3c524cf34@gmail.com>
+In-Reply-To: <20261207-alpha-rpcc-smp-v2-2-12c3c524cf34@gmail.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Tue, 8 Dec 2026 08:42:38 +0100
+X-Gm-Features: Aa3M54pYSz8bF6yWIbMspU-FuHha4ogbf2fbYqEmr7fw-uU9arO5sXKxOOfaCAM
+Message-ID: <CA+=Fv5TGCtwV27+6tXgNj7wvOp=e=-x_NpvAaOVBPFKBECUeew@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] alpha: Use rpcc when WTINT is configured but not implemented
+To: Matt Turner <mattst88@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Matt,
 
-On 12/3/2026 11:31 PM, Jerome Brunet wrote:
-> [ EXTERNAL EMAIL ]
+On Tue, Dec 8, 2026 at 3:14=E2=80=AFAM Matt Turner <mattst88@gmail.com> wro=
+te:
 >
->> The pre-divider is currently described by a dedicated n parameter,
->> although it is a plain divider between the input clock and the DCO.
->>
->> Model it as a regular divider clock and make it the parent of the DCO.
-> Martin, you've been the most active meson8 user. Any chance you could try this and
-> let us know what you think ?
+> With CONFIG_ALPHA_WTINT, which most SMP configurations enable, the
+> rpcc clocksource is compiled out: CALL_PAL WTINT may slow or stop the
+> cycle counter while the CPU waits for an interrupt. But not every PALcode
+> implements WTINT. Where it does not, the call raises an OPCDEC fault
+> and handle_entIF() patches it into a no-op, so the counter keeps running
+> and the kernel is left on the jiffies clocksource for no reason.
 >
-
-[ ... ]
-
->>
->> +/* The GP PLL needs pre-divider 3 to achieve the target frequency 364Mhz */
->> +static const struct clk_div_table meson8b_gp_prediv_div_table[] = {
->> +     { .val = 3, .div = 3 },
->> +     { /* sentinel */ }
->> +};
->> +
->> +static struct clk_regmap meson8m2_gp_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_GP_PLL_CNTL,
->> +             .shift  = 9,
->> +             .width  = 5,
->> +             .table  = meson8b_gp_prediv_div_table,
-> You are going to divide by 3 an extra time with table unmodified
-
-
-Good catch. At this point of the series the table still carries n = 3, so
-the pre-divider and the table would both divide by 3:
-
-     24 MHz / 3 (prediv) * 182 / 3 (table) = 485 MHz
-
-The table entry  will be set to n = 1 in the same patch in v4, so the 
-pre-divider
-is the only one dividing, and the final patch converts the table to a
-plain multiplier array.
-
-The same problem exists for the AXG PCIe PLL in patch 4 (table n = 3 with
-a /3 pre-divider), so I fixed that one as well.
-
+> The Tru64 PALcode in the Marvel (ES47, GS1280) firmware is one of
+> these: its WTINT entry is the same stub as its unassigned CALL_PAL
+> functions, and on an ES47 the call traps.
+>
+> Always build the rpcc clocksource and record in handle_entIF() that WTINT
+> had to be emulated. Register the clocksource from a device_initcall()
+> instead of time_init(), which runs with interrupts disabled, and before
+> that call WTINT once with interrupts enabled: where it is implemented
+> it returns at the next interrupt, and where it is not, the emulation
+> says so.
+>
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
+> ---
+>  arch/alpha/kernel/proto.h |  1 +
+>  arch/alpha/kernel/time.c  | 40 ++++++++++++++++++++++++++++++++--------
+>  arch/alpha/kernel/traps.c |  4 ++++
+>  3 files changed, 37 insertions(+), 8 deletions(-)
+>
+> diff --git a/arch/alpha/kernel/proto.h b/arch/alpha/kernel/proto.h
+> index dc4ae0e0ed05..28150670bb83 100644
+> --- a/arch/alpha/kernel/proto.h
+> +++ b/arch/alpha/kernel/proto.h
+> @@ -189,6 +189,7 @@ extern void do_entDbg(struct pt_regs *);
+>  struct allregs;
+>  extern void do_entUna(void *, unsigned long, unsigned long, struct allre=
+gs *);
+>  extern void do_entUnaUser(void __user *, unsigned long, unsigned long, s=
+truct pt_regs *);
+> +extern bool alpha_wtint_missing;
+>
+>  /* irq_alpha.c */
+>  extern void notrace lockdep_on_restore(unsigned long ps, unsigned long i=
+p);
+> diff --git a/arch/alpha/kernel/time.c b/arch/alpha/kernel/time.c
+> index 4d01c392ab14..7a5aa0ce5ac5 100644
+> --- a/arch/alpha/kernel/time.c
+> +++ b/arch/alpha/kernel/time.c
+> @@ -246,7 +246,6 @@ common_init_rtc(void)
+>  }
+>
+>
+> -#ifndef CONFIG_ALPHA_WTINT
+>  /*
+>   * The RPCC as a clocksource primitive.
+>   *
+> @@ -258,7 +257,7 @@ common_init_rtc(void)
+>   *
+>   * When using the WTINT PALcall, the RPCC may shift to a lower frequency=
+,
+>   * or stop altogether, while waiting for the interrupt.  Therefore we ca=
+nnot
+> - * use this method when WTINT is in use.
+> + * use this method when the PALcode implements WTINT.
+>   */
+>
+>  static u64 read_rpcc(struct clocksource *cs)
+> @@ -273,7 +272,8 @@ static struct clocksource clocksource_rpcc =3D {
+>         .mask                   =3D CLOCKSOURCE_MASK(32),
+>         .flags                  =3D CLOCK_SOURCE_IS_CONTINUOUS
+>  };
+> -#endif /* ALPHA_WTINT */
+> +
+> +static unsigned long rpcc_freq __initdata;
+>
+>
+>  /* Validate a computed cycle counter result against the known bounds for
+> @@ -434,17 +434,41 @@ time_init(void)
+>                        "and unable to estimate a proper value!\n");
+>         }
+>
+> -       /* See above for restrictions on using clocksource_rpcc.  */
+> -#ifndef CONFIG_ALPHA_WTINT
+> -       if (hwrpb->nr_processors =3D=3D 1)
+> -               clocksource_register_hz(&clocksource_rpcc, cycle_freq);
+> -#endif
+> +       /* Registered by init_rpcc_clocksource().  */
+> +       rpcc_freq =3D cycle_freq;
+>
+>         /* Startup the timer source. */
+>         alpha_mv.init_rtc();
+>         init_rtc_clockevent();
+>  }
+>
+> +/*
+> + * Registered from an initcall rather than time_init(), which runs with
+> + * interrupts disabled, too early to probe for WTINT.
+> + */
+> +static int __init init_rpcc_clocksource(void)
+> +{
+> +       /* QEMU uses qemu_cs; time_init() leaves rpcc_freq unset.  */
+> +       if (alpha_using_qemu)
+> +               return 0;
+> +
+> +       /* See above for restrictions on using clocksource_rpcc.  */
+> +       if (hwrpb->nr_processors !=3D 1)
+> +               return 0;
+> +
+> +       if (IS_ENABLED(CONFIG_ALPHA_WTINT)) {
+> +               /* Returns at the next interrupt, or traps if unimplement=
+ed. */
+> +               wtint(0);
+> +               if (!alpha_wtint_missing)
+> +                       return 0;
+> +       }
+> +
+> +       clocksource_register_hz(&clocksource_rpcc, rpcc_freq);
+> +
+> +       return 0;
+> +}
+> +device_initcall(init_rpcc_clocksource);
+> +
+>  /* Initialize the clock_event_device for secondary cpus.  */
+>  #ifdef CONFIG_SMP
+>  void __init
+> diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
+> index e2d37585cf1d..fbf2784b680d 100644
+> --- a/arch/alpha/kernel/traps.c
+> +++ b/arch/alpha/kernel/traps.c
+> @@ -218,6 +218,9 @@ do_entArith(unsigned long summary, unsigned long writ=
+e_mask,
+>  /* What handle_entIF() overwrites an unimplemented CALL_PAL WTINT with. =
+*/
+>  #define WTINT_EMULATED 0x47e01400      /* mov 0,$0 */
+>
+> +/* Set once handle_entIF() has had to emulate CALL_PAL WTINT. */
+> +bool alpha_wtint_missing;
+> +
+>  static void
+>  handle_entIF(unsigned long type, struct pt_regs *regs)
+>  {
+> @@ -250,6 +253,7 @@ handle_entIF(unsigned long type, struct pt_regs *regs=
+)
+>                                         WRITE_ONCE(*pinsn, WTINT_EMULATED=
+);
+>                                 imb();
+>                                 regs->r0 =3D 0;
+> +                               alpha_wtint_missing =3D true;
+>                                 return;
+>                         }
+>                 }
 >
 > --
-> Jerome
+> 2.56.1
+>
 
---
+With CONFIG_ALPHA_WTINT=3Dy on my three-CPU ES40, I confirmed that
+alpha_wtint_missing was set and the WTINT call in arch_cpu_idle()
+had been patched to 0x47e01400. With the full series applied, the
+kernel switched from jiffies to rpcc at boot.
 
-Jian
+One question: Is it worth using WRITE_ONCE() and READ_ONCE() for
+alpha_wtint_missing? An idle CPU can set it while the initcall is
+checking it.
 
+Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
+Tested-by: Magnus Lindholm <linmag7@gmail.com>
