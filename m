@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761950;
-	b=sBdgzJEVXTdwtpWJE+i+tlCHKRIvargsoOf33fhb9UK1UwnsdAZsXQLGTM2ugXQTUXKk
-	 buJiPyUhatd9e2P00UHLteE30lN9NLZWoK+T+Gz1z4Dliq3x2yCtkzEeaWI5glP94TBeL
-	 YZNFzHbNpGYH754YjJilQLQgrwZhqBSFEPQpIH2tJbXfHXdlD9x1Wipr+YPV8Xr2g7Rsu
-	 q98PR5/7fO/kF32TTh5J6reQ08Lml1CgV59BHrPAV29JbOVpc/yjaT72Eno9+MgIG1RXw
-	 iOSwT1JW/YvBzJgDDHmnLhqixq+whrIAitZLbmXEeBZqpyddEqUvLI8mo/JWweWMLaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761950;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796761966;
+	b=3P1YwmUZHaD2hxLbhUdfJg0S2xfT7rG10AKse+OZ/W5OUVac7uqexuoNqdNcnBgUokbZ
+	 fQwXGtkvedSKI+85rC9lSucba+3NIM0mJqJLocZQK7fWBS1Ew4z0bCIzbFkf1lDivDFTQ
+	 /LkIM2rbQjq/oZRPQ2blvLSwx40AH4k7AdK1TCel2gE6p4HZGFYOMuh++La9YZ1drV6GP
+	 9E0rIma23iwnNas5idpve93H11ft8pZohtIvsyZON6YsUY+r/h1LADnCBPmNX9CE/yaSp
+	 7PvwyFeyh1mFFGLDt/Sp2wjWt0PBTPery3w/V0tcAc778yySZV12RoJ4DDZ3n1o/6YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=y+FrMOsdsY+dl5IWv8fuD9zlQTRq0tX6IhctwuaZ0Ys=;
-	b=c8OjEVJY1zOHlpjDMdW7npJOI+RdeAl6sUqCjfodC7vw1F9xa64ki1xwPQHbN8oX+14G
-	 ysbgcWuFa4T7vGgsCq8Dc/n2gpcn7d2IcRccBuYQnkNISfpIPwwcItz7OkWmOVpOTvRQi
-	 LS+Z4rZG0ezp3cE+3jyEDQonxAMJHZ2DrHyh6XPSOXvTOvqebDfl9gLOF3nJGvhF2+sqE
-	 LRF2VwXTIL0vQ1pFrmAG3A3bo/+4cR5h24bBfAmWobbePDQ70tAUcibPunnq2b9sMWNNS
-	 lRtMtPdZ/5NdjjpGWYjeNx0SrJutdcKQv5duYcyxfOC399dWpoX3B0BuHZpBCfusjGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uber.com;
-	spf=fail smtp.mailfrom=uber.com;
-	dkim=pass header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=Cm47mo4O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Sm0GWN1GRXirm878HG07bRdWoPJb2WzpjI0QetuM1/c=;
+	b=XOh9YdXYd3MmIHFr3v748oUyXxX0xgCkD7Hvs+uNZ1grqNRXN/wIJfR6CdyqYu4KsYMI
+	 UQOBUx1CNe1EC8R/N6AClJZCQb3bSOppV9/eRqK1gQ/xtjhmvzD/0bqU2Tt2TbdArnSqX
+	 huXM1qin4R0fsraKJY+exx+gXA3octe9P3o5aktTnCkGJ3mjN1tUdJvcoqdqFQ+J/Vhj6
+	 uF1ObnHYFUjFkG8gGid+BoCHHPZGMsXLTpe/Lb+Hr+53cUN0Cx1/YrwpwKB6qpvaXj1NG
+	 JqaZ8/Je8ZjpgymvJO80gtun9BS+/O2qG95AO/3iltf2/w4rVpXWkIOlyfLB5vA6/kA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=PwnEAuwc;
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA36606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA36606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=uber.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=uber.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF1A606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 20:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF1A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uber.com header.i=@uber.com header.a=rsa-sha256 header.s=google header.b=Cm47mo4O
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67bee1f693bso223912d50.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:32:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796761949; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eFLF2axNG6ols2urlt6eeF/K9F27p5TKnq+88haYhhB3o8MWfBuwgarCkfBrtBgqYy
-         5ZxWIjkce5yYVuj2COThuPRfRVJoA1S59to9JXp+9V1iXqDinICXstGFpWBRqFoqkPqH
-         99kSzy97npZ1oQv0m9PLvAv4Ya2dnRb+t73qLda6nN+IVoW7eo44iWlFrEkIU1GktiBV
-         UaQOc00wBBfQvKjMZw3X8XjbxiOH8t22ahhCliQrFKEVWiHvRL/Sy6GJJqhbIJGvDCNq
-         Bhs/z77/DERc3HAWpK9ipaWLasCpfYtZ7iEpzNeCxpj1Ok8HIiJy3A7Mg4BAN05vLuXa
-         PX0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=y+FrMOsdsY+dl5IWv8fuD9zlQTRq0tX6IhctwuaZ0Ys=;
-        fh=9UbwdFRB7hFhDjDDhmzT7IjLCi2RUgQIANbJb/Mu85I=;
-        b=XveKRc6tDHfDAVR+10iYHQNSg5C6P50NjSL/hNJfGqxg0JGuo8d8ja1eiN7SV7XH4M
-         7Uz2gIhaqd8hSt4nFHGXT3HzkEtbsOMXjozB/aYYGbV6F7RHpzbvlRClGaTDinb+/PFo
-         pr5sTCNhogZqPM3ESDfiInfyDhihoj8V8djehh7+OYithQ19WuK/9N9ePU9joadKw3Eo
-         6ACAUDH7vdAG/DKUjzWrOegsWetJgOYvvHF3Jnx1jVI2OxbGO/SZv+OXOrjsRWx5+HwV
-         DRPw7y9ShHtdjxIAY7WLKl+1BHtbJAprS3iIsDszmD9fFlR0zF1fBF0GfxLrrlhPGEN6
-         2x4Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=PwnEAuwc
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d3563e50eso110811cf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 12:32:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uber.com; s=google; t=1796761949; x=1797366749; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y+FrMOsdsY+dl5IWv8fuD9zlQTRq0tX6IhctwuaZ0Ys=;
-        b=Cm47mo4OyaQwoXIsgBCYD+VgVYk6woVpKVgUSD2KsNcSHAAFFkbRqjxMtCa4zGoi0i
-         D66tlpjiaq7quZNHSBG8cWnC0KDET85HPjpqta3PZ0/UzQp1LoC5D9IQXBFhsrNyD+7E
-         9h+Ph5WvjQ/rD7/XJv/8voHHGhI+DR1FrJS0A=
+        d=rowland.harvard.edu; s=google; t=1796761965; x=1797366765; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Sm0GWN1GRXirm878HG07bRdWoPJb2WzpjI0QetuM1/c=;
+        b=PwnEAuwcOEgxJ25Y4BXzhhHe39PDgaefsXQqFFQjCPnZb1laT+SnISGihe1gRhGd/i
+         KGkaqqvHBVdMc367nrOoEkI15XFVzoIuE6LWVEaFPE5Q58WmSaZzitpCQDdxd9TwJwCy
+         5CVzYq29lv2CsXnHxDh6AR48rlL/yiJCmFPaAXL+B6NGGgthNRHItFnAZbCyuESz1i6L
+         MM1XLcueBotMYRLMGH/k/4sKIa+0norFIrE/meRatlZ3FHFeCA4Q/wQqPD4OV+NK/lXC
+         A+A5eRcWm8mamtoAvb7XY3h36apX823w7mdR+OTicarYfZrhupDqA6C5BgvLurxc0EMA
+         mJUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796761949; x=1797366749;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=y+FrMOsdsY+dl5IWv8fuD9zlQTRq0tX6IhctwuaZ0Ys=;
-        b=VbMpsxd8al3RBe2LY4j+HTe1fXocPph/5YrgEc8K4bI0cFVxQxfdrJD8r+cJbTGfxt
-         RHHXiwfqw9INlzVqYEkTrVIS2F8z2Nu53nRY+Qj45UJ6CTunIHXHu3mznpxFBYNhnCzl
-         VDlWuXr7SMbBuTu7AkUOPN3+2AEm3JbZB22AKFHDADw7ZFGItbFKDN+MtqA6FACt1Yty
-         z86ZhqQu/pyOsKAL2g1NrUgjEYzISRSumawGPN+VPCwWyljiaeSW9AznuqtK/3Tyo/TK
-         D+YsC4cMlYlQQNMhiozbHjp2Z08AQvRbvglPfynzK2SSXqSTAKL+XpbZ5JMQWtuV/P99
-         xooA==
-X-Forwarded-Encrypted: i=1; AL+hErGI62KUf287bTFsgGdWeocxzEajKD3cF/Zsuxuz5m4xw1OfgZj7FXIS8P4j+/yzCNWfcX3vhRzdilIDh0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDzzPfapWtsAZHwwb763mcRrgXQQpX2RUdNFxJuHW4YmB/cztS
-	DQ88ohyzYZjeOukdRU/K4XTuedLZVCE+pjPOsdbIJc/TAZj8BbKL/ZitNdpstVVF38v2qLx934T
-	Mx5TjRxxZxMpSoLwmznMqvy02KTHK0DOZ1mV7fPTKgA==
-X-Gm-Gg: AZFdTZd/Ls32lBt3VjoZIFZMHil1FsnApKyLC5fq2M03iYZ5rywuxDuLaY7c+LPPbCC
-	fwTtKGs4y+Lsh1ZT81qX8St/jDCsKrqAhnIVyBNOcqVOW1E6AguUcwNbswfbsz7ZiKPTXsRC7/c
-	DqSGJTurGpSDuz9GGQQ1JxdxmpAP45QvgzSI090gC8TUdqtbajnZevdrf4A2mXilbomAJWb/Gw5
-	KByEjnWPUqUV6xpOg1WhVD3iWj3UB9PYyEQjb8wG2/ZJJMEpmEdD5McvDtTz4hucJNMU8Q+KGz+
-	M+gZA8QI+EMczvd9oIF8fMd0TVOwzodyX5las/GBBCbS04DtM4jEZJiCCh0FeZ+yIw5pRZkeAuC
-	RL7E5L/2qvfA3DDXMFxI9g6B+btNyWvVeka9KAfuqnmtxKATz6QVMFBrCObBxU8SxNW3oVA==
-X-Received: by 2002:a05:690e:150e:b0:67e:d3bd:d2a3 with SMTP id
- 956f58d0204a3-6802db58a16mr100611d50.84.1796761948382; Tue, 08 Dec 2026
- 12:32:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796761965; x=1797366765;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sm0GWN1GRXirm878HG07bRdWoPJb2WzpjI0QetuM1/c=;
+        b=Tz8g0ZwNGTgYuG8isHeJbBggtHFz6kSJ3OJWEfYqA35yuR5WpVVBjAopqBsS4+AXaO
+         jMSW2sNXea2+2SzI6JvaGcOEmvAmeZEUI75afmUU0Kz9aOnFkbGWza5Gvw4BGqwbveL/
+         2ufNRquK4vRLi1Gyf8CMnrgTGrLsV9K0wScAAPL00TApf45Dumj+9XsT03AXk9/b5dwd
+         Hm5bGaoLkCAG/ij0H3JXmQDy50Zgm7lLnoQ9lZTrV4WbJxaLKbn5F8LYfkEJh/9ksubs
+         6Quv6YwiAFxty7KOTs0q/aNj0sDV2v2kxSar+yFHlK85KMPbXA4T6nqyzf+GygAcSkgN
+         jWuw==
+X-Forwarded-Encrypted: i=1; AL+hErF+2gNFmUaIwvtGJ3ZoJkqiit/lFe+jqPXHXKyd0n7BKp4W2hv/Pgj99UXfbx4z0RXcNy/IB5h+ewe6Iso=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0bZB5CSu5AEZoscF9MZ6rYUOmq0+H9OVhzqRO652oZJxZaOAK
+	2NcVNVnCha/EXge7bXNhqGwUU/lzjK9VI7uwFZ+66qNOPljBi1tgO30BZ2EZiuVxxA==
+X-Gm-Gg: AZFdTZcp+e2rHD8Z5DVdpxjJV7evORY0Jmp+Q4ITNxIvumHOFfq8XYwyQehJSmapS/8
+	m0zKxepn1f9kB5zIiB+7xfjSMN4p8v7uVKLDI/Le5U5hxKcVjynRahSwpabPh9WJmqhUife5Cw/
+	9vT/LsLKQhihEuw7bx5eNtkRWS9RUTVD47jav/2leQIg/FxrTm+5JcHAJ6iYEeqJ8iLrWdEImy3
+	t66oUGLdJ9W5ngfhqYyIzSHx287T6gcTtOySwHislhevKmbyEW33dcHa3egoUd9PhhDLq6toDkm
+	QN4mOGB26ZWzk/zgzsW72u3dAZhkhiaQ6cvxK2oft1g1JEiwUsu94ukkqK2FnWGVrXvQGvNjl0u
+	m9TPSgE3AnaJLbtxvkLgURLVqy4YsYvUU7GRzxNdNEHQaJpB2VqyL8mgmWlxQ2JxBQGJv0JNbdu
+	/D+EAkxQYx23jbCwCZtYR1SCZBndYsUPEB7tyZrdOx5xHB10M1/Nkh5emv7uHIUs1tn09H55sf3
+	Z0ZOEdpZxy8loD/A0YVEv31h6xVOGpndQbkMQMShpqBnsvK/tXpR9YiRJgfLRzc63/RfRz3aCtg
+	xvC5clmjs2sGPWRColrDFkkPb1JS
+X-Received: by 2002:a05:622a:90b:b0:533:2c5b:d668 with SMTP id d75a77b69052e-55e7da3aa11mr2989931cf.30.1796761965222;
+        Tue, 08 Dec 2026 12:32:45 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c48ca07sm4694601cf.22.2026.12.08.12.32.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 12:32:44 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:32:41 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Mateusz Sikora <ms1qaz@gmail.com>
+Cc: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
+ urbs at once
+Message-ID: <ca31fc3d-db0e-4fc7-a9a6-674e33ac7d56@rowland.harvard.edu>
+References: <20261208160626.17200-1-ms1qaz@gmail.com>
+ <20261208160626.17200-2-ms1qaz@gmail.com>
+ <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
+ <CAJVRaEUaMBCnxB2zFup-siSjEW4eOLvznLZeXOHDe1q7K7F8tQ@mail.gmail.com>
+ <d4ef5b8b-726b-4ad4-94a6-3d93ffc120ac@rowland.harvard.edu>
+ <CAJVRaEXtBKMq=QjiYNGXmLP7WBeFzu-p_UTu9gYcitQWs301bQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,32 +104,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206224731.3306351-1-namhyung@kernel.org> <20261206224731.3306351-22-namhyung@kernel.org>
-In-Reply-To: <20261206224731.3306351-22-namhyung@kernel.org>
-From: Alireza Haghdoost <haghdoost@uber.com>
-Date: Tue, 8 Dec 2026 12:32:11 -0800
-X-Gm-Features: Aa3M54qAjANTRXIEkgNrk-xiCBd-MB_kol6vOzsl7gQoAJ_JZDJq6l6fsDAbrTs
-Message-ID: <CA+w=M=Tu6TSqvQfGWqNGoDPVBY-xbet8r0Pc2AJcc+QHKKxhdQ@mail.gmail.com>
-Subject: Re: [PATCH v1 21/21] perf test: Add lazy symbol DSO data cache test
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJVRaEXtBKMq=QjiYNGXmLP7WBeFzu-p_UTu9gYcitQWs301bQ@mail.gmail.com>
 
-On Sun, Dec 6, 2026 at 2:47 PM Namhyung Kim wrote:
-> + /* Name 2 is in the same cached page and resolves even after unlink. */
-> + unlink(f.path);
+On Tue, Dec 08, 2026 at 08:23:10PM +0100, Mateusz Sikora wrote:
+> On Tue, Dec 08, 2026 at 11:41:16AM -0500, Alan Stern wrote:
+> > If that is the typical pattern, you could add an argument to specify
+> > which URB in the array was submitted most recently.  Then unlink them
+> > in reverse order, starting with that entry and going down to 0, then
+> > starting from the end and going back to the specified entry + 1.
+> 
+> It is the pattern while data keeps coming, but not after a throttle:
+> both drivers then resubmit the free urbs in array order
+> (usb_serial_generic_submit_read_urbs() and acm_submit_read_urbs()), so
+> if the free ones wrap around the end of the array, the most recent
+> submission no longer gives the order. Both drivers would also have to
+> start tracking that index.
+> 
+> As it only matters for cdc-acm, only on close, suspend and disconnect,
+> and only during the unlink loop, I'd rather keep the plain reverse
+> order and say in the kernel-doc that it is exact only if the urbs were
+> submitted in array order. Would that be acceptable to you?
 
-The fd stays open after unlink(), so an uncached pread() would still
-read name 2. That doesn't tell us whether the read came from the cache.
-I'd use truncate(f.path, 0). The open fd sees the truncation, so name 2
-can only come from the cached page. Closing the fd first won't work:
-close_entry_fd() resets file_size and the next lookup reopens.
+Yes.  But let's see what Oliver has to say.
 
-If you go with direct pread() as I suggested on 20/21, this check
-changes anyway.
-
-Thanks
-Alireza
+Alan Stern
