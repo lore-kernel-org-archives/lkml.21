@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768762;
-	b=Zzi2ryLfhXkkQp6g7iW6b+0RK/ySL8t/xQbUlLWTm72jdvqeRh+HaNeBehei2CwNFVNp
-	 UmGKUmvmNEajoukhDnAqcvWNCXKtSc5KBe7RVEQg+ympUU5jeHDBdP5KpbgXVQaW5+9HT
-	 ldRNx2iUxlza322oe30uJ4/7TwIcNdG14VQOLbK3JGvBqPqQodIJur2MdV3o0NbW0Fkok
-	 Qbfhhgus1AX/HMW8gilI4fLXLfBPIvvPCZMWGUreywXIPGAv/rn/fuM+xHmKQnRmspg04
-	 E06zvhVJe7muKSo/NRJQsFdtRp8+FqbPYRA+W8nPWZpataI8j93Fs88zhK1wMA8AmbQ==
+	t=1796768795;
+	b=XVUdZuiFSQjykIb5xvAuUSzWdF8opDRkdr9WJgxdpizeSSLgfNakIo8+28xqc2OOMvhJ
+	 31M2vaKhpihLwFFwCbjYm98ALtllzEG8Oz1W1IpvK53yUPX7leK8PvOBh846RXNMitGhk
+	 K0w7czH9dn2q7P6MZq3ADvjYrJCG7hjWEEgB088bncxFXVxmQqJpwcbBm3z9nVw9+0mDa
+	 Y9wSdmSNLZQThKt1u/JwIK5sqQscuvlTmwSGUq/HbRuMskz1iznH5ptnbUgyszk/PzP4j
+	 kmnNTLZQGb+VD40zpTjNIRhGIRe+r7d98Fg6F8rPist27NQSdB1xxYk99LvhhNuON1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768762;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hQSdqcZhlqScz8ABDXQa4Z08geWUp3eS4Q/NDocHmjg=;
-	b=ZQ4GtePBFZlpvIAIxt90Ul6TD/sl05Br4Pe6/YvbwVPztUu7YGn93rNONRPxS6h4W5g1
-	 Py5tQcHbOPePeuSVe6jWqFYao1sYrt16A8Fw94pXmUdh4sZWoL59oy16UlJY/HHE7YZDw
-	 Oyo5uskDNutsL2Caj1P21HTZVCP2+aK+sWxoncdrAzGengetjEEkFrCPlZ4efAaCuSndp
-	 NIJyieysI5Iai5tcPmYDrv3m98AjfnO4lMIp99g0Natwja8h07B2WFGGqRkMwvrvUJUnk
-	 z0F4j2TaCR8bE0BnDdqaLUviR/4i8KsmCYR9pP3CP2gFk9SsIJlGK/pMXUazO6z6FoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768795;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=pzbkB3tQQjVaX+LlV/YrdRPnAkeGmTMR65niKt5vUn0=;
+	b=v86UEDmRm9DROH+dfgfdRala6XGtgsgyKZLkbdEwgon77NCRLrjFs/bbNHcalJPAbj/b
+	 lzNSe6cDH/uaavIcWaIDzxDIcvlmzI1TdNvnZB0uU7GE8VyVI0uYqYxjPNOdx9FUV5O1A
+	 J3SbkCPAFy7CasuSJrpxTHpD8zILdAOTfLydx23MduMmt4Rp4Q1pVheVAJtPwQfPc3haA
+	 0+Xvs6Rt4qbMCIpngBCTnCKycX/CmbrWPHGmNSA+810GRGRfQtSMK5tbiLegfL9lPHl3y
+	 t678x7Hbu+1f0pLlwlDa3J1UQNttS9IJZC9p4nl28bV98q7fGXZpajZt2jhllTngbnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KVR1qAz/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Y0hkpydf;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216B2606A31D;
-	Tue,  8 Dec 2026 22:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA79606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA79606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVR1qAz/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6576D1F0092B;
-	Tue,  8 Dec 2026 22:26:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768762;
-	bh=hQSdqcZhlqScz8ABDXQa4Z08geWUp3eS4Q/NDocHmjg=;
-	h=From:To:Cc:Subject:Date;
-	b=KVR1qAz/f+sMfUC64cyEiao8qWzkVFma3UN4fip5jco5Lo2xxdqFX7O1EMQ8VDe52
-	 loTWzUSVvnkZLTQQUmtgEuaZZ90BjM7JtCe6qOyFUgvd7VjzXTwXFU+dtGWM0x6OPM
-	 DMyE5aoTWykgsXL0cfTJBaKqB572IpkwHBQRRJ1/VTNDBFecOL8KyIuaYrc3H0Vk4d
-	 C7o1YJdwYX50D0hYysquJSsuCb/fKlw3rWKsm/jLQ/yTRMviPKo5WtjYN9n5oLkHGW
-	 UXMmRB0AJ0e3qVB+WBwFWm+6z5jKEje1t0IHXyA+EkwjbGwMA5LQjQOHEcDN70zpYC
-	 jKqw/lpPbV8hw==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 1/2] mm: zswap: Rename mem_cgroup_zswap_writeback_enabled()
-Date: Tue,  8 Dec 2026 22:25:53 +0000
-Message-ID: <20261208222554.1468689-1-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Y0hkpydf
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A00DD1A1993;
+	Tue,  8 Dec 2026 22:26:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 64D5D60259;
+	Tue,  8 Dec 2026 22:26:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C05C811ED0183;
+	Tue, 08 Dec 2026 23:26:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796768788; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=pzbkB3tQQjVaX+LlV/YrdRPnAkeGmTMR65niKt5vUn0=;
+	b=Y0hkpydf6aJQWD8vaMQsTaY10p9vctTKr0Krap68lgzaJlnlR+NOEmHIx6ONpvhs8DeSla
+	ExwLANrLQ7JISgQXjIBEFkBrOT1LVRvs+q6ILPojWgPi+dnlyhRvtQxRY5MqJeqVHFX/Uf
+	pl4gJNdvjednjczdkhwH4N+2WlFhDCM8uei50ElzlEa3UkQ+J0ObrUWrrDpOooGpu+UuEi
+	baGJ2nnzY45TV9ZSBGRDuYGmjV3bhvzazvD0Egp+fYLsRjYGK+sEu2tsvla9swWnARvQkk
+	Wwjted+pEkWleXK25nhysL/EJqPmjsqHezaeBt/ndTkBJmX1pqJvm/alCCr6gg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  =?utf-8?B?TWljaGHFgiBLxJlwaWXFhA==?=
+ <kernel@kempniu.pl>,  Thomas Gleixner
+ <tglx@cruncher.tec.linutronix.de>,  Robert Jarzmik
+ <robert.jarzmik@free.fr>,  Kyungmin Park <kyungmin.park@samsung.com>,
+  linux-mtd@lists.infradead.org,  linux-kernel@vger.kernel.org,
+  stable@vger.kernel.org
+Subject: Re: [PATCH v4 5/9] mtdchar: keep MEMREAD data and OOB on their
+ backing pages
+In-Reply-To: <20261206-submit-mtdchar-page-chunking-v1-v4-5-5b23c7487d38@gmail.com>
+	(James Hilliard's message of "Sun, 06 Dec 2026 02:58:50 -0700")
+References: <20261206-submit-mtdchar-page-chunking-v1-v4-0-5b23c7487d38@gmail.com>
+	<20261206-submit-mtdchar-page-chunking-v1-v4-5-5b23c7487d38@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 23:26:25 +0100
+Message-ID: <87o6av5rzi.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,111 +78,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-In preparation for adding a folio_*() variant, shorten the already long
-name by replacing the mem_cgroup_*() prefix with memcg_*().
+On 06/12/2026 at 02:58:50 -07, James Hilliard <james.hilliard1@gmail.com> w=
+rote:
 
-No functional change intended.
+> A MEMREAD can return the same spare bytes twice if a chunk reads past
+> its last data page
 
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- include/linux/memcontrol.h | 4 ++--
- mm/memcontrol.c            | 2 +-
- mm/page_io.c               | 2 +-
- mm/zswap.c                 | 8 ++++----
- 4 files changed, 8 insertions(+), 8 deletions(-)
+I don't think so. I'm sorry, I'm not gonna bother reading the rest. If
+that happens, then the fix should be to prevent it.
 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 72a2a385b3570..fe2381f858348 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1954,7 +1954,7 @@ static inline void mem_cgroup_calculate_protection_path(struct mem_cgroup *root,
- bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
- void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
- void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
--bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
-+bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
- #else
- static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
- {
-@@ -1968,7 +1968,7 @@ static inline void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg,
- 					     size_t size)
- {
- }
--static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
-+static inline bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
- {
- 	/* if zswap is disabled, do not block pages going to the swapping device */
- 	return true;
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 3d040fea074ac..17b33f8a14465 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -6431,7 +6431,7 @@ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size)
- 	rcu_read_unlock();
- }
- 
--bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
-+bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
- {
- 	/* if zswap is disabled, do not block pages going to the swapping device */
- 	if (!zswap_is_enabled())
-diff --git a/mm/page_io.c b/mm/page_io.c
-index 12deab296718d..0d2bc0037b96a 100644
---- a/mm/page_io.c
-+++ b/mm/page_io.c
-@@ -252,7 +252,7 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
- 	}
- 
- 	rcu_read_lock();
--	if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
-+	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
- 		rcu_read_unlock();
- 		folio_mark_dirty(folio);
- 		return AOP_WRITEPAGE_ACTIVATE;
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 811e240d71c8e..19aea0d90fd2f 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -938,7 +938,7 @@ static bool zswap_compress(struct folio *folio, long index,
- 	 */
- 	if (comp_ret) {
- 		rcu_read_lock();
--		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
-+		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
- 			rcu_read_unlock();
- 			goto unlock;
- 		}
-@@ -1285,7 +1285,7 @@ static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
- 	struct blk_plug plug;
- 
- 	if (!zswap_shrinker_enabled ||
--			!mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
-+			!memcg_zswap_writeback_enabled(sc->memcg)) {
- 		sc->nr_scanned = 0;
- 		return SHRINK_STOP;
- 	}
-@@ -1313,7 +1313,7 @@ static unsigned long zswap_shrinker_count(struct shrinker *shrinker,
- 	unsigned long nr_backing, nr_stored, nr_freeable, nr_disk_swapins_cur,
- 		nr_remain;
- 
--	if (!zswap_shrinker_enabled || !mem_cgroup_zswap_writeback_enabled(memcg))
-+	if (!zswap_shrinker_enabled || !memcg_zswap_writeback_enabled(memcg))
- 		return 0;
- 
- 	/*
-@@ -1405,7 +1405,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
- 	int nid, shrunk = 0, scanned = 0;
- 	struct blk_plug plug;
- 
--	if (!mem_cgroup_zswap_writeback_enabled(memcg))
-+	if (!memcg_zswap_writeback_enabled(memcg))
- 		return -ENOENT;
- 
- 	/*
-
-base-commit: fb7215802075673f30f2aefe28ccf4e0dfcf94d4
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Miqu=C3=A8l
