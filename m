@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715164;
-	b=V3WDS8MmqMTr5sFl63rLwdVXZRqdaJj7X68D1II26fm8H1pwVqmxvNODbACeucgWWVot
-	 qEP8km9du2zf6ey5KxHYjk2uoqLV/Ocn4QDGJ+/fAUwbMnGEgua+PXkctKDLlfqyE+yf4
-	 V80i4QGf3yX8zPx0vygukfqlWydo4HHJDd9/M7xMoCiYgOIzk8VRVQUz19cCvIKzv2ZPQ
-	 o5BM5K5I+egQzrCrD+TrL/oECAGCSME1OgqnbM44+OlzDxNVCfIGkhFINB4bIT1OQrZIK
-	 kRIsoXS7ZdkLuEpk1ud0xigoOSoW9IYaoB5ZzNlbqVct5FrQ6pqx497/WrtOqfBnMSQ==
+	t=1796715174;
+	b=ukbWBemsHHp7c9+ILjVWTbuO62SK9doNQmY/zb+xOQWGL0Dql68g04rWOJf3gO+MCvIR
+	 XBlAwH/zOl9MNtO+dqqLawYFeXm0eO8iggs9T9/sV2HrZAQLfqdmWHnU1QIrpXOxN+blE
+	 nGgPSWEnz7lA1tVPFm9i9LX5XCQ9uWyDOsSnSefZUyWxCtuvjiPjT3ygvg8nuQOHPPhrY
+	 HiT4xkHzS5LHlIUpyooL7fesSaJ5Wgp50bwh6a5l2HWgxtqfuuSSEC6etnU97CGPtNmho
+	 ZerDNjQ5NQFq5Brp11MaxqX7s7bxxXzc+h9EYq5mtDmPm/Lml066Vpn4uStHE0suJPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715164;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0HybB3yNfQ2JCadpMIK7brCm14bLGjghTvWfiPte2k4=;
-	b=UHO0jFKA04jZEi8tpe6dqxKSpVjA2/rgdWX6G/cxzNImiHuU+e1cC3AsSjpRev+z3GaO
-	 wxrPrQgOrRi5krzFIvr4QQnrafnIzvOkWTBYv8dWEMkfp6HcUbxFHa4fhc0cln8nHqgP+
-	 9m2taopeWwZGaVR7P9JIdykvr2EVms/XRSl4/KfExCrAvWpZntMcvaLYEdB+lW9xS5axi
-	 lx/X1KQDGstjZBIg+sUz1dy1hsDIxZ0zc8eoSEgb4LeH3KvcL11gkMxuB8ixrmvltkfLg
-	 lyaFXggt/QfVv2VcIJW44JmQjzDglirXM6r+eFo6kLfdsGuApV8DWz39yeYNdy0Fd3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715174;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jct0n4nP1zhMOfPu9AuyXBciSK3OkJoKgm70C+p7kkY=;
+	b=aW9KMp66iYt3DPVAOTUpvK5tF1YOWx0igSWx1qXNT604U9ZwL2Z1mz5pNxkXZ2z93qeI
+	 /jIJ19LzR8mXUj0hQ/ClWgCdz2pm/0bYCLVD6/1tPNKvzcaVA6Q1kdm7wZMDvHtOgoTkJ
+	 UUkj8CWWVC0qjWUrYOgJXvBOrprg2+o5xSSYQxMrlIutduYMcNeGBEcdXZBUubOqu7JO6
+	 Ufh+38QOY7aSXDWiqChPd016rwIn+SQ6lGRyqA+C5nfwJMKwrqbYLoVSNlrJW8Kv7uays
+	 mVFB9VgNoEv3K7TXpdYumayPRmim/W6ya2KN6WacL49qS+gkYRfj2VRf8cfFFg+IMcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vK5uvj6p;
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSdsSeLA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D13606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D13606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E60606A31D;
+	Tue,  8 Dec 2026 07:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vK5uvj6p
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Naxe3XsOYOs72ZwppRc7jU4HFQu7QW1YvZgPe3NBILk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796715161; v=1; x=1797319961;
- b=vK5uvj6p00dnpEfnkv2/r/zX7qz3gicbDAgolCmCt91fWO2o2w8MfWtXQSF77T52ENdMHXbv
- XXsUNCE4nlz61iicthBojrvhlNHvIYnzel/d008SIN/EenkBBvKc2npYhL9XmTizpn/QBu73qE/
- 2W4LF7WOB2CP7eX7TWV5i7z8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c33775679eef33ae;
-	Tue, 08 Dec 2026 07:32:41 +0000
-X-Mizu-Trace-ID: c33775679eef33ae
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8e02ce6b-a999-4ac7-95b8-4ed05e463043@linux.dev>
-Date: Tue, 8 Dec 2026 15:32:21 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSdsSeLA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937451F0092B;
+	Tue,  8 Dec 2026 07:32:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796715173;
+	bh=jct0n4nP1zhMOfPu9AuyXBciSK3OkJoKgm70C+p7kkY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NSdsSeLAMsOz2wKirMa+gXxCPzTb6j+1s1FEa8juQxn3tb4wuIWrySq6gTN6SGtl5
+	 A9poXeKcrz7CLFaH1Tu63ddWBN8hFjSehiQzPrv+P3hdawu6lr91l0moallZrx5VI8
+	 36aOqFTQKYaOinL+t+b93JPA+EhbKVgF/Qxe++FA9VyuKFdWHZnKt5lvjHb+m5SpWn
+	 0kvO2maXiLyNmChhkJg/Ego5QvtmpGmdVwBTjraFPX+/9T8PWgNI4oWLyVbXFcUFAn
+	 tS1dEHtKppSPHu8zgxAVSmxVBPqblar4UibZyVjsIb3cdLkPaUDeW4VHmGiLuJgo3u
+	 QQNzblQPf7epQ==
+Message-ID: <8e1ca3fd-b4f3-487b-b950-3186378b70c8@kernel.org>
+Date: Tue, 8 Dec 2026 08:32:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,59 +52,77 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf] bpf, sockmap: Disable the stream parser
-To: bpf@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
- Mattia Meleleo <mattia.meleleo@coralogix.com>, Michal Luczaj <mhal@rbox.co>,
- Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261208070355.151149-1-jiayuan.chen@linux.dev>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208070355.151149-1-jiayuan.chen@linux.dev>
+Subject: Re: [PATCH v13 6/6] media: vivid: add VIVID_CID_S8_4D_ARRAY control
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, kernel test robot <lkp@intel.com>
+References: <20261203-enc_roi_enable-v13-0-d10229418161@oss.qualcomm.com>
+ <20261203-enc_roi_enable-v13-6-d10229418161@oss.qualcomm.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261203-enc_roi_enable-v13-6-d10229418161@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+On 04/12/2026 00:55, Deepa Guthyappa Madivalara wrote:
+> Add VIVID_CID_S8_4D_ARRAY to the vivid driver to test
+> four-dimensional arrays of type V4L2_CTRL_TYPE_S8.
+> 
+> Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
 
+Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 
-On 12/8/26 3:03 PM, Jiayuan Chen wrote:
-> The stream parser of sockmap keeps producing bugs, and the fixes for
-> them keep uncovering new ones [1].
-> 
-> The parser has been there since sockmap was added, and a verdict prog
-> could not be attached without one. Commit ef5659280eb1 ("bpf, sockmap:
-> Allow skipping sk_skb parser program") dropped that requirement, a
-> verdict prog alone is enough now. We are not aware of any user of the
-> parser today. It also clones every skb, which is expensive and does not
-> fit sockmap's purpose of forwarding in the kernel.
-> 
-> Mark BPF_STREAM_PARSER as BROKEN, so it can't be enabled anymore.
-> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
-> as it does today on a kernel built without the option. The rest of
-> sockmap is not affected.
-> 
-> There is no Fixes tag on purpose. This does not need to be backported,
-> older kernels can keep the parser as it is.
-> 
-> The selftests that use the parser are removed only to keep CI working.
-> The rest of the cleanup, including the kernel code, will be done in
-> bpf-next.
-> 
-> [1] https://lore.kernel.org/bpf/DNATQZRSALHZ.3VEYGIOVIMDFN@gmail.com/
-> 
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Regards,
 
+	Hans
 
-CI failed. I didn't run the tests after my last modification.
- 
-pw-bot: cr
+> ---
+>  drivers/media/test-drivers/vivid/vivid-ctrls.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/drivers/media/test-drivers/vivid/vivid-ctrls.c b/drivers/media/test-drivers/vivid/vivid-ctrls.c
+> index a8a134b36720eb56683fa6b3175032a090db1a2d..60ceb4e1804c24cff93afac9a59ec180e539093e 100644
+> --- a/drivers/media/test-drivers/vivid/vivid-ctrls.c
+> +++ b/drivers/media/test-drivers/vivid/vivid-ctrls.c
+> @@ -38,6 +38,7 @@
+>  #define VIVID_CID_S32_ARRAY		(VIVID_CID_CUSTOM_BASE + 15)
+>  #define VIVID_CID_S64_ARRAY		(VIVID_CID_CUSTOM_BASE + 16)
+>  #define VIVID_CID_RECT			(VIVID_CID_CUSTOM_BASE + 17)
+> +#define VIVID_CID_S8_4D_ARRAY		(VIVID_CID_CUSTOM_BASE + 18)
+>  
+>  #define VIVID_CID_VIVID_BASE		(0x00f00000 | 0xf000)
+>  #define VIVID_CID_VIVID_CLASS		(0x00f00000 | 1)
+> @@ -272,6 +273,18 @@ static const struct v4l2_ctrl_config vivid_ctrl_s64_array = {
+>  	.dims = { 5 },
+>  };
+>  
+> +static const struct v4l2_ctrl_config vivid_ctrl_s8_4d_array = {
+> +	.ops = &vivid_user_gen_ctrl_ops,
+> +	.id = VIVID_CID_S8_4D_ARRAY,
+> +	.name = "S8 2x3x4x5 Array",
+> +	.type = V4L2_CTRL_TYPE_S8,
+> +	.def = 0,
+> +	.min = -128,
+> +	.max = 127,
+> +	.step = 1,
+> +	.dims = { 2, 3, 4, 5 },
+> +};
+> +
+>  static const char * const vivid_ctrl_menu_strings[] = {
+>  	"Menu Item 0 (Skipped)",
+>  	"Menu Item 1",
+> @@ -1740,6 +1753,7 @@ int vivid_create_controls(struct vivid_dev *dev, bool show_ccs_cap,
+>  	dev->pixel_array = v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_u8_pixel_array, NULL);
+>  	v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_s32_array, NULL);
+>  	v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_s64_array, NULL);
+> +	v4l2_ctrl_new_custom(hdl_user_gen, &vivid_ctrl_s8_4d_array, NULL);
+>  
+>  	if (dev->has_vid_cap) {
+>  		/* Image Processing Controls */
+> 
+
