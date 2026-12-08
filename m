@@ -1,90 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745819;
-	b=KdsEAWqvkQtbxGy85LVIekOfN0Fagd8PC2ebjl/ZkjMe+tc9Bod/RcaKEoEC8cvvEex+
-	 YQcqOTva7a6iEk3sESKehg9oc/X2zUTZjUylI49xmpvWP8XEokIMfhl9c4rPPdzuC7EXt
-	 qnEyqdHQR3vxB8IZ1PdEpz3yZvmCl0/qUXk24qipqKqLPK+htLCNP7K6LEIwXLLVTQvV7
-	 d+4EQuGmOfoslQ4nzbAnSVzkqdJccZ0vUpfg7vEFAdGq5sD4fab0GxCxBdm5qdC/A31DD
-	 DZ2YgCBGrqTPsy2fpkmTRYZ3zHgj2Wde4RfbrLX3P1wbAjcIPU0DnCY/lcxXklTimkw==
+	t=1796745816;
+	b=bEnzrd1+HPJp6dbHNWGqlX3PG8QNmvYzZd3k/VDm7HzREB0BLt/Q1I2mzHDQ9zr+G+gN
+	 kl03vKk1Z89gFz4K7V8jW0wL26lvTawy33y0/o0+r8txCBGxTLvgJJ3kP+q4QX7Dl4LxJ
+	 WEpH0GuZlitunR+wcszW3xHuiuGVVmWbL8lhYZuxevp48iC9PTeOY7H5a3Q51Xo5pm0k5
+	 BMHU7G9Lk9DBmahPa8BpsIbHS3Lg0vLxYV+bro83sgpochvn3Bdc3gVoQJ2dPZPXIHUh9
+	 p0o6+fNktsrsZFzz4KaLs9taXGhmSrjlv6YerQBwExHNj0g6J6w2sZ3nmu/2B1SMQ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ro4pyVWnMcq+9YFrEXlJE61xbTwr6+yKAz12s4MAF34=;
-	b=CuPJJHHpb8JXTn1W6xqAaSFB1qhpxmu2Y1tWuYPBSCUiLwkaxc3hNF9ENZOc+IM2e4JF
-	 4IDuVWqz1goJWVDN9BubeyCscFxr87OVw1WdkCwOBMlHOnF5JBaKSMpucZmnIjqSbDYJK
-	 fkBO4BdnSwjG2x/di63h+9WGM56n8CSEuJkE2mEGiidCccvPeeN79KIHacynbsUrvyyEN
-	 FTaXaJ/1xNEXHySILPQ7URQmr4fxmhiNs4rV7TUx6/uxF3l+/Z87dVnwskbYtYgCp6nRw
-	 +daI6iN48K7gR+PugQSOPVFo+K+RyYrQmgO/sBNsG0Y2l22wXSAelvjLZrZkspSWNEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745816;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
+	b=09o4vLX54pvkIhELu2gENymuVJ7Q/KnPf8gHLmtgA/TI0axVWc2WnK9cGh3I/iu7Kv0e
+	 x1N+z7qy55yu6KUN2s97qFSAnA3AeJfzMNzeO6q3TyYLSNA5jFbYboTPFCM/Jg9RwwfBG
+	 s0gUwrl4PEikz46Y7C8sFmsI6CSV2nhC++fHjr8bRJUf3REJAGVzOEQWJWbLnqk2hAfQZ
+	 mQypI5HNARxTc7TsXW6L3BkCwn/NqHdglD+vJe7yKaQKmSRYuZROa7Or8LdidCVO7lTE0
+	 1bOtG6qHZUsvYc8+0U+Q6Ui6m+aWHVSOrLvfdBVJ/CkAbEIllqEGC3mjDJ5jWiYB2ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J9PWUyEn;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8926F606B423
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:03:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8926F606B423
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D71606A338;
+	Tue,  8 Dec 2026 16:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D71606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J9PWUyEn
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso4517f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:03:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796745817; x=1797350617; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ro4pyVWnMcq+9YFrEXlJE61xbTwr6+yKAz12s4MAF34=;
-        b=J9PWUyEnRvUgSM9KDpLE/qKJpztJgRZH3PfBMCW/w3nvcENhlryk6hYsCOkGeDnF/n
-         jqe4v4ZVps6BTALYRiduHKhaDwnFLDsyZTaPOJ1zD2Z8NogdHBJyO6cgT3eOj0m8Uv3c
-         PijmpLmwYrujsWAzC5u26gpce3rh+L0LfSRphBtJr0sukMQCGRB2ZGFFkexOXS0zmqIR
-         02OB5CO0ahM2BXz5tUEDwThzK/dzfi4vwIfIK6nXIa3M8+QYaEJznTeRz2uv/FjwGdAI
-         QdO7dqyScHZsohXhtgts/vJZ8LqUCixnv7jZGSLviP8yTaK4y5/XcKmzMIpMicN2svcD
-         GYSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796745817; x=1797350617;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ro4pyVWnMcq+9YFrEXlJE61xbTwr6+yKAz12s4MAF34=;
-        b=F72p0d5JszRkxzK/EtBZwXd549bzdjAeMlJZtB01qGP4i1ph0cF7IrD9fkE5QmAD0a
-         jNnAZANeDEg+A2waq4VYJtjXeK6HA99VJ8e0aHV4ykQ/Mx5csEeGYlF3bBSPP9VDX70k
-         iqSpSr3uqBuYsUTbQ91TivddRUeYggkeQztTOmM9VwKKn1QTW7p4KEQwpi9PKZ1q+7+Q
-         Ry1OYIsjZZ737Ac4NizLEnnA4g+YqB5gbbI3HfDkv0WajX1F64pwCKYXnlBoQ7qu3EXc
-         1nhh7ue5XQSqHQIfeB351fm5gOCR+IUfzEyVSDTEbk1DEbh6KciSnewnPVXsIacTqzn3
-         zFHw==
-X-Forwarded-Encrypted: i=1; AL+hErGIt/roVKewdQnoV544xuot73x37HczPAchvLTsYaDXBI0tupvretgYtGdTj9xOkTFprwGq6llQOgjvlMQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMIsYUmZGgXMpEL3GLUg0FzQwSznEcys7XLQwPgiqtquyAIGlT
-	i4vJHtXB+sqB95ttvKy9fjZlqiIMO3FAl6kajLeUufstO4W7ENlRtK8cwwn9YAmrmDoSw+NV/Tz
-	x+ZoLy/g=
-X-Gm-Gg: AZFdTZeCFxjdNy1qT5nQKH9/DoiRO+GUfrRmwJRkTLqg0nUsLTY2dPp+cQ+RyqOLpRu
-	UiwzysZi+1sggNVOlLcqZpumr3ptO6vnpbVK8vGzkNXd1Dvl9paSdYJ764tT0jOQlWolaPpzxxg
-	eShnMdvCcvTR2253w4P5XYrJxmjOfNNVv0eBPJcxvu5ag1TnQeavlLm0KT8vE+49ZhY0x4D+ZMM
-	ePFPfs6zAkNgEY9qdbapEpgqY3dpeyV8bRtfWaSYqMQ4Y7WKnL523SkdvMTYp1z6c8alIK4YrKF
-	Sv0f2LyLqR1ng5nugLLq3AG42ysKi4x5RKKU28Y8hVXoYw5IW0Fc7oioOJ3tWNrX6KrF1y6kX1H
-	F2O7hvW9qBOCphqm+98KNfDE5kV0Wp7wuyDM3QJCnk5mSJ8TfjMjTy9sBlVa1Z7ada/b46gDnbO
-	Q4/DGGDgS7cY7/JSqC8oROq3SUVoNpy4VVhuRXrHB+gWVzVNVL3oPwkEmujm2UQ83nLpq0ii17b
-	sUgIVFoRqrOOM/23ZcS09G6Vs/+jJVbMhZNwFWL141BM+Q2xvCM9AUzFmw4oDOr4yUQUjeYYLlh
-	neWEpyOCAbkc/JhHMzSeFuqLYyghf99+Z/lY/mzz6MvWmkWcD+lSgbs66F/RRStfNXwA07p+nBc
-	bcWeHAxc4gg2wzaTiimjj/Q==
-X-Received: by 2002:a05:6000:298d:10b0:4ce:5dd8:589b with SMTP id ffacd0b85a97d-4d1e2b07873mr21123411f8f.2.1796745816927;
-        Tue, 08 Dec 2026 08:03:36 -0800 (PST)
-Received: from ?IPV6:2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183? ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm33321346f8f.10.2026.12.08.08.03.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:03:36 -0800 (PST)
-Message-ID: <35364aa3-0e8b-4318-87dc-77e4251b0e39@baylibre.com>
-Date: Tue, 8 Dec 2026 16:03:35 +0000
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702e050aa;
+	Wed, 9 Dec 2026 00:03:31 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,53 +48,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] accel/rocket: Reject zero-sized BOs in
- rocket_ioctl_create_bo()
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>, Tomeu Vizoso
- <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn>
-Content-Language: en-US
-From: Daniel Drake <ddrake@baylibre.com>
-In-Reply-To: <2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: rcar_jpu: set drvdata before video_register_device()
+Message-Id: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 00:03:21 +0800
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Nikita Yushchenko <nikita.yoush@cogentembedded.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25665566603a1kunm47a163fe7d5b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHh0ZVhoaQh9MS09MSE5IGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KGm0l4AbUtYamaY+/bwixALevFlJs0DxqOAsseC1kLRrI79OU3e1bG88Pse9UXlGaowlyTG4tQcbYptFtR+vCSNY7GiPLER2CciTXroH4J6Oxv95YdSm+sRZ9LLKW9YeLq37SJHSCNaz974wYwukLJuPkHrSVFZv3FpQiuUTNsI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
+	h=date:mime-version:subject:message-id:from;
 
-On 30/11/2026 06:09, Hu Xinyao wrote:
-> When args->size is 0, rocket_ioctl_create_bo() passes it to
-> drm_gem_shmem_create(), which allocates the GEM object and shmem
-> backing file before failing in drm_gem_create_mmap_offset() ->
-> drm_vma_offset_add() -> drm_mm_insert_node_in_range() with -ENOSPC
-> and tearing the object back down.
-> 
-> Reject zero-sized buffer objects upfront with -EINVAL, matching other
-> DRM and accel drivers such as panfrost and qaic, and avoiding
-> unnecessary object allocation and cleanup.
-> 
-> Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
-> Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
-> ---
-> v2:
->   - Fix commit message to describe the actual -ENOSPC failure path in
->     drm_gem_shmem_create() rather than drm_gem_shmem_get_pages_sgt(),
->     and drop Cc: stable as no kernel crash occurs. (Sashiko)
->   - Found during a GLM-5.4-assisted code audit, verified manually
->     against v7.3.6 and mainline, and compile-tested with -Werror.
+jpu_probe() registers both video devices before it stores the driver
+data on either of them: video_register_device() for the encoder is at
+drivers/media/platform/renesas/rcar_jpu.c:1639 with video_set_drvdata()
+at :1645, and video_register_device() for the decoder is at :1658 with
+video_set_drvdata() at :1664 (master 292ac9b693fa).
 
+Once the encoder node is registered it can be opened and jpu_open() runs
+with video_drvdata(file) still NULL.  It stores that NULL in ctx->jpu
+(:1223) and passes jpu->m2m_dev to v4l2_m2m_ctx_init() (:1231), a read
+through the NULL pointer; mutex_lock_interruptible() (:1241) would fault
+on the same NULL further down.
 
-Sending this kind of patch as a result of AI "audit" seems like a waste
-of tokens and time. But I appreciate you were at least open about that.
+Trace from a v7.3 KASAN test kernel with an unmodified rcar_jpu module.
+The open() came from a second CPU while the probe thread was held for
+1.2 s right after __video_register_device() by a kretprobe test module:
 
-Technically AI is correct that there does seem to be a pattern where
-accel drivers reject size=0 with -EINVAL, not -ENOSPC, and that is
-visible to userspace.
+ BUG: KASAN: null-ptr-deref in jpu_open+0x10d/0x320 [rcar_jpu]
+ Read of size 8 at addr 0000000000000eb0 by task sh/81
+ CPU: 1 UID: 0 PID: 81 Comm: sh Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  jpu_open+0x10d/0x320 [rcar_jpu]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000eb0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-That would be the more appropriate way of justifying this patch, IMO,
-rather than suggesting you're trying to avoid a teardown path which is
-working just fine.
+0xeb0 is the offset of m2m_dev in struct jpu; the faulting instruction
+is the load of jpu->m2m_dev for v4l2_m2m_ctx_init() at :1231.  On a
+kernel without KASAN the same read faults in jpu_open() and the opening
+task is killed by the Oops.
 
-Daniel
+Store the driver data on each video device right before it is
+registered, so that an open() always finds a set up jpu.  The rollback
+paths already unregister the devices in the right order; they need no
+other change.
+
+Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG =
+codec driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/renesas/rcar_jpu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+rcar_jpu module built from an unmodified v7.3 source: an open() of the
+video node from a second CPU while the probe thread was held for 1.2 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With the same change applied --
+the negative-control module was built from a copy of the driver source
+in which the two video_set_drvdata() calls had been moved by hand, not
+from this patch file -- the same test gave no KASAN report or Oops in
+1/1 run; the open() reached the driver's normal paths and both nodes
+registered normally once the probe continued.  The probe order is the
+same on master 292ac9b693fa, where the patch applies, and checkpatch
+--strict is clean.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/media/platform/renesas/rcar_jpu.c =
+b/drivers/media/platform/renesas/rcar_jpu.c
+index 93d54325e420..e8df1376bfaf 100644
+--- a/drivers/media/platform/renesas/rcar_jpu.c
++++ b/drivers/media/platform/renesas/rcar_jpu.c
+@@ -1636,14 +1636,14 @@ static int jpu_probe(struct platform_device =
+*pdev)
+ 	jpu->vfd_encoder.device_caps	=3D V4L2_CAP_STREAMING |
+ 					  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(&jpu->vfd_encoder, jpu);
++
+ 	ret =3D video_register_device(&jpu->vfd_encoder, VFL_TYPE_VIDEO, =
+-1);
+ 	if (ret) {
+ 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto m2m_init_rollback;
+ 	}
+=20
+-	video_set_drvdata(&jpu->vfd_encoder, jpu);
+-
+ 	strscpy(jpu->vfd_decoder.name, DRV_NAME, =
+sizeof(jpu->vfd_decoder.name));
+ 	jpu->vfd_decoder.fops		=3D &jpu_fops;
+ 	jpu->vfd_decoder.ioctl_ops	=3D &jpu_ioctl_ops;
+@@ -1655,13 +1655,13 @@ static int jpu_probe(struct platform_device =
+*pdev)
+ 	jpu->vfd_decoder.device_caps	=3D V4L2_CAP_STREAMING |
+ 					  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(&jpu->vfd_decoder, jpu);
++
+ 	ret =3D video_register_device(&jpu->vfd_decoder, VFL_TYPE_VIDEO, =
+-1);
+ 	if (ret) {
+ 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto enc_vdev_register_rollback;
+ 	}
+-
+-	video_set_drvdata(&jpu->vfd_decoder, jpu);
+ 	platform_set_drvdata(pdev, jpu);
+=20
+ 	v4l2_info(&jpu->v4l2_dev, "encoder device registered as =
+/dev/video%d\n",
 
