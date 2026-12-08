@@ -1,147 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796698156;
-	b=A3FxrCh5R5ShG6y6DJKHPnPdWQbYSxeVRIEPMZotRy5E01xF0owL3Y3LbS7skJbgnucP
-	 hFG4MxyCax6AQ8tIBezXhxAAzTmuksIQZQItHfFIjUtkDlcF8kvcSVnLVmTtjeknAPEFd
-	 FtMzhnq2BvZHHLewLxA8bUb51/nXiZlYe0clu3sLwYrva+IqLlDWXnxK7BAKy08PGhq78
-	 37r4ZtE7+j3A3isWZZaa1Ym4upilVAMpUWY/Z27F6aVTlTm+H7fWZvNHj3TjYvipz5uyT
-	 xg5tAjlu50pX3H5g7ZORgUd5ry5ox3b6bUakTO0vEglbV0aX1Ty03A3t/dAvVKMPrhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698156;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ydT9C3FBEMNjVOpIaCunKTC4klw53rkU/LyHZhkNNV4=;
-	b=fy4G9tkRHM5ldsT2RBqenr1ofn0e+xWpdl/H30PUFIYR6lquaY3aYBhPnAxg9acx1DJF
-	 /z5cjBgMTZ50+XCJWHi/oTFZV8ZIgyr5mDsQjO7nzZg/fZ94PO+B2eBBCYlQvW5tbKmGq
-	 w5Rm+GFZeELXu6Z/O8vsSzZmSgqGzaRO5jqSKyGXnNTrZmjOLhfpE5WS7gkBOuqvMs8+F
-	 ry0rd4isJsShELELkPTONGCauCdvqoPWIo52ZUbWTHtkYRsmdzmirPQ7sQeBmjqi3N6Qs
-	 t+OV3mOwF3pFMVzB578IRrmODoIXtpIJ+Bnag8n7T+Z4iWL61wq5C5qmWV+FZEQCLJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=kuU4UQDj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.55
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012055.outbound.protection.outlook.com [52.101.66.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796698191;
+	b=0YQg9fwyjul39kN4Kk0xSnX+g7zykBRoG7utwPb5T0oVSu4BmedapzhqlgpvactI0eNK
+	 822JtFIVpU0xj5clvfniSImbDu1ZZhIvvNSAYBY7Tlen3WNNU9Zn96ieUhyAF+PujJz4u
+	 aVKavPfDutcmbWVFFuFw3LVUH06FP7bVoqSOpEQW7ztdkvdtftd0x6j2Xaru6i1hDrou2
+	 QGDqIXWi15D2BCTxkx4vcAEnUeNAGXQBE3frJVOBG29QE+loits+g6pXqoc0p+HHBduyb
+	 7g6OThF/pDD5hAvI4zBWKMmnGShMBBAWR7x8xn+DOdrpLP1bpIduO0mhK3RpEVFvb6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698191;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+	b=NhE6iTPXtpw8SwS9c6t6Gdd1nB4zl5HL/Diaco3olvZ3kvf0UrjYcTdC+GFVKjZVr3L8
+	 ppCFIjsNyARzYcyGPZK1leWl4cPSmApha6a78zlJUz/ufG3SML10R1YAg87s32Mm4EkaR
+	 pFxqkDt7mg5VsTffYIpo59NpmCYRLA1HXW9uSUw58oOfdkixYFcXgW+cPoKjVRolEI4O6
+	 YNdgW29vMMu9rExs5lZbzJe3yJqBPGlO2juGjbLjVMewm/22dAwGcFTX73xfeG2HFa89K
+	 dcIFSKT4R/uVJZTo9lkIXli7si+urK3CAnai1wt8lrCkhqwOuCDuUe3u30ElSPvrfvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WF6aLfzv;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA253606A31D;
-	Tue,  8 Dec 2026 02:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA253606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A39606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 02:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A39606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=kuU4UQDj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aPSeALK2BZepU668B/QgYY0kh4/PDaH/lqbtoiEIrFnT7qDgYgulXCGxYBPpi48FOf3u2YZTsbQsIrDN4pN/upjAm8Y7kpv/E9M2YHXNDDQCo5/J3cZ7m8KNkfyEufpyE3f6VyFbpD4RhL4aLtl3WxfTkwxW4uCUbqcS05st9m7kCPWC+LIcPkm91rKqVaoXBwh3aTLyw8JLReK2fgOy8IzHbe+vBPpDiK939HRiPch5NPE+YQp3kaWovpOiAQVrSCrjWV5EW34e7PPcvY27V+SudKNM+lWASL6IXIBPHdIMHM9Mtap7MzClTPenPov+MUcy/Q89D2y6c8lpRcr/IQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ydT9C3FBEMNjVOpIaCunKTC4klw53rkU/LyHZhkNNV4=;
- b=DSnjTZ8FypH9O2gqu9xcMpSqBX6fcsfDRT4MvVcFdJmGrwcHeniqKlu1uo7MS6gdZZzJhnB5MzYntwKJZCbAMRJYOh5CZ1qGZ+diQedpO6GCLc3StvneQA6CsF7dRHtIRxxmE1jp0v8AfKEWdcJVn8AkmQiVXQgePXj15uo05/LWmV8jhlPt3YZHWzhyZMDKejCAtG300q2ZM07G1bLyzNKjYsMTRTxL65Xr/5nv67HlPcg3f2CucBEUZVcQjUMQ3t/zO+iw85P81yWrtizmSROikNghNgb8Xqj/ge5Iq5TqtECn5hOgqsVTRdgTrXYQCSDsU8a56Lz4WSC2fBt0cQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ydT9C3FBEMNjVOpIaCunKTC4klw53rkU/LyHZhkNNV4=;
- b=kuU4UQDjRE/Y3SWgesRf/MY2K3ymDkH1HRZyqP87oKGsqodIMBRP11jfxh3rXu9GcRVGkfUCExrdQVP0dx7b2ZWdiZco3LbgtH5EP5ZYLtNlmjt44duUwB5VXoF/hIjLi5pwDjXDx/XA6ydbYVzUbM8jEwLHxHTKFuvMOgpswoRfn+OnkPgjuoswZXSFnqXdGaRryq3x762gtIgALNiAEmUFWd6N3nXwJHb9yQ4GhqajVeu/Dk8zUEaNyR3LYucl29kKpr/szOBCeRhkdLvToqrxWFLq38yFgX7L9rjoMMRjpjq/J47c21icfssOdID88pba7P4/omDgjDq8zQpx5g==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by GV1PR04MB10080.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
- 2026 02:49:09 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 02:49:08 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard
- Cochran <richardcochran@gmail.com>, "imx@lists.linux.dev"
-	<imx@lists.linux.dev>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>
-Subject: RE: [PATCH net v2 1/3] net: fec: ptp: replace ptp_clk_mutex with
- tmreg_lock
-Thread-Topic: [PATCH net v2 1/3] net: fec: ptp: replace ptp_clk_mutex with
- tmreg_lock
-Thread-Index: AQHdhkECJKtW0ORVUkGJrrubiSCa57dSbo0A
-Date: Tue, 8 Dec 2026 02:49:08 +0000
-Message-ID:
- <AS4PR04MB93380BABD7B9BAB37278A1CF88562@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261207114906.2893788-1-shunsheng1218@gmail.com>
- <20261207114906.2893788-2-shunsheng1218@gmail.com>
-In-Reply-To: <20261207114906.2893788-2-shunsheng1218@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|GV1PR04MB10080:EE_
-x-ms-publictraffictype: Email
-client-request-id: 615bc79f-684e-4471-b41c-dbf14b0264d2
-request-id: b167dd84-c05b-4b10-9ffc-08df54d5d501
-x-ms-office365-filtering-correlation-id: b167dd84-c05b-4b10-9ffc-08df54d5d501
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|19092799006|7416014|23010399003|376014|1800799024|11063799006|4143699003|22082099003|18002099003|56012099006|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- CK9edmLrpBD9O6xCNW3HJj6j0aHKJmpbCteZVVC9lJ6HozAfsUHEzd/c3HmAU7d9IKdYo0TmoSMqSFzOGrAFWLXiTwg3N/CK71m8nB3qA9Nu6Yf9O9ryPg9fsAq4aC+XSeN9VxE6SJiZ9yUOvRLa+ONkNpPqwcxZad5demt6PBKatJtfuAYXpfDbdABbylsWfeB34Ep02CqEGpQJPMi06ePoSSt/N9tCijuC78Fyez3cTFsm8E3Gg+mfSB46UaMnlL/6pvKvKrt1co0XyF8qPxpUF85FNn2zJAU/apNZdeqNLpZRzhBY6tZjm6uKkucTEKelpjIW+bFFGmN/JjAU5tmvxXqTq5AO1ssxd3D58QFvNxvubOTvfvhw8QN9EctkkehvXUJ5/DXvIIC7rIZVJni4y2X/Y9RuENAgC18+pGZ9NYeepdJNm3MGrRWX+K+aqUREwDXiEDZO3K1G3bN6gRS3Uow4GjKlFCdF6NUbk2dZobOOQcdg18YxeC/TvMZAe2bSScp5hRV5ZCZF/9xiAABSAzL4bUgC5veBzcduuZbe0vyT6L8ql6cOZCwLsX0vuVhMUgHuNFxgadQaxnqe56haI5LtcWeeBdfHC07uXHRxvDL+rmggP87e48xrKYM+FsPunIuVI18YxelqJUnFuXOSD+wSu3IO5HBgaOV94c1955m0RlamAoXnRLTrkQdhfnAMIShEqn75vr8o2WpOtkGsGQWIvMaBI/uBNyb/r4M=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(7416014)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?dUKbW6yrUY042ob2TpwAM32CSX4Fuf1vrDgn2xgzhQ08ygDw7xyr6S/17GAq?=
- =?us-ascii?Q?dlRM5Hs1lauEz2gHiPDLZzn8XjRb44gcX89oYnmVPv0tYo7UlTcNROVnwd8A?=
- =?us-ascii?Q?cv2kuVZ6+9uoc7OOCfvEAnWdlgUVTZw4H4skVhDQGK7FlgzAOJSyFPq0QPB6?=
- =?us-ascii?Q?B9RLzOMOpFcMj0hnk88mSEkGawBzxziGNZ9+Bx0wIa3u9k4D1e5JXnVk2LU0?=
- =?us-ascii?Q?2InX7/3PwLFSOEO1AIG/Updjlzdw4UF4p2nvSEpDC5HHtarU9ODhko0k0V5P?=
- =?us-ascii?Q?/UXQ8tJVK+/fh+SEWc8jDmfHJ3AMvEr3POkWYRWzAliivryyg/2Dybca31vX?=
- =?us-ascii?Q?nuSDygqFYW1yJtAe8gzSNAqz+4LfsDxYnDh9oG5TCS1cYQaxvceD5xvw+5Rh?=
- =?us-ascii?Q?LPJkIW3+uSGfz0rEXMMiW38DmTNN9qM9gHba97CJhUukk7zLuko5hU5fSOzq?=
- =?us-ascii?Q?7qzqJxn1A6FhIfCo+1iAlBQXT9SZiqXyYJnx3obeWfugLZykmtO0yIbi9D8J?=
- =?us-ascii?Q?4F1m1tTXSVZSFJAt8ziahLJ6zNhsonPBb3Onu0G7aIxurGe6E+VtG/jJbCN3?=
- =?us-ascii?Q?I481s2fezqkKqlWjtzP/xSiRBpgN/e9N/eDha3hc3ZPIi6/Vm7RPZqjZeILY?=
- =?us-ascii?Q?fpyGyom0Y5hryt55hwnJtpEGCn7qbnG7tPdM8oW84Aa+jyWAdYxqSdfK1+JA?=
- =?us-ascii?Q?1HsQAo7s+pp8utAue7p7cZrnv9tIWBCOQnZgZND9ysAiRQ0kCfbjUO/2GH5v?=
- =?us-ascii?Q?gr9r7X2FSKRyWkKWv00WSDyCTiNIx/iufEdSQiDR5XGdFmBUVC/rt2zaLwS1?=
- =?us-ascii?Q?OlWLkKIhhiy8EncAXpoG8/mfBvEI07Xcj9wY7TKrjbxSdlEhbZlsAPg1Kv9S?=
- =?us-ascii?Q?B3cf/P3cTjdqMVpMS9AbZpxs/2r+92T2CcuDll8UWPgGoH2wFIQ3+jh1s5nq?=
- =?us-ascii?Q?XegFLRSy3tJjOdOwuMd4P5fGdVjpFYFyksGd/i6RQI470S/tc+hOsIeIX3WS?=
- =?us-ascii?Q?UCQFLTvI0d/S6IXjF23VYoyOxFNrvOu2MKtHRR05LKSk4muYyLr19ofnUPaD?=
- =?us-ascii?Q?V/mXIrdFqb8eJj150NRDR+kFzsuvV6DGib8El0Yf1kUjzkguZERkUcGC35Tr?=
- =?us-ascii?Q?cK//yXreLEz6FklIxMWg3SB0bEIyRle42FVrpx5SGZbqe124rNYFn4cK3ovT?=
- =?us-ascii?Q?lhmAtAwmtN6aQ17RXzvk6gBEo1Ls0Yt8AR/LAzbHJwxCr37SiXz/x7O0D9QM?=
- =?us-ascii?Q?8y9wuDKgyJtrOF/LU0RM08ZUMXo3qGviI8xcwS0KnjCH1RVOrq5cltFG+m9c?=
- =?us-ascii?Q?6cf3qjaGTGRI+/Txk65bM1zW8orbB4QVlidCXiC8/aP69wjjE0f6hXWjvGfl?=
- =?us-ascii?Q?OGIvszDYAqwpQEup125C6a7MuKIU1+rekJZs9SwvvOJf8QvVoAGkEZFS8Hfl?=
- =?us-ascii?Q?BvSSaqVHWy7mxwHVgGTwkq0x1G5XDW4NI0QoOq3ocyg1IdOYYLzEdy6CLTrd?=
- =?us-ascii?Q?hCQQ0jbY8HTqQxwGaqNfqDN5JVJZZqZb0IVYT0JTtfC3Bqkw6XlFr1tFcxFz?=
- =?us-ascii?Q?PHKjBnqyG+gI1VMJVDCvANGonbJjBfqa190Pi6umIXqoN/SpT5X65pamq0nj?=
- =?us-ascii?Q?6O5AskU5Ml1aXNyBNfQpQFhseMvG14Ikd3jOmIVts0mXzIok1fk17mgZzMHN?=
- =?us-ascii?Q?nPNyKcv5DW8wLnXMC2dVNtacydrWwM/CvtUJUHLTcQBpwvPX?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WF6aLfzv
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b5aabaaf5cso1294289a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 18:49:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796698190; x=1797302990; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=WF6aLfzvBEpcwzAC9BbAy524GRiSdzTi56mA7gOF1+m8b2/vt5asfw+hHPMLM3eD6e
+         JA0NDWRDHy69kxwlNnjMj5y1364446ij5FOfNLgj89WgXgPYzLRUbVaZQSqnrqZJgC45
+         RwI7id6Sl0ngQ+cpICQbJ+R9iIcS/WKSddKyhCV2mNFsoobKCN5Zr6x0g6Z8mbPM/8lT
+         euFDIPS1+Ctrm/nnVykivUtAz+NRj1dzg3o2yylgzu7BVMZ1JZF0CmUwQDYX4RfHd2I0
+         zypXk8kEB7z4ghqY1fRmbW/Lh6+mPQbYczB8RJi/NFq737InKx1aTRpOjHIKqZpCw1P2
+         xr6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796698190; x=1797302990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GAhXLaD8J5D3nt5RV+QsHI2hZGIkeaty5ryTw9jJgkw=;
+        b=uAZF4ogWJF5kdNO4LjuMnx6XwGR5LsMIRlYnj9j0mwJGnoddFINlfHvH6uF6lX1LUE
+         y/FAFFwFW4R/DZ5uoI4lpPfo6xFoSJ53P1QzCZ1ml70KpJk8Lawga1BZTAThbr6D0bsL
+         AKOrSlzXng8NCP8LvRwCOqStveDHUO/L232G5oG1pA8s6ZU0KkESODydEKoT6K44fBW1
+         QqsznmVz5QUFiIdL5AMU5WMckBMYAwgK2JxRQ+r78jn9X5sCytNXXqaaZaEWVYXI5m5p
+         r0BrlrpOZSjJyyjUWB09gDuN6S+hui754KSOp2vIsbTYA+uIzR6RedJ9U0eY1bR1cap+
+         JdwQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZK7ThHrt6GVf6oHvRdKC1o0WCqNEiRJB8qkalUGXFteYt6nupLOWBJjCKoE6QrEMffPOJ6VtGVixGl5I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQTMv5vXuTGSpoTsDRtB93o87Ww4P/+vQ7ZsEst5AiirzC1oPh
+	8zBZ+dxiVpOawVCuViPIuwYWqBnN8YyovtzqmVmQugJbNO9YZeF/g9wbbp/KswHLGTk=
+X-Gm-Gg: AZFdTZdfIs8uF+vEaHvKXKIUUEj7ZD+L3DS9daAVcnjPeSso+nrJb77yE7tI7UGsQbD
+	rGhlwWXEmmf7xFLCfmn1gYZwnZRDf9KVr+xMB1unPI2uS6I5XTdEtiHgRgpwqQoheCSzWmJ58n0
+	qs2aCj7GuBtjDHi8ElDHV1e6QiCdMjO4Zqhs+4xX6GFBFCgGdjMOotCTD21ZRSe4nGOjcBfgAdO
+	B8g5qa0s+sECeG5lW5HZ1B7XlRNDQmQB4FOgRE25O2PjFFE9zsdcLGUfxYhr9XNA1Bvn24op461
+	GGnQJmmovG3+7KL641Bq0FcSBhqnQId6ZPaQh2+V3KpL/Ebuwby0ima76+SdhWVf/FKQGu6L5Gd
+	wYpX3+6vMG56GPsabU+8bsM5dIYxErTXj/DrQEcsLSxqjviMT5Hv46pB9svo2Xi69aY6/Ho1Bvz
+	5VFf7QRUc4NxqqiQBHbCl+70ybmtgQ/5MAM+jAO2PzzqQXIXk1Bc/zC/n5y4J73xXLz5GdCpy1X
+	tCoif7tsY2/4RqpYes5k/RFzw64sOWePW9FVRMb1Z14iE+x7umph4Tf4rklm4nxrJqYOZbPH0OV
+	1TgMdkKvR7ttsJiw9ih1U6sSpuzDzTmfnOSZE7DNWtA=
+X-Received: by 2002:a17:90b:1b0a:b0:3b3:c930:35d5 with SMTP id 98e67ed59e1d1-3b5e066f000mr10356825a91.61.1796698189546;
+        Mon, 07 Dec 2026 18:49:49 -0800 (PST)
+Received: from intel.company.local ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f5d9b82sm648721a91.1.2026.12.07.18.49.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 18:49:48 -0800 (PST)
+From: Wandun Chen <chenwandun1@gmail.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	robh@kernel.org,
+	baoquan.he@linux.dev,
+	rppt@kernel.org,
+	m.szyprowski@samsung.com
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	chenhuacai@kernel.org,
+	kernel@xen0n.name,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	saravanak@kernel.org,
+	akpm@linux-foundation.org,
+	pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	ruirui.yang@linux.dev,
+	robin.murphy@arm.com,
+	ruanjinjie@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev
+Subject: [PATCH v11 0/8] kdump: reduce vmcore size and capture time
+Date: Tue,  8 Dec 2026 10:49:24 +0800
+Message-ID: <20261208024932.2843062-1-chenwandun1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,46 +125,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b167dd84-c05b-4b10-9ffc-08df54d5d501
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 02:49:08.8204
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: We8QXA9auQ5WQWOC5PCfWq/+c3juNUgWdvT6xXje//cShRbnKZGVXHU91cNmZW5+RqsciLIdggWoOmTMS4WbFA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10080
+Content-Transfer-Encoding: 8bit
 
-> @@ -566,13 +561,12 @@ static int fec_ptp_enable(struct ptp_clock_info *pt=
-p,
->  			start_time.tv_nsec =3D rq->perout.start.nsec;
->  			perout_stime =3D timespec64_to_ns(&start_time);
->=20
-> -			mutex_lock(&fep->ptp_clk_mutex);
-> +			spin_lock_irqsave(&fep->tmreg_lock, flags);
->  			if (!fep->ptp_clk_on) {
-> +				spin_unlock_irqrestore(&fep->tmreg_lock,
-> flags);
+From: Wandun Chen <chenwandun@lixiang.com>
 
-We have a 'unlock' label in this function, you can use 'goto unlock' here
+On SoCs that carve out large firmware-owned reserved memory (GPU,
+camera ISP, ...), kdump currently dumps those carveouts as part of
+system RAM even though their contents are firmware state that is not
+useful for kernel crash analysis.
 
->  				dev_err(&fep->pdev->dev, "Error: PTP clock is
-> closed!\n");
-> -				mutex_unlock(&fep->ptp_clk_mutex);
->  				return -EOPNOTSUPP;
->  			}
-> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
->=20
->  			if (fep->pps_enable) {
->  				dev_err(&fep->pdev->dev, "PPS is running");
-> @@ -604,7 +598,6 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->=20
->  unlock:
->  			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> -			mutex_unlock(&fep->ptp_clk_mutex);
->=20
->  			if (ret)
->  				return ret;
+ACPI systems already filter reserved memory out of the vmcore through
+their existing path: firmware reports those carveouts as unusable in
+the EFI memory map, they get MEMBLOCK_NOMAP set in memblock.memory
+(is_usable_memory(), efi-init.c), and the ELF header builder has
+always skipped nomap regions; only DT-based systems currently fail
+to filter these regions, which is what this series addresses.
+
+This series introduces a MEMBLOCK_NODUMP flag (suggested by Rob) in
+memblock to filter reserved memory on DT-based architectures. A new
+flag is needed because MEMBLOCK_NOMAP can only express regions without
+a linear mapping, while MEMBLOCK_NODUMP can filter regions that are
+linearly mapped. Reserved regions are marked MEMBLOCK_NODUMP by default
+so kdump omits them; reusable CMA regions are different because their
+pages are handed back to the buddy allocator and may carry crash-relevant
+data.
+
+Since the reserved memory regions are filtered out, the vmcore is
+smaller in size and faster to produce.
+
+The series is based on linux-next and is organized as follows:
+
+Patches 1-3: Preparation and bugfixes: switch riscv crash_mem to
+             memblock, fold the duplicated per-arch memblock walks
+             into the weak defaults, and serialize crash header
+             preparation against memory hotplug.
+Patches 4-7: NODUMP infrastructure: switch crash_core to
+             for_each_mem_region(), introduce the MEMBLOCK_NODUMP
+             flag, add a dumpable flag to struct reserved_mem, and
+             mark /reserved-memory entries with MEMBLOCK_NODUMP.
+Patch 8:     Skip MEMBLOCK_NODUMP regions when building the vmcore
+             ELF header.
+
+v10 -> v11:
+1. Patch 7: reworked per Sashiko review feedback [1], the marking now
+   runs from an early_initcall instead of unflatten_device_tree(), so
+   the boot-time memblock walkers (KASAN, pKVM on arm64, iomem resource
+   registration) no longer observe the NODUMP splits, The Reviewed-by
+   and Acked-by from earlier versions are dropped accordingly.
+
+2. Patches 2, 3: minor fixes per review feedback (commit message
+   wording, header file ordering).
+
+3. Rebase on the latest linux-next and collect Reviewed-by tag.
+
+[1] https://sashiko.dev/#/message/sashiko-outbox-238578@kernel.org
+
+
+v9 --> v10:
+1. Rebased on the latest linux-next, which includes the
+   reserved-memory rework.
+2. Patch 7: fix two issues found by Sashiko [2], by skipping
+   the NODUMP marking entirely when early reservation fail
+   and clamping the marked range to page boundaries.
+   The changes only tighten the conditions for marking NODUMP
+   and the overall logic is unchanged, so the Acked-by and
+   Reviewed-by tags are kept -- Marek, Rob, please let me know
+   if you disagree and I will drop them.
+3. The remaining x86-specific race in patch 3 found by Sashiko [3]
+   (Xen balloon inserting a System RAM resource outside
+   device_hotplug_lock) is pre-existing, and fixing it depends on
+   resolving other pre-existing issues first, so it will be sent
+   separately.
+
+[2] https://sashiko.dev/#/message/sashiko-outbox-181183@kernel.org
+[3] https://sashiko.dev/#/message/sashiko-outbox-181179@kernel.org
+
+v8: https://lore.kernel.org/lkml/20261016061549.4181390-1-chenwandun1@gmail.com/
+v7: https://lore.kernel.org/lkml/20260922084256.1515554-1-chenwandun1@gmail.com/
+v6: https://lore.kernel.org/lkml/20260902073116.802752-1-chenwandun1@gmail.com/
+v5: https://lore.kernel.org/lkml/20260806093519.2907771-1-chenwandun1@gmail.com/
+v4: https://lore.kernel.org/lkml/20260630074715.4126796-1-chenwandun1@gmail.com/
+
+Wandun Chen (8):
+  riscv: build crash_mem ranges from memblock instead of resource tree
+  crash_core: fold duplicated memblock arch hooks into the weak default
+  crash_core: serialize crash header preparation against hotplug
+  crash_core: replace for_each_mem_range() with for_each_mem_region()
+  memblock: introduce MEMBLOCK_NODUMP flag
+  of: reserved_mem: add dumpable flag to opt-in vmcore
+  of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+  crash_core: skip MEMBLOCK_NODUMP regions when building vmcore ELF
+    header
+
+ arch/arm64/kernel/machine_kexec_file.c     | 29 ------------
+ arch/loongarch/kernel/machine_kexec_file.c | 27 -----------
+ arch/riscv/Kconfig                         |  2 +-
+ arch/riscv/kernel/crash.c                  |  2 +-
+ arch/riscv/kernel/machine_kexec_file.c     | 33 --------------
+ arch/x86/kernel/crash.c                    |  2 +-
+ drivers/of/of_reserved_mem.c               | 29 ++++++++++++
+ include/linux/crash_core.h                 |  2 +
+ include/linux/memblock.h                   |  9 ++++
+ include/linux/of_reserved_mem.h            |  1 +
+ kernel/crash_core.c                        | 53 +++++++++++++++++++++-
+ kernel/dma/contiguous.c                    |  1 +
+ mm/memblock.c                              | 16 +++++++
+ 13 files changed, 112 insertions(+), 94 deletions(-)
+
+-- 
+2.43.0
 
