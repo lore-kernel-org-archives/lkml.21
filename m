@@ -1,146 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796696644;
-	b=l9F6QfHTIavyUcRXh+Cbt0sq9YoaB59Abd8Y/RhVT5xl2sLNdi4vE6gNhB/4LxeAq9XW
-	 0Bl3E8/wEE2zDL3mcT51eHvtOGDrWbufpX1qa7vG+NKk07rR7ACGRmcyWj8R8DPGxzR85
-	 C5Erv4uU1G+MUA0G0horvCQZ2t1wCjzb+QCBRmdSLpXw+leca3qYpllnz4pq5Dmikyxbg
-	 aeiwsvoopEJtBXFYv5KXo+ws3TmoLtN2WvcnruDEpzJQJzC7aHtE9+t7U072RuSQOVHyS
-	 0YhN+e9r71sGwtrFh3IFbzD5aMmYHpvp1Dfb4cV/j1b75CJEQn0UdhD4hQRo2lgshbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696644;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
-	b=j95tleFXInjL8/jPoisCMJ3WNoJT0eE8V45FXfdDXPgXDY9ulzqc2QfA7lwkHZKZOohV
-	 /Ii7OnXidkpb+ZpMvVaUEzqzO5ZSAuP0tOyJSjmVbrGx3LMWoi2givB5Qh77lUIHtk42+
-	 khwWSS+lNEO9Tr/+jj25E0d9lzW3wYfA8RdXPh9QZEyFqb9THWISD2Rk62NvoUD4Av17E
-	 MRyFmPXMn0bRw/8ubyFJnhF7ysCUqUTQ5AX6PU238faLplbiyp7Ca5F3wBoaEswtu+EeF
-	 aZnNhucKJoBPUccb4ijNP+Xle/sPpeFQrzUMit/iJqkUdC8+RN9hiUZ+D/6XQlmEmMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TotXnjJX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.22
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011022.outbound.protection.outlook.com [52.101.57.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796696692;
+	b=Fwuo0ynNHfsZHzZA+mAnpu8s6GVaGu4gjLVw03his1kx6H2KTGRhtWQRqH++9QG0Y3Am
+	 1BPWl2F51NhjuyGEHEXCuGy1b94/ZiIVtM/3EUHPv9qWBeBgrhsz8xZtqh76W3t6hAPhC
+	 QrqFGncAtTavHCU6826f4Ki3g1fAcwDux2t21YLTMpbSrTNhdMUarZ3737o9pYPGp2WHu
+	 AaAuHoWZeYEwoh81SvQLu0VG+a+lz78fRkiFwFLL1xwLoi58vXsCUIiXfQXbZ3bN0iR/m
+	 tOaAmYJKVwlAJGQzhpM8iS6l145sueqR/nKeV+5OeGiUhMuOqmiFYyDc+Ea80gu7OMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696692;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mmSVXaVQXHA6LU9UyQcHfCyuuoIM+poPDR7aYlJXKzY=;
+	b=jiRHh4VwJ7b7xON7QH3R8Dc4UJYRdV/19zOY+tAeGRr+ojGBCYVlPyGJysGX4ckMM5w6
+	 XHeKYMaQUKKzUaOYjhu7YOZcr4BPWX1A/gSo17D1ocflHnlOWGpkd20R/IGFhiH0qkE6p
+	 q+DeUUS3kwG2L/g4jO3s3YB1xKsJpIJmtvA6drW+dqZ7I2ZVv/xzeM4QQ4RRWGyyIG8jQ
+	 uVUxd/OfRlvuEQ00+Hevha2AQszvl6ylUxS19cv/i5Td2jbQ6BXgLD7bY9UuYhnrDFkQY
+	 6WtfE+9oEOm8eNTJG4x4IYzUnFVTIe5Vj/pKd8Dpp16U9PzlbQrRIC/OpQyTlMkkloQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IL4vYxW7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD053606A32F;
-	Tue,  8 Dec 2026 02:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD053606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20904606A31D;
+	Tue,  8 Dec 2026 02:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TotXnjJX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ydfIzkd6td2+pFbo1qFeALIbN22bn3TipP+Lh3JOE3aHAh57D59SN3cFCGGdn/DE83xcu0T0W7GcFyupozPylUF5uXcaZXa3FtUJV94UOvGHyb8wxbleB1El7IWB7CIAkLMqNtOSWsuJbHWHl4GyTzbhVjjIEjgk6RdVStPaWHYMY9yhNXSLgf1ltoXwVfwC8kpk4BN9STj+rKH744azfmqzYDLOeHL+L4jpv1IhFfIPy+dsph/jtIvxVAzx1zlie3WGQBTxww3t4JK5Jv/rhuRfq+iwlkSPNZy55tDRR/ACESsl/+m9TwOfikBeN3TNlTu5V8QouruSYVl3IshkGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
- b=bSlJz3OsEBnl0tZHTYpHcM8ffLVy1Ank8wzIJu5+Ixnhug7LWXaDf4dl/8NKGC7cV2fxL1t7gHwZvOKBirDyqBOqKzjUIcHRDDJ5ntEKspJ3dbz0vw23LVbhPk9CEvR076tiVAnfFXk0m/YwhBcNRYggpKCOn7xCkjh1t/755ThyC6ZRJKpKPC8khDRSkhCi1zubGqTHWDEq515uIcfeJg6JBWZipsg4h8CT1ftzLvaT6hyM0taZB2Zd5tEwt6ANPss9+uDFPxnnORwNXswYFI9f5Y40SOvn4Y736fq/iqgXgCYBZ9tt9qLn4P5Xvq5m71NhboHW/+99ZV33ZRijaA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=e5NtdYVKkTg2u0PsHB3qTXYxa8LhLAfB/dg9JG5DpZw=;
- b=TotXnjJX6Qltjx9xMbQr8/Zq256xL6/Cqt4fI01/OlXZv1s83EyM4bzyOuKjGxfV/3GyQO1WIiKbhFG58LJI8syszG1NOfpzXnEZvNHYMW2vlUKVPbIQ4v2pSXOL1gSoUTD7uY7O8GZKYyJwSt8VQ5kdTb/fuhBonCyiFJacriarhBl4xf6qFjUo/E6tdmNYcZUzan7reQXmjoqWso/BxbxtZSNe5pG0sEdiym2HU4UViFB3bdbG6xQw0ltrZqovb9nh/9J+md3R/2DzZRbeM326q7+sxsbdLZUHg1izhwwt42rsFpdzIPBB5I2fa/yf4V2NcZJvpq4OjdrnVvHXTQ==
-Received: from CY8PR12MB7290.namprd12.prod.outlook.com (2603:10b6:930:55::13)
- by LV8PR12MB9419.namprd12.prod.outlook.com (2603:10b6:408:206::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 8 Dec
- 2026 02:23:59 +0000
-Received: from CY8PR12MB7290.namprd12.prod.outlook.com
- ([fe80::a8ce:7b9b:3e72:d1cc]) by CY8PR12MB7290.namprd12.prod.outlook.com
- ([fe80::a8ce:7b9b:3e72:d1cc%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 02:23:59 +0000
-From: "Qiuxu (Leo) Zhuo" <qzhuo@nvidia.com>
-To: Lee Jones <lee@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, "Rafael J.
- Wysocki" <rafael@kernel.org>, Hanjun Guo <guohanjun@huawei.com>, Shuai Xue
-	<xueshuai@linux.alibaba.com>, Ying Huang <huang.ying.caritas@gmail.com>,
-	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
- cper_dimm_err_location()
-Thread-Topic: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
- cper_dimm_err_location()
-Thread-Index: AQHdhn/aXVC36wx9c0q7B9A+gi5Ur7dSaQqg
-Date: Tue, 8 Dec 2026 02:23:59 +0000
-Message-ID:
- <CY8PR12MB7290B722FE0AB467F8F8B50BD1562@CY8PR12MB7290.namprd12.prod.outlook.com>
-References: <20261207191843.1919506-1-lee@kernel.org>
- <20261207191843.1919506-2-lee@kernel.org>
-In-Reply-To: <20261207191843.1919506-2-lee@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CY8PR12MB7290:EE_|LV8PR12MB9419:EE_
-x-ms-office365-filtering-correlation-id: 9c7a2f37-9663-4c6d-98b0-08df54d2512e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|38070700021|18002099003|921020|22082099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|10067099003|261022105027099003|261009223027099003|11063799006|6133799003|4143699003;
-x-microsoft-antispam-message-info:
- N4jzDxsMzV3yzrI4F+nQvaoAZLwxWAbTliggkN7FaplWtEA+D6fHs43+dCXoEKyz7f4Q7BHcEEjwsH5+yeiLE++MTnjUhHqqbQh5PKBJewCZUxMFPZcOV2I3Djxs71LXDH05EaMOKxQV8PKX6ifgxr9XILzQ8HNxb42d/8vsOVwAtvzeFJ9/pJ9A5KGchYlnvRdNu6unptvkHitq+9ZFTXnl7a+nm5+TGanYablUk9Z5nsz/zyUG9w+odU36TQ0+k5sTwlhkJ27VJdpzjlgoWN4JkoFbyu4X2mhM9NSLr/DR7gwQ6NoTf+VLKiKEa5B0p19xdGDg4vtrouhIUHxGTrHD01Jv58PiR1E+GZKKoGpBwXJI8DRKsV5ARv6Ho42s9A6teQ7iowY/qykCVrKRP+w/dMTCAO7N4VLfpXnea1onv1SpmO/k/+9cLCGk3znp5e9el6pS+w1+bxthGiZHeFoOqMgH0vT8H+b5Gn6zeMr9qYUJd0vG21TidJByN7Lg2jlcLQWthL5+RryPJoi0O6GHI7Sz896SoQJzXmmv8/4Cf6Id7xxnvvLSgg8QIRgSgEP103uIieClv1ZF0cUgF+Teg33lADrzAlJg+zP5SCTdnrxlSXu3N4xoP1KH0XCYhGp5s4fQnkHtsAnnowc+eljkJw+PINY4mfoMN+z04oJogoLEcckCnruUvDYCO4G90+A2r+imq1YVARPJnWM5bEXg4PFltF93Ifevhsc3CgCxli8NDijauUa3+gpxAylz
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7290.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(38070700021)(18002099003)(921020)(22082099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(10067099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?CPjdpNOTDfbaP3AqX3c1YPsNpqlaw35RTube3uwoTHp+rH8B5IJHjM1YiAUx?=
- =?us-ascii?Q?/NdRgKbdD0Ep4ZLPPkFjT/xn0J4ywLV/Po4Mn5xa9HJRzKJik1cjmJX4Y91b?=
- =?us-ascii?Q?d9CPaFIIMlHAydiRwoBEX+ZKJLhvt12wg8FZfsiL+FHavUA0kcDwcs1Xeuay?=
- =?us-ascii?Q?C3WUf8cTitioSfHaqC5cEGrsGzrWUOhSJn7aTYjpcpD1pqx4eAwWW+dT9voT?=
- =?us-ascii?Q?GIARb1/CzeMEXIw+rY2jRb9PK47ZX71AWrxxTvCrxBqy3ZjdIzhd6x/G46iW?=
- =?us-ascii?Q?s6Z3jeMzgc2dxuidOQqt+dxIsSpYCtljb/CPhTLgCCJ+UzTPZB3ehOSMNrdl?=
- =?us-ascii?Q?e2RefImJYsZ2cGIxAhLDjX7FSDp551WCkX+BOETIN2GjmxxlDzlntwIZyu4d?=
- =?us-ascii?Q?ARe3lSayNjzHGp9Fx56O8Zg9kNnoCYWFlGlQBdfvWQNf+0bnDHAXz9bGYCCJ?=
- =?us-ascii?Q?cIYOOtFpIK9XA+S7K8kWFQgUMmda1u83N5/+eC52jsgLmTOkHLnjLM6wTfVA?=
- =?us-ascii?Q?2cqEUIn/kFPSeXX7mPJFqDs+FhWToA4v9Ohs+OXbKKcEv9Qrfwo+iUcyC8Jw?=
- =?us-ascii?Q?jsB98KcSsrqVPlRxeXrZyI9QqqA8TjCnWnF1dXC5/LEB+KcCrDSrPYnTcG6v?=
- =?us-ascii?Q?XfLTM9wMpYPenMnzcj3T+QWujZoWmmj7qhVFKzituLfI8AVQ2eyN6zVWl07Y?=
- =?us-ascii?Q?Z4Sy1xOi/PJqGUFHYkde3rXNR4qqRGGch1Ec06tRfk6USFjNrVOh4ihDoggv?=
- =?us-ascii?Q?BG2oLpd5xIXME0wwptggpdXywirvZR5g9EVJSnNyuzvnyjGc89yB3C+goiU8?=
- =?us-ascii?Q?v2/wZsRUX8GunAlffsMkgFMUI9MO4P702TsZJz/Sb2fSBkgyZylLTuAcrxjO?=
- =?us-ascii?Q?vJtIcRzHpRvaywUYkXKjD2InjGH5hzzSVLloK6BiV8G0XDaoBn8vTLkGoMi2?=
- =?us-ascii?Q?2y7Roy2XA17ymJc/qr9tOqZvNY4b/17HDDkHluU4lFdWjliaNH+o9b1rCpNo?=
- =?us-ascii?Q?WS60X/r7AyhWlFZYiCVgbZBUjhendZBt0Z+S2H6lTlG7plXV1DCJ+kQQqyAj?=
- =?us-ascii?Q?FbrBel1PFd4+GW7qjuii4qbo/a75KElxcqAdKePaQYkG7fG68ZaL/hMqE4Dv?=
- =?us-ascii?Q?e8zG3+Fu0ea/ehKSoqTq4wDJHSH/+PKtbJqzXwUUKut7eCEaId8hStN4Zo0u?=
- =?us-ascii?Q?AWFL6Z3yXVnd1fi0New6XiiqVtyNMhoaN5VMihlfSkW0I/56INS5Fy4G33dd?=
- =?us-ascii?Q?e4IMyawtUnMDRqC3KPKcGFTSAfri0N/NCDPdPCmW5jLDVfptFoCPG081YO6J?=
- =?us-ascii?Q?ev190Q7/sMrJUbjyqlDlSJPild0dKeXyClhfIwBWRDzOivVkKEwrgrXlO0C9?=
- =?us-ascii?Q?7HItRZ0hxqabad0bKyUATjsCA/1IjNXMgH5ZJ3qrNuf3LyeKFZP9y6cXRUXd?=
- =?us-ascii?Q?lo0s+YXnaqA2hgPER14d+B9JEbdzsuzsNFlCq0W/ptMGFBGBpLfCFYTMu91S?=
- =?us-ascii?Q?mOuNDXyi/7kkIZ9fGjGcBf+MzRqxTVUfIWyN5WxcO0HhMAPyxczqIkscGYTb?=
- =?us-ascii?Q?Jkhrc/XTlHydZZLXatvtp7XpTa6Gt0I1jQJpSJUpvkY7tT2Kqy6pNEr6kvmC?=
- =?us-ascii?Q?f63PW0I1X2G8gOQK4+pEMz5mTp0EDq6aMae+Ck+D0ViW0swydmaD8Ez/fe9n?=
- =?us-ascii?Q?ewAH9mXQ/e/PGz1FpXSaNRQEcgT7LT6E3j80g+b0nG4VMDWw?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IL4vYxW7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1C81F00936;
+	Tue,  8 Dec 2026 02:24:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796696692;
+	bh=mmSVXaVQXHA6LU9UyQcHfCyuuoIM+poPDR7aYlJXKzY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IL4vYxW7ua4bsQGlkUzQ2cBRnLn2Onw56B1VzBVAybq9q+wUF1/roLgSpxHcBgPRG
+	 4nagv7ArI6//JZvVNatCuwuCgkaZ40V4dlnlbNfHiFqYQ4LB3xPIQMJD3YgKrq2jNZ
+	 wSFWIRLrFgA8ZM1UA5gJdNLCLr+UAhKtTUSx3YnieC7Rp17w/+VKYt/X0KLuo5eKmq
+	 snZLjYdUS81YoJ62Jj7WVOMclSC9Fs1bGGZzhJaasL4mhqNOsdDNVwIBW4YXyIevVP
+	 1j4sK4JF2/Y/OdxeGmjTtMDx2MFbCkFY6aI4adWR4iiHcj+7ILsrInB8gAOslMY5kZ
+	 TtNEO5diFhSHw==
+Date: Tue, 8 Dec 2026 02:24:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Aurelie Fontaine via B4 Relay
+ <devnull+aurelie.fontaine.tdk.com@kernel.org>
+Cc: aurelie.fontaine@tdk.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/6] Documentation: ABI: testing: add ICT-1531x sysfs
+ attribute for magnetic reset
+Message-ID: <20261208022448.2613abd9@jic23-hlaptop>
+In-Reply-To: <20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
+References: <20261207-iio-mag-ict1531x-v1-0-e64942d73e49@tdk.com>
+	<20261207-iio-mag-ict1531x-v1-5-e64942d73e49@tdk.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -150,55 +65,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7290.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9c7a2f37-9663-4c6d-98b0-08df54d2512e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 02:23:59.1154
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nLlSYqNj3OjdNa0mH4Enw20GYpxnjb1YeWT5VUT87bSWosBALj6Vpv5l+bzc4/5pyHkt7BCYqgyZ8IRkLQwWQw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9419
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> From: Lee Jones <lee@kernel.org>
-> Sent: Tuesday, December 8, 2026 3:17 AM
-> To: lee@kernel.org; Mauro Carvalho Chehab <mchehab@kernel.org>; Borislav
-> Petkov <bp@alien8.de>; Tony Luck <tony.luck@intel.com>; Rafael J. Wysocki
-> <rafael@kernel.org>; Hanjun Guo <guohanjun@huawei.com>; Shuai Xue
-> <xueshuai@linux.alibaba.com>; Ying Huang <huang.ying.caritas@gmail.com>;
-> linux-edac@vger.kernel.org; linux-acpi@vger.kernel.org; linux-
-> kernel@vger.kernel.org
-> Cc: stable@vger.kernel.org
-> Subject: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to
-> cper_dimm_err_location()
->=20
->=20
-> cper_dimm_err_location() assumes its destination buffer always has
-> CPER_REC_LEN (256) bytes available and uses snprintf(), whose return valu=
-e can
-> exceed the buffer size when truncated.  In ghes_edac_report_mem_error(),
-> cper_mem_err_location() first writes into the LOCATION_SIZE (256-byte) e-
-> >location buffer and advances p before calling cper_dimm_err_location(&cm=
-em,
-> p), overflowing e->location (and adjacent struct edac_raw_error_desc fiel=
-ds) and
-> allowing *(p - 1) =3D '\0'
-> to write out of bounds.
->=20
-> Pass the destination buffer length to cper_dimm_err_location(), switch it=
- from
-> snprintf() to scnprintf(), and pass the remaining space in
-> e->location from ghes_edac_report_mem_error().
->=20
-> Fixes: ed27b5df3877 ("EDAC/ghes: Unify CPER memory error location reporti=
-ng")
-> Closes: https://sashiko.dev/#/bug/linux-8ff31738-53ca-4e54-b907-536280c5e=
-367
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Mon, 07 Dec 2026 15:17:13 +0100
+Aurelie Fontaine via B4 Relay <devnull+aurelie.fontaine.tdk.com@kernel.org> wrote:
 
-The fix LGTM,
+> From: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> 
+> Add file documenting the TDK Invensense ICT-1531x non-standard api
+> named magnetic_reset to trigger a magnetic reset of the sensor.
+> 
+> Signed-off-by: Aurelie Fontaine <aurelie.fontaine@tdk.com>
+> ---
+>  Documentation/ABI/testing/sysfs-bus-iio-ict1531x | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-iio-ict1531x b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
+> new file mode 100644
+> index 000000000000..d70d15d5e365
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-bus-iio-ict1531x
+> @@ -0,0 +1,11 @@
+> +What:		/sys/bus/iio/devices/iio:deviceX/magnetic_reset
+> +KernelVersion:	6.18
+> +Contact:	linux-iio@vger.kernel.org
+> +Description:
+> +		Magnetometer power mode. Setting this attribute will set the
+> +		requested power mode to trigger a magnetic reset of the TMR
+> +		sensor with a pulsed current.
+> +		This mode should be used to get the output data which is
+> +		within the datasheet's characteristics at power on and
+> +		if FSR is exceeded. This mode should not be set over
+> +		+/-1.2 mT in-situ environmental magnetic field.
 
-Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
+This is a strange interface to expose to users. From a quick look at the
+datasheet it must be used to recover from any situation where the field
+norm exceeded 2.4 mT and then dropped back to normal operation. Can we
+detect such a situation and do this in driver without asking the user
+to 'know it happened'?  Similarly can we even approximately guard against the
+mode being set when we are outside the expected range?  
+
+What actually happens if that rule is broken and this is used when the field
+is too high?  This feels like the sort of foot gun we don't expose
+in sysfs.  I'm even doubtful about exposing this in debugfs.
+
+> \ No newline at end of file
+Fix this.
+> 
+
