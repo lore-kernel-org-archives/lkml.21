@@ -1,83 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724081;
-	b=wo7XpdOeiYyALxRk8D1ivSY/RfvmrKe+uZRsGMeJbordwAskYcawhakfm6JBlqdWvkoh
-	 RyesB9QjqwvBOuax2vUBeZh7g/Quhq4phRuUYjfRQkm2eVxc0bTNRfTs/KEZmyEz5+4v+
-	 qmhzvLluxb723PfBaoUBal0HrMype/cgMu+uO5CGLa387EXM364mhf/itceBAe9qgRx21
-	 6MoPt4AcO82horyeB0pHA+Vikmjx9NVEqfBvn16jBnlWQvVOPAYq59N64qUI2BxdJmTOG
-	 xkYl4GhbUfPpqD/E3BmBWOb8yr2Tku1vBLZFFYrKoFkpNC2DxK0st4Ql75vI+JhUjrQ==
+	t=1796724129;
+	b=id5aXP0UcuCAoFjrhmWzNHtiGqxZrbWd0X5dU4C+MdsEIAYKHI0co8ISyd1f+0kZluXR
+	 TJjxaiK9lJH2cvsRlfaOuGqO+WEVYol5A6+4V3O39xS4Kt1NM1NFYbc3NlAQSHxgUnSr6
+	 de7kOgM/Y1RxWXItuUeyDzjzxn+HvJEaVJjh3tQ8WolRtAWbzVUZshC8Rww3gF+pNMoPp
+	 mKN/rLqK/x85QN8wj9PHBc2W8ZRjh6iZ3j+5GGZwSNBUVgMhugmS6gHW1v/zHLTzUoPjy
+	 RZw9CI7oLY5biQJJcowFOegZ5ttHA83Yr0EhAHcFvFCil0qXXoh0xlBAyrw0voX40BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724081;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
-	b=vkubNo5W/O655YIhd/GobyXAmsNWAx970XNjIGftp4pNFQ13BIPOKpTIUarEPsSQZe6Y
-	 R3BQvD+Jfqw+MgR1pXa8Ce1RAvwi6Gw+zzd4D7BHDtvuUgFIKgkyNCHUqo/BNCg0BRaJJ
-	 6vZW4r+AzJ4n+NF59cpk34533G44JKtTvlujkIYLNeDb0ajbJafZA7q0QyIdhMq6HAIMb
-	 N4+3qpBc5D20CZgLAoZW/7mJ+4i2pTNX65LNaqcKMLiBQTNykq66IG0Z+3fGVXXG+5rVq
-	 J2YXAygABKMfzVCulV9MeI9LXBErBLs19K6PNkSpgOE0hExrF8JdxMTwLMxaRmyAO+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724129;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
+	b=mlWe+zEUbkMnmG6QO/q8KAoAG2unkWuJT54tHurkW9lbevx4We6Rfwbrrq9EFuXAzXhC
+	 6vXhQJS7KiFlyBeIKPeay1/TCHWTGnYUkKbnNwHZYzv5lIQuOz4uMN2Jd7NPnlj4oGfeB
+	 l00lB5paQdYBt8IImJj06oD4aRrtD0+tUCBXVsh/mz+gUMT1jfwLsRg4IIodTLrvOpwnv
+	 CEjbMIfGmgHEBmp8WaJ/k9fP62b/PLir7ICajpy6BhjpJNycFWitPL8I6pVHYNifGuURO
+	 Fn7V2vQw4Lb/nV1DoohLQJaOsNJxwarhBrbaPlEh8U8XNKj719IA/AEjcNYSszuj6Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=EHU6GXyH;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3F3606A32D;
-	Tue,  8 Dec 2026 10:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3F3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD0A606A31D;
+	Tue,  8 Dec 2026 10:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=EHU6GXyH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1796724185;
-	bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=EHU6GXyHAHs44c36121QR8I7JQ3aMV+RkGnxeFkUkidKE/bZcsErA9tANZVP4Kyaz
-	 XR3gwyy4vvRVRX97sf8qFCHlELzLKZ4laq1lcEnA8CfsL5T1eUWY7qtFUgvVpYjNIe
-	 SBcD3TODQcnvY5HZiRuLPl0w9KD+h7OWod+X9GlAtBODnzPtHkk4ELO5cv3dRSyIwE
-	 mJO/yYaGkPBt9R+GSD0P7pM7MBx1ZYWWmpIPEcB5PgpMoeD/8IrWgoIFPpYS7/ZY1/
-	 JwjOprSuYoodddgByy9Hqt2AecBDQwLOuvNwQNH5C2blnbTqWxzykiIiCyPPRBL6/K
-	 Yb8oye0jZjtkg==
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: boris.brezillon@collabora.com,
-	steven.price@arm.com,
-	liviu.dudau@arm.com,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	joro@8bytes.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	gary.yang@cixtech.com,
-	fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com,
-	aliceryhl@google.com,
-	p.zabel@pengutronix.de,
-	daniel@fooishbar.org
-Cc: akash.goel@arm.com,
-	karunika.choo@arm.com,
-	lukas.zapolskas@arm.com,
-	chris.diamand@arm.com,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CB91F00936;
+	Tue,  8 Dec 2026 10:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796724128;
+	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VgdBOxrnFHeHaZwZbfLgMbKP/lLS1o7FidM5qCgHPHiw0Q89EkSPO1KSv8Svs++eI
+	 58+lds1hTy3b3pbz8DKisiOhW+ilF9DAcLPfmonh71GklpvBDaOkVlxkSCc7qh8p6c
+	 sZIS9HwBKNiJAad2C+mPLCcqk7jz65R6UmEjUsIERtAE0qKd6FS3MKWQPtgK4IAa2g
+	 dciG25y1PV/l9yf39DtWn60vIxOWMp1OAUj2u9Ko3Vt9JhfAAC4P+dcJWR1k/iM9XL
+	 4u090cCAZVTixpXrqSNnaFbcIRnbkvNX6v/RWthWYR/zhGOm7ko7ZyGxBHDeLvNUKU
+	 Qjzal9JIXybYQ==
+Date: Tue, 8 Dec 2026 10:01:52 +0000
+From: Lee Jones <lee@kernel.org>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Saeed Nowshadi <saeed.nowshadi@amd.com>,
+	Tanmay Shah <tanmay.shah@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Caleb James DeLisle <cjd@cjdns.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Sander Vanheule <sander@svanheule.net>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zqiang <qiang.zhang@windriver.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com,
-	cunyuan.liu@cixtech.com
-Subject: [PATCH v4 6/6] arm64: dts: cix: Add GPU support for Sky1 Orion O6
-Date: Tue,  8 Dec 2026 17:58:58 +0800
-Message-ID: <20261208095858.1370000-4-cunyuan.liu@cixtech.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
-References: <20261208094420.1363742-1-cunyuan.liu@cixtech.com>
+	Palmer Dabbelt <palmer@rivosinc.com>,
+	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <20261208100152.GS12361@kernel.org>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,61 +119,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
 
-Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
-external reset and GPU power domain.
+I'm not against the patch necessarily, but all of your subject lines are
+whack!  Please use Git and align with the subsystems that you're
+submitting to:
 
-Keep the node disabled in the SoC file and enable it on Orion O6.
+`git log --oneline -- <subsystem>`
 
-Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
----
- arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
- arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
- 2 files changed, 20 insertions(+)
+On Tue, 08 Dec 2026, Srivatsa S. Bhat (Microsoft) wrote:
 
-diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-index e39c87774c12..853c9c6f202c 100644
---- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-+++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-@@ -52,6 +52,10 @@ &fch_gpio3 {
- 	status = "okay";
- };
- 
-+&gpu {
-+	status = "okay";
-+};
-+
- &iomuxc {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_hog>;
-diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
-index 0a820f45feb9..d5d347964ad7 100644
---- a/arch/arm64/boot/dts/cix/sky1.dtsi
-+++ b/arch/arm64/boot/dts/cix/sky1.dtsi
-@@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
- 			};
- 		};
- 
-+		gpu: gpu@15010000 {
-+			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
-+			reg = <0x0 0x15010000 0x0 0x480000>;
-+			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-+			interrupt-names = "job", "mmu", "gpu";
-+			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-+				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-+			clock-names = "core", "stacks";
-+			resets = <&s5_syscon SKY1_GPU_RESET_N>;
-+			power-domains = <&smc_devpd SKY1_PD_GPU>;
-+
-+			status = "disabled";
-+		};
-+
- 		s5_syscon: syscon@16000000 {
- 			compatible = "cix,sky1-s5-system-control", "syscon";
- 			reg = <0x0 0x16000000 0x0 0x1000>;
+> The CPU LED trigger registers its CPU hotplug callbacks at
+> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
+> This is misleading because the 'starting' suffix denotes the earlier,
+> interrupts-disabled STARTING section, and not the ONLINE section.
+> 
+> Rename it to "leds/trigger:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
+> index 679323c2ccda..5e3cb6c98843 100644
+> --- a/drivers/leds/trigger/ledtrig-cpu.c
+> +++ b/drivers/leds/trigger/ledtrig-cpu.c
+> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
+>  	.ops = &ledtrig_cpu_syscore_ops,
+>  };
+>  
+> -static int ledtrig_online_cpu(unsigned int cpu)
+> +static int ledtrig_cpu_online(unsigned int cpu)
+>  {
+>  	ledtrig_cpu(CPU_LED_START);
+>  	return 0;
+>  }
+>  
+> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
+> +static int ledtrig_cpu_offline(unsigned int cpu)
+>  {
+>  	ledtrig_cpu(CPU_LED_STOP);
+>  	return 0;
+> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
+>  
+>  	register_syscore(&ledtrig_cpu_syscore);
+>  
+> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
+> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
+> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
+> +				ledtrig_cpu_online, ledtrig_cpu_offline);
+>  	if (ret < 0)
+>  		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
+>  		       ret);
+> 
+> -- 
+> 2.43.0
+> 
+
 -- 
-2.53.0
-
+Lee Jones
