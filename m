@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743519;
-	b=rOv3JCM00lzepqCboH8gakh7jTU/9VOxqvvn9eLTMb8UTYImnRB/g7F26ToEr7eek3sU
-	 28gHuPX8WpSDz9M6qvHFbzT91UrSasADhgbsdAc6J/IdLrxdcIw5sW8O6aCLHgGh85+hY
-	 E/4BLqN9hg7DtMV/9nTjvPx1H3lqQO2oFnUsNupVXuVdfnuyUSMl+1NYSWeIrdnofzBVx
-	 ZMgS3gmmC/97DhbCtfBCX2MJEEIhsv0ruM1gXVJalse5ikOLRHtb9myKEut0GStbEs/NX
-	 A4pBb/gAy+hqQoGnNbU7CEqZlAQssiOeESSczfbasbI/cdf5cx4ho4PaNpDRCTZbf8Q==
+	t=1796743534;
+	b=AvXBNL1JzL6duk1PAI4Jr+wuH2mmxOu0+4q6XrVAkzf+r/pF3de3MXgO/wMBYmyIE5jF
+	 J65p/GKLVO5qOkn4vjOQzM38r2wL3LZBQLFpu+4YKoMcdlQtOAIbEYoq8oV/LsJfzHiGe
+	 IbWl6072638PsgCvClUDa8cGoSbNkg5xElfr1GoP2dBiu6d5V5bYL8pTxUkuR4B+Go38T
+	 mvifPSqDdtkCcRWVLcXvswKCgfh1s292YyEm/Fn8spdkjMUIuk/Ceq2XpZIX5GpTPG1h/
+	 8LSzEHHoCQDg7E7P2lePDH/4FExNXoKfXoY9+Q5obil7AZntHTP7MyN0FG/a2W6pCyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743519;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
-	b=wVQ6eCGDpKCb+KPwsRMJ237CeLaBiVKifU6hdA84xnx4zBl5LqwkC5ICVoQER39b9bTA
-	 F5C7YlOdWbNV+dfsKf5sFyd58DBvqKVpv47K5P4KUEFfJkf66gWDiWVwxY7i+O16OyHlf
-	 xJvyZ1psQbE4pO5gPcwk64PjgRbAsOG+cKYMxSieuslkhcN4f9imq9vJ27jBFua8KVVnd
-	 U49isemmLjBHQH6MERTVpMLvQEjaNCuWAElRRuht12YsM7hVM9l98f8SVmXM0nM0B7VUS
-	 Pz4/yiCjlOZCD4dlbfimU8/Spo/Qbi0TYOzTQpftm/lh0RhRTXcsakwu8W/H4pPf9FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5kAk+zOC5dBC4k2HSIysUFsPQm3cAifbnLbAcCJldu0=;
+	b=vMr52JyPtr8mndvei4BAVww5YaGCB+kN9dfU6V7ys6KFy8zH1u1uj+xrGyBs6QaHDk6Y
+	 Gzy1+Fb8t+CNAhSBA7W2qYEq17B5qPLfUP7hIWSTDbI4Y9L4rklTliZaaB5TsweFBnfN5
+	 tlCiBnOX8DG9jJkd39gvH7A0gTT7Ct06rbvGb5NQDNb35na81PYmfoBgVQtspo0iBS25I
+	 dqZWOQg6qAcAyOpnmOnkcjjvyGnWlm2VuvhrkpfvOEY74NO/9rp2CzXfLB0tJBT7jLRGV
+	 mPRDHYCTUgKwhPBTSFTxJG5YJFv5OtH7tLap07KXIXdpt6Vpkr/CPTx6/iIp1DmRObQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="FIM3/gBL";
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D592F606A33A;
-	Tue,  8 Dec 2026 15:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACAA606A31D;
+	Tue,  8 Dec 2026 15:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACAA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq49V+wX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4413C1F0092B;
-	Tue,  8 Dec 2026 15:25:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743519;
-	bh=qurPK4UPbOlBcn94gKK699Lqr/JSl0piigSqK99AyVo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gq49V+wXHUOUGu/ASowpDVD1qz9smyShShkeoTyZxsS+TZqKXrPunKRolhkQo8HvW
-	 95CGpxYIVkdhPaIewDXcjlhL4P0aK9rk0sJmE7s+CqVBLZTuHl1GH9unTbixVXXbpv
-	 argp6k4mmBM6WFy4XIiCWLju3wnDPdKT85Eh+lx7I/3ncHkCJCWwNMZD/32CvWk2Ie
-	 3ndd4h7x14LTbI+DVt3ZDgrbgaghTVcAY4VvQwXFBcuH+mBPkB9j/dnr2Lp7SOQqaQ
-	 nJWaVsiEpQLdNkAT2mjZh17sOlALUL2rTks2GbaSelbGLVnQ5Q5d93TTR1vNcV3Tut
-	 qkKpRlIfxqj2g==
-Message-ID: <396d1016-0367-402d-bfc3-c8e6a6dbbf88@kernel.org>
-Date: Tue, 8 Dec 2026 16:25:15 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FIM3/gBL
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jkN871yfFzlfvpx;
+	Tue,  8 Dec 2026 15:25:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796743524; x=1799335525; bh=5kAk+zOC5dBC4k2HSIysUFsP
+	Qm3cAifbnLbAcCJldu0=; b=FIM3/gBLE3lieGQ9+uT/uPtXXNG0lQaTJwKzLQ3/
+	cGHfHZkj7LwGoaCR4AmjsNtzr49Eg1P3nKX5FwOOgOhcW/en+ZkKDKfLSrL5sR1K
+	KXE9c03bYFL0Qwgpv6eDFeZ1Ag6g7j/ueC0Vfx7x4MLK2WaQRYEg0/PKxJXuHxPe
+	gjhCTUaNKY4norcf+xIqOUu3okQFu2Hitg72OmwE4OjqDYxTsksM2rHvaqfdcNeJ
+	8mh735nbX/7AWYN7/3FjAshxw4Rt76eJe9Tipok+NC9vxcJJmB78AhR8A/NvIQZ3
+	CnEnBh/Ax6AQLZbihuTZMD54UPELjC3Ptj4CRKjO+DKHfg==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id lOmNSAeCQ0-c; Tue,  8 Dec 2026 15:25:24 +0000 (UTC)
+Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jkN832WKdzlfvpq;
+	Tue,  8 Dec 2026 15:25:23 +0000 (UTC)
+Message-ID: <c58e270f-7a47-41db-8a2d-c327298727a1@acm.org>
+Date: Tue, 8 Dec 2026 07:25:19 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,67 +71,56 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Anthony Pighin <anthony.pighin@nokia.com>,
- Madalin Bucur <madalin.bucur@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>,
- Camelia Alexandra Groza <camelia.groza@nxp.com>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- lkml <linux-kernel@vger.kernel.org>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
- <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
- <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
- <axfUutZFkegEAACs@lxl00025.wbi.nxp.com>
- <abb8117d-a482-41f5-83a4-a2b54f1fd771@kernel.org>
- <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <axgbZ89BgK-8HrC5@lxl00025.wbi.nxp.com>
+Subject: Re: sound/soc/codecs/cs35l56.c:1018:10: sparse: sparse: Initializer
+ entry defined twice
+To: Geert Uytterhoeven <geert@linux-m68k.org>,
+ kernel test robot <lkp@intel.com>
+Cc: Richard Fitzgerald <rf@opensource.cirrus.com>,
+ oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Mark Brown <broonie@kernel.org>, Takashi Iwai <tiwai@suse.de>,
+ Chris Li <sparse@chrisli.org>, linux-sparse@vger.kernel.org
+References: <20261203094248.DcCJc6HG-lkp@intel.com>
+ <CAMuHMdVKPxRiNJLDj31wUxDTgsTRxkXwp0nsB+cagpQ+S6G_YA@mail.gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <CAMuHMdVKPxRiNJLDj31wUxDTgsTRxkXwp0nsB+cagpQ+S6G_YA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
+On 12/8/26 1:57 AM, Geert Uytterhoeven wrote:
+> On Thu, 3 Dec 2026 at 09:47, kernel test robot <lkp@intel.com> wrote:
+>> sparse warnings: (new ones prefixed by >>)
+>>>> sound/soc/codecs/cs35l56.c:1018:10: sparse: sparse: Initializer entry defined twice
+>>     sound/soc/codecs/cs35l56.c:1021:10: sparse:   also defined here
+>>
+>> vim +1018 sound/soc/codecs/cs35l56.c
+>>
+>>    1013
+>>    1014  static const struct cs35l56_cal_debugfs_fops cs35l56_cal_debugfs_fops = {
+>>    1015          .calibrate = {
+>>    1016                  .write = cs35l56_debugfs_calibrate_write,
+>>    1017          },
+>>> 1018          .cal_temperature = {
+>>    1019                  .write = cs35l56_debugfs_cal_temperature_write,
+>>    1020          },
+>>    1021          .cal_data = {
+>>    1022                  .read = cs35l56_debugfs_cal_data_read,
+>>    1023                  .write = cs35l56_debugfs_cal_data_write,
+>>    1024          },
+>>    1025  };
+>>    1026
+> 
+> Recently I've seen several report of this kind. All of them look bogus
+> to me.
+> 
+> I tried to reproduce this one, but couldn't.
+> My sparse is v0.6.5-rc1 (Ubuntu 24.04LTS), while the reproducer script
+> says v0.6.5-rc1-94-g0d159c10.
+> 
+> Is this a sparse bug? Something else?
+A regression in Sparse that got introduced while adding support for the
+C23 features that are used by the Linux kernel. I'm working on a fix.
 
+Thanks,
 
-Le 08/12/2026 à 16:12, Vladimir Oltean a écrit :
-> On Tue, Dec 08, 2026 at 03:59:08PM +0100, Christophe Leroy (CS GROUP) wrote:
->> By the way, looking at all the discussion around this patch I understand
->> that it shall not be applied as is to soc/fsl tree, right ?
-> 
-> Yeah, the patch is wrong and should not be applied.
-> 
->> Summary I get from b4 adds a Signed-off-by yourself which I think is
->> unrelated,
-> 
-> Yeah, this is because I pasted my own patch inline and b4 picked it up.
-> I've been told not to do that before and attach them instead, but here I
-> did it anyway because I was sure you wouldn't need to run 'b4' on it :)
-> 
->> and I also noted you rejected the Tested-by: from Anthony, which
->> is also weird.
-> 
-> Yeah. In context, Anthony's Tested-by could have been understood as
-> "I have a bug, and your patch fixes it", which is not proven to be true
-> and will take a long time to tell.
-> 
-> Given the time frame given by Anthony to reproduce the original problem,
-> what I can do is resubmit the bug fix anyway, without any claims that it
-> fixes his original problem (just the problem that's written on the tin)
-> and time will tell whether the two problems are one and the same.
-> Anthony can resend his Tested-by tag on the change for what it is. OK?
-> 
-> Then there's the other issue I was working on due to which Madalin CCed
-> me - QMan PFDR corruption - which is in the same state: I found a bug
-> which fits the symptoms, but testing hasn't fully confirmed that with it
-> applied, QMan PFDR corruption stops. I'll also bundle that up and wait
-> for time to tell, OK?
-
-Sure OK for both, for second one let me know if you think it is mature 
-enough for v7.5 or if you want it in linux-next for v7.6
-
-Christophe
+Bart.
