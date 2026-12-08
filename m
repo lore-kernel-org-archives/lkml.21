@@ -1,91 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720910;
-	b=O4VuoqGrK2OUt1bcQvJ77yBuxAA9vCuUCCaBq8Q+oD2n3tDdaPd9Y/4EF7KRuaXPZCew
-	 Bn3skIZCJCPkjGMuYn84Z9ngajkbiwZd3IL8WSnfKGM5sX3FA3s326Pi4Idt0V42LZj87
-	 3toQwb/rM+DEHUsswRZANfP3BtaXeGfsaaNjufuRB5hPvev+IsfcKnAxCJGVh/z46lC7c
-	 PU9ete2lVP+bAzZ5FTiqs1Us/SuKv43C+0/nYsub/AMqQpmY6XAwEUDcGRU4LeNsitWRA
-	 ds34s8O/lJ23d1YGvPUmxc1eiZ2UTjqgyjiTa0u/KpDteVHqBg+9N3LI2Cp+sPuMGuw==
+	t=1796720912;
+	b=bHgEKBHAak57T9UD8wWdaxEPylKD9bC8h8GHPMx/0eHqMJgupb4ZXgt5Q7kJg2obScIv
+	 EAhXUdI3qz0qC3p2PF5cPyLE/PIYnYkvkQ3WzGHdr+SPzCmu/KaRwWKakX1WUmsb5MLbG
+	 +3rYvpe61HbLE/Tj9YxLdj9yi1EqQ9B8TfyDHEXdFPu0dBL7XDhui4wa3dyWUn0f3UXTd
+	 iz+zMcIr+ZdNRkbPrAc//w7MHX4KI6d4cV5wiAFDVn6gMP6GUu4GTp1qNA6JdVHJL20jq
+	 Eu8eO+F4TmvNgp6AE0i33IfvFWwX7KeLXz2KCASx8myhwcNLw4iIF0haAxub9o98p5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720910;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KI1ISb0NOsujNvTnCndlFW6OjqnM3fWKGvEP600g3XY=;
-	b=JJ+RBTaTUgaTZ0qI9MtNNeN9QSl3s8UC8L5EPH8IzqGtQG4lrXwcu2U8MRoIDjzg0oKM
-	 QZ1z6BBaTn+2odQ3DIs0iMszfFSxCAJsPPfEVDQVRwJGuXvCa9thOn0jA527OLPCYNN1C
-	 LTs6Sa5BKKWjXi6HP9EKVUQA3J/cmloQ8HuBtPy+GorHARFN6FA7lSubR9HZzKz4AV+AA
-	 t17P0fhXDlb3betl7vclviKE6p0LQ3kVNH3uCZPwb4GlAjzwaMegYGYO26wnb2tHCZ2cX
-	 7qmwjF20JrddVZb22Lw0SWt8TvG65bFnLmO4lfm0sJ44imamPwwnPmk9Qfay4eqs2uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720912;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=nZrcyvzZ5DpFH6f59nVxUC/POzLRqxpM0Emaythlb7U=;
+	b=XEJMVPG8YEoyCPqnvPSl2AiMVx8wPFrg037GVDsrm4NUnT+SPFKhem+w7uDvu5fxsxoQ
+	 12tYtv2oUe/RrU6Wd8nr7U5x4oJQJNzpZ1f3ExliF5G2huWTcBKmUjE+7L3MQQTpnb1OO
+	 nWVOIrjyWbmryGOGBYT5mjC58lYjvYJkVEXNe5wbvn3AY4XNSIlvsD3iHI01PWkm9rZ5B
+	 XnMur9Lqa0fwO2DIEGBEuszkCQdANrQE4Qr11K5rWyulwPX/+Tx80kln22VPWCyxtWxb/
+	 APkNdJFySLFy1TJgCgbEPD77jNzSIVDjSBv3SiDcYlo6DtpSt3OVvzO2PNWQTl1sHfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="GPu0/Op/";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oa1nli8N;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DuytK2dk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D70C606A31D;
-	Tue,  8 Dec 2026 09:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D70C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC85F606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC85F606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GPu0/Op/
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B80LVfp3603695;
-	Tue, 8 Dec 2026 09:08:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=KI1ISb0NOsujNvTnCndlFW6OjqnM3f
-	WKGvEP600g3XY=; b=GPu0/Op/ltVcwI/TPBjJZ58DWTpRSi4PSIIJ+QX0xV95Ah
-	x+zXwlGaICwHWQNjsHH4Ffv5cYCSDml1gCx9jPEywoozUsLl+x9xwPqEHOKm70iR
-	LFQMAeMBCue6DvYMRT2REyL2Wi/9UlwW7yNUYMJDp8o3TIdrrMlIZZbRWLE1mUd5
-	rrKmH4uQaj5hjXhay8AmCnzJx1GDtFBTlUZO2U0yioGZXKRhtAunOu8viPCZOQMq
-	mgNH8ugU7WZhwhl2fYZ1BJxaVGOVeKKKpz7uOYEmSQs5UEiSvBF93ulSoRedRDkh
-	pv1BA8BmYIWPowPk5uwNtlRF8vB5zhkUdxHL5Zzg==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78u9ph9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:08:14 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88cnNg3029576;
-	Tue, 8 Dec 2026 09:08:13 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxsgcj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:08:13 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B898Bbm37683690
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:08:11 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A49D320043;
-	Tue,  8 Dec 2026 09:08:11 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BB2D220040;
-	Tue,  8 Dec 2026 09:08:08 +0000 (GMT)
-Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.218])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 09:08:08 +0000 (GMT)
-Date: Tue, 8 Dec 2026 14:38:05 +0530
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: Zhang Yi <yi.zhang@huaweicloud.com>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
-        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 06/13] ext4: add tracking for unwritten
- to-be-converted ranges in dio write path
-Message-ID: <axfI9SSrxrWGPjUn@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-6-4106968e4d15@linux.ibm.com>
- <6bf4e431-c240-4842-ad63-2fcf4689cf8c@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oa1nli8N;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DuytK2dk
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88R9FS2100598
+	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 09:08:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=nZrcyvzZ5DpFH6f59nVxUC/P
+	OzLRqxpM0Emaythlb7U=; b=Oa1nli8NmpmZs8056MZ4LSg404CVgSUfeKCUQREG
+	1q1F+pi0yZDWhQ3jjLe9j9W/2PFMqayOKXeYV7n8DS3u1+GJ/UX53h8fw7kxphVM
+	Khl4G9FI7KDl3aCRJLS4l44L0UR9HBoHpTWEiBHZtgM321OwWLWxYw0Vyz7mZUu8
+	KVY1YON9IJZW4QxEGAZnRITb45z0dvIoZzgQ7NdOf/2G1jnMDJyAfCkt8YQ+0Btr
+	v9f8wYGEMXma0yhLOC5P3XCX9XMGbAgjdIXUGTQN+1ZwrxBOJUpUOmN+gvRGpTB7
+	8TzrkAoBgbycaucEUkF334+56CewXnYAw7wkOz7m9sEPmA==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeed4g56x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:08:30 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495a1f5e47so622446185a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 01:08:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796720910; x=1797325710; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nZrcyvzZ5DpFH6f59nVxUC/POzLRqxpM0Emaythlb7U=;
+        b=DuytK2dkKF899zT0khJUzdQyeWsxdHwm+x/2umTb4pJKxiAPuVj3yX34JtLrMC7d/U
+         dgeGYvYbl4g2mW2OkyWGSoOyb3RlpklnOt15svNxpWsdX1YlcvVWtQnhncfaAIz4upQJ
+         +dh8GPh9hqfxSNQZKZHVG0rTsmSx8FeNdSUYvOXfpb7zJe9ynutsv6ChY95n2Tlhc1DQ
+         jLXyT1Q4/5getkNCGZSMdYWNLHg6CScSmFR0GgPpWRdajTuH6Ty0hjk/26ctJOBEJnUD
+         T4XtSwnktg4ri/hwrFhDfFCymE3IJkM2ZgfnxRajUHQJulKcdZ5OyngS+d+NR6hDKRAn
+         x05g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720910; x=1797325710;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nZrcyvzZ5DpFH6f59nVxUC/POzLRqxpM0Emaythlb7U=;
+        b=O3vOpzIx2stvZCuOTH3MYjegCfQK3bQGxc8+MOdtipIkKC+2spwuoCXCorYwP0BtnB
+         ravo9DTJwoIO2TmENt9TrbU/HbrBX6jGlfhml3lkPmXKQ7SHWHFkYsvTZpsQ3bUuSyC2
+         2OT0FHjyXaz1SDFgYKyD8VPCjQc/1jPohGt4dfTddinupqEKg8jBzMoWHya3olDm1IcC
+         YuQxiYJ2LHGeDQgjLblTw1nHuDoB6xhoXacvd/4afpK+iohJyg+6xD88L1i4EzzXRwx/
+         Nkw4GkPogZADo8KQFxrDLR5NN9DWdQpwAegxNOj+XVNXiBiv9Y8JNWxFg2MZqL7wR3M8
+         D14g==
+X-Forwarded-Encrypted: i=1; AL+hErHvRSa255TmuPfyUs2rzFdIEOik0qOg8iE+pbVg/Xx8AO77H6Dj9hh77bujLf/pHv0ZJ2M6rTiHaCkSuHc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ywiyptWIFa941byOne2QcNwDYDA8q1QLqjeId8DcrTBaYlqpy
+	hBALzB6q888kwT/JAeDHqSqif6M4pnoqgnzSgGoQ2AmZl8H51kYUHSx6p1ipkq6kYbUTOOlKTmC
+	d/21VfwF8p1pudRvMefBBsxoTvD/qOQXtAM7n+kQ333lKeD/mueED/QIrVfrxBIpTn7Q=
+X-Gm-Gg: AZFdTZcfcaNZch2hFBXqeC9B7/vTVeIa+kG+mS5aQqN9ediMnkfAB7gWeINLT5hKZ1V
+	dZkd4CCMC7S8wLY5d7WlVOgrC1vUzwqzbIn7e6kdSZDs/ZcBhNhkRSk2RNNE0F8V2oK9QQGr33G
+	6N5NpSteOXS3p5dMKV5hQPc2FxgSyQ4LKyvZicqtzrqHtZLC0/gzbuNDxXo39ipyo7lADwcjYs8
+	tlIdQar2H8wk3kTLRjcWFZnSoeS6uxVnR2iQgDuWXnCSg9ojEY/SOxOi+lOCGmwaMad7cW61fhA
+	AKn7HushmMp1UpMQBRP58HOfsDlY3HxFsM8jYndFxpgPNFaubukGeDQBQJppZKElAILuyhNCnAE
+	8+4uHZ+yzoeoHT1c7D39/X17rRIjuwr42zVfPxvnFZ+OcyXmpK/AsL9qUfqVOvA==
+X-Received: by 2002:a05:620a:4384:b0:94a:7665:6ea3 with SMTP id af79cd13be357-94a82dec604mr1758442185a.48.1796720909614;
+        Tue, 08 Dec 2026 01:08:29 -0800 (PST)
+X-Received: by 2002:a05:620a:4384:b0:94a:7665:6ea3 with SMTP id af79cd13be357-94a82dec604mr1758438985a.48.1796720908984;
+        Tue, 08 Dec 2026 01:08:28 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c4d1bcsm57077795e9.11.2026.12.08.01.08.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:08:28 -0800 (PST)
+Date: Tue, 8 Dec 2026 11:08:27 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Maulik Shah <maulik.shah@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: rpmh-rsc: Write the sleep and wake sets again
+ after hibernation
+Message-ID: <ga2ebvhnw3jo5wmkjz5voz4faxtw3unfxe3nkoaf3pi3v4wkyf@52524xm5t3hs>
+References: <20261120-soc-qcom-rpmh-rsc-restore-hibernation-v1-1-3ffd45c9c55a@oss.qualcomm.com>
+ <72c567ad-d321-42ca-8b7a-f6be442daefa@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,175 +125,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6bf4e431-c240-4842-ad63-2fcf4689cf8c@huaweicloud.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXyfXsk7a/MOmP
- gQPabGaigbpAMSzFWsxB/9FnwoNcUO/xK1jytDb7zR6ljxCh4Mmx4wKt29F8IqEhrobWqn8yXqO
- L0IG56m2wODCwXfz+x4pnIWIR4xIrnkzf2nzB+MBJPaUOIpHCk7A430OUd6WaD2dTVfZoj7myhU
- IVbNZPQexGnZI0kuqt5ipQkhEbtP/kVzzs4SF06pOsG+ctaE8IxQxdaEPjJnHd1XGahbTUGjQNW
- fuH2irpFddjKKfn+XuJxXS0NONLXLclgql9En2ylHwWuy/3E3lhwt1OZdYyJodHrFrhd8dPnc8Z
- aBynFV8/OcjH2vx+2gmqQAQNOZD086iSmBwBoO6sX0VFUp3VI+q0sibrnFqFTI9i7GiaAiGwRCh
- aXeOTG8WvwpvZ2fHvzx5gJcOMAQYpKVjPDEwNimD1y/9lPyr04DAIqHTLAosqJU2PcfbDuPkRH9
- cQ/UmwCyJQnPkECEpAg==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b17c8fe cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=8abCpUE7jIta4VInSJ8A:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: svmaTDLTv2gweVSNDUi1SnK0W386mdub
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXwNrq5OH0GMDT
- dqWi0DNJFsZQOg05VrWkBlhQABqJ9O51eoLdjDT/HvScsqlSAgUS9aFyOrpiVHF6eYehOqUn4UG
- FKvssVwLmNt9ojenUUezc5fiDcsC5/A=
-X-Proofpoint-ORIG-GUID: o9u7gar611dAnxGsgUf4nHzQ_n4z82by
+In-Reply-To: <72c567ad-d321-42ca-8b7a-f6be442daefa@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0ee5TkiHIkkD
+ 5+fUQpoC5h7905omoHIGOEHL6LtK5zCOzXcZgm4HAkeLYBlh/rIqAkx46B98nCXQPpTwXuOU7n4
+ 6ciHJaM/pUFIPBNrh91ZzkOgrmx48bM=
+X-Proofpoint-ORIG-GUID: IK4a2C-GTfe1DJpBhI_v_9q7V1WwVt2g
+X-Authority-Analysis: v=2.4 cv=e7yT2qp/ c=1 sm=1 tr=0 ts=6b17c90e cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=qaD7yu-DMg9Lnh0QsysA:9 a=CjuIK1q_8ugA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-GUID: IK4a2C-GTfe1DJpBhI_v_9q7V1WwVt2g
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXzYiNOa2B1F/V
+ Aa1VgARm7p21Lijv9szZl45bzucjjH0Qo1gGsCCld4Lh1GLwg2nmWkzb24C5eGSlJPr/sXmOB2A
+ ivTdRGKidTwvC8HrhubKwsJmK4zYnK/jxt6Os10FOe7Zcke2Ae38hJ09cKhF1uHOwwK3tIArflr
+ hT2pCaAA1jqw/HerENDMW18SjoBMsXIs4Ir1gmjX/3QmzgCwo9JwzCCqR0brEDmQfC7Dt8W8y2Z
+ 7GZzPo+72TlPRzN2By4PJ8Ujs+1pz18mHiNljbOZ+7MjSg/PpFZB9x+kkE0AYfNDSoO52bMcfB0
+ 7MD/uYY7kGfmlE72jcNZRzIPNWCZMuot54VX3+7lLDtCKFc5ohQT0qtkyHyOR4R9wO3zuIT3uNF
+ gzo1yOy8UbOwizsrXzzpI36RSt9eQvveNWFW1WWiv+9VzWKXZdFWUf4TAuyq30pS89uQZfe+V3I
+ TodqPv56fhDGBc9k89A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ priorityscore=1501 adultscore=0 malwarescore=0 phishscore=0 impostorscore=0
+ suspectscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-On Thu, Dec 03, 2026 at 11:37:17AM +0800, Zhang Yi wrote:
-> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> > Make sure dio write paths pass the EXT4_GET_BLOCKS_CONVERT_PENDING flag to
-> > track unwritten ranges that are about to be converted. This enables
-> > tracking such ranges in extent status. This avoid data corruption by
-> > allowing endio extent zeroout code to avoid zeroing over such ranges.
+On 26-11-26 15:39:07, Konrad Dybcio wrote:
+> On 11/20/26 4:08 PM, Abel Vesa wrote:
+> > The sleep and wake TCSes are written by rpmh_flush() right before the
+> > last CPU of the RSC power domain goes down, but only when the cached
+> > votes changed since the last flush. A hibernation image is restored by
+> > another kernel, which used the TCSes for its own votes. The cache of the
+> > restored kernel still says the TCSes hold its votes, so it never writes
+> > them again and every power collapse after the restore applies the sleep
+> > and wake votes of the kernel that loaded the image, until one of the
+> > cached votes happens to change.
 > > 
-> > Error note:
+> > Mark the cache dirty when restoring from hibernation, so that the next
+> > power collapse writes the sleep and wake sets of the restored kernel.
 > > 
-> > Ideally, on an IO error we should clear the CONVERT_PENDING bits since they
-> > will not be converted, however, this is not straigh forward in dio. This is
-> > because nothing stops parallel overlapping dios to mark the same range as
-> > CONVERT_PENDING. If one of those fails, clearing CONVERT_PENDING would be
-> > wrong because the other dio is still depending on it.
-> > 
-> > For simplicitly, we just don't clear it at all on dio errors because:
-> > 
-> > 1. Clearing unconditionally exposes the range for zeroout corruption that
-> > CONVERT_PENDING was designed to solve. Not clearning it is much more
-> > forgiving because it just disables zeroout fallback on such ranges.
-> > 
-> > 2. One sideeffect is that we would end up leaving these stale unreclaimable
-> > CONVERT_PENDING es entries but this would be rare and hopefully future IOs
-> > would consume the stale CONVERT_PENDING ranges if this happens.
-> > 
-> > 3. Solving it would require much more intrusive changes to refcount track
-> > each CONVERT_PENDING extent status.
-> 
-> 
-> Agreed, this is indeed tricky. Maybe we need to find a steady state to
-> clean up these stale pending extents.
-> 
-> 
-> > 
-> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> > Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 > > ---
-> >  fs/ext4/ext4.h  |  2 ++
-> >  fs/ext4/inode.c | 39 +++++++++++++++++++++++++++++++++++++--
-> >  2 files changed, 39 insertions(+), 2 deletions(-)
+> >  drivers/soc/qcom/rpmh-rsc.c | 23 +++++++++++++++++++++++
+> >  1 file changed, 23 insertions(+)
 > > 
-> > diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> > index 8cce99d68978..72de06efb4b2 100644
-> > --- a/fs/ext4/ext4.h
-> > +++ b/fs/ext4/ext4.h
-> > @@ -4221,6 +4221,8 @@ extern int ext4_map_blocks(handle_t *handle, struct inode *inode,
-> >  			   struct ext4_map_blocks *map, int flags);
-> >  extern int ext4_map_query_blocks(handle_t *handle, struct inode *inode,
-> >  				  struct ext4_map_blocks *map, int flags);
-> > +extern void ext4_clear_convert_pending(struct inode *inode, ext4_lblk_t lblk,
-> > +				       ext4_lblk_t len);
-> >  extern int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
-> >  				  struct ext4_map_blocks *map, int flags);
-> >  extern int ext4_ext_calc_credits_for_single_extent(struct inode *inode,
-> > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> > index 3e4c0e1396ab..4aafd0aaea69 100644
-> > --- a/fs/ext4/inode.c
-> > +++ b/fs/ext4/inode.c
-> > @@ -783,6 +783,37 @@ static bool ext4_map_mark_convert_pending(struct inode *inode,
-> >  	return ok;
-> >  }
+> > diff --git a/drivers/soc/qcom/rpmh-rsc.c b/drivers/soc/qcom/rpmh-rsc.c
+> > index 02b74c510c3f..3f89857d9d22 100644
+> > --- a/drivers/soc/qcom/rpmh-rsc.c
+> > +++ b/drivers/soc/qcom/rpmh-rsc.c
+> > @@ -1169,12 +1169,35 @@ static const struct of_device_id rpmh_drv_match[] = {
+> >  };
+> >  MODULE_DEVICE_TABLE(of, rpmh_drv_match);
 > >  
 > > +/*
-> > + * Drop the convert pending extents in the given range from the extent status
-> > + * tree. Convert pending is set when we map an unwritten extent which is
-> > + * expected to be converted to written for endio soon. If the IO fails, nobody
-> > + * will do that, so just drop the cache.
-> > + */
-> > +void ext4_clear_convert_pending(struct inode *inode, ext4_lblk_t lblk,
-> > +				ext4_lblk_t len)
-> > +{
-> > +	ext4_lblk_t end = lblk + len - 1;
-> > +	struct extent_status es;
-> > +
-> > +	if (!len)
-> > +		return;
-> > +
-> > +	while (lblk <= end) {
-> > +		ext4_lblk_t start, stop;
-> > +
-> > +		ext4_es_find_extent_range(inode, ext4_es_is_convert_pending,
-> > +					  lblk, end, &es);
-> > +		if (!es.es_len || es.es_lblk > end)
-> > +			break;
-> > +		start = max(lblk, es.es_lblk);
-> > +		stop = min(end, es.es_lblk + es.es_len - 1);
-> > +		ext4_es_remove_extent(inode, start, stop - start + 1);
-> > +		if (stop == end)
-> > +			break;
-> > +		lblk = stop + 1;
-> > +	}
-> > +}
-> > +
+> > + * A hibernation image is restored by another kernel, which filled the sleep
+> > + * and wake TCSes with its own votes. Our cache still says they hold ours, so
+> > + * rpmh_flush() would never write them again and the next power collapse would
+> > + * use what the other kernel left behind. Write them again before that.
 > 
-> This helper is only used in the error paths in patches 7 and 8, and I'd
-> prefer to just remove the extents. Although the extents within this
-> writeback range may be concurrently marked as U or W due to concurrent
-> fallocate, in theory they should not be in delalloc state, so removing
-> them directly should not cause problems. Therefore, I think we may not
-> need to be this precise. After all, this is just cleanup on an error
-> path, so being a bit coarse should be acceptable, which would make the
-> code simpler. What do you think?
-
-Yes that works too and i agree that its simpler. Since we already have
-the writeback bit set on the folio range we are about to clear up, we should
-ideally not have any delalloc extents.
-
-I'll make the chnage in next revision.
-
-Regards,
-ojaswin
-
+> Should we fully drop that cache as we go towards hibernation?
+> (perhaps at a point when we're sure it isn't going to fail..)
 > 
-> Thanks,
-> Yi.
-> 
-> >  /*
-> >   * The ext4_map_blocks() function tries to look up the requested blocks,
-> >   * and returns if the blocks are already mapped.
-> > @@ -4012,7 +4043,8 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
-> >  	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
-> >  		m_flags = EXT4_GET_BLOCKS_CREATE;
-> >  	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
-> > -		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT;
-> > +		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
-> > +			  EXT4_GET_BLOCKS_CONVERT_PENDING;
-> >  
-> >  	if (flags & IOMAP_ATOMIC)
-> >  		ret = ext4_map_blocks_atomic_write(handle, inode, map, m_flags,
-> > @@ -4082,7 +4114,10 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
-> >  		 * especially in multi-threaded overwrite requests.
-> >  		 */
-> >  		if (offset + length <= i_size_read(inode)) {
-> > -			ret = ext4_map_blocks(NULL, inode, &map, 0);
-> > +			ret = ext4_map_blocks(NULL, inode, &map,
-> > +					      (flags & IOMAP_DAX) ?
-> > +					      0 :
-> > +					      EXT4_GET_BLOCKS_CONVERT_PENDING);
-> >  			/*
-> >  			 * For DAX we convert extents to initialized ones before
-> >  			 * copying the data, otherwise we do it after I/O so
-> > 
-> 
+> IIUC we're going to have some votes that have been cast by drivers
+> that need them and then some leftover ones
+
+The cache is part of the image, so it holds exactly the votes of the
+drivers in the restored kernel, which is what we want for the TCSes.
+Only the TCS contents are stale.
+
+What does remain are active votes the loader kernel cast for resources
+the restored kernel never votes on. Nothing on our side knows about
+those, so neither this nor dropping the cache would clear them.
+
+I'll mention it in the commit message.
