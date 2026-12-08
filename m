@@ -1,55 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724502;
-	b=rxfz151lT8NJ1slBSGpWYBZdXxczmvIv/XCMRc1XclQfyPf5TppOETfLCcocKO39ipzN
-	 fPAUH+qyioyjWVyRwI4q0B0ujld42Loz3zBO2gaU4btNBvIMFnG87RDTkNkLNxmtb+jf4
-	 dxQ9/b8BB6EhA4XXbG1MNPKwpj5Z1OATxx7WZETh6tAP92VZ1s1zha8pB95boupldbozt
-	 kjBCtdXjr9p8mOwpts/miyJA4SGtKz/XXVUJl/BIY0eEy1buHCs7T/YnKU03AvX19lqty
-	 YnXH7OZBn1KnmEhTlcBYAY+9aKz17u0AMhcDBISjvLOBHJcztlQSQOaP8/Yh3d7x/2A==
+	t=1796724509;
+	b=5ImDlh4i2H4UwcexX+SVZE9x/F4H7al+HD6OpAtvQh+YUlZH8nyLWSDbp5zv9mkDd70z
+	 rfLWdzw/QpY7OPLUVHgNyGsGu3ujxT25ZTXg3DjNPSiquHe3IUuUFuh4hrstnSxfqxIeH
+	 o7PSx5azo0LquYgBkbHusE9OZM4TgGKs0+7y5KgI+h5/FQABF5yU8Qdf0x0e+1axK0uPJ
+	 JWP7CoyEOtaFqPCpFNKWXn142w4GvnYXWD8Nyb/cj6xlcbGSDyUuSbOS1A8RpP0890PzW
+	 7f1/ID1iLpzSQHMBvfDh3KvVUB3v6/Y9L80B0qxVC7Be1Z1UNZufAfKLQHoVzZRLH1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724502;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=AZgBAZDxUDn0mdSfPlYarWR5yUtvs6x03pMRMqNZYW8=;
-	b=YGSp/UrTBqNoMMORjeJ/2Ng9LEGQ3Y8Z3StLGvJLRFnjIe7kx8bD2G9p35O+AGZZAdQg
-	 50OGlM2jvUMtZ69EtXJAbzjL0vuAHHLOUz7mywmjk9pDSlYGqVSm84MwPJ4Rd2GocoS9K
-	 v2K/rydvGS62acQsMMKmlQnz2hCspZgw5HmSDZyL7De3c0SM/3DhzxyeVe7wSY2kqzRDX
-	 QqOaHjxnNQlC1X125NloA8H/qkwKz689gih+4OKOGFBWvyWWhnaHOgkPPQSYUti5a2Yvb
-	 dGr3lnRpc81bNWqO4/G2CXKwFJZInztmfDZ7M6XHrswZi4WG+2KUxHcG4aJd2t23DEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724509;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+	b=j19t8WkJy5ItVxfsgepVHKnAd7byMYjl+XDQFe40nUoaTZiNtmnvasXfq0gVAUNvGFPQ
+	 izzB9V1c9OPXGh0J2zDaSuQGTXoQIQvHr62RvjZTgvR06W3sG3KSjaALHxKcn41kwD9Nh
+	 06BoXPl5TVytryUuMh50qUH4I48p+f00lcS5QUnuOH3TiCMSFeV9nLfK6QQAjSVeMoCvV
+	 kI4DeA6h9X6eou1V43oQtfy1nQjtKhH//oSY17FkjTwI/uxb8ic1W6On0MuCHwqSml/WG
+	 PqRybzLua48SnD/xRdTioaXMl8YBVEUFJnj8g7TrYpA39qZ+m1OAbrs5pr/a4k7XLHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="PPlVaw/m";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OeDLodfq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cHs4CMo/";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D360A606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D360A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCAD606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCAD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PPlVaw/m
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 4F1491A19BC;
-	Tue,  8 Dec 2026 10:08:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 23BE260259;
-	Tue,  8 Dec 2026 10:08:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 09F1F11EA0BDD;
-	Tue, 08 Dec 2026 11:08:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796724499; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=AZgBAZDxUDn0mdSfPlYarWR5yUtvs6x03pMRMqNZYW8=;
-	b=PPlVaw/mlXozEinb5USRfVIO1b1fdCUniyvD7+6gRpyaeAD8zimswzxolzktDq2d9lOH6i
-	a407cKKOr+sbWfMhYEjZJOGaggn9lsvafeYJhiUlYEjj5nCPtjWD9QjJAF/S1l/zwcFRCY
-	h7REC9YQIp/+HOEhZxL3T2uIGmS/r0G5QqPKe06dXevdeohVr9I/4bHUsEwC/IoYC5W9+C
-	ne9ix/lcGgsBM/XnzVjxtrDNLkEE5lXf1gsBZlpP/fTA77ngOalnyTD3g4YQ5LnVplA7WJ
-	ipltkKpaJkYMaMIx5DTQ5GceR+YfzFvUiqxE6WdYVpZb1ylUHzLxwis7nE8+Kg==
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OeDLodfq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cHs4CMo/
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B87OCUk1432244
+	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 10:08:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=r3JubxeowtTmrUpmmRh5EMKB
+	8NutrLQPzocyYhIx0m8=; b=OeDLodfq9Na1DDZhlDurM0fIVISHZJZJgxgknm1B
+	BhJItAJWmqCLjmJP26AWX0T71ptB0DgbT23GxiHz2khNuXp58bF5fdn5By5yPsXv
+	jmXIJErAxZqd/DqwH5/gVqhGsArSEKnauc2TrX8Sk7b6aLeWBR9ITOSQqzz1rfd1
+	I24okgQ2kB6HYO4qf5ie7GJi51bb0Z4kD4Me38oU1Xh1UgV7aAzNc8LiksyxPIqI
+	cgpsLpZ4XvpRHertuY5bvrHjiNA+FsuPQH/kcWbsUo7VJeF1eID8aDU++LT+cl2X
+	f+yus8XcicNiD77MMFVt/aL6O3NOVg7/R4Vno35KQq3m7Q==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedfp8kvh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:08:28 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f20addba1so683657685a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 02:08:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796724507; x=1797329307; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+        b=cHs4CMo/5qqsR2G2trqxO9ChYhyMFDJfnI0yG2SCXBQBc1r/51pkd1gchtM5YfuhTo
+         ieDxfa4p2S83dU9mW9pVfFnYMPPmFs+IZsdLkS6ejskh7WT9FeoXPlLxFlm7KmYCrEWe
+         BCOP3GGX1bq6+KpGWE5sJaqTXwbHmtUZvA7V4YbuIKgESXeNWcp2WO1EOZYEJj9EE470
+         sONZCo1pwQRpX/6xbMpVxxsZstLWHyXLQkGAEQVAQD6I79EJeKE/O73g2nbfev8kF3Z2
+         ucfcheYIljiWZJNylpQaPUiORJC15kcmRRDt036BPWEbOUXHr4gn5ialWutLBWh8x/Ck
+         JhjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796724507; x=1797329307;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r3JubxeowtTmrUpmmRh5EMKB8NutrLQPzocyYhIx0m8=;
+        b=2x6US/x1Jcr9/IxLvaDEw5ncOcPpVqoj6lWYCm5nLlS0jF1s5CV1GT4Y+M8Zou0tpV
+         EcNUQI6vX3GHhk9aR6Ia43v5eRHlZQzGVjd/cBBExxst9vuLaF8/Vds8r68XfRE1gbi7
+         /CitzXKrswefN0gNSylQct5QaoLPvzQJ5wcrlun7mANJeBmzxqfbq3b3wQbJNlY+io/+
+         cA6K8vbP08SljXHSZvgrDaq5mVTkoZbOlfzG7xkyPZ2QboemG2fpAtHR40smrUHp4lJl
+         n3QN+wMueWqWFJnBOZYJxCUm3hgvS3WchuZ6m7iquDcyj8w7E7Kudn7ubOAHlm/XVpI0
+         5CMg==
+X-Forwarded-Encrypted: i=1; AL+hErGDVEl/vBgnwZBwEuksXamS+aNV82iqtFQr0EIhH1Iq2rwTTjOOtI8OEnzjpf8e64320oE9jKgxt2C38o0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RYOqdxlNci36A27Sr3/PE0OLZ89bgJCQZzcn3y/GYedqpWbl4
+	J+lKcVOoKtQRZD0cMds008A3UcHIrf8RFctM5Yf8lkUjvAmSoKnXk/ZkA2ZkB+Qtb8Kdvw/9139
+	Gd7glm264VpNcoaniLQSLb8uZdNCXMEcso7ucCQZfYfzux79eS+atqFtmTYaYdpfMqEI=
+X-Gm-Gg: AZFdTZcjWvR2xtfgQ15vmWDMfO1Bps6olcHH3XQob5TyHFDEsPpDowowee6HKOVJYKs
+	VdkHUyWfYA2jVXCduXvXQrBdnK1WdDfFiWMSxHa81+8+ljqPjnaKb4+w3nb1sdyx0PkKhN7uyec
+	wrgRacKY132RtHaBA7NvTFmiqIpoIMp1ac6oJOoEkSayQ7Cq3ifIQfz9sv5EGIuHvKrxnvwChVa
+	alqc8xINvjfvuu4AK+Fo/pMfwIYyMWLsfJUpF/UBX1Kyv4anDUdntv9fJNUHy7IZk2caQ9MmThZ
+	OJFukGzNbJbJrOtWSBxWtPfe1g0xMfIWR2BPSv1rsQN9eiNcK1IBHL1wbaMw+9fqG39d4X2e14N
+	ZMa0xpwYnau8tXhUDPg2a/aVE7h3dr2o//KVjKAmo2L52jvDJYhGBTcAPGZuX
+X-Received: by 2002:a05:620a:29cb:b0:949:6ece:8aff with SMTP id af79cd13be357-94a82cd2ec7mr1994861385a.55.1796724507411;
+        Tue, 08 Dec 2026 02:08:27 -0800 (PST)
+X-Received: by 2002:a05:620a:29cb:b0:949:6ece:8aff with SMTP id af79cd13be357-94a82cd2ec7mr1994858685a.55.1796724506799;
+        Tue, 08 Dec 2026 02:08:26 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a155csm37057415e9.0.2026.12.08.02.08.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:08:26 -0800 (PST)
+Date: Tue, 8 Dec 2026 12:08:24 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        =?utf-8?B?TsOtY29sYXMgRi4gUi4gQS4=?= Prado <nfraprado@collabora.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] spmi: mtk-pmif: Fix SID bank calculation in RCS
+ interrupt handler
+Message-ID: <o3ta237lvm5vcvid655qjmgbwod3w5yqyd53xrb4qhtjv4beei@hnk6hmd6z7px>
+References: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,100 +123,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 11:08:16 +0100
-Message-Id: <DNF9OEO3JZFT.2XAXAWLHF2SR1@bootlin.com>
-Cc: "Conor Dooley" <conor.dooley@microchip.com>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-To: "Harry Bit" <idleassetsd@gmail.com>, "Andrew Lunn"
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: Re: [PATCH net] net: macb: subtract TX ring DMA base when computing
- TBQP index
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207155916.60538-1-idleassetsd@gmail.com>
-In-Reply-To: <20261207155916.60538-1-idleassetsd@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-up-spmi-mtk-pmif-rcs-bank-v1-1-0ff46b780a18@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfXw5sht8PEE6VA
+ OfS0j7j2H7IjxKMwtIBifIMqmPN+CMW0NoLRdQLswh4ZarVUErZmaGMniMYpzENRTxeRGK1Ak+3
+ 8+9TSXVvht6NCp5zwRTnoaLIW00RNSY=
+X-Proofpoint-GUID: IcVmx7te_ObSdUp7NqtGAwqEMg79x6Tc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMiBTYWx0ZWRfX5dXerVUKGSYg
+ myxi8Jx7ikYvrPxmEsVFimh5dvqjgbtBu5qq9mhvSubSU5CEaR3X8xhmbp82B0iWhVss2d3/Ozl
+ DuhwoSRy9gMJFho+LkSVC62Ln73joP3weE2eGVz0B2uuZBijETxjnX/nNTDFBe90OzaE4BaEK9d
+ LWUieSwY96htCi+/9kLs7Fd7KxhChO0ztG4rsp3VGIN8NZ3PDjKEMhT0DVNI+DIa+6Yhn9bbbYf
+ 01DVd8rsZfjtI0P7s6ff68IcxxaFlHYoXpbawSgcFQ2Gyu4/lAMqAly0XFiqRZ1R6z2HGhzVXaE
+ FSiHsx7GYqn2uU6Kqr3NaEI0tegjC9DePES2SgI662dSqMcfir6BibwHi7QydLtYEJ6Fcs08c6p
+ tPVlLrStda+N7An+qKT83P+DnO6MYNsNw0JtooCcPn9vCwjSvUzN7NtrZCOJVM8MQiDwefbcRpM
+ oGnOoHisF13wyLzwEvA==
+X-Proofpoint-ORIG-GUID: IcVmx7te_ObSdUp7NqtGAwqEMg79x6Tc
+X-Authority-Analysis: v=2.4 cv=CLG/zhrD c=1 sm=1 tr=0 ts=6b17d71c cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=N0kxO0_B7cy9Ro93dEsA:9 a=CjuIK1q_8ugA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 bulkscore=0 adultscore=0 suspectscore=0
+ impostorscore=0 spamscore=0 malwarescore=0 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080032
 
-Hello Harry,
+On 26-12-08 01:16:18, Haipeng Lin wrote:
+> Each SPMI_SLV_x_y_EINT register holds four 8-bit slave status fields.
+> The clearing mask and mtk_spmi_rcs_irq_eoi() use an 8-bit stride but
+> mtk_spmi_handle_chained_irq() divides the first set bit's position by 7
+> instead of 8.
+> 
+> Divide by 8 so the calculated SID matches the status field and each
+> iteration clears the selected bit.
+> 
+> Fixes: ab1b3469fc28 ("spmi: mtk-pmif: Implement Request Capable Slave (RCS) interrupt")
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 
-On Mon Dec 7, 2026 at 4:59 PM CET, Harry Bit wrote:
-> In macb_tx_restart(), the hardware TBQP register holds the lower 32 bits
-> of the current TX descriptor's DMA address, not a byte offset from the
-> start of the ring. Dividing the raw TBQP register value directly by the
-> descriptor size shifts the derived slot index whenever
-> (lower_32_bits(txq->ring_dma) / desc_size) % tx_ring_size is non-zero --
-> for instance with 24-byte descriptors (64-bit DMA + PTP), where 512 * 24
-> =3D 12288 is not a power of two (at a low-32-bit ring base of 0x4000,
-> hardware slot 0 yields (0x4000 / 24) & 511 =3D 170), or on multi-queue
-> rings with per-queue descriptor-prefetch padding.
->
-> This constant offset breaks the head comparison in both directions: when
-> the shifted index happens to match head_idx while hardware is still
-> lagging, macb_tx_restart() can skip setting NCR.TSTART and leave queued
-> TX descriptors idle; conversely, when hardware has already caught up
-> with unreaped completions, the shifted index can cause a redundant
-> TSTART and spurious TXUBR interrupt.
->
-> Subtract lower_32_bits(txq->ring_dma) from the TBQP register value
-> before dividing by the descriptor size so tbqp reflects the actual
-> ring-relative descriptor index.
+Looks simple enough to me, so:
 
-Is this commit message LLM generated? It is super hard to read and gives
-too much info.
-
-The only way I could check your patch was sensible was by reading the
-code, then using example values to figure out that the computed offset
-was indeed incorrect.
-
-Please work on that! It doesn't get better the longer it gets, quite the
-contrary. Thanks.
-
-> Found by code inspection while bringing up Phytium PE2204 GEM (64-bit
-> DMA + PTP, 24-byte descriptors). Compile-tested on arm64.
-
-This paragraph is brief, clear, useful. It however doesn't mention if
-you faced the bug on Phytium hardware or not. After all,
-macb_tx_restart() isn't called in the normal path.
-
-> Fixes: 5ad7f18cd82c ("net: macb: Restart tx only if queue pointer is lagg=
-ing")
-> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-> ---
->  drivers/net/ethernet/cadence/macb_main.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ether=
-net/cadence/macb_main.c
-> index 5ad0e32e2b..3b3af01e00 100644
-> --- a/drivers/net/ethernet/cadence/macb_main.c
-> +++ b/drivers/net/ethernet/cadence/macb_main.c
-> @@ -2058,7 +2058,8 @@ static void macb_tx_restart(struct macb_queue *queu=
-e)
->  	if (txq->head =3D=3D txq->tail)
->  		goto out_unlock;
-> =20
-> -	tbqp =3D queue_readl(queue, TBQP) / macb_dma_desc_get_size(ctx->info);
-> +	tbqp =3D (queue_readl(queue, TBQP) - lower_32_bits(txq->ring_dma)) /
-> +	       macb_dma_desc_get_size(ctx->info);
->  	tbqp =3D macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, tbqp));
->  	head_idx =3D macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, txq->hea=
-d));
-
-Actually, re-reading macb_tx_restart(), I wonder if we couldn't simplify
-it greatly! The whole computation you are fixing could be avoided by
-setting TSTART in all cases.
-
-I'll send a patch and CC you.
-
-Thanks,
-
---
-Th=C3=A9o Lebrun, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
