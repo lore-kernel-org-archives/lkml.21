@@ -1,97 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796741335;
-	b=42KxFPPOcn3AunCNoC4ZCbTvegnWkIELi+85exaXUX+ZyK5+99XvyDUNMShYqn36HsvW
-	 2wUxNoSVVd34vQBvntJwXgcu+THNDv0FlL9W5ws1PNv4HiX9oA9KKq4vN7BvKeIgU80lb
-	 vkTk/Xa+p6v8Rl79CEazcAzXXT1B67P+PCxYjEQvcIA5UHthpoDJ+qAtFVLbMbAjw8RQJ
-	 NRC0kHX5Q75qWwVSblBGpd9yPVb1EbWJjxJVJ7QJSL6H1e+ap5PIb68WCmX39awNahRq5
-	 +z5QDHZctsVmr+ZIPn1q9iAvcREAreAynRk0MjyE4q8kmZ19Hjbgn5G2TSjCcwaqBOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741335;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4DTB81WwPh7+CrmO0eqXgWWfjAwRFggL0f58CoIxMxs=;
-	b=ILe/9gTS/syaqZNb7M7ANiZ8WeVrGgOO9FN/V+2Ww2AtspaQwS9ow7powNKmptPda3iH
-	 kKVQAvWs7HqXOLzuKkkNcRoIaNmSoZRrUWVcK5bNQ+MnMyu4jp3Ula0XCuKkj7NifPwBU
-	 JGbpLb/8zhxFEbDos/T6qjJQhB7yzA/1zJvThNKJdAYTMoz6yXO3bVCzhnoVsyietiFtV
-	 w/9Kso+kp9XMqAj9DrGeViHGwxcU1XdCDh378V+ndCxS+tdeGkRAHvbnEBwAYUW2txzga
-	 7Vo0GjTcUoyRzQejANLHNNBCPm9o15LHuu+7YDNNyyO17SJwOMmOQ8Jqveqt3EjMSAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n4lBt7a+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.57
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010057.outbound.protection.outlook.com [52.101.201.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796741330;
+	b=qFl5p0FDv0Td/ChvwN+6hGlRhvOxKPbdasRn7H40nS1aPITEPvufSVh9YRt+yB1wOgaE
+	 iZvDeBXPjTOu4jqJoD3dPhcgaa/dhZ070Gy3IIk9N5ycDqLcSkHJK4f6loprr//xXaebB
+	 w7uenh/qd+1q0ISPYmflf2EAbd0sdtcDKiAXpcAHAnvS4O1A8qi3uTk4xso6r3F5iLHHm
+	 cxM3PRmsmw+CBnHAhR2i1oAM23EwScH8yUATbxOGqASdOebhFlXIY/O0oyIbFhiwCPwtn
+	 tVE412aj73DbSN37rjnt6iU/J0esue0dw7sMMfNgMOU75Ov+iWHrfBZvptLPrZtrt1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741330;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=6FGfVuIjc5fipSSVSYll4jPi8h6kPeTYnEtXoTTzRh0=;
+	b=NN9t1hefLHYSOlJpGcTZumXeBhnfuTHEqBH4ghTPyDJAL2no72XNyg0sXG2EiCmmN1/B
+	 d8f3Z23CZpl0v1qImYkl3pdUN6VTXI4vE3CTQsmzvrVGdUgbBuHrd8xe7VizQ663I/+tW
+	 AuBWmEMVzoKZ8ZRjy8XxOTZ7ZBtsR4I2haQ8rkMSPnAfsqdRXmIcx4jqCP+1DOX4XVVeD
+	 JkgsZdjUIxm+WkBXTdys81eFpQtiqiPTlMVD1uvUfqNwD2k7sKzeVrmzB2SsDUhqnGyMq
+	 TLd3KRJXoV3feH8DYGucx2hRxhDcVXAfy07lRQVk5fJfoWXutTRNay0qeOICYIqcsgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A9KnNNVx;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8A1606A32D;
-	Tue,  8 Dec 2026 14:48:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8A1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC26606A32F;
+	Tue,  8 Dec 2026 14:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC26606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n4lBt7a+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qjRB3vvxBWQsKjjzxzxeV3PCLDhL2mJjL03BOqtiK87VAWdnsAGBsUGMgA5bkrH6QQaotfzIZ2vaUVrbun/W27HxbJ+36PFiqoUHTPN2O5/+oYmmNDzYaVwhpsVmizjugg5lTqauqls4qLHB8wnP0x1k9m2xoV74UUt74m7tqFCHvEpOFoaTsGNosIu2Gm20R6MjyFJP2WX+SnPhVLe0G2qWJdDbC3TsjdMvRVyzReL/RqGMhwQ2Cb+BPnmw0Pcf8x1J3YuQcNJIcEIShH8y2H/RmnIwGCjQwofPTzEIkcVJBFmiiz9+9PsQPHtdOnZS+H4fA9/jS9BpVZMYf+/h5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4DTB81WwPh7+CrmO0eqXgWWfjAwRFggL0f58CoIxMxs=;
- b=Qp8B/G2QGdib7GwqQIzB2hKc1cFVJa+ZBhAzGE9i1Gf/4Q+2LqZwCr+CgFTgKAXhwQS5r+Dc5HtI/4gEfyxSWD0D6uiR6WdKu1bgRQg2Gl7W/xMhVfZnUB+6E+DE6TvAygxJ6kY8Zo3d9dZielV27fGos3GE1UmxuM5I7MdoHRRoDEDkb2j9TX8ZEto8kWMkKvBjOtxJRCDo61vEZ2f1FoDjT0vBouOHwA0mKhnuMOpS4YIKePuUn9znNUWGZUCaYPs2oWJbGjmku13lJr311P52/7i7PiARPQWoM40YFiS8doqTkP+/GwNiM5iFQsN/keE0A56JWIdnaFc4YWeZ7w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4DTB81WwPh7+CrmO0eqXgWWfjAwRFggL0f58CoIxMxs=;
- b=n4lBt7a+1SNHyVQW37vwMX7ntu3jTHGaxEsbsbvaZ6qiKzhb67APpy1lYw8yjxpq1THznNIgeFuwCoSgOxNwMKdvpvp+dAVGmXbE586TOg4T+OxtqOBvD/6FQJxb2TORaw1WLkZ2mUc9GWn3cvKnUrXRuVkvIrWVKSloQXANs4rxqxGBAiU7gZ2YeyyNl84DytxbTGMDV6Va8NmSSUWAXzO7iSsiBUyCRprU1FsMK3HTdKdxIjUvzX5G6pnKPgKc6+ftGQvc6io1NtOK1jOsfUjndmw7mGkhMK0CC04oCVvPSQDmqy6ITvUl5Bfovnr8vVWL8m7cJrG/8VzdF/LGyA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by LV0PR12MB668237.namprd12.prod.outlook.com (2603:10b6:408:3f9::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 14:47:42 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 14:47:41 +0000
-Date: Tue, 8 Dec 2026 16:47:34 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Tim Menninger <tmenninger@everpuredata.com>
-Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
-	slingappa@everpuredata.com, rpatil@everpuredata.com,
-	linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] ipv6: Use the selected nexthop for source address
- selection
-Message-ID: <20261208144734.GA1087364@shredder>
-References: <20261203234720.2428689-1-tmenninger@everpuredata.com>
- <20261203234720.2428689-2-tmenninger@everpuredata.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203234720.2428689-2-tmenninger@everpuredata.com>
-X-ClientProxiedBy: TL2P290CA0012.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::16) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A9KnNNVx
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702cbe15d;
+	Tue, 8 Dec 2026 22:48:45 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,176 +48,158 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV0PR12MB668237:EE_
-X-MS-Office365-Filtering-Correlation-Id: f6cdefd5-0297-473a-5192-08df553a363c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|7416014|18002099003|22082099003|261102123227099003|10067099003|56012099006|261022075727099003|261026140227099003|261022105027099003|261022113327099003|261026130827099003|261026121527099003|261028144727099003|261022115727099003|261021123027099003|261021135927099003|261021130227099003|261021121427099003|4143699003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	CazsjGYGW5DfyXjvLmcyUM61JE5wIHZfEJziNdcwSESoROEBd6l2myd6eNLqpnZY0sFzvqbRTUv8LzX0T5O3TDnrcSUOOj3ChNNizxZKh59LqDmfyobGVzc3jCPYtmoVgj+eWtPF+htnrDr1f5RbiCO6OKYA5wnYIrSMtGJc5QS5BNaZfzgrcE0+PvYU1F7/wXKkIyBXs04jzu3S+tyj/POJj2Opw/WuAtl84M35Leg45nUAt8f0wLgVZK8WDqRaZIbZRYYSDxaXmoL/+PPKhsHurVV4dsoWAqcg4ARnfbgnxriGq3061j10Y+iT6SYm8PJlKwmegPPTt1cBbAZglEbOBYjW/9ZsC57UIJv3hLe75S2GopE46DkfxtevWQ28sy2ZEYtF4GDbR9qzm9W2ZgR2vObsHhc1g4xqV8Fk4SQ7Lp7Ax2mkgOF3AhikSsGdTXz9JqndXXYgWVfyY9TyB4EYprh6lfZTYUD0zEMz0QNuT5nukN6sgNFG/Y1VX0LdrvvU+XXWbeZbHUKpiqVa0pznQbhYy3rbCS3lHDz5avPFa0ql/k4TxrW09sNumeijISTyNatHuAmXlnclXo6tTu8zGF7OszFBqSHp6ogpZ8HSIBNXwCz5CzALmR4fdYWz2KjjRqgMBmNA3uZEbbBpMdSWGKlN7woK46R7wKsHxKU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(7416014)(18002099003)(22082099003)(261102123227099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261022105027099003)(261022113327099003)(261026130827099003)(261026121527099003)(261028144727099003)(261022115727099003)(261021123027099003)(261021135927099003)(261021130227099003)(261021121427099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?iuFUjWVkfouln1ovIdfr1UvJ12bcqetAUQX1CApjHHML3Ew4G1HIuUKP3UTh?=
- =?us-ascii?Q?0dCLNWjcLjxMFrIPDHp2kWwDNqL0ftiMSI7tke+/8XD0lCAxvkeLss+K5oOb?=
- =?us-ascii?Q?+5Zf2J0awOXfazocd3tKwVc+0zKIfnOYy0Jith4vvGd/k55Uu4udma5fmx8z?=
- =?us-ascii?Q?SPXwGDd8KL+kz/ZKU/UUYhxor87ezTfstcV5zNah1kAr3EwnF2LeNwRMiMaf?=
- =?us-ascii?Q?yHeWdnRkPhlKrvKXL/OEC8U1MyjQ2fS9vIAPPcTgeuAL4OGRIwwkH4Ua0yPx?=
- =?us-ascii?Q?M6E1UL8Lx7EsYG/fBZnHOH9Drt8QRwv2dcYd6JaeuSwIOg2sFLFl49n8V3E1?=
- =?us-ascii?Q?Et833HFPGsinAQ61mbe4zG8OIl2KIVa0xwV3W7M2J1BmowHob9GBMxov7xYP?=
- =?us-ascii?Q?j/jp6gpPFjDAVzrGBiI0Vp9K61gnJSZ9AOWf1RE7rlyeb09H1AyD85vXlQT9?=
- =?us-ascii?Q?UkKx09r/70yBEcjlQdZvKlU6ubj8EidbyujBJt7wjTt3E3FCk0Mz5UD/+GgD?=
- =?us-ascii?Q?2WvgkTifqqGTMw0Df4ttS88mOo/pWGFGDrf08jfkU11YqPmjAP0dXtqSUt3x?=
- =?us-ascii?Q?90koLAuXbhotgyuhDouzEUgy3JYUzjBUMsIiF7RS5Poyj0jAckY/JWBlkaT/?=
- =?us-ascii?Q?ed+l3q9E2nBEwGxuzKdda1YcHb09/Upi9ujqLHGsPqdJJfSqb9lKm4s2oFaf?=
- =?us-ascii?Q?OgSacL08ydYhwkmVGtRLePegpYX7O5ixUHbVYg6yUqM4+zuCruKJ6eIamqtG?=
- =?us-ascii?Q?l8m6mDrlzlh8qaCJfiV2HmUUJPpaQDTMbqJpsesNMOa78W9TijcAV4SMOVPf?=
- =?us-ascii?Q?no5mPETRZjsUVsn939MTrzPEwEvD/3vve9P6zs/nqBnj8yvf8ztHenZv6GRu?=
- =?us-ascii?Q?bwLN7m1zkv9VnNCnrbgx5+8fX53v1VMlmxDrdPd4/H7/0uL7klQRvXkbscdz?=
- =?us-ascii?Q?1VLZ3s6IGXb5Q4fniiEtzTOeT0Rg6tHrcKsiUw8XwEeWeZZwNp03xzzlWFbs?=
- =?us-ascii?Q?wsP5uhjmxH0M7JYZYHhLzxECAn+cPH1ZFJmdZN6vQNXHGR7GuZa5QvJT75zc?=
- =?us-ascii?Q?kePqVeS80TnmByrrY/i+O7o+Z/uIj7eVtA24w5VJwOQ8Y7IT+C+7uwJJqXH1?=
- =?us-ascii?Q?EqVPlJ51ieaCEs1axRgRDBHKKdETAktMr5+RTI3AHYT/1PZyXnzfzcSARjnv?=
- =?us-ascii?Q?7LBhnXwloX6+c9hOHlaiFRbFGbN+WNM49cesIuIDBB/FdrCl4pXEkBjRc6/K?=
- =?us-ascii?Q?36WdhwMPzWOsXTp2FkfAMrUqBSpHPVUa715q8xTGoFqgQWWwxQJaqCugVdGh?=
- =?us-ascii?Q?wbNPr7TwTWq0lUT7uLZe16ezXczFS+TrZIsnNrZFr4S3L76LOnxZFBV0j3rs?=
- =?us-ascii?Q?1mehg8vbH9vu0fjkHCnwt+pjOh0l0V0Q7a/yPfFV2mGpc0QjpIFc+qfdTBBG?=
- =?us-ascii?Q?MCYq6Lgf2OXgPRW5o/kuYEOOvpHSfX7E7Dafa0HsHNy2+oS8N5gWjEVIFKoT?=
- =?us-ascii?Q?HXiTibjBqfr1dFpX5wWpq9h3MnUCAeUwKnKl0VrNWZbbCYQiuz/rzw3vVSLJ?=
- =?us-ascii?Q?2xeHPWcD1Hn03FNQeRW1d1JAehVyhjKFQHox45fAsn5CTwh+vXfH6/zrhkzf?=
- =?us-ascii?Q?Bp92DmLoVNg7/jYk+XQuIaLDHk7eXEO++eHFi1LC4ec84AjN5IvE9Bz7hYS1?=
- =?us-ascii?Q?fk2eGBmp5gCQQ8owhwE4IyAnlQy8JiCXXMkMSVJC2+CldVFv?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f6cdefd5-0297-473a-5192-08df553a363c
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 14:47:41.7790
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vbaBXehqqoxVsKHDP/rI9glsaOSoJ7jR9Xo3tDSMz+EUNsA/vmFzEEpDunTGwF4M/tL1iXHWdb0ocDR5LlSl5w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB668237
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH wireless] wifi: brcmfmac: attach P2P before wiphy_register()
+Message-Id: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 22:48:34 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Arend van Spriel <arend.vanspriel@broadcom.com>,
+ linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25620e10603a1kunm487d85c44c22
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx9DVhpKGkgaHkIeSEMeGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZS1VLVUtVS1
+	kG
+DKIM-Signature: a=rsa-sha256;
+	b=A9KnNNVxFKGXH2intifczBGTPizMaMqyDTZVSgE5Savvjn6kAZ39AUE5dgAh6g/9bDpLytummkyY6t1i4tJKjiuNFy4xBneWVnGJixD19tOhbBID0BNbBzzQGVferFIvciun8Ddm3sikWKubeh3O/Sc27ud4DYaJvn9e3L2lXCg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=6FGfVuIjc5fipSSVSYll4jPi8h6kPeTYnEtXoTTzRh0=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, Dec 03, 2026 at 11:47:18PM +0000, Tim Menninger wrote:
-> diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-> index cb648c839431..6627dac626e8 100644
-> --- a/net/ipv6/ip6_output.c
-> +++ b/net/ipv6/ip6_output.c
-> @@ -1162,7 +1162,8 @@ static int ip6_dst_lookup_tail(struct net *net, const struct sock *sk,
->  
->  		rcu_read_lock();
->  		from = rt ? rcu_dereference(rt->from) : NULL;
-> -		err = ip6_route_get_saddr(net, from, &fl6->daddr,
-> +		err = ip6_route_get_saddr(net, from, rt ? &rt->dst : NULL,
-> +					  &fl6->daddr,
->  					  sk ? READ_ONCE(inet6_sk(sk)->srcprefs) : 0,
->  					  fl6->flowi6_l3mdev,
->  					  &fl6->saddr);
+brcmf_cfg80211_attach() registers the wiphy before it attaches P2P:
+wiphy_register() is at :8613 and brcmf_p2p_attach() at :8643 of
+drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c (master
+292ac9b693fa), and the attach call is the only place that sets p2p->cfg
+=3D cfg (drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2531).
+wiphy_register() adds the wiphy device and lists the wiphy on
+cfg80211_rdev_list (net/wireless/core.c:1229, :1237) and releases rtnl
+before it returns, so nl80211 requests reach the driver's ops in
+between.
 
-tl;dr:
+Once wiphy_register() has returned, an NL80211_CMD_NEW_INTERFACE request
+for NL80211_IFTYPE_P2P_DEVICE reaches brcmf_cfg80211_add_iface() (:978,
+dispatched for P2P_DEVICE at :1010) with cfg->p2p still zeroed: the cfg
+struct comes from kzalloc (:8546) and nothing writes p2p->cfg before the
+attach call.  The window between the two calls contains the firmware
+round trips of brcmf_setup_wiphybands() (:8619) and
+brcmf_fweh_activate_events() (:8637), so it is milliseconds to seconds
+wide.  The request then runs brcmf_p2p_add_vif()
+(drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2282, dispatched
+at :2309), and brcmf_p2p_create_p2pdev() reads p2p->cfg->pub
+(drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2175) with
+p2p->cfg =3D=3D NULL.
 
-I have a patchset that solves related problems with nexthop objects and
-it can solve this problem as a follow-up. My preference would be for you
-to send the RDMA patch to the RDMA tree - unless the RDMA maintainers
-prefer to wait - while I solve these problems in net-next (these aren't
-regressions, always broken).
+Trace from a v7.3 KASAN test kernel with an unmodified brcmfmac module.
+The request was issued from a kernel thread in the test stub that takes
+rtnl and the wiphy mutex like nl80211 does, while the attach thread was
+held for 2 s on a firmware command right after wiphy_register() by the
+stub's delayed firmware response:
 
-I will add your Reported-by on the relevant patch (it won't be in the
-first series, only the follow-up).
+ BUG: KASAN: null-ptr-deref in =
+brcmf_p2p_create_p2pdev.constprop.0+0xdc/0x760 [brcmfmac]
+ Read of size 8 at addr 00000000000004d8 by task b51trig/77
+ CPU: 1 UID: 0 PID: 77 Comm: b51trig Tainted: G           O        7.3.0 =
+#1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  brcmf_p2p_create_p2pdev.constprop.0+0xdc/0x760 [brcmfmac]
+  brcmf_p2p_add_vif+0x23c/0x570 [brcmfmac]
+  brcmf_cfg80211_add_iface+0x49a/0xec0 [brcmfmac]
+  trigger_fn+0x196/0x1c0 [b51stub]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 00000000000004d8
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Long version:
+0x4d8 is the offset of pub in struct brcmf_cfg80211_info: the read is
+p2p->cfg->pub with p2p->cfg =3D=3D NULL.  On a kernel without KASAN the =
+same
+read faults in brcmf_p2p_create_p2pdev() and the calling task is killed
+by the Oops.
 
-With nexthop objects, the dst entry that you get from the route lookup
-was not necessarily created by the route that matched. IOW, rt->from can
-be wrong, which means that the source address can be derived from the
-wrong route.
+Move brcmf_p2p_attach() in front of wiphy_register(), so that P2P is set
+up before the driver's ops become reachable through nl80211.  Because
+P2P is now attached at that point, the three failure paths after
+wiphy_register() (wiphy_register() itself, brcmf_setup_wiphybands() and
+brcmf_fweh_activate_events()) get a brcmf_p2p_detach() call, and a
+failure of brcmf_p2p_attach() goes to priv_out, since the wiphy is not
+registered yet.
 
-This can happen because multiple routes can use a single nexthop object
-and the dst entry cached in the nexthop was only created by one of them.
+Fixes: 9f440b7bc786 ("brcmfmac: add peer-to-peer group discovery =
+support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/wireless/broadcom/...cmfmac/cfg80211.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-My solution is to augment the route lookup APIs with a result argument
-(similar to IPv4) which encodes the route that was matched and the
-nexthop that was selected. Relevant snippet from the source address
-selection part [1].
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+brcmfmac module built out of tree from an unmodified v7.3 source (the
+test kernel has no CONFIG_BRCMFMAC) and a fake brcmf_bus test stub: an
+nl80211-equivalent add_virtual_intf() request for a P2P_DEVICE, issued
+while the attach thread was held for 2 s right after wiphy_register() by
+the stub, produced the report above in 3/3 runs; with this patch
+applied, no report in 1/1 run and the request completed normally with
+brcmf_attach() returning 0; the negative-control module was built from
+an earlier copy of this patch whose only difference is one explanatory
+comment.  checkpatch --strict is clean.  The order in
+brcmf_cfg80211_attach() is the same on master 292ac9b693fa, where the
+patch applies.
 
-Given I already have the lookup result in ip6_dst_lookup_tail(), I can
-simply pass it to ip6_route_get_saddr() and derive from it the correct
-source address. Something like [2] (partial diff).
+A reproducer is available privately on request.
 
-[1]
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 3cc911f6618e..672af8b6c7ee 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -1154,14 +1154,12 @@ static int ip6_dst_lookup_tail(struct net *net, const struct sock *sk,
- 	 * that's why we try it again later.
- 	 */
- 	if (ipv6_addr_any(&fl6->saddr)) {
-+		struct fib6_result res = {};
- 		struct fib6_info *from;
--		struct rt6_info *rt;
--
--		*dst = ip6_route_output(net, sk, fl6);
--		rt = (*dst)->error ? NULL : dst_rt6_info(*dst);
- 
- 		rcu_read_lock();
--		from = rt ? rcu_dereference(rt->from) : NULL;
-+		*dst = ip6_route_output_rcu(net, sk, fl6, &res, 0);
-+		from = (*dst)->error ? NULL : res.f6i;
- 		err = ip6_route_get_saddr(net, from, &fl6->daddr,
- 					  sk ? READ_ONCE(inet6_sk(sk)->srcprefs) : 0,
- 					  fl6->flowi6_l3mdev,
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c =
+b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 872c48806d09..b0bd3829fe1f 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -8412,15 +8412,23 @@ struct brcmf_cfg80211_info
+ 	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_DUMP_OBSS))
+ 		ops->dump_survey =3D brcmf_cfg80211_dump_survey;
+=20
++	err =3D brcmf_p2p_attach(cfg, p2pdev_forced);
++	if (err) {
++		bphy_err(drvr, "P2P initialisation failed (%d)\n", err);
++		goto priv_out;
++	}
++
+ 	err =3D wiphy_register(wiphy);
+ 	if (err < 0) {
+ 		bphy_err(drvr, "Could not register wiphy device (%d)\n", =
+err);
++		brcmf_p2p_detach(&cfg->p2p);
+ 		goto priv_out;
+ 	}
+=20
+ 	err =3D brcmf_setup_wiphybands(cfg);
+ 	if (err) {
+ 		bphy_err(drvr, "Setting wiphy bands failed (%d)\n", =
+err);
++		brcmf_p2p_detach(&cfg->p2p);
+ 		goto wiphy_unreg_out;
+ 	}
+=20
+@@ -8439,14 +8447,10 @@ struct brcmf_cfg80211_info
+ 	err =3D brcmf_fweh_activate_events(ifp);
+ 	if (err) {
+ 		bphy_err(drvr, "FWEH activation failed (%d)\n", err);
++		brcmf_p2p_detach(&cfg->p2p);
+ 		goto wiphy_unreg_out;
+ 	}
+=20
+-	err =3D brcmf_p2p_attach(cfg, p2pdev_forced);
+-	if (err) {
+-		bphy_err(drvr, "P2P initialisation failed (%d)\n", err);
+-		goto wiphy_unreg_out;
+-	}
+ 	err =3D brcmf_btcoex_attach(cfg);
+ 	if (err) {
+ 		bphy_err(drvr, "BT-coex initialisation failed (%d)\n", =
+err);
 
-[2]
-diff --git a/include/net/ip6_route.h b/include/net/ip6_route.h
-index 14834a8ef0bf..ba3e628b8fe1 100644
---- a/include/net/ip6_route.h
-+++ b/include/net/ip6_route.h
-@@ -146,11 +146,13 @@ void rt6_flush_exceptions(struct fib6_info *f6i);
- void rt6_age_exceptions(struct fib6_info *f6i, struct fib6_gc_args *gc_args,
- 			unsigned long now);
- 
--static inline int ip6_route_get_saddr(struct net *net, struct fib6_info *f6i,
-+static inline int ip6_route_get_saddr(struct net *net,
-+				      const struct fib6_result *res,
- 				      const struct in6_addr *daddr,
- 				      unsigned int prefs, int l3mdev_index,
- 				      struct in6_addr *saddr)
- {
-+	struct fib6_info *f6i = res ? res->f6i : NULL;
- 	struct net_device *l3mdev;
- 	struct net_device *dev;
- 	bool same_vrf;
-@@ -160,7 +162,7 @@ static inline int ip6_route_get_saddr(struct net *net, struct fib6_info *f6i,
- 
- 	l3mdev = dev_get_by_index_rcu(net, l3mdev_index);
- 	if (!f6i || !f6i->fib6_prefsrc.plen || l3mdev)
--		dev = f6i ? fib6_info_nh_dev(f6i) : NULL;
-+		dev = res ? res->nh->fib_nh_dev : NULL;
- 	same_vrf = !l3mdev || l3mdev_master_dev_rcu(dev) == l3mdev;
- 	if (f6i && f6i->fib6_prefsrc.plen && same_vrf)
- 		*saddr = f6i->fib6_prefsrc.addr;
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 672af8b6c7ee..9ffd426176cc 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -1155,12 +1155,11 @@ static int ip6_dst_lookup_tail(struct net *net, const struct sock *sk,
- 	 */
- 	if (ipv6_addr_any(&fl6->saddr)) {
- 		struct fib6_result res = {};
--		struct fib6_info *from;
- 
- 		rcu_read_lock();
- 		*dst = ip6_route_output_rcu(net, sk, fl6, &res, 0);
--		from = (*dst)->error ? NULL : res.f6i;
--		err = ip6_route_get_saddr(net, from, &fl6->daddr,
-+		err = ip6_route_get_saddr(net, (*dst)->error ? NULL : &res,
-+					  &fl6->daddr,
- 					  sk ? READ_ONCE(inet6_sk(sk)->srcprefs) : 0,
- 					  fl6->flowi6_l3mdev,
- 					  &fl6->saddr);
