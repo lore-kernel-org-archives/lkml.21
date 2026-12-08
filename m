@@ -1,47 +1,128 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741210;
-	b=RSf0HLnjn50dnhsFRQZw4cHHPoHJbQHjDa0tmRqQXhC4qSPBp4vfGZcb8I8cj4TYeaIg
-	 vDbWe97yaaoarzvMWygqgV6lobU79a9cx2WcubLorLH+ObjIw6ueeiofgI25PXPefs39h
-	 m7BoD1pet7quXWxDjIaJrllRCs3+FML6P/4C/W0z/2uTEa48nckKeZbKmbe3t/dhKikrt
-	 MLUOnW7crTmGzkOmXTdkisP+w6Au3qBkVdJhYnQBVuCtte/7TGKvWMLetR4T9KZZMuz4M
-	 6BpwLEMvkaQ7MqLrpnRpcv7T+CScoYD3nVkmWInWYEmXI9hkdpGU9D7tv385mLvWjxQ==
+	t=1796741212;
+	b=ASyvMUTlLAdB2EltItwfGpXxPhq/AfqRJZwIFfbTF2j4HolnBcoXlxnoDHQRYaX2Q5uX
+	 GwpcBnTsY4/4YuDhPf45yMDLvwKqW1lph4BoeF4y3+NnfQqoTpEiYDYcPxki0/TcxTzZx
+	 ca/lu13S/JjvxLQUFUciJENX5NA9zDPvvbOhEQs8BToMjEgI4Nb4wr/NQcMnuVOV1q96s
+	 gLLKB47/MuqlLJPUTMSveGiqfzGePjlWRYT2VkUBcFinHQadK2MQlMVPMvqj+XJcpuMZ4
+	 2NluMRtAICD9IZpnJPFyRIJcJMDclGzMw9mLFyeRZPU/ZnHkA0l/onoJONVA8FAt2Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741210;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vJtJ6tklazZM687T7KFSaYPedtdquosK5RMknINvsQo=;
-	b=tsNoD3SHB8vc4+NUM+6F9BQFQ7Yl70ykGW0iWOmAExRisjy5WG4Ku2159REXTDOwxFjM
-	 kn2IJ8T50kaaRhY2fZx+4ohhjsY5IPLlP9pWWEjdmKNikY0pFroB0nhLlAKQiKm/6uxCM
-	 bvo5XbaU3uGD7BvhJC9+YJNlHdDWsBcJ3gb021CV0+gUlOQ4h0J700HSeoJZQxCCbkBU5
-	 pD/dZMS3Fv69Js1VmOkpAv1DcSV2EyTEE3tjfqjh++aMyDvF/r1VEdh8HH1sLWlTNRo1W
-	 XSTvD0E5Cybg29qFm+IW668khGkqYEu0CyxAITFaZRHImIxolDAEfXEbb+qGWSqzaXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741212;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
+	b=nmmMhvEEacVtiYB/lPjUmD3zpn7kkCBjKpN+Tt0Gz6h3Vlxo2yzfQkq7knNiWcvogWNr
+	 vqd5d/1CfCHobu73jZI4VyaT+YfY6ey4fgkkUIbW+Tow1bW9hpCTIZYEuQrGsA+vUm2XA
+	 RsjKKKVIaMYt7qNsLKu4JTPf9Ug8GpzhbbfOR0JlypzVuL6H54il7XoE8mE3MZloaagxf
+	 eNWGuWi7R1FL1mOmylDzNkh7i50WQy5Fn8ADOFQ3QZRrj1NFN5xCqUbqH1Bxa3VKOsA2r
+	 XK4J7VClplvkawhi3ZI1arVu7GvqvJGmFV3MzfMBdGEB6X7e5tmJsuiz4LhORC+4tUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoqg77Ip;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvRjLOyP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CF4606A688
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 48DC4606A686;
+	Tue,  8 Dec 2026 14:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoqg77Ip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382ED1F00936;
-	Tue,  8 Dec 2026 14:46:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvRjLOyP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26FBC1F00A04;
+	Tue,  8 Dec 2026 14:46:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741210;
-	bh=vJtJ6tklazZM687T7KFSaYPedtdquosK5RMknINvsQo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hoqg77IpZeSTd5NaoR/0N1L6/rHdWfxVDwQ9DaGHvErS2DJjcZP25ytG9ZY01i6VL
-	 FOrvI3CIjvspaJdByLqtRDehRO7AoibWGvlKCvwn9VJ2eMYb5RsH29JCo9cC7CnhT4
-	 35+IH+2Gm13hkSPyZqSD6nDGlBbyaxzKcG8xglKQVw0nwbJjzrr5OePwtONyRHfwYu
-	 qc0HkAS/ael3/7qUWUqEp0ONWK8qGSfSDyPrzS5bnHV3O8Ladihp5JBbhsC64Q/7J+
-	 QBVHd001OyAbha9e7+XQXuE6udeBAMBPbk+FVdJtyuypcEpjskxUaE6ocvREVCZBGD
-	 qz8E2cb9DMf4w==
-Message-ID: <e6e55850-ac73-48ee-ab2c-2d9595ffb309@kernel.org>
-Date: Tue, 8 Dec 2026 15:46:46 +0100
+	s=k20260515; t=1796741211;
+	bh=OqESECEY78lcxErZa6BuaJ5CG8tA10v+d/+btrjiYao=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BvRjLOyPGRy1EpGviP81sT5NjhrdzPI/Rashn4ZyyKkElDKCvWzXbi3AzZoIDonKc
+	 NBwMDZsVJLeVcyaFnLR6oqHfc3b5utwkZGnkTPraT1QOIswBXghOoR5lcVHiZCaxuD
+	 9VB/mMzJEHrHQmzOGoSDqJWPGZ8qwVSxWN4lGIrZ0LPmJG1sGG7YK8Dzt5S4FmK6cq
+	 XlZZNNcmkdRzVExYYpii2kc5cm5h6JORWexM75G5LPKV0Fo8ysWfzfF77VGBwzwegD
+	 MV3evVop0CUDMEv7ZJoMPbaaF7iA6udQZ2439WhDQpzw9kcVS99BR6vONTHh1GBgPM
+	 cYV4/15l9NB0w==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>,
+	Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: [RFC PATCH v12 26/30] arch: Wire up runfd() system call
+Date: Tue,  8 Dec 2026 16:44:56 +0200
+Message-ID: <20261208144501.1176622-27-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,136 +132,331 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: qbman: fix OF node leak in
- qbman_init_private_mem()
-To: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>, Li Yang <leoyang.li@nxp.com>
-Cc: Roy Pledge <Roy.Pledge@nxp.com>, linuxppc-dev@lists.ozlabs.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Now that run lifecycle and VFS mount-tree installation are in
+place, expose runfd() (473, 583 on Alpha) across all
+architecture system call tables, asm-generic unistd.h, and the mirrored
+copies under tools/.
 
-Le 30/11/2026 à 05:24, zhaofeng2 a écrit :
-
-> From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-> 
-> qbman_init_private_mem() obtains a reference to the reserved-memory
-> node via of_parse_phandle() (falling back to
-> of_find_compatible_node()), but never releases it: the
-> of_reserved_mem_lookup() failure path, all the reg-property
-> insertion error paths and the successful return all leak the
-> reference.
-> 
-> Converge the failure paths on a common out_put label that drops the
-> reference, and let the successful path fall through to the same
-> cleanup.
-> 
-> Fixes: 42d0349784c7 ("soc/fsl/qbman: Add common routine for QBMan private allocations")
-> Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-
-This patch doesn't apply on v7.4-rc1. If your patch is still needed 
-please rebase and resend.
-
-$b4 shazam -l 20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com
-Grabbing thread from 
-lore.kernel.org/all/20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com/t.mbox.gz
-Checking for newer revisions
-Grabbing search results from lore.kernel.org
-Analyzing 1 messages in the thread
-Checking attestation on all messages, may take a moment...
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
-   ✗ [PATCH] soc: fsl: qbman: fix OF node leak in qbman_init_private_mem()
-     + Link: 
-https://lore.kernel.org/r/20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com
-   ---
-   ✗ BADSIG: DKIM/cmss.chinamobile.com
----
-Total patches: 1
----
-Applying: soc: fsl: qbman: fix OF node leak in qbman_init_private_mem()
-Patch failed at 0001 soc: fsl: qbman: fix OF node leak in 
-qbman_init_private_mem()
-error: patch failed: drivers/soc/fsl/qbman/dpaa_sys.c:70
-error: drivers/soc/fsl/qbman/dpaa_sys.c: patch does not apply
+ arch/alpha/kernel/syscalls/syscall.tbl              | 1 +
+ arch/arm/tools/syscall.tbl                          | 1 +
+ arch/arm64/tools/syscall_32.tbl                     | 1 +
+ arch/m68k/kernel/syscalls/syscall.tbl               | 1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl         | 1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl           | 1 +
+ arch/parisc/kernel/syscalls/syscall.tbl             | 1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl            | 1 +
+ arch/s390/kernel/syscalls/syscall.tbl               | 1 +
+ arch/sh/kernel/syscalls/syscall.tbl                 | 1 +
+ arch/sparc/kernel/syscalls/syscall.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_32.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_64.tbl              | 1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl             | 1 +
+ include/uapi/asm-generic/unistd.h                   | 6 +++++-
+ scripts/syscall.tbl                                 | 1 +
+ tools/include/uapi/asm-generic/unistd.h             | 6 +++++-
+ tools/perf/arch/arm/entry/syscalls/syscall.tbl      | 1 +
+ tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl | 1 +
+ tools/perf/arch/powerpc/entry/syscalls/syscall.tbl  | 1 +
+ tools/perf/arch/s390/entry/syscalls/syscall.tbl     | 1 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl       | 1 +
+ tools/perf/arch/sparc/entry/syscalls/syscall.tbl    | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_32.tbl   | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_64.tbl   | 1 +
+ tools/perf/arch/xtensa/entry/syscalls/syscall.tbl   | 1 +
+ tools/scripts/syscall.tbl                           | 1 +
+ 29 files changed, 37 insertions(+), 2 deletions(-)
 
-
-
-> ---
-> Verified against current upstream master.  Leak found by code
-> inspection (OF reference-counting audit of qbman_init_private_mem()).
-> 
->   drivers/soc/fsl/qbman/dpaa_sys.c | 29 ++++++++++++++++++++---------
->   1 file changed, 19 insertions(+), 10 deletions(-)
-> 
-> --- a/drivers/soc/fsl/qbman/dpaa_sys.c
-> +++ b/drivers/soc/fsl/qbman/dpaa_sys.c
-> @@ -39,7 +39,7 @@
->   {
->          struct device_node *mem_node;
->          struct reserved_mem *rmem;
-> -       int err;
-> +       int err = 0;
->          __be32 *res_array;
-> 
->          mem_node = of_parse_phandle(dev->of_node, "memory-region", idx);
-> @@ -55,7 +55,8 @@
->          rmem = of_reserved_mem_lookup(mem_node);
->          if (!rmem) {
->                  dev_err(dev, "of_reserved_mem_lookup() returned NULL\n");
-> -               return -ENODEV;
-> +               err = -ENODEV;
-> +               goto out_put;
->          }
->          *addr = rmem->base;
->          *size = rmem->size;
-> @@ -70,24 +71,32 @@
->                  struct property *prop;
-> 
->                  prop = devm_kzalloc_obj(dev, *prop);
-> -               if (!prop)
-> -                       return -ENOMEM;
-> +               if (!prop) {
-> +                       err = -ENOMEM;
-> +                       goto out_put;
-> +               }
->                  prop->value = res_array = devm_kzalloc(dev, sizeof(__be32) * 4,
->                                                         GFP_KERNEL);
-> -               if (!prop->value)
-> -                       return -ENOMEM;
-> +               if (!prop->value) {
-> +                       err = -ENOMEM;
-> +                       goto out_put;
-> +               }
->                  res_array[0] = cpu_to_be32(upper_32_bits(*addr));
->                  res_array[1] = cpu_to_be32(lower_32_bits(*addr));
->                  res_array[2] = cpu_to_be32(upper_32_bits(*size));
->                  res_array[3] = cpu_to_be32(lower_32_bits(*size));
->                  prop->length = sizeof(__be32) * 4;
->                  prop->name = devm_kstrdup(dev, "reg", GFP_KERNEL);
-> -               if (!prop->name)
-> -                       return -ENOMEM;
-> +               if (!prop->name) {
-> +                       err = -ENOMEM;
-> +                       goto out_put;
-> +               }
->                  err = of_add_property(mem_node, prop);
->                  if (err)
-> -                       return err;
-> +                       goto out_put;
->          }
-> 
-> -       return 0;
-> +out_put:
-> +       of_node_put(mem_node);
-> +       return err;
->   }
-> 
-> 
-> 
+diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
+index 52e3538cc7df..ff7cd33dff15 100644
+--- a/arch/alpha/kernel/syscalls/syscall.tbl
++++ b/arch/alpha/kernel/syscalls/syscall.tbl
+@@ -512,3 +512,4 @@
+ 580	common	listns				sys_listns
+ 581	common	rseq_slice_yield		sys_rseq_slice_yield
+ 582	common	fchroot				sys_fchroot
++583	common	runfd				sys_runfd
+diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
+index 55717ed32c27..9ed325268843 100644
+--- a/arch/arm/tools/syscall.tbl
++++ b/arch/arm/tools/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
+index df2d1d82fb3c..9c4bf7000658 100644
+--- a/arch/arm64/tools/syscall_32.tbl
++++ b/arch/arm64/tools/syscall_32.tbl
+@@ -484,3 +484,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
+index ba7a4d8903d0..a5aa9abbde17 100644
+--- a/arch/m68k/kernel/syscalls/syscall.tbl
++++ b/arch/m68k/kernel/syscalls/syscall.tbl
+@@ -472,3 +472,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
+index 76d7cbe2a133..dafd96846faa 100644
+--- a/arch/microblaze/kernel/syscalls/syscall.tbl
++++ b/arch/microblaze/kernel/syscalls/syscall.tbl
+@@ -478,3 +478,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
+index 9ae88e4eac61..8dd8659744ef 100644
+--- a/arch/mips/kernel/syscalls/syscall_n32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
+@@ -411,3 +411,4 @@
+ 470	n32	listns				sys_listns
+ 471	n32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n32	fchroot				sys_fchroot
++473	n32	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
+index 83dc93a0712f..912884b56767 100644
+--- a/arch/mips/kernel/syscalls/syscall_n64.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	runfd				sys_runfd
+diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
+index 9c62429c9b7b..28747fa27c53 100644
+--- a/arch/mips/kernel/syscalls/syscall_o32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
+@@ -460,3 +460,4 @@
+ 470	o32	listns				sys_listns
+ 471	o32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	o32	fchroot				sys_fchroot
++473	o32	runfd				sys_runfd
+diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
+index 88adc4016cce..90d728826d5b 100644
+--- a/arch/parisc/kernel/syscalls/syscall.tbl
++++ b/arch/parisc/kernel/syscalls/syscall.tbl
+@@ -471,3 +471,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
+index cfbb70039ff0..c54bdbad7fd2 100644
+--- a/arch/powerpc/kernel/syscalls/syscall.tbl
++++ b/arch/powerpc/kernel/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	nospu	runfd				sys_runfd
+diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
+index 1b45e68a217b..d151b4194701 100644
+--- a/arch/s390/kernel/syscalls/syscall.tbl
++++ b/arch/s390/kernel/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
+index ace068dff0de..bfdb1c3b0ffb 100644
+--- a/arch/sh/kernel/syscalls/syscall.tbl
++++ b/arch/sh/kernel/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
+index 5b9fe0e8140f..d6285e223698 100644
+--- a/arch/sparc/kernel/syscalls/syscall.tbl
++++ b/arch/sparc/kernel/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..48bf4d1c87fd 100644
+--- a/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	runfd			sys_runfd
+diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..be371f958850 100644
+--- a/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	runfd			sys_runfd
+ 
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
+index d354bb231796..161b868fa478 100644
+--- a/arch/xtensa/kernel/syscalls/syscall.tbl
++++ b/arch/xtensa/kernel/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..5800afe963c0 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
+ 
++/* kernel/runfd.c */
++#define __NR_runfd 473
++__SYSCALL(__NR_runfd, sys_runfd)
++
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
+ 
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
+index 0ab531605120..a36bbed7670f 100644
+--- a/scripts/syscall.tbl
++++ b/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/include/uapi/asm-generic/unistd.h b/tools/include/uapi/asm-generic/unistd.h
+index 5b7e77a7c736..5800afe963c0 100644
+--- a/tools/include/uapi/asm-generic/unistd.h
++++ b/tools/include/uapi/asm-generic/unistd.h
+@@ -867,8 +867,12 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ #define __NR_fchroot 472
+ __SYSCALL(__NR_fchroot, sys_fchroot)
+ 
++/* kernel/runfd.c */
++#define __NR_runfd 473
++__SYSCALL(__NR_runfd, sys_runfd)
++
+ #undef __NR_syscalls
+-#define __NR_syscalls 473
++#define __NR_syscalls 474
+ 
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/tools/perf/arch/arm/entry/syscalls/syscall.tbl b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+index 55717ed32c27..9ed325268843 100644
+--- a/tools/perf/arch/arm/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+@@ -487,3 +487,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+index 83dc93a0712f..912884b56767 100644
+--- a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
++++ b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+@@ -387,3 +387,4 @@
+ 470	n64	listns				sys_listns
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
++473	n64	runfd				sys_runfd
+diff --git a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+index cfbb70039ff0..c54bdbad7fd2 100644
+--- a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+@@ -563,3 +563,4 @@
+ 470	common	listns				sys_listns
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	nospu	runfd				sys_runfd
+diff --git a/tools/perf/arch/s390/entry/syscalls/syscall.tbl b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+index 1b45e68a217b..d151b4194701 100644
+--- a/tools/perf/arch/s390/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+@@ -399,3 +399,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/sh/entry/syscalls/syscall.tbl b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+index ace068dff0de..bfdb1c3b0ffb 100644
+--- a/tools/perf/arch/sh/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+@@ -476,3 +476,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+index 5b9fe0e8140f..d6285e223698 100644
+--- a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+@@ -518,3 +518,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+index 2c172ef48dfd..48bf4d1c87fd 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -478,3 +478,4 @@
+ 470	i386	listns			sys_listns
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
++473	i386	runfd			sys_runfd
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+index d5b6045b0090..be371f958850 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -397,6 +397,7 @@
+ 470	common	listns			sys_listns
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
++473	common	runfd			sys_runfd
+ 
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+index d354bb231796..161b868fa478 100644
+--- a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+@@ -443,3 +443,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+diff --git a/tools/scripts/syscall.tbl b/tools/scripts/syscall.tbl
+index 0ab531605120..a36bbed7670f 100644
+--- a/tools/scripts/syscall.tbl
++++ b/tools/scripts/syscall.tbl
+@@ -413,3 +413,4 @@
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
++473	common	runfd				sys_runfd
+-- 
+2.47.3
 
