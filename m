@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750105;
-	b=nfPx1SB498VHOQnzoPKyey1g7XLB4hNxq1U42IpcaCkG97KzkFiEjJDod85Bh4/WOb2k
-	 AgZ7Kt7BLPY/vymJFm4QaI5Dok4Ir8U8OfpFbBqXPJTYFK98obNmBVRqSqKLxs7GMA2Si
-	 t0q0SubHck8MjHtPlWJz/E1+zw7rfiWIiwUwQqzpW6/RowlP/3pt+FENz7BHv181vS1g3
-	 2gHlYb4pF0mhxgPDXWSPxr3YN53y8NHcHXiEQyzjjqm0YNKveBLD3OE4fQUVsybQIltK4
-	 XaugixBg9BQ8fA1DWxt7Eq1GYDNXabKoY2g2oDX3KRs8WBs4+BgralL+Tien32ldAgQ==
+	t=1796750171;
+	b=YxllV1Pt8d/vBh4eX667Jq8DnD4l223xwZY2RcKitZtrN2TRafUpEh/xRvRDfJD0YeS6
+	 mNM/xxvm5WUZUnaaMY8Syn+JxGIMScYRy1XYwxI2bkuh6n/EZahp64InFgGr67gGq8t5l
+	 YuRdZBdY82Kb5rudmPm175mO/ry5yIrkkGz2OjZjKnhXcC+FkCo24Qg/RB1MKmoOmoCgW
+	 Jli1/Q+OduM4h9xSjnnfcCXLVwQa3vhWt9JFv/f/EFbpRYN6+Cm7aVY1VZPLuYjpzerEK
+	 4Mb3S90NPHVqLdZk1jP/bPQ3cdDu/2w1lLMIXhKypLWzh5Vyp0ANLWnunb86l28qP1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750171;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-	b=MIqN6htgBAHtRG6eDwtXc1ANRqGSWSbmGAyZBbaoLC8tcs9coRFEpl72x/ZAUnK5ysip
-	 FB8ey54bLe8J9ToKIe7ec+AYv1CS/1ge/pyQiYq3yi6jr5g30HJIScIIZ8MuSmKr2Lxm/
-	 oaoBJpeRMk4Y3leeBPoPj0km7/j/fsr0FphfHq4KQnDhbenooc1WzfOQs+D1Rw2FWM+vr
-	 cPM2r7Nkno6z3RXRe4F9eRudJuFc+61ZVtJoQ5vbtUgNf0s6iz7iWxwfm5xkK0l+k+IsJ
-	 0u9qnzhVfQ323EeRvgTnkd4nA6SqBa7F/UmjipKovuoWCt9mNJl8w6sEvWcpgL/ix7A==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3ZjnA5Ro/JSOrfp4gCKplrEfGIH2IMPqZT+mFRFX/UY=;
+	b=1mZnrGiHRKg21LXcutQqmh0ka4GxaSlVbwEAWANJiuF/8i3A/28drpGBjNrC2rGRm2y8
+	 6kFAnmP6W8uJKt2I80GEG6CgbHwfSAtlGWl0h2p7UUC5aZVDkl/oeF1aepytW1gP0lC+4
+	 GzA2Gmb6yBPpn+03spqosdMnq9Psg6eLgTQUiTlbqas6jpE8hh8HQs2cBYd18g75zTR6M
+	 ohFGC+rmF0/StIGeE+sI74je0HtqR7cxjf5sRpfn737sw5vs2Ww+2V7IRcFdwzPxf9N3T
+	 o5lAO2KKRO3snxAaI+dBI8lKci7XHsfztRzzQ9FF7p9+qZm4kbpYRbBArjkbwJ26rLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=a5Yy5tQd;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A8B606A335
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A8B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9645D606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9645D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikhqF14O
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so286518eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:15:04 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=a5Yy5tQd
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55725f83eeso177397466b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:16:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796750104; x=1797354904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-        b=ikhqF14OqqkxU2JWUmTDtK8v87qfwbu7cOPYSLrDaJEaQnvxEpGChdoGTJNZigJYsZ
-         ZU/ZAsSQ4dtqP+NxPPPhcbcpRS0v1oWrCACM1fsYfRkHRGL2Po3Hu8u2xq1eZaT+cfqR
-         jH811JdHZIjBXxi6U1i9hVcQf+uW6nb5QRo4FA6T/ObdK2VVrCZXk6jYktAbiHNYXGli
-         W99sSNsjw06Y8Rg6BvgxHOwzNRoKQtdy/pcx7MtS/Oy7Bl96RBvrq+XFuKe8qg3MKE9k
-         MjywE76uxleDamNQkfPHVNRHoS/VHIrPV2j/E63hOO6UZALLnOnF8BKV7gSfT3vYvXKk
-         9f1w==
+        d=chromium.org; s=google; t=1796750169; x=1797354969; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3ZjnA5Ro/JSOrfp4gCKplrEfGIH2IMPqZT+mFRFX/UY=;
+        b=a5Yy5tQdbQD+V2OwhskSj/Tcou5oX4vG5O5LY/g/547BiBs3QG+Mq9EycAe2Ffqxhf
+         dQtHbWdIkAEJcDZNrv5v79WpbKEX2JYH49rOfkESymXXV0LTeTBHgaHtBa77AxQkKuy2
+         mZUv0PaAQDc3/FreeReSbPGRWXLzuHGzNh0MU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796750104; x=1797354904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0omHIplkmefR20wnm/S4k/MUNS4b05iXjS5hU+KMfpA=;
-        b=ytZXYpRllVbYjT9FupfXMfBkFEzrZu4/VF6gL52RR4qzmQ3V+J3P0FrcCslBBLSPzG
-         tqkbzbdQNi3psg8lFekfNjyAM2DB0nETeEoHptPv2HtZdLmTnJEDC/fgqstlUCgqlRtd
-         1G8X19Db9RFribr7mBrD0rSiVmSIPj5MWu2hGOjhoUqBJmqa7pZcuZ5SaNs1ddPlUZ5n
-         CpWjD4UArqhcdSbj+u5By6EGvrETNztr54WhC2cm4eWxkLzzmxjGWN1Jt7o1POWytQ7U
-         gbieyFMVPs8XhS0bkXBncZ4Y3Sb3F7RAngQAObrVfEWBwzC1eHDcjwugN9Uj9EdcuFV8
-         FKXQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3GYC6LmR/tjqLjbzIc5M7FtTpwV5ZcKrylAX5FBSP6/1h78dQS2gGyj2t0rSE09vSMaF8iTyF348uxMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDRobepkO/lTu40ckOu/i3O4G115MTkQ3fFlJ2OuPwOqlt/i0c
-	SQEqTs21GOCXlsAH62ew9QdWVkGWXbLGey9gPZ0U0FHwWzFMchLGtrgh
-X-Gm-Gg: AZFdTZddkD2bCJVezJYfL5f0l3hZ01jum0xtwzIwzAprcbQEdW3utN8jcPE18HhJ5L7
-	gkY1rFjrN7/YZQl23080SOTI+L4vFqs0evYKyUxM7HKNvO+JnrXS1pX8o7IS/cnS/Ige1aTOTIw
-	G6eTLUfwiEXV3HXa1x/2fLrK9Y4Gto8eBXiqcypWOXMRMX4BYBtgNmZSmkwkow5zk9CDetYhU80
-	ZSBaqu1XzeGrYfvWJZHtpVLiPFoZEhFIrzvUFMp9OcagvaJQ4C+3F2nPSc78UBR4yM+/+qHimDz
-	Rs3tKljBbhtYaKHQ+eSEuT2GLaEh4YCmVK3G2XYg6ZwcpetkBY6D2yzIRIU8feq2BAUsMpRq1PW
-	7I3Ge/wwA75FqslWSmhgeNQBonlahu16N2uJZhXxiQjBz7EFaCqXKAomqOsr82uR5Hv5yFVbTRF
-	hDCx/OYFDAWDb9uhAqUxpwfDnbZQ2OCK1oz12y8gMqNQPBG3o9+wF+JCSkKWyy0w+sk/ZWFsUr0
-	LiCmhQzUt/4M3c8lly+kZtHP5Ei5HCNAeI4WcPCIXfuOhIc9qQPORLD3vPRO3AkSLi8iy4Gcotx
-	eOJtN/1IThiArSHfv7H7PzYqiYC1TxedGu/332ovMyuJZBf7QTOuvvjmmhoJbIG4w/mw94vJVnk
-	4CQ==
-X-Received: by 2002:a05:7301:514a:b0:387:4cfd:2e29 with SMTP id 5a478bee46e88-389bc3a77f2mr147886eec.34.1796750103471;
-        Tue, 08 Dec 2026 09:15:03 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm62276895eec.0.2026.12.08.09.14.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:15:02 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cen Zhang <cenzhang@linux.microsoft.com>,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
-Date: Tue,  8 Dec 2026 09:12:31 -0800
-Message-ID: <20261208171230.2285426-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796750169; x=1797354969;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3ZjnA5Ro/JSOrfp4gCKplrEfGIH2IMPqZT+mFRFX/UY=;
+        b=COcg+emyTP7iAzlVbm7PKrZFOVwEwIeEIvhFIt7qW6snPOk4xVyoNGcfnMzBz6BXUt
+         aEMXIHFqYcKQxHsGxn1G6+DrPwp5UX3VWYG0xu1wq1ZKmjWqtW5Cn3Vh2ffRa9ZR1FP2
+         U+Z94U/MF4XDwUao8xnTJzzpOnptdy5spNdPF1swtJjT1HGw+0CkgZeXQn9hOWT5LPtn
+         st7jNRljnktEX+5mlAp5z7/up15gFBEl7lKdiDIYsPrQ+PDvTErhjLyb4htE6NErFgkc
+         sFPkghNg7F9pMWO44PEXNZwtwWKfU+YicUW3q3F5SKLKzZG0+HWcTpNLn+nE8CRAKOII
+         ImEQ==
+X-Forwarded-Encrypted: i=1; AL+hErEc3stH7qYf/pE5ThFK6qzVBQCU9GH9V4AN1F9RCOQuOxNbJ1D3dzfLmOYoUtulVZ5oInaGtF7wvw+tT90=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+a9WcBDvt3N5mdBqXWXGm7SnS7j3/lCH9uWOTGoLrWikvllmIe
+	S4NCx5Jwd0m5A1SdhIlGzV0f+tF5dC0+Sp6kEWt78jNKBOgvxR1yS96bDDtHVs8TIigATc77a2W
+	IhYp2nJEj
+X-Gm-Gg: AZFdTZcUO4JtqQbEKFp+gdlJNpACQ4pXxLnsQvRQ2fYdGh3xYWc0kVTUBLdq90R8Otl
+	cjrEkFdA0H6FndRZ25PAZddAZD9FaRONDquqGrdHZwxZnAeTeiShnAG6kdfJnKtOutAwa0hVxte
+	cgInHMXg3vJnHA2KtJTdt4uL0c9AyoHP9nrtwzSbRKoopg3iMUCYoViuENBoF5dxUordZy3btNL
+	k4AVptq4cKfbNMiKaLbR+6z7Y8JC4zLs4ZsNe72ZeCPMp6dakRf/obz4S4ykTBm7KFwroJfQheI
+	tmOTt81d8P3se0sDy+hEAZ+AtMmJ1t6jUUE2IjtPNRhu6eL4kPvlQCLcD46ey6zRJVVD6BJTs9E
+	q248f9IvgLggi+L4dF/5vM2YZZdr7LK6Ys8IKOk5VgWwWknRuCNwHkYzSxnRywl5A4W4J3rvKQI
+	e8uZYD4QRSkLsxg9MDawZQHTNiGIGRhsELXgT9uHum4UZ6YWTuOeF4occWBTDv7VllPNCwkhFyj
+	Ei9yx3Us+FZtPScm/1b4NPJLASp9O1bM02zSlXQkoUnElhM57BiHRtXaC7BIOU8I+Dy6ZQ4Wk/L
+	keejoKWDpP4j2KdIHaUNnuXBkSSpcZFCDer6KJXBcfM55UtRAFT2r0E+SayNMIwms/M=
+X-Received: by 2002:a17:907:ea93:b0:c55:47e4:6869 with SMTP id a640c23a62f3a-c559606596cmr16111166b.16.1796750168690;
+        Tue, 08 Dec 2026 09:16:08 -0800 (PST)
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com. [209.85.218.43])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b6f74sm547651266b.39.2026.12.08.09.16.08
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 09:16:08 -0800 (PST)
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55725f83eeso177394166b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:16:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHnGw/pP+xP0ieJL3ZIDyz0A0Ap/0EZaoP5pwCqiyKhIM27d9g7NS/xiWDBnADFWA6d8VEwkvpIXMMBALU=@vger.kernel.org
+X-Received: by 2002:a05:6000:18a4:b0:48f:bcbf:26fc with SMTP id
+ ffacd0b85a97d-4d1ecced498mr30253774f8f.53.1796749674039; Tue, 08 Dec 2026
+ 09:07:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,110 +93,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207221902.1761867-1-dianders@chromium.org>
+ <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid> <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
+In-Reply-To: <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
+From: Doug Anderson <dianders@chromium.org>
+Date: Tue, 8 Dec 2026 09:07:42 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p2T5SZhAn7Allkfx8RJTsypZH-y76L5PP-Ms6yZN_hcYJ5QijOApscEwk
+Message-ID: <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
+Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
+ mailbox bindings
+To: Tudor Ambarus <tudor.ambarus@linaro.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>, 
+	Joonwon Kang <joonwonkang@google.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Subhash Jadavani <sjadavani@google.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-samsung-soc@vger.kernel.org, Juan Yescas <jyescas@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
-When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
-attached under a locked classful parent, gen_new_estimator() saves
-sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
-qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
+Hi,
 
-Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
-namespace:
+On Tue, Dec 8, 2026 at 8:05 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
+>
+> > +  The "host" of an MBA instance has full access to everything in the MBA
+> > +  instance. It can access its own private set of "host" MBA registers, the
+> > +  "global" MBA registers, and all of the "client" MBA registers.
+>
+> would it worth to specify that the global registers are read only?
 
-  tc qdisc add dev lo root handle 1: prio
-  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast
+Yes, clarifying that makes sense. In hardware, almost all of the global
+registers are read-only identification and configuration registers
+(version, mailbox count, per-mailbox buffer sizes, etc.); there is a
+clock-gating override register in the global space as well, though
+clients only ever read from this region. I'll clarify in the description
+that the global registers are read-only from the client's perspective
+and expose hardware configuration.
 
-est_timer() then reads the freed per-CPU stats on every tick. Because
-per-CPU memory is not KASAN-instrumented, those reads stay silent until
-a freed dynamic per-CPU chunk is reclaimed and unmapped, at which point
-est_timer() faults in softirq context:
 
-  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)
-  Call Trace:
-   <IRQ>
-   est_fetch_counters (net/core/gen_estimator.c:69)
-   est_timer (net/core/gen_estimator.c:83)
-   call_timer_fn (kernel/time/timer.c:1749)
-   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)
-   run_timer_softirq (kernel/time/timer.c:2387)
-   handle_softirqs (kernel/softirq.c:669)
-   __irq_exit_rcu (kernel/softirq.c:786)
-   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
-   </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+> > +properties:
+> > +  compatible:
+> > +    const: google,lga-mailbox-array
+> > +
+> > +  reg:
+> > +    items:
+> > +      - description: Host registers (not accessible to client)
+>
+> why an AP-inaccessible host region is described?
 
-Pass the parent qdisc to qdisc_create() and clear NOLOCK right after
-qdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and
-falls back to &sch->bstats. Keep the check in qdisc_graft() for stable
-trees predating commit bc50835e83f6 ("net: sched: Disallow replacing of
-child qdisc from one parent to another").
+Originally this was forward-looking: in newer SoCs the global register
+space goes away completely, leaving only the host and client spaces, and
+I thought keeping the host region in `reg` was needed so the MBA node
+would still have a unit address.
 
-Found with an LLM-assisted code review (also reported earlier by Cen
-Zhang) and reproduced in QEMU on an unmodified kernel. Tested with the
-reproducer in QEMU; tdc selftests were not run.
+Reconsidering it after your question, dropping the host region makes
+more sense:
+1. Even on Laguna, the GSA MBA instance puts the host behind a dedicated
+   isolated APB port, so its host registers aren't even mapped into the
+   AP's address space (the AP only sees global at 0x0e000000 and clients
+   starting at 0x0e010000).
+2. For future SoCs without a global region, omitting `reg` on the parent
+   and keeping a non-empty `ranges` still gives the MBA node a valid
+   unit address from the parent-bus address in `ranges` (matching
+   existing bindings like `samsung,exynos-dwc3.yaml`).
 
-Fixes: 8a53e616de29 ("net: sched: when clearing NOLOCK, clear TCQ_F_CPUSTATS, too")
-Reported-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
-Link: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
-v2:
-  - Pick up Cen Zhang's v1 and credit via Reported-by/Link.
-  - Leave qdisc_clear_nolock() in qdisc_graft() for stable trees and
-    defer removing it to net-next (Jamal).
-  - Note the CAP_NET_ADMIN requirement and add the tc commands to the
-    commit message (Jamal).
+Since these bindings explicitly describe the MBA from a single client's
+point of view, I'll drop the host region from `reg` in v4 so `reg` only
+describes the global registers.
 
-v1: https://lore.kernel.org/netdev/20261030030453.31928-1-cenzhang@linux.microsoft.com/
- net/sched/sch_api.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index f36c41224bcc..6e3ecd1782f6 100644
---- a/net/sched/sch_api.c
-+++ b/net/sched/sch_api.c
-@@ -1327,7 +1327,7 @@ static int qdisc_block_indexes_set(struct Qdisc *sch, struct nlattr **tca,
- 
- static struct Qdisc *qdisc_create(struct net_device *dev,
- 				  struct netdev_queue *dev_queue,
--				  u32 parent, u32 handle,
-+				  struct Qdisc *p, u32 parent, u32 handle,
- 				  struct nlattr **tca, int *errp,
- 				  struct netlink_ext_ack *extack)
- {
-@@ -1351,6 +1351,8 @@ static struct Qdisc *qdisc_create(struct net_device *dev,
- 	}
- 
- 	sch->parent = parent;
-+	if (p && (sch->flags & TCQ_F_NOLOCK) && !(p->flags & TCQ_F_NOLOCK))
-+		qdisc_clear_nolock(sch);
- 
- 	if (handle == TC_H_INGRESS) {
- 		if (!(sch->flags & TCQ_F_INGRESS)) {
-@@ -1817,7 +1819,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
- create_n_graft2:
- 	if (clid == TC_H_INGRESS) {
- 		if (dev_ingress_queue(dev)) {
--			q = qdisc_create(dev, dev_ingress_queue(dev),
-+			q = qdisc_create(dev, dev_ingress_queue(dev), NULL,
- 					 tcm->tcm_parent, tcm->tcm_parent,
- 					 tca, &err, extack);
- 		} else {
-@@ -1834,7 +1836,7 @@ static int __tc_modify_qdisc(struct sk_buff *skb, struct nlmsghdr *n,
- 		else
- 			dev_queue = netdev_get_tx_queue(dev, 0);
- 
--		q = qdisc_create(dev, dev_queue,
-+		q = qdisc_create(dev, dev_queue, p,
- 				 tcm->tcm_parent, tcm->tcm_handle,
- 				 tca, &err, extack);
- 	}
+> > +      - description: Global registers
+>
+> if both items stay, maybe add reg-names too?
 
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
--- 
-2.56.1
+With the host region dropped, `reg` only has a single entry
+(`maxItems: 1`) for the global registers, so `reg-names` won't be
+needed.
 
+
+> > +  ranges: true
+>
+> ranges: true allows any number of entries. A maxItems: 1 would document the
+> single client region
+
+Sounds good, I'll change `ranges` to `maxItems: 1` in v4.
+
+
+> > +      reg:
+> > +        maxItems: 1
+> > +        description:
+> > +          Offset and size of this mailbox's client register window within
+> > +          the region mapped by `ranges`. Must be a 0x1000-byte aligned
+>
+> can we make the dt schema check this constraint?
+
+Yes, `dtschema` accepts `multipleOf: 0x1000` on the first cell of the
+child `reg` entry, and we can also tighten the child `patternProperties`
+regex to `^mailbox@(0|[1-9a-f][0-9a-f]*000)$`. I tested both with
+`dt-doc-validate` and `dt-validate` and they catch unaligned offsets
+cleanly. I'll add that in v4.
+
+
+> > +      google,rx-payload-words:
+> > +        $ref: /schemas/types.yaml#/definitions/uint32
+> > +        maximum: 256
+> > +        default: 0
+> > +        description:
+> > +          The number of 32-bit words in each mailbox message from the remote
+> > +          processor. May be 0 for doorbell-only. If not specified this is
+> > +          assumed to be 0.
+>
+> ("If not specified this is assumed to be 0"); default: 0 already says that
+
+I'll drop the redundant sentence.
+
+
+> > +      google,mba-queue-mode:
+>
+> so google,tx-payload-word implies google,mba-queue-mode but
+> google,rx-payload-word doesn't.
+>
+> Would it be cleared to encode the convention directly, e.g.
+> google,tx-queue-payload-words,
+> google,rx-queue-payload-words,
+> google,rx-payload-words
+>
+> Or maybe have a single convention property, e.g.
+> google,mailbox-mode = "rx", "tx", "half-duplex", "rx-queue", "tx-queue",
+> and google,payload-words.
+
+Agreed that the asymmetry in v3 (where `google,tx-payload-words` implies
+queue mode while `google,rx-payload-words` does not) is a bit awkward.
+
+Between your two suggestions, the first option
+(`google,tx-queue-payload-words`, `google,rx-queue-payload-words`, and
+`google,rx-payload-words`, dropping `google,mba-queue-mode` and making
+the three mutually exclusive) looks cleaner to me:
+- Each queued mailbox only needs a single self-describing property
+  instead of pairing a payload size with a separate boolean.
+- With `google,mailbox-mode` + `google,payload-words`, `"half-duplex"`
+  is somewhat ambiguous because non-queue TX payloads can vary in size
+  per transfer (specified by the client driver at send time), whereas
+  only RX needs a fixed word count in DT so the ISR knows how many words
+  to read. Also, `google,payload-words` wouldn't apply to `"tx"`, and
+  bidirectional doorbell-only mailboxes (which don't use shared memory
+  at all) don't fit cleanly into `"half-duplex"` without adding more
+  mode strings.
+
+Does going with `google,tx-queue-payload-words`,
+`google,rx-queue-payload-words`, and `google,rx-payload-words` sound
+good to you?
+
+
+> > +        mailbox-array@5240000 {
+>
+> mailbox-array isn't a generic node name. Shall we use mailbox?
+
+I guess? I don't feel super strongly about it, but to me it feels
+weird to call this a "mailbox" since it isn't a mailbox itself.
+It's just the overall container of a bunch of mailboxes.
+
+Do any DT maintainer folks have any opinion here? I guess if I
+don't hear anything I'll change this to mailbox@ as suggested.
+
+
+> > +            reg = <0x0 0x05240000 0x0 0x00010000>,
+> > +                  <0x0 0x05250000 0x0 0x00010000>;
+> > +            ranges = <0x0 0x0 0x05260000 0x00020000>;
+>
+> if host, global and client regions are always contiguous within
+> an instance, we could have a single reg covering the whole block.
+> Is the layout fixed?
+
+Two reasons to keep the parent `reg` separate from the client `ranges`:
+1. As noted above, the host region is not always mapped into the AP's
+   address space (for GSA on Laguna, the AP only sees global and
+   client).
+2. On Laguna the global (64 KiB) and client (4 KiB per mailbox) regions
+   are contiguous, but individual 4 KiB client slots are
+   firewall-protected and may belong to other processors or security
+   realms (such as TF-A, GDMC, or AOC). Keeping the client space in
+   `ranges` and giving each AP-accessible sub-node its own `reg` means
+   Linux only describes and maps the slots it actually owns, and avoids
+   overlapping parent and child `reg` windows (which would conflict with
+   `devm_of_iomap()` claiming each child's resource).
+
+With the host region dropped, the parent's `reg` will just cover the
+global registers (`0x10000` bytes) and `ranges` will map the client
+region.
+
+
+> > +            mailbox@5000 {
+> > +                reg = <0x5000 0x1000>;
+> > +                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
+> > +
+> > +                #mbox-cells = <0>;
+>
+> direction isn't described for non-queue mailboxes. This could be
+> doorbell-only, variable size TX or half duplex.
+> google,mailbox-mode and google,payload-words would work here too.
+
+That's intentional for non-queue mailboxes. Unlike queue mode (where TX
+vs RX changes how the controller sets up virtual channels, queue
+tracking, and IRQ masks), in non-queue mode the hardware is symmetric
+and the controller driver doesn't need to distinguish between
+doorbell-only, variable-size TX, and half-duplex with 0-word RX. The
+client driver passes the TX payload size on each transfer, so the only
+thing the controller needs from DT is how many words to read on an RX
+interrupt (0 by default).
+
+I can add brief comments in the example above `mailbox@4000` and
+`mailbox@5000` to make it clearer what conventions they illustrate.
+
+Thanks for the review!
+
+-Doug
