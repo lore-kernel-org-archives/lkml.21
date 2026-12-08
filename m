@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722571;
-	b=0/M9KgxL2UgxJnkLPcgTd80Yj409Tc4u8WsUvXDPK25Tlbp+lrInfSlA/aTkoAgHwiyT
-	 1AWI12NNXFw9ZHdqYp26l9Yr1xSbahMfhfMfC1m9nvf5V0vyaYOQwtrk4WQm0On5kHh8L
-	 jqDQ+JTLY9L9OpI3A4huNN/U64TjlyXokYMehStKBv7U508m9CIs6yIUJbJBM0AvJJiSP
-	 lR/m55iRcqkxZ4pJjbb9RWp/AA4y9beZlHjqaRUMps51r0nzAXbiIw74z3DTK5/twOIXX
-	 FFBT8/ydUBVk8gmZNse92zbMRLmsBT4ZXeckW+MxxNhDNSYDwx4DhCENjc1rSqEyltQ==
+	t=1796722577;
+	b=Z8YKlrcuhBA3I8LgMI8SmRnhQMbCOulep1VKOCceRnDkoTqEQQaEdctpcq313BmGoTKY
+	 lP8pLjdN3m2vSK/cYXc5NU2DId6GSs3kRBnMrG0Ug2AsVH997q7FT1W0u4FL79lD/qIpo
+	 Iai2Xil0T2Ddy9uoP4Es7FaL10fMTrc5SK67MnsQzmcYhSxaMUgYtf/9W8rwYDt/a1EiW
+	 iRqmCz4JYoJ6yululQwO1Inc0RAuixH6ynVp26n04MUarnVKmydYfEMRIHkihtEPlhbQ8
+	 TD+jinAk0PTPMsNVAD5nMXCPJZPUujy8vSv02OO9G/8UvR6dvt+qCqCvw6U5eUNJKUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722571;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=x0Muz1utoDCsWm1fSZv04n0VELDFcs5acTWlSsAuj70=;
-	b=Kc2ZrN9wvykbe43hPPfa0IPk6E1N0golpWsgkcmAle+OU+/wVe/dypxJ2dAY6CfsgV5A
-	 lWqkuHoaf4fq0DAMdOUmQ6RlR4sK4+TN2w9ts7wkuCwcGJIk0ma8EPGQ1M9v7tsrFPXhv
-	 SOtdj8OHEotiHkj/W6P+4yAiBJbcOU/9+Tv9k2vRgw+5trzt0wq6LWDkt+n2b4lCG9/1c
-	 /JfM0jSY/7cPyN5R0zmQ7IlopEGr8WgE0Q2n9PKRxKRewteDoDyUddGGRdWXcqr2pC4wT
-	 WF7DLOl2vMD+/nDBWK5S1NrgTrU69r7HeHUPADZD2xz2ihKroLEqNyIiOpvFaE1irjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722577;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=fB4He/CsunJerB36KIZCdopesjLZ56uv2AwygOh7HUY=;
+	b=rBRPyUO6pKK+y8ZOeI5jS5JO76cKYbKelg6VPVekyaM4TbnAezAV74YNoBfcq6wI4aaf
+	 aV3HbQ8kpdImw7FJHYlLnDnf1wv9wSYWlg052ea/UHmYj/kPD5ybbZFJodgWEFlMzlNSt
+	 b9BwYE0AdULuKnzD2xycdiwgPgEpHmdlN6/p+BE1H5bRUmQ4szfL6tHH58VTHrJQCHyNs
+	 WeZwqHCkSZy580aBxZFJE0OSFOLYizieIh6XW1m3Ru6EKpChlrls9TbBUgYattcqYo1pj
+	 ADIZQBYEDs1rXrd56asq60Sse4hGtWlMBDVoWhHLWyinEFbmbWY7xLuaLMwmPofCOmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9cx22Ra;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Sh0NAIfO;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7FE606A31D;
-	Tue,  8 Dec 2026 09:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F638606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 09:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F638606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9cx22Ra
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA171F0092B;
-	Tue,  8 Dec 2026 09:36:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722571;
-	bh=x0Muz1utoDCsWm1fSZv04n0VELDFcs5acTWlSsAuj70=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c9cx22RaVufFC4D1DhDQY4XWhnNTfVL3pga2DNb74J3cNroPTnzt7PsXn5oSV9vbj
-	 G1hH4K8dxFUARsaDS69Zpzi7oFQBTz1L/7mGvsiGn/OmgfnhoRWYZRyxWfWCTWJvDX
-	 dRQpH6bVXa+H/WskjM4kJ9EbqmqXZHh7BPVqpldj780yBUaA93335Z7p5EMfCdd50G
-	 mm9zWL42LHR98rMjHs6OfylDFWl3mR+arKf2RrsJok1AvAghPD31kfllmHDc+pIYGB
-	 4Ma0GJ2yGABS6r6Y7gpJ4a2AdaZk8mGGciUY5Hx7Fi1rgzQ6F2+giFfTgTZTI6ofkO
-	 hI6bD2U44oaeQ==
-Message-ID: <5a97c037-8e74-4781-848c-37de5dd261b7@kernel.org>
-Date: Tue, 8 Dec 2026 10:36:08 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Sh0NAIfO
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUhn33167929;
+	Tue, 8 Dec 2026 09:35:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=fB4He/
+	CsunJerB36KIZCdopesjLZ56uv2AwygOh7HUY=; b=Sh0NAIfOHaIVHx/DsrJPMI
+	GLvwZ3dc/8Mzw6fSbm4nHyMruJHVEYwdXHaqx5fxPIS4aJfxJNvjLhkVdxgT6Lsm
+	tlr1E7IhAAdaUYKnL0waQfLe18OxaYq7/4TcLF3FMDGILw/gQFTqSR4YdAf/2578
+	HMakU/QCgFlHX1d2rldRRXUj/yr4qrGWtamD8AEpIKq9Jqs3cPr0G3E0nIH4Bj8B
+	bQaNB2R9xk5xcx9/s/zAsTOJ1/lFKVqacNWXMh3PRUTT6MyCWMQ3VXOjAaNMnJP0
+	695XblYu8Ow3Mk2f/OmHgAByF/hKZHge18uJF7Y68FGWORvUdbkxnl+WnJvRxA7A
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca435jat-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:35:57 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88fN324102899;
+	Tue, 8 Dec 2026 09:35:57 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh9sgf-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 09:35:56 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89ZqHR32047736
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 09:35:52 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C966620043;
+	Tue,  8 Dec 2026 09:35:52 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D451720040;
+	Tue,  8 Dec 2026 09:35:50 +0000 (GMT)
+Received: from [9.124.214.224] (unknown [9.124.214.224])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 09:35:50 +0000 (GMT)
+Message-ID: <43101eb7-0e7f-40cd-a49e-c53b5aece66d@linux.ibm.com>
+Date: Tue, 8 Dec 2026 15:05:49 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,140 +86,111 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] devm-helpers: Disable work instead of cancelling it on
- detach
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>,
- Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208003708.568232-1-ericyunlinchiang@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261208003708.568232-1-ericyunlinchiang@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 4/7] powerpc/numa: Allow coregroup detection when NUMA is
+ disabled
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Peter Zijlstra <peterz@infradead.org>, linux-kernel@vger.kernel.org
+References: <20261016110412.1380298-1-srikar@linux.ibm.com>
+ <20261016110412.1380298-5-srikar@linux.ibm.com>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261016110412.1380298-5-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXxIsRX6ae0bak
+ /zKVwS5WMF0Kp3OhrkkzpBpzs4vzUD1yqgD9IX/DcjnoZQXJXtu59XFHuHEw9aRHRN8xrPq6IHi
+ ER0cs27+MS/wW11Vv/SQCaoDQsCymDFGzhY0plTTqPRd3r3QEj3EHv9ZzxXjCXnx/lWq1xbDTfj
+ VtYHu1fr2VagF2i1ASm4SBOqaFJRPh2KPwebxQwUpgp/1bOQUnsVmyPmaCFyz6uwqE4CSmNO4jj
+ orE+vMmXGPW5Pj1hGgUqZORKEPKYhDlwDWsQJYs0A216A5k0helgJ091nFWwRnq3EZ3/n5/xchm
+ MPnmcV2T6P7jhltI5jmBx+3JjUvaSOoy9WY3ng84NNg+kd5PXdEaVu+PKh11CEODDojAl1Hq/PH
+ u9DVOCVOwZwwJPgBt3LX37FCvR76IJCukvxN2fHaq7/4NiDLsKEQAyYHwKdrwJ+Pug6VidfyYVo
+ gEVy9sid8Tz/vMxim0Q==
+X-Proofpoint-GUID: dfR_kk34G7fmdgROrhbPRuaFmUX0QCDD
+X-Proofpoint-ORIG-GUID: Lx1le-RB6D3DxuakZBLaUGN7VZMozuCt
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b17cf7e cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=2SuEtwqhtrpOfxiyj88A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX6tXZ4q9sNBgv
+ vkjByUwMs2O2ESa7glQzTCIs4Ii02HQ9eyeVbc2SSec1h7YrzkHdA6pdIxP0oe4TKOg7U9vyCTy
+ /1nBGQulptHwEatpSmzPqDYqCfs2ydE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
 
-Hi,
 
-On 8-Dec-26 01:37, Eric Yun Lin Chiang wrote:
-> A driver must set up a work with devm_(delayed_)work_autocancel() before
-> anything that can queue it, such as an IRQ or a power supply. Doing it
-> the other way around is a driver bug: the source can queue the work
-> before it is initialised, and since devres releases in reverse order,
-> the source is still live after the work has been cancelled on detach
-> and can queue it again, to run after the driver's devm memory is freed.
+
+On 10/16/26 4:34 PM, Srikar Dronamraju wrote:
+> parse_numa_properties() currently returns immediately when NUMA is
+> disabled, which also prevents CPU associativity from being parsed for
+> coregroup information.
 > 
-> Such drivers have to be fixed; this change only makes the helpers more
-> robust against the bug, it does not make that order correct. Make the
-> helpers use disable_work_sync() and disable_delayed_work_sync(), so that
-> when a driver gets the order wrong, a late queue is dropped instead of
-> running the work on freed memory. The next probe initialises the work
-> again, which re-enables it. Say both in the kernel-doc.
+
+Yes. This is good refactor. Clubbing it with numa_disabled was confusing.
+
+> Move the numa_enabled check after CPU associativity processing so that
+> coregroup topology can still be detected. Keep node onlining conditional
+> on NUMA being enabled and return before processing memory and PCI NUMA
+> information when NUMA is disabled.
 > 
-> Link: https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
-> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+> This allows coregroup topology to be initialized independently of NUMA
+> node topology.
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+
 > ---
-> Changes in v2:
-> - Not RFC any more.
-> - Reworded the commit message and kernel-doc as Hans asked: setting up
->   a source before the work is a driver bug, and disabling the work only
->   makes the helpers robust against it. The existing kernel-doc lines
->   are unchanged; each helper gets one new paragraph.
+>   arch/powerpc/mm/numa.c | 12 ++++++------
+>   1 file changed, 6 insertions(+), 6 deletions(-)
+> 
+> diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
+> index 7cb37cb0c5db..ffdb07b995a8 100644
+> --- a/arch/powerpc/mm/numa.c
+> +++ b/arch/powerpc/mm/numa.c
+> @@ -925,11 +925,6 @@ static int __init parse_numa_properties(void)
+>   	const __be32 *associativity;
+>   	unsigned long i;
+>   
+> -	if (numa_enabled == 0) {
+> -		pr_warn("disabled by user\n");
+> -		return -1;
+> -	}
+> -
+>   	primary_domain_index = find_primary_domain_index();
+>   
+>   	if (primary_domain_index < 0) {
+> @@ -985,10 +980,15 @@ static int __init parse_numa_properties(void)
+>   		}
+>   
+>   		/* node_set_online() is an UB if 'nid' is negative */
+> -		if (likely(nid >= 0))
+> +		if (likely(nid >= 0) && numa_enabled)
 
-Thanks, patch looks good to me. Also great to see the new kernel-doc
-paragraphs warning people about the potential bug.
+You don't need additional numa_enabled check. On !numa_enabled case
+associativity_to_nid will return NUMA_NO_NODE (== -1)
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-> - Dropped the comparison with the comment at the top of the header: as
->   Matti pointed out, that comment is about mixing remove() and devm
->   cleanup, which is a separate problem from the initialisation order.
-> - Dropped the list of affected drivers. They are fixed separately, and
->   neither side depends on the other:
->   regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
->   power: supply: generic-adc-battery: Initialise work before psy registration
->   power: supply: adc-battery-helper: Initialise work before psy registration
-> - v1: https://lore.kernel.org/r/20261207005417.2257231-1-ericyunlinchiang@gmail.com
-> 
-> A queue attempt after detach is now dropped instead of run. None of the
-> 66 in-tree users queues and expects the work to run after its own
-> autocancel action; their flushes are all in probe, remove(), suspend,
-> resume or shutdown.
-> 
-> Tested: the local KUnit test from v1, rerun on v7.4-rc6 under UML with
-> KASAN. A device-managed timer that queues the work is set up before
-> devm_work_autocancel() and keeps queueing while the device is
-> unregistered. Without this patch KASAN reports slab-use-after-free in
-> 3 of 3 runs, with it in none. With the source set up after the helper
-> both are clean, and unbinding and binding again still lets the second
-> probe queue the work. Built all 66 users with allmodconfig W=1 on
-> x86_64, and the 61 of them that build on ARM: no new warnings.
-> 
-> Also run on an AST2600 BMC (Linux 6.18, no KASAN): an out-of-tree module
-> built once against each header, with the same source-before-helper
-> order and the work counted after the autocancel action. Old header: the
-> work was queued and ran after detach in 5 of 5 runs (40 times in all);
-> new header: 0. Re-probing ran the work normally with both.
-> 
-> This change was prepared with the help of an AI coding assistant
-> (Claude); I reviewed it and stand behind it.
-> 
->  include/linux/devm-helpers.h | 16 ++++++++++++++--
->  1 file changed, 14 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/devm-helpers.h b/include/linux/devm-helpers.h
-> index 708ca9131..f79eca15d 100644
-> --- a/include/linux/devm-helpers.h
-> +++ b/include/linux/devm-helpers.h
-> @@ -28,7 +28,7 @@
->  
->  static inline void devm_delayed_work_drop(void *res)
->  {
-> -	cancel_delayed_work_sync(res);
-> +	disable_delayed_work_sync(res);
->  }
->  
->  /**
-> @@ -42,6 +42,12 @@ static inline void devm_delayed_work_drop(void *res)
->   * driver is detached to avoid accessing removed resources.
->   * devm_delayed_work_autocancel() can be used to omit the explicit
->   * cancellation when driver is detached.
-> + *
-> + * Call this before setting up anything that may queue the work, such as an
-> + * IRQ or a power supply. Setting such a source up first is a driver bug: it
-> + * can queue the work before it is initialized. The work is disabled rather
-> + * than only cancelled on detach, so that such a bug cannot also make the work
-> + * run after the driver's resources are released.
->   */
->  static inline int devm_delayed_work_autocancel(struct device *dev,
->  					       struct delayed_work *w,
-> @@ -53,7 +59,7 @@ static inline int devm_delayed_work_autocancel(struct device *dev,
->  
->  static inline void devm_work_drop(void *res)
->  {
-> -	cancel_work_sync(res);
-> +	disable_work_sync(res);
->  }
->  
->  /**
-> @@ -67,6 +73,12 @@ static inline void devm_work_drop(void *res)
->   * is detached to avoid accessing removed resources.
->   * devm_work_autocancel() can be used to omit the explicit
->   * cancellation when driver is detached.
-> + *
-> + * Call this before setting up anything that may queue the work, such as an
-> + * IRQ or a power supply. Setting such a source up first is a driver bug: it
-> + * can queue the work before it is initialized. The work is disabled rather
-> + * than only cancelled on detach, so that such a bug cannot also make the work
-> + * run after the driver's resources are released.
->   */
->  static inline int devm_work_autocancel(struct device *dev,
->  				       struct work_struct *w,
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+>   			node_set_online(nid);
+>   	}
+>   
+> +	if (numa_enabled == 0) {
+> +		pr_warn("disabled by user\n");
+> +		return -1;
+> +	}
+> +
+>   	get_n_mem_cells(&n_mem_addr_cells, &n_mem_size_cells);
+>   
+>   	for_each_node_by_type(memory, "memory") {
 
