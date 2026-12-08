@@ -1,68 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691383;
-	b=3ACyR9jNOTu/wFCf26hXaGoiYfIQKDBHMaQVHJFSxROpX1wX+oD+Ja3GSNiGhJnu+SSg
-	 ivvhb3f0KGjje2rItmY2UHHwngHsrxO5ZhIIKD3wBz2Uy7s2VNUCn7E7C568d8C9jbQ6P
-	 4Bq13LA9CXRfOyvQRbuq4TBprCbfJgpZlCfbAKqg9mO6zf4g0WgYB6J+donY1TiGttPHq
-	 HEAAj0pw/V5TpN8lCFiPsysmJZRVLeL+eK45VcNHOmGjyP9MXzq79JM2F7dCzBTnhkT3e
-	 zb2VC/nagg/awTNPz4xbR+D9dGRUoQWVrSyS7v6HvvCiGDvqh7P9XP+cgJcHkrf+7ew==
+	t=1796691423;
+	b=DgHD9QjA9eEF80sR6tKQelRHv9SJWaWIRhf3la49+F9d2xs/vwaubbmPRB8gPncW90Cl
+	 p0R1ec0K6sxxaF2cdXGP66LQkmKe0dWKZJVaAdedFRvAWmXRF+2P1yOWX2SzSAgGuSELL
+	 X+fe+rZ1BfgiBuS9ENpqt8DoxO+fcY3kO05biLRglzK6EkUmmk1+9JzNblOCYrBI0gBr2
+	 K6mrD+OsPX076E41b65WCC8TZHVZ0kRyO1EB+gd/8ro2ZP6PSalUxjY3PNiDkf8cysZkP
+	 CQZcPnyL3gUBhv3fINY/cI8mlALigTKPdgIpm+hYeN9EwOFkP8MPg1yg0F9qxD+KsqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691383;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pT2HP42PI3nx91GOJohkuoC38ZK7BrPDrJO/txGNQgA=;
-	b=0DDNPE89MnAXV0UdyPRGP1HbaHcXZHo05pTxg29SuHhl89608uv7flbqrdUHKCUaRByf
-	 uQPdoH+ZK0cw6Yas+QhuvNn/1YfrSVaDI3vJxnCN9HJ0bnBFdus+TcyxT4hwxr8jfDmRi
-	 AQP9T2+wigEVxsCGZYedWnhtIYET1iHQZJWgn/5A9Z8LVvgAb/odYsK3r3gR0Q7L9m3rn
-	 H4jnSReeSOS3XqyRloXLZT9t2NA4824wEXdCc6SeXiUoa/ERqrIc8KiKj14M2OvZa6O1L
-	 7R1pSXBpc7kGpAiJeLcRXYKrW3ADo/1riMXyAgaHD7pV0Nb29K5GEHMum1n1zT1BVFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691423;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xkOje4nBMyjyhozYD4lyAnwlcoKeYnzPFR40Ju8ku/4=;
+	b=nH0PTlyrfsgfThlkDcoGxMPdUKVDXpYOKIIumf5MZE6kuCN0rV6Mv8/ca+P1LWbXeF0N
+	 mJGfkP41I2XtQpJSjxyDRWs8ufBh+TtUypS3kI5UqK1lx1YD7v1Ts1NcOJLBQgsmvW1Lf
+	 9TajblS44rPq7s4/3bP87lynHQc/bngScXKKuX0AcEkJYevkTK8zfPsrwbOkZevk1OYUH
+	 ZHEb3FFjWbDPB5WCjA4Nnxay6mAgmgiutNedfH5t4/26DQMOMpoiZJMt8mAG+VcsOkiGr
+	 2qhA1P41PT/VR3lsP34N1CI1CtY3/oYERWK1Mcvjkepab5ohsqSXtM4CTkyC0inaAxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2V7p9aI;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EESqRAff;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081EB606A31D;
-	Tue,  8 Dec 2026 00:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 081EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B50606A339;
+	Tue,  8 Dec 2026 00:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2V7p9aI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796691383; x=1828227383;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=pT2HP42PI3nx91GOJohkuoC38ZK7BrPDrJO/txGNQgA=;
-  b=U2V7p9aI6QRvHO4+HMXB9ut5dhymlN/lBImZh4EYV+/TpejJmIayucvl
-   woIT3Agm9gmt5ApPV5Hvt2wkBgj0Y7pLu7FbVv4sWSzYmPXGwxlL7Yv/F
-   lb8pyBH2/KG72B0uX6svliJFKS8cDpjInSqmRPQCbuqjL9b0I8XiTaK8o
-   UcPM9CsN9TEoq3kLscJsdaHa671hTnL80AGgKgvKDlc/RikFrj5lHqkng
-   Tk5tQj7qMpV24FPK4l9YpAsNR0WYrtyqZ80upXwkHqyJmWePMVysV8G0O
-   fm33+DgGASdvIYhrofoWVQgqyNqqeMB8TcQJNoD0qj82HaqaNqs4a9AkH
-   Q==;
-X-CSE-ConnectionGUID: JSGEOXTMTWKDZfDyaSow+A==
-X-CSE-MsgGUID: Qj69qW+0QHSW4m9k+cb9Og==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5667975"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5667975"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:56:22 -0800
-X-CSE-ConnectionGUID: e1gMMqmWSGCgs71ogT1E/Q==
-X-CSE-MsgGUID: baCGXZlQS26th5TAdO/uiA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15362981"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.108.159]) ([10.125.108.159])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:56:21 -0800
-Message-ID: <aa2ad102-6e57-4450-8755-1ccc84336a50@intel.com>
-Date: Mon, 7 Dec 2026 17:56:20 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EESqRAff
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E331F00A04;
+	Tue,  8 Dec 2026 00:57:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796691422;
+	bh=xkOje4nBMyjyhozYD4lyAnwlcoKeYnzPFR40Ju8ku/4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EESqRAffJr5L0v2YB85YVqBrxwx1y0JiCbZ8emXKps/OXLNWYLb/iTzFeshZyX/nw
+	 IKaIVKtFwaqCxghTPp+x4LFbesmcpE/6wgIYWGqEOdh5L/hlz4/K2tbtv4ebHt5kSS
+	 FiB9Sa5tZeRV/st9P1NB+UR3NI1LxfowGdwAZmS/7WY0A+3GofYXCT2VOIL953QoOU
+	 DzNAHZfhubFqxJx0JtT28ru/QJCzqrXCLGKsYrDq/QR87RPsJonKQh6dk6q7oGXdtg
+	 M2GcrhNGUWbGn55HBWzCq8vJQnu1of9WzIsqxX5r8AiAFH9xbPon64xF/T+6Gaj/Gv
+	 UQaP0yfGjJy/w==
+Date: Mon, 07 Dec 2026 14:57:01 -1000
+Message-ID: <de52814856da3287b353abc48ca64358@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Changwoo Min <changwoo@igalia.com>
+Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/6] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+In-Reply-To: <20261206053728.2026272-4-changwoo@igalia.com>
+References: <20261206053728.2026272-1-changwoo@igalia.com> <20261206053728.2026272-4-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,86 +57,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] cxl/region: Reject freeing the HPA of a region with
- attached targets
-To: junho.cha@xcena.com, linux-cxl@vger.kernel.org
-Cc: Ira Weiny <iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Jonathan Cameron <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>,
- linux-kernel@vger.kernel.org, Ben Cheatham <benjamin.cheatham@amd.com>,
- Alison Schofield <alison.schofield@intel.com>, Li Ming
- <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>
-References: <20261203-junhomax-fix-cxl-region-free-hpa-targets-v2-1-a2d3f70ceed8@xcena.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261203-junhomax-fix-cxl-region-free-hpa-targets-v2-1-a2d3f70ceed8@xcena.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
+Hello, Changwoo.
 
+On Sun, Dec 06, 2026 at 02:37:25PM +0900, Changwoo Min wrote:
+> +	/*
+> +	 * Not in scx_reset_task_fields(), which also runs when @p leaves the
+> +	 * ext class. The value stays until @p leaves @sch.
+> +	 */
+> +	WRITE_ONCE(p->scx.bpf_priv, 0);
 
-On 12/3/26 1:31 AM, Junho Cha via B4 Relay wrote:
-> From: Junho Cha <junho.cha@xcena.com>
-> 
-> free_hpa() only refuses once the region is CXL_CONFIG_ACTIVE. With
-> some targets attached, root can write 0 to size, which returns the
-> region to CXL_CONFIG_IDLE and lets interleave_ways,
-> interleave_granularity and size change while the attached endpoint
-> decoders keep their old settings.
-> 
-> The region can then be committed with endpoint decoders that do not
-> match it. If interleave_ways shrinks so that an attached target's
-> position is out of range, attaching targets until nr_targets reaches
-> the new interleave_ways can lead to a NULL dereference in
-> cxl_region_setup_targets(). Deleting the region and later unbinding
-> that target's memdev can lead to a use-after-free in
-> __cxl_decoder_detach(). All three were reproduced with cxl_test.
-> 
-> Refuse to free the HPA while any target is attached, and drop the
-> CXL_CONFIG_ACTIVE check, since a region reaches that state only once
-> all of its targets are attached. libcxl never writes 0 to size, so
-> cxl-cli is not affected.
-> 
-> Fixes: 384e624bb211 ("cxl/region: Attach endpoint decoders")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Junho Cha <junho.cha@xcena.com>
+ops.init_task() should be able to set the value. @p may still be on another
+scheduler when ops.init_task() runs, so the value would have to be staged
+and then installed when the ownership switches. Maybe
+scx_bpf_task_set_priv() can stage the value when called from
+ops.init_task() for @p, and scx_set_task_sched() can both clear the old
+value and install the staged one? That'd also remove the above comment,
+which is a bit confusing.
 
-Applied to cxl/next:
-09c6c4741dc1
-> ---
-> Tested with cxl_test on cxl/next. Writing 0 to size after detaching all
-> targets still works. Before commit b3a88225519c ("cxl/region: Consolidate
-> cxl_decoder_kill_region() and cxl_region_detach()"), the use-after-free
-> case only triggers a warning.
-> ---
-> Changes in v2:
-> - Drop the CXL_CONFIG_ACTIVE check, which the new check makes dead code
->   (Alison).
-> - Link to v1: https://patch.msgid.link/20261124-junhomax-fix-cxl-region-free-hpa-targets-v1-1-9229ae407595@xcena.com
-> ---
->  drivers/cxl/core/region.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> index 237172b33f55..8b5a69490c7a 100644
-> --- a/drivers/cxl/core/region.c
-> +++ b/drivers/cxl/core/region.c
-> @@ -772,7 +772,8 @@ static int free_hpa(struct cxl_region *cxlr)
->  	if (!p->res)
->  		return 0;
->  
-> -	if (p->state >= CXL_CONFIG_ACTIVE)
-> +	/* Attached targets hold the current geometry, detach them first */
-> +	if (p->nr_targets)
->  		return -EBUSY;
->  
->  	cxlr->hpa_range = DEFINE_RANGE(0, -1);
-> 
-> ---
-> base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-> change-id: 20261124-junhomax-fix-cxl-region-free-hpa-targets-0838a7a4e93d
-> 
-> Best regards,
-> --  
-> Junho Cha <junho.cha@xcena.com>
+> +	/* Fast path, rechecked under @p's locks below */
+> +	if (!scx_task_on_sched(sch, p))
+> +		return false;
 
+A scheduler isn't expected to call this on tasks that it doesn't own, so
+this only speeds up a cold path. Maybe drop it?
+
+> +	locked = p == current->scx.kf_tasks[0] || p == current->scx.kf_tasks[1];
+> +	if (!locked && (scx_locked_rq() || current->scx.kf_tasks[0]))
+> +		return false;
+> +
+> +	/* If no lock is held, pin @p by taking its locks */
+> +	if (!locked)
+> +		rq = task_rq_lock(p, &rf);
+
+select_cpu_from_kfunc() has a similar test. Can the two share a helper?
+I think the rule can be:
+
+- From an op called for @p, the lock the op holds covers @p.
+
+- With no lock held, grab the lock. As only the ownership has to be
+  pinned, p->pi_lock alone should be enough here.
+
+- Anything else can trigger scx_error() instead of failing silently, as
+  the caller can always tell from the context it's in.
+
+select_cpu_from_kfunc() currently tests task_rq(p) against scx_locked_rq()
+in the locked case, but AFAICS switching it to the above should be fine.
+
+> +	/* The sched owns @p from after ops.init_task() until ops.exit_task() */
+> +	state = scx_get_task_state(p);
+> +	if (scx_task_on_sched(sch, p) &&
+> +	    (state == SCX_TASK_INIT || state == SCX_TASK_READY ||
+> +	     state == SCX_TASK_ENABLED)) {
+
+If scx_set_task_sched() always overwrites the value, I don't think the
+state test is necessary.
+
+> +		/*
+> +		 * Lockless readers may dereference @priv. Order the stores that
+> +		 * set up what @priv points to before the store that publishes it.
+> +		 */
+> +		smp_wmb();
+> +		WRITE_ONCE(p->scx.bpf_priv, priv);
+
+smp_store_release()? For 32bit, how about just making the feature depend
+on CONFIG_64BIT? That should take care of the torn value concern too.
+
+Thanks.
+
+--
+tejun
