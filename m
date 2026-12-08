@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749214;
-	b=LCa9R81kndi8OjNqvrl7lXGYp0c0SY8ndRCSKsoOu9KjD2Z8vxmzGeTqM/u1ql1xKkua
-	 +D4+AGJvMIB3SXjeQ8Lybt9JCQ2r+uq6P4rERuBhEZCXAjOSH1UCHohcFIMGlPtJJL2ly
-	 HS1FFHnM2Z1RnvIiGJSN6TFSQbBlsOiSIs1kMqUu9sr2+cQToztSgoBpQ5EgdA/eikGz+
-	 KZwFinKkynIU1atpYTJgiTm5bEyMCasIGEnVDcBo2Oaqj8LD+WfLFIJ48yugdw0UOmRMA
-	 57Wjfnuc+kCjoPs9Ehu8s4Wn+sW1HXHN23FoZ+wRcl2Xnei1iWc8NTtyEhhfPnK6U0Q==
+	t=1796749210;
+	b=dFppAlVXv54AxqevjVs5Tq6w5qukOWtRpW7kgIPysdPx/DoiaXsK6MBLD48p6MujyC1K
+	 ZVkxWMr4QZFeAsXy2eCZX9OlZLKg6cb0Angg8cjf9HMRKCI49UBBsNAn9bLdt1fT9u4EJ
+	 mRxip5QbmM15QKFe9yMB6fGzm4XMYH/tX57mAWGEHL1H4Q+lRqIRf3xJn4Nmo6cMSTjuO
+	 Up0RcVhTf89ovnGofRSdbBeobebzcU7dX4HOYjNTpE8liyVmpNk9TUT7tG1sDxdXTCOf5
+	 2ZqhgZ33uyGkV+0xxbw3VRIi2y3I321hGJNwy8HKXoZi6+iLXgOlQbbVsNu9Pi0/3og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749210;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=51IRSWZ+lLtPTLAWhutnGMbsOipJAM8HeQcOWwyZq6M=;
-	b=ria718GviRwnwVL6E6CO8G6W3YhG8omQbPIOdPuOb5tSGJPZxLBWcd/KaSdJutbTJ9Tn
-	 u/l1cgS5H1BHy7MP/CdkUSygnxfg/2lVeVZM2g3AbACVMzYSBo+EAesSduwB6hl9mgcYg
-	 LiVH5RR3IXvo9J2qCtGbnmYwxL9MZwNbTrM9BnFgDi814r8umxX0pq/c7Lza48reX3JEm
-	 Q7W/uoJRInQvoj2z7DOVoO++oMQn2PJWp/hVIFbk8c4TelgICZfNg7sqOXEIq1FXHSFkH
-	 V/KumAJhGV0E+2z3pIJ9kzRmGjAjt2C1OWAxAfVvl0WrpEI3X6tnGTlp8ZgZME3K03Q==
+	bh=/hF9tWe00Dx+6m1fWySy41i7+/4xZ44MkOjxugo5b1c=;
+	b=ARA1nNG1W5LgIUogFJsalV4xUZqJyVWFKfjnvIcqOXGVmVXENcOrHSgu4GhncqhuZE2N
+	 o4xDP0Df4/Q9ho75uK2uXAfQ/S6WdYxGWm8gI32JNO9Xhop2ZOrKB7t3YXw9Y6D79tvSC
+	 pG6R6ATH5eXwZ1T0/CuzgSCMxpOv5Z2m1xYOHGd9PT3F74ZrAkFpbRO+4GUG/2s6Zx+3X
+	 wzlX+2sgJIhmjA8WVp9lqpGWW7fQgkkR6z/cb5nuG2dJG6JKZ0JlJah2vDRNAjcqyOWGS
+	 2X/9bDWGrBAOzQANYaEYf+ngcjPsQOEk7utkOq/8IGXmM3pF7GSGcyv9G8X7JJEsYig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMgB+gu5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jc9xV/3D";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C61606A338;
-	Tue,  8 Dec 2026 17:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AA6606A31D;
+	Tue,  8 Dec 2026 17:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMgB+gu5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17201F0092B;
-	Tue,  8 Dec 2026 17:00:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jc9xV/3D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2789F1F0092B;
+	Tue,  8 Dec 2026 17:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749214;
-	bh=51IRSWZ+lLtPTLAWhutnGMbsOipJAM8HeQcOWwyZq6M=;
+	s=k20260515; t=1796749210;
+	bh=/hF9tWe00Dx+6m1fWySy41i7+/4xZ44MkOjxugo5b1c=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=GMgB+gu5pyVoLxT5Qlzqd4Pj/2jD3icivjUl/hyUsLUvuSgSVO2YpYa+7hZTkj7mN
-	 kP7mEaURT7QDJghNJzyHFH617XBirM6FKJZki1N2stQjDBPOj/1I/wQWHpdG9GU2bm
-	 9kE26wfTwZ5E0jXxo/22DhM4dZfYb18a78eg9DVLou++1W7ngL/ltAWFw34wifkRfF
-	 xDOwiUeI9JyPFrRSnRdIt9jbo/pCtbrUL9G1cVaLpWNrdTtLiXMtWkAfdbnTuYRWge
-	 7StDNKiay339zDRfAK/Tu6pRb1njDsFP5WoDjFnjt2PWfWJNHVzrYBqwkPMOvbhYj6
-	 AjjWhiAfjz9Bg==
+	b=Jc9xV/3D05bdiqPCars20c2+xroAj+Qxlkl52AGULTJsj3m1dw0MrQeoexpIsQA2L
+	 zZ1r/ZA6iYGyKuZD0XoBGW46u+Lqq6j8F7oaaflNxxE7DVexCRoMybRu5ryaf9fghZ
+	 Fk/CX7bB8GlTPitCJ506IU8k4ArKqmmvvIRcWQd1HWvyptBhKrg8SmHRHQAwfcoX9w
+	 laFW1yAi84Sx198l6Mu5hfqbDheo0DF9/ivvvoyeELejtGwpYclryMUVJxz48q1MNB
+	 8bqiTuZxMpJ4ax1aVhGU3YeKuEr76zynvPBJoZvfvgr4/eKmJCI0xBO2yW31Z7i6Lc
+	 aIfqvMWmsjmKw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 9699D3808236;
-	Tue,  8 Dec 2026 17:00:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA713808236;
+	Tue,  8 Dec 2026 17:00:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,45 +54,65 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 0/3] Bluetooth: L2CAP: keep queued frame and ERTM state
- consistent
+Subject: Re: [PATCH 00/10] Bluetooth: Fix 10 critical and high bugs across
+ 6lowpan
+ and HCI drivers
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179674921314.1324336.1460321304150019782.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 17:00:13 +0000
-References: <20261208063141.40033-1-enderaoelyther@gmail.com>
-In-Reply-To: <20261208063141.40033-1-enderaoelyther@gmail.com>
-To: Zhao Li <enderaoelyther@gmail.com>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, martineau@kernel.org,
- gustavo@padovan.org, linux-bluetooth@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179674920864.1324336.17625329788436070135.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 17:00:08 +0000
+References: <20261207154915.2417-1-lee@kernel.org>
+In-Reply-To: <20261207154915.2417-1-lee@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, pzalewski@thegoodpenguin.co.uk,
+ abhishekpandit@chromium.org, alex.aring@gmail.com, brgl@kernel.org,
+ chandrashekar.devegowda@intel.com, chris.lu@mediatek.com,
+ glennrubenbakke@nordicsemi.no, johannes.goede@oss.qualcomm.com,
+ tedd.an@intel.com, johan.hedberg@intel.com, jukka.rissanen@linux.intel.com,
+ kiran.k@intel.com, linux-arm-msm@vger.kernel.org,
+ linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org,
+ ohad@bencohen.org, sean.wang@mediatek.com, gubbaven@codeaurora.org
 
 Hello:
 
 This series was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Tue,  8 Dec 2026 14:31:38 +0800 you wrote:
-> Keep queued L2CAP frames and the ERTM transmit state consistent through
-> segmentation, transmission and retries.
+On Mon,  7 Dec 2026 15:48:21 +0000 you wrote:
+> These issues were reported by Sashiko.
 > 
-> The first patch snapshots the FCS setting before segmenting an SDU and
-> uses that per-frame setting when reserving space, recording metadata
-> and sending or resending a frame. The second and third update the
-> queued frame and the channel in the ERTM send and resend paths only
-> once the frame has been cloned or copied, and the second also removes
-> the appended FCS when cloning fails. Patch 2 builds on patch 1 and
-> should be applied after it; patch 3 also applies on its own.
+> This series addresses ten critical and high issues across Bluetooth
+> 6LoWPAN, btintel_pcie, btmtkuart, hci_bcm, and hci_qca, grouped by
+> driver.  The fixes cover skb header linearity checks, 6LoWPAN module
+> reference and device teardown serialisation, Intel PCIe ring index and
+> NULL hdev validation, MediaTek skb use-after-free, Broadcom device
+> lookup safety, and Qualcomm memdump work cancellation.
 > 
 > [...]
 
 Here is the summary with links:
-  - [1/3] Bluetooth: L2CAP: preserve queued frame FCS format
-    https://git.kernel.org/bluetooth/bluetooth-next/c/e9f242f7e36b
-  - [2/3] Bluetooth: L2CAP: keep ERTM state when cloning a frame fails
-    https://git.kernel.org/bluetooth/bluetooth-next/c/84028ab07e3e
-  - [3/3] Bluetooth: L2CAP: keep ERTM state when resending a frame fails
-    https://git.kernel.org/bluetooth/bluetooth-next/c/ad320e2d291f
+  - [01/10] Bluetooth: 6lowpan: Ensure dispatch byte is linear in recv_pkt()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/8f4202b321b0
+  - [02/10] Bluetooth: 6lowpan: Validate IPv6 header length in setup_header()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/6e4c660e797f
+  - [03/10] Bluetooth: 6lowpan: Acquire module reference before setup_netdev()
+    (no matching commit)
+  - [04/10] Bluetooth: 6lowpan: Serialise device teardown with peer insertion
+    (no matching commit)
+  - [05/10] Bluetooth: 6lowpan: Unlink devices without allocation in disconnect_devices()
+    (no matching commit)
+  - [06/10] Bluetooth: btintel_pcie: Validate cr_tia in TX and RX MSI-X handlers
+    https://git.kernel.org/bluetooth/bluetooth-next/c/f74e13288321
+  - [07/10] Bluetooth: btintel_pcie: Guard against NULL hdev in GP0 handler
+    https://git.kernel.org/bluetooth/bluetooth-next/c/82cff482ab11
+  - [08/10] Bluetooth: btmtkuart: Cache event code before hci_recv_frame()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/418b134d3f6f
+  - [09/10] Bluetooth: hci_bcm: Avoid dereferencing freed device in bcm_device_exists()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/b0e9b26838bf
+  - [10/10] Bluetooth: hci_qca: Cancel memdump work items in qca_close()
+    https://git.kernel.org/bluetooth/bluetooth-next/c/560aa6a0ab9d
 
 You are awesome, thank you!
 -- 
