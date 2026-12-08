@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796747265;
-	b=zJ+UwczTk64c0JAZGJu5ReJG7K4Q957X8NUX7vUBfuHHdJPFK5Uf69eLGMO+rt/pTQSs
-	 uOrcQJZiL7MKszOJuTezMTizF7Nf9z4AyUUcigcom5DSzDGoIdiuB+5D33flrsRoL6AcC
-	 25dDONX2/b4CC6eV/ASYfkjD5i1Z9InEJiGPjT5awI4V6tCI6+8at1tmhmhH5seZO6v0u
-	 e9SMDrE+uxZodPjST0kPREz5AL/apxhD5/jjp/RvTmBsBAQKeo6q8Mm2CXwBLXmgTgNhS
-	 eHI8t4p6H7Zv6bHbqboBhg9rRydxKqgkDojvmsxgDtMBgJuODse/dR3QK3vwfkyPkzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747265;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796747308;
+	b=E+gfbteAqdYvtTxy//QZiduZRQNsR0fjVhbweXi6b6imr+b/+Hr3Ave7GTcVaYN34hi1
+	 zDmJjOlQ6jBajSedKoMX9eWaYseC039tUEkdSyjOK4ShTIxhtjel791JTMGA5mRZnZJd/
+	 kyTBjr7AkYLkgyaHNUk1DVF6iZ8Nb9HJ6KI5iEnGSuspevoW5Iwu8zDXdWztSV7dKEHvM
+	 YRWT7IrU612rSM8HxMg/n2no8GvaO/CB20CYhxSqubvvr2PyuPxbEtDP5v2a3pZevjOQZ
+	 0bY/pF0ey3awBvfBTe4OZQqLVDah/9Dlrl292V622gCjbE0GkYMJH+i7152iKfiggzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
-	b=RD8zAVrPQ7ocux/Usv2fInZIV/Brxn9+D4Ff+JMpbnRvRAwccfjDaUuFwFm+gvAog0RE
-	 2PeaXTu6vkK+Cl+80ZUpCl7IAjTSfb8DZYKYDZqiszpAYC96baB9/maCsJ30iYaNukqk1
-	 3r/+0+OzTc0MUsAu8SS9A+ahE5NrX57q02oRSLRQNHwzMHBiFQ/GliQh0c4MAh4ILYkyd
-	 v2+dZcBybnIYI1kV9ACY4FE0+sDNow8DlpaELp6dArKnPMnqkYUZKo3SGBXhzJsfW5csB
-	 2svagaO3gAYHvTnAHBdWBrF4WGkYvm9HNYFNvHcH4SgZMhZIvY3ioH+5DRrmyYS6bww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wn9U9JwV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YJkNem53eeBF1zKjsazoYRfJm/vrjnh+FSBgrtejm6E=;
+	b=HHU0IkeGlmwla432l0CC5JoVh4wgmjLj81OOgiRB34oddQpdWUQGi5dSyXKOLx3TG809
+	 y57n59duIARylFzFg4ONcSEi/CZzS83cs0Ph0wAQ3TkaKyOoklgCkv9YW1CDCMkXGgrHq
+	 3Peoi7rysajlIP/nnBR/bshuHc46YfWgW7RkWvgaOPtDQoMR/4a84rM0BbJr/LCoL2nx1
+	 IeN28DyP//2O1i/gt3lVMaixGBaGr88arjMU66E0FCYrHnBvhYNFf6iQ2RJv3qp9L2L2U
+	 Xk4UL6nz9AspBwDeLcVNnsxjESHsYDNjcwHG6VLfCYc+hyRVuNGryUj+mLNn7UHyR4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="A/9LXG2B";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F175606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F175606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F26606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F26606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wn9U9JwV
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55e5a699464so26616371cf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:27:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796747264; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IY9Ctr7iYpDu8GABVY5SjnfJ61EtyHmvZaoruUyYj8wcif8NWiMYixIUfZ1igEKHrq
-         4sBp3T2heOt2PRhVLrNMdSF440nICHhKPkoItCW/YJmlWTcoRXIiHKw0WPiVot053cOs
-         RpVi9s7Hy6DXqsgNxryOd5QJA6Ls+9XcGKSdSYSPexN5hXSoFs3fuOsez7ES2RK65IAI
-         7leMp42/3HWR2Z5Ap7AKYG68vGxRpxok4Je7m0zphJ6XluzRy6qEpFXtIJ5k1Ash3KUm
-         oXiaOTflU6FMwSevfs6OnLQRTlXlj1GtGKvbf2r7AwKo05d6/LGNQgRjAQd43k05cRnG
-         e7vA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
-        fh=Q6yhNYg1u7+dBmW0UEYcfh2LBRs8p4GoEnSjoSQp4UM=;
-        b=UG1Te76GNp9pktUM/gp+J4Ki50w5GoTr8NVS89C0f1NqF8rGn4EBC6B67pdsZ0RUcy
-         SXM8MjEQArnOXYSrTp9Nfli656RNTTSfWgHPsBA0xka+fPoTR3j5r6dEJAtwqiTlj3RI
-         iy+MH5hvXhhuZyQwPYMF5ehkT/3GEXPxc1AOP4EH0cagGKcMXsct8On5uuGBfEmqjeUo
-         IaPnnDRUBdCuVHy5f843znaVgmuiK/w7iCnE31Rik0vacDsV/1KGGdVv7kXVNuir1Fvl
-         7yQu7HWRulCkcNVfSTFQWfNKu/2yeitVHGjbmj5AOBETZsU5/XNQehA+SZ2OCFu5jJJ0
-         Nkkw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=A/9LXG2B
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so34747105e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:28:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747264; x=1797352064; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
-        b=wn9U9JwVUILNgdzFU2DT9cZemIGcNdyybuFc6d5/D+7d3byCXpdf8Gc3Cadkrh/a6U
-         JbSsK2QUDbpgumoYuxc7SKod9R4gAQY7e8xXY9D/Qs+dVO/tSWTNMgSeFJaF0sl8p2rD
-         BJmutitbcZqdIXdBcUWmPdbuLfMBTYUfHqaz727/hPZ1ltiFdqk4FkUIagsrtmr3g2EW
-         WkqqTsBhyetWvu79p83rEuay5GD4vYE8aVzNBWaOFGjKQe7aLdPqOkmUZs0FyCqpqh1d
-         02fipXVX44mncajq1lIBpWHZEWplelfg5+g+sBNP6eO9gVbxOO1xydF8tqD3Y2U8Ytgh
-         bVSg==
+        d=linaro.org; s=google; t=1796747307; x=1797352107; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YJkNem53eeBF1zKjsazoYRfJm/vrjnh+FSBgrtejm6E=;
+        b=A/9LXG2B5+FggIew6f8Iv3MRGa2zal8H5qckG9ylymRNxMq8Iz4klrFq/JmkeHSxmn
+         glAqOpLTqH5l4v+FFuAiatHcciXLjjqKQvEW8uzrgkQHQRI6btalQTJNAMCFUpuluJ8w
+         Wi8Fc5QoTCIvemYKRcZu7RSfiFhoz07xatQNLvGXUgf0A56rVO+sifsK8aM2zKenF6lx
+         N8SuTrBcLkaGdz4i7wDGJ6n1t9oYnfx9XD4cIe1ENyeiUYpofFYyXpRmd0JnOQKjPOGR
+         fzgFUMIvk1B0TiKhDM3UD56cg7jkI9RfGIKYzDOkojhN+eZ7hBo8bkRaqh7OiZqfx1rE
+         1F/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747264; x=1797352064;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fdQVTzkxdTDh4iGEmTiB0iU7rCQUJgacoW0eJcPGtAA=;
-        b=TOpFmIoqzhWJ6Sru24YiJPAafAGxGNiUpg01mljXdwOn9CXG1NbKo2DbavIyjdtGaN
-         d0Gk9vajyeBDO/99QctJeJjH4q3ZLBW9Ss+DhVoJMbaPaiourxRAItZPQDWTVbxzgMUj
-         0ZlbQ2K30+6yKueEADyyd4mDwHN+NuVQ2stl3MnZG+gi5UO0rSN8W2FJn5hRrdl6aoyp
-         bDLkiEEjMdrgpMQO4gWpFSD6Zj8Trt4JTdWRsrHG9vhF55rdz92iyq/sa5v+9XGTkyyl
-         ZEkLLaTnbm3Sy7p66Q1SqLSCNSPdNqdSQSD3pjiUpJ/aabytElLNWb1ybiTj8fX+udI0
-         HY0A==
-X-Forwarded-Encrypted: i=1; AL+hErEo1rLmY4U7MgQiyEhrSZBp9IOjOYFoLRs7oVPp/Os+sNsC4unFpbbPaRCkZ+DAjlJTUXrsi5bekMCXvPw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MjA81+Fi+eq1oKlCKFGlGzD4iqQyB1ylQlTCXTRrKjtstamjZ
-	3B+INJDHuB0PS55GRkCgFlTEH5iAXqyDSshPpeCDP6V2REupYFkmcPj64oxWqIRUlneEc1UaESv
-	c6Ipym59z0ojAD45zo00kONNZ/1jkmzQ=
-X-Gm-Gg: AZFdTZd1SBHH50PwFfcDcHp6DrbNa9Lm+CjTqcnFTe4nyUniBZ4RcWCEg9RLEeI8WjV
-	3C6f14mUBSOsUcZFT39PxGBIVOODeNQQeoHXsRTZerHDtMpDmib89r3xyk3i79zYoHrxLVtPI69
-	rbceBoYZvJrPUtfkt8yKdVnQNeN8i/dmxHuqAfthndqHG6yqGoNQB8OpoO/bNG+9MleN562MdH+
-	WrxoQRhYdmcWQCShuMBzkb1MoJelU4fikhr5ezRL0Gk/W6boa1RUsqIwx1EjQouB3+U90nb13PI
-	6ILfp7vk31z1OsU4V6IoxROpCQOKsinBe1mqjMDN0Sr+767cRea+TzenjEKqUCzEzvsmq9bx5OP
-	SRDBry2Vr5JVN/+lV3w3ta/0ikSPsJrP5Xsg44Q+K7P69ejGDKFUgS/dBWqH54Rc7HycdRjBAHB
-	oT31Kr8c0t9EHAEksgii5R4sUEXPk419j01UDV663niPUd+AramF853TLBEMzjoNejyqEtGLEiV
-	Xgu4FR59C4AAhxJWbQlPZiSgJJX9ha9KBbB
-X-Received: by 2002:a05:622a:453:b0:537:af99:b562 with SMTP id
- d75a77b69052e-55e38d7e885mr215019331cf.47.1796747264516; Tue, 08 Dec 2026
- 08:27:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796747307; x=1797352107;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YJkNem53eeBF1zKjsazoYRfJm/vrjnh+FSBgrtejm6E=;
+        b=yd12qjYsAEjfZZHR3LwBrCGgpYo6PYk1DElJSVxURQkn4p6GrKHGh69QEwMURVWqTT
+         ggGoNdUjWiatFD8ozyBiU14fJHL7p++Y2IXDM9XfCBO9NtcOe5GqOGtYBL+SKer0f/fx
+         Po2y3sJPMFAcKuRCN7l4E6mZixcsLoFT9oJGqzaF1ZJ198iu2JYeuTFn5aDi1Dl2HM/q
+         yrFC+ih6x/HQ16a8CCtOj1kmT+VcUv+sMVQwPtob08++vg6QY7cFiTAW261tof5rxAzS
+         Jzd8CyhprDNQuYcSVUvxFMAu53nPX7XhXi0SXglYhJ1ZNtVLfwTsk3ZH0VQP+P0NAg2b
+         HoHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCkRj9rn/KYM6BDjFWlmOsTf2lXZjdYrfDbYUaZS3feNw55MrZAOprwR+w6Y0JJGdV/Bhl/eHaC6WpAJ0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/85jjeRjoIZGAR64TlKhypHdyDLW1/blSgaxQskPnGrBv21bZv
+	nq40SfTj3Vu9pAQ6Z3W7oMyQRmBbLzTSTe6A7bqGwWqiX1eBpXGs/wCwVzB4Wxf80Jw=
+X-Gm-Gg: AZFdTZf+y1HPQQqAdx0vmyopmyu0GOoxiLLzAbnDKZKV41LO2vokK1Z4eDXy7KmVnkT
+	+Pnu9aSXSItG6RPDnMZ4bhSrUo5z+1pDogSxBuyc1cs7wfOfF4W+3dwFBHgUiJums9eP+tbZ6cq
+	5ityxZylhG2Ov4ElfXYtC4pe9/NkVqyedqXw1dOaN0l4G8kH3wMILdaZWZdiEVAkF7J8bf1gdyk
+	Q3+g8ofHe5dZn/wgntICmzaiPLHEkHuJWg1eH0ivpNT/zJ5CB3QQyCyTJcJlLukhlTqliIEuNhU
+	6nIXWcyYh9JpaUHy1SH+RBewnrXkwmA8SnnvxowFNi7TTc2JsrDcnzjrBIRw+zt5dnBbsUja9Nq
+	2p7B448iIHsGAq3CqfdE6PtLECINA9o/thMb3Gsl8eBzQP01GdCsnTqQjVSqhyn9jtEdFJZoQ+i
+	y/D0Rrs2lDxoZDgwdwyFmtJCiivfXlVg/T3QwPa7SusHXGxDnEAq41mmD3K/kO5W0lzoka+gDs8
+	qtr34O2Fkn893R53jrbfv7gpi36/zeUqfawrsodDmAlQFhk2nrs9Y1USZRLvxvTMQriF9PzoHwV
+	tqGHJmAwhTUGBiy7ibezWMCAHww8fSYBwV+xVFpJpUd03T5h1BESojvLChd6hRlW0YORVVp7Ftb
+	Qo7n5y4o=
+X-Received: by 2002:a05:600c:8b67:b0:4bb:c483:ecaf with SMTP id 5b1f17b1804b1-4bbeb6fbf6fmr295715125e9.4.1796747306415;
+        Tue, 08 Dec 2026 08:28:26 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5? ([2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf4d26sm32906835e9.1.2026.12.08.08.28.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:28:25 -0800 (PST)
+Message-ID: <d9d3ca4b-76a2-4581-b34b-fbcdd2bb2c20@linaro.org>
+Date: Tue, 8 Dec 2026 17:27:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,49 +93,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208160626.17200-1-ms1qaz@gmail.com> <20261208160626.17200-2-ms1qaz@gmail.com>
- <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
-In-Reply-To: <981d4d69-7636-48d7-818e-3968f17fe290@rowland.harvard.edu>
-From: Mateusz Sikora <ms1qaz@gmail.com>
-Date: Tue, 8 Dec 2026 17:27:32 +0100
-X-Gm-Features: Aa3M54om5YeH3bdswm_F760V3a0auu3wLaQip_kLorNndKlyk4HzDz_xdjTifgQ
-Message-ID: <CAJVRaEUaMBCnxB2zFup-siSjEW4eOLvznLZeXOHDe1q7K7F8tQ@mail.gmail.com>
-Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
- urbs at once
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Johan Hovold <johan@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v5 00/11] drm/meson: add a second RGB plane on G12A
+To: Guillaume La Roque <glaroque@baylibre.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Maxime Jourdan <mjourdan@baylibre.com>,
+ Chris Wilson <chris@chris-wilson.co.uk>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Simona Vetter
+ <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org
+References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 11:18:58AM -0500, Alan Stern wrote:
-> On Tue, Dec 08, 2026 at 05:06:22PM +0100, Mateusz Sikora wrote:
-> > + for (i = 0; i < count; i++)
-> > + usb_block_urb(urbs[i]);
->
-> Does the order matter here?  I don't know; I haven't given much thought
-> to the question.
+On 12/7/26 17:10, Guillaume La Roque wrote:
+> VD1 only accepts YUV buffers. Add OSD2 as a second RGB plane on G12A,
+> G12B and SM1.
+> 
+> OSD2 supports linear 32-bit RGB buffers, alpha blending and clipping.
+> Scaling, AFBC and interlaced output are not supported.
+> 
+> Tested on VIM3 with modetest and atomic KMS tests: 1080p, 720p, clipping,
+> framebuffer offsets, alpha and enable/disable cycles. Canvas pitch limits
+> and devices-only suspend/resume also pass. On v2, a green 100x100 OSD2
+> plane at (1000,600) was checked against a border drawn by the primary
+> plane.
+> 
+> Runtime testing is limited to VIM3 (G12B); G12A and SM1 are untested.
+> 
+> Based on drm-misc-next at b5a1ab58fb65.
+> Built for arm64 with Clang and W=1.
+> 
+> ---
+> Changes in v5:
+> - Sashiko found an early canvas release on unbind (patch 9) and a clipping
+>    overflow at INT_MIN (patch 10) during local runs.
+> - Check OSD1 address alignment even when the plane is fully clipped.
+> - Check the AFBC offset and size at framebuffer creation. Use the
+>    superblock-aligned height for the G12A decoder.
+> - Send the flip event after the OSD and VD1 updates. Keep the old
+>    framebuffer until that flip completes.
+> - Stop ENCI on CVBS disable.
+> - Set up the OSD2 canvas before enabling the plane.
+> - Link to v4: https://patch.msgid.link/20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com
+> 
+> Changes in v4:
+> - Reject unaligned OSD1 framebuffer offsets.
+> - Publish page-flip events with the pending updates and clear pending
+>    OSD1 updates when the plane is disabled.
+> - Link to v3: https://patch.msgid.link/20261203-meson-g12a-osd2-v3-0-2cf76729b5d5@baylibre.com
+> 
+> Changes in v3:
+> - Rebase onto drm-misc-next.
+> - Link to v2: https://patch.msgid.link/20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com
+> 
+> Changes in v2:
+> - Address Neil's comments and add his Reviewed-by tags.
+> - Keep the AFBC preparation in the OSD2 patch.
+> - Lock the legacy CRTC disable path against the IRQ.
+> - Split out the OSD1 pending-update fix, which also applies to older SoCs.
+> - Bypass the OSD2 RGB-to-YUV matrix on DSI.
+> - Flush OSD2 only when its plane is part of the atomic commit.
+> - Document the DIN0/DIN3 bypass paths and check an offset overlay on VIM3.
+> - Link to v1: https://patch.msgid.link/20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com
+> 
+> ---
+> Guillaume La Roque (11):
+>        drm/meson: honor framebuffer offsets for the primary plane
+>        drm/meson: isolate primary plane scaler setup
+>        drm/meson: keep RGB scanout state per OSD
+>        drm/meson: parameterize the G12A OSD color matrix setup
+>        drm/meson: handle primary plane zpos allocation failure
+>        drm/meson: select RGB plane registers by OSD index
+>        drm/meson: serialize OSD state updates with the IRQ
+>        drm/meson: publish pending plane updates with the flip event
+>        drm/meson: release canvas slots after stopping scanout
+>        drm/rect: avoid overflow when clipping distant rectangles
+>        drm/meson: add a linear RGB overlay on G12A OSD2
+> 
+>   drivers/gpu/drm/drm_gem_framebuffer_helper.c | 116 ++++----
+>   drivers/gpu/drm/drm_rect.c                   |  19 +-
+>   drivers/gpu/drm/meson/meson_crtc.c           | 200 +++++++++----
+>   drivers/gpu/drm/meson/meson_drv.c            | 134 ++++++++-
+>   drivers/gpu/drm/meson/meson_drv.h            |  46 ++-
+>   drivers/gpu/drm/meson/meson_encoder_cvbs.c   |   3 +
+>   drivers/gpu/drm/meson/meson_encoder_dsi.c    |   2 +
+>   drivers/gpu/drm/meson/meson_osd_afbcd.c      |  36 +--
+>   drivers/gpu/drm/meson/meson_overlay.c        |   5 +-
+>   drivers/gpu/drm/meson/meson_plane.c          | 418 +++++++++++++++++----------
+>   drivers/gpu/drm/meson/meson_plane.h          |   2 +-
+>   drivers/gpu/drm/meson/meson_registers.h      |   5 +
+>   drivers/gpu/drm/meson/meson_viu.c            |  57 ++--
+>   drivers/gpu/drm/meson/meson_vpp.c            |   3 +-
+>   drivers/gpu/drm/tests/drm_rect_test.c        |  29 ++
+>   include/drm/drm_gem_framebuffer_helper.h     |   3 +
+>   16 files changed, 743 insertions(+), 335 deletions(-)
+> ---
+> base-commit: 215a33db83473a5e9826301b7648084d1568092d
+> base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+> change-id: 20261124-meson-g12a-osd2-24b18a3c10c8
+> 
+> Best regards,
+> --
+> Guillaume La Roque <glaroque@baylibre.com>
 
-I don't think so. Blocking only makes a resubmission fail with -EPERM,
-and nothing is unlinked until all of them are blocked. An urb that is
-resubmitted before its block is in flight again and gets unlinked in
-the next loop.
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-> > + if (urb && urb->dev && urb->ep)
-> > + usb_hcd_unlink_urb(urb, -ENOENT);
->
-> But it certainly does matter here.  URBs should be unlinked in reverse
-> order.
-
-You're right, thanks. v4 will unlink them from the last one in the
-array to the first, as usb_kill_anchored_urbs() does, and the
-kernel-doc will say so.
-
-For the two users in this series it narrows the problem rather than
-closing it: their read urbs are resubmitted as they complete, so the
-array order is not the order on the endpoint. With 32-byte urbs as in
-ch341 nothing can be cut, but cdc-acm reads two packets per urb. Killing
-them one at a time, as now, has the same problem with a frame per urb
-as the window. I'll wait a few days for other comments before sending
-v4.
-
-Mateusz
+Thanks,
+Neil
