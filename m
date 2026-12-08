@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764948;
-	b=l0iMj7jy2mYJhLPP8czOkFm9w+jiSCUAOqgxwSkb8zbpPSc6YIPwPRlFhtz/obcJxkPE
-	 TIfoG0kRKRSho9cnqFkfeG3Kw7xbvsbCz4KcSlkc/+ayvYZzdp3WPyO511//FcZQp+2Gf
-	 PCs1DPUYH+TG/SihEep+6ipFtyVPDI86i+RavIzebDCP1ZZ70c7OKsmrMuVc2eGqVsDIb
-	 Eu+XaDDUSpXIyIGFwVlLwJ6Lh0nH0VluB+eA0PWrdgdZ05uWDNwUD31AZFan33l9ZR12w
-	 2+GnjbDxZXdfiNNQMYiyX0kNZU+gLA+Im0N4RsXwAkUov8nIPLQfLDijOOdFQw2/c1g==
+	t=1796764951;
+	b=4rcTeC5WDp5pEr4t8u+7PhatPLX4GmbypqgsehK2MWeRmXlKYsFzPtq4Zntm7j4mI2Et
+	 sY5Tnvh8UHKa9XiKlNdCIRtseP7P+tOMHs8Dn4BWcR1iexiOCLUqo/F8ZqyBAUQBDmx3b
+	 cHxzaU3uiIX2baEAIIDueFeAxxpA0ZhpHpWrpwGSYSTYABr6ptk6BVN1ktvefk9bQ2ZM/
+	 6VKSxA7+HguVeiAZhsIzyeRNRX5RDuYt8Euc67dGSOBdRNy+UzuFO+e1W4fNW5Yf5alru
+	 AZB/OPb82/QswksebwPZs3lTYz0Mlu2nv9cQ6DW9UDoaFI3qWV6UddJTLZYY+Vrulgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764948;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8MrMuUX4xYktnfLo/7Rb8B0+0yLt1DDD6yiKWbryuY0=;
-	b=sDDcGOSLkypXvEHgZwi6rBaqUH2tFcDIX6YNIPWYVNmMuw9Msn8XnADkvi3yYAAN+gdC
-	 2YBv3TbXF4dW/Y7gkNviRtnPCPmmfY4yX1Q7ueP2CzKoY3F/IAymS6YARnagQvJKlMyTh
-	 fW9y06K5M1YGhbMxHFNrroukxZNooRtNRCVtCOcNhnxVWs+BRKGQ4L6xs1XnfqncSa2st
-	 UqY6UmcpyfZKpg/yiae+DRnd8Ga2FXWl5Cg1uCMPapUPRbHic7okvxVMjV8ay4jnjg4dm
-	 I0DLOUC+npu/MLvlEMs0vTo6ScieVqizC8gYt+lkQXov4zQvIvSyExpLE+FmytslOOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764951;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YPxkVz6acjgqKtCT0ZnPhSwGMVhQHS3MUelgJIY3Yvw=;
+	b=x2U5h1WeCVeEUkn9F8Y32he1AoPqrZwK1nc3RE79cLNgu0r0B1lLUhQQDO+7u6/mqNEf
+	 AacwVuB65WCySeMixzzT42l/FwhScvEaSB9tEdh5uVw1BmvByezJERXzr2VLZirB25f8K
+	 3XpBBFU9LaSaPE5G39I7MZhaJUhHA1pM9pnTt+qXs6U9mjRJHiu3e8IpBjascIoY0KXsb
+	 SvYaLOfdOJ+SMNA2FQYXhGLwVN2bvnYK9gs9JP9J5Er1BrBNEvAi2vdsAH0gbb0Z7X4ja
+	 ZxG0Ms86hZPRnzj79YEEKY4jMlc/O/AVw21yMLqWkPWPAXNFBvKuVAQoqAbZ6HNn7EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eg8J03KZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F7F606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 21:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F7F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-92123971d1bso2392406d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 13:22:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764947; x=1797369747;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8MrMuUX4xYktnfLo/7Rb8B0+0yLt1DDD6yiKWbryuY0=;
-        b=dwA2w47Ok8kr2D108ve9XXHhYU7PYHDOGBaYg5azg7lIp0jk/CccnrNgca6oYTTRRZ
-         R7/gGr0a2kPEfCJLI4sCIeVjLG/6LoMpIK50fVmUyPw9Kc0AjjrMxi8TxkY5EcDe3Uqn
-         wVpOvhhS53oMWp2du4vZun6Aib0O6CwM7Vrsk9KMxWpxM00QfSlsZ9WPjX5PuUf6cEuN
-         njUuDjDgC7MZzuM56OdcEI28Dbz/8luYw6Cm9XNuOCpBPHBTqu24T2U/jTDng/HIOh9k
-         D2mFlaZvIySOmzUL6t4hc0TtITe+xjhxaRRczWv+koMyAa/o6PsQVrvvRU7KW+R4dIik
-         eOZw==
-X-Forwarded-Encrypted: i=1; AL+hErHO/1nVieWj7Yxp4sUfy6vriBYu5HHp6FOid1hRmSBt6b9PWnGKJOfm7w137dlHz8HuSAIJXBbsZVScKFY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WMZbykneQJc3B2JpnYAtwfcVXR1azPCa2jF81Wf0ptXZS/y7S
-	uLWnp//grX6ih/VQ/tp86I0kLYZL09K0zTQ92Xr601wEmzJQBcCCoFLP
-X-Gm-Gg: AZFdTZeygHCQjQfpTT2OeS0TZZcPCsTR9tYJtN9zEijwB0Ko8cWqTPtp+9uBDtKcGka
-	fwBHXPCp8Teu+LMKwiEb7TE4/H9QWLpR6TOPzwvGNP1caBfmgjLE1f/Zr+APT+YLQNcdjocB21w
-	VH65HMYCOQpj55aZMpMhL0RZ7vmlrtCcW+3UxWNoFiFLTHjT7t/eDS8oOfvNWhpE6X79lzCfVFE
-	DI+bezrTtsuo7EcaJVREJYGxzwhRykLB9lq7RK8zh7O0ltMRKDHrOG9+cdd6ZwczzsG2tpYw0o7
-	ygGsLKUK9kCHckF/c1d9/zFR0UBTafdH17y8eceIW5KDuiGsdUXq/QGwoou6bFYlj7NF3TLQIoz
-	iXwDEdoQ3sl/JJKm2L5QsGPEY/9OxQOJl4/1j9302sKGcn4fY7vubtlhzc/8J9r44c0ti96UaTP
-	UHV14FMdsMei/yvIexZkRMaM6LodVv+IIz7sEgOx7dKHzOCOyb2E/85ARrUtjtXiyc62GbbMdvs
-	JYa4f1UK0YExAHZvnPCLgCutlVm7P7vQVBYA7gaNg9f7YvLfZTsSvdjkaKhBJfJKiTqe3scc0Vj
-	wL4OBiZR5adyLe5kblB77l9LLO7J1m2y7+9yq+J5+fNrPl7AMx/vTk5qNn2+tWPL4FpD6QAZ6S8
-	5cDw0FBy8jU1Iwwn3d9QrokMMWlt4rX/UwglXruwGqZpltBE5cvgU
-X-Received: by 2002:a05:622a:2597:b0:55b:d0f1:1dd3 with SMTP id d75a77b69052e-55e7daa5d5dmr4720181cf.76.1796764947117;
-        Tue, 08 Dec 2026 13:22:27 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c444a30sm5563481cf.14.2026.12.08.13.22.24
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 13:22:26 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Olivier Moysan <olivier.moysan@foss.st.com>
-Subject: Re: [PATCH] drm/bridge: adv7511: Accept S32_LE I2S samples
-Date: Tue,  8 Dec 2026 16:22:23 -0500
-Message-ID: <20261208212223.11173-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev>
-References: <20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20331606A32F;
+	Tue,  8 Dec 2026 21:22:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eg8J03KZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641CD1F00A06;
+	Tue,  8 Dec 2026 21:22:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796764951;
+	bh=YPxkVz6acjgqKtCT0ZnPhSwGMVhQHS3MUelgJIY3Yvw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Eg8J03KZ8Iax4r2eWCx1G+MRSu/gL1myL2+5UmBRzOVosswZ3qB74sjgrpzYs9qn1
+	 8Oxz+BZq3oIT9V0LB7gylwhv5k0S1vhBg7FkYFoQn+FLOHXIlpyHCTNxnzhVWJ0yMI
+	 rAEd3Cs4oyF8ruzqwOuoXMti5SwjQVbfNylWdoL3RO/FG8ScF0nc/8Ec50Ln9ORorp
+	 w/J8IVrC2gBR6vaaHKWjCs8l/8yhFx0e2EGTNIbBGVOxUDqpo2xOLmhYqxH2ckgPy/
+	 +Wk/k4O6td3U09Qq6goyG6r0GxR3RB1xBAz6wIuj4RCNYgv3Pb1wgIg6bH074eJ9bH
+	 K8mFo0vs9m0JQ==
+From: Song Liu <song@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	ojeda@kernel.org,
+	david.laight.linux@gmail.com,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH v4 20/31] powerpc: Make the NMI ftrace state helpers __always_inline
+Date: Tue,  8 Dec 2026 13:20:12 -0800
+Message-ID: <20261208212023.2149318-21-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
+References: <20261208212023.2149318-1-song@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,10 +74,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 16, 2026 at 04:58PM -0500, Joseph Telaak wrote:
-> drm/bridge: adv7511: Accept S32_LE I2S samples
+The powerpc NMI handlers are notrace. They turn off ftrace for the CPU
+in arch_interrupt_nmi_enter_prepare(), which may run in real mode.
+Before that, it calls is_implicit_soft_masked(), __hard_RI_enable(),
+nmi_disables_ftrace() and this_cpu_get_ftrace_enabled(), and then
+this_cpu_set_ftrace_enabled(). On the way out, before ftrace is turned
+back on, arch_interrupt_nmi_exit_prepare() calls regs_irqs_disabled()
+and nmi_disables_ftrace(). These are plain inline functions, so an
+out-of-line copy of any of them is untraced only because inline implies
+notrace.
 
-Gentle ping on this one. Is there anything I should change?
+Make them __always_inline, which implies notrace, together with
+this_cpu_disable_ftrace() and this_cpu_enable_ftrace(), which also
+switch ftrace for the CPU.
 
-Thanks,
-Joseph
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Song Liu <song@kernel.org>
+---
+ arch/powerpc/include/asm/entry-common.h | 14 +++++++-------
+ arch/powerpc/include/asm/ftrace.h       |  8 ++++----
+ arch/powerpc/include/asm/hw_irq.h       |  6 +++---
+ 3 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/arch/powerpc/include/asm/entry-common.h b/arch/powerpc/include/asm/entry-common.h
+index 8e91489fdf2b..037a9b86eb1a 100644
+--- a/arch/powerpc/include/asm/entry-common.h
++++ b/arch/powerpc/include/asm/entry-common.h
+@@ -31,7 +31,7 @@ unsigned long search_kernel_restart_table(unsigned long addr);
+ 
+ DECLARE_STATIC_KEY_FALSE(interrupt_exit_not_reentrant);
+ 
+-static inline bool is_implicit_soft_masked(struct pt_regs *regs)
++static __always_inline bool is_implicit_soft_masked(struct pt_regs *regs)
+ {
+ 	if (user_mode(regs))
+ 		return false;
+@@ -53,7 +53,7 @@ static inline unsigned long search_kernel_restart_table(unsigned long addr)
+ 	return 0;
+ }
+ 
+-static inline bool is_implicit_soft_masked(struct pt_regs *regs)
++static __always_inline bool is_implicit_soft_masked(struct pt_regs *regs)
+ {
+ 	return false;
+ }
+@@ -303,7 +303,7 @@ struct interrupt_nmi_state {
+ #endif
+ };
+ 
+-static inline bool nmi_disables_ftrace(struct pt_regs *regs)
++static __always_inline bool nmi_disables_ftrace(struct pt_regs *regs)
+ {
+ 	/* Allow DEC and PMI to be traced when they are soft-NMI */
+ 	if (IS_ENABLED(CONFIG_PPC_BOOK3S_64)) {
+@@ -320,8 +320,8 @@ static inline bool nmi_disables_ftrace(struct pt_regs *regs)
+ 	return true;
+ }
+ 
+-static inline void arch_interrupt_nmi_enter_prepare(struct pt_regs *regs,
+-						    struct interrupt_nmi_state *state)
++static __always_inline void arch_interrupt_nmi_enter_prepare(struct pt_regs *regs,
++							     struct interrupt_nmi_state *state)
+ {
+ #ifdef CONFIG_PPC64
+ 	state->irq_soft_mask = local_paca->irq_soft_mask;
+@@ -358,8 +358,8 @@ static inline void arch_interrupt_nmi_enter_prepare(struct pt_regs *regs,
+ #endif
+ }
+ 
+-static inline void arch_interrupt_nmi_exit_prepare(struct pt_regs *regs,
+-						   struct interrupt_nmi_state *state)
++static __always_inline void arch_interrupt_nmi_exit_prepare(struct pt_regs *regs,
++							    struct interrupt_nmi_state *state)
+ {
+ 	/*
+ 	 * nmi does not call nap_adjust_return because nmi should not create
+diff --git a/arch/powerpc/include/asm/ftrace.h b/arch/powerpc/include/asm/ftrace.h
+index 5984eaa75ce8..2aeeb9b027ef 100644
+--- a/arch/powerpc/include/asm/ftrace.h
++++ b/arch/powerpc/include/asm/ftrace.h
+@@ -112,23 +112,23 @@ static inline bool arch_syscall_match_sym_name(const char *sym, const char *name
+ #if defined(CONFIG_PPC64) && defined(CONFIG_FUNCTION_TRACER)
+ #include <asm/paca.h>
+ 
+-static inline void this_cpu_disable_ftrace(void)
++static __always_inline void this_cpu_disable_ftrace(void)
+ {
+ 	get_paca()->ftrace_enabled = 0;
+ }
+ 
+-static inline void this_cpu_enable_ftrace(void)
++static __always_inline void this_cpu_enable_ftrace(void)
+ {
+ 	get_paca()->ftrace_enabled = 1;
+ }
+ 
+ /* Disable ftrace on this CPU if possible (may not be implemented) */
+-static inline void this_cpu_set_ftrace_enabled(u8 ftrace_enabled)
++static __always_inline void this_cpu_set_ftrace_enabled(u8 ftrace_enabled)
+ {
+ 	get_paca()->ftrace_enabled = ftrace_enabled;
+ }
+ 
+-static inline u8 this_cpu_get_ftrace_enabled(void)
++static __always_inline u8 this_cpu_get_ftrace_enabled(void)
+ {
+ 	return get_paca()->ftrace_enabled;
+ }
+diff --git a/arch/powerpc/include/asm/hw_irq.h b/arch/powerpc/include/asm/hw_irq.h
+index f5ae8cab7630..6a03abfff756 100644
+--- a/arch/powerpc/include/asm/hw_irq.h
++++ b/arch/powerpc/include/asm/hw_irq.h
+@@ -97,7 +97,7 @@ static inline void __hard_EE_RI_disable(void)
+ 		mtmsr(mfmsr() & ~(MSR_EE | MSR_RI));
+ }
+ 
+-static inline void __hard_RI_enable(void)
++static __always_inline void __hard_RI_enable(void)
+ {
+ 	if (IS_ENABLED(CONFIG_BOOKE))
+ 		return;
+@@ -393,7 +393,7 @@ static inline void do_hard_irq_enable(void)
+ 	__hard_irq_enable();
+ }
+ 
+-static inline bool regs_irqs_disabled(struct pt_regs *regs)
++static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+ {
+ 	return (regs->softe & IRQS_DISABLED);
+ }
+@@ -466,7 +466,7 @@ static __always_inline bool arch_irqs_disabled(void)
+ 
+ #define hard_irq_disable()		local_irq_disable()
+ 
+-static inline bool regs_irqs_disabled(struct pt_regs *regs)
++static __always_inline bool regs_irqs_disabled(struct pt_regs *regs)
+ {
+ 	return !(regs->msr & MSR_EE);
+ }
+-- 
+2.53.1-Meta
+
