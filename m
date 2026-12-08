@@ -1,61 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727249;
-	b=Z2O/uHgS5oViWLm9IVnxMLMvYd/r8b9JCOAEKCYhFMtyAv3jXW6QXNVQktFybdAHaXZc
-	 TxNVkr06SgCz6SrFKyk9SKkxepCuvhVE4jHrdkMKQ2ho9pJMIjNRsp59VgC6XOiHp3W1N
-	 za9YpbFGb2A/q1BVGBG3q2C3krxNJknyd5sORE17/Wq9+GxRaAf6lB8rlfpfuQCX3GCSg
-	 shsnM4XKABBAM3nWMGZkhKkI9d/Ni9WPOoWWCuHRKfyG2AFrQCm/2LfJcdGBsWG78xFKS
-	 F79EZ1K/t/3X2cBo2sf9IMxHkhnTibyf9cdA9r14qkTmb2DEO4WJF8RRXiPVeygcoNA==
+	t=1796727276;
+	b=3AnpyoG2IIqKrlSZXN1q3XkPM+q8Qsh4UW5rf6JLNK1N6ph8vRYmOEbwsbIx3hJqRLGi
+	 ZrNQta8Z3SqFlMabSqYoirlh4Gp484zwSW3vMaZ1u7jHaodMORNKCCidGAVJOXe4fSGQP
+	 6YULJ+8NLrj3nbVXVH2Ik8PXG7fMKFNxokFaPEZAwToT/VHR1FTj2N31Yqd/Qj9VqMUwD
+	 IV2E6Gnsu+sQXfyoXQsoysfmDDwhlijAo3h7yDPosIQ6a3IkKUsr0qi+hWnvDI9pBvd0N
+	 dTGVgme6AjcaDDf9l45+8tpzskEXPzf49+PEvXEQvvHXSxcJIuyIZ0tEaA1JKjEn7xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727249;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Cgvh1cTTiLzW7HpNBkaJBRU7BU20Eerq/kFLGCKWmzA=;
-	b=JpBHqAZwGEV6e+5hKOO51DsX9quGeupajrc0B3wtBdnM1iVaTzypd/S9mI++2G9TzEu7
-	 I0qWqxIiUEv1X1/04eFX844RCJKrYPn2iPhHNv2MwK7jwzGtMHAU8qNKfpJaeSam/qKuB
-	 1XzvrvEC+x9Rwjvnz7Y27JINM3kTP+aj5nHSOwFOn9RpSLgqvPyEFjyI9GWmZkvBsrMnX
-	 /oybpcajlWpNOU7zClFaHfDxw2IPor/ZPe60OL3sZF3U0jt4YPU+7nkPSW8xwePR9/8op
-	 AiY8zaJqNRLj4GIPSYTzax0sVMt6Os5JT5rvN1ClE87sk6+kLKRGuUY7FPy8QO+mqwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727276;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EwPL2E4LROvNfJ4TKZVaaY1tSpdiBROghCcx7Is+dUA=;
+	b=iKyYAcvk9RfiGyGA58WsT8Xpo+QEJoptqYjHtLFaiyBIy6Ilz/1+02Jt+MDcGEXI3AHG
+	 d23u+9nyem8eq/yC9JTkYlRkxRRzjWMelugZLFD67GOCCf3F4z/2Qh++LVs9FzcOGJqu+
+	 pQX7506MKRqG1JHlBl5llDgOGUDMz5C19owdRRegQDw2XZDEz5enFsIhIv+YlSBbeyCEv
+	 WTgd1O7H/RtjH6gEWZ0BxrnRULA7YHaSOoLwisJTE7oUTDViiyL06sFwAmNJtwmdCvdiB
+	 r5I16y67xkYOFnvmaPQG2jzuNanle6eotQ9OogyTvlKPW+6JFsmajBVMwZvKanrtbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Yenv0iou;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CA5D606A32D;
-	Tue,  8 Dec 2026 10:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CA5D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0lwnk81P;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="fQAB/syB";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEE3606A31D;
+	Tue,  8 Dec 2026 10:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCEE3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Yenv0iou
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9D5121476;
-	Tue,  8 Dec 2026 02:54:04 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3C8343F86F;
-	Tue,  8 Dec 2026 02:54:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796727247; bh=Qlh6n3koUQKl0HjHV5VE7JcNSbNSRsvseKnQGOdPynY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Yenv0iouXJ9DO5PTQJ1nBFBWtvJvNuXl9CePco6OSiaVLIor4POrgFYyWM4OY0Uf0
-	 HjO1QYJ98i4VvXBgOJcAAWhgp75PDPagJaa6cmr4BHeluqDfrfVJz5iJ8AlITVl/tH
-	 KGJkIaUXhrOL4cQo+/jIIClRGqNXi1DhavowWFXE=
-Date: Tue, 8 Dec 2026 10:53:55 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] KVM: arm64: nv: Remove unmapped guest stage-2
- mapping entries
-Message-ID: <bbkmswyluqtjcnmxgozbrmkz2f74vpxymfs52ouemncdgag2mo@hrehcmfew2l4>
-References: <20261202001335.2306714-1-coltonlewis@google.com>
- <20261202001335.2306714-2-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0lwnk81P;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fQAB/syB
+Date: Tue, 8 Dec 2026 11:54:31 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796727273;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EwPL2E4LROvNfJ4TKZVaaY1tSpdiBROghCcx7Is+dUA=;
+	b=0lwnk81P7eb0ol48Ft0Dbn4sRVbC3Qtwzo3CkyT9JJfKOAkKnPPpKcwShTdMRZmdJYWRYB
+	Cyq/zh2i3L/pvA3NX56thxg28OQtqxNcrNHiF68/H/NqmP1MRRVw326H2+obFri+5oKbhT
+	1JV6Gtqbz7SYKoBrQmhCkqeodMyfgpuRht0Fu1HEUDhJ7HWURSUppeVCY4Pv9IGxut4FR6
+	5wpZxHFq3WYmCtVzcF3LqInRxTh3mwKaVZ8yAiKuYKkILBaiISkKpV/mAU1yl5cmT9U20I
+	pt57w1dWFdlJhPIuD0+Ti/Q5WHLe5eQi184yLVj+Du564xKHNTxTDJ0AOnDtHw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796727273;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EwPL2E4LROvNfJ4TKZVaaY1tSpdiBROghCcx7Is+dUA=;
+	b=fQAB/syBhApNdkSxP3molUFsNdtc0hNwe78gMR/vfcBghdWaW0z6Sw15/dj5uSPag9Xlhj
+	n+1xvYc5Hm1aLxDQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: lee@kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	clrkwllms@kernel.org, rostedt@goodmis.org,
+	quic_adharmap@quicinc.com, sameo@linux.intel.com,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH v2] mfd: qcom-pm8xxx: Use raw spinlock for SSBI regmap
+Message-ID: <20261208105431.EV1q0XES@linutronix.de>
+References: <20261208090233.214120-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,109 +74,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261202001335.2306714-2-coltonlewis@google.com>
+In-Reply-To: <20261208090233.214120-1-shanshanzhang711@gmail.com>
 
-On Wed, Dec 02, 2026 at 12:13:34AM +0000, Colton Lewis wrote:
-> kvm_pgtable_stage2_unmap_tracked() can be called with a size smaller than
-> a tracked block mapping (for example, from a TLBI RIPAS2E1IS range or a
-> TLBI IPAS2E1IS with a 4kB TTL hint on a 2MB block).
-> kvm_pgtable_stage2_unmap() clears the entire block in the shadow stage-2
-> page table, but kvm_remove_guest_s2_mappings() only removes tracking
-> entries fully enclosed by the unmap range, leaving a stale
-> kvm_guest_s2_mapping entry behind in guest_s2_mappings.
+On 2026-12-08 17:02:33 [+0800], ShanShanZhang wrote:
+> The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
+> .reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
+> created with .fast_io = true and without .use_raw_spinlock, so it is
+> protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
+> ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
+> third spinlock_t, chip->pm_irq_lock.
 > 
-> Partially overlapping entries cannot be removed unconditionally, because
-> the tracked range may instead contain smaller page mappings in a child
-> table (such as under dirty logging) that remain valid outside the
-> unmapped range.
+> On PREEMPT_RT all three spinlock_t instances are rtmutex-backed
+> sleeping locks, but they are taken from atomic context:
 > 
-> On a partial overlap, look up nested_start in the shadow page table with
-> kvm_pgtable_get_leaf() and remove the tracking entry when no valid PTE or
-> child table remains at its tracked granule size (!kvm_pte_valid(pte) &&
-> kvm_granule_size(level) >= map_size). Since kvm_pgtable_stage2_unmap()
-> has already unlinked any empty child tables, a single lookup at
-> nested_start is enough to tell whether the entire tracked range is empty.
+> - handle_level_irq() calls the irq_chip ->irq_mask_ack callback with
+>   the raw desc->lock held, and from hardirq context.  This leads to
+>   pm8xxx_irq_mask_ack() -> pm8xxx_config_irq() -> pm_irq_lock, the
+>   regmap lock and ssbi->lock.
+> - request_irq() -> __setup_irq() -> __irq_set_trigger() invokes
+>   ->irq_set_type while holding the raw desc->lock with interrupts
+>   disabled.  This leads to pm8xxx_irq_set_type() ->
+>   pm8xxx_config_irq() and the same three locks.  __setup_irq() itself
+>   is not modified; it is the caller that makes ->irq_set_type atomic.
+> - ->irq_unmask is called with desc->lock held as well.
 > 
-> Fixes: 5491980c1a41 ("KVM: arm64: nv: Track guest stage-2 mapping removal")
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/kvm/nested.c | 37 ++++++++++++++++++++++++++++++++-----
->  1 file changed, 32 insertions(+), 5 deletions(-)
+> Taking a sleeping lock there triggers "BUG: Invalid wait context" /
+> "sleeping function called from invalid context" on PREEMPT_RT.
 > 
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 78d5b18dbd2d6..3dcf2ea54873e 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -928,6 +928,27 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
->  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
->  }
->  
-> +/*
-> + * Each tracked range [nested_start, nested_start + map_size - 1] is aligned
-> + * to one host stage-2 granule. After kvm_pgtable_stage2_unmap() unlinks any
-> + * empty child tables, an invalid leaf at or above that granule level means
-> + * neither a block mapping nor a child table remains in the tracked range.
-> + */
-> +static bool guest_s2_mapping_unmapped(struct kvm_s2_mmu *mmu,
-> +				      gpa_t nested_start, size_t map_size)
-> +{
-> +	kvm_pte_t pte;
-> +	s8 level;
-> +
-> +	if (!mmu->pgt)
-> +		return true;
-> +
-> +	if (kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0))
-> +		return false;
-> +
-> +	return !kvm_pte_valid(pte) && kvm_granule_size(level) >= map_size;
+> Convert pm_irq_lock and ssbi->lock to raw_spinlock_t and switch the
+> regmap to use_raw_spinlock, so the whole chain uses non-sleeping locks.
+> Register the PMIC IRQ handler with IRQF_NO_THREAD so that it runs in
+> hardirq context on PREEMPT_RT as well: it only reads the PMIC status
+> registers and calls generic_handle_domain_irq(), so it must not sleep
+> and must not be force-threaded.
 
-Nice, I did not recognize we can check the level returned from the walk
-while considering this method.
+The reasoning is that this is an IRQ-chip which is not not behind a
+slow-bus and as such it processed the requests in hard-irq context. It
+should not be force-threaded because the interrupts in delivers would be
+woken from a thread. So an additional step for no reason.
 
-> +}
-> +
->  void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
->  				  size_t size)
->  {
-> @@ -944,18 +965,24 @@ void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
->  
->  	node = interval_tree_iter_first(&mmu->guest_s2_mappings, nipa, nipa_end);
->  	while (node) {
-> -		unsigned long nested_start;
-> +		unsigned long nested_start, nested_end;
-> +		size_t map_size;
->  
->  		next = interval_tree_iter_next(node, nipa, nipa_end);
->  		mapping = container_of(node, struct kvm_guest_s2_mapping,
->  				       nested);
->  		/*
-> -		 * Tracking must be conservative on removal, only remove
-> -		 * mappings that are within the unmap range.
-> +		 * Remove the tracking entry if it is fully enclosed by the
-> +		 * unmap range, or if a partial unmap left no shadow mappings
-> +		 * anywhere in its tracked range.
->  		 */
->  		nested_start = s2_mapping_to_nested_start(mapping);
-> -		if (nipa <= nested_start && nipa_end >= mapping->nested.last) {
-> -			interval_tree_remove(&mapping->nested, &mmu->guest_s2_mappings);
-> +		nested_end = mapping->nested.last;
-> +		map_size = nested_end - nested_start + 1;
-> +		if ((nipa <= nested_start && nipa_end >= nested_end) ||
-> +		    guest_s2_mapping_unmapped(mmu, nested_start, map_size)) {
-> +			interval_tree_remove(&mapping->nested,
-> +					     &mmu->guest_s2_mappings);
->  			interval_tree_remove(&mapping->canonical,
->  					     &kvm->arch.mmu.guest_s2_mappings);
->  			kfree(mapping);
-> -- 
-> 2.56.1.911.g883d8bcb20-goog
-> 
+> pm8xxx_read_block_irq() uses raw_spin_lock_irqsave() to keep the
+> locking discipline of pm_irq_lock uniform.  The lock is shared with
+> pm8xxx_config_irq() and pm8xxx_irq_get_irqchip_state(), which are also
+> called from process context; taking it with interrupts disabled
+> prevents the hardirq flow handler from preempting a lock holder on the
+> same CPU.
 
-Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
+This way more verbose than I would put it but okay.
 
-Thanks,
-Wei-Lin Chang
+> The critical sections only perform MMIO accesses and short udelay()
+> polling, which is valid with interrupts disabled under a raw spinlock.
 
+Worst case is 100us so the worst case is not short. The documented worst
+case is 20us. Might not be sort either.
+
+> Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
+For the code change itself,
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+Sebastian
