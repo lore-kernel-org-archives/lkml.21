@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767165;
-	b=zyfldXx8w/pfIA5KiKEZTny75hgB70OrpRNcCMQONaPAwDM6ECoRPu+jgipEhq5bmCrw
-	 VNzDCLHGPyy5lUDzBeqk/fa5odyk7RyEfd6/m9PiS5rmCcm60CETGtY0EhN1M4QcOeunj
-	 GMdDgL62mRHyGxiXVBKnJkDQry1SrvWQEOxOcGPoen8R07B3+emxi+AhrieXP9Npp87T+
-	 ux/XNCYazq9pXM1is1e8r4bHbfxwK+yoHl6wrePAmqdzLxO1CpWmn6QcfRJtU6HHKRVrS
-	 zDdTZ14Bk2ydZggXMwoo7KghIT/M0axyciE2zF9GoF1F/7r4wtYPZZTrAI8ALNDD+mQ==
+	t=1796767248;
+	b=Qg3zx6HzJHwLQCv5YUq/cc0UiA05xVWYa5TbTkSjz/SyMsk56Y+pyCyLfSfZUrYxkTkQ
+	 w7OyRVIyJZ2AUWYVMSf7ruvRn5OQiLu8jEv+Pxd1qfZzDqsrZUZkEWG0uxwlNX8afGLV6
+	 aAv7J2v50RNM6YLK1t28ZT8zolYF74TfgraLIoRqR4flonkSHI4FvaMHW7Pbl/5AtaKYK
+	 Ta2abWZiEEQ8QOQFB1Iyz+hSKL/cDB/WruoqJWwLRfvIpEQkeAwrjQcTidne7U/NmirjH
+	 9rLmL9nPxgWyISy6JLDzwGiSgnQhqr88RIyfQAC7u/vukNvkW3BTGR2ZWUvOO8nm2Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767165;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
-	b=iUlZ9kbUEvi9l9Ey3/Ttr2oSlTttx0BZ8d2kbWdwQqW7dQvn/41WL0vIoDra/zPp3pI5
-	 EKbkQvsZhKOd+feDJSG3TYz+pmy8aP/sfWEdv3Rx4G5c7PBb38q+wIrQ7MF3fh2LL2stL
-	 UxrnmFyPtiBkTtTvHh0yjyY+xdpQjGrE/qu6NmFdAhxfub8vJDgySqDGVidEi+3WVoIf9
-	 KAKP2wV02BSxQRVPWkJb1LO3GeW1Aepwwt+eqOI3ctHV/+AQUeu+7FUiHsxrBgeKDYXpW
-	 1YyCt3+z2ghIdynFJ2tjPIVUk7NdWTEKBmRroctrKYAV8U/gWh/chYqdwRxFbsk4Hmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767248;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=CBNECBGHydo1Ol64wVsRX/2OXTCFa5vGnUWFFr/ENgI=;
+	b=d78R5P1SjJ+V/zXUMnFIeJKw8v6ejlnoRk2/AxnItdKJUlIs0+wDNqad5iV7A8zlhtnK
+	 e6YTwb3vDYJMxUuNmbzIronyvkUUfy4TzC2lCPon/VaqyScbGjkTA2SLoqkUwulvnLabS
+	 +Osc8TzIS8FFj2EjhY3G8pr/zkFWFkyNLz/0nncD1i6VL3GWTmKjqkZfNLXXkqsTi10R3
+	 uFqsguVwsDo2f+vNbSTuayzTEEQNP5v6Ju6cpKDLThl3lzHeS+IMeDHOPcW7eGO8cEgXu
+	 azYWJFyw6v0U0RKPxcFePhejOdVlTySFHTINZIlvlrGMSLokUqgE2Nx/GPJxMkQriDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8eNbT77;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB43A606A31D;
-	Tue,  8 Dec 2026 21:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7D4606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwEjlHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B191F0092B;
-	Tue,  8 Dec 2026 21:59:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8eNbT77
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42A21F00A11
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 22:00:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767165;
-	bh=WVVLQTRcH0MJuyeY44jImW1TDOjvip7Ne296QmG+YpY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dAwEjlHe1CMFGIk44ZnQFBCDrarayWx34xP6SNCGgnJzO0kL/lMdAkf3LMlODR8wB
-	 w4PUtJuUSVXXxBfyqe0ONJyQkZOoJS8gqvO1o5u/hWtMbppniiSS7rtLUSH7E8oaIs
-	 0DD0ePwc2IXthr/yFbfkpezX4Mc2i/uYFwgmENzWD1zhkQQKESsk9geYRfRthv3DZ1
-	 CE0LhUavvUv93S231rlmOhpcLCAn+c+N/DcaNB/4Oaq2SsCX0vxeNp3Hv9V5KHpgI2
-	 JXQ6nrNIIlXcyAzR+LAk9gVHu7dvCpiuoRvEg7Kh+otPWSomamqW5cjjVGursutheq
-	 Zn9rdsEt91oNA==
-Date: Tue, 8 Dec 2026 14:59:20 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
-	linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: Re: kconfig transitional symbol woes
-Message-ID: <20261208215920.GA858219@ax162>
-References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+	s=k20260515; t=1796767247;
+	bh=CBNECBGHydo1Ol64wVsRX/2OXTCFa5vGnUWFFr/ENgI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=D8eNbT77fKPfDRm+pkwcpSOlc5m15rPiGS4EEV4UwvTcjucsTJEViYbJrWDWoTCCw
+	 w69704kjjRwOPKbfxJcd6M4M6IC0cNzYHV/kdwhSj+A+nGnGANIaLTomrcaNYahLUz
+	 WVzhCnVyWOnv1huV69Imxsi4/vo8UQQQORsP6z8SqRvkFL8GV72xiRMMRfbB1UjTfW
+	 CI96AfZ/9GKRG77tjgzCQq0Pcw1Yqi+dNwaIzzNRqSlswafFuvgqejSILconDcu9fk
+	 GgxTZhEIwmolaI5/hbpLs6PgGSAcY0J1bxnAebrnCqoc//5d7rFHe8KocC5wI9r+c2
+	 BPKzPA1LjH5AQ==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c521de65d01so33846966b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 14:00:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHaEbrE1nSgnFleM/hZEKDfvlHzPMiEAs4qgD3dTneZ42wipTxvruJ7BS2AvXDKMJtMDWPtNu83wlrucy8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zXFqCjRezmiEz9nrTw4+WzJOgFQ8QLJJ4VYx8NvAZ6OVnGIXI
+	6QqSsomtmBTqc6j96On8CrUS1sXAH4NHZsuhrTTrqpMTqNBpOyqJckG1o3o+e6bFOwAEiKn+DJE
+	nrbNrdp4kJJtHqZ1OuLXBBiB0qte0SZ8=
+X-Received: by 2002:a17:906:684e:b0:c55:7261:595f with SMTP id
+ a640c23a62f3a-c55965f0ba7mr47052566b.41.1796767246812; Tue, 08 Dec 2026
+ 14:00:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,50 +59,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+References: <20261208214248.2212252-1-usama.arif@linux.dev>
+In-Reply-To: <20261208214248.2212252-1-usama.arif@linux.dev>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 8 Dec 2026 14:00:33 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOAnMyTrCjTEv-b8S54GE7p6OFUJKHzAcV-P9hFMLT3VQ@mail.gmail.com>
+X-Gm-Features: Aa3M54osIs3PU6skmnGPkQLsqXCakaNyQnBdnZBRcjBS79dUgUT9ACH1L52njYE
+Message-ID: <CAO9r8zOAnMyTrCjTEv-b8S54GE7p6OFUJKHzAcV-P9hFMLT3VQ@mail.gmail.com>
+Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org, kasong@tencent.com, 
+	shikemeng@huaweicloud.com, nphamcs@gmail.com, baoquan.he@linux.dev, 
+	baohua@kernel.org, youngjun.park@lge.com, alex@ghiti.fr, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Jani,
+> +/**
+> + * mem_cgroup_zswap_max_is_zero - check whether memory.zswap.max disables zswap
+> + * @memcg: memcg to check, or NULL
+> + *
+> + * Unlike obj_cgroup_may_zswap(), this ignores current usage.
+> + *
+> + * Context: RCU or a reference must keep @memcg alive.
+> + * Return: true if memory.zswap.max is 0 for @memcg or one of its ancestors.
+> + */
+> +bool mem_cgroup_zswap_max_is_zero(const struct mem_cgroup *memcg)
 
-+ Julian, in case he has some thoughts
+mem_cgroup_zswap_enabled() (with reverse polarity)?
 
-On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
-> 
-> I'm trying to use the "transitional" kconfig symbols, seems like a
-> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfig
-> and drivers/gpu/drm/xe/Kconfig.
-> 
-> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
-> block, and that is in turn included from drivers/video/Kconfig inside an
-> "if HAS_IOMEM" block.
-> 
-> It took me a while to realize those if clauses were the cause for the
-> "error: transitional symbols can only have help sections"
-> messages. Apparently they effectively turn into dependencies for the
-> transitional symbols which you can't have. The error messages weren't
-> really helpful at all, but I figured it out.
+> +{
+> +       for (; memcg && !mem_cgroup_is_root(memcg);
+> +            memcg = parent_mem_cgroup(memcg))
+> +               if (!READ_ONCE(memcg->zswap_max))
+> +                       return true;
+> +
+> +       return false;
+> +}
+> +
+[..]
+> +/**
+> + * zswap_folio_skips_device - check whether a folio will stay off the device
+> + * @folio: folio about to be swapped out
+> + *
+> + * This is a hint: zswap_store() can still reject the folio for other reasons.
+> + *
+> + * Context: @folio must be locked. Does not sleep.
+> + * Return: true if zswap is enabled and either writeback is disabled for the
+> + * folio's cgroup, or the zswap pool isn't full and memory.zswap.max isn't 0
+> + * for the cgroup or an ancestor.
+> + */
+> +bool zswap_folio_skips_device(const struct folio *folio)
 
-Thanks for trying to use this and reporting the poor experience. It
-definitely seems like we should do better here. I am not sure how
-quickly I will be able to look into this though.
+I don't like the name tbh. I want it to be clear that this is a hint.
+Have 'likely or 'unlikely' in the name. I am also not sure if 'device'
+is the correct terminology, maybe 'writeback'?
 
-> The bigger problem is that I'd have to move the relevant kconfig symbols
-> somewhere pretty detached from the driver Kconfig files to not have the
-> dependency. It's ugly, and I fear they'll also be forgotten there.
-> 
-> Is there a way to ignore the dependencies for transitional symbols that
-> are not immediately in the kconfig description itself? I think we'd want
-> to use the feature all over the place in the drm subsystem, but as it
-> is, this requires a separate "Kconfig.transitional" dumping ground
-> Kconfig files included somewhere high up or similar.
+I can't put together a good name though :/
 
-It is possible that we may want a Kconfig.transitional file anyways if
-we want to clean these symbols up periodically. We had briefly talked
-about  letting them proliferate to a certain number of LTS releases so
-that configs could get updated then removing them at some point upstream
-but it has not been long enough to actually consider doing that yet.
+folio_swap_writeback_likely()?
+folio_swap_to_device_likely()?
 
--- 
-Cheers,
-Nathan
+Better suggestions are welcome :)
+
+> +{
+> +       struct mem_cgroup *memcg;
+> +       bool ret;
+> +
+> +       if (!zswap_enabled)
+> +               return false;
+> +
+> +       rcu_read_lock();
+> +       memcg = folio_memcg(folio);
+> +       ret = (!READ_ONCE(zswap_pool_reached_full) &&
+> +              !mem_cgroup_zswap_max_is_zero(memcg)) ||
+> +             !mem_cgroup_zswap_writeback_enabled(memcg);
+> +       rcu_read_unlock();
+> +       return ret;
+> +}
