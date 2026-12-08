@@ -1,106 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755337;
-	b=OfNmiaJHb+1xPSb4Z14hK4pv+29SDj49zX9zSuyGtiqo/7eFqk7e6FQx9dERLWpBv3hV
-	 DNKXq8rOWkYBBiPOF3BCarZZkGxU3/Hms7F6LQV9UmEB0kBLhhRvibTVMBblTIcDjGH+v
-	 g0YWQH3jxBRbZtzZ3FFWVa/Bb2L2MtHeGmCFrOw06gWImC5rUY/D9a3/UIgX6mseSuBqe
-	 2jE3UTAtUfy/2jxXD3trmIVftI6G1UaW62W/Kw5UTJuT4VcOwsiiCkziZEEfrnhjxzBYB
-	 3woQ10GM6xfa0enqN/hduU+UkyWq7ryMxCF5UKLlnVzJ4Va7qMjaSfpM9i9Uc26sbVA==
+	t=1796755359;
+	b=37HPzjtoGckst5rewo1IvFGnoMB8Nojws/KR00AHaQtgbmTZ3nQ7eoXxP1Fv3PnzBb0b
+	 PJ1G+oc6oRTPUYCIUn48a7TEmzdYTU/we1G9Pb94tUeq7tv6Yoxw1ILQLQ7tcMXpnAc/L
+	 68ACgYuaXM1jQiv07v3Za49oojUwe4OqDetL7n/YTYwD7W71O8KIt/DRfDWqVPUlMgNan
+	 g+6QR/0BLNoEpm8/xMCDpmSd7ccUj+IPBxSCEOBflpekk1qPHmv8zCq4nKG01i2fU4BlJ
+	 OZEaW/rhvhEGvuFfq1wrHPo6wlR9BGO+oS5HrdrWdMKFpfrf5V/akI2i3QsRjlDHEqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755337;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZxnR0lptsbNDKcJNt3L3D7OS4fmsX8poI8y1/knq40Q=;
-	b=cTUvnj6zS4ETFwSvh5KMsW994usUwC2JAVhVXl7RemtGr8EnEmeNqxVP3Qnn8M6cHMQV
-	 KhM5AOUioXmSG5ISNYLeb2kr3PahK7GjOj10DU0MK7C2VC2fJExkXDU9soc9xTHuEMWCH
-	 lA/GXKKBRp1VMswjV6NvmdkYGLmXbi9b9y3C7WCWEsbxEE4dzFj2clBlqR6F5ocCCeggS
-	 q0kYnVedY83nwrovMTs7f0aooqivBsENPa0ZGiO28GV4lU7ATnAwTocp279x6mOaBGE8b
-	 lQkKt2WGPqrFRma+YZ+LOpaDOlnJpeaSWj9cpz6G+gkYDUx/tyrp5IVR4dfhKH2DUnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755359;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OkaMXkc655vOfI3rJfLf06Iqf8HGYDYH+IeGsddnosk=;
+	b=4srW4mvtH4rF0fxtxE+gMdGOoVslBdyqf6RVbT41MQ6jmLwja1xWBmYlW07t6Sm85qCZ
+	 Dch/fYriqkCus6KKd2ophUm3zeVxGeSH95UBiWA3ej1HpwFFeTeWGvjVevA8zdW0oOezm
+	 3kTloGNM+s9j4LTnX1B8gABekamvNOtMTwQih07tzpENCI/AZkTlXA2nZth9fOCuEDoUR
+	 fkTr20xkbz8aKrRtM7cyIxvm+sj1Srj63iIdSz4O5I1FODeGtuXq7PbxXyELBuftKQhhk
+	 tiWDQfr/ybtyAWE/TmMNbd8HuDx1Jpy5RZLZX7iAI1XlkM37TGf5/qMbf/iZ/B8HlAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wkennington.com;
-	spf=none smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qrH3zbIE;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8vMZjU0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4C9606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 18:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9042606A6A7;
+	Tue,  8 Dec 2026 18:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qrH3zbIE
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so93195a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 10:42:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796755335; x=1797360135; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZxnR0lptsbNDKcJNt3L3D7OS4fmsX8poI8y1/knq40Q=;
-        b=qrH3zbIEqFhL7rjKth+RFMb4MuO41+aIZAwRt0byKPLWY00Jd0ndam/4cU59fSCpp/
-         C1KFMNx0dSQDjiEQuvvMLW+AXvyUJZ1Tww6oqWb7PgyGfbicKjWAWdNXCb9VHDh7VMZk
-         lSoXo0220+igyIs7ogOiZJG4q2jCqhrQ/Z/6NTFKvp+Yd12F0TPVPxmiTbcYWYuoJ3eQ
-         XZy4kph9tmM7w/tHmpCAzX3w3U9h3zUR0aF8XtIL60ltbi/05E+aYsH86lnv+i6VeBuQ
-         M9HLqQgr5uvD45g5xLLTxfWtbVok3OfQ5YfgchSFk7WBel9GWkppvkb64uJYSqk/MAi8
-         CC9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796755335; x=1797360135;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZxnR0lptsbNDKcJNt3L3D7OS4fmsX8poI8y1/knq40Q=;
-        b=X8WGv1S2x8bl1z01LhFTGa+JfB/+mpp3EYG2UdjHEv/zbqEDbN4ign/zee/YPea6No
-         tT1KjvI78Ae50bbkZ6+mBHzO3RMl5AaKITC9/p+rn1Qd43bPMkQN+gopMJKroHHoRfuv
-         V4ngZTThm+Lhadh20cJ2gY9AXaT99iRu8dZSFgwPAyhLbYkcCLHf+FnSCGmoqzKNUY9E
-         KzQW7d8FgNm6zTnBD9nDfNqwsmbYtqUE2On8A6Xyjr0c4DDiTsi0gk35wkMPMPDFtiAD
-         09arbVJ7tf1HR8ZsUX0/ccmaDwA5sHgTWWzJvn3jDO+adb3hC4Cbbliiet9gax6CgAF6
-         L4uA==
-X-Forwarded-Encrypted: i=1; AL+hErHnG0AtrRQYOzrfxqNpgrWhzI/Hm7cEV0+0cPOCMytrkQnlaH3phcUNjNQddTJ50y1IlI6WaOyXdNinmUE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfdCvDWT4m/SHYVWD4UDugeU7L22z6+XoVWuMZLzLtRh1bhT0N
-	jHRugrIRQ0IF8XrahoNFF6yU3lMQU+gLeXDskB8VJ8ZQ5MHAADs0DskfLwvfZ+8BZ5o=
-X-Gm-Gg: AZFdTZcOoDI5C0MuMFTr06eFlyLppjL2ElSRAL8KnxsQBtIDX0J/MyUCG/byEMUmQ3H
-	fSn5RRZ3HiDZ0jazZzt8muBvJa2T/qO/uPuXA2JDaEd/go8PmiVrg9RQ4z1RIW+I52X/OjKl7YP
-	j4nVdYYCB+pENdn7tDVPWz3mHXVC/rIaCngu+SRDf0D4vm3w26OGXcZo2T/IG9cFqdJXpboApbo
-	HqkwBqpWT2hBlM6z52TG1veNHEoEllG4oNhqVP4NopQgZgtBcPWLPbGXYKS9JZZ9B9WNVHcxxIN
-	RrWh+l9EKSig9mDfHKM235FPaxwPc+zGCS6HEWHFN5jHFsC0aVL3tVIr0SOkqaawUwGfc8G2gAU
-	T3gYOrjy+t1UtdbzFa4w0NO9BCj1zEIFNpTD+eTlziQCMTXibDhn0tngmy+iQRf2KUTln5EeYxi
-	3uUs3Y+k2sVkEcHNfr53ZT/nOxcr+BmeVPhx1aHCZU+VgR+FaWVmM6iUKNQ76U6pRA0nNQsTotw
-	K9SSfd/yA63DalCVarJu1Gm2d/lXVun1edEfd5BAIE4xxTbthqEn9UZ0QghNC/wr2pSdEvKM85f
-	3KO08Nc+swq+H4JL/EJdTYYIpIQglWqOuQDZSr2Wc68ZmGVm60cT2dFT77UfeoK2d7SBD/cWc/U
-	iZdeOBEqlFLJzNg==
-X-Received: by 2002:a17:90b:2d06:b0:3b5:6f17:c2f1 with SMTP id 98e67ed59e1d1-3b86f58159cmr430522a91.63.1796755335453;
-        Tue, 08 Dec 2026 10:42:15 -0800 (PST)
-Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7fd9sm5534624a91.12.2026.12.08.10.42.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:42:15 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8vMZjU0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C471F00936;
+	Tue,  8 Dec 2026 18:42:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796755359;
+	bh=OkaMXkc655vOfI3rJfLf06Iqf8HGYDYH+IeGsddnosk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V8vMZjU0hsWHltELs9RBnl//OW4xBuGmaVv16dcaJFLEnlEaZjuF5UMOPw4wFW+jN
+	 bzh+3PtrCfapENZVT9hNfvmAQmjuKvHNpeLWGnqr7DvlGUo3oSZ/8vO9l0JJWQPT18
+	 BBf8+6krIgsfBoJ9RBd1vZxjBdfDAcyJohsgmyKqRlFL1vpur0M23p47lCXI0FDxs9
+	 oo9tbppG/jhIzdJkT4/ABclOAZV839oVLvZYP5PygW4zfZYajCOekV11tT9tJ74OGU
+	 IjjixINvnqMqcGKum9lXJscKeakAInO7YaDR+l+QpEa89pL+6y480msm7GhcIiXLXb
+	 /UVpoNJSy12gQ==
+Date: Tue, 8 Dec 2026 18:42:33 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Joel Stanley <joel@jms.id.au>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH] ARM: dts: nuvoton: npcm7xx: Extend lpc_kcs reg size to cover KCS3IE
-Date: Tue,  8 Dec 2026 18:42:13 +0000
-Message-ID: <20261208184213.4102611-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
+	maxime.chevallier@bootlin.com,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next v2 1/8] dt-bindings: pse-pd: ti,tps23881: Add
+ VDD and VPWR regulator supply
+Message-ID: <20261208-algebra-baguette-e2e9580ff8eb@spud>
+References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
+ <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
+ <20261207-decipher-canola-d46222fee34b@spud>
+ <70162626-6571-4c6d-857c-b64a6d377216@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,72 +70,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="p6AS7yPNkxatfxmz"
+Content-Disposition: inline
+In-Reply-To: <70162626-6571-4c6d-857c-b64a6d377216@bootlin.com>
 
-On NPCM7xx, the three KCS channels occupy even 8-bit register offsets
-from 0x0c (KCS1ST) through 0x40 (KCS3IE), with each channel spanning
-0x12 bytes (0x0c..0x1d, 0x1e..0x2f, 0x30..0x41) right before the BIOS
-POST code registers starting at 0x42.
+--p6AS7yPNkxatfxmz
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Because lpc_kcs@7000 sets reg-io-width = <1> with a 0x40-byte reg
-region, of_syscon_register() computes max_register = 0x3f. Every
-regmap access to KCS3IE (0x40) in kcs_bmc_npcm7xx then fails with
--EIO, breaking channel 3 enable and quiesce.
+On Tue, Dec 08, 2026 at 10:54:03AM +0100, Kory Maincent wrote:
+>=20
+>=20
+> On 12/7/26 20:29, Conor Dooley wrote:
+> > On Mon, Dec 07, 2026 at 02:08:43PM +0100, Kory Maincent (AddSecure) wro=
+te:
+> > > The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPW=
+R.
+> > > Document the VDD and VPWR supply properties.
+> > >=20
+> > > Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+> > > ---
+> > > Change in v2:
+> > > - Extend the vpwr supply description
+> > > - Modify the vpwr supply devicetree example.
+> > > ---
+> > >   .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 ++++++=
++++++++++--
+> > >   1 file changed, 15 insertions(+), 2 deletions(-)
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881=
+=2Eyaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> > > index 0b3803f647b7b..0c7427335c988 100644
+> > > --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> > > +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> > > @@ -30,6 +30,18 @@ properties:
+> > >     reset-gpios:
+> > >       maxItems: 1
+> > > +  vdd-supply:
+> > > +    description: Regulator that provides 3.3V VDD power supply.
+> > > +
+> > > +  vpwr-supply:
+> > > +    description: |
+> > > +      Regulator that provides 54V VPWR power supply. This supply pow=
+ers
+> > > +      the controller and is also the source of the power delivered t=
+o the
+> > > +      PSE PIs, therefore the vpwr-supply property of the PIs referen=
+ces
+> > > +      the same regulator. This is why the same vpwr naming is used.
+> > > +      Describe the supply both at the controller and PSE PI levels to
+> > > +      keep the power topology explicit.
+> >=20
+> > If these are channels of the same device, does it not make sense to drop
+> > it from the child nodes?
+> >=20
+> > Or is the device re-exporting the supply to external devices connected
+> > to the channels/is the supply also attached to the external devices
+> > connected to the channels.
+> >=20
+> > I dunno what PSE PI so I cannot tell, but I don't think connecting it in
+> > both places is the correct topology unless there are independent
+> > connections to the channel and parent.
+>=20
+> The PSE PI (Power Interface) is the RJ45 port.
+> The VPWR is wired to the TPS23861 and to all the PIs, so I think it's how=
+ we
+> should describe it.
+>=20
+> Here is how the datasheet describes it:
+>=20
+> VPWR-----+----------------+-----------+
+> VDD---+  |                |           |
+>       |  |                |           |
+> +-----+--+-----+          |           |  +--------------+
+> |              |Drain1    |           +--+  RJ45 Port 1 |
 
-Extend the lpc_kcs reg, ranges, and child kcs1..kcs3 reg sizes from
-0x40 to 0x42 so KCS3IE falls within the syscon regmap range without
-overlapping the BIOS POST code registers at 0x42.
+In that case,
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-Fixes: 77c72b33f0b3 ("ARM: dts: nuvoton: Add new device nodes")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> |  TPS23861    +-------------------------+    (PI 1)    |
+> |              |          |              +--------------+
+> |              |          +---+---+
+> |              |              |   |      +--------------+
+> |              |Drain2        |   +------+  RJ45 Port 2 |
+> |              +-------------------------+    (PI 2)    |
+> |              |              |          +--------------+
+> |              |              |
+> |              |              |          +--------------+
+> |              |Drain n       +----------+  RJ45 Port n |
+> |              +-------------------------+    (Pi n)    |
+> +--------------+                         +--------------+
+>=20
+> --=20
+> K=F6ry Maincent, Bootlin
+> Embedded Linux and kernel engineering
+> https://bootlin.com
+>=20
 
-diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-index 83cd10b47..edd212272 100644
---- a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-+++ b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-@@ -293,16 +293,16 @@ apb {
- 
- 			lpc_kcs: lpc_kcs@7000 {
- 				compatible = "nuvoton,npcm750-lpc-kcs", "simple-mfd", "syscon";
--				reg = <0x7000 0x40>;
-+				reg = <0x7000 0x42>;
- 				reg-io-width = <1>;
- 
- 				#address-cells = <1>;
- 				#size-cells = <1>;
--				ranges = <0x0 0x7000 0x40>;
-+				ranges = <0x0 0x7000 0x42>;
- 
- 				kcs1: kcs1@0 {
- 					compatible = "nuvoton,npcm750-kcs-bmc";
--					reg = <0x0 0x40>;
-+					reg = <0x0 0x42>;
- 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
- 					kcs_chan = <1>;
- 					status = "disabled";
-@@ -310,7 +310,7 @@ kcs1: kcs1@0 {
- 
- 				kcs2: kcs2@0 {
- 					compatible = "nuvoton,npcm750-kcs-bmc";
--					reg = <0x0 0x40>;
-+					reg = <0x0 0x42>;
- 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
- 					kcs_chan = <2>;
- 					status = "disabled";
-@@ -318,7 +318,7 @@ kcs2: kcs2@0 {
- 
- 				kcs3: kcs3@0 {
- 					compatible = "nuvoton,npcm750-kcs-bmc";
--					reg = <0x0 0x40>;
-+					reg = <0x0 0x42>;
- 					interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
- 					kcs_chan = <3>;
- 					status = "disabled";
+--p6AS7yPNkxatfxmz
+Content-Type: application/pgp-signature; name=signature.asc
 
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
--- 
-2.56.1.987.g2ec0ab4260-goog
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhPmQAKCRB4tDGHoIJi
+0rzLAPwNmehtjU/gNw40APhkkX0xOo/E4XYfl1wFN05UPQtvEwEAwgPfDsP9lgP4
+W64Ky5+YxW+H8EUdLZM1m1/2YGYh1gc=
+=4BVE
+-----END PGP SIGNATURE-----
+
+--p6AS7yPNkxatfxmz--
