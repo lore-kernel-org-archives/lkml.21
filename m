@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691339;
-	b=uYt+kcM7U0r3G+fdEPVqtTbFxclbtGoAIEUUZ/wYnw7bC2V2fTn1FJNHgdpUnP3kM9gt
-	 CFGCnS4eTLqYf+y7MUKYVVKgdC8NOMNd8ZXWrf/rBB0OaP5pP36AOv1Pj31b3JSWT8NJR
-	 xJFsW3MmAvwiMs+osmzhMlpqTCN+ZyG3S43Y7LZpTsV/mXTyQFUOjz8fgtYFsSJY4V1zO
-	 SaT0edmkJcQFeIkSVUcpeMeqd1LMz9uzQEFEEfRa0MWYeNKG7lHgvt7FDePl388TOV/BC
-	 eIim4dtj6FSsgtf3RU+Q0HsWjpncJSIoX90cMY3ka3UPv9te2GMVmU3rdrAcagdldbA==
+	t=1796691335;
+	b=t/6ZDe+lKr+O/mFWQ2A6cP20z9gXHhlBeOc6pJ0cInRcnEear7WHlD5kjWE7IxldnTzF
+	 N+MGim3JACdsYvOrXHl54N2IoaoLJn5gKrqiLDk0N3hhGQPmk9+y1EpBYxUIjtbnfh9Po
+	 BlEUpfOPEEiFtRHgNC0f+0hNsNTJlH36QBREJjA5fXNe3cJZkZvMqoOiS63Jy9oDUiwcn
+	 o/oXO+Ns+1pkSExvKxByflamYduUt1U40NEOJcv+Gc6oKO1S5da6AI+PlvZsW0cDOHC65
+	 Q69+KCu50jDXTmmlVR4BCfBLnCRg2jQEyQXEBqXH5XIFBg100/uVsccUd04ip6kapng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691339;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=X/0dsWblAsmOU0Ci9sS0Agnve9qEm3ytSsMCB9FyPLw=;
-	b=cfqJBs0yxpSccnXeewc8AqTYx8wOXU5PhogvwKKMhtKXxOm4Rh13K2kWvtmD0PkJI4T5
-	 Z7/PKrqDGg+q4nOORSPlCm9oQ+TW989tt1Sz1oA+5qYnm9Qdk89D0qpFc6lem1cqLWoNx
-	 ynD4tuAj3txHVsw2Ln1GCfeFa/Y64rDMgMVGDWB+X0VSmf8es6hOpuXz5hPgmrtCcPv1G
-	 GeNOr84ixVkctnv9SZEJ8G/W8/LL8L9QIfjxm666r0uW71FhbFAMqAfGBOGpoJ+A5x/0d
-	 4mo2BcqyG0q+gWBkgJJXnam37tGehnuwN+fZLHtsLt+LrfiGCqkJ9YF8iH95qi0tmpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691335;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=ul1wxty2rAQdWN9dSxp74i4IQ/DM+bqUEiVpZDaZiKE=;
+	b=BSWHZGGMUVvGFRlWyvlqGhzEEGURTgjxuW3DCXqXl80FAJJcrJa7kcZXfcESCIOP9v2q
+	 4CUeeMGz+gpiwGteYeAbn/I8v/IQvyCr1hgvW4a/P8VVnBinqsilEZZk9wk1zrOGI6fPn
+	 ADI8K2U2U8wQJ7f+VpEZlukH50lLEewAdtT12W+v2JlABwwFlW23pX/xQ2PrXBFRCVyQ2
+	 KvKBWHIwoJK3SPgf1prOecwAflGjGYHM3QLYvLTKtUpvYYiBwVV7sm4OcwNAQnEQiFhjr
+	 Lj6KrFuKSmOkek23TnLoEITS/rNgb1XwpfrPAdYWmJwrcyO+B6gQSbXBDeNVMMNla5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nhc3xFra;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=seaslug.moe;
+	spf=pass smtp.mailfrom=rsend.seaslug.moe;
+	dkim=pass header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=yHeewjqX;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=N1haZJ2w;
+	arc=none smtp.remote-ip=23.251.234.59
+Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A300606A330;
-	Tue,  8 Dec 2026 00:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A300606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B11606A31D;
+	Tue,  8 Dec 2026 00:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B11606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seaslug.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.seaslug.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nhc3xFra
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796691340; x=1828227340;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=X/0dsWblAsmOU0Ci9sS0Agnve9qEm3ytSsMCB9FyPLw=;
-  b=Nhc3xFrafDUKpfuBzXlvLwJrs3lMjCm25sgMTxbVsmtYVp0QFlhxubBh
-   fSnlHhVo9Lq0Sc48QADiSloRUTf/i5tgEvCAct5ixvUe9s+n42TNZzzl+
-   yyZ8cdRe4t06aqTw++4qI9w0WEX/E0XvCEDY+d1Lt2pDX0zY3wA31VZyV
-   BReAmQT5gYOaQXkQ0hy2wcVo3DQX5uCOkHRONC0JYsX/MeXDG4/GuNMpS
-   +V7YFGEOutGI78wX304GbtgEu0XI7SlL0rEw7H4AuLwmQOZg3SUOSleE6
-   UjafY2a16jpUB4yq1wc0pef0D3s3fHhQWInpA9YSrQFZeKoLmFKnU26Fe
-   g==;
-X-CSE-ConnectionGUID: gCeMMkjtS7KIKea67DrEHA==
-X-CSE-MsgGUID: d0nVdy+TS++rSQGo8wk5gQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5598977"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5598977"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:55:39 -0800
-X-CSE-ConnectionGUID: bfs5ZM+2R2O80qc9D51OuQ==
-X-CSE-MsgGUID: GTSZoHchTYitR4SWACOBTg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14645689"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.108.159]) ([10.125.108.159])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 16:55:38 -0800
-Message-ID: <b49e9d4c-3a7a-40c1-a069-13d40a167499@intel.com>
-Date: Mon, 7 Dec 2026 17:55:36 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=seaslug.moe header.i=@seaslug.moe header.a=rsa-sha256 header.s=resend header.b=yHeewjqX;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=N1haZJ2w
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=seaslug.moe; t=1796691333;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=sltCbZI5nsZ2Pyjz/IE2ODSNJZz7u4dnq+xTJ6J5rcc=;
+	b=yHeewjqXihH0BO3tgxjtDvBRpwCQqdzRN8vXU/C6WSuw5TWcoMwKkfl5SHnO2zYn
+	FbqQ1acuze3DmMUq8+Y/7ivFAwq3NisBkYQRadqbqkNpXyYggdJ791/AdUcdL8QCNmz
+	qKr2DTg/xGHe173O0wa4bee518/gso9Jeo0nx6CU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796691333;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=sltCbZI5nsZ2Pyjz/IE2ODSNJZz7u4dnq+xTJ6J5rcc=;
+	b=N1haZJ2wrJM1ABqw44ljGUucAOuhjzBwyuXKJgb+8XvhMLbV55rCymZ47Xx6PQ+M
+	ceshjl85Xz/1/QSKpOgyx6+xYfzGqMU03HXIRfDQqbS5i+R4ZaxuQ5oFq9BkJJt60OX
+	ku3/AWe0M8gOKfSKxwF5UhgSBjSQafJeQAPBRcts=
+In-Reply-To:
+ <010601a1f3c9070d-685cf2ed-5db6-49ab-80d9-cb97bc0ca7a3-000000@ap-northeast-1.amazonses.com>
+From: Jiekai He <i@seaslug.moe>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org
+Cc: neil.armstrong@linaro.org, abhinav.kumar@linux.dev, 
+	jesszhan0024@gmail.com, sean@poorly.run, 
+	marijn.suijten@somainline.org, airlied@gmail.com, simona@ffwll.ch, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/msm/dsi: phy 7nm: derive the lane config from
+ data-lanes
+Message-ID: <010601a2532611b4-0cff4d13-d346-4ae5-951c-80d5b98ae680-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 8 Dec 2026 00:55:33 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,150 +72,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] cxl/region: Fix self-deadlock when
- cxl_memdev_attach_region() fails
-To: junho.cha@xcena.com, linux-cxl@vger.kernel.org
-Cc: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
- Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Ira Weiny <iweiny@kernel.org>,
- Li Ming <ming.li@zohomail.com>, Ben Cheatham <benjamin.cheatham@amd.com>,
- Alejandro Lucero <alucerop@amd.com>, Richard Cheng <icheng@nvidia.com>,
- linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261204-junhomax-fix-cxl-attach-region-deadlock-v3-1-8008f8f72d4a@xcena.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.ZNuWYJTX3AC0+KBOptCLUmfpt7SHI3IHQOkB5LcUBhBP6cY5WSpWElQ2N5/Rm+HvriE3mnDhS+CVg02tsA3KAKkClMNixvejJkY0vVdjLtRJQuD2EBZHHHT1rD84raItQTVO4CxeNwLsHKoTx4hYfcdB/UVTn0LeTis7osgztBXJRrMsmYLNe50eLAKwP82x:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.08-23.251.234.59
 
+LANE_CFG0/LANE_CFG1 hold the logical->physical lane map: one nibble per
+logical lane, each nibble holding BIT(physical lane), and a lane that is
+not routed reads 0. The downstream dsi_phy_hw_v4_0_lane_swap_config()
+packs the same per-logical-lane map into these registers the same way.
 
+The 0x21/0x84 constants the driver writes today are the four-lane identity
+map. That only happens to match a link whose data-lanes are exactly
+<0 1 2 3> or <0 1 2>; a three-lane C-PHY link (Novatek NT36523 here,
+data-lanes =3D <0 1 2>) needs LANE_CFG1 =3D 0x04 so lane 3 is left disabled=
+,
+and a sub-four-lane link wired onto physical lanes 2/3 needs those lanes
+enabled instead of 0/1. Deriving the value from the actual data-lanes map
+covers both, while four-lane links keep 0x21/0x84.
 
-On 12/3/26 6:53 PM, Junho Cha via B4 Relay wrote:
-> From: Junho Cha <junho.cha@xcena.com>
-> 
-> A devres allocation failure during cxl_mem probe can deadlock the
-> probing task. devm_add_action_or_reset() then runs
-> endpoint_unregister_region(), which waits for cxl_rwsem.region for
-> write while the task holds it for read. The wait is killable, but a
-> fatal signal can interrupt the detach and leave the decoder attached
-> to an unregistered region. Lockdep also reports an inversion: the
-> cleanup takes cxlrd->regions_lock under cxl_rwsem.dpa, while
-> cxl_add_to_region() takes it before both rwsems.
-> 
-> Register the action with devm_add_action() while holding both rwsems,
-> so the region cannot be detached between validation and registration.
-> If registration fails, release both rwsems before unregistering the
-> region to avoid the self-deadlock and the lock order inversion. Keep
-> the endpoint device lock held throughout.
-> 
-> Tested with cxl_test (type2_test=1), failing the devres allocation
-> through failslab with the stack filter limited to
-> cxl_memdev_attach_region(). Probe returned -ENOMEM, the region was
-> unregistered, and lockdep reported no inversion.
-> 
-> Fixes: d8dcb0b74b04 ("cxl/region: Introduce devm_cxl_probe_mem()")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://lore.kernel.org/all/20260805080537.7489E1F000E9@smtp.kernel.org/
-> Signed-off-by: Junho Cha <junho.cha@xcena.com>
+Lane ordering (swap) is programmed separately by the DSI controller
+(REG_DSI_LANE_SWAP_CTRL); this register only mirrors which physical lanes
+each logical lane uses, as downstream does. If DT has no data-lanes the
+four-lane identity map is used.
 
-Applied to cxl/next:
-2b6244e10d57
+The value is derived from the link's =
+data-lanes rather than from a per-SoC
+table or a separate lane-map binding:=
+ data-lanes is already parsed by
+dsi_host_parse_lane_data() and already =
+drives dlane_swap, so the PHY lane
+config and the controller lane order =
+share a single DT source. A dedicated
+PHY-node lane map would only be =
+needed if a board's PHY routing cannot be
+expressed by data-lanes, or must =
+be expressed independently of the
+controller lane order. The =
+controller-side lane order is dlane_swap; this
+change does not touch it or =
+dsi_phy_hw_v4_0_lane_settings().
 
-> ---
-> Dave pointed at this reset path while reviewing the Type2 multipf
-> series [1]. This is a standalone fix for the existing code that keeps
-> the region teardown when registering the action fails.
-> 
-> [1] https://lore.kernel.org/linux-cxl/6bc33514-8bfb-44d6-8fde-28f45dff5eb9@intel.com/
-> ---
-> Changes in v3:
-> - Rewrite the commit log as a short summary (Alison).
-> - Rename the out-parameter to region_out and the caller's variable to
->   cxlr, and drop the comment before the call (Alison).
-> - Link to v2: https://patch.msgid.link/20261119-junhomax-fix-cxl-attach-region-deadlock-v2-1-32ddef645e52@xcena.com
-> 
-> Changes in v2:
-> - Register the action under both rwsems as before and only run the
->   unwind after dropping them. v1 left a window where the region could
->   be detached before the action was registered (Ben).
-> - Add Reported-by/Link for Sashiko.
-> - Drop Alejandro's Reviewed-by, since the fix changed.
-> - Link to v1: https://patch.msgid.link/20261117-junhomax-fix-cxl-attach-region-deadlock-v1-1-f373a135edd2@xcena.com
-> ---
->  drivers/cxl/core/region.c | 31 +++++++++++++++++++++++--------
->  1 file changed, 23 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-> index 237172b33f55..e22a0e3a4590 100644
-> --- a/drivers/cxl/core/region.c
-> +++ b/drivers/cxl/core/region.c
-> @@ -4437,7 +4437,8 @@ static int first_mapped_decoder(struct device *dev, const void *data)
->   * Runs in cxl_mem_probe context after successful endpoint probe, assumes the
->   * simple case of single mapped decoder per memdev.
->   */
-> -int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> +static int __cxl_memdev_attach_region(struct cxl_memdev *cxlmd,
-> +				      struct cxl_region **region_out)
->  {
->  	struct cxl_attach_region *attach =
->  		container_of(cxlmd->attach, typeof(*attach), attach);
-> @@ -4446,10 +4447,6 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
->  	struct cxl_region *cxlr;
->  	int rc;
->  
-> -	/* hold endpoint lock to setup autoremove of the region */
-> -	guard(device)(&endpoint->dev);
-> -	if (!endpoint->dev.driver)
-> -		return -ENXIO;
->  	guard(rwsem_read)(&cxl_rwsem.region);
->  	guard(rwsem_read)(&cxl_rwsem.dpa);
->  
-> @@ -4484,10 +4481,11 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
->  
->  	/* Only teardown regions that pass validation, ignore the rest */
->  	get_device(&cxlr->dev);
-> -	rc = devm_add_action_or_reset(&endpoint->dev,
-> -				      endpoint_unregister_region, cxlr);
-> -	if (rc)
-> +	rc = devm_add_action(&endpoint->dev, endpoint_unregister_region, cxlr);
-> +	if (rc) {
-> +		*region_out = cxlr;
->  		return rc;
-> +	}
->  
->  	attach->hpa_range = (struct range) {
->  		.start = cxlr->params.res->start,
-> @@ -4495,6 +4493,23 @@ int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
->  	};
->  	return 0;
->  }
-> +
-> +int cxl_memdev_attach_region(struct cxl_memdev *cxlmd)
-> +{
-> +	struct cxl_port *endpoint = cxlmd->endpoint;
-> +	struct cxl_region *cxlr = NULL;
-> +	int rc;
-> +
-> +	/* hold endpoint lock to setup autoremove of the region */
-> +	guard(device)(&endpoint->dev);
-> +	if (!endpoint->dev.driver)
-> +		return -ENXIO;
-> +
-> +	rc = __cxl_memdev_attach_region(cxlmd, &cxlr);
-> +	if (cxlr)
-> +		endpoint_unregister_region(cxlr);
-> +	return rc;
-> +}
->  EXPORT_SYMBOL_FOR_MODULES(cxl_memdev_attach_region, "cxl_mem");
->  
->  /*
-> 
-> ---
-> base-commit: 32af7819352bae9c690ebe277a44eceb501d5c68
-> change-id: 20261113-junhomax-fix-cxl-attach-region-deadlock-fc0a425f7265
-> 
-> Best regards,
-> --  
-> Junho Cha <junho.cha@xcena.com>
+Link: https://lists.freedesktop.=
+org/archives/dri-devel/2026-November/616987.html
+Link: https://github.=
+com/LineageOS/android_kernel_samsung_sm8250/blob/lineage-24.=
+0/techpack/display/msm/dsi/dsi_phy_hw_v4_0.c#L146-L154
+
+Signed-off-by: Jiekai He <i@seaslug.moe>
+---
+ drivers/gpu/drm/msm/dsi/dsi.h=
+             |  2 ++
+ drivers/gpu/drm/msm/dsi/dsi_host.c        | 21 =
++++++++++++++++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c     |  3 +++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h     |  2 ++
+ =
+drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c |  6 +++---
+ 5 files changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a12..9a01662df 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -136,6 +136,8 @@ struct =
+msm_dsi_phy_shared_timings {
+ struct msm_dsi_phy_clk_request {
+ 	unsigned long bitclk_rate;
+ 	unsigned long escclk_rate;
++	u32 lane_cfg0;
++	u32 lane_cfg1;
+ };
+=20
+ void msm_dsi_phy_driver_register(void);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/d=
+si_host.c
+index b292dfd26..e4ac1e341 100644
+--- a/drivers/gpu/drm/msm/dsi/d=
+si_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -177,6 +177,7 @@ =
+struct msm_dsi_host {
+ 	/* lane data parsed via DT */
+ 	int dlane_swap;
+ 	int num_data_lanes;
++	u32 data_lane_map[4];
+=20
+ 	/* from phy DT */
+ 	bool cphy_mode;
+@@ -1824,6 +1825,10 @@ static int =
+dsi_host_parse_lane_data(struct msm_dsi_host *msm_host,
+ 			"failed to find data lane mapping, using default\n");
+ 		/* Set the number of date lanes to 4 by default. */
+ 		msm_host->num_data_lanes =3D 4;
++		msm_host->data_lane_map[0] =3D 0;
++		msm_host->data_lane_map[1] =3D 1;
++		msm_host->data_lane_map[2] =3D 2;
++		msm_host->data_lane_map[3] =3D 3;
+ 		return 0;
+ 	}
+=20
+@@ -1842,6 +1847,9 @@ static int dsi_host_parse_lane_data(struct =
+msm_dsi_host *msm_host,
+ 		return ret;
+ 	}
+=20
++	for (i =3D 0; i < =
+num_lanes; i++)
++		msm_host->data_lane_map[i] =3D lane_map[i];
++
+ 	/*
+ 	 * compare DT specified physical-logical lane mappings with the ones
+ 	 * supported by hardware
+@@ -2403,6 +2411,19 @@ void =
+msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
+ 	const struct msm_dsi_cfg_handler *cfg_hnd =3D msm_host->cfg_hnd;
+ 	int ret;
+=20
++	/*
++	 * LANE_CFG0/1: one nibble per logical lane, nibble =
+=3D BIT(physical
++	 * lane) from data-lanes; a lane that is not routed =
+reads 0.
++	 */
++	clk_req->lane_cfg0 =3D BIT(msm_host->data_lane_map[0]);
++	clk_req->lane_cfg1 =3D 0;
++	if (msm_host->num_data_lanes > 1)
++		clk_req->lane_cfg0 |=3D BIT(msm_host->data_lane_map[1]) << 4;
++	if (msm_host->num_data_lanes > 2)
++		clk_req->lane_cfg1 |=3D =
+BIT(msm_host->data_lane_map[2]);
++	if (msm_host->num_data_lanes > 3)
++		clk_req->lane_cfg1 |=3D BIT(msm_host->data_lane_map[3]) << 4;
++
+ 	ret =3D cfg_hnd->ops->calc_clk_rate(msm_host, is_bonded_dsi);
+ 	if (ret) {
+ 		pr_err("%s: unable to calc clk rate, %d\n", __func__, ret);
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/ds=
+i/phy/dsi_phy.c
+index 1fb3899b8..71bc12fb9 100644
+--- =
+a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/d=
+si_phy.c
+@@ -744,6 +744,9 @@ int msm_dsi_phy_enable(struct msm_dsi_phy *phy=
+,
+ 	if (!phy || !phy->cfg->ops.enable)
+ 		return -EINVAL;
+=20
++	phy->lane_cfg0 =3D clk_req->lane_cfg0;
++	phy->lane_cfg1 =3D =
+clk_req->lane_cfg1;
++
+ 	dev =3D &phy->pdev->dev;
+=20
+ 	ret =3D pm_runtime_resume_and_get(dev);
+diff --git =
+a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_p=
+hy.h
+index f5d3e806f..cc6d02f9a 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/ds=
+i_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -116,6 +116,8 @@ struct msm_dsi_phy {
+ 	enum msm_dsi_phy_usecase =
+usecase;
+ 	bool regulator_ldo_mode;
+ 	bool cphy_mode;
++	u32 lane_cfg0;
++	u32 lane_cfg1;
+=20
+ 	struct clk_hw *vco_hw;
+ 	bool pll_on;
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c =
+b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 5d805a797..18043d326 =
+100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -1110,9 +1110,9 @@ =
+static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
+ 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) =3D=3D =
+0x20)
+ 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+=20
+-	/* Configure PHY lane swap (TODO: we need to calculate this) */
+-	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
+-	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
++	/* lane map computed from data-lanes by the DSI host */
++	writel(phy->lane_cfg0, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
++	writel(phy->lane_cfg1, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
+=20
+ 	if (phy->cphy_mode)
+ 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTR=
+L);
+--=20
+2.47.3
 
