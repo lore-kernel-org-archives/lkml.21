@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742015;
-	b=joFcp1h/6AMg1pUGBQLLh0ziHIAX7XEqjPq4hFl0sO1pBZd+nBuj/Nx9j3eRqMFJOFq/
-	 HZkoZNS8KEySNcHBZGcT0SmKpDnbs132aJWgmcAQIJDod15YlgcjbJS8widC0u+9jvx6d
-	 5a31mTGgpTrxz64LXrdfr23CUCZdqnGVS2/2+9tT1iidR4If+f9pKiy+VdxHBu/d/VSyZ
-	 kgo21tPUMYwM9ANavwbqVsRNBsHbIFZTpzVqcENawlCnBhZW3zgpb6SL2Wbm8IcJZeaNd
-	 tmFdG8RyLFeU+pgi9jK8PQHwvrwHScdzz8Iqe0lnSHrD8S1TAl0/56plhjPkNnTS8hA==
+	t=1796742023;
+	b=Q13ZtNCLzUw9dN4IcRg+FugovmeZe3GLDl9cguB6hkf1TKJqSHiZHLdoINa7xJ2vW14L
+	 W0XLU0XqefEmRGS/2wI3ymvPm+5/peF51SNJZUmCUXnOKyhTK5nsLWmiPAKO1wIyD8RGn
+	 OCalhNiJlRVBEv16IY+4FtwCDyK1mY5/CQgkYcFCKs5NayAOzvlEIWUv7J14opnFqapDZ
+	 T9hGb6awWyqrnmRd5WV4Igo/Mr34v7gtfJsvyYlOBuIdzQ8S7f+d/ZecwPZJbXVQ3HlSC
+	 wPSnx3ny8PiXotHJEPJz4qhwuzKX9311tRPjuiCS6bEa/Dkw9UXV1oK+q7ae5apVIsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742023;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=c9mmdv/pxTDs+/4eM1d3mgjhnQxbePHKFBCbYnCnVag=;
-	b=EMQ6QWD9N/kz6+Wk7N9ry5/oabiXDVKcuzpV+iYXbESopzv1Tp/h9kFd+HiGLB2QWSgm
-	 82bwx4wE4ddoT5W71/qPgC8/dCjoLkOtuF+Ck2vcNUTzE1Ru4koqaO6jqW/+YCEOWzWVe
-	 a4yAOJzj8xdVkQnaXuGxm4zmg4PBUvLMHnT0lAtUnf2QiOvwVdg7t1o8t14ihfOg7IBOC
-	 yAwf1JlcYOarVgJvEaMRd+uX0EsyT6bmLinudrdjG4OuDXvvedRBqnDieQIcPPMmVaMbX
-	 5FuvDzmP18UP7maWxL/S/3Xw/h58m4QRbbtV33zwZQibZ4R+yAF0yImN4MfBHJkkkHw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bMAoNJ2zAzg4F03CygBs6bdU26poecGaoq6tdxaww+s=;
+	b=MrKY3eFZP1xfmy7No2txysuj5WlsbakthPa+SYios3Ss0jXS47Hr6QKOtqrkOAVqhjAq
+	 K8Hu4MEY0JDidz2g8gz8QwZIGlFHVTsoCC9T+CBPCZo4Hlnk0WWHDrCckLD5w1awxCd1U
+	 weN7+BcH1URlQNEj0Q6N+K2LEfqvNQ/PHvYxlpFVqvAo9v8OYAIAehlGaX0Xp0/dqAHqq
+	 1Rz3foGbeo9V3AjBSYixhwB3d0gDK49uqYAznIOG26pm9XvUrg5fSkA1eESQaQflpmuL/
+	 SKB4TUrH/QNvojkxZVsnLncPSeNhcNoIwbJKQnggLuYUv0ghMRyu1Emg4u5nkDGg+2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="ryJb5P/Z";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tOnnT98g;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C36606A333;
-	Tue,  8 Dec 2026 15:00:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C36606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F094606A339;
+	Tue,  8 Dec 2026 15:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F094606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ryJb5P/Z
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUGnP3760278;
-	Tue, 8 Dec 2026 15:00:03 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tOnnT98g
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F08Ac1304100;
+	Tue, 8 Dec 2026 15:00:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=c9mmdv/pxTDs+/4eM1d3mgjhnQxbePHKFBCbYnCnV
-	ag=; b=ryJb5P/ZsCeco52Slzv7z0usjqVE7qjvxT097R1ZSSlBRwBT4CiYqrvzO
-	rM2Nx8Z1+7rD12Sw3eKRPIuMldVcDYZE7iAdmkEpLBwspxtJWPh2REN6WKc6Tcj3
-	FwUzQtuf0PWlZc3Ju7NwObt1pMCUZWop/75lj7YZbl/4FhIx3DbfxPUOeVqQxHFg
-	NgHIzK4UDj0mxcERyoQ9qZa57vh2ToAnwymwFn8254kdCgjr72EXVAK8wl/ScjIx
-	8VXqLCf1IEF++vhL560wjpmd0UYn4TNPYph6VeKHiC3nsHKeyFmUBE6KTZTAp6wE
-	OU3sA6NecLurS5qumRYdG2hSOPkTQ==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7kqqj-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=bMAoNJ2zAzg4F03Cy
+	gBs6bdU26poecGaoq6tdxaww+s=; b=tOnnT98gClEmQmIDeqD7Q8uo5Wb3+ZMBk
+	hLqwI64GS0r7JQZZe50Pl6rABM8ZAt6FlGADnUjuf0EUfttU7n9UzwMLRUeKmz68
+	Mm5x1QK520Bv85mFzEAt56/IAGA6h6NyXs2JP6SQMZdZJHcunL0oLbsIpGBCZLum
+	Hpq6gnHHqr8UTwAKO1EC5VRYMfBECInwgm8BAulvm2IIt7aCOSyCyFkzKdkVs5Lz
+	p07fOt+7Qno0JBiu377GAppwz9belKhptAxzWCYmJhNz/XiPnEhwYm8vQPD+2642
+	iJQCY9GeB+vz77BcYx14ZjEVKsTyiOmXOg7VtDBotC/b93HmSPtpA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca436qb5-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:00:02 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnM3u3548074;
-	Tue, 8 Dec 2026 15:00:02 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavtw32-1
+	Tue, 08 Dec 2026 15:00:14 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnMuK1512386;
+	Tue, 8 Dec 2026 15:00:13 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee28182y-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 15:00:02 +0000 (GMT)
+	Tue, 08 Dec 2026 15:00:13 +0000 (GMT)
 Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8F00s811993620
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8F0CLo31392278
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 15:00:00 GMT
+	Tue, 8 Dec 2026 15:00:12 GMT
 Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A6B0758054;
-	Tue,  8 Dec 2026 15:00:00 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D9C7958060;
+	Tue,  8 Dec 2026 15:00:11 +0000 (GMT)
 Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2D6885803F;
-	Tue,  8 Dec 2026 14:59:58 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 6DB4E58066;
+	Tue,  8 Dec 2026 15:00:09 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 14:59:57 +0000 (GMT)
+	Tue,  8 Dec 2026 15:00:09 +0000 (GMT)
 From: Jens Remus <jremus@linux.ibm.com>
 To: Ian Rogers <irogers@google.com>,
         Arnaldo Carvalho de Melo <acme@kernel.org>,
@@ -83,10 +83,12 @@ Cc: Jens Remus <jremus@linux.ibm.com>, Jan Polensky <japo@linux.ibm.com>,
         Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
         Alexander Gordeev <agordeev@linux.ibm.com>,
         linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/5] perf python: Honor more perf script options
-Date: Tue,  8 Dec 2026 15:59:54 +0100
-Message-ID: <20261208145953.3851265-7-jremus@linux.ibm.com>
+Subject: [PATCH v3 4/5] perf python: Honor perf script --show-kernel-path
+Date: Tue,  8 Dec 2026 15:59:58 +0100
+Message-ID: <20261208145953.3851265-11-jremus@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208145953.3851265-7-jremus@linux.ibm.com>
+References: <20261208145953.3851265-7-jremus@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,113 +101,220 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX048qjVpcxUq1
- u6lV8pe+xRYPF4pfYzu8QN7M2UbTcsADj3ZHjlHLywqbk/cySmGrawtNr1d4haQeo/h6yTN3+j2
- Gyw1UrFC1afE+vabIlwC0Htxdu0/04ge66JvumZzkcx3uKsSTsNns2Tki1JV9BRTgmQTt4sRqr9
- PQivCJuuBe5e4aY+WUBiqMHQOXWL1gYkqZINy7JJpUV0rF211S/62i1UOxEyu14RNKB8XBE3qL/
- X3Dd793ms27lsMplHqy3WFmy4xoBNmqsHGi+4JoFuJjgcgnh2vEYxD0Ojrk7/6qAzOpz+WLDIAw
- 0l/Om6dnnApNnd0Kf/RS6+h3Wy8flm7/lCQksZ0tlg+zxBR6a/ciHl6dkzJUlkFTTrUmdA0b3uP
- lIZePTS7m8RdkDAFNHF20RmpIPq1OIU3JYEQTqi5gI8ri9SS+9+yAA8/5U+86KeRl9guGNbISec
- InRCWtNqpi4O5Yb6IDQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX4TJ/b4ty0p6i
- BakdAWTZL4sot7jzg75mbuEmee0/Z9cqAFCY4CckH03bFqrNdRCH75QKSffrrpcn4MHAMY8UwLx
- Nrf1igMk7LURYTay1LbZncDkiL8IvZM=
-X-Proofpoint-GUID: E6G9A5HKM64VoI61iY0_6FIfdpJ3wi3L
-X-Proofpoint-ORIG-GUID: k4NUCav9z9bS2fKCVoqnWcn3Hv-RxC1l
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b181b72 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX6Cw0lHc5Yg6Z
+ QvhoA1GS91SFrMKtKaprYjxckxztmaDZ3j30CyBqfA3pwfFHsjWgP84TXMYtYhXkmSYT+09CWyA
+ /bv7EDk724wbxra/gJ++OtJ2mflGPTzx49nHgr+pcZUH38ZgKLEstuAkor09yjtuzZvExFDWU0l
+ Q9j6yKiTM6nb+Lf0u4BIsXqsUSYIeufY1hwxAhpN9axJv4HBJXj8Rz0O6846C2iDOT09Q+Nn1f/
+ k9IpgqFkRdP9w7IMoDdhlPeNyY6PD9TROkydoSzHKCxc459YqWH4uLK1bVGU4y/f0t8jKoMxRci
+ cHBH8l6w5z48DNvyo5cv2WXf9InsFA2++JAUkmxm0i11sUmjvtp7PgpsWlBqDOLC6fH0FWoSZk9
+ wV2Y1tXLG5cXK2dqNER0hQIJj72WP1pqtXtornff1j/X4YcyhF4SCCOfQsI/JZ+P5Bf0lrdpowO
+ Ko7OHQi3rT+52je9Owg==
+X-Proofpoint-GUID: 9CSNOiHSMcqz8fpanCuNDPG0reVwsfpy
+X-Proofpoint-ORIG-GUID: H2XixLNXQ5hkUXZRmr7x98pChMQV7Vvb
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b181b7e cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=irbZPtjif2LfH5uPJckA:9
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=t8fwZzYMJi_5BY3Vl-4A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MiBTYWx0ZWRfX+AWi9td2aRWA
+ LE86BvC02YboUk5W5QSb8O1WXMj9IGLObYaTtU/cI7IW1YQ1x1Y0EEjrJo7DydcR7CnTEkhfUWJ
+ Aep2o25w7Lyn+AKizr47YdHZeplQqow=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+ definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080052
 
-Changes in v3 (see individual patch notes):
-- Fixed Sashiko findings.
-- Reordered patches, so that pyrf_genenv_bool() can use
-  pyrf_genenv_long().
+The perf.session binding forces symbol_conf.show_kernel_path to true,
+so callchain_node.dso reports the kernel DSO by its vmlinux path.  perf
+script defaults to false and reports it as [kernel.kallsyms].
 
-Changes in v2 (see individual patch notes):
-- Fixed Sashiko findings.
-- Rebased on top of v7.4-rc6.
+Add a show_kernel_path keyword argument to perf.session.  When not
+given, it defaults to the PERF_SYMBOL_SHOW_KERNEL_PATH environment
+variable, which perf script sets from --show-kernel-path when running a
+Python script.  Otherwise it defaults to true, as before.
 
-While updating my own perf scripts for commit b02aa1d1343f ("perf
-script: Support standalone scripts and remove embedded scripting") I
-noticed that perf script accepts but ignores most of its options when
-running a Python script:
+Note that Python scripts run by perf script now see the kernel DSO as
+[kernel.kallsyms] by default, as perf script does.  Use
+--show-kernel-path to get the previous behavior.
 
-  $ perf script [<options>] -s ~/my_script.py
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
+---
 
-Only --vmlinux, --kallsyms, --symfs and --itrace are forwarded to the
-script's perf.session, via environment variables.  perf.session itself
-hard-codes the other symbol settings, and two of them differ from the
-perf script defaults: it does not resolve inlined frames, and it reports
-the kernel DSO by its vmlinux path.  So a script cannot reproduce the
-output of plain perf script.  Neither the command line nor the script
-itself can change these settings, because perf.session has no arguments
-for them.  I use some of these options, so this series forwards
---inline, --show-kernel-path, --max-stack, --demangle and
---demangle-kernel.
+Notes (jremus):
+    Changes in v3:
+    - Update to changed pyrf_getenv_bool().
+    
+    Changes in v2:
+    - gecko.py: Force kernel DSO resolution for module classification.
+      (Sashiko AI)
 
-For each option, perf.session gains a keyword argument, so a script can
-set it itself.  If it is not given, perf.session uses an environment
-variable set by perf script from the option, and otherwise the previous
-hard-coded value.  Scripts run directly only gain the keyword arguments,
-their defaults do not change.
+ .../perf/Documentation/perf-script-python.txt | 10 +++++-----
+ tools/perf/builtin-script.c                   |  2 ++
+ tools/perf/python/gecko.py                    |  4 +++-
+ tools/perf/python/perf.pyi                    |  5 +++++
+ tools/perf/util/python.c                      | 20 ++++++++++++++-----
+ 5 files changed, 30 insertions(+), 11 deletions(-)
 
-Behavior change: Python scripts run by perf script now resolve inlined
-frames and report the kernel DSO as "[kernel.kallsyms]", like perf script
-does.  Use --no-inline and --show-kernel-path to get the old behavior.
-
-An alternative would be to make perf script defaults depend on whether
-a script is specified, so that there is no behavior change:
-
-  perf script:
-    --inline --no-show-kernel-path
-
-  perf script -s (or with Python script):
-    --no-inline --show-kernel-path
-
-Patch 1 also adds callchain_node.inlined, so scripts can tell inlined
-frames from the frame they are inlined into.  Patch 2 exports this flag
-in the SQLite and PostgreSQL export scripts, which adds a column to the
-symbols table.
-
-Note: On s390 test_export_to_sqlite_python.sh fails, independent of this
-series, because "perf record -g" defaults to --call-graph dwarf there.
-The resulting samples exceed sizeof(union perf_event), which commit
-2c672ffdad4b ("perf python: Lazily copy events and samples from
-process_events") rejects with "Unexpected event size: 4168 < 8536".
-
-Based on v7.4-rc6.
-
-Regards,
-Jens
-
-Jens Remus (5):
-  perf python: Honor perf script --max-stack
-  perf python: Support inlined frames in callchains
-  perf python: Export inlined symbol flag in DB export scripts
-  perf python: Honor perf script --show-kernel-path
-  perf python: Honor perf script --demangle and --demangle-kernel
-
- .../perf/Documentation/perf-script-python.txt |  13 +-
- tools/perf/builtin-script.c                   |   9 ++
- tools/perf/python/export-to-postgresql.py     |  36 +++--
- tools/perf/python/export-to-sqlite.py         |  22 +--
- tools/perf/python/gecko.py                    |   4 +-
- tools/perf/python/net_dropmonitor.py          |   3 +-
- tools/perf/python/perf.pyi                    |  24 ++-
- tools/perf/util/python.c                      | 145 +++++++++++++++++-
- 8 files changed, 218 insertions(+), 38 deletions(-)
-
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/tools/perf/Documentation/perf-script-python.txt b/tools/perf/Documentation/perf-script-python.txt
+index a1055a015e94..e7a919892bd1 100644
+--- a/tools/perf/Documentation/perf-script-python.txt
++++ b/tools/perf/Documentation/perf-script-python.txt
+@@ -19,10 +19,10 @@ trace data recorded by `perf record`.
+ With the removal of embedded Python interpreter from `perf`, scripts
+ are now run as standalone Python programs that import the `perf`
+ module to access trace data. Symbol configuration options (`--vmlinux`,
+-`--kallsyms`, `--symfs` and `--inline`/`--no-inline`), `--max-stack` and
+-`--itrace` options passed to `perf script` are forwarded via `PERF_SYMBOL_*`,
+-`PERF_MAX_STACK` and `PERF_ITRACE` environment variables to `perf.session`, and
+-can also be passed directly to `perf.session`.
++`--kallsyms`, `--symfs`, `--inline`/`--no-inline` and `--show-kernel-path`),
++`--max-stack` and `--itrace` options passed to `perf script` are forwarded via
++`PERF_SYMBOL_*`, `PERF_MAX_STACK` and `PERF_ITRACE` environment variables to
++`perf.session`, and can also be passed directly to `perf.session`.
+ Trace filtering command-line
+ options (`-C`, `-c`, `--pid`, `--tid`, `--time`, `--dlfilter`, `--dlarg`) passed
+ to `perf script` are not applied to standalone scripts.
+@@ -119,7 +119,7 @@ perf.session
+ 
+ Manages a trace session.
+ 
+-- `__init__(data, sample=None, stat=None, context_switch=None, call_return=None, itrace=None, vmlinux=None, kallsyms=None, symfs=None, inline=False, max_stack=127)`: Creates a new session. `data` is a `perf.data` object. `sample` is a callback function called for each sample event. `vmlinux`, `kallsyms`, and `symfs` configure symbol resolution paths. `inline` resolves inlined functions in callchains, which are then flagged by `callchain_node.inlined`. `max_stack` limits the number of resolved callchain entries. When run by `perf script`, the defaults of `inline` and `max_stack` are the values of `--inline`/`--no-inline` and `--max-stack`.
++- `__init__(data, sample=None, stat=None, context_switch=None, call_return=None, itrace=None, vmlinux=None, kallsyms=None, symfs=None, inline=False, show_kernel_path=True, max_stack=127)`: Creates a new session. `data` is a `perf.data` object. `sample` is a callback function called for each sample event. `vmlinux`, `kallsyms`, and `symfs` configure symbol resolution paths. `inline` resolves inlined functions in callchains, which are then flagged by `callchain_node.inlined`. `show_kernel_path` reports the kernel DSO by its vmlinux path rather than `[kernel.kallsyms]`. `max_stack` limits the number of resolved callchain entries. When run by `perf script`, the defaults of `inline`, `show_kernel_path` and `max_stack` are the values of `--inline`/`--no-inline`, `--show-kernel-path` and `--max-stack`.
+ - `process_events()`: Reads the trace data and calls the sample callback for each event.
+ - `find_thread(pid, tid=-1)`: Returns the thread associated with a PID/TID.
+ - `e_machine`: ELF machine architecture ID (`EM_*`) of the session.
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 6993240a54b7..27145cd97f57 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -4539,6 +4539,8 @@ int cmd_script(int argc, const char **argv)
+ 			if (script_itrace_opts)
+ 				setenv("PERF_ITRACE", script_itrace_opts, 1);
+ 			setenv("PERF_SYMBOL_INLINE", symbol_conf.inline_name ? "1" : "0", 1);
++			setenv("PERF_SYMBOL_SHOW_KERNEL_PATH",
++			       symbol_conf.show_kernel_path ? "1" : "0", 1);
+ 			snprintf(max_stack_str, sizeof(max_stack_str), "%u", scripting_max_stack);
+ 			setenv("PERF_MAX_STACK", max_stack_str, 1);
+ 
+diff --git a/tools/perf/python/gecko.py b/tools/perf/python/gecko.py
+index 3427e0770156..3c505d516170 100755
+--- a/tools/perf/python/gecko.py
++++ b/tools/perf/python/gecko.py
+@@ -290,7 +290,9 @@ class GeckoCLI:
+             sys.exit(1)
+ 
+         try:
+-            self.session = perf.session(perf.data(input_file), sample=self.process_event)
++            # Force kernel DSO resolution for module classification.
++            self.session = perf.session(perf.data(input_file), sample=self.process_event,
++                                        show_kernel_path=True)
+         except (OSError, RuntimeError, ValueError) as e:
+             print(f"Error opening session: {e}", file=sys.stderr)
+             sys.exit(1)
+diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
+index bdfb2ed7324d..fff028b4ddad 100644
+--- a/tools/perf/python/perf.pyi
++++ b/tools/perf/python/perf.pyi
+@@ -490,6 +490,7 @@ class session:
+         kallsyms: Optional[str] = None,
+         symfs: Optional[str] = None,
+         inline: bool = ...,
++        show_kernel_path: bool = ...,
+         max_stack: int = ...
+     ) -> None:
+         """Initialize a perf session.
+@@ -501,6 +502,10 @@ class session:
+             inline: Resolve inlined functions in callchains. Defaults to the
+                 PERF_SYMBOL_INLINE environment variable set by perf script,
+                 otherwise False.
++            show_kernel_path: Report the kernel DSO by its vmlinux path rather
++                than [kernel.kallsyms]. Defaults to the
++                PERF_SYMBOL_SHOW_KERNEL_PATH environment variable set by
++                perf script, otherwise True.
+             max_stack: Maximum number of callchain entries to resolve.
+                 Defaults to the PERF_MAX_STACK environment variable set by
+                 perf script, otherwise 127.
+diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+index be7466051331..10694793bcc0 100644
+--- a/tools/perf/util/python.c
++++ b/tools/perf/util/python.c
+@@ -4256,6 +4256,7 @@ struct pyrf_session {
+ 	char *kallsyms_name;
+ 	char *symfs;
+ 	bool inline_name;
++	bool show_kernel_path;
+ 	int max_stack;
+ };
+ 
+@@ -5021,21 +5022,23 @@ static PyObject *pyrf_session__new(PyTypeObject *type, PyObject *args, PyObject
+ 	PyObject *call_return = NULL;
+ 	char *itrace_str = NULL;
+ 	char *vmlinux_str = NULL, *kallsyms_str = NULL, *symfs_str = NULL;
+-	int inline_arg = -1, flag;
++	int inline_arg = -1, show_kernel_path_arg = -1, flag;
+ 	PyObject *max_stack_obj = NULL;
+ 	long max_stack_arg = -1;
+ 	static char *kwlist[] = { "data", "sample", "stat", "context_switch",
+ 				  "call_return", "itrace", "vmlinux", "kallsyms",
+-				  "symfs", "inline", "max_stack", NULL };
++				  "symfs", "inline", "show_kernel_path",
++				  "max_stack", NULL };
+ 	struct pyrf_session *psession;
+ 	struct perf_session *session;
+ 
+-	if (!PyArg_ParseTupleAndKeywords(args, kwargs, "O!|OOOOzzzzpO", kwlist,
++	if (!PyArg_ParseTupleAndKeywords(args, kwargs, "O!|OOOOzzzzppO", kwlist,
+ 					 &pyrf_data__type, &pdata,
+ 					 &sample, &stat, &context_switch,
+ 					 &call_return, &itrace_str,
+ 					 &vmlinux_str, &kallsyms_str, &symfs_str,
+-					 &inline_arg, &max_stack_obj))
++					 &inline_arg, &show_kernel_path_arg,
++					 &max_stack_obj))
+ 		return NULL;
+ 
+ 	if (max_stack_obj) {
+@@ -5071,6 +5074,7 @@ static PyObject *pyrf_session__new(PyTypeObject *type, PyObject *args, PyObject
+ 	psession->kallsyms_name = NULL;
+ 	psession->symfs = NULL;
+ 	psession->inline_name = false;
++	psession->show_kernel_path = true;
+ 	psession->max_stack = PERF_MAX_STACK_DEPTH;
+ 	psession->pdata = NULL;
+ 	memset(&psession->itrace_opts, 0, sizeof(psession->itrace_opts));
+@@ -5193,6 +5197,11 @@ static PyObject *pyrf_session__new(PyTypeObject *type, PyObject *args, PyObject
+ 	if (flag < 0)
+ 		goto err_out;
+ 	psession->inline_name = flag;
++	flag = show_kernel_path_arg >= 0 ? show_kernel_path_arg :
++		pyrf_getenv_bool("PERF_SYMBOL_SHOW_KERNEL_PATH", psession->show_kernel_path);
++	if (flag < 0)
++		goto err_out;
++	psession->show_kernel_path = flag;
+ 
+ 	if (max_stack_arg >= 0)
+ 		psession->max_stack = max_stack_arg;
+@@ -5217,8 +5226,8 @@ static PyObject *pyrf_session__new(PyTypeObject *type, PyObject *args, PyObject
+ 	symbol_conf.kallsyms_name = psession->kallsyms_name;
+ 	symbol_conf.symfs = psession->symfs ?: "";
+ 	symbol_conf.use_callchain = true;
+-	symbol_conf.show_kernel_path = true;
+ 	symbol_conf.inline_name = psession->inline_name;
++	symbol_conf.show_kernel_path = psession->show_kernel_path;
+ 	pyrf_max_stack = psession->max_stack;
+ 
+ 	/* Reading the header of a pipe may block, let other python threads run. */
+@@ -5291,6 +5300,7 @@ static PyObject *pyrf_session__find_thread_events(struct pyrf_session *psession)
+ 	symbol_conf.kallsyms_name = psession->kallsyms_name;
+ 	symbol_conf.symfs = psession->symfs ?: "";
+ 	symbol_conf.inline_name = psession->inline_name;
++	symbol_conf.show_kernel_path = psession->show_kernel_path;
+ 	pyrf_max_stack = psession->max_stack;
+ 
+ 	psession->callback_raised = false;
 -- 
 2.53.0
 
