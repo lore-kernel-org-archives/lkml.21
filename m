@@ -1,106 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716197;
-	b=AJVTJ+0t1ApF1Ku2FuJdHQLoyuLegxCgzK4nLGa4r38RjANm7OkvxRLQyqE040Ai8YsO
-	 7a6U4/gBTFS0I2nwgKb93gQFQ48o/75pvi1OUc5o0yo820/kx/ONH6I0PKQQ2vIYg7y1F
-	 kbUYtM0GCvTkR7VOs+0pmdiVkzsvMM5M9M9z4rL0wAzgdZsHI0mdD1oFs0ioMSnAOM+UF
-	 HcEq4AJfCGzAd5w8mLbX6kU6x5YirKMjMFFldiuN9vuAUAOIgWghYLPOEcb9/JYb7d8S0
-	 J9y6r0wEPHCp4DK8K9L6y32Iv4Qksf/Qv2sHCi4zw4l+K4VZiEghnCPMrEkcbYUoVmA==
+	t=1796716240;
+	b=KJy624jCwQpITg2KWvyIwc8mTGTEGOFmj/kfQD9kccD/n41OLQ8vWMuY7aYUnQ1eklr3
+	 D2oOsiBSBI3Os/Xd3+7KP+x903x4V9n6SE6zdp0FHeuT8L70wN7IXHzFuB+MmMJnmTOwm
+	 Rc36MtA063yatPo3nVoCl0mnNSuTWkJJszCY/qrCz7xBEGKDKEuaEJcsLzeB31qpWrZ3z
+	 3e6sWLpUuEL/286krrTGIsGAxXKlYvBim0i9ylPaOhohPIVElNguuNgzHg3gDw6PJ0Fzh
+	 Xh3baJoVrizDRqTAFvUMSkOo4AFbEASR4rUfMtVeLdIVknHqIAH5hh2t9A9K9QhiE/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716197;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
-	b=dCxw9eCNNyzlykaWqB49OSo+b2ZEUH/j1cU+foudHy+hQG/j/1mUe2wt5s1QMjmfFP8N
-	 d7nmVuhkT8kiQm1hrJGqKeLvqrDDLOUumd1NoYeJZBtfzyr7UMNHbAadlWv2eqf7dih/k
-	 17hH7UaZapbQK9/d28NwjuvCnzsM1Axv7r/dI5A/XNr6a4ctBip1kh5QKlL4RNodyktqn
-	 lO3ayMt5tDOzymB+7FM8mtUVUVNl4hBT3GAACXk7xGKOqPSxNzDZ70/cD0aq3XZ6tdPa8
-	 CfdLXURJwgbm6HvCXBxIp4m8II6sGcPRhhzkp6ely2cFvgZ2aU8Qr/8eY+mOE2Co9bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716240;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ByP4cei9Eb+V+2mw8RgPsFCjexpxt1AoXs+D/6erf+o=;
+	b=K20q7pnI+2KHoy2aP2SCH9ZzJtBYNfTNyt/iYN3ZU3wvyiJgty2loMyPGG47vDNwS0p8
+	 ZG6UwZvWQ9iO2q8YAEgCOIIpvh5Ysn0LXL2H9+rc9K7bk6WFfhO3u6WGPpC4Eqdf6qMEn
+	 yg+LRW89UNjs2+USlLUSTzO18Im9sxVNqgB37x90vV69v14flJ5vgv8u9EE5+gtzKHc86
+	 N03Qi/Unv7MryuwDh9RRU674yPv9jAnhRJO9CXX2lGcoOBRuGE579I/+bMrTPqWl7pagt
+	 hzRy8JwLUimOvj1/UH3WdvQufauepIB2naYTQIeGywhJ9repNJitAFKqlOv050/W3gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ebLbe9eq;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NhEZXr+X;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Oq7YHkXt;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC51606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:49:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC51606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E54606A32F;
+	Tue,  8 Dec 2026 07:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E54606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ebLbe9eq;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NhEZXr+X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796716195;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
-	b=ebLbe9eqZBBpC8r3mBCAyGqRYQzoH1Fb0m24SzLemvLbtJAiAt+P22MjWmwiLaJkF1ZM0i
-	rVOIx14o4xn0mRSJxPIzeKViChJC28usqmDcaOwSEtGl2zZGXhdOlxkPsk6uZ07jM8iQHh
-	m9DCoNjvCeKd1Oz40F0t0LW9TczCJBg=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-80-74hE3YpmPUCQXCu9oZ_H2Q-1; Tue, 8 Dec 2026 07:49:53 +0000
-X-MC-Unique: 74hE3YpmPUCQXCu9oZ_H2Q-1
-X-Mimecast-MFC-AGG-ID: 74hE3YpmPUCQXCu9oZ_H2Q_1796716192
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4aae099f5baso2388839f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 23:49:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796716192; x=1797320992; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
-        b=NhEZXr+XEGSKTSU58PoAcIzrwk2q9t+XFUIjdLmtX+ucPYtmfT5l9+crxooXx6QRSN
-         wUto03oxC4yevfV3tvMMrLriL+N8ctYuruokFmnTrl4IDHcoQx8MZPU0gI7HNfydxG4f
-         UzbE0bRIo/U3Lk4sZo1SiyPtEmPiViKrr6I8Dy2kgVcq2TkwiRbiou6+uUL4ohbEerpi
-         sQU3goOm6Rb7RIv/bLwWwM0lJthbNiuAOjyLn6O6AutBrH3hZJ2FB8jgiNUY4MtcZdgm
-         ptmprAsYFsPXGrCd/JgTlO6vI/tSSTDwKi7ZRde6xkdwHGjRGlXUc+ign2HmsgtbWlaO
-         uFjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796716192; x=1797320992;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lv7uSCVSSP/mNn7OTMFC+iuAjXxwG4tqwqNkIAedPcA=;
-        b=UktV3sxvSx99OMhKKOSnHTeoEVeUQ6ZM6OgpRT105ovE3BBZ8PkOf9WbfyRk4XWCHe
-         SEsagRVvs9Q99UO1IRYzZzNn8viuRUbj+Rnk85+0eQ8xuCukldJHiWFjZj6V6m3V2PZx
-         xvSqLdCEhUnER8P7cq4DXhjNSzaKAyyNOlVl9YozUyoaCSEXRv9TjhBx3OWxR73NAf+X
-         yHkA+eM23Xb8mrgRyseRhyeNLFhn6ysshcAYatxRC0sz8hOyR/KuavHGDkjvjIDxxfGr
-         FnRrDzKXPCBdD4BH2LEuMWd0zeklbaC1pjU+53pnfX5cCCnBYODKRAPBkZsgz3TwqeD4
-         IMgA==
-X-Gm-Message-State: AB4q+uEnm4Z4Wmn3M9zNi6hAsQogdb6KIEXbcQ528aFvkMjluY4at/hQ
-	7Ta7xDLXRY6x82L+3J4i5LCaotX3gs7KUPD4t/WtiSHSTn6v/Go11MOR5DUBOR8GLN5q0f+mrj4
-	BKnasCGYjRA7/Yhdg8pZ6Nwy4cSU70y7BPJqy4+HuQZK0VO9pXPmPK8EgMmq8WsjvLQ==
-X-Gm-Gg: AZFdTZexqBemeZHrCxwqXN65+7KU83NYLDtyft7+RT7T2DBBFZLKLaPGI2vHrJj2Tj1
-	Lj24mEFsoUxgTaZJVvYNYXOWsdNVJT1WLWRxW50ys6L6abVY1mnlvKKczN+GlfgBipsfYz8jdW7
-	RvjMn4wXEpf6xuNNcg9iCUqArO6PW+bzNHr+tRBkmpQTKrbm2SFtGwYbqiAMZ87LY+W9m/DLouh
-	bvtDfuT6E5Lfq8cuidcodY4bqfsXbcEssoNMyQLUW5cCBwFL1ZrbfVNLdIoGTMABYTfb5XajSFq
-	Rgx5UbXldFeUumQLa1LYPnYgNI8E3lwKpkULLk3PX787480Uf3O/Qpsp/KpxH3rnFWuZQy17ISt
-	Ew3PPnUNgTbBrjm9nSXoeU3zl3mtPnsle1QeB8uU0yNGP
-X-Received: by 2002:a05:6000:2308:b0:4dd:4e9b:95fb with SMTP id ffacd0b85a97d-4dd4e9b973dmr4212213f8f.53.1796716192455;
-        Mon, 07 Dec 2026 23:49:52 -0800 (PST)
-X-Received: by 2002:a05:6000:2308:b0:4dd:4e9b:95fb with SMTP id ffacd0b85a97d-4dd4e9b973dmr4212186f8f.53.1796716192024;
-        Mon, 07 Dec 2026 23:49:52 -0800 (PST)
-Received: from [192.168.0.9] ([47.64.115.217])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f3635csm29374087f8f.26.2026.12.07.23.49.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 23:49:51 -0800 (PST)
-Message-ID: <c8e2e8ff-a6dd-4108-a2fd-6385f93bbb9e@redhat.com>
-Date: Tue, 8 Dec 2026 08:49:48 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Oq7YHkXt
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JUsu61749634;
+	Tue, 8 Dec 2026 07:50:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=ByP4cei9Eb+V+2mw8RgPsFCjexpxt1
+	AoXs+D/6erf+o=; b=Oq7YHkXtCkxeQo5mVD7i5r2OpS09JPyxCfPR2BtCxV7o1m
+	RapjTTNbtZpxwLUX3nP99lcs51G0kUtYTwRO4otvKIeK1TaTFjKZr+sTzJfLqqG6
+	QalIe2DqTTN2Ru/cLvCqXZUekiM5j0RnDsldeZG+KTFsbvqoj46qUhz3fv9/oekw
+	1JGEqAoDzki4ddV4CL+yiAuObvo7i9a5aYVbAdlnfkmB7P7gn7zeXhraFcxn2DSV
+	3I+dNrfx4kCsO3ZXUmiXOBG8ApYmNCQINXVA20iH7NXT9Eq46wOByxe6OErkYDtk
+	5lVtGHr8LJWBlEsaERuec/ug3JVnLhhGcVQW8Okg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7j7gd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:50:22 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B833jGp1872893;
+	Tue, 8 Dec 2026 07:50:21 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h1ajy-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:50:21 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B87oJGh52494830
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 07:50:19 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8C94E20043;
+	Tue,  8 Dec 2026 07:50:19 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 338C620040;
+	Tue,  8 Dec 2026 07:50:17 +0000 (GMT)
+Received: from li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com (unknown [9.124.214.218])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 07:50:16 +0000 (GMT)
+Date: Tue, 8 Dec 2026 13:20:14 +0530
+From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+To: Zhang Yi <yi.zhang@huaweicloud.com>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+        Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 03/13] ext4: preserve convert pending extents when
+ adding unwrit extents to es cache
+Message-ID: <axe2tkHcVQXRhA3v@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-3-4106968e4d15@linux.ibm.com>
+ <7f08a6ab-8909-48a7-b2e2-b7455d23f49f@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,244 +95,270 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not
- only hibernation
-To: "Kim, Dongwon" <dongwon.kim@intel.com>, David Airlie
- <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Simona Vetter <simona@ffwll.ch>
-Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
- <olvaffe@gmail.com>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
- Jiqian Chen <Jiqian.Chen@amd.com>
-References: <20261207111654.524381-1-thuth@redhat.com>
- <SJ0PR11MB671733A05DCF2CF9728FC875FA572@SJ0PR11MB6717.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Thomas Huth <thuth@redhat.com>
-Autocrypt: addr=thuth@redhat.com; keydata=
- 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
-In-Reply-To: <SJ0PR11MB671733A05DCF2CF9728FC875FA572@SJ0PR11MB6717.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7f08a6ab-8909-48a7-b2e2-b7455d23f49f@huaweicloud.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfXwtHN4bDa8XLi
+ IzsT4TEPNMVCAh4A+1q0MhHwrtKFQ53O17U+RMd7JAJTGGDiEkA27LXTkfGQyf61xgNgg5svhjX
+ IDJPLdqB/vbmiEw2qoFmirUwvvYVaci+Ew2ML5FLHvZ7Yf3AGIbDZlYHSzN1xbs1HFWsKlsZwXx
+ /5+S7+s3kBSkogKKzTuk02rDFtRJGSmk8UPcuhUJssfPd/+3pKdJIDgXqjCXHxjlIPy1NlYB8Zq
+ No/y+lVp5w1uXfQQMpAnCZhkx9QBlkD/8ZJBdCmXxDO+zViP47O4UpmfaS6Bc11afVT6W5hjL1D
+ Q+KwtPWbwjUfSD3uvI+3ATljATSEBcoAb04v2bH7t8rY7pnxe67Fx0N3sAZcUxwPP5ZHW68Fhuv
+ eZr8ysjhhGPzAezCKseCNfUu/xoAaoERI/jurAVUA3jPs84JqaHdsb4Vv6MqL6aDJwC2Tr7fz1h
+ TOMaQNzWHPxe2hJKp/g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX+xq7dUaVjwY5
+ InaCXZTt7XzhzmQkXAL99/pH05LmXCtVSBHSo7WaQou0BdFeYHdl80IO+G0AfQr4Aq1h2Ls19ZJ
+ T+WUVb3SRxboMPzclYvHSJHzbFnNqi0=
+X-Proofpoint-GUID: qB9tDNMHKD7vamqUheGiE-ajQ_R6VJR1
+X-Proofpoint-ORIG-GUID: 2mbirfeIyCHq7cBhGKNI4z9KYW2MG5xs
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17b6be cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=J4epVJ_KzD9PeYRzMeoA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080026
 
-Am 07.12.26 um 19:27 schrieb Kim, Dongwon:
-> Hi,
+On Tue, Dec 01, 2026 at 08:54:46PM +0800, Zhang Yi wrote:
+> Hi Ojaswin,
 > 
->> Subject: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not only
->> hibernation
->>
->> This patch fixes a problem that occurs when doing a S3 suspend of a VM that
->> has a virtio-gpu device:
->>
->> The virtio-gpu device does not advertise PCI_PM_CTRL_NO_SOFT_RESET,
->> virtio_pci_suspend() handles suspend-to-RAM through the same
->> virtio_pci_freeze()/virtio_pci_restore() path as hibernation. That path calls
->> virtgpu_freeze(), which resets the device, and
->> virtio_device_restore() resets it again on resume. Such a reset destroys all
->> resources on the host side.
->>
->> However, the objects on obj_restore_list are only unreferenced and recreated
->> when vgdev->hibernated is set, and that flag is only set from the
->> PM_HIBERNATION_PREPARE notifier. After an S3 cycle the guest keeps using
->> resource IDs the host no longer knows about, and the first use after resume
->> fails with VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID for SET_SCANOUT,
->> RESOURCE_FLUSH and TRANSFER_TO_HOST_2D:
->>
->>   [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203
->> (command 0x103)  [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]]
->> *ERROR* response 0x1203 (command 0x104)
->> [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203
->> (command 0x105)
->>
->> Whether the objects have to be recreated depends on whether the device is
->> reset, not on the kind of system sleep. virtgpu_freeze() always resets it, so
->> always unreference the objects before the reset and recreate them in
->> virtgpu_restore() and on the freeze error path.
->>
->> This leaves vgdev->hibernated without users, so remove it and reduce the PM
->> notifier to the check that refuses hibernation with virgl 3D.
->>
->> Fixes: 78e434bdc0ab ("drm/virtio: Add PM notifier to restore objects after
->> hibernation")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Thomas Huth <thuth@redhat.com>
->> ---
->>   drivers/gpu/drm/virtio/virtgpu_drv.c | 15 +++------------
->> drivers/gpu/drm/virtio/virtgpu_drv.h |  1 -
->> drivers/gpu/drm/virtio/virtgpu_kms.c | 16 +++-------------
->>   3 files changed, 6 insertions(+), 26 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c
->> b/drivers/gpu/drm/virtio/virtgpu_drv.c
->> index 52c174f9bff7f..32d82da93bc1e 100644
->> --- a/drivers/gpu/drm/virtio/virtgpu_drv.c
->> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
->> @@ -185,14 +185,6 @@ static unsigned int features[] = {  };
->>
->>   #ifdef CONFIG_PM_SLEEP
->> -static void virtgpu_hibernation_restore(struct virtio_gpu_device *vgdev) -{
->> -	if (vgdev->hibernated) {
->> -		vgdev->hibernated = false;
->> -		virtio_gpu_object_restore_all(vgdev);
->> -	}
->> -}
->> -
->>   static int virtgpu_freeze(struct virtio_device *vdev)  {
->>   	struct drm_device *dev = vdev->priv;
->> @@ -205,8 +197,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
->>   		return error;
->>   	}
->>
->> -	if (vgdev->hibernated)
->> -		virtio_gpu_object_unref_all(vgdev);
->> +	virtio_gpu_object_unref_all(vgdev);
->>
->>   	flush_work(&vgdev->obj_free_work);
->>   	flush_work(&vgdev->ctrlq.dequeue_work);
->> @@ -231,7 +222,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
->>   	return 0;
->>
->>   err_resume:
->> -	virtgpu_hibernation_restore(vgdev);
->> +	virtio_gpu_object_restore_all(vgdev);
->>
->>   	drm_mode_config_helper_resume(dev);
->>
->> @@ -252,7 +243,7 @@ static int virtgpu_restore(struct virtio_device *vdev)
->>
->>   	virtio_device_ready(vdev);
->>
->> -	virtgpu_hibernation_restore(vgdev);
->> +	virtio_gpu_object_restore_all(vgdev);
->>
->>   	error = drm_mode_config_helper_resume(dev);
->>   	if (error) {
->> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h
->> b/drivers/gpu/drm/virtio/virtgpu_drv.h
->> index f3bbbe4468bf1..98c05ea49f389 100644
->> --- a/drivers/gpu/drm/virtio/virtgpu_drv.h
->> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
->> @@ -289,7 +289,6 @@ struct virtio_gpu_device {
->>   	bool has_host_visible;
->>   	bool has_context_init;
->>   	bool has_blob_alignment;
->> -	bool hibernated;
->>   	struct virtio_shm_region host_visible_region;
->>   	struct drm_mm host_visible_mm;
->>
->> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c
->> b/drivers/gpu/drm/virtio/virtgpu_kms.c
->> index 1d4d3bf46a202..b113c7a0f524c 100644
->> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
->> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
->> @@ -145,19 +145,9 @@ static int virtio_gpu_pm_notifier(struct
->> notifier_block *nb, unsigned long mode,
->>   						struct virtio_gpu_device,
->>   						pm_nb);
->>
->> -	switch (mode) {
->> -	case PM_HIBERNATION_PREPARE:
->> -		if (vgdev->has_virgl_3d) {
->> -			DRM_ERROR("S4 not allowed when VIRGL is
->> enabled\n");
->> -			return notifier_from_errno(-EPERM);
->> -		}
->> -
->> -		vgdev->hibernated = true;
->> -		break;
->> -
->> -	case PM_POST_HIBERNATION:
->> -		vgdev->hibernated = false;
->> -		break;
->> +	if (mode == PM_HIBERNATION_PREPARE && vgdev->has_virgl_3d) {
->> +		DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
->> +		return notifier_from_errno(-EPERM);
->>   	}
->>
->>   	return NOTIFY_DONE;
->> --
->> 2.56.1
+> Thank you for this series!
 > 
-> The reason the restore was gated on hibernation only is that the
-> original intent was for S3 not to reset the device at all, since the
-> host resources should survive a suspend. Dmitry raised the same point
-> when my old patch was posted:
+> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+> > ext4_es_insert_extent() interfaces overwrites the old range with the new
+> > extent type. This can cause a CONVERT_PENDING extent type to be lost when
+> > it is overwritten with unwritten extent.
+> > 
+> > This is undesirable because paths like falloc will call
+> > ext4_es_insert_extent() which removes all extents in the range and then
+> > adds the new unwritten es extent.
 > 
->    https://lists.freedesktop.org/archives/dri-devel/2025-July/514490.html
 > 
-> QEMU can do this today with "x-pcie-pm-no-soft-reset=true", but only
-> when virtio-gpu is on a PCIe port, since QEMU only adds the PM
-> capability there; on conventional PCI there is no PM cap, so the kernel
-> cannot tell and always resets.
+> I don't understand here. I can't imagine how this happens. A normal
+> fallocate() can only insert an unwritten extent entry when it reaches
+> ext4_map_create_blocks(), but since I already added an early-return
+> path for unwritten extents in ext4_map_blocks() in 7f373083b45757, the
+> scenario you described should not reach ext4_map_create_blocks()
+> anymore. Am I missing something?
 
-Ah, that's good to know, thanks for the pointer! Unfortunately, the 
-capapbility seems to be disabled by default, so I assume that in most cases 
-this NO_SOFT_RESET won't be set for VMs.
+Yes you are right, I just removed it and tested and I think we should
+not be hitting this anymore since falloc will always see CONV_PENDING
+extent as a normal unwrit extent and just return it back. This patch
+probably got carried over when I rebased on new changes. I will remove
+it.
 
-> I'm not against restoring the objects on S3 as well -- it's clearly
-> needed for hosts that don't advertise NO_SOFT_RESET, and on hosts that
-> do, this code is never reached. But shouldn't we also look at fixing
-> this on the QEMU side, i.e. have QEMU advertise NO_SOFT_RESET for
-> virtio-gpu regardless of the bus type, so that S3 doesn't destroy the
-> host resources in the first place?
-If I got that right, that NO_SOFT_RESET bit is advertised via a capability 
-in the extended PCIe config space, isn't it? If so, I'm sorry but then it 
-only exists for PCIe devices, but not for normal PCI devices.
+Thanks, 
+Yi
 
-So basically: For QEMU's pc-i440fx machine (which does not have PCIe), this 
-bit cannot be set. But for the q35 machine, it can be enabled.
-
-So what we likely can do to improve the situation on the QEMU side: Enable 
-this bit by default for the q35 machine, since it's still disabled by 
-default there and the most users likely are not aware of the switch. WDYT?
-(But for the i440fx machine and q35 of older QEMU versions, we still have to 
-include my patch here to fix the problem).
-
-  Thomas
-
+> 
+> Thanks,
+> Yi.
+> 
+> > To ensure this doesn't end up removing
+> > pending CONV_PENDING extents, we add logic in __es_remove_extent() to check
+> > if we are crossing any CONV_PENDING extent, in which case we don't cache
+> > the new unwrit extent.
+> > 
+> > Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> > ---
+> >  fs/ext4/extents_status.c | 67 ++++++++++++++++++++++++++++++++++++++++--------
+> >  1 file changed, 57 insertions(+), 10 deletions(-)
+> > 
+> > diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+> > index 28528f19be1d..75dd065106e4 100644
+> > --- a/fs/ext4/extents_status.c
+> > +++ b/fs/ext4/extents_status.c
+> > @@ -181,7 +181,8 @@ static int __es_insert_extent(struct inode *inode, struct extent_status *newes,
+> >  static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  			      ext4_lblk_t end, unsigned int status,
+> >  			      int *reserved, struct extent_status *res,
+> > -			      struct extent_status *prealloc);
+> > +			      struct extent_status *prealloc,
+> > +			      bool *preserve_conv_pending);
+> >  static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan);
+> >  static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
+> >  		       int *nr_scanned);
+> > @@ -924,6 +925,7 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	struct extent_status *es2 = NULL;
+> >  	struct pending_reservation *pr = NULL;
+> >  	bool revise_pending = false;
+> > +	bool preserve_conv_pending;
+> >  
+> >  	if (EXT4_SB(inode->i_sb)->s_mount_state & EXT4_FC_REPLAY)
+> >  		return;
+> > @@ -946,7 +948,8 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	revise_pending = sbi->s_cluster_ratio > 1 &&
+> >  			 test_opt(inode->i_sb, DELALLOC) &&
+> >  			 (status & (EXTENT_STATUS_WRITTEN |
+> > -				    EXTENT_STATUS_UNWRITTEN));
+> > +				    EXTENT_STATUS_UNWRITTEN |
+> > +				    EXTENT_STATUS_CONVERT_PENDING));
+> >  retry:
+> >  	if (err1 && !es1)
+> >  		es1 = __es_alloc_extent(true);
+> > @@ -956,7 +959,10 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		pr = __alloc_pending(true);
+> >  	write_lock(&EXT4_I(inode)->i_es_lock);
+> >  
+> > -	err1 = __es_remove_extent(inode, lblk, end, 0, &resv_used, NULL, es1);
+> > +	preserve_conv_pending  = status & EXTENT_STATUS_UNWRITTEN;
+> > +
+> > +	err1 = __es_remove_extent(inode, lblk, end, 0, &resv_used, NULL, es1,
+> > +				  &preserve_conv_pending);
+> >  	if (err1 != 0)
+> >  		goto error;
+> >  	/* Free preallocated extent if it didn't get used. */
+> > @@ -966,6 +972,15 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		es1 = NULL;
+> >  	}
+> >  
+> > +	/*
+> > +	 * For now, to keep things simple we don't insert an unwritten extent if
+> > +	 * there are conver pending extents already in the range. Hopefully they
+> > +	 * will be cached once we finish the endio conversoin, however this can
+> > +	 * be implemented later if performance issues are noticed.
+> > +	 */
+> > +	if (preserve_conv_pending)
+> > +		goto skip_insert;
+> > +
+> >  	err2 = __es_insert_extent(inode, &newes, es2);
+> >  	if (err2 == -ENOMEM && !ext4_es_must_keep(&newes))
+> >  		err2 = 0;
+> > @@ -978,6 +993,7 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		es2 = NULL;
+> >  	}
+> >  
+> > +skip_insert:
+> >  	if (revise_pending) {
+> >  		err3 = __revise_pending(inode, lblk, len, &pr);
+> >  		if (err3 < 0)
+> > @@ -1063,7 +1079,7 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		}
+> >  		/* Check and remove all extents in range. */
+> >  		err = __es_remove_extent(inode, lblk, end, status, NULL,
+> > -					 &chkes, NULL);
+> > +					 &chkes, NULL, NULL);
+> >  		if (err) {
+> >  			if (err == -EINVAL)
+> >  				conflict = true;
+> > @@ -1502,7 +1518,8 @@ static unsigned int get_rsvd(struct inode *inode, ext4_lblk_t end,
+> >  static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  			      ext4_lblk_t end, unsigned int status,
+> >  			      int *reserved, struct extent_status *res,
+> > -			      struct extent_status *prealloc)
+> > +			      struct extent_status *prealloc,
+> > +			      bool *preserve_conv_pending)
+> >  {
+> >  	struct ext4_es_tree *tree = &EXT4_I(inode)->i_es_tree;
+> >  	struct rb_node *node;
+> > @@ -1513,6 +1530,16 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	int err;
+> >  	bool count_reserved = true;
+> >  	struct rsvd_count rc;
+> > +	bool has_conv_pending = false;
+> > +	bool preserve_es = preserve_conv_pending && *preserve_conv_pending;
+> > +
+> > +
+> > +	/*
+> > +	 * Reset it, we will set it again based on if the range had a convert
+> > +	 * pending entry
+> > +	 */
+> > +	if (preserve_es)
+> > +		*preserve_conv_pending = false;
+> >  
+> >  	if (reserved == NULL || !test_opt(inode->i_sb, DELALLOC))
+> >  		count_reserved = false;
+> > @@ -1540,6 +1567,12 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  
+> >  	len1 = lblk > es->es_lblk ? lblk - es->es_lblk : 0;
+> >  	len2 = ext4_es_end(es) > end ? ext4_es_end(es) - end : 0;
+> > +
+> > +	if (ext4_es_is_convert_pending(es) && preserve_es) {
+> > +		has_conv_pending = true;
+> > +		goto next;
+> > +	}
+> > +
+> >  	if (len1 > 0)
+> >  		es->es_len = len1;
+> >  	if (len2 > 0) {
+> > @@ -1583,6 +1616,7 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		if (count_reserved)
+> >  			count_rsvd(inode, lblk, orig_es.es_len - len1,
+> >  				   &orig_es, &rc);
+> > +next:
+> >  		node = rb_next(&es->rb_node);
+> >  		if (node)
+> >  			es = rb_entry(node, struct extent_status, rb_node);
+> > @@ -1597,8 +1631,14 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		if (count_reserved)
+> >  			count_rsvd(inode, es->es_lblk, es->es_len, es, &rc);
+> >  		node = rb_next(&es->rb_node);
+> > -		rb_erase(&es->rb_node, &tree->root);
+> > -		ext4_es_free_extent(inode, es);
+> > +
+> > +		if (ext4_es_is_convert_pending(es) && preserve_es) {
+> > +			has_conv_pending = true;
+> > +		} else {
+> > +			rb_erase(&es->rb_node, &tree->root);
+> > +			ext4_es_free_extent(inode, es);
+> > +		}
+> > +
+> >  		if (!node) {
+> >  			es = NULL;
+> >  			break;
+> > @@ -1613,19 +1653,26 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  		if (err)
+> >  			return err;
+> >  
+> > +		if (ext4_es_is_convert_pending(es) && preserve_es) {
+> > +			has_conv_pending = true;
+> > +			goto out;
+> > +		}
+> > +
+> >  		len1 = ext4_es_end(es) - end;
+> >  		if (count_reserved)
+> >  			count_rsvd(inode, es->es_lblk, orig_len - len1,
+> >  				   es, &rc);
+> >  		es->es_lblk = end + 1;
+> >  		es->es_len = len1;
+> > -		if (ext4_es_is_written(es) || ext4_es_is_unwritten(es)) {
+> > +		if (ext4_es_is_mapped(es)) {
+> >  			block = es->es_pblk + orig_len - len1;
+> >  			ext4_es_store_pblock(es, block);
+> >  		}
+> >  	}
+> >  
+> >  out:
+> > +	if (preserve_conv_pending && has_conv_pending)
+> > +		*preserve_conv_pending = true;
+> >  	if (count_reserved)
+> >  		*reserved = get_rsvd(inode, end, es, &rc);
+> >  	return 0;
+> > @@ -1670,7 +1717,7 @@ void ext4_es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	 * is reclaimed.
+> >  	 */
+> >  	write_lock(&EXT4_I(inode)->i_es_lock);
+> > -	err = __es_remove_extent(inode, lblk, end, 0, &reserved, NULL, es);
+> > +	err = __es_remove_extent(inode, lblk, end, 0, &reserved, NULL, es, NULL);
+> >  	if (err)
+> >  		goto error;
+> >  	/* Free preallocated extent if it didn't get used. */
+> > @@ -2288,7 +2335,7 @@ void ext4_es_insert_delayed_extent(struct inode *inode, ext4_lblk_t lblk,
+> >  	}
+> >  	write_lock(&EXT4_I(inode)->i_es_lock);
+> >  
+> > -	err1 = __es_remove_extent(inode, lblk, end, 0, NULL, NULL, es1);
+> > +	err1 = __es_remove_extent(inode, lblk, end, 0, NULL, NULL, es1, NULL);
+> >  	if (err1 != 0)
+> >  		goto error;
+> >  	/* Free preallocated extent if it didn't get used. */
+> > 
+> 
