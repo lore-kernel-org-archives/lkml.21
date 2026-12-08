@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719453;
-	b=QaZzWaZfBcz2KTitDKV01/NCBJDgwueEw3S+aV6mD6fCom8HnE84K7zlce5T9GA+4Xq4
-	 /FSaU3J13Gm8oMFXwizE7Gx+gBSqm+OCNWjI92PBUEdFGEkMEVgpTqeRLsaj/YguNcAQx
-	 h2UcoiutsrJ++fDSKaA/CIQJRcU5UyH48SZSk63TtxBI9K2qSTLSg+vbRVYCh0IA77mTa
-	 fJSs842wKWOOVaK3TjYwOVNfDWLXZyXZNEXRHA45MX1iqo/bkzQKCmea+knb4GOJgPOcM
-	 IJOyqlQ51SD9j4hLSfitvyeCgSbjK87K7FA4RoHosaiHBee755pLUAKj3uaBOzu8FNw==
+	t=1796719454;
+	b=mA/p2srB94XBof6TJsUdo78L9bnHs1to+yQCaKr5oHuaH2ClP95Hxw8qVo41acmCUhUT
+	 xo6IOhIfGylksqBrUtDmbxts8z53hWsKA0F8+FEEdbleTzXFXyJkMJWKkBQ3M5FD181YN
+	 vZclJVd8lgkNATpRhyokyT7Mq1UJ8EcTvmu1h86GCkjPi/D2OEUTNchxLgGP1syABSeeM
+	 sB9zMS/iz9GY2ecvPLgXOFqAocRx7YS65Dk9R+ggvQHPCgSnT0Y3VUUE2HhtQgvY+PMgb
+	 5Wzwv0Wmx4klXo8/CWOfR4DCX4k3ufcFaQ1m6lfSXL1o+m3o2YNGFgiPM4mDiopUr+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719454;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=Fa1DvoORzWIuSW+128zFHJ+sovFeeqRf3obGjwTWdzQ=;
-	b=3CEsqhK7QGZ/9Z2/DPkvUkAKSkdCBQT0fnoQpi0d29/UBcB30HyRailXKbFO+Nfah83i
-	 9VbKLXegjHbioHJK66KllcEfGtFZzTVZLDCqzsmGU6VBRFpvuUsN5S+ZdMlp8mzPGTUvU
-	 SMhAxKx7moTe79cx0iKBcvZay8V3n3dR/HvAmUzGgTnP7YT8guBvKQqGd87dtn8XgxWr6
-	 mrOFaxsWL1U7lABQtq+EGDRPwZfG1nipks0AYJDo6DeVoR4trqQt+eW5ZmWGdjmtLmhyM
-	 YUxOabk5L9x1ay/pMkPTTLu09Li9AgEo26uFjBqE30jQiXNV9v08dy16AE8MPmJVmuQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=3Hg9hmubqVV5PBlBIBTblC7tR/cHWL6+8LavsQ5fLrQ=;
+	b=ZMnrtDQytDPV20+hfE690X1JdIx8qE1/8gx0xRFA2O/N0nsGNy4Zu7saOgfE1XNNsQ1p
+	 RZjZVKPzzrYNFbecY9QcHPXuwrqS8kRhXMV30O2l7NT05JrqtOkk9kB4wkTNbmWAa2qHJ
+	 5lQOqsvGIwvLUbNRKPFSizvuf/f6YItcze1hUSYPyAJxByWJqB3AnOC7FMjoaN8CFDvNm
+	 hmHMGVb8GUscmTlN57sLlCPng7vXMgqID6OFG/TLPgyFtTPrSX1wFZeoLGGJvAIP8AKAs
+	 fSPqKbrBtjG3EkB6PHEQrwYXq4AKY+Q9+eyPDIKpmacKJwgr/+HZXPhynvjQ2s6EjQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ew.tq-group.com;
 	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=DyoMcEtU;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=DOQSpRMs;
 	arc=none smtp.remote-ip=188.40.3.216
 Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3973F606A697;
-	Tue,  8 Dec 2026 08:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3973F606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39CF606A695;
+	Tue,  8 Dec 2026 08:44:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D39CF606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=DyoMcEtU
+	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=DOQSpRMs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=Fa1DvoORzWIuSW+128zFHJ+sovFeeqRf3obGjwTWdzQ=; b=DyoMcEtUMabPF8XzAoU+q1IW6l
-	GpaCuXC0uQxH1nFUJXoRNJ8TAknOGTxMijFxZkl3svOZJDX659bMn0Kgj2DL8h9qo4T8JzmHcUcYq
-	B+3HU/lLNfjo5cK7GeS7RDWNdCf8OWBKlpkVIlQ/iIZRHhXvs6oFpk7YUrlBJImf+NqP7QUKLSGmE
-	bVdh87C22tfT3T0SCPGDj7io+z6OmYY9EXh+fnvksroDfuUJSsvvBKR1XqEe+PZC7/ivhEGFoFrPQ
-	9uyjKoYPRF1x0b4xodAWicv2Xsv0/cRnAGf3pdnVYs0BboYNQHCa4weQZMBghkHjtXHjZB6tXoL/1
-	p6ZMfl8A==;
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References;
+	bh=3Hg9hmubqVV5PBlBIBTblC7tR/cHWL6+8LavsQ5fLrQ=; b=DOQSpRMs/O9xj9A2RP7rdgCuOU
+	7rXcrXSQpKYQp0T/mQ26yps3ZlddZzyogrmK+7unVZZDyQ94PV89mWwbX3p9lgl6mrJ+qdvOrspN1
+	FRa3UVt91g6nJi3oyOXYDNmxC1hF+zpcspasgyI0HVK3RfekEjuwlijut/uV8Vf+lzXx1TRHqZRf3
+	luKv087vAHR7uJhm/b4e/8JndCzt2a//s9oxO4jySu+5nxE8vBcRqp/YlBzxjwof0mhI9Ep+7TAFx
+	AeQBzF6RAfv4/Enk8GeMr8lYXZxkE1JBz4QDzCwgpLd5A5yzbniQde8YJ+jXLVRZIWeq6Ne+IBIbO
+	RsLcUK3A==;
 Received: from sslproxy06.your-server.de ([78.46.172.3])
 	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96.2)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaqns-0007Pv-0C;
-	Tue, 08 Dec 2026 09:44:04 +0100
+	id 1xaqnr-0007Pk-2D;
+	Tue, 08 Dec 2026 09:44:03 +0100
 Received: from localhost ([127.0.0.1])
 	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaqnr-0005V3-1k;
+	id 1xaqnr-0005V3-0f;
 	Tue, 08 Dec 2026 09:44:03 +0100
 From: Alexander Stein <alexander.stein@ew.tq-group.com>
 To: Aaro Koskinen <aaro.koskinen@iki.fi>,
@@ -70,12 +70,10 @@ Cc: Alexander Stein <alexander.stein@ew.tq-group.com>,
 	devicetree@vger.kernel.org,
 	linux@ew.tq-group.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] ARM: dts: omap: am335x-tqma335x/mba335x: Add vqmmc supply for eMMC/SD card
-Date: Tue,  8 Dec 2026 09:43:46 +0100
-Message-ID: <20261208084351.1402365-2-alexander.stein@ew.tq-group.com>
+Subject: [PATCH 0/4] TQMa335x DT updates
+Date: Tue,  8 Dec 2026 09:43:45 +0100
+Message-ID: <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
-References: <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,40 +86,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
 
-This silences the warnings:
-sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
-sdhci-omap 48060000.mmc: supply vqmmc not found, using dummy regulator
+Hi,
 
-Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
----
- arch/arm/boot/dts/ti/omap/am335x-mba335x.dts   | 1 +
- arch/arm/boot/dts/ti/omap/am335x-tqma335x.dtsi | 1 +
- 2 files changed, 2 insertions(+)
+this small series adds some small updates to DT. The most important one
+is 3.3V power supply for mPCIe which is required by USB devices.
+Also add an LVDS display overlay.
 
-diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts b/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
-index 8c0b2a1c99b12..b90ad8dfc06eb 100644
---- a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
-+++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
-@@ -588,6 +588,7 @@ &mmc1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&mmc1_pins>;
- 	vmmc-supply = <&vcc3v3>;
-+	vqmmc-supply = <&vcc3v3>;
- 	bus-width = <4>;
- 	no-1-8-v;
- 	no-mmc;
-diff --git a/arch/arm/boot/dts/ti/omap/am335x-tqma335x.dtsi b/arch/arm/boot/dts/ti/omap/am335x-tqma335x.dtsi
-index b75949f0f023a..ae3e415fdc852 100644
---- a/arch/arm/boot/dts/ti/omap/am335x-tqma335x.dtsi
-+++ b/arch/arm/boot/dts/ti/omap/am335x-tqma335x.dtsi
-@@ -158,6 +158,7 @@ &mmc2 {
- 	no-sd;
- 	no-sdio;
- 	vmmc-supply = <&vddshv>;
-+	vqmmc-supply = <&vddshv>;
- 	non-removable;
- 	status = "okay";
- };
+Best regards,
+Alexander
+
+Alexander Stein (4):
+  ARM: dts: omap: am335x-tqma335x/mba335x: Add vqmmc supply for eMMC/SD
+    card
+  ARM: dts: omap: am335x-mba335x: add missing GPIO hog for mPCIe
+    connector
+  ARM: dts: omap: am335x-mba335x: add regulator for mPCIe 3.3V supply
+  ARM: dts: omap: am335x-mba335x: Add LVDS display overlay
+
+ arch/arm/boot/dts/ti/omap/Makefile            |  4 +
+ .../omap/am335x-mba335x-lvds-tm070jvhg33.dtso | 89 +++++++++++++++++++
+ arch/arm/boot/dts/ti/omap/am335x-mba335x.dts  | 35 ++++++++
+ .../arm/boot/dts/ti/omap/am335x-tqma335x.dtsi |  1 +
+ 4 files changed, 129 insertions(+)
+ create mode 100644 arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
+
 -- 
 2.55.0
 
