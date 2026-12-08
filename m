@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746470;
-	b=ry+C/jN+mlBFi5l9EP8tYDYDrCgSKaxTqCSMyPlb0qsCDZ/aWUd8UeBkxeLqkYRvZK1+
-	 DBp+qpYV+8XK0nbnR1D1bbP7gEVpAp9qjxllu0YI1ljIVXjAas0wsn6D9wz7coaB6dI5w
-	 vbk3aSTdZPQbvubiIXHuLxDwiBpqKKddvK22uFIc3BcM+RVJRd62h0lvPFCazGk7yFHwq
-	 gO6wdTY9WiLA2cC6u0jsczI3R80EU4NVJPhRnhznI+ggk4yzoLpBZRupQZZvODVNU6Dmd
-	 M0PB2h3C9kPLI03EyLgzbhLVCrKGGPfxGBgDO/u4OxGAhEaVygrvS7b2vlNGfm3vdYA==
+	t=1796746476;
+	b=nUm3hjoXhJy1Qpuz0P4rA034xqtJjjuqBrKxRz+AF3bJTlLpMPXJAEa9biR8tSH2e4No
+	 +sG+ZmCAyTcMyYm1wyY30wg8Rm+eHYWMvEv0YhclWyd8AOm6DXUyT0Gh31rkxhgVKIzdO
+	 N34vyrsEqHT0sHwqXYBFp+9k1dNYFsfr5Zd6cfqL4VkdWC5jtVHKd14J7vxipKc9jSp4L
+	 wBuBE2ylkF/SVcSVXmfMTcv2LM03b8exMrOIXanS7BrubbQundnoj/qnxYskk4Nok6sit
+	 zk7p/ZexXAMnRCMEp64qMNYFnkZhWi13wWHnCP6ibGUKIIKK3m2NdaFTXgO0DEhoLlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746470;
-	h=DMARC-Filter:Received:Received:Received:X-ThriftRelayHost:Received:
-	 From:To:CC:In-Reply-To:References:Subject:Message-ID:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=y7OevLEV6MMwveUXJUBBZrpjXA4GWC+6EcLv5MAP+AQ=;
-	b=ZggtxNKPSp9MdZkBua99vmg35HeHr9lzzcehEV9mzwUyFyECuFrmDuWK1WBRdazNlUdT
-	 /AG77NTj9aqt2yZez8ojn/jmu3oflXLtw01CSAPXkEc73ylE811N6QW/OihT5Sxpc/Cr8
-	 9dgq3tfgy83veP0xshA0VvVRL8Rw5/lPVP1rF8lFTI+1phHCqR0XqJ1SwqM3YwYYBOZ7X
-	 1WV7y8x/mDPseWfgB1124jVSUWP50BtuHAX6IylW3cyn8gyS7+91KOf+6dtJXFc6AMZO9
-	 H16nllBvzNCiVErILBBalQhg9TXXSQhVfcASaZ8GHFTq180QRyTNdnplkRD6s3JtAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746476;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=76wKDQj6lvwMDK+cqL9orhHf7NWxfLM4Xf9HJkk0vTk=;
+	b=nTGLFbPVYHUr4dk2HsYiCyUklLQ609tLvj0ZTNjy7nwyI1+a+3D7Ops5qeZRtEm56Yao
+	 i5PuzZXLrVZsy2RFENTqLiKVjuNKd7nW+NWH2QTWFlHhuPJ/rC9SAB4/HaATz9GJgIMD4
+	 zm/R21lx1OcW/DI2P8DH6M0Ct01onx+jv4xLjx227SwhWTEehfw8hjNTlbnzTdRAd2fAQ
+	 coB17AhQmCROGhtcwXMLRqDcoJSeY0ayJdTCww4WrIXb/1dut5mbUM568IQRiNO5TflhV
+	 ofC53FzKW1GhhZC40HX6I14oJZE4I8cBjzZ9Yl2lVfTp8oHh/pEw0gYyqBp6Ro3sc0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=meta.com;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGk6HQm3;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A575606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 16:14:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A575606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EjtTq3958237
-	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 08:14:29 -0800
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jeehgj9sj-12
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 08:14:29 -0800 (PST)
-Received: from twshared26732.04.snb2.facebook.com (2620:10d:c0a8:1b::30) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Tue, 8 Dec 2026 16:14:24 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id CCE73305D68A0;
-	Tue,  8 Dec 2026 08:14:17 -0800 (PST)
-From: Keith Busch <kbusch@kernel.org>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Andrew
- Stellman <astellman@stellman-greene.com>
-CC: Jens Axboe <axboe@kernel.dk>, Steve Wise <larrystevenwise@gmail.com>,
-        <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261122233951.8912-1-astellman@stellman-greene.com>
-References: <20261122233951.8912-1-astellman@stellman-greene.com>
-Subject: Re: [PATCH] nvme-fabrics: limit nr_write_queues and nr_poll_queues
- when parsing
-Message-ID: <179674645783.1809732.1881240144681452560.b4-ty@kernel.org>
-Date: Tue, 8 Dec 2026 08:14:17 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC23A606A32F;
+	Tue,  8 Dec 2026 16:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC23A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YGk6HQm3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796746476; x=1828282476;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=76wKDQj6lvwMDK+cqL9orhHf7NWxfLM4Xf9HJkk0vTk=;
+  b=YGk6HQm3hUuYTvJ7dHiNSebKi1rSMlmMJFwhH0bjmxqoXqdhy0vEA53b
+   k0lQrSUM5D0ksczFZaZRKLr7hs5S7t5MzzADykmTeqpkgO9dOOzFyEjcK
+   kpiA1Ui/uQ3DKJ0PC4UawVMSYoaHpMQv8VN+KqkpJ2jKwjKR1fseQ0zVQ
+   jYy42IYEQyuOJrqR+UAlJUduczKo3Fn+KUQJGLTdTlt31QCAg4c7UcYKd
+   lE3xDt+xLhIuzqWIxOneIcGF3NwqXL+B5OThQKgItDCCmlrJptieKv7Ut
+   N5Llw2/lcifKP5qabzxY6AxFSlz7BQbMbL6G1Gn1QmKB9nD0BLwnFRHyV
+   g==;
+X-CSE-ConnectionGUID: iETk52edR6eqaX/HhPsa6A==
+X-CSE-MsgGUID: WvmxI9BUR66CeZbvQ+yydA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5704610"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5704610"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:14:35 -0800
+X-CSE-ConnectionGUID: TaeLD4HpRU6kOG1Y/LEhLg==
+X-CSE-MsgGUID: Vl4BmG+USm2AlwXsmIr1Cw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15411974"
+Received: from rchatre-mobl4.amr.corp.intel.com (HELO [10.125.108.191]) ([10.125.108.191])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:14:34 -0800
+Message-ID: <63bdf0de-8424-49b5-8b0c-beb25980d544@intel.com>
+Date: Tue, 8 Dec 2026 09:14:30 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,46 +72,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] cxl: Fail region creation for a root decoder
+ without a CXL window
+To: Unsung Lee <unsung0317@gmail.com>, linux-cxl@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, Davidlohr Bueso <dave@stgolabs.net>,
+ Jonathan Cameron <jic23@kernel.org>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
+ Richard Cheng <icheng@nvidia.com>, Ben Cheatham <benjamin.cheatham@amd.com>
+References: <20261204135754.639574-1-unsung0317@gmail.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261204135754.639574-1-unsung0317@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NyBTYWx0ZWRfX9mm6JsfHkswI
- JQrhTf4kl5iuwL40v2UzFrTk9+BOtLoWwAMRRvgyH1wdzio8a4by634LkQxCaMc47BMbKy9EOBd
- Evtp28WNoHPjVOSoMlZRuOomCzpFhVA=
-X-Authority-Analysis: v=2.4 cv=Vapir1p9 c=1 sm=1 tr=0 ts=6b182ce5 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
- a=VwQbUJbxAAAA:8 a=fdhDoL_kFfNDt03xd_AA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: KxW91iKjBEDE6gQpm7m8suTy5wiS1CsT
-X-Proofpoint-ORIG-GUID: KxW91iKjBEDE6gQpm7m8suTy5wiS1CsT
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NyBTYWx0ZWRfX+zdxypDUR620
- 6g8VphzPRoMYTwiyFHzmGUcDnQB+CaBV67Qbtoduk1P4r72JX56UQzrfSpewgwjrHmxnwD1xVN2
- TlgZFpnT5H6/dKyegnnuTI7gHd4RRh+2cNXHfzefcMy8kZhBlBaxmBweMEX7wvIagjXQgJscQNX
- VNRS7FZebZ8hCDi34xCFtBteJCdGpvcQVjVLvKpgsPY8XWxUAWvsn/t3R1F258Yi/p97EgPI30T
- /23uWWPtN4G16EROmJxvQHRFfIoY8ry3IPls1O9sJweK67eAl8qugcg1I7UKhRZaLYpGpRqjVPq
- CjZ/geJ75CWuz/1tMlxOXOQm+52gcmX2CWwUB7YI0jT19Zx8QK+jttfy+4x1RndtYSdtqZ1kCwG
- 0GCkpSpwPSjLZDWtu0YY+1pavcz1oxuRAOuF1QwT04IgrOY6dSHpGT9P1BAC3eRtlIM5iCUi7tp
- jwJpOADd76sNfcU8/Ug==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 
-On Sun, 22 Nov 2026 18:39:51 -0500, Andrew Stellman wrote:
-> nr_io_queues is limited to num_online_cpus() when the options are
-> parsed, but nr_write_queues and nr_poll_queues are stored as given.
-> nvme-tcp and nvme-rdma size the queue array with the unsigned int sum
-> nr_io_queues + nr_write_queues + nr_poll_queues + 1, which wraps for
-> large values, while nvmf_nr_io_queues() limits each term to the online
-> CPUs and so asks for more I/O queues than were allocated.
+
+
+On 12/4/26 6:57 AM, Unsung Lee wrote:
+> When add_cxl_resources() trims or removes a CXL window, the window's
+> root decoder stays registered without a resource, and creating a region
+> under it oopses. Patch 1 rejects region creation for such a decoder and
+> logs the decoder when it is left unpaired. Patch 2 corrects the
+> add_cxl_resources() kernel-doc.
 > 
-> [...]
+> On the kernel-doc question: the trimmed tail is not usable, and has not
+> been since pair_cxl_resource() was added in 0f157c7fa1a0, because a
+> root decoder is only paired with a window that covers its whole HPA
+> range. Making the tail usable would need a different pairing and HPA
+> allocation, which is beyond this fix, so patch 2 changes the comment to
+> match the code.
+> 
+> Changes since v1:
+> - Shortened the commit message; setup details moved below --- (Alison)
+> - dev_dbg() for a root decoder left without a window (Alison)
+> - New patch 2 for the kernel-doc (Alison)
+> - Rebased on cxl/next 5ee57f66c2
 
-Thanks, applied to nvme-7.5.
+Hi Unsung,
+Preferably I'd like patches based on Linus kernel tags and not cxl/next. But if you have specific functional dependencies, please call them out in your cover so the patch series can be handled accordingly. Thanks!
 
-[1/1] nvme-fabrics: limit nr_write_queues and nr_poll_queues when parsing
-      commit: 279e98da85361810b38b04f37f0918f5c75e69f0
---
-Keith Busch <kbusch@kernel.org>
-
+DJ
+> 
+> Test details are below the --- line in patch 1.
+> 
+> An AI coding assistant was used to analyze the bug, draft changelogs,
+> and automate the QEMU testing. I reviewed the text and the results.
+> 
+> v1: https://lore.kernel.org/linux-cxl/20261121105714.1542859-1-unsung0317@gmail.com/
+> 
+> Unsung Lee (2):
+>   cxl/region: Fail region creation for a root decoder without a CXL
+>     window
+>   cxl/acpi: Correct the add_cxl_resources() kernel-doc on a trimmed
+>     window
+> 
+>  drivers/cxl/acpi.c        | 18 ++++++++++++++----
+>  drivers/cxl/core/region.c |  2 +-
+>  2 files changed, 15 insertions(+), 5 deletions(-)
+> 
+> 
+> base-commit: 5ee57f66c2cc4565b35967ef64a02de2df1fe0ab
 
