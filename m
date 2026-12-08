@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749959;
-	b=xqr+Jj5MmXxCRxjLbB+xxky8eJGlZd1lIYaepbOklzviARzeL2gp9MvPqXM9mTyQCo7g
-	 Efx8bTZ95RzyRToFeQuODVrXoZnrKzPy1I7sAeRUToXGJKL9JNmUdjznzaG/EbTgQ49wp
-	 fjakbQ0cgPtJfYtlZziahatp3+x/ON0fSbcXHgBIpF2JBzvI5s+dvHKjrE8xtVJ8di+ko
-	 pZx00eoXxku49atYMYdRcJmpmcTMuuR0K8Ym+hc0c8PzqmubWHLmXFMdcK7HEN5mXHvIZ
-	 1mPNPVA+6Df8pgegFiVrnIkomZlSVB5krs1RVmGFWC3aexvBPUMR3o0sWUaoME0C9pw==
+	t=1796749970;
+	b=T2E1c7hbtVjOXi7QG31UrFH37geQ0q0bDeLkQkFO5+WGce0poeHT7GFBtpfrgJo11uPi
+	 W8fzvtZVLOS4r0L/v65sgLxQDEXj1M8/aAupvzxpHIoARCrhN8eVw1fd4ifaev5RKSr0y
+	 kpkzAhAeC/nyONGGETlZQdHFW6qT5pw1Z+pdn/99wUByTV+aC9Miw+q9WpBoSliTrYl4d
+	 bKfg5V63IHRxSil3dQ18qjZJ9cmhaZrJNYLGW4h+VoB3ndtkQhPXDRtHN9krJauk48zMi
+	 SUZrZR1LR+smw97Kh0TtzvmyLh/OsIrrl8lQcTbVctpcSs5mDik7GnUcRtFN6jqDd0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3XAjhM2MSJFFzMTvtR7rrKE67fw/am85UjmdJevqKnc=;
-	b=uFfFoi/F/pw9pq5Gza2CNpPPxetZlIGBvepajoX0gGvoI7u4ZXs9Lj9fiE/uIzTFnR9U
-	 XWp1ZiRdqvZQ2K60RAlunSXR8xEGCkOLC9O7CgDkV/dX0UVFNE0pYPq+pVNYC9p1hKVTg
-	 /4YptX7F8xj+GQvtbxllACyRiMoCg33uN8wySG42OjH1WJs5/hTnA4bIg9PL5cu6JCpVu
-	 swKQmDuxE86yXd8IgfMr7MAR8KaRy5SYQJn949Y9chNBppz4pim2a+i6K/kLBG8fqVthp
-	 6tbl9Yxc0niGSIohMALsE7rsZAvR++lY5iat4NOtuiHlj+CrNz9n8iVitefyRzFyJqg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=acKqOWrBXr7vOOLssyt11vxPCX6ygr0sNdUlRZVKm7w=;
+	b=cBFDVzjVMmDquI+xyAgVAGxjq+vEZfddU6oFcJM4GWSJhSvmKkiaiCPM6V5cJ3X1KL6d
+	 V5YejWKWhTQOym5JkIpr7DeLUhCGK1IwWJLpLgAj2mSn0yxV/ZZ8HJssxMJ80SaVVTDG/
+	 I6nqLU/8aO9ijB6fsWX8U0VN7WBDzHuxO0A94s07hIOzDuxG458k+d9Bbhxf9Xq1oa6k2
+	 7qZxMUlsxn9ZyHsNcFt8u3GkNWBjFktyrrNAKwHv/u4qybFhHsENrNRf3rvrSPdwRh4Cp
+	 CWhpiKvGQaX4GeQCW2AOE+ijkEKFgMkkyZKynQ/iPaRCfvMDu+Cm1s6vpgUNkeyUfVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O262hTHO;
-	arc=none smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="jIV/7R57";
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04389606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04389606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6DE606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 17:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6DE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O262hTHO
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4cd576f2aso1057947b3.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:12:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=jIV/7R57
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a2761c69fbso7363c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 09:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796749958; x=1797354758; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3XAjhM2MSJFFzMTvtR7rrKE67fw/am85UjmdJevqKnc=;
-        b=O262hTHOmECA8DyqUhIUIl7KRlyFd4EzElIn1RdRpGIRitYGs7e0fi+NS+6KqE6/tv
-         iJjzIZLpIjOoCxqq+0NgFCCQ9VU5xgsHxAOdIjq90xFb7uMFfCGO72hJEn19RkVl5F8S
-         kx3EtNfIVepMdWsHYWoWgyquE8KkZhw0dmfKB9B1ZAQJpkj6aNoPmPAkCTFFeL52Qdnr
-         wqYReacV6umiisrgaVgzOwMOImWbByv0NmrK+yyVlMp0J2ew41/W6AmOsrOYAXznLjyf
-         GPdhiddnWRETIhkM+/MT3NM9OSScMj4/KpYukJD4OgwhEa288X0OVUoxjln0jSyd5F9U
-         nFfg==
+        d=iiitd.ac.in; s=google; t=1796749968; x=1797354768; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=acKqOWrBXr7vOOLssyt11vxPCX6ygr0sNdUlRZVKm7w=;
+        b=jIV/7R57XcIUEyjmyAhey6XT97kBCOOTjo0GYq49vDBMf7SPPMN3Z4mJkqHUfV0mjz
+         pXr+jFrkaIbr77PUYr1vGlSScSHhvomi7FlfNlDL5of3MHWBL/b2kCJ+SxsVDv+frbY/
+         wEZvdPp6lFaxrkn1OvoxSuCCvktvgoNH4VvgA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796749958; x=1797354758;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3XAjhM2MSJFFzMTvtR7rrKE67fw/am85UjmdJevqKnc=;
-        b=btHpda6GZs2xWWiRWCzaJ2deXxsui1Oek+4AMLTWYEwg0les3kSbPUQe2K+QjzmMUB
-         4K6RgXxHY18MXEXCLUu3VpwemFKGOAuzF1sy0RuGBJ9NDC1zzp8ZgrkKi0YD86HtVVPj
-         ifC1H0pNEruO2rwCcbKoBwBKU225B0O0aYq8epLCEzDbm6UMGYRVUkGiUeMfVte7Z/Hw
-         KymFZMaYmL3gFEBkkngPG0FPpU2m4LRGyA6OhIbcn5A4BQgxe737TJEmoogwMR3wOd2s
-         /bBRzlSh9zsfNy+NIoIobldBobOxPEHe5wMAHHJI3EWUGlO21aWNQ9xSEPUMDCo9bxU7
-         23iQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0ffAr8CMPgfKzh47Mo5nlyA2YH0pKNSs/yqlY6qjXAAO9ZYsYQ0KGDGvYY9hbsPG4c0AziIIGc2eQQB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEekj1fanCFXHtmNhutKUmNhZgGnbkq6hw9/LnI6CxTjyqAgCxz
-	uH/SJU5PCT6MhGUNZa6ccTwHkybJrPu6mdFWzTC4Ztbc9NG/4/BDWpRj
-X-Gm-Gg: AZFdTZd8HivyEmxgA02EwX1sIEKld+Jtssl0WjEJfrjhhLBESC0TQox2VS4yS5cTp+O
-	LlKcS8zfD/AFIWaQlIEH4LjGEP9sVuvOpOv9MoBEMlNyuFh6sMDmsdcdPYCzZGY7qdTZyPGzFAA
-	fZBlX/95kXNaTy4XQ064WtJ/MyVHMxxl5q3BgVimGBNR2gy+Ac5qbauwF+f/r2MCRAI/lmxFE8B
-	HV7mAsBvDvyHwimjGB3KFWMWdy3dmbnLGlO16vYLr5ngddJIaipzasiDHA5tIAMIUdonUgV6Zy7
-	HbLU6sJZp9Qye92GWqepFQHYCi6kuMY4sLClxs846846lFGdynUDfesrCd9ifNQ+Fij9XZutbSp
-	BH5euo0J/9YO+MagCRcBo8Wyn0dGngEw+/6AWZRiifzcTDIR2cI0wOZcK+WDlyioEjLORvWW7Op
-	pECB+9d+R5741ffbRBaHsvgpRFA6ebV3VAC+TzaKjYnKZTJfwWjdwjHaESSaHzPyKjRyJAbVpOi
-	2sIbHl6yBb3f8OKQ5hm1P9WEFcP4xFRJne31nKbN4Bet+gYx9+1ZiaWek4awK82CQAC5NRComIF
-	Zur3jh/Rpccsq+yuiHM7j3cx9nLzWsGIlqNUx6/OPu1geFAU0LuXT8DFXvIde0UG3MJSuEMdY17
-	8aV07DhN1UfuH2uG87VqmDfLM7enSybHOhooQOi4wxLFOkFA=
-X-Received: by 2002:a05:690c:58f:b0:8a8:5c3d:903 with SMTP id 00721157ae682-8b660df8fa6mr60685977b3.62.1796749957930;
-        Tue, 08 Dec 2026 09:12:37 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (162.10.166.86.netskope-rdns.com. [162.10.166.86])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d85f8esm63093947b3.27.2026.12.08.09.12.34
+        d=1e100.net; s=20260707; t=1796749968; x=1797354768;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=acKqOWrBXr7vOOLssyt11vxPCX6ygr0sNdUlRZVKm7w=;
+        b=Ucf5D/0LBrJwuV7m2coArxjjis+nmbUwtPfl2hdViGr118b8v/v44KJDsLj/R78l3T
+         SsyS450Shl9/283BeApR/7hFEnugwqo5AUVeWrF9qMxgk5UETQY3sjf+h4y7sP27TTpP
+         lz7yeOXhuWjm8LpTCM6hVrMhjT7l/wSD1fRalVN0a+ATY/ONkPr93S0lF5+l1bO/tKMn
+         jd+sMl9IOWPdp2/MbL1LbsCim0mxzfcHPS7A+NFfEzYCau625Bd5tmUxA44EDHub6BVP
+         jCJHrfz+KuT3O5CzmRaVcZzWRFzhmLX+cTI6pd98vvPZAMvDO3NGQd8oTENsixC8MnZI
+         Jx1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHV/2PwXLsPcSAyVQijmMvi13rrGw3xKz+kxI6mscdDNRBzPm9ZjKRUiDl/mTnKi46foIysbL14adsKQOc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ6Pv2xZNG3jUfVVp7W3hTw9Zws48tD5RQrqOyFbA4JGGw4wce
+	8eumUwJjshRAfRtrlorhNfamc611++EWVQW3YpqY4yCZwKh8FkD4WPvVTJR0FSy2bog8HtnAUhN
+	8mIbnZln+VA==
+X-Gm-Gg: AZFdTZewoLFagHmeTHQfZ/Rw2llpOwG9w1ELlkC8RFixEZ2TSwUc0Dx1cRpkSd8ycJi
+	X+n+IZyhcNHzWfGZTGlVBlMptc6A0yNFdS4Cy3tTx0tD8C1ezlSHJ9YyFZqgjxsVzcMeVgyQCC+
+	HTZj0EmIFbP8JqsX9OHiiDuqkebPDEtKolzMQ3Xp2UyDUkSREIIT7mIp0nFvduX1kfzk6e/mXzv
+	YlPM874cf3gPSGymc3Mp1pt2mHYyrbNMpnssiX7yk3/8iA6ngQWhhPsQjnZ4FvDYk4bKwwkrHFQ
+	KofmhXlt8bHGpP72bKEjzj4RVXH3BIOLJt5S8owYRcoNOmJpQvmqmjI1SfFuHgClDoGFwBoVnbc
+	zN6IL2TZEEmQqqfbRhrs3VsDLTepug2NRHy7ZiG97QK8FT0WMsRijoEiATjSHIygNGc+5vx1Fm5
+	yinUBjqoWKBXv24ACbrgt74DCEfOS8GHOmmgpnB7umsl5/eZdWB+pMtzv9HG2ZzWb4HIM48gxre
+	1KMXCGgfEtt0ULb9ELlxy7u4V3wSEcj8b0iCMAk3WgNuKQmNz0chp3aJhOqA4vWqkucpxxA4FvP
+	YkaeQrr2uMR/ahLdzNUwdlCMaSpa4IDqLMKg65Z/fVExnDJNTWCpIyKqwMYmLHTWbJMujBU43UU
+	egmvsJuDkfk4tT/osV8wYY4mu9wdQ7lf1twvpqklgQmKGf4bGlsGZCfIzIFmcR4/x
+X-Received: by 2002:a05:7300:fe49:b0:387:4975:eb1a with SMTP id 5a478bee46e88-389bc542b1fmr106863eec.29.1796749968091;
+        Tue, 08 Dec 2026 09:12:48 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm50711694eec.29.2026.12.08.09.12.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:12:37 -0800 (PST)
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-X-Google-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-Date: Tue, 8 Dec 2026 11:12:28 -0600
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Michael Hennerich <Michael.Hennerich@analog.com>, Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 00/11] iio: frequency: add support for the ADMV1355
- upconverter
-Message-ID: <nt3vmbqlwm7hp6ojhxnvpl7nycdn7obdyqbbosfcqweynfdxqb@mt3yckprtt4j>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <axe-4wL5EUjIg81y@ashevche-desk.local>
+        Tue, 08 Dec 2026 09:12:47 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: Hongren Zheng <i@zenithal.me>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] usbip: reject a negative actual_length in RET_SUBMIT
+Date: Tue,  8 Dec 2026 22:42:42 +0530
+Message-Id: <20261208171242.443879-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,73 +97,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axe-4wL5EUjIg81y@ashevche-desk.local>
+Content-Transfer-Encoding: 8bit
 
-On 08/12/26 10:25, Andy Shevchenko wrote:
-> On Mon, Dec 07, 2026 at 08:07:12PM -0600, Rodrigo Alencar via B4 Relay wrote:
-> > The ADMV1355 is a 17.7 GHz to 55 GHz wideband microwave upconverter,
-> > with baseband I/Q, complex IF and IF hybrid mixer inputs, an LO chain
-> > with tunable filters and I/Q phase/offset trims, low and high band RF
-> > chains with filters and attenuators, a temperature sensor, and two
-> > lookup tables (LUTs) for fast switching of its settings.
-> 
-> Why a brand new driver?
+usbip_pack_ret_submit() copies actual_length from the server's
+RET_SUBMIT into the URB.  usbip_recv_xbuff() rejects a value larger
+than transfer_buffer_length, but a negative one takes the "no need to
+recv xbuff" return, so vhci_recv_ret_submit() gives the URB back with
+status 0 and that length.  With a server that answers cdc-wdm's
+GET_ENCAPSULATED_RESPONSE with actual_length -16:
 
-I assume that you refer to the existing ADMV1013 driver. They don't really share
-anything in common (except that they are microwave upconverters).
-- SPI interface: the ADMV1013 uses 24-bit frames with a 6-bit address and 16-bit data.
-The ADMV1355 uses the standard ADI SPI interface: 16-bit addresses, 8-bit registers.
-- Register map: the ADMV1013 has about 10 registers. The ADMV1355 has a different map,
-with NVM, LUTs, an ADC and temperature sensor, automatic LO nulling, dual RF chains,
-RF filters.
+  BUG: KASAN: out-of-bounds in wdm_in_callback+0x302/0x560
+  Read of size 18446744073709551600 at addr ffff88802709e800
+   wdm_in_callback (drivers/usb/class/cdc-wdm.c:227)
+   __usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1657)
+   usb_hcd_giveback_urb (drivers/usb/core/hcd.c:1741)
+   vhci_recv_ret_submit (drivers/usb/usbip/vhci_rx.c:108)
+   vhci_rx_loop (drivers/usb/usbip/vhci_rx.c:266)
 
-> 
-> > The channels follow the signal chain: the RF output (out_altvoltage0),
-> > the LO input (in_altvoltage0) with I/Q children for the phase trims and
-> > nulling offsets, the temperature sensor (in_temp0), and the complex IF
-> > input (in_altvoltage1) with I/Q children for the IF attenuators. The
-> > input is selected by the adi,input-mode property, and the IF channels
-> > are left out with the baseband input. Existing ABI is used where it
-> > fits: hardwaregain for the attenuators, calibphase and calibbias for
-> > the LO trims, and filter_type, extended with "narrowband", for the LO
-> > filters.
-> > 
-> > What is left custom, documented in generic terms in
-> > sysfs-bus-iio-frequency-admv1355:
-> > 
-> > - band (low/high), on the RF output and the complex IF input: the
-> >   chains overlap in frequency, so the selection cannot be derived from
-> >   a frequency attribute.
-> > - sideband (lower/upper), on the LO input: it depends on the IF
-> >   frequency plan, unknown to the driver.
-> > - calibbias_calibration, on the LO input: runs the automatic LO
-> >   nulling. The temperature sensor shares its ADC, so the nulling runs
-> >   again after a temperature read.
-> > - filter_low_pass_raw and filter_high_pass_raw, on the RF output: the
-> >   datasheet gives no cutoff frequencies for the RF filters.
-> > - filter_preset and hardwaregain_preset, for the LUT entries.
-> > 
-> > The LUT contents and configuration are loaded through the firmware
-> > upload framework, as iio:deviceX:filter_lut and
-> > iio:deviceX:hardwaregain_lut. Each LUT entry is a preset: writing
-> > filter_preset (0 to 63) or hardwaregain_preset (0 to 66) applies it and
-> > enables the LUT, and writing -1 disables it. While a LUT is enabled,
-> > the settings it controls read back the applied values, and writing them
-> > returns -EBUSY, except for the RF filters, whose bypass overrides the
-> > LUT until the next filter preset.
-> > 
-> > The LO input clock is optional, as the LO source is not always a clock
-> > provider. Without it, userspace writes the LO frequency, used to set the
-> > LO filters. On 32-bit platforms, the LO rate does not fit an unsigned
-> > long clock rate, so the LO frequency has to be written there.
-> > 
-> > Documentation/iio/admv1355.rst describes all the attributes and the LUT
-> > blob format. Feedback on the ABI is welcome, as I am not entirely happy
-> > with it!
+usbfs uses the length as well.  With usbfs_snoop set, snoop_urb_data()
+dumps past the buffer.  usbfs splits a 16448-byte bulk URB on vhci_hcd
+into a 16384- and a 64-byte buffer, and USBDEVFS_REAPURB then copies
+16384 bytes from the 64-byte one to user space.
 
+Reject a negative actual_length like a too large one: the URB then
+completes with -EPROTO and no data, and the connection is shut down.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 05a1f28e879e ("Staging: USB/IP: add common functions needed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested with KASAN on d70570cf8003 (usbip_common.c and vhci_rx.c are the
+same in origin/master and next-20261204), with a usbip server in user
+space attached to vhci_hcd over a socketpair.  Before: 16 of 16 negative
+lengths given back to cdc-wdm or usbfs; after: 0 of 16, each URB fails
+with -EPROTO and actual_length 0.  Positive lengths and too large ones
+behave the same on both kernels.  Reproducer available on request.
+
+ drivers/usb/usbip/usbip_common.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
+index 100f8920624b..24597b374e04 100644
+--- a/drivers/usb/usbip/usbip_common.c
++++ b/drivers/usb/usbip/usbip_common.c
+@@ -847,6 +847,8 @@ int usbip_recv_xbuff(struct usbip_device *ud, struct urb *urb)
+ 			return 0;
+ 
+ 		size = urb->actual_length;
++		if (size < 0)
++			goto error;
+ 	}
+ 
+ 	/* no need to recv xbuff */
 -- 
-Kind regards,
+2.34.1
 
-Rodrigo Alencar
