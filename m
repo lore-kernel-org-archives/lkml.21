@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.0.186.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708924;
-	b=Pf3NXzJQetgVJdDFWVycP0izBLyRnTTIbeyad/r/bCDyVUErV3DxnPF8R+xjhQPOMOmA
-	 zHd1RWjkZO5g5mO/9Z0NJZ9ICUIn1VWcMKnfjESjhW9CR40860wGjEy/y/QuHO90WXC2n
-	 WQztfKY6iLL+AeZtNvWTqJBC8P0bc95P+wBs44zy4EsozDp0C46ait4aYpJ3rnbZ/VAib
-	 PjT6hVO/+1/BnQdYfYbwk3XDCt804goI2KOzQ6idJvtJtQz74uUOmR2hnkrm40Sj3Lw5g
-	 /T/kR0fZbhEZcLK6sWs41HvD4L3P5styRTYPtsVX23yLzSlNgZSEqm3e5Ex3PD5Upig==
+	t=1796708969;
+	b=gIL6wS13Po3/zAXljT2/JDacBI9Zd00pxXEm2mC8LRoaQJVzJeLVYZKPSBrzOmz9TSIj
+	 7cTzflV5UNa5tms1aceqYonI29rlZlCn9ggMpusTivhYhsxTyXEzJw4ob0r6YBrXPP7l2
+	 ZW9RypM5uNwfCrLlEyxMxt9NIWac9C2+b+l5h8mhhu+dg906A/bHRxSwHFOztR5tklpdd
+	 wGlAixVOS/8avh2dxEO78ZAZx+sZH7ptg+51iUj7JWEpM54Zm/r8D3du2vOfwpb8SCCcJ
+	 gu4zm1nIZCsPrc1QHZZsSKrI328TqT+5o9jNktdqzRuW2nT/gT/ILKAb06z1l09zqXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708924;
-	h=DMARC-Filter:DKIM-Signature:X-Thread-Info:x-xsSpam:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
-	b=VA9pXeDrFxEub5WEWCDMM5wsEZx5WLPDT+rjEwu2wsw+pVR3NDPP+sLElyp023RnTHGL
-	 /IBdjYwm87S+GcLnw6m3uw0NNL0k5tGvINN5T4qH3UqML1NKSYjRiNqL1mM0bOtmv4+1I
-	 stKrAgZd797Iw+HNUg68w+tHtU4fVQtIt3nvIQFBd3wYmIg0+yIWOKIy9DzcQ6JrzC986
-	 airnCYws9yZUVgynZD1Uw3WUpodTR6KEX2Xz/x/vTrYs0gGB7/be8snzT5XhgyweqaAWS
-	 NnrWAJgEa13yHfHs1ZMe4UCdMULrbrPwFrZy9uL8/Uz9F68UwljuX8uHA3A+9K/lOCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708969;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:X-Original-From:
+	 Received:References:Subject:Content-Type:Date:In-Reply-To:Reply-To:
+	 From:Mime-Version:X-Lms-Return-Path:User-Agent:
+	 Content-Transfer-Encoding;
+	bh=aCmQsYqfa6qntoDNLmq7Y+04xkJtdlgkG2vWNIOh2X0=;
+	b=ppeT3UTpgue99V9+tNjDhOEylZPtoWtwdtkjoCEJGqytar2zOByHR5RSy1DhTEGadQZ5
+	 NssbHhmR50kMNVZV04JyL+8bDDRyl+AaVDg7ddZB8G5XEH50nReKud464/4EVOv7Tb9iX
+	 EHpApqYl46azCjjxK6QLznIfyZnPhaHPhb9e8NmEA8X/59epzy0UGlNuSSKw8PR7gCbE2
+	 ukQBhsNELMoaeWaKNiZmKFCKOuEOtMA/GkGAjVUvJhpXrX1oyJpTudmCXn3WHrUIJMl5J
+	 aNuuLChw/hU3o/XwWj+HSK4bad/sABTm0cnaZmvt+2D+97ZI5fuGR6em/C6ne+g2UDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nalramli.com;
-	spf=pass smtp.mailfrom=email-od.com;
-	dkim=pass header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b="MUfyR/ep";
-	arc=none smtp.remote-ip=142.0.186.134
-Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=SXmJKeoQ;
+	arc=none smtp.remote-ip=209.127.231.47
+Received: from va-2-47.ptr.blmpb.com (va-2-47.ptr.blmpb.com [209.127.231.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30489606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30489606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nalramli.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email-od.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F589606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F589606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=MUfyR/ep
-DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
-	c=relaxed/relaxed; q=dns/txt; t=1796708923; x=1799300923;
-	h=content-transfer-encoding:content-type:in-reply-to:content-language:references:cc:to:subject:from:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
-	bh=ohMmi907JYugWjOy157q6ya0ZYbDspq2f/+TL0c8zpA=;
-	b=MUfyR/epyMWrYYGRwBlELVrowNTEqv3t+KwrWLGM0UuQVNCGVV2Qzly4ZInXWUhqBKY7qiNphLKqoHz4Irc3ehMvBb9Xfnj3xHgoB024TYqPYWxI55ajrZ2fm/NgrrL+Pj1ORoqTK4ZbQXCGvvK4eXgJmGiCS8G+E/wLBNRANMY=
-X-Thread-Info: NDUwNC4xMi42MWIwNDAwMDBiZTkwM2QubGludXgta2VybmVsPXZnZXIua2VybmVsLm9yZw==
-x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
-Received: from [192.168.0.216] (unknown [67.149.241.172])
-	by nalramli.com (Postfix) with ESMTPSA id 9D9932CE0477;
-	Tue,  8 Dec 2026 00:48:35 -0500 (EST)
-Message-ID: <5c8bc905-601a-4deb-9d75-cd67b58a7b98@nalramli.com>
-Date: Tue, 8 Dec 2026 00:48:35 -0500
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=SXmJKeoQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796708958;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=aCmQsYqfa6qntoDNLmq7Y+04xkJtdlgkG2vWNIOh2X0=;
+ b=SXmJKeoQFE6e3EsZMPQ4+6YJcnmzCKkbRGnHrrqzPad3+hHIIiB0qnf5F7FHirHTnKRqai
+ +uj3D4wy6Ge8XWvG0uKMgPF2bZh1zzG936Mdl3YPhPw8zuw5UTABornX6+UGUfkzuiJKpg
+ Xp8mFThqseI6GAfrDHqYLSnBCJ96RNK10tP3hLtciJyFExzitsUI7+8JXSB/GMLIFopoAl
+ nTsuNGOu7PkSNnCnjevCCz4zs4YstCpcGNHrnLJOuTg8wJOCvsuoOyUCe4GmqvLZH+OFJE
+ dL1BDzF4dd4urKC8ebAs+NczQ9aQR5qDwWtDYpL1eutos8TQ2hC6H0jy1ddZoQ==
+To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Message-Id: <7c43ea07-24c3-4a56-b0cc-32019db85eed@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 05:49:17 +0000
+References: <20261205190740.1519480-1-mc@raidlab.org>
+Subject: Re: [PATCH] md/raid10: don't take a recovering member as the resync source
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 8 Dec 2026 13:49:14 +0800
+In-Reply-To: <20261205190740.1519480-1-mc@raidlab.org>
+Reply-To: yukuai@fygo.io
+From: "yu kuai" <yukuai@fygo.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,62 +66,147 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b179a5e+3464fc+vger.kernel.org+yukuai@fygo.io>
 User-Agent: Mozilla Thunderbird
-From: "Nabil S. Alramli" <dev@nalramli.com>
-Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
- POSIX_FADV_UNPIN
-To: "David Hildenbrand (Arm)" <david@kernel.org>, mingo@redhat.com,
- peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- kees@kernel.org, akpm@linux-foundation.org, acme@kernel.org,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
- adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
- oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261207025825.1253994-1-dev@nalramli.com>
- <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
-Content-Language: en-US
-In-Reply-To: <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-On 12/7/26 04:23, David Hildenbrand (Arm) wrote:
+Hi,
 
->> This is a request for comment on a patch that adds two new advices for
->> fadvise to allow a userspace application to pin certain pages in the cache.
-> Isn't this something that cache_ext would solve?
+=E5=9C=A8 2026/12/6 3:07, Miroslav Cimerman =E5=86=99=E9=81=93:
+> A power failure during a recovery can leave the array dirty. At the
+> next assembly the recovering member keeps its slot, without In_sync
+> and with the recovery offset from its superblock. This holds for a new
+> spare and for a member re-added with a write-intent bitmap. md resyncs
+> a dirty array before it recovers, so raid10 resyncs with the member in
+> its slot.
 >
-> https://lpc.events/event/19/contributions/2165/
+> The resync reads every copy of a row whose member is present and not
+> Faulty. sync_request_write() takes the first copy that read without
+> error as the source, and overwrites every copy that differs from it.
+> When the recovering member holds the first copy of a row past its
+> recovery offset, its old content overwrites the other copy. For a
+> spare:
+>
+>    assembly after the power failure
+>      array dirty, so md starts with a resync
+>      spare in its slot, not In_sync, recovery_offset from the superblock
+>    resync, every row past the recovery offset
+>      raid10_sync_request(): reads the spare and the surviving copy
+>      sync_request_write(): fbio =3D read from the spare,
+>        overwrites the surviving copy with its data
+>    recovery
+>      skipped, the resync cleared conf->fullsync
+>      the spare becomes In_sync
+>
+> Every such row then reads back the spare's old content from both
+> copies, and md reports the array in sync. For a re-added member, the
+> resync covers only the regions its bitmap marks dirty. The surviving
+> copy gets the member's old content there.
+>
+> read_balance() never reads a member that is not In_sync above its
+> recovery_offset, and raid1_sync_request() only writes to such a member.
+> Apply the same rule in sync_request_write(): such a copy is never the
+> source, and it is always overwritten with the source. The resync then
+> rewrites the recovering member as well.
+>
+> Found with FuzzyRAID, a fault injection tester for RAID.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org # 6.12+
+> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+> ---
+> 6.12+ because 4b10a3bc67c1 ("md: ensure resync is prioritized over
+> recovery") made the bug reachable. Before it, md recovered the member
+> first, and the recovery reads only In_sync copies. 4b10a3bc67c1 is in
+> 6.15, 6.12.y and 6.14.y. In the tests below, its parent loses nothing,
+> and 4b10a3bc67c1 loses the same as md-7.5.
+>
+> Reproduced on md-7.5 with null_blk members that have a volatile cache:
+> RAID10 near=3D2 over 4 members with 126 MiB of data, and a power-off of
+> the members after a 4 KiB write at 31% of a recovery. With a spare
+> added after a failed member, 86 of the 126 MiB read back wrong after
+> the assembly, every MiB from MiB 40 on (mismatch_cnt 87808 sectors).
+> MiB 40 of the array is the spare's recovery offset of 20 MiB. The lost
+> rows were written and flushed before the member failed, and the one
+> write before the power-off read back correctly. The same happened with
+> a write-intent bitmap, with the far=3D2 layout, and with a member
+> re-added with a bitmap. Without the write, the array stays clean and
+> nothing is lost. With this patch, all data read back intact in every
+> case.
+>
+> If the only valid copy of a row fails to read, the row still reads
+> back the member's old content without an error. I have a follow-up
+> patch ready that marks such a row bad on the member.
+>
+> Prepared with help from an LLM.
+>
+>   drivers/md/raid10.c | 26 ++++++++++++++++++++++++--
+>   1 file changed, 24 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+> index 68f42cad32a5..2139c7030bfe 100644
+> --- a/drivers/md/raid10.c
+> +++ b/drivers/md/raid10.c
+> @@ -2292,6 +2292,19 @@ static void end_sync_write(struct bio *bio)
+>   	end_sync_request(r10_bio);
+>   }
+>  =20
+> +/*
+> + * A member that is not In_sync holds valid data only below its
+> + * recovery_offset, see read_balance().
+> + */
+> +static bool sync_copy_valid(struct r10conf *conf, struct r10bio *r10_bio=
+,
+> +			    int i)
+> +{
+> +	struct md_rdev *rdev =3D conf->mirrors[r10_bio->devs[i].devnum].rdev;
+> +	sector_t end =3D r10_bio->devs[i].addr + r10_bio->sectors;
+> +
+> +	return test_bit(In_sync, &rdev->flags) || end <=3D rdev->recovery_offse=
+t;
+> +}
+> +
+>   /*
+>    * Note: sync and recover and handled very differently for raid10
+>    * This code is for resync.
+> @@ -2320,7 +2333,8 @@ static void sync_request_write(struct mddev *mddev,=
+ struct r10bio *r10_bio)
+>  =20
+>   	/* find the first device with a block */
+>   	for (i=3D0; i<conf->copies; i++)
+> -		if (!r10_bio->devs[i].bio->bi_status)
+> +		if (!r10_bio->devs[i].bio->bi_status &&
+> +		    sync_copy_valid(conf, r10_bio, i))
+>   			break;
 
-Hi David,
+What if there are no valid copy after the new checking? Before this patch s=
+ync_request_write() will
+only be called when at least one read succeed.
 
-Thank you for your feedback. I was not aware of cache_ext, so I reviewed
-the paper and I am reading up on it more.
+>  =20
+>   	if (i =3D=3D conf->copies)
+> @@ -2349,7 +2363,15 @@ static void sync_request_write(struct mddev *mddev=
+, struct r10bio *r10_bio)
+>   		tpages =3D get_resync_pages(tbio)->pages;
+>   		d =3D r10_bio->devs[i].devnum;
+>   		rdev =3D conf->mirrors[d].rdev;
+> -		if (!r10_bio->devs[i].bio->bi_status) {
+> +		if (!r10_bio->devs[i].bio->bi_status &&
+> +		    !sync_copy_valid(conf, r10_bio, i)) {
+> +			/*
+> +			 * Not recovered yet: don't compare, write the source
+> +			 * to it, unless this is a check.
+> +			 */
+> +			if (test_bit(MD_RECOVERY_CHECK, &mddev->recovery))
+> +				continue;
+> +		} else if (!r10_bio->devs[i].bio->bi_status) {
+>   			/* We know that the bi_io_vec layout is the same for
+>   			 * both 'first' and 'i', so we just compare them.
+>   			 * All vec entries are PAGE_SIZE;
+>
+> base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
 
-The cache_ext paper mentions fadvise hints not working as expected as a
-motivation for their approach. By Utilizing the new fadvise hints in the
-patch, we eliminate the frustration of the older hints not working.
-
-The cache_ext API is bpf, so in order to set the policy the applications
-would have to run a bpf program, directly manage folios, maintain their
-state information, and make eviction decisions. That is not needed with
-this patch. Since userspace programs natively interact with file offsets
-and sizes, rather than folios, the kernel patch approach might be more
-intuitive for the simple use case of keeping pages pinned in the cache.
-
-Furthermore, cache_ext is more of a callback model, where the kernel
-notifies bpf of events such as pages being added or needing to be
-evicted. On the other hand, this patch allows the application to inform
-the kernel proactively of pages to load and unload. This would remove
-the need to execute the bpf eviction logic under memory pressure, the
-kernel can make the decisions immediately.
-
-In your opinion, could there be room for cache_ext and this patch to co-
-exist? For simple use cases, an application can use the fadvise hints
-directly, and for more complex scenarios they can go with the bpf route?
-
+--=20
+Thanks,
+Kuai
