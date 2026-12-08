@@ -1,145 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701838;
-	b=ihJHa2FFdZ9AOvtPZvz5ApVr/TQnX+ca7waxCLGOI0I01+FAw/1CJb+4s6Q6/xXiIlbI
-	 35+tHSvj30ROZeHUdcOWx5zhj71VUHqq060IB90KMfPy5i4r3h0pK2DMLM7ETvbbj5rFD
-	 ibQomIzXFt0iMqPxLkFUXcng1xi35uYfz7j07ftDBJ5d9ADTch2qm7bvW7x8/KvpdCsIb
-	 eJFqKkAyhlawGi9hji4FD8yFVLWgvpa80jHZXoHN8Wl04svba2nHJlYQDbTmfDwhvQrvQ
-	 vZg/WlS7fqbFKH3wHQkWxiRSwJPKluqPkMcjkq+DEEAF1GUJBAngRyOftVpm/Jp2dqA==
+	t=1796701907;
+	b=X4UxP2bZqsVyMSsgIJNz2JdMn7XqxBqkSXMzcGnRGljKTL7Lk45yHLPKLuGy9ExhRQd6
+	 QrIomaSgA/7UrVHdnKVCogZdEoU9czfCvCVrazgkbOF7K/RUFlxfP3f21GuoTD7v3B2fM
+	 353MhuHqmFo+Kts2mIrxVD7PYm1iPIMc8L2C7kOTqKHfbEm9zn31NIYqiMm/k5x80ZpHk
+	 MiYDx85XsXmpKKlkgGQFRJlKQ2mdKyo/fJJ2CyVTG++5eaI25teoYyF8mlc1blXeviK68
+	 J1HPvurpYxNBvosdDcrRlXaJT/QGh7cEZlUMJeMUnyd28nh6IMXGGgxHlJgsmzeInqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
-	b=QgUZDRXjc0W1VB96XrlNofMH6lq+SivH9g5QBYF7N6YvwytbbYA5sIXX/RvVEyVdcL8h
-	 Ihc6/Vn97lHQ/gDqyylo5msBD9lnAahRktVn7flhw0r2OX0r5yQHOmHL1U/ZNa7weSQdA
-	 I+OZCm2fp+6PTwsXncgWBshErH0sGB20peNW2K7Lm2uZ3qQQ6OTVsisKb/M7NHEhgGh+q
-	 ZZUez1J/88yO/W9d/1SFsuFAae8ANi2zO51tDmk6qcs/zLszFY6NHpISsLugOty38+VDV
-	 bIV9ZJi+wNKRYm+/ZdVDPzJG9sFF9ozyNGT8cVlQU0XuujHo5YT3ZmylZqstIe6iJMQ==
+	bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
+	b=ljO5liHDNO9HXr0N6OO/k5u/AH3PRBlms5ZBQHyaFC2wb/hgVpKZldNN3Pdxwr+rk0G3
+	 brRa9iqJ4nB1LCpJ0boR1wbdQPb8SK2/jjh+2wCkY2KSaCiHduwV2tMYSD2iCb2kTCBzB
+	 Blr0zLRN2ytDaXu2SUBblQ2+Uk8jC1tDz/my0pmeYR2JUYiQgkfI+UZUWiKAX2qOsRpOU
+	 B/xh/6v+TnTuqsvYgJPyxpFx9/DCQChqJBI4MqVU7uHgcylRBF0tSNDgeebtggizCxCTA
+	 4KP+YG95xZXjlJSg0+9bWoZUCANkN81zygr9iLayjPITMrPkcHAdXdwAg/GGCF3pbIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fhUEOsnL;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1q1GZKC;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A59E606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A59E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9DB606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 03:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A9DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fhUEOsnL
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1578130b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:50:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1q1GZKC
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f11330e550so2667135ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 19:51:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796701838; x=1797306638; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
-        b=fhUEOsnLMuvIJegp87/j9ukbriIX4HcGmn4soojq9ClZ1L3k7VV4YXNAVtS2b586Mx
-         +oWO67ZIk8s6O2MPhf1Rlnfiex3i4XWE2Y6wCqpPh9psSf/kympCJjWxAOzTvCPdt370
-         SColBrcrYIX85pnVXOrx26mAbxBuR+riy9iEzOT8dxJfEdTcf7/P2960BUd1+F/pisM9
-         dei6g3PrVbahdtj50x04wBQTQiMLRVn/kDyC0Kq8Fyclg06qBTvpXHOBbgzivxS5QZI1
-         gGMquzvPi2ePT6ysvyWzIIBcFJM0O6a5Ogwc9IOGwiIKzxJN5KZyD0wtWxo2juzLT1Kt
-         aPFg==
+        d=gmail.com; s=20260707; t=1796701906; x=1797306706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
+        b=Y1q1GZKC74wHPlyIAm7FAs4+OwHx/7ZGFIt4mH5ghgStVhM/rDLXDQ001lRk4T+fqg
+         yiRHWjv/vnxL6lDFAebz2Fl67TwgugK1v1fs0bsdyff3YxiUauOR/t8sYwFq3QYjqIyS
+         bZa6/Gs3MwwSTcQlGhVvO/GH1hxA1WWPeow/tlU6dDQLggatUTinV5ZHhDq2M5NzLAd4
+         dtD4d9CbVrrJe8ArqSzFheJKRMvwQl37y3p29IkCC7eKu7vCR2CmLmysutHZlqbS4Ktb
+         n6zwLvUc+IhlIbHkGorKPE9e3CgkE1xh7pK2UsgiwSwJFoC9Ui/KHt0yZMPdzd4eelON
+         ATqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701838; x=1797306638;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YXxrfdsKWWlHQLiXccyRlH21PEk6yMnLSp7D/mVdSc4=;
-        b=T3JRzVMru+SLUK8JTpmvoNKF+iworuXhopuuUCy/RtkPqy7LY/acb9id9FbFBGgAna
-         hhGjJvnm3L5uZEI8ruWz332ASNOmHIFP7Sm1jafjyadsFjWYNoJYwQNUjYpaTcMXXqYt
-         KibELGsJWcMycRdn6FyeoY4C3GiHLOYAkb7NWMaG/PAMiyqZYxwkl7Y67m79kyAL7V38
-         Pn/KQPM5cKY1L1FLkUWcYTGesf9Pg3onRNbXsceH3Ij82JNliJGFZkM0ZXFQMdyROIhs
-         SUu3WAEgY22lt+5ehx18rIJXjA2E34CcMkjXDSUAr2fnXpYbwjOOiSV4WTdxVNT3qkx8
-         wudw==
-X-Forwarded-Encrypted: i=1; AL+hErGquFOYD/G4W7DY7lyeW0YUzwcVLKS4lyHNDNHRK3I6wCCg4WvdZWLJv1Cuosq8CYo4gmYZnn57DX3OW5Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8EQvMQ2i0PHG2vwnJXCrHZW2VeVVlYf6zSS6lE9RXk6GuImgE/
-	0Txu/3m0WE5mHb02HfLCx6OzJnuYI+N021yXyVD/5XFzTty3Fk9XLX//NyV3WtS+uwQ=
-X-Gm-Gg: AZFdTZeCImZm3ucbx2PgkXimuiRM5q41sPFiwK0UrkMAbJwUNHHCn2qBLXqw1lJPOyX
-	wobY6zEcbtmrV3p5/xO92LuSfrZptmqhMTyulgNYuHsoiUWA2tDz653UUN7fHy3LYN46uEVLECb
-	Xp2vYZZLw3rUzZiAq4/nT9OTSM+vzL07d3SpPHhP7LExs2iZzbKnhiAxZNmw5HY5kGPGWOUbo8H
-	16EzvCRTJdt15ZSSbxLjuV72imxu1/jhgAYeo89jPu1PgoSKqJPmzCsZLb7NG24RlwqxuHi7LfD
-	j3zfkKNqykAJXz1AjEbHZWRCrmCf8E3MbZWEEfHo5W3a7x46GfEU5DfRgi7t0JmDBmpJXbTQpR+
-	84fk2kM6kxDKN9NUGlwHecPWN93vpSyPWikeQz20JNUJDMA1cwREse7MVG8FPvdZPtC52dW/OaM
-	4cw3SL28rjWeaSkxoK9QYzOuUC2R/lI+qqJQu8Spz92BGMpt1BRx/Y0Fvmb+hwgQZZVudbBD90s
-	xaKN7dwaL8YgzQzyAPtQuNd0v6NxeeB8yU9WnECwuy32+flyTG4ifKPMScsvvYPnRLCX8NS1wDp
-	GBNRcZ+2y4NG3mByYQ1TwQXhLOZADpbiO5gTSQ7LByEUUP937f7EhCnyP8B3z4/LApM=
-X-Received: by 2002:a05:6a00:2e97:b0:887:1bcc:3c25 with SMTP id d2e1a72fcca58-8de2e5cdf66mr11771881b3a.51.1796701837583;
-        Mon, 07 Dec 2026 19:50:37 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fee00sm7043838b3a.18.2026.12.07.19.50.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 19:50:37 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org,
-	oleg@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bjorn@kernel.org,
-	pulehui@huawei.com,
-	puranjay@kernel.org,
-	broonie@kernel.org,
-	cuiyunhui@bytedance.com,
-	dave@stgolabs.net,
-	david.laight.linux@gmail.com,
-	jszhang@kernel.org,
-	tglx@kernel.org,
-	conor.dooley@microchip.com,
-	thuth@redhat.com,
-	ajones@ventanamicro.com,
-	ben.dooks@codethink.co.uk,
-	rkrcmar@ventanamicro.com,
-	samuel.holland@sifive.com,
-	zong.li@sifive.com,
-	debug@rivosinc.com,
-	seanwascoding@gmail.com,
-	andybnac@gmail.com,
-	menglong8.dong@gmail.com,
-	cyrilbur@tenstorrent.com,
-	wangruikang@iscas.ac.cn,
-	atishp@rivosinc.com,
-	apatel@ventanamicro.com,
-	arnd@arndb.de,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	morbo@google.com,
-	justinstitt@google.com,
-	qingfang.deng@siflower.com.cn,
-	linux-riscv@lists.infradead.org,
+        d=1e100.net; s=20260707; t=1796701906; x=1797306706;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
+        b=lzNbjPfLBT4EljUkwsk8ryeFge0gfXOXmnGJJlb+o42t3M87yZVIf5KceToaKC/i/c
+         VsjrJDhC5QrI7Gl2DbpDsClY4oNFRf4AXiq48SNYV3vVFpQSWjHY29OomtiztzUHF6bv
+         e3/QYsRRILFrtx/MZq4gzwFDTijLPFc+EKVHIg8wdTfeOO5cIHeKh9OyjxXWIk8YYe0Q
+         uu17Rs/pduh43guIHAWcHTIJFKKYqBMUXUb4dawW8trBL58mJYSPcwTh4Z6r2nXGearb
+         QuPM43YdU61z2wdvUPUGYGgi3dIiVAej7Oj3nzSmzel+9bPD5KLHIFI6sn7TjQ/LVvpV
+         opdw==
+X-Forwarded-Encrypted: i=1; AL+hErH6fa3iTQWdFDpbmVqBlRdz2C5uV2jg8xEihSTgHghOgy9ZsmfqRi14PY3dGx/YMEJqNFg/qYrQ8zvevnw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWBSdKvsh2fCP15gHQzjbqaYFJ+FExAaeM+oTuzh9v9tAiL8uK
+	BzTl5F/nOpRAC22Kf1z9ahbk7uPRbpe50yGYBeN8oMvv91fHnoOeM+sP
+X-Gm-Gg: AZFdTZfEzmb66dTZlpCbi6sswJ97owdj4KJjOyTrIrtyJYv4HCW2rglTS3KaCghWWu2
+	hs1t5hisgIlYv7Gc8MuNgz/xa8DCVoVIoQth0gCpJY74Mx3LNvyIdMqbNjgYXzQPhAHO3Kf1yhI
+	R7mtsFc0kuJgH/6ZDyvfh3m7UVTKZI1HBTuHvHOHrcGMN0GD+Eo51tqjEYms0zZz2l+EyAUD9oB
+	sRZtLn/oOzYdYF78HIW3qCTrTS3gdMuXW2wTMavTCIeOxupDEUSZy2BWXryWDJmuIIrbL+A0ieD
+	VUJklpE05+Py8r/j+e9C/3BgAiFhdy23BXjaB88/XSSSkykSV8Z8Lt8OH0aEy7rAM//A+tUkja2
+	65rGYDINVADwn4n2M8zV6ry8yaxDjpjHTPUOynp8h4Zm19tcabyK7DTuKcI4TqT18sci1sM3Kub
+	GivjcPQ6Dg9wxHb5LhVMv2v8ud18qJpI+8o3n+JOSO6RRvO93NDgZT4R4cOHjB2ldL049ppsW0e
+	VCqXHZAOqwJEpkASctj1QDFl7AyU2C0UgODT4INakv5qw+50HqDfdOvcRPYcq7rxuREUCAV49eg
+	tjL70WhMPZaeJJNX5atzcwy5zJB8EiGYp6mPwjOdV/jkUPyoNTLpbkI+VqoFkXeYwI/U4C4=
+X-Received: by 2002:a17:902:ec92:b0:2f1:8f60:3b88 with SMTP id d9443c01a7336-2f1ba224ce7mr135785045ad.53.1796701906281;
+        Mon, 07 Dec 2026 19:51:46 -0800 (PST)
+Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.51.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 19:51:45 -0800 (PST)
+From: Li Pengfei <ljdlns1987@gmail.com>
+X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	mark.rutland@arm.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] riscv: clean up AMOCAS handling in this_cpu cmpxchg
-Date: Tue,  8 Dec 2026 11:49:23 +0800
-Message-Id: <20261208034923.62248-1-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261207023553.4591-9-cuiyunhui@bytedance.com>
-References: <20261207023553.4591-9-cuiyunhui@bytedance.com>
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	zhangbo56@xiaomi.com,
+	Pengfei Li <lipengfei28@xiaomi.com>
+Subject: [PATCH v9 0/5] tracing: Add stack trace deduplication for the ring buffer
+Date: Tue,  8 Dec 2026 11:51:08 +0800
+Message-Id: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,111 +106,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The native-width and subword AMOCAS paths duplicate the per-CPU address
-handling and operand constraints. This is a cleanup suggested in review,
-with no functional change.
+From: Pengfei Li <lipengfei28@xiaomi.com>
 
-Factor out the shared assembly while preserving the expected-value
-input/output constraint and helper interfaces.
+Hi Steven, Masami,
 
-Link: https://sashiko.dev/#/patchset/20261207023553.4591-1-cuiyunhui%40bytedance.com?part=8
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
-Please fold this cleanup into [PATCH v13 8/10] "riscv: implement
-preemptible this_cpu cmpxchg operations".
+With options/stackmap set, ftrace records a 64-bit cookie (map
+generation << 32 | slot) instead of a full stack. A stack stored in the
+map is kept once per generation and exported as text in stack_map, with
+counters in stack_map_stat. A stack the map cannot store is recorded in
+full as before; a stack recorded while RCU is not watching is discarded.
+A cookie only resolves against stack_map records of the same generation.
 
- arch/riscv/include/asm/percpu.h | 51 ++++++++++++++++-----------------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+Use case: long tracing on phones, e.g. slab allocations with stacks from
+early boot on, where the ring buffer and the storage are small and the
+buffer fills with the same stacks over and over. With
+trace_options=stackmap, stacks are deduplicated from tracefs
+initialization on.
 
-diff --git a/arch/riscv/include/asm/percpu.h b/arch/riscv/include/asm/percpu.h
-index 275abdd1c5a76..1bb2d7e5d992d 100644
---- a/arch/riscv/include/asm/percpu.h
-+++ b/arch/riscv/include/asm/percpu.h
-@@ -290,30 +290,38 @@ __percpu_xchg_case_##sz(void __percpu *pcp, unsigned long val)		\
- __PERCPU_8_16_XCHG_CASE(8, .b)
- __PERCPU_8_16_XCHG_CASE(16, .h)
- 
-+#define __PERCPU_AMOCAS(sfx, isa, ret_arg, pcp_arg, new_arg)		\
-+do {									\
-+	__PCPU_OP_CONTEXT();						\
-+									\
-+	asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr,		\
-+					pcpu_offset)			\
-+		".option push\n"					\
-+		".option arch, +" isa "\n"				\
-+		"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"		\
-+		".option pop\n"						\
-+		__PCPU_GPRS_END(gprs)					\
-+		: [gprs] "=m" (__ti->pcpu_gprs),			\
-+		  [off] "=&r" (__off), [addr] "=&r" (__addr),		\
-+		  [ret] "+&r" (ret_arg)					\
-+		: [pcpu_offset] "m" (__ti->pcpu_offset),		\
-+		  [pcp] "r" (pcp_arg), [new] "r" (new_arg)		\
-+		: "memory");						\
-+} while (0)
-+
- #define __PERCPU_CMPXCHG_CASE(sz, sfx)					\
- static __always_inline unsigned long					\
- __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
- 			   unsigned long new)				\
- {									\
--	__PCPU_OP_CONTEXT();						\
- 	u##sz ret = (u##sz)old;						\
- 									\
- 	if (IS_ENABLED(CONFIG_RISCV_ISA_ZACAS) &&			\
- 	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
- 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
--		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
--			".option push\n"				\
--			".option arch, +zacas\n"			\
--			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
--			".option pop\n"					\
--			__PCPU_GPRS_END(gprs)				\
--			: [gprs] "=m" (__ti->pcpu_gprs),		\
--			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
--			  [ret] "+&r" (ret)				\
--			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
--			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
--			: "memory");					\
-+		__PERCPU_AMOCAS(sfx, "zacas", ret, pcp, (u##sz)new);	\
- 	} else {							\
-+		__PCPU_OP_CONTEXT();					\
- 		const long cmp = (long)(s##sz)(u##sz)old;		\
- 		unsigned long rc;					\
- 									\
-@@ -357,20 +365,8 @@ __percpu_cmpxchg_case_##sz(void __percpu *pcp, unsigned long old,	\
- 	    IS_ENABLED(CONFIG_TOOLCHAIN_HAS_ZACAS) &&			\
- 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZABHA) &&	\
- 	    riscv_has_extension_unlikely(RISCV_ISA_EXT_ZACAS)) {	\
--		__PCPU_OP_CONTEXT();					\
--									\
--		asm volatile (__PCPU_GPRS_BEGIN(gprs, pcp, off, addr, pcpu_offset)\
--			".option push\n"				\
--			".option arch, +zacas, +zabha\n"		\
--			"amocas" #sfx " %[ret], %[new], 0(%[addr])\n"	\
--			".option pop\n"					\
--			__PCPU_GPRS_END(gprs)				\
--			: [gprs] "=m" (__ti->pcpu_gprs),		\
--			  [off] "=&r" (__off), [addr] "=&r" (__addr),	\
--			  [ret] "+&r" (ret)				\
--			: [pcpu_offset] "m" (__ti->pcpu_offset),	\
--			  [pcp] "r" (pcp), [new] "r" ((u##sz)new)	\
--			: "memory");					\
-+		__PERCPU_AMOCAS(sfx, "zacas, +zabha", ret, pcp,		\
-+				(u##sz)new);				\
- 	} else {							\
- 		__PCPU_8_16_LRSC_CONTEXT(sz, pcp, unsigned long);	\
- 		const unsigned long old_field =				\
-@@ -532,6 +528,7 @@ __percpu_cmpxchg128_case(void __percpu *pcp, u128 old, u128 new)
- #undef __PERCPU_8_16_OP_CASE
- #undef __PERCPU_XCHG_AMO_CASE
- #undef __PERCPU_8_16_XCHG_CASE
-+#undef __PERCPU_AMOCAS
- #undef __PERCPU_CMPXCHG_CASE
- #undef __PERCPU_8_16_CMPXCHG_CASE
- #undef __PCPU_8_16_LRSC_CONTEXT
+Measured with v8 on QEMU arm64 (4 CPUs, buffer_size_kb=512 per CPU),
+kmem_cache_alloc with options/stacktrace, the same fixed workload in
+both runs (100 rounds of 500 open()/close() of /proc/self/stat). v9
+does not change the recording path.
 
-base-commit: 3e9715c757358569d1fadd1231c04667139d0055
+                  events retained   retained bytes/event
+  stackmap off           4,867             107.4
+  stackmap on           10,552              49.8
+
+Bytes/event is the ring buffer data kept divided by the events kept, not
+the size of one event. The gain depends on how often stacks repeat. This
+measures retention only, not the CPU cost of the hash lookup; I only have
+QEMU here, where timing numbers would not mean much.
+
+This series is the core, the recording path, the statistics, the
+documentation and a selftest. The binary export from v7, its parser and
+the capacity boot parameter will follow as a separate series once the
+core and the cookie format settle.
+
+I used an LLM for a lot of this, the code and tests as well as the
+comments and changelogs. The design is mine, and I went over every
+change and the test results myself. The patches keep the Assisted-by
+tag.
+
+Design notes
+============
+
+- The hash table is modeled on tracing_map, the map behind hist
+  triggers. The documentation lists where it differs: the slot index is
+  the cookie, an insert that meets an unpublished element records the
+  stack in full instead of spinning, and the map can be reset while
+  tracing runs.
+- The lookup hashes the stack and probes a shared table on every
+  recorded stack. That cost is only paid with options/stackmap set.
+- Reset and free wait for an RCU grace period under trace_types_lock.
+  Both are control paths written from tracefs, not the recording path.
+- Only the top level trace array is supported. A map per instance would
+  multiply the memory, and boot-mapped instances could not resolve
+  cookies against the running kernel's map.
+- The capacity is fixed at 16384 stacks; stack_map_stat shows when that
+  is too small. A boot parameter for the size comes with the follow-up.
+- Turning the option off keeps the map, so the trace already in the
+  buffer can still be resolved; writing "free" releases it. free waits
+  until the stack_map files opened on the old map are closed, so a reader
+  that started before it reads a complete map.
+- The trace output prints the cookie, not the stack, including in
+  ftrace_dump_on_oops.
+- Elements have a fixed size, so an insert only takes one atomic index
+  increment; a variable-size pool would need an allocator usable from
+  NMI.
+
+Changes since v8
+================
+
+- Fix the build with GCC < 10: trace.c used rcu_dereference_sched() on
+  tr->stackmap, whose type is only complete in trace_stackmap.c.
+  ftrace_stackmap_get_cookie() now takes the trace_array and reads the
+  map itself (kernel test robot).
+- Count a fallback when a stack meets a slot that was claimed but got no
+  element because the pool ran out (sashiko).
+- selftest: clear the trace while the writer is stopped and tracing is
+  off, so the last reset round cannot drop the cookies the later checks
+  look for (sashiko).
+- Rebased onto current mainline.
+
+v8: https://lore.kernel.org/linux-trace-kernel/20261107055139.3138633-1-lipengfei28@xiaomi.com/
+
+Known limitations
+=================
+
+- Top level trace array only.
+- Fixed capacity of 16384 stacks, about 8.6 MiB on 64-bit while allocated.
+- Kernel stacks only.
+
+Testing
+=======
+
+- Each patch builds on x86_64, and on arm32 with and without
+  CONFIG_FTRACE_STACKMAP. The series builds with GCC 8.5, 10.5 and 11.4.
+- QEMU arm64, with and without KASAN and lockdep: the selftest in patch
+  5, boot with trace_options=stackmap,stacktrace, and a 60 s stress run
+  of tracing with resets, stack_map and stack_map_stat readers, and free
+  with and without an open reader. No warnings.
+
+Pengfei Li (5):
+  tracing: Add lock-free stackmap for stack trace deduplication
+  tracing: Use the stackmap from the ftrace stack recording path
+  tracing: Add stackmap statistics interface
+  Documentation: tracing: Document the ftrace stackmap
+  selftests/ftrace: Add a stackmap basic functionality test
+
+ Documentation/trace/ftrace-stackmap.rst       | 192 +++++++
+ Documentation/trace/ftrace.rst                |   6 +
+ Documentation/trace/index.rst                 |   1 +
+ kernel/trace/Kconfig                          |  13 +
+ kernel/trace/Makefile                         |   1 +
+ kernel/trace/trace.c                          | 127 ++++-
+ kernel/trace/trace.h                          |  15 +
+ kernel/trace/trace_entries.h                  |  16 +
+ kernel/trace/trace_functions_graph.c          |   1 +
+ kernel/trace/trace_output.c                   |  24 +
+ kernel/trace/trace_selftest.c                 |   1 +
+ kernel/trace/trace_stackmap.c                 | 503 ++++++++++++++++++
+ kernel/trace/trace_stackmap.h                 |  23 +
+ .../ftrace/test.d/ftrace/stackmap-basic.tc    | 221 ++++++++
+ 14 files changed, 1141 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/trace/ftrace-stackmap.rst
+ create mode 100644 kernel/trace/trace_stackmap.c
+ create mode 100644 kernel/trace/trace_stackmap.h
+ create mode 100644 tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
 -- 
-2.39.5
+2.34.1
 
