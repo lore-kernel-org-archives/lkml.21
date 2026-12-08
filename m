@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796727910;
-	b=Q0wsA/nZG4InKxusT2nEBAfxM4R8fwARATmc3oUBQ8x+nGnG5q1n1LTNLEriLBU5yKhc
-	 ZQUgQj2wZSIs8uMDHSzCxly4qf8QSeEPyGUrBqyiBAP5RE9m/fOEmiNESobhDtgwyrVDU
-	 vYlSxh7tDC1B6PbcnLjDvg5LN8GYPB2ui7Wk4hdS5Sq4HoyqGEyizlYYqbS9lPj7+WlM4
-	 FCUTKoFOi8Q4xvlkTzwboiYbpzrbvjsmnDF3fINcddiHLdqY6fHIyzujVWnz/1G5+7/JK
-	 ynsRxd5rFAhGa+ocsFdr5qP5wKm8pAWzH3mHoskwq6yb3caZAQ3xj3CjJt+KOiYBwZQ==
+	t=1796727913;
+	b=f3IavUPYieVM6S1120eZ81e4itdh4yRy4yH6CM/0pcLRR9Jg7obm3Eff+EvIaF3XtDEC
+	 sdFv6JYVo6Y+eMDb1oD8GIWKHZVROvTRy2gQ+0JS6m4kH4EwTUq17f103ZVZso2ljQqHi
+	 IapK9yOypx9c58dAUAwklADLXYFw1yzcT92q3FutTv5I+BWC8AsLW/8cGeLhNQiq2Lp0h
+	 2VWfvdBCXHWldbJCfsrgKXUwkkISAh06Bvqnha4LNJcBZiOWpCqnAjThdh2dCM6yg3WWZ
+	 hm5V56K9tY+GThK3ql9mYlB5IiEDsAw7uWKlVJmU4sH6478bozPT4nr6dQ6h2MCinyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727913;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LftT8tHqb+gjn8iQ6bryTLTF83Nb/J7pVRJ9/zjaXuc=;
-	b=XFc9HGKj4PRXZNg18xauCORRBT7CVpw00pJA7SpvloedJfoAg1MBkDGtA3ok+2Ovce19
-	 ath0Q+vJGpb8fH2gaPwZDEzORHw8p35PVoFlEZYdP+Mi7Uvd9jHuy4M/T3WFUeeiHbMhy
-	 Jrwf5NAAjtGURw9aAOFtoerzzpBou2w39Q86NDkjnr1Ha4J93PyCgp2E9w3+snuReO/ye
-	 NXOvoSI4pBp3wZa8mOv8OkMzkU/Udnyo4UI3COWogB+ZV7o7Jk5e5JYfJG+oRlN2Vdw1o
-	 q9smeeetFMyXSbitqtVUnGWvHyjdXxsfdfeQ9tOTmWc7autdsDiPYG0RsJq8+fqxq/Q==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=b2T+mocrJwCwUjrnxgn1bl3yEhF1zDWstQ3mundF5cU=;
+	b=DaYJ3bDd9+jwyqB+ZS0cDfxoFOVc6ra4Um3HEiVL/2csbCGbAFFHR/FlO3PAn06H3Zkd
+	 7137eLMUmsP8lFpFkWEyup7WWOOAUvOu8yaFDPxkpL2z/Ps9aXu4pqyIYUMWqfB57gPot
+	 CyTBfbgt3OviuVjt7o91nqxEc+ftQvENGI3I4wUtO595vPSCQ7Geii6Xeg6ftVQn4BdS0
+	 bTORf3erXCjZ7mCYZ4fQtCqcKnNScYbm3l8Hx/Hf/eBuqdmxBZ3W9QPZXUrSFzTSxRXFT
+	 KZtjyHWwi/8H/yYh7N/2h88zIuioBtYOUITzugU8UZLHgjVUtAjL1+PjDN69vca1GnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRKNBPgf;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dRl/ytXG";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2DF606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E2DF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70620606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70620606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRKNBPgf
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2915645f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:05:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRl/ytXG
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39350335e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:05:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796727908; x=1797332708; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LftT8tHqb+gjn8iQ6bryTLTF83Nb/J7pVRJ9/zjaXuc=;
-        b=XRKNBPgfVJLRVUORTSLNAbA8YUSRps+rpfDbwRhNmICFiCTicnZP8yUE5cP0P7n0+q
-         OtwHl4O2ko41m24s5QWMoy3UlCcT8E31qRRlOh//oT8ogSfmWL0mjy0YS/QpSSHzwCQq
-         MtEvAUcMc64yga6MAphQRHHSlB9zxALUvPGlQEMh+ZRGMqCTHZ5qDerndEVVkTXpn+vp
-         +XNXxSr7jHYrpj0gqeI5S8hhy4e1MVGKY+gbUGceuVyu5u8tYhULjZx0PnnQyUd/3Izp
-         hiVN8ya6d0c3xMjU+77HCZZw+p7BjAZVL6gaI2qdlsS6qzQHGb0hKUmwKm70Vw63vDmu
-         +7jQ==
+        d=gmail.com; s=20260707; t=1796727912; x=1797332712; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b2T+mocrJwCwUjrnxgn1bl3yEhF1zDWstQ3mundF5cU=;
+        b=dRl/ytXGia3AHQDtokD9N741yjRaGv3SyskwB1MWpNsKtU0OV6HIOBzMT73o5JDVuh
+         X9piWdItyqmxqOfbyHdgw/S8yWxjVXRTWazWgecMtd1+I92DVN2ySOuIA3UIQBjSCMss
+         y/t/+S2C8jM8eTQL697WTAaghhXO9wEc6QB/cZ3VOdJ8RL75YWvr3xMTln6Z+ZHD1FLP
+         24MAV8rfpH6i3mGMD765tlqZCJWYRrWDt32nhZEI8UcW8QWOIiEFa4M3yNOJA5TrUm8G
+         y7zRweN2t1A9erwi1KiVQe9zawV6Rs2Z0s0cG0LRrj3rBgTaVy0sNqGyV8YdGQkeSL2+
+         5x4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796727908; x=1797332708;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LftT8tHqb+gjn8iQ6bryTLTF83Nb/J7pVRJ9/zjaXuc=;
-        b=P1JXymeB5QcpzPJWVI1EtouCf1UdVPM0NjX8AYamLYTEHzUaKDJMpLVpR5FemPjpa5
-         H32dk9roLkj2J6gKdXGsUluzU2Yc0WOSRPT3fOilelhgcE/K87AtRUK4NewFTR3mDHqL
-         DoNE0W3rEOA1vlQ47i4CjBuMRsIOHEDWpZf4OmTlRsu8i1UUOsU8x/TRpSUnF9IR6kOj
-         rci+g6z9sip8HyezlysOuVJD1uundp88jBwvBToDbMysJg44dZJCywKxaC/osP4TuSBd
-         ti+ju07acayV7KyC/e4Tsi78G2ZFQR/d/Og5WtuBmhP/yr9F6cqlUx+HXqevPUIj8X1P
-         Oa3w==
-X-Forwarded-Encrypted: i=1; AL+hErHDONohSq4QIG0AInl7shoL9GiYDucOauaO8bNrEflJilGh1ERocIOLTpI3hWXBleDbGFzdbEw/etOvcWs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KKOj4NZh9JWlcpwxuxcwwurPtiAcnyqgz71tNPk8bM64tJXI8
-	9yLb92Eby4GqNP9USKF/klWIan1uYrgJV4EWwYBPuukBC7Dld0o4h14Y
-X-Gm-Gg: AZFdTZdNM0HBDWhC3TqKUc6cySnpSRuUJJvQQB1L6mLxnBUqcY4X4zD4RJoNUcyR5fW
-	kLyI9AIhxsqc2rXBUTup1FyDD9+vY9gmtLtJIZ0H6XP+xX9zfec2R7TmlM9iJjIirly0hxnjq+i
-	YA6jpOursSo7mezsUZeutB5dj7NMTzcPYXFYVnoLVFDnaJ7d+bUfvBgabLostRbwtz8pkB82V6N
-	Xjc3F/zMRDUxlhLtp5Hd0C65Vi+zHiRkEQhKXxMB/bOMhHGKbw8NAKlI55e9TQA1rzn1/33apqT
-	ZWRlCjE+EkOscxuC1akJCHMr2M8eyAgyCxjxl6fmwRHvnh3454pU/ZG7Na43CrsP/yoRZebZp7Q
-	kOmOBRW92GF9R9OJdW8LCsdS8VdFBbSZ+LK6IX/5TXuU34OA16GSofIonyBwZNGHFrMZlKQSHmy
-	dGGv174Tu/cjfRV5JLpwsWmrfcjev7qEQb+lZSO/VG2DthytaTTY2zLOVVNwLuvhiN0rSU+ll73
-	EFT4zUMlzHHC4tOs9R3zohYQpq5unSl8OFRyFyWyKlSBEGTuzblTFJ3dT+nh1Qtw1OxnNvA4W7D
-	eapEuLrKb2Q7vcyzyAkfIG4/WbO1aLSBdAyi0QQMF+NIDEstTbLrMJdnCaMUGKWLJ17jcAt/5ZE
-	0sSzjQ7nnp1P3LOXQ+7Opl/5sNlY=
-X-Received: by 2002:a05:600c:b93:b0:4a6:30c3:1114 with SMTP id 5b1f17b1804b1-4bbeb8d75b3mr291372085e9.12.1796727908139;
-        Tue, 08 Dec 2026 03:05:08 -0800 (PST)
-Received: from andreayoga.localdomain (ftto-lindb29.fastnet.it. [195.96.196.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm70186485e9.6.2026.12.08.03.05.07
+        d=1e100.net; s=20260707; t=1796727912; x=1797332712;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b2T+mocrJwCwUjrnxgn1bl3yEhF1zDWstQ3mundF5cU=;
+        b=rlh+TImjb+SxutuzgnG/tZ3213NAsfEqHiJEo14yr3RzYXick23i9Jh1T8CBxlQybt
+         idqgtTOK0bSCVZBncR6pOniBGzh99VTEdzOMhgZ0CD4+mVU7IAlgI345myhzZ6t25QJV
+         n2puFucjNH7GwNFll2A0WfLJGDH0qkUQBwbL2VfMIwhdDH0vo3aOKY2vvS6ng16atsnQ
+         FldpKrCCySAlGlaVHSCJdOgtrf84+VsOtEawPzqqIiaBNG72wA6WBjmME7xxFSpWcShY
+         lUBxHNc+LN3EZjaLsm0MUHRPFCyB3D6xVja4hgoX1s6N+Rf1qVviMKNCdZ3yruSHhBxi
+         9p+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGZyqGoFw++jPz73GG14QwQQYmOUXbMBSREJHwZM5MfNgWIPohzEA12Y+ODdGELxsUl2n/iVM2DwYX4KiM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Xumzzg3nlfLJ1jyR4XMK/J5D5NUK9NieQjinZSPX/W1FUFPhL
+	qrpJktEYtUx+Ahxsoz9Kq9HhT2ukF5fkjpOf8Y9za83G5T8EdIWcbqx1
+X-Gm-Gg: AZFdTZfKQ3N4k/PT7zCkapNDJKJPBhqL9QT5nCKXIrtSRZBqcJlK1gPjxa9oNmJP8DS
+	3AysuCdmxPlvCe00md1AJO3Hur7R7o/4BLIHwX+HPEHsUrn5xy0cRs1s5evuRy+xoZznkKr7Q38
+	2kpJPP5MVh6K7WmucrMT5m93neUcZ5eSGdKcSsHqJOugf0aUWb24nl5qGBKA92LAHZ43V6+fw2B
+	aki8Gm8m21Fbrtv0N4u5IuG602qeuRM1hCFEmH+4CwpvdL2091HtU9J3PYJGC9b3a1aLVMCLhd4
+	9ZAWpknlyYQphY4b5iMkdjcL35yMxbBDr4qgI9PArMN1r74ZMcgNbVozHCJbbyyiNiIhXGy+OWl
+	+bCdYhg8/iVluARoj3h7CvuduGuFpEgnFvGViLhNCcwoGg6ubxAo8+hfTKdigsw2/bchM5jZhtr
+	dBbT4IvmDQvBZFVXW3STKmlAFgGyFSKNLxcJGx+5mQv0xQ/Sr5EwlCVKVi96xtSWY3H2MFKCI9w
+	lUJVMP2VJ4I7A/1i5pbhyuiecUIIe8waFQRuIxqwvUy8mx0ALhixLKVlL2WjoLf1yI/BtzMs/RX
+	7rjyhHk66c4hFK7VUKENFYDIjkExfem/RSJOX3p4hyaW3TDK4KxV8asQRjmQ7TV3
+X-Received: by 2002:a05:600c:1d1f:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bbeb850fb4mr262350855e9.9.1796727911681;
+        Tue, 08 Dec 2026 03:05:11 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c52957sm45296395e9.2.2026.12.08.03.05.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:05:07 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH 0/2] tracepoint: Fix stale probe data in system call tracepoints
-Date: Tue,  8 Dec 2026 12:05:00 +0100
-Message-ID: <20261208110502.166600-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207143031.313818a7@gandalf.local.home>
-References: <20261204153452.17096-1-parri.andrea@gmail.com> <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com> <20261204155131.24670-1-parri.andrea@gmail.com> <20261207143031.313818a7@gandalf.local.home>
+        Tue, 08 Dec 2026 03:05:11 -0800 (PST)
+Date: Tue, 8 Dec 2026 11:05:10 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Geert Uytterhoeven" <geert@linux-m68k.org>
+Cc: "Graeme Harker" <graeme.harker@gmail.com>, "Finn Thain"
+ <fthain@linux-m68k.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org, "Wolfram Sang"
+ <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH] m68k: delay: Fix rounding of short udelay() and
+ ndelay()
+Message-ID: <20261208110510.5f99370c@pumpkin>
+In-Reply-To: <db8bc56e-4bb5-451f-9e84-461f02bc57c4@app.fastmail.com>
+References: <20261207183029.02ba4658@pumpkin>
+	<20261207193340.1754503-1-graeme.harker@gmail.com>
+	<b7efd7a0-640f-4e41-9558-4e4a83cc0755@app.fastmail.com>
+	<20261208091303.7b0dd369@pumpkin>
+	<db8bc56e-4bb5-451f-9e84-461f02bc57c4@app.fastmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,35 +105,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 02:30:31PM -0500, Steven Rostedt wrote:
-> On Fri,  4 Dec 2026 16:51:29 +0100
-> Andrea Parri <parri.andrea@gmail.com> wrote:
->
-> > Keeping the iterator for faultable tracepoints removes the need for
-> > that wait, at the cost of an indirect call while the tracepoint has a
-> > single probe.
->
-> And that's a common case. Tracing system calls is something that can be
-> done in production. I would like to see benchmarks on baremetal with the
-> latest intel and arm processors with a distro config to see if it's in the
-> noise.
+On Tue, 08 Dec 2026 10:43:38 +0100
+"Geert Uytterhoeven" <geert@linux-m68k.org> wrote:
 
-I don't have access to bare-metal machines with recent Intel or arm64
-processors, so I can't run those benchmarks.
+> Hi David,
+>=20
+> On Tue, Dec 8, 2026, at 10:13, David Laight wrote:
+> > On Tue, 08 Dec 2026 09:26:15 +0100
+> > "Geert Uytterhoeven" <geert@linux-m68k.org> wrote: =20
+> >> I2C:
+> >>=20
+> >>     drivers/i2c/i2c-core-base.c:#define RECOVERY_NDELAY             50=
+00
+> >>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY);
+> >>     drivers/i2c/i2c-core-base.c:    ndelay(RECOVERY_NDELAY / 2);
+> >>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_ND=
+ELAY);
+> >>     drivers/i2c/i2c-core-base.c:                    ndelay(RECOVERY_ND=
+ELAY / 2);
+> >>     drivers/i2c/i2c-core-base.c:            ndelay(RECOVERY_NDELAY / 2=
+);
+> >>=20
+> >> 5000 is rather large here. As this is just used for recovery, I am
+> >> wondering if using mdelay() and increasing to 6 ms would make sense.
+> >> But most m68k machines do not have I2C. =20
+> >
+> > Aren't you mixing us and ms here? =20
+>=20
+> Oops, skipped too many digit triplets; udelay() and 6 =C2=B5s indeed.
 
-On arm64, static calls are only used with CONFIG_CFI, which GCC does not
-support yet, so the series doesn't change the reader path of GCC-built
-distro kernels.
+How about:
 
-Alternatively, the static call can be kept for a single probe: it stays
-on the iterator until a call_rcu_tasks_trace() callback queues a work
-item that switches it to the probe, unless tp->funcs has changed
-meanwhile.  This is close to Mathieu's suggestion, but nothing waits
-for Tasks Trace under tracepoints_mutex.  I have a version that passes
-the v1 tests; it adds about 70 lines to kernel/tracepoint.c.  Would
-you prefer it over v1?
+#define ndelay(ns) \
+	(statically_true(!((ns) % 1000) || (ns) >=3D 2500) ? udelay(DIV_ROUNDUP(ns=
+, 1000)) : ndelay(ns))
 
-Thanks,
-Andrea
+No one should care about the extra delay - it could always happen
+(and probably does).
+I do remember some system (forgotten what) where the delay loop wasn't
+actually calibrated properly at all.
+It was all fine because the function call took far longer than any of
+the requested delays.
+
+David
+
+>=20
+> Gr{oetje,eeting}s,
+>=20
+>                                                 Geert
+>=20
+> --
+> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m6=
+8k.org
+>=20
+> In personal conversations with technical people, I call myself a hacker. =
+But
+> when I'm talking to journalists I just say "programmer" or something like=
+ that.
+>                                                             -- Linus Torv=
+alds
+
