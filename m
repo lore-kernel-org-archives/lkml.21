@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689858;
-	b=mPBdWyJxNZY4lS7JjT5bqZlv51EznNG22yKIdcDKfG9tb6rq3E1k5Alx9I/682dKbRnl
-	 dw3tTPlgIWAXYXmJyVRMotiwNfxHgvdb1vPjFvFBezZXS8okNN5/uxURXIq7KzgY0lsYi
-	 ubGpk9XgKHJzMrLxRKcWmH62AxNwoSPaeKesXmDGbqqKbcmkELr7rvPkrTPcoCw6+LKuL
-	 2Ma/P0nh04QfqjCSLRQeBTIv88WyEFbza7UJvTcPOzsdxUCBgzwzYZ5ujsMvL3mHxxVJJ
-	 MYJJDrFKDF3MWNnzWAM9flTJjvA/hT5tEqcnh51NOCQNMaSVR5qJ1cS1ZEekJRbfR/Q==
+	t=1796689880;
+	b=AY2dbt4JZQoUJ+VNyMuxdEmo4z8S4PeCJ8iSe/1h6hZEOPtAuVe3WJtYTWyQ/w2gAVbh
+	 igjlt+DauEds9MC0UM67abbW7Xzxki2ryZVkGgTvFK3L0P56zV0oM4n5T8DOfP8tYpLkC
+	 BmpdvOsywFc1mZMeHXUT+JLlQa/utRuds1oDa3/w3hWLU5CgNnNHwjrpYUWhYVBCRRcY5
+	 TY5kHjgfAcHnOBeHhSaC0utU82D6FaBIHlA3fBIjjL9EXAJ3izYQMDzXQx2Y0xf2KBPDl
+	 1SXEMcuYYkQPR8ZrsMgw+JkM96rIMJ3rpJ8CMtrlqhgSiwkdu/nqLUK5yvXOWBTRwTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689858;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sZVeL6QNHvTsXLftYH42XoiTjvKuQgLnfnOXHWXH9ps=;
-	b=N+05Mb9eKnnuqC0jTmoOaTJsgTzR7cfnyev2bNRWF4Z8MnKGnGEFCZ8QcrJ6NakXJCg1
-	 F93G7gjUpq5QWl/kQ+kJh4KUvxxFW4I6mu8/wi0O/F0/+kfyHtmSmppo7lMnsrjiBTugT
-	 32mq/KSZPPHKq+HFBsHVQCd/IwZf+Ld44ydyMYAUVRdHG+6gw80IBzKFmFjPtgbJuVxAc
-	 maK85rqhcedI/4KKMcBulcK8XXSMYYF4fPQ97s01FJMm6zXrhUPUUX5cM21Q/ZDqQ1+Zt
-	 9rq+3m9Fyoxc1f3qahZlYmdIIzMOrNkXueLz7qY19ZEgLKKMdzIIwGMxYfhxpVi8Rzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689880;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ygi91k9yTxooGZQBVXMOqxfmheuWarsB+am9LhiVI8U=;
+	b=DGSqq97DqqvnWSFxYz+R3z/SvvjT1S2m614V09ajhuP4qHmLT3DqQzv4H5bHSHCfmviS
+	 Ahzn5ZOgMUDMXxBs2ePM9+/D21TS9TnKxiusOaQtNtYea7i7/0BH3WM7H+P/iPnhXxXpq
+	 ZtJAzJT6JCZvf/KM2U9IjflXRxBc3HBVDSVak+sz6CH+oBxSqtOd8hDhOMK5H9VTW5Tuu
+	 VAF2COY3qPv6ie3bYV80ruEL0nZ8jG8rxK5wt1VC5hunwrDOBO/z4m7JHUIQ+tiyt7vk5
+	 optqfEozLe4N9Zi8bQsOogElxlJRJliDTuty4/UcIor8zog/TeTueEy58IxoEiKYgag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I45bqyId;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YojGqrPO;
+	arc=none smtp.remote-ip=91.218.175.187
+Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CAF606A31D;
-	Tue,  8 Dec 2026 00:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A7F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A7F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I45bqyId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE71E1F0092B;
-	Tue,  8 Dec 2026 00:30:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689857;
-	bh=sZVeL6QNHvTsXLftYH42XoiTjvKuQgLnfnOXHWXH9ps=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I45bqyIds/dNWNbbI6AG6xozwjqM/zt7RogFUUqMTJ7j7dS7e8s7UHCBoiTNwYd5T
-	 TLo5UxBzUDiH9UvrRq1emjW1z45q+mMYUJEoCMP6iaSi5I1ZHfuj6viRmOOWgrSOq7
-	 ZM765xscoldPCqRvazbDq5PnGIrSutU//pDPo+jnr1agSvGBod/36hv8xodhffiimC
-	 D74baU8WClUhGXIePxOHDDD25aEmxpygV6UmrWH3AiP0s8dmDOfryONE6rEqzA+d1N
-	 51hDMbXZxIZmgNI/cQFi4QgqKcm/sRJtxicoX+fPDY91OCdqr2eLNS4EiPufV8Km8R
-	 JjUO89OyR7IWw==
-Date: Tue, 8 Dec 2026 00:30:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Robert IJtsma
- <robertijtsma@gmail.com>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] iio: light: add ams OSRAM TCS3430 XYZ and
- ambient light sensor driver
-Message-ID: <20261208003049.64c21036@jic23-hlaptop>
-In-Reply-To: <axbbpqhi7GNlwPtV@ashevche-desk.local>
-References: <20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com>
-	<20261206-iio-tcs3430-v5-2-2b7a3318913a@gmail.com>
-	<axafvRaD8vIEnxzP@ashevche-desk.local>
-	<CAPcTEm_dZjWEw_Eroc4sZBNR-869EEyi5TvQe_65otrZv2pX=g@mail.gmail.com>
-	<3f531a2a-2a8d-401c-9bc2-a277bdac6da2@gmail.com>
-	<axbbpqhi7GNlwPtV@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YojGqrPO
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xYKH7jryMNqAF09cHOwYeDXhk+FrBE4s5TZectSBFZQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796689876; v=1; x=1797294676;
+ b=YojGqrPOwbz/P8ysxePt7eZsuY/nggQPupiqzNsE1RT4FDRqDW9UHnRsyIyjFNxhOtQWJqo1
+ HScHje0fI6p3WgF2jZ6ZDfKcKYxAR+CDkOtKzgCsQI55wmLprxA6Tr+S3xe6Vur4JCCDwh8DYCp
+ BtqhYMH7N3a+qekacDuChOHU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8d6167169c74e59c;
+	Tue, 08 Dec 2026 00:31:16 +0000
+X-Mizu-Trace-ID: 8d6167169c74e59c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6dbedd8a-2703-4889-ad47-cc3107201877@linux.dev>
+Date: Tue, 8 Dec 2026 00:31:11 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,58 +58,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm, swap: prefer nonfull clusters when zswap is enabled
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org,
+ kasong@tencent.com, shikemeng@huaweicloud.com, nphamcs@gmail.com,
+ baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
+ alex@ghiti.fr, hannes@cmpxchg.org, chengming.zhou@linux.dev,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261207210723.703678-1-usama.arif@linux.dev>
+ <axcuvMMSzb7Y8y_-@google.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <axcuvMMSzb7Y8y_-@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 7 Dec 2026 18:15:34 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> On Mon, Dec 07, 2026 at 03:32:08PM +0200, Matti Vaittinen wrote:
-> > On 07/12/2026 15:18, Robert IJtsma wrote:  
-> > > On Mon, Dec 07, 2026 at 01:59:57PM +0200, Andy Shevchenko wrote:  
-> 
-> ...
-> 
-> > > > > +	ret = iio_gts_find_new_gain_by_gain_time_min(gts, prev_gain,
-> > > > > +						     prev_time, val2,
-> > > > > +						     &new_gain, &gain_in_range);
-> > > > > +	if (ret)
-> > > > > +		return ret;
-> > > > > +	if (!gain_in_range)
-> > > > > +		dev_dbg(dev, "optimal gain out of range for integration time %d\n", val2);  
-> > > > 
-> > > > Why is it not a problem? new_gain is still supplied below...  
-> > > 
-> > > When the ideal gain needed to keep the scale constant at a longer
-> > > integration time falls below 1x, iio_gts_find_new_gain_by_gain_time_min()
-> > > sets gain_in_range = false and clamps new_gain to the minimum supported
-> > > hardware gain (1x) so the integration-time change still succeeds without
-> > > saturating. I'll add a brief comment and clarify the dev_dbg() message in
-> > > v6 (and move 'i' into the for-loop header in probe).  
-> > 
-> > I think you're using this API for the exact purpose it was written for. I
-> > see this exactly same usage pattern in all drivers using it. I don't think
-> > there is anything exceptional here. Hence, I am not sure it warrants a
-> > comment. (Not against one though, assuming people see it worthy. It's just a
-> > bit 'meh' to me, if we end up replicating the same comment in all drivers
-> > using this API. Especially so, because it seems to me this is the sole
-> > purpose it exists.)  
-> 
-> Means that API is not ideal. Or this debug message is confusing and should not
-> be put in the first place.
-> 
-> Taking your comment, Matti, I tend to suggest dropping the debug message
-> altogether. If we ever need that, the GTS APIs should do that for all users
-> (if it's considered helpful).
-> 
-Dropping the message works for me.  Longer term could indeed move it into
-the call so everyone gets the 'unsolveable maths problem' message.
 
-Robert feel free on this occasion to turn around a v6 responding to this
-after perhaps 24 hours so Matti has time to come back.  It might just sneak
-in this cycle but cut off will be somewhere in the middle of this week and
-I don't guarantee to get back to any specific series before then!
+On 07/12/2026 14:10, Yosry Ahmed wrote:
+> On Mon, Dec 07, 2026 at 01:07:23PM -0800, Usama Arif wrote:
+>> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+>> synchronous devices") made the allocator take free clusters before
+>> nonfull ones on non-synchronous devices, so that the slots of a reclaim
+>> batch are contiguous and their writes can be merged.
+>>
+>> With zswap, swapout normally doesn't write to the device, so there is
+>> nothing to merge. But slots still pin metadata: a cluster keeps its
+>> swap and memcg tables until all 512 of its slots are free, and the
+>> zswap xarray needs a node for every 64-slot range with an entry.
+>> Preferring free clusters spreads long-lived entries across the device,
+>> so the metadata grows with the device size rather than with the amount
+>> of swapped memory.
+>>
+>> On a Meta production host with a 256G swapfile behind zswap, replaying
+>> two hours of swap slot allocations and frees with free-first populates
+>> more than twice as many clusters as nonfull-first, ~180M of extra
+>> metadata, and it is still taking fresh clusters at the end. Left
+>> running, it would populate the whole swapfile, for 640M of swap tables
+>> alone.
+>>
+>> Let's treat zswap like a synchronous device and fill nonfull clusters
+>> first when it is enabled. Discard devices keep spreading their writes.
+>> The cost is that pages zswap still sends to the device, on a rejected
+>> store or on writeback, may merge less well.
+>>
+>> In a VM with a 768M swapfile and a mix of short- and long-lived swap
+>> entries, free-first ends up with all 384 clusters populated; with this
+>> patch, 129 are, against the 122 needed.
+>>
+>> zswap_is_enabled() can change at runtime, so evaluate the policy once
+>> per allocation attempt. Otherwise, a toggle between the two checks in
+>> cluster_alloc_swap_entry() could skip the free list entirely.
+> 
+> No SoB? :)
+> 
 
-Jonathan
+Ahh forgot to add -S when committing, thanks for pointing it out!
 
+Not sure if I will need to resend the patch(?) but adding it here:
+
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+
+> I assume that with vswap we can get rid of such hacks/workarounds
+> because the virtual and physical swap spaces are different?
+> 
+
+Yes, with vswap zswap entries only take virtual slots, so this
+would not be needed.
+
+The only issues is that 2ec6ad932675 is in 7.4 and tagged for
+backport to the 6.18.y–7.3.y stable trees.
+Every zswap user on those kernels gets the spread-out metadata now,
+which is 100s of MBs of extra metadata for high zswap usage workloads.
+
+>> ---
+>>  mm/swapfile.c | 21 +++++++++++++++------
+>>  1 file changed, 15 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/mm/swapfile.c b/mm/swapfile.c
+>> index d59fa82208620a..76cae521135cee 100644
+>> --- a/mm/swapfile.c
+>> +++ b/mm/swapfile.c
+>> @@ -1024,13 +1024,20 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
+>>  
+>>  /*
+>>   * Prefer a new cluster over a nonfull one if the device needs discard, to
+>> - * spread out the writes, or if it is not synchronous, to keep the slots
+>> - * of a swapout batch contiguous so that its writes can be merged.
+>> + * spread out the writes, or if swapout writes directly to an asynchronous
+>> + * backing device, to keep the slots of a swapout batch contiguous so that its
+>> + * writes can be merged.  When zswap is enabled, swapout stores pages in memory
+>> + * rather than submitting contiguous device writes, so reuse nonfull clusters
+>> + * first to avoid fragmenting swap tables and zswap XArray nodes across the
+>> + * entire swapfile.
+>>   */
+>>  static bool swap_prefer_free_cluster(struct swap_info_struct *si)
+>>  {
+>> -	return (si->flags & SWP_PAGE_DISCARD) ||
+>> -	       !(si->flags & SWP_SYNCHRONOUS_IO);
+>> +	if (si->flags & SWP_PAGE_DISCARD)
+>> +		return true;
+>> +	if ((si->flags & SWP_SYNCHRONOUS_IO) || zswap_is_enabled())
+>> +		return false;
+>> +	return true;
+>>  }
+>>  
+>>  /* Try use a new cluster for current CPU and allocate from it. */
+>> @@ -1174,6 +1181,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+>>  	struct swap_cluster_info *ci;
+>>  	unsigned int order = likely(folio) ? folio_order(folio) : 0;
+>>  	unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
+>> +	bool prefer_free;
+>>  
+>>  	/*
+>>  	 * Swapfile is not block device so unable
+>> @@ -1203,7 +1211,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+>>  	}
+>>  
+>>  new_cluster:
+>> -	if (swap_prefer_free_cluster(si)) {
+>> +	prefer_free = swap_prefer_free_cluster(si);
+>> +	if (prefer_free) {
+>>  		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+>>  		if (found)
+>>  			goto done;
+>> @@ -1215,7 +1224,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+>>  			goto done;
+>>  	}
+>>  
+>> -	if (!swap_prefer_free_cluster(si)) {
+>> +	if (!prefer_free) {
+>>  		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+>>  		if (found)
+>>  			goto done;
+>> -- 
+>> 2.53.1-Meta
+>>
 
