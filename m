@@ -1,70 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738677;
-	b=JRmGDCMeUtiNim/yd+9IXSebVM/uj/KpkKlas4v9GZOCF5JqyWn7fDjF3Gr9B8ea6Nni
-	 pQNF/uGICR7OIgy9/RxMwkkQRkJWzeOAjCUTxJmQPJUVu85HFR1GvjbtFFUbtsvjMCnGj
-	 BCnZ0cRx10aCqzs8QNKj8c8wM2X5gf1AMvwhGo2oTsgbeg3SGtKmDG5DItuYhkvutp24m
-	 GVMu2UyxuMfvM3/gdo6m/e7CQFUGN7y84VqBsksZLWUERSmAvZrCBV3Ac0D2XmVhqNnk1
-	 VovEFZd4zfRQrr2Yif8owaFP2lqnzPDnn5nzNW04GPLtYhpwkLL5HKmCUTswKhvaKuQ==
+	t=1796738678;
+	b=FPKRyeg9y5QpDYtLWbawaW8ozmHCdfPuOs80gGuekmBo0UmAs2EPd0fY87fjPD84tvZK
+	 wc9jCf7LSEdpSgZV1q2fsrXFlyot3PQFE/8wo49tI5AM7Qiyimj4OGw5uaivk/LEsehCP
+	 EBJGBpOBGvOeCabCyOneUY+Gr5UWvb5BPk9O3WRaV8si9jBGe9ThIr5BEAyndkEzKj0SX
+	 8tzfpPsZ72CQsiG92lsgJoZlU5Uze+Ha4pcY5ykEW95fS0obAC3YK52cfq5UtBRffIB2O
+	 gs5fdE6jRVE5nER2c37y7Mcyuwynic8Kb9Xfna0Z+8BgMCO8cwkLlaTOrymrc+ntgLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738677;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yS+ts8k1wkY2pEWTl1bFTrI41T7E0VchesiniIZXLwE=;
-	b=iCTDU+GUJ/hv5tvXqN4/QsTqZfF9dWrCfD6Yvmii7UcqU0nFoshMzzoIFkhdsqxwKD1r
-	 wxwYNTdoQKLdoYA3y5284G2aNZ9Z0xa9EX1/Tyt62Uy6HJRj3pPIQdcB7qihpkYEVI5t+
-	 9M7UrCO3ldIhmThyV4AVgiaXfLlA7DzL4iOIFDrT0++HB5ddhawwSLWlRUi1fGI1D4Bhu
-	 +RJjGVOyQt8fzAcdxYadyzqTzHhiWz14rPPEUAuHaw2R6gG0rDetLvbwhHesVtCSpWTTg
-	 pHiuSiY4WEBq2wLfoYQiFhZDW/Om9kl2U3QY6H9SaarZZhe7oTMRjVgycoP6uB/YI0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738678;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KqW3lpVsV4d9OOjZQMDpUwcUCczujSMdiao9k9LE8hA=;
+	b=a+ow4bkqBocYt715Q9UQD8EDxZLacZ7WzUsCswEHg0ku+wB3W2zIHS6LBFnWnANqYB2m
+	 Hc5bllFvfyiJxRT/+1NZEIYjHFqete9cjLxoN1vjGJ5Rkn2LSYNeGEnX6vpnmX8Nsjw2f
+	 SIbzC+eZkyUSKR3pTSOJOjMtkJ90gOvf+vnWsDxL3x37+HIITyGeYFox03Fu5wKCGE3Rd
+	 qvsm/KJBIaWpd+C4npZ28RdWFPhiU+YYlqn3t9CWF5BrIk4yE2QfKKoEQIBARVtF+rAHu
+	 dgGmNJxqMB865CtfUxTenvHFnlDQPIuBDhFz3xLFqXZYtZxrKtQsg2SdygFy4YAqQaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPc108CV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F34606A32D;
+	Tue,  8 Dec 2026 14:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F34606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82371606A33C;
-	Tue,  8 Dec 2026 14:04:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPc108CV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678491F0092B;
-	Tue,  8 Dec 2026 14:04:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738677;
-	bh=yS+ts8k1wkY2pEWTl1bFTrI41T7E0VchesiniIZXLwE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CPc108CVRrccJTr9LDmJxqyJwwNShF6ISI5Z69kCktNNoqlBJyXjvw5dIbsy9Xzgg
-	 055tTRhH5hqGunZhU0yRKhJiKfk1PCbRgl9mbNoDORoio7zrmSView7XGAoAqMQsOM
-	 3SSZvJNfcRWpOg3lMuN/E6UXWcrIk5Uh79aH52Wg1hqBXuYjAJeWCKoAGYuW313zFx
-	 AP5lcCSpQhJDPVHCsSQ8i75OzP6MnC8XklcF6J2TYvCMpQ83m/GdNsT17ttFHIjBaI
-	 yAYFLyJaMMPNvjU/YobPbpuCAOZingRC4fbNxG3XjKI3pHu2r9h+ldFHexAYTszdnB
-	 GKa4YEEGbPZBg==
-Date: Tue, 8 Dec 2026 14:04:30 +0000
-From: Lee Jones <lee@kernel.org>
-To: Rong Zhang <i@rong.moe>
-Cc: linux-kernel@vger.kernel.org,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Jorge Lopez <jorge.lopez2@hp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Subject: Re: [PATCH 00/10] platform/x86: Fix 10 critical and high bugs across
- x86 platform drivers
-Message-ID: <20261208140430.GU12361@kernel.org>
-References: <20261207175250.1097664-1-lee@kernel.org>
- <79991341787e85c7baeafedfb2dd0b1788b2f2ab.camel@rong.moe>
+	by mail.8bytes.org (Postfix) with ESMTPSA id 3DD26246342;
+	Tue,  8 Dec 2026 15:04:29 +0100 (CET)
+From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Ninad Naik <ninadnaik07@gmail.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joro@8bytes.org
+Subject: [PATCH v5 3/7] KVM: SVM: Implement GET_AP_APIC_IDS NAE event
+Date: Tue,  8 Dec 2026 15:04:16 +0100
+Message-ID: <20261208140420.2517613-4-joro@8bytes.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208140420.2517613-1-joro@8bytes.org>
+References: <20261208140420.2517613-1-joro@8bytes.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,17 +63,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <79991341787e85c7baeafedfb2dd0b1788b2f2ab.camel@rong.moe>
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026, Rong Zhang wrote:
+From: Joerg Roedel <joerg.roedel@amd.com>
 
-> Hi Lee,
-> 
-> Thanks for working on this.
+Implement the GHCB APIC ID List event so an SNP guest can discover its
+vCPUs without a broadcast INIT-SIPI sequence. Use the direct VMSA
+capability as the userspace opt-in, as Sean suggested, to keep guest
+feature discovery stable for existing SNP VMs across kernel updates.
 
-YVW.
+Gate both GHCB feature queries and event dispatch on the same condition.
+Check the descriptor range for address overflow and shared writable
+backing, and write the descriptor under the vCPU's SRCU read lock.
+Ignore surplus pages to bound validation by the size of the descriptor
+and allow the request to complete without an interruptible scan. For
+undersized requests, return the required page count without writing.
 
+Sashiko flagged that an interrupted scan could leave a false success
+response. Codex assisted with feature gating, buffer validation and
+build checks.
+
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+---
+ arch/x86/include/asm/sev-common.h |  1 +
+ arch/x86/include/uapi/asm/svm.h   |  1 +
+ arch/x86/kvm/svm/sev.c            | 97 ++++++++++++++++++++++++++++++-
+ 3 files changed, 96 insertions(+), 3 deletions(-)
+
+diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-common.h
+index b0a64a49875c..6b2f91f6cd82 100644
+--- a/arch/x86/include/asm/sev-common.h
++++ b/arch/x86/include/asm/sev-common.h
+@@ -136,6 +136,7 @@ enum psc_op {
+ 
+ #define GHCB_HV_FT_SNP			BIT_ULL(0)
+ #define GHCB_HV_FT_SNP_AP_CREATION	BIT_ULL(1)
++#define GHCB_HV_FT_APIC_ID_LIST		BIT_ULL(4)
+ #define GHCB_HV_FT_SNP_MULTI_VMPL	BIT_ULL(5)
+ 
+ /*
+diff --git a/arch/x86/include/uapi/asm/svm.h b/arch/x86/include/uapi/asm/svm.h
+index e80676185092..c9c85891971a 100644
+--- a/arch/x86/include/uapi/asm/svm.h
++++ b/arch/x86/include/uapi/asm/svm.h
+@@ -118,6 +118,7 @@
+ #define SVM_VMGEXIT_AP_CREATE_ON_INIT		0
+ #define SVM_VMGEXIT_AP_CREATE			1
+ #define SVM_VMGEXIT_AP_DESTROY			2
++#define SVM_VMGEXIT_GET_APIC_IDS		0x80000017ull
+ #define SVM_VMGEXIT_SNP_RUN_VMPL		0x80000018ull
+ #define SVM_VMGEXIT_SAVIC			0x8000001aull
+ #define SVM_VMGEXIT_SAVIC_REGISTER_GPA		0
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index 18ccab113989..9071959981f3 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -3544,7 +3544,8 @@ static bool sev_es_are_required_ghcb_fields_valid(struct vcpu_svm *svm)
+ 	case SVM_VMGEXIT_AP_CREATION:
+ 		return kvm_ghcb_rax_is_valid(svm) ||
+ 		       lower_32_bits(control->exit_info_1) == SVM_VMGEXIT_AP_DESTROY;
+-		break;
++	case SVM_VMGEXIT_GET_APIC_IDS:
++		return kvm_ghcb_rax_is_valid(svm);
+ 	case SVM_VMGEXIT_MMIO_READ:
+ 	case SVM_VMGEXIT_MMIO_WRITE:
+ 	case SVM_VMGEXIT_PSC:
+@@ -4261,6 +4262,88 @@ static int sev_snp_ap_creation(struct vcpu_svm *svm)
+ 	return 0;
+ }
+ 
++struct sev_apic_id_desc {
++	u32 num_entries;
++	u32 apic_ids[];
++};
++
++static bool sev_snp_apic_id_list_enabled(struct kvm_vcpu *vcpu)
++{
++	return is_sev_snp_guest(vcpu) &&
++	       to_kvm_sev_info(vcpu->kvm)->snp_direct_vmsa;
++}
++
++static u64 sev_ghcb_hv_features(struct kvm_vcpu *vcpu)
++{
++	u64 features = GHCB_HV_FT_SUPPORTED;
++
++	if (sev_snp_apic_id_list_enabled(vcpu))
++		features |= GHCB_HV_FT_APIC_ID_LIST;
++
++	return features;
++}
++
++static int sev_snp_get_apic_ids(struct vcpu_svm *svm)
++{
++	struct kvm_vcpu *vcpu = &svm->vcpu;
++	struct kvm *kvm = vcpu->kvm;
++	struct sev_apic_id_desc *desc;
++	unsigned int nr_vcpus, size, nr_pages;
++	unsigned int i;
++	gpa_t gpa, end_gpa;
++	gfn_t gfn;
++
++	nr_vcpus = atomic_read(&kvm->online_vcpus);
++	size = struct_size(desc, apic_ids, nr_vcpus);
++	nr_pages = PFN_UP(size);
++
++	if (vcpu->arch.regs[VCPU_REGS_RAX] < nr_pages) {
++		vcpu->arch.regs[VCPU_REGS_RAX] = nr_pages;
++		return 1;
++	}
++
++	/* Validate only the pages that the descriptor will occupy. */
++	gpa = svm->vmcb->control.exit_info_1;
++	if (!PAGE_ALIGNED(gpa) ||
++	    check_add_overflow(gpa, size - 1, &end_gpa) ||
++	    !page_address_valid(vcpu, gpa) ||
++	    !page_address_valid(vcpu, end_gpa & PAGE_MASK))
++		goto invalid_buffer;
++
++	for (gfn = gpa_to_gfn(gpa); gfn <= gpa_to_gfn(end_gpa); gfn++) {
++		struct kvm_memory_slot *slot = gfn_to_memslot(kvm, gfn);
++
++		if (kvm_is_error_hva(gfn_to_hva_memslot(slot, gfn)) ||
++		    kvm_is_private_gfn(kvm, gfn))
++			goto invalid_buffer;
++	}
++
++	desc = kvzalloc(size, GFP_KERNEL_ACCOUNT);
++	if (!desc)
++		return -ENOMEM;
++
++	desc->num_entries = nr_vcpus;
++	for (i = 0; i < nr_vcpus; i++) {
++		struct kvm_vcpu *listed_vcpu = kvm_get_vcpu(kvm, i);
++
++		if (WARN_ON_ONCE(!listed_vcpu))
++			goto invalid_buffer_free;
++		desc->apic_ids[i] = listed_vcpu->vcpu_id;
++	}
++
++	if (kvm_write_guest(kvm, gpa, desc, size))
++		goto invalid_buffer_free;
++
++	kvfree(desc);
++	return 1;
++
++invalid_buffer_free:
++	kvfree(desc);
++invalid_buffer:
++	svm_vmgexit_bad_input(svm, GHCB_ERR_INVALID_INPUT);
++	return 1;
++}
++
+ static int snp_handle_guest_req(struct vcpu_svm *svm, gpa_t req_gpa, gpa_t resp_gpa)
+ {
+ 	struct sev_data_snp_guest_request data = {0};
+@@ -4491,7 +4574,7 @@ static int sev_handle_vmgexit_msr_protocol(struct vcpu_svm *svm)
+ 				  GHCB_MSR_INFO_POS);
+ 		break;
+ 	case GHCB_MSR_HV_FT_REQ:
+-		set_ghcb_msr_bits(svm, GHCB_HV_FT_SUPPORTED,
++		set_ghcb_msr_bits(svm, sev_ghcb_hv_features(&svm->vcpu),
+ 				  GHCB_MSR_HV_FT_MASK, GHCB_MSR_HV_FT_POS);
+ 		set_ghcb_msr_bits(svm, GHCB_MSR_HV_FT_RESP,
+ 				  GHCB_MSR_INFO_MASK, GHCB_MSR_INFO_POS);
+@@ -4631,6 +4714,12 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 		return 1;
+ 	}
+ 
++	if (control->exit_code == SVM_VMGEXIT_GET_APIC_IDS &&
++	    !sev_snp_apic_id_list_enabled(vcpu)) {
++		svm_vmgexit_bad_input(svm, GHCB_ERR_INVALID_EVENT);
++		return 1;
++	}
++
+ 	if (!sev_es_are_required_ghcb_fields_valid(svm)) {
+ 		/*
+ 		 * Print the exit code even though it may not be marked valid
+@@ -4713,7 +4802,7 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 		return 1;
+ 	}
+ 	case SVM_VMGEXIT_HV_FEATURES:
+-		svm_vmgexit_success(svm, GHCB_HV_FT_SUPPORTED);
++		svm_vmgexit_success(svm, sev_ghcb_hv_features(vcpu));
+ 		return 1;
+ 	case SVM_VMGEXIT_TERM_REQUEST:
+ 		pr_info("SEV-ES guest requested termination: reason %#llx info %#llx\n",
+@@ -4736,6 +4825,8 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 		if (sev_snp_ap_creation(svm))
+ 			svm_vmgexit_bad_input(svm, GHCB_ERR_INVALID_INPUT);
+ 		return 1;
++	case SVM_VMGEXIT_GET_APIC_IDS:
++		return sev_snp_get_apic_ids(svm);
+ 	case SVM_VMGEXIT_GUEST_REQUEST:
+ 	case SVM_VMGEXIT_EXT_GUEST_REQUEST:
+ 		if (!PAGE_ALIGNED(control->exit_info_1) ||
 -- 
-Lee Jones
+2.53.0
+
