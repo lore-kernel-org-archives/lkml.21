@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742942;
-	b=nFcTCBBaVH6dNZkiqtBxyuHcwOQj4n76kY8ggEItTIEHCyJ49RA+4OWQA5zmS54hRp7G
-	 vbIb8agCRDElYny+qGs8pl+W2YBhSXOv/W/hk9kC+IETz1GOzyr0AJ42yEIRRxdREzoN4
-	 vwgggtKYMBIs4sxSm95MWXNUZ85V2zqvxlbv1okKPB6rJENBVuyrE7gh22NxEFsR5A7dL
-	 qY+F46hqyzYFXjvpqPvc21BOVn1NlDETNEELledBBNwFKwWDruG3XaTA6p4spAWtU5zTi
-	 1qT11tS664e2xNnnRmPjH56KAiW/SCYaP5s8BF9/9wWj+ZRPp0JVBqckbbtleYD3lDA==
+	t=1796742950;
+	b=uVVSD+t1uu/4jn6ebOcqTqClUedolCSOoBUr1mN/f45uCxkwvnOthW05dIYr37qsSXNB
+	 5LPTN01LP2YQQtjDP5ySPiNkRpT2h5ODy4g8JYDGsnjQr4b1FVtss1IrUSefNR9I8+g79
+	 q/gtmrSEYnp332tzkvmrd572kwIWsoEvJVXb7qYJhoMu0M8VRdJwqZxcyOqqTHjYHVfE+
+	 BSQ/npYpcP6zTrXLjFFQXIKtspjpnokpngBY8cw+Jded2t230VH3EPG/x0s/EF9Lc+xKw
+	 gJJzLZM2goyUojUrUNgUI5ffn30qFwkE4i+r2fMKCnCnCCWs6DGoMFlVoTz9TenZUfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742942;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=nF9Tj0uJ8nSszreyU1u91AicH5GSxFJvkZGZvbN6i0M=;
-	b=zRXmqT6VMyaWgTD1SFjUgqk19iTZzFYCL/8lVbtXDLBofFciCy14Pi8HukVRB0P/2U6q
-	 uBcKAsDWWrkZnVso6OtmpUuuIVsUbG4GFOdtrcijfBMqBlm63UNnSyKkwmCcLPY4ZEK0d
-	 QoNG2bYORBgSO0Kvh9P+038nH4Wmpri8UsESKeTkbkD5EgKmlnoGRu8nmJ6FyDeUAH4Qx
-	 d5xaIop6rGUNS/XxBm5wOKaywarsCcIsNnQhlpOD5ORL7oCY0ir9On3FnjJahf/i8V/Hx
-	 RuN9wLRV6r//PPw/3nmyM6pS0MCOLBCnWLHlwpzS/4epVwshvbhpZCAXI/AyEfkz3Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742950;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=v/gN9xs6HS1mzlzSAiOGI5Kzsw8L3VhdxX5O7YMoaS8=;
+	b=XSO/+e3sDbgnJ/NsrpPsfz+oXoRMziKKGxgZT5H/YlgyMOz7vVQ5ma3MmDPLEHNqR5qp
+	 hKE5eIs40lfMNHEm0WFkkFEFMa9FJv3ubQb7Wsl5R0ol4RrQpxOeumVs4Hr0CP6TIzgJP
+	 z04LaPK1j77Ov1RBBKkFYSf9hbHW54ep8jYLewX9yvvxYG3HgULhtODHnC1OnOHQybnPD
+	 Llvrng0YZua6GNzB01jB7uAzvEbm4Ex1j6NQpBMVEQQYNksfmEfu7541hKtrSuBjWKI5S
+	 YRdgezaHBnNvzzGpan5GBhwyaXMYy4LzBiUQuXktHLhPWGXJ21VrHZVjnqjNrtwcIdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwaJ0BbP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUcJ9TNv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6720C606A31D;
-	Tue,  8 Dec 2026 15:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540DF606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 15:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwaJ0BbP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A581F0092B;
-	Tue,  8 Dec 2026 15:15:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUcJ9TNv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99541F00A15;
+	Tue,  8 Dec 2026 15:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742942;
-	bh=nF9Tj0uJ8nSszreyU1u91AicH5GSxFJvkZGZvbN6i0M=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dwaJ0BbPjLRTT4O+3p5Z7zw1+qBtpApYHyCe1UF5KQwp2Y0CaL8OxgPHmzi9+ewyo
-	 BpB2nU59DPJJjEYZJVTowS8IizskiUZOx5ym91KmTGbyY3N5Z51xnB1yM0xAhgyrwk
-	 zwMga8ccsQ5NE9SNNkC7PaBNlAeobUR1L8z0N++0zvJH0VAOhGokI1b/uETDtAyJ/5
-	 oZkxHuA6lXv4YgEQipN88qqWfv6zO5drzjPwb5afO052OOoaCz0COVg2iILcssAYBs
-	 8ns3sVWX71CyFQ+mLoKiHiQORoWzQ/0jovxM1dQcCXHIFmLV/vidUG0ObqhBXoavbt
-	 quIrIoKpJUcqw==
-From: David Hildenbrand <david@kernel.org>
-To: David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Matthew Wilcox <willy@infradead.org>, Chris Mason <mason@kernel.org>, 
- Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
-In-Reply-To: <20261207230805.3005925-1-kas@kernel.org>
-References: <20261207230805.3005925-1-kas@kernel.org>
-Subject: Re: [PATCH] mm/shmem: skip fault-around during hole punch
-Message-Id: <179674293823.4179.16777093799961741150.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:15:38 +0100
+	s=k20260515; t=1796742950;
+	bh=v/gN9xs6HS1mzlzSAiOGI5Kzsw8L3VhdxX5O7YMoaS8=;
+	h=Date:From:To:Cc:Subject;
+	b=cUcJ9TNv29DkX1AJiXhfuwN1NexcYKcjl27359e/MX8wQnx5SL5/GraoTC8AlS3vP
+	 o4BJAESPcoOTesAFJPkcZCvX5xcMFuef8I99Ti5fz38rKGUt3k20kdeeVpp1oRc+gr
+	 VKB5T2IbobcxwvIXBUGSvbRzXJpGggLEMhpNNJohJsBJZ4HHvjZEFuqKtlqQzE8sYQ
+	 NSo2Qq5I96EMcjY+8hHEr3Fkqx12kVILUpl7eYyNqqOeA03jphEJmC/eo0f6El5ERG
+	 b15MhTKzEDZeGonKL5wSg8Y4bWEw3AMT6O+zKqAYvYqCjg4NBLuWRwhPibYS62fpB1
+	 xQP5V1agfC14A==
+Date: Tue, 8 Dec 2026 16:15:34 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-erofs@lists.ozlabs.org, LKML <linux-kernel@vger.kernel.org>
+Subject: [GIT PULL] erofs fixes for 7.4-rc7
+Message-ID: <axgfFkz-mg9GV8xo@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-erofs@lists.ozlabs.org, LKML <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,46 +56,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 
-On Mon, 07 Dec 2026 15:08:03 -0800, Kiryl Shutsemau (Meta) wrote:
-> While punching a shmem/tmpfs hole, page faults in the range wait in
-> shmem_fault() for the hole punch to finish. Read faults try fault-around
-> first, though: filemap_map_pages() maps the faulting page and the pages
-> around it while they are still in the page cache, and shmem_fault() is
-> never called.
-> 
-> A reader that keeps faulting ahead of the hole punch remaps the pages
-> before shmem_undo_range() gets to them. The hole punch must then walk the
-> file's VMAs to unmap each of these pages, while holding i_rwsem.
-> 
-> [...]
+Hi Linus,
 
-Applied, thanks!
+Could you consider these fixes for 7.4-rc7?
 
-tree: mm/core.git
-branch: shmem-7.5.misc
+All of them are small random fixes. Details are shown below..
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+Thanks,
+Gao Xiang
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+The following changes since commit aebb7274476403040d582c61478df8f4a7bf9cd3:
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
+  Linux 7.4-rc3 (2026-11-15 14:30:11 -0800)
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
+are available in the Git repository at:
 
-[1/1] mm/shmem: skip fault-around during hole punch
-      https://git.kernel.org/mm/core/c/f44c0023
+  git://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs.git tags/erofs-for-7.4-rc7-fixes
 
--- 
-Cheers,
+for you to fetch changes up to c9f1f6a547f699016bbe3425ea34828b042139c7:
 
-David
+  erofs: validate fsoffset alignment and fix metadata reads (2026-12-07 11:04:23 +0100)
 
+----------------------------------------------------------------
+Changes since last update:
+
+ - Fix out-of-bounds metadata accesses with certain fsoffset=
+   values on block-backed mounts
+
+ - Preserve unspecified mount options on remount
+
+ - Disallow enabling inode_share on remount to avoid a NULL pointer
+   dereference
+
+ - Minor cleanup
+
+----------------------------------------------------------------
+Gou Hao (1):
+      erofs: reject turning inode_share on during remount
+
+Nilay Vaish (1):
+      erofs: use page_private() in z_erofs_is_shortlived_page()
+
+YanXin Li (1):
+      erofs: validate fsoffset alignment and fix metadata reads
+
+Yifan Feng (1):
+      erofs: keep the current mount options on remount
+
+Zhiguo Niu (1):
+      erofs: print error code in erofs_err() of erofs_readdir
+
+ fs/erofs/compress.h |  2 +-
+ fs/erofs/dir.c      |  5 +++--
+ fs/erofs/super.c    | 41 ++++++++++++++++++++++++++---------------
+ fs/erofs/zdata.c    |  8 ++++----
+ 4 files changed, 34 insertions(+), 22 deletions(-)
