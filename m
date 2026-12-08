@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710482;
-	b=kbLxYnLT0hHdigzFYH9i2SyVTV/naunIT9ryvP0gznJM7KpM4x/KT0yXYry/UH7ZghhZ
-	 W8Vij8RMIvvUpzg52aC+jlhDM9q7j00Xz1VlGmKuGNj8JlLewvo80mIrW0d65nxEeucOE
-	 OTi1qYKzksM40DjDy3EKR1a/3H6mORceAqpdQuYMualSmHUwLbljtX75IhKDVfWoc1YIg
-	 ZuYDZ//ZhzkIkGnsLYULWcPIB08rNDZKiw1o5s5VXTK97b4/Ngqe3L5qNGNTMp9qwvi7Q
-	 shg44//cD19ZFauB8JpHLCzA2HCe3UuGGkxOFJ/v4LR7KC1oXZc8Towz9xaRZjHt+Cg==
+	t=1796710530;
+	b=RoiHq6gjYL/hxWUstPTJaOuO1mMKg7vx0qubcYAF7zvQJPzH3tOjmQMFZvUctxKc9kbV
+	 GI6QrBZRMax5FmGct54JoFAWWNecwMZ2wEtfhT+NcMBnvwStIwASKEtgSGOCHwaqTaEa0
+	 /Hbtdcnhm6mlx5v/XewH6GEDiQDMM3H3tU+oLM4GVCYQOtRCXsq/RfQ6zBdZdFJc21WTG
+	 kOCmhb48EJordEiRycj/V2HhypoeyhFxmAvQ4MdqCJ3uaZJxpizdKDwN/DqjvV84cUv1G
+	 jZmUdxF0R0NkH/mptoe5DqH2fMNROVPQddD52SESN1NjUrmYknLyMt503ky8CouS3Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710530;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=73oy/sAQtBtIEOQq2ZM3BDmEUxI3UVX4xdJjOKPdn4s=;
-	b=RLfAJlpD6nfUkNe3yAuyhb5hitjlYfLuSSjIKau/57GnfruhcO8ZhNasoGDYVRVFmE00
-	 sA6CPMNr2hH3k7GrtLa1tBJlKF2wcKdrdoXzJ/VvFPGfNHGBNEPxzFrvlQczHN2rG+2JE
-	 PCLhkTOX3FEEOqphQb2dFBLFQ1RyBZkZlogheCLJcq7yTMciz0yx0I3UbY11EOIOyGWNC
-	 Gms8Rxr4re63+S4Uw6leNWOBjc/0ELjyVGHTQNzDb9Q7Qjoj8FD7Bmdr5UcFX/T05hnuh
-	 LYCaw8a1t6uSYp5Bm1eekjzk7K7zx1LNolW8SttFgCyiUKw5ZKI5tgbSSRgyZU716Qg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=39gs1NEUNPANVRcw6hFks2rbN+ZThR3sKpp77LmxHdo=;
+	b=IJMN/w2XZAfDMn1P2pz9P5/sqB61nTmfljl7cK4Sc9eXfqnBpwiWfjcVL4MGE48jIK7G
+	 0kL17KVcBtPrU3QTSN0bomC1toBIaOwLIxOzX/2FYALYapRTAjIKH/OZTsjIFygKrp/Jo
+	 kfgK5+T62p8ueswMYEefcmpQZVODdXh+Nqlm6t4sBW1hA7og4jlaPKDLHTsDBBIsR5U2W
+	 lNg24kZxzxw4cQSj/mDJVskN8BWPEvSUg7WvEctJuk1eiM9Gc3qDqkl6HA2nNSxcX1byP
+	 7h9NIQuTUej9JhGzU0LfjppD5u1p9g0P967e/s6wOdyBDFSuBuXT74fKj7+BgAP1LDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1C3606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B1C3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so1347654eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:14:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495CC606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 06:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495CC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-862ac6a951dso1575950a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 22:15:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796710481; x=1797315281;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1796710529; x=1797315329;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=73oy/sAQtBtIEOQq2ZM3BDmEUxI3UVX4xdJjOKPdn4s=;
-        b=hcId0cBCWJER1DVw1dix44PzuFo5nD3WEpmn6ad96RZcpjxSF2nnipHvV+AkhZZJKy
-         mBlMAvXkfXEaw9/iLfQQ+oYUIjShHuM0lj70LBKCM2XvpHAZFJzjJyMljFjzsX9Bnedn
-         2rYdn1y3n/PP9CbZXpBUApdyKOd9s8pfIcyEcPSha4TlmP7bXYHsmyXmffMfRA33D2sh
-         TcJfwcHerqtlb+IGmUVgXNN5JS34bRKl/OgylViB+3ubYCLzLhUZF95bIW0XYyQw65ws
-         qJhtaHg26vHivhpAkUfUHsxlbsRaQX13TCR28ElYZs5odXmlGo0YFbAPWvvRMNPiYXBm
-         t/Ew==
-X-Forwarded-Encrypted: i=1; AL+hErGgiEybyPN6ihJhYtBySaFqCIfvFx2PJnskG9mJOHaps9uya82gAjuyhiv2oKL9e4SOvXmFl9Y6wzq6zRE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9euJvNlZSa60vMauAHkV0oYE8KPJhNuOFqgkOL8a5sTi0nCyFV
-	WKQcOtjiWakYoxCf3gYdkTQRyeQM0jT1cd+8Ywbadml4UUJjujpx0nWaleB5H9s9du6AAsmc83O
-	AlSFLVZCuz0cQuTPch/vuldOgBsjJrlaCHx8ofbn+c4ikMCKa1tigztBC7GA=
+        bh=39gs1NEUNPANVRcw6hFks2rbN+ZThR3sKpp77LmxHdo=;
+        b=2dqaRU8a8vdClUgqCpgLFNUZvmxD+F9g2uEMITOhHJKBUup4JBfO8Y/CYysXW56gD6
+         esxNQp9x5DDPfS1UgSCuSyUYx2rlWeJG957mtWeQf/H0rOVtj1fXKdgSbOcbU+gQUz4O
+         LzO8UuZO155nbBqM29ouYeZPRuvPjWNksuuqV+r+3+B+YaagT0qOsIXOD2aT23/MQkcI
+         KhRT5wAY3LvWdy0YGE3CMHQZS3VaAsxHjrMccEaQ8NtEr89WEWr4xi2Au60mxHCt8WIb
+         iiWdU26mT1NzaEBpIoWO6f60+Qpkms3QYSN1LBA/hUz8cFJXb4rs/MLb1UcKWQVWNZh+
+         wwbA==
+X-Forwarded-Encrypted: i=1; AL+hErHU9H3eo0AZTLtyv00HZFTu4eJwBwDw4qdQva2dnsQE4Wc0EMZz+q6nDDfDu+mHQvVNUnqByMUrKvq+hTQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9b8OzSz2358dXW0ZpopQRG4LHFiBD+u5c81OCiPvcXfRqK4mA4
+	S4DP6qjXwaFwaA4rP/Bwi7mFCwz5fadYxXq5DBpWVAmMw0xdBTqlrZRP
+X-Gm-Gg: AZFdTZe91i/Yd5sUPk9GBj8GvRoRpSBs1vxoD4f0TlnkBmUVqsJ7TGKC3aUqKvGLKgJ
+	aLjgVY5uyJB+yY5o+i/df7QVMZOyV87dhZsWSK7JIb1egIzJeiXieQ2L5ur4QotLP++luCsNvQk
+	v5bT2TD47R7tITM89iZDeC45/zXHQD4UZpTwdVi3fcoWPtW+AzYlJQlJ87CSoQDjD5rVs5IW9Cl
+	5HRqX7/7NcMe5YL60r6lW5EKg83gX3AIt5xj46NWJvpH+gPDVRLXshGpDthhT1Ryb9LqNfytiMk
+	SqkUVjFrcFfHBztUFzI0tWjAEswn+7RylLUzzPia1Gkc88b1E7itj9uUYVaTDLfUMvnA2BaFbS5
+	nPGsPHbfUOGk7Ae3N2/iK68UvQi3w1/Qki4tj6otJcU7I/YDggQ+r8CR0MiwOukhzll7EkuJF48
+	tYDghrFwnGSfldhoDDwRR5C1z6ShuffbFlhqnQysNcrwVswMyUCyxUhlTYfiOeOui+u/KrX1bdE
+	Yg8vGo5Fv5gu4fhVV0JisRDzBDOGJtBBd07Z1jP3zIghCc3nVV5yrGB0NsymWQM64PRFvLF00Ax
+	sXzs39dw09LAHp4CbKgBXm8aFg==
+X-Received: by 2002:a05:6830:438b:b0:863:5d50:714a with SMTP id 46e09a7af769-863f89fb8d2mr12151871a34.13.1796710529124;
+        Mon, 07 Dec 2026 22:15:29 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:eb33:cf13:bb60:3a33])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81e67dbsm13037314a34.7.2026.12.07.22.15.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:15:28 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zijie Zhao <zijie4@illinois.edu>
+Subject: Re: [PATCH] remoteproc: elf_loader: Bound the program header table
+Date: Tue,  8 Dec 2026 00:15:27 -0600
+Message-ID: <20261208061527.1263920-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
+References: <20261111-c3-n021-v1-1-17c9151d0245@illinois.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,147 +85,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:1391:b0:71b:8958:1373 with SMTP id
- 006d021491bc7-71bf18d2a8fmr11070078eaf.0.1796710481145; Mon, 07 Dec 2026
- 22:14:41 -0800 (PST)
-Date: Mon, 07 Dec 2026 22:14:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b17a051.8e7d6985.3a952.01b4.GAE@google.com>
-Subject: [syzbot] [cifs?] WARNING in smbdirect_connect_resolve_route
-From: syzbot <syzbot+a4f08c77efbfa0013690@syzkaller.appspotmail.com>
-To: linkinjeon@kernel.org, linux-cifs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, metze@samba.org, pc@manguebit.org, 
-	samba-technical@lists.samba.org, stfrench@microsoft.com, 
-	syzkaller-bugs@googlegroups.com, tom@talpey.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Hi Bjorn, Mathieu,
 
-syzbot found the following issue on:
+Gentle ping on this patch. It still applies to rproc-next.
 
-HEAD commit:    530b1298053f Merge tag 'trace-v7.4-rc5' of git://git.kerne..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=12d2eeb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8979a1c07b42ca5b
-dashboard link: https://syzkaller.appspot.com/bug?extid=a4f08c77efbfa0013690
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+The recent fix 05966e0227b4 ("remoteproc: elf_loader: Fix overflow in
+rproc_elf_load_segments()") checks each segment's data, but not the
+program header table itself, so the e_phnum headers can still be read
+past the end of the image.
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-530b1298.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/c871d970ee4d/vmlinux-530b1298.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/c5fc67776b2a/bzImage-530b1298.xz
-
-The issue was bisected by AI to:
-
-commit 1adb2dab9727c5beaaf253f67bf4fc2c54ae70e7
-Author: Stefan Metzmacher <metze@samba.org>
-Date:   Tue Nov 25 08:55:55 2025 +0000
-
-    smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=ec44776d-6ec7-44c8-af3e-9757261c05b6
-
-AI-generated root cause summary:
-An unsynchronized race between RDMA CM event handling in
-smbdirect_connect_rdma_event_handler() and concurrent socket cleanup/teardown in
-__smbdirect_socket_schedule_cleanup() and smbdirect_socket_cleanup_work()
-corrupts status checks on struct smbdirect_socket. When a waiting thread is
-interrupted by a signal (-ERESTARTSYS) in
-smbdirect_connection_wait_for_connected(), cleanup sets sc->first_error and
-transitions sc->status to SMBDIRECT_SOCKET_DISCONNECTED without holding
-rdma_lock_handler(sc->rdma.cm_id). Concurrently,
-__SMBDIRECT_CHECK_STATUS_FAILED() in smbdirect_connect_resolve_route() reads
-sc->first_error as 0 and then observes sc->status ==
-SMBDIRECT_SOCKET_DISCONNECTED, triggering the unexpected-status WARN_ONCE.
-Moreover, smbdirect_socket_destroy() disables sc->idle.timer_work before taking
-rdma_lock_handler(), allowing concurrent smbdirect_connect_rdma_connect() to
-re-arm idle.timer_work via INIT_DELAYED_WORK() before sc is freed.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a4f08c77efbfa0013690
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a4f08c77efbfa0013690@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
-
-------------[ cut here ]------------
-expected[RESOLVE_ROUTE_NEEDED] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:41035 remote=127.0.0.1:5445
-WARNING: fs/smb/smbdirect/connect.c:113 at smbdirect_connect_resolve_route+0x842/0xc60 fs/smb/smbdirect/connect.c:113, CPU#0: kworker/u4:4/60
-Modules linked in:
-CPU: 0 UID: 0 PID: 60 Comm: kworker/u4:4 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: rdma_cm cma_work_handler
-RIP: 0010:smbdirect_connect_resolve_route+0xa9b/0xc60 fs/smb/smbdirect/connect.c:113
-Code: 6c 5f 8c 48 8b 7c 24 08 43 0f b6 04 2e 84 c0 0f 85 37 01 00 00 49 63 4c 24 58 48 c7 c6 40 69 5f 8c 4c 8b 44 24 10 4c 8b 0c 24 <67> 48 0f b9 3a 4c 89 e7 48 c7 c6 00 58 5f 8c 31 d2 48 c7 c1 8e 8b
-RSP: 0018:ffffc90000b579b0 EFLAGS: 00010246
-RAX: 0000000000000000 RBX: 1ffff11008738000 RCX: fffffffffffffe00
-RDX: ffffffff8c5f6be0 RSI: ffffffff8c5f6940 RDI: ffffffff91c60880
-RBP: 0000000000000011 R08: ffff888041f4f020 R09: ffff888041f4f0a0
-R10: 0000000000000012 R11: 0000000000000000 R12: ffff8880439c0000
-R13: dffffc0000000000 R14: 1ffff1100873800b R15: ffff8880439c0058
-FS:  0000000000000000(0000) GS:ffff88808a9e0000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000200000008000 CR3: 00000000141f1000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- smbdirect_connect_rdma_event_handler+0xa0d/0x27a0 fs/smb/smbdirect/connect.c:311
- cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
- cma_work_handler+0x274/0x520 drivers/infiniband/core/cma.c:3040
- process_one_work kernel/workqueue.c:3507 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3590
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3671
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	6c                   	insb   (%dx),%es:(%rdi)
-   1:	5f                   	pop    %rdi
-   2:	8c 48 8b             	mov    %cs,-0x75(%rax)
-   5:	7c 24                	jl     0x2b
-   7:	08 43 0f             	or     %al,0xf(%rbx)
-   a:	b6 04                	mov    $0x4,%dh
-   c:	2e 84 c0             	cs test %al,%al
-   f:	0f 85 37 01 00 00    	jne    0x14c
-  15:	49 63 4c 24 58       	movslq 0x58(%r12),%rcx
-  1a:	48 c7 c6 40 69 5f 8c 	mov    $0xffffffff8c5f6940,%rsi
-  21:	4c 8b 44 24 10       	mov    0x10(%rsp),%r8
-  26:	4c 8b 0c 24          	mov    (%rsp),%r9
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	4c 89 e7             	mov    %r12,%rdi
-  32:	48 c7 c6 00 58 5f 8c 	mov    $0xffffffff8c5f5800,%rsi
-  39:	31 d2                	xor    %edx,%edx
-  3b:	48                   	rex.W
-  3c:	c7                   	.byte 0xc7
-  3d:	c1                   	.byte 0xc1
-  3e:	8e                   	.byte 0x8e
-  3f:	8b                   	.byte 0x8b
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+Weidong
