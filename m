@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739899;
-	b=CoHeYFZ8zgY4PY0l9TFeJ6+IRINUD7eALoK1rpoUqeBxGDGiqR/ekBYRvzkbMR9V/LXV
-	 loV3qRW1NvB39s29DOkNuGkuPKc90US8ApkLHXtc9bG+KsI3Dn0ap68iUhsSXxDuxJtQ6
-	 +khsK92xsmsODzTXZG6sgLr4jmDROU95nkOyUVJztgVoNcEL1TRh8t/Pu4PL4r4myxvp3
-	 WR/NX5fwQr4UOs4MIvhHMARs6cICTf8/tAXWLB43mNxYEcRJ/dTUyo/W9G8tYmwvPYqUT
-	 ovKPcdjdu9+YuxZKQBKWB9wki8fjZfPLtFSVzVDAuSRCQxflsRwjneX3mvoboOFx+GQ==
+	t=1796739931;
+	b=OqwqjxaoXxniBeqZfERFJwhGrltKdkIFgEmGqG4AMreWYb2PLGP3VcniIcaRft5TiBIn
+	 D6sfbEn6JOAtPMMDGb5zzhd0Q91Y+ujFXLm5wX8uzFaCd/DrlgAL64Q/YUt8/hYbxFl4n
+	 05MfcvE1nhWnhuKZAuvNtUh69NjH3b/SSKR0ZBW5mQDmpaI40u1wR0yPnBRbaZkFtJMuN
+	 hUs/Zjvb5fcNTDVws/MPkMGzQofdvMVwZGSmtE5mbOi2cqJlzpUJekMFYKo+tHBI5S3gG
+	 S2nKfLv85oyAf2gh6B3cUtdlHzA17El422B4N5tvWnL1JNTSV7F6TEm3DYn2Fu8cIqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739899;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=desuDnxWfrR1f19XcLfdBfkvV5iUULb+rASJSpXhXtM=;
-	b=L4MZVwmmr+jmkBq5ogQjHfebXD4VLy/p8EeFCio8elqJouMGQnd6J3ve4TfZcbN+v/mh
-	 gHbbNaqUL/5cRbT3gP52s4jYpCmVpXqKWdZckKqHXKP2ylu3N3c4bnFhJ/DPod4lbhsSs
-	 K6T6Fh29GQXobA6dGkHCCpaFeecv3PcqGL+WER7IYwA5yjp7Ixtbsum4bBJQDfp/M/dSl
-	 iXgaikCesCT7YALz05NSy9a9JEmtofq3Q+VhgNEe6YzRV1zUY2gjBtnHLY51yPOG9X5sP
-	 BDIlcem7QId0AXWVm9WKUU13Xcq1axQUeeVbkMC1ZJSEp85ik1QJ1qFnM+6ZK3Bk0jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739931;
+	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=a9PySzoy537laGqKUv6UQiexF4+8bT65+Vlh30WOGOo=;
+	b=Bic+b7u6aZcqYNcLeLrm0olV0nBzDPR1LSFgep2gOgqpSHE1tmR8xKnEzRZembNR9vB8
+	 ApfvpdmJ4tdyfwrm1bYVCOUzu6s6eVsmXw7UlxuXo9XelkPHJrmEa0QwE9jXER8BLO0/t
+	 7XcH962oOPsvc9pEdm7r685w3p09bK5lBqGLIqEF70mnDG09k1Az5XILi5LlocyBQbRNm
+	 s+oJB5LjCh3Pat13wnUfGReKaNnSgRC7WnLSVCkuMIoBHLmMnQ8YA7RRho+On2NR9BxZp
+	 gv+m2AsNAnsNTDTKAxPEih55nrCsWWvxXKlJreewb530KHOAW2lIWE6uHWWIaKW1mQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eBQbu2ue;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD603606A31D;
-	Tue,  8 Dec 2026 14:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD603606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eBQbu2ue
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=de
-	suDnxWfrR1f19XcLfdBfkvV5iUULb+rASJSpXhXtM=; b=eBQbu2uen3W9DWQvsr
-	klkfs3hmc3qGUQQBSzsBa5bse1gzGjYhlSA4M9vZeTwKNbbOlfVY0h2yw7OrEpaQ
-	KQJB7PhzivCXXZVCi2rOVA5pcdcwZLw2pbKXDg1Cm5m/wYcwBjf8BOKOORIBncyV
-	1s7yc+QwyujTKwCHrgOR0U0FM=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnz4InExhrI8InJg--.60826S2;
-	Tue, 08 Dec 2026 22:24:40 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E91606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 14:25:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E91606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.103.171])
+	by APP-01 (Coremail) with SMTP id qwCowADXAPtEExhrhQSJAg--.2468S2;
+	Tue, 08 Dec 2026 22:25:09 +0800 (CST)
+Message-ID: <ef04852ad598d33cd77f77d01a6fd9f4487fe95c.camel@iscas.ac.cn>
+Subject: Re: [PATCH v3 0/5] drm/verisilicon: misc fixes
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Simona
+ Vetter	 <simona@ffwll.ch>, Dmitry Baryshkov
+ <dmitry.baryshkov@oss.qualcomm.com>,  Joey Lu <a0987203069@gmail.com>, Han
+ Gao <gaohan@iscas.ac.cn>, dri-devel@lists.freedesktop.org, 
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: cx23885: fix dangling port_priv on netup_ci_init() failure
-Date: Tue,  8 Dec 2026 22:24:38 +0800
-Message-ID: <20261208142438.2156424-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+Cc: David Airlie <airlied@gmail.com>
+Date: Tue, 08 Dec 2026 22:25:08 +0800
+In-Reply-To: <20261118153448.375639-1-zhengxingda@iscas.ac.cn>
+References: <20261118153448.375639-1-zhengxingda@iscas.ac.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,92 +59,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDnz4InExhrI8InJg--.60826S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4UWrW3trWfXw1fAFy7KFg_yoW5Gw4kpF
-	ZxJ398uFW0g3yIywnrXr4Utas5Grn7XryxWry7Aayjy3ZIk3Wqkw129rWjvF48CrW8A3y3
-	Ar4FvFZxGw4qyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3xhLUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+AivQ2sYEyiRIAAA3l
+X-CM-TRANSID:qwCowADXAPtEExhrhQSJAg--.2468S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Cr43Zw48Ar4rJFW3Xw1DJrb_yoW8Gw17pF
+	43tFs0yFWDXF4SgasrJr48t3yfAF4xtayxWr1rKr40vwn0yw4UXa48KryxWFWDXrZ3Gw1f
+	tr4IkrZ7ury0yFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l
+	c7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
+	1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
+	14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
+	IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
+	87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0x
+	ZFpf9x07j0fOwUUUUU=
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-netup_ci_init() publishes state in port->port_priv before I2C and CA
-initialization completes. Its error path frees state without clearing the
-pointer, and the caller ignores the failure. Later GPIO interrupts or
-netup_ci_exit() can access freed or uninitialized state and free it again.
+=E5=9C=A8 2026-11-18=E4=B8=89=E7=9A=84 23:34 +0800=EF=BC=8CIcenowy Zheng=E5=
+=86=99=E9=81=93=EF=BC=9A
+> This patchset fixes several problems. The first one fixes a bug when the
+> firmware did a modeset with different mode than the one picked by Linux,
+> and others are fixing problems pointed by Sashiko.
+>=20
+> During the reviewing process of previous revisions of this patchset, I
+> found that the atomic_enable/atomic_disable hooks are not suitable
+> because of poor off-screen plane process, so I dropped both hooks and
+> let atomic_update handle everything now.
 
-Publish port_priv only after initialization succeeds, clear it during
-teardown, and skip work scheduling when no state is installed.
+Applied to drm-misc-fixes.
 
-cx23885_finidev() disables device interrupts and frees the IRQ before
-cx23885_dvb_unregister() calls netup_ci_exit(), so teardown cannot race
-an active GPIO handler.
+Thanks,
+Icenowy
 
-LLM assistance was used for code review.
-Compile-tested on x86_64; runtime testing was not performed due to lack
-of the required hardware.
-
-Fixes: c184dcd28233 ("V4L/DVB (10798): Add CIMax(R) SP2 Common Interface code for NetUP Dual DVB-S2 CI card")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- drivers/media/pci/cx23885/cimax2.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/media/pci/cx23885/cimax2.c b/drivers/media/pci/cx23885/cimax2.c
-index 723509fa1..93d57f159 100644
---- a/drivers/media/pci/cx23885/cimax2.c
-+++ b/drivers/media/pci/cx23885/cimax2.c
-@@ -381,15 +381,19 @@ int netup_ci_slot_status(struct cx23885_dev *dev, u32 pci_status)
- 	if (pci_status & PCI_MSK_GPIO0) {
- 		port = &dev->ts1;
- 		state = port->port_priv;
--		schedule_work(&state->work);
--		ci_dbg_print("%s: Wakeup CI0\n", __func__);
-+		if (state) {
-+			schedule_work(&state->work);
-+			ci_dbg_print("%s: Wakeup CI0\n", __func__);
-+		}
- 	}
- 
- 	if (pci_status & PCI_MSK_GPIO1) {
- 		port = &dev->ts2;
- 		state = port->port_priv;
--		schedule_work(&state->work);
--		ci_dbg_print("%s: Wakeup CI1\n", __func__);
-+		if (state) {
-+			schedule_work(&state->work);
-+			ci_dbg_print("%s: Wakeup CI1\n", __func__);
-+		}
- 	}
- 
- 	return 1;
-@@ -458,8 +462,6 @@ int netup_ci_init(struct cx23885_tsport *port)
- 		goto err;
- 	}
- 
--	port->port_priv = state;
--
- 	switch (port->nr) {
- 	case 1:
- 		state->ci_i2c_addr = 0x40;
-@@ -503,6 +505,7 @@ int netup_ci_init(struct cx23885_tsport *port)
- 		goto err;
- 
- 	INIT_WORK(&state->work, netup_read_ci_status);
-+	port->port_priv = state;
- 	schedule_work(&state->work);
- 
- 	ci_dbg_print("%s: CI initialized!\n", __func__);
-@@ -528,6 +531,7 @@ void netup_ci_exit(struct cx23885_tsport *port)
- 	if (NULL == state->ca.data)
- 		return;
- 
-+	port->port_priv = NULL;
- 	cancel_work_sync(&state->work);
- 	dvb_ca_en50221_release(&state->ca);
- 	kfree(state);
-
-base-commit: 601effc89f04e2fda7b5713f0d0b598a1f6abd03
--- 
-2.43.0
+>=20
+> Changes in v3:
+> - Remove atomic_disable along with atomic_enable.
+>=20
+> Changes in v2:
+> - Reworked the fix for atomic_disable NULL dereference.
+> - Fixed the problem that clearing FB_EN would prevent showing
+>   bound-but-invisible planes.
+>=20
+> Icenowy Zheng (4):
+>   drm/verisilicon: disable the output before enabling it
+>   drm/verisilicon: nuke planes' atomic_enable hooks
+>   drm/verisilicon: check old state CRTC in plane atomic_disable
+>   drm/verisilicon: nuke planes' atomic_disable hooks
+>=20
+> Joey Lu (1):
+>   drm/verisilicon: fix DC8200 primary plane disable clearing FB_EN
+>=20
+>  drivers/gpu/drm/verisilicon/vs_bridge.c       |  8 ++++
+>  drivers/gpu/drm/verisilicon/vs_cursor_plane.c | 40 +++++++---------
+>  .../gpu/drm/verisilicon/vs_primary_plane.c    | 48 ++++++++-----------
+>  3 files changed, 44 insertions(+), 52 deletions(-)
 
