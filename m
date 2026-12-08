@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713272;
-	b=mWyNuuhDdir2haVZyrwCjRo5b7fSWrVsbymvaHaxTLsMUykKd1L1ejYwXJ2qrBo0Uqrb
-	 OmZkB7pQzjYUReiTxJX9CR94RxxkS0YCMVW4P+d5zS9kB70wVfv0xwRI5qvVprHcomIHA
-	 cFZeeno9igW+BcOk41sFyQRG7Tz+ZCeb2gKP8ZpssJk0iXhIWL21uW3Dt4s5pWjVCVb6U
-	 HVV7Ja4Rxig+lISBQiB0ZLVpNUKb2C8puW5c1ToMXv+BaWs66gn9PSx52v5Ts4HzCiXM6
-	 woXQsNIW4SB2bOGrGz5OKNUrrxwY9eKwTgyPsN0u77v6Z0hJXAuzsa878yOCcfY3oEA==
+	t=1796713330;
+	b=P/lzjsZysCCV4P2cEmbddycXjiiCsQpDgA1AzrqT3uFZ6kSfMk5+UTJYtG3mSNTa+81W
+	 zA7c1KYiBgpusb4kstmynKQhVO3DlPhuLJNdWS+ai7zNXQCwjke8sVT8/h27PHzb/T1wY
+	 qc4biRLqmnBqxzOOilzbDh3MAY/pwE2a1l+mORg+5xGFD6l3KA1QExp2JCt00ljti/WFL
+	 zTgmEE/bLhH2R2SdbJWiTLSjLhYkXeL46olzBK/YyJlzo1sVI4xYKhapER7cUdoJC2S56
+	 1csG8oQ0FPfMqIPL5cyJkar4v6qjVV2CYWYTrnFHRxIs/nGt82zWKYZZq5s0X/I1GTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713272;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=s5BUnKsOeR4nOtR7guHRmdS9mRFUWWrGZ/SGFBjuWjU=;
-	b=pTDbTYefrff9Z0EJD5bWsYjmk0mNfacasFq1q6SDD1bZ9UOrA+CxTlCJBqdzkFlS/zDy
-	 bKl5zD2CQUAoG9oVKvpnQBx3nWjGAYDhQDbYJSTPFmsZG4NIJuqpsCtycQHlN2s4Y//AV
-	 QCCqgsLTMB0pdBIWt40P0shiH+9ab56oXvzTXm2101cxqhkMOp0H5TEbv+KG/IHozaKSU
-	 4+37ATnb49QEXyU7cecYhBqOayp8Vv0gsl/FA2rUiFVW0M8hGFDcwmlI4AYyDA1Yo+ZAr
-	 TkjOEBQsEzYIFeopFaykiPBTE2DsBNM60k9hPJHGu6liDFw7Mg4A32Ds6Z60pktbb4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713330;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=R6Q7bIVKbzBGU3tQIAlroxzFIZ58kHPpjAejZTj/Ruc=;
+	b=rVKY4BhyMdBDnAqfGz/GlRGbpSt0P3PjngdA1bJGVjoKshJox0yR1REwnce6EO6/rR5B
+	 OLsnS1Qlju/SlYzxui7/rLDXPpYLIyXnikRmvH72n72Cj7SyZ9xDKwc+PbTlqVhHLY3mB
+	 86wOlzuRRND8+bTVH6ShBy2MDOAksSxgZbKnEJXgjIJjC18w9V8wwtFgNYMQ/CftL3jBZ
+	 /1jHjaAjA2HD/r8zAcmQXd21WrM+IG+R/aAmt/huqmUg2srKwbcwJzCJU1CoFg4L+dtdC
+	 sM9JGAE++5wP72y+KXNKgOZWB6H69nlt3H31oE+Wg7oWdsb+2pZO3TMnPT2nonInNew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gbUmV9HH;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cpMRNOg/";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA917606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA917606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB70606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 07:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB70606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gbUmV9HH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=s5BUnKsOeR4nOtR7guHRmdS9mRFUWWrGZ/SGFBjuWjU=;
-	b=gbUmV9HHQ0f7rB79BaAzTbgha7DoEGsd1nAqUUfQL6uEPzCDkVrL6KAe6EJM+a
-	oeFe5bWkRFEgSdkNtQFF/Kkqgv2TlttbJBodUs0MOcONUURZtv+mClwLzELptLHL
-	v9G1CVgQ2qGv27cSa9ceOyALRkHlBrARCxtr7sEGZ+BHo=
-Message-ID: <5dbffefa-b08b-429e-b3a3-746146dcf72f@163.com>
-Date: Tue, 8 Dec 2026 15:00:36 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpMRNOg/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796713330; x=1828249330;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=R6Q7bIVKbzBGU3tQIAlroxzFIZ58kHPpjAejZTj/Ruc=;
+  b=cpMRNOg/pITqW+m8NwCF0Af75Bsd3Z+md28YqIZv72ZspcMyg4XdpTUr
+   EUDLVVN8Q5oHLA/f/eKWfOcK1SlxcVo9OCpisPINmyV9S3d/JjmZdsiK2
+   cNb7EgoScmbufXpXu8ck5uoyKCkYGzI1xNgSez3B0V6vTd5R+okJO/A9E
+   5cGvolsMtdmf+bC2WqaS5Mr+zFovEaOpfNDzS7LEbtG6cEblDPnEY14+u
+   SPnk7GfvPMUCwOxG/aX/1TBlzSkH6IVODsQGJ4eJwHiwFgEkrZlidPGNJ
+   stpRIG2UHme6n6U+SDo8qSN+rbENgR5FafoRy04PIw6cf6Z8QGqqfEsI8
+   A==;
+X-CSE-ConnectionGUID: w+hM/TwpQx+flZcNHgt9GA==
+X-CSE-MsgGUID: EqRjnWpVR4yQ+9qZ/xB6XQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5666186"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5666186"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:02:09 -0800
+X-CSE-ConnectionGUID: 38+AwZMfT+WSB7QUD9W1Vw==
+X-CSE-MsgGUID: oix1H2ScSXK5Nzr+nRoU8A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14918769"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:02:04 -0800
+Message-ID: <ab006501-2991-4eef-b7ca-6c7ca30ff1e2@intel.com>
+Date: Tue, 8 Dec 2026 15:02:02 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,242 +73,91 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 00/31] Report NTFS metadata errors and shutdown through
- FAN_FS_ERROR
-To: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, Xuewen Wang <wangxuewen@kylinos.cn>
-References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
- <axeT7QtrmO6RnY5D@hyunchul-PC02>
-From: Xuewen Wang <wangxuewen_ky@163.com>
-In-Reply-To: <axeT7QtrmO6RnY5D@hyunchul-PC02>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
+ PCIe TDISP (phase2)
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "x86@kernel.org"
+ <x86@kernel.org>
+Cc: "Hansen, Dave" <dave.hansen@intel.com>,
+ "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+ "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
+ "mingo@redhat.com" <mingo@redhat.com>, "Peng, Chao P"
+ <chao.p.peng@intel.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>,
+ "Tian, Kevin" <kevin.tian@intel.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
+ "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+ "Verma, Vishal L" <vishal.l.verma@intel.com>, "hpa@zytor.com"
+ <hpa@zytor.com>, "tglx@kernel.org" <tglx@kernel.org>,
+ "nicolinc@nvidia.com" <nicolinc@nvidia.com>, "bp@alien8.de" <bp@alien8.de>,
+ "Gao, Chao" <chao.gao@intel.com>, "aik@amd.com" <aik@amd.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>
+References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
+ <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
+ <8acf514600526e3a2b0af151b0fa8a7b7a779c81.camel@intel.com>
+ <5b6837a8-f8bc-4e7f-8419-01853eecd531@intel.com>
+ <244d504ddfefd2c2bfc17da62f71685dc8b4205c.camel@intel.com>
+ <b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com>
+ <60b6b60059c2027752d416243eeafad6955215dc.camel@intel.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <60b6b60059c2027752d416243eeafad6955215dc.camel@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X7sUqxdr1RC6Mw--.35424S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Cw13uF1rAryxZr48AF4Utwb_yoWkCry8pF
-	93G395t397tryIvrsrt3y2ya4F93Z3Ga1Utw15Gw17urn8KF1FqFWFg3Wv9FZ5uryFq3yq
-	qw4jq39rCryUAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUructUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRaQeWsXqxb0vwAA34
 
-
-
-在 2026/12/8 13:21, Hyunchul Lee 写道:
-> Hi Xuenwen,
+On 12/1/2026 6:00 AM, Edgecombe, Rick P wrote:
+>>> In the past discussion on private memory accept, someone made the point that
+>>> re- accepting memory should be fixed in the caller because it could be a
+>>> weakness used to attack the guest. If the kernel is confused, the host could
+>>> zero memory for the guest as part of some attack, or the new caller of
+>>> accept could be surprised by un-zeroed memory. This came up when the memory
+>>> hot replug bug that was eventually fixed in qemu partly to avoid allowing
+>>> survival of re-accepting memory in the guest. (and caught by the already
+>>> accepted error code). We discussed if the guest could handle the error by
+>>> simply re-zeroing the memory after a double accept. But then the debate was
+>>> whether this would cover up bugs.
+>>>
+>>> I think a similar case could be made for MMIO, which is probably the purpose
+>>> of this error? 
+>> Re-accept of memory has the effect to reset the memory content 0. But re-
+>> accept of MMIO doesn't do any harm, as I see it.
+> Re-accept normal memory error could then just zero the memory on re-accept. I
+> raised this as a possibility, but there were security concerns IIRC. Either the
+> first user or second gets surprised with the host in control.
 > 
-> On Fri, Dec 04, 2026 at 03:48:53PM +0800, Xuewen Wang wrote:
->> From: Xuewen Wang <wangxuewen@kylinos.cn>
->>
->> Report NTFS metadata corruption, failed recovery and shutdown through
->> FAN_FS_ERROR. File events identify the affected base file; volume events
->> cover errors without a safe file reference. Preserve the volume error bit
->> and errors= policy. Before SB_ACTIVE, metadata reporting helpers record
->> the volume error state without queuing an event.
->>
->> Use -EFSCORRUPTED (-EUCLEAN) for confirmed corruption in the updated error
->> paths, both in reports and in failing NTFS operations. Preserve genuine
->> I/O, allocation and unsupported-format errors. Ordinary EOF and missing
->> names or streams are not corruption. Partial-I/O and best-effort
->> operations retain their return semantics; independent recovery failures
->> can report a different errno from the initiating operation.
->>
->> Based on ntfs-next commit 660cb7022966 ("ntfs: map a read past the end
->> of the runlist as a hole").
->>
->> Changes in this refreshed v7:
->> - Rebase onto the updated ntfs-next, preserving the upstream short-write,
->>    LZNT1 input-boundary, directory-size, case-insensitive lookup and
->>    named-stream locking fixes.
->> - Adapt both extended-system-file checks to carry lower-level report
->>    ownership. Preserve the upstream protection of $Extend metadata.
->> - Report non-root directory self-references from locked named-stream
->>    lookups as EUCLEAN. Keep the root self-entry and unlocked revalidation
->>    from generating corruption reports.
->> - Cover missing required metadata in the new data-size setter. Move
->>    failed size-restoration reports to the short-write cleanup exit, and
->>    avoid repeating corruption already reported below. Keep notifications
->>    for other recovery failures, including ENOMEM and ENOSPC.
->> - Drop six patches already merged into ntfs-next: mapping-pairs writeback
->>    error propagation, cluster-free count handling, source-record removal
->>    failure handling, search-context error propagation, buffered fallback
->>    writeback errors, and export-parent locking. The series now contains
->>    31 patches. Keep the maintainer's versions of these changes.
->> - Adapt EA creation-cleanup reporting to the upstream tri-state lookup
->>    code, preserving its errno diagnostics and deferring our reports until
->>    after cleanup and unlocking. Reconcile the EA lookup comment.
->> - Preserve upstream's system-record-only MFT mirror comparison, index
->>    buffer kvfree(), and FILE_NAME flexible-array allocation changes.
->> - Retain the v6 review fix for obsolete EINTR/ERESTARTSYS handling after
->>    upstream commit 136760737a76 ("ntfs: don't let a fatal signal interrupt
->>    metadata reads"). Keep valid signal handling for named-stream payload
->>    I/O, preallocation and other interruptible data paths.
->> - Retain single-report handling for inode/attribute/index loading,
->>    external extent lookup, attribute-list reads, EA and reparse decoding.
->>    Missing required metadata and locally detected corruption still report.
->> - Avoid reporting STANDARD_INFORMATION lookup failures again from inode
->>    writeback. Keep the local report for a missing required attribute,
->>    preserve fsync errno and ENOMEM redirty behavior, and introduce the
->>    ownership tracking in patch 17 before extending it in patch 26.
->> - Leave missing MFT runlist reports to the block mapper. Base-record
->>    and extent-record writeback propagate its error without repeating
->>    the volume report at the inode writeback exit.
->> - Avoid repeating mapping-pairs corruption at the inode writeback exit.
->>    Keep the original errno, dirty-runlist state and ENOMEM retry behavior.
->> - Propagate already-reported corruption through attribute-list updates and
->>    avoid reporting it again after attribute writes. Preserve notifications
->>    for unreported failures after metadata changes and independent recovery
->>    failures. Fold these corrections into patches 13 and 14.
->> - Retain the MFT writeback correction: report a failed synchronous write
->>    in the lower writeback path, without repeating it at the inode writeback
->>    exit. Preserve fsync errno and ENOMEM redirty behavior.
->>
->> Earlier review changes retained:
->> - The standalone Fixes-tagged fixes and search-context changes are now
->>    upstream; they do not depend on this series' new reporting helpers.
->>    Keep reporting integration for the attribute-move fix in the last patch.
->> - Cover the directory lookup, index-block read and nonresident iomap
->>    corruption paths identified in v3. Use ntfs_inode_base() for base-file
->>    attribution and test_and_set_bit() for each shutdown transition.
->> - ntfs_attr_exist() preserves lookup failures instead of reporting them
->>    as absence. Preserve the inner ntfs_read_inode_mount() errno instead
->>    of returning -1. Keep local reports at the affected cleanup exits.
->> - Distinguish malformed or missing required EA metadata from lower-level
->>    read failures, and recheck HasEA under mrec_lock in listxattr().
->> - Preserve ntfs_icx_ia_ensure() errors, clear failed allocation pointers
->>    before cleanup, and report missing required INDEX_ALLOCATION metadata.
->>    Treat invalid child VCNs as corruption in lookup and readdir.
->>
->> Series organization:
->> - 1-3: remaining read/compression/readdir error propagation.
->> - 4: file and volume metadata reporting helpers.
->> - 5-10: boot/system metadata, logfile, runlists, iomap and compression.
->> - 11-17: attribute metadata, failed updates and inode cleanup.
->> - 18-23: index/directory operations, namespace recovery and exportfs.
->> - 24-29: MFT, EA/ACL, named-stream and reparse/ObjectID reporting.
->> - 30: atomic shutdown reporting.
->> - 31: reporting integration for the upstream attribute-move fix.
->>
->> Validation on the refreshed base:
->> - Built NTFS with W=1 at all 31 intermediate stages and checked all 31
->>    NTFS translation units with Sparse C=2, without NTFS diagnostics.
->> - Passed 18 QEMU runtime cases covering normal file/namespace/stream
->>    operations, corruption reports, readdir, shutdown, ustat selftests,
->>    fsync/remount/data verification, O_TMPFILE, ACL inheritance and large EAs.
->> - Passed 24 focused QEMU cases checking exact event counts for malformed
->>    or missing inode, attribute, index, extent, EA and reparse metadata.
->>    Required-metadata corruption reports once; absent streams and healthy
->>    operations remain silent. These include directory self-reference checks
->>    and a healthy short write with preallocated space.
->> - Injected missing attributes during initialized-size and data-size
->>    restoration each report EUCLEAN once. EIO, ENOMEM and ENOSPC recovery
->>    failures each report once; the write retains its positive short count.
->> - A single injected synchronous MFT BIO failure returns EIO from fsync
->>    and reports one error. The healthy control succeeds without an event.
->> - A single malformed STANDARD_INFORMATION value returns EUCLEAN from
->>    fsync and reports one error. Missing required metadata still reports
->>    once, and the healthy control succeeds without an event.
->> - A one-shot failure of MFT block mapping returns EUCLEAN from fsync
->>    with one error count; the healthy control succeeds without an event.
->> - A one-shot malformed nonresident DATA attribute during mapping-pairs
->>    writeback returns EUCLEAN from fsync and reports once. Missing required
->>    DATA metadata still reports once; healthy buffered writes remain silent.
->> - Runtime configurations enable non-strict KCSAN and lockdep. No KCSAN
->>    or lockdep diagnostics were detected in the checked runtime logs.
->>
->> The v7 patches are available at:
->> https://github.com/liubaolin-murphy/liubaolin-ntfs/tree/main/ntfs_notify/ntfs_notify_patch_v7
->>
->> Thanks to Hyunchul and Namjae for reviewing the earlier versions.
->>
->> Baolin Liu (8):
->>    ntfs: add filesystem metadata error reporting helpers
->>    ntfs: report runlist and cluster allocation metadata errors
->>    ntfs: report attribute lookup and validation errors
->>    ntfs: report attribute list update and recovery failures
->>    ntfs: report MFT record validation and lifecycle errors
->>    ntfs: report MFT bitmap and data growth recovery failures
->>    ntfs: report MFT writeback errors to fsnotify
->>    ntfs: report each shutdown transition once
->>
->> Dandan Wu (9):
->>    ntfs: report required system file and volume metadata errors
->>    ntfs: report logfile metadata and emptying errors
->>    ntfs: report LZNT1 and WOF compressed stream errors
->>    ntfs: report attribute resize and relocation recovery failures
->>    ntfs: report incomplete attribute range updates
->>    ntfs: report index validation and block I/O errors
->>    ntfs: preserve and report index traversal errors
->>    ntfs: report directory lookup and metadata corruption
->>    ntfs: report index update and recovery failures
->>
->> Xuewen Wang (14):
->>    ntfs: preserve synchronous buffered read errors
->>    ntfs: preserve compressed I/O preparation errors
->>    ntfs: retain directory iteration state after errors
->>    ntfs: report boot geometry and MFT bootstrap errors
->>    ntfs: report iomap metadata corruption
->>    ntfs: report attribute record update and cleanup failures
->>    ntfs: report attribute conversion and mapping update failures
->>    ntfs: report inode metadata and eviction cleanup errors
->>    ntfs: report namespace and file recovery errors
->>    ntfs: report export parent reconstruction errors
->>    ntfs: report EA metadata and restoration errors
->>    ntfs: report named stream metadata and recovery errors
->>    ntfs: report reparse and object ID metadata errors
->>    ntfs: report attribute move removal and cleanup failures
->>
->>   fs/ntfs/aops.c         |  20 +-
->>   fs/ntfs/attrib.c       | 754 +++++++++++++++++++++++++++++++----------
->>   fs/ntfs/attrib.h       |   4 +-
->>   fs/ntfs/attrlist.c     |  79 +++--
->>   fs/ntfs/attrlist.h     |   4 +-
->>   fs/ntfs/bitmap.c       |   2 +-
->>   fs/ntfs/compress.c     |  35 +-
->>   fs/ntfs/dir.c          |  97 ++++--
->>   fs/ntfs/ea.c           | 163 +++++----
->>   fs/ntfs/file.c         |  25 +-
->>   fs/ntfs/index.c        | 356 ++++++++++++-------
->>   fs/ntfs/inode.c        | 302 ++++++++++++-----
->>   fs/ntfs/inode.h        |  10 +-
->>   fs/ntfs/iomap.c        |  56 ++-
->>   fs/ntfs/lcnalloc.c     |  17 +-
->>   fs/ntfs/logfile.c      |  58 ++--
->>   fs/ntfs/mft.c          | 333 +++++++++++-------
->>   fs/ntfs/named_stream.c |  58 +++-
->>   fs/ntfs/namei.c        | 165 ++++++---
->>   fs/ntfs/object_id.c    |  50 ++-
->>   fs/ntfs/reparse.c      | 114 +++++--
->>   fs/ntfs/reparse.h      |   2 +-
->>   fs/ntfs/runlist.c      |  23 +-
->>   fs/ntfs/runlist.h      |   4 +-
->>   fs/ntfs/stream.h       |   2 +-
->>   fs/ntfs/super.c        | 296 +++++++++++-----
->>   fs/ntfs/volume.h       |   4 +
->>   fs/ntfs/wof.c          |  39 ++-
->>   28 files changed, 2219 insertions(+), 853 deletions(-)
->>
->>
->> base-commit: 660cb70229665c241b4ea5537491d7cd01c25ad8
->> -- 
->> 2.51.0
->>
-> 
-> Logging and reporting appears to be handled by separated calls, even
-> though many sites call both one after the other.
-> 
->    ntfs_error(...);
->    ...
->    ntfs_report_file_metadata_error(...);
-> 
-> How about combining the two calls into a single helper that handles
-> the ratelimited logging, the fserror report, NVolSetErrors, and the
-> errors policy in one place?
-> 
-Hi Hyunchul,
+>>> The guest could get confused about which MMIO address is mapped at a
+>>> particular GPA?
+>> I'm not sure. Guest doesn't care the mapping between MMIO and GPA. The TSM and
+>> secure firmware will help validate that the host VMM has mapped the GPA to the
+>> correct MMIO resource of the corresponding haredware device.  And MMIO cannot
+>> be converted between shared/private back and forth runtime. During the
+>> lifetime, guest kernel only needs to accept the private MMIO once after the
+>> device is locked and accepted.
+> We would need the host to not be able to zap the MMIO PTE and map something else
+> there.
 
-Thank you for your suggestion. I will check it and address it in v8 if 
-changes are needed.
+It looks we cannot prevent host from doing this. But if host does do it, the new
+mapping is not accepted and it will cause ept violation to host I think. This
+won't bypass the guest.
 
-Regards,
-Xuewen
+Let's continue the discussion.
 
+I think the original problem is TDX Connect ABI lists TDX_PAGE_ALREADY_ACCEPTED
+as one of the possible return code for TDG.TDI.MMIO.ACCEPT, which conflicts with
+the statement "If the page is already MMIO_MAPPED, skip the page". And from the
+reading of the src code of TDX module, TDX_PAGE_ALREADY_ACCEPTED is actually
+returned for the case where guest is accepting a 4K MMIO page while the page is
+already mapped at higher level. Considering current TDX Connect architecture
+only supports 4K MMIO mapping and such "accepting 4K while mapped at 2M" case
+cannot happen, I think my proposal to remove the TDX_PAGE_ALREADY_ACCEPTED error
+code for such impossible case sounds reasonable. Does anyone disagree on it?
+
+Then I think you are concerning another topic, which is should TDX module return
+TDX_PAGE_ALREADY_ACCEPTED when guest accepts a 4K MMIO page while the page is
+already accepted instead of TDX module skips it internally.
+
+IMO, there is no implication like zeroing the content for memory accept,
+re-accepting a MMIO page has no security concern. Guest will just treat
+TDX_PAGE_ALREADY_ACCEPTED error code for MMIO as success and continue to the
+next page. This is just 'guest skip' vs 'TDX module skip'. I think by making TDX
+module skip, we can have simpler guest code.
