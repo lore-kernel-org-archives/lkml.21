@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708969;
-	b=gIL6wS13Po3/zAXljT2/JDacBI9Zd00pxXEm2mC8LRoaQJVzJeLVYZKPSBrzOmz9TSIj
-	 7cTzflV5UNa5tms1aceqYonI29rlZlCn9ggMpusTivhYhsxTyXEzJw4ob0r6YBrXPP7l2
-	 ZW9RypM5uNwfCrLlEyxMxt9NIWac9C2+b+l5h8mhhu+dg906A/bHRxSwHFOztR5tklpdd
-	 wGlAixVOS/8avh2dxEO78ZAZx+sZH7ptg+51iUj7JWEpM54Zm/r8D3du2vOfwpb8SCCcJ
-	 gu4zm1nIZCsPrc1QHZZsSKrI328TqT+5o9jNktdqzRuW2nT/gT/ILKAb06z1l09zqXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708969;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:X-Original-From:
-	 Received:References:Subject:Content-Type:Date:In-Reply-To:Reply-To:
-	 From:Mime-Version:X-Lms-Return-Path:User-Agent:
-	 Content-Transfer-Encoding;
-	bh=aCmQsYqfa6qntoDNLmq7Y+04xkJtdlgkG2vWNIOh2X0=;
-	b=ppeT3UTpgue99V9+tNjDhOEylZPtoWtwdtkjoCEJGqytar2zOByHR5RSy1DhTEGadQZ5
-	 NssbHhmR50kMNVZV04JyL+8bDDRyl+AaVDg7ddZB8G5XEH50nReKud464/4EVOv7Tb9iX
-	 EHpApqYl46azCjjxK6QLznIfyZnPhaHPhb9e8NmEA8X/59epzy0UGlNuSSKw8PR7gCbE2
-	 ukQBhsNELMoaeWaKNiZmKFCKOuEOtMA/GkGAjVUvJhpXrX1oyJpTudmCXn3WHrUIJMl5J
-	 aNuuLChw/hU3o/XwWj+HSK4bad/sABTm0cnaZmvt+2D+97ZI5fuGR6em/C6ne+g2UDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=SXmJKeoQ;
-	arc=none smtp.remote-ip=209.127.231.47
-Received: from va-2-47.ptr.blmpb.com (va-2-47.ptr.blmpb.com [209.127.231.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796708976;
+	b=aKLT/FHiLQIcGZEADEr5mSRKbHN/2vT+lBP5TBOuzlZDhzdmadnhQDE8TyJyl8BihmSH
+	 Fe43G2BF1snh/cwIU8vOaPCyaHQ2Oo33drwiG0b/UEUUKT7EoMSDtC3a7bOHd8Yr1SRdc
+	 cSaGQU140Ws6hAn1uNMNyFrjaNN7eu35xq9Zl8vJBHfM7R1MPBk87JUWtc+fOOlArGTgx
+	 GgkXtXYTUKXXtUFHx7maGheG0ZcIsMx16slbWOHzC/QV4eNjlgKD2kwyA5pbywCIWfYdV
+	 HAQ81xu2GW7Q809f4D8RaRHPv4K+eyIZspxWv4gTMzpoyuUINz2fGbRD4ukTgvFYPSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708976;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
+	b=5XqgOxFkrg+nKlBgpdJoClfO+Qsm/hDT8i1aRppIgC2XPTTtwUKYoF2si03ZQjHhiej/
+	 CWCgTiFTADZstOn4PwA+WRaQdafCHGZn5L1lualNj+9SBKZMnRv2JLI9FAe3XK8Bc7Vp/
+	 xbLJFYX9HDqCwTADGecGtLsiowju9hcrhYsS0pEVUQ7kHN/uJL0v3DUoZfxH+Lh6wXZUv
+	 2ynLcP4BczhbV8YcrqwzBclGsgoonhEECXIcB/0BrQchfuSQoQRBOQ5ifUlHcLwqPo2Je
+	 MZrL6qWsBBqZ2cPwrCpo+CxYh4SICZyy4REPkI8ca1yygQndjEET2q39ltC951Zd1sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iPkisA/p";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA200606A31D;
+	Tue,  8 Dec 2026 05:49:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPkisA/p
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796708976;
+	b=2QM2nU+R13IAWMSiyEjJW+skbPhj9itI/KGMuvYlflNWrbXmePS2i5IC+j+I1ecjTJgK
+	 btEQcR6O5xR4TlrxiqO+SL2PEJ11kwzlgu85x6jed03ijfOUsgSI6G/AkZEhtGz8JpLkX
+	 ltD/EcEnY/VTz/IiSoiK3gc1b6nAKnOykym7PRdUFsd1R0f6l3KUdbn1ymzD3xm3QZ+1k
+	 U0hXXDfxYxNvSTAvGDdNRTpB7lusB2fW2Kn5rBcDXILWjpvq1kflGyBmdB5rt6wu5vdsG
+	 whZQVtgKpAjmxCJQoUMJ2q4YjdrlKxfP1glLhx9RmLr702ZqrSZ3N+VDxPX3Xt+Nznw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796708976;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
+	b=oOe7VlBL10dp9ZPR6Km2eHGpSEvFu0T+G1lLGAF5tsoqXnzb7pKWg1rW36nQK3029k54
+	 dT0Hle9UOiSvx6tBI3Cowy7atOv5d8kW9F30OBNPndu14ctKLF2YEyvUlesnnECP5ESoW
+	 07MA7yIQEcx+mLSzHRbX+8DY7sfuwav3RWqcbAe+gmPFsSAQO9lVkGS9DsA/TXlE16/w5
+	 V2wXoy5VRdWM5vfasp0IqW4JdL6tPJOPN9Z/FZORVYGLQPuejuXJOReiGQDn3sOnYQvN1
+	 RYHfFCQgy1YTC6vjJ4WjX/+hpWAppH/HeK+Cp8ZowzSX5ZGCkZmkQdGwbZzymyRcePw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F589606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 05:49:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F589606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=SXmJKeoQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796708958;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=aCmQsYqfa6qntoDNLmq7Y+04xkJtdlgkG2vWNIOh2X0=;
- b=SXmJKeoQFE6e3EsZMPQ4+6YJcnmzCKkbRGnHrrqzPad3+hHIIiB0qnf5F7FHirHTnKRqai
- +uj3D4wy6Ge8XWvG0uKMgPF2bZh1zzG936Mdl3YPhPw8zuw5UTABornX6+UGUfkzuiJKpg
- Xp8mFThqseI6GAfrDHqYLSnBCJ96RNK10tP3hLtciJyFExzitsUI7+8JXSB/GMLIFopoAl
- nTsuNGOu7PkSNnCnjevCCz4zs4YstCpcGNHrnLJOuTg8wJOCvsuoOyUCe4GmqvLZH+OFJE
- dL1BDzF4dd4urKC8ebAs+NczQ9aQR5qDwWtDYpL1eutos8TQ2hC6H0jy1ddZoQ==
-To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Message-Id: <7c43ea07-24c3-4a56-b0cc-32019db85eed@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 05:49:17 +0000
-References: <20261205190740.1519480-1-mc@raidlab.org>
-Subject: Re: [PATCH] md/raid10: don't take a recovering member as the resync source
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 8 Dec 2026 13:49:14 +0800
-In-Reply-To: <20261205190740.1519480-1-mc@raidlab.org>
-Reply-To: yukuai@fygo.io
-From: "yu kuai" <yukuai@fygo.io>
+	by smtp.kernel.org (Postfix) with ESMTPS id 13F8A1F0092B;
+	Tue,  8 Dec 2026 05:49:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796708976;
+	bh=Xv8Xo6rIXguu0p9wjspyIJhOhq0uYQfOmPlq+ghqh6I=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iPkisA/peiLAhNV/EFawIvoC4LGi04YPvxjIQKHVY85hr6MjP5yoXWz+Ka/pfSwyy
+	 igbZjpBOJqbb8DjZoAwHVwoqA47QJ6AcWj5emIEj+dyIQYT4LJjJ9+vpZuKg28O0FO
+	 6bJQaXlthEgXb/RBN/GcR8t63Pr7IbvNmoIFwi8tsNlOi3A8W0hA1/nAhPhoONgTd0
+	 zzU2KruV0sDMZ2J89AYcU/DfwQomcrwizKl3CPa+8bTDqEuOEjzD5zuShn7WaLzWN6
+	 pCJqqERiA5GGyw7vTNvtg96ifX72harIgdKlhYLeyf4wwgHWKpuQkisHW87b6a0taa
+	 aUwkKCP1vNGHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 933935115E;
+	Tue,  8 Dec 2026 05:49:35 +0000 (UTC)
+From: Mingjie Shen via B4 Relay <devnull+shen497.purdue.edu@kernel.org>
+Date: Tue, 08 Dec 2026 00:49:19 -0500
+Subject: [PATCH] clk: ti: composite: Use %pOFn for the component node name
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,147 +81,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b179a5e+3464fc+vger.kernel.org+yukuai@fygo.io>
-User-Agent: Mozilla Thunderbird
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-clk-ti-composite-pofn-v1-1-5d9584d0746c@purdue.edu>
+X-B4-Tracking: v=1; b=H4sIAF6aF2sC/yXMTQqDMBBA4avIrDugwQbpVUoXOk50+pOETBRBv
+ Ltpu/wW7+2gnIQVbtUOiVdRCb6guVRAc+8nRhmLwdTGNqbukN4vzIIUPjGoZMYYnEd7Na5rh57
+ YjlDamNjJ9vveH3/rMjyZ8ncGx3ECZTU3eHkAAAA=
+X-Change-ID: 20261208-clk-ti-composite-pofn-652f84bace6d
+To: Tero Kristo <kristo@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-omap@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mingjie Shen <shen497@purdue.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796708975; l=1151;
+ i=shen497@purdue.edu; s=20261208; h=from:subject:message-id;
+ bh=akn5HeTGfRINXOz77mNIhaDN4UzjruM4wt3H2dp7Qno=;
+ b=7AFsfb57sCKHe8VXWByB0NM0w8mFDfnm//ldjvbxLUmwulAW1QDLBME1w+trFWW3wSnp75jXW
+ 7CtYf1vBJLdB2BNel59In7NT1sHj8jEj0wlZ6DtG+xukt9HPMqswB8s
+X-Developer-Key: i=shen497@purdue.edu; a=ed25519;
+ pk=rs2rPQlpawFh2T+3EKQj3jd+QRFMHIBWwdxiQd1iiCA=
+X-Endpoint-Received: by B4 Relay for shen497@purdue.edu/20261208 with
+ auth_id=1790
+X-Original-From: Mingjie Shen <shen497@purdue.edu>
+Reply-To: shen497@purdue.edu
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Mingjie Shen <shen497@purdue.edu>
 
-=E5=9C=A8 2026/12/6 3:07, Miroslav Cimerman =E5=86=99=E9=81=93:
-> A power failure during a recovery can leave the array dirty. At the
-> next assembly the recovering member keeps its slot, without In_sync
-> and with the recovery offset from its superblock. This holds for a new
-> spare and for a member re-added with a write-intent bitmap. md resyncs
-> a dirty array before it recovers, so raid10 resyncs with the member in
-> its slot.
->
-> The resync reads every copy of a row whose member is present and not
-> Faulty. sync_request_write() takes the first copy that read without
-> error as the source, and overwrites every copy that differs from it.
-> When the recovering member holds the first copy of a row past its
-> recovery offset, its old content overwrites the other copy. For a
-> spare:
->
->    assembly after the power failure
->      array dirty, so md starts with a resync
->      spare in its slot, not In_sync, recovery_offset from the superblock
->    resync, every row past the recovery offset
->      raid10_sync_request(): reads the spare and the surviving copy
->      sync_request_write(): fbio =3D read from the spare,
->        overwrites the surviving copy with its data
->    recovery
->      skipped, the resync cleared conf->fullsync
->      the spare becomes In_sync
->
-> Every such row then reads back the spare's old content from both
-> copies, and md reports the array in sync. For a re-added member, the
-> resync covers only the regions its bitmap marks dirty. The surviving
-> copy gets the member's old content there.
->
-> read_balance() never reads a member that is not In_sync above its
-> recovery_offset, and raid1_sync_request() only writes to such a member.
-> Apply the same rule in sync_request_write(): such a copy is never the
-> source, and it is always overwritten with the source. The resync then
-> rewrites the recovering member as well.
->
-> Found with FuzzyRAID, a fault injection tester for RAID.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org # 6.12+
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-> ---
-> 6.12+ because 4b10a3bc67c1 ("md: ensure resync is prioritized over
-> recovery") made the bug reachable. Before it, md recovered the member
-> first, and the recovery reads only In_sync copies. 4b10a3bc67c1 is in
-> 6.15, 6.12.y and 6.14.y. In the tests below, its parent loses nothing,
-> and 4b10a3bc67c1 loses the same as md-7.5.
->
-> Reproduced on md-7.5 with null_blk members that have a volatile cache:
-> RAID10 near=3D2 over 4 members with 126 MiB of data, and a power-off of
-> the members after a 4 KiB write at 31% of a recovery. With a spare
-> added after a failed member, 86 of the 126 MiB read back wrong after
-> the assembly, every MiB from MiB 40 on (mismatch_cnt 87808 sectors).
-> MiB 40 of the array is the spare's recovery offset of 20 MiB. The lost
-> rows were written and flushed before the member failed, and the one
-> write before the power-off read back correctly. The same happened with
-> a write-intent bitmap, with the far=3D2 layout, and with a member
-> re-added with a bitmap. Without the write, the array stays clean and
-> nothing is lost. With this patch, all data read back intact in every
-> case.
->
-> If the only valid copy of a row fails to read, the row still reads
-> back the member's old content without an error. I have a follow-up
-> patch ready that marks such a row bad on the member.
->
-> Prepared with help from an LLM.
->
->   drivers/md/raid10.c | 26 ++++++++++++++++++++++++--
->   1 file changed, 24 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index 68f42cad32a5..2139c7030bfe 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -2292,6 +2292,19 @@ static void end_sync_write(struct bio *bio)
->   	end_sync_request(r10_bio);
->   }
->  =20
-> +/*
-> + * A member that is not In_sync holds valid data only below its
-> + * recovery_offset, see read_balance().
-> + */
-> +static bool sync_copy_valid(struct r10conf *conf, struct r10bio *r10_bio=
-,
-> +			    int i)
-> +{
-> +	struct md_rdev *rdev =3D conf->mirrors[r10_bio->devs[i].devnum].rdev;
-> +	sector_t end =3D r10_bio->devs[i].addr + r10_bio->sectors;
-> +
-> +	return test_bit(In_sync, &rdev->flags) || end <=3D rdev->recovery_offse=
-t;
-> +}
-> +
->   /*
->    * Note: sync and recover and handled very differently for raid10
->    * This code is for resync.
-> @@ -2320,7 +2333,8 @@ static void sync_request_write(struct mddev *mddev,=
- struct r10bio *r10_bio)
->  =20
->   	/* find the first device with a block */
->   	for (i=3D0; i<conf->copies; i++)
-> -		if (!r10_bio->devs[i].bio->bi_status)
-> +		if (!r10_bio->devs[i].bio->bi_status &&
-> +		    sync_copy_valid(conf, r10_bio, i))
->   			break;
+Commit e665f029a283 ("clk: Convert to using %pOFn instead of
+device_node.name") converted the parent node of this pr_debug() to
+%pOFn, but left the component node printed with %s and its name
+pointer. Convert it too.
 
-What if there are no valid copy after the new checking? Before this patch s=
-ync_request_write() will
-only be called when at least one read succeed.
+Signed-off-by: Mingjie Shen <shen497@purdue.edu>
+---
+ drivers/clk/ti/composite.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
->  =20
->   	if (i =3D=3D conf->copies)
-> @@ -2349,7 +2363,15 @@ static void sync_request_write(struct mddev *mddev=
-, struct r10bio *r10_bio)
->   		tpages =3D get_resync_pages(tbio)->pages;
->   		d =3D r10_bio->devs[i].devnum;
->   		rdev =3D conf->mirrors[d].rdev;
-> -		if (!r10_bio->devs[i].bio->bi_status) {
-> +		if (!r10_bio->devs[i].bio->bi_status &&
-> +		    !sync_copy_valid(conf, r10_bio, i)) {
-> +			/*
-> +			 * Not recovered yet: don't compare, write the source
-> +			 * to it, unless this is a check.
-> +			 */
-> +			if (test_bit(MD_RECOVERY_CHECK, &mddev->recovery))
-> +				continue;
-> +		} else if (!r10_bio->devs[i].bio->bi_status) {
->   			/* We know that the bi_io_vec layout is the same for
->   			 * both 'first' and 'i', so we just compare them.
->   			 * All vec entries are PAGE_SIZE;
->
-> base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+diff --git a/drivers/clk/ti/composite.c b/drivers/clk/ti/composite.c
+index c379bbdae25a..c97d5e5202ec 100644
+--- a/drivers/clk/ti/composite.c
++++ b/drivers/clk/ti/composite.c
+@@ -128,8 +128,8 @@ static void __init _register_composite(void *user,
+ 
+ 		comp = _lookup_component(cclk->comp_nodes[i]);
+ 		if (!comp) {
+-			pr_debug("component %s not ready for %pOFn, retry\n",
+-				 cclk->comp_nodes[i]->name, node);
++			pr_debug("component %pOFn not ready for %pOFn, retry\n",
++				 cclk->comp_nodes[i], node);
+ 			if (!ti_clk_retry_init(node, hw,
+ 					       _register_composite))
+ 				return;
 
---=20
-Thanks,
-Kuai
+---
+base-commit: 843d45aa0fe3ed801982ef30a7cc50be4dc5c390
+change-id: 20261208-clk-ti-composite-pofn-652f84bace6d
+
+Best regards,
+--  
+Mingjie Shen <shen497@purdue.edu>
+
+
