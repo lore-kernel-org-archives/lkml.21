@@ -1,75 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730965;
-	b=Kkb7SIG1lwCVlrR74FABJYKln9udYfBRAL6+O08UHtxO/8r3qW6y5gdX0tqLBAWNGew6
-	 x20HOh2GGUel8+GKGgLZ2uiz0RpUl0Y4rEWDekGVeIMXzFIVmwT3xUZ7kK4kFNT3YE+jA
-	 NDAEJW4FRU52+dPziC7wTgY025IzVsDW711JknMEcpMUNmf8daoM5WCa01wNpX73YMDuR
-	 dkjSgLMUY38efk8So41pOq7v1rm+eN1hYRl1eRNDqO4sH8JTjJ/z8Ko8/DMpChEt/pG1P
-	 6+QEHQcqp/FxSDJ1A/tqeluyh3zJARXwtLHKuC1KsWuoD3NZcGHTAp8uMTBlF4PsjcQ==
+	t=1796731002;
+	b=fFGYNzqtP16GD57utXJ49g45naXsxVFXRVs4yOE00Ze8V+V5zdAN7Eb7UPercsLmryNl
+	 wS4YzkYaz5kyygT4pXyCe2yLsDc9rPRmj/EqfxR9hJ0d2gvINB86ZlZM2IlvhaZLCL7hK
+	 Nd3mmjcUG1LOPdmNIpcRjl6IjIcuI6Z3NQ7mbjv9sKmW/ugAxGgVNwfZgzNZMnTIlU62U
+	 3GoDdzSAAyAarM2HWWjVdCInnYbFm66M5GBHoA6E0Vc8o7OczlF0cSnf8lnJfKJ3sAn58
+	 H2HwCsxsaZvOcIZ7x3Cu6FSQ0EBAjncM8d86m1H5iil1e5iA9hP8O4XBgbIE6ZTAQUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-	b=gDO+DwaBHZa2rgS0pT1R8nrEjDeu4aZAtLmmTBEhJCd8bzqhOXOSA3tkXk/CuaMo/jWU
-	 LFP8XTT1f5bf+RccCdgcR5SzNn9LLbeDTAsszWeATGzQfl96d/79E3WPqthEAU6cmjbTx
-	 ZUs7jK3K8SeVAJPfyAhKHJ311rdUKzx9lcHHomi09HOQcYR+Zy2DypgPYK1fCEbuIp6N3
-	 dlhewyaOH3mcdlWMKuy5w9hTCptOGGSa+AMEGKqdd2/g8PTrZqwR27R83FUvyYNJzogDn
-	 DzcOAzOXrdxi0zZ6gQqcLSK0T1SCxVzyc0YIdm1PVSL1nzKcWWhGeW8L3q1jr4mYRLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731002;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5onv3NLf7Fzf7kYSoezFXLTPu7bqhiKHUOxfqXEWQV0=;
+	b=c2OhfB2a+7LSsQq51vYEVo55p0Y0rx8agi+eG/5V+MglPfUcINZ7pTHlRcG5tDADGUzr
+	 09CCgULwt5/3HgohZOaRo+zZB67I95oU3XyPpZr4hWZjrjXt2yMQO0BlVzMCL9muPRx1I
+	 GURUah9s7ZZbyK5dbZF+RmuJn/H2O7R+t7oBo7J3L6om59VFpSxyaWDqraA4Toew22lw5
+	 vvy0djs5JGeWeIry/jM2Jw7F91TuwKgf3+AxwmhP27hNJK/iPreQAkd7p9F8NZtH122Q0
+	 VfBXYZfQmBk4IemxraSqxudAUSJkmiLg39hLDP0Fcc7wWRXygcAn+mLbJ75JQMChLWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nfx4vqi7;
-	arc=none smtp.remote-ip=209.85.167.72
-Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com [209.85.167.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eNJpHRmz;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FED6606A68E
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FED6606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D04606A32D;
+	Tue,  8 Dec 2026 11:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D04606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nfx4vqi7
-Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c3a4483731so793805e87.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:56:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796730964; x=1797335764; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=Nfx4vqi7+SnYIo8yan07LFNsZ9JtQQOs213TiDiZfQZytMhA5YfPdnWXN2CS+r13d5
-         jqasOqOkhUEJdF++0vhEBkgkXuyMKBAHOD7tgfb8IKck8UpX4/G3hLdmXRhbTP2G56o4
-         7XT3xWflTH7nhNuE0SOLPknlptPv2ND7GLiypcaqO1mfl3u30Ubfrr7XzTBTWG1kVPwC
-         yTUOhR7ODpuY/Dwe7Tk0NCaAt/hNZEbNZSymmNl1PLK53HT+AazB/df+WSXg66ZGdlB9
-         wtSIzlT0HxYorVrPn6D54Oo0t6iEVJx4305qSfyQOVKveyyEjwRacCaFyszLZguEqavt
-         gZCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730964; x=1797335764;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=SGQrRxtNyqbazNPJNGWiXQl67N6t290uJ65fhzltnM/2tOOtrpMW2pxuc5ozpTQJx0
-         7w74ha793Ek2s4S5g0o9fAY+x+s++8tjpzN+LfnIUKrfNDPToraXOWrJw0z4qO9MVyrN
-         Oxdlp+gsykOS38tqoSf1Mv5BEDB3sQfyWdoy2zu5CwWvUMHBXntXG1jQ06htu2V8Z1GP
-         bfoWWMNABxCQ9Td8nIiS+0Or29TqAzYlrjDjYH/OxHXiVGMgoRzmpk0vCIgTK2AhZawA
-         vmAnJ8FpY/vlRwsktkEYAVJFBeeA49KfoJTjqN5LlUvFTUjYA/BzmN7syGdnAC1yhG+g
-         K/DA==
-X-Forwarded-Encrypted: i=1; AL+hErH7dStSh2b+8DNdemfbF95/8ibZbNyDAlvjrT7XZCm19BlnUyEIAkoTmanZAOqUcIDzXhhA6UgXAZgONTk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGve7+yE54jOdsQmQ3J5XbmAmosLNzypuPL7QRwMkRi+SFSx/EB
-	yEIwNXkgWLkhqXeogSMpm7UYQdAusOFzLn6dIrVrZMJldMPMXvcuN8Qq8VxxU2FFYSF3XUnY/z0
-	J1GdxEUc85g==
-X-Received: from ljgk7.prod.google.com ([2002:a2e:9207:0:b0:3b0:38fa:6bb2])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:1112:b0:5c1:57b9:90cf
- with SMTP id 2adb3069b0e04-5c385f40d3dmr3289387e87.3.1796730963408; Tue, 08
- Dec 2026 03:56:03 -0800 (PST)
-Date: Tue,  8 Dec 2026 11:55:56 +0000
-In-Reply-To: <20261208115556.3427527-1-dbalint@google.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eNJpHRmz
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BUBgN3274835;
+	Tue, 8 Dec 2026 11:56:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=5onv3N
+	Lf7Fzf7kYSoezFXLTPu7bqhiKHUOxfqXEWQV0=; b=eNJpHRmzKRBp396ne1fHLQ
+	i63OKWjhqmn2RF4BW4cxmEiYtOap+EI+1SXZbm4WIGZxHrsiKwpNZ7POgzxwBYgr
+	F58VM2MuKhEp+Ms9F7xJMmjl0DC5X9in4+9kXnJenf3ri2BFuCjbjoi88hAA9IJc
+	CqYlbPEQUUllAFt2M2vH1SC9/rJI1ogJ2BYXaBAQGW0/0rsFUhapC3BReBakZh2u
+	8WAH+4m/m4FSrXLmt/PVwO3WsVVQ7Kqni7EPHpDgHmFI8WR7dg8NyUW7bXF0c5X/
+	EfxG46EtOupSl2dzSk3e/U8R6S8GGNONot26BMLNtTYg5AuJOkuJ/J/xcdaVXHew
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qnxeb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 11:56:24 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BYLx7979475;
+	Tue, 8 Dec 2026 11:56:23 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeha5a8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 11:56:23 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8BuM8216712446
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 11:56:22 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0796458058;
+	Tue,  8 Dec 2026 11:56:22 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5C76C58065;
+	Tue,  8 Dec 2026 11:56:17 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 11:56:17 +0000 (GMT)
+Message-ID: <12dd66c0-ab40-49f2-9670-6fbcce88a3c9@linux.ibm.com>
+Date: Tue, 8 Dec 2026 12:56:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,55 +84,137 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208115556.3427527-1-dbalint@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208115556.3427527-3-dbalint@google.com>
-Subject: [PATCH v4 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-From: Daniel Balint <dbalint@google.com>
-To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, 
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Daniel Balint <dbalint@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/10] s390/sae: Add sae_entry and sae_exit symbols
+To: Andreas Grapentin <gra@linux.ibm.com>,
+        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>,
+        Mark Rutland <mark.rutland@arm.com>,
+        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+        Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        James Clark <james.clark@linaro.org>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-2-a8387ee8a380@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261204-host-irq-v1-2-a8387ee8a380@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: zj_KkdH3rgbm4BKGaBjeYrhljBYhoR-p
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX9A79mU4ALFjT
+ mNkx5EN8VaUJryGfPGvmNMA8go24MURXVA3rhNc2ksSj8YFJuGKexPMjajmMrI+DIwBsHDY0Ang
+ iFiHP8RCynwYhvcM7mGGx/5rpJiWTGsibcTbXi7Fo2PXHLexXQp0COecfHqMsBIgC1FmDRcnEOZ
+ u83EURx7hUP1aUZx9eoA9Bk9/AZHo/AyiTtQTrnui3qiVtbQY7qqdFMyO73ZEeqNU9ftP3b/tAr
+ d6GSukeyY92UUhwDf/u5ImqvI51kXTYSMhAS9wrekhx6jz0u5DPs46qrOAxXtoem6iDdGP7zDc7
+ U9DvEqS2HlDgf+NdfFOENJz6QgK/Zdq8N5tmJv2vpovsdepKOyYsbhtq2BTh2D2kpgsmSkbT1Ac
+ nQ/JbhNZMUn9vnxhbn1YWyzyEHCNW8G9qyalEsc9bAIVaMZTXpE1wkg3LM923YwtmN26Z3/9UaL
+ rKt7qhmbxuxnHhw3Ytw==
+X-Proofpoint-ORIG-GUID: YLWsV5OZ1Jbj3rUb0IeGbYbP7AAYuT0Q
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX3Yj7uBhF2zP2
+ vYUE62O+uAtE90QgiVngWtf0OBe7pPFEKSLz5c7teG2JVSibzeQBC2sv+e2laAw0LwGQPe1q+kU
+ VlZaEKWnxp+sXrkwa4tMXHS/JpXD6Sc=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17f068 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=f9P3V-sUuf8GtaFlG8AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080038
 
-Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-EC_FEATURE_PWRMON.
 
-Signed-off-by: Daniel Balint <dbalint@google.com>
----
- drivers/mfd/cros_ec_dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 529a23b804f7..9cf85636b7f9 100644
---- a/drivers/mfd/cros_ec_dev.c
-+++ b/drivers/mfd/cros_ec_dev.c
-@@ -115,6 +115,10 @@ static const struct mfd_cell cros_ec_charge_control_cells[] = {
- 	{ .name = "cros-charge-control", },
- };
- 
-+static const struct mfd_cell cros_ec_pwrmon_cells[] = {
-+	{ .name = "cros-ec-pwrmon", },
-+};
-+
- static const struct cros_feature_to_cells cros_subdevices[] = {
- 	{
- 		.id		= EC_FEATURE_CEC,
-@@ -151,6 +155,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
- 		.mfd_cells	= cros_ec_charge_control_cells,
- 		.num_cells	= ARRAY_SIZE(cros_ec_charge_control_cells),
- 	},
-+	{
-+		.id		= EC_FEATURE_PWRMON,
-+		.mfd_cells	= cros_ec_pwrmon_cells,
-+		.num_cells	= ARRAY_SIZE(cros_ec_pwrmon_cells),
-+	},
- };
- 
- static const struct mfd_cell cros_ec_platform_cells[] = {
--- 
-2.56.1.987.g2ec0ab4260-goog
+Am 04.12.26 um 13:09 schrieb Andreas Grapentin:
+> From: Steffen Eiden <seiden@linux.ibm.com>
+> 
+> Define sae_entry and sae_exit boundary labels in entry.S around the SAE
+> instruction and declare sae_exit in asm/kvm_host.h alongside sie_exit.
+> This allows interrupt handlers, machine checks, and perf to identify
+> when the CPU was interrupted during SAE guest execution.
+> 
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Acked-by: Heiko Carstens <hca@linux.ibm.com>
+
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+
+
+> ---
+>   arch/s390/include/asm/kvm_host.h      | 3 +++
+>   arch/s390/include/asm/kvm_host_s390.h | 2 --
+>   arch/s390/kernel/entry.S              | 3 +++
+>   3 files changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/s390/include/asm/kvm_host.h b/arch/s390/include/asm/kvm_host.h
+> index ac3440a617c1..e689abac5b32 100644
+> --- a/arch/s390/include/asm/kvm_host.h
+> +++ b/arch/s390/include/asm/kvm_host.h
+> @@ -9,6 +9,9 @@
+>   #include <asm/kvm_host_s390.h>
+>   #endif
+>   
+> +extern char sie_exit;
+> +extern char sae_exit;
+> +
+>   #define PGM_OPERATION			0x01
+>   #define PGM_PRIVILEGED_OP		0x02
+>   #define PGM_EXECUTE			0x03
+> diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
+> index f7802600b3fb..6fc38813bac5 100644
+> --- a/arch/s390/include/asm/kvm_host_s390.h
+> +++ b/arch/s390/include/asm/kvm_host_s390.h
+> @@ -701,8 +701,6 @@ static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigne
+>   	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
+>   }
+>   
+> -extern char sie_exit;
+> -
+>   bool kvm_s390_pv_is_protected(struct kvm *kvm);
+>   bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
+>   
+> diff --git a/arch/s390/kernel/entry.S b/arch/s390/kernel/entry.S
+> index 14dea207b30e..8ef6fc13fc08 100644
+> --- a/arch/s390/kernel/entry.S
+> +++ b/arch/s390/kernel/entry.S
+> @@ -258,10 +258,12 @@ SYM_FUNC_START(sae)
+>   	stg	%r3,__SF_SAE_BLOCK(%r15)	# save sae block for perf
+>   	stg	%r4,__SF_SAE_VCPU(%r15)		# save vcpu ptr for interrupt handling
+>   	stosm	__SF_SAE_IRQ(%r15),0x03
+> +SYM_INNER_LABEL(sae_entry, SYM_L_LOCAL)
+>   	.insn	rre,0xb9a50000,%r2,0		# Start Arm Execution
+>   # Let the next instruction be NOP to avoid triggering a machine check
+>   # and handling it in a guest as result of the instruction execution.
+>   	nopr	7
+> +SYM_INNER_LABEL(sae_exit, SYM_L_GLOBAL)
+>   	stnsm	__SF_SAE_IRQ(%r15),0xfc
+>   	LBEAR	__SF_SAE_BEAR(%r15)		# restore breaking event address register
+>   	lmg	%r6,%r14,__SF_GPRS(%r15)	# restore kernel registers
+> @@ -274,6 +276,7 @@ SYM_FUNC_START(sae)
+>   	BR_EX	%r14
+>   SYM_FUNC_END(sae)
+>   EXPORT_SYMBOL(sae)
+> +EXPORT_SYMBOL(sae_exit)
+>   #endif
+>   
+>   /*
+> 
 
