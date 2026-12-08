@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772948;
-	b=dpqGCPCRZpqQpfmTohtsjRcq+uj6vJ+n14L0XD/FUQeZ0zCvdmyrRRSuUdqdQYBKIIJ1
-	 g9LkHEfvigcv0imDyrIeCnBhtLbZlu0Q7gRT/1gyWcHOnHMJNrutZkxoxUh5TGn4eV6yQ
-	 LxL+dAuhLHC3qytb+7LADTWv7oIr34gyN1NlFpxRxS/MUk16DYNwrZpTrDDnpvnxpC+QY
-	 Etz+kFAfl5PrwFhTYz0A8dqVKCq/kChN6oVGm54lFPmoShwRJFx9uW9a65s5pNUjA5Exg
-	 XggVr2/aQBiktreICkdnvVeBGbZjXZVEtUKgKMR+yaAfw5J6DeR+amszomrpANHCVqQ==
+	t=1796773187;
+	b=3Lzsh7brYctM4pJ1zvlJ722EpL1eVPLUagMkQgQuW7expY2V9n9cTDcz65Zr1LiaPjLC
+	 U5tc/Nd/1tNXgsvGU5skOqecxTQAaUrft5NAt1gG64rKkk2XFvY1GiKR+0jU0pAiNReE0
+	 vVK+OPR7Rh0/VPqXbPXW4C8GyF9M6SZ/d2uwvkX5ztxbjgYGFwZe5rgXqQkuUkTbS+WpK
+	 z1QQsjW1x/DfRS+mO3rEfSzoZchqT2IRSPDw6j1GBBCkhwb6PEyxXCkLmW8gca1YUMB2U
+	 aMA46AQFNGunQriRzJtD1TbkHV9BCFpvbQQS7/RQ3YbTBYKE8E56d+SmbuoaQoU5Gfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772948;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=;
-	b=srQaH7f3pLRMUKmZQVgL8lMV+nKjMC/8GXT2unlISIvqBkm7njt2La/TLSxDGrmCufkK
-	 jzsz1jqsosb/GvoUU2TgV5Ts5HM1GGqMA9ssxq6m3aJru4yj3UDBF/b69g6b6UifWvRlu
-	 jn/phw/PuJlB3uPEf0VNe3mrnZD2eFsjOrfmbQSC+4AdL1+RUa1+CIywZr+XTXupad6b2
-	 I2ocj+vgrya3KOJa467H1/rt6HgWg13qK2xRN0hGPLYTRLICl0t/P0AgEvp9PdZYbyjpY
-	 jVEc/a0ym7BWC7nlYDlsmY3H8DcPS/+Rzltx5kOkKal1dZfMn/Ao+kWNKhRug2V/JPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773187;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=4s1T3LJI60RIH92KKYo6I8Q13GA9LXW0Mrx0uQgkKGg=;
+	b=AL1NawQZucWE1jX5nmKZEst+nJ864DyujEaAIft6fOJlhyLHSoX1AaZftdUEirtKJ+iD
+	 lorWEr6TqabxxNU29xDBlSRXSeVuHz27c6VDx00LfY1kxn5iaNQMUkLV7XeTVtyqodNHG
+	 MZJ2CTQOX/91m7g8SWNG2wnVfm2+tgsPwfhhapo7tEn1dx3ZT2EGv8WiaQ5yoUeLWZ2Qw
+	 +va2VQi68mAwoKJ8L8FfHh9HduWJeKL0M8Qdwca/JyGXRFa1/jv6wS6Zs9+A0b05ONKjD
+	 cDKRg/rifgVttvs3tvq08GGm/7+0lmNITUjGgZFd7Qs9lDpgxr4zYQbZwaPW0eSjwdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kMTOfSI9;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4474606A31D;
-	Tue,  8 Dec 2026 23:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4474606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE62D606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 23:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE62D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=; t=1796772947; x=1797982547; 
-	b=tXGDjuuwkgz+ScifAsLtJ24/u1eQuiONgtLpm1n6Jm9/VZh7Yy6KskSFSbEVUl8MFLtuVOL2HZe
-	N3YSEw2S6KbjiSngKBlBJSp4V0v5GFaDM8k6ufLIjJecnReVd79S/SuhTs1QB/F6vIPqgaR6q0QBi
-	o/5BpF7yJfKz9ikNuRhA2eR69szEuadpQQkP93F4NfGYyso7Fl79yv3xw/YxbGnF6HrWHLNA8hTBy
-	6Yvm9rIqqvqK24Hxg0nsR9Kudw7zLLbeZ1fMn9chKpjLEbwknp13mD4YADgvGOR1Ci/8R4hioumOR
-	P59WZGYbDp+hZAc0AfzGXNxfaWE15wtbXfEw==;
-Date: Wed, 9 Dec 2026 00:35:28 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Lee Jones <lee@kernel.org>
-Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Andi
- Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>, Juha Yrjola
- <juha.yrjola@solidboot.com>, Syed Khasim <x0khasim@ti.com>, Nishant Menon
- <nm@ti.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Shubhrajyoti
- D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
- linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, "A. Sverdlin"
- <alexander.sverdlin@siemens.com>
-Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses
- in data transfer helpers
-Message-ID: <20261209003528.2cdcd7b0@kemnade.info>
-In-Reply-To: <20261207102746.GA12361@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
-	<20261203183214.1939736-5-lee@kernel.org>
-	<20261206203737.7b7c0c1b@kemnade.info>
-	<20261207102746.GA12361@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kMTOfSI9
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f19a986336so2339715ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 15:39:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796773186; x=1797377986; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4s1T3LJI60RIH92KKYo6I8Q13GA9LXW0Mrx0uQgkKGg=;
+        b=kMTOfSI9jlT/TuWxbuJUBWYNMYL2FndpS58LjoqsZDanj6bKVpUO32QxsryG8e+GeJ
+         C5cmV8Ic8xnRShxF4y6Sruq960hYxeOzkwkfRY+NZn/TeyJNDOy7nf2E9+U8/dqHyyGH
+         /O+m1szZe/45POJuFMruPUHvzlZ3ZZBS+3m3H1AzJoIH1zb9tsjFE2H9z7nr3hzpcEOd
+         bxazuXPpGSyrLA9pcoAwUusK2SL81krXUVulpfqWlNt2uRV7xC/vfRZXR+vUod5ul0mE
+         q6EltaTsOC6bVTqL8RS5FLTfQqO6dfr43qLCFu3PkRUoiBIi1C/H32+HczcVlHNuiNH5
+         rmrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796773186; x=1797377986;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4s1T3LJI60RIH92KKYo6I8Q13GA9LXW0Mrx0uQgkKGg=;
+        b=xDvbVPCLpHlYrzoLn79vyNcQ7zXGBRjvkeZkCXokFD5LmRVGJtxoXUF4M2yH5kkFqB
+         ywyqzHvhEUMwwm+94iKbVCgwFNJVIJKHliICD3p0oBA9nL8kip0SPkP5q6G9vEnIZIYs
+         krtye0tAKa1J3xScJIfqD27DKyOqqahMSisALAvPd6bQd5LfA4pfZO0wibaTzXMWXGXB
+         KcYX+RqxSGex7MskfWrKiPTy4cDPy90kJFihny0X15Q4ePF90C2U5JHnxlqvaRbBqNMd
+         hwNszpS+FwOOfBCDIH6qdHviKu1Xvs4Gsb4mNaoaNa4bhMTxgtbnzqn9DGgyT1m/0sCZ
+         bdAw==
+X-Forwarded-Encrypted: i=1; AL+hErGm7ZjOpqrQq1Tz3dXe9zzOW6JYJ5VayLdFgT47zNvDqjuRWh2TK5TynzyEtXPYrIVrg8kgc5NGPDb9JAk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJpK8R0j4zYCX2cnY2OsO9LMvDG3uXYQvrvw3+BgCXwXwa8ml7
+	d8272bRn7ueQHPVeftk8ibAKKw0w8Qh3SWIu/zhGi6dqDoofGmN86bYYMUo9gQ0Mv7E1fP+o169
+	3iQ==
+X-Received: from pjbmu1.prod.google.com ([2002:a17:90b:3881:b0:3b3:a2d4:ce8])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4e86:b0:3a8:7096:9b48
+ with SMTP id 98e67ed59e1d1-3b86f0ef687mr1336251a91.1.1796773185993; Tue, 08
+ Dec 2026 15:39:45 -0800 (PST)
+Date: Tue,  8 Dec 2026 23:39:35 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,55 +75,246 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208233935.1901668-1-elkin@google.com>
+Subject: [PATCH] PM: hibernate: invalidate handle->buffer on snapshot write error
+From: Elkin Cruz <elkin@google.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, linux-pm@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, linux-kernel@vger.kernel.org, 
+	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 7 Dec 2026 10:27:46 +0000
-Lee Jones <lee@kernel.org> wrote:
+snapshot_write_next() and snapshot_write_finalize() have handle state
+hazards because /dev/snapshot (kernel/power/user.c) persists
+snapshot_data.handle across write() and ioctl() calls:
 
-> On Sun, 06 Dec 2026, Andreas Kemnade wrote:
-> 
-> > On Thu,  3 Dec 2026 18:31:08 +0000
-> > Lee Jones <lee@kernel.org> wrote:
-> >   
-> > > omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
-> > > omap->buf without checking omap->buf_len.  On controllers with
-> > > OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
-> > > one byte past msg->buf and underflows omap->buf_len; FIFO counts
-> > > exceeding omap->buf_len also overflow the message buffer.
-> > > 
-> > > Guard all omap->buf accesses and omap->buf_len decrements against a
-> > > zero remaining length, matching omap_i2c_omap1_isr().
-> > > 
-> > > Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
-> > > Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Lee Jones <lee@kernel.org>  
-> > 
-> > I looked again, seems that 
-> > 
-> > https://lore.kernel.org/linux-i2c/20261203080245.572992-3-alexander.sverdlin@siemens.com/
-> > 
-> > also practically fixes a visible problem the problem and touches the same code.  
-> 
-> Are you saying that you'd rather I dropped this patch?
-> 
-> I have no problem doing so - I just want you to be explicit.
-> 
-I did not look at that series earlier, my main intention was just to
-raise awarenes.
+1. Both get_buffer() call sites store its return value directly into
+   handle->buffer before checking IS_ERR(), leaving an ERR_PTR() value
+   in handle->buffer if get_buffer() fails. A subsequent unaligned
+   write() or SNAPSHOT_ATOMIC_RESTORE then bypasses the NULL check in
+   snapshot_write() or passes the ERR_PTR() to
+   hibernate_restore_protect_page().
+2. Error returns once handle->cur >= 1 (during header loading, bitmap
+   creation, metadata PFN unpacking, prepare_image(), page protection,
+   or get_buffer()) leave handle->buffer pointing at the previous
+   metadata or read-only protected page, allowing subsequent write() or
+   SNAPSHOT_ATOMIC_RESTORE calls to re-enter on partial state or fault
+   writing to a protected page.
+3. snapshot_write_finalize() neither rejects handles that have not
+   entered the data-page phase (handle->cur <= nr_meta_pages + 1) or
+   have a NULL handle->buffer, nor invalidates handle->buffer when
+   invoked prematurely while copy pages remain or after protecting the
+   final page.
 
-There are some more issues found by Sashiko in that other series. Probably
-that needs more cooking than your series, but fixes more, but can
-be easily rebased.
+Route all handle->cur >= 1 error paths in snapshot_write_next() through
+an out_err label that clears handle->buffer, reject subsequent
+snapshot_write_next() calls on an invalidated handle
+(handle->cur && !handle->buffer) with -EINVAL, require a live data-phase
+handle in snapshot_write_finalize(), and clear handle->buffer on
+premature finalization or completion. Image page reclamation remains
+the callers' responsibility (load_image_and_restore(), hibernate(),
+SNAPSHOT_FREE, and snapshot_release()) so in-flight restore I/O bios
+are drained before swsusp_free() runs, consistent with
+commit cd9d27923e16 ("PM: hibernate: do not free the image in place
+while restore I/O is in flight").
 
-So you should not drop your patch, so that this critical thing
-can go in more fast-track.
+Also move the O_WRONLY and frozen permission check in
+SNAPSHOT_ATOMIC_RESTORE ahead of snapshot_write_finalize() so calling
+the ioctl on an O_RDONLY or unfrozen descriptor continues returning
+-EPERM without attempting to finalize the handle.
 
-if you need to add a v2 anyways, you can add a comment like "reported after a disturbance on the bus."
+Fixes: f577eb30afdc ("[PATCH] swsusp: low level interface")
+Fixes: 69643279a88d ("Hibernate: Do not oops on resume if image data are incorrect")
+Fixes: 734eba62cd32 ("PM: hibernate: Drain trailing zero pages on userspace restore")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
 
-I cc'ed Alexander Sverdlin
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
-Regards,
-Andreas
+Thanks,
+Elkin
+
+ kernel/power/snapshot.c | 70 ++++++++++++++++++++++++++++-------------
+ kernel/power/user.c     |  6 ++--
+ 2 files changed, 52 insertions(+), 24 deletions(-)
+
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index fcacc0131599..a6b36377c7cd 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -2792,14 +2792,17 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
+  * location computed by the data_of() macro.
+  *
+  * The function returns 0 to indicate the "end of file" condition.  Negative
+- * numbers are returned on errors, in which cases the structure pointed to by
+- * @handle is not updated and should not be used any more.
++ * numbers are returned on errors, after which the structure pointed to by
++ * @handle is invalidated and should not be used any more.
+  */
+ int snapshot_write_next(struct snapshot_handle *handle)
+ {
+ 	static struct chain_allocator ca;
+ 	int error;
+ 
++	if (handle->cur && !handle->buffer)
++		return -EINVAL;
++
+ next:
+ 	/* Check if we have already loaded the entire image */
+ 	if (handle->cur > 1 && handle->cur > nr_meta_pages + nr_copy_pages + nr_zero_pages)
+@@ -2817,18 +2820,18 @@ int snapshot_write_next(struct snapshot_handle *handle)
+ 	} else if (handle->cur == 1) {
+ 		error = load_header(buffer);
+ 		if (error)
+-			return error;
++			goto out_err;
+ 
+ 		safe_pages_list = NULL;
+ 
+ 		error = memory_bm_create(&copy_bm, GFP_ATOMIC, PG_ANY);
+ 		if (error)
+-			return error;
++			goto out_err;
+ 
+ 		error = memory_bm_create(&zero_bm, GFP_ATOMIC, PG_ANY);
+ 		if (error) {
+ 			memory_bm_free(&copy_bm, PG_UNSAFE_CLEAR);
+-			return error;
++			goto out_err;
+ 		}
+ 		nr_zero_pages = 0;
+ 
+@@ -2836,29 +2839,40 @@ int snapshot_write_next(struct snapshot_handle *handle)
+ 	} else if (handle->cur <= nr_meta_pages + 1) {
+ 		error = unpack_orig_pfns(buffer, &copy_bm, &zero_bm);
+ 		if (error)
+-			return error;
++			goto out_err;
+ 
+ 		if (handle->cur == nr_meta_pages + 1) {
++			void *buf;
++
+ 			error = prepare_image(&orig_bm, &copy_bm, &zero_bm);
+ 			if (error)
+-				return error;
++				goto out_err;
+ 
+ 			chain_init(&ca, GFP_ATOMIC, PG_SAFE);
+ 			memory_bm_position_reset(&orig_bm);
+ 			memory_bm_position_reset(&zero_bm);
+ 			restore_pblist = NULL;
+-			handle->buffer = get_buffer(&orig_bm, &ca);
+-			if (IS_ERR(handle->buffer))
+-				return PTR_ERR(handle->buffer);
++			buf = get_buffer(&orig_bm, &ca);
++			if (IS_ERR(buf)) {
++				error = PTR_ERR(buf);
++				goto out_err;
++			}
++			handle->buffer = buf;
+ 		}
+ 	} else {
++		void *buf;
++
+ 		copy_last_highmem_page();
+ 		error = hibernate_restore_protect_page(handle->buffer);
+ 		if (error)
+-			return error;
+-		handle->buffer = get_buffer(&orig_bm, &ca);
+-		if (IS_ERR(handle->buffer))
+-			return PTR_ERR(handle->buffer);
++			goto out_err;
++
++		buf = get_buffer(&orig_bm, &ca);
++		if (IS_ERR(buf)) {
++			error = PTR_ERR(buf);
++			goto out_err;
++		}
++		handle->buffer = buf;
+ 	}
+ 	handle->sync_read = (handle->buffer == buffer);
+ 	handle->cur++;
+@@ -2871,6 +2885,10 @@ int snapshot_write_next(struct snapshot_handle *handle)
+ 	}
+ 
+ 	return PAGE_SIZE;
++
++out_err:
++	handle->buffer = NULL;
++	return error;
+ }
+ 
+ /*
+@@ -2885,25 +2903,35 @@ int snapshot_write_finalize(struct snapshot_handle *handle)
+ {
+ 	int error;
+ 
++	if (!handle->buffer || handle->cur <= nr_meta_pages + 1)
++		return -ENODATA;
++
+ 	/*
+-	 * Call snapshot_write_next() to drain any trailing zero pages,
+-	 * but make sure we're in the data page region first.
++	 * Call snapshot_write_next() to drain any trailing zero pages.
+ 	 * This function can return PAGE_SIZE if the kernel was expecting
+ 	 * another copy page. Return -ENODATA in that situation.
+ 	 */
+-	if (handle->cur > nr_meta_pages + 1) {
+-		error = snapshot_write_next(handle);
+-		if (error)
+-			return error > 0 ? -ENODATA : error;
++	error = snapshot_write_next(handle);
++	if (error) {
++		if (error > 0) {
++			handle->buffer = NULL;
++			return -ENODATA;
++		}
++		return error;
+ 	}
++
+ 	copy_last_highmem_page();
+ 	error = hibernate_restore_protect_page(handle->buffer);
++	handle->buffer = NULL;
++	if (error)
++		return error;
++
+ 	/* Do that only if we have loaded the image entirely */
+ 	if (handle->cur > 1 && handle->cur > nr_meta_pages + nr_copy_pages + nr_zero_pages) {
+ 		memory_bm_recycle(&orig_bm);
+ 		free_highmem_data();
+ 	}
+-	return error;
++	return 0;
+ }
+ 
+ int snapshot_image_loaded(struct snapshot_handle *handle)
+diff --git a/kernel/power/user.c b/kernel/power/user.c
+index 264c04846374..43d30bab6c87 100644
+--- a/kernel/power/user.c
++++ b/kernel/power/user.c
+@@ -324,13 +324,13 @@ static long snapshot_ioctl(struct file *filp, unsigned int cmd,
+ 		break;
+ 
+ 	case SNAPSHOT_ATOMIC_RESTORE:
+-		error = snapshot_write_finalize(&data->handle);
+-		if (error)
+-			break;
+ 		if (data->mode != O_WRONLY || !data->frozen) {
+ 			error = -EPERM;
+ 			break;
+ 		}
++		error = snapshot_write_finalize(&data->handle);
++		if (error)
++			break;
+ 		if (!snapshot_image_loaded(&data->handle)) {
+ 			error = -ENODATA;
+ 			break;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
