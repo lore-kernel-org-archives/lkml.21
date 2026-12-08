@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.0.225.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720413;
-	b=PYwRNKE6evMiOLNhIBv4Db+QEueg9Z2tKMwcWZJy3HGQUkOl9lcwKE+J8ey3ZnPWJ8kB
-	 6lnrBcJEcsg1oR6dF81390F1K7Vj4HXMaCgNSOrqZ3l0MCgtd8aXWB/cLG7FP91flIqgf
-	 2F/00cJEkB5eZqvHDmNXNOQXRrgOobjUao31mgWw8noLZ9PPaacuG796AVVJtaqcxUlZD
-	 2+uaCXEgkz/A+iDXvuraI/QJa4U9CZA5J+h2Px5IfShIFo8/T7PHNx2E22QiwBPoj5Zs7
-	 yHbw4mhF7cxpifkhu7qcKKIPG8HRw3ttqGFdRDo1scFVaQktVMKegON+XQLyuOofKkA==
+	t=1796720440;
+	b=GNniOzA1lQKbt5siiK9TNkGnnmEW+zEckif9QKhLrUNeIfOQ3adFzGB/q8kuZq8YDTST
+	 /llhLqJvIx8aqqub3ZeUtzPprpTiJ/nYZeBvt1ajxHbF3TVLCO2ML9538yJJVAS25ipfb
+	 +B4dkqCgnZKcAGaU8AkaaNPBtnW/z9yrTPPxmmYByH5ZIgjxm2O93FkUwFDRWITIxqsIi
+	 axFdBapzeHyn8lrO13nfKVh86HHBgxql2SOQixcHLWPypMScONzN3BpR9biPOJAddu58x
+	 9yBI9yUIGobmcAWtKZgV5d/Cj8cLRR13RyckWKZk+xnpR/Vd3/z6kb5hg/UjcRpNtLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720413;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-SRS-Rewrite;
-	bh=eNuFCalnCy+41qqqsll/aJnEPXD8AG5ZSurncMUte9U=;
-	b=3p8LbIes5Kg0WliTBRutfOiHX9G1sgvUYGgC0tRS2zfOvv4EDfFFGwmjSVC/St5kwLFG
-	 sCkKuPBlxuGXe9ZguwZkvk798lROOpuezzpiurecpMY1jhy9DKTp8K05QhGL2ZDrxD0q2
-	 45QrIkjXC1lwVTW9KJvXxFbnLp+I3mPuajUjNLe4Xh8hhZ6i/DfecOEDJmfdYZTeQYDT0
-	 x7KeTV1lj79qEszEakUJK22V9WYaEq3MnpEIw26yU2CUgiuKDAKjHWsaaAbs5WyRGYerw
-	 UCLWG62+J68JeHtWI+MgRMZ0IqAc9xr4RqKfUuMNb6/1T+Na0pnePZrvh9Bl96/v2CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720440;
+	h=DMARC-Filter:Received:Received:Received:X-Eyou-Smtpauth:
+	 X-Eyou-EnvelopeSender:X-Eyou-From:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Eyou-Sender;
+	bh=OmKg7mHjz/fgQjZKfWTtCmVsuYwkNSXynmp9zBTHaow=;
+	b=2+b2jFcMO/loUySjo2SAeeisBljBUjv5EPaL3ssuame3G5E4/Dh5hGacQpxPPanhGjDd
+	 dQyQGKXU15qHxy/8kghQRvDyLB+yAGqWQ632ctFadS36MEGaDBoYNNFw2MhEQzWVAVOqd
+	 460YLA2v5Cl0q4zpEs6S0k0Uv15Pj0ntdjwH5eZ7gkkQ81cj3sMxwVJdMbAVVPe+ClXZp
+	 PW5JeNtfk5GXRdHN87SGUJEkQ1QH3TzDE2zxcbSPgoWXMNoAHHvLQmr33f7RLm3B8sugz
+	 8d4x8XjZpkGzP4OGvG4ehnbUSWJwT5yeBlJvDeYa6xtbVvpJGg0rwTmU5ferfXXGGmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fhB4pH2X;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACEC606A31D;
-	Tue,  8 Dec 2026 09:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACEC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fhB4pH2X
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Transfer-Encoding
-	:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=eNuFCalnCy+41qqqsll/aJnEPXD8AG5ZSurncMUte9U=; b=fhB4pH2XFlGIY1ZZI7xqMQXGqM
-	wp1DXq8pmdsH/3yonaSVKbNYW6BsjYYQnAVA7E1slgcIcCWHGoRrd2Gmoa8pMsRJj+NN+W/opOJJy
-	j3fFwfJs/nwH6topsfLwdzNHJ+UFJX5PyuWRYJ2Ptr1i51nfS7habYLpMFVslqz/DN3DcteDjsNy9
-	PWMWivRcx9MYU9iVJ7alCalxgXO9EgK7iPH4PLtVcoVIRYwDyKvkNE2vI2Lj/7kK0LW2s5RE938+8
-	ZWPKO0f8rDNEBYhB1PnGYKl9O9NPX4b8xK7+qLfS68OD1ibkO80a9xMENm2eLmnJojRpBcl5nz2Wo
-	+TYcdF4Q==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xar3U-00000008ZZC-1mh2;
-	Tue, 08 Dec 2026 09:00:12 +0000
-Date: Tue, 8 Dec 2026 01:00:12 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Zheng Shuhao <viennaoffh@gmail.com>
-Cc: hch@infradead.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, cem@kernel.org, djwong@kernel.org,
-	hemanth.selam@gmail.com, shinsj4653@gmail.com,
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
-Message-ID: <axfHHBJd5TmT2HTP@infradead.org>
-References: <179630412330.565.9260762935217160800@gmail.com>
- <axKAfM1uEnYL5x_n@infradead.org>
- <179644866020.268.4885883217145755379@gmail.com>
+	dmarc=none header.from=zhaoxin.com;
+	spf=pass smtp.mailfrom=zhaoxin.com;
+	arc=none smtp.remote-ip=210.0.225.12
+Received: from mx1.zhaoxin.com (MX1.ZHAOXIN.COM [210.0.225.12])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5E55606A330;
+	Tue,  8 Dec 2026 09:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5E55606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=zhaoxin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zhaoxin.com
+Received: from zhaoxin.com (unknown [127.0.0.1])
+	by mx1.zhaoxin.com (MTA) with ESMTP id 4jkCbz0tG5zbKS9k;
+	Tue,  8 Dec 2026 17:00:31 +0800 (CST)
+Received: from zhaoxin.com (unknown [10.28.140.201])
+	by mx1.zhaoxin.com (MTA) with ESMTP id 4jkCby3gxrzbKS9k;
+	Tue,  8 Dec 2026 17:00:30 +0800 (CST)
+Received: from zjh-os.tail77a255.ts.net (zjh-os.tail77a255.ts.net [10.28.44.129])
+	by zhaoxin.com (8.30) with ESMTP7612292034a3f09bc25ef0fbdf16513b
+	Tue, 08 Dec 2026 17:00:28 +0800
+X-Eyou-Smtpauth: jonaszhou-oc@zhaoxin.com
+X-Eyou-EnvelopeSender: jonaszhou-oc@zhaoxin.com
+X-Eyou-From: Jonas Zhou <jonaszhou-oc@zhaoxin.com>
+From: "=?UTF-8?B?Sm9uYXNaaG91LW9j?=" <jonaszhou-oc@zhaoxin.com>
+To: yi1.lai@intel.com
+Cc: oe-lkp@lists.linux.dev,
+	lkp@intel.com,
+	linux-kernel@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	linux-ext4@vger.kernel.org
+Subject: Re: [linus:master] [ext4]  2a837444e9:  stress-ng.fiemap.ops_per_sec 35.9% regression
+Date: Tue,  8 Dec 2026 17:00:23 +0800
+Message-ID: <20261208090023.2468779-1-jonaszhou-oc@zhaoxin.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <202612070849.24682aa9-lkp@intel.com>
+References: <202612070849.24682aa9-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,21 +63,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <179644866020.268.4885883217145755379@gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+X-Eyou-Sender: <jonaszhou-oc@zhaoxin.com>
 
-On Sat, Dec 05, 2026 at 01:31:00PM +0800, Zheng Shuhao wrote:
-> > The email format is a bit odd.  It obviously is a reply continuing
-> > the previous discussion, but it breaks threading and adds a new subject.
-> 
-> I was told that new versions of a patch should be posted in a new thread to avoid mess. Sorry :)
+Thanks for the report. I tested 2a837444e911 against its parent,
+291cccad437e, and could not reproduce the FIEMAP regression.
 
-Yes - but the patch submission itself is not the place to continue the
-discussion, as the patch will be the record committed to git.
+Thanks,
+Jonas
 
-> But is it appropriate to do so? It does change the original semantics to some degree — is this the kind of change I shouldn't be the one submitting?
-
-I think it is the correct thing, that's why I suggested it.
