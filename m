@@ -1,78 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725692;
-	b=IZVninE5jALMOpuUduNrPYfaXPWBa/lTYHn+6MhYgCBoO+Ah67iZML4g1Mvs6tvTD396
-	 Z9YNTZ6BQrQz/MylQ1dYAetY9LXpzJ9sq53VVto8mgn4gw3s7DlPp8K0vzAkAXDCLjMt4
-	 X/BfxgmEgFHdzDMslwzkbqMCJlPDouc/g9pR1GJ+ue+rQE18BYUcFKTSQDBG1VYM8OX9V
-	 Ux75L85ogz0WIJglSRmiKMiGGxXi2BZBGcbfcyIscHMAAc8HeeD1SZMjYDUPVL79Hs+D1
-	 DxhLCJp4XN3RkbMRlcIA2Eyg6sQ90ohBE2kSB3ns3CoJYKBioEryCiye1GVEiAg3JUg==
+	t=1796725735;
+	b=zdEjGkNoRihRIzpZLmc4UcuG6ziuXjdkslM4ungZUxOTvwaQdj9IhkVpON2vDaeu9x8W
+	 Jdl36II76I1f9cZCfrREVntCXQIdt/0ndl9Zz811jDTCnJpXCdGc2ZypYVyWAxEOHUwfw
+	 KkcRoEnwYazKLogV+JEH7JazN5HmB4rualwGf9mEVYDMWoMtZt8CQzW+MFFwQJbDQ3gRS
+	 a6nhobqEpA/jkGEZBdyqh1C/W4R31z2+jQpzUe65GPUppCvgWkpXrkN3TBdSfgCxqf9AE
+	 Lo28msbcYnsJtCzLIOGZ+Uq2c1xylb9hjolKhGVvAd4ut1ZVKIpzz4OI8cuxC84pW1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725692;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=RLUl0fB46JNQR7XnHt3UM0ObyT8xeEX17UabzzwbAJs=;
-	b=BjeLkRN2CCwxMjewzALRMBeKBkPXbd9PgVtjLIHNSd2+W6YQMg00TPBcBtDoaP5M9tbK
-	 iJGLYL0QIY48SgRLEUVynI/Y5zORkKTLH4CUn41W5NKvXJL6yEho+mdwtmKWPUuqRfRRd
-	 Cvok/6k9ea/eTvDUJKd3geYhwhDnld4XH/6CbT4tGeHF0V1C0xRnTuYPgSqEslcxwsCy8
-	 R4IKn7L+okfS+PGlcz9D6QiIov9BiwJdYpjpqaZzVWVwTGWpYfD/VEoNUnPxaGDNAo1Zn
-	 Hgfe+mQuW83VatXg9iEfgdk/hyfaglV9Qwkke0wW7LAhJ9g5n+VmrJwVkVPOcT6wUSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725735;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=0aXEoY4y0r6Q1XYCpdVZxFCW83EYotbK92rENwrAlYg=;
+	b=asJLrKZumywp7NnzSnDev6y3d69e7vUgSbF74rPX12hXEBxSZk5mYdPyt/OU3YxvrB0w
+	 0dweY81JvfNR+odjd8KPxHXPkhyXnfMiIKNB9oiF62jVKHf6oNcvObKb79UFc8V2mv7z7
+	 sXRDdVrNYXiV4znUHieT9hRbaPFasUIOASrm7nhLllMtkg9OTutG15C4mFBEW99N8d9Fk
+	 hr/IuFYDTSJKrxJRBPK40wG1UwNct2obd/e6O7bPZok/o0D1qRsAAWtu1bVzjIycsUesu
+	 zdzIyLcX54rw1HSCQJHJL0hp3x8P25M2DU+LIXK2GwoUVpnt0d7n+JV4PQ4vCILF8DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	arc=none smtp.remote-ip=212.77.101.9
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC67606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 10:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC67606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
-Received: (wp-smtpd smtp.wp.pl 46562 invoked from network); 8 Dec 2026 11:27:52 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796725672; bh=RLUl0fB46JNQR7XnHt3UM0ObyT8xeEX17UabzzwbAJs=;
-          h=From:To:Cc:Subject;
-          b=cDWWz8xAHTDiJk+Rtko7o+3UI+cISk9T69PBjGbC7be13iTaGrV4W56oHxL3tGRPu
-           tj427MAVBLh+NmIez9Xv3XAGSshWDKJe5EkeCbxPt8qYHg2dcnZO6HjPxhg6iEnXbE
-           PzAatc56IWlDXN103jQkLxVlu+7qHvrercmOXMesCORn+H2jzNBPQEz2z8+73gjNrb
-           f3w11LgcsTMznG6/6Ynry6X1TUsUH6wQUGC1dUQQlF63RENXx/WYBFmzpBhESN4COX
-           BU3+1sCKJQh7CRTxXJ46CdScfqxv9tFXH0AE8zpuKhfCkOm9kusILocYSGKqi4Ems4
-           9uEn5oCb3XfUQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <david.laight.linux@gmail.com>; 8 Dec 2026 11:27:52 +0100
-Date: Tue, 8 Dec 2026 11:27:52 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, deduce@gmail.com,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Yaxiong Tian <tianyaxiong@kylinos.cn>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Mitch Hen Chez <mitch9654@gmail.com>, linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] ftrace: Drop weak function locations of modules
- when loading them
-Message-ID: <axfbqM9a1IV-qRjg@wp.pl>
-References: <20261206-ftrace-mod-bsearch-v3-0-2c94043621d6@gmail.com>
- <20261206-ftrace-mod-bsearch-v3-2-2c94043621d6@gmail.com>
- <axbZLf14HnDcko0K@wp.pl>
- <20261207181941.3384cac2@pumpkin>
- <20261207133246.566a3ae9@gandalf.local.home>
- <axcMzCDtSkvU_6Oo@wp.pl>
- <20261207151259.6856a23e@gandalf.local.home>
- <axcevklltJ7smt4e@wp.pl>
- <20261207233121.3be2a7f0@pumpkin>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370CF606A31D;
+	Tue,  8 Dec 2026 10:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id A89BD68D09; Tue,  8 Dec 2026 11:28:49 +0100 (CET)
+Date: Tue, 8 Dec 2026 11:28:49 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: ernest.borowski.git@proton.me
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+	Baolin Liu <liubaolin12138@163.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v6 01/16] iomap: punch out a run of clean blocks in one
+ call
+Message-ID: <20261208102849.GB3525@lst.de>
+References: <20261208-b4-ntfs-delalloc-fixes-v6-0-90dd30989711@proton.me> <20261208-b4-ntfs-delalloc-fixes-v6-1-90dd30989711@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,90 +56,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207233121.3be2a7f0@pumpkin>
-X-WP-MailID: 31fa0ee5a2eb124ea1c7a3d6100abef2
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [kdNE]                               
+In-Reply-To: <20261208-b4-ntfs-delalloc-fixes-v6-1-90dd30989711@proton.me>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Mon, Dec 07, 2026 at 11:31:21PM +0000, David Laight wrote:
-> On Mon, 7 Dec 2026 22:01:50 +0100
-> Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> 
-> > On Mon, Dec 07, 2026 at 03:13:09PM -0500, Steven Rostedt wrote:
-> > > On Mon, 7 Dec 2026 20:45:16 +0100
-> > > Stanislaw Gruszka <stf_xl@wp.pl> wrote:
-> > >   
-> > > > > Now, I forgot what's the issues to doing sorttable and removing weak
-> > > > > functions to module code at build time. That would remove the need for this
-> > > > > patch set.    
-> > > > 
-> > > > One possible reason is the build-time overhead. It has to be done for
-> > > > any build module (or some program has to be run to filter modules
-> > > > without weak symbols).  
-> > > 
-> > > That wasn't the reason I had. It needs to do the work at runtime too
-> > > (sorting the tables). The overhead of this is really small for build time.
-> > >   
-> > > > 
-> > > > What I'm proposing is essentially like:
-> > > > 
-> > > > #define __weak		__attribute__((__weak__)) notrace  
-> > > 
-> > > Yeah, but this then does make it impossible to not trace weak functions
-> > > that are not overridden. It may not be a big deal for you, but it removes
-> > > the tracing scope.  
-> > 
-> > Yes, that would make them impossible to trace. But we are talking about
-> > only ~30 functions. All but four of them either return a default value
-> > or have an empty body. It might also be possible to make those four
-> > functions non-weak by using CONFIG_HAVE_* options, but I haven't checked
-> > that.
-> 
-> Aren't those the functions that are overridden my a real function (with the
-> same name).
-> The ones that aren't overridden still get called and you might want to
-> trace them..
+On Tue, Dec 08, 2026 at 02:22:35AM +0100, Ernest Borowski via B4 Relay wrote:
+> "ntfs: punch out the delalloc reservation of a failed buffered write"
+> later in this series needs this, so it goes to stable with it.
 
-Well, yes, my concern is the cost of keeping those few functions
-traceable.
+This doesn't really  into the commit log.  You'll need to watch out
+for that.
 
-> I'm not sure whether you can use a weak symbol inside a loadable module
-> as a stub for one that may be in the kernel.
-> I'm pretty sure that works for userspace shared libraries.
+> -static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+> -		struct folio *folio, loff_t start_byte, loff_t end_byte,
+> -		struct iomap *iomap, iomap_punch_t punch)
 
-FWICT a weak function defined in a module can only be overridden
-by a strong definition at module build time. So from the .ko file
-we already know whether the weak or strong definition is used.
+Keeping this helper would improve the code structure I think by better
+separating the cases. Untested updated version below:
 
-What is causing the problem, and being root issue here, is that
-the linker leaves the weak function's code and its corresponding
-entry in symtab.
+---
+From 450a473b63734d44932f433b8ce71b1912b1bd6a Mon Sep 17 00:00:00 2001
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Date: Tue, 24 Nov 2026 00:50:18 +0100
+Subject: iomap: punch out a run of clean blocks in one call
 
-Regards
-Stanislaw
+iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
+block of a dirty folio.  A file system that reserves delayed allocation
+space in units larger than a block can release a unit only when one call
+covers it whole.  ntfs reserves whole clusters and uses 512 byte blocks,
+so with 1 KiB clusters a buffered write into a hole that fails after
+zeroing the first cluster of a 4 KiB folio leaves the other three
+clusters of that folio reserved, and writeback later allocates them.
 
-> David 
-> 
-> 
-> > 
-> > > There's already work to remove notrace from inline, we  
-> > 
-> > FWICT there are tens of thousands of inline functions, so that is
-> > indeed a big deal. But weak functions in modules, IMHO, are not.
-> > 
-> > > don't need to add it to something else if there's a better method.  
-> > 
-> > I hope that method will be simple and fast (no code is the simplest
-> > and fastest code ;-)
-> > 
-> > Regards
-> > Stanislaw
-> > 
-> > > > [But have to deal with possibility that __weak can be used on data,
-> > > > so introduce __weak_func define and use it for module weaks functions]
-> > > > 
-> > > > This should eliminate the need for handling of weak functions in 
-> > > > modules, both at build time and at module load time.  
-> > > 
-> > > -- Steve  
-> 
+Pass each range of contiguous clean blocks to ->punch() in one call.
+The clean blocks at the start of a dirty folio join the range that ends
+there, and the clean blocks at the end of the part of the folio being
+scanned are left to the next punch, which also covers what follows
+them: the next folio, the gap to the next cached data, or the range past
+the end of the scan.  Otherwise a clean 1 KiB cluster that straddles the
+end of the scan, which stops at the block that holds EOF, still goes to
+->punch() in two parts and stays reserved.  The blocks left over are
+punched after their folio is unlocked, as the range past the end of the
+scan always was.  XFS and ext4 punch any range they are given, so for
+them this only means fewer calls.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/iomap/buffered-io.c | 65 +++++++++++++++++++++++-------------------
+ 1 file changed, 36 insertions(+), 29 deletions(-)
+
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..d847b807a4ea 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1350,33 +1350,38 @@ int iomap_fsverity_write(struct file *file, loff_t pos, size_t length,
+ }
+ EXPORT_SYMBOL_GPL(iomap_fsverity_write);
+ 
++/*
++ * When we have per-block dirty tracking, there can be blocks within a folio
++ * which are marked uptodate but not dirty.  In that case it is necessary to
++ * punch out such blocks to avoid leaking any delalloc blocks.
++ *
++ * A file system that reserves space in units larger than a block can only
++ * release a unit that one ->punch() call covers whole, so pass every clean
++ * range in one call: the clean blocks before the first dirty block join the
++ * range that ends at start_byte, and clean blocks at the end of the range are
++ * not punched here but left to the next punch, which also covers what follows
++ * them.
++ */
+ static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+-		struct folio *folio, loff_t start_byte, loff_t end_byte,
+-		struct iomap *iomap, iomap_punch_t punch)
++		struct folio *folio, loff_t *punch_start_byte, loff_t start_byte,
++		loff_t end_byte, struct iomap *iomap, iomap_punch_t punch)
+ {
+-	unsigned int first_blk, last_blk;
+-	loff_t last_byte;
+ 	u8 blkbits = inode->i_blkbits;
+-	struct iomap_folio_state *ifs;
+-
+-	/*
+-	 * When we have per-block dirty tracking, there can be
+-	 * blocks within a folio which are marked uptodate
+-	 * but not dirty. In that case it is necessary to punch
+-	 * out such blocks to avoid leaking any delalloc blocks.
+-	 */
+-	ifs = folio->private;
+-	if (!ifs)
+-		return;
+-
+-	last_byte = min_t(loff_t, end_byte - 1, folio_next_pos(folio) - 1);
+-	first_blk = offset_in_folio(folio, start_byte) >> blkbits;
+-	last_blk = offset_in_folio(folio, last_byte) >> blkbits;
+-	while ((first_blk = ifs_next_clean_block(folio, first_blk, last_blk))
+-		       <= last_blk) {
+-		punch(inode, folio_pos(folio) + (first_blk << blkbits),
+-				1 << blkbits, iomap);
+-		first_blk++;
++	loff_t range_end = min_t(loff_t, end_byte, folio_next_pos(folio));
++	unsigned int start_blk = offset_in_folio(folio, start_byte) >> blkbits;
++	unsigned int last_blk = offset_in_folio(folio, range_end - 1) >> blkbits;
++	unsigned int blk;
++
++	while ((blk = ifs_next_dirty_block(folio, start_blk, last_blk)) <=
++			last_blk) {
++		loff_t pos = folio_pos(folio) + ((loff_t)blk << blkbits);
++
++		if (pos > *punch_start_byte)
++			punch(inode, *punch_start_byte,
++			      pos - *punch_start_byte, iomap);
++		start_blk = ifs_next_clean_block(folio, blk + 1, last_blk);
++		*punch_start_byte = min(range_end, folio_pos(folio) +
++					  ((loff_t)start_blk << blkbits));
+ 	}
+ }
+ 
+@@ -1387,16 +1392,18 @@ static void iomap_write_delalloc_punch(struct inode *inode, struct folio *folio,
+ 	if (!folio_test_dirty(folio))
+ 		return;
+ 
+-	/* if dirty, punch up to offset */
++	if (folio->private) {
++		iomap_write_delalloc_ifs_punch(inode, folio, punch_start_byte,
++				start_byte, end_byte, iomap, punch);
++		return;
++	}
++
++	/* Without per-block state the whole folio is dirty. */
+ 	if (start_byte > *punch_start_byte) {
+ 		punch(inode, *punch_start_byte, start_byte - *punch_start_byte,
+ 				iomap);
+ 	}
+ 
+-	/* Punch non-dirty blocks within folio */
+-	iomap_write_delalloc_ifs_punch(inode, folio, start_byte, end_byte,
+-			iomap, punch);
+-
+ 	/*
+ 	 * Make sure the next punch start is correctly bound to
+ 	 * the end of this data range, not the end of the folio.
+-- 
+2.53.0
+
