@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744947;
-	b=KMxMbHOTg6MIzKafz1C2P8DerFRQtSR7dCCFit3hEFe75DIHvyI07kGV3VY3c7bnJJLO
-	 DHP+PRd4yMeIkD1FlPpFT0aeO3ELIeW6j42GUw0sJ9Vb5qggncnNixGXOBoVRnSAZV6Di
-	 21NOyuexrHv28Ps5F4lWj8+MoO8hNd8uGZOtjVFnAmx7vOPuUoXLaERQMV1Adj1wQurni
-	 nnzwBTGieB9Je3drtAONBqrOKFm0iKLoMnGRwLix2eVKQIMs/7fenPiGy16VBpBdoMEGf
-	 ZfDDf4GKR//mX0KM3kxToNlYkEu7mJhywrsYDYGDTdCipjPuISzcKyXbg7/OcpWrhBA==
+	t=1796745000;
+	b=et7c95Lyn4AwYLvJf1Lq+m+JgrrE//bMCbXtw1nYid0Aj+Bhbfzm+W9hwbrfIOr5Q/le
+	 tlHp4D8HGHV7OVf8I4SKw5SDUuQWwHJgcSAm5tZQ0EGnBjj8wjz9fpdthaPQ5XA9EFuZn
+	 2rTvb65EUN8F9JPG9dpU1feJ+3A04/TgrkWJsBzUEoUl3or4zhOFGd+GBr4VSTC+9qgeE
+	 ivsKpskZg8zxDTgIweHbyjLsdy4U0Qb2nmwuNFMDavyhPEtsg82WhnPOPsvrT4CWsExAt
+	 yVGpGbyr1QsBMRBg0k+8aQB/Vx4KSVw5Wc7CfYvCtCJQE3uDbnEYVlqvP5jMxoUEZEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744947;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CUVPzlx8ANeGahr8r5uk4IIVhlhD35ZTpOkk0+k3bn8=;
-	b=dlb/2V+foPNiLESlpzpef5X0bT5Nt0m+jKs2X2eJ9RDythynGSyrS0+S73YDemi9y7pN
-	 QyKWEOg4ITqem9plZW7TfuIUgbaWwHU0GXvIHFE0pg6V0nJBSO8pyTYNn5P74jhvNnxqV
-	 ewmpnTRDFcVZEd9t9wvLrUttsbOIayBkWCHM+G/PsZr+MeRjH1B7az0ktbCWGK+bEQxFi
-	 4Cqrh0cpS750kfv6Cv468QsM+Nixp/PhD0Zfnku3kV/R29qvszoSEMPbQU9bNWoFSHedM
-	 zWU+EOdDzELJiSw6+1SaV2k7WNnUa8JDZwGhojdgO5shaMbdA/4osT7+fCsSYxRdJ9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745000;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8E2/4HztQdtISEv5iP1zb+Y8AhsIS+HjZz2WTAIG3CU=;
+	b=GI9nLKtW5ZoCWUa0VntGIqetlLMqyjzH2nbtuuefWILpRYUbFM4TuttLN26C5EYL8s09
+	 B1yqUBB7RusgYFD+PlkhqqXI/yH565cX2nVStN6Xvan/Mb2vpLU60UzR4E5OGHS9mWrj4
+	 3knHCv6IACVFaTOpVbBNMi0c/0VKyOq7PEMrkbVrbNmC1M6cqRWXLk8Y9n73Opm8mUhTU
+	 Ge9hj+g1R99PQHgpvYHKj4NSkRWC/v+4FiQHk2VC45/BMVTihZegoZNhbFdfuv64QN6qg
+	 rbGC5LVnisc7uURf9QqnDDkpWVVYnYGIY2Mn2hm1v2RXa6tn3bLiwrtgpmRwTpylG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksiat8Z3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es9LJoNh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC4F606A31D;
-	Tue,  8 Dec 2026 15:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF84606A31D;
+	Tue,  8 Dec 2026 15:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksiat8Z3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEF71F0092B;
-	Tue,  8 Dec 2026 15:49:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es9LJoNh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14C61F00936;
+	Tue,  8 Dec 2026 15:49:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744946;
-	bh=CUVPzlx8ANeGahr8r5uk4IIVhlhD35ZTpOkk0+k3bn8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ksiat8Z3ChZRaTop93ZLjKBIpd+OEhmYhGks4MkTIwL6HH3l7SbAx/KpCJRYe8vMg
-	 Bq0NuM3IBjezKeraZG5EQyuRBhzF7Abbeyon7/VxWrNT/X/jnFmwBF96DzJMOT5G6m
-	 Jh+eGnabk+dk/5aoR+CtldFaL+pE0LFeQkzEA1lAq3GVukZA2vyXUKO77dEl9d80kn
-	 fFkIaiGNrWMjVPRkVEsWe8xqFI8HTfMiUlwMObmk40XjpBFPz5rOnmVh0pEZQ8Sbof
-	 I4XEzN82OggkQs/ttBXVEPOdl9hQK57FxmNaYtd6kb0za1h7umlKT/g86GPUNRjTEg
-	 7sQvYBRjgGhiQ==
-Date: Tue, 8 Dec 2026 09:49:05 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>,
-	devicetree@vger.kernel.org,
-	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v2 1/8] dt-bindings: remoteproc: qcom,nord-pas: Add
- ADSP1/2 compatibles
-Message-ID: <179674494463.407747.11395939042170519685.robh@kernel.org>
-References: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
- <20261201070137.360878-2-shengchao.guo@oss.qualcomm.com>
+	s=k20260515; t=1796745000;
+	bh=8E2/4HztQdtISEv5iP1zb+Y8AhsIS+HjZz2WTAIG3CU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=es9LJoNhtwtUP7vBpqslzLt0NYHc5ulY8dE3Y13r+CrKLckHap+GavhnBTG1PdbeN
+	 kyLatZbGTSR8tMv7uXC9P3515HJia+d9UYLaLF0+Mt4IofhGpPa1Jgu279SoHuWsVq
+	 RjZn8YKlxFtfa12F5dE7+3anO0JoVSDrHc4fChdm2T9Sqb3U5Zh5DeRdQIGw1O3t/9
+	 TNxQ2cyS7qRLRXH5HA8MMIBt6dLCKcKp5rRXvvqugicm4W5s1uV9ZjNYWvdYFWcxhp
+	 CjeK8rnD02X+BQ6D0YDw3qu41VdsrYM1nCyvYd9Bhj4BI8uuUvV02I4mZqdCbogqIX
+	 z2CaRzvXETocA==
+Date: Tue, 08 Dec 2026 05:49:59 -1000
+Message-ID: <5ce23cdb007c0c5d29bc26ab04a1f624@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 03/12] cgroup: refuse cgroup.kill below a threaded cgroup
+In-Reply-To: <20261204184041.1489976-4-shakeel.butt@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev> <20261204184041.1489976-4-shakeel.butt@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,27 +58,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201070137.360878-2-shengchao.guo@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
 
+Hello,
 
-On Tue, 01 Dec 2026 15:01:30 +0800, Shawn Guo wrote:
-> Nord's HPASS audio subsystem has three QDSP6 instances, ADSP0/1/2, each
-> with its own independent QDSP6SS block and its own Peripheral
-> Authentication Service image. Add the compatible strings for the two
-> that are not yet described.
-> 
-> The instances are not interchangeable: the shared HPASS resources
-> (CRM_COMMON clock/reset and the AG_NOC bridge) are owned by ADSP0, which
-> initializes them before ADSP1/ADSP2 can boot. That asymmetry is inherent
-> to each instance rather than to the board, so it is expressed by the
-> compatible alone and needs no additional property.
-> 
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/remoteproc/qcom,nord-pas.yaml         | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
+On Fri, Dec 04, 2026 at 10:40:32AM -0800, Shakeel Butt wrote:
+...
+> -	if (cgroup_is_threaded(cgrp))
+> +	if (cgroup_in_threaded_subtree(cgrp))
+>  		ret = -EOPNOTSUPP;
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Can this test !cgroup_is_valid_domain(cgrp) instead of adding a new
+helper? Then cgroup.kill works only where cgroup.type reads "domain" or
+"domain threaded".
 
+Thanks.
+
+--
+tejun
