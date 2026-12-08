@@ -1,123 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690426;
-	b=N5lylrgcgh9xyrkToBkZbcU0r14imiO2mlrr4hv0cO28KNH+od6xVRPtC3QzhfMVgsgY
-	 Zxod0uQ0h8iyVWTJUW6g7nNBO3eefNMQDcDSOCM3KoWbJLxXLebXkid4auxluit7ZbXJA
-	 cUSApCyiDX8IjR2W5wjTgkMMJ/9mHIl+l8ulqKDm2Pg+nYPeGr17tj4G9USmPhCgPOjPv
-	 lfMglaOaiqcAeYvDip6UZfxeZ9bMTfJqsVuvIkwdIIZciG9mH36t29BD6CMK8J9BrMovS
-	 k/pxCjMZynCEkp4acr91lchlzhPh3BnKE6NMhaxZHSGCAYsx8GZzFUQRPlMOlZmGePg==
+	t=1796690534;
+	b=aKBKwjrKQqmYXRhMddyc4pAIoLYxD9RfHs46ej5/z8jWOQ5D/8iBQOV3wxmZPIgZ3QqF
+	 /hEPamOLr0Npyhi8Ltbn0mzLTMKiXwqOPcqKuPK5iGZ5DqpiREUfBme5BCVF/7OuAADyW
+	 A94t4OhcJHQoy9mzEEuUT2e4Z19PK7zS+KjPBKP0YuS2Zjaz37VCkMv67vPZP9T6o1nkE
+	 X6Pb6XVxt+QNdjYAMsY7CXOoxTrsCrceUYqUvVPgeWBe/maJ/akkj/ATi+K48VGc1qSrO
+	 OCQ8pf7lrwq2G/UJHbta5ujAQWZeKLx4vXKY+x9KuvBzlxnuR6osqvOt64sbesjNT/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690426;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=iErYeBgwPPaWQ+YGzkXXJpgIil/OOgfL5oau0EnXHi0=;
-	b=I+BAE1XZabPLNBm7iQWi4kiZzU5HlPnIjy1JVYlwqtQcDKirkrRPiiWUo2nVdeXV65uX
-	 7/bHq5+3CgeayQPFlqoRO9r1HuJ5lhSimkekRFXbZU1rXFd2PDaVjPVNyTsasmBQxANuV
-	 0j6pBE3n02p+1wuB4L9z6vZhEScjTfylRm8PpR37CzsqAq5gqSPplLBPhRgSRdcUJNkdY
-	 69MDgDBlQtxl1lQYXFfh8Vt3ZYpRWU6Q6LrZpMfOEtDxhn4IQivMIwVt9Fk/KrxfSU237
-	 f2YC7WnphsyiyUaTPr4T8YLDGsJ4XtkPRMUxKVa1vIQ5n6hLf6FpLTwF6fFortyGKQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pAG3JpD/3PS6U9RTwosN6b6aS0fwHI+wEGz/Gt/tTmw=;
+	b=lt1N1tEa2kw/PB1hdiHMT/94fPaDQJJq2fJw0CW3kTEQqFc6JB5CAPzftWb3JVP++rRL
+	 Gw7dKtbbLzxkQuRKcBpLz1JYVYCPqwoDJVKylpqpKlyu0K/heJe8OmkdxIQN+qC86oMwb
+	 Lc443k7b/I4AoJpkY3vPdmwo6QfbBKj2BHjpwgIrHw7lX/8rIrTNMvuiBigPL3QbeHe6i
+	 KfTV/qkukK0u7tOUFWKYOO89p5zhm58o6wajUb74S4noGd0dupxhdJQKAI3UrYBtgiEI9
+	 iYxBpzPhgJnrRQncYmQQCiZNwzb+6MF4aX7F9C0oI/GM69Wnpu4XdunGpRr/wRbnp0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=NDHszGqB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJ5grBW+;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IR8FDSVW;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C308B606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:40:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C308B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04238606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 00:42:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04238606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=NDHszGqB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJ5grBW+
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 00ABB1400122
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 19:40:25 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 19:40:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796690424; x=1796776824; bh=iErYeBgwPP
-	aWQ+YGzkXXJpgIil/OOgfL5oau0EnXHi0=; b=NDHszGqBeUDWwduRYamijFtSoC
-	YdAJNAWMQUz2+hQxW9qqFf3v+jnSQeNzIJxQJ8h4A/gUz3PVxqIOYiJ/bdwnI/Tl
-	r60e7D/dZGjYqkF4RUIMSVaReA4gjFv/WP1HdmuY+OFVdrMG6dOi6PPU171p+cNn
-	SsESYZWL+IPP9+SLQWUR45lkoMydQkSCKfZM0/etk3/Fdbpxc1iU1RnyEahqm00r
-	U/Ba8f5SYHZm+II0NP4dZpDSrMA3zGDznNqeux6LaDjlJgErvw5s4L3WhdGaQTVH
-	DN3HQZGn/N1vx9tVvNab1k2cB7g5xmvVEb0feDspBgG/3wu4rgPU8HknU+8Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796690424; x=1796776824; bh=iErYeBgwPPaWQ+YGzkXXJpgIil/OOgfL5oa
-	u0EnXHi0=; b=WJ5grBW+fcVmUibqTlqc1GyktfMDELN4GB9rcInoeq7FzYKF2XO
-	k99lkZP1q0jSbkLogoJb13dgRTpTvuwk0SzWwZuUDdqBtWje/B0cDTQOKLQqmYyw
-	ZYXylxTPhJDGfzTQWj3TwG2rzWMsFcjEVv6I4WGf28dfqFSwZXfrccoyacg02rvu
-	KTAruhLenE3SQo8MIaNm+JKXKnqAynHvnT/QNtgrLj927bvQIeY6HZYZiuvt12gE
-	j6kOUpz9BYrupCXx8khMVAzbTOzfbxixukK8GNsfz18d0YgKq3jbycRnwtXwkhSi
-	DVKR/XaOj5w2bOJ0tcw1Xe2MN1j3Fd+rQxA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796690424; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:n/LE5VYQpAR6tqpQW2aArAAKRx088x34y5P0DB8G8JQL+HU
-	sGF0tdOopV0aJKsfy2cgQb8Lfeo5C5QBApjOmRmWOk2ViNSOAVZvO9+0awtvDpZ5
-	+uBJc8gOv/KLga3zuuPTk66idQnAzCnR5Xc+yQRzlT0S+i+b1+ucsjP6OAmeBcS1
-	dGycb8TmJyE+rTBif+mXw+Snkr/x0yfseE7aJIBKS1lX+yB0bYLRlqGaFCGs+uCO
-	Ugd4A2c+Qb3sCSYSyqKiYV6Y5J10pu68bl0a2j3hNnegKwRGrDEso4gLgO8cqY/b
-	wvKYxaL1twYe2T3K+t79DMlMz8TtdLGtdo1SozQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IkV44uoBybUI9acyck2sET7Ahmp5JRoz8APw2I/7F3E=:0DeSyO1Ydkp2CQZvgTxoJTujli94zhoZ6MrCNRxxSDM=;
-X-ME-Sender: <xms:-FEXa-qFPya8EiXqmoQoYZuuzttiNba-9_c3nf2ScglK_PRiojcFBw>
-    <xme:-FEXa9_x5VhD5OuJdv8m9gnt5WaqeRjInS2Qa7PtNfwcGHjyfOJMuAwJzkAmub_Z9
-    gLjVeWU-COxvYfk8dhNJ-zhx_PUMzQWY1RQRHCt75NgnhLwtZM>
-X-ME-Received: <xmr:-FEXa31a-WeQRmmAzBzGWoOGQNsklEjZhr4rwvQfqlYN3l3KB6FYYoJO-hFGvHHSy6uenwp-uO4FW0NvkfpJooT82g>
-X-ME-Proxy-Cause: dmFkZTEcfWUVx77iLvu4eDS5fnDbwdYKuaxAqRmP8kOJw5M51yaiLz/bMdwcQzcpQxwdNp
-    KsI3eRc/Pd12GOBVOapX2sDmgB+nKxBMtYGS7630o8He+FGED9m0FyXMfZsior/8DH+yLk
-    58ZWeY4+h8+T4ef/oRzdu+Ed70y5DzX344pkU1OlQpyPAI9NpHuEHyIkn8Xg306rUIm00n
-    ALlqrrqDxx1la/ZNnI3I9e/Rc1UqX7s9+LuXz4rwUNTk81NPNMXOt9F9lKDAikfNRj1bIr
-    A/V21iMUhTsc573OUzzPkPnt111SCGoUDD8khDMkanhjMOa+jdAHgYFhE9PkJfba8cYhKC
-    OVezz3LLuMYm/UzQIk3D8R7mDA+h45F1zxsxfx4h8khFNmbBaTUC/gxnCn4lImQSarUaga
-    Hcz4DvFgV1DjU7SA64YWSVUffot/rUsUKCZ8DHE39IFmssktky3Qxq+KWJyrLmjHmh4NVz
-    F/yoKqDfgCDZDi/v/2N98TLUvp9RGtRicq1chl/KnRHj3BiJPmkL7dwFGUoq9vQVqo60fM
-    rBxaSxJpGzqAyO2tFa0whAAI8skjdpoTy0ZULE9b3A4VVt6VKwXQeYxsR2goskgdCayLAp
-    J8/+Gxjm4WEZcBAI4mKVGLvT1A5Iiix6GOb3kpEMULo3bdry0P0/teZ+eC1Q
-X-ME-Proxy: <xmx:-FEXawl9b8hZYNh8MSd8Jv1tmuqyOJUgvuKsk7u3i67MLicWygswyw>
-    <xmx:-FEXa03wP9oggDvcjckyxhQAgPj5xv-U6t_gU2X2KF79huEJExy8QA>
-    <xmx:-FEXa_hFh8e41J91LVu0UHxjV0MJChgUUVM0nivHpMTZjcp4QxWtrw>
-    <xmx:-FEXayXe0-IoGFNOoDf-WT34jOkIntKt4YYrgOKJG0YEULJBA1KQlg>
-    <xmx:-FEXa6MMffIzO-W_Y5v-9xzO4r9g-g2dcvK90FkmffJGhFPkhoRQv8Dq>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 19:40:23 -0500 (EST)
-Date: Tue, 8 Dec 2026 09:40:19 +0900
-From: Greg KH <greg@kroah.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-serial@vger.kernel.org, linux-kbuild@vger.kernel.org,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <2026120839-debunk-ducktail-ce82@gregkh>
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IR8FDSVW
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1808189b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 16:42:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796690533; x=1797295333; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pAG3JpD/3PS6U9RTwosN6b6aS0fwHI+wEGz/Gt/tTmw=;
+        b=IR8FDSVWgWkfz1N4N8L20ToamOxWrmomdmp6MQlTW6DeDwy2RrUFwC94GwdAues1Th
+         KamEEQiUGH7CzG5kuxfcocY/6NF3QUYwRGBUABt3jaMkWKBLsIpYA9I28ciqVv9FOFe4
+         DOT4LM0Tz+iMtpwVisEqR6aQIqxLuWXBO4Ni7P+QhQhGjTZJmZ9kE2HzKOg/UWf0VJjj
+         MvVO+zocgIVa04TwLaTjgcuBnlxSRw8bgRbaEwQqX05Ttfcq22lqeNq7W1jdXCM7sgv5
+         nYtSuBqD/EbPjFRTHFLhkGwzdla3esZeoomfMjySYeBt0KxctSWtQOkNgDmUbC1RkVwG
+         aqXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796690533; x=1797295333;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pAG3JpD/3PS6U9RTwosN6b6aS0fwHI+wEGz/Gt/tTmw=;
+        b=EMWigz5M0KWbwFV7uF2/5pLGnxZQTzMg5HOrhoWhaATyy/xkrhXoOTf/xkHaXbHTA9
+         X2bDT2axBd45Mxhc6cDwfeHLahTiwv3YyHynhUqt5K5TCKSi9WyxK7bF+P4OuSkBBJtm
+         M6lGMk7ORouo7MCvZwNCmAiplThLgdLjJ+rwEv2aHo4ax0KGqQoCS1o8PxVHNZWUaKhR
+         x1hE9FmH67PfnkjvDImjwCYHt0/xbGhfEMcHdpWH/NevcojSgTmQjJ/zCkY77IW4DovZ
+         DW9efjsb24MeBwC3V/nRkkcmT4+m+FBgYjO16jmFAGZuzsFdnne9y616LFxaSj4Fav0M
+         YJzQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIQHKYg5U0Kl60iHuYKhWoUu6ILRumhaq7bfIwjaKb1YuVzkfUMXN9ZYB1dC2behDlwjdhSQoyfQG0bv4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/LMW698gPYnFiyQtoyDemrdIyNbfoRGDuFetIFbK3fWNDNYZXq
+	g52+LTNZvk2mLC/HKdo9bRNXQdb+LNNWdwH3ydotyXc3y4jQd/A9eX9x
+X-Gm-Gg: AZFdTZepVEddpbUeSNjAIHKIdIgXkJEqfML0lShcvjuw9NvbmqID9WDkRvI3melnta8
+	7JIi/wLMEhskZkMyy4A69wYKICznpyIt6y04fUTCoqptazooNI8CsQvV5pOkK+J2uhkuRFEcBqK
+	NCjA2f5eTfWWnzk88U7FhDmwke72bi6jPCBhUXAz/KlokTF9Rz/SJOzQOIxsJLxY0+V9UMix7kJ
+	fST7rkuKv4IQy/JjELK1phcUoY9J2YQk6QuBbmfTQDOVRcWR5Dxx8LNg7svWknnfq7wEPpPlZZb
+	7SYkX4XRInf+fTctf2y6OMj052N7OmzOJ87PvjKngraZfUuCaO8Vx5Q6GZadd8JiENqmxrZcJId
+	bc6KYCyVVv+yUtEisGW673UNi3/AtMz/+IU2pXnIBWV95v0+8ZkXnBHswkYtwKc0WyrLfQwOlmS
+	hyfik0LMSr8sNxd1gxal4Wl+I7EJM12ERh1/F/7WDJEnT5LbrsuAnVTuJJ91jrflFFzlgl0GnqW
+	fZ92Psv9fd1ICgCth01X9+O3VZoGHigBjllE+u6+APf5ipkyISE/31X5QpsplEhBxKn6aJsEsnj
+	KBhDN/Lazzd7EmuEuyQpqMgDQhTilmCv7zubcPq40BF7dNa8tTOPbjJvJ08B2ipwvzkhe8Oy9Fs
+	gZw==
+X-Received: by 2002:a05:6a00:9515:b0:8e2:c860:db2e with SMTP id d2e1a72fcca58-8e2c860dbd4mr2816781b3a.54.1796690533063;
+        Mon, 07 Dec 2026 16:42:13 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f00f0d3sm6915899b3a.4.2026.12.07.16.42.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 16:42:12 -0800 (PST)
+Message-ID: <fba73d1b-8b4b-4589-9e4a-1405cb365702@gmail.com>
+Date: Mon, 7 Dec 2026 16:42:10 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,54 +93,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207205946.962696-1-sashal@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v5 08/10] net: phy: smsc: wait for LAN83C183
+ power-down recovery
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ shaojijie@huawei.com, runyu.xiao@seu.edu.cn, mmyangfl@gmail.com,
+ hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
+ sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
+ manuel.lauss@gmail.com
+References: <20261202224957.3043478-9-f.fainelli@gmail.com>
+ <179634127797.3146.8972284829578542562@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <179634127797.3146.8972284829578542562@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 03:59:46PM -0500, Sasha Levin wrote:
-> On Mon, Dec 07, 2026 at 05:07:05PM +0000, Mark Brown wrote:
-> > Caused by commit
-> >
-> >    d3b245616fff4 (serdev: handle devices without an ACPI or device tree node)
-> >
-> > I have used the tree from next-20261204 instead.
+On 12/3/26 15:41, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
 > 
-> This is a semantic conflict with the kbuild tree. Since 3727d0f61858
-> ("devicetable-offsets: Include the needed device-id headers instead of
-> the catch-all") and the matching file2alias change, scripts/mod lists
-> the device-id headers one by one, and the new serdev.h isn't on the
-> list.
+> Low priority / nit picks for your consideration:
 > 
-> Adding it in the merge fixes arm64 allnoconfig here:
+> - [Low] The 500 ms recovery wait exists only in lan83c183_resume() in
+>    drivers/net/phy/smsc.c.
+> - [Low] The new smsc_phy_driver entry matches phy_id 0x0016f840 with mask
+>    0xfffffff0 (LSI/SEEQ OUI 00:a0:7d, model 4).
 > 
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> --
 > 
-> diff --git a/scripts/mod/devicetable-offsets.c b/scripts/mod/devicetable-offsets.c
-> index 1ff2fdac71eb3..8aa00a2cd32ed 100644
-> --- a/scripts/mod/devicetable-offsets.c
-> +++ b/scripts/mod/devicetable-offsets.c
-> @@ -43,6 +43,7 @@
->  #include <linux/device-id/scmi.h>
->  #include <linux/device-id/sdio.h>
->  #include <linux/device-id/sdw.h>
-> +#include <linux/device-id/serdev.h>
->  #include <linux/device-id/serio.h>
->  #include <linux/device-id/slim.h>
->  #include <linux/device-id/spi.h>
-> diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
-> index 0f1c93e8cfe80..fbebd441f275a 100644
-> --- a/scripts/mod/file2alias.c
-> +++ b/scripts/mod/file2alias.c
-> @@ -162,6 +162,7 @@ typedef struct {
->  #include "../../include/linux/device-id/scmi.h"
->  #include "../../include/linux/device-id/sdio.h"
->  #include "../../include/linux/device-id/sdw.h"
-> +#include "../../include/linux/device-id/serdev.h"
->  #include "../../include/linux/device-id/serio.h"
->  #include "../../include/linux/device-id/slim.h"
->  #include "../../include/linux/device-id/spi.h"
+> net: phy: smsc: wait for LAN83C183 power-down recovery
+> 
+> This patch adds an smsc PHY driver entry for the LAN83C183. Its PHY ID,
+> 0x0016f840, is shared with the LSI L80227. The new resume callback clears
+> BMCR_PDOWN and sleeps 500 ms only when the bit was actually set. This lets
+> the MII clocks recover before the Au1000 MAC restarts, and is one half of
+> the fix for the MTX-1 reopen hang.
+> 
+> Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
+> Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
+> 
+>> diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
+>> index 48487149c2252..c0713017e54b0 100644
+>> --- a/drivers/net/phy/smsc.c
+>> +++ b/drivers/net/phy/smsc.c
+> 
+> [ ... ]
+> 
+>> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
+>>   }
+>>   EXPORT_SYMBOL_GPL(smsc_phy_probe);
+>>   
+>> +static int lan83c183_resume(struct phy_device *phydev)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
+>> +	if (ret)
+>> +		msleep(500);
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: Low]
+> The delay in lan83c183_resume() only runs if the smsc driver is already
+> bound when the au1000 MAC attaches the PHY. Does anything in Kconfig make
+> sure of that?
 
-So I shoudl apply this to the tty tree, right?  Let me go do that,
-thanks!
-
-greg k-h
+No but that's part of configuring for this platform adequately. I 
+responded in previous versions that the current mtx1_defconfig is 
+inadequate and would need to be updated to include this PHY driver 
+amongst other things being disabled to trim it down.
+-- 
+Florian
