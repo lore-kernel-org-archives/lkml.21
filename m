@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758607;
-	b=uQSiSlFsjMn7xPeaQixp62uX+EnegqqRfSiIqmKJ8gL9mk2Gf1jbK8TBjgDjqOopMjss
-	 uVU8rbJHoF5c8HGeIT/F8C1U/Fp+ZXchN5lj4YRzawiDXIR5/puLKLxqtVzuhRmd/WHLh
-	 iSvXeStXdVIxCEBrM+01j12HE3BUSXevYx6RP8QYq+9CKL7FkRJ5VRQROws01ohHKC3DS
-	 tlJlzZIY4UUm0H8NOgsCeJyGgQjnPaeYNI0OP9rZlPr21zEbyDg8sRBYmLGk4m/Td5/vq
-	 Et0WbZMVHWpvGrOZ4Kkw7wlwv2Pu3jsNKi82Z+yGnKT/bYJLLysy8DS8YFVCCichy+Q==
+	t=1796758610;
+	b=MrjPEcQ9NNrtto/g4BNak1nA+Siw60kHbxNsVxATdroFHz2f0YHXES9VgZNXM9hBE14G
+	 h4QoFFiXB/neRHXzEeBAzAdEzZiSII5FJmGsrLyLnnThOaOvYULrGAnJACFv4sQGLLxD6
+	 9PYh9BSFdwSvNQRsKP6dudAG0oEG2tVR32wO16AVkD1HbL5e1Sou+U35sG9W+hIepxd9R
+	 An465+ADVAjMELslV2TQNrU1oG8H0YuBp28UCdUcdATIrueZEXc+GbHWcDWZ5pCOUmLrV
+	 lMP2gPB1lupFzkUUlIW45OUfWFzWrV9LNMg1gzScfpSaC9I0Th5dQl9TiyWgnYPEmag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758610;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5uXeWPuWZfVAaPuaPPktwaJg99y6h4Tzr5NMeAIBwPc=;
-	b=0Z8vCm6YFMB7ePdyR+cSN9tszHQjUFg0kjVBasglDrOcSzjFwcoMBTHrvKMozUFBCso0
-	 1RrNoLGMP7spZigpwv0WG64/7Alf3x37ydS0GeQF5KJi4wJYXvjRHjq2YKKy0Yx8Ao0HJ
-	 ot5SQ+t8tR119kbcfV1CusPbxqZV7PMPIvWFwp8ZrfWtHkz1Sg9zY2xQe9SWf8XTiDjiY
-	 bhsQOHSR2CJNKMuhaGfinTaF0Q8oznX4qihhWGcLMH6/pm601LSs6yrotumNL9DXOjJo5
-	 h7VL1i8bjPqgIzsrKeVERx/JRY2EOIzd7SRedWcErvpRP2p9NDlUKf7r1R8wXYQVAmA==
+	bh=L+f2N+lvvyLLF5IGUJVcJJH/4B9cwf7P7+KNUm4GJCg=;
+	b=AQo73ElWHAo5JzVI0ow5B4PWsRBa77BljSINmLWcl21b6dtVEDWP7NUzAt5taWTbI3Aa
+	 ztW2n/hETcePHgtbQ5X8KJvlfUO13Dt4yhtFHCMXyLvRQ+0DvFI5G8WXH+DXu56fRFzeQ
+	 nCMEPl/RdJ+zbsfCBuKzoMG0SuwKQAp1pkVNHZuSeiWlxCkqRguJyTOCf5guDWfqd046G
+	 T2jMIj+UwhHBtvl9nJeaCf4OgltI0cWaRWJMCTMqYiRIIBKV1EC/dx3iN2UeeCMR9nnNX
+	 8QVJBfcgy02kHNbHtDRu4ZemcH5ncnauKWaqjvUFtzY1MoAdJjynhxiVwJH9YpjtklQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMHtEByt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=It4aFY0v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB245606A32D;
-	Tue,  8 Dec 2026 19:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBCA606A31D;
+	Tue,  8 Dec 2026 19:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMHtEByt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9A81F00A04;
-	Tue,  8 Dec 2026 19:36:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=It4aFY0v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224B41F00A10;
+	Tue,  8 Dec 2026 19:36:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796758606;
-	bh=5uXeWPuWZfVAaPuaPPktwaJg99y6h4Tzr5NMeAIBwPc=;
+	s=k20260515; t=1796758609;
+	bh=L+f2N+lvvyLLF5IGUJVcJJH/4B9cwf7P7+KNUm4GJCg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jMHtEByt4z7Cnj6GGUNVMi7dgAt8eZRvVvMOyzSzzO8W758ztdv+Hp6BtDo0rrgVS
-	 8VJrm/CiNIitkuE9voFth+qwixMro/Ws9ian5CGvuClptrqfsg10RndGLJmdRKqYAD
-	 AGttvAOVwZDngvy8bNtzKskf2DVsDWgJGzg0BAIHvtfswqRfZ2Y92UvDOGFnD/166Z
-	 phn6aiVeGa0ddUZZS73Wvvvu0l28UBeEH4Qv1l5wbVf4MRz7ipqcPR7Z4X2nlSyYy4
-	 OPG4ZFnpYO3xwb4FYBg+88aiHB1tcGrmsZ65N+mxhuronG0trMlU6+bRa5uZQ4jpQg
-	 8jF13zAbsR1fg==
+	b=It4aFY0vQPEEpfoLM2dId/hsvtjjoQFGRBKqs933tYME4L58sPtwTLSx9M72Bmp+T
+	 kLV51kHKESG65UBzSdFZUOJwldA7i51c5g27+bhzSEudOAZfMlmunDMAbNr37O1aWB
+	 Kis7Gz6ZJkfB+qaA+IDQHh2OsqEH05Xb4comCxjmzfVHsAsSr28r4ZyzzdoEBv/+tx
+	 NPTNy9JeXpr6mda4HwV2cFxTAF8YjKQ2dLt+ZGIEW4tl94yj1bem6ONXYD7eoCrZM9
+	 i4rMaGMj4PbgIXW7VDDDXTNX1n8x8CeaULDymg31bJhB7DHIzWyMJMCAFxOi3atC8n
+	 7Vg28yTPXxJ7w==
 From: Mark Brown <broonie@kernel.org>
 To: Liam Girdwood <lgirdwood@gmail.com>, 
- Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
-References: <20261208003712.568282-1-ericyunlinchiang@gmail.com>
-Subject: Re: [PATCH] regulator: qcom_spmi: Initialise OCP work before
- requesting its IRQ
-Message-Id: <179674781945.6344.3176993474088630854.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:36:59 +0000
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <B7A4643B-E9A1-492A-90BB-8C731F6CB9B1@stu.pku.edu.cn>
+References: <B7A4643B-E9A1-492A-90BB-8C731F6CB9B1@stu.pku.edu.cn>
+Subject: Re: [PATCH] regulator: rpi-panel-attiny: set regmap before
+ registering regulator
+Message-Id: <179674810630.6344.8996736034353633929.b4-ty@b4>
+Date: Tue, 08 Dec 2026 16:41:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,17 +62,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1167; i=broonie@kernel.org;
- h=from:subject:message-id; bh=vUn+ODdm+nIFgPjs6QJs9g2fQ5OGMsJXgLIYRIDqf2c=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlYry1DOYXshSeuqGh8bv35/8rXCrG1QdvdRyO3nhJ/
- m1pz43ajlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzE7RLDPx35TvUlp6RF5lZ3
- WYV+ifJY+fqqwb2gV05TIjo3SgjprWFkuH/+wVTu2Jgsz4WCu2Iv/+VTux74VuxgCoPeTOPdac0
- GbAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1160; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=yW2ZSgLEm78oSPV3IXS8z3+CqhDNBJuQW/KYm/Bgj0I=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlYvwrVqlm6BT87OpIKl6UeFva5NuXmaK2885MP/to5
+ kInK6ejHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIlM0M/137lGzmGzuk/F+k
+ 6Z0qK3uz75tD7s3UNxPOLfnmfv/2fFtGhq4PPc3zbOYHXki4PL/QP6FSV+9xdszjpEOLtFW/val
+ o5QUA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 08 Dec 2026 08:37:12 +0800, Eric Yun Lin Chiang wrote:
-> regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
+On Tue, 08 Dec 2026 02:48:18 +0800, Yuanfu Xie wrote:
+> regulator: rpi-panel-attiny: set regmap before registering regulator
 
 Applied to
 
@@ -81,8 +80,8 @@ Applied to
 
 Thanks!
 
-[1/1] regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
-      https://git.kernel.org/broonie/regulator/c/d0e01f8aa6f7
+[1/1] regulator: rpi-panel-attiny: set regmap before registering regulator
+      https://git.kernel.org/broonie/regulator/c/589234706544
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
