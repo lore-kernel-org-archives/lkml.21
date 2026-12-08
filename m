@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796728769;
-	b=lEwkD7/1JHpK5mDOPRb3CLO2Rg3mViC33eYFultqaWI/E7IoYQ4oJ05qF12uCTUayovf
-	 A4hQMR/FKX+vHHlNzv4q1kL141e5R1H77Xhwo7SeYYldw7JOEr6qqVAVMS6a4wlYHYsJw
-	 dzqNc41lNnLt69fT7kxP90h6t5xJNyegLzAXc2KN7ju8tuXGK8T0D5X+z+a53sGr7lcZk
-	 FyL6XFPxBabMd7NHiQTOHqjf88uqzvkaX/iif4ULrFb1kzhoWYt7zNeULGruMN3KJ1DPf
-	 hCVyzKjoOdp7oKb0T/95L49BKQW3xpQ4dDJbLo4rzDB7h6zw67BvPnTkNVcEgFRI8HQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728769;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=16S62dxiPOWLl0k6zjxLVMu3E8SZlHm7kowD/Grjiyg=;
-	b=vTj6mT6GodsQjKjJBmeM8xPmghG/JhuBOiE1/ZykQ+sP4R4ABDV9fs3VFHf+Bzkr5yMV
-	 TQF3NAVAxjFP7HCLcLitGy3Sckp2SZ0SDuIlofNZUGKuMB7X+FD457FH6+Vl/IWGUqWYd
-	 iRydZP3qdMZ0Q2xBu8S/twktXvBLfduCQbO5ZNN9LlvkCxuD12Ny7I+A24a47IEmeRt7B
-	 A1nhVIWylZH8eBHtyhc3pnrEFMBoOqDM2Y0JF3lFW6mIR6qL8YDgdHAhPhkCfgo51F9ke
-	 lXIXA45Ps/r3ukhlk1pm4qyph+NhRVm1JwkEd1cQMQkSWkPSorYEwqd0CTEvWpe0RvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=btOPE5q1;
-	arc=fail smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796728845;
+	b=HhQRzBkfHdSdfOTxS9yo67gni1h5AYn3x6z0BiUDOm0ZKS1Qk9iLorsIldd0svDJ48Ck
+	 0iiZxFTj7Z7Llhabj2SysbvT0CoCs1kEgn+4cVA7FvEwKd2zuyB08fzmLz/UbT7O7XF6t
+	 Zt0/XB6lXwwTVzflx+HB0UDy9EMCVcQ6fKeeOkh2K2/aNilx/qr1ebWzyzXxuVXq6H3uT
+	 jSNqMxa8EYDIz7Y6hVsrmCDI/Q1c2YTofsHJVH55cXvGbKN5nxhh/kq4SpqpLA+IRJycM
+	 Rm+2EZhVNCwJ2N0bhlfHUZa1ejatk6zsE3Xafsxsp0XqV1UdRSB9i9aivMjEoX3kYaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728845;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:Mime-Version:In-Reply-To:
+	 References:To:Cc:Subject:Content-Transfer-Encoding:Content-Type:From:
+	 X-Original-From:X-Mailer:Date:X-Lms-Return-Path;
+	bh=nTLvJyKgsvVUimBK+97RHi7K9KTlhF+R97cQ7x4SlRA=;
+	b=1AeLT1sF7+Je5IryL3qel+SwOaUPMZeu+WIVrTaYP3/wq7q6E7sS8b9oAVIMi3U3CyV/
+	 7Vff0tw2oZn9atEWvl9+49v56ee7zxL9nUzu1brX6MH/d0mxQgQ3lgqqlzslk5X+pICju
+	 SAWBeOzZFKDsB6eDNjo7XZdO1S5tjX6gLmLe30rRWYDvqloo9O2xhTCzmPj4Qw8FIY1n0
+	 2FdnfdaYKKg1GXJnhH9eGPWMPK3jQI3nvBRpjY2+/M6TC+PtA/m/Mute27QDzEMMEN1Wv
+	 Djn1uWqlhKfmuW4hTCbfJLtWevd/uJ+a/pJ/1ScEo9wD+9PdOC8hPwDU+kQ81Xpkjww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=McWRNiBY;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD37606A31D
-	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD37606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD97F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD97F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=btOPE5q1
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso335407f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:19:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796728767; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kmAmwyM/+hzUgok1zD9+8+kTw3dF76AQNT50ZXSZhfBJGJdvz7jG8Cq3RghpQKN7mD
-         pVndok1KY1PY30uMa2wNzPJycIM4jLHyJQeH6tN/mLEUwBfKuNDcYKqtAj4+p3v4V0VC
-         JhhG5ZjpjXgk/M1bMKjwj/sXsput/hiRYS5mXuIbp2G7VNQCUsLbZwDly/u3zlMheMp9
-         HR0rkNVmleAWdsEJiXWtm8vbkSNcNesC0UNQnvKm9mNjcc99zVQiTJJOKg0UTY9lU0pt
-         UAnTxx3mevYxdZDqiBOYrN9QmFcTpmSTuiXLiOYIM0G+lcBeGN0CVEsLyIYgc7mXc+rl
-         9oQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=16S62dxiPOWLl0k6zjxLVMu3E8SZlHm7kowD/Grjiyg=;
-        fh=mJmHuld0fad29k7+F1mDj4OYPiSVQj1s28FmBcejuXE=;
-        b=H+VC4ByIBk5/CKaaVr7o5KnO5RAwwRrfzgBlP10vq4a1V+hYxUTvWsXVaw1V7vBn8H
-         Io1Q0rUgcJPFjNXcDO7/sM+ooHYgGxP9bTVyB9uitc/Fvh9Q8qIWEoOw2R+w+hWFXw/I
-         IPvcgyFhVl9lzJ5Y+6tpkzBUzhQaqX4/kMxHpS2Aa6HZSuM62CrvZBt5xmN1x1n8yX/A
-         GSwrowEPJYvNiY4hhRndhOWuQgsT/pFFlHI8iDT4BUfxM1vkOZvEZcwE2GcgmzQrXE8c
-         q4AtE7a3E1WlQjGK/9yza45Qhd0oI/52Deu3tD1yI4qHOiqA2aSEKI5ZL5QJdrroe3CX
-         4w2g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796728767; x=1797333567; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=16S62dxiPOWLl0k6zjxLVMu3E8SZlHm7kowD/Grjiyg=;
-        b=btOPE5q1/7XbpjfE9cxWW4B1RZ1wYlr5beKt6kXT/+jayMuhFNS70cwyf8YQPPwfHu
-         M8v9pb4yg2zm2P6V86y0roxiD8Aj/0zTYzUd+I+D8bh/1CRxYa+fkt2xXSNllQjq1Y7F
-         KpJQX9EjX4nBoDrDypEGXRtg+Bi2eY3a3Hbmtwpb1v+faBQbKKVEskQzMORHRC/eNWCC
-         QBbl5ZnGGMIM8vJ38DjqrBuEifqfKVkSBdZLwgl+ut/dU5qe2cQp6Ub+pvm95Pes8h0/
-         Km9HUCw1yWHb80EmUhCzGhlYpGucTkWO6DDHWdS5wcLrCu3ZeZ7rPUexMhXUI4JcWEaq
-         +qBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728767; x=1797333567;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=16S62dxiPOWLl0k6zjxLVMu3E8SZlHm7kowD/Grjiyg=;
-        b=VAFUX1ZL23irsSfT4goKmWfNdLO40yd5N63CW6bZ2koYIwDGFqGUcFDFYfR6j2E/ZS
-         PVlhdHHlcOmHqb2ZK06EDmdbkmK/lPBrHi/9DDBoIC3eggcK/KS1s7NUmyqnEkG6IJjT
-         0EoSaPDE3mCbUM7JO0rd+cpwZGXKr2TF5kulumi5otwXVszWCNhIhYACodH32cdjOJc2
-         eoe3aVhB+EPRi/+UOblHmvc6j2+tE/0/jPyYIaJYwD3VnclCGQgTL+X+ZdeIhWttg11a
-         AcTFxmJLwWRcp2fplTsLNkFHE3beI2kmHq193+sQkUUzPP4CuViycCDRN5KBulfK1Frs
-         1LbQ==
-X-Forwarded-Encrypted: i=1; AL+hErFebmAOujJqUBbOkndkYbqDQk4TwsiRELDtqsvS3MpYxorMyhc3aGKzvkP2pAN7GsyZG5xY4ILKtpzNLd0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuBycplRN7syTyWjZtZ1kkVDbDWJ62lwk+s3NKm9vPxpOrJSTY
-	QwY8HbScu5WPQcICWa5f+LbV86kH14EU2bBIPDn70LhZXTm8XUthljl9etAYwDYcv0u/Wo+M1+i
-	uvqR9UflleQhEBI3qXWTIUoMRgKPSdFFo85Vc/HXH
-X-Gm-Gg: AZFdTZfomMVNDIJkX9IHhcrEtCvuwqOrTkEl7gAPG59ORhZ/IoLZ7SUnDE0HPkq5YVP
-	NsziA5v7SJnxUk43o3risk/WGrCl07is9GjVGntg/fTBtl98d0QzGQyexTbjfE7QDTuqiToc3V8
-	8tPRQPEZRz1Gt+1Wj2v0jhEL9jaE5vKMlku67bUX15/VMVlQY+XVYL1dtzar668lvKbcZA47CpU
-	t3Q1qNPfi5Dq+g4PyAtTfl30YUiI0d970WWL+JsMhSWQJMQJjKxjVkjRqeiyBZpCOl7oeoWls47
-	0CUH0SvL7LvDhXQk/xmsA0uvwaVd3havEbR5frzF2kEd2DMiT7Kx0qBwj4VcSwHh+IzU6It9iv0
-	EJOT/1WXXrxiNlMoSawVj9foB1h3efqB2fSCQdo+BrkPsGF9CIFYEZqaUx1YfPSapw62JWhVxlU
-	1BA0qfJu+TcaYhYUQp2Axh8i+BdBmedMQnOzatgA5vJ9kiMXmIaQlY2Rw=
-X-Received: by 2002:a05:6000:178a:b0:4a9:dcdb:2e11 with SMTP id
- ffacd0b85a97d-4d1eae458c8mr28731388f8f.41.1796728766596; Tue, 08 Dec 2026
- 03:19:26 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=McWRNiBY
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796728839; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=nTLvJyKgsvVUimBK+97RHi7K9KTlhF+R97cQ7x4SlRA=;
+ b=McWRNiBYPUrN+SF5Oz0s85DVmbHDFMnluuxHsu3b9gPftcxKk6fzDtzAz30cxikvxJwRmT
+ TffPPzk/WaDOsj4V5UvOeD4MIFYE1i+y3S/3TJ3TSVvYjVUtg8NhwSlJ85Pzl+bRbw851/
+ Lz16ng6lt0a0bPDFm3WqqTkkc42MrB82C4nYANekOvvsIQtco3y2NepfAS75YdyJrQmWq5
+ GBA2XDAgEwJNht1/QswQVsb2dfq16QzxlbQgV4iz+3D1jb9gijnq7xzS3MRVRiAVBIP/kr
+ WvxcwsYNh69iNyHAG5EnHLT59Ff3hMOh5Ll4j9VI0mraxpkFK9XaxmIp7a9fZg==
+Message-Id: <20261208112014.84684-1-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,32 +52,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207-b4-mark_failed-v2-0-ff64d4da1553@collabora.com> <20261207-b4-mark_failed-v2-1-ff64d4da1553@collabora.com>
-In-Reply-To: <20261207-b4-mark_failed-v2-1-ff64d4da1553@collabora.com>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Tue, 8 Dec 2026 12:19:14 +0100
-X-Gm-Features: Aa3M54oRiibi9xxBv_1bqHCHMVkYf3zBRYTfV5y3unwFDQN-JA2GquNKnu0xphA
-Message-ID: <CAH5fLgiG4XVhxJ=rma-dyb3+3T8ggaguZEmhOFNNR8a0eP0E4w@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] drm/tyr: get preallocated gpuva before mapping starts
-To: Deborah Brouwer <deborah.brouwer@collabora.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	sunke@kylinos.cn, alvin.sun@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+In-Reply-To: <179139291278.1120510.13167877618594247003@gmail.com>
+References: <179139291278.1120510.13167877618594247003@gmail.com>
+To: "vineash" <vineash30640@gmail.com>
+Cc: <peterz@infradead.org>, <mingo@redhat.com>, <acme@kernel.org>, 
+	<namhyung@kernel.org>, <kan.liang@linux.intel.com>, 
+	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>, 
+	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>, 
+	<james.clark@linaro.org>, <linux-perf-users@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] perf/core: Fix double put of the system-wide perf_ctx_data reference
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Date: Tue,  8 Dec 2026 19:20:14 +0800
+X-Lms-Return-Path: <lba+26b17e805+2b5b4f+vger.kernel.org+zhaogongyi@bytedance.com>
 
-On Mon, Dec 7, 2026 at 6:16=E2=80=AFPM Deborah Brouwer
-<deborah.brouwer@collabora.com> wrote:
->
-> Currently, it is possible for a page table mapping to succeed, while the
-> call to obtain a preallocated gpuva could fail, so that an error is
-> returned before gpuvm is updated with the new mapping.
->
-> Avoid this scenario by obtaining the preallocated gpuva before the page
-> table is modified.
->
-> Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Hi Vineash,
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+I tested the code changes in this v2 patch on an x86_64 QEMU/KVM guest
+with 8 vCPUs and 6 GiB of memory, using a syzkaller C reproducer for
+the refcount underflow in detach_task_ctx_data(). The guest was booted
+with panic_on_warn=0.
+
+  Baseline:  Linux v7.4-rc6, commit 292ac9b693fa. The reproducer
+             triggered "refcount_t: underflow; use-after-free" in
+             detach_task_ctx_data() after 35.65 seconds.
+
+  Patched:   The same baseline with the v2 code changes applied. The
+             reproducer ran for 600 seconds without the target
+             refcount underflow warning.
+
+This was one baseline run and one patched run. The result supports the
+fix for the observed underflow; it does not measure the race's hit rate
+or cover every perf_ctx_data attach path.
+
+Tested-by: Zhao Gongyi <zhaogongyi@bytedance.com>
