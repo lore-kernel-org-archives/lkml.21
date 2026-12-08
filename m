@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796727923;
-	b=XKUAwc6ETkgmgU9peLxMvdv22hqywDh8Zh8HcJFalkaTC+wH8GHXpljjskC2DKyaKQBL
-	 gc5wSK5I3xMt3pozpDrzi5O/Lns5KVb3yav0GF+L++2c7Ivu8J0tyt2Cdx30iwAFNiDBl
-	 bT8d4CbWKL3sS75EvDa/FNlfpIReJpgjccreOBx6XOaSg1JeQSDN7MikguuTGtCDyBRBn
-	 l9iAVSwdpFcBMt2dFqxgSq79dh/Y6gIUwHHEOAH8xfi1WMG4iLtcfIAoWKQmuLHfpoHq4
-	 eahk5nlBWoE4Z7jzT+/lNZLlWSdEMWc8LyooaL+oRsEltTYiLaLgEV15aVurkB8MOmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727923;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hOlbETgY+XuIvGkk/b7MnEIR+UdOkW/hVo/AvtftQ/A=;
-	b=eM89MaSQU2FqLzmKZTetOTTZMlEE9BplxYgFR2kxZdiD3K/2FBFO4+Cn3VLqZ9AiCjLM
-	 iUqBsv7Ygfa07/qYs/kL89i92nZpCOLdwvz2WHaiXwlPXwZTc5MkgJswTEYPryn4NpCKT
-	 OH4QBkxPUb7GafKvNtTM8/7uSjq9aN3XOKBz984urgvZwIEzIllRD7pn0yuef83sttk3p
-	 qzl2AExNNFW0HZEKxlH51V+9BFZwB7EJgDVpZszfbflkWou0V8YImCYlI2OBWoJMBDLZi
-	 wscuCl8nmO2XmiGDqtQ6nUTALNFY5CJJSewsuiDlEAGe0I0FN5i9fqRJyQM1Q7mnQyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OstK3I11;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369BF606A6A4;
-	Tue,  8 Dec 2026 11:05:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OstK3I11
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796727923;
-	b=v0xreO+G9f3y/RhvFq26G6SijJ4650P6D5XVb6Um4rtmWotFZxe1rFumXMRhx+j7v3/N
-	 MBoQS4qlcs5VzuGkfsCddCTeVL2IWhaRycG8aCpixAyV4XiDhhrg35e9nmuCLahYwsSyC
-	 dIJDRXX8nqI5pbLd+YXJ0+g68a4HBJSvvvS5C/Iwip6EazgsoQHSytFCTPvCw6taQBMBB
-	 9V0iHEYC1sigxG/c+U/HAzeUKtRUX0T0OhWjpro2cwEfHv1uRzDb10C2li/ox9vKcWkhK
-	 To6Pe3nLb1QWetX0D/HTPVPpIwXTqDEJEISl23XLUoz4hYATUvZAz/q1AktUhjd5WPA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796727923;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hOlbETgY+XuIvGkk/b7MnEIR+UdOkW/hVo/AvtftQ/A=;
-	b=VfsnYBXrXkCazuZVqVe9O4eLXXQ69oDRbEhrQxl0OmpMIbjQQnBodMa69pqaSlruHlO1
-	 7RcnVqpZ7RqC4i/Fc4a86HPafAm7m2MoONyTk/7HTEsWYtwap1n56aK5yTwslnOiD7JUC
-	 Hi9kaS2xBOyuzHb2DF/8INW0bEYcsi7W5XlRXk+7BfQex6wXnC0uM599/uYjHAEZ6zUEZ
-	 DAL05Y8utEADRbtBsPyNmnndUCg0HVeNIaa5yzvRYtphhCp2Bum7n2t+8qO8Y+Tf9G6qD
-	 SXeZTLPh6y8aWUpxozFpeN8v9RGPuPFZCizEpIspYdYvOMiCtabs9XTs4hvtRWUafNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796727943;
+	b=BE5pIymEANc3YwfVH83xYCAVMqSl+cHJUrxR/4PqoRq9sHb/D0RDh6WZohlI0OInp8Gb
+	 656gX9j27GdB7h16Jdq+2Yi6kpr9YDqSJd2UkmAi4XiACIab9gtUZhsXyXNjmotlmRgj1
+	 lzMMJRW4tVucLPW4xRmPsMBt1tbigiv9HMHkfvzagEE+HD3GLsiIEKnbSSj5WoSqWpoxB
+	 apV8ngyP82zGC8yrJ9mKKdIuXSNCuMfvAYIBvFOyGMduPnFnMDFka6CuPJWp4+33wz3g4
+	 ZFyhYGapYaHEVre0RAeXv0A30gUWJC4c5SSwPE9fIo/0rmi4Y57szSOvnboSoaArxyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727943;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=CJAnMrAUwP2vdSaUSkq4yw8WoJpa12kJ+ekfLmYxVzk=;
+	b=H1rEZr//qZrE4TjnaojtSg4DWb+hBpcldiXUnZ0T018Fu2Zlbn4Cl41oHrP1psZevoqX
+	 YvHDRrOoYKd43/QWRFMIxTiF+YsZNlrmxuQf+WFOpz8bIYo1ESTxszxVClJoT9rAt9SxI
+	 qasj1+Toi/2RamxT8I9M5gqhAIyL+V7X0QYurE8VoSU11SclK3CVUg5HxuCx6OwQFxv8Y
+	 l0C2w1lubE1Njv7SQ3fIYb90BsTjeiAtCW8YjCDo39NACvaYkid8cdPDsJW7oHOVQ98Io
+	 f+StApH2g0+XFzZ2XJ+S6B0MIP/9CSC8g538KuX9amL3JYrZxykEwmXjysMKFQAGqaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=djnUMJX1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jm96ZHqE;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32D5B1F00A10;
-	Tue,  8 Dec 2026 11:05:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796727923;
-	bh=hOlbETgY+XuIvGkk/b7MnEIR+UdOkW/hVo/AvtftQ/A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OstK3I114caPP73aJlUZVOwA7Q6ckeKFlBO3/AF1Qzegi1AszTuUVqaQ8pCjIgv2z
-	 NMHet2A93u/EEj+d02IjQjBZOecKPgdpEmMMQ92jFFr3WshQdnUi7b+FQnTLTl/1qo
-	 fZgpQvvDePyn0P6+kphfimM9HkCi1VFjB/9LDlpkft+evdWuX0dSSovZzA2mYoSorT
-	 fxkWEuTwuGQwGR1FW64n+04S1owbGQgTMqrazKlOT12zOattz5dTgn1qsIQygA575g
-	 8zzeeBO3Z92MSlcT4V2836G9sR5zGiyieOs2x952QmPRLOjnfzwMaW9XHbf/lBODYt
-	 FVOhsdYIc3Ebg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B2D84512D7;
-	Tue,  8 Dec 2026 11:05:20 +0000 (UTC)
-From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 11:05:19 +0000
-Subject: [PATCH wireless-next v2 3/4] wifi: brcmfmac: Add support for the 6
- GHz band
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3886A606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  8 Dec 2026 11:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3886A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=djnUMJX1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jm96ZHqE
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B869e0M956291
+	for <linux-kernel@vger.kernel.org>; Tue, 8 Dec 2026 11:05:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=CJAnMrAUwP2vdSaUSkq4yw
+	8WoJpa12kJ+ekfLmYxVzk=; b=djnUMJX15txakNG1CQ790GYBOCvxtOkE59L4Jx
+	1EHd2CqBh2nj/nkII786KIQZTCAaJaWuOw+C+2dd7tiNO9hPipw/qct5vr5PoWZr
+	sP1ymtEJTEUSEekRzMsaeyD1XOZ8yViVXEOSpYY7s75BWfmHoqVBLa4g4IMCLIa9
+	iJaI8hWD18L6mClF+DAp2AENC9KO1Qxi/4dcCw6Iv/3qPPWiTHaG4zHJDiozblz0
+	vuDNWBN44Nf30LVrl+aW90tsfk89DOOP2JszlLAFQ9pqOnhAYM86gYVbmJQHumsR
+	Hj5KK/vYaF0kwk406y8gaGSwGEPbq/j9anJ1qkAjVQfZfnAw==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hctss4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 11:05:41 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93cb7f9bb86so853180885a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 03:05:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796727941; x=1797332741; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CJAnMrAUwP2vdSaUSkq4yw8WoJpa12kJ+ekfLmYxVzk=;
+        b=jm96ZHqE0JNzJirO5VlxAdfLOewwaOAtnq2rFOStEqSjSbpClk6pCEImWsevSFQd0W
+         W6o6wJqB2jOIJ6eBUiEdDeuJCUyYiB6Ce6YGnTITnamWZbfz921ZWWVaQ0s2VnMQHwO6
+         KkU7Vv0LQ+I0hjJF+BDVopaVC5u9MYjlDXRLDzwXXvOVKFy4sww2xcRUJc0A/UHJ7QLZ
+         wWXXxb1fIHGcsRBVsBw+u0ypBtp2Ium59q9fI0pio1iSxX0jqsPWrDEwphhnHu1zY2s9
+         IyHoYN9VSNtanxzla3SA8e+sTTCXM8W6E2TKFaFm6TWPn551EshnK+I/0xhFsEPInX3P
+         VZiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796727941; x=1797332741;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CJAnMrAUwP2vdSaUSkq4yw8WoJpa12kJ+ekfLmYxVzk=;
+        b=Qnq9gpbi3q3EBA1rhFDIYk2VTqjBB1wCeLgTbiphsX65UIig5h1YlHG13jiOgSi2xs
+         cj6f+AlpgZNkA25hj9iYphWhSEV1dQ4e6DIYkHxNeG3/LbNkKJxZ3+68iYLr9sL09tWr
+         e85Vy8hmqdL0c8rBh8KzBJ39LB8DdATqV3mHDirzm5xYMliUMscSyHxHUHizxOOAZFnp
+         EgfKVsYx8e6cdbnFgsYbJE+2MF/3fGypnOxvkbM9UstxuHZjHr0xY0J7ToBr2bFevZos
+         4JPzRPRPzzbu7y4SqXhTkxQgV9QDECIFjKuv9PaXdYxvbij4IlpGhcDCpDjO8jEDlRWi
+         8qwQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0jEG4RZlk1+/sQQoCKJAqv12hSZqKBqpHJ2RAqN652FDkiyFh323mJfNFpYW6Ml+4CFKkBQMfY5vybb4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8APJIdwIAvRRT0vMIEk5NOFfEqHb0HzhawpmcMx1YrRSa/iF/0
+	M2LSD6Xq4P8lGg35/XRXhxa1Y/AqUikhc0/32M6Iy2v+/6bnyAtJybYt+uRaKQFIx9Ls5MIzyEz
+	3IO4RFurQmfZFi2b1l9o+cVkN6VkLl+OmoolIQBGH4k6GDSsm3W0g/3bRzJP8Ovy7EO/F+/mc/J
+	s=
+X-Gm-Gg: AZFdTZfq0zu+U5s8sUl3anEVr7Z0mwLKGj5h2wY8XWiS1IpT9XdmGjM1zTXWEO3YAbX
+	Pc7SKyY9yxI5rz/YSWtna1nvYGIDqLKv/H8+OQPKuljJu6sLPukg/CKmeq/rHxJrpj5debFjGM+
+	Fu0n4oKZNiwGjmyYfxEWTo1FmfzB9yri6/+ifoLUfdBUFrhyvXejlzi1BAbhso8J52tHBf1W0+u
+	vxy1JdlW1F56+HraHqnh8oIakMW9rpQbeMT3mauX7Zyaheh0jpEvMLzLXm/6IMba2W4BsIxKD1G
+	271OWLNbBubz7OH8gNv0d231rtWNEqL2m0k58yZnmXsG3vdBPjIO0XmXBQ16c/8f2SJZPbvSh5T
+	QuBlX+GxiabhM0Acosx/4Xlb54cqJjeKiN2MKuXQIJGi5a5tHNmTOvBc9JldHnLBTw1xjKiSDdJ
+	pJGET6JILYDH/owjpvj4xunN3SLRJQGHPXliUK
+X-Received: by 2002:a05:620a:4451:b0:949:6841:60d4 with SMTP id af79cd13be357-94a827e0aeemr2017848985a.24.1796727940814;
+        Tue, 08 Dec 2026 03:05:40 -0800 (PST)
+X-Received: by 2002:a05:620a:4451:b0:949:6841:60d4 with SMTP id af79cd13be357-94a827e0aeemr2017842185a.24.1796727940001;
+        Tue, 08 Dec 2026 03:05:40 -0800 (PST)
+Received: from yongmou2.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f47c80esm1157761685a.12.2026.12.08.03.05.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:05:39 -0800 (PST)
+From: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+Subject: [PATCH v10 00/31] drm/msm/dp: Add MST support for MSM chipsets
+Date: Tue, 08 Dec 2026 19:05:24 +0800
+Message-Id: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,600 +117,377 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-6ghz-v2-3-0b38e2811716@gmail.com>
-References: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
-In-Reply-To: <20261208-6ghz-v2-0-0b38e2811716@gmail.com>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: asahi@lists.linux.dev, linux-wireless@vger.kernel.org, 
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
- linux-kernel@vger.kernel.org, Michael Reeves <michael.reeves077@gmail.com>, 
- Daniel Berlin <dberlin@dberlin.org>, Yureka Lilian <yureka@cyberchaos.dev>, 
- Neal Gompa <neal@gompa.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727918; l=21469;
- i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
- bh=I49+ebXPuF60Tz49hJFBe4ls0purN7MUMuP14UQIkeM=;
- b=2wD1WONfojXw4YTRmhELO+UGTFkMF//kzKMhX1icAGQ/KQ5tN+mt4CYm50d+IKVLuZKlDrTEJ
- q86jetpvxLBAHHcoptCq5g2Q6VoaMIN5eICAaHPH98Pw0/v7BWXbpD6
-X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
- pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
-X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
- with auth_id=1442
-X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
-Reply-To: michael.reeves077@gmail.com
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAHTkF2sC/3XQ3WrDIBQH8FcJXs/i8Staxth7jF1ozskqLE0b0
+ 7BR+u4zKaxr116onAP+/B+PLNOQKLN1dWQDTSmnflsKEE8VazZh+0E8YWkwKaQVGgTvcsdxV46
+ RKwNKREsuOs3Khd1AbfpatLf3cz3Q/lDQ8dxkMWTiTd91aVxX0keKEhoJAUMtRW29jBKtbxvjs
+ EEwGIruZ7qjnMMSZl09z1lASM03O+Rp2HOaaDtmPjkuuCXy2lMdlNOvfc6r/SF8zk+uyvbC5ly
+ blMd++F6GnvQS7N54ky5clMKAQwpl/eMWbTIXwUp/JZgiADon0QuQrX4g2IvgFFwJtgiNB1QGb
+ Rv9owz1RfA3Geoi6OhA1wqcofqB4H4FgJt/mL8VhRZtVAqjaR8I/q9wncHPUwQLkTRh26g7wul
+ 0+gGaJThWjgIAAA==
+X-Change-ID: 20260410-msm-dp-mst-35130b6e8b84
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jessica Zhang <jesszhan0024@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+        Joonhoe Kim <26rote@gmail.com>, stable@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Abhinav Kumar <quic_abhinavk@quicinc.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796727933; l=16493;
+ i=yongxing.mou@oss.qualcomm.com; s=20250910; h=from:subject:message-id;
+ bh=NsB0zcd1aHmAhih/AgfkwSXXWJWItRd7o92hRbFw94M=;
+ b=KtwzEilTW9IrlnyF9PYWu3baTuqOz9ng76ccBLMdsqXEK6wCdykxZY6bJJLvalMN2TY4WEbad
+ 82yCzXcS2gwAuy/GDww9k5Ga+6N5YWRQicqjgoWTrMdffPqLnPetYJw
+X-Developer-Key: i=yongxing.mou@oss.qualcomm.com; a=ed25519;
+ pk=rAy5J1eP+V7OXqH5FJ7ngMCtUrnHhut30ZTldOj52UM=
+X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b17e485 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=heOZ4EhjAGnRVwNhCw8A:9
+ a=ZFtGEcr1V11A4ICO:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-ORIG-GUID: 5w85ybgVcxtduofwLYarJwLrhjyHZ50D
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX2rNfjOmu7PYm
+ 22gyT0sWqS9O3U+5IoHDkKi1PdW3AwmYebBY7SzmbBG+31Nn27/YcgGgTOThx4UTuq4fE3PFTOf
+ p03VVT9nJDuHAK7ED5WewbHFpOHJu/ChutARHNJYrKg4k+nFOumJXQs9mSP8N1ArYzp5uvPP3OQ
+ vEWW0DXsUvJeuPVY1+qxImztWNtoWlqT+din3ZrFOWAJzK6QAZ361Ujv7rJvJC0jA23P2TOfg2N
+ UIrfmt33X3PuBPX6i+MhygbucIzyRDtDd7ekR4/HLqFnPyZaDzBg8yXEcDOI8NQzfot23bSvEjF
+ odEfE5bGbi/WwXPYnJ/47fr+dostor3PE1k7oPwkIHICAS7zSh/ibhvu1BDPcmOqz5IRW7aV7Qb
+ dkRbyrgiDIcpZO92YxOXnkEQdG//pJS8gFkput6VLmOsdeMzAWzVUzRtTD/mcEYC/Bp3KSA0LVZ
+ h8owcRizm3tikCkN/Xg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNiBTYWx0ZWRfX5OH+kZybiKrG
+ PN4cH4NgfJTRzDvqiZl6wEh2qoljwfT/09tIE+CtjanGypZKpCgNyy4btByfigI7MZxSHlXP1zi
+ g/rU2MLyoq3Z8lmeNIMvklUAHjOyjhk=
+X-Proofpoint-GUID: 5w85ybgVcxtduofwLYarJwLrhjyHZ50D
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080036
 
-From: Daniel Berlin <dberlin@dberlin.org>
+Add support for Multi-stream transport for MSM chipsets that allow
+a single instance of DP controller to send multiple streams.
 
-While firmware may report 6 GHz support in its band list, the driver
-currently ignores the capability.
+This series has been validated on sa8775p ride platform using multiple
+MST dongles and also daisy chain method on both DP0 and DP1 upto 1080P.
 
-Enable 6 GHz band support when reported by the firmware and HE is
-enabled. This includes registering 6 GHz channels, populating band
-bandwidth capabilities, adding regulatory rules, and parsing 6 GHz
-chanspecs in channel lists and scan results.
+With 4x4K monitors, due to lack of layer mixers that combination will not
+work but this can be supported as well after some rework on the DPU side.
 
-Exclude 6 GHz channels from PNO lists for now, as legacy PNO identifies
-channels strictly by channel number, which collides with 2.4 GHz and 5
-GHz channel numbering.
+In addition, SST was re-validated with all these changes to ensure there
+were no regressions.
 
-Tested-by: Yureka Lilian <yureka@cyberchaos.dev>
-Signed-off-by: Daniel Berlin <dberlin@dberlin.org>
-Reviewed-by: Neal Gompa <neal@gompa.dev>
-Co-developed-by: Michael Reeves <michael.reeves077@gmail.com>
-Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+This series depends on Dmitry's "drm: handle IRQ_HPD events correctly"
+series [1], which adds the IRQ_HPD propagation infrastructure required
+for Type-C MST support.
+
+Overall, the patch series has been organized in the following way:
+
+1) MST controller support (patches 01-07): low-level additions for
+multi-stream operation — ACT/VCPF packet transmission, payload slot
+allocation, and mainlink MST mode.
+2) Driver refactors (patches 08-11): replace the power_on flag with a
+per-stream bitmask, factor out panel-accepting bridge helpers, and
+introduce link_ready for explicit link-level state tracking.
+3) MST DRM infrastructure (patches 12-18): new dp_mst_drm module for
+topology management, DPU per-stream encoder support, and atomic
+stream enable/disable handling.
+4) SST/MST connector state and HPD fixes (patches 19-31): SST/MST
+connector state management, HPD event routing through the MST
+manager, per-stream bpp selection, a Type-C retimer guard, MST suspend/resume,
+and a PLL_UNLOCK_DET interrupt fix.
+
+Note:
+- Validation for this series has been done on the latest linux-next on
+LeMans (sa8775p) and Glymur, covering both FB console and Weston.
+Type-C MST has been validated on Glymur with MST dongles.
+- Part of the AI review comments have been addressed in this revision;
+
+[1] https://lore.kernel.org/all/20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com/
+
 ---
- .../broadcom/brcm80211/brcmfmac/cfg80211.c         | 223 ++++++++++++++-------
- .../broadcom/brcm80211/brcmfmac/cfg80211.h         |  12 ++
- .../broadcom/brcm80211/brcmfmac/cyw/core.c         |   4 +-
- .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c |   8 +-
- .../net/wireless/broadcom/brcm80211/brcmfmac/pno.c |   9 +
- .../broadcom/brcm80211/include/brcmu_wifi.h        |   1 +
- 6 files changed, 180 insertions(+), 77 deletions(-)
+Changes in v10:
+- Rebased onto linux-next-20261204.
+- Patch 12: Limit the MST stream count to the number of DP INTFs in the
+  DPU catalog; stay SST only if at most one is left.
+- Patch 13: Convert to .atomic_create_state(); rework
+  atomic_best_encoder() so that it no longer writes the connector state.
+- Patch 18: Keep the main link up while the new state still has an
+  active CRTC on the same MST manager; select the bpp for enabled CRTCs.
+- Patch 21: Ack CP_IRQ together with the MST events.
+- Patch 22: Call drm_dp_mst_root_conn_atomic_check() so that an SST
+  enable waits for pending MST commits.
+- Patch 24: Roll back mst_active if enabling the MST manager fails; skip
+  the EDID read for MST sinks; re-init the PHY when the link is torn
+  down while MST is active.
+- Patch 28: Convert to .atomic_create_state().
+- Patch 30 (new): Suspend and resume the MST topology across system
+  sleep.
+- Patch 31 (new): Don't forward PLL_UNLOCK_DET to the AUX interrupt
+  handler.
+- Link to v9: https://lore.kernel.org/r/20261119-msm-dp-mst-v9-0-ca61be4edfc3@oss.qualcomm.com
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 6c78d190d8ba..a29946c7de90 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -5,6 +5,7 @@
- 
- /* Toplevel file. Relies on dhd_linux.c to send commands to the dongle. */
- 
-+#include <linux/bitfield.h>
- #include <linux/kernel.h>
- #include <linux/etherdevice.h>
- #include <linux/module.h>
-@@ -182,6 +183,14 @@ static struct ieee80211_rate __wl_rates[] = {
- 	.max_power		= 30,				\
- }
- 
-+#define CHAN6G(_channel, _freq) {\
-+	.band = NL80211_BAND_6GHZ,\
-+	.center_freq = (_freq),\
-+	.hw_value = (_channel),\
-+	.max_antenna_gain = 0,\
-+	.max_power = 30,\
-+}
-+
- static struct ieee80211_channel __wl_2ghz_channels[] = {
- 	CHAN2G(1, 2412), CHAN2G(2, 2417), CHAN2G(3, 2422), CHAN2G(4, 2427),
- 	CHAN2G(5, 2432), CHAN2G(6, 2437), CHAN2G(7, 2442), CHAN2G(8, 2447),
-@@ -198,6 +207,29 @@ static struct ieee80211_channel __wl_5ghz_channels[] = {
- 	CHAN5G(153), CHAN5G(157), CHAN5G(161), CHAN5G(165)
- };
- 
-+static struct ieee80211_channel __wl_6ghz_channels[] = {
-+	CHAN6G(2, 5935), CHAN6G(1, 5955), CHAN6G(5, 5975),
-+	CHAN6G(9, 5995), CHAN6G(13, 6015), CHAN6G(17, 6035),
-+	CHAN6G(21, 6055), CHAN6G(25, 6075), CHAN6G(29, 6095),
-+	CHAN6G(33, 6115), CHAN6G(37, 6135), CHAN6G(41, 6155),
-+	CHAN6G(45, 6175), CHAN6G(49, 6195), CHAN6G(53, 6215),
-+	CHAN6G(57, 6235), CHAN6G(61, 6255), CHAN6G(65, 6275),
-+	CHAN6G(69, 6295), CHAN6G(73, 6315), CHAN6G(77, 6335),
-+	CHAN6G(81, 6355), CHAN6G(85, 6375), CHAN6G(89, 6395),
-+	CHAN6G(93, 6415), CHAN6G(97, 6435), CHAN6G(101, 6455),
-+	CHAN6G(105, 6475), CHAN6G(109, 6495), CHAN6G(113, 6515),
-+	CHAN6G(117, 6535), CHAN6G(121, 6555), CHAN6G(125, 6575),
-+	CHAN6G(129, 6595), CHAN6G(133, 6615), CHAN6G(137, 6635),
-+	CHAN6G(141, 6655), CHAN6G(145, 6675), CHAN6G(149, 6695),
-+	CHAN6G(153, 6715), CHAN6G(157, 6735), CHAN6G(161, 6755),
-+	CHAN6G(165, 6775), CHAN6G(169, 6795), CHAN6G(173, 6815),
-+	CHAN6G(177, 6835), CHAN6G(181, 6855), CHAN6G(185, 6875),
-+	CHAN6G(189, 6895), CHAN6G(193, 6915), CHAN6G(197, 6935),
-+	CHAN6G(201, 6955), CHAN6G(205, 6975), CHAN6G(209, 6995),
-+	CHAN6G(213, 7015), CHAN6G(217, 7035), CHAN6G(221, 7055),
-+	CHAN6G(225, 7075), CHAN6G(229, 7095), CHAN6G(233, 7115)
-+};
-+
- /* Band templates duplicated per wiphy. The channel info
-  * above is added to the band during setup.
-  */
-@@ -213,6 +245,12 @@ static const struct ieee80211_supported_band __wl_band_5ghz = {
- 	.n_bitrates = wl_a_rates_size,
- };
- 
-+static const struct ieee80211_supported_band __wl_band_6ghz = {
-+	.band = NL80211_BAND_6GHZ,
-+	.bitrates = wl_a_rates,
-+	.n_bitrates = wl_a_rates_size,
-+};
-+
- /* This is to override regulatory domains defined in cfg80211 module (reg.c)
-  * By default world regulatory domain defined in reg.c puts the flags
-  * NL80211_RRF_NO_IR for 5GHz channels (for * 36..48 and 149..165).
-@@ -221,7 +259,7 @@ static const struct ieee80211_supported_band __wl_band_5ghz = {
-  * domain are to be done here.
-  */
- static const struct ieee80211_regdomain brcmf_regdom = {
--	.n_reg_rules = 4,
-+	.n_reg_rules = 5,
- 	.alpha2 =  "99",
- 	.reg_rules = {
- 		/* IEEE 802.11b/g, channels 1..11 */
-@@ -234,7 +272,9 @@ static const struct ieee80211_regdomain brcmf_regdom = {
- 		/* IEEE 802.11a, channel 36..64 */
- 		REG_RULE(5150-10, 5350+10, 160, 6, 20, 0),
- 		/* IEEE 802.11a, channel 100..165 */
--		REG_RULE(5470-10, 5850+10, 160, 6, 20, 0), }
-+		REG_RULE(5470 - 10, 5850 + 10, 160, 6, 20, 0),
-+		/* IEEE 802.11ax, 6 GHz */
-+		REG_RULE(5935 - 10, 7115 + 10, 160, 6, 20, 0), }
- };
- 
- /* Note: brcmf_cipher_suites is an array of int defining which cipher suites
-@@ -320,6 +360,8 @@ static u8 nl80211_band_to_fwil(enum nl80211_band band)
- 		return WLC_BAND_2G;
- 	case NL80211_BAND_5GHZ:
- 		return WLC_BAND_5G;
-+	case NL80211_BAND_6GHZ:
-+		return WLC_BAND_6G;
- 	default:
- 		WARN_ON(1);
- 		break;
-@@ -3351,7 +3393,9 @@ static bool brcmf_chanspec_supported(struct brcmf_cfg80211_info *cfg, u16 chansp
- 		return true;
- 
- 	return band == BRCMU_CHSPEC_D11AC_BND_2G ||
--	       band == BRCMU_CHSPEC_D11AC_BND_5G;
-+	       band == BRCMU_CHSPEC_D11AC_BND_5G ||
-+	       (band == BRCMU_CHSPEC_D11AC_BND_6G &&
-+		cfg_to_wiphy(cfg)->bands[NL80211_BAND_6GHZ]);
- }
- 
- static s32 brcmf_inform_single_bss(struct brcmf_cfg80211_info *cfg,
-@@ -3378,20 +3422,17 @@ static s32 brcmf_inform_single_bss(struct brcmf_cfg80211_info *cfg,
- 	if (!brcmf_chanspec_supported(cfg, le16_to_cpu(bi->chanspec)))
- 		return 0;
- 
--	if (!bi->ctl_ch) {
--		ch.chspec = le16_to_cpu(bi->chanspec);
--		cfg->d11inf.decchspec(&ch);
-+	ch.chspec = le16_to_cpu(bi->chanspec);
-+	cfg->d11inf.decchspec(&ch);
-+	if (!bi->ctl_ch)
- 		bi->ctl_ch = ch.control_ch_num;
--	}
- 	channel = bi->ctl_ch;
--
--	if (channel <= CH_MAX_2G_CHANNEL)
--		band = NL80211_BAND_2GHZ;
--	else
--		band = NL80211_BAND_5GHZ;
-+	band = chanspec_band_to_nl80211(ch.band);
- 
- 	freq = ieee80211_channel_to_frequency(channel, band);
- 	bss_data.chan = ieee80211_get_channel(wiphy, freq);
-+	if (!bss_data.chan)
-+		return 0;
- 	bss_data.boottime_ns = ktime_to_ns(ktime_get_boottime());
- 
- 	notify_capability = le16_to_cpu(bi->capability);
-@@ -3463,7 +3504,7 @@ static s32 brcmf_inform_ibss(struct brcmf_cfg80211_info *cfg,
- 	struct brcmf_pub *drvr = cfg->pub;
- 	struct ieee80211_channel *notify_channel;
- 	struct brcmf_bss_info_le *bi = NULL;
--	struct ieee80211_supported_band *band;
-+	enum nl80211_band band;
- 	struct cfg80211_bss *bss;
- 	struct brcmu_chan ch;
- 	u8 *buf = NULL;
-@@ -3497,12 +3538,9 @@ static s32 brcmf_inform_ibss(struct brcmf_cfg80211_info *cfg,
- 	ch.chspec = le16_to_cpu(bi->chanspec);
- 	cfg->d11inf.decchspec(&ch);
- 
--	if (ch.band == BRCMU_CHAN_BAND_2G)
--		band = wiphy->bands[NL80211_BAND_2GHZ];
--	else
--		band = wiphy->bands[NL80211_BAND_5GHZ];
-+	band = chanspec_band_to_nl80211(ch.band);
- 
--	freq = ieee80211_channel_to_frequency(ch.control_ch_num, band->band);
-+	freq = ieee80211_channel_to_frequency(ch.control_ch_num, band);
- 	cfg->channel = freq;
- 	notify_channel = ieee80211_get_channel(wiphy, freq);
- 
-@@ -5847,6 +5885,9 @@ static int brcmf_cfg80211_get_channel(struct wiphy *wiphy,
- 	case BRCMU_CHAN_BAND_5G:
- 		band = NL80211_BAND_5GHZ;
- 		break;
-+	case BRCMU_CHAN_BAND_6G:
-+		band = NL80211_BAND_6GHZ;
-+		break;
- 	}
- 
- 	switch (ch.bw) {
-@@ -6567,7 +6608,7 @@ brcmf_bss_roaming_done(struct brcmf_cfg80211_info *cfg,
- 	struct brcmf_cfg80211_connect_info *conn_info = cfg_to_conn(cfg);
- 	struct wiphy *wiphy = cfg_to_wiphy(cfg);
- 	struct ieee80211_channel *notify_channel = NULL;
--	struct ieee80211_supported_band *band;
-+	enum nl80211_band band;
- 	struct brcmf_bss_info_le *bi;
- 	struct brcmu_chan ch;
- 	struct cfg80211_roam_info roam_info = {};
-@@ -6600,12 +6641,9 @@ brcmf_bss_roaming_done(struct brcmf_cfg80211_info *cfg,
- 	ch.chspec = le16_to_cpu(bi->chanspec);
- 	cfg->d11inf.decchspec(&ch);
- 
--	if (ch.band == BRCMU_CHAN_BAND_2G)
--		band = wiphy->bands[NL80211_BAND_2GHZ];
--	else
--		band = wiphy->bands[NL80211_BAND_5GHZ];
-+	band = chanspec_band_to_nl80211(ch.band);
- 
--	freq = ieee80211_channel_to_frequency(ch.control_ch_num, band->band);
-+	freq = ieee80211_channel_to_frequency(ch.control_ch_num, band);
- 	notify_channel = ieee80211_get_channel(wiphy, freq);
- 
- done:
-@@ -7211,6 +7249,10 @@ static int brcmf_construct_chaninfo(struct brcmf_cfg80211_info *cfg,
- 		for (i = 0; i < band->n_channels; i++)
- 			band->channels[i].flags = IEEE80211_CHAN_DISABLED;
- 	band = wiphy->bands[NL80211_BAND_5GHZ];
-+	if (band)
-+		for (i = 0; i < band->n_channels; i++)
-+			band->channels[i].flags = IEEE80211_CHAN_DISABLED;
-+	band = wiphy->bands[NL80211_BAND_6GHZ];
- 	if (band)
- 		for (i = 0; i < band->n_channels; i++)
- 			band->channels[i].flags = IEEE80211_CHAN_DISABLED;
-@@ -7233,6 +7275,8 @@ static int brcmf_construct_chaninfo(struct brcmf_cfg80211_info *cfg,
- 			band = wiphy->bands[NL80211_BAND_2GHZ];
- 		} else if (ch.band == BRCMU_CHAN_BAND_5G) {
- 			band = wiphy->bands[NL80211_BAND_5GHZ];
-+		} else if (ch.band == BRCMU_CHAN_BAND_6G) {
-+			band = wiphy->bands[NL80211_BAND_6GHZ];
- 		} else {
- 			bphy_err(drvr, "Invalid channel Spec. 0x%x.\n",
- 				 ch.chspec);
-@@ -7410,11 +7454,17 @@ static void brcmf_get_bwcap(struct brcmf_if *ifp, u32 bw_cap[])
- 		bw_cap[NL80211_BAND_2GHZ] = band;
- 		band = WLC_BAND_5G;
- 		err = brcmf_fil_iovar_int_query(ifp, "bw_cap", &band);
--		if (!err) {
--			bw_cap[NL80211_BAND_5GHZ] = band;
-+		if (err) {
-+			WARN_ON(1);
- 			return;
- 		}
--		WARN_ON(1);
-+		bw_cap[NL80211_BAND_5GHZ] = band;
-+		if (!ifp->drvr->wiphy->bands[NL80211_BAND_6GHZ])
-+			return;
-+		band = WLC_BAND_6G;
-+		err = brcmf_fil_iovar_int_query(ifp, "bw_cap", &band);
-+		if (!err)
-+			bw_cap[NL80211_BAND_6GHZ] = band;
- 		return;
- 	}
- 	brcmf_dbg(INFO, "fallback to mimo_bw_cap info\n");
-@@ -7440,7 +7490,7 @@ static void brcmf_get_bwcap(struct brcmf_if *ifp, u32 bw_cap[])
- }
- 
- static void brcmf_update_ht_cap(struct ieee80211_supported_band *band,
--				u32 bw_cap[2], u32 nchain)
-+				u32 bw_cap[], u32 nchain)
- {
- 	band->ht_cap.ht_supported = true;
- 	if (bw_cap[band->band] & WLC_BW_40MHZ_BIT) {
-@@ -7467,7 +7517,7 @@ static __le16 brcmf_get_mcs_map(u32 nchain, int supp)
- }
- 
- static void brcmf_update_vht_cap(struct ieee80211_supported_band *band,
--				 u32 bw_cap[2], u32 nchain, u32 txstreams,
-+				 u32 bw_cap[], u32 nchain, u32 txstreams,
- 				 u32 txbf_bfe_cap, u32 txbf_bfr_cap)
- {
- 	__le16 mcs_map;
-@@ -7608,6 +7658,18 @@ static void brcmf_update_he_cap(struct ieee80211_supported_band *band,
- 		mcs->tx_mcs_160 = cpu_to_le16(0xffff);
- 	}
- 
-+	if (band->band == NL80211_BAND_6GHZ) {
-+		u16 capa;
-+
-+		capa = FIELD_PREP(IEEE80211_HE_6GHZ_CAP_MIN_MPDU_START,
-+				  IEEE80211_HT_MPDU_DENSITY_8) |
-+		       FIELD_PREP(IEEE80211_HE_6GHZ_CAP_MAX_AMPDU_LEN_EXP,
-+				  IEEE80211_VHT_MAX_AMPDU_1024K) |
-+		       FIELD_PREP(IEEE80211_HE_6GHZ_CAP_MAX_MPDU_LEN,
-+				  IEEE80211_VHT_CAP_MAX_MPDU_LENGTH_11454);
-+		data->he_6ghz_capa.capa = cpu_to_le16(capa);
-+	}
-+
- 	_ieee80211_set_sband_iftype_data(band, data, 1);
- }
- 
-@@ -7648,9 +7710,9 @@ static int brcmf_setup_wiphy_caps(struct brcmf_cfg80211_info *cfg,
- 	} else {
- 		brcmf_get_bwcap(ifp, bw_cap);
- 	}
--	brcmf_dbg(INFO, "nmode=%d, vhtmode=%d, bw_cap=(%d, %d)\n",
-+	brcmf_dbg(INFO, "nmode=%d, vhtmode=%d, bw_cap=(%d, %d, %d)\n",
- 		  nmode, vhtmode, bw_cap[NL80211_BAND_2GHZ],
--		  bw_cap[NL80211_BAND_5GHZ]);
-+		  bw_cap[NL80211_BAND_5GHZ], bw_cap[NL80211_BAND_6GHZ]);
- 
- 	err = brcmf_fil_iovar_int_get(ifp, "rxchain", &rxchain);
- 	if (err) {
-@@ -7680,11 +7742,14 @@ static int brcmf_setup_wiphy_caps(struct brcmf_cfg80211_info *cfg,
- 		if (band == NULL)
- 			continue;
- 
--		if (nmode)
--			brcmf_update_ht_cap(band, bw_cap, nchain);
--		if (vhtmode)
--			brcmf_update_vht_cap(band, bw_cap, nchain, txstreams,
--					     txbf_bfe_cap, txbf_bfr_cap);
-+		if (band->band != NL80211_BAND_6GHZ) {
-+			if (nmode)
-+				brcmf_update_ht_cap(band, bw_cap, nchain);
-+			if (vhtmode)
-+				brcmf_update_vht_cap(band, bw_cap, nchain,
-+						     txstreams, txbf_bfe_cap,
-+						     txbf_bfr_cap);
-+		}
- 		if (he_enable)
- 			brcmf_update_he_cap(band, &cfg->he_iftype_data[i],
- 					    bw_cap, nchain);
-@@ -7696,7 +7761,11 @@ static int brcmf_setup_wiphy_caps(struct brcmf_cfg80211_info *cfg,
- static int brcmf_setup_wiphybands(struct brcmf_cfg80211_info *cfg)
- {
- 	struct brcmf_pub *drvr = cfg->pub;
--	u32 bw_cap[2] = { WLC_BW_20MHZ_BIT, WLC_BW_20MHZ_BIT };
-+	u32 bw_cap[NUM_NL80211_BANDS] = {
-+		[NL80211_BAND_2GHZ] = WLC_BW_20MHZ_BIT,
-+		[NL80211_BAND_5GHZ] = WLC_BW_20MHZ_BIT,
-+		[NL80211_BAND_6GHZ] = WLC_BW_20MHZ_BIT,
-+	};
- 	int err;
- 
- 	err = brcmf_setup_wiphy_caps(cfg, bw_cap);
-@@ -7953,6 +8022,27 @@ static void brcmf_wiphy_wowl_params(struct wiphy *wiphy, struct brcmf_if *ifp)
- #endif
- }
- 
-+static struct ieee80211_supported_band *
-+brcmf_alloc_band(const struct ieee80211_supported_band *tmpl,
-+		 const struct ieee80211_channel *channels, size_t n_channels)
-+{
-+	struct ieee80211_supported_band *band;
-+
-+	band = kmemdup(tmpl, sizeof(*tmpl), GFP_KERNEL);
-+	if (!band)
-+		return NULL;
-+
-+	band->channels = kmemdup(channels, n_channels * sizeof(*channels),
-+				 GFP_KERNEL);
-+	if (!band->channels) {
-+		kfree(band);
-+		return NULL;
-+	}
-+	band->n_channels = n_channels;
-+
-+	return band;
-+}
-+
- static int brcmf_setup_wiphy(struct wiphy *wiphy, struct brcmf_if *ifp)
- {
- 	struct brcmf_pub *drvr = ifp->drvr;
-@@ -8066,41 +8156,36 @@ static int brcmf_setup_wiphy(struct wiphy *wiphy, struct brcmf_if *ifp)
- 			if (wiphy->bands[NL80211_BAND_2GHZ])
- 				break;
- 
--			band = kmemdup(&__wl_band_2ghz, sizeof(__wl_band_2ghz),
--				       GFP_KERNEL);
-+			band = brcmf_alloc_band(&__wl_band_2ghz,
-+						__wl_2ghz_channels,
-+						ARRAY_SIZE(__wl_2ghz_channels));
- 			if (!band)
- 				return -ENOMEM;
--
--			band->channels = kmemdup(&__wl_2ghz_channels,
--						 sizeof(__wl_2ghz_channels),
--						 GFP_KERNEL);
--			if (!band->channels) {
--				kfree(band);
--				return -ENOMEM;
--			}
--
--			band->n_channels = ARRAY_SIZE(__wl_2ghz_channels);
- 			wiphy->bands[NL80211_BAND_2GHZ] = band;
- 			break;
- 		case WLC_BAND_5G:
- 			if (wiphy->bands[NL80211_BAND_5GHZ])
- 				break;
- 
--			band = kmemdup(&__wl_band_5ghz, sizeof(__wl_band_5ghz),
--				       GFP_KERNEL);
-+			band = brcmf_alloc_band(&__wl_band_5ghz,
-+						__wl_5ghz_channels,
-+						ARRAY_SIZE(__wl_5ghz_channels));
- 			if (!band)
- 				return -ENOMEM;
-+			wiphy->bands[NL80211_BAND_5GHZ] = band;
-+			break;
-+		case WLC_BAND_6G:
-+			/* cfg80211 requires HE on the 6 GHz band */
-+			if (wiphy->bands[NL80211_BAND_6GHZ] ||
-+			    !brcmf_he_enabled(ifp))
-+				break;
- 
--			band->channels = kmemdup(&__wl_5ghz_channels,
--						 sizeof(__wl_5ghz_channels),
--						 GFP_KERNEL);
--			if (!band->channels) {
--				kfree(band);
-+			band = brcmf_alloc_band(&__wl_band_6ghz,
-+						__wl_6ghz_channels,
-+						ARRAY_SIZE(__wl_6ghz_channels));
-+			if (!band)
- 				return -ENOMEM;
--			}
--
--			band->n_channels = ARRAY_SIZE(__wl_5ghz_channels);
--			wiphy->bands[NL80211_BAND_5GHZ] = band;
-+			wiphy->bands[NL80211_BAND_6GHZ] = band;
- 			break;
- 		default:
- 			brcmf_dbg(INFO, "ignoring unsupported band %u\n",
-@@ -8635,13 +8720,11 @@ static void brcmf_free_wiphy(struct wiphy *wiphy)
- 			kfree(wiphy->iface_combinations[i].limits);
- 	}
- 	kfree(wiphy->iface_combinations);
--	if (wiphy->bands[NL80211_BAND_2GHZ]) {
--		kfree(wiphy->bands[NL80211_BAND_2GHZ]->channels);
--		kfree(wiphy->bands[NL80211_BAND_2GHZ]);
--	}
--	if (wiphy->bands[NL80211_BAND_5GHZ]) {
--		kfree(wiphy->bands[NL80211_BAND_5GHZ]->channels);
--		kfree(wiphy->bands[NL80211_BAND_5GHZ]);
-+	for (i = 0; i < NUM_NL80211_BANDS; i++) {
-+		if (!wiphy->bands[i])
-+			continue;
-+		kfree(wiphy->bands[i]->channels);
-+		kfree(wiphy->bands[i]);
- 	}
- #if IS_ENABLED(CONFIG_PM)
- 	if (wiphy->wowlan != &brcmf_wowlan_support)
-@@ -8661,7 +8744,11 @@ struct brcmf_cfg80211_info *brcmf_cfg80211_attach(struct brcmf_pub *drvr,
- 	s32 err = 0;
- 	s32 io_type;
- 	u16 *cap = NULL;
--	u32 bw_cap[2] = { WLC_BW_20MHZ_BIT, WLC_BW_20MHZ_BIT };
-+	u32 bw_cap[NUM_NL80211_BANDS] = {
-+		[NL80211_BAND_2GHZ] = WLC_BW_20MHZ_BIT,
-+		[NL80211_BAND_5GHZ] = WLC_BW_20MHZ_BIT,
-+		[NL80211_BAND_6GHZ] = WLC_BW_20MHZ_BIT,
-+	};
- 
- 	if (!ndev) {
- 		bphy_err(drvr, "ndev is invalid\n");
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-index 3168a262109e..213116c8e96e 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-@@ -504,4 +504,16 @@ int brcmf_set_wsec(struct brcmf_if *ifp, const u8 *key, u16 key_len, u16 flags);
- int brcmf_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
- 			   struct cfg80211_mgmt_tx_params *params, u64 cookie);
- 
-+static inline enum nl80211_band chanspec_band_to_nl80211(u8 band)
-+{
-+	switch (band) {
-+	case BRCMU_CHAN_BAND_6G:
-+		return NL80211_BAND_6GHZ;
-+	case BRCMU_CHAN_BAND_5G:
-+		return NL80211_BAND_5GHZ;
-+	default:
-+		return NL80211_BAND_2GHZ;
-+	}
-+}
-+
- #endif /* BRCMFMAC_CFG80211_H */
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-index e43cbd1fc732..d0c159744e1d 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-@@ -320,9 +320,7 @@ brcmf_notify_auth_frame_rx(struct brcmf_if *ifp,
- 	       mgmt_frame_len - offsetof(struct ieee80211_mgmt, u));
- 
- 	freq = ieee80211_channel_to_frequency(ch.control_ch_num,
--					      ch.band == BRCMU_CHAN_BAND_2G ?
--					      NL80211_BAND_2GHZ :
--					      NL80211_BAND_5GHZ);
-+					      chanspec_band_to_nl80211(ch.band));
- 
- 	cfg80211_rx_mgmt(wdev, freq, 0, (u8 *)mgmt_frame, mgmt_frame_len,
- 			 NL80211_RXMGMT_FLAG_EXTERNAL_AUTH);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-index 2dfa7b32bdce..b29128699f95 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-@@ -1497,9 +1497,7 @@ int brcmf_p2p_notify_action_frame_rx(struct brcmf_if *ifp,
- 	mgmt_frame_len += offsetof(struct ieee80211_mgmt, u.body);
- 
- 	freq = ieee80211_channel_to_frequency(ch.control_ch_num,
--					      ch.band == BRCMU_CHAN_BAND_2G ?
--					      NL80211_BAND_2GHZ :
--					      NL80211_BAND_5GHZ);
-+					      chanspec_band_to_nl80211(ch.band));
- 
- 	wdev = &ifp->vif->wdev;
- 	cfg80211_rx_mgmt(wdev, freq, 0, (u8 *)mgmt_frame, mgmt_frame_len, 0);
-@@ -2005,9 +2003,7 @@ s32 brcmf_p2p_notify_rx_mgmt_p2p_probereq(struct brcmf_if *ifp,
- 	mgmt_frame = (u8 *)(rxframe + 1);
- 	mgmt_frame_len = e->datalen - sizeof(*rxframe);
- 	freq = ieee80211_channel_to_frequency(ch.control_ch_num,
--					      ch.band == BRCMU_CHAN_BAND_2G ?
--					      NL80211_BAND_2GHZ :
--					      NL80211_BAND_5GHZ);
-+					      chanspec_band_to_nl80211(ch.band));
- 
- 	cfg80211_rx_mgmt(&vif->wdev, freq, 0, mgmt_frame, mgmt_frame_len, 0);
- 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c
-index d9fc94076791..aef1d27c8ed1 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pno.c
-@@ -276,8 +276,12 @@ static int brcmf_pno_get_bucket_channels(struct cfg80211_sched_scan_request *r,
- 	u32 n_chan = le32_to_cpu(pno_cfg->channel_num);
- 	u16 chan;
- 	int i, err = 0;
-+	u32 start_chan = n_chan;
- 
- 	for (i = 0; i < r->n_channels; i++) {
-+		/* bare channel numbers cannot identify 6 GHz channels */
-+		if (r->channels[i]->band == NL80211_BAND_6GHZ)
-+			continue;
- 		if (n_chan >= BRCMF_NUMCHANNELS) {
- 			err = -ENOSPC;
- 			goto done;
-@@ -286,6 +290,11 @@ static int brcmf_pno_get_bucket_channels(struct cfg80211_sched_scan_request *r,
- 		brcmf_dbg(SCAN, "[%d] Chan : %u\n", n_chan, chan);
- 		pno_cfg->channel_list[n_chan++] = cpu_to_le16(chan);
- 	}
-+
-+	if (n_chan == start_chan) {
-+		err = -EINVAL;
-+		goto done;
-+	}
- 	/* return number of channels */
- 	err = n_chan;
- done:
-diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
-index c465208c4331..aa692dcc00d6 100644
---- a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
-@@ -93,6 +93,7 @@
- #define	WLC_BAND_5G			1	/* 5 Ghz */
- #define	WLC_BAND_2G			2	/* 2.4 Ghz */
- #define	WLC_BAND_ALL			3	/* all bands */
-+#define	WLC_BAND_6G			4	/* 6 Ghz */
- 
- #define CHSPEC_CHANNEL(chspec)	((u8)((chspec) & WL_CHANSPEC_CHAN_MASK))
- #define CHSPEC_BAND(chspec)	((chspec) & WL_CHANSPEC_BAND_MASK)
+Changes in v9:
+- Patch 02: Turn off the pixel clock if sending ACT or waiting for video ready fails.[Dmitry]
+- Patch 07: Drop the unused DP_MAX_TIME_SLOTS define.[Dmitry]
+- Patch 10: Fix the debug message printed when the link is already disabled.[Dmitry]
+- Link to v8: https://lore.kernel.org/r/20261110-msm-dp-mst-v8-0-d040fb33db5f@oss.qualcomm.com
 
+Changes in v8:
+- Rebased onto linux-next-20261102; dropped patches 01-07 of v7.
+- Dropped patch 32/35 of v7 since it not needed.
+- Renamed the controller's mst_active to mst_mode so that it no longer
+  shadows struct msm_dp::mst_active).
+- Dropped the driver-side slot bookkeeping; the MST helpers now pass a
+  msm_dp_mst_slot_info table built from the topology state (patches 07,
+  09, 18).
+- Patch 01 (new): Skip sink requests while the mainlink clocks are off.
+- Patch 02: Use DIV_ROUND_UP_ULL() for the 64-bit division in the ACT
+  wait time.
+- Patch 06: Mask the STATUS5/STATUS7 reads down to their own interrupt
+  bits.
+- Patch 07: Take the slot table from the caller; simplify the rate
+  governor's fixed-point rounding. Rewrite commit message.
+- Patch 08: Replace active_stream_cnt with active_stream_mask so that a
+  single stream can be queried.
+- Patch 09: Thread the slot table through the helpers; key the disable
+  guard on the stream's own bit.
+- Patch 10: Release the runtime PM reference on every prepare_link()
+  failure path, and check sink_count before taking it.
+- Patch 12: Skip the MST manager cleanup when dpu_kms->dev is NULL after
+  an early probe failure.
+- Patch 13: Use the DP controller's own device for runtime PM; return
+  early when MST is not active.
+- Patch 18: Report enable failures and stop the stream enable sequence;
+  collect the payload slots of all streams.
+- Patch 19: Read the old connector status in the same critical section
+  as detect().
+- Patch 20: Drop the explanatory comment.
+- Patch 21: Drop the plug guard in msm_dp_hpd_plug_handle(); hpd v8 has
+  a stronger one.
+- Patch 23: Check for MST before taking plugged_lock.
+- Patch 27: Drop the hunk that handled plug before IRQ_HPD, now done by
+  hpd v8; retitle accordingly.
+- Patch 28 (new): Select the MST stream bpp during the atomic check
+  instead of failing the modeset.
+- Link to v7: https://lore.kernel.org/r/20260929-msm-dp-mst-v7-0-4b81473185e7@oss.qualcomm.com
+
+Changes in v7:
+- Rebased onto linux-next-20260918.
+- Incorporate Type-C IRQ_HPD support: new patches 33-35 handle IRQ_HPD
+  events from Type-C controllers.
+- Patch 02: Rewrite commit message.
+- Patch 05: Handle optional pixel resources without spurious errors and
+  track each register block's size separately.
+- Patch 07: Use optional-resource mapping for MST2/MST3 registers.
+- Patch 12: Handle stream 2/3 VCPF completion through STATUS7 and reuse
+  the existing idle helper for SST.
+- Patch 15: Preserve the disable guard and adapt it to active_stream_cnt.
+- Patch 18: Add explicit MST manager cleanup during KMS teardown.
+- Patch 23 (new): Move link capabilities from msm_dp_panel to msm_dp_link.
+- Patch 24: Propagate enable errors, update remaining payload slots on
+  removal, skip disable hardware operations after disconnect, and use
+  shared link capabilities.
+- Patch 25 (new): drm/bridge_connector: suppress hotplug for IRQ_HPD
+  without status changes.
+- Patch 26 (new): drm/bridge_connector: avoid detect-based HPD
+  notifications for DisplayPort.
+- Patch 27: Route IRQ_HPD through bridge events, drain pending ESI
+  events, and synchronize the IRQ before manager destruction.
+- Patch 30: Use shared link capabilities and explicitly check for MST.
+- Patch 31: Preserve SST operation for SST-sideband-only sinks.
+- Patch 33 (new): Fix threaded HPD handler not woken on controller IRQ;
+  Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling"); Cc: stable.
+- Patch 34 (new): Order IRQ HPD handling: process plug before IRQ_HPD;
+  discard IRQ_HPD on unplug.
+- Patch 35 (new): soc: qcom: pmic-glink-altmode: skip retimer reset on
+  DP IRQ when state is unchanged.
+- Link to v6: https://lore.kernel.org/r/20260831-msm-dp-mst-v6-0-c91d35d6fb9e@oss.qualcomm.com
+
+Changes in v6:
+- Rebased onto linux-next 20260828; drop already-merged prerequisite
+  cleanup patches.
+- Reordered patches for better logical flow.
+- Patch 01: Also move power_on=false into display_unprepare.
+- Patch 02 (new): Split from old patch 04.
+- Patch 03 (new): Split from old patch 04.
+- Patch 04: Squash num_pixel_clks into this patch.
+- Patch 05: Use loop for snapshot; skip inactive streams before adding.
+- Patch 06 (new): Split register definitions out of old patch 04.
+- Patch 07: Rewrite old patch 04; replace stream_id special-casing
+  with transparent msm_dp_read/write_link() helpers.
+- Patch 08: Fix REG_DP_MST_ACT register placement.
+- Patch 13: Drop defensive start_slot bounds check; rename
+  channel_alloc -> update_timeslot.
+- Patch 14: Guard link training with active_stream_cnt == 0.
+- Patch 16: Add locking annotation; group link_ready with status
+  variables.
+- Patch 17: Drop redundant stream_id >= DP_STREAM_MAX check.
+- Patch 18: Consolidate msm_dp_mst_attach_encoder() and
+  msm_dp_get_mst_max_stream() definition, declaration, and usage
+  into this patch.
+- Patch 19 (new): Split connector/topology callbacks out of old
+  patch 23+24.
+- Patch 20 (new): Split dpu_encoder_get_intf() refactor out of old
+  patch 21.
+- Patch 21: Squash stream_id condition; reorder before MST encoder
+  patch.
+- Patch 22: Use thin wrappers instead of renaming/exporting core
+  dpu_encoder functions; use suggested for-loop style.
+- Patch 23 (new): Split atomic stream enable/disable/check out of
+  old patch 23.
+- Patch 24: Add hpd_irq_lock; use %*ph for ESI debug prints.
+- Patch 26: Defer SST-disconnect-on-MST-cap to new patches 28-29
+  to avoid bisect breakage.
+- Patch 27: Add comment for clear-before-write DPCD sequence.
+- Patch 28 (new): Split from old patch 14; handle boot-with-cable
+  SST bridge detection.
+- Patch 29 (new): Handle SST connector status when MST is enabled.
+- Link to v5: https://lore.kernel.org/r/20260629-msm-dp-mst-v5-0-2ed6aee1867a@oss.qualcomm.com
+
+Changes in v5(fix comments from V4):
+- Dropped early refactoring patches (v4 01-12); restructured as
+  "move link-level teardown", "factor out _helper variants", etc.
+- Dropped v4 39/39 (platform MST stream list); use DT pixel-clock
+  count instead per Dmitry's request.
+- Patch 02: Remove artificial max-stream limitation check.
+  unify register naming (REG_DP1 vs MMSS_DP1).
+- Patch 05: Calculate ACT wait time dynamically from mode parameters
+  instead of hardcoded 20 ms.
+- Patch 08: Replace start-slot loop with direct math; fix commit message.
+- Patch 09: Add locking annotation "Must be called with
+  msm_dp_mst::mst_lock held" to msm_dp_ctrl_push_vcpf().
+- Patch 17: Rename prepared flag to link_ready.
+- Patch 22: Move drm_dp_mst_atomic_check() call into msm_atomic.c.
+- Patch 23: Replace bridge-based MST DRM model with encoder-based
+  approach; remove redundant bridge layer between encoder and connector.
+- Patch 24: Add drm_edid_free(); add FIXME for bpp negotiation.
+- Patch 25: Use dp->plugged flag instead of link status for MST plug path routing.
+- Link to v4: https://lore.kernel.org/r/20260410-msm-dp-mst-v4-0-b20518dea8de@oss.qualcomm.com
+
+Changes in v4:
+- Fixed most comments from V3.
+- Rebase onto HPD refactor V5.
+- Fixed casing/formatting issues, for example: "mst".
+- Drop .mode_set() and set_mode in .atomic_enable().
+- Rewrite commit messages that are unclear.
+- Use the same API for MST link and SST link writes.
+- Use the new drm_dp_dpcd_read_byte() / drm_dp_dpcd_write_byte() interfaces.
+- Remove some unnecessary payload fields from the MST bridge.
+- Remove some defensive NULL pointer checks.
+- Reworked the patch order to make the series easier to follow.
+- Add support for more platforms.
+- Link to v3: https://lore.kernel.org/r/20250825-msm-dp-mst-v3-0-01faacfcdedd@oss.qualcomm.com
+
+Changes in v3: Fixed review comments from Dmitry
+- Fixed lots of comments from series V1/V2.
+- Rebased onto next-20250808.
+- Rebased onto Jessica's HPD-refactor branch.
+- Fixed formatting issues in commit messages under changes.
+- Removed unnecessary one-line wrappers.
+- Relocated MST-related .atomic_check() calls to their appropriate positions.
+- Removed the logic related to slot checking in .mode_valid().
+- Link to v2: https://lore.kernel.org/r/20250609-msm-dp-mst-v2-0-a54d8902a23d@quicinc.com
+
+Changes in v2: Fixed review comments from Dmitry
+- Rebase on top of next-20250606
+- Add all 4 streams pixel clks support and MST2/MST3 Link clk support
+- Address the formatting issues mentioned in the review comments
+- Drop the cache of msm_dp_panel->drm_edid cached
+- Remove the one-line wrapper funtion and redundant conditional check
+- Fixed the commit messgae descriptions of some patches
+- Reordered the patches and renamed some functions and variables
+- Link to v1: https://lore.kernel.org/all/20241205-dp_mst-v1-0-f
+8618d42a99a@quicinc.com/
+
+Signed-off-by: Yongxing Mou <yongxing.mou@oss.qualcomm.com>
+
+---
+Abhinav Kumar (13):
+      drm/msm/dp: add support to send ACT packets for MST
+      drm/msm/dp: add support to enable MST in mainlink control
+      drm/msm/dp: no need to update tu calculation for mst
+      drm/msm/dp: always program MST_FIFO_CONSTANT_FILL for MST use cases
+      drm/msm/dp: add support for sending VCPF packets in DP controller
+      drm/msm/dp: add support for MST channel slot allocation
+      drm/msm/dp: replace power_on with active_stream_mask
+      drm/msm/dp: factor out _helper variants of bridge ops accepting a panel
+      drm/msm/dp: add msm_dp_display_get_panel() to initialize DP panel
+      drm/msm/dp: add HPD callback for dp MST
+      drm/msm/dp: mark the SST bridge disconnected when mst is active
+      drm/msm/dp: enable MST on capable sinks
+      drm/msm/dp: mark the SST bridge disconnected when an MST-capable sink is present
+
+Joonhoe Kim (1):
+      drm/msm/dp: suspend and resume the MST topology across system sleep
+
+Yongxing Mou (17):
+      drm/msm/dp: skip sink requests while the mainlink clocks are off
+      drm/msm/dp: add link_ready to manage link-level operations
+      drm/msm/dp: introduce dp_mst_drm module
+      drm/msm/dp: add MST connector creation and topology callbacks
+      drm/msm/dpu: pass msm_display_info to dpu_encoder_get_intf()
+      drm/msm/dpu: use stream_id to select MST interfaces
+      drm/msm/dpu: add per-stream MST encoders
+      drm/msm/dp: move link capabilities to dp_link
+      drm/msm/dp: add atomic stream handling for MST
+      drm/bridge_connector: suppress hotplug for IRQ_HPD without status changes
+      drm/bridge_connector: avoid detect-based HPD notifications for DisplayPort
+      drm/msm/dp: wire MST helpers into atomic check and commit paths
+      drm/msm/dp: wake threaded handler for HPD IRQs
+      drm/msm/dp: ignore IRQ HPD latched together with an unplug
+      drm/msm/dp: select MST stream bpp during atomic check
+      soc: qcom: pmic-glink-altmode: skip retimer reset on DP IRQ
+      drm/msm/dp: don't forward PLL_UNLOCK_DET to the AUX interrupt handler
+
+ drivers/gpu/drm/display/drm_bridge_connector.c |  23 +-
+ drivers/gpu/drm/msm/Makefile                   |   3 +-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c    |  51 +-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h    |   4 +-
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c        |  56 +-
+ drivers/gpu/drm/msm/dp/dp_audio.c              |   2 +-
+ drivers/gpu/drm/msm/dp/dp_ctrl.c               | 337 ++++++++++-
+ drivers/gpu/drm/msm/dp/dp_ctrl.h               |   9 +-
+ drivers/gpu/drm/msm/dp/dp_debug.c              |   6 +-
+ drivers/gpu/drm/msm/dp/dp_display.c            | 458 +++++++++++---
+ drivers/gpu/drm/msm/dp/dp_display.h            |  27 +-
+ drivers/gpu/drm/msm/dp/dp_link.h               |   2 +
+ drivers/gpu/drm/msm/dp/dp_mst_drm.c            | 794 +++++++++++++++++++++++++
+ drivers/gpu/drm/msm/dp/dp_mst_drm.h            |  21 +
+ drivers/gpu/drm/msm/dp/dp_panel.c              |  34 +-
+ drivers/gpu/drm/msm/dp/dp_panel.h              |  10 +-
+ drivers/gpu/drm/msm/dp/dp_reg.h                |  17 +
+ drivers/gpu/drm/msm/msm_atomic.c               |  13 +-
+ drivers/gpu/drm/msm/msm_drv.h                  |  65 ++
+ drivers/gpu/drm/msm/msm_kms.c                  |   1 +
+ drivers/soc/qcom/pmic_glink_altmode.c          |  38 +-
+ 21 files changed, 1834 insertions(+), 137 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20260410-msm-dp-mst-35130b6e8b84
+prerequisite-message-id: <20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com>
+prerequisite-patch-id: 38205d2013335920df343c240fa0afc17b987763
+prerequisite-patch-id: 358e5f35d442041b88e52d8e39a564a053a0f990
+prerequisite-patch-id: 9860b9acb12b1c2652e4e9f4860968a2ca3361f0
+prerequisite-patch-id: 53486e695198f785401740f7f4372bdf335fb620
+prerequisite-patch-id: c8e551a07553f7dc107063a1dbec1d415184f97b
+prerequisite-patch-id: 1a6251919897ca5e8b12a63774a833fd8460c67a
+prerequisite-patch-id: 846ab694795c6bec123d1dc46d7a53097bf594bf
+prerequisite-patch-id: 2a058aa8309016f424b1d4ca19a9b20e92f4d8b6
+prerequisite-patch-id: 76ea1ecf4e1d83ce2e5730aa36ed1a4524f15e56
+
+Best regards,
 -- 
-2.56.0
-
+Yongxing Mou <yongxing.mou@oss.qualcomm.com>
 
