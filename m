@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765603;
-	b=zk2A6X6WA49ge/EeSJq1l8eMlCv/uvN6JdFjgxq33XRqL+2KJ6ta/ydQmAjaP+lDzmID
-	 DLKEJyVdJKjfuETttf8d2Hde9/NGq0M7+9b/vZqTpQCN0d/UeKVS6QsnpaMLkz4VCw8Xe
-	 qRB6pV0F3DMNJlIprRM6ToY57L5tUZ49wfYUqASzkyMV0JvjjFj6iT6vkjvNpxeQCGdlu
-	 t5cTRYbGhkIwrARPdNOIt2KpnUoXkAcC+x069A4loH1t2g2lHO5Y6jabRCLxIxmf7BhgM
-	 q50gGrC10Beaq3YQsTKnSAc37xxoQVosLB0zY3l53QBHQl4y05eLReGlQDy6PmmuZmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765603;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y991uSmWRu3e4QZm0+grC026klqFV7ArnvIirN11buo=;
-	b=KN42ARGxUkoOdzHfM09tXHvIQzpsqH0c62zd/eQdvpuggVGKBnGkERuSvGFuQJuM8/KP
-	 uJgZ4AUyMfYf7UJkZIW+Z+fnrIUAvrCcwtuzQDz5PpqGUmdzYuij6W9SQJrmKXlr8OQg5
-	 WlAdAX7Ih6O7fyvK+31Ub0dBuH4RNlwcWRelhXFTGV8JuaLvV6Z7AvrAqAFUaW6PY1tE7
-	 bijSkOlFTt4ts1HnvJZOFOJ5HVjkPoyJrLLPvnHQVyQnMqVC7S+3XOzR8vZfj6yhv+lpA
-	 OvMB7j0h3vJ4ae8WL61vSjq1bsERu2hm5PFbEt7x1wZaCs7j7+/VxUOgqt/nYFjNOqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfQhRoS+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B47606A31D;
-	Tue,  8 Dec 2026 21:33:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfQhRoS+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796765602;
-	b=o8OmFWXRMAWOUMbx5J/+MDUb9W6xqHah4Y1RYYqjrRq4tWKxr4RitKX+V8Zs5ceV620G
-	 4sHCOKY7oo99kclpZ2QtztopqTa60b5GjmSdRBkaZUA+VWqQ0lwkKArzcqEPonHDEtt7o
-	 MU5AOv9yy4Kpbu/J3fNpCmKqEdwMuRIP/GNAiKFHS90YAX336BYelk9NSNhDxOVP8Ib2Z
-	 5/QWmZTSQ+qFi40I2bxAY6zBdlcWVCYEE/FwLO9eURN4Z2VoNhODxVGbHdOpUf+y8FECw
-	 +X3578XfMgWb9GbVZSLCOqMX3/qwAAC1UV6piRrIWl7AQ+ZEsfvJWvjPZ2nD8r3NXBg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796765602;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y991uSmWRu3e4QZm0+grC026klqFV7ArnvIirN11buo=;
-	b=qwvxZZxIm1x9iwTP40QUyVUdp2lfcoOqHnkBUDn+imeFJuVeBwwry8WnfXXGv0GL+p45
-	 JS92iiwPtlENuL9eBSqaz8+KEkWZ5hA1UAE/93LYRx0jqEj3I6xCQKuZa9Aof/31LA4F7
-	 crakt9k21/b8CApSMMZCzK1EGPh1wYvN48NH4B7MEkuWyuFe6oS8Ufni9EGSMrjeM2Nj9
-	 OiY6no7xSb2B2OrcPEwal8YE065VChz/6a8O1MBWeEillnUH1yYlQmByh0+lVyRIlXyMo
-	 xPEtIKi2pkqIFf+f2e8zfoYUEH7DbGCeoOoLiveLTZ5lE3SaY58puy3u4U/g0w14Zkg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796765635;
+	b=4X/Kh5gYtYTz7920IBB3vTYWzH+l4WTMMEbw3qj84PPyTJ45iIC+waVCtGANbuFyImVp
+	 BNqY/edzTY1MMbmAxoIgkcyVkDYpnh69G+3cmhC9/bBzNqhePK+Pv8wbmAgovJxkwtJEK
+	 aAsMsKDe2My1JSYZa0Cst4FOAEpDOTplpOPWjWJ1VgtuIT4cQAKxJWpFFy20DxEeiq0ia
+	 T+5UYoWKVsrbmuCCgR8wfsG1nU1AlzGBya6P/URWOpor5jh/4anPw/s6r1zJ+nyzB/seZ
+	 nyDbf/4joimtZFKoultM9xEeWoC2nQ36aJYKPD2jAbYQ34KQ8A/HoRmqE2CbEQXZ8Sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765635;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Level;
+	bh=Q6SnLT3KNWAt+cGuD+IKYKeTdFXgyy2IVYZNX8Z0tQk=;
+	b=mSnw7Eur0nIM+Ovn+9g5G9U2LO2vkwf2cDE0PDYDhcDEVD9wIaaRYZZOh+j9dTjTnVKm
+	 vl0qIH5QOXZavKupQLDw0w8Qd1WDGt8jUa+FaY3NwLG/0KoGQ7enooykywYNyzaRwA3Lb
+	 Wr7St5/A0mA0esJJCIR/L0ofupESqpM61+C3A7v2lMT4oD5L0re8VtrKC8X0LXxJulPLf
+	 JVQY+gpRNEC+dzPdHW7cutLJHeLnd80GNOnmSEaVNZqkyeGhdXAWE8dp+RMYMNzwZb4mA
+	 qhFilqvUrLxItZjAgUyVdZzrFzruQSt6bbgIZ5veZl0ls1hDtQ58G4n/bLOfVc4rwqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=a1.net;
+	spf=pass smtp.mailfrom=a1.net;
+	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b="OS/U8huO";
+	arc=none smtp.remote-ip=80.75.33.5
+Received: from smtpout05.a1.net (smtpout05.a1.net [80.75.33.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E50C1F0092B;
-	Tue,  8 Dec 2026 21:33:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765602;
-	bh=Y991uSmWRu3e4QZm0+grC026klqFV7ArnvIirN11buo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dfQhRoS+F4VnkgDzYoXHzPVi41Ew+eFybqA4gEJ2WWIYOx8GWLCcpoe8ZOGjnEOdh
-	 M4uTUXF/hPZqMxRSP2I+MawLLMo6fS3+jMp8azQMidEMQmiXDfat2y9bLnt4TiCVkq
-	 AtLSASZhc87nFYhpdT3n/S0DbUvuG55Wmp0dP9OFIV7hAaTIsLrrg/PJdukwFufJfM
-	 LOowMc8AQlbN35bTzttBUbuZOE9hXFuJbyyeYUVHrDPPPRuiEzHoEUQRhTtGSXzd6E
-	 0Ob7SAHTevYPYQzuSR/W5/gxedaE5jMQvIRQ/9yQTNDWw6F9jrIPcXOw+697FQPto9
-	 WE1KK9UzlPhIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDFBA515DF;
-	Tue,  8 Dec 2026 21:33:20 +0000 (UTC)
-From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
-Date: Tue, 08 Dec 2026 21:33:20 +0000
-Subject: [PATCH v5] ksmbd: build a response when the connection state stops
- a request
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942E1606A32F;
+	Tue,  8 Dec 2026 21:33:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 942E1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key, unprotected) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=OS/U8huO
+Received: from [192.168.0.2] (unknown [100.70.237.21])
+	by smtpout05.a1.net (Postfix) with ESMTPA id 4jkXK26VS3zGrqnn;
+	Tue,  8 Dec 2026 22:33:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
+	t=1796765623;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q6SnLT3KNWAt+cGuD+IKYKeTdFXgyy2IVYZNX8Z0tQk=;
+	b=OS/U8huOrSqYOKJiZVKG+rFnPeA9z7NZGjMfyTVN2IA/6kfT5VTL249whhtDahMbCSB+/I
+	r9pnN0QBMX1hOUsDxRTC3zqpJUJB6u98TXE9uytdV13uUHRTCzCx3uOpBO5tzfFZHfvkBj
+	duDVqN3b+iQOWMGvZYNp1unY6Reg/wT5jRj3jhWQcU4TdybaYp7El33XDa8+8IkfWsB34V
+	euUOKm8JxEVJk1cxmJI4igAZJkhh7oJGArYZTlMSHNkuJRbcYgqu62xY1unmE3vBwNPOpO
+	MKT1OydUuSvQ7kLvL/rx1lamSYoxjo7Oe+/VENvc3fgv9pndoNJm2sPzo+SqVKCv06Ba7Q
+	prFfnPVrI5XshxDa16quAJmiGjAexVlXpa/xxCaMibYR54cE6PNGHx9524+1kpNz5k9WRC
+	OgSPCJXDixAeCx7etTlfv09qFTxJ1T2RBikWj1aaP1NRWn+yTVgwTdgaigOqnSMoYyel8T
+	rv2sAtje96rdVKzT14J9FoWhtWe0X5S6YAu0GjtRv4PjFtc0TkH4kee/OdUaSe3MnRzqU7
+	vr55fXjwmc2bw8QUGIAs47hJaCE6ooiMlaV31xFjb1fAMMu4yPDJQK4nR2C8mUI3Iyildf
+	pQ92CJgBX6War0kTR/gyZ0HXQg/il7G+PkFlPv1+daw3YMK6yoGU8=
+Message-ID: <40ab03d8-ed22-4518-b9a7-c372c248d48b@a1.net>
+Date: Tue, 8 Dec 2026 22:33:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,427 +64,322 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com>
-X-B4-Tracking: v=1; b=H4sIAJ93GGsC/4XNwW7DIBAE0F+JOJcIFjBOTvmPKAcM64a2gYh1r
- FaR/z04vVhVrB5HmnlzZ4QlIrH95s4KjpFiTjWYtw3zZ5fekcdQMwMBjQQh+SddusB9TonT4Ab
- kha5cWehDaxrrULA6vRbs4/eTPZ5+M926D/TDbM2Nc6Qhl5/n7yjn3j8Xo+SS75xqg7GuE8Ecn
- P9ySJTT1ucLm29GWEKwAkGFhDEYYAdKh/AKUktIr0CqQp1QqHwrrVYvIb2E7AqkK9R72wIoL4x
- r/kLTND0AeqfKhKkBAAA=
-X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
- Ian Bridges <icb@fastmail.org>, linux-cifs@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796765600; l=16033;
- i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
- bh=l4ryise4FRRVMsWbgv/A3dourefSlmar75UAJ2+gPfQ=;
- b=6ILgG+S8BtNovoyrnMoOWLMHMlluJUpTbfQrRINErCVEetyIOxAceo8jU/odV3Y8FdN12ZF4A
- rkLflIRiP5EBjtmBPoXQG/ryb7wJtq7pmNOKqt+toUSv+RYw6imgfAA
-X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
- pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
-X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
- auth_id=1465
-X-Original-From: Andreas Claesson <andreas@aclaesson.com>
-Reply-To: andreas@aclaesson.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/08] viafb: fix broken depth selection
+To: Helge Deller <deller@gmx.de>, FlorianSchandinat@gmx.de,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org
+References: <ee9fe3dd-623f-44ac-be13-4eebf811bf5a@a1.net>
+ <79289c23-42cd-4e7f-bbca-fb514602d694@gmx.de>
+Content-Language: en-US
+From: Johann Klammer <klammerj@a1.net>
+In-Reply-To: <79289c23-42cd-4e7f-bbca-fb514602d694@gmx.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spam-Level: **
 
-From: Andreas Claesson <andreas@aclaesson.com>
+On 12/7/26 15:47, Helge Deller wrote:
+> On 12/5/26 23:22, Johann Klammer wrote:
+>> Motivation: get X/fbdev working
+>> BUG: x.org's fbdev won't switch modes successfully,
+>> due to a broken depth selection logic using fb_get_color_depth().
+>> This replaces it with a saner one.
+>>
+>> Signed-off-by: Johann Klammer <klammerj@a1.net>
+>> ---
+>> diff '--color=auto' -uprN -x '*.o' -x '*.ko' -x '*.mod*' -x '*.a' -x '*.cmd' -x modules.order -x Module.symvers -x .tmp_versions linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c
+>> --- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c    2026-12-05 21:06:25.716339069 +0100
+>> +++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c    2026-12-05 21:23:05.684366305 +0100
+>> @@ -182,10 +182,17 @@ static inline int get_var_refresh(struct
+>>       return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
+>>   }
+>>   +static int viafb_pixbits(struct fb_var_screeninfo *var)
+>> +{
+>> +    return var->red.length +
+>> +    var->green.length +
+>> +    var->blue.length;
+>> +}
+>> +
+>>   static int viafb_check_var(struct fb_var_screeninfo *var,
+>>       struct fb_info *info)
+>>   {
+>> -    int depth, refresh;
+>> +    int depth, refresh, pixfmt;
+>>       struct viafb_par *ppar = info->par;
+>>       u32 line;
+>>   @@ -205,25 +212,31 @@ static int viafb_check_var(struct fb_var
+>>           return -EINVAL;
+>>       }
+>>   -    depth = fb_get_color_depth(var, &info->fix);
+>> -    if (!depth)
+>> -        depth = var->bits_per_pixel;
+>> +    depth = var->bits_per_pixel;
+> 
+> was fb_get_color_depth() really wrong? Why?
+> 
+> Below are more space cleanups needed.
+> 
+here's some of the artifacts left over from a debugging session.
 
-__process_request() does not run a request when the connection is
-exiting or needs to reconnect. check_conn_state() then writes
-STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-through a struct smb_hdr, which is the SMB1 header, and
-__process_request() returns SERVER_HANDLER_CONTINUE, so
-__handle_ksmbd_work() goes on to set the credits and to decide whether
-to sign the response.
 
-Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-check_conn_state() does not pin one.
+these are all from an 
+'X -query <host>'
 
-For a single request nothing is sent. On a session that does not
-require signing nothing is signed either, because the command value
-that is passed to is_sign_req() has not been read yet and is still
-zero, which smb2_is_sign_req() takes for a NEGOTIATE.
 
-For a later command of a compound, that value is still the one of the
-previous command, so a signed compound is signed. The status is not in
-the response of that command either: with the SMB1 layout it overwrites
-part of StructureSize, CreditCharge and the low byte of Status in the
-header of the first response. The signing code then does not find the
-response it is asked to sign:
+the logfile
+---------------------------------------------------------------------------------
 
-  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
-  Workqueue: ksmbd-io handle_ksmbd_work
-  Call Trace:
-   smb3_set_sign_rsp+0x2ba/0x510
-   handle_ksmbd_work+0x10a2/0x27a0
+[ 40915.094] 
+X.Org X Server 1.21.1.24
+X Protocol Version 11, Revision 0
+[ 40915.134] Current Operating System: Linux fiona 7.3.0-gentooEDENsmall #39 PREEMPT Fri Dec  4 08:57:47 CET 2026 i686
+[ 40915.134] Kernel command line: root=/dev/nfs longhaul.enable=1 video="viafb:viafb_bpp=8,viafb_mode=800x600,viafb_refresh=75" ip=dhcp rw BOOT_IMAGE=vmlinuz-7.3.0-gentooEDENsmall 
+[ 40915.163]  
+[ 40915.177] Current version of pixman: 0.46.4
+[ 40915.204] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[ 40915.204] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[ 40915.265] (++) Log file: "./Xorg-test.log", Time: Fri Dec  4 20:24:37 2026
+[ 40915.286] (==) Using config file: "/etc/X11/xorg.conf"
+[ 40915.300] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[ 40915.306] (==) ServerLayout "X.org Configured"
+[ 40915.306] (**) |-->Screen "Screen0" (0)
+[ 40915.307] (**) |   |-->Monitor "Monitor0"
+[ 40915.311] (**) |   |-->Device "Card0"
+[ 40915.312] (**) |-->Input Device "Mouse0"
+[ 40915.312] (**) |-->Input Device "Keyboard0"
+[ 40915.313] (**) Allowing byte-swapped clients
+[ 40915.313] (==) Automatically adding devices
+[ 40915.314] (==) Automatically enabling devices
+[ 40915.314] (==) Automatically adding GPU devices
+[ 40915.314] (==) Automatically binding GPU devices
+[ 40915.315] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[ 40915.318] (WW) The directory "/usr/share/fonts/TTF" does not exist.
+[ 40915.318] 	Entry deleted from font path.
+[ 40915.319] (WW) The directory "/usr/share/fonts/OTF" does not exist.
+[ 40915.319] 	Entry deleted from font path.
+[ 40915.320] (WW) The directory "/usr/share/fonts/Type1" does not exist.
+[ 40915.320] 	Entry deleted from font path.
+[ 40915.321] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/100dpi".
+[ 40915.322] 	Entry deleted from font path.
+[ 40915.322] 	(Run 'mkfontdir' on "/usr/share/fonts/100dpi").
+[ 40915.323] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/75dpi".
+[ 40915.324] 	Entry deleted from font path.
+[ 40915.324] 	(Run 'mkfontdir' on "/usr/share/fonts/75dpi").
+[ 40915.325] (WW) The directory "/usr/share/fonts/TTF" does not exist.
+[ 40915.325] 	Entry deleted from font path.
+[ 40915.326] (WW) The directory "/usr/share/fonts/OTF" does not exist.
+[ 40915.326] 	Entry deleted from font path.
+[ 40915.327] (WW) The directory "/usr/share/fonts/Type1" does not exist.
+[ 40915.327] 	Entry deleted from font path.
+[ 40915.328] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/100dpi".
+[ 40915.328] 	Entry deleted from font path.
+[ 40915.328] 	(Run 'mkfontdir' on "/usr/share/fonts/100dpi").
+[ 40915.329] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/75dpi".
+[ 40915.329] 	Entry deleted from font path.
+[ 40915.330] 	(Run 'mkfontdir' on "/usr/share/fonts/75dpi").
+[ 40915.330] (**) FontPath set to:
+	/usr/share/fonts/misc,
+	/usr/share/fonts/misc
+[ 40915.331] (**) ModulePath set to "/usr/lib/xorg/modules"
+[ 40915.331] (WW) Hotplugging is on, devices using drivers 'kbd', 'mouse' or 'vmmouse' will be disabled.
+[ 40915.331] (WW) Disabling Mouse0
+[ 40915.332] (WW) Disabling Keyboard0
+[ 40915.332] (II) Module ABI versions:
+[ 40915.332] 	X.Org ANSI C Emulation: 0.4
+[ 40915.333] 	X.Org Video Driver: 25.2
+[ 40915.333] 	X.Org XInput driver : 24.4
+[ 40915.334] 	X.Org Server Extension : 10.0
+[ 40915.346] (--) using VT number 7
 
-A client with a session can trigger this. One connection sends a signed
-compound of a LOCK that blocks and a NEGOTIATE. A second connection
-then sends a SESSION_SETUP with the PreviousSessionId of that session.
-destroy_previous_session() marks the first connection as
-KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-the connection of the compound, which sets it exiting, has the same
-effect on the command after the blocked LOCK.
+[ 40915.347] (II) systemd-logind: logind integration requires -keeptty and -keeptty was not provided, disabling logind integration
+[ 40915.386] (--) PCI:*(1@0:0:0) 1106:3122:1106:3122 rev 3, Mem @ 0xe4000000/67108864, 0xe8000000/16777216, BIOS @ 0x????????/131072
+[ 40915.387] (II) "glx" will be loaded. This was enabled by default and also specified in the config file.
+[ 40915.388] (II) LoadModule: "glx"
+[ 40915.396] (II) Loading /usr/lib/xorg/modules/extensions/libglx.so
+[ 40915.428] (II) Module glx: vendor="X.Org Foundation"
+[ 40915.428] 	compiled for 1.21.1.24, module version = 1.0.0
+[ 40915.429] 	ABI class: X.Org Server Extension, version 10.0
+[ 40915.430] (II) LoadModule: "fbdev"
+[ 40915.433] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[ 40915.436] (II) Module fbdev: vendor="X.Org Foundation"
+[ 40915.437] 	compiled for 1.21.1.24, module version = 0.5.1
+[ 40915.437] 	Module class: X.Org Video Driver
+[ 40915.438] 	ABI class: X.Org Video Driver, version 25.2
+[ 40915.438] (II) FBDEV: driver for framebuffer: fbdev
+[ 40915.478] (II) Loading sub module "fbdevhw"
+[ 40915.481] (II) LoadModule: "fbdevhw"
+[ 40915.498] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[ 40915.501] (II) Module fbdevhw: vendor="X.Org Foundation"
+[ 40915.501] 	compiled for 1.21.1.24, module version = 0.0.2
+[ 40915.502] 	ABI class: X.Org Video Driver, version 25.2
+[ 40915.504] (**) FBDEV(0): claimed PCI slot 1@0:0:0
+[ 40915.504] (II) FBDEV(0): using default device
+[ 40915.507] (II) FBDEV(0): Console is 8bpp, defaulting to 32bpp
+[ 40915.507] (==) FBDEV(0): Depth 24, (==) framebuffer bpp 32
+[ 40915.508] (==) FBDEV(0): RGB weight 888
+[ 40915.508] (==) FBDEV(0): Default visual is TrueColor
+[ 40915.508] (==) FBDEV(0): Using gamma correction (1.0, 1.0, 1.0)
+[ 40915.509] (II) FBDEV(0): hardware: Via (video memory: 65272kB)
+[ 40915.509] (II) FBDEV(0): checking modes against framebuffer device...
+[ 40915.510] (II) FBDEV(0): 	mode "1920x1080-current" test failed
+[ 40915.510] (II) FBDEV(0): 	mode "1920x1080-current" not found
+[ 40915.511] (II) FBDEV(0): checking modes against monitor...
+[ 40915.511] (II) FBDEV(0): Virtual size is 800x600 (pitch 800)
+[ 40915.512] (**) FBDEV(0):  Built-in mode "current": 49.5 MHz, 46.9 kHz, 75.0 Hz
+[ 40915.512] (II) FBDEV(0): Modeline "current"x0.0   49.50  800 816 896 1056  600 601 604 625 +hsync +vsync -csync (46.9 kHz b)
+[ 40915.512] (==) FBDEV(0): DPI set to (96, 96)
+[ 40915.513] (II) Loading sub module "fb"
+[ 40915.513] (II) LoadModule: "fb"
+[ 40915.514] (II) Module "fb" already built-in
+[ 40915.514] (**) FBDEV(0): using shadow framebuffer
+[ 40915.515] (II) Loading sub module "shadow"
+[ 40915.515] (II) LoadModule: "shadow"
+[ 40915.523] (II) Loading /usr/lib/xorg/modules/libshadow.so
+[ 40915.526] (II) Module shadow: vendor="X.Org Foundation"
+[ 40915.526] 	compiled for 1.21.1.24, module version = 1.1.0
+[ 40915.527] 	ABI class: X.Org ANSI C Emulation, version 0.4
+[ 40915.533] (EE) FBDEV(0): FBIOPUT_VSCREENINFO succeeded but modified mode
+[ 40915.533] (EE) FBDEV(0): mode initialization failed
+[ 40915.534] (EE) 
+Fatal server error:
+[ 40915.537] (EE) AddScreen/ScreenInit failed for driver 0
+[ 40915.545] (EE) 
+[ 40915.554] (EE) 
+Please consult the The X.Org Foundation support 
+	 at http://wiki.x.org
+ for help. 
+[ 40915.561] (EE) Please also check the log file at "./Xorg-test.log" for additional information.
+[ 40915.562] (EE) 
+[ 40915.695] (EE) Server terminated with error (1). Closing log file.
+---------------------------------------------------------------------------------
 
-Build the response with the set_rsp_status() operation, which writes
-the status into the response of the current command and pins an error
-response, and return SERVER_HANDLER_ABORT, as the other early error
-paths of __process_request() do. This skips the credit and signing
-steps of __handle_ksmbd_work(), which must not run for a request whose
-MessageId, CreditCharge and signature have not been checked.
+an strace of the process
+---------------------------------------------------------------------------------
 
-If the request is signed or encrypted, validate it, and check the
-signature of a signed one, against its session, which must be valid and
-the one named in the request. Validation uses the MessageId, so such a
-request is charged and granted credits like any other, and its response
-is signed, or encrypted with the key of the session.
+916   ioctl(9</dev/tty0<char 4:0>>, VT_OPENQRY, 0x717f44) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VBG_IOCTL_VMMDEV_REQUEST_BIG or VT_GETSTATE, 0xbfa2abf6) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_ACTIVATE, 0x7) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_WAITACTIVE, 0x7) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_GETMODE, 0xbfa2abfc) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_SETMODE, 0xbfa2abfc) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, KDSETMODE, KD_GRAPHICS) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, TCGETS2, {c_iflag=ICRNL|IXON|IUTF8, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|OPOST|ONLCR, c_cflag=B38400|CS8|CREAD|HUPCL, c_lflag=ISIG|ICANON|ECHO|ECHOE|ECHOK|IEXTEN|ECHOCTL|ECHOKE, c_line=N_TTY, c_cc=[[VINTR]=0x3, [VQUIT]=0x1c, [VERASE]=0x7f, [VKILL]=0x15, [VEOF]=0x4, [VTIME]=0, [VMIN]=0x1, [VSWTC]=0, [VSTART]=0x11, [VSTOP]=0x13, [VSUSP]=0x1a, [VEOL]=0, [VREPRINT]=0x12, [VDISCARD]=0xf, [VWERASE]=0x17, [VLNEXT]=0x16, [VEOL2]=0, [17]=0, [18]=0], c_ispeed=38400, c_ospeed=38400}) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, KDGKBMODE, [K_UNICODE]) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, KDSKBMODE, K_OFF) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, TCSETS2, {c_iflag=IGNBRK|IGNPAR, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|, c_cflag=B9600|CS8|CREAD, c_lflag=, c_line=N_TTY, c_cc=[[VINTR]=0x3, [VQUIT]=0x1c, [VERASE]=0x7f, [VKILL]=0x15, [VEOF]=0x4, [VTIME]=0, [VMIN]=0x1, [VSWTC]=0, [VSTART]=0x11, [VSTOP]=0x13, [VSUSP]=0x1a, [VEOL]=0, [VREPRINT]=0x12, [VDISCARD]=0xf, [VWERASE]=0x17, [VLNEXT]=0x16, [VEOL2]=0, [17]=0, [18]=0], c_ispeed=9600, c_ospeed=9600}) = 0
+916   ioctl(11</dev/fb0<char 29:0>>, FBIOGET_FSCREENINFO, 0xbfa2a9f8) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_FSCREENINFO, 0xbfa2aa58) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_FSCREENINFO, 0x207814c) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_VSCREENINFO, 0x2078190) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOPUT_VSCREENINFO, 0xbfa2ab0c) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOGET_VSCREENINFO, 0x2078230) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOPUT_VSCREENINFO, 0xbfa2aadc) = 0
+916   ioctl(12</dev/fb0<char 29:0>>, FBIOPUT_VSCREENINFO, 0x2078230) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, KDSETMODE, KD_TEXT) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, KDSKBMODE, K_UNICODE) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, TCSETS2, {c_iflag=ICRNL|IXON|IUTF8, c_oflag=NL0|CR0|TAB0|BS0|VT0|FF0|OPOST|ONLCR, c_cflag=B38400|CS8|CREAD|HUPCL, c_lflag=ISIG|ICANON|ECHO|ECHOE|ECHOK|IEXTEN|ECHOCTL|ECHOKE, c_line=N_TTY, c_cc=[[VINTR]=0x3, [VQUIT]=0x1c, [VERASE]=0x7f, [VKILL]=0x15, [VEOF]=0x4, [VTIME]=0, [VMIN]=0x1, [VSWTC]=0, [VSTART]=0x11, [VSTOP]=0x13, [VSUSP]=0x1a, [VEOL]=0, [VREPRINT]=0x12, [VDISCARD]=0xf, [VWERASE]=0x17, [VLNEXT]=0x16, [VEOL2]=0, [17]=0, [18]=0], c_ispeed=38400, c_ospeed=38400}) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_GETMODE, 0xbfa2abd4) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_SETMODE, 0xbfa2abd4) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VBG_IOCTL_VMMDEV_REQUEST_BIG or VT_GETSTATE, 0xbfa2abce) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_ACTIVATE, 0x1) = 0
+916   ioctl(10</dev/tty7<char 4:7>>, VT_WAITACTIVE, 0x1) = 0
+916   +++ exited with 1 +++
+---------------------------------------------------------------------------------
 
-Any other request is not validated or charged, and its response is not
-signed. It carries the credits that the earlier commands of a compound
-were granted.
 
-A single request that is signed or encrypted, or whose session requires
-signing, gets no response if it could not be verified. That includes a
-signed or encrypted SESSION_SETUP, which has no session at this point.
-If such a request was validated, its charge is taken off the total, so
-that the total stays in step with the sequence window. A later command
-of a compound is still answered: the previous response already points
-to it.
 
-Move the handling of the last response of a compound out of
-is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-be used here before signing.
+some abridged/annotated gdb output:
+---------------------------------------------------------------------------------
+catch syscall ioctl
+run
 
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Assisted-by: Claude:claude-mythos-5-2
-Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
----
-Found with syzkaller, using local descriptions for ksmbd.
+(gdb) p/x $ecx
+$30 = 0x4601   (FBIOPUT_VSCREENINFO)
+(gdb) p/x $edx
+$31 = 0xbfffee8c
+(gdb) x/40wx $edx
+0xbfffee8c:     0x00000780      0x00000438      0x00000780      0x00000438
+0xbfffee9c:     0x00000000      0x00000000      0x00000020      0x00000000   <--- 32bit requested
+0xbfffeeac:     0x00000000      0x00000008      0x00000000      0x00000000
+0xbfffeebc:     0x00000008      0x00000000      0x00000000      0x00000008
+0xbfffeecc:     0x00000000      0x00000000      0x00000000      0x00000000
+0xbfffeedc:     0x00000000      0x00000002      0x00000000      0x00000000
+0xbfffeeec:     0x00000001      0x00001690      0x00000080      0x00000148   <--- left and right margins are swapped.   128, 328  fbset -i outputs 328 128
+0xbfffeefc:     0x00000020      0x00000003      0x000000c8      0x00000005   
+0xbfffef0c:     0x00000002      0x00000000      0x00000000      0x00000000
+0xbfffef1c:     0x00000000      0x00000000      0x00000000      0x00000000
 
-Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
-reproducer from the commit message and variants of it.
+after the return
+0xbfffee8c:     0x00000780      0x00000438      0x00000780      0x00000438
+0xbfffee9c:     0x00000000      0x00000000      0x00000008      0x00000000      <--- 8 bit depth
+0xbfffeeac:     0x00000000      0x00000008      0x00000000      0x00000000
+0xbfffeebc:     0x00000008      0x00000000      0x00000000      0x00000008
+0xbfffeecc:     0x00000000      0x00000000      0x00000000      0x00000000
+0xbfffeedc:     0x00000000      0x00000002      0x00000000      0x00000000
+0xbfffeeec:     0x00000001      0x00001690      0x00000148      0x00000080     <--- here they are corrected.
+0xbfffeefc:     0x00000020      0x00000003      0x000000c8      0x00000005
+0xbfffef0c:     0x00000002      0x00000000      0x00000000      0x00000000
+0xbfffef1c:     0x00000000      0x00000000      0x00000000      0x00000000
 
-Without the patch: the warning above, and only the LOCK response is
-sent, with status 0xc00000c0 instead of 0xc000007e.
 
-With the patch: no warning. The LOCK response (0xc000007e) is followed
-by one STATUS_CONNECTION_DISCONNECTED response:
+4600 is FBIOGET_VSCREENINFO
+Catchpoint 1 (call to syscall ioctl), 0xb7592640 in ioctl () from /usr/lib/libc.so.6
+(gdb) p/x $ecx
+$33 = 0x4600
+(gdb) x/40wx $edx
+0x6ec390:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3a0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3b0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3c0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3d0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3e0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3f0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec400:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec410:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec420:       0x00000000      0x00000000      0x00000000      0x00000000
 
-- NEGOTIATE, also with a wrong signature or a CreditCharge of 65535:
-  not signed, 64 credits (those of the LOCK)
-- ECHO with a valid signature: signed, the signature verifies, 128
-  credits (those of the LOCK and its own)
-- ECHO with a wrong signature: not signed, 64 credits
-- encrypted compound with an ECHO: both responses are encrypted, 128
-  credits
+(gdb) p/x $ecx
+$34 = 0x4600
+(gdb) x/40wx $edx
+0x6ec390:       0x00000320      0x00000258      0x00000320      0x00000258
+0x6ec3a0:       0x00000000      0x00000000      0x00000008      0x00000000
+0x6ec3b0:       0x00000000      0x00000008      0x00000000      0x00000000
+0x6ec3c0:       0x00000008      0x00000000      0x00000000      0x00000008
+0x6ec3d0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3e0:       0x00000000      0x00000000      0x00000000      0x00000000
+0x6ec3f0:       0x00000001      0x00004eea      0x000000a0      0x00000010
+0x6ec400:       0x00000015      0x00000001      0x00000050      0x00000003
+0x6ec410:       0x00000003      0x00000000      0x00000000      0x00000000
+0x6ec420:       0x00000000      0x00000000      0x00000000      0x00000000
 
-A single request only gets here if it is already queued when the state
-changes, so it was tested with a kernel that delays every ECHO and
-every signed or encrypted SESSION_SETUP by 1.5 s in
-__handle_ksmbd_work() (test only):
+(gdb) p/x $ecx
+$35 = 0x4601
+(gdb) x/40wx $edx
+0xbfffee5c:     0x00000320      0x00000258      0x00000320      0x00000258
+0xbfffee6c:     0x00000000      0x00000000      0x00000020      0x00000000
+0xbfffee7c:     0x00000000      0x00000008      0x00000000      0x00000000
+0xbfffee8c:     0x00000008      0x00000000      0x00000000      0x00000008
+0xbfffee9c:     0x00000000      0x00000000      0x00000000      0x00000000
+0xbfffeeac:     0x00000000      0x00000000      0x00000000      0x00000000
+0xbfffeebc:     0x00000001      0x00004eea      0x000000a0      0x00000010
+0xbfffeecc:     0x00000015      0x00000001      0x00000050      0x00000003
+0xbfffeedc:     0x00000003      0x00000000      0x00000000      0x00000000
+0xbfffeeec:     0x00000000      0x00000000      0x00000000      0x00000000
 
-- signed ECHO: signed, the signature verifies, 64 credits
-- ECHO with a wrong signature: no response
-- unsigned ECHO: not signed, 0 credits
-- unsigned ECHO on a session that requires signing: no response
-- signed ECHO on that session: signed, the signature verifies
-- encrypted ECHO: encrypted, 64 credits
-- signed SESSION_SETUP: no response
-- encrypted SESSION_SETUP: no response
-
-A failure to pin the error response and a failure to set the credits
-were forced with a test-only change. A single request then gets no
-response. After a credit failure a later command of a compound is
-answered unsigned, and after a pin failure the compound gets no
-response. In all cases above, total_credits was equal to the number of
-sequence numbers left in the window after the request.
-
-Not tested: a signed request on a session that is still in progress.
-
-As in v4, a later command of a compound that cannot be verified is
-still answered, unsigned.
----
-Changes in v5:
-- Send no response to a single signed or encrypted SESSION_SETUP, which
-  has no session here. v4 answered it unsigned or in plaintext (Ian
-  Bridges, Sashiko).
-- Validate and charge an encrypted request like a signed one (Sashiko).
-- Send no response to a single verified request whose credits cannot
-  be set, instead of an unsigned one (Sashiko).
-- Take the charge of a validated request off total_credits when it is
-  not answered through smb2_set_rsp_credits() (Sashiko).
-- Read the session state with smp_load_acquire() (Sashiko).
-- Link to v4: https://patch.msgid.link/20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com
-
-Changes in v4 (all from the Sashiko review of v3):
-- Charge a validated request and grant its credits as usual. Validation
-  uses its MessageId, so v3 left total_credits out of step with the
-  sequence window.
-- Sign only for a valid session that is the one named in the request.
-- Stop when the error response could not be pinned.
-- Link to v3: https://patch.msgid.link/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com
-
-Changes in v3:
-- Do not charge the stopped request, and return the credits that the
-  earlier commands of a compound were granted in its response (Namjae).
-- Sign the response if the request is signed, after the request has
-  been validated and its signature checked. Send no response to a
-  single request that cannot be authenticated (Namjae).
-- Move the handling of the last response of a compound from
-  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
-  for the response to the stopped request.
-- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
-
-Changes in v2:
-- Stop processing the work after the error response is built, so that
-  the credit and signing steps do not run for a request that was not
-  verified. v1 signed the response to a stopped command without checking
-  its signature, and pinned the error response twice when the credit
-  step failed. Both were found by the Sashiko review and confirmed by
-  Ian Bridges.
-- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
----
- fs/smb/server/server.c  | 116 +++++++++++++++++++++++++++++++++++++++++++-----
- fs/smb/server/smb2pdu.c |  45 ++++++++++++-------
- fs/smb/server/smb2pdu.h |   1 +
- 3 files changed, 134 insertions(+), 28 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 962f12e969ba..c58d7f4080f5 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
-  */
- static inline int check_conn_state(struct ksmbd_work *work)
- {
--	struct smb_hdr *rsp_hdr;
--
--	if (ksmbd_conn_exiting(work->conn) ||
--	    ksmbd_conn_need_reconnect(work->conn)) {
--		rsp_hdr = smb_get_msg(work->response_buf);
--		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
--		return 1;
--	}
--	return 0;
-+	return ksmbd_conn_exiting(work->conn) ||
-+	       ksmbd_conn_need_reconnect(work->conn);
- }
- 
- /*
-@@ -167,6 +160,105 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
- 
-+/*
-+ * A request that was validated has used its MessageId. If it is not
-+ * answered through smb2_set_rsp_credits(), take its credits off the total
-+ * here, so that the total stays in step with the sequence window.
-+ */
-+static void ksmbd_charge_req_credits(struct ksmbd_work *work)
-+{
-+	struct smb2_hdr *hdr = ksmbd_req_buf_next(work);
-+	struct ksmbd_conn *conn = work->conn;
-+	unsigned short charge;
-+
-+	if (hdr->Command == SMB2_CANCEL)
-+		return;
-+
-+	charge = max_t(unsigned short, le16_to_cpu(hdr->CreditCharge), 1);
-+	spin_lock(&conn->credits_lock);
-+	if (charge <= conn->total_credits)
-+		conn->total_credits -= charge;
-+	spin_unlock(&conn->credits_lock);
-+}
-+
-+/*
-+ * The connection state stops this request before it is validated. Answer
-+ * it with STATUS_CONNECTION_DISCONNECTED.
-+ *
-+ * A request that is signed or encrypted is validated, and a signed one has
-+ * its signature checked, against its session, which must be valid and the
-+ * one named in the request. Then the request has used its MessageId, so it
-+ * is charged and granted credits like any other request, and the response
-+ * is signed, or encrypted by the caller.
-+ *
-+ * Any other request is not validated and not charged, and its response is
-+ * not signed. The response ends the work, so it carries the credits that
-+ * the earlier commands of a compound were granted.
-+ *
-+ * A single request that is signed or encrypted, or whose session requires
-+ * signing, gets no response if it could not be verified. This includes a
-+ * SESSION_SETUP, which has no session here. A later command of a compound
-+ * is still answered: the previous response already points to a next one,
-+ * and dropping the message would also drop the responses to the commands
-+ * before it.
-+ */
-+static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-+{
-+	struct ksmbd_conn *conn = work->conn;
-+	struct ksmbd_session *sess = work->sess;
-+	bool signed_req = false, charged = false, verified = false;
-+	struct smb2_hdr *hdr;
-+
-+	if (conn->ops->is_sign_req)
-+		signed_req = conn->ops->is_sign_req(work,
-+						    conn->ops->get_cmd_val(work));
-+
-+	/*
-+	 * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
-+	 * set before the session becomes valid.
-+	 */
-+	if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
-+	    (work->encrypted ? sess->enc : signed_req)) {
-+		u64 sess_id;
-+
-+		hdr = ksmbd_req_buf_next(work);
-+		sess_id = le64_to_cpu(hdr->SessionId);
-+		if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
-+		    !ksmbd_verify_smb_message(work)) {
-+			charged = true;
-+			verified = work->encrypted ||
-+				   conn->ops->check_sign_req(work);
-+		}
-+	}
-+
-+	if (!verified && !work->next_smb2_rcv_hdr_off &&
-+	    (signed_req || work->encrypted || (sess && sess->sign)))
-+		work->send_no_response = 1;
-+	else
-+		conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-+
-+	if (verified && !work->send_no_response) {
-+		if (!ksmbd_set_failed_rsp_credits(work)) {
-+			charged = false;
-+		} else {
-+			verified = false;
-+			if (!work->next_smb2_rcv_hdr_off)
-+				work->send_no_response = 1;
-+		}
-+	}
-+	if (charged)
-+		ksmbd_charge_req_credits(work);
-+
-+	if (work->send_no_response || !conn->ops->set_rsp_credits)
-+		return;
-+
-+	smb2_end_compound_rsp(work);
-+	hdr = ksmbd_resp_buf_curr(work);
-+	hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-+	if (verified && !work->encrypted)
-+		conn->ops->set_sign_rsp(work);
-+}
-+
- #define SERVER_HANDLER_CONTINUE		0
- #define SERVER_HANDLER_ABORT		1
- 
-@@ -178,8 +270,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 	bool signed_req;
- 	int ret;
- 
--	if (check_conn_state(work))
--		return SERVER_HANDLER_CONTINUE;
-+	if (check_conn_state(work)) {
-+		ksmbd_conn_state_rsp(work);
-+		return SERVER_HANDLER_ABORT;
-+	}
- 
- 	if (ksmbd_verify_smb_message(work)) {
- 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 89aad1acb370..75045b3db8d5 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -676,6 +676,32 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- 	return true;
- }
- 
-+/**
-+ * smb2_end_compound_rsp() - finish the last response of a compound
-+ * @work:	smb work containing the response buffer
-+ *
-+ * The response that was built last is the last one of a compound, also when
-+ * the compound ends early. Align it to 8 bytes and make it the current
-+ * response, which is the one the caller signs. A single response is left as
-+ * it is.
-+ */
-+void smb2_end_compound_rsp(struct ksmbd_work *work)
-+{
-+	unsigned int len;
-+
-+	if (!work->next_smb2_rcv_hdr_off)
-+		return;
-+
-+	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
-+	len = len - get_rfc1002_len(work->response_buf);
-+	if (len) {
-+		ksmbd_debug(SMB, "padding len %u\n", len);
-+		work->iov[work->iov_idx].iov_len += len;
-+		inc_rfc1001_len(work->response_buf, len);
-+	}
-+	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
-+}
-+
- /**
-  * is_chained_smb2_message() - check for chained command
-  * @work:	smb work containing smb request buffer
-@@ -685,7 +711,7 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- bool is_chained_smb2_message(struct ksmbd_work *work)
- {
- 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
--	unsigned int len, next_cmd;
-+	unsigned int next_cmd;
- 
- 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
- 		return false;
-@@ -727,22 +753,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 	}
- 
- last_rsp:
--	if (work->next_smb2_rcv_hdr_off) {
--		/*
--		 * This is the last response of a compound, also when the
--		 * compound ends early because the next command does not fit.
--		 * Align it to 8 bytes and make it the current response, which
--		 * is the one the caller signs.
--		 */
--		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
--		len = len - get_rfc1002_len(work->response_buf);
--		if (len) {
--			ksmbd_debug(SMB, "padding len %u\n", len);
--			work->iov[work->iov_idx].iov_len += len;
--			inc_rfc1001_len(work->response_buf, len);
--		}
--		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
--	}
-+	smb2_end_compound_rsp(work);
- 	return false;
- }
- 
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 3edd7747b96f..d454f9813b97 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
- bool smb2_check_compound_fid(struct ksmbd_work *work);
- int smb2_allocate_rsp_buf(struct ksmbd_work *work);
- bool is_chained_smb2_message(struct ksmbd_work *work);
-+void smb2_end_compound_rsp(struct ksmbd_work *work);
- int init_smb2_neg_rsp(struct ksmbd_work *work);
- void smb2_set_err_rsp(struct ksmbd_work *work);
- int smb2_check_user_session(struct ksmbd_work *work);
-
----
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
-change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-
-Best regards,
---  
-Andreas Claesson <andreas@aclaesson.com>
-
+(gdb) p/x $ecx
+$36 = 0x4601
+(gdb) x/40wx $edx
+0xbfffee5c:     0x00000320      0x00000258      0x00000320      0x00000258
+0xbfffee6c:     0x00000000      0x00000000      0x00000008      0x00000000
+0xbfffee7c:     0x00000000      0x00000008      0x00000000      0x00000000
+0xbfffee8c:     0x00000008      0x00000000      0x00000000      0x00000008
+0xbfffee9c:     0x00000000      0x00000000      0x00000000      0x00000000
+0xbfffeeac:     0x00000000      0x00000000      0x00000000      0x00000000
+0xbfffeebc:     0x00000001      0x00004eea      0x000000a0      0x00000010
+0xbfffeecc:     0x00000015      0x00000001      0x00000050      0x00000003
+0xbfffeedc:     0x00000003      0x00000000      0x00000000      0x00000000
+0xbfffeeec:     0x00000000      0x00000000      0x00000000      0x00000000
+---------------------------------------------------------------------------------
 
